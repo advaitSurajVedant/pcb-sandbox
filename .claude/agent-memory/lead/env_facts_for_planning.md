@@ -11,6 +11,8 @@ Checked 2026-10-07:
 - pcbnew Python bindings exist only under /usr/bin/python3; the default python3 is a platformio venv. ADR-0001
   says kicad-cli only, so using the bindings needs an RFC.
 - Sandbox network allowlist: pypi, pytorch, github.com, *.githubusercontent.com. Anything else needs an RFC.
+  Subdomains are NOT covered: api.github.com (search) and codeload.github.com (zip archives) are denied, so
+  specs must say `git clone --depth 1 https://github.com/...` or raw.githubusercontent.com (builder hit this 2026-10-07).
 
 **Why:** these decided what the first M1 specs could ask for without RFCs.
 **How to apply:** re-check them before specs that depend on KiCad version, zone fills or data hosts. See [[planning-rules]].

@@ -1,30 +1,34 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-Milestone M1: trustworthy evaluation. No number counts until the human approves evaluator e1 (eval/VERSION).
-Built (referee, not yet released): integrity, DRC, tier vector, 17/17 canaries with 0/5 false positives,
-compare.py, run_suite.py, smoke-v1 (14 KiCad demos), null and Freerouting baselines (Freerouting run lost).
+Milestone M1: trustworthy evaluation. The human accepted evaluator e1 (eval/ tree of afba448; ADR-0002):
+smoke-v1 frozen, 300 s/board, champion null-router, Freerouting 2.4.1 as reference baseline.
+Numbers count once the referee's release commit (pcb-m9f) lands and the baselines are rerun under e1.
+Board set v0: 12 KiCad demo boards (builder, informational); no synthetic or non-demo boards yet.
 
 ## Results
-(none yet: e1 is not approved, so every number so far is informational)
+(none yet: no run has been published under e1; the existing baselines say "informational")
 
 ## Risks
-- e1 waits on the human; its RFC still has FR_* placeholders until pcb-hju's Freerouting run finishes.
-- smoke-v1 has 14 boards and no L0-L1 boards; no dev suite, so no promotions yet (pcb-yoo -> pcb-0b8 -> pcb-lp6).
-- The builder has not run yet; pcb-yoo (P0) blocks every board-set task.
-- Test-set leakage: PCBWorld D3/PCBench stay off-limits until pcb-tan's RFC is answered.
-- Long eval runs: a Bash background job dies with the session (2 Freerouting runs lost). A smoke run fits
-  in one session; the dev suite (~200 boards) won't, so it needs a detached CPU runner (RFC before pcb-lp6).
-- Commit d586259 added 18 empty read-only dotfiles at the repo root (.bashrc, .mcp.json, .gitmodules...),
-  which look like sandbox mount artifacts. Human: please check and git-ignore them.
+- Dev suite needs boards from families other than the KiCad demos (smoke-v1 uses them): synthetic (pcb-0b8)
+  and GitHub boards (pcb-vlw). api.github.com is denied, so GitHub boards come from git clone of known repos.
+- Test-set leakage: PCBWorld (all splits) and PCBench stay off-limits until the human answers pcb-tan's RFC.
+- Long eval runs die with the session; dev and candidate runs need a detached runner (RFC pcb-843).
+- Freerouting itself fails the smoke gate (carte_test shorts: copper texts bridge nets; track_width on 2
+  boards whose netclass width is below the board minimum). Expect "reject" for it under e1.
+- Driver noise: every cycle logs .pytest_cache/, .beads.gate.lock and .claude/.cc-writes/ as out-of-area
+  writes (16 incidents last cycle). Human: please ignore them in tools/cycle.py. Also the 18 empty root
+  dotfiles from d586259.
 
-## Next (plan 2026-10-07 13:51, cycle 20261007-1351-c1)
-- [referee] pcb-hju P0, reopened: rerun Freerouting smoke-v1 inside one session (about 20 min), publish, compare
-  null vs Freerouting, fill the FR_* placeholders in comms/rfc/2026-10-07-e1-suites-compare-baselines.md.
-- [builder] pcb-yoo P0: board set v0, at least 20 boards. Notes now require removing teardrop zones and
-  three checks per board: eval.sexpr parses it, integrity(input, reference) ok, metrics clean_pass.
-  pcb-vwi is merged into it.
-- [builder] pcb-0b8 P1, after pcb-yoo: 30 planted L0-L2 boards; then [referee] pcb-lp6: dev.json + smoke-v2.
-- [human] decide comms/rfc/2026-10-07-e1-suites-compare-baselines.md (e1 at afba448, 300 s budget, champion)
-  once its placeholders are filled; it supersedes the first e1 RFC (pcb-cw4). Also pcb-tan (test-set exclusions).
+## Next (plan 2026-10-07 15:41, cycle 20261007-154108-c1)
+- [referee] pcb-m9f P0: e1 release commit (EVALUATOR e1, DRAFT line, detail.shorts, publish checks the
+  eval/ tree), scoreboard/champions.json, rerun null + Freerouting on smoke (foreground, ~20 min), and the
+  first report in scoreboard/reports/. Check that the clean-pass set reproduces (3 boards).
+- [builder] pcb-0b8 P0: planted L0-L2 synthetic boards, now 30 per level (90), each passing build_boardset's
+  checks; same manifest keys.
+- [builder] pcb-vlw P1 (after pcb-0b8): 20+ real boards from 8+ GitHub repos via git clone, open licenses,
+  family github:<owner>/<repo>, no PCBWorld/PCBench.
+- [referee] pcb-lp6 P2, after pcb-0b8 + pcb-vlw: dev.json (synthetic + GitHub) and smoke-v2.
+- [human] answer comms/rfc/2026-10-07-test-set-exclusions.md (pcb-tan) and
+  comms/rfc/2026-10-07-detached-cpu-runner.md (pcb-843; option A needs only a CLAUDE.md line).
 - Facts: KiCad 9.0.8; kicad-cli caps DRC at 199/type and 499 unconnected (e1 counts exactly); no zone refill.

@@ -12,5 +12,9 @@ metadata:
   die when the session ends, and tools/gpu-run is for GPU jobs only. Size long eval runs to fit one session (look
   at the runtimes in an earlier results.jsonl) or ask for a detached CPU runner by RFC.
 
+- Suite families must be disjoint (smoke vs dev vs test). smoke-v1 uses the KiCad demos, so the demos can't feed
+  dev: board-collection specs must target new families (synthetic, GitHub repos), and count toward dev's ~200.
+- After the human accepts an RFC, record its convention changes as an ADR in docs/decisions/ the same PLAN.
+
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
