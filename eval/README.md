@@ -5,7 +5,7 @@ PROTOCOL.md and VERSION appear when the first evaluator release is approved. Unt
 **Zone fills:** kicad-cli 9.0.8 DRC uses the zone fills stored in the file and does not refill them
 (stripping the fills on ecc83-pp gives 6 unconnected items; `test_stored_zone_fills_are_used`).
 
-Run everything: `tools/q uv run pytest eval/tests` (125 tests, about 95 s; needs tools/kicad-cli, KiCad 9.0.8 Python, Freerouting).
+Run everything: `tools/q uv run pytest eval/tests` (128 tests, about 100 s; needs tools/kicad-cli, KiCad 9.0.8 Python, Freerouting).
 Canary gate: `tools/q uv run python -m eval.run_canaries` (one JSON line, exit 0 only if all pass, about 40 s).
 
 ## eval/drc.py: T1 shorts, T2 unconnected, T3 DRC errors
@@ -150,6 +150,10 @@ whose files do not match the manifest and raises `SuiteError` if the source or t
 Why the KiCad resave: KiCad 9.0.8 drops `pcbplotparams/plotinvisibletext` and hidden `${REFERENCE}` texts of
 some footprints (StickHub logos) when it saves a raw demo; without normalization every router that saves
 through pcbnew would fail T0. The resave must happen in a writable copy, or KiCad writes no .kicad_pro.
+Teardrops: KiCad stores them as zones with `(attr (teardrop ...))` (flat_hierarchy 176, complex_hierarchy 165,
+custom_pads_test 6). They are routing copper: left in the input they mark where the reference's tracks met the
+pads, and the DSN export turns them into planes that blocked Freerouting (108 of 114 unrouted). The input has
+them removed (`stats.teardrops_removed`); a router that adds teardrops fails T0 in e1.
 `python3 -m eval.suites.build --survey <out.jsonl> <pcb>...` scores candidate source boards (required
 connections, input DRC errors, reference tiers) for selection. `make_smoke.py` regenerates smoke.json
 (selection rule and exclusions in its docstring); changing it means a new manifest version and an RFC.
@@ -167,7 +171,12 @@ lexicographic order, `bootstrap` the paired interval, `decide` the gate.
 candidate specs. Freerouting: KiCad's pcbnew exports DSN (`eval/kicad_py.py`, the KiCad Python at
 /usr/bin/python3), `tools/freerouting -mt 1 --router.job_timeout=HH:MM:SS`, KiCad imports the SES and refills
 zones. Freerouting honours job_timeout during a pass (60 s -> session saved at 70 s on kit-dev) but needs a
-grace period before a hard kill (`plan()`). KiCad's SES import assigns random uuids and item order, so two
+grace period before a hard kill (`plan()`); it does not check it inside an autorouting pass (video: one
+pass 767 s). KiCad's SES import also applies the session's placement, which the DSN rounds to 0.1 um
+(StickHub C1 156.02297 -> 156.023, T0 failed by 30 nm): the import restores every footprint's position and
+orientation (`import.footprints_restored`). Freerouting ignores copper text (sonde_xilinx: a track over a
+"GND" text = KiCad shorting_items with <no net>, counted in T1) and necks tracks below the board minimum
+(StickHub: 72 track_width errors). KiCad's SES import assigns random uuids and item order, so two
 identical runs give different files with the same copper (compare with a copper fingerprint, as the test does).
 
 ## Known behaviour and limits (kicad-cli 9.0.8)

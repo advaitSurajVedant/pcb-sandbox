@@ -29,7 +29,8 @@ If not, no report is issued, all promotions stop, and the referee files a bead a
 - Suites are manifests eval/suites/<name>.json. Per board: id, level, family, source path and the sha256 of the
   source board and its project files, the sha256 of the built reference and input. `eval/suites/build.py`
   builds each case: KiCad 9.0.8 loads and saves the source (pcbnew, `eval/kicad_py.py`) = the reference
-  solution; stripping its tracks, vias and zone fills = the input. The resave normalizes the files so that a
+  solution; stripping its tracks, vias, zone fills and teardrop zones (routing copper KiCad stores as zones)
+  = the input. Routers may not add teardrops in e1. The resave normalizes the files so that a
   router which itself loads and saves with KiCad does not fail T0 on KiCad's own rewrites. Every run rebuilds
   or verifies the cases and stops on any hash mismatch. A manifest is frozen once used in a report; a new or
   changed manifest is announced by RFC with its sha256. Selection rule per manifest (in its `selection` field):

@@ -1,9 +1,11 @@
 """eval/run_suite.py: the harness runs a candidate under the budget and fails closed on every way it can go wrong."""
+import json
 import sys
 
 import pytest
 
 from eval import compare, run_suite
+from eval.baselines import publish
 from eval.tests.test_suites import mini_manifest
 
 PY = sys.executable
@@ -66,3 +68,11 @@ def test_copying_the_reference_counts_as_integrity_failure(mini):
     assert t["T0_integrity_ok"] and t["clean_pass"] and "copy" in t["flags"]  # metrics flags it ...
     assert compare.board_value([t])["T0"] is False                            # ... and compare fails it
     assert compare.aggregate(s["rows"])["clean_pass_rate"] == 0.0
+
+
+def test_publish_labels_ungated_runs_informational(mini, tmp_path):
+    run(mini, [PY, "-m", "eval.baselines.null", "{input}", "{output}"])
+    summary = mini[2] / "eval" / "t" / "mini" / "summary.json"
+    rep = json.loads(publish.publish(summary, tmp_path).read_text())
+    assert rep["id"] == "t-mini-v0" and rep["status"].startswith("informational")
+    assert rep["boards"][0]["tiers"]["T2_legal_completion"] == 0.0 and rep["aggregate"]["n"] == 1

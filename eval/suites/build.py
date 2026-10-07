@@ -5,8 +5,10 @@ files), the sha256 of its normalized copy (the reference solution, used by the c
 built from it. Building: (1) normalize = load + save with KiCad 9.0.8 (eval.kicad_py "resave"), so the files
 are in the pinned KiCad's native form and a router that loads and saves with pcbnew changes nothing the
 integrity check sees (raw demos lose e.g. `plotinvisibletext` and hidden fab texts on save); (2) input =
-eval.geom.strip_copper (tracks, arcs, vias and zone fills removed; zone outlines kept) + eval.sexpr.dump of
-the normalized board, with the normalized .kicad_pro (and any .kicad_dru) next to it.
+eval.geom.strip_copper (tracks, arcs, vias and zone fills removed; zone outlines kept) and teardrop zones
+removed (KiCad stores teardrops as zones with `(attr (teardrop ...))`; they are routing copper and mark where
+the reference's tracks met the pads) + eval.sexpr.dump of the normalized board, with the normalized
+.kicad_pro (and any .kicad_dru) next to it. A router may therefore not add teardrops in e1 (integrity).
 
 materialize(name) -> list of {id, level, input, reference, stats}; files go to runs/suites/<name>/<id>/
 {input,reference}.kicad_{pcb,pro,dru}. Any hash mismatch raises SuiteError: never evaluate on a changed suite.
@@ -59,6 +61,17 @@ def file_hashes(pcb: Path) -> dict[str, str]:
     return out
 
 
+def is_teardrop(zone) -> bool:
+    return any(sexpr.children(a, "teardrop") for a in sexpr.children(zone, "attr"))
+
+
+def strip_teardrops(tree) -> int:
+    """Remove top-level teardrop zones in place; returns how many."""
+    n = len(tree)
+    tree[:] = [c for c in tree if not (sexpr.head(c) == "zone" and is_teardrop(c))]
+    return n - len(tree)
+
+
 def stats(tree) -> dict:
     """Size facts for a board tree (copper layers, footprints, pads, nets with >= 2 pads)."""
     lay = sexpr.find(tree, "layers")
@@ -94,8 +107,9 @@ def make_case(src: Path, out: Path) -> dict:
     if src.with_suffix(".kicad_dru").exists():
         shutil.copyfile(src.with_suffix(".kicad_dru"), ref.with_suffix(".kicad_dru"))
     tree = sexpr.parse_file(ref)
-    st = stats(tree)
     geom.strip_copper(tree)
+    teardrops = strip_teardrops(tree)
+    st = stats(tree) | {"teardrops_removed": teardrops}
     (out / "input.kicad_pcb").write_text(sexpr.dump(tree) + "\n")
     for ext in PROJECT_EXTS:
         if ref.with_suffix(ext).exists():

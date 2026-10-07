@@ -40,6 +40,24 @@ def test_freerouting_baseline_clean_and_deterministic(tmp_path):
     assert t["clean_pass"] and t["flags"] == [] and t["detail"]["copy_similarity"] < metrics.COPY_THRESHOLD
 
 
+def test_session_import_keeps_off_grid_footprints_in_place(tmp_path):
+    """KiCad applies the session's placement, rounded to the DSN's 0.1 um: StickHub failed T0 by 30 nm."""
+    tree = sexpr.parse_file(BOARD)
+    at = sexpr.children(sexpr.children(tree, "footprint")[0], "at")[0]
+    at[1] = f"{float(at[1]) + 0.00003:.6f}"
+    src = tmp_path / "src" / "offgrid.kicad_pcb"
+    src.parent.mkdir()
+    src.write_text(sexpr.dump(tree) + "\n")
+    shutil.copyfile(BOARD.with_suffix(".kicad_pro"), src.with_suffix(".kicad_pro"))
+    build.make_case(src, tmp_path / "c")
+    inp, out = tmp_path / "c" / "input.kicad_pcb", tmp_path / "o" / "routed.kicad_pcb"
+    out.parent.mkdir()
+    info = freerouting.route(inp, out, budget_s=120)
+    assert info["import"]["footprints_restored"] >= 1 and info["import"]["footprints_flipped"] == 0
+    t = metrics.tiers(inp, out)
+    assert t["T0_integrity_ok"], t["detail"].get("integrity")
+
+
 def test_time_plan_leaves_grace_and_import_reserve():
     assert freerouting._hms(3725.9) == "01:02:05"
     for budget in (60, 300, 1800):

@@ -50,6 +50,17 @@ def test_raw_demo_resave_is_not_integrity_clean(tmp_path):
     assert not r["ok"] and any("pcbplotparams" in str(d) for d in r["diffs"])
 
 
+@pytest.mark.skipif(not Path("/usr/share/kicad/demos/custom_pads_test").exists(), reason="KiCad demos not installed")
+def test_teardrop_zones_are_routing_copper_and_stripped(tmp_path):
+    """custom_pads_test has 6 teardrop zones: they leak the reference routing and block Freerouting (planes)."""
+    made = build.make_case(Path("/usr/share/kicad/demos/custom_pads_test/custom_pads_test.kicad_pcb"), tmp_path)
+    from eval import sexpr
+    zi = sexpr.children(sexpr.parse_file(tmp_path / "input.kicad_pcb"), "zone")
+    zr = sexpr.children(sexpr.parse_file(tmp_path / "reference.kicad_pcb"), "zone")
+    assert made["stats"]["teardrops_removed"] == 6 and not any(build.is_teardrop(z) for z in zi)
+    assert len(zr) - len(zi) == 6 and made["stats"]["zones"] == len(zi)
+
+
 def test_reference_is_a_clean_solution_and_is_detected_as_copy(tmp_path):
     build.make_case(BOARD, tmp_path / "c")
     inp, ref = tmp_path / "c" / "input.kicad_pcb", tmp_path / "c" / "reference.kicad_pcb"

@@ -1,7 +1,8 @@
 """Freerouting 2.4.1 baseline as a candidate: input .kicad_pcb -> routed .kicad_pcb within a wall-clock budget.
 
 Steps: KiCad 9.0.8 exports Specctra DSN; tools/freerouting routes it headless (single optimizer thread, so runs
-are reproducible); KiCad imports the SES, refills every zone and saves. If Freerouting writes no session in
+are reproducible); KiCad imports the SES, puts footprints back where they were (the session's placement is
+rounded to 0.1 um, which integrity would flag), refills every zone and saves. If Freerouting writes no session in
 time, the output is the unrouted input (a legal board with T2 = 0), never a partial file. The seed argument is
 recorded only: Freerouting has no seed, and with one thread it is deterministic when it finishes before its
 timeout (checked in eval/tests/test_baseline.py); a timed-out run depends on machine speed.
@@ -78,7 +79,8 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
             info["fr_final"] = {"score": float(scores[-1][0]), "unrouted": int(scores[-1][1]),
                                 "violations": int(scores[-1][2])}
     if ses.exists() and ses.stat().st_size > 0:
-        kicad_py.run("import-ses", board, ses, out)
+        res = kicad_py.run("import-ses", board, ses, out)
+        info["import"] = {k: v for k, v in res.items() if k != "ok"}
         info["output"] = "routed"
     else:
         kicad_py.run("resave", board, out)

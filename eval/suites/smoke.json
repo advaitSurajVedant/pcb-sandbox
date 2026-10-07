@@ -36,6 +36,7 @@
     "pads": 14,
     "nets": 2,
     "zones": 0,
+    "teardrops_removed": 0,
     "required": 2
    }
   },
@@ -53,7 +54,7 @@
     ".kicad_pro": "df972621cd4d4ab933cfcfcba48775715804464e90ea5c7577ba643c3f3d7125"
    },
    "input_sha256": {
-    ".kicad_pcb": "705e9884833bdf8b0f4d627a88cd371a146e7c7d435dd275dc569dac21cdac4a",
+    ".kicad_pcb": "71442792313d50413bb7c7b11e07589c388e76a1d7161412d7e47051b96b891f",
     ".kicad_pro": "df972621cd4d4ab933cfcfcba48775715804464e90ea5c7577ba643c3f3d7125"
    },
    "reference": true,
@@ -62,7 +63,8 @@
     "footprints": 5,
     "pads": 11,
     "nets": 3,
-    "zones": 7,
+    "zones": 1,
+    "teardrops_removed": 6,
     "required": 3
    }
   },
@@ -90,6 +92,7 @@
     "pads": 33,
     "nets": 9,
     "zones": 1,
+    "teardrops_removed": 0,
     "required": 20
    }
   },
@@ -117,6 +120,7 @@
     "pads": 34,
     "nets": 9,
     "zones": 1,
+    "teardrops_removed": 0,
     "required": 20
    }
   },
@@ -144,6 +148,7 @@
     "pads": 108,
     "nets": 26,
     "zones": 1,
+    "teardrops_removed": 0,
     "required": 66
    }
   },
@@ -171,6 +176,7 @@
     "pads": 247,
     "nets": 34,
     "zones": 1,
+    "teardrops_removed": 0,
     "required": 125
    }
   },
@@ -188,7 +194,7 @@
     ".kicad_pro": "ab83d5027e70a4ab5e6302c1102f721d9c2f1de2fd4624134581f8e451d5e7ad"
    },
    "input_sha256": {
-    ".kicad_pcb": "ce73f9f9e34c20441d482d0f5a805fe107a43373499959758bf04be88da165a9",
+    ".kicad_pcb": "a7e2e1ae821586be4b79aca4d6eba1d4bbc6c4fd9ac35c1b281ca59d0658aae1",
     ".kicad_pro": "ab83d5027e70a4ab5e6302c1102f721d9c2f1de2fd4624134581f8e451d5e7ad"
    },
    "reference": true,
@@ -197,7 +203,8 @@
     "footprints": 64,
     "pads": 247,
     "nets": 34,
-    "zones": 177,
+    "zones": 1,
+    "teardrops_removed": 176,
     "required": 127
    }
   },
@@ -225,6 +232,7 @@
     "pads": 278,
     "nets": 45,
     "zones": 5,
+    "teardrops_removed": 0,
     "required": 226
    }
   },
@@ -242,7 +250,7 @@
     ".kicad_pro": "fbac1f4faf994837d1ce3fae9e7400fef651f246947f36a2e7f35b85e8d027af"
    },
    "input_sha256": {
-    ".kicad_pcb": "0d6005ef98ddef07fd303a08f32e7a8c118eff9ba3000d96a9fa5724b2b2ac7c",
+    ".kicad_pcb": "96d7c41d3dcba82d0b15c3779896060ef09f5925aa9bf105ba6ad560278c7151",
     ".kicad_pro": "fbac1f4faf994837d1ce3fae9e7400fef651f246947f36a2e7f35b85e8d027af"
    },
    "reference": true,
@@ -251,7 +259,8 @@
     "footprints": 68,
     "pads": 165,
     "nets": 50,
-    "zones": 166,
+    "zones": 1,
+    "teardrops_removed": 165,
     "required": 112
    }
   },
@@ -279,6 +288,7 @@
     "pads": 327,
     "nets": 79,
     "zones": 6,
+    "teardrops_removed": 0,
     "required": 200
    }
   },
@@ -306,6 +316,7 @@
     "pads": 282,
     "nets": 83,
     "zones": 1,
+    "teardrops_removed": 0,
     "required": 177
    }
   },
@@ -333,6 +344,7 @@
     "pads": 379,
     "nets": 110,
     "zones": 1,
+    "teardrops_removed": 0,
     "required": 200
    }
   },
@@ -360,6 +372,7 @@
     "pads": 825,
     "nets": 209,
     "zones": 3,
+    "teardrops_removed": 0,
     "required": 534
    }
   },
@@ -387,6 +400,7 @@
     "pads": 2118,
     "nets": 371,
     "zones": 2,
+    "teardrops_removed": 0,
     "required": 1458
    }
   }

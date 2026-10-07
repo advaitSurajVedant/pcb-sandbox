@@ -5,7 +5,9 @@ The pcbnew version is checked on every call; a different KiCad is a protocol cha
 
     run("resave", src_pcb, dst_pcb)            load + save (writes dst .kicad_pro/.kicad_prl too)
     run("export-dsn", pcb, dsn)
-    run("import-ses", pcb, ses, dst_pcb)       load pcb, import SES, refill all zones, save as dst_pcb
+    run("import-ses", pcb, ses, dst_pcb)       load pcb, import SES, put every footprint back where it was
+                                               (KiCad applies the session's placement, which the DSN rounds
+                                               to 0.1 um), refill all zones, save as dst_pcb
 """
 from __future__ import annotations
 
@@ -34,7 +36,20 @@ if op == "resave":
 elif op == "export-dsn":
     out["ok"] = bool(pcbnew.ExportSpecctraDSN(b, args[1]))
 elif op == "import-ses":
+    before = {fp.m_Uuid.AsString(): (fp.GetPosition(), fp.GetOrientation(), fp.GetLayer())
+              for fp in b.GetFootprints()}
     out["ok"] = bool(pcbnew.ImportSpecctraSES(b, args[1]))
+    out["footprints_restored"], out["footprints_flipped"] = 0, 0
+    for fp in b.GetFootprints():  # the session's placement is rounded to the DSN resolution (0.1 um)
+        k = fp.m_Uuid.AsString()
+        if k in before:
+            pos, ori, layer = before[k]
+            if fp.GetLayer() != layer:
+                out["footprints_flipped"] += 1
+            if fp.GetPosition() != pos or fp.GetOrientation() != ori:
+                fp.SetOrientation(ori)
+                fp.SetPosition(pos)
+                out["footprints_restored"] += 1
     if out["ok"]:
         zones = b.Zones()
         out["zones_filled"] = len(zones)
