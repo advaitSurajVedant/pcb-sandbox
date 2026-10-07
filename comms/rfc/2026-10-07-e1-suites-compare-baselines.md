@@ -1,9 +1,9 @@
-title: Complete evaluator e1: smoke-v1 manifest, compare/harness rules, per-board budget, baselines; approve e1 at this commit
+title: Complete evaluator e1: smoke-v1 manifest, compare/harness rules, per-board budget, baselines; approve e1 at afba448
 author: referee
 status: open
 problem: The e1 RFC (comms/rfc/2026-10-07-evaluator-e1.md, item c) left compare.py, suite manifests and the
-  Freerouting smoke baseline for the next referee task. They are built (pcb-hju, commits dc5d5db, 83ac020 and
-  the commit adding this RFC). Building them settled details the e1 draft did not fix, and raised three questions only the
+  Freerouting smoke baseline for the next referee task. They are built (pcb-hju, commits dc5d5db, 83ac020,
+  afba448). Building them settled details the e1 draft did not fix, and raised three questions only the
   human can answer (budget, initial champion, promotion before a dev suite exists).
   Evidence:
   - `uv run pytest eval/tests` -> 135 passed (about 105 s). Canary gate before each run: 17/17, 0 false positives.
@@ -29,21 +29,25 @@ problem: The e1 RFC (comms/rfc/2026-10-07-evaluator-e1.md, item c) left compare.
     board text): sonde_xilinx (a "GND" text), flat_hierarchy ("1=>>" texts). KiCad 9.0.8 reports such a
     net-vs-netless contact as `shorting_items` when it visits the text first and as `clearance` (actual 0)
     otherwise. Two Freerouting runs with identical copper on flat_hierarchy got one of each, so counting
-    the type gave T1 = 1 vs 0 for the same board. T1 is now computed from the items' nets
+    the type gave T1 = 1 vs 0 for the same board (sonde_xilinx also flipped between runs). With the new rule
+    both flat_hierarchy files score T1 0, T2 0.953, T3 5 (KiCad's raw short count: 0 and 1). T1 is now computed from the items' nets
     (eval/metrics.py count_shorts): every contact between two different nets counts 1, and netless copper
     counts only when one netless item touches two or more nets (k nets -> k - 1 shorts, a bridge). A single
     net touching text is a T3 error either way and its track is pruned before T2. Tests:
-    eval/tests/test_metrics.py (both orders on a real KiCad run, a copper rectangle bridging nets, synthetic
-    reports). The canary gate is unchanged (17/17). Alternative: count every net-vs-netless contact as a
+    eval/tests/test_metrics.py (a track over copper text with the text first or last in the file, a copper
+    rectangle bridging two nets, both on real KiCad runs; synthetic reports for the either-type case). The canary gate is unchanged (17/17). Alternative: count every net-vs-netless contact as a
     short; that needs the "actual 0" parsed from clearance messages as the sole evidence of a T1 event.
   - Baselines on smoke-v1 (run by eval/run_suite.py, labelled informational until e1 exists;
     scoreboard/baselines/):
     FR_TABLE
 proposal:
-  1. Approve e1 = eval/ at the commit that adds this RFC (it supersedes d891a0d named in the e1 RFC, adding
-     compare.py, run_suite.py, suites/, baselines/, kicad_py.py and PROTOCOL.md §4-9). Human action: commit
-     eval/VERSION containing `e1 <sha of the commit adding this RFC>`; I then remove the DRAFT line of
-     eval/PROTOCOL.md and rerun both baselines so their status becomes "e1".
+  1. Approve e1 = the eval/ tree of commit afba448 (unchanged in later commits of this task; it supersedes
+     d891a0d named in the e1 RFC, adding compare.py, run_suite.py, suites/, baselines/, kicad_py.py,
+     PROTOCOL.md §4-9 and the T1 rule above). Human action: commit eval/VERSION containing
+     `e1 afba448`. I then make one release commit that changes no score: metrics.EVALUATOR "e1-draft" ->
+     "e1", PROTOCOL.md without its DRAFT line, report rows keep detail.shorts (raw KiCad count vs T1),
+     and publish.py labels a run "e1" only if its eval/ tree equals the release's (today it checks the
+     evaluator name only). Then I rerun both baselines so their status becomes "e1".
   2. Freeze smoke-v1 (sha256 above) as the smoke suite of e1.
   3. Per-board budget: smoke-v1 uses 300 s wall clock per board, one board at a time, on this machine
      (AMD, 32 threads, Debian 12; exact string in each run's meta.hardware). program.md has no per-board budget.

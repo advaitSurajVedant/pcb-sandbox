@@ -1,26 +1,30 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-Milestone M1: trustworthy evaluation. No number counts until the Referee's canaries all pass.
+Milestone M1: trustworthy evaluation. No number counts until the human approves evaluator e1 (eval/VERSION).
+Built (referee, not yet released): integrity, DRC, tier vector, 17/17 canaries with 0/5 false positives,
+compare.py, run_suite.py, smoke-v1 (14 KiCad demos), null and Freerouting baselines (Freerouting run lost).
 
 ## Results
-(none yet; only Referee reports go here)
+(none yet: e1 is not approved, so every number so far is informational)
 
 ## Risks
-- No evaluator yet, so any improvement claim is unverifiable.
-- No board set yet: the smoke suite needs about 20 boards across ladder levels L0 to L3.
-- Test-set leakage: agents can't see which public boards are held out; PCBWorld D3/PCBench are off-limits until
-  the RFC is answered.
-- L0-L2 boards are scarce (demos are L3+); pcb-0b8 (planted synthetic boards) addresses it after pcb-yoo.
+- e1 waits on the human; its RFC still has FR_* placeholders until pcb-hju's Freerouting run finishes.
+- smoke-v1 has 14 boards and no L0-L1 boards; no dev suite, so no promotions yet (pcb-yoo -> pcb-0b8 -> pcb-lp6).
+- The builder has not run yet; pcb-yoo (P0) blocks every board-set task.
+- Test-set leakage: PCBWorld D3/PCBench stay off-limits until pcb-tan's RFC is answered.
+- Long eval runs: a Bash background job dies with the session (2 Freerouting runs lost). A smoke run fits
+  in one session; the dev suite (~200 boards) won't, so it needs a detached CPU runner (RFC before pcb-lp6).
+- Commit d586259 added 18 empty read-only dotfiles at the repo root (.bashrc, .mcp.json, .gitmodules...),
+  which look like sandbox mount artifacts. Human: please check and git-ignore them.
 
-## Next (plan 2026-10-07 12:10; M1 measurement before anything else)
-- [referee] pcb-183 P0: eval/drc.py + eval/integrity.py with tests (T0, T1, T3).
-- [referee] pcb-cjx P1, blocked by pcb-183: eval/metrics.py tier vector + >= 10 canaries, all flagged; then
-  PROTOCOL.md draft + e1 release RFC.
-- [builder] pcb-yoo P0: board set v0 (>= 20 boards: KiCad demos + GitHub), strip script, data/manifest.jsonl,
-  smoke-candidates-v0.json. A shortfall of small boards is OK: record it and close.
-- [builder] pcb-0b8 P1, blocked by pcb-yoo: 30 planted-solution L0-L2 boards with program.md fab rules
-  (0.15/0.15 mm, via 0.3/0.6), with references DRC-clean by construction.
-- [human] pcb-tan: RFC comms/rfc/2026-10-07-test-set-exclusions.md (which sources hold test boards).
-- Later: Freerouting baseline runner (DSN export, time cap, SES import) once board set v0 and pcb-183 land.
-- Facts: KiCad 9.0.8 system install; 19 routed demo boards in /usr/share/kicad/demos; DRC CLI has no zone refill.
+## Next (plan 2026-10-07 13:51, cycle 20261007-1351-c1)
+- [referee] pcb-hju P0, reopened: rerun Freerouting smoke-v1 inside one session (about 20 min), publish, compare
+  null vs Freerouting, fill the FR_* placeholders in comms/rfc/2026-10-07-e1-suites-compare-baselines.md.
+- [builder] pcb-yoo P0: board set v0, at least 20 boards. Notes now require removing teardrop zones and
+  three checks per board: eval.sexpr parses it, integrity(input, reference) ok, metrics clean_pass.
+  pcb-vwi is merged into it.
+- [builder] pcb-0b8 P1, after pcb-yoo: 30 planted L0-L2 boards; then [referee] pcb-lp6: dev.json + smoke-v2.
+- [human] decide comms/rfc/2026-10-07-e1-suites-compare-baselines.md (e1 at afba448, 300 s budget, champion)
+  once its placeholders are filled; it supersedes the first e1 RFC (pcb-cw4). Also pcb-tan (test-set exclusions).
+- Facts: KiCad 9.0.8; kicad-cli caps DRC at 199/type and 499 unconnected (e1 counts exactly); no zone refill.

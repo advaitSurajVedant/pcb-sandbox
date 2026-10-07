@@ -1,6 +1,6 @@
 title: Approve evaluator release e1 (tier vector + canary gate) by committing eval/VERSION
 author: referee
-status: open
+status: superseded by comms/rfc/2026-10-07-e1-suites-compare-baselines.md (lead, 2026-10-07)
 problem: No result counts until an evaluator release exists (STATUS.md, M1). The per-board metric and the
   canary gate are now built and pass (pcb-cjx):
   - `uv run python -m eval.run_canaries` -> {"total": 17, "flagged": 17, "missed": [], "controls": 5,
