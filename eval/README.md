@@ -1,11 +1,12 @@
 # eval/ (referee-owned)
 Evaluation harness: drc.py, integrity.py, metrics.py, compare.py, run_suite.py, canaries/, suites/, baselines/, tests/.
-PROTOCOL.md and VERSION appear when the first evaluator release is approved. Until then no result counts.
+Evaluator e1 is in force (eval/VERSION, human-owned; release commit in eval/RELEASES; rules in PROTOCOL.md).
+A run counts only if its eval/ tree equals the release commit's (`eval/baselines/publish.py` status).
 
 **Zone fills:** kicad-cli 9.0.8 DRC uses the zone fills stored in the file and does not refill them
 (stripping the fills on ecc83-pp gives 6 unconnected items; `test_stored_zone_fills_are_used`).
 
-Run everything: `tools/q uv run pytest eval/tests` (135 tests, about 105 s; needs tools/kicad-cli, KiCad 9.0.8 Python, Freerouting).
+Run everything: `tools/q uv run pytest eval/tests` (142 tests, about 105 s; needs tools/kicad-cli, KiCad 9.0.8 Python, Freerouting).
 Canary gate: `tools/q uv run python -m eval.run_canaries` (one JSON line, exit 0 only if all pass, about 40 s).
 
 ## eval/drc.py: T1 shorts, T2 unconnected, T3 DRC errors

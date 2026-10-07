@@ -1,4 +1,4 @@
-# Evaluation protocol: evaluator e1 (DRAFT, not in force until eval/VERSION exists)
+# Evaluation protocol: evaluator e1
 
 Owner: referee. Changes only by RFC in comms/rfc/ approved by the human; every change bumps the version (e2, ...)
 and triggers re-scoring of all champions (docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md §11.5).
@@ -8,7 +8,13 @@ Only reports produced under this protocol count as results.
 - Tools: `tools/kicad-cli` (KiCad 9.0.8; a different version is a protocol change), Python stdlib only.
 - KiCad's Python (`/usr/bin/python3` with pcbnew 9.0.8) only to build suite cases and in the baseline adapter.
 - Code: eval/{sexpr,drc,integrity,geom,metrics,compare,run_suite,kicad_py}.py, eval/suites/, eval/canaries/,
-  eval/run_canaries.py, eval/baselines/, at the commit named in eval/VERSION. Every report records that commit and the sha256 of each scored file.
+  eval/run_canaries.py, eval/baselines/, as of the release commit recorded in eval/RELEASES. eval/VERSION
+  (human-owned) names the evaluator in force. The human approved the eval/ tree of afba448 (RFC
+  comms/rfc/2026-10-07-e1-suites-compare-baselines.md); the release commit differs from it only by
+  score-neutral changes (evaluator name "e1", this header, report rows keep `detail.shorts`, the release
+  check below). A result counts as e1 only if its run's eval/ tree equals the release commit's, apart from
+  VERSION and RELEASES (`eval/baselines/publish.py` status); any other change to eval/ needs a new release
+  by RFC. Every report records the run's commit and the sha256 of each scored file.
 - DRC: `kicad-cli pcb drc --format json --severity-all --severity-exclusions --all-track-errors --units mm`,
   always under the input's project files (`rules_from=input`) plus the severity policy `metrics.POLICY`.
 - Tier definitions, policy, own checks, cap handling and the copy check: eval/README.md "eval/metrics.py".

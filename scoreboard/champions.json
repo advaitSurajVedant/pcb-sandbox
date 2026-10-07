@@ -1,0 +1,21 @@
+{
+ "evaluator": "e1",
+ "release_commit": "9b30057b0ffdb90f5a04f0ceb9012db9597716ce",
+ "decided_by": "comms/rfc/2026-10-07-e1-suites-compare-baselines.md item 4 (accepted by the human 2026-10-07)",
+ "default": {"champion": "null-router", "reference_baseline": "freerouting-2.4.1",
+             "note": "initial champion for every suite until a promote decision on that suite"},
+ "suites": {
+  "smoke-v1": {
+   "suite": "smoke",
+   "suite_sha256": "cd725e12eca2c9f453d8c64cc3417a3e4eacd73ca9dbe90df16c81263d3d69ad",
+   "champion": "null-router",
+   "champion_spec": "eval/baselines/null.json",
+   "champion_results": "scoreboard/baselines/null-router-smoke-v1.json",
+   "reference_baseline": "freerouting-2.4.1",
+   "reference_spec": "eval/baselines/freerouting.json",
+   "reference_results": "scoreboard/baselines/freerouting-2.4.1-smoke-v1.json",
+   "since": "2026-10-07",
+   "note": "smoke may only reject or be inconclusive (PROTOCOL §6); promotion needs a dev suite"
+  }
+ }
+}

@@ -1,0 +1,5 @@
+# Evaluator releases (referee-owned). One line per release: <evaluator> <release commit> <approved commit> <RFC>.
+# eval/baselines/publish.py labels a run with <evaluator> only if its eval/ tree equals the release commit's,
+# ignoring eval/VERSION and this file. The approved commit is the tree the human accepted; the release commit
+# differs from it only by score-neutral changes (see eval/PROTOCOL.md §1).
+e1 9b30057b0ffdb90f5a04f0ceb9012db9597716ce afba448e4e1ac9218465b9e52e97d053d0fd869b comms/rfc/2026-10-07-e1-suites-compare-baselines.md
