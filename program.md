@@ -10,11 +10,11 @@ Only DRC-legal copper counts as a completed connection. Changes to this section 
 - Freerouting 2.4.x through tools/freerouting (bundled Java 25 runtime, headless), always with a time cap.
 - Machine: Debian 12, AMD GPU (ROCm). PyTorch ROCm wheels at the learning milestone, not before.
 - Units mm, KiCad board coordinates (y down). One ADR per convention in docs/decisions/.
-- Default fab rule set for synthetic boards: TODO (for example 0.15 mm track and clearance, via 0.3/0.6 mm).
+- Default fab rule set for synthetic boards: 0.15 mm track width and clearance; vias 0.3 mm drill / 0.6 mm diameter.
 
 ## Budgets
 - Per role run: turns lead 40, referee 60, builder 60 (tools/cycle.py); wall clock 90 min.
-- Unattended cycles: TODO per day (start with 2 and read tools/token_report.py before raising it).
+- Unattended cycles: 2 per day (read tools/token_report.py before raising it).
 - GPU: one job at a time (PCB_MAX_GPU_JOBS) until a Trainer role exists.
 - Pause everything: create a file named STOP in the repo root.
 
