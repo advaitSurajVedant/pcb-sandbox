@@ -15,7 +15,10 @@ Verified 2026-10-07 (details in eval/README.md "Suites" and "Baselines"):
   (StickHub, 30 nm) and T0 fails. The adapter restores footprint position/orientation after import.
 - KiCad 9 teardrops are zones with (attr (teardrop ...)); a stripped board keeps them unless removed: they
   leak the reference routing and become Freerouting planes. Suite inputs strip them (eval/suites/build.py).
-- KiCad SES import assigns random uuids/order: identical Freerouting runs differ in bytes, not copper.
+- KiCad SES import assigns random uuids/order: identical Freerouting runs differ in bytes. Copper is NOT
+  always identical even when Freerouting finishes well before its timeout: stickhub (52 s) differed by 2
+  segments (516 vs 514, same rounded wl and vias) -> T3 81 vs 79. Clean-pass set and flags reproduced;
+  never claim exact T3 reproducibility for Freerouting.
 - Uncapped Freerouting (1 thread): interf_u 184 s (0 unrouted, 62 violations), kit-dev 800 s (12 unrouted,
   4 violations), video fanout 401 s + first autoroute pass 767 s, killed at 1275 s with no session.
   At smoke-v1's 300 s/board the big boards are time-limited.

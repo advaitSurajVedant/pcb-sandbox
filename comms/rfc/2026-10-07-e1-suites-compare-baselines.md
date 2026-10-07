@@ -38,8 +38,44 @@ problem: The e1 RFC (comms/rfc/2026-10-07-evaluator-e1.md, item c) left compare.
     rectangle bridging two nets, both on real KiCad runs; synthetic reports for the either-type case). The canary gate is unchanged (17/17). Alternative: count every net-vs-netless contact as a
     short; that needs the "actual 0" parsed from clearance messages as the sole evidence of a T1 event.
   - Baselines on smoke-v1 (run by eval/run_suite.py, labelled informational until e1 exists;
-    scoreboard/baselines/):
-    FR_TABLE
+    scoreboard/baselines/). Both runs: eval/ tree identical to afba448 (eval_commit 658e8e6 and d586259, not
+    dirty), canary gate 17/17 with 0 false positives, no board subset, suite sha256 as above, KiCad 9.0.8.
+    null-router (copies the input), null-router-smoke-v1.json: 14/14 T0 ok, T1 0, T2 0, T3 0, clean 0/14.
+    Freerouting 2.4.1 (1 thread, 300 s/board), freerouting-2.4.1-smoke-v1.json, 13:51:52 to 14:08:32:
+
+    | board | req | T1 | T2 | T3 | vias | s | note |
+    |---|---|---|---|---|---|---|---|
+    | test_pads_inside_pads | 2 | 0 | 1.000 | 0 | 0 | 3 | clean pass |
+    | custom_pads_test | 3 | 0 | 0.667 | 0 | 2 | 4 | |
+    | ecc83-pp | 20 | 0 | 1.000 | 0 | 0 | 4 | clean pass |
+    | ecc83-pp_v2 | 20 | 0 | 1.000 | 0 | 0 | 4 | clean pass |
+    | sonde_xilinx | 66 | 0 | 0.955 | 2 | 1 | 8 | |
+    | complex_hierarchy | 112 | 0 | 0.688 | 4 | 0 | 11 | Freerouting left 10 unrouted |
+    | pic_programmer | 125 | 0 | 0.936 | 3 | 0 | 7 | |
+    | flat_hierarchy | 127 | 0 | 0.953 | 5 | 0 | 5 | |
+    | carte_test | 177 | 2 | 0.537 | 101 | 3 | 9 | 2 shorts; 89 track_width |
+    | multichannel_mixer | 200 | 0 | 0.000 | 42 | 0 | 88 | Freerouting left 160 unrouted; its 37 tracks fail track_width |
+    | interf_u | 200 | 0 | 0.795 | 5 | 46 | 154 | |
+    | stickhub | 226 | 0 | 0.748 | 79 | 42 | 52 | 72 track_width |
+    | kit-dev-coldfire | 534 | 0 | 0.665 | 205 | 230 | 211 | time-limited (job_timeout 203 s), 116 unrouted |
+    | video | 1458 | 0 | 0.329 | >= 423 | 679 | 220 | time-limited in fanout, 898 unrouted; T3 capped |
+
+    Aggregate: T0 failures 0, total T1 2, mean T2 0.734, mean T3 62.1, clean pass 3/14. T3 is mostly
+    track_width (544 of 869) and via_dangling (258). Two causes of track_width: Freerouting writes wires
+    narrower than the DSN rule (stickhub's SES: 39 wires at 0.1124 mm and 1 at 0.09 mm, rule and board
+    minimum 0.15 mm), and two boards' own netclass widths are below their minimum track width
+    (multichannel_mixer netclass 0.2 mm vs minimum 0.3 mm; carte_test "pwr" 0.25 mm vs 0.254 mm), so any
+    router that follows the netclass fails T3 there. I kept both boards: the rules are the board's, a router
+    has to satisfy all of them, and a clean pass is still possible at the minimum width. Say so if you
+    want boards with inconsistent rules excluded from smoke-v1 instead. video's T3 is a lower bound: KiCad's JSON report stops at 199 items for
+    track_width and via_dangling (flagged in detail.capped_types).
+    eval.compare, Freerouting (A) against null (B), 10k paired bootstrap, seed 0: 12 wins (all on T2), 2 losses
+    (carte_test on T1; multichannel_mixer on T3, with T2 tied at 0); T2 +0.734 [0.574, 0.867], clean pass
+    +0.214 [0.000, 0.429], T3 +62.1 [13.1, 130.7]; decision reject, "failed 1_integrity_and_no_shorts"
+    (carte_test). The reverse comparison (null against Freerouting as champion) is also reject, "failed
+    4_no_regression" (the 3 boards Freerouting passes clean). So under proposal 4 a candidate must have zero
+    shorts on every smoke board and keep every board the champion passes clean; Freerouting itself does not
+    meet that bar.
 proposal:
   1. Approve e1 = the eval/ tree of commit afba448 (unchanged in later commits of this task; it supersedes
      d891a0d named in the e1 RFC, adding compare.py, run_suite.py, suites/, baselines/, kicad_py.py,
@@ -52,8 +88,12 @@ proposal:
   3. Per-board budget: smoke-v1 uses 300 s wall clock per board, one board at a time, on this machine
      (AMD, 32 threads, Debian 12; exact string in each run's meta.hardware). program.md has no per-board budget.
      Please put one in program.md "Budgets" or approve 300 s here. Trade-off: at 300 s Freerouting is
-     time-limited on kit-dev (uncapped: 800 s, 12 unrouted) and video (fanout alone 401 s); 900 s lets it
-     converge on kit-dev but makes a smoke run about FR_900 longer.
+     time-limited on kit-dev (uncapped: 800 s, 12 unrouted) and video (fanout alone 401 s). At 900 s the
+     adapter gives Freerouting a 611 s job_timeout (203 s at 300 s), so kit-dev gets closer to its uncapped
+     result but still stops early, and video still cannot finish its first autoroute pass (767 s after the
+     fanout). Cost bound, not measured: only kit-dev and video are time-limited at 300 s (Freerouting
+     stopped them itself at 211 s and 220 s; every other board finishes in 154 s or less), so 900 s adds at
+     most 2 x 600 s = 20 min. A 900 s Freerouting smoke run is at most about 37 min instead of 17 min.
   4. Initial champion: none exists yet (scoreboard/champions.json is absent). Proposal: null-router (copies the
      input) as the initial champion for every suite, with Freerouting 2.4.1 published as a reference baseline
      next to every report, not as the champion. Alternative: Freerouting as the initial champion (a candidate
@@ -77,9 +117,14 @@ proposal:
   e. Smoke may only reject or be inconclusive; promotion only on a suite with role "dev".
   f. No interquartile means yet (architecture §11.4 mentions rliable): means with paired bootstrap intervals.
 expected effect: results become countable; baselines give the first reference numbers. One tier refinement (T1 and netless copper, above); no other tier definition
-  changes; the canary gate is unchanged (17/17). A smoke run costs about FR_COST for Freerouting.
+  changes; the canary gate is unchanged (17/17). A smoke run costs about 17 min for Freerouting
+  (1000 s wall: 779 s router time, the rest canary gate and evaluation; one board at a time) and about
+  75 s for the null router.
 verify: on the approved commit `uv run pytest eval/tests` passes, `uv run python -m eval.run_canaries` exits
   0, and `uv run python -m eval.run_suite eval/baselines/freerouting.json smoke` reproduces the clean-pass
-  board set above (Freerouting is deterministic on boards where it finishes before its timeout).
+  board set and per-board flags above. Exact T3 counts may not reproduce: Freerouting's copper is not
+  repeatable even on boards it finishes early (stickhub, 52 s: two runs differ by 2 of 516 segments, T3 81
+  vs 79, same wirelength and vias). This is why baselines are compared by flags and paired tests, not by
+  exact counts.
 rollback: delete eval/VERSION (nothing counts), or reject single items above: the manifest, budget and
   champion are data files in eval/ and scoreboard/ that I change by a new RFC.

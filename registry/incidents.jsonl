@@ -13,3 +13,4 @@
 {"ts": "2026-10-07T14:00:02", "cycle": "20261007-1351-c1", "role": "builder", "path": ".pytest_cache/README.md", "git_status": "??", "action": "moved to runs/quarantine/20261007-1351-c1/.pytest_cache/README.md"}
 {"ts": "2026-10-07T14:00:02", "cycle": "20261007-1351-c1", "role": "builder", "path": ".pytest_cache/v/cache/lastfailed", "git_status": "??", "action": "moved to runs/quarantine/20261007-1351-c1/.pytest_cache/v/cache/lastfailed"}
 {"ts": "2026-10-07T14:00:02", "cycle": "20261007-1351-c1", "role": "builder", "path": ".pytest_cache/v/cache/nodeids", "git_status": "??", "action": "moved to runs/quarantine/20261007-1351-c1/.pytest_cache/v/cache/nodeids"}
+{"ts": "2026-10-07T14:10:11", "cycle": "20261007-1351-c1", "role": "referee", "path": ".beads.gate.lock", "git_status": "!!", "action": "moved to runs/quarantine/20261007-1351-c1/.beads.gate.lock"}

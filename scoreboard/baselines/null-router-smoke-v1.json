@@ -1,7 +1,7 @@
 {
  "id": "null-router-smoke-v1",
  "status": "informational (no evaluator release: eval/VERSION missing)",
- "summary_sha256": "ddc6fef124d667819dfb35b622dba8f8ee6fbf5e1d6d5ef996d193023ade306c",
+ "summary_sha256": "a60decd71dc08fbc3765c30ffaf97228ab63f020960e6cb920200b633d79d3c5",
  "meta": {
   "candidate": "null-router",
   "spec": {
@@ -25,7 +25,7 @@
   "suite_role": "smoke",
   "suite_sha256": "cd725e12eca2c9f453d8c64cc3417a3e4eacd73ca9dbe90df16c81263d3d69ad",
   "evaluator": "e1-draft",
-  "eval_commit": "83ac0201f568af27b698c698611c11a6fead3a99",
+  "eval_commit": "658e8e6749363ff5721cb76f02277e95dfc44215",
   "budget": {
    "wall_s_per_board": 300,
    "seeds_if_stochastic": 3,
@@ -35,14 +35,14 @@
   "seeds": [
    0
   ],
-  "started": "2026-10-07T13:33:17",
+  "started": "2026-10-07T13:50:39",
   "canary_gate": {
    "total": 17,
    "flagged": 17,
    "false_positives": []
   },
   "kicad_version": "9.0.8",
-  "finished": "2026-10-07T13:34:31"
+  "finished": "2026-10-07T13:51:52"
  },
  "aggregate": {
   "n": 14,

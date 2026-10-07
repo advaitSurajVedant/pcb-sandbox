@@ -1,0 +1,1028 @@
+{
+ "id": "freerouting-2.4.1-smoke-v1",
+ "status": "informational (no evaluator release: eval/VERSION missing)",
+ "summary_sha256": "7cbf9e89d2c425a0f65fba6e17f8a4741109bd4959d5e235c6f0951b1bdfc8e0",
+ "meta": {
+  "candidate": "freerouting-2.4.1",
+  "spec": {
+   "id": "freerouting-2.4.1",
+   "command": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "eval.baselines.freerouting",
+    "{input}",
+    "{output}",
+    "--budget",
+    "{budget_s}",
+    "--seed",
+    "{seed}"
+   ],
+   "seeds": [
+    0
+   ],
+   "deterministic": "when Freerouting finishes before its job_timeout",
+   "note": "Freerouting 2.4.1 via tools/freerouting, 1 thread, default router settings; hard limit = budget minus a 15% (>= 20 s) reserve for the KiCad SES import, zone refill and save; job_timeout 20% (>= 15 s) before that (eval/baselines/freerouting.py plan())"
+  },
+  "suite": "smoke",
+  "suite_version": "smoke-v1",
+  "suite_role": "smoke",
+  "suite_sha256": "cd725e12eca2c9f453d8c64cc3417a3e4eacd73ca9dbe90df16c81263d3d69ad",
+  "evaluator": "e1-draft",
+  "eval_commit": "d586259468e76ea99e061206a232a21275005033",
+  "budget": {
+   "wall_s_per_board": 300,
+   "seeds_if_stochastic": 3,
+   "note": "same for champion and candidate; one board at a time on the referee machine"
+  },
+  "hardware": "AMD Ryzen 9 7950X 16-Core Processor; 32 threads; 61 GiB; Linux 6.1.0-21-amd64",
+  "seeds": [
+   0
+  ],
+  "started": "2026-10-07T13:51:52",
+  "canary_gate": {
+   "total": 17,
+   "flagged": 17,
+   "false_positives": []
+  },
+  "kicad_version": "9.0.8",
+  "finished": "2026-10-07T14:08:32"
+ },
+ "aggregate": {
+  "n": 14,
+  "clean_pass_rate": 0.21428571428571427,
+  "mean_T2": 0.7335932174725349,
+  "total_T1": 2.0,
+  "T1_unmeasured": 0,
+  "T0_failures": 0,
+  "mean_T3": 62.07142857142857,
+  "T3_unmeasured": 0,
+  "median_wl_ratio": 0.9072275,
+  "total_vias": 1003.0
+ },
+ "boards": [
+  {
+   "board": "test_pads_inside_pads",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 3.17,
+   "input_sha256": "0a04fca2f6921d698d8103dd54ac43103b69639340e3ae566955ff138f62c0e7",
+   "routed_sha256": "51d07855f3b0cd53cbd75b202692c8223e1ea0c65389b4a33b9001e966575ed5",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/test_pads_inside_pads/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/test_pads_inside_pads/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 0,
+    "T2_legal_completion": 1.0,
+    "T3_drc_errors": 0,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 1.269406,
+    "T5_vias": 0,
+    "T5_runtime_s": 3.17,
+    "clean_pass": true,
+    "flags": []
+   },
+   "detail": {
+    "required": 2,
+    "unconnected_legal": 0,
+    "error_types": {},
+    "deleted_copper": 0,
+    "stripped_zone_fills": 0,
+    "prune_rounds": 0,
+    "capped_types": [],
+    "copy_similarity": 0.0,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 68.5162,
+    "hpwl_mm": 53.975,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.11,
+    "freerouting_cap_s": 254.9,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 2.92,
+    "fr_final": {
+     "score": 833.33,
+     "unrouted": 0,
+     "violations": 10
+    },
+    "import": {
+     "footprints_restored": 4,
+     "footprints_flipped": 0,
+     "zones_filled": 0
+    },
+    "output": "routed",
+    "total_s": 3.14
+   }
+  },
+  {
+   "board": "custom_pads_test",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 3.57,
+   "input_sha256": "71442792313d50413bb7c7b11e07589c388e76a1d7161412d7e47051b96b891f",
+   "routed_sha256": "927c7f7f9607c46cb2deb4b6f8047c368993cf15eb2be3ff6a393de3382d3258",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/custom_pads_test/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/custom_pads_test/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.6666666666666667,
+    "T3_drc_errors": 0,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 0.504547,
+    "T5_vias": 2,
+    "T5_runtime_s": 3.57,
+    "clean_pass": false,
+    "flags": [
+     "T2"
+    ]
+   },
+   "detail": {
+    "required": 3,
+    "unconnected_legal": 1,
+    "error_types": {},
+    "deleted_copper": 0,
+    "stripped_zone_fills": 0,
+    "prune_rounds": 0,
+    "capped_types": [],
+    "copy_similarity": 0.0,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 70.686,
+    "hpwl_mm": 140.098,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.11,
+    "freerouting_cap_s": 254.9,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 2.97,
+    "fr_final": {
+     "score": 849.99,
+     "unrouted": 0,
+     "violations": 3
+    },
+    "import": {
+     "footprints_restored": 5,
+     "footprints_flipped": 0,
+     "zones_filled": 1
+    },
+    "output": "routed",
+    "total_s": 3.53
+   }
+  },
+  {
+   "board": "ecc83-pp",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 3.52,
+   "input_sha256": "cbe47b93a84773883c4959a1a0bffaa3be53bc1297d09ca253e981a6395c3b83",
+   "routed_sha256": "a435e982106ea1a72cb8cd26af107ca868c48389e85d9c08c7a3ee6c1abfa8f7",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/ecc83-pp/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/ecc83-pp/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 0,
+    "T2_legal_completion": 1.0,
+    "T3_drc_errors": 0,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 0.666141,
+    "T5_vias": 0,
+    "T5_runtime_s": 3.52,
+    "clean_pass": true,
+    "flags": []
+   },
+   "detail": {
+    "required": 20,
+    "unconnected_legal": 0,
+    "error_types": {},
+    "deleted_copper": 0,
+    "stripped_zone_fills": 0,
+    "prune_rounds": 0,
+    "capped_types": [],
+    "copy_similarity": 0.0,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 161.8736,
+    "hpwl_mm": 243.002,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.11,
+    "freerouting_cap_s": 254.9,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 2.92,
+    "fr_final": {
+     "score": 1000.0,
+     "unrouted": 0,
+     "violations": 0
+    },
+    "import": {
+     "footprints_restored": 15,
+     "footprints_flipped": 0,
+     "zones_filled": 1
+    },
+    "output": "routed",
+    "total_s": 3.47
+   }
+  },
+  {
+   "board": "ecc83-pp_v2",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 3.52,
+   "input_sha256": "8752e1c19f24847bd46f08a4490590f484f25a9d715709325914d940f0fc5624",
+   "routed_sha256": "bb4bb51247f1076fcb6ca97c4bbe60bb1cecc438693ba94d7ebd67a80adec79b",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/ecc83-pp_v2/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/ecc83-pp_v2/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 0,
+    "T2_legal_completion": 1.0,
+    "T3_drc_errors": 0,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 0.692948,
+    "T5_vias": 0,
+    "T5_runtime_s": 3.52,
+    "clean_pass": true,
+    "flags": []
+   },
+   "detail": {
+    "required": 20,
+    "unconnected_legal": 0,
+    "error_types": {},
+    "deleted_copper": 0,
+    "stripped_zone_fills": 0,
+    "prune_rounds": 0,
+    "capped_types": [],
+    "copy_similarity": 0.0,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 164.2079,
+    "hpwl_mm": 236.97,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.11,
+    "freerouting_cap_s": 254.9,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 2.92,
+    "fr_final": {
+     "score": 771.42,
+     "unrouted": 0,
+     "violations": 24
+    },
+    "import": {
+     "footprints_restored": 15,
+     "footprints_flipped": 0,
+     "zones_filled": 1
+    },
+    "output": "routed",
+    "total_s": 3.46
+   }
+  },
+  {
+   "board": "sonde_xilinx",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 8.128,
+   "input_sha256": "4d9cf0c4810af5366bc9d857e8d9cb6317d2e5e27b44342d4ab2db416c3e2dcc",
+   "routed_sha256": "447d1991c6c1fda4a0fba66baa534fb501238b8c84a08981738f09371570e83c",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/sonde_xilinx/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/sonde_xilinx/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.9545454545454546,
+    "T3_drc_errors": 2,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 0.933449,
+    "T5_vias": 1,
+    "T5_runtime_s": 8.128,
+    "clean_pass": false,
+    "flags": [
+     "T2",
+     "T3"
+    ]
+   },
+   "detail": {
+    "required": 66,
+    "unconnected_legal": 3,
+    "error_types": {
+     "clearance": 1,
+     "shorting_items": 1
+    },
+    "deleted_copper": 3,
+    "stripped_zone_fills": 0,
+    "prune_rounds": 2,
+    "capped_types": [],
+    "copy_similarity": 0.0,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 578.9766,
+    "hpwl_mm": 620.255,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.16,
+    "freerouting_cap_s": 254.8,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 7.43,
+    "fr_final": {
+     "score": 898.5,
+     "unrouted": 0,
+     "violations": 34
+    },
+    "import": {
+     "footprints_restored": 25,
+     "footprints_flipped": 0,
+     "zones_filled": 1
+    },
+    "output": "routed",
+    "total_s": 8.08
+   }
+  },
+  {
+   "board": "pic_programmer",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 7.178,
+   "input_sha256": "11a77953fb69814499e084fd4d21d908f0481160bae96b9e5a8880bf61ba3f41",
+   "routed_sha256": "9f2249a6fd1dcd20c8b768c35caa13364f87f1a82848c927112421c86fe76dda",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/pic_programmer/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/pic_programmer/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.9359999999999999,
+    "T3_drc_errors": 3,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 1.005803,
+    "T5_vias": 0,
+    "T5_runtime_s": 7.178,
+    "clean_pass": false,
+    "flags": [
+     "T2",
+     "T3"
+    ]
+   },
+   "detail": {
+    "required": 125,
+    "unconnected_legal": 8,
+    "error_types": {
+     "clearance": 3
+    },
+    "deleted_copper": 12,
+    "stripped_zone_fills": 0,
+    "prune_rounds": 5,
+    "capped_types": [],
+    "copy_similarity": 0.0213,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 1497.8533,
+    "hpwl_mm": 1489.211,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.12,
+    "freerouting_cap_s": 254.9,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 6.43,
+    "import": {
+     "footprints_restored": 63,
+     "footprints_flipped": 0,
+     "zones_filled": 1
+    },
+    "output": "routed",
+    "total_s": 7.13
+   }
+  },
+  {
+   "board": "flat_hierarchy",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 4.672,
+   "input_sha256": "a7e2e1ae821586be4b79aca4d6eba1d4bbc6c4fd9ac35c1b281ca59d0658aae1",
+   "routed_sha256": "085398e5a7c1214e5bd8356b97aaa1fc8bd9c7aec7c074c50d555b8b31a310c7",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/flat_hierarchy/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/flat_hierarchy/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.952755905511811,
+    "T3_drc_errors": 5,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 0.969369,
+    "T5_vias": 0,
+    "T5_runtime_s": 4.672,
+    "clean_pass": false,
+    "flags": [
+     "T2",
+     "T3"
+    ]
+   },
+   "detail": {
+    "required": 127,
+    "unconnected_legal": 6,
+    "error_types": {
+     "clearance": 5
+    },
+    "deleted_copper": 17,
+    "stripped_zone_fills": 0,
+    "prune_rounds": 4,
+    "capped_types": [],
+    "copy_similarity": 0.0,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 1502.0127,
+    "hpwl_mm": 1549.474,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.12,
+    "freerouting_cap_s": 254.9,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 3.92,
+    "fr_final": {
+     "score": 1000.0,
+     "unrouted": 0,
+     "violations": 0
+    },
+    "import": {
+     "footprints_restored": 64,
+     "footprints_flipped": 0,
+     "zones_filled": 1
+    },
+    "output": "routed",
+    "total_s": 4.62
+   }
+  },
+  {
+   "board": "stickhub",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 52.363,
+   "input_sha256": "deb45a07309587807d432274588bd2e6d339908f18993b063f7dcafa227846b5",
+   "routed_sha256": "e5f63cbd80f336f007f8671dce8332c0c7c1ef719ed1594aad743cf9620671ed",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/stickhub/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/stickhub/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.747787610619469,
+    "T3_drc_errors": 79,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 1.087305,
+    "T5_vias": 42,
+    "T5_runtime_s": 52.363,
+    "clean_pass": false,
+    "flags": [
+     "T2",
+     "T3"
+    ]
+   },
+   "detail": {
+    "required": 226,
+    "unconnected_legal": 57,
+    "error_types": {
+     "solder_mask_bridge": 4,
+     "track_width": 72,
+     "via_dangling": 3
+    },
+    "deleted_copper": 145,
+    "stripped_zone_fills": 0,
+    "prune_rounds": 7,
+    "capped_types": [],
+    "copy_similarity": 0.0174,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 519.8092,
+    "hpwl_mm": 478.0711,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.13,
+    "freerouting_cap_s": 254.9,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 51.5,
+    "fr_final": {
+     "score": 958.44,
+     "unrouted": 7,
+     "violations": 13
+    },
+    "import": {
+     "footprints_restored": 94,
+     "footprints_flipped": 0,
+     "zones_filled": 5
+    },
+    "output": "routed",
+    "total_s": 52.32
+   }
+  },
+  {
+   "board": "complex_hierarchy",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 10.682,
+   "input_sha256": "96d7c41d3dcba82d0b15c3779896060ef09f5925aa9bf105ba6ad560278c7151",
+   "routed_sha256": "234665facdab4778a759bbeb085c51bdc19a62427388861f41c3179b70c00224",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/complex_hierarchy/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/complex_hierarchy/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.6875,
+    "T3_drc_errors": 4,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 0.899492,
+    "T5_vias": 0,
+    "T5_runtime_s": 10.682,
+    "clean_pass": false,
+    "flags": [
+     "T2",
+     "T3"
+    ]
+   },
+   "detail": {
+    "required": 112,
+    "unconnected_legal": 35,
+    "error_types": {
+     "starved_thermal": 4
+    },
+    "deleted_copper": 0,
+    "stripped_zone_fills": 1,
+    "prune_rounds": 1,
+    "capped_types": [],
+    "copy_similarity": 0.0165,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 1113.7379,
+    "hpwl_mm": 1238.185,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.12,
+    "freerouting_cap_s": 254.9,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 9.93,
+    "fr_final": {
+     "score": 911.5,
+     "unrouted": 10,
+     "violations": 0
+    },
+    "import": {
+     "footprints_restored": 68,
+     "footprints_flipped": 0,
+     "zones_filled": 1
+    },
+    "output": "routed",
+    "total_s": 10.64
+   }
+  },
+  {
+   "board": "multichannel_mixer",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 88.48,
+   "input_sha256": "58dfdaf42e8303303d2e3ccfde1513523b4fdecb064e13b6aa1961747c7c6453",
+   "routed_sha256": "43ea3a522c41c9303348fe905a0a3a39841544715e291a109ce9bb5e471c01e4",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/multichannel_mixer/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/multichannel_mixer/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.0,
+    "T3_drc_errors": 42,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 0.050383,
+    "T5_vias": 0,
+    "T5_runtime_s": 88.48,
+    "clean_pass": false,
+    "flags": [
+     "T2",
+     "T3"
+    ]
+   },
+   "detail": {
+    "required": 200,
+    "unconnected_legal": 200,
+    "error_types": {
+     "clearance": 3,
+     "starved_thermal": 2,
+     "track_width": 37
+    },
+    "deleted_copper": 37,
+    "stripped_zone_fills": 2,
+    "prune_rounds": 1,
+    "capped_types": [],
+    "copy_similarity": 0.0,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 104.6122,
+    "hpwl_mm": 2076.345,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.13,
+    "freerouting_cap_s": 254.9,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 87.47,
+    "fr_final": {
+     "score": 211.82,
+     "unrouted": 160,
+     "violations": 0
+    },
+    "import": {
+     "footprints_restored": 114,
+     "footprints_flipped": 0,
+     "zones_filled": 6
+    },
+    "output": "routed",
+    "total_s": 88.42
+   }
+  },
+  {
+   "board": "carte_test",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 9.179,
+   "input_sha256": "c7eba32ff919b6457e7fe0d5d9b436503c263488898e6c7ee8c8f852a4112bab",
+   "routed_sha256": "5929d777a3a656ba006b90a78390833e5b63f8c1f1d959501ee20b8dbda2b169",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/carte_test/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/carte_test/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 2,
+    "T2_legal_completion": 0.536723163841808,
+    "T3_drc_errors": 101,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 0.914963,
+    "T5_vias": 3,
+    "T5_runtime_s": 9.179,
+    "clean_pass": false,
+    "flags": [
+     "T1",
+     "T2",
+     "T3"
+    ]
+   },
+   "detail": {
+    "required": 177,
+    "unconnected_legal": 82,
+    "error_types": {
+     "clearance": 5,
+     "drill_out_of_range": 1,
+     "shorting_items": 2,
+     "starved_thermal": 3,
+     "track_width": 89,
+     "via_diameter": 1
+    },
+    "deleted_copper": 108,
+    "stripped_zone_fills": 1,
+    "prune_rounds": 4,
+    "capped_types": [],
+    "copy_similarity": 0.0,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 2319.5931,
+    "hpwl_mm": 2535.1765,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.12,
+    "freerouting_cap_s": 254.9,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 8.43,
+    "fr_final": {
+     "score": 994.38,
+     "unrouted": 1,
+     "violations": 0
+    },
+    "import": {
+     "footprints_restored": 42,
+     "footprints_flipped": 0,
+     "zones_filled": 1
+    },
+    "output": "routed",
+    "total_s": 9.14
+   }
+  },
+  {
+   "board": "interf_u",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 154.249,
+   "input_sha256": "aa5ceabde771e61e75a5d3ce5b672c145306dd7f95938de49d38921da47d014f",
+   "routed_sha256": "9496d041a8de7ba25f6eff0601f067230fa440f5d47f56c4e87e090b743407cd",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/interf_u/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/interf_u/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.795,
+    "T3_drc_errors": 5,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 1.046446,
+    "T5_vias": 46,
+    "T5_runtime_s": 154.249,
+    "clean_pass": false,
+    "flags": [
+     "T2",
+     "T3"
+    ]
+   },
+   "detail": {
+    "required": 200,
+    "unconnected_legal": 41,
+    "error_types": {
+     "starved_thermal": 5
+    },
+    "deleted_copper": 3,
+    "stripped_zone_fills": 1,
+    "prune_rounds": 3,
+    "capped_types": [],
+    "copy_similarity": 0.0,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 4577.2651,
+    "hpwl_mm": 4374.107,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.17,
+    "freerouting_cap_s": 254.8,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 153.48,
+    "fr_final": {
+     "score": 938.3,
+     "unrouted": 0,
+     "violations": 62
+    },
+    "import": {
+     "footprints_restored": 25,
+     "footprints_flipped": 0,
+     "zones_filled": 1
+    },
+    "output": "routed",
+    "total_s": 154.17
+   }
+  },
+  {
+   "board": "kit-dev-coldfire",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 211.021,
+   "input_sha256": "10f0878b6b8b78dc1d24f92a4cfa1bfd2d90a6f0b6604b18075ab40026374d6a",
+   "routed_sha256": "0763ef3f5117b4f67cb86186fb03266ad5ced6b374f81c02d4f170e134f3f75c",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/kit-dev-coldfire/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/kit-dev-coldfire/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.6647940074906367,
+    "T3_drc_errors": 205,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 0.483127,
+    "T5_vias": 230,
+    "T5_runtime_s": 211.021,
+    "clean_pass": false,
+    "flags": [
+     "T2",
+     "T3"
+    ]
+   },
+   "detail": {
+    "required": 534,
+    "unconnected_legal": 179,
+    "error_types": {
+     "shorting_items": 1,
+     "track_dangling": 1,
+     "track_width": 147,
+     "via_dangling": 56
+    },
+    "deleted_copper": 484,
+    "stripped_zone_fills": 0,
+    "prune_rounds": 21,
+    "capped_types": [],
+    "copy_similarity": 0.0,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 3831.5377,
+    "hpwl_mm": 7930.7105,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.14,
+    "freerouting_cap_s": 254.9,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 210.01,
+    "fr_final": {
+     "score": 784.09,
+     "unrouted": 116,
+     "violations": 4
+    },
+    "import": {
+     "footprints_restored": 160,
+     "footprints_flipped": 0,
+     "zones_filled": 3
+    },
+    "output": "routed",
+    "total_s": 210.95
+   }
+  },
+  {
+   "board": "video",
+   "seed": 0,
+   "status": "ok",
+   "runtime_s": 219.565,
+   "input_sha256": "916fd78698a653f1fdb6913d3e7b5bc3a790a94fca1af19a0fe4381999731d19",
+   "routed_sha256": "8ea5465ebc8d7de5173341705de572bda92c8aee17d099556385302691fa3904",
+   "tiers": {
+    "evaluator": "e1-draft",
+    "input": "/home/advait/pcb-sandbox/runs/suites/smoke/video/input.kicad_pcb",
+    "routed": "/home/advait/pcb-sandbox/runs/eval/freerouting-2.4.1/smoke/video/s0/routed.kicad_pcb",
+    "T0_integrity_ok": true,
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.3285322359396433,
+    "T3_drc_errors": 423,
+    "T4_constraint_violations": null,
+    "T5_wl_ratio": 0.112293,
+    "T5_vias": 679,
+    "T5_runtime_s": 219.565,
+    "clean_pass": false,
+    "flags": [
+     "T2",
+     "T3"
+    ]
+   },
+   "detail": {
+    "required": 1458,
+    "unconnected_legal": 979,
+    "error_types": {
+     "track_dangling": 25,
+     "track_width": 199,
+     "via_dangling": 199
+    },
+    "deleted_copper": 1931,
+    "stripped_zone_fills": 0,
+    "prune_rounds": 25,
+    "capped_types": [
+     "track_width",
+     "via_dangling"
+    ],
+    "copy_similarity": 0.0001,
+    "integrity": {
+     "n_diffs": 0,
+     "first_diffs": []
+    },
+    "kicad_version": "9.0.8",
+    "wirelength_mm": 3471.1432,
+    "hpwl_mm": 30911.5525,
+    "own_checks": []
+   },
+   "candidate_info": {
+    "baseline": "freerouting-2.4.1",
+    "threads": 1,
+    "seed": 0,
+    "budget_s": 300.0,
+    "export_s": 0.21,
+    "freerouting_cap_s": 254.8,
+    "job_timeout_s": 203,
+    "freerouting_exit": "ok",
+    "freerouting_s": 217.53,
+    "fr_final": {
+     "score": 383.83,
+     "unrouted": 898,
+     "violations": 8
+    },
+    "import": {
+     "footprints_restored": 189,
+     "footprints_flipped": 0,
+     "zones_filled": 2
+    },
+    "output": "routed",
+    "total_s": 219.5
+   }
+  }
+ ]
+}
