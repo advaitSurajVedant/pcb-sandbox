@@ -13,6 +13,10 @@ Verified 2026-10-07 on kicad-cli 9.0.8 (details in eval/README.md "Known behavio
   floating tracks also add 1 unconnected item; floating vias do not). metrics.POLICY forces dangling to error;
   eval_copper_outside_board covers off-board copper. 0 of 11 zero-error demos has dangling items.
 - Crossing tracks of two nets report `tracks_crossing`, not `shorting_items`: T1 counts both.
+- A net touching netless copper (copper text, graphic, pad without net) is `shorting_items` if KiCad visits
+  the netless item first, else `clearance` with "actual 0.0000 mm": order/thread dependent, so identical
+  copper got T1 0 vs 1 (flat_hierarchy). T1 = metrics.count_shorts (net-net contacts + netless bridges),
+  never the raw type count. Raw DRC types are not stable labels; classify from item nets (uuid lookup).
 - DRC uses the zone fills stored in the file and never refills, so fills count as copper for connectivity.
 - Project `drc_exclusions` had no effect in 12 key-format attempts; integrity rejects any change to them.
 - `rule_severities: ignore` removes a type from the JSON completely: always rules_from=input + POLICY.

@@ -1,0 +1,25 @@
+---
+name: freerouting-kicad-roundtrip
+description: Verified Freerouting 2.4.1 + KiCad 9.0.8 pcbnew round-trip behaviour (resave drops fields, job_timeout needs grace, SES import moves footprints and randomizes uuids, teardrop zones, large-board run times) that shapes suites, baselines and budgets
+metadata:
+  type: project
+---
+Verified 2026-10-07 (details in eval/README.md "Suites" and "Baselines"):
+- pcbnew SaveBoard of a raw demo drops `pcbplotparams/plotinvisibletext` and hidden `${REFERENCE}` texts
+  (StickHub logos): integrity T0 fails for any router saving through pcbnew. Suite cases are therefore a
+  KiCad resave of the source (eval/suites/build.py), done in a writable temp copy (else no .kicad_pro).
+- Freerouting `--router.job_timeout=HH:MM:SS` works (parsed to ISO PT..H..M..S), checked during fanout and
+  between autoroute passes (not inside one: video pass 767 s), then it saves the SES: 60 s -> exit at 70 s on
+  kit-dev. A 3 s grace before a hard kill lost the whole session.
+- KiCad SES import re-applies the session's placement, rounded to the DSN's 0.1 um: off-grid footprints move
+  (StickHub, 30 nm) and T0 fails. The adapter restores footprint position/orientation after import.
+- KiCad 9 teardrops are zones with (attr (teardrop ...)); a stripped board keeps them unless removed: they
+  leak the reference routing and become Freerouting planes. Suite inputs strip them (eval/suites/build.py).
+- KiCad SES import assigns random uuids/order: identical Freerouting runs differ in bytes, not copper.
+- Uncapped Freerouting (1 thread): interf_u 184 s (0 unrouted, 62 violations), kit-dev 800 s (12 unrouted,
+  4 violations), video fanout 401 s + first autoroute pass 767 s, killed at 1275 s with no session.
+  At smoke-v1's 300 s/board the big boards are time-limited.
+
+**Why:** these decide whether a baseline number reflects the router or the harness.
+**How to apply:** check before changing budgets, the Freerouting adapter, suite builds or the KiCad version;
+the per-board budget is still provisional until the human puts one in program.md. See [[kicad-cli-drc-quirks]].
