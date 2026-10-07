@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-07-builder-synth-planted-01",
+  "role": "builder",
+  "task": "pcb-0b8",
+  "hypothesis": "grid-A* planted routing under a conservative clearance model yields L0-L2 boards whose references are clean_pass",
+  "commit": "4e8131c+uncommitted",
+  "config": {"generator": "scripts/synth/planted.py", "grid_mm": 0.635, "levels": ["L0", "L1", "L2"], "n_per_level": 30, "seeds": "1..30"},
+  "dataset": "data/manifests/synth-v0.json",
+  "seeds": [1, 30],
+  "budget": {"wall_s": 5400, "gpu_h": 0},
+  "used": {"wall_s": 100, "gpu_h": 0},
+  "outputs": ["scripts/synth/planted.py", "data/manifests/synth-v0.json", "tests/test_synth.py"],
+  "informational_metrics": {"boards": 90, "reference_clean_pass": 90, "drc_failures": 0, "generation_failures_final": 0, "planted_vias_total": 31},
+  "status": "done"
+}
