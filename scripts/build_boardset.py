@@ -108,7 +108,10 @@ def main(demos: Path = DEMOS) -> dict:
         else:
             skipped.append({"id": slug(p), "reason": why})
     (ROOT / "data").mkdir(exist_ok=True)
-    (ROOT / "data" / "manifest.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    mp = ROOT / "data" / "manifest.jsonl"
+    keep = [json.loads(ln) for ln in mp.read_text().splitlines() if '"synth-planted-v0"' in ln] if mp.exists() else []
+    # generated rows come from scripts/synth/planted.py and are preserved
+    mp.write_text("".join(json.dumps(r) + "\n" for r in rows + keep))
     (ROOT / "data" / "manifests").mkdir(exist_ok=True)
     small = [r["id"] for r in rows if r["routable_nets"] <= 10]
     cand = {"name": "smoke-candidates-v0", "ids": [r["id"] for r in rows], "n_small_le10_nets": len(small),

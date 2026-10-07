@@ -20,7 +20,7 @@ from pathlib import Path
 from eval import drc, geom, integrity, sexpr
 from eval.sexpr import Q
 
-EVALUATOR = "e1-draft"
+EVALUATOR = "e1"
 # Types the evaluator always treats as errors, whatever the input project says. Floating copper
 # (track_dangling, via_dangling) is illegal copper here; unconnected_items must never be ignored or the
 # completion count would read 0.

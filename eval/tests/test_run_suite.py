@@ -33,6 +33,8 @@ def test_null_candidate_scores_unrouted(mini):
     assert r["status"] == "ok" and r["routed_sha256"] == r["input_sha256"]
     assert t["T0_integrity_ok"] and t["T1_shorts"] == 0 and t["T2_legal_completion"] == 0.0 and not t["clean_pass"]
     assert s["meta"]["canary_gate"].startswith("skipped") and s["aggregate"]["n"] == 1
+    # rows keep the raw KiCad short count next to the T1 detail (PROTOCOL §8)
+    assert t["detail"]["shorts"]["kicad_short_violations"] == 0
 
 
 def test_timeout_is_error_and_killed(mini):

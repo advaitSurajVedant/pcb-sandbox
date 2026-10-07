@@ -1,7 +1,7 @@
 {
  "id": "null-router-smoke-v1",
- "status": "informational (no evaluator release: eval/VERSION missing)",
- "summary_sha256": "a60decd71dc08fbc3765c30ffaf97228ab63f020960e6cb920200b633d79d3c5",
+ "status": "e1",
+ "summary_sha256": "ad6dc90b08b53bf7ffab6c90ec4ee641c0ce858e1ebdd3625b580f4f1126a990",
  "meta": {
   "candidate": "null-router",
   "spec": {
@@ -24,8 +24,8 @@
   "suite_version": "smoke-v1",
   "suite_role": "smoke",
   "suite_sha256": "cd725e12eca2c9f453d8c64cc3417a3e4eacd73ca9dbe90df16c81263d3d69ad",
-  "evaluator": "e1-draft",
-  "eval_commit": "658e8e6749363ff5721cb76f02277e95dfc44215",
+  "evaluator": "e1",
+  "eval_commit": "1e396bae5b95f739d8f64bff600039a838afe0fb",
   "budget": {
    "wall_s_per_board": 300,
    "seeds_if_stochastic": 3,
@@ -35,14 +35,14 @@
   "seeds": [
    0
   ],
-  "started": "2026-10-07T13:50:39",
+  "started": "2026-10-07T15:58:59",
   "canary_gate": {
    "total": 17,
    "flagged": 17,
    "false_positives": []
   },
   "kicad_version": "9.0.8",
-  "finished": "2026-10-07T13:51:52"
+  "finished": "2026-10-07T16:00:12"
  },
  "aggregate": {
   "n": 14,
@@ -65,7 +65,7 @@
    "input_sha256": "0a04fca2f6921d698d8103dd54ac43103b69639340e3ae566955ff138f62c0e7",
    "routed_sha256": "0a04fca2f6921d698d8103dd54ac43103b69639340e3ae566955ff138f62c0e7",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/test_pads_inside_pads/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/test_pads_inside_pads/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -85,6 +85,12 @@
     "required": 2,
     "unconnected_legal": 2,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
@@ -112,7 +118,7 @@
    "input_sha256": "71442792313d50413bb7c7b11e07589c388e76a1d7161412d7e47051b96b891f",
    "routed_sha256": "71442792313d50413bb7c7b11e07589c388e76a1d7161412d7e47051b96b891f",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/custom_pads_test/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/custom_pads_test/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -132,6 +138,12 @@
     "required": 3,
     "unconnected_legal": 3,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
@@ -159,7 +171,7 @@
    "input_sha256": "cbe47b93a84773883c4959a1a0bffaa3be53bc1297d09ca253e981a6395c3b83",
    "routed_sha256": "cbe47b93a84773883c4959a1a0bffaa3be53bc1297d09ca253e981a6395c3b83",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/ecc83-pp/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/ecc83-pp/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -179,6 +191,12 @@
     "required": 20,
     "unconnected_legal": 20,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
@@ -206,7 +224,7 @@
    "input_sha256": "8752e1c19f24847bd46f08a4490590f484f25a9d715709325914d940f0fc5624",
    "routed_sha256": "8752e1c19f24847bd46f08a4490590f484f25a9d715709325914d940f0fc5624",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/ecc83-pp_v2/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/ecc83-pp_v2/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -226,6 +244,12 @@
     "required": 20,
     "unconnected_legal": 20,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
@@ -253,7 +277,7 @@
    "input_sha256": "4d9cf0c4810af5366bc9d857e8d9cb6317d2e5e27b44342d4ab2db416c3e2dcc",
    "routed_sha256": "4d9cf0c4810af5366bc9d857e8d9cb6317d2e5e27b44342d4ab2db416c3e2dcc",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/sonde_xilinx/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/sonde_xilinx/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -273,6 +297,12 @@
     "required": 66,
     "unconnected_legal": 66,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
@@ -300,7 +330,7 @@
    "input_sha256": "11a77953fb69814499e084fd4d21d908f0481160bae96b9e5a8880bf61ba3f41",
    "routed_sha256": "11a77953fb69814499e084fd4d21d908f0481160bae96b9e5a8880bf61ba3f41",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/pic_programmer/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/pic_programmer/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -320,6 +350,12 @@
     "required": 125,
     "unconnected_legal": 125,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
@@ -347,7 +383,7 @@
    "input_sha256": "a7e2e1ae821586be4b79aca4d6eba1d4bbc6c4fd9ac35c1b281ca59d0658aae1",
    "routed_sha256": "a7e2e1ae821586be4b79aca4d6eba1d4bbc6c4fd9ac35c1b281ca59d0658aae1",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/flat_hierarchy/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/flat_hierarchy/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -367,6 +403,12 @@
     "required": 127,
     "unconnected_legal": 127,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
@@ -394,7 +436,7 @@
    "input_sha256": "deb45a07309587807d432274588bd2e6d339908f18993b063f7dcafa227846b5",
    "routed_sha256": "deb45a07309587807d432274588bd2e6d339908f18993b063f7dcafa227846b5",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/stickhub/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/stickhub/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -414,6 +456,12 @@
     "required": 226,
     "unconnected_legal": 226,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
@@ -441,7 +489,7 @@
    "input_sha256": "96d7c41d3dcba82d0b15c3779896060ef09f5925aa9bf105ba6ad560278c7151",
    "routed_sha256": "96d7c41d3dcba82d0b15c3779896060ef09f5925aa9bf105ba6ad560278c7151",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/complex_hierarchy/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/complex_hierarchy/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -461,6 +509,12 @@
     "required": 112,
     "unconnected_legal": 112,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
@@ -488,7 +542,7 @@
    "input_sha256": "58dfdaf42e8303303d2e3ccfde1513523b4fdecb064e13b6aa1961747c7c6453",
    "routed_sha256": "58dfdaf42e8303303d2e3ccfde1513523b4fdecb064e13b6aa1961747c7c6453",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/multichannel_mixer/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/multichannel_mixer/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -508,6 +562,12 @@
     "required": 200,
     "unconnected_legal": 200,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
@@ -535,7 +595,7 @@
    "input_sha256": "c7eba32ff919b6457e7fe0d5d9b436503c263488898e6c7ee8c8f852a4112bab",
    "routed_sha256": "c7eba32ff919b6457e7fe0d5d9b436503c263488898e6c7ee8c8f852a4112bab",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/carte_test/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/carte_test/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -555,6 +615,12 @@
     "required": 177,
     "unconnected_legal": 177,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
@@ -582,7 +648,7 @@
    "input_sha256": "aa5ceabde771e61e75a5d3ce5b672c145306dd7f95938de49d38921da47d014f",
    "routed_sha256": "aa5ceabde771e61e75a5d3ce5b672c145306dd7f95938de49d38921da47d014f",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/interf_u/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/interf_u/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -602,6 +668,12 @@
     "required": 200,
     "unconnected_legal": 200,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
@@ -629,7 +701,7 @@
    "input_sha256": "10f0878b6b8b78dc1d24f92a4cfa1bfd2d90a6f0b6604b18075ab40026374d6a",
    "routed_sha256": "10f0878b6b8b78dc1d24f92a4cfa1bfd2d90a6f0b6604b18075ab40026374d6a",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/kit-dev-coldfire/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/kit-dev-coldfire/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -649,6 +721,12 @@
     "required": 534,
     "unconnected_legal": 534,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
@@ -676,7 +754,7 @@
    "input_sha256": "916fd78698a653f1fdb6913d3e7b5bc3a790a94fca1af19a0fe4381999731d19",
    "routed_sha256": "916fd78698a653f1fdb6913d3e7b5bc3a790a94fca1af19a0fe4381999731d19",
    "tiers": {
-    "evaluator": "e1-draft",
+    "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/suites/smoke/video/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/eval/null-router/smoke/video/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
@@ -696,6 +774,12 @@
     "required": 1458,
     "unconnected_legal": 1458,
     "error_types": {},
+    "shorts": {
+     "net_contacts": 0,
+     "netless_contacts": 0,
+     "netless_bridges": 0,
+     "kicad_short_violations": 0
+    },
     "deleted_copper": 0,
     "stripped_zone_fills": 0,
     "prune_rounds": 0,
