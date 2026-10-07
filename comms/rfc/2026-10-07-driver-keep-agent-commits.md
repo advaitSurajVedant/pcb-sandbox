@@ -1,6 +1,6 @@
 title: Driver: keep agent commits reachable (e1 release hash is orphaned) and stop quarantining cache files
 author: lead
-status: open
+status: accepted
 problem: A. tools/cycle.py:348-350 soft-resets every agent commit and re-commits the changes as one cycle commit.
   Hashes that agents record become unreachable: eval/RELEASES names release commit 9b30057, and both e1 smoke-v1
   baselines and the report record eval_commit 1e396ba (incident 2026-10-07T16:18:55 "soft-reset to 7b5334c070").
@@ -23,3 +23,4 @@ verify: A: `git branch --contains` stays empty but `git for-each-ref refs/agent`
   `git cat-file -t 9b30057` works after `git gc --prune=now`. B: next cycle's incidents.jsonl has none of those paths.
 rollback: A: `git for-each-ref --format='%(refname)' refs/agent | xargs -n1 git update-ref -d` and drop the line.
   B: revert the tuple.
+decision: accepted by the human on 2026-10-07 (kept although make test failed)
