@@ -1,0 +1,489 @@
+#!/usr/bin/env bash
+# pcb: one command to run the PCB routing sandbox.
+#
+#   pcb               what's going on: running or not, the last steps, the plan, requests waiting for you
+#   pcb start         checks everything and fixes what it can (login, folder trust, program.md values), then
+#                     runs cycles in the background until 'pcb stop': at most the cycles per day set in
+#                     program.md, and plan usage limits are waited out. Keeps going when you close SSH;
+#                     after a reboot, run it again
+#   pcb start N       run N cycles back to back now (ignores the daily number), then stop
+#   pcb watch         live view of what the agent is doing (Ctrl-C leaves; the run keeps going)
+#   pcb stop          stop after the current step (pcb stop now: at once)
+#   pcb inbox         answer the agents' requests (packages, the evaluator release, setting changes)
+#   pcb chat [role]   talk to Claude yourself, or as lead/builder/referee; the session gets committed
+#   pcb log           the full run log
+#   pcb install       first time: copy this file to ~/pcb-sandbox/tools/pcb and put 'pcb' on your PATH
+#
+# One cycle = lead plans, builder works, referee checks, lead reviews (tools/cycle.py). Every step is a fresh
+# Claude Code session; the driver commits it and reverts anything that role wasn't allowed to touch.
+# Human-owned file: agents can't change tools/.
+set -uo pipefail
+
+ORIG_PATH="$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+if [[ -f "$(dirname "$SELF")/../CLAUDE.md" ]]; then ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
+else ROOT="${PCB_REPO:-$HOME/pcb-sandbox}"; fi
+CLAUDE="${PCB_CLAUDE_BIN:-claude}"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/pcb"   # outside the repo, where agents can't write
+SESSION="pcb-run"
+TMUX_CMD=(tmux -L "${PCB_TMUX_SOCKET:-pcb}")   # its own tmux server, separate from your sessions
+LOG="$ROOT/runs/logs/pcb-run.log"
+LOCK="$ROOT/runs/state/cycle.lock"       # held by tools/cycle.py while a cycle runs
+PCBLOCK="$STATE/pcb.lock"                # flock: one of {cycle, chat, applying answers} at a time
+USER="${USER:-$(id -un)}"
+mkdir -p "$STATE/decisions" "$STATE/done"
+
+if [[ -t 1 ]]; then B=$'\033[1m'; R=$'\033[31m'; Y=$'\033[33m'; D=$'\033[2m'; O=$'\033[0m'; else B=; R=; Y=; D=; O=; fi
+say()  { printf '%s\n' "$*"; }
+bold() { printf '\n%s%s%s\n' "$B" "$*" "$O"; }
+warn() { printf '%s%s%s\n' "$Y" "$*" "$O" >&2; }
+die()  { printf '%s%s%s\n' "$R" "$*" "$O" >&2; exit 1; }
+row()  { printf '  %-11s %s\n' "$1" "$2"; }
+ask()  { local a=""; read -r -p "$1 " a || true; printf '%s' "${a:-${2:-}}"; }   # ask "question [default]" default
+g()    { git -C "$ROOT" "$@"; }
+alive_pid() { local st; st="$(ps -o stat= -p "$1" 2> /dev/null)"; [[ -n "$st" && "$st" != Z* ]]; }   # zombies count as gone
+busy() { local p; p="$(cat "$LOCK" 2> /dev/null)"; [[ "$p" =~ ^[0-9]+$ ]] && alive_pid "$p"; }
+loop_alive() { "${TMUX_CMD[@]}" has-session -t "=$SESSION" 2> /dev/null; }
+take_lock() { exec 9> "$PCBLOCK" && flock -n 9; }
+wait_lock() { exec 9> "$PCBLOCK" && flock 9; }
+drop_lock() { flock -u 9 2> /dev/null; exec 9>&-; }
+setstate() { printf '%s\t%s\n' "$(date '+%F %T')" "$*" > "$STATE/loop.state"; say "[pcb $(date '+%H:%M')] $*"; }
+cap_per_day() {
+  local n; n="$(grep -m1 -oE 'Unattended cycles: *[0-9]+' "$ROOT/program.md" 2> /dev/null | grep -oE '[0-9]+$')"
+  echo "${n:-2}"
+}
+cycles() { [[ "$1" == 1 ]] && echo "1 cycle" || echo "$1 cycles"; }
+cycles_today() { local n; n="$(grep -c "^$(date +%F) " "$STATE/cycles.log" 2> /dev/null)"; echo "${n:-0}"; }
+claude_auth() { env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN "$CLAUDE" auth status 2> /dev/null; }
+trusted() {
+  [[ "$(jq -r --arg p "$ROOT" '.projects[$p].hasTrustDialogAccepted // false' "$HOME/.claude.json" 2> /dev/null)" == "true" ]]
+}
+current_step() {   # e.g. "builder step, 12 min" from the running claude -p process
+  local s; s="$(ps -eo etimes=,args= 2> /dev/null | awk '/ -p .*--agent [a-z]/ && !/awk/ {
+    for (i = 1; i <= NF; i++) if ($i == "--agent") { printf "%s step, %d min", $(i + 1), $1 / 60; exit } }')"
+  if [[ -z "$s" ]] && tail -n 1 "$LOG" 2> /dev/null | grep -q 'plan usage limit; sleeping'; then
+    s="paused until your plan's usage limit resets (it resumes by itself)"
+  fi
+  printf '%s' "${s:-between two steps}"
+}
+commit_human() { g add -A && { g diff --cached --quiet || g commit -q -m "human: $*"; }; }
+open_requests() { grep -l '^status: *open' "$ROOT"/comms/rfc/*.md 2> /dev/null | sort; }
+needs_human() {   # requests about human-owned things; the lead handles the rest inside the cycles
+  grep -qiE 'program\.md|CLAUDE\.md|START_HERE|pyproject|uv add|package|\.claude/|tools/|ops/|eval/VERSION|evaluator release|allowedDomains|network|human' "$1"
+}
+
+handle_dirty() {   # uncommitted changes would stop the cycle driver, so decide what they are
+  [[ -z "$(g status --porcelain)" ]] && return 0
+  busy && die "A cycle is running and its changes aren't committed yet. Try again when it's done (pcb shows it)."
+  say "Uncommitted changes in $ROOT:"
+  g status --short | head -n 15 | sed 's/^/  /'
+  local def=c hint="e.g. your own edits"
+  if [[ -f "$LOCK" ]] && ! busy; then def=s; hint="these look left over from an interrupted step"; fi
+  case "$(ask "[c]ommit them as yours, [s]et them aside (git stash), or [a]bort? ($hint) [$def]" "$def")" in
+    c|C) commit_human "changes made outside a cycle" && say "Committed." ;;
+    s|S) g stash push -u -q -m "pcb: set aside $(date '+%F %T')" && say "Set aside. To get them back: git -C $ROOT stash pop" ;;
+    *) exit 1 ;;
+  esac
+}
+
+ensure_ready() {
+  [[ -f "$ROOT/CLAUDE.md" && -d "$ROOT/.git" ]] || die "No sandbox at $ROOT. Run setup_pc.sh first (or set PCB_REPO)."
+  cd "$ROOT" || exit 1
+  command -v "$CLAUDE" > /dev/null || die "Claude Code isn't installed: rerun setup_pc.sh."
+  { command -v jq && command -v tmux && command -v flock; } > /dev/null || die "jq, tmux and flock are needed: rerun setup_pc.sh."
+
+  local st logged
+  st="$(claude_auth)"; logged="$(jq -r '.loggedIn // false' <<< "$st" 2> /dev/null)"
+  if [[ "$logged" != "true" ]] || ! trusted; then
+    bold "One-time Claude Code setup (Claude opens in this terminal)"
+    trusted || say "  - It asks whether to trust this folder: choose Yes."
+    [[ "$logged" == "true" ]] || say "  - Type /login and pick your Claude account (Max). Over SSH it prints a link: open it on your laptop, then paste the code back."
+    say "  - Then type /exit to come back here."
+    ask "Press Enter to open Claude Code" > /dev/null
+    (cd "$ROOT" && "$CLAUDE")
+    st="$(claude_auth)"
+    [[ "$(jq -r '.loggedIn // false' <<< "$st" 2> /dev/null)" == "true" ]] || die "Still not logged in. Run pcb start again."
+    trusted || die "The folder still isn't trusted. Run pcb start again and choose Yes when Claude asks."
+  fi
+  case "$(jq -r '.authMethod // ""' <<< "$st" 2> /dev/null)" in
+    api_key|api_key_helper) die "Claude Code is set up with an API key (apiKeyHelper), which bills the API instead of your plan." ;;
+  esac
+
+  local fabline='^- Default fab rule set for synthetic boards: TODO' capline='^- Unattended cycles: TODO'
+  if grep -qE "$fabline|$capline" program.md; then
+    handle_dirty
+    bold "Two values in program.md (yours to set; the agents only read it)"
+    if grep -qE "$fabline" program.md; then
+      local fab; fab="$(ask "Design rules for the practice boards [0.15 mm track width and clearance; vias 0.3 mm drill / 0.6 mm diameter]:" \
+                         "0.15 mm track width and clearance; vias 0.3 mm drill / 0.6 mm diameter")"
+      fab="$(printf '%s' "$fab" | sed 's/[&\\|]/\\&/g')"
+      sed -i "s|$fabline.*|- Default fab rule set for synthetic boards: ${fab}.|" program.md
+    fi
+    if grep -qE "$capline" program.md; then
+      local n; n="$(ask "Cycles per day (each cycle is 4 Claude sessions on your plan) [2]:" 2)"
+      [[ "$n" =~ ^[1-9][0-9]*$ ]] || n=2
+      sed -i "s|$capline.*|- Unattended cycles: $n per day (read tools/token_report.py before raising it).|" program.md
+    fi
+    commit_human "program.md: design rules and cycles per day"
+  fi
+
+  say "Checking the toolchain (tools/doctor.sh)..."
+  local fails; fails="$(bash tools/doctor.sh 2> /dev/null | grep -E '^ *FAIL' || true)"
+  if [[ -n "$fails" ]]; then say "$fails"; die "Fix the FAIL lines above first (rerunning setup_pc.sh fixes most of them)."; fi
+
+  if [[ ! -f "$STATE/plugin-done" ]]; then   # code intelligence for the agents; optional, tried once
+    "$CLAUDE" plugin list --json 2> /dev/null | grep -q 'pyright-lsp' \
+      || "$CLAUDE" plugin install pyright-lsp@claude-plugins-official > /dev/null 2>&1 \
+      || "$CLAUDE" plugin install pyright-lsp --marketplace anthropics/claude-plugins-official > /dev/null 2>&1 \
+      || warn "Couldn't add the optional pyright-lsp plugin. Inside claude: /plugin install pyright-lsp@claude-plugins-official"
+    touch "$STATE/plugin-done"
+  fi
+
+  handle_dirty
+  if id -nG "$USER" 2> /dev/null | grep -qw render && ! id -nG | grep -qw render; then
+    warn "You were added to the render group after this login: log out and back in before GPU training."
+  fi
+}
+
+# ------------------------------------------------------------------ answers to the agents' requests
+dget() { sed -n "s/^$2=//p" "$1" | head -n 1; }
+record() {   # record <rfc file> <accepted|rejected> <action> <reason>
+  { printf 'file=%s\ndecision=%s\naction=%s\nreason=%s\n' "${1#"$ROOT"/}" "$2" "$3" "${4//$'\n'/ }"; } \
+    > "$STATE/decisions/$(basename "$1").env"
+}
+apply_decisions() {   # carry out answered requests and commit them; only while no cycle runs
+  local d f decision action reason msg ids id
+  for d in "$STATE"/decisions/*.env; do
+    [[ -e "$d" ]] || continue
+    if busy; then say "A cycle is running: your answers are saved and get applied when it's idle."; return 0; fi
+    f="$(dget "$d" file)"; decision="$(dget "$d" decision)"; action="$(dget "$d" action)"; reason="$(dget "$d" reason)"
+    if [[ ! -f "$ROOT/$f" ]]; then mv "$d" "$STATE/done/"; continue; fi
+    msg="$decision"
+    if [[ "$decision" == accepted ]]; then
+      case "$action" in
+        release:*) printf '%s\n' "${action#release:}" > "$ROOT/eval/VERSION"; msg="accepted: eval/VERSION = ${action#release:}" ;;
+        uv:*)
+          local -a pk; read -r -a pk <<< "${action#uv:}"
+          if (cd "$ROOT" && uv add "${pk[@]}"); then msg="accepted: uv add ${pk[*]}"
+          else
+            warn "uv add ${pk[*]} failed, so $f stays open; answer it again in pcb inbox."
+            g checkout -q -- pyproject.toml uv.lock 2> /dev/null; rm -f "$d"; continue
+          fi ;;
+        applied) msg="accepted and applied" ;;
+      esac
+    fi
+    sed -i "s/^status: *open.*/status: $decision/" "$ROOT/$f"
+    printf 'decision: %s by the human on %s%s\n' "$decision" "$(date +%F)" "${reason:+ ($reason)}" >> "$ROOT/$f"
+    ids="$(cd "$ROOT" && bd list --status open --json 2> /dev/null \
+           | jq -r --arg f "$(basename "$f")" '.[] | select(((.description // "") + (.title // "")) | contains($f)) | .id' 2> /dev/null)"
+    for id in $ids; do (cd "$ROOT" && bd close "$id" -r "$msg" > /dev/null 2>&1); done
+    commit_human "request $msg: $f"
+    mv "$d" "$STATE/done/"
+    say "  $f: $msg"
+  done
+}
+apply_if_idle() {
+  if busy || ! take_lock; then
+    say "A cycle is running: your answers are saved and get applied before the next one."
+    return 0
+  fi
+  apply_decisions
+  drop_lock
+}
+packages_in() {   # package specs from a "uv add ..." line in a request; empty if anything looks unusual
+  local line tok out=() re='^[A-Za-z0-9][A-Za-z0-9._-]*(\[[A-Za-z0-9._,-]+\])?(((==|>=|<=|~=|!=|>|<)[A-Za-z0-9.*+!-]+),?)*$'
+  line="$(grep -m1 -oE 'uv add [^`;&|$()]*' "$1" | sed 's/^uv add *//')"
+  [[ -n "$line" ]] || return 0
+  for tok in $line; do
+    [[ "$tok" =~ $re ]] || return 0
+    out+=("$tok")
+  done
+  printf '%s' "${out[*]}"
+}
+apply_manual() {   # a change to human-owned files: Claude makes it while you watch, then the tests run
+  local f="$1"
+  if busy || ! take_lock; then
+    say "  A cycle is running. This one needs you at the keyboard, so it stays open: run pcb inbox again when pcb shows it idle."
+    return 1
+  fi
+  handle_dirty
+  say "  Claude opens now. It shows each edit before making it; type /exit when it's done."
+  ask "  Press Enter to open Claude" > /dev/null
+  (cd "$ROOT" && "$CLAUDE" "I approved the request in ${f#"$ROOT"/}. Make exactly the change it proposes, in the files it names, and nothing else. Show me each edit first. Then run: make test")
+  if (cd "$ROOT" && make -s test > /dev/null 2>&1); then
+    record "$f" accepted applied ""
+    apply_decisions
+  else
+    warn "  make test fails after this change."
+    case "$(ask "  [k]eep it anyway, or [u]ndo it (set aside with git stash)? [u]" u)" in
+      k|K) record "$f" accepted applied "kept although make test failed"; apply_decisions ;;
+      *) g stash push -u -q -m "pcb: undone change for ${f#"$ROOT"/}" && say "  Undone (git stash list shows it). The request stays open." ;;
+    esac
+  fi
+  drop_lock
+}
+
+# ------------------------------------------------------------------ commands
+cmd_status() {
+  [[ -f "$ROOT/CLAUDE.md" ]] || die "No sandbox at $ROOT. Run setup_pc.sh first."
+  cd "$ROOT" || exit 1
+  local st="" when="" n req f lead_only=0
+  [[ -f "$STATE/loop.state" ]] && IFS=$'\t' read -r when st < "$STATE/loop.state"
+  bold "PCB sandbox  $ROOT"
+  if busy; then row run "running: $(current_step)   (pcb watch)"
+  elif loop_alive; then row run "on, ${st:-between steps}${when:+ (since ${when:5:11})}"
+  elif [[ -n "$st" ]]; then row run "off   (last: $st, ${when:5:11})   (pcb start)"
+  else row run "off   (pcb start)"; fi
+  row today "$(cycles_today) of $(cycles "$(cap_per_day)") (program.md)"
+  if [[ -s registry/tokens.jsonl ]]; then
+    say "  last steps:"
+    tail -n 5 registry/tokens.jsonl | jq -r '"    \(.ts[5:16] | sub("T"; " "))  \(.step)  \(.subtype // "?")  \(.turns // "-") turns  \(.files_changed // 0) files  \((.summary // "") | gsub("\\s+"; " ") | .[0:60])"' 2> /dev/null
+  fi
+  say "  STATUS.md:"
+  awk '/^## (Now|Next)/ {p = 1; print "    " $0; next} /^## / {p = 0} p && NF {print "    " $0}' STATUS.md | head -n 14
+  local counts="" r
+  for r in lead builder referee; do counts+="$r $(bd ready -l "role:$r" --json 2> /dev/null | jq 'length' 2> /dev/null || echo '?')   "; done
+  row "tasks ready" "$counts"
+  req=0
+  while IFS= read -r f; do [[ -n "$f" ]] || continue; if needs_human "$f"; then req=$((req + 1)); else lead_only=$((lead_only + 1)); fi; done < <(open_requests)
+  n="$(ls "$STATE"/decisions/*.env 2> /dev/null | wc -l)"
+  if (( req )); then row requests "${B}$req waiting for you: pcb inbox${O}"; else row requests "none for you"; fi
+  (( lead_only )) && row "" "${D}$lead_only more for the lead (handled inside the cycles)${O}"
+  (( n )) && row "" "$n answered, applied before the next cycle"
+  if [[ -s registry/incidents.jsonl ]]; then
+    n="$(grep -c "\"ts\": \"$(date +%F)" registry/incidents.jsonl || true)"
+    (( n )) && row incidents "$n today: an agent touched files outside its area and the driver undid it (registry/incidents.jsonl)"
+  fi
+  if [[ -f eval/VERSION ]]; then row evaluator "release $(cat eval/VERSION): scores count"
+  else row evaluator "no release yet: scores don't count until you approve one (it arrives as a request)"; fi
+  if (( req )); then say "  next: pcb inbox"
+  elif busy || loop_alive; then say "  next: nothing needed. pcb watch for the live view"
+  else say "  next: pcb start"; fi
+}
+
+cmd_start() {
+  local n="${1:-}"
+  [[ -z "$n" || "$n" =~ ^[1-9][0-9]*$ ]] || die "usage: pcb start [number of cycles]"
+  if loop_alive; then say "Already running: pcb watch shows it, pcb stop stops it."; return 0; fi
+  if busy; then die "A cycle started outside pcb (the systemd timer?) is running. Let it finish, then pcb start."; fi
+  ensure_ready
+  rm -f "$ROOT/STOP"
+  if systemctl --user is-enabled pcb-cycle.timer > /dev/null 2>&1; then
+    warn "The 12-hour systemd timer is on as well. Keep one: systemctl --user disable --now pcb-cycle.timer"
+  fi
+  if take_lock; then apply_decisions; drop_lock; fi
+  mkdir -p "$ROOT/runs/logs"
+  local -a envs=(env "PATH=$PATH" "PCB_REPO=$ROOT")
+  [[ -n "${PCB_CLAUDE_BIN:-}" ]] && envs+=("PCB_CLAUDE_BIN=$PCB_CLAUDE_BIN")
+  [[ -n "${PCB_TMUX_SOCKET:-}" ]] && envs+=("PCB_TMUX_SOCKET=$PCB_TMUX_SOCKET")
+  [[ -n "${XDG_STATE_HOME:-}" ]] && envs+=("XDG_STATE_HOME=$XDG_STATE_HOME")
+  "${TMUX_CMD[@]}" new-session -d -s "$SESSION" -c "$ROOT" "$(printf '%q ' "${envs[@]}" "$SELF" _loop ${n:+"$n"})"
+  sleep 1
+  loop_alive || die "Couldn't start the background session (tmux). Details: $LOG"
+  if [[ -n "$n" ]]; then say "Started: $(cycles "$n") back to back."
+  else say "Started: up to $(cycles "$(cap_per_day)") a day (program.md) until pcb stop."; fi
+  say "A cycle: the lead plans, the builder works, the referee checks, the lead reviews. Each step is committed."
+  say "It keeps running when you close SSH.  Check in: pcb    Live view: pcb watch    Stop: pcb stop"
+}
+
+nap() { local i; for ((i = 0; i < $1; i += 60)); do [[ -f "$ROOT/STOP" ]] && return 0; sleep 60; done; }
+cmd_loop() {   # runs inside the tmux session that pcb start creates
+  local n="${1:-}" done_n=0 rc
+  cd "$ROOT" || exit 1
+  mkdir -p runs/logs
+  exec > >(tee -a "$LOG") 2>&1
+  setstate "started: $( [[ -n "$n" ]] && cycles "$n" || echo "up to $(cycles "$(cap_per_day)") a day until pcb stop")"
+  while :; do
+    if [[ -f STOP ]]; then setstate "stopped (pcb stop)"; break; fi
+    if [[ -n "$n" ]] && (( done_n >= n )); then setstate "finished $(cycles "$n")"; break; fi
+    if [[ -z "$n" ]] && (( $(cycles_today) >= $(cap_per_day) )); then
+      setstate "waiting: $(cycles_today) of $(cycles "$(cap_per_day)") done today; the next starts after midnight"
+      until [[ -f STOP ]] || (( $(cycles_today) < $(cap_per_day) )); do sleep 60; done
+      continue
+    fi
+    while busy; do setstate "another run is active (the systemd timer?); checking again in 5 min"; nap 300; done
+    [[ -f STOP ]] && continue
+    wait_lock                       # a chat or inbox session that is open finishes first
+    apply_decisions
+    if [[ -n "$(g status --porcelain)" ]]; then
+      drop_lock; setstate "stopped: the repo has uncommitted changes (run pcb start to sort them out)"; break
+    fi
+    printf '%s start\n' "$(date '+%F %T')" >> "$STATE/cycles.log"
+    setstate "running cycle $((done_n + 1))$( [[ -n "$n" ]] && echo " of $n")"
+    python3 -u tools/cycle.py --cycles 1 9>&-
+    rc=$?
+    drop_lock
+    done_n=$((done_n + 1))
+    case "$rc" in
+      0) ;;
+      3) setstate "plan usage limit still on after waiting; trying again in 60 min"; nap 3600 ;;
+      *)
+        if tail -n 5 "$LOG" | grep -q 'another cycle driver is running'; then
+          setstate "another run is active (the systemd timer?); trying again in 10 min"; nap 600
+        else
+          setstate "stopped: the cycle driver failed (exit $rc); pcb log shows why"; break
+        fi ;;
+    esac
+  done
+}
+
+cmd_watch() {
+  cd "$ROOT" || exit 1
+  local slug dir tr st
+  slug="$(printf '%s' "$ROOT" | sed 's/[^A-Za-z0-9]/-/g')"
+  dir="$HOME/.claude/projects/$slug"
+  trap 'printf "\n"; exit 0' INT
+  while :; do
+    printf '\033[H\033[2J'
+    say "${B}pcb watch${O}   $(date '+%H:%M:%S')   Ctrl-C leaves; the run keeps going"
+    st="$(cut -f2 "$STATE/loop.state" 2> /dev/null)"
+    if busy; then say "now: $(current_step)"
+    elif loop_alive; then say "now: ${st:-between steps}"
+    else say "now: not running${st:+ (last: $st)}   (pcb start)"; fi
+    if busy; then
+      tr="$(ls -t "$dir"/*.jsonl 2> /dev/null | head -n 1)"
+      if [[ -n "$tr" ]]; then
+        say ""; say "${B}what the agent did last${O}"
+        tail -n 300 "$tr" | jq -r --arg root "$ROOT/" '
+          select(.type == "assistant") | .message.content[]? |
+          if .type == "tool_use" then
+            "  " + .name + "  " + ((.input.command // .input.file_path // .input.pattern // .input.description // "")
+                                   | tostring | gsub("\\s+"; " ") | ltrimstr($root) | .[0:110])
+          elif .type == "text" then "  > " + (.text | gsub("\\s+"; " ") | .[0:110])
+          else empty end' 2> /dev/null | tail -n 12
+      fi
+    fi
+    say ""; say "${B}changed, not committed yet${O}"; g status --short | head -n 8 | sed 's/^/  /'
+    say ""; say "${B}run log${O}"; tail -n 8 "$LOG" 2> /dev/null | cut -c1-150 | sed 's/^/  /'
+    sleep 3
+  done
+}
+
+cmd_stop() {
+  [[ -f "$ROOT/CLAUDE.md" ]] || die "No sandbox at $ROOT."
+  touch "$ROOT/STOP"
+  if [[ "${1:-}" == now ]]; then
+    local pid pgid
+    pid="$(cat "$LOCK" 2> /dev/null)"
+    if busy; then   # end the driver and the Claude session it is running
+      pgid="$(ps -o pgid= -p "$pid" 2> /dev/null | tr -d ' ')"
+      if loop_alive && [[ -n "$pgid" && "$pgid" != "$(ps -o pgid= -p $$ | tr -d ' ')" ]]; then
+        kill -TERM -- "-$pgid" 2> /dev/null     # everything pcb's background session started
+      else
+        pkill -TERM -P "$pid" 2> /dev/null; kill -TERM "$pid" 2> /dev/null
+      fi
+      for _ in 1 2 3 4 5 6 7 8 9 10; do alive_pid "$pid" || break; sleep 0.5; done
+      alive_pid "$pid" || rm -f "$LOCK"
+    fi
+    "${TMUX_CMD[@]}" kill-session -t "=$SESSION" 2> /dev/null
+    setstate "stopped at once (pcb stop now)" > /dev/null
+    say "Stopped now. An interrupted step leaves uncommitted changes; pcb start offers to set them aside."
+    return 0
+  fi
+  if busy; then say "Stopping after the current step ($(current_step)). pcb watch shows it finish."
+  elif loop_alive; then say "Stopping within a minute (it was waiting between cycles)."
+  else say "Nothing is running. STOP is set, so nothing starts on its own; pcb start clears it."; fi
+}
+
+cmd_inbox() {
+  cd "$ROOT" || exit 1
+  local f answer kind detail pk rel reason shown=0 files=()
+  mapfile -t files < <(open_requests)
+  for f in "${files[@]}"; do
+    [[ -n "$f" ]] || continue
+    [[ -e "$STATE/decisions/$(basename "$f").env" ]] && continue
+    shown=$((shown + 1))
+    bold "Request ${f#"$ROOT"/}"
+    needs_human "$f" || say "  ${D}(looks like one the lead can handle inside the cycles; skip it unless you want to decide)${O}"
+    sed -n '1,40p' "$f" | sed 's/^/  | /'
+    (( $(wc -l < "$f") > 40 )) && say "  | ...  ([v] shows the rest)"
+    kind=manual; detail=""
+    rel=""; grep -qiE 'eval/VERSION|evaluator release' "$f" && rel="$(grep -oE '\be[0-9]+\b' "$f" | head -n 1)"
+    pk="$(packages_in "$f")"
+    if [[ -n "$rel" ]]; then kind=release; detail="$rel"
+      say "  Approve = eval/VERSION becomes $rel: the evaluator is released and its scores count from now on."
+    elif [[ -n "$pk" ]]; then kind=uv; detail="$pk"
+      say "  Approve = runs: uv add $pk   (check the names on pypi.org if they're new to you)"
+    else
+      say "  Approve = Claude opens and makes this change while you watch; then the tests run."
+    fi
+    while :; do
+      answer="$(ask "  [a]pprove  [r]eject  [s]kip  [v]iew all  [q]uit:" s)"
+      case "$answer" in
+        v|V) less "$f" ;;
+        a|A)
+          case "$kind" in
+            release) record "$f" accepted "release:$detail" "" ;;
+            uv) record "$f" accepted "uv:$detail" "" ;;
+            manual) apply_manual "$f" ;;
+          esac
+          break ;;
+        r|R) reason="$(ask "  Why (one line; the agents read it):" "")"; record "$f" rejected "" "$reason"; break ;;
+        q|Q) apply_if_idle; return 0 ;;
+        *) break ;;
+      esac
+    done
+  done
+  (( shown )) || say "No requests waiting."
+  apply_if_idle
+}
+
+cmd_chat() {
+  local role="${1:-}"
+  [[ $# -gt 0 ]] && shift
+  [[ -z "$role" || "$role" =~ ^(lead|builder|referee|[a-z]+)$ ]] || die "usage: pcb chat [role] [first message]"
+  [[ -f "$ROOT/CLAUDE.md" ]] || die "No sandbox at $ROOT."
+  cd "$ROOT" || exit 1
+  if busy || ! take_lock; then die "A cycle is running. Chat when pcb shows it idle, or pcb stop first."; fi
+  handle_dirty
+  mkdir -p runs/state && touch runs/state/.chat-start
+  if [[ -n "$role" ]]; then "$CLAUDE" --agent "$role" "${*:-Do the top ready $role task}"
+  elif [[ $# -gt 0 ]]; then "$CLAUDE" "$*"
+  else "$CLAUDE"; fi
+  local h=""
+  [[ -n "$role" ]] && h="$(find "comms/handoffs/$role" -name '*.md' -newer runs/state/.chat-start 2> /dev/null | head -n 1)"
+  g add -A
+  if g diff --cached --quiet; then say "Nothing changed."
+  else
+    g commit -q -m "${role:-human}: $( [[ -n "$h" ]] && head -n 1 "$h" || echo "interactive session")"
+    g log --stat -1 --format='Committed %h %s' | cat
+  fi
+  drop_lock
+}
+
+cmd_install() {
+  [[ -f "$ROOT/CLAUDE.md" && -d "$ROOT/.git" ]] || die "No sandbox at $ROOT: run setup_pc.sh first (or PCB_REPO=/path/to/repo)."
+  busy && die "A cycle is running; install when it's idle."
+  local dest="$ROOT/tools/pcb"
+  [[ "$SELF" == "$(readlink -f "$dest" 2> /dev/null)" ]] || install -m 755 "$SELF" "$dest"
+  mkdir -p "$HOME/.local/bin" && ln -sf "$dest" "$HOME/.local/bin/pcb"
+  g add tools/pcb && { g diff --cached --quiet -- tools/pcb || g commit -q -m "human: add tools/pcb (one command to run the sandbox)" -- tools/pcb; }
+  say "Installed: tools/pcb in the repo, and the 'pcb' command in ~/.local/bin."
+  case ":$ORIG_PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) say "Open a new terminal (or run: export PATH=\"\$HOME/.local/bin:\$PATH\") so the shell finds 'pcb'." ;;
+  esac
+}
+
+# ------------------------------------------------------------------ main
+cmd="${1:-status}"; [[ $# -gt 0 ]] && shift
+case "$cmd" in
+  -h|--help|help) sed -n '2,19p' "$SELF"; exit 0 ;;
+  install) cmd_install; say "Next: pcb start"; exit 0 ;;
+esac
+if [[ "$SELF" != "$(readlink -f "$ROOT/tools/pcb" 2> /dev/null)" ]]; then   # first run from Downloads: install, then go on
+  cmd_install
+  exec "$ROOT/tools/pcb" "$cmd" "$@"
+fi
+case "$cmd" in
+  status) cmd_status ;;
+  start) cmd_start "$@" ;;
+  watch) cmd_watch ;;
+  stop) cmd_stop "$@" ;;
+  inbox) cmd_inbox ;;
+  chat) cmd_chat "$@" ;;
+  log) less +G "$LOG" ;;
+  _loop) cmd_loop "$@" ;;
+  *) die "unknown command: $cmd (pcb help lists them)" ;;
+esac
