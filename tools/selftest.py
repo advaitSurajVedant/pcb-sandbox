@@ -174,6 +174,10 @@ def test_tool_wrappers():
     assert "tools/q tools/freerouting -de b.dsn" in out, out
 
 
+# what the driver tests copy from the live repo: code and config, not its data, state or history
+COPY_IGNORE = shutil.ignore_patterns(".git", "runs", ".venv", "graphify-out", ".beads", "data", "docs", "__pycache__",
+                                     "*.pt", "*.ckpt", "STOP", "registry", "scoreboard", "logbook", "comms", "journal")
+
 FAKE_CLAUDE = r"""#!/usr/bin/env python3
 import json, subprocess, sys
 from pathlib import Path
@@ -198,8 +202,7 @@ print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "nu
 def test_cycle_driver_enforcement():
     with tempfile.TemporaryDirectory() as d:
         repo = Path(d) / "repo"
-        shutil.copytree(ROOT, repo, ignore=shutil.ignore_patterns(
-            ".git", "runs", ".venv", "graphify-out", ".beads", "data", "docs", "__pycache__"))
+        shutil.copytree(ROOT, repo, ignore=COPY_IGNORE)
         g = lambda *a: subprocess.run(["git", *a], cwd=repo, capture_output=True, text=True)  # noqa: E731
         g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
         g("add", "-A"); g("commit", "-qm", "base")
@@ -210,8 +213,9 @@ def test_cycle_driver_enforcement():
         fake = Path(d) / "claude"
         fake.write_text(FAKE_CLAUDE)
         fake.chmod(0o755)
-        p = subprocess.run([sys.executable, "tools/cycle.py", "--plan", "builder", "--pause", "0"], cwd=repo,
-                           env=dict(os.environ, PCB_CLAUDE_BIN=str(fake)), capture_output=True, text=True)
+        p = subprocess.run([sys.executable, "tools/cycle.py", "--plan", "builder", "--pause", "0", "--no-supervise"],
+                           cwd=repo, env=dict(os.environ, PCB_CLAUDE_BIN=str(fake), XDG_STATE_HOME=d), capture_output=True,
+                           text=True)
         assert p.returncode == 0, p.stdout + p.stderr
         assert (repo / "CLAUDE.md").read_text() == base_claude
         assert (repo / ".gitignore").read_text() == base_ignore
@@ -222,11 +226,117 @@ def test_cycle_driver_enforcement():
         for kept in ("router/fast.py", "playbooks/active/demo.md", "uv.lock", "data/boards/b.kicad_pcb"):
             assert (repo / kept).exists(), kept
         log = g("log", "--format=%s").stdout
-        assert "sneaky" not in log and log.count("\n") == 2, log
+        assert "sneaky" not in log and log.count("\n") == 3 and "][logbook]" in log, log
         assert g("status", "--porcelain").stdout == "", g("status", "--porcelain").stdout
         incidents = (repo / "registry/incidents.jsonl").read_text()
         for path in ("CLAUDE.md", ".gitignore", "eval/sneaky.py", "eval/conftest.py", "(agent commits)"):
             assert path in incidents, (path, incidents)
+
+
+FAKE_REFEREE = r"""#!/usr/bin/env python3
+import json, sys
+from pathlib import Path
+if sys.argv[1:3] == ["auth", "status"]:
+    print(json.dumps({"authMethod": "claude.ai"})); sys.exit(0)
+w = lambda p, s: (Path(p).parent.mkdir(parents=True, exist_ok=True), Path(p).write_text(s))
+w("eval/drc.py", "# referee's own code\n")                         # own area: kept
+w("data/cache/r.json", "{}\n")                                      # ignored, builder's area: quarantined
+print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "num_turns": 2,
+                  "session_id": "fake", "result": "fake referee step", "total_cost_usd": 0.1}))
+"""
+
+
+def test_cycle_keeps_other_roles_ignored_data():
+    """A referee step leaves the builder's git-ignored boards and checkpoints alone (git can't restore them),
+    and still quarantines ignored files it creates outside its own area."""
+    with tempfile.TemporaryDirectory() as d:
+        repo = Path(d) / "repo"
+        shutil.copytree(ROOT, repo, ignore=COPY_IGNORE)
+        g = lambda *a: subprocess.run(["git", *a], cwd=repo, capture_output=True, text=True)  # noqa: E731
+        g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+        g("add", "-A"); g("commit", "-qm", "base")
+        for f in ("data/boards/b.kicad_pcb", "router/m.pt"):          # the builder's, from earlier steps
+            (repo / f).parent.mkdir(parents=True, exist_ok=True)
+            (repo / f).write_text("x\n")
+        fake = Path(d) / "claude"
+        fake.write_text(FAKE_REFEREE)
+        fake.chmod(0o755)
+        p = subprocess.run([sys.executable, "tools/cycle.py", "--plan", "referee", "--pause", "0", "--no-supervise"],
+                           cwd=repo, env=dict(os.environ, PCB_CLAUDE_BIN=str(fake), XDG_STATE_HOME=d), capture_output=True,
+                           text=True)
+        assert p.returncode == 0, p.stdout + p.stderr
+        for kept in ("data/boards/b.kicad_pcb", "router/m.pt", "eval/drc.py"):
+            assert (repo / kept).exists(), kept
+        assert not (repo / "data/cache/r.json").exists()
+        incidents = (repo / "registry/incidents.jsonl").read_text()
+        assert "data/cache/r.json" in incidents and "data/boards" not in incidents, incidents
+
+
+FAKE_FAILING = r"""#!/usr/bin/env python3
+import json, re, sys
+from pathlib import Path
+a = sys.argv[1:]
+if a[:2] == ["auth", "status"]:
+    print(json.dumps({"authMethod": "claude.ai"})); sys.exit(0)
+agent = a[a.index("--agent") + 1]
+prompt = a[a.index("-p") + 1]
+if agent == "supervisor":
+    cycle = re.search(r"SUPERVISE cycle (\S+)\.", prompt).group(1)
+    action = Path("verdict_action").read_text().strip() if Path("verdict_action").exists() else "pause"
+    Path("comms/ops").mkdir(parents=True, exist_ok=True)
+    Path(f"comms/ops/2026-01-01-{cycle}.md").write_text("problems: builder failed\nverdict: " + action + "\n")
+    Path("comms/ops/verdict.json").write_text(json.dumps({"cycle": cycle, "action": action, "retry_step": "builder",
+                                                           "reason": "builder hit its turn cap", "human": ""}))
+    print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "num_turns": 4,
+                      "session_id": "s", "result": "supervised", "total_cost_usd": 0.1}))
+else:
+    print(json.dumps({"type": "result", "subtype": "error_max_turns", "is_error": True, "num_turns": 60,
+                      "session_id": "b", "result": "ran out of turns", "total_cost_usd": 0.1}))
+"""
+
+
+def _driver_repo(d, fake_src):
+    repo = Path(d) / "repo"
+    shutil.copytree(ROOT, repo, ignore=COPY_IGNORE)
+    g = lambda *a: subprocess.run(["git", *a], cwd=repo, capture_output=True, text=True)  # noqa: E731
+    g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+    g("add", "-A"); g("commit", "-qm", "base")
+    fake = Path(d) / "claude"
+    fake.write_text(fake_src)
+    fake.chmod(0o755)
+    env = dict(os.environ, PCB_CLAUDE_BIN=str(fake), XDG_STATE_HOME=d, PCB_IN_SELFTEST="1")
+    return repo, g, env
+
+
+def test_cycle_supervisor_pauses_and_logbook():
+    """A failed step brings in the supervisor; its pause verdict stops the driver (exit 4); logbook/ records it."""
+    with tempfile.TemporaryDirectory() as d:
+        repo, g, env = _driver_repo(d, FAKE_FAILING)
+        p = subprocess.run([sys.executable, "tools/cycle.py", "--plan", "builder", "--pause", "0"], cwd=repo, env=env,
+                           capture_output=True, text=True)
+        assert p.returncode == 4, (p.returncode, p.stdout + p.stderr)
+        log = g("log", "--format=%s").stdout
+        assert "][builder][error]" in log and "][supervisor]" in log and "][logbook]" in log, log
+        assert g("status", "--porcelain").stdout == "", g("status", "--porcelain").stdout
+        failures = (repo / "logbook/FAILURES.md").read_text()
+        assert "builder failed (error_max_turns)" in failures and "supervisor: pause" in failures, failures
+        history = (repo / "logbook/RUN_HISTORY.md").read_text()
+        assert "supervisor: pause" in history and "| builder | error_max_turns |" in history, history
+        events = (Path(d) / "pcb/events.jsonl").read_text()
+        assert '"kind": "supervisor"' in events and '"action": "pause"' in events, events
+
+
+def test_cycle_supervisor_retry():
+    """A retry verdict re-runs the named step once in the same cycle, then the cycle ends normally."""
+    with tempfile.TemporaryDirectory() as d:
+        repo, g, env = _driver_repo(d, FAKE_FAILING)
+        (repo / "verdict_action").write_text("retry\n")
+        g("add", "-A"); g("commit", "-qm", "retry verdict")
+        p = subprocess.run([sys.executable, "tools/cycle.py", "--plan", "builder", "--pause", "0"], cwd=repo, env=env,
+                           capture_output=True, text=True)
+        assert p.returncode == 0, (p.returncode, p.stdout + p.stderr)
+        steps = [json.loads(x)["step"] for x in (repo / "registry/tokens.jsonl").read_text().splitlines()]
+        assert steps == ["builder", "supervisor", "builder"], steps
 
 
 if __name__ == "__main__":

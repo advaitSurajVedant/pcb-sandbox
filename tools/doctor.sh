@@ -44,10 +44,10 @@ echo "== sandbox"
 if have bwrap; then ok "bubblewrap"; else bad "bubblewrap missing (sudo apt install bubblewrap socat)"; fi
 if have socat; then ok "socat"; else bad "socat missing"; fi
 if [ "$(cat /proc/sys/kernel/unprivileged_userns_clone 2>/dev/null || echo 1)" = "0" ]; then
-  bad "unprivileged user namespaces are off (Debian sysctl kernel.unprivileged_userns_clone=0): setup_pc.sh can enable them"
+  bad "unprivileged user namespaces are off (Debian sysctl kernel.unprivileged_userns_clone=0): run.sh can enable them"
 fi
 if [ "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null || echo 0)" = "1" ] && [ ! -f /etc/apparmor.d/bwrap ]; then
-  bad "AppArmor blocks bwrap user namespaces (Ubuntu 24.04+): setup_pc.sh adds the bwrap profile"
+  bad "AppArmor blocks bwrap user namespaces (Ubuntu 24.04+): run.sh adds the bwrap profile"
 fi
 if have bwrap; then
   if bwrap --ro-bind / / --dev /dev true 2>/dev/null; then ok "bwrap can create a sandbox"; else bad "bwrap cannot create a sandbox (AppArmor or user namespaces)"; fi
@@ -55,11 +55,11 @@ fi
 
 echo "== pcb toolchain"
 kv=$(tools/kicad-cli version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n1)
-if [ -z "$kv" ]; then bad "no KiCad found by tools/kicad-cli (run setup_pc.sh)"
+if [ -z "$kv" ]; then bad "no KiCad found by tools/kicad-cli (run run.sh)"
 elif [ "$(printf '%s\n9\n' "$kv" | sort -V | head -n1)" = "9" ]; then ok "KiCad $kv via tools/kicad-cli"
-else bad "KiCad $kv is older than 9 (setup_pc.sh adds a KiCad 10 AppImage next to it)"; fi
+else bad "KiCad $kv is older than 9 (run.sh adds a KiCad 10 AppImage next to it)"; fi
 if timeout 120 tools/freerouting -h 2>/dev/null | grep -q USAGE; then ok "Freerouting runs headless via tools/freerouting"
-else bad "Freerouting not runnable via tools/freerouting (run setup_pc.sh)"; fi
+else bad "Freerouting not runnable via tools/freerouting (run run.sh)"; fi
 
 echo "== gpu"
 gpu_amd=0; gpu_nv=0

@@ -2,13 +2,14 @@
   "roles": {
     "lead": ["STATUS.md", "comms/plans/", "comms/reviews/", "docs/decisions/", "playbooks/"],
     "referee": ["eval/", "scoreboard/"],
-    "builder": ["router/", "data/", "registry/", "tests/", "scripts/"]
+    "builder": ["router/", "data/", "registry/", "tests/", "scripts/"],
+    "supervisor": ["comms/ops/"]
   },
   "shared": ["comms/rfc/", "comms/handoffs/", "playbooks/_inbox/", "playbooks/active/", "playbooks/stats.json",
              "runs/", "journal/{role}/", "kb/{role}/", ".claude/agent-memory/{role}/"],
   "protected": ["CLAUDE.md", "program.md", "START_HERE.md", ".gitignore", ".graphifyignore", "Makefile", "pyproject.toml",
                 ".claude/settings.json", ".claude/hooks/", ".claude/agents/", ".claude/skills/", ".claude/rules/",
-                "tools/", "ops/", "eval/VERSION"],
+                "tools/", "ops/", "eval/VERSION", "logbook/"],
   "read_guard": {
     "max_lines": 800, "max_bytes": 60000, "peek_lines": 200,
     "deny_prefixes": ["/srv/pcb-test"],

@@ -4,15 +4,17 @@ Goal: route real PCBs. Compare results lexicographically (docs/PCB_SANDBOX_AGENT
 integrity > zero shorts > legal completion > zero DRC errors > constraints > length/vias/runtime.
 A legally completed ugly board beats an incomplete pretty one. Illegal copper never counts as routed.
 Human-owned goals, budgets and versions: program.md. Current state: STATUS.md. Decisions: docs/decisions/.
+History of every step, commit and failure: logbook/ (RUN_HISTORY.md, FAILURES.md). Ops reports: comms/ops/.
 
 ## Roles and write areas (enforced by .claude/hooks/guard.py and tools/cycle.py)
 - lead: STATUS.md, comms/plans/, comms/reviews/, docs/decisions/, playbooks/
 - referee: eval/, scoreboard/
 - builder: router/, data/, registry/, tests/, scripts/
+- supervisor: comms/ops/ (runs only when a cycle had problems; keeps the cycles running)
 - every role: comms/rfc/, comms/handoffs/, journal/<role>/, kb/<role>/, playbooks/_inbox/, playbooks/active/,
   runs/, .claude/agent-memory/<role>/
 - human only: CLAUDE.md, program.md, START_HERE.md, pyproject.toml, .claude/ (settings, hooks, agents, skills,
-  rules), tools/ (shared infrastructure), ops/, eval/VERSION
+  rules), tools/ (shared infrastructure), ops/, eval/VERSION, logbook/ (written by the driver)
 To change anything outside your area, write an RFC (skill: write-rfc).
 
 ## Lookup order: check what is already known before exploring

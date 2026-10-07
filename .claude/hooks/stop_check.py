@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[2]).resolve()
 CFG = json.loads((ROOT / ".claude/hooks/ownership.json").read_text())
-IGNORE = ("runs/", "comms/handoffs/", "journal/", ".claude/agent-memory/", "playbooks/stats.json",
+IGNORE = ("runs/", "comms/handoffs/", "comms/ops/", "journal/", ".claude/agent-memory/", "playbooks/stats.json",
           ".beads/", "graphify-out/", "uv.lock")
 
 
@@ -58,15 +58,17 @@ def main():
     work = changed_since(start)
     if not work:
         sys.exit(0)
-    folder = ROOT / "comms/handoffs" / role
+    folder = ROOT / ("comms/ops" if role == "supervisor" else f"comms/handoffs/{role}")  # the ops report is its handoff
     wrote = folder.is_dir() and any(p.stat().st_mtime >= start for p in folder.glob("*.md"))
     if wrote:
         sys.exit(0)
     print(json.dumps({
         "decision": "block",
         "reason": (f"You changed {len(work)} file(s) (e.g. {', '.join(work[:3])}) but left no handoff. "
-                   f"Use the handoff skill: write comms/handoffs/{role}/<date>-<task>.md (<= 25 lines), "
-                   f"close or update the bd task, then stop."),
+                   + ("Write your ops report comms/ops/<date>-<cycle>.md and comms/ops/verdict.json, then stop."
+                      if role == "supervisor" else
+                      f"Use the handoff skill: write comms/handoffs/{role}/<date>-<task>.md (<= 25 lines), "
+                      f"close or update the bd task, then stop.")),
     }))
 
 

@@ -23,5 +23,5 @@ jar="$HOME/opt/freerouting/freerouting.jar"
 if [[ -f "$jar" ]] && command -v java > /dev/null 2>&1; then
   exec java -jar "$jar" "${args[@]}"
 fi
-echo "tools/freerouting: no Freerouting found. Run setup_pc.sh, or set PCB_FREEROUTING." >&2
+echo "tools/freerouting: no Freerouting found. Run run.sh (or pcb start), or set PCB_FREEROUTING." >&2
 exit 127

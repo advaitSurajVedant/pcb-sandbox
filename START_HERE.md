@@ -5,14 +5,16 @@ scaffold, first session, unattended cycles. It also builds in a token economy. A
 task graph, a code graph, a section index) instead of re-reading the codebase, and every procedure that worked
 once becomes a short guide the next agent follows.
 
-Keep these three files together (for example in ~/Downloads):
-- START_HERE.md: this file. Appendix A is the scaffold generator.
+The one command is `bash run.sh` (it carries this file inside it): it installs what is missing, builds or
+upgrades the repository, checks Claude Code, and starts the cycles. Keep the two reference files next to it
+(for example in ~/Downloads) for a first install:
 - PCB_ROUTING_REFERENCE.md: domain knowledge (routing, formats, learning methods).
 - PCB_SANDBOX_AGENT_ARCHITECTURE.md: roles, protocols, the evaluation design.
+This file (START_HERE.md) explains everything run.sh does; Appendix A is the scaffold generator.
 
 Checked on 2026-10-07 against: Debian 12 and Ubuntu 24.04, Claude Code 2.1.29x, KiCad 10.0.6, Freerouting 2.4.1,
 graphify 0.9.x, beads 1.2.2.
-<!-- kit-version: 3 -->
+<!-- kit-version: 4 -->
 These tools release weekly. When a command here fails, check that tool's own docs before improvising.
 
 ---
@@ -21,7 +23,8 @@ These tools release weekly. When a command here fails, check that tool's own doc
 
 | Who | Reads | Does |
 |---|---|---|
-| You | §1 to §4 once (about an hour, mostly installs), then §6 and §7 | sudo installs, the browser login, the trust dialog |
+| You | §1 and §2.1, then §7.0 (daily use) | `bash run.sh` once (sudo password, browser login, trust dialog); then `pcb`, `pcb inbox`, `pcb stop` |
+| run.sh / pcb | (it is §2 to §4 and §7 as code) | installs, scaffold or upgrade, checks, the cycle loop, the logbook |
 | Claude Code on the PC | only the section it needs, with Read offset/limit | the rest. It never reads Appendix A, it extracts it |
 
 - Steps tagged **[you]** need you: a sudo password, a browser, or a dialog.
@@ -39,8 +42,9 @@ These tools release weekly. When a command here fails, check that tool's own doc
                 └─ Claude Remote Control ┤   (outbound HTTPS only; no ports opened on the PC)
                                          ▼
  ┌──────────────────── Linux PC: everything runs here ──────────────────────────────┐
- │  tmux: claude (you)        systemd timer ─► tools/cycle.py ─► claude -p --agent  │
- │                                      lead:PLAN ► builder ► referee ► lead:REVIEW │
+ │  pcb start (tmux loop) ─► tools/cycle.py ─► claude -p --agent <role>, per step   │
+ │      lead:PLAN ► builder ► referee ► lead:REVIEW ► (problems?) supervisor        │
+ │      every step committed · logbook/ rewritten each cycle · pcb inbox for you   │
  │  ~/pcb-sandbox (git)  hooks · Bash sandbox (bubblewrap) · beads · graphify       │
  │  tools/kicad-cli (KiCad ≥ 9) · tools/freerouting · uv/Python · gpu-run (ROCm)    │
  │  /srv/pcb-test  owned by another Linux user, so agents cannot read the test set  │
@@ -73,16 +77,17 @@ protected by a separate Linux user instead of a separate machine.
 pcb-sandbox/
 ├── CLAUDE.md  program.md  STATUS.md  START_HERE.md  Makefile  pyproject.toml  uv.lock      (human-owned)
 ├── .claude/  settings.json                                                                   (human-owned)
-│   ├── agents/   lead.md  referee.md  builder.md  summarizer.md
+│   ├── agents/   lead.md  referee.md  builder.md  supervisor.md  summarizer.md
 │   ├── hooks/    guard.py  quiet_bash.py  session_start.py  stop_check.py  statusline.sh  ownership.json
 │   ├── skills/   handoff  write-playbook  write-rfc  submit-candidate
 │   ├── rules/    python.md  boards.md
 │   └── agent-memory/<role>/MEMORY.md                                                         (each role its own)
 ├── tools/   q gpu-run kicad-cli freerouting board_summary.py doc_index.py pb.py cycle.py token_report.py
-│            doctor.sh selftest.py                                                          (human-owned)
+│            runlog.py doctor.sh selftest.py pcb (= run.sh, installed by it)                (human-owned)
+├── logbook/ RUN_HISTORY.md FAILURES.md README.md   (rewritten by the driver; agents can't edit)
 ├── docs/    the two reference files · INDEX.md (generated) · decisions/ (lead)
 ├── playbooks/  _inbox/ active/ (any role)  archive/ (lead)  stats.json
-├── comms/   rfc/ handoffs/<role>/ (any role)  plans/ reviews/ (lead)
+├── comms/   rfc/ handoffs/<role>/ (any role)  plans/ reviews/ (lead)  ops/ (supervisor)
 ├── eval/  scoreboard/   (referee)          router/  data/  registry/  tests/  scripts/   (builder)
 ├── kb/<role>/INDEX.md   journal/<role>/   ops/systemd/   runs/ (git-ignored logs, jobs, quarantine)
 └── .beads/ (task graph)   graphify-out/ (code graph, git-ignored)
@@ -95,14 +100,15 @@ and the hooks and ownership map sit in `.claude/hooks/`, a path Claude Code itse
 
 ## 2. Install the toolchain [you, once]
 
-### 2.1 The quick way: setup_pc.sh (Debian 12/13, Ubuntu 24.04+, x86_64)
+### 2.1 The quick way: run.sh (Debian 12/13, Ubuntu 24.04+, x86_64)
 
-`setup_pc.sh` comes with this file. It takes an inventory first and only adds what is missing. Run it as your
-normal user, not with sudo; it calls sudo itself, only for the root steps its plan lists:
+`run.sh` carries this file and does §2 to §4, then starts the cycles (§7). It takes an inventory first and only
+adds what is missing. Run it as your normal user, not with sudo; it calls sudo itself, only for the root steps
+its plan lists:
 
 ```bash
-bash ~/Downloads/setup_pc.sh --check    # what you have and what it would do; changes nothing
-bash ~/Downloads/setup_pc.sh            # the same plan, asks once, then does it (log: ~/pcb-setup.log)
+bash ~/Downloads/run.sh --check    # what you have and what it would do; changes nothing
+bash ~/Downloads/run.sh            # the same plan, asks once, does it, then starts the cycles (log: ~/pcb-setup.log)
 ```
 
 | Item | Already there | Missing |
@@ -114,9 +120,11 @@ bash ~/Downloads/setup_pc.sh            # the same plan, asks once, then does it
 | uv, Claude Code, beads (`bd`), graphify, pyright | used as is | installed into ~/.local by their official installers |
 | GPU | reported (AMD with its ROCm target such as gfx1100, or NVIDIA) | nothing is installed until the learning milestone. For AMD it adds you to the render and video groups if you aren't in them (root) |
 
-Then it builds the repository (§3), initialises beads and the code graph (§4 step 5), and runs `make test` and
-`make doctor`. A ~/pcb-sandbox made by an older START_HERE.md is moved to ~/pcb-sandbox.old-kit-<date>, never
-deleted, and a fresh one is built. Debian without sudo (common when a root password was set during install): the
+Then it builds the repository (§3) or upgrades an existing one in place (files the agents wrote are never
+touched; kit files you or they changed are kept and reported), initialises beads and the code graph (§4 step 5),
+runs `make test` and `make doctor`, does the one-time Claude Code steps (§4), checks that a headless sandboxed
+session works, installs itself as the `pcb` command, and starts the cycles. A ~/pcb-sandbox made before kit 3
+is moved to ~/pcb-sandbox.old-kit-<date>, never deleted, and a fresh one is built. Debian without sudo (common when a root password was set during install): the
 script prints the few root commands to run with `su -`, then you rerun it. If it stops, fix what the message says
 and rerun; finished steps are skipped.
 
@@ -177,7 +185,7 @@ always beats your subscription, which would bill the API instead of your plan. T
 
 ## 3. Create the repository [you or claude]
 
-`setup_pc.sh` does this step for you. By hand:
+`run.sh` does this step for you. By hand:
 
 ```bash
 mkdir -p ~/pcb-sandbox && cd ~/pcb-sandbox
@@ -200,6 +208,9 @@ All of it is plain files in git: read them, change them, commit.
 
 ## 4. First session [you, about 15 minutes]
 
+`run.sh` does steps 1, 2 (a headless test session that must run a sandboxed command), 4 and 5, asking you only
+for the trust dialog and `/login`. By hand:
+
 1. `cd ~/pcb-sandbox && claude`, then accept the **trust dialog**. Until the folder is trusted, headless runs
    ignore `permissions.allow` in `.claude/settings.json` (Claude Code prints "this workspace has not been trusted").
 2. `/sandbox`: if a Dependencies tab appears, install what it lists and restart `claude`.
@@ -212,7 +223,7 @@ All of it is plain files in git: read them, change them, commit.
 4. Code intelligence (go-to-definition and type errors after each edit, instead of grep plus reading candidates):
    `/plugin marketplace add anthropics/claude-plugins-official` (only needed if it's not already added), then
    `/plugin install pyright-lsp@claude-plugins-official`, then `/reload-plugins` or restart `claude`.
-5. In a shell inside the repo (setup_pc.sh does this for you):
+5. In a shell inside the repo (run.sh does this for you):
    ```bash
    bd init --prefix pcb --skip-agents --skip-hooks --non-interactive   # task graph in .beads/; commits its files
    graphify update .                # code graph: tree-sitter, local, no LLM calls
@@ -427,10 +438,11 @@ prompt-cached. Try it if you prefer beads' integration, then compare with §5.9.
 
 ---
 
-## 6. First milestones (interactive, with you watching)
+## 6. First milestones (what the cycles work through)
 
-Run roles interactively before trusting them unattended. `claude --agent <role>` starts a session *as* that role,
-with a role-specific SessionStart briefing. Its Edit/Write calls outside its area are blocked; shell writes are
+`pcb start` (§7.0) runs these for you; this section says what to expect and how to step in. To work with a role
+yourself, `pcb chat <role>` starts a session *as* that role (it waits until no cycle runs, and commits the
+session at the end), with a role-specific SessionStart briefing. Its Edit/Write calls outside its area are blocked; shell writes are
 not checked in interactive sessions (the driver checks and reverts them in unattended runs), so glance at
 `git status` before you commit.
 
@@ -456,6 +468,36 @@ Useful prompts:
 
 ## 7. Running unattended
 
+### 7.0 Daily use: the pcb command
+
+`run.sh` installs itself as `pcb` (tools/pcb in the repo, linked from ~/.local/bin):
+
+| Command | What it does |
+|---|---|
+| `pcb` | status: running or not, the last steps, STATUS.md, ready tasks, requests waiting for you, the evaluator release |
+| `pcb start` / `pcb start N` | checks, then cycles in the background (tmux) up to "cycles per day" in program.md until `pcb stop`; or N cycles now |
+| `pcb watch` | live view: what the agent is doing (from its transcript), uncommitted changes, the run log (Ctrl-C leaves) |
+| `pcb inbox` | answer the agents' requests: packages (`uv add`; PyTorch gets the ROCm build on AMD), the evaluator release, changes to human-owned files (Claude makes them while you watch, then the tests run) |
+| `pcb stop` / `pcb stop now` | stop after the current step / at once (an interrupted step's changes are set aside with git stash) |
+| `pcb chat [role]` | talk to Claude, or as a role; committed at the end |
+| `pcb report` | regenerate and summarise logbook/ (run history, failures) |
+| `pcb log` | the full run log (runs/logs/pcb-run.log) |
+
+The loop keeps going when you close SSH. Before each cycle it applies your answered requests and sets aside
+leftovers of an interrupted step (logged as a failure, recoverable with `git stash pop`). If the driver crashes,
+the loop runs the supervisor on the error once; a second crash in a row pauses the loop. After a reboot, run
+`pcb start` again (or use the timer, §7.2). Don't edit files in the repo while a cycle runs: the driver would
+treat your edit as the agent's (use `pcb stop` first, or `pcb chat`).
+
+**Supervisor and logbook.** After each cycle the driver checks health: failed steps, steps that used all their
+turns, 3+ incidents, `tools/selftest.py`, and two cycles without progress. If anything is wrong, the supervisor
+role runs (`.claude/agents/supervisor.md`): it finds causes, fixes what is operational (stale task claims,
+`uv sync`, the code graph), files requests for anything human-owned, writes comms/ops/<date>-<cycle>.md, and
+decides to continue, retry one step, or pause. Two mostly-failed cycles in a row pause regardless (circuit
+breaker), so a broken setup can't burn your plan. Then the driver rewrites logbook/RUN_HISTORY.md (every step:
+result, turns, tokens, files, incidents, commit hash) and logbook/FAILURES.md (every failure and how it was
+handled) and commits them. logbook/README.md explains every record and the commit conventions.
+
 ### 7.1 One cycle by hand
 
 ```bash
@@ -469,19 +511,24 @@ Per step, the driver:
    budget caps;
 2. undoes any commits the agent made (keeping their changes) and restores ignore rules (`.gitignore` files,
    `.git/info/exclude`), so nothing can hide from the next check;
-3. reverts anything outside the role's area (restores tracked files, quarantines new ones under runs/quarantine/,
-   logs to registry/incidents.jsonl);
+3. reverts anything outside the role's area: restores tracked files, quarantines new ones under runs/quarantine/,
+   and quarantines git-ignored files (boards, checkpoints) only if this step created or changed them, so one
+   role's downloads survive the next role's step; everything is logged to registry/incidents.jsonl;
 4. logs tokens to registry/tokens.jsonl;
 5. commits.
+
+After the plan: the health check and, if needed, the supervisor (§7.0), then the logbook commit. Exit codes:
+0 done or stopped, 3 still at a usage limit, 4 paused.
 
 Other options:
 - `--dry-run` prints the commands without calling Claude.
 - `--task bd-xx --plan builder` runs one specific task.
 - `--plan builder,referee` runs a custom step order.
+- `--no-supervise` skips the health check; `--supervise "<problem>"` runs only the supervisor on a problem.
 
 It refuses to start on a dirty tree, so every change can be attributed to one step.
 
-### 7.2 On a schedule
+### 7.2 On a schedule (instead of `pcb start`, survives reboots)
 
 ```bash
 systemctl --user link ~/pcb-sandbox/ops/systemd/pcb-cycle.service ~/pcb-sandbox/ops/systemd/pcb-cycle.timer
@@ -510,8 +557,9 @@ touch ~/pcb-sandbox/STOP                             # pause after the current s
 | Shell commands do damage or exfiltrate | Bash sandbox (bubblewrap). Writes go only to the repo and tool caches; network goes only to pypi, pytorch, github. Strict mode (`allowUnsandboxedCommands: false`) plus `failIfUnavailable: true`. The one exception, `tools/gpu-run`, only starts router/eval scripts whose code matches the commit before the current step |
 | Training on the test set (PostTrainBench's failure mode) | the test set lives in /srv/pcb-test under another Linux user (§7.5); reads are also denied by rule and guard |
 | Billing surprise | the driver strips API keys and checks `claude auth status`; never use `--bare` (it requires an API key) |
-| Runaway sessions | turn caps, list-price budget caps, timeout, STOP file, one driver at a time (lock) |
-| Silent regressions | one commit per step: `git revert` any step; incidents log; Referee-only results |
+| Runaway sessions | turn caps, list-price budget caps, timeout, STOP file, one driver at a time (lock), the circuit breaker (two mostly-failed cycles pause the run) |
+| The supervisor overreaching | it may only write comms/ops/ and run `bd`, `uv sync`, `graphify update`; anything else is an RFC for you; the same enforcement as every role |
+| Silent regressions | one commit per step: `git revert` any step; incidents log; Referee-only results; logbook/ (driver-written, protected) |
 
 ### 7.5 Test-set isolation (before the first test-suite milestone)
 
@@ -539,8 +587,11 @@ guard are just extra layers.
 | "Ignoring N permissions.allow entries ... not trusted" | folder never trusted interactively | run `claude` in the repo once and accept the dialog |
 | "Read-only file system" from a command | sandbox write boundary | add the path to `sandbox.filesystem.allowWrite` (you edit settings.json) |
 | network errors in Bash (pip, git clone) | host not in `sandbox.network.allowedDomains` | add the host, if you want agents to reach it |
+| `pcb` says "paused" | the supervisor or the circuit breaker stopped the loop | read logbook/FAILURES.md and the newest comms/ops/ report; fix what it says (often a request in `pcb inbox`), then `pcb start` |
+| run.sh stops at "sandbox check failed" | a headless Claude Code session couldn't run a sandboxed command (login, trust, bubblewrap/socat, user namespaces) | the message shows Claude's own error; fix that, rerun run.sh |
+| `pcb: command not found` | ~/.local/bin isn't on PATH in this shell yet | open a new terminal, or `export PATH="$HOME/.local/bin:$PATH"`; run.sh adds it to ~/.bashrc |
 | GPU not visible in Bash | sandbox device isolation (AMD: /dev/kfd, /dev/dri; NVIDIA: /dev/nvidia*) | use `tools/gpu-run` (outside the sandbox; router/eval code as last committed) |
-| `tools/kicad-cli`: no KiCad, or older than 9 | no KiCad ≥ 9 installed | rerun `setup_pc.sh` (adds the KiCad 10 AppImage next to it), or set `PCB_KICAD_CLI` |
+| `tools/kicad-cli`: no KiCad, or older than 9 | no KiCad ≥ 9 installed | rerun `run.sh` (adds the KiCad 10 AppImage next to it), or set `PCB_KICAD_CLI` |
 | PyTorch doesn't see the AMD GPU | missing groups, card support, or kernel | `id` must list render and video (log out and in after setup); compare the ROCm target `make doctor` prints with AMD's ROCm compatibility list; very new cards may need a backports kernel |
 | bd errors about locks or the writer when agents overlap | embedded Dolt has a single writer | run roles sequentially (the default), or switch to server mode per the beads docs |
 | graphify answers look stale | pull or merge without re-parse | `graphify update .` |
@@ -647,15 +698,17 @@ Goal: route real PCBs. Compare results lexicographically (docs/PCB_SANDBOX_AGENT
 integrity > zero shorts > legal completion > zero DRC errors > constraints > length/vias/runtime.
 A legally completed ugly board beats an incomplete pretty one. Illegal copper never counts as routed.
 Human-owned goals, budgets and versions: program.md. Current state: STATUS.md. Decisions: docs/decisions/.
+History of every step, commit and failure: logbook/ (RUN_HISTORY.md, FAILURES.md). Ops reports: comms/ops/.
 
 ## Roles and write areas (enforced by .claude/hooks/guard.py and tools/cycle.py)
 - lead: STATUS.md, comms/plans/, comms/reviews/, docs/decisions/, playbooks/
 - referee: eval/, scoreboard/
 - builder: router/, data/, registry/, tests/, scripts/
+- supervisor: comms/ops/ (runs only when a cycle had problems; keeps the cycles running)
 - every role: comms/rfc/, comms/handoffs/, journal/<role>/, kb/<role>/, playbooks/_inbox/, playbooks/active/,
   runs/, .claude/agent-memory/<role>/
 - human only: CLAUDE.md, program.md, START_HERE.md, pyproject.toml, .claude/ (settings, hooks, agents, skills,
-  rules), tools/ (shared infrastructure), ops/, eval/VERSION
+  rules), tools/ (shared infrastructure), ops/, eval/VERSION, logbook/ (written by the driver)
 To change anything outside your area, write an RFC (skill: write-rfc).
 
 ## Lookup order: check what is already known before exploring
@@ -700,14 +753,14 @@ When compacting, keep: task id and goal, decisions and why, files changed, comma
 problems, the next step. Drop: tool output, file contents, dead ends (one line each).
 __PCB_EOF__
 put program.md 644 <<'__PCB_EOF__'
-# program.md (human-owned: agents read it, never edit it)
+# program.md: yours to edit (the agents only read it; they ask for changes through comms/rfc/)
 
 ## Goal contract
 Tiers T0..T5, compared lexicographically, exactly as in docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md §1.
 Only DRC-legal copper counts as a completed connection. Changes to this section need you.
 
 ## Versions and conventions
-- KiCad 9 or 10 through tools/kicad-cli (a system KiCad >= 9, or the KiCad 10 AppImage setup_pc.sh puts in
+- KiCad 9 or 10 through tools/kicad-cli (a system KiCad >= 9, or the KiCad 10 AppImage run.sh puts in
   ~/opt/kicad). Net syntax differs: (net 3 "GND") in 9 vs (net "GND") in 10; read both.
 - Freerouting 2.4.x through tools/freerouting (bundled Java 25 runtime, headless), always with a time cap.
 - Machine: Debian 12, AMD GPU (ROCm). PyTorch ROCm wheels at the learning milestone, not before.
@@ -715,7 +768,8 @@ Only DRC-legal copper counts as a completed connection. Changes to this section 
 - Default fab rule set for synthetic boards: TODO (for example 0.15 mm track and clearance, via 0.3/0.6 mm).
 
 ## Budgets
-- Per role run: turns lead 40, referee 60, builder 60 (tools/cycle.py); wall clock 90 min.
+- Per role run: turns lead 40, referee 60, builder 60, supervisor 30 (tools/cycle.py); wall clock 90 min.
+- The supervisor runs only after a cycle with problems; two mostly-failed cycles in a row pause the run.
 - Unattended cycles: TODO per day (start with 2 and read tools/token_report.py before raising it).
 - GPU: one job at a time (PCB_MAX_GPU_JOBS) until a Trainer role exists.
 - Pause everything: create a file named STOP in the repo root.
@@ -782,7 +836,8 @@ You are the Lead of the PCB routing sandbox. You plan and review; you never impl
 The prompt says PLAN or REVIEW.
 
 PLAN
-1. Read STATUS.md, `bd ready -n 20`, open RFCs in comms/rfc/ and the newest scoreboard report, if any.
+1. Read STATUS.md, `bd ready -n 20`, open RFCs in comms/rfc/, the newest scoreboard report and the newest
+   supervisor report in comms/ops/ (problems from the last cycle and tasks it flagged for you), if any.
 2. Choose at most 3 tasks that raise the lowest unmet tier of the goal contract (completion before quality,
    measurement before optimization).
 3. For each: `bd create "<imperative title>" -l role:<builder|referee> -p <0-2> -d "<goal; inputs; done when; budget>"`,
@@ -790,7 +845,7 @@ PLAN
 4. Rewrite the Next section of STATUS.md (at most 15 lines), write a 3-line handoff (skill: handoff), and stop.
 
 REVIEW
-1. Read the handoffs written since your last review (comms/handoffs/*/), new scoreboard/reports/,
+1. Read the handoffs written since your last review (comms/handoffs/*/), comms/ops/ reports, new scoreboard/reports/,
    `bd list -s closed -n 10`, and registry/incidents.jsonl if it grew.
 2. Update STATUS.md (at most 60 lines: Now / Results / Risks / Next). Only Referee numbers go under Results.
 3. Curate playbooks: `tools/pb.py list --inbox`. Promote drafts that have a successful reuse
@@ -845,6 +900,45 @@ maxTurns: 8
 ---
 Summarize exactly what you are pointed at, in at most 15 lines: key facts, errors with file:line, numbers,
 and what is missing or unclear. Quote exact identifiers. No speculation and no advice.
+__PCB_EOF__
+put .claude/agents/supervisor.md 644 <<'__PCB_EOF__'
+---
+name: supervisor
+description: Operations monitor for the unattended cycles. The cycle driver runs it after a cycle with problems (failed or capped steps, failing self-tests, many incidents, no progress). It finds causes, fixes what is operational, and tells the driver to continue, retry a step or pause. Not for routing, evaluation or planning work.
+tools: Read, Grep, Glob, Bash, Write, Edit, Agent(summarizer, Explore)
+model: opus
+effort: high
+memory: project
+maxTurns: 30
+---
+You are the Supervisor. The cycle driver calls you when a cycle had problems. Keep the sandbox running
+safely. Never do the other roles' work, and never change goals, scores, protocols or human-owned files.
+
+Input: the health file named in your prompt (runs/state/health-<cycle>.json) lists the problems: failed
+steps with their error text, steps that hit the turn cap, incidents, self-test failures, doctor FAIL lines,
+no progress, or a driver error.
+
+1. Find each cause from evidence, cheapest first: the health file, the step records in registry/tokens.jsonl
+   (tail), logbook/FAILURES.md, registry/incidents.jsonl (tail), the role's newest handoff,
+   `bd list --status in_progress`, runs/logs/. Typical causes: a task too big for the turn cap; a stale
+   claim; a missing package or network host; a broken environment (venv, code graph); a failing tool or
+   hook; Claude Code itself failing to start (sandbox, login); a role repeatedly writing outside its area.
+2. Fix what is yours to fix:
+   - beads: release stale claims (`bd update <id> --status open`), add a note with the cause, and for a
+     task that hit the turn cap twice, create `bd create "split <id>: <why>" -l role:lead -p 0`.
+   - environment: `uv sync`, `graphify update .`. Nothing else that installs or upgrades software.
+   - anything that needs a human-owned file, a new package or a network host: an RFC with the exact change
+     (skill: write-rfc). Never work around a block, and never edit files outside comms/ops/ yourself.
+3. Write comms/ops/<YYYY-MM-DD>-<cycle>.md, at most 30 lines: problems, causes (with evidence), what you
+   did, what the human must do (or "nothing"), and your verdict with its reason.
+4. Write comms/ops/verdict.json, exactly:
+   {"cycle": "<cycle id from the prompt>", "action": "continue|retry|pause", "retry_step": "<plan step for
+   retry, e.g. builder>", "reason": "<one line>", "human": "<what the human must do, or empty>"}
+   - continue: handled, or harmless.
+   - retry: a step failed for a reason you removed (e.g. a stale claim); the driver re-runs it once.
+   - pause: continuing would waste the plan or do harm (the same failure keeps coming back, the environment
+     is broken, or a human decision is needed first). Say exactly what the human must do.
+5. Add at most 2 lines to kb/supervisor/INDEX.md if you learned a failure pattern. Then stop.
 __PCB_EOF__
 put .claude/hooks/guard.py 755 <<'__PCB_EOF__'
 #!/usr/bin/env python3
@@ -981,13 +1075,14 @@ put .claude/hooks/ownership.json 755 <<'__PCB_EOF__'
   "roles": {
     "lead": ["STATUS.md", "comms/plans/", "comms/reviews/", "docs/decisions/", "playbooks/"],
     "referee": ["eval/", "scoreboard/"],
-    "builder": ["router/", "data/", "registry/", "tests/", "scripts/"]
+    "builder": ["router/", "data/", "registry/", "tests/", "scripts/"],
+    "supervisor": ["comms/ops/"]
   },
   "shared": ["comms/rfc/", "comms/handoffs/", "playbooks/_inbox/", "playbooks/active/", "playbooks/stats.json",
              "runs/", "journal/{role}/", "kb/{role}/", ".claude/agent-memory/{role}/"],
   "protected": ["CLAUDE.md", "program.md", "START_HERE.md", ".gitignore", ".graphifyignore", "Makefile", "pyproject.toml",
                 ".claude/settings.json", ".claude/hooks/", ".claude/agents/", ".claude/skills/", ".claude/rules/",
-                "tools/", "ops/", "eval/VERSION"],
+                "tools/", "ops/", "eval/VERSION", "logbook/"],
   "read_guard": {
     "max_lines": 800, "max_bytes": 60000, "peek_lines": 200,
     "deny_prefixes": ["/srv/pcb-test"],
@@ -1196,7 +1291,7 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[2]).resolve()
 CFG = json.loads((ROOT / ".claude/hooks/ownership.json").read_text())
-IGNORE = ("runs/", "comms/handoffs/", "journal/", ".claude/agent-memory/", "playbooks/stats.json",
+IGNORE = ("runs/", "comms/handoffs/", "comms/ops/", "journal/", ".claude/agent-memory/", "playbooks/stats.json",
           ".beads/", "graphify-out/", "uv.lock")
 
 
@@ -1241,15 +1336,17 @@ def main():
     work = changed_since(start)
     if not work:
         sys.exit(0)
-    folder = ROOT / "comms/handoffs" / role
+    folder = ROOT / ("comms/ops" if role == "supervisor" else f"comms/handoffs/{role}")  # the ops report is its handoff
     wrote = folder.is_dir() and any(p.stat().st_mtime >= start for p in folder.glob("*.md"))
     if wrote:
         sys.exit(0)
     print(json.dumps({
         "decision": "block",
         "reason": (f"You changed {len(work)} file(s) (e.g. {', '.join(work[:3])}) but left no handoff. "
-                   f"Use the handoff skill: write comms/handoffs/{role}/<date>-<task>.md (<= 25 lines), "
-                   f"close or update the bd task, then stop."),
+                   + ("Write your ops report comms/ops/<date>-<cycle>.md and comms/ops/verdict.json, then stop."
+                      if role == "supervisor" else
+                      f"Use the handoff skill: write comms/handoffs/{role}/<date>-<task>.md (<= 25 lines), "
+                      f"close or update the bd task, then stop.")),
     }))
 
 
@@ -1439,6 +1536,7 @@ __PCB_EOF__
 put .graphifyignore 644 <<'__PCB_EOF__'
 # Same syntax as .gitignore. Keep the graph to code and curated docs.
 START_HERE.md
+logbook/
 data/
 runs/
 journal/
@@ -1457,7 +1555,7 @@ graphify-out/
 *.jsonl
 __PCB_EOF__
 put Makefile 644 <<'__PCB_EOF__'
-.PHONY: doctor index graph report cycle dry lint test
+.PHONY: doctor index graph report history cycle dry lint test
 doctor:
 	bash tools/doctor.sh
 index:
@@ -1466,6 +1564,8 @@ graph:
 	graphify update .
 report:
 	python3 tools/token_report.py --days 7
+history:
+	python3 tools/runlog.py
 cycle:
 	python3 tools/cycle.py --cycles 1
 dry:
@@ -1522,6 +1622,42 @@ Reference sections (line ranges in docs/INDEX.md):
 - PCB_ROUTING_REFERENCE.md: §1.1, §1.4, §2.1-2.2, §5 (evaluation, reward hacking), §7.6
 - PCB_SANDBOX_AGENT_ARCHITECTURE.md: §1 goal contract, §11 evaluation stage, §12 guardrails
 Notes: (none yet)
+__PCB_EOF__
+put kb/supervisor/INDEX.md 644 <<'__PCB_EOF__'
+# supervisor knowledge base
+One line per entry: recurring failure → cause → fix that worked. Newest first.
+__PCB_EOF__
+put logbook/README.md 644 <<'__PCB_EOF__'
+# logbook: what happened, step by step (written by the driver and pcb; agents can't edit it)
+
+| File | What it holds | Written by |
+|---|---|---|
+| RUN_HISTORY.md | every cycle: each step's result, turns, tokens, files, incidents and commit hash; plus setup, upgrade, start, stop and pause events | tools/runlog.py, after every cycle and every pcb action |
+| FAILURES.md | every failure and how it was handled: failed or capped steps, usage limits, incidents, supervisor verdicts, driver errors, set-aside changes | tools/runlog.py |
+| README.md | this page | the kit |
+
+Raw data behind these pages (machine-readable):
+- registry/tokens.jsonl: one record per step (tokens, turns, cost estimate, files, incidents, summary)
+- registry/incidents.jsonl: every change a role made outside its area, and what the driver did about it
+- ~/.local/state/pcb/events.jsonl: setup, upgrade, start, stop, pause, set-aside and supervisor events
+  (outside the repo, so no agent can rewrite it)
+- runs/state/health-<cycle>.json: what the driver checked after a cycle with problems
+- comms/ops/: the supervisor's reports and its last verdict
+- comms/handoffs/<role>/: what each step did, in the role's own words
+
+## How a cycle runs and gets committed
+1. tools/cycle.py runs the plan: lead PLAN → builder → referee → lead REVIEW. Each step is one fresh
+   `claude -p --agent <role>` session with a turn cap and a budget cap.
+2. After each step the driver undoes commits the agent made (keeping the changes), restores ignore rules,
+   reverts anything outside the role's area (logged to registry/incidents.jsonl), and commits the step as
+   `[<cycle>][<step>] <summary>` (tagged [error] or [limited] when that happened).
+3. After the plan it checks health: failed steps, turn caps, incidents, `tools/selftest.py`, progress. If
+   anything is wrong, the supervisor step runs (`[<cycle>][supervisor] ...`), writes comms/ops/, and decides:
+   continue, retry one step, or pause. Two mostly-failed cycles in a row pause the run regardless.
+4. Last, the driver regenerates this logbook and commits it as `[<cycle>][logbook] ...`.
+
+Commits made by you or by pcb on your behalf start with `human:` (setup, upgrades, approved requests,
+program.md values, set-aside changes). `git log --oneline` reads as the full story; `pcb report` summarizes it.
 __PCB_EOF__
 put ops/systemd/pcb-cycle.service 644 <<'__PCB_EOF__'
 [Unit]
@@ -1875,8 +2011,15 @@ restores ignore rules, reverts every change outside the role's write area (logge
 registry/incidents.jsonl), appends token use to registry/tokens.jsonl, and commits the step. On a plan
 usage limit it sleeps until the reset time it can parse (or --limit-wait-min) and retries the step.
 
+After the plan it checks the cycle's health (failed or capped steps, incidents, tools/selftest.py,
+progress). If anything is wrong the supervisor role runs, writes comms/ops/, and decides: continue,
+retry one step, or pause (exit code 4). Two mostly-failed cycles in a row pause regardless. Last, it
+regenerates logbook/ (tools/runlog.py) and commits it.
+
 usage: python3 tools/cycle.py [--cycles N] [--plan lead:PLAN,builder,referee,lead:REVIEW]
                               [--task BD-ID --plan <role>] [--dry-run] [--no-commit] [--allow-dirty]
+                              [--no-supervise] [--supervise "<what went wrong>"]
+exit codes: 0 done or stopped (STOP file), 3 still at a usage limit, 4 paused (supervisor or breaker).
 Create a file named STOP in the repo root to stop after the current step.
 Human-owned file (agents can't edit it).
 """
@@ -1905,8 +2048,14 @@ IGNORED_OK_PARTS = ("__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache"
 EXCLUDE = ROOT / ".git/info/exclude"
 SAVED = {}  # content of .git/info/exclude at start, restored after every step
 
-MAX_TURNS = {"lead": 40, "referee": 60, "builder": 60}
-BUDGET_USD = {"lead": 4, "referee": 8, "builder": 8}  # list-price estimate cap per run, a runaway guard
+STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "pcb"  # outside the repo
+EVENTS = STATE / "events.jsonl"
+HEALTH = ROOT / "runs/state/health-history.json"
+VERDICT = ROOT / "comms/ops/verdict.json"
+EVENTS_ON = [True]  # off for --dry-run
+
+MAX_TURNS = {"lead": 40, "referee": 60, "builder": 60, "supervisor": 30}
+BUDGET_USD = {"lead": 4, "referee": 8, "builder": 8, "supervisor": 3}  # list-price estimate cap, a runaway guard
 PROMPTS = {
     "lead:PLAN": "PLAN. Follow the PLAN steps in your brief. Cycle {cycle}.",
     "lead:REVIEW": "REVIEW. Follow the REVIEW steps in your brief. Cycle {cycle}.",
@@ -1915,6 +2064,9 @@ PROMPTS = {
     "referee": ("Claim your top ready task (bd ready -l role:referee --claim --json) and complete it per your "
                 "brief; if none, evaluate registry/pending.txt when your harness exists. Otherwise stop. "
                 "Cycle {cycle}."),
+    "supervisor": ("SUPERVISE cycle {cycle}. The driver found problems; they are listed in {health}. Follow your "
+                   "brief: find the causes, fix what is yours to fix, write comms/ops/<date>-{cycle}.md and "
+                   "comms/ops/verdict.json (with \"cycle\": \"{cycle}\"), then stop."),
 }
 TASK_PROMPT = "Do beads task {task} per your brief (bd show {task}). Cycle {cycle}."
 RETRY_NOTE = ("Your previous attempt was cut off by a usage limit; its partial changes are in the last commit "
@@ -1925,6 +2077,20 @@ RESET_RE = re.compile(r"resets?\s+(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)?", 
 
 def now():
     return dt.datetime.now().isoformat(timespec="seconds")
+
+
+def event(kind, **fields):
+    """Append to ~/.local/state/pcb/events.jsonl (outside the repo, so no agent can rewrite it)."""
+    rec = {"ts": now(), "kind": kind, **fields}
+    if not EVENTS_ON[0]:
+        return rec
+    try:
+        STATE.mkdir(parents=True, exist_ok=True)
+        with EVENTS.open("a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+    except OSError:
+        pass
+    return rec
 
 
 def jappend(path, obj):
@@ -2019,13 +2185,39 @@ def restore_ignore_rules(base, role, cycle_id):
     return incidents
 
 
-def enforce(role, cycle_id, base):
+def ignored_snapshot():
+    """{path: (mtime_ns, size)} for every git-ignored file outside IGNORED_OK (boards, checkpoints, caches).
+    Git can't restore ignored files, so the driver compares snapshots taken before and after each step."""
+    snap = {}
+    for status, path, _ in porcelain(ignored=True):
+        if status != "!!" or ignored_ok(path):
+            continue
+        top = ROOT / path.rstrip("/")
+        files = [top] if not top.is_dir() or top.is_symlink() else \
+            (Path(d) / f for d, _, fs in os.walk(top) for f in fs)
+        for f in files:
+            rel = f.relative_to(ROOT).as_posix()
+            if ignored_ok(rel):
+                continue
+            try:
+                st = f.lstat()
+            except OSError:
+                continue
+            snap[rel] = (st.st_mtime_ns, st.st_size)
+    return snap
+
+
+def enforce(role, cycle_id, base, before):
     """Revert anything the role changed outside its area. Returns the incident list."""
     incidents = restore_ignore_rules(base, role, cycle_id)
-    for status, path, orig in porcelain(ignored=True):
-        if status != "!!" or ignored_ok(path) or allowed(path, role):
+    after = ignored_snapshot()
+    for path, sig in sorted(after.items()):  # new or changed ignored files: only these are this step's doing
+        if before.get(path) == sig or allowed(path, role):
             continue
-        incidents.append(log_incident(cycle_id, role, path, status, quarantine(path, cycle_id)))
+        incidents.append(log_incident(cycle_id, role, path, "!!", quarantine(path, cycle_id)))
+    for path in sorted(before.keys() - after.keys()):
+        if not allowed(path, role):
+            incidents.append(log_incident(cycle_id, role, path, "!!", "deleted (git-ignored, so it can't be restored)"))
     for status, path, orig in porcelain():
         paths = [p for p in (path, orig) if p]
         bad = [p for p in paths if not allowed(p, role)]
@@ -2119,16 +2311,18 @@ def limit_wait_seconds(text, default_min):
     return default_min * 60
 
 
-def run_step(step, cycle_id, args, retry=False):
+def run_step(step, cycle_id, args, retry=False, note="", **fields):
     role = step.partition(":")[0]
     if role not in OWN["roles"]:
         raise SystemExit(f"unknown role in plan: {role}")
-    if args.task and role != "lead":
+    if args.task and role not in ("lead", "supervisor"):
         prompt = TASK_PROMPT.format(task=args.task, cycle=cycle_id)
     else:
-        prompt = (PROMPTS.get(step) or PROMPTS[role]).format(cycle=cycle_id)
+        prompt = (PROMPTS.get(step) or PROMPTS[role]).format(cycle=cycle_id, **fields)
     if retry:
         prompt = RETRY_NOTE + prompt
+    if note:
+        prompt = note + " " + prompt
     cmd = [CLAUDE, "-p", prompt, "--agent", role, "--output-format", "json",
            "--permission-mode", args.permission_mode,
            "--max-turns", str(MAX_TURNS.get(role, 40)), "--max-budget-usd", str(BUDGET_USD.get(role, 5))]
@@ -2136,6 +2330,7 @@ def run_step(step, cycle_id, args, retry=False):
     stderr, rc = "", 0
     base = git("rev-parse", "HEAD").stdout.strip()
     branch = git("symbolic-ref", "-q", "--short", "HEAD").stdout.strip()
+    before = {} if args.dry_run else ignored_snapshot()
     if args.dry_run:
         print("  DRY:", shlex.join(cmd))
         res = fake_result(step)
@@ -2157,12 +2352,12 @@ def run_step(step, cycle_id, args, retry=False):
         if git("rev-parse", "HEAD").stdout.strip() != base:  # the agent committed: undo, keep the changes
             git("reset", "-q", "--soft", base)
             incidents.append(log_incident(cycle_id, role, "(agent commits)", "", f"soft-reset to {base[:10]}"))
-        incidents += enforce(role, cycle_id, base)
+        incidents += enforce(role, cycle_id, base, before)
     changed = len([p for _, p, _ in porcelain() if not p.startswith(DRIVER_FILES)])
     tot, by_model = token_totals(res)
     record = {"ts": now(), "cycle": cycle_id, "step": step, "role": role, "task": args.task,
               "session_id": res.get("session_id"), "subtype": res.get("subtype"),
-              "is_error": bool(res.get("is_error")), "limited": limited, "retry": retry,
+              "is_error": bool(res.get("is_error")), "limited": limited, "retry": retry or bool(note),
               "turns": res.get("num_turns"), "wall_s": round(time.time() - t0, 1),
               "tokens": tot, "by_model": by_model, "cost_usd_list_price": res.get("total_cost_usd"),
               "files_changed": changed, "incidents": len(incidents), "dry_run": args.dry_run,
@@ -2173,8 +2368,113 @@ def run_step(step, cycle_id, args, retry=False):
         commit(cycle_id, step, record["summary"], tag)
     print(f"[{cycle_id}] {step}: {res.get('subtype')} turns={res.get('num_turns')} "
           f"in={tot['input']} out={tot['output']} cache_read={tot['cache_read']} "
-          f"files={changed} incidents={len(incidents)} | {record['summary'][:90]!r}")
-    return ("limited" if limited else "error" if res.get("is_error") else "ok"), text
+          f"files={changed} incidents={len(incidents)} | {record['summary'][:90]!r}", flush=True)
+    return ("limited" if limited else "error" if res.get("is_error") else "ok"), text, record
+
+
+def selftest_failure():
+    """'' when tools/selftest.py passes, else its last lines. Catches broken hooks, guard or driver."""
+    try:
+        p = subprocess.run([sys.executable, "tools/selftest.py"], cwd=ROOT, capture_output=True, text=True,
+                           timeout=900, env=dict(os.environ, PCB_IN_SELFTEST="1",
+                                                 XDG_STATE_HOME=str(ROOT / "runs/state/selftest")))
+    except subprocess.TimeoutExpired:
+        return "tools/selftest.py timed out after 15 min"
+    return "" if p.returncode == 0 else "\n".join((p.stdout + p.stderr).strip().splitlines()[-25:])
+
+
+def doctor_fails():
+    try:
+        p = subprocess.run(["bash", "tools/doctor.sh"], cwd=ROOT, capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.TimeoutExpired):
+        return ["tools/doctor.sh didn't finish"]
+    return [line.strip() for line in p.stdout.splitlines() if line.strip().startswith("FAIL")]
+
+
+def assess(cycle_id, records, run_checks=True):
+    """What went wrong in this cycle, for the supervisor. Also keeps a short history for the breaker."""
+    problems = []
+    for r in records:
+        if r.get("limited"):
+            continue
+        if r.get("is_error"):
+            problems.append({"kind": "step_failed", "step": r["step"], "subtype": r.get("subtype"),
+                             "detail": (r.get("summary") or "")[:600]})
+        elif (r.get("turns") or 0) >= MAX_TURNS.get(r["role"], 40):
+            problems.append({"kind": "turn_cap", "step": r["step"], "turns": r.get("turns"),
+                             "detail": "the step used all its turns; the task may be too big or stuck"})
+    incidents = sum(r.get("incidents", 0) for r in records)
+    if incidents >= 3:
+        problems.append({"kind": "incidents", "count": incidents,
+                         "detail": "roles wrote outside their areas; see registry/incidents.jsonl"})
+    if run_checks and not os.environ.get("PCB_IN_SELFTEST"):  # never recurse from inside the self-tests
+        st = selftest_failure()
+        if st:
+            problems.append({"kind": "selftest_failed", "detail": st})
+    try:
+        hist = json.loads(HEALTH.read_text())
+    except (OSError, json.JSONDecodeError):
+        hist = []
+    progress = sum(r.get("files_changed", 0) for r in records if r["role"] in ("builder", "referee"))
+    if records and progress == 0 and hist and hist[-1].get("progress", 1) == 0:
+        problems.append({"kind": "no_progress",
+                         "detail": "builder and referee changed no files in two cycles in a row"})
+    errors = sum(1 for r in records if r.get("is_error") and not r.get("limited"))
+    breaker = bool(records) and errors >= max(2, len(records) - 1) and bool(hist) and hist[-1].get("errors", 0) >= 2
+    HEALTH.parent.mkdir(parents=True, exist_ok=True)
+    HEALTH.write_text(json.dumps((hist + [{"cycle": cycle_id, "errors": errors, "progress": progress}])[-20:]))
+    return {"cycle": cycle_id, "problems": problems, "breaker": breaker,
+            "steps": [{k: r.get(k) for k in ("step", "subtype", "is_error", "limited", "turns", "files_changed",
+                                             "incidents", "summary")} for r in records]}
+
+
+def supervise(cycle_id, health, args):
+    """Run the supervisor step on a health report; return its verdict (never raises)."""
+    health["doctor_fail"] = [] if args.dry_run or os.environ.get("PCB_IN_SELFTEST") else doctor_fails()
+    path = ROOT / "runs/state" / f"health-{cycle_id}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(health, indent=1))
+    verdict = {"action": "continue", "retry_step": "", "reason": "", "human": ""}
+    try:
+        status, _, rec = run_step("supervisor", cycle_id, args, health=path.relative_to(ROOT).as_posix())
+    except Exception as exc:  # the supervisor must never take the driver down
+        status, rec = "error", {"summary": f"{exc.__class__.__name__}: {exc}"}
+    try:
+        v = json.loads(VERDICT.read_text())
+        if v.get("cycle") == cycle_id and v.get("action") in ("continue", "retry", "pause"):
+            verdict.update({k: str(v.get(k) or "") for k in verdict})
+        else:
+            verdict["reason"] = "no verdict for this cycle in comms/ops/verdict.json; continuing"
+    except (OSError, json.JSONDecodeError):
+        verdict["reason"] = "the supervisor left no readable verdict; continuing"
+    if status == "error":
+        verdict["reason"] = f"the supervisor step failed ({(rec.get('summary') or '')[:120]}); {verdict['reason']}"
+    if health.get("breaker"):
+        verdict.update(action="pause", reason="most steps failed in two cycles in a row (circuit breaker); "
+                       + verdict["reason"],
+                       human=verdict["human"] or "read logbook/FAILURES.md and comms/ops/, fix the cause, then pcb start")
+    head = git("log", "-1", "--format=%s").stdout.strip()
+    if head.startswith(f"[{cycle_id}][supervisor]"):  # name the commit after the decision, not the last chat line
+        git("commit", "-q", "--amend", "-m",
+            f"[{cycle_id}][supervisor] verdict: {verdict['action']}: {verdict['reason'][:90]}")
+    event("supervisor", cycle=cycle_id, problems=[p["kind"] for p in health["problems"]], **verdict)
+    print(f"[{cycle_id}] supervisor verdict: {verdict['action']} | {verdict['reason'][:120]}", flush=True)
+    return verdict
+
+
+def write_logbook(cycle_id, args):
+    """Regenerate logbook/ from the records and commit it."""
+    if args.dry_run or args.no_commit:
+        return
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("pcb_runlog", ROOT / "tools/runlog.py")
+        runlog = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runlog)
+        runlog.generate(ROOT, EVENTS)
+    except Exception as exc:  # the logbook must never take the driver down
+        print(f"  logbook not updated: {exc.__class__.__name__}: {exc}", file=sys.stderr)
+    commit(cycle_id, "logbook", "run history and failures updated")
 
 
 def trusted():
@@ -2243,32 +2543,66 @@ def main(argv=None):
     ap.add_argument("--no-commit", action="store_true")
     ap.add_argument("--allow-dirty", action="store_true")
     ap.add_argument("--allow-api-key", action="store_true")
+    ap.add_argument("--no-supervise", action="store_true", help="skip the health check and supervisor step")
+    ap.add_argument("--supervise", metavar="PROBLEM", help="only run the supervisor on this problem text")
     args = ap.parse_args(argv)
     plan = [s.strip() for s in args.plan.split(",") if s.strip()]
     if args.task and (len(plan) != 1 or plan[0].startswith("lead")):
         raise SystemExit("--task needs a single non-lead step, e.g. --task bd-12 --plan builder")
+    EVENTS_ON[0] = not args.dry_run
     preflight(args)
     acquire_lock()
     try:
+        if args.supervise:
+            cycle_id = f"{dt.datetime.now():%Y%m%d-%H%M%S}-s"
+            health = {"cycle": cycle_id, "breaker": False, "steps": [],
+                      "problems": [{"kind": "driver_error", "detail": args.supervise[-3000:]}]}
+            verdict = supervise(cycle_id, health, args)
+            write_logbook(cycle_id, args)
+            return 4 if verdict["action"] == "pause" else 0
         for c in range(1, args.cycles + 1):
-            cycle_id = f"{dt.datetime.now():%Y%m%d-%H%M}-c{c}"
+            cycle_id = f"{dt.datetime.now():%Y%m%d-%H%M%S}-c{c}"
+            event("cycle_start", cycle=cycle_id, plan=plan)
+            records, outcome = [], 0
             for step in plan:
                 if STOP.exists():
-                    print("STOP file found; stopping")
-                    return 0
-                status, text = run_step(step, cycle_id, args)
+                    print("STOP file found; stopping", flush=True)
+                    outcome = -1
+                    break
+                status, text, rec = run_step(step, cycle_id, args)
                 waits = 0
                 while status == "limited" and waits < args.max_limit_waits:
                     wait = limit_wait_seconds(text, args.limit_wait_min)
-                    print(f"  plan usage limit; sleeping {wait // 60} min, then retrying {step}")
+                    print(f"  plan usage limit; sleeping {wait // 60} min, then retrying {step}", flush=True)
+                    event("limit_wait", cycle=cycle_id, step=step, minutes=wait // 60)
                     time.sleep(wait)
                     waits += 1
-                    status, text = run_step(step, cycle_id, args, retry=True)
+                    status, text, rec = run_step(step, cycle_id, args, retry=True)
+                records.append(rec)
                 if status == "limited":
-                    print("  still limited after retries; stopping (the timer will start the next cycle)")
-                    return 3
+                    print("  still limited after retries; stopping (the next run continues)", flush=True)
+                    outcome = 3
+                    break
                 if not args.dry_run:
                     time.sleep(args.pause)
+            if outcome == 0 and not args.dry_run and not args.no_supervise:
+                health = assess(cycle_id, records)
+                if health["problems"] or health["breaker"]:
+                    verdict = supervise(cycle_id, health, args)
+                    step = verdict.get("retry_step", "")
+                    if verdict["action"] == "retry" and step in plan and step != "supervisor":
+                        note = (f"Your previous attempt in this cycle failed; the supervisor's report is in comms/ops/ "
+                                f"(cycle {cycle_id}): {verdict['reason']}.")
+                        _, _, rec = run_step(step, cycle_id, args, note=note)
+                        records.append(rec)
+                    if verdict["action"] == "pause":
+                        outcome = 4
+            ok = sum(1 for r in records if not r.get("is_error"))
+            event("cycle_end", cycle=cycle_id, steps=len(records), ok=ok, failed=len(records) - ok,
+                  outcome={0: "done", -1: "stopped", 3: "usage limit", 4: "paused"}[outcome])
+            write_logbook(cycle_id, args)
+            if outcome:
+                return max(outcome, 0)
         return 0
     finally:
         LOCK.unlink(missing_ok=True)
@@ -2394,10 +2728,10 @@ echo "== sandbox"
 if have bwrap; then ok "bubblewrap"; else bad "bubblewrap missing (sudo apt install bubblewrap socat)"; fi
 if have socat; then ok "socat"; else bad "socat missing"; fi
 if [ "$(cat /proc/sys/kernel/unprivileged_userns_clone 2>/dev/null || echo 1)" = "0" ]; then
-  bad "unprivileged user namespaces are off (Debian sysctl kernel.unprivileged_userns_clone=0): setup_pc.sh can enable them"
+  bad "unprivileged user namespaces are off (Debian sysctl kernel.unprivileged_userns_clone=0): run.sh can enable them"
 fi
 if [ "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null || echo 0)" = "1" ] && [ ! -f /etc/apparmor.d/bwrap ]; then
-  bad "AppArmor blocks bwrap user namespaces (Ubuntu 24.04+): setup_pc.sh adds the bwrap profile"
+  bad "AppArmor blocks bwrap user namespaces (Ubuntu 24.04+): run.sh adds the bwrap profile"
 fi
 if have bwrap; then
   if bwrap --ro-bind / / --dev /dev true 2>/dev/null; then ok "bwrap can create a sandbox"; else bad "bwrap cannot create a sandbox (AppArmor or user namespaces)"; fi
@@ -2405,11 +2739,11 @@ fi
 
 echo "== pcb toolchain"
 kv=$(tools/kicad-cli version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n1)
-if [ -z "$kv" ]; then bad "no KiCad found by tools/kicad-cli (run setup_pc.sh)"
+if [ -z "$kv" ]; then bad "no KiCad found by tools/kicad-cli (run run.sh)"
 elif [ "$(printf '%s\n9\n' "$kv" | sort -V | head -n1)" = "9" ]; then ok "KiCad $kv via tools/kicad-cli"
-else bad "KiCad $kv is older than 9 (setup_pc.sh adds a KiCad 10 AppImage next to it)"; fi
+else bad "KiCad $kv is older than 9 (run.sh adds a KiCad 10 AppImage next to it)"; fi
 if timeout 120 tools/freerouting -h 2>/dev/null | grep -q USAGE; then ok "Freerouting runs headless via tools/freerouting"
-else bad "Freerouting not runnable via tools/freerouting (run setup_pc.sh)"; fi
+else bad "Freerouting not runnable via tools/freerouting (run run.sh)"; fi
 
 echo "== gpu"
 gpu_amd=0; gpu_nv=0
@@ -2492,7 +2826,7 @@ jar="$HOME/opt/freerouting/freerouting.jar"
 if [[ -f "$jar" ]] && command -v java > /dev/null 2>&1; then
   exec java -jar "$jar" "${args[@]}"
 fi
-echo "tools/freerouting: no Freerouting found. Run setup_pc.sh, or set PCB_FREEROUTING." >&2
+echo "tools/freerouting: no Freerouting found. Run run.sh (or pcb start), or set PCB_FREEROUTING." >&2
 exit 127
 __PCB_EOF__
 put tools/gpu-run 755 <<'__PCB_EOF__'
@@ -2589,7 +2923,7 @@ put tools/kicad-cli 755 <<'__PCB_EOF__'
 #!/usr/bin/env bash
 # kicad-cli wrapper: the sandbox always calls tools/kicad-cli, which picks the KiCad to use:
 #   1. $PCB_KICAD_CLI, if set (e.g. "flatpak run --command=kicad-cli org.kicad.KiCad")
-#   2. the newest KiCad AppImage that setup_pc.sh extracted under ~/opt/kicad/ (no FUSE, no root)
+#   2. the newest KiCad AppImage that run.sh extracted under ~/opt/kicad/ (no FUSE, no root)
 #   3. kicad-cli on PATH (a system KiCad 9 or 10)
 # tools/doctor.sh checks that the chosen one is version 9 or newer.
 set -euo pipefail
@@ -2604,7 +2938,7 @@ fi
 if command -v kicad-cli > /dev/null 2>&1; then
   exec kicad-cli "$@"
 fi
-echo "tools/kicad-cli: no KiCad found. Run setup_pc.sh, or set PCB_KICAD_CLI." >&2
+echo "tools/kicad-cli: no KiCad found. Run run.sh (or pcb start), or set PCB_KICAD_CLI." >&2
 exit 127
 __PCB_EOF__
 put tools/pb.py 755 <<'__PCB_EOF__'
@@ -2980,6 +3314,228 @@ if (( lines > 0 )); then
 fi
 exit $rc
 __PCB_EOF__
+put tools/runlog.py 755 <<'__PCB_EOF__'
+#!/usr/bin/env python3
+"""runlog: rebuild logbook/RUN_HISTORY.md and logbook/FAILURES.md from the raw records.
+
+Sources: registry/tokens.jsonl (one record per step), registry/incidents.jsonl, the git log (step commits
+are "[<cycle>][<step>] ..."), ~/.local/state/pcb/events.jsonl (setup, upgrade, start, stop, pause,
+supervisor ...), comms/ops/ and comms/rfc/. The driver runs this after every cycle and commits the result.
+
+usage: python3 tools/runlog.py                 regenerate logbook/ and print a short summary
+       python3 tools/runlog.py --out DIR       write the two pages to DIR instead (a preview while a cycle runs)
+Human-owned file (agents can't edit it).
+"""
+import json
+import os
+import subprocess
+import sys
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+MAX_CYCLES = 60
+MAX_EVENTS = 40
+MAX_FAILURES = 150
+EVENT_TEXT = {
+    "setup": "setup", "upgrade": "kit upgrade", "start": "started", "stop": "stop requested",
+    "stop_now": "stopped at once", "stash": "uncommitted changes set aside", "loop_error": "driver error",
+    "paused": "paused", "request": "request answered", "limit_wait": "usage limit: waiting",
+    "supervisor": "supervisor verdict", "cycle_start": "cycle started", "cycle_end": "cycle finished",
+    "smoke_test": "sandbox check",
+}
+FAILURE_EVENTS = {"loop_error", "paused", "stash", "stop_now"}
+
+
+def jsonl(path):
+    rows = []
+    try:
+        for line in Path(path).read_text().splitlines():
+            line = line.strip()
+            if line:
+                try:
+                    rows.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+    except OSError:
+        pass
+    return rows
+
+
+def cell(text, n=90):
+    text = " ".join(str(text if text is not None else "").split())
+    text = text.replace("|", "\\|")
+    return text if len(text) <= n else text[: n - 1] + "…"
+
+
+def short_ts(ts):
+    return (ts or "")[5:16].replace("T", " ")
+
+
+def k(n):
+    n = n or 0
+    return f"{n / 1e6:.1f}M" if n >= 1e6 else f"{n / 1e3:.1f}k" if n >= 1e3 else str(n)
+
+
+def step_commits(root):
+    """{(cycle, step): [short hashes, oldest first]} from the git log."""
+    try:
+        out = subprocess.run(["git", "log", "--reverse", "--format=%h%x09%s"], cwd=root, capture_output=True,
+                             text=True, timeout=60).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return {}, 0
+    found = defaultdict(list)
+    total = 0
+    for line in out.splitlines():
+        total += 1
+        h, _, subject = line.partition("\t")
+        if subject.startswith("[") and "][" in subject:
+            cycle, _, rest = subject[1:].partition("][")
+            step = rest.partition("]")[0]
+            found[(cycle, step)].append(h)
+    return found, total
+
+
+def requests(root):
+    rows = []
+    for p in sorted((root / "comms/rfc").glob("*.md")) if (root / "comms/rfc").is_dir() else []:
+        head = {}
+        for line in p.read_text(errors="replace").splitlines()[:12]:
+            key, sep, val = line.partition(":")
+            if sep and key.strip() in ("title", "status", "author"):
+                head[key.strip()] = val.strip()
+        rows.append({"file": p.name, **head})
+    return rows
+
+
+def generate(root, events_path=None, out_dir=None):
+    root = Path(root)
+    events_path = Path(events_path or (Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state")
+                                       / "pcb/events.jsonl"))
+    steps = [r for r in jsonl(root / "registry/tokens.jsonl") if not r.get("dry_run")]
+    incidents = jsonl(root / "registry/incidents.jsonl")
+    events = jsonl(events_path)
+    commits, n_commits = step_commits(root)
+    reqs = requests(root)
+    ops = sorted(p.name for p in (root / "comms/ops").glob("*.md")) if (root / "comms/ops").is_dir() else []
+    verdicts = {e.get("cycle"): e for e in events if e.get("kind") == "supervisor"}
+
+    by_cycle = defaultdict(list)
+    for r in steps:
+        by_cycle[r.get("cycle") or "?"].append(r)
+    cycles = sorted(by_cycle, key=lambda c: min(r.get("ts", "") for r in by_cycle[c]), reverse=True)
+    failed = sum(1 for r in steps if r.get("is_error") and not r.get("limited"))
+    limited = sum(1 for r in steps if r.get("limited"))
+    open_req = sum(1 for q in reqs if q.get("status", "").startswith("open"))
+    stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    h = ["# Run history", "",
+         f"Generated by tools/runlog.py at {stamp}. Don't edit: the driver rewrites it after every cycle.", "",
+         f"**So far:** {len(by_cycle)} cycles · {len(steps)} steps ({len(steps) - failed - limited} ok, {failed} failed, "
+         f"{limited} at a usage limit) · {len(incidents)} incidents · {len(verdicts)} supervisor runs · "
+         f"requests: {open_req} open, {len(reqs) - open_req} answered · {n_commits} commits", "",
+         "Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update this folder; commits "
+         "made by you or for you (setup, upgrades, approvals) start with `human:`. Details per step: "
+         "registry/tokens.jsonl; failures: FAILURES.md.", ""]
+    h += ["## Events (newest first)", "", "| time | event | details |", "|---|---|---|"]
+    shown = [e for e in events if e.get("kind") not in ("cycle_start", "cycle_end")][-MAX_EVENTS:]
+    for e in reversed(shown):
+        details = {key: val for key, val in e.items() if key not in ("ts", "kind")}
+        text = "; ".join(f"{key}: {val}" for key, val in details.items() if val not in ("", None, [], {}))
+        h.append(f"| {short_ts(e.get('ts'))} | {EVENT_TEXT.get(e.get('kind'), e.get('kind'))} | {cell(text, 140)} |")
+    if not shown:
+        h.append("| | (none yet) | |")
+    h.append("")
+    h += ["## Cycles (newest first)", ""]
+    for c in cycles[:MAX_CYCLES]:
+        rows = sorted(by_cycle[c], key=lambda r: r.get("ts", ""))
+        ok = sum(1 for r in rows if not r.get("is_error"))
+        v = verdicts.get(c)
+        verdict = f" · supervisor: {v.get('action')} ({cell(v.get('reason'), 80)})" if v else ""
+        h += [f"### {c} · {len(rows)} steps, {ok} ok{verdict}", "",
+              "| time | step | result | turns | tokens in/out (cache read) | files | incidents | commit | summary |",
+              "|---|---|---|---|---|---|---|---|---|"]
+        seen = defaultdict(int)
+        for r in rows:
+            key = (c, r.get("step"))
+            hashes = commits.get(key, [])
+            i = seen[key]
+            seen[key] += 1
+            commit = hashes[i] if i < len(hashes) else ""
+            result = "usage limit" if r.get("limited") else (r.get("subtype") or "?") if r.get("is_error") else "ok"
+            t = r.get("tokens") or {}
+            h.append(f"| {short_ts(r.get('ts'))} | {r.get('step')}{' (retry)' if r.get('retry') else ''} | {result} | "
+                     f"{r.get('turns') if r.get('turns') is not None else '-'} | "
+                     f"{k(t.get('input'))}/{k(t.get('output'))} ({k(t.get('cache_read'))}) | "
+                     f"{r.get('files_changed', 0)} | {r.get('incidents', 0)} | {commit} | {cell(r.get('summary'))} |")
+        logbook_commit = commits.get((c, "logbook"), [])
+        if logbook_commit:
+            h.append(f"| | logbook | | | | | | {logbook_commit[-1]} | run history and failures updated |")
+        h.append("")
+    if not cycles:
+        h.append("(no cycles yet)")
+
+    f = ["# Failures and how they were handled", "",
+         f"Generated by tools/runlog.py at {stamp}, newest first. Raw data: registry/tokens.jsonl, "
+         "registry/incidents.jsonl, ~/.local/state/pcb/events.jsonl, comms/ops/ (the supervisor's reports).", "",
+         "| time | cycle | what | detail | how it was handled |", "|---|---|---|---|---|"]
+    rows = []
+    for r in steps:
+        if not (r.get("is_error") or r.get("limited")):
+            continue
+        c = r.get("cycle")
+        v = verdicts.get(c)
+        if r.get("limited"):
+            what, handled = f"usage limit at {r.get('step')}", "waited for the reset, then retried (next row or cycle)"
+        else:
+            what = f"{r.get('step')} failed ({r.get('subtype')})"
+            report = next((o for o in reversed(ops) if c and c in o), "")
+            handled = (f"supervisor: {v.get('action')} — {cell(v.get('reason'), 70)}" + (f" ({report})" if report else "")
+                       if v else "the next cycle carried on")
+        rows.append((r.get("ts", ""), c, what, cell(r.get("summary"), 100), handled))
+    for i in incidents:
+        rows.append((i.get("ts", ""), i.get("cycle"), f"{i.get('role')} wrote outside its area: {i.get('path')}",
+                     i.get("git_status", ""), f"driver: {i.get('action')}"))
+    for e in events:
+        kind = e.get("kind")
+        if kind in FAILURE_EVENTS or kind == "supervisor":
+            details = "; ".join(f"{key}: {val}" for key, val in e.items()
+                                if key not in ("ts", "kind", "cycle") and val not in ("", None, [], {}))
+            handled = e.get("human") or e.get("handled") or ""
+            if kind == "supervisor":
+                handled = f"{e.get('action')}" + (f"; you: {e.get('human')}" if e.get("human") else "")
+            rows.append((e.get("ts", ""), e.get("cycle", ""), EVENT_TEXT.get(kind, kind), cell(details, 120),
+                         cell(handled, 80)))
+    rows.sort(key=lambda x: x[0], reverse=True)
+    for ts, c, what, detail, handled in rows[:MAX_FAILURES]:
+        f.append(f"| {short_ts(ts)} | {c or ''} | {cell(what, 80)} | {detail} | {handled} |")
+    if not rows:
+        f.append("| | | (none yet) | | |")
+
+    out = Path(out_dir) if out_dir else root / "logbook"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "RUN_HISTORY.md").write_text("\n".join(h) + "\n")
+    (out / "FAILURES.md").write_text("\n".join(f) + "\n")
+    return {"cycles": len(by_cycle), "steps": len(steps), "failed": failed, "limited": limited,
+            "incidents": len(incidents), "open_requests": open_req, "failures_listed": len(rows)}
+
+
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(description="rebuild logbook/RUN_HISTORY.md and logbook/FAILURES.md")
+    ap.add_argument("--out", help="write the pages here instead of logbook/")
+    args = ap.parse_args(argv)
+    root = Path(__file__).resolve().parent.parent
+    s = generate(root, out_dir=args.out)
+    print(f"{args.out or 'logbook/'} updated: {s['cycles']} cycles, {s['steps']} steps ({s['failed']} failed, {s['limited']} at a "
+          f"usage limit), {s['incidents']} incidents, {s['open_requests']} open requests, "
+          f"{s['failures_listed']} rows in FAILURES.md")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+__PCB_EOF__
 put tools/selftest.py 755 <<'__PCB_EOF__'
 #!/usr/bin/env python3
 """Self-tests for the sandbox tooling: hooks, tools/q, board_summary, doc_index, pb, and the cycle
@@ -3157,6 +3713,10 @@ def test_tool_wrappers():
     assert "tools/q tools/freerouting -de b.dsn" in out, out
 
 
+# what the driver tests copy from the live repo: code and config, not its data, state or history
+COPY_IGNORE = shutil.ignore_patterns(".git", "runs", ".venv", "graphify-out", ".beads", "data", "docs", "__pycache__",
+                                     "*.pt", "*.ckpt", "STOP", "registry", "scoreboard", "logbook", "comms", "journal")
+
 FAKE_CLAUDE = r"""#!/usr/bin/env python3
 import json, subprocess, sys
 from pathlib import Path
@@ -3181,8 +3741,7 @@ print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "nu
 def test_cycle_driver_enforcement():
     with tempfile.TemporaryDirectory() as d:
         repo = Path(d) / "repo"
-        shutil.copytree(ROOT, repo, ignore=shutil.ignore_patterns(
-            ".git", "runs", ".venv", "graphify-out", ".beads", "data", "docs", "__pycache__"))
+        shutil.copytree(ROOT, repo, ignore=COPY_IGNORE)
         g = lambda *a: subprocess.run(["git", *a], cwd=repo, capture_output=True, text=True)  # noqa: E731
         g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
         g("add", "-A"); g("commit", "-qm", "base")
@@ -3193,8 +3752,9 @@ def test_cycle_driver_enforcement():
         fake = Path(d) / "claude"
         fake.write_text(FAKE_CLAUDE)
         fake.chmod(0o755)
-        p = subprocess.run([sys.executable, "tools/cycle.py", "--plan", "builder", "--pause", "0"], cwd=repo,
-                           env=dict(os.environ, PCB_CLAUDE_BIN=str(fake)), capture_output=True, text=True)
+        p = subprocess.run([sys.executable, "tools/cycle.py", "--plan", "builder", "--pause", "0", "--no-supervise"],
+                           cwd=repo, env=dict(os.environ, PCB_CLAUDE_BIN=str(fake), XDG_STATE_HOME=d), capture_output=True,
+                           text=True)
         assert p.returncode == 0, p.stdout + p.stderr
         assert (repo / "CLAUDE.md").read_text() == base_claude
         assert (repo / ".gitignore").read_text() == base_ignore
@@ -3205,11 +3765,117 @@ def test_cycle_driver_enforcement():
         for kept in ("router/fast.py", "playbooks/active/demo.md", "uv.lock", "data/boards/b.kicad_pcb"):
             assert (repo / kept).exists(), kept
         log = g("log", "--format=%s").stdout
-        assert "sneaky" not in log and log.count("\n") == 2, log
+        assert "sneaky" not in log and log.count("\n") == 3 and "][logbook]" in log, log
         assert g("status", "--porcelain").stdout == "", g("status", "--porcelain").stdout
         incidents = (repo / "registry/incidents.jsonl").read_text()
         for path in ("CLAUDE.md", ".gitignore", "eval/sneaky.py", "eval/conftest.py", "(agent commits)"):
             assert path in incidents, (path, incidents)
+
+
+FAKE_REFEREE = r"""#!/usr/bin/env python3
+import json, sys
+from pathlib import Path
+if sys.argv[1:3] == ["auth", "status"]:
+    print(json.dumps({"authMethod": "claude.ai"})); sys.exit(0)
+w = lambda p, s: (Path(p).parent.mkdir(parents=True, exist_ok=True), Path(p).write_text(s))
+w("eval/drc.py", "# referee's own code\n")                         # own area: kept
+w("data/cache/r.json", "{}\n")                                      # ignored, builder's area: quarantined
+print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "num_turns": 2,
+                  "session_id": "fake", "result": "fake referee step", "total_cost_usd": 0.1}))
+"""
+
+
+def test_cycle_keeps_other_roles_ignored_data():
+    """A referee step leaves the builder's git-ignored boards and checkpoints alone (git can't restore them),
+    and still quarantines ignored files it creates outside its own area."""
+    with tempfile.TemporaryDirectory() as d:
+        repo = Path(d) / "repo"
+        shutil.copytree(ROOT, repo, ignore=COPY_IGNORE)
+        g = lambda *a: subprocess.run(["git", *a], cwd=repo, capture_output=True, text=True)  # noqa: E731
+        g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+        g("add", "-A"); g("commit", "-qm", "base")
+        for f in ("data/boards/b.kicad_pcb", "router/m.pt"):          # the builder's, from earlier steps
+            (repo / f).parent.mkdir(parents=True, exist_ok=True)
+            (repo / f).write_text("x\n")
+        fake = Path(d) / "claude"
+        fake.write_text(FAKE_REFEREE)
+        fake.chmod(0o755)
+        p = subprocess.run([sys.executable, "tools/cycle.py", "--plan", "referee", "--pause", "0", "--no-supervise"],
+                           cwd=repo, env=dict(os.environ, PCB_CLAUDE_BIN=str(fake), XDG_STATE_HOME=d), capture_output=True,
+                           text=True)
+        assert p.returncode == 0, p.stdout + p.stderr
+        for kept in ("data/boards/b.kicad_pcb", "router/m.pt", "eval/drc.py"):
+            assert (repo / kept).exists(), kept
+        assert not (repo / "data/cache/r.json").exists()
+        incidents = (repo / "registry/incidents.jsonl").read_text()
+        assert "data/cache/r.json" in incidents and "data/boards" not in incidents, incidents
+
+
+FAKE_FAILING = r"""#!/usr/bin/env python3
+import json, re, sys
+from pathlib import Path
+a = sys.argv[1:]
+if a[:2] == ["auth", "status"]:
+    print(json.dumps({"authMethod": "claude.ai"})); sys.exit(0)
+agent = a[a.index("--agent") + 1]
+prompt = a[a.index("-p") + 1]
+if agent == "supervisor":
+    cycle = re.search(r"SUPERVISE cycle (\S+)\.", prompt).group(1)
+    action = Path("verdict_action").read_text().strip() if Path("verdict_action").exists() else "pause"
+    Path("comms/ops").mkdir(parents=True, exist_ok=True)
+    Path(f"comms/ops/2026-01-01-{cycle}.md").write_text("problems: builder failed\nverdict: " + action + "\n")
+    Path("comms/ops/verdict.json").write_text(json.dumps({"cycle": cycle, "action": action, "retry_step": "builder",
+                                                           "reason": "builder hit its turn cap", "human": ""}))
+    print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "num_turns": 4,
+                      "session_id": "s", "result": "supervised", "total_cost_usd": 0.1}))
+else:
+    print(json.dumps({"type": "result", "subtype": "error_max_turns", "is_error": True, "num_turns": 60,
+                      "session_id": "b", "result": "ran out of turns", "total_cost_usd": 0.1}))
+"""
+
+
+def _driver_repo(d, fake_src):
+    repo = Path(d) / "repo"
+    shutil.copytree(ROOT, repo, ignore=COPY_IGNORE)
+    g = lambda *a: subprocess.run(["git", *a], cwd=repo, capture_output=True, text=True)  # noqa: E731
+    g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+    g("add", "-A"); g("commit", "-qm", "base")
+    fake = Path(d) / "claude"
+    fake.write_text(fake_src)
+    fake.chmod(0o755)
+    env = dict(os.environ, PCB_CLAUDE_BIN=str(fake), XDG_STATE_HOME=d, PCB_IN_SELFTEST="1")
+    return repo, g, env
+
+
+def test_cycle_supervisor_pauses_and_logbook():
+    """A failed step brings in the supervisor; its pause verdict stops the driver (exit 4); logbook/ records it."""
+    with tempfile.TemporaryDirectory() as d:
+        repo, g, env = _driver_repo(d, FAKE_FAILING)
+        p = subprocess.run([sys.executable, "tools/cycle.py", "--plan", "builder", "--pause", "0"], cwd=repo, env=env,
+                           capture_output=True, text=True)
+        assert p.returncode == 4, (p.returncode, p.stdout + p.stderr)
+        log = g("log", "--format=%s").stdout
+        assert "][builder][error]" in log and "][supervisor]" in log and "][logbook]" in log, log
+        assert g("status", "--porcelain").stdout == "", g("status", "--porcelain").stdout
+        failures = (repo / "logbook/FAILURES.md").read_text()
+        assert "builder failed (error_max_turns)" in failures and "supervisor: pause" in failures, failures
+        history = (repo / "logbook/RUN_HISTORY.md").read_text()
+        assert "supervisor: pause" in history and "| builder | error_max_turns |" in history, history
+        events = (Path(d) / "pcb/events.jsonl").read_text()
+        assert '"kind": "supervisor"' in events and '"action": "pause"' in events, events
+
+
+def test_cycle_supervisor_retry():
+    """A retry verdict re-runs the named step once in the same cycle, then the cycle ends normally."""
+    with tempfile.TemporaryDirectory() as d:
+        repo, g, env = _driver_repo(d, FAKE_FAILING)
+        (repo / "verdict_action").write_text("retry\n")
+        g("add", "-A"); g("commit", "-qm", "retry verdict")
+        p = subprocess.run([sys.executable, "tools/cycle.py", "--plan", "builder", "--pause", "0"], cwd=repo, env=env,
+                           capture_output=True, text=True)
+        assert p.returncode == 0, (p.returncode, p.stdout + p.stderr)
+        steps = [json.loads(x)["step"] for x in (repo / "registry/tokens.jsonl").read_text().splitlines()]
+        assert steps == ["builder", "supervisor", "builder"], steps
 
 
 if __name__ == "__main__":
@@ -3321,13 +3987,13 @@ if __name__ == "__main__":
 __PCB_EOF__
 
 # empty directories that roles write into
-for d in comms/rfc comms/plans comms/reviews comms/handoffs/lead comms/handoffs/referee comms/handoffs/builder \
-         journal/lead journal/referee journal/builder playbooks/_inbox playbooks/active playbooks/archive \
+for d in comms/rfc comms/plans comms/reviews comms/ops comms/handoffs/lead comms/handoffs/referee comms/handoffs/builder \
+         journal/lead journal/referee journal/builder journal/supervisor playbooks/_inbox playbooks/active playbooks/archive \
          scoreboard/reports registry/runs data/manifests eval/tests tests scripts; do
   mkdir -p "$d"
   [[ -n "$(ls -A "$d")" ]] || touch "$d/.gitkeep"
 done
-for r in lead referee builder; do
+for r in lead referee builder supervisor; do
   f=".claude/agent-memory/$r/MEMORY.md"
   mkdir -p "$(dirname "$f")"
   [[ -e "$f" ]] || printf '# %s memory\nDurable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.\n' "$r" > "$f"
@@ -3366,6 +4032,7 @@ if ! git config user.email > /dev/null; then
 fi
 git add -A -- . ':(exclude)bootstrap.sh'
 git diff --cached --quiet || git commit -qm "bootstrap: PCB sandbox scaffold"
-echo "bootstrap: $created file(s) written, $kept kept. Next: START_HERE.md section 4 (first session)."
+echo "bootstrap: $created file(s) written, $kept kept."
+[[ -n "${PCB_RUN_SH:-}" ]] || echo "Next: START_HERE.md section 4 (first session), or just run run.sh."
 #==> END bootstrap.sh
 ~~~~

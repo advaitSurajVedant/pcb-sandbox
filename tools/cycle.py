@@ -7,8 +7,15 @@ restores ignore rules, reverts every change outside the role's write area (logge
 registry/incidents.jsonl), appends token use to registry/tokens.jsonl, and commits the step. On a plan
 usage limit it sleeps until the reset time it can parse (or --limit-wait-min) and retries the step.
 
+After the plan it checks the cycle's health (failed or capped steps, incidents, tools/selftest.py,
+progress). If anything is wrong the supervisor role runs, writes comms/ops/, and decides: continue,
+retry one step, or pause (exit code 4). Two mostly-failed cycles in a row pause regardless. Last, it
+regenerates logbook/ (tools/runlog.py) and commits it.
+
 usage: python3 tools/cycle.py [--cycles N] [--plan lead:PLAN,builder,referee,lead:REVIEW]
                               [--task BD-ID --plan <role>] [--dry-run] [--no-commit] [--allow-dirty]
+                              [--no-supervise] [--supervise "<what went wrong>"]
+exit codes: 0 done or stopped (STOP file), 3 still at a usage limit, 4 paused (supervisor or breaker).
 Create a file named STOP in the repo root to stop after the current step.
 Human-owned file (agents can't edit it).
 """
@@ -37,8 +44,14 @@ IGNORED_OK_PARTS = ("__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache"
 EXCLUDE = ROOT / ".git/info/exclude"
 SAVED = {}  # content of .git/info/exclude at start, restored after every step
 
-MAX_TURNS = {"lead": 40, "referee": 60, "builder": 60}
-BUDGET_USD = {"lead": 4, "referee": 8, "builder": 8}  # list-price estimate cap per run, a runaway guard
+STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "pcb"  # outside the repo
+EVENTS = STATE / "events.jsonl"
+HEALTH = ROOT / "runs/state/health-history.json"
+VERDICT = ROOT / "comms/ops/verdict.json"
+EVENTS_ON = [True]  # off for --dry-run
+
+MAX_TURNS = {"lead": 40, "referee": 60, "builder": 60, "supervisor": 30}
+BUDGET_USD = {"lead": 4, "referee": 8, "builder": 8, "supervisor": 3}  # list-price estimate cap, a runaway guard
 PROMPTS = {
     "lead:PLAN": "PLAN. Follow the PLAN steps in your brief. Cycle {cycle}.",
     "lead:REVIEW": "REVIEW. Follow the REVIEW steps in your brief. Cycle {cycle}.",
@@ -47,6 +60,9 @@ PROMPTS = {
     "referee": ("Claim your top ready task (bd ready -l role:referee --claim --json) and complete it per your "
                 "brief; if none, evaluate registry/pending.txt when your harness exists. Otherwise stop. "
                 "Cycle {cycle}."),
+    "supervisor": ("SUPERVISE cycle {cycle}. The driver found problems; they are listed in {health}. Follow your "
+                   "brief: find the causes, fix what is yours to fix, write comms/ops/<date>-{cycle}.md and "
+                   "comms/ops/verdict.json (with \"cycle\": \"{cycle}\"), then stop."),
 }
 TASK_PROMPT = "Do beads task {task} per your brief (bd show {task}). Cycle {cycle}."
 RETRY_NOTE = ("Your previous attempt was cut off by a usage limit; its partial changes are in the last commit "
@@ -57,6 +73,20 @@ RESET_RE = re.compile(r"resets?\s+(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)?", 
 
 def now():
     return dt.datetime.now().isoformat(timespec="seconds")
+
+
+def event(kind, **fields):
+    """Append to ~/.local/state/pcb/events.jsonl (outside the repo, so no agent can rewrite it)."""
+    rec = {"ts": now(), "kind": kind, **fields}
+    if not EVENTS_ON[0]:
+        return rec
+    try:
+        STATE.mkdir(parents=True, exist_ok=True)
+        with EVENTS.open("a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+    except OSError:
+        pass
+    return rec
 
 
 def jappend(path, obj):
@@ -151,13 +181,39 @@ def restore_ignore_rules(base, role, cycle_id):
     return incidents
 
 
-def enforce(role, cycle_id, base):
+def ignored_snapshot():
+    """{path: (mtime_ns, size)} for every git-ignored file outside IGNORED_OK (boards, checkpoints, caches).
+    Git can't restore ignored files, so the driver compares snapshots taken before and after each step."""
+    snap = {}
+    for status, path, _ in porcelain(ignored=True):
+        if status != "!!" or ignored_ok(path):
+            continue
+        top = ROOT / path.rstrip("/")
+        files = [top] if not top.is_dir() or top.is_symlink() else \
+            (Path(d) / f for d, _, fs in os.walk(top) for f in fs)
+        for f in files:
+            rel = f.relative_to(ROOT).as_posix()
+            if ignored_ok(rel):
+                continue
+            try:
+                st = f.lstat()
+            except OSError:
+                continue
+            snap[rel] = (st.st_mtime_ns, st.st_size)
+    return snap
+
+
+def enforce(role, cycle_id, base, before):
     """Revert anything the role changed outside its area. Returns the incident list."""
     incidents = restore_ignore_rules(base, role, cycle_id)
-    for status, path, orig in porcelain(ignored=True):
-        if status != "!!" or ignored_ok(path) or allowed(path, role):
+    after = ignored_snapshot()
+    for path, sig in sorted(after.items()):  # new or changed ignored files: only these are this step's doing
+        if before.get(path) == sig or allowed(path, role):
             continue
-        incidents.append(log_incident(cycle_id, role, path, status, quarantine(path, cycle_id)))
+        incidents.append(log_incident(cycle_id, role, path, "!!", quarantine(path, cycle_id)))
+    for path in sorted(before.keys() - after.keys()):
+        if not allowed(path, role):
+            incidents.append(log_incident(cycle_id, role, path, "!!", "deleted (git-ignored, so it can't be restored)"))
     for status, path, orig in porcelain():
         paths = [p for p in (path, orig) if p]
         bad = [p for p in paths if not allowed(p, role)]
@@ -251,16 +307,18 @@ def limit_wait_seconds(text, default_min):
     return default_min * 60
 
 
-def run_step(step, cycle_id, args, retry=False):
+def run_step(step, cycle_id, args, retry=False, note="", **fields):
     role = step.partition(":")[0]
     if role not in OWN["roles"]:
         raise SystemExit(f"unknown role in plan: {role}")
-    if args.task and role != "lead":
+    if args.task and role not in ("lead", "supervisor"):
         prompt = TASK_PROMPT.format(task=args.task, cycle=cycle_id)
     else:
-        prompt = (PROMPTS.get(step) or PROMPTS[role]).format(cycle=cycle_id)
+        prompt = (PROMPTS.get(step) or PROMPTS[role]).format(cycle=cycle_id, **fields)
     if retry:
         prompt = RETRY_NOTE + prompt
+    if note:
+        prompt = note + " " + prompt
     cmd = [CLAUDE, "-p", prompt, "--agent", role, "--output-format", "json",
            "--permission-mode", args.permission_mode,
            "--max-turns", str(MAX_TURNS.get(role, 40)), "--max-budget-usd", str(BUDGET_USD.get(role, 5))]
@@ -268,6 +326,7 @@ def run_step(step, cycle_id, args, retry=False):
     stderr, rc = "", 0
     base = git("rev-parse", "HEAD").stdout.strip()
     branch = git("symbolic-ref", "-q", "--short", "HEAD").stdout.strip()
+    before = {} if args.dry_run else ignored_snapshot()
     if args.dry_run:
         print("  DRY:", shlex.join(cmd))
         res = fake_result(step)
@@ -289,12 +348,12 @@ def run_step(step, cycle_id, args, retry=False):
         if git("rev-parse", "HEAD").stdout.strip() != base:  # the agent committed: undo, keep the changes
             git("reset", "-q", "--soft", base)
             incidents.append(log_incident(cycle_id, role, "(agent commits)", "", f"soft-reset to {base[:10]}"))
-        incidents += enforce(role, cycle_id, base)
+        incidents += enforce(role, cycle_id, base, before)
     changed = len([p for _, p, _ in porcelain() if not p.startswith(DRIVER_FILES)])
     tot, by_model = token_totals(res)
     record = {"ts": now(), "cycle": cycle_id, "step": step, "role": role, "task": args.task,
               "session_id": res.get("session_id"), "subtype": res.get("subtype"),
-              "is_error": bool(res.get("is_error")), "limited": limited, "retry": retry,
+              "is_error": bool(res.get("is_error")), "limited": limited, "retry": retry or bool(note),
               "turns": res.get("num_turns"), "wall_s": round(time.time() - t0, 1),
               "tokens": tot, "by_model": by_model, "cost_usd_list_price": res.get("total_cost_usd"),
               "files_changed": changed, "incidents": len(incidents), "dry_run": args.dry_run,
@@ -305,8 +364,113 @@ def run_step(step, cycle_id, args, retry=False):
         commit(cycle_id, step, record["summary"], tag)
     print(f"[{cycle_id}] {step}: {res.get('subtype')} turns={res.get('num_turns')} "
           f"in={tot['input']} out={tot['output']} cache_read={tot['cache_read']} "
-          f"files={changed} incidents={len(incidents)} | {record['summary'][:90]!r}")
-    return ("limited" if limited else "error" if res.get("is_error") else "ok"), text
+          f"files={changed} incidents={len(incidents)} | {record['summary'][:90]!r}", flush=True)
+    return ("limited" if limited else "error" if res.get("is_error") else "ok"), text, record
+
+
+def selftest_failure():
+    """'' when tools/selftest.py passes, else its last lines. Catches broken hooks, guard or driver."""
+    try:
+        p = subprocess.run([sys.executable, "tools/selftest.py"], cwd=ROOT, capture_output=True, text=True,
+                           timeout=900, env=dict(os.environ, PCB_IN_SELFTEST="1",
+                                                 XDG_STATE_HOME=str(ROOT / "runs/state/selftest")))
+    except subprocess.TimeoutExpired:
+        return "tools/selftest.py timed out after 15 min"
+    return "" if p.returncode == 0 else "\n".join((p.stdout + p.stderr).strip().splitlines()[-25:])
+
+
+def doctor_fails():
+    try:
+        p = subprocess.run(["bash", "tools/doctor.sh"], cwd=ROOT, capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.TimeoutExpired):
+        return ["tools/doctor.sh didn't finish"]
+    return [line.strip() for line in p.stdout.splitlines() if line.strip().startswith("FAIL")]
+
+
+def assess(cycle_id, records, run_checks=True):
+    """What went wrong in this cycle, for the supervisor. Also keeps a short history for the breaker."""
+    problems = []
+    for r in records:
+        if r.get("limited"):
+            continue
+        if r.get("is_error"):
+            problems.append({"kind": "step_failed", "step": r["step"], "subtype": r.get("subtype"),
+                             "detail": (r.get("summary") or "")[:600]})
+        elif (r.get("turns") or 0) >= MAX_TURNS.get(r["role"], 40):
+            problems.append({"kind": "turn_cap", "step": r["step"], "turns": r.get("turns"),
+                             "detail": "the step used all its turns; the task may be too big or stuck"})
+    incidents = sum(r.get("incidents", 0) for r in records)
+    if incidents >= 3:
+        problems.append({"kind": "incidents", "count": incidents,
+                         "detail": "roles wrote outside their areas; see registry/incidents.jsonl"})
+    if run_checks and not os.environ.get("PCB_IN_SELFTEST"):  # never recurse from inside the self-tests
+        st = selftest_failure()
+        if st:
+            problems.append({"kind": "selftest_failed", "detail": st})
+    try:
+        hist = json.loads(HEALTH.read_text())
+    except (OSError, json.JSONDecodeError):
+        hist = []
+    progress = sum(r.get("files_changed", 0) for r in records if r["role"] in ("builder", "referee"))
+    if records and progress == 0 and hist and hist[-1].get("progress", 1) == 0:
+        problems.append({"kind": "no_progress",
+                         "detail": "builder and referee changed no files in two cycles in a row"})
+    errors = sum(1 for r in records if r.get("is_error") and not r.get("limited"))
+    breaker = bool(records) and errors >= max(2, len(records) - 1) and bool(hist) and hist[-1].get("errors", 0) >= 2
+    HEALTH.parent.mkdir(parents=True, exist_ok=True)
+    HEALTH.write_text(json.dumps((hist + [{"cycle": cycle_id, "errors": errors, "progress": progress}])[-20:]))
+    return {"cycle": cycle_id, "problems": problems, "breaker": breaker,
+            "steps": [{k: r.get(k) for k in ("step", "subtype", "is_error", "limited", "turns", "files_changed",
+                                             "incidents", "summary")} for r in records]}
+
+
+def supervise(cycle_id, health, args):
+    """Run the supervisor step on a health report; return its verdict (never raises)."""
+    health["doctor_fail"] = [] if args.dry_run or os.environ.get("PCB_IN_SELFTEST") else doctor_fails()
+    path = ROOT / "runs/state" / f"health-{cycle_id}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(health, indent=1))
+    verdict = {"action": "continue", "retry_step": "", "reason": "", "human": ""}
+    try:
+        status, _, rec = run_step("supervisor", cycle_id, args, health=path.relative_to(ROOT).as_posix())
+    except Exception as exc:  # the supervisor must never take the driver down
+        status, rec = "error", {"summary": f"{exc.__class__.__name__}: {exc}"}
+    try:
+        v = json.loads(VERDICT.read_text())
+        if v.get("cycle") == cycle_id and v.get("action") in ("continue", "retry", "pause"):
+            verdict.update({k: str(v.get(k) or "") for k in verdict})
+        else:
+            verdict["reason"] = "no verdict for this cycle in comms/ops/verdict.json; continuing"
+    except (OSError, json.JSONDecodeError):
+        verdict["reason"] = "the supervisor left no readable verdict; continuing"
+    if status == "error":
+        verdict["reason"] = f"the supervisor step failed ({(rec.get('summary') or '')[:120]}); {verdict['reason']}"
+    if health.get("breaker"):
+        verdict.update(action="pause", reason="most steps failed in two cycles in a row (circuit breaker); "
+                       + verdict["reason"],
+                       human=verdict["human"] or "read logbook/FAILURES.md and comms/ops/, fix the cause, then pcb start")
+    head = git("log", "-1", "--format=%s").stdout.strip()
+    if head.startswith(f"[{cycle_id}][supervisor]"):  # name the commit after the decision, not the last chat line
+        git("commit", "-q", "--amend", "-m",
+            f"[{cycle_id}][supervisor] verdict: {verdict['action']}: {verdict['reason'][:90]}")
+    event("supervisor", cycle=cycle_id, problems=[p["kind"] for p in health["problems"]], **verdict)
+    print(f"[{cycle_id}] supervisor verdict: {verdict['action']} | {verdict['reason'][:120]}", flush=True)
+    return verdict
+
+
+def write_logbook(cycle_id, args):
+    """Regenerate logbook/ from the records and commit it."""
+    if args.dry_run or args.no_commit:
+        return
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("pcb_runlog", ROOT / "tools/runlog.py")
+        runlog = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runlog)
+        runlog.generate(ROOT, EVENTS)
+    except Exception as exc:  # the logbook must never take the driver down
+        print(f"  logbook not updated: {exc.__class__.__name__}: {exc}", file=sys.stderr)
+    commit(cycle_id, "logbook", "run history and failures updated")
 
 
 def trusted():
@@ -375,32 +539,66 @@ def main(argv=None):
     ap.add_argument("--no-commit", action="store_true")
     ap.add_argument("--allow-dirty", action="store_true")
     ap.add_argument("--allow-api-key", action="store_true")
+    ap.add_argument("--no-supervise", action="store_true", help="skip the health check and supervisor step")
+    ap.add_argument("--supervise", metavar="PROBLEM", help="only run the supervisor on this problem text")
     args = ap.parse_args(argv)
     plan = [s.strip() for s in args.plan.split(",") if s.strip()]
     if args.task and (len(plan) != 1 or plan[0].startswith("lead")):
         raise SystemExit("--task needs a single non-lead step, e.g. --task bd-12 --plan builder")
+    EVENTS_ON[0] = not args.dry_run
     preflight(args)
     acquire_lock()
     try:
+        if args.supervise:
+            cycle_id = f"{dt.datetime.now():%Y%m%d-%H%M%S}-s"
+            health = {"cycle": cycle_id, "breaker": False, "steps": [],
+                      "problems": [{"kind": "driver_error", "detail": args.supervise[-3000:]}]}
+            verdict = supervise(cycle_id, health, args)
+            write_logbook(cycle_id, args)
+            return 4 if verdict["action"] == "pause" else 0
         for c in range(1, args.cycles + 1):
-            cycle_id = f"{dt.datetime.now():%Y%m%d-%H%M}-c{c}"
+            cycle_id = f"{dt.datetime.now():%Y%m%d-%H%M%S}-c{c}"
+            event("cycle_start", cycle=cycle_id, plan=plan)
+            records, outcome = [], 0
             for step in plan:
                 if STOP.exists():
-                    print("STOP file found; stopping")
-                    return 0
-                status, text = run_step(step, cycle_id, args)
+                    print("STOP file found; stopping", flush=True)
+                    outcome = -1
+                    break
+                status, text, rec = run_step(step, cycle_id, args)
                 waits = 0
                 while status == "limited" and waits < args.max_limit_waits:
                     wait = limit_wait_seconds(text, args.limit_wait_min)
-                    print(f"  plan usage limit; sleeping {wait // 60} min, then retrying {step}")
+                    print(f"  plan usage limit; sleeping {wait // 60} min, then retrying {step}", flush=True)
+                    event("limit_wait", cycle=cycle_id, step=step, minutes=wait // 60)
                     time.sleep(wait)
                     waits += 1
-                    status, text = run_step(step, cycle_id, args, retry=True)
+                    status, text, rec = run_step(step, cycle_id, args, retry=True)
+                records.append(rec)
                 if status == "limited":
-                    print("  still limited after retries; stopping (the timer will start the next cycle)")
-                    return 3
+                    print("  still limited after retries; stopping (the next run continues)", flush=True)
+                    outcome = 3
+                    break
                 if not args.dry_run:
                     time.sleep(args.pause)
+            if outcome == 0 and not args.dry_run and not args.no_supervise:
+                health = assess(cycle_id, records)
+                if health["problems"] or health["breaker"]:
+                    verdict = supervise(cycle_id, health, args)
+                    step = verdict.get("retry_step", "")
+                    if verdict["action"] == "retry" and step in plan and step != "supervisor":
+                        note = (f"Your previous attempt in this cycle failed; the supervisor's report is in comms/ops/ "
+                                f"(cycle {cycle_id}): {verdict['reason']}.")
+                        _, _, rec = run_step(step, cycle_id, args, note=note)
+                        records.append(rec)
+                    if verdict["action"] == "pause":
+                        outcome = 4
+            ok = sum(1 for r in records if not r.get("is_error"))
+            event("cycle_end", cycle=cycle_id, steps=len(records), ok=ok, failed=len(records) - ok,
+                  outcome={0: "done", -1: "stopped", 3: "usage limit", 4: "paused"}[outcome])
+            write_logbook(cycle_id, args)
+            if outcome:
+                return max(outcome, 0)
         return 0
     finally:
         LOCK.unlink(missing_ok=True)
