@@ -22,5 +22,8 @@ Only DRC-legal copper counts as a completed connection. Changes to this section 
 Evaluator releases (eval/VERSION), goal-contract changes, new tools, packages or network sources, data deletion,
 anything under .claude/ or ops/, and every test-suite run.
 
+## Test-set exclusions
+- Do not fetch: PCBWorld D3, PCBench.
+
 ## Current milestone
 M1: trustworthy evaluation (see STATUS.md).
