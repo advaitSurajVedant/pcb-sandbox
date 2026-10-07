@@ -1,0 +1,2 @@
+{"id": "null-router", "command": ["uv", "run", "python", "-m", "eval.baselines.null", "{input}", "{output}"],
+ "seeds": [0], "deterministic": true}

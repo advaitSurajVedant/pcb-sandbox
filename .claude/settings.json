@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "BASH_MAX_OUTPUT_LENGTH": "15000",
+    "MAX_MCP_OUTPUT_TOKENS": "10000",
+    "CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS": "15000",
+    "GRAPHIFY_QUERY_LOG_DISABLE": "1"
+  },
+  "autoCompactWindow": 200000,
+  "permissions": {
+    "allow": [
+      "Bash(tools/gpu-run *)",
+      "Bash(bd *)",
+      "WebFetch(domain:arxiv.org)",
+      "WebFetch(domain:docs.kicad.org)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)"
+    ],
+    "deny": [
+      "Read(//srv/pcb-test/**)",
+      "Bash(sudo *)",
+      "Bash(git push *)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true,
+    "excludedCommands": ["tools/gpu-run *"],
+    "filesystem": {
+      "allowWrite": ["~/.cache/uv", "~/.cache/pip", "~/.cache/kicad", "~/.config/kicad",
+                     "~/.local/share/kicad", "~/.cache/torch", "~/.cache/graphify-rebuild.log",
+                     "~/.java"]
+    },
+    "network": {
+      "allowedDomains": ["pypi.org", "files.pythonhosted.org", "download.pytorch.org",
+                         "github.com", "*.githubusercontent.com"]
+    }
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "/home/advait/pcb-sandbox/.claude/hooks/statusline.sh",
+    "padding": 0
+  },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session_start.py" } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard.py" } ] },
+      { "matcher": "Bash",
+        "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/quiet_bash.py" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop_check.py" } ] }
+    ],
+    "SubagentStop": [
+      { "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop_check.py" } ] }
+    ]
+  }
+}

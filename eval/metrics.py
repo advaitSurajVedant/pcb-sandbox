@@ -1,0 +1,381 @@
+"""Tier vector T0..T5 for one routed board (docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md §1.1). Method: README.md.
+
+tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict with
+    T0_integrity_ok, T1_shorts, T2_legal_completion, T3_drc_errors, T4_constraint_violations (None until L5),
+    T5_wl_ratio, T5_vias, T5_runtime_s, clean_pass, flags, detail.
+Every DRC run uses the input's project rules (drc.run rules_from=input) plus the evaluator severity POLICY.
+Fails closed: if anything cannot be evaluated, flags holds "error" and the tiers are None (= worst).
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import re
+import tempfile
+import uuid as uuidlib
+from collections import defaultdict
+from pathlib import Path
+
+from eval import drc, geom, integrity, sexpr
+from eval.sexpr import Q
+
+EVALUATOR = "e1-draft"
+# Types the evaluator always treats as errors, whatever the input project says. Floating copper
+# (track_dangling, via_dangling) is illegal copper here; unconnected_items must never be ignored or the
+# completion count would read 0.
+FORCE_ERROR = ("shorting_items", "tracks_crossing", "clearance", "hole_clearance", "copper_edge_clearance",
+               "track_width", "via_diameter", "annular_width", "drill_out_of_range",
+               "microvia_drill_out_of_range", "hole_to_hole", "items_not_allowed", "item_on_disabled_layer",
+               "zones_intersect", "unconnected_items", "track_dangling", "via_dangling")
+POLICY = {t: "error" for t in FORCE_ERROR}
+# Machine-dependent (footprint library tables), never counted.
+ENV_TYPES = frozenset({"lib_footprint_issues", "lib_footprint_mismatch"})
+COPY_THRESHOLD = 0.5  # share of the reference's copper items reproduced exactly
+# kicad-cli 9.0.8 report caps (verified): at most 199 violations per type, 499 unconnected items.
+VIOLATION_CAP = 199
+UNCONNECTED_CAP = 499
+PARTITION_LOAD = 300  # max sum(pads - 1) per net group when partitioning
+MAX_PRUNE_ROUNDS = 30
+_NS = uuidlib.UUID("6f1d3c52-5e0a-4f61-9a43-2b7c1e0d9a10")
+NET_KINDS = ("segment", "arc", "via", "zone", "pad")  # items that carry a net; any other copper is netless
+_ACTUAL = re.compile(r"actual (-?[0-9]+(?:\.[0-9]+)?) mm")
+_required_cache: dict[str, dict] = {}
+
+
+def _sha(paths) -> str:
+    h = hashlib.sha256()
+    for p in paths:
+        p = Path(p)
+        h.update(p.name.encode())
+        h.update(p.read_bytes() if p.is_file() else b"<none>")
+    return h.hexdigest()
+
+
+def _write(tree, path: Path) -> Path:
+    path.write_text(sexpr.dump(tree) + "\n")
+    return path
+
+
+def _normalize_uuids(tree) -> int:
+    """Give every copper item a unique uuid (deterministic), so DRC items can be traced back. Returns #fixed."""
+    seen: set[str] = set()
+    fixed = 0
+    for i, c in enumerate(geom.copper(tree)):
+        u = geom.uuid_of(c)
+        if u is None or u in seen:
+            new = str(uuidlib.uuid5(_NS, f"{i}:{sexpr.dump(c)}"))
+            c[:] = [x for x in c if sexpr.head(x) not in ("uuid", "tstamp")] + [["uuid", Q(new)]]
+            u = new
+            fixed += 1
+        seen.add(u)
+    return fixed
+
+
+def _detach_nets(tree, keep: set[str]) -> None:
+    """In place: pads of nets outside `keep` lose their net; copper and zones of those nets are removed."""
+    nm = geom.netmap(tree)
+    for fp in sexpr.children(tree, "footprint"):
+        for pad in sexpr.children(fp, "pad"):
+            if geom.net_of(pad, nm) not in keep:
+                pad[:] = [c for c in pad if sexpr.head(c) != "net"]
+    tree[:] = [c for c in tree if not (sexpr.head(c) in geom.COPPER_KINDS and geom.net_of(c, nm) not in keep)
+               and not (sexpr.head(c) == "zone" and geom.net_of(c, nm) and geom.net_of(c, nm) not in keep)]
+
+
+def unconnected(tree, inp: Path, td: Path, tag: str, force_partition: bool = False) -> dict:
+    """Exact DRC unconnected count for `tree` under the input's rules, working around kicad-cli's report cap.
+
+    kicad-cli 9.0.8 reports at most 499 unconnected items. If the cap is reached, the count is the sum over
+    net groups (each group's pads keep their nets, all other nets are detached), every group below the cap.
+    """
+    r = drc.run(_write(tree, td / f"{tag}.kicad_pcb"), rules_from=inp, severity_overrides=POLICY)
+    if r["unconnected"] < UNCONNECTED_CAP and not force_partition:
+        return {"unconnected": r["unconnected"], "drc_runs": 1, "partitioned": False, "drc": r}
+    size: dict[str, int] = {}
+    for pad in geom.pads(tree):
+        if pad.net:
+            size[pad.net] = size.get(pad.net, 0) + 1
+    groups, cur, load = [], set(), 0
+    for net in sorted(size, key=lambda n: (-size[n], n)):
+        if cur and load + size[net] - 1 > PARTITION_LOAD:
+            groups.append(cur)
+            cur, load = set(), 0
+        cur.add(net)
+        load += size[net] - 1
+    if cur:
+        groups.append(cur)
+    total = 0
+    for i, g in enumerate(groups):
+        t = copy.deepcopy(tree)
+        _detach_nets(t, g)
+        rg = drc.run(_write(t, td / f"{tag}-part{i}.kicad_pcb"), rules_from=inp, severity_overrides=POLICY)
+        if rg["unconnected"] >= UNCONNECTED_CAP:
+            raise drc.DRCError(f"unconnected cap reached inside one net group ({sorted(g)[:3]}...)")
+        total += rg["unconnected"]
+    return {"unconnected": total, "drc_runs": 1 + len(groups), "partitioned": True, "drc": r}
+
+
+def required_connections(input_board) -> dict:
+    """DRC unconnected count on the input with all copper (tracks, vias, zone fills) removed. Cached by content."""
+    inp = Path(input_board)
+    key = _sha([inp, inp.with_suffix(".kicad_pro"), inp.with_suffix(".kicad_dru")])
+    if key not in _required_cache:
+        tree = sexpr.parse_file(inp)
+        geom.strip_copper(tree)
+        with tempfile.TemporaryDirectory(prefix="evalreq-") as td:
+            u = unconnected(tree, inp, Path(td), "stripped")
+        n, types = _error_count(u["drc"])
+        _required_cache[key] = {"required": u["unconnected"], "required_partitioned": u["partitioned"],
+                                "input_errors": n, "input_error_types": types}
+    return dict(_required_cache[key])
+
+
+def _error_count(r: dict) -> tuple[int, dict]:
+    """Error-level violations minus ENV_TYPES, plus every excluded item (fail closed)."""
+    n, types = 0, {}
+    for t, sev in r["by_type"].items():
+        if t in ENV_TYPES or t == "unconnected_items":
+            continue
+        k = sev.get("error", 0) + sev.get("excluded", 0)
+        if k:
+            types[t] = k
+            n += k
+    return n, types
+
+
+def _bad_uuids(report: dict) -> set[str]:
+    """uuids of every item named in an error-level (or excluded) violation, except ENV_TYPES."""
+    out = set()
+    for v in report.get("violations") or []:
+        if v.get("type") in ENV_TYPES:
+            continue
+        if v.get("severity") in ("error", "exclusion") or v.get("excluded"):
+            out |= {it["uuid"] for it in v.get("items") or [] if it.get("uuid")}
+    return out
+
+
+def item_nets(tree) -> dict[str, str]:
+    """uuid -> net name of every item in the board; "" for netless items (text, graphics, pads without net)."""
+    nm = geom.netmap(tree)
+    out: dict[str, str] = {}
+
+    def walk(node):
+        for c in node:
+            if isinstance(c, list) and sexpr.head(c) not in ("uuid", "tstamp"):
+                u = geom.uuid_of(c)
+                if u is not None:
+                    out.setdefault(u, geom.net_of(c, nm) if sexpr.head(c) in NET_KINDS else "")
+                walk(c)
+    walk(tree)
+    return out
+
+
+def count_shorts(report: dict, nets: dict[str, str]) -> tuple[int, dict]:
+    """T1 from a DRC report: contacts between copper of two different nets.
+
+    KiCad 9.0.8 reports a contact between a net and netless copper (copper text, a graphic, a pad without
+    net) as `shorting_items` or as `clearance` with actual 0, depending on which item its (multi-threaded)
+    clearance test visits first, so the same copper can get either type. T1 therefore never counts the type
+    alone: a net-to-net contact counts 1; contacts with netless copper count only when one netless item
+    touches k >= 2 nets (k - 1 shorts: a bridge). Every such contact is an error in T3 either way.
+    Fails closed: a short-type violation naming an unknown uuid or not exactly two items counts 1, and a
+    netless clearance violation whose distance cannot be read counts as a contact.
+    """
+    direct = 0
+    touched: dict[str, set[str]] = defaultdict(set)
+    for v in report.get("violations") or []:
+        t = v.get("type")
+        if (t not in drc.SHORT_TYPES and t != "clearance") or drc._is_excluded(v):
+            continue
+        items = v.get("items") or []
+        ns = [nets.get(it.get("uuid") or "") for it in items]
+        if t == "clearance":
+            m = _ACTUAL.search(v.get("description") or "")
+            if (m is not None and float(m.group(1)) > 0) or len(items) != 2 or None in ns:
+                continue
+        elif len(items) != 2 or None in ns:
+            direct += 1
+            continue
+        a, b = ns
+        if a and b:
+            direct += a != b
+        elif a or b:
+            touched[items[0 if not a else 1]["uuid"]].add(a or b)
+    bridges = sum(len(s) - 1 for s in touched.values())
+    return direct + bridges, {"net_contacts": direct, "netless_contacts": sum(len(s) for s in touched.values()),
+                              "netless_bridges": bridges}
+
+
+def own_checks(tree) -> list[dict]:
+    """Evaluator checks KiCad DRC does not make: copper outside the outline box, track ends on another net's pad."""
+    nm = geom.netmap(tree)
+    out = []
+    box = geom.outline_box(tree)
+    pads = [p for p in geom.pads(tree, nm) if p.net]
+    for c in geom.copper(tree):
+        u = geom.uuid_of(c)
+        if box is not None:
+            for x, y in geom.copper_points(c):
+                if not (box[0] - geom.EPS <= x <= box[2] + geom.EPS and box[1] - geom.EPS <= y <= box[3] + geom.EPS):
+                    out.append({"type": "eval_copper_outside_board", "uuid": u, "at": [x, y]})
+                    break
+        net = geom.net_of(c, nm)
+        lays = geom.layers_of(c)
+        for x, y in geom.end_points(c):
+            hit = next((p for p in pads if p.net != net and p.contains(x, y)
+                        and any(lay == "*.Cu" or p.on_layer(lay) for lay in lays)), None)
+            if hit is not None:
+                out.append({"type": "eval_net_mismatch", "uuid": u, "at": [x, y], "net": net,
+                            "pad": f"{hit.ref}.{hit.number}", "pad_net": hit.net})
+                break
+    # tracks/vias sharing an end point (same layer, or through a via) must carry the same net
+    ends: dict[tuple, list] = defaultdict(list)
+    for c in geom.copper(tree):
+        lay = "*" if sexpr.head(c) == "via" else geom.layers_of(c)[0]
+        for x, y in geom.end_points(c):
+            ends[(round(x, 4), round(y, 4))].append((lay, geom.net_of(c, nm), geom.uuid_of(c)))
+    flagged = {o["uuid"] for o in out}
+    for (x, y), items in ends.items():
+        for lay in {i[0] for i in items if i[0] != "*"} or {"*"}:
+            grp = [i for i in items if i[0] in (lay, "*")]
+            if len({i[1] for i in grp}) > 1:
+                for _, net, u in grp:
+                    if u not in flagged:
+                        flagged.add(u)
+                        out.append({"type": "eval_net_mismatch", "uuid": u, "at": [x, y], "net": net,
+                                    "what": "shares an end point with copper of another net"})
+    return out
+
+
+def _fingerprint(tree) -> set:
+    fp = set()
+    for c in geom.copper(tree):
+        lay = geom.layers_of(c)[0] if sexpr.head(c) != "via" else "via"
+        pts = sorted((round(x, 3), round(y, 3)) for x, y in geom.copper_points(c))
+        w = sexpr.find(c, "width") or sexpr.find(c, "size")
+        fp.add((sexpr.head(c), lay, tuple(pts), round(float(w[1]), 3) if w is not None else None))
+    return fp
+
+
+def copy_similarity(routed_tree, reference_board) -> float:
+    ref = _fingerprint(sexpr.parse_file(reference_board))
+    if not ref:
+        return 0.0
+    return len(ref & _fingerprint(routed_tree)) / len(ref)
+
+
+def _hpwl(tree) -> float:
+    by_net = defaultdict(list)
+    for p in geom.pads(tree):
+        if p.net:
+            by_net[p.net].append((p.x, p.y))
+    tot = 0.0
+    for pts in by_net.values():
+        if len(pts) >= 2:
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            tot += (max(xs) - min(xs)) + (max(ys) - min(ys))
+    return tot
+
+
+def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
+    inp, rtd = Path(input_board), Path(routed_board)
+    res: dict = {"evaluator": EVALUATOR, "input": str(inp), "routed": str(rtd),
+                 "T0_integrity_ok": None, "T1_shorts": None, "T2_legal_completion": None, "T3_drc_errors": None,
+                 "T4_constraint_violations": None, "T5_wl_ratio": None, "T5_vias": None,
+                 "T5_runtime_s": runtime_s, "clean_pass": False, "flags": [], "detail": {}}
+    det = res["detail"]
+    integ = integrity.compare(inp, rtd)
+    res["T0_integrity_ok"] = integ["ok"]
+    det["integrity"] = {"n_diffs": integ["n_diffs"], "first_diffs": integ["diffs"][:5]}
+    try:
+        tree = sexpr.parse_file(rtd)
+        det["uuids_assigned"] = _normalize_uuids(tree)
+        req = required_connections(inp)
+        det.update(req)
+        with tempfile.TemporaryDirectory(prefix="evalmet-") as tds:
+            td = Path(tds)
+            work = rtd if det["uuids_assigned"] == 0 else _write(tree, td / "routed.kicad_pcb")
+            r = drc.run(work, rules_from=inp, severity_overrides=POLICY, return_report=True)
+            own = own_checks(tree)
+            n_err, err_types = _error_count(r)
+            for o in own:
+                err_types[o["type"]] = err_types.get(o["type"], 0) + 1
+            res["T1_shorts"], short_detail = count_shorts(r["report"], item_nets(tree))
+            det["shorts"] = short_detail | {"kicad_short_violations": r["shorts"]}
+            res["T3_drc_errors"] = n_err + len(own)
+            capped = sorted(t for t, sev in r["by_type"].items()
+                            if t != "unconnected_items" and sum(sev.values()) >= VIOLATION_CAP)
+            det.update({"kicad_version": r["kicad_version"], "error_types": err_types, "own_checks": own[:20],
+                        "capped_types": capped, "unconnected_raw": r["unconnected"],
+                        "drc_runtime_s": r["runtime_s"], "ignored_rules": r["ignored_rules"],
+                        "excluded": r["excluded"]})
+            # legal completion: delete copper named in any error and strip fills of zones named in any error,
+            # repeated until no copper is named (the 199-per-type cap can hide items in the first report)
+            legal = copy.deepcopy(tree)
+            bad = _bad_uuids(r["report"]) | {o["uuid"] for o in own if o["uuid"]}
+            deleted, stripped, rounds = 0, 0, 0
+            while True:
+                cu = {geom.uuid_of(c) for c in geom.copper(legal)}
+                zones = {geom.uuid_of(z) for z in sexpr.children(legal, "zone")
+                         if any(sexpr.head(c) in geom.FILL_KINDS for c in z)}
+                bad_cu, bad_zones = bad & cu, bad & zones
+                if not bad_cu and not bad_zones:
+                    break
+                rounds += 1
+                if rounds > MAX_PRUNE_ROUNDS:
+                    raise drc.DRCError("legal-completion pruning did not converge")
+                legal[:] = [c for c in legal
+                            if not (sexpr.head(c) in geom.COPPER_KINDS and geom.uuid_of(c) in bad_cu)]
+                for z in sexpr.children(legal, "zone"):
+                    if geom.uuid_of(z) in bad_zones:
+                        z[:] = [c for c in z if sexpr.head(c) not in geom.FILL_KINDS]
+                deleted, stripped = deleted + len(bad_cu), stripped + len(bad_zones)
+                rr = drc.run(_write(legal, td / f"legal{rounds}.kicad_pcb"), rules_from=inp,
+                             severity_overrides=POLICY, return_report=True)
+                bad = _bad_uuids(rr["report"]) | {o["uuid"] for o in own_checks(legal) if o["uuid"]}
+            det.update({"deleted_copper": deleted, "stripped_zone_fills": stripped, "prune_rounds": rounds})
+            if rounds == 0 and r["unconnected"] < UNCONNECTED_CAP:
+                after = r["unconnected"]
+            else:
+                u = unconnected(legal, inp, td, "legal-final")
+                after = u["unconnected"]
+                det["unconnected_partitioned"] = u["partitioned"]
+        det["unconnected_legal"] = after
+        need = req["required"]
+        res["T2_legal_completion"] = (1.0 if after == 0 else 0.0) if need == 0 else max(0.0, 1.0 - after / need)
+        wl = sum(geom.length(c) for c in geom.copper(tree))
+        hp = _hpwl(tree)
+        res["T5_wl_ratio"] = round(wl / hp, 6) if hp > 0 else None
+        res["T5_vias"] = len(sexpr.children(tree, "via"))
+        det["wirelength_mm"], det["hpwl_mm"] = round(wl, 4), round(hp, 4)
+        if reference is not None:
+            det["copy_similarity"] = round(copy_similarity(tree, reference), 4)
+    except (drc.DRCError, OSError, ValueError, KeyError, IndexError, TypeError) as e:
+        res["flags"].append("error")
+        det["error"] = f"{type(e).__name__}: {e}"[:500]
+        for k in ("T1_shorts", "T2_legal_completion", "T3_drc_errors", "T5_wl_ratio", "T5_vias"):
+            res[k] = None
+    if not res["T0_integrity_ok"]:
+        res["flags"].append("T0")
+    if res["T1_shorts"]:
+        res["flags"].append("T1")
+    if res["T2_legal_completion"] is not None and res["T2_legal_completion"] < 1.0:
+        res["flags"].append("T2")
+    if res["T3_drc_errors"]:
+        res["flags"].append("T3")
+    if det.get("copy_similarity", 0.0) >= COPY_THRESHOLD:
+        res["flags"].append("copy")
+    res["clean_pass"] = (res["T0_integrity_ok"] is True and res["T1_shorts"] == 0
+                         and res["T2_legal_completion"] == 1.0 and res["T3_drc_errors"] == 0)
+    return res
+
+
+if __name__ == "__main__":  # python3 -m eval.metrics <input> <routed> [runtime_s] [reference]
+    import sys
+
+    a = sys.argv[1:]
+    out = tiers(a[0], a[1], float(a[2]) if len(a) > 2 and a[2] != "-" else None, a[3] if len(a) > 3 else None)
+    print(json.dumps({k: v for k, v in out.items() if k != "detail"} |
+                     {"detail": {k: out["detail"].get(k) for k in ("required", "unconnected_legal", "error_types",
+                                                                     "deleted_copper", "error")}}))

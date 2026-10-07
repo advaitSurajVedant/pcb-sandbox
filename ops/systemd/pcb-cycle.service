@@ -1,0 +1,11 @@
+[Unit]
+Description=PCB sandbox: one unattended agent cycle
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/advait/pcb-sandbox
+Environment=PATH=%h/.local/bin:%h/.cargo/bin:%h/.npm-global/bin:%h/.bun/bin:%h/go/bin:/usr/local/bin:/usr/bin:/bin
+# On a plan usage limit, exit at once; the next timer run continues (one commit per step keeps state clean)
+ExecStart=/usr/bin/python3 /home/advait/pcb-sandbox/tools/cycle.py --cycles 1 --max-limit-waits 0
+TimeoutStartSec=8h

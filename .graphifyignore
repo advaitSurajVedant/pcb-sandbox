@@ -1,0 +1,19 @@
+# Same syntax as .gitignore. Keep the graph to code and curated docs.
+START_HERE.md
+logbook/
+data/
+runs/
+journal/
+comms/handoffs/
+scoreboard/reports/
+registry/runs/
+registry/*.jsonl
+.beads/
+graphify-out/
+*.kicad_pcb
+*.kicad_sch
+*.kicad_pro
+*.kicad_prl
+*.dsn
+*.ses
+*.jsonl

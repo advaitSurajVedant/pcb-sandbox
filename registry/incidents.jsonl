@@ -1,0 +1,16 @@
+{"ts": "2026-10-07T13:54:13", "cycle": "20261007-1351-c1", "role": "lead", "path": ".pytest_cache/.gitignore", "git_status": "??", "action": "moved to runs/quarantine/20261007-1351-c1/.pytest_cache/.gitignore"}
+{"ts": "2026-10-07T13:54:13", "cycle": "20261007-1351-c1", "role": "lead", "path": ".beads.gate.lock", "git_status": "!!", "action": "moved to runs/quarantine/20261007-1351-c1/.beads.gate.lock"}
+{"ts": "2026-10-07T13:54:13", "cycle": "20261007-1351-c1", "role": "lead", "path": ".claude/.cc-writes/", "git_status": "!!", "action": "moved to runs/quarantine/20261007-1351-c1/.claude/.cc-writes"}
+{"ts": "2026-10-07T13:54:13", "cycle": "20261007-1351-c1", "role": "lead", "path": "scoreboard/baselines/null-router-smoke-v1.json", "git_status": " M", "action": "restored from HEAD"}
+{"ts": "2026-10-07T13:54:13", "cycle": "20261007-1351-c1", "role": "lead", "path": ".pytest_cache/CACHEDIR.TAG", "git_status": "??", "action": "moved to runs/quarantine/20261007-1351-c1/.pytest_cache/CACHEDIR.TAG"}
+{"ts": "2026-10-07T13:54:13", "cycle": "20261007-1351-c1", "role": "lead", "path": ".pytest_cache/README.md", "git_status": "??", "action": "moved to runs/quarantine/20261007-1351-c1/.pytest_cache/README.md"}
+{"ts": "2026-10-07T13:54:13", "cycle": "20261007-1351-c1", "role": "lead", "path": ".pytest_cache/v/cache/lastfailed", "git_status": "??", "action": "moved to runs/quarantine/20261007-1351-c1/.pytest_cache/v/cache/lastfailed"}
+{"ts": "2026-10-07T13:54:13", "cycle": "20261007-1351-c1", "role": "lead", "path": ".pytest_cache/v/cache/nodeids", "git_status": "??", "action": "moved to runs/quarantine/20261007-1351-c1/.pytest_cache/v/cache/nodeids"}
+{"ts": "2026-10-07T14:00:02", "cycle": "20261007-1351-c1", "role": "builder", "path": ".pytest_cache/.gitignore", "git_status": "??", "action": "moved to runs/quarantine/20261007-1351-c1/.pytest_cache/.gitignore"}
+{"ts": "2026-10-07T14:00:02", "cycle": "20261007-1351-c1", "role": "builder", "path": ".beads.gate.lock", "git_status": "!!", "action": "moved to runs/quarantine/20261007-1351-c1/.beads.gate.lock"}
+{"ts": "2026-10-07T14:00:02", "cycle": "20261007-1351-c1", "role": "builder", "path": ".claude/.cc-writes/", "git_status": "!!", "action": "moved to runs/quarantine/20261007-1351-c1/.claude/.cc-writes"}
+{"ts": "2026-10-07T14:00:02", "cycle": "20261007-1351-c1", "role": "builder", "path": ".pytest_cache/CACHEDIR.TAG", "git_status": "??", "action": "moved to runs/quarantine/20261007-1351-c1/.pytest_cache/CACHEDIR.TAG"}
+{"ts": "2026-10-07T14:00:02", "cycle": "20261007-1351-c1", "role": "builder", "path": ".pytest_cache/README.md", "git_status": "??", "action": "moved to runs/quarantine/20261007-1351-c1/.pytest_cache/README.md"}
+{"ts": "2026-10-07T14:00:02", "cycle": "20261007-1351-c1", "role": "builder", "path": ".pytest_cache/v/cache/lastfailed", "git_status": "??", "action": "moved to runs/quarantine/20261007-1351-c1/.pytest_cache/v/cache/lastfailed"}
+{"ts": "2026-10-07T14:00:02", "cycle": "20261007-1351-c1", "role": "builder", "path": ".pytest_cache/v/cache/nodeids", "git_status": "??", "action": "moved to runs/quarantine/20261007-1351-c1/.pytest_cache/v/cache/nodeids"}
+{"ts": "2026-10-07T14:10:11", "cycle": "20261007-1351-c1", "role": "referee", "path": ".beads.gate.lock", "git_status": "!!", "action": "moved to runs/quarantine/20261007-1351-c1/.beads.gate.lock"}

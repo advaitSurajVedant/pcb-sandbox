@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# kicad-cli wrapper: the sandbox always calls tools/kicad-cli, which picks the KiCad to use:
+#   1. $PCB_KICAD_CLI, if set (e.g. "flatpak run --command=kicad-cli org.kicad.KiCad")
+#   2. the newest KiCad AppImage that run.sh extracted under ~/opt/kicad/ (no FUSE, no root)
+#   3. kicad-cli on PATH (a system KiCad 9 or 10)
+# tools/doctor.sh checks that the chosen one is version 9 or newer.
+set -euo pipefail
+if [[ -n "${PCB_KICAD_CLI:-}" ]]; then
+  # shellcheck disable=SC2086  # intentionally split, so the override can be a multi-word command
+  exec ${PCB_KICAD_CLI} "$@"
+fi
+appdir="$(ls -d "$HOME"/opt/kicad/kicad-*/squashfs-root 2> /dev/null | sort -V | tail -n 1 || true)"
+if [[ -n "$appdir" && -x "$appdir/AppRun" ]]; then
+  exec "$appdir/AppRun" kicad-cli "$@"
+fi
+if command -v kicad-cli > /dev/null 2>&1; then
+  exec kicad-cli "$@"
+fi
+echo "tools/kicad-cli: no KiCad found. Run run.sh (or pcb start), or set PCB_KICAD_CLI." >&2
+exit 127

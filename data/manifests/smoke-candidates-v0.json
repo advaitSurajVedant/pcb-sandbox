@@ -1,0 +1,55 @@
+{
+ "name": "smoke-candidates-v0",
+ "ids": [
+  "complex_hierarchy",
+  "custom_pads_test",
+  "ecc83-pp",
+  "ecc83-pp_v2",
+  "flat_hierarchy",
+  "kit-dev-coldfire-xilinx_5213",
+  "pic_programmer",
+  "sonde_xilinx",
+  "StickHub",
+  "test_pads_inside_pads",
+  "carte_test",
+  "video"
+ ],
+ "n_small_le10_nets": 4,
+ "small_ids": [
+  "custom_pads_test",
+  "ecc83-pp",
+  "ecc83-pp_v2",
+  "test_pads_inside_pads"
+ ],
+ "skipped": [
+  {
+   "id": "interf_u",
+   "reason": "reference not clean_pass (T1=0 T2=0.985 T3=2 flags=['T2', 'T3'])"
+  },
+  {
+   "id": "microwave",
+   "reason": "reference not clean_pass (T1=0 T2=1.0 T3=8 flags=['T3'])"
+  },
+  {
+   "id": "multichannel_mixer-unrouted",
+   "reason": "duplicate: same footprints as multichannel_mixer"
+  },
+  {
+   "id": "multichannel_mixer",
+   "reason": "reference not clean_pass (T1=0 T2=0.98 T3=24 flags=['T2', 'T3'])"
+  },
+  {
+   "id": "RoyalBlue54L-Feather",
+   "reason": "unparseable: trailing data after top-level expression at offset 14110"
+  },
+  {
+   "id": "tinytapeout-demo",
+   "reason": "reference not clean_pass (T1=3 T2=0.9609756097560975 T3=28 flags=['T1', 'T2', 'T3'])"
+  },
+  {
+   "id": "vme-wren",
+   "reason": "too large (69 MB): stress suite"
+  }
+ ],
+ "note": "demo boards only (GitHub unreachable from sandbox); generated boards come from pcb-0b8"
+}

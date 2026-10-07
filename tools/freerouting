@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# freerouting wrapper: headless Freerouting for the sandbox. Picks, in order:
+#   1. $PCB_FREEROUTING, if set (e.g. "java -jar /path/to/freerouting.jar")
+#   2. the newest freerouting-*-linux-x64 build under ~/opt/freerouting/ (bundles its own Java 25 runtime)
+#   3. java (25 or newer) with ~/opt/freerouting/freerouting.jar
+# Always runs without the GUI, with analytics and telemetry off, and keeps Freerouting's settings and log
+# under runs/freerouting/ instead of your home folder.
+# usage: tools/freerouting -de board.dsn -do board.ses -mp 20 -mt 4
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+mkdir -p "$ROOT/runs/freerouting"
+args=(--gui.enabled=false --usage_and_diagnostic_data.disable_analytics=true --profile.allow_telemetry=false
+      --user_data_path="$ROOT/runs/freerouting" "$@")
+if [[ -n "${PCB_FREEROUTING:-}" ]]; then
+  # shellcheck disable=SC2086  # intentionally split, so the override can be a multi-word command
+  exec ${PCB_FREEROUTING} "${args[@]}"
+fi
+frdir="$(ls -d "$HOME"/opt/freerouting/freerouting-*-linux-x64 2> /dev/null | sort -V | tail -n 1 || true)"
+if [[ -n "$frdir" && -x "$frdir/bin/freerouting" ]]; then
+  exec "$frdir/bin/freerouting" "${args[@]}"
+fi
+jar="$HOME/opt/freerouting/freerouting.jar"
+if [[ -f "$jar" ]] && command -v java > /dev/null 2>&1; then
+  exec java -jar "$jar" "${args[@]}"
+fi
+echo "tools/freerouting: no Freerouting found. Run run.sh (or pcb start), or set PCB_FREEROUTING." >&2
+exit 127
