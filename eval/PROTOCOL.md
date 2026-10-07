@@ -6,8 +6,9 @@ Only reports produced under this protocol count as results.
 
 ## 1. What e1 fixes
 - Tools: `tools/kicad-cli` (KiCad 9.0.8; a different version is a protocol change), Python stdlib only.
-- Code: eval/{sexpr,drc,integrity,geom,metrics}.py, eval/canaries/, eval/run_canaries.py, at the commit
-  named in eval/VERSION. Every report records that commit and the sha256 of each scored file.
+- KiCad's Python (`/usr/bin/python3` with pcbnew 9.0.8) only to build suite cases and in the baseline adapter.
+- Code: eval/{sexpr,drc,integrity,geom,metrics,compare,run_suite,kicad_py}.py, eval/suites/, eval/canaries/,
+  eval/run_canaries.py, eval/baselines/, at the commit named in eval/VERSION. Every report records that commit and the sha256 of each scored file.
 - DRC: `kicad-cli pcb drc --format json --severity-all --severity-exclusions --all-track-errors --units mm`,
   always under the input's project files (`rules_from=input`) plus the severity policy `metrics.POLICY`.
 - Tier definitions, policy, own checks, cap handling and the copy check: eval/README.md "eval/metrics.py".
@@ -24,40 +25,68 @@ the board as T0 false and T1..T5 None, which ranks below every real result.
 `uv run python -m eval.run_canaries` must print `flagged == total` (>= 10) and `false_positives: []`.
 If not, no report is issued, all promotions stop, and the referee files a bead and an RFC for the fix.
 
-## 4. Running a candidate
-- Suites are manifests eval/suites/<name>.json listing, per board: input path, sha256 of the input board and
-  its project files, optional reference solution (copy check), level. A manifest is frozen once used in a
-  report; a new or changed manifest is announced by RFC with its sha256. Smoke (~20 boards) for every
-  candidate, dev (~200) for promotion decisions. The test suite is run by the human only.
-- The candidate runs on each input under the time budget and hardware in program.md (same for champion and
-  candidate). Output = one routed .kicad_pcb per board. Wall-clock is measured by the harness, not reported by
-  the candidate. Exceeding the budget = `error`.
-- Stochastic candidates: >= 3 seeds; per-board values are averaged over seeds before any statistic.
+## 4. Running a candidate (eval/run_suite.py, eval/suites/)
+- Suites are manifests eval/suites/<name>.json. Per board: id, level, family, source path and the sha256 of the
+  source board and its project files, the sha256 of the built reference and input. `eval/suites/build.py`
+  builds each case: KiCad 9.0.8 loads and saves the source (pcbnew, `eval/kicad_py.py`) = the reference
+  solution; stripping its tracks, vias and zone fills = the input. The resave normalizes the files so that a
+  router which itself loads and saves with KiCad does not fail T0 on KiCad's own rewrites. Every run rebuilds
+  or verifies the cases and stops on any hash mismatch. A manifest is frozen once used in a report; a new or
+  changed manifest is announced by RFC with its sha256. Selection rule per manifest (in its `selection` field):
+  inputs whose stripped board has 0 DRC errors under `metrics.POLICY`, no test-set board, no family split
+  across suites. Smoke for every candidate (it may only reject), dev for promotion decisions. The test suite is
+  run by the human only.
+- Candidate spec (JSON): `{id, command: [... "{input}" "{output}" "{budget_s}" "{seed}" ...], seeds, cwd}`.
+  The harness copies the frozen input and its project files to runs/eval/<id>/<suite>/<board>/s<seed>/, runs the
+  command in its own process group with the manifest's wall-clock budget per board (`budget.wall_s_per_board`,
+  same for champion and candidate) and kills the group at the limit. Wall-clock is measured by the harness.
+  Exceeding the budget, a non-zero exit or no output board = `error`. If the candidate writes no
+  .kicad_pro/.kicad_dru next to its output, the input's are placed there; any it writes are compared by
+  integrity like the board (editing the rules fails T0).
+- The canary gate (§3) runs at the start of every suite run; a run without it is labelled
+  `canary_gate: "skipped (not a countable result)"` and never goes into a report.
+- Stochastic candidates: >= 3 seeds; per-board values are averaged over seeds before any statistic. A board's
+  T0 is true only if it is true for every seed; one error seed makes the board an error.
 
 ## 5. Comparing candidate A with champion B (eval/compare.py)
-Per board, lexicographic over tiers (§1.2 of the architecture doc): T0 (false loses), T1 (fewer shorts wins),
-T2 (higher wins if the difference > 0.005), T3 (fewer wins), T4 (when defined), then T5 (wl_ratio and vias,
-each needing a > 2% difference; runtime only as a final tie-break). Results: win / loss / tie per board.
-Suite level, paired over boards: differences in clean-pass, T2 and T3, bootstrap 10,000 resamples over boards
-(seed 0), 95% percentile intervals; plus win/loss/tie counts.
+Per board, lexicographic over tiers (§1.2 of the architecture doc): T0 (false loses; the `copy` flag counts as
+T0 false here), T1 (fewer shorts wins; an error board ranks below any measured value), T2 (higher wins if the
+difference > 0.005), T3 (fewer wins), T4 (when defined), then T5: wl_ratio, then vias (each needs a > 2%
+relative difference), then runtime (needs > 10%). Results: win / loss / tie per board, with the deciding tier.
+Suite level, paired over boards: differences A - B in clean-pass, T2 and T3 (an unmeasured T2 counts as 0, an
+unmeasured T3 is left out), bootstrap 10,000 resamples over boards (`random.Random(0)`), 95% percentile
+intervals; plus win/loss/tie counts per tier. Both runs must cover the same boards.
 
 ## 6. Decision (one of promote / reject / inconclusive), §11.3
-promote only if all hold on the dev suite (smoke may only reject):
+Checked conditions (all reported):
 1. T0 true and T1 = 0 on every board for A;
 2. lower 95% bound of (A - B) in mean T2 >= -0.005 and in clean-pass rate >= -0.005;
-3. either the interval for T2 or clean-pass excludes 0 on the positive side, or T2/T3 are equal per board
-   and A wins more boards than it loses on T4/T5;
-4. no board in the regression suite goes from clean_pass to not clean_pass;
-5. the same budget, hardware and evaluator version were used for A and B.
-Anything else with A worse on T0..T3: reject. Otherwise inconclusive (more seeds or boards).
+3. the interval for T2 or clean-pass lies above 0, or the interval for T3 lies below 0; or A and B tie on
+   T0..T3 on every board and A wins more boards than it loses (on T4/T5);
+4. no board that B passes clean on every seed (this suite and the regression list) is not clean for A;
+5. same evaluator, suite (name and sha256), budget, hardware and KiCad version for A and B.
+Decision: condition 5 fails -> inconclusive ("not comparable", rerun). All hold on a `dev` suite -> promote;
+on any other suite -> inconclusive ("promotion needs the dev suite"). Condition 1 or 4 fails, or A is worse
+(clean-pass or T2 interval entirely below 0, or T3 interval entirely above 0 without a T2/clean-pass gain)
+-> reject. Otherwise inconclusive (more seeds or boards).
 
-## 7. Report: scoreboard/reports/<id>.json
-`{id, evaluator: "e1", eval_commit, kicad_version, suite, suite_sha256, canary_gate: {total, flagged,
-false_positives}, budget, seeds, boards: [{board, input_sha256, routed_sha256, tiers...}], aggregate: {n,
-clean_pass_rate, mean_T2, total_T1, T0_failures, mean_T3, median_wl_ratio, total_vias}, comparison:
-{champion, per_tier, bootstrap, wins/losses/ties}, decision, notes}`. Then the id is appended to
+## 7. Baselines
+- `eval/baselines/null.json`: copies the input (T2 = 0 everywhere); the floor every candidate must beat.
+- `eval/baselines/freerouting.json`: Freerouting 2.4.1 via `tools/freerouting`, one thread, KiCad 9.0.8 DSN
+  export and SES import with zone refill, inside the same budget (eval/baselines/freerouting.py). Deterministic
+  when it finishes before its own timeout; on boards where it times out the result depends on machine speed.
+Baseline numbers are produced by the harness like any candidate and stored in scoreboard/baselines/.
+
+## 8. Report: scoreboard/reports/<id>.json
+`{id, evaluator: "e1", eval_commit, kicad_version, suite, suite_version, suite_sha256, canary_gate: {total,
+flagged, false_positives}, budget, hardware, seeds, boards: [{board, seed, status, runtime_s, input_sha256,
+routed_sha256, tiers...}], aggregate: {n, clean_pass_rate, mean_T2, total_T1, T1_unmeasured, T0_failures,
+mean_T3, T3_unmeasured, median_wl_ratio, total_vias}, comparison: the output of `compare.decide` against the
+champion (per_tier, bootstrap, conditions, wins/losses/ties, per_board), decision, notes}`. Then the id is appended to
 scoreboard/evaluated.txt; scoreboard/champions.json changes only on promote.
 
-## 8. Known limits of e1 (see eval/README.md "Known behaviour")
+## 9. Known limits of e1 (see eval/README.md "Known behaviour")
 T1/T3 are lower bounds when a violation type reaches KiCad's 199-per-type cap; zone fills are checked for
-containment, not for matching a refill; copy detection needs a registered reference; T4 is not measured.
+containment, not for matching a refill; copy detection needs a registered reference; T4 is not measured;
+statistics are means with bootstrap intervals (no interquartile means yet, §11.4); smoke-v1 has 14 boards, below
+the ~20 the architecture asks for, until builder boards for L0-L2 and L5-L6 exist.

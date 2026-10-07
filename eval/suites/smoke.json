@@ -1,0 +1,394 @@
+{
+ "suite": "smoke",
+ "version": "smoke-v1",
+ "role": "smoke",
+ "evaluator": "e1",
+ "kicad": "9.0.8",
+ "budget": {
+  "wall_s_per_board": 300,
+  "seeds_if_stochastic": 3,
+  "note": "same for champion and candidate; one board at a time on the referee machine"
+ },
+ "build": "python3 -m eval.suites.build smoke (KiCad 9.0.8 resave of the source = reference; input = eval.geom.strip_copper of the reference + its project files)",
+ "selection": "eval/suites/make_smoke.py docstring",
+ "boards": [
+  {
+   "id": "test_pads_inside_pads",
+   "level": "L2",
+   "family": "test_pads_inside_pads",
+   "source": "/usr/share/kicad/demos/test_pads_inside_pads/test_pads_inside_pads.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "611b0ec42ac66d520555bf60e752301491f9e0095ec84564047fd7c718f1be1c",
+    ".kicad_pro": "8a4fab6d173fc26eed0ef26609de71432ccef87cfc8b0792f7a0afea1d8b6747"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "bd137375cd9a045318c8a514f021233617eb4af8392bcb1329505a12327688e2",
+    ".kicad_pro": "c6a0048697f620a7797dc33e864978edf758fe4fe7de5975bac9492d8389136b"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "0a04fca2f6921d698d8103dd54ac43103b69639340e3ae566955ff138f62c0e7",
+    ".kicad_pro": "c6a0048697f620a7797dc33e864978edf758fe4fe7de5975bac9492d8389136b"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 4,
+    "pads": 14,
+    "nets": 2,
+    "zones": 0,
+    "required": 2
+   }
+  },
+  {
+   "id": "custom_pads_test",
+   "level": "L2",
+   "family": "custom_pads_test",
+   "source": "/usr/share/kicad/demos/custom_pads_test/custom_pads_test.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "a36d3d6f7e9f82412acee8636a76ee1cbd5d0790eaa9fd7aef99c555dbb29fc5",
+    ".kicad_pro": "7e1475026afe90cd879c5df94489cc7908bca82cb54737f6d21b37853793ef4c"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8a9ac0d434c236241074fd9b8e7c28e3b82a8ab0dbf60ad7dbf5d85d61e9d770",
+    ".kicad_pro": "df972621cd4d4ab933cfcfcba48775715804464e90ea5c7577ba643c3f3d7125"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "705e9884833bdf8b0f4d627a88cd371a146e7c7d435dd275dc569dac21cdac4a",
+    ".kicad_pro": "df972621cd4d4ab933cfcfcba48775715804464e90ea5c7577ba643c3f3d7125"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 5,
+    "pads": 11,
+    "nets": 3,
+    "zones": 7,
+    "required": 3
+   }
+  },
+  {
+   "id": "ecc83-pp",
+   "level": "L2",
+   "family": "ecc83",
+   "source": "/usr/share/kicad/demos/ecc83/ecc83-pp.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "0ab45f4f8c90ac877e3313a1888d875107f2be3fc2b2f40cfb7927873b35260c",
+    ".kicad_pro": "8a943fac4b0cc3ed4fa83ccc83a6e15b9326178845ada0aa906df63f0672e975"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "164ffec8554b75566a12ae10eed23a0b455fb79448915b028e3fc8f3c79b9200",
+    ".kicad_pro": "6ebcfae1e545c72950147f7eb2d8cd20dd3149a2aa3d69e65ec6cace53ce2f51"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "cbe47b93a84773883c4959a1a0bffaa3be53bc1297d09ca253e981a6395c3b83",
+    ".kicad_pro": "6ebcfae1e545c72950147f7eb2d8cd20dd3149a2aa3d69e65ec6cace53ce2f51"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 15,
+    "pads": 33,
+    "nets": 9,
+    "zones": 1,
+    "required": 20
+   }
+  },
+  {
+   "id": "ecc83-pp_v2",
+   "level": "L2",
+   "family": "ecc83",
+   "source": "/usr/share/kicad/demos/ecc83/ecc83-pp_v2.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "9be2caf4c257a93fc2b3904add1061a4d2e23cde502a7846513ae7db6b214c30",
+    ".kicad_pro": "8ca4caec049e921d8cae59f2eddb5ca612c18010da8191ea1d30651a00aa07c9"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "d8bfb42dfac76554367911e4745f67020d6e19a03b0add4ca92c2712c3d681b6",
+    ".kicad_pro": "af601b243a29729fc1cbaf01891831600b46e743bb96bbe45f0be9cac0df1c2b"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "8752e1c19f24847bd46f08a4490590f484f25a9d715709325914d940f0fc5624",
+    ".kicad_pro": "af601b243a29729fc1cbaf01891831600b46e743bb96bbe45f0be9cac0df1c2b"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 15,
+    "pads": 34,
+    "nets": 9,
+    "zones": 1,
+    "required": 20
+   }
+  },
+  {
+   "id": "sonde_xilinx",
+   "level": "L3",
+   "family": "sonde_xilinx",
+   "source": "/usr/share/kicad/demos/sonde xilinx/sonde xilinx.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "d0dee876715fcdd3f656dd6a77cc1141c39bec4d6f8492a3784d38edd6b9a998",
+    ".kicad_pro": "ee60a96f93cc36549b52da9b3eea9547d5ea1e83a671c449668987edfb73a901"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "bbc770303c7f50682c53a76a6d05eb879a7ee555ebd2f767a55805995c45f2b3",
+    ".kicad_pro": "dc5ccb637e2e6dcc5a779b7d44f05e6c680ad6b72b6691424d7456d14ff5b919"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "4d9cf0c4810af5366bc9d857e8d9cb6317d2e5e27b44342d4ab2db416c3e2dcc",
+    ".kicad_pro": "dc5ccb637e2e6dcc5a779b7d44f05e6c680ad6b72b6691424d7456d14ff5b919"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 25,
+    "pads": 108,
+    "nets": 26,
+    "zones": 1,
+    "required": 66
+   }
+  },
+  {
+   "id": "pic_programmer",
+   "level": "L3",
+   "family": "pic_programmer",
+   "source": "/usr/share/kicad/demos/pic_programmer/pic_programmer.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "470e9b32954f3c92e1c74c5b4c29934adf28b6fd60f504803942466163da99d9",
+    ".kicad_pro": "f7cd36e256cedfc0b63cce200783f241c19aa2cbbcbeb1b6b3286c89e11138a1"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "94cac60830aee76a4504c3b138cc44270a166e5fde8fa20cb36d5d0f0e6eb259",
+    ".kicad_pro": "639323757eabd4047630bb5785537ad8f4f4963595b48ffe913dc4578f6cfa40"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "11a77953fb69814499e084fd4d21d908f0481160bae96b9e5a8880bf61ba3f41",
+    ".kicad_pro": "639323757eabd4047630bb5785537ad8f4f4963595b48ffe913dc4578f6cfa40"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 63,
+    "pads": 247,
+    "nets": 34,
+    "zones": 1,
+    "required": 125
+   }
+  },
+  {
+   "id": "flat_hierarchy",
+   "level": "L3",
+   "family": "pic_programmer",
+   "source": "/usr/share/kicad/demos/flat_hierarchy/flat_hierarchy.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "4bd316f0609b689c90add7426362ece5763dd3a4443a3d26fd73bce987a438aa",
+    ".kicad_pro": "4e1a83995707d2b926dc2e40a71d77937d815cd06cdfd4c717a468d01ed73613"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "eabf7f31c0032e489924429f2a55cd1a57c3348176bffa8b89c0356b2af2ac0c",
+    ".kicad_pro": "ab83d5027e70a4ab5e6302c1102f721d9c2f1de2fd4624134581f8e451d5e7ad"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "ce73f9f9e34c20441d482d0f5a805fe107a43373499959758bf04be88da165a9",
+    ".kicad_pro": "ab83d5027e70a4ab5e6302c1102f721d9c2f1de2fd4624134581f8e451d5e7ad"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 64,
+    "pads": 247,
+    "nets": 34,
+    "zones": 177,
+    "required": 127
+   }
+  },
+  {
+   "id": "stickhub",
+   "level": "L3",
+   "family": "stickhub",
+   "source": "/usr/share/kicad/demos/stickhub/StickHub.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "eee1c88ee02d0101851c50e430fd98b18440ed828d633e6e3973a07cda1d34ce",
+    ".kicad_pro": "6314effe72c79387889c832444e157c424901eb5a0178c948983ef4fd15b7ddb"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "379fd36d59877a732fa47d1b727e938c9b06ff8ece4d1d1e4c25a06444570e6e",
+    ".kicad_pro": "915a60e9d228ba85be62242345b703913592ee8801b989e6facac3e6f0debc31"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "deb45a07309587807d432274588bd2e6d339908f18993b063f7dcafa227846b5",
+    ".kicad_pro": "915a60e9d228ba85be62242345b703913592ee8801b989e6facac3e6f0debc31"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 94,
+    "pads": 278,
+    "nets": 45,
+    "zones": 5,
+    "required": 226
+   }
+  },
+  {
+   "id": "complex_hierarchy",
+   "level": "L3",
+   "family": "complex_hierarchy",
+   "source": "/usr/share/kicad/demos/complex_hierarchy/complex_hierarchy.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "d5f4162d4c766448832723d139f9e0fcb88a17c82340f10f6f6dc6c2042f0d69",
+    ".kicad_pro": "55438416ca7fd46b5bad22da2693e9c43240060977d06daabcba084aa17e2804"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "2cbfd75941a1a06f19550943f4cb9cb3459f8825fcffb3feabbe6c57e31ff6a0",
+    ".kicad_pro": "fbac1f4faf994837d1ce3fae9e7400fef651f246947f36a2e7f35b85e8d027af"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "0d6005ef98ddef07fd303a08f32e7a8c118eff9ba3000d96a9fa5724b2b2ac7c",
+    ".kicad_pro": "fbac1f4faf994837d1ce3fae9e7400fef651f246947f36a2e7f35b85e8d027af"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 68,
+    "pads": 165,
+    "nets": 50,
+    "zones": 166,
+    "required": 112
+   }
+  },
+  {
+   "id": "multichannel_mixer",
+   "level": "L3",
+   "family": "multichannel_mixer",
+   "source": "/usr/share/kicad/demos/multichannel/multichannel_mixer.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "44b7c119a0d05c98e9f294659879184038a5f6c30073c04d9536990429ca413e",
+    ".kicad_pro": "ea1bc47355f707e1c4743af3e1c29e939bb5eaf4621c071bdac3841c43545538"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8b7865e650503dd8de979b6589b4d93bc4733e076c635a210b9a01cdfa43860f",
+    ".kicad_pro": "6731ddc837e965d42b66d2fa734e7594394d6e2139895bdae406b000951885e3"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "58dfdaf42e8303303d2e3ccfde1513523b4fdecb064e13b6aa1961747c7c6453",
+    ".kicad_pro": "6731ddc837e965d42b66d2fa734e7594394d6e2139895bdae406b000951885e3"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 114,
+    "pads": 327,
+    "nets": 79,
+    "zones": 6,
+    "required": 200
+   }
+  },
+  {
+   "id": "carte_test",
+   "level": "L3",
+   "family": "carte_test",
+   "source": "/usr/share/kicad/demos/test_xil_95108/carte_test.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "d23c9e029e586546dd5b6c4fcc9b992740373ae2c4d0a2a774ad78b9514b11a2",
+    ".kicad_pro": "d188716e7d3ca35ca757ce3679c778e5f065e359d98783670c36e55e1acdcb20"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "71ef8837136003607083549e8f3efa99f810325d6072141f06e3677a67e57f13",
+    ".kicad_pro": "af3b90209a923c1c3c5f2737306fa970cec7fa057c3d822cf125fe54f337f61c"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "c7eba32ff919b6457e7fe0d5d9b436503c263488898e6c7ee8c8f852a4112bab",
+    ".kicad_pro": "af3b90209a923c1c3c5f2737306fa970cec7fa057c3d822cf125fe54f337f61c"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 42,
+    "pads": 282,
+    "nets": 83,
+    "zones": 1,
+    "required": 177
+   }
+  },
+  {
+   "id": "interf_u",
+   "level": "L3",
+   "family": "interf_u",
+   "source": "/usr/share/kicad/demos/interf_u/interf_u.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "a740ce7fde77ab6af191e23ece21e57d36bb3c29325879248520dcd9ab47b57e",
+    ".kicad_pro": "b9908a96e6113e6e51f488482108dc87aa5d9bcd838f9e3345c85e0db09bffa9"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "39dfc9f2ad6731f9ba6a308aff0e9a31ab9bcc6c0d40f102c56cfdf509a2a639",
+    ".kicad_pro": "94fc00e2f6e6977da1e4199264a46314b2d16133af2309347910e479b5759b3c"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "aa5ceabde771e61e75a5d3ce5b672c145306dd7f95938de49d38921da47d014f",
+    ".kicad_pro": "94fc00e2f6e6977da1e4199264a46314b2d16133af2309347910e479b5759b3c"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 25,
+    "pads": 379,
+    "nets": 110,
+    "zones": 1,
+    "required": 200
+   }
+  },
+  {
+   "id": "kit-dev-coldfire",
+   "level": "L4",
+   "family": "kit-dev-coldfire",
+   "source": "/usr/share/kicad/demos/kit-dev-coldfire-xilinx_5213/kit-dev-coldfire-xilinx_5213.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "392cf6bf4b9b62beb435f965ccd7671a46decb17f947b74bfde482acd2132a5e",
+    ".kicad_pro": "12a5db7da50aa58c45151daf9e367d082b262ab2c5ee117c2d700f98aba8ad50"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "b623d286156fb84b7c14aca6f5e7dfeb9fb1059d12a1e4210b943d9376aee31d",
+    ".kicad_pro": "691ad394017f880ea58c4638c45641f92e1b98df9be1d6ffeb9599056ee0c699"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "10f0878b6b8b78dc1d24f92a4cfa1bfd2d90a6f0b6604b18075ab40026374d6a",
+    ".kicad_pro": "691ad394017f880ea58c4638c45641f92e1b98df9be1d6ffeb9599056ee0c699"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 4,
+    "footprints": 160,
+    "pads": 825,
+    "nets": 209,
+    "zones": 3,
+    "required": 534
+   }
+  },
+  {
+   "id": "video",
+   "level": "L7",
+   "family": "video",
+   "source": "/usr/share/kicad/demos/video/video.kicad_pcb",
+   "source_sha256": {
+    ".kicad_pcb": "f620675158ddd5c61e5ce9e15f4c92b230ae1df1cbcec6c502b8ce266e4007ea",
+    ".kicad_pro": "bf1334e9a914a6f633f7e546394eb3134e3e4d38756f4fa8cce70ab912e7f15a"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "e7e1463f5e53acf49f4f1d86bd9d061ba655a75eb8db853c392ac0a5086a9f27",
+    ".kicad_pro": "9c6cf1c8c2e002b91ee95537cbcdaca656297f8161bd7ebdf071382494fcd4cd"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "916fd78698a653f1fdb6913d3e7b5bc3a790a94fca1af19a0fe4381999731d19",
+    ".kicad_pro": "9c6cf1c8c2e002b91ee95537cbcdaca656297f8161bd7ebdf071382494fcd4cd"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 4,
+    "footprints": 189,
+    "pads": 2118,
+    "nets": 371,
+    "zones": 2,
+    "required": 1458
+   }
+  }
+ ]
+}

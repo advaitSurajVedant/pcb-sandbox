@@ -1,11 +1,11 @@
 # eval/ (referee-owned)
-Evaluation harness: drc.py, integrity.py, metrics.py, compare.py, canaries/, suites/, tests/.
+Evaluation harness: drc.py, integrity.py, metrics.py, compare.py, run_suite.py, canaries/, suites/, baselines/, tests/.
 PROTOCOL.md and VERSION appear when the first evaluator release is approved. Until then no result counts.
 
 **Zone fills:** kicad-cli 9.0.8 DRC uses the zone fills stored in the file and does not refill them
 (stripping the fills on ecc83-pp gives 6 unconnected items; `test_stored_zone_fills_are_used`).
 
-Run everything: `tools/q uv run pytest eval/tests` (79 tests, about 75 s; needs tools/kicad-cli).
+Run everything: `tools/q uv run pytest eval/tests` (125 tests, about 95 s; needs tools/kicad-cli, KiCad 9.0.8 Python, Freerouting).
 Canary gate: `tools/q uv run python -m eval.run_canaries` (one JSON line, exit 0 only if all pass, about 40 s).
 
 ## eval/drc.py: T1 shorts, T2 unconnected, T3 DRC errors
@@ -139,6 +139,37 @@ sources: every track end inside a pad is inside a pad of its own net.
 - `run_canaries.py` prints `{evaluator, total, flagged, missed, controls, false_positives, runtime_s}`; per
   case results in `runs/canaries/results.jsonl`. Current: 17/17 flagged, 0 false positives.
 
+## Suites: eval/suites/ (build.py, make_smoke.py, <name>.json)
+```python
+from eval.suites import build
+cases = build.materialize("smoke")      # [{id, level, input, reference, stats}], hash-checked
+build.make_case(src_pcb, out_dir)       # reference = KiCad resave of src; input = reference minus copper
+```
+Cases live in runs/suites/<suite>/<id>/{reference,input}.kicad_{pcb,pro,dru}. `materialize` rebuilds a case
+whose files do not match the manifest and raises `SuiteError` if the source or the rebuilt files still differ.
+Why the KiCad resave: KiCad 9.0.8 drops `pcbplotparams/plotinvisibletext` and hidden `${REFERENCE}` texts of
+some footprints (StickHub logos) when it saves a raw demo; without normalization every router that saves
+through pcbnew would fail T0. The resave must happen in a writable copy, or KiCad writes no .kicad_pro.
+`python3 -m eval.suites.build --survey <out.jsonl> <pcb>...` scores candidate source boards (required
+connections, input DRC errors, reference tiers) for selection. `make_smoke.py` regenerates smoke.json
+(selection rule and exclusions in its docstring); changing it means a new manifest version and an RFC.
+
+## eval/run_suite.py and eval/compare.py
+`uv run python -m eval.run_suite <spec.json> <suite> [--boards a,b] [--skip-gate]` runs a candidate (spec
+format in PROTOCOL §4) and writes runs/eval/<id>/<suite>/{results.jsonl,summary.json}. Without
+`--skip-gate` it first runs the canary gate and refuses to run if it fails.
+`python3 -m eval.compare <A summary.json> <B summary.json>` prints the decision JSON (PROTOCOL §5-6).
+`compare.board_value` averages seeds (T0 needs every seed; `copy` = T0 false), `compare_board` is the
+lexicographic order, `bootstrap` the paired interval, `decide` the gate.
+
+## Baselines: eval/baselines/
+`null.json` (copy the input) and `freerouting.json` (Freerouting 2.4.1, eval/baselines/freerouting.py) are
+candidate specs. Freerouting: KiCad's pcbnew exports DSN (`eval/kicad_py.py`, the KiCad Python at
+/usr/bin/python3), `tools/freerouting -mt 1 --router.job_timeout=HH:MM:SS`, KiCad imports the SES and refills
+zones. Freerouting honours job_timeout during a pass (60 s -> session saved at 70 s on kit-dev) but needs a
+grace period before a hard kill (`plan()`). KiCad's SES import assigns random uuids and item order, so two
+identical runs give different files with the same copper (compare with a copper fingerprint, as the test does).
+
 ## Known behaviour and limits (kicad-cli 9.0.8)
 - DRC exclusions: 12 attempts to add a project `drc_exclusions` entry did not exclude anything (the marker
   position in the key is not in the JSON report). Either way, integrity rejects any change to
@@ -158,7 +189,8 @@ sources: every track end inside a pad is inside a pad of its own net.
   (it is either floating, hence dangling, or crosses the edge, hence copper_edge_clearance).
 
 ## Tests (eval/tests/)
-test_sexpr, test_drc, test_integrity, test_geom, test_metrics, test_canaries (runs the full gate).
+test_sexpr, test_drc, test_integrity, test_geom, test_metrics, test_canaries (runs the full gate),
+test_suites, test_compare, test_run_suite, test_baseline (runs Freerouting on the fixture; skipped without it).
 Fixture: `fixtures/ecc83-pp.kicad_pcb` + `.kicad_pro` (KiCad 9.0 demo, 2 layers, 15 footprints, routed, GND
 zone on B.Cu). `conftest.py` builds mutated copies (add_short, strip_tracks, strip_zone_fills,
 to_kicad10_nets, project edits).
