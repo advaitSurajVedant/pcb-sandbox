@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# q — run a command quietly: full output to runs/logs/, a compact summary to the terminal.
+# usage: tools/q [-n TAIL_LINES] <command> [args...]
+#        tools/q bash -c '<pipeline>'      (for pipes/redirects)
+# Prints: exit code, duration, log path, up to 25 error-looking lines, then the last TAIL lines.
+set -u
+TAIL=40
+if [[ "${1:-}" == "-n" ]]; then TAIL="${2:-40}"; shift 2; fi
+if [[ $# -eq 0 ]]; then echo "usage: tools/q [-n tail_lines] <command...>" >&2; exit 64; fi
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+mkdir -p "$ROOT/runs/logs"
+name="$(basename -- "$1")"; name="${name//[^A-Za-z0-9._-]/_}"; name="${name:0:30}"
+LOG="$ROOT/runs/logs/$(date +%Y%m%d-%H%M%S)-${name}-$$.log"
+start=$(date +%s)
+"$@" >"$LOG" 2>&1
+rc=$?
+dur=$(( $(date +%s) - start ))
+lines=$(wc -l <"$LOG" | tr -d ' ')
+echo "[q] exit=$rc time=${dur}s lines=$lines log=${LOG#"$ROOT"/}"
+errs=$(grep -nE '(Error|ERROR|Exception|Traceback|FAILED|FAIL:|error:|fatal:|Killed|Segmentation fault|No such file)' "$LOG" | head -n 25 | cut -c1-240)
+if [[ -n "$errs" ]]; then
+  echo "[q] error lines (first 25):"
+  echo "$errs"
+fi
+if (( lines > 0 )); then
+  echo "[q] last $TAIL lines:"
+  tail -n "$TAIL" "$LOG" | cut -c1-240
+fi
+exit $rc

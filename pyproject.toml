@@ -1,0 +1,27 @@
+[project]
+name = "pcb-sandbox"
+version = "0.1.0"
+description = "Agent sandbox for training and evaluating PCB autorouters"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "shapely>=2.0",
+    "jsonschema>=4.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+addopts = "-q --tb=short"
+testpaths = ["tests", "eval/tests"]
+
+# PyTorch is added at the learning milestone. Quick check first: `uv pip install torch --torch-backend=auto`
+# (uv detects AMD and NVIDIA GPUs). To pin it in this project, use the index that matches your GPU, e.g. AMD:
+# [[tool.uv.index]]
+# name = "pytorch-rocm"
+# url = "https://download.pytorch.org/whl/rocm7.2"
+# explicit = true
+# [tool.uv.sources]
+# torch = [{ index = "pytorch-rocm", marker = "sys_platform == 'linux'" }]
+# pytorch-triton-rocm = [{ index = "pytorch-rocm", marker = "sys_platform == 'linux'" }]

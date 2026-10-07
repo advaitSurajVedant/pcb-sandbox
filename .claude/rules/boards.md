@@ -1,0 +1,13 @@
+---
+paths:
+  - "data/**"
+  - "eval/**"
+  - "**/*.kicad_pcb"
+  - "**/*.dsn"
+  - "**/*.ses"
+---
+- Never Read board, DSN or SES files whole: `python3 tools/board_summary.py <file>`; parse with code for details.
+- Call KiCad as `tools/kicad-cli` and Freerouting as `tools/freerouting`, never directly.
+- Test-set boards are not in this repository and must not be fetched or reconstructed.
+- Every acquired board gets a line in data/manifest.jsonl: path, source URL, license, KiCad version, sha256.
+- Keep KiCad 9 vs 10 differences behind one I/O module (net syntax: (net 3 "GND") vs (net "GND")).

@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# gpu-run — start a GPU job detached and return immediately. Listed in sandbox.excludedCommands,
+# so it runs outside the Bash sandbox and the GPU devices are visible (AMD/ROCm: /dev/kfd and /dev/dri;
+# NVIDIA: /dev/nvidia*). Output and exit code go to
+# runs/jobs/<id>/. It only starts Python scripts under router/ or eval/, and only while router/ and eval/
+# match the last commit (unattended: the commit before the current step, PCB_BASE_COMMIT), so every GPU job
+# runs reviewed, reproducible code. Add learn/ here when you create a trainer role (START_HERE.md §9).
+# usage: tools/gpu-run <name> uv run python <script.py> [args...]
+#        tools/gpu-run <name> python3 <script.py> [args...]
+#        tools/gpu-run --status [<id>]          (no id: list the 10 most recent jobs)
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+JOBS="$ROOT/runs/jobs"
+MAX_JOBS="${PCB_MAX_GPU_JOBS:-1}"
+# AMD: if make doctor lists two ROCm targets (a Ryzen iGPU next to your card), pin the card here, e.g.
+# export HIP_VISIBLE_DEVICES=0
+mkdir -p "$JOBS"
+
+running_jobs() {
+  local n=0 d pid
+  for d in "$JOBS"/*/; do
+    [[ -f "$d/pid" && ! -f "$d/exit_code" ]] || continue
+    pid=$(cat "$d/pid"); kill -0 "$pid" 2>/dev/null && n=$((n + 1))
+  done
+  echo "$n"
+}
+
+status() {
+  local id="$1" dir="$JOBS/$1" pid
+  [[ -d "$dir" ]] || { echo "no such job: $id" >&2; return 1; }
+  pid=$(cat "$dir/pid" 2>/dev/null || echo "")
+  if [[ -f "$dir/exit_code" ]]; then
+    echo "[gpu-run] $id finished exit=$(cat "$dir/exit_code")"
+  elif [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
+    echo "[gpu-run] $id running pid=$pid"
+  else
+    echo "[gpu-run] $id not running and no exit code (killed or crashed)"
+  fi
+  echo "[gpu-run] cmd: $(cat "$dir/cmd.txt")"
+  echo "[gpu-run] last 15 lines of runs/jobs/$id/out.log:"
+  tail -n 15 "$dir/out.log" 2>/dev/null | cut -c1-240 || true
+}
+
+if [[ "${1:-}" == "--status" ]]; then
+  if [[ -n "${2:-}" ]]; then status "$2"; else ls -1t "$JOBS" | head -n 10; fi
+  exit 0
+fi
+
+[[ $# -ge 3 ]] || { echo "usage: tools/gpu-run <name> uv run python <script.py> [args...]" >&2; exit 64; }
+name="$1"; shift
+[[ "$name" =~ ^[a-z0-9][a-z0-9._-]{1,40}$ ]] || { echo "bad job name: use lowercase letters, digits, . _ -" >&2; exit 64; }
+
+if [[ "$1" == "uv" && "${2:-}" == "run" && "${3:-}" == "python" ]]; then
+  script="${4:-}"
+elif [[ "$1" == "python" || "$1" == "python3" ]]; then
+  script="${2:-}"
+else
+  echo "gpu-run only starts: uv run python <script> ... | python3 <script> ..." >&2; exit 64
+fi
+script="${script#./}"
+[[ -n "$script" && -f "$ROOT/$script" ]] || { echo "script not found (use a repo-relative path): $script" >&2; exit 64; }
+case "$script" in
+  router/*|eval/*) ;;
+  *) echo "script must live under router/ or eval/: $script" >&2; exit 64 ;;
+esac
+base="${PCB_BASE_COMMIT:-HEAD}"
+if ! git -C "$ROOT" cat-file -e "$base:$script" 2>/dev/null || ! git -C "$ROOT" diff --quiet "$base" -- router eval \
+   || [[ -n "$(git -C "$ROOT" ls-files --others --exclude-standard -- router eval)" ]]; then
+  echo "GPU jobs run code exactly as committed at $base: $script must exist there, and router/ and eval/ must" >&2
+  echo "have no changes since. Interactive: commit first. Unattended: launch it in your next task." >&2
+  exit 65
+fi
+if (( $(running_jobs) >= MAX_JOBS )); then
+  echo "[gpu-run] $MAX_JOBS job(s) already running; poll with tools/gpu-run --status <id> and try later" >&2
+  exit 75
+fi
+
+id="$name-$(date +%Y%m%d-%H%M%S)"
+dir="$JOBS/$id"
+mkdir -p "$dir"
+printf '%q ' "$@" > "$dir/cmd.txt"; echo >> "$dir/cmd.txt"
+git -C "$ROOT" rev-parse HEAD > "$dir/commit"
+cd "$ROOT"
+setsid nohup bash -c '"$@" > "$0/out.log" 2>&1; echo $? > "$0/exit_code"' "$dir" "$@" \
+  > /dev/null 2>&1 < /dev/null &
+echo $! > "$dir/pid"
+echo "[gpu-run] started $id pid=$(cat "$dir/pid") log=runs/jobs/$id/out.log"
+echo "[gpu-run] poll later (don't wait in this turn): tools/gpu-run --status $id"
