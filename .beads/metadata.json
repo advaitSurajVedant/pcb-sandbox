@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "pcb",
+  "project_id": "60cfc89c-1e76-4c53-8b29-02c99fbfcfc1"
+}
