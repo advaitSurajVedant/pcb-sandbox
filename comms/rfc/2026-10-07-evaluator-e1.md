@@ -32,3 +32,4 @@ expected effect: results become countable under a frozen definition; no tier val
 verify: on the approved commit, `uv run python -m eval.run_canaries` exits 0 with 17/17 and no false
   positives; `uv run pytest eval/tests` passes; reports carry "evaluator": "e1".
 rollback: delete eval/VERSION; nothing counts again until a new release is approved.
+decision: accepted by the human on 2026-10-07
