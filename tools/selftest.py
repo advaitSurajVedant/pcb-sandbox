@@ -174,8 +174,12 @@ def test_tool_wrappers():
 
 
 # what the driver tests copy from the live repo: code and config, not its data, state or history
-COPY_IGNORE = shutil.ignore_patterns(".git", "runs", ".venv", "graphify-out", ".beads", "data", "docs", "__pycache__",
-                                     "*.pt", "*.ckpt", "STOP", "registry", "scoreboard", "logbook", "comms", "journal")
+_COPY_PATTERNS = shutil.ignore_patterns(".git", "runs", ".venv", "graphify-out", ".beads", "data", "docs", "__pycache__",
+                                        "*.pt", "*.ckpt", "STOP", "registry", "scoreboard", "logbook", "comms", "journal")
+
+
+def COPY_IGNORE(src, names):   # also device files: Claude Code's sandbox masks dotfiles with /dev/null
+    return _COPY_PATTERNS(src, names) | {n for n in names if (Path(src) / n).is_char_device()}
 
 FAKE_CLAUDE = r"""#!/usr/bin/env python3
 import json, subprocess, sys

@@ -727,7 +727,7 @@ apply_manual() {   # a change to human-owned files: Claude makes it while you wa
   handle_dirty
   say "  Claude opens now. It shows each edit before making it; type /exit when it's done."
   ask "  Press Enter to open Claude" > /dev/null
-  (cd "$ROOT" && on_tty "$CLAUDE" "I approved the request in ${f#"$ROOT"/}. Make exactly the change it proposes, in the files it names, and nothing else. Show me each edit first. Then run: make test")
+  (cd "$ROOT" && on_tty "$CLAUDE" "I approved the request in ${f#"$ROOT"/}. Make exactly the change it proposes, in the files it names, and nothing else. Show me each edit first. Then run: make test. Don't commit or touch the request's status: after I type /exit, pcb inbox reruns make test, marks the request applied and commits.")
   if (cd "$ROOT" && make -s test > /dev/null 2>&1); then
     record "$f" accepted applied ""
     apply_decisions
