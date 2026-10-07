@@ -4752,7 +4752,7 @@ def test_playbook_lifecycle():
 
 
 def test_guard_blocks_big_reads_and_foreign_writes():
-    tmp = ROOT / "runs/tmp"
+    tmp = ROOT / "runs/tmp/selftest"
     tmp.mkdir(parents=True, exist_ok=True)
     big = tmp / "big.txt"
     big.write_text("\n".join(str(i) for i in range(2000)))
@@ -4766,8 +4766,7 @@ def test_guard_blocks_big_reads_and_foreign_writes():
         rc, _, err = hook("guard.py", {"tool_name": "Read", "tool_input": {"file_path": str(board)}})
         assert rc == 2 and "board_summary" in err, err
     finally:
-        for p in tmp.glob("*"):
-            p.unlink()
+        shutil.rmtree(tmp, ignore_errors=True)
     w = lambda path, **env: hook("guard.py", {"tool_name": "Write", "tool_input": {"file_path": str(ROOT / path)}}, **env)  # noqa: E731
     assert w("eval/x.py", PCB_ROLE="builder")[0] == 2
     assert w("router/x.py", PCB_ROLE="builder")[0] == 0
