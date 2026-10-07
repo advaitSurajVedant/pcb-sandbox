@@ -20,8 +20,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 KICAD_CLI = ROOT / "tools" / "kicad-cli"
-FLAGS = ["--format", "json", "--severity-all", "--severity-exclusions", "--units", "mm"]
-SHORT_TYPE = "shorting_items"
+# --all-track-errors: without it KiCad reports only the first error per track, which could hide a short
+# behind a clearance error on the same track.
+FLAGS = ["--format", "json", "--severity-all", "--severity-exclusions", "--all-track-errors", "--units", "mm"]
+SHORT_TYPES = frozenset({"shorting_items", "tracks_crossing"})  # copper of two nets touching
 PROJECT_EXTS = (".kicad_pro", ".kicad_dru")
 
 
@@ -72,7 +74,7 @@ def summarize(report: dict) -> dict:
             errors += 1
         elif sev == "warning":
             warnings += 1
-        if t == SHORT_TYPE:
+        if t in SHORT_TYPES:
             shorts += 1
     for u in unconnected:
         t = u.get("type", "unconnected_items")
@@ -103,22 +105,46 @@ def _ignored_rules(pro: Path | None) -> list[str]:
     return sorted(k for k, v in sev.items() if v == "ignore")
 
 
-def run(board, rules_from=None, timeout: float = 300.0, keep_json=None) -> dict:
+def _write_project(src: Path | None, dst: Path, overrides: dict[str, str]) -> None:
+    """Copy the .kicad_pro to dst with rule_severities[k] = v forced for every override."""
+    pj = json.loads(src.read_text()) if src is not None else {}
+    if not isinstance(pj, dict):
+        raise DRCError(f"project file {src} is not a JSON object")
+    ds = pj.setdefault("board", {}).setdefault("design_settings", {})
+    sev = ds.setdefault("rule_severities", {})
+    sev.update(overrides)
+    dst.write_text(json.dumps(pj, indent=2))
+
+
+def run(board, rules_from=None, timeout: float = 300.0, keep_json=None, severity_overrides=None,
+        return_report: bool = False) -> dict:
     """Run KiCad DRC on `board` and return the summary dict.
 
     rules_from: board path or directory whose .kicad_pro/.kicad_dru define the rules (default: board's own).
     keep_json: optional path to save the raw kicad-cli JSON report.
+    severity_overrides: {rule_type: "error"|"warning"|"ignore"} forced into the temp copy of the project file
+        (the evaluator's severity policy; see metrics.POLICY). The source files are never modified.
+    return_report: also return the parsed kicad-cli JSON under "report" (item uuids per violation).
     """
     board = Path(board).resolve()
     if not board.is_file():
         raise DRCError(f"board not found: {board}")
     proj = _project_files(board, Path(rules_from).resolve() if rules_from is not None else None)
+    overrides = dict(severity_overrides or {})
     with tempfile.TemporaryDirectory(prefix="evaldrc-") as td:
         tdp = Path(td)
         work = tdp / "board.kicad_pcb"
         shutil.copyfile(board, work)
         for ext, p in proj.items():
+            if ext == ".kicad_pro" and overrides:
+                continue
             shutil.copyfile(p, work.with_suffix(ext))
+        if overrides:
+            _write_project(proj.get(".kicad_pro"), work.with_suffix(".kicad_pro"), overrides)
+            used_pro = work.with_suffix(".kicad_pro")
+        else:
+            used_pro = proj.get(".kicad_pro")
+        ignored = _ignored_rules(used_pro)
         out = tdp / "drc.json"
         cmd = [str(KICAD_CLI), "pcb", "drc", *FLAGS, "-o", str(out), str(work)]
         t0 = time.monotonic()
@@ -144,10 +170,13 @@ def run(board, rules_from=None, timeout: float = 300.0, keep_json=None) -> dict:
         "board": str(board),
         "board_sha256": _sha256(board),
         "rules_files": {ext: {"path": str(p), "sha256": _sha256(p)} for ext, p in proj.items()},
-        "ignored_rules": _ignored_rules(proj.get(".kicad_pro")),
+        "severity_overrides": overrides,
+        "ignored_rules": ignored,
         "flags": FLAGS,
         "runtime_s": round(runtime, 3),
     })
+    if return_report:
+        res["report"] = report
     return res
 
 

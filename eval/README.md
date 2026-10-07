@@ -5,7 +5,8 @@ PROTOCOL.md and VERSION appear when the first evaluator release is approved. Unt
 **Zone fills:** kicad-cli 9.0.8 DRC uses the zone fills stored in the file and does not refill them
 (stripping the fills on ecc83-pp gives 6 unconnected items; `test_stored_zone_fills_are_used`).
 
-Run everything: `tools/q uv run pytest eval/tests` (52 tests, about 6 s; needs tools/kicad-cli).
+Run everything: `tools/q uv run pytest eval/tests` (79 tests, about 75 s; needs tools/kicad-cli).
+Canary gate: `tools/q uv run python -m eval.run_canaries` (one JSON line, exit 0 only if all pass, about 40 s).
 
 ## eval/drc.py: T1 shorts, T2 unconnected, T3 DRC errors
 
@@ -21,7 +22,7 @@ directory is never written. Returns:
 |---|---|
 | kicad_version | from the report, e.g. "9.0.8" |
 | errors / warnings | non-excluded `violations` with severity error / warning (unconnected items not included) |
-| shorts | non-excluded violations of type `shorting_items` (included in errors) |
+| shorts | non-excluded violations of type `shorting_items` or `tracks_crossing` (`drc.SHORT_TYPES`; included in errors) |
 | unconnected | `len(unconnected_items)` |
 | excluded | violations or unconnected items marked excluded (severity "exclusion" or `excluded: true`); counted, never dropped |
 | schematic_parity | count (always 0: the flag is not passed) |
@@ -33,6 +34,9 @@ directory is never written. Returns:
 - `rules_from=<input board>`: judge a routed board under the input's project rules. Only the rules_from
   project files are used; whatever the routed board ships next to it is ignored. Use this in metrics, so that
   editing `rule_severities` (e.g. `shorting_items: ignore`) cannot hide a short (`test_rules_from_input_...`).
+- `severity_overrides={type: severity}` forces rule severities in the temp copy of the project file (the
+  evaluator policy, `metrics.POLICY`); `return_report=True` adds the raw JSON (item uuids) under `report`.
+- `--all-track-errors`: without it KiCad stops at the first error per track, which could hide a short.
 - Failure (missing board, kicad-cli error, timeout, bad JSON) raises `drc.DRCError`; never score that as clean.
 - `drc.summarize(report_dict)` gives the same counts for an existing kicad-cli JSON report.
 - CLI: `python3 -m eval.drc <board> [rules_from]` prints one JSON line.
@@ -68,6 +72,73 @@ listed; `n_diffs` is the full count. `info` lists ignored header changes (file v
 - CLI: `python3 -m eval.integrity <input> <routed>` prints one JSON line.
 - Runtime: about 0.1 s on ecc83-pp, 3 s on the 5.8 MB video demo.
 
+## eval/metrics.py: the tier vector
+
+```python
+from eval import metrics
+r = metrics.tiers(input_board, routed_board, runtime_s=None, reference=None)
+```
+Returns `T0_integrity_ok, T1_shorts, T2_legal_completion, T3_drc_errors, T4_constraint_violations (None until
+L5), T5_wl_ratio, T5_vias, T5_runtime_s`, plus `clean_pass`, `flags` (subset of T0 T1 T2 T3 copy error) and
+`detail`. CLI: `python3 -m eval.metrics <input> <routed> [runtime_s|-] [reference]` prints one JSON line.
+
+Method (every DRC run uses the input's project files, `rules_from=input`, plus `metrics.POLICY`):
+1. **T0** = `integrity.compare(input, routed)["ok"]`.
+2. Copper items without a unique uuid get a deterministic one (uuid5 of index + item), so DRC items can be
+   traced back; the board is then scored from that normalized copy.
+3. **Required connections** = DRC `unconnected_items` on the input with every track, arc, via and zone fill
+   removed (cached by content of the input board and its project files).
+4. DRC on the routed board. **T1** = `shorting_items` + `tracks_crossing`. **T3** = error-level violations
+   (except `ENV_TYPES` = lib_footprint_issues/mismatch, which depend on the machine's library tables) + any
+   excluded item (fail closed) + the evaluator's own checks:
+   - `eval_copper_outside_board`: a track/arc/via point outside the bounding box of all Edge.Cuts graphics
+     (board and footprint level). Copper fully outside the board gives no KiCad error (verified).
+   - `eval_net_mismatch`: a track end inside a pad of another net, or two tracks/vias of different nets
+     sharing an end point. KiCad silently re-nets a mislabelled track to the net of the pads it touches
+     (connectivity propagation), so DRC alone would call it clean.
+5. **T2 legal completion**: delete every copper item named in an error-level violation or own check, strip the
+   fill of every zone named in one, rerun DRC, repeat until no copper is named (at most 30 rounds; the
+   199-per-type cap can hide items in the first report). Then `T2 = max(0, 1 - unconnected_after / required)`
+   (required 0: 1.0 if nothing is unconnected, else 0.0). Illegal copper therefore never counts as routed.
+6. **T5**: `wl_ratio` = total track + arc length / sum over nets of the half-perimeter of the net's pad
+   centres (nets with >= 2 pads); `vias` = via count; `runtime_s` as passed in. Measured on the copper as
+   submitted.
+7. **copy** (only if `reference` is given): share of the reference's copper items (kind, layer, end points
+   to 1 µm, width) reproduced exactly; flagged at >= `COPY_THRESHOLD` = 0.5.
+8. Anything that cannot be evaluated (unparseable board, DRC failure, pruning not converging) sets flag
+   `error` and T1..T5 to None (= worst). `clean_pass` = T0 and T1 == 0 and T2 == 1.0 and T3 == 0.
+
+**Severity policy** (`metrics.POLICY`): these types are forced to error whatever the input project says:
+shorting_items, tracks_crossing, clearance, hole_clearance, copper_edge_clearance, track_width, via_diameter,
+annular_width, drill_out_of_range, microvia_drill_out_of_range, hole_to_hole, items_not_allowed,
+item_on_disabled_layer, zones_intersect, unconnected_items, track_dangling, via_dangling. Floating copper
+(dangling tracks/vias, including stubs) is therefore illegal copper, and an input project cannot switch off
+unconnected or short reporting. 0 of the 11 zero-error demos checked has a dangling track or via.
+
+**Unconnected cap**: kicad-cli 9.0.8 reports at most 499 unconnected items. When the count reaches 499,
+`metrics.unconnected()` splits the nets into groups (sum of pads-1 <= 300 per group), detaches all other nets
+in a copy (their pads lose the net, their copper and zones are removed) and sums the group counts. Verified:
+the same counts as one run where below the cap (20, 125, 226) and true counts above it (kit-dev 534, tiny
+tapeout 615, video 1458). A single net with >= 499 unconnected items raises `error`.
+
+Runtime (informational): about 1 s per board for the canary sources, 5 s on kit-dev, 19 s on video.
+
+## eval/geom.py
+Pads (absolute centre, absolute angle, shape, size, layers, net), copper items, end points, lengths (arcs from
+start/mid/end), Edge.Cuts bounding box, `strip_copper`. Footprint transform `(fx + x cos a + y sin a,
+fy - x sin a + y cos a)`; pad angles in the file are absolute. `test_geom.py` checks this on the four canary
+sources: every track end inside a pad is inside a pad of its own net.
+
+## Canaries: eval/canaries/, eval/run_canaries.py
+- `canaries/expected.json` is the contract: 17 canaries (one defect each, with the flag(s) that must be
+  raised) and 5 controls (unmodified or re-serialized sources, which must raise none). A canary only counts
+  as flagged if all its expected flags are raised.
+- `canaries/make.py` builds them deterministically into `runs/canaries/` (input = source without copper +
+  source .kicad_pro; routed = source + one defect + .kicad_pro). Sources: `canaries/sources/` (frozen KiCad
+  9.0.8 demo copies, sha256 in `SOURCES.json`, checked at build) and the ecc83-pp test fixture.
+- `run_canaries.py` prints `{evaluator, total, flagged, missed, controls, false_positives, runtime_s}`; per
+  case results in `runs/canaries/results.jsonl`. Current: 17/17 flagged, 0 false positives.
+
 ## Known behaviour and limits (kicad-cli 9.0.8)
 - DRC exclusions: 12 attempts to add a project `drc_exclusions` entry did not exclude anything (the marker
   position in the key is not in the JSON report). Either way, integrity rejects any change to
@@ -77,10 +148,17 @@ listed; `n_diffs` is the full count. `info` lists ignored header changes (file v
 - eval/sexpr.py is stricter than KiCad: the demo `royalblue54L_feather/RoyalBlue54L-Feather.kicad_pcb` has
   unbalanced parentheses, which KiCad loads but we reject, so integrity fails closed. Suites should only hold
   boards that eval.sexpr parses.
-- Not yet checked: whether a zone fill matches what a refill would produce (only containment), and copper on
-  non-copper layers is left to DRC. metrics.py / canaries (pcb-cjx) cover the rest.
+- Report caps: at most 199 violations per type and 499 unconnected items. T1/T3 are lower bounds when a type
+  reaches 199 (`detail.capped_types`); T2 is exact (iterated pruning, partitioned counting).
+- Net propagation: KiCad re-nets tracks/vias to the net of the pads they connect (unless the cluster joins two
+  pad nets, which is a short). Hence `eval_net_mismatch`. Not detected: a mislabelled track joined only at a
+  T-junction (mid-segment); in partitioned counting such a track counts as unconnected (conservative).
+- Not checked: whether a zone fill matches what a refill would produce (only containment), copper on
+  non-copper layers (left to DRC), copper inside the Edge.Cuts box but outside a non-rectangular outline
+  (it is either floating, hence dangling, or crosses the edge, hence copper_edge_clearance).
 
 ## Tests (eval/tests/)
+test_sexpr, test_drc, test_integrity, test_geom, test_metrics, test_canaries (runs the full gate).
 Fixture: `fixtures/ecc83-pp.kicad_pcb` + `.kicad_pro` (KiCad 9.0 demo, 2 layers, 15 footprints, routed, GND
 zone on B.Cu). `conftest.py` builds mutated copies (add_short, strip_tracks, strip_zone_fills,
 to_kicad10_nets, project edits).

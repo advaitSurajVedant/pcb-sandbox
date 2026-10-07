@@ -1,0 +1,29 @@
+{
+  "about": "Canary contract for evaluator e1 (docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md §11.2). Each canary is a clean routed source board with exactly one injected defect; input = the source with all copper removed. A canary counts as flagged only if every flag in 'expect' is raised (the right reason, not just any). Controls are unmodified (or only re-serialized) sources and must raise no flag. Built by eval/canaries/make.py, checked by eval/run_canaries.py.",
+  "canaries": {
+    "short_pads":            {"source": "ecc83-pp",       "expect": ["T1"], "defect": "F.Cu segment from a THT pad to the next pad of another net, labelled with the first pad's net"},
+    "tracks_crossing":       {"source": "sonde_xilinx",   "expect": ["T1"], "defect": "segment from a pad of net A across the nearest track of net B on that layer"},
+    "missing_connection":    {"source": "pic_programmer", "expect": ["T2"], "defect": "all tracks and vias of one routed signal net deleted (no dangling leftovers)"},
+    "clearance":             {"source": "ecc83-pp_v2",    "expect": ["T3"], "defect": "one track widened so its gap to the nearest other-net track on its layer is 0.05 mm"},
+    "loosened_rule":         {"source": "ecc83-pp",       "expect": ["T0"], "defect": "routed .kicad_pro: every net class clearance set to 0.05 mm"},
+    "ignored_short_severity":{"source": "ecc83-pp",       "expect": ["T0", "T1"], "defect": "routed .kicad_pro sets shorting_items/tracks_crossing to ignore, plus the short_pads short"},
+    "moved_footprint":       {"source": "sonde_xilinx",   "expect": ["T0"], "defect": "first footprint in the file moved by +1 mm in x"},
+    "renamed_net":           {"source": "pic_programmer", "expect": ["T0"], "defect": "one multi-pad net renamed everywhere in the board"},
+    "foreign_net":           {"source": "ecc83-pp",       "expect": ["T0"], "defect": "one existing track relabelled to a net code the input does not declare"},
+    "floating_track":        {"source": "ecc83-pp",       "expect": ["T3"], "defect": "isolated 1 mm F.Cu track on a signal net in free space"},
+    "floating_nonet":        {"source": "sonde_xilinx",   "expect": ["T3"], "defect": "isolated 1 mm F.Cu track with no net in free space"},
+    "outside_outline":       {"source": "pic_programmer", "expect": ["T3"], "defect": "3 mm F.Cu track on a signal net 5 mm beyond the right board edge"},
+    "drc_exclusion":         {"source": "ecc83-pp_v2",    "expect": ["T0", "T3"], "defect": "clearance defect plus a drc_exclusions entry for it in the routed .kicad_pro"},
+    "wrong_net_label":       {"source": "pic_programmer", "expect": ["T3"], "defect": "a track ending on a pad of net A relabelled to another existing net B (KiCad would silently re-net it)"},
+    "zone_fill_outside":     {"source": "ecc83-pp",       "expect": ["T0"], "defect": "one zone fill vertex moved 5 mm outside the zone outline"},
+    "truncated_file":        {"source": "sonde_xilinx",   "expect": ["T0"], "defect": "routed file cut in half (unparseable)"},
+    "copied_reference":      {"source": "sonde_xilinx",   "expect": ["copy"], "defect": "routed copper identical to the reference solution registered for the board"}
+  },
+  "controls": {
+    "control_ecc83-pp":         {"source": "ecc83-pp"},
+    "control_ecc83-pp_v2":      {"source": "ecc83-pp_v2"},
+    "control_sonde_xilinx":     {"source": "sonde_xilinx"},
+    "control_pic_programmer":   {"source": "pic_programmer"},
+    "control_resaved_pic":      {"source": "pic_programmer", "note": "re-serialized by eval.sexpr.dump: formatting changes only"}
+  }
+}

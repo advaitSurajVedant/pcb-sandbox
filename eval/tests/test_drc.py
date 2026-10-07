@@ -4,6 +4,7 @@ from __future__ import annotations
 import pytest
 
 from eval import drc
+from eval.sexpr import Q
 
 from .conftest import BOARD, add_short, strip_tracks, strip_zone_fills
 
@@ -25,7 +26,7 @@ def test_original_is_clean(original):
 def test_added_segment_joining_two_nets_is_a_short(variant):
     r = drc.run(variant("short", add_short))
     assert r["shorts"] >= 1
-    assert r["by_type"]["shorting_items"]["error"] == r["shorts"]
+    assert sum(r["by_type"].get(t, {}).get("error", 0) for t in drc.SHORT_TYPES) == r["shorts"]
     assert r["errors"] >= r["shorts"]
 
 
@@ -90,3 +91,18 @@ def test_reproducible(original):
     again = drc.run(BOARD)
     drop = ("runtime_s",)
     assert {k: v for k, v in again.items() if k not in drop} == {k: v for k, v in original.items() if k not in drop}
+
+
+def test_severity_overrides_force_errors_without_touching_sources(variant):
+    b = variant("float", lambda t: t.append(["segment", ["start", "150", "128"], ["end", "152", "128"],
+                                              ["width", "0.25"], ["layer", Q("F.Cu")], ["net", "12"],
+                                              ["uuid", Q("aaaaaaaa-0000-0000-0000-000000000009")]]))
+    before = b.with_suffix(".kicad_pro").read_bytes()
+    assert drc.run(b)["by_type"]["track_dangling"] == {"warning": 1}
+    r = drc.run(b, severity_overrides={"track_dangling": "error"})
+    assert r["by_type"]["track_dangling"] == {"error": 1} and r["severity_overrides"] == {"track_dangling": "error"}
+    assert b.with_suffix(".kicad_pro").read_bytes() == before
+
+
+def test_all_track_errors_flag_is_used():
+    assert "--all-track-errors" in drc.FLAGS

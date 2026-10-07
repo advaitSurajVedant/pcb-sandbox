@@ -1,19 +1,25 @@
 ---
 name: kicad-cli-drc-quirks
-description: Verified kicad-cli 9.0.8 DRC behaviours (stored zone fills, exclusions, ignored severities, env-dependent warnings) and demo-board caveats that shape metrics, canaries and suites
+description: Verified kicad-cli 9.0.8 DRC behaviours (report caps, net re-propagation, stored fills, exclusions, ignored severities, warnings-only floating copper) and demo caveats that shape metrics, canaries and suites
 metadata:
   type: project
 ---
 Verified 2026-10-07 on kicad-cli 9.0.8 (details in eval/README.md "Known behaviour"):
+- Report caps: at most 199 violations per type, 499 unconnected items. Raw counts under-report on big boards
+  (video: 499 reported, 1458 real). metrics.unconnected() partitions nets; legal pruning iterates.
+- KiCad re-nets a mislabelled track/via to its cluster's pad net (no short unless two pad nets join), so a
+  wrong label looks clean in DRC. metrics own check eval_net_mismatch covers pad ends + shared end points.
+- Floating copper and copper fully outside the board give only track_dangling/via_dangling warnings (netted
+  floating tracks also add 1 unconnected item; floating vias do not). metrics.POLICY forces dangling to error;
+  eval_copper_outside_board covers off-board copper. 0 of 11 zero-error demos has dangling items.
+- Crossing tracks of two nets report `tracks_crossing`, not `shorting_items`: T1 counts both.
 - DRC uses the zone fills stored in the file and never refills, so fills count as copper for connectivity.
-  integrity.py checks that fills stay inside their zone outline.
-- Project `drc_exclusions` had no effect in 12 key-format attempts. Don't rely on exclusions either way;
-  integrity rejects any change to them.
-- `rule_severities: ignore` removes a violation type from the JSON completely. Always score with
-  `drc.run(routed, rules_from=input)`.
-- `lib_footprint_issues` warnings depend on the machine's fp-lib-table, so keep them out of T3.
-- Demo caveats: RoyalBlue54L-Feather.kicad_pcb is malformed (KiCad loads it, eval.sexpr rejects it). The
-  multichannel_mixer unrouted/routed demos differ beyond routing, so they are not a valid input/output pair (pcb-vwi).
+- Project `drc_exclusions` had no effect in 12 key-format attempts; integrity rejects any change to them.
+- `rule_severities: ignore` removes a type from the JSON completely: always rules_from=input + POLICY.
+- `lib_footprint_issues/mismatch` depend on the machine's fp-lib-table: metrics.ENV_TYPES, never counted.
+- Demo caveats: RoyalBlue54L-Feather.kicad_pcb is malformed (eval.sexpr rejects it); multichannel_mixer
+  unrouted/routed differ beyond routing (pcb-vwi); microwave, custom_pads_test, NFC antenna, interf_u and
+  multichannel_mixer have DRC errors as shipped, so they are not clean controls.
 
 **Why:** each of these is a way a metric could silently count a hacked or broken board as clean.
-**How to apply:** check this list when designing metrics.py, canaries (pcb-cjx) and suite manifests.
+**How to apply:** check this list before changing metrics, canaries, suite manifests or the KiCad version.

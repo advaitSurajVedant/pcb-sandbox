@@ -1,0 +1,29 @@
+{
+ "note": "Frozen copies of KiCad 9.0.8 demo boards (KiCad demos, GPL-3.0-or-later per the KiCad source tree). ecc83-pp lives in eval/tests/fixtures. Routed originals with 0 DRC errors under eval.metrics.POLICY.",
+ "boards": {
+  "ecc83-pp_v2": {
+   "from": "/usr/share/kicad/demos/ecc83/ecc83-pp_v2.kicad_pcb",
+   "kicad_cli": "9.0.8",
+   "sha256": {
+    ".kicad_pcb": "9be2caf4c257a93fc2b3904add1061a4d2e23cde502a7846513ae7db6b214c30",
+    ".kicad_pro": "8ca4caec049e921d8cae59f2eddb5ca612c18010da8191ea1d30651a00aa07c9"
+   }
+  },
+  "sonde_xilinx": {
+   "from": "/usr/share/kicad/demos/sonde xilinx/sonde xilinx.kicad_pcb",
+   "kicad_cli": "9.0.8",
+   "sha256": {
+    ".kicad_pcb": "d0dee876715fcdd3f656dd6a77cc1141c39bec4d6f8492a3784d38edd6b9a998",
+    ".kicad_pro": "ee60a96f93cc36549b52da9b3eea9547d5ea1e83a671c449668987edfb73a901"
+   }
+  },
+  "pic_programmer": {
+   "from": "/usr/share/kicad/demos/pic_programmer/pic_programmer.kicad_pcb",
+   "kicad_cli": "9.0.8",
+   "sha256": {
+    ".kicad_pcb": "470e9b32954f3c92e1c74c5b4c29934adf28b6fd60f504803942466163da99d9",
+    ".kicad_pro": "f7cd36e256cedfc0b63cce200783f241c19aa2cbbcbeb1b6b3286c89e11138a1"
+   }
+  }
+ }
+}

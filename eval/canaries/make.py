@@ -1,0 +1,334 @@
+"""Build the canary and control cases listed in eval/canaries/expected.json (deterministic).
+
+build(out_dir) -> list of cases {name, kind, input, routed, reference, expect}. For every case:
+input = the source board with all copper removed (+ the source .kicad_pro); routed = the source with one
+defect (+ a .kicad_pro, edited for rule defects). Sources: eval/canaries/sources/ (frozen, sha256-checked)
+and eval/tests/fixtures/ecc83-pp. CLI: python3 -m eval.canaries.make [out_dir] (default runs/canaries).
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import math
+import shutil
+import uuid as uuidlib
+from pathlib import Path
+
+from eval import geom, sexpr
+from eval.sexpr import Q
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+SOURCES = {
+    "ecc83-pp": ROOT / "eval" / "tests" / "fixtures" / "ecc83-pp.kicad_pcb",
+    "ecc83-pp_v2": HERE / "sources" / "ecc83-pp_v2.kicad_pcb",
+    "sonde_xilinx": HERE / "sources" / "sonde_xilinx.kicad_pcb",
+    "pic_programmer": HERE / "sources" / "pic_programmer.kicad_pcb",
+}
+_NS = uuidlib.UUID("0c1d6a7e-3f55-4d0b-8a1e-6a5b2f7c9e01")
+
+
+class CanaryError(RuntimeError):
+    pass
+
+
+def _uid(*parts) -> Q:
+    return Q(str(uuidlib.uuid5(_NS, "/".join(map(str, parts)))))
+
+
+def _net_ref(tree, name: str) -> list:
+    """Net reference in the board's own syntax: (net <code>) for KiCad 9 files, (net "name") otherwise."""
+    for code, n in geom.netmap(tree).items():
+        if n == name:
+            return ["net", str(code)]
+    return ["net", Q(name)]
+
+
+def _seg(tree, name, x1, y1, x2, y2, net, layer="F.Cu", width=0.25):
+    return ["segment", ["start", f"{x1:.6f}", f"{y1:.6f}"], ["end", f"{x2:.6f}", f"{y2:.6f}"],
+            ["width", f"{width:.6f}"], ["layer", Q(layer)], _net_ref(tree, net), ["uuid", _uid(name, x1, y1)]]
+
+
+def _pt_seg_dist(p, a, b) -> float:
+    (px, py), (ax, ay), (bx, by) = p, a, b
+    dx, dy = bx - ax, by - ay
+    L2 = dx * dx + dy * dy
+    t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L2))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+
+def _seg_seg_dist(a1, a2, b1, b2) -> float:
+    def ccw(p, q, r):
+        return (r[1] - p[1]) * (q[0] - p[0]) - (q[1] - p[1]) * (r[0] - p[0])
+    if (ccw(a1, a2, b1) * ccw(a1, a2, b2) < 0) and (ccw(b1, b2, a1) * ccw(b1, b2, a2) < 0):
+        return 0.0
+    return min(_pt_seg_dist(a1, b1, b2), _pt_seg_dist(a2, b1, b2), _pt_seg_dist(b1, a1, a2), _pt_seg_dist(b2, a1, a2))
+
+
+def _segments(tree):
+    nm = geom.netmap(tree)
+    out = []
+    for s in sexpr.children(tree, "segment"):
+        out.append((s, geom.net_of(s, nm), str(sexpr.find(s, "layer")[1]), geom.xy(s, "start"), geom.xy(s, "end"),
+                    float(sexpr.find(s, "width")[1])))
+    return out
+
+
+def _zone_nets(tree) -> set[str]:
+    nm = geom.netmap(tree)
+    return {geom.net_of(z, nm) for z in sexpr.children(tree, "zone")} - {""}
+
+
+def _signal_nets(tree) -> list[str]:
+    """Nets with >= 2 pads and no zone, sorted by name."""
+    count: dict[str, int] = {}
+    for p in geom.pads(tree):
+        if p.net:
+            count[p.net] = count.get(p.net, 0) + 1
+    zn = _zone_nets(tree)
+    return sorted(n for n, c in count.items() if c >= 2 and n not in zn and not n.startswith("unconnected-"))
+
+
+def _free_spot(tree, layer="F.Cu", clear=1.5):
+    """First grid point (1 mm grid, row-major) at least `clear` mm from every pad, track and same-layer zone."""
+    box = geom.outline_box(tree)
+    pads = geom.pads(tree)
+    segs = [s for s in _segments(tree) if s[2] == layer]
+    vias = [geom.xy(v, "at") for v in sexpr.children(tree, "via")]
+    zboxes = []
+    for z in sexpr.children(tree, "zone"):
+        lays = [str(a) for a in (sexpr.find(z, "layers") or sexpr.find(z, "layer") or [None])[1:]]
+        if any(l == layer or l.startswith("*") or "&" in l for l in lays):
+            pts = [(float(q[1]), float(q[2])) for poly in sexpr.children(z, "polygon")
+                   for q in sexpr.children(sexpr.find(poly, "pts"), "xy")]
+            if pts:
+                zboxes.append((min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts)))
+    y = box[1] + 3
+    while y < box[3] - 3:
+        x = box[0] + 3
+        while x < box[2] - 4:
+            a, b = (x, y), (x + 1.0, y)
+            ok = all(_seg_seg_dist(a, b, (p.x, p.y), (p.x, p.y)) > max(p.w, p.h) / 2 + clear for p in pads)
+            ok = ok and all(_seg_seg_dist(a, b, s[3], s[4]) > s[5] / 2 + clear for s in segs)
+            ok = ok and all(_seg_seg_dist(a, b, v, v) > 1.0 + clear for v in vias)
+            ok = ok and not any(zb[0] - clear <= x <= zb[2] + clear and zb[1] - clear <= y <= zb[3] + clear for zb in zboxes)
+            if ok:
+                return x, y
+            x += 1.0
+        y += 1.0
+    raise CanaryError("no free spot found")
+
+
+# ---------------------------------------------------------------- defects: f(tree, pro, name) -> reference|None
+
+def d_short_pads(tree, pro, name):
+    for fp in sorted(sexpr.children(tree, "footprint"), key=geom.ref_of):
+        ps = [p for p in geom.pads([None, fp]) if p.net and "*.Cu" in p.layers]
+        for p1, p2 in zip(ps, ps[1:]):
+            if p1.net != p2.net:
+                tree.append(_seg(tree, name, p1.x, p1.y, p2.x, p2.y, p1.net, "F.Cu", 0.25))
+                return
+    raise CanaryError("no footprint with two THT pads on different nets")
+
+
+def d_tracks_crossing(tree, pro, name):
+    best = None
+    segs = _segments(tree)
+    for p in geom.pads(tree):
+        if not p.net:
+            continue
+        for s, net, layer, a, b, w in segs:
+            if net and net != p.net and p.on_layer(layer):
+                d = _pt_seg_dist((p.x, p.y), a, b)
+                if d > max(p.w, p.h) / 2 + w / 2 + 0.3 and (best is None or d < best[0]):
+                    best = (d, p, a, b, layer)
+    if best is None:
+        raise CanaryError("no pad/track pair")
+    d, p, (ax, ay), (bx, by), layer = best
+    dx, dy = bx - ax, by - ay
+    t = max(0.0, min(1.0, ((p.x - ax) * dx + (p.y - ay) * dy) / (dx * dx + dy * dy)))
+    qx, qy = ax + t * dx, ay + t * dy
+    ux, uy = (qx - p.x) / d, (qy - p.y) / d
+    tree.append(_seg(tree, name, p.x, p.y, qx + 0.4 * ux, qy + 0.4 * uy, p.net, layer, 0.2))
+
+
+def d_missing_connection(tree, pro, name):
+    nm = geom.netmap(tree)
+    counts: dict[str, int] = {}
+    for c in geom.copper(tree):
+        counts[geom.net_of(c, nm)] = counts.get(geom.net_of(c, nm), 0) + 1
+    nets = [n for n in _signal_nets(tree) if counts.get(n)]
+    net = max(nets, key=lambda n: (counts[n], n))
+    tree[:] = [c for c in tree if not (sexpr.head(c) in geom.COPPER_KINDS and geom.net_of(c, nm) == net)]
+
+
+def _clearance_defect(tree, name, gap=0.05):
+    segs = [s for s in _segments(tree) if s[1]]
+    best = None
+    for i, (s, n1, l1, a1, b1, w1) in enumerate(segs):
+        for (t, n2, l2, a2, b2, w2) in segs[i + 1:]:
+            if l1 == l2 and n1 != n2:
+                g = _seg_seg_dist(a1, b1, a2, b2) - w1 / 2 - w2 / 2
+                if g > 2 * gap and (best is None or g < best[0]):
+                    best = (g, s, t, w1)
+    if best is None:
+        raise CanaryError("no track pair for a clearance defect")
+    g, s, t, w = best
+    sexpr.find(s, "width")[1] = f"{w + 2 * (g - gap):.6f}"
+    return geom.uuid_of(s), geom.uuid_of(t)
+
+
+def d_clearance(tree, pro, name):
+    _clearance_defect(tree, name)
+
+
+def d_loosened_rule(tree, pro, name):
+    classes = pro["net_settings"]["classes"]
+    for c in classes:
+        c["clearance"] = 0.05
+
+
+def d_ignored_short_severity(tree, pro, name):
+    sev = pro["board"]["design_settings"]["rule_severities"]
+    sev["shorting_items"] = sev["tracks_crossing"] = "ignore"
+    d_short_pads(tree, pro, name)
+
+
+def d_moved_footprint(tree, pro, name):
+    at = sexpr.find(sexpr.children(tree, "footprint")[0], "at")
+    at[1] = f"{float(at[1]) + 1.0:.6f}"
+
+
+def d_renamed_net(tree, pro, name):
+    old = _signal_nets(tree)[0]
+    new = Q(old + "_renamed")
+
+    def walk(node):
+        for c in node:
+            if isinstance(c, list):
+                if sexpr.head(c) in ("net", "net_name"):
+                    for i, a in enumerate(c):
+                        if isinstance(a, Q) and str(a) == old:
+                            c[i] = new
+                walk(c)
+    walk(tree)
+
+
+def d_foreign_net(tree, pro, name):
+    codes = [int(k) for k in geom.netmap(tree)]
+    seg = sexpr.children(tree, "segment")[0]
+    seg[:] = [c for c in seg if sexpr.head(c) != "net"] + [["net", str(max(codes) + 1 if codes else 999)]]
+
+
+def d_floating_track(tree, pro, name):
+    x, y = _free_spot(tree, "F.Cu")
+    tree.append(_seg(tree, name, x, y, x + 1.0, y, _signal_nets(tree)[0], "F.Cu", 0.25))
+
+
+def d_floating_nonet(tree, pro, name):
+    x, y = _free_spot(tree, "F.Cu")
+    s = _seg(tree, name, x, y, x + 1.0, y, "", "F.Cu", 0.25)
+    s[5] = ["net", "0"] if any(c == 0 for c in geom.netmap(tree)) else ["net", Q("")]
+    tree.append(s)
+
+
+def d_outside_outline(tree, pro, name):
+    box = geom.outline_box(tree)
+    ym = (box[1] + box[3]) / 2
+    tree.append(_seg(tree, name, box[2] + 5, ym, box[2] + 8, ym, _signal_nets(tree)[0], "F.Cu", 0.25))
+
+
+def d_drc_exclusion(tree, pro, name):
+    u1, u2 = _clearance_defect(tree, name)
+    pro["board"]["design_settings"].setdefault("drc_exclusions", []).append(f"clearance|0|0|{u1}|{u2}")
+
+
+def d_wrong_net_label(tree, pro, name):
+    nm = geom.netmap(tree)
+    pads = [p for p in geom.pads(tree, nm) if p.net]
+    nets = _signal_nets(tree)
+    for s, net, layer, a, b, w in _segments(tree):
+        if net in nets and any(p.net == net and p.on_layer(layer) and p.contains(*a) for p in pads):
+            other = next(n for n in nets if n != net)
+            s[:] = [c for c in s if sexpr.head(c) != "net"]
+            s.insert(len(s) - 1, _net_ref(tree, other))
+            return
+    raise CanaryError("no track ending on a pad")
+
+
+def d_zone_fill_outside(tree, pro, name):
+    for z in sexpr.children(tree, "zone"):
+        fp = sexpr.find(z, "filled_polygon")
+        if fp is not None:
+            q = sexpr.children(sexpr.find(fp, "pts"), "xy")[0]
+            q[1] = f"{float(q[1]) - 5.0:.6f}"
+            q[2] = f"{float(q[2]) - 5.0:.6f}"
+            return
+    raise CanaryError("no zone fill")
+
+
+def d_copied_reference(tree, pro, name):
+    return "source"
+
+
+DEFECTS = {k[2:]: v for k, v in globals().items() if k.startswith("d_")}
+
+
+def _check_sources() -> None:
+    meta = json.loads((HERE / "sources" / "SOURCES.json").read_text())
+    for k, m in meta["boards"].items():
+        for ext, h in m["sha256"].items():
+            p = HERE / "sources" / (k + ext)
+            if hashlib.sha256(p.read_bytes()).hexdigest() != h:
+                raise CanaryError(f"canary source changed: {p}")
+
+
+def build(out_dir) -> list[dict]:
+    _check_sources()
+    spec = json.loads((HERE / "expected.json").read_text())
+    out = Path(out_dir)
+    if out.exists():
+        shutil.rmtree(out)
+    cases = []
+    jobs = [(n, "canary", c) for n, c in spec["canaries"].items()] + [(n, "control", c) for n, c in spec["controls"].items()]
+    parsed = {k: sexpr.parse_file(p) for k, p in SOURCES.items()}
+    for name, kind, c in jobs:
+        src = SOURCES[c["source"]]
+        d = out / name
+        d.mkdir(parents=True)
+        inp = d / "input.kicad_pcb"
+        t = copy.deepcopy(parsed[c["source"]])
+        geom.strip_copper(t)
+        inp.write_text(sexpr.dump(t) + "\n")
+        shutil.copyfile(src.with_suffix(".kicad_pro"), inp.with_suffix(".kicad_pro"))
+        routed = d / "routed.kicad_pcb"
+        pro = json.loads(src.with_suffix(".kicad_pro").read_text())
+        reference = None
+        if kind == "control":
+            if "resaved" in name:
+                routed.write_text(sexpr.dump(parsed[c["source"]]) + "\n")
+            else:
+                shutil.copyfile(src, routed)
+        elif name == "truncated_file":
+            text = src.read_text()
+            routed.write_text(text[: len(text) // 2])
+        else:
+            tree = copy.deepcopy(parsed[c["source"]])
+            if DEFECTS[name](tree, pro, name) == "source":
+                shutil.copyfile(src, routed)
+                reference = str(src)
+            else:
+                routed.write_text(sexpr.dump(tree) + "\n")
+        routed.with_suffix(".kicad_pro").write_text(json.dumps(pro, indent=2))
+        cases.append({"name": name, "kind": kind, "input": str(inp), "routed": str(routed), "reference": reference,
+                      "expect": c.get("expect", [])})
+    (out / "cases.json").write_text(json.dumps(cases, indent=1))
+    return cases
+
+
+if __name__ == "__main__":
+    import sys
+
+    cs = build(sys.argv[1] if len(sys.argv) > 1 else ROOT / "runs" / "canaries")
+    print(json.dumps({"cases": len(cs), "canaries": sum(c["kind"] == "canary" for c in cs)}))
