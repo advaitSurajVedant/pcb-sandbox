@@ -29,13 +29,16 @@ First countable report published (below). M1 still lacks a dev suite: synthetic 
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-- [builder] pcb-vlw P1: 20+ real boards from 8+ GitHub repos via git clone, open licenses,
-  family github:<owner>/<repo>, no PCBWorld/PCBench.
-- [referee] pcb-lp6 P2 (after pcb-vlw): dev.json (synthetic + GitHub) and smoke-v2, manifests announced by RFC.
-- [lead, next PLAN] first router candidate once dev exists; obvious target: Freerouting's only smoke reject is
-  2 netless copper-text bridges (carte_test), so a wrapper that keeps out of netless copper could pass
-  condition 1 against null.
-- [human] answer pcb-tan (test-set exclusions), pcb-843 (detached runner; option A is one CLAUDE.md line),
-  pcb-g8n (keep agent commits reachable; A1 is one git update-ref command, before ~2026-11-06).
+- [builder] pcb-vlw P1 (reopened: `pcb inbox` auto-closed it because its spec named an applied RFC file):
+  20+ real boards from 8+ GitHub repos via git clone, open licenses, family github:<owner>/<repo>.
+- [referee] pcb-lp6 P2 (blocked by pcb-vlw): dev.json (synthetic + GitHub) + make_dev.py, RFC for release e2.
+  smoke-v2 dropped: the synthetic family can't be split across suites. No countable runs until e2 is released.
+- [builder] pcb-bxv P2 (after pcb-vlw): candidate fr-keepout = Freerouting + netless-copper keepouts + legalize
+  pass; target: pass condition 1 on smoke-v1 (only FR reject is carte_test copper text, T1 2).
+- [lead, next PLAN] after pcb-bxv closes: referee task to run fr-keepout on smoke-v1 via tools/gpu-run;
+  after e2 accepted: referee release commit + null/FR dev baselines via gpu-run, then fr-keepout on dev.
+- Human answered all 4 RFCs (ADR-0003): exclusions = PCBWorld D3 + PCBench; long runs via tools/gpu-run (only
+  committed router/ or eval/ scripts); agent commits kept as refs/agent/*; e1 release 9b30057 reachable.
+  Risks lines on pcb-g8n/pcb-tan/pcb-843/cache noise are resolved: REVIEW trims them.
+- Never put an RFC filename in a bead description: `pcb inbox` closes open beads that mention it.
 - Facts: KiCad 9.0.8; kicad-cli caps DRC at 199/type and 499 unconnected (e1 counts exactly); no zone refill.
-- Playbooks: run-suite-baseline promoted (reused ok in pcb-m9f); score-board-pair stays in inbox (0 uses).

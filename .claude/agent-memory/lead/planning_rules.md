@@ -1,6 +1,6 @@
 ---
 name: planning-rules
-description: Lead planning lessons: where generated boards go, what to check before re-planning, stale "run in progress" notes, long eval runs, orphaned agent commit hashes
+description: Lead planning lessons: where generated boards go, what to check before re-planning, stale "run in progress" notes, long eval runs, orphaned agent commit hashes, RFC filenames in beads get auto-closed, gpu-run needs committed code
 metadata:
   type: project
 ---
@@ -18,6 +18,12 @@ metadata:
 - In REVIEW, check that commit hashes cited by eval/RELEASES, baselines or reports are on a branch
   (`git branch --contains <h>`): tools/cycle.py soft-resets agent commits into one cycle commit, so agent-made
   hashes survive only in the reflog (found 2026-10-07: e1 release 9b30057; RFC pcb-g8n). Compare trees instead.
+
+- Never write an RFC filename (comms/rfc/<file>.md) into a bead title/description: `pcb inbox` closes every open
+  bead whose text contains an applied RFC's filename (tools/pcb ~line 699). Cite program.md, an ADR or a bead id.
+  Found 2026-10-07: pcb-vlw closed "accepted and applied" with no work done.
+- tools/gpu-run only starts router/ or eval/ scripts whose trees match the step's base commit: code or manifests
+  written in a step can run detached only from the next cycle. Stage tasks: write+commit, then a run task.
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
