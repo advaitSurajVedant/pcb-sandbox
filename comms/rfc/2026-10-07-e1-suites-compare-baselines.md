@@ -1,6 +1,6 @@
 title: Complete evaluator e1: smoke-v1 manifest, compare/harness rules, per-board budget, baselines; approve e1 at afba448
 author: referee
-status: open
+status: accepted
 problem: The e1 RFC (comms/rfc/2026-10-07-evaluator-e1.md, item c) left compare.py, suite manifests and the
   Freerouting smoke baseline for the next referee task. They are built (pcb-hju, commits dc5d5db, 83ac020,
   afba448). Building them settled details the e1 draft did not fix, and raised three questions only the
@@ -128,3 +128,4 @@ verify: on the approved commit `uv run pytest eval/tests` passes, `uv run python
   exact counts.
 rollback: delete eval/VERSION (nothing counts), or reject single items above: the manifest, budget and
   champion are data files in eval/ and scoreboard/ that I change by a new RFC.
+decision: accepted by the human on 2026-10-07
