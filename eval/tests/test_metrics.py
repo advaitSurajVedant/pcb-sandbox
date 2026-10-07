@@ -126,3 +126,74 @@ def test_cli_prints_one_json_line(pair, capsys):
     out = subprocess.run([sys.executable, "-m", "eval.metrics", str(inp), str(routed), "2.0"], capture_output=True,
                          text=True, check=True).stdout.strip().splitlines()
     assert len(out) == 1 and json.loads(out[0])["clean_pass"] is True
+
+
+# --- T1 and netless copper (KiCad names the same contact shorting_items or clearance, by visiting order) ---
+
+def _v(t, a, b, actual=None):
+    d = f"Clearance violation (netclass 'Default' clearance 0.2540 mm; actual {actual} mm)" if t == "clearance" \
+        else "Items shorting two nets"
+    return {"type": t, "severity": "error", "description": d, "items": [{"uuid": a}, {"uuid": b}]}
+
+
+NETS = {"txt": "", "tA": "A", "tA2": "A", "tB": "B", "padC": "C"}
+
+
+def test_netless_contact_scores_the_same_in_either_order():
+    """flat_hierarchy, Freerouting: text '1=>>' vs a VPP-MCLR track came out as either type in two runs."""
+    first = metrics.count_shorts({"violations": [_v("shorting_items", "txt", "tA")]}, NETS)
+    second = metrics.count_shorts({"violations": [_v("clearance", "tA", "txt", "0.0000")]}, NETS)
+    assert first == second and first[0] == 0 and first[1]["netless_contacts"] == 1
+
+
+def test_netless_item_bridging_two_nets_is_a_short():
+    rep = {"violations": [_v("shorting_items", "txt", "tA"), _v("clearance", "tB", "txt", "0.0000"),
+                          _v("clearance", "tA2", "txt", "0.0000"), _v("clearance", "padC", "txt", "0.1200")]}
+    n, d = metrics.count_shorts(rep, NETS)
+    assert n == 1 and d == {"net_contacts": 0, "netless_contacts": 2, "netless_bridges": 1}
+
+
+def test_net_to_net_contacts_and_unknown_items_count():
+    rep = {"violations": [_v("shorting_items", "tA", "tB"), _v("tracks_crossing", "tB", "padC"),
+                          _v("clearance", "tA", "tB", "0.0000"), _v("clearance", "tA", "tB", "0.0500"),
+                          _v("shorting_items", "tA", "nowhere"),
+                          {"type": "shorting_items", "severity": "error", "items": [{"uuid": "tA"}]},
+                          _v("shorting_items", "tA", "tB") | {"severity": "exclusion"}]}
+    n, d = metrics.count_shorts(rep, NETS)
+    assert n == 5 and d["net_contacts"] == 5
+
+
+def test_unreadable_clearance_distance_counts_as_contact():
+    rep = {"violations": [_v("shorting_items", "txt", "tA"),
+                          {"type": "clearance", "severity": "error", "description": "?", "items": [{"uuid": "tB"},
+                                                                                                  {"uuid": "txt"}]}]}
+    assert metrics.count_shorts(rep, NETS)[0] == 1
+
+
+def _gr(kind, x1, y1, x2=None, y2=None, u="bbbbbbbb-0000-0000-0000-000000000001"):
+    if kind == "text":
+        return ["gr_text", Q("X"), ["at", f"{x1:g}", f"{y1:g}", "0"], ["layer", Q("B.Cu")], ["uuid", Q(u)],
+                ["effects", ["font", ["size", "1", "1"], ["thickness", "0.2"]], ["justify", "mirror"]]]
+    return ["gr_rect", ["start", f"{x1:g}", f"{y1:g}"], ["end", f"{x2:g}", f"{y2:g}"],
+            ["stroke", ["width", "0.1"], ["type", "solid"]], ["fill", "yes"], ["layer", Q("B.Cu")], ["uuid", Q(u)]]
+
+
+@pytest.mark.parametrize("first", [True, False])
+def test_track_over_copper_text_is_an_error_not_a_short(variant, first):
+    """Real KiCad run: copper text in input and routed board, a Net-(U1B-K) track (x 156.21) runs over it.
+    The text goes before the footprints or last in the file; either way T1 is 0 and the contact is a T3 error."""
+    def put(t):
+        g = _gr("text", 156.21, 103)
+        t.insert(next(i for i, c in enumerate(t) if sexpr.head(c) == "footprint"), g) if first else t.append(g)
+    inp = variant(f"txt-in-{first}", mutate=lambda t: (geom.strip_copper(t), put(t)))
+    r = metrics.tiers(inp, variant(f"txt-{first}", mutate=put))
+    assert r["T0_integrity_ok"] and r["T1_shorts"] == 0 and r["T3_drc_errors"] >= 1
+    assert r["detail"]["shorts"]["netless_contacts"] >= 1
+
+
+def test_copper_graphic_bridging_two_nets_is_t1(variant):
+    """A netless filled rectangle across Net-(U1B-K) (x 156.21, y < 110.5) and Net-(P4-PM) (x 149.86, y > 111.12)."""
+    put = lambda t: t.append(_gr("rect", 149.4, 110.0, 156.7, 111.6))
+    inp = variant("rect-in", mutate=lambda t: (geom.strip_copper(t), put(t)))
+    r = metrics.tiers(inp, variant("rect", mutate=put))
+    assert r["T0_integrity_ok"] and r["T1_shorts"] >= 1 and r["detail"]["shorts"]["netless_bridges"] >= 1

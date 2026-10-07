@@ -5,7 +5,7 @@ PROTOCOL.md and VERSION appear when the first evaluator release is approved. Unt
 **Zone fills:** kicad-cli 9.0.8 DRC uses the zone fills stored in the file and does not refill them
 (stripping the fills on ecc83-pp gives 6 unconnected items; `test_stored_zone_fills_are_used`).
 
-Run everything: `tools/q uv run pytest eval/tests` (128 tests, about 100 s; needs tools/kicad-cli, KiCad 9.0.8 Python, Freerouting).
+Run everything: `tools/q uv run pytest eval/tests` (135 tests, about 105 s; needs tools/kicad-cli, KiCad 9.0.8 Python, Freerouting).
 Canary gate: `tools/q uv run python -m eval.run_canaries` (one JSON line, exit 0 only if all pass, about 40 s).
 
 ## eval/drc.py: T1 shorts, T2 unconnected, T3 DRC errors
@@ -22,7 +22,7 @@ directory is never written. Returns:
 |---|---|
 | kicad_version | from the report, e.g. "9.0.8" |
 | errors / warnings | non-excluded `violations` with severity error / warning (unconnected items not included) |
-| shorts | non-excluded violations of type `shorting_items` or `tracks_crossing` (`drc.SHORT_TYPES`; included in errors) |
+| shorts | non-excluded violations of type `shorting_items` or `tracks_crossing` (`drc.SHORT_TYPES`; included in errors). Raw KiCad count; T1 is `metrics.count_shorts` |
 | unconnected | `len(unconnected_items)` |
 | excluded | violations or unconnected items marked excluded (severity "exclusion" or `excluded: true`); counted, never dropped |
 | schematic_parity | count (always 0: the flag is not passed) |
@@ -88,7 +88,15 @@ Method (every DRC run uses the input's project files, `rules_from=input`, plus `
    traced back; the board is then scored from that normalized copy.
 3. **Required connections** = DRC `unconnected_items` on the input with every track, arc, via and zone fill
    removed (cached by content of the input board and its project files).
-4. DRC on the routed board. **T1** = `shorting_items` + `tracks_crossing`. **T3** = error-level violations
+4. DRC on the routed board. **T1** = contacts between copper of two different nets (`count_shorts`): each
+   `shorting_items` / `tracks_crossing` (or `clearance` with actual 0) between two items that carry nets
+   counts 1; contacts with netless copper (copper text, graphics, pads without net) count only when one
+   netless item touches k >= 2 nets (k - 1: a bridge). Reason: KiCad 9.0.8 reports a net-vs-netless contact
+   as `shorting_items` or as `clearance` (actual 0) depending on which item its multi-threaded clearance test
+   visits first (flat_hierarchy, Freerouting: the same text-over-track contact got each type in two runs), so
+   counting the type would make T1 depend on item order. The contact is a T3 error either way. Items are
+   resolved by uuid (`item_nets`); an unknown uuid or a malformed short counts 1 (fail closed).
+   **T3** = error-level violations
    (except `ENV_TYPES` = lib_footprint_issues/mismatch, which depend on the machine's library tables) + any
    excluded item (fail closed) + the evaluator's own checks:
    - `eval_copper_outside_board`: a track/arc/via point outside the bounding box of all Edge.Cuts graphics
@@ -175,7 +183,7 @@ grace period before a hard kill (`plan()`); it does not check it inside an autor
 pass 767 s). KiCad's SES import also applies the session's placement, which the DSN rounds to 0.1 um
 (StickHub C1 156.02297 -> 156.023, T0 failed by 30 nm): the import restores every footprint's position and
 orientation (`import.footprints_restored`). Freerouting ignores copper text (sonde_xilinx: a track over a
-"GND" text = KiCad shorting_items with <no net>, counted in T1) and necks tracks below the board minimum
+"GND" text: a T3 clearance error, not a T1 short, see T1 above) and necks tracks below the board minimum
 (StickHub: 72 track_width errors). KiCad's SES import assigns random uuids and item order, so two
 identical runs give different files with the same copper (compare with a copper fingerprint, as the test does).
 

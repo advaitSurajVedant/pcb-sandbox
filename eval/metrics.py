@@ -11,6 +11,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 import tempfile
 import uuid as uuidlib
 from collections import defaultdict
@@ -37,6 +38,8 @@ UNCONNECTED_CAP = 499
 PARTITION_LOAD = 300  # max sum(pads - 1) per net group when partitioning
 MAX_PRUNE_ROUNDS = 30
 _NS = uuidlib.UUID("6f1d3c52-5e0a-4f61-9a43-2b7c1e0d9a10")
+NET_KINDS = ("segment", "arc", "via", "zone", "pad")  # items that carry a net; any other copper is netless
+_ACTUAL = re.compile(r"actual (-?[0-9]+(?:\.[0-9]+)?) mm")
 _required_cache: dict[str, dict] = {}
 
 
@@ -152,6 +155,58 @@ def _bad_uuids(report: dict) -> set[str]:
     return out
 
 
+def item_nets(tree) -> dict[str, str]:
+    """uuid -> net name of every item in the board; "" for netless items (text, graphics, pads without net)."""
+    nm = geom.netmap(tree)
+    out: dict[str, str] = {}
+
+    def walk(node):
+        for c in node:
+            if isinstance(c, list) and sexpr.head(c) not in ("uuid", "tstamp"):
+                u = geom.uuid_of(c)
+                if u is not None:
+                    out.setdefault(u, geom.net_of(c, nm) if sexpr.head(c) in NET_KINDS else "")
+                walk(c)
+    walk(tree)
+    return out
+
+
+def count_shorts(report: dict, nets: dict[str, str]) -> tuple[int, dict]:
+    """T1 from a DRC report: contacts between copper of two different nets.
+
+    KiCad 9.0.8 reports a contact between a net and netless copper (copper text, a graphic, a pad without
+    net) as `shorting_items` or as `clearance` with actual 0, depending on which item its (multi-threaded)
+    clearance test visits first, so the same copper can get either type. T1 therefore never counts the type
+    alone: a net-to-net contact counts 1; contacts with netless copper count only when one netless item
+    touches k >= 2 nets (k - 1 shorts: a bridge). Every such contact is an error in T3 either way.
+    Fails closed: a short-type violation naming an unknown uuid or not exactly two items counts 1, and a
+    netless clearance violation whose distance cannot be read counts as a contact.
+    """
+    direct = 0
+    touched: dict[str, set[str]] = defaultdict(set)
+    for v in report.get("violations") or []:
+        t = v.get("type")
+        if (t not in drc.SHORT_TYPES and t != "clearance") or drc._is_excluded(v):
+            continue
+        items = v.get("items") or []
+        ns = [nets.get(it.get("uuid") or "") for it in items]
+        if t == "clearance":
+            m = _ACTUAL.search(v.get("description") or "")
+            if (m is not None and float(m.group(1)) > 0) or len(items) != 2 or None in ns:
+                continue
+        elif len(items) != 2 or None in ns:
+            direct += 1
+            continue
+        a, b = ns
+        if a and b:
+            direct += a != b
+        elif a or b:
+            touched[items[0 if not a else 1]["uuid"]].add(a or b)
+    bridges = sum(len(s) - 1 for s in touched.values())
+    return direct + bridges, {"net_contacts": direct, "netless_contacts": sum(len(s) for s in touched.values()),
+                              "netless_bridges": bridges}
+
+
 def own_checks(tree) -> list[dict]:
     """Evaluator checks KiCad DRC does not make: copper outside the outline box, track ends on another net's pad."""
     nm = geom.netmap(tree)
@@ -246,7 +301,8 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
             n_err, err_types = _error_count(r)
             for o in own:
                 err_types[o["type"]] = err_types.get(o["type"], 0) + 1
-            res["T1_shorts"] = r["shorts"]
+            res["T1_shorts"], short_detail = count_shorts(r["report"], item_nets(tree))
+            det["shorts"] = short_detail | {"kicad_short_violations": r["shorts"]}
             res["T3_drc_errors"] = n_err + len(own)
             capped = sorted(t for t, sev in r["by_type"].items()
                             if t != "unconnected_items" and sum(sev.values()) >= VIOLATION_CAP)

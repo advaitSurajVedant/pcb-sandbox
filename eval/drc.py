@@ -1,4 +1,6 @@
-"""KiCad DRC through tools/kicad-cli, summarized as violation counts (T1 shorts, T2 unconnected, T3 errors).
+"""KiCad DRC through tools/kicad-cli, summarized as violation counts (shorts, unconnected, errors).
+
+"shorts" is the raw count of KiCad short-type violations; T1 is metrics.count_shorts (netless copper rule).
 
 run(board) copies the board (and its same-stem .kicad_pro/.kicad_dru) into a temp dir, runs
     tools/kicad-cli pcb drc --format json --severity-all --severity-exclusions --units mm

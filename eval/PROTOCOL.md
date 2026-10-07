@@ -18,6 +18,10 @@ Only reports produced under this protocol count as results.
 ## 2. Per-board result (`metrics.tiers`)
 T0 integrity_ok, T1 shorts, T2 legal_completion, T3 drc_errors, T4 constraint_violations (None in e1),
 T5 wl_ratio, vias, runtime_s; `clean_pass` = T0 and T1 = 0 and T2 = 1.0 and T3 = 0.
+T1 counts contacts between copper of two different nets, including through one netless item (copper text,
+graphic, pad without net) touching two or more nets; a single net touching netless copper is a T3 error only,
+because KiCad 9.0.8 labels that contact `shorting_items` or `clearance` depending on item visiting order
+(eval/README.md, metrics.count_shorts).
 Fail closed: an `error` flag (unparseable output, missing output, DRC failure, time budget exceeded) scores
 the board as T0 false and T1..T5 None, which ranks below every real result.
 
