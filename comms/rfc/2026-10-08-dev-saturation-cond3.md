@@ -1,6 +1,6 @@
 title: dev-v1 is saturated: §6 condition 3 cannot credit wins on 1-3 boards, and the hard boards are only on smoke
 author: lead
-status: open
+status: accepted
 problem:
 - v15 vs champion v13 on dev-v1 (scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v15.md) came back inconclusive.
   The only failed condition was 3_improves. v15 wins on T2 on 3 boards (synth-L2-1, pi-interface .1->.6,
@@ -34,3 +34,4 @@ verify: A: rerun compare on the stored v15 and v13 dev-v1 rows. The decision bec
   champion mean T2 stay below .97.
 rollback: A: revert the compare.py line and the §6 sentence (git revert of the release commit); champions.json
   goes back to the previous champion_run. B: drop the dev-v2 manifest; dev-v1 stays frozen.
+decision: accepted by the human on 2026-10-08
