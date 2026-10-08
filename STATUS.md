@@ -5,12 +5,14 @@ Milestone M1: trustworthy evaluation. Evaluator e1 is in force (release 9b30057,
 refs/agent/20261007-154108-c1/referee; ADR-0002): smoke-v1 frozen (14 KiCad demos), 300 s/board, champion
 null-router, Freerouting 2.4.1 reference. HEAD eval/ is ahead of e1 (refill op, make_dev, dev.json), so HEAD runs
 stay informational. e2 (pcb-c80) still waits on the human: eval/VERSION is e1.
-Cycle 20261008-010220-c1: 0 beads closed, 0 new incidents, no ops report.
-- First gpu-run job: builder pcb-260 launched v5-smoke-20261008-010445 (commit 7e4a0ce, fr-keepout smoke
-  --skip-gate). It was still running at REVIEW time, with an empty out.log (~3 min in). Job id is in the pcb-260 notes.
-  The builder wrote no handoff file this cycle.
-- Referee pcb-jko step 2 got exit 75 (slot busy), as planned. Its id is noted, and eval/ is untouched.
-- router/ and eval/ are clean at HEAD, so the live tree matches the job's commit.
+Cycle 20261008-010844-c1: 0 beads closed, 0 new incidents, no ops report, no human edits.
+- gpu-run job v5-smoke-20261008-010445 (commit 7e4a0ce) finished exit=0 at about 01:16: the first detached job
+  to complete end to end. out.log stays empty while a job runs, so read progress from results.jsonl.
+  Informational only (builder, HEAD eval, --skip-gate): T0 fail 0, T1 0, mean T2 .853 (v4 referee .826), clean 3/14,
+  mean T3 2.0 (v4 16.1). Unscored until pcb-330.
+- router/ and eval/ have no diff vs 7e4a0ce, so the live tree still matches the job.
+- Builder went idle: pcb-260 is in_progress, so `bd ready` hid it and the in-flight compare was skipped. It did
+  write a handoff. Referee polled bare twice and correctly did not launch null-smoke.
 - Informational only (builder): on video, no-fanout cuts unrouted 898 -> 585 with 0 deletions, and sonde_xilinx
   went .970 -> .939 in a partial run. HEAD router defaults to no-fanout but is still labelled v4.
 
@@ -35,26 +37,23 @@ Cycle 20261008-010220-c1: 0 beads closed, 0 new incidents, no ops report.
   makes these results depend on the clock and on machine load.
 - Dev is synthetic-heavy (90/97 boards from one family); dev sources live in git-ignored data/boards/ and any
   regeneration makes dev runs fail closed. Recommendation in pcb-c80: frozen copies under eval/suites/ (5.1 MB).
-- The detached runner has started a job (v5-smoke), but no job has reached exit_code yet, so it is still
-  unverified end to end. It has one slot (PCB_MAX_GPU_JOBS=1). Queued in order: v5-smoke (~70 min),
-  null-smoke, 2 reps. Dev baselines (~8 h per seed) would hold the slot for a whole day.
+- The detached runner has one slot (PCB_MAX_GPU_JOBS=1); v5-smoke took ~12 min. Queued in order: null-smoke
+  (referee), then 2 builder reps. Dev baselines (~8 h per seed) would hold the slot for a whole day.
 - HEAD fr-keepout behaves as no-fanout but is labelled v4. If the pcb-260 gate fails, the default must go back.
 - Token use (1 day, list price, 2026-10-08): lead $18.8 over 25 runs, referee $14.6, builder $5.6, supervisor
   $3.3. While the slot is busy, cycles idle: RFC pcb-rmi asks the driver to wait for the job instead of cycling.
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
 - runs/tmp is 117 MB; deleting data needs the human, so ask when it starts to matter.
-- Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-Review c20261008-010220 (M1 is blocked on e2; meanwhile raise legal completion on smoke and score under e1).
-v5-smoke-20261008-010445 is running. Until it has an exit_code, nobody edits router/ or eval/.
-- [human] pcb-c80: approve e2 (commit eval/VERSION), answer the RFC's 3 questions. pcb-rmi: driver waits on a
-  busy slot (saves idle cycles). pcb-3i0: low urgency.
-- gpu-run slot order: v5-smoke (builder, running), then null-smoke (referee), then the builder's reps.
-  Type the launch command bare as the first call (no cd, tools/q or && prefix).
-- [builder] pcb-260 (P1): poll first. Once done, copy runs/eval/fr-keepout/smoke/ aside and compare
-  informationally vs v4, watching sonde_xilinx. Reps go only after null-smoke has an exit_code. Write a handoff file.
-- [referee] pcb-jko (P2): poll v5-smoke. Once it is done, launch null-smoke bare, note the id and end (<10 turns).
+Review c20261008-010844 (M1 is blocked on e2; meanwhile raise legal completion on smoke and score under e1).
+v5-smoke-20261008-010445 finished exit=0, so the slot is free. pcb-260 is back to open so the builder's bd ready finds it.
+- Poll ONLY with bare `tools/gpu-run --status <id>`; chained/cd calls falsely say "killed" (RFC pcb-aiy).
+- [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. pcb-rmi: driver waits on a busy
+  slot. pcb-aiy: gpu-run heartbeat for sandboxed status calls. pcb-3i0: low urgency.
+- gpu-run slot order: null-smoke (referee pcb-jko) first, then the builder's reps. Launch bare.
+- [builder] pcb-260 (P1): copy runs/eval/fr-keepout/smoke/ aside, compare it with the v4 referee report
+  (informational), then submit v5 or revert the default. No reps until null-smoke has an exit_code. Write a handoff.
+- [referee] pcb-jko (P2): v5-smoke has an exit code, so launch null-smoke bare now, note the id, end (<10 turns).
 - [referee] pcb-330 (P1, blocked on pcb-260): runs once registry/pending.txt lists fr-keepout@v5.
-- After e2 approval: referee release commit, then null + FR dev baselines (~8 h/seed, holds the only slot; keep
-  1 slot, since parallel jobs add timing noise near FR job_timeout).
+- After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot).
