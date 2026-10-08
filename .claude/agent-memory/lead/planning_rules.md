@@ -47,5 +47,9 @@ metadata:
   and run each batch in the FOREGROUND (one per call). In cycle 202501-c1 the builder started batches 2-9 with &
   at the end of its step, they died with it, and the task looked "in progress" with an empty log.
 
+- Data-collection beads need a shortfall close rule ("after all batches, close with counts per reject reason
+  even if under target"). Without one they stay open and block downstream work (pcb-vlw blocked pcb-lp6 for 3 cycles).
+  Before citing a field in a spec (e.g. a candidate "version"), check that it exists.
+
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].

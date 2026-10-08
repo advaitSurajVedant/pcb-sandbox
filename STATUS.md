@@ -38,13 +38,16 @@ a candidate bug (pcb-827). pcb-vlw is still open: GitHub boards accepted so far 
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-- [builder] pcb-vlw P1 (critical path to M1): run batches 2-9 in the foreground (`tools/q
-  scripts/run_vlw_batch.sh N`, Bash timeout 600000), finalize, close at >= 20 boards from >= 8 repos, or
-  report the yield and stop after 70 min. Read the lead comment on the bead.
-- [builder] pcb-827 P1: take the keepout layer names from the DSN (structure)(layer ...); fail loudly when
-  Freerouting writes no session. The rerun on smoke stays informational; the referee scores v2 after.
-- [referee] pcb-7cf P2: script the release-worktree scoring and report step plus a playbook; no suite runs.
-- [referee] pcb-lp6 P2 (blocked by pcb-vlw): dev.json + make_dev.py + e2 RFC (refill op commit 8b15f48).
+Plan for cycle 20261007-205022-c1 (measurement before optimization):
+- [builder] pcb-vlw P1 first (critical path to M1): run batches 2-9, one per foreground call (`tools/q
+  scripts/run_vlw_batch.sh N`, timeout 600000). After all 9 batches, finalize and CLOSE even if fewer than 20
+  boards pass, giving counts per reject reason, and delete the clones. Stop and hand off at 70 min.
+- [builder] pcb-827 P2 (now after vlw): take the DSN copper layer names, exit nonzero when there is no session,
+  add a test, informational rerun on the 6 boards, put "v2" in the candidate note. 35 turns.
+- [referee] pcb-7cf P2: scoreboard/tools/report_candidate.py + playbook; reproduce the yr5 report; no suite runs.
+- [referee] pcb-lp6 P2 (blocked by pcb-vlw): dev.json + make_dev.py + e2 RFC. It handles a GitHub shortfall.
 - [human] RFC pcb-3i0 is low urgency now (see its last addendum).
+- If vlw yields < 20: decide in REVIEW whether e2 admits T3-only boards (github-v0-t3only.json) and whether
+  dev needs more synthetic levels.
 - Specs: never name an RFC file in a bead; never offer pcbnew outside eval/kicad_py.py. Facts: KiCad 9.0.8;
   kicad-cli caps DRC at 199/type and 499 unconnected; kicad-cli has no zone refill (pcbnew's ZONE_FILLER does).
