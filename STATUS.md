@@ -47,9 +47,13 @@ Cycle 20261008-114158-c1: pcb-7ze, pcb-alb and pcb-0s5 closed. 0 new incidents, 
 - Seeds are inert (pcb-4ba): the noise comes from the wall-clock cutoff. Time margin: smoke max 232 s of 300.
 - One runner slot; a busy slot exits 75. Launch gpu-run bare. One scoring run per referee step.
 
-## Next
-- [human] Answer pcb-rxv: option 1 (e3, rescore) or 2 (keep e2), and whether to include C.
-- [lead] PLAN: if answered, plan the release bead (cut-evaluator-release) and then rescore beads (one job per
-  step: FR dev, FR smoke, v13 and v15 on dev and smoke). Else plan B: dev-v2 data beads (hard real boards,
-  family-disjoint from smoke/test) and a builder bead on a dev headroom board (pi-interface clear_starved).
-- [referee] pcb-zwy (P2): script the per-board compare (idle until the release).
+## Next (PLAN 20261008-120745-c1)
+- [human] Answer pcb-rxv: option 1 (e3, rescore) or 2 (keep e2), and whether to include C. Still open.
+- [builder] pcb-kpn (P1): v16 = v15 + via stitching of same-net zone fills on different layers. Target
+  view_screen T2 .933 to 1.0 (2 of 30 unconnected, GND F.Cu/B.Cu not stitched). A 4th strict win vs v13 passes
+  cond 3 under the e2 rule, so the candidate can promote without waiting for e3. Verified in the e2 worktree.
+- [referee] Order: pcb-xu1 (P0, after pcb-kpn) scores v16 on dev under e2 (one job, ~13 min). Then pcb-2rk (P1):
+  audit 8 rejected GitHub references (T2 .04-.98 on routed boards): evaluator artifact vs rules vs real error.
+  No board runs while a job runs. Then pcb-zwy (P2).
+- [lead] REVIEW: if v16 promotes on dev, plan the v16 smoke score + champions.json edit. Use the pcb-2rk audit
+  to decide the dev-v2 harvest rules (ADR-0006 B) or an evaluator RFC. If the RFC is answered, plan the release.
