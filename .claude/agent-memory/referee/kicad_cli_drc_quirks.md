@@ -7,6 +7,8 @@ metadata:
 Verified 2026-10-07 on kicad-cli 9.0.8 (details in eval/README.md "Known behaviour"):
 - Report caps: at most 199 violations per type, 499 unconnected items. Raw counts under-report on big boards
   (video: 499 reported, 1458 real). metrics.unconnected() partitions nets; legal pruning iterates.
+  Router-side gates on raw counts are blind above the cap (v9 reroute on video: [0,499,0] both sides; pcb-3mq).
+  When a candidate_info score sits at 499 or 199, read it as capped.
 - KiCad re-nets a mislabelled track/via to its cluster's pad net (no short unless two pad nets join), so a
   wrong label looks clean in DRC. metrics own check eval_net_mismatch covers pad ends + shared end points.
 - Floating copper and copper fully outside the board give only track_dangling/via_dangling warnings (netted
