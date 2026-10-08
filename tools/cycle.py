@@ -6,6 +6,9 @@ list-price budget cap. Afterwards the driver undoes any commits the agent made (
 restores ignore rules, reverts every change outside the role's write area (logged to
 registry/incidents.jsonl), appends token use to registry/tokens.jsonl, and commits the step. On a plan
 usage limit it sleeps until the reset time it can parse (or --limit-wait-min) and retries the step.
+Before each cycle, while a tools/gpu-run job runs, no builder or referee task is ready and program.md,
+eval/VERSION and comms/rfc/ are unchanged since the last cycle commit, it polls every 60 s for up to
+--job-wait-min (logged as "job-wait <id> <minutes>"); --no-job-wait turns this off.
 
 After the plan it checks the cycle's health (failed or capped steps, incidents, tools/selftest.py,
 progress). If anything is wrong the supervisor role runs, writes comms/ops/, and decides: continue,
@@ -15,6 +18,7 @@ regenerates logbook/ (tools/runlog.py) and commits it.
 usage: python3 tools/cycle.py [--cycles N] [--plan lead:PLAN,builder,referee,lead:REVIEW]
                               [--task BD-ID --plan <role>] [--dry-run] [--no-commit] [--allow-dirty]
                               [--no-supervise] [--supervise "<what went wrong>"]
+                              [--job-wait-min 180] [--no-job-wait]
 exit codes: 0 done or stopped (STOP file), 3 still at a usage limit, 4 paused (supervisor or breaker).
 Create a file named STOP in the repo root to stop after the current step.
 Human-owned file (agents can't edit it).
@@ -77,6 +81,8 @@ RETRY_NOTE = ("Your previous attempt was cut off by a usage limit; its partial c
               "(git show --stat HEAD). Continue the same task. ")
 LIMIT_RE = re.compile(r"hit your (?:\w+ )?limit|usage limit|session limit|weekly limit|rate.?limit", re.I)
 RESET_RE = re.compile(r"resets?\s+(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)?", re.I)
+CYCLE_COMMIT_RE = r"^\[[0-9]{8}-[0-9]{6}-(c[0-9]+|s)\]"  # git --grep -E for "[<cycle>][<step>] ..." commits
+WAKE_PATHS = ("program.md", "eval/VERSION", "comms/rfc/")  # human input that ends a job wait
 
 
 def now():
@@ -243,6 +249,65 @@ def job_owner(path, t0):
             continue
         return d.name, owner
     return None
+
+
+def live_job():
+    """Id of a detached tools/gpu-run job that is still running (live pid, no exit_code), or None."""
+    for d in sorted((ROOT / "runs/jobs").glob("*/")):
+        try:
+            pid = int((d / "pid").read_text().strip())
+        except (OSError, ValueError):
+            continue
+        if pid <= 0 or (d / "exit_code").exists():
+            continue
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            continue
+        except PermissionError:
+            pass  # alive, another user's process
+        return d.name
+    return None
+
+
+def nothing_ready():
+    """True when bd lists no ready builder or referee task (claimed in_progress beads don't count).
+    Any bd failure counts as work ready, so the cycle runs."""
+    for role in ("builder", "referee"):
+        try:
+            p = subprocess.run(["bd", "ready", "-l", f"role:{role}", "--json"], cwd=ROOT, capture_output=True,
+                               text=True, timeout=60)
+            if p.returncode != 0 or json.loads(p.stdout or "null") != []:
+                return False
+        except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError):
+            return False
+    return True
+
+
+def inputs_changed():
+    """True when program.md, eval/VERSION or comms/rfc/ changed since the last cycle commit (or there is none)."""
+    last = git("log", "-1", "--format=%H", "--extended-regexp", f"--grep={CYCLE_COMMIT_RE}").stdout.strip()
+    if not last:
+        return True
+    return bool(git("diff", "--name-only", last, "--", *WAKE_PATHS).stdout.strip()
+                or git("ls-files", "--others", "--exclude-standard", "--", *WAKE_PATHS).stdout.strip())
+
+
+def job_wait(args):
+    """While a gpu-run job is live, no builder or referee task is ready and no human input changed, poll every
+    60 s for up to --job-wait-min instead of running a cycle that can only note the job is still running.
+    Returns (job id, minutes waited), or None when it didn't wait."""
+    job, t0 = None, time.time()
+    deadline = t0 + args.job_wait_min * 60
+    while time.time() < deadline and not STOP.exists():
+        cur = live_job()
+        if not cur or inputs_changed() or not nothing_ready():
+            break
+        if not job:
+            print(f"job {cur} is running and no task is ready; waiting up to {args.job_wait_min} min", flush=True)
+        job = cur
+        time.sleep(min(60, max(deadline - time.time(), 0)))
+    return (job, round((time.time() - t0) / 60)) if job else None
 
 
 def enforce(role, cycle_id, base, before, t0):
@@ -592,6 +657,9 @@ def main(argv=None):
     ap.add_argument("--allow-api-key", action="store_true")
     ap.add_argument("--no-supervise", action="store_true", help="skip the health check and supervisor step")
     ap.add_argument("--supervise", metavar="PROBLEM", help="only run the supervisor on this problem text")
+    ap.add_argument("--job-wait-min", type=int, default=180,
+                    help="max minutes to wait before a cycle while a gpu-run job runs and no task is ready")
+    ap.add_argument("--no-job-wait", action="store_true", help="never wait for a running gpu-run job")
     args = ap.parse_args(argv)
     plan = [s.strip() for s in args.plan.split(",") if s.strip()]
     if args.task and (len(plan) != 1 or plan[0].startswith("lead")):
@@ -608,8 +676,15 @@ def main(argv=None):
             write_logbook(cycle_id, args)
             return 4 if verdict["action"] == "pause" else 0
         for c in range(1, args.cycles + 1):
+            waited = None if args.dry_run or args.no_job_wait else job_wait(args)
             cycle_id = f"{dt.datetime.now():%Y%m%d-%H%M%S}-c{c}"
             event("cycle_start", cycle=cycle_id, plan=plan)
+            if waited:
+                event("job_wait", cycle=cycle_id, job=waited[0], minutes=waited[1])
+                if not args.no_commit:  # uncommitted, the first step's enforce() would revert it as an incident
+                    with (ROOT / "logbook/RUN_HISTORY.md").open("a") as fh:
+                        fh.write(f"job-wait {waited[0]} {waited[1]}\n")
+                    commit(cycle_id, "logbook", f"job-wait {waited[0]} {waited[1]}")
             records, outcome = [], 0
             for step in plan:
                 if STOP.exists():
