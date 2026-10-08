@@ -21,4 +21,6 @@ Countable candidate runs until e2: run from a detached release worktree (playboo
 pcb-yr5 worked). Once a `cd` into the worktree persists, relative writes land in the worktree copy, so use
 absolute main-tree paths for scoreboard/ and runs/ copies before `git worktree remove --force`.
 Scripted since pcb-7cf: playbook score-candidate-release + scoreboard/tools/report_candidate.py --eval-root
-(cwd-safe; byte-identical to the yr5 report).
+(cwd-safe; byte-identical to the yr5 report). Since pcb-o7f the whole flow is scoreboard/tools/score_release.py
+(--dry-run first; --report-only to add notes; ids are id@vN per ADR-0004). Hand scoring cost 61-69 turns and
+hit the turn cap three times, so don't hand-run the steps unless the script fails.
