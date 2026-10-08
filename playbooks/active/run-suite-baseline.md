@@ -40,7 +40,8 @@ verified_by: [pcb-hju]
 - [run-suite-baseline-11] (+1/-0) A Freerouting smoke run (about 17 min) exceeds one foreground Bash call
   (max 10 min). Start it with run_in_background, then keep the session busy with foreground waits:
   `timeout 570 bash -c 'until [ -f runs/eval/<id>/smoke/summary.json ]; do sleep 15; done'` (twice).
-  Do not end the session while it runs. Null (75 s) fits in the foreground.
+  Do not end the session while it runs: the run dies with it (pcb-260 lost a v5 smoke run at 5/14 boards).
+  tools/gpu-run cannot start eval/run_suite.py yet (ModuleNotFoundError: eval). Null (75 s) fits in the foreground.
 - [run-suite-baseline-12] (+1/-0) Since e1 (release commit in eval/RELEASES) any change to a tracked file
   under eval/ except VERSION/RELEASES, even a test or README line, makes publish label runs "informational
   (eval/ ... differs from release ...)". Scratch scripts go to runs/referee/, not eval/.

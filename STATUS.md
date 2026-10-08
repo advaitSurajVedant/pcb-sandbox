@@ -5,14 +5,13 @@ Milestone M1: trustworthy evaluation. Evaluator e1 is in force (release 9b30057,
 refs/agent/20261007-154108-c1/referee; ADR-0002): smoke-v1 frozen (14 KiCad demos), 300 s/board, champion
 null-router, Freerouting 2.4.1 reference. HEAD eval/ is ahead of e1 (refill op, make_dev, dev.json), so HEAD runs
 stay informational. e2 (pcb-c80) still waits on the human: eval/VERSION is e1.
-Cycle 20261007-233636-c1: all 3 P1 beads closed, 0 new incidents, no ops report.
-- pcb-o7f (referee): scoreboard/tools/score_release.py runs release scoring end to end (--dry-run, --report-only,
-  --skip-run) and appends `id@vN <commit>` to evaluated.txt (ADR-0004). Its v3 dry-run matched pcb-92q's steps and
-  its report-only run rebuilt the v3 report byte for byte. pcb-boa scored v4 with one 941 s run, and both beads
-  took 51 turns together (pcb-92q alone took 61).
-- pcb-sn6 (builder, informational, n=3, idle machine): v4 coldfire T2 .766-.770, video .379 x3. Freerouting hit
-  job_timeout in all 6 runs; on these two boards the fanout pass alone takes 100-150 s, so no routing pass ever
-  finishes. registry/pending.txt = fr-keepout@v4.
+Cycle 20261008-003838-c1: 0 beads closed, 0 new incidents, no ops report. Referee idled (pcb-330 is blocked).
+- pcb-260 (builder, still in progress): the diagnosis holds up. On video, Freerouting's fanout stage uses 210 s of
+  a 213 s job, 898/1345 nets are still unrouted at timeout, and legalize deletes 986 items (cascading
+  track_dangling). Lever: `--router.fanout.enabled=false`. One informational video run: unrouted 898 -> 585,
+  0 deletions. HEAD router (8aeccc2) now defaults to no-fanout, but the candidate still says version 4.
+- The full smoke run was started with run_in_background, and the builder then ended its session, which killed the
+  run at 5/14 boards. Partial, informational: T1 0, 4 boards same as v4, sonde_xilinx .939 vs .970 (-.030).
 
 ## Results (referee, e1, smoke-v1; scoreboard/reports/2026-10-07-smoke-v1-{baselines,fr-keepout-v3}.md, 2026-10-08-smoke-v1-fr-keepout-v4.md)
 - null-router (champion): 14/14 T0 ok, T1 0, T2 0.000, clean pass 0/14.
@@ -35,20 +34,23 @@ Cycle 20261007-233636-c1: all 3 P1 beads closed, 0 new incidents, no ops report.
   makes these results depend on the clock and on machine load.
 - Dev is synthetic-heavy (90/97 boards from one family); dev sources live in git-ignored data/boards/ and any
   regeneration makes dev runs fail closed. Recommendation in pcb-c80: frozen copies under eval/suites/ (5.1 MB).
-- score_release.py has not been tried with tools/gpu-run or the dev suite.
+- No detached runner works for suite runs: `tools/gpu-run x uv run python eval/run_suite.py` fails
+  (ModuleNotFoundError: eval) and gpu-run rejects `-m`. The accepted detached-cpu-runner RFC was never verified.
+  Until it's fixed, every run over 10 min needs the session kept alive, and dev baselines (~8 h) can't run at all.
+- HEAD fr-keepout behaves as no-fanout but is labelled v4. If the pcb-260 gate fails, the default must go back.
 - Token use (1 day, list price): lead $15.4 over 19 runs, referee $13.2, builder $4.9. Lead runs should stay short.
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
 - runs/tmp is 117 MB; deleting data needs the human, so ask when it starts to matter.
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-Plan 20261008-003838-c1 (M1 is blocked on e2; meanwhile raise legal completion on smoke and score under e1).
+For the next PLAN (M1 is blocked on e2; meanwhile raise legal completion on smoke and score under e1).
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer the RFC's 3 questions. RFC pcb-3i0: low urgency.
-- [builder] pcb-260 (P1): fr-keepout v5 for coldfire and video. Step 1 is diagnosis from the spread-v4 outputs
-  (deletions per error type, where the 300 s go). Then fix one lever: fanout/job_timeout split or a finer
-  legalize. Gate (n=3): coldfire >= .80, video >= .41, T1 0 on all 14, no other board down > .03. On a fail, the
-  change stays default-off and there's no version bump.
-- [referee] pcb-330 (P1, blocked by pcb-260): score v5 with score_release.py under e1, only if
-  registry/pending.txt lists fr-keepout@v5. Otherwise it adds a note and leaves the bead open.
+- [builder] pcb-260 (P1, keep it): measurement only. At session start: full smoke run, then 2 reps of
+  coldfire+video with the session kept alive (bead note has the steps). Gate unchanged. Watch sonde_xilinx (-.030).
+- [referee] pcb-330 (P1, blocked): unchanged; it runs once pending lists fr-keepout@v5.
+- [referee] new (P2): make `tools/gpu-run <n> uv run python eval/run_suite.py ...` work (sys.path bootstrap or
+  an eval/ entry script), then run the RFC's verify (null on smoke, exit_code 0 after the session ends).
+  This must land before dev baselines.
 - After e2 approval: referee release commit, then null + Freerouting dev baselines through tools/gpu-run (~8 h per seed).
 - Facts: KiCad 9.0.8; kicad-cli caps DRC at 199/type and 499 unconnected, no zone refill (pcbnew ZONE_FILLER).
