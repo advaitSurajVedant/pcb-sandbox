@@ -12,7 +12,7 @@ verified_by: [pcb-yr5, pcb-7cf]
   baselines: playbook run-suite-baseline.
 
 ## Steps
-- [score-candidate-release-15] (+6/-0) Steps 2-6 are one command since pcb-o7f (run from M with Bash
+- [score-candidate-release-15] (+7/-0) Steps 2-6 are one command since pcb-o7f (run from M with Bash
   run_in_background, since smoke takes about 16 min): `uv run python scoreboard/tools/score_release.py --spec
   router/candidates/<id>.json --suite smoke --candidate-version <N> --router-commit <h>`. Add `--dry-run` first
   (it prints the 14 steps and preflight_problems). The script appends `<id>@v<N> <h>` to evaluated.txt (ADR-0004)
@@ -74,17 +74,17 @@ verified_by: [pcb-yr5, pcb-7cf]
   runs/quarantine/<cycle>/. The run in runs/eval/<id>/<suite>/ survives. Back it up, recreate the worktree
   (step 2), restore router at the scored commit, cp the run in, then run score_release.py with the same args plus
   `--skip-run --notes <file> --check <quarantined json>`. Expect differing_keys ["notes"] only. Nothing reroutes.
-- [score-candidate-release-17] (+3/-0) router/ calls to eval.kicad_py run against the release eval/ (pcb-e4s: v7 op
+- [score-candidate-release-17] (+4/-0) router/ calls to eval.kicad_py run against the release eval/ (pcb-e4s: v7 op
   "refill" was HEAD-only, so 4 boards exited 1 and v7 was rejected). Before launch, check `rg -n 'kicad_py.run' router/`
   ops in `git show 1e396ba:eval/kicad_py.py`; the dry run misses this. If an op is missing, still score, and note it.
-- [score-candidate-release-18] (+2/-0) Launch bare (`tools/gpu-run ...` alone; a wrapped call dies in the sandbox, pid 16, pcb-6xe).
+- [score-candidate-release-18] (+3/-0) Launch bare (`tools/gpu-run ...` alone; a wrapped call dies in the sandbox, pid 16, pcb-6xe).
   Poll bare too: a chained `tools/gpu-run --status <id>` reports a live job as "killed" (pcb-aiy).
 - [score-candidate-release-19] (+0/-0) If the dry run gives preflight_problems "runs/wt/e1 already exists" and no score job
   is running, the builder may have left its e1 verification worktree there (pcb-jp6: created 04:06; `git -C runs/wt/e1
   status --porcelain` showed only untracked router/ and scripts/, with nothing under eval). Keep its outputs and free
   the path with `git worktree move runs/wt/e1 runs/wt/e1-<owner>-<tag>`, then repeat the dry run. Use --skip-run only
   for your own unfinished run.
-- [score-candidate-release-20] (+0/-0) If the in-session `--report-only --notes` call fails at step "worktree" with
+- [score-candidate-release-20] (+1/-0) If the in-session `--report-only --notes` call fails at step "worktree" with
   "could not create directory of '.git/worktrees/e1': Read-only file system" (pcb-ubg, 2026-10-08), the Bash sandbox
   has .git read-only. Run the same args as a bare `tools/gpu-run <name>-notes uv run python eval/jobs/score_release.py
   ... --report-only --notes <file> --check <pre-notes copy of the json>`. It takes about 1 s, so wait_job.py returns
