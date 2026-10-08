@@ -1,0 +1,37 @@
+"""v17 (pcb-bi3): connection extraction from DRC unconnected_items and the grid A* on the synth-L2-1 N4 case."""
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from router.fr_keepout import fallback
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_connections_takes_net_from_either_item():
+    rep = {"unconnected_items": [
+        {"items": [{"description": "Track [N4] on B.Cu, length 4.9 mm", "uuid": "a"},
+                   {"description": "PTH pad 1 [N4] of U10", "uuid": "b"}]},
+        {"items": [{"description": "Zone [GND] on F.Cu", "uuid": "c"}]},
+        {"items": [{"description": "Pad 1 of U1", "uuid": "d"}, {"description": "Pad 2 [X] of U2", "uuid": "e"}]},
+    ]}
+    got = fallback.connections(rep)
+    assert got[0] == ("N4", "a", "b")
+    assert len(got) == 1 or got[1][0] == "X"
+
+
+def test_gridroute_connects_n4(tmp_path):
+    src = ROOT / "runs/builder/bi3/v16.kicad_pcb"
+    if not src.exists():
+        pytest.skip("v16 routed synth-L2-1 not in this checkout")
+    from eval import drc, metrics
+    inp = ROOT / "runs/builder/bi3/input.kicad_pcb"
+    r = drc.run(src, rules_from=inp, severity_overrides=metrics.POLICY, return_report=True)
+    net, ua, ub = fallback.connections(r["report"])[0]
+    out = tmp_path / "o.kicad_pcb"
+    p = subprocess.run(["/usr/bin/python3", str(fallback.GRIDROUTE), str(src), str(out), net, ua, ub,
+                        "0.15", "0.15", "0.3", "30"], capture_output=True, text=True)
+    assert json.loads(p.stdout.splitlines()[-1])["ok"]
+    assert out.exists()

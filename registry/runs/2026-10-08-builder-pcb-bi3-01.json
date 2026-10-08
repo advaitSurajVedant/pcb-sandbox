@@ -1,0 +1,29 @@
+{
+ "run_id": "2026-10-08-builder-pcb-bi3-01",
+ "role": "builder",
+ "task": "pcb-bi3",
+ "hypothesis": "connections Freerouting leaves unrouted (synth-L2-1 N4 U10-1->U7-2, pi-interface 4 pairs) are reachable: a grid A* over other-net copper as obstacles connects them, kept only when (shorts, unconnected, errors) improves, with no time added on bms-c1",
+ "config": {
+  "candidate": "router/candidates/fr-keepout.json",
+  "spec_version": 17,
+  "change": "router/fr_keepout/fallback.py + gridroute.py (KiCad python), called after stitch in __main__ (--no-fallback = v16)"
+ },
+ "findings": [
+  "Freerouting cannot route N4 even with every other wire protected and only N4 in the network (0.4 s, 1 unrouted), with all wires free, or with each other net unprotected in turn: it is Freerouting's own failure, not a blocked board (the corner pad U10-1 is open).",
+  "A 0.1 mm two-layer grid A* finds a 20-segment path in 0.2 s; DRC (0,0,0)."
+ ],
+ "dataset": "informational, main-tree run of python -m router.fr_keepout (300 s budget, seed 0) on dev boards, not a worktree/Referee run",
+ "seeds": [0],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "outputs": ["runs/builder/bi3/e2e/*/log.json", "runs/builder/bi3/e2e/*/routed.kicad_pcb"],
+ "informational_metrics": {
+  "synth-L2-1": "DRC (shorts, unconnected, errors) (0,1,0) -> (0,0,0); log shows fallback N4 accepted; total 12 s",
+  "pi-interface": "(0,4,0) -> (0,0,0) after 4 accepted connections (+5V x2, BOOT, RESET); first attempt used the board minimum clearance and added 7 clearance errors, fixed by taking the netclass clearance (gridroute.py)",
+  "bms-c1": "fallback skipped for time, identical to v16 (57 unconnected), total 272.8 s (v16 273)",
+  "view_screen": "(0,0,0) before and after, 21.3 s",
+  "xy-limit": "(0,0,0) before and after, 7.1 s",
+  "not run": "blade-ph-idc-adapter, sensor_smd, chainlinkBuddyTDisplay (T2 1.0 under v16; the pass is a no-op with 0 unconnected)"
+ },
+ "caveat": "a bms-c1 gain needs time: the pass ends 27 s before the budget and v16 already spends 273 s there. Next: make the pass cheaper (skip the DRC per trial, batch several connections per refill) or give it the time stitch uses.",
+ "status": "confirmed (informational; the Referee's dev rescore decides)"
+}

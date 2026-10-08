@@ -1,1 +1,1 @@
-{"cycle": "20261008-120745-c1", "action": "continue", "retry_step": "", "reason": "lead:PLAN hit 41/40 after its beads, STATUS and handoff were written (it investigated pcb-2rk by hand); builder, referee and REVIEW all succeeded, nothing in_progress", "human": ""}
+{"cycle": "20261008-131356-c1", "action": "continue", "retry_step": "", "reason": "referee hit 61/60 after closing pcb-zxo (RELEASES line + scoring in one step forced a relabel republish; already fixed in playbook cut-evaluator-release-4); nothing in_progress or running", "human": ""}

@@ -17,11 +17,12 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import keepout, legalize, reroute, stitch, stub
+from router.fr_keepout import fallback, keepout, legalize, reroute, stitch, stub
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
 STUB_MARGIN_S = 8.0
+FALLBACK_MARGIN_S = 27.0  # v17: the grid A* pass ends 27 s before the budget (bms-c1 v16 took 273 s of 300)
 # v5 lever (pcb-260): Freerouting fanout stage off (it took 100-210 s of the ~205 s job on coldfire/video).
 # `--fanout` on the command line restores v4 behaviour.
 NO_FANOUT = True
@@ -29,6 +30,7 @@ NO_FANOUT = True
 REROUTE = True
 # v12: the reroute pass gets this much less than the remaining budget (video ended at 280 s of 300 in v11).
 REROUTE_MARGIN_S = 20.0
+FALLBACK = True  # v17 (pcb-bi3): grid A* for connections still unconnected at the end; `--no-fallback` = v16
 STITCH = True  # v16 (pcb-kpn): same-net zone fills joined by through vias; `--no-stitch` = v15
 
 
@@ -110,6 +112,11 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                     info["stitch"] = stitch.stitch(out, work / "input.kicad_pcb", t0 + budget_s - STUB_MARGIN_S, work)
                 except Exception as e:  # the stitch pass is optional: never lose the routed board to it
                     info["stitch"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+            if FALLBACK and budget_s - (time.monotonic() - t0) >= fallback.MIN_S + FALLBACK_MARGIN_S:
+                try:
+                    info["fallback"] = fallback.fallback(out, work / "input.kicad_pcb", t0 + budget_s - FALLBACK_MARGIN_S)
+                except Exception as e:  # optional pass: never lose the routed board to it
+                    info["fallback"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
         else:
             info["legalize"] = "skipped (time)"
     else:
@@ -130,6 +137,9 @@ if __name__ == "__main__":
     if "--no-stitch" in a:
         a.remove("--no-stitch")
         STITCH = False
+    if "--no-fallback" in a:
+        a.remove("--no-fallback")
+        FALLBACK = False
     if "--fanout" in a:
         a.remove("--fanout")
         NO_FANOUT = False

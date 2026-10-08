@@ -20,6 +20,8 @@ metadata:
   (an awk filter in the pipe needs approval).
 - `bd update <id> --notes` REPLACES the notes. To add a note, use `--append-notes`. Use separate Bash calls for
   pgrep and bd, because chained commands with `;` and `$?` need approval.
+- Process substitution `<(...)` is blocked. To find a job without an exit_code, compare `ls -la runs/jobs/` with
+  `ls runs/jobs/*/exit_code` by eye.
 
 **Why:** these cost turns in cycle 20261007-154108-c1.
 **How to apply:** use them when you need to verify something by hand during a supervise run. See [[failure-patterns]] in kb/supervisor/INDEX.md.

@@ -11,7 +11,7 @@ verified_by: [pcb-ahp, pcb-7dt]
 ## Steps
 - [cut-evaluator-release-2] (+1/-0) Preflight: `git diff --stat <approved commit> HEAD -- eval/` must list only eval/VERSION (the human's commit) and `git status --short eval/` must be empty. Any other eval/ change since approval needs its own RFC.
 - [cut-evaluator-release-3] (+1/-0) Score-neutral edits only: `EVALUATOR = "eN"` in eval/metrics.py; eval/PROTOCOL.md header, §1 (approved commit, RFC, what eN adds, previous release kept in RELEASES), §8 evaluator, §4 suites with sha256, §9 known limits; eval/README.md status line. Never touch frozen manifests (smoke.json keeps "evaluator": "e1", make_smoke.py too).
-- [cut-evaluator-release-4] (+1/-0) The driver commits the step; that commit is the release commit. The eval/RELEASES line `eN <release commit> <approved commit> <RFC>` goes in a later step (RELEASES is ignored by the tree check).
+- [cut-evaluator-release-4] (+1/-0) The driver commits the step; that commit is the release commit. The eval/RELEASES line `eN <release commit> <approved commit> <RFC>` goes in a later step (RELEASES is ignored by the tree check). Make that step RELEASES-only, before any scoring step: in pcb-zxo the line plus a scoring job in one step made the job publish "informational", needed a relabel republish and hit max turns.
 
 ## Verify
 - [cut-evaluator-release-5] (+1/-0) `tools/q uv run pytest -q eval` exit 0 (155 tests, 119 s for e2; 160 tests, 119 s for e3).
