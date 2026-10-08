@@ -191,6 +191,9 @@ metadata:
   boards (video, coldfire) cannot promote. On dev-v1 (n 97), with 0 losses a candidate needs >= 4 T0-T3 wins
   ((1-k/97)^97 < .025). Stack wins against the unchanged champion (2026-10-08, pcb-p23, RFC dev-saturation-cond3).
   The human accepted that RFC (rule A: >= 1 T0..T3 win, 0 losses) but it counts only once released (ADR-0006).
+  When a published promote rests on a noise-sized win (v16: bms-c1 +.0072 at 273/300 s), accept the §6 result if
+  the pending rule would still promote without that win. Don't rerun dev (REVIEW c38). Then update the release
+  RFC's rescore list to the new champion.
 - An accepted RFC that changes eval/ is NOT a release: eval/VERSION is human-owned and PROTOCOL says every change
   bumps the version. Flow: referee writes it (no VERSION/RELEASES edits) -> lead files a release RFC in REVIEW
   with the step commit -> human sets VERSION -> referee adds RELEASES line. Order publishes under the old release

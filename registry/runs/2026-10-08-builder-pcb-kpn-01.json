@@ -1,0 +1,37 @@
+{
+ "run_id": "2026-10-08-builder-pcb-kpn-01",
+ "role": "builder",
+ "task": "pcb-kpn",
+ "hypothesis": "view_screen's 2 unconnected items are same-net GND zone fills (B.Cu island vs B.Cu, B.Cu vs F.Cu) that Freerouting cannot join; one through via per fill-overlap piece, kept only when (shorts, unconnected, errors) improves, completes the net (T2 .933 -> 1.0) without regressing the other 7 boards",
+ "config": {
+  "candidate": "router/candidates/fr-keepout.json",
+  "spec_version": 16,
+  "change": "router/fr_keepout/stitch.py, called after stub_starved (--no-stitch = v15)"
+ },
+ "step1_unconnected_view_screen_v15": [
+  {"net": "GND", "a": "Zone on B.Cu", "b": "Zone on B.Cu", "note": "two B.Cu fill islands; DRC pos is the zone origin (120,120), not informative"},
+  {"net": "GND", "a": "Zone on B.Cu", "b": "Zone on F.Cu", "note": "unstitched F.Cu fill; 8 existing vias are all signal nets"}
+ ],
+ "dataset": "dev-v1: 7 GitHub boards + synth-L2-1, e2 release e31730f worktree, spec runs/builder/fr-keepout-wip.json",
+ "seeds": [0],
+ "budget": {"wall_s": 3000, "gpu_h": 0},
+ "outputs": [
+  "runs/builder/v16-view_screen.jsonl", "runs/builder/v16-pi-interface.jsonl", "runs/builder/v16-xy-limit.jsonl",
+  "runs/builder/v16-blade-ph-idc-adapter.jsonl", "runs/builder/v16-sensor_smd.jsonl",
+  "runs/builder/v16-chainlinkBuddyTDisplay.jsonl", "runs/builder/v16-synth-L2-1.jsonl", "runs/builder/v16-bms-c1.jsonl"
+ ],
+ "informational_metrics": {
+  "per_board_T0_T1_T2_T3_v16_vs_v15": {
+   "view_screen": "ok,0,1.0,0 vs ok,0,.933,0",
+   "bms-c1": "ok,0,.863,1 vs ok,0,.856,1 (3 vias kept of 12 tried, runtime 273 s vs 239 s)",
+   "pi-interface": "ok,0,.6,0 vs same",
+   "xy-limit": "ok,0,1.0,0 vs same",
+   "blade-ph-idc-adapter": "ok,0,1.0,0 vs same",
+   "sensor_smd": "ok,0,1.0,0 vs same",
+   "chainlinkBuddyTDisplay": "ok,0,1.0,0 vs same",
+   "synth-L2-1": "ok,0,1.0,0 vs same"
+  },
+  "bug_found": "first bms-c1 run: refill timed out inside stitch and killed the candidate (exit 1). Fixed: per-trial try/except, trial start only if 1.5x last trial duration fits before the deadline, whole pass wrapped in try in __main__."
+ },
+ "status": "confirmed (informational; the Referee's dev rescore decides)"
+}

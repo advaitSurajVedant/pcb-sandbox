@@ -31,3 +31,7 @@ verify: under e3, the canaries pass 17/17, the suite_sha256 values match the fro
   match e2 per board apart from known time-limited boards, and the v15 vs v13 dev decision is published
   as countable.
 rollback: revert the release commit and set eval/VERSION back to "e2". The e2 reports and champions.json stay valid.
+update (lead REVIEW, cycle 20261008-120745-c1): fr-keepout v16 promoted over v13 under e2 (4-92-1, report
+  scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v16.md). The current promote no longer waits on rule A. With option 1,
+  the rescore becomes FR + v16 on dev and smoke (4 jobs, about 70 min). v13 and v15 are no longer needed. Rule A still
+  matters: with v16 as champion, dev has only 3 boards of headroom, and the e2 rule needs 4 wins.
