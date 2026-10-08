@@ -1,0 +1,135 @@
+{
+ "run_id": "2026-10-08-builder-v13-dev-gh-01",
+ "role": "builder",
+ "task": "pcb-b5e",
+ "hypothesis": "fr-keepout v13 has no T0 failure, T1>0 or runtime >270 s on the 7 GitHub dev-v1 boards plus synth L0/L1/L2 (PROTOCOL 6 condition 1 risk check)",
+ "commit": "8c73c0c",
+ "config": {
+  "candidate": "router/candidates/fr-keepout.json",
+  "spec_version": 13,
+  "flags": "--skip-gate"
+ },
+ "dataset": "eval/suites/dev.json (10 boards)",
+ "seeds": [
+  0
+ ],
+ "budget": {
+  "wall_s": 1800,
+  "gpu_h": 0
+ },
+ "used": {
+  "wall_s": 370,
+  "gpu_h": 0
+ },
+ "outputs": [
+  "runs/builder/dev-gh-v13/"
+ ],
+ "informational_metrics": {
+  "rows": [
+   {
+    "board": "LibreSolar__bms-c1__bms-c1__6e9938",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.856,
+    "unconnected": 60,
+    "T3": 1,
+    "runtime_s": 237.824
+   },
+   {
+    "board": "opulo-inc__lumenpnp__blade-ph-idc-adapter__33b689",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "unconnected": 0,
+    "T3": 0,
+    "runtime_s": 4.17
+   },
+   {
+    "board": "opulo-inc__lumenpnp__pi-interface__548176",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.1,
+    "unconnected": 9,
+    "T3": 2,
+    "runtime_s": 15.742
+   },
+   {
+    "board": "opulo-inc__lumenpnp__xy-limit__804daf",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.875,
+    "unconnected": 1,
+    "T3": 0,
+    "runtime_s": 13.789
+   },
+   {
+    "board": "scottbez1__smartknob__view_screen__b865c8",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.933,
+    "unconnected": 2,
+    "T3": 0,
+    "runtime_s": 16.142
+   },
+   {
+    "board": "scottbez1__splitflap__sensor_smd__7b9970",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "unconnected": 0,
+    "T3": 0,
+    "runtime_s": 4.621
+   },
+   {
+    "board": "scottbez1__splitflap__chainlinkBuddyTDisplay__09c071",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "unconnected": 0,
+    "T3": 0,
+    "runtime_s": 20.75
+   },
+   {
+    "board": "synth-L0-1",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "unconnected": 0,
+    "T3": 0,
+    "runtime_s": 4.17
+   },
+   {
+    "board": "synth-L1-1",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "unconnected": 0,
+    "T3": 0,
+    "runtime_s": 4.172
+   },
+   {
+    "board": "synth-L2-1",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.929,
+    "unconnected": 1,
+    "T3": 0,
+    "runtime_s": 9.229
+   }
+  ],
+  "boards_at_risk": [],
+  "max_runtime_s": 237.824,
+  "notes": "No T0 false, no T1>0. Max runtime 237.8 s (bms-c1): 62 s under the 300 s cap, 32 s under 270. bms-c1 T2 .856, 60 unconnected, T3=1 track_dangling; pi-interface T2 .1, T3=2: incomplete but legal, not rejection conditions. No v14."
+ },
+ "status": "done"
+}
