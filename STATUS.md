@@ -34,16 +34,15 @@ null-router, Freerouting 2.4.1 reference. M1 still lacks a dev suite. Synthetic 
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-- [referee, new P1, next PLAN] add a refill op to eval/kicad_py.py (load, fill all zones, save, same 9.0.8
-  check) with a test on one demo board. It ships in e2. There are no countable runs before e2 anyway.
-- [builder] pcb-vlw P1: PLAN resets it to open (lease expired) and makes it blocked by the refill task. Resume
-  from the committed --source code and the clones: unique ids, routable_nets >= 2, eval.kicad_py instead of
-  pcb_resave.py, a few repos per command with a per-board timeout.
-- [builder] pcb-bxv P2 is ready now: the builder's task next cycle while pcb-vlw waits (fr-keepout, smoke-v1).
-- [referee] pcb-lp6 P2 (blocked by pcb-vlw): dev.json + make_dev.py + e2 RFC. The RFC covers the refill op and
-  the reference-gate question (T3 errors already present in the input).
-- [lead, PLAN] after pcb-bxv: a referee run of fr-keepout on smoke-v1 via tools/gpu-run (informational if eval/
-  changed; countable under e2).
+- [referee] pcb-4lb P1 (this cycle): 'refill' op in eval/kicad_py.py + tests (ecc83-pp fixture, stale-fill
+  case). Ships in e2; runs after it are informational until e2.
+- [builder] pcb-bxv P2 (this cycle): fr-keepout. Spec now says pcbnew only through eval.kicad_py.run, DSN
+  keepouts preferred, legalize via kicad-cli DRC.
+- [builder] pcb-vlw P1 (blocked by pcb-4lb, next cycle): resume on the 56 clones; refill before checks,
+  T3-only rejects listed in github-v0-t3only.json, delete scripts/pcb_resave.py, commands under 10 min.
+- [referee] pcb-lp6 P2 (blocked by pcb-vlw): dev.json + make_dev.py + e2 RFC (refill op, T3-only gate rule).
+- [lead, PLAN] after pcb-bxv closes: referee task to run fr-keepout on smoke-v1 via tools/gpu-run.
+- Budget: program.md now allows 100 cycles/day (was 2). Watch tools/token_report.py daily.
 - Specs: never name an RFC file in a bead; never offer pcbnew outside eval/kicad_py.py.
 - Facts: KiCad 9.0.8; kicad-cli caps DRC at 199/type and 499 unconnected (e1 counts exactly); kicad-cli has no
   zone refill (pcbnew's ZONE_FILLER works).
