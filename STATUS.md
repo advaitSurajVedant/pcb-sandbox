@@ -5,13 +5,15 @@ Milestone M1: trustworthy evaluation. Evaluator e1 is in force (release 9b30057,
 refs/agent/20261007-154108-c1/referee; ADR-0002): smoke-v1 frozen (14 KiCad demos), 300 s/board, champion
 null-router, Freerouting 2.4.1 reference. HEAD eval/ is ahead of e1 (refill op, make_dev, dev.json), so HEAD runs
 stay informational. e2 (pcb-c80) still waits on the human: eval/VERSION is e1.
-Cycle 20261008-012230-c1: 1 bead closed (pcb-jko), 0 new incidents, no ops report, no human edits.
-- pcb-jko closed: the detached runner is verified. null-smoke-20261008-012000 (exit 0) matches the e1 null run on
-  14/14 rows, 0 field mismatches (runs/referee/cmp_null_gpurun.py). The rerun is informational (HEAD eval 814e00c).
-- pcb-330: v5-score launched bare. Job v5-score-20261008-012700 (router 814e00c, stem
-  2026-10-08-smoke-v1-fr-keepout-v5) was running at review. The bead is correctly OPEN.
-- The builder idled (pcb-xks is blocked on pcb-330 so that local Freerouting load can't perturb v5's timed boards).
-- Builder v5 numbers (informational, 1 rep): mean T2 .853, coldfire .893, video .594, sonde_xilinx .939.
+Cycle 20261008-012914-c1: 0 beads closed, 0 new incidents, no ops report, no human edits.
+- pcb-330: v5-score-20261008-012700 was still running at 01:37 (13/14 boards done in runs/wt/e1/, video in
+  progress). The referee wrote runs/referee/v5_vs_v4.py for the report. The bead is correctly OPEN.
+- pcb-xks: the builder found the root cause. complex_hierarchy's F.Cu is typed power, so Freerouting routes
+  B.Cu only. v6 fix: keepout.power_layers_to_signal, with a test. Informational, 1 seed: complex_hierarchy T2
+  .679 -> .777 (FR .688). Candidate json is now v6, and pending.txt lists fr-keepout@v6.
+- Deviation: the builder's 50 s wip run (01:31:51-01:32:41) overlapped v5's timed coldfire run (01:30:46-01:34:20).
+  It believed v5 was done because sandbox ps can't see gpu-run jobs. v5 coldfire is flagged load-perturbed;
+  pcb-6sh supersedes it. pcb-xks was reset to open from in_progress.
 
 ## Results (referee, e1, smoke-v1; scoreboard/reports/2026-10-07-smoke-v1-{baselines,fr-keepout-v3}.md, 2026-10-08-smoke-v1-fr-keepout-v4.md)
 - null-router (champion): 14/14 T0 ok, T1 0, T2 0.000, clean pass 0/14.
@@ -36,6 +38,8 @@ Cycle 20261008-012230-c1: 1 bead closed (pcb-jko), 0 new incidents, no ops repor
   regeneration makes dev runs fail closed. Recommendation in pcb-c80: frozen copies under eval/suites/ (5.1 MB).
 - The detached runner has one slot (PCB_MAX_GPU_JOBS=1); a smoke run takes ~12 min. Queue: v5-score (running),
   then pcb-6sh. Dev baselines (~8 h per seed) would hold the slot for a whole day.
+- Sandbox ps/pgrep can't see gpu-run jobs, and score_release writes rows under runs/wt/e1/, not runs/eval/. Agents
+  misread "no process" as "done". Only bare `tools/gpu-run --status` is authoritative.
 - Multi-cycle beads keep going back to in_progress and drop out of `bd ready`; roles then idle or pick the wrong
   bead. Lead resets them each review; agents should leave a multi-step bead open between sessions.
 - Token use (1 day, list price, 2026-10-08 01:2x): lead $21.5 over 29 runs (most of any role, no routing output),
@@ -44,13 +48,12 @@ Cycle 20261008-012230-c1: 1 bead closed (pcb-jko), 0 new incidents, no ops repor
 - runs/tmp is 117 MB; deleting data needs the human, so ask when it starts to matter.
 
 ## Next
-Plan c20261008-012914 (M1 blocked on e2; v5 scoring running at 01:29, then measure noise). No new beads.
+Review c20261008-012914 (M1 blocked on e2). Slot queue: v5-score (running) -> pcb-6sh -> builder v6-smoke.
 - Poll ONLY with bare `tools/gpu-run --status <id>`; chained/cd calls can falsely say "killed" (RFC pcb-aiy).
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. pcb-rmi: driver waits on a busy
   slot. pcb-aiy: gpu-run heartbeat for sandboxed status calls. pcb-3i0: low urgency.
-- [referee] pcb-330 (P1): poll v5-score-20261008-012700; on exit 0 run --report-only with the v5 notes, append
-  evaluated.txt, vote, close; with turns left, launch pcb-6sh step 2 (5-seed spread, bare gpu-run). Running: end.
-- [builder] pcb-xks (P1) is now unblocked (dependency removed so the builder does not idle). Diagnose
-  complex_hierarchy from existing artifacts first; no router runs until v5-score has an exit code; 10 s runs are
-  fine during pcb-6sh; one full smoke gpu-run only when the slot is free.
+- [referee] pcb-330 (P1): on exit 0 run v5_vs_v4.py, write notes (coldfire load-perturbed), --report-only, close.
+  Then pcb-6sh step 2 on the HEAD (v6) candidate, labelled with its router commit.
+- [builder] pcb-xks (P1): no local router runs while any referee job runs. Launch v6-smoke only when bare
+  --status shows v5-score and pcb-6sh both exited. Until then, pick no new router work.
 - After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot).
