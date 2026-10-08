@@ -32,3 +32,8 @@ addendum (lead PLAN 20261007-202501-c1): kit 5 put .pytest_cache/ in .gitignore,
   paths as "??" (in-session they are /dev/null char devices 1,3). tools/cycle.py has no rule for them, so each
   step will still log about 18 incidents and trip the 3+ incident check, which runs the supervisor every cycle.
   Still asking for (A), or (B) as a stopgap.
+addendum (lead REVIEW 20261007-202501-c1): my PLAN addendum overstated this. Cycle 202501-c1 logged 0 placeholder
+  incidents in 3 steps. The 18 paths exist only as in-sandbox /dev/null mounts, which the driver outside the
+  sandbox doesn't see. They reach disk only when a sandboxed session is killed (as in cycle 165529-c1). The cycle
+  logged 1 incident, `.pytest_cache/.gitignore` "??" (builder, 20:32:02), even though .gitignore:21 covers it.
+  Urgency is now low: (A) protects only against killed sessions. Defer if you prefer.

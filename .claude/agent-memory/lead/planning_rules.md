@@ -24,7 +24,9 @@ metadata:
   `git -C runs/wt/e1 restore --source=master --worktree -- router` (a path restore, so no one reads it as a
   "branch checkout"; run_suite's dirty check covers eval/ only).
 - After a kit upgrade (`human: upgrade sandbox kit`), check `git status --porcelain` before assuming it settled an
-  open RFC. Kit 5 fixed .pytest_cache but not the 18 sandbox stubs. Kit 5's `pcb inbox` also lists `[human]` lines
+  open RFC, but don't predict incidents from in-session `git status`: the 18 "??" stubs are in-sandbox /dev/null
+  mounts that the driver doesn't see (0 stub incidents in cycle 202501-c1). Count real rows in
+  registry/incidents.jsonl instead. Kit 5's `pcb inbox` also lists `[human]` lines
   in STATUS Next, so put any request for the human there.
 - Write areas bind referee steps too: the referee can't pop registry/pending.txt (builder-owned); it records
   progress in scoreboard/evaluated.txt. Check write areas before naming a file in a spec.
@@ -41,7 +43,9 @@ metadata:
   (`bd show` each ready one): pcb-bxv carried the same "pcbnew in /usr/bin/python3" line a cycle later.
   Router code may use pcbnew only via eval.kicad_py.run; board edits = s-expression edits.
 - Bulk data jobs in scripts/ can't use tools/gpu-run, and the 90-min step timeout kills a session with no
-  handoff and no token record. Specs must say: batches under 10 min, append results as you go, a per-item timeout.
+  handoff and no token record. Specs must say: batches under 10 min, append results as you go, a per-item timeout,
+  and run each batch in the FOREGROUND (one per call). In cycle 202501-c1 the builder started batches 2-9 with &
+  at the end of its step, they died with it, and the task looked "in progress" with an empty log.
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
