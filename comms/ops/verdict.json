@@ -1,1 +1,1 @@
-{"cycle": "20261008-082736-c1", "action": "continue", "retry_step": "", "reason": "referee hit 61/60 after publishing FR dev and v13 dev plus unplanned extras (notes job, score_release.py edit); nothing in_progress or running, smoke preflight clean, pcb-8a7 already scoped to smoke only", "human": ""}
+{"cycle": "20261008-120745-c1", "action": "continue", "retry_step": "", "reason": "lead:PLAN hit 41/40 after its beads, STATUS and handoff were written (it investigated pcb-2rk by hand); builder, referee and REVIEW all succeeded, nothing in_progress", "human": ""}
