@@ -13,6 +13,10 @@ commit of cycle 20261008-074121-c1 = release commit). Its RELEASES line is added
 publish.status says "no release commit recorded for e2" and nothing counts. e1 and e2 results are never compared
 (compare._SAME includes evaluator), so the champion must be re-scored under e2. Procedure: playbook
 cut-evaluator-release. Don't publish anything as eN from a tree that differs from eN's release commit.
+Next release (pcb-alb, 2026-10-08): master eval/ carries the ADR-0006 dominance rule and is not yet released. Run
+meta "evaluator" comes from the constant metrics.EVALUATOR, not from VERSION, and publish requires VERSION's first
+token == that name. So a new release name needs EVALUATOR bumped in the release commit, and old rows become
+"not comparable".
 
 **Why:** the human approved a specific tree; tests and README count as part of it, so even a harmless test fix
 silently downgrades every later result to informational.

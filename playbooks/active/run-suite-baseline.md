@@ -16,9 +16,9 @@ verified_by: [pcb-hju]
 - [run-suite-baseline-3] (+0/-0) Run in the background, one suite run at a time (runs share runs/canaries/):
   `tools/q uv run python -m eval.run_suite eval/baselines/null.json smoke` (about 75 s incl. the gate), then
   `tools/q uv run python -m eval.run_suite eval/baselines/freerouting.json smoke` (up to 300 s per board).
-- [run-suite-baseline-4] (+3/-0) Publish: `uv run python -m eval.baselines.publish runs/eval/<id>/smoke/summary.json`
+- [run-suite-baseline-4] (+4/-0) Publish: `uv run python -m eval.baselines.publish runs/eval/<id>/smoke/summary.json`
   -> scoreboard/baselines/<id>-<suite_version>.json with a status ("e1" or "informational (<why>)").
-- [run-suite-baseline-5] (+1/-0) Compare A against B: `python3 -m eval.compare runs/eval/<A>/smoke/summary.json
+- [run-suite-baseline-5] (+2/-0) Compare A against B: `python3 -m eval.compare runs/eval/<A>/smoke/summary.json
   runs/eval/<B>/smoke/summary.json` (decision JSON; smoke never promotes).
 - [run-suite-baseline-14] (+0/-0) Scoring a candidate (worktree when HEAD eval/ differs from the release, copy
   back, §8 report with scoreboard/tools/report_candidate.py): follow playbook score-candidate-release.
@@ -30,7 +30,7 @@ verified_by: [pcb-hju]
   -> scoreboard/baselines/<id>-dev-v1.split.json. Back up an older run dir before rerunning (`mv` it aside).
 
 ## Verify
-- [run-suite-baseline-6] (+3/-0) summary.json meta: canary_gate {total 17, flagged 17, false_positives []},
+- [run-suite-baseline-6] (+4/-0) summary.json meta: canary_gate {total 17, flagged 17, false_positives []},
   eval_commit without "+dirty", suite_sha256 equal to `sha256sum eval/suites/smoke.json`, no `subset`.
   null-router on smoke-v1: n 14, T0_failures 0, total_T1 0, mean_T2 0.0, mean_T3 0.0.
 
@@ -51,7 +51,7 @@ verified_by: [pcb-hju]
 - [run-suite-baseline-12] (+1/-0) Since e1 (release commit in eval/RELEASES) any change to a tracked file
   under eval/ except VERSION/RELEASES, even a test or README line, makes publish label runs "informational
   (eval/ ... differs from release ...)". Scratch scripts go to runs/referee/, not eval/.
-- [run-suite-baseline-13] (+1/-0) Reproducibility check against an earlier published run: per-board tiers and
+- [run-suite-baseline-13] (+2/-0) Reproducibility check against an earlier published run: per-board tiers and
   flags (skip runtime/paths), clean-pass set, input sha256. Freerouting differs run to run on stickhub T3
   and time-limited kit-dev-coldfire only (pcb-m9f); anything else is a finding.
 - [run-suite-baseline-16] (+0/-0) An uncommitted eval/RELEASES (or VERSION) line makes run_suite record

@@ -83,7 +83,8 @@ Checked conditions (all reported):
 1. T0 true and T1 = 0 on every board for A;
 2. lower 95% bound of (A - B) in mean T2 >= -0.005 and in clean-pass rate >= -0.005;
 3. the interval for T2 or clean-pass lies above 0, or the interval for T3 lies below 0; or A and B tie on
-   T0..T3 on every board and A wins more boards than it loses (on T4/T5);
+   T0..T3 on every board and A wins more boards than it loses (on T4/T5); or A loses no board on T0..T3 and
+   wins at least one board on T0..T3 (ADR-0006; reported as `dominates_t0_t3`);
 4. no board that B passes clean on every seed (this suite and the regression list) is not clean for A;
 5. same evaluator, suite (name and sha256), budget, hardware and KiCad version for A and B.
 Decision: condition 5 fails -> inconclusive ("not comparable", rerun). All hold on a `dev` suite -> promote;

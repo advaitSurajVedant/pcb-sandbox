@@ -123,10 +123,72 @@ def test_equal_t0_t3_then_t5_majority_promotes():
 
 
 def test_t5_majority_does_not_count_if_t0_t3_differ():
+    # A loses one board on T3, so neither the T5 majority nor dominance (ADR-0006) gives condition 3.
+    A = [row("b00", T3=2, clean=False)] + boards(20, wl=1.0)[1:]
+    B = [row("b00", T3=1, clean=False)] + [row(f"b{i:02d}", wl=1.2) for i in range(1, 20)]
+    d = compare.decide(A, B, META, META, "dev")
+    assert not d["dominates_t0_t3"]
+    assert not d["conditions"]["3_improves"] and d["decision"] == "inconclusive"
+
+
+def test_one_t3_win_with_t5_majority_now_promotes_by_dominance():
+    # The pre-ADR-0006 fixture of the test above: one T3 win, no T0..T3 loss -> condition 3 via dominance.
     A = [row("b00", T3=1, clean=False)] + boards(20, wl=1.0)[1:]
     B = [row("b00", T3=2, clean=False)] + [row(f"b{i:02d}", wl=1.2) for i in range(1, 20)]
     d = compare.decide(A, B, META, META, "dev")
-    assert not d["conditions"]["3_improves"] and d["decision"] == "inconclusive"
+    assert d["dominates_t0_t3"] and d["conditions"]["3_improves"] and d["decision"] == "promote"
+
+
+def dev_v1_like(t2_loss=False, n=97, runtime_losses=58):
+    """3 T2 wins on n boards (B below 1.0 there), optional 1 T2 loss on a board B does not pass clean,
+    A slower by > 10% on `runtime_losses` boards (T5 losses), the rest tied: the v15-vs-v13 dev-v1 shape."""
+    A, B = [], []
+    for i in range(n):
+        k = f"b{i:02d}"
+        rt_a = 5.6 if 3 <= i < 3 + runtime_losses else 5.0
+        if i in (0, 1, 2):
+            A.append(row(k, rt=rt_a))
+            B.append(row(k, T2=(0.1, 0.875, 0.9)[i], clean=False))
+        elif t2_loss and i == 3:
+            A.append(row(k, T2=0.8, clean=False, rt=rt_a))
+            B.append(row(k, T2=0.9, clean=False))
+        else:
+            A.append(row(k, rt=rt_a))
+            B.append(row(k))
+    return A, B
+
+
+def test_three_t2_wins_no_t0_t3_loss_on_97_boards_promotes_on_dev():
+    A, B = dev_v1_like()
+    d = compare.decide(A, B, META, META, "dev")
+    assert d["bootstrap"]["T2"]["lo"] == 0.0 and d["bootstrap"]["clean_pass"]["lo"] == 0.0  # not "better"
+    assert d["per_tier"]["T2"] == {"win": 3, "loss": 0} and d["per_tier"]["T5_runtime_s"]["loss"] == 58
+    assert d["dominates_t0_t3"] and d["conditions"]["3_improves"]
+    assert d["decision"] == "promote" and d["losses"] == 58
+
+
+def test_three_t2_wins_plus_one_t2_loss_does_not_pass_by_dominance():
+    A, B = dev_v1_like(t2_loss=True)
+    d = compare.decide(A, B, META, META, "dev")
+    assert d["per_tier"]["T2"] == {"win": 3, "loss": 1}
+    assert not d["dominates_t0_t3"] and not d["conditions"]["3_improves"] and d["decision"] == "inconclusive"
+
+
+def test_all_t0_t3_ties_still_use_the_t4_t5_majority():
+    A, B = boards(20, wl=1.0), boards(20, wl=1.2)
+    d = compare.decide(A, B, META, META, "dev")
+    assert not d["dominates_t0_t3"] and d["conditions"]["3_improves"] and d["decision"] == "promote"
+    A = boards(8, wl=1.0) + [row(f"b{i:02d}", wl=1.4) for i in range(8, 20)]
+    d = compare.decide(A, B, META, META, "dev")
+    assert d["wins"] == 8 and d["losses"] == 12
+    assert not d["dominates_t0_t3"] and not d["conditions"]["3_improves"] and d["decision"] == "inconclusive"
+
+
+def test_dominance_on_smoke_never_promotes():
+    A, B = dev_v1_like(n=14, runtime_losses=5)
+    d = compare.decide(A, B, META, META, "smoke")
+    assert d["dominates_t0_t3"] and all(d["conditions"].values())
+    assert d["decision"] == "inconclusive" and "dev" in d["reason"]
 
 
 def test_identical_runs_are_inconclusive():

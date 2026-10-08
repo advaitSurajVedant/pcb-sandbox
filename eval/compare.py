@@ -162,11 +162,14 @@ def decide(rows_a: list[dict], rows_b: list[dict], meta_a: dict, meta_b: dict, s
     bc, b2, b3 = boot["clean_pass"], boot["T2"], boot["T3"]
     better = bool((b2["lo"] is not None and b2["lo"] > 0) or (bc["lo"] is not None and bc["lo"] > 0)
                   or (b3["hi"] is not None and b3["hi"] < 0))
+    # ADR-0006 (option A): A loses no board on T0..T3 and wins at least one board on T0..T3.
+    t03 = [by_tier.get(t, {"win": 0, "loss": 0}) for t in ("T0", "T1", "T2", "T3")]
+    dominates = sum(t["loss"] for t in t03) == 0 and sum(t["win"] for t in t03) >= 1
     cond = {
         "1_integrity_and_no_shorts": all(va[k]["T0"] and va[k]["T1"] == 0 for k in boards),
         "2_not_worse": bool(b2["lo"] is not None and b2["lo"] >= -GATE_EPS
                             and bc["lo"] is not None and bc["lo"] >= -GATE_EPS),
-        "3_improves": better or (tied_t0_t3 and wlt["win"] > wlt["loss"]),
+        "3_improves": better or dominates or (tied_t0_t3 and wlt["win"] > wlt["loss"]),
         "4_no_regression": not regressed and not reg_missing,
         "5_same_conditions": not mismatch,
     }
@@ -185,7 +188,7 @@ def decide(rows_a: list[dict], rows_b: list[dict], meta_a: dict, meta_b: dict, s
         decision, reason = "inconclusive", "failed " + ", ".join(c for c, ok in cond.items() if not ok)
     return {"champion": meta_b.get("candidate"), "candidate": meta_a.get("candidate"), "suite_role": suite_role,
             "wins": wlt["win"], "losses": wlt["loss"], "ties": wlt["tie"], "per_tier": by_tier,
-            "bootstrap": boot, "conditions": cond, "regressed_boards": regressed + reg_missing,
+            "bootstrap": boot, "conditions": cond, "dominates_t0_t3": dominates, "regressed_boards": regressed + reg_missing,
             "mismatch": mismatch, "decision": decision, "reason": reason, "per_board": per_board,
             "params": {"T2_TOL": T2_TOL, "T5_REL_TOL": T5_REL_TOL, "RUNTIME_REL_TOL": RUNTIME_REL_TOL,
                        "GATE_EPS": GATE_EPS, "N_BOOT": N_BOOT, "SEED": SEED, "CONF": CONF}}
