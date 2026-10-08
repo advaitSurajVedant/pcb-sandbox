@@ -43,11 +43,12 @@ e2 (reference only):
 - router/ imports pcbnew (gridroute.py, now 9.0.8-checked) without an ADR until pcb-7sc is decided.
 - One runner slot; busy slot exits 75. Seeds are inert; noise comes from the wall-clock cutoff.
 
-## Next (for PLAN)
+## Next (PLAN c20261008-144927; one ready task per role)
+- [builder] pcb-p60 (P0): v19 = v18 + netclass track width, floor max(board min, 0.1 mm), for fallback, stub
+  and clamp paths. Informational runs on pi-interface, synth-L2-1, bms-c1, view_screen, xy-limit; width_scan
+  must list no board.
+- [referee] pcb-zwy (P0, now): compare_reports.py with a width part; score_release moves an old dir itself and
+  takes --notes. Order after it: pcb-rvb (score v19 on dev-v1 e3 vs v16, gated on pcb-p60 closed), then pcb-2rk.
 - [human] pcb-7sc (router pcbnew: A amend ADR-0002, lead recommends) and evaluator-track-width-check (lead
   supports option 1, e4). If both are accepted: ADR-0007, then referee cuts e4 and rescores v16.
-- [builder] pcb-p60 (P1): v19 = v18 + netclass track width (floor max(board min, 0.1 mm)) in the fallback;
-  verify with runs/referee/width_scan.py on dev targets pi-interface, synth-L2-1, bms-c1.
-- [referee] score v19 (not v17/v18) on dev-v1 with the width scan; promote only after pcb-7sc. Put pcb-zwy
-  before pcb-2rk: it saves turns on every scoring step.
-- Then: smoke rescore of the new champion, FR 2.4.1 dev under e3, pcb-2rk audit, dev-v2 data beads.
+- Later: smoke rescore of the new champion, FR 2.4.1 dev under e3, dev-v2 data beads (ADR-0006 B).
