@@ -4,7 +4,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [gpu-run detached eval](gpu_run_detached_eval.md) — launch bare (pid<1000 = dead); eval/ only; new id per rerun; .git read-only: notes via gpu-run
 - [bd claim vs plan](bd_claim_vs_plan.md) — --claim order != plan/slot order (either way); check STATUS Next, switch claims
 - [Bash permission check](bash_permission_check.md) — $var, $(...), env-prefix, for, awk $1, sleep refused headless; scripts in runs/referee
-- [e1 release freeze](e1_release_freeze.md) — eval/ frozen at 9b30057; countable runs from a release worktree; playbook score-candidate-release
+- [release freeze](e1_release_freeze.md) — e1 9b30057, e2 cut in pcb-ahp (RELEASES line via pcb-lx6); release worktree runs; playbooks cut-evaluator-release, score-candidate-release
 - [Concurrent cycle runs](concurrent_cycle_runs.md) — tools/pcb cycles run referees in this tree; check bd/sessions before resuming
 - [Freerouting/KiCad round trip](freerouting_kicad_roundtrip.md) — resave drops fields, random uuids for added props, job_timeout grace, SES moves fps, DSN layers
 - [kicad-cli DRC quirks](kicad_cli_drc_quirks.md) — report caps 199/499, silent re-netting, stored fills, inert exclusions, dangling=warning

@@ -1,6 +1,6 @@
 # eval/ (referee-owned)
 Evaluation harness: drc.py, integrity.py, metrics.py, compare.py, run_suite.py, canaries/, suites/, baselines/, tests/.
-Evaluator e1 is in force (eval/VERSION, human-owned; release commit in eval/RELEASES; rules in PROTOCOL.md).
+Evaluator e2 is in force (eval/VERSION, human-owned; release commit in eval/RELEASES; rules in PROTOCOL.md).
 A run counts only if its eval/ tree equals the release commit's (`eval/baselines/publish.py` status).
 
 **Zone fills:** kicad-cli 9.0.8 DRC uses the zone fills stored in the file and does not refill them
