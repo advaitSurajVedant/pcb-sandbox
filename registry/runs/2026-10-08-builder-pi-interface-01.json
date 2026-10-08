@@ -1,0 +1,28 @@
+{
+ "run_id": "2026-10-08-builder-pi-interface-01",
+ "role": "builder",
+ "task": "pcb-axb",
+ "hypothesis": "The pi-interface T2 .1 under fr-keepout v13 comes from a general router cause (lost connections after Freerouting, gate rejection or evaluator pruning) that a v14 change can fix",
+ "commit": "bb87c98",
+ "config": {
+  "candidate": "router/candidates/fr-keepout.json",
+  "spec_version": 13,
+  "flags": "--skip-gate"
+ },
+ "dataset": "eval/suites/dev.json: pi-interface, xy-limit, view_screen (one board per call)",
+ "seeds": [0],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 60, "gpu_h": 0},
+ "outputs": ["runs/builder/pi-interface-v13/", "scripts/pi_drc.py", "scripts/pi_zone.py"],
+ "informational_metrics": {
+  "pi-interface": {
+   "T2": 0.1, "T3": 2,
+   "cause": "(c) evaluator strips the GND fill: starved_thermal at J1 pad 6 (35.56,25.4), 2 errors (F.Cu, B.Cu). Freerouting routed 10/10 in pass 1 (candidate.log fr_final unrouted 0), so (a) is excluded. The final board holds 2 segments, none near pad 6, yet the error stays. The same error appears when the UNROUTED input board is refilled (kicad_py refill, then scripts/pi_drc.py), so the router's copper does not cause it. clear_starved (legalize.py:181) deleted 7 SES items over 3 rounds with no effect; reroute gate (reroute.py:47) rejects every round (score [0,1e9,2]), correct per the v13 rule, so (b) loses nothing it could keep. The human reference refilled has no starved_thermal; the zone settings are identical (thermal_gap 0.5, bridge 0.5), so the difference comes from reference copper, not zone rules. I did not isolate which reference copper.",
+   "general_fix": "none found: no router decision changes the outcome when the empty board already starves"
+  },
+  "xy-limit": "T2 .875, 1 unconnected (J2 pad 2 to SW2 pad 1, Y_SIG). Freerouting reported 0 unrouted, then legalize deleted 4 items over 3 passes (candidate.log legalize history); the second Freerouting pass still leaves 1. Legalize loss, not a gate or pruning issue; not examined further.",
+  "view_screen": "T2 .933, 2 unconnected: GND zone pieces on F.Cu/B.Cu not joined (no stitching via). Freerouting itself reports 1 unrouted (fr_final) and cannot join zones. Candidate lead: a stitching via; not tried.",
+  "notes": "No v14. No code change in router/."
+ },
+ "status": "done"
+}
