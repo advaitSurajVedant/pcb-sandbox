@@ -50,7 +50,8 @@ metadata:
   the slot an explicit order across roles, or the builder's reps starve the referee's job.
   The same holds for `tools/gpu-run --status`: chained (`;`, `&&`) or cd-prefixed, it runs sandboxed, kill -0
   can't see the host pid, and it falsely prints "killed or crashed". Found PLAN 20261008-010844: I almost planned a
-  relaunch. Always poll with a bare standalone call before believing a job died (RFC pcb-aiy).
+  relaunch. Always poll with a bare standalone call before believing a job died (RFC pcb-aiy). The failure is
+  one-sided: a cd-chained call said "running" correctly in REVIEW 20261008-012230. Trust "running", re-check "killed".
   A bead left in_progress across cycles is hidden from `bd ready`, so the builder idles even when the spec has an
   in-flight step (c20261008-010844: compare skipped). For multi-cycle beads, `bd update <id> --status open` at the
   end of PLAN/REVIEW so `bd ready --claim` returns it. It happened again with pcb-jko (referee, c20261008-011633), so
