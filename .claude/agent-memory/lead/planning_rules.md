@@ -47,6 +47,9 @@ metadata:
   The same holds for `tools/gpu-run --status`: chained (`;`, `&&`) or cd-prefixed, it runs sandboxed, kill -0
   can't see the host pid, and it falsely prints "killed or crashed". Found PLAN 20261008-010844: I almost planned a
   relaunch. Always poll with a bare standalone call before believing a job died (RFC pcb-aiy).
+  A bead left in_progress across cycles is hidden from `bd ready`, so the builder idles even when the spec has an
+  in-flight step (c20261008-010844: compare skipped). For multi-cycle beads, `bd update <id> --status open` at the
+  end of PLAN/REVIEW so `bd ready --claim` returns it. While running, out.log stays empty: progress = results.jsonl rows.
 
 - Never offer pcbnew in a spec outside eval/kicad_py.py (ADR-0002); if an op is missing, give the referee a
   task to add it first. Found 2026-10-07: my pcb-vlw spec said "or pcbnew via /usr/bin/python3" and the
