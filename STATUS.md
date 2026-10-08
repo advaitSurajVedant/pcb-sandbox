@@ -42,15 +42,15 @@ Cycle 20261008-015258-c1: 0 beads closed (pcb-xks closed in PLAN, superseded), 0
   the slot is busy are the main waste: RFC pcb-rmi.
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
 
-## Next (PLAN c20261008-015258, reviewed)
-Slot queue: pcb-6sh v5-seeds (running, ~02:40) -> referee v6-score (pcb-8tu). Builder v6-wip run cancelled;
-pcb-xks closed as superseded (v6 done; its regression check is pcb-8tu).
+## Next (PLAN c20261008-020142)
+No new input since REVIEW c22 (no handoffs, program.md and eval/VERSION unchanged), so no new beads: the queue stands.
+Slot: pcb-6sh v5-seeds running (02:02 bare poll, 3/10 rows, ends ~02:40), then referee v6-score (pcb-8tu).
 - Poll ONLY with bare `tools/gpu-run --status <id>`; chained/cd calls can falsely say "killed" (RFC pcb-aiy).
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. pcb-kak, pcb-rmi, pcb-aiy, pcb-3i0 open.
-- [referee] pcb-6sh: on exit, write the spread report and close; then pcb-8tu in the same step: launch
-  score_release for v6 (router c2bf1ad) via bare gpu-run and wait in-step so scoreboard writes survive (pcb-kak).
-- [builder] pcb-q5i (P1): biggest T2 lever on smoke. Starved thermals make the evaluator strip a whole zone fill
-  on carte_test, interf_u, complex_hierarchy, mixer: ~110 connections (~+.05 mean T2). Diagnose from files while
-  v5-seeds runs (no router/ edits, no KiCad/FR processes until bare --status shows exit); then fix, submit v7.
+- [builder] pcb-q5i (P1, ~110 connections, ~+.05 mean T2): step 1 now = file diagnosis of the starved thermals on
+  carte_test, interf_u, complex_hierarchy, multichannel_mixer, written to a run card. Step 2 = router/ fix and
+  KiCad/FR runs, only after a bare --status shows v5-seeds exited. Submit v7. No gpu-run.
+- [referee] pcb-6sh: wait IN-STEP for the exit (python sleep loop, playbook bullet 14), write the spread report,
+  close. Then pcb-8tu (v6 at c2bf1ad), only if >=35 min of wall clock remain, waiting in-step (pcb-kak).
 - Later: video (.595) is time-bound (FR leaves 582/1458 unrouted at ~214 s); stickhub loses 30 to mask bridges.
 - After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot).
