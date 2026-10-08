@@ -1,0 +1,8 @@
+{"run_id": "2026-10-07-builder-fr-keepout-01", "role": "builder", "task": "pcb-bxv",
+ "hypothesis": "DSN keepouts over netless copper text/graphics remove Freerouting's T1 shorts on carte_test without losing completion",
+ "commit": "see git log for router/fr_keepout", "config": {"router": "fr-keepout", "margin_mm": 0.35, "legalize_passes": 3},
+ "dataset": "eval/suites/smoke.json (3 of 14 boards)", "seeds": [0], "budget": {"wall_s": 300, "gpu_h": 0},
+ "used": {"wall_s": 22, "gpu_h": 0}, "outputs": ["router/fr_keepout/", "router/candidates/fr-keepout.json"],
+ "informational_metrics": {"carte_test": {"T0": true, "T1": 0, "T2": 0.542, "T3": 96, "baseline": {"T1": 2, "T2": 0.537, "T3": 101}},
+  "ecc83-pp": {"T0": true, "T1": 0, "T2": 1.0, "T3": 0}, "test_pads_inside_pads": {"T0": true, "T1": 0, "T2": 1.0, "T3": 0}},
+ "status": "done"}

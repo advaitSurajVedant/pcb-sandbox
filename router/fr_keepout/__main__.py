@@ -1,0 +1,79 @@
+"""fr-keepout: Freerouting that sees netless copper (DSN keepouts) + a legalize pass.
+
+CLI: python -m router.fr_keepout <input.kicad_pcb> <output.kicad_pcb> <budget_s> <seed>
+Same budget split and one Freerouting thread as eval.baselines.freerouting (its plan()); the DSN export, SES
+import and refill go through eval.kicad_py. The legalize pass uses the time left after import (DRC runs are
+short; if less than LEGALIZE_MIN_S remain it is skipped and the fact is reported). Prints one JSON line.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from eval import kicad_py, sexpr
+from eval.baselines import freerouting as base
+from router.fr_keepout import keepout, legalize
+
+LEGALIZE_MIN_S = 20.0
+
+
+def route(inp, out, budget_s: float, seed: int = 0) -> dict:
+    t0 = time.monotonic()
+    inp, out = Path(inp).resolve(), Path(out).resolve()
+    work = out.parent / "fr-work"
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+    board = work / "board.kicad_pcb"
+    shutil.copyfile(inp, board)
+    for ext in (".kicad_pro", ".kicad_dru"):
+        if inp.with_suffix(ext).exists():
+            shutil.copyfile(inp.with_suffix(ext), board.with_suffix(ext))
+    info: dict = {"router": "fr-keepout", "threads": base.THREADS, "seed": seed, "budget_s": budget_s}
+    dsn, ses = work / "board.dsn", work / "board.ses"
+    kicad_py.run("export-dsn", board, dsn)
+    items = keepout.netless_items(sexpr.parse_file(inp))
+    dsn.write_text(keepout.patch_dsn(dsn.read_text(), items))
+    info["keepouts"] = len(items)
+    left, job_timeout = base.plan(budget_s, time.monotonic() - t0)
+    info["freerouting_cap_s"], info["job_timeout_s"] = round(left, 1), job_timeout
+    if job_timeout >= 5:
+        cmd = [str(base.FREEROUTING), "-de", str(dsn), "-do", str(ses), "-mt", str(base.THREADS),
+               f"--router.job_timeout={base._hms(job_timeout)}"]
+        with open(work / "freerouting.log", "w") as log:
+            try:
+                subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=left, cwd=work)
+                info["freerouting_exit"] = "ok"
+            except subprocess.TimeoutExpired:
+                info["freerouting_exit"] = "killed"
+        scores = base._SCORE.findall((work / "freerouting.log").read_text(errors="replace"))
+        if scores:
+            info["fr_final"] = {"score": float(scores[-1][0]), "unrouted": int(scores[-1][1]),
+                                "violations": int(scores[-1][2])}
+    if ses.exists() and ses.stat().st_size > 0:
+        res = kicad_py.run("import-ses", board, ses, out)
+        info["import"] = {k: v for k, v in res.items() if k != "ok"}
+        info["output"] = "routed"
+        if budget_s - (time.monotonic() - t0) >= LEGALIZE_MIN_S:
+            shutil.copyfile(inp, work / "input.kicad_pcb")
+            for ext in (".kicad_pro", ".kicad_dru"):
+                if inp.with_suffix(ext).exists():
+                    shutil.copyfile(inp.with_suffix(ext), work / f"input{ext}")
+            info["legalize"] = legalize.legalize(out, work / "input.kicad_pcb")
+        else:
+            info["legalize"] = "skipped (time)"
+    else:
+        kicad_py.run("resave", board, out)
+        info["output"] = "unrouted (no session)"
+    out.with_suffix(".kicad_prl").unlink(missing_ok=True)
+    info["total_s"] = round(time.monotonic() - t0, 2)
+    return info
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    print(json.dumps(route(a[0], a[1], float(a[2]), int(a[3]) if len(a) > 3 else 0)))
