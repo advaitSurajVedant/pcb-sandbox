@@ -23,9 +23,11 @@ the reports to runs/quarantine/<cycle>/ (RFC pcb-kak). The run in runs/eval/<id>
 about 5 turns): back up the run; `git worktree add --detach runs/wt/e1 1e396ba`; restore router at the router commit;
 cp the run into the worktree; score_release.py with the same args plus `--skip-run --notes N --check <quarantined json>`.
 The check should report differing_keys ["notes"] only. Poll `--status <id>` as its own Bash call: a chained poll
-right after launch falsely printed "killed" (RFC pcb-aiy).
+(`;` with other commands) falsely printed "killed" right after launch and again mid-run on 2026-10-08 (RFC pcb-aiy).
 
 **Why:** a gpu-run job dies with ModuleNotFoundError under `-m`-only entry points, and a rerun under the same id
 silently clobbers the countable run.
-**How to apply:** launch detached runs with a fresh id. Poll in a later turn or session. Never wait in a turn.
+**How to apply:** launch detached runs with a fresh id. For smoke score jobs (about 12 min), lead specs now ask for
+an in-step wait (`python3 runs/referee/wait_for.py runs/jobs/<id>/exit_code 540`, timeout 600000) so the writes land
+in the referee's own step and are not quarantined. For longer jobs, poll in a later session.
 See [[e1-release-freeze]], [[sandbox-pid-namespaces]].
