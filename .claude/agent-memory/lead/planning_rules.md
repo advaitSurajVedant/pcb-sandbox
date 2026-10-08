@@ -113,7 +113,8 @@ metadata:
 - run_suite and router/run_smoke.py write to runs/eval/<spec id>/<suite>/, so two runs of one candidate id
   overwrite each other. score_release also copies its run there. When a builder WIP run overlaps an unfinished
   referee scoring, have the builder copy the spec to runs/builder/<id>-wip.json with a new id (gpu-run only checks
-  that router/ and eval/ are committed; the spec path is free). Detached jobs that write outside runs/ lose those
+  that router/ and eval/ are committed; the spec path is free). Spell out the runs/ path in the spec: in c21 I gave
+  only the id, the builder wrote router/candidates/*-wip.json, and gpu-run refused (uncommitted). Detached jobs that write outside runs/ lose those
   writes when they finish in another role's step (v5-score, c20261008-012914, RFC pcb-kak).
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
