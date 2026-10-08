@@ -44,12 +44,16 @@ e2 (reference only):
   holds the v19 promote.
 - One runner slot; busy slot exits 75. Seeds are inert; noise comes from the wall-clock cutoff.
 
-## Next (REVIEW c20261008-155705; PLAN refines)
-- [referee] pcb-2rk (P1, reopened): finish the audit in 30 turns from the existing JSONs (notes hold the
-  scope). Output: report table + a builder bead for the harvest rules bug, if confirmed.
-- [builder] after pcb-2rk: fix the harvest rules carry-over in scripts/build_boardset.py and re-harvest the
-  34 rejected references (feeds dev-v2). Optional P2: batch GND island stitching for bms-c1 (v20).
+## Next (PLAN c20261008-164214)
+- [builder] pcb-ivc (P1): harvest bug found by the lead. process() takes .kicad_pro only from next to the
+  original (absent in KiCad 5 repos) and ignores the migrated runs/tmp/_upgraded/<bid>.kicad_pro. Fix: use
+  orig, else upgraded, else none (rules_source field) + test + 3-board check (PocketBeagle, operacake, OLIMEX
+  G1) in a scratch OUT. No gpu-run job, no data/ suite changes.
+- [referee] pcb-2rk (P1): fill the audit table from the existing JSONs, at most 3 runs (Fomu pro/nopro,
+  ulx3s nopro), append its numbers to pcb-ivc (no new bead), close. 30 turns.
 - [human] pcb-7sc (router pcbnew: A amend ADR-0002, lead recommends) and evaluator-track-width-check (lead
   supports option 1, e4). On pcb-7sc A: ADR-0007, then the referee promotes v19 on dev-v1.
-- Later: dev-v2 manifest + release RFC, smoke rescore of the new champion (gpu job, not in a cycle with
-  pcb-2rk board runs), FR 2.4.1 dev under e3, generator difficulty features (not density).
+- Next PLAN: re-harvest the 34 rejected references with pcb-ivc's fix (gpu job, builder) -> dev-v2 input.
+  Decide whether chainlinkBuddyTDisplay (accepted, no project file) needs a re-check.
+- Later: dev-v2 manifest + release RFC, bms-c1 batch GND island stitching (v20), smoke rescore of the
+  champion, FR 2.4.1 dev under e3, generator difficulty features (not density).
