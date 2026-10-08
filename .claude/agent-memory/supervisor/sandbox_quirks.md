@@ -6,7 +6,8 @@ metadata:
 ---
 - The guard hook blocks Write outside the repo, including $TMPDIR. For a throwaway check script, write it under
   runs/supervisor/, run it, then rm it. Bash heredocs or `python3 -c` with `{"` patterns are blocked as obfuscation,
-  and so are jq filters that use `$var` ("simple_expansion"). Use a script.
+  and so are jq filters that use `$var` ("simple_expansion"). So are shell `for d in ...; do "$d"` loops. Use a
+  script, or compare counts (`ls runs/jobs/*/exit_code | wc -l` against `ls -d runs/jobs/*/ | wc -l`).
 - Role transcripts are readable at ~/.claude/projects/-home-advait-pcb-sandbox/<session>.jsonl, even for a timed-out
   step whose session_id is null. Their timestamps are UTC (local time is UTC-7). Match on the first timestamp.
 - `git status` in the supervisor sandbox shows untracked .bashrc, .gitconfig, .mcp.json, .idea, .claude/commands,

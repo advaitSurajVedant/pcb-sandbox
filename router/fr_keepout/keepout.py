@@ -216,3 +216,19 @@ def strip_permissive_keepouts(text: str, polys) -> tuple[str, int]:
 
     pat = r'[ \t]*\(keepout\s+"[^"]*"\s*\(polygon\s+(?:"[^"]*"|\S+)\s+\d+\s+([-\d.\s]+)\)\s*\)[ \t]*\n?'
     return re.sub(pat, fix, text), n
+
+
+def power_layers_to_signal(text: str) -> tuple[str, int]:
+    """KiCad exports a copper layer typed "power" in the .kicad_pcb as (type power); Freerouting then treats it as
+    a plane and never routes on it (complex_hierarchy: F.Cu unused, 36 connections open). Make it a signal layer
+    unless the DSN really assigns a (plane ...) to it. Returns (text, layers changed)."""
+    import re
+    n = 0
+
+    def fix(m):
+        nonlocal n
+        if re.search(r"\(plane\s+\S+\s+\(polygon\s+" + re.escape(m.group(1)) + r"\s", text):
+            return m.group(0)
+        n += 1
+        return m.group(0).replace("(type power)", "(type signal)")
+    return re.sub(r"\(layer\s+(\S+)\s+\(type power\)", fix, text), n

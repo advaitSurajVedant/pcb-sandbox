@@ -14,6 +14,10 @@ The run_suite output dir is runs/eval/<spec id>/<suite>/. Rerunning a baseline s
 overwrites the raw e1 run there. For informational or verification reruns, use a copy of the spec with a new id
 (runs/referee/null-gpurun.json).
 
+The score_release job's out.log stays at 0 bytes for the whole run (about 16 min on smoke), because it prints only at
+the end. An empty log while the status says "running" is normal, not a hang. The job forwards argv unchanged, so
+the short `--report-only --notes` step can run in-session via scoreboard/tools/score_release.py directly.
+
 **Why:** a gpu-run job dies with ModuleNotFoundError under `-m`-only entry points, and a rerun under the same id
 silently clobbers the countable run.
 **How to apply:** launch detached runs with a fresh id. Poll in a later turn or session. Never wait in a turn.

@@ -44,6 +44,7 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     minima = keepout.board_minima(inp.with_suffix(".kicad_pro"))
     text, info["permissive_keepouts_removed"] = keepout.strip_permissive_keepouts(
         dsn.read_text(), keepout.permissive_zone_polygons(sexpr.parse_file(inp)))
+    text, info["power_layers_to_signal"] = keepout.power_layers_to_signal(text)
     dsn.write_text(keepout.clamp_dsn(keepout.patch_dsn(text, items), minima))
     info["minima"] = minima
     info["keepouts"] = len(items)

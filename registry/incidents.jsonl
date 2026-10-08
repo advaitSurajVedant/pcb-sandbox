@@ -52,3 +52,7 @@
 {"ts": "2026-10-07T18:51:57", "cycle": "20261007-183902-c1", "role": "referee", "path": ".pytest_cache/README.md", "git_status": "??", "action": "moved to runs/quarantine/20261007-183902-c1/.pytest_cache/README.md"}
 {"ts": "2026-10-07T18:51:57", "cycle": "20261007-183902-c1", "role": "referee", "path": ".pytest_cache/v/cache/nodeids", "git_status": "??", "action": "moved to runs/quarantine/20261007-183902-c1/.pytest_cache/v/cache/nodeids"}
 {"ts": "2026-10-07T20:32:02", "cycle": "20261007-202501-c1", "role": "builder", "path": ".pytest_cache/.gitignore", "git_status": "??", "action": "moved to runs/quarantine/20261007-202501-c1/.pytest_cache/.gitignore"}
+{"ts": "2026-10-08T01:38:59", "cycle": "20261008-012914-c1", "role": "lead", "path": "scoreboard/baselines/fr-keepout-smoke-v1.json", "git_status": " M", "action": "restored from HEAD"}
+{"ts": "2026-10-08T01:38:59", "cycle": "20261008-012914-c1", "role": "lead", "path": "scoreboard/evaluated.txt", "git_status": " M", "action": "restored from HEAD"}
+{"ts": "2026-10-08T01:38:59", "cycle": "20261008-012914-c1", "role": "lead", "path": "scoreboard/reports/2026-10-08-smoke-v1-fr-keepout-v5.json", "git_status": "??", "action": "moved to runs/quarantine/20261008-012914-c1/scoreboard/reports/2026-10-08-smoke-v1-fr-keepout-v5.json"}
+{"ts": "2026-10-08T01:38:59", "cycle": "20261008-012914-c1", "role": "lead", "path": "scoreboard/reports/2026-10-08-smoke-v1-fr-keepout-v5.md", "git_status": "??", "action": "moved to runs/quarantine/20261008-012914-c1/scoreboard/reports/2026-10-08-smoke-v1-fr-keepout-v5.md"}
