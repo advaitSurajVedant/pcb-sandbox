@@ -10,6 +10,7 @@ input's are placed there; one it does write is compared by integrity like the bo
 
 Output: runs/eval/<id>/<suite>/results.jsonl (one row per board and seed) and summary.json {meta, rows, aggregate}.
 CLI: python3 -m eval.run_suite <spec.json> <suite> [--boards id,id] [--skip-gate]   prints one JSON line
+     python3 eval/run_suite.py ...  is the same (tools/gpu-run starts scripts, not -m): run from the repo root.
 """
 from __future__ import annotations
 
@@ -20,11 +21,16 @@ import platform
 import shutil
 import signal
 import subprocess
+import sys
 import time
 from pathlib import Path
 
-from eval import compare, metrics
-from eval.suites import build
+if not __package__ and sys.path and Path(sys.path[0] or ".").resolve() == Path(__file__).resolve().parent:
+    # Run as a script: Python put eval/ first on sys.path; put the repo root there instead, as -m does from it.
+    sys.path[0] = str(Path(__file__).resolve().parent.parent)
+
+from eval import compare, metrics  # noqa: E402
+from eval.suites import build  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "runs" / "eval"
