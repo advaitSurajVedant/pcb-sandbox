@@ -1,0 +1,19 @@
+{
+ "run_id": "2026-10-08-builder-r9e-01",
+ "role": "builder",
+ "task": "pcb-r9e",
+ "hypothesis": "pi-interface J1 pad 6 starves because neighbours' clearances leave one thermal spoke; reference GND copper at the pad removes it, and a short same-net stub from the pad centre is a general rule",
+ "commit": "b795d18+worktree",
+ "config": {"candidate": "router/candidates/fr-keepout.json", "spec_version": 15, "scripts": ["scripts/r9e_diag.py", "scripts/r9e_gnd.py", "scripts/r9e_stub.py"]},
+ "dataset": "eval/suites/dev.json GitHub boards, one per call via runs/builder/fr-keepout-wip.json",
+ "seeds": [0],
+ "budget": {"wall_s": 2400, "gpu_h": 0},
+ "used": {"wall_s": 700, "gpu_h": 0},
+ "outputs": ["runs/builder/r9e_diag.json", "runs/builder/r9e_gnd.json", "runs/builder/r9e_stub.json", "router/fr_keepout/stub.py", "tests/test_stub.py"],
+ "informational_metrics": {
+  "cause": "Input + reference GND copper clears starved_thermal; +5V/BOOT/RESET copper does not. Only 2 of 25 GND items matter: the stub 35.56,25.4->36.449,25.4 and the next segment. A synthetic 0.9 mm stub at angle 0 (+x), width .25/.5/1.5, on F.Cu or B.Cu clears both layers; 90/180/270 do not.",
+  "pi-interface_T2": "0.100 -> 0.600 (stub kept on first try)",
+  "xy-limit_T2": 1.0, "bms-c1_T2": 0.856, "view_screen_T2": 0.933, "blade_sensor_chainlink_T2": 1.0,
+  "regressions_over_0.01": 0},
+ "status": "done"
+}
