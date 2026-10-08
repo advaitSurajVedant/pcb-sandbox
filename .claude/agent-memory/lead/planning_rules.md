@@ -25,6 +25,10 @@ metadata:
   the main repo, HEAD eval/): run in-session from `git worktree add --detach runs/wt/e1 <rel>` plus
   `git -C runs/wt/e1 restore --source=master --worktree -- router` (a path restore, so no one reads it as a
   "branch checkout"; run_suite's dirty check covers eval/ only).
+  The same goes for BUILDER specs: router code may call only kicad_py ops that the release has, and its check run
+  must use the release worktree. pcb-q5i (v7) called HEAD-only op "refill"; its HEAD numbers looked great, but the
+  referee rejected it under e1 (4 T0 errors), which cost a cycle. Say "verify from the e1 worktree" in every
+  builder spec while HEAD eval/ != release.
 - After a kit upgrade (`human: upgrade sandbox kit`), check `git status --porcelain` before assuming it settled an
   open RFC, but don't predict incidents from in-session `git status`: the 18 "??" stubs are in-sandbox /dev/null
   mounts that the driver doesn't see (0 stub incidents in cycle 202501-c1). Count real rows in
@@ -125,7 +129,9 @@ metadata:
 - In-step waits (python sleep loop on runs/jobs/<id>/exit_code) work: 0 reverts in c20261008-020142. But two waits
   in one referee step (38 + 12 min) used the whole step and left the bead unclosed: one job per referee step.
 - Builders skip a gated P1 bead for a P3 when they doubt the gate (q5i skipped 2 cycles). Once the gate opens,
-  write "GATE IS OPEN" with the exit_code evidence on the bead and say "do not check it again".
+  write "GATE IS OPEN" with the exit_code evidence on the bead and say "do not check it again". Better: rewrite the
+  description (`bd update -d`) without the gate, since a fresh agent reads the description before the notes (c024729).
+  Validated: after the rewrite in c024729 the builder did q5i in that same cycle.
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].

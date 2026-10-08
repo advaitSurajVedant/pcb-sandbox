@@ -1,5 +1,6 @@
 # supervisor knowledge base
 One line per entry: recurring failure → cause → fix that worked. Newest first.
+- 2026-10-08 turn_cap with subtype success fires on turns alone (cycle.py:401); seen 4+ times, all harmless → RFC turn-cap-only-when-unfinished; until it lands: check bd closed + report + exit_code + no in_progress, verdict continue.
 - 2026-10-08 referee error_max_turns 61/60 even after o7f → two beads in one step (finish one, then a full score_release with an in-step wait) → harmless if the report and evaluated.txt landed and nothing is in_progress or running; append a "do it first and alone" note, verdict continue.
 - 2026-10-08 incidents blamed on a role whose step can't have written them (scoreboard/ during lead:REVIEW) → a detached gpu-run job (score_release) finished mid-step; enforce() blames the current role and restores or quarantines the output → compare file mtimes with runs/jobs/*/exit_code; recovery is score_release --skip-run in a recreated runs/wt/e1 (see pcb-330); RFC pcb-kak; verdict continue.
 - 2026-10-07 referee turn_cap with success, bead left open+blocked → it found a blocker mid-task (synth nondeterminism) and filed a dep bead → harmless if the handoff is complete and nothing is in_progress; append a note to the bead with the remaining-work budget (`bd update --append-notes`, because --notes replaces), verdict continue.
