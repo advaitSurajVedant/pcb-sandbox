@@ -119,6 +119,8 @@ metadata:
   repeat; demand a pinned referee run before crediting a gain (v4's mixer gain was real, coldfire's was not).
   Measured (pcb-sn6 + pcb-boa): builder n=3 at idle was .766-.770, yet referee got .745, so the cross-run spread
   is at least .025. Idle repeats understate it, so set T2 gates at about .03 or more on those boards.
+  Read gate floors from the current champion_run summary rows (tiers.T2_legal_completion), not from memory: in
+  PLAN c36 I first wrote coldfire ".77" (v3 era); v13 smoke had .895.
 
 - Bash hook rejects `$VAR`/`$(...)` expansion ("Contains simple_expansion"), and that includes `for f in ..; do $f`
   loops: list the paths literally. Run bd create once per call with --silent and a single-quoted -d (no
@@ -180,6 +182,9 @@ metadata:
   The bash hook blocks `$(...)`/`$var`: run bd create, then bd dep add, as separate calls.
 - The builder can stack versions before the referee scores (v14 -> v15 in one cycle). Retarget the open scoring
   bead to the newest version that contains the older one: one dev job instead of two.
+- Before planning optimization on a board, check that the board is in the promoting suite (dev). Smoke-only
+  boards (video, coldfire) cannot promote. On dev-v1 (n 97), with 0 losses a candidate needs >= 4 T0-T3 wins
+  ((1-k/97)^97 < .025). Stack wins against the unchanged champion (2026-10-08, pcb-p23, RFC dev-saturation-cond3).
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].

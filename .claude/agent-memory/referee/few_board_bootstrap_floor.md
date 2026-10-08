@@ -1,0 +1,18 @@
+---
+name: few-board-bootstrap-floor
+description: Why a candidate that dominates the champion on T0-T3 but improves only 1-3 dev boards gets "inconclusive" (§6 condition 3), and how to explain it in reports
+metadata:
+  type: project
+---
+eval/compare.py condition 3_improves needs a bootstrap lo > 0 (T2 or clean pass), a T3 hi < 0, or a T0-T3 tie with
+more wins than losses. With k positive paired differences out of n=97 and none negative, the 2.5th percentile is
+exactly 0 while (1-k/97)^97 >= 0.025, so k <= 3 can never pass. Any T2 win also makes tied_t0_t3 false, and then T5
+runtime losses decide W-L. First seen with v15 vs v13 on dev (pcb-3t3, 2026-10-08): 3-58-36, T2 3-0, conditions 1, 2,
+4 and 5 hold, decision inconclusive. Lead bead pcb-p23 decides between batching about 4 or more board fixes per
+release and an RFC that changes §6.
+
+**Why:** single-board GitHub fixes are the builder's usual increment. Without this explanation, an "inconclusive"
+reads like a referee bug or a hidden regression.
+**How to apply:** when a candidate is inconclusive with zero T0-T3 losses, say so in the notes and close reason,
+and give the number of differing boards. Never relax §6 without an approved evaluator release. A candidate scored
+after v15 still compares against v13, which stays champion. Related: [[champion-run-lookup]], [[e1-release-freeze]].
