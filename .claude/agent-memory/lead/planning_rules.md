@@ -78,6 +78,9 @@ metadata:
   Beads filed by OTHER roles carry it too: referee-filed pcb-53v said "router-side pcbnew ZONE_FILLER subprocess"
   and my STATUS Next copied it (c24); caught in PLAN c25. Check every ready bead's text, not only mine. Under e1
   the only refill is inside import-ses, so the legal refill path is "edit the SES, rerun import-ses".
+  In every REVIEW of a builder close, run `rg -n "import pcbnew|/usr/bin/python3" router/`: v17 (pcb-bi3) shipped
+  gridroute.py with direct pcbnew + system numpy, I missed it in REVIEW c40 and caught it in PLAN c41 (RFC pcb-7sc,
+  promote held). Open-ended specs ("or a small grid A*") need "pcbnew only via eval.kicad_py" spelled out.
 - Bulk data jobs in scripts/ can't use tools/gpu-run, and the 90-min step timeout kills a session with no
   handoff and no token record. Specs must say: batches under 10 min, append results as you go, a per-item timeout,
   and run each batch in the FOREGROUND (one per call). In cycle 202501-c1 the builder started batches 2-9 with &
@@ -100,6 +103,10 @@ metadata:
   was luck), so a single-board win can come from an unrelated change. Builder specs that target such a board must
   name a mechanism (e.g. a fallback for leftover unrouted nets), and "done when" must include a handoff and run card
   even on a no-fix close (pcb-644 skipped both).
+  A computed rule-A promote can still rest on illegal copper the evaluator can't see: v17's pi-interface win was
+  0 mm tracks (board min width 0, so DRC passes; pcb-9dk). Copper the router draws outside Freerouting needs a
+  width scan before any promote, and a version with a known evaluator-blind bug is never promoted: score the fixed
+  version instead (v19 for pcb-p60, REVIEW c41).
 
 - When the builder has no queued bead, find the completion loss cheaply before picking a quality task: per-board
   results.jsonl has tiers.detail.{unconnected_legal, deleted_copper, error_types} next to the router's own

@@ -25,6 +25,10 @@ verified_by: [pcb-yr5, pcb-7cf]
 - [score-candidate-release-7] (+1/-0) Script summary line: "status" is the release name (e1), not
   "informational (...)"; "rows_equal" [true, true] (the champion and reference summaries in M/runs/eval match
   their published files); "warnings" empty apart from a spec that changed after the run.
+- [score-candidate-release-23] (+0/-0) Until an evaluator checks track width (RFC evaluator-track-width-check):
+  run `python3 runs/referee/width_scan.py <run dir>` on every candidate that draws copper outside Freerouting,
+  and hold the promote if a T2 win rests on tracks under 0.1 mm (pcb-9dk: v17 pi-interface had 17 segments of
+  0 mm). Quote W-T-L from the report's comparison fields: summary "wlt_champ" is [wins, losses, ties].
 
 ## Pitfalls
 - [score-candidate-release-11] (+0/-0) A dev run takes hours (about 8 h per Freerouting seed): use tools/gpu-run

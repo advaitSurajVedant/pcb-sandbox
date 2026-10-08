@@ -22,7 +22,7 @@ from router.fr_keepout import fallback, keepout, legalize, reroute, stitch, stub
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
 STUB_MARGIN_S = 8.0
-FALLBACK_MARGIN_S = 27.0  # v17: the grid A* pass ends 27 s before the budget (bms-c1 v16 took 273 s of 300)
+FALLBACK_MARGIN_S = 25.0  # v18: the grid A* pass ends 25 s before the budget (v17: 27); bms-c1 total must stay <= 275 s
 # v5 lever (pcb-260): Freerouting fanout stage off (it took 100-210 s of the ~205 s job on coldfire/video).
 # `--fanout` on the command line restores v4 behaviour.
 NO_FANOUT = True
@@ -30,6 +30,7 @@ NO_FANOUT = True
 REROUTE = True
 # v12: the reroute pass gets this much less than the remaining budget (video ended at 280 s of 300 in v11).
 REROUTE_MARGIN_S = 20.0
+REROUTE_NOSPOT_MIN_S = 90.0  # v18: with no starved spots the pass needs this much time to be worth its fixed ~20 s
 FALLBACK = True  # v17 (pcb-bi3): grid A* for connections still unconnected at the end; `--no-fallback` = v16
 STITCH = True  # v16 (pcb-kpn): same-net zone fills joined by through vias; `--no-stitch` = v15
 
@@ -101,6 +102,9 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                        and not st["deleted"] and not spots)
             if REROUTE and nothing:
                 info["reroute"] = {"skipped": "nothing to reroute"}
+            elif (REROUTE and not spots and budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S < REROUTE_NOSPOT_MIN_S):
+                # v18: bms-c1 v17: 0 spots, 3 s Freerouting job, 21 s spent, score unchanged
+                info["reroute"] = {"skipped": "no spots, little time"}
             elif REROUTE:
                 info["reroute"] = reroute.reroute(out, board, work / "input.kicad_pcb", inp, work, spots,
                                                   budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S, NO_FANOUT)
