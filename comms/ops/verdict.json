@@ -1,1 +1,1 @@
-{"cycle": "20261008-024729-c1", "action": "continue", "retry_step": "", "reason": "referee succeeded at 67 turns doing pcb-8tu notes plus the full v7 score; both beads closed, v7 report and evaluated.txt landed, no claims or jobs left; turn_cap was noise (RFC turn-cap-only-when-unfinished)", "human": ""}
+{"cycle": "20261008-040256-c1", "action": "continue", "retry_step": "", "reason": "builder hit 61/60 turns one turn after closing pcb-bcv; v9 landed and was scored by the referee, no claims or jobs left; only the handoff was lost", "human": ""}
