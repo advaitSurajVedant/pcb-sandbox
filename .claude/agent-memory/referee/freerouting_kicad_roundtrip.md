@@ -22,6 +22,9 @@ Verified 2026-10-07 (details in eval/README.md "Suites" and "Baselines"):
 - Uncapped Freerouting (1 thread): interf_u 184 s (0 unrouted, 62 violations), kit-dev 800 s (12 unrouted,
   4 violations), video fanout 401 s + first autoroute pass 767 s, killed at 1275 s with no session.
   At smoke-v1's 300 s/board the big boards are time-limited.
+- KiCad's DSN export uses the board's own copper layer names (6 smoke demos: top_layer/bottom_layer, not
+  F.Cu/B.Cu). A DSN shape on an unknown layer makes Freerouting fail to load the whole file (NPE), but it still
+  exits 0 with no SES (fr-keepout, pcb-yr5/pcb-827). Check freerouting.log for "Couldn't load", not the exit code.
 
 **Why:** these decide whether a baseline number reflects the router or the harness.
 **How to apply:** check before changing budgets, the Freerouting adapter, suite builds or the KiCad version;
