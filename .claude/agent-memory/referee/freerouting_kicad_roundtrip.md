@@ -19,6 +19,10 @@ Verified 2026-10-07 (details in eval/README.md "Suites" and "Baselines"):
   always identical even when Freerouting finishes well before its timeout: stickhub (52 s) differed by 2
   segments (516 vs 514, same rounded wl and vias) -> T3 81 vs 79. Clean-pass set and flags reproduced;
   never claim exact T3 reproducibility for Freerouting.
+- pcbnew load adds missing mandatory footprint properties (Value, Datasheet, Description) with RANDOM uuids,
+  so a board written by a generator with only "Reference" builds to different hashes every time (all 90
+  synth-planted-v0 boards, pcb-lp6 -> pcb-rkq). A once-resaved board is a fixed point. Any new suite source:
+  build twice and compare hashes (eval/suites/make_dev.py does) before freezing a manifest.
 - Uncapped Freerouting (1 thread): interf_u 184 s (0 unrouted, 62 violations), kit-dev 800 s (12 unrouted,
   4 violations), video fanout 401 s + first autoroute pass 767 s, killed at 1275 s with no session.
   At smoke-v1's 300 s/board the big boards are time-limited.
