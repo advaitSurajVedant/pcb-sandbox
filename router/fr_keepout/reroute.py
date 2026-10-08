@@ -1,0 +1,107 @@
+"""v9 (pcb-bcv): second Freerouting pass on the cleaned board.
+
+The first pass loses connections to clear_starved / legalize. Here the cleaned board is exported again (KiCad
+writes surviving tracks as `(wire ... (type route))`, which Freerouting keeps and may improve), keepouts mark where
+copper was deleted so the same errors are not recreated, Freerouting routes what is missing, and the session is
+imported into the unrouted base board. The caller keeps the result only if DRC says it is not worse.
+"""
+from __future__ import annotations
+
+import subprocess
+import time
+from pathlib import Path
+
+from eval import drc, kicad_py, metrics, sexpr
+from eval.baselines import freerouting as base
+from router.fr_keepout import keepout, legalize
+
+MIN_S = 60.0       # skip the pass when less budget than this remains
+RESERVE_S = 45.0   # kept for import-ses + legalize + clear_starved after Freerouting
+MAX_ROUNDS = 3
+PROTECT = True  # existing wires become (type protect): Freerouting may only add routes
+MAX_FR_S = 120.0   # cap on the second Freerouting run
+KEEPOUT_SCALE = 1.0  #  starved-pad keepout half-size = scale * the radius used to delete copper there
+
+
+def _score(path, input_board) -> tuple:
+    """(shorts, unconnected + errors, errors): smaller is better; the evaluator turns errors into deletions."""
+    r = drc.run(path, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
+    return (r["shorts"], r["unconnected"] + r["errors"], r["errors"])
+
+
+def _shrink(s: dict) -> dict:
+    x0, y0, x1, y1 = s["box"]
+    cx, cy, k = (x0 + x1) / 2, (y0 + y1) / 2, KEEPOUT_SCALE
+    return {"layer": s["layer"], "box": (cx + (x0 - cx) * k, cy + (y0 - cy) * k, cx + (x1 - cx) * k, cy + (y1 - cy) * k)}
+
+
+def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: float, no_fanout: bool = True,
+            rounds: int = MAX_ROUNDS) -> dict:
+    """Edit `out` in place with the best of up to `rounds` second-pass results (DRC score never worse than
+    the input board's). Starved spots found in a round are keepouts for the next. Returns info."""
+    t0 = time.monotonic()
+    info: dict = {"remaining_s": round(remaining_s, 1), "rounds": []}
+    if remaining_s < MIN_S:
+        info["skipped"] = "time"
+        return info
+    out, work = Path(out), Path(work)
+    best = _score(out, input_board)
+    info["before"] = best
+    tree = sexpr.parse_file(inp)
+    minima = keepout.board_minima(Path(inp).with_suffix(".kicad_pro"))
+    items = keepout.netless_items(tree)
+    spots = list(spots)
+    cur = out
+    for n in range(rounds):
+        left = remaining_s - (time.monotonic() - t0)
+        if left < MIN_S:
+            info["stopped"] = "time"
+            break
+        rd = {"spots": len(spots)}
+        info["rounds"].append(rd)
+        dsn, ses = work / f"p2-{n}.dsn", work / f"p2-{n}.ses"
+        kicad_py.run("export-dsn", cur, dsn)
+        text, _ = keepout.strip_permissive_keepouts(dsn.read_text(), keepout.permissive_zone_polygons(tree))
+        text, _ = keepout.power_layers_to_signal(text)
+        extra = [_shrink(s) for s in spots]
+        if PROTECT:  # keep the cleaned layout: Freerouting may only add wires
+            text = text.replace("(type route)", "(type protect)")
+        dsn.write_text(keepout.clamp_dsn(keepout.patch_dsn(text, items + extra), minima))
+        job = int(max(5, min(MAX_FR_S, left - RESERVE_S)))
+        cmd = [str(base.FREEROUTING), "-de", str(dsn), "-do", str(ses), "-mt", str(base.THREADS),
+               f"--router.job_timeout={base._hms(job)}"]
+        if no_fanout:
+            cmd.append("--router.fanout.enabled=false")
+        log = work / f"freerouting2-{n}.log"
+        with open(log, "w") as lf:
+            try:
+                subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, timeout=job + 15, cwd=work)
+            except subprocess.TimeoutExpired:
+                rd["killed"] = True
+        sc = base._SCORE.findall(log.read_text(errors="replace"))
+        if sc:
+            rd["fr_unrouted"] = int(sc[-1][1])
+        if not (ses.exists() and ses.stat().st_size > 0):
+            rd["skipped"] = "no session"
+            break
+        txt, _ = keepout.clamp_ses(ses.read_text(), minima["min_track_width"])
+        ses.write_text(txt)
+        cand = work / f"p2-out-{n}.kicad_pcb"
+        kicad_py.run("import-ses", base_board, ses, cand)
+        legalize.legalize(cand, input_board)
+        st = legalize.clear_starved(cand, base_board, ses, input_board)
+        spots += st.pop("spots", [])
+        if st["deleted"]:
+            legalize.legalize(cand, input_board)
+        sc2 = _score(cand, input_board)
+        rd["score"] = sc2
+        cur = cand
+        if sc2 < best:
+            best = sc2
+            out.write_text(cand.read_text())
+            rd["accepted"] = True
+        elif not st["deleted"] and sc2 == best:
+            break
+    info["after"] = best
+    info["s"] = round(time.monotonic() - t0, 1)
+    return info
