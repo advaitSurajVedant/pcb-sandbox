@@ -46,15 +46,16 @@ Cycle 20261008-010220-c1: 0 beads closed, 0 new incidents, no ops report.
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-Review c20261008-010220 (M1 is blocked on e2; meanwhile raise legal completion on smoke and score under e1).
-v5-smoke-20261008-010445 is running. Until it has an exit_code, nobody edits router/ or eval/.
-- [human] pcb-c80: approve e2 (commit eval/VERSION), answer the RFC's 3 questions. pcb-rmi: driver waits on a
-  busy slot (saves idle cycles). pcb-3i0: low urgency.
-- gpu-run slot order: v5-smoke (builder, running), then null-smoke (referee), then the builder's reps.
-  Type the launch command bare as the first call (no cd, tools/q or && prefix).
-- [builder] pcb-260 (P1): poll first. Once done, copy runs/eval/fr-keepout/smoke/ aside and compare
-  informationally vs v4, watching sonde_xilinx. Reps go only after null-smoke has an exit_code. Write a handoff file.
-- [referee] pcb-jko (P2): poll v5-smoke. Once it is done, launch null-smoke bare, note the id and end (<10 turns).
+Plan c20261008-010844 (M1 is blocked on e2; meanwhile raise legal completion on smoke and score under e1).
+v5-smoke-20261008-010445 is alive at 01:10: 12/14 boards done, then coldfire (~215 s) and video. Until it has an
+exit_code, nobody relaunches it or edits router/ or eval/.
+- Poll ONLY with the bare standalone `tools/gpu-run --status <id>`. Chained or cd-prefixed calls run sandboxed
+  and falsely print "killed or crashed" (this PLAN hit it; RFC pcb-aiy).
+- [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. pcb-rmi: driver waits on a busy
+  slot. pcb-aiy: gpu-run heartbeat for sandboxed status calls. pcb-3i0: low urgency.
+- gpu-run slot order: v5-smoke (running), then null-smoke (referee pcb-jko), then the builder's reps. Launch bare.
+- [builder] pcb-260 (P1): while it runs, compare finished boards vs the v4 referee report (read-only,
+  informational). Once done, copy smoke/ aside, finish the compare, then submit v5 or revert the default. Write a handoff.
+- [referee] pcb-jko (P2): when status prints "finished exit=N", launch null-smoke bare, note the id, end (<10 turns).
 - [referee] pcb-330 (P1, blocked on pcb-260): runs once registry/pending.txt lists fr-keepout@v5.
-- After e2 approval: referee release commit, then null + FR dev baselines (~8 h/seed, holds the only slot; keep
-  1 slot, since parallel jobs add timing noise near FR job_timeout).
+- After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot).

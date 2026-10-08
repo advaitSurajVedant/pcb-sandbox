@@ -44,6 +44,9 @@ metadata:
   runs/jobs/<id>/exit_code exists. It escapes the sandbox only through excludedCommands "tools/gpu-run *", so the
   command must be typed bare (no cd, no && and no tools/q prefix). Builder goes before referee in a cycle, so give
   the slot an explicit order across roles, or the builder's reps starve the referee's job.
+  The same holds for `tools/gpu-run --status`: chained (`;`, `&&`) or cd-prefixed, it runs sandboxed, kill -0
+  can't see the host pid, and it falsely prints "killed or crashed". Found PLAN 20261008-010844: I almost planned a
+  relaunch. Always poll with a bare standalone call before believing a job died (RFC pcb-aiy).
 
 - Never offer pcbnew in a spec outside eval/kicad_py.py (ADR-0002); if an op is missing, give the referee a
   task to add it first. Found 2026-10-07: my pcb-vlw spec said "or pcbnew via /usr/bin/python3" and the
