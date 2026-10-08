@@ -25,6 +25,8 @@ LEGALIZE_MIN_S = 20.0
 NO_FANOUT = True
 # v9 lever (pcb-bcv): second Freerouting pass on the cleaned board. `--no-reroute` gives v8 behaviour.
 REROUTE = True
+# v12: the reroute pass gets this much less than the remaining budget (video ended at 280 s of 300 in v11).
+REROUTE_MARGIN_S = 20.0
 
 
 def route(inp, out, budget_s: float, seed: int = 0) -> dict:
@@ -94,7 +96,7 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 info["reroute"] = {"skipped": "nothing to reroute"}
             elif REROUTE:
                 info["reroute"] = reroute.reroute(out, board, work / "input.kicad_pcb", inp, work, spots,
-                                                  budget_s - (time.monotonic() - t0), NO_FANOUT)
+                                                  budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S, NO_FANOUT)
         else:
             info["legalize"] = "skipped (time)"
     else:

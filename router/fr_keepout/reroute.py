@@ -16,7 +16,7 @@ from eval.baselines import freerouting as base
 from router.fr_keepout import keepout, legalize
 
 MIN_S = 60.0       # skip the pass when less budget than this remains
-RESERVE_S = 45.0   # kept for import-ses + legalize + clear_starved after Freerouting
+RESERVE_S = 60.0   # kept for import-ses + legalize + clear_starved after Freerouting
 MAX_ROUNDS = 3
 PROTECT = True  # existing wires become (type protect): Freerouting may only add routes
 MAX_FR_S = 120.0   # cap on the second Freerouting run
@@ -24,7 +24,8 @@ KEEPOUT_SCALE = 1.0  #  starved-pad keepout half-size = scale * the radius used 
 
 
 def _score(path, input_board, work: Path | None = None) -> tuple:
-    """(shorts, unconnected + errors, errors): smaller is better; the evaluator turns errors into deletions.
+    """(shorts, unconnected, errors): smaller is better, compared lexicographically (T2 before T3, v12: fewer
+    unconnected wins even if it adds errors; errors only break ties).
     v11: kicad-cli caps unconnected at 499; at the cap use metrics.unconnected (exact, partitioned by net group)."""
     r = drc.run(path, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
     u = r["unconnected"]
@@ -33,7 +34,7 @@ def _score(path, input_board, work: Path | None = None) -> tuple:
             u = metrics.unconnected(sexpr.parse_file(path), Path(input_board), work, "score")["unconnected"]
         except drc.DRCError:
             pass
-    return (r["shorts"], u + r["errors"], r["errors"])
+    return (r["shorts"], u, r["errors"])
 
 
 def _shrink(s: dict) -> dict:
@@ -101,13 +102,13 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
         if st["deleted"]:
             legalize.legalize(cand, input_board)
         sc2 = _score(cand, input_board, work)
-        if sc2[2] > best[2]:  # v11: the round added DRC errors (dangling stubs): delete them, re-score
+        if sc2[2] > best[2]:  # the round added DRC errors: delete only the items in error (legalize), re-score
             legalize.legalize(cand, input_board)
             sc2 = _score(cand, input_board, work)
             rd["cleaned"] = True
         rd["score"] = sc2
         cur = cand
-        if sc2 < best and sc2[2] <= best[2]:
+        if sc2 < best:  # v12: lexicographic (shorts, unconnected, errors); no whole-round revert for errors
             best = sc2
             out.write_text(cand.read_text())
             rd["accepted"] = True
