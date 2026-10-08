@@ -18,6 +18,8 @@ Checked 2026-10-07:
   specs must say `git clone --depth 1 https://github.com/...` or raw.githubusercontent.com (builder hit this 2026-10-07).
 - gpu-run jobs run outside the sandbox PID namespace: in-session `ps -p <pid>` shows nothing even while the job
   runs. Check with `tools/gpu-run --status <id>` (2026-10-08). Bash also rejects `cmd; echo $?`, so run commands bare.
+- Referee's in-session score_release.py --report-only failed at its worktree step (.git read-only in its sandbox);
+  run it as a bare gpu-run job (playbook bullet 20, 2026-10-08). Builder's `git worktree add` worked for pcb-vgt.
 - Cycles run back to back (about 10-15 min apart) even though ops/systemd timer says 12 h, so the human runs
   cycle.py by hand or in a loop. A 70 min job spans about 5 cycles (RFC pcb-rmi proposes job-wait).
 
