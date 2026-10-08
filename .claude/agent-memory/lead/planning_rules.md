@@ -4,6 +4,9 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- Planted synth boards don't get hard when you make them denser: pcb-7nx L3 (16-29 nets, 2 layers) came out clean
+  in about 7 s with fr-keepout v19, even at the densest size where seeds still plant. Get difficulty from real
+  boards or new generator features (fine pitch, mixed netclass widths, blocked channels), not from net count/size.
 - Synthetic/generated boards: builder has no gen/ write area, so code goes in scripts/synth/ and outputs in the
   git-ignored data/boards/ (data/synth/ is NOT ignored). Same manifest as real boards, distinct `family`.
 - Before re-planning with no new handoffs or reports, check `git log -- program.md` since the last plan. Human edits
