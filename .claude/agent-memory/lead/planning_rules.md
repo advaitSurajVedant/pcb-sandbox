@@ -72,6 +72,8 @@ metadata:
   not signal: builder v3 coldfire .566 vs referee v3 .770 (same code). I planned pcb-234 on that fake "-0.10
   loss". Before planning a completion bead on one board's drop, check runtime vs job_timeout and ask for a
   repeat; demand a pinned referee run before crediting a gain (v4's mixer gain was real, coldfire's was not).
+  Measured (pcb-sn6 + pcb-boa): builder n=3 at idle was .766-.770, yet referee got .745, so the cross-run spread
+  is at least .025. Idle repeats understate it, so set T2 gates at about .03 or more on those boards.
 
 - Bash hook rejects `$VAR`/`$(...)` expansion ("Contains simple_expansion"): run bd create once per call with
   --silent, then `bd dep add <new> <blocker>` with literal ids.
