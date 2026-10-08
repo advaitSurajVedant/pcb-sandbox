@@ -20,11 +20,8 @@ verified_by: [pcb-hju]
   -> scoreboard/baselines/<id>-<suite_version>.json with a status ("e1" or "informational (<why>)").
 - [run-suite-baseline-5] (+1/-0) Compare A against B: `python3 -m eval.compare runs/eval/<A>/smoke/summary.json
   runs/eval/<B>/smoke/summary.json` (decision JSON; smoke never promotes).
-- [run-suite-baseline-14] (+0/-0) Candidate while HEAD eval/ differs from the release (pcb-yr5): `git worktree add
-  --detach runs/wt/e1 1e396ba`, `git -C runs/wt/e1 restore --source=master --worktree -- router`, check
-  `git -C runs/wt/e1 status --porcelain -- eval` is empty, then run_suite + publish inside the worktree (uv builds
-  its env there; eval.__file__ must resolve in it). Copy runs/eval/<id> and the baseline file to the main tree
-  with absolute paths, then `git worktree remove --force runs/wt/e1`.
+- [run-suite-baseline-14] (+0/-0) Scoring a candidate (worktree when HEAD eval/ differs from the release, copy
+  back, §8 report with scoreboard/tools/report_candidate.py): follow playbook score-candidate-release.
 
 ## Verify
 - [run-suite-baseline-6] (+2/-0) summary.json meta: canary_gate {total 17, flagged 17, false_positives []},
