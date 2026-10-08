@@ -8,6 +8,7 @@ short; if less than LEGALIZE_MIN_S remain it is skipped and the fact is reported
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -19,6 +20,9 @@ from eval.baselines import freerouting as base
 from router.fr_keepout import keepout, legalize
 
 LEGALIZE_MIN_S = 20.0
+# v5 lever (pcb-260): Freerouting fanout stage off (it took 100-210 s of the ~205 s job on coldfire/video).
+# `--fanout` on the command line restores v4 behaviour.
+NO_FANOUT = True
 
 
 def route(inp, out, budget_s: float, seed: int = 0) -> dict:
@@ -48,6 +52,9 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     if job_timeout >= 5:
         cmd = [str(base.FREEROUTING), "-de", str(dsn), "-do", str(ses), "-mt", str(base.THREADS),
                f"--router.job_timeout={base._hms(job_timeout)}"]
+        if NO_FANOUT:
+            cmd.append("--router.fanout.enabled=false")
+        info["no_fanout"] = NO_FANOUT
         with open(work / "freerouting.log", "w") as log:
             try:
                 subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=left, cwd=work)
@@ -85,4 +92,7 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if "--fanout" in a:
+        a.remove("--fanout")
+        NO_FANOUT = False
     print(json.dumps(route(a[0], a[1], float(a[2]), int(a[3]) if len(a) > 3 else 0)))
