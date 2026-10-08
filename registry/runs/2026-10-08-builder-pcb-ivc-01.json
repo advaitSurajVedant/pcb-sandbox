@@ -1,0 +1,23 @@
+{
+  "run_id": "2026-10-08-builder-pcb-ivc-01",
+  "role": "builder",
+  "task": "pcb-ivc",
+  "hypothesis": "carrying the upgrade-written .kicad_pro into the harvest check lifts reference T2 for KiCad 5 boards judged with default rules",
+  "commit": "759c1b3+working-tree",
+  "config": {"change": "scripts/build_boardset.py pick_rules(): orig > upgraded > none; rules_source in rows and skipped records", "runner": "scripts/harvest_rules_check.py"},
+  "dataset": "3 GitHub boards from runs/referee/ref-audit/_manifest.json",
+  "seeds": [],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 140, "gpu_h": 0},
+  "outputs": ["runs/builder/harvest-rules/", "tests/test_pick_rules.py"],
+  "informational_metrics": {
+    "table_T1_T2_T3": {
+      "PocketBeagle 86a185": {"before": "0 / .186 / 543", "after_refill": "0 / 1.0 / 14", "after_norefill": "0 / .429 / 525", "rules_source": "upgraded"},
+      "hackrf operacake a36941": {"before": "0 / .674 / 324", "after_refill": "0 / .976 / 76", "after_norefill": "same", "rules_source": "upgraded"},
+      "OLIMEX ESP32-PoE G1 73afce": {"before": "0 / .351 / 665", "after_refill": "0 / .934 / 151", "after_norefill": "same", "rules_source": "upgraded"}
+    },
+    "accepted_after": "0 of 3 (still not clean_pass: T3 14 / 76 / 151; hackrf and OLIMEX T2 < 1)",
+    "rules_source_of_7_accepted_github_rows": "6 orig (input.kicad_pro exists); scottbez1__splitflap__chainlinkBuddyTDisplay__09c071 none"
+  },
+  "status": "done"
+}

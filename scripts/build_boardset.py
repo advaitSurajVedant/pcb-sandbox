@@ -88,12 +88,23 @@ def upgrade(p: Path, dst: Path, refill: bool = False) -> Path | None:
     return dst if r.get("ok") and dst.exists() else None
 
 
+def pick_rules(orig: Path, upgraded: Path | None, ext: str) -> tuple[Path | None, str]:
+    """Project-rules file for one ext: (1) next to the original, (2) written by the upgrade, (3) none."""
+    if orig.with_suffix(ext).exists():
+        return orig.with_suffix(ext), "orig"
+    if upgraded is not None and upgraded.with_suffix(ext).exists():
+        return upgraded.with_suffix(ext), "upgraded"
+    return None, "none"
+
+
 def process(p: Path, bid: str | None = None, meta: dict | None = None) -> tuple[dict | None, str | None]:
     bid = bid or slug(p)
     if bid in DUPLICATES:
         return None, "duplicate: " + DUPLICATES[bid]
     if p.stat().st_size > MAX_BYTES:
         return None, f"too large ({p.stat().st_size // 10**6} MB): stress suite"
+    upgraded = None
+    process.last_rules = {}
     try:
         ref_tree = sexpr.parse_file(p)
         if meta and (meta.get("refill") or not sexpr.find(ref_tree, "generator_version")):
@@ -109,6 +120,7 @@ def process(p: Path, bid: str | None = None, meta: dict | None = None) -> tuple[
         except Exception as e2:
             return None, f"unparseable after upgrade: {str(e2)[:80]}"
         p = up
+        upgraded = up
     d = OUT / bid
     if d.exists():
         shutil.rmtree(d)
@@ -116,8 +128,9 @@ def process(p: Path, bid: str | None = None, meta: dict | None = None) -> tuple[
     ref, inp = d / "reference.kicad_pcb", d / "input.kicad_pcb"
     shutil.copyfile(p, ref)
     for ext in EXTS:
-        src = (meta or {}).get("orig", p).with_suffix(ext)
-        if src.exists():
+        src, how = pick_rules((meta or {}).get("orig", p), upgraded, ext)
+        process.last_rules[ext] = how
+        if src:
             shutil.copyfile(src, ref.with_suffix(ext))
             shutil.copyfile(src, inp.with_suffix(ext))
     strip_board(ref, inp)
@@ -153,6 +166,8 @@ def process(p: Path, bid: str | None = None, meta: dict | None = None) -> tuple[
            "sha256_input": build.sha256(inp), "sha256_reference": build.sha256(ref),
            "copper_layers": st["copper_layers"], "routable_nets": st["nets"], "pads": st["pads"],
            "level": level_of(st), "family": p.parent.name if p.parent != DEMOS else bid}
+    row["rules_source"] = process.last_rules.get(".kicad_pro", "none")
+    row["rules_source_dru"] = process.last_rules.get(".kicad_dru", "none")
     if meta:
         row.update(source_url=meta["source_url"], license=meta["license"], family=meta["family"])
     return row, None
@@ -195,6 +210,7 @@ def do_repo(repo: Path, per_repo: int = 3, tries: int = 8) -> dict:
         process.last_tiers = None
         row, why_after = process(p, bid, dict(meta, orig=p, refill=True))
         tiers_after = process.last_tiers
+        rules_after = dict(process.last_rules)
         why_before = None
         if not row:  # record the unrefilled verdict too; accept the board if only that one passes
             process.last_tiers = None
@@ -209,7 +225,8 @@ def do_repo(repo: Path, per_repo: int = 3, tries: int = 8) -> dict:
             seen.add(row["sha256_reference"])
             got += 1
         else:
-            rec = {"id": f"{fam}:{rel}", "reason_before_refill": why_before, "reason_after_refill": why_after}
+            rec = {"id": f"{fam}:{rel}", "reason_before_refill": why_before, "reason_after_refill": why_after,
+                   "rules_source": rules_after.get(".kicad_pro", "none")}
             skipped.append(rec)
             if why_after and why_after.startswith("reference not clean_pass") and _t3_only(tiers_after):
                 t3only.append({"id": bid, "source": rec["id"], "T3_drc_errors": tiers_after["T3_drc_errors"],
