@@ -111,6 +111,63 @@ def keepout_lines(items, indent: str = "    ", lmap: dict[str, str] | None = Non
     return "\n".join(lines) + ("\n" if lines else "")
 
 
+def board_minima(pro_path) -> dict:
+    """{min_track_width, min_clearance, min_via_diameter} in mm from a .kicad_pro (missing file/keys -> 0)."""
+    import json
+    from pathlib import Path
+    try:
+        r = json.loads(Path(pro_path).read_text())["board"]["design_settings"]["rules"]
+    except (OSError, ValueError, KeyError):
+        r = {}
+    return {k: float(r.get(k) or 0) for k in ("min_track_width", "min_clearance", "min_via_diameter")}
+
+
+def clamp_dsn(text: str, minima: dict) -> str:
+    """Raise every (rule (width w)) / (clearance c ...) in the DSN to the board minima, and via padstack
+    circles to min_via_diameter. DSN units are um (resolution um 10)."""
+    mw = minima.get("min_track_width", 0) * 1000
+    mc = minima.get("min_clearance", 0) * 1000
+    mv = minima.get("min_via_diameter", 0) * 1000
+
+    def num(v):
+        return str(int(v)) if float(v) == int(v) else f"{v:g}"
+
+    def fix_rule(m):
+        body = m.group(0)
+        body = re.sub(r"\(width\s+([\d.]+)\)", lambda w: f"(width {num(max(float(w.group(1)), mw))})", body)
+        return re.sub(r"\(clearance\s+([\d.]+)", lambda c: f"(clearance {num(max(float(c.group(1)), mc))}", body)
+
+    # a rule block holds no nested parens beyond (type x) clauses: match one level of nesting
+    text = re.sub(r"\(rule\b(?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)", fix_rule, text)
+
+    def fix_via(m):
+        return re.sub(r"\(circle\s+(\S+)\s+([\d.]+)", lambda c: f"(circle {c.group(1)} {num(max(float(c.group(2)), mv))}", m.group(0))
+
+    pad = r'\(padstack\s+"Via\[[^"]*"(?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)'
+    return re.sub(pad, fix_via, text) if mv else text
+
+
+def clamp_ses(text: str, min_track_width_mm: float) -> tuple[str, int]:
+    """Widen every wire (path <layer> <w> ...) narrower than the board minimum (Freerouting necks traces down
+    at fine-pitch pads: stickhub wrote 112.4 um for a 150 um class). SES unit: 'resolution um 10' = 0.1 um.
+    Returns (text, number of wires widened). Clearance fallout is left to the legalize pass."""
+    m = re.search(r"\(resolution\s+um\s+(\d+)\)", text)
+    if not m or min_track_width_mm <= 0:
+        return text, 0
+    lo = min_track_width_mm * 1000 * int(m.group(1))
+    n = 0
+
+    def fix(p):
+        nonlocal n
+        w = float(p.group(2))
+        if w < lo - 1e-6:
+            n += 1
+            return f"{p.group(1)}{lo:g}"
+        return p.group(0)
+
+    return re.sub(r"(\(path\s+(?:\"[^\"]*\"|\S+)\s+)([\d.]+)", fix, text), n
+
+
 def patch_dsn(text: str, items) -> str:
     """Insert keepouts into the (structure ...) block, before its first '(rule'. No items: text unchanged."""
     if not items:

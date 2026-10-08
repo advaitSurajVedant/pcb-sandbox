@@ -65,3 +65,31 @@ def test_patch_dsn_uses_board_layer_names():
     out = keepout.patch_dsn(dsn, items)
     assert "polygon top_layer 0" in out and "polygon bottom_layer 0" in out
     assert "F.Cu" not in out and "In1.Cu" not in out
+
+
+def test_clamp_dsn_raises_widths_clearances_and_vias():
+    dsn = ("(pcb x\n  (structure\n    (rule\n      (width 200)\n      (clearance 250)\n"
+           "      (clearance 62.5 (type smd_smd))\n    )\n  )\n  (library\n"
+           '    (padstack "Via[0-1]_600:300_um"\n      (shape (circle F.Cu 600))\n      (shape (circle B.Cu 600))\n'
+           "      (attach off)\n    )\n"
+           '    (padstack "Round[A]Pad_1000_um"\n      (shape (circle F.Cu 1000))\n    )\n  )\n'
+           "  (network (class a n1\n    (rule (width 500) (clearance 400))))\n)\n")
+    out = keepout.clamp_dsn(dsn, {"min_track_width": 0.3, "min_clearance": 0.3, "min_via_diameter": 1.5})
+    assert "(width 300)" in out and "(width 200)" not in out and "(width 500)" in out
+    assert "(clearance 300)" in out and "(clearance 300 (type smd_smd))" in out and "(clearance 400)" in out
+    assert out.count("(circle F.Cu 1500)") == 1 and "(circle B.Cu 1500)" in out
+    assert "(circle F.Cu 1000)" in out  # pad padstacks untouched
+    assert keepout.clamp_dsn(dsn, {}) == dsn
+
+
+def test_board_minima_reads_pro_and_tolerates_missing(tmp_path):
+    m = keepout.board_minima(BOARD.with_suffix(".kicad_pro"))
+    assert m["min_track_width"] >= 0 and set(m) == {"min_track_width", "min_clearance", "min_via_diameter"}
+    assert keepout.board_minima(tmp_path / "none.kicad_pro")["min_track_width"] == 0
+
+
+def test_clamp_ses_widens_only_narrow_wires():
+    ses = "(session x (resolution um 10) (wire (path F.Cu 1124 1 2 3 4)) (wire (path B.Cu 1500 1 2 3 4)))"
+    out, n = keepout.clamp_ses(ses, 0.15)
+    assert n == 1 and "(path F.Cu 1500 1 2" in out and "(path B.Cu 1500" in out
+    assert keepout.clamp_ses(ses, 0) == (ses, 0)
