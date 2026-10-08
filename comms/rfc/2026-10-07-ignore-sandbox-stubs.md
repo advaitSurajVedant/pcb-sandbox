@@ -16,3 +16,6 @@ expected effect: incidents per cycle drop to real out-of-area writes. Fewer fals
 verify: the next cycle's registry/incidents.jsonl has no rows for these paths; a deliberate test write to
   /.bashrc with content is still quarantined (A).
 rollback: revert the cycle.py or .gitignore change.
+addendum (REVIEW 20261007-183902-c1): .pytest_cache/ is not in .gitignore, so every pytest session adds 4
+  quarantine incidents (8 of 10 incidents in cycle 20261007-183902-c1). Add `.pytest_cache/` to .gitignore
+  (or `addopts = "-p no:cacheprovider"` in pyproject.toml). No content risk: pytest's cache only.
