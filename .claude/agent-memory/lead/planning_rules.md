@@ -182,6 +182,9 @@ metadata:
   The bash hook blocks `$(...)`/`$var`: run bd create, then bd dep add, as separate calls.
 - The builder can stack versions before the referee scores (v14 -> v15 in one cycle). Retarget the open scoring
   bead to the newest version that contains the older one: one dev job instead of two.
+- Before planning optimization on a board, check that the board is in the promoting suite (dev). Smoke-only
+  boards (video, coldfire) cannot promote. On dev-v1 (n 97), with 0 losses a candidate needs >= 4 T0-T3 wins
+  ((1-k/97)^97 < .025). Stack wins against the unchanged champion (2026-10-08, pcb-p23, RFC dev-saturation-cond3).
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
