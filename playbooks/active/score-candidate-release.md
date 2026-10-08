@@ -58,3 +58,9 @@ verified_by: [pcb-yr5, pcb-7cf]
   the incumbent AND better on the aggregate (T0 failures, T1, mean T2 by more than .01, clean pass, T3). A reject or a
   tie keeps the incumbent, so never restore by hand. Read the summary's "baseline" {action, reason} and put it in the
   report notes. report_candidate.py finds the versioned copy when the unversioned file holds another run.
+- [score-candidate-release-22] (+0/-0) Router champions (pcb-urr, 2026-10-08): champions.json names a promoted router
+  <id>@v<N> with champion_run (runs/eval/<id>@v<N>/<suite>/summary.json). report_candidate.py reads the champion
+  rows from champion_run, rebuilds it from champion_results when missing, and exits with "champion rows were
+  overwritten" when its sha256 differs: move that file aside and rerun --report-only. It refuses champion id ==
+  candidate id. After a promote, add champion_run for every suite the router now holds. The report's
+  champion.results.run says which file was read.

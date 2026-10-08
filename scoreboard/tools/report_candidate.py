@@ -10,7 +10,9 @@ Usage (from the main tree):
       [--champion null-router] [--reference freerouting-2.4.1] [--out-dir scoreboard/reports] [--check old.json]
 Defaults: run = runs/eval/<id>/<suite>/summary.json; champion and reference from scoreboard/champions.json for the
 run's suite_version; output stem <finished date>-<suite_version>-<id>. Writes <stem>.json and <stem>.md.
-Prints one JSON summary line.
+Champion rows come from champions.json champion_run when set (sha256 must equal champion_results summary_sha256;
+rebuilt from champion_results when missing), else runs/eval/<champion>/<suite>/summary.json. A champion id equal
+to the candidate id is refused (pcb-urr). Prints one JSON summary line.
 """
 import argparse
 import hashlib
@@ -61,6 +63,54 @@ def f2(x):
     return "-" if x is None else (f"{x:.3f}" if isinstance(x, float) else str(x))
 
 
+def rebuild_summary_text(pub):
+    """eval/baselines/publish.py inverse: the summary.json text a published baseline was made from.
+    Row key order follows eval/run_suite.run_one (tiers.detail last). Callers check the sha256."""
+    rows = []
+    for b in pub["boards"]:
+        r = {k: b[k] for k in ("board", "seed", "status", "runtime_s", "input_sha256", "routed_sha256")}
+        r["candidate_info"] = b.get("candidate_info")
+        r["tiers"] = dict(b["tiers"]) | {"detail": b.get("detail", {})}
+        rows.append(r)
+    return json.dumps({"meta": pub["meta"], "rows": rows, "aggregate": pub["aggregate"]}, indent=1)
+
+
+def baseline_rows(bid, role, cs, sv, suite):
+    """Rows of a champion or reference baseline plus the check record for the report (pcb-urr).
+    role: "champion" or "reference_baseline". When champions.json pins a run for this id (champion_run /
+    reference_run), that file is used; it is rebuilt from the published results if missing, and a sha256 that
+    differs from the published summary_sha256 stops the report. Otherwise runs/eval/<id>/<suite>/summary.json."""
+    key = "champion_results" if role == "champion" else "reference_results"
+    run_key = "champion_run" if role == "champion" else "reference_run"
+    configured = bid == cs.get(role)
+    pub = main_path((cs.get(key) if configured else None) or f"scoreboard/baselines/{bid}-{sv}.json")
+    pinned = cs.get(run_key) if configured else None
+    sp = main_path(pinned) if pinned else MAIN / "runs/eval" / bid / suite / "summary.json"
+    p = load(pub) if pub.exists() else {}
+    rebuilt = False
+    if pinned:
+        if not p.get("summary_sha256"):
+            raise SystemExit(f"{run_key} {pinned} is pinned for {bid}, but {rel(pub)} is missing or has no "
+                             f"summary_sha256")
+        if not sp.exists():
+            text = rebuild_summary_text(p)
+            if hashlib.sha256(text.encode()).hexdigest() != p["summary_sha256"]:
+                raise SystemExit(f"{rel(sp)} is missing and a rebuild from {rel(pub)} does not reproduce its "
+                                 f"summary_sha256")
+            sp.parent.mkdir(parents=True, exist_ok=True)
+            sp.write_text(text)
+            rebuilt = True
+        if sha(sp) != p["summary_sha256"]:
+            raise SystemExit(f"{rel(sp)} ({run_key} of {bid}) has sha256 {sha(sp)[:12]}, but {rel(pub)} has "
+                             f"summary_sha256 {p['summary_sha256'][:12]}: the champion rows were overwritten. Move "
+                             f"the file aside; the next report rebuilds it from the published results")
+    check = {"published": rel(pub), "sha256": sha(pub) if pub.exists() else None, "status": p.get("status"),
+             "rows_equal": sp.exists() and p.get("summary_sha256") == sha(sp), "run": rel(sp)}
+    if rebuilt:
+        check["rebuilt_from_published"] = True
+    return load(sp), check
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--spec", required=True, help="candidate spec path (router/candidates/<id>.json)")
@@ -103,19 +153,15 @@ def main(argv=None):
     cs = champs.get("suites", {}).get(sv, {})
     champ = a.champion or cs.get("champion") or champs["default"]["champion"]
     refid = a.reference or cs.get("reference_baseline") or champs["default"]["reference_baseline"]
+    if champ == cid:
+        raise SystemExit(f"champion id {champ} == candidate id {cid}: the report would compare the run with "
+                         f"itself. A promoted router is recorded as <id>@v<N> with champion_run in champions.json; "
+                         f"pass --champion <other id> to compare with another baseline")
 
-    def baseline(bid, role):
-        # role: "champion" or "reference_baseline"; published file from champions.json when the id matches
-        key = "champion_results" if role == "champion" else "reference_results"
-        pub = cs.get(key) if bid == cs.get(role) else None
-        pub = main_path(pub or f"scoreboard/baselines/{bid}-{sv}.json")
-        sp = MAIN / "runs/eval" / bid / a.suite / "summary.json"
-        p = load(pub) if pub.exists() else {}
-        return load(sp), {"published": rel(pub), "sha256": sha(pub) if pub.exists() else None,
-                          "status": p.get("status"), "rows_equal": p.get("summary_sha256") == sha(sp)}
-
-    B, b_check = baseline(champ, "champion")
-    R, r_check = baseline(refid, "reference_baseline")
+    B, b_check = baseline_rows(champ, "champion", cs, sv, a.suite)
+    R, r_check = baseline_rows(refid, "reference_baseline", cs, sv, a.suite)
+    if (MAIN / b_check["run"]).resolve() == a_p.resolve():
+        raise SystemExit(f"candidate run {rel(a_p)} is the champion run {b_check['run']}")
 
     status = publish.status(meta, root)
     cmp_champ = compare.decide(A["rows"], B["rows"], meta, B["meta"], meta.get("suite_role", a.suite))
