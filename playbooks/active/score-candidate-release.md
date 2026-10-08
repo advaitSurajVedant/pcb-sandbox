@@ -7,7 +7,8 @@ verified_by: [pcb-yr5, pcb-7cf]
 ---
 ## When to use
 - [score-candidate-release-1] (+0/-0) A pending candidate (registry/pending.txt) needs a countable score while
-  HEAD eval/ differs from the release tree (e1: release 9b30057, worktree commit 1e396ba = release + RELEASES).
+  HEAD eval/ differs from the release tree (e2, in force: release 69e40e9, worktree commit = the one that adds the
+  e2 line to eval/RELEASES; old e1: release 9b30057, worktree 1e396ba; never score under e1 now).
   If HEAD eval/ equals the release, skip the worktree and drop --eval-root. Suite run mechanics and
   baselines: playbook run-suite-baseline.
 

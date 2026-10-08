@@ -1,14 +1,16 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-Milestone M1: trustworthy evaluation. Evaluator e1 is in force (release 9b30057, kept as
-refs/agent/20261007-154108-c1/referee; ADR-0002): smoke-v1 frozen (14 KiCad demos), 300 s/board, champion
-null-router, Freerouting 2.4.1 reference. HEAD eval/ is ahead of e1 (refill op, make_dev, dev.json), so HEAD runs
-stay informational. The human accepted e2 on 2026-10-08 (ec94c66, eval/VERSION e2, ADR-0005); release: pcb-ahp.
-Cycle 20261008-070438-c1: 2 beads closed (pcb-bqr, pcb-4my), 0 new incidents, no ops report, worktree removed.
-- Builder shipped v12 (735d2d3): lexicographic reroute gate, RESERVE_S 60, 20 s margin. Its informational check
-  said carte_test 15; the referee counted 53 (see Results). v12 is REJECTED; the baseline file stays v11.
-- Referee filed pcb-ee6 (builder, P1): v13 gate must score rounds after the evaluator's prune and zone strip.
+Milestone M1: trustworthy evaluation. Evaluator e2 is in force (eval/VERSION e2, ADR-0005; approved ec94c66,
+release commit 69e40e9): e1 + dev-v1 (97 boards) + zone refill op. smoke-v1 frozen, 300 s/board, champion
+null-router, Freerouting 2.4.1 reference. e1 results (below) are never compared with e2 results.
+Cycle 20261008-074121-c1: 2 beads closed (pcb-ahp, pcb-ee6), 0 new incidents, no ops report.
+- Referee cut e2 (pcb-ahp). I checked the diff against ec94c66: score-neutral (EVALUATOR "e2", PROTOCOL text,
+  README line). Release checks: 155 tests pass, canaries 17/17, 0 false positives, dev 97/97 hashes OK, fresh
+  make_dev rebuild identical, restore copy 97 boards sha256-verified. eval/RELEASES has no e2 line yet, so every
+  run stays informational until pcb-lx6 adds it.
+- Builder shipped v13 (d273784): the reroute gate rejects any round that leaves starved_thermal (unit test).
+  Informational: carte_test T2 .915, T3 0; interf_u T3 0; video .592 in 253 s. Not scored by the referee yet.
 
 ## Results (referee, e1, smoke-v1; scoreboard/reports/2026-10-07-smoke-v1-baselines.md, 2026-10-08-smoke-v1-fr-keepout-v{4..12}.md)
 - fr-keepout v12 (735d2d3): mean T2 .8932, T1 0, T0 failures 0, clean 3/14, T3 .143, 629 vias. vs v11 REJECT
@@ -27,34 +29,28 @@ Cycle 20261008-070438-c1: 2 beads closed (pcb-bqr, pcb-4my), 0 new incidents, no
 - Earlier: v10 .909, v9 .908, v8 .905, v7 reject (HEAD-only op), v6 .858, v5 .853, v4 .826, v3 .772.
 
 ## Risks
-- dev-v1 sources are git-ignored data/boards/ files (RFC Q2 unanswered, ADR-0005): any builder write there voids
-  dev. Guard: builder rule + referee restore copy in runs/referee/dev-v1-sources/.
-- Time margin: video is at 280 s of 300 s (6.5%). Dev boards larger than video could hit 300 s and lose T0.
-- Reroute gates must count unconnected as the referee does: an error type the evaluator strips (starved_thermal)
-  turns "-1 unconnected" into "+38" (v12). Rejecting all error-adding rounds (v11) is also wrong (T2 before T3).
-- One-run builder checks miss gate paths: its carte_test row (referee-style, 15) never produced a [0,14,1] round,
-  so the flaw showed only in the countable run. Gate changes need a unit test on the decision (pcb-ee6).
-- Builder verifies from runs/wt/e1-builder-<task> and removes it when done (it did so for vgt). Referee bullet 17
-  (runs/referee/check_eval_attrs.py) catches HEAD-only eval/ uses before launch.
+- dev-v1 sources are git-ignored data/boards/ files (ADR-0005): a builder write there makes dev fail closed.
+  Guard: builder rule + verified referee restore copy (runs/referee/dev-v1-sources/, SHA256SUMS).
+- v13 gate is a one-type blacklist (starved_thermal), not the referee's prune + strip count that pcb-ee6 asked
+  for. Another type the evaluator prunes or strips would repeat the v12 failure; watch per-board T2 drops.
+- Time margin: video 253-280 s of 300 s. Dev boards larger than video could hit 300 s and lose T0.
+- One-run builder checks miss gate paths (v12: carte_test 15 informational, 53 counted). Gate changes need a
+  unit test on the decision; the referee run is the only proof.
 - gpu-run must be called bare, for launch, --status and --report-only. Wrapped calls die or falsely say "killed" (pcb-aiy).
 - Background runs (& or run_in_background) die with the session. Builder runs one board per foreground call.
 - Seeds are inert (pcb-4ba): spec `seeds` lists are repeat counts. The noise comes from the wall-clock cutoff.
-- Dev is synthetic-heavy (90/97 from one family); dev sources are git-ignored, so any regeneration makes dev fail
-  closed. pcb-c80 recommends frozen copies under eval/suites/ (5.1 MB).
-- One runner slot (PCB_MAX_GPU_JOBS=1); smoke ~22 min now; dev baselines (~8 h/seed) would hold it a day.
-- Detached jobs finishing in another role's step get their scoreboard/ writes reverted (pcb-kak); in-step waits
-  avoid it (0 reverts in the last five cycles).
-- Lead is the costliest role ($35 of $76 list, 1 day, 49 runs). Keep reviews short. Referee re-codes a
-  per-version compare every score (pcb-zwy scripts it).
-- GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
+- Dev is synthetic-heavy (90/97 from one family): a dev promotion rests mostly on planted boards. Report the
+  synth vs GitHub split next to every dev total.
+- One runner slot (PCB_MAX_GPU_JOBS=1); smoke ~22 min; FR dev baseline may hold it for hours. Detached jobs that
+  finish in another role's step get scoreboard/ writes reverted (pcb-kak): publish with bare --report-only.
+- Lead is the costliest role ($40 of $86 list, 1 day, 55 runs). Keep reviews short. pcb-zwy scripts the compare.
 
-## Next (PLAN c20261008-074121: e2 release and dev baselines before more router tuning)
-- [referee] pcb-ahp (P0, this cycle): score-neutral e2 release edits, 97/97 dev hashes, restore copy of sources.
-- [referee] pcb-lx6 (P0, after ahp): null on dev + smoke (foreground), FR on dev via bare gpu-run (detached,
-  publish with --report-only), synth vs GitHub split in reports. Then FR smoke under e2 if the slot is free.
-- [builder] pcb-ee6 (P1): v13 gate scores rounds after prune + zone strip, unit test on the decision; never write
-  to data/boards/<dev id>/. Score v13 on smoke under e2 after the release.
-- Next PLAN: score v11 (or v13 if better) on dev + smoke under e2: first chance to promote over null.
+## Next (REVIEW c20261008-074121: e2 is cut; baselines, then candidates under e2)
+- [referee] pcb-lx6 (P0, unblocked): first add the eval/RELEASES e2 line (release 69e40e9, approved ec94c66) and
+  confirm `git diff 69e40e9 HEAD -- eval/` is RELEASES only; then null on dev + smoke (foreground), FR on dev
+  via bare gpu-run (detached), synth vs GitHub split.
+- Next PLAN: referee scores v13 on smoke + dev under e2 (v11 too if v13 loses a board): first chance to promote
+  over null. No more gate tuning until that result.
 - Later: [referee] pcb-zwy (compare script), [builder] pcb-0s5 (video throughput, run card first).
-- T2 levers (best v11 .9105): video 571/1458 unconnected (up to +.028), ~50 post-FR connections on 4 mid boards.
+- T2 levers (best e1 v11 .9105): video ~571/1458 unconnected (up to +.028), ~50 post-FR connections on 4 boards.
 - [human] driver RFCs open: pcb-kak, pcb-rmi, pcb-aiy, pcb-3i0, pcb-4lv.
