@@ -42,14 +42,15 @@ Cycle 20261008-014358-c1: 1 bead closed (pcb-330), 0 new incidents, no ops repor
   the slot is busy are the main waste: RFC pcb-rmi.
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
 
-## Next
-Slot queue: pcb-6sh v5-seeds (running) -> builder v6-wip (pcb-xks) -> referee scores fr-keepout@v6 (needs a bead).
+## Next (PLAN c20261008-015258)
+Slot queue: pcb-6sh v5-seeds (running, ~02:35) -> referee v6-score (pcb-8tu). Builder v6-wip run cancelled;
+pcb-xks closed as superseded (v6 done; its regression check is pcb-8tu).
 - Poll ONLY with bare `tools/gpu-run --status <id>`; chained/cd calls can falsely say "killed" (RFC pcb-aiy).
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. pcb-kak, pcb-rmi, pcb-aiy, pcb-3i0 open.
-- [referee] pcb-6sh: on exit 0, write the spread report (noise threshold per board) and close.
-- [builder] pcb-xks: after pcb-6sh exits, launch bare `tools/gpu-run v6-wip ... fr-keepout-v6-wip.json smoke
-  --skip-gate`; compare to v5 referee; close. No router/ edits or local runs while any job holds the slot.
-- [lead PLAN] Consider skipping the builder's v6-wip full run: v6 differs from v5 only on power-typed layers, so a
-  direct referee score of fr-keepout@v6 (countable, same ~12 min) saves one slot use. Create that referee bead.
-- Rule until pcb-kak lands: detached jobs write only under runs/; scoreboard writes only in the referee's own step.
+- [referee] pcb-6sh: on exit, write the spread report and close; then pcb-8tu in the same step: launch
+  score_release for v6 (router c2bf1ad) via bare gpu-run and wait in-step so scoreboard writes survive (pcb-kak).
+- [builder] pcb-q5i (P1): biggest T2 lever on smoke. Starved thermals make the evaluator strip a whole zone fill
+  on carte_test, interf_u, complex_hierarchy, mixer: ~110 connections (~+.05 mean T2). Diagnose from files while
+  v5-seeds runs (no router/ edits, no KiCad/FR processes until bare --status shows exit); then fix, submit v7.
+- Later: video (.595) is time-bound (FR leaves 582/1458 unrouted at ~214 s); stickhub loses 30 to mask bridges.
 - After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot).
