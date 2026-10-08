@@ -37,7 +37,8 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     for ext in (".kicad_pro", ".kicad_dru"):
         if inp.with_suffix(ext).exists():
             shutil.copyfile(inp.with_suffix(ext), board.with_suffix(ext))
-    info: dict = {"router": "fr-keepout", "threads": base.THREADS, "seed": seed, "budget_s": budget_s}
+    info: dict = {"router": "fr-keepout", "threads": base.THREADS, "seed": seed, "seed_inert": True,  # Freerouting 2.4.1 gets no seed (pcb-4ba)
+                  "budget_s": budget_s}
     dsn, ses = work / "board.dsn", work / "board.ses"
     kicad_py.run("export-dsn", board, dsn)
     items = keepout.netless_items(sexpr.parse_file(inp))
