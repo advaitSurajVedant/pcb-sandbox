@@ -1,0 +1,13 @@
+{
+  "run_id": "2026-10-08-builder-ee6-v13-01",
+  "role": "builder",
+  "task": "pcb-ee6",
+  "hypothesis": "rejecting reroute rounds that leave starved_thermal makes the gate's unconnected count match the referee's, so carte_test stays at 15 with T3 0",
+  "config": {"router": "fr-keepout", "version": 13, "STRIPPED_TYPES": ["starved_thermal"]},
+  "dataset": "smoke-v1: carte_test, interf_u, video (e1 worktree, informational)",
+  "seeds": [0],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 480, "gpu_h": 0},
+  "informational_metrics": {"carte_test": {"T2": 0.915, "T3": 0, "s": 82}, "interf_u": {"T2": 0.93, "T3": 0, "s": 145}, "video": {"T2": 0.592, "T3": 0, "s": 253}},
+  "status": "done"
+}

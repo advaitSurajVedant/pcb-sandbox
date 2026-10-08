@@ -17,3 +17,11 @@ def test_shrink_keeps_centre():
 def test_skips_when_time_short(tmp_path):
     info = reroute.reroute(tmp_path / "o.kicad_pcb", None, None, None, tmp_path, [], reroute.MIN_S - 1)
     assert info["skipped"] == "time"
+
+
+def test_gate_rejects_round_with_stripped_type():
+    clean = {"shorts": 0, "errors": 0, "by_type": {}}
+    st = {"shorts": 0, "errors": 1, "by_type": {"starved_thermal": {"error": 1}}}
+    before = reroute.gate_score(clean, 15)
+    assert reroute.gate_score(st, 14) > before          # fewer unconnected but starved_thermal: rejected
+    assert reroute.gate_score(clean, 14) < before

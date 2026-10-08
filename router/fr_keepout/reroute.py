@@ -34,7 +34,18 @@ def _score(path, input_board, work: Path | None = None) -> tuple:
             u = metrics.unconnected(sexpr.parse_file(path), Path(input_board), work, "score")["unconnected"]
         except drc.DRCError:
             pass
-    return (r["shorts"], u, r["errors"])
+    return gate_score(r, u)
+
+
+# v13 (pcb-ee6): error types for which the evaluator strips a whole zone fill (or prunes much copper), so the
+# unpruned unconnected count under-reports the loss. A round that leaves one is never accepted.
+STRIPPED_TYPES = ("starved_thermal",)
+REJECT_U = 10 ** 9
+
+
+def gate_score(r: dict, u: int) -> tuple:
+    bad = sum(sum(r.get("by_type", {}).get(t, {}).get(k, 0) for k in ("error", "errors")) for t in STRIPPED_TYPES)
+    return (r["shorts"], REJECT_U if bad else u, r["errors"])
 
 
 def _shrink(s: dict) -> dict:
