@@ -80,7 +80,7 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 if inp.with_suffix(ext).exists():
                     shutil.copyfile(inp.with_suffix(ext), work / f"input{ext}")
             info["legalize"] = legalize.legalize(out, work / "input.kicad_pcb")
-            info["starved"] = legalize.clear_starved(out, work / "input.kicad_pcb")
+            info["starved"] = legalize.clear_starved(out, board, ses, work / "input.kicad_pcb")
             if info["starved"]["deleted"]:  # drop the stubs the deletion left dangling
                 info["legalize2"] = legalize.legalize(out, work / "input.kicad_pcb")
         else:

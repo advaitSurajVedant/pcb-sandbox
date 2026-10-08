@@ -12,7 +12,7 @@ verified_by: [pcb-yr5, pcb-7cf]
   baselines: playbook run-suite-baseline.
 
 ## Steps
-- [score-candidate-release-15] (+3/-0) Steps 2-6 are one command since pcb-o7f (run from M with Bash
+- [score-candidate-release-15] (+4/-0) Steps 2-6 are one command since pcb-o7f (run from M with Bash
   run_in_background, since smoke takes about 16 min): `uv run python scoreboard/tools/score_release.py --spec
   router/candidates/<id>.json --suite smoke --candidate-version <N> --router-commit <h>`. Add `--dry-run` first
   (it prints the 14 steps and preflight_problems). The script appends `<id>@v<N> <h>` to evaluated.txt (ADR-0004)
@@ -74,6 +74,8 @@ verified_by: [pcb-yr5, pcb-7cf]
   runs/quarantine/<cycle>/. The run in runs/eval/<id>/<suite>/ survives. Back it up, recreate the worktree
   (step 2), restore router at the scored commit, cp the run in, then run score_release.py with the same args plus
   `--skip-run --notes <file> --check <quarantined json>`. Expect differing_keys ["notes"] only. Nothing reroutes.
-- [score-candidate-release-17] (+0/-0) router/ calls to eval.kicad_py run against the release eval/ (pcb-e4s: v7 op
+- [score-candidate-release-17] (+1/-0) router/ calls to eval.kicad_py run against the release eval/ (pcb-e4s: v7 op
   "refill" was HEAD-only, so 4 boards exited 1 and v7 was rejected). Before launch, check `rg -n 'kicad_py.run' router/`
   ops in `git show 1e396ba:eval/kicad_py.py`; the dry run misses this. If an op is missing, still score, and note it.
+- [score-candidate-release-18] (+0/-0) Launch bare (`tools/gpu-run ...` alone; a wrapped call dies in the sandbox, pid 16, pcb-6xe).
+  Poll bare too: a chained `tools/gpu-run --status <id>` reports a live job as "killed" (pcb-aiy).
