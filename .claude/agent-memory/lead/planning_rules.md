@@ -4,6 +4,10 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- Audit/diagnosis beads for the referee need a hard shape: write the report row after each board, cap variants
+  (no open-ended what-ifs), and a turn budget under the 60-turn cap. pcb-2rk ("classify each DRC type") spent 61
+  turns and about 3 USD on what-if variants and left only a skeleton. In REVIEW, mine the partial JSONs in runs/
+  for the lead and reopen the bead (in_progress hides it from bd ready) with a narrower scope.
 - Planted synth boards don't get hard when you make them denser: pcb-7nx L3 (16-29 nets, 2 layers) came out clean
   in about 7 s with fr-keepout v19, even at the densest size where seeds still plant. Get difficulty from real
   boards or new generator features (fine pitch, mixed netclass widths, blocked channels), not from net count/size.

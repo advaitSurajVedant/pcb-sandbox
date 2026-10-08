@@ -5,13 +5,16 @@ Milestone M1: trustworthy evaluation. Evaluator e3 in force (release ece601a, RE
 suites and metrics + rule A (dev promote = >=1 T2 win and 0 T0-T3 losses). e2 numbers are for reference only.
 Champion: fr-keepout v16 (20c48ec). champions.json: dev-v1 = v16 e3 rows (runs/eval/fr-keepout@v16-e3/dev);
 smoke-v1 still v13 e2 rows. Two open RFCs wait for the human (router pcbnew = pcb-7sc; evaluator track width).
-Cycle 20261008-150622-c1: pcb-rvb and pcb-7nx closed. Incidents unchanged (58). No ops report this cycle.
-- Referee pcb-rvb: v19 scored (below). Rule A computes promote; HELD until pcb-7sc is decided. First run
-  of compare_reports --width: about 30 turns, under the cap (pcb-zwy fix works).
-- Builder pcb-7nx: synth L3 level (2 layers, 16-29 nets, 52-111 pads), 20 boards + data/manifests/
-  synth-v1-L3.json, L0-L2 byte-identical (check_synth_det 110, bad=[]). Hypothesis NOT met (informational,
-  v19 at 120 s): all probed boards clean in 6.7-7.8 s, also at a denser size (only 13/20 seeds plant there).
-  Planted density does not make boards hard. pending.txt now has v19.
+Cycle 20261008-155705-c1: pcb-6sx closed (no fix); pcb-2rk hit max turns; pcb-by5 closed by lead (no v20).
+Incidents unchanged (58). No ops report this cycle. router/ unchanged (no new pcbnew imports).
+- Builder pcb-6sx: hypothesis NOT met, no v20 (informational). bms-c1's 765 FR violations are static
+  (overlapping In1/In2 planes in the DSN); the 57 unconnected are mostly GND zone islands (17 F.Cu pour
+  islands). FR cap 150 s + 30 stitch tries: 58 unconnected, 288.7 s. Reverted. Idea: batch GND island
+  stitching (one via per island, one refill + DRC per batch). New: scripts/six_board.py.
+- Referee pcb-2rk: 61 turns (about 3 USD), only the report skeleton. Partial JSONs in runs/referee/
+  ref-audit/. Lead reading (informational): manifest T2 matches the run WITHOUT .kicad_pro for PocketBeagle
+  (.186), hackrf (.674), OLIMEX (.370 vs .351); WITH it + refill: 1.0 / .976 / .934. So the main loss looks
+  like rules not carried at harvest. Reopened with a 30-turn scope (fill the table, 3 runs, file the bug).
 
 ## Results (referee)
 e3 (scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v19-e3.md, *-v17-e3.md, *-v16-e3.md):
@@ -33,22 +36,20 @@ e2 (reference only):
 ## Risks
 - e3 has no width check. Until e4, only compare_reports --width (bullet 23/24) guards promotes. v19 passes it.
 - dev-v1 is saturated (v19 clean 96/97; only bms-c1 left). Planted L3 did not add difficulty, so dev-v2
-  (ADR-0006 B) depends on real boards, which first need the pcb-2rk audit (why routed GitHub references
-  score T2 .04-.98).
+  (ADR-0006 B) depends on real boards, which first need the pcb-2rk audit. If the harvest dropped project
+  rules, the 34 rejected references (and maybe dev-v1's GitHub cases) were checked with KiCad defaults.
+- Open-ended referee audits drift into what-if variants and hit the turn cap (pcb-2rk, about 3 USD).
 - bms-c1 uses 263-273 of 300 s. Under load it could hit the cutoff.
 - router/ imports pcbnew (gridroute.py, 9.0.8-checked) without an ADR until pcb-7sc is decided. This also
   holds the v19 promote.
 - One runner slot; busy slot exits 75. Seeds are inert; noise comes from the wall-clock cutoff.
 
-## Next (PLAN c20261008-155705)
-- [builder] pcb-6sx (P1): bms-c1 at netclass width, fr-keepout v20. The loss is in the router (FR ends at
-  job_timeout 203 s with 41 unrouted and 765 FR violations; the evaluator deleted only 5 items). Step 1
-  diagnoses the violations and unrouted pairs from v19 artifacts, then ONE mechanism. Done: < 57
-  unconnected, <= 280 s, the other 6 GitHub boards and synth-L2-1 not worse; no-fix close is allowed.
-- [referee] pcb-2rk (P1) first: audit the 8 GitHub references (T2 loss per DRC type). It decides which real
-  boards can enter dev-v2. Then pcb-by5 (gated on pcb-2rk + pcb-6sx): score v20 vs v16 (and vs v19),
-  with the width scan. Promote stays HELD until pcb-7sc.
+## Next (REVIEW c20261008-155705; PLAN refines)
+- [referee] pcb-2rk (P1, reopened): finish the audit in 30 turns from the existing JSONs (notes hold the
+  scope). Output: report table + a builder bead for the harvest rules bug, if confirmed.
+- [builder] after pcb-2rk: fix the harvest rules carry-over in scripts/build_boardset.py and re-harvest the
+  34 rejected references (feeds dev-v2). Optional P2: batch GND island stitching for bms-c1 (v20).
 - [human] pcb-7sc (router pcbnew: A amend ADR-0002, lead recommends) and evaluator-track-width-check (lead
-  supports option 1, e4). On pcb-7sc A: ADR-0007, then the referee promotes the best of v19/v20 on dev-v1.
-- Later: dev-v2 manifest + release RFC (after pcb-2rk), smoke rescore of the new champion (gpu job, not in
-  a cycle with pcb-2rk board runs), FR 2.4.1 dev under e3, generator difficulty features (not density).
+  supports option 1, e4). On pcb-7sc A: ADR-0007, then the referee promotes v19 on dev-v1.
+- Later: dev-v2 manifest + release RFC, smoke rescore of the new champion (gpu job, not in a cycle with
+  pcb-2rk board runs), FR 2.4.1 dev under e3, generator difficulty features (not density).
