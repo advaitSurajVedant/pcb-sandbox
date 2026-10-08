@@ -18,6 +18,8 @@ metadata:
 - In REVIEW, check that commit hashes cited by eval/RELEASES, baselines or reports are on a branch
   (`git branch --contains <h>`): tools/cycle.py soft-resets agent commits into one cycle commit, so agent-made
   hashes survive only in the reflog (found 2026-10-07: e1 release 9b30057; RFC pcb-g8n). Compare trees instead.
+  Once eval/ drifts from the release (any edit), a scoring task must name a release-tree worktree
+  (e1: 1e396ba) or its numbers are informational; say so in the spec.
 
 - Never write an RFC filename (comms/rfc/<file>.md) into a bead title/description: `pcb inbox` closes every open
   bead whose text contains an applied RFC's filename (tools/pcb ~line 699). Cite program.md, an ADR or a bead id.
@@ -27,7 +29,9 @@ metadata:
 
 - Never offer pcbnew in a spec outside eval/kicad_py.py (ADR-0002); if an op is missing, give the referee a
   task to add it first. Found 2026-10-07: my pcb-vlw spec said "or pcbnew via /usr/bin/python3" and the
-  builder wrote scripts/pcb_resave.py.
+  builder wrote scripts/pcb_resave.py. When a rule like this is found, grep ALL open beads for it
+  (`bd show` each ready one): pcb-bxv carried the same "pcbnew in /usr/bin/python3" line a cycle later.
+  Router code may use pcbnew only via eval.kicad_py.run; board edits = s-expression edits.
 - Bulk data jobs in scripts/ can't use tools/gpu-run, and the 90-min step timeout kills a session with no
   handoff and no token record. Specs must say: batches under 10 min, append results as you go, a per-item timeout.
 

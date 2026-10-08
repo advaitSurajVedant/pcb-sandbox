@@ -1,6 +1,7 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [e1 release freeze](e1_release_freeze.md) — eval/ frozen at 9b30057 (eval/RELEASES); any eval/ edit = informational; commit -F
+- [Bash permission check](bash_permission_check.md) — $var, env-prefix, long -m refused headless; probe scripts in runs/referee, commit -F
+- [e1 release freeze](e1_release_freeze.md) — eval/ frozen at 9b30057; 8b15f48 (refill op) diverged, so runs are informational until e2
 - [Concurrent cycle runs](concurrent_cycle_runs.md) — tools/pcb cycles run referees in this tree; check bd/sessions before resuming
 - [Freerouting/KiCad round trip](freerouting_kicad_roundtrip.md) — resave drops fields, job_timeout grace, SES moves footprints, teardrop zones
 - [kicad-cli DRC quirks](kicad_cli_drc_quirks.md) — report caps 199/499, silent re-netting, stored fills, inert exclusions, dangling=warning

@@ -16,3 +16,14 @@ expected effect: incidents per cycle drop to real out-of-area writes. Fewer fals
 verify: the next cycle's registry/incidents.jsonl has no rows for these paths; a deliberate test write to
   /.bashrc with content is still quarantined (A).
 rollback: revert the cycle.py or .gitignore change.
+addendum (REVIEW 20261007-183902-c1): .pytest_cache/ is not in .gitignore, so every pytest session adds 4
+  quarantine incidents (8 of 10 incidents in cycle 20261007-183902-c1). Add `.pytest_cache/` to .gitignore
+  (or `addopts = "-p no:cacheprovider"` in pyproject.toml). No content risk: pytest's cache only.
+addendum (supervisor 20261007-183902-c1): why pcb-g8n part B didn't help: IGNORED_OK/IGNORED_OK_PARTS
+  (cycle.py:42-44) are only checked in ignored_snapshot() for "!!" files. .pytest_cache/ isn't git-ignored
+  (`git check-ignore` gives nothing), so it shows up as "??" in enforce()'s porcelain() loop (cycle.py:218-220).
+  That loop checks only allowed(). Fix: add `/.pytest_cache/` to .gitignore. Another way to fix it: at
+  cycle.py:220 use `bad = [p for p in paths if not allowed(p, role) and not ignored_ok(p)]`. The other 2
+  incidents are "(agent commits)". They're harmless now that cycle.py:350 keeps refs/agent/<cycle>/<step>,
+  but each one still triggers a supervisor run. Optional fix at cycle.py:352: call log_incident(...) without
+  incidents.append, so the event is logged but not counted.

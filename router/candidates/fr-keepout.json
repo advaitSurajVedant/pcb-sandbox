@@ -1,0 +1,3 @@
+{"id": "fr-keepout", "command": ["uv", "run", "python", "-m", "router.fr_keepout", "{input}", "{output}", "{budget_s}", "{seed}"],
+ "seeds": [0], "cwd": ".", "deterministic": "when Freerouting finishes before its job_timeout",
+ "note": "Freerouting 2.4.1 as the baseline, plus DSN keepouts over netless copper text/graphics and a post-import legalize pass (kicad-cli DRC; deletes routed items in shorts/clearance errors, 3 passes)"}

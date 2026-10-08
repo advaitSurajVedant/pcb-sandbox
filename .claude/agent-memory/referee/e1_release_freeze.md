@@ -8,6 +8,9 @@ e1 was released 2026-10-07 (pcb-m9f): approved tree afba448, release commit 9b30
 (the human's eval/VERSION holds only "e1"). eval/baselines/publish.py labels a run "e1" only if the run's eval/
 tree equals 9b30057's, ignoring VERSION and RELEASES.
 
+Sanctioned divergence: commit 8b15f48 (pcb-4lb, refill op + tests) changed eval/, so all runs after it are
+informational until e2 (pcb-lp6 RFC must list it). Don't publish anything as e1 from a later tree.
+
 **Why:** the human approved a specific tree; tests and README count as part of it, so even a harmless test fix
 silently downgrades every later result to informational.
 **How to apply:** keep scratch/report scripts in runs/referee/ or scoreboard/, never eval/. A bug fix or test
