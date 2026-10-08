@@ -45,12 +45,12 @@ Cycle 20261008-074121-c1: 2 beads closed (pcb-ahp, pcb-ee6), 0 new incidents, no
   finish in another role's step get scoreboard/ writes reverted (pcb-kak): publish with bare --report-only.
 - Lead is the costliest role ($40 of $86 list, 1 day, 55 runs). Keep reviews short. pcb-zwy scripts the compare.
 
-## Next (REVIEW c20261008-074121: e2 is cut; baselines, then candidates under e2)
-- [referee] pcb-lx6 (P0, unblocked): first add the eval/RELEASES e2 line (release 69e40e9, approved ec94c66) and
-  confirm `git diff 69e40e9 HEAD -- eval/` is RELEASES only; then null on dev + smoke (foreground), FR on dev
-  via bare gpu-run (detached), synth vs GitHub split.
-- Next PLAN: referee scores v13 on smoke + dev under e2 (v11 too if v13 loses a board): first chance to promote
-  over null. No more gate tuning until that result.
-- Later: [referee] pcb-zwy (compare script), [builder] pcb-0s5 (video throughput, run card first).
-- T2 levers (best e1 v11 .9105): video ~571/1458 unconnected (up to +.028), ~50 post-FR connections on 4 boards.
+## Next (PLAN c20261008-080508: e2 baselines, then v13 under e2; slot: FR dev, v13 dev, v13 smoke, FR smoke)
+- [referee] pcb-lx6 (P0): eval/RELEASES e2 line, then null on dev + smoke (foreground), FR dev detached,
+  champions.json dev-v1 entry. FR smoke e2 moved out (runs after v13). Dev boards are tiny (synth 8-28 pads).
+- [builder] pcb-b5e (P1): v13 on the 7 GitHub dev boards + 3 synth, one per foreground call, informational.
+  Looks for T0/T1/over-270 s risks (bms-c1: 1344 pads, 62 zones). v14 only for a general T0/T1 fix.
+- [referee] pcb-8a7 (P0, waits on lx6): score v13 (d273784; v14 if b5e shipped one) on dev (in-step wait) then
+  smoke (detached) with --release-commit = the RELEASES commit. Promote on dev only if smoke doesn't reject.
+- No gate or T2 tuning until pcb-8a7's dev result. Later: pcb-zwy (compare script), pcb-0s5 (video throughput).
 - [human] driver RFCs open: pcb-kak, pcb-rmi, pcb-aiy, pcb-3i0, pcb-4lv.
