@@ -1,0 +1,22 @@
+{
+ "run_id": "2026-10-08-builder-0s5-01",
+ "role": "builder",
+ "task": "pcb-0s5",
+ "hypothesis": "video is Freerouting-throughput bound (one single-threaded pass of 205 s, cut by job_timeout, 583 unrouted left); running fr-keepout's Freerouting with -mt 4 instead of 1 (32 cores free) completes more connections inside the same 203 s job_timeout, so video unconnected falls to <=520 with wall time <=270 s",
+ "commit": "3b77536",
+ "config": {"candidate": "router/candidates/fr-keepout.json", "spec_version": 15, "planned_change": "threads 1 -> 4 in router/fr_keepout (not eval/baselines THREADS)"},
+ "dataset": "smoke video (2 repeats), kit-dev-coldfire (1), via runs/builder/fr-keepout-wip.json",
+ "seeds": [0],
+ "budget": {"wall_s": 3000, "gpu_h": 0},
+ "used": {"wall_s": 0, "gpu_h": 0},
+ "outputs": [],
+ "informational_metrics": {
+  "time_breakdown_v13_video_s": {"total": 228.8, "pre_freerouting_export_and_dsn": 14, "freerouting_job": 207.7, "freerouting_pass1": 205.2, "post_import_legalize_starved_reroute_stub": 22, "reroute_s": 12.8},
+  "evidence": "freerouting.log: ONE pass (#1) 1345 -> 583 unrouted, 205.23 s wall, 201.47 CPU s (single thread fully busy), ended 'completed with timeout' (job_timeout 203 s); no later passes and no optimizer ran. reroute made no change (before == after [0,591,0], stopped 'time'). About 91% of the 229 s is Freerouting pass 1.",
+  "why_threads": "the pass never finishes, so extra phases are not the cost; only per-pass throughput is. THREADS=1 is a constant in eval/baselines/freerouting.py (read-only); fr_keepout passes base.THREADS to -mt, so the change is a local constant in router/fr_keepout.",
+  "rejected": "trimming optimizer/later phases (they never run); disjoint-net parallel jobs (complex, merge risk); reroute is only 12.8 s and a no-op on video.",
+  "caveat": "Freerouting multithreading may cost determinism and memory; check CPU s vs wall s and T1/T2 on video.",
+  "gate": "no router/Freerouting run until tools/gpu-run --status fr-smoke-e2-20261008-101000 prints an exit code"
+ },
+ "status": "planned"
+}
