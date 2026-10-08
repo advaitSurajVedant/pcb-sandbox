@@ -1,6 +1,6 @@
 ---
 name: gpu-run-detached-eval
-description: How eval suite runs start detached under tools/gpu-run (script paths, commit rule) and why reruns need their own spec id
+description: How eval suite runs start detached under tools/gpu-run (script paths, commit rule) , why reruns need their own spec id, and how to recover a quarantined score job
 metadata:
   type: project
 ---
@@ -17,6 +17,13 @@ overwrites the raw e1 run there. For informational or verification reruns, use a
 The score_release job's out.log stays at 0 bytes for the whole run (about 16 min on smoke), because it prints only at
 the end. An empty log while the status says "running" is normal, not a hang. The job forwards argv unchanged, so
 the short `--report-only --notes` step can run in-session via scoreboard/tools/score_release.py directly.
+
+If a detached score job finishes during another role's step, the driver reverts its scoreboard/ writes and quarantines
+the reports to runs/quarantine/<cycle>/ (RFC pcb-kak). The run in runs/eval/<id>/<suite>/ survives. Recovery (pcb-330,
+about 5 turns): back up the run; `git worktree add --detach runs/wt/e1 1e396ba`; restore router at the router commit;
+cp the run into the worktree; score_release.py with the same args plus `--skip-run --notes N --check <quarantined json>`.
+The check should report differing_keys ["notes"] only. Poll `--status <id>` as its own Bash call: a chained poll
+right after launch falsely printed "killed" (RFC pcb-aiy).
 
 **Why:** a gpu-run job dies with ModuleNotFoundError under `-m`-only entry points, and a rerun under the same id
 silently clobbers the countable run.

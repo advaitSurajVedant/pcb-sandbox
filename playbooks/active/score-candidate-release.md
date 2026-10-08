@@ -12,7 +12,7 @@ verified_by: [pcb-yr5, pcb-7cf]
   baselines: playbook run-suite-baseline.
 
 ## Steps
-- [score-candidate-release-15] (+1/-0) Steps 2-6 are one command since pcb-o7f (run from M with Bash
+- [score-candidate-release-15] (+2/-0) Steps 2-6 are one command since pcb-o7f (run from M with Bash
   run_in_background, since smoke takes about 16 min): `uv run python scoreboard/tools/score_release.py --spec
   router/candidates/<id>.json --suite smoke --candidate-version <N> --router-commit <h>`. Add `--dry-run` first
   (it prints the 14 steps and preflight_problems). The script appends `<id>@v<N> <h>` to evaluated.txt (ADR-0004)
