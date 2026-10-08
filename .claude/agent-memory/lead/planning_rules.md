@@ -49,7 +49,8 @@ metadata:
   relaunch. Always poll with a bare standalone call before believing a job died (RFC pcb-aiy).
   A bead left in_progress across cycles is hidden from `bd ready`, so the builder idles even when the spec has an
   in-flight step (c20261008-010844: compare skipped). For multi-cycle beads, `bd update <id> --status open` at the
-  end of PLAN/REVIEW so `bd ready --claim` returns it. While running, out.log stays empty: progress = results.jsonl rows.
+  end of PLAN/REVIEW so `bd ready --claim` returns it. It happened again with pcb-jko (referee, c20261008-011633), so
+  run `bd list -s in_progress` at the start of every PLAN and reopen the stale ones, for every role. While running, out.log stays empty: progress = results.jsonl rows.
 
 - Never offer pcbnew in a spec outside eval/kicad_py.py (ADR-0002); if an op is missing, give the referee a
   task to add it first. Found 2026-10-07: my pcb-vlw spec said "or pcbnew via /usr/bin/python3" and the

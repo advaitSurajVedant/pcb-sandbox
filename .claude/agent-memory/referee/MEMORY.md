@@ -1,7 +1,7 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
 - [gpu-run detached eval](gpu_run_detached_eval.md) — scripts under eval/ only, launch next session after commit; rerun specs need a new id
-- [bd claim vs plan](bd_claim_vs_plan.md) — --claim may pick a P2 over the plan's P1; check STATUS Next, switch claims
+- [bd claim vs plan](bd_claim_vs_plan.md) — --claim order != plan/slot order (either way); check STATUS Next, switch claims
 - [Bash permission check](bash_permission_check.md) — $var, $(...), env-prefix, for, awk $1, sleep refused headless; scripts in runs/referee
 - [e1 release freeze](e1_release_freeze.md) — eval/ frozen at 9b30057; countable runs from a release worktree; playbook score-candidate-release
 - [Concurrent cycle runs](concurrent_cycle_runs.md) — tools/pcb cycles run referees in this tree; check bd/sessions before resuming
