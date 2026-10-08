@@ -10,9 +10,9 @@ metadata:
   there (fab rules, budgets) are what unblock new tasks; otherwise keep the existing tasks and don't add more.
 - A task note saying "run in progress" can be stale: check that its runs/ output dir exists. Bash background jobs
   die when the session ends. Size long eval runs to fit one session (look at the runtimes in an earlier
-  results.jsonl). Specs must say to start the run first and keep the session alive with foreground waits: pcb-260
-  coded, launched, then ended its session, and lost the run. The detached-runner RFC (gpu-run for eval) was accepted
-  but `gpu-run x uv run python eval/run_suite.py` fails with ModuleNotFoundError (checked 2026-10-08).
+  results.jsonl). Agents can't keep a session alive: foreground sleep and until-loops are blocked, and
+  run_in_background dies when the session ends (pcb-260 lost a run this way). So any run over about 10 min goes
+  through tools/gpu-run. Since b6cacfd, `tools/gpu-run x uv run python eval/run_suite.py ...` works.
 
 - Suite families must be disjoint (smoke vs dev vs test). smoke-v1 uses the KiCad demos, so the demos can't feed
   dev: board-collection specs must target new families (synthetic, GitHub repos), and count toward dev's ~200.
@@ -38,6 +38,8 @@ metadata:
   Found 2026-10-07: pcb-vlw closed "accepted and applied" with no work done.
 - tools/gpu-run only starts router/ or eval/ scripts whose trees match the step's base commit: code or manifests
   written in a step can run detached only from the next cycle. Stage tasks: write+commit, then a run task.
+  gpu-run has one job slot (PCB_MAX_GPU_JOBS=1), so detached runs from all roles queue behind each other. Plan
+  them in priority order, one launch per cycle. The upside is that time-bounded runs don't compete for CPU.
 
 - Never offer pcbnew in a spec outside eval/kicad_py.py (ADR-0002); if an op is missing, give the referee a
   task to add it first. Found 2026-10-07: my pcb-vlw spec said "or pcbnew via /usr/bin/python3" and the
