@@ -96,6 +96,10 @@ metadata:
 - Validated: referee beads with one goal, a turn budget and an exact "done when" (lp6: make_dev twice + cmp,
   pytest, file the RFC) took 27 turns, after overruns of 65 and 69 on open-ended beads. A priority-ordered
   fallback ("lp6 if rkq is closed, else 7cf") worked even though `bd ready --claim` first grabbed the wrong bead.
+- Rule A (e3) counts wins, not their size. Some boards flip with DSN wire order (synth-L2-1, pcb-644: v15's 1.0
+  was luck), so a single-board win can come from an unrelated change. Builder specs that target such a board must
+  name a mechanism (e.g. a fallback for leftover unrouted nets), and "done when" must include a handoff and run card
+  even on a no-fix close (pcb-644 skipped both).
 
 - When the builder has no queued bead, find the completion loss cheaply before picking a quality task: per-board
   results.jsonl has tiers.detail.{unconnected_legal, deleted_copper, error_types} next to the router's own
