@@ -44,13 +44,13 @@ Cycle 20261008-012230-c1: 1 bead closed (pcb-jko), 0 new incidents, no ops repor
 - runs/tmp is 117 MB; deleting data needs the human, so ask when it starts to matter.
 
 ## Next
-Review c20261008-012230 (M1 blocked on e2; v5 scoring running, then measure noise).
+Plan c20261008-012914 (M1 blocked on e2; v5 scoring running at 01:29, then measure noise). No new beads.
 - Poll ONLY with bare `tools/gpu-run --status <id>`; chained/cd calls can falsely say "killed" (RFC pcb-aiy).
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. pcb-rmi: driver waits on a busy
   slot. pcb-aiy: gpu-run heartbeat for sandboxed status calls. pcb-3i0: low urgency.
-- [referee] pcb-330 (P1): poll v5-score-20261008-012700; on exit 0 run --report-only with the v5 notes (handoff
-  2026-10-08-pcb-330-launched.md lists the required contents), append evaluated.txt, close. Still running: end.
-- Unblocked when pcb-330 closes: pcb-6sh [referee, P2] 5-seed spread on coldfire+video (one gpu-run, <1 h);
-  pcb-xks [builder, P1] lift complex_hierarchy T2 above FR .688 (10 s board: iterate in-session, spec id
-  fr-keepout-wip; one full smoke gpu-run only after pcb-6sh's job ends).
+- [referee] pcb-330 (P1): poll v5-score-20261008-012700; on exit 0 run --report-only with the v5 notes, append
+  evaluated.txt, vote, close; with turns left, launch pcb-6sh step 2 (5-seed spread, bare gpu-run). Running: end.
+- [builder] pcb-xks (P1) is now unblocked (dependency removed so the builder does not idle). Diagnose
+  complex_hierarchy from existing artifacts first; no router runs until v5-score has an exit code; 10 s runs are
+  fine during pcb-6sh; one full smoke gpu-run only when the slot is free.
 - After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot).
