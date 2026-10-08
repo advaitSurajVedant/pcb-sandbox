@@ -1,0 +1,2930 @@
+{
+ "suite": "dev",
+ "version": "dev-v1",
+ "role": "dev",
+ "evaluator": "e2",
+ "kicad": "9.0.8",
+ "budget": {
+  "wall_s_per_board": 300,
+  "seeds_if_stochastic": 3,
+  "note": "same for champion and candidate; one board at a time on the referee machine"
+ },
+ "build": "python3 -m eval.suites.build dev (KiCad 9.0.8 resave of the source = reference; input = eval.geom.strip_copper of the reference + its project files)",
+ "selection": "eval/suites/make_dev.py docstring",
+ "candidates": [
+  "data/manifests/synth-v0.json",
+  "data/manifests/github-v0.json"
+ ],
+ "excluded": [],
+ "boards": [
+  {
+   "id": "synth-L0-1",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-1/reference.kicad_pcb",
+   "source_url": "planted:seed=1",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "bf03edfd4083c356dba0bf480948f76f1f40d5dee3b5840d69a5439d011ee017",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "9d9d682b29981a87f2669e40a26eb073bbce086bae71b40f05935581cec8bb1f",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "e9d8e351e6544618497da46ca9633ad9b700ae72375b600716dab37979d501a9",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 20,
+    "nets": 10,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 10
+   }
+  },
+  {
+   "id": "synth-L0-2",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-2/reference.kicad_pcb",
+   "source_url": "planted:seed=2",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "702eff9f423db49b9f2a9e2752e550474cdff0ae1083c204b3f5e80d02414322",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "03544876cdee0751e8e0a303254f387f62caaa6d0a843b167c025ce79c199a97",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "683781f48eae29cb99e0d98f833cbdc8cf70a7fb8f1ee95f08e2cc26e7153800",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 7,
+    "pads": 10,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 5
+   }
+  },
+  {
+   "id": "synth-L0-3",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-3/reference.kicad_pcb",
+   "source_url": "planted:seed=3",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "fa2648005106bcdbdcaeff6be357af5d0036d7d7ac55ca8c85dc5b6f709b8021",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "5d115ca31d4f9e8f9ef3e9750d804f56354bc1e045617fe313b26b46d98790a8",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "b64375db44f91c786c37130826d1508669da87dca291cbb756d95291b620d047",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 6,
+    "pads": 10,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 5
+   }
+  },
+  {
+   "id": "synth-L0-4",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-4/reference.kicad_pcb",
+   "source_url": "planted:seed=4",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "7a78e5d24a251531a5de6e364ca3b5cbffaff8fc9e3bd0459a04d2b67fe9c1f6",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "016607d5ed92dee87c57094e48453477673c8789b0849d2915715859b9a8526e",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "1a43aa402ed6f809c0e70b9f750eb2936df4e3a4f804c0ff3e16eedbe65a0582",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 12,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 6
+   }
+  },
+  {
+   "id": "synth-L0-5",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-5/reference.kicad_pcb",
+   "source_url": "planted:seed=5",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "76dee43195f2448d4e40fddbb21b27af6f61fc5c598f85d82a9c317e9bdab1ef",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "4c5527bab1136b4b8ca976b259b2b7ddc4c05eff120eaab0a4a69d793c2ed3b0",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "463ad39713220fcbfb8c83a5b3c1cfa30cc316b1665b58dd08bf9db8ed246e27",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 11,
+    "pads": 16,
+    "nets": 8,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 8
+   }
+  },
+  {
+   "id": "synth-L0-6",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-6/reference.kicad_pcb",
+   "source_url": "planted:seed=6",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "fd5daae62c0829200a1eae264e4c024c9b4ca2528e8c33793f76fc83b2a2777d",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "719139e2e74d76a01f5cb175872ae16e000357947928114c5b19a4f916cff5af",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "9a601948a58caa788c29cecd5f0417a8832b274f9b7faed4bbb85fca2a2741a0",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 5,
+    "pads": 10,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 5
+   }
+  },
+  {
+   "id": "synth-L0-7",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-7/reference.kicad_pcb",
+   "source_url": "planted:seed=7",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "d9d685cc8fc9d0a751e2e3791149420197162a2132d13b925ddcc3a1b0e73038",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "2c2907d8862388cac0f4204cf445c53034f4782c66b2fd563bc31a9f302f546d",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "77cbc69e114984c76aa9c40175fc4b59978007fa5a07246d0fb4ed3373d8afbe",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 12,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 6
+   }
+  },
+  {
+   "id": "synth-L0-8",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-8/reference.kicad_pcb",
+   "source_url": "planted:seed=8",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "cbbbf20728981efc6b27642828a235960205246d8379cb5917ad9b954e71863d",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "ba352fcd9f1811287261fffbe6e65ef760f336fb3fc47898381a979a1fe1af34",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "2074bce35d215eec757a73e843ea57de52bb5b220cba494ab10f1f55928dd808",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 13,
+    "pads": 20,
+    "nets": 10,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 10
+   }
+  },
+  {
+   "id": "synth-L0-9",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-9/reference.kicad_pcb",
+   "source_url": "planted:seed=9",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "5b08b86e99f264e4379ec130c0207061f5995b6bd827c349f807cd159ba65e4e",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "5440a85b9456b10ac3c75ebeb8cd26a0dea446aa5ee5c50350e41c8f5f13d217",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "e3fd9ca9805c43a1b2566600a68fcd39b3496357ca053e2ad508f5c685eff24e",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 7,
+    "pads": 12,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 6
+   }
+  },
+  {
+   "id": "synth-L0-10",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-10/reference.kicad_pcb",
+   "source_url": "planted:seed=10",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "9b8ab061982554507bbe10ef85d63bf5cb273cc691198ff6965ba566f60f764a",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "6d3d12ac499f1ef035c5ac79634fa03bb1a8efbf12a9c8003042794efd4a517f",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "09e19e035cb0302ebc934aa646cef8058c91f6b0fb8fb30c3813a47f5fa5b989",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 10,
+    "pads": 16,
+    "nets": 8,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 8
+   }
+  },
+  {
+   "id": "synth-L0-11",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-11/reference.kicad_pcb",
+   "source_url": "planted:seed=11",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "d60f4153155d24bd1d38ca9025c4291357062de648faa2192e1933c43e56c355",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "ec17428f94fea0f9bbdfeba53e089cfdb61e3ac2c73f80b0da71f97be530bb72",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "c2ec6b2cbde04f102a6ff28384127e9ced7294150e7883e20f47dfbf8c8df34d",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 12,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 6
+   }
+  },
+  {
+   "id": "synth-L0-12",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-12/reference.kicad_pcb",
+   "source_url": "planted:seed=12",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "71aea11f80fc935b18a3d6937826cec6f27f3fdc2c565d09f4f43f131d56b97e",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "2f48c15aef1645ed2d9b467e640d9fbc440f213041a33a3820021bcc67b1cff8",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "58694028a09a0637e8bfb85f78c79a68b09c713107d5595fc22ec76a9a51ff66",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 20,
+    "nets": 10,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 10
+   }
+  },
+  {
+   "id": "synth-L0-13",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-13/reference.kicad_pcb",
+   "source_url": "planted:seed=13",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "067540312ec01222c45fb8591cd96d61a9624229f6faa42a9654dbc132c14b8d",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "ec69821aafeb9fa5e9c4ec3ed62c970e4ee2d4becd0e6575b7b2cd01803e8d7b",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "bcc319a5c02d31b3b698ad0e2f2adefb2e1d0fbaf7fa2b3b8d3a136615e5cc64",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 14,
+    "nets": 7,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L0-14",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-14/reference.kicad_pcb",
+   "source_url": "planted:seed=14",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "c0afe972d1e44e9e6886e3c0d9c9169b23dedc65916a295625377a013a7f53d4",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "ea6c648d1b7b912d554c920c1ab01f38b3a91235cf944dbde0d8a52bdd063368",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "e8b9545423195385e88a7c6f6ee8f7223032465a4762a19de71f81f4f89580e9",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 13,
+    "pads": 20,
+    "nets": 10,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 10
+   }
+  },
+  {
+   "id": "synth-L0-15",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-15/reference.kicad_pcb",
+   "source_url": "planted:seed=15",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "1a7a1fc5057ee455a0363d38ac2b44ffb3351c91ea9d4d4e03b756e4babb18c7",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "ab0c8b6275079d661e2b411b672048a38d2922ba87eef5df5086910efee03a82",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "2889223c5359b2d0fc96751ab30c9fa8238ceca697246dff39e810079d4e57f7",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 5,
+    "pads": 10,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 5
+   }
+  },
+  {
+   "id": "synth-L0-16",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-16/reference.kicad_pcb",
+   "source_url": "planted:seed=16",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "504e18f4176c417640290452bb6e110a68eb73ca8f5102644116be6e35bf35af",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "9683393eac5fbec3b852ef88f5cd113e5f4c13d4e798d35c86fa5520c215f3eb",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "b3675ec16ebec7444c8301c6ae7ef2681e1c7e83d87cc8fd3bcda9ae60b9900b",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 9,
+    "pads": 16,
+    "nets": 8,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 8
+   }
+  },
+  {
+   "id": "synth-L0-17",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-17/reference.kicad_pcb",
+   "source_url": "planted:seed=17",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "8801e135706e989e52c102c1c803fe09d4cab63a625bb04757a34cbc4e6cb442",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "f53e49e1ceb3372a0417684249030658dc14d9611a8a3c319232863110105157",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "031fe2f168625e14937aa132c6ea974f7103c2d7b898a5cdda9b4287c2a32036",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 10,
+    "pads": 18,
+    "nets": 9,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 9
+   }
+  },
+  {
+   "id": "synth-L0-18",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-18/reference.kicad_pcb",
+   "source_url": "planted:seed=18",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "d076c334bb1a2b24c07a9946cef255726cc64f1aaa737334e20c95fa5fb7462c",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8350f7b46438e09cad09054302dbf13e85b346259e2c717c6a5236450d7737c8",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "55397c965386467a61799ac17899479fee6441a7fb5939795452eae2deeeb740",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 7,
+    "pads": 12,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 6
+   }
+  },
+  {
+   "id": "synth-L0-19",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-19/reference.kicad_pcb",
+   "source_url": "planted:seed=19",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "88c5a231a554046595aec8df21ff480067defb21150107764ca4a90a3d273653",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "2a202614af4dd47aee9852b077a8951996fff2f0a05f9a51e5b1bb03abdb8241",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "5e296d200fef5dae303663bec5396f2d3e003f48d69ee6ee87734cf4e7adf48f",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 12,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 6
+   }
+  },
+  {
+   "id": "synth-L0-20",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-20/reference.kicad_pcb",
+   "source_url": "planted:seed=20",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "9d6e6743e32452f3c34d62c129624bc237b729c327f1987554f23c4b2330f39a",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8044d74cb4ce509511c480a360b836fae5463f26cb9697f6def806c43d480901",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "72f0afceb732f3ac4d3b4363bd4d8a1aafcd966adcda2ea6500f1964d800eb35",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 18,
+    "nets": 9,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 9
+   }
+  },
+  {
+   "id": "synth-L0-21",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-21/reference.kicad_pcb",
+   "source_url": "planted:seed=21",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "79d80b77d580b0011d3e1009e71bd57bc27c6fd7abd445d584b115d5fd63c001",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "453ae6cff38637ba326ddf2e927a879b31c5a52eacc5dfba2807cb33aa9e6ff9",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "966184ac4d83c049c897c265d7f9a4e6d1cc4b8f9f9e3761b88eabd45530a218",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 9,
+    "pads": 16,
+    "nets": 8,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 8
+   }
+  },
+  {
+   "id": "synth-L0-22",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-22/reference.kicad_pcb",
+   "source_url": "planted:seed=22",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "e8d5ddfe6b5b724e38335beed5a6342e1f07ba914e183be1f5d94bc9a80edd2d",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "ad98f5fde0008948c11f6e793cc3f0ba58c42ad9455666173dd1c7a1e47528a3",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "922197904e67e5978d22f9eb9e70c69471e8d9ed16217a8f6a31b5127f66f0f6",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 9,
+    "pads": 14,
+    "nets": 7,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L0-23",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-23/reference.kicad_pcb",
+   "source_url": "planted:seed=23",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "66f360f8808c858b1b22f2c882f0bd7c937d694b898e126c858e7350d7506b19",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "45442e588f40d6b3dcff060b681e379cc41d359a1ba6d9d2c7c12674d60765bd",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "74af52657f978a31c350e61611eb11cc1f73ee9b8124e9844730865e5e1b1214",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 11,
+    "pads": 18,
+    "nets": 9,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 9
+   }
+  },
+  {
+   "id": "synth-L0-24",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-24/reference.kicad_pcb",
+   "source_url": "planted:seed=24",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "a5bd9ff125ceec56fe085f06e42f125750562ffe44c1629155051e78cc627067",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "3100198bcce9c4341ee304cc6ee0930850003e90104c53e8415a9a5964b3fa85",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "2ad2e1def879cd428b612800b67a907c8fc39193f4bd7b451be4652048731507",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 10,
+    "pads": 18,
+    "nets": 9,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 9
+   }
+  },
+  {
+   "id": "synth-L0-25",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-25/reference.kicad_pcb",
+   "source_url": "planted:seed=25",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "dc492a0c78062c6584e8eb6f5a94e9d6ec409a44f2b272ae6ab10c1ea48a7c54",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "79bf7357f6e1a55e47176ade49fe7dbc4bb786e716339326bbb5e56bbbdf6b19",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "e41bc84af2990225ef79020bf99d9d10e2dfc7ddc80951fc4afd2afdfd098e5f",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 14,
+    "nets": 7,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L0-26",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-26/reference.kicad_pcb",
+   "source_url": "planted:seed=26",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "140f5a49255ae899a2532e3765400f26735da07e5271e3e293d324800efe7a38",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "2c7cf93e2120ca912e0969f5636b398220781565fe3336e779367faa8c08e692",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "ffc0c1885940605977db36360a319d7d95b95f512e1db8c90a06adf31f8c6468",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 10,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 5
+   }
+  },
+  {
+   "id": "synth-L0-27",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-27/reference.kicad_pcb",
+   "source_url": "planted:seed=27",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "15c5644a66a012086a721348e0fa2ce1ea53d2f7fe25c421e346b34275ae49e1",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "cc7d0851e7159e76a5209798f2ada4f5b713e06cff1781e2b088056fe350a926",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "561e11c2368a39251c524e84fbf66a2841e5282044f35f8029e837b2cbf195fa",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 14,
+    "nets": 7,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L0-28",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-28/reference.kicad_pcb",
+   "source_url": "planted:seed=28",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "1599b31e562d6ba958b2facb161a525084a25ca67f8c24027f90de64ae8854a6",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "c8b928baf50b53974f70e360d978bf1b39395fb64b946191c74d34f228cdfd5d",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "9b066def9e5942db3e84cf2672893efcbeba3070a59dbf132466793e26791ab9",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 20,
+    "nets": 10,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 10
+   }
+  },
+  {
+   "id": "synth-L0-29",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-29/reference.kicad_pcb",
+   "source_url": "planted:seed=29",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "e42f6438a9272672656adeabc006e8a8c25057efbfdba0b2d14e6a7aa2c9e735",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "3893a9b05774dd57f537cc095035d4131a781269374f46cdb7359c0a252dc452",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "7cac0b44fc3647bb32d073ae8f62a4b067140a0cd6e25d16515b579e4522426f",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 13,
+    "pads": 20,
+    "nets": 10,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 10
+   }
+  },
+  {
+   "id": "synth-L0-30",
+   "level": "L0",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L0-30/reference.kicad_pcb",
+   "source_url": "planted:seed=30",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "0d5e0995fa6c867d824fb5a00a113494b49f94ce1b1a2c1343ce5b14316c9808",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "ce34c84286526f17d76bb14ec44cd30b0e8f01b3f6f79f63d49e33fc87545576",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "463624cbc7fafce6e01621acf6d1ea0d3d366f757e8e51c06f6aac4a63cb14bb",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 6,
+    "pads": 10,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 5
+   }
+  },
+  {
+   "id": "synth-L1-1",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-1/reference.kicad_pcb",
+   "source_url": "planted:seed=1",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "6c16ba6d4cd563cf8f843b75200a45e9d34e242d37ceeaa851c344ad3d9c55ff",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "5f098f9a8a414186a45b8bb74c73ce93bff9cc12e575b380669246082170d13e",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "f1bb43c04b906e0cabb7709ea6e3f8144af964ba081029cf68350d36446ecf93",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 16,
+    "pads": 27,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 16
+   }
+  },
+  {
+   "id": "synth-L1-2",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-2/reference.kicad_pcb",
+   "source_url": "planted:seed=2",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "d9c7d897b2a9cc6757097e7fefd7412e93ada961f9c1bff23d874c2d67721a2b",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8033c0c33989435c2aad1d940dc7bdb3eaebea1d123f278f9224392d88e10065",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "edaa1a2d24ddafcc7395382fdb42ff5bdc9026ad2f93426cb5f7b0f8e8500b1e",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 11,
+    "pads": 20,
+    "nets": 4,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 12
+   }
+  },
+  {
+   "id": "synth-L1-3",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-3/reference.kicad_pcb",
+   "source_url": "planted:seed=3",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "85a99dfaea2ac06b9ddbe6d81c21f5e970b248c4d4081560879649d7c0ea54e5",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "1b0e235fe896a1c9da8da602d3e95259f78c2be85fbd972ac19fcb7224ce20c8",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "fcc3fa3b6f1852cf4d07fa99d51ea52fea047ff97f5aacdabf63877101e8debf",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 10,
+    "pads": 15,
+    "nets": 3,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L1-4",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-4/reference.kicad_pcb",
+   "source_url": "planted:seed=4",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "008d460b854f40bccec8f10c35c86c050377910c6ae8457a53f4b43639795165",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "434b8a3cddb3ced0a390e079ac6b1600bda69d985237c53ceb6fb8a97d234f11",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "5472aaf0eee6811a726f15f951e22034df421eba0524543aa9a2f6499cde8022",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 21,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 11
+   }
+  },
+  {
+   "id": "synth-L1-5",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-5/reference.kicad_pcb",
+   "source_url": "planted:seed=5",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "677ad5a11563c052f847b61fe644a59c0db3cb63316e3c55e7693537925cf19b",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "25f5bcf8ca59e7929d3261c0ea90d55fde727564c0aae0d3b7cb05ac60f2ea05",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "02bac15faf6201feab2b3ed518357af4e6a49db0e2917769708c09601f865b02",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 9,
+    "pads": 15,
+    "nets": 3,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L1-6",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-6/reference.kicad_pcb",
+   "source_url": "planted:seed=6",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "291e4dd99bb3d66340294026d43cc2ed295d67f23ee6a958bb774a94e5d53a86",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "f7c8d1caa14cda19bbc0723b021aaf579c61ba80e75be5a4d8fdffc896fe24c8",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "251432b7a1a4900622463c8385291434c7013d24f9fd1549e2919e4a0c3fda9b",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 14,
+    "nets": 3,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L1-7",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-7/reference.kicad_pcb",
+   "source_url": "planted:seed=7",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "0ab0dbcde0c519f70bac1c95cc35d497dbe58647f0b6589d1f8e35fdca1c87d1",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "1167ea0ee4894d7c92b749f96a3249fc99bdb44397ebb22a1f6054d2ebd7a4f2",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "2f21d6a9ad8d2e50e2f9a731061b04dbd544bf52776efa452784288d1198cb22",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 21,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 12
+   }
+  },
+  {
+   "id": "synth-L1-8",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-8/reference.kicad_pcb",
+   "source_url": "planted:seed=8",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "937c7a2ba7690898c822af974fb2ea87d600396f514d7535aa8629c41ae6118c",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "efadff35f9515cf98c498dc60d6de7678a903feba09fe037ded6fb0e20c319fe",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "d63ea27db3f41380dc903079e8beaa5710ce8d876ce388176a16d191e3e2ea8b",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 21,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 12
+   }
+  },
+  {
+   "id": "synth-L1-9",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-9/reference.kicad_pcb",
+   "source_url": "planted:seed=9",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "c557eff1b0d2cd8c7263140df510dcdbb9f718b09d3cf136d48297a7ac6b90f3",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "4277e40bd7cc8ab481d29f9089a0f6f5eebbb0a34d808a3c9f3c96f11d6513e9",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "e14a43d66cc2fce37e39cd01858b1a6be59c28695f4f1fb30d67910744727eaa",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 10,
+    "pads": 21,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 13
+   }
+  },
+  {
+   "id": "synth-L1-10",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-10/reference.kicad_pcb",
+   "source_url": "planted:seed=10",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "6cebdbbf6ef1884b514c1d9d2aad23819569c45228ec90352cc0f244c33269c4",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "a8dca8c332ac1bfa83ac02494b39f53fc5cc84fe4c75855498c719cfc5c3d00d",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "12ae2e827f26d84746970172fd096f94504d23d020b5da82d46f1b39ad925b9c",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 13,
+    "pads": 26,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 17
+   }
+  },
+  {
+   "id": "synth-L1-11",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-11/reference.kicad_pcb",
+   "source_url": "planted:seed=11",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "5164da1a2f1619284d16413870db4e1ecdb6c0c8bde5041818ed94ea3540f587",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "ad93ac537eb794b2f3308e87525addf7dea476b245bab4292be30ad7743d1e8f",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "10413f3f506df8eb043f886445494e038d9b55c388af9471aa173e2b9775b52a",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 11,
+    "pads": 22,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 13
+   }
+  },
+  {
+   "id": "synth-L1-12",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-12/reference.kicad_pcb",
+   "source_url": "planted:seed=12",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "4a23d78fe8dba26ca6d9dc2d65270f1245478619da638a03a01c596ef17b40c0",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "6aae3909774413c6837f81956b62d366f1dd7fd100becbc46b7a36525f8579b5",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "05fbf2d83d8eb56e7d17c1d225a67f050ab48ba419c218e5bc7d2152901453d7",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 20,
+    "nets": 4,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 10
+   }
+  },
+  {
+   "id": "synth-L1-13",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-13/reference.kicad_pcb",
+   "source_url": "planted:seed=13",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "9d79be56e9f5bc1443f58b2dd5da6898c51b9a0d042fbc9923c6b0984781f720",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "a1b98a231127617722f31d5c90cf2fec7f85c7ad5c04509e0ed226b128b0d11f",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "7a2102c9381f09fb6bffc078d58ea120bb36fb651b911de90b711a0db9530eb8",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 7,
+    "pads": 13,
+    "nets": 3,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L1-14",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-14/reference.kicad_pcb",
+   "source_url": "planted:seed=14",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "a29b03d504ae51e8ee81eb470000df2f3a549372bd2e8982c613ec15fd7fb6b2",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "a885b52c12e0d304e626a692e546cc96a0f221bdf4a10d30f7d74b2d6d46b225",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "9b160ad3ecaf55c1cdcc05b037f82b45315465437ef220748fc172d72ac4c040",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 14,
+    "pads": 24,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 13
+   }
+  },
+  {
+   "id": "synth-L1-15",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-15/reference.kicad_pcb",
+   "source_url": "planted:seed=15",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "57267389ea1b12f8fa71f15d33dd323b2da617192c45955528528553b9806f86",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "01556c1bb94b4d6fd13f00b49e766c560d46a24215421f7445b741ee76b6a3e9",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "84b4d26a8064b941a57c9099a678e60f8982d0ca5353e716f76f9d688b482b4f",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 15,
+    "nets": 3,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 8
+   }
+  },
+  {
+   "id": "synth-L1-16",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-16/reference.kicad_pcb",
+   "source_url": "planted:seed=16",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "a76c99b165c1757a09babe911bbbc86cfac1b29c26969529e6e87371fa25abf2",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "77cdbcff1afdf5189c9fec29d5f791a03109bdc73500fda63ee4c0fd2a0f6d56",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "fc349ced5e30e36988123215747968f03c023d761cea7aed9133e6ea58177ace",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 10,
+    "pads": 15,
+    "nets": 3,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L1-17",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-17/reference.kicad_pcb",
+   "source_url": "planted:seed=17",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "8ae3b2de0805a5658758baa20c7ced8a3fec31993df375b51b893b38989f66bb",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "4e48cc92f881b80e0bba5a1d4aa8eb8d6591653226988ddf53cec2fc40ec14c9",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "aacf565823802ac98eb8b471688b38ba8fee1813534c1423fa6f9fde156b2e0e",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 18,
+    "pads": 28,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 16
+   }
+  },
+  {
+   "id": "synth-L1-18",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-18/reference.kicad_pcb",
+   "source_url": "planted:seed=18",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "129af59add91cfa3448be204993f3375f8fcdcfac4c3bb7b5fcea5f428521fa9",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "0accd45c72e26b1fc1b75738dee869274b6ebb5de83de7320eaceee181244397",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "3c40b3bf2d27f3361a072e7d919bd6d9c3815d9092beda7ce9ca151365d759a3",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 6,
+    "pads": 13,
+    "nets": 3,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L1-19",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-19/reference.kicad_pcb",
+   "source_url": "planted:seed=19",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "b7455ffc976ea6b8d2a6b92e41032ce9f3682bec064e9b121b0048afe4947401",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "f761adcde294998b88e04c44fcfe0cb946de224c62705e7f3d228e6f4d59cd54",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "2c21bb5b9ae1bf0638f214b993b745fb826baf172c7cf04d2d7df1718a9b36a7",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 17,
+    "pads": 27,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 16
+   }
+  },
+  {
+   "id": "synth-L1-20",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-20/reference.kicad_pcb",
+   "source_url": "planted:seed=20",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "cac068eb558f52b967c428d9334f93adae8ea39c3be3457adb36858ab3698e85",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "e697c34ebec2fea35c6e02ae1e2345f9ad0c4fa3d162f252a399a53ed14428c8",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "56f5bcde94b0939a838edfd8aa24c15d799834c73c713319627bfb26218f42c1",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 10,
+    "pads": 17,
+    "nets": 3,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 9
+   }
+  },
+  {
+   "id": "synth-L1-21",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-21/reference.kicad_pcb",
+   "source_url": "planted:seed=21",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "c92990f11ca7f157b011b8673a9970c516cffd97bafa6dbc9ad36f4bfda4be12",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8b5acb2a1f4425ada43c4a03344c859e6163d6bdf12341285829c6677a2fc6dc",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "f0829d84699b6e30d6ae30a307f4287ea64a650da96672e9d39bf79bb266214e",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 13,
+    "pads": 20,
+    "nets": 4,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 11
+   }
+  },
+  {
+   "id": "synth-L1-22",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-22/reference.kicad_pcb",
+   "source_url": "planted:seed=22",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "432796460795428dfd22549af4d69464a0a5f7c6815f571a3a82567f2f8afe7f",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "229bff2948e56b88377eb95d527353f8b12175da299a582228f2f5caeb898600",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "a38091b201a12b76d21340449ea690b85a34729e5f7de0798d46b3cb7c90867e",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 14,
+    "pads": 20,
+    "nets": 4,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 10
+   }
+  },
+  {
+   "id": "synth-L1-23",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-23/reference.kicad_pcb",
+   "source_url": "planted:seed=23",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "5a9a7065a96bc158c859262e6ed6c0ac3d3a191207005f329ebaa2ea57a1a445",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "e00f865278fb851880fc4038fac9552d4ad1552bde9dc03db6a1900ff48b751f",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "d28de2105d3aae8ea621e2928bee19ee9826c19f30efab532cbc4e9f7356752d",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 10,
+    "pads": 20,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 11
+   }
+  },
+  {
+   "id": "synth-L1-24",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-24/reference.kicad_pcb",
+   "source_url": "planted:seed=24",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "2cf2b587090f4ea61e7f4582cb12f5f806798681833e015f89a7568fbc147e8e",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "1a87e7a093f3f3292c69a5c850b4f877ae862889199c02df777e92829d22f3e9",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "113d7b117dd8d270555599ab9d7da7f0395bff53ffbb81478a18e93bca8fd117",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 15,
+    "nets": 3,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 8
+   }
+  },
+  {
+   "id": "synth-L1-25",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-25/reference.kicad_pcb",
+   "source_url": "planted:seed=25",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "c9bae910e53650033e6dafd83f4870463448edd50137a4bdc22fecc07e9746bf",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "b27eba40acb2384db99f05c9c5bbbddc8ac8e4e355531d12c03e4f291d87fe6c",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "8604fbe8f84dc4616ccf59387264acb0981b3a4c3bf362050bdd5854b6546d32",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 21,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 11
+   }
+  },
+  {
+   "id": "synth-L1-26",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-26/reference.kicad_pcb",
+   "source_url": "planted:seed=26",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "ef16461a0d24193d0efa07842dfd541169443d1518a9127d0aa03a8fc53ca0db",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "32b0bd6596150a5349750e457a33551e8fe9c0920460fc3272ae8fbbc0bc9661",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "60fb546b51c016ea828e3b037b20785ac7f90659170501625ac2a8c3830d2f29",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 9,
+    "pads": 16,
+    "nets": 3,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 8
+   }
+  },
+  {
+   "id": "synth-L1-27",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-27/reference.kicad_pcb",
+   "source_url": "planted:seed=27",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "d144e1e81b80bd932fa677970d7fabccb10ac84d7198700a1d41e8a65e9059eb",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "406af0cffd2caf6795d0e68acb59819e5d9ed8bbf7a6e56adb37fb7c8e9934e2",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "3a2d4bf344e92285145923f88e719d614629cdb7b5af786c83b60f65a899afd8",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 15,
+    "pads": 25,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 14
+   }
+  },
+  {
+   "id": "synth-L1-28",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-28/reference.kicad_pcb",
+   "source_url": "planted:seed=28",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "2823f5e1fbc764554af45568c9587e77ed05b0445327c81f02ad48014b37c469",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "d0e61b35257c4721516173d0d5d2051b1ba339eccd1bd6a9676d2931f28be694",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "cc5167748ea7932e6c3167b3d3889f9bb7b6e1c93102b7e7c0b3f488f34f49ba",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 13,
+    "pads": 20,
+    "nets": 4,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 11
+   }
+  },
+  {
+   "id": "synth-L1-29",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-29/reference.kicad_pcb",
+   "source_url": "planted:seed=29",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "3799f6376afbded0b33365d8212e053dfaf3a2f9f8e8e7039077e143af51e6d0",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "d39280cdcc70679020d26a4134121c03b51d0b07822cddbffc308ce93394e24b",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "fbfea71471bcc6af3e41141d254c15c08070246fcd35ee89f0131fd4bcfd89c9",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 17,
+    "nets": 3,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 8
+   }
+  },
+  {
+   "id": "synth-L1-30",
+   "level": "L1",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L1-30/reference.kicad_pcb",
+   "source_url": "planted:seed=30",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "0b451d485a54ad97f63254264172a72cc18a0d4fd6bc0ed0f8200190c66f8060",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "4f6dbbcc375339333bfb45be04e093457950218eae515e9c6315c847b15fea0e",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "723018b67c2a470055f41d59d801cf65473c32d7203484c3294a9410154eaa7b",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 15,
+    "pads": 23,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 13
+   }
+  },
+  {
+   "id": "synth-L2-1",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-1/reference.kicad_pcb",
+   "source_url": "planted:seed=1",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "7f66bf9bd4216a77c0810f877b7c9cf3c2b9a8cf048e9e9907c9c7aec56e7213",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "1ab1a486f3bfb176a46f7169824d6bf5043bfdea1f4187ee9bb11542b28f6d0b",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "b765771d4b8d28d77165a5612de3db76b44c467acb6115251a1bc2382be3bcdc",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 13,
+    "pads": 24,
+    "nets": 10,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 14
+   }
+  },
+  {
+   "id": "synth-L2-2",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-2/reference.kicad_pcb",
+   "source_url": "planted:seed=2",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "9cfb96444c9e5c726a48e33a6ef208d81b3b0ecba9e332d27b4e15a9b9c0ac19",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "85b1d07aaeb6feca5f58418e0f929e2e88421dcbd821da021d573326b10cc894",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "72f97737cb2497760afd28d4dca13d459ba167203a6404023c4bbc2fddfb0922",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 13,
+    "pads": 25,
+    "nets": 10,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 15
+   }
+  },
+  {
+   "id": "synth-L2-3",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-3/reference.kicad_pcb",
+   "source_url": "planted:seed=3",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "eb121e3caa2ce3ca131b06c1bec85e93b2863f67e0ac8cc7c1408958e14905ce",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "63afa771ed7b6873e342a515bf08c664e82810900f6afc1f8d12e988e83f06c2",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "6a8d2e05b177da38029f771263215ba65d48a75e439b950e89eed946fd9a5946",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 24,
+    "nets": 10,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 14
+   }
+  },
+  {
+   "id": "synth-L2-4",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-4/reference.kicad_pcb",
+   "source_url": "planted:seed=4",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "bdbb6163ac78826a3ba6bfa9c4d5ccf766290854fdc091d93b4cfb17d642605f",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "271061348ab8e4850c9aceabc93255574231fb1c01ee14f0763f1bea84fe1909",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "cdcd7bed95b14e51ab9f6a5f033c74f407b1d6781aee0176378b431f5439fd2a",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 7,
+    "pads": 14,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 8
+   }
+  },
+  {
+   "id": "synth-L2-5",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-5/reference.kicad_pcb",
+   "source_url": "planted:seed=5",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "350d1913228f9d45bcc28446fb06f74f6186236dc2bb98ba231133d9ff64db39",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "84b62cebfd7217b5500335ce023fc181fcb49b4d191273e473290aa7ecd782b9",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "700eb9c9919aff4837dbdabc1239fe5c96b61299d9a5b1370ca0227a4d43654c",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 11,
+    "pads": 24,
+    "nets": 10,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 14
+   }
+  },
+  {
+   "id": "synth-L2-6",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-6/reference.kicad_pcb",
+   "source_url": "planted:seed=6",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "24d446ebfaede103ca2a590b16112cc6139322138eae4eaa9971f1945f542e19",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "630927742cc4b06cf956b1e6e4bd6d053e22449fa0b36511f2b20a0a276b4d2c",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "970594be8a44b6d053294f22c14e71845c56e113e03e26ae8b5d60a262c965ca",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 6,
+    "pads": 13,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L2-7",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-7/reference.kicad_pcb",
+   "source_url": "planted:seed=7",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "d4e697107ba229f13740921c0912bade53232375fa70c74dadde0f97733a6434",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "4ab2699b79d408a4d1785c4dc4012755586de6c152b7015abe00b7b57bd218a8",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "0dde4d0a8e4028149f4a33eed87b0281982dabcb5e6114e2eea9fe3d01bff175",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 15,
+    "nets": 7,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 8
+   }
+  },
+  {
+   "id": "synth-L2-8",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-8/reference.kicad_pcb",
+   "source_url": "planted:seed=8",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "3fd45d3841048c5617010845d57e0629cfc9fa16ff708ca472c3708144f1065f",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "2130a8fcfb7ca3b63e59c5de5755cddeda2d7ed2dd7b46efecf8b3271f44de0a",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "d9b864e10871d6a831bbbeee0b750ce18bd5e2369234329ac65504e8a01e5ce6",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 7,
+    "pads": 12,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L2-9",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-9/reference.kicad_pcb",
+   "source_url": "planted:seed=9",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "e34b051b704f5ee8412d2750fc49617e91ccc5be99f90ec07ac74bca07cc8f22",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "a382fa87f551d64c1972d086128f8af67193729aff7e782f7fff9d444ff7f92f",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "3f2835b818382cf5ea80608f4cf06f193cd179d68f3ae3756d17bb4f72f75acc",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 11,
+    "pads": 24,
+    "nets": 10,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 14
+   }
+  },
+  {
+   "id": "synth-L2-10",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-10/reference.kicad_pcb",
+   "source_url": "planted:seed=10",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "1db2e83c02ad679bd70e29d497366a91143f73431967e0c1ee96ed0a2d83faf9",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "1c9498d9c660a1872aa7f5361bc7ff675651a725797fa25676f5c71424ea1486",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "506242832104141e77048dcdc19c8a9d3db23046c291957142e4422360a4e4c4",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 4,
+    "pads": 9,
+    "nets": 4,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 5
+   }
+  },
+  {
+   "id": "synth-L2-11",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-11/reference.kicad_pcb",
+   "source_url": "planted:seed=11",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "50ec7761c5ed5dc98530f0c29eca125301cd03333a9ed373f347b9fccacad5c6",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "242f09992c1c194bce618d410d09c518a0a17d2628b86bffa220fc335053ddcf",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "71c4bf4d7e4d9037dc71efb9851fd5f745b8070024f2fbc3555b51ccb085940b",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 9,
+    "pads": 16,
+    "nets": 7,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 9
+   }
+  },
+  {
+   "id": "synth-L2-12",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-12/reference.kicad_pcb",
+   "source_url": "planted:seed=12",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "7d5739846a51aee0d5cca47efb03af8bd34258284625e1b4b5e919bbbae937fc",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "ed11e340e28f5d435cf67aa6e5640ed3ad307330ad95dda46994214374551e7d",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "afe63a27be6e73eb0bfb589afe75424766addb1d189f25bc70ffc6d387ebedfe",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 11,
+    "pads": 19,
+    "nets": 8,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 11
+   }
+  },
+  {
+   "id": "synth-L2-13",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-13/reference.kicad_pcb",
+   "source_url": "planted:seed=13",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "7ac8db7228048f31b36df687cda194bc76c7792e8103ef219c358cb54b5f1322",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "9fe9d67141ec6654e6b0a69b7d036a7d7df4aacebead8f6bc669a84efe06ac45",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "1cfa9b6d08d4eb6e3b395dbf3e6c9c86182e71e292c12856fac0253eacb1a473",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 10,
+    "pads": 20,
+    "nets": 9,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 11
+   }
+  },
+  {
+   "id": "synth-L2-14",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-14/reference.kicad_pcb",
+   "source_url": "planted:seed=14",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "888a75ba74f2fd60da64cf0389b8970013e5f784c7ab63c16a9e5bbfdd1525c8",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "0df3574c258e5bf9375ec94883e48f507a6269ac34e25905c112b485849f2e8a",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "cb37b0574687268097415d9addce6f8b78d2dda881fdab04d49e1213ca30acd6",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 7,
+    "pads": 13,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L2-15",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-15/reference.kicad_pcb",
+   "source_url": "planted:seed=15",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "12f4c83f145adbf8961be2f913cb3ffa84389351063d5c70271bf335905cc69e",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "615abfa99eb4a9b73cffda5509d8c4cf986a8aae355826097375d04c651ac53b",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "5e7565c85fe3985dc86d273d27fe3a53674678eb11be3b428e5f33cc9500b668",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 9,
+    "pads": 19,
+    "nets": 8,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 11
+   }
+  },
+  {
+   "id": "synth-L2-16",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-16/reference.kicad_pcb",
+   "source_url": "planted:seed=16",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "2b29d67ed10e14225e83dbc536c65833e701af5047f0f9a95a6f64e0784b6bd0",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "1d932b7cde8fcc6531ba7bd2f9d0a84118330f192a4f522ce9cf7dcb1cbf3a08",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "4b806b15794b26994ee1234b93b9aed29409af68e6001c916597b15c74c195e6",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 4,
+    "pads": 9,
+    "nets": 4,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 5
+   }
+  },
+  {
+   "id": "synth-L2-17",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-17/reference.kicad_pcb",
+   "source_url": "planted:seed=17",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "5f5012c95062b994bb54119dd5fd4f9b5062542ae8092ae961c7d61d4f7c4c94",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "a63757cd4c971dcb6a9ca95372afb1053cfb0a6ad065f082e64871836aee5c66",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "94693f48d25abc8996bada3ab48e70cbd1982715c0714690e1910e306e4b90bc",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 17,
+    "nets": 7,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 10
+   }
+  },
+  {
+   "id": "synth-L2-18",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-18/reference.kicad_pcb",
+   "source_url": "planted:seed=18",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "896d41b4b56af8760c91a2164a88784d8dec9eaa8a656ebdbec966fc467d9289",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "1c59cbae2ed3f9c41671060a0037fab46934521f1806190c2284a67487e3efe3",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "7619640d49c4924645acfbe2f1958cdc38361b64e972a29af1fbe350604bcaa1",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 4,
+    "pads": 9,
+    "nets": 4,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 5
+   }
+  },
+  {
+   "id": "synth-L2-19",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-19/reference.kicad_pcb",
+   "source_url": "planted:seed=19",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "b64fe552aba20e896da7e416fa178ac44c4583f759db85dfe2dfe4ca841b369c",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "e7a6523bbbad60c673b40d247118337164f629acbe677dcd64cba36fad5a3f1d",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "4349dc36a4235d6ce17704a5a324aca16d15f9f489c8470ce327c26be2fb1890",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 11,
+    "pads": 22,
+    "nets": 9,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 13
+   }
+  },
+  {
+   "id": "synth-L2-20",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-20/reference.kicad_pcb",
+   "source_url": "planted:seed=20",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "b56aae20bbd2294202e8732634b2fe0e50076f38c01a7bd3b48b64071f456543",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "c2ff41956b77cbffbf6e17fbc9d1e9feab3931da1340e81ece1db4700bdd32ff",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "8cc7b987d6fc274028b6fb5eb99c6efdbb3e89d59fb2b12b9f7a2a3c55bbbe49",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 9,
+    "pads": 19,
+    "nets": 9,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 10
+   }
+  },
+  {
+   "id": "synth-L2-21",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-21/reference.kicad_pcb",
+   "source_url": "planted:seed=21",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "d21615aee63822988c7c25cd30212512cb2354017f9f51f9588f59e51882f0a2",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "0376a559ea1b9d4770f142df9938315d504f03a49a91fbc25e8ea153e0676fa0",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "2f7609ac9a31cf92b41988cab4e4a79099333156a79cfc69e447f27b60f53551",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 10,
+    "pads": 17,
+    "nets": 7,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 10
+   }
+  },
+  {
+   "id": "synth-L2-22",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-22/reference.kicad_pcb",
+   "source_url": "planted:seed=22",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "81a2001a1bdd1dd3f8c7dab698eb69c88ac9a354ba0899c094b9ab86b4f5bb11",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8d89701fd0998e1051f9931594a9dec658dddd71d4ded6d5f662f78862e960b9",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "6bddea24f6572d0e6f925186abedccc7d0d1cfbfbf8c5d73fe298a2c03e95536",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 9,
+    "pads": 18,
+    "nets": 7,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 11
+   }
+  },
+  {
+   "id": "synth-L2-23",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-23/reference.kicad_pcb",
+   "source_url": "planted:seed=23",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "5f0c104ee64e2236578f7be16235a0e6a302e19b0ab01c8afd509b29b07a5f30",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "022d04db35d9000f285093120a3b45262b758df99f826d81969c76bd54619aa5",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "de604ad83306fbd81c7bbac0a63b29a6a49c71b9670878f116e8404f69e2d37e",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 7,
+    "pads": 16,
+    "nets": 7,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 9
+   }
+  },
+  {
+   "id": "synth-L2-24",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-24/reference.kicad_pcb",
+   "source_url": "planted:seed=24",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "97b4ce1f846984632c5f0b4db1b090ad9e3dbaae73f952acb57b1f547be0ac76",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "7bb3147197445ef38b8e5cf10b1a281c6f13556a6ad49cfc3e74f2200e6e7638",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "4e2f10f347b01200034c980d6d1849595ed1f2957cef859e24c10b8dda4dbd49",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 7,
+    "pads": 14,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 8
+   }
+  },
+  {
+   "id": "synth-L2-25",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-25/reference.kicad_pcb",
+   "source_url": "planted:seed=25",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "cb50568d1377859c3f45459c702e2299d92bb971212b209683ffe7f451a1800b",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8a10dfe9b4c8536d24d36aec3158bbbd9cd6192b0ecc3cf4c56459882d35b737",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "b73d6f8eb23b379383ef13f59d723be5ab9cb8c8b1e551e136d160e4405a2075",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 21,
+    "nets": 9,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 12
+   }
+  },
+  {
+   "id": "synth-L2-26",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-26/reference.kicad_pcb",
+   "source_url": "planted:seed=26",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "3c1e329be6ed87d44c8c8185e52bc4ead9cfa13fd32df8d710a078ddb3e2e644",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "e05727b7e78023b74321cb334e1e1f73f252c3f2eeec7b08b0470b478f2b8b96",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "5df7b41b253fe74bfd8c944d76c53154ef4bf779ef02dac24e8252cca7544f11",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 5,
+    "pads": 8,
+    "nets": 4,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 4
+   }
+  },
+  {
+   "id": "synth-L2-27",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-27/reference.kicad_pcb",
+   "source_url": "planted:seed=27",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "f506cd06061dd652b968b9ca1b20f288ec7c146a1d0b1ad4142db2ab35247846",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "f690dab4d6a6d5cb4acdde720adfd3dd8a1a44e96ee8024a3b9e82a9d7643ffe",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "5714a5be48b93da4be5ece6ed284d5bd4f7d02d8db5ce8e0bc79a9e2224e0bfb",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 6,
+    "pads": 12,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L2-28",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-28/reference.kicad_pcb",
+   "source_url": "planted:seed=28",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "1d4e05f09354f00cc5de9ae710acbc7476998fbe77dbb58e990a0732dc133471",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "71d50123329225b0d3641a66e251be366cd47237e9535a16cf44006791c915ef",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "fb82966ac554117f2b7165f4e99bd9401f8267ae08845e7ffc70c52c883c4c22",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 6,
+    "pads": 11,
+    "nets": 4,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L2-29",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-29/reference.kicad_pcb",
+   "source_url": "planted:seed=29",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "84e8dd8d74095e582371efed721e56f38b784bf8f475aa3240bed7801a7be4bf",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "e823483811d0f8a2eed46966992e9a9cd5a922b4f0950947ca27ac6d946a5800",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "008379d6e21e84473e5102f980f68c7a7c7786a243233327db682f10c78679c6",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 7,
+    "pads": 12,
+    "nets": 5,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "synth-L2-30",
+   "level": "L2",
+   "family": "synth-planted-v0",
+   "source": "/home/advait/pcb-sandbox/data/boards/synth-L2-30/reference.kicad_pcb",
+   "source_url": "planted:seed=30",
+   "license": "CC0 (generated)",
+   "source_sha256": {
+    ".kicad_pcb": "210c1c1d7803c78f35e2deacf071cd9b47d5a7349e271bbf32cbba564d16eda1",
+    ".kicad_pro": "5a2baa53116b1e84d6d08464650a7e2a05317ad1976c71d4a53df4277bfa6b74"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "c153f85e3f7384d784364bbf24d5f3d1c8c9c810638b04cd133e74f95565c561",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "5df381f1a30cc47bef9a650f0ad8b3875122a43f77490688ad7ab0c1e8735f45",
+    ".kicad_pro": "dcaf638f07fb63757dae0fcb602c33e6b3b71a85cd21a3edd7f38c83ba1493e8"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 6,
+    "pads": 13,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "LibreSolar__bms-c1__bms-c1__6e9938",
+   "level": "L4",
+   "family": "github:LibreSolar/bms-c1",
+   "source": "/home/advait/pcb-sandbox/data/boards/LibreSolar__bms-c1__bms-c1__6e9938/reference.kicad_pcb",
+   "source_url": "https://github.com/LibreSolar/bms-c1@0ca09706f49906bdc73f6ccf99635de349d47474",
+   "license": "CERN-OHL-W-2.0",
+   "source_sha256": {
+    ".kicad_pcb": "9ac713d5f2d40b3e9f5992e15c7a49bebb327c5b8c02d667f53dd44bcd0cac85",
+    ".kicad_pro": "f3185961541cdcb90f4c4f8e4746429177925503930332b341a8878c12b11e34"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "9ac713d5f2d40b3e9f5992e15c7a49bebb327c5b8c02d667f53dd44bcd0cac85",
+    ".kicad_pro": "33d6002d3ab6d4341beba0b60a558b70afa1657348c0a15076df9e7eb33250ff"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "ee391045230ddcb4aacf389e055e98c0a479aa8df91b9a898eb29e2cf28bba74",
+    ".kicad_pro": "33d6002d3ab6d4341beba0b60a558b70afa1657348c0a15076df9e7eb33250ff"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 4,
+    "footprints": 210,
+    "pads": 1344,
+    "nets": 118,
+    "zones": 62,
+    "teardrops_removed": 0,
+    "required": 417
+   }
+  },
+  {
+   "id": "opulo-inc__lumenpnp__blade-ph-idc-adapter__33b689",
+   "level": "L2",
+   "family": "github:opulo-inc/lumenpnp",
+   "source": "/home/advait/pcb-sandbox/data/boards/opulo-inc__lumenpnp__blade-ph-idc-adapter__33b689/reference.kicad_pcb",
+   "source_url": "https://github.com/opulo-inc/lumenpnp@5ec657b34fbf1f4e2f1bc2ade36a16c438070b10",
+   "license": "CC-BY-SA-4.0",
+   "source_sha256": {
+    ".kicad_pcb": "8db0b2e301dddf114baf5ed06fa30596eb1681b080550048190d43915a97c555",
+    ".kicad_pro": "b007d1b368a3cda2752ad17c9c7407234c9cee021d4e8bc106bd64fe75ed87c6"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8db0b2e301dddf114baf5ed06fa30596eb1681b080550048190d43915a97c555",
+    ".kicad_pro": "c8dbb9b276ca238d27c948c8a1525c298c64df13a0ceeb7979c97a8d02b43add"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "1e7e26ac30b86f2ddbb08d4fdc3e12b1fb07d17d42574034ce4477bec7506b75",
+    ".kicad_pro": "c8dbb9b276ca238d27c948c8a1525c298c64df13a0ceeb7979c97a8d02b43add"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 5,
+    "pads": 12,
+    "nets": 4,
+    "zones": 1,
+    "teardrops_removed": 0,
+    "required": 8
+   }
+  },
+  {
+   "id": "opulo-inc__lumenpnp__pi-interface__548176",
+   "level": "L2",
+   "family": "github:opulo-inc/lumenpnp",
+   "source": "/home/advait/pcb-sandbox/data/boards/opulo-inc__lumenpnp__pi-interface__548176/reference.kicad_pcb",
+   "source_url": "https://github.com/opulo-inc/lumenpnp@5ec657b34fbf1f4e2f1bc2ade36a16c438070b10",
+   "license": "CC-BY-SA-4.0",
+   "source_sha256": {
+    ".kicad_pcb": "b52d038a914484deec524db35d3b91a00391841893bddb0a3a8ef24f1b2eb264",
+    ".kicad_pro": "deb9d3e0d6ff9eabb3859382971b758aea1cf1fc0cae3b7dad6af62359129e1e"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "b52d038a914484deec524db35d3b91a00391841893bddb0a3a8ef24f1b2eb264",
+    ".kicad_pro": "10ca351e1f9da0685221076a363cc374e1451a974c30e868db5399bd155c6096"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "ec55f40e36c8ee268cb7479a51027f84bfd298074575e96c447f963ef6e58b29",
+    ".kicad_pro": "10ca351e1f9da0685221076a363cc374e1451a974c30e868db5399bd155c6096"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 4,
+    "pads": 18,
+    "nets": 4,
+    "zones": 1,
+    "teardrops_removed": 0,
+    "required": 10
+   }
+  },
+  {
+   "id": "opulo-inc__lumenpnp__xy-limit__804daf",
+   "level": "L2",
+   "family": "github:opulo-inc/lumenpnp",
+   "source": "/home/advait/pcb-sandbox/data/boards/opulo-inc__lumenpnp__xy-limit__804daf/reference.kicad_pcb",
+   "source_url": "https://github.com/opulo-inc/lumenpnp@5ec657b34fbf1f4e2f1bc2ade36a16c438070b10",
+   "license": "CC-BY-SA-4.0",
+   "source_sha256": {
+    ".kicad_pcb": "3fd67099c8d28da208c7006e10aad509151750dda27b5c06494daab045b7e875",
+    ".kicad_pro": "8c295dc9b737e7c58d4963958c4c5cba4d1d9073f7b2b83fb5ddc6b4e7bc471d"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "3fd67099c8d28da208c7006e10aad509151750dda27b5c06494daab045b7e875",
+    ".kicad_pro": "205b6c987af88ca8f1ffe70a96f4dfe691b9370d32d0a015f556223782007aef"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "3e74fb981571769c89b6b1693478ac7811eef63efa2438a648db5894c7e29058",
+    ".kicad_pro": "205b6c987af88ca8f1ffe70a96f4dfe691b9370d32d0a015f556223782007aef"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 5,
+    "pads": 12,
+    "nets": 4,
+    "zones": 3,
+    "teardrops_removed": 0,
+    "required": 8
+   }
+  },
+  {
+   "id": "scottbez1__smartknob__view_screen__b865c8",
+   "level": "L3",
+   "family": "github:scottbez1/smartknob",
+   "source": "/home/advait/pcb-sandbox/data/boards/scottbez1__smartknob__view_screen__b865c8/reference.kicad_pcb",
+   "source_url": "https://github.com/scottbez1/smartknob@4eb988399c3fda6ffd3006772856093dfe9adb86",
+   "license": "Apache-2.0",
+   "source_sha256": {
+    ".kicad_pcb": "b36234b929ec833b2425c43e844b0146941e6abe7cfa5965408e37ff5eb0ff1b",
+    ".kicad_pro": "d8449420fa6564396d0e22491424bd07914faccc82a265d4b98d4bdb00b58837"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "b36234b929ec833b2425c43e844b0146941e6abe7cfa5965408e37ff5eb0ff1b",
+    ".kicad_pro": "53cee9db682a818b05074027687a7b7f22a95a4db73a293afec338d96d23b915"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "37ef7e4a03d2a49a20046be9d8fdd8f7e78017b6e83e80d27488ac21a7cfee17",
+    ".kicad_pro": "53cee9db682a818b05074027687a7b7f22a95a4db73a293afec338d96d23b915"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 42,
+    "nets": 11,
+    "zones": 2,
+    "teardrops_removed": 0,
+    "required": 30
+   }
+  },
+  {
+   "id": "scottbez1__splitflap__sensor_smd__7b9970",
+   "level": "L2",
+   "family": "github:scottbez1/splitflap",
+   "source": "/home/advait/pcb-sandbox/data/boards/scottbez1__splitflap__sensor_smd__7b9970/reference.kicad_pcb",
+   "source_url": "https://github.com/scottbez1/splitflap@87b17c531ca57b0bf10e86754e9d6b404b11a131",
+   "license": "Apache-2.0",
+   "source_sha256": {
+    ".kicad_pcb": "8a9960587dacf8caf7eb158f2e2cb7d4a09ac98edcbb2db1354b56a1eb27ec89",
+    ".kicad_pro": "c83262984f08360ca56ecfb5e9a49a730515923d291548ce5aca1f187cdd20a2"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8a9960587dacf8caf7eb158f2e2cb7d4a09ac98edcbb2db1354b56a1eb27ec89",
+    ".kicad_pro": "51e8cd8f50db19888dfcec5631795e65970be5a157a791182ad349d38a000efa"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "89d0a523fe1aa1c2115fa7a76ace7d2f20c2e60cda227b5fbc0e3f2e3ea7aae3",
+    ".kicad_pro": "51e8cd8f50db19888dfcec5631795e65970be5a157a791182ad349d38a000efa"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 7,
+    "pads": 14,
+    "nets": 5,
+    "zones": 1,
+    "teardrops_removed": 0,
+    "required": 7
+   }
+  },
+  {
+   "id": "scottbez1__splitflap__chainlinkBuddyTDisplay__09c071",
+   "level": "L3",
+   "family": "github:scottbez1/splitflap",
+   "source": "/home/advait/pcb-sandbox/data/boards/scottbez1__splitflap__chainlinkBuddyTDisplay__09c071/reference.kicad_pcb",
+   "source_url": "https://github.com/scottbez1/splitflap@87b17c531ca57b0bf10e86754e9d6b404b11a131",
+   "license": "Apache-2.0",
+   "source_sha256": {
+    ".kicad_pcb": "3c951ebdcaac63b3b742b07db9c84ca1f2a382d5cf61c74f6bcbd73a7681765a"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "e18289121cca2ca0364a0ac51509b71a86153b6a9cb675a3d103d1be3f538386",
+    ".kicad_pro": "f1d8fc11c089c3b083a3dd8424ab52522d5e795772fbe5c18d68351f33cd1f1e"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "d3d26d6abdd01e60923608493f47884eecc520afbcdd09e0eda82ca9a4e1759f",
+    ".kicad_pro": "f1d8fc11c089c3b083a3dd8424ab52522d5e795772fbe5c18d68351f33cd1f1e"
+   },
+   "reference": true,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 13,
+    "pads": 101,
+    "nets": 21,
+    "zones": 1,
+    "teardrops_removed": 0,
+    "required": 79
+   }
+  }
+ ]
+}

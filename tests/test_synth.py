@@ -21,6 +21,18 @@ def test_deterministic(tmp_path):
             assert (a / f"synth-{lv}-5" / f).read_bytes() == (b / f"synth-{lv}-5" / f).read_bytes()
 
 
+@pytest.mark.parametrize("lv,seed", [(lv, s) for lv in ("L0", "L1", "L2") for s in (1, 7)])
+def test_case_build_deterministic(tmp_path, lv, seed):
+    """pcb-rkq: KiCad load+save of a synth board must give identical bytes on every build."""
+    from eval.suites import build
+    src = tmp_path / "src"
+    planted.write_board(lv, seed, src)
+    pcb = src / f"synth-{lv}-{seed}" / "reference.kicad_pcb"
+    a, b = build.make_case(pcb, tmp_path / "a"), build.make_case(pcb, tmp_path / "b")
+    assert a["reference_sha256"] == b["reference_sha256"]
+    assert a["input_sha256"] == b["input_sha256"]
+
+
 def _drc(pcb: Path) -> dict:
     out = pcb.with_suffix(".drc.json")
     subprocess.run([str(ROOT / "tools" / "kicad-cli"), "pcb", "drc", "--format", "json", "--severity-all",
