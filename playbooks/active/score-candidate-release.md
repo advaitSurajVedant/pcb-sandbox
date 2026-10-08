@@ -12,7 +12,7 @@ verified_by: [pcb-yr5, pcb-7cf]
   baselines: playbook run-suite-baseline.
 
 ## Steps
-- [score-candidate-release-15] (+1/-0) Steps 2-6 are one command since pcb-o7f (run from M with Bash
+- [score-candidate-release-15] (+2/-0) Steps 2-6 are one command since pcb-o7f (run from M with Bash
   run_in_background, since smoke takes about 16 min): `uv run python scoreboard/tools/score_release.py --spec
   router/candidates/<id>.json --suite smoke --candidate-version <N> --router-commit <h>`. Add `--dry-run` first
   (it prints the 14 steps and preflight_problems). The script appends `<id>@v<N> <h>` to evaluated.txt (ADR-0004)
@@ -69,3 +69,8 @@ verified_by: [pcb-yr5, pcb-7cf]
 - [score-candidate-release-14] (+0/-0) fr-keepout v3 smoke took 946 s (coldfire and video take about 220 s
   each). Foreground sleep is blocked, so wait with a python time.sleep loop that polls for summary.json
   (at most 540 s per Bash call, timeout 600000). That costs 2 turns instead of many short polls.
+- [score-candidate-release-16] (+0/-0) Quarantine recovery (pcb-330; needed until RFC pcb-kak is fixed): a detached
+  score job that exits during another role's step gets its scoreboard/ writes reverted and its reports moved to
+  runs/quarantine/<cycle>/. The run in runs/eval/<id>/<suite>/ survives. Back it up, recreate the worktree
+  (step 2), restore router at the scored commit, cp the run in, then run score_release.py with the same args plus
+  `--skip-run --notes <file> --check <quarantined json>`. Expect differing_keys ["notes"] only. Nothing reroutes.
