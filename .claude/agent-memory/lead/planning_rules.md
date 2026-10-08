@@ -152,6 +152,9 @@ metadata:
   The full smoke run belongs to the referee, and baseline_rule keeps the incumbent if the candidate loses. Never spec
   a builder full smoke via gpu-run in a step that edits router/: gpu-run refuses the dirty tree, so the builder fell
   back to a background tools/q run, which died with the session, and it stopped at 25 turns (bqr, c065044).
+  For an edit-and-check loop, `restore --source=master` pulls only COMMITTED router code, so spec a
+  `cp -r <M>/router/fr_keepout <M>/router/candidates <W>/router/` after each edit, and have the builder copy each
+  one-board results.jsonl to runs/builder/ (the next run_suite call overwrites it). Written in PLAN c30.
 - Splitting a playbook over 80 lines: pb.py vote finds a playbook by bullet-id prefix and lint requires
   <name>-N ids, so moved bullets get the new prefix with the SAME number. Keep the votes and edit cross-references.
 

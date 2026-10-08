@@ -46,13 +46,14 @@ Cycle 20261008-065044-c1: 1 bead closed (pcb-r6i), 0 new incidents, no ops repor
   per-version compare every score (pcb-zwy scripts it).
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
 
-## Next (review c20261008-065044)
+## Next (plan c20261008-070438)
 - T2 is still lowest (mean .9105). The levers from the v11 results stand: video 571/1458 unconnected (up to +.028),
   a post-FR gap of about 50 connections on 4 mid boards (up to +.016), coldfire 53.
-- [builder] pcb-bqr (P1, reopened): PLAN should rewrite the description. Start from 3c56bf6 and verify in
-  runs/wt/e1-builder-bqr with one board per foreground call (carte_test, interf_u, video), not a full smoke run:
-  the referee's full score is the check, and baseline_rule keeps v11 if v12 loses. Then spec v12, pending, run card.
-- [referee] pcb-4my (P1): score v12 if pending (pin --router-commit, report summary.baseline); otherwise pcb-zwy.
+- [builder] pcb-bqr (P1, description rewritten): the gate code is in HEAD. Verify carte_test, interf_u (fix the
+  dangling track) and video one board per foreground call in runs/wt/e1-builder-bqr, copying each row to
+  runs/builder/. Then spec v12, pending, run card, worktree removed. No builder full smoke run.
+- [referee] pcb-4my (P1): score v12 if pending (--router-commit = HEAD at step start, read summary.baseline);
+  otherwise pcb-zwy (P2, compare tool).
 - [builder] pcb-0s5 (P2, after bqr): video throughput, diagnosis in a run card first, ships v13.
 - [human] pcb-c80: approve e2 (commit eval/VERSION) and answer its 3 questions. Driver RFCs open: pcb-kak,
   pcb-rmi, pcb-aiy, pcb-3i0, pcb-4lv.
