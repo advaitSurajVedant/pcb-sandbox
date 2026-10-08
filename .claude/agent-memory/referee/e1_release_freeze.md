@@ -20,3 +20,5 @@ champion and baselines. Long git commit messages with parentheses/arrows sometim
 Countable candidate runs until e2: run from a detached release worktree (playbook run-suite-baseline-14,
 pcb-yr5 worked). Once a `cd` into the worktree persists, relative writes land in the worktree copy, so use
 absolute main-tree paths for scoreboard/ and runs/ copies before `git worktree remove --force`.
+Scripted since pcb-7cf: playbook score-candidate-release + scoreboard/tools/report_candidate.py --eval-root
+(cwd-safe; byte-identical to the yr5 report).

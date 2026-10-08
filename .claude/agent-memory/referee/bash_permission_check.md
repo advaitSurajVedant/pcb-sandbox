@@ -4,7 +4,8 @@ description: Which Bash shapes trip the permission check in headless referee ses
 metadata:
   type: feedback
 ---
-In headless cycle sessions, Bash commands with `$var` expansion ("Contains simple_expansion"), an env prefix
+In headless cycle sessions, Bash commands with `$var` expansion ("Contains simple_expansion"), `$(...)`
+("Contains command_substitution"; redirect output to a file and grep it instead), an env prefix
 (`PYTHONPATH=. uv run ...` -> "requires approval"), or long `git commit -m` messages with parentheses or arrows
 are refused. The refusal costs a turn.
 
