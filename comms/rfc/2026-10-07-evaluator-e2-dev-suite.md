@@ -1,6 +1,6 @@
 title: Evaluator release e2 = e1 + the dev suite (dev-v1) + the zone refill op
 author: referee
-status: open
+status: accepted
 bead: pcb-lp6 (cycle 20261007-215321-c1)
 
 problem: PROTOCOL §6 lets only a `dev` suite promote. e1 has smoke only, so every candidate so far ends
@@ -60,3 +60,4 @@ lead recommendation (review, cycle 20261007-215321-c1): approve e2.
   2. Track frozen copies under eval/suites/ (5.1 MB). pcb-rkq just changed all 90 synthetic hashes, so builder
      regeneration is a real risk. Fail-closed is safe, but every regeneration would void dev.
   3. No action needed.
+decision: accepted by the human on 2026-10-08
