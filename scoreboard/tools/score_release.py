@@ -61,6 +61,28 @@ def evaluated_keys():
     return {ln.split()[0]: ln for ln in EVALUATED.read_text().splitlines() if ln.strip()}
 
 
+def evaluated_problem(listed, line):
+    """ADR-0004 keeps one evaluated.txt line per version, but a version is scored on several suites (e2: dev and
+    smoke). A version already listed with this router commit may be scored on another suite (the versioned baseline
+    check refuses the same suite twice); listed with another commit, it may not. Returns the problem or None."""
+    if listed is None or listed == line:
+        return None
+    return f"evaluated.txt has '{listed}', not '{line}'"
+
+
+def append_evaluated(path, key, line):
+    """Append line unless the version is already listed with it (another suite); returns "appended" or "listed"."""
+    path = Path(path)
+    txt = path.read_text() if path.exists() else ""
+    listed = {ln.split()[0]: ln for ln in txt.splitlines() if ln.strip()}.get(key)
+    if listed == line:
+        return "listed"
+    if listed is not None:
+        raise Fail("append", f"evaluated.txt has '{listed}', not '{line}'")
+    path.write_text(txt + ("" if not txt or txt.endswith("\n") else "\n") + line + "\n")
+    return "appended"
+
+
 def resolve_router_commit(spec_rel, version):
     """Newest commit touching router/ whose spec has "version" == version (ADR-0004)."""
     for c in (git("log", "--format=%h", "--", "router") or "").split():
@@ -164,8 +186,9 @@ def main(argv=None):
         if key in evaluated_keys() and evaluated_keys()[key] != line:
             problems.append(f"evaluated.txt has '{evaluated_keys()[key]}', not '{line}'")
     else:
-        if key in evaluated_keys():
-            problems.append(f"{key} already in scoreboard/evaluated.txt ('{evaluated_keys()[key]}')")
+        p = evaluated_problem(evaluated_keys().get(key), line)
+        if p:
+            problems.append(p)
         if a.skip_run:
             if not (wt_run / "summary.json").exists():
                 problems.append(f"--skip-run: {wt_rel}/runs/eval/{cid}/{suite_dir}/summary.json missing")
@@ -272,10 +295,7 @@ def main(argv=None):
         state["report"] = json.loads(out.strip().splitlines()[-1])
 
     def s_append():
-        if key in evaluated_keys():
-            raise Fail("append", f"{key} already in evaluated.txt")
-        txt = EVALUATED.read_text() if EVALUATED.exists() else ""
-        EVALUATED.write_text(txt + ("" if not txt or txt.endswith("\n") else "\n") + line + "\n")
+        state["evaluated_append"] = append_evaluated(EVALUATED, key, line)
         state["evaluated_line"] = line
 
     def s_remove():
