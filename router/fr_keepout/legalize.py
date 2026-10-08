@@ -16,6 +16,10 @@ from eval import drc, geom, kicad_py, metrics, sexpr
 
 CONFLICT_TYPES = frozenset({"shorting_items", "tracks_crossing", "clearance", "hole_clearance",
                             "copper_edge_clearance", "track_dangling", "via_dangling"})
+# v10 (pcb-vgt): routed copper under a foreign-net mask aperture (logo graphics, mask-only pads). The evaluator
+# prunes copper for these; deleting just the bridging track here lets the reroute pass reconnect around it.
+MASK_BRIDGE = True
+MASK_BOX = 1.5  # keepout half-size (mm) around each foreign mask-aperture item, on the track's copper layer
 
 
 def _uuids(tree) -> set[str]:
@@ -31,26 +35,48 @@ def offenders(report: dict, routed: set[str]) -> set[str]:
         for it in v.get("items") or []:
             if it.get("uuid") in routed:
                 out.add(it["uuid"])
+    if MASK_BRIDGE:
+        out |= mask_offenders(report, routed)[0]
     return out
+
+
+def mask_offenders(report: dict, routed: set[str]) -> tuple[set[str], list[dict]]:
+    """(routed uuids, keepout spots) for solder_mask_bridge violations."""
+    out, spots = set(), []
+    for v in report.get("violations") or []:
+        if v.get("type") != "solder_mask_bridge" or drc._is_excluded(v):
+            continue
+        layer = "B.Cu" if "rear" in (v.get("description") or "").lower() else "F.Cu"
+        items = v.get("items") or []
+        hit = [it for it in items if it.get("uuid") in routed]
+        out |= {it["uuid"] for it in hit}
+        if hit:
+            for it in items:
+                if it.get("uuid") not in routed and it.get("pos"):
+                    x, y = it["pos"]["x"], it["pos"]["y"]
+                    spots.append({"layer": layer, "box": (x - MASK_BOX, y - MASK_BOX, x + MASK_BOX, y + MASK_BOX)})
+    return out, spots
 
 
 def legalize(board, input_board, passes: int = 3) -> dict:
     """Edit `board` in place. Returns {passes, deleted, history:[{errors, shorts, deleted}]}."""
     board, input_board = Path(board), Path(input_board)
     base = _uuids(sexpr.parse_file(input_board))
-    hist, total = [], 0
+    hist, total, spots = [], 0, []
     for _ in range(passes):
         r = drc.run(board, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
         tree = sexpr.parse_file(board)
         routed = _uuids(tree) - base
         bad = offenders(r["report"], routed)
+        if MASK_BRIDGE:
+            spots += mask_offenders(r["report"], routed)[1]
         hist.append({"errors": r["errors"], "shorts": r["shorts"], "deleted": len(bad)})
         if not bad:
             break
         tree[:] = [c for c in tree if not (sexpr.head(c) in geom.COPPER_KINDS and geom.uuid_of(c) in bad)]
         board.write_text(sexpr.dump(tree))
         total += len(bad)
-    return {"passes": len(hist), "deleted": total, "history": hist}
+    return {"passes": len(hist), "deleted": total, "history": hist, "spots": spots}
 
 
 # v7 (pcb-q5i), v8 (pcb-53v: SES edit + import-ses, since the refill op is not in e1): starved_thermal. Freerouting routes through the thermal-spoke area of GND-zone pads; the evaluator
