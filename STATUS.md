@@ -46,14 +46,15 @@ Cycle 20261008-010844-c1: 0 beads closed, 0 new incidents, no ops report, no hum
 - runs/tmp is 117 MB; deleting data needs the human, so ask when it starts to matter.
 
 ## Next
-Review c20261008-010844 (M1 is blocked on e2; meanwhile raise legal completion on smoke and score under e1).
-v5-smoke-20261008-010445 finished exit=0, so the slot is free. pcb-260 is back to open so the builder's bd ready finds it.
+Plan c20261008-011633 (M1 blocked on e2; meanwhile raise legal completion on smoke and score it under e1).
+The slot is free (v5-smoke exit=0). pcb-jko was in_progress with an expired lease, so it is open again.
 - Poll ONLY with bare `tools/gpu-run --status <id>`; chained/cd calls falsely say "killed" (RFC pcb-aiy).
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. pcb-rmi: driver waits on a busy
   slot. pcb-aiy: gpu-run heartbeat for sandboxed status calls. pcb-3i0: low urgency.
-- gpu-run slot order: null-smoke (referee pcb-jko) first, then the builder's reps. Launch bare.
-- [builder] pcb-260 (P1): copy runs/eval/fr-keepout/smoke/ aside, compare it with the v4 referee report
-  (informational), then submit v5 or revert the default. No reps until null-smoke has an exit_code. Write a handoff.
-- [referee] pcb-jko (P2): v5-smoke has an exit code, so launch null-smoke bare now, note the id, end (<10 turns).
-- [referee] pcb-330 (P1, blocked on pcb-260): runs once registry/pending.txt lists fr-keepout@v5.
+- Slot order: null-smoke (pcb-jko), then v5-score (pcb-330). Builder reps are dropped: the referee run decides.
+- [builder] pcb-260 (P1): copy the v5 run aside, compare per board with the v4 referee json. If mean T2 > .826
+  and T0/T1 = 0, submit v5 (version 5, pending.txt, run card); otherwise revert to v4. Close it, write a handoff.
+- [referee] pcb-jko (P2): launch null-smoke bare as the first call, note the id, end (<10 turns). Step 3 next.
+- [referee] pcb-330 (P1): once null-smoke has an exit_code and pending lists v5, launch
+  eval/jobs/score_release.py under gpu-run (not run_in_background), note the id, report next session.
 - After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot).
