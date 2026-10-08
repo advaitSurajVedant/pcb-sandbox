@@ -88,7 +88,11 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
             info["starved"] = st
             if info["starved"]["deleted"]:  # drop the stubs the deletion left dangling
                 info["legalize2"] = legalize.legalize(out, work / "input.kicad_pcb")
-            if REROUTE:
+            nothing = (info.get("fr_final", {}).get("unrouted", 1) == 0 and not info["legalize"]["deleted"]
+                       and not st["deleted"] and not spots)
+            if REROUTE and nothing:
+                info["reroute"] = {"skipped": "nothing to reroute"}
+            elif REROUTE:
                 info["reroute"] = reroute.reroute(out, board, work / "input.kicad_pcb", inp, work, spots,
                                                   budget_s - (time.monotonic() - t0), NO_FANOUT)
         else:

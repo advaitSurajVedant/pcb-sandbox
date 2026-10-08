@@ -1,0 +1,94 @@
+{
+ "run_id": "2026-10-08-builder-3mq-01",
+ "role": "builder",
+ "task": "pcb-3mq",
+ "hypothesis": "Gating the fr-keepout reroute on the uncapped unconnected count lets big boards accept rounds; skipping it when nothing was deleted and FR left 0 unrouted saves >=3 s on trivial boards; rejecting rounds that add errors keeps T3 at 0.",
+ "approach": "reroute._score uses metrics.unconnected (present at 1e396ba) at the 499 cap; gate also requires errors <= pre-round; an error-adding round gets one legalize pass and re-score. __main__ skips reroute when fr_final.unrouted==0, legalize/starved deleted 0 and no spots.",
+ "commit": "uncommitted (driver commits)",
+ "config": {
+  "router": "fr-keepout v11",
+  "evaluator": "e1 worktree at 1e396ba (removed), spec fr-keepout-3mq-wip"
+ },
+ "dataset": "smoke video, interf_u, 4 trivial boards, pic_programmer",
+ "seeds": [
+  0
+ ],
+ "budget": {
+  "wall_s": 300,
+  "gpu_h": 0
+ },
+ "used": {
+  "wall_s": 300,
+  "gpu_h": 0
+ },
+ "outputs": [
+  "router/fr_keepout/reroute.py",
+  "router/fr_keepout/__main__.py",
+  "router/candidates/fr-keepout.json"
+ ],
+ "informational_metrics": {
+  "video": {
+   "unconnected_before_after": [
+    593,
+    570
+   ],
+   "runtime_s": [
+    277.4,
+    280.8
+   ],
+   "T2": [
+    0.593,
+    0.609
+   ],
+   "T3": [
+    0,
+    0
+   ]
+  },
+  "interf_u": {
+   "T2": [
+    0.94,
+    0.93
+   ],
+   "T3": [
+    1,
+    0
+   ]
+  },
+  "runtime_s_v10_to_v11": {
+   "test_pads_inside_pads": [
+    8.4,
+    4.2
+   ],
+   "ecc83-pp": [
+    9.7,
+    4.6
+   ],
+   "ecc83-pp_v2": [
+    9.2,
+    4.6
+   ],
+   "custom_pads_test": [
+    10.5,
+    5.2
+   ]
+  },
+  "pic_programmer": {
+   "T2": [
+    0.944,
+    0.952
+   ],
+   "T3": [
+    0,
+    0
+   ],
+   "runtime_s": [
+    41.4,
+    50.0
+   ]
+  },
+  "T0": 0,
+  "T1": 0
+ },
+ "result": "all done-when criteria met (informational; Referee scores)"
+}

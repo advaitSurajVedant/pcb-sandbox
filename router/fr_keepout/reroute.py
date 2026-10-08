@@ -23,10 +23,17 @@ MAX_FR_S = 120.0   # cap on the second Freerouting run
 KEEPOUT_SCALE = 1.0  #  starved-pad keepout half-size = scale * the radius used to delete copper there
 
 
-def _score(path, input_board) -> tuple:
-    """(shorts, unconnected + errors, errors): smaller is better; the evaluator turns errors into deletions."""
+def _score(path, input_board, work: Path | None = None) -> tuple:
+    """(shorts, unconnected + errors, errors): smaller is better; the evaluator turns errors into deletions.
+    v11: kicad-cli caps unconnected at 499; at the cap use metrics.unconnected (exact, partitioned by net group)."""
     r = drc.run(path, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
-    return (r["shorts"], r["unconnected"] + r["errors"], r["errors"])
+    u = r["unconnected"]
+    if u >= metrics.UNCONNECTED_CAP and work is not None:
+        try:
+            u = metrics.unconnected(sexpr.parse_file(path), Path(input_board), work, "score")["unconnected"]
+        except drc.DRCError:
+            pass
+    return (r["shorts"], u + r["errors"], r["errors"])
 
 
 def _shrink(s: dict) -> dict:
@@ -45,7 +52,7 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
         info["skipped"] = "time"
         return info
     out, work = Path(out), Path(work)
-    best = _score(out, input_board)
+    best = _score(out, input_board, work)
     info["before"] = best
     tree = sexpr.parse_file(inp)
     minima = keepout.board_minima(Path(inp).with_suffix(".kicad_pro"))
@@ -93,10 +100,14 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
         spots += st.pop("spots", [])
         if st["deleted"]:
             legalize.legalize(cand, input_board)
-        sc2 = _score(cand, input_board)
+        sc2 = _score(cand, input_board, work)
+        if sc2[2] > best[2]:  # v11: the round added DRC errors (dangling stubs): delete them, re-score
+            legalize.legalize(cand, input_board)
+            sc2 = _score(cand, input_board, work)
+            rd["cleaned"] = True
         rd["score"] = sc2
         cur = cand
-        if sc2 < best:
+        if sc2 < best and sc2[2] <= best[2]:
             best = sc2
             out.write_text(cand.read_text())
             rd["accepted"] = True
