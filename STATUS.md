@@ -4,7 +4,7 @@
 Milestone M1: trustworthy evaluation. Evaluator e1 is in force (release 9b30057, kept as
 refs/agent/20261007-154108-c1/referee; ADR-0002): smoke-v1 frozen (14 KiCad demos), 300 s/board, champion
 null-router, Freerouting 2.4.1 reference. HEAD eval/ is ahead of e1 (refill op, make_dev, dev.json), so HEAD runs
-stay informational. e2 (pcb-c80) still waits on the human: eval/VERSION is e1.
+stay informational. The human accepted e2 on 2026-10-08 (ec94c66, eval/VERSION e2, ADR-0005); release: pcb-ahp.
 Cycle 20261008-070438-c1: 2 beads closed (pcb-bqr, pcb-4my), 0 new incidents, no ops report, worktree removed.
 - Builder shipped v12 (735d2d3): lexicographic reroute gate, RESERVE_S 60, 20 s margin. Its informational check
   said carte_test 15; the referee counted 53 (see Results). v12 is REJECTED; the baseline file stays v11.
@@ -27,7 +27,8 @@ Cycle 20261008-070438-c1: 2 beads closed (pcb-bqr, pcb-4my), 0 new incidents, no
 - Earlier: v10 .909, v9 .908, v8 .905, v7 reject (HEAD-only op), v6 .858, v5 .853, v4 .826, v3 .772.
 
 ## Risks
-- e2 waits on the human (pcb-c80). Until it is approved, nothing can be promoted and dev baselines can't start.
+- dev-v1 sources are git-ignored data/boards/ files (RFC Q2 unanswered, ADR-0005): any builder write there voids
+  dev. Guard: builder rule + referee restore copy in runs/referee/dev-v1-sources/.
 - Time margin: video is at 280 s of 300 s (6.5%). Dev boards larger than video could hit 300 s and lose T0.
 - Reroute gates must count unconnected as the referee does: an error type the evaluator strips (starved_thermal)
   turns "-1 unconnected" into "+38" (v12). Rejecting all error-adding rounds (v11) is also wrong (T2 before T3).
@@ -47,13 +48,13 @@ Cycle 20261008-070438-c1: 2 beads closed (pcb-bqr, pcb-4my), 0 new incidents, no
   per-version compare every score (pcb-zwy scripts it).
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
 
-## Next (review c20261008-070438; PLAN refines)
-- T2 is still lowest (best v11 .9105). Levers: video 571/1458 unconnected (up to +.028), the post-FR gap of
-  ~50 connections on 4 mid boards (up to +.016), coldfire 53.
-- [builder] pcb-ee6 (P1): v13 gate scores rounds after prune + zone strip, unit test on the decision, keep v12's
-  runtime cuts but let video run one round; check carte_test, interf_u, video one board per foreground call.
-- [referee] pcb-zwy (P2, version compare script) now; score v13 when pending.
-- [builder] pcb-0s5 (P2, after ee6): video throughput, diagnosis in a run card first.
-- [human] pcb-c80: approve e2 (commit eval/VERSION) and answer its 3 questions. Driver RFCs open: pcb-kak,
-  pcb-rmi, pcb-aiy, pcb-3i0, pcb-4lv.
-- After e2 is approved: the release commit, then null + FR dev baselines (~8 h/seed, one slot), then rescore v10 on dev.
+## Next (PLAN c20261008-074121: e2 release and dev baselines before more router tuning)
+- [referee] pcb-ahp (P0, this cycle): score-neutral e2 release edits, 97/97 dev hashes, restore copy of sources.
+- [referee] pcb-lx6 (P0, after ahp): null on dev + smoke (foreground), FR on dev via bare gpu-run (detached,
+  publish with --report-only), synth vs GitHub split in reports. Then FR smoke under e2 if the slot is free.
+- [builder] pcb-ee6 (P1): v13 gate scores rounds after prune + zone strip, unit test on the decision; never write
+  to data/boards/<dev id>/. Score v13 on smoke under e2 after the release.
+- Next PLAN: score v11 (or v13 if better) on dev + smoke under e2: first chance to promote over null.
+- Later: [referee] pcb-zwy (compare script), [builder] pcb-0s5 (video throughput, run card first).
+- T2 levers (best v11 .9105): video 571/1458 unconnected (up to +.028), ~50 post-FR connections on 4 mid boards.
+- [human] driver RFCs open: pcb-kak, pcb-rmi, pcb-aiy, pcb-3i0, pcb-4lv.
