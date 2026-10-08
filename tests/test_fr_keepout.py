@@ -105,7 +105,7 @@ def test_clamp_dsn_raises_widths_clearances_and_vias():
 
 def test_board_minima_reads_pro_and_tolerates_missing(tmp_path):
     m = keepout.board_minima(BOARD.with_suffix(".kicad_pro"))
-    assert m["min_track_width"] >= 0 and set(m) == {"min_track_width", "min_clearance", "min_via_diameter"}
+    assert m["min_track_width"] >= 0 and set(m) == {"min_track_width", "min_clearance", "min_via_diameter", "min_copper_edge_clearance"}
     assert keepout.board_minima(tmp_path / "none.kicad_pro")["min_track_width"] == 0
 
 

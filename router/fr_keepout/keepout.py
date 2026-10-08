@@ -8,6 +8,7 @@ DSN units: um, y axis flipped (dsn_y = -y_mm * 1000).
 """
 from __future__ import annotations
 
+import math
 import re
 
 from eval import geom, sexpr
@@ -119,7 +120,7 @@ def board_minima(pro_path) -> dict:
         r = json.loads(Path(pro_path).read_text())["board"]["design_settings"]["rules"]
     except (OSError, ValueError, KeyError):
         r = {}
-    return {k: float(r.get(k) or 0) for k in ("min_track_width", "min_clearance", "min_via_diameter")}
+    return {k: float(r.get(k) or 0) for k in ("min_track_width", "min_clearance", "min_via_diameter", "min_copper_edge_clearance")}
 
 
 def clamp_dsn(text: str, minima: dict) -> str:
@@ -145,6 +146,52 @@ def clamp_dsn(text: str, minima: dict) -> str:
 
     pad = r'\(padstack\s+"Via\[[^"]*"(?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)'
     return re.sub(pad, fix_via, text) if mv else text
+
+
+_ALL_LAYER_KEEPOUT = re.compile(r'(\(keepout\s+"[^"]*"\s+\(polygon\s+signal\s+\S+\s+)([^()]*)(\))')
+
+
+def inflate_edge_keepouts(text: str, edge_clearance_mm: float) -> tuple[str, int]:
+    """v14 (pcb-oke): KiCad exports Edge.Cuts holes/slots as all-layer keepouts ('polygon signal') with no edge
+    margin, so Freerouting keeps only the DSN clearance (often 0.2) from them while the project requires
+    min_copper_edge_clearance (0.5): a copper_edge_clearance error, legalize deletes the track and the connection
+    is lost. Grow each convex all-layer polygon outward from its centroid by (edge - DSN default clearance).
+    Returns (text, polygons grown)."""
+    m = re.search(r"\(rule\b[^()]*(?:\([^()]*\)[^()]*)*?\(clearance\s+([\d.]+)", text)
+    clr = float(m.group(1)) if m else 0.0
+    extra = edge_clearance_mm * 1000 - clr
+    if extra <= 0:
+        return text, 0
+    n = 0
+
+    def grow(mt):
+        nonlocal n
+        v = [float(x) for x in mt.group(2).split()]
+        pts = list(zip(v[0::2], v[1::2]))
+        if len(pts) < 3 or not _convex(pts):
+            return mt.group(0)
+        cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        out = []
+        for x, y in pts:
+            d = math.hypot(x - cx, y - cy) or 1.0
+            out += [round(x + (x - cx) / d * extra, 1), round(y + (y - cy) / d * extra, 1)]
+        n += 1
+        return mt.group(1) + " ".join(f"{o:g}" for o in out) + mt.group(3)
+
+    return _ALL_LAYER_KEEPOUT.sub(grow, text), n
+
+
+def _convex(pts) -> bool:
+    sgn = 0
+    for i in range(len(pts)):
+        a, b, c = pts[i], pts[(i + 1) % len(pts)], pts[(i + 2) % len(pts)]
+        z = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
+        if abs(z) > 1e-9:
+            s = 1 if z > 0 else -1
+            if sgn and s != sgn:
+                return False
+            sgn = s
+    return True
 
 
 def clamp_ses(text: str, min_track_width_mm: float) -> tuple[str, int]:

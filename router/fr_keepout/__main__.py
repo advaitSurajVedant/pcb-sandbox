@@ -50,7 +50,9 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     text, info["permissive_keepouts_removed"] = keepout.strip_permissive_keepouts(
         dsn.read_text(), keepout.permissive_zone_polygons(sexpr.parse_file(inp)))
     text, info["power_layers_to_signal"] = keepout.power_layers_to_signal(text)
-    dsn.write_text(keepout.clamp_dsn(keepout.patch_dsn(text, items), minima))
+    text = keepout.clamp_dsn(keepout.patch_dsn(text, items), minima)
+    text, info["edge_keepouts_grown"] = keepout.inflate_edge_keepouts(text, minima.get("min_copper_edge_clearance", 0))
+    dsn.write_text(text)
     info["minima"] = minima
     info["keepouts"] = len(items)
     left, job_timeout = base.plan(budget_s, time.monotonic() - t0)
