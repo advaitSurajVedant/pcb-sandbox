@@ -23,6 +23,10 @@ proposal:
   - eval/ changes since e1 (9b30057), all included in e2: eval/kicad_py.py refill op + eval/tests/test_kicad_py.py
     (8b15f48); eval/suites/make_dev.py + eval/tests/test_make_dev.py; eval/suites/dev.json; eval/RELEASES.
     No change to tiers, metrics.POLICY, compare or decide.
+    Added after filing (pcb-jko, cycle 20261008-005205-c1; score-neutral, also in e2): a sys.path bootstrap in
+    eval/run_suite.py so `python eval/run_suite.py` equals `python -m eval.run_suite` (tools/gpu-run starts
+    scripts only); eval/jobs/score_release.py (detached entry for scoreboard/tools/score_release.py, refuses when
+    scoreboard/tools/ is uncommitted); eval/tests/test_entrypoints.py.
   - After approval, the release commit (referee): metrics.EVALUATOR "e2", PROTOCOL header and §4/§9 (dev listed,
     known limits below), RELEASES line. Then null-router and Freerouting baselines on dev through tools/gpu-run
     (worst case 97 x 300 s, about 8 h per Freerouting seed), and the champion (null-router) re-scored on smoke and
