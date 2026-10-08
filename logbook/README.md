@@ -18,12 +18,14 @@ Raw data behind these pages (machine-readable):
 ## How a cycle runs and gets committed
 1. tools/cycle.py runs the plan: lead PLAN → builder → referee → lead REVIEW. Each step is one fresh
    `claude -p --agent <role>` session with a turn cap and a budget cap.
-2. After each step the driver undoes commits the agent made (keeping the changes), restores ignore rules,
+2. After each step the driver undoes commits the agent made (keeping the changes, and the commits under
+   refs/pcb/agent-commits/: `git log refs/pcb/agent-commits/<cycle>-<role>`), restores ignore rules,
    reverts anything outside the role's area (logged to registry/incidents.jsonl), and commits the step as
    `[<cycle>][<step>] <summary>` (tagged [error] or [limited] when that happened).
-3. After the plan it checks health: failed steps, turn caps, incidents, `tools/selftest.py`, progress. If
-   anything is wrong, the supervisor step runs (`[<cycle>][supervisor] ...`), writes comms/ops/, and decides:
-   continue, retry one step, or pause. Two mostly-failed cycles in a row pause the run regardless.
+3. After the plan it checks health: failed steps (a step stopped by its turn cap counts), 3+ incidents,
+   `tools/selftest.py`, progress. If anything is wrong, the supervisor step runs (`[<cycle>][supervisor] ...`),
+   writes comms/ops/, and decides: continue, retry one step, or pause. Two mostly-failed cycles in a row pause
+   the run regardless.
 4. Last, the driver regenerates this logbook and commits it as `[<cycle>][logbook] ...`.
 
 Commits made by you or by pcb on your behalf start with `human:` (setup, upgrades, approved requests,
