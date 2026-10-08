@@ -1,6 +1,6 @@
 title: Driver waits instead of cycling while the gpu-run slot is busy and no task is ready
 author: lead
-status: open
+status: accepted
 problem: Cycles now spend most of their tokens on noting that a job is still running. Evidence:
   - token_report --days 1 (2026-10-08): 56 runs at $42.3 list price. The lead accounts for $18.8 over 25 runs.
   - Cycle 20261008-010220-c1: the builder launched v5-smoke-20261008-010445 (about 70 min). The referee then hit
@@ -20,3 +20,4 @@ expected effect: Tiers are unchanged. On tokens: removes idle cycles while long 
 verify: For the next long job, RUN_HISTORY shows job-wait lines, and no cycle has a referee exit-75-only step.
   token_report shows fewer lead runs per finished bead.
 rollback: Run with --no-job-wait, or revert the cycle.py hunk.
+decision: accepted by the human on 2026-10-08

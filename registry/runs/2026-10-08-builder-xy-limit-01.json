@@ -1,0 +1,21 @@
+{
+ "run_id": "2026-10-08-builder-xy-limit-01",
+ "role": "builder",
+ "task": "pcb-oke",
+ "hypothesis": "xy-limit loses a connection because Freerouting routes inside the board-edge margin of an Edge.Cuts hole; growing the DSN hole keepouts by (min_copper_edge_clearance - DSN clearance) removes the error, so legalize deletes nothing",
+ "commit": "e34f8dc+worktree",
+ "config": {"candidate": "router/candidates/fr-keepout.json", "spec_version": 14, "flags": "--skip-gate"},
+ "dataset": "eval/suites/dev.json: xy-limit, bms-c1, pi-interface, view_screen, synth-L0-1, synth-L1-1, synth-L2-1 (one board per call)",
+ "seeds": [0],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 340, "gpu_h": 0},
+ "outputs": ["runs/builder/xy-limit-v13/", "runs/builder/xy-limit-v14/", "scripts/xy_prelegal.py", "tests/test_edge_keepout.py"],
+ "informational_metrics": {
+  "cause": "SES imported without legalize has 1 DRC error: copper_edge_clearance between the Y_SIG B.Cu track (22.5 mm) and an Edge.Cuts gr_circle at (-45,-13.5) r 1.6 (scripts/xy_prelegal.py). KiCad's DSN export turns the 4 Edge.Cuts holes into all-layer keepouts (board.dsn lines 31-60, 'polygon signal') with no margin; the DSN default clearance is 0.2 (board.dsn:104) but the project needs min_copper_edge_clearance 0.5 (input.kicad_pro:129). Freerouting thus reported 0 violations and legalize (legalize.py:17 CONFLICT_TYPES) deleted the track; the reroute pass used the same DSN and could not restore it.",
+  "fix": "keepout.inflate_edge_keepouts (v14), applied after clamp_dsn in __main__.py and reroute.py; grows convex all-layer keepouts by edge clearance minus DSN clearance. General: any board with edge clearance above the DSN clearance and holes/slots on Edge.Cuts.",
+  "rows_T2_v14_vs_v13": {"xy-limit": "1.000 vs .875", "bms-c1": ".856 vs .856", "pi-interface": ".100 vs .100", "view_screen": ".933 vs .933", "synth-L0-1": "1.000 vs 1.000", "synth-L1-1": "1.000 vs 1.000", "synth-L2-1": ".929 vs .929"},
+  "T0_T1": "all T0 ok, T1 0 on the 7 boards",
+  "notes": "informational; the Referee scores v14. Unit tests: tests/test_edge_keepout.py (3), tests/test_fr_keepout.py minima keys updated. Board outline path (not holes) is not grown: not seen failing."
+ },
+ "status": "done"
+}

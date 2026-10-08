@@ -6,6 +6,9 @@ list-price budget cap. Afterwards the driver undoes any commits the agent made (
 restores ignore rules, reverts every change outside the role's write area (logged to
 registry/incidents.jsonl), appends token use to registry/tokens.jsonl, and commits the step. On a plan
 usage limit it sleeps until the reset time it can parse (or --limit-wait-min) and retries the step.
+Before each cycle, while a tools/gpu-run job runs, no builder or referee task is ready and program.md,
+eval/VERSION and comms/rfc/ are unchanged since the last cycle commit, it polls every 60 s for up to
+--job-wait-min (logged as "job-wait <id> <minutes>"); --no-job-wait turns this off.
 
 After the plan it checks the cycle's health (failed or capped steps, incidents, tools/selftest.py,
 progress). If anything is wrong the supervisor role runs, writes comms/ops/, and decides: continue,
@@ -15,6 +18,7 @@ regenerates logbook/ (tools/runlog.py) and commits it.
 usage: python3 tools/cycle.py [--cycles N] [--plan lead:PLAN,builder,referee,lead:REVIEW]
                               [--task BD-ID --plan <role>] [--dry-run] [--no-commit] [--allow-dirty]
                               [--no-supervise] [--supervise "<what went wrong>"]
+                              [--job-wait-min 180] [--no-job-wait]
 exit codes: 0 done or stopped (STOP file), 3 still at a usage limit, 4 paused (supervisor or breaker).
 Create a file named STOP in the repo root to stop after the current step.
 Human-owned file (agents can't edit it).
@@ -26,6 +30,7 @@ import os
 import re
 import shlex
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -42,6 +47,12 @@ DRIVER_FILES = ("registry/tokens.jsonl", "registry/incidents.jsonl", ".beads/", 
 IGNORED_OK = ("runs/", ".venv/", "graphify-out/", ".beads/", "STOP", ".claude/settings.local.json",
               ".beads.gate.lock", ".claude/.cc-writes/", ".pytest_cache/")
 IGNORED_OK_PARTS = ("__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache")
+# The sandbox masks these with /dev/null mounts; a killed session leaves them on disk as empty files
+# (comms/rfc/2026-10-07-ignore-sandbox-stubs.md). No agent wrote them, so delete them, not quarantine.
+SANDBOX_STUBS = (".bash_profile", ".bashrc", ".profile", ".zshrc", ".zprofile", ".gitconfig", ".gitmodules",
+                 ".idea", ".vscode", ".mcp.json", ".ripgreprc", ".claude/commands", ".claude/launch.json",
+                 ".claude/loop.md", ".claude/output-styles", ".claude/routines", ".claude/scheduled_tasks.json",
+                 ".claude/workflows")
 EXCLUDE = ROOT / ".git/info/exclude"
 SAVED = {}  # content of .git/info/exclude at start, restored after every step
 
@@ -70,6 +81,8 @@ RETRY_NOTE = ("Your previous attempt was cut off by a usage limit; its partial c
               "(git show --stat HEAD). Continue the same task. ")
 LIMIT_RE = re.compile(r"hit your (?:\w+ )?limit|usage limit|session limit|weekly limit|rate.?limit", re.I)
 RESET_RE = re.compile(r"resets?\s+(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)?", re.I)
+CYCLE_COMMIT_RE = r"^\[[0-9]{8}-[0-9]{6}-(c[0-9]+|s)\]"  # git --grep -E for "[<cycle>][<step>] ..." commits
+WAKE_PATHS = ("program.md", "eval/VERSION", "comms/rfc/")  # human input that ends a job wait
 
 
 def now():
@@ -143,6 +156,17 @@ def ignored_ok(path):
         or path.endswith(".pyc")
 
 
+def sandbox_stub(path):
+    """An empty regular file at a SANDBOX_STUBS path: a placeholder, not a write. Content means a real write."""
+    if path not in SANDBOX_STUBS:
+        return False
+    try:
+        st = (ROOT / path).lstat()
+    except OSError:
+        return False
+    return stat.S_ISREG(st.st_mode) and st.st_size == 0
+
+
 def quarantine(p, cycle_id):
     src = ROOT / p.rstrip("/")
     if not src.exists():
@@ -204,7 +228,100 @@ def ignored_snapshot():
     return snap
 
 
-def enforce(role, cycle_id, base, before):
+def job_owner(path, t0):
+    """(id, role) of a detached tools/gpu-run job that wrote path during the step started at t0, or None.
+    The job's role must own path (so it isn't the step's role), the job must have started before path was
+    last written, and it must have been live during the step (no exit_code yet, or one written since t0)."""
+    try:
+        written = (ROOT / path).lstat().st_mtime
+    except OSError:
+        return None
+    for d in sorted((ROOT / "runs/jobs").glob("*/")):
+        try:
+            owner = (d / "role").read_text().strip()
+            started = (d / "pid").stat().st_mtime
+        except OSError:
+            continue
+        if not owner or not allowed(path, owner) or started >= written:
+            continue
+        exit_code = d / "exit_code"
+        if exit_code.exists() and exit_code.stat().st_mtime < t0:
+            continue
+        return d.name, owner
+    return None
+
+
+def live_job():
+    """Id of a detached tools/gpu-run job that is still running (live pid, no exit_code), or None."""
+    for d in sorted((ROOT / "runs/jobs").glob("*/")):
+        try:
+            pid = int((d / "pid").read_text().strip())
+        except (OSError, ValueError):
+            continue
+        if pid <= 0 or (d / "exit_code").exists():
+            continue
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            continue
+        except PermissionError:
+            pass  # alive, another user's process
+        return d.name
+    return None
+
+
+def nothing_ready():
+    """True when bd lists no ready builder or referee task (claimed in_progress beads don't count).
+    Any bd failure counts as work ready, so the cycle runs."""
+    for role in ("builder", "referee"):
+        try:
+            p = subprocess.run(["bd", "ready", "-l", f"role:{role}", "--json"], cwd=ROOT, capture_output=True,
+                               text=True, timeout=60)
+            if p.returncode != 0 or json.loads(p.stdout or "null") != []:
+                return False
+        except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError):
+            return False
+    return True
+
+
+def in_progress_beads(role):
+    """Ids of the role's beads still in_progress, or [] if bd fails."""
+    try:
+        p = subprocess.run(["bd", "list", "--status", "in_progress", "-l", f"role:{role}", "--json"], cwd=ROOT,
+                           capture_output=True, text=True, timeout=60)
+        rows = json.loads(p.stdout or "null") if p.returncode == 0 else []
+        return [b["id"] for b in rows or [] if isinstance(b, dict) and b.get("id")]
+    except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError, TypeError):
+        return []
+
+
+def inputs_changed():
+    """True when program.md, eval/VERSION or comms/rfc/ changed since the last cycle commit (or there is none)."""
+    last = git("log", "-1", "--format=%H", "--extended-regexp", f"--grep={CYCLE_COMMIT_RE}").stdout.strip()
+    if not last:
+        return True
+    return bool(git("diff", "--name-only", last, "--", *WAKE_PATHS).stdout.strip()
+                or git("ls-files", "--others", "--exclude-standard", "--", *WAKE_PATHS).stdout.strip())
+
+
+def job_wait(args):
+    """While a gpu-run job is live, no builder or referee task is ready and no human input changed, poll every
+    60 s for up to --job-wait-min instead of running a cycle that can only note the job is still running.
+    Returns (job id, minutes waited), or None when it didn't wait."""
+    job, t0 = None, time.time()
+    deadline = t0 + args.job_wait_min * 60
+    while time.time() < deadline and not STOP.exists():
+        cur = live_job()
+        if not cur or inputs_changed() or not nothing_ready():
+            break
+        if not job:
+            print(f"job {cur} is running and no task is ready; waiting up to {args.job_wait_min} min", flush=True)
+        job = cur
+        time.sleep(min(60, max(deadline - time.time(), 0)))
+    return (job, round((time.time() - t0) / 60)) if job else None
+
+
+def enforce(role, cycle_id, base, before, t0):
     """Revert anything the role changed outside its area. Returns the incident list."""
     incidents = restore_ignore_rules(base, role, cycle_id)
     after = ignored_snapshot()
@@ -221,6 +338,14 @@ def enforce(role, cycle_id, base, before):
         if not bad:
             continue
         for p in bad:
+            if status == "??" and sandbox_stub(p):
+                (ROOT / p).unlink()
+                continue
+            job = job_owner(p, t0)
+            if job:  # a detached job's output, not this step's: keep it so the step commit carries it
+                with (ROOT / "logbook/RUN_HISTORY.md").open("a") as fh:
+                    fh.write(f"job-write {job[0]} {job[1]} {p}\n")
+                continue
             if in_head(p):
                 git("checkout", "HEAD", "--", p)
                 action = "restored from HEAD"
@@ -350,7 +475,7 @@ def run_step(step, cycle_id, args, retry=False, note="", **fields):
             git("update-ref", f"refs/agent/{cycle_id}/{step.replace(':', '-')}", "HEAD")  # keep agent hashes reachable
             git("reset", "-q", "--soft", base)
             incidents.append(log_incident(cycle_id, role, "(agent commits)", "", f"soft-reset to {base[:10]}"))
-        incidents += enforce(role, cycle_id, base, before)
+        incidents += enforce(role, cycle_id, base, before, t0)
     changed = len([p for _, p, _ in porcelain() if not p.startswith(DRIVER_FILES)])
     tot, by_model = token_totals(res)
     record = {"ts": now(), "cycle": cycle_id, "step": step, "role": role, "task": args.task,
@@ -389,18 +514,26 @@ def doctor_fails():
     return [line.strip() for line in p.stdout.splitlines() if line.strip().startswith("FAIL")]
 
 
-def assess(cycle_id, records, run_checks=True):
+def assess(cycle_id, records, run_checks=True, commit_log=True):
     """What went wrong in this cycle, for the supervisor. Also keeps a short history for the breaker."""
-    problems = []
+    problems, near_cap = [], []
     for r in records:
         if r.get("limited"):
             continue
+        if (r.get("turns") or 0) >= MAX_TURNS.get(r["role"], 40):
+            near_cap.append(f"near-cap {r['step']} {r.get('turns')}")
         if r.get("is_error"):
             problems.append({"kind": "step_failed", "step": r["step"], "subtype": r.get("subtype"),
                              "detail": (r.get("summary") or "")[:600]})
-        elif (r.get("turns") or 0) >= MAX_TURNS.get(r["role"], 40):
+        elif (r.get("turns") or 0) >= MAX_TURNS.get(r["role"], 40) and (
+                r.get("subtype") != "success" or in_progress_beads(r["role"])):
             problems.append({"kind": "turn_cap", "step": r["step"], "turns": r.get("turns"),
                              "detail": "the step used all its turns; the task may be too big or stuck"})
+    if near_cap and commit_log:  # uncommitted, the supervisor step's enforce() would revert it as an incident
+        (ROOT / "logbook").mkdir(exist_ok=True)
+        with (ROOT / "logbook/RUN_HISTORY.md").open("a") as fh:
+            fh.write("".join(f"{line}\n" for line in near_cap))
+        commit(cycle_id, "logbook", "; ".join(near_cap))
     incidents = sum(r.get("incidents", 0) for r in records)
     if incidents >= 3:
         problems.append({"kind": "incidents", "count": incidents,
@@ -543,6 +676,9 @@ def main(argv=None):
     ap.add_argument("--allow-api-key", action="store_true")
     ap.add_argument("--no-supervise", action="store_true", help="skip the health check and supervisor step")
     ap.add_argument("--supervise", metavar="PROBLEM", help="only run the supervisor on this problem text")
+    ap.add_argument("--job-wait-min", type=int, default=180,
+                    help="max minutes to wait before a cycle while a gpu-run job runs and no task is ready")
+    ap.add_argument("--no-job-wait", action="store_true", help="never wait for a running gpu-run job")
     args = ap.parse_args(argv)
     plan = [s.strip() for s in args.plan.split(",") if s.strip()]
     if args.task and (len(plan) != 1 or plan[0].startswith("lead")):
@@ -559,8 +695,15 @@ def main(argv=None):
             write_logbook(cycle_id, args)
             return 4 if verdict["action"] == "pause" else 0
         for c in range(1, args.cycles + 1):
+            waited = None if args.dry_run or args.no_job_wait else job_wait(args)
             cycle_id = f"{dt.datetime.now():%Y%m%d-%H%M%S}-c{c}"
             event("cycle_start", cycle=cycle_id, plan=plan)
+            if waited:
+                event("job_wait", cycle=cycle_id, job=waited[0], minutes=waited[1])
+                if not args.no_commit:  # uncommitted, the first step's enforce() would revert it as an incident
+                    with (ROOT / "logbook/RUN_HISTORY.md").open("a") as fh:
+                        fh.write(f"job-wait {waited[0]} {waited[1]}\n")
+                    commit(cycle_id, "logbook", f"job-wait {waited[0]} {waited[1]}")
             records, outcome = [], 0
             for step in plan:
                 if STOP.exists():
@@ -584,7 +727,7 @@ def main(argv=None):
                 if not args.dry_run:
                     time.sleep(args.pause)
             if outcome == 0 and not args.dry_run and not args.no_supervise:
-                health = assess(cycle_id, records)
+                health = assess(cycle_id, records, commit_log=not args.no_commit)
                 if health["problems"] or health["breaker"]:
                     verdict = supervise(cycle_id, health, args)
                     step = verdict.get("retry_step", "")

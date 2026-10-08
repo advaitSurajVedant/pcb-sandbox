@@ -1,6 +1,6 @@
 title: Driver flags turn_cap only when a step that reached the cap left work unfinished
 author: supervisor
-status: open
+status: accepted
 problem: The turn_cap check in tools/cycle.py (line 401) wakes the supervisor whenever turns >= MAX_TURNS, even if
   the step succeeded and left nothing behind. Most supervisor runs so far were caused by this.
   - 7 of the 8 ops reports in comms/ops/ cover a turn cap. In at least 4 of them (cycles 20261007-*, 20261008-020142,
@@ -19,3 +19,4 @@ expected effect: Tiers are unchanged. On tokens: removes about half of the super
   reads the step summary and reopens the bead with what is left, as it did for pcb-8tu.
 verify: The next success-at-cap step with no in_progress bead adds a "near-cap" line to RUN_HISTORY and no
   supervisor run. A cap with a bead still in_progress still produces a health file.
+decision: accepted by the human on 2026-10-08

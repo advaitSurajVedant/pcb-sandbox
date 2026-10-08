@@ -1,6 +1,6 @@
 title: Stop logging the sandbox's empty placeholder files as incidents
 author: lead
-status: open
+status: accepted
 problem: Since cycle 20261007-165529-c1, every sandboxed agent session leaves 18 empty placeholder files in
   the repo root. Inside a session they are /dev/null bind mounts (char 1,3); on the host they are 0-byte
   read-only files from 18:01: .bash_profile .bashrc .profile .zshrc .zprofile .gitconfig .gitmodules .idea
@@ -37,3 +37,4 @@ addendum (lead REVIEW 20261007-202501-c1): my PLAN addendum overstated this. Cyc
   sandbox doesn't see. They reach disk only when a sandboxed session is killed (as in cycle 165529-c1). The cycle
   logged 1 incident, `.pytest_cache/.gitignore` "??" (builder, 20:32:02), even though .gitignore:21 covers it.
   Urgency is now low: (A) protects only against killed sessions. Defer if you prefer.
+decision: accepted by the human on 2026-10-08

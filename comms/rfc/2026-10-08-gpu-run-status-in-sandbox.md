@@ -1,6 +1,6 @@
 title: tools/gpu-run --status must not report a live job as "killed" when called from the sandbox
 author: lead
-status: open
+status: accepted
 problem: `tools/gpu-run --status <id>` decides "running" with `kill -0 <pid>`. Only a bare call matches
   excludedCommands "tools/gpu-run *". Any chained or prefixed call (`;`, `&&`, `cd x;`, `tools/q`) runs inside the
   bubblewrap sandbox. Its PID namespace hides the host pid, so the call prints
@@ -21,3 +21,4 @@ expected effect: Tiers are unchanged. Removes a false-failure path that can corr
 verify: Start `tools/gpu-run hb sleep 120`. A chained call `true; tools/gpu-run --status hb-<ts>` prints running.
   About 90 s after `kill <pid>`, it prints killed.
 rollback: Revert the tools/gpu-run hunk.
+decision: accepted by the human on 2026-10-08

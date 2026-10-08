@@ -54,10 +54,8 @@ metadata:
   runs/jobs/<id>/exit_code exists. It escapes the sandbox only through excludedCommands "tools/gpu-run *", so the
   command must be typed bare (no cd, no && and no tools/q prefix). Builder goes before referee in a cycle, so give
   the slot an explicit order across roles, or the builder's reps starve the referee's job.
-  The same holds for `tools/gpu-run --status`: chained (`;`, `&&`) or cd-prefixed, it runs sandboxed, kill -0
-  can't see the host pid, and it falsely prints "killed or crashed". Found PLAN 20261008-010844: I almost planned a
-  relaunch. Always poll with a bare standalone call before believing a job died (RFC pcb-aiy). The failure is
-  one-sided: a cd-chained call said "running" correctly in REVIEW 20261008-012230. Trust "running", re-check "killed".
+  --status from chained calls used to falsely print "killed" (sandbox hides the pid); fixed by heartbeat
+  (RFC pcb-aiy, accepted 2026-10-08). If a "killed" still looks wrong, re-check with a bare call before relaunching.
   A bead left in_progress across cycles is hidden from `bd ready`, so the builder idles even when the spec has an
   in-flight step (c20261008-010844: compare skipped). For multi-cycle beads, `bd update <id> --status open` at the
   end of PLAN/REVIEW so `bd ready --claim` returns it. It happened again with pcb-jko (referee, c20261008-011633), so
@@ -135,8 +133,9 @@ metadata:
   overwrite each other. score_release also copies its run there. When a builder WIP run overlaps an unfinished
   referee scoring, have the builder copy the spec to runs/builder/<id>-wip.json with a new id (gpu-run only checks
   that router/ and eval/ are committed; the spec path is free). Spell out the runs/ path in the spec: in c21 I gave
-  only the id, the builder wrote router/candidates/*-wip.json, and gpu-run refused (uncommitted). Detached jobs that write outside runs/ lose those
-  writes when they finish in another role's step (v5-score, c20261008-012914, RFC pcb-kak).
+  only the id, the builder wrote router/candidates/*-wip.json, and gpu-run refused (uncommitted). Detached jobs'
+  writes outside runs/ used to be reverted when they finished in another role's step; kept since RFC pcb-kak
+  (accepted 2026-10-08), so the referee no longer must wait in-step to publish.
 - In-step waits (python sleep loop on runs/jobs/<id>/exit_code) work: 0 reverts in c20261008-020142. But two waits
   in one referee step (38 + 12 min) used the whole step and left the bead unclosed: one job per referee step.
   The same goes for publishes: FR publish + v13 launch, wait and publish + a --report-only notes job hit 61/60 turns
@@ -173,6 +172,9 @@ metadata:
   pass --release-commit = the commit that added the RELEASES line (git log -1 --format=%h -- eval/RELEASES).
   --router-commit defaults to the newest commit whose spec has version N, so 'score v14 if shipped' needs no hash.
   champions.json is never auto-updated (report_candidate only reads it); a promote is a manual referee edit (PLAN c32).
+- Once the champion is a router (v13, 2026-10-08), runs/eval/<candidate id>/<suite> is shared by the builder's
+  subset checks and the referee's champion rows: builder specs must use their own id/out dir. Lead rule: a dev
+  promote also sets the smoke-v1 champion (else smoke compares with null and cannot catch regressions).
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].

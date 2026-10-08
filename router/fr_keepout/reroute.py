@@ -85,7 +85,8 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
         extra = [_shrink(s) for s in spots]
         if PROTECT:  # keep the cleaned layout: Freerouting may only add wires
             text = text.replace("(type route)", "(type protect)")
-        dsn.write_text(keepout.clamp_dsn(keepout.patch_dsn(text, items + extra), minima))
+        text = keepout.clamp_dsn(keepout.patch_dsn(text, items + extra), minima)
+        dsn.write_text(keepout.inflate_edge_keepouts(text, minima.get("min_copper_edge_clearance", 0))[0])
         job = int(max(5, min(MAX_FR_S, left - RESERVE_S)))
         cmd = [str(base.FREEROUTING), "-de", str(dsn), "-do", str(ses), "-mt", str(base.THREADS),
                f"--router.job_timeout={base._hms(job)}"]
