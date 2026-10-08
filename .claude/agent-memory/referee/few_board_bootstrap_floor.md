@@ -8,8 +8,9 @@ eval/compare.py condition 3_improves needs a bootstrap lo > 0 (T2 or clean pass)
 more wins than losses. With k positive paired differences out of n=97 and none negative, the 2.5th percentile is
 exactly 0 while (1-k/97)^97 >= 0.025, so k <= 3 can never pass. Any T2 win also makes tied_t0_t3 false, and then T5
 runtime losses decide W-L. First seen with v15 vs v13 on dev (pcb-3t3, 2026-10-08): 3-58-36, T2 3-0, conditions 1, 2,
-4 and 5 hold, decision inconclusive. Lead bead pcb-p23 decides between batching about 4 or more board fixes per
-release and an RFC that changes §6.
+4 and 5 hold, decision inconclusive. The human accepted RFC option A (ADR-0006, 2026-10-08): pcb-alb added
+`dominates` (no T0..T3 loss and at least 1 T0..T3 win) to 3_improves in master eval/. Under it, v15 vs v13
+promotes (informational). It counts only after the human names the new release, until then e2 still floors.
 
 **Why:** single-board GitHub fixes are the builder's usual increment. Without this explanation, an "inconclusive"
 reads like a referee bug or a hidden regression.
