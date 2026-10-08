@@ -1,0 +1,26 @@
+{
+ "run_id": "2026-10-08-builder-pcb-6sx-01",
+ "role": "builder",
+ "task": "pcb-6sx",
+ "hypothesis": "bms-c1 Freerouting passes 7-14 gain 3 of 41 unrouted in 65 s; capping the Freerouting job at 150 s and raising stitch MAX_TRIES 12->30 gives stitch/fallback the freed time and cuts unconnected_legal below 57 at total <= 280 s",
+ "commit": "38f37b4+worktree (code change reverted, no version bump)",
+ "config": {"candidate": "router/candidates/fr-keepout.json", "spec_version": 19, "flags": "FR_JOB_CAP_S=150 (min with plan), stitch.MAX_TRIES=30; budget 300 s", "script": "scripts/six_board.py runs/builder/bi3/e2e/bms bms-a 300"},
+ "dataset": "bms-c1 (dev-v1)",
+ "seeds": [0],
+ "budget": {"wall_s": 300, "gpu_h": 0},
+ "used": {"wall_s": 290, "gpu_h": 0},
+ "outputs": ["scripts/six_board.py", "runs/builder/6sx/bms-a/", "runs/builder/6sx/drc.json"],
+ "informational_metrics": {
+  "hypothesis_result": "NOT met: unconnected_legal 58 (v19: 57), T2 .861 (v19 .863), total 288.7 s (> 280). Code reverted; no v20.",
+  "diagnosis_step1": {
+   "a_violations": "765 Freerouting violations are constant from pass 1 to 14, so they are static, not routing conflicts. The log shows the power-plane validation WARN: In1.Cu and In2.Cu carry overlapping plane areas of different nets (GND over /BAT+, /PACK+, /BAT-, /PACK-, /CHG+, +3V3 ...). The DSN has 70 (plane ...) entries (F.Cu, In1.Cu, In2.Cu, B.Cu), so the overlaps are KiCad zones with different priorities. DSN rule widths/clearances (250/200, 300/300, 400/200) match the netclasses in input.kicad_pro; no width/clearance mismatch found.",
+   "b_unconnected_final_57": "36 GND, 4 /BAT+, 3 /BAT-, 2 VC0, 1 each of +3V3, VC15, VC9, VC7, VC5, VC3, VIN, SW, Net-(Q12-D), SHUNT_P, SHUNT_N, and others. By kind: 17 GND F.Cu zone-to-zone (islands of one pour with priority 0), 6 F/B zone pairs (priority 3), 6 pad-to-zone (U4 pad 33, U5 pad 14, U1 pad 2), 2 F.Cu priority-1 zone pairs, a few track-to-pad. So most of the loss is zone connectivity (islands of pours), not missing signal traces.",
+   "c_layers": "In1.Cu and In2.Cu are planes in the DSN (zones), closed to signal routing by design: the layer fix power_layers_to_signal changed 0 layers because the DSN assigns planes.",
+   "d_time_v19": "export+prep ~2 s; Freerouting job 212 s (pass 1 = 56 s, then 7-17 s per pass, last 8 passes gain 41 from 52); import+legalize 3 passes + starved ~15 s; stitch 12 tries (MAX_TRIES cap, not time), 3 added, 60->57; fallback 0/8, stopped on time; total 262.7 s."
+  },
+  "experiment": "FR cap 150 s + stitch 30 tries: Freerouting ended with 49 unrouted (v19 41); after legalize 60 unconnected; stitch used all remaining time: 19 tries, 2 vias added (60->58), each trial ~7 s with ~10% success; fallback never started; total 288.7 s.",
+  "conclusion": "Time split is not the lever: stitch trials (refill + DRC, ~7 s) succeed on ~1 of 7-10 tries and the fallback has no time either way. The 17 GND F.Cu island pairs need a purpose-built pass (via from each island to the inner GND plane chosen by geometry, one refill for the batch) rather than more of the one-via-per-trial loop. Not tried here.",
+  "next_idea": "Batch GND island stitching: compute island fill polygons per net from one refill, add one via per island at a point inside the island and inside the inner GND plane zone fill (If In2 GND fill covers it), then one refill + one DRC for the whole batch, accept if shorts 0 and errors not up."
+ },
+ "status": "done"
+}
