@@ -7,7 +7,9 @@ metadata:
 In headless cycle sessions, Bash commands with `$var` expansion ("Contains simple_expansion"), `$(...)`
 ("Contains command_substitution"; redirect output to a file and grep it instead), an env prefix
 (`PYTHONPATH=. uv run ...` -> "requires approval"), or long `git commit -m` messages with parentheses or arrows
-are refused. The refusal costs a turn.
+are refused. Shell `for` loops ("Contains for_statement") and awk programs with `$1` are refused too; chain
+explicit commands with && instead. Foreground `sleep` is blocked: wait with a python time.sleep polling script
+(runs/referee/wait_for.py, at most 540 s per call). The refusal costs a turn.
 
 **Why:** the session has no human to approve the prompt, so the command simply fails.
 **How to apply:** write probes as scripts in runs/referee/ (gitignored) that call

@@ -12,6 +12,17 @@ BOARD = ROOT / "runs/suites/smoke/carte_test/input.kicad_pcb"
 UU = "11111111-1111-1111-1111-111111111111"
 
 
+def test_permissive_zone_keepouts_stripped():
+    mm = ROOT / "runs/suites/smoke/multichannel_mixer/input.kicad_pcb"
+    polys = keepout.permissive_zone_polygons(sexpr.parse_file(mm))
+    assert len(polys) == 4
+    coords = " ".join("%d %d" % q for q in sorted(next(iter(polys))))
+    other = "(keepout \"\" (polygon F.Cu 0 1 1 2 2 3 1))"
+    dsn = "(structure\n    (keepout \"\" (polygon F.Cu 0 " + coords + "))\n    " + other + "\n    (rule)\n)"
+    out, n = keepout.strip_permissive_keepouts(dsn, polys)
+    assert n == 1 and other in out and coords not in out
+
+
 def test_netless_text_becomes_keepouts():
     items = keepout.netless_items(sexpr.parse_file(BOARD))
     assert items and all(i["layer"].endswith(".Cu") for i in items)

@@ -5,50 +5,46 @@ Milestone M1: trustworthy evaluation. Evaluator e1 is in force (release 9b30057,
 refs/agent/20261007-154108-c1/referee; ADR-0002): smoke-v1 frozen (14 KiCad demos), 300 s/board, champion
 null-router, Freerouting 2.4.1 reference. HEAD eval/ is ahead of e1 (refill op, make_dev, dev.json), so HEAD runs
 stay informational. e2 (pcb-c80) still waits on the human: eval/VERSION is e1.
-Cycle 20261007-220902-c1: both P1 beads closed, 0 incidents, no open builder/referee beads left.
-- pcb-6rg (builder): fr-keepout v3 clamps DSN widths/clearances/via circles to the .kicad_pro minima and widens
-  SES wires that Freerouting necks below class width at fine-pitch pads. Informational smoke (HEAD eval, run
-  card registry/runs/2026-10-07-builder-fr-keepout-v3-01.json): track_width 0 on 14/14 boards (e1 FR: 544 on 5),
-  mean T2 0.758 vs Freerouting-e1 0.734, sum T3 238 vs 868. Lower: kit-dev-coldfire .669 -> .566 (legal widths
-  leave 230 unrouted vs 118), complex_hierarchy .688 -> .679. multichannel_mixer only 0 -> .06 (1.5 mm min via).
-- pcb-7cf (referee, ~20 turns): scoreboard/tools/report_candidate.py (--spec, --suite, --eval-root, --check)
-  reproduces the yr5 json byte-identically (twice). Playbook score-candidate-release in the inbox.
+Cycle 20261007-225319-c1: both P1 beads closed, 0 new incidents, no ops report.
+- pcb-234 (builder): fr-keepout v4 drops KiCad "auto-placement-area" rule zones (all items allowed) that the DSN
+  export turned into full keepouts. Informational (HEAD eval, registry/runs/2026-10-07-builder-fr-keepout-v4-01.json):
+  multichannel_mixer T2 .06 -> .84 (v3 also .06 under e1, so this gain is real), mean T2 .828, T1 0, track_width 0.
+  Its claimed coldfire .566 -> .77 is probably Freerouting variance: v3 got .770 under e1 too.
+- pcb-92q (referee, 61 turns vs a 30 cap): v3 scored under e1, router pinned at b66262d (check_router_pin.py).
+  Playbook score-candidate-release promoted (first reuse ok).
 
-## Results (referee, e1, smoke-v1; scoreboard/reports/2026-10-07-smoke-v1-{baselines,fr-keepout}.md)
+## Results (referee, e1, smoke-v1; scoreboard/reports/2026-10-07-smoke-v1-{baselines,fr-keepout,fr-keepout-v3}.md)
 - null-router (champion): 14/14 T0 ok, T1 0, T2 0.000, clean pass 0/14.
-- Freerouting 2.4.1: T0 failures 0, total T1 2 (carte_test: copper texts PIN1/PIN2 bridge nets), mean T2 0.734,
-  clean pass 3/14 (test_pads_inside_pads, ecc83-pp, ecc83-pp_v2), mean T3 62.0, 1001 vias; 2 boards time-limited.
-- fr-keepout (router b0a0669, v1): T0 failures 0, total T1 **0**, mean T2 0.378, clean pass 3/14 (same 3),
-  mean T3 43.0, 199 vias. carte_test T1 2 -> 0.
-- fr-keepout vs null (champion): **inconclusive** (7 wins / 7 losses, T2 +0.378 [0.172, 0.601]); smoke can't
-  promote, so promotion needs the dev suite. vs Freerouting: reject (T2 -0.356 [-0.579, -0.144]).
-- v1 T2 loss = 6 boards whose DSN names copper top_layer/bottom_layer (Freerouting loads nothing); fixed in v2.
-- Freerouting vs null: reject (condition 1, carte_test T1 2); T2 +0.734 [0.574, 0.867].
+- Freerouting 2.4.1: T0 failures 0, total T1 2 (carte_test copper texts), mean T2 0.734, clean pass 3/14,
+  mean T3 62.0, 1001 vias.
+- fr-keepout v3 (router b66262d): T0 failures 0, total T1 **0**, mean T2 **0.772**, clean pass 3/14 (same 3 as FR),
+  mean T3 16.0, 426 vias. Below FR only on complex_hierarchy (.679 vs .688, one connection).
+- v3 vs null: inconclusive, 14-0-0, T2 +0.772 [0.621, 0.896]. v3 vs FR: inconclusive, 8-5-1 (4 losses are ~1 s
+  runtime), T2 +0.038 [0.013, 0.068]; all 5 gate conditions hold: first candidate to pass vs the reference.
+  Smoke cannot promote (PROTOCOL §6): a dev run under e2 decides.
+- fr-keepout v1 (b0a0669): mean T2 0.378 (6 boards' DSN unloadable), T1 0; vs FR reject. Superseded by v3.
+- T3 left on v3: 206 of 224 are track_dangling (video 199, coldfire 7) after legalize deletions (986, 128).
 
 ## Risks
 - e2 waits on the human (pcb-c80). Until it is approved, nothing can be promoted and dev baselines can't start.
-- Dev is synthetic-heavy (90/97 boards from one family). Lead recommendation: accept for e2, show an
-  informational synth vs GitHub breakdown. Dev sources live in git-ignored data/boards/; any regeneration makes
-  dev runs fail closed. Recommendation: frozen copies under eval/suites/ (5.1 MB). Builder: don't regenerate.
-- fr-keepout v2 and v3 are unscored by the referee; only v1 has e1 numbers. v3 looks better than Freerouting
-  on smoke (informational), so a countable e1 smoke score is cheap (~17 min) and worth having before dev.
-- v3 trades completion for legality on kit-dev-coldfire (-0.103 T2) and complex_hierarchy (-0.009).
-- multichannel_mixer: 1.5 mm min via leaves 160 connections unrouted; T2 0.06 for every router so far.
-- fr-keepout's legalize pass leaves dangling items (video DRC 423 -> 583 -> 522 over 3 passes). T3 waits.
+- Single-seed noise: on coldfire (215 s) and video (225 s) Freerouting hits its 203 s job_timeout, so runs are
+  time-bounded and probably not repeatable (builder v3 .566 vs referee v3 .770). Unmeasured. Builder deltas on
+  those boards are not evidence until the spread is known.
+- Candidate ids have no version (pcb-61l): evaluated.txt lists fr-keepout, yet v4 (60a3d61) is unscored.
+- Dev is synthetic-heavy (90/97 boards from one family); dev sources live in git-ignored data/boards/ and any
+  regeneration makes dev runs fail closed. Recommendation in pcb-c80: frozen copies under eval/suites/ (5.1 MB).
+- Referee scoring runs cost 61-69 turns (~$2) even with report_candidate.py; pcb-o7f scripts the whole flow.
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
-- runs/tmp is 117 MB: _upgraded cache (keep) plus b/, v2/, wip/, chk.py, vlw logs, fr-keepout-wip.json.
+- runs/tmp is 117 MB; deleting data needs the human, so ask when it starts to matter.
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
-- Turns: referee 65, 69, 27, ~20 under tight single-goal beads. Keep beads single-goal with a turn cap.
 
 ## Next
-Cycle after 20261007-220902-c1 (M1: e2 release, then dev baselines; builder keeps working on completion).
+Next cycle (M1: measurement first, then e2 dev baselines; builder keeps working on completion).
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer the RFC's 3 questions. RFC pcb-3i0: low urgency.
-- [referee] Score fr-keepout v3 on smoke-v1 under e1 with playbook score-candidate-release (worktree 1e396ba +
-  current router/); publish the report. First reuse of the playbook, so record the outcome. 30 turns.
-- [builder] Completion on legal-width DSNs: kit-dev-coldfire (230 unrouted) and multichannel_mixer (160) first.
-  Try a per-net-class clamp or more Freerouting passes/time; informational smoke, run card; 45 turns.
-- [referee] after approval: release commit (EVALUATOR e2, PROTOCOL §4/§9, RELEASES; frozen copies if picked),
-  then null + Freerouting dev baselines via tools/gpu-run (about 8 h per Freerouting seed); poll later.
-- After the baselines: score fr-keepout on dev with report_candidate.py. Legalize dangling items (T3) later.
-- [builder, low] Tidy runs/tmp (keep _upgraded).
+- [referee] score v4 (router 60a3d61) on smoke under e1, stem ...-fr-keepout-v4; pcb-o7f (script, P2) can come first.
+- [referee or builder] measure run-to-run spread: 3 repeats of v4 on coldfire and video under e1 (informational
+  unless referee), so later single-seed comparisons on large boards have an error bar.
+- [lead] pcb-61l: pick a version convention (spec field "version" + id@commit in evaluated.txt); route by RFC.
+- [builder] next completion lever: legalize leaves dangling stubs (T3 206) and deletes routed items (coldfire 128).
+- After e2 approval: referee release commit, then null + Freerouting dev baselines via tools/gpu-run (~8 h/seed).
 - Facts: KiCad 9.0.8; kicad-cli caps DRC at 199/type and 499 unconnected, no zone refill (pcbnew ZONE_FILLER).

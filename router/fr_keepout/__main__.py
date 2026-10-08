@@ -38,7 +38,9 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     kicad_py.run("export-dsn", board, dsn)
     items = keepout.netless_items(sexpr.parse_file(inp))
     minima = keepout.board_minima(inp.with_suffix(".kicad_pro"))
-    dsn.write_text(keepout.clamp_dsn(keepout.patch_dsn(dsn.read_text(), items), minima))
+    text, info["permissive_keepouts_removed"] = keepout.strip_permissive_keepouts(
+        dsn.read_text(), keepout.permissive_zone_polygons(sexpr.parse_file(inp)))
+    dsn.write_text(keepout.clamp_dsn(keepout.patch_dsn(text, items), minima))
     info["minima"] = minima
     info["keepouts"] = len(items)
     left, job_timeout = base.plan(budget_s, time.monotonic() - t0)

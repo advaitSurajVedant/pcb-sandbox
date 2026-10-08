@@ -67,8 +67,16 @@ metadata:
 
 - An inbox playbook can be promoted only after a successful reuse. When the next bead would use it, name the
   playbook in the spec and ask for the outcome to be recorded, so the next REVIEW can promote it
-  (score-candidate-release after pcb-7cf). Fixing illegal copper at the source (legal-width DSN, fr-keepout v3)
-  costs Freerouting completion on dense boards (coldfire T2 -0.10), so plan a completion bead right after it.
+  (score-candidate-release after pcb-7cf).
+- Single-seed T2 on boards where Freerouting hits its job_timeout (coldfire, video: ~215 s of 300) is noise,
+  not signal: builder v3 coldfire .566 vs referee v3 .770 (same code). I planned pcb-234 on that fake "-0.10
+  loss". Before planning a completion bead on one board's drop, check runtime vs job_timeout and ask for a
+  repeat; demand a pinned referee run before crediting a gain (v4's mixer gain was real, coldfire's was not).
+
+- Cycle order is lead:PLAN, builder, referee, lead:REVIEW, so a builder bead can change router/ before the
+  referee scores it. When both touch one candidate in a cycle, pin the referee to a router commit
+  (`restore --source=<h> -- router`), and pass report_candidate.py --stem: a rescore of the same id on the same day
+  overwrites the earlier report (pcb-92q, v3 vs v1).
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
