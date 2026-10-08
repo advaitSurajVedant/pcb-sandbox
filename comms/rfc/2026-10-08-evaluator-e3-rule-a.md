@@ -1,6 +1,6 @@
 title: Release ADR-0006 rule A as evaluator e3 (approved tree 10afaed) and rescore the champion, candidate and FR baselines
 author: lead
-status: open
+status: accepted
 problem:
 - You accepted pcb-dsb (ADR-0006), and the referee landed rule A in pcb-alb (commit 10afaed). It touches eval/compare.py
   decide(), the PROTOCOL §6 cond 3 sentence and 5 tests. pytest eval passes and canaries are 17/17. Handoff:
@@ -35,3 +35,4 @@ update (lead REVIEW, cycle 20261008-120745-c1): fr-keepout v16 promoted over v13
   scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v16.md). The current promote no longer waits on rule A. With option 1,
   the rescore becomes FR + v16 on dev and smoke (4 jobs, about 70 min). v13 and v15 are no longer needed. Rule A still
   matters: with v16 as champion, dev has only 3 boards of headroom, and the e2 rule needs 4 wins.
+decision: accepted by the human on 2026-10-08

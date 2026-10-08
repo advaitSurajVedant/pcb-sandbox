@@ -96,6 +96,10 @@ metadata:
 - Validated: referee beads with one goal, a turn budget and an exact "done when" (lp6: make_dev twice + cmp,
   pytest, file the RFC) took 27 turns, after overruns of 65 and 69 on open-ended beads. A priority-ordered
   fallback ("lp6 if rkq is closed, else 7cf") worked even though `bd ready --claim` first grabbed the wrong bead.
+- Rule A (e3) counts wins, not their size. Some boards flip with DSN wire order (synth-L2-1, pcb-644: v15's 1.0
+  was luck), so a single-board win can come from an unrelated change. Builder specs that target such a board must
+  name a mechanism (e.g. a fallback for leftover unrouted nets), and "done when" must include a handoff and run card
+  even on a no-fix close (pcb-644 skipped both).
 
 - When the builder has no queued bead, find the completion loss cheaply before picking a quality task: per-board
   results.jsonl has tiers.detail.{unconnected_legal, deleted_copper, error_types} next to the router's own
@@ -183,7 +187,9 @@ metadata:
   subset checks and the referee's champion rows: builder specs must use their own id/out dir. Lead rule: a dev
   promote also sets the smoke-v1 champion (else smoke compares with null and cannot catch regressions).
   run_suite.py has no --out flag: the "own id" is the spec copy runs/builder/fr-keepout-wip.json (id fr-keepout-wip).
-- `bd ready --claim` ignores priority (pcb-8a7 got P2 first), so set referee order with priorities plus STATUS Next.
+- `bd ready --claim` ignores priority (pcb-8a7 got P2 first). To force an order, chain one-step beads with `bd dep add`
+  and block other ready beads of that role behind the chain (c39: pcb-2rk/zwy behind pcb-zxo). A RELEASES line and
+  the first e(N) score can share a step: publish.py reads eval/RELEASES from the main tree at publish time.
   The bash hook blocks `$(...)`/`$var`: run bd create, then bd dep add, as separate calls.
 - The builder can stack versions before the referee scores (v14 -> v15 in one cycle). Retarget the open scoring
   bead to the newest version that contains the older one: one dev job instead of two.

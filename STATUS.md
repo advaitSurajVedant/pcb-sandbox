@@ -1,25 +1,27 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-Milestone M1: trustworthy evaluation. Evaluator e2 is in force (eval/VERSION e2, ADR-0005; release 69e40e9,
-RELEASES line e31730f): e1 + dev-v1 (97 boards: 90 synth, 7 GitHub) + zone refill op. smoke-v1 frozen,
-300 s/board, Freerouting 2.4.1 reference. e1 results are never compared with e2 results.
-Champion dev-v1 and smoke-v1: fr-keepout@v13 (d273784) until the referee edits champions.json for v16 (see Next).
-Rows come from champions.json champion_run (sha-checked).
-Cycle 20261008-120745-c1: pcb-kpn and pcb-xu1 closed. 0 new incidents, no ops report. pcb-rxv still unanswered.
-- Builder pcb-kpn shipped v16 = v15 + router/fr_keepout/stitch.py (one through via per same-net zone-fill
-  overlap, kept only if shorts/unconnected/errors improve; `--no-stitch` = v15). Its informational numbers
-  (view_screen 1.0, bms-c1 .863 at 273 s) match the referee job.
-- Referee pcb-xu1 (job v16-dev-e2-20261008-123502, e2 tree e31730f, gate 17/17): v16 **promotes** over v13 on dev.
-- Lead decision: accept the §6 promote. The bms-c1 win (+.0072 at 273/300 s) is noise-sized. If it ties, the e2
-  rule gives inconclusive, but rule A (pending e3) still promotes with 3 T2 wins and 0 T0-T3 losses, so the
-  promote holds under both rules. Added that note to the RFC: with e3, the rescore is FR + v16 (4 jobs).
+Milestone M1: trustworthy evaluation. Evaluator e3 accepted (fd7d52a, RFC evaluator-e3-rule-a option 1, no C):
+e2 suites and metrics + rule A (dev promote = >=1 T2 win and 0 T0-T3 losses). Release commit ece601a (pcb-7dt);
+the RELEASES e3 line and every e3 result are still pending (pcb-zxo). No e3 numbers exist yet; the e2 numbers
+below are for reference and are never mixed with e3. smoke-v1/dev-v1 manifests unchanged, 300 s/board.
+Champion: fr-keepout v16 (20c48ec) by lead decision; champions.json still names v13 until pcb-zxo sets dev
+champion_run from v16's e3 rows (smoke champion_run in a later step).
+Cycle 20261008-125810-c1: pcb-7dt and pcb-644 closed. Incidents unchanged (58). Ops (cycle 120745): PLAN hit
+41/40 turns from investigating in PLAN; this PLAN took 17.
+- Referee pcb-7dt (verify only, no job): eval pytest 160 pass, canaries 17/17 under e3 (0 false positives),
+  smoke/dev manifest sha256 unchanged (cd725e12.., 47165fa1..), dev-v1 restore copy SHA256SUMS ok.
+- Builder pcb-644, no fix, router still v16: synth-L2-1 is chaotic. v15 code (--no-stitch) now also leaves 1
+  net unrouted (N4 U10-1->U7-2), the same over 3 reruns. v15's 1.0 came from DSN wire splitting/order, not from
+  its idea. Retry-on-tie variants did not help. Builder's next ideas: a canonical DSN, or a targeted single-net
+  fallback for nets still unrouted after reroute. Gap: no builder handoff or run card for this step.
+- Playbook cut-evaluator-release promoted (used for e2 and e3); the preflight bullet now allows eval/VERSION.
 
 ## Results (referee, e2; scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v16.md, *-v15.md, *-v13.md)
 - fr-keepout v16 (20c48ec) dev-v1: n 97, T0 fail 0, T1 0, mean T2 .9937, clean 94/97, mean T3 .010, 332 vias,
   max 273 s (bms-c1). vs v13: **promote** 4-92-1 (T2 4-0: pi-interface .6, view_screen 1.0, bms-c1 .863,
   xy-limit; runtime 0-92). vs FR: promote 32-65-0. GitHub n 7: T2 .9233, clean 5/7 (v13 .8235, FR .8995).
-  Not clean: bms-c1 (.863, T3 1), pi-interface (.6), synth-L2-1 (.929 = v13; v15 had 1.0, pcb-644).
+  Not clean: bms-c1 (.863, T3 1), pi-interface (.6), synth-L2-1 (.929 = v13; v15's 1.0 was order luck, pcb-644).
   Informational v16 vs v15: reject (synth-L2-1).
 - fr-keepout v15 (3b77536) dev-v1: mean T2 .9937, clean 94/97, T3 .010. vs v13 inconclusive 3-58-36 (e2 rule).
 - Freerouting 2.4.1 smoke-v1 (e2, new): n 14, T0 fail 0, T1 2 (carte_test), mean T2 .7337, clean 3/14, mean T3
@@ -35,9 +37,10 @@ Cycle 20261008-120745-c1: pcb-kpn and pcb-xu1 closed. 0 new incidents, no ops re
 ## Risks
 - bms-c1 uses 273 of its 300 s under v16 (stitch pass). Under load it could hit the cutoff. Optional passes
   need a deadline check (pcb-kpn lesson). The next candidate must not add time on bms-c1.
-- Dev headroom with v16 as champion: bms-c1 (.863), pi-interface (.6), synth-L2-1 (.929). Under the e2 rule a
-  new candidate needs 4 wins and there are only 3 boards left, so further dev promotes need e3 (pcb-rxv) or
-  dev-v2 (ADR-0006 B). Smoke gains (video, coldfire) cannot promote.
+- Dev headroom with v16 as champion: bms-c1 (.863), pi-interface (.6), synth-L2-1 (.929). Smoke gains (video,
+  coldfire) cannot promote. Rule A counts wins, not their size, and synth-L2-1 flips with DSN wire order: an
+  unrelated code change can win or lose it by chance. A v17 that wins only there must show the cause (e.g. all
+  leftover unrouted nets fixed by a fallback), not just the T2 number.
 - Video: the FR routing pass is single-threaded and capped by job_timeout. More gains need a bigger time share
   (about +10 unrouted per 50 s) or region partitioning with parallel FR processes (a big build).
 - pi-interface: clear_starved still deletes routed copper near the other starved pads, so v15 stops at .6.
@@ -46,11 +49,11 @@ Cycle 20261008-120745-c1: pcb-kpn and pcb-xu1 closed. 0 new incidents, no ops re
 - Seeds are inert (pcb-4ba): the noise comes from the wall-clock cutoff. Time margin: smoke max 232 s of 300.
 - One runner slot; a busy slot exits 75. Launch gpu-run bare. One scoring run per referee step.
 
-## Next (REVIEW 20261008-120745-c1; PLAN creates the beads)
-- [human] Answer pcb-rxv: option 1 (e3; the rescore is now FR + v16 on dev and smoke) or 2, and whether to include C.
-- [referee] P0: promote v16. Copy runs/eval/fr-keepout/dev to runs/eval/fr-keepout@v16/dev and set the dev
-  champion_run. Then score v16 on smoke-v1 under e2 (one job, ~20 min, --release-commit e31730f) and set the
-  smoke champion_run from it (lead rule: a dev promote sets the smoke champion). The report must list smoke
-  regressions vs v13 (the floors are the v13 smoke rows).
-- [referee] P1: pcb-2rk audit of the 8 rejected GitHub references (feeds the dev-v2 harvest rules). Then pcb-zwy.
-- [builder] pcb-644 (P2): restore v15's synth-L2-1 1.0 under v16 without adding time on bms-c1.
+## Next (REVIEW 20261008-125810-c1)
+- [referee] P0 pcb-zxo (ready): RELEASES e3 line (release ece601a, approved 10afaed), then v16 (20c48ec) on
+  dev-v1 under e3, set dev champion_run.
+- Next PLANs (one job per referee step): FR 2.4.1 dev, FR smoke, v16 smoke + smoke champion_run. Then pcb-2rk,
+  pcb-zwy (blocked behind pcb-zxo).
+- [builder] to plan: v17 = targeted fallback for nets still unrouted after reroute (synth-L2-1 N4; check
+  pi-interface too), no added bms-c1 time. Gate closed while the referee holds the slot for e3 rescoring.
+- Then: pi-interface .6 (clear_starved deletes copper near other starved pads).

@@ -1,6 +1,6 @@
 ---
 name: e1-release-freeze
-description: eval/ is frozen at the current release (e1 9b30057; e2 = approved ec94c66, release commit made in pcb-ahp 2026-10-08); any tracked eval/ edit makes every run informational until a new release by RFC
+description: eval/ is frozen at the current release (e1 9b30057; e2 69e40e9; e3 = approved 10afaed, release edits pcb-7dt 2026-10-08); any tracked eval/ edit makes every run informational until a new release by RFC
 metadata:
   type: project
 ---
@@ -13,10 +13,10 @@ commit of cycle 20261008-074121-c1 = release commit). Its RELEASES line is added
 publish.status says "no release commit recorded for e2" and nothing counts. e1 and e2 results are never compared
 (compare._SAME includes evaluator), so the champion must be re-scored under e2. Procedure: playbook
 cut-evaluator-release. Don't publish anything as eN from a tree that differs from eN's release commit.
-Next release (pcb-alb, 2026-10-08): master eval/ carries the ADR-0006 dominance rule and is not yet released. Run
-meta "evaluator" comes from the constant metrics.EVALUATOR, not from VERSION, and publish requires VERSION's first
-token == that name. So a new release name needs EVALUATOR bumped in the release commit, and old rows become
-"not comparable".
+e3 (2026-10-08): approved 10afaed (ADR-0006 rule A), VERSION "e3" fd7d52a; pcb-7dt made the release edits (driver
+commit of cycle 20261008-125810-c1 = release commit); RELEASES line by pcb-zxo. Until then nothing counts and e2
+rows are not comparable with e3. Run meta "evaluator" comes from the constant metrics.EVALUATOR, not from VERSION,
+and publish requires VERSION's first token == that name, so every new name bumps EVALUATOR in the release commit.
 
 **Why:** the human approved a specific tree; tests and README count as part of it, so even a harmless test fix
 silently downgrades every later result to informational.
