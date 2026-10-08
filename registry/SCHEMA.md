@@ -18,6 +18,6 @@
 
 status: done | failed | aborted. informational_metrics are the producer's own numbers and never count;
 the Referee's report in scoreboard/reports/ is the result. Other registry files:
-- pending.txt: candidate ids waiting for evaluation (builder appends; the Referee records progress in
+- pending.txt: candidate ids waiting for evaluation, one `id@vN` per line (ADR-0004; builder appends; the Referee records progress in
   scoreboard/evaluated.txt).
 - tokens.jsonl and incidents.jsonl: written by tools/cycle.py.
