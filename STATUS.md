@@ -45,12 +45,14 @@ Cycle 20261008-074121-c1: 2 beads closed (pcb-ahp, pcb-ee6), 0 new incidents, no
   finish in another role's step get scoreboard/ writes reverted (pcb-kak): publish with bare --report-only.
 - Lead is the costliest role ($40 of $86 list, 1 day, 55 runs). Keep reviews short. pcb-zwy scripts the compare.
 
-## Next (PLAN c20261008-080508: e2 baselines, then v13 under e2; slot: FR dev, v13 dev, v13 smoke, FR smoke)
-- [referee] pcb-lx6 (P0): eval/RELEASES e2 line, then null on dev + smoke (foreground), FR dev detached,
-  champions.json dev-v1 entry. FR smoke e2 moved out (runs after v13). Dev boards are tiny (synth 8-28 pads).
-- [builder] pcb-b5e (P1): v13 on the 7 GitHub dev boards + 3 synth, one per foreground call, informational.
-  Looks for T0/T1/over-270 s risks (bms-c1: 1344 pads, 62 zones). v14 only for a general T0/T1 fix.
-- [referee] pcb-8a7 (P0, waits on lx6): score v13 (d273784; v14 if b5e shipped one) on dev (in-step wait) then
-  smoke (detached) with --release-commit = the RELEASES commit. Promote on dev only if smoke doesn't reject.
-- No gate or T2 tuning until pcb-8a7's dev result. Later: pcb-zwy (compare script), pcb-0s5 (video throughput).
+## Next (PLAN c20261008-082736: publish FR dev, score v13 under e2; slot: FR dev, v13 dev, v13 smoke, FR smoke)
+- Done last cycle: pcb-lx6 (e2 RELEASES line e31730f; null dev + smoke e2 published, champions.json dev-v1 =
+  null) and pcb-b5e (v13 on 10 dev boards, informational: T0 ok, T1 0, max 238 s; no v14).
+- [referee] pcb-w8f (P0) first: in-step wait on fr-dev-e2-20261008-082318 (59/97 at 08:27), check meta, publish,
+  family split. Then launch pcb-8a7 dev detached (busy-slot launch exits 75; it does not queue).
+- [referee] pcb-8a7 (P0): v13 (d273784) with --release-commit e31730f. Steps: dev launch, dev publish + smoke
+  launch, smoke publish. champions.json only on a dev promote that smoke does not reject.
+- [builder] pcb-axb (P1): why v13 routes 1 of 10 on pi-interface (15.7 s, not time); also xy-limit, view_screen.
+  v14 only for a general cause, with a unit test; referee keeps scoring v13.
+- Later: FR smoke e2 bead (after v13 smoke), pcb-zwy (compare script), pcb-0s5 (video throughput).
 - [human] driver RFCs open: pcb-kak, pcb-rmi, pcb-aiy, pcb-3i0, pcb-4lv.
