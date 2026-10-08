@@ -50,6 +50,10 @@ metadata:
 - Data-collection beads need a shortfall close rule ("after all batches, close with counts per reject reason
   even if under target"). Without one they stay open and block downstream work (pcb-vlw blocked pcb-lp6 for 3 cycles).
   Before citing a field in a spec (e.g. a candidate "version"), check that it exists.
+- Board generator specs must end with "two make_case builds give equal sha256". KiCad fills in missing footprint
+  properties (Value/Datasheet/Description) with RANDOM uuids on load, so pcb-0b8's 90 synth boards passed every
+  check but couldn't be frozen into dev (found by pcb-lp6, fixed by pcb-rkq; it cost a cycle).
+- Check that cleanup claims ("clones deleted") hold: `find runs/tmp -name .git` (runs/tmp/vs survived vlw).
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
