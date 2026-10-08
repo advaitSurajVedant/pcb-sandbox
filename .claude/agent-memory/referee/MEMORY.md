@@ -1,5 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [few-board bootstrap floor](few_board_bootstrap_floor.md) — <=3 improved boards of 97 → lo=0 → §6 cond 3 fails (v15 dev, pcb-p23)
 - [champion run lookup](champion_run_lookup.md) — promote = <id>@v<N> + champion_run per suite; report_candidate checks sha (pcb-urr)
 - [seed spread check](seed_spread_check.md) — grep that seed reaches the router before a spread run; fr-keepout seeds inert, noise = load×job_timeout
 - [gpu-run detached eval](gpu_run_detached_eval.md) — launch bare (pid<1000 = dead); eval/ only; new id per rerun; .git read-only: notes via gpu-run
