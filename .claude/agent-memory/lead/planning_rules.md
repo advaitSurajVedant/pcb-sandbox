@@ -119,6 +119,8 @@ metadata:
   repeat; demand a pinned referee run before crediting a gain (v4's mixer gain was real, coldfire's was not).
   Measured (pcb-sn6 + pcb-boa): builder n=3 at idle was .766-.770, yet referee got .745, so the cross-run spread
   is at least .025. Idle repeats understate it, so set T2 gates at about .03 or more on those boards.
+  Read gate floors from the current champion_run summary rows (tiers.T2_legal_completion), not from memory: in
+  PLAN c36 I first wrote coldfire ".77" (v3 era); v13 smoke had .895.
 
 - Bash hook rejects `$VAR`/`$(...)` expansion ("Contains simple_expansion"), and that includes `for f in ..; do $f`
   loops: list the paths literally. Run bd create once per call with --silent and a single-quoted -d (no

@@ -47,11 +47,15 @@ Cycle 20261008-094612-c1: 2 beads closed (pcb-urr, pcb-r9e), 0 new incidents, no
 - Lead is the costliest role ($40 of $86 list, 1 day). Keep reviews short. pcb-zwy scripts the compare.
 
 ## Next
-- PLAN: retarget pcb-3t3 from v14 to v15 (router commit 3b77536, --candidate-version 15). v15 contains v14, so
-  this saves one dev job. Keep the rest of the spec: one job, release e31730f, no champions.json edit.
-- [referee] pcb-7ze (P2): tools/gpu-run --status fr-smoke-e2-20261008-101000; if it exited 0, publish only and do
-  not relaunch. Do this before pcb-3t3's launch (the job holds the only slot).
-- If v15 dev promotes over v13: a v15 smoke bead (report vs v13 smoke champion_run), then the champions edit.
-- [builder] pcb-0s5 (P2, video throughput), or clear_starved keeping routed copper (pi-interface, informational .6).
+Referee order (one bead per step): pcb-3t3, then pcb-f37, then pcb-7ze.
+- [referee] pcb-3t3 (P1): v15 (3b77536) on dev vs v13, release e31730f. If the slot is busy (FR smoke job), wait
+  in-step for its exit_code first, then launch. No champions.json edit.
+- [referee] pcb-f37 (P1, blocked by pcb-3t3): v15 smoke vs v13. Closes as not needed if dev did not promote.
+  If smoke does not reject, set dev-v1 and smoke-v1 champion to fr-keepout@v15.
+- [referee] pcb-7ze (P2): publish the finished FR smoke job fr-smoke-e2-20261008-101000 only; no relaunch if 0.
+- [builder] pcb-0s5 (P1, rewritten for base v15, ships v16): step 1 now = video time breakdown and one hypothesis
+  in a run card. Run no router until a bare --status on the FR smoke job shows an exit code.
+  Video at most 520 unconnected in 2 repeats within 270 s, kit-dev-coldfire T2 at least .865.
 - Builder rule: subset runs via runs/builder/fr-keepout-wip.json (own id), never id fr-keepout; eval/ read-only.
-- Later: pcb-zwy (compare script), more GitHub boards for dev.
+- Later: pi-interface clear_starved keeping routed copper (.6), view_screen GND stitching, pcb-zwy, more GitHub
+  boards for dev.
