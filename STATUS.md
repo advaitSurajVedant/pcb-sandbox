@@ -49,11 +49,12 @@ Cycle 20261008-125810-c1: pcb-7dt and pcb-644 closed. Incidents unchanged (58). 
 - Seeds are inert (pcb-4ba): the noise comes from the wall-clock cutoff. Time margin: smoke max 232 s of 300.
 - One runner slot; a busy slot exits 75. Launch gpu-run bare. One scoring run per referee step.
 
-## Next (REVIEW 20261008-125810-c1)
-- [referee] P0 pcb-zxo (ready): RELEASES e3 line (release ece601a, approved 10afaed), then v16 (20c48ec) on
-  dev-v1 under e3, set dev champion_run.
-- Next PLANs (one job per referee step): FR 2.4.1 dev, FR smoke, v16 smoke + smoke champion_run. Then pcb-2rk,
-  pcb-zwy (blocked behind pcb-zxo).
-- [builder] to plan: v17 = targeted fallback for nets still unrouted after reroute (synth-L2-1 N4; check
-  pi-interface too), no added bms-c1 time. Gate closed while the referee holds the slot for e3 rescoring.
+## Next (PLAN 20261008-131356-c1)
+- [referee] P0 pcb-zxo (ready, unchanged): RELEASES e3 line (release ece601a, approved 10afaed), then v16
+  (20c48ec) on dev-v1 under e3, set dev champion_run. One job, one publish.
+- [builder] P1 pcb-bi3 (ready): v17 = single-net fallback for nets still unrouted after reroute (synth-L2-1 N4;
+  check pi-interface), deadline check, no added bms-c1 time. GATE CLOSED: foreground verify only. Run card and
+  handoff required even with no fix.
+- Next PLAN: if v17 is verified, score it on dev under e3 vs v16 (needs pcb-zxo rows); else FR 2.4.1 dev
+  rescore. Then FR smoke, v16 smoke + smoke champion_run, pcb-2rk, pcb-zwy (blocked behind pcb-zxo).
 - Then: pi-interface .6 (clear_starved deletes copper near other starved pads).
