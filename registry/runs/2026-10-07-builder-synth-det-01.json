@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-07-builder-synth-det-01",
+  "role": "builder",
+  "task": "pcb-rkq",
+  "hypothesis": "emitting seeded Value/Datasheet/Description properties in planted.py makes KiCad load+save of synth boards byte-stable",
+  "commit": "9cdf7fd",
+  "config": {"generator": "scripts/synth/planted.py", "levels": ["L0", "L1", "L2"], "n": 30, "seed": 1},
+  "dataset": "data/manifests/synth-v0.json",
+  "seeds": [1],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 190, "gpu_h": 0},
+  "outputs": ["data/boards/synth-*", "data/manifest.jsonl", "scripts/check_synth_det.py"],
+  "informational_metrics": {"boards": 90, "two_build_identical": 90, "bad": 0},
+  "status": "done"
+}

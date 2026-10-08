@@ -256,8 +256,13 @@ def pcb_text(rng, layers, nx, ny, fps, pad_net, nets, planted):
               f"\t\t(at {_f(px(c0[0]))} {_f(py(c0[1]))})",
               f'\t\t(property "Reference" "U{ref}"', "\t\t\t(at 0 -1.5)", '\t\t\t(layer "F.SilkS")',
               f'\t\t\t(uuid "{_uid(rng)}")', "\t\t\t(effects", "\t\t\t\t(font", "\t\t\t\t\t(size 1 1)",
-              "\t\t\t\t\t(thickness 0.15)", "\t\t\t\t)", "\t\t\t)", "\t\t)",
-              f"\t\t(attr {'through_hole' if tht else 'smd'})"]
+              "\t\t\t\t\t(thickness 0.15)", "\t\t\t\t)", "\t\t\t)", "\t\t)"]
+        # KiCad adds these on load with random uuids; emit them seeded so load+save is byte-stable (pcb-rkq)
+        for pname in ("Value", "Datasheet", "Description"):
+            L += [f'\t\t(property "{pname}" ""', "\t\t\t(at 0 0)", '\t\t\t(layer "F.Fab")', "\t\t\t(hide yes)",
+                  f'\t\t\t(uuid "{_uid(rng)}")', "\t\t\t(effects", "\t\t\t\t(font", "\t\t\t\t\t(size 1 1)",
+                  "\t\t\t\t\t(thickness 0.15)", "\t\t\t\t)", "\t\t\t)", "\t\t)"]
+        L += [f"\t\t(attr {'through_hole' if tht else 'smd'})"]
         for i, c in enumerate(fp["pads"]):
             n = pad_net.get(c)
             dx, dy = px(c[0]) - px(c0[0]), py(c[1]) - py(c0[1])
