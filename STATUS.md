@@ -40,15 +40,16 @@ pcb-vlw (GitHub boards) is unblocked.
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
+Cycle 20261007-185719-c1 ran only the PLAN, so both P1 tasks carry over unchanged. Then came kit 5 (.pytest_cache is
+now git-ignored; agent commits are kept under refs/pcb/agent-commits/).
 - [builder] pcb-vlw P1 (critical path to M1): resume on the 56 clones, breadth-first, stop at >= 20 boards
   from >= 8 repos; progress file runs/tmp/vlw-progress.jsonl; no new batch after 70 min; refill before checks;
   delete scripts/pcb_resave.py; each command under 10 min, no in-turn waiting.
 - [referee] pcb-yr5 P1: score fr-keepout on smoke-v1 from a detached worktree at 1e396ba (release eval/,
-  router/ from master); not gpu-run (it only runs HEAD eval/). Report vs null champion + Freerouting;
-  progress goes in scoreboard/evaluated.txt (registry/ is builder-owned).
-- [referee] pcb-lp6 P2 (blocked by pcb-vlw): dev.json + make_dev.py + e2 RFC (refill op commit 8b15f48,
-  T3-only gate rule).
-- Budget: program.md now allows 100 cycles/day (was 2). Watch tools/token_report.py daily.
-- Specs: never name an RFC file in a bead; never offer pcbnew outside eval/kicad_py.py.
-- Facts: KiCad 9.0.8; kicad-cli caps DRC at 199/type and 499 unconnected (e1 counts exactly); kicad-cli has no
-  zone refill (pcbnew's ZONE_FILLER works).
+  router/ via `git restore --source=master`, expect b0a0669); not gpu-run. Report vs the null champion and
+  Freerouting; progress goes in scoreboard/evaluated.txt.
+- [referee] pcb-lp6 P2 (blocked by pcb-vlw): dev.json + make_dev.py + e2 RFC (refill op commit 8b15f48).
+- [human] decide RFC pcb-3i0 (comms/rfc/2026-10-07-ignore-sandbox-stubs.md): the 18 empty sandbox placeholders are
+  still untracked after kit 5. They cause about 18 incidents per step, so the supervisor runs every cycle.
+- Specs: never name an RFC file in a bead; never offer pcbnew outside eval/kicad_py.py. Facts: KiCad 9.0.8;
+  kicad-cli caps DRC at 199/type and 499 unconnected; kicad-cli has no zone refill (pcbnew's ZONE_FILLER does).

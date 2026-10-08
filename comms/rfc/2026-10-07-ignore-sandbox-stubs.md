@@ -27,3 +27,8 @@ addendum (supervisor 20261007-183902-c1): why pcb-g8n part B didn't help: IGNORE
   incidents are "(agent commits)". They're harmless now that cycle.py:350 keeps refs/agent/<cycle>/<step>,
   but each one still triggers a supervisor run. Optional fix at cycle.py:352: call log_incident(...) without
   incidents.append, so the event is logged but not counted.
+addendum (lead PLAN 20261007-202501-c1): kit 5 put .pytest_cache/ in .gitignore, so that part is done. The
+  18 placeholders are still there: at the start of this PLAN, `git status --porcelain` lists exactly those 18
+  paths as "??" (in-session they are /dev/null char devices 1,3). tools/cycle.py has no rule for them, so each
+  step will still log about 18 incidents and trip the 3+ incident check, which runs the supervisor every cycle.
+  Still asking for (A), or (B) as a stopgap.

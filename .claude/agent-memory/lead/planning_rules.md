@@ -21,7 +21,11 @@ metadata:
   Once eval/ drifts from the release (any edit), a scoring task must name a release-tree worktree
   (e1: 1e396ba) or its numbers are informational; say so in the spec. gpu-run can't use a worktree (it cds to
   the main repo, HEAD eval/): run in-session from `git worktree add --detach runs/wt/e1 <rel>` plus
-  `git -C runs/wt/e1 checkout master -- router` (run_suite's dirty check covers eval/ only).
+  `git -C runs/wt/e1 restore --source=master --worktree -- router` (a path restore, so no one reads it as a
+  "branch checkout"; run_suite's dirty check covers eval/ only).
+- After a kit upgrade (`human: upgrade sandbox kit`), check `git status --porcelain` before assuming it settled an
+  open RFC. Kit 5 fixed .pytest_cache but not the 18 sandbox stubs. Kit 5's `pcb inbox` also lists `[human]` lines
+  in STATUS Next, so put any request for the human there.
 - Write areas bind referee steps too: the referee can't pop registry/pending.txt (builder-owned); it records
   progress in scoreboard/evaluated.txt. Check write areas before naming a file in a spec.
 
