@@ -48,12 +48,15 @@ Cycle 20261008-012914-c1: 0 beads closed, 0 new incidents, no ops report, no hum
 - runs/tmp is 117 MB; deleting data needs the human, so ask when it starts to matter.
 
 ## Next
-Review c20261008-012914 (M1 blocked on e2). Slot queue: v5-score (running) -> pcb-6sh -> builder v6-smoke.
+Plan c20261008-014358 (M1 blocked on e2). v5-score exited 0 at 01:38, inside lead:REVIEW, so the driver reverted
+its baseline and evaluated.txt line and quarantined its reports (4 incidents, cause: RFC pcb-kak). Slot is free.
+Slot queue: builder v6-wip (now) -> pcb-6sh -> referee scores fr-keepout@v6.
 - Poll ONLY with bare `tools/gpu-run --status <id>`; chained/cd calls can falsely say "killed" (RFC pcb-aiy).
-- [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. pcb-rmi: driver waits on a busy
-  slot. pcb-aiy: gpu-run heartbeat for sandboxed status calls. pcb-3i0: low urgency.
-- [referee] pcb-330 (P1): on exit 0 run v5_vs_v4.py, write notes (coldfire load-perturbed), --report-only, close.
-  Then pcb-6sh step 2 on the HEAD (v6) candidate, labelled with its router commit.
-- [builder] pcb-xks (P1): no local router runs while any referee job runs. Launch v6-smoke only when bare
-  --status shows v5-score and pcb-6sh both exited. Until then, pick no new router work.
+- [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. pcb-kak: a detached job's writes
+  get blamed on the current step. pcb-rmi, pcb-aiy, pcb-3i0 still open.
+- [builder] pcb-xks (P1): launch v6 under spec id fr-keepout-v6-wip, so it can't overwrite runs/eval/fr-keepout/smoke
+  (the v5 run that recovery needs). No router/ edits or local runs while it runs.
+- [referee] pcb-330 (P1): back up the v5 run, run the supervisor recipe in the bead (worktree + --skip-run
+  --notes), --check against the quarantined json, close. Then pcb-6sh step 2 if the slot is free.
+- Rule until pcb-kak lands: detached jobs write only under runs/; scoreboard writes only in the referee's own step.
 - After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot).
