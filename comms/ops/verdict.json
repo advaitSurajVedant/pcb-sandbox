@@ -1,1 +1,1 @@
-{"cycle": "20261008-040256-c1", "action": "continue", "retry_step": "", "reason": "builder hit 61/60 turns one turn after closing pcb-bcv; v9 landed and was scored by the referee, no claims or jobs left; only the handoff was lost", "human": ""}
+{"cycle": "20261008-082736-c1", "action": "continue", "retry_step": "", "reason": "referee hit 61/60 after publishing FR dev and v13 dev plus unplanned extras (notes job, score_release.py edit); nothing in_progress or running, smoke preflight clean, pcb-8a7 already scoped to smoke only", "human": ""}
