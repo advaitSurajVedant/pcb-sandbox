@@ -103,6 +103,8 @@ metadata:
   Also check zstrip: one DRC error naming a zone (starved_thermal) strips that whole fill, so every pad that
   used the plane goes unconnected (2026-10-08: ~110 connections on 4 smoke boards, pcb-q5i). Rank levers by
   connections lost / required per board before picking the worst-T2 board (video was time-bound, smaller lever).
+  The gap unconnected_legal - fr_final.unrouted is the cost of the router's own cleanup passes plus evaluator
+  deletions. In v8 it was ~60 connections on 6 mid boards that finish Freerouting in under 35 s, which led to pcb-bcv.
 
 - An inbox playbook can be promoted only after a successful reuse. When the next bead would use it, name the
   playbook in the spec and ask for the outcome to be recorded, so the next REVIEW can promote it

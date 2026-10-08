@@ -42,12 +42,14 @@ Cycle 20261008-031616-c1: 2 beads closed (pcb-53v, pcb-6xe), 0 new incidents, no
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
 
 ## Next
-- [builder] PLAN candidate: v9 trims the dangling stubs that starved clearing leaves (interf_u 2, mixer 4
-  track_dangling), aiming for +1 or +2 clean boards with no T2 loss. Use e1 ops only and verify from the e1 worktree.
-- [builder] PLAN candidate after that: a T2 lever on video (.595, time-bound at 203 s of 300 s) or kit-dev-coldfire
-  (.893). stickhub (.898) loses 30 to mask bridges.
-- [referee] pcb-r6i (P2): versioned baseline copies; a reject never replaces the unversioned file (notes updated:
-  no v6 restore needed).
+- [builder] pcb-bcv (P1): v9 adds a second Freerouting pass that reroutes what clear_starved, legalize and the
+  evaluator delete. v8 loses ~60 connections after Freerouting (stickhub 7 to 23, mixer 1 to 14, interf_u 1 to 14,
+  carte 4 to 15). Uses e1 ops only, verified from the e1 worktree in foreground batches. T2 comes before the T3
+  stub trim; the stubs may also go away with the reroute.
+- [referee] pcb-jp6 (P1, blocked by pcb-bcv): score v9 under e1, one job, in-step wait. If v9 isn't ready, do
+  pcb-r6i (P2): versioned baseline copies, and a reject never replaces the unversioned file.
+- PLAN candidates after v9: video's Freerouting share (job_timeout 203 s, ~85 s of 300 s unused, 591/1458
+  unconnected); custom_pads_test (Freerouting says 0 unrouted, evaluator says 1/3); T3 stubs if v9 leaves them.
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. RFCs open: pcb-kak, pcb-rmi, pcb-aiy,
   pcb-3i0, pcb-4lv.
 - After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot), then rescore v8 on dev.
