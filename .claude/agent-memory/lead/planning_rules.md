@@ -103,6 +103,10 @@ metadata:
   was luck), so a single-board win can come from an unrelated change. Builder specs that target such a board must
   name a mechanism (e.g. a fallback for leftover unrouted nets), and "done when" must include a handoff and run card
   even on a no-fix close (pcb-644 skipped both).
+  A computed rule-A promote can still rest on illegal copper the evaluator can't see: v17's pi-interface win was
+  0 mm tracks (board min width 0, so DRC passes; pcb-9dk). Copper the router draws outside Freerouting needs a
+  width scan before any promote, and a version with a known evaluator-blind bug is never promoted: score the fixed
+  version instead (v19 for pcb-p60, REVIEW c41).
 
 - When the builder has no queued bead, find the completion loss cheaply before picking a quality task: per-board
   results.jsonl has tiers.detail.{unconnected_legal, deleted_copper, error_types} next to the router's own
