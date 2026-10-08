@@ -8,6 +8,16 @@ sys.path.insert(0, str(ROOT))
 from eval import sexpr  # noqa: E402
 from router.fr_keepout import keepout, legalize  # noqa: E402
 
+def test_power_layer_becomes_signal_unless_plane():
+    dsn = ("(structure (layer top (type power) (property (index 0))) (layer bot (type signal))"
+           " (plane GND (polygon bot 0 1 1 2 2 3 3)))")
+    out, n = keepout.power_layers_to_signal(dsn)
+    assert n == 1 and "(layer top (type signal)" in out
+    dsn2 = dsn.replace("(polygon bot", "(polygon top")
+    out2, n2 = keepout.power_layers_to_signal(dsn2)
+    assert n2 == 0 and out2 == dsn2
+
+
 BOARD = ROOT / "runs/suites/smoke/carte_test/input.kicad_pcb"
 UU = "11111111-1111-1111-1111-111111111111"
 

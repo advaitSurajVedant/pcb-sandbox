@@ -1,0 +1,14 @@
+{
+ "run_id": "2026-10-08-builder-v6-cx-01",
+ "role": "builder",
+ "task": "pcb-xks",
+ "hypothesis": "complex_hierarchy declares F.Cu as (type power); Freerouting treats it as a plane and never routes on it. Making such layers signal (unless a plane is assigned) completes the board and lifts T2 above Freerouting's 0.688.",
+ "commit": "uncommitted (driver commits)",
+ "config": {"router": "fr-keepout v6 (power_layers_to_signal)", "evaluator": "HEAD eval, spec fr-keepout-wip, complex_hierarchy only, informational"},
+ "dataset": "smoke-v1 complex_hierarchy",
+ "seeds": [0],
+ "budget": {"wall_s": 300, "gpu_h": 0},
+ "used": {"wall_s": 50, "gpu_h": 0},
+ "outputs": ["runs/eval/fr-keepout-wip/smoke/complex_hierarchy/s0", "tests/test_fr_keepout.py"],
+ "informational_metrics": {"complex_hierarchy T2 v4 referee, v6 wip": [0.679, 0.777], "FR 2.4.1 T2": 0.688, "unrouted after FR": 0, "T1": 0}
+}
