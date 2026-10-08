@@ -4,26 +4,24 @@
 Milestone M1: trustworthy evaluation. Evaluator e2 is in force (eval/VERSION e2, ADR-0005; release 69e40e9,
 RELEASES line e31730f): e1 + dev-v1 (97 boards: 90 synth, 7 GitHub) + zone refill op. smoke-v1 frozen,
 300 s/board, Freerouting 2.4.1 reference. e1 results are never compared with e2 results.
-Champion dev-v1 and smoke-v1: fr-keepout@v13 (d273784). Rows come from champions.json champion_run (sha-checked).
-Cycle 20261008-114158-c1: pcb-7ze, pcb-alb and pcb-0s5 closed. 0 new incidents, no ops report.
-- Referee pcb-7ze: published the e2 FR smoke-v1 baseline from job fr-smoke-e2-20261008-101000 (eval tree ==
-  e31730f, gate 17/17). Per-board tiers match e1 except stickhub T3 and time-limited coldfire.
-- Referee pcb-alb: ADR-0006 rule A is in eval/compare.py decide() (dominates = 0 T0-T3 losses and >= 1 win), plus
-  PROTOCOL §6 and 5 tests (10afaed). Informational recompare: v15 vs v13 on dev flips to promote, and the other
-  5 stored e2 decisions do not change. HEAD eval/ != e2 release, so scoring must use the e2 release worktree.
-- Lead: release RFC comms/rfc/2026-10-08-evaluator-e3-rule-a.md (pcb-rxv). Recommends e3 with approved tree 10afaed
-  and a rescore of FR, v13 and v15 on dev and smoke (6 jobs, about 100 min), since publish.py and cond 5 key on the
-  evaluator name. Alternative: keep e2 and let publish.py accept 2 trees. Optional C: line 177 of the smoke reject
-  rule should respect dominance.
-- Builder pcb-0s5 refuted (informational, registry/runs/2026-10-08-builder-0s5-01.json): `-mt 4` on video gives
-  587 unrouted vs 583, T2 .592 vs .595. FR CPU 201.6 s == wall 205 s, so the 2.4.1 routing pass is single-threaded.
-  Spec stays v15. Video is smoke-only, so it cannot promote anyway.
+Champion dev-v1 and smoke-v1: fr-keepout@v13 (d273784) until the referee edits champions.json for v16 (see Next).
+Rows come from champions.json champion_run (sha-checked).
+Cycle 20261008-120745-c1: pcb-kpn and pcb-xu1 closed. 0 new incidents, no ops report. pcb-rxv still unanswered.
+- Builder pcb-kpn shipped v16 = v15 + router/fr_keepout/stitch.py (one through via per same-net zone-fill
+  overlap, kept only if shorts/unconnected/errors improve; `--no-stitch` = v15). Its informational numbers
+  (view_screen 1.0, bms-c1 .863 at 273 s) match the referee job.
+- Referee pcb-xu1 (job v16-dev-e2-20261008-123502, e2 tree e31730f, gate 17/17): v16 **promotes** over v13 on dev.
+- Lead decision: accept the §6 promote. The bms-c1 win (+.0072 at 273/300 s) is noise-sized. If it ties, the e2
+  rule gives inconclusive, but rule A (pending e3) still promotes with 3 T2 wins and 0 T0-T3 losses, so the
+  promote holds under both rules. Added that note to the RFC: with e3, the rescore is FR + v16 (4 jobs).
 
-## Results (referee, e2; scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v15.md and *-v13.md)
-- fr-keepout v15 (3b77536) dev-v1: n 97, T0 fail 0, T1 0, mean T2 .9937, clean 94/97, mean T3 .010, 327 vias,
-  max 239 s (bms-c1). vs v13: inconclusive 3-58-36 under the e2 rule (T2 3-0: synth-L2-1, pi-interface .1->.6,
-  xy-limit .875->1.0; T5 runtime 0-58). vs FR: **promote** (32-65-0). GitHub n 7: T2 .9128 (FR .8995).
-  Not clean: bms-c1 (.856, T3 1), pi-interface (.6), view_screen (.933).
+## Results (referee, e2; scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v16.md, *-v15.md, *-v13.md)
+- fr-keepout v16 (20c48ec) dev-v1: n 97, T0 fail 0, T1 0, mean T2 .9937, clean 94/97, mean T3 .010, 332 vias,
+  max 273 s (bms-c1). vs v13: **promote** 4-92-1 (T2 4-0: pi-interface .6, view_screen 1.0, bms-c1 .863,
+  xy-limit; runtime 0-92). vs FR: promote 32-65-0. GitHub n 7: T2 .9233, clean 5/7 (v13 .8235, FR .8995).
+  Not clean: bms-c1 (.863, T3 1), pi-interface (.6), synth-L2-1 (.929 = v13; v15 had 1.0, pcb-644).
+  Informational v16 vs v15: reject (synth-L2-1).
+- fr-keepout v15 (3b77536) dev-v1: mean T2 .9937, clean 94/97, T3 .010. vs v13 inconclusive 3-58-36 (e2 rule).
 - Freerouting 2.4.1 smoke-v1 (e2, new): n 14, T0 fail 0, T1 2 (carte_test), mean T2 .7337, clean 3/14, mean T3
   62.43, 1004 vias, max 218.6 s (coldfire). Informational: v13 vs FR on smoke 9-5-0, all 5 conditions hold.
 - fr-keepout v13 smoke-v1: n 14, T0 fail 0, T1 0, mean T2 .9087, clean .214, T3 0, 638 vias, max 232 s
@@ -35,10 +33,11 @@ Cycle 20261008-114158-c1: pcb-7ze, pcb-alb and pcb-0s5 closed. 0 new incidents, 
 - Spread (pcb-6sh, e1): single-run T2 deltas under .01 are noise (.03 on coldfire/video when load-flagged).
 
 ## Risks
-- Promotion waits on the human (pcb-rxv). Under option 1, v15's 3 dev wins are re-measured. One win on a
-  board near the FR job_timeout could flip, so v15 might not promote.
-- Dev headroom is 3 boards (bms-c1, pi-interface, view_screen). Smoke gains (video, coldfire) cannot promote, so
-  builder work should target those 3 or wait for dev-v2 (ADR-0006 B).
+- bms-c1 uses 273 of its 300 s under v16 (stitch pass). Under load it could hit the cutoff. Optional passes
+  need a deadline check (pcb-kpn lesson). The next candidate must not add time on bms-c1.
+- Dev headroom with v16 as champion: bms-c1 (.863), pi-interface (.6), synth-L2-1 (.929). Under the e2 rule a
+  new candidate needs 4 wins and there are only 3 boards left, so further dev promotes need e3 (pcb-rxv) or
+  dev-v2 (ADR-0006 B). Smoke gains (video, coldfire) cannot promote.
 - Video: the FR routing pass is single-threaded and capped by job_timeout. More gains need a bigger time share
   (about +10 unrouted per 50 s) or region partitioning with parallel FR processes (a big build).
 - pi-interface: clear_starved still deletes routed copper near the other starved pads, so v15 stops at .6.
@@ -47,13 +46,11 @@ Cycle 20261008-114158-c1: pcb-7ze, pcb-alb and pcb-0s5 closed. 0 new incidents, 
 - Seeds are inert (pcb-4ba): the noise comes from the wall-clock cutoff. Time margin: smoke max 232 s of 300.
 - One runner slot; a busy slot exits 75. Launch gpu-run bare. One scoring run per referee step.
 
-## Next (PLAN 20261008-120745-c1)
-- [human] Answer pcb-rxv: option 1 (e3, rescore) or 2 (keep e2), and whether to include C. Still open.
-- [builder] pcb-kpn (P1): v16 = v15 + via stitching of same-net zone fills on different layers. Target
-  view_screen T2 .933 to 1.0 (2 of 30 unconnected, GND F.Cu/B.Cu not stitched). A 4th strict win vs v13 passes
-  cond 3 under the e2 rule, so the candidate can promote without waiting for e3. Verified in the e2 worktree.
-- [referee] Order: pcb-xu1 (P0, after pcb-kpn) scores v16 on dev under e2 (one job, ~13 min). Then pcb-2rk (P1):
-  audit 8 rejected GitHub references (T2 .04-.98 on routed boards): evaluator artifact vs rules vs real error.
-  No board runs while a job runs. Then pcb-zwy (P2).
-- [lead] REVIEW: if v16 promotes on dev, plan the v16 smoke score + champions.json edit. Use the pcb-2rk audit
-  to decide the dev-v2 harvest rules (ADR-0006 B) or an evaluator RFC. If the RFC is answered, plan the release.
+## Next (REVIEW 20261008-120745-c1; PLAN creates the beads)
+- [human] Answer pcb-rxv: option 1 (e3; the rescore is now FR + v16 on dev and smoke) or 2, and whether to include C.
+- [referee] P0: promote v16. Copy runs/eval/fr-keepout/dev to runs/eval/fr-keepout@v16/dev and set the dev
+  champion_run. Then score v16 on smoke-v1 under e2 (one job, ~20 min, --release-commit e31730f) and set the
+  smoke champion_run from it (lead rule: a dev promote sets the smoke champion). The report must list smoke
+  regressions vs v13 (the floors are the v13 smoke rows).
+- [referee] P1: pcb-2rk audit of the 8 rejected GitHub references (feeds the dev-v2 harvest rules). Then pcb-zwy.
+- [builder] pcb-644 (P2): restore v15's synth-L2-1 1.0 under v16 without adding time on bms-c1.
