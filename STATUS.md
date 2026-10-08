@@ -37,12 +37,13 @@ lumenpnp 3 L2, smartknob L3, splitflap L2+L3) plus 3 T3-only boards. pcb-827 clo
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-Plan for the next cycle (M1: dev suite, then e2):
-- [builder] pcb-rkq P1 first: seeded uuids for Value/Datasheet/Description in planted.py, regenerate 90 boards,
-  two-build hash test; delete runs/tmp/vs. 25 turns.
-- [referee] pcb-lp6 P1 once rkq closes: make_dev twice (sha256 equal, excluded == []), pytest eval, file the e2
-  RFC from runs/referee/e2-rfc-draft.md (dev = 90 synth + 7 GitHub; T3-only excluded) + lead bead.
-- [referee] pcb-7cf P2 while lp6 is blocked: report_candidate.py + playbook; reproduce the yr5 json; no suite runs.
+Plan for cycle 20261007-215321-c1 (M1: dev suite, then e2). Unchanged from review-c7; nothing ran in between.
+- [builder] pcb-rkq P1: seeded uuids for Value/Datasheet/Description in planted.py, regenerate 90 boards,
+  two-build hash test; delete runs/tmp/vs (+ _upgraded if unused). No eval/ edits. 25 turns.
+- [referee] pcb-lp6 P1 if rkq is closed: make_dev twice (sha256 equal, excluded == []), pytest eval, file the e2
+  RFC from runs/referee/e2-rfc-draft.md (dev = 90 synth + 7 GitHub; T3-only excluded) + lead bead. 20 turns.
+- [referee] otherwise pcb-7cf P2: report_candidate.py + playbook; reproduce the yr5 json; no suite runs; stop at 30.
+- Referee overran its cap twice in a row (65, 69 turns): a third overrun means I split beads smaller.
 - [human] after the e2 RFC: approve release e2. RFC pcb-3i0 is low urgency.
 - After e2: null + Freerouting dev baselines (gpu-run), then score fr-keepout v2 on dev with the 7cf script.
 - Specs: never name an RFC file in a bead; never offer pcbnew outside eval/kicad_py.py. Facts: KiCad 9.0.8;

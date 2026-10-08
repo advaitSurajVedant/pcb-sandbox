@@ -54,6 +54,8 @@ metadata:
   properties (Value/Datasheet/Description) with RANDOM uuids on load, so pcb-0b8's 90 synth boards passed every
   check but couldn't be frozen into dev (found by pcb-lp6, fixed by pcb-rkq; it cost a cycle).
 - Check that cleanup claims ("clones deleted") hold: `find runs/tmp -name .git` (runs/tmp/vs survived vlw).
+- Add notes to beads with `bd update <id> --append-notes "..."`. `--notes` replaces the existing notes, which
+  wiped a supervisor note on pcb-7cf in PLAN 215321-c1 (I restored it by hand).
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
