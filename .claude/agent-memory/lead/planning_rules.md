@@ -70,5 +70,10 @@ metadata:
   (score-candidate-release after pcb-7cf). Fixing illegal copper at the source (legal-width DSN, fr-keepout v3)
   costs Freerouting completion on dense boards (coldfire T2 -0.10), so plan a completion bead right after it.
 
+- Cycle order is lead:PLAN, builder, referee, lead:REVIEW, so a builder bead can change router/ before the
+  referee scores it. When both touch one candidate in a cycle, pin the referee to a router commit
+  (`restore --source=<h> -- router`), and pass report_candidate.py --stem: a rescore of the same id on the same day
+  overwrites the earlier report (pcb-92q, v3 vs v1).
+
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].

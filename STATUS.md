@@ -41,14 +41,14 @@ Cycle 20261007-220902-c1: both P1 beads closed, 0 incidents, no open builder/ref
 - Turns: referee 65, 69, 27, ~20 under tight single-goal beads. Keep beads single-goal with a turn cap.
 
 ## Next
-Cycle after 20261007-220902-c1 (M1: e2 release, then dev baselines; builder keeps working on completion).
+Cycle 20261007-225319-c1 (M1: e2 release, then dev baselines; builder keeps working on completion).
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer the RFC's 3 questions. RFC pcb-3i0: low urgency.
-- [referee] Score fr-keepout v3 on smoke-v1 under e1 with playbook score-candidate-release (worktree 1e396ba +
-  current router/); publish the report. First reuse of the playbook, so record the outcome. 30 turns.
-- [builder] Completion on legal-width DSNs: kit-dev-coldfire (230 unrouted) and multichannel_mixer (160) first.
-  Try a per-net-class clamp or more Freerouting passes/time; informational smoke, run card; 45 turns.
+- [builder] pcb-234 (P1, 45 turns): diagnose, then raise T2 on kit-dev-coldfire (230 unrouted) and
+  multichannel_mixer (1.5 mm via, 160 unrouted); v4 only if smoke keeps T1 0, track_width 0 and no T2 drop >0.01.
+- [referee] pcb-92q (P1, 30 turns): score v3 pinned at router b66262d on smoke-v1 under e1 (worktree 1e396ba),
+  playbook score-candidate-release (first reuse: record it); keep the v1 report (stem ...-fr-keepout-v3).
 - [referee] after approval: release commit (EVALUATOR e2, PROTOCOL §4/§9, RELEASES; frozen copies if picked),
   then null + Freerouting dev baselines via tools/gpu-run (about 8 h per Freerouting seed); poll later.
 - After the baselines: score fr-keepout on dev with report_candidate.py. Legalize dangling items (T3) later.
-- [builder, low] Tidy runs/tmp (keep _upgraded).
+- runs/tmp tidy (117 MB) waits: deleting data needs the human, so ask when it starts to matter.
 - Facts: KiCad 9.0.8; kicad-cli caps DRC at 199/type and 499 unconnected, no zone refill (pcbnew ZONE_FILLER).
