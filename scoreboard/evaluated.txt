@@ -8,3 +8,4 @@ fr-keepout@v8 a4cd89a
 fr-keepout@v9 9146598
 fr-keepout@v10 78fe3ee
 fr-keepout@v11 a15f715
+fr-keepout@v12 735d2d3
