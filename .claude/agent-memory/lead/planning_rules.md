@@ -19,7 +19,11 @@ metadata:
   (`git branch --contains <h>`): tools/cycle.py soft-resets agent commits into one cycle commit, so agent-made
   hashes survive only in the reflog (found 2026-10-07: e1 release 9b30057; RFC pcb-g8n). Compare trees instead.
   Once eval/ drifts from the release (any edit), a scoring task must name a release-tree worktree
-  (e1: 1e396ba) or its numbers are informational; say so in the spec.
+  (e1: 1e396ba) or its numbers are informational; say so in the spec. gpu-run can't use a worktree (it cds to
+  the main repo, HEAD eval/): run in-session from `git worktree add --detach runs/wt/e1 <rel>` plus
+  `git -C runs/wt/e1 checkout master -- router` (run_suite's dirty check covers eval/ only).
+- Write areas bind referee steps too: the referee can't pop registry/pending.txt (builder-owned); it records
+  progress in scoreboard/evaluated.txt. Check write areas before naming a file in a spec.
 
 - Never write an RFC filename (comms/rfc/<file>.md) into a bead title/description: `pcb inbox` closes every open
   bead whose text contains an applied RFC's filename (tools/pcb ~line 699). Cite program.md, an ADR or a bead id.

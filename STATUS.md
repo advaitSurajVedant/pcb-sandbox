@@ -40,11 +40,12 @@ pcb-vlw (GitHub boards) is unblocked.
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-- [lead, PLAN] create referee P1: score fr-keepout on smoke-v1 (14 boards, 300 s, seed 0) via tools/gpu-run
-  with a release-tree worktree at 1e396ba; compare vs null-router champion and Freerouting (PROTOCOL §6);
-  publish a report; pop it from registry/pending.txt. Poll in a later turn.
-- [builder] pcb-vlw P1 (ready): resume on the 56 clones; kicad_py "refill" before checks, T3-only rejects in
-  github-v0-t3only.json, delete scripts/pcb_resave.py, each command under 10 min, no in-turn waiting.
+- [builder] pcb-vlw P1 (critical path to M1): resume on the 56 clones, breadth-first, stop at >= 20 boards
+  from >= 8 repos; progress file runs/tmp/vlw-progress.jsonl; no new batch after 70 min; refill before checks;
+  delete scripts/pcb_resave.py; each command under 10 min, no in-turn waiting.
+- [referee] pcb-yr5 P1: score fr-keepout on smoke-v1 from a detached worktree at 1e396ba (release eval/,
+  router/ from master); not gpu-run (it only runs HEAD eval/). Report vs null champion + Freerouting;
+  progress goes in scoreboard/evaluated.txt (registry/ is builder-owned).
 - [referee] pcb-lp6 P2 (blocked by pcb-vlw): dev.json + make_dev.py + e2 RFC (refill op commit 8b15f48,
   T3-only gate rule).
 - Budget: program.md now allows 100 cycles/day (was 2). Watch tools/token_report.py daily.
