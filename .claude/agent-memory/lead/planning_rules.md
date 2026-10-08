@@ -142,6 +142,10 @@ metadata:
   write "GATE IS OPEN" with the exit_code evidence on the bead and say "do not check it again". Better: rewrite the
   description (`bd update -d`) without the gate, since a fresh agent reads the description before the notes (c024729).
   Validated: after the rewrite in c024729 the builder did q5i in that same cycle.
+- Gates must follow the contract order (T2 before T3). A rule like "reject any round that adds DRC errors" can throw
+  away a T2 gain. Even "clean, then revert the round if errors remain" became a whole-round reject in v11 and cost
+  carte_test a net. Spec it as: accept on fewer unconnected, then delete only the added items still in error, never
+  the whole round. Make builders check T3 claims against referee DRC in e1 (v11 interf_u "0" did not reproduce).
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].

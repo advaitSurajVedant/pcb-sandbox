@@ -1,7 +1,7 @@
 {
  "id": "fr-keepout-smoke-v1",
  "status": "e1",
- "summary_sha256": "d64e207f93cd4decb9d79845baaa0e1732e9ae8c0e11da2b7aa1c96fde14f59b",
+ "summary_sha256": "1c012d43de1fbd7b9085a60d4c637107d09c6193ac52f8724509c1dc32bbdc18",
  "meta": {
   "candidate": "fr-keepout",
   "spec": {
@@ -22,8 +22,8 @@
    ],
    "cwd": ".",
    "deterministic": "when Freerouting finishes before its job_timeout",
-   "note": "v10 (pcb-vgt): solder_mask_bridge (routed copper under a foreign-net mask aperture, e.g. logo graphics) is a legalize conflict: only the bridging track is deleted and a 1.5 mm keepout on its layer around the aperture goes to the v9 reroute pass; stickhub T3 10 -> 0, evaluator pruning 30 -> 0 items, unconnected 23 -> 20. v9 (pcb-bcv): second Freerouting pass on the cleaned board (existing wires protected, keepouts where starved copper was deleted, up to 3 rounds, kept only if DRC shorts/unconnected+errors improve, skipped under 60 s left; --no-reroute = v8). v8 (pcb-53v): clear_starved uses e1 ops only: drops SES wires/vias near starved pads and re-runs import-ses (which refills) instead of the HEAD-only refill op. v7 (pcb-q5i): post-import clear_starved pass: DRC starved_thermal pads (GND-zone thermal spokes cut by routed copper) get routed copper within 1.6/2.6/4.0 mm on the zone layer deleted, zones refilled, then a second legalize drops the dangling stubs; stops the evaluator stripping the whole zone fill (4 smoke boards T2 .70-.83 -> .90-.99). v6 (pcb-xks): DSN copper layers typed power in the .kicad_pcb (complex_hierarchy F.Cu) become signal unless a plane is assigned, so Freerouting routes on them (complex_hierarchy 0 unrouted, T2 .679 -> .777). v5 (pcb-260): Freerouting runs with fanout skipped (no_fanout default; its fanout phase took 100-150 s of the budget on coldfire/video so no routing pass finished). v4 (pcb-234): DSN keepouts that KiCad exports for rule-area zones allowing tracks and vias (auto-placement areas) are removed; they blocked all routing inside (multichannel_mixer T2 0.06 -> 0.84, coldfire 0.566 -> 0.77). v3 (pcb-6rg): DSN rule widths/clearances and via padstack circles clamped to .kicad_pro minima; SES wires narrower than min_track_width widened before import. v2 (pcb-827: DSN copper layer names, exit 2 when no session). Freerouting 2.4.1 as the baseline, plus DSN keepouts over netless copper text/graphics and a post-import legalize pass (kicad-cli DRC; deletes routed items in shorts/clearance errors, 3 passes)",
-   "version": 10
+   "note": "v11 (pcb-3mq): reroute gate uses the exact uncapped unconnected count (metrics.unconnected partitions at the 499 cap; video before/after 593/570, round accepted), skips the pass when Freerouting left 0 unrouted and nothing was deleted (4 trivial boards 8-10 s -> 4-5 s), and cleans up (legalize) a round that adds DRC errors, rejecting it if errors still exceed the pre-round count. v10 (pcb-vgt): solder_mask_bridge (routed copper under a foreign-net mask aperture, e.g. logo graphics) is a legalize conflict: only the bridging track is deleted and a 1.5 mm keepout on its layer around the aperture goes to the v9 reroute pass; stickhub T3 10 -> 0, evaluator pruning 30 -> 0 items, unconnected 23 -> 20. v9 (pcb-bcv): second Freerouting pass on the cleaned board (existing wires protected, keepouts where starved copper was deleted, up to 3 rounds, kept only if DRC shorts/unconnected+errors improve, skipped under 60 s left; --no-reroute = v8). v8 (pcb-53v): clear_starved uses e1 ops only: drops SES wires/vias near starved pads and re-runs import-ses (which refills) instead of the HEAD-only refill op. v7 (pcb-q5i): post-import clear_starved pass: DRC starved_thermal pads (GND-zone thermal spokes cut by routed copper) get routed copper within 1.6/2.6/4.0 mm on the zone layer deleted, zones refilled, then a second legalize drops the dangling stubs; stops the evaluator stripping the whole zone fill (4 smoke boards T2 .70-.83 -> .90-.99). v6 (pcb-xks): DSN copper layers typed power in the .kicad_pcb (complex_hierarchy F.Cu) become signal unless a plane is assigned, so Freerouting routes on them (complex_hierarchy 0 unrouted, T2 .679 -> .777). v5 (pcb-260): Freerouting runs with fanout skipped (no_fanout default; its fanout phase took 100-150 s of the budget on coldfire/video so no routing pass finished). v4 (pcb-234): DSN keepouts that KiCad exports for rule-area zones allowing tracks and vias (auto-placement areas) are removed; they blocked all routing inside (multichannel_mixer T2 0.06 -> 0.84, coldfire 0.566 -> 0.77). v3 (pcb-6rg): DSN rule widths/clearances and via padstack circles clamped to .kicad_pro minima; SES wires narrower than min_track_width widened before import. v2 (pcb-827: DSN copper layer names, exit 2 when no session). Freerouting 2.4.1 as the baseline, plus DSN keepouts over netless copper text/graphics and a post-import legalize pass (kicad-cli DRC; deletes routed items in shorts/clearance errors, 3 passes)",
+   "version": 11
   },
   "suite": "smoke",
   "suite_version": "smoke-v1",
@@ -40,35 +40,35 @@
   "seeds": [
    0
   ],
-  "started": "2026-10-08T05:41:22",
+  "started": "2026-10-08T06:23:54",
   "canary_gate": {
    "total": 17,
    "flagged": 17,
    "false_positives": []
   },
   "kicad_version": "9.0.8",
-  "finished": "2026-10-08T06:03:07"
+  "finished": "2026-10-08T06:46:26"
  },
  "aggregate": {
   "n": 14,
   "clean_pass_rate": 0.21428571428571427,
-  "mean_T2": 0.9092104210205862,
+  "mean_T2": 0.9104560957150996,
   "total_T1": 0.0,
   "T1_unmeasured": 0,
   "T0_failures": 0,
   "mean_T3": 0.07142857142857142,
   "T3_unmeasured": 0,
-  "median_wl_ratio": 0.875111,
-  "total_vias": 640.0
+  "median_wl_ratio": 0.844983,
+  "total_vias": 644.0
  },
  "boards": [
   {
    "board": "test_pads_inside_pads",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 8.378,
+   "runtime_s": 4.171,
    "input_sha256": "0a04fca2f6921d698d8103dd54ac43103b69639340e3ae566955ff138f62c0e7",
-   "routed_sha256": "cfcd10a4cda84b9087c563a5f41db83c31a45f12b6a6fa96990ab0fbd6a99fbd",
+   "routed_sha256": "d66b6cbf5944364cc742800b4a9bc4293ae095173eefc033499c5bc601b0724a",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/test_pads_inside_pads/input.kicad_pcb",
@@ -80,7 +80,7 @@
     "T4_constraint_violations": null,
     "T5_wl_ratio": 1.269406,
     "T5_vias": 0,
-    "T5_runtime_s": 8.378,
+    "T5_runtime_s": 4.171,
     "clean_pass": true,
     "flags": []
    },
@@ -160,40 +160,18 @@
      ]
     },
     "reroute": {
-     "remaining_s": 296.1,
-     "rounds": [
-      {
-       "spots": 0,
-       "fr_unrouted": 0,
-       "score": [
-        0,
-        0,
-        0
-       ]
-      }
-     ],
-     "before": [
-      0,
-      0,
-      0
-     ],
-     "after": [
-      0,
-      0,
-      0
-     ],
-     "s": 4.4
+     "skipped": "nothing to reroute"
     },
-    "total_s": 8.3
+    "total_s": 4.09
    }
   },
   {
    "board": "custom_pads_test",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 10.531,
+   "runtime_s": 5.323,
    "input_sha256": "71442792313d50413bb7c7b11e07589c388e76a1d7161412d7e47051b96b891f",
-   "routed_sha256": "69f2d65b7fd7f1df2e0887c96f4d393f45db9b8e13908f26fa458d21b1b28d75",
+   "routed_sha256": "d740c43966b6398bcbc979c0483a741441eec4edb86faacefc2c692fd5463e51",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/custom_pads_test/input.kicad_pcb",
@@ -205,7 +183,7 @@
     "T4_constraint_violations": null,
     "T5_wl_ratio": 0.532991,
     "T5_vias": 2,
-    "T5_runtime_s": 10.531,
+    "T5_runtime_s": 5.323,
     "clean_pass": false,
     "flags": [
      "T2"
@@ -287,40 +265,18 @@
      ]
     },
     "reroute": {
-     "remaining_s": 294.8,
-     "rounds": [
-      {
-       "spots": 0,
-       "fr_unrouted": 0,
-       "score": [
-        0,
-        1,
-        0
-       ]
-      }
-     ],
-     "before": [
-      0,
-      1,
-      0
-     ],
-     "after": [
-      0,
-      1,
-      0
-     ],
-     "s": 5.3
+     "skipped": "nothing to reroute"
     },
-    "total_s": 10.44
+    "total_s": 5.25
    }
   },
   {
    "board": "ecc83-pp",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 9.68,
+   "runtime_s": 4.321,
    "input_sha256": "cbe47b93a84773883c4959a1a0bffaa3be53bc1297d09ca253e981a6395c3b83",
-   "routed_sha256": "8b58433857409548628cda88ab561d61161b8dde09fcafdf6b9a6224017aa2b7",
+   "routed_sha256": "3e7d50333811ee7b778b55d76bc37e749ac72fed1b45d1816ecf042aee401fef",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/ecc83-pp/input.kicad_pcb",
@@ -332,7 +288,7 @@
     "T4_constraint_violations": null,
     "T5_wl_ratio": 0.666141,
     "T5_vias": 0,
-    "T5_runtime_s": 9.68,
+    "T5_runtime_s": 4.321,
     "clean_pass": true,
     "flags": []
    },
@@ -412,40 +368,18 @@
      ]
     },
     "reroute": {
-     "remaining_s": 295.4,
-     "rounds": [
-      {
-       "spots": 0,
-       "fr_unrouted": 0,
-       "score": [
-        0,
-        0,
-        0
-       ]
-      }
-     ],
-     "before": [
-      0,
-      0,
-      0
-     ],
-     "after": [
-      0,
-      0,
-      0
-     ],
-     "s": 5.0
+     "skipped": "nothing to reroute"
     },
-    "total_s": 9.59
+    "total_s": 4.24
    }
   },
   {
    "board": "ecc83-pp_v2",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 9.229,
+   "runtime_s": 4.572,
    "input_sha256": "8752e1c19f24847bd46f08a4490590f484f25a9d715709325914d940f0fc5624",
-   "routed_sha256": "3d7400cd412f3d6234cc43270a7fb801924bba74d776def761863d34452791c4",
+   "routed_sha256": "09ce8234ac18f2747dfad5631c76de11fe3cceb86090fe7e1116821ca03d1367",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/ecc83-pp_v2/input.kicad_pcb",
@@ -457,7 +391,7 @@
     "T4_constraint_violations": null,
     "T5_wl_ratio": 0.692948,
     "T5_vias": 0,
-    "T5_runtime_s": 9.229,
+    "T5_runtime_s": 4.572,
     "clean_pass": true,
     "flags": []
    },
@@ -537,40 +471,18 @@
      ]
     },
     "reroute": {
-     "remaining_s": 295.8,
-     "rounds": [
-      {
-       "spots": 0,
-       "fr_unrouted": 0,
-       "score": [
-        0,
-        0,
-        0
-       ]
-      }
-     ],
-     "before": [
-      0,
-      0,
-      0
-     ],
-     "after": [
-      0,
-      0,
-      0
-     ],
-     "s": 5.0
+     "skipped": "nothing to reroute"
     },
-    "total_s": 9.19
+    "total_s": 4.49
    }
   },
   {
    "board": "sonde_xilinx",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 18.048,
+   "runtime_s": 17.644,
    "input_sha256": "4d9cf0c4810af5366bc9d857e8d9cb6317d2e5e27b44342d4ab2db416c3e2dcc",
-   "routed_sha256": "892241d84b4c49f817a94e3c0b89529e1796662d48314f884041dafbdfddd91a",
+   "routed_sha256": "ef26b7397ff998e5dbab14b39488ec04f53d14f9196754081675732bc0cf10e1",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/sonde_xilinx/input.kicad_pcb",
@@ -582,7 +494,7 @@
     "T4_constraint_violations": null,
     "T5_wl_ratio": 0.858011,
     "T5_vias": 4,
-    "T5_runtime_s": 18.048,
+    "T5_runtime_s": 17.644,
     "clean_pass": false,
     "flags": [
      "T2"
@@ -668,7 +580,7 @@
      "rounds": [
       {
        "spots": 0,
-       "fr_unrouted": 6,
+       "fr_unrouted": 4,
        "score": [
         0,
         4,
@@ -686,30 +598,30 @@
       4,
       0
      ],
-     "s": 9.3
+     "s": 8.9
     },
-    "total_s": 17.98
+    "total_s": 17.57
    }
   },
   {
    "board": "pic_programmer",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 41.444,
+   "runtime_s": 30.568,
    "input_sha256": "11a77953fb69814499e084fd4d21d908f0481160bae96b9e5a8880bf61ba3f41",
-   "routed_sha256": "5d47bfc48407abd264d6e7eee9f1a0756221f27951c735e00233f6de62d9700d",
+   "routed_sha256": "50bce6d72f2a98fe4452de7e5ee09b73286381eb879e70c82857f2813f09644b",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/pic_programmer/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/wt/e1/runs/eval/fr-keepout/smoke/pic_programmer/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
     "T1_shorts": 0,
-    "T2_legal_completion": 0.944,
+    "T2_legal_completion": 0.952,
     "T3_drc_errors": 0,
     "T4_constraint_violations": null,
-    "T5_wl_ratio": 0.907749,
+    "T5_wl_ratio": 0.967355,
     "T5_vias": 0,
-    "T5_runtime_s": 41.444,
+    "T5_runtime_s": 30.568,
     "clean_pass": false,
     "flags": [
      "T2"
@@ -717,7 +629,7 @@
    },
    "detail": {
     "required": 125,
-    "unconnected_legal": 7,
+    "unconnected_legal": 6,
     "error_types": {},
     "shorts": {
      "net_contacts": 0,
@@ -735,7 +647,7 @@
      "first_diffs": []
     },
     "kicad_version": "9.0.8",
-    "wirelength_mm": 1351.8301,
+    "wirelength_mm": 1440.595,
     "hpwl_mm": 1489.211,
     "own_checks": []
    },
@@ -786,13 +698,13 @@
      ]
     },
     "reroute": {
-     "remaining_s": 289.4,
+     "remaining_s": 289.3,
      "rounds": [
       {
        "spots": 0,
        "score": [
         0,
-        7,
+        6,
         0
        ],
        "accepted": true
@@ -801,7 +713,7 @@
        "spots": 0,
        "score": [
         0,
-        7,
+        6,
         0
        ]
       }
@@ -813,21 +725,21 @@
      ],
      "after": [
       0,
-      7,
+      6,
       0
      ],
-     "s": 30.8
+     "s": 19.8
     },
-    "total_s": 41.38
+    "total_s": 30.5
    }
   },
   {
    "board": "flat_hierarchy",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 15.341,
+   "runtime_s": 6.275,
    "input_sha256": "a7e2e1ae821586be4b79aca4d6eba1d4bbc6c4fd9ac35c1b281ca59d0658aae1",
-   "routed_sha256": "6693910e50ffdc5a9057b755e0e9dd747fe74aeca7b8524c4ed0208bff437ce9",
+   "routed_sha256": "aa761ba4ecea038a99f8e99e63a9b3ea72be739ad10eb193ff4e307f7136b12a",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/flat_hierarchy/input.kicad_pcb",
@@ -839,7 +751,7 @@
     "T4_constraint_violations": null,
     "T5_wl_ratio": 0.969955,
     "T5_vias": 0,
-    "T5_runtime_s": 15.341,
+    "T5_runtime_s": 6.275,
     "clean_pass": false,
     "flags": [
      "T2"
@@ -883,7 +795,7 @@
      "min_via_diameter": 0.4
     },
     "keepouts": 19,
-    "freerouting_cap_s": 254.9,
+    "freerouting_cap_s": 254.8,
     "job_timeout_s": 203,
     "no_fanout": true,
     "freerouting_exit": "ok",
@@ -921,40 +833,18 @@
      ]
     },
     "reroute": {
-     "remaining_s": 293.8,
-     "rounds": [
-      {
-       "spots": 0,
-       "fr_unrouted": 2,
-       "score": [
-        0,
-        3,
-        0
-       ]
-      }
-     ],
-     "before": [
-      0,
-      3,
-      0
-     ],
-     "after": [
-      0,
-      3,
-      0
-     ],
-     "s": 9.1
+     "skipped": "nothing to reroute"
     },
-    "total_s": 15.27
+    "total_s": 6.22
    }
   },
   {
    "board": "stickhub",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 227.377,
+   "runtime_s": 225.859,
    "input_sha256": "deb45a07309587807d432274588bd2e6d339908f18993b063f7dcafa227846b5",
-   "routed_sha256": "b89ef5c32d5d4cd6d4c72d32d2aa05a06ee8ad055d31d340ef65e39c5adb400a",
+   "routed_sha256": "60665cac28cc5053228ac3e0bbcd3a043f06370e844bc4abaa9214be87a0fb4f",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/stickhub/input.kicad_pcb",
@@ -964,9 +854,9 @@
     "T2_legal_completion": 0.911504424778761,
     "T3_drc_errors": 0,
     "T4_constraint_violations": null,
-    "T5_wl_ratio": 0.93452,
+    "T5_wl_ratio": 0.934557,
     "T5_vias": 32,
-    "T5_runtime_s": 227.377,
+    "T5_runtime_s": 225.859,
     "clean_pass": false,
     "flags": [
      "T2"
@@ -992,7 +882,7 @@
      "first_diffs": []
     },
     "kicad_version": "9.0.8",
-    "wirelength_mm": 446.7671,
+    "wirelength_mm": 446.7848,
     "hpwl_mm": 478.0711,
     "own_checks": []
    },
@@ -1033,12 +923,12 @@
       {
        "errors": 10,
        "shorts": 0,
-       "deleted": 6
+       "deleted": 5
       },
       {
-       "errors": 5,
+       "errors": 7,
        "shorts": 0,
-       "deleted": 5
+       "deleted": 6
       },
       {
        "errors": 5,
@@ -1058,11 +948,11 @@
      ]
     },
     "reroute": {
-     "remaining_s": 268.7,
+     "remaining_s": 268.6,
      "rounds": [
       {
-       "spots": 10,
-       "fr_unrouted": 63,
+       "spots": 11,
+       "fr_unrouted": 68,
        "score": [
         0,
         25,
@@ -1071,8 +961,8 @@
        "accepted": true
       },
       {
-       "spots": 10,
-       "fr_unrouted": 67,
+       "spots": 11,
+       "fr_unrouted": 62,
        "score": [
         0,
         20,
@@ -1081,8 +971,8 @@
        "accepted": true
       },
       {
-       "spots": 10,
-       "fr_unrouted": 62,
+       "spots": 11,
+       "fr_unrouted": 63,
        "score": [
         0,
         21,
@@ -1100,18 +990,18 @@
       20,
       0
      ],
-     "s": 196.0
+     "s": 194.4
     },
-    "total_s": 227.32
+    "total_s": 225.78
    }
   },
   {
    "board": "complex_hierarchy",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 32.225,
+   "runtime_s": 31.525,
    "input_sha256": "96d7c41d3dcba82d0b15c3779896060ef09f5925aa9bf105ba6ad560278c7151",
-   "routed_sha256": "317dc85e3af21172a35f1ea8867ba9c4aafcdb751252e24e144a34ec4f0ab368",
+   "routed_sha256": "caa61f16357a317a44d6c5f93533cc642f00fa99e4693975c76e4129e2607551",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/complex_hierarchy/input.kicad_pcb",
@@ -1123,7 +1013,7 @@
     "T4_constraint_violations": null,
     "T5_wl_ratio": 0.815375,
     "T5_vias": 0,
-    "T5_runtime_s": 32.225,
+    "T5_runtime_s": 31.525,
     "clean_pass": false,
     "flags": [
      "T2"
@@ -1167,7 +1057,7 @@
      "min_via_diameter": 0.889
     },
     "keepouts": 2,
-    "freerouting_cap_s": 254.9,
+    "freerouting_cap_s": 254.8,
     "job_timeout_s": 203,
     "no_fanout": true,
     "freerouting_exit": "ok",
@@ -1226,7 +1116,7 @@
      "spots": []
     },
     "reroute": {
-     "remaining_s": 291.8,
+     "remaining_s": 291.7,
      "rounds": [
       {
        "spots": 1,
@@ -1263,18 +1153,18 @@
       1,
       0
      ],
-     "s": 24.0
+     "s": 23.2
     },
-    "total_s": 32.16
+    "total_s": 31.45
    }
   },
   {
    "board": "multichannel_mixer",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 123.928,
+   "runtime_s": 123.879,
    "input_sha256": "58dfdaf42e8303303d2e3ccfde1513523b4fdecb064e13b6aa1961747c7c6453",
-   "routed_sha256": "7432cead70e2b3b92986ac30e88fb1afe2373a5b537977e81ba2d37d1605702c",
+   "routed_sha256": "02d774d1350667127b1c652fea53b8ce93373f7ee78372ab12aa6e7e87fbebbc",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/multichannel_mixer/input.kicad_pcb",
@@ -1284,9 +1174,9 @@
     "T2_legal_completion": 0.945,
     "T3_drc_errors": 0,
     "T4_constraint_violations": null,
-    "T5_wl_ratio": 0.900075,
+    "T5_wl_ratio": 0.898814,
     "T5_vias": 18,
-    "T5_runtime_s": 123.928,
+    "T5_runtime_s": 123.879,
     "clean_pass": false,
     "flags": [
      "T2"
@@ -1312,7 +1202,7 @@
      "first_diffs": []
     },
     "kicad_version": "9.0.8",
-    "wirelength_mm": 1868.8652,
+    "wirelength_mm": 1866.2473,
     "hpwl_mm": 2076.345,
     "own_checks": []
    },
@@ -1404,11 +1294,11 @@
      "spots": []
     },
     "reroute": {
-     "remaining_s": 269.2,
+     "remaining_s": 269.1,
      "rounds": [
       {
        "spots": 1,
-       "fr_unrouted": 11,
+       "fr_unrouted": 12,
        "score": [
         0,
         14,
@@ -1418,7 +1308,7 @@
       },
       {
        "spots": 1,
-       "fr_unrouted": 12,
+       "fr_unrouted": 11,
        "score": [
         0,
         11,
@@ -1446,30 +1336,30 @@
       11,
       0
      ],
-     "s": 93.1
+     "s": 92.9
     },
-    "total_s": 123.88
+    "total_s": 123.81
    }
   },
   {
    "board": "carte_test",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 46.249,
+   "runtime_s": 84.664,
    "input_sha256": "c7eba32ff919b6457e7fe0d5d9b436503c263488898e6c7ee8c8f852a4112bab",
-   "routed_sha256": "f2300aa4431b7ea8715cdf2eca89cfb0c570fc179ca38789987d35e07a3c6d82",
+   "routed_sha256": "d3ba78231afa9ac07d27799f5832021d02ee88257b2cdc70058a05f3a8d025c9",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/carte_test/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/wt/e1/runs/eval/fr-keepout/smoke/carte_test/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
     "T1_shorts": 0,
-    "T2_legal_completion": 0.9209039548022598,
+    "T2_legal_completion": 0.9152542372881356,
     "T3_drc_errors": 0,
     "T4_constraint_violations": null,
-    "T5_wl_ratio": 0.892211,
+    "T5_wl_ratio": 0.831955,
     "T5_vias": 1,
-    "T5_runtime_s": 46.249,
+    "T5_runtime_s": 84.664,
     "clean_pass": false,
     "flags": [
      "T2"
@@ -1477,7 +1367,7 @@
    },
    "detail": {
     "required": 177,
-    "unconnected_legal": 14,
+    "unconnected_legal": 15,
     "error_types": {},
     "shorts": {
      "net_contacts": 0,
@@ -1495,7 +1385,7 @@
      "first_diffs": []
     },
     "kicad_version": "9.0.8",
-    "wirelength_mm": 2261.9119,
+    "wirelength_mm": 2109.1537,
     "hpwl_mm": 2535.1765,
     "own_checks": []
    },
@@ -1572,25 +1462,34 @@
      "spots": []
     },
     "reroute": {
-     "remaining_s": 283.2,
+     "remaining_s": 282.8,
      "rounds": [
       {
        "spots": 2,
-       "fr_unrouted": 8,
+       "fr_unrouted": 7,
+       "cleaned": true,
        "score": [
         0,
-        14,
-        0
-       ],
-       "accepted": true
+        16,
+        1
+       ]
       },
       {
-       "spots": 2,
-       "fr_unrouted": 9,
+       "spots": 4,
+       "cleaned": true,
        "score": [
         0,
-        14,
-        0
+        15,
+        1
+       ]
+      },
+      {
+       "spots": 4,
+       "cleaned": true,
+       "score": [
+        0,
+        15,
+        1
        ]
       }
      ],
@@ -1601,21 +1500,21 @@
      ],
      "after": [
       0,
-      14,
+      15,
       0
      ],
-     "s": 29.4
+     "s": 67.4
     },
-    "total_s": 46.19
+    "total_s": 84.61
    }
   },
   {
    "board": "interf_u",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 126.649,
+   "runtime_s": 176.5,
    "input_sha256": "aa5ceabde771e61e75a5d3ce5b672c145306dd7f95938de49d38921da47d014f",
-   "routed_sha256": "e68f54c8c9240186bf7d1ef305cbad2852e0b1bde3e6dd552658ff67de2aa51d",
+   "routed_sha256": "c8d912d32e85a544b8f9496306a7ffa87714222e8ffd1770ed6eda2a72e41a7f",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/interf_u/input.kicad_pcb",
@@ -1625,9 +1524,9 @@
     "T2_legal_completion": 0.94,
     "T3_drc_errors": 1,
     "T4_constraint_violations": null,
-    "T5_wl_ratio": 1.000296,
-    "T5_vias": 27,
-    "T5_runtime_s": 126.649,
+    "T5_wl_ratio": 0.980782,
+    "T5_vias": 24,
+    "T5_runtime_s": 176.5,
     "clean_pass": false,
     "flags": [
      "T2",
@@ -1646,9 +1545,9 @@
      "netless_bridges": 0,
      "kicad_short_violations": 0
     },
-    "deleted_copper": 4,
+    "deleted_copper": 1,
     "stripped_zone_fills": 0,
-    "prune_rounds": 4,
+    "prune_rounds": 1,
     "capped_types": [],
     "copy_similarity": 0.0,
     "integrity": {
@@ -1656,7 +1555,7 @@
      "first_diffs": []
     },
     "kicad_version": "9.0.8",
-    "wirelength_mm": 4375.4034,
+    "wirelength_mm": 4290.0438,
     "hpwl_mm": 4374.107,
     "own_checks": []
    },
@@ -1742,30 +1641,30 @@
      "spots": []
     },
     "reroute": {
-     "remaining_s": 270.2,
+     "remaining_s": 270.3,
      "rounds": [
       {
        "spots": 7,
-       "fr_unrouted": 5,
+       "fr_unrouted": 4,
        "score": [
         0,
-        14,
+        16,
+        2
+       ]
+      },
+      {
+       "spots": 8,
+       "fr_unrouted": 8,
+       "score": [
+        0,
+        15,
         1
        ],
        "accepted": true
       },
       {
-       "spots": 7,
-       "fr_unrouted": 4,
-       "score": [
-        0,
-        15,
-        3
-       ]
-      },
-      {
-       "spots": 9,
-       "fr_unrouted": 4,
+       "spots": 8,
+       "fr_unrouted": 6,
        "score": [
         0,
         13,
@@ -1784,18 +1683,18 @@
       13,
       1
      ],
-     "s": 96.8
+     "s": 146.7
     },
-    "total_s": 126.61
+    "total_s": 176.42
    }
   },
   {
    "board": "kit-dev-coldfire",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 266.502,
+   "runtime_s": 266.905,
    "input_sha256": "10f0878b6b8b78dc1d24f92a4cfa1bfd2d90a6f0b6604b18075ab40026374d6a",
-   "routed_sha256": "8dd33ba42d1320b4bc73152d1f6a703daebb98c23bfa05de6beeceeb06e89327",
+   "routed_sha256": "31fe8e5874ff7da52498cf5f880e80ca86ff0310cb6b06fd14cc4fd8d370b13b",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/kit-dev-coldfire/input.kicad_pcb",
@@ -1805,9 +1704,9 @@
     "T2_legal_completion": 0.900749063670412,
     "T3_drc_errors": 0,
     "T4_constraint_violations": null,
-    "T5_wl_ratio": 0.805493,
+    "T5_wl_ratio": 0.805308,
     "T5_vias": 258,
-    "T5_runtime_s": 266.502,
+    "T5_runtime_s": 266.905,
     "clean_pass": false,
     "flags": [
      "T2"
@@ -1833,7 +1732,7 @@
      "first_diffs": []
     },
     "kicad_version": "9.0.8",
-    "wirelength_mm": 6388.1347,
+    "wirelength_mm": 6386.6632,
     "hpwl_mm": 7930.7105,
     "own_checks": []
    },
@@ -1889,11 +1788,11 @@
      ]
     },
     "reroute": {
-     "remaining_s": 85.3,
+     "remaining_s": 85.4,
      "rounds": [
       {
        "spots": 0,
-       "fr_unrouted": 150,
+       "fr_unrouted": 159,
        "score": [
         0,
         53,
@@ -1913,30 +1812,30 @@
       53,
       0
      ],
-     "s": 51.8
+     "s": 52.2
     },
-    "total_s": 266.42
+    "total_s": 266.83
    }
   },
   {
    "board": "video",
    "seed": 0,
    "status": "ok",
-   "runtime_s": 277.397,
+   "runtime_s": 280.437,
    "input_sha256": "916fd78698a653f1fdb6913d3e7b5bc3a790a94fca1af19a0fe4381999731d19",
-   "routed_sha256": "4c43fd21f7bd3987a1bc34b710125b9d32252b818e219cc207b4fb8fac09beb9",
+   "routed_sha256": "bb6ddea814a00b7e5d8871e4c39bc0cb0d452ede1ea1c294d2f0923adfd8ab28",
    "tiers": {
     "evaluator": "e1",
     "input": "/home/advait/pcb-sandbox/runs/wt/e1/runs/suites/smoke/video/input.kicad_pcb",
     "routed": "/home/advait/pcb-sandbox/runs/wt/e1/runs/eval/fr-keepout/smoke/video/s0/routed.kicad_pcb",
     "T0_integrity_ok": true,
     "T1_shorts": 0,
-    "T2_legal_completion": 0.593278463648834,
+    "T2_legal_completion": 0.6083676268861454,
     "T3_drc_errors": 0,
     "T4_constraint_violations": null,
-    "T5_wl_ratio": 0.365832,
-    "T5_vias": 298,
-    "T5_runtime_s": 277.397,
+    "T5_wl_ratio": 0.404021,
+    "T5_vias": 305,
+    "T5_runtime_s": 280.437,
     "clean_pass": false,
     "flags": [
      "T2"
@@ -1944,7 +1843,7 @@
    },
    "detail": {
     "required": 1458,
-    "unconnected_legal": 593,
+    "unconnected_legal": 571,
     "error_types": {},
     "shorts": {
      "net_contacts": 0,
@@ -1962,7 +1861,7 @@
      "first_diffs": []
     },
     "kicad_version": "9.0.8",
-    "wirelength_mm": 11308.4284,
+    "wirelength_mm": 12488.9043,
     "hpwl_mm": 30911.5525,
     "own_checks": []
    },
@@ -1985,8 +1884,8 @@
     "no_fanout": true,
     "freerouting_exit": "ok",
     "fr_final": {
-     "score": 598.21,
-     "unrouted": 585,
+     "score": 599.58,
+     "unrouted": 583,
      "violations": 8
     },
     "ses_widened": 0,
@@ -2018,32 +1917,33 @@
      ]
     },
     "reroute": {
-     "remaining_s": 84.3,
+     "remaining_s": 83.7,
      "rounds": [
       {
        "spots": 0,
-       "fr_unrouted": 619,
+       "fr_unrouted": 637,
        "score": [
         0,
-        500,
-        1
-       ]
+        571,
+        0
+       ],
+       "accepted": true
       }
      ],
      "before": [
       0,
-      499,
+      591,
       0
      ],
      "stopped": "time",
      "after": [
       0,
-      499,
+      571,
       0
      ],
-     "s": 61.6
+     "s": 64.0
     },
-    "total_s": 277.35
+    "total_s": 280.36
    }
   }
  ]
