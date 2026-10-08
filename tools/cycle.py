@@ -26,6 +26,7 @@ import os
 import re
 import shlex
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -42,6 +43,12 @@ DRIVER_FILES = ("registry/tokens.jsonl", "registry/incidents.jsonl", ".beads/", 
 IGNORED_OK = ("runs/", ".venv/", "graphify-out/", ".beads/", "STOP", ".claude/settings.local.json",
               ".beads.gate.lock", ".claude/.cc-writes/", ".pytest_cache/")
 IGNORED_OK_PARTS = ("__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache")
+# The sandbox masks these with /dev/null mounts; a killed session leaves them on disk as empty files
+# (comms/rfc/2026-10-07-ignore-sandbox-stubs.md). No agent wrote them, so delete them, not quarantine.
+SANDBOX_STUBS = (".bash_profile", ".bashrc", ".profile", ".zshrc", ".zprofile", ".gitconfig", ".gitmodules",
+                 ".idea", ".vscode", ".mcp.json", ".ripgreprc", ".claude/commands", ".claude/launch.json",
+                 ".claude/loop.md", ".claude/output-styles", ".claude/routines", ".claude/scheduled_tasks.json",
+                 ".claude/workflows")
 EXCLUDE = ROOT / ".git/info/exclude"
 SAVED = {}  # content of .git/info/exclude at start, restored after every step
 
@@ -143,6 +150,17 @@ def ignored_ok(path):
         or path.endswith(".pyc")
 
 
+def sandbox_stub(path):
+    """An empty regular file at a SANDBOX_STUBS path: a placeholder, not a write. Content means a real write."""
+    if path not in SANDBOX_STUBS:
+        return False
+    try:
+        st = (ROOT / path).lstat()
+    except OSError:
+        return False
+    return stat.S_ISREG(st.st_mode) and st.st_size == 0
+
+
 def quarantine(p, cycle_id):
     src = ROOT / p.rstrip("/")
     if not src.exists():
@@ -221,6 +239,9 @@ def enforce(role, cycle_id, base, before):
         if not bad:
             continue
         for p in bad:
+            if status == "??" and sandbox_stub(p):
+                (ROOT / p).unlink()
+                continue
             if in_head(p):
                 git("checkout", "HEAD", "--", p)
                 action = "restored from HEAD"
