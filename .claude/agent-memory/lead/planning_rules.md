@@ -148,5 +148,12 @@ metadata:
   carte_test a net. Spec it as: accept on fewer unconnected, then delete only the added items still in error, never
   the whole round. Make builders check T3 claims against referee DRC in e1 (v11 interf_u "0" did not reproduce).
 
+- Builder verification = the target boards, ONE per foreground Bash call (each at most 300 s) from the e1 worktree.
+  The full smoke run belongs to the referee, and baseline_rule keeps the incumbent if the candidate loses. Never spec
+  a builder full smoke via gpu-run in a step that edits router/: gpu-run refuses the dirty tree, so the builder fell
+  back to a background tools/q run, which died with the session, and it stopped at 25 turns (bqr, c065044).
+- Splitting a playbook over 80 lines: pb.py vote finds a playbook by bullet-id prefix and lint requires
+  <name>-N ids, so moved bullets get the new prefix with the SAME number. Keep the votes and edit cross-references.
+
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].

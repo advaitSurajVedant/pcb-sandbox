@@ -5,11 +5,12 @@ Milestone M1: trustworthy evaluation. Evaluator e1 is in force (release 9b30057,
 refs/agent/20261007-154108-c1/referee; ADR-0002): smoke-v1 frozen (14 KiCad demos), 300 s/board, champion
 null-router, Freerouting 2.4.1 reference. HEAD eval/ is ahead of e1 (refill op, make_dev, dev.json), so HEAD runs
 stay informational. e2 (pcb-c80) still waits on the human: eval/VERSION is e1.
-Cycle 20261008-060812-c1: 2 beads closed (pcb-3mq, pcb-pot), 0 new incidents, no ops report, runs/wt empty.
-- Builder shipped v11 (a15f715): the reroute gate reads metrics.unconnected when DRC hits its 499 cap, a no-op
-  skip when there is nothing to reroute, and a new rule that a round must not end with more errors than it began.
-  Its informational "interf_u T3 0" did not reproduce in the countable run.
-- Referee scored v11 in-step (23 min, bullet-17 clean, notes via bare gpu-run job) and filed pcb-bqr (builder).
+Cycle 20261008-065044-c1: 1 bead closed (pcb-r6i), 0 new incidents, no ops report. No new score.
+- Builder (pcb-bqr) stopped after 25 turns / 104 s: the v12 gate code is in HEAD 3c56bf6 but is unverified, and
+  the spec still says v11. Its background tools/q subset run died with the session (no results). I reopened bqr.
+- Referee: v12 was not pending, so it did pcb-r6i. Baselines are now versioned (<id>-vN-smoke-v1.json, v1..v11
+  saved), and score_release replaces the unversioned file only if the run beats the incumbent (T2 by more than .01).
+  Replay: v11 ties v10 under that rule. The file keeps v11 (no restore).
 
 ## Results (referee, e1, smoke-v1; scoreboard/reports/2026-10-07-smoke-v1-baselines.md, 2026-10-08-smoke-v1-fr-keepout-v{4..11}.md)
 - null-router (champion): 14/14 T0 ok, T1 0, T2 0.000, clean pass 0/14.
@@ -34,7 +35,7 @@ Cycle 20261008-060812-c1: 2 beads closed (pcb-3mq, pcb-pot), 0 new incidents, no
 - Builder verifies from runs/wt/e1-builder-<task> and removes it when done (it did so for vgt). Referee bullet 17
   (runs/referee/check_eval_attrs.py) catches HEAD-only eval/ uses before launch.
 - gpu-run must be called bare, for launch, --status and --report-only. Wrapped calls die or falsely say "killed" (pcb-aiy).
-- baselines/fr-keepout-smoke-v1.json holds v11 (best), but a reject would overwrite it (pcb-r6i).
+- Background runs (& or run_in_background) die with the session. Builder runs one board per foreground call.
 - Seeds are inert (pcb-4ba): spec `seeds` lists are repeat counts. The noise comes from the wall-clock cutoff.
 - Dev is synthetic-heavy (90/97 from one family); dev sources are git-ignored, so any regeneration makes dev fail
   closed. pcb-c80 recommends frozen copies under eval/suites/ (5.1 MB).
@@ -45,14 +46,14 @@ Cycle 20261008-060812-c1: 2 beads closed (pcb-3mq, pcb-pot), 0 new incidents, no
   per-version compare every score (pcb-zwy scripts it).
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
 
-## Next (plan c20261008-065044)
-- T2 is lowest (mean .9105). Levers (v11 results): video 571/1458 unconnected (up to +.028 mean T2; FR
-  job_timeout 203 s leaves 583); post-FR gap (unconnected minus fr_final.unrouted, evaluator deletes 0) is about
-  50 connections on stickhub 13, carte 11, interf_u 11, mixer 10 (up to +.016); coldfire 53 (FR leaves 48).
-- [builder] pcb-bqr (P1, spec rewritten): v12, reroute gate accepts fewer-unconnected rounds and cleans only
-  added error items, interf_u T3 0 by e1 DRC, video at most 270 s, carte at most 14.
-- [referee] pcb-4my (P1): score v12 if pending, keep the v11 baseline unless v12 wins; else pcb-r6i, then pcb-zwy.
-- [builder] pcb-0s5 (P2, after bqr): video throughput, diagnosis in a run card first, one hypothesis, ships v13.
-- [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. RFCs open: pcb-kak, pcb-rmi, pcb-aiy,
-  pcb-3i0, pcb-4lv.
-- After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot), then rescore v10 on dev.
+## Next (review c20261008-065044)
+- T2 is still lowest (mean .9105). The levers from the v11 results stand: video 571/1458 unconnected (up to +.028),
+  a post-FR gap of about 50 connections on 4 mid boards (up to +.016), coldfire 53.
+- [builder] pcb-bqr (P1, reopened): PLAN should rewrite the description. Start from 3c56bf6 and verify in
+  runs/wt/e1-builder-bqr with one board per foreground call (carte_test, interf_u, video), not a full smoke run:
+  the referee's full score is the check, and baseline_rule keeps v11 if v12 loses. Then spec v12, pending, run card.
+- [referee] pcb-4my (P1): score v12 if pending (pin --router-commit, report summary.baseline); otherwise pcb-zwy.
+- [builder] pcb-0s5 (P2, after bqr): video throughput, diagnosis in a run card first, ships v13.
+- [human] pcb-c80: approve e2 (commit eval/VERSION) and answer its 3 questions. Driver RFCs open: pcb-kak,
+  pcb-rmi, pcb-aiy, pcb-3i0, pcb-4lv.
+- After e2 is approved: the release commit, then null + FR dev baselines (~8 h/seed, one slot), then rescore v10 on dev.
