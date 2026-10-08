@@ -25,5 +25,11 @@ metadata:
 - tools/gpu-run only starts router/ or eval/ scripts whose trees match the step's base commit: code or manifests
   written in a step can run detached only from the next cycle. Stage tasks: write+commit, then a run task.
 
+- Never offer pcbnew in a spec outside eval/kicad_py.py (ADR-0002); if an op is missing, give the referee a
+  task to add it first. Found 2026-10-07: my pcb-vlw spec said "or pcbnew via /usr/bin/python3" and the
+  builder wrote scripts/pcb_resave.py.
+- Bulk data jobs in scripts/ can't use tools/gpu-run, and the 90-min step timeout kills a session with no
+  handoff and no token record. Specs must say: batches under 10 min, append results as you go, a per-item timeout.
+
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
