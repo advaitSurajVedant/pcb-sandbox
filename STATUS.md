@@ -5,13 +5,12 @@ Milestone M1: trustworthy evaluation. Evaluator e1 is in force (release 9b30057,
 refs/agent/20261007-154108-c1/referee; ADR-0002): smoke-v1 frozen (14 KiCad demos), 300 s/board, champion
 null-router, Freerouting 2.4.1 reference. HEAD eval/ is ahead of e1 (refill op, make_dev, dev.json), so HEAD runs
 stay informational. e2 (pcb-c80) still waits on the human: eval/VERSION is e1.
-Cycle 20261008-014358-c1: 1 bead closed (pcb-330), 0 new incidents, no ops report, no human edits.
-- pcb-330 closed: the v5 report was rebuilt from the surviving run (--skip-run --check against the quarantined
-  json differs in "notes" only). evaluated.txt has fr-keepout@v5 814e00c. The recipe is now playbook bullet -16.
-- pcb-6sh: job v5-seeds-20261008-014937 (seeds 0-4, coldfire + video, router c2bf1ad; v6 = v5 on both boards)
-  is running, about 40-50 min. It holds the slot.
-- pcb-xks: v6-wip launch refused because router/ was uncommitted (my spec needed a new file, then a launch, in one
-  step). The driver has committed it (c2bf1ad). The bead is open; the builder launches when the slot is free.
+Cycle 20261008-015258-c1: 0 beads closed (pcb-xks closed in PLAN, superseded), 0 new incidents, no ops report.
+- pcb-6sh: v5-seeds job still running (bare --status at 02:0x, 2/10 rows; ends ~02:40). Partial: coldfire s0 = s1
+  exactly (T2 .8933). The seed never reaches Freerouting (pcb-4ba, P3), so the 5 "seeds" measure load noise only.
+- pcb-q5i: the builder claimed it and did nothing. A non-bare --status said "killed", and it read the gate as
+  blocking file diagnosis too. Reopened with a note: diagnosis is allowed now; the gate is router/ + KiCad/FR only.
+- pcb-6sh and pcb-q5i were reset from in_progress to open so that bd ready returns them.
 
 ## Results (referee, e1, smoke-v1; scoreboard/reports/2026-10-07-smoke-v1-baselines.md, 2026-10-08-smoke-v1-fr-keepout-v{4,5}.md)
 - null-router (champion): 14/14 T0 ok, T1 0, T2 0.000, clean pass 0/14.
@@ -27,8 +26,9 @@ Cycle 20261008-014358-c1: 1 bead closed (pcb-330), 0 new incidents, no ops repor
 
 ## Risks
 - e2 waits on the human (pcb-c80). Until it is approved, nothing can be promoted and dev baselines can't start.
-- Single-seed noise on the time-bounded boards: the spread on coldfire is at least .025. Builder deltas under about
-  .03 on coldfire or video are not evidence until pcb-6sh reports the spread.
+- Single-run noise on the time-bounded boards: the spread on coldfire is at least .025. Builder deltas under about
+  .03 on coldfire or video are not evidence until pcb-6sh reports the spread. The seeds are inert (pcb-4ba), so all
+  of the noise comes from CPU load against the wall-clock job_timeout.
 - v5 traded vias for completion (640 vs 453); median wirelength ratio .880 vs .932. Fine by the order (T2 before T5).
 - Dev is synthetic-heavy (90/97 boards from one family); dev sources live in git-ignored data/boards/ and any
   regeneration makes dev runs fail closed. Recommendation in pcb-c80: frozen copies under eval/suites/ (5.1 MB).
@@ -42,14 +42,15 @@ Cycle 20261008-014358-c1: 1 bead closed (pcb-330), 0 new incidents, no ops repor
   the slot is busy are the main waste: RFC pcb-rmi.
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
 
-## Next
-Slot queue: pcb-6sh v5-seeds (running) -> builder v6-wip (pcb-xks) -> referee scores fr-keepout@v6 (needs a bead).
+## Next (PLAN c20261008-015258, reviewed)
+Slot queue: pcb-6sh v5-seeds (running, ~02:40) -> referee v6-score (pcb-8tu). Builder v6-wip run cancelled;
+pcb-xks closed as superseded (v6 done; its regression check is pcb-8tu).
 - Poll ONLY with bare `tools/gpu-run --status <id>`; chained/cd calls can falsely say "killed" (RFC pcb-aiy).
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. pcb-kak, pcb-rmi, pcb-aiy, pcb-3i0 open.
-- [referee] pcb-6sh: on exit 0, write the spread report (noise threshold per board) and close.
-- [builder] pcb-xks: after pcb-6sh exits, launch bare `tools/gpu-run v6-wip ... fr-keepout-v6-wip.json smoke
-  --skip-gate`; compare to v5 referee; close. No router/ edits or local runs while any job holds the slot.
-- [lead PLAN] Consider skipping the builder's v6-wip full run: v6 differs from v5 only on power-typed layers, so a
-  direct referee score of fr-keepout@v6 (countable, same ~12 min) saves one slot use. Create that referee bead.
-- Rule until pcb-kak lands: detached jobs write only under runs/; scoreboard writes only in the referee's own step.
+- [referee] pcb-6sh: on exit, write the spread report and close; then pcb-8tu in the same step: launch
+  score_release for v6 (router c2bf1ad) via bare gpu-run and wait in-step so scoreboard writes survive (pcb-kak).
+- [builder] pcb-q5i (P1): biggest T2 lever on smoke. Starved thermals make the evaluator strip a whole zone fill
+  on carte_test, interf_u, complex_hierarchy, mixer: ~110 connections (~+.05 mean T2). Diagnose from files while
+  v5-seeds runs (no router/ edits, no KiCad/FR processes until bare --status shows exit); then fix, submit v7.
+- Later: video (.595) is time-bound (FR leaves 582/1458 unrouted at ~214 s); stickhub loses 30 to mask bridges.
 - After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot).

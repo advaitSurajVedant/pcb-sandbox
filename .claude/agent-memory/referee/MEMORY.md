@@ -1,5 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [seed spread check](seed_spread_check.md) — grep that seed reaches the router before a spread run; fr-keepout seeds inert, noise = load×job_timeout
 - [gpu-run detached eval](gpu_run_detached_eval.md) — eval/ scripts only; reruns need new id; empty out.log normal; quarantine recovery via --skip-run
 - [bd claim vs plan](bd_claim_vs_plan.md) — --claim order != plan/slot order (either way); check STATUS Next, switch claims
 - [Bash permission check](bash_permission_check.md) — $var, $(...), env-prefix, for, awk $1, sleep refused headless; scripts in runs/referee

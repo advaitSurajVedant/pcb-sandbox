@@ -61,7 +61,10 @@ metadata:
   no router until a bare `--status <job>` shows an exit code. Use `bd dep` only for real input dependencies.
   Write that gate as ONE absolute rule, with no exceptions like "10 s runs are fine". In c20261008-012914 the
   builder read the exception loosely, saw "14 rows and no process" (ps can't see the job; the rows were in
-  runs/wt/e1), and ran 50 s of Freerouting during v5's timed coldfire run.
+  runs/wt/e1), and ran 50 s of Freerouting during v5's timed coldfire run. The opposite failure also happens
+  (c20261008-015258): with a strict gate, the builder got a false "killed" from a non-bare --status and did NO work,
+  not even the allowed file diagnosis. So put the ungated work FIRST as a numbered step with its own output
+  ("step 1, now: write findings to the run card"), and the gate after it.
 
 - Never offer pcbnew in a spec outside eval/kicad_py.py (ADR-0002); if an op is missing, give the referee a
   task to add it first. Found 2026-10-07: my pcb-vlw spec said "or pcbnew via /usr/bin/python3" and the
@@ -90,6 +93,9 @@ metadata:
   results.jsonl has tiers.detail.{unconnected_legal, deleted_copper, error_types} next to the router's own
   fr_final.unrouted. If the evaluator leaves far more unconnected than the router did, illegal copper is being
   deleted (2026-10-07: track_width, from net-class width < board min_track_width; runs/lead/t2_loss.py).
+  Also check zstrip: one DRC error naming a zone (starved_thermal) strips that whole fill, so every pad that
+  used the plane goes unconnected (2026-10-08: ~110 connections on 4 smoke boards, pcb-q5i). Rank levers by
+  connections lost / required per board before picking the worst-T2 board (video was time-bound, smaller lever).
 
 - An inbox playbook can be promoted only after a successful reuse. When the next bead would use it, name the
   playbook in the spec and ask for the outcome to be recorded, so the next REVIEW can promote it
