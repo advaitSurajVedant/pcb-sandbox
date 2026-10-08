@@ -17,3 +17,6 @@ silently downgrades every later result to informational.
 change in eval/ = RFC -> human approval -> new release line in eval/RELEASES (e2 or a point release) -> rerun
 champion and baselines. Long git commit messages with parentheses/arrows sometimes trip the permission check
 ("requires approval"); `git commit -F runs/referee/commit-msg.txt` works. See [[concurrent-cycle-runs]].
+Countable candidate runs until e2: run from a detached release worktree (playbook run-suite-baseline-14,
+pcb-yr5 worked). Once a `cd` into the worktree persists, relative writes land in the worktree copy, so use
+absolute main-tree paths for scoreboard/ and runs/ copies before `git worktree remove --force`.
