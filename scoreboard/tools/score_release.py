@@ -7,7 +7,9 @@ Usage, from the main tree M (smoke takes about 16 min: start it with Bash run_in
   ... --skip-run                                         reuse runs/wt/<evaluator> whose suite run already finished
 Steps: preflight; worktree at the release commit; router/ restored at the router commit and checked byte for byte;
 eval.run_suite and eval.baselines.publish inside the worktree; an older main-tree run moved to
-runs/eval/<id>/<suite>-<its router commit>; run and baseline copied to the main tree; report_candidate.py;
+runs/eval/<id>/<suite>-<its router commit>; run copied to the main tree; baseline copied to the main tree as
+scoreboard/baselines/<id>-v<N>-<sv>.json, and over the unversioned <id>-<sv>.json only when baseline_rule.py says
+replace (best countable run, never a reject; pcb-r6i); report_candidate.py;
 "<id>@v<N> <router commit>" appended to scoreboard/evaluated.txt (ADR-0004); worktree removed.
 Without --router-commit the newest router/ commit whose spec has "version": N is used (ADR-0004).
 Logs: runs/logs/score_release-<id>-v<N>-<suite>-<step>.log. Prints one JSON summary line; exit 1 on a failed step
@@ -147,6 +149,8 @@ def main(argv=None):
     m_run = MAIN / "runs/eval" / cid / suite_dir
     wt_run = wt / "runs/eval" / cid / suite_dir
     base_name = f"{cid}-{sv}.json"
+    vbase = MAIN / "scoreboard/baselines" / f"{cid}-v{n}-{sv}.json"  # every scored version keeps its own copy
+    ubase = MAIN / "scoreboard/baselines" / base_name  # best countable run (baseline_rule.py), not the latest
     stem = a.stem or f"<finished date>-{sv}-{cid}-v{n}"
     logp = lambda step: MAIN / "runs/logs" / f"score_release-{cid}-v{n}-{a.suite}-{step}.log"  # noqa: E731
     env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}  # uv run in the worktree uses its own .venv
@@ -169,6 +173,8 @@ def main(argv=None):
             problems.append(f"{wt_rel} already exists (an unfinished run? use --skip-run or remove it)")
         if a.stem and (MAIN / "scoreboard/reports" / f"{a.stem}.json").exists():
             problems.append(f"report scoreboard/reports/{a.stem}.json already exists")
+        if vbase.exists() and not a.skip_run:
+            problems.append(f"{vbase.relative_to(MAIN)} already exists")
     if (MAIN / "runs/eval" / cid / f"{suite_dir}").exists() and not a.report_only:
         old = m_run / "summary.json"
         old_note = (f"now present, tag {old_run_tag(old)}" if old.exists() else "now present, no summary.json")
@@ -236,7 +242,21 @@ def main(argv=None):
             shutil.copytree(wt_run, m_run)
 
     def s_copy_base():
-        shutil.copy2(wt / "scoreboard/baselines" / base_name, MAIN / "scoreboard/baselines" / base_name)
+        src = wt / "scoreboard/baselines" / base_name
+        if vbase.exists() and sha(vbase) != sha(src):
+            raise Fail("copy_base", f"{vbase.relative_to(MAIN)} exists and differs from {wt_rel} {base_name}")
+        shutil.copy2(src, vbase)
+
+    def s_baseline():
+        out = run_logged("baseline", ["uv", "run", "python", str(TOOLS / "baseline_rule.py"), "--new",
+                                      str(vbase.relative_to(MAIN)), "--old", str(ubase.relative_to(MAIN)),
+                                      "--eval-root", wt_rel, "--evaluator", evaluator], MAIN, logp("baseline"))
+        r = json.loads(out.strip().splitlines()[-1])
+        if r["action"] == "replace":
+            shutil.copy2(vbase, ubase)
+        state["baseline"] = {"versioned": str(vbase.relative_to(MAIN)), "unversioned": str(ubase.relative_to(MAIN)),
+                             "action": r["action"], "reason": r["reason"],
+                             "decision_vs_incumbent": (r.get("decision") or {}).get("decision")}
 
     def s_report():
         st = a.stem
@@ -291,8 +311,11 @@ def main(argv=None):
         add("move_old", f"mv runs/eval/{cid}/{suite_dir} runs/eval/{cid}/{suite_dir}-<its router commit>  "
             f"(only if present; {old_note})", s_move_old)
         add("copy_run", f"cp -r {wt_rel}/runs/eval/{cid}/{suite_dir} runs/eval/{cid}/  (main tree)", s_copy_run)
-        add("copy_base", f"cp {wt_rel}/scoreboard/baselines/{base_name} scoreboard/baselines/  (main tree)",
-            s_copy_base)
+        add("copy_base", f"cp {wt_rel}/scoreboard/baselines/{base_name} {vbase.relative_to(MAIN)}  (main tree, "
+            f"versioned)", s_copy_base)
+        add("baseline", f"uv run python scoreboard/tools/baseline_rule.py --new {vbase.relative_to(MAIN)} --old "
+            f"{ubase.relative_to(MAIN)} --eval-root {wt_rel}; cp over {ubase.relative_to(MAIN)} only on replace "
+            f"(best countable run; a reject or a tie keeps the incumbent)", s_baseline)
         add("report", rep, s_report)
         add("append", f"append '{line}' to scoreboard/evaluated.txt  (main tree)", s_append)
         add("remove", f"git worktree remove --force {wt_rel} && git worktree prune", s_remove)
@@ -338,6 +361,7 @@ def main(argv=None):
                 "decision": r.get("decision"), "reason": r.get("reason"), "wlt_champ": r.get("wlt_champ"),
                 "vs_ref": r.get("vs_ref"), "rows_equal": r.get("rows_equal"), "warnings": r.get("warnings"),
                 "out": r.get("out"), "pin": state.get("pin"), "publish_status": state.get("publish"),
+                "baseline": state.get("baseline"),
                 "moved_old": state.get("moved_old"), "evaluated_line": state.get("evaluated_line"),
                 "run_s": state.get("run_s"), "worktree_removed": state.get("worktree_removed", False),
                 "total_s": round(time.time() - t0)}

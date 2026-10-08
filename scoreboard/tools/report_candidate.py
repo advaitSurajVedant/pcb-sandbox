@@ -180,9 +180,15 @@ def main(argv=None):
             " ".join(t.get("flags") or []) or "-",
             f"{vs['result']} {vs['tier'] or ''}".strip() + " |"]))
 
-    pub_file = MAIN / "scoreboard/baselines" / f"{cid}-{sv}.json"
+    # published copy: the unversioned best-run file, else a versioned <id>-v<N>-<sv>.json (pcb-r6i baseline rule)
     a_sha = sha(a_p)
-    if not pub_file.exists() or load(pub_file).get("summary_sha256") != a_sha:
+    pub_dir = MAIN / "scoreboard/baselines"
+    pub_file = pub_dir / f"{cid}-{sv}.json"
+    for p in [pub_file] + sorted(pub_dir.glob(f"{cid}-v*-{sv}.json")):
+        if p.exists() and load(p).get("summary_sha256") == a_sha:
+            pub_file = p
+            break
+    else:
         warnings.append(f"{rel(pub_file)} missing or not published from this summary (run eval.baselines.publish)")
     report = {
         "id": cid, "evaluator": meta.get("evaluator"), "status": status,
