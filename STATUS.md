@@ -46,11 +46,13 @@ Cycle 20261008-120745-c1: pcb-kpn and pcb-xu1 closed. 0 new incidents, no ops re
 - Seeds are inert (pcb-4ba): the noise comes from the wall-clock cutoff. Time margin: smoke max 232 s of 300.
 - One runner slot; a busy slot exits 75. Launch gpu-run bare. One scoring run per referee step.
 
-## Next (REVIEW 20261008-120745-c1; PLAN creates the beads)
-- [human] Answer pcb-rxv: option 1 (e3; the rescore is now FR + v16 on dev and smoke) or 2, and whether to include C.
-- [referee] P0: promote v16. Copy runs/eval/fr-keepout/dev to runs/eval/fr-keepout@v16/dev and set the dev
-  champion_run. Then score v16 on smoke-v1 under e2 (one job, ~20 min, --release-commit e31730f) and set the
-  smoke champion_run from it (lead rule: a dev promote sets the smoke champion). The report must list smoke
-  regressions vs v13 (the floors are the v13 smoke rows).
-- [referee] P1: pcb-2rk audit of the 8 rejected GitHub references (feeds the dev-v2 harvest rules). Then pcb-zwy.
-- [builder] pcb-644 (P2): restore v15's synth-L2-1 1.0 under v16 without adding time on bms-c1.
+## Next (PLAN 20261008-125810-c1)
+- Human accepted e3 (fd7d52a: eval/VERSION = e3, option 1, C not included). e2 champion edits are dropped:
+  v16 is champion by lead decision, and its e3 rows will set champion_run.
+- [referee] P0 pcb-7dt: cut release e3 from 10afaed (score-neutral, verify only, no job).
+- [referee] P0 pcb-zxo (after 7dt): RELEASES e3 line, then v16 (20c48ec) on dev-v1 under e3, set dev champion_run.
+- Later PLANs (one job per referee step): FR 2.4.1 dev, FR smoke, v16 smoke + smoke champion_run. Then pcb-2rk,
+  pcb-zwy (both blocked behind pcb-zxo so the claim picks the release first).
+- [builder] P1 pcb-644: restore synth-L2-1 1.0 as v17 without adding bms-c1 time. Gate closed (no gpu-run).
+  Under e3, that one win with 0 losses promotes.
+- Candidate builder work after that: pi-interface .6 (clear_starved deletes copper near other starved pads).

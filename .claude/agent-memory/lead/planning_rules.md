@@ -183,7 +183,9 @@ metadata:
   subset checks and the referee's champion rows: builder specs must use their own id/out dir. Lead rule: a dev
   promote also sets the smoke-v1 champion (else smoke compares with null and cannot catch regressions).
   run_suite.py has no --out flag: the "own id" is the spec copy runs/builder/fr-keepout-wip.json (id fr-keepout-wip).
-- `bd ready --claim` ignores priority (pcb-8a7 got P2 first), so set referee order with priorities plus STATUS Next.
+- `bd ready --claim` ignores priority (pcb-8a7 got P2 first). To force an order, chain one-step beads with `bd dep add`
+  and block other ready beads of that role behind the chain (c39: pcb-2rk/zwy behind pcb-zxo). A RELEASES line and
+  the first e(N) score can share a step: publish.py reads eval/RELEASES from the main tree at publish time.
   The bash hook blocks `$(...)`/`$var`: run bd create, then bd dep add, as separate calls.
 - The builder can stack versions before the referee scores (v14 -> v15 in one cycle). Retarget the open scoring
   bead to the newest version that contains the older one: one dev job instead of two.
