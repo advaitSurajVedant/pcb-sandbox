@@ -42,15 +42,16 @@ Cycle 20261007-215321-c1: both P1 beads closed, 0 incidents.
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-For the next PLAN (M1: e2 release, then dev baselines).
+Cycle 20261007-220902-c1 (M1: e2 release, then dev baselines; builder works on completion meanwhile).
 - [human] pcb-c80: approve e2 (commit eval/VERSION) and answer the RFC's 3 questions (lead recommendation is in
   the RFC). RFC pcb-3i0 is low urgency.
-- [referee] pcb-7cf P2 now: report_candidate.py + playbook; reproduce the yr5 json; no suite runs; stop at 30.
-- [referee] after approval: release commit (EVALUATOR e2, PROTOCOL §4/§9, RELEASES; frozen copies if the human
-  picks them), then null + Freerouting dev baselines via tools/gpu-run (about 8 h per Freerouting seed). Poll
-  them in later sessions.
-- [builder] no bead queued. PLAN picks one that doesn't touch eval/ or synth-v0, e.g. fr-keepout's legalize
-  dangling items (T3) so a better candidate is ready when e2 lands.
-- After the baselines: score fr-keepout v2 on dev with the 7cf script.
-- Specs: never name an RFC file in a bead; never offer pcbnew outside eval/kicad_py.py. Facts: KiCad 9.0.8;
-  kicad-cli caps DRC at 199/type and 499 unconnected; kicad-cli has no zone refill (pcbnew's ZONE_FILLER does).
+- [referee] pcb-7cf P1: report_candidate.py (takes the spec path) + playbook; reproduce the yr5 json; no suite
+  runs; stop at 30 turns.
+- [builder] pcb-6rg P1: fr-keepout v3 clamps DSN widths/clearances to the board's min rules. Why: e1 smoke T2 is
+  lost mostly to evaluator-deleted track_width copper (multichannel_mixer class 0.2 mm < min 0.3, T2 0 for every
+  router; carte_test 0.25 < 0.254). Informational smoke run in foreground batches; 45 turns.
+- [referee] after approval: release commit (EVALUATOR e2, PROTOCOL §4/§9, RELEASES; frozen copies if picked),
+  then null + Freerouting dev baselines via tools/gpu-run (about 8 h per Freerouting seed); poll later.
+- After the baselines: score fr-keepout (v3 if 6rg closes) on dev with the 7cf script. Legalize dangling items
+  (T3) waits until completion is fixed.
+- Facts: KiCad 9.0.8; kicad-cli caps DRC at 199/type and 499 unconnected, no zone refill (pcbnew ZONE_FILLER).

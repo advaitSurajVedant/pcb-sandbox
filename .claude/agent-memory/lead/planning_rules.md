@@ -60,5 +60,10 @@ metadata:
   pytest, file the RFC) took 27 turns, after overruns of 65 and 69 on open-ended beads. A priority-ordered
   fallback ("lp6 if rkq is closed, else 7cf") worked even though `bd ready --claim` first grabbed the wrong bead.
 
+- When the builder has no queued bead, find the completion loss cheaply before picking a quality task: per-board
+  results.jsonl has tiers.detail.{unconnected_legal, deleted_copper, error_types} next to the router's own
+  fr_final.unrouted. If the evaluator leaves far more unconnected than the router did, illegal copper is being
+  deleted (2026-10-07: track_width, from net-class width < board min_track_width; runs/lead/t2_loss.py).
+
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
