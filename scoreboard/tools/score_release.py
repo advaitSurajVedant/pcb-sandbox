@@ -3,12 +3,13 @@
 Usage, from the main tree M (smoke takes about 16 min: start it with Bash run_in_background, then wait):
   uv run python scoreboard/tools/score_release.py --spec router/candidates/fr-keepout.json --suite smoke \
       --candidate-version 4 --router-commit 60a3d61 [--release-commit 1e396ba] [--stem S] [--notes N] [--dry-run]
+  --notes is read at the report step (after the suite run): pass it on the first run to avoid a --report-only job.
   ... --report-only --notes runs/referee/<id>-notes.md     rerun only the report (adds notes) on the copied run
   ... --skip-run                                         reuse runs/wt/<evaluator> whose suite run already finished
 Steps: preflight; worktree at the release commit; router/ restored at the router commit and checked byte for byte;
 eval.run_suite and eval.baselines.publish inside the worktree; an older main-tree run moved to
-runs/eval/<id>/<suite>-<its router commit>; run copied to the main tree; baseline copied to the main tree as
-scoreboard/baselines/<id>-v<N>-<sv>.json, and over the unversioned <id>-<sv>.json only when baseline_rule.py says
+runs/eval/<id>/<suite>-<its router commit> (+ -prev-<UTC> when that name is taken); run copied to the main tree;
+baseline copied to the main tree as scoreboard/baselines/<id>-v<N>-<sv>.json, and over the unversioned <id>-<sv>.json only when baseline_rule.py says
 replace (best countable run, never a reject; pcb-r6i); report_candidate.py;
 "<id>@v<N> <router commit>" appended to scoreboard/evaluated.txt (ADR-0004); worktree removed.
 Without --router-commit the newest router/ commit whose spec has "version": N is used (ADR-0004).
@@ -198,6 +199,8 @@ def main(argv=None):
             problems.append(f"report scoreboard/reports/{a.stem}.json already exists")
         if vbase.exists() and not a.skip_run:
             problems.append(f"{vbase.relative_to(MAIN)} already exists")
+    if a.notes and not (MAIN / a.notes).is_file():
+        problems.append(f"--notes {a.notes} does not exist (it is read at the report step; write it before launch)")
     if (MAIN / "runs/eval" / cid / f"{suite_dir}").exists() and not a.report_only:
         old = m_run / "summary.json"
         old_note = (f"now present, tag {old_run_tag(old)}" if old.exists() else "now present, no summary.json")
@@ -255,6 +258,8 @@ def main(argv=None):
             state["copied_before"] = True  # --skip-run after an earlier copy of this same run
             return
         dest = m_run.with_name(f"{suite_dir}-{old_run_tag(old) if old.exists() else 'partial'}")
+        if dest.exists():  # e.g. an e3 rescore of a router commit whose e2 run already took the name (pcb-zwy)
+            dest = dest.with_name(f"{dest.name}-prev-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}")
         if dest.exists():
             raise Fail("move_old", f"{dest.relative_to(MAIN)} already exists")
         m_run.rename(dest)
@@ -329,7 +334,7 @@ def main(argv=None):
         add("publish", f"cd {wt_rel} && uv run python -m eval.baselines.publish "
             f"runs/eval/{cid}/{suite_dir}/summary.json", s_publish)
         add("move_old", f"mv runs/eval/{cid}/{suite_dir} runs/eval/{cid}/{suite_dir}-<its router commit>  "
-            f"(only if present; {old_note})", s_move_old)
+            f"(only if present; {old_note}; if that name is taken: ...-<tag>-prev-<UTC>)", s_move_old)
         add("copy_run", f"cp -r {wt_rel}/runs/eval/{cid}/{suite_dir} runs/eval/{cid}/  (main tree)", s_copy_run)
         add("copy_base", f"cp {wt_rel}/scoreboard/baselines/{base_name} {vbase.relative_to(MAIN)}  (main tree, "
             f"versioned)", s_copy_base)

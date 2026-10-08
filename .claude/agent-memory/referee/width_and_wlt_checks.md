@@ -1,6 +1,6 @@
 ---
 name: width-and-wlt-checks
-description: Per-candidate manual checks e3 lacks — zero-width fallback copper scores clean (pcb-9dk) — and score_release wlt_champ is [wins, losses, ties]; plus the dev-<tag> move_old collision
+description: Per-candidate manual checks e3 lacks — zero-width fallback copper scores clean (pcb-9dk), use compare_reports.py --width — and score_release wlt_champ is [wins, losses, ties]
 metadata:
   type: project
 ---
@@ -9,11 +9,12 @@ pcb-9dk (2026-10-08): fr-keepout v17's grid fallback drew 0.0 mm tracks on opulo
 T2 wins. Found only by reading the routed copper. RFC comms/rfc/2026-10-08-evaluator-track-width-check.md, bug pcb-p60.
 
 score_release.py prints "wlt_champ" as [wins, losses, ties] (report fields comparison.wins/losses/ties). The v16 e3
-close quoted "4-92-1" as if W-T-L; it is 92 losses (T5). Always quote W-T-L from the report fields.
+close quoted "4-92-1" as if W-T-L; it is 92 losses (T5). compare_reports.py prints W/T/L as wins/ties/losses.
 
-score_release step 9 (move_old) renames runs/eval/<id>/<suite> to <suite>-<router tag> and fails AFTER the run if that
-name exists (it did: dev-20c48ec). Check `ls runs/eval/<id>/` before launch and move the old dir aside by hand.
+pcb-zwy (2026-10-08): scoreboard/tools/compare_reports.py --new/--old <report.json> --width <run dir> replaces the
+cmp_vN_vM.py / width_scan.py one-offs (counts only new copper vs runs/suites/<suite>/<board>/input). score_release
+move_old now adds -prev-<UTC> when <suite>-<tag> is taken, and preflight refuses a missing --notes file.
 
-**Why:** a metric hole looks like a clean win; a post-run failure costs a --skip-run resume.
-**How to apply:** for any candidate whose router draws its own copper, run `python3 runs/referee/width_scan.py <run>`
-until a width check is released, and hold a promote that rests on narrow copper. See [[champion-run-lookup]].
+**Why:** a metric hole looks like a clean win; hand-written per-run helpers pushed score steps past the turn cap.
+**How to apply:** after every score, one compare_reports.py call with --width; hold a promote that rests on tracks
+< 0.1 mm until a width check is released. A new finding gets its own bead. See [[champion-run-lookup]].

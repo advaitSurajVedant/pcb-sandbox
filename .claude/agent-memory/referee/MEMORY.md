@@ -1,6 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [width + wlt checks](width_and_wlt_checks.md) — e3 misses 0 mm tracks (width_scan.py); wlt_champ = [W, L, T]; move_old dev-<tag> collision
+- [width + wlt checks](width_and_wlt_checks.md) — e3 misses 0 mm tracks: compare_reports.py --width; wlt_champ = [W, L, T]
 - [few-board bootstrap floor](few_board_bootstrap_floor.md) — <=3 improved boards of 97 → cond 3 fails under e2; k=4 barely passes (v16, xu1): do a leave-one-out
 - [champion run lookup](champion_run_lookup.md) — promote = <id>@v<N> + champion_run per suite; report_candidate checks sha (pcb-urr)
 - [seed spread check](seed_spread_check.md) — grep that seed reaches the router before a spread run; fr-keepout seeds inert, noise = load×job_timeout
