@@ -1,13 +1,17 @@
 """KiCad 9.0.8 pcbnew operations, run under the system Python that ships the pcbnew module.
 
-Used for suite normalization (resave) and by the Freerouting baseline adapter (DSN export, SES import).
-The pcbnew version is checked on every call; a different KiCad is a protocol change and fails closed.
+Used for suite normalization (resave, refill) and by the Freerouting baseline adapter (DSN export, SES
+import). The pcbnew version is checked on every call; a different KiCad is a protocol change and fails closed.
 
     run("resave", src_pcb, dst_pcb)            load + save (writes dst .kicad_pro/.kicad_prl too)
+    run("refill", src_pcb, dst_pcb)            load, refill all zones, save as dst_pcb; returns
+                                               {"ok", "zones_filled"} (kicad-cli 9.0.8 cannot refill)
     run("export-dsn", pcb, dsn)
     run("import-ses", pcb, ses, dst_pcb)       load pcb, import SES, put every footprint back where it was
                                                (KiCad applies the session's placement, which the DSN rounds
                                                to 0.1 um), refill all zones, save as dst_pcb
+
+refill and import-ses fill zones with the same helper (pcbnew.ZONE_FILLER over b.Zones()).
 """
 from __future__ import annotations
 
@@ -29,9 +33,19 @@ import pcbnew
 want, op, args = sys.argv[1], sys.argv[2], sys.argv[3:]
 if pcbnew.Version().split("+")[0] != want:
     print(json.dumps({"ok": False, "error": "pcbnew version " + pcbnew.Version()})); sys.exit(2)
+
+def fill_zones(b):
+    zones = b.Zones()
+    if len(zones):
+        pcbnew.ZONE_FILLER(b).Fill(zones)
+    return len(zones)
+
 b = pcbnew.LoadBoard(args[0])
 out = {"ok": True}
 if op == "resave":
+    out["ok"] = bool(pcbnew.SaveBoard(args[1], b))
+elif op == "refill":
+    out["zones_filled"] = fill_zones(b)
     out["ok"] = bool(pcbnew.SaveBoard(args[1], b))
 elif op == "export-dsn":
     out["ok"] = bool(pcbnew.ExportSpecctraDSN(b, args[1]))
@@ -51,10 +65,7 @@ elif op == "import-ses":
                 fp.SetPosition(pos)
                 out["footprints_restored"] += 1
     if out["ok"]:
-        zones = b.Zones()
-        out["zones_filled"] = len(zones)
-        if len(zones):
-            pcbnew.ZONE_FILLER(b).Fill(zones)
+        out["zones_filled"] = fill_zones(b)
         out["ok"] = bool(pcbnew.SaveBoard(args[2], b))
 else:
     out = {"ok": False, "error": "unknown op " + op}
