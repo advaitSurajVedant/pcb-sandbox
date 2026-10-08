@@ -15,24 +15,37 @@ MAX_JOBS="${PCB_MAX_GPU_JOBS:-1}"
 # AMD: if make doctor lists two ROCm targets (a Ryzen iGPU next to your card), pin the card here, e.g.
 # export HIP_VISIBLE_DEVICES=0
 mkdir -p "$JOBS"
+# A sandboxed call (chained or prefixed, so not matched by excludedCommands) can't see the host pid: kill -0
+# fails for a live job. The job wrapper touches runs/jobs/<id>/heartbeat every 30 s; a fresh one means alive.
+HEARTBEAT_MAX=90
+
+heartbeat_age() {
+  [[ -f "$1/heartbeat" ]] || return 1
+  echo $(( $(date +%s) - $(stat -c %Y "$1/heartbeat") ))
+}
 
 running_jobs() {
-  local n=0 d pid
+  local n=0 d pid age
   for d in "$JOBS"/*/; do
     [[ -f "$d/pid" && ! -f "$d/exit_code" ]] || continue
-    pid=$(cat "$d/pid"); kill -0 "$pid" 2>/dev/null && n=$((n + 1))
+    pid=$(cat "$d/pid")
+    if kill -0 "$pid" 2>/dev/null || { age=$(heartbeat_age "$d") && (( age < HEARTBEAT_MAX )); }; then
+      n=$((n + 1))
+    fi
   done
   echo "$n"
 }
 
 status() {
-  local id="$1" dir="$JOBS/$1" pid
+  local id="$1" dir="$JOBS/$1" pid age
   [[ -d "$dir" ]] || { echo "no such job: $id" >&2; return 1; }
   pid=$(cat "$dir/pid" 2>/dev/null || echo "")
   if [[ -f "$dir/exit_code" ]]; then
     echo "[gpu-run] $id finished exit=$(cat "$dir/exit_code")"
   elif [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
     echo "[gpu-run] $id running pid=$pid"
+  elif age=$(heartbeat_age "$dir") && (( age < HEARTBEAT_MAX )); then
+    echo "[gpu-run] $id running (heartbeat ${age}s ago; pid not visible here, the call is probably sandboxed)"
   else
     echo "[gpu-run] $id not running and no exit code (killed or crashed)"
   fi
@@ -82,7 +95,9 @@ printf '%q ' "$@" > "$dir/cmd.txt"; echo >> "$dir/cmd.txt"
 git -C "$ROOT" rev-parse HEAD > "$dir/commit"
 printf '%s\n' "${PCB_ROLE:-human}" > "$dir/role"
 cd "$ROOT"
-setsid nohup bash -c '"$@" > "$0/out.log" 2>&1; echo $? > "$0/exit_code"' "$dir" "$@" \
+# The heartbeat loop stops when the job ends (killed before exit_code is written) or the wrapper is killed.
+setsid nohup bash -c 'while kill -0 $$ 2>/dev/null; do touch "$0/heartbeat"; sleep 30; done & hb=$!
+  "$@" > "$0/out.log" 2>&1; rc=$?; kill "$hb" 2>/dev/null; echo "$rc" > "$0/exit_code"' "$dir" "$@" \
   > /dev/null 2>&1 < /dev/null &
 echo $! > "$dir/pid"
 echo "[gpu-run] started $id pid=$(cat "$dir/pid") log=runs/jobs/$id/out.log"
