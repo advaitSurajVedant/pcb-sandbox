@@ -26,9 +26,17 @@ verified_by: [pcb-yr5, pcb-7cf]
   "informational (...)"; "rows_equal" [true, true] (the champion and reference summaries in M/runs/eval match
   their published files); "warnings" empty apart from a spec that changed after the run.
 - [score-candidate-release-23] (+0/-0) Until an evaluator checks track width (RFC evaluator-track-width-check):
-  run `python3 runs/referee/width_scan.py <run dir>` on every candidate that draws copper outside Freerouting,
+  run the width scan of bullet 24 (`--width <run dir>`) on every candidate that draws copper outside Freerouting,
   and hold the promote if a T2 win rests on tracks under 0.1 mm (pcb-9dk: v17 pi-interface had 17 segments of
   0 mm). Quote W-T-L from the report's comparison fields: summary "wlt_champ" is [wins, losses, ties].
+- [score-candidate-release-24] (+0/-0) Per-board compare after every score is one command (pcb-zwy; replaces the
+  runs/referee/cmp_vN_vM.py and width_scan.py one-offs): `python3 scoreboard/tools/compare_reports.py --new
+  scoreboard/reports/<new>.json --old scoreboard/reports/<champion or previous>.json --width runs/eval/<id>/<suite>`.
+  It prints <= 20 lines (aggregates, W/T/L as wins/ties/losses, rule A, REGRESSED and NARROW boards first, then
+  boards whose T0-T3/clean/status changed) and writes runs/referee/compare-<new>--<old>.json. Its width check counts
+  only new copper (tracks not in runs/suites/<suite>/<board>/input.kicad_pcb). Write prenotes before launch and
+  pass `--notes` on the first run (preflight refuses a missing file); a taken runs/eval/<id>/<suite>-<tag> name
+  now gets a -prev-<UTC> suffix instead of failing step move_old.
 
 ## Pitfalls
 - [score-candidate-release-11] (+0/-0) A dev run takes hours (about 8 h per Freerouting seed): use tools/gpu-run

@@ -64,6 +64,28 @@ def main():
         pass
     via_d = max(int(ds.m_ViasMinSize), int(0.6 * MM))
     via_dr = max(int(ds.m_MinThroughDrill), int(0.3 * MM))
+    # design width of the net: its netclass, else the Default netclass, never below max(board minimum, 0.1 mm)
+    nclass, dclass = None, None
+    try:
+        nclass = board.FindNet(netname).GetNetClass()
+        dclass = ds.m_NetSettings.GetDefaultNetclass()
+    except Exception:  # noqa: BLE001 - API differences
+        pass
+
+    def _nc(getter, floor):
+        v = 0
+        for k in (nclass, dclass):
+            try:
+                v = int(getattr(k, getter)() or 0)
+            except Exception:  # noqa: BLE001
+                v = 0
+            if v > 0:
+                break
+        return max(v, floor)
+
+    w = _nc("GetTrackWidth", max(w, int(0.1 * MM)))
+    via_d = _nc("GetViaDiameter", via_d)
+    via_dr = min(_nc("GetViaDrill", via_dr), via_d - int(0.2 * MM))
     layers = [l for l in board.GetEnabledLayers().CuStack()]
     nl = len(layers)
     bb = board.GetBoardEdgesBoundingBox()
@@ -292,7 +314,7 @@ def main():
         v.SetNet(net)
         board.Add(v)
     pcbnew.SaveBoard(dst, board)
-    print(json.dumps({"ok": True, "segments": nseg, "vias": len(vias), "clr_mm": c / MM, "expanded": expanded, "grid": [W, H, pitch / MM],
+    print(json.dumps({"ok": True, "w_mm": w / MM, "segments": nseg, "vias": len(vias), "clr_mm": c / MM, "expanded": expanded, "grid": [W, H, pitch / MM],
                       "s": round(time.monotonic() - t0, 1)}))
 
 

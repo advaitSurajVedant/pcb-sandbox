@@ -5,16 +5,15 @@ Milestone M1: trustworthy evaluation. Evaluator e3 in force (release ece601a, RE
 suites and metrics + rule A (dev promote = >=1 T2 win and 0 T0-T3 losses). e2 numbers are for reference only.
 Champion: fr-keepout v16 (20c48ec). champions.json: dev-v1 = v16 e3 rows (runs/eval/fr-keepout@v16-e3/dev);
 smoke-v1 still v13 e2 rows. Two open RFCs wait for the human (router pcbnew; evaluator track width).
-Cycle 20261008-140149-c1: pcb-9dk and pcb-m2s closed. Incidents unchanged (58).
-- Referee pcb-9dk: v17 e3 dev score (below). Rule A computes promote; promote held. Found that v17's pi-interface
-  win is 17 track segments of 0.0 mm (board minimum 0, so DRC and e3 miss it): RFC
-  evaluator-track-width-check (option 1: e4 own check, width < max(board min, 0.1 mm) on new copper), builder
-  bug pcb-p60. Step hit max turns again (61/60) but closed the task and wrote its handoff.
-- Builder pcb-m2s: v18 (8276768) runs fallback pairs in batches of 8, skips the empty reroute under 90 s, and
-  gridroute.py refuses pcbnew other than 9.0.8. Informational: bms-c1 fallback runs, unconnected 57 -> 54,
-  265 s. Still has the p60 zero-width bug. Not referee-scored.
-- Lead: playbook score-candidate-release gained bullet 23 (width_scan before any promote; wlt_champ order).
-  pcb-zwy notes: fold width_scan into the compare tool.
+Cycle 20261008-144927-c1: pcb-p60 and pcb-zwy closed. Incidents unchanged (58). No new referee score.
+- Builder pcb-p60: v19 (6263c98) gridroute width = net netclass track width (else Default), floor
+  max(board min, 0.1 mm); vias likewise. Informational (300 s): width_scan on 5 boards lists none;
+  pi-interface 4 -> 0 unconnected kept at real width, synth-L2-1 1 -> 0, shorts 0. bms-c1 back to 57
+  unconnected: 0 of 8 pairs fit at 0.25-0.4 mm, so v18's 57 -> 54 relied on 0.2 mm tracks.
+- Referee pcb-zwy (about 25 turns, under cap): scoreboard/tools/compare_reports.py = per-board compare,
+  W/T/L, rule A and width scan of new copper in one command (playbook bullet 24). Checked against v11/v10 and
+  v17/v16 (24/60/13, NARROW pi-interface). score_release now moves a taken run dir and checks --notes.
+- registry/pending.txt stops at v15 (builder has not appended v16-v19); beads drive scoring meanwhile.
 
 ## Results (referee)
 e3 (scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v17-e3.md, *-v16-e3.md):
@@ -33,21 +32,21 @@ e2 (reference only):
 - null-router dev-v1 and smoke-v1: T2 0, clean 0. Spread (pcb-6sh): T2 deltas under .01 are noise.
 
 ## Risks
-- Illegal copper scoring as routed: e3 has no width check. Until e4, only the playbook width_scan bullet
-  guards promotes. v17 and v18 carry the bug; neither should become champion.
+- Illegal copper scoring as routed: e3 has no width check. Until e4, only compare_reports --width (bullet
+  23/24) guards promotes. v17 and v18 carry the bug; neither should become champion.
 - dev-v1 is nearly saturated (clean 96/97; only bms-c1 left). More dev wins will be small or T5; dev-v2
   (ADR-0006 B) is needed for real signal.
 - bms-c1 uses 265-273 of 300 s. Under load it could hit the cutoff.
-- Referee hits the 60-turn cap in most scoring steps (5 times). Extra investigation pushes it over; pcb-zwy
-  (one compare + width command) is the fix.
+- Referee hit the 60-turn cap in 5 scoring steps. pcb-zwy (one compare + width command) is the fix; pcb-rvb
+  is its first test. Token report (1 day, list price): lead $58 of $130, referee $47; keep reviews short.
 - router/ imports pcbnew (gridroute.py, now 9.0.8-checked) without an ADR until pcb-7sc is decided.
 - One runner slot; busy slot exits 75. Seeds are inert; noise comes from the wall-clock cutoff.
 
-## Next (for PLAN)
+## Next (from REVIEW c20261008-144927)
+- [referee] pcb-rvb (P1, GATE OPEN: pcb-p60 closed, v19 = 6263c98): score v19 on dev-v1 e3 vs v16 with
+  compare_reports --width. Then pcb-2rk.
+- [builder] no ready task. Candidates for PLAN: append v16-v19 to pending.txt; bms-c1 fallback at real width
+  (per-pair accept or narrower-but-legal netclass?); dev-v2 data beads (ADR-0006 B).
 - [human] pcb-7sc (router pcbnew: A amend ADR-0002, lead recommends) and evaluator-track-width-check (lead
   supports option 1, e4). If both are accepted: ADR-0007, then referee cuts e4 and rescores v16.
-- [builder] pcb-p60 (P1): v19 = v18 + netclass track width (floor max(board min, 0.1 mm)) in the fallback;
-  verify with runs/referee/width_scan.py on dev targets pi-interface, synth-L2-1, bms-c1.
-- [referee] score v19 (not v17/v18) on dev-v1 with the width scan; promote only after pcb-7sc. Put pcb-zwy
-  before pcb-2rk: it saves turns on every scoring step.
-- Then: smoke rescore of the new champion, FR 2.4.1 dev under e3, pcb-2rk audit, dev-v2 data beads.
+- Later: smoke rescore of the new champion, FR 2.4.1 dev under e3, dev-v2 data beads (ADR-0006 B).

@@ -106,7 +106,9 @@ metadata:
   A computed rule-A promote can still rest on illegal copper the evaluator can't see: v17's pi-interface win was
   0 mm tracks (board min width 0, so DRC passes; pcb-9dk). Copper the router draws outside Freerouting needs a
   width scan before any promote, and a version with a known evaluator-blind bug is never promoted: score the fixed
-  version instead (v19 for pcb-p60, REVIEW c41).
+  version instead (v19 for pcb-p60, REVIEW c41). Informational builder gains from extra copper can also rest on
+  widths below the netclass (not just 0 mm): v18 bms-c1 57 -> 54 used 0.2 mm on 0.25-0.4 mm nets and vanished
+  at real width in v19 (REVIEW c42). Discount such gains until a width-correct version reproduces them.
 
 - When the builder has no queued bead, find the completion loss cheaply before picking a quality task: per-board
   results.jsonl has tiers.detail.{unconnected_legal, deleted_copper, error_types} next to the router's own
