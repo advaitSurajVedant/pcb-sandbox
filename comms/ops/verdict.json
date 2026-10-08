@@ -1,1 +1,1 @@
-{"cycle": "20261007-205022-c1", "action": "continue", "retry_step": "", "reason": "referee turn cap 69/60 with success: it found the synth nondeterminism, filed pcb-rkq, wrote a full handoff; no stale claims or jobs", "human": ""}
+{"cycle": "20261007-225319-c1", "action": "continue", "retry_step": "", "reason": "referee turn cap 61/60 with success: pcb-92q closed, report and handoff written, no stale claims or jobs; root cause (hand-run release scoring) is planned as pcb-o7f", "human": ""}
