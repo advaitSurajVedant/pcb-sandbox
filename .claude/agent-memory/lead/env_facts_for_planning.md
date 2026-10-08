@@ -18,12 +18,17 @@ Checked 2026-10-07:
   specs must say `git clone --depth 1 https://github.com/...` or raw.githubusercontent.com (builder hit this 2026-10-07).
 - gpu-run jobs run outside the sandbox PID namespace: in-session `ps -p <pid>` shows nothing even while the job
   runs. Check with `tools/gpu-run --status <id>` (2026-10-08). Bash also rejects `cmd; echo $?`, so run commands bare.
+  Since RFC pcb-aiy (accepted 2026-10-08) a heartbeat file makes --status right from chained calls too; LAUNCH
+  must still be bare (excludedCommands). Since pcb-kak, a job's scoreboard/ writes are kept (runs/jobs/<id>/role)
+  even if it finishes in another role's step, so a referee can launch, end the step, and decide next step.
+- Job sizes (e2): smoke-v1 score about 20 min (v12), dev-v1 about 13 min (v13), FR dev 11 min.
 - Referee's in-session score_release.py --report-only failed at its worktree step (.git read-only in its sandbox);
   run it as a bare gpu-run job (playbook bullet 20, 2026-10-08). Builder's `git worktree add` worked for pcb-vgt.
 - gpu-run launch while the one slot is busy EXITS 75; it does not queue. Specs must order launches after the
   previous job's exit_code exists (referee reported, 2026-10-08).
 - Cycles run back to back (about 10-15 min apart) even though ops/systemd timer says 12 h, so the human runs
-  cycle.py by hand or in a loop. A 70 min job spans about 5 cycles (RFC pcb-rmi proposes job-wait).
+  cycle.py by hand or in a loop. Since pcb-rmi (accepted 2026-10-08) the driver waits up to 180 min while a job
+  runs AND no builder/referee bead is ready; a ready builder bead keeps cycles running during the job.
 
 **Why:** these decided what the first M1 specs could ask for without RFCs.
 **How to apply:** re-check them before specs that depend on KiCad version, zone fills or data hosts. See [[planning-rules]].

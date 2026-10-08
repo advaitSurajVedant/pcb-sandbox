@@ -46,9 +46,15 @@ Cycle 20261008-082736-c1: 2 beads closed (pcb-w8f, pcb-axb), 0 new incidents. Re
 - Lead is the costliest role ($40 of $86 list, 1 day, 55 runs). Keep reviews short. pcb-zwy scripts the compare.
 
 ## Next
-- [referee] pcb-8a7 (P0): smoke step only. Launch v13 smoke detached (--release-commit e31730f, router d273784),
-  one in-step wait, publish. champions.json dev-v1 = v13 only if smoke is not reject. Then a FR smoke e2 bead.
-- [builder] pcb-r9e (P2, pi-interface copper). Candidate PLAN bead: xy-limit, where legalize deleted 4 items
-  after Freerouting reported 0 unrouted. This is the one no_regression board vs FR; fix only a general cause.
+PLAN c20261008-090545. Order: measurement (smoke e2) first, then T2 on GitHub dev boards.
+- [referee] pcb-8a7 (P0): smoke only. Launch v13 smoke (--release-commit e31730f, router d273784), one in-step
+  wait (~20 min), publish. champions.json dev-v1 = v13 only if smoke vs null is not reject. Ignore vs-FR on
+  smoke: the FR smoke baseline is still e1.
+- [referee] pcb-7ze (P1, after pcb-8a7): FR 2.4.1 smoke-v1 baseline under e2, one publish.
+- [builder] pcb-oke (P1): xy-limit, where legalize deletes 4 items after FR reported 0 unrouted (T2 .875 vs FR
+  1.0; the one no_regression board). Fix a general cause as v14, else close with the cause.
+- [builder] pcb-r9e (P2): pi-interface starved_thermal (spec now says kicad_py ops, not pcbnew).
 - Later: pcb-zwy (compare script), pcb-0s5 (video throughput), more GitHub boards for dev.
-- [human] driver RFCs open: pcb-kak, pcb-rmi, pcb-aiy, pcb-3i0, pcb-4lv.
+- Driver (5 RFCs accepted 2026-10-08): gpu-run --status works chained (heartbeat); detached job writes are kept
+  for the job's role; the driver waits while a job runs and no task is ready; near-cap only flags unfinished work.
+  The Risks lines on gpu-run bare calls and reverted job writes are now stale (prune in REVIEW).
