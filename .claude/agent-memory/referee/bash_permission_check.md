@@ -9,7 +9,9 @@ In headless cycle sessions, Bash commands with `$var` expansion ("Contains simpl
 (`PYTHONPATH=. uv run ...` -> "requires approval"), or long `git commit -m` messages with parentheses or arrows
 are refused. Shell `for` loops ("Contains for_statement") and awk programs with `$1` are refused too; chain
 explicit commands with && instead. Heredocs with `{'...'}` ("brace with quote character") and `;`-chains
-mixing tools/pb.py and long bd lines are refused too: use one bd/pb call per Bash call. Foreground `sleep` is blocked: wait with a python time.sleep polling script
+mixing tools/pb.py and long bd lines are refused too: use one bd/pb call per Bash call. A `;`-chain whose
+first part pipes or redirects a repo python script (`python3 runs/referee/x.py | python3 -c ...`, `> out.json; cmp ...`)
+was refused even though the same script ran alone (2026-10-08): run it bare, then check in a separate call. Foreground `sleep` is blocked: wait with a python time.sleep polling script
 (runs/referee/wait_for.py, at most 540 s per call). The refusal costs a turn.
 
 **Why:** the session has no human to approve the prompt, so the command simply fails.

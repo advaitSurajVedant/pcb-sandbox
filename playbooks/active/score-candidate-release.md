@@ -89,3 +89,9 @@ verified_by: [pcb-yr5, pcb-7cf]
   has .git read-only. Run the same args as a bare `tools/gpu-run <name>-notes uv run python eval/jobs/score_release.py
   ... --report-only --notes <file> --check <pre-notes copy of the json>`. It takes about 1 s, so wait_job.py returns
   at once. Expect "check" differing_keys ["notes"] only.
+- [score-candidate-release-21] (+0/-0) Baselines (pcb-r6i): score_release.py always writes
+  scoreboard/baselines/<id>-v<N>-<sv>.json (preflight refuses an existing one) and copies it over the unversioned
+  <id>-<sv>.json only when scoreboard/tools/baseline_rule.py says replace: no incumbent, or not a §6 reject against
+  the incumbent AND better on the aggregate (T0 failures, T1, mean T2 by more than .01, clean pass, T3). A reject or a
+  tie keeps the incumbent, so never restore by hand. Read the summary's "baseline" {action, reason} and put it in the
+  report notes. report_candidate.py finds the versioned copy when the unversioned file holds another run.
