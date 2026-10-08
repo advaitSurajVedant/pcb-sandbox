@@ -4,3 +4,4 @@ fr-keepout@v4 60a3d61
 fr-keepout@v5 814e00c
 fr-keepout@v6 c2bf1ad
 fr-keepout@v7 ddae197
+fr-keepout@v8 a4cd89a

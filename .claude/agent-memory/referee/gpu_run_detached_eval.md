@@ -1,6 +1,6 @@
 ---
 name: gpu-run-detached-eval
-description: How eval suite runs start detached under tools/gpu-run (script paths, commit rule) , why reruns need their own spec id, and how to recover a quarantined score job
+description: How eval suite runs start detached under tools/gpu-run (bare-call launch, script paths, commit rule), why reruns need their own spec id, and how to recover a quarantined score job
 metadata:
   type: project
 ---
@@ -24,6 +24,12 @@ about 5 turns): back up the run; `git worktree add --detach runs/wt/e1 1e396ba`;
 cp the run into the worktree; score_release.py with the same args plus `--skip-run --notes N --check <quarantined json>`.
 The check should report differing_keys ["notes"] only. Poll `--status <id>` as its own Bash call: a chained poll
 (`;` with other commands) falsely printed "killed" right after launch and again mid-run on 2026-10-08 (RFC pcb-aiy).
+
+Launch and poll gpu-run only as a **bare** Bash call that starts with `tools/gpu-run` (no `cd`, `&&`, `|`,
+redirects). Only that shape matches the sandbox `excludedCommands: ["tools/gpu-run *"]`. On 2026-10-08 (pcb-6xe)
+`cd M && tools/gpu-run ... 2>&1 | tail` ran inside the per-command sandbox. The job got pid 16 (good launches show host
+pids around 2.9M), was killed when the command ended, and left no out.log, no worktree and no exit_code. I lost 18 min
+waiting on it. Check right after launch: a pid under 1000 means it is dead, so relaunch bare.
 
 **Why:** a gpu-run job dies with ModuleNotFoundError under `-m`-only entry points, and a rerun under the same id
 silently clobbers the countable run.
