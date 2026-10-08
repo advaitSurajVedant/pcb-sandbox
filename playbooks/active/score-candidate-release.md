@@ -78,3 +78,4 @@ verified_by: [pcb-yr5, pcb-7cf]
   "refill" was HEAD-only, so 4 boards exited 1 and v7 was rejected). Before launch, check `rg -n 'kicad_py.run' router/`
   ops in `git show 1e396ba:eval/kicad_py.py`; the dry run misses this. If an op is missing, still score, and note it.
 - [score-candidate-release-18] (+0/-0) Launch bare (`tools/gpu-run ...` alone; a wrapped call dies in the sandbox, pid 16, pcb-6xe).
+  Poll bare too: a chained `tools/gpu-run --status <id>` reports a live job as "killed" (pcb-aiy).
