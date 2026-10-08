@@ -48,12 +48,15 @@ committed this cycle, because tools/gpu-run runs only committed code.
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-Plan c20261008-005205 (M1 is blocked on e2; meanwhile raise legal completion on smoke and score under e1).
+Plan c20261008-010220 (M1 is blocked on e2; meanwhile raise legal completion on smoke and score under e1).
+No gpu-run job has ever started (runs/jobs/ absent). router/ and eval/ are clean at HEAD, so launches work now.
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer the RFC's 3 questions. RFC pcb-3i0: low urgency.
-- [builder] pcb-260 (P1): first action is launching v5-smoke through tools/gpu-run, then end the session. Later
-  sessions: poll, then 2 reps of coldfire+video, one job at a time. Gate unchanged. Watch sonde_xilinx (-.030).
-- [referee] pcb-jko (P2): step 2, launch the null-smoke verify once the gpu-run slot is free; step 3, compare
-  with e1. If the slot is busy, retry in the next session.
+- gpu-run slot order: v5-smoke (builder), then null-smoke (referee), then the builder's coldfire+video reps.
+  Type the launch command bare as the first call (no cd, tools/q or && prefix, or the sandbox exclusion misses).
+  A job reads the live tree: nobody edits router/ or eval/ until its exit_code exists.
+- [builder] pcb-260 (P1): launch v5-smoke, note the id, end. Later: poll, informational vs v4, then reps. Gate
+  unchanged. Watch sonde_xilinx (-.030).
+- [referee] pcb-jko (P2): step 2, launch null-smoke; on exit 75 note the running id and end (<10 turns).
 - [referee] pcb-330 (P1, blocked on pcb-260): runs once registry/pending.txt lists fr-keepout@v5.
-- After e2 approval: referee release commit, then null + Freerouting dev baselines through tools/gpu-run (~8 h per seed).
-- Facts: KiCad 9.0.8; kicad-cli caps DRC at 199/type and 499 unconnected, no zone refill (pcbnew ZONE_FILLER).
+- After e2 approval: referee release commit, then null + FR dev baselines (~8 h/seed, holds the only slot; keep
+  1 slot, since parallel jobs add timing noise near FR job_timeout).

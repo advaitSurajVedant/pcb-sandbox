@@ -40,6 +40,10 @@ metadata:
   written in a step can run detached only from the next cycle. Stage tasks: write+commit, then a run task.
   gpu-run has one job slot (PCB_MAX_GPU_JOBS=1), so detached runs from all roles queue behind each other. Plan
   them in priority order, one launch per cycle. The upside is that time-bounded runs don't compete for CPU.
+  A job runs from the LIVE main tree (it is not a snapshot), so specs must forbid router/ and eval/ edits until
+  runs/jobs/<id>/exit_code exists. It escapes the sandbox only through excludedCommands "tools/gpu-run *", so the
+  command must be typed bare (no cd, no && and no tools/q prefix). Builder goes before referee in a cycle, so give
+  the slot an explicit order across roles, or the builder's reps starve the referee's job.
 
 - Never offer pcbnew in a spec outside eval/kicad_py.py (ADR-0002); if an op is missing, give the referee a
   task to add it first. Found 2026-10-07: my pcb-vlw spec said "or pcbnew via /usr/bin/python3" and the
