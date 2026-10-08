@@ -172,6 +172,9 @@ metadata:
   pass --release-commit = the commit that added the RELEASES line (git log -1 --format=%h -- eval/RELEASES).
   --router-commit defaults to the newest commit whose spec has version N, so 'score v14 if shipped' needs no hash.
   champions.json is never auto-updated (report_candidate only reads it); a promote is a manual referee edit (PLAN c32).
+- Once the champion is a router (v13, 2026-10-08), runs/eval/<candidate id>/<suite> is shared by the builder's
+  subset checks and the referee's champion rows: builder specs must use their own id/out dir. Lead rule: a dev
+  promote also sets the smoke-v1 champion (else smoke compares with null and cannot catch regressions).
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
