@@ -45,13 +45,14 @@ Cycle 20261008-060812-c1: 2 beads closed (pcb-3mq, pcb-pot), 0 new incidents, no
   per-version compare every score (pcb-zwy scripts it).
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
 
-## Next
-- T2 is lowest (mean .9105). Loss pools: video 571 and coldfire 53 unconnected (time-bound), stickhub 20,
-  carte 15, interf_u 12, the rest small.
-- [builder] pcb-bqr (P2, lead note): gate follows T2>T3 (accept fewer-unconnected rounds, clean only the added
-  error items), interf_u track_dangling checked against referee DRC, video at or under 270 s. Ships v12 vs v11.
-- [referee] score v12 when pending; otherwise pcb-r6i (versioned baselines), then pcb-zwy (compare tool).
-- Later: video Freerouting throughput (first pass hits job_timeout 203 s).
+## Next (plan c20261008-065044)
+- T2 is lowest (mean .9105). Levers (v11 results): video 571/1458 unconnected (up to +.028 mean T2; FR
+  job_timeout 203 s leaves 583); post-FR gap (unconnected minus fr_final.unrouted, evaluator deletes 0) is about
+  50 connections on stickhub 13, carte 11, interf_u 11, mixer 10 (up to +.016); coldfire 53 (FR leaves 48).
+- [builder] pcb-bqr (P1, spec rewritten): v12, reroute gate accepts fewer-unconnected rounds and cleans only
+  added error items, interf_u T3 0 by e1 DRC, video at most 270 s, carte at most 14.
+- [referee] pcb-4my (P1): score v12 if pending, keep the v11 baseline unless v12 wins; else pcb-r6i, then pcb-zwy.
+- [builder] pcb-0s5 (P2, after bqr): video throughput, diagnosis in a run card first, one hypothesis, ships v13.
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. RFCs open: pcb-kak, pcb-rmi, pcb-aiy,
   pcb-3i0, pcb-4lv.
 - After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot), then rescore v10 on dev.

@@ -87,7 +87,8 @@ metadata:
 
 - Data-collection beads need a shortfall close rule ("after all batches, close with counts per reject reason
   even if under target"). Without one they stay open and block downstream work (pcb-vlw blocked pcb-lp6 for 3 cycles).
-  Before citing a field in a spec (e.g. a candidate "version"), check that it exists.
+  Before citing a field, script or path in a spec (e.g. a candidate "version"), check that it exists. In PLAN c29
+  I first wrote "scoreboard pending" (it is registry/pending.txt) and a bare report_candidate.py (scoreboard/tools/).
 - Board generator specs must end with "two make_case builds give equal sha256". KiCad fills in missing footprint
   properties (Value/Datasheet/Description) with RANDOM uuids on load, so pcb-0b8's 90 synth boards passed every
   check but couldn't be frozen into dev (found by pcb-lp6, fixed by pcb-rkq; it cost a cycle).
