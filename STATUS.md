@@ -42,12 +42,13 @@ Cycle 20261007-233636-c1: all 3 P1 beads closed, 0 new incidents, no ops report.
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-Next PLAN (M1 is blocked on e2, so for now we raise legal completion on smoke and score each version under e1).
+Plan 20261008-003838-c1 (M1 is blocked on e2; meanwhile raise legal completion on smoke and score under e1).
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer the RFC's 3 questions. RFC pcb-3i0: low urgency.
-- [builder] Raise T2 on coldfire and video, for example by limiting fanout or rebalancing the Freerouting time split
-  inside 300 s so routing passes run, and by cutting legalize deletions (960, 157) and dangling stubs. Gate: a gain
-  above .03 on each board over 3 repeats, with T1 at 0 on all 14 boards. Release it as fr-keepout v5.
-- [referee] Once v5 is pending: run score_release.py on smoke under e1. Optionally rerun v4 coldfire under load to
-  see whether load explains the .566 result.
-- After e2 approval: referee release commit, then null + Freerouting dev baselines via tools/gpu-run (~8 h/seed).
+- [builder] pcb-260 (P1): fr-keepout v5 for coldfire and video. Step 1 is diagnosis from the spread-v4 outputs
+  (deletions per error type, where the 300 s go). Then fix one lever: fanout/job_timeout split or a finer
+  legalize. Gate (n=3): coldfire >= .80, video >= .41, T1 0 on all 14, no other board down > .03. On a fail, the
+  change stays default-off and there's no version bump.
+- [referee] pcb-330 (P1, blocked by pcb-260): score v5 with score_release.py under e1, only if
+  registry/pending.txt lists fr-keepout@v5. Otherwise it adds a note and leaves the bead open.
+- After e2 approval: referee release commit, then null + Freerouting dev baselines through tools/gpu-run (~8 h per seed).
 - Facts: KiCad 9.0.8; kicad-cli caps DRC at 199/type and 499 unconnected, no zone refill (pcbnew ZONE_FILLER).

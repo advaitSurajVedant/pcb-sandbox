@@ -75,8 +75,9 @@ metadata:
   Measured (pcb-sn6 + pcb-boa): builder n=3 at idle was .766-.770, yet referee got .745, so the cross-run spread
   is at least .025. Idle repeats understate it, so set T2 gates at about .03 or more on those boards.
 
-- Bash hook rejects `$VAR`/`$(...)` expansion ("Contains simple_expansion"): run bd create once per call with
-  --silent, then `bd dep add <new> <blocker>` with literal ids.
+- Bash hook rejects `$VAR`/`$(...)` expansion ("Contains simple_expansion"), and that includes `for f in ..; do $f`
+  loops: list the paths literally. Run bd create once per call with --silent and a single-quoted -d (no
+  apostrophes, no "->"), then `bd dep add <new> <blocker>` with literal ids.
 - A builder can't cite its own router commit (the driver commits after the step), so versions are spec numbers
   (ADR-0004: id@vN); the referee maps vN to a commit. Specs without the field need the commit named in the bead.
 - Cycle order is lead:PLAN, builder, referee, lead:REVIEW, so a builder bead can change router/ before the
