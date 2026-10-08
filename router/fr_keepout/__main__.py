@@ -17,7 +17,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import keepout, legalize, reroute, stub
+from router.fr_keepout import keepout, legalize, reroute, stitch, stub
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -29,6 +29,7 @@ NO_FANOUT = True
 REROUTE = True
 # v12: the reroute pass gets this much less than the remaining budget (video ended at 280 s of 300 in v11).
 REROUTE_MARGIN_S = 20.0
+STITCH = True  # v16 (pcb-kpn): same-net zone fills joined by through vias; `--no-stitch` = v15
 
 
 def route(inp, out, budget_s: float, seed: int = 0) -> dict:
@@ -104,6 +105,11 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
             if budget_s - (time.monotonic() - t0) >= STUB_MIN_S:
                 info["stub"] = stub.stub_starved(out, work / "input.kicad_pcb", minima["min_track_width"],
                                                  t0 + budget_s - STUB_MARGIN_S)
+            if STITCH and budget_s - (time.monotonic() - t0) >= STUB_MIN_S:
+                try:
+                    info["stitch"] = stitch.stitch(out, work / "input.kicad_pcb", t0 + budget_s - STUB_MARGIN_S, work)
+                except Exception as e:  # the stitch pass is optional: never lose the routed board to it
+                    info["stitch"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
         else:
             info["legalize"] = "skipped (time)"
     else:
@@ -121,6 +127,9 @@ if __name__ == "__main__":
     if "--no-reroute" in a:
         a.remove("--no-reroute")
         REROUTE = False
+    if "--no-stitch" in a:
+        a.remove("--no-stitch")
+        STITCH = False
     if "--fanout" in a:
         a.remove("--fanout")
         NO_FANOUT = False
