@@ -39,7 +39,8 @@ STOP = ROOT / "STOP"
 LOCK = ROOT / "runs/state/cycle.lock"
 CLAUDE = os.environ.get("PCB_CLAUDE_BIN", "claude")
 DRIVER_FILES = ("registry/tokens.jsonl", "registry/incidents.jsonl", ".beads/", "graphify-out/", "uv.lock")
-IGNORED_OK = ("runs/", ".venv/", "graphify-out/", ".beads/", "STOP", ".claude/settings.local.json")
+IGNORED_OK = ("runs/", ".venv/", "graphify-out/", ".beads/", "STOP", ".claude/settings.local.json",
+              ".beads.gate.lock", ".claude/.cc-writes/", ".pytest_cache/")
 IGNORED_OK_PARTS = ("__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache")
 EXCLUDE = ROOT / ".git/info/exclude"
 SAVED = {}  # content of .git/info/exclude at start, restored after every step
@@ -346,6 +347,7 @@ def run_step(step, cycle_id, args, retry=False, note="", **fields):
             git("checkout", "-q", branch)
             incidents.append(log_incident(cycle_id, role, f"(branch {branch})", "", "switched back"))
         if git("rev-parse", "HEAD").stdout.strip() != base:  # the agent committed: undo, keep the changes
+            git("update-ref", f"refs/agent/{cycle_id}/{step.replace(':', '-')}", "HEAD")  # keep agent hashes reachable
             git("reset", "-q", "--soft", base)
             incidents.append(log_incident(cycle_id, role, "(agent commits)", "", f"soft-reset to {base[:10]}"))
         incidents += enforce(role, cycle_id, base, before)

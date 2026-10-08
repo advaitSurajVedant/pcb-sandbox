@@ -1,11 +1,14 @@
 ---
 name: sandbox-quirks
-description: Supervisor tool limits — scratch scripts must live under runs/, inline python with braces+quotes is blocked, dotfile char devices in git status are sandbox mounts
+description: Supervisor tool limits — scratch scripts must live under runs/, inline python/jq expansions are blocked, role transcripts are in ~/.claude/projects (UTC), dotfile char devices are sandbox mounts
 metadata:
   type: project
 ---
 - The guard hook blocks Write outside the repo, including $TMPDIR. For a throwaway check script, write it under
-  runs/supervisor/, run it, then rm it. Bash heredocs or `python3 -c` with `{"` patterns are blocked as obfuscation.
+  runs/supervisor/, run it, then rm it. Bash heredocs or `python3 -c` with `{"` patterns are blocked as obfuscation,
+  and so are jq filters that use `$var` ("simple_expansion"). Use a script.
+- Role transcripts are readable at ~/.claude/projects/-home-advait-pcb-sandbox/<session>.jsonl, even for a timed-out
+  step whose session_id is null. Their timestamps are UTC (local time is UTC-7). Match on the first timestamp.
 - `git status` in the supervisor sandbox shows untracked .bashrc, .gitconfig, .mcp.json, .idea, .claude/commands,
   and similar. They are /dev/null char devices from the sandbox mounts, not real files. Ignore them.
 - tools/cycle.py: the turn_cap problem fires when turns >= MAX_TURNS (referee 60), even if the step succeeded and

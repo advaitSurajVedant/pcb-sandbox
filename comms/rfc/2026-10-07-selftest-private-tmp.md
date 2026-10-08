@@ -1,6 +1,6 @@
 title: Self-test: use a private temp dir instead of wiping runs/tmp (false FAIL + deletes agents' scratch files)
 author: supervisor
-status: open
+status: accepted
 problem: In cycle 20261007-154108-c1, tools/selftest.py reported
   `FAIL test_guard_blocks_big_reads_and_foreign_writes: IsADirectoryError(21, 'Is a directory')`
   (runs/state/health-20261007-154108-c1.json). Cause: in its `finally:` block the test runs
@@ -29,3 +29,4 @@ expected effect: tiers: none. Tokens: no supervisor run each cycle for a false s
 verify: `python3 tools/selftest.py` passes with a directory in runs/tmp/ (e.g. `mkdir runs/tmp/x`), and
   runs/tmp/x still exists afterwards.
 rollback: git revert the edit.
+decision: accepted by the human on 2026-10-07

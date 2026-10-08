@@ -43,8 +43,8 @@ To change anything outside your area, write an RFC (skill: write-rfc).
   skill: write-playbook (only from a verified run).
 - Experiments: one hypothesis, fixed budget, a run card in registry/runs/ (registry/SCHEMA.md).
 - Only Referee reports count as results; label your own numbers "informational".
-- GPU work: `tools/gpu-run <name> uv run python <script> ...`, then poll `tools/gpu-run --status <id>` in a later
-  turn or session. Never wait on a job inside a turn.
+- GPU work and long suite runs (over 30 min): `tools/gpu-run <name> uv run python <script> ...`, then poll
+  `tools/gpu-run --status <id>` in a later turn or session. Never wait on a job inside a turn.
 
 ## Hard rules
 - Never read or look for test-set boards or their solutions; they live outside this repository on purpose.

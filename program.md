@@ -14,13 +14,16 @@ Only DRC-legal copper counts as a completed connection. Changes to this section 
 
 ## Budgets
 - Per role run: turns lead 40, referee 60, builder 60 (tools/cycle.py); wall clock 90 min.
-- Unattended cycles: 2 per day (read tools/token_report.py before raising it).
+- Unattended cycles: 100 per day (read tools/token_report.py before raising it).
 - GPU: one job at a time (PCB_MAX_GPU_JOBS) until a Trainer role exists.
 - Pause everything: create a file named STOP in the repo root.
 
 ## Needs your approval
 Evaluator releases (eval/VERSION), goal-contract changes, new tools, packages or network sources, data deletion,
 anything under .claude/ or ops/, and every test-suite run.
+
+## Test-set exclusions
+- Do not fetch: PCBWorld D3, PCBench.
 
 ## Current milestone
 M1: trustworthy evaluation (see STATUS.md).

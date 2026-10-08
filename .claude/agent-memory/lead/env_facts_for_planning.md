@@ -8,6 +8,9 @@ Checked 2026-10-07:
 - System KiCad 9.0.8 (no AppImage under ~/opt/kicad). 19 routed KiCad 9 demo boards in /usr/share/kicad/demos/ are a
   local, no-network board source (mostly L3+; ecc83-pp has 9 routable nets and 0 DRC errors).
 - `kicad-cli pcb drc` 9.0.8 has no --refill-zones flag. JSON top keys: violations, unconnected_items, schematic_parity.
+  pcbnew's ZONE_FILLER can refill; eval/kicad_py.py does it only inside import-ses (no standalone op, 2026-10-07).
+- Real GitHub boards (pre-KiCad-8) mostly fail the reference clean_pass gate: stale zone fills (zone_fill
+  integrity, T2<1) and their own DRC errors (T3>0). Expect a low yield.
 - pcbnew Python bindings exist only under /usr/bin/python3; the default python3 is a platformio venv. ADR-0001
   says kicad-cli only, so using the bindings needs an RFC.
 - Sandbox network allowlist: pypi, pytorch, github.com, *.githubusercontent.com. Anything else needs an RFC.

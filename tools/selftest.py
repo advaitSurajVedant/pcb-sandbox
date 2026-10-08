@@ -115,7 +115,7 @@ def test_playbook_lifecycle():
 
 
 def test_guard_blocks_big_reads_and_foreign_writes():
-    tmp = ROOT / "runs/tmp"
+    tmp = ROOT / "runs/tmp/selftest"
     tmp.mkdir(parents=True, exist_ok=True)
     big = tmp / "big.txt"
     big.write_text("\n".join(str(i) for i in range(2000)))
@@ -129,8 +129,7 @@ def test_guard_blocks_big_reads_and_foreign_writes():
         rc, _, err = hook("guard.py", {"tool_name": "Read", "tool_input": {"file_path": str(board)}})
         assert rc == 2 and "board_summary" in err, err
     finally:
-        for p in tmp.glob("*"):
-            p.unlink()
+        shutil.rmtree(tmp, ignore_errors=True)
     w = lambda path, **env: hook("guard.py", {"tool_name": "Write", "tool_input": {"file_path": str(ROOT / path)}}, **env)  # noqa: E731
     assert w("eval/x.py", PCB_ROLE="builder")[0] == 2
     assert w("router/x.py", PCB_ROLE="builder")[0] == 0
@@ -175,8 +174,12 @@ def test_tool_wrappers():
 
 
 # what the driver tests copy from the live repo: code and config, not its data, state or history
-COPY_IGNORE = shutil.ignore_patterns(".git", "runs", ".venv", "graphify-out", ".beads", "data", "docs", "__pycache__",
-                                     "*.pt", "*.ckpt", "STOP", "registry", "scoreboard", "logbook", "comms", "journal")
+_COPY_PATTERNS = shutil.ignore_patterns(".git", "runs", ".venv", "graphify-out", ".beads", "data", "docs", "__pycache__",
+                                        "*.pt", "*.ckpt", "STOP", "registry", "scoreboard", "logbook", "comms", "journal")
+
+
+def COPY_IGNORE(src, names):   # also device files: Claude Code's sandbox masks dotfiles with /dev/null
+    return _COPY_PATTERNS(src, names) | {n for n in names if (Path(src) / n).is_char_device()}
 
 FAKE_CLAUDE = r"""#!/usr/bin/env python3
 import json, subprocess, sys

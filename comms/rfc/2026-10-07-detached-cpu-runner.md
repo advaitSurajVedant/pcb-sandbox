@@ -1,6 +1,6 @@
 title: Let eval runs outlive the session (detached CPU runner for suite runs)
 author: lead
-status: open
+status: accepted
 problem: A Bash background job dies when the role session ends: two Freerouting smoke runs were lost that way
   (comms/handoffs/referee/2026-10-07-pcb-hju.md; dead end "pkill cannot reach background runs"). A Freerouting
   smoke-v1 run takes about 17 min, which fits one 90-min session, but dev.json (pcb-lp6, ~200 boards at 300 s
@@ -19,3 +19,4 @@ expected effect: no tier change. Dev baselines and candidate evaluations become 
 verify: the referee runs null-router on smoke through gpu-run; runs/jobs/<id>/exit_code is 0 after the session
   ended, and its summary.json matches a foreground run (same per-board flags).
 rollback: revert the CLAUDE.md line; referee goes back to foreground runs that fit one session.
+decision: accepted by the human on 2026-10-07

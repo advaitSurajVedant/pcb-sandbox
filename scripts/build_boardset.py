@@ -11,8 +11,11 @@ data/manifests/smoke-candidates-v0.json.   CLI: python3 scripts/build_boardset.p
 """
 from __future__ import annotations
 
+import argparse
 import json
+import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -46,16 +49,65 @@ def slug(p: Path) -> str:
     return p.stem.replace(" ", "_")
 
 
-def process(p: Path) -> tuple[dict | None, str | None]:
-    bid = slug(p)
+SPDX_PATTERNS = [  # (regex on license text, spdx id); first match wins
+    (r"GNU AFFERO GENERAL PUBLIC LICENSE", "AGPL-3.0"), (r"GNU LESSER GENERAL PUBLIC LICENSE", "LGPL"),
+    (r"GNU GENERAL PUBLIC LICENSE\s+Version 3", "GPL-3.0"), (r"GNU GENERAL PUBLIC LICENSE\s+Version 2", "GPL-2.0"),
+    (r"CERN Open Hardware (Licence|License) Version 2 - Strongly", "CERN-OHL-S-2.0"),
+    (r"CERN Open Hardware (Licence|License) Version 2 - Weakly", "CERN-OHL-W-2.0"),
+    (r"CERN Open Hardware (Licence|License) Version 2 - Permissive", "CERN-OHL-P-2.0"),
+    (r"CERN Open Hardware", "CERN-OHL"), (r"Apache License\s+Version 2", "Apache-2.0"),
+    (r"Attribution-ShareAlike 4\.0", "CC-BY-SA-4.0"), (r"Attribution 4\.0", "CC-BY-4.0"),
+    (r"Permission is hereby granted, free of charge", "MIT"),
+    (r"Redistribution and use in source and binary forms", "BSD"), (r"Mozilla Public License", "MPL-2.0"),
+]
+
+
+def repo_license(repo: Path) -> str | None:
+    for f in sorted(repo.iterdir()):
+        if f.is_file() and re.match(r"(licen[sc]e|copying)", f.name, re.I):
+            txt = f.read_text(errors="replace")[:20000]
+            for rx, spdx in SPDX_PATTERNS:
+                if re.search(rx, txt, re.I):
+                    return spdx
+    return None
+
+
+def git_head(repo: Path) -> str:
+    return subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+
+
+def upgrade(p: Path, dst: Path, refill: bool = False) -> Path | None:
+    """Save an older-format board as KiCad 9 via pcbnew (scripts/pcb_resave.py); None on failure."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        r = subprocess.run(["/usr/bin/python3", str(ROOT / "scripts" / "pcb_resave.py"), str(p), str(dst)] + (["--refill"] if refill else []),
+                           capture_output=True, text=True, timeout=150)
+    except subprocess.TimeoutExpired:
+        return None
+    return dst if r.returncode == 0 and dst.exists() else None
+
+
+def process(p: Path, bid: str | None = None, meta: dict | None = None) -> tuple[dict | None, str | None]:
+    bid = bid or slug(p)
     if bid in DUPLICATES:
         return None, "duplicate: " + DUPLICATES[bid]
     if p.stat().st_size > MAX_BYTES:
         return None, f"too large ({p.stat().st_size // 10**6} MB): stress suite"
     try:
         ref_tree = sexpr.parse_file(p)
+        if meta and (meta.get("refill") or not sexpr.find(ref_tree, "generator_version")):
+            raise ValueError("resave requested" if meta.get("refill") else "pre-KiCad-8 format")
     except Exception as e:
-        return None, f"unparseable: {str(e)[:80]}"
+        if not meta:
+            return None, f"unparseable: {str(e)[:80]}"
+        up = upgrade(p, ROOT / "runs" / "tmp" / "_upgraded" / (bid + ".kicad_pcb"), bool(meta.get("refill")))
+        if not up:
+            return None, f"unparseable and kicad-cli upgrade failed: {str(e)[:60]}"
+        try:
+            ref_tree = sexpr.parse_file(up)
+        except Exception as e2:
+            return None, f"unparseable after upgrade: {str(e2)[:80]}"
+        p = up
     d = OUT / bid
     if d.exists():
         shutil.rmtree(d)
@@ -63,9 +115,10 @@ def process(p: Path) -> tuple[dict | None, str | None]:
     ref, inp = d / "reference.kicad_pcb", d / "input.kicad_pcb"
     shutil.copyfile(p, ref)
     for ext in EXTS:
-        if p.with_suffix(ext).exists():
-            shutil.copyfile(p.with_suffix(ext), ref.with_suffix(ext))
-            shutil.copyfile(p.with_suffix(ext), inp.with_suffix(ext))
+        src = (meta or {}).get("orig", p).with_suffix(ext)
+        if src.exists():
+            shutil.copyfile(src, ref.with_suffix(ext))
+            shutil.copyfile(src, inp.with_suffix(ext))
     strip_board(ref, inp)
     st = build.stats(sexpr.parse_file(inp))
     reasons = []
@@ -96,7 +149,63 @@ def process(p: Path) -> tuple[dict | None, str | None]:
            "sha256_input": build.sha256(inp), "sha256_reference": build.sha256(ref),
            "copper_layers": st["copper_layers"], "routable_nets": st["nets"], "pads": st["pads"],
            "level": level_of(st), "family": p.parent.name if p.parent != DEMOS else bid}
+    if meta:
+        row.update(source_url=meta["source_url"], license=meta["license"], family=meta["family"])
     return row, None
+
+
+def main_github(src: Path, per_repo: int = 3, cap: int = 25, tries: int = 10) -> dict:
+    """Boards from shallow clones under src/<owner>__<repo>. Appends to data/manifest.jsonl (replacing github rows)."""
+    mp = ROOT / "data" / "manifest.jsonl"
+    old = [json.loads(ln) for ln in mp.read_text().splitlines()] if mp.exists() else []
+    old = [r for r in old if not r["family"].startswith("github:")]
+    seen = {r["sha256_reference"] for r in old}
+    rows, skipped, repos = [], [], {}
+    for repo in sorted(d for d in src.iterdir() if d.is_dir() and "__" in d.name and not d.name.startswith("_")):
+        owner, name = repo.name.split("__", 1)
+        fam = f"github:{owner}/{name}"
+        lic = repo_license(repo)
+        pcbs = sorted(repo.rglob("*.kicad_pcb"), key=lambda q: q.stat().st_size)
+        if not pcbs:
+            continue
+        if not lic:
+            skipped.append({"id": fam, "reason": "no open license file recognised"})
+            continue
+        meta = {"license": lic, "family": fam, "source_url": f"https://github.com/{owner}/{name}@{git_head(repo)}"}
+        got = n = 0
+        for p in pcbs:
+            if got >= per_repo or n >= tries or len(rows) >= cap:
+                break
+            if p.stat().st_size < 20_000:
+                skipped.append({"id": f"{fam}:{p.name}", "reason": "under 20 KB (trivial)"})
+                continue
+            n += 1
+            bid = f"{owner}__{name}__{slug(p)}"[:80]
+            row, why = process(p, bid, dict(meta, orig=p))
+            if not row and why and ("zone_fill" in why or "clean_pass" in why):  # stale fills: refill with pcbnew, retry
+                row, why2 = process(p, bid, dict(meta, orig=p, refill=True))
+                why = why if row else f"{why} | after zone refill: {why2}"[:300]
+            if row and row["sha256_reference"] in seen:
+                shutil.rmtree(OUT / bid, ignore_errors=True)
+                row, why = None, "duplicate sha256"
+            if row:
+                rows.append(row)
+                seen.add(row["sha256_reference"])
+                got += 1
+            else:
+                skipped.append({"id": f"{fam}:{p.relative_to(repo)}", "reason": why})
+        if got:
+            repos[fam] = {"license": lic, "boards": got}
+    mp.write_text("".join(json.dumps(r) + "\n" for r in old + rows))
+    lv: dict[str, int] = {}
+    for r in rows:
+        lv[r["level"]] = lv.get(r["level"], 0) + 1
+    md = ROOT / "data" / "manifests"
+    md.mkdir(exist_ok=True)
+    (md / "github-v0.json").write_text(json.dumps({"name": "github-v0", "ids": [r["id"] for r in rows],
+                                                   "repos": repos, "levels": lv}, indent=1) + "\n")
+    (md / "github-v0-skipped.json").write_text(json.dumps(skipped, indent=1) + "\n")
+    return {"boards": len(rows), "repos": len(repos), "skipped": len(skipped), "levels": lv}
 
 
 def main(demos: Path = DEMOS) -> dict:
@@ -109,7 +218,7 @@ def main(demos: Path = DEMOS) -> dict:
             skipped.append({"id": slug(p), "reason": why})
     (ROOT / "data").mkdir(exist_ok=True)
     mp = ROOT / "data" / "manifest.jsonl"
-    keep = [json.loads(ln) for ln in mp.read_text().splitlines() if '"synth-planted-v0"' in ln] if mp.exists() else []
+    keep = [r for r in map(json.loads, mp.read_text().splitlines()) if r["source_url"].startswith("file://") is False] if mp.exists() else []
     # generated rows come from scripts/synth/planted.py and are preserved
     mp.write_text("".join(json.dumps(r) + "\n" for r in rows + keep))
     (ROOT / "data" / "manifests").mkdir(exist_ok=True)
@@ -125,4 +234,7 @@ def main(demos: Path = DEMOS) -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(main()))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", type=Path, help="dir of shallow git clones named <owner>__<repo> (GitHub mode)")
+    a = ap.parse_args()
+    print(json.dumps(main_github(a.source.resolve()) if a.source else main()))
