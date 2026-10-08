@@ -178,6 +178,8 @@ metadata:
   run_suite.py has no --out flag: the "own id" is the spec copy runs/builder/fr-keepout-wip.json (id fr-keepout-wip).
 - `bd ready --claim` ignores priority (pcb-8a7 got P2 first), so set referee order with priorities plus STATUS Next.
   The bash hook blocks `$(...)`/`$var`: run bd create, then bd dep add, as separate calls.
+- The builder can stack versions before the referee scores (v14 -> v15 in one cycle). Retarget the open scoring
+  bead to the newest version that contains the older one: one dev job instead of two.
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
