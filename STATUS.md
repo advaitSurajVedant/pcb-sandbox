@@ -47,10 +47,13 @@ report. eval/ == e31730f.
 - One runner slot; a busy slot exits 75. Launch gpu-run bare. One scoring run per referee step.
 - The lead is the costliest role. Keep reviews short. pcb-zwy scripts the compare.
 
-## Next
-- [referee] pcb-7ze (P2): publish job fr-smoke-e2-20261008-101000 only (exit 0); no relaunch. Then pcb-zwy.
-- [builder] PLAN choice: a dev-board fix gives the 4th win needed to promote, video does not. Candidates:
-  pi-interface clear_starved keeping routed copper (.6, 17 s/board) and view_screen (.933). Either ships on top
-  of v15. Consider pausing pcb-0s5 after its -mt check.
-- [builder] pcb-0s5 (in_progress, resume by id): -mt 4 on video, 2 repeats, with unrouted and DRC compared.
-- [human] pcb-dsb RFC: condition 3 rule (A) and/or dev-v2 (B).
+## Next (PLAN c20261008-114158)
+- The human accepted pcb-dsb with no pick; read as A then B (ADR-0006). A is an eval/ change, so it needs a
+  new release; e2 rules stay in force until then.
+- [referee] 1. pcb-7ze (P1): publish job fr-smoke-e2-20261008-101000 only; no relaunch. 2. pcb-alb (P1, blocked
+  by 7ze): write rule A in compare.py decide() + PROTOCOL §6 + tests; informational recompare (v15 vs v13 should
+  promote, other decisions unchanged); no VERSION/RELEASES/champions edits. pcb-zwy after.
+- [builder] pcb-0s5 (P1, reopened, gate open): -mt 4 on video x2 + coldfire, unconnected/T1/T3 vs v13; ship v16.
+- [lead] REVIEW: once pcb-alb lands, file the release RFC (name e3, approved tree = that commit, may stored e2
+  rows be reused). Then plan the release bead (RELEASES line, v15 promote, smoke champion) and B data beads.
+- [human] Confirm pcb-dsb covers B (dev-v2) too; release RFC for A follows this cycle.

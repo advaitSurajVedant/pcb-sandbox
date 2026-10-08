@@ -185,6 +185,12 @@ metadata:
 - Before planning optimization on a board, check that the board is in the promoting suite (dev). Smoke-only
   boards (video, coldfire) cannot promote. On dev-v1 (n 97), with 0 losses a candidate needs >= 4 T0-T3 wins
   ((1-k/97)^97 < .025). Stack wins against the unchanged champion (2026-10-08, pcb-p23, RFC dev-saturation-cond3).
+  The human accepted that RFC (rule A: >= 1 T0..T3 win, 0 losses) but it counts only once released (ADR-0006).
+- An accepted RFC that changes eval/ is NOT a release: eval/VERSION is human-owned and PROTOCOL says every change
+  bumps the version. Flow: referee writes it (no VERSION/RELEASES edits) -> lead files a release RFC in REVIEW
+  with the step commit -> human sets VERSION -> referee adds RELEASES line. Order publishes under the old release
+  BEFORE the eval/ edit (bd dep). When the human accepts a multi-option RFC with no pick, record the reading in
+  the ADR and ask for confirmation with a [human] line in STATUS Next.
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
