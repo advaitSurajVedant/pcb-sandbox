@@ -1,0 +1,31 @@
+{
+ "run_id": "2026-10-08-builder-spread-v4-01",
+ "role": "builder",
+ "task": "pcb-sn6",
+ "hypothesis": "Single-seed T2 of fr-keepout v4 on the two job_timeout boards has a run-to-run spread; measure it with 3 identical repeats.",
+ "commit": "HEAD (no router/ changes)",
+ "config": {"router": "fr-keepout v4", "evaluator": "HEAD eval, --skip-gate, informational"},
+ "dataset": "smoke-v1 subset: kit-dev-coldfire, video",
+ "seeds": [0, 0, 0],
+ "budget": {"wall_s": 1800, "gpu_h": 0},
+ "used": {"wall_s": 1600, "gpu_h": 0},
+ "outputs": ["runs/builder/spread-v4/summary.json", "runs/builder/spread-v4/rep1..3", "scripts/spread_v4.py"],
+ "informational_metrics": {
+  "kit-dev-coldfire T2 (rep1,2,3)": [0.7697, 0.7659, 0.7659],
+  "kit-dev-coldfire T2 min/mean/max": [0.7659, 0.7672, 0.7697],
+  "kit-dev-coldfire T3": [7, 7, 7],
+  "kit-dev-coldfire vias": [179, 177, 177],
+  "kit-dev-coldfire fr unrouted": [114, 116, 116],
+  "kit-dev-coldfire legalize deleted (3 passes each)": [128, 136, 136],
+  "kit-dev-coldfire runtime_s": [215.7, 216.1, 216.1],
+  "video T2 (rep1,2,3)": [0.3786, 0.3786, 0.3786],
+  "video T2 min/mean/max": [0.3786, 0.3786, 0.3786],
+  "video T3": [199, 199, 199],
+  "video vias": [155, 155, 155],
+  "video fr unrouted": [898, 898, 898],
+  "video legalize deleted": [986, 986, 982],
+  "video runtime_s": [225.5, 225.4, 225.4]
+ },
+ "notes": "Both boards end with 'Auto-routing stage completed with timeout' in Freerouting (job_timeout 203 s) in all 6 runs. Coldfire spends ~100 s in 17 fanout passes, then auto-routing pass 1 is cut by the timeout (482 unrouted nets at start). Video: fanout pass 1 alone takes ~150 s, so Freerouting never completes an auto-routing pass (1345 nets at start). Output is therefore the fanout result plus whatever the cut-off pass left. Spread is tiny (coldfire 0.004, video 0); the earlier builder .566 vs referee .770 on v3 is NOT explained by run-to-run noise at this load, more likely machine load or the v3-vs-v4 keepout difference. Suggestion only: a max-passes setting would not help, because no auto-routing pass completes; passes are not the unit of variation, wall clock is. If repeatability matters, a lower-variance cap would be on fanout (skip or limit it) or a larger job_timeout. A concurrent-load run could still widen the spread (these ran alone).",
+ "status": "done"
+}
