@@ -25,16 +25,21 @@
   "dev-v1": {
    "suite": "dev",
    "suite_sha256": "47165fa1a8b1dbde336e5ff46840f6aeda6ed6e697cbe6e5160bb21081ee605f",
-   "champion": "null-router",
-   "champion_spec": "eval/baselines/null.json",
-   "champion_results": "scoreboard/baselines/null-router-dev-v1.json",
+   "champion": "fr-keepout@v13",
+   "champion_spec": "router/candidates/fr-keepout.json at d273784 (spec version 13)",
+   "champion_router_commit": "d273784",
+   "champion_results": "scoreboard/baselines/fr-keepout-v13-dev-v1.json",
+   "champion_run": "runs/eval/fr-keepout@v13/dev/summary.json",
    "champion_evaluator": "e2",
+   "decided_by": "scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v13.json (promote vs null-router, 97-0-0) and scoreboard/reports/2026-10-08-smoke-v1-fr-keepout-v13.json (inconclusive vs null-router, 14-0-0: smoke did not reject), PROTOCOL §6/§8, pcb-8a7",
+   "previous_champion": {"champion": "null-router", "champion_spec": "eval/baselines/null.json",
+                         "champion_results": "scoreboard/baselines/null-router-dev-v1.json", "since": "2026-10-08"},
    "reference_baseline": "freerouting-2.4.1",
    "reference_spec": "eval/baselines/freerouting.json",
    "reference_results": "scoreboard/baselines/freerouting-2.4.1-dev-v1.json",
    "reference_evaluator": "e2",
    "since": "2026-10-08",
-   "note": "promotion suite (PROTOCOL §6). Informational synth vs GitHub split: scoreboard/baselines/<id>-dev-v1.split.json. reference_results exists once the detached Freerouting dev job (fr-dev-e2-20261008-082318) is published"
+   "note": "promotion suite (PROTOCOL §6). The champion id is fr-keepout@v13, not fr-keepout, so the next fr-keepout run cannot overwrite the champion rows: report_candidate.py reads runs/eval/<champion>/<suite>/summary.json, and champion_run was rebuilt from champion_results with the same sha256 (runs/referee/rebuild_summary.py). Informational synth vs GitHub split: scoreboard/baselines/<id>-dev-v1.split.json"
   }
  }
 }
