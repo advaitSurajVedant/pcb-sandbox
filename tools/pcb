@@ -18,6 +18,8 @@ case "$(head -c 8192 "$0" 2> /dev/null | tr -dc '\r' | head -c 1)" in ?*) _t="${
 #   pcb inbox           answer the agents' requests (packages, the evaluator release, setting changes)
 #   pcb chat [role]     talk to Claude yourself, or as lead/builder/referee/supervisor; committed at the end
 #   pcb report          logbook summary (logbook/RUN_HISTORY.md, logbook/FAILURES.md)
+#   pcb dash [stop]     the live dashboard in your browser: the board being routed, scores per router version,
+#                       cycles, usage, and the agents' requests with approve/answer/reject buttons
 #   pcb log             the full run log
 #
 # A cycle: lead plans, builder works, referee checks, lead reviews (tools/cycle.py). Every step is committed;
@@ -29,6 +31,7 @@ case "$(head -c 8192 "$0" 2> /dev/null | tr -dc '\r' | head -c 1)" in ?*) _t="${
 set -uo pipefail
 
 KIT_VERSION=5
+RUNSH_REV="5.1"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -55,6 +58,7 @@ STATE="${XDG_STATE_HOME:-$HOME/.local/state}/pcb"   # outside the repo, where ag
 SETUP_LOG="$HOME/pcb-setup.log"
 TMUX_CMD=(tmux -L "${PCB_TMUX_SOCKET:-pcb}")       # its own tmux server, separate from your sessions
 SESSION="pcb-run"
+DASH_SESSION="pcb-dash"
 LOG="$ROOT/runs/logs/pcb-run.log"
 LOCK="$ROOT/runs/state/cycle.lock"                 # held by tools/cycle.py while a cycle runs
 PCBLOCK="$STATE/pcb.lock"                          # flock: one of {cycle, chat, applying answers} at a time
@@ -796,11 +800,30 @@ enable_rocm_index() {   # PyPI's torch wheels are CUDA builds; on AMD, pyproject
 }
 wants_torch() { local re=' (torch|torchvision|torchaudio)([ =<>!~[]|$)'; [[ " $* " =~ $re ]]; }
 apply_decisions() {   # carry out answered requests and commit them; only while no cycle runs
-  local d f decision action reason msg ids id
+  local d f decision action reason msg ids id note
   for d in "$STATE"/decisions/*.env; do
     [[ -e "$d" ]] || continue
     if busy; then say "A cycle is running: your answers are saved and get applied when it's idle."; return 0; fi
     f="$(dget "$d" file)"; decision="$(dget "$d" decision)"; action="$(dget "$d" action)"; reason="$(dget "$d" reason)"
+    if [[ "$f" != bd:* && ! -f "$ROOT/$f" ]]; then mv "$d" "$STATE/done/"; continue; fi
+    note=""
+    if [[ "$decision" == accepted || "$action" == claude ]]; then   # what an approval (or an applied answer) does
+      case "$action" in
+        release:e[0-9]*) printf '%s\n' "${action#release:}" > "$ROOT/eval/VERSION"; note="eval/VERSION = ${action#release:}" ;;
+        uv:*)
+          local -a pk; read -r -a pk <<< "${action#uv:}"
+          if wants_torch "${pk[@]}" && amd_gpu; then enable_rocm_index "${pk[@]}"; fi
+          if (cd "$ROOT" && uv add "${pk[@]}"); then note="uv add ${pk[*]}"
+          else
+            warn "uv add ${pk[*]} failed, so $f stays open; answer it again in pcb inbox or the dashboard."
+            g checkout -q -- pyproject.toml uv.lock 2> /dev/null; event request key "$f" result "uv add failed"; rm -f "$d"; continue
+          fi ;;
+        claude)
+          if apply_headless "$( [[ "$f" == bd:* ]] && printf '%s' "$f" || printf '%s' "$ROOT/$f")" "$reason"; then note="change applied by Claude"
+          else rm -f "$d"; continue; fi ;;
+        applied) note="change applied" ;;
+      esac
+    fi
     if [[ "$f" == bd:* ]]; then   # a request that lives only in beads: close it with your decision
       id="${f#bd:}"
       case "$decision" in
@@ -808,29 +831,15 @@ apply_decisions() {   # carry out answered requests and commit them; only while 
         answered) msg="human answer: $reason" ;;
         *) msg="rejected by the human${reason:+: $reason}" ;;
       esac
-      [[ "$action" == applied ]] && msg+=" (change applied)"
+      [[ -n "$note" ]] && msg+=" ($note)"
       (cd "$ROOT" && bd close "$id" -r "$msg" > /dev/null 2>&1) || warn "couldn't close $id in beads"
       commit_human "request $id: $msg"
       event request id "$id" decision "$decision" result "$msg"
       mv "$d" "$STATE/done/"; say "  $id: $msg"; continue
     fi
-    if [[ ! -f "$ROOT/$f" ]]; then mv "$d" "$STATE/done/"; continue; fi
     msg="$decision"
     [[ "$decision" == answered ]] && msg="answered: $reason"
-    if [[ "$decision" == accepted ]]; then
-      case "$action" in
-        release:*) printf '%s\n' "${action#release:}" > "$ROOT/eval/VERSION"; msg="accepted: eval/VERSION = ${action#release:}" ;;
-        uv:*)
-          local -a pk; read -r -a pk <<< "${action#uv:}"
-          if wants_torch "${pk[@]}" && amd_gpu; then enable_rocm_index "${pk[@]}"; fi
-          if (cd "$ROOT" && uv add "${pk[@]}"); then msg="accepted: uv add ${pk[*]}"
-          else
-            warn "uv add ${pk[*]} failed, so $f stays open; answer it again in pcb inbox."
-            g checkout -q -- pyproject.toml uv.lock 2> /dev/null; rm -f "$d"; continue
-          fi ;;
-        applied) msg="accepted and applied" ;;
-      esac
-    fi
+    [[ -n "$note" ]] && msg+=" ($note)"
     sed -i -E "s/^[[:space:]*_>#-]*status[*_]*[[:space:]]*:[[:space:]*_]*(open|proposed|pending|awaiting|new)\b.*/status: $decision/I" "$ROOT/$f"
     printf 'decision: %s by the human on %s%s\n' "$decision" "$(date +%F)" "${reason:+ ($reason)}" >> "$ROOT/$f"
     ids="$(bd_open | jq -r --arg f "$(basename "$f")" \
@@ -848,12 +857,65 @@ apply_if_idle() {
   drop_lock
   logbook_refresh "requests answered"
 }
-packages_in() {   # package specs from a "uv add ..." line in a request; empty if anything looks unusual
+packages_in() {   # packages_in <file, or - for stdin>: package specs from a "uv add ..." line; empty if anything looks unusual
   local line tok out=() re='^[A-Za-z0-9][A-Za-z0-9._-]*(\[[A-Za-z0-9._,-]+\])?(((==|>=|<=|~=|!=|>|<)[A-Za-z0-9.*+!-]+),?)*$'
   line="$(grep -m1 -oE 'uv add [^`;&|$()]*' "$1" | sed 's/^uv add *//')"
   [[ -n "$line" ]] || return 0
   for tok in $line; do [[ "$tok" =~ $re ]] || return 0; out+=("$tok"); done
   printf '%s' "${out[*]}"
+}
+release_in() {   # stdin: a request's text. Prints the evaluator release it proposes (the highest eN it names), if any
+  local text cur rel
+  text="$(cat)"
+  grep -qiE 'eval/VERSION|evaluator release' <<< "$text" || return 0
+  rel="$(grep -oE '\be[0-9]+\b' <<< "$text" | sed 's/^e//' | sort -n | tail -n 1)"
+  [[ -n "$rel" ]] || return 0
+  cur="$(tr -d '[:space:]' < "$ROOT/eval/VERSION" 2> /dev/null)"; cur="${cur#e}"
+  if [[ "$cur" =~ ^[0-9]+$ ]] && (( 10#$rel <= 10#$cur )); then return 0; fi   # the release in force, or an older one
+  printf 'e%s' "$rel"
+}
+req_text() {   # req_text <rfc file or bd:<id>>: the request as the agents wrote it
+  if [[ "$1" == bd:* ]]; then (cd "$ROOT" && bd show "${1#bd:}" 2> /dev/null); else cat "$1" 2> /dev/null; fi
+}
+req_kind() {   # req_kind <rfc file or bd:<id>>: "release eN", "uv <packages>", "change" (files only you can change) or "decide"
+  local text rel pk
+  text="$(req_text "$1")"
+  rel="$(release_in <<< "$text")"
+  if [[ -n "$rel" ]]; then echo "release $rel"; return; fi
+  pk="$(packages_in - <<< "$text")"
+  if [[ -n "$pk" ]]; then echo "uv $pk"; return; fi
+  if grep -qiE 'program\.md|CLAUDE\.md|START_HERE|pyproject|\.claude/|tools/|ops/|allowedDomains|git (update-ref|config)' <<< "$text"
+  then echo change; else echo decide; fi
+}
+apply_headless() {   # apply_headless <rfc file or bd:<id>> [answer]: a headless Claude session makes an approved change
+  local f="$1" answer="${2:-}" key where out res
+  key="${f#"$ROOT"/}"
+  if [[ "$f" == bd:* ]]; then where="in beads task ${f#bd:} (bd show ${f#bd:} prints it)"; else where="in $key"; fi
+  if [[ -n "$(g status --porcelain)" ]]; then stash_leftovers "before applying $key" || return 1; fi
+  say "  Claude is making the change you approved ($key)..."
+  out="$(cd "$ROOT" && timeout 1800 env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u PCB_ROLE "$CLAUDE" -p \
+    "The human approved the request $where${answer:+, with this answer: $answer}. Make exactly the change it proposes${answer:+, as the answer says} (if it offers options and the answer doesn't pick one, its recommended option), in the files it names, and nothing else. Don't commit, push or use the network. Then run: make test. End your reply with the word APPLIED if you made the whole change, or INCOMPLETE and the reason if you couldn't." \
+    --output-format json --permission-mode acceptEdits --max-turns 40 < /dev/null 2>&1)"
+  res="$(jq -r '.result // ""' <<< "$out" 2> /dev/null | tail -c 400)"
+  if [[ -z "$(g status --porcelain)" ]]; then
+    warn "  Claude made no change for $key, so it stays open (pcb inbox applies it with you watching)."
+    event request key "$key" result "not applied: Claude changed nothing" detail "${res:-$(printf '%s' "$out" | tail -c 300)}"
+    return 1
+  fi
+  if [[ "$res" != *APPLIED* || "$res" == *INCOMPLETE* ]]; then
+    g stash push -u -q -m "pcb: partial change for $key (Claude couldn't finish it)" || true
+    warn "  Claude couldn't make the whole change for $key, so its edits were set aside (git stash list); it stays open."
+    event request key "$key" result "not applied: incomplete; set aside in git stash" detail "$res"
+    return 1
+  fi
+  if (cd "$ROOT" && make -s test > "$STATE/apply-test.log" 2>&1); then
+    say "  changed: $(g status --porcelain | cut -c4- | head -n 8 | tr '\n' ' ')"
+    return 0
+  fi
+  g stash push -u -q -m "pcb: approved change for $key that failed make test" || true
+  warn "  The change made the self-tests fail, so it was set aside (git stash list); $key stays open."
+  event request key "$key" result "not applied: make test failed; set aside in git stash"
+  return 1
 }
 apply_manual() {   # apply_manual <key> <where Claude finds it> [decision] [answer]: Claude makes the change, tests run
   local f="$1" where="$2" decision="${3:-accepted}" answer="${4:-}"
@@ -939,7 +1001,7 @@ cmd_status() {
   cd "$ROOT" || exit 1
   local st="" when="" n req f lead_only=0 counts="" r
   [[ -f "$STATE/loop.state" ]] && IFS=$'\t' read -r when st < "$STATE/loop.state"
-  bold "PCB sandbox  $ROOT  (kit $(grep -m1 -oE 'kit-version: [0-9]+' START_HERE.md 2> /dev/null | grep -oE '[0-9]+' || echo '?'))"
+  bold "PCB sandbox  $ROOT  (kit $(grep -m1 -oE 'kit-version: [0-9]+' START_HERE.md 2> /dev/null | grep -oE '[0-9]+' || echo '?'), pcb $RUNSH_REV)"
   if busy; then srow run "running: $(current_step)   (pcb watch)"
   elif loop_alive; then srow run "on, ${st:-between steps}${when:+ (since ${when:5:11})}"
   elif [[ "$st" == paused* ]]; then srow run "${R}${st}${O}   (${when:5:11}; fix it, then pcb start)"
@@ -971,6 +1033,8 @@ cmd_status() {
   if [[ -f eval/VERSION ]]; then srow evaluator "release $(cat eval/VERSION): scores count"
   else srow evaluator "no release yet: scores don't count until you approve one (it arrives as a request)"; fi
   srow logbook "logbook/RUN_HISTORY.md (every step and commit), logbook/FAILURES.md   (pcb report)"
+  if dash_alive; then srow dashboard "$(dash_url_main)   (pcb dash for all links)"
+  else srow dashboard "off   (pcb dash starts it)"; fi
   if (( req )); then say "  next: pcb inbox"
   elif busy || loop_alive; then say "  next: nothing needed. pcb watch for the live view"
   elif [[ "$st" == paused* ]]; then say "  next: read logbook/FAILURES.md and the newest comms/ops/ report, fix the cause, then pcb start"
@@ -1006,6 +1070,7 @@ cmd_start() {   # pcb start [N]
   say "A cycle: the lead plans, the builder works, the referee checks, the lead reviews; the supervisor steps in"
   say "after a cycle with problems. Every step is committed and logged in logbook/."
   say "It keeps running when you close SSH.  Check in: pcb    Live view: pcb watch    Requests: pcb inbox    Stop: pcb stop"
+  if ! dash_alive; then say; ( cmd_dash start ) || warn "The dashboard didn't start; pcb dash shows why."; fi
 }
 
 nap() { local i; for ((i = 0; i < $1; i += 60)); do [[ -f "$ROOT/STOP" ]] && return 0; sleep 60; done; }
@@ -1142,7 +1207,7 @@ cmd_inbox() {
     sed -n '1,40p' "$f" | sed 's/^/  | /'
     (( $(wc -l < "$f") > 40 )) && say "  | ...  ([v] shows the rest)"
     kind=manual; detail=""
-    rel=""; grep -qiE 'eval/VERSION|evaluator release' "$f" && rel="$(grep -oE '\be[0-9]+\b' "$f" | head -n 1)"
+    rel="$(release_in < "$f")"
     pk="$(packages_in "$f")"
     if [[ -n "$rel" ]]; then kind=release; detail="$rel"
       say "  Approve = eval/VERSION becomes $rel: the evaluator is released and its scores count from now on."
@@ -1248,6 +1313,106 @@ cmd_report() {
   awk 'NR > 5' "$dir/FAILURES.md" | head -n 10
 }
 
+# ------------------------------------------------------------------ the dashboard and its two helpers
+cmd_requests_json() {   # the open requests as JSON, for the dashboard
+  cd "$ROOT" || exit 1
+  collect_requests
+  local i k kind detail
+  for i in "${!REQ_KEY[@]}"; do
+    k="${REQ_KEY[$i]}"
+    kind="$(req_kind "$k")"; detail=""
+    [[ "$kind" == *" "* ]] && { detail="${kind#* }"; kind="${kind%% *}"; }
+    jq -cn --arg key "${k#"$ROOT"/}" --arg title "${REQ_TITLE[$i]}" --arg human "${REQ_HUMAN[$i]}" --arg kind "$kind" \
+          --arg detail "$detail" '{key: $key, title: $title, human: ($human == "1"), kind: $kind, detail: $detail}'
+  done | jq -cs .
+}
+
+cmd_decide() {   # pcb decide <key> <accepted|rejected|answered|cancel> [action] [text]: what the dashboard sends
+  cd "$ROOT" || exit 1
+  local key="${1:-}" decision="${2:-}" action="${3:-}" text="${4:-}" k f="" tok
+  [[ "$decision" =~ ^(accepted|rejected|answered|cancel)$ ]] || die "usage: pcb decide <request> <accepted|rejected|answered|cancel> [action] [text]"
+  collect_requests
+  for k in "${REQ_KEY[@]}"; do [[ "${k#"$ROOT"/}" == "$key" ]] && f="$k"; done
+  [[ -n "$f" ]] || die "$key isn't an open request (already answered?)"
+  if [[ "$decision" == cancel ]]; then
+    rm -f "$STATE/decisions/$(basename "$f").env" && say "cancelled: $key"; return 0
+  fi
+  case "$action" in
+    ""|claude) ;;
+    release:e[0-9]*) [[ "$action" =~ ^release:e[0-9]+$ ]] || die "bad release: $action" ;;
+    uv:*) local re='^[A-Za-z0-9][A-Za-z0-9._-]*(\[[A-Za-z0-9._,-]+\])?(((==|>=|<=|~=|!=|>|<)[A-Za-z0-9.*+!-]+),?)*$'
+          for tok in ${action#uv:}; do [[ "$tok" =~ $re ]] || die "bad package spec: $tok"; done ;;
+    *) die "unknown action: $action" ;;
+  esac
+  if [[ "$decision" == rejected || ( "$decision" == answered && "$action" != claude ) ]]; then action=""; fi
+  record "$f" "$decision" "$action" "$text"
+  event request_queued key "$key" decision "$decision" action "$action" via dashboard
+  say "queued: $decision $key${action:+ ($action)}"
+  apply_if_idle
+}
+
+dash_alive() { "${TMUX_CMD[@]}" has-session -t "=$DASH_SESSION" 2> /dev/null; }
+dash_host() {   # this PC's Tailscale name (MagicDNS), or its Tailscale address
+  local n
+  n="$(tailscale status --json 2> /dev/null | jq -r '.Self.DNSName // empty' 2> /dev/null)"; n="${n%.}"
+  if [[ -n "$n" ]]; then printf '%s' "${n%%.*}"; else tailscale ip -4 2> /dev/null | head -n 1; fi
+}
+dash_url_main() {
+  local port tok host
+  port="$(cat "$STATE/dash/port" 2> /dev/null || echo 8765)"; tok="$(cat "$STATE/dash/token" 2> /dev/null)"
+  host="$(dash_host)"
+  printf 'http://%s:%s/?t=%s' "${host:-127.0.0.1}" "$port" "$tok"
+}
+dash_urls() {
+  local port tok host ip
+  port="$(cat "$STATE/dash/port" 2> /dev/null || echo 8765)"; tok="$(cat "$STATE/dash/token" 2> /dev/null)"
+  host="$(dash_host)"; ip="$(tailscale ip -4 2> /dev/null | head -n 1)"
+  bold "Dashboard: it keeps running in the background (pcb dash stop ends it)"
+  if [[ -n "$ip" ]]; then
+    say "  laptop or phone (Tailscale): http://${host:-$ip}:$port/?t=$tok"
+    [[ -n "$host" && "$host" != "$ip" ]] && say "                    or by address: http://$ip:$port/?t=$tok"
+  fi
+  say "  on this PC:                  http://127.0.0.1:$port/?t=$tok"
+  say "  over SSH instead:            ssh -L $port:127.0.0.1:$port $USER@<this PC>, then http://localhost:$port/?t=$tok"
+  say "  The ?t=... part is the key; keep the link to yourself."
+}
+cmd_dash() {   # pcb dash [start|stop|url]
+  local sub="${1:-start}" dir="$STATE/dash" port="${PCB_DASH_PORT:-8765}" binds ip
+  case "$sub" in
+    stop) if dash_alive; then "${TMUX_CMD[@]}" kill-session -t "=$DASH_SESSION"; say "Dashboard stopped."; else say "The dashboard isn't running."; fi; return 0 ;;
+    url) if dash_alive; then dash_urls; else say "The dashboard isn't running (pcb dash starts it)."; fi; return 0 ;;
+    start|"") ;;
+    *) die "usage: pcb dash [start|stop|url]" ;;
+  esac
+  [[ -f "$ROOT/CLAUDE.md" ]] || die "No sandbox at $ROOT. Run: bash run.sh"
+  have python3 || die "python3 is needed for the dashboard"
+  mkdir -p "$dir"
+  embedded dash.py > "$dir/dash.py.new" && mv -f "$dir/dash.py.new" "$dir/dash.py" || die "couldn't write $dir/dash.py"
+  embedded dash.html > "$dir/dash.html.new" && mv -f "$dir/dash.html.new" "$dir/dash.html" || die "couldn't write $dir/dash.html"
+  if [[ ! -s "$dir/token" ]]; then
+    (umask 077; head -c 64 /dev/urandom | od -An -tx1 | tr -d ' \n' | head -c 24 > "$dir/token")
+  fi
+  printf '%s\n' "$port" > "$dir/port"
+  "${TMUX_CMD[@]}" kill-session -t "=$DASH_SESSION" 2> /dev/null   # restart with this version
+  binds="127.0.0.1"
+  ip="$(tailscale ip -4 2> /dev/null | head -n 1)"
+  [[ -n "$ip" ]] && binds+=",$ip"
+  [[ -n "${PCB_DASH_BIND:-}" ]] && binds="$PCB_DASH_BIND"
+  local -a envs=(env "PATH=$PATH" "PCB_REPO=$ROOT" "PCB_STATE=$STATE" "PCB_BIN=$ROOT/tools/pcb")
+  [[ -n "${XDG_STATE_HOME:-}" ]] && envs+=("XDG_STATE_HOME=$XDG_STATE_HOME")
+  [[ -n "${PCB_TMUX_SOCKET:-}" ]] && envs+=("PCB_TMUX_SOCKET=$PCB_TMUX_SOCKET")
+  [[ -n "${PCB_CLAUDE_BIN:-}" ]] && envs+=("PCB_CLAUDE_BIN=$PCB_CLAUDE_BIN")
+  "${TMUX_CMD[@]}" new-session -d -s "$DASH_SESSION" -c "$ROOT" \
+    "$(printf '%q ' "${envs[@]}" python3 "$dir/dash.py" --bind "$binds" --port "$port") >> $(printf '%q' "$dir/dash.log") 2>&1"
+  local i; for i in 1 2 3 4 5 6; do sleep 0.5; curl -s -o /dev/null "http://127.0.0.1:$port/" && break; done
+  if ! dash_alive || ! curl -s -o /dev/null "http://127.0.0.1:$port/"; then
+    tail -n 5 "$dir/dash.log" >&2
+    die "The dashboard didn't start (port $port taken? try: PCB_DASH_PORT=8766 pcb dash)."
+  fi
+  event dashboard port "$port"
+  dash_urls
+}
+
 # ------------------------------------------------------------------ main
 main() {
   local cmd="${1:-}"
@@ -1265,6 +1430,9 @@ main() {
     inbox) cmd_inbox ;;
     chat) cmd_chat "$@" ;;
     report) cmd_report ;;
+    dash) cmd_dash "$@" ;;
+    requests-json) cmd_requests_json ;;
+    decide) cmd_decide "$@" ;;
     log) less +G "$LOG" ;;
     _loop) cmd_loop "$@" ;;
     *) die "unknown command: $cmd (pcb help lists them)" ;;
@@ -1758,6 +1926,7 @@ Useful prompts:
 | `pcb stop` / `pcb stop now` | stop after the current step / at once (an interrupted step's changes are set aside with git stash) |
 | `pcb chat [role]` | talk to Claude, or as a role; committed at the end |
 | `pcb report` | regenerate and summarise logbook/ (run history, failures) |
+| `pcb dash` | the live dashboard in your browser (laptop or phone over Tailscale): the newest routed board, drawn layer by layer with unrouted connections and DRC errors; scores per router version against the reference routers; cycles and Claude usage; the agents' requests with approve, answer and reject buttons. `pcb start` starts it too; `pcb dash stop` ends it |
 | `pcb log` | the full run log (runs/logs/pcb-run.log) |
 
 The loop keeps going when you close SSH. Before each cycle it applies your answered requests and sets aside
@@ -1774,6 +1943,13 @@ decides to continue, retry one step, or pause. Two mostly-failed cycles in a row
 breaker), so a broken setup can't burn your plan. Then the driver rewrites logbook/RUN_HISTORY.md (every step:
 result, turns, tokens, files, incidents, commit hash) and logbook/FAILURES.md (every failure and how it was
 handled) and commits them. logbook/README.md explains every record and the commit conventions.
+
+**Dashboard.** `pcb dash` runs a small web server on the PC (python3, nothing to install) and prints its links:
+one for Tailscale (`http://<pc>:8765/?t=<key>`), one for the PC itself, and an SSH-tunnel variant. The key in the
+link is stored in a cookie on first use. The dashboard only reads the repository; your answers go to the same
+queue as `pcb inbox` and are applied between cycles. Approving a change to files only you can change lets a
+headless Claude session make it before the next cycle; if the self-tests fail, the change is set aside (git stash)
+and the request stays open.
 
 ### 7.1 One cycle by hand
 
@@ -5470,4 +5646,2571 @@ echo "bootstrap: $created file(s) written, $kept kept."
  "tools/token_report.py": "df4045b25dc2c002113d98acf210f1480ef7fd1311899a451c226f8d90c882ae"
 }
 #==> END kit4-hashes.json
+#==> BEGIN dash.py
+#!/usr/bin/env python3
+"""pcb dashboard: a small web server that shows the PCB sandbox live.
+
+Started by `pcb dash` (it keeps running in the background). It reads the repository, the run state and the
+agents' transcripts, renders routed boards, and sends your decisions on the agents' requests to `pcb decide`.
+It never writes into the repository itself, so it can't disturb a running cycle.
+
+usage: python3 dash.py [--bind 127.0.0.1,100.x.y.z] [--port 8765]
+"""
+import argparse
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+import urllib.parse
+from datetime import datetime, timedelta
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(os.environ.get("PCB_REPO") or Path.home() / "pcb-sandbox").resolve()
+STATE = Path(os.environ.get("PCB_STATE") or
+             Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "pcb")
+PCB = os.environ.get("PCB_BIN") or str(ROOT / "tools/pcb")
+HERE = Path(__file__).resolve().parent
+TOKEN_FILE = HERE / "token"
+SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
+TRANSCRIPTS = Path.home() / ".claude/projects" / SLUG
+TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
+REV = "5.1"
+GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
+
+# ------------------------------------------------------------------ small helpers
+_cache = {}
+_cache_lock = threading.Lock()
+
+
+def cached(key, ttl, fn):
+    now = time.time()
+    with _cache_lock:
+        hit = _cache.get(key)
+        if hit and now - hit[0] < ttl:
+            return hit[1]
+    val = fn()
+    with _cache_lock:
+        _cache[key] = (time.time(), val)
+        if len(_cache) > 400:
+            for k in sorted(_cache, key=lambda k: _cache[k][0])[:100]:
+                _cache.pop(k, None)
+    return val
+
+
+def sh(args, timeout=20, cwd=None):
+    try:
+        p = subprocess.run(args, cwd=cwd or ROOT, capture_output=True, text=True, timeout=timeout, env=GIT_ENV)
+        return p.stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def read(path, limit=None):
+    try:
+        with open(path, "r", errors="replace") as fh:
+            return fh.read(limit) if limit else fh.read()
+    except OSError:
+        return ""
+
+
+def tail_lines(path, n=40, max_bytes=262144):
+    try:
+        with open(path, "rb") as fh:
+            fh.seek(0, 2)
+            size = fh.tell()
+            fh.seek(max(0, size - max_bytes))
+            data = fh.read().decode("utf-8", "replace")
+    except OSError:
+        return []
+    lines = data.splitlines()
+    if size > max_bytes and lines:
+        lines = lines[1:]
+    return lines[-n:]
+
+
+def jsonl(path, last=None):
+    lines = tail_lines(path, last, max_bytes=8 << 20) if last else read(path).splitlines()
+    out = []
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            obj = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(obj, dict):
+            out.append(obj)
+    return out
+
+
+def alive(pid):
+    try:
+        stat = Path(f"/proc/{int(pid)}/stat").read_text()
+        return stat.rsplit(")", 1)[1].split()[0] != "Z"
+    except (OSError, ValueError, IndexError):
+        return False
+
+
+def inside(path, *bases):
+    """The resolved path if it lies inside one of the given repo-relative folders, else None."""
+    try:
+        p = (ROOT / path).resolve()
+    except (OSError, RuntimeError):
+        return None
+    for b in bases:
+        base = (ROOT / b).resolve()
+        if p == base or base in p.parents:
+            return p
+    return None
+
+
+def env_file(path):
+    out = {}
+    for line in read(path).splitlines():
+        k, sep, v = line.partition("=")
+        if sep:
+            out[k] = v
+    return out
+
+
+# ------------------------------------------------------------------ run state
+def loop_alive():
+    try:
+        return subprocess.run(["tmux", "-L", TMUX_SOCKET, "has-session", "-t", "=pcb-run"], capture_output=True,
+                              timeout=5).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def claude_steps():
+    """Running headless agent sessions: role, elapsed seconds, cycle (from the process environment)."""
+    steps = []
+    for d in Path("/proc").iterdir():
+        if not d.name.isdigit():
+            continue
+        try:
+            argv = (d / "cmdline").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        argv = [a.decode("utf-8", "replace") for a in argv if a]
+        if "-p" not in argv or "--agent" not in argv:
+            continue
+        i = argv.index("--agent")
+        if i + 1 >= len(argv):
+            continue
+        role = argv[i + 1]
+        envs = {}
+        try:
+            for kv in (d / "environ").read_bytes().split(b"\0"):
+                k, _, v = kv.decode("utf-8", "replace").partition("=")
+                if k in ("PCB_CYCLE", "PCB_ROLE"):
+                    envs[k] = v
+            started = d.stat().st_mtime
+            with open(d / "stat") as fh:
+                ticks = int(fh.read().rsplit(")", 1)[1].split()[19])
+            boot = float(next(line for line in open("/proc/stat") if line.startswith("btime")).split()[1])
+            started = boot + ticks / os.sysconf("SC_CLK_TCK")
+        except (OSError, ValueError, StopIteration, IndexError):
+            started = time.time()
+        steps.append({"pid": int(d.name), "role": role, "cycle": envs.get("PCB_CYCLE", ""),
+                      "elapsed_s": max(0, int(time.time() - started))})
+    return steps
+
+
+def program_cap():
+    m = re.search(r"Unattended cycles: *(\d+)", read(ROOT / "program.md"))
+    return int(m.group(1)) if m else 2
+
+
+def jobs():
+    out = []
+    jdir = ROOT / "runs/jobs"
+    try:
+        dirs = sorted((d for d in jdir.iterdir() if d.is_dir()), key=lambda d: d.stat().st_mtime, reverse=True)[:6]
+    except OSError:
+        dirs = []
+    for d in dirs:
+        pid = read(d / "pid").strip()
+        code = read(d / "exit_code").strip()
+        log = d / "out.log"
+        try:
+            mtime = log.stat().st_mtime
+        except OSError:
+            mtime = d.stat().st_mtime
+        out.append({"id": d.name, "cmd": read(d / "cmd.txt", 400).strip(), "running": bool(pid) and not code and alive(pid),
+                    "exit": code, "mtime": mtime, "log": [line[:220] for line in tail_lines(log, 14)]})
+    return out
+
+
+def state():
+    when, text = "", ""
+    raw = read(STATE / "loop.state").strip()
+    if "\t" in raw:
+        when, text = raw.split("\t", 1)
+    lockpid = read(ROOT / "runs/state/cycle.lock").strip()
+    busy = lockpid.isdigit() and alive(lockpid)
+    steps = claude_steps()
+    today = datetime.now().strftime("%Y-%m-%d")
+    done = sum(1 for line in read(STATE / "cycles.log").splitlines() if line.startswith(today))
+    head = sh(["git", "log", "-1", "--format=%h%x09%ct%x09%s"]).strip().split("\t")
+    dirty = [line for line in sh(["git", "status", "--porcelain"]).splitlines() if line.strip()]
+    kit = re.search(r"kit-version: (\d+)", read(ROOT / "START_HERE.md", 4000))
+    return {
+        "ts": time.time(), "root": str(ROOT), "kit": kit.group(1) if kit else "?", "rev": REV,
+        "loop": {"alive": loop_alive(), "state": text, "since": when, "busy": busy},
+        "steps": steps, "today": {"done": done, "cap": program_cap()},
+        "evaluator": read(ROOT / "eval/VERSION").strip(), "jobs": jobs(),
+        "git": {"head": head[0] if head else "", "time": float(head[1]) if len(head) > 1 and head[1] else 0,
+                "subject": head[2] if len(head) > 2 else "", "dirty": len(dirty)},
+        "decisions_pending": len(list((STATE / "decisions").glob("*.env"))) if (STATE / "decisions").is_dir() else 0,
+    }
+
+
+# ------------------------------------------------------------------ live agent feed (Claude Code transcripts)
+def short(v, n=160):
+    s = " ".join(str(v if v is not None else "").split())
+    return s if len(s) <= n else s[: n - 1] + "…"
+
+
+def feed():
+    try:
+        files = sorted(TRANSCRIPTS.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)
+    except OSError:
+        files = []
+    if not files:
+        return {"file": "", "events": []}
+    tr = files[0]
+    events, prompt, sid = [], "", tr.stem
+    root = str(ROOT) + "/"
+    for obj in jsonl(tr, last=500):
+        t = obj.get("timestamp", "")
+        msg = obj.get("message") or {}
+        content = msg.get("content")
+        if obj.get("type") == "user":
+            if isinstance(content, str):
+                if not prompt:
+                    prompt = content
+                continue
+            for c in content or []:
+                if isinstance(c, dict) and c.get("type") == "tool_result" and c.get("is_error"):
+                    body = c.get("content")
+                    if isinstance(body, list):
+                        body = " ".join(x.get("text", "") for x in body if isinstance(x, dict))
+                    events.append({"t": t, "kind": "error", "name": "error", "text": short(body, 200)})
+                elif isinstance(c, dict) and c.get("type") == "text" and not prompt:
+                    prompt = c.get("text", "")
+        elif obj.get("type") == "assistant":
+            for c in content or []:
+                if not isinstance(c, dict):
+                    continue
+                if c.get("type") == "tool_use":
+                    inp = c.get("input") or {}
+                    detail = (inp.get("command") or inp.get("file_path") or inp.get("pattern") or inp.get("path")
+                              or inp.get("description") or inp.get("url") or inp.get("prompt") or inp.get("query") or "")
+                    events.append({"t": t, "kind": "tool", "name": c.get("name", "?"),
+                                   "text": short(str(detail).replace(root, ""), 220)})
+                elif c.get("type") == "text" and c.get("text", "").strip():
+                    events.append({"t": t, "kind": "text", "name": "", "text": short(c["text"], 300)})
+    role = ""
+    m = re.search(r"\b(PLAN|REVIEW)\b", prompt)
+    if "SUPERVISE" in prompt:
+        role = "supervisor"
+    elif m:
+        role = "lead"
+    elif "role:builder" in prompt:
+        role = "builder"
+    elif "role:referee" in prompt:
+        role = "referee"
+    try:
+        mtime = tr.stat().st_mtime
+    except OSError:
+        mtime = 0
+    return {"file": tr.name, "session": sid, "mtime": mtime, "role": role, "prompt": short(prompt, 240),
+            "events": events[-80:]}
+
+
+# ------------------------------------------------------------------ history: steps, cycles, usage, incidents
+def history():
+    recs = [r for r in jsonl(ROOT / "registry/tokens.jsonl") if not r.get("dry_run")]
+    cycles, order = {}, []
+    for r in recs:
+        c = r.get("cycle") or "?"
+        if c not in cycles:
+            cycles[c] = []
+            order.append(c)
+        try:
+            end = datetime.fromisoformat(r.get("ts", "")).timestamp()
+        except ValueError:
+            end = 0
+        wall = float(r.get("wall_s") or 0)
+        tok = r.get("tokens") or {}
+        cycles[c].append({
+            "step": r.get("step"), "role": r.get("role"), "start": end - wall, "end": end,
+            "turns": r.get("turns"), "error": bool(r.get("is_error")), "limited": bool(r.get("limited")),
+            "subtype": r.get("subtype"), "retry": bool(r.get("retry")), "files": r.get("files_changed", 0),
+            "incidents": r.get("incidents", 0), "cost": r.get("cost_usd_list_price") or 0,
+            "tokens": (tok.get("input") or 0) + (tok.get("output") or 0) + (tok.get("cache_write") or 0),
+            "cache_read": tok.get("cache_read") or 0, "summary": short(r.get("summary"), 400)})
+    usage = {}
+    for r in recs:
+        day = (r.get("ts") or "")[:10]
+        role = r.get("role") or "?"
+        usage.setdefault(day, {}).setdefault(role, 0.0)
+        usage[day][role] += float(r.get("cost_usd_list_price") or 0)
+    days = sorted(usage)[-10:]
+    events = jsonl(STATE / "events.jsonl", last=300)
+    verdicts = {e.get("cycle"): {"action": e.get("action"), "reason": short(e.get("reason"), 300),
+                                 "human": short(e.get("human"), 300)}
+                for e in events if e.get("kind") == "supervisor"}
+    incidents = jsonl(ROOT / "registry/incidents.jsonl", last=400)
+    inc_by_cycle = {}
+    for i in incidents:
+        inc_by_cycle[i.get("cycle")] = inc_by_cycle.get(i.get("cycle"), 0) + 1
+    recent = order[-14:]
+    return {
+        "cycles": [{"cycle": c, "steps": cycles[c], "verdict": verdicts.get(c), "incidents": inc_by_cycle.get(c, 0)}
+                   for c in reversed(recent)],
+        "usage": [{"day": d, "roles": usage[d]} for d in days],
+        "totals": {"cycles": len(order), "steps": len(recs), "errors": sum(1 for r in recs if r.get("is_error")),
+                   "cost": round(sum(float(r.get("cost_usd_list_price") or 0) for r in recs), 2)},
+        "incidents": [{"ts": i.get("ts"), "cycle": i.get("cycle"), "role": i.get("role"), "path": i.get("path"),
+                       "action": short(i.get("action"), 140)} for i in incidents[-30:]][::-1],
+        "events": [{"ts": e.get("ts"), "kind": e.get("kind"),
+                    "text": short("; ".join(f"{k}: {v}" for k, v in e.items() if k not in ("ts", "kind") and v), 240)}
+                   for e in events[-40:] if e.get("kind") not in ("cycle_start", "cycle_end")][::-1],
+    }
+
+
+# ------------------------------------------------------------------ scores: the referee's results, any JSON shape
+ALIASES = {
+    "integrity": ("t0", "integrity", "integrity_ok", "t0_ok", "t0_integrity", "t0_failures"),
+    "shorts": ("t1", "shorts", "t1_shorts", "short_count"),
+    "completion": ("t2", "legal_completion", "completion", "t2_legal_completion", "routed_fraction", "completion_rate"),
+    "drc": ("t3", "drc_errors", "drc", "t3_drc_errors", "drc_error_count", "errors"),
+    "constraints": ("t4", "constraint_violations"),
+    "vias": ("vias", "via_count", "n_vias", "num_vias"),
+    "runtime": ("runtime_s", "runtime", "wall_s", "time_s", "elapsed_s", "seconds", "t5_runtime", "runtime_sec"),
+    "wl_ratio": ("wl_ratio", "wirelength_ratio", "wl"),
+    "clean": ("clean_pass", "clean", "cp", "clean_passes"),
+}
+KEYMAP = {alias: metric for metric, names in ALIASES.items() for alias in names}
+NAME_KEYS = ("board", "board_id", "name", "id", "file", "path", "design")
+NESTED = ("tiers", "metrics", "tier", "scores", "result", "t")
+
+
+def norm_key(k):
+    k = str(k).lower().strip()
+    for pre in ("mean_", "avg_", "total_", "sum_"):
+        if k.startswith(pre):
+            k = k[len(pre):]
+    for suf in ("_mean", "_avg", "_total", "_sum"):
+        if k.endswith(suf):
+            k = k[: -len(suf)]
+    return k
+
+
+def as_num(v):
+    if isinstance(v, bool):
+        return 1.0 if v else 0.0
+    if isinstance(v, (int, float)) and math.isfinite(v):
+        return float(v)
+    if isinstance(v, str):
+        try:
+            return float(v.strip().rstrip("%"))
+        except ValueError:
+            return None
+    return None
+
+
+def metrics_of(d):
+    flat = dict(d)
+    for k in NESTED:
+        if isinstance(d.get(k), dict):
+            flat.update(d[k])
+    out = {}
+    for k, v in flat.items():
+        m = KEYMAP.get(norm_key(k))
+        if not m or m in out:
+            continue
+        if isinstance(v, dict):  # e.g. "t2": {"value": .9}
+            v = next((x for x in v.values() if as_num(x) is not None), None)
+        n = as_num(v)
+        if n is not None:
+            out[m] = n
+    return out
+
+
+def board_records(obj, parent_key="", found=None):
+    if found is None:
+        found = []
+    if isinstance(obj, dict):
+        m = metrics_of(obj)
+        name = next((obj[k] for k in NAME_KEYS if isinstance(obj.get(k), str)), "") or parent_key
+        if len(m) >= 2 and name and parent_key not in ("summary", "aggregate", "totals", "overall"):
+            found.append((str(name), m))
+            return found
+        for k, v in obj.items():
+            board_records(v, str(k), found)
+    elif isinstance(obj, list):
+        for v in obj:
+            board_records(v, parent_key if not isinstance(v, dict) else "", found)
+    return found
+
+
+def summarize(boards):
+    vals = list(boards.values())
+    def col(k):
+        return [v[k] for v in vals if k in v]
+    out = {"boards": len(vals)}
+    c = col("completion")
+    if c:
+        scale = 100.0 if max(c) > 1.5 else 1.0
+        out["completion"] = sum(x / scale for x in c) / len(c)
+        for v in vals:
+            if "completion" in v:
+                v["completion"] = v["completion"] / scale
+    if col("shorts"):
+        out["shorts"] = sum(col("shorts"))
+    if col("drc"):
+        out["drc"] = sum(col("drc")) / len(col("drc"))
+    if col("vias"):
+        out["vias"] = sum(col("vias"))
+    if col("runtime"):
+        out["runtime"] = sum(col("runtime"))
+    if col("clean"):
+        out["clean"] = sum(1 for x in col("clean") if x >= 1)
+    elif c:
+        out["clean"] = sum(1 for v in vals if v.get("completion", 0) >= 0.9999 and v.get("drc", 1) == 0
+                           and v.get("shorts", 0) == 0)
+    if col("integrity"):
+        out["integrity_fail"] = sum(1 for x in col("integrity") if x < 1)
+    return out
+
+
+FILE_RE = re.compile(r"^(?P<id>.+?)[-_]v(?P<ver>\d+)[-_](?P<suite>[A-Za-z][\w.-]*)$")
+SUITE_RE = re.compile(r"(?:^|[-_])((?:smoke|dev|test)(?:[-_]v?\d+)?)$")
+_score_cache = {}
+
+
+def parse_score_cached(p):
+    try:
+        st = p.stat()
+    except OSError:
+        return None
+    key = (str(p), st.st_mtime, st.st_size)
+    if key not in _score_cache:
+        if len(_score_cache) > 2000:
+            _score_cache.clear()
+        _score_cache[key] = parse_score_file(p)
+    return _score_cache[key]
+
+
+def parse_score_file(p):
+    try:
+        if p.stat().st_size > 6 << 20:
+            return None
+        data = json.loads(read(p))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, (dict, list)):
+        return None
+    recs = board_records(data)
+    boards = {}
+    for name, m in recs:
+        boards.setdefault(Path(name).stem if "/" in name else name, m)
+    if len(boards) < 2:
+        return None
+    meta = data if isinstance(data, dict) else {}
+    stem = p.stem
+    m = FILE_RE.match(stem)
+    ms = SUITE_RE.search(stem)  # "<router>-smoke-v1" without a version: the router's current (incumbent) result
+    rid = str(meta.get("router") or meta.get("candidate") or meta.get("router_id") or
+              (m.group("id") if m else stem[:ms.start()] if ms and ms.start() else stem))
+    ver = meta.get("version") or (("v" + m.group("ver")) if m else "")
+    if isinstance(ver, (int, float)):
+        ver = f"v{int(ver)}"
+    vm = re.search(r"(\d+)", str(ver or ""))
+    suite = str(meta.get("suite") or (m.group("suite") if m else ms.group(1) if ms else ""))
+    if suite and rid.endswith("-" + suite):
+        rid = rid[: -len(suite) - 1]
+    return {"file": str(p.relative_to(ROOT)), "mtime": p.stat().st_mtime, "id": rid, "version": str(ver or ""),
+            "vnum": int(vm.group(1)) if vm else None, "suite": suite,
+            "evaluator": str(meta.get("evaluator") or meta.get("release") or ""),
+            "summary": summarize(boards), "boards": boards}
+
+
+def scores():
+    files = []
+    for base in (ROOT / "scoreboard", ROOT / "eval"):
+        for d, dirs, fs in os.walk(base):
+            dirs[:] = [x for x in dirs if not x.startswith(".") and x not in
+                       ("tools", "__pycache__", "suites", "canaries", "tests", "fixtures")]
+            for f in fs:
+                if f.endswith(".json") and f not in ("champions.json",):
+                    files.append(Path(d) / f)
+    files.sort(key=lambda p: p.stat().st_mtime if p.exists() else 0, reverse=True)
+    runs = [r for r in (parse_score_cached(p) for p in files[:600]) if r]
+    reports = []
+    for d in ("scoreboard/reports", "scoreboard"):
+        for p in sorted((ROOT / d).glob("*.md"), key=lambda p: p.stat().st_mtime, reverse=True)[:40]:
+            first = next((line.lstrip("# ").strip() for line in read(p, 2000).splitlines() if line.strip()), p.stem)
+            reports.append({"file": str(p.relative_to(ROOT)), "mtime": p.stat().st_mtime, "title": short(first, 120)})
+    reports.sort(key=lambda r: r["mtime"], reverse=True)
+    champ = {}
+    try:
+        champ = json.loads(read(ROOT / "scoreboard/champions.json") or "{}")
+    except ValueError:
+        pass
+    return {"runs": runs, "reports": reports[:40], "champions": champ}
+
+
+# ------------------------------------------------------------------ boards: find them, parse them
+SKIP_DIRS = {".git", ".venv", "node_modules", "__pycache__", ".pytest_cache", ".beads", "graphify-out"}
+SKIP_PATHS = ("runs/tmp", "data/raw", "eval/canaries", "eval/suites", "runs/quarantine")
+
+
+def board_files():
+    found = []
+    cutoff = time.time() - 14 * 86400
+    t_end = time.time() + 4.0  # a huge tree mustn't stall the page
+    for d, dirs, fs in os.walk(ROOT):
+        if time.time() > t_end:
+            break
+        rel = os.path.relpath(d, ROOT)
+        dirs[:] = [x for x in dirs if x not in SKIP_DIRS and
+                   not any(os.path.join(rel, x).replace("./", "").startswith(s) for s in SKIP_PATHS)]
+        for f in fs:
+            if f.endswith(".kicad_pcb"):
+                p = Path(d) / f
+                try:
+                    st = p.stat()
+                except OSError:
+                    continue
+                relp = str(p.relative_to(ROOT))
+                is_input = relp.startswith(("data/", "eval/"))
+                if st.st_mtime >= cutoff or is_input:
+                    found.append({"path": relp, "mtime": st.st_mtime, "size": st.st_size,
+                                  "kind": "input" if is_input else "output"})
+    found.sort(key=lambda b: b["mtime"], reverse=True)
+    outputs = [b for b in found if b["kind"] == "output"][:60]
+    inputs = [b for b in found if b["kind"] == "input"][:120]
+    return {"outputs": outputs, "inputs": inputs}
+
+
+TOK = re.compile(r'\(|\)|"(?:[^"\\]|\\.)*"|[^\s()"]+')
+
+
+def sexpr(text):
+    stack = [[]]
+    for m in TOK.finditer(text):
+        t = m.group(0)
+        if t == "(":
+            stack.append([])
+        elif t == ")":
+            if len(stack) > 1:
+                lst = stack.pop()
+                stack[-1].append(lst)
+        elif t[0] == '"':
+            stack[-1].append(t[1:-1].replace('\\"', '"').replace("\\\\", "\\"))
+        else:
+            stack[-1].append(t)
+    while len(stack) > 1:
+        lst = stack.pop()
+        stack[-1].append(lst)
+    return stack[0][0] if stack[0] else []
+
+
+def child(node, key):
+    for c in node:
+        if isinstance(c, list) and c and c[0] == key:
+            return c
+    return None
+
+
+def children(node, key):
+    return [c for c in node if isinstance(c, list) and c and c[0] == key]
+
+
+def f(x, default=0.0):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return default
+
+
+def xy(node):
+    return (f(node[1]), f(node[2])) if node and len(node) >= 3 else (0.0, 0.0)
+
+
+def arc_points(s, mid, e, seg_len=0.4):
+    (x1, y1), (x2, y2), (x3, y3) = s, mid, e
+    d = 2 * (x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2))
+    if abs(d) < 1e-9:
+        return [s, e]
+    ux = ((x1 * x1 + y1 * y1) * (y2 - y3) + (x2 * x2 + y2 * y2) * (y3 - y1) + (x3 * x3 + y3 * y3) * (y1 - y2)) / d
+    uy = ((x1 * x1 + y1 * y1) * (x3 - x2) + (x2 * x2 + y2 * y2) * (x1 - x3) + (x3 * x3 + y3 * y3) * (x2 - x1)) / d
+    r = math.hypot(x1 - ux, y1 - uy)
+    a1, a2, a3 = (math.atan2(y - uy, x - ux) for x, y in (s, mid, e))
+    def norm(a):
+        return a % (2 * math.pi)
+    ccw = norm(a2 - a1) < norm(a3 - a1)  # going a1 -> a3 counterclockwise passes a2
+    sweep = norm(a3 - a1) if ccw else -norm(a1 - a3)
+    n = max(2, min(64, int(abs(sweep) * r / seg_len) + 1))
+    return [(ux + r * math.cos(a1 + sweep * i / n), uy + r * math.sin(a1 + sweep * i / n)) for i in range(n + 1)]
+
+
+def chain(polys, tol=0.01):
+    """Join Edge.Cuts pieces that share end points into longer polylines (closed loops where the outline closes)."""
+    polys = [list(p) for p in polys if len(p) >= 4]
+    out = []
+    while polys:
+        cur = polys.pop()
+        grown = True
+        while grown:
+            grown = False
+            for i, q in enumerate(polys):
+                if math.hypot(cur[-2] - q[0], cur[-1] - q[1]) < tol:
+                    cur += q[2:]
+                elif math.hypot(cur[-2] - q[-2], cur[-1] - q[-1]) < tol:
+                    rq = [v for k in range(len(q) - 2, -1, -2) for v in q[k:k + 2]]
+                    cur += rq[2:]
+                elif math.hypot(cur[0] - q[-2], cur[1] - q[-1]) < tol:
+                    cur = q[:-2] + cur
+                elif math.hypot(cur[0] - q[0], cur[1] - q[1]) < tol:
+                    rq = [v for k in range(len(q) - 2, -1, -2) for v in q[k:k + 2]]
+                    cur = rq[:-2] + cur
+                else:
+                    continue
+                polys.pop(i)
+                grown = True
+                break
+        out.append([round(v, 4) for v in cur])
+    return out
+
+
+def rot(px, py, deg):
+    a = math.radians(deg)
+    c, s = math.cos(a), math.sin(a)
+    return px * c + py * s, -px * s + py * c  # KiCad: positive angles turn counterclockwise on screen (y down)
+
+
+def parse_board(path):
+    tree = sexpr(read(path))
+    if not tree or tree[0] != "kicad_pcb":
+        raise ValueError("not a KiCad board file")
+    copper = []
+    lnode = child(tree, "layers")
+    for L in (lnode or [])[1:]:
+        if isinstance(L, list) and len(L) >= 2 and str(L[1]).endswith(".Cu"):
+            copper.append(str(L[1]))
+    def lorder(name):
+        if name == "F.Cu":
+            return -1
+        if name == "B.Cu":
+            return 10 ** 6
+        m = re.match(r"In(\d+)\.Cu", name)
+        return int(m.group(1)) if m else 5000
+    copper = sorted(dict.fromkeys(copper), key=lorder) or ["F.Cu", "B.Cu"]
+    li = {n: i for i, n in enumerate(copper)}
+    allmask = (1 << len(copper)) - 1
+    netnames = {}
+    for n in children(tree, "net"):
+        if len(n) >= 3:
+            netnames[str(n[1])] = str(n[2])
+    nets, netidx = [""], {"": 0}
+
+    def net_of(node):
+        nn = child(node, "net")
+        if not nn or len(nn) < 2:
+            return 0
+        name = str(nn[2]) if len(nn) >= 3 else netnames.get(str(nn[1]), str(nn[1]))
+        if len(nn) == 2 and str(nn[1]) in netnames:
+            name = netnames[str(nn[1])]
+        if name in ("", "0") and str(nn[1]) == "0":
+            name = ""
+        if name not in netidx:
+            netidx[name] = len(nets)
+            nets.append(name)
+        return netidx[name]
+
+    def mask(names):
+        m = 0
+        for n in names:
+            n = str(n)
+            if n in ("*.Cu", "F&B.Cu"):
+                m |= allmask if n == "*.Cu" else (1 << li.get("F.Cu", 0)) | (1 << li.get("B.Cu", len(copper) - 1))
+            elif n in li:
+                m |= 1 << li[n]
+        return m
+
+    tracks, arcs, vias, pads, edges, zones, refs = [], [], [], [], [], [], []
+    for node in tree[1:]:
+        if not isinstance(node, list) or not node:
+            continue
+        k = node[0]
+        if k == "segment":
+            L = child(node, "layer")
+            if not L or str(L[1]) not in li:
+                continue
+            (x1, y1), (x2, y2) = xy(child(node, "start")), xy(child(node, "end"))
+            tracks.append([round(x1, 4), round(y1, 4), round(x2, 4), round(y2, 4),
+                           f((child(node, "width") or [0, 0.2])[1]), li[str(L[1])], net_of(node)])
+        elif k == "arc":
+            L = child(node, "layer")
+            if not L or str(L[1]) not in li:
+                continue
+            pts = arc_points(xy(child(node, "start")), xy(child(node, "mid")), xy(child(node, "end")))
+            arcs.append([li[str(L[1])], f((child(node, "width") or [0, 0.2])[1]), net_of(node),
+                         [round(v, 4) for p in pts for v in p]])
+        elif k == "via":
+            x, y = xy(child(node, "at"))
+            ls = child(node, "layers")
+            m = mask(ls[1:]) if ls else allmask
+            if ls and len(ls) == 3 and str(ls[1]) in li and str(ls[2]) in li:  # blind/buried: the span
+                a, b = sorted((li[str(ls[1])], li[str(ls[2])]))
+                m = sum(1 << i for i in range(a, b + 1))
+            vias.append([round(x, 4), round(y, 4), f((child(node, "size") or [0, 0.6])[1]),
+                         f((child(node, "drill") or [0, 0.3])[1]), net_of(node), m])
+        elif k in ("footprint", "module"):
+            at = child(node, "at") or ["at", 0, 0]
+            fx, fy, fa = f(at[1]), f(at[2]), f(at[3]) if len(at) > 3 else 0.0
+            ref = ""
+            for p in children(node, "property"):
+                if len(p) >= 3 and p[1] == "Reference":
+                    ref = str(p[2])
+            for t in children(node, "fp_text"):
+                if len(t) >= 3 and t[1] == "reference":
+                    ref = str(t[2])
+            if ref:
+                refs.append([ref, round(fx, 3), round(fy, 3)])
+            for pad in children(node, "pad"):
+                if len(pad) < 4:
+                    continue
+                pat = child(pad, "at") or ["at", 0, 0]
+                px, py = f(pat[1]), f(pat[2])
+                pa = f(pat[3]) if len(pat) > 3 else 0.0
+                dx, dy = rot(px, py, fa)
+                size = child(pad, "size") or ["size", 0.5, 0.5]
+                w, h = f(size[1]), f(size[2]) if len(size) > 2 else f(size[1])
+                ls = child(pad, "layers")
+                m = mask(ls[1:]) if ls else 0
+                if not m:
+                    continue
+                shape = {"circle": 1, "oval": 2, "roundrect": 3, "rect": 0, "trapezoid": 0, "custom": 0}.get(str(pad[3]), 0)
+                drill = child(pad, "drill")
+                dsz = 0.0
+                if drill:
+                    nums = [f(v) for v in drill[1:] if not isinstance(v, list) and str(v) != "oval"]
+                    dsz = min(nums) if nums else 0.0
+                pads.append([round(fx + dx, 4), round(fy + dy, 4), round(w, 4), round(h, 4), pa, shape, m,
+                             net_of(pad), round(dsz, 3)])
+        elif k in ("gr_line", "gr_arc", "gr_circle", "gr_rect", "gr_poly"):
+            L = child(node, "layer")
+            if not L or str(L[1]) != "Edge.Cuts":
+                continue
+            if k == "gr_line":
+                edges.append([v for p in (xy(child(node, "start")), xy(child(node, "end"))) for v in p])
+            elif k == "gr_arc":
+                if child(node, "mid"):
+                    pts = arc_points(xy(child(node, "start")), xy(child(node, "mid")), xy(child(node, "end")))
+                else:  # KiCad 5: start = centre, end = start point, angle
+                    cx, cy = xy(child(node, "start"))
+                    sx, sy = xy(child(node, "end"))
+                    ang = math.radians(f((child(node, "angle") or [0, 90])[1]))
+                    r, a0 = math.hypot(sx - cx, sy - cy), math.atan2(sy - cy, sx - cx)
+                    pts = [(cx + r * math.cos(a0 + ang * i / 24), cy + r * math.sin(a0 + ang * i / 24)) for i in range(25)]
+                edges.append([v for p in pts for v in p])
+            elif k == "gr_circle":
+                cx, cy = xy(child(node, "center"))
+                ex, ey = xy(child(node, "end"))
+                r = math.hypot(ex - cx, ey - cy)
+                edges.append([v for i in range(49) for v in (cx + r * math.cos(i * math.pi / 24),
+                                                             cy + r * math.sin(i * math.pi / 24))])
+            elif k == "gr_rect":
+                (x1, y1), (x2, y2) = xy(child(node, "start")), xy(child(node, "end"))
+                edges.append([x1, y1, x2, y1, x2, y2, x1, y2, x1, y1])
+            else:
+                pts = [xy(p) for p in (child(node, "pts") or [])[1:] if isinstance(p, list) and p[0] == "xy"]
+                if pts:
+                    pts.append(pts[0])
+                    edges.append([v for p in pts for v in p])
+        elif k == "zone":
+            n = net_of(node)
+            for fp in children(node, "filled_polygon"):
+                L = child(fp, "layer")
+                if not L or str(L[1]) not in li:
+                    continue
+                pts = []
+                for p in (child(fp, "pts") or [])[1:]:
+                    if isinstance(p, list) and p and p[0] == "xy":
+                        pts.append(xy(p))
+                    elif isinstance(p, list) and p and p[0] == "arc":
+                        pts.extend(arc_points(xy(child(p, "start")), xy(child(p, "mid")), xy(child(p, "end"))))
+                kept = []
+                for x, y in pts:  # drop points closer than 0.05 mm to the last kept one: same shape, fewer bytes
+                    if not kept or abs(x - kept[-1][0]) + abs(y - kept[-1][1]) >= 0.05:
+                        kept.append((x, y))
+                pts = kept
+                if 3 <= len(pts) <= 200000:
+                    zones.append([li[str(L[1])], n, [round(v, 3) for p in pts for v in p]])
+    edges = chain(edges)
+    xs = [v for e in edges for v in e[0::2]] or [t[0] for t in tracks] + [p[0] for p in pads] or [0, 100]
+    ys = [v for e in edges for v in e[1::2]] or [t[1] for t in tracks] + [p[1] for p in pads] or [0, 100]
+    length = sum(math.hypot(t[2] - t[0], t[3] - t[1]) for t in tracks)
+    for a in arcs:
+        pts = a[3]
+        length += sum(math.hypot(pts[i + 2] - pts[i], pts[i + 3] - pts[i + 1]) for i in range(0, len(pts) - 2, 2))
+    return {"layers": copper, "nets": nets, "tracks": tracks, "arcs": arcs, "vias": vias, "pads": pads,
+            "edges": edges, "zones": zones, "refs": refs,
+            "bbox": [min(xs), min(ys), max(xs), max(ys)],
+            "stats": {"tracks": len(tracks) + len(arcs), "vias": len(vias), "pads": len(pads),
+                      "nets": len([n for n in nets if n]), "length_mm": round(length, 1),
+                      "layers": len(copper)}}
+
+
+# Connectivity: which pads of a net are still unconnected (an approximate ratsnest, like KiCad's thin lines).
+def ratsnest(b, max_pads=1500):
+    nl = len(b["layers"])
+    items = []  # (kind, net, data)
+    by_net = {}
+    for i, p in enumerate(b["pads"]):
+        if p[7]:
+            by_net.setdefault(p[7], {"pads": [], "pts": []})["pads"].append(i)
+    if not by_net:
+        return []
+    parent = {}
+
+    def find(a):
+        while parent.setdefault(a, a) != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    def union(a, b_):
+        ra, rb = find(a), find(b_)
+        if ra != rb:
+            parent[ra] = rb
+
+    cell = 1.0
+    grid = {}
+
+    def add(key, x, y, layers_mask, radius):
+        for gx in range(int(math.floor((x - radius) / cell)), int(math.floor((x + radius) / cell)) + 1):
+            for gy in range(int(math.floor((y - radius) / cell)), int(math.floor((y + radius) / cell)) + 1):
+                grid.setdefault((gx, gy), []).append((key, x, y, layers_mask, radius))
+
+    def pad_hit(p, x, y, tol):
+        px, py, w, h, ang = p[0], p[1], p[2], p[3], p[4]
+        dx, dy = x - px, y - py
+        lx, ly = rot(dx, dy, -ang)
+        if p[5] == 1:
+            return math.hypot(lx, ly) <= max(w, h) / 2 + tol
+        return abs(lx) <= w / 2 + tol and abs(ly) <= h / 2 + tol
+
+    for i, p in enumerate(b["pads"]):
+        if p[7]:
+            add(("p", i), p[0], p[1], p[6], max(p[2], p[3]) / 2)
+    for i, v in enumerate(b["vias"]):
+        if v[4]:
+            add(("v", i), v[0], v[1], v[5], v[2] / 2)
+    segs = [(t[0], t[1], t[2], t[3], t[4], 1 << t[5], t[6]) for t in b["tracks"] if t[6]]
+    for a in b["arcs"]:
+        pts = a[3]
+        if a[2]:
+            for j in range(0, len(pts) - 2, 2):
+                segs.append((pts[j], pts[j + 1], pts[j + 2], pts[j + 3], a[1], 1 << a[0], a[2]))
+    for i, s in enumerate(segs):
+        add(("s", i), s[0], s[1], s[5], s[4] / 2)
+        add(("s", i), s[2], s[3], s[5], s[4] / 2)
+
+    def net_of_key(key):
+        kind, i = key
+        return b["pads"][i][7] if kind == "p" else b["vias"][i][4] if kind == "v" else segs[i][6]
+
+    def seg_dist(px, py, s):
+        x1, y1, x2, y2 = s[0], s[1], s[2], s[3]
+        dx, dy = x2 - x1, y2 - y1
+        L2 = dx * dx + dy * dy
+        t = 0 if L2 == 0 else max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / L2))
+        return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+    for i, s in enumerate(segs):  # endpoints touching pads, vias, other track ends or the middle of a track
+        for (ex, ey) in ((s[0], s[1]), (s[2], s[3])):
+            cands = grid.get((int(math.floor(ex / cell)), int(math.floor(ey / cell))), [])
+            for key, x, y, m, r in cands:
+                if key == ("s", i) or not (m & s[5]) or net_of_key(key) != s[6]:
+                    continue
+                kind, j = key
+                if kind == "p":
+                    if pad_hit(b["pads"][j], ex, ey, s[4] / 2):
+                        union(("s", i), key)
+                elif kind == "v":
+                    if math.hypot(ex - x, ey - y) <= r + s[4] / 2:
+                        union(("s", i), key)
+                else:
+                    if seg_dist(ex, ey, segs[j]) <= (s[4] + segs[j][4]) / 2 + 1e-3:
+                        union(("s", i), key)
+    for i, v in enumerate(b["vias"]):  # via in pad
+        for key, x, y, m, r in grid.get((int(math.floor(v[0] / cell)), int(math.floor(v[1] / cell))), []):
+            if key[0] == "p" and (m & v[5]) and b["pads"][key[1]][7] == v[4] and pad_hit(b["pads"][key[1]], v[0], v[1], 0):
+                union(("v", i), key)
+    # zone fills: everything of the net inside one filled polygon is connected through it
+    for zi, z in enumerate(b["zones"]):
+        layer, net, pts = z
+        if not net or net not in by_net:
+            continue
+        poly = list(zip(pts[0::2], pts[1::2]))
+        xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+        bx = (min(xs), min(ys), max(xs), max(ys))
+
+        def inside_poly(x, y):
+            if not (bx[0] <= x <= bx[2] and bx[1] <= y <= bx[3]):
+                return False
+            c = False
+            j = len(poly) - 1
+            for i in range(len(poly)):
+                xi, yi = poly[i]
+                xj, yj = poly[j]
+                if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / ((yj - yi) or 1e-12) + xi:
+                    c = not c
+                j = i
+            return c
+        def touches(x, y, w, h, ang):
+            """The pad centre, or points just outside its edge (thermal-relief spokes cross there), in the fill."""
+            if inside_poly(x, y):
+                return True
+            for r_extra in (0.05, 0.25):
+                for k in range(16):
+                    a = k * math.pi / 8
+                    lx, ly = (w / 2 + r_extra) * math.cos(a), (h / 2 + r_extra) * math.sin(a)
+                    dx, dy = rot(lx, ly, ang)
+                    if inside_poly(x + dx, y + dy):
+                        return True
+            return False
+        for pi in by_net[net]["pads"]:
+            p = b["pads"][pi]
+            if p[6] & (1 << layer) and touches(p[0], p[1], p[2], p[3], p[4]):
+                union(("z", zi), ("p", pi))
+        for vi, v in enumerate(b["vias"]):
+            if v[4] == net and v[5] & (1 << layer) and touches(v[0], v[1], v[2], v[2], 0):
+                union(("z", zi), ("v", vi))
+        for si, s in enumerate(segs):
+            if s[6] == net and s[5] & (1 << layer) and (inside_poly(s[0], s[1]) or inside_poly(s[2], s[3])):
+                union(("z", zi), ("s", si))
+    lines = []
+    for net, d in by_net.items():
+        pis = d["pads"]
+        if len(pis) < 2 or len(pis) > max_pads:
+            continue
+        comp = {}
+        for pi in pis:
+            comp.setdefault(find(("p", pi)), []).append(pi)
+        if len(comp) < 2:
+            continue
+        # Prim over pads: zero cost inside a component, so the tree only adds the missing links
+        pts = [(b["pads"][pi][0], b["pads"][pi][1], find(("p", pi))) for pi in pis]
+        n = len(pts)
+        INF = float("inf")
+        best = [INF] * n
+        frm = [-1] * n
+        used = [False] * n
+        best[0] = 0
+        for _ in range(n):
+            u = -1
+            bu = INF
+            for i in range(n):
+                if not used[i] and best[i] < bu:
+                    bu, u = best[i], i
+            if u < 0:
+                break
+            used[u] = True
+            if frm[u] >= 0 and pts[frm[u]][2] != pts[u][2]:
+                lines.append([round(pts[frm[u]][0], 3), round(pts[frm[u]][1], 3), round(pts[u][0], 3), round(pts[u][1], 3),
+                              net])
+            ux, uy, uc = pts[u]
+            for i in range(n):
+                if not used[i]:
+                    dcost = 0.0 if pts[i][2] == uc else math.hypot(pts[i][0] - ux, pts[i][1] - uy)
+                    if dcost < best[i]:
+                        best[i], frm[i] = dcost, u
+    return lines
+
+
+def drc_overlay(board_path):
+    """KiCad DRC JSON written for this board, if one sits next to it."""
+    best = None
+    folders = [board_path.parent, board_path.parent.parent]
+    for d in folders:
+        try:
+            cands = sorted(d.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)[:30]
+        except OSError:
+            continue
+        for p in cands:
+            try:
+                if p.stat().st_size > 20 << 20:
+                    continue
+                head = read(p, 4096)
+                if '"violations"' not in head and '"unconnected_items"' not in head and "kicad_version" not in head:
+                    continue
+                data = json.loads(read(p))
+            except (OSError, ValueError):
+                continue
+            src = str(data.get("source", ""))
+            if Path(src).name != board_path.name and p.stem.split(".")[0] != board_path.stem:
+                continue
+            best = (p, data)
+            break
+        if best:
+            break
+    if not best:
+        return None
+    p, data = best
+    viol = []
+    for v in data.get("violations", []):
+        items = v.get("items") or []
+        pos = (items[0].get("pos") if items else None) or {}
+        viol.append([f(pos.get("x")), f(pos.get("y")), v.get("type", ""), v.get("severity", ""),
+                     short(v.get("description", ""), 120)])
+    unc = []
+    for u in data.get("unconnected_items", []):
+        items = u.get("items") or []
+        if len(items) >= 2:
+            a, b_ = items[0].get("pos") or {}, items[1].get("pos") or {}
+            unc.append([f(a.get("x")), f(a.get("y")), f(b_.get("x")), f(b_.get("y"))])
+    return {"file": str(p.relative_to(ROOT)), "violations": viol[:3000], "unconnected": unc[:5000]}
+
+
+def board(path):
+    p = inside(path, ".")
+    if not p or p.suffix != ".kicad_pcb" or ".git" in p.parts or not p.is_file():
+        raise ValueError("not a board in the repository")
+    st = p.stat()
+    def build():
+        b = parse_board(p)
+        drc = drc_overlay(p)
+        try:
+            b["ratsnest"] = [] if drc and drc["unconnected"] else ratsnest(b)
+        except Exception as e:  # noqa: BLE001 - the picture still shows without the ratsnest
+            b["ratsnest"], b["ratsnest_error"] = [], str(e)[:200]
+        b["drc"] = drc
+        b["stats"]["unrouted"] = len(drc["unconnected"]) if drc and drc["unconnected"] else len(b["ratsnest"])
+        b["stats"]["unrouted_source"] = "KiCad DRC" if drc and drc["unconnected"] else "estimated"
+        b["path"], b["mtime"], b["size"] = str(p.relative_to(ROOT)), st.st_mtime, st.st_size
+        return b
+    return cached(("board", str(p), st.st_mtime, st.st_size), 3600, build)
+
+
+# ------------------------------------------------------------------ requests and decisions
+def requests_list():
+    out = sh([PCB, "requests-json"], timeout=90)
+    try:
+        items = json.loads(out.strip().splitlines()[-1]) if out.strip() else []
+    except (ValueError, IndexError):
+        items = []
+    pending = {}
+    for p in (STATE / "decisions").glob("*.env") if (STATE / "decisions").is_dir() else []:
+        e = env_file(p)
+        pending[e.get("file", "")] = e
+    done = []
+    if (STATE / "done").is_dir():
+        for p in sorted((STATE / "done").glob("*.env"), key=lambda p: p.stat().st_mtime, reverse=True)[:12]:
+            e = env_file(p)
+            done.append({"key": e.get("file", ""), "decision": e.get("decision", ""), "action": e.get("action", ""),
+                         "text": short(e.get("reason", ""), 200), "mtime": p.stat().st_mtime})
+    for it in items:
+        e = pending.get(it.get("key", ""))
+        if e:
+            it["pending"] = {"decision": e.get("decision"), "action": e.get("action"), "text": e.get("reason", "")}
+    log = [line[:240] for line in tail_lines(HERE / "actions.log", 12)]
+    return {"items": items, "done": done, "log": log}
+
+
+def request_text(key):
+    if key.startswith("bd:"):
+        if not re.match(r"^bd:[A-Za-z0-9._-]+$", key):
+            raise ValueError("bad key")
+        return sh(["bd", "show", key[3:]], timeout=30)
+    p = inside(key, "comms/rfc")
+    if not p or not p.is_file():
+        raise ValueError("not a request file")
+    return read(p, 200000)
+
+
+def decide(body):
+    key = str(body.get("key", ""))
+    decision = str(body.get("decision", ""))
+    action = str(body.get("action", ""))
+    text = " ".join(str(body.get("text", "")).split())[:2000]
+    if decision not in ("accepted", "rejected", "answered", "cancel"):
+        raise ValueError("decision must be accepted, rejected, answered or cancel")
+    if not re.match(r"^(|claude|release:e\d+|uv:[A-Za-z0-9 ._=<>!~,\[\]*+-]+)$", action):
+        raise ValueError("bad action")
+    if not (key.startswith("bd:") or key.startswith("comms/rfc/")):
+        raise ValueError("bad key")
+    log = open(HERE / "actions.log", "a")
+    log.write(f"\n[{datetime.now():%m-%d %H:%M:%S}] {decision} {key} {action} {text[:80]}\n")
+    log.flush()
+    subprocess.Popen([PCB, "decide", key, decision, action, text], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+                     stdin=subprocess.DEVNULL, start_new_session=True, env=dict(os.environ, PCB_NONINTERACTIVE="1"))
+    with _cache_lock:
+        _cache.pop(("requests",), None)
+    return {"ok": True}
+
+
+# ------------------------------------------------------------------ text pages: STATUS.md, reports, commits
+def text_file(path):
+    p = inside(path, "scoreboard", "comms/ops", "comms/rfc", "docs/decisions", "STATUS.md", "logbook")
+    if not p or not p.is_file():
+        raise ValueError("not a readable file")
+    return {"path": str(p.relative_to(ROOT)), "mtime": p.stat().st_mtime, "text": read(p, 400000)}
+
+
+def commits():
+    out = sh(["git", "log", "-60", "--format=%h%x09%ct%x09%s"])
+    rows = []
+    for line in out.splitlines():
+        parts = line.split("\t", 2)
+        if len(parts) == 3:
+            rows.append({"hash": parts[0], "time": float(parts[1]), "subject": short(parts[2], 200)})
+    return rows
+
+
+# ------------------------------------------------------------------ HTTP
+class Handler(BaseHTTPRequestHandler):
+    server_version = "pcb-dash"
+
+    def log_message(self, fmt, *args):  # quiet
+        pass
+
+    def authed(self, query):
+        token = TOKEN_FILE.read_text().strip() if TOKEN_FILE.exists() else ""
+        if not token:
+            return True
+        cookie = self.headers.get("Cookie", "")
+        m = re.search(r"(?:^|;\s*)pcbt=([A-Za-z0-9]+)", cookie)
+        return (m and m.group(1) == token) or query.get("t", [""])[0] == token
+
+    def send(self, code, body, ctype="application/json", extra=None):
+        data = body if isinstance(body, bytes) else body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(data)
+
+    def jsend(self, obj, code=200):
+        self.send(code, json.dumps(obj, separators=(",", ":")))
+
+    def do_GET(self):
+        url = urllib.parse.urlparse(self.path)
+        q = urllib.parse.parse_qs(url.query)
+        if not self.authed(q):
+            return self.send(401, "<!doctype html><meta charset=utf-8><title>PCB sandbox</title><body style='font:16px "
+                                  "system-ui;padding:2rem'>Open the link that <b>pcb dash</b> printed on the PC "
+                                  "(it carries a key).</body>", "text/html; charset=utf-8")
+        if "t" in q:  # remember the key in a cookie and drop it from the address bar
+            token = q["t"][0]
+            return self.send(302, b"", "text/plain", {
+                "Location": url.path or "/",
+                "Set-Cookie": f"pcbt={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000"})
+        try:
+            if url.path in ("/", "/index.html"):
+                return self.send(200, read(HERE / "dash.html"), "text/html; charset=utf-8")
+            if url.path == "/api/state":
+                return self.jsend(cached(("state",), 1.5, state))
+            if url.path == "/api/feed":
+                return self.jsend(cached(("feed",), 1.5, feed))
+            if url.path == "/api/history":
+                return self.jsend(cached(("history",), 8, history))
+            if url.path == "/api/scores":
+                return self.jsend(cached(("scores",), 20, scores))
+            if url.path == "/api/boards":
+                return self.jsend(cached(("boards",), 10, board_files))
+            if url.path == "/api/board":
+                return self.jsend(board(q.get("path", [""])[0]))
+            if url.path == "/api/requests":
+                # beads is a small embedded database the agents write to: ask it rarely while a cycle runs
+                lockpid = read(ROOT / "runs/state/cycle.lock").strip()
+                ttl = 120 if lockpid.isdigit() and alive(lockpid) else 20
+                return self.jsend(cached(("requests",), ttl, requests_list))
+            if url.path == "/api/request":
+                key = q.get("key", [""])[0]
+                return self.jsend({"key": key, "text": cached(("rq", key), 30, lambda: request_text(key))})
+            if url.path == "/api/text":
+                return self.jsend(text_file(q.get("path", [""])[0]))
+            if url.path == "/api/commits":
+                return self.jsend(cached(("commits",), 10, commits))
+            return self.jsend({"error": "not found"}, 404)
+        except ValueError as e:
+            return self.jsend({"error": str(e)}, 400)
+        except Exception as e:  # noqa: BLE001 - report, keep serving
+            return self.jsend({"error": f"{type(e).__name__}: {e}"}, 500)
+
+    def do_POST(self):
+        url = urllib.parse.urlparse(self.path)
+        if not self.authed({}) or self.headers.get("X-PCB") != "1":
+            return self.jsend({"error": "not allowed"}, 403)
+        try:
+            n = min(int(self.headers.get("Content-Length") or 0), 65536)
+            body = json.loads(self.rfile.read(n) or b"{}")
+            if url.path == "/api/decide":
+                return self.jsend(decide(body))
+            return self.jsend({"error": "not found"}, 404)
+        except ValueError as e:
+            return self.jsend({"error": str(e)}, 400)
+        except Exception as e:  # noqa: BLE001
+            return self.jsend({"error": f"{type(e).__name__}: {e}"}, 500)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="PCB sandbox dashboard")
+    ap.add_argument("--bind", default="127.0.0.1", help="comma-separated addresses to listen on")
+    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--selftest-board", help="parse a board file, print its stats and exit")
+    args = ap.parse_args(argv)
+    if args.selftest_board:
+        t0 = time.time()
+        b = parse_board(Path(args.selftest_board))
+        t1 = time.time()
+        rn = ratsnest(b)
+        print(json.dumps({"stats": b["stats"], "layers": b["layers"], "ratsnest": len(rn), "zones": len(b["zones"]),
+                          "parse_s": round(t1 - t0, 2), "ratsnest_s": round(time.time() - t1, 2)}))
+        return 0
+    servers = []
+    for addr in [a.strip() for a in args.bind.split(",") if a.strip()]:
+        try:
+            s = ThreadingHTTPServer((addr, args.port), Handler)
+        except OSError as e:
+            print(f"can't listen on {addr}:{args.port}: {e}", file=sys.stderr)
+            continue
+        s.daemon_threads = True
+        servers.append(s)
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+        print(f"listening on http://{addr}:{args.port}/", flush=True)
+    if not servers:
+        return 1
+    try:
+        while True:
+            time.sleep(3600)
+    except KeyboardInterrupt:
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+#==> END dash.py
+#==> BEGIN dash.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCB sandbox live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --page: #0d1418; --panel: #121b20; --raise: #18242b; --hair: #22313a; --hair-2: #2e404b;
+  --ink: #e7eef1; --ink-2: #a6b5bd; --ink-3: #71838e;
+  --accent: #e3a857; --accent-ink: #1b1305; --accent-wash: rgba(227,168,87,.12);
+  --good: #0ca30c; --warn: #fab219; --serious: #ec835a; --crit: #d03b3b;
+  --r-lead: #3987e5; --r-builder: #d95926; --r-referee: #199e70; --r-supervisor: #c98500;
+  --series: #3987e5; --ref: #8c9aa3;
+  --sub: #0e231b; --sub-edge: #e6dfbd; --pad: #cdb36b; --via: #c3cbd0; --drill: #07100c;
+  --l0: #e8673f; --l1: #d8b43a; --l2: #a07ce6; --l3: #3fbfa6; --l4: #e07aa8; --l5: #8bc34a; --lB: #3d9be0;
+  --rats: rgba(244,244,236,.75);
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #e8eef0; --panel: #f7f9fa; --raise: #edf2f4; --hair: #d2dbe0; --hair-2: #bfcbd2;
+  --ink: #0e1a20; --ink-2: #3f515b; --ink-3: #6a7d87;
+  --accent: #94600f; --accent-ink: #ffffff; --accent-wash: rgba(148,96,15,.10);
+  --r-lead: #2a78d6; --r-builder: #eb6834; --r-referee: #1baf7a; --r-supervisor: #eda100;
+  --series: #2a78d6; --ref: #75858f;
+  --sub: #d6e2d9; --sub-edge: #2f3e45; --pad: #a4842c; --via: #66757d; --drill: #f7f9fa;
+  --l0: #c4471e; --l1: #8f700a; --l2: #6b4bb8; --l3: #12806b; --l4: #b23d72; --l5: #4f7d17; --lB: #1d6fb0;
+  --rats: rgba(20,32,40,.6);
+}
+@media (prefers-color-scheme: light) {
+  :root:where(:not([data-theme="dark"])) {
+    color-scheme: light;
+    --page: #e8eef0; --panel: #f7f9fa; --raise: #edf2f4; --hair: #d2dbe0; --hair-2: #bfcbd2;
+    --ink: #0e1a20; --ink-2: #3f515b; --ink-3: #6a7d87;
+    --accent: #94600f; --accent-ink: #ffffff; --accent-wash: rgba(148,96,15,.10);
+    --r-lead: #2a78d6; --r-builder: #eb6834; --r-referee: #1baf7a; --r-supervisor: #eda100;
+    --series: #2a78d6; --ref: #75858f;
+    --sub: #d6e2d9; --sub-edge: #2f3e45; --pad: #a4842c; --via: #66757d; --drill: #f7f9fa;
+    --l0: #c4471e; --l1: #8f700a; --l2: #6b4bb8; --l3: #12806b; --l4: #b23d72; --l5: #4f7d17; --lB: #1d6fb0;
+    --rats: rgba(20,32,40,.6);
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 var(--sans); }
+body { min-height: 100vh; }
+button, select, textarea, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: inherit; }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+.muted { color: var(--ink-3); }
+.ink2 { color: var(--ink-2); }
+.num { font-variant-numeric: tabular-nums; }
+h2 { font-size: 18px; font-weight: 600; margin: 0; letter-spacing: .005em; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+
+/* status strip */
+.strip { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px;
+  padding: 10px 20px; background: var(--page); border-bottom: 1px solid var(--hair); }
+.mark { font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 9px; }
+.mark svg { display: block; }
+.pill { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-3); flex: none; }
+.dot.run { background: var(--good); box-shadow: 0 0 0 3px rgba(12,163,12,.18); }
+.dot.pause { background: var(--crit); }
+.dot.off { background: transparent; border: 1.5px solid var(--ink-3); }
+.strip .item { color: var(--ink-2); }
+.strip .item b { color: var(--ink); font-weight: 500; }
+.strip .grow { flex: 1; }
+.needs { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 3px 10px; font-weight: 600;
+  cursor: pointer; }
+.iconbtn { background: none; border: 1px solid var(--hair-2); border-radius: 6px; padding: 3px 8px; cursor: pointer; color: var(--ink-2); }
+.iconbtn:hover { background: var(--raise); }
+
+/* top: board + side column */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) 420px; min-height: calc(100vh - 49px); border-bottom: 1px solid var(--hair); }
+.boardwrap { display: flex; flex-direction: column; min-height: 460px; border-right: 1px solid var(--hair); background: var(--page); min-width: 0; }
+.bhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 20px; padding: 16px 16px 6px 20px; flex-wrap: wrap; }
+.btitle { min-width: 0; flex: 1 1 260px; }
+.bname { font-size: 26px; font-weight: 500; line-height: 1.15; letter-spacing: -.005em; overflow-wrap: anywhere; }
+.bpath { margin-top: 4px; color: var(--ink-3); font-size: 13px; overflow-wrap: anywhere; }
+.bctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.canvasbox { position: relative; flex: 1; min-height: 300px; overflow: hidden; }
+#board { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#board.drag { cursor: grabbing; }
+.bfoot { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 20px; padding: 6px 16px 14px; flex-wrap: wrap; }
+.layerchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bstats { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ink-2); font-size: 13px; justify-content: flex-end; margin-left: auto; }
+.bstats b { color: var(--ink); font-weight: 500; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--hair-2);
+  background: color-mix(in srgb, var(--page) 80%, transparent); color: var(--ink-2); cursor: pointer; font-size: 13px; }
+.chip[aria-pressed="false"] { opacity: .45; }
+.chip i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.ctl { background: color-mix(in srgb, var(--page) 80%, transparent); border: 1px solid var(--hair-2); border-radius: 6px; padding: 4px 9px;
+  color: var(--ink-2); cursor: pointer; font-size: 13px; }
+.ctl:hover { color: var(--ink); }
+.ctl[aria-pressed="true"] { color: var(--ink); border-color: var(--ink-3); }
+select.ctl { max-width: 230px; }
+.btip { position: absolute; z-index: 5; pointer-events: none; background: var(--panel); border: 1px solid var(--hair-2); border-radius: 6px;
+  padding: 6px 9px; font-size: 13px; display: none; max-width: 320px; }
+.btip b { font-weight: 600; }
+.empty-board { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-3); text-align: center; padding: 30px; }
+
+.side { display: flex; flex-direction: column; min-width: 0; max-height: calc(100vh - 49px); position: sticky; top: 49px; }
+.sec { padding: 16px 20px; border-bottom: 1px solid var(--hair); }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.count { font-size: 13px; color: var(--ink-3); }
+.approvals { max-height: 48vh; overflow: auto; }
+.approvals.has { box-shadow: inset 3px 0 0 var(--accent); }
+.req { padding: 12px 0; border-top: 1px solid var(--hair); }
+.req:first-of-type { border-top: 0; padding-top: 2px; }
+.req .t { font-weight: 500; }
+.req .meta { font-size: 13px; color: var(--ink-3); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.tag { font-size: 12px; padding: 1px 7px; border-radius: 4px; background: var(--raise); color: var(--ink-2); border: 1px solid var(--hair); }
+.tag.rel { color: var(--ink); border-color: var(--accent); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+.btn { border-radius: 6px; padding: 5px 12px; cursor: pointer; border: 1px solid var(--hair-2); background: none; color: var(--ink); font-size: 14px; }
+.btn:hover { background: var(--raise); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.quiet { border-color: transparent; color: var(--ink-2); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.note { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
+.form { margin-top: 9px; display: none; }
+.form.open { display: block; }
+textarea { width: 100%; min-height: 64px; resize: vertical; background: var(--page); border: 1px solid var(--hair-2); border-radius: 6px; padding: 8px; }
+.detail { margin-top: 9px; display: none; max-height: 320px; overflow: auto; background: var(--page); border: 1px solid var(--hair);
+  border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
+.detail.open { display: block; }
+.queued { margin-top: 8px; font-size: 13px; color: var(--ink); display: flex; gap: 10px; align-items: center; }
+.queued::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+details > summary { cursor: pointer; color: var(--ink-2); font-size: 14px; margin-top: 10px; }
+.done-row { font-size: 13px; color: var(--ink-3); padding: 3px 0; }
+.alog { margin-top: 8px; max-height: 120px; overflow: auto; color: var(--ink-3); white-space: pre-wrap; }
+
+.feed { flex: 1; min-height: 160px; display: flex; flex-direction: column; overflow: hidden; }
+.feed .ask { font-size: 13px; color: var(--ink-3); margin-bottom: 8px; }
+#feedlist { flex: 1; overflow: auto; margin: 0 -20px; padding: 0 20px; }
+.ev { display: grid; grid-template-columns: 52px 54px minmax(0, 1fr); gap: 8px; padding: 4px 0; border-top: 1px solid var(--hair); font-size: 13px; }
+.ev:first-child { border-top: 0; }
+.ev .tm { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ev .nm { color: var(--ink-2); }
+.ev .tx { overflow-wrap: anywhere; }
+.ev.text .tx { color: var(--ink-2); font-family: var(--sans); font-size: 14px; }
+.ev.err .nm, .ev.err .tx { color: var(--serious); }
+.runner { max-height: 220px; overflow: auto; }
+.job { padding: 6px 0; border-top: 1px solid var(--hair); }
+.job:first-of-type { border-top: 0; }
+.job pre { margin: 6px 0 0; white-space: pre-wrap; color: var(--ink-3); font-family: var(--mono); font-size: 12px; max-height: 140px; overflow: auto; }
+
+/* below the fold */
+.below { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.below > .blk { padding: 22px 24px 26px; border-bottom: 1px solid var(--hair); min-width: 0; }
+.below > .blk:nth-child(odd) { border-right: 1px solid var(--hair); }
+.blk.wide { grid-column: 1 / -1; border-right: 0 !important; }
+.blk .sub { color: var(--ink-3); font-size: 14px; margin: 4px 0 16px; max-width: 75ch; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--hair); border-radius: 8px; margin-bottom: 18px; }
+.tile { padding: 12px 14px; border-left: 1px solid var(--hair); }
+.tile:first-child { border-left: 0; }
+.tile .lbl { color: var(--ink-2); font-size: 13px; }
+.tile .val { font-size: 30px; font-weight: 600; line-height: 1.15; margin-top: 2px; }
+.tile .cmp { font-size: 13px; color: var(--ink-3); margin-top: 3px; }
+.delta { font-weight: 600; }
+.delta.up { color: var(--good); }
+.delta.down { color: var(--crit); }
+.multis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.mchart h3 { font-size: 14px; font-weight: 500; color: var(--ink-2); margin-bottom: 4px; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ctip { position: absolute; pointer-events: none; z-index: 6; background: var(--panel); border: 1px solid var(--hair-2); border-radius: 6px;
+  padding: 7px 10px; font-size: 13px; display: none; min-width: 150px; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.ctip .v { font-weight: 600; font-size: 15px; }
+.ctip .row { display: flex; align-items: center; gap: 7px; }
+.ctip .key { width: 12px; height: 2px; border-radius: 1px; flex: none; }
+.tools { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th { text-align: left; font-weight: 500; color: var(--ink-3); padding: 6px 8px; border-bottom: 1px solid var(--hair-2); white-space: nowrap; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--hair); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tablewrap { overflow: auto; max-height: 460px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); margin: 4px 0 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.tl-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 0; }
+.tl-row .lab { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tl-row .lab small { display: block; color: var(--ink-3); }
+.tl-track { position: relative; height: 22px; }
+.tl-bar { position: absolute; top: 2px; height: 18px; border-radius: 4px; min-width: 3px; cursor: default; }
+.tl-bar.err { outline: 2px solid var(--crit); outline-offset: 1px; }
+.tl-bar span { position: absolute; inset: 0; font-size: 11.5px; line-height: 18px; padding-left: 6px; color: #fff; white-space: nowrap; overflow: hidden; }
+.verdict { grid-column: 2; font-size: 12.5px; color: var(--ink-3); margin-top: -2px; }
+.tl-axis { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; font-size: 12px; color: var(--ink-3); }
+.tl-axis div { display: flex; justify-content: space-between; }
+.md { max-width: 80ch; }
+.md h1, .md h2 { font-size: 17px; margin: 18px 0 6px; }
+.md h1:first-child, .md h2:first-child { margin-top: 0; }
+.md h3 { font-size: 15px; margin: 14px 0 4px; }
+.md p { margin: 6px 0; }
+.md ul { margin: 6px 0; padding-left: 20px; }
+.md li { margin: 3px 0; }
+.md code { font-family: var(--mono); font-size: 12.5px; background: var(--raise); padding: 1px 4px; border-radius: 3px; }
+.md pre { background: var(--page); border: 1px solid var(--hair); border-radius: 6px; padding: 10px; overflow: auto; }
+.md pre code { background: none; padding: 0; }
+.md table { margin: 8px 0; }
+.list-row { display: grid; grid-template-columns: 64px 92px minmax(0, 1fr); gap: 10px; padding: 5px 0; border-top: 1px solid var(--hair); font-size: 13.5px; }
+.list-row:first-child { border-top: 0; }
+.rtag { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--hair-2);
+  text-underline-offset: 3px; cursor: pointer; text-align: left; }
+.linkbtn:hover { text-decoration-color: var(--ink-2); }
+.drawer { position: fixed; inset: 0 0 0 auto; width: min(760px, 100vw); background: var(--panel); border-left: 1px solid var(--hair-2); z-index: 40;
+  transform: translateX(100%); transition: transform .22s ease; display: flex; flex-direction: column; }
+.drawer.open { transform: none; }
+.drawer header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--hair); }
+.drawer .body { overflow: auto; padding: 18px 22px 40px; }
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 39; display: none; }
+.scrim.open { display: block; }
+.err-banner { margin: 10px 20px 0; padding: 8px 12px; border: 1px solid var(--crit); border-radius: 6px; color: var(--ink); display: none; }
+@media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
+@media (max-width: 1100px) {
+  .multis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile:nth-child(3) { border-left: 0; }
+  .tile:nth-child(n+3) { border-top: 1px solid var(--hair); }
+}
+@media (max-width: 980px) {
+  .top { grid-template-columns: 1fr; min-height: 0; }
+  .boardwrap { min-height: 0; border-right: 0; border-bottom: 1px solid var(--hair); }
+  .canvasbox { flex: none; height: 62vw; min-height: 260px; max-height: 60vh; }
+  .side { max-height: none; position: static; }
+  .side .approvals { order: -1; max-height: none; }
+  .feed { max-height: 60vh; }
+  .below { grid-template-columns: 1fr; }
+  .below > .blk:nth-child(odd) { border-right: 0; }
+  .strip { padding: 8px 14px; gap: 4px 14px; }
+  .sec, .below > .blk { padding-left: 16px; padding-right: 16px; }
+}
+@media (max-width: 560px) {
+  .multis { grid-template-columns: 1fr; }
+  #updated, #evaltext { display: none; }
+  .strip { gap: 4px 12px; }
+  .mark { font-size: 15px; }
+  .bname { font-size: 20px; }
+  .bstats { display: none; }
+  .tiles { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="strip" id="strip">
+  <div class="mark">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/><path d="M5 15 L9 15 L13 7 L17 7" fill="none" stroke="var(--l0)" stroke-width="2" stroke-linecap="round"/><circle cx="5" cy="15" r="2" fill="var(--pad)"/><circle cx="17" cy="7" r="2" fill="var(--pad)"/></svg>
+    PCB sandbox
+  </div>
+  <span class="pill" id="runpill"><span class="dot" id="rundot"></span><span id="runtext">Connecting…</span></span>
+  <span class="item" id="cycletext"></span>
+  <span class="item" id="todaytext"></span>
+  <span class="grow"></span>
+  <button class="needs" id="needsbtn" hidden></button>
+  <span class="item" id="evaltext"></span>
+  <span class="item muted" id="updated"></span>
+  <button class="iconbtn" id="themebtn" title="Switch light or dark">Theme</button>
+</header>
+<div class="err-banner" id="errbanner"></div>
+
+<main class="top">
+  <section class="boardwrap" id="boardwrap" aria-label="Board being routed">
+    <div class="bhead">
+      <div class="btitle"><div class="bname" id="bname">Waiting for a board</div><div class="bpath" id="bpath"></div></div>
+      <div class="bctl">
+        <button class="ctl" id="followbtn" aria-pressed="true" title="Show each new routed board as soon as it is written">Follow newest</button>
+        <select class="ctl" id="boardpick" aria-label="Choose a board"></select>
+        <button class="ctl" id="fitbtn" title="Fit the board to the view">Fit</button>
+        <button class="ctl" id="replaybtn" title="Draw the routing again">Replay</button>
+      </div>
+    </div>
+    <div class="canvasbox" id="canvasbox">
+      <canvas id="board"></canvas>
+      <div class="btip" id="btip"></div>
+      <div class="empty-board" id="bempty" hidden><div>No routed boards yet.<br>When the agents route a board, it appears here as soon as the file is written.</div></div>
+    </div>
+    <div class="bfoot"><div class="layerchips" id="layerchips"></div><div class="bstats" id="bstats"></div></div>
+  </section>
+  <aside class="side">
+    <section class="sec approvals" id="approvals">
+      <div class="sec-head"><h2>Needs you</h2><span class="count" id="reqcount"></span></div>
+      <div id="reqlist"><div class="muted">Loading requests…</div></div>
+      <div id="leadreq"></div>
+      <div id="donereq"></div>
+    </section>
+    <section class="sec feed">
+      <div class="sec-head"><h2 id="feedtitle">Agent activity</h2><span class="count" id="feedage"></span></div>
+      <div class="ask" id="feedask"></div>
+      <div id="feedlist"></div>
+    </section>
+    <section class="sec runner" id="runnersec" hidden>
+      <div class="sec-head"><h2>Runner</h2><span class="count" id="runnercount"></span></div>
+      <div id="runner"></div>
+    </section>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="blk wide" id="versions">
+    <div class="sec-head"><h2 id="vtitle">Router versions</h2>
+      <div class="tools"><select class="ctl" id="suitepick" aria-label="Test suite"></select>
+      <button class="ctl" id="vtablebtn" aria-pressed="false">Table</button></div></div>
+    <p class="sub" id="vsub">Each version the builder ships is scored by the referee on the same boards. Grey lines are the reference routers.</p>
+    <div class="tiles" id="tiles"></div>
+    <div class="multis" id="multis"></div>
+    <div id="vtable" hidden></div>
+    <h3 style="margin:22px 0 8px">Board by board</h3>
+    <p class="sub" id="pbsub"></p>
+    <div class="tablewrap" id="perboard"></div>
+  </div>
+  <div class="blk" id="cyclesblk">
+    <div class="sec-head"><h2>Cycles</h2><span class="count" id="cyclecount"></span></div>
+    <p class="sub">Each row is one cycle. Bars are the agents' sessions, from start to end; a red outline marks a failed step.</p>
+    <div class="legend" id="rolelegend"></div>
+    <div id="timeline"></div>
+  </div>
+  <div class="blk" id="usageblk">
+    <div class="sec-head"><h2>Claude usage</h2><button class="ctl" id="utablebtn" aria-pressed="false">Table</button></div>
+    <p class="sub">List-price estimate per day and role, as Claude Code reports it. Your Max plan isn't billed this; it shows where the plan's usage goes.</p>
+    <div class="legend" id="usagelegend"></div>
+    <div class="chart" id="usage"></div>
+    <div id="utable" hidden></div>
+  </div>
+  <div class="blk" id="statusblk">
+    <div class="sec-head"><h2>Lead's status</h2><span class="count" id="statusage"></span></div>
+    <div class="md" id="statusmd"></div>
+  </div>
+  <div class="blk" id="logblk">
+    <div class="sec-head"><h2>Referee reports</h2></div>
+    <div id="reports"></div>
+    <h2 style="margin:26px 0 10px">Commits</h2>
+    <div id="commits"></div>
+    <h2 style="margin:26px 0 10px">Driver events</h2>
+    <div id="events"></div>
+  </div>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <header><h2 id="dtitle"></h2><button class="iconbtn" id="dclose">Close</button></header>
+  <div class="body md" id="dbody"></div>
+</aside>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const fmtInt = (n) => n == null || isNaN(n) ? "–" : Math.round(n).toLocaleString();
+const fmt1 = (n) => n == null || isNaN(n) ? "–" : (Math.round(n * 10) / 10).toLocaleString(undefined, {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const fmt2 = (n) => n == null || isNaN(n) ? "–" : n.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const pct = (n, d = 1) => n == null || isNaN(n) ? "–" : (n * 100).toFixed(d) + "%";
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ROLES = ["lead", "builder", "referee", "supervisor"];
+const ROLE_NAME = {lead: "Lead", builder: "Builder", referee: "Referee", supervisor: "Supervisor"};
+function cssv(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function ago(ts) {
+  if (!ts) return "";
+  const s = Math.max(0, Date.now() / 1000 - ts);
+  if (s < 50) return "just now";
+  if (s < 3600) return Math.round(s / 60) + " min ago";
+  if (s < 86400) return Math.round(s / 3600) + " h ago";
+  return Math.round(s / 86400) + " d ago";
+}
+function dur(s) {
+  s = Math.max(0, Math.round(s));
+  if (s < 60) return s + " s";
+  if (s < 3600) return Math.round(s / 60) + " min";
+  return Math.floor(s / 3600) + " h " + Math.round((s % 3600) / 60) + " min";
+}
+function hhmm(ts) { const d = new Date(ts * 1000); return d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}); }
+function cycleTime(id) { const m = /^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/.exec(id || ""); return m ? `${m[2]}-${m[3]} ${m[4]}:${m[5]}` : (id || ""); }
+
+/* ---------- theme ---------- */
+(function () {
+  let t = null;
+  try { t = localStorage.getItem("pcb-theme"); } catch (e) {}
+  if (t) document.documentElement.dataset.theme = t;
+  $("themebtn").onclick = () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    const next = cur === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("pcb-theme", next); } catch (e) {}
+    view.colors(); view.draw(); renderScores(); renderHistory();
+  };
+})();
+
+/* ---------- API ---------- */
+let lastOk = 0;
+async function api(path, opts) {
+  const r = await fetch(path, Object.assign({credentials: "same-origin", cache: "no-store"}, opts || {}));
+  if (r.status === 401) { showErr("The dashboard key is missing. Open the link that pcb dash printed on the PC."); throw new Error("401"); }
+  const j = await r.json().catch(() => ({error: "bad response"}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  lastOk = Date.now();
+  $("errbanner").style.display = "none";
+  return j;
+}
+function showErr(msg) { const b = $("errbanner"); b.textContent = msg; b.style.display = "block"; }
+function poll(fn, ms) {
+  let timer = null;
+  const run = async () => {
+    try { await fn(); } catch (e) { if (String(e.message) !== "401") console.warn(e); }
+    timer = setTimeout(run, document.hidden ? ms * 4 : ms);
+  };
+  run();
+  return () => { clearTimeout(timer); run(); };
+}
+setInterval(() => {
+  if (!lastOk) return;
+  const s = (Date.now() - lastOk) / 1000;
+  $("updated").textContent = s < 8 ? "Live" : "Last update " + Math.round(s) + " s ago";
+  if (s > 30) showErr("Lost contact with the PC. The page keeps trying; check that it's on and that pcb dash is running.");
+}, 1000);
+
+/* ---------- status strip ---------- */
+let S = null;
+async function loadState() {
+  S = await api("/api/state");
+  const dot = $("rundot"), txt = $("runtext");
+  dot.className = "dot";
+  const step = S.steps && S.steps[0];
+  const st = S.loop.state || "";
+  if (step) {
+    dot.classList.add("run");
+    txt.textContent = `${ROLE_NAME[step.role] || step.role} working, ${dur(step.elapsed_s)}`;
+  } else if (S.loop.busy) {
+    dot.classList.add("run"); txt.textContent = "Cycle running, between steps";
+  } else if (/^paused/.test(st)) {
+    dot.classList.add("pause"); txt.textContent = "Paused: " + st.replace(/^paused( by the supervisor)?:?\s*/, "");
+  } else if (S.loop.alive) {
+    txt.textContent = /^waiting/.test(st) ? "Waiting: " + st.replace(/^waiting:\s*/, "") : (st || "On, between cycles");
+  } else {
+    dot.classList.add("off");
+    txt.textContent = /^stopped/.test(st) ? "Stopped" : st ? "Not running. Last: " + st : "Not running";
+  }
+  $("cycletext").textContent = step && step.cycle ? "Cycle " + cycleTime(step.cycle) : "";
+  $("todaytext").innerHTML = "";
+  $("todaytext").append("Today ", el("b", null, `${S.today.done} of ${S.today.cap}`), " cycles");
+  $("evaltext").textContent = S.evaluator ? `Scores count under ${S.evaluator}` : "No evaluator release yet";
+  renderRunner(S.jobs || []);
+  if (followNewest && S.git && S.git.time) {}
+}
+
+/* ---------- live agent feed ---------- */
+let feedSig = "";
+async function loadFeed() {
+  const F = await api("/api/feed");
+  const step = S && S.steps && S.steps[0];
+  const live = step && F.mtime && Date.now() / 1000 - F.mtime < 900;
+  const role = (step && step.role) || F.role;
+  $("feedtitle").textContent = live ? `${ROLE_NAME[role] || "Agent"} at work` : "Last agent session";
+  $("feedage").textContent = F.mtime ? (live ? "live" : ago(F.mtime)) : "";
+  $("feedask").textContent = F.prompt ? "Asked: " + F.prompt : "";
+  const sig = F.file + F.events.length + (F.events.length ? F.events[F.events.length - 1].t : "");
+  if (sig === feedSig) return;
+  feedSig = sig;
+  const list = $("feedlist");
+  const stick = list.scrollTop + list.clientHeight >= list.scrollHeight - 30;
+  list.textContent = "";
+  if (!F.events.length) list.append(el("div", "muted", "No agent session recorded yet."));
+  for (const e of F.events) {
+    const row = el("div", "ev " + (e.kind === "text" ? "text" : e.kind === "error" ? "err" : ""));
+    const t = e.t ? new Date(e.t) : null;
+    row.append(el("span", "tm", t && !isNaN(t) ? t.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", second: "2-digit"}).slice(0, 8) : ""));
+    row.append(el("span", "nm", e.kind === "text" ? "says" : e.name));
+    row.append(el("span", "tx" + (e.kind === "tool" ? " mono" : ""), e.text));
+    list.append(row);
+  }
+  if (stick) list.scrollTop = list.scrollHeight;
+}
+
+function renderRunner(jobs) {
+  const sec = $("runnersec"), box = $("runner");
+  if (!jobs.length) { sec.hidden = true; return; }
+  sec.hidden = false;
+  box.textContent = "";
+  const running = jobs.filter((j) => j.running).length;
+  $("runnercount").textContent = running ? `${running} running` : "idle";
+  jobs.slice(0, 4).forEach((j, i) => {
+    const d = el("div", "job");
+    const head = el("div");
+    head.append(el("b", null, j.id), el("span", "muted", j.running ? "  running" : (j.exit !== "" ? `  finished, exit ${j.exit}` : "  stopped")), el("span", "muted", "  " + ago(j.mtime)));
+    d.append(head);
+    if (j.cmd) d.append(el("div", "mono muted", j.cmd));
+    if ((j.running || i === 0) && j.log.length) d.append(el("pre", null, j.log.join("\n")));
+    box.append(d);
+  });
+}
+
+/* ---------- approvals ---------- */
+const KIND_LABEL = {release: "Evaluator release", uv: "Packages", change: "Changes files only you can change", decide: "Decision"};
+let reqData = null;
+async function loadRequests() {
+  reqData = await api("/api/requests");
+  renderRequests();
+}
+function renderRequests() {
+  const R = reqData; if (!R) return;
+  const mine = R.items.filter((r) => r.human), lead = R.items.filter((r) => !r.human);
+  const open = mine.filter((r) => !r.pending).length;
+  $("reqcount").textContent = mine.length ? `${mine.length} open` : "";
+  $("approvals").classList.toggle("has", open > 0);
+  const nb = $("needsbtn");
+  nb.hidden = open === 0;
+  nb.textContent = open === 1 ? "1 request needs you" : `${open} requests need you`;
+  const list = $("reqlist");
+  const openIds = new Set([...list.querySelectorAll(".req")].filter((r) => r.dataset.keep === "1").map((r) => r.dataset.key));
+  if (openIds.size) { renderSide(R, lead); return; }  // don't wipe a form someone is typing in
+  list.textContent = "";
+  if (!mine.length) list.append(el("div", "muted", "Nothing needs you right now."));
+  for (const r of mine) list.append(reqRow(r));
+  renderSide(R, lead);
+}
+function renderSide(R, lead) {
+  const lb = $("leadreq"); lb.textContent = "";
+  if (lead.length) {
+    const d = el("details"); d.append(el("summary", null, `${lead.length} more for the lead (handled inside the cycles)`));
+    for (const r of lead) d.append(reqRow(r));
+    lb.append(d);
+  }
+  const db = $("donereq"); db.textContent = "";
+  if (R.done.length || R.log.length) {
+    const d = el("details"); d.append(el("summary", null, "Recently answered"));
+    for (const x of R.done.slice(0, 8)) {
+      const verb = {accepted: "Approved", rejected: "Rejected", answered: "Answered"}[x.decision] || x.decision;
+      d.append(el("div", "done-row", `${verb} ${x.key}${x.action ? " (" + x.action + ")" : ""}, ${ago(x.mtime)}${x.text ? ": " + x.text : ""}`));
+    }
+    if (R.log.length) d.append(el("div", "alog mono", R.log.join("\n")));
+    db.append(d);
+  }
+}
+function reqRow(r) {
+  const box = el("div", "req"); box.dataset.key = r.key;
+  box.append(el("div", "t", r.title || r.key));
+  const meta = el("div", "meta");
+  meta.append(el("span", null, r.key.startsWith("bd:") ? "task " + r.key.slice(3) : r.key.replace(/^comms\/rfc\//, "request ")));
+  const tag = el("span", "tag" + (r.kind === "release" ? " rel" : ""), r.kind === "release" ? `Release ${r.detail}` : r.kind === "uv" ? `uv add ${r.detail}` : KIND_LABEL[r.kind] || r.kind);
+  meta.append(tag);
+  box.append(meta);
+  const detail = el("div", "detail");
+  if (r.pending) {
+    const q = el("div", "queued");
+    const verb = {accepted: "Approved", rejected: "Rejected", answered: "Answered"}[r.pending.decision] || r.pending.decision;
+    q.append(el("span", null, `${verb}. It's applied before the next cycle, or now if nothing is running.`));
+    const c = el("button", "btn quiet", "Cancel");
+    c.onclick = () => send(r, "cancel", "", "", c);
+    q.append(c);
+    box.append(q);
+    return box;
+  }
+  const acts = el("div", "acts");
+  const form = el("div", "form");
+  const ta = el("textarea"); ta.placeholder = "Your answer (the agents read it)";
+  const formActs = el("div", "acts");
+  form.append(ta, formActs);
+  let primary;
+  if (r.kind === "release") primary = mkBtn(`Approve release ${r.detail}`, "primary", () => send(r, "accepted", "release:" + r.detail, "", primary));
+  else if (r.kind === "uv") primary = mkBtn(`Approve: uv add ${r.detail}`, "primary", () => send(r, "accepted", "uv:" + r.detail, "", primary));
+  else if (r.kind === "change") primary = mkBtn("Approve and apply", "primary", () => send(r, "accepted", "claude", "", primary));
+  else primary = mkBtn("Approve", "primary", () => send(r, "accepted", "", "", primary));
+  const ans = mkBtn("Answer…", "", () => openForm("answer"));
+  const rej = mkBtn("Reject…", "", () => openForm("reject"));
+  const det = mkBtn("Details", "quiet", async () => {
+    detail.classList.toggle("open");
+    if (detail.classList.contains("open") && !detail.dataset.loaded) {
+      detail.textContent = "Loading…";
+      try { const j = await api("/api/request?key=" + encodeURIComponent(r.key)); detail.textContent = j.text || "(empty)"; detail.dataset.loaded = "1"; }
+      catch (e) { detail.textContent = "Couldn't load it: " + e.message; }
+    }
+  });
+  acts.append(primary, ans, rej, det);
+  box.append(acts);
+  if (r.kind === "change") box.append(el("div", "note", "Claude makes the change before the next cycle, then the self-tests run. If they fail, the change is set aside and the request stays open."));
+  function openForm(which) {
+    box.dataset.keep = "1";
+    form.classList.add("open");
+    formActs.textContent = "";
+    ta.placeholder = which === "answer" ? "Your answer (the agents read it)" : "Why (the agents read it)";
+    if (which === "answer") {
+      const act = r.kind === "release" ? "release:" + r.detail : r.kind === "uv" ? "uv:" + r.detail : r.kind === "change" ? "claude" : "";
+      const label = r.kind === "release" ? `Approve release ${r.detail} with this answer` : r.kind === "change" ? "Approve and apply with this answer" : "Approve with this answer";
+      const appr = mkBtn(label, "primary", () => { if (ta.value.trim()) send(r, "accepted", act, ta.value, appr); });
+      const sendA = mkBtn("Only answer", "", () => { if (ta.value.trim()) send(r, "answered", "", ta.value, sendA); });
+      formActs.append(appr, sendA);
+    } else {
+      const sendR = mkBtn("Reject request", "primary", () => send(r, "rejected", "", ta.value, sendR));
+      formActs.append(sendR);
+    }
+    formActs.append(mkBtn("Cancel", "quiet", () => { form.classList.remove("open"); box.dataset.keep = ""; }));
+    ta.focus();
+  }
+  box.append(form, detail);
+  return box;
+}
+function mkBtn(text, cls, fn) { const b = el("button", "btn " + (cls || ""), text); b.type = "button"; b.onclick = fn; return b; }
+async function send(r, decision, action, text, btn) {
+  if (btn) btn.disabled = true;
+  try {
+    await api("/api/decide", {method: "POST", headers: {"Content-Type": "application/json", "X-PCB": "1"},
+                              body: JSON.stringify({key: r.key, decision, action, text})});
+    const row = document.querySelector(`.req[data-key="${CSS.escape(r.key)}"]`);
+    if (row) row.dataset.keep = "";
+    setTimeout(refreshRequests, 1500);
+    setTimeout(refreshRequests, 6000);
+  } catch (e) { alert("Couldn't send that: " + e.message); if (btn) btn.disabled = false; }
+}
+let refreshRequests = () => {};
+$("needsbtn").onclick = () => $("approvals").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"});
+
+/* ---------- board viewer ---------- */
+const view = {
+  b: null, scale: 1, tx: 0, ty: 0, dpr: 1, visible: [], showRats: true, showDrc: true, reveal: 1, hl: -1,
+  colors() {
+    const ln = this.b ? this.b.layers : [];
+    this.lc = ln.map((name, i) => name === "B.Cu" ? cssv("--lB") : name === "F.Cu" ? cssv("--l0") : cssv("--l" + (Math.min(i, 5))));
+    this.c = {sub: cssv("--sub"), edge: cssv("--sub-edge"), pad: cssv("--pad"), via: cssv("--via"), drill: cssv("--drill"),
+              rats: cssv("--rats"), crit: cssv("--crit"), page: cssv("--page"), ink3: cssv("--ink-3"), ink: cssv("--ink")};
+  },
+  set(b, animate) {
+    this.b = b; this.hl = -1;
+    this.visible = b.layers.map(() => true);
+    this.colors();
+    this.index();
+    this.fit();
+    if (animate && !reduceMotion) this.replay(); else { this.reveal = 1; this.draw(); }
+  },
+  index() {
+    const b = this.b, cell = 2, g = new Map();
+    const add = (x, y, item) => { const k = Math.floor(x / cell) + "," + Math.floor(y / cell); (g.get(k) || g.set(k, []).get(k)).push(item); };
+    b.tracks.forEach((t, i) => {
+      const n = Math.max(1, Math.ceil(Math.hypot(t[2] - t[0], t[3] - t[1]) / cell));
+      for (let k = 0; k <= n; k++) add(t[0] + (t[2] - t[0]) * k / n, t[1] + (t[3] - t[1]) * k / n, ["t", i]);
+    });
+    b.pads.forEach((p, i) => add(p[0], p[1], ["p", i]));
+    b.vias.forEach((v, i) => add(v[0], v[1], ["v", i]));
+    this.grid = g; this.cell = cell;
+  },
+  fit() {
+    const cv = $("board"), r = cv.getBoundingClientRect();
+    this.dpr = window.devicePixelRatio || 1;
+    cv.width = Math.max(1, Math.round(r.width * this.dpr)); cv.height = Math.max(1, Math.round(r.height * this.dpr));
+    if (!this.b) return;
+    if (r.width < 40 || r.height < 40) return;  // not laid out yet
+    const [x0, y0, x1, y1] = this.b.bbox, w = Math.max(1, x1 - x0), h = Math.max(1, y1 - y0);
+    const pad = Math.min(24, r.width * 0.04);
+    this.scale = Math.max(0.01, Math.min((r.width - 2 * pad) / w, (r.height - 2 * pad) / h));
+    this.tx = (r.width - w * this.scale) / 2 - x0 * this.scale;
+    this.ty = (r.height - h * this.scale) / 2 - y0 * this.scale;
+  },
+  replay() {
+    const t0 = performance.now(), D = 1700;
+    const step = (now) => {
+      this.reveal = Math.min(1, (now - t0) / D);
+      this.draw();
+      if (this.reveal < 1) requestAnimationFrame(step);
+    };
+    this.reveal = 0; requestAnimationFrame(step);
+  },
+  draw() {
+    const cv = $("board"), ctx = cv.getContext("2d"), b = this.b;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    if (!b || !(this.scale > 0)) return;
+    const s = this.scale * this.dpr;
+    ctx.setTransform(s, 0, 0, s, this.tx * this.dpr, this.ty * this.dpr);
+    const px = 1 / s;
+    // substrate: fill the outline (edges are drawn as paths; fill the bbox if the outline isn't closed)
+    ctx.fillStyle = this.c.sub;
+    ctx.beginPath();
+    let closed = false;
+    for (const e of b.edges) {
+      if (e.length >= 6 && Math.hypot(e[0] - e[e.length - 2], e[1] - e[e.length - 1]) < 1e-3) {
+        ctx.moveTo(e[0], e[1]); for (let i = 2; i < e.length; i += 2) ctx.lineTo(e[i], e[i + 1]); ctx.closePath(); closed = true;
+      }
+    }
+    if (!closed) { const [x0, y0, x1, y1] = b.bbox; ctx.rect(x0, y0, x1 - x0, y1 - y0); }
+    ctx.fill("evenodd");
+    const order = b.layers.map((_, i) => i).reverse();  // bottom layer first, F.Cu on top
+    const hl = this.hl;
+    // zones
+    ctx.globalAlpha = 0.2;
+    for (const z of b.zones) {
+      if (!this.visible[z[0]]) continue;
+      ctx.fillStyle = this.lc[z[0]];
+      ctx.beginPath(); const p = z[2]; ctx.moveTo(p[0], p[1]);
+      for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    // tracks
+    const nT = b.tracks.length, upto = Math.floor(nT * this.reveal);
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (const L of order) {
+      if (!this.visible[L]) continue;
+      ctx.strokeStyle = this.lc[L];
+      for (let i = 0; i < upto; i++) {
+        const t = b.tracks[i];
+        if (t[5] !== L) continue;
+        ctx.globalAlpha = hl >= 0 && t[6] !== hl ? 0.28 : 1;
+        ctx.lineWidth = Math.max(t[4], px);
+        ctx.beginPath(); ctx.moveTo(t[0], t[1]); ctx.lineTo(t[2], t[3]); ctx.stroke();
+      }
+      if (this.reveal >= 1) for (const a of b.arcs) {
+        if (a[0] !== L) continue;
+        ctx.globalAlpha = hl >= 0 && a[2] !== hl ? 0.28 : 1;
+        ctx.lineWidth = Math.max(a[1], px);
+        const p = a[3]; ctx.beginPath(); ctx.moveTo(p[0], p[1]);
+        for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    // pads
+    for (const p of b.pads) {
+      let on = false;
+      for (let L = 0; L < b.layers.length; L++) if ((p[6] >> L) & 1 && this.visible[L]) { on = true; break; }
+      if (!on) continue;
+      ctx.globalAlpha = hl >= 0 && p[7] !== hl ? 0.35 : 1;
+      ctx.fillStyle = this.c.pad;
+      ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(-p[4] * Math.PI / 180);
+      const w = p[2], h = p[3];
+      ctx.beginPath();
+      if (p[5] === 1) ctx.arc(0, 0, Math.max(w, h) / 2, 0, Math.PI * 2);
+      else if (p[5] === 2) { const r = Math.min(w, h) / 2; if (ctx.roundRect) ctx.roundRect(-w / 2, -h / 2, w, h, r); else ctx.rect(-w / 2, -h / 2, w, h); }
+      else if (p[5] === 3) { const r = Math.min(w, h) * 0.25; if (ctx.roundRect) ctx.roundRect(-w / 2, -h / 2, w, h, r); else ctx.rect(-w / 2, -h / 2, w, h); }
+      else ctx.rect(-w / 2, -h / 2, w, h);
+      ctx.fill();
+      if (p[8] > 0) { ctx.fillStyle = this.c.drill; ctx.beginPath(); ctx.arc(0, 0, p[8] / 2, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+    // vias
+    if (this.reveal >= 1) for (const v of b.vias) {
+      ctx.globalAlpha = hl >= 0 && v[4] !== hl ? 0.35 : 1;
+      ctx.fillStyle = this.c.via; ctx.beginPath(); ctx.arc(v[0], v[1], v[2] / 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = this.c.drill; ctx.beginPath(); ctx.arc(v[0], v[1], Math.max(v[3] / 2, px * 0.6), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    // outline
+    ctx.strokeStyle = this.c.edge; ctx.lineWidth = Math.max(0.15, 1.4 * px);
+    for (const e of b.edges) { ctx.beginPath(); ctx.moveTo(e[0], e[1]); for (let i = 2; i < e.length; i += 2) ctx.lineTo(e[i], e[i + 1]); ctx.stroke(); }
+    // reference designators when zoomed in
+    if (this.scale > 7 && b.refs.length < 4000) {
+      ctx.fillStyle = this.c.ink3; ctx.font = `${11 * px}px ${cssv("--sans") || "sans-serif"}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      for (const r of b.refs) ctx.fillText(r[0], r[1], r[2]);
+    }
+    // unrouted connections
+    const rats = b.drc && b.drc.unconnected && b.drc.unconnected.length ? b.drc.unconnected : b.ratsnest;
+    if (this.showRats && this.reveal >= 1 && rats.length) {
+      ctx.strokeStyle = this.c.rats; ctx.lineWidth = 1.2 * px; ctx.setLineDash([]);
+      ctx.beginPath(); for (const l of rats) { ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); } ctx.stroke();
+    }
+    // DRC errors
+    if (this.showDrc && b.drc && b.drc.violations.length && this.reveal >= 1) {
+      ctx.strokeStyle = this.c.crit; ctx.lineWidth = 2 * px;
+      for (const v of b.drc.violations) { ctx.beginPath(); ctx.arc(v[0], v[1], 7 * px, 0, Math.PI * 2); ctx.stroke(); }
+    }
+  },
+  toWorld(cx, cy) { return [(cx - this.tx) / this.scale, (cy - this.ty) / this.scale]; },
+  hit(cx, cy) {
+    if (!this.b) return null;
+    const [x, y] = this.toWorld(cx, cy), b = this.b, tol = 5 / this.scale;
+    let best = null, bd = Infinity;
+    const gx = Math.floor(x / this.cell), gy = Math.floor(y / this.cell);
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+      for (const [k, idx] of this.grid.get((gx + i) + "," + (gy + j)) || []) {
+        let d;
+        if (k === "t") {
+          const t = b.tracks[idx]; if (!this.visible[t[5]]) continue;
+          const dx = t[2] - t[0], dy = t[3] - t[1], L2 = dx * dx + dy * dy;
+          const u = L2 ? Math.max(0, Math.min(1, ((x - t[0]) * dx + (y - t[1]) * dy) / L2)) : 0;
+          d = Math.hypot(x - (t[0] + u * dx), y - (t[1] + u * dy)) - t[4] / 2;
+        } else if (k === "p") { const p = b.pads[idx]; d = Math.hypot(x - p[0], y - p[1]) - Math.min(p[2], p[3]) / 2; }
+        else { const v = b.vias[idx]; d = Math.hypot(x - v[0], y - v[1]) - v[2] / 2; }
+        if (d < tol && d < bd) { bd = d; best = [k, idx]; }
+      }
+    }
+    return best;
+  },
+};
+function boardStats(b) {
+  const box = $("bstats"); box.textContent = "";
+  const line = (label, value) => { const d = el("span"); d.append(el("b", "num", value), " " + label); box.append(d); };
+  line("tracks", fmtInt(b.stats.tracks));
+  line("mm of copper", fmtInt(b.stats.length_mm));
+  line("vias", fmtInt(b.stats.vias));
+  line(b.stats.unrouted_source === "KiCad DRC" ? "unrouted (KiCad DRC)" : "unrouted (estimated)", fmtInt(b.stats.unrouted));
+  if (b.drc) line("DRC violations", fmtInt(b.drc.violations.length));
+}
+function layerChips(b) {
+  const box = $("layerchips"); box.textContent = "";
+  b.layers.forEach((name, i) => {
+    const c = el("button", "chip"); c.type = "button"; c.setAttribute("aria-pressed", "true");
+    const sw = el("i"); sw.style.background = view.lc[i]; c.append(sw, name);
+    c.onclick = () => { view.visible[i] = !view.visible[i]; c.setAttribute("aria-pressed", String(view.visible[i])); view.draw(); };
+    box.append(c);
+  });
+  const rn = el("button", "chip"); rn.type = "button"; rn.setAttribute("aria-pressed", String(view.showRats));
+  const sw = el("i"); sw.style.background = "transparent"; sw.style.borderTop = "2px solid " + view.c.rats; sw.style.height = "0"; rn.append(sw, "Unrouted");
+  rn.onclick = () => { view.showRats = !view.showRats; rn.setAttribute("aria-pressed", String(view.showRats)); view.draw(); };
+  box.append(rn);
+  if (b.drc) {
+    const dc = el("button", "chip"); dc.type = "button"; dc.setAttribute("aria-pressed", String(view.showDrc));
+    const s2 = el("i"); s2.style.border = "2px solid " + view.c.crit; s2.style.borderRadius = "50%"; s2.style.background = "transparent"; dc.append(s2, "DRC errors");
+    dc.onclick = () => { view.showDrc = !view.showDrc; dc.setAttribute("aria-pressed", String(view.showDrc)); view.draw(); };
+    box.append(dc);
+  }
+}
+let followNewest = true, currentBoard = "", currentMtime = 0, boardList = null;
+async function loadBoards() {
+  boardList = await api("/api/boards");
+  const pick = $("boardpick"), keep = pick.value;
+  pick.textContent = "";
+  const g1 = el("optgroup"); g1.label = "Routed by the agents (newest first)";
+  for (const b of boardList.outputs) { const o = el("option", null, `${b.path.split("/").pop()}  ${ago(b.mtime)}`); o.value = b.path; o.title = b.path; g1.append(o); }
+  const g2 = el("optgroup"); g2.label = "Input boards";
+  for (const b of boardList.inputs.slice(0, 80)) { const o = el("option", null, b.path); o.value = b.path; g2.append(o); }
+  if (g1.children.length) pick.append(g1);
+  if (g2.children.length) pick.append(g2);
+  $("bempty").hidden = !!(boardList.outputs.length || currentBoard);
+  if (followNewest && boardList.outputs.length) {
+    const n = boardList.outputs[0];
+    if (n.path !== currentBoard || n.mtime !== currentMtime) await showBoard(n.path, true);
+    pick.value = n.path;
+  } else if (keep) pick.value = keep;
+}
+async function showBoard(path, animate) {
+  $("bname").textContent = path.split("/").pop().replace(/\.kicad_pcb$/, "");
+  $("bpath").textContent = "Loading " + path + "…";
+  try {
+    const b = await api("/api/board?path=" + encodeURIComponent(path));
+    currentBoard = b.path; currentMtime = b.mtime;
+    $("bpath").textContent = `${b.path}, written ${ago(b.mtime)}`;
+    $("bempty").hidden = true;
+    view.set(b, animate);
+    layerChips(b); boardStats(b);
+  } catch (e) { $("bpath").textContent = "Couldn't read this board: " + e.message; }
+}
+(function boardUI() {
+  const cv = $("board"), tip = $("btip");
+  let drag = null, pinch = null;
+  const rect = () => cv.getBoundingClientRect();
+  const zoomAt = (cx, cy, f) => {
+    const [wx, wy] = view.toWorld(cx, cy);
+    view.scale = Math.max(0.05, Math.min(400, view.scale * f));
+    view.tx = cx - wx * view.scale; view.ty = cy - wy * view.scale; view.draw();
+  };
+  cv.addEventListener("wheel", (e) => { e.preventDefault(); const r = rect(); zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015)); }, {passive: false});
+  cv.addEventListener("pointerdown", (e) => {
+    cv.setPointerCapture(e.pointerId);
+    drag = {x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty, moved: false, id: e.pointerId};
+    cv.classList.add("drag");
+  });
+  cv.addEventListener("pointermove", (e) => {
+    const r = rect();
+    if (drag && drag.id === e.pointerId && !pinch) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+      view.tx = drag.tx + dx; view.ty = drag.ty + dy; view.draw(); tip.style.display = "none"; return;
+    }
+    const h = view.hit(e.clientX - r.left, e.clientY - r.top);
+    if (!h) { tip.style.display = "none"; return; }
+    const b = view.b; tip.textContent = "";
+    if (h[0] === "t") { const t = b.tracks[h[1]]; tip.append(el("b", null, b.nets[t[6]] || "no net"), el("div", null, `${b.layers[t[5]]}, ${t[4]} mm wide`)); }
+    else if (h[0] === "p") { const p = b.pads[h[1]]; tip.append(el("b", null, b.nets[p[7]] || "no net"), el("div", null, `pad ${p[2]}×${p[3]} mm`)); }
+    else { const v = b.vias[h[1]]; tip.append(el("b", null, b.nets[v[4]] || "no net"), el("div", null, `via ${v[2]} mm, drill ${v[3]} mm`)); }
+    tip.append(el("div", "muted", "Click to highlight this net"));
+    tip.style.display = "block";
+    const x = Math.min(e.clientX - r.left + 14, r.width - 220), y = Math.min(e.clientY - r.top + 14, r.height - 70);
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  });
+  const end = (e) => {
+    if (drag && !drag.moved && e.type === "pointerup") {
+      const r = rect(), h = view.hit(e.clientX - r.left, e.clientY - r.top);
+      const b = view.b;
+      const net = !h ? -1 : h[0] === "t" ? b.tracks[h[1]][6] : h[0] === "p" ? b.pads[h[1]][7] : b.vias[h[1]][4];
+      view.hl = net > 0 && net !== view.hl ? net : -1; view.draw();
+    }
+    drag = null; cv.classList.remove("drag");
+  };
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  cv.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+  cv.addEventListener("dblclick", () => { view.fit(); view.draw(); });
+  cv.addEventListener("touchstart", (e) => { if (e.touches.length === 2) { const [a, b] = e.touches; pinch = {d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)}; } }, {passive: true});
+  cv.addEventListener("touchmove", (e) => {
+    if (e.touches.length === 2 && pinch) {
+      e.preventDefault();
+      const [a, b] = e.touches, d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), r = rect();
+      zoomAt((a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top, d / pinch.d); pinch.d = d;
+    }
+  }, {passive: false});
+  cv.addEventListener("touchend", () => { pinch = null; });
+  new ResizeObserver(() => { view.fit(); if (view.b) view.draw(); }).observe($("canvasbox"));
+  $("fitbtn").onclick = () => { view.fit(); view.draw(); };
+  $("replaybtn").onclick = () => { if (view.b) view.replay(); };
+  $("followbtn").onclick = () => {
+    followNewest = !followNewest; $("followbtn").setAttribute("aria-pressed", String(followNewest));
+    if (followNewest) loadBoards();
+  };
+  $("boardpick").onchange = () => {
+    followNewest = false; $("followbtn").setAttribute("aria-pressed", "false");
+    showBoard($("boardpick").value, true);
+  };
+})();
+
+/* ---------- charts ---------- */
+const NS = "http://www.w3.org/2000/svg";
+const sv = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+function niceTicks(lo, hi, n = 4, minStep = 0) {
+  if (!isFinite(lo) || !isFinite(hi)) return [0, 1];
+  if (hi - lo < 1e-9) { hi = lo + Math.max(1, minStep); }
+  const span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  let step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= n + 0.01) || 10 * mag;
+  if (minStep && step < minStep) step = minStep;
+  const out = []; for (let v = Math.floor(lo / step) * step; v <= hi + step * 0.001; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+/* one series over versions, with grey reference lines; crosshair tooltip */
+function lineChart(box, o) {
+  box.textContent = ""; box.classList.add("chart");
+  const W = 320, H = 170, m = {l: 40, r: 74, t: 10, b: 24};
+  const svg = sv("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.title}, box);
+  const vals = o.values.filter((v) => v != null);
+  if (!vals.length) { box.append(el("div", "muted", "No data yet.")); return; }
+  const all = vals.concat(o.refs.map((r) => r.value).filter((v) => v != null));
+  let lo = Math.min(...all), hi = Math.max(...all);
+  if (o.zero) lo = Math.min(0, lo);
+  if (o.max != null) hi = Math.max(hi, o.max);
+  const ticks = niceTicks(lo, hi, 4, o.intTicks ? 1 : 0); lo = ticks[0]; hi = ticks[ticks.length - 1];
+  const X = (i) => m.l + (o.labels.length < 2 ? (W - m.l - m.r) / 2 : i * (W - m.l - m.r) / (o.labels.length - 1));
+  const Y = (v) => m.t + (H - m.t - m.b) * (1 - (v - lo) / ((hi - lo) || 1));
+  const grid = cssv("--hair"), axis = cssv("--hair-2"), muted = cssv("--ink-3"), ink2 = cssv("--ink-2");
+  for (const t of ticks) {
+    sv("line", {x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: grid, "stroke-width": 1}, svg);
+    const tx = sv("text", {x: m.l - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 11, fill: muted, style: "font-variant-numeric:tabular-nums"}, svg);
+    tx.textContent = o.fmtTick(t);
+  }
+  sv("line", {x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: axis, "stroke-width": 1}, svg);
+  const step = Math.ceil(o.labels.length / 6);
+  o.labels.forEach((l, i) => {
+    if (i % step && i !== o.labels.length - 1) return;
+    const t = sv("text", {x: X(i), y: H - 7, "text-anchor": "middle", "font-size": 11, fill: muted}, svg); t.textContent = l;
+  });
+  for (const r of o.refs) {
+    if (r.value == null) continue;
+    sv("line", {x1: m.l, x2: W - m.r, y1: Y(r.value), y2: Y(r.value), stroke: cssv("--ref"), "stroke-width": 1.5, opacity: 0.8}, svg);
+    const t = sv("text", {x: W - m.r + 6, y: Y(r.value) + 4, "font-size": 11, fill: ink2}, svg); t.textContent = r.name;
+  }
+  const col = cssv("--series");
+  let d = ""; o.values.forEach((v, i) => { if (v == null) return; d += (d ? "L" : "M") + X(i) + " " + Y(v); });
+  sv("path", {d, fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}, svg);
+  o.values.forEach((v, i) => { if (v != null) sv("circle", {cx: X(i), cy: Y(v), r: 4, fill: col, stroke: cssv("--page"), "stroke-width": 2}, svg); });
+  const li = o.values.length - 1;
+  if (o.values[li] != null) { const t = sv("text", {x: X(li) + 8, y: Y(o.values[li]) - 8, "font-size": 12, "font-weight": 600, fill: cssv("--ink")}, svg); t.textContent = o.fmt(o.values[li]); }
+  const cross = sv("line", {y1: m.t, y2: H - m.b, stroke: axis, "stroke-width": 1, visibility: "hidden"}, svg);
+  const tip = el("div", "ctip"); box.append(tip);
+  const hitr = sv("rect", {x: m.l - 10, y: 0, width: W - m.l - m.r + 20, height: H, fill: "transparent", tabindex: 0}, svg);
+  const show = (i) => {
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+    tip.textContent = "";
+    tip.append(el("div", "muted", o.labels[i]));
+    const r1 = el("div", "row"); const k = el("span", "key"); k.style.background = col; r1.append(k, el("span", "v", o.fmt(o.values[i])), el("span", "muted", o.series)); tip.append(r1);
+    for (const r of o.refs) { if (r.value == null) continue; const rr = el("div", "row"); const kk = el("span", "key"); kk.style.background = cssv("--ref"); rr.append(kk, el("span", null, o.fmt(r.value)), el("span", "muted", r.name)); tip.append(rr); }
+    tip.style.display = "block";
+    const bw = box.clientWidth, px = X(i) / W * bw;
+    tip.style.left = Math.min(Math.max(0, px + 12), bw - 170) + "px"; tip.style.top = "8px";
+  };
+  const hide = () => { cross.setAttribute("visibility", "hidden"); tip.style.display = "none"; };
+  hitr.addEventListener("pointermove", (e) => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W;
+    let bi = 0, bd = Infinity; o.labels.forEach((_, i) => { const dd = Math.abs(X(i) - x); if (dd < bd) { bd = dd; bi = i; } });
+    show(bi);
+  });
+  hitr.addEventListener("pointerleave", hide);
+  let fi = o.labels.length - 1;
+  hitr.addEventListener("focus", () => show(fi));
+  hitr.addEventListener("blur", hide);
+  hitr.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") { fi = Math.max(0, fi - 1); show(fi); } if (e.key === "ArrowRight") { fi = Math.min(o.labels.length - 1, fi + 1); show(fi); } });
+}
+
+/* ---------- scores ---------- */
+let SC = null, suite = "";
+async function loadScores() { SC = await api("/api/scores"); renderScores(); }
+function groupRuns() {
+  const runs = SC.runs;
+  const suites = [...new Set(runs.map((r) => r.suite || "(no suite)"))];
+  if (!suite || !suites.includes(suite)) {
+    const counts = suites.map((s) => [s, runs.filter((r) => (r.suite || "(no suite)") === s && r.vnum != null).length]);
+    counts.sort((a, b) => b[1] - a[1]); suite = counts.length ? counts[0][0] : "";
+  }
+  const inSuite = runs.filter((r) => (r.suite || "(no suite)") === suite);
+  const ids = {};
+  for (const r of inSuite) (ids[r.id] = ids[r.id] || []).push(r);
+  let main = null, best = -1;
+  for (const id in ids) {
+    const n = ids[id].filter((r) => r.vnum != null).length;
+    const newest = Math.max(...ids[id].map((r) => r.mtime));
+    if (n > best || (n === best && main && newest > Math.max(...ids[main].map((r) => r.mtime)))) { best = n; main = id; }
+  }
+  const versions = main ? ids[main].filter((r) => r.vnum != null).sort((a, b) => a.vnum - b.vnum) : [];
+  const refs = [];
+  for (const id in ids) {
+    if (id === main) continue;
+    const latest = ids[id].slice().sort((a, b) => b.mtime - a.mtime)[0];
+    refs.push({name: id, run: latest});
+  }
+  return {suites, main, versions: versions.length ? versions : (main ? ids[main] : []), refs};
+}
+function renderScores() {
+  if (!SC) return;
+  const pick = $("suitepick");
+  const G = SC.runs.length ? groupRuns() : {suites: [], versions: [], refs: []};
+  pick.textContent = ""; for (const s of G.suites) { const o = el("option", null, s); o.value = s; pick.append(o); }
+  pick.value = suite; pick.hidden = G.suites.length < 2;
+  pick.onchange = () => { suite = pick.value; renderScores(); };
+  renderReports();
+  const tiles = $("tiles"), multis = $("multis");
+  tiles.textContent = ""; multis.textContent = ""; $("perboard").textContent = ""; $("vtable").textContent = "";
+  if (!G.versions.length) {
+    $("vtitle").textContent = "Router versions";
+    multis.append(el("div", "muted", "No score files found in scoreboard/ yet. When the referee writes per-board results as JSON, the versions show up here; its written reports are listed further down."));
+    $("tiles").hidden = true; return;
+  }
+  $("tiles").hidden = false;
+  const vs = G.versions, last = vs[vs.length - 1], prev = vs.length > 1 ? vs[vs.length - 2] : null;
+  $("vtitle").textContent = `${G.main} on ${suite}`;
+  const fr = G.refs.find((r) => /free/i.test(r.name)) || G.refs.find((r) => !/null/i.test(r.name)) || G.refs[0];
+  const metrics = [
+    {k: "completion", label: "Connections routed legally", fmt: (v) => pct(v), tick: (v) => Math.round(v * 100) + "%", good: 1, zero: true, max: 1},
+    {k: "shorts", label: "Shorts (all boards)", fmt: fmtInt, tick: fmtInt, good: -1, zero: true, intTicks: true},
+    {k: "drc", label: "DRC errors per board", fmt: (v) => v == null ? "–" : v < 10 ? fmt2(v) : fmt1(v), tick: (v) => v < 10 ? fmt1(v) : fmtInt(v), good: -1, zero: true},
+    {k: "vias", label: "Vias (all boards)", fmt: fmtInt, tick: fmtInt, good: -1, zero: true, intTicks: true},
+    {k: "runtime", label: "Routing time (all boards)", fmt: (v) => v == null ? "–" : dur(v), tick: (v) => Math.round(v) + "s", good: -1, zero: true},
+  ].filter((mm) => vs.some((r) => r.summary[mm.k] != null));
+  for (const mm of metrics.slice(0, 4)) {
+    const t = el("div", "tile");
+    t.append(el("div", "lbl", mm.label));
+    t.append(el("div", "val", mm.fmt(last.summary[mm.k])));
+    const cmp = el("div", "cmp");
+    if (prev && prev.summary[mm.k] != null && last.summary[mm.k] != null) {
+      const d = last.summary[mm.k] - prev.summary[mm.k];
+      if (Math.abs(d) > 1e-9) {
+        const better = d * mm.good > 0;
+        const ds = el("span", "delta " + (better ? "up" : "down"), (d > 0 ? "▲ " : "▼ ") + (mm.k === "completion" ? Math.abs(d * 100).toFixed(2) + " pts" : mm.fmt(Math.abs(d))));
+        ds.title = better ? "better" : "worse";
+        cmp.append(ds, ` vs ${prev.version}`);
+      } else cmp.append(`same as ${prev.version}`);
+    }
+    if (fr && fr.run.summary[mm.k] != null) cmp.append(el("div", null, `${fr.name}: ${mm.fmt(fr.run.summary[mm.k])}`));
+    t.append(cmp); tiles.append(t);
+  }
+  const labels = vs.map((r) => r.version || r.file.split("/").pop());
+  for (const mm of metrics.slice(0, 4)) {
+    const c = el("div", "mchart"); c.append(el("h3", null, mm.label));
+    const box = el("div"); c.append(box); multis.append(c);
+    lineChart(box, {title: mm.label, labels, series: G.main, values: vs.map((r) => r.summary[mm.k] ?? null), fmt: mm.fmt, fmtTick: mm.tick,
+                    zero: mm.zero, max: mm.max, intTicks: mm.intTicks, refs: G.refs.map((r) => ({name: r.name, value: r.run.summary[mm.k] ?? null}))});
+  }
+  // the same numbers as a table (the charts' table view)
+  const tb = el("table"), hr = el("tr"); hr.append(el("th", null, "Version"));
+  for (const mm of metrics) hr.append(el("th", "n", mm.label));
+  hr.append(el("th", null, "Scored")); tb.append(hr);
+  for (const r of vs.concat(G.refs.map((x) => x.run))) {
+    const tr = el("tr"); tr.append(el("td", null, r.id === G.main ? (r.version || r.file) : r.id));
+    for (const mm of metrics) tr.append(el("td", "n", mm.fmt(r.summary[mm.k])));
+    tr.append(el("td", "muted", ago(r.mtime))); tb.append(tr);
+  }
+  $("vtable").append(tb);
+  $("vtablebtn").onclick = () => { const on = $("vtable").hidden; $("vtable").hidden = !on; $("multis").hidden = on; $("vtablebtn").setAttribute("aria-pressed", String(on)); };
+  // board by board: latest vs previous version vs the main reference router
+  const boards = Object.keys(last.boards).sort();
+  $("pbsub").textContent = `${last.version || "Latest"} compared with ${prev ? prev.version : "nothing yet"}${fr ? " and " + fr.name : ""}. Green is better, red is worse.`;
+  const t2 = el("table"), h2 = el("tr");
+  for (const h of ["Board", "Routed legally", "vs " + (prev ? prev.version : "previous"), fr ? fr.name : "Reference", "DRC errors", "Shorts", "Vias", "Time"]) h2.append(el("th", h === "Board" ? null : "n", h));
+  t2.append(h2);
+  for (const name of boards) {
+    const a = last.boards[name] || {}, p = prev ? prev.boards[name] || {} : {}, f = fr ? fr.run.boards[name] || {} : {};
+    const tr = el("tr"); tr.append(el("td", null, name));
+    tr.append(el("td", "n", pct(a.completion)));
+    const dcell = el("td", "n");
+    if (a.completion != null && p.completion != null) {
+      const d = a.completion - p.completion;
+      if (Math.abs(d) >= 0.0005) dcell.append(el("span", "delta " + (d > 0 ? "up" : "down"), (d > 0 ? "▲ " : "▼ ") + Math.abs(d * 100).toFixed(1)));
+      else dcell.append(el("span", "muted", "same"));
+    }
+    tr.append(dcell);
+    tr.append(el("td", "n", pct(f.completion)));
+    tr.append(el("td", "n", a.drc == null ? "–" : fmtInt(a.drc)));
+    tr.append(el("td", "n", a.shorts == null ? "–" : fmtInt(a.shorts)));
+    tr.append(el("td", "n", a.vias == null ? "–" : fmtInt(a.vias)));
+    tr.append(el("td", "n", a.runtime == null ? "–" : fmt1(a.runtime) + " s"));
+    t2.append(tr);
+  }
+  $("perboard").append(t2);
+}
+function renderReports() {
+  const box = $("reports"); box.textContent = "";
+  if (!SC.reports.length) { box.append(el("div", "muted", "No reports yet.")); return; }
+  for (const r of SC.reports.slice(0, 12)) {
+    const row = el("div", "list-row");
+    row.append(el("span", "muted", ago(r.mtime)), el("span", "muted mono", r.file.split("/").pop().slice(0, 10)));
+    const b = el("button", "linkbtn", r.title); b.onclick = () => openText(r.file, r.title); row.append(b);
+    box.append(row);
+  }
+}
+
+/* ---------- cycles and usage ---------- */
+let H = null;
+async function loadHistory() { H = await api("/api/history"); renderHistory(); }
+function roleColor(r) { return cssv("--r-" + (ROLES.includes(r) ? r : "lead")); }
+function renderHistory() {
+  if (!H) return;
+  const lg = $("rolelegend"); lg.textContent = "";
+  for (const r of ROLES) { const s = el("span"); const i = el("i"); i.style.background = roleColor(r); s.append(i, ROLE_NAME[r]); lg.append(s); }
+  $("cyclecount").textContent = `${H.totals.cycles} cycles, ${H.totals.steps} steps, ${H.totals.errors} failed`;
+  const box = $("timeline"); box.textContent = "";
+  const cyc = H.cycles.slice(0, 10);
+  if (!cyc.length) { box.append(el("div", "muted", "No cycles yet.")); }
+  let maxDur = 60;
+  for (const c of cyc) { const s0 = Math.min(...c.steps.map((s) => s.start)), s1 = Math.max(...c.steps.map((s) => s.end)); maxDur = Math.max(maxDur, s1 - s0); }
+  const tip = el("div", "ctip"); box.append(tip); box.style.position = "relative";
+  for (const c of cyc) {
+    const row = el("div", "tl-row");
+    const s0 = Math.min(...c.steps.map((s) => s.start)), s1 = Math.max(...c.steps.map((s) => s.end));
+    const lab = el("div", "lab", cycleTime(c.cycle)); lab.append(el("small", null, dur(s1 - s0) + (c.incidents ? `, ${c.incidents} incidents` : "")));
+    row.append(lab);
+    const track = el("div", "tl-track");
+    for (const s of c.steps) {
+      const bar = el("div", "tl-bar" + (s.error ? " err" : ""));
+      bar.style.left = ((s.start - s0) / maxDur * 100) + "%";
+      bar.style.width = Math.max(0.6, (s.end - s.start) / maxDur * 100) + "%";
+      bar.style.background = roleColor(s.role);
+      bar.tabIndex = 0;
+      const span = el("span", null, s.step + (s.retry ? " (retry)" : "")); bar.append(span);
+      const showTip = () => {
+        tip.textContent = "";
+        tip.append(el("div", "v", `${s.step}${s.error ? ": failed (" + (s.subtype || "error") + ")" : s.limited ? ": usage limit" : ""}`));
+        tip.append(el("div", null, `${dur(s.end - s.start)}, ${s.turns ?? "?"} turns, ${fmtInt(s.tokens)} tokens, ${s.files} files changed`));
+        if (s.cost) tip.append(el("div", "muted", `list price about $${fmt2(s.cost)}`));
+        if (s.summary) tip.append(el("div", "ink2", s.summary.slice(0, 260)));
+        tip.style.display = "block"; tip.style.maxWidth = "420px";
+        const br = bar.getBoundingClientRect(), bb = box.getBoundingClientRect();
+        tip.style.left = Math.min(br.left - bb.left, bb.width - 430) + "px"; tip.style.top = (br.bottom - bb.top + 6) + "px";
+      };
+      bar.addEventListener("pointerenter", showTip); bar.addEventListener("focus", showTip);
+      bar.addEventListener("pointerleave", () => tip.style.display = "none"); bar.addEventListener("blur", () => tip.style.display = "none");
+      track.append(bar);
+    }
+    row.append(track);
+    requestAnimationFrame(() => track.querySelectorAll(".tl-bar span").forEach((sp) => { if (sp.scrollWidth > sp.clientWidth + 1) sp.textContent = ""; }));
+    if (c.verdict) row.append(el("div", "verdict", `Supervisor: ${c.verdict.action}. ${c.verdict.reason || ""}`));
+    box.append(row);
+  }
+  const ax = el("div", "tl-axis"); ax.append(el("span"));
+  const ticks = el("div");
+  for (let i = 0; i <= 4; i++) ticks.append(el("span", null, i ? dur(maxDur * i / 4) : "0"));
+  ax.append(ticks); if (cyc.length) box.append(ax);
+  renderUsage();
+  renderEvents();
+}
+function renderUsage() {
+  const box = $("usage"); box.textContent = "";
+  const lg = $("usagelegend"); lg.textContent = "";
+  for (const r of ROLES) { const s = el("span"); const i = el("i"); i.style.background = roleColor(r); s.append(i, ROLE_NAME[r]); lg.append(s); }
+  const days = H.usage;
+  if (!days.length) { box.append(el("div", "muted", "No usage recorded yet.")); return; }
+  const W = 520, Hh = 220, m = {l: 44, r: 10, t: 12, b: 26};
+  const svg = sv("svg", {viewBox: `0 0 ${W} ${Hh}`, role: "img", "aria-label": "Claude usage by role per day"}, box);
+  const totals = days.map((d) => ROLES.reduce((a, r) => a + (d.roles[r] || 0), 0) + Object.keys(d.roles).filter((r) => !ROLES.includes(r)).reduce((a, r) => a + d.roles[r], 0));
+  const ticks = niceTicks(0, Math.max(...totals, 0.01), 4), hi = ticks[ticks.length - 1];
+  const money = (t) => "$" + (hi < 5 ? t.toFixed(2) : hi < 50 ? t.toFixed(t % 1 ? 1 : 0) : fmtInt(t));
+  const Y = (v) => m.t + (Hh - m.t - m.b) * (1 - v / hi);
+  for (const t of ticks) {
+    sv("line", {x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: cssv("--hair"), "stroke-width": 1}, svg);
+    const tx = sv("text", {x: m.l - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 11, fill: cssv("--ink-3")}, svg); tx.textContent = money(t);
+  }
+  const band = (W - m.l - m.r) / days.length, bw = Math.min(24, band * 0.6);
+  const tip = el("div", "ctip"); box.append(tip);
+  days.forEach((d, i) => {
+    const x = m.l + band * i + (band - bw) / 2;
+    let acc = 0;
+    const segs = ROLES.map((r) => [r, d.roles[r] || 0]).filter((s) => s[1] > 0);
+    segs.forEach(([r, v], k) => {
+      const y0 = Y(acc), y1 = Y(acc + v); acc += v;
+      const h = Math.max(0, y0 - y1 - (k ? 2 : 0));
+      const top = k === segs.length - 1;
+      const path = top ? `M${x} ${y1 + h} V${y1 + 4} Q${x} ${y1} ${x + 4} ${y1} H${x + bw - 4} Q${x + bw} ${y1} ${x + bw} ${y1 + 4} V${y1 + h} Z`
+                       : `M${x} ${y1 + h} V${y1} H${x + bw} V${y1 + h} Z`;
+      const p = sv("path", {d: path, fill: roleColor(r)}, svg);
+      p.addEventListener("pointermove", (e) => {
+        tip.textContent = ""; tip.append(el("div", "v", "$" + fmt2(v)), el("div", null, `${ROLE_NAME[r]}, ${d.day}`), el("div", "muted", `day total $${fmt2(totals[i])}`));
+        tip.style.display = "block"; const bb = box.getBoundingClientRect();
+        tip.style.left = Math.min(e.clientX - bb.left + 12, bb.width - 170) + "px"; tip.style.top = (e.clientY - bb.top - 10) + "px";
+      });
+      p.addEventListener("pointerleave", () => tip.style.display = "none");
+    });
+    if (i === days.length - 1 || days.length <= 7 || i % 2 === 0) {
+      const t = sv("text", {x: x + bw / 2, y: Hh - 8, "text-anchor": "middle", "font-size": 11, fill: cssv("--ink-3")}, svg); t.textContent = d.day.slice(5);
+    }
+  });
+  sv("line", {x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: cssv("--hair-2"), "stroke-width": 1}, svg);
+  const tb = el("table"), hr = el("tr"); hr.append(el("th", null, "Day")); for (const r of ROLES) hr.append(el("th", "n", ROLE_NAME[r])); hr.append(el("th", "n", "Total")); tb.append(hr);
+  days.forEach((d, i) => { const tr = el("tr"); tr.append(el("td", null, d.day)); for (const r of ROLES) tr.append(el("td", "n", "$" + fmt2(d.roles[r] || 0))); tr.append(el("td", "n", "$" + fmt2(totals[i]))); tb.append(tr); });
+  $("utable").textContent = ""; $("utable").append(tb);
+  $("utablebtn").onclick = () => { const on = $("utable").hidden; $("utable").hidden = !on; $("usage").hidden = on; $("utablebtn").setAttribute("aria-pressed", String(on)); };
+}
+function renderEvents() {
+  const box = $("events"); box.textContent = "";
+  const rows = H.events.slice(0, 12);
+  if (!rows.length) box.append(el("div", "muted", "No events yet."));
+  for (const e of rows) {
+    const r = el("div", "list-row");
+    r.append(el("span", "muted", (e.ts || "").slice(11, 16)), el("span", "ink2", e.kind), el("span", null, e.text));
+    box.append(r);
+  }
+}
+
+/* ---------- STATUS.md, commits, text drawer ---------- */
+function md(text) {
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|\W)\*([^*\s][^*]*)\*(?=\W|$)/g, "$1<i>$2</i>");
+  const lines = text.split("\n"); let out = "", inList = false, inCode = false, tbl = [];
+  const flushTbl = () => {
+    if (!tbl.length) return;
+    const rows = tbl.filter((r) => !/^\s*\|?\s*:?-{2,}/.test(r)).map((r) => r.trim().replace(/^\||\|$/g, "").split("|"));
+    out += "<table>" + rows.map((r, i) => "<tr>" + r.map((c) => (i ? "<td>" : "<th>") + inline(c.trim()) + (i ? "</td>" : "</th>")).join("") + "</tr>").join("") + "</table>";
+    tbl = [];
+  };
+  for (const raw of lines) {
+    if (/^```|^~~~/.test(raw)) { if (inList) { out += "</ul>"; inList = false; } out += inCode ? "</code></pre>" : "<pre><code>"; inCode = !inCode; continue; }
+    if (inCode) { out += esc(raw) + "\n"; continue; }
+    if (/^\s*\|/.test(raw)) { tbl.push(raw); continue; } else flushTbl();
+    const h = /^(#{1,4})\s+(.*)/.exec(raw);
+    const li = /^(\s*)[-*]\s+(.*)/.exec(raw);
+    if (h) { if (inList) { out += "</ul>"; inList = false; } const n = Math.min(3, h[1].length + 1); out += `<h${n}>${inline(h[2])}</h${n}>`; }
+    else if (li) { if (!inList) { out += "<ul>"; inList = true; } out += `<li>${inline(li[2])}</li>`; }
+    else if (!raw.trim()) { if (inList) { out += "</ul>"; inList = false; } }
+    else if (inList && /^\s{2,}/.test(raw)) { out = out.replace(/<\/li>$/, " " + inline(raw.trim()) + "</li>"); }
+    else { if (inList) { out += "</ul>"; inList = false; } out += `<p>${inline(raw)}</p>`; }
+  }
+  flushTbl(); if (inList) out += "</ul>"; if (inCode) out += "</code></pre>";
+  return out;
+}
+async function loadStatus() {
+  try {
+    const j = await api("/api/text?path=STATUS.md");
+    $("statusmd").innerHTML = md(j.text.replace(/^# STATUS.*\n/, ""));
+    $("statusage").textContent = "updated " + ago(j.mtime);
+  } catch (e) { $("statusmd").textContent = "STATUS.md isn't there yet."; }
+}
+async function loadCommits() {
+  const rows = await api("/api/commits");
+  const box = $("commits"); box.textContent = "";
+  for (const c of rows.slice(0, 16)) {
+    const r = el("div", "list-row");
+    const m = /^\[[^\]]+\]\[([a-z]+)/.exec(c.subject);
+    const who = m ? m[1] : /^human:/.test(c.subject) ? "you" : "";
+    const tag = el("span", "muted");
+    if (m && ROLES.includes(m[1])) { const sq = el("i", "rtag"); sq.style.background = roleColor(m[1]); tag.append(sq); }
+    tag.append(who || c.hash);
+    r.append(el("span", "muted", hhmm(c.time)), tag, el("span", null, c.subject.replace(/^\[[^\]]+\]\[[^\]]+\]\s*/, "").replace(/^human:\s*/, "")));
+    r.title = c.hash + "  " + c.subject;
+    box.append(r);
+  }
+}
+async function openText(path, title) {
+  $("dtitle").textContent = title || path;
+  $("dbody").textContent = "Loading…";
+  $("drawer").classList.add("open"); $("scrim").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false");
+  try { const j = await api("/api/text?path=" + encodeURIComponent(path)); $("dbody").innerHTML = path.endsWith(".md") ? md(j.text) : "<pre>" + j.text.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</pre>"; }
+  catch (e) { $("dbody").textContent = "Couldn't open it: " + e.message; }
+  $("dclose").focus();
+}
+const closeDrawer = () => { $("drawer").classList.remove("open"); $("scrim").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true"); };
+$("dclose").onclick = closeDrawer; $("scrim").onclick = closeDrawer;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+/* ---------- start ---------- */
+view.colors();
+poll(loadState, 3000);
+poll(loadFeed, 3000);
+refreshRequests = poll(loadRequests, 15000);
+poll(loadBoards, 8000);
+poll(loadScores, 30000);
+poll(loadHistory, 20000);
+poll(loadStatus, 30000);
+poll(loadCommits, 20000);
+</script>
+</body>
+</html>
+#==> END dash.html
 __PCB_EMBEDDED_DATA__
