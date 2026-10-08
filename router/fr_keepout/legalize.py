@@ -159,7 +159,7 @@ def clear_starved(out, base_board, ses, input_board, rounds: int = len(STARVED_R
     out, input_board, ses = Path(out), Path(input_board), Path(ses)
     cur = ses.with_name(ses.stem + "-starved.ses")
     cur.write_text(ses.read_text())
-    hist, total = [], 0
+    hist, total, spots = [], 0, []
     for i in range(rounds):
         r = drc.run(out, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
         pads = starved_pads(r["report"])
@@ -167,10 +167,14 @@ def clear_starved(out, base_board, ses, input_board, rounds: int = len(STARVED_R
             hist.append({"starved": 0, "deleted": 0})
             break
         txt, n = filter_ses(cur.read_text(), pads, STARVED_RADII[i])
+        if n:
+            spots += [{"layer": f"{lay}", "box": (x - STARVED_RADII[i], y - STARVED_RADII[i],
+                                                  x + STARVED_RADII[i], y + STARVED_RADII[i])}
+                      for (x, y, lay) in pads if lay]
         hist.append({"starved": len(pads), "deleted": n})
         if not n:
             continue
         cur.write_text(txt)
         kicad_py.run("import-ses", base_board, cur, out)
         total += n
-    return {"rounds": len(hist), "deleted": total, "history": hist}
+    return {"rounds": len(hist), "deleted": total, "history": hist, "spots": spots}

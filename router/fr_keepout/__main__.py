@@ -17,12 +17,14 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import keepout, legalize
+from router.fr_keepout import keepout, legalize, reroute
 
 LEGALIZE_MIN_S = 20.0
 # v5 lever (pcb-260): Freerouting fanout stage off (it took 100-210 s of the ~205 s job on coldfire/video).
 # `--fanout` on the command line restores v4 behaviour.
 NO_FANOUT = True
+# v9 lever (pcb-bcv): second Freerouting pass on the cleaned board. `--no-reroute` gives v8 behaviour.
+REROUTE = True
 
 
 def route(inp, out, budget_s: float, seed: int = 0) -> dict:
@@ -80,9 +82,14 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 if inp.with_suffix(ext).exists():
                     shutil.copyfile(inp.with_suffix(ext), work / f"input{ext}")
             info["legalize"] = legalize.legalize(out, work / "input.kicad_pcb")
-            info["starved"] = legalize.clear_starved(out, board, ses, work / "input.kicad_pcb")
+            st = legalize.clear_starved(out, board, ses, work / "input.kicad_pcb")
+            spots = st.pop("spots", [])
+            info["starved"] = st
             if info["starved"]["deleted"]:  # drop the stubs the deletion left dangling
                 info["legalize2"] = legalize.legalize(out, work / "input.kicad_pcb")
+            if REROUTE:
+                info["reroute"] = reroute.reroute(out, board, work / "input.kicad_pcb", inp, work, spots,
+                                                  budget_s - (time.monotonic() - t0), NO_FANOUT)
         else:
             info["legalize"] = "skipped (time)"
     else:
@@ -97,6 +104,9 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if "--no-reroute" in a:
+        a.remove("--no-reroute")
+        REROUTE = False
     if "--fanout" in a:
         a.remove("--fanout")
         NO_FANOUT = False

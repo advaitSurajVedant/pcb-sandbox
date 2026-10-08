@@ -1,0 +1,26 @@
+{
+ "run_id": "2026-10-08-builder-bcv-v9-01",
+ "role": "builder",
+ "task": "pcb-bcv",
+ "hypothesis": "A second Freerouting pass on the cleaned board (surviving copper kept, keepouts where copper was deleted) reroutes connections lost after the first pass to clear_starved/legalize, raising mean smoke T2 above .905 without new errors.",
+ "approach": "router/fr_keepout/reroute.py: export-dsn of the cleaned board; KiCad writes surviving tracks as (wire ... (type route)), patched to (type protect) so Freerouting only adds wires (unprotected, it re-solved the layout and recreated starved pads: carte_test 15->16, interf_u no gain); keepouts (box of the deletion radius, KEEPOUT_SCALE 1.0) at starved-pad spots; import-ses into the unrouted base; legalize + clear_starved; up to 3 rounds, spots accumulate; result kept only if DRC (shorts, unconnected+errors, errors) is strictly better. Skipped under 60 s left; Freerouting capped 120 s with 45 s reserved. e1 ops only (export-dsn, import-ses, drc).",
+ "commit": "uncommitted (driver commits)",
+ "config": {"router": "fr-keepout v9", "evaluator": "e1 worktree runs/wt/e1 at 1e396ba, router copied in"},
+ "dataset": "smoke-v1, 14 boards, in foreground batches",
+ "seeds": [0],
+ "budget": {"wall_s": 300, "gpu_h": 0},
+ "outputs": ["router/fr_keepout/reroute.py", "router/fr_keepout/__main__.py", "router/fr_keepout/legalize.py", "tests/test_reroute.py", "scripts/bcv_run.py"],
+ "informational_metrics": {
+  "T2 v8 referee -> v9 e1 (unconnected_legal)": {
+   "multichannel_mixer": [0.930, 0.945, "14->11"], "interf_u": [0.930, 0.940, "14->12"], "kit-dev-coldfire": [0.893, 0.903, "57->52"],
+   "video": [0.595, 0.593, "591->593"], "stickhub": [0.898, 0.898, "23->23"], "carte_test": [0.915, 0.915, "15->15"],
+   "sonde_xilinx": [0.939, 0.939], "flat_hierarchy": [0.976, 0.976], "pic_programmer": [0.936, 0.936],
+   "complex_hierarchy": [0.991, 0.991], "custom_pads_test": [0.667, 0.667], "ecc83-pp": [1.0, 1.0], "ecc83-pp_v2": [1.0, 1.0], "test_pads_inside_pads": [1.0, 1.0]},
+  "mean_T2_smoke": 0.907,
+  "T0_failures": 0, "total_T1": 0,
+  "track_dangling": {"multichannel_mixer": "4 -> 0", "interf_u": "2 -> 0 (T3 0 in 2 of 3 runs; one run kept 1)"},
+  "max_wall_s": 269,
+  "noise": "Freerouting is not seeded; interf_u gave .930/.935/.940 and mixer .945/.950 across runs",
+  "negative_results": "KEEPOUT_SCALE 0.25-0.6 and unprotected wires: no gain on carte_test. carte_test (11 connections lost to 2 starved pads) and stickhub (evaluator prunes 30 items for 10 solder_mask_bridge errors, which legalize does not see) are not helped; stickhub's second pass leaves 61 unrouted and is rejected by the DRC score, costing ~60 s."
+ }
+}
