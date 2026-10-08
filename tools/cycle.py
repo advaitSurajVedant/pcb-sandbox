@@ -284,6 +284,17 @@ def nothing_ready():
     return True
 
 
+def in_progress_beads(role):
+    """Ids of the role's beads still in_progress, or [] if bd fails."""
+    try:
+        p = subprocess.run(["bd", "list", "--status", "in_progress", "-l", f"role:{role}", "--json"], cwd=ROOT,
+                           capture_output=True, text=True, timeout=60)
+        rows = json.loads(p.stdout or "null") if p.returncode == 0 else []
+        return [b["id"] for b in rows or [] if isinstance(b, dict) and b.get("id")]
+    except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError, TypeError):
+        return []
+
+
 def inputs_changed():
     """True when program.md, eval/VERSION or comms/rfc/ changed since the last cycle commit (or there is none)."""
     last = git("log", "-1", "--format=%H", "--extended-regexp", f"--grep={CYCLE_COMMIT_RE}").stdout.strip()
@@ -503,18 +514,26 @@ def doctor_fails():
     return [line.strip() for line in p.stdout.splitlines() if line.strip().startswith("FAIL")]
 
 
-def assess(cycle_id, records, run_checks=True):
+def assess(cycle_id, records, run_checks=True, commit_log=True):
     """What went wrong in this cycle, for the supervisor. Also keeps a short history for the breaker."""
-    problems = []
+    problems, near_cap = [], []
     for r in records:
         if r.get("limited"):
             continue
+        if (r.get("turns") or 0) >= MAX_TURNS.get(r["role"], 40):
+            near_cap.append(f"near-cap {r['step']} {r.get('turns')}")
         if r.get("is_error"):
             problems.append({"kind": "step_failed", "step": r["step"], "subtype": r.get("subtype"),
                              "detail": (r.get("summary") or "")[:600]})
-        elif (r.get("turns") or 0) >= MAX_TURNS.get(r["role"], 40):
+        elif (r.get("turns") or 0) >= MAX_TURNS.get(r["role"], 40) and (
+                r.get("subtype") != "success" or in_progress_beads(r["role"])):
             problems.append({"kind": "turn_cap", "step": r["step"], "turns": r.get("turns"),
                              "detail": "the step used all its turns; the task may be too big or stuck"})
+    if near_cap and commit_log:  # uncommitted, the supervisor step's enforce() would revert it as an incident
+        (ROOT / "logbook").mkdir(exist_ok=True)
+        with (ROOT / "logbook/RUN_HISTORY.md").open("a") as fh:
+            fh.write("".join(f"{line}\n" for line in near_cap))
+        commit(cycle_id, "logbook", "; ".join(near_cap))
     incidents = sum(r.get("incidents", 0) for r in records)
     if incidents >= 3:
         problems.append({"kind": "incidents", "count": incidents,
@@ -708,7 +727,7 @@ def main(argv=None):
                 if not args.dry_run:
                     time.sleep(args.pause)
             if outcome == 0 and not args.dry_run and not args.no_supervise:
-                health = assess(cycle_id, records)
+                health = assess(cycle_id, records, commit_log=not args.no_commit)
                 if health["problems"] or health["breaker"]:
                     verdict = supervise(cycle_id, health, args)
                     step = verdict.get("retry_step", "")
