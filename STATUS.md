@@ -40,13 +40,15 @@ e2 (reference only):
   holds the v19 promote.
 - One runner slot; busy slot exits 75. Seeds are inert; noise comes from the wall-clock cutoff.
 
-## Next
-- [referee] pcb-2rk (P1, now ready): audit the 8 GitHub references (T2 loss causes per DRC type: evaluator
-  artifact, rules problem, or real design error). This decides which real boards can enter dev-v2.
-- [builder] no ready task. PLAN picks one: bms-c1 completion at real width (the only unclean dev board),
-  or a generator feature that adds difficulty (fine pitch, mixed netclass widths, blocked channels).
-  Keep the L3 boards as cheap dev-v2 filler (about 10 s per board).
+## Next (PLAN c20261008-155705)
+- [builder] pcb-6sx (P1): bms-c1 at netclass width, fr-keepout v20. The loss is in the router (FR ends at
+  job_timeout 203 s with 41 unrouted and 765 FR violations; the evaluator deleted only 5 items). Step 1
+  diagnoses the violations and unrouted pairs from v19 artifacts, then ONE mechanism. Done: < 57
+  unconnected, <= 280 s, the other 6 GitHub boards and synth-L2-1 not worse; no-fix close is allowed.
+- [referee] pcb-2rk (P1) first: audit the 8 GitHub references (T2 loss per DRC type). It decides which real
+  boards can enter dev-v2. Then pcb-by5 (gated on pcb-2rk + pcb-6sx): score v20 vs v16 (and vs v19),
+  with the width scan. Promote stays HELD until pcb-7sc.
 - [human] pcb-7sc (router pcbnew: A amend ADR-0002, lead recommends) and evaluator-track-width-check (lead
-  supports option 1, e4). On pcb-7sc A: ADR-0007, then referee promotes v19 on dev-v1 (bullet 22).
-- Later: dev-v2 manifest + release RFC (after pcb-2rk), smoke rescore of the new champion, FR 2.4.1 dev
-  under e3.
+  supports option 1, e4). On pcb-7sc A: ADR-0007, then the referee promotes the best of v19/v20 on dev-v1.
+- Later: dev-v2 manifest + release RFC (after pcb-2rk), smoke rescore of the new champion (gpu job, not in
+  a cycle with pcb-2rk board runs), FR 2.4.1 dev under e3, generator difficulty features (not density).
