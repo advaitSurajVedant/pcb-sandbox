@@ -1,0 +1,22 @@
+{
+  "run_id": "2026-10-08-builder-bqr-v12-01",
+  "role": "builder",
+  "task": "pcb-bqr",
+  "hypothesis": "scoring the reroute gate as (shorts, unconnected, errors) and reserving more time keeps unconnected-reducing rounds, fixes interf_u T3 and brings video under 270 s",
+  "commit": "3c56bf6",
+  "config": {"router": "fr-keepout", "version": 12, "RESERVE_S": 60, "REROUTE_MARGIN_S": 20},
+  "dataset": "data/manifests/smoke-v1.json (3 boards: carte_test, interf_u, video; e1 evaluator in worktree, informational)",
+  "seeds": [0],
+  "budget": {"wall_s": 900, "gpu_h": 0},
+  "used": {"wall_s": 480, "gpu_h": 0},
+  "outputs": ["runs/builder/bqr-carte_test.jsonl", "runs/builder/bqr-interf_u.jsonl", "runs/builder/bqr-video.jsonl"],
+  "informational_metrics": {
+    "table_v11_vs_v12": {
+      "carte_test": {"v11": {"unconnected": 15, "T3": 0, "s": 85}, "v12": {"unconnected": 15, "T2": 0.915, "T3": 0, "s": 82}},
+      "interf_u": {"v11": {"unconnected": 12, "T3": 1, "s": 177}, "v12": {"unconnected": 12, "T2": 0.94, "T3": 0, "s": 145}},
+      "video": {"v11": {"unconnected": 571, "T2": 0.608, "T3": 0, "s": 280}, "v12": {"unconnected": 593, "T2": 0.593, "T3": 0, "s": 229}}
+    },
+    "missed": "carte_test unconnected 15 (target <=14)"
+  },
+  "status": "done"
+}

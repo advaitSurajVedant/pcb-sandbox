@@ -6,3 +6,4 @@ fr-keepout@v8
 fr-keepout@v9
 fr-keepout@v10
 fr-keepout@v11
+fr-keepout@v12
