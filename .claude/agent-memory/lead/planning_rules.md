@@ -169,6 +169,11 @@ metadata:
 - After a new evaluator release: `rg -n "<old release hash>|<old worktree hash>" playbooks/active/` and fix those
   bullets in place (e2: score-candidate-release-1, score-candidate-manual-2 held e1 hashes). In REVIEW, diff a
   builder fix against its spec's scope (v13 shipped a one-type blacklist for a "score as the referee does" spec).
+- Decision-rule-only eval/ changes (compare.py) still need a release, and the evaluator name controls reuse:
+  publish.status checks the first token of VERSION == meta.evaluator AND the run's eval tree == the FIRST RELEASES
+  line for that name, and compare cond 5 checks meta.evaluator. A new name means every stored row needs a
+  rescore (FR + champion + candidate, dev + smoke). Keeping the name means publish.py must accept 2 trees. A
+  release RFC must state that cost (pcb-rxv, 2026-10-08).
 
 - score_release.py defaults --release-commit to e1's 1e396ba and --worktree to runs/wt/<evaluator>: e2+ specs must
   pass --release-commit = the commit that added the RELEASES line (git log -1 --format=%h -- eval/RELEASES).
