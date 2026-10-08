@@ -42,11 +42,14 @@ e2 (reference only):
 - router/ imports pcbnew (gridroute.py, now 9.0.8-checked) without an ADR until pcb-7sc is decided.
 - One runner slot; busy slot exits 75. Seeds are inert; noise comes from the wall-clock cutoff.
 
-## Next (from REVIEW c20261008-144927)
-- [referee] pcb-rvb (P1, GATE OPEN: pcb-p60 closed, v19 = 6263c98): score v19 on dev-v1 e3 vs v16 with
-  compare_reports --width. Then pcb-2rk.
-- [builder] no ready task. Candidates for PLAN: append v16-v19 to pending.txt; bms-c1 fallback at real width
-  (per-pair accept or narrower-but-legal netclass?); dev-v2 data beads (ADR-0006 B).
+## Next (PLAN c20261008-150622)
+- [referee] pcb-rvb (P1, GATE OPEN: pcb-p60 closed, candidates json = v19 = 6263c98): score v19 on dev-v1
+  e3 vs v16 with compare_reports --width. Promote stays HELD while pcb-7sc is open. pcb-2rk next cycle
+  (it depends on pcb-rvb).
+- [builder] pcb-7nx (P1): planted synth L3 level (2 layers, 16-30 nets), 20 boards + synth-v1-L3 manifest,
+  L0-L2 byte-identical, difficulty probe with v19 at 120 s on 4 boards; also appends v19 to pending.txt.
+  Gives dev-v2 (ADR-0006 B) a synthetic hard tier; real hard boards wait on the pcb-2rk audit.
 - [human] pcb-7sc (router pcbnew: A amend ADR-0002, lead recommends) and evaluator-track-width-check (lead
   supports option 1, e4). If both are accepted: ADR-0007, then referee cuts e4 and rescores v16.
-- Later: smoke rescore of the new champion, FR 2.4.1 dev under e3, dev-v2 data beads (ADR-0006 B).
+- Later: dev-v2 manifest + release RFC (after pcb-7nx and pcb-2rk), bms-c1 at real width, smoke rescore of
+  the new champion, FR 2.4.1 dev under e3.
