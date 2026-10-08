@@ -39,12 +39,14 @@ Cycle 20261007-225319-c1: both P1 beads closed, 0 new incidents, no ops report.
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-Next cycle (M1: measurement first, then e2 dev baselines; builder keeps working on completion).
+Cycle 20261007-233636-c1 (M1: measurement before optimization; e2 dev baselines once the human approves).
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer the RFC's 3 questions. RFC pcb-3i0: low urgency.
-- [referee] score v4 (router 60a3d61) on smoke under e1, stem ...-fr-keepout-v4; pcb-o7f (script, P2) can come first.
-- [referee or builder] measure run-to-run spread: 3 repeats of v4 on coldfire and video under e1 (informational
-  unless referee), so later single-seed comparisons on large boards have an error bar.
-- [lead] pcb-61l: pick a version convention (spec field "version" + id@commit in evaluated.txt); route by RFC.
-- [builder] next completion lever: legalize leaves dangling stubs (T3 206) and deletes routed items (coldfire 128).
+- [builder] pcb-sn6 (P1): 3 repeats of v4 on kit-dev-coldfire and video, giving a T2 error bar (informational).
+  Step 0: pending.txt -> fr-keepout@v4 and a SCHEMA bullet (ADR-0004). No router/ changes.
+- [referee] pcb-o7f (P1): scoreboard/tools/score_release.py, which also writes evaluated.txt as id@vN <commit>.
+  Then pcb-boa (P1, blocked on o7f; same step if o7f closes in under 30 turns): v4 smoke under e1, pinned 60a3d61.
+- [lead] pcb-61l closed: docs/decisions/ADR-0004-candidate-versions.md (spec "version", id@vN lists).
+- Queued for the next PLAN, once the spread is known: a builder bead to cut legalize deletions (video 986,
+  coldfire 128, stickhub 14) and dangling stubs (T3 206), with a T2 threshold above the measured spread.
 - After e2 approval: referee release commit, then null + Freerouting dev baselines via tools/gpu-run (~8 h/seed).
 - Facts: KiCad 9.0.8; kicad-cli caps DRC at 199/type and 499 unconnected, no zone refill (pcbnew ZONE_FILLER).
