@@ -1,0 +1,92 @@
+{
+ "informational": "not a decision input (PROTOCOL \u00a76 uses the whole suite); RFC e2 Q1 split",
+ "candidate": "freerouting-2.4.1",
+ "suite_version": "dev-v1",
+ "evaluator": "e2",
+ "eval_commit": "5e1f5897cfaa0d579fd5be056f4f0413ac99c5e2",
+ "total": {
+  "n": 97,
+  "mean_T2": 0.9833,
+  "clean_pass_rate": 0.8969,
+  "T0_failures": 0,
+  "total_T1": 0.0,
+  "T1_unmeasured": 0,
+  "mean_T3": 0.6289,
+  "T3_unmeasured": 0
+ },
+ "groups": {
+  "github": {
+   "n": 7,
+   "mean_T2": 0.8995,
+   "clean_pass_rate": 0.5714,
+   "T0_failures": 0,
+   "total_T1": 0.0,
+   "T1_unmeasured": 0,
+   "mean_T3": 6.7143,
+   "T3_unmeasured": 0
+  },
+  "synth": {
+   "n": 90,
+   "mean_T2": 0.9898,
+   "clean_pass_rate": 0.9222,
+   "T0_failures": 0,
+   "total_T1": 0.0,
+   "T1_unmeasured": 0,
+   "mean_T3": 0.1556,
+   "T3_unmeasured": 0
+  }
+ },
+ "families": {
+  "github:LibreSolar/bms-c1": {
+   "n": 1,
+   "mean_T2": 0.8297,
+   "clean_pass_rate": 0.0,
+   "T0_failures": 0,
+   "total_T1": 0.0,
+   "T1_unmeasured": 0,
+   "mean_T3": 45.0,
+   "T3_unmeasured": 0
+  },
+  "github:opulo-inc/lumenpnp": {
+   "n": 3,
+   "mean_T2": 0.8333,
+   "clean_pass_rate": 0.6667,
+   "T0_failures": 0,
+   "total_T1": 0.0,
+   "T1_unmeasured": 0,
+   "mean_T3": 0.6667,
+   "T3_unmeasured": 0
+  },
+  "github:scottbez1/smartknob": {
+   "n": 1,
+   "mean_T2": 0.9667,
+   "clean_pass_rate": 0.0,
+   "T0_failures": 0,
+   "total_T1": 0.0,
+   "T1_unmeasured": 0,
+   "mean_T3": 0.0,
+   "T3_unmeasured": 0
+  },
+  "github:scottbez1/splitflap": {
+   "n": 2,
+   "mean_T2": 1.0,
+   "clean_pass_rate": 1.0,
+   "T0_failures": 0,
+   "total_T1": 0.0,
+   "T1_unmeasured": 0,
+   "mean_T3": 0.0,
+   "T3_unmeasured": 0
+  },
+  "synth-planted-v0": {
+   "n": 90,
+   "mean_T2": 0.9898,
+   "clean_pass_rate": 0.9222,
+   "T0_failures": 0,
+   "total_T1": 0.0,
+   "T1_unmeasured": 0,
+   "mean_T3": 0.1556,
+   "T3_unmeasured": 0
+  }
+ },
+ "boards_not_in_manifest": []
+}

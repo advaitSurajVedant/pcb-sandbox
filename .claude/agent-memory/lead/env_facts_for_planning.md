@@ -20,6 +20,8 @@ Checked 2026-10-07:
   runs. Check with `tools/gpu-run --status <id>` (2026-10-08). Bash also rejects `cmd; echo $?`, so run commands bare.
 - Referee's in-session score_release.py --report-only failed at its worktree step (.git read-only in its sandbox);
   run it as a bare gpu-run job (playbook bullet 20, 2026-10-08). Builder's `git worktree add` worked for pcb-vgt.
+- gpu-run launch while the one slot is busy EXITS 75; it does not queue. Specs must order launches after the
+  previous job's exit_code exists (referee reported, 2026-10-08).
 - Cycles run back to back (about 10-15 min apart) even though ops/systemd timer says 12 h, so the human runs
   cycle.py by hand or in a loop. A 70 min job spans about 5 cycles (RFC pcb-rmi proposes job-wait).
 

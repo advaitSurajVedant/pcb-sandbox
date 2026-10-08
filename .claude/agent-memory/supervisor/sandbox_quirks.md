@@ -16,7 +16,8 @@ metadata:
   closed its bead. Check `bd show` before you treat it as stuck. A step can report turns above the cap (67/60) and
   still end with subtype success. RFC turn-cap-only-when-unfinished (2026-10-08) proposes a fix.
 - Bash blocks `f=~/...` (tilde in an assignment). Use the absolute path /home/advait/.claude/projects/... instead.
-  The transcript lists every command twice, so grep `"command":"` and halve the count to get the turns.
+  The transcript lists every command twice. To list each command once: `grep -o '"command":"[^"]\{0,130\}' <f> | uniq | nl`
+  (an awk filter in the pipe needs approval).
 - `bd update <id> --notes` REPLACES the notes. To add a note, use `--append-notes`. Use separate Bash calls for
   pgrep and bd, because chained commands with `;` and `$?` need approval.
 

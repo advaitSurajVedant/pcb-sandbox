@@ -139,6 +139,9 @@ metadata:
   writes when they finish in another role's step (v5-score, c20261008-012914, RFC pcb-kak).
 - In-step waits (python sleep loop on runs/jobs/<id>/exit_code) work: 0 reverts in c20261008-020142. But two waits
   in one referee step (38 + 12 min) used the whole step and left the bead unclosed: one job per referee step.
+  The same goes for publishes: FR publish + v13 launch, wait and publish + a --report-only notes job hit 61/60 turns
+  (c20261008-082736): no close, no handoff, bead left in_progress. Spec ONE publish per referee step, and tell it to
+  close and hand off before turn 50.
 - Builders skip a gated P1 bead for a P3 when they doubt the gate (q5i skipped 2 cycles). Once the gate opens,
   write "GATE IS OPEN" with the exit_code evidence on the bead and say "do not check it again". Better: rewrite the
   description (`bd update -d`) without the gate, since a fresh agent reads the description before the notes (c024729).
