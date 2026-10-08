@@ -24,7 +24,9 @@ metadata:
   (e1: 1e396ba) or its numbers are informational; say so in the spec. gpu-run can't use a worktree (it cds to
   the main repo, HEAD eval/): run in-session from `git worktree add --detach runs/wt/e1 <rel>` plus
   `git -C runs/wt/e1 restore --source=master --worktree -- router` (a path restore, so no one reads it as a
-  "branch checkout"; run_suite's dirty check covers eval/ only).
+  "branch checkout"; run_suite's dirty check covers eval/ only). BUILDER worktrees must be named
+  runs/wt/e1-builder-<bead> and removed at close: a leftover runs/wt/e1 blocks score_release's preflight
+  (pcb-bcv left one in c20261008-040256; the referee moved it).
   The same goes for BUILDER specs: router code may call only kicad_py ops that the release has, and its check run
   must use the release worktree. pcb-q5i (v7) called HEAD-only op "refill"; its HEAD numbers looked great, but the
   referee rejected it under e1 (4 T0 errors), which cost a cycle. Say "verify from the e1 worktree" in every
