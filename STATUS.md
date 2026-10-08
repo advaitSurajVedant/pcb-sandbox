@@ -43,11 +43,13 @@ Cycle 20261008-024729-c1: 3 beads closed (pcb-q5i, pcb-8tu, pcb-e4s), 0 new inci
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
 
 ## Next
-- [builder] pcb-53v (P1): v8 = v7 plus its own zone refill in router/ (pcbnew ZONE_FILLER via a router-side
-  subprocess, or an e1 op). Check the 4 target boards from the e1 worktree, not HEAD. Bump to v8, add to pending.
-- [referee] score fr-keepout@v8 on smoke-v1 under e1 once pending: one job, wait in-step, bullet-17 op check first.
-  Targets: no T0 errors, the 4 boards above v6 (carte .706, interf_u .790, cx .777, mixer .830), the other 10 within 0.01.
-- [referee, later, P2] publish rejected runs under a versioned baseline name, or restore the best countable run.
-- [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. pcb-kak, pcb-rmi, pcb-aiy, pcb-3i0 open.
+- [builder] pcb-53v (P1): v8 = v7 starved-thermal clearing using e1 ops only (resave, export-dsn, import-ses).
+  No pcbnew outside eval/kicad_py.py (ADR-0002; the old spec's router-side pcbnew option was dropped). Paths:
+  edit the SES and re-run import-ses (it refills), or DSN keepouts over thermal spokes. Verify from the e1 worktree.
+- [referee] pcb-6xe (P1, dep on pcb-53v): score fr-keepout@v8 on smoke-v1 under e1, one job, wait in-step,
+  bullet-17 op check. Targets: no T0 errors, 4 boards above v6 (carte .706, interf_u .790, cx .777, mixer .830).
+- [referee] pcb-r6i (P2, only if no P1 is ready): baselines/fr-keepout-smoke-v1.json back to v6; rejects no longer overwrite it.
+- [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. RFCs open: pcb-kak, pcb-rmi, pcb-aiy,
+  pcb-3i0, pcb-4lv (turn_cap only when a step left work unfinished; 7 of 8 ops reports were cap noise).
 - Later: video (.593) is time-bound (FR leaves ~585/1458 unrouted at 203 s); stickhub loses 30 to mask bridges.
 - After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot).
