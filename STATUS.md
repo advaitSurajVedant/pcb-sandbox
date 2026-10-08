@@ -44,13 +44,13 @@ Cycle 20261008-003838-c1: 0 beads closed, 0 new incidents, no ops report. Refere
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-For the next PLAN (M1 is blocked on e2; meanwhile raise legal completion on smoke and score under e1).
+Plan c20261008-005205 (M1 is blocked on e2; meanwhile raise legal completion on smoke and score under e1).
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer the RFC's 3 questions. RFC pcb-3i0: low urgency.
-- [builder] pcb-260 (P1, keep it): measurement only. At session start: full smoke run, then 2 reps of
-  coldfire+video with the session kept alive (bead note has the steps). Gate unchanged. Watch sonde_xilinx (-.030).
-- [referee] pcb-330 (P1, blocked): unchanged; it runs once pending lists fr-keepout@v5.
-- [referee] new (P2): make `tools/gpu-run <n> uv run python eval/run_suite.py ...` work (sys.path bootstrap or
-  an eval/ entry script), then run the RFC's verify (null on smoke, exit_code 0 after the session ends).
-  This must land before dev baselines.
+- [builder] pcb-260 (P1, kept): measurement only. First action: full smoke run, then 2 reps of coldfire+video,
+  session kept alive until all of them finish. Gate unchanged. Watch sonde_xilinx (-.030).
+- [referee] pcb-jko (P2, new): sys.path bootstrap so `tools/gpu-run` can start eval/run_suite.py, plus an eval/
+  entry for score_release. Then the RFC verify (null.json on smoke, detached) across sessions 2-3. Must land
+  before dev baselines.
+- [referee] pcb-330 (P1, blocked on pcb-260): runs once registry/pending.txt lists fr-keepout@v5.
 - After e2 approval: referee release commit, then null + Freerouting dev baselines through tools/gpu-run (~8 h per seed).
 - Facts: KiCad 9.0.8; kicad-cli caps DRC at 199/type and 499 unconnected, no zone refill (pcbnew ZONE_FILLER).
