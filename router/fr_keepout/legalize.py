@@ -53,7 +53,7 @@ def legalize(board, input_board, passes: int = 3) -> dict:
     return {"passes": len(hist), "deleted": total, "history": hist}
 
 
-# v7 (pcb-q5i): starved_thermal. Freerouting routes through the thermal-spoke area of GND-zone pads; the evaluator
+# v7 (pcb-q5i), v8 (pcb-53v: SES edit + import-ses, since the refill op is not in e1): starved_thermal. Freerouting routes through the thermal-spoke area of GND-zone pads; the evaluator
 # then strips the whole fill of the zone named in the error and every pad relying on it counts unconnected.
 # Fix: for each starved pad delete routed copper on the zone layer within R of the pad centre (R grows per
 # round), refill the zones, repeat. Losing the few connections beats losing the whole fill.
@@ -93,37 +93,84 @@ def starved_pads(report: dict) -> list[tuple[float, float, str | None]]:
     return out
 
 
-def clear_starved(board, input_board, rounds: int = len(STARVED_RADII)) -> dict:
-    """Edit `board` in place (routed items only). Returns {rounds, deleted, history:[{starved, deleted}]}."""
-    board, input_board = Path(board), Path(input_board)
-    base = _uuids(sexpr.parse_file(input_board))
+def _balanced_end(text: str, start: int) -> int:
+    depth, i = 0, start
+    while i < len(text):
+        c = text[i]
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    return len(text)
+
+
+_NUM = re.compile(r"-?\d+(?:\.\d+)?")
+
+
+def filter_ses(text: str, pads, radius: float) -> tuple[str, int]:
+    """Drop SES wires/vias on a starved pad's layer (vias: any layer) within `radius` mm of the pad centre.
+    SES coordinates: 'resolution um N' -> N units per um; y is the board y negated. Returns (text, n_dropped)."""
+    m = re.search(r"\(resolution\s+um\s+(\d+)\)", text)
+    if not m or not pads:
+        return text, 0
+    k = int(m.group(1)) * 1000.0  # units per mm
+    out, pos, n = [], 0, 0
+    for mm in re.finditer(r"\((wire|via)\b", text):
+        if mm.start() < pos:
+            continue
+        end = _balanced_end(text, mm.start())
+        body = text[mm.start():end]
+        if mm.group(1) == "wire":
+            pm = re.search(r"\(path\s+(\"[^\"]*\"|\S+)\s+[\d.]+\s+([^)]*)\)", body)
+            if not pm:
+                continue
+            lay = _cu_layer(pm.group(1).strip('"'))  # SES uses DSN names (top_copper) or KiCad names
+            nums = [float(x) for x in _NUM.findall(pm.group(2))]
+            pts = [(nums[j] / k, -nums[j + 1] / k) for j in range(0, len(nums) - 1, 2)]
+        else:
+            vm = re.match(r"\(via\s+(?:\"[^\"]*\"|\S+)\s+(-?[\d.]+)\s+(-?[\d.]+)", body)
+            if not vm:
+                continue
+            lay, pts = None, [(float(vm.group(1)) / k, -float(vm.group(2)) / k)]
+        hit = False
+        for (px, py, layer) in pads:
+            if lay and layer and lay != layer:
+                continue
+            d = min(_dist((px, py), a, b) for a, b in zip(pts, pts[1:])) if len(pts) > 1 else 1e9
+            d = min(d, *[math.hypot(px - q[0], py - q[1]) for q in pts])
+            if d <= radius:
+                hit = True
+                break
+        if hit:
+            out.append(text[pos:mm.start()])
+            pos = end
+            n += 1
+    out.append(text[pos:])
+    return "".join(out), n
+
+
+def clear_starved(out, base_board, ses, input_board, rounds: int = len(STARVED_RADII)) -> dict:
+    """v8 (e1 ops only). `base_board` = the unrouted board the SES was made for; `ses` = Freerouting session.
+    Each round: DRC `out`; for starved pads drop nearby SES wires/vias (radius grows per round, cumulative on the
+    SES copy) and re-run import-ses (it refills all zones) into `out`. Returns {rounds, deleted, history}."""
+    out, input_board, ses = Path(out), Path(input_board), Path(ses)
+    cur = ses.with_name(ses.stem + "-starved.ses")
+    cur.write_text(ses.read_text())
     hist, total = [], 0
     for i in range(rounds):
-        r = drc.run(board, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
+        r = drc.run(out, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
         pads = starved_pads(r["report"])
         if not pads:
             hist.append({"starved": 0, "deleted": 0})
             break
-        tree = sexpr.parse_file(board)
-        bad = set()
-        for c in geom.copper(tree):
-            u = geom.uuid_of(c)
-            if not u or u in base:
-                continue
-            pts = geom.end_points(c) if sexpr.head(c) != "arc" else geom.copper_points(c)
-            for (px, py, layer) in pads:
-                lay = geom.layers_of(c)
-                if layer and lay and lay[0] not in ("*.Cu", layer):
-                    continue
-                d = min(_dist((px, py), pts[0], pts[-1]), *[math.hypot(px - q[0], py - q[1]) for q in pts]) if pts else 1e9
-                if d <= STARVED_RADII[i]:
-                    bad.add(u)
-                    break
-        hist.append({"starved": len(pads), "deleted": len(bad)})
-        if not bad:
-            break
-        tree[:] = [c for c in tree if not (sexpr.head(c) in geom.COPPER_KINDS and geom.uuid_of(c) in bad)]
-        board.write_text(sexpr.dump(tree))
-        kicad_py.run("refill", board, board)
-        total += len(bad)
+        txt, n = filter_ses(cur.read_text(), pads, STARVED_RADII[i])
+        hist.append({"starved": len(pads), "deleted": n})
+        if not n:
+            continue
+        cur.write_text(txt)
+        kicad_py.run("import-ses", base_board, cur, out)
+        total += n
     return {"rounds": len(hist), "deleted": total, "history": hist}
