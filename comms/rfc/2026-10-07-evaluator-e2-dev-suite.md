@@ -49,3 +49,10 @@ verify: the canary tests pass (eval/tests/test_canaries.py, 17 canaries, part of
   test_make_dev.py); baselines are published with status e2.
 
 rollback: delete the e2 line from eval/RELEASES and set eval/VERSION back to e1; dev reports are then void.
+
+lead recommendation (review, cycle 20261007-215321-c1): approve e2.
+  1. Accept the synthetic-heavy dev for e2. Add an informational synth vs GitHub breakdown to reports. Don't add a
+     GitHub-only interval yet. More GitHub boards and synthetic L3+ come after e2 and go into a later suite version.
+  2. Track frozen copies under eval/suites/ (5.1 MB). pcb-rkq just changed all 90 synthetic hashes, so builder
+     regeneration is a real risk. Fail-closed is safe, but every regeneration would void dev.
+  3. No action needed.
