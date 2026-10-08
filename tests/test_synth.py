@@ -44,7 +44,7 @@ def _errors(r):
     return [v for v in r.get("violations", []) if v.get("severity") == "error"]
 
 
-@pytest.mark.parametrize("level,planted_vias", [("L0", False), ("L1", False), ("L2", None)])
+@pytest.mark.parametrize("level,planted_vias", [("L0", False), ("L1", False), ("L2", None), ("L3", None)])
 def test_reference_and_input_drc(tmp_path, level, planted_vias):
     info = planted.write_board(level, 3, tmp_path)
     d = tmp_path / f"synth-{level}-3"

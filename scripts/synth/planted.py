@@ -58,7 +58,14 @@ def params(level: str, rng: random.Random) -> dict:
     if level == "L2":
         return dict(layers=2, nets=rng.randint(4, 10), size=lambda: rng.randint(32, 42), obstacles=0,
                     pins=lambda: rng.choice([2, 2, 3]), maxfp=3)
+    if level == "L3":   # dense two-layer (pcb-7nx): 16-30 nets of 2-5 pads, no-net obstacle pads
+        return dict(layers=2, nets=rng.randint(16, 30), size=lambda: rng.randint(*L3_SIZE),
+                    obstacles=rng.randint(3, 8), pins=lambda: rng.choice([2, 2, 3, 3, 4, 5]), maxfp=4)
     raise ValueError(level)
+
+
+L3_SIZE = (64, 76)   # grid cells per side (0.635 mm each). (46, 54) plants only 13/20 seeds and fr-keepout
+#                      still solves it clean in ~8 s, so density alone does not make L3 harder (pcb-7nx)
 
 
 # ---------------------------------------------------------------- placement
@@ -432,7 +439,13 @@ def main(argv=None) -> dict:
             else:
                 failed.append({"id": f"synth-{lv}-{s}", "reason": why})
     if not a.no_manifest:
-        update_manifest(rows, failed)
+        if levels == ["L3"]:   # own manifest; data/manifest.jsonl and synth-v0.json stay untouched
+            (ROOT / "data" / "manifests" / "synth-v1-L3.json").write_text(json.dumps(
+                dict(name="synth-v1-L3", family=FAMILY, n=len(rows), ids=[r["id"] for r in rows], rows=rows,
+                     failed=failed, note="planted dense 2-layer level L3 (pcb-7nx), dev-v2 candidates"),
+                indent=1) + "\n")
+        else:
+            update_manifest(rows, failed)
     return {"ok": len(rows), "failed": len(failed), "failures": failed[:5]}
 
 
