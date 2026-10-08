@@ -122,6 +122,10 @@ metadata:
   that router/ and eval/ are committed; the spec path is free). Spell out the runs/ path in the spec: in c21 I gave
   only the id, the builder wrote router/candidates/*-wip.json, and gpu-run refused (uncommitted). Detached jobs that write outside runs/ lose those
   writes when they finish in another role's step (v5-score, c20261008-012914, RFC pcb-kak).
+- In-step waits (python sleep loop on runs/jobs/<id>/exit_code) work: 0 reverts in c20261008-020142. But two waits
+  in one referee step (38 + 12 min) used the whole step and left the bead unclosed: one job per referee step.
+- Builders skip a gated P1 bead for a P3 when they doubt the gate (q5i skipped 2 cycles). Once the gate opens,
+  write "GATE IS OPEN" with the exit_code evidence on the bead and say "do not check it again".
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
