@@ -12,7 +12,8 @@ verified_by: [pcb-yr5, pcb-7cf]
 
 ## Steps
 - [score-candidate-manual-2] (+1/-0) Worktree with the release eval/ and current router/ (M = /home/advait/pcb-sandbox,
-  written out in every command): `git worktree add --detach runs/wt/e1 1e396ba`, then
+  written out in every command): `git worktree add --detach runs/wt/e1 1e396ba` (under e2 use the commit that
+  adds the e2 line to eval/RELEASES instead of 1e396ba; the path name runs/wt/e1 can stay), then
   `git -C runs/wt/e1 restore --source=master --worktree -- router`; `git -C runs/wt/e1 status --porcelain -- eval`
   must print nothing. Note the router commit: `git log -1 --format=%h -- router`.
 - [score-candidate-manual-3] (+1/-0) Run and publish inside the worktree, in one Bash call:

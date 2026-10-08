@@ -1,6 +1,6 @@
 ---
 name: e1-release-freeze
-description: Since 2026-10-07 eval/ is frozen at release 9b30057 (eval/RELEASES); any tracked eval/ edit makes every run informational until a new release by RFC
+description: eval/ is frozen at the current release (e1 9b30057; e2 = approved ec94c66, release commit made in pcb-ahp 2026-10-08); any tracked eval/ edit makes every run informational until a new release by RFC
 metadata:
   type: project
 ---
@@ -8,8 +8,11 @@ e1 was released 2026-10-07 (pcb-m9f): approved tree afba448, release commit 9b30
 (the human's eval/VERSION holds only "e1"). eval/baselines/publish.py labels a run "e1" only if the run's eval/
 tree equals 9b30057's, ignoring VERSION and RELEASES.
 
-Sanctioned divergence: commit 8b15f48 (pcb-4lb, refill op + tests) changed eval/, so all runs after it are
-informational until e2 (pcb-lp6 RFC must list it). Don't publish anything as e1 from a later tree.
+e2 (2026-10-08): human approved ec94c66 (VERSION "e2"); pcb-ahp made the score-neutral release edits (driver
+commit of cycle 20261008-074121-c1 = release commit). Its RELEASES line is added by pcb-lx6; until it exists
+publish.status says "no release commit recorded for e2" and nothing counts. e1 and e2 results are never compared
+(compare._SAME includes evaluator), so the champion must be re-scored under e2. Procedure: playbook
+cut-evaluator-release. Don't publish anything as eN from a tree that differs from eN's release commit.
 
 **Why:** the human approved a specific tree; tests and README count as part of it, so even a harmless test fix
 silently downgrades every later result to informational.

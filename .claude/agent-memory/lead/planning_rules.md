@@ -162,6 +162,9 @@ metadata:
   one-board results.jsonl to runs/builder/ (the next run_suite call overwrites it). Written in PLAN c30.
 - Splitting a playbook over 80 lines: pb.py vote finds a playbook by bullet-id prefix and lint requires
   <name>-N ids, so moved bullets get the new prefix with the SAME number. Keep the votes and edit cross-references.
+- After a new evaluator release: `rg -n "<old release hash>|<old worktree hash>" playbooks/active/` and fix those
+  bullets in place (e2: score-candidate-release-1, score-candidate-manual-2 held e1 hashes). In REVIEW, diff a
+  builder fix against its spec's scope (v13 shipped a one-type blacklist for a "score as the referee does" spec).
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
