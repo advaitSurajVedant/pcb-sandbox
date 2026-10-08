@@ -1,0 +1,106 @@
+[
+ {
+  "id": "github:ErichStyger/mcuoneclipse",
+  "reason": "no open license file recognised"
+ },
+ {
+  "id": "github:FrameworkComputer/ExpansionCards:Electrical/KiCad_templates/Expansion_Card_Retrofit/Expansion_Card_Retrofit.kicad_pcb",
+  "reason": "reference not clean_pass (T1=0 T2=0.0 T3=37 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:FrameworkComputer/ExpansionCards:Electrical/KiCad_templates/Expansion_Card/Expansion_Card.kicad_pcb",
+  "reason": "reference not clean_pass (T1=0 T2=0.09523809523809523 T3=35 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:FrameworkComputer/ExpansionCards:Electrical/Microcontroller/Microcontroller.kicad_pcb",
+  "reason": "reference not clean_pass (T1=0 T2=0.7010309278350515 T3=102 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:Hack-a-Day/Vectorscope:hardware/vectorscope/vectorscope.kicad_pcb",
+  "reason": "reference not clean_pass (T1=0 T2=0.47457627118644063 T3=659 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:LibreSolar/mppt-1210-hus:kicad/mppt-1210-hus.kicad_pcb",
+  "reason": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005d2505f1\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=0 T2=0.7172413793103448 T3=99 flags=['T0', 'T2', 'T3'])"
+ },
+ {
+  "id": "github:LibreSolar/mppt-2420-hc:kicad/mppt-2420-hc.kicad_pcb",
+  "reason": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005ff9858c\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=0 T2=0.739938080495356 T3=36 flags=['T0', 'T2', 'T3'])"
+ },
+ {
+  "id": "github:ThunderFly-aerospace/TFGPS01:hw/sch_pcb/TFGPS01.kicad_pcb",
+  "reason": "reference not clean_pass (T1=0 T2=0.717948717948718 T3=28 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:ThunderFly-aerospace/TFHT01:hw/sch_pcb/TFHT01.kicad_pcb",
+  "reason": "reference not clean_pass (T1=1 T2=0.9302325581395349 T3=24 flags=['T1', 'T2', 'T3'])"
+ },
+ {
+  "id": "github:emard/ulx3s:ulx3s.kicad_pcb",
+  "reason": "reference not clean_pass (T1=0 T2=0.3784764207980653 T3=1509 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:foostan/crkbd:plate-bottom.kicad_pcb",
+  "reason": "under 20 KB (trivial)"
+ },
+ {
+  "id": "github:foostan/crkbd:plate-bottom.kicad_pcb",
+  "reason": "under 20 KB (trivial)"
+ },
+ {
+  "id": "github:greatscottgadgets/hackrf:hardware/LNA915/LNA915.kicad_pcb",
+  "reason": "reference not clean_pass (T1=0 T2=0.4545454545454546 T3=162 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:greatscottgadgets/hackrf:hardware/operacake/operacake.kicad_pcb",
+  "reason": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-000052aa29f0\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=0 T2=0.6736526946107784 T3=324 flags=['T0', 'T2', 'T3'])"
+ },
+ {
+  "id": "github:greatscottgadgets/hackrf:hardware/neapolitan/neapolitan.kicad_pcb",
+  "reason": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-000000000000\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=1 T2=0.7075928917609047 T3=534 flags=['T0', 'T1', 'T2', 'T3'])"
+ },
+ {
+  "id": "github:greatscottgadgets/hackrf:hardware/marzipan/marzipan.kicad_pcb",
+  "reason": "reference not clean_pass (T1=5 T2=0.4214711729622267 T3=572 flags=['T1', 'T2', 'T3'])"
+ },
+ {
+  "id": "github:greatscottgadgets/hackrf:hardware/hackrf-one/hackrf-one.kicad_pcb",
+  "reason": "reference not clean_pass (T1=0 T2=0.7568897637795275 T3=22 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:im-tomu/fomu-hardware:archive/pvt/pcb/tomu-fpga.kicad_pcb",
+  "reason": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005cac60ef\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=0 T2=0.017857142857142905 T3=1650 flags=['T0', 'T2', 'T3'])"
+ },
+ {
+  "id": "github:im-tomu/fomu-hardware:archive/dvt/pcb/tomu-fpga.kicad_pcb",
+  "reason": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005cac60ef\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=0 T2=0.044642857142857095 T3=1655 flags=['T0', 'T2', 'T3'])"
+ },
+ {
+  "id": "github:im-tomu/fomu-hardware:archive/evt/pcb/tomu-fpga.kicad_pcb",
+  "reason": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005c25d9d2\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=0 T2=0.13736263736263732 T3=652 flags=['T0', 'T2', 'T3'])"
+ },
+ {
+  "id": "github:opulo-inc/lumenpnp:secondary-fid-pcb.kicad_pcb",
+  "reason": "under 20 KB (trivial)"
+ },
+ {
+  "id": "github:opulo-inc/lumenpnp:pnp/pcb/vac-interposer/vac-adapter.kicad_pcb",
+  "reason": "reference not clean_pass (T1=0 T2=1.0 T3=12 flags=['T3'])"
+ },
+ {
+  "id": "github:orangecrab-fpga/orangecrab-hardware:hardware/orangecrab_r0.1/OrangeCrab.kicad_pcb",
+  "reason": "6 copper layers; integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005d46226c\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=None T2=None T3=None flags=['error', 'T0'])"
+ },
+ {
+  "id": "github:orangecrab-fpga/orangecrab-hardware:hardware/orangecrab_r0.2.1/OrangeCrab.kicad_pcb",
+  "reason": "6 copper layers; integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-000000000000\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=None T2=None T3=None flags=['error', 'T0'])"
+ },
+ {
+  "id": "github:orangecrab-fpga/orangecrab-hardware:hardware/orangecrab_r0.2/OrangeCrab.kicad_pcb",
+  "reason": "6 copper layers; integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005e2d6688\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=None T2=None T3=None flags=['error', 'T0'])"
+ },
+ {
+  "id": "github:wntrblm/Big_Honking_Button",
+  "reason": "no open license file recognised"
+ }
+]

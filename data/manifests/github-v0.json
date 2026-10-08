@@ -1,0 +1,30 @@
+{
+ "name": "github-v0",
+ "ids": [
+  "LibreSolar__bms-c1__bms-c1",
+  "foostan__crkbd__plate-top-alps",
+  "foostan__crkbd__plate-top-alps-ex",
+  "foostan__crkbd__plate-top-alps",
+  "opulo-inc__lumenpnp__blade-ph-idc-adapter",
+  "opulo-inc__lumenpnp__pi-interface",
+  "opulo-inc__lumenpnp__xy-limit"
+ ],
+ "repos": {
+  "github:LibreSolar/bms-c1": {
+   "license": "CERN-OHL-W-2.0",
+   "boards": 1
+  },
+  "github:foostan/crkbd": {
+   "license": "CC-BY-4.0",
+   "boards": 3
+  },
+  "github:opulo-inc/lumenpnp": {
+   "license": "CC-BY-SA-4.0",
+   "boards": 3
+  }
+ },
+ "levels": {
+  "L4": 1,
+  "L2": 6
+ }
+}
