@@ -1,1 +1,1 @@
-{"cycle": "20261008-131356-c1", "action": "continue", "retry_step": "", "reason": "referee hit 61/60 after closing pcb-zxo (RELEASES line + scoring in one step forced a relabel republish; already fixed in playbook cut-evaluator-release-4); nothing in_progress or running", "human": ""}
+{"cycle": "20261008-140149-c1", "action": "continue", "retry_step": "", "reason": "referee hit 61/60 after closing pcb-9dk and writing its handoff (manual dev-dir move, second notes job, in-step zero-width investigation); jobs exited 0, nothing in_progress or running", "human": ""}
