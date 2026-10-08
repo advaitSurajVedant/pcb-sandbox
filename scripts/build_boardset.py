@@ -12,6 +12,7 @@ data/manifests/smoke-candidates-v0.json.   CLI: python3 scripts/build_boardset.p
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -77,14 +78,14 @@ def git_head(repo: Path) -> str:
 
 
 def upgrade(p: Path, dst: Path, refill: bool = False) -> Path | None:
-    """Save an older-format board as KiCad 9 via pcbnew (scripts/pcb_resave.py); None on failure."""
+    """Save an older-format board as KiCad 9 (eval.kicad_py resave/refill); None on failure."""
+    from eval import kicad_py
     dst.parent.mkdir(parents=True, exist_ok=True)
     try:
-        r = subprocess.run(["/usr/bin/python3", str(ROOT / "scripts" / "pcb_resave.py"), str(p), str(dst)] + (["--refill"] if refill else []),
-                           capture_output=True, text=True, timeout=150)
-    except subprocess.TimeoutExpired:
+        r = kicad_py.run("refill" if refill else "resave", str(p), str(dst), timeout=120)
+    except Exception:
         return None
-    return dst if r.returncode == 0 and dst.exists() else None
+    return dst if r.get("ok") and dst.exists() else None
 
 
 def process(p: Path, bid: str | None = None, meta: dict | None = None) -> tuple[dict | None, str | None]:
@@ -122,6 +123,8 @@ def process(p: Path, bid: str | None = None, meta: dict | None = None) -> tuple[
     strip_board(ref, inp)
     st = build.stats(sexpr.parse_file(inp))
     reasons = []
+    if st["nets"] < 2:
+        reasons.append(f"routable_nets {st['nets']} < 2")
     if st["copper_layers"] > 4:
         reasons.append(f"{st['copper_layers']} copper layers")
     chk = d / "_check"  # reference minus teardrop zones: the input has none (they count as routing copper)
@@ -136,6 +139,7 @@ def process(p: Path, bid: str | None = None, meta: dict | None = None) -> tuple[
     if not integ["ok"]:
         reasons.append("integrity: " + json.dumps(integ["diffs"][:1])[:120])
     t = metrics.tiers(inp, ref_chk)
+    process.last_tiers = t
     if not t["clean_pass"]:
         reasons.append(f"reference not clean_pass (T1={t['T1_shorts']} T2={t['T2_legal_completion']} "
                        f"T3={t['T3_drc_errors']} flags={t['flags']})"[:200])
@@ -154,58 +158,102 @@ def process(p: Path, bid: str | None = None, meta: dict | None = None) -> tuple[
     return row, None
 
 
-def main_github(src: Path, per_repo: int = 3, cap: int = 25, tries: int = 10) -> dict:
-    """Boards from shallow clones under src/<owner>__<repo>. Appends to data/manifest.jsonl (replacing github rows)."""
+def _t3_only(t: dict) -> bool:
+    return bool(t) and t.get("T0_integrity_ok", True) and t["T1_shorts"] == 0 and t["T2_legal_completion"] >= 1 \
+        and t["T3_drc_errors"] > 0
+
+
+def do_repo(repo: Path, per_repo: int = 3, tries: int = 8) -> dict:
+    """One clone: append passing rows to data/manifest.jsonl and the t3only/skipped lists. Returns a summary."""
     mp = ROOT / "data" / "manifest.jsonl"
-    old = [json.loads(ln) for ln in mp.read_text().splitlines()] if mp.exists() else []
-    old = [r for r in old if not r["family"].startswith("github:")]
-    seen = {r["sha256_reference"] for r in old}
-    rows, skipped, repos = [], [], {}
-    for repo in sorted(d for d in src.iterdir() if d.is_dir() and "__" in d.name and not d.name.startswith("_")):
-        owner, name = repo.name.split("__", 1)
-        fam = f"github:{owner}/{name}"
-        lic = repo_license(repo)
-        pcbs = sorted(repo.rglob("*.kicad_pcb"), key=lambda q: q.stat().st_size)
-        if not pcbs:
-            continue
-        if not lic:
-            skipped.append({"id": fam, "reason": "no open license file recognised"})
-            continue
-        meta = {"license": lic, "family": fam, "source_url": f"https://github.com/{owner}/{name}@{git_head(repo)}"}
-        got = n = 0
-        for p in pcbs:
-            if got >= per_repo or n >= tries or len(rows) >= cap:
-                break
-            if p.stat().st_size < 20_000:
-                skipped.append({"id": f"{fam}:{p.name}", "reason": "under 20 KB (trivial)"})
-                continue
-            n += 1
-            bid = f"{owner}__{name}__{slug(p)}"[:80]
-            row, why = process(p, bid, dict(meta, orig=p))
-            if not row and why and ("zone_fill" in why or "clean_pass" in why):  # stale fills: refill with pcbnew, retry
-                row, why2 = process(p, bid, dict(meta, orig=p, refill=True))
-                why = why if row else f"{why} | after zone refill: {why2}"[:300]
-            if row and row["sha256_reference"] in seen:
-                shutil.rmtree(OUT / bid, ignore_errors=True)
-                row, why = None, "duplicate sha256"
-            if row:
-                rows.append(row)
-                seen.add(row["sha256_reference"])
-                got += 1
-            else:
-                skipped.append({"id": f"{fam}:{p.relative_to(repo)}", "reason": why})
-        if got:
-            repos[fam] = {"license": lic, "boards": got}
-    mp.write_text("".join(json.dumps(r) + "\n" for r in old + rows))
-    lv: dict[str, int] = {}
-    for r in rows:
-        lv[r["level"]] = lv.get(r["level"], 0) + 1
     md = ROOT / "data" / "manifests"
     md.mkdir(exist_ok=True)
-    (md / "github-v0.json").write_text(json.dumps({"name": "github-v0", "ids": [r["id"] for r in rows],
-                                                   "repos": repos, "levels": lv}, indent=1) + "\n")
-    (md / "github-v0-skipped.json").write_text(json.dumps(skipped, indent=1) + "\n")
-    return {"boards": len(rows), "repos": len(repos), "skipped": len(skipped), "levels": lv}
+    owner, name = repo.name.split("__", 1)
+    fam = f"github:{owner}/{name}"
+    rows = [json.loads(ln) for ln in mp.read_text().splitlines()] if mp.exists() else []
+    seen = {r["sha256_reference"] for r in rows}
+    out_rows, skipped, t3only = [], [], []
+    lic = repo_license(repo)
+    pcbs = sorted(repo.rglob("*.kicad_pcb"), key=lambda q: q.stat().st_size)
+    if not pcbs:
+        return {"repo": fam, "got": 0, "why": "no pcb"}
+    if not lic:
+        skipped.append({"id": fam, "reason": "no open license file recognised"})
+        pcbs = []
+    meta = {"license": lic, "family": fam, "source_url": f"https://github.com/{owner}/{name}@{git_head(repo)}"}
+    got = n = 0
+    for p in pcbs:
+        if got >= per_repo or n >= tries:
+            break
+        rel = str(p.relative_to(repo))
+        if p.stat().st_size < 20_000:
+            skipped.append({"id": f"{fam}:{rel}", "reason": "under 20 KB (trivial)"})
+            continue
+        n += 1
+        short = hashlib.sha1(rel.encode()).hexdigest()[:6]
+        bid = f"{owner}__{name}__{slug(p)}"[:70] + "__" + short
+        process.last_tiers = None
+        row, why_after = process(p, bid, dict(meta, orig=p, refill=True))
+        tiers_after = process.last_tiers
+        why_before = None
+        if not row:  # record the unrefilled verdict too; accept the board if only that one passes
+            process.last_tiers = None
+            row, why_before = process(p, bid, dict(meta, orig=p))
+            if row:
+                why_before = None
+        if row and row["sha256_reference"] in seen:
+            shutil.rmtree(OUT / bid, ignore_errors=True)
+            row, why_after = None, "duplicate sha256"
+        if row:
+            out_rows.append(row)
+            seen.add(row["sha256_reference"])
+            got += 1
+        else:
+            rec = {"id": f"{fam}:{rel}", "reason_before_refill": why_before, "reason_after_refill": why_after}
+            skipped.append(rec)
+            if why_after and why_after.startswith("reference not clean_pass") and _t3_only(tiers_after):
+                t3only.append({"id": bid, "source": rec["id"], "T3_drc_errors": tiers_after["T3_drc_errors"],
+                               "drc_types": (tiers_after.get("detail") or {}).get("error_types")})
+    if out_rows:
+        with mp.open("a") as f:
+            f.writelines(json.dumps(r) + "\n" for r in out_rows)
+    for fn, items in (("github-v0-skipped.json", skipped), ("github-v0-t3only.json", t3only)):
+        q = md / fn
+        old = json.loads(q.read_text()) if q.exists() else []
+        q.write_text(json.dumps(old + items, indent=1) + "\n")
+    return {"repo": fam, "license": lic, "got": got, "ids": [r["id"] for r in out_rows],
+            "levels": [r["level"] for r in out_rows], "skipped": len(skipped), "t3only": len(t3only)}
+
+
+def finalize() -> dict:
+    """Write data/manifests/github-v0.json from the github rows in data/manifest.jsonl."""
+    rows = [r for r in map(json.loads, (ROOT / "data" / "manifest.jsonl").read_text().splitlines())
+            if r["family"].startswith("github:")]
+    repos: dict = {}
+    lv: dict[str, int] = {}
+    for r in rows:
+        repos.setdefault(r["family"], {"license": r["license"], "boards": 0})["boards"] += 1
+        lv[r["level"]] = lv.get(r["level"], 0) + 1
+    (ROOT / "data" / "manifests" / "github-v0.json").write_text(
+        json.dumps({"name": "github-v0", "ids": [r["id"] for r in rows], "repos": repos, "levels": lv}, indent=1) + "\n")
+    return {"boards": len(rows), "repos": len(repos), "levels": lv}
+
+
+def main_github(src: Path, names: list[str], progress: Path) -> dict:
+    """Process the named clones (src/<owner>__<repo>) not yet in the progress file; append a line per repo."""
+    done = {json.loads(ln)["repo"] for ln in progress.read_text().splitlines()} if progress.exists() else set()
+    for nm in names:
+        repo = src / nm
+        o, r = nm.split("__", 1)
+        if f"github:{o}/{r}" in done or not repo.is_dir():
+            continue
+        try:
+            res = do_repo(repo)
+        except Exception as e:  # keep going; a crash on one repo must not lose the others
+            res = {"repo": f"github:{o}/{r}", "got": 0, "error": str(e)[:200]}
+        with progress.open("a") as f:
+            f.write(json.dumps(res) + "\n")
+    return finalize()
 
 
 def main(demos: Path = DEMOS) -> dict:
@@ -236,5 +284,7 @@ def main(demos: Path = DEMOS) -> dict:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", type=Path, help="dir of shallow git clones named <owner>__<repo> (GitHub mode)")
+    ap.add_argument("--repos", help="comma-separated clone dir names to process now (resumable via --progress)")
+    ap.add_argument("--progress", type=Path, default=ROOT / "runs" / "tmp" / "vlw-progress.jsonl")
     a = ap.parse_args()
-    print(json.dumps(main_github(a.source.resolve()) if a.source else main()))
+    print(json.dumps(main_github(a.source.resolve(), a.repos.split(","), a.progress) if a.source else main()))

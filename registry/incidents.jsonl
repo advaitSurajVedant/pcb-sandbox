@@ -51,3 +51,4 @@
 {"ts": "2026-10-07T18:51:57", "cycle": "20261007-183902-c1", "role": "referee", "path": ".pytest_cache/CACHEDIR.TAG", "git_status": "??", "action": "moved to runs/quarantine/20261007-183902-c1/.pytest_cache/CACHEDIR.TAG"}
 {"ts": "2026-10-07T18:51:57", "cycle": "20261007-183902-c1", "role": "referee", "path": ".pytest_cache/README.md", "git_status": "??", "action": "moved to runs/quarantine/20261007-183902-c1/.pytest_cache/README.md"}
 {"ts": "2026-10-07T18:51:57", "cycle": "20261007-183902-c1", "role": "referee", "path": ".pytest_cache/v/cache/nodeids", "git_status": "??", "action": "moved to runs/quarantine/20261007-183902-c1/.pytest_cache/v/cache/nodeids"}
+{"ts": "2026-10-07T20:32:02", "cycle": "20261007-202501-c1", "role": "builder", "path": ".pytest_cache/.gitignore", "git_status": "??", "action": "moved to runs/quarantine/20261007-202501-c1/.pytest_cache/.gitignore"}
