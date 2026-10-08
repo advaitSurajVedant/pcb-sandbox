@@ -175,3 +175,44 @@ def patch_dsn(text: str, items) -> str:
     s = text.index("(structure")
     r = text.index("\n    (rule", s)
     return text[: r + 1] + keepout_lines(items, lmap=layer_map(dsn_copper_layers(text))) + text[r + 1:]
+
+
+def permissive_zone_polygons(tree) -> list[frozenset]:
+    """Point sets (DSN um, y flipped) of rule-area zones that allow tracks and vias (e.g. KiCad placement areas).
+    KiCad's DSN export turns them into full keepouts anyway, which blocks all routing inside (v4, pcb-234)."""
+    out = []
+    for z in tree[1:]:
+        if sexpr.head(z) != "zone":
+            continue
+        ko = sexpr.find(z, "keepout")
+        if ko is None:
+            continue
+        flags = dict((sexpr.head(f), str(f[1])) for f in ko[1:] if isinstance(f, list) and len(f) > 1)
+        if flags.get("tracks") != "allowed" or flags.get("vias") != "allowed":
+            continue
+        poly = sexpr.find(z, "polygon")
+        pts = sexpr.find(poly, "pts") if poly is not None else None
+        if pts is None:
+            continue
+        out.append(frozenset((round(float(p[1]) * 1000), -round(float(p[2]) * 1000))
+                             for p in pts[1:] if isinstance(p, list) and sexpr.head(p) == "xy"))
+    return out
+
+
+def strip_permissive_keepouts(text: str, polys) -> tuple[str, int]:
+    """Remove DSN (keepout "" (polygon ...)) entries whose points equal a permissive zone polygon."""
+    if not polys:
+        return text, 0
+    n = 0
+
+    def fix(m):
+        nonlocal n
+        nums = [int(float(v)) for v in m.group(1).split()]
+        pts = frozenset(zip(nums[0::2], nums[1::2]))
+        if any(pts == p for p in polys):
+            n += 1
+            return ""
+        return m.group(0)
+
+    pat = r'[ \t]*\(keepout\s+"[^"]*"\s*\(polygon\s+(?:"[^"]*"|\S+)\s+\d+\s+([-\d.\s]+)\)\s*\)[ \t]*\n?'
+    return re.sub(pat, fix, text), n

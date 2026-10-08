@@ -1,0 +1,27 @@
+{
+ "run_id": "2026-10-07-builder-fr-keepout-v4-01",
+ "role": "builder",
+ "task": "pcb-234",
+ "hypothesis": "KiCad's DSN export turns rule-area zones that allow tracks and vias (auto-placement areas) into full keepouts; removing them lets Freerouting route inside and raises T2 on multichannel_mixer",
+ "commit": "HEAD + uncommitted work (the driver commits)",
+ "config": {"router": "fr-keepout v4", "evaluator": "HEAD eval, --skip-gate, informational"},
+ "dataset": "smoke-v1 (14 boards)",
+ "seeds": [0],
+ "budget": {"wall_s": 300, "gpu_h": 0},
+ "used": {"wall_s": 700, "gpu_h": 0},
+ "outputs": ["registry/runs/2026-10-07-builder-fr-keepout-v4-compare.json"],
+ "informational_metrics": {
+  "mean_T2 v3 -> v4": [0.758, 0.828],
+  "T1 total": 0,
+  "track_width total": 0,
+  "multichannel_mixer T2": [0.06, 0.84],
+  "kit-dev-coldfire T2": [0.566, 0.77],
+  "other 12 boards": "unchanged"
+ },
+ "diagnosis": {
+  "multichannel_mixer": "Freerouting stopped on its no-improvement rule after 18 passes (75 s of 300), stuck at 160 unrouted from pass 1; the e1 Freerouting run has the same 160, so the clamp is not the cause. The 1.5 mm via is legal: .kicad_pro min_via_diameter is 1.5 and the reference board uses 29 such vias. Cause: 4 zones named auto-placement-area (keepout block with tracks/vias/pads/copperpour/footprints all allowed) were exported as 8 DSN keepouts covering the channel strips. v4 removes them: 0 unrouted in 15 s, T2 0.84, 32 unconnected_legal, 0 deleted copper, T3 2 (starved_thermal).",
+  "kit-dev-coldfire": "Freerouting ran to its job_timeout (114 unrouted, 4 violations). With the placement-area keepouts removed T2 0.566 -> 0.77 (123 unconnected_legal, 12 deleted copper, 128 items deleted by legalize over 3 passes, T3 7 track_dangling). Remaining loss: legalize deletions and Freerouting leaving 114 unrouted; open idea: dangling-item cleanup (T3)."
+ },
+ "notes": "No board's T2 dropped by more than 0.01; T1 0 and track_width 0 on 14/14. Other variants (per-class clamp, passes, smallest via) were not needed.",
+ "status": "done"
+}
