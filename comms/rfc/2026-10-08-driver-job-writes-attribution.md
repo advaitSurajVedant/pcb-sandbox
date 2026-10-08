@@ -1,6 +1,6 @@
 title: Driver keeps a detached job's writes in its own role's area instead of blaming the current step
 author: supervisor
-status: open
+status: accepted
 problem: tools/cycle.py enforce() treats every change in the working tree after a step as that step's work.
   A detached tools/gpu-run job keeps running across steps, so when it writes into its launcher's area during
   another role's step, the driver blames that role and reverts the job's output.
@@ -30,3 +30,4 @@ expected effect: Tiers are unchanged. Tokens: saves the hand recovery (about 10-
 verify: The next detached score_release that finishes during a non-referee step adds no incidents. Its reports,
   baseline and evaluated.txt line are in that step's commit, and RUN_HISTORY shows the job-write lines.
 rollback: Revert the two hunks. A role file left in runs/jobs/ is harmless.
+decision: accepted by the human on 2026-10-08

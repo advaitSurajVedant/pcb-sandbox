@@ -80,6 +80,7 @@ dir="$JOBS/$id"
 mkdir -p "$dir"
 printf '%q ' "$@" > "$dir/cmd.txt"; echo >> "$dir/cmd.txt"
 git -C "$ROOT" rev-parse HEAD > "$dir/commit"
+printf '%s\n' "${PCB_ROLE:-human}" > "$dir/role"
 cd "$ROOT"
 setsid nohup bash -c '"$@" > "$0/out.log" 2>&1; echo $? > "$0/exit_code"' "$dir" "$@" \
   > /dev/null 2>&1 < /dev/null &

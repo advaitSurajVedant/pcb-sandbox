@@ -222,7 +222,30 @@ def ignored_snapshot():
     return snap
 
 
-def enforce(role, cycle_id, base, before):
+def job_owner(path, t0):
+    """(id, role) of a detached tools/gpu-run job that wrote path during the step started at t0, or None.
+    The job's role must own path (so it isn't the step's role), the job must have started before path was
+    last written, and it must have been live during the step (no exit_code yet, or one written since t0)."""
+    try:
+        written = (ROOT / path).lstat().st_mtime
+    except OSError:
+        return None
+    for d in sorted((ROOT / "runs/jobs").glob("*/")):
+        try:
+            owner = (d / "role").read_text().strip()
+            started = (d / "pid").stat().st_mtime
+        except OSError:
+            continue
+        if not owner or not allowed(path, owner) or started >= written:
+            continue
+        exit_code = d / "exit_code"
+        if exit_code.exists() and exit_code.stat().st_mtime < t0:
+            continue
+        return d.name, owner
+    return None
+
+
+def enforce(role, cycle_id, base, before, t0):
     """Revert anything the role changed outside its area. Returns the incident list."""
     incidents = restore_ignore_rules(base, role, cycle_id)
     after = ignored_snapshot()
@@ -241,6 +264,11 @@ def enforce(role, cycle_id, base, before):
         for p in bad:
             if status == "??" and sandbox_stub(p):
                 (ROOT / p).unlink()
+                continue
+            job = job_owner(p, t0)
+            if job:  # a detached job's output, not this step's: keep it so the step commit carries it
+                with (ROOT / "logbook/RUN_HISTORY.md").open("a") as fh:
+                    fh.write(f"job-write {job[0]} {job[1]} {p}\n")
                 continue
             if in_head(p):
                 git("checkout", "HEAD", "--", p)
@@ -371,7 +399,7 @@ def run_step(step, cycle_id, args, retry=False, note="", **fields):
             git("update-ref", f"refs/agent/{cycle_id}/{step.replace(':', '-')}", "HEAD")  # keep agent hashes reachable
             git("reset", "-q", "--soft", base)
             incidents.append(log_incident(cycle_id, role, "(agent commits)", "", f"soft-reset to {base[:10]}"))
-        incidents += enforce(role, cycle_id, base, before)
+        incidents += enforce(role, cycle_id, base, before, t0)
     changed = len([p for _, p, _ in porcelain() if not p.startswith(DRIVER_FILES)])
     tot, by_model = token_totals(res)
     record = {"ts": now(), "cycle": cycle_id, "step": step, "role": role, "task": args.task,
