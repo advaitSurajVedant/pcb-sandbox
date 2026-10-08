@@ -1,1 +1,1 @@
-{"cycle": "20261007-202501-c1", "action": "continue", "retry_step": "", "reason": "referee turn_cap is a harmless overrun (65/60, success, pcb-yr5 closed with report); stale pcb-vlw claim released with a note; incident is known .pytest_cache noise", "human": ""}
+{"cycle": "20261007-205022-c1", "action": "continue", "retry_step": "", "reason": "referee turn cap 69/60 with success: it found the synth nondeterminism, filed pcb-rkq, wrote a full handoff; no stale claims or jobs", "human": ""}

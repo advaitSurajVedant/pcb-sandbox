@@ -13,6 +13,8 @@ metadata:
   and similar. They are /dev/null char devices from the sandbox mounts, not real files. Ignore them.
 - tools/cycle.py: the turn_cap problem fires when turns >= MAX_TURNS (referee 60), even if the step succeeded and
   closed its bead. Check `bd show` before you treat it as stuck.
+- `bd update <id> --notes` REPLACES the notes. To add a note, use `--append-notes`. Use separate Bash calls for
+  pgrep and bd, because chained commands with `;` and `$?` need approval.
 
 **Why:** these cost turns in cycle 20261007-154108-c1.
 **How to apply:** use them when you need to verify something by hand during a supervise run. See [[failure-patterns]] in kb/supervisor/INDEX.md.
