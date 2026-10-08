@@ -11,7 +11,7 @@ verified_by: [pcb-ahp]
 ## Steps
 - [cut-evaluator-release-2] (+0/-0) Preflight: `git diff --stat <approved commit> HEAD -- eval/` and `git status --short eval/` must both be empty. Any other eval/ change since approval needs its own RFC.
 - [cut-evaluator-release-3] (+0/-0) Score-neutral edits only: `EVALUATOR = "eN"` in eval/metrics.py; eval/PROTOCOL.md header, §1 (approved commit, RFC, what eN adds, previous release kept in RELEASES), §8 evaluator, §4 suites with sha256, §9 known limits; eval/README.md status line. Never touch frozen manifests (smoke.json keeps "evaluator": "e1", make_smoke.py too).
-- [cut-evaluator-release-4] (+0/-0) The driver commits the step; that commit is the release commit. The eval/RELEASES line `eN <release commit> <approved commit> <RFC>` goes in a later step (RELEASES is ignored by the tree check).
+- [cut-evaluator-release-4] (+1/-0) The driver commits the step; that commit is the release commit. The eval/RELEASES line `eN <release commit> <approved commit> <RFC>` goes in a later step (RELEASES is ignored by the tree check).
 
 ## Verify
 - [cut-evaluator-release-5] (+0/-0) `tools/q uv run pytest -q eval` exit 0 (155 tests, 119 s for e2).

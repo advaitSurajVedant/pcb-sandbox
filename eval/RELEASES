@@ -3,3 +3,4 @@
 # ignoring eval/VERSION and this file. The approved commit is the tree the human accepted; the release commit
 # differs from it only by score-neutral changes (see eval/PROTOCOL.md §1).
 e1 9b30057b0ffdb90f5a04f0ceb9012db9597716ce afba448e4e1ac9218465b9e52e97d053d0fd869b comms/rfc/2026-10-07-e1-suites-compare-baselines.md
+e2 69e40e9868fee6052c7c2229198bd5fe50f683ac ec94c661d26d3ad021a4fece90f89c54ccc60707 comms/rfc/2026-10-07-evaluator-e2-dev-suite.md
