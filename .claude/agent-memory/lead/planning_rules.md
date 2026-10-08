@@ -166,5 +166,10 @@ metadata:
   bullets in place (e2: score-candidate-release-1, score-candidate-manual-2 held e1 hashes). In REVIEW, diff a
   builder fix against its spec's scope (v13 shipped a one-type blacklist for a "score as the referee does" spec).
 
+- score_release.py defaults --release-commit to e1's 1e396ba and --worktree to runs/wt/<evaluator>: e2+ specs must
+  pass --release-commit = the commit that added the RELEASES line (git log -1 --format=%h -- eval/RELEASES).
+  --router-commit defaults to the newest commit whose spec has version N, so 'score v14 if shipped' needs no hash.
+  champions.json is never auto-updated (report_candidate only reads it); a promote is a manual referee edit (PLAN c32).
+
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
