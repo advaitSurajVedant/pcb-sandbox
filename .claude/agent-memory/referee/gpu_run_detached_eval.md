@@ -15,8 +15,10 @@ overwrites the raw e1 run there. For informational or verification reruns, use a
 (runs/referee/null-gpurun.json).
 
 The score_release job's out.log stays at 0 bytes for the whole run (about 16 min on smoke), because it prints only at
-the end. An empty log while the status says "running" is normal, not a hang. The job forwards argv unchanged, so
-the short `--report-only --notes` step can run in-session via scoreboard/tools/score_release.py directly.
+the end. An empty log while the status says "running" is normal, not a hang. The job forwards argv unchanged.
+Since 2026-10-08 (pcb-ubg), .git is read-only inside the per-command Bash sandbox, so an in-session
+`--report-only --notes` fails at `git worktree add`. Run it as a bare gpu-run job too (it takes about 1 s; playbook
+score-candidate-release-20). The same applies to any in-session git worktree add/move/remove.
 
 If a detached score job finishes during another role's step, the driver reverts its scoreboard/ writes and quarantines
 the reports to runs/quarantine/<cycle>/ (RFC pcb-kak). The run in runs/eval/<id>/<suite>/ survives. Recovery (pcb-330,

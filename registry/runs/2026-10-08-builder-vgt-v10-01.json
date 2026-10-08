@@ -1,0 +1,22 @@
+{
+ "run_id": "2026-10-08-builder-vgt-v10-01",
+ "role": "builder",
+ "task": "pcb-vgt",
+ "hypothesis": "stickhub's 10 solder_mask_bridge errors are routed tracks crossing foreign mask apertures of footprint logo/polygon graphics (LOGO3/LOGO4 on B.Mask, 2 polygons on F.Mask; DRC table: 4 tracks +5V, +3.3V, /U3D+, +1V8). Deleting just those tracks in legalize and passing a keepout around each aperture to the v9 reroute pass removes the evaluator's 30-item prune without losing more connections.",
+ "approach": "repair, not prevent: the apertures belong to footprint graphics (no pad/net), so a DSN keepout alone would need the same geometry; repair reuses the v9 spots path. legalize.mask_offenders returns routed uuids + 1.5 mm boxes on the track layer; MASK_BRIDGE flag in legalize.py (True).",
+ "commit": "uncommitted (driver commits)",
+ "config": {"router": "fr-keepout v10", "evaluator": "e1 worktree runs/wt/e1-builder-vgt at 1e396ba, router copied in; spec runs/builder/fr-keepout-v10-wip.json; router kicad_py ops unchanged"},
+ "dataset": "smoke-v1 stickhub, carte_test, multichannel_mixer, ecc83-pp",
+ "seeds": [0],
+ "budget": {"wall_s": 300, "gpu_h": 0},
+ "used": {"wall_s": 300, "gpu_h": 0},
+ "outputs": ["router/fr_keepout/legalize.py", "router/fr_keepout/__main__.py", "tests/test_mask_bridge.py", "scripts/drc_items.py"],
+ "informational_metrics": {
+  "stickhub_v9_referee_to_v10_e1": {"T3": [10, 0], "unconnected_legal": [23, 20], "deleted_copper": [30, 0], "T2": [0.898, 0.912]},
+  "control_T2_v9_to_v10": {"carte_test": [0.921, 0.915], "multichannel_mixer": [0.945, 0.945], "ecc83-pp": [1.0, 1.0]},
+  "T0_failures": 0,
+  "T1": 0,
+  "target_miss": "stickhub unconnected 20 vs target at most 18 (12 stretch); T3, pruning and control criteria met. Remaining loss is Freerouting-bound (fr_final unrouted 7, reroute rounds still 64+ unrouted)."
+ },
+ "mask_bridge_items_v9": "9 solder_mask_bridge in DRC json (evaluator counts 10): LOGO4 B.Mask x2 vs +5V; LOGO3 B.Mask x4 (segments, arc, circle) vs +3.3V plus LOGO4 arc vs +3.3V; two F.Mask polygons at (158,94.75) vs /U3D+ and (158,101.75) vs +1V8"
+}

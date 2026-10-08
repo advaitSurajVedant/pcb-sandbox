@@ -82,8 +82,9 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 if inp.with_suffix(ext).exists():
                     shutil.copyfile(inp.with_suffix(ext), work / f"input{ext}")
             info["legalize"] = legalize.legalize(out, work / "input.kicad_pcb")
+            mask_spots = info["legalize"].pop("spots", [])
             st = legalize.clear_starved(out, board, ses, work / "input.kicad_pcb")
-            spots = st.pop("spots", [])
+            spots = st.pop("spots", []) + mask_spots
             info["starved"] = st
             if info["starved"]["deleted"]:  # drop the stubs the deletion left dangling
                 info["legalize2"] = legalize.legalize(out, work / "input.kicad_pcb")
