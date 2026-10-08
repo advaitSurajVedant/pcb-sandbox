@@ -48,12 +48,13 @@ Cycle 20261008-090545-c1: 2 beads closed (pcb-8a7, pcb-oke), 1 new (pcb-urr), 0 
 - Lead is the costliest role ($40 of $86 list, 1 day). Keep reviews short. pcb-zwy scripts the compare.
 
 ## Next
-PLAN next cycle. Order: measurement first (pcb-urr, FR smoke e2), then score v14, then T2 on GitHub dev boards.
-- [referee] pcb-urr (P1, 20 turns, no gpu-run): champion rows from champions.json champion_run. Also set the
-  smoke-v1 champion to fr-keepout@v13 (lead decision in its notes: a dev promote moves both suites).
-- [referee] pcb-7ze (P1): FR 2.4.1 smoke-v1 baseline under e2, one publish.
-- [referee] new bead: score fr-keepout v14 (2c94d22) on dev, then smoke in a separate step, after pcb-urr. Decide
-  dev vs the v13 champion. Also check xy-limit's no_regression vs FR.
-- [builder] pcb-r9e (P2) pi-interface starved_thermal; pcb-0s5 (P2) video throughput (T2 .595 on smoke).
-- Builder rule for every spec: subset checks use their own candidate id or output dir, never runs/eval/fr-keepout.
+PLAN c20261008-094612. Referee order (one bead per step): pcb-urr -> pcb-3t3 -> pcb-7ze publish.
+- [referee] this step, pcb-urr (P1): step 1 launches the FR smoke job (pcb-7ze, bare, no wait); then the
+  champion_run fix in scoreboard/ only, test in scoreboard/tests; smoke-v1 champion = v13. Publish FR only if
+  the job is done by turn 35.
+- [referee] next step, pcb-3t3 (P1, blocked by pcb-urr): v14 (2c94d22) dev vs v13, release e31730f, one job.
+  No champions.json edit; REVIEW plans v14 smoke if dev promotes.
+- [referee] pcb-7ze (P2): publish the FR smoke job (no relaunch if it exited 0).
+- [builder] pcb-r9e (P1): pi-interface starved_thermal diagnosis, then v15 if a general rule. pcb-0s5 (P2) after.
+- Builder rule: subset runs via runs/builder/fr-keepout-wip.json (own id), never id fr-keepout; eval/ read-only.
 - Later: pcb-zwy (compare script), more GitHub boards for dev.

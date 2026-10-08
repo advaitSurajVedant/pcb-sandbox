@@ -175,6 +175,9 @@ metadata:
 - Once the champion is a router (v13, 2026-10-08), runs/eval/<candidate id>/<suite> is shared by the builder's
   subset checks and the referee's champion rows: builder specs must use their own id/out dir. Lead rule: a dev
   promote also sets the smoke-v1 champion (else smoke compares with null and cannot catch regressions).
+  run_suite.py has no --out flag: the "own id" is the spec copy runs/builder/fr-keepout-wip.json (id fr-keepout-wip).
+- `bd ready --claim` ignores priority (pcb-8a7 got P2 first), so set referee order with priorities plus STATUS Next.
+  The bash hook blocks `$(...)`/`$var`: run bd create, then bd dep add, as separate calls.
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
