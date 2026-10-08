@@ -44,13 +44,14 @@ Cycle 20261008-011633-c1: 1 bead closed (pcb-260), 0 new incidents, no ops repor
 - runs/tmp is 117 MB; deleting data needs the human, so ask when it starts to matter.
 
 ## Next
-Review c20261008-011633 (M1 blocked on e2; meanwhile score v5 on smoke under e1).
+Plan c20261008-012230 (M1 blocked on e2; score v5 under e1, then measure noise). null-smoke finished exit=0.
 - Poll ONLY with bare `tools/gpu-run --status <id>`; chained/cd calls falsely say "killed" (RFC pcb-aiy).
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. pcb-rmi: driver waits on a busy
   slot. pcb-aiy: gpu-run heartbeat for sandboxed status calls. pcb-3i0: low urgency.
-- [referee] pcb-jko (P2) step 3: poll null-smoke-20261008-012000 bare; on exit 0 compare with the e1 null
-  baseline, close with match yes/no. Then, same session, pcb-330 (P1): launch v5-score bare (command in the
-  referee handoff and the pcb-330 notes), note the id, end. Report with --report-only next session.
-- [builder] nothing ready until v5 is scored. Do not start new router work on smoke before the referee report.
-- If v5 holds under e1 (T2 > .826, T1 0), the next builder target is complex_hierarchy (only T2 loss to FR).
+- [referee] pcb-jko: step 3 now (compare null-router-gpurun with the e1 null baseline), close. Same session,
+  pcb-330 (P1): launch v5-score bare (exact command in the pcb-330 notes, router 814e00c), note the id, end.
+  Next session: --report-only. Leave multi-step beads OPEN between sessions.
+- Unblocked when pcb-330 closes: pcb-6sh [referee, P2] 5-seed spread on coldfire+video (one gpu-run, <1 h);
+  pcb-xks [builder, P1] lift complex_hierarchy T2 above FR .688 (10 s board: iterate in-session, spec id
+  fr-keepout-wip; one full smoke gpu-run only after pcb-6sh's job ends).
 - After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot).

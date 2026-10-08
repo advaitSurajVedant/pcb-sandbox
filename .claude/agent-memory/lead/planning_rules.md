@@ -36,6 +36,10 @@ metadata:
 - Never write an RFC filename (comms/rfc/<file>.md) into a bead title/description: `pcb inbox` closes every open
   bead whose text contains an applied RFC's filename (tools/pcb ~line 699). Cite program.md, an ADR or a bead id.
   Found 2026-10-07: pcb-vlw closed "accepted and applied" with no work done.
+- Follow-up work that needs a pending report: create it now and gate it with `bd dep add <new> <scoring-bead>`.
+  It shows up in bd ready only after the report, so no lead cycle is spent. Detached release scoring goes through
+  `tools/gpu-run <n> uv run python eval/jobs/score_release.py <score_release args>`, which builds the e1 worktree
+  itself.
 - tools/gpu-run only starts router/ or eval/ scripts whose trees match the step's base commit: code or manifests
   written in a step can run detached only from the next cycle. Stage tasks: write+commit, then a run task.
   gpu-run has one job slot (PCB_MAX_GPU_JOBS=1), so detached runs from all roles queue behind each other. Plan
