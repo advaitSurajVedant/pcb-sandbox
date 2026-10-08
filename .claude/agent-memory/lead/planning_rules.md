@@ -107,6 +107,9 @@ metadata:
   connections lost / required per board before picking the worst-T2 board (video was time-bound, smaller lever).
   The gap unconnected_legal - fr_final.unrouted is the cost of the router's own cleanup passes plus evaluator
   deletions. In v8 it was ~60 connections on 6 mid boards that finish Freerouting in under 35 s, which led to pcb-bcv.
+  Run this check before copying a referee's "where the loss comes from" note into STATUS or a spec. The v9 note
+  said stickhub's loss came from the first Freerouting pass, but the gap showed 16 of 23 from evaluator prune
+  (solder_mask_bridge). Caught in PLAN c27.
 
 - An inbox playbook can be promoted only after a successful reuse. When the next bead would use it, name the
   playbook in the spec and ask for the outcome to be recorded, so the next REVIEW can promote it

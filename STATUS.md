@@ -45,11 +45,12 @@ Cycle 20261008-040256-c1: 2 beads closed (pcb-bcv, pcb-jp6), 0 new incidents, no
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
 
 ## Next
-- PLAN: T2 is still the lowest unmet tier (mean .908; stickhub .898, video .593, sonde .939 below FR .955).
-  Candidates: pcb-3mq (uncapped unconnected count in the reroute gate, plus a no-op skip to win back small-board
-  time); stickhub's 23 lost in the first Freerouting pass or import (pcb-vgt); video's Freerouting time share;
-  custom_pads_test (FR says 0 unrouted, evaluator 1/3).
-- [referee] pcb-r6i (P2): versioned baseline copies, so a reject never replaces the unversioned file.
+- T2 is lowest (mean .908). v9 loss pools: video 585 + coldfire 48 unrouted by Freerouting (time-bound);
+  about 70 lost after Freerouting, the largest single one stickhub (16, evaluator prune for 10 solder_mask_bridge).
+- [builder] pcb-vgt (P1): stickhub mask-bridge fix as v10, verify in runs/wt/e1-builder-vgt, 4 boards.
+- [referee] pcb-ubg (P1, blocked on vgt): score v10 under e1, in-step wait. Otherwise pcb-r6i (P2).
+- [builder] pcb-3mq (P2, after vgt): uncapped reroute gate (video blind at 499) and a no-op skip (T5 losses).
+- Later: video Freerouting throughput (first pass hits job_timeout 203 s), carte/interf_u starved losses.
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. RFCs open: pcb-kak, pcb-rmi, pcb-aiy,
   pcb-3i0, pcb-4lv.
 - After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot), then rescore v9 on dev.
