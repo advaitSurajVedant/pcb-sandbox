@@ -1,0 +1,21 @@
+{
+ "run_id": "2026-10-08-builder-pcb-p60-01",
+ "role": "builder",
+ "task": "pcb-p60",
+ "hypothesis": "gridroute used the board minimum track width (0 on pi-interface) as the track width; using the net's netclass width (Default if none), floor max(board min, 0.1 mm), removes the 0 mm copper without losing the pi-interface fallback routes",
+ "config": {"candidate": "router/candidates/fr-keepout.json", "spec_version": 19, "change": "gridroute.py: w, via_d, via_dr from the net's netclass / Default netclass, floors max(min_track_width, 0.1 mm), existing via minima; reports w_mm"},
+ "dataset": "informational, main-tree runs (300 s, seed 0) on dev boards; outputs runs/builder/p60/<board>/s0/routed.kicad_pcb; not Referee",
+ "seeds": [0],
+ "budget": {"wall_s": 900, "gpu_h": 0},
+ "informational_metrics": {
+  "width_scan": "python3 runs/referee/width_scan.py runs/builder/p60: 5 boards, narrow {}",
+  "pi-interface": "(0,4,0) -> (0,0,0) as v18, 20.8 s (no loss at the real width)",
+  "synth-L2-1": "(0,1,0) -> (0,0,0) as v18, 12.1 s",
+  "view_screen": "(0,0,0) unchanged, 23.0 s",
+  "xy-limit": "(0,0,0) unchanged, 7.2 s",
+  "bms-c1": "(0,57,1) -> (0,57,1): fallback tried 8 pairs, 0 accepted (v18: 8 accepted, 57 -> 54), total 266.1 s (<=275). Netclasses are 0.25/0.3/0.4 mm (board min 0.2), so the 0.2 mm v18 routes were below design width; at the real width the batch of 8 did not improve the score and time ran out before bisecting",
+  "tests": "tests/test_fallback.py 5 passed (new: board min 0 + netclass 0.2 gives w_mm 0.2)"
+ },
+ "caveat": "bms-c1 gain of v18 (T2 ~+.003) is gone; not narrowed per spec. Possible: bisect with remaining time, or per-pair acceptance.",
+ "status": "confirmed (informational)"
+}
