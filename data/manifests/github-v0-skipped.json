@@ -22,5 +22,245 @@
   "id": "github:FrameworkComputer/ExpansionCards:Electrical/Microcontroller/Microcontroller.kicad_pcb",
   "reason_before_refill": "reference not clean_pass (T1=0 T2=0.7010309278350515 T3=102 flags=['T2', 'T3'])",
   "reason_after_refill": "reference not clean_pass (T1=0 T2=0.7010309278350515 T3=80 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:Hack-a-Day/Vectorscope:hardware/vectorscope/vectorscope.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.47457627118644063 T3=659 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.47457627118644063 T3=659 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:LibreSolar/mppt-1210-hus:kicad/mppt-1210-hus.kicad_pcb",
+  "reason_before_refill": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005d2505f1\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=0 T2=0.7172413793103448 T3=99 flags=['T0', 'T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.9793103448275862 T3=30 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:LibreSolar/mppt-2420-hc:kicad/mppt-2420-hc.kicad_pcb",
+  "reason_before_refill": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005ff9858c\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=0 T2=0.739938080495356 T3=36 flags=['T0', 'T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.9969040247678018 T3=9 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:OLIMEX/ESP32-POE:HARDWARE/ESP32-PoE-hardware-revision-B1/ESP32-PoE_Rev_B1.kicad_pcb",
+  "reason_before_refill": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005b90c50d\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=None T2=None T3=None flags=['error', 'T0'])",
+  "reason_after_refill": "reference not clean_pass (T1=None T2=None T3=None flags=['error'])"
+ },
+ {
+  "id": "github:OLIMEX/ESP32-POE:HARDWARE/ESP32-PoE-hardware-revision-B2/ESP32-PoE_Rev_B2.kicad_pcb",
+  "reason_before_refill": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005b90c50d\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=None T2=None T3=None flags=['error', 'T0'])",
+  "reason_after_refill": "reference not clean_pass (T1=None T2=None T3=None flags=['error'])"
+ },
+ {
+  "id": "github:OLIMEX/ESP32-POE:HARDWARE/ESP32-PoE-hardware-revision-C/ESP32-PoE_Rev_C.kicad_pcb",
+  "reason_before_refill": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005ba4ae8a\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=3 T2=0.42013888888888884 T3=772 flags=['T0', 'T1', 'T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=3 T2=0.4409722222222222 T3=767 flags=['T1', 'T2', 'T3'])"
+ },
+ {
+  "id": "github:OLIMEX/ESP32-POE:HARDWARE/ESP32-PoE-hardware-revision-C1/ESP32-PoE_Rev_C.kicad_pcb",
+  "reason_before_refill": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005ba4ae8a\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=3 T2=0.41666666666666663 T3=736 flags=['T0', 'T1', 'T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=3 T2=0.4375 T3=742 flags=['T1', 'T2', 'T3'])"
+ },
+ {
+  "id": "github:OLIMEX/ESP32-POE:HARDWARE/ESP32-PoE-hardware-revision-D/ESP32-PoE_Rev_D.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.3533333333333334 T3=683 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.3633333333333333 T3=703 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:OLIMEX/ESP32-POE:HARDWARE/ESP32-PoE-hardware-revision-G1/ESP32-PoE_Rev_G1.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.3770491803278688 T3=667 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.3508196721311475 T3=665 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:OLIMEX/ESP32-POE:HARDWARE/ESP32-PoE-hardware-revision-E/BackupFiles/ESP32-PoE_Rev_E.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.3675496688741722 T3=691 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.3841059602649006 T3=701 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:OLIMEX/ESP32-POE:HARDWARE/ESP32-PoE-hardware-revision-E/ESP32-PoE_Rev_E.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.347682119205298 T3=702 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.38741721854304634 T3=688 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:ThunderFly-aerospace/TFGPS01:hw/sch_pcb/TFGPS01.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.717948717948718 T3=28 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.717948717948718 T3=28 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:ThunderFly-aerospace/TFHT01:hw/sch_pcb/TFHT01.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=1 T2=0.9302325581395349 T3=24 flags=['T1', 'T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=1 T2=0.813953488372093 T3=25 flags=['T1', 'T2', 'T3'])"
+ },
+ {
+  "id": "github:antmicro/arty-expansion-board:arty-a7-expansion.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=None T2=None T3=None flags=['error'])",
+  "reason_after_refill": "reference not clean_pass (T1=None T2=None T3=None flags=['error'])"
+ },
+ {
+  "id": "github:emard/ulx3s:ulx3s.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.3784764207980653 T3=1510 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.373639661426844 T3=1519 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:foostan/crkbd:plates/3x5/pcb/plate-bottom.kicad_pcb",
+  "reason": "under 20 KB (trivial)"
+ },
+ {
+  "id": "github:foostan/crkbd:plates/3x6/pcb/plate-bottom.kicad_pcb",
+  "reason": "under 20 KB (trivial)"
+ },
+ {
+  "id": "github:foostan/crkbd:plates/3x5/pcb/plate-top-alps.kicad_pcb",
+  "reason_before_refill": "routable_nets 0 < 2",
+  "reason_after_refill": "routable_nets 0 < 2"
+ },
+ {
+  "id": "github:foostan/crkbd:plates/3x5/pcb/plate-top-alps-ex.kicad_pcb",
+  "reason_before_refill": "routable_nets 0 < 2",
+  "reason_after_refill": "routable_nets 0 < 2"
+ },
+ {
+  "id": "github:foostan/crkbd:plates/3x6/pcb/plate-top-alps.kicad_pcb",
+  "reason_before_refill": "routable_nets 0 < 2",
+  "reason_after_refill": "routable_nets 0 < 2"
+ },
+ {
+  "id": "github:foostan/crkbd:plates/3x6/pcb/plate-top-alps-ex.kicad_pcb",
+  "reason_before_refill": "routable_nets 0 < 2",
+  "reason_after_refill": "routable_nets 0 < 2"
+ },
+ {
+  "id": "github:foostan/crkbd:plates/3x5/pcb/plate-top-cherrymx.kicad_pcb",
+  "reason_before_refill": "routable_nets 0 < 2",
+  "reason_after_refill": "routable_nets 0 < 2"
+ },
+ {
+  "id": "github:foostan/crkbd:plates/3x5/pcb/plate-top-cherrymx-ex.kicad_pcb",
+  "reason_before_refill": "routable_nets 0 < 2",
+  "reason_after_refill": "routable_nets 0 < 2"
+ },
+ {
+  "id": "github:foostan/crkbd:plates/3x6/pcb/plate-top-cherrymx.kicad_pcb",
+  "reason_before_refill": "routable_nets 0 < 2",
+  "reason_after_refill": "routable_nets 0 < 2"
+ },
+ {
+  "id": "github:foostan/crkbd:plates/3x6/pcb/plate-top-cherrymx-ex.kicad_pcb",
+  "reason_before_refill": "routable_nets 0 < 2",
+  "reason_after_refill": "routable_nets 0 < 2"
+ },
+ {
+  "id": "github:greatscottgadgets/hackrf:hardware/LNA915/LNA915.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.4545454545454546 T3=162 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.4545454545454546 T3=160 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:greatscottgadgets/hackrf:hardware/operacake/operacake.kicad_pcb",
+  "reason_before_refill": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-000052aa29f0\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=0 T2=0.6736526946107784 T3=324 flags=['T0', 'T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.6736526946107784 T3=324 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:greatscottgadgets/hackrf:hardware/neapolitan/neapolitan.kicad_pcb",
+  "reason_before_refill": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-000000000000\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=1 T2=0.7075928917609047 T3=530 flags=['T0', 'T1', 'T2', 'T3'])",
+  "reason_after_refill": "unparseable and kicad-cli upgrade failed: resave requested"
+ },
+ {
+  "id": "github:greatscottgadgets/hackrf:hardware/marzipan/marzipan.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=5 T2=0.4224652087475149 T3=570 flags=['T1', 'T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=5 T2=0.6332007952286283 T3=565 flags=['T1', 'T2', 'T3'])"
+ },
+ {
+  "id": "github:greatscottgadgets/hackrf:hardware/hackrf-one/hackrf-one.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.7568897637795275 T3=22 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=1.0 T3=9 flags=['T3'])"
+ },
+ {
+  "id": "github:im-tomu/fomu-hardware:archive/pvt/pcb/tomu-fpga.kicad_pcb",
+  "reason_before_refill": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005cac60ef\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=0 T2=0.0535714285714286 T3=1651 flags=['T0', 'T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.044642857142857095 T3=1671 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:im-tomu/fomu-hardware:archive/dvt/pcb/tomu-fpga.kicad_pcb",
+  "reason_before_refill": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005cac60ef\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=0 T2=0.0357142857142857 T3=1646 flags=['T0', 'T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.008928571428571397 T3=1667 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:im-tomu/fomu-hardware:archive/evt/pcb/tomu-fpga.kicad_pcb",
+  "reason_before_refill": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005c25d9d2\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=0 T2=0.1648351648351648 T3=651 flags=['T0', 'T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.15934065934065933 T3=652 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:opulo-inc/lumenpnp:pnp/pcb/secondary-fid-pcb/secondary-fid-pcb.kicad_pcb",
+  "reason": "under 20 KB (trivial)"
+ },
+ {
+  "id": "github:opulo-inc/lumenpnp:pnp/pcb/vac-interposer/vac-adapter.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=1.0 T3=12 flags=['T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=1.0 T3=12 flags=['T3'])"
+ },
+ {
+  "id": "github:orangecrab-fpga/orangecrab-hardware:hardware/orangecrab_r0.1/OrangeCrab.kicad_pcb",
+  "reason_before_refill": "6 copper layers; integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005d46226c\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=None T2=None T3=None flags=['error', 'T0'])",
+  "reason_after_refill": "6 copper layers; reference not clean_pass (T1=None T2=None T3=None flags=['error'])"
+ },
+ {
+  "id": "github:orangecrab-fpga/orangecrab-hardware:hardware/orangecrab_r0.2.1/OrangeCrab.kicad_pcb",
+  "reason_before_refill": "6 copper layers; integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-000000000000\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=None T2=None T3=None flags=['error', 'T0'])",
+  "reason_after_refill": "unparseable and kicad-cli upgrade failed: resave requested"
+ },
+ {
+  "id": "github:orangecrab-fpga/orangecrab-hardware:hardware/orangecrab_r0.2/OrangeCrab.kicad_pcb",
+  "reason_before_refill": "6 copper layers; integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-00005e2d6688\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=None T2=None T3=None flags=['error', 'T0'])",
+  "reason_after_refill": "6 copper layers; reference not clean_pass (T1=None T2=None T3=None flags=['error'])"
+ },
+ {
+  "id": "github:oresat/oresat-c3:oresat-c3-card/oresat-c3.kicad_pcb",
+  "reason_before_refill": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 50735362-05e5-4c9c-a0f3-8adb3296c71c\", \"what\": \"fill 0 extends outside the zone o; reference not clean_pass (T1=None T2=None T3=None flags=['error', 'T0'])",
+  "reason_after_refill": "unparseable and kicad-cli upgrade failed: resave requested"
+ },
+ {
+  "id": "github:scottbez1/smartknob:electronics/BM28B0.6-24DSBreakout/BM28B0.6-24DSBreakout.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.1428571428571429 T3=152 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.1428571428571429 T3=152 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:scottbez1/smartknob:electronics/LevelShifterBreakout/LevelShifterBreakout.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.5 T3=35 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.5 T3=35 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:scottbez1/smartknob:electronics/view_base/view_base.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.9519650655021834 T3=13 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.9519650655021834 T3=13 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:scottbez1/splitflap:electronics/sensor/sensor.kicad_pcb",
+  "reason": "under 20 KB (trivial)"
+ },
+ {
+  "id": "github:scottbez1/splitflap:electronics/chainlinkBuddyBreadboard/chainlinkBuddyBreadboard.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.5 T3=7 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=1.0 T3=5 flags=['T3'])"
+ },
+ {
+  "id": "github:scottbez1/splitflap:electronics/chainlinkDriver/chainlinkDriver.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.6119402985074627 T3=79 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.8606965174129353 T3=66 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:scottbez1/splitflap:electronics/chainlinkDriverTester/chainlinkDriverTester.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.5580357142857143 T3=202 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.7544642857142857 T3=194 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:scottbez1/splitflap:electronics/chainlinkBase/chainlinkBase.kicad_pcb",
+  "reason_before_refill": "reference not clean_pass (T1=0 T2=0.8517441860465116 T3=82 flags=['T2', 'T3'])",
+  "reason_after_refill": "reference not clean_pass (T1=0 T2=0.9941860465116279 T3=81 flags=['T2', 'T3'])"
+ },
+ {
+  "id": "github:tinyfpga/TinyFPGA-BX:board/TinyFPGA-BX.kicad_pcb",
+  "reason_before_refill": "integrity: [{\"section\": \"zone_fill\", \"key\": \"zone 00000000-0000-0000-0000-000000000000 #3\", \"what\": \"fill 0 extends outside the zon; reference not clean_pass (T1=0 T2=0.2360248447204969 T3=641 flags=['T0', 'T2', 'T3'])",
+  "reason_after_refill": "unparseable and kicad-cli upgrade failed: resave requested"
+ },
+ {
+  "id": "github:wntrblm/Big_Honking_Button",
+  "reason": "no open license file recognised"
  }
 ]

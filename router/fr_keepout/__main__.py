@@ -67,8 +67,10 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
         else:
             info["legalize"] = "skipped (time)"
     else:
-        kicad_py.run("resave", board, out)
-        info["output"] = "unrouted (no session)"
+        info["total_s"] = round(time.monotonic() - t0, 2)
+        print(json.dumps({**info, "output": "no session", "error": "Freerouting wrote no session; see "
+                          + str(work / "freerouting.log")}))
+        sys.exit(2)
     out.with_suffix(".kicad_prl").unlink(missing_ok=True)
     info["total_s"] = round(time.monotonic() - t0, 2)
     return info

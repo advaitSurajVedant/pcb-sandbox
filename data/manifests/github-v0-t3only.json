@@ -1,1 +1,28 @@
-[]
+[
+ {
+  "id": "greatscottgadgets__hackrf__hackrf-one__6d0281",
+  "source": "github:greatscottgadgets/hackrf:hardware/hackrf-one/hackrf-one.kicad_pcb",
+  "T3_drc_errors": 9,
+  "drc_types": {
+   "footprint_type_mismatch": 7,
+   "padstack": 2
+  }
+ },
+ {
+  "id": "opulo-inc__lumenpnp__vac-adapter__652f61",
+  "source": "github:opulo-inc/lumenpnp:pnp/pcb/vac-interposer/vac-adapter.kicad_pcb",
+  "T3_drc_errors": 12,
+  "drc_types": {
+   "copper_edge_clearance": 6,
+   "courtyards_overlap": 6
+  }
+ },
+ {
+  "id": "scottbez1__splitflap__chainlinkBuddyBreadboard__2ff0f3",
+  "source": "github:scottbez1/splitflap:electronics/chainlinkBuddyBreadboard/chainlinkBuddyBreadboard.kicad_pcb",
+  "T3_drc_errors": 5,
+  "drc_types": {
+   "copper_edge_clearance": 5
+  }
+ }
+]

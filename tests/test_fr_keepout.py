@@ -23,7 +23,7 @@ def test_netless_text_becomes_keepouts():
 
 
 def test_patch_dsn_inserts_before_rule():
-    dsn = "(pcb x\n  (structure\n    (layer F.Cu)\n    (rule\n      (width 1)\n    )\n  )\n)\n"
+    dsn = "(pcb x\n  (structure\n    (layer F.Cu\n      (type signal)\n    )\n    (rule\n      (width 1)\n    )\n  )\n)\n"
     items = [{"layer": "F.Cu", "box": (1.0, 2.0, 3.0, 4.0)}]
     out = keepout.patch_dsn(dsn, items)
     assert '(keepout "" (polygon F.Cu 0 1000 -2000 3000 -2000 3000 -4000 1000 -4000))' in out
@@ -54,3 +54,14 @@ def test_legalize_deletes_track_across_netless_text(tmp_path):
     ids = {sexpr.find(c, "uuid")[1] for c in sexpr.parse_file(routed) if sexpr.head(c) == "segment"}
     assert UU not in ids
     assert res["deleted"] >= 1
+
+
+def test_patch_dsn_uses_board_layer_names():
+    dsn = ("(pcb x\n  (structure\n    (layer top_layer\n      (type signal)\n    )\n"
+           "    (layer bottom_layer\n      (type signal)\n    )\n    (rule\n      (width 1)\n    )\n  )\n)\n")
+    assert keepout.dsn_copper_layers(dsn) == ["top_layer", "bottom_layer"]
+    items = [{"layer": "F.Cu", "box": (1.0, 2.0, 3.0, 4.0)}, {"layer": "B.Cu", "box": (1.0, 2.0, 3.0, 4.0)},
+             {"layer": "In1.Cu", "box": (1.0, 2.0, 3.0, 4.0)}]
+    out = keepout.patch_dsn(dsn, items)
+    assert "polygon top_layer 0" in out and "polygon bottom_layer 0" in out
+    assert "F.Cu" not in out and "In1.Cu" not in out
