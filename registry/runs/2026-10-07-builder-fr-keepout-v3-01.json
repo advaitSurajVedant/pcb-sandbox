@@ -1,0 +1,116 @@
+{
+ "run_id": "2026-10-07-builder-fr-keepout-v3-01",
+ "role": "builder",
+ "task": "pcb-6rg",
+ "hypothesis": "clamping DSN widths/clearances/via circles to board minima, and widening SES wires narrower than min_track_width, removes track_width errors and raises T2",
+ "commit": "HEAD + uncommitted work (the driver commits)",
+ "config": {
+  "router": "fr-keepout v3",
+  "evaluator": "HEAD eval, --skip-gate, informational"
+ },
+ "dataset": "smoke-v1 (14 boards)",
+ "seeds": [
+  0
+ ],
+ "budget": {
+  "wall_s": 300,
+  "gpu_h": 0
+ },
+ "used": {
+  "wall_s": 1500,
+  "gpu_h": 0
+ },
+ "outputs": [
+  "registry/runs/2026-10-07-builder-fr-keepout-v3-compare.json"
+ ],
+ "informational_metrics": {
+  "per_board [T2_e1, T2_v3, track_width_e1, track_width_v3]": {
+   "carte_test": [
+    0.537,
+    0.689,
+    89,
+    0
+   ],
+   "complex_hierarchy": [
+    0.688,
+    0.679,
+    0,
+    0
+   ],
+   "custom_pads_test": [
+    0.667,
+    0.667,
+    0,
+    0
+   ],
+   "ecc83-pp": [
+    1.0,
+    1.0,
+    0,
+    0
+   ],
+   "ecc83-pp_v2": [
+    1.0,
+    1.0,
+    0,
+    0
+   ],
+   "flat_hierarchy": [
+    0.953,
+    0.976,
+    0,
+    0
+   ],
+   "interf_u": [
+    0.795,
+    0.795,
+    0,
+    0
+   ],
+   "kit-dev-coldfire": [
+    0.669,
+    0.566,
+    145,
+    0
+   ],
+   "multichannel_mixer": [
+    0.0,
+    0.06,
+    37,
+    0
+   ],
+   "pic_programmer": [
+    0.936,
+    0.944,
+    0,
+    0
+   ],
+   "sonde_xilinx": [
+    0.955,
+    0.97,
+    0,
+    0
+   ],
+   "stickhub": [
+    0.748,
+    0.885,
+    74,
+    0
+   ],
+   "test_pads_inside_pads": [
+    1.0,
+    1.0,
+    0,
+    0
+   ],
+   "video": [
+    0.329,
+    0.379,
+    199,
+    0
+   ]
+  }
+ },
+ "notes": "track_width 0 on all 14 boards. T2 below e1: complex_hierarchy 0.688->0.679 (clamped clearance changes the Freerouting search, 11 vs 10 unrouted; no legality loss); kit-dev-coldfire 0.669->0.566 (legal-width DSN: Freerouting leaves 230 unrouted vs 118; e1 counted 145 illegal-width tracks); video .329->.379, multichannel_mixer 0->.06 (min via 1.5 mm; FR leaves 160 unrouted), stickhub .748->.885, carte_test .537->.689. Freerouting necks wires below class width at fine-pitch pads (stickhub 112.4 um vs 150 um class): fixed by SES widening, not in the DSN.",
+ "status": "done"
+}

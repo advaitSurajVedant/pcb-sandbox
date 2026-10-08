@@ -37,7 +37,9 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     dsn, ses = work / "board.dsn", work / "board.ses"
     kicad_py.run("export-dsn", board, dsn)
     items = keepout.netless_items(sexpr.parse_file(inp))
-    dsn.write_text(keepout.patch_dsn(dsn.read_text(), items))
+    minima = keepout.board_minima(inp.with_suffix(".kicad_pro"))
+    dsn.write_text(keepout.clamp_dsn(keepout.patch_dsn(dsn.read_text(), items), minima))
+    info["minima"] = minima
     info["keepouts"] = len(items)
     left, job_timeout = base.plan(budget_s, time.monotonic() - t0)
     info["freerouting_cap_s"], info["job_timeout_s"] = round(left, 1), job_timeout
@@ -55,6 +57,9 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
             info["fr_final"] = {"score": float(scores[-1][0]), "unrouted": int(scores[-1][1]),
                                 "violations": int(scores[-1][2])}
     if ses.exists() and ses.stat().st_size > 0:
+        txt, info["ses_widened"] = keepout.clamp_ses(ses.read_text(), minima["min_track_width"])
+        if info["ses_widened"]:
+            ses.write_text(txt)
         res = kicad_py.run("import-ses", board, ses, out)
         info["import"] = {k: v for k, v in res.items() if k != "ok"}
         info["output"] = "routed"
