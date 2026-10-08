@@ -125,7 +125,8 @@ metadata:
 - In-step waits (python sleep loop on runs/jobs/<id>/exit_code) work: 0 reverts in c20261008-020142. But two waits
   in one referee step (38 + 12 min) used the whole step and left the bead unclosed: one job per referee step.
 - Builders skip a gated P1 bead for a P3 when they doubt the gate (q5i skipped 2 cycles). Once the gate opens,
-  write "GATE IS OPEN" with the exit_code evidence on the bead and say "do not check it again".
+  write "GATE IS OPEN" with the exit_code evidence on the bead and say "do not check it again". Better: rewrite the
+  description (`bd update -d`) without the gate, since a fresh agent reads the description before the notes (c024729).
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].

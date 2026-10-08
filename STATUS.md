@@ -44,9 +44,11 @@ Cycle 20261008-020142-c1: 2 beads closed (pcb-6sh, pcb-4ba), 0 new incidents, no
 - GitHub yield is low (7 boards / 51 repos). Synthetic L3+ and more GitHub boards come after e2.
 
 ## Next
-- [referee] pcb-8tu: notes rerun (--report-only --notes) and close. No new run, ~10 turns.
-- [builder] pcb-q5i (P1): gate open. Diagnose starved thermals on the 4 boards, fix in router/, submit v7. No gpu-run.
-- [referee] after v7 is pending: score v7 on smoke-v1 under e1 (one job, wait in-step).
+- [builder] pcb-q5i (P1): spec rewritten c024729 with no gate. Step 1 diagnosis run card, step 2 fix in router/,
+  v7 pending. Baseline v6 (carte .706, interf_u .790, cx .777, mixer .830). No gpu-run.
+- [referee] pcb-8tu first and alone: notes rerun (--report-only --notes) and close. No new run, ~10 turns.
+- [referee] pcb-e4s (blocked on pcb-q5i): score v7 on smoke-v1 under e1, one job, wait in-step; skip to next
+  step if pcb-8tu took over 15 turns; close as not needed if no fr-keepout@v7 is pending.
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. pcb-kak, pcb-rmi, pcb-aiy, pcb-3i0 open.
 - Later: video (.593) is time-bound (FR leaves ~585/1458 unrouted at 203 s); stickhub loses 30 to mask bridges.
 - After e2 approval: release commit, then null + FR dev baselines (~8 h/seed, one slot).
