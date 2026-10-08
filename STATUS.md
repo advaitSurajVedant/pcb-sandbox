@@ -5,8 +5,9 @@ Milestone M1: trustworthy evaluation. Evaluator e1 is in force (release 9b30057,
 refs/agent/20261007-154108-c1/referee; ADR-0002): smoke-v1 frozen (14 KiCad demos), 300 s/board, champion
 null-router, Freerouting 2.4.1 reference. M1 still lacks a dev suite. Synthetic L0-L2: 90 boards ready
 (informational). eval/ has a 'refill' op beyond the release, so HEAD runs stay informational until e2.
-Cycle 20261007-202501-c1: the referee scored the first real candidate, fr-keepout, under e1 (pcb-yr5) and found
-a candidate bug (pcb-827). pcb-vlw is still open: GitHub boards accepted so far = 0 (batch 1 of 9 done).
+Cycle 20261007-205022-c1: pcb-vlw closed with a shortfall: 51 repos gave 7 boards from 4 families (bms-c1 L4,
+lumenpnp 3 L2, smartknob L3, splitflap L2+L3) plus 3 T3-only boards. pcb-827 closed (fr-keepout v2, informational:
+6/6 boards routed). pcb-lp6 is blocked: synthetic boards build nondeterministically (fix: pcb-rkq).
 
 ## Results (referee, e1, smoke-v1; scoreboard/reports/2026-10-07-smoke-v1-{baselines,fr-keepout}.md)
 - null-router (champion): 14/14 T0 ok, T1 0, T2 0.000, clean pass 0/14.
@@ -21,30 +22,28 @@ a candidate bug (pcb-827). pcb-vlw is still open: GitHub boards accepted so far 
 - Freerouting vs null: reject (condition 1, carte_test T1 2); T2 +0.734 [0.574, 0.867].
 
 ## Risks
-- pcb-vlw stalled: the builder started batches 2-9 in the background at the end of its step. They died with the
-  step (empty log, no process). Lesson: nothing started inside a step outlives it, and gpu-run can't start
-  scripts/. Batches must run in the foreground (one per call, <10 min). Batch 1 yield: 0 of 6 repos.
-- GitHub yield: many references fail clean_pass (T2<1 or T3>0). If the strict gate gives < 20 boards, e2 needs a
-  rule for DRC errors already in the stripped input (T3-only rejects go to github-v0-t3only.json).
+- Dev suite blocked: planted.py writes only the "Reference" property, so KiCad adds Value/Datasheet/Description
+  with random uuids on load and all 90 synthetic boards hash differently on every build. make_dev now builds twice
+  and excludes unstable boards; without pcb-rkq, dev would hold only the 7 GitHub boards.
+- GitHub yield is low (7 boards / 51 repos; 29 had no pcb). Lead decision: T3-only boards stay out of e2 (their
+  inputs carry DRC errors, which muddles T3); more synthetic levels (L3+) come after e2.
+- fr-keepout v2 is unscored (informational rerun only). Rescore it on dev after e2, not on smoke under e1 (smoke
+  can't promote).
 - fr-keepout's legalize pass leaves dangling items (video DRC 423 -> 583 -> 522 over 3 passes; 931 deletions).
-  Its runtime losses on small boards are about 0.5-2 s (T5 only).
-- Any edit to a tracked file under eval/ makes runs informational until the next release (e2).
-- runs/tmp holds 56 clones (6.3 GB) for pcb-vlw; delete after it closes.
-- Incidents: cycle 202501-c1 had 1 (.pytest_cache/.gitignore "??" despite .gitignore:21) and 0 sandbox
-  placeholders. RFC pcb-3i0 is now low urgency (it only matters when a session is killed).
-- Cost: the lead spent $8.50 of $18.40 list in the last day (9 runs), and one referee candidate scoring cost
-  $2.00 / 65 turns. pcb-7cf scripts the scoring step.
-- A timed-out step records no tokens or cost, so its cost is undercounted.
+- Any edit to a tracked file under eval/ makes runs informational until e2 (refill op, make_dev already differ).
+- runs/tmp: vlw clones deleted, but a Vectorscope clone (runs/tmp/vs, 172 MB) and _upgraded (103 MB) remain.
+- Incidents: none this cycle (54 total). RFC pcb-3i0 is low urgency.
+- Cost: one by-hand candidate scoring cost $2.00 / 65 turns; pcb-7cf scripts it. Timed-out steps record no cost.
 - Synthetic boards: L0/L1 declare 2 copper layers (KiCad 9 rejects F.Cu-only), planted on F.Cu only.
 
 ## Next
-- [builder] pcb-vlw P1 (critical path to M1): run batches 2-9 in the foreground (`tools/q
-  scripts/run_vlw_batch.sh N`, Bash timeout 600000), finalize, close at >= 20 boards from >= 8 repos, or
-  report the yield and stop after 70 min. Read the lead comment on the bead.
-- [builder] pcb-827 P1: take the keepout layer names from the DSN (structure)(layer ...); fail loudly when
-  Freerouting writes no session. The rerun on smoke stays informational; the referee scores v2 after.
-- [referee] pcb-7cf P2: script the release-worktree scoring and report step plus a playbook; no suite runs.
-- [referee] pcb-lp6 P2 (blocked by pcb-vlw): dev.json + make_dev.py + e2 RFC (refill op commit 8b15f48).
-- [human] RFC pcb-3i0 is low urgency now (see its last addendum).
+Plan for the next cycle (M1: dev suite, then e2):
+- [builder] pcb-rkq P1 first: seeded uuids for Value/Datasheet/Description in planted.py, regenerate 90 boards,
+  two-build hash test; delete runs/tmp/vs. 25 turns.
+- [referee] pcb-lp6 P1 once rkq closes: make_dev twice (sha256 equal, excluded == []), pytest eval, file the e2
+  RFC from runs/referee/e2-rfc-draft.md (dev = 90 synth + 7 GitHub; T3-only excluded) + lead bead.
+- [referee] pcb-7cf P2 while lp6 is blocked: report_candidate.py + playbook; reproduce the yr5 json; no suite runs.
+- [human] after the e2 RFC: approve release e2. RFC pcb-3i0 is low urgency.
+- After e2: null + Freerouting dev baselines (gpu-run), then score fr-keepout v2 on dev with the 7cf script.
 - Specs: never name an RFC file in a bead; never offer pcbnew outside eval/kicad_py.py. Facts: KiCad 9.0.8;
   kicad-cli caps DRC at 199/type and 499 unconnected; kicad-cli has no zone refill (pcbnew's ZONE_FILLER does).

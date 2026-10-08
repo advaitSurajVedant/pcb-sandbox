@@ -1,6 +1,35 @@
 {
  "name": "github-v0",
- "ids": [],
- "repos": {},
- "levels": {}
+ "ids": [
+  "LibreSolar__bms-c1__bms-c1__6e9938",
+  "opulo-inc__lumenpnp__blade-ph-idc-adapter__33b689",
+  "opulo-inc__lumenpnp__pi-interface__548176",
+  "opulo-inc__lumenpnp__xy-limit__804daf",
+  "scottbez1__smartknob__view_screen__b865c8",
+  "scottbez1__splitflap__sensor_smd__7b9970",
+  "scottbez1__splitflap__chainlinkBuddyTDisplay__09c071"
+ ],
+ "repos": {
+  "github:LibreSolar/bms-c1": {
+   "license": "CERN-OHL-W-2.0",
+   "boards": 1
+  },
+  "github:opulo-inc/lumenpnp": {
+   "license": "CC-BY-SA-4.0",
+   "boards": 3
+  },
+  "github:scottbez1/smartknob": {
+   "license": "Apache-2.0",
+   "boards": 1
+  },
+  "github:scottbez1/splitflap": {
+   "license": "Apache-2.0",
+   "boards": 2
+  }
+ },
+ "levels": {
+  "L4": 1,
+  "L2": 4,
+  "L3": 2
+ }
 }

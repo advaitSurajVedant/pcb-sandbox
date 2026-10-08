@@ -8,6 +8,8 @@ DSN units: um, y axis flipped (dsn_y = -y_mm * 1000).
 """
 from __future__ import annotations
 
+import re
+
 from eval import geom, sexpr
 
 DEFAULT_MARGIN = 0.35  # mm: clearance (0.25 in KiCad exports) + half a typical track width, rounded up
@@ -75,13 +77,37 @@ def netless_items(tree, margin: float = DEFAULT_MARGIN) -> list[dict]:
     return out
 
 
-def keepout_lines(items, indent: str = "    ") -> str:
+def dsn_copper_layers(text: str) -> list[str]:
+    """Names of the (structure) signal layers in DSN order (= KiCad copper order, top to bottom)."""
+    s = text.index("(structure")
+    r = text.find("(rule", s)
+    block = text[s: r if r > 0 else len(text)]
+    out = []
+    for m in re.finditer(r'\(layer\s+("[^"]*"|[^\s()]+)\s*\(type\s+(\w+)\)', block):
+        if m.group(2) == "signal":
+            out.append(m.group(1).strip('"'))
+    return out
+
+
+def layer_map(dsn_layers: list[str]) -> dict[str, str]:
+    """KiCad copper name -> DSN layer name: F.Cu first, In1..Inn, B.Cu last (zip with the DSN order)."""
+    n = len(dsn_layers)
+    if n == 0:
+        return {}
+    names = ["F.Cu"] + [f"In{i}.Cu" for i in range(1, n - 1)] + ["B.Cu"] if n > 1 else ["F.Cu"]
+    return dict(zip(names, dsn_layers))
+
+
+def keepout_lines(items, indent: str = "    ", lmap: dict[str, str] | None = None) -> str:
     lines = []
     for it in items:
+        lay = (lmap or {}).get(it["layer"], it["layer"])
+        if lmap is not None and it["layer"] not in lmap:
+            continue  # layer absent from the DSN: Freerouting would crash on it
         x0, y0, x1, y1 = (round(v * 1000) for v in it["box"])
         pts = [(x0, -y0), (x1, -y0), (x1, -y1), (x0, -y1)]
         coords = " ".join(f"{x} {y}" for x, y in pts)
-        lines.append(f'{indent}(keepout "" (polygon {it["layer"]} 0 {coords}))')
+        lines.append(f'{indent}(keepout "" (polygon {lay if " " not in lay else chr(34) + lay + chr(34)} 0 {coords}))')
     return "\n".join(lines) + ("\n" if lines else "")
 
 
@@ -91,4 +117,4 @@ def patch_dsn(text: str, items) -> str:
         return text
     s = text.index("(structure")
     r = text.index("\n    (rule", s)
-    return text[: r + 1] + keepout_lines(items) + text[r + 1:]
+    return text[: r + 1] + keepout_lines(items, lmap=layer_map(dsn_copper_layers(text))) + text[r + 1:]
