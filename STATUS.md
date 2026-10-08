@@ -4,20 +4,21 @@
 Milestone M1: trustworthy evaluation. Evaluator e2 is in force (eval/VERSION e2, ADR-0005; release 69e40e9,
 RELEASES line e31730f): e1 + dev-v1 (97 boards: 90 synth, 7 GitHub) + zone refill op. smoke-v1 frozen,
 300 s/board, Freerouting 2.4.1 reference. e1 results are never compared with e2 results.
-Champion dev-v1: fr-keepout@v13 (d273784), the first router champion (pcb-8a7). smoke-v1: null-router for now.
-Cycle 20261008-090545-c1: 2 beads closed (pcb-8a7, pcb-oke), 1 new (pcb-urr), 0 new incidents, no ops report.
-- Referee scored v13 on smoke (job v13-smoke-e2-20261008-092003, 1222 s, router pin byte-checked). Not reject, so
-  champions.json dev-v1 = fr-keepout@v13. A builder 1-board run had overwritten runs/eval/fr-keepout/dev, the
-  path report_candidate reads champion rows from. The referee worked around it (champion id fr-keepout@v13,
-  run rebuilt and sha-checked against the published baseline). Tool fix: pcb-urr.
-- Builder pcb-oke shipped v14 (commit 2c94d22). Cause: KiCad's DSN export turns Edge.Cuts holes into all-layer
-  keepouts with only the DSN clearance (.2), but the edge clearance is .5. Legalize then deleted a 22.5 mm track.
-  Fix: keepout.inflate_edge_keepouts. Informational: xy-limit T2 .875 -> 1.0, 6 re-checked boards unchanged.
+Champion dev-v1 and smoke-v1: fr-keepout@v13 (d273784). Rows come from champions.json champion_run (sha-checked).
+Cycle 20261008-094612-c1: 2 beads closed (pcb-urr, pcb-r9e), 0 new incidents, no ops report. eval/ == e31730f.
+- Referee pcb-urr: report_candidate reads champion rows from champions.json champion_run, rebuilds a missing file
+  from champion_results, and exits if the sha differs. It refuses a self-compare. 10 new tests (scoreboard 20/20).
+  The v13 dev report rebuilt with the new tool gives the same decision and deltas. smoke-v1 champion = v13.
+- Referee launched the FR smoke job fr-smoke-e2-20261008-101000 (pcb-7ze). Still running at 10:14.
+- Builder pcb-r9e shipped v15 (3b77536, spec 15, on top of v14). Cause: pi-interface J1 pad 6 (GND THT) keeps only
+  1 thermal spoke on the empty board. A GND stub at the pad fixes it. Fix: stub.stub_starved tries 8 directions,
+  DRC-gated (starved count must drop, errors and shorts must not rise). Informational: pi-interface T2 .1 -> .6;
+  6 other boards equal v14. v14 was never added to registry/pending.txt; v15 contains it.
 
 ## Results (referee, e2; scoreboard/baselines/, scoreboard/reports/2026-10-08-*-fr-keepout-v13.md)
 - fr-keepout v13 smoke-v1: n 14, T0 fail 0, T1 0, mean T2 .9087, clean pass .214, T3 0, 638 vias, max 232 s
   (coldfire; video 229 s, T2 .595). vs null: inconclusive 14-0-0 (smoke cannot promote). vs FR: not comparable
-  (the FR smoke baseline is still e1).
+  (the FR smoke baseline is still e1; pcb-7ze).
 - fr-keepout v13 (d273784) dev-v1: n 97, T0 fail 0, T1 0, mean T2 .9865, clean pass .948, mean T3 .031,
   327 vias, max 238 s (bms-c1). vs null: **promote** 97-0-0 (T2 +.9865 [.965, .999]). vs FR: reject 29-68,
   because no_regression fails on xy-limit (.875 vs 1.0). T2 7-3; 34 of the 68 losses are T5 runtime.
@@ -30,30 +31,27 @@ Cycle 20261008-090545-c1: 2 beads closed (pcb-8a7, pcb-oke), 1 new (pcb-urr), 0 
 - Spread (pcb-6sh, e1): single-run T2 deltas under .01 are noise (.03 on coldfire/video when load-flagged).
 
 ## Risks
-- Builder verification runs write runs/eval/<candidate id>/<suite> in the main tree, which is where reports read
-  champion rows from. Until pcb-urr lands, the referee checks the run with runs/referee/check_champ_run.py.
-- With a null smoke champion, the smoke gate cannot reject a regression from v13. Fixed by the pcb-urr decision.
+- v15 adds a second gate path (stub_starved) on top of v14's keepout change, and neither is referee-scored yet.
+  If dev regresses, split the cause with the builder's per-board rows (v14 = v15 minus the stub).
+- pi-interface: clear_starved still deletes routed copper near the other starved pads, so v15 stops at .6.
 - Dev barely separates routers on synth boards (v13 .999, FR .990), so the 7 GitHub boards decide it. More real
   boards are the lever for dev, and every dev total needs the split next to it.
-- pi-interface: the input's own fill fails DRC (starved_thermal) and the whole GND fill is stripped. FR reaches
-  .5, so router copper can avoid it; pcb-r9e looks for which copper does.
 - dev-v1 sources are git-ignored data/boards/ files (ADR-0005): a builder write there makes dev fail closed.
   Guard: builder rule + verified referee restore copy (runs/referee/dev-v1-sources/, SHA256SUMS).
 - v13 gate is a one-type blacklist (starved_thermal). Another type the evaluator prunes or strips would repeat
   the v12 failure; watch per-board T2 drops.
 - Gate changes need a unit test on the decision; one-run builder checks miss gate paths (v12 carte_test).
 - Seeds are inert (pcb-4ba): the noise comes from the wall-clock cutoff. Time margin: smoke max 232 s of 300.
-- One runner slot; a busy slot exits 75. Launch gpu-run bare. Background shells die with the session.
+- One runner slot; a busy slot exits 75. Launch gpu-run bare. The FR smoke job holds the slot until it exits.
 - Referee step budget: one scoring run (launch, in-step wait, publish) per step. Two in one step hit 61/60.
 - Lead is the costliest role ($40 of $86 list, 1 day). Keep reviews short. pcb-zwy scripts the compare.
 
 ## Next
-PLAN next cycle. Order: measurement first (pcb-urr, FR smoke e2), then score v14, then T2 on GitHub dev boards.
-- [referee] pcb-urr (P1, 20 turns, no gpu-run): champion rows from champions.json champion_run. Also set the
-  smoke-v1 champion to fr-keepout@v13 (lead decision in its notes: a dev promote moves both suites).
-- [referee] pcb-7ze (P1): FR 2.4.1 smoke-v1 baseline under e2, one publish.
-- [referee] new bead: score fr-keepout v14 (2c94d22) on dev, then smoke in a separate step, after pcb-urr. Decide
-  dev vs the v13 champion. Also check xy-limit's no_regression vs FR.
-- [builder] pcb-r9e (P2) pi-interface starved_thermal; pcb-0s5 (P2) video throughput (T2 .595 on smoke).
-- Builder rule for every spec: subset checks use their own candidate id or output dir, never runs/eval/fr-keepout.
+- PLAN: retarget pcb-3t3 from v14 to v15 (router commit 3b77536, --candidate-version 15). v15 contains v14, so
+  this saves one dev job. Keep the rest of the spec: one job, release e31730f, no champions.json edit.
+- [referee] pcb-7ze (P2): tools/gpu-run --status fr-smoke-e2-20261008-101000; if it exited 0, publish only and do
+  not relaunch. Do this before pcb-3t3's launch (the job holds the only slot).
+- If v15 dev promotes over v13: a v15 smoke bead (report vs v13 smoke champion_run), then the champions edit.
+- [builder] pcb-0s5 (P2, video throughput), or clear_starved keeping routed copper (pi-interface, informational .6).
+- Builder rule: subset runs via runs/builder/fr-keepout-wip.json (own id), never id fr-keepout; eval/ read-only.
 - Later: pcb-zwy (compare script), more GitHub boards for dev.

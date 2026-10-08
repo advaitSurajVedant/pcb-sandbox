@@ -17,9 +17,11 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import keepout, legalize, reroute
+from router.fr_keepout import keepout, legalize, reroute, stub
 
 LEGALIZE_MIN_S = 20.0
+STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
+STUB_MARGIN_S = 8.0
 # v5 lever (pcb-260): Freerouting fanout stage off (it took 100-210 s of the ~205 s job on coldfire/video).
 # `--fanout` on the command line restores v4 behaviour.
 NO_FANOUT = True
@@ -99,6 +101,9 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
             elif REROUTE:
                 info["reroute"] = reroute.reroute(out, board, work / "input.kicad_pcb", inp, work, spots,
                                                   budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S, NO_FANOUT)
+            if budget_s - (time.monotonic() - t0) >= STUB_MIN_S:
+                info["stub"] = stub.stub_starved(out, work / "input.kicad_pcb", minima["min_track_width"],
+                                                 t0 + budget_s - STUB_MARGIN_S)
         else:
             info["legalize"] = "skipped (time)"
     else:

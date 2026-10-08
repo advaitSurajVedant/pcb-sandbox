@@ -11,16 +11,21 @@
   "smoke-v1": {
    "suite": "smoke",
    "suite_sha256": "cd725e12eca2c9f453d8c64cc3417a3e4eacd73ca9dbe90df16c81263d3d69ad",
-   "champion": "null-router",
-   "champion_spec": "eval/baselines/null.json",
-   "champion_results": "scoreboard/baselines/null-router-smoke-v1.json",
+   "champion": "fr-keepout@v13",
+   "champion_spec": "router/candidates/fr-keepout.json at d273784 (spec version 13)",
+   "champion_router_commit": "d273784",
+   "champion_results": "scoreboard/baselines/fr-keepout-v13-smoke-v1.json",
+   "champion_run": "runs/eval/fr-keepout@v13/smoke/summary.json",
    "champion_evaluator": "e2",
+   "decided_by": "scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v13.json (dev-v1 promote vs null-router, 97-0-0; PROTOCOL §8) and the lead decision in REVIEW c20261008-090545 (bead pcb-urr notes): the champion is one router, so a dev promote also sets the smoke-v1 champion to that router's e2 smoke run (scoreboard/reports/2026-10-08-smoke-v1-fr-keepout-v13.json, inconclusive vs null-router, 14-0-0). Smoke still never promotes on its own. pcb-urr",
+   "previous_champion": {"champion": "null-router", "champion_spec": "eval/baselines/null.json",
+                         "champion_results": "scoreboard/baselines/null-router-smoke-v1.json", "since": "2026-10-07"},
    "reference_baseline": "freerouting-2.4.1",
    "reference_spec": "eval/baselines/freerouting.json",
    "reference_results": "scoreboard/baselines/freerouting-2.4.1-smoke-v1.json",
    "reference_evaluator": "e1",
-   "since": "2026-10-07",
-   "note": "smoke may only reject or be inconclusive (PROTOCOL §6); promotion needs a dev suite. The reference is still the e1 Freerouting run (shown only, not comparable under e2) until Freerouting smoke is rerun under e2"
+   "since": "2026-10-08",
+   "note": "smoke may only reject or be inconclusive (PROTOCOL §6); promotion needs a dev suite. report_candidate.py reads the champion rows from champion_run (sha256 checked against champion_results summary_sha256, rebuilt from it when missing). The reference is still the e1 Freerouting run (shown only, not comparable under e2) until Freerouting smoke is rerun under e2 (pcb-7ze)"
   },
   "dev-v1": {
    "suite": "dev",
@@ -39,7 +44,7 @@
    "reference_results": "scoreboard/baselines/freerouting-2.4.1-dev-v1.json",
    "reference_evaluator": "e2",
    "since": "2026-10-08",
-   "note": "promotion suite (PROTOCOL §6). The champion id is fr-keepout@v13, not fr-keepout, so the next fr-keepout run cannot overwrite the champion rows: report_candidate.py reads runs/eval/<champion>/<suite>/summary.json, and champion_run was rebuilt from champion_results with the same sha256 (runs/referee/rebuild_summary.py). Informational synth vs GitHub split: scoreboard/baselines/<id>-dev-v1.split.json"
+   "note": "promotion suite (PROTOCOL §6). The champion id is fr-keepout@v13, not fr-keepout, so the next fr-keepout run cannot overwrite the champion rows, and report_candidate.py refuses a champion id equal to the candidate id. It reads the champion rows from champion_run, stops if its sha256 differs from champion_results summary_sha256, and rebuilds it from champion_results when missing (pcb-urr). Informational synth vs GitHub split: scoreboard/baselines/<id>-dev-v1.split.json"
   }
  }
 }

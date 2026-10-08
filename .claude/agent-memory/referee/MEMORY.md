@@ -1,6 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [champion run lookup](champion_run_lookup.md) — router champion needs own id + run copy; check sha EQUAL before dev scores
+- [champion run lookup](champion_run_lookup.md) — promote = <id>@v<N> + champion_run per suite; report_candidate checks sha (pcb-urr)
 - [seed spread check](seed_spread_check.md) — grep that seed reaches the router before a spread run; fr-keepout seeds inert, noise = load×job_timeout
 - [gpu-run detached eval](gpu_run_detached_eval.md) — launch bare (pid<1000 = dead); eval/ only; new id per rerun; .git read-only: notes via gpu-run
 - [bd claim vs plan](bd_claim_vs_plan.md) — --claim order != plan/slot order (either way); check STATUS Next, switch claims
