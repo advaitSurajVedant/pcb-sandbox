@@ -47,9 +47,9 @@ Cycle 20261008-052529-c1: 2 beads closed (pcb-vgt, pcb-ubg), 0 new incidents, no
 ## Next
 - T2 is lowest (mean .909). Remaining loss pools: video 585 and coldfire 48 unrouted by Freerouting (time-bound);
   stickhub 20 and the rest are Freerouting-bound in the reroute rounds too.
-- [builder] pcb-3mq (P2, now unblocked): uncapped reroute gate, no-op skip on trivial boards (T5 losses), and a
-  gate that never accepts a round that adds DRC errors (interf_u). Compare against v10.
-- [referee] pcb-r6i (P2): versioned baseline copies. Then score v11 when pcb-3mq ships it.
+- [builder] pcb-3mq (P1, plan c20261008-060812): uncapped reroute gate, no-op skip on the 4 trivial boards (T5 losses),
+  and after an accepted round delete the dangling copper it added or revert it (interf_u T3). Ships v11 vs v10.
+- [referee] pcb-pot (P1): score v11 in-step. If v11 isn't pending, reopen it and do pcb-r6i (versioned baselines).
 - Later: video Freerouting throughput (first pass hits job_timeout 203 s), carte/interf_u starved losses.
 - [human] pcb-c80: approve e2 (commit eval/VERSION), answer its 3 questions. RFCs open: pcb-kak, pcb-rmi, pcb-aiy,
   pcb-3i0, pcb-4lv.
