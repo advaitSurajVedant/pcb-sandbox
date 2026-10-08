@@ -35,3 +35,28 @@ def test_gridroute_connects_n4(tmp_path):
                         "0.15", "0.15", "0.3", "30"], capture_output=True, text=True)
     assert json.loads(p.stdout.splitlines()[-1])["ok"]
     assert out.exists()
+
+
+def test_batch_gate_bisects_and_keeps_good_half():
+    # pairs 0-2 each improve the score by one, pair 3 adds a short: the full batch and the half holding 3 fail
+    bad = {3}
+    state = {"board": (), "cand": ()}
+
+    def evaluate(sub):
+        ids = tuple(sorted(set(state["board"]) | {p[0] for p in sub}))
+        state["cand"] = ids
+        return (1 if bad & set(ids) else 0, 10 - len(ids), 0)
+
+    def commit():
+        state["board"] = state["cand"]
+
+    batch = [(i, "a", "b") for i in range(4)]
+    best, acc = fallback.accept_batch(batch, evaluate, commit, (0, 10, 0))
+    assert [p[0] for p in acc] == [0, 1, 2]
+    assert best == (0, 7, 0)
+    assert state["board"] == (0, 1, 2)
+
+
+def test_batch_gate_nothing_routed():
+    best, acc = fallback.accept_batch([(0, "a", "b")], lambda s: None, lambda: None, (0, 5, 0))
+    assert acc == [] and best == (0, 5, 0)

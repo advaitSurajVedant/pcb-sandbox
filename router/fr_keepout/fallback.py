@@ -1,8 +1,12 @@
-"""v17 (pcb-bi3): connect pairs still unconnected after reroute with a grid A* (gridroute.py, run under KiCad's python).
+"""v17 (pcb-bi3) / v18 (pcb-m2s): connect pairs still unconnected after reroute with a grid A* (gridroute.py, run under
+KiCad's python).
 
 Freerouting leaves a connection unrouted when it is stuck on its own heuristics (synth-L2-1 N4: a free corner pad it
 never reaches, even with every other net protected, removed or ripped up). A grid A* with the board's other-net copper
-as obstacles finds the path. Each result is refilled and kept only if (shorts, unconnected, errors) improves.
+as obstacles finds the path.
+v18: pairs are routed in batches (each A* call reads the previous call's board, ~3 s), then one refill + one DRC
+scores the batch; it is kept if (shorts, unconnected, errors) improves, else bisected and the good half kept. On
+bms-c1 a refill + DRC per pair left time for 2 pairs of 57.
 """
 from __future__ import annotations
 
@@ -16,9 +20,10 @@ from eval import drc, kicad_py, metrics
 from router.fr_keepout import keepout, reroute
 
 GRIDROUTE = Path(__file__).with_name("gridroute.py")
-MIN_S = 15.0        # skip when less than this remains
+MIN_S = 8.0         # skip when less than this remains (a batch needs one A* ~3 s + refill/DRC ~5 s)
 PER_CONN_S = 40.0   # A* cap per connection
-MAX_TRIES = 12      # connections attempted per board
+MAX_TRIES = 60      # connections attempted per board
+BATCH = 8           # connections per refill + DRC
 _BRACKET = re.compile(r"\[([^\]]*)\]")
 
 
@@ -35,60 +40,112 @@ def connections(report: dict) -> list[tuple[str, str, str]]:
     return out
 
 
+def accept_batch(batch: list, evaluate, commit, best: tuple) -> tuple[tuple, list]:
+    """Keep the good part of `batch`. evaluate(sub) builds a candidate with those pairs and returns its score (None if
+    nothing was routed); commit() makes the last candidate the board. A batch that does not improve `best` is
+    bisected; a single pair that does not improve is dropped. Returns (best, accepted pairs)."""
+    if not batch:
+        return best, []
+    sc = evaluate(batch)
+    if sc is not None and sc < best:
+        commit()
+        return sc, list(batch)
+    if len(batch) == 1:
+        return best, []
+    mid = len(batch) // 2
+    best, a = accept_batch(batch[:mid], evaluate, commit, best)
+    best, b = accept_batch(batch[mid:], evaluate, commit, best)
+    return best, a + b
+
+
 def fallback(out, input_board, deadline: float) -> dict:
     """Edit `out` in place. `deadline` is a time.monotonic() limit. Returns info."""
+    t_start = time.monotonic()
     out, input_board = Path(out).resolve(), Path(input_board).resolve()
     work = out.parent
-    info: dict = {"tried": 0, "added": 0, "conns": []}
+    info: dict = {"tried": 0, "added": 0, "batches": [], "routed_fail": 0}
     minima = keepout.board_minima(input_board.with_suffix(".kicad_pro"))
     r = drc.run(out, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
     best = reroute.gate_score(r, r["unconnected"])
     info["before"] = best
+    info["drc0_s"] = round(time.monotonic() - t_start, 1)
     todo = connections(r["report"])
     info["unconnected"] = len(todo)
     seen: set = set()
     cand = work / (out.stem + "-gridfb.kicad_pcb")
-    if out.with_suffix(".kicad_pro").exists():
-        cand.with_suffix(".kicad_pro").write_bytes(out.with_suffix(".kicad_pro").read_bytes())
-    while todo and info["tried"] < MAX_TRIES:
-        net, ua, ub = todo.pop(0)
-        left = deadline - time.monotonic()
-        if left < MIN_S:
-            info["stopped"] = "time"
-            break
-        if (ua, ub) in seen:
-            continue
-        seen.add((ua, ub))
-        rec: dict = {"net": net}
-        info["conns"].append(rec)
-        info["tried"] += 1
-        cap = min(PER_CONN_S, left - 3)
+    tmp = work / (out.stem + "-gridfb-step.kicad_pcb")
+    for p in (cand, tmp):
+        if out.with_suffix(".kicad_pro").exists():
+            p.with_suffix(".kicad_pro").write_bytes(out.with_suffix(".kicad_pro").read_bytes())
+    eval_s = [max(10.0, 1.3 * info["drc0_s"] + 4)]   # refill + DRC estimate, updated from the first evaluation
+    state: dict = {"stop": False}
+
+    def route_pair(src: Path, dst: Path, net, ua, ub, cap) -> dict:
         try:
-            p = subprocess.run(["/usr/bin/python3", str(GRIDROUTE), str(out), str(cand), net, ua, ub,
+            p = subprocess.run(["/usr/bin/python3", str(GRIDROUTE), str(src), str(dst), net, ua, ub,
                                 str(minima["min_track_width"]), str(minima["min_clearance"]),
                                 str(minima.get("min_copper_edge_clearance", 0.3)), str(cap)],
                                capture_output=True, text=True, timeout=cap + 15)
-            res = json.loads([ln for ln in p.stdout.splitlines() if ln.startswith("{")][-1])
+            return json.loads([ln for ln in p.stdout.splitlines() if ln.startswith("{")][-1])
         except Exception as e:  # noqa: BLE001 - optional pass
-            rec["error"] = f"{type(e).__name__}: {str(e)[:100]}"
-            continue
-        rec.update({k: res[k] for k in ("ok", "segments", "vias", "error", "s") if k in res})
-        if not res.get("ok"):
-            continue
+            return {"ok": False, "error": f"{type(e).__name__}: {str(e)[:100]}"}
+
+    def evaluate(sub: list) -> tuple | None:
+        """Chain the A* over `sub` starting from `out` into cand; refill; score."""
+        src, routed = out, 0
+        for net, ua, ub in sub:
+            left = deadline - time.monotonic() - eval_s[0]
+            if left < 4:
+                state["stop"] = True
+                break
+            dst = tmp if src is not tmp else cand
+            res = route_pair(src, dst, net, ua, ub, min(PER_CONN_S, left - 1))
+            if res.get("ok"):
+                src, routed = dst, routed + 1
+            else:
+                info["routed_fail"] += 1
+        if not routed:
+            return None
+        if src is not cand:
+            cand.write_bytes(src.read_bytes())
+        t1 = time.monotonic()
         kicad_py.run("refill", cand, cand)
         r2 = drc.run(cand, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
         sc = reroute.gate_score(r2, r2["unconnected"] if r2["unconnected"] < metrics.UNCONNECTED_CAP
                                 else reroute._score(cand, input_board, work)[1])
-        rec["score"] = sc
-        if sc < best:
-            best = sc
-            cand.replace(out)
-            rec["accepted"] = True
-            info["added"] += 1
-            r = r2  # new unconnected list may differ (item uuids unchanged for untouched items)
-            todo = [t for t in connections(r["report"]) if (t[1], t[2]) not in seen]
-    cand.unlink(missing_ok=True)
-    cand.with_suffix(".kicad_pro").unlink(missing_ok=True)
-    cand.with_suffix(".kicad_prl").unlink(missing_ok=True)
+        eval_s[0] = max(eval_s[0] * 0.5, time.monotonic() - t1)
+        state["report"] = r2["report"]
+        return sc
+
+    def commit():
+        cand.replace(out)
+
+    while todo and info["tried"] < MAX_TRIES and not state["stop"]:
+        if deadline - time.monotonic() < MIN_S:
+            info["stopped"] = "time"
+            break
+        batch = []
+        for t in todo:
+            if (t[1], t[2]) not in seen and len(batch) < BATCH:
+                batch.append(t)
+        if not batch:
+            break
+        seen.update((t[1], t[2]) for t in batch)
+        info["tried"] += len(batch)
+        t1 = time.monotonic()
+        best, acc = accept_batch(batch, evaluate, commit, best)
+        info["batches"].append({"n": len(batch), "accepted": len(acc), "score": best,
+                                "s": round(time.monotonic() - t1, 1), "nets": sorted({b[0] for b in batch})[:6]})
+        if acc:
+            info["added"] += len(acc)
+            todo = [t for t in connections(state["report"]) if (t[1], t[2]) not in seen]
+        else:
+            todo = [t for t in todo if (t[1], t[2]) not in seen]
+    if state["stop"]:
+        info["stopped"] = "time"
+    for p in (cand, tmp):
+        p.unlink(missing_ok=True)
+        p.with_suffix(".kicad_pro").unlink(missing_ok=True)
+        p.with_suffix(".kicad_prl").unlink(missing_ok=True)
     info["after"] = best
     return info

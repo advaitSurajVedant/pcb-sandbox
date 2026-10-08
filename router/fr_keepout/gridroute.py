@@ -15,6 +15,10 @@ import time
 import numpy as np
 import pcbnew
 
+if pcbnew.Version().split("+")[0] != "9.0.8":  # same pin as eval/kicad_py.py
+    print(json.dumps({"ok": False, "error": "pcbnew version " + pcbnew.Version()}))
+    sys.exit(2)
+
 MM = 1_000_000
 VIA_COST = 25.0   # in grid steps
 

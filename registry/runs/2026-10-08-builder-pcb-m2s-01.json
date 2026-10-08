@@ -1,0 +1,31 @@
+{
+ "run_id": "2026-10-08-builder-pcb-m2s-01",
+ "role": "builder",
+ "task": "pcb-m2s",
+ "hypothesis": "the v17 fallback starved on bms-c1 because each pair costs a refill + DRC and the 21 s reroute round finds nothing; batching pairs (one refill + DRC per batch, bisect on a worse score) and skipping the 0-spot reroute under 90 s gives it time to accept pairs within 275 s",
+ "config": {
+  "candidate": "router/candidates/fr-keepout.json",
+  "spec_version": 18,
+  "change": "fallback.py accept_batch (batches of 8, chained A* calls, bisect), __main__ reroute skip (no spots and <90 s), FALLBACK_MARGIN_S 25, MIN_S 8, gridroute pcbnew 9.0.8 check"
+ },
+ "phase_times_bms_c1_v17": "log.json of pcb-bi3: Freerouting job 203 s (cap 254.7), import+legalize+starved ~25 s, reroute 21.1 s (0 spots, FR job 5 s, score [0,60,1] unchanged), stitch 60 -> 57 (3 vias), fallback skipped, total 272.8 s",
+ "findings": [
+  "reroute with 0 spots and ~3 s of Freerouting time changed nothing on bms-c1: skipped now (21 s freed)",
+  "the A* call is ~3 s; refill + DRC per batch ~5-9 s: batching 8 pairs took 12.2 s, one pair per refill took >10 s each",
+  "3 of 11 pairs fail 'items not found' (DRC item is a zone, not a track/pad): cheap, left as is"
+ ],
+ "dataset": "informational, main-tree runs of python -m router.fr_keepout (300 s, seed 0) on dev boards; not Referee",
+ "seeds": [0],
+ "budget": {"wall_s": 900, "gpu_h": 0},
+ "outputs": ["runs/builder/m2s/*/log.json"],
+ "informational_metrics": {
+  "bms-c1": "fallback accepted 8 of 8 tried in one batch, (0,57,1) -> (0,54,1), total_s 265.3 (two runs: 264.7, 265.3), stopped for time with ~10 s left",
+  "synth-L2-1": "(0,1,0) -> (0,0,0), 12.1 s",
+  "pi-interface": "(0,4,0) -> (0,0,0), 20.8 s",
+  "view_screen": "(0,0,0) unchanged, 23.0 s",
+  "xy-limit": "(0,0,0) unchanged, 7.1 s",
+  "tests": "tests/test_fallback.py 4 passed (batch bisect keeps good half)"
+ },
+ "caveat": "gain on bms-c1 is small (3 unconnected of 57); ~10 s left unused and the ~25 s margin is conservative. Next: more time for the fallback needs the Freerouting job cut or the 'items not found' zone pairs handled.",
+ "status": "confirmed (informational; the Referee's dev rescore decides)"
+}
