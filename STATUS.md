@@ -44,8 +44,15 @@ e2 (reference only; *-v16.md, *-v15.md, *-v13.md, smoke reports):
 - dev-v1 sources are git-ignored data/boards/ files (ADR-0005); referee restore copy guards them.
 - Seeds are inert (pcb-4ba); noise comes from the wall-clock cutoff. One runner slot; busy slot exits 75.
 
-## Next (for PLAN)
-- [referee] Score fr-keepout v17 (956f47f) on dev-v1 under e3 vs champion v16 e3 rows (rule A; expected T2 wins
-  synth-L2-1, pi-interface). Pin router 956f47f. One job, one publish.
-- Then: FR 2.4.1 dev rescore under e3; v16 (or v17) smoke rescore + smoke champion_run; pcb-zwy (P1), pcb-2rk.
-- Builder: bms-c1 (57 unconnected, no time left for fallback): cheaper per-trial gate or batching.
+## Next (PLAN c20261008-140149)
+- [human] RFC pcb-7sc: may router/ run pcbnew 9.0.8 in a subprocess? v17 gridroute.py imports pcbnew and system
+  numpy; ADR-0002 allows pcbnew only in eval/kicad_py.py (missed in REVIEW c40). A = amend (lead recommends),
+  B = builder ports gridroute to s-expression I/O. v17 is not promoted until decided.
+- [referee] pcb-9dk (P0): score v17 (pin 956f47f) on dev-v1 under e3 vs v16 e3 rows, --release-commit 8e8f3c6,
+  one job, one publish, no champions.json edit (promote held). Then pcb-2rk (audit, dev-v2 input), then pcb-zwy
+  (chained by deps).
+- [builder] pcb-m2s (P1): v18 frees time so the fallback runs on bms-c1 (57 unconnected, 272.8 s), total <= 275 s;
+  adds the 9.0.8 version check to gridroute.py.
+- After the RFC: if A and v17 passes rule A, referee sets dev champion v17 and rescores it on smoke (smoke
+  champion_run is still v13 e2). FR 2.4.1 dev rescore under e3 stays queued behind that.
+- dev-v2 (ADR-0006 B) is unblocked now that e3 is released; plan its builder data beads after the pcb-2rk audit.

@@ -78,6 +78,9 @@ metadata:
   Beads filed by OTHER roles carry it too: referee-filed pcb-53v said "router-side pcbnew ZONE_FILLER subprocess"
   and my STATUS Next copied it (c24); caught in PLAN c25. Check every ready bead's text, not only mine. Under e1
   the only refill is inside import-ses, so the legal refill path is "edit the SES, rerun import-ses".
+  In every REVIEW of a builder close, run `rg -n "import pcbnew|/usr/bin/python3" router/`: v17 (pcb-bi3) shipped
+  gridroute.py with direct pcbnew + system numpy, I missed it in REVIEW c40 and caught it in PLAN c41 (RFC pcb-7sc,
+  promote held). Open-ended specs ("or a small grid A*") need "pcbnew only via eval.kicad_py" spelled out.
 - Bulk data jobs in scripts/ can't use tools/gpu-run, and the 90-min step timeout kills a session with no
   handoff and no token record. Specs must say: batches under 10 min, append results as you go, a per-item timeout,
   and run each batch in the FOREGROUND (one per call). In cycle 202501-c1 the builder started batches 2-9 with &
