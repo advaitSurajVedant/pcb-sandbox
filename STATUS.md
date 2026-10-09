@@ -1,17 +1,17 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-Milestone M1: trustworthy evaluation. The human accepted all 3 RFCs on 2026-10-08. (1) Evaluator e4 (1d48870) = e3
-plus eval_track_width (new copper narrower than max(board min, 0.1 mm) is T3 and pruned) plus the via layer span
-(pcb-a69). Released c220311 (eval/RELEASES e4 5942bb3); e3 numbers are reference only. (2) Router pcbnew is allowed in
-a subprocess with the 9.0.8 check (ADR-0002); gridroute.py complies. (3) Referee MAX_TURNS is 80.
-Champion: fr-keepout v16 (20c48ec). Before v19 can be promoted it needs an e4 dev score with rule A, then the
-hidden test "not worse".
-Method lines (methods.md): fr-keepout active (counted 0, 1 step pending on pcb-lhd/v20, W 11, best = its next
-e4-scored version), own-router exploring, the rest queued. No noise floor yet, so no line can plateau.
-Hidden-test harness done (pcb-0te: plumbing yes, 3 boards, 0 of 4 monthly runs used). Quick suite done (pcb-0m7).
-REVIEW c220311: e4 released; pcb-lhd step 1 (batch stitching code, not yet a version); no score, no ledger gain.
-dev-v2 = 64 real boards; e5 (dev-v2 + integrity key + FR 2.5.0) is pcb-60c, after the e4 publishes.
+Kit 7.1 (2026-10-08): the goal is end to end (schematic and starter board in, placed and routed board out);
+M1 now covers placement too: the place-v1 suite and the end-to-end scorer. Placement tier P0 comes before T0.
+e5 approved: the human accepted release:e5 on the dashboard and set eval/VERSION = e5 (9b047b0) before e5 is built
+(pcb-60c: dev-v2 + duplicate-uuid key + FR 2.5.0 option). No e4 row was scored, and e4 rows would now be
+informational, so pcb-jga is closed and all scoring moves to e5. Accepted 10-09: RFC pcb-z3t (one FR settings
+folder per version) and RFC pcb-ywy (lead turns 60).
+Champion: fr-keepout v16 (20c48ec). Candidate v19 (or v20) needs an e5 score with rule A, then the hidden test.
+Method lines (methods.md, PLAN c084022): fr-keepout active until v20 and the FR 2.5.0 check, then parked as the
+frozen inner router; placement exploring (gate 1: 0 of 3); joint-search, predictor, own-router queued;
+ripup-search, search, controllers retired (folded into joint-search). No noise floor yet, so nothing plateaus.
+Hidden-test harness done (pcb-0te, 0 of 4 monthly runs used). Quick suite done (pcb-0m7).
 
 ## Results (referee)
 e3 (reference only since e4 was accepted; no e4 rows yet):
@@ -31,30 +31,29 @@ e2 (reference only): Freerouting 2.4.1 dev-v1: mean T2 .9833, clean .897, mean T
   mean T2 .7337, clean 3/14, mean T3 62.43. null-router: T2 0.
 
 ## Risks
-- e4 is released (5942bb3): runs need score_release --release-commit 5942bb3. Any eval/ edit now needs e5
-  (FR 2.5.0's adapter is in e5, pcb-60c). Builder background runs die with the step (b20a): run in foreground.
-- The e4 tree includes the hidden-test harness (eval/holdout.py). It is score-neutral but not in the accepted RFC
-  text. The human can object at the release report. Quick runs (200 s) don't compare with dev scores (300 s).
-- dev-v1 is saturated (v19 clean 96/97), so it has no headroom until dev-v2 is official (e5). T3 counts input
-  errors too (metrics.py reports input_errors but doesn't subtract them).
-- Smoke has headroom (T2 .9095) but can only reject. Promotes need a dev T2 win, and only bms-c1 is left.
+- Until pcb-60c adds the e5 RELEASES line, no run can publish a counting row (VERSION e5, code e4). The e5
+  approval was given before the code exists; pcb-60c files a release note so the human can still object.
+  Builder background runs die with the step (b20a): run in foreground or through gpu-run.
+- torch is not in pyproject.toml yet (run.sh was to add it), so the GPU check (pcb-h0g) is deferred.
+- Quick runs (200 s) don't compare with dev scores (300 s). T3 counts input errors too (metrics.py reports
+  input_errors but doesn't subtract them); a track under the board minimum counts twice in T3 (e4 limit).
+- dev-v1 is saturated (v19 clean 96/97); real-board gains need dev-v2 (e5). Smoke (T2 .9095) can only reject.
 - T0 hole: duplicate footprint uuids predict T0 failure on 48/48 cases (c6x; 63 of 292 pool boards). dev-v2
-  rejects them; only 2 tier-D boards survived. The hidden-test boards are KiCad 5 files, so the hole may hide some
-  of them from both routers. An integrity-key fix is an evaluator change (e5, with dev-v2 and FR 2.5.0's adapter).
-- e4 known limit: a track under the board minimum counts twice in T3 (KiCad track_width + eval_track_width).
+  rejects them; the e5 integrity key (pcb-60c) fixes it. The hidden-test boards are KiCad 5 files and may hit it.
 - Cost (1 day, list price): $147; lead $65, referee $58. Caps hit: referee 9 (latest c204437, 81/80, no
-  handoff), lead 3 (RFC pcb-ywy: lead 40 -> 60). Referee beads must stay at one deliverable per step.
+  handoff), lead 3. Referee beads must stay at one deliverable per step.
 - Zone fills: DRC runs on stored fills without a refill (A/A draft: bms-c1 +2.7% area). bms-c1 uses 263-273 of
   300 s. One runner slot; a busy slot exits 75. Seeds are inert.
 
-## Next (PLAN c20261008-220311, REVIEW c220311)
-- [referee] pcb-jga: step 1 done (e4 line); step 2 = one e4 job (v16 dev + smoke, and v20 on dev if pending,
-  else v19; first check if kept e3 outputs can be rescored); step 3 = publish, rule A, "promote, pending hidden
-  test". Then the hidden test (run-hidden-test), pcb-2mc (e4 floor), pcb-nig, pcb-60c (e5), pcb-14j.
-- [builder] [fr-keepout] pcb-lhd step 2 (fix pad-track shorts, rerun bms-c1 in foreground; v20 if bms-c1 <= 54) ->
-  pcb-qnx (portfolio, dev-v2 gain test) -> [own-router] pcb-73y (block of 2: residual router v1, gate 1 =
-  legal end to end) -> pcb-dp5 -> pcb-h9a. Gain bar: real mean +max(floor, .005).
-- Lead: put the e4 floor and the candidate's e4 best in the ledger once published; raise pcb-73y to P0 when
-  pcb-qnx closes.
-- [human] Decide RFC pcb-ywy (lead turn cap 40 -> 60) and RFC pcb-z3t (one Freerouting settings folder per
-  version, before pcb-14j). Later: the e5 release RFC from pcb-60c.
+## Next (PLAN c20261009-084022)
+- [referee] pcb-60c (P0): build e5 (step 1 dev-v2 suite + uuid key; step 2 FR version option, tests, release
+  note; step 3 the RELEASES e5 line only). Then pcb-2mc (e5 floor + v16 rows, dev-v2 and dev-v1) -> pcb-wfb
+  (score v20 or v19, rule A; hidden test "not worse" if promote) -> pcb-14j (FR 2.5.0 check) -> pcb-n03
+  (placement scorer, e6 material) -> pcb-nig (P2).
+- [builder] [fr-keepout] pcb-lhd: last fix before the freeze (v20 if bms-c1 <= 54, else close, no version). Then
+  pcb-512 (place-v1 suite, data, 3 steps) -> [placement] pcb-g6o (placer v1, block of 2; gate 1 at 3 steps).
+  Deferred: pcb-qnx, pcb-dp5, pcb-h9a (fr-keepout tuning is "Not now"), pcb-73y (own-router queued), pcb-h0g.
+- Lead: once pcb-wfb and pcb-14j publish, park fr-keepout as frozen (its version and FR version) and make
+  placement active; joint-search becomes exploring then.
+- [human] Add torch to pyproject.toml (run.sh; program.md approves it) so pcb-h0g can run. Read the e5 release
+  note when pcb-60c files it.
