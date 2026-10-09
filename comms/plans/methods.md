@@ -6,8 +6,8 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 released (RELEASES e5 716d345, pcb-x8c) -> e5 floor (pcb-2mc, ready) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
-| placement | exploring | gate 1: 0 of 3 steps | 0 | none | builder next: place-v1 suite (pcb-512, data, no line; step 4 canonicalize + KiCad DRC P0 check, step 5 pick + freeze task), then block of 2 = pcb-g6o (placer v1); scorer pcb-n03 |
+| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 released (RELEASES e5 716d345, pcb-x8c) -> e5 floor (pcb-2mc: job e5-aa-j1-20261009-154227 running, then j2) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
+| placement | exploring | gate 1: 0 of 3 steps | 0 | none | builder next: place-v1 suite (pcb-512, data, no line; step 4 done 10-09: 37 selectable of 55 routed; step 5 pick ~37-40 + freeze task), then block of 2 = pcb-g6o (placer v1); scorer pcb-n03 |
 | joint-search | queued | - | 0 | none | rip-up and route moves on a dev suite first; place moves after placement gate 1 |
 | predictor | queued | - | 0 | none | GPU check pcb-h0g deferred: torch not in pyproject.toml yet (human, run.sh) |
 | own-router | queued | gate 1: 0 of 3 steps | 0 | none | only if the inner router is the bottleneck; pcb-73y deferred |
