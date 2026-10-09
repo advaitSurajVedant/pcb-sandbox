@@ -1,0 +1,2033 @@
+{
+ "suite": "dev-v2",
+ "version": "dev-v2",
+ "role": "dev",
+ "evaluator": "e5",
+ "kicad": "9.0.8",
+ "budget": {
+  "wall_s_per_board": 300,
+  "seeds_if_stochastic": 3,
+  "note": "same for champion and candidate; one board at a time on the referee machine"
+ },
+ "build": "python3 -m eval.suites.build dev-v2 (KiCad 9.0.8 resave of the unrouted source; input = eval.geom.strip_copper of it + its project files; the resave is not a reference solution)",
+ "selection": "eval/suites/make_dev2.py docstring",
+ "candidates": [
+  "data/manifests/dev-v2.json",
+  "data/manifests/dev-v2.SHA256SUMS"
+ ],
+ "excluded": [
+  {
+   "id": "pcbench__655_testboard",
+   "reason": "input DRC errors {'invalid_outline': 6, 'solder_mask_bridge': 46}"
+  },
+  {
+   "id": "pcbench__SPEX_HAB_Mainboard_Hardware_Power",
+   "reason": "input DRC errors {'courtyards_overlap': 13, 'invalid_outline': 1, 'malformed_courtyard': 2, 'solder_mask_bridge': 164}"
+  },
+  {
+   "id": "pcbench__Starling__autosave-Starling_WiPSU_ver_0.1",
+   "reason": "input DRC errors {'courtyards_overlap': 2, 'invalid_outline': 2}"
+  },
+  {
+   "id": "pcbench__eBUS-Adapter_Henning",
+   "reason": "input DRC errors {'invalid_outline': 2}"
+  },
+  {
+   "id": "pcbench__kitspace_Potentiometer_mount_24LED",
+   "reason": "input DRC errors {'invalid_outline': 4}"
+  },
+  {
+   "id": "pcbench__teensy-weather-badge_teensyi2c",
+   "reason": "input DRC errors {'invalid_outline': 8}"
+  },
+  {
+   "id": "pcbench__teensy-wifi-weather-logger_teensyi2c",
+   "reason": "input DRC errors {'invalid_outline': 8}"
+  },
+  {
+   "id": "pcbench__z2amiller_sensorboard",
+   "reason": "input DRC errors {'courtyards_overlap': 1, 'invalid_outline': 4, 'malformed_courtyard': 3, 'solder_mask_bridge': 6}"
+  }
+ ],
+ "boards": [
+  {
+   "id": "pcbench__4_digit_hex_display_4_digit_display",
+   "level": "tierC",
+   "family": "github:RobertBaruch/4_digit_hex_display",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__4_digit_hex_display_4_digit_display/input.kicad_pcb",
+   "source_url": "https://github.com/RobertBaruch/4_digit_hex_display",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "15400a7582c56c9195e04d8eab760f3786bd58d4f8d1b52e17e6528dd07b57b0",
+    ".kicad_pro": "cf138b8764f1825f5d0464579dcb39c2c2c227da0bde02cd907ca8a5d4050f7d"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "15400a7582c56c9195e04d8eab760f3786bd58d4f8d1b52e17e6528dd07b57b0",
+    ".kicad_pro": "2339e625816ad5cea851ceb7a099a33368234c596632605a54cf714bdf4545c4"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "15400a7582c56c9195e04d8eab760f3786bd58d4f8d1b52e17e6528dd07b57b0",
+    ".kicad_pro": "2339e625816ad5cea851ceb7a099a33368234c596632605a54cf714bdf4545c4"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 4,
+    "footprints": 46,
+    "pads": 188,
+    "nets": 75,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 108,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__74Logic_SA_ADC_SA-ADC",
+   "level": "tierC",
+   "family": "github:schilkp/74Logic_SA_ADC",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__74Logic_SA_ADC_SA-ADC/input.kicad_pcb",
+   "source_url": "https://github.com/schilkp/74Logic_SA_ADC",
+   "license": "MIT",
+   "source_sha256": {
+    ".kicad_pcb": "34332725ef13415e89cbe7a2d7823c4ebec5765c7004fd4094ed7a3c414f5bee",
+    ".kicad_pro": "377daf7d8d043ec89ab778b055ff6f911dacc873f5999a3f3e790c3d9f08603e"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "34332725ef13415e89cbe7a2d7823c4ebec5765c7004fd4094ed7a3c414f5bee",
+    ".kicad_pro": "2536ca26c40ab20d689ed27a7fbf38ec578cfd2ac54fabaf13b3a0a5db8e19ed"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "34332725ef13415e89cbe7a2d7823c4ebec5765c7004fd4094ed7a3c414f5bee",
+    ".kicad_pro": "2536ca26c40ab20d689ed27a7fbf38ec578cfd2ac54fabaf13b3a0a5db8e19ed"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 191,
+    "pads": 614,
+    "nets": 127,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 448,
+    "input_errors": 96,
+    "input_error_types": {
+     "solder_mask_bridge": 96
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+   "level": "tierA",
+   "family": "github:jbtronics/AVR-ZIF-Programmer",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog/input.kicad_pcb",
+   "source_url": "https://github.com/jbtronics/AVR-ZIF-Programmer",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "c518bd930704c28658e90c986acf43d62979930b9c922d2aec6a8c56364732e6",
+    ".kicad_pro": "de3eb2cb92f6fc4f9530dad21927b93ff95232dc0f6717e1ff5a62c73aee6a93"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "c518bd930704c28658e90c986acf43d62979930b9c922d2aec6a8c56364732e6",
+    ".kicad_pro": "1ea5bff3e072e14636308344cd73f7cf3d329cae6a5e55958640340f546d31d1"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "8f712d587ff3e5eb64caf0111f73e5a8c6fcc73bdd9b9aa5646428ec916b9079",
+    ".kicad_pro": "1ea5bff3e072e14636308344cd73f7cf3d329cae6a5e55958640340f546d31d1"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 35,
+    "pads": 143,
+    "nets": 26,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 87,
+    "input_errors": 3,
+    "input_error_types": {
+     "solder_mask_bridge": 3
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__Aleste-520EX_aleste",
+   "level": "tierD",
+   "family": "github:LasDesu/Aleste-520EX",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__Aleste-520EX_aleste/input.kicad_pcb",
+   "source_url": "https://github.com/LasDesu/Aleste-520EX",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "1b00243a2c57e05b30731f12ba7c9c9e246f4e8a6252c541426a8f092e33b2e6",
+    ".kicad_pro": "308b229247217ad9765bfd73589650095f2ca85b89b5abfa55352044131d3e07"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "1b00243a2c57e05b30731f12ba7c9c9e246f4e8a6252c541426a8f092e33b2e6",
+    ".kicad_pro": "82571d0768b5dce9f10a47ad099003560bd2ff42e256366e6ab1b6048f3ea653"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "1b00243a2c57e05b30731f12ba7c9c9e246f4e8a6252c541426a8f092e33b2e6",
+    ".kicad_pro": "82571d0768b5dce9f10a47ad099003560bd2ff42e256366e6ab1b6048f3ea653"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 313,
+    "pads": 2210,
+    "nets": 451,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 1616,
+    "input_errors": 20,
+    "input_error_types": {
+     "courtyards_overlap": 20
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__AmpOne_dev-AmpOne",
+   "level": "tierC",
+   "family": "github:ohdsp/AmpOne",
+   "pool_role": "guard",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__AmpOne_dev-AmpOne/input.kicad_pcb",
+   "source_url": "https://github.com/ohdsp/AmpOne",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "3756fbee565f756b336e45a3dfcb99a69fc2b1ab43eafdf0e252bd5b1ca4b8ec",
+    ".kicad_pro": "83b97ecfdadd21a12030db039ad6f28f450580bf52c3e4a5fe182bd9408ce47d"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "3756fbee565f756b336e45a3dfcb99a69fc2b1ab43eafdf0e252bd5b1ca4b8ec",
+    ".kicad_pro": "68d0e5021ffd4ae6dc81793108494bd6af0ed08a67a91ccffca4608174ac8fe0"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "3756fbee565f756b336e45a3dfcb99a69fc2b1ab43eafdf0e252bd5b1ca4b8ec",
+    ".kicad_pro": "68d0e5021ffd4ae6dc81793108494bd6af0ed08a67a91ccffca4608174ac8fe0"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 164,
+    "pads": 407,
+    "nets": 79,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 321,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+   "level": "tierB",
+   "family": "github:wickerbox/E202VAR-Natural-Radio-Receiver",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver/input.kicad_pcb",
+   "source_url": "https://github.com/wickerbox/E202VAR-Natural-Radio-Receiver",
+   "license": "unclear",
+   "source_sha256": {
+    ".kicad_pcb": "27211d6e83cdd618a80452570d780806ad4d798e750c213abaaa64389187e38f",
+    ".kicad_pro": "73695ec3439a9f39dfcbfb21984dc0e8ebcdfce96490124a28abbd68e476f162"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "27211d6e83cdd618a80452570d780806ad4d798e750c213abaaa64389187e38f",
+    ".kicad_pro": "170c59a68c53af7d36a0269e5273efc9e04140305f741e157bc68e9fae61027f"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "27211d6e83cdd618a80452570d780806ad4d798e750c213abaaa64389187e38f",
+    ".kicad_pro": "170c59a68c53af7d36a0269e5273efc9e04140305f741e157bc68e9fae61027f"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 51,
+    "pads": 133,
+    "nets": 30,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 92,
+    "input_errors": 16,
+    "input_error_types": {
+     "malformed_courtyard": 16
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__ESPLux_Board",
+   "level": "tierA",
+   "family": "github:pretenda/ESPLux",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__ESPLux_Board/input.kicad_pcb",
+   "source_url": "https://github.com/pretenda/ESPLux",
+   "license": "CC-BY-SA-4.0",
+   "source_sha256": {
+    ".kicad_pcb": "cfa831f5e3de9187d489c04c59d01b5deb840d1fac309eb9e45aa977621bb34f",
+    ".kicad_pro": "561cb48ff43e1b2d71b116b03d423b433860784b326911ce742579512ab64ead"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "cfa831f5e3de9187d489c04c59d01b5deb840d1fac309eb9e45aa977621bb34f",
+    ".kicad_pro": "8096d8b3e06aabd9b6dbf7fc5cbbf248230bf89313703fa240342ffcb6ecedef"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "e67e6ad8fe1447bedb5c0323b4396a23bba22cceea427115789f9912c7614ff2",
+    ".kicad_pro": "8096d8b3e06aabd9b6dbf7fc5cbbf248230bf89313703fa240342ffcb6ecedef"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 33,
+    "pads": 87,
+    "nets": 20,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 54,
+    "input_errors": 2,
+    "input_error_types": {
+     "malformed_courtyard": 2
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "level": "tierC",
+   "family": "github:Faust-Lighting/Horticulture_Light_EQ_3-Band",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4/input.kicad_pcb",
+   "source_url": "https://github.com/Faust-Lighting/Horticulture_Light_EQ_3-Band",
+   "license": "GPL-3.0",
+   "source_sha256": {
+    ".kicad_pcb": "506b7059c53071aa3c3c10ed2a43ca4f71491e12dfe9fccfb555243deabdb94f",
+    ".kicad_pro": "dd57335688ce7d5fa1f6e0695270988c477be5a1893a42f7b663cf5f9649a4ea"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "506b7059c53071aa3c3c10ed2a43ca4f71491e12dfe9fccfb555243deabdb94f",
+    ".kicad_pro": "15580fa9be890ec76c1f6169d34683eb8b43698188d138cac307fb1253b3d492"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "506b7059c53071aa3c3c10ed2a43ca4f71491e12dfe9fccfb555243deabdb94f",
+    ".kicad_pro": "15580fa9be890ec76c1f6169d34683eb8b43698188d138cac307fb1253b3d492"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 292,
+    "pads": 439,
+    "nets": 42,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 334,
+    "input_errors": 30,
+    "input_error_types": {
+     "drill_out_of_range": 3,
+     "malformed_courtyard": 3,
+     "solder_mask_bridge": 24
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__NRC2016_usb_sio",
+   "level": "tierB",
+   "family": "github:alangarf/NRC2016",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__NRC2016_usb_sio/input.kicad_pcb",
+   "source_url": "https://github.com/alangarf/NRC2016",
+   "license": "MIT",
+   "source_sha256": {
+    ".kicad_pcb": "a39e81781f47d50b1651de32b6188a49517ed5cdb75c0a71dd24f4bfe5c22dd6",
+    ".kicad_pro": "56c29b009ef53d8fb4c19544ee414f13385c5c34c37ce8ce194a413e43961a44"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "a39e81781f47d50b1651de32b6188a49517ed5cdb75c0a71dd24f4bfe5c22dd6",
+    ".kicad_pro": "05e0f5e5ba279dd68a54ceb6a83cad4173089adef530b9a88c52236fe5bdf9ec"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "5b5c767289a8173e34291931bad4e6695354609e1c6dac6bb7960cd9a7a97133",
+    ".kicad_pro": "05e0f5e5ba279dd68a54ceb6a83cad4173089adef530b9a88c52236fe5bdf9ec"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 27,
+    "pads": 158,
+    "nets": 51,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 83,
+    "input_errors": 7,
+    "input_error_types": {
+     "courtyards_overlap": 7
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+   "level": "tierA",
+   "family": "github:CIDARLAB/Neptune-Hardware",
+   "pool_role": "guard",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__Neptune-Hardware_DataAcquisitionBoard/input.kicad_pcb",
+   "source_url": "https://github.com/CIDARLAB/Neptune-Hardware",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "6cf5b1756e900c498e6a13789222588b6c2c3fa63829621e1c63883b9a2aaec6",
+    ".kicad_pro": "4b5c59b5cfc064d8d7cc2556ba102618cf0884a0de355e54f6a0435a31a74c22"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "6cf5b1756e900c498e6a13789222588b6c2c3fa63829621e1c63883b9a2aaec6",
+    ".kicad_pro": "1c625bea96f7c9ae5fc66ec1c823f8e54f9ba9d0140da26638594b2b21b92127"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "6cf5b1756e900c498e6a13789222588b6c2c3fa63829621e1c63883b9a2aaec6",
+    ".kicad_pro": "1c625bea96f7c9ae5fc66ec1c823f8e54f9ba9d0140da26638594b2b21b92127"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 15,
+    "pads": 58,
+    "nets": 15,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 43,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__NiMH-Charger_NiMH_Charger",
+   "level": "tierA",
+   "family": "github:deefstes/NiMH-Charger",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__NiMH-Charger_NiMH_Charger/input.kicad_pcb",
+   "source_url": "https://github.com/deefstes/NiMH-Charger",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "b3c702fadc485d329f328f9afeccc528ba9dbc6a5d824848580988585d7d9de2",
+    ".kicad_pro": "2d76a2284b2de9abab8e3e91d168ab65a87e3b5783293a5f622de0ca03817859"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "b3c702fadc485d329f328f9afeccc528ba9dbc6a5d824848580988585d7d9de2",
+    ".kicad_pro": "5e4227f4cf546c38da9cf22611b01de159afba517afbd26bcaa556c1cc5cd8b7"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "b3c702fadc485d329f328f9afeccc528ba9dbc6a5d824848580988585d7d9de2",
+    ".kicad_pro": "5e4227f4cf546c38da9cf22611b01de159afba517afbd26bcaa556c1cc5cd8b7"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 24,
+    "pads": 80,
+    "nets": 20,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 45,
+    "input_errors": 2,
+    "input_error_types": {
+     "courtyards_overlap": 2
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "level": "tierC",
+   "family": "github:OpenElectronicsLab/OpenHardwareExG_Shield",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield/input.kicad_pcb",
+   "source_url": "https://github.com/OpenElectronicsLab/OpenHardwareExG_Shield",
+   "license": "unclear",
+   "source_sha256": {
+    ".kicad_pcb": "891fadaaf91c46a6018b19d5cdcdb2984f06249efed15bfb36946d245bd1472a",
+    ".kicad_pro": "dbcc65aeea4a0d75ddc7d4528824ac0183d3f5c826a50025ddd13fcacdaad7c0"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "891fadaaf91c46a6018b19d5cdcdb2984f06249efed15bfb36946d245bd1472a",
+    ".kicad_pro": "3a62031fab0e98b277dad7895d455a97091ffe7e8a5fbc9c9566288241c9d429"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "ba4a38ff57d3fbb3f47c567e901789cf245b990a78ac29adeb20116c124c35f4",
+    ".kicad_pro": "3a62031fab0e98b277dad7895d455a97091ffe7e8a5fbc9c9566288241c9d429"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 4,
+    "footprints": 204,
+    "pads": 546,
+    "nets": 104,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 382,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+   "level": "tierC",
+   "family": "github:OlliL/P8000_WDC_Emulator",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator/input.kicad_pcb",
+   "source_url": "https://github.com/OlliL/P8000_WDC_Emulator",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "2e7eaee67eb8fac48e22091a2a47674b32a7cfd76437058972b8ad4672144f67",
+    ".kicad_pro": "70c438e4582fe5d3f5511adc05a5e8a3529b62a9bc28dada52cb7041f3600d44"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "2e7eaee67eb8fac48e22091a2a47674b32a7cfd76437058972b8ad4672144f67",
+    ".kicad_pro": "9f9c411bd61d8a83fb3848324ce73934cde5ec912d0945928542e6277e5e8db1"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "2e7eaee67eb8fac48e22091a2a47674b32a7cfd76437058972b8ad4672144f67",
+    ".kicad_pro": "9f9c411bd61d8a83fb3848324ce73934cde5ec912d0945928542e6277e5e8db1"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 214,
+    "pads": 500,
+    "nets": 72,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 361,
+    "input_errors": 172,
+    "input_error_types": {
+     "courtyards_overlap": 7,
+     "drill_out_of_range": 163,
+     "solder_mask_bridge": 2
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__PCB_serie_led_strip",
+   "level": "tierA",
+   "family": "github:theopenbar/PCB",
+   "pool_role": "guard",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__PCB_serie_led_strip/input.kicad_pcb",
+   "source_url": "https://github.com/theopenbar/PCB",
+   "license": "GPL-3.0",
+   "source_sha256": {
+    ".kicad_pcb": "fd0181c43e8c8f7f55676374c554b0d1290b5a519453b0fa43fb51b1f3ac002b",
+    ".kicad_pro": "c463597a71cf0fc6d05f5a799c973def2bf08fefe2283be99bff809fea3bc158"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "fd0181c43e8c8f7f55676374c554b0d1290b5a519453b0fa43fb51b1f3ac002b",
+    ".kicad_pro": "62e11af6db8a43281513b3290ff911487c6e00a6b8c310386646d877d22c6e97"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "fd0181c43e8c8f7f55676374c554b0d1290b5a519453b0fa43fb51b1f3ac002b",
+    ".kicad_pro": "62e11af6db8a43281513b3290ff911487c6e00a6b8c310386646d877d22c6e97"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 12,
+    "pads": 22,
+    "nets": 9,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 9,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__RASPMINI_RASPmini",
+   "level": "tierA",
+   "family": "github:zwb800/RASPMINI",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__RASPMINI_RASPmini/input.kicad_pcb",
+   "source_url": "https://github.com/zwb800/RASPMINI",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "7e6133a0cee2438de7fb397feac6e0d35c23ef876c09c04b332ee5507b376d0a",
+    ".kicad_pro": "d00921e661eb351f09ac810bfdaf59c215f336756131179ddf0068f1690d1781"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "7e6133a0cee2438de7fb397feac6e0d35c23ef876c09c04b332ee5507b376d0a",
+    ".kicad_pro": "0d7ee357f9a8f05cb3ecdad1dcdb609a8083e5d31a8441eec999a46ee774637a"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "4585e7893017b2eb228c01e562ede6b6e455d1d5e14ef495b49a25380b72278b",
+    ".kicad_pro": "0d7ee357f9a8f05cb3ecdad1dcdb609a8083e5d31a8441eec999a46ee774637a"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 15,
+    "pads": 92,
+    "nets": 22,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 55,
+    "input_errors": 35,
+    "input_error_types": {
+     "courtyards_overlap": 3,
+     "malformed_courtyard": 32
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+   "level": "tierA",
+   "family": "github:dqmcdonald/SynthDrumTrigger",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__SynthDrumTrigger_Synth_Drum_Trigger/input.kicad_pcb",
+   "source_url": "https://github.com/dqmcdonald/SynthDrumTrigger",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "a839cdacca61779e2c79576577dd0f00c7e886074afe12de6691cca039df11d2",
+    ".kicad_pro": "6f74e1e4b54aa617c200f8d96aca828c02cc842d6c8787e53a57ba7fac897d0d"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "a839cdacca61779e2c79576577dd0f00c7e886074afe12de6691cca039df11d2",
+    ".kicad_pro": "b8f5fe2918c20e85ff6818d543dab2927c2a3488f11038dcf773fca5e0b9a419"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "a839cdacca61779e2c79576577dd0f00c7e886074afe12de6691cca039df11d2",
+    ".kicad_pro": "b8f5fe2918c20e85ff6818d543dab2927c2a3488f11038dcf773fca5e0b9a419"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 31,
+    "pads": 73,
+    "nets": 18,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 51,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__ThinkerShield_ThinkerShield",
+   "level": "tierB",
+   "family": "github:freetronics/ThinkerShield",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__ThinkerShield_ThinkerShield/input.kicad_pcb",
+   "source_url": "https://github.com/freetronics/ThinkerShield",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "70479540edf216ce3db2352cc4ed09fa0013daae72c9a5417334adf581bea6e4",
+    ".kicad_pro": "cf9c3a8c4367b06fa53d11cf07b601073f9de0dd8865cf0e3120a07f3d333e00"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "70479540edf216ce3db2352cc4ed09fa0013daae72c9a5417334adf581bea6e4",
+    ".kicad_pro": "2391e6e53444260e830d435f0f161a3d3192098237f1210d1ccf49db10ba2e8d"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "a8c8a2d15a9af3729fb5ce61302d6ae5306f504d2051c317bcaae34ccc21b5f4",
+    ".kicad_pro": "2391e6e53444260e830d435f0f161a3d3192098237f1210d1ccf49db10ba2e8d"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 48,
+    "pads": 132,
+    "nets": 29,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 75,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__Thremal-Printer_thermal_printer",
+   "level": "tierA",
+   "family": "github:gpthimble/Thremal-Printer",
+   "pool_role": "guard",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__Thremal-Printer_thermal_printer/input.kicad_pcb",
+   "source_url": "https://github.com/gpthimble/Thremal-Printer",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "3ab5e66ba826c7676837ebc7aa0227640d24276e43fe0404a23c18e985d9a652",
+    ".kicad_pro": "4aabc0feddf651b90518a9074a3319762a93636c29c344fb5c60f8bf046b4294"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "3ab5e66ba826c7676837ebc7aa0227640d24276e43fe0404a23c18e985d9a652",
+    ".kicad_pro": "89637e02b7ad993e8ba3a40333c9dccb28de79593b0a375079cd529b64d772f2"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "3ab5e66ba826c7676837ebc7aa0227640d24276e43fe0404a23c18e985d9a652",
+    ".kicad_pro": "89637e02b7ad993e8ba3a40333c9dccb28de79593b0a375079cd529b64d772f2"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 17,
+    "pads": 117,
+    "nets": 26,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 74,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__USBtin_USBtin",
+   "level": "tierB",
+   "family": "github:Villanut0/USBtin",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__USBtin_USBtin/input.kicad_pcb",
+   "source_url": "https://github.com/Villanut0/USBtin",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "3f9c0bfd9395419278fd99b9f1597cd1d416c869aa7659256dfc2ed0b170e612",
+    ".kicad_pro": "c2b3ef2486b00d15e3c98d882a74f8b512bbb95fd0809107d860bc95e641d35d"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "3f9c0bfd9395419278fd99b9f1597cd1d416c869aa7659256dfc2ed0b170e612",
+    ".kicad_pro": "c7f386d11c61c847c41b29e5bf0c93887b99201e8bed1d2b578707ebad5853d9"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "0f4533403e75272d468f6cc68b60f7c5a6c11ca6f3f1d2c46cd2966c9f7485f3",
+    ".kicad_pro": "c7f386d11c61c847c41b29e5bf0c93887b99201e8bed1d2b578707ebad5853d9"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 21,
+    "pads": 87,
+    "nets": 25,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 54,
+    "input_errors": 4,
+    "input_error_types": {
+     "solder_mask_bridge": 4
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__badge2016_Badge_init",
+   "level": "tierD",
+   "family": "github:bornhack/badge2016",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__badge2016_Badge_init/input.kicad_pcb",
+   "source_url": "https://github.com/bornhack/badge2016",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "4bf6e944bc4101484857ad924f8311409c037259066e4c63fe9f66025e0e99c1",
+    ".kicad_pro": "dc74365658aebb56ea4a471f605847f4733b52c4b994564fe55f0ea3a6f8a42d"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "4bf6e944bc4101484857ad924f8311409c037259066e4c63fe9f66025e0e99c1",
+    ".kicad_pro": "cfbfb341e9aab1ef14e5ac0fb819810615c2264c078a77d29d68ba60c467d8b4"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "18ba493b3a538f0a7babfba10e09df1165058dad8dfa44682393a8c140483df4",
+    ".kicad_pro": "cfbfb341e9aab1ef14e5ac0fb819810615c2264c078a77d29d68ba60c467d8b4"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 650,
+    "pads": 668,
+    "nets": 9,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 76,
+    "input_errors": 199,
+    "input_error_types": {
+     "solder_mask_bridge": 199
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__beast-phat_beast-phat",
+   "level": "tierA",
+   "family": "github:balena-io-experimental/beast-phat",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__beast-phat_beast-phat/input.kicad_pcb",
+   "source_url": "https://github.com/balena-io-experimental/beast-phat",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "6f57f15f67bd75d484b2bf07689d969f3e7694294ea7e31b2e4edf758ebaab55",
+    ".kicad_pro": "562a32bbb0c9ef3d646fd78172eedd6bc89b7b6bf482964b28bbe5b492c86f81"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "6f57f15f67bd75d484b2bf07689d969f3e7694294ea7e31b2e4edf758ebaab55",
+    ".kicad_pro": "f55c61be0b57e99194b058a1b2ead992799aebde17f6baf6a1550516c2d4ce75"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "d6ace8476171b91eea3e6ac56cc1b454199ab3ee9fb93f0b22c45eb68f6b6b3e",
+    ".kicad_pro": "f55c61be0b57e99194b058a1b2ead992799aebde17f6baf6a1550516c2d4ce75"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 19,
+    "pads": 84,
+    "nets": 11,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 42,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__bypass_crossmix_bypass_crossmix",
+   "level": "tierB",
+   "family": "github:cosmoproject/bypass_crossmix",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__bypass_crossmix_bypass_crossmix/input.kicad_pcb",
+   "source_url": "https://github.com/cosmoproject/bypass_crossmix",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "8d7b0522595c59f89d7a5f74168ac621b2a9d2c35bfc64e4a68a4dadfce6cb46",
+    ".kicad_pro": "e056fb4a4c3b470855518ecdf47b283d8d607e22e9c88127a1f6aae94a123771"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8d7b0522595c59f89d7a5f74168ac621b2a9d2c35bfc64e4a68a4dadfce6cb46",
+    ".kicad_pro": "50b57d244a35f17adc5f7106b0821245dafd991e19b83f079ae091116d0c2022"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "a263af96c01f77441f2634b7bfda036f9d66710b2a394964fa8ce2d2d252ea54",
+    ".kicad_pro": "50b57d244a35f17adc5f7106b0821245dafd991e19b83f079ae091116d0c2022"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 61,
+    "pads": 166,
+    "nets": 44,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 122,
+    "input_errors": 3,
+    "input_error_types": {
+     "courtyards_overlap": 3
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__cat-trainer_teensy_base_pcb",
+   "level": "tierB",
+   "family": "github:james481/cat-trainer",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__cat-trainer_teensy_base_pcb/input.kicad_pcb",
+   "source_url": "https://github.com/james481/cat-trainer",
+   "license": "BSD-3-Clause-Clear",
+   "source_sha256": {
+    ".kicad_pcb": "8aede758657455b0d335ac8625a234533eda8577da250c4c168d5981fd407dc2",
+    ".kicad_pro": "56bbc67ed3f133e5c146af8e8b6ae804ac750ee923c568a0f2eff8895f84f9f9"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8aede758657455b0d335ac8625a234533eda8577da250c4c168d5981fd407dc2",
+    ".kicad_pro": "3ef1655a4dd4ee9daeebdf3a214ae4b41c69c96848750176ea73599889343400"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "bb5af476caa2c273753c5bcb65c0ae500ad373555137ac75e2422406040bd85a",
+    ".kicad_pro": "3ef1655a4dd4ee9daeebdf3a214ae4b41c69c96848750176ea73599889343400"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 28,
+    "pads": 98,
+    "nets": 26,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 67,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+   "level": "tierA",
+   "family": "github:efosmark/cobwebb-junction-box",
+   "pool_role": "guard",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__cobwebb-junction-box_CobwebbJunctionBox/input.kicad_pcb",
+   "source_url": "https://github.com/efosmark/cobwebb-junction-box",
+   "license": "unclear",
+   "source_sha256": {
+    ".kicad_pcb": "97f1bd76a29b2613beaedc9f78fb34505947c9a3a3256a193352dd280b3f272f",
+    ".kicad_pro": "b1c2f6253bb4cd50636e3534ab3fa872f5ed33a8059c816678fa747c2f91e9be"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "97f1bd76a29b2613beaedc9f78fb34505947c9a3a3256a193352dd280b3f272f",
+    ".kicad_pro": "d97fe102f2e63ca302293a2f76f74cd385ead14e6500516d25bf374e2885e186"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "97f1bd76a29b2613beaedc9f78fb34505947c9a3a3256a193352dd280b3f272f",
+    ".kicad_pro": "d97fe102f2e63ca302293a2f76f74cd385ead14e6500516d25bf374e2885e186"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 8,
+    "pads": 34,
+    "nets": 9,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 20,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__deskbot_breakout",
+   "level": "tierB",
+   "family": "github:superlou/deskbot",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__deskbot_breakout/input.kicad_pcb",
+   "source_url": "https://github.com/superlou/deskbot",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "b55039a6d5675f302956366b43a7f0df83e12d8bbf2d51f8f2fc3eb88d1c2683",
+    ".kicad_pro": "1bbca4627f9b5f8a81ef3e6e5d615545516f36b1e3d63f4771cad03d7bb02862"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "b55039a6d5675f302956366b43a7f0df83e12d8bbf2d51f8f2fc3eb88d1c2683",
+    ".kicad_pro": "77c05f77f5fbcfb86ac6e29d4cb1a9f3ded0fbdca9e304c0b527702271735376"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "b55039a6d5675f302956366b43a7f0df83e12d8bbf2d51f8f2fc3eb88d1c2683",
+    ".kicad_pro": "77c05f77f5fbcfb86ac6e29d4cb1a9f3ded0fbdca9e304c0b527702271735376"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 14,
+    "pads": 77,
+    "nets": 13,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 34,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__esp-leipa_esp-12",
+   "level": "tierA",
+   "family": "github:sisuware/esp-leipa",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__esp-leipa_esp-12/input.kicad_pcb",
+   "source_url": "https://github.com/sisuware/esp-leipa",
+   "license": "MIT",
+   "source_sha256": {
+    ".kicad_pcb": "8796578104aa3134a662d96fda111430c266860b990a12c87042a159f4ac3097",
+    ".kicad_pro": "082184230d73ec6e8daacb68eeadd2517a49fb5832aafc564cd6ba5c2c4fc923"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8796578104aa3134a662d96fda111430c266860b990a12c87042a159f4ac3097",
+    ".kicad_pro": "23d418922d273d058d23da93e7b597f406797b5a0990149dda40526ecdf66f0e"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "8796578104aa3134a662d96fda111430c266860b990a12c87042a159f4ac3097",
+    ".kicad_pro": "23d418922d273d058d23da93e7b597f406797b5a0990149dda40526ecdf66f0e"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 9,
+    "pads": 50,
+    "nets": 16,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 23,
+    "input_errors": 2,
+    "input_error_types": {
+     "malformed_courtyard": 2
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__f.60_keyboard",
+   "level": "tierC",
+   "family": "github:robertcalvert/f.60",
+   "pool_role": "guard",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__f.60_keyboard/input.kicad_pcb",
+   "source_url": "https://github.com/robertcalvert/f.60",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "a734de8a87435b935165655699ab0fe6ea3581d137199d1e5ca10c7b173e9890",
+    ".kicad_pro": "00cb04089f38436850f74971bbd25159eee3329a34cab7edf6b874149a903c76"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "a734de8a87435b935165655699ab0fe6ea3581d137199d1e5ca10c7b173e9890",
+    ".kicad_pro": "29a725d8429dd9610169aa2a99fa72088b4556bfd5ff2c0f8c1109ead1dbb582"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "a734de8a87435b935165655699ab0fe6ea3581d137199d1e5ca10c7b173e9890",
+    ".kicad_pro": "29a725d8429dd9610169aa2a99fa72088b4556bfd5ff2c0f8c1109ead1dbb582"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 129,
+    "pads": 485,
+    "nets": 81,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 186,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+   "level": "tierA",
+   "family": "github:m3h7/hm-mod-rpi-rtc",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc/input.kicad_pcb",
+   "source_url": "https://github.com/m3h7/hm-mod-rpi-rtc",
+   "license": "unclear",
+   "source_sha256": {
+    ".kicad_pcb": "7d2619bf752fa7fd9496b922478e2027709d8d48a65af11b4d51bfebdaf6df8b",
+    ".kicad_pro": "c2216554708abb34bb169502117b169462423d39a07fe6888fd6726e12e509cd"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "7d2619bf752fa7fd9496b922478e2027709d8d48a65af11b4d51bfebdaf6df8b",
+    ".kicad_pro": "47f0143b3c41832f3c7c716dd1b6ba0103b6a2957b40997be29407c9c943f2c8"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "7d2619bf752fa7fd9496b922478e2027709d8d48a65af11b4d51bfebdaf6df8b",
+    ".kicad_pro": "47f0143b3c41832f3c7c716dd1b6ba0103b6a2957b40997be29407c9c943f2c8"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 25,
+    "pads": 67,
+    "nets": 12,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 47,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__karabas-nano_karabas-nano-revB",
+   "level": "tierC",
+   "family": "github:andykarpov/karabas-nano",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__karabas-nano_karabas-nano-revB/input.kicad_pcb",
+   "source_url": "https://github.com/andykarpov/karabas-nano",
+   "license": "WTFPL",
+   "source_sha256": {
+    ".kicad_pcb": "6033e916766803a28a32052255f5290dbf24f3ebbd0df16f3904c81a4f85cb39",
+    ".kicad_pro": "922966288634875081e0e664fa9332f689d3d3508abea9152b4e175ef2b6c1fc"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "6033e916766803a28a32052255f5290dbf24f3ebbd0df16f3904c81a4f85cb39",
+    ".kicad_pro": "c2a26e9360caf8154fa0e619d5235934747e0b9e801a284f09222e2dc01c55cf"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "e35e4b1ae88ca7d61cdc66411a1e74fccf67004a54c19e96e7f4a53a8d5f74c5",
+    ".kicad_pro": "c2a26e9360caf8154fa0e619d5235934747e0b9e801a284f09222e2dc01c55cf"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 147,
+    "pads": 832,
+    "nets": 156,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 613,
+    "input_errors": 200,
+    "input_error_types": {
+     "courtyards_overlap": 1,
+     "solder_mask_bridge": 199
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__kitspace_120-channel-test-board",
+   "level": "tierC",
+   "family": "github:sci-bots/dropbot-120-channel-test-board.kicad",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__kitspace_120-channel-test-board/input.kicad_pcb",
+   "source_url": "https://github.com/sci-bots/dropbot-120-channel-test-board.kicad",
+   "license": "[{'name': 'Creative Commons', 'link': 'https://raw.githubusercontent.com/sci-bots/dropbot-120-channel-test-board.kicad/m",
+   "source_sha256": {
+    ".kicad_pcb": "0aa3bc6ee2df9a151ce64201f918eaace7f77d00d9eadc3dd09f81320897837f",
+    ".kicad_pro": "fc168bdfcbc0274c46ce9ef54ea4155991683eb0cc1e64efc9742f0189859837"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "0aa3bc6ee2df9a151ce64201f918eaace7f77d00d9eadc3dd09f81320897837f",
+    ".kicad_pro": "7d27729845256da2309641e0a7a3962b054d89657fdc47ce965b010f7a779344"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "0aa3bc6ee2df9a151ce64201f918eaace7f77d00d9eadc3dd09f81320897837f",
+    ".kicad_pro": "7d27729845256da2309641e0a7a3962b054d89657fdc47ce965b010f7a779344"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 258,
+    "pads": 378,
+    "nets": 125,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 249,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+   "level": "tierC",
+   "family": "github:balthazar-space/balthazarKeyboard3",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__kitspace_BalthazarKeyboard3-keycaps/input.kicad_pcb",
+   "source_url": "https://github.com/balthazar-space/balthazarKeyboard3",
+   "license": "[{'name': 'CERN', 'link': 'https://raw.githubusercontent.com/balthazar-space/balthazarKeyboard3/main/LICENSE.md'}]",
+   "source_sha256": {
+    ".kicad_pcb": "35adb949fef7cb7f132e4bd2e4091e003cb8f34694ceb4fe96d09554d8f05916",
+    ".kicad_pro": "de51fc46a4d9473a8ed68de5a4492c80327d2678f0b416ea7a2ccb10dda322a1"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "35adb949fef7cb7f132e4bd2e4091e003cb8f34694ceb4fe96d09554d8f05916",
+    ".kicad_pro": "44f811ab14546b119c990ad063afae6287c8ffcb79a5c0772b9facc80cceb21e"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "2ea5d08ab35ccc4a84e85f730dd546b6d125f0f4a5497186a15270b2a57435c3",
+    ".kicad_pro": "44f811ab14546b119c990ad063afae6287c8ffcb79a5c0772b9facc80cceb21e"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 4,
+    "footprints": 199,
+    "pads": 677,
+    "nets": 117,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 317,
+    "input_errors": 2,
+    "input_error_types": {
+     "courtyards_overlap": 2
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__kitspace_Control_20Board",
+   "level": "tierC",
+   "family": "github:nasa-jpl/open-source-rover",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__kitspace_Control_20Board/input.kicad_pcb",
+   "source_url": "https://github.com/nasa-jpl/open-source-rover",
+   "license": "[{'name': 'Apache', 'link': 'https://raw.githubusercontent.com/nasa-jpl/open-source-rover/master/LICENSE.txt'}]",
+   "source_sha256": {
+    ".kicad_pcb": "8b2350684fecdb4fc410e60bb9c20991f091196951082e689edcc950856897ad",
+    ".kicad_pro": "9d1b27603286da065fa3627365d06dc63320fac2e7706b290e09e90f998930a6"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "8b2350684fecdb4fc410e60bb9c20991f091196951082e689edcc950856897ad",
+    ".kicad_pro": "8c8c33492194256dd7b9798ed970bb868c2ebd90450e05a6122199c54cfd7e64"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "7cdad45f559b615e134ab3f22766f9037b7c04fb9902ae01e62995e044821b74",
+    ".kicad_pro": "8c8c33492194256dd7b9798ed970bb868c2ebd90450e05a6122199c54cfd7e64"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 90,
+    "pads": 464,
+    "nets": 82,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 235,
+    "input_errors": 8,
+    "input_error_types": {
+     "courtyards_overlap": 4,
+     "solder_mask_bridge": 4
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__kitspace_PIS",
+   "level": "tierB",
+   "family": "github:nerdyscout/NodeMCU",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__kitspace_PIS/input.kicad_pcb",
+   "source_url": "https://github.com/nerdyscout/NodeMCU",
+   "license": "[{'name': 'Creative Commons', 'link': 'https://raw.githubusercontent.com/nerdyscout/NodeMCU/master/lib/LICENSE.md'}, {'n",
+   "source_sha256": {
+    ".kicad_pcb": "583a6a3929dcbe7b986991a6f3743d45a4e6fd2c5a6ebc095b9a1afac2652f26",
+    ".kicad_pro": "fa08e7b432118ba83bf1a2f7e3c2a66994cc257e6c58e083a0592ae37e1c480e"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "583a6a3929dcbe7b986991a6f3743d45a4e6fd2c5a6ebc095b9a1afac2652f26",
+    ".kicad_pro": "341b8631b68f8f807968c490deb405d1bb8f408aa6ba76c5d5a7c3010ccb200c"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "0847ba36a823633c098d060cf37a39e594b032cd2afb6ee816bae06ea9f5b98f",
+    ".kicad_pro": "341b8631b68f8f807968c490deb405d1bb8f408aa6ba76c5d5a7c3010ccb200c"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 24,
+    "pads": 89,
+    "nets": 19,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 47,
+    "input_errors": 84,
+    "input_error_types": {
+     "courtyards_overlap": 9,
+     "solder_mask_bridge": 75
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__kitspace_PSLab",
+   "level": "tierC",
+   "family": "github:fossasia/pslab-hardware",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__kitspace_PSLab/input.kicad_pcb",
+   "source_url": "https://github.com/fossasia/pslab-hardware",
+   "license": "[{'name': 'Apache', 'link': 'https://raw.githubusercontent.com/fossasia/pslab-hardware/pslab-v6/LICENSE'}]",
+   "source_sha256": {
+    ".kicad_pcb": "c91d7c5f85a3e280bd3b5f8b8bd28e1fcc81829410417d8f3579a987485b5b76",
+    ".kicad_pro": "5dc7632834d6acdc27a424e7247e3b2144ad2bf6f70aa8c79518fd22c06caa37"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "c91d7c5f85a3e280bd3b5f8b8bd28e1fcc81829410417d8f3579a987485b5b76",
+    ".kicad_pro": "3b5cd62a049ee6d8b8d77ff54997f649d1028d630d9e0e36cf4be58d854be6c4"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "c91d7c5f85a3e280bd3b5f8b8bd28e1fcc81829410417d8f3579a987485b5b76",
+    ".kicad_pro": "3b5cd62a049ee6d8b8d77ff54997f649d1028d630d9e0e36cf4be58d854be6c4"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 4,
+    "footprints": 144,
+    "pads": 479,
+    "nets": 114,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 339,
+    "input_errors": 8,
+    "input_error_types": {
+     "courtyards_overlap": 8
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__kitspace_RPi_shield",
+   "level": "tierB",
+   "family": "github:matiasandina/FEDWatcher",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__kitspace_RPi_shield/input.kicad_pcb",
+   "source_url": "https://github.com/matiasandina/FEDWatcher",
+   "license": "[{'name': 'MIT', 'link': 'https://raw.githubusercontent.com/matiasandina/FEDWatcher/main/LICENSE'}]",
+   "source_sha256": {
+    ".kicad_pcb": "f2c6ef84d6d87029223c81330530906016f75147b334f857f1ab1683a4570b5d",
+    ".kicad_pro": "d1b0e6606e80aacaac01871572fab3a991cfce19318332a9ff451767c84277d0"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "f2c6ef84d6d87029223c81330530906016f75147b334f857f1ab1683a4570b5d",
+    ".kicad_pro": "c6a3e689c43b067beb554b722aa4b2c8a25c6226fa0d967f4908774641d72a2b"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "13dd732d7c877e7016cc2a05218015791bb98a3f80010891b56436e89e800720",
+    ".kicad_pro": "c6a3e689c43b067beb554b722aa4b2c8a25c6226fa0d967f4908774641d72a2b"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 7,
+    "pads": 58,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 22,
+    "input_errors": 5,
+    "input_error_types": {
+     "courtyards_overlap": 5
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__kitspace_dropbot-front-panel",
+   "level": "tierB",
+   "family": "github:sci-bots/dropbot-front-panel.kicad",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__kitspace_dropbot-front-panel/input.kicad_pcb",
+   "source_url": "https://github.com/sci-bots/dropbot-front-panel.kicad",
+   "license": "[{'name': 'Creative Commons', 'link': 'https://raw.githubusercontent.com/sci-bots/dropbot-front-panel.kicad/main/LICENSE",
+   "source_sha256": {
+    ".kicad_pcb": "60cce08d76aa0919582c1be5eb86b7728d3cc13521ee988f414ef279755181e2",
+    ".kicad_pro": "64f7fe67505036f665577209fae1c472921b8eaf77cf9e4b675e63b735ac1db1"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "60cce08d76aa0919582c1be5eb86b7728d3cc13521ee988f414ef279755181e2",
+    ".kicad_pro": "8e851260a88afb052db628df300b99a837c275ac1a0b13628d279ddb9ac64f8e"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "60cce08d76aa0919582c1be5eb86b7728d3cc13521ee988f414ef279755181e2",
+    ".kicad_pro": "8e851260a88afb052db628df300b99a837c275ac1a0b13628d279ddb9ac64f8e"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 4,
+    "footprints": 29,
+    "pads": 356,
+    "nets": 139,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 205,
+    "input_errors": 24,
+    "input_error_types": {
+     "courtyards_overlap": 2,
+     "solder_mask_bridge": 22
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__kitspace_flypi",
+   "level": "tierB",
+   "family": "github:amchagas/Flypi",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__kitspace_flypi/input.kicad_pcb",
+   "source_url": "https://github.com/amchagas/Flypi",
+   "license": "[{'name': 'GNU', 'link': 'https://raw.githubusercontent.com/amchagas/Flypi/master/LICENSE'}]",
+   "source_sha256": {
+    ".kicad_pcb": "d2057c3f4eba000f0fb5f863eafec070da0fbaa208a178eb594cc2c6ca6ebcd8",
+    ".kicad_pro": "bab3624d1ef59f6313c83447fc2faebeb9880d09879cabe9545b227296342c5d"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "d2057c3f4eba000f0fb5f863eafec070da0fbaa208a178eb594cc2c6ca6ebcd8",
+    ".kicad_pro": "41864142aad29f4391f3918b4d7cf93f9a8de691a65e7bc80bfcff28ea27f3c5"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "8afff811b0f8c1c1ebe3b171f9a1c1f17206ef1b7d47894abca7809959186f18",
+    ".kicad_pro": "41864142aad29f4391f3918b4d7cf93f9a8de691a65e7bc80bfcff28ea27f3c5"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 53,
+    "pads": 198,
+    "nets": 38,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 114,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__kitspace_led_driver",
+   "level": "tierB",
+   "family": "github:eulerlab/open-visual-stimulator",
+   "pool_role": "guard",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__kitspace_led_driver/input.kicad_pcb",
+   "source_url": "https://github.com/eulerlab/open-visual-stimulator",
+   "license": "[{'name': 'MIT', 'link': 'https://raw.githubusercontent.com/eulerlab/open-visual-stimulator/master/LICENSE'}]",
+   "source_sha256": {
+    ".kicad_pcb": "f19a174c4deda25f92a70658bf9b8982668b041eab4a947ef391f8d25ae0cda4",
+    ".kicad_pro": "af8f6bdc4b1f81914d518aaa8da75a06f098220ed0365423b04796354395382a"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "f19a174c4deda25f92a70658bf9b8982668b041eab4a947ef391f8d25ae0cda4",
+    ".kicad_pro": "262cf2a258eb20c9d75b407c08a8c6063c2cb2a676519bb7ee011cbe5abe7707"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "a79764990efc02c18995851de6aacf9e9a02c2276fc14ee93f790e6f772e59cd",
+    ".kicad_pro": "262cf2a258eb20c9d75b407c08a8c6063c2cb2a676519bb7ee011cbe5abe7707"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 26,
+    "pads": 75,
+    "nets": 14,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 48,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__kitspace_ss_relay",
+   "level": "tierA",
+   "family": "github:eulerlab/open-visual-stimulator",
+   "pool_role": "guard",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__kitspace_ss_relay/input.kicad_pcb",
+   "source_url": "https://github.com/eulerlab/open-visual-stimulator",
+   "license": "[{'name': 'MIT', 'link': 'https://raw.githubusercontent.com/eulerlab/open-visual-stimulator/master/LICENSE'}]",
+   "source_sha256": {
+    ".kicad_pcb": "4218f6c33923e7ab0d61a8740495d94e99fcf1c421cef88bb4f24a9054fd1475",
+    ".kicad_pro": "2a5a9fa916c7aaa4c3ec278343789fcd4af007a6ace84c2d74cf24358228b059"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "4218f6c33923e7ab0d61a8740495d94e99fcf1c421cef88bb4f24a9054fd1475",
+    ".kicad_pro": "184c61f04ca490bd27d47290c93b46ef65666868795fa29a88624c19afee1e5f"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "cc72f8aa1c4eda998296390de1d725851a54c5b8b4d5673235518a9ce400ac8c",
+    ".kicad_pro": "184c61f04ca490bd27d47290c93b46ef65666868795fa29a88624c19afee1e5f"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 36,
+    "pads": 112,
+    "nets": 23,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 81,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__kitspace_trans_switch_volt_amp",
+   "level": "tierA",
+   "family": "github:Sussex-Neuroscience/voltage-amplifier",
+   "pool_role": "guard",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__kitspace_trans_switch_volt_amp/input.kicad_pcb",
+   "source_url": "https://github.com/Sussex-Neuroscience/voltage-amplifier",
+   "license": "[{'name': 'GNU', 'link': 'https://raw.githubusercontent.com/Sussex-Neuroscience/voltage-amplifier/master/LICENSE'}]",
+   "source_sha256": {
+    ".kicad_pcb": "cec7fa431bbb78c9a7d173f92e50226b48463cb8b537454d10ca4037ef526e33",
+    ".kicad_pro": "6c19d45fd80fadd40f211f658ce94240c6c596ced925376af2a385d76b6781e4"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "cec7fa431bbb78c9a7d173f92e50226b48463cb8b537454d10ca4037ef526e33",
+    ".kicad_pro": "3e2b25081f856c0140dd90657b35c84e6111675f7756bbf98106c04579dcf026"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "77610aceaf1c2836a2018231404b2e3413e219aa6fd582cf054e50b9bbc1a75c",
+    ".kicad_pro": "3e2b25081f856c0140dd90657b35c84e6111675f7756bbf98106c04579dcf026"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 20,
+    "pads": 158,
+    "nets": 17,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 36,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__kitspace_tt_nano_HAT_b1",
+   "level": "tierA",
+   "family": "github:vektorious/test_tube_photometer",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__kitspace_tt_nano_HAT_b1/input.kicad_pcb",
+   "source_url": "https://github.com/vektorious/test_tube_photometer",
+   "license": "[{'name': 'Creative Commons', 'link': 'https://raw.githubusercontent.com/vektorious/test_tube_photometer/master/LICENSE.",
+   "source_sha256": {
+    ".kicad_pcb": "a9dcea9387327ca72d87a5daa4790ffb334fbdc7b41069d6265ec21f141f9923",
+    ".kicad_pro": "083f0d27e18c3d45821987bc21c497a055bea2f8e9164cee69c52ea6ed47d983"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "a9dcea9387327ca72d87a5daa4790ffb334fbdc7b41069d6265ec21f141f9923",
+    ".kicad_pro": "3c2d2b47b2461592c4d8f4c31d6c5095f78dea98b1a3d35daf663ac5b22f3431"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "a9dcea9387327ca72d87a5daa4790ffb334fbdc7b41069d6265ec21f141f9923",
+    ".kicad_pro": "3c2d2b47b2461592c4d8f4c31d6c5095f78dea98b1a3d35daf663ac5b22f3431"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 21,
+    "pads": 86,
+    "nets": 24,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 48,
+    "input_errors": 12,
+    "input_error_types": {
+     "courtyards_overlap": 12
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__makerspace-emonth_load_box",
+   "level": "tierA",
+   "family": "github:google/makerspace-emonth",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__makerspace-emonth_load_box/input.kicad_pcb",
+   "source_url": "https://github.com/google/makerspace-emonth",
+   "license": "CC-BY-4.0",
+   "source_sha256": {
+    ".kicad_pcb": "d1c742d84547a6eadf1fcb2a50451005fb9c14990f1ff9acf4268b96ab2a7325",
+    ".kicad_pro": "72f7f357682dc4084e72a6f4dfe9960d6b4add985651ae529bbdf4990274fe95"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "d1c742d84547a6eadf1fcb2a50451005fb9c14990f1ff9acf4268b96ab2a7325",
+    ".kicad_pro": "98876b752639d53cf94f44eb76904bc8b79893717e4ba2d4fa4ec0382d62d391"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "d1c742d84547a6eadf1fcb2a50451005fb9c14990f1ff9acf4268b96ab2a7325",
+    ".kicad_pro": "98876b752639d53cf94f44eb76904bc8b79893717e4ba2d4fa4ec0382d62d391"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 59,
+    "pads": 236,
+    "nets": 41,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 130,
+    "input_errors": 63,
+    "input_error_types": {
+     "courtyards_overlap": 2,
+     "solder_mask_bridge": 61
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__mearm-base-pcb_ServoPCB",
+   "level": "tierA",
+   "family": "github:mimeindustries/mearm-base-pcb",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__mearm-base-pcb_ServoPCB/input.kicad_pcb",
+   "source_url": "https://github.com/mimeindustries/mearm-base-pcb",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "d63f0e6fe4d5d9c3f790fbf474bb3d54271297684ba16ec62831675db5f754f1",
+    ".kicad_pro": "f6a8e22fff0551eff71a75248b61354bff926379932534f87a5429affa44ddcd"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "d63f0e6fe4d5d9c3f790fbf474bb3d54271297684ba16ec62831675db5f754f1",
+    ".kicad_pro": "2cedd85eee3ed1bf17c729f66fe3e36ddd6ff53ad7f4e2016b4e7ab4e77ec4b2"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "7e5d5f070d3cec965808be1c4287214918cc7f734652578b928b31b881ec07fd",
+    ".kicad_pro": "2cedd85eee3ed1bf17c729f66fe3e36ddd6ff53ad7f4e2016b4e7ab4e77ec4b2"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 9,
+    "pads": 20,
+    "nets": 6,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 14,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__mechkeys_isp",
+   "level": "tierA",
+   "family": "github:BalzGuenat/mechkeys",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__mechkeys_isp/input.kicad_pcb",
+   "source_url": "https://github.com/BalzGuenat/mechkeys",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "d6cc887bea8ca6fecdd2e6b6221ececccb4ab2be75bb7a4730d56596510efed4",
+    ".kicad_pro": "031ca75e4e0761c89cde21fdd29c438a6e29a142d6d059576a1315386541e8bc"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "d6cc887bea8ca6fecdd2e6b6221ececccb4ab2be75bb7a4730d56596510efed4",
+    ".kicad_pro": "af7b119827081e7a37f725aee5ac1d68a9372602299ff77832567797826e5112"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "a8fffef7dc69071d6ebf0bea0a94789021657e72e443a436540c7c95321168c0",
+    ".kicad_pro": "af7b119827081e7a37f725aee5ac1d68a9372602299ff77832567797826e5112"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 16,
+    "pads": 45,
+    "nets": 11,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 31,
+    "input_errors": 7,
+    "input_error_types": {
+     "courtyards_overlap": 1,
+     "drill_out_of_range": 6
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__mechkeys_lfk78-jtag",
+   "level": "tierA",
+   "family": "github:BalzGuenat/mechkeys",
+   "pool_role": "guard",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__mechkeys_lfk78-jtag/input.kicad_pcb",
+   "source_url": "https://github.com/BalzGuenat/mechkeys",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "30ac83aa108c1e47bb4f8682d88501808d6b6351728f6e9c1972a3d549cb0f5a",
+    ".kicad_pro": "77a9ac4f2128b962470e7275bd0d6749ddeda313f2a40341894bb5cb97dd5704"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "30ac83aa108c1e47bb4f8682d88501808d6b6351728f6e9c1972a3d549cb0f5a",
+    ".kicad_pro": "4d88a62f9407bb3279dbc681c8621e5929380a51e36bd93a9f60c63d9216c2cc"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "1d65ff0c3e748347da2817ac188426e67142d3cd74da726f26218de7e360d08a",
+    ".kicad_pro": "4d88a62f9407bb3279dbc681c8621e5929380a51e36bd93a9f60c63d9216c2cc"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 2,
+    "pads": 20,
+    "nets": 10,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 10,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__mini-whip_mini-whip",
+   "level": "tierA",
+   "family": "github:vlad-ivanov-name/mini-whip",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__mini-whip_mini-whip/input.kicad_pcb",
+   "source_url": "https://github.com/vlad-ivanov-name/mini-whip",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "978544c24a618d42b272a483d23723a38830337b368b209bfa7b326bf2bf386c",
+    ".kicad_pro": "14a3f4936762d1d36c048d7b9de001590c6aa4b72a3a12d18326d21db2dd2236"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "978544c24a618d42b272a483d23723a38830337b368b209bfa7b326bf2bf386c",
+    ".kicad_pro": "5b325ef502a696dce6611bd89191bc8c2f8eeb0e7c26ed550781a9943883f371"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "ea1d8819c613a56ab1b6fdf624d5b51f0d4b93f99b9fe42c64443ee535795640",
+    ".kicad_pro": "5b325ef502a696dce6611bd89191bc8c2f8eeb0e7c26ed550781a9943883f371"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 17,
+    "pads": 37,
+    "nets": 9,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 28,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__mppt-2420-hc_mppt-2420-hc",
+   "level": "tierC",
+   "family": "github:LibreSolar/mppt-2420-hc",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__mppt-2420-hc_mppt-2420-hc/input.kicad_pcb",
+   "source_url": "https://github.com/LibreSolar/mppt-2420-hc",
+   "license": "unclear",
+   "source_sha256": {
+    ".kicad_pcb": "c0c5eac7b1735fe7baf50538385e5261aa16d2436d5aed955f178eb10b8de6c5",
+    ".kicad_pro": "53daf37b5dc928b7d7e78a918f9da6482d8fe6622729780a19c915da064441c4"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "c0c5eac7b1735fe7baf50538385e5261aa16d2436d5aed955f178eb10b8de6c5",
+    ".kicad_pro": "d954b8c89cb247c2cd0c16bdc6cb482fdcc313f88e32c0b4663e945ecbaee653"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "0962d0e9139c42843f445c33b1603c46e78ee0330a28f4e683367e5bcc1fb749",
+    ".kicad_pro": "d954b8c89cb247c2cd0c16bdc6cb482fdcc313f88e32c0b4663e945ecbaee653"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 4,
+    "footprints": 172,
+    "pads": 440,
+    "nets": 94,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 315,
+    "input_errors": 8,
+    "input_error_types": {
+     "courtyards_overlap": 8
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__nRF24breakoutBoard_nRF24-breakout",
+   "level": "tierA",
+   "family": "github:pilinux/nRF24breakoutBoard",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__nRF24breakoutBoard_nRF24-breakout/input.kicad_pcb",
+   "source_url": "https://github.com/pilinux/nRF24breakoutBoard",
+   "license": "MIT",
+   "source_sha256": {
+    ".kicad_pcb": "6b1a51bb80ccd934d338a307bbce44d4c818b2c0c9741e7463a46a608cabd2d9",
+    ".kicad_pro": "6069f5e398b6c56e8fb1bf6cc7b92f5cc36286a2826abecd77d7ca91687b3263"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "6b1a51bb80ccd934d338a307bbce44d4c818b2c0c9741e7463a46a608cabd2d9",
+    ".kicad_pro": "6de1a0cc1052865848eaf9077f9e0f122890c300eaa11561ee2544bd40192639"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "6b1a51bb80ccd934d338a307bbce44d4c818b2c0c9741e7463a46a608cabd2d9",
+    ".kicad_pro": "6de1a0cc1052865848eaf9077f9e0f122890c300eaa11561ee2544bd40192639"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 3,
+    "pads": 18,
+    "nets": 8,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 10,
+    "input_errors": 1,
+    "input_error_types": {
+     "courtyards_overlap": 1
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+   "level": "tierB",
+   "family": "github:vedderb/nunchuk_rf_hw",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__nunchuk_rf_hw_NunchukRF_V3/input.kicad_pcb",
+   "source_url": "https://github.com/vedderb/nunchuk_rf_hw",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "e1edd1220cc120073f606ef24b61309d9399349d2e6435e156852dc160482d86",
+    ".kicad_pro": "7251b782e78497f3063ce3dd43bf66ac799f55da507198bf1bcb107f02b0561f"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "e1edd1220cc120073f606ef24b61309d9399349d2e6435e156852dc160482d86",
+    ".kicad_pro": "684b6d5de92dcdb62a2c8be9274da9c40d9ab410f5f64adc9ffe17ae5d62e8d7"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "e1edd1220cc120073f606ef24b61309d9399349d2e6435e156852dc160482d86",
+    ".kicad_pro": "684b6d5de92dcdb62a2c8be9274da9c40d9ab410f5f64adc9ffe17ae5d62e8d7"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 44,
+    "pads": 177,
+    "nets": 40,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 102,
+    "input_errors": 4,
+    "input_error_types": {
+     "courtyards_overlap": 4
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+   "level": "tierB",
+   "family": "github:ernesto-g/ponchoeduciaaiot",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__ponchoeduciaaiot_ponchoeduciaaiot/input.kicad_pcb",
+   "source_url": "https://github.com/ernesto-g/ponchoeduciaaiot",
+   "license": "unclear",
+   "source_sha256": {
+    ".kicad_pcb": "d5399bc9411c04df64894b4bf08c67a79dfc3b742b9f0315f25f9aa528532758",
+    ".kicad_pro": "8a99997ddb14177e8907763ede1f4818b28cdee0c7f667c852806bc1c35e9a37"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "d5399bc9411c04df64894b4bf08c67a79dfc3b742b9f0315f25f9aa528532758",
+    ".kicad_pro": "a7aeddc63efb9201e2a67d1a008644015b52aaeb553197f4e2a95896a2921f9a"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "9ea0450185091d00b7bb36cf22c85d2c42b4c9600f40bc85059fcb81e7a94c3b",
+    ".kicad_pro": "a7aeddc63efb9201e2a67d1a008644015b52aaeb553197f4e2a95896a2921f9a"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 43,
+    "pads": 213,
+    "nets": 32,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 115,
+    "input_errors": 36,
+    "input_error_types": {
+     "courtyards_overlap": 3,
+     "solder_mask_bridge": 33
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__prog-cc-100mA_prog-cc-100mA",
+   "level": "tierB",
+   "family": "github:pepaslabs/prog-cc-100mA",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__prog-cc-100mA_prog-cc-100mA/input.kicad_pcb",
+   "source_url": "https://github.com/pepaslabs/prog-cc-100mA",
+   "license": "MIT",
+   "source_sha256": {
+    ".kicad_pcb": "5d3207f4d9980720d1ff45441fde0afb3c401df569b139c103035cc355b1427a",
+    ".kicad_pro": "09c7c5c040d842c60e87f22fa9855a3e6115f7dc7b106b8e8d17b1b5c4191d96"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "5d3207f4d9980720d1ff45441fde0afb3c401df569b139c103035cc355b1427a",
+    ".kicad_pro": "9a0b10cfac0ca3221ab04bb8819c0e27d57046126b3a7ceabea0fc6998acddb3"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "2a74e84a7eb62d5dab1bf80ac529b631327b8d2960b8eba951558da9b1495f70",
+    ".kicad_pro": "9a0b10cfac0ca3221ab04bb8819c0e27d57046126b3a7ceabea0fc6998acddb3"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 40,
+    "pads": 94,
+    "nets": 23,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 66,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__pwm-2420-lus_pwm-2420-lus",
+   "level": "tierB",
+   "family": "github:LibreSolar/pwm-2420-lus",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__pwm-2420-lus_pwm-2420-lus/input.kicad_pcb",
+   "source_url": "https://github.com/LibreSolar/pwm-2420-lus",
+   "license": "CC-BY-SA-4.0",
+   "source_sha256": {
+    ".kicad_pcb": "f467758a12c696f1cdbdec664a6f1b6c52bfc24769170b9cee5556cf110d933c",
+    ".kicad_pro": "c96a8d5946bd3668c39ea972ad0e6fd2decaa0e675a0bc82b539dd95c98962b6"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "f467758a12c696f1cdbdec664a6f1b6c52bfc24769170b9cee5556cf110d933c",
+    ".kicad_pro": "77091b45df82e9f2a955b3c1b7493775aaf37e1fb1eb7528ea726d8b01e8f0f0"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "af90ded727a4c10609c6db01782f4092628871d332b7e1d461384e3f77056a81",
+    ".kicad_pro": "77091b45df82e9f2a955b3c1b7493775aaf37e1fb1eb7528ea726d8b01e8f0f0"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 130,
+    "pads": 416,
+    "nets": 73,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 263,
+    "input_errors": 47,
+    "input_error_types": {
+     "courtyards_overlap": 3,
+     "solder_mask_bridge": 44
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__rotorcontrol_nanomount",
+   "level": "tierA",
+   "family": "github:moho1/rotorcontrol",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__rotorcontrol_nanomount/input.kicad_pcb",
+   "source_url": "https://github.com/moho1/rotorcontrol",
+   "license": "none",
+   "source_sha256": {
+    ".kicad_pcb": "a732e7dadf9813d7985484808b9976b45eed6d5d477a26ea748428b3234a5380",
+    ".kicad_pro": "d4dd16818d7c79022b708c8311a2d3eed31b94e17b31445e8f79efab14715a1e"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "a732e7dadf9813d7985484808b9976b45eed6d5d477a26ea748428b3234a5380",
+    ".kicad_pro": "4741b8e0873b5e519bb9e8ee5ed0aa15d26d576546c5b15be796333033116274"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "6e7487e6624733213f4f373586b14abb75d6297032ed6f71fff13fe7c0dfb091",
+    ".kicad_pro": "4741b8e0873b5e519bb9e8ee5ed0aa15d26d576546c5b15be796333033116274"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 2,
+    "pads": 56,
+    "nets": 17,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 18,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__srambo_1_srambo_1",
+   "level": "tierB",
+   "family": "github:piotr-wiszowaty/srambo_1",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__srambo_1_srambo_1/input.kicad_pcb",
+   "source_url": "https://github.com/piotr-wiszowaty/srambo_1",
+   "license": "GPL-3.0",
+   "source_sha256": {
+    ".kicad_pcb": "ff9265580c4c2a2641d7c23efd130f7f1aec62c457d70da0da7a5276f6474fda",
+    ".kicad_pro": "45a20975cda624cccb9058f5849f89a3f614bee0256c3410d7e2702e09793d94"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "ff9265580c4c2a2641d7c23efd130f7f1aec62c457d70da0da7a5276f6474fda",
+    ".kicad_pro": "9d0c3b47f3e8d2a8db3888e260ef02e92b1c43afb6afd5134743eae0f2323655"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "a7fd6e8e1d672c3fedca02edf5f30ff40e87b726774885240c445b002dc49241",
+    ".kicad_pro": "9d0c3b47f3e8d2a8db3888e260ef02e92b1c43afb6afd5134743eae0f2323655"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 30,
+    "pads": 235,
+    "nets": 86,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 132,
+    "input_errors": 96,
+    "input_error_types": {
+     "solder_mask_bridge": 96
+    },
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__tiny-8088_Computer",
+   "level": "tierC",
+   "family": "github:nkeck720/tiny-8088",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__tiny-8088_Computer/input.kicad_pcb",
+   "source_url": "https://github.com/nkeck720/tiny-8088",
+   "license": "GPL-2.0",
+   "source_sha256": {
+    ".kicad_pcb": "d5ec58b6bf67436a6f474bbf9be579d3ffd984e5f895c928c547fe4df90fae89",
+    ".kicad_pro": "697f32d312a8e8f256b654284da2cb6bb0254e5fea4ef6c29cbd928ef06d840f"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "d5ec58b6bf67436a6f474bbf9be579d3ffd984e5f895c928c547fe4df90fae89",
+    ".kicad_pro": "c9ace3b790faec72eaac9cda1f6cc482286e29c3fab878ecb5d06daacd7ecc0b"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "d5ec58b6bf67436a6f474bbf9be579d3ffd984e5f895c928c547fe4df90fae89",
+    ".kicad_pro": "c9ace3b790faec72eaac9cda1f6cc482286e29c3fab878ecb5d06daacd7ecc0b"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 54,
+    "pads": 459,
+    "nets": 111,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 284,
+    "input_errors": 0,
+    "input_error_types": {},
+    "copper_stripped": 0
+   }
+  },
+  {
+   "id": "pcbench__wavegen_waveform-generator",
+   "level": "tierB",
+   "family": "github:Fifty-Nine/wavegen",
+   "pool_role": "informative",
+   "source": "/home/advait/pcb-sandbox/data/boards/pcbench__wavegen_waveform-generator/input.kicad_pcb",
+   "source_url": "https://github.com/Fifty-Nine/wavegen",
+   "license": "unclear",
+   "source_sha256": {
+    ".kicad_pcb": "79dab56d709811879f03c7b98a877fad0758c2059e2d0129f650fa04ef04fcd8",
+    ".kicad_pro": "da44000f3385c9744e2e0e0983fd0152e141e77d5fd2865a7f513c4614a4a864"
+   },
+   "reference_sha256": {
+    ".kicad_pcb": "79dab56d709811879f03c7b98a877fad0758c2059e2d0129f650fa04ef04fcd8",
+    ".kicad_pro": "a6eb0f28f65e72c581e68d1d2be24ac3b89f4d2e0d57d913f375a56c1c3babbe"
+   },
+   "input_sha256": {
+    ".kicad_pcb": "0142894a0260da0818e28ffec082ae5c8d6219c83da2effc692fe3af3d992ce6",
+    ".kicad_pro": "a6eb0f28f65e72c581e68d1d2be24ac3b89f4d2e0d57d913f375a56c1c3babbe"
+   },
+   "reference": false,
+   "stats": {
+    "copper_layers": 2,
+    "footprints": 57,
+    "pads": 215,
+    "nets": 46,
+    "zones": 0,
+    "teardrops_removed": 0,
+    "required": 146,
+    "input_errors": 10,
+    "input_error_types": {
+     "courtyards_overlap": 10
+    },
+    "copper_stripped": 0
+   }
+  }
+ ]
+}

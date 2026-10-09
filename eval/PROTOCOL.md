@@ -56,9 +56,10 @@ If not, no report is issued, all promotions stop, and the referee files a bead a
   router which itself loads and saves with KiCad does not fail T0 on KiCad's own rewrites. Every run rebuilds
   or verifies the cases and stops on any hash mismatch. A manifest is frozen once used in a report; a new or
   changed manifest is announced by RFC with its sha256. Selection rule per manifest (in its `selection` field):
-  inputs whose stripped board has 0 DRC errors under `metrics.POLICY`, no test-set board, no family split
-  across suites. Smoke for every candidate (it may only reject), dev for promotion decisions. The test suite is
-  run by the human only.
+  inputs whose stripped board has 0 DRC errors under `metrics.POLICY` (dev-v2: or only errors of the fixed
+  footprint/pad types below), no test-set board, no family split across suites. Smoke for every candidate (it
+  may only reject), dev-v2 for promotion decisions, dev-v1 as a regression guard (below). The hidden test is
+  run only through tools/holdout (§10).
 - Suites of e4 (the e2 manifests, unchanged and frozen; their own `evaluator` field names the release that
   froze them; budget 300 s/board, 3 seeds if the router is stochastic, same for both sides):
   smoke-v1 = eval/suites/smoke.json (sha256 cd725e12eca2c9f453d8c64cc3417a3e4eacd73ca9dbe90df16c81263d3d69ad;
@@ -67,6 +68,26 @@ If not, no report is issued, all promotions stop, and the referee files a bead a
   boards from 4 repos; selection rule and build in the eval/suites/make_dev.py docstring). dev-v1 sources are
   the builder's git-ignored data/boards/<id>/ files, named by absolute path in the manifest and checked by
   sha256 on every run: a changed or missing source stops the run (fail closed). Limits: §9.
+- e5 adds dev-v2 = eval/suites/dev-v2.json (sha256
+  2dd54ac0be911f03f8731fbda84b566bf33c6cc03094a36bd39cdab271cb2478; built by eval/suites/make_dev2.py, selection
+  and build in its docstring): 56 real boards from 54 author repositories (family `github:<owner>/<repo>`; tiers
+  A 22, B 18, C 14, D 2; 10 marked `pool_role: guard` by the builder, informational) out of the 64 of the
+  builder's list data/manifests/dev-v2.json (pcb-c6x), taken from the approved dev pool ~/pcb-data/pcbench. The
+  sources are unrouted (the pool has no routed copper), so every board has `"reference": false`: no copy check
+  and no reference tiers on dev-v2. 8 boards are excluded for `invalid_outline` (KiCad cannot check copper
+  against a broken edge). 31 kept boards carry input DRC errors of the fixed types `courtyards_overlap`,
+  `malformed_courtyard`, `solder_mask_bridge`, `drill_out_of_range` (make_dev2.FIXED_INPUT_ERRORS), recorded
+  per board in `stats.input_errors` / `stats.input_error_types`: on the stripped input they name only pads and
+  footprints (checked on all 31: runs/referee/e5/check_dev2_input_errors.py), which T0 keeps identical and
+  legal completion never prunes, so they add the same count to T3 on both sides of a comparison; T3 includes
+  them and `clean_pass` is out of reach on those boards for every router.
+- Suite roles under e5 (`run_suite.SUITE_ROLES`, recorded as `suite_role` in every run's meta): dev-v2 is the
+  dev suite, the only one on which §6 may promote, and the suite of line_gain verdicts (program.md "Real boards
+  decide"; all its boards are real). dev-v1 keeps its frozen manifest (role "dev" inside it) but runs with
+  role `guard`: like smoke it may reject or be inconclusive, never promote. Its 90 synthetic boards are the
+  synthetic group of the Gain rules: a version whose dev-v1 synthetic mean T2 falls by more than the e5
+  synthetic noise floor is never a gain; its 7 GitHub boards are reported, and do not decide. A promotion
+  needs promote on dev-v2 and no reject on smoke-v1 or dev-v1.
 - Candidate spec (JSON): `{id, command: [... "{input}" "{output}" "{budget_s}" "{seed}" ...], seeds, cwd}`.
   The harness copies the frozen input and its project files to runs/eval/<id>/<suite>/<board>/s<seed>/, runs the
   command in its own process group with the manifest's wall-clock budget per board (`budget.wall_s_per_board`,
@@ -135,6 +156,11 @@ GitHub (4 repos; L2 4, L3 2, L4 1), so the bootstrap over boards, and with it a 
 planted synthetic boards. Its sources are not tracked in git: if the builder regenerates or deletes one, every
 dev run fails closed until the source is restored (referee restore copy: runs/referee/dev-v1-sources/, with a
 sha256 list).
+dev-v2: no reference solution exists, so a router that reproduced the original routing could not be caught by the
+copy check (the original copper is not in the pool files agents read); 31 of 56 boards can never pass clean, so
+the "2 or more real boards become clean" gain and §6 condition 4 rest on the other 25; tier D has 2 boards.
+Its sources are builder-owned git-ignored files under data/boards/pcbench__*/ (checked like dev-v1's; referee
+restore copy: runs/referee/dev-v2-sources/, with a sha256 list).
 
 ## 10. The hidden test (eval/holdout.py, tools/holdout)
 program.md "The hidden test": about 200 real boards (~/pcb-data/holdout) that no agent reads. Only the referee runs
