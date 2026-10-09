@@ -28,6 +28,7 @@ MARGIN = 0.15          # mm beyond the via radius kept inside both fills
 MAX_TRIES = 12
 SEPARATION = 2.0       # mm: no candidate closer than this to a via already tried or present for the net
 POLE_TOL = 0.05
+BATCH = True  # v20 (pcb-lhd)
 
 
 def zone_pairs(report: dict) -> list[tuple[str, str, str]]:
@@ -100,19 +101,189 @@ def _add_via(text: str, x: float, y: float, size: float, drill: float, net_id: s
     return text[:cut] + v + text[cut:]
 
 
+BATCH_CAP = 40
+PAD_REACH = 4.0        # mm: longest pad-to-fill track a batch adds
+_LAYER = {"top_copper": "F.Cu", "bottom_copper": "B.Cu"}
+_PADITEM = re.compile(r"^(PTH|SMD|NPTH)? ?[Pp]ad ")
+_UUID_ITEM = re.compile(r"\(uuid \"([^\"]+)\"\)")
+
+
+def batch_keep(before: tuple, after: tuple) -> bool:
+    """Batch gate: same rule as keep_via on the net gate score (unconnected must drop, shorts/errors must not rise)."""
+    return keep_via(before, after)
+
+
+def pad_zone_pairs(report: dict) -> list[dict]:
+    """Unconnected pairs of (through-hole pad, zone fragment) of one net: {net, pad:(x,y), layer}. SMD pads are
+    skipped (their copper layer is not in the report)."""
+    out = []
+    for u in report.get("unconnected_items") or []:
+        its = u.get("items", [])
+        if len(its) != 2:
+            continue
+        z = [i for i in its if (i.get("description") or "").startswith("Zone")]
+        pd = [i for i in its if (i.get("description") or "").startswith("PTH pad")]
+        if len(z) != 1 or len(pd) != 1:
+            continue
+        zm = _ZONE_ITEM.search(z[0]["description"])
+        pm = re.search(r"\[([^\]]*)\]", pd[0]["description"])
+        if not zm or not pm or zm.group(1) != pm.group(1) or "pos" not in pd[0]:
+            continue
+        out.append({"net": zm.group(1), "pad": (pd[0]["pos"]["x"], pd[0]["pos"]["y"]),
+                    "layer": _LAYER.get(zm.group(2), zm.group(2)),
+                    "zone": (z[0]["pos"]["x"], z[0]["pos"]["y"]) if "pos" in z[0] else None})
+    return out
+
+
+def _add_track(text: str, a, b, width: float, layer: str, net_id: str) -> tuple[str, str]:
+    u = str(uuid.uuid4())
+    s = (f'\t(segment\n\t\t(start {a[0]:.4f} {a[1]:.4f})\n\t\t(end {b[0]:.4f} {b[1]:.4f})\n\t\t(width {width})\n'
+         f'\t\t(layer "{layer}")\n\t\t(net {net_id})\n\t\t(uuid "{u}")\n\t)\n')
+    cut = text.rstrip().rfind(")")
+    return text[:cut] + s + text[cut:], u
+
+
+def pad_track(f: dict[str, list[Polygon]], layer: str, pad, width: float, zone=None):
+    """Shortest straight segment from `pad` to the nearest fill polygon of `layer`, ending `width/2 + MARGIN` inside
+    it; None when the fill is farther than PAD_REACH or the pad already lies inside the fill."""
+    from shapely.ops import nearest_points
+    polys = f.get(layer) or []
+    if not polys:
+        return None
+    pt = Point(pad)
+    if zone is not None:   # only the fragment the report names (the one nearest its position)
+        zp = Point(zone)
+        polys = [min(polys, key=lambda g: g.distance(zp))]
+    inner = [g.buffer(-(width / 2 + MARGIN)) for g in polys]
+    inner = [g for g in inner if not g.is_empty]
+    if not inner:
+        return None
+    tgt = unary_union(inner)
+    if tgt.distance(pt) > PAD_REACH or tgt.contains(pt):
+        return None
+    q = nearest_points(tgt, pt)[0]
+    return (q.x, q.y)
+
+
+def netclass_width(pro_path, minima: dict) -> float:
+    """Default netclass track width from the .kicad_pro, never below the board minimum."""
+    import json
+    try:
+        cl = json.loads(Path(pro_path).read_text())["net_settings"]["classes"]
+        w = float(next(c for c in cl if c.get("name") == "Default")["track_width"])
+    except (OSError, ValueError, KeyError, StopIteration, TypeError):
+        w = 0.0
+    return max(w, minima.get("min_track_width", 0), 0.1)
+
+
+def _score_report(path, input_board, work) -> tuple[tuple, dict]:
+    r = drc.run(path, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
+    if r["unconnected"] >= metrics.UNCONNECTED_CAP:
+        return reroute._score(path, input_board, work), r["report"]
+    return reroute.gate_score(r, r["unconnected"]), r["report"]
+
+
+def _drop(text: str, ids: set[str]) -> str:
+    """Remove the top-level (via ...) / (segment ...) blocks whose uuid is in `ids`."""
+    out, i = [], 0
+    for m in re.finditer(r"\n\t\((via|segment)\b", text):
+        s = m.start() + 1
+        e = text.find("\n\t)\n", s)
+        if e < 0:
+            continue
+        e += 4
+        mu = _UUID_ITEM.search(text, s, e)
+        if mu and mu.group(1) in ids:
+            out.append(text[i:s])
+            i = e + 1
+    out.append(text[i:])
+    return "".join(out)
+
+
+def batch(out, input_board, rep: dict, best: tuple, deadline: float, work: Path) -> dict:
+    """v20 (pcb-lhd): add a via per zone-zone pair and a track per pad-zone pair at once, refill, score; drop the
+    added items that DRC names in an error, refill, score again. Edits `out` only when batch_keep holds."""
+    out, input_board = Path(out), Path(input_board)
+    info = {"added": 0, "dropped": 0, "kept": False}
+    text = out.read_text()
+    minima = keepout.board_minima(input_board.with_suffix(".kicad_pro"))
+    size, drill = via_spec(text, minima)
+    width = netclass_width(input_board.with_suffix(".kicad_pro"), minima)
+    allf = fills(text)
+    ids: set[str] = set()
+    present = [(float(a), float(b)) for a, b in re.findall(r"\(via\s*\(at ([-\d.]+) ([-\d.]+)\)", text)]
+    net_id = {m.group(2): m.group(1) for m in re.finditer(r"\(zone\s*\(net (\d+)\)\s*\(net_name \"([^\"]*)\"\)", text)}
+    need = Counter(n for n, _, _ in zone_pairs(rep))
+    for net, k in need.items():
+        if net not in allf or net not in net_id:
+            continue
+        for (x, y, _r) in candidates(allf[net], size / 2 + MARGIN, present)[:k]:
+            if info["added"] >= BATCH_CAP:
+                break
+            before = len(text)
+            text = _add_via(text, x, y, size, drill, net_id[net])
+            ids.add(_UUID_ITEM.findall(text[before - 1:])[-1])
+            present.append((x, y))
+            info["added"] += 1
+    for pz in pad_zone_pairs(rep):
+        if info["added"] >= BATCH_CAP or pz["net"] not in allf or pz["net"] not in net_id:
+            continue
+        q = pad_track(allf[pz["net"]], pz["layer"], pz["pad"], width, pz.get("zone"))
+        if q:
+            text, u = _add_track(text, pz["pad"], q, width, pz["layer"], net_id[pz["net"]])
+            ids.add(u)
+            info["added"] += 1
+    if not ids:
+        return info
+    cand = out.with_name(out.stem + "-batch.kicad_pcb")
+    try:
+        cand.write_text(text)
+        kicad_py.run("refill", cand, cand)
+        sc, report = _score_report(cand, input_board, work)
+        bad = {u for e in (report.get("violations") or []) for i in e.get("items", []) for u in [i.get("uuid")] if u in ids}
+        info["score_all"] = sc
+        if bad:
+            cand.write_text(_drop(cand.read_text(), bad))
+            kicad_py.run("refill", cand, cand)
+            sc2, _ = _score_report(cand, input_board, work)
+            info["dropped"] = len(bad)
+            if batch_keep(best, sc2) or not batch_keep(best, sc):
+                sc = sc2
+            else:
+                cand.write_text(text)   # the full batch scored better than the pruned one
+                kicad_py.run("refill", cand, cand)
+        info["score"] = sc
+        if batch_keep(best, sc):
+            cand.replace(out)
+            info["kept"] = True
+    except (kicad_py.KicadPyError, drc.DRCError, OSError) as e:
+        info["error"] = str(e)[:120]
+    cand.unlink(missing_ok=True)
+    return info
+
+
 def stitch(out, input_board, deadline: float, work: Path | None = None) -> dict:
     """Edit `out` in place. `deadline` is a time.monotonic() limit. Returns {zone_pairs, tried, added, before, after}."""
     out, input_board = Path(out), Path(input_board)
     work = work or out.parent
+    t_start = time.monotonic()
     r0 = drc.run(out, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
     best = reroute._score(out, input_board, work)
+    t_round = time.monotonic() - t_start + 3.0   # one DRC + score plus a refill allowance
     info = {"zone_pairs": len(zone_pairs(r0["report"])), "tried": 0, "added": 0, "before": best[1], "vias": []}
-    if not info["zone_pairs"]:
+    if not info["zone_pairs"] and not (BATCH and pad_zone_pairs(r0["report"])):
         info["after"] = best[1]
         return info
     minima = keepout.board_minima(input_board.with_suffix(".kicad_pro"))
     cand = out.with_name(out.stem + "-stitch.kicad_pcb")
     rep = r0["report"]
+    # v20: one batch first, when two refill+score rounds fit in the time left (a round costs about as much as t_round)
+    if BATCH and time.monotonic() + 3 * t_round < deadline:
+        b = batch(out, input_board, rep, best, deadline, work)
+        info["batch"] = b
+        if b["kept"]:
+            best = b["score"]
+            rep = drc.run(out, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)["report"]
     failed: dict[str, list[tuple[float, float]]] = {}
     last = 0.0  # 1.5 x the duration of the latest trial: no trial starts that would overrun the deadline
     while info["tried"] < MAX_TRIES and zone_pairs(rep):
