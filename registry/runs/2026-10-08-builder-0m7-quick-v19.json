@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-08-builder-0m7-quick-v19",
+  "role": "builder",
+  "task": "pcb-0m7",
+  "hypothesis": "10 boards run in parallel on 16 cores with a 200 s budget make a quick suite that finishes in about 5 minutes and still separates unclean from clean boards",
+  "commit": "682532e",
+  "config": {"router": "fr-keepout v19", "budget_s": 200, "cores": "8-15,24-31", "parallel": 10},
+  "dataset": "data/manifests/quick.json",
+  "seeds": [0],
+  "budget": {"wall_s": 300, "gpu_h": 0},
+  "used": {"wall_s": 251, "gpu_h": 0},
+  "outputs": ["scripts/quick.sh", "scripts/quick_run.py", "data/manifests/quick.json", "runs/builder/quick/v19/results.jsonl"],
+  "informational_metrics": {"total_wall_s": 251.4, "clean": 3, "n": 10, "note": "budget 200 s, not the 300 s of the e3 numbers: big boards T2 is lower (120-channel .46 vs .51, Aleste .38 vs .58)"},
+  "status": "done"
+}

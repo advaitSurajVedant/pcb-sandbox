@@ -9,9 +9,9 @@ Champion: fr-keepout v16 (20c48ec). Before v19 can be promoted it needs an e4 de
 hidden test "not worse".
 Method lines (methods.md): fr-keepout active (counts 0, W 11, best = its next e4-scored version), own-router
 exploring, the rest queued. No noise floor yet, so no line can plateau.
-e4 code is done (pcb-ni9); no RELEASES line yet. pcb-0te step 1 (eval/holdout.py + 7 tests) is committed, but the
-referee hit the 80-turn cap without a handoff; step 2 (plumbing) is next, then pcb-jga. pcb-c6x closed: dev-v2 = 64
-real boards (A26 B22 C14 D2), freeze and release request in pcb-60c. Deferred: pcb-9fk. No ledger status change.
+e4 code done (pcb-ni9), no RELEASES line yet. Hidden-test harness done (pcb-0te: plumbing yes, 3 boards, 0 of 4
+monthly runs used). Quick suite done (pcb-0m7: 10 boards, 251 s, 200 s/board). Next: pcb-jga. No ledger change.
+dev-v2 = 64 real boards; e5 (dev-v2 + integrity key + FR 2.5.0) is pcb-60c, after the e4 publishes.
 
 ## Results (referee)
 e3 (reference only since e4 was accepted; no e4 rows yet):
@@ -31,10 +31,10 @@ e2 (reference only): Freerouting 2.4.1 dev-v1: mean T2 .9833, clean .897, mean T
   mean T2 .7337, clean 3/14, mean T3 62.43. null-router: T2 0.
 
 ## Risks
-- Until the e4 RELEASES line exists (pcb-jga step 1), every new score is informational. An eval/ edit after it
-  needs a new release (e5), so pcb-14j's adapter options must go in with pcb-0te.
-- The e4 tree will include the hidden-test harness. It is score-neutral but not in the accepted RFC text. The
-  human can object at the release report.
+- Until the e4 RELEASES line exists (pcb-jga step 1), every new score is informational. Any eval/ edit after it
+  needs e5 (FR 2.5.0's adapter is in e5, pcb-60c).
+- The e4 tree includes the hidden-test harness (eval/holdout.py). It is score-neutral but not in the accepted RFC
+  text. The human can object at the release report. Quick runs (200 s) don't compare with dev scores (300 s).
 - dev-v1 is saturated (v19 clean 96/97), so it has no headroom until dev-v2 is official (e5). T3 counts input
   errors too (metrics.py reports input_errors but doesn't subtract them).
 - Smoke has headroom (T2 .9095) but can only reject. Promotes need a dev T2 win, and only bms-c1 is left.
@@ -47,14 +47,14 @@ e2 (reference only): Freerouting 2.4.1 dev-v1: mean T2 .9833, clean .897, mean T
 - Zone fills: DRC runs on stored fills without a refill (A/A draft: bms-c1 +2.7% area). bms-c1 uses 263-273 of
   300 s. One runner slot; a busy slot exits 75. Seeds are inert.
 
-## Next (REVIEW c20261008-204437; PLAN redoes this)
-- [referee] pcb-0te step 2 (plumbing on 73e57ee; recovery note in the bead), then pcb-jga (RELEASES line, one e4
-  job for v16 dev+smoke and v19 dev, rule A, "promote pending hidden test"), pcb-2mc (e4 floor), pcb-nig,
-  pcb-60c (dev-v2 freeze + e5 request: suite, integrity key, FR 2.5.0 adapter; pcb-14j follows it), pcb-j7g.
-- [builder] pcb-0m7 (quick suite) -> [fr-keepout] pcb-lhd (v20, bms-c1 stitching) -> pcb-qnx (portfolio, dev-v2
-  gain test, covers 4_digit no-result) -> pcb-dp5 -> pcb-h9a. Gain bar: real mean +max(floor, .005).
-- [own-router] it gets its first block of 2 builder steps after fr-keepout's first 2-6 method steps (Shares). The
-  lead writes that bead when pcb-lhd closes.
-- Lead: write the e4 floor and v19's e4 best into the ledger once they are published, then the hidden-test task
-  for v19. PLAN: fold the e5 scope (dev-v2, integrity key, FR 2.5.0) into pcb-60c; the Referee files the request.
-- [human] Decide RFC pcb-ywy (lead turn cap 40 -> 60). Later: the dev-v2 release RFC (e5).
+## Next (REVIEW c20261008-214740)
+- [referee] pcb-jga (RELEASES line, one e4 job for v16 dev+smoke and v19 dev, rule A, "promote pending hidden
+  test"), then the hidden test for v19 (playbook run-hidden-test), pcb-2mc (e4 floor), pcb-nig (loss breakdown:
+  smoke + quick v19 rows), pcb-60c (e5 = dev-v2, dup-uuid key, FR 2.5.0; release RFC), pcb-14j (2.5.0, dev-v2).
+- [builder] [fr-keepout] pcb-lhd (v20, bms-c1 stitching; screen on the quick suite) -> pcb-qnx (portfolio,
+  dev-v2 gain test) -> pcb-dp5 -> pcb-h9a. Gain bar: real mean +max(floor, .005).
+- [own-router] first block of 2 builder steps after fr-keepout's first 2-6 method steps (Shares); the lead
+  writes that bead when pcb-lhd closes.
+- Lead: put the e4 floor and v19's e4 best in the ledger once published, then the hidden-test task for v19.
+- [human] Decide RFC pcb-ywy (lead turn cap 40 -> 60) and RFC pcb-z3t (one Freerouting settings folder per
+  version, before pcb-14j). Later: the e5 release RFC from pcb-60c.

@@ -1,0 +1,18 @@
+{
+ "name": "quick",
+ "purpose": "5-minute screening suite (pcb-0m7). Informational only; the Referee's full run is the result.",
+ "budget_s": 200,
+ "cores": "8-15,24-31",
+ "boards": [
+  {"id": "pcbench__kitspace_120-channel-test-board", "src": "dev-v2", "why": "big time-bound loss (T2 .514)"},
+  {"id": "pcbench__Aleste-520EX_aleste", "src": "dev-v2", "why": "big time-bound loss (T2 .582)"},
+  {"id": "pcbench__mearm-base-pcb_ServoPCB", "src": "dev-v2", "why": "fast unclean (T2 .643, 40 s)"},
+  {"id": "pcbench__kitspace_RPi_shield", "src": "dev-v2", "why": "fast unclean (T2 .955, 16 s)"},
+  {"id": "pcbench__kitspace_PSLab", "src": "dev-v2", "why": "plain Freerouting beats v19 (portfolio pcb-qnx)"},
+  {"id": "pcbench__wavegen_waveform-generator", "src": "dev-v2", "why": "plain Freerouting beats v19 (portfolio pcb-qnx)"},
+  {"id": "LibreSolar__bms-c1__bms-c1__6e9938", "src": "dev-v1", "why": "only unclean dev-v1 board (57 unconnected, 263 s)"},
+  {"id": "synth-L2-1", "src": "dev-v1", "why": "synthetic that needs the fallback pass"},
+  {"id": "pcbench__Thremal-Printer_thermal_printer", "src": "dev-v2", "why": "easy guard (clean, 10 s)"},
+  {"id": "pcbench__kitspace_ss_relay", "src": "dev-v2", "why": "easy guard"}
+ ]
+}
