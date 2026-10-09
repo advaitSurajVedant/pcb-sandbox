@@ -63,6 +63,11 @@ metadata:
   itself.
 - tools/gpu-run only starts router/ or eval/ scripts whose trees match the step's base commit: code or manifests
   written in a step can run detached only from the next cycle. Stage tasks: write+commit, then a run task.
+  (Missed again in pcb-512 step 2, c112506: the spec said "write route_refs.py and launch it", and the launch
+  failed with exit 65.) Before a launch, check the script runs boards in parallel: a sequential job over 50+ boards
+  holds the only slot for hours.
+  A referee step that hits the turn cap leaves no note: in REVIEW, rebuild its state from `git show --stat` and
+  runs/logs tails and append that to the bead.
   gpu-run has one job slot (PCB_MAX_GPU_JOBS=1), so detached runs from all roles queue behind each other. Plan
   them in priority order, one launch per cycle. The upside is that time-bounded runs don't compete for CPU.
   A job runs from the LIVE main tree (it is not a snapshot), so specs must forbid router/ and eval/ edits until
