@@ -81,10 +81,11 @@ if [ "$gpu_amd" = 1 ]; then
     gfx="$gfx $(printf 'gfx%d%x%x' $((t / 10000)) $((t / 100 % 100)) $((t % 100)))"
   done
   [ -n "$gfx" ] && printf '  info  ROCm target(s):%s (two targets usually means a CPU iGPU plus your card; see START_HERE.md §9)\n' "$gfx"
-  printf '  info  ROCm/PyTorch is only needed from the learning milestone on (START_HERE.md §9)\n'
+  if grep -qE '^[[:space:]]*"torch' pyproject.toml 2>/dev/null; then ok "PyTorch is in the project (GPU jobs: tools/gpu-run <name> uv run python ...)"
+  else note "PyTorch isn't in the project yet: bash run.sh adds it (approved; START_HERE.md §9)"; fi
 elif [ "$gpu_nv" = 1 ]; then
   if have nvidia-smi; then ok "$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader 2>/dev/null | head -n1)"; else note "NVIDIA GPU but no nvidia-smi: install the NVIDIA driver"; fi
-else note "no AMD or NVIDIA GPU detected (only needed from the learning milestone on)"; fi
+else note "no AMD or NVIDIA GPU detected (the agents' GPU jobs, the predictor first, need one)"; fi
 
 echo "== memory and context tools"
 if have bd; then ok "$(bd --version 2>/dev/null | head -n1)"; else bad "beads (bd) missing (START_HERE.md §2.2)"; fi
