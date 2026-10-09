@@ -242,3 +242,7 @@ metadata:
 
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
+
+- Lead own turn cap ~40: PLAN c20261008-192222 hit error_max_turns at 41 (work landed, commit says "no summary").
+  In Bash use absolute paths (cd + relative jq/head needs approval; no process substitution). Batch reads.
+**Why:** a capped PLAN can lose its handoff. **How to apply:** PLAN/REVIEW under 30 tool calls; parallelize reads.

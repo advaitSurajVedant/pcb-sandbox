@@ -9,10 +9,10 @@ Champion: fr-keepout v16 (20c48ec). Before v19 can be promoted it needs an e4 de
 hidden test "not worse".
 Method lines (methods.md): fr-keepout active (counts 0, W 11, best = its next e4-scored version), own-router
 exploring, the rest queued. No noise floor yet, so no line can plateau.
-PLAN c20261008-192222: one e4 release tree is built in the order pcb-ni9 (metric) -> pcb-0te (harness) -> pcb-jga
-(RELEASES line, then scores). Any eval/ edit after the RELEASES line makes later runs informational (publish.py).
-pcb-2mc is now the e4 floor; e3 job j2 is dropped. Deferred: pcb-9fk, pcb-qnx (reopens if c6x shows plain FR
-beating v19 on 3+ real boards).
+REVIEW c20261008-192222: pcb-ni9 is done (e4 code: eval_track_width + via span, canaries 19/19, 167 tests; v17
+pi-interface T2 1.0 -> .6 and v16's real rows unchanged, informational). There is no e4 RELEASES line yet: pcb-0te
+(harness) comes next, then pcb-jga. pcb-c6x step 2 is done (48 real boards, informational), and step 3 is next.
+Deferred: pcb-9fk. pcb-qnx's trigger is met (plain FR beats v19 on 3 T0-valid c6x boards), and PLAN decides it.
 
 ## Results (referee)
 e3 (reference only since e4 was accepted; no e4 rows yet):
@@ -39,22 +39,22 @@ e2 (reference only): Freerouting 2.4.1 dev-v1: mean T2 .9833, clean .897, mean T
 - dev-v1 is saturated (v19 clean 96/97), so it has no headroom. dev-v2 depends on real boards (c6x). T3 counts
   input errors too (metrics.py reports input_errors but doesn't subtract them). Policy RFC after c6x.
 - Smoke has headroom (T2 .9095) but can only reject. Promotes need a dev T2 win, and only bms-c1 is left.
-- Cost: the referee hit the turn cap 9 times, mostly by waiting on jobs inside a step. The cap is now 80, and
-  every referee spec says: one job per step, never wait inside a step.
+- c6x: both routers fail T0 on 18/48 real boards; 14 have duplicate all-zero footprint uuids (KiCad 4). Rejecting
+  them biases dev-v2 against old boards; an integrity-key fix needs an RFC (e5, with dev-v2). 4 are unexplained.
+- e4 known limit: a track under the board minimum counts twice in T3 (KiCad track_width + eval_track_width).
+- Cost (1 day, list price): $147 total; lead $65, referee $58. The referee hit the cap 8 times, the lead 3 times.
 - Zone fills: DRC runs on stored fills without a refill; the A/A draft found refill changes (bms-c1 +2.7% area).
 - bms-c1 uses 263-273 of 300 s and could hit the cutoff under load.
 - One runner slot; a busy slot exits 75. Seeds are inert.
 
-## Next (PLAN c20261008-192222)
-- [referee] pcb-ni9 P0, 1 step: e4 metric (eval_track_width, via span), 2 canaries + 1 unit test, informational
-  rescores (v17 pi-interface -> T2 .6; v16 real rows unchanged). No RELEASES line, no job. Closes pcb-a69.
-- [referee] then pcb-0te (harness, 2 steps, plumbing only), pcb-jga (RELEASES line, one e4 job for v16 dev+smoke
-  and v19 dev, rule A, "promote pending hidden test"), pcb-2mc (e4 floor from the kept runs + 2 more v19 runs),
-  then pcb-nig, pcb-14j, pcb-j7g.
-- [builder] pcb-c6x P0, step 2 of 3: route 40-60 screened boards (tiers A-D, spread over authors) with plain
-  Freerouting and v19 at 300 s, CPUs 8-15,24-31, no gpu-run. Then pcb-0m7 (quick suite).
-- [fr-keepout] pcb-lhd (v20, bms-c1 zone stitching) after pcb-0m7; then pcb-dp5, pcb-h9a. Gain bar: real
-  mean +max(floor, .005).
+## Next (REVIEW c20261008-192222; PLAN c20261008-192222)
+- [referee] pcb-0te P1 (harness, 2 steps, plumbing only), then pcb-jga (RELEASES line, one e4 job for v16
+  dev+smoke and v19 dev, rule A, "promote pending hidden test"), pcb-2mc (e4 floor from the kept runs + 2 more
+  v19 runs), then pcb-nig, pcb-14j, pcb-j7g.
+- [builder] pcb-c6x step 3: screen the 383 boards for >1 zero uuid, explain the 4 other T0 fails, reach 50+
+  T0-passing boards (~10 easy guards), resave twice, dev-v2 manifest, then a referee freeze task. Then pcb-0m7.
+- [fr-keepout] PLAN orders pcb-qnx (portfolio; c6x: v19 loses PSLab .749 vs .882, fails on 4_digit) and pcb-lhd
+  (v20, bms-c1 stitching); then pcb-dp5, pcb-h9a. Gain bar: real mean +max(floor, .005).
 - [own-router] its first block of 2 builder steps comes after fr-keepout's first 2-6 method steps (Shares).
 - Lead: write the e4 floor and v19's e4 best into the ledger once published; then the hidden-test task for v19.
 - [human] Later: the dev-v2 release RFC (after c6x), which will be e5.
