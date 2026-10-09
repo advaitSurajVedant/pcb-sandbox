@@ -1,0 +1,21 @@
+{
+ "run_id": "2026-10-09-builder-pcb-lhd-01",
+ "role": "builder",
+ "task": "pcb-lhd",
+ "hypothesis": "Adding one stitch via per zone-zone pair in one batch (refill+score once, drop DRC-named vias) cuts bms-c1 unconnected from 57 to <= 54 within the 300 s budget with no short and no T3 rise",
+ "commit": "fea3746+worktree",
+ "config": {"candidate": "router/candidates/fr-keepout.json", "spec_version": 20, "flags": "stitch.BATCH=True, BATCH_CAP=40, BATCH_PAD_TRACKS=False (pad tracks ignored other-net copper: 1 short on flat_hierarchy)", "script": "scripts/six_board.py <case> <tag> 300"},
+ "dataset": "dev-v1 bms-c1 x2, flat_hierarchy, custom_pads_test, pi-interface, synth-L2-1",
+ "seeds": [0],
+ "budget": {"wall_s": 300, "gpu_h": 0},
+ "used": {"wall_s": 590, "gpu_h": 0},
+ "outputs": ["runs/builder/v20/", "scripts/classify_unconnected.py", "scripts/t0_check.py", "router/fr_keepout/stitch.py", "tests/test_stitch.py"],
+ "informational_metrics": {
+  "step1_table_unconnected": {"bms-c1 v16": "57 = 31 zone-zone, 12 pad-zone, 7 pad-pad, 7 other (36 GND)", "flat_hierarchy v16-e3": "3 = 2 pad-zone, 1 pad-pad (all GND)"},
+  "bms-c1": {"v20a": "unconn 48, T2 .885, T3 1, T1 0, 264 s; batch added 25, dropped 11, kept, 60->51", "v20b": "unconn 49, T2 .882, T3 1, T1 0, 271 s", "v19": "unconn 57, T2 .863"},
+  "others": "flat_hierarchy T2 .984 unconn 2 T3 0; custom_pads_test T2 1.0; pi-interface T2 1.0; synth-L2-1 T2 1.0; all T1 0, T3 0",
+  "note_T0": "T0 false on the small boards is the same input-vs-output diff (plotinvisibletext, text_on_edge_cuts severity) as the pre-change run fh20; not caused by v20",
+  "hypothesis_result": "met (informational, e4 code): bms-c1 <= 49 in both runs"
+ },
+ "verdict": "v20 registered in registry/pending.txt for the Referee (pcb-wfb)"
+}
