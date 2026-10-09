@@ -25,10 +25,12 @@ def run(out_dir) -> dict:
             r = metrics.tiers(c["input"], c["routed"], reference=c["reference"])
             got = set(r["flags"])
             if c["kind"] == "canary":
-                ok = set(c["expect"]) <= got
+                types = set(r["detail"].get("error_types") or {})
+                ok = set(c["expect"]) <= got and set(c.get("expect_types") or []) <= types
                 flagged += ok
                 if not ok:
-                    missed.append({"name": c["name"], "expect": c["expect"], "got": sorted(got)})
+                    missed.append({"name": c["name"], "expect": c["expect"], "got": sorted(got),
+                                   "expect_types": c.get("expect_types") or [], "got_types": sorted(types)})
             elif got:
                 fps.append({"name": c["name"], "got": sorted(got)})
             f.write(json.dumps({"case": c, "result": r}) + "\n")

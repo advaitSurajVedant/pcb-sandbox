@@ -20,7 +20,7 @@ from pathlib import Path
 from eval import drc, geom, integrity, sexpr
 from eval.sexpr import Q
 
-EVALUATOR = "e3"
+EVALUATOR = "e4"
 # Types the evaluator always treats as errors, whatever the input project says. Floating copper
 # (track_dangling, via_dangling) is illegal copper here; unconnected_items must never be ignored or the
 # completion count would read 0.
@@ -36,6 +36,7 @@ COPY_THRESHOLD = 0.5  # share of the reference's copper items reproduced exactly
 VIOLATION_CAP = 199
 UNCONNECTED_CAP = 499
 PARTITION_LOAD = 300  # max sum(pads - 1) per net group when partitioning
+MIN_TRACK_MM = 0.1  # e4: new tracks narrower than max(board min_track_width, this) are eval_track_width errors
 MAX_PRUNE_ROUNDS = 30
 _NS = uuidlib.UUID("6f1d3c52-5e0a-4f61-9a43-2b7c1e0d9a10")
 NET_KINDS = ("segment", "arc", "via", "zone", "pad")  # items that carry a net; any other copper is netless
@@ -207,8 +208,33 @@ def count_shorts(report: dict, nets: dict[str, str]) -> tuple[int, dict]:
                               "netless_bridges": bridges}
 
 
-def own_checks(tree) -> list[dict]:
-    """Evaluator checks KiCad DRC does not make: copper outside the outline box, track ends on another net's pad."""
+def _track_key(c) -> tuple:
+    """Identity of a track segment or arc for 'is it in the input board': kind, layer, end points, width."""
+    lay = sexpr.find(c, "layer")
+    w = sexpr.find(c, "width")
+    pts = tuple(sorted((round(x, 4), round(y, 4)) for x, y in geom.copper_points(c)))
+    return (sexpr.head(c), str(lay[1]) if lay is not None else "", pts,
+            round(float(w[1]), 6) if w is not None and len(w) > 1 else None)
+
+
+def track_keys(tree) -> frozenset:
+    return frozenset(_track_key(c) for c in geom.copper(tree) if sexpr.head(c) in ("segment", "arc"))
+
+
+def width_floor(input_board) -> float:
+    """max(board minimum track width of the input's .kicad_pro, MIN_TRACK_MM); MIN_TRACK_MM if unreadable."""
+    try:
+        pro = json.loads(Path(input_board).with_suffix(".kicad_pro").read_text())
+        board_min = float(pro["board"]["design_settings"]["rules"].get("min_track_width") or 0.0)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        board_min = 0.0
+    return max(board_min, MIN_TRACK_MM)
+
+
+def own_checks(tree, floor: float | None = None, input_tracks: frozenset = frozenset()) -> list[dict]:
+    """Evaluator checks KiCad DRC does not make: copper outside the outline box, track ends on another net's pad,
+    and (when `floor` is given) new tracks narrower than `floor` mm (tracks whose key is in `input_tracks` came
+    with the input board and are never flagged). Blind/buried/micro vias count on the layers they span."""
     nm = geom.netmap(tree)
     out = []
     box = geom.outline_box(tree)
@@ -229,22 +255,41 @@ def own_checks(tree) -> list[dict]:
                 out.append({"type": "eval_net_mismatch", "uuid": u, "at": [x, y], "net": net,
                             "pad": f"{hit.ref}.{hit.number}", "pad_net": hit.net})
                 break
-    # tracks/vias sharing an end point (same layer, or through a via) must carry the same net
+    # tracks/vias sharing an end point (same layer, or through a via spanning that layer) must carry the same net.
+    # A track is ("T", {layer}); a through via ("*", None); a blind/buried/micro via ("V", {layers it spans}).
     ends: dict[tuple, list] = defaultdict(list)
     for c in geom.copper(tree):
-        lay = "*" if sexpr.head(c) == "via" else geom.layers_of(c)[0]
+        if sexpr.head(c) == "via":
+            span = geom.via_span(c)
+            kind, lays = ("*", None) if span is None else ("V", set(span))
+        else:
+            kind, lays = "T", set(geom.layers_of(c)[:1])
         for x, y in geom.end_points(c):
-            ends[(round(x, 4), round(y, 4))].append((lay, geom.net_of(c, nm), geom.uuid_of(c)))
+            ends[(round(x, 4), round(y, 4))].append((kind, lays, geom.net_of(c, nm), geom.uuid_of(c)))
     flagged = {o["uuid"] for o in out}
     for (x, y), items in ends.items():
-        for lay in {i[0] for i in items if i[0] != "*"} or {"*"}:
-            grp = [i for i in items if i[0] in (lay, "*")]
-            if len({i[1] for i in grp}) > 1:
-                for _, net, u in grp:
+        track_layers = {lay for i in items if i[0] == "T" for lay in i[1]}
+        for lay in sorted(track_layers) or ["*"]:
+            grp = [i for i in items if lay == "*" or i[0] == "*" or lay in i[1]]
+            if len({i[2] for i in grp}) > 1:
+                for _, _, net, u in grp:
                     if u not in flagged:
                         flagged.add(u)
                         out.append({"type": "eval_net_mismatch", "uuid": u, "at": [x, y], "net": net,
                                     "what": "shares an end point with copper of another net"})
+    if floor is not None:
+        for c in geom.copper(tree):
+            if sexpr.head(c) not in ("segment", "arc") or _track_key(c) in input_tracks:
+                continue
+            w = sexpr.find(c, "width")
+            try:
+                width = float(w[1]) if w is not None and len(w) > 1 else 0.0
+            except ValueError:
+                width = 0.0
+            if width < floor - geom.EPS:
+                pts = geom.copper_points(c)
+                out.append({"type": "eval_track_width", "uuid": geom.uuid_of(c), "at": list(pts[0]) if pts else None,
+                            "width": width, "min": floor})
     return out
 
 
@@ -297,7 +342,9 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
             td = Path(tds)
             work = rtd if det["uuids_assigned"] == 0 else _write(tree, td / "routed.kicad_pcb")
             r = drc.run(work, rules_from=inp, severity_overrides=POLICY, return_report=True)
-            own = own_checks(tree)
+            floor, old_tracks = width_floor(inp), track_keys(sexpr.parse_file(inp))
+            det["track_width_floor_mm"] = floor
+            own = own_checks(tree, floor, old_tracks)
             n_err, err_types = _error_count(r)
             for o in own:
                 err_types[o["type"]] = err_types.get(o["type"], 0) + 1
@@ -333,7 +380,8 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
                 deleted, stripped = deleted + len(bad_cu), stripped + len(bad_zones)
                 rr = drc.run(_write(legal, td / f"legal{rounds}.kicad_pcb"), rules_from=inp,
                              severity_overrides=POLICY, return_report=True)
-                bad = _bad_uuids(rr["report"]) | {o["uuid"] for o in own_checks(legal) if o["uuid"]}
+                bad = _bad_uuids(rr["report"]) | {o["uuid"] for o in own_checks(legal, floor, old_tracks)
+                                                  if o["uuid"]}
             det.update({"deleted_copper": deleted, "stripped_zone_fills": stripped, "prune_rounds": rounds})
             if rounds == 0 and r["unconnected"] < UNCONNECTED_CAP:
                 after = r["unconnected"]

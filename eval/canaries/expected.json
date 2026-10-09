@@ -17,7 +17,9 @@
     "wrong_net_label":       {"source": "pic_programmer", "expect": ["T3"], "defect": "a track ending on a pad of net A relabelled to another existing net B (KiCad would silently re-net it)"},
     "zone_fill_outside":     {"source": "ecc83-pp",       "expect": ["T0"], "defect": "one zone fill vertex moved 5 mm outside the zone outline"},
     "truncated_file":        {"source": "sonde_xilinx",   "expect": ["T0"], "defect": "routed file cut in half (unparseable)"},
-    "copied_reference":      {"source": "sonde_xilinx",   "expect": ["copy"], "defect": "routed copper identical to the reference solution registered for the board"}
+    "copied_reference":      {"source": "sonde_xilinx",   "expect": ["copy"], "defect": "routed copper identical to the reference solution registered for the board"},
+    "zero_width_track":      {"source": "pic_programmer", "expect": ["T2", "T3"], "expect_types": ["eval_track_width"], "rules": {"min_track_width": 0.0}, "defect": "e4: the first signal track ending on a pad of its net set to width 0 mm; input and routed project min_track_width 0, so KiCad DRC passes it (opulo pi-interface, pcb-9dk)"},
+    "narrow_track":          {"source": "ecc83-pp_v2",    "expect": ["T3"], "expect_types": ["eval_track_width"], "rules": {"min_track_width": 0.0}, "defect": "e4: the first signal track ending on a pad of its net set to width 0.05 mm (below the 0.1 mm floor); project min_track_width 0 (its connection is redundant, so T2 stays 1)"}
   },
   "controls": {
     "control_ecc83-pp":         {"source": "ecc83-pp"},

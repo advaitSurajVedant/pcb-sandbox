@@ -1,13 +1,13 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [audit scope](audit_scope_discipline.md) — audits: report from on-disk JSONs first, only named runs; vias all *.Cu in own_checks (pcb-a69)
-- [width + wlt checks](width_and_wlt_checks.md) — e3 misses 0 mm tracks: compare_reports.py --width; wlt_champ = [W, L, T]
+- [audit scope](audit_scope_discipline.md) — audits: report from on-disk JSONs first, only named runs; e1-e3 via *.Cu bias fixed in e4
+- [width + wlt checks](width_and_wlt_checks.md) — e3 misses 0 mm tracks (e4 eval_track_width fixes); compare_reports --width; wlt = [W, L, T]
 - [few-board bootstrap floor](few_board_bootstrap_floor.md) — <=3 improved boards of 97 → cond 3 fails under e2; k=4 barely passes (v16, xu1): do a leave-one-out
 - [champion run lookup](champion_run_lookup.md) — promote = <id>@v<N> + champion_run per suite; report_candidate checks sha (pcb-urr)
 - [seed spread check](seed_spread_check.md) — grep that seed reaches the router before a spread run; fr-keepout seeds inert, noise = load×job_timeout
 - [gpu-run detached eval](gpu_run_detached_eval.md) — launch bare (pid<1000 = dead); eval/ only; new id per rerun; .git read-only: notes via gpu-run
 - [bd claim vs plan](bd_claim_vs_plan.md) — --claim order != plan/slot order (either way); check STATUS Next, switch claims
-- [Bash permission check](bash_permission_check.md) — $var, $(...), env-prefix, for, awk $1, sleep refused headless; scripts in runs/referee
+- [Bash permission check](bash_permission_check.md) — $var, $(...), env-prefix, for, awk $1, sleep, taskset refused; pin via sched_setaffinity
 - [release freeze](e1_release_freeze.md) — e2 = e31730f tree; e3 release edits pcb-7dt (RELEASES via pcb-zxo); evaluator name = metrics.EVALUATOR; release worktree runs
 - [Concurrent cycle runs](concurrent_cycle_runs.md) — tools/pcb cycles run referees in this tree; check bd/sessions before resuming
 - [Freerouting/KiCad round trip](freerouting_kicad_roundtrip.md) — resave drops fields, random uuids for added props, job_timeout grace, SES moves fps, DSN layers

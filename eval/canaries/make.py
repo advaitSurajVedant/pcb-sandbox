@@ -268,6 +268,27 @@ def d_zone_fill_outside(tree, pro, name):
     raise CanaryError("no zone fill")
 
 
+def _set_connecting_track_width(tree, width: float) -> None:
+    """Width of the first (file order) signal-net segment that starts or ends on a pad of its own net."""
+    nm = geom.netmap(tree)
+    pads = [p for p in geom.pads(tree, nm) if p.net]
+    nets = _signal_nets(tree)
+    for s, net, layer, a, b, w in _segments(tree):
+        if net in nets and any(p.net == net and p.on_layer(layer) and (p.contains(*a) or p.contains(*b))
+                               for p in pads):
+            sexpr.find(s, "width")[1] = f"{width:.6f}"
+            return
+    raise CanaryError("no track ending on a pad")
+
+
+def d_zero_width_track(tree, pro, name):
+    _set_connecting_track_width(tree, 0.0)
+
+
+def d_narrow_track(tree, pro, name):
+    _set_connecting_track_width(tree, 0.05)
+
+
 def d_copied_reference(tree, pro, name):
     return "source"
 
@@ -301,9 +322,13 @@ def build(out_dir) -> list[dict]:
         t = copy.deepcopy(parsed[c["source"]])
         geom.strip_copper(t)
         inp.write_text(sexpr.dump(t) + "\n")
-        shutil.copyfile(src.with_suffix(".kicad_pro"), inp.with_suffix(".kicad_pro"))
         routed = d / "routed.kicad_pcb"
         pro = json.loads(src.with_suffix(".kicad_pro").read_text())
+        if c.get("rules"):  # board rules of input and routed project (e.g. min_track_width 0, like opulo pi-interface)
+            pro["board"]["design_settings"]["rules"].update(c["rules"])
+            inp.with_suffix(".kicad_pro").write_text(json.dumps(pro, indent=2))
+        else:
+            shutil.copyfile(src.with_suffix(".kicad_pro"), inp.with_suffix(".kicad_pro"))
         reference = None
         if kind == "control":
             if "resaved" in name:
@@ -322,7 +347,7 @@ def build(out_dir) -> list[dict]:
                 routed.write_text(sexpr.dump(tree) + "\n")
         routed.with_suffix(".kicad_pro").write_text(json.dumps(pro, indent=2))
         cases.append({"name": name, "kind": kind, "input": str(inp), "routed": str(routed), "reference": reference,
-                      "expect": c.get("expect", [])})
+                      "expect": c.get("expect", []), "expect_types": c.get("expect_types", [])})
     (out / "cases.json").write_text(json.dumps(cases, indent=1))
     return cases
 
