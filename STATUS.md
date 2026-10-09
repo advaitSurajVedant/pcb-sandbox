@@ -3,61 +3,57 @@
 ## Now
 Milestone M1: trustworthy evaluation. Evaluator e3 in force (release ece601a, RELEASES line 8e8f3c6). e3 = e2
 suites and metrics + rule A (dev promote = >=1 T2 win and 0 T0-T3 losses). e2 numbers are for reference only.
-Champion: fr-keepout v16 (20c48ec). champions.json: dev-v1 = v16 e3 rows (runs/eval/fr-keepout@v16-e3/dev);
-smoke-v1 still v13 e2 rows. Two open RFCs wait for the human (router pcbnew = pcb-7sc; evaluator track width).
-Cycle 20261008-164214-c1: both beads closed in scope, no gpu job. Incidents unchanged (58). No ops report.
-router/ unchanged. data/ unchanged (verified by diff).
-- Builder pcb-ivc: harvest bug fixed. scripts/build_boardset.py pick_rules() = orig > upgraded > none,
-  recorded as rules_source in rows and skipped records; tests/test_pick_rules.py passes. 3-board check
-  (informational, registry/runs/2026-10-08-builder-pcb-ivc-01.json) T2 before -> after: PocketBeagle .186 ->
-  1.0 (T3 14), hackrf .674 -> .976, OLIMEX .351 -> .934. None accepted yet (T3 > 0). Of the 7 accepted GitHub
-  rows, 6 are orig; splitflap chainlinkBuddyTDisplay is none.
-- Referee pcb-2rk: closed in about 25 turns (2 board runs). Report below. New referee bead pcb-a69 (P2,
-  e4 material); the lead appended it to the track-width RFC as a bundle request.
+Champion: fr-keepout v16 (20c48ec), now with e3 rows on both suites (runs/eval/fr-keepout@v16-e3/{dev,smoke}).
+Two open RFCs wait for the human (router pcbnew = pcb-7sc; evaluator track width).
+Cycle 20261008-170630-c1: both beads closed in scope. Incidents unchanged (58). router/, data/, eval/ unchanged
+(verified by diff). The referee hit the turn cap again (61 turns on a 40-turn budget), but it finished first.
+- Builder pcb-gv2 (informational: runs/builder/reharvest/report.md, registry/runs/2026-10-08-builder-pcb-gv2-01.json):
+  the 34 rejected GitHub references were rerun with pick_rules (29 upgraded rules, 5 orig; some ids repeat). 0 pass.
+  8 are T3-only (T1 0, T2 1), with T3 of 5-16 on splitflap BuddyBreadboard, hackrf-one, mppt-2420-hc,
+  vac-adapter, PocketBeagle and smartknob LevelShifter; 28 on smartknob BM28; 134-135 on fomu and arty.
+  24 have T2 < 1, 4 have T1 > 0, and 1 has netless > .5 (Vectorscope .84). Remaining types: mostly
+  copper_edge_clearance, then courtyards_overlap, footprint_type_mismatch, hole_to_hole, solder_mask_bridge.
+  Many look like pad or footprint issues that no router can cause or fix.
+- Referee pcb-eci: scored v16 on smoke-v1 under e3; champions.json smoke-v1 = v16 e3 (results below).
+  Finding: on 10 of 13 smoke boards unconnected_legal > fr_final.unrouted, so connections are lost after
+  Freerouting (import, legalize or prune). complex_hierarchy, custom_pads_test and flat_hierarchy go from 0 to 1-3 unrouted.
 
 ## Results (referee)
-e3 (scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v19-e3.md, *-v17-e3.md, *-v16-e3.md):
-- fr-keepout v19 (6263c98) dev-v1: n 97, T0 fail 0, T1 0, mean T2 .9986, clean 96/97 (only bms-c1, 57
-  unconnected as in v16), mean T3 .010, 332 vias, max 262.8 s (bms-c1). vs v16: 26 W / 54 T / 17 L, 0 T0-T3
-  losses; T2 wins synth-L2-1 (.929 -> 1.0) and pi-interface (.6 -> 1.0); the rest are T5 runtime.
-  Width scan: 0/97 boards with new copper < 0.1 mm (pi-interface min 0.2 mm = its Default netclass).
-  Rule A: promote, HELD (pcb-7sc). vs v17: 1/89/7, all T5, aggregates equal: the width fix cost nothing.
-- Real-reference audit (scoreboard/reports/2026-10-08-real-reference-audit.md, 8 GitHub boards): 1232 of 2424
-  connections lost at harvest. Causes: .kicad_pro not carried 553 (fixed by pcb-ivc), whole-zone strip from
-  starved_thermal / same-net zones_intersect 132, KiCad 9 minimums on KiCad 5 designs 38, Fomu joint 77, ulx3s
-  0.19 mm clearance + cascade 394, real design errors 38. If (a)+(b) were fixed, 4 of 8 reach T2 1.
-- fr-keepout v17 (956f47f): same aggregates as v19, but its pi-interface win used 0 mm copper. Not eligible.
-- fr-keepout v16 (20c48ec) dev-v1, champion: mean T2 .9937, clean 94/97, mean T3 .010, 332 vias, max 273.0 s.
-e2 (reference only):
-- v16 dev-v1 vs v13: promote, 4 W / 1 T / 92 L (losses mostly T5); T2 wins pi-interface, view_screen, bms-c1,
-  xy-limit.
-- Freerouting 2.4.1 dev-v1: mean T2 .9833, clean .897, mean T3 .629, 403 vias, max 212 s.
-- Freerouting 2.4.1 smoke-v1: n 14, T1 2 (carte_test), mean T2 .7337, clean 3/14, mean T3 62.43.
-- fr-keepout v13 smoke-v1 (smoke champion): n 14, T0 fail 0, T1 0, mean T2 .9087, clean .214, T3 0, max 232 s.
-- null-router dev-v1 and smoke-v1: T2 0, clean 0. Spread (pcb-6sh): T2 deltas under .01 are noise.
+e3:
+- fr-keepout v16 (20c48ec) smoke-v1, champion (scoreboard/reports/2026-10-08-smoke-v1-fr-keepout-v16-e3.md):
+  n 14, T0 fail 0, T1 0, mean T2 .9095, clean 3/14, mean T3 0, 627 vias, max 249.8 s (video). Width scan 0/14.
+  vs v13 e2 (informational, not comparable: evaluator): 3 W / 6 T / 5 L. carte_test is the only T2 win; all 5 losses are runtime.
+- fr-keepout v19 (6263c98) dev-v1 (scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v19-e3.md): n 97, T0 fail 0,
+  T1 0, mean T2 .9986, clean 96/97 (bms-c1 has 57 unconnected), mean T3 .010, 332 vias, max 262.8 s. vs v16:
+  26 W / 54 T / 17 L, 0 T0-T3 losses. T2 wins: synth-L2-1 (.929 -> 1.0) and pi-interface (.6 -> 1.0).
+  Width scan 0/97. Rule A says promote; the promote is HELD for pcb-7sc. v17 had the same aggregates but used 0 mm copper.
+- fr-keepout v16 dev-v1, champion: mean T2 .9937, clean 94/97, mean T3 .010, 332 vias, max 273.0 s.
+- Real-reference audit (scoreboard/reports/2026-10-08-real-reference-audit.md, 8 boards): 1232 of 2424
+  connections were lost at harvest. Causes: .kicad_pro not carried 553 (fixed, pcb-ivc), zone strip 132,
+  KiCad 9 minimums 38, Fomu joint 77, ulx3s 0.19 mm cascade 394, real design errors 38.
+e2 (reference only): Freerouting 2.4.1 dev-v1: mean T2 .9833, clean .897, mean T3 .629. On smoke-v1: T1 2,
+  mean T2 .7337, clean 3/14, mean T3 62.43. null-router: T2 0. Spread (pcb-6sh): T2 deltas under .01 are noise.
 
 ## Risks
-- e3 has no width check. Until e4, only compare_reports --width (bullet 23/24) guards promotes. v19 passes it.
-- dev-v1 is saturated (v19 clean 96/97; only bms-c1 left). dev-v2 (ADR-0006 B) depends on real boards. The
-  34 rejected references were checked without their rules; the re-harvest has not run yet. Even after it,
-  zone-strip and KiCad 9 minimum policies (audit recs 2-3) may keep good references out.
+- e3 has no width check. Until e4, only compare_reports --width guards promotes.
+- dev-v1 is saturated (v19 clean 96/97). dev-v2 depends on real boards, and 0 of 34 rejects pass the clean_pass
+  harvest rule. T3 counts every output DRC error, including ones already in the input (metrics.py reports
+  input_errors but does not subtract them). So the 8 T3-only boards can never be clean for any router.
+  Fixing that is a policy decision for the human (RFC after the measurement in Next).
+- Smoke has headroom (T2 .9095) but can only reject. Promotes need a dev T2 win, and only bms-c1 is left.
 - e3 false positive pcb-a69 (blind/micro vias as *.Cu) can delete copper on HDI boards until e4.
-- Cost (token_report, 1 day): lead 59.6 USD / 78 runs is the largest role; referee hit the turn cap 6 times.
-  Audits stay scoped (30 turns, table first).
-- bms-c1 uses 263-273 of 300 s. Under load it could hit the cutoff.
-- router/ imports pcbnew (gridroute.py, 9.0.8-checked) without an ADR until pcb-7sc is decided. This also
-  holds the v19 promote.
-- One runner slot; busy slot exits 75. Seeds are inert; noise comes from the wall-clock cutoff.
+- Cost: the referee hit the turn cap 8 times (pcb-eci 61/40, pcb-2rk 61/60). Champion edits are done by hand, and
+  notes need a second job. pcb-j7g scripts the champion edit. The handoff turn count (~35) was wrong.
+- bms-c1 uses 263-273 of 300 s and could hit the cutoff under load.
+- router/ imports pcbnew (gridroute.py, 9.0.8-checked) without an ADR until pcb-7sc is decided; this also holds v19.
+- One runner slot; a busy slot exits 75. Seeds are inert; noise comes from the wall-clock cutoff.
 
-## Next (PLAN c20261008-170630)
-- [builder] pcb-gv2 P1: re-run the harvest check with pick_rules on the 34 rejected references.
-  scripts/reharvest_rejected.py writes to runs/builder/reharvest/ (no data/ writes). It runs foreground
-  batches, since gpu-run only starts router/ or eval/ scripts, and resumes across cycles. Audit rec 4
-  (netless pads) is measured as netless_frac only; the lead decides that policy after the report.
-- [referee] pcb-eci P1: score v16 on smoke-v1 under e3 (one job, in-step wait), then set smoke-v1 champion =
-  v16 e3 rows. Report also has a per-board T2-loss table (headroom for the next completion bead).
-- pcb-a69 deferred (e4 bundle) until the human answers the track-width RFC; the lead reopens it.
-- [human] pcb-7sc (router pcbnew: A amend ADR-0002, lead recommends) and evaluator-track-width-check (option
-  1 + pcb-a69 bundle = e4). On pcb-7sc A: ADR-0007, then the referee promotes v19 on dev-v1 (+ v19 smoke e3).
-- Later: zone-strip / KiCad 9 minimum policy RFC if pcb-gv2 shows they block many references; dev-v2
-  manifest + release RFC; bms-c1 batch GND island stitching (v20).
+## Next (for PLAN)
+- [builder] For each of the 8 T3-only references, which DRC errors already exist on the stripped input
+  (eval.metrics required() input_error_types vs the reference types)? No data/ writes. Then the lead writes
+  the T3 policy RFC: A) accept T3-only boards with a per-board T3 floor, or B) e4 counts only router-caused errors.
+- [builder] Find where smoke connections are lost after Freerouting (import, legalize or prune) on the 10 boards.
+  Get per-board, per-stage counts first, then fix. Check that dev shows no T0-T3 loss.
+- [referee] pcb-j7g P2: set_champion.py (created in this REVIEW). Low priority: Freerouting e3 rescore (vs_ref).
+- [human] pcb-7sc (A: ADR-0007, then promote v19 on dev + score v19 on smoke under e3) and the track-width RFC
+  (e4 with pcb-a69). Later: dev-v2 manifest + release RFC; bms-c1 GND island stitching (v20).

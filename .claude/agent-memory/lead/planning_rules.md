@@ -4,6 +4,9 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- In REVIEW, take step turn counts from registry/tokens.jsonl (subtype, turns), not from handoffs: pcb-eci's
+  handoff said ~35 turns, the log said 61 (error_max_turns). Champion rescore beads with an edit to champions.json and
+  a notes job need about 60 turns, so budget 40 is too low until pcb-j7g (set_champion.py) lands.
 - Audit/diagnosis beads for the referee need a hard shape: write the report row after each board, cap variants
   (no open-ended what-ifs), and a turn budget under the 60-turn cap. pcb-2rk ("classify each DRC type") spent 61
   turns and about 3 USD on what-if variants and left only a skeleton. In REVIEW, mine the partial JSONs in runs/
