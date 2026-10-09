@@ -6,11 +6,11 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active | 0 of 11 steps (no noise floor yet) | 0 | pending e4: the next e4-scored version (v19, pcb-jga) becomes best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | e4 release (pcb-0te step 2, pcb-jga), e4 floor (pcb-2mc), measurement (pcb-0m7; dev-v2 freeze pcb-60c), then v20 = pcb-lhd (bms-c1 zone stitching), then pcb-qnx (portfolio, reopened; gain test on dev-v2), pcb-dp5, pcb-h9a |
+| fr-keepout | active | 0 of 11 steps (no noise floor yet) | 0 | pending e4: the next e4-scored version (v19, pcb-jga) becomes best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | e4 release + v19 e4 score (pcb-jga), e4 floor (pcb-2mc), loss breakdown (pcb-nig), dev-v2 freeze (pcb-60c), then v20 = pcb-lhd (bms-c1 zone stitching), then pcb-qnx (portfolio, reopened; gain test on dev-v2), pcb-dp5, pcb-h9a |
 | own-router | exploring | gate 1: 0 of 3 steps | 0 | none | block of 2 steps once fr-keepout has had 2-6 method steps |
 | ripup-search | queued | - | 0 | none | - |
 | search | queued | - | 0 | none | order probe first (program.md, line 4) |
-| controllers | queued | - | 0 | none | needs the quick suite (pcb-0m7) |
+| controllers | queued | - | 0 | none | quick suite ready (pcb-0m7, 10 boards, ~4 min); waits its turn |
 
 - status: active (gets the main builder budget) · small changes N/4 · exploring (gets the next line's share, in
   blocks) · queued · parked · retired · pinned (you asked to keep it going)
@@ -44,6 +44,10 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   e5 (dev-v2, integrity key, FR 2.5.0) goes in pcb-60c after the e4 publishes (pcb-jga, pcb-2mc). The loss breakdown
   pcb-nig moves to smoke and the dev-v2 quick boards (dev-v1 is saturated). Informational c6x: most unclean dev-v2
   boards use 260-272 of 300 s, so time-bound loss may lead; pcb-nig decides.
+- REVIEW c20261008-214740: no version scored. The builder step was measurement (pcb-0m7: quick suite, 10 boards,
+  251 s wall at 200 s/board, v19 3/10 clean, informational), so counts stay 0. The hidden-test harness passed
+  plumbing (pcb-0te: yes, 3 boards, 0 of 4 monthly runs used), so v19's path is pcb-jga (e4 score) -> hidden test.
+  Quick runs use 200 s, not 300 s: compare quick runs only with each other.
 - PLAN c20261008-204437: pcb-qnx reopened (trigger met) and chained pcb-0m7 -> pcb-lhd (v20) -> pcb-qnx -> pcb-dp5
   -> pcb-h9a. On dev-v1, v19 wins or ties plain FR on all 7 real boards, so the portfolio can only gain on dev-v2.
   It must also cover v19's no-result run on 4_digit (271.5 s). Zero-uuid boards stay out of dev-v2 for now.

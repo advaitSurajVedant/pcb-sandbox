@@ -255,3 +255,5 @@ metadata:
 - New suites become official only through the Referee's evaluator-release request (program.md l.127): the lead
   folds release scope (suite, evaluator fixes, adapter options) into that referee bead, not its own RFC. A capped
   step with no handoff (referee c204437, 81/80): append a recovery note (commit, what passed, next step) to its bead.
+- Suite or screening specs must name the per-board time budget (the dev budget is 300 s). pcb-0m7 chose 200 s on its own to
+  fit 5 min, so its rows don't compare with dev scores. **How to apply:** write 'budget N s/board' in every suite spec.
