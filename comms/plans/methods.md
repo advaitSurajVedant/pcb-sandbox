@@ -6,8 +6,8 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 released (RELEASES e5 716d345, pcb-x8c) -> e5 floor (pcb-2mc, ready) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
-| placement | exploring | gate 1: 0 of 3 steps | 0 | none | builder next: place-v1 suite (pcb-512, data, no line; step 4 canonicalize + KiCad DRC P0 check, step 5 pick + freeze task), then block of 2 = pcb-g6o (placer v1); scorer pcb-n03 |
+| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 released (RELEASES e5 716d345, pcb-x8c) -> e5 floor (pcb-2mc: job e5-aa-j1-20261009-154227 running, then j2) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
+| placement | exploring | gate 1: 0 of 3 steps | 0 | none | builder next: place-v1 suite (pcb-512, data, no line; step 4 done 10-09: 37 selectable of 55 routed; step 5 pick ~37-40 + freeze task), then block of 2 = pcb-g6o (placer v1); scorer pcb-n03 |
 | joint-search | queued | - | 0 | none | rip-up and route moves on a dev suite first; place moves after placement gate 1 |
 | predictor | queued | - | 0 | none | GPU check pcb-h0g deferred: torch not in pyproject.toml yet (human, run.sh) |
 | own-router | queued | gate 1: 0 of 3 steps | 0 | none | only if the inner router is the bottleneck; pcb-73y deferred |
@@ -107,6 +107,9 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   are unique and nonzero (c6x pool dup == 0, not zero_uuid.json): the pinned v19 commit uses the e4 import-ses.
 - PLAN c20261009-112506: no status change (nothing scored). pcb-512 step 2 also checks that free parts lie wholly
   outside the outline; one gpu-run routing job, polled in step 3. pcb-g6o (block of 2) follows pcb-512.
+- PLAN c20261009-153218: no status change (nothing scored, no floor). place512 job exit 0: 55 references routed by
+  v19 (informational: T2 1 on 37, T1 0 on 53, T0 false only from layer names). pcb-512 step 4 is now at the top of
+  its description; step 5 freezes the data; then pcb-g6o (block of 2). The referee launches the e5 A/A job.
 - PLAN c20261009-120425: no status change (nothing scored). pcb-512 step 4: pcbnew-canonical inputs and references
   (kicad_py resave), T0 re-check of routed rows, P0 overlap checked against KiCad DRC (the rule pcb-n03 uses).
   Step 5 picks about 40 and creates the freeze task. Then pcb-g6o.

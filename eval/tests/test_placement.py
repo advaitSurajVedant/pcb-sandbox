@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from eval import placement
+from eval import integrity, placement, sexpr
 from eval.tests import p0_fixtures
 
 # canary -> a substring one of its P0 reasons must contain
@@ -55,9 +55,31 @@ def test_input_parts_outside(fx, results):
     assert not r["P0_ok"] and any("outside the board area" in x for x in r["reasons"])
 
 
-def test_overlap_counts_only_free_pairs(results):
+def test_reference_has_no_free_overlap(results):
     ov = results["reference"]["overlap"]
-    assert ov is not None and ov.get("free_pairs", []) == []
+    assert ov["ok"] and ov["free_pairs"] == 0 and ov["hits"] == [] and not ov["capped"]
+
+
+def test_overlap_counts_only_free_pairs(monkeypatch):
+    # KiCad reports every courtyard pair; P0 counts only pairs with at least one free part (fixed-fixed is the input's)
+    def item(u):
+        return {"uuid": u, "description": f"Footprint {u}"}
+    viol = [{"type": "courtyards_overlap", "items": [item("fx1"), item("fx2")]},
+            {"type": "courtyards_overlap", "items": [item("fr1"), item("fx1")]},
+            {"type": "clearance", "items": [item("fr1"), item("fr2")]}]
+    monkeypatch.setattr(placement.drc, "run", lambda *a, **k: {"report": {"violations": viol}, "kicad_version": "t"})
+    ov = placement.overlap("unused.kicad_pcb", {"fr1", "fr2"})
+    assert (ov["courtyards_overlap"], ov["free_pairs"], ov["ok"]) == (2, 1, False)
+    assert ov["hits"][0]["uuids"] == ["fr1", "fx1"] and len(ov["problems"]) == 1
+    assert placement.overlap("unused.kicad_pcb", {"fr2"})["ok"]
+
+
+def test_overlap_capped_report_fails_closed(monkeypatch):
+    # a report at kicad-cli's per-type cap may hide free pairs, so P0 fails even if every listed pair is fixed-fixed
+    viol = [{"type": "courtyards_overlap", "items": [{"uuid": "fx1"}, {"uuid": "fx2"}]}] * placement.DRC_CAP
+    monkeypatch.setattr(placement.drc, "run", lambda *a, **k: {"report": {"violations": viol}})
+    ov = placement.overlap("unused.kicad_pcb", {"fr1"})
+    assert ov["capped"] and ov["free_pairs"] == 0 and not ov["ok"]
 
 
 def test_unknown_fixed_uuid_refused(fx, tmp_path):
@@ -74,7 +96,16 @@ def test_rel_angle_text_period_180():
     assert placement._rel_angle(txt, 180.0, 180.0)[3][3] == placement._rel_angle(txt, 0.0, 180.0)[3][3]
 
 
+def _canon_fp(own_uuid: str, *lines: str):
+    # canonical tuples as compare_parsed builds them (sexpr.parse, then integrity.canon)
+    text = f'(footprint "R" (layer "F.Cu") (uuid "{own_uuid}") ' + " ".join(lines) + ")"
+    return placement.unordered_footprint(integrity.canon(sexpr.parse(text), {}))
+
+
 def test_unordered_footprint_ignores_child_order_and_uuids():
-    a = ("footprint", "R", ("fp_line", ("start", "0", "0"), ("uuid", "a")), ("fp_line", ("start", "1", "0"), ("uuid", "b")))
-    b = ("footprint", "R", ("fp_line", ("start", "1", "0"), ("uuid", "c")), ("fp_line", ("start", "0", "0"), ("uuid", "d")))
-    assert placement.unordered_footprint(a) == placement.unordered_footprint(b)
+    l1 = '(fp_line (start 0 0) (end 1 0) (layer "F.CrtYd") (uuid "{}"))'
+    l2 = '(fp_line (start 1 0) (end 1 1) (layer "F.CrtYd") (uuid "{}"))'
+    a = _canon_fp("f1", l1.format("a"), l2.format("b"))
+    assert a == _canon_fp("f1", l2.format("c"), l1.format("d"))  # child order and child uuids do not count
+    assert a != _canon_fp("f2", l1.format("a"), l2.format("b"))  # the footprint's own uuid does
+    assert a != _canon_fp("f1", l1.format("a"), l2.replace("(end 1 1)", "(end 1 2)").format("b"))  # geometry does

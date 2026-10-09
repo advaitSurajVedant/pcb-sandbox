@@ -5,12 +5,11 @@ Kit 7.1 (2026-10-08): the goal is end to end (schematic and starter board in, pl
 M1 now covers placement too: the place-v1 suite and the end-to-end scorer. Placement tier P0 comes before T0.
 e5 released (RELEASES e5 = 716d345; pytest 191, canaries 20/20, hashes match); no e5 rows yet. dev-v2 (56 real
 boards) promotes, dev-v1 guards. Accepted 10-09: RFCs pcb-z3t, pcb-ywy.
-Placement data pcb-512 (in progress): P0 passes 56 of 140 references; job place512-20261009-115527 routes them with
-v19 (36 of 56 at 12:28; holds the only slot, RFC pcb-rjp asks for one per role). All routed rows fail T0 (Risks).
-Builder c120425 only polled (4 turns): step 4 was not done (the respec was only in the bead notes).
-Referee c120425 (pcb-2mc step 1): slot busy, so no launch. It wrote the A/A tooling eval/jobs/aa_runs.py and
-cpu_wrap.py (test_aa_runs ok) and the specs runs/referee/e5-aa/ (job1 dry run clean; LAUNCH.md), then started pcb-n03
-eval/placement.py. It hit the cap (81/80, $4.77) with no handoff; 2 of its placement tests fail (recovery note on pcb-n03).
+Placement data pcb-512 step 4 done (c153218, 31 turns): 140 inputs/references canonicalized (originals kept);
+T0 canonical vs routed 55/55 true (informational). place_p0 vs KiCad free-part courtyards: pass+clean 56, pass+overlap
+0, fail+overlap 51, fail+clean 33 (place_p0 stricter). Selectable (P0, T0, T1 0, T2 1): 37, so no rescue routing.
+Referee c153218 (42 turns): launched e5-aa-j1-20261009-154227 (v16 x3 dev-v2 + dev-v1, release 55827e7;
+running at REVIEW); pcb-2mc deferred +3h. pcb-n03 1a: both failures were test bugs; test_placement 20 passed.
 Champion: fr-keepout v16 (20c48ec). Candidate v20 (f1ef758, pcb-lhd closed: vias-only stitch batch) needs an
 e5 score with rule A (pcb-wfb), then the hidden test (harness pcb-0te done, 0 of 4 monthly runs used).
 Method lines (methods.md, no change since c114909: nothing scored): fr-keepout active, no builder steps left,
@@ -35,26 +34,23 @@ e2 (reference only): Freerouting 2.4.1 dev-v1: mean T2 .9833, clean .897, mean T
   mean T2 .7337, clean 3/14, mean T3 62.43. null-router: T2 0.
 
 ## Risks
-- place-v1 T0: references lack KiCad 9 user layer names; the router's pcbnew save adds them, so routed rows fail
-  T0 (layers only; lead check runs/lead/t0_check.py). Canonicalize before the freeze, and check the P0 overlap rule
-  (76 of 140 fail) against KiCad DRC (both pcb-512 step 4).
-- No e5 counting row yet (pcb-2mc first). torch missing (pcb-h0g waits).
-- main-tree eval/ now differs from e5 (aa_runs, placement.py): countable runs only from release worktrees.
+- place-v1: 37 selectable (target ~40). The builder's place_p0 rejects 33 references KiCad passes; eval/placement.py
+  P0 must be calibrated on those before the freeze (note on pcb-n03), or the suite scores legal placements as P0 fail.
+- No e5 counting row yet (pcb-2mc first; its jobs hold the slot for hours). torch missing (pcb-h0g waits).
+  main-tree eval/ differs from e5 (aa_runs, placement.py): countable runs only from release worktrees.
 - Quick runs (200 s) don't compare with dev scores (300 s). T3 counts input errors too (metrics.py reports
   input_errors but doesn't subtract them); a track under the board minimum counts twice in T3 (e4 limit).
 - dev-v1 is saturated (v19 clean 96/97) and is only a guard under e5. Smoke (T2 .9095) can only reject.
   31 of 56 dev-v2 boards keep fixed input errors, so they can never be clean (T3 counts them): compare versions.
-- Cost (1 day): $93 (lead 38.9, referee 38.7). One deliverable per referee step (e5 steps took 74-90 turns;
-  c120425 did tooling + specs + placement.py in one step and capped). Fallbacks must be one small item.
+- Cost (1 day): $93 (lead 38.9, referee 38.7). One deliverable per referee step (c120425 capped 81/80).
 - DRC uses stored zone fills (no refill). bms-c1 uses 263-273 of 300 s. One slot; busy exits 75. Seeds inert.
 
-## Next (REVIEW c20261009-120425; PLAN rewrites it)
-- [builder] pcb-512 step 4, still not done: put it at the top of the description (the builder skipped the notes).
-  Canonicalize via kicad_py resave, T0 re-check, KiCad courtyards_overlap on 140. Step 5 after place512 exits.
-  Then [placement] pcb-g6o (placer v1, block of 2; gate 1 at 3 steps).
-- [referee] pcb-2mc: bare --status; if free, launch job 1 as in runs/referee/e5-aa/LAUNCH.md and drop the pcb-n03
-  dep. If busy: one small fallback only (fix the 2 failing placement tests). Steps 2-4: FR job, noise files, publish.
-  Then pcb-wfb (v20, rule A; hidden test "not worse" if it promotes), pcb-14j (FR 2.5.0), pcb-nig.
-- Lead: after pcb-wfb and pcb-14j publish, park fr-keepout (frozen) and make placement active, joint-search
-  exploring. Deferred: qnx, dp5, h9a, 73y, h0g.
-- [human] RFC pcb-rjp (per-role gpu-run slot); add torch to pyproject.toml (run.sh) so pcb-h0g can run.
+## Next (REVIEW c20261009-153218; PLAN rewrites)
+- [builder] pcb-512 step 5: pick the 37 selectable (author together, spread families), write data/boards/placement,
+  manifest, SHA256SUMS, run card, referee freeze task (exclude stray dir t1). Then [placement] pcb-g6o (block of 2).
+- [referee] while j1 runs: pcb-n03 1b (no-courtyard pad-box fixture, keep-out control, full eval pytest), then the
+  P0-vs-KiCad check on the 33 disagreement boards. When j1 exits: pcb-2mc step 2 (job2 without the 2nd FR dev-v2
+  run). After pcb-2mc: pcb-wfb (v20, rule A; hidden test "not worse" if it promotes), pcb-14j (FR 2.5.0), pcb-nig.
+- Lead: after pcb-wfb and pcb-14j publish, park fr-keepout (frozen), placement active, joint-search exploring.
+- [human] RFC pcb-rjp (per-role gpu-run slot: the e5 jobs hold the only slot for hours); add torch to
+  pyproject.toml (run.sh) so pcb-h0g can run.

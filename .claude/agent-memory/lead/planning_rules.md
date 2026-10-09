@@ -284,3 +284,10 @@ metadata:
   KiCad 9 user layer names and the router pcbnew save adds them (c114909, all 14 rows). Freeze specs: pcbnew
   round-trip of inputs, then T0 on 2 routed outputs. When every row fails a tier, look at integrity first_diffs
   sections (runs/lead/t0_check.py) before planning. A builder may use gpu-run on a script committed last cycle.
+- Long-job beads: after the launch, have the role run `bd defer <id> --until=+3h` (snooze; it reopens by itself), so
+  the in_progress-resume rule doesn't pin the role to a poll and other beads get their own claims (PLAN c153218,
+  pcb-2mc/pcb-n03 split after 2 caps). The other bead's spec checks the snoozed bead first each step. It worked
+  in c153218: launch + defer + a separate pcb-n03 deliverable in 42 turns, no cap.
+- Builder-side legality checks (scripts/place_p0.py) are not the scorer: before a suite freeze, have the referee run
+  its own scorer (eval/placement.py P0) on the builder's rejects that KiCad DRC passes (33 of 140 in c153218) and on
+  the picked references; a scorer stricter than KiCad scores legal placements as P0 fail.
