@@ -10,6 +10,7 @@
   "permissions": {
     "allow": [
       "Bash(tools/gpu-run *)",
+      "Bash(tools/holdout *)",
       "Bash(bd *)",
       "WebFetch(domain:arxiv.org)",
       "WebFetch(domain:docs.kicad.org)",
@@ -18,6 +19,8 @@
     ],
     "deny": [
       "Read(//srv/pcb-test/**)",
+      "Read(~/pcb-data/holdout/**)",
+      "Read(~/.local/state/pcb/holdout/**)",
       "Bash(sudo *)",
       "Bash(git push *)"
     ]
@@ -27,8 +30,9 @@
     "autoAllowBashIfSandboxed": true,
     "allowUnsandboxedCommands": false,
     "failIfUnavailable": true,
-    "excludedCommands": ["tools/gpu-run *"],
+    "excludedCommands": ["tools/gpu-run *", "tools/holdout *"],
     "filesystem": {
+      "denyRead": ["~/pcb-data/holdout", "~/.local/state/pcb/holdout"],
       "allowWrite": ["~/.cache/uv", "~/.cache/pip", "~/.cache/kicad", "~/.config/kicad",
                      "~/.local/share/kicad", "~/.cache/torch", "~/.cache/graphify-rebuild.log",
                      "~/.java"]

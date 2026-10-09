@@ -149,3 +149,28 @@ Read one section: Read(file_path=<file>, offset=<start>, limit=<lines>). Never r
     - 923-928 (6) ML pipelines in production
     - 929-932 (4) Claude Code documentation (checked October 2026)
     - 933-934 (2) PCB routing specifics
+
+## docs/PCB_STRATEGY_REVIEW.md (264 lines)
+- 1-264 (264) Strategy review, October 2026: fix the scoreboard before scaling the search
+  - 22-60 (39) A sound loop is steering by the wrong boards
+  - 61-127 (67) Noisy rules crown lucky versions and park live lines
+  - 128-168 (41) Real-board losses look like handoff bugs, not search failures
+  - 169-231 (63) AlphaZero search has the thinnest evidence and the biggest bill
+  - 232-259 (28) Thirteen moves ranked by expected value
+  - 260-264 (5) Conclusion
+
+## docs/PCB_WORLD_MODELS.md (258 lines)
+- 1-258 (258) World models, model-based RL and AlphaZero-style search for PCB routing: a decision note
+  - 11-36 (26) 0. Verdict (read this first)
+  - 37-64 (28) 1. What "world model" means in the literature
+  - 65-85 (21) 2. Why routing is a different case
+  - 86-182 (97) 3. The parts worth adopting
+    - 88-102 (15) 3.1 Receding-horizon planning with the exact engine and a learned cost-to-go (the control-loop idea)
+    - 103-116 (14) 3.2 Learned predictors of slow outcomes (surrogates)
+    - 117-122 (6) 3.3 Where search and learned values meet the rest of the plan
+    - 123-175 (53) 3.4 AlphaZero-style search over routing order (the plan after M1)
+    - 176-182 (7) 3.5 What not to adopt
+  - 183-195 (13) 4. When a learned latent model would become worth testing (revisit triggers)
+  - 196-210 (15) 5. Experiments, in order, with gates
+  - 211-224 (14) 6. Practical notes for this machine
+  - 225-258 (34) 7. References

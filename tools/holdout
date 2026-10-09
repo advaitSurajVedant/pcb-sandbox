@@ -1,0 +1,204 @@
+#!/usr/bin/env bash
+# holdout: the hidden test (program.md, "The hidden test"). Listed in sandbox.excludedCommands, so it runs outside the
+# Bash sandbox; it is the only way into ~/pcb-data/holdout, which .claude/settings.json denies to every other tool and
+# command. The Referee runs it (you can too, by hand); other roles can't. Like tools/gpu-run, it starts a committed
+# eval/ script detached, but inside a bubblewrap sandbox of its own: no network, the repository and your home
+# read-only (writes under runs/ and /tmp vanish), and two folders set:
+#   PCB_HOLDOUT      the boards, one folder each: unrouted.kicad_pcb (KiCad 5 format or older: upgrade a copy with
+#                    tools/kicad-cli pcb upgrade --force), unrouted.dsn, metadata.normalized.json
+#   PCB_HOLDOUT_OUT  an empty folder for the script's work (converted copies, routes, DRC reports); TMPDIR is in it
+# The script runs the candidate and the reference on every board and prints, as the last line of its output:
+#   {"boards": N, "candidate": {"mean_t2": x, "t0t1": k}, "reference": {"mean_t2": y, "t0t1": m}}
+# (mean_t2: mean legal completion over all N boards; t0t1: boards with an integrity or short failure). The answer is
+# one word:
+#   --need better      yes if x >= y + 0.005 and k <= m   (a line's gate 3)
+#   --need not-worse   yes if x >= y - 0.005 and k <= m   (before a promotion)
+# Everything else stays in ~/.local/state/pcb/holdout/, outside the repository and denied to agents.
+# usage: tools/holdout plumbing <name> --need better|not-worse python3 eval/<script>.py [args...]
+#          the same on 3 small dev-pool boards (the hidden test isn't even visible), with the output shown. First.
+#        tools/holdout run <decision> --need better|not-worse python3 eval/<script>.py [args...]
+#          the hidden test: at most 4 runs a calendar month and one per decision (a run that errors doesn't count)
+#        tools/holdout --status [<id>]
+#        (uv run python <script> works in place of python3 <script>)
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+DATA="$HOME/pcb-data"
+PRIV="$HOME/.local/state/pcb/holdout"
+MARGIN=0.005
+PER_MONTH=4   # yours to change
+
+die() { echo "tools/holdout: $1" >&2; exit "${2:-64}"; }
+own() { [[ -f "$1" && ! -L "$1" ]] && cat "$1"; }   # a file this tool wrote; never through a link
+
+show() {   # show <job id> [full]
+  local d="$PRIV/jobs/$1" mode what a
+  [[ -d "$d" && ! -L "$d" ]] || die "no such job: $1" 1
+  mode="$(own "$d/mode" 2> /dev/null || true)"
+  what="$(own "$d/decision" 2> /dev/null || true), need $(own "$d/need" 2> /dev/null || true)"
+  a="$(own "$d/answer" 2> /dev/null || true)"
+  if [[ "$a" == error ]]; then echo "[holdout] $1 ($what): error: $(own "$d/reason" 2> /dev/null || true)"
+  elif [[ -n "$a" ]]; then echo "[holdout] $1 ($what): $a ($(own "$d/boards" 2> /dev/null || true) boards)"
+  elif [[ -f "$d/pid" ]] && kill -0 "$(own "$d/pid" 2> /dev/null || echo 0)" 2> /dev/null; then
+    echo "[holdout] $1 ($what): running since $(own "$d/started" 2> /dev/null || true)"
+  else
+    echo "[holdout] $1 ($what): stopped without an answer (killed or crashed); it doesn't count"
+  fi
+  if [[ "$mode" == plumbing && "${2:-}" == full ]]; then   # dev boards only: the script never saw the hidden test
+    [[ -f "$d/verdict.json" ]] && echo "[holdout] verdict line: $(own "$d/verdict.json" || true)"
+    echo "[holdout] last 15 lines of its output, then of its errors:"
+    own "$d/out.log" 2> /dev/null | tail -n 15 | cut -c1-240 || true
+    own "$d/err.log" 2> /dev/null | tail -n 15 | cut -c1-240 || true
+  fi
+}
+
+live() {   # live <job dir>: counts against the limits (answered yes/no, or still running)
+  local a
+  a="$(own "$1/answer" 2> /dev/null || true)"
+  [[ "$a" == yes || "$a" == no ]] && return 0
+  [[ -z "$a" && -f "$1/pid" ]] && kill -0 "$(own "$1/pid" 2> /dev/null || echo 0)" 2> /dev/null
+}
+
+if [[ "${1:-}" == "--status" ]]; then
+  if [[ -n "${2:-}" ]]; then
+    [[ "$2" =~ ^[a-z0-9][a-z0-9._-]*$ ]] || die "no such job: $2" 1
+    show "$2" full
+  else
+    while IFS= read -r d; do
+      show "$(basename "$d")"
+    done < <(ls -1td "$PRIV"/jobs/*/ 2> /dev/null | head -n 10)
+    n=0
+    for d in "$PRIV"/jobs/*/; do
+      [[ -d "$d" && "$(own "$d/mode" 2> /dev/null || true)" == run \
+         && "$(own "$d/started" 2> /dev/null | cut -c1-7 || true)" == "$(date +%Y-%m)" ]] && live "${d%/}" && n=$((n + 1))
+    done
+    echo "[holdout] this month: $n of $PER_MONTH runs"
+  fi
+  exit 0
+fi
+
+mode="${1:-}"; name="${2:-}"
+[[ "$mode" == run || "$mode" == plumbing ]] || { sed -n '17,22p' "${BASH_SOURCE[0]}" >&2; exit 64; }
+[[ "${3:-}" == "--need" && ( "${4:-}" == better || "${4:-}" == not-worse ) ]] || die "say --need better or --need not-worse"
+need="$4"; shift 4
+[[ -z "${PCB_ROLE:-}" || "$PCB_ROLE" == referee ]] || die "only the Referee runs the hidden test (program.md)"
+[[ "$name" =~ ^[a-z0-9][a-z0-9._-]{1,60}$ ]] || die "bad name: lowercase letters, digits, . _ - (e.g. promote-fr-keepout-v15)"
+if [[ "${1:-}" == uv && "${2:-}" == run && "${3:-}" == python ]]; then script="${4:-}"
+elif [[ "${1:-}" == python || "${1:-}" == python3 ]]; then script="${2:-}"
+else die "it only starts: python3 eval/<script>.py ... | uv run python eval/<script>.py ..."; fi
+script="${script#./}"
+[[ -n "$script" && -f "$ROOT/$script" ]] || die "script not found (use a repo-relative path): $script"
+[[ "$script" == eval/* ]] || die "the script must live under eval/: $script"
+base="${PCB_BASE_COMMIT:-HEAD}"
+if ! git -C "$ROOT" cat-file -e "$base:$script" 2> /dev/null || ! git -C "$ROOT" diff --quiet "$base" -- router eval \
+   || [[ -n "$(git -C "$ROOT" ls-files --others --exclude-standard -- router eval)" ]]; then
+  die "it runs code exactly as committed at $base: $script must exist there, and router/ and eval/ must have no
+changes since. Unattended: start it in your next task." 65
+fi
+[[ "$(bwrap --ro-bind / / --dev /dev --proc /proc /bin/sh -c 'echo sandbox-ok' 2> /dev/null)" == sandbox-ok ]] \
+  || die "bubblewrap (bwrap) doesn't work here, and the hidden test only runs inside it" 69
+if [[ "$mode" == run ]]; then
+  [[ -e "$DATA/holdout" ]] || die "no hidden test here (run.sh downloads it into ~/pcb-data)" 69
+  ls "$DATA/holdout" > /dev/null 2>&1 && mkdir -p "$PRIV/jobs" 2> /dev/null \
+    || die "it is running inside the sandbox, where the hidden test is unreadable: run it as a plain command (no
+redirect, cd, pipe or \$(...) around it)" 77
+else
+  [[ -f "$DATA/pcbench/index.tsv" ]] || die "no dev pool here (run.sh downloads it into ~/pcb-data)" 69
+  mkdir -p "$PRIV/jobs" 2> /dev/null || die "it is running inside the sandbox: run it as a plain command (no redirect,
+cd, pipe or \$(...) around it)" 77
+fi
+exec 9> "$PRIV/.lock"
+flock -w 20 9 || die "another tools/holdout is starting; try again in a minute" 75
+if [[ "$mode" == run ]]; then
+  boards="$DATA/holdout"
+  n=0
+  for d in "$PRIV"/jobs/*/; do
+    [[ -d "$d" && "$(own "$d/mode" 2> /dev/null || true)" == run ]] || continue
+    live "${d%/}" || continue
+    [[ -f "$d/answer" ]] || die "a hidden-test run is still going ($(basename "$d")); one at a time" 75
+    [[ "$(own "$d/decision" 2> /dev/null || true)" != "$name" ]] || die "decision $name already has its answer ($(basename "$d"))"
+    [[ "$(own "$d/started" 2> /dev/null | cut -c1-7 || true)" == "$(date +%Y-%m)" ]] && n=$((n + 1))
+  done
+  (( n < PER_MONTH )) || die "this month's $PER_MONTH hidden-test runs are used; the decision waits for next month" 75
+  id="$name-$(date +%Y%m%d-%H%M%S)"
+else
+  id="holdout-plumbing-$name-$(date +%Y%m%d-%H%M%S)"
+fi
+dir="$PRIV/jobs/$id"
+[[ ! -e "$dir" ]] || die "$id exists already; try again in a second" 75
+mkdir -p "$dir/work/tmp"
+if [[ "$mode" == plumbing ]]; then
+  boards="$dir/sample"
+  mkdir -p "$boards"
+  for b in $(awk -F'\t' 'NR > 1 && $4 ~ /^[0-9]+$/ {print ($2 == "A" ? 0 : 1) "\t" $4 "\t" $1}' "$DATA/pcbench/index.tsv" \
+             | sort -k1,1n -k2,2n | head -n 3 | cut -f3); do   # the 3 smallest boards, tier A first
+    [[ "$b" =~ ^[A-Za-z0-9._-]+$ && -d "$DATA/pcbench/$b" ]] && cp -r "$DATA/pcbench/$b" "$boards/" && chmod -R u+w "$boards/$b"
+  done
+fi
+expect="$(find "$boards" -mindepth 2 -maxdepth 2 -name unrouted.kicad_pcb 2> /dev/null | wc -l)"
+(( expect > 0 )) || { rm -rf "$dir"; die "no boards found in $boards" 69; }
+echo "$mode" > "$dir/mode"; echo "$name" > "$dir/decision"; echo "$need" > "$dir/need"; echo "$expect" > "$dir/expect"
+date +%Y-%m-%dT%H:%M:%S > "$dir/started"
+printf '%q ' "$@" > "$dir/cmd.txt"; echo >> "$dir/cmd.txt"
+git -C "$ROOT" rev-parse HEAD > "$dir/commit"
+cat > "$dir/verdict.py" <<'PY'
+import json, math, sys
+from pathlib import Path
+d, margin, log = Path(sys.argv[1]), float(sys.argv[2]), sys.argv[3]
+need, expect = (d / "need").read_text().strip(), int((d / "expect").read_text())
+def done(answer, reason="", boards=""):
+    (d / "boards").write_text(f"{boards}\n")
+    if reason:
+        (d / "reason").write_text(reason + "\n")
+    (d / "answer").write_text(answer + "\n")   # written last: it marks the run as finished
+    if log != "-":
+        with open(log, "a") as fh:
+            fh.write("\t".join([(d / "started").read_text().strip(), d.name, (d / "decision").read_text().strip(),
+                                need, answer, str(boards)]) + "\n")
+    sys.exit(0)
+try:
+    rc = int((d / "exit_code").read_text().strip())
+except (OSError, ValueError):
+    rc = -1
+if rc != 0:
+    done("error", f"the script exited with code {rc}")
+lines = [x for x in (d / "out.log").read_text(errors="replace").splitlines() if x.strip()]
+try:
+    v = json.loads(lines[-1], parse_constant=lambda c: float("nan"))
+    n = int(v["boards"])
+    x, k = float(v["candidate"]["mean_t2"]), int(v["candidate"]["t0t1"])
+    y, m = float(v["reference"]["mean_t2"]), int(v["reference"]["t0t1"])
+    assert all(math.isfinite(z) and 0 <= z <= 1 for z in (x, y)) and min(n, k, m) >= 0
+except (IndexError, ValueError, KeyError, TypeError, AssertionError):
+    done("error", "no valid verdict line: the last line of output must be the JSON that tools/holdout's usage shows, "
+                  "with each mean_t2 between 0 and 1")
+(d / "verdict.json").write_text(json.dumps(v) + "\n")
+if n != expect:
+    done("error", f"it scored {n} of the {expect} boards", n)
+ok = k <= m and (x >= y + margin if need == "better" else x >= y - margin)
+done("yes" if ok else "no", boards=n)
+PY
+# the job's own sandbox: everything read-only, no network, its own processes; writes only in its work folder
+sb=(bwrap --die-with-parent --new-session --unshare-net --unshare-pid --unshare-ipc --ro-bind / / --dev /dev
+    --tmpfs /dev/shm --proc /proc)
+[[ "$ROOT/" == /tmp/* || "$HOME/" == /tmp/* ]] || sb+=(--tmpfs /tmp)   # (a test setup under /tmp keeps it read-only)
+for d in "$HOME/.cache" "$HOME/.java" "$ROOT/runs"; do [[ -d "$d" && ! -L "$d" ]] && sb+=(--tmpfs "$d"); done
+for d in "$HOME/.config/kicad" "$HOME/.local/share/kicad"; do   # KiCad gets a writable copy of its settings, if small
+  c="$dir/work/kicad-$(basename "$(dirname "$d")")"
+  [[ -d "$d" && ! -L "$d" ]] || continue
+  mb="$(du -sm "$d" 2> /dev/null | cut -f1)"
+  if [[ "${mb:-999}" =~ ^[0-9]+$ ]] && (( mb <= 64 )) && cp -a "$d" "$c"; then sb+=(--bind "$c" "$d"); fi
+done
+for g in /dev/kfd /dev/dri; do [[ -e "$g" ]] && sb+=(--dev-bind "$g" "$g"); done
+sb+=(--tmpfs "$PRIV" --bind "$dir/work" "$dir/work")
+if [[ "$mode" == plumbing ]]; then
+  sb+=(--ro-bind "$boards" "$boards")
+  [[ -d "$DATA/holdout" ]] && sb+=(--tmpfs "$DATA/holdout")
+fi
+log="-"; [[ "$mode" == run ]] && log="$PRIV/log.tsv"
+cd "$ROOT"
+PCB_HOLDOUT="$boards" PCB_HOLDOUT_OUT="$dir/work" TMPDIR="$dir/work/tmp" UV_OFFLINE=1 setsid nohup bash -c \
+  '"${@:4}" > "$0/out.log" 2> "$0/err.log" < /dev/null; echo $? > "$0/exit_code"; python3 "$0/verdict.py" "$0" "$2" "$3"' \
+  "$dir" unused "$MARGIN" "$log" "${sb[@]}" -- "$@" > /dev/null 2>&1 < /dev/null 9>&- &
+echo $! > "$dir/pid"
+echo "[holdout] started $id on $expect boards (need $need)"
+echo "[holdout] poll later (don't wait in this turn): tools/holdout --status $id"
