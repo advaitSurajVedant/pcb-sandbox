@@ -30,5 +30,9 @@ Checked 2026-10-07:
   cycle.py by hand or in a loop. Since pcb-rmi (accepted 2026-10-08) the driver waits up to 180 min while a job
   runs AND no builder/referee bead is ready; a ready builder bead keeps cycles running during the job.
 
+- Lead Bash: inline `uv run python -c "..."` needs approval (blocked in PLAN c46); jq on data/manifests/*.json works.
+  A bead "parked" only in prose still shows in bd ready and gets claimed: park it with `bd defer <id>` + a note
+  (pcb-a69, c46). Re-check handoff "next" lines against gpu-run limits (scripts/ can't run there).
+
 **Why:** these decided what the first M1 specs could ask for without RFCs.
 **How to apply:** re-check them before specs that depend on KiCad version, zone fills or data hosts. See [[planning-rules]].
