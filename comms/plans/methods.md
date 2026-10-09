@@ -6,7 +6,7 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active | 0 of 11 steps (no noise floor yet) | 0 | pending e4: the next e4-scored version (v19, pcb-jga) becomes best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | e4 release + v19 e4 score (pcb-jga), e4 floor (pcb-2mc), loss breakdown (pcb-nig), dev-v2 freeze (pcb-60c), then v20 = pcb-lhd (bms-c1 zone stitching), then pcb-qnx (portfolio, reopened; gain test on dev-v2), pcb-dp5, pcb-h9a |
+| fr-keepout | active | 0 of 11 counted (1 pending: pcb-lhd, counts at v20's score or at its close without a version; no noise floor yet) | 1 | pending e4: the next e4-scored version (v19 or v20, pcb-jga) becomes best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | e4 released (5942bb3); e4 scores v16 + v19/v20 (pcb-jga steps 2-3), e4 floor (pcb-2mc), pcb-nig, pcb-60c; builder: finish v20 = pcb-lhd, then pcb-qnx, pcb-dp5, pcb-h9a |
 | own-router | exploring | gate 1: 0 of 3 steps | 0 | none | block of 2 steps = pcb-73y (residual router v1), after pcb-lhd and pcb-qnx, before pcb-dp5 |
 | ripup-search | queued | - | 0 | none | - |
 | search | queued | - | 0 | none | order probe first (program.md, line 4) |
@@ -44,6 +44,10 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   e5 (dev-v2, integrity key, FR 2.5.0) goes in pcb-60c after the e4 publishes (pcb-jga, pcb-2mc). The loss breakdown
   pcb-nig moves to smoke and the dev-v2 quick boards (dev-v1 is saturated). Informational c6x: most unclean dev-v2
   boards use 260-272 of 300 s, so time-bound loss may lead; pcb-nig decides.
+- REVIEW c20261008-220311: no version scored. e4 released (eval/RELEASES e4 5942bb3, approved 1d48870; pcb-jga
+  step 1). Builder step 1 on pcb-lhd (35 turns): classify_unconnected.py (bms-c1 v16: 57 = 31 zone-zone, 12
+  pad-zone, 7 pad-pad, 7 other) and stitch.batch(); flat_hierarchy informational: batch caused 1 short, not kept.
+  Open: pad tracks ignore other-net copper. The bms-c1 background run b20a died with the step (no log.json).
 - PLAN c20261008-220311: no status change (no score, no floor). pcb-lhd (v20) is the first counted method step;
   its spec now says HEAD eval/ is the e4 code. pcb-jga step 2 scores v20 instead of v19 if v20 is pending.
 - REVIEW c20261008-214740: no version scored. The builder step was measurement (pcb-0m7: quick suite, 10 boards,
