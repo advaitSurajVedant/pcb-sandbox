@@ -35,7 +35,9 @@ waiting on it. Check right after launch: a pid under 1000 means it is dead, so r
 
 **Why:** a gpu-run job dies with ModuleNotFoundError under `-m`-only entry points, and a rerun under the same id
 silently clobbers the countable run.
-**How to apply:** launch detached runs with a fresh id. For smoke score jobs (about 12 min), lead specs now ask for
-an in-step wait (`python3 runs/referee/wait_for.py runs/jobs/<id>/exit_code 540`, timeout 600000) so the writes land
-in the referee's own step and are not quarantined. For longer jobs, poll in a later session.
+**How to apply:** launch detached runs with a fresh id. For smoke score jobs, lead specs now ask for
+an in-step wait (`python3 runs/referee/wait_for.py runs/jobs/<id>/exit_code 570`, timeout 600000) so the writes land
+in the referee's own step and are not quarantined. fr-keepout v16 smoke took 1290 s (pcb-eci), so plan 3 wait calls.
+score_release names the versioned baseline <id>-v<N>-<sv>.json whatever the evaluator. Rename it to <id>-v<N>-e3-<sv>.json
+when an e2 file of that version exists or the bead asks for it. For longer jobs, poll in a later session.
 See [[e1-release-freeze]], [[sandbox-pid-namespaces]].
