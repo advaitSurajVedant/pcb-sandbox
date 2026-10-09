@@ -9,8 +9,9 @@ Champion: fr-keepout v16 (20c48ec). Before v19 can be promoted it needs an e4 de
 hidden test "not worse".
 Method lines (methods.md): fr-keepout active (counts 0, W 11, best = its next e4-scored version), own-router
 exploring, the rest queued. No noise floor yet, so no line can plateau.
-e4 code is done (pcb-ni9), but there is no RELEASES line yet: pcb-0te, then pcb-jga. c6x step 3 is next. Deferred:
-pcb-9fk. PLAN c20261008-204437 reopened pcb-qnx (after pcb-lhd); its gain test is dev-v2. No ledger status change.
+e4 code is done (pcb-ni9); no RELEASES line yet. pcb-0te step 1 (eval/holdout.py + 7 tests) is committed, but the
+referee hit the 80-turn cap without a handoff; step 2 (plumbing) is next, then pcb-jga. pcb-c6x closed: dev-v2 = 64
+real boards (A26 B22 C14 D2), freeze and release request in pcb-60c. Deferred: pcb-9fk. No ledger status change.
 
 ## Results (referee)
 e3 (reference only since e4 was accepted; no e4 rows yet):
@@ -34,26 +35,26 @@ e2 (reference only): Freerouting 2.4.1 dev-v1: mean T2 .9833, clean .897, mean T
   needs a new release (e5), so pcb-14j's adapter options must go in with pcb-0te.
 - The e4 tree will include the hidden-test harness. It is score-neutral but not in the accepted RFC text. The
   human can object at the release report.
-- dev-v1 is saturated (v19 clean 96/97), so it has no headroom. dev-v2 depends on real boards (c6x). T3 counts
-  input errors too (metrics.py reports input_errors but doesn't subtract them). Policy RFC after c6x.
+- dev-v1 is saturated (v19 clean 96/97), so it has no headroom until dev-v2 is official (e5). T3 counts input
+  errors too (metrics.py reports input_errors but doesn't subtract them).
 - Smoke has headroom (T2 .9095) but can only reject. Promotes need a dev T2 win, and only bms-c1 is left.
-- c6x: both routers fail T0 on 18/48 real boards; 14 have duplicate all-zero footprint uuids (KiCad 4). PLAN:
-  reject them from dev-v2 and keep the list; an integrity-key fix needs an RFC (e5). The hidden-test boards are
-  KiCad 5 files, so the same T0 hole could hide some of them from both routers. 4 T0 fails are unexplained.
+- T0 hole: duplicate footprint uuids predict T0 failure on 48/48 cases (c6x; 63 of 292 pool boards). dev-v2
+  rejects them; only 2 tier-D boards survived. The hidden-test boards are KiCad 5 files, so the hole may hide some
+  of them from both routers. An integrity-key fix is an evaluator change (e5, with dev-v2 and FR 2.5.0's adapter).
 - e4 known limit: a track under the board minimum counts twice in T3 (KiCad track_width + eval_track_width).
-- Cost (1 day, list price): $147; lead $65, referee $58. Caps hit: referee 8, lead 3 (RFC pcb-ywy: lead 40 -> 60).
+- Cost (1 day, list price): $147; lead $65, referee $58. Caps hit: referee 9 (latest c204437, 81/80, no
+  handoff), lead 3 (RFC pcb-ywy: lead 40 -> 60). Referee beads must stay at one deliverable per step.
 - Zone fills: DRC runs on stored fills without a refill (A/A draft: bms-c1 +2.7% area). bms-c1 uses 263-273 of
   300 s. One runner slot; a busy slot exits 75. Seeds are inert.
 
-## Next (PLAN c20261008-204437)
-- [referee] pcb-0te P1 (harness, 2 steps, plumbing only), then pcb-jga (RELEASES line, one e4 job for v16
-  dev+smoke and v19 dev, rule A, "promote pending hidden test"), pcb-2mc (e4 floor), pcb-nig, pcb-14j, pcb-j7g.
-- [builder] pcb-c6x step 3 (decisions in its notes): reject zero-uuid boards and list them, explain the 4 other T0
-  fails from the existing rows, reach 50+ boards that pass T0 for both routers, dev-v2 manifest, referee freeze task.
-- [builder] Then the chain pcb-0m7 (quick suite) -> [fr-keepout] pcb-lhd (v20, bms-c1 stitching) -> pcb-qnx
-  (portfolio, P1; also covers v19's no-result run on 4_digit) -> pcb-dp5 -> pcb-h9a. Gain bar: real mean +max(floor, .005).
+## Next (REVIEW c20261008-204437; PLAN redoes this)
+- [referee] pcb-0te step 2 (plumbing on 73e57ee; recovery note in the bead), then pcb-jga (RELEASES line, one e4
+  job for v16 dev+smoke and v19 dev, rule A, "promote pending hidden test"), pcb-2mc (e4 floor), pcb-nig,
+  pcb-60c (dev-v2 freeze + e5 request: suite, integrity key, FR 2.5.0 adapter; pcb-14j follows it), pcb-j7g.
+- [builder] pcb-0m7 (quick suite) -> [fr-keepout] pcb-lhd (v20, bms-c1 stitching) -> pcb-qnx (portfolio, dev-v2
+  gain test, covers 4_digit no-result) -> pcb-dp5 -> pcb-h9a. Gain bar: real mean +max(floor, .005).
 - [own-router] it gets its first block of 2 builder steps after fr-keepout's first 2-6 method steps (Shares). The
   lead writes that bead when pcb-lhd closes.
 - Lead: write the e4 floor and v19's e4 best into the ledger once they are published, then the hidden-test task
-  for v19. After c6x closes, the dev-v2 + integrity-key release RFC (e5).
+  for v19. PLAN: fold the e5 scope (dev-v2, integrity key, FR 2.5.0) into pcb-60c; the Referee files the request.
 - [human] Decide RFC pcb-ywy (lead turn cap 40 -> 60). Later: the dev-v2 release RFC (e5).

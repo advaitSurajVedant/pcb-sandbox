@@ -249,3 +249,6 @@ metadata:
 - Lead own turn cap ~40: PLAN c20261008-192222 hit error_max_turns at 41 (work landed, commit says "no summary").
   In Bash use absolute paths (cd + relative jq/head needs approval; no process substitution). Batch reads.
 **Why:** a capped PLAN can lose its handoff. **How to apply:** PLAN/REVIEW under 30 tool calls; parallelize reads.
+- New suites become official only through the Referee's evaluator-release request (program.md l.127): the lead
+  folds release scope (suite, evaluator fixes, adapter options) into that referee bead, not its own RFC. A capped
+  step with no handoff (referee c204437, 81/80): append a recovery note (commit, what passed, next step) to its bead.
