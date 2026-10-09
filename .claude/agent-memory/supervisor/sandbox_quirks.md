@@ -12,9 +12,10 @@ metadata:
   step whose session_id is null. Their timestamps are UTC (local time is UTC-7). Match on the first timestamp.
 - `git status` in the supervisor sandbox shows untracked .bashrc, .gitconfig, .mcp.json, .idea, .claude/commands,
   and similar. They are /dev/null char devices from the sandbox mounts, not real files. Ignore them.
-- tools/cycle.py: the turn_cap problem fires when turns >= MAX_TURNS (referee 60), even if the step succeeded and
-  closed its bead. Check `bd show` before you treat it as stuck. A step can report turns above the cap (67/60) and
-  still end with subtype success. RFC turn-cap-only-when-unfinished (2026-10-08) proposes a fix.
+- tools/cycle.py (since 10-09): caps are lead 60, referee 80, builder 60. turn_cap fires when turns >= cap AND
+  (subtype != success OR the role has an in_progress bead). So a successful multi-step bead left in_progress
+  trips it. A step can report turns above the cap (90/80) and still end with subtype success. Check `bd show`,
+  the commit and the handoff before you treat it as stuck.
 - Bash blocks `f=~/...` (tilde in an assignment). Use the absolute path /home/advait/.claude/projects/... instead.
   The transcript lists every command twice. To list each command once: `grep -o '"command":"[^"]\{0,130\}' <f> | uniq | nl`
   (an awk filter in the pipe needs approval). To see the results: grep -o '"type":"tool_result","content":"[^"]\{0,160\}'.
