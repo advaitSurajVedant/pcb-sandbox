@@ -6,8 +6,8 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 (pcb-60c, steps 1a-2 done; step 2 left the fanout text, the release note and the tests open) -> e5 floor (pcb-2mc) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
-| placement | exploring | gate 1: 0 of 3 steps | 0 | none | builder next: place-v1 suite (pcb-512, data, no line; P0 pass 56 of 140, routing job not launched yet), then block of 2 = pcb-g6o (placer v1); scorer pcb-n03 |
+| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 released (RELEASES e5 716d345, pcb-x8c) -> e5 floor (pcb-2mc, ready) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
+| placement | exploring | gate 1: 0 of 3 steps | 0 | none | builder next: place-v1 suite (pcb-512, data, no line; routing job running, all routed T0 false from layer names: canonicalize inputs before freeze), then block of 2 = pcb-g6o (placer v1); scorer pcb-n03 |
 | joint-search | queued | - | 0 | none | rip-up and route moves on a dev suite first; place moves after placement gate 1 |
 | predictor | queued | - | 0 | none | GPU check pcb-h0g deferred: torch not in pyproject.toml yet (human, run.sh) |
 | own-router | queued | gate 1: 0 of 3 steps | 0 | none | only if the inner router is the bottleneck; pcb-73y deferred |
@@ -52,6 +52,8 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   mean T2 on the current dev suite falls by more than the floor below the parked score, or place-v1 boards fail
   for routing reasons. pcb-qnx, pcb-dp5, pcb-h9a deferred ("Not now: tuning fr-keepout for small gains").
   pcb-jga closed: VERSION = e5 made e4 rows informational.
+- REVIEW c20261009-114909: no version scored, counts unchanged. e5 released: eval/RELEASES e5 = 716d345 (approved
+  9b047b0), pytest 191 passed, canaries 20/20 with 0 false positives, suite hashes match (pcb-x8c). e5 rows count now.
 - REVIEW c20261009-092008: no version scored, counts unchanged. Referee pcb-60c 1b (74 turns): dev-v2 frozen
   (56 real boards, 54 github families, sha 2dd54ac0; 31 keep fixed pad/footprint input errors, so they can never
   be clean); dev-v2 promotes and decides line_gain, dev-v1 becomes a guard (may reject, never promotes).
@@ -105,6 +107,10 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   are unique and nonzero (c6x pool dup == 0, not zero_uuid.json): the pinned v19 commit uses the e4 import-ses.
 - PLAN c20261009-112506: no status change (nothing scored). pcb-512 step 2 also checks that free parts lie wholly
   outside the outline; one gpu-run routing job, polled in step 3. pcb-g6o (block of 2) follows pcb-512.
+- REVIEW c20261009-114909: gate 1 still 0 of 3 (pcb-512 is data). Its routing job (gpu-run, sequential, v19)
+  had routed 14 of 56 by 12:02 (informational: 13 with T2 1, T1 0). Every routed row fails T0, and only in the layers
+  section: the references lack KiCad 9 user layer names, which the router's pcbnew save adds. Inputs must be
+  canonicalized (pcbnew round-trip) before the freeze, or every placer output fails T0 the same way.
 - REVIEW c20261009-092008: gate 1 still 0 of 3 (pcb-512 is data, no line). Step 1 (24 turns): 139 candidates
   converted to input + reference + fixed.json (filters dropped 487 input-error, 98 footprint-range, 169 not in pool,
   55 dup-uuid). Step 2: P0 check of the references, route them with v19 via gpu-run; step 3: pick ~40, freeze task.

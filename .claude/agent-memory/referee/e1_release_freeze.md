@@ -1,6 +1,6 @@
 ---
 name: e1-release-freeze
-description: eval/ is frozen at the current release (e1 9b30057; e2 69e40e9; e3 ece601a; e4 5942bb3, approved 1d48870); any tracked eval/ edit makes every run informational until a new release by RFC
+description: eval/ is frozen at the current release (e1 9b30057; e2 69e40e9; e3 ece601a; e4 5942bb3, approved 1d48870; e5 716d345, approved 9b047b0); any tracked eval/ edit makes every run informational until a new release by RFC
 metadata:
   type: project
 ---
@@ -21,6 +21,9 @@ e4 (2026-10-08, pcb-jga step 1): RELEASES line e4 5942bb3 (release) 1d48870 (app
 the RFC before the code existed, so approved->release holds the whole implementation (pcb-ni9) plus holdout.py;
 playbook preflight "diff lists only VERSION" applies only to approve-the-tree releases. Check the release note in
 PROTOCOL.md §1 names the extra files instead, and verify with publish.release_commit('eN').
+e5 (2026-10-09, pcb-x8c): RELEASES line e5 716d345 (release, the human applied pcb-60c step 3) 9b047b0 (approved);
+RFC field = comms/rfc/2026-10-09-e5-release-note.md. Final tree checked: 191 tests, 20/20 canaries, 3 suite hashes.
+Quick check script: runs/referee/e5-release/check_release.py (release_commit + same_eval_tree vs HEAD).
 
 **Why:** the human approved a specific tree; tests and README count as part of it, so even a harmless test fix
 silently downgrades every later result to informational.

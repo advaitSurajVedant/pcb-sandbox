@@ -19,8 +19,9 @@ Only reports produced under this protocol count as results.
   control_dup_uuid_reordered (must pass), 20 flagged canaries in all; (c) the real-board dev suite dev-v2 and
   suite roles (§4: dev-v2 promotes and decides line_gain, dev-v1 only guards); (d) the Freerouting adapter
   takes `--fr-version` 2.4.1 (default) or 2.5.0, pins it for tools/freerouting, checks the version in its log,
-  and gives the fanout stage the job timeout (§7). Tiers, `metrics.POLICY`, the own checks, the comparison and
-  the decision are unchanged from e4. e4 = e3 + two own checks (eval/README.md
+  and can give the fanout stage the job timeout on request (`--fanout-timeout`, off in both baselines, §7).
+  Tiers, `metrics.POLICY`, the own checks, the comparison and the decision are unchanged from e4.
+  e4 = e3 + two own checks (eval/README.md
   "eval/metrics.py"): (a) `eval_track_width`: a track segment or arc that is not in the input board and is
   narrower than max(the input project's `min_track_width`, `metrics.MIN_TRACK_MM` = 0.1 mm) is a T3 error and
   its copper is pruned before T2 is measured; (b) blind, buried and micro vias count only on the copper layers
@@ -144,9 +145,12 @@ on any other suite -> inconclusive ("promotion needs the dev suite"). Condition 
   2.4.1 stays the default and the reference). The adapter pins the version for tools/freerouting (each
   version keeps its own settings folder runs/freerouting/v<version>/), records `freerouting_version_seen`
   from Freerouting's log and fails the run if it names another version. Both versions get
-  `--router.job_timeout` and `--router.fanout.timeout` = `plan()`'s job timeout (about 203 s at a 300 s
-  budget), so neither can run past the budget. 2.5.0 was developed on the PCBench boards, hidden test
-  included: say so next to any 2.5.0 number.
+  `--router.job_timeout` = `plan()`'s job timeout (about 203 s at a 300 s budget) and are killed at `plan()`'s
+  hard limit (the budget minus the import reserve), so neither can run past the budget; a killed run leaves no
+  session and returns the unrouted input. `--fanout-timeout` also passes `--router.fanout.timeout` = the job
+  timeout; it is off by default and neither baseline spec uses it, so 2.4.1 keeps its e4 command and the two
+  specs differ only in the version. 2.5.0 was developed on the PCBench boards, hidden test included: say so
+  next to any 2.5.0 number.
 Baseline numbers are produced by the harness like any candidate and stored in scoreboard/baselines/.
 
 ## 8. Report: scoreboard/reports/<id>.json
