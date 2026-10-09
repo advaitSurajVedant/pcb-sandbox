@@ -1,5 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [pcbench input errors](pcbench_input_errors.md) — 31/64 dev-v2 boards have fixed courtyard/mask errors (kept, never clean); matters for P0
 - [holdout plain commands](holdout_plain_commands.md) — every tools/holdout call bare, --status too; `; date` → false "no such job"
 - [audit scope](audit_scope_discipline.md) — audits: report from on-disk JSONs first, only named runs; e1-e3 via *.Cu bias fixed in e4
 - [width + wlt checks](width_and_wlt_checks.md) — e3 misses 0 mm tracks (e4 eval_track_width fixes); compare_reports --width; wlt = [W, L, T]

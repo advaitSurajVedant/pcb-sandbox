@@ -94,6 +94,17 @@ def test_smoke_never_promotes():
     assert d["decision"] == "inconclusive" and "dev" in d["reason"]
 
 
+def test_dev_v1_only_guards_under_e5():
+    """e5: run_suite gives dev-v1 (suite "dev") role "guard", which may reject but never promote."""
+    from eval import run_suite
+
+    assert run_suite.SUITE_ROLES.get("dev") == "guard" and "dev-v2" not in run_suite.SUITE_ROLES
+    A = boards(20)
+    B = boards(10) + [row(f"b{i:02d}", T2=0.8, clean=False) for i in range(10, 20)]
+    assert compare.decide(A, B, META, META, "guard")["decision"] == "inconclusive"
+    assert compare.decide(B, A, META, META, "guard")["decision"] == "reject"
+
+
 def test_reject_on_a_single_short():
     A = boards(19) + [row("b19", T1=1, clean=False)]
     B = boards(10, T2=0.5, clean=False) + [row(f"b{i:02d}", T2=0.5, clean=False) for i in range(10, 20)]

@@ -35,6 +35,9 @@ from eval.suites import build  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "runs" / "eval"
 PROJECT_EXTS = (".kicad_pro", ".kicad_dru")
+# e5 (PROTOCOL §4): dev-v2 is the dev suite that may promote; dev-v1 (suite "dev", whose frozen manifest says
+# role "dev") only guards: like smoke, it may reject or be inconclusive (compare.decide promotes on "dev" only).
+SUITE_ROLES = {"dev": "guard"}
 DETAIL_KEYS = ("required", "unconnected_legal", "error_types", "shorts", "deleted_copper", "stripped_zone_fills",
                "prune_rounds", "capped_types", "copy_similarity", "integrity", "error", "kicad_version",
                "wirelength_mm", "hpwl_mm", "own_checks")
@@ -121,7 +124,8 @@ def run_one(spec: dict, case: dict, seed: int, budget_s: float, root: Path) -> d
 def run(spec: dict, suite: str, boards=None, skip_gate: bool = False, out_root=None, suite_root=None) -> dict:
     manifest = build.load(suite)
     meta = {"candidate": spec["id"], "spec": spec, "suite": manifest["suite"], "suite_version": manifest.get("version"),
-            "suite_role": manifest.get("role", manifest["suite"]), "suite_sha256": build.sha256(build.manifest_path(suite)),
+            "suite_role": SUITE_ROLES.get(manifest["suite"], manifest.get("role", manifest["suite"])),
+            "suite_sha256": build.sha256(build.manifest_path(suite)),
             "evaluator": metrics.EVALUATOR, "eval_commit": eval_commit(), "budget": manifest["budget"],
             "hardware": hardware(), "seeds": spec.get("seeds", [0]), "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
     if not skip_gate:
