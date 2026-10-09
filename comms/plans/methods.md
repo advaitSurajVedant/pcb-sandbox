@@ -6,7 +6,7 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 (pcb-60c, step 1a done) -> e5 floor (pcb-2mc) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
+| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 (pcb-60c, steps 1a-1b done) -> e5 floor (pcb-2mc) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
 | placement | exploring | gate 1: 0 of 3 steps | 0 | none | builder next: place-v1 suite (pcb-512, data, no line), then block of 2 = pcb-g6o (placer v1); scorer pcb-n03 |
 | joint-search | queued | - | 0 | none | rip-up and route moves on a dev suite first; place moves after placement gate 1 |
 | predictor | queued | - | 0 | none | GPU check pcb-h0g deferred: torch not in pyproject.toml yet (human, run.sh) |
@@ -52,6 +52,9 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   mean T2 on the current dev suite falls by more than the floor below the parked score, or place-v1 boards fail
   for routing reasons. pcb-qnx, pcb-dp5, pcb-h9a deferred ("Not now: tuning fr-keepout for small gains").
   pcb-jga closed: VERSION = e5 made e4 rows informational.
+- REVIEW c20261009-092008: no version scored, counts unchanged. Referee pcb-60c 1b (74 turns): dev-v2 frozen
+  (56 real boards, 54 github families, sha 2dd54ac0; 31 keep fixed pad/footprint input errors, so they can never
+  be clean); dev-v2 promotes and decides line_gain, dev-v1 becomes a guard (may reject, never promotes).
 - REVIEW c20261009-084022: no version scored. pcb-lhd step 2 closed it with v20 (router f1ef758): stitch.batch
   vias only (pad tracks off; they shorted on other-net copper). Informational (e4 code): bms-c1 57 -> 48/49
   unconnected, T2 .863 -> .885, T3 1, other 4 boards no loss. Both pcb-lhd steps count at v20's e5 score. That was
@@ -100,6 +103,9 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   pcb-g6o (placer v1). Shares: fr-keepout has 1 method step left, so placement gets the builder after that.
 - PLAN c20261009-092008: no status change (nothing scored). pcb-512 now takes only boards whose footprint uuids
   are unique and nonzero (c6x pool dup == 0, not zero_uuid.json): the pinned v19 commit uses the e4 import-ses.
+- REVIEW c20261009-092008: gate 1 still 0 of 3 (pcb-512 is data, no line). Step 1 (24 turns): 139 candidates
+  converted to input + reference + fixed.json (filters dropped 487 input-error, 98 footprint-range, 169 not in pool,
+  55 dup-uuid). Step 2: P0 check of the references, route them with v19 via gpu-run; step 3: pick ~40, freeze task.
 
 ### joint-search
 - Hypothesis: tree search over typed moves (place, rip-up, route) with heuristics and the routed result as value
