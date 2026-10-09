@@ -1,5 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [holdout plain commands](holdout_plain_commands.md) — every tools/holdout call bare, --status too; `; date` → false "no such job"
 - [audit scope](audit_scope_discipline.md) — audits: report from on-disk JSONs first, only named runs; e1-e3 via *.Cu bias fixed in e4
 - [width + wlt checks](width_and_wlt_checks.md) — e3 misses 0 mm tracks (e4 eval_track_width fixes); compare_reports --width; wlt = [W, L, T]
 - [few-board bootstrap floor](few_board_bootstrap_floor.md) — <=3 improved boards of 97 → cond 3 fails under e2; k=4 barely passes (v16, xu1): do a leave-one-out
