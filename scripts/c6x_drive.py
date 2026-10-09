@@ -15,5 +15,5 @@ def go(b):
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-with ThreadPoolExecutor(4) as ex:
+with ThreadPoolExecutor(6) as ex:
     list(ex.map(go, boards))
