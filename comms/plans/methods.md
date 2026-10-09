@@ -6,8 +6,8 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active, freeze pending | 0 of 11 counted (1 pending: pcb-lhd, counts at v20's score or at its close without a version; no noise floor yet) | 1 | pending e5: its next e5-scored version (v20 or v19, pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | finish v20 (pcb-lhd), then e5 (pcb-60c), e5 floor (pcb-2mc), score v20/v19 (pcb-wfb), FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
-| placement | exploring | gate 1: 0 of 3 steps | 0 | none | after the place-v1 suite (pcb-512): block of 2 = pcb-g6o (placer v1); scorer pcb-n03 |
+| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 (pcb-60c, step 1a done) -> e5 floor (pcb-2mc) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
+| placement | exploring | gate 1: 0 of 3 steps | 0 | none | builder next: place-v1 suite (pcb-512, data, no line), then block of 2 = pcb-g6o (placer v1); scorer pcb-n03 |
 | joint-search | queued | - | 0 | none | rip-up and route moves on a dev suite first; place moves after placement gate 1 |
 | predictor | queued | - | 0 | none | GPU check pcb-h0g deferred: torch not in pyproject.toml yet (human, run.sh) |
 | own-router | queued | gate 1: 0 of 3 steps | 0 | none | only if the inner router is the bottleneck; pcb-73y deferred |
@@ -52,6 +52,11 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   mean T2 on the current dev suite falls by more than the floor below the parked score, or place-v1 boards fail
   for routing reasons. pcb-qnx, pcb-dp5, pcb-h9a deferred ("Not now: tuning fr-keepout for small gains").
   pcb-jga closed: VERSION = e5 made e4 rows informational.
+- REVIEW c20261009-084022: no version scored. pcb-lhd step 2 closed it with v20 (router f1ef758): stitch.batch
+  vias only (pad tracks off; they shorted on other-net copper). Informational (e4 code): bms-c1 57 -> 48/49
+  unconnected, T2 .863 -> .885, T3 1, other 4 boards no loss. Both pcb-lhd steps count at v20's e5 score. That was
+  the line's last method step. Referee e5 step 1a: the dup-uuid T0 failures came from eval/kicad_py.py import-ses
+  (positions restored by uuid); fr-keepout calls the same op, so e5 changes its output on shared-uuid boards.
 - PLAN c20261008-214740: no status change (no score, no floor). The builder does measurement (pcb-0m7, quick suite).
   e5 (dev-v2, integrity key, FR 2.5.0) goes in pcb-60c after the e4 publishes (pcb-jga, pcb-2mc). The loss breakdown
   pcb-nig moves to smoke and the dev-v2 quick boards (dev-v1 is saturated). Informational c6x: most unclean dev-v2
