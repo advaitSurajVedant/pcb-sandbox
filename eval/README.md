@@ -1,5 +1,5 @@
 # eval/ (referee-owned)
-Evaluation harness: drc.py, integrity.py, metrics.py, compare.py, run_suite.py, canaries/, suites/, baselines/, tests/.
+Evaluation harness: drc.py, integrity.py, metrics.py, compare.py, run_suite.py, holdout.py, canaries/, suites/, baselines/, tests/.
 Evaluator e4 is in force (eval/VERSION, human-owned; release commit in eval/RELEASES; rules in PROTOCOL.md).
 A run counts only if its eval/ tree equals the release commit's (`eval/baselines/publish.py` status).
 
@@ -199,6 +199,15 @@ orientation (`import.footprints_restored`). Freerouting ignores copper text (son
 (StickHub: 72 track_width errors). KiCad's SES import assigns random uuids and item order, so two
 identical runs give different files with the same copper (compare with a copper fingerprint, as the test does).
 
+## eval/holdout.py: the hidden test's runner (PROTOCOL §10)
+Started only by tools/holdout (plumbing first): `python3 eval/holdout.py --candidate <spec>@<commit> --reference
+<spec>@<commit> [--budget S] [--jobs J]`. It re-executes itself under the repository's .venv (tools/holdout's
+sandbox has no network for uv), rebuilds each side's code tree in $PCB_HOLDOUT_OUT/trees (router/ at the side's
+commit by `git archive`, eval/ at HEAD, tools -> tools/), runs Python commands under that interpreter, saves each
+KiCad 5 board twice with pcbnew 9.0.8 (kicad-cli 9.0.8 has no `pcb upgrade`; one save keeps KiCad 4/5 layer
+names), and scores with `run_suite.run_one`. It writes only in $PCB_HOLDOUT_OUT and prints a start line, a summary
+line and the verdict line (last). Per-board rows: $PCB_HOLDOUT_OUT/rows-<side>.jsonl (private under tools/holdout).
+
 ## Known behaviour and limits (kicad-cli 9.0.8)
 - DRC exclusions: 12 attempts to add a project `drc_exclusions` entry did not exclude anything (the marker
   position in the key is not in the JSON report). Either way, integrity rejects any change to
@@ -221,7 +230,8 @@ identical runs give different files with the same copper (compare with a copper 
 test_sexpr, test_drc, test_integrity, test_geom, test_metrics, test_own_checks_e4 (track width floor, via
 span; in-memory boards, no DRC), test_canaries (runs the full gate; canaries may add `expect_types`, error
 types that must appear in `detail.error_types`, and `rules`, board rules set in both input and routed project),
-test_suites, test_compare, test_run_suite, test_baseline (runs Freerouting on the fixture; skipped without it).
+test_suites, test_compare, test_run_suite, test_baseline (runs Freerouting on the fixture; skipped without it),
+test_holdout (verdict numbers from synthetic rows; end to end null vs null on a fake hidden-test folder).
 Fixture: `fixtures/ecc83-pp.kicad_pcb` + `.kicad_pro` (KiCad 9.0 demo, 2 layers, 15 footprints, routed, GND
 zone on B.Cu). `conftest.py` builds mutated copies (add_short, strip_tracks, strip_zone_fills,
 to_kicad10_nets, project edits).

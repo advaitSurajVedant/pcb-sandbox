@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-08-builder-c6x-dev-v2",
+  "role": "builder",
+  "task": "pcb-c6x",
+  "hypothesis": "a real-board suite from pcbench with clean unrouted inputs separates plain Freerouting from fr-keepout v19",
+  "commit": "434c17e",
+  "config": {"routers": ["freerouting 2.4.1 plain", "fr-keepout v19"], "budget_s": 300},
+  "dataset": "data/manifests/dev-v2.json",
+  "seeds": [0],
+  "budget": {"wall_s": 300, "gpu_h": 0},
+  "used": {"wall_s": 300, "gpu_h": 0},
+  "outputs": ["runs/builder/c6x/scored.jsonl", "data/manifests/dev-v2.json", "data/manifests/dev-v2.SHA256SUMS"],
+  "informational_metrics": {"boards_routed": 84, "v19_better": 53, "fr_better": 7, "tie": 24, "both_clean": 12, "neither_clean": 65, "suite_boards": 64},
+  "status": "done"
+}

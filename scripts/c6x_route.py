@@ -16,7 +16,7 @@ budget = sys.argv[2] if len(sys.argv) > 2 else "300"
 d = ROOT / "runs/builder/c6x/b" / b
 d.mkdir(parents=True, exist_ok=True)
 raw = d / "orig.kicad_pcb"
-inp = d / "input.kicad_pcb"
+inp = d / ("input2.kicad_pcb" if (d / "input2.kicad_pcb").exists() else "input.kicad_pcb")
 shutil.copyfile(Path.home() / "pcb-data/pcbench" / b / "unrouted.kicad_pcb", raw)
 row = {"board": b}
 if not inp.exists():

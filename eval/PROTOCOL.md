@@ -7,7 +7,7 @@ Only reports produced under this protocol count as results.
 ## 1. What e4 fixes
 - Tools: `tools/kicad-cli` (KiCad 9.0.8; a different version is a protocol change), Python stdlib only.
 - KiCad's Python (`/usr/bin/python3` with pcbnew 9.0.8) only to build suite cases and in the baseline adapter.
-- Code: eval/{sexpr,drc,integrity,geom,metrics,compare,run_suite,kicad_py}.py, eval/suites/, eval/canaries/,
+- Code: eval/{sexpr,drc,integrity,geom,metrics,compare,run_suite,kicad_py,holdout}.py, eval/suites/, eval/canaries/,
   eval/run_canaries.py, eval/baselines/, eval/jobs/, as of the release commit recorded in eval/RELEASES.
   eval/VERSION (human-owned) names the evaluator in force. e4 = e3 + two own checks (eval/README.md
   "eval/metrics.py"): (a) `eval_track_width`: a track segment or arc that is not in the input board and is
@@ -135,3 +135,23 @@ GitHub (4 repos; L2 4, L3 2, L4 1), so the bootstrap over boards, and with it a 
 planted synthetic boards. Its sources are not tracked in git: if the builder regenerates or deletes one, every
 dev run fails closed until the source is restored (referee restore copy: runs/referee/dev-v1-sources/, with a
 sha256 list).
+
+## 10. The hidden test (eval/holdout.py, tools/holdout)
+program.md "The hidden test": about 200 real boards (~/pcb-data/holdout) that no agent reads. Only the referee runs
+them, only as `tools/holdout run <decision> --need better|not-worse python3 eval/holdout.py --candidate
+<spec>@<commit> --reference <spec>@<commit>` (a plain command; `tools/holdout plumbing` runs the same on 3 small
+dev-pool boards and shows the output, so it comes first after any change to the script). Before a promote decision
+the reference is the champion and the need is `not-worse` (decision `promote-<candidate id>`); at a line's gate 3 it
+is the line's best against the champion with `better` (decision `gate3-<line>`). The script uses this harness:
+the canary gate (§3) first, inside tools/holdout's sandbox (a failure ends the run without a verdict); each side's code = router/ at its commit + eval/ at HEAD; each board's unrouted.kicad_pcb saved twice with pcbnew
+9.0.8 (as dev-v2's inputs; a board that fails this is an error for both sides); `run_suite.run_one` per board and
+side with the dev suite's wall-clock budget (300 s), one seed, 4 runs at a time on the referee cores, a board's two
+runs back to back in alternating order; `metrics.tiers` against the prepared input without reference copper. Its
+last output line is `{"boards": N, "candidate": {"mean_t2": x, "t0t1": k}, "reference": {"mean_t2": y, "t0t1": m}}`:
+mean_t2 = `compare.aggregate` mean_T2 over all N boards (errors count 0), t0t1 = boards whose `compare.board_value`
+has T0 false or T1 > 0. tools/holdout answers yes when k <= m and x >= y + 0.005 (better) or x >= y - 0.005
+(not-worse). Per-board results stay private; the report records only `"hidden_test": {"decision", "need",
+"answer"}`. A no stops the promotion (or misses gate 3); at most 4 runs a calendar month, one per decision. A
+harness exception on one side of a board ends the run without a verdict (tools/holdout: error, the run doesn't
+count). Freerouting 2.5.0 was developed on these boards, so a yes for a switch to it proves less (say so in the
+report).

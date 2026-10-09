@@ -1,0 +1,331 @@
+{
+ "name": "dev-v2",
+ "ids": [
+  "pcbench__4_digit_hex_display_4_digit_display",
+  "pcbench__655_testboard",
+  "pcbench__74Logic_SA_ADC_SA-ADC",
+  "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+  "pcbench__Aleste-520EX_aleste",
+  "pcbench__AmpOne_dev-AmpOne",
+  "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+  "pcbench__ESPLux_Board",
+  "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+  "pcbench__NRC2016_usb_sio",
+  "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+  "pcbench__NiMH-Charger_NiMH_Charger",
+  "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+  "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+  "pcbench__PCB_serie_led_strip",
+  "pcbench__RASPMINI_RASPmini",
+  "pcbench__SPEX_HAB_Mainboard_Hardware_Power",
+  "pcbench__Starling__autosave-Starling_WiPSU_ver_0.1",
+  "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+  "pcbench__ThinkerShield_ThinkerShield",
+  "pcbench__Thremal-Printer_thermal_printer",
+  "pcbench__USBtin_USBtin",
+  "pcbench__badge2016_Badge_init",
+  "pcbench__beast-phat_beast-phat",
+  "pcbench__bypass_crossmix_bypass_crossmix",
+  "pcbench__cat-trainer_teensy_base_pcb",
+  "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+  "pcbench__deskbot_breakout",
+  "pcbench__eBUS-Adapter_Henning",
+  "pcbench__esp-leipa_esp-12",
+  "pcbench__f.60_keyboard",
+  "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+  "pcbench__karabas-nano_karabas-nano-revB",
+  "pcbench__kitspace_120-channel-test-board",
+  "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+  "pcbench__kitspace_Control_20Board",
+  "pcbench__kitspace_PIS",
+  "pcbench__kitspace_PSLab",
+  "pcbench__kitspace_Potentiometer_mount_24LED",
+  "pcbench__kitspace_RPi_shield",
+  "pcbench__kitspace_dropbot-front-panel",
+  "pcbench__kitspace_flypi",
+  "pcbench__kitspace_led_driver",
+  "pcbench__kitspace_ss_relay",
+  "pcbench__kitspace_trans_switch_volt_amp",
+  "pcbench__kitspace_tt_nano_HAT_b1",
+  "pcbench__makerspace-emonth_load_box",
+  "pcbench__mearm-base-pcb_ServoPCB",
+  "pcbench__mechkeys_isp",
+  "pcbench__mechkeys_lfk78-jtag",
+  "pcbench__mini-whip_mini-whip",
+  "pcbench__mppt-2420-hc_mppt-2420-hc",
+  "pcbench__nRF24breakoutBoard_nRF24-breakout",
+  "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+  "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+  "pcbench__prog-cc-100mA_prog-cc-100mA",
+  "pcbench__pwm-2420-lus_pwm-2420-lus",
+  "pcbench__rotorcontrol_nanomount",
+  "pcbench__srambo_1_srambo_1",
+  "pcbench__teensy-weather-badge_teensyi2c",
+  "pcbench__teensy-wifi-weather-logger_teensyi2c",
+  "pcbench__tiny-8088_Computer",
+  "pcbench__wavegen_waveform-generator",
+  "pcbench__z2amiller_sensorboard"
+ ],
+ "repos": {
+  "github:RobertBaruch/4_digit_hex_display": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:johnfertitta/655": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:schilkp/74Logic_SA_ADC": {
+   "license": "MIT",
+   "boards": 1
+  },
+  "github:jbtronics/AVR-ZIF-Programmer": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:LasDesu/Aleste-520EX": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:ohdsp/AmpOne": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:wickerbox/E202VAR-Natural-Radio-Receiver": {
+   "license": "unclear",
+   "boards": 1
+  },
+  "github:pretenda/ESPLux": {
+   "license": "CC-BY-SA-4.0",
+   "boards": 1
+  },
+  "github:Faust-Lighting/Horticulture_Light_EQ_3-Band": {
+   "license": "GPL-3.0",
+   "boards": 1
+  },
+  "github:alangarf/NRC2016": {
+   "license": "MIT",
+   "boards": 1
+  },
+  "github:CIDARLAB/Neptune-Hardware": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:deefstes/NiMH-Charger": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:OpenElectronicsLab/OpenHardwareExG_Shield": {
+   "license": "unclear",
+   "boards": 1
+  },
+  "github:OlliL/P8000_WDC_Emulator": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:theopenbar/PCB": {
+   "license": "GPL-3.0",
+   "boards": 1
+  },
+  "github:zwb800/RASPMINI": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:rit-spex/SPEX_HAB_Mainboard_Hardware": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:ExploreEmbedded/Starling": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:dqmcdonald/SynthDrumTrigger": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:freetronics/ThinkerShield": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:gpthimble/Thremal-Printer": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:Villanut0/USBtin": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:bornhack/badge2016": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:balena-io-experimental/beast-phat": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:cosmoproject/bypass_crossmix": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:james481/cat-trainer": {
+   "license": "BSD-3-Clause-Clear",
+   "boards": 1
+  },
+  "github:efosmark/cobwebb-junction-box": {
+   "license": "unclear",
+   "boards": 1
+  },
+  "github:superlou/deskbot": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:jasiek/eBUS-Adapter": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:sisuware/esp-leipa": {
+   "license": "MIT",
+   "boards": 1
+  },
+  "github:robertcalvert/f.60": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:m3h7/hm-mod-rpi-rtc": {
+   "license": "unclear",
+   "boards": 1
+  },
+  "github:andykarpov/karabas-nano": {
+   "license": "WTFPL",
+   "boards": 1
+  },
+  "github:sci-bots/dropbot-120-channel-test-board.kicad": {
+   "license": "[{'name': 'Creative Commons', 'link': 'https://raw.githubusercontent.com/sci-bots/dropbot-120-channel-test-board.kicad/m",
+   "boards": 1
+  },
+  "github:balthazar-space/balthazarKeyboard3": {
+   "license": "[{'name': 'CERN', 'link': 'https://raw.githubusercontent.com/balthazar-space/balthazarKeyboard3/main/LICENSE.md'}]",
+   "boards": 1
+  },
+  "github:nasa-jpl/open-source-rover": {
+   "license": "[{'name': 'Apache', 'link': 'https://raw.githubusercontent.com/nasa-jpl/open-source-rover/master/LICENSE.txt'}]",
+   "boards": 1
+  },
+  "github:nerdyscout/NodeMCU": {
+   "license": "[{'name': 'Creative Commons', 'link': 'https://raw.githubusercontent.com/nerdyscout/NodeMCU/master/lib/LICENSE.md'}, {'n",
+   "boards": 1
+  },
+  "github:fossasia/pslab-hardware": {
+   "license": "[{'name': 'Apache', 'link': 'https://raw.githubusercontent.com/fossasia/pslab-hardware/pslab-v6/LICENSE'}]",
+   "boards": 1
+  },
+  "github:BadenLab/LED-Zappelin": {
+   "license": "[{'name': 'GNU', 'link': 'https://raw.githubusercontent.com/BadenLab/LED-Zappelin/master/LICENSE'}, {'name': 'CERN', 'li",
+   "boards": 1
+  },
+  "github:matiasandina/FEDWatcher": {
+   "license": "[{'name': 'MIT', 'link': 'https://raw.githubusercontent.com/matiasandina/FEDWatcher/main/LICENSE'}]",
+   "boards": 1
+  },
+  "github:sci-bots/dropbot-front-panel.kicad": {
+   "license": "[{'name': 'Creative Commons', 'link': 'https://raw.githubusercontent.com/sci-bots/dropbot-front-panel.kicad/main/LICENSE",
+   "boards": 1
+  },
+  "github:amchagas/Flypi": {
+   "license": "[{'name': 'GNU', 'link': 'https://raw.githubusercontent.com/amchagas/Flypi/master/LICENSE'}]",
+   "boards": 1
+  },
+  "github:eulerlab/open-visual-stimulator": {
+   "license": "[{'name': 'MIT', 'link': 'https://raw.githubusercontent.com/eulerlab/open-visual-stimulator/master/LICENSE'}]",
+   "boards": 2
+  },
+  "github:Sussex-Neuroscience/voltage-amplifier": {
+   "license": "[{'name': 'GNU', 'link': 'https://raw.githubusercontent.com/Sussex-Neuroscience/voltage-amplifier/master/LICENSE'}]",
+   "boards": 1
+  },
+  "github:vektorious/test_tube_photometer": {
+   "license": "[{'name': 'Creative Commons', 'link': 'https://raw.githubusercontent.com/vektorious/test_tube_photometer/master/LICENSE.",
+   "boards": 1
+  },
+  "github:google/makerspace-emonth": {
+   "license": "CC-BY-4.0",
+   "boards": 1
+  },
+  "github:mimeindustries/mearm-base-pcb": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:BalzGuenat/mechkeys": {
+   "license": "none",
+   "boards": 2
+  },
+  "github:vlad-ivanov-name/mini-whip": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:LibreSolar/mppt-2420-hc": {
+   "license": "unclear",
+   "boards": 1
+  },
+  "github:pilinux/nRF24breakoutBoard": {
+   "license": "MIT",
+   "boards": 1
+  },
+  "github:vedderb/nunchuk_rf_hw": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:ernesto-g/ponchoeduciaaiot": {
+   "license": "unclear",
+   "boards": 1
+  },
+  "github:pepaslabs/prog-cc-100mA": {
+   "license": "MIT",
+   "boards": 1
+  },
+  "github:LibreSolar/pwm-2420-lus": {
+   "license": "CC-BY-SA-4.0",
+   "boards": 1
+  },
+  "github:moho1/rotorcontrol": {
+   "license": "none",
+   "boards": 1
+  },
+  "github:piotr-wiszowaty/srambo_1": {
+   "license": "GPL-3.0",
+   "boards": 1
+  },
+  "github:pdp7/teensy-weather-badge": {
+   "license": "unclear",
+   "boards": 1
+  },
+  "github:pdp7/teensy-wifi-weather-logger": {
+   "license": "unclear",
+   "boards": 1
+  },
+  "github:nkeck720/tiny-8088": {
+   "license": "GPL-2.0",
+   "boards": 1
+  },
+  "github:Fifty-Nine/wavegen": {
+   "license": "unclear",
+   "boards": 1
+  },
+  "github:z2amiller/sensorboard": {
+   "license": "[{'name': 'MIT License', 'link': 'https://api.github.com/licenses/mit'}]",
+   "boards": 1
+  }
+ },
+ "guards": [
+  "pcbench__Thremal-Printer_thermal_printer",
+  "pcbench__kitspace_ss_relay",
+  "pcbench__f.60_keyboard",
+  "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+  "pcbench__mechkeys_lfk78-jtag",
+  "pcbench__kitspace_trans_switch_volt_amp",
+  "pcbench__AmpOne_dev-AmpOne",
+  "pcbench__kitspace_led_driver",
+  "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+  "pcbench__PCB_serie_led_strip"
+ ]
+}
