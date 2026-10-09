@@ -98,6 +98,8 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   plus the pinned inner router until a placer wins) by the Gain rules, then the hidden test "better".
 - PLAN c20261009-084022: opened as exploring. Order: place-v1 suite (pcb-512, data, no line) -> block of 2 =
   pcb-g6o (placer v1). Shares: fr-keepout has 1 method step left, so placement gets the builder after that.
+- PLAN c20261009-092008: no status change (nothing scored). pcb-512 now takes only boards whose footprint uuids
+  are unique and nonzero (c6x pool dup == 0, not zero_uuid.json): the pinned v19 commit uses the e4 import-ses.
 
 ### joint-search
 - Hypothesis: tree search over typed moves (place, rip-up, route) with heuristics and the routed result as value
