@@ -1,0 +1,19 @@
+{
+  "run_id": "2026-10-08-builder-pcb-gv2-01",
+  "role": "builder",
+  "task": "pcb-gv2",
+  "hypothesis": "with pick_rules (pcb-ivc) carrying migrated project rules, a share of the 34 'reference not clean_pass' GitHub references now pass the harvest check",
+  "commit": "09eace8+working-tree",
+  "config": {"change": "none to the harvest; report only", "runner": "scripts/reharvest_rejected.py, scripts/reharvest_report.py", "timeout_s_per_board": 300},
+  "dataset": "34 ids from data/manifests/github-v0-skipped.json (reason_after_refill starts with 'reference not clean_pass'); clones HEAD differs from original harvest",
+  "seeds": [],
+  "budget": {"wall_s": 3600, "gpu_h": 0},
+  "used": {"wall_s": 1500, "gpu_h": 0},
+  "outputs": ["runs/builder/reharvest/results.jsonl", "runs/builder/reharvest/report.md"],
+  "informational_metrics": {
+    "rows": 34, "pass": 0, "reject": 34, "missing": 0, "timeout": 0,
+    "T3_only (T1 0, T2 >= 1)": 8, "T2_lt_1": 24, "T1_gt_0": 4, "netless_frac_gt_0.5": 1,
+    "by_rules_source": {"upgraded": 29, "orig": 5, "none": 0}
+  },
+  "status": "done"
+}
