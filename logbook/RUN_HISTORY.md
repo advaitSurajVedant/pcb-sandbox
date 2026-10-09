@@ -583,3 +583,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-07 14:00 | builder | ok | 28 | 46/12.5k (742.7k) | 6 | 7 | ff0aa6e | I closed pcb-yoo with a shortfall. The board set has 12 boards, not the 20 the task asked… |
 
 job-wait v8-score-20261008-032804 1
+near-cap referee 81
