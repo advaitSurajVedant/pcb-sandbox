@@ -269,3 +269,7 @@ metadata:
   the run's evaluator, so every older-evaluator row turns informational. **How to apply:** at PLAN, `git log -3`
   and `cat eval/VERSION`; if VERSION is ahead of RELEASES, stop all scoring under the old evaluator and make the
   build plus RELEASES line the referee's P0. Check that kit-upgrade setup beads exist (`bd list -l end-to-end`).
+- A "human: request <bead>: approved (change applied by Claude)" commit can finish part of a referee bead
+  and close it (716d345 wrote the e5 release note and PROTOCOL text and closed pcb-60c). At PLAN, `git show --stat`
+  the newest human commit and re-spec what is left as a new bead (pcb-x8c), not as a step of the closed one.
+  To run a script edited in this step, use foreground batches (8 boards, --workers 8, one call each), not gpu-run.
