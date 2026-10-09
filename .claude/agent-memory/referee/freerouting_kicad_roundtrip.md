@@ -22,7 +22,12 @@ Verified 2026-10-07 (details in eval/README.md "Suites" and "Baselines"):
 - KiCad SES import assigns random uuids/order: identical Freerouting runs differ in bytes. Copper is NOT
   always identical even when Freerouting finishes well before its timeout: stickhub (52 s) differed by 2
   segments (516 vs 514, same rounded wl and vias) -> T3 81 vs 79. Clean-pass set and flags reproduced;
-  never claim exact T3 reproducibility for Freerouting.
+  never claim exact T3 reproducibility for Freerouting. Re-seen 2026-10-09 (pcb-60c): 3 stickhub runs, 3
+  copper variants (4 segments), same FR score. Before blaming a flag for a copper diff, check this first:
+  one control run that matches proves nothing.
+- `--router.fanout.timeout=HH:MM:SS` exists in 2.4.1 and 2.5.0 (FanoutSettings.timeoutString, a deadline from
+  fanout start); fanout is ON by default in both (10 s/pin/pass, 20 passes). e5 adapter: `--fanout-timeout`
+  opt-in, `--fr-version`; 2.5.0 builds in ~/opt/freerouting/candidates/, settings fields via `javap` on the jar.
 - pcbnew load adds missing mandatory footprint properties (Value, Datasheet, Description) with RANDOM uuids,
   so a board written by a generator with only "Reference" builds to different hashes every time (all 90
   synth-planted-v0 boards, pcb-lp6 -> pcb-rkq). A once-resaved board is a fixed point. Any new suite source:

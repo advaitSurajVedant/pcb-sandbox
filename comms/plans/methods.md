@@ -6,8 +6,8 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 (pcb-60c, steps 1a-1b done) -> e5 floor (pcb-2mc) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
-| placement | exploring | gate 1: 0 of 3 steps | 0 | none | builder next: place-v1 suite (pcb-512, data, no line), then block of 2 = pcb-g6o (placer v1); scorer pcb-n03 |
+| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 (pcb-60c, steps 1a-2 done; step 2 left the fanout text, the release note and the tests open) -> e5 floor (pcb-2mc) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
+| placement | exploring | gate 1: 0 of 3 steps | 0 | none | builder next: place-v1 suite (pcb-512, data, no line; P0 pass 56 of 140, routing job not launched yet), then block of 2 = pcb-g6o (placer v1); scorer pcb-n03 |
 | joint-search | queued | - | 0 | none | rip-up and route moves on a dev suite first; place moves after placement gate 1 |
 | predictor | queued | - | 0 | none | GPU check pcb-h0g deferred: torch not in pyproject.toml yet (human, run.sh) |
 | own-router | queued | gate 1: 0 of 3 steps | 0 | none | only if the inner router is the bottleneck; pcb-73y deferred |
@@ -103,6 +103,8 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   pcb-g6o (placer v1). Shares: fr-keepout has 1 method step left, so placement gets the builder after that.
 - PLAN c20261009-092008: no status change (nothing scored). pcb-512 now takes only boards whose footprint uuids
   are unique and nonzero (c6x pool dup == 0, not zero_uuid.json): the pinned v19 commit uses the e4 import-ses.
+- PLAN c20261009-112506: no status change (nothing scored). pcb-512 step 2 also checks that free parts lie wholly
+  outside the outline; one gpu-run routing job, polled in step 3. pcb-g6o (block of 2) follows pcb-512.
 - REVIEW c20261009-092008: gate 1 still 0 of 3 (pcb-512 is data, no line). Step 1 (24 turns): 139 candidates
   converted to input + reference + fixed.json (filters dropped 487 input-error, 98 footprint-range, 169 not in pool,
   55 dup-uuid). Step 2: P0 check of the references, route them with v19 via gpu-run; step 3: pick ~40, freeze task.
