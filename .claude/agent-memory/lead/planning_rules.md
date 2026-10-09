@@ -273,3 +273,7 @@ metadata:
   and close it (716d345 wrote the e5 release note and PROTOCOL text and closed pcb-60c). At PLAN, `git show --stat`
   the newest human commit and re-spec what is left as a new bead (pcb-x8c), not as a step of the closed one.
   To run a script edited in this step, use foreground batches (8 boards, --workers 8, one call each), not gpu-run.
+- Data built by builder scripts (place-v1 references) can fail T0 on format alone: the extracted boards lacked
+  KiCad 9 user layer names and the router pcbnew save adds them (c114909, all 14 rows). Freeze specs: pcbnew
+  round-trip of inputs, then T0 on 2 routed outputs. When every row fails a tier, look at integrity first_diffs
+  sections (runs/lead/t0_check.py) before planning. A builder may use gpu-run on a script committed last cycle.
