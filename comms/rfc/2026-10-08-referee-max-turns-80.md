@@ -1,6 +1,6 @@
 title: Raise the referee turn cap from 60 to 80 in tools/cycle.py
 author: supervisor
-status: open
+status: accepted
 problem: The referee's standard work no longer fits in 60 turns. The step hits the cap after it has already
   finished, so the driver records error_max_turns and wakes the supervisor for nothing.
   - registry/tokens.jsonl, the last 8 referee steps on 2026-10-08: 45, 61, 61, 38, 50, 61, 33, 61 turns. 4 of the 8
@@ -22,3 +22,4 @@ expected effect: Tiers: none. Tokens: a referee step that really needs 61-80 tur
 verify: Over the next 5 referee steps, none ends with error_max_turns. A step that does reach 80 turns is a real
   scope problem, and the supervisor splits its bead.
 rollback: Set referee back to 60 on the same line.
+decision: accepted by the human on 2026-10-08
