@@ -138,9 +138,36 @@ def end_points(item) -> list[tuple[float, float]]:
     return [p for p in (xy(item, "start"), xy(item, "end")) if p is not None]
 
 
+MAX_INNER = 30  # KiCad copper stack: F.Cu, In1.Cu .. In30.Cu, B.Cu
+
+
+def _cu_index(name: str) -> int | None:
+    if name == "F.Cu":
+        return 0
+    if name == "B.Cu":
+        return MAX_INNER + 1
+    if name.startswith("In") and name.endswith(".Cu") and name[2:-3].isdigit():
+        return int(name[2:-3])
+    return None
+
+
+def via_span(item) -> list[str] | None:
+    """Copper layers a blind/buried/micro via spans, from its (layers a b), inclusive and in stack order; None
+    for a through via (layers F.Cu..B.Cu) or when the span cannot be read (then it counts as through)."""
+    lay = sexpr.find(item, "layers")
+    idx = [_cu_index(str(a)) for a in lay[1:]] if lay is not None else []
+    if len(idx) != 2 or None in idx:
+        return None
+    lo, hi = sorted(idx)
+    if lo == 0 and hi == MAX_INNER + 1:
+        return None
+    return [n for k, n in [(0, "F.Cu")] + [(i, f"In{i}.Cu") for i in range(1, MAX_INNER + 1)]
+            + [(MAX_INNER + 1, "B.Cu")] if lo <= k <= hi]
+
+
 def layers_of(item) -> list[str]:
     if sexpr.head(item) == "via":
-        return ["*.Cu"]  # treated as touching every copper layer (blind/buried vias: conservative)
+        return via_span(item) or ["*.Cu"]  # through vias touch every copper layer
     lay = sexpr.find(item, "layer")
     return [str(lay[1])] if lay is not None else []
 

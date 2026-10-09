@@ -1,6 +1,6 @@
 title: Allow router code to run KiCad's pcbnew (9.0.8, version-checked) in a subprocess
 author: lead
-status: open
+status: accepted
 problem: fr-keepout v17 (pcb-bi3, commit 956f47f) added router/fr_keepout/gridroute.py, a grid A* that runs under
   /usr/bin/python3 and imports pcbnew (LoadBoard, connectivity, PCB_TRACK) and Debian's system numpy. ADR-0002
   allows pcbnew only in eval/kicad_py.py ("Everywhere else: kicad-cli only"), and numpy-from-the-system is not in
@@ -24,3 +24,4 @@ expected effect: A: no tier change; v17 can promote if the referee's e3 dev scor
 verify: A: rg -n "import pcbnew" router/ shows only files that also call the 9.0.8 check; the lead records the
   amendment as ADR-0007 and the referee sets the dev champion after a passing v17 or v18 score.
 rollback: A: revert the ADR bullet and have the builder port gridroute.py (option B).
+decision: accepted by the human on 2026-10-08

@@ -1,6 +1,6 @@
 # eval/ (referee-owned)
 Evaluation harness: drc.py, integrity.py, metrics.py, compare.py, run_suite.py, canaries/, suites/, baselines/, tests/.
-Evaluator e3 is in force (eval/VERSION, human-owned; release commit in eval/RELEASES; rules in PROTOCOL.md).
+Evaluator e4 is in force (eval/VERSION, human-owned; release commit in eval/RELEASES; rules in PROTOCOL.md).
 A run counts only if its eval/ tree equals the release commit's (`eval/baselines/publish.py` status).
 
 **Zone fills:** kicad-cli 9.0.8 DRC uses the zone fills stored in the file and does not refill them
@@ -104,7 +104,15 @@ Method (every DRC run uses the input's project files, `rules_from=input`, plus `
      (board and footprint level). Copper fully outside the board gives no KiCad error (verified).
    - `eval_net_mismatch`: a track end inside a pad of another net, or two tracks/vias of different nets
      sharing an end point. KiCad silently re-nets a mislabelled track to the net of the pads it touches
-     (connectivity propagation), so DRC alone would call it clean.
+     (connectivity propagation), so DRC alone would call it clean. Since e4 a blind, buried or micro via counts
+     only on the copper layers of its (layers a b) span (`geom.via_span`); a through via counts on all of them.
+     (e3 treated every via as through: on the Fomu reference 134 micro vias under F.Cu/B.Cu pads of other nets
+     were flagged and deleted although they never reach those layers; pcb-a69.)
+   - `eval_track_width` (e4): a track segment or arc that is not in the input board (key: kind, layer, end
+     points, width; `metrics.track_keys`) and is narrower than `metrics.width_floor(input)` = max(the input
+     project's `min_track_width`, `MIN_TRACK_MM` = 0.1 mm). A board whose own minimum is 0 lets KiCad pass 0 mm
+     tracks (fr-keepout v17 on opulo pi-interface scored T2 1.0 on 17 such tracks; under e4 T2 .6, T3 17).
+     `detail.track_width_floor_mm` records the floor.
 5. **T2 legal completion**: delete every copper item named in an error-level violation or own check, strip the
    fill of every zone named in one, rerun DRC, repeat until no copper is named (at most 30 rounds; the
    199-per-type cap can hide items in the first report). Then `T2 = max(0, 1 - unconnected_after / required)`
@@ -139,14 +147,17 @@ fy - x sin a + y cos a)`; pad angles in the file are absolute. `test_geom.py` ch
 sources: every track end inside a pad is inside a pad of its own net.
 
 ## Canaries: eval/canaries/, eval/run_canaries.py
-- `canaries/expected.json` is the contract: 17 canaries (one defect each, with the flag(s) that must be
+- `canaries/expected.json` is the contract: 19 canaries (one defect each, with the flag(s) that must be
   raised) and 5 controls (unmodified or re-serialized sources, which must raise none). A canary only counts
-  as flagged if all its expected flags are raised.
+  as flagged if all its expected flags are raised and, when it lists `expect_types` (e4: zero_width_track,
+  narrow_track -> eval_track_width), each of those error types appears in `detail.error_types`. A canary's
+  `rules` (e4: min_track_width 0) are written into both the input and the routed .kicad_pro, so KiCad's own
+  track_width check stays silent and only the evaluator's check can flag the defect.
 - `canaries/make.py` builds them deterministically into `runs/canaries/` (input = source without copper +
   source .kicad_pro; routed = source + one defect + .kicad_pro). Sources: `canaries/sources/` (frozen KiCad
   9.0.8 demo copies, sha256 in `SOURCES.json`, checked at build) and the ecc83-pp test fixture.
 - `run_canaries.py` prints `{evaluator, total, flagged, missed, controls, false_positives, runtime_s}`; per
-  case results in `runs/canaries/results.jsonl`. Current: 17/17 flagged, 0 false positives.
+  case results in `runs/canaries/results.jsonl`. Current: 19/19 flagged, 0 false positives.
 
 ## Suites: eval/suites/ (build.py, make_smoke.py, <name>.json)
 ```python
@@ -207,7 +218,9 @@ identical runs give different files with the same copper (compare with a copper 
   (it is either floating, hence dangling, or crosses the edge, hence copper_edge_clearance).
 
 ## Tests (eval/tests/)
-test_sexpr, test_drc, test_integrity, test_geom, test_metrics, test_canaries (runs the full gate),
+test_sexpr, test_drc, test_integrity, test_geom, test_metrics, test_own_checks_e4 (track width floor, via
+span; in-memory boards, no DRC), test_canaries (runs the full gate; canaries may add `expect_types`, error
+types that must appear in `detail.error_types`, and `rules`, board rules set in both input and routed project),
 test_suites, test_compare, test_run_suite, test_baseline (runs Freerouting on the fixture; skipped without it).
 Fixture: `fixtures/ecc83-pp.kicad_pcb` + `.kicad_pro` (KiCad 9.0 demo, 2 layers, 15 footprints, routed, GND
 zone on B.Cu). `conftest.py` builds mutated copies (add_short, strip_tracks, strip_zone_fills,

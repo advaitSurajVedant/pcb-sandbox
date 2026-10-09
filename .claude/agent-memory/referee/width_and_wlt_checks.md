@@ -18,3 +18,6 @@ move_old now adds -prev-<UTC> when <suite>-<tag> is taken, and preflight refuses
 **Why:** a metric hole looks like a clean win; hand-written per-run helpers pushed score steps past the turn cap.
 **How to apply:** after every score, one compare_reports.py call with --width; hold a promote that rests on tracks
 < 0.1 mm until a width check is released. A new finding gets its own bead. See [[champion-run-lookup]].
+e4 (pcb-ni9, 2026-10-08) adds own check eval_track_width (floor max(input min_track_width, 0.1); canaries
+zero_width_track/narrow_track with expect_types). Once e4's RELEASES line exists, --width is a cross-check only.
+v17's kept dev run = runs/eval/fr-keepout/dev-956f47f (dirs are named dev-<router commit>); e4 rescore pi-interface T2 .6, T3 17.

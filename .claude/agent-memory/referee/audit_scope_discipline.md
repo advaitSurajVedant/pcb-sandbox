@@ -14,7 +14,8 @@ filled the report. The second try finished in about 25 turns by reading the exis
 **How to apply:** any referee investigation with "per board" tables. Use a summarizer script that writes a
 _table.json / _detail.txt file and prints one line per variant (see runs/referee/ref_audit_table.py).
 
-Known evaluator gap found there: geom.layers_of(via) returns ('*.Cu',) for blind/micro vias too, so
-own_checks flags eval_net_mismatch on micro vias under pads of other layers (bead pcb-a69, needs a release).
+Evaluator gap found there (e1-e3): every via counted as *.Cu, so micro vias under pads on other layers were
+flagged eval_net_mismatch (pcb-a69). Fixed in e4 by geom.via_span (pcb-ni9; Fomu 134 -> 0); e3 audit numbers
+for boards with blind/micro vias are biased low.
 Harvest T2 of a KiCad 5 reference without its migrated .kicad_pro is meaningless (Default clearance 0.2 mm).
 See [[kicad-cli-drc-quirks]].

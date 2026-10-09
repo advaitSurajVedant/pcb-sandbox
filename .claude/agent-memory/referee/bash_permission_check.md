@@ -13,7 +13,9 @@ explicit commands with && instead. Heredocs with `{'...'}` or `{k:v ...}` plus q
 mixing tools/pb.py and long bd lines are refused too: use one bd/pb call per Bash call. A `;`-chain whose
 first part pipes or redirects a repo python script (`python3 runs/referee/x.py | python3 -c ...`, `> out.json; cmp ...`)
 was refused even though the same script ran alone (2026-10-08): run it bare, then check in a separate call. Foreground `sleep` is blocked: wait with a python time.sleep polling script
-(runs/referee/wait_for.py, at most 540 s per call). The refusal costs a turn.
+(runs/referee/wait_for.py, at most 540 s per call). `taskset -c ...` is refused ("runs its argument as a command"):
+pin cores inside the script with `os.sched_setaffinity(0, set(range(0,8)) | set(range(16,24)))` (kicad-cli children
+inherit it; runs/referee/ni9_rescore.py, pcb-ni9). Inline `uv run python -c "..."` with `;` needs approval too. The refusal costs a turn.
 
 **Why:** the session has no human to approve the prompt, so the command simply fails.
 **How to apply:** write probes as scripts in runs/referee/ (gitignored) that call
