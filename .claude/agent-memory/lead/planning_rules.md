@@ -184,6 +184,8 @@ metadata:
   write "GATE IS OPEN" with the exit_code evidence on the bead and say "do not check it again". Better: rewrite the
   description (`bd update -d`) without the gate, since a fresh agent reads the description before the notes (c024729).
   Validated: after the rewrite in c024729 the builder did q5i in that same cycle.
+  Specs that state what HEAD eval/ is ("equals the e3 release") go stale when new eval code lands: pcb-lhd still
+  said e3 after the e4 code was committed (fixed in PLAN c220311). Check `git log -3 -- eval/` against each ready spec.
 - Gates must follow the contract order (T2 before T3). A rule like "reject any round that adds DRC errors" can throw
   away a T2 gain. Even "clean, then revert the round if errors remain" became a whole-round reject in v11 and cost
   carte_test a net. Spec it as: accept on fewer unconnected, then delete only the added items still in error, never
