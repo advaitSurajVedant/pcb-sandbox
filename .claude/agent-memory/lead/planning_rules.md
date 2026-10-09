@@ -137,6 +137,11 @@ metadata:
   Run this check before copying a referee's "where the loss comes from" note into STATUS or a spec. The v9 note
   said stickhub's loss came from the first Freerouting pass, but the gap showed 16 of 23 from evaluator prune
   (solder_mask_bridge). Caught in PLAN c27.
+  If del 0 and zstrip 0, split the gap with candidate_info.{legalize,starved,legalize2}.deleted (router cleanup).
+  Whatever is left is Freerouting counting a plane as connecting pads that the KiCad fill does not reach. Run
+  kicad-cli DRC on <run>/<board>/s0/routed.kicad_pcb to name the pairs (PLAN c48: all GND, pad-zone).
+- eval/suites/make_dev.py excludes boards whose stripped input has DRC errors. So a dirty-reference board is
+  blocked by the evaluator only if input_errors > 0; otherwise only the harvest's clean-reference rule blocks it.
 
 - An inbox playbook can be promoted only after a successful reuse. When the next bead would use it, name the
   playbook in the spec and ask for the outcome to be recorded, so the next REVIEW can promote it
