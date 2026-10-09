@@ -198,6 +198,7 @@ class Board:
                 self.netmap[int(float(args[0]))] = name
         self.header = {}
         self.items: dict[str, list] = {}  # key -> parsed top-level item
+        self.groups: dict[str, list[str]] = {}  # base key -> keys in file order (more than one: duplicates)
         self.tracks: list[list] = []
         self.zones_raw: dict[str, list] = {}
         self.track_uuids: set[str] = set()
@@ -219,7 +220,8 @@ class Board:
                 continue
             if h == "net" and _net_name(c, self.netmap) is not None:
                 continue  # compared as a set of names, numbering is free
-            key = self._key(c, h, seen)
+            key, base = self._key(c, h, seen)
+            self.groups.setdefault(base, []).append(key)
             if h == "zone":
                 self.zones_raw[key] = c
             self.items[key] = c
@@ -238,7 +240,9 @@ class Board:
         self.nets_used.discard(None)
 
     @staticmethod
-    def _key(c, h, seen: Counter) -> str:
+    def _key(c, h, seen: Counter) -> tuple[str, str]:
+        """(key, base): base = kind + reference + uuid (or file position for uuid-less graphics); items that
+        share a base get keys "<base> #2", "<base> #3", ... in file order (compare() re-pairs them by content)."""
         u = _uuid_of(c)
         if h == "footprint":
             base = f"footprint {_ref_of(c)} {u or ''}".strip()
@@ -249,7 +253,7 @@ class Board:
         else:
             base = h
         seen[base] += 1
-        return base if seen[base] == 1 else f"{base} #{seen[base]}"
+        return (base if seen[base] == 1 else f"{base} #{seen[base]}"), base
 
     def canon_items(self, drop_members: set[str]) -> dict[str, tuple]:
         out = {}
@@ -398,6 +402,40 @@ def _compare_project(inp: Path, rtd: Path, diffs: list):
 
 # ---------------------------------------------------------------- main entry
 
+def _pair_duplicates(A: Board, B: Board, ca: dict, cb: dict) -> tuple[dict, dict, int]:
+    """Re-key the routed items of every duplicate group so they pair with the input's by content (e5).
+
+    Items with the same base key (kind + reference + uuid; KiCad 4 boards have all-zero or repeated footprint
+    uuids and repeated references) are told apart only by file order, and KiCad may reorder them when it saves.
+    Within such a group each input item takes the first unpaired routed item that equals it exactly (TOL); the
+    remaining input and routed items pair in file order, and surplus routed items keep keys the input lacks. So
+    the group compares as a multiset: reordering is free, any changed, added or missing item is still a diff.
+    Returns (routed canon items, routed raw items, number of items paired out of file order).
+    """
+    cb2, items2, moved = dict(cb), dict(B.items), 0
+    for base in set(A.groups) | set(B.groups):
+        ka, kb = A.groups.get(base, []), B.groups.get(base, [])
+        if len(ka) < 2 and len(kb) < 2:
+            continue
+        free, pairs = list(kb), {}
+        for a in ka:
+            hit = next((b for b in free if _eq(ca[a], cb[b])), None)
+            if hit is not None:
+                pairs[a] = hit
+                free.remove(hit)
+        rest_a = [a for a in ka if a not in pairs]
+        pairs.update(zip(rest_a, free))
+        surplus = free[len(rest_a):]
+        for b in kb:
+            del cb2[b], items2[b]
+        for a, b in pairs.items():
+            cb2[a], items2[a] = cb[b], B.items[b]
+            moved += a != b
+        for k, b in zip([k for k in kb if k not in ka], surplus):
+            cb2[k], items2[k] = cb[b], B.items[b]
+    return cb2, items2, moved
+
+
 def compare(input_board, routed_board) -> dict:
     """Return {"ok", "diffs", "n_diffs", "info"}; ok is True only if no diff of any kind was found."""
     inp, rtd = Path(input_board), Path(routed_board)
@@ -423,11 +461,14 @@ def compare(input_board, routed_board) -> dict:
 
     drop = A.track_uuids | B.track_uuids
     ca, cb = A.canon_items(drop), B.canon_items(drop)
+    cb, b_items, repaired = _pair_duplicates(A, B, ca, cb)
+    if repaired:
+        info.append(f"{repaired} items that share kind, reference and uuid paired by content, not file order")
     for k in sorted(set(ca) | set(cb)):
         if k not in cb:
             diffs.append({"section": _section(k, A.items[k]), "key": k, "what": "missing in routed"})
         elif k not in ca:
-            diffs.append({"section": _section(k, B.items[k]), "key": k, "what": "added in routed"})
+            diffs.append({"section": _section(k, b_items[k]), "key": k, "what": "added in routed"})
         elif not _eq(ca[k], cb[k]):
             sub: list = []
             _diff_nodes(ca[k], cb[k], k.split()[0], sub)

@@ -8,7 +8,8 @@ tasks were created (titles start with [measure] or [fr-keepout]). Numbers are as
 in ~/pcb-data, the noise-aware rules, and the new method order. Everything else marked "needs your approval" below
 still needs a request. Names in the sandbox: the "canary suite" below is the quick suite (eval/canaries are the
 deliberately broken boards); the hidden test runs only through tools/holdout, and its split is by board author, not
-by source repository.
+by source repository. Since kit 7.1 the end goal is end to end (docs/PCB_END_TO_END.md): fr-keepout becomes the
+inner router, and rip-up search, AlphaZero-style search and learned controllers fold into the joint search there.
 
 Your sandbox's basic design is sound, but as configured it is more likely to fail on measurement than on method. Three things work in its favor. The referee is exact (KiCad DRC, so there is no proxy objective). The builder loop uses the same fresh-session, commit-per-change design as GR-Evolve, the closest published analog. And the main-line-plus-exploration policy is one that bandit theory and R&D practice both support. What is broken is the signal the loop steers by. Champion v13 beats plain Freerouting on the dev mean only because 90 near-ceiling synthetic boards outvote the 7 real boards, and on those real boards it is worse (T2 .8235 vs .8995; 3 vs 4 clean). Those 7 boards hold 94% of the remaining gap, yet they can confirm a change only when all seven agree, and at your noise estimate the gain and plateau rules misfire. The highest-value moves are cheap:
 

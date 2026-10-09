@@ -102,6 +102,7 @@ def _add_via(text: str, x: float, y: float, size: float, drill: float, net_id: s
 
 
 BATCH_CAP = 40
+BATCH_PAD_TRACKS = False  # pad tracks ignore other-net copper (made a short on flat_hierarchy); vias only
 PAD_REACH = 4.0        # mm: longest pad-to-fill track a batch adds
 _LAYER = {"top_copper": "F.Cu", "bottom_copper": "B.Cu"}
 _PADITEM = re.compile(r"^(PTH|SMD|NPTH)? ?[Pp]ad ")
@@ -225,7 +226,7 @@ def batch(out, input_board, rep: dict, best: tuple, deadline: float, work: Path)
             ids.add(_UUID_ITEM.findall(text[before - 1:])[-1])
             present.append((x, y))
             info["added"] += 1
-    for pz in pad_zone_pairs(rep):
+    for pz in (pad_zone_pairs(rep) if BATCH_PAD_TRACKS else []):
         if info["added"] >= BATCH_CAP or pz["net"] not in allf or pz["net"] not in net_id:
             continue
         q = pad_track(allf[pz["net"]], pz["layer"], pz["pad"], width, pz.get("zone"))
@@ -271,7 +272,7 @@ def stitch(out, input_board, deadline: float, work: Path | None = None) -> dict:
     best = reroute._score(out, input_board, work)
     t_round = time.monotonic() - t_start + 3.0   # one DRC + score plus a refill allowance
     info = {"zone_pairs": len(zone_pairs(r0["report"])), "tried": 0, "added": 0, "before": best[1], "vias": []}
-    if not info["zone_pairs"] and not (BATCH and pad_zone_pairs(r0["report"])):
+    if not info["zone_pairs"] and not (BATCH and BATCH_PAD_TRACKS and pad_zone_pairs(r0["report"])):
         info["after"] = best[1]
         return info
     minima = keepout.board_minima(input_board.with_suffix(".kicad_pro"))

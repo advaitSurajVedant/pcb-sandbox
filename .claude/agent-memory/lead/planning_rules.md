@@ -259,3 +259,8 @@ metadata:
   step with no handoff (referee c204437, 81/80): append a recovery note (commit, what passed, next step) to its bead.
 - Suite or screening specs must name the per-board time budget (the dev budget is 300 s). pcb-0m7 chose 200 s on its own to
   fit 5 min, so its rows don't compare with dev scores. **How to apply:** write 'budget N s/board' in every suite spec.
+- Dashboard approvals can land ahead of the code: if a bead text mentions a release, the human may accept
+  "release:eN" on it and set eval/VERSION before eN is built (e5, 9b047b0). publish.status compares VERSION with
+  the run's evaluator, so every older-evaluator row turns informational. **How to apply:** at PLAN, `git log -3`
+  and `cat eval/VERSION`; if VERSION is ahead of RELEASES, stop all scoring under the old evaluator and make the
+  build plus RELEASES line the referee's P0. Check that kit-upgrade setup beads exist (`bd list -l end-to-end`).

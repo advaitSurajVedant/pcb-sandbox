@@ -16,6 +16,8 @@ Keep this API stable: route(board, budget_s, seed) -> board; complete(partial_bo
 One change per experiment, stated as a hypothesis. Tests in tests/. A run card in registry/runs/ per experiment
 (registry/SCHEMA.md). Submit candidates with the submit-candidate skill; never claim a score, the Referee
 produces them. Helper scripts go in scripts/; tools/ is shared infrastructure (change it by RFC).
+Placement code goes in router/place/ and learning code in router/learn/, where tools/gpu-run can start it
+(docs/PCB_END_TO_END.md).
 Boards are summarized with tools/board_summary.py, never read whole.
 Finish: verify, then `bd close <id> -r "<outcome + links>"`, then the handoff skill, then the write-playbook
 skill if you did a multi-step procedure that will recur. A task that needs another step stays in progress: say

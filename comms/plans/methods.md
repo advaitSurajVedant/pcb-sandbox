@@ -6,11 +6,12 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active | 0 of 11 counted (1 pending: pcb-lhd, counts at v20's score or at its close without a version; no noise floor yet) | 1 | pending e4: the next e4-scored version (v19 or v20, pcb-jga) becomes best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | e4 released (5942bb3); e4 scores v16 + v19/v20 (pcb-jga steps 2-3), e4 floor (pcb-2mc), pcb-nig, pcb-60c; builder: finish v20 = pcb-lhd, then pcb-qnx, pcb-dp5, pcb-h9a |
-| own-router | exploring | gate 1: 0 of 3 steps | 0 | none | block of 2 steps = pcb-73y (residual router v1), after pcb-lhd and pcb-qnx, before pcb-dp5 |
-| ripup-search | queued | - | 0 | none | - |
-| search | queued | - | 0 | none | order probe first (program.md, line 4) |
-| controllers | queued | - | 0 | none | quick suite ready (pcb-0m7, 10 boards, ~4 min); waits its turn |
+| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 (pcb-60c, step 1a done) -> e5 floor (pcb-2mc) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
+| placement | exploring | gate 1: 0 of 3 steps | 0 | none | builder next: place-v1 suite (pcb-512, data, no line), then block of 2 = pcb-g6o (placer v1); scorer pcb-n03 |
+| joint-search | queued | - | 0 | none | rip-up and route moves on a dev suite first; place moves after placement gate 1 |
+| predictor | queued | - | 0 | none | GPU check pcb-h0g deferred: torch not in pyproject.toml yet (human, run.sh) |
+| own-router | queued | gate 1: 0 of 3 steps | 0 | none | only if the inner router is the bottleneck; pcb-73y deferred |
+| ripup-search, search, controllers | retired | - | 0 | none | folded into joint-search (kit 7.1) |
 
 - status: active (gets the main builder budget) · small changes N/4 · exploring (gets the next line's share, in
   blocks) · queued · parked · retired · pinned (you asked to keep it going)
@@ -22,6 +23,11 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 ## History
 Newest first, one bullet each: "- <date> <cycle>: what happened" (opened, gain, plateau, gate, parked, reopened,
 retired).
+- 2026-10-09 20261009-084022-c1: kit 7.1 (end-to-end plan). New lines: placement (exploring), joint-search,
+  predictor (queued). own-router exploring -> queued (now line 5). ripup-search, search, controllers retired:
+  program.md folds them into joint-search. fr-keepout stays active until v20 and the FR 2.5.0 check, then it is
+  parked as the frozen inner router (not a plateau). The human set eval/VERSION = e5 (9b047b0) before any e4 row
+  was scored, so every line's next e5-scored version is its best; counts were 0 anyway, W stays 11.
 - 2026-10-08 20261008-192222-c1: the human accepted e4 (track width + via span; 1d48870). By the Best rule, every
   line's next e4-scored version is its best, and since-gain counts restart from 0. fr-keepout was at 0 anyway; W stays 11.
 - 2026-10-08 20261008-182106-c1: ledger opened (kit 7). fr-keepout active (best v19 e3 dev-v1, counts 0, W 11);
@@ -40,6 +46,17 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   (subprocess under /usr/bin/python3, 9.0.8 check). So v19 no longer waits on that. It now needs its e4 dev score
   and rule A (pcb-jga), then the hidden test "not worse" before the promote (program.md).
 - Gain bar now: real mean +max(noise floor, .0049), so bms-c1 must gain ~15 connections (<= 42 unconnected).
+- PLAN c20261009-084022 (kit 7.1): line 1 = the inner router. Left before the freeze: v20 (pcb-lhd) and the FR
+  2.5.0 check (pcb-14j, under e5). Then park it as frozen (no post-mortem rules: the freeze is not a plateau);
+  the frozen version = its e5 best (v20 or v19, pcb-wfb; v16 if neither wins rule A). Reopen only if its real
+  mean T2 on the current dev suite falls by more than the floor below the parked score, or place-v1 boards fail
+  for routing reasons. pcb-qnx, pcb-dp5, pcb-h9a deferred ("Not now: tuning fr-keepout for small gains").
+  pcb-jga closed: VERSION = e5 made e4 rows informational.
+- REVIEW c20261009-084022: no version scored. pcb-lhd step 2 closed it with v20 (router f1ef758): stitch.batch
+  vias only (pad tracks off; they shorted on other-net copper). Informational (e4 code): bms-c1 57 -> 48/49
+  unconnected, T2 .863 -> .885, T3 1, other 4 boards no loss. Both pcb-lhd steps count at v20's e5 score. That was
+  the line's last method step. Referee e5 step 1a: the dup-uuid T0 failures came from eval/kicad_py.py import-ses
+  (positions restored by uuid); fr-keepout calls the same op, so e5 changes its output on shared-uuid boards.
 - PLAN c20261008-214740: no status change (no score, no floor). The builder does measurement (pcb-0m7, quick suite).
   e5 (dev-v2, integrity key, FR 2.5.0) goes in pcb-60c after the e4 publishes (pcb-jga, pcb-2mc). The loss breakdown
   pcb-nig moves to smoke and the dev-v2 quick boards (dev-v1 is saturated). Informational c6x: most unclean dev-v2
@@ -71,7 +88,29 @@ window), the small changes tried, and for a parked line its post-mortem and reop
 - The setup tasks quote v13 (real .8235 vs plain Freerouting .8995). Out of date: v16 and v19 win or tie plain
   Freerouting 2.4.1 on all 7 real dev-v1 boards. So the portfolio (pcb-qnx) waits for the dev-v2 sample (pcb-c6x).
 
+### placement
+- Hypothesis: a classical placer (global placement with fixed parts as anchors, legalization, then annealing on a
+  routability-aware cost) gives boards the frozen inner router completes; docs/PCB_END_TO_END.md §5.1.
+- Gate 1 (3 steps): legal output end to end: P0 passes and the routed board has no T0 or T1 failure, by the
+  Referee's eval/placement.py (pcb-n03). Before place-v1 is released, a Referee draft run of that scorer counts
+  for gate 1 only (pass/fail legality, no comparison), since the suite can't release before fr-keepout's freeze.
+- Gate 2 (9 steps): P0 passes on every place-v1 board. Gate 3 (27): beats the champion pipeline (grid packing
+  plus the pinned inner router until a placer wins) by the Gain rules, then the hidden test "better".
+- PLAN c20261009-084022: opened as exploring. Order: place-v1 suite (pcb-512, data, no line) -> block of 2 =
+  pcb-g6o (placer v1). Shares: fr-keepout has 1 method step left, so placement gets the builder after that.
+
+### joint-search
+- Hypothesis: tree search over typed moves (place, rip-up, route) with heuristics and the routed result as value
+  beats a fixed pipeline; starts with rip-up and route moves on a placed dev suite (scored like a router version),
+  adds place moves after placement gate 1. Kit 7's ripup-search, search (order probe) and controllers live here.
+- Gate 2 milestone: written when it opens.
+
+### predictor
+- Hypothesis: a RouteNet-style network ranks placements by routed result (mean Kendall tau-b on the Referee's
+  frozen set). Gates in program.md (gate 2: tau 0.6). Needs the GPU check (pcb-h0g, waits for torch).
+
 ### own-router
+- PLAN c20261009-084022: exploring -> queued (line 5: only if the inner router is the bottleneck). pcb-73y deferred.
 - Hypothesis: a residual router that is legal by construction (blocker rip-up, then PathFinder) routes what
   fr-keepout leaves. It is scored as the champion followed by the line. Code lives in its own package, with pcbnew
   only through eval.kicad_py until pcb-7sc is decided. fr_keepout/gridroute.py (single-net A*) is prior art.
@@ -84,4 +123,4 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   2 method steps first (Shares: at least 1 in 4, blocks of 2). Raise it to P0 when pcb-qnx closes.
 
 ### ripup-search, search, controllers
-- Queued in program.md order. search starts with the order probe; controllers need the quick suite (pcb-0m7).
+- Retired 2026-10-09 (kit 7.1): no longer listed in program.md; their ideas are parts of joint-search. No steps spent.

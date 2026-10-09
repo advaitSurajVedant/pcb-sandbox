@@ -6,13 +6,15 @@
 #   3. the newest freerouting-*-linux-x64 build directly under ~/opt/freerouting/ (bundles its own Java 25 runtime)
 #   4. java (25 or newer) with ~/opt/freerouting/freerouting.jar
 # Always runs without the GUI, with analytics and telemetry off, and keeps Freerouting's settings and log
-# under runs/freerouting/ instead of your home folder.
+# under runs/freerouting/ (a pinned version under runs/freerouting/v<version>/) instead of your home folder.
 # usage: tools/freerouting -de board.dsn -do board.ses -mp 20 -mt 4
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-mkdir -p "$ROOT/runs/freerouting"
+FR_DATA="$ROOT/runs/freerouting"
+[[ -n "${PCB_FREEROUTING_VERSION:-}" ]] && FR_DATA="$FR_DATA/v$PCB_FREEROUTING_VERSION"
+mkdir -p "$FR_DATA"
 args=(--gui.enabled=false --usage_and_diagnostic_data.disable_analytics=true --profile.allow_telemetry=false
-      --user_data_path="$ROOT/runs/freerouting" "$@")
+      --user_data_path="$FR_DATA" "$@")
 if [[ -n "${PCB_FREEROUTING_VERSION:-}" ]]; then
   for frdir in "$HOME/opt/freerouting/candidates/freerouting-$PCB_FREEROUTING_VERSION-linux-x64" \
                "$HOME/opt/freerouting/freerouting-$PCB_FREEROUTING_VERSION-linux-x64"; do

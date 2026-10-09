@@ -4,8 +4,9 @@
 # command. The Referee runs it (you can too, by hand); other roles can't. Like tools/gpu-run, it starts a committed
 # eval/ script detached, but inside a bubblewrap sandbox of its own: no network, the repository and your home
 # read-only (writes under runs/ and /tmp vanish), and two folders set:
-#   PCB_HOLDOUT      the boards, one folder each: unrouted.kicad_pcb (KiCad 5 format or older: upgrade a copy with
-#                    tools/kicad-cli pcb upgrade --force), unrouted.dsn, metadata.normalized.json
+#   PCB_HOLDOUT      the boards, one folder each: unrouted.kicad_pcb (KiCad 5 format or older: convert a copy first,
+#                    with tools/kicad-cli pcb upgrade --force on KiCad 10, or by loading and saving it with KiCad 9's
+#                    pcbnew in Python), unrouted.dsn, metadata.normalized.json
 #   PCB_HOLDOUT_OUT  an empty folder for the script's work (converted copies, routes, DRC reports); TMPDIR is in it
 # The script runs the candidate and the reference on every board and prints, as the last line of its output:
 #   {"boards": N, "candidate": {"mean_t2": x, "t0t1": k}, "reference": {"mean_t2": y, "t0t1": m}}
@@ -77,7 +78,7 @@ if [[ "${1:-}" == "--status" ]]; then
 fi
 
 mode="${1:-}"; name="${2:-}"
-[[ "$mode" == run || "$mode" == plumbing ]] || { sed -n '17,22p' "${BASH_SOURCE[0]}" >&2; exit 64; }
+[[ "$mode" == run || "$mode" == plumbing ]] || { sed -n '18,23p' "${BASH_SOURCE[0]}" >&2; exit 64; }
 [[ "${3:-}" == "--need" && ( "${4:-}" == better || "${4:-}" == not-worse ) ]] || die "say --need better or --need not-worse"
 need="$4"; shift 4
 [[ -z "${PCB_ROLE:-}" || "$PCB_ROLE" == referee ]] || die "only the Referee runs the hidden test (program.md)"

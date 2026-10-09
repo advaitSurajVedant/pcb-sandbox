@@ -7,6 +7,8 @@ checked against the cited source when this note was written.
 Update 2026-10-08: the strategy review (docs/PCB_STRATEGY_REVIEW.md) put targeted rip-up search ahead of the
 search below and gates S1 on an order probe: restarts with random net orders must rescue at least 10% of the
 failures first (program.md, "Method direction").
+Kit 7.1: the search now covers placement and rip-up moves as well as net order, inside one joint search over a
+placed and routed board (docs/PCB_END_TO_END.md §2 and §5).
 
 ## 0. Verdict (read this first)
 

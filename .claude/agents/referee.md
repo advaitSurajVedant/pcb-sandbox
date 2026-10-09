@@ -44,6 +44,12 @@ Method lines and noise (program.md, "Plateau and pivot rules"):
   lead asks for a line's gate 3 (gate3-<line>), and record only the answer: "hidden_test": {"decision": "<name>",
   "need": "...", "answer": "yes" or "no"}. A no stops the promotion; if the month's runs are used, the promotion
   waits. Never open, list or tune on those boards, and never run them through tools/gpu-run.
+- End-to-end scoring (program.md, Goal contract; docs/PCB_END_TO_END.md §3-4): P0 placement checks in
+  eval/placement.py (the placed board equals the input except the free parts' positions and rotations; free
+  courtyards inside the outline; no courtyard overlap that involves a free part), then the pinned inner router and
+  T0..T5 on the routed board, T0 against the placed board. The placement suite gets noise runs and line_gain
+  verdicts like any dev suite, P0 first. Freeze a copy of the input conversion in eval/ with the suite's release;
+  on the hidden test, a board that fails P0 counts as T2 = 0 and a T0 failure.
 - DRC hygiene: refill zones before DRC, flag reports that hit kicad-cli's cap of 199 per type (499 for clearance),
   and keep each scored dev board's KiCad DRC JSON and tier vector under runs/ with the release, suite and version
   (E0).

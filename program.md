@@ -1,14 +1,27 @@
 # program.md (human-owned: agents read it, never edit it)
 
 ## Goal contract
-Tiers T0..T5, compared lexicographically, exactly as in docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md §1.
+The end goal (you set it on 2026-10-08): end to end, a schematic in, a placed and routed board out
+(docs/PCB_END_TO_END.md).
+- Input, as in Quilter: the schematic with footprints assigned, and a starter board (.kicad_pcb) with the board
+  outline, stackup, design rules and netlist. Parts you fix stay where you put them (connectors, mounting holes,
+  anything sensitive or locked); every part outside the outline is the system's to place.
+- Tiers, compared lexicographically as in docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md §1.2: P0 placement (the placed
+  board equals the input except the free parts' positions and rotations; every free part inside the board area
+  and outside footprint keep-outs; no courtyard overlap that involves a free part; must pass, else the result is
+  void), then T0..T5 of §1.1 on the routed board (T0 against the placed board; T5 with absolute routed length, not
+  the ratio to HPWL).
+- Headline: the clean-pass rate (P0 passed, T2 = 1, T3 = 0) on the frozen placement suite, at 600 s per board (300 s
+  of placement plus 300 s of routing, or 600 s for a search that interleaves them). Suites whose boards come placed
+  (dev-v1, dev-v2, smoke) stay as the inner router's tests.
 Only DRC-legal copper counts as a completed connection. Changes to this section need you.
 
 ## Versions and conventions
 - KiCad 9 or 10 through tools/kicad-cli (a system KiCad >= 9, or the KiCad 10 AppImage setup_pc.sh puts in
   ~/opt/kicad). Net syntax differs: (net 3 "GND") in 9 vs (net "GND") in 10; read both.
 - Freerouting 2.4.x through tools/freerouting (bundled Java 25 runtime, headless), always with a time cap.
-- Machine: Debian 12, AMD GPU (ROCm). PyTorch ROCm wheels at the learning milestone, not before.
+- Machine: Debian 12, AMD GPU (ROCm). PyTorch's ROCm build: approved for the GPU check and the predictor
+  (see Approved by you).
 - Units mm, KiCad board coordinates (y down). One ADR per convention in docs/decisions/.
 - Default fab rule set for synthetic boards: 0.15 mm track width and clearance; vias 0.3 mm drill / 0.6 mm diameter.
 
@@ -26,35 +39,46 @@ anything under .claude/ or ops/, and every test-suite run.
 - Do not fetch: PCBWorld D3, PCBench.
 
 ## Current milestone
-M1: trustworthy evaluation (see STATUS.md).
+M1: trustworthy evaluation, now for placement too: the placement suite and the end-to-end score (STATUS.md,
+docs/PCB_END_TO_END.md).
 
 ## Method direction
-The routing methods to try, in this order: the strategy review you approved on 2026-10-08
-(docs/PCB_STRATEGY_REVIEW.md). The lead runs each one as a method line in comms/plans/methods.md under the plateau
-and pivot rules below. It may reorder lines that haven't started, or add new ones, if it writes one line of reasoning
-in the ledger. Edit this list to steer it. Write "(pinned)" after a line to keep it going whatever the rules say.
-Measure first (no line; it comes before new method work): the Referee's noise runs, a breakdown of every real-board
-loss by cause, the hidden-test harness (tools/holdout), a 5-minute quick suite for screening variants, and a dev
-suite of real boards from ~/pcb-data/pcbench. When kit 7 came to a running sandbox, setup created tasks for these and
-for the first fr-keepout steps (titles start with [measure] or [fr-keepout]); otherwise the lead creates them.
-1. fr-keepout (the Freerouting line): a per-board portfolio (plain Freerouting and the keep-out pipeline side by
-   side; the pipeline keeps the best legal result by its own KiCad DRC check, never by dev labels or board names);
-   the KiCad-to-Freerouting handoff (other nets kept out of zones, room for thermal spokes, the strictest clearance,
-   a board-edge keep-out band); rerouting instead of deleting; Freerouting 2.5.0 once the Referee confirms it.
-2. own-router: first a residual router, legal by construction, for the connections the Freerouting line leaves
-   (blocker rip-up as in KiCadRoutingTools), then a full negotiated-congestion router (PathFinder).
-3. ripup-search: targeted rip-up and reroute search (large-neighborhood search) around the remaining failures, with
-   the plain router as the repair step.
-4. search: AlphaZero-style search over net order (docs/PCB_WORLD_MODELS.md §3.4), only if an order probe says order
-   matters (20 to 64 random net orders and cost perturbations per failing board rescue at least 10% of the
-   failures); then S1 must beat those restarts at equal wall-clock time on real boards before S2 or S3 start.
-5. controllers: learning that steers the router instead of replacing it: evolve one narrow function (net priority,
-   rip-up cost) on the quick suite; surrogates judged only by the decisions they improve; S2/S3 only behind their
-   gates, and only after PyTorch is shown to run on this GPU.
+The methods to try, in this order: the end-to-end plan you approved on 2026-10-08 (docs/PCB_END_TO_END.md), on top
+of the strategy review (docs/PCB_STRATEGY_REVIEW.md). The lead runs each one as a method line in
+comms/plans/methods.md under the plateau and pivot rules below. It may reorder lines that haven't started, or add
+new ones, if it writes one line of reasoning in the ledger. Edit this list to steer it. Write "(pinned)" after a
+line to keep it going whatever the rules say. When this list changes, the lead updates the ledger at its next PLAN:
+a line no longer listed is retired (with a History line), a new line is queued, the first listed line after the
+active one becomes exploring, and any other line that was exploring is queued.
+Measure first (no line; it comes before new method work): the Referee's noise runs, the hidden-test harness
+(tools/holdout), the 5-minute quick suite, a dev suite of real boards from ~/pcb-data/pcbench, the placement suite
+with its end-to-end score (docs/PCB_END_TO_END.md §3-4), and a check that PyTorch runs on this GPU. When kit 7.1
+came to a running sandbox, setup created tasks for the last two and for the first placer (label end-to-end);
+otherwise the lead creates them.
+1. fr-keepout, the inner router: finish the fixes in progress (when this was written: v20, zone stitching for
+   bms-c1) and the Freerouting 2.5.0 check, then the lead parks it as the frozen inner router and the next line
+   becomes active. The freeze is not a plateau: it needs no noise floor, and the 30-real-board reopen doesn't apply.
+   It gets only fixes that the Referee or the other lines need. It reopens only if its real-board mean T2 on the
+   current dev suite falls by more than the noise floor below its score when it was parked, or placement-suite
+   boards fail for routing reasons.
+2. placement: a classical placer in router/place/ (global placement, legalization, annealing;
+   docs/PCB_END_TO_END.md §5). Gate 2: P0 passes on every placement-suite board.
+3. joint-search: tree search over typed moves (place, rip-up, route; docs/PCB_END_TO_END.md §2), with heuristics
+   and the routed result standing in for the predictor until it qualifies. It starts with rip-up and route moves on
+   placed boards (a dev suite) and adds place moves once placement is past gate 1. Kit 7's rip-up search, net-order
+   search and learned controllers are parts of this line now.
+4. predictor: a routability predictor in router/learn/, trained on the GPU; its gates are in the rules below. Only
+   once it has passed gate 2 may it prune the search's moves.
+5. own-router: only if the inner router is the bottleneck (docs/PCB_END_TO_END.md §5, line 4).
+The inner router is one pinned version: fr-keepout's frozen version. The placement suite is released only after the
+freeze, and its release records that version; screening before then uses fr-keepout's best scored version (the
+ledger's best), and the Referee repeats the routing check with the frozen version before the release if the two
+differ. The end-to-end scorer and the search use the pinned version; it changes only through a new release.
+Placement code goes in router/place/ and learning code in router/learn/.
 Alongside any line: the Referee keeps every scored board's DRC JSON and tier vector under runs/ (E0), for dev suites;
 the hidden test's stay private.
-Not now: GPU routing (it buys speed, not completion), and a learned model of the board geometry
-(docs/PCB_WORLD_MODELS.md §4).
+Not now: GPU routing, a learned model of the board geometry (docs/PCB_WORLD_MODELS.md §4), and tuning fr-keepout
+for small gains.
 
 ## Plateau and pivot rules
 The lead applies these at every PLAN and REVIEW and keeps the counts in comms/plans/methods.md; the Referee supplies
@@ -107,6 +131,22 @@ is one builder run in a cycle; method work, fixes included, counts against its l
   parked while the suite had fewer than 30 real boards also comes back once a suite with 30 or more is official,
   outside that limit. A line parked again after 2 reopens is retired: only you bring it back.
 - The champion stays: a pivot never demotes it. A new line takes over only through a normal promotion.
+- Placement and joint-search lines use the placement suite, where every board is real (a joint-search version
+  without place moves is scored like a router version, on the dev suite). A version that fails P0 on any board is
+  never a gain; otherwise the Gain rules apply as written to the end-to-end result (P0,
+  then T0..T5 on the routed board), with noise floors from the Referee's A/A runs of the whole pipeline. The
+  suite's champion is the best pipeline so far (a placer plus the pinned inner router); grid packing until a placer
+  is promoted. A board that fails P0 scores T2 = 0 and counts as a T0 failure, on the suite and on the hidden test.
+  On the hidden test, a placement version runs as the champion router does: the Referee's eval script converts the
+  holdout boards with its frozen copy of the conversion (in eval/) and applies the placement suite's filters to them
+  (about 40 boards, in a fixed seeded order).
+- The predictor is judged on an evaluation set the Referee builds once and freezes with a release: at least 10
+  placements (placer variants and perturbed human placements) of each of at least 20 placement-suite boards, routed
+  by the pinned inner router. Its score is the mean over those boards of the Kendall tau-b between its prediction
+  and the routed result (T2, ties broken by T3); no board by those boards' authors may be in its training data.
+  Gate 1: a trained model scored on that set, end to end. Gate 2: mean tau 0.6 or more. Gate 3: ranking moves with
+  it raises the joint search's result by the Gain rules. Its gain: mean tau up by at least 0.05 and by more than
+  twice its standard error. Its early stop uses mean tau, with 0.6 as the bar, in place of the champion's mean T2.
 - The hidden test (~/pcb-data/holdout, about 200 real boards that no agent sees): the Referee runs it only with
   tools/holdout, which runs a committed eval/ script in a sandbox of its own (no network, the repository read-only),
   keeps every per-board result private and answers yes or no. At a line's gate 3 the question is "better": at
@@ -122,11 +162,15 @@ These need no request; everything else under "Needs your approval" still does.
 - Freerouting 2.5.0, installed next to 2.4.1 in ~/opt/freerouting/candidates. Select it per run with
   PCB_FREEROUTING_VERSION=2.5.0 tools/freerouting ... (or PCB_FREEROUTING=<that folder>/bin/freerouting). 2.4.1
   stays the default; a router version may switch to 2.5.0 once the Referee shows it is better under KiCad DRC.
-- Real boards in ~/pcb-data: pcbench/ is the dev pool for building suites (agents read it, never change it);
-  holdout/ is the hidden test: no agent reads it, and only tools/holdout runs it, as the rules above say. Licenses
-  vary, so none of it leaves this PC. A new suite still becomes official only through the Referee's
-  evaluator-release request.
+- Real boards in ~/pcb-data: pcbench/ is the dev pool for building suites, placement suites included (agents read
+  it, never change it); holdout/ is the hidden test: no agent reads it, and only tools/holdout runs it, as the rules
+  above say. Licenses vary, so none of it leaves this PC. A new suite still becomes official only through the
+  Referee's evaluator-release request.
 - Fetching more files of the dev-pool boards (raw.kicad_pcb, the original routing, and the others that
   ~/pcb-data/README.md lists) with bash ~/pcb-data/fetch-more.sh <folder under runs/> <file>..., from the commit in
   ~/pcb-data/SOURCE.json. Never for the hidden test's boards.
 - The method order and the plateau and pivot rules above.
+- The end goal and the placement tiers in the Goal contract (kit 7.1, docs/PCB_END_TO_END.md).
+- PyTorch's ROCm build for the GPU check and the predictor: run.sh adds torch to pyproject.toml (your file) with
+  the ROCm index from download.pytorch.org; this is that approval. GPU jobs run through tools/gpu-run with uv run
+  python. Other new packages still need a request.

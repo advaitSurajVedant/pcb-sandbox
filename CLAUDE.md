@@ -1,7 +1,9 @@
 # PCB routing sandbox: constitution
 
-Goal: route real PCBs. Compare results lexicographically (docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md §1):
-integrity > zero shorts > legal completion > zero DRC errors > constraints > length/vias/runtime.
+Goal: place and route real PCBs, end to end: a schematic and a starter board in, a placed and routed board out
+(program.md, Goal contract; docs/PCB_END_TO_END.md). Compare results lexicographically
+(docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md §1): legal placement (P0) > integrity > zero shorts > legal completion >
+zero DRC errors > constraints > length/vias/runtime.
 A legally completed ugly board beats an incomplete pretty one. Illegal copper never counts as routed.
 Human-owned goals, budgets and versions: program.md. Current state: STATUS.md. Decisions: docs/decisions/.
 History of every step, commit and failure: logbook/ (RUN_HISTORY.md, FAILURES.md). Ops reports: comms/ops/.

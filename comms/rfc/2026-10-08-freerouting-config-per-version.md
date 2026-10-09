@@ -1,6 +1,6 @@
 title: Give each pinned Freerouting version its own settings folder in tools/freerouting
 author: supervisor
-status: open
+status: accepted
 problem: Every Freerouting version that tools/freerouting runs uses the same settings folder,
   --user_data_path=runs/freerouting, so they read and rewrite the same freerouting.json and freerouting.log.
   In cycle 20261008-204437-c1, the referee ran `PCB_FREEROUTING_VERSION=2.5.0 tools/freerouting --help` for pcb-14j.
@@ -31,3 +31,4 @@ verify: Run `PCB_FREEROUTING_VERSION=2.5.0 tools/freerouting --help`, then `tool
   and the log has no new "written by an older/newer version" warning.
 rollback: Restore the three original lines. The folders are under runs/, which git ignores, so nothing else
   needs undoing.
+decision: accepted by the human on 2026-10-09
