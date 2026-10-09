@@ -73,6 +73,8 @@ metadata:
   Only router/ and eval/ are checked: specs and run lists under runs/ can be written and launched in one step.
   When a launch may hit a busy slot, give the spec a fallback deliverable done under the same claim, so the bead
   stays in_progress and the next step retries the launch first (c120425: pcb-2mc -> pcb-n03 step 1; RFC pcb-rjp).
+  Keep the fallback ONE small item with its own turn limit: c120425 "specs, then pcb-n03 step 1" became A/A tooling
+  + specs + a 405-line placement.py -> 81/80 cap, $4.77, no handoff, 2 failing tests left in eval/tests/.
   A job runs from the LIVE main tree (it is not a snapshot), so specs must forbid router/ and eval/ edits until
   runs/jobs/<id>/exit_code exists. It escapes the sandbox only through excludedCommands "tools/gpu-run *", so the
   command must be typed bare (no cd, no && and no tools/q prefix). Builder goes before referee in a cycle, so give
@@ -192,6 +194,8 @@ metadata:
   write "GATE IS OPEN" with the exit_code evidence on the bead and say "do not check it again". Better: rewrite the
   description (`bd update -d`) without the gate, since a fresh agent reads the description before the notes (c024729).
   Validated: after the rewrite in c024729 the builder did q5i in that same cycle.
+  Same for respecs of an in_progress bead: the c120425 pcb-512 step 4 respec went only into notes, and the builder
+  followed its own handoff ("poll") for 4 turns. Put the next step at the top of the description (`bd update -d`).
   Specs that state what HEAD eval/ is ("equals the e3 release") go stale when new eval code lands: pcb-lhd still
   said e3 after the e4 code was committed (fixed in PLAN c220311). Check `git log -3 -- eval/` against each ready spec.
 - Gates must follow the contract order (T2 before T3). A rule like "reject any round that adds DRC errors" can throw
