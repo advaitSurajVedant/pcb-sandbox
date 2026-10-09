@@ -21,6 +21,8 @@ metadata:
   Compare wall_s in registry/tokens.jsonl with the job runtime. If they are close, the role waited in-step.
   To count real tool calls: grep -o '"type":"tool_use","id":"[^"]*","name":"[A-Za-z]*"' (a bare "name" grep also
   counts the tool list). To see blocked calls: grep -o '"content":"[^"]\{0,200\}","is_error":true'.
+  A command with quoted text shows up as just `\` in the "command" grep, because the match stops at the escaped quote.
+  Grep its literal start instead: grep -o 'bd update pcb-x --notes .\{0,1400\}'.
 - `bd update <id> --notes` REPLACES the notes. To add a note, use `--append-notes`. Use separate Bash calls for
   pgrep and bd, because chained commands with `;` and `$?` need approval.
 - Process substitution `<(...)` is blocked. To find a job without an exit_code, compare `ls -la runs/jobs/` with
