@@ -40,6 +40,10 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   (subprocess under /usr/bin/python3, 9.0.8 check). So v19 no longer waits on that. It now needs its e4 dev score
   and rule A (pcb-jga), then the hidden test "not worse" before the promote (program.md).
 - Gain bar now: real mean +max(noise floor, .0049), so bms-c1 must gain ~15 connections (<= 42 unconnected).
+- PLAN c20261008-214740: no status change (no score, no floor). The builder does measurement (pcb-0m7, quick suite).
+  e5 (dev-v2, integrity key, FR 2.5.0) goes in pcb-60c after the e4 publishes (pcb-jga, pcb-2mc). The loss breakdown
+  pcb-nig moves to smoke and the dev-v2 quick boards (dev-v1 is saturated). Informational c6x: most unclean dev-v2
+  boards use 260-272 of 300 s, so time-bound loss may lead; pcb-nig decides.
 - PLAN c20261008-204437: pcb-qnx reopened (trigger met) and chained pcb-0m7 -> pcb-lhd (v20) -> pcb-qnx -> pcb-dp5
   -> pcb-h9a. On dev-v1, v19 wins or ties plain FR on all 7 real boards, so the portfolio can only gain on dev-v2.
   It must also cover v19's no-result run on 4_digit (271.5 s). Zero-uuid boards stay out of dev-v2 for now.

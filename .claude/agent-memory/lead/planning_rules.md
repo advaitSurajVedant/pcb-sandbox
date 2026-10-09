@@ -247,6 +247,9 @@ metadata:
   after the double resave. Cite T0 from scored.jsonl. A trigger met on a non-official suite (c6x) can't show a
   gain on dev-v1, so order such a bead after the dev-v1 bead and note "gain test on dev-v2" (pcb-qnx, PLAN c53).
 - Lead own turn cap ~40: PLAN c20261008-192222 hit error_max_turns at 41 (work landed, commit says "no summary").
+- Diagnosis beads on a saturated suite waste a step: point them at boards that still lose. Have the builder's
+  measurement run keep its per-board results.jsonl (fr_final, candidate_info) as input; c6x-style outputs
+  (bare routed .kicad_pcb, no results.jsonl) can't split "never routed" vs "deleted" (pcb-nig via pcb-0m7, PLAN c55).
   In Bash use absolute paths (cd + relative jq/head needs approval; no process substitution). Batch reads.
 **Why:** a capped PLAN can lose its handoff. **How to apply:** PLAN/REVIEW under 30 tool calls; parallelize reads.
 - New suites become official only through the Referee's evaluator-release request (program.md l.127): the lead
