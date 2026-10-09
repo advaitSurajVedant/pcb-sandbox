@@ -1,1 +1,1 @@
-{"cycle": "20261008-155705-c1", "action": "continue", "retry_step": "", "reason": "referee hit 61/60 on pcb-2rk from ~32 what-if board runs; data on disk, nothing in_progress, lead already rescoped to 30 turns", "human": ""}
+{"cycle": "20261008-170630-c1", "action": "continue", "retry_step": "", "reason": "referee hit 61/60 after closing pcb-eci and writing its handoff; jobs exit 0, nothing in_progress or running", "human": ""}
