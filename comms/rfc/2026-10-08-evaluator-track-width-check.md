@@ -1,6 +1,6 @@
 title: Evaluator check for zero-width and too-narrow tracks (fr-keepout v17 scores clean on 0 mm copper)
 author: referee
-status: open
+status: accepted
 problem:
 - In pcb-9dk (scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v17-e3.md), v17's grid fallback drew 17 track segments
   of width 0.0 mm on opulo pi-interface (+5V 4, BOOT 5, RESET 8). The board's own minimum track width is 0.0 mm, so
@@ -31,3 +31,4 @@ lead addendum (2026-10-08, from pcb-2rk): if you choose 1 or 2, the lead asks to
   pads on layers they never reach (Fomu: 134 of 134 false items). Fix: use the via's layer span; add 1 canary (micro
   via under a pad on another layer: not flagged). Evidence: scoreboard/reports/2026-10-08-real-reference-audit.md.
   It changes no stored dev-v1 row unless a dev board has blind/micro vias (the referee checks this in the rescore).
+decision: accepted by the human on 2026-10-08
