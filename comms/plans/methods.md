@@ -1,0 +1,54 @@
+# Method lines
+
+The lead's ledger of the routing methods being tried. The rules are in program.md ("Method direction",
+"Plateau and pivot rules"). The lead reads this at every PLAN and updates it at every REVIEW. The session
+briefing, `pcb` and the dashboard show the table, so keep it first in the file, with one row per line.
+
+| line | status | since gain | builder steps | best (release, suite) | next |
+|---|---|---|---|---|---|
+| fr-keepout | active | 0 of 11 steps (no noise floor yet) | 0 | v19 (6263c98), e3 dev-v1: real T2 .9805 (7 boards), synth 1.000 (90); champion is v16 (real .9233) | noise floor (pcb-2mc step 2) and measure (pcb-c6x step 2, pcb-0m7), then v20 = pcb-lhd (bms-c1 zone stitching) |
+| own-router | exploring | gate 1: 0 of 3 steps | 0 | none | block of 2 steps once fr-keepout has had 2-6 method steps |
+| ripup-search | queued | - | 0 | none | - |
+| search | queued | - | 0 | none | order probe first (program.md, line 4) |
+| controllers | queued | - | 0 | none | needs the quick suite (pcb-0m7) |
+
+- status: active (gets the main builder budget) · small changes N/4 · exploring (gets the next line's share, in
+  blocks) · queued · parked · retired · pinned (you asked to keep it going)
+- since gain: builder steps without a gain against the line's plateau window, e.g. "3 of 9 steps"; for a new line,
+  its next gate instead, e.g. "gate 1: 2 of 3 steps"
+- builder steps: all builder steps spent on the line so far
+- best: the line's version at its last gain, with its release and suite (real-board numbers first)
+
+## History
+Newest first, one bullet each: "- <date> <cycle>: what happened" (opened, gain, plateau, gate, parked, reopened,
+retired).
+- 2026-10-08 20261008-182106-c1: ledger opened (kit 7). fr-keepout active (best v19 e3 dev-v1, counts 0, W 11);
+  own-router exploring; ripup-search, search, controllers queued, in program.md order.
+
+## Notes per line
+One short section per line: hypothesis, its gate 2 milestone, its record (gains and counted steps, for the plateau
+window), the small changes tried, and for a parked line its post-mortem and reopen condition.
+
+### fr-keepout
+- Hypothesis: Freerouting does the bulk; keep-outs, legalize, stitching and fallbacks make its copper KiCad-legal.
+- Record: 0 gains, 0 counted steps since the ledger opened (2026-10-08). W 11 (p .25).
+- Best: v19 is the best e3 dev-v1 result (only bms-c1 unclean: .863, 57 unconnected). The champion is v16
+  (real .9233, pi-interface .6). The v19 promote is held for pcb-7sc (gridroute.py imports pcbnew).
+- Gain bar now: real mean +max(noise floor, .0049), so bms-c1 must gain ~15 connections (<= 42 unconnected).
+- REVIEW c20261008-182106: no version scored, and the only builder step was measurement (c6x), so counts stay 0.
+  Referee A/A draft (unpublished, job 1 of 2): v16 matched its stored T2 on all 97 dev boards in 2 runs. If job 2
+  agrees, the floor is the .005 minimum for both groups.
+- The setup tasks quote v13 (real .8235 vs plain Freerouting .8995). Out of date: v16 and v19 win or tie plain
+  Freerouting 2.4.1 on all 7 real dev-v1 boards. So the portfolio (pcb-qnx) waits for the dev-v2 sample (pcb-c6x).
+
+### own-router
+- Hypothesis: a residual router that is legal by construction (blocker rip-up, then PathFinder) routes what
+  fr-keepout leaves. It is scored as the champion followed by the line. Code lives in its own package, with pcbnew
+  only through eval.kicad_py until pcb-7sc is decided. fr_keepout/gridroute.py (single-net A*) is prior art.
+- Gate 1 (3 steps): legal output end to end on dev (0 T0, 0 T1, no new T3 against the champion's output).
+- Gate 2 (9 steps): it routes at least 20% of the champion's unconnected real-board connections on the current
+  dev suite (Referee), with no T0-T3 loss on any board and every board within 300 s.
+- Gate 3 (27 steps): its best beats the champion by the Gain rules, then the hidden test says "better".
+
+### ripup-search, search, controllers
+- Queued in program.md order. search starts with the order probe; controllers need the quick suite (pcb-0m7).

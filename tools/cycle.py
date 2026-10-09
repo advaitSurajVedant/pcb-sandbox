@@ -67,9 +67,11 @@ BUDGET_USD = {"lead": 4, "referee": 8, "builder": 8, "supervisor": 3}  # list-pr
 PROMPTS = {
     "lead:PLAN": "PLAN. Follow the PLAN steps in your brief. Cycle {cycle}.",
     "lead:REVIEW": "REVIEW. Follow the REVIEW steps in your brief. Cycle {cycle}.",
-    "builder": ("Claim your top ready task (bd ready -l role:builder --claim --json) and complete it per your "
+    "builder": ("Continue your in-progress task if you have one (bd list -s in_progress -l role:builder --json), "
+                "else claim your top ready task (bd ready -l role:builder --claim --json), and complete it per your "
                 "brief. If nothing is ready, write a one-line handoff saying so and stop. Cycle {cycle}."),
-    "referee": ("Claim your top ready task (bd ready -l role:referee --claim --json) and complete it per your "
+    "referee": ("Continue your in-progress task if you have one (bd list -s in_progress -l role:referee --json), "
+                "else claim your top ready task (bd ready -l role:referee --claim --json), and complete it per your "
                 "brief; if none, evaluate registry/pending.txt when your harness exists. Otherwise stop. "
                 "Cycle {cycle}."),
     "supervisor": ("SUPERVISE cycle {cycle}. The driver found problems; they are listed in {health}. Follow your "

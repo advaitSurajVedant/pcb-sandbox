@@ -1,1 +1,1 @@
-{"cycle": "20261008-170630-c1", "action": "continue", "retry_step": "", "reason": "referee hit 61/60 after closing pcb-eci and writing its handoff; jobs exit 0, nothing in_progress or running", "human": ""}
+{"cycle": "20261008-182106-c1", "action": "continue", "retry_step": "", "reason": "referee pcb-2mc hit 61/60 by waiting in-step on its detached A/A job (wait_for.py); job j1 finished exit 0, data on disk, bead in_progress with a resume note: launch j2, checkpoint, end the step", "human": ""}

@@ -12,7 +12,7 @@
                 "tools/", "ops/", "eval/VERSION", "logbook/"],
   "read_guard": {
     "max_lines": 800, "max_bytes": 60000, "peek_lines": 200,
-    "deny_prefixes": ["/srv/pcb-test"],
+    "deny_prefixes": ["/srv/pcb-test", "~/pcb-data/holdout", "~/.local/state/pcb/holdout"],
     "never_read_ext": [".kicad_pcb", ".kicad_sch", ".kicad_pro", ".kicad_prl", ".dsn", ".ses", ".pt", ".ckpt", ".npz", ".npy", ".pkl", ".zip", ".gz", ".tar"],
     "exempt_ext": [".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf"],
     "hints": {

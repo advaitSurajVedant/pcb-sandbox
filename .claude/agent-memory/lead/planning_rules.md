@@ -125,6 +125,10 @@ metadata:
   widths below the netclass (not just 0 mm): v18 bms-c1 57 -> 54 used 0.2 mm on 0.25-0.4 mm nets and vanished
   at real width in v19 (REVIEW c42). Discount such gains until a width-correct version reproduces them.
 
+- Kit 7 (2026-10-08): builder/referee prompts now resume their in_progress bead first, so multi-step beads no
+  longer need a reopen. Human setup beads can quote stale numbers (they said v13; champion was v16): check each
+  premise against the current referee rows before scheduling, and defer with a reopen condition if it no longer
+  holds (pcb-qnx). Machine SMT: CPUs n and n+16 share core n, so split roles as 0-7,16-23 vs 8-15,24-31.
 - When the builder has no queued bead, find the completion loss cheaply before picking a quality task: per-board
   results.jsonl has tiers.detail.{unconnected_legal, deleted_copper, error_types} next to the router's own
   fr_final.unrouted. If the evaluator leaves far more unconnected than the router did, illegal copper is being

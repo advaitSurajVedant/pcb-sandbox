@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # freerouting wrapper: headless Freerouting for the sandbox. Picks, in order:
-#   1. $PCB_FREEROUTING, if set (e.g. "java -jar /path/to/freerouting.jar")
-#   2. the newest freerouting-*-linux-x64 build under ~/opt/freerouting/ (bundles its own Java 25 runtime)
-#   3. java (25 or newer) with ~/opt/freerouting/freerouting.jar
+#   1. $PCB_FREEROUTING_VERSION, if set (e.g. 2.5.0): that build from ~/opt/freerouting/candidates/ (versions run.sh
+#      installs next to the default) or ~/opt/freerouting/; it names the build on stderr
+#   2. $PCB_FREEROUTING, if set (e.g. "java -jar /path/to/freerouting.jar")
+#   3. the newest freerouting-*-linux-x64 build directly under ~/opt/freerouting/ (bundles its own Java 25 runtime)
+#   4. java (25 or newer) with ~/opt/freerouting/freerouting.jar
 # Always runs without the GUI, with analytics and telemetry off, and keeps Freerouting's settings and log
 # under runs/freerouting/ instead of your home folder.
 # usage: tools/freerouting -de board.dsn -do board.ses -mp 20 -mt 4
@@ -11,6 +13,17 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 mkdir -p "$ROOT/runs/freerouting"
 args=(--gui.enabled=false --usage_and_diagnostic_data.disable_analytics=true --profile.allow_telemetry=false
       --user_data_path="$ROOT/runs/freerouting" "$@")
+if [[ -n "${PCB_FREEROUTING_VERSION:-}" ]]; then
+  for frdir in "$HOME/opt/freerouting/candidates/freerouting-$PCB_FREEROUTING_VERSION-linux-x64" \
+               "$HOME/opt/freerouting/freerouting-$PCB_FREEROUTING_VERSION-linux-x64"; do
+    if [[ -x "$frdir/bin/freerouting" ]]; then
+      echo "tools/freerouting: Freerouting $PCB_FREEROUTING_VERSION from ${frdir/#"$HOME"/\~}" >&2
+      exec "$frdir/bin/freerouting" "${args[@]}"
+    fi
+  done
+  echo "tools/freerouting: Freerouting $PCB_FREEROUTING_VERSION isn't installed (run.sh installs approved versions)." >&2
+  exit 127
+fi
 if [[ -n "${PCB_FREEROUTING:-}" ]]; then
   # shellcheck disable=SC2086  # intentionally split, so the override can be a multi-word command
   exec ${PCB_FREEROUTING} "${args[@]}"

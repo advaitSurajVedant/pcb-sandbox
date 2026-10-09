@@ -2,13 +2,14 @@
 """SessionStart hook: inject a compact briefing so agents don't re-read files to find their bearings.
 
 Prints (plain stdout is added to Claude's context, capped by Claude Code at 10,000 characters):
-  status header, the Now/Next sections of STATUS.md, ready beads tasks for the role, the playbook
-  index for the role, and the head of the role's last handoff.
+  status header, the Now/Next sections of STATUS.md, the method-lines table (comms/plans/methods.md),
+  ready beads tasks for the role, the playbook index for the role, and the head of the role's last handoff.
 Also records the session start time for stop_check.py. Runs on startup, resume, clear and compact.
 """
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -38,6 +39,34 @@ def status_sections(names=("Now", "Next"), max_lines=25):
         if keep and line.strip():
             lines.append(line)
     return lines[:max_lines]
+
+
+def method_lines(max_rows=6, width=150):
+    """The lead's method-lines table (comms/plans/methods.md): header and rows, without the separator row."""
+    try:
+        text = (ROOT / "comms/plans/methods.md").read_text(errors="replace")
+    except OSError:
+        return []
+    rows, started = [], False
+    for line in text.splitlines():
+        if not line.lstrip().startswith("|"):
+            if started:
+                break
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not started:
+            started = {"line", "status"} <= {c.lower() for c in cells}
+            if not started:
+                continue
+        elif all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
+            continue
+        rows.append(" | ".join(cells))
+    if len(rows) < 2:
+        return []
+    out = [r if len(r) <= width else r[: width - 1] + "…" for r in rows[: max_rows + 1]]
+    if len(rows) > max_rows + 1:
+        out.append(f"(+{len(rows) - max_rows - 1} more in the ledger)")
+    return out
 
 
 def last_handoff(role, max_lines=12):
@@ -82,6 +111,10 @@ def main():
     status = status_sections()
     if status:
         out += ["", "STATUS.md (Now/Next):"] + status
+
+    methods = method_lines()
+    if methods:
+        out += ["", "Method lines (comms/plans/methods.md; rules in program.md):"] + methods
 
     bd_cmd = ["bd", "ready", "-n", "5"] + (["-l", f"role:{role}"] if role else [])
     ready = "\n".join(line for line in run(bd_cmd).splitlines()  # keep issue lines and the count, drop tips/legend

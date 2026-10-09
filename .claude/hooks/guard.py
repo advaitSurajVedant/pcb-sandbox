@@ -56,13 +56,15 @@ def under(path: str, prefixes, role) -> bool:
 def check_read(ti: dict) -> None:
     rg = CFG["read_guard"]
     fp = ti.get("file_path") or ""
-    p = Path(fp)
+    p = Path(os.path.expanduser(fp))
     if not p.is_absolute():
         p = ROOT / p
     resolved = str(p.resolve())
     for d in rg.get("deny_prefixes", []):
-        if resolved.startswith(d):
-            block(f"Blocked: {fp} is off-limits (test set). Test results come only from the human-run test suite.")
+        base = str(Path(os.path.expanduser(d)).resolve())   # ~ works, symlinks too
+        if resolved == base or resolved.startswith(base.rstrip("/") + "/"):
+            block(f"Blocked: {fp} is off-limits (test set). Hidden-test answers come only from tools/holdout, run by "
+                  f"the Referee at the milestones program.md names; test-set results from the human-run test suite.")
     if not p.is_file():
         return  # let the Read tool report missing files itself
     if p.suffix.lower() in rg.get("exempt_ext", []):

@@ -17,7 +17,8 @@ metadata:
   still end with subtype success. RFC turn-cap-only-when-unfinished (2026-10-08) proposes a fix.
 - Bash blocks `f=~/...` (tilde in an assignment). Use the absolute path /home/advait/.claude/projects/... instead.
   The transcript lists every command twice. To list each command once: `grep -o '"command":"[^"]\{0,130\}' <f> | uniq | nl`
-  (an awk filter in the pipe needs approval).
+  (an awk filter in the pipe needs approval). To see the results: grep -o '"type":"tool_result","content":"[^"]\{0,160\}'.
+  Compare wall_s in registry/tokens.jsonl with the job runtime. If they are close, the role waited in-step.
 - `bd update <id> --notes` REPLACES the notes. To add a note, use `--append-notes`. Use separate Bash calls for
   pgrep and bd, because chained commands with `;` and `$?` need approval.
 - Process substitution `<(...)` is blocked. To find a job without an exit_code, compare `ls -la runs/jobs/` with
