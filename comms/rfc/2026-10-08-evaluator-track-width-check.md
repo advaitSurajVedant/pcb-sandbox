@@ -26,3 +26,8 @@ expected effect: under 1 or 2, v17 pi-interface goes back to T2 .6 (tie with v16
   common fab minimums are 0.09-0.127 mm; the floor applies only to new copper, so input boards are never penalised.
 verify: canaries all flagged (19/19 with the 2 new ones), pytest eval passes, an informational rescore of the v17 run
   shows pi-interface T3 > 0 with error type eval_track_width and T2 .6, and the v16 e3 rows are unchanged.
+lead addendum (2026-10-08, from pcb-2rk): if you choose 1 or 2, the lead asks to bundle bead pcb-a69 into the same e4:
+  own_checks treats every via as '*.Cu' (geom.layers_of), so blind/micro vias are flagged eval_net_mismatch against
+  pads on layers they never reach (Fomu: 134 of 134 false items). Fix: use the via's layer span; add 1 canary (micro
+  via under a pad on another layer: not flagged). Evidence: scoreboard/reports/2026-10-08-real-reference-audit.md.
+  It changes no stored dev-v1 row unless a dev board has blind/micro vias (the referee checks this in the rescore).

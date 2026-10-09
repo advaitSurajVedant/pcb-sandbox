@@ -5,16 +5,15 @@ Milestone M1: trustworthy evaluation. Evaluator e3 in force (release ece601a, RE
 suites and metrics + rule A (dev promote = >=1 T2 win and 0 T0-T3 losses). e2 numbers are for reference only.
 Champion: fr-keepout v16 (20c48ec). champions.json: dev-v1 = v16 e3 rows (runs/eval/fr-keepout@v16-e3/dev);
 smoke-v1 still v13 e2 rows. Two open RFCs wait for the human (router pcbnew = pcb-7sc; evaluator track width).
-Cycle 20261008-155705-c1: pcb-6sx closed (no fix); pcb-2rk hit max turns; pcb-by5 closed by lead (no v20).
-Incidents unchanged (58). No ops report this cycle. router/ unchanged (no new pcbnew imports).
-- Builder pcb-6sx: hypothesis NOT met, no v20 (informational). bms-c1's 765 FR violations are static
-  (overlapping In1/In2 planes in the DSN); the 57 unconnected are mostly GND zone islands (17 F.Cu pour
-  islands). FR cap 150 s + 30 stitch tries: 58 unconnected, 288.7 s. Reverted. Idea: batch GND island
-  stitching (one via per island, one refill + DRC per batch). New: scripts/six_board.py.
-- Referee pcb-2rk: 61 turns (about 3 USD), only the report skeleton. Partial JSONs in runs/referee/
-  ref-audit/. Lead reading (informational): manifest T2 matches the run WITHOUT .kicad_pro for PocketBeagle
-  (.186), hackrf (.674), OLIMEX (.370 vs .351); WITH it + refill: 1.0 / .976 / .934. So the main loss looks
-  like rules not carried at harvest. Reopened with a 30-turn scope (fill the table, 3 runs, file the bug).
+Cycle 20261008-164214-c1: both beads closed in scope, no gpu job. Incidents unchanged (58). No ops report.
+router/ unchanged. data/ unchanged (verified by diff).
+- Builder pcb-ivc: harvest bug fixed. scripts/build_boardset.py pick_rules() = orig > upgraded > none,
+  recorded as rules_source in rows and skipped records; tests/test_pick_rules.py passes. 3-board check
+  (informational, registry/runs/2026-10-08-builder-pcb-ivc-01.json) T2 before -> after: PocketBeagle .186 ->
+  1.0 (T3 14), hackrf .674 -> .976, OLIMEX .351 -> .934. None accepted yet (T3 > 0). Of the 7 accepted GitHub
+  rows, 6 are orig; splitflap chainlinkBuddyTDisplay is none.
+- Referee pcb-2rk: closed in about 25 turns (2 board runs). Report below. New referee bead pcb-a69 (P2,
+  e4 material); the lead appended it to the track-width RFC as a bundle request.
 
 ## Results (referee)
 e3 (scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v19-e3.md, *-v17-e3.md, *-v16-e3.md):
@@ -23,6 +22,10 @@ e3 (scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v19-e3.md, *-v17-e3.md, *-v1
   losses; T2 wins synth-L2-1 (.929 -> 1.0) and pi-interface (.6 -> 1.0); the rest are T5 runtime.
   Width scan: 0/97 boards with new copper < 0.1 mm (pi-interface min 0.2 mm = its Default netclass).
   Rule A: promote, HELD (pcb-7sc). vs v17: 1/89/7, all T5, aggregates equal: the width fix cost nothing.
+- Real-reference audit (scoreboard/reports/2026-10-08-real-reference-audit.md, 8 GitHub boards): 1232 of 2424
+  connections lost at harvest. Causes: .kicad_pro not carried 553 (fixed by pcb-ivc), whole-zone strip from
+  starved_thermal / same-net zones_intersect 132, KiCad 9 minimums on KiCad 5 designs 38, Fomu joint 77, ulx3s
+  0.19 mm clearance + cascade 394, real design errors 38. If (a)+(b) were fixed, 4 of 8 reach T2 1.
 - fr-keepout v17 (956f47f): same aggregates as v19, but its pi-interface win used 0 mm copper. Not eligible.
 - fr-keepout v16 (20c48ec) dev-v1, champion: mean T2 .9937, clean 94/97, mean T3 .010, 332 vias, max 273.0 s.
 e2 (reference only):
@@ -35,21 +38,22 @@ e2 (reference only):
 
 ## Risks
 - e3 has no width check. Until e4, only compare_reports --width (bullet 23/24) guards promotes. v19 passes it.
-- dev-v1 is saturated (v19 clean 96/97; only bms-c1 left). Planted L3 did not add difficulty, so dev-v2
-  (ADR-0006 B) depends on real boards, which first need the pcb-2rk audit. If the harvest dropped project
-  rules, the 34 rejected references (and maybe dev-v1's GitHub cases) were checked with KiCad defaults.
-- Open-ended referee audits drift into what-if variants and hit the turn cap (pcb-2rk, about 3 USD).
+- dev-v1 is saturated (v19 clean 96/97; only bms-c1 left). dev-v2 (ADR-0006 B) depends on real boards. The
+  34 rejected references were checked without their rules; the re-harvest has not run yet. Even after it,
+  zone-strip and KiCad 9 minimum policies (audit recs 2-3) may keep good references out.
+- e3 false positive pcb-a69 (blind/micro vias as *.Cu) can delete copper on HDI boards until e4.
+- Cost (token_report, 1 day): lead 59.6 USD / 78 runs is the largest role; referee hit the turn cap 6 times.
+  Audits stay scoped (30 turns, table first).
 - bms-c1 uses 263-273 of 300 s. Under load it could hit the cutoff.
 - router/ imports pcbnew (gridroute.py, 9.0.8-checked) without an ADR until pcb-7sc is decided. This also
   holds the v19 promote.
 - One runner slot; busy slot exits 75. Seeds are inert; noise comes from the wall-clock cutoff.
 
-## Next (REVIEW c20261008-155705; PLAN refines)
-- [referee] pcb-2rk (P1, reopened): finish the audit in 30 turns from the existing JSONs (notes hold the
-  scope). Output: report table + a builder bead for the harvest rules bug, if confirmed.
-- [builder] after pcb-2rk: fix the harvest rules carry-over in scripts/build_boardset.py and re-harvest the
-  34 rejected references (feeds dev-v2). Optional P2: batch GND island stitching for bms-c1 (v20).
-- [human] pcb-7sc (router pcbnew: A amend ADR-0002, lead recommends) and evaluator-track-width-check (lead
-  supports option 1, e4). On pcb-7sc A: ADR-0007, then the referee promotes v19 on dev-v1.
-- Later: dev-v2 manifest + release RFC, smoke rescore of the new champion (gpu job, not in a cycle with
-  pcb-2rk board runs), FR 2.4.1 dev under e3, generator difficulty features (not density).
+## Next (from REVIEW c20261008-164214; PLAN rewrites)
+- [builder] re-harvest the 34 rejected references with pick_rules (gpu job, scratch OUT, no data/ writes);
+  report per board T2/T3/rules_source and how many become clean_pass. dev-v2 input.
+- [lead] decide in PLAN whether audit rec 4 (reject boards with > 50 % netless pads) goes into that bead.
+- [human] pcb-7sc (router pcbnew: A amend ADR-0002, lead recommends) and evaluator-track-width-check (option
+  1 + pcb-a69 bundle = e4). On pcb-7sc A: ADR-0007, then the referee promotes v19 on dev-v1.
+- Later: zone-strip / KiCad 9 minimum policy RFC if the re-harvest shows they block many references;
+  dev-v2 manifest + release RFC; bms-c1 batch GND island stitching (v20); smoke rescore of the champion.

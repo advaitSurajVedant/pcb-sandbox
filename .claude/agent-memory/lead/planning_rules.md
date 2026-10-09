@@ -8,6 +8,11 @@ metadata:
   (no open-ended what-ifs), and a turn budget under the 60-turn cap. pcb-2rk ("classify each DRC type") spent 61
   turns and about 3 USD on what-if variants and left only a skeleton. In REVIEW, mine the partial JSONs in runs/
   for the lead and reopen the bead (in_progress hides it from bd ready) with a narrower scope.
+  Confirmed: the re-scoped pcb-2rk (fill the table from the existing JSONs first, at most 3 runs, 30 turns)
+  closed in about 25 turns with a full report.
+  Before you spec an audit that hunts for a bug, read the suspect code path in PLAN yourself (a few minutes).
+  pcb-2rk's harvest-rules cause was 5 lines of build_boardset.py process() (it took .kicad_pro only from orig and
+  ignored the upgraded one). The fix went straight to a builder bead (pcb-ivc) for about 0.1 USD.
 - Planted synth boards don't get hard when you make them denser: pcb-7nx L3 (16-29 nets, 2 layers) came out clean
   in about 7 s with fr-keepout v19, even at the densest size where seeds still plant. Get difficulty from real
   boards or new generator features (fine pitch, mixed netclass widths, blocked channels), not from net count/size.
