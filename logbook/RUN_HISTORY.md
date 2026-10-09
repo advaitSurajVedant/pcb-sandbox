@@ -582,3 +582,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-07 13:54 | lead:PLAN | ok | 27 | 46/17.7k (860.2k) | 6 | 8 | c6f1d68 | I finished the plan for cycle 20261007-1351-c1. The evaluator (e1) still isn't approved, … |
 | 10-07 14:00 | builder | ok | 28 | 46/12.5k (742.7k) | 6 | 7 | ff0aa6e | I closed pcb-yoo with a shortfall. The board set has 12 boards, not the 20 the task asked… |
 
+job-wait v8-score-20261008-032804 1
