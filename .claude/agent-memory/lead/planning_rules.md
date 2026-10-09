@@ -70,6 +70,9 @@ metadata:
   runs/logs tails and append that to the bead.
   gpu-run has one job slot (PCB_MAX_GPU_JOBS=1), so detached runs from all roles queue behind each other. Plan
   them in priority order, one launch per cycle. The upside is that time-bounded runs don't compete for CPU.
+  Only router/ and eval/ are checked: specs and run lists under runs/ can be written and launched in one step.
+  When a launch may hit a busy slot, give the spec a fallback deliverable done under the same claim, so the bead
+  stays in_progress and the next step retries the launch first (c120425: pcb-2mc -> pcb-n03 step 1; RFC pcb-rjp).
   A job runs from the LIVE main tree (it is not a snapshot), so specs must forbid router/ and eval/ edits until
   runs/jobs/<id>/exit_code exists. It escapes the sandbox only through excludedCommands "tools/gpu-run *", so the
   command must be typed bare (no cd, no && and no tools/q prefix). Builder goes before referee in a cycle, so give
