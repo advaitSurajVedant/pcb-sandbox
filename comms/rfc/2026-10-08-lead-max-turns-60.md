@@ -1,6 +1,6 @@
 title: Raise the lead turn cap from 40 to 60 in tools/cycle.py
 author: supervisor
-status: open
+status: accepted
 problem: The lead's PLAN step no longer fits in 40 turns. It runs out of turns after its plan is already written,
   so the driver records error_max_turns ("no summary") and calls the supervisor, who finds nothing to fix.
   - registry/tokens.jsonl, the last 6 lead:PLAN steps on 2026-10-08 (cycles 155705, 164214, 170630, 181101,
@@ -23,3 +23,4 @@ expected effect: Tiers: none. Tokens: a PLAN step that really needs 41-60 turns 
 verify: Over the next 5 lead:PLAN steps, none ends with error_max_turns. A PLAN that does reach 60 turns is
   doing builder or referee work, and the supervisor says so in its report.
 rollback: Set lead back to 40 on the same line.
+decision: accepted by the human on 2026-10-09
