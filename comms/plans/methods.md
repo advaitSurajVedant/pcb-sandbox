@@ -103,6 +103,8 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   pcb-g6o (placer v1). Shares: fr-keepout has 1 method step left, so placement gets the builder after that.
 - PLAN c20261009-092008: no status change (nothing scored). pcb-512 now takes only boards whose footprint uuids
   are unique and nonzero (c6x pool dup == 0, not zero_uuid.json): the pinned v19 commit uses the e4 import-ses.
+- PLAN c20261009-112506: no status change (nothing scored). pcb-512 step 2 also checks that free parts lie wholly
+  outside the outline; one gpu-run routing job, polled in step 3. pcb-g6o (block of 2) follows pcb-512.
 - REVIEW c20261009-092008: gate 1 still 0 of 3 (pcb-512 is data, no line). Step 1 (24 turns): 139 candidates
   converted to input + reference + fixed.json (filters dropped 487 input-error, 98 footprint-range, 169 not in pool,
   55 dup-uuid). Step 2: P0 check of the references, route them with v19 via gpu-run; step 3: pick ~40, freeze task.

@@ -46,13 +46,14 @@ e2 (reference only): Freerouting 2.4.1 dev-v1: mean T2 .9833, clean .897, mean T
 - Zone fills: DRC runs on stored fills without a refill (A/A draft: bms-c1 +2.7% area). bms-c1 uses 263-273 of
   300 s. One runner slot; a busy slot exits 75. Seeds are inert.
 
-## Next (REVIEW c20261009-092008)
+## Next (PLAN c20261009-112506)
 - [referee] pcb-60c (P0) step 2: metrics.EVALUATOR e5, PROTOCOL e5 text, FR version option + timeouts < 300 s,
-  full eval tests + canaries, release note RFC; step 3 RELEASES e5 line only. Then pcb-2mc (e5 floor + v16 rows)
-  -> pcb-wfb (score v20, rule A; hidden test "not worse" if promote) -> pcb-14j (FR 2.5.0) -> pcb-n03 -> pcb-nig.
-- [builder] pcb-512 step 2 (P0 check of the 139 references, route the passing ones with v19 in one gpu-run job;
-  the slot is shared with the referee) -> step 3 (pick ~40, manifest, referee freeze task) -> [placement] pcb-g6o
-  (placer v1, block of 2; gate 1 at 3 steps). Deferred: pcb-qnx, pcb-dp5, pcb-h9a, pcb-73y, pcb-h0g.
+  full eval tests + canaries in the foreground (builder may hold the slot), release note RFC (past turn 50: RFC
+  moves to the start of step 3); step 3 RELEASES e5 line only. Then pcb-2mc (e5 floor + v16 rows) -> pcb-wfb
+  (score v20, rule A; hidden test "not worse" if promote) -> pcb-14j (FR 2.5.0) -> pcb-n03 -> pcb-nig.
+- [builder] pcb-512 step 2 (P0 check of the 139 references, incl. free parts wholly outside the outline; one
+  gpu-run job routes the passing ones with v19, polled in step 3) -> step 3 (pick ~40, manifest, referee freeze
+  task) -> [placement] pcb-g6o (placer v1, block of 2; gate 1 at 3 steps). Deferred: qnx, dp5, h9a, 73y, h0g.
 - Lead: once pcb-wfb and pcb-14j publish, park fr-keepout as frozen (its version and FR version) and make
   placement active; joint-search becomes exploring then.
 - [human] Add torch to pyproject.toml (run.sh; program.md approves it) so pcb-h0g can run. Read the e5 release
