@@ -48,12 +48,14 @@ e2 (reference only): Freerouting 2.4.1 dev-v1: mean T2 .9833, clean .897, mean T
 - router/ imports pcbnew (gridroute.py, 9.0.8-checked) without an ADR until pcb-7sc is decided; this also holds v19.
 - One runner slot; a busy slot exits 75. Seeds are inert; noise comes from the wall-clock cutoff.
 
-## Next (for PLAN)
-- [builder] For each of the 8 T3-only references, which DRC errors already exist on the stripped input
-  (eval.metrics required() input_error_types vs the reference types)? No data/ writes. Then the lead writes
-  the T3 policy RFC: A) accept T3-only boards with a per-board T3 floor, or B) e4 counts only router-caused errors.
-- [builder] Find where smoke connections are lost after Freerouting (import, legalize or prune) on the 10 boards.
-  Get per-board, per-stage counts first, then fix. Check that dev shows no T0-T3 loss.
-- [referee] pcb-j7g P2: set_champion.py (created in this REVIEW). Low priority: Freerouting e3 rescore (vs_ref).
-- [human] pcb-7sc (A: ADR-0007, then promote v19 on dev + score v19 on smoke under e3) and the track-width RFC
-  (e4 with pcb-a69). Later: dev-v2 manifest + release RFC; bms-c1 GND island stitching (v20).
+## Next (PLAN c48)
+- [builder] pcb-9fk P1 (first): per T3-only reference (9 rows), input_errors on the stripped input vs reference
+  T3. make_dev already excludes boards whose input has errors, so: input 0 = blocked only by the clean-reference
+  rule; input > 0 = needs e4. Then the lead writes the T3 policy RFC from runs/builder/t3inherent/report.md.
+- [builder] pcb-lhd P1 (after 9fk): v20 batch zone stitching (zone-zone + pad-zone vias, one refill per batch).
+  Targets bms-c1 (57) and flat_hierarchy (3). Lead DRC: smoke losses after Freerouting are of two kinds. Zone
+  connectivity with no deletions: flat 3, custom_pads 1, sonde 3, coldfire 9, video 8. Router legalize/starved
+  deletions: stickhub 16, mixer 30, interf_u 14, carte 6. The evaluator deleted nothing (del 0, zstrip 0).
+- [referee] pcb-j7g P2: set_champion.py. Score v20 only after pcb-lhd bumps the version (bead filed then).
+- [human] pcb-7sc (A: ADR-0007, then promote v19 on dev and score v19 on smoke under e3), the track-width RFC
+  (e4 with pcb-a69), pcb-6dm (referee MAX_TURNS 80). Later: dev-v2 manifest + release RFC.

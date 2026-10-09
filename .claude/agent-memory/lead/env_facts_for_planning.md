@@ -31,6 +31,8 @@ Checked 2026-10-07:
   runs AND no builder/referee bead is ready; a ready builder bead keeps cycles running during the job.
 
 - Lead Bash: inline `uv run python -c "..."` needs approval (blocked in PLAN c46); jq on data/manifests/*.json works.
+  The hook blocks any jq filter containing the word "import" (e.g. .candidate_info.import) and `if ... end` filters:
+  leave those fields out. Also no `$TMPDIR` in commands: write scratch files to runs/lead/.
   A bead "parked" only in prose still shows in bd ready and gets claimed: park it with `bd defer <id>` + a note
   (pcb-a69, c46). Re-check handoff "next" lines against gpu-run limits (scripts/ can't run there).
 
