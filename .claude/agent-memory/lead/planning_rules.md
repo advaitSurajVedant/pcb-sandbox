@@ -243,6 +243,9 @@ metadata:
 **Why:** 2026-10-07 plan #2: the only new input was the program.md fab rules, and they unblocked pcb-0b8.
 **How to apply:** use when writing data/generator specs or deciding whether a PLAN should create tasks. See [[env-facts-for-planning]].
 
+- c6x data: runs/builder/c6x/sample.jsonl has the first-resave T0 (false for many); scored.jsonl is the rescore
+  after the double resave. Cite T0 from scored.jsonl. A trigger met on a non-official suite (c6x) can't show a
+  gain on dev-v1, so order such a bead after the dev-v1 bead and note "gain test on dev-v2" (pcb-qnx, PLAN c53).
 - Lead own turn cap ~40: PLAN c20261008-192222 hit error_max_turns at 41 (work landed, commit says "no summary").
   In Bash use absolute paths (cd + relative jq/head needs approval; no process substitution). Batch reads.
 **Why:** a capped PLAN can lose its handoff. **How to apply:** PLAN/REVIEW under 30 tool calls; parallelize reads.

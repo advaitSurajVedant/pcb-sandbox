@@ -6,7 +6,7 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active | 0 of 11 steps (no noise floor yet) | 0 | pending e4: the next e4-scored version (v19, pcb-jga) becomes best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | e4 release (pcb-ni9 done; pcb-0te, pcb-jga), e4 floor (pcb-2mc), measurement (pcb-c6x step 3, pcb-0m7), then v20 = pcb-lhd (bms-c1 zone stitching); PLAN: pcb-qnx trigger met (informational) |
+| fr-keepout | active | 0 of 11 steps (no noise floor yet) | 0 | pending e4: the next e4-scored version (v19, pcb-jga) becomes best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | e4 release (pcb-ni9 done; pcb-0te, pcb-jga), e4 floor (pcb-2mc), measurement (pcb-c6x step 3, pcb-0m7), then v20 = pcb-lhd (bms-c1 zone stitching), then pcb-qnx (portfolio, reopened; gain test on dev-v2), pcb-dp5, pcb-h9a |
 | own-router | exploring | gate 1: 0 of 3 steps | 0 | none | block of 2 steps once fr-keepout has had 2-6 method steps |
 | ripup-search | queued | - | 0 | none | - |
 | search | queued | - | 0 | none | order probe first (program.md, line 4) |
@@ -40,6 +40,9 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   (subprocess under /usr/bin/python3, 9.0.8 check). So v19 no longer waits on that. It now needs its e4 dev score
   and rule A (pcb-jga), then the hidden test "not worse" before the promote (program.md).
 - Gain bar now: real mean +max(noise floor, .0049), so bms-c1 must gain ~15 connections (<= 42 unconnected).
+- PLAN c20261008-204437: pcb-qnx reopened (trigger met) and chained pcb-0m7 -> pcb-lhd (v20) -> pcb-qnx -> pcb-dp5
+  -> pcb-h9a. On dev-v1, v19 wins or ties plain FR on all 7 real boards, so the portfolio can only gain on dev-v2.
+  It must also cover v19's no-result run on 4_digit (271.5 s). Zero-uuid boards stay out of dev-v2 for now.
 - REVIEW c20261008-192222: no version scored; the builder step was measurement (c6x step 2), so counts stay 0.
   c6x informational (builder, e3, 48 real boards, 300 s): v19 better on 32, plain FR on 5, tie 11. Plain FR wins on
   3 T0-valid boards: wavegen (.911 vs .884), PSLab (.882 vs .749), 4_digit (v19 failed, 999 sentinel). The other 2
