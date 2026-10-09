@@ -1,15 +1,26 @@
-# Evaluation protocol: evaluator e4
+# Evaluation protocol: evaluator e5
 
-Owner: referee. Changes only by RFC in comms/rfc/ approved by the human; every change bumps the version (e4, ...)
+Owner: referee. Changes only by RFC in comms/rfc/ approved by the human; every change bumps the version (e5, ...)
 and triggers re-scoring of all champions (docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md §11.5).
 Only reports produced under this protocol count as results.
 
-## 1. What e4 fixes
+## 1. What e5 fixes
 - Tools: `tools/kicad-cli` (KiCad 9.0.8; a different version is a protocol change), Python stdlib only.
 - KiCad's Python (`/usr/bin/python3` with pcbnew 9.0.8) only to build suite cases and in the baseline adapter.
 - Code: eval/{sexpr,drc,integrity,geom,metrics,compare,run_suite,kicad_py,holdout}.py, eval/suites/, eval/canaries/,
   eval/run_canaries.py, eval/baselines/, eval/jobs/, as of the release commit recorded in eval/RELEASES.
-  eval/VERSION (human-owned) names the evaluator in force. e4 = e3 + two own checks (eval/README.md
+  eval/VERSION (human-owned) names the evaluator in force. e5 = e4 + four changes (the human approved release
+  e5 on bead pcb-60c and committed eval/VERSION "e5" in 9b047b0; release note
+  comms/rfc/2026-10-09-e5-release-note.md): (a) the SES import op in eval/kicad_py.py puts footprints back by
+  list position, checked against (uuid, reference), and fails closed if the list changed (e4 keyed them by uuid,
+  so footprints sharing a uuid all landed on the last one's place; fr-keepout imports the same op);
+  (b) integrity pairs items that share kind, reference and uuid by content instead of file order
+  (`integrity._pair_duplicates`), with canaries dup_uuid_moved_footprint (flagged, T0) and
+  control_dup_uuid_reordered (must pass), 20 flagged canaries in all; (c) the real-board dev suite dev-v2 and
+  suite roles (§4: dev-v2 promotes and decides line_gain, dev-v1 only guards); (d) the Freerouting adapter
+  takes `--fr-version` 2.4.1 (default) or 2.5.0, pins it for tools/freerouting, checks the version in its log,
+  and gives the fanout stage the job timeout (§7). Tiers, `metrics.POLICY`, the own checks, the comparison and
+  the decision are unchanged from e4. e4 = e3 + two own checks (eval/README.md
   "eval/metrics.py"): (a) `eval_track_width`: a track segment or arc that is not in the input board and is
   narrower than max(the input project's `min_track_width`, `metrics.MIN_TRACK_MM` = 0.1 mm) is a T3 error and
   its copper is pruned before T2 is measured; (b) blind, buried and micro vias count only on the copper layers
@@ -21,10 +32,11 @@ Only reports produced under this protocol count as results.
   points. The human accepted RFC comms/rfc/2026-10-08-evaluator-track-width-check.md (option 1 plus the lead
   addendum pcb-a69) and committed eval/VERSION "e4" in 1d48870; the e4 tree is the referee's implementation of
   that RFC plus the hidden-test harness (pcb-0te), and its release commit is recorded in eval/RELEASES.
-  e1 (approved afba448, release 9b30057), e2 (approved ec94c66, release 69e40e9) and e3 (approved 10afaed,
-  release ece601a, RFC comms/rfc/2026-10-08-evaluator-e3-rule-a.md) stay recorded in eval/RELEASES; results of
-  different evaluators are never compared with each other (§6 condition 5), so every champion and baseline is
-  re-scored under e4. A result counts as e4 only if its run's eval/ tree equals the release commit's, apart
+  e1 (approved afba448, release 9b30057), e2 (approved ec94c66, release 69e40e9), e3 (approved 10afaed,
+  release ece601a, RFC comms/rfc/2026-10-08-evaluator-e3-rule-a.md) and e4 (approved 1d48870, release 5942bb3)
+  stay recorded in eval/RELEASES; results of different evaluators are never compared with each other (§6
+  condition 5), so every champion and baseline is re-scored under e5. A result counts as e5 only if its run's
+  eval/ tree equals the release commit's, apart
   from VERSION and RELEASES (`eval/baselines/publish.py` status); any other change to eval/ needs a new release
   by RFC. Every report records the run's commit and the sha256 of each scored file.
 - DRC: `kicad-cli pcb drc --format json --severity-all --severity-exclusions --all-track-errors --units mm`,
@@ -34,7 +46,7 @@ Only reports produced under this protocol count as results.
   pruning at most 30 rounds; unconnected partition load 300.
 
 ## 2. Per-board result (`metrics.tiers`)
-T0 integrity_ok, T1 shorts, T2 legal_completion, T3 drc_errors, T4 constraint_violations (None in e1 to e4),
+T0 integrity_ok, T1 shorts, T2 legal_completion, T3 drc_errors, T4 constraint_violations (None in e1 to e5),
 T5 wl_ratio, vias, runtime_s; `clean_pass` = T0 and T1 = 0 and T2 = 1.0 and T3 = 0.
 T1 counts contacts between copper of two different nets, including through one netless item (copper text,
 graphic, pad without net) touching two or more nets; a single net touching netless copper is a T3 error only,
@@ -52,7 +64,7 @@ If not, no report is issued, all promotions stop, and the referee files a bead a
   source board and its project files, the sha256 of the built reference and input. `eval/suites/build.py`
   builds each case: KiCad 9.0.8 loads and saves the source (pcbnew, `eval/kicad_py.py`) = the reference
   solution; stripping its tracks, vias, zone fills and teardrop zones (routing copper KiCad stores as zones)
-  = the input. Routers may not add teardrops in e1 to e4. The resave normalizes the files so that a
+  = the input. Routers may not add teardrops in e1 to e5. The resave normalizes the files so that a
   router which itself loads and saves with KiCad does not fail T0 on KiCad's own rewrites. Every run rebuilds
   or verifies the cases and stops on any hash mismatch. A manifest is frozen once used in a report; a new or
   changed manifest is announced by RFC with its sha256. Selection rule per manifest (in its `selection` field):
@@ -60,7 +72,7 @@ If not, no report is issued, all promotions stop, and the referee files a bead a
   footprint/pad types below), no test-set board, no family split across suites. Smoke for every candidate (it
   may only reject), dev-v2 for promotion decisions, dev-v1 as a regression guard (below). The hidden test is
   run only through tools/holdout (§10).
-- Suites of e4 (the e2 manifests, unchanged and frozen; their own `evaluator` field names the release that
+- Suites of e5 (the e2 manifests, unchanged and frozen; their own `evaluator` field names the release that
   froze them; budget 300 s/board, 3 seeds if the router is stochastic, same for both sides):
   smoke-v1 = eval/suites/smoke.json (sha256 cd725e12eca2c9f453d8c64cc3417a3e4eacd73ca9dbe90df16c81263d3d69ad;
   14 KiCad demo boards; eval/suites/make_smoke.py); dev-v1 = eval/suites/dev.json (sha256
@@ -128,17 +140,24 @@ on any other suite -> inconclusive ("promotion needs the dev suite"). Condition 
 - `eval/baselines/freerouting.json`: Freerouting 2.4.1 via `tools/freerouting`, one thread, KiCad 9.0.8 DSN
   export and SES import with zone refill, inside the same budget (eval/baselines/freerouting.py). Deterministic
   when it finishes before its own timeout; on boards where it times out the result depends on machine speed.
+- `eval/baselines/freerouting-2.5.0.json` (e5): the same adapter with Freerouting 2.5.0 (`--fr-version 2.5.0`;
+  2.4.1 stays the default and the reference). The adapter pins the version for tools/freerouting (each
+  version keeps its own settings folder runs/freerouting/v<version>/), records `freerouting_version_seen`
+  from Freerouting's log and fails the run if it names another version. Both versions get
+  `--router.job_timeout` and `--router.fanout.timeout` = `plan()`'s job timeout (about 203 s at a 300 s
+  budget), so neither can run past the budget. 2.5.0 was developed on the PCBench boards, hidden test
+  included: say so next to any 2.5.0 number.
 Baseline numbers are produced by the harness like any candidate and stored in scoreboard/baselines/.
 
 ## 8. Report: scoreboard/reports/<id>.json
-`{id, evaluator: "e4", eval_commit, kicad_version, suite, suite_version, suite_sha256, canary_gate: {total,
+`{id, evaluator: "e5", eval_commit, kicad_version, suite, suite_version, suite_sha256, canary_gate: {total,
 flagged, false_positives}, budget, hardware, seeds, boards: [{board, seed, status, runtime_s, input_sha256,
 routed_sha256, tiers...}], aggregate: {n, clean_pass_rate, mean_T2, total_T1, T1_unmeasured, T0_failures,
 mean_T3, T3_unmeasured, median_wl_ratio, total_vias}, comparison: the output of `compare.decide` against the
 champion (per_tier, bootstrap, conditions, wins/losses/ties, per_board), decision, notes}`. Then the id is appended to
 scoreboard/evaluated.txt; scoreboard/champions.json changes only on promote.
 
-## 9. Known limits of e4 (see eval/README.md "Known behaviour")
+## 9. Known limits of e5 (see eval/README.md "Known behaviour")
 T1/T3 are lower bounds when a violation type reaches KiCad's 199-per-type cap; zone fills are checked for
 containment, not for matching a refill; copy detection needs a registered reference; T4 is not measured;
 statistics are means with bootstrap intervals (no interquartile means yet, §11.4); smoke-v1 has 14 boards, below
