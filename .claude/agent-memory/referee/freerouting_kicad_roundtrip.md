@@ -13,6 +13,10 @@ Verified 2026-10-07 (details in eval/README.md "Suites" and "Baselines"):
   kit-dev. A 3 s grace before a hard kill lost the whole session.
 - KiCad SES import re-applies the session's placement, rounded to the DSN's 0.1 um: off-grid footprints move
   (StickHub, 30 nm) and T0 fails. The adapter restores footprint position/orientation after import.
+- Shared footprint uuids (KiCad 4 boards: all-zero or repeated) broke that restore: it was keyed by uuid and put
+  every footprint of a uuid on the last one's place. The builder read it as "T0 fails dup-uuid boards"; T0 was
+  right (real moves). Fixed in e5 by list-position restore (pcb-60c). When one board class fails T0 for every
+  router, suspect the shared adapter (eval/kicad_py.py, which fr-keepout imports) before the T0 rule.
 - KiCad 9 teardrops are zones with (attr (teardrop ...)); a stripped board keeps them unless removed: they
   leak the reference routing and become Freerouting planes. Suite inputs strip them (eval/suites/build.py).
 - KiCad SES import assigns random uuids/order: identical Freerouting runs differ in bytes. Copper is NOT

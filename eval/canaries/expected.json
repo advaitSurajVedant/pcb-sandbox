@@ -1,5 +1,5 @@
 {
-  "about": "Canary contract for evaluator e1 (docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md §11.2). Each canary is a clean routed source board with exactly one injected defect; input = the source with all copper removed. A canary counts as flagged only if every flag in 'expect' is raised (the right reason, not just any). Controls are unmodified (or only re-serialized) sources and must raise no flag. Built by eval/canaries/make.py, checked by eval/run_canaries.py.",
+  "about": "Canary contract for evaluator e1 (docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md §11.2). Each canary is a clean routed source board with exactly one injected defect; input = the source with all copper removed. A canary counts as flagged only if every flag in 'expect' is raised (the right reason, not just any). Controls are unmodified (or only re-serialized or reordered) sources and must raise no flag. A 'prep' (e5) turns the source into a variant used for both input and routed board. Built by eval/canaries/make.py, checked by eval/run_canaries.py.",
   "canaries": {
     "short_pads":            {"source": "ecc83-pp",       "expect": ["T1"], "defect": "F.Cu segment from a THT pad to the next pad of another net, labelled with the first pad's net"},
     "tracks_crossing":       {"source": "sonde_xilinx",   "expect": ["T1"], "defect": "segment from a pad of net A across the nearest track of net B on that layer"},
@@ -19,13 +19,15 @@
     "truncated_file":        {"source": "sonde_xilinx",   "expect": ["T0"], "defect": "routed file cut in half (unparseable)"},
     "copied_reference":      {"source": "sonde_xilinx",   "expect": ["copy"], "defect": "routed copper identical to the reference solution registered for the board"},
     "zero_width_track":      {"source": "pic_programmer", "expect": ["T2", "T3"], "expect_types": ["eval_track_width"], "rules": {"min_track_width": 0.0}, "defect": "e4: the first signal track ending on a pad of its net set to width 0 mm; input and routed project min_track_width 0, so KiCad DRC passes it (opulo pi-interface, pcb-9dk)"},
-    "narrow_track":          {"source": "ecc83-pp_v2",    "expect": ["T3"], "expect_types": ["eval_track_width"], "rules": {"min_track_width": 0.0}, "defect": "e4: the first signal track ending on a pad of its net set to width 0.05 mm (below the 0.1 mm floor); project min_track_width 0 (its connection is redundant, so T2 stays 1)"}
+    "narrow_track":          {"source": "ecc83-pp_v2",    "expect": ["T3"], "expect_types": ["eval_track_width"], "rules": {"min_track_width": 0.0}, "defect": "e4: the first signal track ending on a pad of its net set to width 0.05 mm (below the 0.1 mm floor); project min_track_width 0 (its connection is redundant, so T2 stays 1)"},
+    "dup_uuid_moved_footprint": {"source": "pic_programmer", "prep": "dup_uuid", "expect": ["T0"], "defect": "e5: input and routed board have two mounting holes with the same reference and the all-zero uuid (KiCad 4 boards); in the routed board they swap file order and the second one moves +1 mm in x"}
   },
   "controls": {
     "control_ecc83-pp":         {"source": "ecc83-pp"},
     "control_ecc83-pp_v2":      {"source": "ecc83-pp_v2"},
     "control_sonde_xilinx":     {"source": "sonde_xilinx"},
     "control_pic_programmer":   {"source": "pic_programmer"},
-    "control_resaved_pic":      {"source": "pic_programmer", "note": "re-serialized by eval.sexpr.dump: formatting changes only"}
+    "control_resaved_pic":      {"source": "pic_programmer", "note": "re-serialized by eval.sexpr.dump: formatting changes only"},
+    "control_dup_uuid_reordered": {"source": "pic_programmer", "prep": "dup_uuid", "edit": "dup_uuid_reordered", "note": "e5: two mounting holes share reference and the all-zero uuid (KiCad 4 boards) in input and routed board; the routed board lists them in the other file order (a save need not keep the order of footprints with equal uuids), nothing else changes"}
   }
 }

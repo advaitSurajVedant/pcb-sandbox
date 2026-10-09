@@ -9,7 +9,8 @@ import). The pcbnew version is checked on every call; a different KiCad is a pro
     run("export-dsn", pcb, dsn)
     run("import-ses", pcb, ses, dst_pcb)       load pcb, import SES, put every footprint back where it was
                                                (KiCad applies the session's placement, which the DSN rounds
-                                               to 0.1 um), refill all zones, save as dst_pcb
+                                               to 0.1 um; footprints paired by list position, e5), refill all
+                                               zones, save as dst_pcb
 
 refill and import-ses fill zones with the same helper (pcbnew.ZONE_FILLER over b.Zones()).
 """
@@ -50,20 +51,24 @@ elif op == "refill":
 elif op == "export-dsn":
     out["ok"] = bool(pcbnew.ExportSpecctraDSN(b, args[1]))
 elif op == "import-ses":
-    before = {fp.m_Uuid.AsString(): (fp.GetPosition(), fp.GetOrientation(), fp.GetLayer())
-              for fp in b.GetFootprints()}
+    # e5: pair footprints by list position, not by uuid. KiCad 4 boards repeat footprint uuids (all zero), and a
+    # uuid-keyed restore moved every footprint of a shared uuid onto the last one's place (pcb-60c). The import
+    # moves footprints but never adds, removes or reorders them; if the list changed anyway, fail closed.
+    def ident(fp):
+        return (fp.m_Uuid.AsString(), fp.GetReference())
+    before = [(ident(fp), fp.GetPosition(), fp.GetOrientation(), fp.GetLayer()) for fp in b.GetFootprints()]
     out["ok"] = bool(pcbnew.ImportSpecctraSES(b, args[1]))
     out["footprints_restored"], out["footprints_flipped"] = 0, 0
-    for fp in b.GetFootprints():  # the session's placement is rounded to the DSN resolution (0.1 um)
-        k = fp.m_Uuid.AsString()
-        if k in before:
-            pos, ori, layer = before[k]
-            if fp.GetLayer() != layer:
-                out["footprints_flipped"] += 1
-            if fp.GetPosition() != pos or fp.GetOrientation() != ori:
-                fp.SetOrientation(ori)
-                fp.SetPosition(pos)
-                out["footprints_restored"] += 1
+    after = list(b.GetFootprints())
+    if [ident(fp) for fp in after] != [x[0] for x in before]:
+        print(json.dumps({"ok": False, "error": "footprint list changed by the SES import"})); sys.exit(3)
+    for fp, (_, pos, ori, layer) in zip(after, before):  # the session's placement is rounded to 0.1 um
+        if fp.GetLayer() != layer:
+            out["footprints_flipped"] += 1
+        if fp.GetPosition() != pos or fp.GetOrientation() != ori:
+            fp.SetOrientation(ori)
+            fp.SetPosition(pos)
+            out["footprints_restored"] += 1
     if out["ok"]:
         out["zones_filled"] = fill_zones(b)
         out["ok"] = bool(pcbnew.SaveBoard(args[2], b))

@@ -2,7 +2,9 @@
 
 build(out_dir) -> list of cases {name, kind, input, routed, reference, expect}. For every case:
 input = the source board with all copper removed (+ the source .kicad_pro); routed = the source with one
-defect (+ a .kicad_pro, edited for rule defects). Sources: eval/canaries/sources/ (frozen, sha256-checked)
+defect (+ a .kicad_pro, edited for rule defects). A case's `prep` (p_*, e5) first turns the source into a variant
+used for both; a control's `edit` (r_*) changes only what must not raise a flag (e.g. file order).
+Sources: eval/canaries/sources/ (frozen, sha256-checked)
 and eval/tests/fixtures/ecc83-pp. CLI: python3 -m eval.canaries.make [out_dir] (default runs/canaries).
 """
 from __future__ import annotations
@@ -293,7 +295,59 @@ def d_copied_reference(tree, pro, name):
     return "source"
 
 
+ZERO_UUID = "00000000-0000-0000-0000-000000000000"
+
+
+def _dup_pair(tree) -> tuple[list, list]:
+    """The first two footprints that share reference and uuid (set up by p_dup_uuid)."""
+    fps = [f for f in sexpr.children(tree, "footprint") if geom.uuid_of(f) == ZERO_UUID]
+    if len(fps) < 2:
+        raise CanaryError("no duplicate-uuid footprints (prep dup_uuid missing)")
+    return fps[0], fps[1]
+
+
+def _swap_in_file(tree, a, b) -> None:
+    ia = next(i for i, c in enumerate(tree) if c is a)
+    ib = next(i for i, c in enumerate(tree) if c is b)
+    tree[ia], tree[ib] = b, a
+
+
+def p_dup_uuid(tree) -> None:
+    """KiCad 4 style board (e5): the first two mounting holes (else the first two footprints of one library) get
+    the same reference and the all-zero uuid, so integrity can tell them apart only by content."""
+    by_lib: dict[str, list] = {}
+    for f in sexpr.children(tree, "footprint"):
+        by_lib.setdefault(str(f[1]), []).append(f)
+    libs = [k for k, v in by_lib.items() if len(v) >= 2]
+    if not libs:
+        raise CanaryError("no two footprints of one library")
+    a, b = by_lib[next((k for k in libs if "MountingHole" in k), libs[0])][:2]
+    ref = next(p[2] for p in sexpr.children(a, "property") if len(p) > 2 and p[1] == "Reference")
+    for f in (a, b):
+        for p in sexpr.children(f, "property"):
+            if len(p) > 2 and p[1] == "Reference":
+                p[2] = Q(str(ref))
+        for k in ("uuid", "tstamp"):
+            u = sexpr.find(f, k)
+            if u is not None:
+                u[1] = Q(ZERO_UUID)
+
+
+def d_dup_uuid_moved_footprint(tree, pro, name):
+    a, b = _dup_pair(tree)
+    _swap_in_file(tree, a, b)
+    at = sexpr.find(b, "at")
+    at[1] = f"{float(at[1]) + 1.0:.6f}"
+
+
+def r_dup_uuid_reordered(tree) -> None:
+    """Control routed board: the two duplicate-key footprints swap places in the file, nothing else changes."""
+    _swap_in_file(tree, *_dup_pair(tree))
+
+
 DEFECTS = {k[2:]: v for k, v in globals().items() if k.startswith("d_")}
+PREPS = {k[2:]: v for k, v in globals().items() if k.startswith("p_")}
+CONTROL_EDITS = {k[2:]: v for k, v in globals().items() if k.startswith("r_")}
 
 
 def _check_sources() -> None:
@@ -319,7 +373,11 @@ def build(out_dir) -> list[dict]:
         d = out / name
         d.mkdir(parents=True)
         inp = d / "input.kicad_pcb"
-        t = copy.deepcopy(parsed[c["source"]])
+        base = parsed[c["source"]]
+        if c.get("prep"):  # a source variant used for both input and routed board (e5: dup_uuid)
+            base = copy.deepcopy(base)
+            PREPS[c["prep"]](base)
+        t = copy.deepcopy(base)
         geom.strip_copper(t)
         inp.write_text(sexpr.dump(t) + "\n")
         routed = d / "routed.kicad_pcb"
@@ -331,15 +389,19 @@ def build(out_dir) -> list[dict]:
             shutil.copyfile(src.with_suffix(".kicad_pro"), inp.with_suffix(".kicad_pro"))
         reference = None
         if kind == "control":
-            if "resaved" in name:
-                routed.write_text(sexpr.dump(parsed[c["source"]]) + "\n")
+            if c.get("edit"):
+                tree = copy.deepcopy(base)
+                CONTROL_EDITS[c["edit"]](tree)
+                routed.write_text(sexpr.dump(tree) + "\n")
+            elif "resaved" in name or c.get("prep"):
+                routed.write_text(sexpr.dump(base) + "\n")
             else:
                 shutil.copyfile(src, routed)
         elif name == "truncated_file":
             text = src.read_text()
             routed.write_text(text[: len(text) // 2])
         else:
-            tree = copy.deepcopy(parsed[c["source"]])
+            tree = copy.deepcopy(base)
             if DEFECTS[name](tree, pro, name) == "source":
                 shutil.copyfile(src, routed)
                 reference = str(src)
