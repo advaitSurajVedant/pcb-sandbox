@@ -6,7 +6,7 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active | 0 of 11 steps (no noise floor yet) | 0 | v19 (6263c98), e3 dev-v1: real T2 .9805 (7 boards), synth 1.000 (90); champion is v16 (real .9233) | noise floor (pcb-2mc step 2) and measure (pcb-c6x step 2, pcb-0m7), then v20 = pcb-lhd (bms-c1 zone stitching) |
+| fr-keepout | active | 0 of 11 steps (no noise floor yet) | 0 | pending e4: the next e4-scored version (v19, pcb-jga) becomes best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | e4 release (pcb-ni9, pcb-0te, pcb-jga), e4 floor (pcb-2mc), measurement (pcb-c6x, pcb-0m7), then v20 = pcb-lhd (bms-c1 zone stitching) |
 | own-router | exploring | gate 1: 0 of 3 steps | 0 | none | block of 2 steps once fr-keepout has had 2-6 method steps |
 | ripup-search | queued | - | 0 | none | - |
 | search | queued | - | 0 | none | order probe first (program.md, line 4) |
@@ -22,6 +22,8 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 ## History
 Newest first, one bullet each: "- <date> <cycle>: what happened" (opened, gain, plateau, gate, parked, reopened,
 retired).
+- 2026-10-08 20261008-192222-c1: the human accepted e4 (track width + via span; 1d48870). By the Best rule, every
+  line's next e4-scored version is its best, and since-gain counts restart from 0. fr-keepout was at 0 anyway; W stays 11.
 - 2026-10-08 20261008-182106-c1: ledger opened (kit 7). fr-keepout active (best v19 e3 dev-v1, counts 0, W 11);
   own-router exploring; ripup-search, search, controllers queued, in program.md order.
 
@@ -34,6 +36,9 @@ window), the small changes tried, and for a parked line its post-mortem and reop
 - Record: 0 gains, 0 counted steps since the ledger opened (2026-10-08). W 11 (p .25).
 - Best: v19 is the best e3 dev-v1 result (only bms-c1 unclean: .863, 57 unconnected). The champion is v16
   (real .9233, pi-interface .6). The v19 promote is held for pcb-7sc (gridroute.py imports pcbnew).
+- PLAN c20261008-192222: the pcbnew RFC was accepted (ADR-0002, last bullet), and gridroute.py already meets it
+  (subprocess under /usr/bin/python3, 9.0.8 check). So v19 no longer waits on that. It now needs its e4 dev score
+  and rule A (pcb-jga), then the hidden test "not worse" before the promote (program.md).
 - Gain bar now: real mean +max(noise floor, .0049), so bms-c1 must gain ~15 connections (<= 42 unconnected).
 - REVIEW c20261008-182106: no version scored, and the only builder step was measurement (c6x), so counts stay 0.
   Referee A/A draft (unpublished, job 1 of 2): v16 matched its stored T2 on all 97 dev boards in 2 runs. If job 2
