@@ -3,14 +3,14 @@
 ## Now
 Milestone M1: trustworthy evaluation. The human accepted all 3 RFCs on 2026-10-08. (1) Evaluator e4 (1d48870) = e3
 plus eval_track_width (new copper narrower than max(board min, 0.1 mm) is T3 and pruned) plus the via layer span
-(pcb-a69). It is not built or released yet, and e3 numbers are now reference only. (2) Router pcbnew is allowed in
+(pcb-a69). Released c220311 (eval/RELEASES e4 5942bb3); e3 numbers are reference only. (2) Router pcbnew is allowed in
 a subprocess with the 9.0.8 check (ADR-0002); gridroute.py complies. (3) Referee MAX_TURNS is 80.
 Champion: fr-keepout v16 (20c48ec). Before v19 can be promoted it needs an e4 dev score with rule A, then the
 hidden test "not worse".
-Method lines (methods.md): fr-keepout active (counts 0, W 11, best = its next e4-scored version), own-router
-exploring, the rest queued. No noise floor yet, so no line can plateau.
-e4 code done (pcb-ni9), no RELEASES line yet. Hidden-test harness done (pcb-0te: plumbing yes, 3 boards, 0 of 4
-monthly runs used). Quick suite done (pcb-0m7: 10 boards, 251 s, 200 s/board). Next: pcb-jga. No ledger change.
+Method lines (methods.md): fr-keepout active (counted 0, 1 step pending on pcb-lhd/v20, W 11, best = its next
+e4-scored version), own-router exploring, the rest queued. No noise floor yet, so no line can plateau.
+Hidden-test harness done (pcb-0te: plumbing yes, 3 boards, 0 of 4 monthly runs used). Quick suite done (pcb-0m7).
+REVIEW c220311: e4 released; pcb-lhd step 1 (batch stitching code, not yet a version); no score, no ledger gain.
 dev-v2 = 64 real boards; e5 (dev-v2 + integrity key + FR 2.5.0) is pcb-60c, after the e4 publishes.
 
 ## Results (referee)
@@ -31,8 +31,8 @@ e2 (reference only): Freerouting 2.4.1 dev-v1: mean T2 .9833, clean .897, mean T
   mean T2 .7337, clean 3/14, mean T3 62.43. null-router: T2 0.
 
 ## Risks
-- Until the e4 RELEASES line exists (pcb-jga step 1), every new score is informational. Any eval/ edit after it
-  needs e5 (FR 2.5.0's adapter is in e5, pcb-60c).
+- e4 is released (5942bb3): runs need score_release --release-commit 5942bb3. Any eval/ edit now needs e5
+  (FR 2.5.0's adapter is in e5, pcb-60c). Builder background runs die with the step (b20a): run in foreground.
 - The e4 tree includes the hidden-test harness (eval/holdout.py). It is score-neutral but not in the accepted RFC
   text. The human can object at the release report. Quick runs (200 s) don't compare with dev scores (300 s).
 - dev-v1 is saturated (v19 clean 96/97), so it has no headroom until dev-v2 is official (e5). T3 counts input
@@ -47,14 +47,14 @@ e2 (reference only): Freerouting 2.4.1 dev-v1: mean T2 .9833, clean .897, mean T
 - Zone fills: DRC runs on stored fills without a refill (A/A draft: bms-c1 +2.7% area). bms-c1 uses 263-273 of
   300 s. One runner slot; a busy slot exits 75. Seeds are inert.
 
-## Next (REVIEW c20261008-214740)
-- [referee] pcb-jga (RELEASES line, one e4 job for v16 dev+smoke and v19 dev, rule A, "promote pending hidden
-  test"), then the hidden test for v19 (playbook run-hidden-test), pcb-2mc (e4 floor), pcb-nig (loss breakdown:
-  smoke + quick v19 rows), pcb-60c (e5 = dev-v2, dup-uuid key, FR 2.5.0; release RFC), pcb-14j (2.5.0, dev-v2).
-- [builder] [fr-keepout] pcb-lhd (v20, bms-c1 stitching; screen on the quick suite) -> pcb-qnx (portfolio,
-  dev-v2 gain test) -> pcb-dp5 -> pcb-h9a. Gain bar: real mean +max(floor, .005).
-- [own-router] first block of 2 builder steps after fr-keepout's first 2-6 method steps (Shares); the lead
-  writes that bead when pcb-lhd closes.
-- Lead: put the e4 floor and v19's e4 best in the ledger once published, then the hidden-test task for v19.
+## Next (PLAN c20261008-220311, REVIEW c220311)
+- [referee] pcb-jga: step 1 done (e4 line); step 2 = one e4 job (v16 dev + smoke, and v20 on dev if pending,
+  else v19; first check if kept e3 outputs can be rescored); step 3 = publish, rule A, "promote, pending hidden
+  test". Then the hidden test (run-hidden-test), pcb-2mc (e4 floor), pcb-nig, pcb-60c (e5), pcb-14j.
+- [builder] [fr-keepout] pcb-lhd step 2 (fix pad-track shorts, rerun bms-c1 in foreground; v20 if bms-c1 <= 54) ->
+  pcb-qnx (portfolio, dev-v2 gain test) -> [own-router] pcb-73y (block of 2: residual router v1, gate 1 =
+  legal end to end) -> pcb-dp5 -> pcb-h9a. Gain bar: real mean +max(floor, .005).
+- Lead: put the e4 floor and the candidate's e4 best in the ledger once published; raise pcb-73y to P0 when
+  pcb-qnx closes.
 - [human] Decide RFC pcb-ywy (lead turn cap 40 -> 60) and RFC pcb-z3t (one Freerouting settings folder per
   version, before pcb-14j). Later: the e5 release RFC from pcb-60c.

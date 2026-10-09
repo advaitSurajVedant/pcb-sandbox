@@ -5,3 +5,4 @@
 e1 9b30057b0ffdb90f5a04f0ceb9012db9597716ce afba448e4e1ac9218465b9e52e97d053d0fd869b comms/rfc/2026-10-07-e1-suites-compare-baselines.md
 e2 69e40e9868fee6052c7c2229198bd5fe50f683ac ec94c661d26d3ad021a4fece90f89c54ccc60707 comms/rfc/2026-10-07-evaluator-e2-dev-suite.md
 e3 ece601aaa42c2dbe5b5ebafe3852869a4f11f2e1 10afaed497eaf495738cb77fde50606bbf87cf24 comms/rfc/2026-10-08-evaluator-e3-rule-a.md
+e4 5942bb3b27a85edb9c79f127fd4d8831cbbb8855 1d48870f6521e532f542eb32e3c1b15eaa0b9209 comms/rfc/2026-10-08-evaluator-track-width-check.md

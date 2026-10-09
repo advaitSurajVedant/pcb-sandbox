@@ -1,6 +1,6 @@
 ---
 name: e1-release-freeze
-description: eval/ is frozen at the current release (e1 9b30057; e2 69e40e9; e3 = approved 10afaed, release edits pcb-7dt 2026-10-08); any tracked eval/ edit makes every run informational until a new release by RFC
+description: eval/ is frozen at the current release (e1 9b30057; e2 69e40e9; e3 ece601a; e4 5942bb3, approved 1d48870); any tracked eval/ edit makes every run informational until a new release by RFC
 metadata:
   type: project
 ---
@@ -17,6 +17,10 @@ e3 (2026-10-08): approved 10afaed (ADR-0006 rule A), VERSION "e3" fd7d52a; pcb-7
 commit of cycle 20261008-125810-c1 = release commit); RELEASES line by pcb-zxo. Until then nothing counts and e2
 rows are not comparable with e3. Run meta "evaluator" comes from the constant metrics.EVALUATOR, not from VERSION,
 and publish requires VERSION's first token == that name, so every new name bumps EVALUATOR in the release commit.
+e4 (2026-10-08, pcb-jga step 1): RELEASES line e4 5942bb3 (release) 1d48870 (approved). Here the human accepted
+the RFC before the code existed, so approved->release holds the whole implementation (pcb-ni9) plus holdout.py;
+playbook preflight "diff lists only VERSION" applies only to approve-the-tree releases. Check the release note in
+PROTOCOL.md §1 names the extra files instead, and verify with publish.release_commit('eN').
 
 **Why:** the human approved a specific tree; tests and README count as part of it, so even a harmless test fix
 silently downgrades every later result to informational.
