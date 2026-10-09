@@ -8,3 +8,7 @@ Source: comms/rfc/2026-10-07-e1-suites-compare-baselines.md, accepted by the hum
 - Amends ADR-0001 ("always tools/kicad-cli"): eval/kicad_py.py may run KiCad's own pcbnew module
   (/usr/bin/python3, Debian kicad 9.0.8) for suite builds and the Freerouting adapter (DSN export, SES import),
   because kicad-cli 9.0.8 cannot do either. It refuses any other pcbnew version. Everywhere else: kicad-cli only.
+- Router code (router/) may run KiCad's pcbnew module and the numpy that ships with /usr/bin/python3 in a
+  subprocess, read and write boards with it, and must refuse any pcbnew version other than 9.0.8 (same check as
+  eval/kicad_py.py). The router's output file is judged by the evaluator like any other; eval/ never imports
+  router code.
