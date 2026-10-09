@@ -49,11 +49,15 @@ e2 (reference only):
   holds the v19 promote.
 - One runner slot; busy slot exits 75. Seeds are inert; noise comes from the wall-clock cutoff.
 
-## Next (from REVIEW c20261008-164214; PLAN rewrites)
-- [builder] re-harvest the 34 rejected references with pick_rules (gpu job, scratch OUT, no data/ writes);
-  report per board T2/T3/rules_source and how many become clean_pass. dev-v2 input.
-- [lead] decide in PLAN whether audit rec 4 (reject boards with > 50 % netless pads) goes into that bead.
+## Next (PLAN c20261008-170630)
+- [builder] pcb-gv2 P1: re-run the harvest check with pick_rules on the 34 rejected references.
+  scripts/reharvest_rejected.py writes to runs/builder/reharvest/ (no data/ writes). It runs foreground
+  batches, since gpu-run only starts router/ or eval/ scripts, and resumes across cycles. Audit rec 4
+  (netless pads) is measured as netless_frac only; the lead decides that policy after the report.
+- [referee] pcb-eci P1: score v16 on smoke-v1 under e3 (one job, in-step wait), then set smoke-v1 champion =
+  v16 e3 rows. Report also has a per-board T2-loss table (headroom for the next completion bead).
+- pcb-a69 deferred (e4 bundle) until the human answers the track-width RFC; the lead reopens it.
 - [human] pcb-7sc (router pcbnew: A amend ADR-0002, lead recommends) and evaluator-track-width-check (option
-  1 + pcb-a69 bundle = e4). On pcb-7sc A: ADR-0007, then the referee promotes v19 on dev-v1.
-- Later: zone-strip / KiCad 9 minimum policy RFC if the re-harvest shows they block many references;
-  dev-v2 manifest + release RFC; bms-c1 batch GND island stitching (v20); smoke rescore of the champion.
+  1 + pcb-a69 bundle = e4). On pcb-7sc A: ADR-0007, then the referee promotes v19 on dev-v1 (+ v19 smoke e3).
+- Later: zone-strip / KiCad 9 minimum policy RFC if pcb-gv2 shows they block many references; dev-v2
+  manifest + release RFC; bms-c1 batch GND island stitching (v20).
