@@ -13,7 +13,7 @@ verified_by: [c20261010-025421]
   under Results; read only the aggregate block of the published file, the row recompute is the verdict REVIEW's.
 
 ## Steps
-- [review-nothing-scored-2] (+9/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
+- [review-nothing-scored-2] (+10/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
   scoreboard/reports (head -4 each), `wc -l registry/incidents.jsonl`, `git log -8 --format='%h %ci %s'`. Call 2:
   `bd list -s closed -n 10` and `bd list -s in_progress`. Read only the handoffs newer than the last REVIEW commit.
 - [review-nothing-scored-3] (+3/-0) Job: one bare `tools/gpu-run --status <id>`. Open no row under runs/eval/.
@@ -32,7 +32,7 @@ verified_by: [c20261010-025421]
   what the decision waits for. A version the builder registered by a rule fixed in its spec has no Referee
   result either (pending): recompute the rule's clauses from its table with one `jq -R -s` (split on newline and
   tab, tonumber; write `(a == b) | not`, a filter with `!=` asked for approval) and from the stored rows with `jq -s`.
-- [review-nothing-scored-6] (+7/-0) STATUS.md: edit Now, one Risks line, the two Next lines; then `wc -l STATUS.md`.
+- [review-nothing-scored-6] (+8/-0) STATUS.md: edit Now, one Risks line, the two Next lines; then `wc -l STATUS.md`.
 
 ## Verify
 - [review-nothing-scored-7] (+0/-0) `wc -l STATUS.md` is 60 or less; the ledger rows and STATUS give the same counts;
@@ -47,19 +47,27 @@ verified_by: [c20261010-025421]
   (`has("role")`, `.family == "placement"`, `group_by(.license)`); a suite's ids are `.boards[].id` in
   data/manifests/<suite>.json (a placement line's manifest id is `placement__<that id>` and names no folder under
   data/boards). `tools/q uv run python -m pytest tests -q` prints the exit code (27 s).
+- [review-nothing-scored-13] (+0/-0) An origin table with a class "not separable" (after_pass2) while the handoff
+  says "fallback 0, the claim holds": that class is not 0 for the claim. For its board: `jq -c '{fallback, stub,
+  stitch}' <stored s0>/candidate.log` (added counts, the fallback batch's nets, cleanup own and deleted), the
+  summary's reroute_accepted_rounds, and one `jq -s 'group_by(.net)'` over the builder's items.jsonl. Imported copper
+  gets new ids at every import, so find a segment by coordinates: `rg -c -U "start X Y\)\s+\(end X Y\)" <s0> <work>
+  -g '*.kicad_pcb' --max-depth 2`. On 2026-10-10 prog-cc's 14 items were on a net of the fallback's batch with stub
+  and stitch at 0: the claim held on 10 of 11 boards. Also check the table's rows against the stored rows: one jq
+  over results.jsonl with `select((.tiers.detail.deleted_copper // 0) > 0)`. Correct a closed bead with a lead note.
 - [review-nothing-scored-11] (+1/-0) A builder step that made a failing test pass by loosening it: `git show
   <commit> -- <test file>`, then count from the data which lines needed the loosening (one `jq -s` with
   `has("<key>") | not`, grouped by the class the test now branches on) and write what the test no longer asks of
   the rest. Re-run `uv run python -m pytest tests -q` bare (dot lines only, no "passed" line; a pipe to tail
   drops the exit code). A test or data step with no line counts on no line: one note per line, counts unchanged.
-- [review-nothing-scored-10] (+1/-0) A builder measurement over stored runs: runs/ is git-ignored, so a handoff's
+- [review-nothing-scored-10] (+2/-0) A builder measurement over stored runs: runs/ is git-ignored, so a handoff's
   "git shows no change" proves nothing for a file under runs/. What the step touched: `find <stored run dirs>
   -newermt '<step start>' -type f`, then the same with `-type d` (an entry made and removed shows only in the
   folder's time). A rewritten table: `cut -f` the columns it shares with an untouched sibling into two files
   under runs/lead/ and diff them (redirects to $TMPDIR and awk are refused); say which columns have no second copy. A claim "stage X laid this item": `rg -c "<uuid>|<uuid>" <stored s0> -g
   '*.kicad_pcb'` lists the stage files that hold it (their order: `find <s0> -maxdepth 2 -name '*.kicad_pcb'
   -printf '%T+ %P\n'`); that shows who laid it, not what made it dangle.
-- [review-nothing-scored-8] (+3/-0) Daily token report: `rg -il "token.report" comms/handoffs/lead/<today>-*` first
+- [review-nothing-scored-8] (+4/-0) Daily token report: `rg -il "token.report" comms/handoffs/lead/<today>-*` first
   (the handoffs write "Token report"); on 2026-10-10 the last run was two days old. Playbooks: `tools/pb.py list --inbox` only, unless a handoff asks for a trim.
 - [review-nothing-scored-9] (+8/-0) The Referee's load reading beside a job has no cause in the job record (load is
   kept at run start and end): match it with the mtimes of the builder's batch files and say what was not checked.
