@@ -19,6 +19,17 @@ the end. An empty log while the status says "running" is normal, not a hang. The
 Since 2026-10-08 (pcb-ubg), .git is read-only inside the per-command Bash sandbox, so an in-session
 `--report-only --notes` fails at `git worktree add`. Run it as a bare gpu-run job too (it takes about 1 s; playbook
 score-candidate-release-20). The same applies to any in-session git worktree add/move/remove.
+NOT TRUE ANY MORE on 2026-10-10 (pcb-axx step 1): in-session `git worktree add --detach runs/wt/<name> <commit>`,
+`git -C <wt> restore --source=<router commit> --worktree -- router`, `worktree remove --force` and `prune` all
+worked. Try the in-session call first (one call); fall back to a gpu-run job or a git-archive tree only if it fails.
+
+One board before a long launch (pcb-axx; a candidate of a new method line): runs/referee/joint-search-v1-e6/prep.py
+`plan` writes the run spec (candidate file at the router commit + run id + cpu_wrap prefix) and the aa_runs.py job
+plan; `one` runs eval.run_suite --boards <fastest board> with the full canary gate in a release worktree on the
+job's CPUs (71 s) and checks meta, row, output board and where router/eval modules resolve. Copy it for the next
+line. The run meta has no router-commit key (the record file and check_router_pin name it), and a candidate log
+prints no module path: say both next to the pass. A board that is complete at state 0 exercises no move of a
+search candidate, so the check covers the subprocess only. Whole step: 36 tool calls.
 
 If a detached score job finishes during another role's step, the driver reverts its scoreboard/ writes and quarantines
 the reports to runs/quarantine/<cycle>/ (RFC pcb-kak). The run in runs/eval/<id>/<suite>/ survives. Recovery (pcb-330,

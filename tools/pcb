@@ -42,7 +42,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="7.7"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="7.8"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -1268,6 +1268,11 @@ torch_prep() {   # the download, in the pcb-torch tmux session: resolve and inst
   spec="$(sed -n 's/^spec=//p' "$TORCH_DIR/request" 2> /dev/null | head -n 1)"
   [[ "$spec" =~ ^torch([<>=!~].*)?$ ]] || spec=torch
   [[ "$spec" == torch ]] && spec="torch>=2.5"   # not an old build that happens to resolve (2.0.1 had no wheel for this Python)
+  # what torch needs from the ROCm index besides itself: uv takes a package from an index named in tool.uv.sources only
+  # when the project depends on it directly (uv's PyTorch guide: the Triton packages go into the dependencies too)
+  local -a rocm_deps=()
+  local p
+  (( amd )) && rocm_deps=(triton-rocm)
   mkdir -p "$TORCH_DIR"; : > "$log"
   [[ -x "$ROOT/.venv/bin/python" ]] && tag="$("$ROOT/.venv/bin/python" -c 'import sys; print("cp%d%d" % sys.version_info[:2])' 2> /dev/null)"
   T_ATTEMPT=0; T_TOTAL=""; T_BYTES=0; T_SINCE="$(date +%s)"
@@ -1288,24 +1293,31 @@ torch_prep() {   # the download, in the pcb-torch tmux session: resolve and inst
         torch_status failed detail "pyproject.toml has no ROCm index block for torch any more (START_HERE.md §9 shows it)"
         event torch result failed reason "no ROCm index block"; return 1
       fi
+      for p in "${rocm_deps[@]}"; do add_rocm_source "$prep/pyproject.toml" "$p"; done
     fi
     cd "$prep" || return 1
     printf '[%s] attempt %s: resolving\n' "$(date '+%F %T')" "$T_ATTEMPT" >> "$log"
     T_PHASE=resolving; torch_status resolving attempt "$T_ATTEMPT" since "$T_SINCE"
-    local round miss p added
+    local round miss added text
+    local -a reqs
     for round in 1 2 3 4 5 6; do
-      torch_watch "${PCB_TORCH_RESOLVE_SECS:-3600}" "$log" uv add --no-sync "$spec"; rc=$?
+      reqs=("$spec"); for p in "${rocm_deps[@]}"; do reqs+=("$p; sys_platform == 'linux'"); done
+      torch_watch "${PCB_TORCH_RESOLVE_SECS:-3600}" "$log" uv add --no-sync "${reqs[@]}"; rc=$?
       (( rc == 0 )) && break
       [[ -z "$T_WHY" ]] && (( amd )) || break   # a stall or a timeout: tried again below
-      # a dependency that isn't on PyPI ("triton-rocm was not found in the package registry"): it's on the ROCm index
-      # (uv may wrap its message, even inside a name: "triton-" at the end of one line, "rocm" on the next)
-      miss="$(sed -e ':a' -e '/-$/{N;s/-\n[[:space:]]*/-/;ba' -e '}' "$log" | tr '\n' ' ' | tr -s ' ' \
-              | grep -oE '[A-Za-z0-9][A-Za-z0-9._-]* was not found in the package registry' | cut -d' ' -f1 | sort -u)"
+      # what torch needs that uv looked for on PyPI ("triton-rocm was not found in the package registry", or "there is no
+      # version of triton-rocm==3.6.0 and torch==2.11.0+rocm7.2 depends on triton-rocm"): from the ROCm index, as a
+      # dependency of the project. (uv may wrap its message, even inside a name: "triton-" at a line's end, "rocm" next.)
+      text="$(sed -e ':a' -e '/-$/{N;s/-\n[[:space:]]*/-/;ba' -e '}' "$log" | tr '\n' ' ' | tr -s ' ')"
+      miss="$( { grep -oE '[A-Za-z0-9][A-Za-z0-9._-]* was not found in the package registry' <<< "$text" | cut -d' ' -f1
+                 grep -oE 'torch(\{[^}]*\})?[^ ]* depends? on [A-Za-z0-9][A-Za-z0-9._-]*' <<< "$text" | sed -E 's/.* depends? on //' \
+                   | grep -iE 'triton|rocm|hip|^pytorch-'; } | sort -u)"
       added=0
       for p in $miss; do
-        grep -q "^$p = " pyproject.toml && continue
+        [[ " ${rocm_deps[*]} " == *" $p "* || "$p" == torch ]] && continue
         if add_rocm_source pyproject.toml "$p"; then
-          added=1; printf '[%s] %s is on the PyTorch ROCm index only: taken from there\n' "$(date '+%F %T')" "$p" >> "$log"
+          rocm_deps+=("$p"); added=1
+          printf '[%s] %s: torch needs it from the PyTorch ROCm index, so the project depends on it from there\n' "$(date '+%F %T')" "$p" >> "$log"
         fi
       done
       (( added )) || break
@@ -8876,7 +8888,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "7.7"
+REV = "7.8"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers

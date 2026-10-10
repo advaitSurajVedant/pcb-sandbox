@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a launch step](review_launch_step.md) — read a file's first data line before writing which run it covers (load.tsv began 13:06:53, not 13:01); one-board check on a complete board exercises state 0 only; row and record field names; playbook review-nothing-scored is at its 80-line cap
+- [PLAN at a job's exit code](plan_at_job_exit.md) — next job's launch step first, no-routing steps beside it; keep one no-routing bead ready; manifest .filter_counts answers "replacements?"; load from runs/state/load.tsv; no pipe after cd
 - [REVIEW of two measurement steps](review_two_measurement_steps.md) — methods.md Notes anchor by rg -o, not Read (one note = 9k chars); an implementer's own reading goes to the human beside mine; equal counts are not equal sets; e6 A/A pair = about 100 min
 - [Place run: errors before routing](place_run_input_errors.md) — p0_drc.json beside routed_drc.json answers "in the input?" with one jq; the manifest's input_errors filter is the pool screen, not the placed board; in a wait order the release steps that route nothing
 - [REVIEW of a wrapper table and place rows](review_wrapper_and_place_rows.md) — 0-byte log mtime = run start; control failing at state 0: read both stored runs; place rows.jsonl field names; STATUS line swap without `{ }`
