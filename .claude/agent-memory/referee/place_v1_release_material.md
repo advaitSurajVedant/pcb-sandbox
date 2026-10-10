@@ -24,5 +24,15 @@ run, a manifest edit by the builder) must be named there, and old runs keyed to 
   e6) and the "newer router/ is not in the tree" marker (router/place exists at f5d8428; router/search does not).
 - The stored reference through the conversion gives the stored input, fixed.json and reference byte for byte
   (3 boards): a resave by pcbnew 9.0.8 of its own file is stable, so a hash test against SHA256SUMS works.
+- Release request (step 3): comms/rfc/2026-10-10-place-v1-release.md, open; six lettered options. Check its status
+  line before any release work: the name (option 6) decides which files I edit.
+- A release name is not free: metrics.EVALUATOR is a constant in eval/metrics.py (on the dev scoring path) and
+  eval/PROTOCOL.md section 1 forbids comparing rows of two evaluator names (publish.py status, aa_runs.py and
+  bar_pairing.py check it). When a release leaves the scoring path byte-equal, say so with the diff AND say what a
+  new name does to stored rows: propose a separate scorer name (p1) or an explicit "rows count" sentence.
+- "Is file X on the path that scores a routed dev board": `uv run python
+  runs/referee/place_v1_release/import_closure.py` (ast over eval/ and scoreboard/, 90 modules, lazy imports too;
+  edit DRAFT_BEFORE and dev_entries). Pair it with `git diff --name-only <release> HEAD -- eval/`: the diff also
+  covers modules started as subprocesses, which the import graph does not.
 - Call budget: many exact edits = one script with count-must-be-1 replacements
   (runs/referee/place_v1_release/apply_edits.py), then one run; `bd note <id> --file <txt>` takes any punctuation.
