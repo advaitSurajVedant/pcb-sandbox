@@ -311,3 +311,16 @@ metadata:
 - A lead reading that changes the scorer's geometry gets a matching line in the open builder spec in the same
   PLAN (c183703: the placer kept the board-frame pad box, pcb_ops.py, while the scorer moved to the own-frame
   box). Once the scorer is stable the builder runs it on its own output (informational) before any routing job.
+- A lead ADR reading is only for text that is ambiguous. When the Goal contract lists a tier's checks and a
+  failure falls outside them, adding a check is a contract change: the human's (c202419, ADR-0007 amendment 2:
+  P0 lists courtyards only, so through-hole pads under parts of the other side pass P0 and fail T1). **Why:**
+  program.md is human-owned and a lower tier (T1) already keeps the illegal result from counting. **How to
+  apply:** keep the tier as written, have the scorer report the new quantity without using it, give the builder
+  its own check for it, and put the rule into the release request as an option with a measured count.
+- Do not drop suite boards for one known kind of "can never be clean" before the human baseline has measured the
+  ceiling over all kinds (c202419, pcb-p73: 2 boards known by fixed-fixed courtyard overlaps, the other T3 kinds
+  unmeasured). A clause chosen first is a clause chosen to reach a count. Apply the manifest's existing rules
+  (one board per repository) at once; they need no decision.
+- Confirm a cause in PLAN on one board from the code and the run files, say in the spec that only that board is
+  confirmed, and make the other boards the builder's first check, with "name the mechanism before fixing" if
+  one differs (c202419: per-side occupancy grid in placer.py; IGN01A sides read from the placed board).

@@ -58,3 +58,11 @@ Checked 2026-10-07:
   pending candidate (v20) can ride in the A/A job instead of a job of its own; put its runs last. Planned at PLAN
   c193814, dry run not yet seen: confirm at REVIEW before reusing. router/place/route_refs.py is hardwired to the
   references in runs/builder/pl. `python -m eval.placement INPUT PLACED FIXED.json` prints the P0 verdict of one board.
+- 2026-10-09 (c202419), Bash approval traps that each cost a wasted call: `jq -f FILE` is blocked; a jq filter with
+  `$var` or `\(...)` is flagged as shell expansion (build strings with + and tostring); `cd X; jq ... relative`
+  needs approval (never cd, absolute paths only); `a | jq; b | jq` with shell variables needs approval (one plain
+  command per call, redirect to runs/lead/, then one jq). bd has no notes-from-file option: --append-notes is
+  inline (no inner double quotes, $ or backticks); descriptions take --body-file on create and update.
+- eval.placement's CLI prints only P0_ok, free and reasons, no per-part side. A footprint's side from a board file:
+  `rg -U -o` on the footprint header, its `(layer "F.Cu"|"B.Cu")` line and the Reference property, then
+  `rg -o ... | paste - - -`. `rg -U -c '\(footprint "[^"]*"\n\t\t\(layer "B\.Cu"\)'` counts back-side parts.

@@ -7,7 +7,7 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
 | fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; A/A job 1 exit 0 (19:40); job e5-aa-j2-20261009-200350 running since 20:03 (6 runs: v16 dev-v1 x2, Freerouting on both suites, v20 on dev-v2 and dev-v1 last; exit expected about 23:35) -> e5 floors and v16 rows (pcb-2mc steps 3-4, deferred to about midnight) -> v20's verdict (pcb-wfb step 2, no job of its own) -> hidden test -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
-| placement | exploring | gate 1: 0 of 3 steps counted (2 pending: pcb-g6o steps 1-2 count at placement-v1's Referee result) | 2 | none (builder, informational: placement-v1 passes eval P0 on 35 of 35, but 6 routed boards have T1 > 0, all 39 shorts pad to pad between two parts) | PLAN: the 3rd gate 1 step = fix the pad overlaps the per-side P0 check passes (through-hole pad on a surface pad of another part), as placement-v2, before the Referee's gate 1 run; decide pcb-p73 (2 references can never be clean); referee: pcb-n03 2b (grid packing), then 2c (run: human, grid, newest placement version = the gate 1 verdict; scoring task pcb-3se deferred); data: pcb-bqd open; freeze pcb-6wn deferred until fr-keepout is frozen |
+| placement | exploring | gate 1: 0 of 3 steps counted (2 pending: pcb-g6o steps 1-2; with pcb-6ba they count at placement-v2's Referee result) | 2 | none (builder, informational: placement-v1 passes eval P0 on 35 of 35, but 6 routed boards have T1 > 0, all 39 shorts pad to pad between two parts) | builder: pcb-6ba = the 3rd gate 1 step (placement-v2: a pad with a hole blocks both sides; done when the 6 boards route with T1 = 0, eval P0 35 of 35 and the pad check finds 0); referee: pcb-n03 2b (grid packing, pad_conflicts and T1/T3 kinds in the row), then 2c after job j2 (run: human, grid, placement-v2 = the gate 1 verdict; pcb-3se holds the commit); P0 not extended (ADR-0007 amendment 2); data: pcb-bqd deferred behind pcb-6ba (33 boards plus reserve); freeze pcb-6wn deferred until fr-keepout is frozen |
 | joint-search | queued | - | 0 | none | rip-up and route moves on a dev suite first; place moves after placement gate 1 |
 | predictor | queued | - | 0 | none | GPU check pcb-h0g deferred: torch not in pyproject.toml yet (human, run.sh) |
 | own-router | queued | gate 1: 0 of 3 steps | 0 | none | only if the inner router is the bottleneck; pcb-73y deferred |
@@ -52,6 +52,9 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   mean T2 on the current dev suite falls by more than the floor below the parked score, or place-v1 boards fail
   for routing reasons. pcb-qnx, pcb-dp5, pcb-h9a deferred ("Not now: tuning fr-keepout for small gains").
   pcb-jga closed: VERSION = e5 made e4 rows informational.
+- PLAN c20261009-202419: no status change (nothing scored; job j2 running at 20:26, heartbeat fresh; no floor, so
+  no plateau or park by rule). No builder step: the builder works on placement (pcb-6ba). Referee order when j2
+  has an exit code: pcb-2mc step 3, pcb-wfb step 2 (v20's verdict, hidden test), pcb-14j, then the freeze.
 - REVIEW c20261009-193814: no version scored, counts unchanged, no floor. The referee launched job
   e5-aa-j2-20261009-200350 at 20:03 (dry run clean; v20 at f1ef758 is its last two runs); running at 20:19,
   heartbeat fresh. pcb-2mc deferred +4h. j1's rows are still unpublished.
@@ -116,6 +119,16 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   are unique and nonzero (c6x pool dup == 0, not zero_uuid.json): the pinned v19 commit uses the e4 import-ses.
 - PLAN c20261009-112506: no status change (nothing scored). pcb-512 step 2 also checks that free parts lie wholly
   outside the outline; one gpu-run routing job, polled in step 3. pcb-g6o (block of 2) follows pcb-512.
+- PLAN c20261009-202419: no status change (nothing scored; job j2 running, no floor). Cause read in the code and
+  confirmed on IGN01A: the placer keeps one occupancy grid per side (placer.py static[side], occ[side]; boxes are
+  own-side courtyards), and J3, J1 (through-hole, B.Cu) lie under IC1, Q1, U1 (F.Cu). All 6 boards have parts on
+  both sides; the other 5 boards' pairs are the builder's first check. Block step 3 = pcb-6ba (placement-v2: a pad
+  with a hole blocks both sides; absolute rule: eval P0 and the pad check on all 35 before any routing; routes only
+  the 6 boards). All 3 gate 1 steps count at placement-v2's Referee result (pcb-n03 2c; pcb-3se retargeted).
+  Decisions: P0 is not extended (ADR-0007 amendment 2: the contract's P0 lists courtyards only; a pad rule is the
+  human's option at the e6 release; the scorer reports pad_conflicts without using it). pcb-p73 closed: nothing
+  dropped for T3, no scorer change; 2c's human run measures the clean ceiling over all T3 kinds. pcb-bqd also
+  drops Teensy_Uno and Biscay_Blueeye_sipm-fpga (one board per repository): 33 plus reserve (to be measured).
 - REVIEW c20261009-193814: nothing scored; gate 1 stays 0 of 3 counted, now 2 pending (pcb-g6o step 2, 33 turns,
   closed; the builder-steps cell is 2: last review's 0 should have been 1). placement@v1 is registered (commit
   bbc257e; scoring task pcb-3se deferred). Builder, informational, checked against its run files: eval.placement
