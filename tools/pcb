@@ -18,6 +18,7 @@ case "$(head -c 8192 "$0" 2> /dev/null | tr -dc '\r' | head -c 1)" in ?*) _t="${
 #   pcb watch           live view of what the agent is doing (Ctrl-C leaves; the run keeps going)
 #   pcb stop [now]      stop after the current step, or at once
 #   pcb inbox           answer the agents' requests (packages, the evaluator release, setting changes)
+#   pcb reply [N] ".."  answer the lead's notes for you ([human] in STATUS.md); no answer lists them
 #   pcb chat [role]     talk to Claude yourself, or as lead/builder/referee/supervisor; committed at the end
 #   pcb report          logbook summary (logbook/RUN_HISTORY.md, logbook/FAILURES.md)
 #   pcb dash [stop]     the live dashboard in your browser: what each agent session and job is doing right now
@@ -41,7 +42,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="7.6"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="7.7"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -133,7 +134,7 @@ bd_requests() {   # open beads tasks for the human: id, title, description, why 
   local ids   # ids on STATUS.md's "[human]" bullets, wrapped continuation lines included
   ids="$(awk 'function ind(s) { match(s, /^[ \t]*/); return RLENGTH }
               /\[human\]/ {p = 1; base = ind($0); print; next}
-              p && NF && ind($0) > base {print; next}
+              p && NF && ind($0) > base { if ($0 !~ /\[answer from the human/) print; next }
               {p = 0}' "$ROOT/STATUS.md" 2> /dev/null \
          | grep -oE '[A-Za-z0-9]+-[a-z0-9]{2,8}' | sort -u | tr '\n' ' ')"
   # an agent's own task (a role: label) is never yours while the agent works on it, and a [human] line that only
@@ -151,7 +152,7 @@ bd_requests() {   # open beads tasks for the human: id, title, description, why 
 human_lines() {   # the lead's "[human]" bullets in STATUS.md, one per line (wrapped lines joined): things only you can do
   awk 'function ind(s) { match(s, /^[ \t]*/); return RLENGTH }
        /\[human\]/ { if (cur != "") print cur; cur = $0; base = ind($0); p = 1; next }
-       p && NF && ind($0) > base { sub(/^[ \t]+/, ""); cur = cur " " $0; next }
+       p && NF && ind($0) > base { if ($0 ~ /\[answer from the human/) next; sub(/^[ \t]+/, ""); cur = cur " " $0; next }
        { if (cur != "") print cur; cur = ""; p = 0 }
        END { if (cur != "") print cur }' "$ROOT/STATUS.md" 2> /dev/null \
     | sed -E 's/^[[:space:]]*([-*+][[:space:]]*)?\[human\][[:space:]]*:?[[:space:]]*//'
@@ -1251,6 +1252,14 @@ torch_watch() {   # torch_watch <seconds allowed> <log> <command...>: run it and
   T_BYTES=$(( T_BYTES + $(rx_bytes) - rx0 ))
   return "$rc"
 }
+torch_uv_error() {   # torch_uv_error <log>: what uv said went wrong the last time, in a line or two (its explanation,
+                     # then its hint)
+  local e
+  e="$(awk '/×|^[[:space:]]*error:/ { n = 0; seen = 1 } { b[++n] = $0 } END { for (i = 1; seen && i <= n && i <= 6; i++) print b[i] }' "$1" \
+       | grep -v '^\[' | sed -e ':a' -e '/-$/{N;s/-\n[[:space:]]*/-/;ba' -e '}' | tr -s ' \n' ' ' | sed 's/^ //; s/ $//' | cut -c1-420)"
+  [[ -n "$e" ]] || e="$(grep -v '^[[:space:]]*$' "$1" | grep -v '^\[' | tail -n 2 | tr '\n' ' ' | sed 's/ $//' | cut -c1-420)"
+  printf '%s' "${e:-no message from uv ($1 has the steps)}"
+}
 torch_prep() {   # the download, in the pcb-torch tmux session: resolve and install PyTorch into a scratch copy of the
                  # project ($STATE/torch/prep; uv keeps the files in its cache), then check that it loads. The repository
                  # isn't touched, so the cycles go on. Retries when the download stalls or fails, up to 3 tries.
@@ -1258,6 +1267,7 @@ torch_prep() {   # the download, in the pcb-torch tmux session: resolve and inst
   amd_gpu && amd=1
   spec="$(sed -n 's/^spec=//p' "$TORCH_DIR/request" 2> /dev/null | head -n 1)"
   [[ "$spec" =~ ^torch([<>=!~].*)?$ ]] || spec=torch
+  [[ "$spec" == torch ]] && spec="torch>=2.5"   # not an old build that happens to resolve (2.0.1 had no wheel for this Python)
   mkdir -p "$TORCH_DIR"; : > "$log"
   [[ -x "$ROOT/.venv/bin/python" ]] && tag="$("$ROOT/.venv/bin/python" -c 'import sys; print("cp%d%d" % sys.version_info[:2])' 2> /dev/null)"
   T_ATTEMPT=0; T_TOTAL=""; T_BYTES=0; T_SINCE="$(date +%s)"
@@ -1282,7 +1292,24 @@ torch_prep() {   # the download, in the pcb-torch tmux session: resolve and inst
     cd "$prep" || return 1
     printf '[%s] attempt %s: resolving\n' "$(date '+%F %T')" "$T_ATTEMPT" >> "$log"
     T_PHASE=resolving; torch_status resolving attempt "$T_ATTEMPT" since "$T_SINCE"
-    torch_watch "${PCB_TORCH_RESOLVE_SECS:-3600}" "$log" uv add --no-sync "$spec"; rc=$?
+    local round miss p added
+    for round in 1 2 3 4 5 6; do
+      torch_watch "${PCB_TORCH_RESOLVE_SECS:-3600}" "$log" uv add --no-sync "$spec"; rc=$?
+      (( rc == 0 )) && break
+      [[ -z "$T_WHY" ]] && (( amd )) || break   # a stall or a timeout: tried again below
+      # a dependency that isn't on PyPI ("triton-rocm was not found in the package registry"): it's on the ROCm index
+      # (uv may wrap its message, even inside a name: "triton-" at the end of one line, "rocm" on the next)
+      miss="$(sed -e ':a' -e '/-$/{N;s/-\n[[:space:]]*/-/;ba' -e '}' "$log" | tr '\n' ' ' | tr -s ' ' \
+              | grep -oE '[A-Za-z0-9][A-Za-z0-9._-]* was not found in the package registry' | cut -d' ' -f1 | sort -u)"
+      added=0
+      for p in $miss; do
+        grep -q "^$p = " pyproject.toml && continue
+        if add_rocm_source pyproject.toml "$p"; then
+          added=1; printf '[%s] %s is on the PyTorch ROCm index only: taken from there\n' "$(date '+%F %T')" "$p" >> "$log"
+        fi
+      done
+      (( added )) || break
+    done
     if (( rc == 0 )); then
       T_TOTAL="$(lock_py total "$prep/uv.lock.before" "$prep/uv.lock" "$tag")"
       [[ "$T_TOTAL" =~ ^[0-9]+$ ]] && (( T_TOTAL >= 500000000 )) || T_TOTAL=""   # under 0.5 GB: the sizes are missing
@@ -1309,12 +1336,12 @@ torch_prep() {   # the download, in the pcb-torch tmux session: resolve and inst
     case "$T_WHY" in
       stall) why="the download stalled (nothing arrived for $(( (${PCB_TORCH_STALL_SECS:-600} + 59) / 60 )) min)" ;;
       timeout) why="it ran out of time" ;;
-      *) why="uv failed: $(grep -v '^[[:space:]]*$' "$log" | tail -n 2 | tr '\n' ' ' | cut -c1-200)" ;;
+      *) why="uv failed: $(torch_uv_error "$log")" ;;
     esac
     printf '[%s] attempt %s: %s\n' "$(date '+%F %T')" "$T_ATTEMPT" "$why" >> "$log"
     event torch result retry attempt "$T_ATTEMPT" reason "$why"
     if (( T_ATTEMPT >= max )); then
-      torch_status failed detail "$why (tried $T_ATTEMPT times; pcb torch start tries again)" attempt "$T_ATTEMPT"
+      torch_status failed detail "$why ($( (( T_ATTEMPT == 1 )) && echo "tried once" || echo "tried $T_ATTEMPT times"); pcb torch start tries again)" attempt "$T_ATTEMPT"
       return 1
     fi
     torch_status retrying detail "$why; trying again in $(( (${PCB_TORCH_RETRY_SECS:-300} + 59) / 60 )) min" attempt "$T_ATTEMPT" since "$T_SINCE"
@@ -1733,16 +1760,152 @@ enable_rocm_index() {   # enable_rocm_index <pyproject.toml> [packages]: PyPI's 
                         # pyproject.toml must point torch (and torchvision, torchaudio if named) at ROCm wheels
   local py="$1" extra; shift
   if grep -q '^# \[\[tool.uv.index\]\]' "$py"; then sed -i '/^# \[\[tool.uv.index\]\]/,/^# pytorch-triton-rocm = /s/^# //' "$py"; fi
+  add_rocm_source "$py" triton-rocm   # torch 2.11 and later on ROCm need triton-rocm (pytorch-triton-rocm before it)
   for extra in torchvision torchaudio; do
     if [[ " $* " == *" $extra"* ]] && ! grep -q "^$extra = " "$py"; then
       printf '%s = [{ index = "pytorch-rocm", marker = "sys_platform == '"'"'linux'"'"'" }]\n' "$extra" >> "$py"
     fi
   done
 }
+add_rocm_source() {   # add_rocm_source <pyproject.toml> <package>: on Linux that package comes from the PyTorch ROCm index
+                      # (the index is "explicit": only packages named in [tool.uv.sources] come from it)
+  local py="$1" p="$2"
+  [[ "$p" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] && grep -q '^torch = \[{ index = "pytorch-rocm"' "$py" || return 1
+  grep -q "^$p = " "$py" && return 0
+  sed -i "/^torch = \[{ index = \"pytorch-rocm\"/a $p = [{ index = \"pytorch-rocm\", marker = \"sys_platform == 'linux'\" }]" "$py"
+  grep -q "^$p = " "$py"
+}
 wants_torch() { local re=' (torch|torchvision|torchaudio)([ =<>!~[]|$)'; [[ " $* " =~ $re ]]; }
+# ------------------------------------------------------------------ your answers to the lead's notes ([human] lines)
+REPLIES="$STATE/replies"
+notes_py() {   # notes_py list | insert <note start> <answer> <when>: the lead's "[human]" notes in STATUS.md as the
+               # dashboard reads them (wrapped lines joined, your answers under a note kept apart); insert puts an answer
+               # under the note that starts that way, or at the end of the file when the lead has changed that note since
+  python3 - "$ROOT/STATUS.md" "$@" << 'PY'
+import json, os, re, sys
+path, cmd = sys.argv[1], sys.argv[2]
+try:
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        lines = fh.read().split("\n")
+except OSError:
+    lines = []
+ANS = re.compile(r"^[-*+]?\s*\[answer from the human(?:,\s*([^\]]*))?\]\s*(.*)$", re.I)
+def ind(s):
+    return len(s) - len(s.lstrip(" \t"))
+def norm(s):
+    return " ".join(s.encode("utf-8", "surrogateescape").decode("utf-8", "replace").split())
+notes, cur = [], None
+for i, line in enumerate(lines):
+    if "[human]" in line:
+        if cur:
+            notes.append(cur)
+        cur = {"end": i, "base": ind(line), "text": line.strip(), "answers": []}
+    elif cur is not None and line.strip() and ind(line) > cur["base"]:
+        cur["end"] = i
+        m = ANS.match(line.strip())
+        if m:
+            cur["answers"].append({"when": norm(m.group(1) or ""), "text": norm(m.group(2))})
+        else:
+            cur["text"] += " " + line.strip()
+    elif cur is not None:
+        notes.append(cur)
+        cur = None
+if cur:
+    notes.append(cur)
+for n in notes:
+    n["text"] = norm(re.sub(r"^(?:[-*+]\s*)?\[human\]\s*:?\s*", "", n["text"]))
+notes = notes[:12]
+if cmd == "list":
+    print(json.dumps([{"text": n["text"], "start": n["text"][:100], "answers": n["answers"]} for n in notes]))
+    sys.exit(0)
+start, answer, when = norm(sys.argv[3]), norm(sys.argv[4])[:2000], norm(sys.argv[5])
+answer = re.sub(r"\[human\]", "(human)", answer, flags=re.I)
+hit = next((n for n in notes if start and n["text"].startswith(start)), None)
+if hit:
+    lines.insert(hit["end"] + 1, " " * (hit["base"] + 2) + f"- [answer from the human, {when}] {answer}")
+else:
+    while lines and lines[-1] == "":
+        lines.pop()
+    ctx = start[:80].replace("]", ")").replace("[", "(")
+    lines += [f"- [answer from the human, {when}, to your note \"{ctx}…\"] {answer}", ""]
+with open(path + ".pcb-new", "w", encoding="utf-8") as fh:
+    fh.write("\n".join(lines))
+os.replace(path + ".pcb-new", path)
+print("under its note" if hit else "at the end of STATUS.md: the lead had changed that note")
+PY
+}
+record_reply() {   # record_reply <note start> <answer>: queued; it goes in between two cycles (apply_replies)
+  local id
+  mkdir -p "$REPLIES"; id="$(date +%s)-$$"
+  printf 'note=%s\ntext=%s\nts=%s\n' "${1//[$'\r\n']/ }" "${2//[$'\r\n']/ }" "$(date +%s)" > "$REPLIES/$id.env.new" \
+    && mv -f "$REPLIES/$id.env.new" "$REPLIES/$id.env"
+  event reply_queued note "$1" text "$2"
+}
+apply_replies() {   # your answers to the lead's notes go into STATUS.md, each under the note it answers, committed as
+                    # yours; the lead reads them at its next plan. Only while no cycle runs: the lead edits STATUS.md
+  local r note text ts where
+  for r in "$REPLIES"/*.env; do
+    [[ -e "$r" ]] || continue
+    busy && return 0
+    note="$(dget "$r" note)"; text="$(dget "$r" text)"; ts="$(dget "$r" ts)"
+    [[ -n "${text// /}" ]] || { rm -f "$r"; continue; }
+    [[ "$ts" =~ ^[0-9]+$ ]] || ts="$(date +%s)"
+    if ! where="$(notes_py insert "$note" "$text" "$(date -d "@$ts" '+%F %H:%M')")"; then
+      warn "  couldn't put your answer into STATUS.md; it stays queued ($r)"; return 0
+    fi
+    g add -- STATUS.md && { g diff --cached --quiet -- STATUS.md \
+      || g commit -q -m "human: answer to the lead's note: ${text//\[human\]/(human)}" -- STATUS.md; }   # only that file
+    event reply note "$note" text "$text" where "$where"
+    mkdir -p "$REPLIES/applied"; mv -f "$r" "$REPLIES/applied/"
+    say "  your answer is in STATUS.md, $where: $text"
+  done
+  return 0
+}
+cmd_reply() {   # pcb reply [N] [answer]: answer one of the lead's notes for you; without an answer, lists them
+  [[ -f "$ROOT/CLAUDE.md" ]] || die "No sandbox at $ROOT."
+  cd "$ROOT" || exit 1
+  local js count n=1 i text
+  js="$(notes_py list)" && count="$(jq 'length' <<< "$js" 2> /dev/null)" || die "couldn't read STATUS.md"
+  if (( ! count )); then say "The lead has no notes for you in STATUS.md right now."; return 0; fi
+  if (( $# == 0 )); then
+    for ((i = 0; i < count; i++)); do
+      bold "$((i + 1)). $(jq -r ".[$i].text" <<< "$js")"
+      jq -r ".[$i].answers[] | \"     you answered (\(.when)): \(.text)\"" <<< "$js"
+    done
+    say; say "To answer one: pcb reply $( (( count > 1 )) && printf '<number> ')\"<your answer>\""
+    say "It goes into STATUS.md under the note (between two cycles), and the lead reads it at its next plan."
+    return 0
+  fi
+  if [[ "$1" =~ ^[0-9]+$ && $# -ge 2 ]]; then n="$1"; shift
+  elif (( count > 1 )); then die "The lead has $count notes for you: pcb reply <number> \"<your answer>\" (pcb reply lists them)."; fi
+  (( n >= 1 && n <= count )) || die "There's no note $n (pcb reply lists them)."
+  text="$*"; text="${text//[$'\r\n\t']/ }"
+  [[ -n "${text// /}" ]] || die "usage: pcb reply [number] \"<your answer>\""
+  record_reply "$(jq -r ".[$((n - 1))].start" <<< "$js")" "$text"
+  say "Your answer to note $n: $text"
+  apply_if_idle
+}
+cmd_note_reply() {   # pcb note-reply <note start> <answer> | cancel <id> | apply: what the dashboard sends (it queues
+                     # an answer itself, then asks for apply: in now, or between two cycles)
+  cd "$ROOT" || exit 1
+  if [[ "${1:-}" == apply ]]; then apply_if_idle; return 0; fi
+  if [[ "${1:-}" == cancel ]]; then
+    [[ "${2:-}" =~ ^[0-9]+-[0-9]+$ ]] || die "usage: pcb note-reply cancel <id>"
+    if [[ -e "$REPLIES/$2.env" ]]; then rm -f "$REPLIES/$2.env"; say "cancelled your answer $2"; event reply_cancelled id "$2"
+    else say "that answer isn't queued any more (it went in already?)"; fi
+    return 0
+  fi
+  local start="${1:-}" text="${2:-}"
+  text="${text//[$'\r\n\t']/ }"
+  [[ -n "${start// /}" && -n "${text// /}" ]] || die "usage: pcb note-reply <the note's first words> <your answer>"
+  record_reply "$start" "$text"
+  say "queued: your answer to the lead's note \"${start:0:60}...\""
+  apply_if_idle
+}
 apply_decisions() {   # carry out answered requests and commit them; only while no cycle runs
   local d f decision action reason msg ids id note k known sha
   local -a keys=()
+  apply_replies
   for d in "$STATE"/decisions/*.env; do
     [[ -e "$d" ]] || continue
     if busy; then say "A cycle is running: your answers are saved and get applied when it's idle."; return 0; fi
@@ -2067,6 +2230,7 @@ cmd_status() {
   if [[ -n "$hl" ]]; then
     srow "for you" "$(head -n 1 <<< "$hl" | cut -c1-110)"
     n="$(wc -l <<< "$hl")"; (( n > 1 )) && srow "" "${D}and $((n - 1)) more from the lead (STATUS.md, lines marked [human])${O}"
+    srow "" "${D}pcb reply lists them and sends the lead your answer${O}"
   fi
   if [[ -s registry/incidents.jsonl ]]; then
     n="$(grep -c "\"ts\": \"$(date +%F)" registry/incidents.jsonl || true)"
@@ -2215,6 +2379,62 @@ in_own_scope() {   # in_own_scope <command...>: under the self-check's systemd s
     "$@" 8>&-
   fi
 }
+load_sample() {   # what sar would say, without sysstat: a line in runs/state/load.tsv at every self-check (10 min), for
+                  # the agents to read: load averages, processes, CPU busy and iowait %, memory, busy % per CPU (30 days)
+  [[ -d "$ROOT/runs" ]] || return 0
+  mkdir -p "$ROOT/runs/state" "$STATE"
+  python3 - "$ROOT/runs/state/load.tsv" "$STATE/load.prev" "${PCB_PROC:-/proc}" << 'PY' 2> /dev/null || true
+import json, os, sys, time
+out, prev_path, proc = sys.argv[1], sys.argv[2], sys.argv[3]
+now = {}
+with open(f"{proc}/stat") as fh:
+    for line in fh:
+        if not line.startswith("cpu"):
+            break
+        p = line.split()
+        v = [int(x) for x in p[1:9]] + [0] * 8
+        now[p[0]] = [sum(v[:8]), v[3] + v[4], v[4]]   # all time (user..steal), idle with iowait, iowait
+try:
+    with open(prev_path) as fh:
+        prev = json.load(fh)
+except (OSError, ValueError):
+    prev = {}
+with open(prev_path + ".new", "w") as fh:
+    json.dump(now, fh)
+os.replace(prev_path + ".new", prev_path)
+def busy(name):   # since the line before: % busy, % iowait
+    a, b = now.get(name), prev.get(name) if isinstance(prev, dict) else None
+    if not a or not isinstance(b, list) or len(b) != 3 or a[0] <= b[0]:
+        return None
+    dt = a[0] - b[0]
+    return max(0.0, 100.0 * (dt - (a[1] - b[1])) / dt), max(0.0, 100.0 * (a[2] - b[2]) / dt)
+with open(f"{proc}/loadavg") as fh:
+    la = fh.read().split()
+mem = {}
+with open(f"{proc}/meminfo") as fh:
+    for line in fh:
+        k, _, v = line.partition(":")
+        if v.split():
+            mem[k] = int(v.split()[0])
+tot, per, n = busy("cpu"), [], 0
+while f"cpu{n}" in now:
+    b = busy(f"cpu{n}")
+    per.append("-" if b is None else "%.0f" % b[0])
+    n += 1
+row = [time.strftime("%Y-%m-%dT%H:%M:%S"), *la[:4], "-" if tot is None else "%.1f" % tot[0],
+       "-" if tot is None else "%.1f" % tot[1], "%.1f" % (mem.get("MemAvailable", 0) / 1048576), ",".join(per)]
+head = ("# time\tload1\tload5\tload15\trunning/total\tcpu_busy_%\tiowait_%\tmem_avail_GB\tbusy_%_per_cpu (cpu0,cpu1,...)"
+        "\t[written by pcb heal every 10 min; each % is the average since the line before]")
+try:
+    with open(out) as fh:
+        rows = [l for l in fh.read().splitlines() if l and not l.startswith("#")]
+except OSError:
+    rows = []
+with open(out + ".new", "w") as fh:
+    fh.write("\n".join([head] + rows[-4319:] + ["\t".join(row)]) + "\n")
+os.replace(out + ".new", out)
+PY
+}
 cmd_heal() {   # pcb heal [on|off|status]: what the pcb-heal timer runs every 10 minutes, so nobody has to watch the run.
                # Jobs that died are marked ended, the dashboard is kept up, and cycles that stopped without anyone asking
                # (a crash, a reboot) start again. A run that paused itself gets the supervisor, then one restart an hour
@@ -2235,11 +2455,19 @@ cmd_heal() {   # pcb heal [on|off|status]: what the pcb-heal timer runs every 10
   mkdir -p "$STATE"
   exec 8> "$STATE/heal.lock"; flock -n 8 || return 0
   date +%s > "$STATE/heal.last"
+  load_sample
   reap_lost_jobs > /dev/null
-  if ! busy && compgen -G "$STATE/decisions/*.env" > /dev/null && take_lock; then   # answers that waited (a hidden test, a
-    apply_decisions > /dev/null 2>&1; drop_lock                                      # job): no cycle runs, so now
+  if ! busy && { compgen -G "$STATE/decisions/*.env" || compgen -G "$REPLIES/*.env"; } > /dev/null && take_lock; then
+    apply_decisions > /dev/null 2>&1; drop_lock   # answers that waited (a hidden test, a job): no cycle runs, so now
   fi
   if [[ "$(torch_state)" == ready ]] && ! busy && take_lock; then torch_apply > /dev/null 2>&1; drop_lock; fi
+  if [[ -f "$TORCH_DIR/request" && "$(torch_state)" == failed && "$(cat "$TORCH_DIR/retried-rev" 2> /dev/null)" != "$RUNSH_REV" ]] \
+     && ! torch_running && ! torch_in_project; then   # a new pcb may fix why it failed: one more try with it
+    local why_failed; why_failed="$(torch_get detail | cut -c1-200)"
+    printf '%s\n' "$RUNSH_REV" > "$TORCH_DIR/retried-rev"
+    in_own_scope "$SELF" torch start > /dev/null 2>&1 \
+      && event heal action "started the PyTorch download again" reason "pcb $RUNSH_REV may fix why it failed: $why_failed"
+  fi
   if [[ -f "$TORCH_DIR/request" ]] && ! torch_running && [[ "$(torch_state)" =~ ^(starting|resolving|downloading|checking|retrying)$ ]]; then
     in_own_scope "$SELF" torch start > /dev/null 2>&1 && event heal action "started the PyTorch download again" reason "it had stopped while $(torch_state) (a reboot?)"
   fi
@@ -2790,7 +3018,7 @@ main() {
   if [[ -z "$cmd" ]]; then [[ "$CALLED" == pcb ]] && cmd=status || cmd=setup-and-start; fi
   [[ $# -gt 0 ]] && shift
   case "$cmd" in
-    -h|--help|help) sed -n '4,39p' "$SELF"; return 0 ;;
+    -h|--help|help) sed -n '4,40p' "$SELF"; return 0 ;;
     --check) cmd_setup check ;;
     --no-start) cmd_setup apply; say; say "Set up. Start the cycles with: pcb start" ;;
     --update|update) cmd_update ;;
@@ -2808,6 +3036,8 @@ main() {
     dash) cmd_dash "$@" ;;
     requests-json) cmd_requests_json ;;
     decide) cmd_decide "$@" ;;
+    reply) cmd_reply "$@" ;;
+    note-reply) cmd_note_reply "$@" ;;
     log) less +G "$LOG" ;;
     _loop) cmd_loop "$@" ;;
     *) die "unknown command: $cmd (pcb help lists them)" ;;
@@ -8646,7 +8876,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "7.6"
+REV = "7.7"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -10932,24 +11162,52 @@ def board(path):
     return cached(("board", str(p), st.st_mtime, st.st_size), 3600, build)
 
 # ------------------------------------------------------------------ requests and decisions
-def lead_notes():
+ANSWER_RE = re.compile(r"^[-*+]?\s*\[answer from the human(?:,\s*([^\]]*))?\]\s*(.*)$", re.I)
+
+
+def lead_notes_full():
     """The lead's "[human]" bullets in STATUS.md, wrapped lines joined: things only you can do. The tasks such a line
-    names are the agents' (approving one would close it), so they are shown as this note, not as requests."""
+    names are the agents' (approving one would close it), so they are shown as this note, not as requests. Your answers
+    (pcb reply puts them under the note: "- [answer from the human, <when>] ...") are kept apart from its text."""
     out, cur, base = [], None, 0
     for line in read(ROOT / "STATUS.md", 200000).splitlines():
         ind = len(line) - len(line.lstrip(" \t"))
         if "[human]" in line:
             if cur:
                 out.append(cur)
-            cur, base = line.strip(), ind
+            cur, base = {"text": line.strip(), "answers": []}, ind
         elif cur is not None and line.strip() and ind > base:
-            cur += " " + line.strip()
+            m = ANSWER_RE.match(line.strip())
+            if m:
+                cur["answers"].append({"when": short(m.group(1) or "", 40), "text": short(m.group(2), 600)})
+            else:
+                cur["text"] += " " + line.strip()
         elif cur is not None:
             out.append(cur)
             cur = None
     if cur:
         out.append(cur)
-    return [short(re.sub(r"^(?:[-*+]\s*)?\[human\]\s*:?\s*", "", t), 600) for t in out][:12]
+    return [{"text": short(re.sub(r"^(?:[-*+]\s*)?\[human\]\s*:?\s*", "", n["text"]), 600), "answers": n["answers"][-5:]}
+            for n in out][:12]
+
+
+def lead_notes():
+    return [n["text"] for n in lead_notes_full()]
+
+
+REPLIES = STATE / "replies"
+
+
+def pending_replies():
+    """Your answers to the lead's notes that wait for the end of a cycle (pcb note-reply)."""
+    out = []
+    if REPLIES.is_dir():
+        for p in sorted(REPLIES.glob("*.env")):
+            e = env_file(p)
+            if re.fullmatch(r"\d+-\d+", p.stem) and e.get("text", "").strip():
+                out.append({"id": p.stem, "note": short(e.get("note", ""), 300), "text": short(e.get("text", ""), 2000),
+                            "ts": as_num(e.get("ts"))})
+    return out
 
 
 NOTES_DONE = HERE / "notes-done.json"
@@ -11037,25 +11295,35 @@ def note_refs(text, items, pending, done_keys):
 
 
 def notes_list(items, pending, done_keys):
-    """The lead's notes for you, each with what you can do about it: mark it done (it stays hidden until the lead
-    rewrites it), see which of the requests it names you already answered, and install PyTorch when it asks for it."""
+    """The lead's notes for you, each with what you can do about it: answer it (the answer goes under the note in
+    STATUS.md, where the lead reads it), mark it done (it stays hidden until the lead rewrites it), see which of the
+    requests it names you already answered, and install PyTorch when it asks for it."""
     dn = notes_done()
+    reps = pending_replies()
     tor = None
     out = []
-    for text in lead_notes():
-        n = {"key": note_key(text), "text": text, "done": note_key(text) in dn,
-             "refs": note_refs(text, items, pending, done_keys)}
+    for nf in lead_notes_full():
+        text = nf["text"]
+        n = {"key": note_key(text), "text": text, "start": text[:100], "done": note_key(text) in dn,
+             "refs": note_refs(text, items, pending, done_keys), "answers": nf["answers"],
+             "replies": [r for r in reps if r["note"] and text.startswith(r["note"])]}
         if TORCH_RE.search(text):
             tor = tor or torch_info()
             n["torch"] = tor
-        # handled (not counted as needing you): you marked it done, or every request it names is answered and the
-        # PyTorch it asks for is on its way. It stays listed until the lead removes it.
+        # handled (not counted as needing you): you answered it or marked it done, or every request it names is
+        # answered and the PyTorch it asks for is on its way. It stays listed until the lead removes it.
         tracked = bool(n["refs"]) or "torch" in n
         open_ref = any(r["state"].startswith("waiting") for r in n["refs"])
         torch_open = "torch" in n and not n["torch"]["running"] and (n["torch"]["state"] or "") in ("", "failed", "cancelled")
-        n["handled"] = n["done"] or (tracked and not open_ref and not torch_open)
+        n["handled"] = n["done"] or bool(n["answers"]) or bool(n["replies"]) or (tracked and not open_ref and not torch_open)
         out.append(n)
     return out
+
+
+def replies_elsewhere(notes):
+    """Answers that wait for a note the lead has changed since: they go in at the end of STATUS.md."""
+    shown = {r["id"] for n in notes for r in n.get("replies", [])}
+    return [r for r in pending_replies() if r["id"] not in shown]
 
 
 def request_options(text):
@@ -11114,7 +11382,8 @@ def requests_list():
             p = inside(k, "comms/rfc")
             it["options"] = request_options(read(p, 200000)) if p and p.is_file() else []
     log = [line[:240] for line in tail_lines(HERE / "actions.log", 12)]
-    return {"items": items, "done": done, "log": log, "notes": notes_list(items, pending, done_keys)}
+    notes = notes_list(items, pending, done_keys)
+    return {"items": items, "done": done, "log": log, "notes": notes, "replies_other": replies_elsewhere(notes)}
 
 
 def request_text(key):
@@ -11129,25 +11398,95 @@ def request_text(key):
 
 
 def note_action(body):
-    """Mark one of the lead's notes done (hidden until the lead rewrites it) or not done."""
+    """Answer one of the lead's notes (pcb note-reply: it goes into STATUS.md under the note, between two cycles), take
+    back an answer that waits, or mark a note done (hidden until the lead rewrites it) or not done."""
     key = str(body.get("key", ""))
+    if "cancel_reply" in body:
+        rid = str(body.get("cancel_reply", ""))
+        if not re.fullmatch(r"\d+-\d+", rid):
+            raise ValueError("bad answer id")
+        try:
+            (REPLIES / f"{rid}.env").unlink()
+        except FileNotFoundError:
+            raise ValueError("that answer isn't waiting any more (it went in already?)") from None
+        with _cache_lock:
+            _cache.pop(("requests",), None)
+        return {"ok": True}
     if not re.fullmatch(r"[0-9a-f]{12}", key):
         raise ValueError("bad note")
-    texts = {note_key(t): t for t in lead_notes()}
+    notes = {note_key(n["text"]): n for n in lead_notes_full()}
+    if "reply" in body:
+        text = " ".join(str(body.get("reply", "")).split())[:2000]
+        if not text:
+            raise ValueError("the answer is empty")
+        if key in notes:
+            start = notes[key]["text"][:100]
+        else:   # the lead rewrote the note meanwhile: the answer goes in anyway, with the words you answered
+            start = " ".join(str(body.get("start", "")).split())[:100]
+            if not start:
+                raise ValueError("no such note (the lead changed it?)")
+        queue_reply(start, text)   # queued here, so it waits even while an update still has the older pcb in place
+        return spawn_pcb(["note-reply", "apply"], f"answer to the note \"{start[:60]}...\": {text[:80]}")
     dn = notes_done()
     if body.get("done"):
-        if key not in texts:
+        if key not in notes:
             raise ValueError("no such note (the lead changed it?)")
-        dn[key] = {"ts": time.time(), "text": short(texts[key], 200)}
+        dn[key] = {"ts": time.time(), "text": short(notes[key]["text"], 200)}
     else:
         dn.pop(key, None)
-    dn = {k: v for k, v in dn.items() if k in texts}   # notes the lead removed are forgotten
+    dn = {k: v for k, v in dn.items() if k in notes}   # notes the lead removed are forgotten
     tmp = HERE / "notes-done.json.new"
     tmp.write_text(json.dumps(dn))
     tmp.replace(NOTES_DONE)
     with _cache_lock:
         _cache.pop(("requests",), None)
     return {"ok": True}
+
+
+_reply_seq = iter(range(10 ** 9))
+
+
+def queue_reply(start, text):
+    """An answer to one of the lead's notes, waiting where pcb applies them between two cycles ($STATE/replies, as
+    pcb note-reply writes it)."""
+    REPLIES.mkdir(parents=True, exist_ok=True)
+    while True:
+        rid = f"{int(time.time())}-{os.getpid()}{next(_reply_seq)}"
+        if not (REPLIES / f"{rid}.env").exists():
+            break
+    one = lambda v: " ".join(str(v).split())   # noqa: E731 - one line each
+    tmp = REPLIES / f"{rid}.env.new"
+    tmp.write_text(f"note={one(start)}\ntext={one(text)}\nts={int(time.time())}\n", encoding="utf-8")
+    tmp.replace(REPLIES / f"{rid}.env")
+    return rid
+
+
+def spawn_pcb(args, what):
+    """Run pcb <args> in the background (as the buttons do), logged in actions.log."""
+    log = open(HERE / "actions.log", "a")
+    log.write(f"\n[{datetime.now():%m-%d %H:%M:%S}] {what}\n")
+    log.flush()
+    p = subprocess.Popen([PCB, *args], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                         start_new_session=True, env=dict(os.environ, PCB_NONINTERACTIVE="1"))
+    refresh_after(p)
+    return {"ok": True}
+
+
+def refresh_after(p, keys=(("requests",),)):
+    """The requests as pcb leaves them: read again now and once more when that pcb is done (a page that asked in
+    between would otherwise keep the old answer for minutes while a cycle runs)."""
+    def done():
+        try:
+            p.wait(timeout=300)
+        except subprocess.TimeoutExpired:
+            pass
+        with _cache_lock:
+            for k in keys:
+                _cache.pop(k, None)
+    with _cache_lock:
+        for k in keys:
+            _cache.pop(k, None)
+    threading.Thread(target=done, daemon=True).start()
 
 
 def torch_action(body):
@@ -11158,11 +11497,9 @@ def torch_action(body):
     log = open(HERE / "actions.log", "a")
     log.write(f"\n[{datetime.now():%m-%d %H:%M:%S}] torch {act}\n")
     log.flush()
-    subprocess.Popen([PCB, "torch", act], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                     start_new_session=True, env=dict(os.environ, PCB_NONINTERACTIVE="1"))
-    with _cache_lock:
-        _cache.pop(("requests",), None)
-        _cache.pop(("torch_session",), None)
+    p = subprocess.Popen([PCB, "torch", act], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                         start_new_session=True, env=dict(os.environ, PCB_NONINTERACTIVE="1"))
+    refresh_after(p, (("requests",), ("torch_session",)))
     return {"ok": True}
 
 
@@ -11180,10 +11517,9 @@ def decide(body):
     log = open(HERE / "actions.log", "a")
     log.write(f"\n[{datetime.now():%m-%d %H:%M:%S}] {decision} {key} {action} {text[:80]}\n")
     log.flush()
-    subprocess.Popen([PCB, "decide", key, decision, action, text], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
-                     stdin=subprocess.DEVNULL, start_new_session=True, env=dict(os.environ, PCB_NONINTERACTIVE="1"))
-    with _cache_lock:
-        _cache.pop(("requests",), None)
+    p = subprocess.Popen([PCB, "decide", key, decision, action, text], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+                         stdin=subprocess.DEVNULL, start_new_session=True, env=dict(os.environ, PCB_NONINTERACTIVE="1"))
+    refresh_after(p)
     return {"ok": True}
 
 
@@ -13161,7 +13497,8 @@ function renderRequests() {
       for (const n of doneN) d.append(noteRow(n));
       nb.append(d);
     }
-    nb.append(el("div", "note", "These are the lines marked [human] in STATUS.md. Done hides one until the lead rewrites it, and a line goes away when the lead removes it. Requests a line names are answered above."));
+    for (const q of Array.isArray(R.replies_other) ? R.replies_other : []) nb.append(replyRow(q, "Your answer to a note the lead has changed since"));
+    nb.append(el("div", "note", "These are the lines marked [human] in STATUS.md. Answer… sends the lead your reply: it goes into STATUS.md under the line, between two cycles, and the lead reads it at its next plan. Done hides a line until the lead rewrites it; a line goes away when the lead removes it. Requests a line names are answered above."));
     list.append(nb);
   }
   const lb = $("leadreq"); lb.textContent = "";
@@ -13177,18 +13514,50 @@ function noteRow(n) {
   const box = el("div", "leadnote" + (n.handled && !n.done ? " handled" : ""));
   box.append(el("div", null, n.text));
   for (const r of n.refs || []) { const d = el("div", "nref"); d.append(el("b", null, r.id), ": " + r.state); box.append(d); }
+  for (const a of n.answers || []) { const d = el("div", "nref"); d.append(el("b", null, "You answered" + (a.when ? " (" + a.when + ")" : "")), ": " + a.text); box.append(d); }
+  for (const q of n.replies || []) box.append(replyRow(q, "Your answer"));
   if (n.torch) { const t = el("div", "torch"); t.dataset.torch = "1"; fillTorch(t, (L && L.torch) || n.torch); box.append(t); }
   if (n.key) {
-    const acts = el("div", "racts");
+    const acts = el("div", "racts"), form = el("div", "form"), ta = el("textarea"), formActs = el("div", "racts");
+    form.append(ta, formActs);
+    const holder = () => box.closest(".req");
+    const ans = mkBtn("Answer…", "", () => {
+      const h = holder(); if (h) h.dataset.keep = "1";
+      form.classList.add("open"); formActs.textContent = "";
+      ta.placeholder = "Your answer to this note (the lead reads it at its next plan)";
+      const s = mkBtn("Send to the lead", "primary", async () => {
+        if (!ta.value.trim()) return;
+        s.disabled = true;
+        try {
+          await api("/api/note", {method: "POST", headers: {"Content-Type": "application/json", "X-PCB": "1"}, body: JSON.stringify({key: n.key, start: n.start || "", reply: ta.value})});
+          const h2 = holder(); if (h2) h2.dataset.keep = "";
+          setTimeout(refreshRequests, 1500); setTimeout(refreshRequests, 6000);
+        } catch (e) { alert("Couldn't send that: " + e.message); s.disabled = false; }
+      });
+      formActs.append(s, mkBtn("Cancel", "quiet", () => { form.classList.remove("open"); const h2 = holder(); if (h2) h2.dataset.keep = ""; }));
+      ta.focus();
+    });
+    ans.title = "Write the lead an answer: it goes into STATUS.md under this line";
     const b = mkBtn(n.done ? "Not done" : "Done", n.done ? "quiet" : "", async () => {
       b.disabled = true;
       try { await api("/api/note", {method: "POST", headers: {"Content-Type": "application/json", "X-PCB": "1"}, body: JSON.stringify({key: n.key, done: !n.done})}); setTimeout(refreshRequests, 300); }
       catch (e) { alert("Couldn't save that: " + e.message); b.disabled = false; }
     });
     b.title = n.done ? "Show it again" : "You've done what it asks (or don't want to): hide it until the lead rewrites it";
-    acts.append(b); box.append(acts);
+    acts.append(ans, b); box.append(acts, form);
   }
   return box;
+}
+function replyRow(q, label) {   // an answer of yours that waits for the end of the cycle, with a way to take it back
+  const d = el("div", "queued");
+  d.append(el("span", null, `${label}: ${q.text}. It goes into STATUS.md before the next cycle, or now if nothing is running.`));
+  const c = mkBtn("Take it back", "quiet", async () => {
+    c.disabled = true;
+    try { await api("/api/note", {method: "POST", headers: {"Content-Type": "application/json", "X-PCB": "1"}, body: JSON.stringify({cancel_reply: q.id})}); setTimeout(refreshRequests, 1500); }
+    catch (e) { alert("Couldn't take it back: " + e.message); c.disabled = false; }
+  });
+  d.append(c);
+  return d;
 }
 const TORCH_ACTIVE = ["starting", "resolving", "downloading", "checking", "retrying"];
 function fillTorch(box, t) {   // PyTorch's way into the project, and the button that moves it on
