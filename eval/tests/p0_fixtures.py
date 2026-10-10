@@ -225,6 +225,14 @@ LOGO_UUID = "a0000000-0000-4000-8000-000000000300"
 NC_CONTROLS = ("nc_control", "nc_pair45_clear", "nc_logo_over_part", "nc_logo_outside")
 NC_CANARIES = ("nc_pair45_overlap", "nc_pair0_overlap")
 NC_LOGO_FREE = ("nc_logo_over_part", "nc_logo_outside")  # G1 is free here; elsewhere the tests list it as fixed
+# Round-pad family (ADR-0007 amendment 1; its own input ncr_input, no G1): N1 has two round pads, 1.0 mm across,
+# and stands at 45 degrees. The corners of its own-frame pad box (an oriented 3.0 x 1.0 mm rectangle) reach 0.207 mm
+# past the box merged from the pads in the board frame. N2 (0 degrees) sits beside such a corner: its box never
+# touches N1's board-frame box, and holds the corner (canary) or stays 0.05 mm clear of its tip (control).
+NCR_BOX_MM = (3.0, 1.0)
+NCR_CONTROLS = ("ncr_round45_clear",)
+NCR_CANARIES = ("ncr_round45_corner",)
+NCR_GAP_MM = {"ncr_round45_corner": 0.02, "ncr_round45_clear": 0.26}  # between the two board-frame boxes
 
 _FONT = "(effects (font (size 1 1) (thickness 0.15)))"
 _NOCY = ('(footprint "p0:nocourtyard" (layer "F.Cu") (uuid "a0000000-0000-4000-8000-000000000{n}00") (at {x} {y})'
@@ -233,9 +241,9 @@ _NOCY = ('(footprint "p0:nocourtyard" (layer "F.Cu") (uuid "a0000000-0000-4000-8
          ' (property "Value" "nocy" (at 0 1.6 0) (layer "F.Fab") (uuid "a0000000-0000-4000-8000-000000000{n}02") '
          + _FONT + ')'
          ' (attr smd)'
-         ' (pad "1" smd rect (at -1 0) (size 1 1.2) (layers "F.Cu" "F.Mask" "F.Paste")'
+         ' (pad "1" smd {shape} (at -1 0) (size {size}) (layers "F.Cu" "F.Mask" "F.Paste")'
          ' (uuid "a0000000-0000-4000-8000-000000000{n}03"))'
-         ' (pad "2" smd rect (at 1 0) (size 1 1.2) (layers "F.Cu" "F.Mask" "F.Paste")'
+         ' (pad "2" smd {shape} (at 1 0) (size {size}) (layers "F.Cu" "F.Mask" "F.Paste")'
          ' (uuid "a0000000-0000-4000-8000-000000000{n}04")))')
 _LOGO_LINE = ('(fp_line (start {a} {b}) (end {c} {d}) (stroke (width 0.15) (type solid)) (layer "F.SilkS")'
               ' (uuid "a0000000-0000-4000-8000-00000000031{i}"))')
@@ -292,10 +300,37 @@ def pair(b, deg, perp, along=0.0):
     h = min(ra[3], rc[3]) - max(ra[1], rc[1])
     return {"axis": [round(ux, 4), round(uy, 4)], "board_box_overlap_mm2": round(max(w, 0) * max(h, 0) / 1e12, 4)}
 
-def variant(name, edit):
-    b = P.LoadBoard(out + "/nc_input.kicad_pcb")
+def variant(name, edit, src="nc_input"):
+    b = P.LoadBoard(out + "/" + src + ".kicad_pcb")
     info[name] = edit(b)
     P.SaveBoard(out + "/" + name + ".kicad_pcb", b)
+
+def corner(b, gap):
+    """Round-pad N1 at 45 degrees on the spot centre; N2 at 0 degrees beside the corner of N1's own-frame pad box
+    that points along y, its board-frame box `gap` mm from N1's board-frame box. The corner is found from N1's pad
+    centres on the board, so no rotation convention is assumed. corner_depth_mm = how far the corner's tip reaches
+    into N2's box (negative: clear of it); the shared area is its square (a right-angled tip at 45 degrees)."""
+    hl, hw = float(sys.argv[7]) / 2, float(sys.argv[8]) / 2
+    a = place(b, "N1", cx, cy, 45.0)
+    p = pads(a)
+    ux, uy = p[1].GetPosition().x - p[0].GetPosition().x, p[1].GetPosition().y - p[0].GetPosition().y
+    n = math.hypot(ux, uy)
+    ux, uy = ux / n, uy / n
+    s2 = 1.0 if ux * uy > 0 else -1.0
+    kx, ky = hl * ux - hw * s2 * uy, hl * uy + hw * s2 * ux  # the corner, mm from N1's centre
+    sg = 1.0 if ky > 0 else -1.0
+    ra = board_box(a)
+    reach = (ra[3] - cy if sg > 0 else cy - ra[1]) / MM  # N1's board-frame box along that direction
+    c = place(b, "N2", cx + kx * MM, cy, 0.0)
+    rc = board_box(c)
+    hh = (rc[3] - rc[1]) / 2 / MM
+    c = place(b, "N2", cx + kx * MM, cy + sg * (reach + gap + hh) * MM, 0.0)
+    ra, rc = board_box(a), board_box(c)
+    w = min(ra[2], rc[2]) - max(ra[0], rc[0])
+    h = min(ra[3], rc[3]) - max(ra[1], rc[1])
+    return {"axis": [round(ux, 4), round(uy, 4)], "corner": [round(kx, 4), round(ky, 4)],
+            "board_box_overlap_mm2": round(max(w, 0) * max(h, 0) / 1e12, 4) if w > 0 and h > 0 else 0.0,
+            "board_box_gap_mm": round(-h / MM, 4), "corner_depth_mm": round(abs(ky) - reach - gap, 4)}
 
 def logo_over(b):
     r = pair(b, 0.0, 2.4)
@@ -316,6 +351,10 @@ variant("nc_pair45_overlap", lambda b: pair(b, 45.0, 0.8))
 variant("nc_pair0_overlap", lambda b: pair(b, 0.0, 0.4, 1.0))
 variant("nc_logo_over_part", logo_over)
 variant("nc_logo_outside", logo_outside)
+b = P.LoadBoard(out + "/ncr_raw.kicad_pcb")
+P.SaveBoard(out + "/ncr_input.kicad_pcb", b)
+for name, gap in json.loads(sys.argv[9]).items():
+    variant(name, lambda b, gap=gap: corner(b, gap), "ncr_input")
 print(json.dumps({"ok": True, "cases": info}))
 '''
 
@@ -395,16 +434,29 @@ def _nc_family(out: Path, meta: dict) -> dict:
     t = sexpr.parse_file(out / "nc_stage.kicad_pcb")
     lines = " ".join(_LOGO_LINE.format(a=a, b=b, c=c, d=d, i=i) for i, (a, b, c, d) in
                      enumerate(((-3, -3, 3, -3), (3, -3, 3, 3), (3, 3, -3, 3), (-3, 3, -3, -3))))
-    for text in (_NOCY.format(n=1, x=ex + 5, y=eb + 10), _NOCY.format(n=2, x=ex + 12, y=eb + 10),
+    rect = {"shape": "rect", "size": "1 1.2"}
+    for text in (_NOCY.format(n=1, x=ex + 5, y=eb + 10, **rect), _NOCY.format(n=2, x=ex + 12, y=eb + 10, **rect),
                  _LOGO.format(x=ex + 25, y=eb + 12, lines=lines)):
         t.append(sexpr.parse(text))
     _write(t, out / "nc_raw.kicad_pcb")
-    m = _pcbnew(out, _NC_SCRIPT, (str(out), repr(sx + ss / 2), repr(sy + ss / 2), repr(eb + 12), meta["X"]))
+    # round-pad family (ADR-0007 amendment 1): N1 with two round pads (own-frame pad box NCR_BOX_MM), N2 as above
+    t = sexpr.parse_file(out / "nc_stage.kicad_pcb")
+    for text in (_NOCY.format(n=1, x=ex + 5, y=eb + 10, shape="circle", size="1 1"),
+                 _NOCY.format(n=2, x=ex + 12, y=eb + 10, **rect)):
+        t.append(sexpr.parse(text))
+    _write(t, out / "ncr_raw.kicad_pcb")
+    m = _pcbnew(out, _NC_SCRIPT, (str(out), repr(sx + ss / 2), repr(sy + ss / 2), repr(eb + 12), meta["X"],
+                                  repr(NCR_BOX_MM[0]), repr(NCR_BOX_MM[1]), json.dumps(NCR_GAP_MM)))
     names = NC_CONTROLS + NC_CANARIES
-    for name in ("nc_input",) + names:
+    for name in ("nc_input", "ncr_input") + names + NCR_CONTROLS + NCR_CANARIES:
         shutil.copyfile(out / "reference.kicad_pro", out / f"{name}.kicad_pro")
     cases = {n: out / f"{n}.kicad_pcb" for n in names}
     missing = [n for n, q in cases.items() if not q.exists()]
     if missing or not (out / "nc_input.kicad_pcb").exists():
         raise RuntimeError(f"p0 no-courtyard fixtures missing {missing}")
-    return {"input": out / "nc_input.kicad_pcb", "cases": cases, "meta": m["cases"]}
+    rcases = {n: out / f"{n}.kicad_pcb" for n in NCR_CONTROLS + NCR_CANARIES}
+    missing = [n for n, q in rcases.items() if not q.exists()]
+    if missing or not (out / "ncr_input.kicad_pcb").exists():
+        raise RuntimeError(f"p0 round-pad fixtures missing {missing}")
+    return {"input": out / "nc_input.kicad_pcb", "cases": cases, "meta": m["cases"],
+            "round": {"input": out / "ncr_input.kicad_pcb", "cases": rcases}}

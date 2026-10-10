@@ -4,6 +4,12 @@ description: Machine facts that shape task specs: KiCad version, local routed bo
 metadata:
   type: project
 ---
+Checked 2026-10-09 (REVIEW c193814):
+- Bash refuses a `for b in ...; do ... $b` loop ("simple_expansion") and a `cd <subdir> && jq ...` chain (needs
+  approval). To read several JSON files: one jq call with absolute paths and `input_filename` in the output.
+  The per-board DRC of a builder placement run is runs/builder/<run>/<board>/drc.json (violations[].type,
+  .items[].description).
+
 Checked 2026-10-07:
 - System KiCad 9.0.8 (no AppImage under ~/opt/kicad). 19 routed KiCad 9 demo boards in /usr/share/kicad/demos/ are a
   local, no-network board source (mostly L3+; ecc83-pp has 9 routable nets and 0 DRC errors).
@@ -48,3 +54,7 @@ Checked 2026-10-07:
 
 **Why:** these decided what the first M1 specs could ask for without RFCs.
 **How to apply:** re-check them before specs that depend on KiCad version, zone fills or data hosts. See [[planning-rules]].
+- 2026-10-09: eval/jobs/aa_runs.py job files (runs/referee/e5-aa/job*.json) take a spec and a router_commit per run, so a
+  pending candidate (v20) can ride in the A/A job instead of a job of its own; put its runs last. Planned at PLAN
+  c193814, dry run not yet seen: confirm at REVIEW before reusing. router/place/route_refs.py is hardwired to the
+  references in runs/builder/pl. `python -m eval.placement INPUT PLACED FIXED.json` prints the P0 verdict of one board.

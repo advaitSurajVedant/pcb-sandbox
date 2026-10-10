@@ -145,6 +145,37 @@ def test_pad_box_overlap_at_0_degrees_fails(nc):
     assert _box_pairs(r) == {("N1", "N2"): pytest.approx((w - 1.0) * (h - 0.4), abs=0.01)}
 
 
+@pytest.fixture(scope="module")
+def ncr(fx):
+    """P0 results of the round-pad family (ADR-0007 amendment 1): its own input, N1 and N2 free, no G1."""
+    fam = fx["nc"]["round"]
+    return {n: placement.check(fam["input"], b, fx["fixed"]) for n, b in fam["cases"].items()}
+
+
+def test_round_pads_at_45_degrees_neighbour_in_own_frame_corner_fails(fx, ncr):
+    # amendment 1: the own-frame pad box stays as written. With round pads at 45 degrees its corners reach past the
+    # box merged from the pads in the board frame; a neighbour in such a corner fails although the two board-frame
+    # boxes do not touch (the Photodiode_dethead case of the calibration).
+    m = fx["nc"]["meta"]["ncr_round45_corner"]
+    assert m["board_box_overlap_mm2"] == 0.0 and m["board_box_gap_mm"] == pytest.approx(0.02, abs=0.001)
+    assert m["corner_depth_mm"] == pytest.approx(0.187, abs=0.002)
+    r = ncr["ncr_round45_corner"]
+    assert not r["P0_ok"] and r["parsed"]["ok"] and r["overlap"]["ok"]
+    assert len(r["reasons"]) == 1 and PAD_BOX in r["reasons"][0], r["reasons"]
+    assert _box_pairs(r) == {("N1", "N2"): pytest.approx(m["corner_depth_mm"] ** 2, abs=0.003)}
+
+
+def test_round_pads_at_45_degrees_neighbour_clear_of_the_corner_passes(fx, ncr):
+    # the same pair with N2 0.05 mm beyond the corner's tip: nothing shared, P0 passes
+    m = fx["nc"]["meta"]["ncr_round45_clear"]
+    assert m["board_box_overlap_mm2"] == 0.0 and m["corner_depth_mm"] == pytest.approx(-0.053, abs=0.002)
+    r = ncr["ncr_round45_clear"]
+    assert r["P0_ok"], r["reasons"]
+    assert r["geometry"]["box_overlaps"] == []
+    parts = {q["ref"]: q for q in r["geometry"]["parts"]}
+    assert parts["N1"]["extent"] == "pad box" and parts["N1"]["outside_mm2"] == 0.0
+
+
 def test_keepout_that_allows_footprints_passes(fx, nc):
     # N1 and N2 stand inside the rule area p0-tracks-only, which forbids tracks but not footprints: not a keep-out
     # for P0. The board's footprint keep-out (p0-keepout) is the only one counted.

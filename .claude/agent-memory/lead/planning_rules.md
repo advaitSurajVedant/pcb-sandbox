@@ -4,6 +4,12 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- A cause named in a handoff is a guess until the failing items are read. In REVIEW, before a cause goes into
+  STATUS or a scoring bead, classify the T1 items in the per-board drc.json by kind (pad to pad between two parts,
+  or with a track, via or zone). c193814: the builder's handoff and pcb-3se said "router shorts" for T1 > 0 on 6
+  placed boards; all 39 were a through-hole pad on a surface pad of another part, so the placement was at fault.
+  A P0 pass does not rule that out: the P0 pair check is per side (courtyards), and a through-hole pad has copper
+  on both sides. A placement step's done-when should say "routed T1 = 0", not only "P0 passes".
 - In REVIEW, take step turn counts from registry/tokens.jsonl (subtype, turns), not from handoffs: pcb-eci's
   handoff said ~35 turns, the log said 61 (error_max_turns). Champion rescore beads with an edit to champions.json and
   a notes job need about 60 turns, so budget 40 is too low until pcb-j7g (set_champion.py) lands.
