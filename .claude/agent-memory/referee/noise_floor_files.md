@@ -1,6 +1,6 @@
 ---
 name: noise-floor-files
-description: How the e5 noise floors and the e5 champion bar/reference rows were built (A/A runs, SE formula, generators, evaluator-rule pitfalls) and what to check before publishing either
+description: How the e5 and e6 noise floors and the e5 champion bar/reference rows were built (A/A runs, SE formula, generators noise_e5/noise_e6/rows_e5, evaluator-rule pitfalls, load-beside-a-run check) and what to check before publishing either
 metadata:
   type: project
 ---
@@ -46,3 +46,17 @@ prior art; `git ls-files runs/referee/e5-aa` was empty. Moved to scoreboard/tool
   boards noisy, dropbot-front-panel alone 62 percent of the variance. Bar: dev-v2 0.93022, dev-v1 real 0.92333,
   synthetic 0.99947. Reference (1 run): 0.87260 / 0.89949 / 0.98981.
 - E0 gap (pcb-eur): the suite run keeps no KiCad DRC JSON per board; drc.run has keep_json, unused.
+- e6 floors (pcb-npg step 2, 2026-10-10; 33 tool calls): scoreboard/tools/noise_e6.py does NOT copy noise_e5.py. It
+  loads it as a private module (importlib spec_from_file_location under another name, constants set on that
+  instance, so test_noise_e5 keeps its e5 globals) and adds the evaluator check, error rows with messages
+  (stop_before_step_3), cpu.json timing per board and the BESIDE windows. For the next release or champion: copy
+  noise_e6.py's constants block (RELEASE.., RUN_IDS, RECORD_DIR, JOB, REPORT, BESIDE) or parametrise it; try the
+  same pattern for rows_e5.py in step 3. Run pinned: `python3 runs/referee/pin.py uv run python
+  scoreboard/tools/noise_e6.py --check`.
+- e6 results (v21): dev-v2 real SE 0.002058, floor 0.005145 (the first floor above the 0.005 minimum); run means
+  0.952366 / 0.949653 / 0.950863; 14 noisy, 3 clean flips; NRC2016_usb_sio 42 percent of the variance. dev-v1 real
+  0.982871 and synthetic 1.0, no board moved, floors 0.005. No error row, T0 failure or censored row.
+- "Did load beside a run matter" check: a split "noisy inside the window against outside" only says which boards
+  sit there (the window is a slice of the suite order, the same boards in every run). The fair reading is, on the
+  window's boards, how often each run is the odd one out (run k differs, the other two agree), plus mean T2, wall
+  and CPU seconds per run on those boards. aa1's routing window: 3 / 1 / 3, so run 1 did not stand apart.

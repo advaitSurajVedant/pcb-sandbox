@@ -9,16 +9,16 @@
  "publish-noise-floor-and-bar": {
   "created": "2026-10-10",
   "fail": 0,
-  "last_used": null,
-  "ok": 0,
-  "uses": 0
+  "last_used": "2026-10-10",
+  "ok": 1,
+  "uses": 1
  },
  "review-nothing-scored": {
   "created": "2026-10-10",
   "fail": 0,
   "last_used": "2026-10-10",
-  "ok": 14,
-  "uses": 14
+  "ok": 15,
+  "uses": 15
  },
  "run-hidden-test": {
   "created": "2026-10-08",

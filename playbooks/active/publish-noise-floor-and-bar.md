@@ -19,7 +19,7 @@ verified_by: [pcb-2mc]
 ## Verify
 - [publish-noise-floor-and-bar-8] (+0/-0) Both scripts print "problems": [] and the list of written files; a second run of rows_e5.py rewrites the same bytes.
 - [publish-noise-floor-and-bar-9] (+0/-0) `tools/q uv run pytest -q scoreboard/tests` exits 0 (e5: 41 pass, 1 skip). test_rows_e5.py recomputes the group means from the committed rows and compares them with the noise file to 5 decimals.
-- [publish-noise-floor-and-bar-10] (+0/-0) Read the report before closing: censored rows, boards at or over 300 s, error rows, T0 failures, capped DRC types (is unconnected, short or clearance among them?), each run's load, and the board with most of the variance.
+- [publish-noise-floor-and-bar-10] (+0/-0) Read the report before closing: censored rows, boards at or over 300 s, error rows, T0 failures, capped DRC types (is unconnected, short or clearance among them?), each run's load (per board, not only at the run's start and end: sort the noise file's `.boards[].load1_start_by_run` by `started_by_run`; on 2026-10-10 e6's aa2 had 20 boards started at a 1-minute load above 6, up to 62, with 5-minute values of 1.43 and 1.54 at the run's ends, and the report did not name it), and the board with most of the variance.
 
 ## Pitfalls
 - [publish-noise-floor-and-bar-11] (+0/-0) Do not count T0 failures, clean boards or error rows from raw fields. An evaluator error row has row status "ok" and T0_integrity_ok true, but flags ["error"] and null T1, T2, T3; the evaluator counts it as a T0 failure with T2 = 0. Use eval/compare.board_value and aggregate and check each run against its stored summary aggregate (rows_e5.py does both).

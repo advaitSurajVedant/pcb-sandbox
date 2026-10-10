@@ -44,6 +44,19 @@ KiCad reports no free-part courtyard overlap. The human decides suite size at th
   release's rows (A/A runs, bar, gate rows) stay valid; I put the file count of
   `git diff --stat <release commit> HEAD -- eval/ scoreboard/tools` in the spec. Options get letters and a default
   each, and the request says a bare "accepted" means every default.
+- After the pool split is done, the next no-routing builder measurement in a wait is the frozen router's own
+  stored logs (PLAN c20261010-160200, pcb-j8g): runs/eval/<run>/<suite>/<board>/s0/ has candidate.log (one JSON
+  line: fr_final, reroute, stitch, fallback with batches and end_left_s, total_s), cpu.json (wall_s, cpu_s,
+  load_start, load_end, started, finished) and fr-work/freerouting.log ("finished with state: ... (elapsed: ...)").
+  Read one board in the PLAN and put its numbers in the done-when. The dev-v1 suite's folder is named dev.
+- `ls <suite folder> | wc -l` counts results.jsonl too once the first row exists: board folders = count minus 1.
+- A note that cites a bead I am creating in the same PLAN goes after bd create, never in a parallel call (I wrote
+  a placeholder id into pcb-npg and needed a second note).
+- Load window, pinned or not: compare the per-CPU line of runs/state/load.tsv after the window with the line
+  before, as the mean of each CPU group (job 0-7,16-23 against 8-15,24-31). Both groups up by the same points =
+  not the job's pinned routing. ~/.cache/graphify-rebuild.log lists a rebuild per step commit without times
+  (match entries to commits by file count); a rebuild is only a candidate while other rebuilds show no load.
+  See [[load-beside-verdict-job]].
 - A release step beside a live aa_runs job: the job takes from the main tree only eval/jobs/cpu_wrap.py and
   scoreboard/tools/check_router_pin.py (aa_runs.py lines 13, 34, 113; suites run with cwd = the worktree), so
   other eval/ edits are safe. Split material (suite file, frozen copy, pin, tests before and after) from the
