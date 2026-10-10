@@ -112,13 +112,15 @@ def drop_named_own(board, before: set, run_drc, deadline: float, clock=time.mono
     board = Path(board)
     tree = sexpr.parse_file(board)
     metrics._normalize_uuids(tree)
-    info: dict = {"rounds": 0, "deleted": 0, "own": 0, "by_deadline": False, "checked": True, "s": 0.0, "last": None}
+    info: dict = {"rounds": 0, "deleted": 0, "own": 0, "by_deadline": False, "capped": False,
+                  "checked": True, "emptied": False, "groups": 0, "s": 0.0, "last": None}
     own = {geom.uuid_of(c) for c in geom.copper(tree) if _fp(c) not in before}
     info["own"] = len(own)
     if not own:
         return info
     nets = metrics.item_nets(tree)
     group = own_groups(tree, own, nets)
+    info["groups"] = len(set(group.values()))
     metrics._write(tree, board)
 
     def drop(us: set):
@@ -146,6 +148,9 @@ def drop_named_own(board, before: set, run_drc, deadline: float, clock=time.mono
         gone = {u for u in own if group.get(u) in {group[n] for n in named}}
         own -= gone
         drop(gone)
+        if not own:             # nothing of ours left, and no DRC saw this board: it is the board as at entry
+            info["emptied"] = True
+            info["checked"] = False
     info["s"] = round(clock() - t0, 1)
     return info
 
@@ -270,9 +275,9 @@ def fallback(out, input_board, deadline: float) -> dict:
         last = cl.pop("last")
         info["cleanup"] = cl
         if cl["deleted"]:
-            if cl["checked"] and last is not None:
-                info["after"] = reroute.gate_score(last, last["unconnected"])   # the last DRC saw the final board
-            elif cl.get("emptied"):
+            if cl["emptied"]:
                 info["after"] = info["before"]      # the board as at entry
+            elif cl["checked"] and last is not None:
+                info["after"] = reroute.gate_score(last, last["unconnected"])   # the last DRC saw the final board
     info["end_left_s"] = round(deadline - time.monotonic(), 1)
     return info

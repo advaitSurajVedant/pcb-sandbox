@@ -1,0 +1,37 @@
+{
+ "run_id": "2026-10-10-builder-pcb-3yu-03",
+ "role": "builder",
+ "task": "pcb-3yu",
+ "hypothesis": "If the fallback's cleanup deletes a whole own connection when a DRC error names any of its copper (max 3 DRCs, unchecked own copper removed), then on the 12 dev-v2 boards of v20's error and time-stop rows no routed board needs more than 30 evaluator rounds or more than its pre_cleanup (= v20's) board, with no shorts, no integrity loss and no T2 more than .03 under its pre_fallback board.",
+ "commit": "builder step 2 of cycle 20261010-015057-c1: router/fr_keepout/fallback.py (A1 emptied/checked, A2 capped+groups), tests/test_fallback_cleanup.py, scripts/v21_step2.py, v21_score.py, v21_table.py",
+ "config": {
+  "candidate": "fr-keepout-v21 = v20 (f1ef758) + fallback cleanup v2; registered (version 21, registry/pending.txt)",
+  "route": "evaluator's command (eval/run_suite.py:103), taskset -c 8-15,24-31, 300 s, seed 0, 4 processes at a time, FR_KEEPOUT_KEEP per board",
+  "score": "eval.metrics.tiers with MAX_PRUNE_ROUNDS lifted to 200 (cap lifted) + scripts/prune_loop.py (--max-rounds 200 --max-s 240, origin = pre_fallback) on pre_fallback, pre_cleanup (= v20 side: same Freerouting result and batches) and routed (= v21)",
+  "limit": "v21's batch loop stops CLEAN_DRCS x (drc_est+1) = ~9 s earlier than v20's, so on a time-stopped board pre_cleanup may hold fewer batches than v20 would have. karabas-nano-revB had fallback.added = 0: no pre_cleanup, two boards scored (stopped for time, nothing added).",
+  "a1_a2": "A1: when a drop leaves no own copper, emptied = true, checked = false and fallback.after = fallback.before (unit test). A2: fallback.cleanup always has capped (default false) and groups (own groups at entry; fewer than own = joined connections, grouping unchanged)."
+ },
+ "dataset": "runs/eval/fr-keepout@v20-e5/dev-v2 inputs, 12 boards (s0/input.kicad_pcb)",
+ "seeds": [0],
+ "budget": {"wall_s": 3600, "gpu_h": 0},
+ "used": {"wall_s": 2400, "gpu_h": 0},
+ "outputs": ["runs/builder/v21-step2/table.jsonl", "runs/builder/v21-step2/<board>/{routed.kicad_pcb,candidate.log,run.json,score-*.json,keep/}"],
+ "informational_metrics": {
+  "E1_time": "PASS: no status timeout; wall_s max 264.6 (NRC2016), end_left_s min 10.5 (NRC2016), reserve_s 9.0-9.1 on every board",
+  "E2_rounds": "PASS: routed <= 30 evaluator rounds on all 12 (max 19: dropbot, P8000 18, srambo 12); none needs more than its pre_cleanup",
+  "E3_integrity": "PASS: T0 integrity ok and 0 shorts on all 12 routed boards",
+  "E4_T2": "PASS: no routed T2 below its pre_fallback T2 (worst delta 0.000; 120-channel +.052, mearm +.071, NRC2016 +.193)",
+  "registered": "yes: all four hold",
+  "rounds_routed_vs_pre_cleanup": "fewer on 5 (NRC2016 56->2, mearm 29->2, 4_digit_hex 25->10, 120-channel 12->6, wavegen 7->0); as many on 6 (P8000 18, dropbot 19, srambo 12, bypass 0, cat-trainer 0, Balthazar 0); more on 0; karabas-nano none (no pre_cleanup)",
+  "over_30_rounds": "pre_cleanup: NRC2016 (56 rounds, v20's error board, one dangling segment per round); routed: none",
+  "T2_routed_below_pre_cleanup_gt_.03": "mearm-base ServoPCB .643 -> .571 (-.072): cleanup case named, checked, 2 DRCs, 124 own items deleted (loop on pre_cleanup deletes 103 own + 3 Freerouting); T2 still above pre_fallback .500. NRC2016 .795 -> .771 (-.024, not over the bar; 276 own deleted).",
+  "T2_routed_below_pre_fallback_gt_.03": "none",
+  "T2_routed_above_pre_fallback": "NRC .578->.771, 4_digit .852->.907, mearm .500->.571, 120-ch .474->.526, wavegen .856->.897, bypass .893->1.0, cat-trainer .881->1.0, Balthazar .978->.994, P8000 .934->.936, srambo .788->.803, dropbot .761=.761, karabas .873=.873",
+  "controls": "bypass_crossmix and cat-trainer (v20 gains): cleanup deleted 0 own items, routed T2 1.0 = pre_cleanup",
+  "cleanup_cases": "all 11 boards with added>0 ended checked (none by_deadline, none capped); rounds 1-2 DRCs; emptied false",
+  "freerouting_chain": "dropbot, P8000, srambo: pre_cleanup loop deletes 163/104/41 Freerouting items vs 17/81/3 own at 19/18/12 rounds, same as pre_fallback: the chain is Freerouting's copper, outside this cleanup (not widened)",
+  "own_items_the_loop_still_deletes_after_cleanup": "P8000 and dropbot: the cleanup's DRCs named no/few of the own items the evaluator's loop later deletes (cascade from deleted Freerouting items); not examined further",
+  "note": "informational only: one run per board, no Referee score; Referee numbers for v20 are another procedure and not evidence"
+ },
+ "status": "done"
+}
