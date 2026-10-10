@@ -19,3 +19,20 @@ to the contract. The release request for the placement scorer must list it, so t
 - Numbers to carry into the release request (139 references): current draft 55 pass; with both readings 61 expected,
   to be measured in pcb-n03 step 1b, each with a fixture (a logo under a free part passes; two parts at 45 degrees
   side by side pass and the same two overlapping fail).
+
+## Amendment 1 (2026-10-09, REVIEW c20261009-183703): measured in step 1b, reading kept
+Report section "Step 1b" (informational, draft scorer): 59 of 139 pass, not 61 (5 fail -> pass, 1 pass -> fail).
+- Kept: the own-frame pad box as written above. eval/placement.py does not change for this.
+- Corrected: the own-frame box is not looser on every board. With round pads on a part at 45 degrees its corners
+  reach outside the box merged from the pads in the board frame. So Photodiode_dethead now fails (0.034 mm2) and
+  the HIDIRT addon still fails (a new pair, 0.062 mm2). "0 of 9 pairs" above covered only the pairs that failed
+  by the board-frame box. The pad-box rule now rejects 18 KiCad-clean references, not 16.
+- Not taken: the own-frame box cut to the board-frame box (61 pass, +6 and -0; runs/referee/p0cal/whatif_1b.py).
+  Why not: the extent depends on the angle again, the shape is no longer a box as section 3 says, and its only
+  support is that it gives the count we expected. It loosens P0 beyond the text, which is the human's choice: the
+  release request lists it as an option with both counts (59 and 61) and the two boards.
+- No effect on the suite: neither board is in place-v1, and its 36 references pass under both readings.
+- Fixture to add: a part with round pads at 45 degrees fails against a neighbour that sits in the corner of its
+  own-frame box and outside its board-frame box.
+- For a placer: a part without courtyard at an angle that is not a multiple of 90 degrees takes the oriented
+  rectangle. The box merged from its pads in the board frame misses the corners.

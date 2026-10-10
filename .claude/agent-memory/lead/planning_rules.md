@@ -297,3 +297,11 @@ metadata:
   the human; read the suite-building rules first (PCB_END_TO_END section 4 item 3 fixes no-pad footprints).
 - Suite selection rules need a "has work to do" clause: a board with 0 free parts passed every place-v1 check
   (c181750, usb_hub). Size the suite with a reserve above the minimum, since later checks only drop boards.
+- A changed scorer rule can add fails as well as remove them: evidence taken only from the items that failed
+  under the old rule cannot show new fails (c183703, ADR-0007: 61 pass expected, 59 measured; the own-frame pad
+  box is stricter at the corners of a part with round pads at 45 degrees). **How to apply:** write "expected N,
+  to be measured", never "a flip the other way is a bug", and never pick a reading because it gives N: keep the
+  reading closest to the rule text and carry the looser one to the human with both counts.
+- A lead reading that changes the scorer's geometry gets a matching line in the open builder spec in the same
+  PLAN (c183703: the placer kept the board-frame pad box, pcb_ops.py, while the scorer moved to the own-frame
+  box). Once the scorer is stable the builder runs it on its own output (informational) before any routing job.
