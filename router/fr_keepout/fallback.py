@@ -11,7 +11,9 @@ bms-c1 a refill + DRC per pair left time for 2 pairs of 57.
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -70,38 +72,94 @@ def copper_fps(board) -> set:
     return {_fp(c) for c in geom.copper(sexpr.parse_file(board))}
 
 
-def drop_named_own(board, before: set, run_drc, deadline: float, clock=time.monotonic, est_s: float = 10.0) -> dict:
+CLEAN_DRCS = 3      # DRC rounds the cleanup may run; the batch loop leaves time for all of them
+
+
+def own_groups(tree, own: set, nets: dict) -> dict:
+    """uuid -> group id for the fallback's own copper: items of one net that share an endpoint are one connection."""
+    items = {geom.uuid_of(c): c for c in geom.copper(tree) if geom.uuid_of(c) in own}
+    parent = {u: u for u in items}
+
+    def find(u):
+        while parent[u] != u:
+            parent[u] = parent[parent[u]]
+            u = parent[u]
+        return u
+
+    seen: dict = {}
+    for u, c in items.items():
+        for x, y in geom.copper_points(c):
+            k = (nets.get(u, ""), round(x, 3), round(y, 3))
+            if k in seen:
+                parent[find(u)] = find(seen[k])
+            else:
+                seen[k] = u
+    return {u: find(u) for u in items}
+
+
+def drop_named_own(board, before: set, run_drc, deadline: float, clock=time.monotonic, est_s: float = 10.0,
+                   max_drc: int = CLEAN_DRCS) -> dict:
     """v21 (pcb-3yu): the evaluator deletes every copper item a DRC error names and repeats (a dangling stub names its
-    neighbour, one item per round; NRC2016_usb_sio needed 69 rounds against a cap of 30). Delete here the fallback's
-    own copper (fingerprint not in `before`) that an error names, DRC again, until none is named. Its legal
-    connections stay. When the deadline comes first, delete all its copper on the nets still named.
-    run_drc(path) -> KiCad report dict. Edits `board` in place; returns info."""
+    neighbour, one item per round; NRC2016_usb_sio needed 69 rounds against a cap of 30). Here the fallback's own
+    copper (fingerprint not in `before`) is grouped into connections (items of a net that share an endpoint); when an
+    error names any item of a group, the whole group goes at once, so a chain ends in one round. Its legal
+    connections stay. At most `max_drc` DRCs run, each only if clock() + est_s <= deadline. The result is checked:
+    the last DRC names none of the own copper left. When the time or the rounds run out first, ALL own copper that no
+    clean DRC covered is removed (the board as at entry in the worst case) and by_deadline says so.
+    run_drc(path) -> full drc.run result (a dict with "report") or a bare report. Edits `board` in place.
+    Info: rounds (DRCs run), deleted, own, by_deadline, checked, s, last (the last DRC result, or None)."""
+    t0 = clock()
     board = Path(board)
     tree = sexpr.parse_file(board)
     metrics._normalize_uuids(tree)
-    info = {"rounds": 0, "deleted": 0, "own": 0, "by_deadline": False}
+    info: dict = {"rounds": 0, "deleted": 0, "own": 0, "by_deadline": False, "checked": True, "s": 0.0, "last": None}
     own = {geom.uuid_of(c) for c in geom.copper(tree) if _fp(c) not in before}
     info["own"] = len(own)
     if not own:
         return info
     nets = metrics.item_nets(tree)
+    group = own_groups(tree, own, nets)
     metrics._write(tree, board)
-    while True:
-        named = metrics._bad_uuids(run_drc(board)) & own
+
+    def drop(us: set):
+        tree[:] = [c for c in tree if not (sexpr.head(c) in geom.COPPER_KINDS and geom.uuid_of(c) in us)]
+        metrics._write(tree, board)
+        info["deleted"] += len(us)
+
+    while own:
+        if info["rounds"] >= max_drc or clock() + est_s > deadline:
+            info["by_deadline" if info["rounds"] < max_drc else "capped"] = True
+            info["checked"] = False
+            drop(own)           # no DRC covers what is left: hand over none of it
+            own = set()
+            info["emptied"] = True
+            break
+        t1 = clock()
+        res = run_drc(board)
+        est_s = max(est_s * 0.5, clock() - t1)
+        info["rounds"] += 1
+        info["last"] = res
+        rep = res.get("report", res)
+        named = metrics._bad_uuids(rep) & own
         if not named:
             break
-        if clock() + est_s > deadline:
-            bad_nets = {nets.get(u, "") for u in named}
-            named = {u for u in own if nets.get(u, "") in bad_nets}
-            info["by_deadline"] = True
-        tree[:] = [c for c in tree if not (sexpr.head(c) in geom.COPPER_KINDS and geom.uuid_of(c) in named)]
-        own -= named
-        info["deleted"] += len(named)
-        info["rounds"] += 1
-        metrics._write(tree, board)
-        if info["by_deadline"]:
-            break
+        gone = {u for u in own if group.get(u) in {group[n] for n in named}}
+        own -= gone
+        drop(gone)
+    info["s"] = round(clock() - t0, 1)
     return info
+
+
+def _keep(board: Path, dst: Path):
+    """FR_KEEPOUT_KEEP evidence copy (board and .kicad_pro); never fails the run."""
+    try:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(board, dst)
+        pro = board.with_suffix(".kicad_pro")
+        if pro.exists():
+            shutil.copyfile(pro, dst.with_suffix(".kicad_pro"))
+    except OSError:
+        pass
 
 
 def fallback(out, input_board, deadline: float) -> dict:
@@ -112,6 +170,9 @@ def fallback(out, input_board, deadline: float) -> dict:
     info: dict = {"tried": 0, "added": 0, "batches": [], "routed_fail": 0}
     minima = keepout.board_minima(input_board.with_suffix(".kicad_pro"))
     before_fps = copper_fps(out)
+    keep = os.environ.get("FR_KEEPOUT_KEEP")
+    if keep:
+        _keep(out, Path(keep) / "pre_fallback.kicad_pcb")
     r = drc.run(out, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
     best = reroute.gate_score(r, r["unconnected"])
     info["before"] = best
@@ -125,6 +186,10 @@ def fallback(out, input_board, deadline: float) -> dict:
         if out.with_suffix(".kicad_pro").exists():
             p.with_suffix(".kicad_pro").write_bytes(out.with_suffix(".kicad_pro").read_bytes())
     eval_s = [max(10.0, 1.3 * info["drc0_s"] + 4)]   # refill + DRC estimate, updated from the first evaluation
+    drc_est = max(2.0, 1.3 * info["drc0_s"] + 1.0)  # one DRC in the cleanup (no refill)
+    # reserve for the cleanup: CLEAN_DRCS DRCs plus a rewrite each; the batch loop works to `end`, not `deadline`
+    end = deadline - CLEAN_DRCS * (drc_est + 1.0)
+    info["reserve_s"] = round(deadline - end, 1)
     state: dict = {"stop": False}
 
     def route_pair(src: Path, dst: Path, net, ua, ub, cap) -> dict:
@@ -141,7 +206,7 @@ def fallback(out, input_board, deadline: float) -> dict:
         """Chain the A* over `sub` starting from `out` into cand; refill; score."""
         src, routed = out, 0
         for net, ua, ub in sub:
-            left = deadline - time.monotonic() - eval_s[0]
+            left = end - time.monotonic() - eval_s[0]
             if left < 4:
                 state["stop"] = True
                 break
@@ -168,7 +233,7 @@ def fallback(out, input_board, deadline: float) -> dict:
         cand.replace(out)
 
     while todo and info["tried"] < MAX_TRIES and not state["stop"]:
-        if deadline - time.monotonic() < MIN_S:
+        if end - time.monotonic() < MIN_S:
             info["stopped"] = "time"
             break
         batch = []
@@ -196,10 +261,18 @@ def fallback(out, input_board, deadline: float) -> dict:
         p.with_suffix(".kicad_prl").unlink(missing_ok=True)
     info["after"] = best
     if info["added"]:
+        if keep:
+            _keep(out, Path(keep) / "pre_cleanup.kicad_pcb")
+
         def run_drc(path):
-            return drc.run(path, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)["report"]
-        info["cleanup"] = drop_named_own(out, before_fps, run_drc, deadline, est_s=eval_s[0])
-        if info["cleanup"]["deleted"]:
-            r3 = drc.run(out, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
-            info["after"] = reroute.gate_score(r3, r3["unconnected"])
+            return drc.run(path, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
+        cl = drop_named_own(out, before_fps, run_drc, deadline, est_s=drc_est)
+        last = cl.pop("last")
+        info["cleanup"] = cl
+        if cl["deleted"]:
+            if cl["checked"] and last is not None:
+                info["after"] = reroute.gate_score(last, last["unconnected"])   # the last DRC saw the final board
+            elif cl.get("emptied"):
+                info["after"] = info["before"]      # the board as at entry
+    info["end_left_s"] = round(deadline - time.monotonic(), 1)
     return info

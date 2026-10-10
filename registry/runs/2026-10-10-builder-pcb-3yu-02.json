@@ -1,0 +1,36 @@
+{
+ "run_id": "2026-10-10-builder-pcb-3yu-02",
+ "role": "builder",
+ "task": "pcb-3yu",
+ "hypothesis": "If the fallback's cleanup deletes a whole own connection when an error names any of its copper, and the batch loop reserves time for 3 cleanup DRCs, the cleanup ends in at most 3 DRC rounds whatever the chain length and hands over only DRC-checked copper (step 1b: code and unit tests only, no routing).",
+ "commit": "builder step 1b of cycle 20261010-012331-c1 (router/fr_keepout/fallback.py, scripts/fallback_time.py, tests/test_fallback_cleanup.py)",
+ "config": {
+  "candidate": "fr-keepout-v21 = v20 (f1ef758) + fallback cleanup v2; version not bumped, not in registry/pending.txt",
+  "inner_router": "not run (no Freerouting, no gridroute, no DRC on boards)",
+  "cleanup_form": "own copper (fingerprint not in the board at entry) is grouped into connections: items of one net sharing an endpoint (3 dp). An error naming any item deletes the whole group in one step. At most CLEAN_DRCS=3 DRCs; each starts only if clock + est <= deadline (est = max(est/2, last measured DRC)). Clean DRC = checked, copper handed over. Time or DRC cap reached first: ALL own copper not covered by a clean DRC is deleted (worst case the board as at entry), no DRC run; by_deadline (time) or capped (3 DRCs used) says which; checked=false.",
+  "reserve_formula": "drc_est = max(2, 1.3*drc0_s + 1); reserve_s = 3*(drc_est + 1); the batch loop and every A* run to end = deadline - reserve_s (logged fallback.reserve_s). The extra DRC after the cleanup is gone: fallback.after comes from the cleanup's last (clean) DRC, or equals fallback.before when all own copper was removed.",
+  "switch": "FR_KEEPOUT_KEEP=<folder>: copies board (+ .kicad_pro) at fallback entry to <folder>/pre_fallback.kicad_pcb and after the batch loop, before the cleanup, to <folder>/pre_cleanup.kicad_pcb (only when added>0). Unset: no effect.",
+  "log_fields": "fallback.cleanup {rounds (DRCs run), deleted, own, by_deadline, capped?, checked, emptied?, s}; fallback.reserve_s; fallback.end_left_s (negative = late)"
+ },
+ "dataset": "results.jsonl of runs/eval/fr-keepout@v20-e5/dev-v2 (56 boards), read only; unit tests with a fake DRC and fake clock",
+ "seeds": [0],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 60, "gpu_h": 0},
+ "outputs": [
+  "scripts/fallback_time.py",
+  "runs/builder/v21-nrc/fallback-time.jsonl",
+  "router/fr_keepout/fallback.py",
+  "tests/test_fallback_cleanup.py"
+ ],
+ "informational_metrics": {
+  "item1_boards_with_fallback_added": 24,
+  "item1_stopped_for_time": 6,
+  "item1_runtime_past_260s": 7,
+  "item1_max_drc0_s": 0.7,
+  "item1_max_T5_runtime_s": 273.7,
+  "tests": "tests/test_fallback_cleanup.py + tests/test_fallback.py: 10 passed (40-item chain: 2 DRCs; legal connection stays; no DRC started after the deadline; entry copper never deleted; 3-DRC cap removes unchecked)",
+  "not_measured": "no routing ran: the cleanup's effect on any board (T2, deleted connections, wall time) is unknown. drc0_s is rounded to 0.1 s and small on these boards, so the 3-DRC reserve is about 9 s there; on large boards it scales with drc0_s."
+ },
+ "status": "done",
+ "outcome": "Step 1b done, informational: cleanup ends in at most 3 DRC rounds by construction (unit-tested), hands over checked copper only, has its time reserved. 6 of 24 fallback boards stopped for time and 7 ended past 260 s under v20. Step 2 (routing) waits for GATE OPEN."
+}

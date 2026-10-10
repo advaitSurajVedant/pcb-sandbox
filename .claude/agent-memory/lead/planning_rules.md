@@ -4,6 +4,22 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- Best rule after a release or suite change: the champion's A/A bar IS the line's first scored version there, so
+  the line's best = the champion and the candidate is judged against it. Write that in the ledger row at the PLAN
+  that asks for the bar (c012331 REVIEW: the row said "v20's e5 score is its best" for a day while pcb-wfb's spec
+  fixed line_gain against the v16 bar; I had to choose the reading after v20's numbers were in, and said so).
+  **Why:** a reading chosen after the numbers looks like picking the result. **How to apply:** ledger row and
+  scoring spec say the same reference before any candidate row is read.
+- "Arithmetic without board X" asked before a re-run: name the class, not the board ("every board with an
+  evaluator error row in either run"). c012331: I named NRC2016; the error moved to 4_digit in the re-run and the
+  Referee had to add the second variant after seeing the numbers.
+- An evaluator error row can move between runs of one candidate. Read prune_rounds over ALL rows of the candidate
+  (tiers.detail.prune_rounds; 20 or more = near the cap of 30), not only the row that failed.
+- A cleanup loop with a DRC cap: trace what happens after the last allowed DRC (pcb-3yu 1b: the 3rd DRC's drop is
+  followed by deleting ALL remaining own copper). A fix step's done-when counts the boards that take that path.
+- methods.md is over 450 lines (a whole Read costs about 30k tokens and is cut at 263 lines). Read limit 70 (table,
+  History, newest fr-keepout note), then rg -n "^### " and Read the one section needed. Put each new note FIRST
+  in its section. Keep the table's "next" cell to the path ahead, never "earlier text".
 - A no-routing fix step on a stage of the router needs the board at that stage's ENTRY; check in PLAN that the
   run kept it (c005157 REVIEW: pcb-3yu step 1 had only the final board, so fallback copper against Freerouting
   copper could not be split per item, and its "after" numbers came from an over-wide set that equals the

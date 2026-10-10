@@ -41,7 +41,7 @@ def test_own_named_deleted_old_and_legal_stay(tmp_path):
 
     info = fallback.drop_named_own(b, before, fake_drc(bad), deadline=1e18)
     assert names(b) == {"old-1", "own-ok"}
-    assert info["deleted"] == 2 and info["rounds"] == 2 and not info["by_deadline"]
+    assert info["deleted"] == 2 and info["rounds"] == 3 and info["checked"] and not info["by_deadline"]
 
 
 def test_nothing_own_is_untouched(tmp_path):
@@ -50,10 +50,48 @@ def test_nothing_own_is_untouched(tmp_path):
     assert info["own"] == 0 and names(b) == {"a"}
 
 
-def test_deadline_drops_all_own_on_named_nets(tmp_path):
+def test_deadline_drops_all_own_unchecked(tmp_path):
     b = board(tmp_path / "b.kicad_pcb", [seg("old", 0, 1)])
     before = fallback.copper_fps(b)
     board(b, [seg("old", 0, 1), seg("a1", 2, 3, net=1), seg("a2", 4, 5, net=1), seg("b1", 6, 7, net=2)])
-    info = fallback.drop_named_own(b, before, fake_drc(lambda p: {"a1"} & p), deadline=0.0)
-    assert names(b) == {"old", "b1"}
-    assert info["by_deadline"] and info["deleted"] == 2
+    calls = []
+
+    def run(p):
+        calls.append(1)
+        return {"violations": []}
+
+    info = fallback.drop_named_own(b, before, run, deadline=0.0, clock=lambda: 0.0, est_s=1.0)
+    assert not calls                      # no DRC is started that would end after the deadline
+    assert names(b) == {"old"}            # unchecked copper is gone, entry copper stays
+    assert info["by_deadline"] and not info["checked"] and info["deleted"] == 3
+
+
+def test_chain_of_40_ends_in_at_most_3_rounds(tmp_path):
+    b = board(tmp_path / "b.kicad_pcb", [seg("old", 100, 101)])
+    before = fallback.copper_fps(b)
+    chain = [seg(f"c{i}", i, i + 1) for i in range(40)]            # one connection: items share endpoints
+    legal = [seg("legal-1", 200, 201, net=2), seg("legal-2", 201, 202, net=2)]
+    board(b, [seg("old", 100, 101)] + chain + legal)
+
+    def bad(p):                            # each DRC names one end item of what is left of the chain
+        left = sorted((u for u in p if u.startswith("c")), key=lambda u: int(u[1:]))
+        return {left[-1]} if left else set()
+
+    info = fallback.drop_named_own(b, before, fake_drc(bad), deadline=1e18)
+    assert info["rounds"] <= 3 and info["checked"] and not info["by_deadline"]
+    assert names(b) == {"old", "legal-1", "legal-2"}
+    assert info["deleted"] == 40
+
+
+def test_rounds_exhausted_removes_unchecked(tmp_path):
+    b = board(tmp_path / "b.kicad_pcb", [seg("old", 100, 101)])
+    before = fallback.copper_fps(b)
+    board(b, [seg("old", 100, 101)] + [seg(f"s{i}", 10 * i, 10 * i + 1) for i in range(6)])
+
+    def bad(p):                            # separate connections, one named per DRC: cannot finish in 3 DRCs
+        left = sorted(u for u in p if u.startswith("s"))
+        return {left[0]} if left else set()
+
+    info = fallback.drop_named_own(b, before, fake_drc(bad), deadline=1e18)
+    assert info["rounds"] == 3 and info["capped"] and not info["checked"]
+    assert names(b) == {"old"}
