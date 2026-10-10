@@ -22,6 +22,18 @@ KiCad reports no free-part courtyard overlap. The human decides suite size at th
 - Join two jsonl files by board in one jq: `jq -c -s 'group_by(.board) | map(add) | ...' a.jsonl b.jsonl`.
 - p0.jsonl is the builder's script, not the scorer (eval/placement.py check gives box_overlaps pairs with mm2):
   the spec asks for the scorer's check and has a class "scorer says ok".
+- Classes over a check's output: read the check's emit condition (the `if` above the append) in the same PLAN.
+  My class c (a courtyard on both parts) could never occur: eval/placement.py:330 skips those pairs (KiCad's DRC
+  compares them), so the builder's "class c: 0" was no finding and the REVIEW had to say so. I had cited lines
+  337 and 384 from the docstring and not read 330. Split what the emitter does emit instead (here: one part
+  without a courtyard, 142 pairs, or both, 83 pairs).
+- The REVIEW of that step: one `jq -s` over rows.jsonl recomputes every count of the note (pairs sit under
+  .pairs[] with .pa and .pb: fixed, courtyard, source); a count that fits an older one (21 minus 3 = ADR-0007's
+  18) is the same number, not the same set.
+- A Referee material step that adds files no spec ordered (a rebuild script, a guard): not an incident inside
+  eval/; list them under Risks and make them an option of the request. Tests beside a live job, with no load from
+  me: the Referee's tools/q logs under runs/logs/<date>-<time>-python3-*.log hold the dot lines (count the items,
+  look for F or E).
 - A release step beside a live aa_runs job: the job takes from the main tree only eval/jobs/cpu_wrap.py and
   scoreboard/tools/check_router_pin.py (aa_runs.py lines 13, 34, 113; suites run with cwd = the worktree), so
   other eval/ edits are safe. Split material (suite file, frozen copy, pin, tests before and after) from the
