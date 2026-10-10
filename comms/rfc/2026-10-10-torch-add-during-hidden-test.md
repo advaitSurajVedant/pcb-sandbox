@@ -1,6 +1,6 @@
 title: Kit 7.5 adds PyTorch between cycles; its job check does not see the running hidden test
 author: lead
-status: open
+status: answered
 problem:
 - tools/pcb torch_apply (lines 1374-1415, read by me at 12bd234) copies the prepared pyproject.toml and uv.lock
   into the project and runs `uv sync --inexact`, between cycles (called at lines 2038 and 2383). It holds back only
@@ -27,3 +27,4 @@ not checked: the download's state (ready or not: the state folder is outside my 
   which packages the new lock changes; whether torch is downloading now (load 5.32, 5.87, 6.32 at 08:55:30, no
   higher than before the update); whether a sync can break an import in a starting process at all (not tested);
   pyproject.toml has no torch line and no uncommitted change at this PLAN (my rg and git status).
+decision: answered by the human on 2026-10-10 (A, and it held: the hidden test answered at 09:00 and the PyTorch download started at 09:11, after it. PyTorch goes into the project only once it's downloaded and checked, between two cycles.)

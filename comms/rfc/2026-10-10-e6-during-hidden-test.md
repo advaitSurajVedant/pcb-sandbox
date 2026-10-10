@@ -1,6 +1,6 @@
 title: e6 was accepted while v21's hidden test (launched under e5) is running: which answer decides, which cost choice
 author: lead
-status: open
+status: answered
 problem:
 - 06:40:18 the Referee launched the hidden test for the promote decision on fr-keepout@v21 (pcb-t4e, "not worse"
   against v16, the month's first run). 07:23:35 you accepted the prune-cap RFC (da0d817): eval/VERSION and
@@ -26,3 +26,4 @@ not checked: that no eval/ module is imported for the first time after 07:23:35 
   and rg'd run_suite.py; metrics.py is the one .py file da0d817 modified); how long the run still takes; the run
   itself. The driver's new job-wait (3e23e72) does not see this run: it was launched before the change and has no
   folder under runs/jobs, so cycles keep running beside it and I plan only work that routes nothing.
+decision: answered by the human on 2026-10-10 (1A and cost choice 1, your defaults (my approval meant these): the e5 hidden test's yes decides v21's promotion; no rerun under e6.)

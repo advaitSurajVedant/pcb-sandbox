@@ -1,0 +1,2090 @@
+{
+ "id": "place-v1-reference-v21-e6",
+ "status": "informational (place-v1 is not released: no noise floor, no line_gain, no hidden test)",
+ "bead": "pcb-6wn step 1",
+ "suite": "place-v1",
+ "manifest_sha256": "d8931d1c99548deb98cbb59f65ace1d5f8008f8c4f1a3e556ce6c3c95a854f9f",
+ "manifest_last_commit": "22d093f",
+ "sha256sums_check": "175 of 175 lines OK (sha256sum -c --quiet, exit 0, from data/boards/placement)",
+ "source": "reference",
+ "inner_router": {
+  "name": "router@f5d8428",
+  "commit": "f5d8428",
+  "eval_commit": "cce1b7c",
+  "budget_s": 300.0,
+  "seed": 0,
+  "command": [
+   "uv",
+   "run",
+   "python",
+   "-m",
+   "router.fr_keepout",
+   "{input}",
+   "{output}",
+   "{budget_s}",
+   "{seed}"
+  ]
+ },
+ "router_tree": "runs/eval/_trees/f5d84280d102-eval-cce1b7cd7646",
+ "scoring_tree": {
+  "head": "82570db",
+  "scorer": "e6-draft",
+  "eval_diff_vs_cce1b7c": [
+   "eval/RELEASES | 1 +",
+   " 1 file changed, 1 insertion(+)"
+  ]
+ },
+ "check": "pass = P0 ok, T0 ok, T1 0, T2 = 1.0, router status ok inside 300 s; fixed in the bead before any row was read",
+ "totals_first_run": {
+  "n": 35,
+  "P0_fails": 0,
+  "T0_fails": 0,
+  "T1_above_0": 0,
+  "mean_T2": 0.999775,
+  "T2_eq_1": 34,
+  "T3_eq_0": 23,
+  "clean": 22,
+  "censored": [],
+  "router_s_total": 1049.0,
+  "router_s_max": [
+   "74Logic_SA_ADC_SA-ADC",
+   238.232
+  ],
+  "near_cap_within_30s": [],
+  "rows_evaluator": [
+   "e6"
+  ],
+  "max_load1_at_row": 6.4,
+  "e0_router_log_and_routed_drc": 35
+ },
+ "classes": {
+  "pass": [
+   "1-Wire-Wing-pcb_1-Wire_Wing",
+   "16x12-bits-I2C_I2C_Servo",
+   "74Logic_SA_ADC_SA-ADC",
+   "APC_AtariPunkConsole",
+   "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+   "Amiga-A1012-PCB_Amiga-A1012",
+   "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+   "AzizLight_AzizLight",
+   "Biscay_Blueeye_sipm-comp",
+   "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+   "HellScribe_HellScribe",
+   "IGN01A_IGN01A",
+   "Open-Source-Power-Supply_PowerSupply_PCB",
+   "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
+   "PWRmeter_PWMeter",
+   "Phased-Array-Microphone-using-FPGA_SateliteMicrophone",
+   "QRPCard_QRPCard",
+   "RX5808_diversityModule",
+   "SynthDrumTrigger_Synth_Drum_Trigger",
+   "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2",
+   "WordClock_v2.0_WordClock_v2",
+   "a123-battery-integration_BCM",
+   "basic_esp_board_basic_esp_board",
+   "boards_shift-register-demo-v2",
+   "boatcontrol_NonLatchingNO30A",
+   "cat-trainer_teensy_base_pcb",
+   "kitspace_aquarius",
+   "kitspace_led_driver",
+   "led_array_atmega8_led_array",
+   "motor-3xdrv8833-hw_ver1",
+   "one-shift-register_one-shift-register",
+   "ozinverter_ozinverterkicad",
+   "rgb-led_rgb-led-v2",
+   "two-daisy-chained-shift-registers_two-shift-registers"
+  ],
+  "dropped": [
+   "anima_MotorDrive"
+  ]
+ },
+ "kept": {
+  "n": 34,
+  "pass": 34,
+  "one_of_two": 0
+ },
+ "dropped": [
+  {
+   "board": "anima_MotorDrive",
+   "tier": "T2"
+  }
+ ],
+ "error_rows": 0,
+ "kept_totals_first_run": {
+  "n": 34,
+  "mean_T2": 1.0,
+  "clean": 22,
+  "T3_eq_0": 22
+ },
+ "not_clean_boards_by_t3_kind": {
+  "by_type.courtyards_overlap": [
+   "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2"
+  ],
+  "by_type.malformed_courtyard": [
+   "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+   "basic_esp_board_basic_esp_board"
+  ],
+  "by_type.solder_mask_bridge": [
+   "1-Wire-Wing-pcb_1-Wire_Wing",
+   "16x12-bits-I2C_I2C_Servo",
+   "74Logic_SA_ADC_SA-ADC",
+   "Open-Source-Power-Supply_PowerSupply_PCB",
+   "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
+   "Phased-Array-Microphone-using-FPGA_SateliteMicrophone",
+   "RX5808_diversityModule",
+   "motor-3xdrv8833-hw_ver1"
+  ],
+  "by_type.track_dangling": [
+   "cat-trainer_teensy_base_pcb"
+  ],
+  "courtyards_overlap.fixed_fixed": [
+   "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2"
+  ]
+ },
+ "capped_types": {
+  "Open-Source-Power-Supply_PowerSupply_PCB": [
+   "silk_over_copper"
+  ],
+  "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V": [
+   "silk_over_copper"
+  ],
+  "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2": [
+   "silk_over_copper"
+  ],
+  "led_array_atmega8_led_array": [
+   "silk_over_copper"
+  ],
+  "motor-3xdrv8833-hw_ver1": [
+   "silk_over_copper"
+  ],
+  "ozinverter_ozinverterkicad": [
+   "silk_over_copper"
+  ]
+ },
+ "re_run": {
+  "id": "place-v1-reference-v21-e6-rr",
+  "boards": [
+   "anima_MotorDrive"
+  ]
+ },
+ "beside": {
+  "aa_job": "e6-aa-j1-20261010-094152",
+  "aa_cpus": "0-7,16-23",
+  "my_cpus": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "jobs": 4,
+  "cpu_busy_before": {
+   "0-7,16-23": {
+    "mean_busy": 0.084,
+    "cpus_over_50pct": 1
+   },
+   "8-15,24-31": {
+    "mean_busy": 0.012,
+    "cpus_over_50pct": 0
+   }
+  },
+  "batches": [
+   {
+    "start": "10:30:54",
+    "end": "10:31:04",
+    "boards": 1,
+    "run": "place-v1-reference-v21-e6"
+   },
+   {
+    "start": "10:31:31",
+    "end": "10:31:57",
+    "boards": 5,
+    "run": "place-v1-reference-v21-e6"
+   },
+   {
+    "start": "10:32:04",
+    "end": "10:33:08",
+    "boards": 6,
+    "run": "place-v1-reference-v21-e6"
+   },
+   {
+    "start": "10:33:11",
+    "end": "10:34:54",
+    "boards": 6,
+    "run": "place-v1-reference-v21-e6"
+   },
+   {
+    "start": "10:34:57",
+    "end": "10:35:38",
+    "boards": 6,
+    "run": "place-v1-reference-v21-e6"
+   },
+   {
+    "start": "10:35:41",
+    "end": "10:39:43",
+    "boards": 6,
+    "run": "place-v1-reference-v21-e6"
+   },
+   {
+    "start": "10:39:45",
+    "end": "10:40:40",
+    "boards": 5,
+    "run": "place-v1-reference-v21-e6"
+   },
+   {
+    "start": "10:40:49",
+    "end": "10:41:41",
+    "boards": 1,
+    "run": "place-v1-reference-v21-e6-rr"
+   }
+  ]
+ },
+ "boards": {
+  "1-Wire-Wing-pcb_1-Wire_Wing": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 11,
+   "clean": false,
+   "router_status": "ok",
+   "router_s": 61.894,
+   "t3_kinds": {
+    "by_type": {
+     "solder_mask_bridge": 11
+    },
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 48,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    5.2,
+    3.39,
+    2.89
+   ],
+   "affinity": [
+    8,
+    9,
+    24,
+    25
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "16x12-bits-I2C_I2C_Servo": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 26,
+   "clean": false,
+   "router_status": "ok",
+   "router_s": 16.003,
+   "t3_kinds": {
+    "by_type": {
+     "solder_mask_bridge": 26
+    },
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 112,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    4.49,
+    3.86,
+    3.14
+   ],
+   "affinity": [
+    8,
+    9,
+    24,
+    25
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "74Logic_SA_ADC_SA-ADC": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 96,
+   "clean": false,
+   "router_status": "ok",
+   "router_s": 238.232,
+   "t3_kinds": {
+    "by_type": {
+     "solder_mask_bridge": 96
+    },
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 448,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    3.6,
+    3.92,
+    3.37
+   ],
+   "affinity": [
+    8,
+    9,
+    24,
+    25
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "APC_AtariPunkConsole": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 7.679,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 52,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    1.91,
+    2.44,
+    2.57
+   ],
+   "affinity": [
+    8,
+    9,
+    24,
+    25
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "AVR-ISP_level-shifter_AVR-ISP_level-shifter": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 21.787,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 66,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    4.53,
+    3.88,
+    3.15
+   ],
+   "affinity": [
+    10,
+    11,
+    26,
+    27
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "Amiga-A1012-PCB_Amiga-A1012": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 37.8,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 97,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    5.67,
+    3.82,
+    3.06
+   ],
+   "affinity": [
+    8,
+    9,
+    24,
+    25
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 9.27,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 72,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    1.91,
+    2.44,
+    2.57
+   ],
+   "affinity": [
+    10,
+    11,
+    26,
+    27
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "AzizLight_AzizLight": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 13.895,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 102,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    5.11,
+    4.24,
+    3.48
+   ],
+   "affinity": [
+    8,
+    9,
+    24,
+    25
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "Biscay_Blueeye_sipm-comp": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 29.364,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 203,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    5.32,
+    4.32,
+    3.53
+   ],
+   "affinity": [
+    10,
+    11,
+    26,
+    27
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 16,
+   "clean": false,
+   "router_status": "ok",
+   "router_s": 9.314,
+   "t3_kinds": {
+    "by_type": {
+     "malformed_courtyard": 16
+    },
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 92,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    1.91,
+    2.44,
+    2.57
+   ],
+   "affinity": [
+    12,
+    13,
+    28,
+    29
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "HellScribe_HellScribe": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 12.705,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 93,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    5.62,
+    4.16,
+    3.27
+   ],
+   "affinity": [
+    10,
+    11,
+    26,
+    27
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "IGN01A_IGN01A": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 23.221,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 67,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    2.3,
+    2.5,
+    2.59
+   ],
+   "affinity": [
+    14,
+    15,
+    30,
+    31
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "Open-Source-Power-Supply_PowerSupply_PCB": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 12,
+   "clean": false,
+   "router_status": "ok",
+   "router_s": 24.319,
+   "t3_kinds": {
+    "by_type": {
+     "solder_mask_bridge": 12
+    },
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 88,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [
+    "silk_over_copper"
+   ],
+   "evaluator": "e6",
+   "load": [
+    6.4,
+    3.86,
+    3.06
+   ],
+   "affinity": [
+    10,
+    11,
+    26,
+    27
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 8,
+   "clean": false,
+   "router_status": "ok",
+   "router_s": 12.859,
+   "t3_kinds": {
+    "by_type": {
+     "solder_mask_bridge": 8
+    },
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 177,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [
+    "silk_over_copper"
+   ],
+   "evaluator": "e6",
+   "load": [
+    4.45,
+    3.84,
+    3.13
+   ],
+   "affinity": [
+    12,
+    13,
+    28,
+    29
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "PWRmeter_PWMeter": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 9.032,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 41,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    4.23,
+    3.78,
+    3.11
+   ],
+   "affinity": [
+    14,
+    15,
+    30,
+    31
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "Phased-Array-Microphone-using-FPGA_SateliteMicrophone": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 12,
+   "clean": false,
+   "router_status": "ok",
+   "router_s": 7.43,
+   "t3_kinds": {
+    "by_type": {
+     "solder_mask_bridge": 12
+    },
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 33,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    1.96,
+    2.54,
+    2.6
+   ],
+   "affinity": [
+    8,
+    9,
+    24,
+    25
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "QRPCard_QRPCard": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 38.239,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 92,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    5.2,
+    4.33,
+    3.54
+   ],
+   "affinity": [
+    12,
+    13,
+    28,
+    29
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "RX5808_diversityModule": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 30,
+   "clean": false,
+   "router_status": "ok",
+   "router_s": 50.343,
+   "t3_kinds": {
+    "by_type": {
+     "solder_mask_bridge": 30
+    },
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 98,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    5.5,
+    3.39,
+    2.88
+   ],
+   "affinity": [
+    10,
+    11,
+    26,
+    27
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "SynthDrumTrigger_Synth_Drum_Trigger": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 21.263,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 51,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    5.35,
+    4.31,
+    3.52
+   ],
+   "affinity": [
+    14,
+    15,
+    30,
+    31
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 17,
+   "clean": false,
+   "router_status": "ok",
+   "router_s": 14.272,
+   "t3_kinds": {
+    "by_type": {
+     "courtyards_overlap": 17
+    },
+    "courtyards_overlap": {
+     "fixed_fixed": 17,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 234,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [
+    "silk_over_copper"
+   ],
+   "evaluator": "e6",
+   "load": [
+    6.29,
+    3.76,
+    3.02
+   ],
+   "affinity": [
+    12,
+    13,
+    28,
+    29
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "WordClock_v2.0_WordClock_v2": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 8.738,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 50,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    6.31,
+    3.72,
+    3.01
+   ],
+   "affinity": [
+    14,
+    15,
+    30,
+    31
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "a123-battery-integration_BCM": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 18.084,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 162,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    5.97,
+    3.82,
+    3.05
+   ],
+   "affinity": [
+    14,
+    15,
+    30,
+    31
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "anima_MotorDrive": {
+   "class": "dropped",
+   "first_run": "fail:T2",
+   "re_run": "fail:T2",
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 0.9921259842519685,
+   "T3": 0,
+   "clean": false,
+   "router_status": "ok",
+   "router_s": 60.884,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 127,
+   "unconnected_legal": 1,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    4.94,
+    4.23,
+    3.35
+   ],
+   "affinity": [
+    12,
+    13,
+    28,
+    29
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   },
+   "re_run_row": {
+    "T0_ok": true,
+    "T1": 0,
+    "T2": 0.9921259842519685,
+    "T3": 0,
+    "router_s": 49.506,
+    "unconnected_legal": 1,
+    "deleted_copper": 0,
+    "T5_length_mm": 1533.3501
+   },
+   "T5_length_mm": 1533.3501,
+   "below_T2_1": {
+    "first_run_log": {
+     "fr_final_unrouted": 2,
+     "fr_final_violations": 0,
+     "job_timeout_s": 203,
+     "total_s": 60.78,
+     "freerouting_exit": "ok",
+     "fallback_added": 1,
+     "fallback_cleanup_deleted": 6,
+     "fallback_unconnected": 1
+    },
+    "re_run_log": {
+     "fr_final_unrouted": 2,
+     "fr_final_violations": 0,
+     "job_timeout_s": 203,
+     "total_s": 49.4,
+     "freerouting_exit": "ok",
+     "fallback_added": 1,
+     "fallback_cleanup_deleted": 6,
+     "fallback_unconnected": 1
+    }
+   }
+  },
+  "basic_esp_board_basic_esp_board": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 2,
+   "clean": false,
+   "router_status": "ok",
+   "router_s": 12.658,
+   "t3_kinds": {
+    "by_type": {
+     "malformed_courtyard": 2
+    },
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 84,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    5.62,
+    4.16,
+    3.27
+   ],
+   "affinity": [
+    14,
+    15,
+    30,
+    31
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "boards_shift-register-demo-v2": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 8.383,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 76,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    4.49,
+    3.86,
+    3.14
+   ],
+   "affinity": [
+    14,
+    15,
+    30,
+    31
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "boatcontrol_NonLatchingNO30A": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 57.919,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 86,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    5.2,
+    3.39,
+    2.89
+   ],
+   "affinity": [
+    12,
+    13,
+    28,
+    29
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "cat-trainer_teensy_base_pcb": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 1,
+   "clean": false,
+   "router_status": "ok",
+   "router_s": 82.681,
+   "t3_kinds": {
+    "by_type": {
+     "track_dangling": 1
+    },
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 67,
+   "unconnected_legal": 0,
+   "deleted_copper": 1,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    3.77,
+    3.69,
+    3.07
+   ],
+   "affinity": [
+    12,
+    13,
+    28,
+    29
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "kitspace_aquarius": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 22.951,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 171,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    4.04,
+    3.8,
+    3.14
+   ],
+   "affinity": [
+    12,
+    13,
+    28,
+    29
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "kitspace_led_driver": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 13.804,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 48,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    4.16,
+    2.9,
+    2.71
+   ],
+   "affinity": [
+    14,
+    15,
+    30,
+    31
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "led_array_atmega8_led_array": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 11.845,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 128,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [
+    "silk_over_copper"
+   ],
+   "evaluator": "e6",
+   "load": [
+    5.79,
+    4.26,
+    3.32
+   ],
+   "affinity": [
+    10,
+    11,
+    26,
+    27
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "motor-3xdrv8833-hw_ver1": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 4,
+   "clean": false,
+   "router_status": "ok",
+   "router_s": 35.627,
+   "t3_kinds": {
+    "by_type": {
+     "solder_mask_bridge": 4
+    },
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 195,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [
+    "silk_over_copper"
+   ],
+   "evaluator": "e6",
+   "load": [
+    4.49,
+    4.22,
+    3.51
+   ],
+   "affinity": [
+    8,
+    9,
+    24,
+    25
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "one-shift-register_one-shift-register": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 9.385,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 33,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    4.35,
+    2.99,
+    2.74
+   ],
+   "affinity": [
+    14,
+    15,
+    30,
+    31
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "ozinverter_ozinverterkicad": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 9.795,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 144,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [
+    "silk_over_copper"
+   ],
+   "evaluator": "e6",
+   "load": [
+    2.23,
+    2.5,
+    2.58
+   ],
+   "affinity": [
+    8,
+    9,
+    24,
+    25
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "rgb-led_rgb-led-v2": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 11.049,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 65,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    5.79,
+    4.26,
+    3.32
+   ],
+   "affinity": [
+    14,
+    15,
+    30,
+    31
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  },
+  "two-daisy-chained-shift-registers_two-shift-registers": {
+   "class": "pass",
+   "first_run": "pass",
+   "re_run": null,
+   "P0_ok": true,
+   "T0_ok": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "router_status": "ok",
+   "router_s": 26.247,
+   "t3_kinds": {
+    "by_type": {},
+    "courtyards_overlap": {
+     "fixed_fixed": 0,
+     "with_free": 0
+    }
+   },
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "pad_conflicts": 0,
+   "required": 64,
+   "unconnected_legal": 0,
+   "deleted_copper": 0,
+   "capped_types": [],
+   "evaluator": "e6",
+   "load": [
+    5.3,
+    3.38,
+    2.88
+   ],
+   "affinity": [
+    14,
+    15,
+    30,
+    31
+   ],
+   "e0_files": {
+    "router.log": true,
+    "routed_drc.json": true,
+    "routed.kicad_pcb": true,
+    "p0_drc.json": true
+   }
+  }
+ },
+ "pin_check": "inner_router of all 36 rows equals meta.json's pin; one router tree: runs/eval/_trees/f5d84280d102-eval-cce1b7cd7646",
+ "earlier_check_context": {
+  "run": "human-place-v1-check2a",
+  "pin": {
+   "name": "fr-keepout v19",
+   "commit": "6263c98",
+   "eval_commit": "55827e7",
+   "budget_s": 300.0,
+   "seed": 0
+  },
+  "n": 2,
+  "ids_same_as_this_run": false,
+  "clean": 0,
+  "T2_eq_1": 2,
+  "boards_below_T2_1_here": {}
+ }
+}
