@@ -366,7 +366,8 @@ def result_hpwl(prob: Problem, pos, pl: Placer) -> float:
     return float(tot)
 
 
-def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0, channel: float = 0.0) -> dict:
+def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0, channel: float = 0.0,
+          spread: float = 0.0) -> dict:
     t0 = time.time()
     deadline = t0 + budget_s
     summary = {"ok": False, "input": str(input_pcb)}
@@ -374,13 +375,25 @@ def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0
     prob = Problem(dump, 0.0)
     summary["free"] = len(prob.free)
     if not prob.free:
-        raise NoRoom("no free parts")
+        # pcb-yf8: nothing to place; the output is the input, unchanged
+        Path(out_pcb).parent.mkdir(parents=True, exist_ok=True)
+        if Path(input_pcb).resolve() != Path(out_pcb).resolve():
+            shutil.copyfile(input_pcb, out_pcb)
+        src_pro = Path(input_pcb).with_suffix(".kicad_pro")
+        if src_pro.exists():
+            shutil.copyfile(src_pro, Path(out_pcb).with_suffix(".kicad_pro"))
+        summary.update(ok=True, grid=0.0, channel=0.0, sweeps=0, hpwl_construct=0.0, hpwl=0.0,
+                       seconds=round(time.time() - t0, 1))
+        return summary
     xs, ys = prob.bbox[2] - prob.bbox[0], prob.bbox[3] - prob.bbox[1]
     g0 = 0.25 if max(xs, ys) <= 250 else 0.5
     pl, err, used = None, None, 0.0
     # v3: routing channels (box margins grow with pin count). Ladder channel, channel/2, then v2's margins; the first
     # that has room at the base grid wins, so a board without room keeps its v2 placement.
-    for ch in [c for c in (channel, channel / 2) if c > 0] + [0.0]:
+    # pcb-x07 spread (default 0 = off, v3 output): channel scales above `channel` come first (spread, then midway),
+    # so the free parts use the room the board has; the first that has room wins.
+    up = [channel * s for s in (spread, (1 + spread) / 2)] if spread > 1 and channel > 0 else []
+    for ch in up + [c for c in (channel, channel / 2) if c > 0] + [0.0]:
         prob = Problem(dump, ch)
         for mode in range(8):
             try:
@@ -432,9 +445,10 @@ def main(argv=None) -> int:
     ap.add_argument("out")
     ap.add_argument("--budget-s", type=float, default=300.0)
     ap.add_argument("--channel", type=float, default=0.0, help="routing channel scale; 0 = placement-v2 margins (default until v3 is registered)")
+    ap.add_argument("--spread", type=float, default=0.0, help="pcb-x07: >1 tries channel*spread and channel*(1+spread)/2 before --channel; 0 = off")
     a = ap.parse_args(argv)
     try:
-        s = place(a.input, a.fixed, a.out, a.budget_s, a.channel)
+        s = place(a.input, a.fixed, a.out, a.budget_s, a.channel, a.spread)
     except NoRoom as e:
         msg = str(e)
         try:

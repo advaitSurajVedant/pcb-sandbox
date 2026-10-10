@@ -66,7 +66,8 @@ def one(args):
         p = subprocess.run(
             ["taskset", "-c", CPUS, "uv", "run", "python", "-m", "router.place.placer", str(SUITE / board / "input.kicad_pcb"),
              str(SUITE / board / "fixed.json"), str(out / "placed.kicad_pcb"), "--budget-s", str(budget),
-             "--channel", os.environ.get("PLACE_CHANNEL", "0")],
+             "--channel", os.environ.get("PLACE_CHANNEL", "0"),
+             "--spread", os.environ.get("PLACE_SPREAD", "0")],
             capture_output=True, text=True, timeout=budget + 120, cwd=R)
         ln = [x for x in p.stdout.splitlines() if x.startswith("{")]
         s = json.loads(ln[-1]) if ln else {"ok": False, "error": (p.stderr or "")[-200:]}
@@ -90,7 +91,17 @@ def main():
     ap.add_argument("boards", nargs="*")
     ap.add_argument("--budget-s", type=float, default=300)
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--out", help="output folder (default PLACE_OUT)")
+    ap.add_argument("--channel", help="placer --channel (default PLACE_CHANNEL)")
+    ap.add_argument("--spread", help="placer --spread (default PLACE_SPREAD)")
     a = ap.parse_args()
+    global OUT
+    if a.out:
+        OUT = R / a.out
+    if a.channel is not None:
+        os.environ["PLACE_CHANNEL"] = a.channel
+    if a.spread is not None:
+        os.environ["PLACE_SPREAD"] = a.spread
     boards = a.boards or sorted(d.name for d in SUITE.iterdir() if (d / "fixed.json").exists() and d.name not in SKIP)
     with ThreadPoolExecutor(a.jobs) as ex:
         rows = list(ex.map(one, [(b, a.budget_s) for b in boards]))
