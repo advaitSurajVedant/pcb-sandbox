@@ -1,6 +1,6 @@
 title: Grid packing (the placement floor): what to do when the rows do not fit (10 of 35 place-v1 boards)
 author: lead
-status: open
+status: answered
 problem:
 - docs/PCB_END_TO_END.md line 114 defines the floor as "the free parts in rows inside the outline in reference
   order, ignoring connectivity". program.md makes it the placement suite's first champion ("grid packing until a
@@ -27,3 +27,4 @@ expected effect: A: nothing to build; gate 3 is easy for the first placer and th
   boards on more of the suite. Neither changes P0, the tiers or any released number (the scorer is an e6 draft).
 verify: the Referee's report lists the fit count under the chosen rule next to 25 of 35, and the grid run's rows.
 rollback: B is one function in eval/grid_pack.py; revert it before the e6 release.
+decision: answered by the human on 2026-10-10 (B: First fit)
