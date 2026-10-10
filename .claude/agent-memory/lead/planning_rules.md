@@ -4,6 +4,17 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- A re-run rule fixed before the rows must say how an evaluator error row counts (error is not an integrity
+  diff) and whether the re-run can clear it. c001934: my rule said "a T0 or T1 failure in either run counts"; v20's
+  first run had one "pruning did not converge" row (T0_integrity_ok true), which e5's board rule scores as a T0
+  failure, so one evaluator error could decide "never a gain" for a version with 9 boards up, and I could not
+  change the rule after the rows. **Why:** the rule cannot be repaired once rows are open. **How to apply:** in
+  the next pre-registered rule, name error rows as their own case (count / re-run decides / unmeasured on both
+  sides), and send "how the release counts them" to the human before the run, not after.
+- A flag or file:line named in a spec: rg it in that file in the same PLAN. c001934: I wrote "aa_runs.py has
+  --boards at line 166"; the line is in run_suite.py, and the Referee had to add board lists to aa_runs.py (an
+  eval/ change after the release, a commit before the launch). A candidate's first-run numbers with no verdict
+  go under Now in STATUS, not Results (the Referee's draft says they are not a result).
 - Before a PLAN puts foreground routing batches on the other CPU group, look at which runs the referee's job is
   in: beside an A/A or baseline run it is fine, beside a candidate's verdict run it is a confound. c232139: the e5
   A/A run that ended at load 22.75 had the lowest mean and the noisiest board's drop (cause not shown), and v20's
