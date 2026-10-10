@@ -34,6 +34,16 @@ KiCad reports no free-part courtyard overlap. The human decides suite size at th
   eval/; list them under Risks and make them an option of the request. Tests beside a live job, with no load from
   me: the Referee's tools/q logs under runs/logs/<date>-<time>-python3-*.log hold the dot lines (count the items,
   look for F or E).
+- "Is the rejected thing a real collision?" (PLAN c20261010-153610): before the builder bead, two jq calls over the
+  stored files answer the DRC half in the PLAN: `jq -s 'map(.violations[].type)|group_by(.)|map({k:.[0],n:length})'`
+  over the boards' drc.json, and `.board.design_settings.rule_severities` grouped over their .kicad_pro (a type with
+  0 items means nothing if its severity is ignore). The bead then asks only what DRC cannot say (same-net pads on
+  each other, gaps, kinds of parts), with the DRC count as a contradiction check in its done-when. A join of two
+  file sets by board needs jq `$var` (refused in my shell): that part is the builder's.
+- A release-request spec asks the Referee for one sentence, from its own diff and import list, on whether the old
+  release's rows (A/A runs, bar, gate rows) stay valid; I put the file count of
+  `git diff --stat <release commit> HEAD -- eval/ scoreboard/tools` in the spec. Options get letters and a default
+  each, and the request says a bare "accepted" means every default.
 - A release step beside a live aa_runs job: the job takes from the main tree only eval/jobs/cpu_wrap.py and
   scoreboard/tools/check_router_pin.py (aa_runs.py lines 13, 34, 113; suites run with cwd = the worktree), so
   other eval/ edits are safe. Split material (suite file, frozen copy, pin, tests before and after) from the
