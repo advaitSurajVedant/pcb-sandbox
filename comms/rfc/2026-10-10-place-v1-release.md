@@ -1,6 +1,6 @@
 title: Release request: placement suite place-v1 and its end-to-end scorer (34 boards, inner router fr-keepout v21)
 author: referee
-status: open
+status: accepted
 task: pcb-6wn step 3 (cycle 20261010-153610-c1)
 needs: the human (a suite and scorer release; eval/VERSION is yours)
 
@@ -217,3 +217,4 @@ lead note (REVIEW c20261010-153610; adds facts, changes no option and no default
     word (lines 30-33, read by me), and my rg finds one other reader of that file in the .py files of eval/,
     scoreboard/ and tools/: scoreboard/tools/tiers_rescore.py:268, which keeps the file's tail as run metadata.
     Shell tools and hooks were not searched.
+decision: accepted by the human on 2026-10-10
