@@ -24,8 +24,14 @@ Checked 2026-10-07:
 - Job sizes (e2): smoke-v1 score about 20 min (v12), dev-v1 about 13 min (v13), FR dev 11 min.
 - Referee's in-session score_release.py --report-only failed at its worktree step (.git read-only in its sandbox);
   run it as a bare gpu-run job (playbook bullet 20, 2026-10-08). Builder's `git worktree add` worked for pcb-vgt.
-- gpu-run launch while the one slot is busy EXITS 75; it does not queue. Specs must order launches after the
-  previous job's exit_code exists (referee reported, 2026-10-08).
+- gpu-run slots: ONE JOB PER ROLE, two in total, since 2026-10-09 (RFC accepted, 9f1f41b; PCB_MAX_GPU_JOBS
+  default 2, role from runs/jobs/<id>/role). A second job of the same role EXITS 75; nothing queues. So a builder
+  job no longer blocks a referee launch, but one role's jobs still go one after another (order a launch after
+  the previous job's exit_code). Roles pin CPUs: referee 0-7,16-23, builder 8-15,24-31; a referee's foreground
+  work during its own A/A job goes on the builder's CPUs (taskset), since steps in a cycle run one at a time.
+- Job sizes (e5): fr-keepout v16 on dev-v2 (56 real boards, 300 s cap) 73.5 min wall per run; dev-v1 16 min.
+- A board copied without its .kicad_pro loses its design rules (pcb-ivc: 553 connections lost at harvest).
+  Every spec that copies or freezes boards lists the .kicad_pro next to each .kicad_pcb.
 - Cycles run back to back (about 10-15 min apart) even though ops/systemd timer says 12 h, so the human runs
   cycle.py by hand or in a loop. Since pcb-rmi (accepted 2026-10-08) the driver waits up to 180 min while a job
   runs AND no builder/referee bead is ready; a ready builder bead keeps cycles running during the job.
