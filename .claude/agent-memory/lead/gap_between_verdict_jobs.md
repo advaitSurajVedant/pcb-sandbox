@@ -26,4 +26,9 @@ step. The margin was 3.5 min on 11 min of routing, so the "fits one step" limit 
   worktree, so a builder commit under router/ does not block the launch; tools/gpu-run needs router/ and eval/
   equal to HEAD (true once the driver has committed the builder's step); tools/cycle.py waits on a job when no
   builder or referee bead is READY (in_progress beads do not end the wait; logbook line "job-wait <id> <min>").
+- The PLAN that sees the LAST job's exit code (re-run ended, verdict step next) is a free builder window too: the
+  Referee's verdict step computes from stored rows. But then the builder routes between the job's end and the
+  Referee's "end of job" load reading: take `uptime` and /proc/pressure/cpu yourself in that PLAN's first call
+  and write them into the scoring bead as the job's end reading (PLAN c20261010-052548: .056 s per min). The gate
+  in the builder's bead names jobs by time stamp, not by name, so a later hidden-test job closes it.
 - Related: [[planning-rules]] (a candidate's score = 3 referee steps, 2 jobs: order other routing in the same PLAN).
