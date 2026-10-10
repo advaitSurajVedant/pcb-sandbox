@@ -35,6 +35,8 @@ from router.place import pcb_ops
 MARGIN_MM = 0.05
 MAX_TH = 12  # hole-pad rects per part and rotation checked on the other side (merged beyond this)
 BIG_NET = 40  # nets with more pads than this do not pull (power rails)
+CH_PER_PIN = 0.03  # v3 routing channel: each side of a free part's box grows by CH_PER_PIN * pads (signal pads), at most CH_MAX
+CH_MAX = 0.5
 EPS = 1e-9
 
 
@@ -92,7 +94,8 @@ def _cells(box, ox, oy, g, H, W):
 
 
 class Problem:
-    def __init__(self, dump: dict):
+    def __init__(self, dump: dict, channel: float = 0.0):
+        """channel: 0 = v2 margins (0.05 mm); 1 = full routing channels; between = scaled (the retry ladder in place())."""
         if not dump["area"]:
             raise NoRoom("no board area (outline not closed)")
         self.dump = dump
@@ -113,8 +116,13 @@ class Problem:
             for n, _, _ in p["var"][0]["pads"]:
                 self.net_size[n] += 1
         # per free part, per rotation: {net: (dxmin, dxmax, dymin, dymax)} relative to the box corner
-        self.pn = []
+        self.mg = []  # per free part: margin of its box (mm); the box plus mg stays legal by construction
         for p in self.free:
+            npin = sum(1 for n, _, _ in p["var"][0]["pads"] if 2 <= self.net_size[n] <= BIG_NET)
+            self.mg.append(MARGIN_MM + channel * min(CH_MAX, CH_PER_PIN * npin))
+        self.pn = []
+        for q, p in enumerate(self.free):
+            m = self.mg[q]
             per_rot = []
             for v in p["var"]:
                 bx = v["box"]
@@ -122,7 +130,7 @@ class Problem:
                 for n, x, y in v["pads"]:
                     if self.net_size[n] < 2 or self.net_size[n] > BIG_NET:
                         continue
-                    px, py = x - bx[0] + MARGIN_MM, y - bx[1] + MARGIN_MM
+                    px, py = x - bx[0] + m, y - bx[1] + m
                     o = d.get(n)
                     d[n] = (px, px, py, py) if o is None else (min(o[0], px), max(o[1], px), min(o[2], py), max(o[3], py))
                 per_rot.append(d)
@@ -171,19 +179,20 @@ class Placer:
         # cell footprint per part per rotation
         self.hw = []
         self.th = []  # per part, per rotation: hole-pad rects in cells relative to the part's corner (i0, j0, i1, j1)
-        for p in prob.free:
+        for q, p in enumerate(prob.free):
+            m = prob.mg[q]
             row, trow = [], []
             for v in p["var"]:
                 bx = v["box"]
-                w, h = bx[2] - bx[0] + 2 * MARGIN_MM, bx[3] - bx[1] + 2 * MARGIN_MM
+                w, h = bx[2] - bx[0] + 2 * m, bx[3] - bx[1] + 2 * m
                 wc, hc = int(math.ceil(w / g - EPS)), int(math.ceil(h / g - EPS))
                 row.append((wc, hc))
                 rects = set()
                 for t in v.get("th", []):
-                    r = (max(int(math.floor((MARGIN_MM + t[0] - bx[0]) / g + EPS)), 0),
-                         max(int(math.floor((MARGIN_MM + t[1] - bx[1]) / g + EPS)), 0),
-                         min(int(math.ceil((MARGIN_MM + t[2] - bx[0]) / g - EPS)), wc),
-                         min(int(math.ceil((MARGIN_MM + t[3] - bx[1]) / g - EPS)), hc))
+                    r = (max(int(math.floor((m + t[0] - bx[0]) / g + EPS)), 0),
+                         max(int(math.floor((m + t[1] - bx[1]) / g + EPS)), 0),
+                         min(int(math.ceil((m + t[2] - bx[0]) / g - EPS)), wc),
+                         min(int(math.ceil((m + t[3] - bx[1]) / g - EPS)), hc))
                     if r[2] > r[0] and r[3] > r[1]:
                         rects.add(r)
                 rects = sorted(rects)
@@ -330,7 +339,8 @@ class Placer:
             r, i, j = self.pos[k]
             cx, cy = self.corner(i, j)
             bx = p["var"][r]["box"]
-            out[p["uuid"]] = (cx + MARGIN_MM - bx[0], cy + MARGIN_MM - bx[1], 90 * r)
+            m = self.p.mg[k]
+            out[p["uuid"]] = (cx + m - bx[0], cy + m - bx[1], 90 * r)
         return out
 
     def hpwl(self):
@@ -347,7 +357,7 @@ def result_hpwl(prob: Problem, pos, pl: Placer) -> float:
         cx, cy = pl.corner(i, j)
         bx = p["var"][r]["box"]
         for n, x, y in p["var"][r]["pads"]:
-            pts[n].append((cx + MARGIN_MM + x - bx[0], cy + MARGIN_MM + y - bx[1]))
+            pts[n].append((cx + prob.mg[k] + x - bx[0], cy + prob.mg[k] + y - bx[1]))
     tot = 0.0
     for pp in pts.values():
         if len(pp) >= 2:
@@ -356,19 +366,39 @@ def result_hpwl(prob: Problem, pos, pl: Placer) -> float:
     return float(tot)
 
 
-def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0) -> dict:
+def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0, channel: float = 0.0) -> dict:
     t0 = time.time()
     deadline = t0 + budget_s
     summary = {"ok": False, "input": str(input_pcb)}
     dump = pcb_ops.dump(input_pcb, fixed_json)
-    prob = Problem(dump)
+    prob = Problem(dump, 0.0)
     summary["free"] = len(prob.free)
     if not prob.free:
         raise NoRoom("no free parts")
     xs, ys = prob.bbox[2] - prob.bbox[0], prob.bbox[3] - prob.bbox[1]
-    g = 0.25 if max(xs, ys) <= 250 else 0.5
-    pl, err = None, None
-    while g >= 0.1 - 1e-9:
+    g0 = 0.25 if max(xs, ys) <= 250 else 0.5
+    pl, err, used = None, None, 0.0
+    # v3: routing channels (box margins grow with pin count). Ladder channel, channel/2, then v2's margins; the first
+    # that has room at the base grid wins, so a board without room keeps its v2 placement.
+    for ch in [c for c in (channel, channel / 2) if c > 0] + [0.0]:
+        prob = Problem(dump, ch)
+        for mode in range(8):
+            try:
+                pl = Placer(prob, g0, deadline)
+                pl.construct(mode)
+                err, used = None, ch
+                break
+            except NoRoom as e:
+                err, pl = str(e), None
+                if time.time() > deadline:
+                    break
+        if pl is not None or time.time() > deadline:
+            break
+    g = g0
+    while pl is None and time.time() <= deadline and g > 0.1 + 1e-9:
+        g = g / 2 if g > 0.2 else g - 0.05
+        if g < 0.1 - 1e-9:
+            break
         for mode in range(8):
             try:
                 pl = Placer(prob, g, deadline)
@@ -379,9 +409,6 @@ def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0
                 err, pl = str(e), None
                 if time.time() > deadline:
                     break
-        if pl is not None or time.time() > deadline:
-            break
-        g = g / 2 if g > 0.2 else g - 0.05
     if pl is None:
         summary.update(error=err, seconds=round(time.time() - t0, 1))
         raise NoRoom(json.dumps(summary))
@@ -393,7 +420,7 @@ def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0
     src_pro = Path(input_pcb).with_suffix(".kicad_pro")
     if src_pro.exists():
         shutil.copyfile(src_pro, Path(out_pcb).with_suffix(".kicad_pro"))
-    summary.update(ok=True, grid=g, sweeps=sweeps, hpwl_construct=round(hp0, 1), hpwl=round(pl.hpwl(), 1),
+    summary.update(ok=True, grid=g, channel=used, sweeps=sweeps, hpwl_construct=round(hp0, 1), hpwl=round(pl.hpwl(), 1),
                    seconds=round(time.time() - t0, 1))
     return summary
 
@@ -404,9 +431,10 @@ def main(argv=None) -> int:
     ap.add_argument("fixed")
     ap.add_argument("out")
     ap.add_argument("--budget-s", type=float, default=300.0)
+    ap.add_argument("--channel", type=float, default=0.0, help="routing channel scale; 0 = placement-v2 margins (default until v3 is registered)")
     a = ap.parse_args(argv)
     try:
-        s = place(a.input, a.fixed, a.out, a.budget_s)
+        s = place(a.input, a.fixed, a.out, a.budget_s, a.channel)
     except NoRoom as e:
         msg = str(e)
         try:

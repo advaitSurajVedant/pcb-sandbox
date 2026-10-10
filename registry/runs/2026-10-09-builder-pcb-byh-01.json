@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-10-09-builder-pcb-byh-01",
+  "role": "builder",
+  "task": "pcb-byh",
+  "hypothesis": "if free-part boxes get routing channels that grow with pin count (shrinking when a board has no room), the 7 place-v1 boards below T2 = 1 route to completion in the router's time; step 1 measures and builds the change, step 2 routes 12 boards",
+  "commit": "builder step of cycle 20261009-232139-c1 (router/place/placer.py --channel, scripts/placement_compare*.py)",
+  "config": {"placer": "router.place.placer v3 candidate: --channel 1 (CH_PER_PIN 0.03, CH_MAX 0.5; ladder 1, 0.5, 0 = v2); default 0 = v2", "inner_router": "not run in step 1"},
+  "dataset": "data/manifests/place-v1.json (35 boards)",
+  "seeds": [0],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 60, "gpu_h": 0},
+  "outputs": ["scripts/placement_compare.py", "scripts/placement_compare_show.py", "scripts/placement_compare_corr.py",
+              "scripts/placement_deleted_copper.py", "scripts/placement_router_log.py", "scripts/pv3_run.py", "scripts/pv3_diff.py",
+              "runs/builder/placement-v3/compare.tsv", "runs/builder/placement-v3/compare_v3.tsv", "runs/builder/placement-v3/p0.jsonl",
+              "runs/builder/placement-v3/eval_p0.jsonl", "runs/builder/placement-v3/pad_check.jsonl"],
+  "informational_metrics": {"own_p0": "35/35", "eval_p0_ok": "35/35", "pad_conflicts": 0, "input_errors": 0,
+                            "placed_files_differ_from_v2": "35 of 35", "placer_seconds_max": 2.7, "hpwl_v3_over_v2": "median 1.02, range 0.98-1.13",
+                            "best_static_separator_AUC": "rudy_p95_v 0.72 (7 boards vs 28); no measure separates"},
+  "status": "step 1 done; routing (step 2) not run"
+}

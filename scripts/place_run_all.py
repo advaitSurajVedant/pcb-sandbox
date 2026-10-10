@@ -65,7 +65,8 @@ def one(args):
     try:
         p = subprocess.run(
             ["taskset", "-c", CPUS, "uv", "run", "python", "-m", "router.place.placer", str(SUITE / board / "input.kicad_pcb"),
-             str(SUITE / board / "fixed.json"), str(out / "placed.kicad_pcb"), "--budget-s", str(budget)],
+             str(SUITE / board / "fixed.json"), str(out / "placed.kicad_pcb"), "--budget-s", str(budget),
+             "--channel", os.environ.get("PLACE_CHANNEL", "0")],
             capture_output=True, text=True, timeout=budget + 120, cwd=R)
         ln = [x for x in p.stdout.splitlines() if x.startswith("{")]
         s = json.loads(ln[-1]) if ln else {"ok": False, "error": (p.stderr or "")[-200:]}
