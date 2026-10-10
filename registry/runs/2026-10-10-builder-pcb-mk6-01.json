@@ -1,0 +1,25 @@
+{
+ "run_id": "2026-10-10-builder-pcb-mk6-01",
+ "role": "builder",
+ "task": "pcb-mk6",
+ "hypothesis": "Differences between placement-v3 and --spread 2 (v4) routes hold over 3 runs on motor, 74Logic, 1-Wire, a123; RX5808 loss comes with the placement (informational)",
+ "commit": "uncommitted (driver commits the step); base c74246c",
+ "config": {
+  "router": "fr-keepout v19 6263c98 (runs/builder/v19), 300 s, seed 0, --jobs 4, pinned CPUs 8-15,24-31",
+  "commands": ["uv run python scripts/route_placed_to.py runs/builder/placement-rep/<v4-r2|v3-r2|v4-r3|v3-r3> --budget 300 --jobs 4 <4 long boards>, then <8 boards> (8 calls, 05:33:31-05:58:41)"],
+  "scripts": ["scripts/rep_copy.py", "scripts/rep_tables.py"]
+ },
+ "dataset": "12 boards of placement-v3/route.jsonl",
+ "seeds": [0],
+ "budget": {"wall_s": 2700, "gpu_h": 0},
+ "used": {"wall_s": 1510, "gpu_h": 0},
+ "outputs": ["runs/builder/placement-rep/rep_table.tsv", "runs/builder/placement-rep/rep_fr1.tsv", "runs/builder/placement-rep/v3-r2/route.jsonl", "runs/builder/placement-rep/v3-r3/route.jsonl", "runs/builder/placement-rep/v4-r2/route.jsonl", "runs/builder/placement-rep/v4-r3/route.jsonl"],
+ "informational_metrics": {
+  "copy_check": "48 of 48",
+  "sep_T2": {"up": 4, "same": 7, "overlap": 1},
+  "sep_T3_up_means_v4_lower": {"up": 2, "down": 4, "same": 6},
+  "RX5808": "v3 1.0 x3; v4 .9898,.9898,1.0 -> run-to-run variation",
+  "T0T1_fail": "none"
+ },
+ "status": "done"
+}
