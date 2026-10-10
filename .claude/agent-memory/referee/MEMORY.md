@@ -1,5 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [load window from file times](load_window_file_times.md) — load_window.py (lstat only, write once, --check); board folder's newest file = candidate end, scoring in the gap
 - [loss breakdown fields](loss_breakdown_fields.md) — loss_breakdown.py; A/B by subtraction only; time-cap proxy remaining_s <= 77; error row at tiers.detail.error
 - [playbook line cap](playbook_line_cap.md) — pb.py lint: 80 lines max; score-candidate-release is full; champion update = set_champion.py (single-run only)
 - [prune-cap error row](prune_cap_error_row.md) — "did not converge" = cap 30, not the board (32/69/46 rounds, T2 measurable); prune_replay.py; RFC pcb-g5x open; e5 row stays T0 fail
