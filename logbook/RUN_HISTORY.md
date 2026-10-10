@@ -666,3 +666,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-08 01:16 | lead:REVIEW | ok | 30 | 38/11.2k (570.8k) | 4 | 0 | bb2e21f | I finished the review for cycle 20261008-010844-c1. The main news is that the v5 smoke ru… |
 | | logbook | | | | | | 9d79960 | run history and failures updated |
 
+job-wait e5-v21-rr-20261010-044913 29
