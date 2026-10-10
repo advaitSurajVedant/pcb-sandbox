@@ -15,6 +15,15 @@ from it is informational until the human releases e6 with place-v1.
   parts (T3 12 and 17 on the routed reference, 0 pairs with a free part). No placement can be clean there: at most
   33 of 35. pcb-p73 is closed with no scorer change (the ceiling is accepted); the row's t3_kinds
   courtyards_overlap fixed_fixed / with_free split is how to show it.
+- References routed by the frozen router (v21 f5d8428, eval cce1b7c, e6; pcb-6wn step 1, 2026-10-10, one run):
+  34 of 35 pass (P0, T0, T1 0, T2 1.0); anima_MotorDrive is at 126 of 127 in 2 of 2 runs with the same routed length
+  (the router returns early, 50-61 s, no deleted copper): dropped by the rule. MEASURED clean count 22 of 35, far
+  under the 33 above: solder_mask_bridge on 8 boards, malformed_courtyard 2, fixed-fixed courtyards 1 (only
+  Teensy_35_Breakout_v2 is in the manifest now), track_dangling 1. Input-or-router origin of those kinds is not
+  split. The whole run: 7 foreground calls, 10 min of wall time, router 1049 s; the first one-board call builds the
+  tree in 10 s. Scripts: runs/referee/p6wn_rows.py (check + classes), p6wn_report.py (report pair; place_report.py
+  is a placer's gate report), p6wn_board.py / p6wn_log.py (why one board is below T2 = 1; router.log is ONE JSON
+  line: fr_final, job_timeout_s, total_s, fallback.*). runs/eval/human-place-v1-check2a has 2 rows: no v19 baseline.
 - Reading a row: P0 fail = T2 0.0 and T0 false, router not run. Router failure or time cap on a P0-pass board =
   T2 None (counted as 0 in mean T2, listed under router_failed / censored), never a pass.
 - A run id is tied to its source, commit, command, pin and manifest hash: a change needs a new id.
