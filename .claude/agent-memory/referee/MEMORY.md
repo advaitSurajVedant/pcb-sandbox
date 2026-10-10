@@ -1,5 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [bar pairing + re-run](bar_pairing_rerun.md) — bar_pairing.py prereg, merge, publish, changed (order enforced); aa_runs "boards"; subset run = informational status; check lead's file:line claims
 - [noise floor + bar files](noise_floor_files.md) — noise_e5.py then rows_e5.py; T0/clean via compare.board_value (error row: status ok, T0 fail, T2 0); 3-run bar has no champion_run
 - [place e2e scorer](place_e2e_scorer.md) — e6 draft; git-archive tree; clean ceiling 33/35; grid fits 25/35; list capped DRC types before a verdict; place_report.py
 - [place P0 calibration](place_p0_calibration.md) — 139 refs; own-frame pad box 59 pass not 61 (round pads at 45°); rerun whole suite before predicting; p0cal.py --tag, pin.py
