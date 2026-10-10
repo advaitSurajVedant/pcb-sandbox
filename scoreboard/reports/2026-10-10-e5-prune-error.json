@@ -1,0 +1,1022 @@
+{
+ "task": "pcb-bmg",
+ "not_a_result": true,
+ "evaluator": "e5",
+ "max_prune_rounds_released": 30,
+ "generated_by": "scoreboard/tools/prune_replay.py --report",
+ "load": "batch main: 18 processes at once, pinned; item 4 cores (E) or 2 (S), chain 1 core",
+ "summary": {
+  "replay_equals_stored_row": {
+   "rows": 7,
+   "equal": 7
+  },
+  "error_rows": {
+   "E1": {
+    "rounds": 32,
+    "converged": true,
+    "T2": 0.9281437125748503,
+    "loop_s": 24.6
+   },
+   "E2": {
+    "rounds": 69,
+    "converged": true,
+    "T2": 0.8554216867469879,
+    "loop_s": 45.0
+   },
+   "E3": {
+    "rounds": 46,
+    "converged": true,
+    "T2": 0.962962962962963,
+    "loop_s": 31.2
+   }
+  },
+  "smallest_cap_covering_error_rows": 69,
+  "chain": {
+   "cases": 10,
+   "same_final_board": 5,
+   "t2_equal": 10,
+   "copper_only_in_chain_final": 0,
+   "copper_only_in_item_final": {
+    "E2": 1,
+    "E3": 1,
+    "S2": 1,
+    "S3": 2,
+    "S5": 16
+   },
+   "over_30_rounds": {
+    "E2": 46
+   },
+   "max_rounds": 46
+  },
+  "unconnected_last_changes_at_round": {
+   "E1": 2,
+   "E2": 1,
+   "E3": 1,
+   "S1": 1,
+   "S2": 1,
+   "S3": 4,
+   "S4": 4,
+   "S5": 4,
+   "S6": 4,
+   "S7": 1
+  }
+ },
+ "cases": {
+  "E1": {
+   "run": "freerouting-2.4.1-e5-aa1",
+   "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "kind": "error",
+   "stored": {
+    "T1_shorts": null,
+    "T2_legal_completion": null,
+    "T3_drc_errors": null,
+    "prune_rounds": null,
+    "deleted_copper": null,
+    "error": "DRCError: legal-completion pruning did not converge",
+    "drc_runtime_s": null,
+    "required": 334
+   },
+   "item": {
+    "case": "E1",
+    "mode": "item",
+    "kind": "error",
+    "max_rounds": 200,
+    "rounds": 32,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 24.6,
+    "copper_start": 1041,
+    "deleted": 160,
+    "chain_extra": 0,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.9281437125748503,
+    "T3": 145,
+    "required": 334,
+    "unconnected_legal": 24,
+    "final_copper": 881,
+    "final_sha": "508fee7802088ffe",
+    "total_s": 26.6,
+    "cores": 4
+   },
+   "item_rounds": {
+    "rounds_logged": 32,
+    "deleted_median": 1.0,
+    "deleted_max": 56,
+    "rounds_by_named_type_after_round_1": {
+     "solder_mask_bridge": 1,
+     "track_dangling": 30,
+     "via_dangling": 3
+    },
+    "rounds_only_track_dangling": 28,
+    "rounds_deleting_1": 19,
+    "drc_s_median": 0.577,
+    "after_round_30": {
+     "errors": 31,
+     "by_type": {
+      "drill_out_of_range": 3,
+      "malformed_courtyard": 3,
+      "solder_mask_bridge": 24,
+      "track_dangling": 1
+     },
+     "unconnected": 24,
+     "t2_of_that_board_not_legal": 0.9281
+    }
+   },
+   "chain": {
+    "case": "E1",
+    "mode": "chain",
+    "kind": "error",
+    "max_rounds": 200,
+    "rounds": 13,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 7.3,
+    "copper_start": 1041,
+    "deleted": 160,
+    "chain_extra": 59,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.9281437125748503,
+    "T3": 145,
+    "required": 334,
+    "unconnected_legal": 24,
+    "final_copper": 881,
+    "final_sha": "508fee7802088ffe",
+    "total_s": 8.8,
+    "cores": 1
+   },
+   "chain_rounds": {
+    "rounds_logged": 13,
+    "deleted_median": 1,
+    "deleted_max": 56,
+    "rounds_by_named_type_after_round_1": {
+     "solder_mask_bridge": 1,
+     "track_dangling": 11,
+     "via_dangling": 3
+    },
+    "rounds_only_track_dangling": 9,
+    "rounds_deleting_1": 7,
+    "drc_s_median": 0.354
+   },
+   "final_board": {
+    "same": true,
+    "only_item": 0,
+    "only_chain": 0,
+    "t2_equal": true
+   }
+  },
+  "E2": {
+   "run": "fr-keepout@v20-e5",
+   "board": "pcbench__NRC2016_usb_sio",
+   "kind": "error",
+   "stored": {
+    "T1_shorts": null,
+    "T2_legal_completion": null,
+    "T3_drc_errors": null,
+    "prune_rounds": null,
+    "deleted_copper": null,
+    "error": "DRCError: legal-completion pruning did not converge",
+    "drc_runtime_s": null,
+    "required": 83
+   },
+   "item": {
+    "case": "E2",
+    "mode": "item",
+    "kind": "error",
+    "max_rounds": 200,
+    "rounds": 69,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 45.0,
+    "copper_start": 952,
+    "deleted": 259,
+    "chain_extra": 0,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.8554216867469879,
+    "T3": 15,
+    "required": 83,
+    "unconnected_legal": 12,
+    "final_copper": 693,
+    "final_sha": "4eb26360c8ad0d8f",
+    "total_s": 46.8,
+    "cores": 4
+   },
+   "item_rounds": {
+    "rounds_logged": 69,
+    "deleted_median": 3,
+    "deleted_max": 11,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 68,
+     "via_dangling": 2
+    },
+    "rounds_only_track_dangling": 66,
+    "rounds_deleting_1": 17,
+    "drc_s_median": 0.546,
+    "after_round_30": {
+     "errors": 10,
+     "by_type": {
+      "courtyards_overlap": 7,
+      "track_dangling": 2,
+      "via_dangling": 1
+     },
+     "unconnected": 12,
+     "t2_of_that_board_not_legal": 0.8554
+    }
+   },
+   "chain": {
+    "case": "E2",
+    "mode": "chain",
+    "kind": "error",
+    "max_rounds": 200,
+    "rounds": 46,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 19.6,
+    "copper_start": 952,
+    "deleted": 260,
+    "chain_extra": 90,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.8554216867469879,
+    "T3": 15,
+    "required": 83,
+    "unconnected_legal": 12,
+    "final_copper": 692,
+    "final_sha": "f7c5623a3f095784",
+    "total_s": 20.8,
+    "cores": 1
+   },
+   "chain_rounds": {
+    "rounds_logged": 46,
+    "deleted_median": 4.0,
+    "deleted_max": 24,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 45,
+     "via_dangling": 2
+    },
+    "rounds_only_track_dangling": 43,
+    "rounds_deleting_1": 7,
+    "drc_s_median": 0.325,
+    "after_round_30": {
+     "errors": 9,
+     "by_type": {
+      "courtyards_overlap": 7,
+      "track_dangling": 2
+     },
+     "unconnected": 12,
+     "t2_of_that_board_not_legal": 0.8554
+    }
+   },
+   "final_board": {
+    "same": false,
+    "only_item": 1,
+    "only_chain": 0,
+    "t2_equal": true
+   }
+  },
+  "E3": {
+   "run": "fr-keepout@v20-e5-rr",
+   "board": "pcbench__4_digit_hex_display_4_digit_display",
+   "kind": "error",
+   "stored": {
+    "T1_shorts": null,
+    "T2_legal_completion": null,
+    "T3_drc_errors": null,
+    "prune_rounds": null,
+    "deleted_copper": null,
+    "error": "DRCError: legal-completion pruning did not converge",
+    "drc_runtime_s": null,
+    "required": 108
+   },
+   "item": {
+    "case": "E3",
+    "mode": "item",
+    "kind": "error",
+    "max_rounds": 200,
+    "rounds": 46,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 31.2,
+    "copper_start": 1049,
+    "deleted": 105,
+    "chain_extra": 0,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.962962962962963,
+    "T3": 7,
+    "required": 108,
+    "unconnected_legal": 4,
+    "final_copper": 944,
+    "final_sha": "7adae3bd000a7c94",
+    "total_s": 33.2,
+    "cores": 4
+   },
+   "item_rounds": {
+    "rounds_logged": 46,
+    "deleted_median": 1.0,
+    "deleted_max": 8,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 45,
+     "via_dangling": 3
+    },
+    "rounds_only_track_dangling": 42,
+    "rounds_deleting_1": 26,
+    "drc_s_median": 0.5325,
+    "after_round_30": {
+     "errors": 1,
+     "by_type": {
+      "track_dangling": 1
+     },
+     "unconnected": 4,
+     "t2_of_that_board_not_legal": 0.963
+    }
+   },
+   "chain": {
+    "case": "E3",
+    "mode": "chain",
+    "kind": "error",
+    "max_rounds": 200,
+    "rounds": 6,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 3.3,
+    "copper_start": 1049,
+    "deleted": 106,
+    "chain_extra": 80,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.962962962962963,
+    "T3": 7,
+    "required": 108,
+    "unconnected_legal": 4,
+    "final_copper": 943,
+    "final_sha": "243de80ad7670fe1",
+    "total_s": 4.7,
+    "cores": 1
+   },
+   "chain_rounds": {
+    "rounds_logged": 6,
+    "deleted_median": 10.0,
+    "deleted_max": 64,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 5,
+     "via_dangling": 2
+    },
+    "rounds_only_track_dangling": 3,
+    "rounds_deleting_1": 1,
+    "drc_s_median": 0.34099999999999997
+   },
+   "final_board": {
+    "same": false,
+    "only_item": 1,
+    "only_chain": 0,
+    "t2_equal": true
+   }
+  },
+  "S1": {
+   "run": "fr-keepout@v20-e5",
+   "board": "pcbench__4_digit_hex_display_4_digit_display",
+   "kind": "scored",
+   "stored": {
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.962962962962963,
+    "T3_drc_errors": 7,
+    "prune_rounds": 25,
+    "deleted_copper": 50,
+    "error": null,
+    "drc_runtime_s": null,
+    "required": 108
+   },
+   "item": {
+    "case": "S1",
+    "mode": "item",
+    "kind": "scored",
+    "max_rounds": 30,
+    "rounds": 25,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 16.5,
+    "copper_start": 1109,
+    "deleted": 50,
+    "chain_extra": 0,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.962962962962963,
+    "T3": 7,
+    "required": 108,
+    "unconnected_legal": 4,
+    "final_copper": 1059,
+    "final_sha": "94d31c9e2715f784",
+    "total_s": 18.0,
+    "cores": 4
+   },
+   "item_rounds": {
+    "rounds_logged": 25,
+    "deleted_median": 1,
+    "deleted_max": 5,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 23,
+     "via_dangling": 3
+    },
+    "rounds_only_track_dangling": 21,
+    "rounds_deleting_1": 15,
+    "drc_s_median": 0.53
+   },
+   "chain": {
+    "case": "S1",
+    "mode": "chain",
+    "kind": "scored",
+    "max_rounds": 200,
+    "rounds": 6,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 3.2,
+    "copper_start": 1109,
+    "deleted": 50,
+    "chain_extra": 31,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.962962962962963,
+    "T3": 7,
+    "required": 108,
+    "unconnected_legal": 4,
+    "final_copper": 1059,
+    "final_sha": "94d31c9e2715f784",
+    "total_s": 4.4,
+    "cores": 1
+   },
+   "chain_rounds": {
+    "rounds_logged": 6,
+    "deleted_median": 7.5,
+    "deleted_max": 18,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 5,
+     "via_dangling": 3
+    },
+    "rounds_only_track_dangling": 2,
+    "rounds_deleting_1": 0,
+    "drc_s_median": 0.361
+   },
+   "final_board": {
+    "same": true,
+    "only_item": 0,
+    "only_chain": 0,
+    "t2_equal": true
+   }
+  },
+  "S2": {
+   "run": "fr-keepout@v20-e5",
+   "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+   "kind": "scored",
+   "stored": {
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.9390581717451524,
+    "T3_drc_errors": 213,
+    "prune_rounds": 30,
+    "deleted_copper": 153,
+    "error": null,
+    "drc_runtime_s": null,
+    "required": 361
+   },
+   "item": {
+    "case": "S2",
+    "mode": "item",
+    "kind": "scored",
+    "max_rounds": 200,
+    "rounds": 30,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 35.1,
+    "copper_start": 1563,
+    "deleted": 153,
+    "chain_extra": 0,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.9390581717451524,
+    "T3": 213,
+    "required": 361,
+    "unconnected_legal": 22,
+    "final_copper": 1410,
+    "final_sha": "62f4dff9da51e2c3",
+    "total_s": 38.3,
+    "cores": 2
+   },
+   "item_rounds": {
+    "rounds_logged": 30,
+    "deleted_median": 4.0,
+    "deleted_max": 30,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 29,
+     "via_dangling": 3
+    },
+    "rounds_only_track_dangling": 26,
+    "rounds_deleting_1": 8,
+    "drc_s_median": 0.6795,
+    "after_round_30": {
+     "errors": 172,
+     "by_type": {
+      "courtyards_overlap": 7,
+      "drill_out_of_range": 163,
+      "solder_mask_bridge": 2
+     },
+     "unconnected": 22,
+     "t2_of_that_board_not_legal": 0.9391
+    }
+   },
+   "chain": {
+    "case": "S2",
+    "mode": "chain",
+    "kind": "scored",
+    "max_rounds": 200,
+    "rounds": 5,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 5.3,
+    "copper_start": 1563,
+    "deleted": 154,
+    "chain_extra": 103,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.9390581717451524,
+    "T3": 213,
+    "required": 361,
+    "unconnected_legal": 22,
+    "final_copper": 1409,
+    "final_sha": "3a3c233114517760",
+    "total_s": 7.5,
+    "cores": 1
+   },
+   "chain_rounds": {
+    "rounds_logged": 5,
+    "deleted_median": 19,
+    "deleted_max": 66,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 4,
+     "via_dangling": 2
+    },
+    "rounds_only_track_dangling": 2,
+    "rounds_deleting_1": 0,
+    "drc_s_median": 0.56
+   },
+   "final_board": {
+    "same": false,
+    "only_item": 1,
+    "only_chain": 0,
+    "t2_equal": true
+   }
+  },
+  "S3": {
+   "run": "fr-keepout@v20-e5",
+   "board": "pcbench__kitspace_120-channel-test-board",
+   "kind": "scored",
+   "stored": {
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.5180722891566265,
+    "T3_drc_errors": 64,
+    "prune_rounds": 21,
+    "deleted_copper": 218,
+    "error": null,
+    "drc_runtime_s": null,
+    "required": 249
+   },
+   "item": {
+    "case": "S3",
+    "mode": "item",
+    "kind": "scored",
+    "max_rounds": 200,
+    "rounds": 21,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 15.3,
+    "copper_start": 719,
+    "deleted": 218,
+    "chain_extra": 0,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.5180722891566265,
+    "T3": 64,
+    "required": 249,
+    "unconnected_legal": 120,
+    "final_copper": 501,
+    "final_sha": "dc397d1f59f4d9af",
+    "total_s": 17.7,
+    "cores": 2
+   },
+   "item_rounds": {
+    "rounds_logged": 21,
+    "deleted_median": 7,
+    "deleted_max": 43,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 19,
+     "via_dangling": 9
+    },
+    "rounds_only_track_dangling": 11,
+    "rounds_deleting_1": 1,
+    "drc_s_median": 0.581
+   },
+   "chain": {
+    "case": "S3",
+    "mode": "chain",
+    "kind": "scored",
+    "max_rounds": 200,
+    "rounds": 7,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 3.5,
+    "copper_start": 719,
+    "deleted": 220,
+    "chain_extra": 114,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.5180722891566265,
+    "T3": 64,
+    "required": 249,
+    "unconnected_legal": 120,
+    "final_copper": 499,
+    "final_sha": "accf0e4595f28b20",
+    "total_s": 5.0,
+    "cores": 1
+   },
+   "chain_rounds": {
+    "rounds_logged": 7,
+    "deleted_median": 21,
+    "deleted_max": 103,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 6,
+     "via_dangling": 5
+    },
+    "rounds_only_track_dangling": 1,
+    "rounds_deleting_1": 1,
+    "drc_s_median": 0.363
+   },
+   "final_board": {
+    "same": false,
+    "only_item": 2,
+    "only_chain": 0,
+    "t2_equal": true
+   }
+  },
+  "S4": {
+   "run": "fr-keepout@v20-e5",
+   "board": "pcbench__mearm-base-pcb_ServoPCB",
+   "kind": "scored",
+   "stored": {
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.6428571428571428,
+    "T3_drc_errors": 11,
+    "prune_rounds": 29,
+    "deleted_copper": 105,
+    "error": null,
+    "drc_runtime_s": null,
+    "required": 14
+   },
+   "item": {
+    "case": "S4",
+    "mode": "item",
+    "kind": "scored",
+    "max_rounds": 200,
+    "rounds": 29,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 13.6,
+    "copper_start": 162,
+    "deleted": 105,
+    "chain_extra": 0,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.6428571428571428,
+    "T3": 11,
+    "required": 14,
+    "unconnected_legal": 5,
+    "final_copper": 57,
+    "final_sha": "69d82f9148adbe7a",
+    "total_s": 15.0,
+    "cores": 2
+   },
+   "item_rounds": {
+    "rounds_logged": 29,
+    "deleted_median": 2,
+    "deleted_max": 16,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 28
+    },
+    "rounds_only_track_dangling": 28,
+    "rounds_deleting_1": 7,
+    "drc_s_median": 0.502
+   },
+   "chain": {
+    "case": "S4",
+    "mode": "chain",
+    "kind": "scored",
+    "max_rounds": 200,
+    "rounds": 24,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 7.0,
+    "copper_start": 162,
+    "deleted": 105,
+    "chain_extra": 19,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.6428571428571428,
+    "T3": 11,
+    "required": 14,
+    "unconnected_legal": 5,
+    "final_copper": 57,
+    "final_sha": "69d82f9148adbe7a",
+    "total_s": 8.0,
+    "cores": 1
+   },
+   "chain_rounds": {
+    "rounds_logged": 24,
+    "deleted_median": 2.5,
+    "deleted_max": 23,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 23
+    },
+    "rounds_only_track_dangling": 23,
+    "rounds_deleting_1": 4,
+    "drc_s_median": 0.266
+   },
+   "final_board": {
+    "same": true,
+    "only_item": 0,
+    "only_chain": 0,
+    "t2_equal": true
+   }
+  },
+  "S5": {
+   "run": "fr-keepout@v20-e5-rr",
+   "board": "pcbench__NRC2016_usb_sio",
+   "kind": "scored",
+   "stored": {
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.8795180722891567,
+    "T3_drc_errors": 20,
+    "prune_rounds": 29,
+    "deleted_copper": 111,
+    "error": null,
+    "drc_runtime_s": null,
+    "required": 83
+   },
+   "item": {
+    "case": "S5",
+    "mode": "item",
+    "kind": "scored",
+    "max_rounds": 200,
+    "rounds": 29,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 19.4,
+    "copper_start": 844,
+    "deleted": 111,
+    "chain_extra": 0,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.8795180722891567,
+    "T3": 20,
+    "required": 83,
+    "unconnected_legal": 10,
+    "final_copper": 733,
+    "final_sha": "77cfc34f980f8b33",
+    "total_s": 21.0,
+    "cores": 2
+   },
+   "item_rounds": {
+    "rounds_logged": 29,
+    "deleted_median": 3,
+    "deleted_max": 13,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 28,
+     "via_dangling": 2
+    },
+    "rounds_only_track_dangling": 26,
+    "rounds_deleting_1": 8,
+    "drc_s_median": 0.571
+   },
+   "chain": {
+    "case": "S5",
+    "mode": "chain",
+    "kind": "scored",
+    "max_rounds": 200,
+    "rounds": 14,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 7.9,
+    "copper_start": 844,
+    "deleted": 127,
+    "chain_extra": 57,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.8795180722891567,
+    "T3": 20,
+    "required": 83,
+    "unconnected_legal": 10,
+    "final_copper": 717,
+    "final_sha": "b07e9978d09ad5c7",
+    "total_s": 9.2,
+    "cores": 1
+   },
+   "chain_rounds": {
+    "rounds_logged": 14,
+    "deleted_median": 7.0,
+    "deleted_max": 24,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 13,
+     "via_dangling": 4
+    },
+    "rounds_only_track_dangling": 9,
+    "rounds_deleting_1": 2,
+    "drc_s_median": 0.4325
+   },
+   "final_board": {
+    "same": false,
+    "only_item": 16,
+    "only_chain": 0,
+    "t2_equal": true
+   }
+  },
+  "S6": {
+   "run": "fr-keepout@v20-e5-rr",
+   "board": "pcbench__mearm-base-pcb_ServoPCB",
+   "kind": "scored",
+   "stored": {
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.6428571428571428,
+    "T3_drc_errors": 15,
+    "prune_rounds": 29,
+    "deleted_copper": 107,
+    "error": null,
+    "drc_runtime_s": null,
+    "required": 14
+   },
+   "item": {
+    "case": "S6",
+    "mode": "item",
+    "kind": "scored",
+    "max_rounds": 200,
+    "rounds": 29,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 14.4,
+    "copper_start": 164,
+    "deleted": 107,
+    "chain_extra": 0,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.6428571428571428,
+    "T3": 15,
+    "required": 14,
+    "unconnected_legal": 5,
+    "final_copper": 57,
+    "final_sha": "ea5fdd6919cde8c1",
+    "total_s": 15.8,
+    "cores": 2
+   },
+   "item_rounds": {
+    "rounds_logged": 29,
+    "deleted_median": 2,
+    "deleted_max": 14,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 28
+    },
+    "rounds_only_track_dangling": 28,
+    "rounds_deleting_1": 7,
+    "drc_s_median": 0.506
+   },
+   "chain": {
+    "case": "S6",
+    "mode": "chain",
+    "kind": "scored",
+    "max_rounds": 200,
+    "rounds": 24,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 7.2,
+    "copper_start": 164,
+    "deleted": 107,
+    "chain_extra": 25,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.6428571428571428,
+    "T3": 15,
+    "required": 14,
+    "unconnected_legal": 5,
+    "final_copper": 57,
+    "final_sha": "ea5fdd6919cde8c1",
+    "total_s": 8.2,
+    "cores": 1
+   },
+   "chain_rounds": {
+    "rounds_logged": 24,
+    "deleted_median": 2.0,
+    "deleted_max": 24,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 23
+    },
+    "rounds_only_track_dangling": 23,
+    "rounds_deleting_1": 4,
+    "drc_s_median": 0.278
+   },
+   "final_board": {
+    "same": true,
+    "only_item": 0,
+    "only_chain": 0,
+    "t2_equal": true
+   }
+  },
+  "S7": {
+   "run": "fr-keepout@v20-e5-rr",
+   "board": "pcbench__wavegen_waveform-generator",
+   "kind": "scored",
+   "stored": {
+    "T1_shorts": 0,
+    "T2_legal_completion": 0.8698630136986302,
+    "T3_drc_errors": 42,
+    "prune_rounds": 26,
+    "deleted_copper": 60,
+    "error": null,
+    "drc_runtime_s": null,
+    "required": 146
+   },
+   "item": {
+    "case": "S7",
+    "mode": "item",
+    "kind": "scored",
+    "max_rounds": 30,
+    "rounds": 26,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 15.4,
+    "copper_start": 530,
+    "deleted": 60,
+    "chain_extra": 0,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.8698630136986302,
+    "T3": 42,
+    "required": 146,
+    "unconnected_legal": 19,
+    "final_copper": 470,
+    "final_sha": "6d8842febbdfc7bb",
+    "total_s": 16.9,
+    "cores": 4
+   },
+   "item_rounds": {
+    "rounds_logged": 26,
+    "deleted_median": 1.0,
+    "deleted_max": 10,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 24,
+     "via_dangling": 2
+    },
+    "rounds_only_track_dangling": 23,
+    "rounds_deleting_1": 20,
+    "drc_s_median": 0.5195000000000001
+   },
+   "chain": {
+    "case": "S7",
+    "mode": "chain",
+    "kind": "scored",
+    "max_rounds": 200,
+    "rounds": 20,
+    "converged": true,
+    "stop": "converged",
+    "loop_s": 8.4,
+    "copper_start": 530,
+    "deleted": 60,
+    "chain_extra": 21,
+    "zones_stripped": 0,
+    "T1": 0,
+    "T2": 0.8698630136986302,
+    "T3": 42,
+    "required": 146,
+    "unconnected_legal": 19,
+    "final_copper": 470,
+    "final_sha": "6d8842febbdfc7bb",
+    "total_s": 9.6,
+    "cores": 1
+   },
+   "chain_rounds": {
+    "rounds_logged": 20,
+    "deleted_median": 1.0,
+    "deleted_max": 27,
+    "rounds_by_named_type_after_round_1": {
+     "track_dangling": 19,
+     "via_dangling": 1
+    },
+    "rounds_only_track_dangling": 18,
+    "rounds_deleting_1": 16,
+    "drc_s_median": 0.32
+   },
+   "final_board": {
+    "same": true,
+    "only_item": 0,
+    "only_chain": 0,
+    "t2_equal": true
+   }
+  }
+ }
+}
