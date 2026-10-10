@@ -11,9 +11,17 @@ The free parts go in rows inside the outline, in reference order, ignoring conne
   after the cursor where its box, grown by EDGE_MM, lies inside the board area (outline minus cutouts), touches no
   keep-out that forbids footprints on its side, and stays GAP_MM clear of every box already there: fixed parts and
   placed parts on the same side, and on either side when one of the two has a drilled pad (a through-hole part
-  occupies both sides). The cursor never goes back: no hole is filled out of order.
-- A row that is full starts the next one below it. If a part finds no position, the rows do not fit: no board is
-  written and the result is {"status": "no fit"}, which the suite runner counts as a P0 failure.
+  occupies both sides). A row that is full for the part starts the next one below it.
+- First fit (the human's answer to comms/rfc/2026-10-09-grid-packing-no-fit.md, option B): a part that finds no
+  position at or after the cursor takes the first free position when the rows are scanned again from the top-left.
+  The second scan is the same scan (same boxes, gaps and order of positions) started at the top-left corner with
+  an empty cursor, so its rows are PITCH_MM apart; its position can lie anywhere on the board. Only such a part
+  fills a hole out of order; they are listed in "second_scan".
+- The cursor stays where it was after such a part (the lead's reading, pcb-n03 step 2c-2a): the next part tries at
+  or after the cursor first. A board on which no part needs the second scan gets the positions of the strict rule
+  ("the cursor never goes back"), which this rule replaced.
+- If the second scan finds no position either, the rows do not fit: no board is written and the result is
+  {"status": "no fit"}, which the suite runner counts as a P0 failure. "No position" means none on the two scans.
 The board is loaded and saved with pcbnew (eval.kicad_py's interpreter); only free footprints move.
 """
 from __future__ import annotations
@@ -106,10 +114,11 @@ def legal(r, fp):
 
 ab = box_mm(area.BBox())
 X0, Y0, X1, Y1 = ab[0] + EDGE, ab[1] + EDGE, ab[2] - EDGE, ab[3] - EDGE
-cx, cy, row_h, rows, done, spots = X0, Y0, 0.0, 1, 0, []
-for fp, r0 in todo:
-    w, h = r0[2] - r0[0], r0[3] - r0[1]
-    side, dr, spot = fp.IsFlipped(), drilled(fp), None
+
+def scan(fp, w, h, side, dr, cx, cy, row_h, rows):
+    """The first position in the rows from the cursor (cx, cy) on: (spot or None, cy, row_h, rows) as the scan
+    left them. A row with no position for the part ends: the next one starts below it."""
+    spot = None
     while spot is None and cy + h <= Y1 + EPS:
         x = cx
         while x + w <= X1 + EPS:
@@ -125,20 +134,34 @@ for fp, r0 in todo:
         if spot is None:   # the row is full for this part: the next row starts below it
             cy += (row_h + GAP) if row_h > 0 else PITCH
             cx, row_h, rows = X0, 0.0, rows + 1
-    if spot is None:
-        stop(4, ok=False, status="no fit", error="rows do not fit", placed=done, free=len(todo),
-             first_unplaced=fp.GetReference(), size_mm=[round(w, 3), round(h, 3)], rows=rows,
-             area_box=[round(v, 3) for v in ab], spots=spots)
+    return spot, cy, row_h, rows
+
+cx, cy, row_h, rows, done, spots, second = X0, Y0, 0.0, 1, 0, [], []
+for fp, r0 in todo:
+    w, h = r0[2] - r0[0], r0[3] - r0[1]
+    side, dr = fp.IsFlipped(), drilled(fp)
+    spot, ny, nh, nrows = scan(fp, w, h, side, dr, cx, cy, row_h, rows)
+    if spot is not None:
+        cx, cy, row_h, rows = spot[2] + GAP, ny, max(nh, h), nrows
+    else:   # first fit: the rows again from the top-left; the cursor stays where it was
+        spot = scan(fp, w, h, side, dr, X0, Y0, 0.0, 0)[0]
+        if spot is None:
+            stop(4, ok=False, status="no fit", error="rows do not fit", placed=done, free=len(todo),
+                 first_unplaced=fp.GetReference(), size_mm=[round(w, 3), round(h, 3)], rows=rows,
+                 area_box=[round(v, 3) for v in ab], second_scan=second, cursor=[round(cx, 4), round(cy, 4)],
+                 spots=spots)
+        second.append(fp.GetReference())
     fp.Move(P.VECTOR2I(int(round((spot[0] - r0[0]) * MM)), int(round((spot[1] - r0[1]) * MM))))
     blockers.append((spot, side, dr))
     spots.append([fp.GetReference(), round(spot[0], 4), round(spot[1], 4), "B" if side else "F"])
-    cx, row_h, done = spot[2] + GAP, max(row_h, h), done + 1
+    done += 1
 try:
     saved = bool(P.SaveBoard(out_path, b, True))
 except TypeError:
     saved = bool(P.SaveBoard(out_path, b))
 stop(0 if saved else 5, ok=saved, status="ok" if saved else "error", error=None if saved else "SaveBoard failed",
-     placed=done, free=len(todo), rows=rows, no_extent=skipped, spots=spots)
+     placed=done, free=len(todo), rows=rows, no_extent=skipped, second_scan=second,
+     cursor=[round(cx, 4), round(cy, 4)], spots=spots)
 '''
 
 

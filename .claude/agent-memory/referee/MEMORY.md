@@ -1,5 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [grid first fit](grid_first_fit.md) — first fit 27/35 (26/34 kept), P0 fails 0; grid_fit_ff.py TAG OUT [BASE]; keep old spots before a rule edit; pinned pytest via pin.py
 - [load window from file times](load_window_file_times.md) — load_window.py (lstat only, write once, --check); board folder's newest file = candidate end, scoring in the gap
 - [loss breakdown fields](loss_breakdown_fields.md) — loss_breakdown.py; A/B by subtraction only; time-cap proxy remaining_s <= 77; error row at tiers.detail.error
 - [playbook line cap](playbook_line_cap.md) — pb.py lint: 80 lines max; score-candidate-release is full; champion update = set_champion.py (single-run only)
@@ -7,7 +8,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [FR 2.5.0 check](fr250_reference_check.md) — plain 2.5.0 not better on dev-v2 e5 (fr250_e5.py); rules in docstring before rows; mean without error boards; CPU next to wall
 - [bar pairing + re-run](bar_pairing_rerun.md) — bar_pairing.py steps, then verdict_rerun.py --cfg/--expect/--check; v20 no/reject (2 error rows), v21 yes/promote pending hidden test (pcb-t4e); -win load-window run; first-run changes often don't repeat
 - [noise floor + bar files](noise_floor_files.md) — A/A launch = runs/referee/e6-aa/make_plan.py (worktree at release commit); noise_e5.py then rows_e5.py; T0/clean via compare.board_value; 3-run bar has no champion_run
-- [place e2e scorer](place_e2e_scorer.md) — git-archive tree; v21+e6 references: 34/35 pass (anima_MotorDrive dropped), clean 22/35 measured; grid fits 25/35; p6wn_report.py, place_report.py
+- [place e2e scorer](place_e2e_scorer.md) — git-archive tree; v21+e6 references: 34/35 pass (anima_MotorDrive dropped), clean 22/35 measured; grid fits 25/35 strict (first fit: grid_first_fit); p6wn_report.py, place_report.py
 - [place P0 calibration](place_p0_calibration.md) — 139 refs; own-frame pad box 59 pass not 61 (round pads at 45°); rerun whole suite before predicting; p0cal.py --tag, pin.py
 - [pcbench input errors](pcbench_input_errors.md) — 31/64 dev-v2 boards have fixed courtyard/mask errors (kept, never clean); matters for P0
 - [holdout plain commands](holdout_plain_commands.md) — every tools/holdout call bare; decision name has no "@"; pgrep is blind; 209 boards ~139 min; finished line has no times; answer = direct Edit of the report

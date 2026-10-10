@@ -41,7 +41,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="7.5"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="7.6"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -1389,8 +1389,8 @@ torch_apply() {   # PyTorch, downloaded and checked, goes into the project: betw
     return 0
   fi
   changed="$(lock_py changed "$ROOT/uv.lock" "$prep/uv.lock")"
-  if [[ -n "$changed" && -n "$(live_jobs)" ]]; then
-    torch_status ready version "$ver" detail "waits for a moment with no agent job running, because it also changes $changed"
+  if [[ -n "$(holdout_live)" || -n "$(live_jobs)" ]]; then   # their routers start from this environment: not under them
+    torch_status ready version "$ver" detail "waits for a moment with no agent job or hidden test running${changed:+ (it also changes $changed)}"
     return 0
   fi
   amd_gpu && amd=1
@@ -1562,12 +1562,44 @@ install_self() {
 }
 
 # ================================================================== Claude Code: one-time steps and checks
-job_alive() {   # job_alive <job folder>: its gpu-run wrapper still runs (the process with that number names the folder;
-                # a number the system has since given to another process doesn't count)
-  local d="${1%/}" pid
+job_alive() {   # job_alive <job folder>: the job still runs. tools/gpu-run's wrapper names its folder in its command
+                # line and touches a heartbeat every 30 s; another launcher (tools/holdout writes a pid file too) is the
+                # process that started when its pid file was written. A number the system has since given to another
+                # process (a crash leaves the pid file behind) doesn't count: that process started later.
+  local d="${1%/}" pid st wt args hb now
   [[ -f "$d/pid" && ! -f "$d/exit_code" ]] || return 1
-  pid="$(cat "$d/pid" 2> /dev/null)"
-  [[ "$pid" =~ ^[0-9]+$ ]] && alive_pid "$pid" && ps -o args= -p "$pid" 2> /dev/null | grep -qF "$d"
+  pid="$(head -c 20 "$d/pid" 2> /dev/null | tr -cd '0-9')"
+  [[ -n "$pid" ]] && alive_pid "$pid" || return 1
+  args="$(ps -ww -o args= -p "$pid" 2> /dev/null)"
+  [[ "$args" == *"$d"* ]] && return 0                  # tools/gpu-run's wrapper names its folder
+  [[ "$args" == *"$HOLDOUT_JOBS/"* ]] && return 0      # a hidden test's wrapper (its record under runs/jobs points to it)
+  now="$(date +%s)"; hb="$(stat -c %Y "$d/heartbeat" 2> /dev/null || echo 0)"
+  (( hb > 0 && now - hb >= 0 && now - hb < 120 )) && return 0   # gpu-run's heartbeat, every 30 s
+  st="$(pstart_epoch "$pid")" || return 1
+  wt="$(stat -c %Y "$d/pid" 2> /dev/null || echo 0)"
+  (( st > 0 && st - wt < 120 && wt - st < 120 ))
+}
+pstart_epoch() {   # pstart_epoch <pid>: when the process started, in seconds since 1970
+  local t b hz
+  t="$(pstart "$1")" || return 1
+  b="$(awk '$1 == "btime" {print $2}' /proc/stat 2> /dev/null)"; hz="$(getconf CLK_TCK 2> /dev/null || echo 100)"
+  [[ "$t" =~ ^[0-9]+$ && "$b" =~ ^[0-9]+$ && "$hz" =~ ^[0-9]+$ ]] || return 1
+  echo $(( b + t / hz ))
+}
+HOLDOUT_JOBS="$HOME/.local/state/pcb/holdout/jobs"   # tools/holdout's private state (the agents can't read it)
+holdout_live() {   # the hidden-test runs that haven't answered yet: their ids (nothing else of them is read)
+  local d pid st wt
+  for d in "$HOLDOUT_JOBS"/*/; do
+    d="${d%/}"
+    [[ -d "$d" && ! -L "$d" && ! -s "$d/answer" && -f "$d/pid" ]] || continue
+    pid="$(head -c 20 "$d/pid" 2> /dev/null | tr -cd '0-9')"
+    [[ -n "$pid" ]] && alive_pid "$pid" || continue
+    if [[ "$(ps -ww -o args= -p "$pid" 2> /dev/null)" == *"$d"* ]]; then basename "$d"; continue; fi   # its wrapper names it
+    st="$(pstart_epoch "$pid")" || continue
+    wt="$(stat -c %Y "$d/pid" 2> /dev/null || echo 0)"
+    (( st - wt < 120 && wt - st < 120 )) && basename "$d"
+  done
+  return 0
 }
 live_jobs() {   # detached jobs of the agents (tools/gpu-run) that are still running: their ids
   local d
@@ -1690,9 +1722,12 @@ smoke_test() {   # a real headless session must run a sandboxed Bash command, or
 # ================================================================== answers to the agents' requests
 dget() { sed -n "s/^$2=//p" "$1" | head -n 1; }
 record() {   # record <rfc file or bd:<id>> <accepted|rejected|answered> <action> <reason or answer>
-  printf 'file=%s\ndecision=%s\naction=%s\nreason=%s\n' "${1#"$ROOT"/}" "$2" "$3" "${4//$'\n'/ }" \
+  local sha=""
+  [[ "$1" != bd:* && -f "$1" ]] && sha="$(req_sha "$1")"
+  printf 'file=%s\ndecision=%s\naction=%s\nreason=%s\nsha=%s\n' "${1#"$ROOT"/}" "$2" "$3" "${4//$'\n'/ }" "$sha" \
     > "$STATE/decisions/$(basename "$1").env"
 }
+req_sha() { grep -viE '^[[:space:]*_>#-]*(status|decision)[*_]*[[:space:]]*:' "$1" 2> /dev/null | sha256sum | cut -c1-16; }
 amd_gpu() { [[ "${PCB_GPU_VENDOR:-}" == amd ]] || { [[ -z "${PCB_GPU_VENDOR:-}" ]] && grep -qs 0x1002 /sys/class/drm/card*/device/vendor; }; }
 enable_rocm_index() {   # enable_rocm_index <pyproject.toml> [packages]: PyPI's torch wheels are CUDA builds; on AMD,
                         # pyproject.toml must point torch (and torchvision, torchaudio if named) at ROCm wheels
@@ -1706,13 +1741,19 @@ enable_rocm_index() {   # enable_rocm_index <pyproject.toml> [packages]: PyPI's 
 }
 wants_torch() { local re=' (torch|torchvision|torchaudio)([ =<>!~[]|$)'; [[ " $* " =~ $re ]]; }
 apply_decisions() {   # carry out answered requests and commit them; only while no cycle runs
-  local d f decision action reason msg ids id note k known
+  local d f decision action reason msg ids id note k known sha
   local -a keys=()
   for d in "$STATE"/decisions/*.env; do
     [[ -e "$d" ]] || continue
     if busy; then say "A cycle is running: your answers are saved and get applied when it's idle."; return 0; fi
     f="$(dget "$d" file)"; decision="$(dget "$d" decision)"; action="$(dget "$d" action)"; reason="$(dget "$d" reason)"
     if [[ "$f" != bd:* && ! -f "$ROOT/$f" ]]; then mv "$d" "$STATE/done/"; continue; fi
+    sha="$(dget "$d" sha)"
+    if [[ -n "$sha" && "$f" != bd:* && "$(req_sha "$ROOT/$f")" != "$sha" ]]; then   # the lead rewrote it since you answered
+      warn "  $f changed after you answered it, so your answer isn't applied; it's waiting for you again."
+      event request key "$f" result "not applied: the request changed after the answer; answer it again"
+      rm -f "$d"; continue
+    fi
     if [[ "$f" == bd:* ]]; then   # answered earlier, but no longer a request for you (an agent's own task, or closed)
       if (( ! ${#keys[@]} )); then collect_requests; keys=("${REQ_KEY[@]}" ""); fi
       known=0; for k in "${keys[@]}"; do [[ "$k" == "$f" ]] && known=1; done
@@ -1722,6 +1763,16 @@ apply_decisions() {   # carry out answered requests and commit them; only while 
       fi
     fi
     note=""
+    # nothing in the project changes under a hidden test, nor the packages under a running job ("applied": pcb inbox
+    # made the change already; a request for just torch starts a download, and the download waits by itself)
+    local torch_re='^uv:torch([<>=!~][^[:space:]]*)?$' changes=0
+    [[ "$action" =~ ^(claude|uv:.*|release:.*)$ && ! "$action" =~ $torch_re ]] && changes=1
+    if (( changes )) && [[ -n "$(holdout_live)" ]]; then
+      say "  $f: waits until the hidden test answers (it would change the project under the run)"; continue
+    fi
+    if (( changes )) && [[ "$action" == uv:* && -n "$(live_jobs)" ]]; then
+      say "  $f: waits for a moment with no agent job running (uv changes the environment the jobs run in)"; continue
+    fi
     if [[ "$decision" == accepted || "$action" == claude ]]; then   # what an approval (or an applied answer) does
       case "$action" in
         release:e[0-9]*) printf '%s\n' "${action#release:}" > "$ROOT/eval/VERSION"; note="eval/VERSION = ${action#release:}" ;;
@@ -1802,7 +1853,7 @@ req_text() {   # req_text <rfc file or bd:<id>>: the request as the agents wrote
 req_proposal() {   # stdin: a request's text. Its "proposal" section (up to the next one: expected effect, verify, ...),
                    # what it asks to change; all of it when it has no such section
   awk '{ l = tolower($0) }
-       !p && l ~ /^[[:space:]*_#>-]*proposal/ { p = 1; print; next }
+       !p && l ~ /^[[:space:]*_#>-]*propos(al|ed)/ { p = 1; print; next }
        p && l ~ /^[[:space:]*_#>-]*(expected effects?|effects?|verify|verification|rollback|decision|risks?|alternatives?|cost)[[:space:]*_]*([:(]|$)/ { exit }
        p { print }
        { all = all $0 "\n" }
@@ -1815,6 +1866,15 @@ req_kind() {   # req_kind <rfc file or bd:<id>>: "release eN", "uv <packages>", 
   if [[ -n "$rel" ]]; then echo "release $rel"; return; fi
   pk="$(packages_in - <<< "$text")"
   if [[ -n "$pk" ]]; then echo "uv $pk"; return; fi
+  if grep -qiE '^[[:space:]*_#>-]*questions?([[:space:]*_]|$|[:(])' <<< "$text" && ! grep -qiE '^[[:space:]*_#>-]*propos(al|ed)' <<< "$text"; then
+    # questions for you: the lead acts on your answer (Approve = its defaults), unless a question is about editing a
+    # file only you can change ("raise the cap in program.md?"); a mention of one ("as program.md compares") isn't
+    local qs; qs="$(awk '{ l = tolower($0) } !q && l ~ /^[[:space:]*_#>-]*questions?([[:space:]*_]|$|[:(])/ { q = 1 } q' <<< "$text")"
+    qs="$(grep -iE 'program\.md|CLAUDE\.md|START_HERE|pyproject|\.claude/|tools/|ops/|allowedDomains' <<< "$qs" || true)"
+    if grep -qiE '\b(edit|edits|change|changes|set|raise|lower|add|remove|delete|replace|becomes?|write|rename|move)\b' <<< "$qs"
+    then echo change; else echo decide; fi
+    return
+  fi
   # what it proposes to change decides: a request that only mentions program.md while it explains is still the agents'
   local prop; prop="$(req_proposal <<< "$text")"   # (not piped into grep -q: with pipefail, awk's SIGPIPE would count)
   if grep -qiE 'program\.md|CLAUDE\.md|START_HERE|pyproject|\.claude/|tools/|ops/|allowedDomains|git (update-ref|config)' <<< "$prop"
@@ -1856,6 +1916,10 @@ apply_headless() {   # apply_headless <rfc file or bd:<id>> [answer]: a headless
 }
 apply_manual() {   # apply_manual <key> <where Claude finds it> [decision] [answer]: Claude makes the change, tests run
   local f="$1" where="$2" decision="${3:-accepted}" answer="${4:-}"
+  if [[ -n "$(holdout_live)" ]]; then
+    say "  A hidden test is running, and nothing in the project changes under it: this stays open until it answers."
+    return 1
+  fi
   if busy || ! take_lock; then
     say "  A cycle is running. This one needs you at the keyboard, so it stays open: run pcb inbox again when pcb shows it idle."
     return 1
@@ -2172,6 +2236,10 @@ cmd_heal() {   # pcb heal [on|off|status]: what the pcb-heal timer runs every 10
   exec 8> "$STATE/heal.lock"; flock -n 8 || return 0
   date +%s > "$STATE/heal.last"
   reap_lost_jobs > /dev/null
+  if ! busy && compgen -G "$STATE/decisions/*.env" > /dev/null && take_lock; then   # answers that waited (a hidden test, a
+    apply_decisions > /dev/null 2>&1; drop_lock                                      # job): no cycle runs, so now
+  fi
+  if [[ "$(torch_state)" == ready ]] && ! busy && take_lock; then torch_apply > /dev/null 2>&1; drop_lock; fi
   if [[ -f "$TORCH_DIR/request" ]] && ! torch_running && [[ "$(torch_state)" =~ ^(starting|resolving|downloading|checking|retrying)$ ]]; then
     in_own_scope "$SELF" torch start > /dev/null 2>&1 && event heal action "started the PyTorch download again" reason "it had stopped while $(torch_state) (a reboot?)"
   fi
@@ -2298,7 +2366,7 @@ watch_driver() {   # watch_driver <pid>: wait for the cycle driver to end (0). I
                    # what the role mustn't touch, commits and carries on. If it still shows nothing 5 minutes later,
                    # or has no processes to stop, stop the driver itself (1). What they were doing goes to the run log.
   local pid="$1" stall="${PCB_STALL_SECS:-$(( ${PCB_STALL_MIN:-30} * 60 ))}" every="${PCB_WATCH_EVERY:-60}"
-  local grace="${PCB_STALL_GRACE_SECS:-300}" start now mark mins last=0 snap kicked=0 kids procs tree k lt jobseen=0 limit_until=0
+  local grace="${PCB_STALL_GRACE_SECS:-300}" start now mark mins last=0 snap kicked=0 kids procs tree k lt jobseen=0 limit_until=0 kargs
   local re='plan usage limit; sleeping ([0-9]+) min'
   start="$(date +%s)"
   snap="$(mktemp)"; tx_list > "$snap"
@@ -2310,7 +2378,11 @@ watch_driver() {   # watch_driver <pid>: wait for the cycle driver to end (0). I
     kill -0 "$pid" 2> /dev/null || break
     reap_lost_jobs
     mark="$(progress_mark "$snap")"; (( mark < start )) && mark=$start
-    [[ -n "$(live_jobs)" ]] && jobseen=$now   # an agent's GPU job runs: the driver may be waiting for it
+    # an agent's job runs and no step does: the driver may be waiting for it (a hung step isn't excused by a job)
+    if [[ -n "$(live_jobs)" ]]; then
+      kargs="$(ps -ww -o args= -p "$(descendants "$pid" | tr '\n' ',' | sed 's/,$//')" 2> /dev/null || true)"
+      [[ "$kargs" == *" -p "*"--agent "* ]] || jobseen=$now
+    fi
     (( jobseen > mark )) && mark=$jobseen
     lt="$(stat -c %Y "$LOG" 2> /dev/null || echo 0)"   # a plan-limit sleep this driver announced: until its end + 10 min
     if (( lt >= start )) && [[ "$(tail -n 1 "$LOG" 2> /dev/null)" =~ $re ]]; then limit_until=$(( lt + BASH_REMATCH[1] * 60 + 600 )); fi
@@ -8574,7 +8646,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "7.5"
+REV = "7.6"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -8803,6 +8875,15 @@ def _boot_time():
 
 HZ = os.sysconf("SC_CLK_TCK") if hasattr(os, "sysconf") else 100
 BOOT = _boot_time()
+_boot_read = [time.time()]
+
+
+def boot_time():
+    """When the system booted, by today's clock: read again every minute, so a clock step doesn't skew start times."""
+    global BOOT
+    if time.time() - _boot_read[0] > 60:
+        BOOT, _boot_read[0] = _boot_time(), time.time()
+    return BOOT
 
 
 def proc_stat(pid):
@@ -8810,7 +8891,7 @@ def proc_stat(pid):
     try:
         with open(f"/proc/{pid}/stat") as fh:
             fields = fh.read().rsplit(")", 1)[1].split()
-        return fields[0], int(fields[1]), int(fields[11]) + int(fields[12]), BOOT + int(fields[19]) / HZ
+        return fields[0], int(fields[1]), int(fields[11]) + int(fields[12]), boot_time() + int(fields[19]) / HZ
     except (OSError, ValueError, IndexError):
         return None
 
@@ -9351,13 +9432,20 @@ def job_title(jid, cmd):
 
 
 def job_alive(pid, jdir, launched):
-    """A gpu-run job runs while its wrapper does: the process with that number names the job's folder. A number the
-    system has since given to another process (a crash leaves the pid file behind) doesn't count."""
+    """A job runs while its process does: tools/gpu-run's wrapper names the job's folder in its command line and
+    touches a heartbeat every 30 s; another launcher (tools/holdout writes a pid file too) is the process that started
+    when its pid file was written. A number the system has since given to another process (a crash leaves the pid
+    file behind) doesn't count: that process started later."""
     if not alive(pid):
         return False
-    argv = proc_argv(pid)
-    if argv:
-        return f"runs/jobs/{jdir.name}" in " ".join(argv)
+    a = " ".join(proc_argv(pid))
+    if f"runs/jobs/{jdir.name}" in a or str(HOLDOUT_PRIV / "jobs") + "/" in a:   # gpu-run's wrapper, a hidden test's
+        return True
+    try:
+        if 0 <= time.time() - (jdir / "heartbeat").stat().st_mtime < 120:   # gpu-run's heartbeat, every 30 s
+            return True
+    except OSError:
+        pass
     st = proc_stat(pid)
     return bool(st) and abs(st[3] - launched) < 120
 
@@ -9507,17 +9595,23 @@ def holdout_rows(limit=6):
     jobs_dir = HOLDOUT_PRIV / "jobs"
     out = []
     try:
-        dirs = sorted((d for d in jobs_dir.iterdir() if d.is_dir() and not d.is_symlink()),
-                      key=lambda d: d.stat().st_mtime, reverse=True)[:limit]
+        alld = sorted((d for d in jobs_dir.iterdir() if d.is_dir() and not d.is_symlink()),
+                      key=lambda d: d.stat().st_mtime, reverse=True)
     except OSError:
         return out
+    dirs = alld[:limit] + [d for d in alld[limit:60] if not (d / "answer").exists() and (d / "pid").exists()]
 
     def own(p):
         return read(p).strip() if p.is_file() and not p.is_symlink() else ""
     for d in dirs:
         ans = own(d / "answer")
         pid = own(d / "pid")
-        running = not ans and pid.isdigit() and alive(pid)
+        try:
+            launched = (d / "pid").stat().st_mtime
+        except OSError:
+            launched = 0
+        st = proc_stat(pid) if re.fullmatch(r"[0-9]{1,9}", pid) else None
+        running = not ans and bool(st) and st[0] != "Z" and (str(d) in " ".join(proc_argv(pid)) or abs(st[3] - launched) < 120)
         out.append({"id": d.name, "mode": own(d / "mode"), "decision": own(d / "decision"), "need": own(d / "need"),
                     "started": own(d / "started"), "answer": ans if ans in ("yes", "no", "error") else "",
                     "running": running, "mtime": d.stat().st_mtime})
@@ -10982,7 +11076,7 @@ def request_options(text):
             opts.append({"id": m.group(1).upper(), "text": m.group(2).strip()})
         elif opts and x.strip() and x[:1] in (" ", "\t"):
             opts[-1]["text"] += " " + x.strip()
-    if len(opts) < 2 or not re.search(r"\b(pick|choose|option|options|either|one of)\b", " ".join(sec), re.I):
+    if len(opts) < 2 or not re.search(r"\b(pick|choose|choice|option|options|either|one of)\b", " ".join(sec), re.I):
         return []
     for o in opts:
         t = re.sub(r"\*\*", "", o["text"])
@@ -13168,6 +13262,7 @@ function reqRow(r) {
   else acts.append(primary, mkBtn("Answer…", "", () => openForm("answer")), mkBtn("Reject…", "", () => openForm("reject")), det);
   box.append(acts);
   if (r.kind === "change") box.append(el("div", "note", "Claude makes the change before the next cycle, then the self-tests run. If they fail, the change is set aside and the request stays open."));
+  else if (r.kind === "decide" && opts.length < 2) box.append(el("div", "note", "Approve = the lead goes ahead with what it proposes (its defaults, where it asks questions). To choose otherwise, use Answer…"));
   function openForm(which) {
     box.dataset.keep = "1"; form.classList.add("open"); formActs.textContent = "";
     ta.placeholder = which === "answer" ? "Your answer (the agents read it)" : "Why (the agents read it)";
