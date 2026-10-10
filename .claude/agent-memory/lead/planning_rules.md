@@ -4,6 +4,16 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- A wait PLAN checks FIRST that `bd ready -l role:builder --json` and `-l role:referee --json` are both empty
+  (PLAN c20261010-041422). tools/cycle.py nothing_ready() lets the driver wait on a live gpu-run job only then;
+  in_progress beads don't count. Two READY referee beads (pcb-k9f, pcb-n03) sat behind the in_progress scoring
+  bead and could not run beside the verdict job, yet they kept a cycle starting every 9 min for 4 PLANs.
+  **Why:** each wait cycle costs a lead PLAN and REVIEW that can only note "still running".
+  **How to apply:** snooze such beads (`bd defer <id> --until=+3h`, bd note with the reason, read .defer_until
+  back), create no ready bead during the wait, and list the undefers on a [lead] line of STATUS Next. The cost:
+  no cycle reads `uptime` beside the job, so the scoring bead asks the Referee for `uptime` and the `some` line
+  of /proc/pressure/cpu at the launch and at the verdict step (total= is cumulative microseconds; calm rate
+  .06 s per min on 10-10, limit not calibrated). `sar` is installed but the lead's Bash asks approval for it.
 - A wait PLAN with no builder task is the time to rewrite the deferred bead's spec (PLAN c20261010-040541). The
   handoff had left two things "for the PLAN that undefers pcb-x07" (a stale "NEXT = STEP 1c" text of 12.8k chars,
   and whether step 2 also routes two boards at a second setting); that PLAN will be the verdict one, with the least
