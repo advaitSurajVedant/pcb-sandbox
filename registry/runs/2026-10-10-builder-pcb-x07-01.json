@@ -1,0 +1,22 @@
+{
+  "run_id": "2026-10-10-builder-pcb-x07-01",
+  "role": "builder",
+  "task": "pcb-x07",
+  "hypothesis": "placing the free parts at a channel scale above 1 (--spread 2: channels 2 then 1.5, then v3's ladder) uses the room the board has and cuts the lost connections of v3 on motor and 74Logic",
+  "commit": "uncommitted (driver commits the step); base 07771c4",
+  "config": {"placer": "router.place.placer", "channel": 1, "spread": 2, "budget_s": 60,
+            "commands": ["tools/q uv run python scripts/place_run_all.py --budget-s 60 --out runs/builder/placement-v4-off --channel 1 --spread 0",
+                         "tools/q uv run python scripts/place_run_all.py --budget-s 60 --out runs/builder/placement-v4 --channel 1 --spread 2",
+                         "PLACE_OUT=runs/builder/placement-v4 scripts/eval_p0_all.py; uv run python scripts/pad_check_all.py runs/builder/placement-v4",
+                         "uv run python scripts/placement_compare.py runs/builder/placement-v4 runs/builder/placement-v4/compare_v4.tsv",
+                         "python3 scripts/place_v4_table.py"]},
+  "dataset": "data/boards/placement (35 place-v1 boards)",
+  "seeds": [0],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 60, "gpu_h": 0},
+  "outputs": ["runs/builder/placement-v4/", "runs/builder/placement-v4-off/", "scripts/place_v4_table.py"],
+  "informational_metrics": {"off_differs_from_v3": 0, "on_differs_from_v3": 35, "p0": "35/35", "pad_conflicts": 0,
+                            "max_hpwl_rise": 1.135, "mean_hpwl_ratio": 1.032, "max_placer_s": 2.5,
+                            "routed": "no (step 2 waits for the e5-v21 gate)"},
+  "status": "done"
+}

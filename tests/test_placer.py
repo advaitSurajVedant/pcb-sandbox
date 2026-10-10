@@ -66,3 +66,17 @@ def test_no_room_summary_is_nonzero_exit(monkeypatch, tmp_path):
 
     monkeypatch.setattr(placer, "place", boom)
     assert placer.main(["a", "b", str(tmp_path / "o.kicad_pcb")]) == 3
+
+
+def test_zero_free_parts_copies_input(tmp_path):
+    """pcb-yf8: a board with no free part is written unchanged and the placer succeeds."""
+    fx = json.load(open(BOARD / "fixed.json"))
+    fx["fixed"] = fx["fixed"] + fx["free"]
+    fx["free"] = []
+    fj = tmp_path / "fixed.json"
+    fj.write_text(json.dumps(fx))
+    out = tmp_path / "placed.kicad_pcb"
+    s = placer.place(str(BOARD / "input.kicad_pcb"), str(fj), str(out), budget_s=30)
+    assert s["ok"] and s["free"] == 0
+    assert out.read_bytes() == (BOARD / "input.kicad_pcb").read_bytes()
+    assert placer.main([str(BOARD / "input.kicad_pcb"), str(fj), str(tmp_path / "o2.kicad_pcb")]) == 0
