@@ -4,6 +4,15 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- Wait cycles and gate budgets (PLAN c20261010-031614). While a verdict job blocks routing for several cycles, every
+  builder step on the exploring line still counts toward its gate (placement: 9 steps), even a step that only
+  checks the routing gate. **Why:** pcb-x07 would have spent placement steps 7 to 9 on gate checks before its
+  routed test and before place-v1 could be released. **How to apply:** give the line ONE no-routing diagnostic
+  step that makes the routed test decisive (first check, a static sweep of the same option, the pick rule for
+  what gets routed fixed before routing), then bd defer its bead and put a no-line measurement bead in progress
+  for the builder; give the Referee a stored-row diagnosis under its scoring claim (no eval/ edit while a
+  candidate's jobs are in flight). When a gate will fall due before its suite can be released, write it on the
+  [human] line at that PLAN; do not pick a lenient reading yourself.
 - A REVIEW's "next method step" aim needs a column behind it. My REVIEW c20261010-023509 named "fewer crossings on
   motor and 74Logic" from pcb-3wt's routed-copper crossings; the placement table (compare_v3.tsv) has no crossing
   column, and its motor row showed something else (v3 in .62 of the reference's area, rudy_peak twice), while
