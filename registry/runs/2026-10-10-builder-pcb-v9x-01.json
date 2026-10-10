@@ -1,0 +1,19 @@
+{
+ "run_id": "2026-10-10-builder-pcb-v9x-01",
+ "role": "builder",
+ "task": "pcb-v9x",
+ "hypothesis": "measure only: on the 225 pad-box pairs of the 21 human placements, the pads themselves rarely touch, so P0 on pad shapes would pass most of the 21",
+ "commit": "HEAD 9ee55f8 plus scripts/p0_pad_shapes.py (no router/ or eval/ change)",
+ "config": {"script": "scripts/p0_pad_shapes.py", "tolerance_mm2": 0.001, "cpus": "8-15,24-31",
+            "pad_shape": "pcbnew Pad.GetEffectivePolygon(copper layer); NPTH: TransformHoleToPolygon",
+            "distance": "SHAPE_POLY_SET.SquaredDistance(point) of each vertex to the other polygon, both ways"},
+ "dataset": "runs/builder/p0-ref-split/rows.jsonl (21 boards, 225 pairs)",
+ "seeds": [],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 7, "gpu_h": 0},
+ "outputs": ["scripts/p0_pad_shapes.py", "runs/builder/p0-pad-shapes/pairs.jsonl", "runs/builder/p0-pad-shapes/table.tsv",
+             "runs/builder/p0-pad-shapes/kinds.tsv"],
+ "informational_metrics": {"pairs": 225, "touch_diff_net": 0, "touch_same_or_no_net": 12, "apart": 213,
+                           "not_measured": 0, "boards_pass_if_only_touch": 17},
+ "status": "done"
+}
