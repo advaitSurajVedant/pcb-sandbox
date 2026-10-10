@@ -1,0 +1,30 @@
+{
+ "run_id": "2026-10-10-builder-pcb-spy-01",
+ "role": "builder",
+ "task": "pcb-spy",
+ "hypothesis": "static placement numbers (free-part area, median gap, rudy peak/p95, wire length) go with routed loss on place-v1 (measurement; no line; nothing routed)",
+ "commit": "uncommitted (driver commits the step); base 2fc4ff5",
+ "config": {
+  "script": "scripts/static_vs_routed.py",
+  "affinity": "taskset -c 8-15,24-31",
+  "inputs": ["runs/eval/human-place-v1-check2a", "runs/eval/grid-place-v1-check2b", "runs/eval/placement-v1-check2b", "runs/eval/placement-v2-place-v1-draft"]
+ },
+ "dataset": "data/boards/placement (place-v1)",
+ "seeds": [],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 80, "gpu_h": 0},
+ "outputs": [
+  "runs/builder/static-vs-routed/table.tsv",
+  "runs/builder/static-vs-routed/summary.json",
+  "runs/builder/static-vs-routed/control.json",
+  "tests/test_static_vs_routed.py"
+ ],
+ "informational_metrics": {
+  "rows": 38,
+  "v2_rows_T2_lt_1": 7,
+  "v2_auc_T2lt1": "area .45, gap_med .58, rudy_peak .50, rudy_p95 .69, hpwl .49 (n=35)",
+  "v2_spearman_lost": "area -.08, gap_med .13, rudy_peak .01, rudy_p95 .25, hpwl .00 (n=35)",
+  "routed": "no"
+ },
+ "status": "done"
+}

@@ -4,6 +4,16 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- A [measure] bead over stored runs: search the ledger and count the rows first (REVIEW c20261010-034313). pcb-spy
+  ("do static placement numbers go with routed loss?", 4 stored Referee runs) cost a builder step and came back
+  with the answer comms/plans/methods.md already held from pcb-byh step 1, on the same 35 rows: the 4 runs held
+  35, 1, 1 and 1 usable rows, not 4 x 35. I had checked the folder layout, not the row counts. **Why:** a wait
+  cycle tempts me to fill the builder's slot; a repeat costs a step and adds no evidence. **How to apply:** in
+  the same PLAN, `rg -n "<the question's key words>" comms/plans/methods.md` and `wc -l` each run's rows.jsonl
+  before writing the bead; if the answer is there or the rows are too few, give the builder no task. The spec
+  says: open stored boards from a copy under the bead's own run folder (pcb-spy changed the folder times of the
+  Referee's stored runs and rewrote an older table by importing a script that runs main() on import), and
+  runs/ is git-ignored, so "git shows no change" is no check for a file there.
 - Wait cycles and gate budgets (PLAN c20261010-031614). While a verdict job blocks routing for several cycles, every
   builder step on the exploring line still counts toward its gate (placement: 9 steps), even a step that only
   checks the routing gate. **Why:** pcb-x07 would have spent placement steps 7 to 9 on gate checks before its

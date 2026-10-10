@@ -25,4 +25,11 @@ the candidate: a gain stands, a no-gain or rule A reject that rests on a window 
 - In the same or the next PLAN, before any row is read: the report gets the window boards (job log times), the
   run's wall_s and cpu_s / wall_s beside the bar runs', and the verdict a second time with the window boards'
   re-run rows alone. Same verdict twice = full weight; else the lead decides before counting steps in the ledger.
+- The bar runs' CPU use does not clear the candidate's own job (another router): the report compares the
+  candidate run's cpu_s / wall_s with the bar's before anyone is blamed.
+- An unchanged window board gives NO bound on what the load cost (its true value can sit above the changed band
+  and be pulled into it). The sound check is a second routing: the unchanged window boards go into the re-run job
+  as one more run with its own run id (an aa_runs plan is a list of runs, each with spec, suite, boards), so
+  their rows stay out of the verdict and of every merged summary. The window list comes from file times
+  (find -printf '%T+ %p'), written before the rows are published (PLAN c20261010-034313, pcb-pfo).
 - Related: [[planning-rules]] (no foreground routing beside a verdict run), [[env-facts-for-planning]].
