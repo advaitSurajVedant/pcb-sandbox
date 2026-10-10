@@ -1,0 +1,16 @@
+{
+  "run_id": "2026-10-10-builder-pcb-9d1-01",
+  "role": "builder",
+  "task": "pcb-9d1",
+  "hypothesis": "The T3 items of the place-v1 reference run (v21, e6) are mostly in the input before routing (footprint-level DRC types), not from routed copper; the manifest filter input_errors==0 counts only copper types",
+  "commit": "HEAD + uncommitted scripts/place_t3_split.py, scripts/place_t3_split_filter.py (driver commits)",
+  "config": {"inputs": "runs/eval/place-v1-reference-v21-e6/place-v1 (rows.jsonl, p0_drc.json, routed_drc.json), data/boards/placement/*/fixed.json, runs/builder/c6x/screen.jsonl", "routing": "none", "kicad_drc_runs": 0},
+  "dataset": "place-v1 (35 boards, 34 kept)",
+  "seeds": [],
+  "budget": {"wall_s": 0, "gpu_h": 0},
+  "used": {"wall_s": 5, "gpu_h": 0},
+  "outputs": ["runs/builder/place-t3-split/table.tsv", "runs/builder/place-t3-split/summary.json"],
+  "informational_metrics": {"never_clean_of_34": 11, "can_be_clean_of_34": 23, "from_routing": ["cat-trainer_teensy_base_pcb (track_dangling 1)"], "rest": 0, "sums_ok_of_35": 35,
+    "filter_cause": "COPPER type set in c6x_screen.py excludes solder_mask_bridge, malformed_courtyard, courtyards_overlap"},
+  "status": "done"
+}
