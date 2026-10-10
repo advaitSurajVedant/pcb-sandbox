@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Place run: errors before routing](place_run_input_errors.md) — p0_drc.json beside routed_drc.json answers "in the input?" with one jq; the manifest's input_errors filter is the pool screen, not the placed board; in a wait order the release steps that route nothing
 - [REVIEW of a wrapper table and place rows](review_wrapper_and_place_rows.md) — 0-byte log mtime = run start; control failing at state 0: read both stored runs; place rows.jsonl field names; STATUS line swap without `{ }`
 - [REVIEW ledger surgery](review_ledger_surgery.md) — cut long STATUS / ledger rows by byte offset + head/tail + cp (Edits first); live A/A job as lead: heartbeat, worktree rows, no ps, no taskset
 - [Freeze and line opening](freeze_and_line_opening.md) — champions.json changes with the new release's bar, not at the answer step; a bead that launches a long job defers itself; builder goes to the exploring line's block while the active line waits at a gate; replace STATUS Next by marker + head + cp
