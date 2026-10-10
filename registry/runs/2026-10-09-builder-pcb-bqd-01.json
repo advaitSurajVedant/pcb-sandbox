@@ -1,0 +1,26 @@
+{
+  "run_id": "2026-10-09-builder-pcb-bqd-01",
+  "role": "builder",
+  "task": "pcb-bqd",
+  "hypothesis": "if place-v1 drops the boards that are no placement task (0 free parts, same-repository duplicates, the stray t1 copy) and adds the reserve boards that meet every clause of its rule under the ADR-0007 P0 reading, it holds 33 to 37 boards, each with P0 true on the reference, 0 free-part courtyard overlaps, T0 true, T1 0 and T2 1.0 under fr-keepout v19",
+  "commit": "the builder commit of cycle 20261009-212929-c1 (scripts/place_v1_build.py, place_p0.py, place_reserve.py, data/)",
+  "config": {"screening_router": "fr-keepout v19 (6263c98), 300 s, seed 0, 4 boards in parallel on CPUs 8-15,24-31", "p0": "eval.placement (Referee draft) and scripts/place_p0.py with the ADR-0007 own-frame pad box", "minimum_free_parts": 3, "placer_for_added": "placement@v2 (router.place.placer, budget 300 s)"},
+  "dataset": "data/manifests/place-v1.json (35 boards); references: 139 real boards (runs/builder/pl; t1 is a copy of 1-Wire-Wing and is in no count)",
+  "seeds": [0],
+  "budget": {"wall_s": 300, "gpu_h": 0},
+  "used": {"wall_s": 200, "gpu_h": 0},
+  "outputs": ["data/manifests/place-v1.json", "data/manifests/place-v1.SHA256SUMS", "scripts/place_v1_build.py", "scripts/place_p0.py",
+              "scripts/place_run_all.py", "scripts/place_reserve.py", "scripts/place_reserve_par.py", "scripts/place_p0_cmp.py",
+              "scripts/pinrun.py", "runs/builder/pl/reserve_route.jsonl", "runs/builder/pl/reserve_p0.jsonl",
+              "runs/builder/place-v1-dropped/", "runs/builder/placement-v2/eval_p0.jsonl", "runs/builder/placement-v2/pad_check.jsonl"],
+  "informational_metrics": {
+    "references": 139,
+    "manifest_boards": 35,
+    "dropped": ["raspberrypi-3-usb-hub_usb_hub (0 free parts)", "Teensy-3.5-Breakout-Boaard_Teensy_Uno (same repository as Teensy_35_Breakout_v2)", "Biscay_Blueeye_sipm-fpga (same repository as sipm-comp)"],
+    "reserve_added": ["Open-Source-Power-Supply_PowerSupply_PCB (45 free; T0 true, T1 0, T2 1.0, T3 12)", "motor-3xdrv8833-hw_ver1 (59 free; T0 true, T1 0, T2 1.0, T3 4)"],
+    "reserve_rejected": ["DasBlinkinput_Das_Blinkinput (T2 .9444)", "MYS-PMS7003_MYS-PMS7003 (T2 .9914)"],
+    "p0_own_frame_139": "59 pass (60 with t1), the Referee's count; board-frame reading 55 (56 with t1)",
+    "added_boards_placement_v2": "P0 2 of 2 (eval.placement), pad check 0 conflicts, 0 input errors; placer 1.0 s and 0.5 s"
+  },
+  "label": "informational"
+}

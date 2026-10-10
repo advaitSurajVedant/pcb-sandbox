@@ -28,7 +28,7 @@ CPUS = "8-15,24-31"
 SKIP = {"raspberrypi-3-usb-hub_usb_hub"}
 
 _s = place_p0.SCRIPT.replace('d + "/reference.kicad_pcb"', "sys.argv[3]")
-_a = _s.index("for u in free:\n    bb = poly(II[u]).BBox()")
+_a = _s.index("for u in free:\n    pl = poly(II[u])")
 _b = _s.index("area = P.SHAPE_POLY_SET()")
 SCRIPT = _s[:_a] + _s[_b:]
 

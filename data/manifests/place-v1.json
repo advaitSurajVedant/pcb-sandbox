@@ -10,10 +10,10 @@
   "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
   "AzizLight_AzizLight",
   "Biscay_Blueeye_sipm-comp",
-  "Biscay_Blueeye_sipm-fpga",
   "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
   "HellScribe_HellScribe",
   "IGN01A_IGN01A",
+  "Open-Source-Power-Supply_PowerSupply_PCB",
   "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
   "PWRmeter_PWMeter",
   "Phased-Array-Microphone-using-FPGA_SateliteMicrophone",
@@ -21,7 +21,6 @@
   "RX5808_diversityModule",
   "SynthDrumTrigger_Synth_Drum_Trigger",
   "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2",
-  "Teensy-3.5-Breakout-Boaard_Teensy_Uno",
   "WordClock_v2.0_WordClock_v2",
   "a123-battery-integration_BCM",
   "anima_MotorDrive",
@@ -32,14 +31,14 @@
   "kitspace_aquarius",
   "kitspace_led_driver",
   "led_array_atmega8_led_array",
+  "motor-3xdrv8833-hw_ver1",
   "one-shift-register_one-shift-register",
   "ozinverter_ozinverterkicad",
-  "raspberrypi-3-usb-hub_usb_hub",
   "rgb-led_rgb-led-v2",
   "two-daisy-chained-shift-registers_two-shift-registers"
  ],
- "count": 36,
- "rule": "place_p0 pass AND 0 KiCad free-part courtyards_overlap AND T0 true (canonical reference vs routed) AND T1 0 AND T2 1.0 under the screening router; one board per source repository kept by more footprints",
+ "count": 35,
+ "rule": "place_p0 pass AND 0 KiCad free-part courtyards_overlap AND T0 true (canonical reference vs routed) AND T1 0 AND T2 1.0 under the screening router AND at least 3 free parts; one board per source repository (the repository field) kept by more footprints; place_p0 reads ADR-0007 (pads' box in the part's own frame)",
  "screening_router": {
   "name": "fr-keepout v19",
   "commit": "6263c98",
@@ -53,12 +52,14 @@
   "not_in_pool": 169,
   "dup_uuid": 55,
   "candidates": 139,
-  "place_p0 fail": 84,
-  "T2 below 1": 16,
-  "same-repo duplicate": 1,
+  "place_p0 fail": 80,
+  "same-repo duplicate": 3,
+  "T2 below 1": 17,
+  "not routed": 1,
   "T1 nonzero": 2,
-  "same_repo_drops": 1,
-  "selected": 36
+  "free parts under 3": 1,
+  "same_repo_drops": 3,
+  "selected": 35
  },
  "boards": [
   {
@@ -174,18 +175,6 @@
    "screen_route_wall_s": 19.0
   },
   {
-   "id": "Biscay_Blueeye_sipm-fpga",
-   "repository": "https://github.com/team-impulse/Biscay_Blueeye",
-   "author": "team-impulse",
-   "footprints": 24,
-   "fixed": 7,
-   "free": 17,
-   "copper_layers": 2,
-   "in_dev": [],
-   "author_in_dev": [],
-   "screen_route_wall_s": 14.3
-  },
-  {
    "id": "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
    "repository": "https://github.com/wickerbox/E202VAR-Natural-Radio-Receiver",
    "author": "wickerbox",
@@ -224,6 +213,18 @@
    "in_dev": [],
    "author_in_dev": [],
    "screen_route_wall_s": 18.9
+  },
+  {
+   "id": "Open-Source-Power-Supply_PowerSupply_PCB",
+   "repository": "https://github.com/Ardelean-Calin/Open-Source-Power-Supply",
+   "author": "Ardelean-Calin",
+   "footprints": 50,
+   "fixed": 5,
+   "free": 45,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 33.0
   },
   {
    "id": "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
@@ -312,18 +313,6 @@
    "in_dev": [],
    "author_in_dev": [],
    "screen_route_wall_s": 10.2
-  },
-  {
-   "id": "Teensy-3.5-Breakout-Boaard_Teensy_Uno",
-   "repository": "https://github.com/mjs513/Teensy-3.5-Breakout-Boaard",
-   "author": "mjs513",
-   "footprints": 28,
-   "fixed": 25,
-   "free": 3,
-   "copper_layers": 2,
-   "in_dev": [],
-   "author_in_dev": [],
-   "screen_route_wall_s": 11.4
   },
   {
    "id": "WordClock_v2.0_WordClock_v2",
@@ -454,6 +443,18 @@
    "screen_route_wall_s": 7.9
   },
   {
+   "id": "motor-3xdrv8833-hw_ver1",
+   "repository": "https://github.com/ledalert/motor-3xdrv8833-hw",
+   "author": "ledalert",
+   "footprints": 73,
+   "fixed": 14,
+   "free": 59,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 125.7
+  },
+  {
    "id": "one-shift-register_one-shift-register",
    "repository": "https://github.com/MarginallyClever/one-shift-register",
    "author": "MarginallyClever",
@@ -476,18 +477,6 @@
    "in_dev": [],
    "author_in_dev": [],
    "screen_route_wall_s": 8.4
-  },
-  {
-   "id": "raspberrypi-3-usb-hub_usb_hub",
-   "repository": "https://github.com/ar13pit/raspberrypi-3-usb-hub",
-   "author": "ar13pit",
-   "footprints": 21,
-   "fixed": 21,
-   "free": 0,
-   "copper_layers": 2,
-   "in_dev": [],
-   "author_in_dev": [],
-   "screen_route_wall_s": 22.1
   },
   {
    "id": "rgb-led_rgb-led-v2",

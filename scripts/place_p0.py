@@ -31,18 +31,24 @@ def poly(fp):
     if cy.OutlineCount() > 0:
         s.Append(cy)
         return s
+    # ADR-0007: a part without courtyard counts by its pads' box in its own frame (footprint at rotation 0),
+    # rotated and moved with the part; a part without courtyard and pads has no extent.
+    if fp.GetPadCount() == 0:
+        return s
+    ang = fp.GetOrientation()
+    c = P.FOOTPRINT(fp)
+    c.SetOrientation(P.EDA_ANGLE(0, P.DEGREES_T))
     r = None
-    for p in fp.Pads():
+    for p in c.Pads():
         q = p.GetBoundingBox()
         if r is None:
             r = P.BOX2I(q.GetOrigin(), q.GetSize())
         else:
             r.Merge(q)
-    if r is None:
-        r = fp.GetBoundingBox(False)
     s.NewOutline()
     for x, y in ((r.GetX(), r.GetY()), (r.GetRight(), r.GetY()), (r.GetRight(), r.GetBottom()), (r.GetX(), r.GetBottom())):
         s.Append(x, y)
+    s.Rotate(ang, fp.GetPosition())
     return s
 
 fails = []
@@ -65,7 +71,10 @@ if len(ref.GetTracks()) != len(inp.GetTracks()) or len(ref.Zones()) != len(inp.Z
 eb = inp.GetBoardEdgesBoundingBox()
 free = [u for u in RR if u not in fixed]
 for u in free:
-    bb = poly(II[u]).BBox()
+    pl = poly(II[u])
+    if pl.OutlineCount() == 0:
+        continue
+    bb = pl.BBox()
     if bb.GetY() < eb.GetBottom():
         fails.append("notbelow " + II[u].GetReference())
 area = P.SHAPE_POLY_SET()
