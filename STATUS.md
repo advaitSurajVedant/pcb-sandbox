@@ -49,12 +49,12 @@ e3 (reference only, reports/2026-10-08-dev-v1-fr-keepout-v19-e3.md): dev-v1 real
 - The pad-box rule as written rejects 18 human references that KiCad passes (ADR-0007 amendment 1, for e6).
 - dev-v1 is saturated (guard only); 31 of 56 dev-v2 boards can never be clean (input errors).
 
-## Next (REVIEW c20261009-232139, for the next PLAN)
-- [referee] pcb-2mc step 4 (in progress): publish v16 (per board the mean of its 3 runs) as the e5 champion rows
-  and FR 2.4.1 as the baseline, with the DRC-cap flag; close. Then pcb-wfb step 2 (v20's verdict; re-run rule
-  written into its spec first), the hidden test, pcb-14j step 2 (job running until about 01:15).
-- [builder] pcb-byh step 2 (in progress): route 12 boards (7 losers, 5 controls) with --channel 1, v2 against v3;
-  register placement-v3 or close with the numbers. Its foreground batches run next to the FR 2.5.0 job.
-- Lead: decide pcb-eur (backfill DRC JSON from kept boards, or keep it for e6); a Referee draft run of v3 once
-  registered; park fr-keepout (frozen) after pcb-wfb and pcb-14j.
-- [human] RFC pcb-tq4 (grid floor: strict or first fit); torch (pcb-h0g waits).
+## Next (PLAN c20261009-234745; no line changes status; 2 tasks, both in progress)
+- [referee] pcb-2mc step 4, the last (rewritten): from stored rows, v16's e5 champion rows (per board the mean of
+  its 3 runs) and the FR 2.4.1 baseline on dev-v2 and dev-v1, DRC-cap flag, champions.json; v20's rows stay shut.
+- [builder] pcb-byh step 2: route 12 boards with --channel 1 and (new) v2's placement of the same 12 with the same
+  command; register placement-v3 or close with the numbers.
+- Referee queue: pcb-wfb (v20's verdict; the one re-run of changed boards is fixed in its spec before the rows are
+  opened), the hidden test if rule A says promote, pcb-14j step 2 (job ends about 01:15), then park fr-keepout.
+- pcb-eur: keep_json with e6, DRC JSON backfill after the freeze path (deferred). [human] RFC pcb-tq4; torch; and
+  pcb-wfb's "a change counts only if both runs show it" is my reading of "confirmed by the re-run" (Gain rules).

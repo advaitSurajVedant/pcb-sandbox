@@ -359,3 +359,6 @@ metadata:
 - Never write a bead id from memory of a command whose output was cut (c212929: `bd create ... | tail -n 2` hid
   the id and I wrote one that did not exist into the ledger; caught and fixed in the same step). Read the id
   back with `bd list -s open --json` and jq before citing it anywhere.
+- A v-old against v-new table in a builder spec needs both columns from one procedure (same command, --jobs, CPU group, same step). c234745: pcb-byh took its v2 column from the Referee draft run (one board at a time) while v3 ran --jobs 4 beside a job; two of the boards end near the 300 s cap, so the register rule would have compared procedures. Name where each column comes from when writing the spec.
+- A multi-step bead whose description opens with NEXT = STEP N and 'this text wins over older notes' points a fresh agent at a finished step once step N is done (c234745: pcb-2mc still said step 3, whose item 0 launches a job). Rewrite the description at the PLAN after each step, not only after two note amendments.
+- STATUS.md: the 15 lines for Next only exist if the rest leaves room; the file cap is 60. Run wc -l after the edit (c234745: 66 lines, trimmed to 60 in the same step).
