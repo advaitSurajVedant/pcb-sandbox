@@ -7,6 +7,9 @@ metadata:
 Checked 2026-10-10 (REVIEW c012331):
 - tests/ (builder): `tools/q uv run python -m pytest -q tests/<file>` works; `uv run pytest` fails at collection
   (No module named 'router'). scoreboard/tests run with plain `uv run pytest`.
+  `uv run python -m pytest tests -q` prints only the dot lines, no "N passed" line (77 tests on 10-10, REVIEW
+  c064838): a pass = no F or E in them. A pipe to tail drops the exit code, so run it bare when the code matters.
+  Bash refuses `cd <repo>; rg ... <relative path>` (Read deny rule): absolute paths in rg, no cd.
 - router/candidates/<id>.json is ONE line of about 9k characters: read fields with jq ('.version'), never rg.
 - A merged summary (runs/eval/<id>-final or -bar/<suite>/summary.json) is checked with one jq over the quoted
   paths: group_by(.board), .tiers.T2_legal_completion // 0 (an error row has T2 null), .tiers.detail.prune_rounds.
