@@ -31,9 +31,11 @@ def test_manifest_schema():
         return
     keys = {"id", "source_url", "license", "kicad_version", "sha256_input", "sha256_reference", "copper_layers",
             "routable_nets", "pads", "level", "family"}
-    # lines with a role key (guard / informative pool candidates) carry no reference board or pad count, and
-    # 38 of them lack license and routable_nets; no reader needs those keys on them (pcb-gu9)
-    role_keys = {"id", "source_url", "kicad_version", "sha256_input", "copper_layers", "level", "family", "role"}
+    # lines with a role key (guard / informative pool candidates) carry no reference board or pad count; they carry
+    # license and routable_nets, the 38 placement lines since pcb-aqg (a board with no license record would have
+    # "unknown" and no routable_nets, so only license is asked of all of them)
+    role_keys = {"id", "source_url", "kicad_version", "sha256_input", "copper_layers", "level", "family", "role",
+                 "license"}
     for line in m.read_text().splitlines():
         row = json.loads(line)
         assert (role_keys if "role" in row else keys) <= row.keys()

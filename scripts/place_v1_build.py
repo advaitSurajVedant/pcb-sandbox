@@ -116,6 +116,9 @@ def write(sel, drops):
                              "selected": len(sel)},
            "boards": boards}
     json.dump(man, open(R / "data/manifests/place-v1.json", "w"), indent=1)
+    sys.path.insert(0, str(R / "scripts"))
+    from manifest_placement_keys import index, keys_for  # license, routable_nets: pcbench index (pcb-aqg)
+    idx = index()
     old = {x["id"] for x in jl(R / "data/manifest.jsonl")}
     with open(R / "data/manifest.jsonl", "a") as f:
         for bd in boards:
@@ -126,7 +129,8 @@ def write(sel, drops):
                                 "sha256_input": hashlib.sha256((OUT / bd["id"] / "input.kicad_pcb").read_bytes()).hexdigest(),
                                 "copper_layers": bd["copper_layers"], "level": "place-v1", "family": "placement",
                                 "author_repo": bd["repository"], "role": "informative",
-                                "note": "place-v1 placement input; reference is the human placement"}) + "\n")
+                                "note": "place-v1 placement input; reference is the human placement",
+                                **keys_for(i, idx)}) + "\n")
     print(json.dumps({"written": len(sel), "reasons": dict(reasons)}))
 
 
