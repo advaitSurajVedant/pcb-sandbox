@@ -8,13 +8,13 @@ group, so the plateau and park rules apply; gain bar on dev-v2: +.01 mean T2. No
 Champion and bar: fr-keepout v16 (20c48ec), per board the mean of its 3 A/A runs. Inner router: Freerouting 2.4.1.
 v20 (f1ef758): NO gain, rule A reject (pcb-wfb; Results), no hidden-test run (0 of 4 used): 2 boards have an evaluator
 error row in one of their two runs and e5 counts each as a T0 failure. v16 stays the line's best.
-v21 (router f5d8428) is registered, NOT scored. Its e5 score is pcb-pfo (in progress; the pairing and re-run rules are
-fixed in the bead; job e5-v21 launches in this cycle's referee step). Builder, informational, 12 dev-v2 boards once: no
-timeout (wall max 264.6 s of 300), at most 19 evaluator rounds, T0 ok, 0 shorts; T2 below v20's cap-lifted side on mearm
-and NRC2016. Error rows (pcb-bmg; Referee replay, not a result): all 3 are the evaluator's 30-round cap (RFC pcb-g5x).
-Placement: gate 1 passed (placement-v2, e1bac4a); gate 2 at 9 steps: 3 counted, 2 pending. placement-v3 (cb429a4)
-has no Referee number (pcb-k9f). Freeze pcb-6wn waits for fr-keepout's freeze. Scorer (pcb-n03): draft, in no
-release; 2c-2 deferred. Grid packing (the floor) places 25 of 35 boards under the strict row rule (RFC pcb-tq4).
+v21 (router f5d8428) is registered, NOT scored. pcb-pfo step 1 of 3 done: job e5-v21-20261010-024836 runs since 02:48:36
+(exit code expected about 04:35); both rule texts were published as a draft before the launch; no v21 row was read.
+Error rows (pcb-bmg; Referee replay, not a result): all 3 are the evaluator's 30-round cap (RFC pcb-g5x).
+Placement: gate 1 passed (placement-v2, e1bac4a); gate 2 at 9 steps: 3 counted, 2 pending. placement-v3 (cb429a4): no
+Referee number (pcb-k9f). Builder, informational (pcb-3wt, stored routes): v3 loses 65 connections on 5 boards, 59 on
+motor and 74Logic (router at its time cap); 55 cross copper on both layers; the reference placement loses 0. Freeze
+pcb-6wn waits for fr-keepout's freeze. Scorer (pcb-n03): draft; 2c-2 deferred. Grid floor places 25 of 35 (RFC pcb-tq4).
 Method lines (methods.md): fr-keepout active (2 of 11 steps since a gain, 3 pending; v21's score, then the freeze); placement exploring.
 
 ## Results (referee)
@@ -48,13 +48,13 @@ Draft placement scorer (e6 material), informational, in no release:
 - v20's dev-v2 first run overlapped foreground batches; only the 13 changed boards were re-run (pcb-eur: no DRC JSON).
 - Placement: a P0 pass alone is not a legal placement (pad rule: the human's option at e6); the pad-box rule rejects
   18 human references KiCad passes. Grid floor: 10 of 35 boards get no placement, so gate 3 would be easy (pcb-tq4).
+  pcb-3wt names no cause for 40 of v3's 65 lost connections (its "rest" class); more router time is not ruled out.
 - Clean ceiling unmeasured (2c-2). dev-v1 is saturated; 31 of 56 dev-v2 boards can never be clean (input errors).
 
-## Next (PLAN c20261010-023509; no line changes status; e5 is still the release, RFCs pcb-g5x and pcb-tq4 open)
-- [builder] pcb-3wt (P1, measurement, no line): one row per connection placement-v3 still loses on place-v1 (class,
-  measured mechanism, reference as control). This step only: it ends before the Referee launches e5-v21.
-- [referee] pcb-pfo (P0, in progress), STEP 1: pre-register the rule texts, spec, plan, launch job e5-v21 (about
-  1 h 45 min; no routing by anyone beside it). Step 2: rows, changed list, the one re-run. Step 3: line_gain, rule A;
-  hidden test ("not worse") only at promote. While a job runs: pcb-j7g (no routing). pcb-k9f after the verdict.
+## Next (REVIEW c20261010-023509; no line changes status; e5 is still the release, RFCs pcb-g5x and pcb-tq4 open)
+- [referee] pcb-pfo (P0, in progress), STEP 2 once job e5-v21-20261010-024836 has an exit code (about 04:35): rows,
+  changed list, the one re-run. Step 3: line_gain, rule A; hidden test ("not worse") only at promote. Until the exit
+  code: pcb-j7g (no routing). pcb-k9f after the verdict. Nobody routes beside the job.
+- [builder] no routing while a v21 job runs. Next placement method step, in its block: fewer crossings on motor, 74Logic.
 - After the verdict: freeze fr-keepout (v21 if promote and the hidden test passes, else v16); placement active; pcb-6wn.
 - [human] RFC pcb-g5x (prune cap: keep e5, or cap 200 in a new release; how the bar carries over); pcb-tq4; torch; "both runs" reading.

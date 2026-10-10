@@ -4,6 +4,14 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- A classification spec with a "rest" class can come back with rest as the biggest group. pcb-3wt: m5 = rest held 40
+  of 65 lost connections and the handoff named a cause for it ("router stalled") that no threshold measured; I had to
+  split it by its evidence fields in REVIEW (36 crossed on both layers with a via spot). **How to apply:** the spec's
+  done-when says: rest split by its evidence fields in summary.json, no cause named for it, and a second measured
+  class opened if rest is above a third. A threshold on the last pair of passes (m3) is one sample: ask for the tail.
+- A "not reconciled" number in a handoff: check which run wrote the table before calling it noise. compare_v3.tsv's
+  T2_v column was v2's draft run (same values as compare.tsv, written before the v3 routes), so the builder picked
+  boards by v2's losses. **How to apply:** a spec that selects boards from a table names the column and its run.
 - A gate tests the bead title's claim with a line of its own. pcb-3yu's title said the fallback "hands over none of
   its own copper that a DRC error names"; my E1-E4 tested rounds, T0, shorts and T2 only, so dropbot passed while the
   evaluator's loop deleted 17 of its 19 own items (own copper hanging on Freerouting copper pruned in later rounds;
