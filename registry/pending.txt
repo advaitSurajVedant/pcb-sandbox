@@ -11,3 +11,4 @@ fr-keepout@v15
 fr-keepout@v19
 fr-keepout@v20
 placement@v1
+placement@v2

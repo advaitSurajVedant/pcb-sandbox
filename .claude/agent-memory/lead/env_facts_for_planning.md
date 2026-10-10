@@ -35,6 +35,8 @@ Checked 2026-10-07:
   job no longer blocks a referee launch, but one role's jobs still go one after another (order a launch after
   the previous job's exit_code). Roles pin CPUs: referee 0-7,16-23, builder 8-15,24-31; a referee's foreground
   work during its own A/A job goes on the builder's CPUs (taskset), since steps in a cycle run one at a time.
+  My note c202419 said the reverse (referee check on 0-7,16-23 while job j2 was pinned there); the referee
+  measured the load and used 8-15,24-31. Never name a CPU group in a note without checking which job is on it.
 - Job sizes (e5): fr-keepout v16 on dev-v2 (56 real boards, 300 s cap) 73.5 min wall per run; dev-v1 16 min.
 - A board copied without its .kicad_pro loses its design rules (pcb-ivc: 553 connections lost at harvest).
   Every spec that copies or freezes boards lists the .kicad_pro next to each .kicad_pcb.
@@ -58,3 +60,11 @@ Checked 2026-10-07:
   pending candidate (v20) can ride in the A/A job instead of a job of its own; put its runs last. Planned at PLAN
   c193814, dry run not yet seen: confirm at REVIEW before reusing. router/place/route_refs.py is hardwired to the
   references in runs/builder/pl. `python -m eval.placement INPUT PLACED FIXED.json` prints the P0 verdict of one board.
+- 2026-10-09 (c202419), Bash approval traps that each cost a wasted call: `jq -f FILE` is blocked; a jq filter with
+  `$var` or `\(...)` is flagged as shell expansion (build strings with + and tostring); `cd X; jq ... relative`
+  needs approval (never cd, absolute paths only); `a | jq; b | jq` with shell variables needs approval (one plain
+  command per call, redirect to runs/lead/, then one jq). bd has no notes-from-file option: --append-notes is
+  inline (no inner double quotes, $ or backticks); descriptions take --body-file on create and update.
+- eval.placement's CLI prints only P0_ok, free and reasons, no per-part side. A footprint's side from a board file:
+  `rg -U -o` on the footprint header, its `(layer "F.Cu"|"B.Cu")` line and the Reference property, then
+  `rg -o ... | paste - - -`. `rg -U -c '\(footprint "[^"]*"\n\t\t\(layer "B\.Cu"\)'` counts back-side parts.

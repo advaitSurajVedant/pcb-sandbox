@@ -36,3 +36,20 @@ Report section "Step 1b" (informational, draft scorer): 59 of 139 pass, not 61 (
   own-frame box and outside its board-frame box.
 - For a placer: a part without courtyard at an angle that is not a multiple of 90 degrees takes the oriented
   rectangle. The box merged from its pads in the board frame misses the corners.
+
+## Amendment 2 (2026-10-09, PLAN c20261009-202419): pad conflicts across sides are T1, not P0
+Finding: placement-v1 passes P0 on 35 of 35 boards, and 6 of them have 39 pad-to-pad shorts before any routing.
+Confirmed on IGN01A: through-hole connectors on B.Cu (J3, J1) lie under surface parts on F.Cu (IC1, Q1, U1). The
+other 5 boards also have parts on both sides; their pairs are checked by the builder in pcb-6ba.
+- Reading kept: P0 is the three checks the Goal contract lists (inside the board area, outside keep-outs, no
+  courtyard overlap with a free part), with courtyards compared per side, as KiCad does. A through-hole part on
+  one side over a part on the other side therefore passes P0. It fails T1 on the routed board, so nothing illegal
+  counts as routed.
+- Not taken by the lead: a pad rule in P0. The contract's text is not ambiguous here, so this would extend the
+  Goal contract, which is the human's choice. The e6 release request lists it as an option ("P0 also fails when
+  KiCad DRC on the placed, unrouted board has a shorting_items, clearance or hole_clearance item between pads of
+  two footprints, one of them free"), with the number of human references it would fail (measured in pcb-n03 2c).
+- Until then the scorer reports pad_conflicts per board without using it, and the placer must avoid such
+  conflicts itself (pcb-6ba: a pad with a hole blocks both sides).
+- What it costs to keep P0 as is: gate 2 (P0 on every board) can pass with pad shorts, and a placer learns of
+  them only after routing unless it runs the pad check itself. Gate 1 and the Gain rules still reject them (T1).

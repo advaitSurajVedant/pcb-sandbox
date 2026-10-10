@@ -1,6 +1,7 @@
 """pcb-g6o step 2a: Referee's P0 (eval.placement) on the placed boards. Writes runs/builder/placement-v1/eval_p0.jsonl.
 usage: python3 scripts/eval_p0_all.py [BOARD ...]   (prints counts only)"""
 import json
+import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -8,7 +9,7 @@ from pathlib import Path
 
 R = Path(__file__).resolve().parent.parent
 S = R / "data/boards/placement"
-O = R / "runs/builder/placement-v1"
+O = R / os.environ.get("PLACE_OUT", "runs/builder/placement-v2")
 boards = sys.argv[1:] or sorted(json.loads(x)["board"] for x in open(O / "p0.jsonl"))
 
 

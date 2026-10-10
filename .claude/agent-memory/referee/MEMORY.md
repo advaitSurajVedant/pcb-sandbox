@@ -1,6 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [place e2e scorer](place_e2e_scorer.md) — e6 draft; pinned router via git archive tree (works in sandbox); place-v1 clean ceiling 33/35 (pcb-p73); T2 None rows
+- [place e2e scorer](place_e2e_scorer.md) — e6 draft; git-archive router tree; clean ceiling 33/35; T1 kinds via count_shorts; grid no-fit = P0 fail; check job cpus before pinning
 - [place P0 calibration](place_p0_calibration.md) — 139 refs; own-frame pad box 59 pass not 61 (round pads at 45°); rerun whole suite before predicting; p0cal.py --tag, pin.py
 - [pcbench input errors](pcbench_input_errors.md) — 31/64 dev-v2 boards have fixed courtyard/mask errors (kept, never clean); matters for P0
 - [holdout plain commands](holdout_plain_commands.md) — every tools/holdout call bare, --status too; `; date` → false "no such job"

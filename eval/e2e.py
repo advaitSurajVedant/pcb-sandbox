@@ -30,7 +30,7 @@ import threading
 import time
 from pathlib import Path
 
-from . import drc, metrics, placement
+from . import drc, e2e_kinds, metrics, placement
 
 ROOT = Path(__file__).resolve().parent.parent
 TREES = ROOT / "runs" / "eval" / "_trees"
@@ -216,6 +216,7 @@ def score(input_board, fixed, placed_board, workdir, pin: dict | None = None, ro
     row: dict = {"scorer": SCORER, "evaluator": metrics.EVALUATOR, "inner_router": {k: pin[k] for k in PIN_KEYS},
                  "P0_ok": False, "P0_reasons": [], "p0": {}, "router": None, "tiers": None}
     placed = Path(placed_board).resolve() if placed_board else None
+    free: set[str] | None = None
     if placed is None or not placed.is_file():
         row["P0_reasons"] = [void_reason or "no placed board"]
     else:
@@ -226,6 +227,7 @@ def score(input_board, fixed, placed_board, workdir, pin: dict | None = None, ro
                      "parsed_diffs": (p0.get("parsed") or {}).get("n_diffs"),
                      "free_overlap_pairs": (p0.get("overlap") or {}).get("free_pairs"),
                      "no_extent": len(p0.get("no_extent") or [])}
+        free = placed_kinds(row, placed, fixed, work / "p0_drc.json")
     if not row["P0_ok"]:  # void: T2 = 0 and a T0 failure; the router is not run
         row["tiers"] = void_tiers(["P0", "T0"], 0.0)
         return row
@@ -248,7 +250,40 @@ def score(input_board, fixed, placed_board, workdir, pin: dict | None = None, ro
     err = keep_routed_drc(routed, placed, work / "routed_drc.json")
     if err:
         row["routed_drc_json_error"] = err
+    elif (work / "routed_drc.json").is_file():
+        routed_kinds(row, routed, work / "routed_drc.json", free)
     return row
+
+
+def placed_kinds(row: dict, placed: Path, fixed, p0_drc: Path) -> set[str] | None:
+    """row["pad_conflicts"] (a count) and its detail from the DRC report P0 took of the placed board; returns the
+    free footprints' uuids. Never changes P0_ok or a tier: an error here is recorded, not raised."""
+    try:
+        items = e2e_kinds.parse(placed)
+        free = e2e_kinds.free_of(items, placement.load_fixed(fixed))
+        if p0_drc.is_file():
+            pc = e2e_kinds.pad_conflicts(json.loads(p0_drc.read_text()), items, free)
+            row["pad_conflicts"], row["pad_conflicts_detail"] = pc.pop("n"), pc
+        return free
+    except Exception as e:  # noqa: BLE001
+        row["kinds_error"] = f"placed: {type(e).__name__}: {e}"[:200]
+        return None
+
+
+def routed_kinds(row: dict, routed: Path, routed_drc: Path, free: set[str] | None) -> None:
+    """row["t1_kinds"] and row["t3_kinds"] from the routed board's kept DRC report (the tiers stay as they are)."""
+    try:
+        t, report, items = row["tiers"], json.loads(routed_drc.read_text()), e2e_kinds.parse(routed)
+        row["t1_kinds"] = e2e_kinds.t1_kinds(report, items["nets"], items)
+        if row["t1_kinds"]["total"] != t["T1_shorts"]:
+            row["t1_kinds"]["differs_from_T1"] = True
+        if free is not None:
+            row["t3_kinds"] = e2e_kinds.t3_kinds(t["detail"].get("error_types"), report, free)
+            cy = row["t3_kinds"]["courtyards_overlap"]
+            if sum(cy.values()) != row["t3_kinds"]["by_type"].get("courtyards_overlap", 0):
+                row["t3_kinds"]["differs_from_T3"] = True
+    except Exception as e:  # noqa: BLE001
+        row["kinds_error"] = f"routed: {type(e).__name__}: {e}"[:200]
 
 
 def keep_routed_drc(routed: Path, placed: Path, dest: Path) -> str | None:
@@ -263,6 +298,7 @@ def keep_routed_drc(routed: Path, placed: Path, dest: Path) -> str | None:
 def brief(row: dict) -> dict:
     t = row["tiers"]
     return {"P0_ok": row["P0_ok"], "P0_reasons": row["P0_reasons"][:5], "router": (row["router"] or {}).get("status"),
+            "pad_conflicts": row.get("pad_conflicts"), "t1_kinds": row.get("t1_kinds"), "t3_kinds": row.get("t3_kinds"),
             "T0": t["T0_integrity_ok"], "T1": t["T1_shorts"], "T2": t["T2_legal_completion"], "T3": t["T3_drc_errors"],
             "T4": t["T4_constraint_violations"], "T5_length_mm": t["T5_length_mm"], "T5_vias": t["T5_vias"],
             "T5_runtime_s": t["T5_runtime_s"], "clean": bool(row["P0_ok"] and t["clean_pass"]), "flags": t["flags"]}

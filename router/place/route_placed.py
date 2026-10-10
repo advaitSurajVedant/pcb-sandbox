@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "runs/builder/placement-v1"
+OUT = ROOT / "runs/builder/placement-v2"  # v1 rows: runs/builder/placement-v1 (change here to rerun v1)
 V19 = ROOT / "runs/builder/v19"
 
 

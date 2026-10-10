@@ -189,7 +189,8 @@ def test_runner_reference_mode_resumes_and_skips_the_board_without_free_parts(fx
     rows = place_suite.read_rows(out / "human" / "place-test" / "rows.jsonl")
     assert sorted(r["board"] for r in rows) == ["b1", "b2", "b3"] and all(r["sha256"]["input"] for r in rows)
     assert b == {"id": "human", "suite": "place-test", "source": "reference", "n": 3, "P0_fails": 0, "T0_fails": 0,
-                 "T1_above_0": 0, "mean_T2": round(2.0 / 3, 6), "clean": 1, "router_failed": [], "censored": [],
+                 "T1_above_0": 0, "mean_T2": round(2.0 / 3, 6), "clean": 1, "placer_failed": [],
+                 "router_failed": [], "censored": [],
                  "scorer_errors": [], "scored_now": 2, "skipped_no_free_part": ["empty"], "rows": b["rows"]}
     s3 = Scorer()
     c = place_suite.run("human", "reference", score_fn=s3, **kw)

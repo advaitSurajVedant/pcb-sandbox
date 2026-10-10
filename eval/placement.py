@@ -226,7 +226,7 @@ def compare_parsed(input_board, placed_board, free: set[str]) -> dict:
 
 # ---------------------------------------------------------------- geometry (pcbnew)
 
-_GEOM = r'''
+_GEOM_HEAD = r'''
 import json, sys
 import pcbnew as P
 want, board, free_path, tol = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
@@ -276,7 +276,10 @@ def inter(a, c):
     t.Append(a)
     t.BooleanIntersection(c)
     return t.Area() / NM2 if t.OutlineCount() else 0.0
-
+'''
+# _GEOM_HEAD (argv: pcbnew version, board, free uuids json, tolerance; defines b, free, shape, inter) is shared with
+# eval/grid_pack.py, so the grid-packing baseline packs the same extents P0 judges.
+_GEOM = _GEOM_HEAD + r'''
 fps = list(b.GetFootprints())
 uids = [fp.m_Uuid.AsString() for fp in fps]
 shapes = dict((u, shape(fp)) for u, fp in zip(uids, fps))
