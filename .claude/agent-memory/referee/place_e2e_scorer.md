@@ -7,8 +7,8 @@ metadata:
 The end-to-end scorer (eval/e2e.py, eval/place_suite.py, pcb-n03 steps 2a-2b, 2026-10-09) is e6 draft: every number
 from it is informational until the human releases e6 with place-v1.
 
-- Pinned router in a foreground (sandboxed) run: `git worktree add` needs a writable .git, so it only works under
-  tools/gpu-run. `git archive` into runs/eval/_trees/ plus `uv run` inside that directory works in the sandbox (uv
+- Pinned router in a foreground (sandboxed) run: `git worktree add` failed in-session until 2026-10-10 midday
+  (read-only .git) and worked at 14:52 that day (see [[gpu-run-detached-eval]]): try it first. `git archive` into runs/eval/_trees/ plus `uv run` inside that directory works in the sandbox (uv
   builds the tree's environment from its cache, no network). The router imports eval.*, so a pin is two commits:
   the router's and the evaluator's (e5 line = 55827e7).
 - place-v1 clean-pass ceiling: the two Teensy-3.5-Breakout-Boaard references have courtyards_overlap between FIXED

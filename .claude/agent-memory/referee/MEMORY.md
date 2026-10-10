@@ -17,7 +17,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [few-board bootstrap floor](few_board_bootstrap_floor.md) — <=3 improved boards of 97 → cond 3 fails under e2; k=4 barely passes (v16, xu1): do a leave-one-out
 - [champion run lookup](champion_run_lookup.md) — promote = <id>@v<N> + champion_run per suite; report_candidate checks sha (pcb-urr)
 - [seed spread check](seed_spread_check.md) — grep that seed reaches the router before a spread run; fr-keepout seeds inert, noise = load×job_timeout
-- [gpu-run detached eval](gpu_run_detached_eval.md) — launch bare (pid<1000 = dead); eval/ only; new id per rerun; .git read-only: notes via gpu-run
+- [gpu-run detached eval](gpu_run_detached_eval.md) — launch bare (pid<1000 = dead); new id per rerun; in-session git worktree add works again (10-10); one board first = joint-search-v1-e6/prep.py
 - [bd claim vs plan](bd_claim_vs_plan.md) — --claim order != plan/slot order (either way); check STATUS Next, switch claims
 - [Bash permission check](bash_permission_check.md) — $var, $(...), env-prefix, for, find -exec, awk $1, sleep, taskset, python heredocs refused; pin via sched_setaffinity
 - [release freeze](e1_release_freeze.md) — e4 = 5942bb3 (RFC-before-code); e5 = 716d345 (pcb-x8c); name = metrics.EVALUATOR; release worktree runs
