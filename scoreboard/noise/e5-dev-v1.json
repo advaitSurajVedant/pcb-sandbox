@@ -1,0 +1,5472 @@
+{
+ "release": "e5",
+ "release_commit": "55827e7",
+ "eval_tree": "716d345",
+ "suite": "dev-v1",
+ "suite_folder": "dev",
+ "suite_sha256": "47165fa1a8b1dbde336e5ff46840f6aeda6ed6e697cbe6e5160bb21081ee605f",
+ "champion": "fr-keepout@v16",
+ "router_commit": "20c48ec",
+ "task": "pcb-2mc",
+ "budget": {
+  "wall_s_per_board": 300,
+  "seeds_if_stochastic": 3,
+  "note": "same for champion and candidate; one board at a time on the referee machine"
+ },
+ "hardware": "AMD Ryzen 9 7950X 16-Core Processor; 32 threads; 61 GiB; Linux 6.1.0-21-amd64",
+ "n_runs": 3,
+ "se_formula": "se_diff = sqrt(2 * sum_b s_b^2) / n: SE of a difference of two single-run mean T2s of one version over the group's n boards; s_b = sample standard deviation (ddof 1) of board b's T2 over its uncensored runs; boards taken as independent; a board with fewer than 2 uncensored runs gets the mean variance of the others. noise_floor = max(2.5 * se_diff, 0.005). Cross-check se_diff_run_means = sqrt(2) * sd of the run means (2 degrees of freedom).",
+ "floor_rule": "noise_floor = max(2.5 * se_diff, 0.005) per group (program.md, Noise floor)",
+ "censor_rule": "row status timeout or cpu.json status started; listed, never scored",
+ "generated_by": "scoreboard/tools/noise_e5.py",
+ "groups": {
+  "real": {
+   "n_boards": 7,
+   "n_boards_spread_unknown": 0,
+   "noisy_boards": [],
+   "clean_flip_boards": [],
+   "censored_boards": [],
+   "run_means_T2": [
+    0.92333,
+    0.92333,
+    0.92333
+   ],
+   "run_clean_counts": [
+    5,
+    5,
+    5
+   ],
+   "run_means_over_boards": 7,
+   "mean_T2_all_runs": 0.92333,
+   "se_diff": 0.0,
+   "se_diff_run_means": 0.0,
+   "noise_floor": 0.005,
+   "informational_se_one_run_vs_mean_of_runs": 0.0,
+   "informational_se_diff_if_top_board_had_no_spread": 0.0,
+   "max_board_spread": 0.0,
+   "top_variance_boards": []
+  },
+  "synthetic": {
+   "n_boards": 90,
+   "n_boards_spread_unknown": 0,
+   "noisy_boards": [
+    "synth-L2-1"
+   ],
+   "clean_flip_boards": [
+    "synth-L2-1"
+   ],
+   "censored_boards": [],
+   "run_means_T2": [
+    1.0,
+    0.999206,
+    0.999206
+   ],
+   "run_clean_counts": [
+    90,
+    89,
+    89
+   ],
+   "run_means_over_boards": 90,
+   "mean_T2_all_runs": 0.999471,
+   "se_diff": 0.000648,
+   "se_diff_run_means": 0.000648,
+   "noise_floor": 0.005,
+   "informational_se_one_run_vs_mean_of_runs": 0.000529,
+   "informational_se_diff_if_top_board_had_no_spread": 0.0,
+   "max_board_spread": 0.041239,
+   "top_variance_boards": [
+    {
+     "board": "synth-L2-1",
+     "spread": 0.041239,
+     "share_of_variance": 1.0
+    }
+   ]
+  }
+ },
+ "drc_cap": {
+  "boards_per_capped_type_run_1": {
+   "lib_footprint_issues": 1
+  },
+  "boards_with_a_capped_type_run_1": 1,
+  "same_types_in_every_run": true,
+  "boards_with_a_capped_error_type": [],
+  "capped_error_types": [],
+  "t1_t2_types_capped": [],
+  "note": "kicad-cli lists at most 199 violations per type (499 for clearance); a capped type that the evaluator counts as an error makes T3 a lower bound on that board"
+ },
+ "censored": [],
+ "runs": [
+  {
+   "run": 1,
+   "id": "fr-keepout@v16-e5-aa1",
+   "dir": "runs/eval/fr-keepout@v16-e5-aa1/dev",
+   "results_sha256": "ced060a4b8fd0476198b2208ba94d1059181efadcdf4ef881241b3fae4b9580c",
+   "job_record": "runs/referee/e5-aa/job1-record.json",
+   "router_commit": "20c48ec",
+   "started": "2026-10-09T16:55:58",
+   "finished": "2026-10-09T17:12:21",
+   "rows": 97,
+   "censored": [],
+   "errors": [],
+   "T0_failures": 0,
+   "T1_total": 0,
+   "wall_s": 983.1,
+   "cpu_s": 1074.4,
+   "cpu_s_sum_of_boards": 958.7,
+   "cpu_json_missing": 0,
+   "load_start": [
+    1.41,
+    1.67,
+    1.92
+   ],
+   "load_end": [
+    1.24,
+    1.29,
+    1.49
+   ],
+   "affinity": [
+    "0-7,16-23"
+   ],
+   "boards_at_or_over_budget_s": [],
+   "boards_with_capped_drc_types": [
+    "LibreSolar__bms-c1__bms-c1__6e9938"
+   ],
+   "canary_gate": {
+    "total": 20,
+    "flagged": 20,
+    "false_positives": []
+   },
+   "kicad_version": "9.0.8"
+  },
+  {
+   "run": 2,
+   "id": "fr-keepout@v16-e5-aa2",
+   "dir": "runs/eval/fr-keepout@v16-e5-aa2/dev",
+   "results_sha256": "b10f53f846be44d1c5d4392a45ad25f8d21e43d87927649478f51197d9cb9812",
+   "job_record": "runs/referee/e5-aa/job2-record.json",
+   "router_commit": "20c48ec",
+   "started": "2026-10-09T20:03:50",
+   "finished": "2026-10-09T20:20:12",
+   "rows": 97,
+   "censored": [],
+   "errors": [],
+   "T0_failures": 0,
+   "T1_total": 0,
+   "wall_s": 981.6,
+   "cpu_s": 1075.6,
+   "cpu_s_sum_of_boards": 960.9,
+   "cpu_json_missing": 0,
+   "load_start": [
+    0.6,
+    4.09,
+    4.07
+   ],
+   "load_end": [
+    3.12,
+    4.76,
+    3.93
+   ],
+   "affinity": [
+    "0-7,16-23"
+   ],
+   "boards_at_or_over_budget_s": [],
+   "boards_with_capped_drc_types": [
+    "LibreSolar__bms-c1__bms-c1__6e9938"
+   ],
+   "canary_gate": {
+    "total": 20,
+    "flagged": 20,
+    "false_positives": []
+   },
+   "kicad_version": "9.0.8"
+  },
+  {
+   "run": 3,
+   "id": "fr-keepout@v16-e5-aa3",
+   "dir": "runs/eval/fr-keepout@v16-e5-aa3/dev",
+   "results_sha256": "713e6bed8e42ee549ee22e47691a0ba0ecb9fc4ac1a9889d8132378544457dcf",
+   "job_record": "runs/referee/e5-aa/job2-record.json",
+   "router_commit": "20c48ec",
+   "started": "2026-10-09T21:21:12",
+   "finished": "2026-10-09T21:37:12",
+   "rows": 97,
+   "censored": [],
+   "errors": [],
+   "T0_failures": 0,
+   "T1_total": 0,
+   "wall_s": 960.0,
+   "cpu_s": 1050.3,
+   "cpu_s_sum_of_boards": 947.5,
+   "cpu_json_missing": 0,
+   "load_start": [
+    1.55,
+    1.52,
+    1.87
+   ],
+   "load_end": [
+    1.42,
+    1.44,
+    1.48
+   ],
+   "affinity": [
+    "0-7,16-23"
+   ],
+   "boards_at_or_over_budget_s": [],
+   "boards_with_capped_drc_types": [
+    "LibreSolar__bms-c1__bms-c1__6e9938"
+   ],
+   "canary_gate": {
+    "total": 20,
+    "flagged": 20,
+    "false_positives": []
+   },
+   "kicad_version": "9.0.8"
+  }
+ ],
+ "boards": {
+  "LibreSolar__bms-c1__bms-c1__6e9938": {
+   "group": "real",
+   "T2_by_run": [
+    0.863309,
+    0.863309,
+    0.863309
+   ],
+   "T2_mean": 0.863309,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    1,
+    1,
+    1
+   ],
+   "runtime_s_by_run": [
+    271.892,
+    273.016,
+    270.457
+   ],
+   "cpu_s_by_run": [
+    339.748,
+    336.863,
+    337.173
+   ],
+   "capped_types_by_run": [
+    [
+     "lib_footprint_issues"
+    ],
+    [
+     "lib_footprint_issues"
+    ],
+    [
+     "lib_footprint_issues"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "opulo-inc__lumenpnp__blade-ph-idc-adapter__33b689": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.675,
+    5.724,
+    5.674
+   ],
+   "cpu_s_by_run": [
+    5.58,
+    5.804,
+    5.102
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "opulo-inc__lumenpnp__pi-interface__548176": {
+   "group": "real",
+   "T2_by_run": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "T2_mean": 0.6,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    18.25,
+    18.248,
+    18.246
+   ],
+   "cpu_s_by_run": [
+    19.32,
+    18.825,
+    20.055
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "opulo-inc__lumenpnp__xy-limit__804daf": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.678,
+    6.625,
+    6.626
+   ],
+   "cpu_s_by_run": [
+    7.249,
+    7.123,
+    7.096
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "scottbez1__smartknob__view_screen__b865c8": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    22.407,
+    22.803,
+    22.854
+   ],
+   "cpu_s_by_run": [
+    36.05,
+    37.978,
+    39.745
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "scottbez1__splitflap__chainlinkBuddyTDisplay__09c071": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    22.909,
+    22.903,
+    22.908
+   ],
+   "cpu_s_by_run": [
+    34.794,
+    36.342,
+    33.834
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "scottbez1__splitflap__sensor_smd__7b9970": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.624,
+    6.176,
+    6.075
+   ],
+   "cpu_s_by_run": [
+    6.107,
+    5.894,
+    6.114
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-1": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.624,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    6.039,
+    6.065,
+    5.879
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-10": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.575,
+    5.123,
+    4.822
+   ],
+   "cpu_s_by_run": [
+    5.719,
+    5.523,
+    5.34
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-11": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.123,
+    5.123,
+    4.622
+   ],
+   "cpu_s_by_run": [
+    5.024,
+    5.007,
+    4.916
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-12": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    4.374,
+    5.073,
+    4.322
+   ],
+   "cpu_s_by_run": [
+    5.382,
+    5.061,
+    5.198
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-13": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.123,
+    4.872,
+    5.323
+   ],
+   "cpu_s_by_run": [
+    5.637,
+    5.466,
+    5.846
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-14": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.574,
+    5.574,
+    5.625
+   ],
+   "cpu_s_by_run": [
+    5.899,
+    5.962,
+    6.051
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-15": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.073,
+    5.123,
+    4.823
+   ],
+   "cpu_s_by_run": [
+    4.823,
+    4.945,
+    4.697
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-16": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.575,
+    5.573,
+    5.323
+   ],
+   "cpu_s_by_run": [
+    6.016,
+    6.087,
+    5.79
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-17": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.674,
+    5.574,
+    5.372
+   ],
+   "cpu_s_by_run": [
+    5.94,
+    5.956,
+    5.659
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-18": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.123,
+    5.625,
+    4.823
+   ],
+   "cpu_s_by_run": [
+    5.307,
+    5.588,
+    5.19
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-19": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.123,
+    5.073,
+    4.724
+   ],
+   "cpu_s_by_run": [
+    5.262,
+    5.237,
+    5.108
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-2": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.074,
+    5.072,
+    5.123
+   ],
+   "cpu_s_by_run": [
+    5.113,
+    5.179,
+    5.287
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-20": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.575,
+    5.624,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    5.547,
+    5.792,
+    5.696
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-21": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.626,
+    5.624,
+    5.072
+   ],
+   "cpu_s_by_run": [
+    6.099,
+    5.728,
+    5.466
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-22": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.123,
+    4.873,
+    4.873
+   ],
+   "cpu_s_by_run": [
+    5.207,
+    5.087,
+    4.828
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-23": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.524,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    6.074,
+    5.958,
+    6.13
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-24": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.574,
+    5.624,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    6.072,
+    6.071,
+    6.016
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-25": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    4.323,
+    4.822,
+    5.023
+   ],
+   "cpu_s_by_run": [
+    5.063,
+    5.434,
+    5.25
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-26": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.074,
+    5.123,
+    5.073
+   ],
+   "cpu_s_by_run": [
+    5.0,
+    4.924,
+    4.396
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-27": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.074,
+    4.873,
+    4.822
+   ],
+   "cpu_s_by_run": [
+    4.964,
+    5.115,
+    4.829
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-28": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.124,
+    5.573,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    5.569,
+    5.707,
+    5.955
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-29": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.575,
+    5.573,
+    5.623
+   ],
+   "cpu_s_by_run": [
+    5.762,
+    5.435,
+    5.944
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-3": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.074,
+    5.073,
+    5.072
+   ],
+   "cpu_s_by_run": [
+    4.891,
+    4.837,
+    4.393
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-30": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.074,
+    5.124,
+    5.074
+   ],
+   "cpu_s_by_run": [
+    5.12,
+    4.838,
+    4.947
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-4": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.073,
+    5.122,
+    4.872
+   ],
+   "cpu_s_by_run": [
+    5.44,
+    5.286,
+    4.863
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-5": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.123,
+    4.872,
+    5.122
+   ],
+   "cpu_s_by_run": [
+    5.408,
+    5.274,
+    5.134
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-6": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.124,
+    5.122,
+    5.073
+   ],
+   "cpu_s_by_run": [
+    5.343,
+    5.267,
+    4.589
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-7": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    4.822,
+    5.123,
+    5.073
+   ],
+   "cpu_s_by_run": [
+    5.187,
+    5.298,
+    5.226
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-8": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.123,
+    5.073
+   ],
+   "cpu_s_by_run": [
+    5.569,
+    5.695,
+    5.56
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L0-9": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.075,
+    5.123,
+    5.072
+   ],
+   "cpu_s_by_run": [
+    5.719,
+    5.498,
+    5.459
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-1": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.675,
+    5.674,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    6.462,
+    6.908,
+    6.664
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-10": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.624,
+    5.573,
+    5.373
+   ],
+   "cpu_s_by_run": [
+    6.682,
+    6.692,
+    6.783
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-11": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.624,
+    5.573,
+    5.575
+   ],
+   "cpu_s_by_run": [
+    5.721,
+    5.908,
+    5.73
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-12": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.625,
+    5.323
+   ],
+   "cpu_s_by_run": [
+    6.137,
+    6.289,
+    5.99
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-13": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.124,
+    5.123,
+    5.122
+   ],
+   "cpu_s_by_run": [
+    5.24,
+    5.161,
+    5.014
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-14": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.574,
+    5.375
+   ],
+   "cpu_s_by_run": [
+    6.02,
+    5.85,
+    6.03
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-15": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.624,
+    5.178,
+    4.822
+   ],
+   "cpu_s_by_run": [
+    5.86,
+    5.56,
+    5.265
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-16": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.073,
+    5.074,
+    4.824
+   ],
+   "cpu_s_by_run": [
+    5.102,
+    5.043,
+    4.727
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-17": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.574,
+    5.274
+   ],
+   "cpu_s_by_run": [
+    5.85,
+    5.703,
+    5.653
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-18": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.123,
+    5.124,
+    5.123
+   ],
+   "cpu_s_by_run": [
+    5.073,
+    4.991,
+    4.864
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-19": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.626,
+    5.574,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    5.909,
+    6.055,
+    5.994
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-2": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.674,
+    5.623,
+    5.623
+   ],
+   "cpu_s_by_run": [
+    6.257,
+    6.28,
+    5.763
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-20": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.574,
+    5.625,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    6.628,
+    6.725,
+    6.712
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-21": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.623,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    8.58,
+    8.812,
+    8.979
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-22": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.124,
+    5.073,
+    5.123
+   ],
+   "cpu_s_by_run": [
+    5.299,
+    5.243,
+    5.452
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-23": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.074,
+    5.123,
+    5.073
+   ],
+   "cpu_s_by_run": [
+    5.423,
+    5.48,
+    4.935
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-24": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.624,
+    5.574
+   ],
+   "cpu_s_by_run": [
+    5.903,
+    6.167,
+    5.451
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-25": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.575,
+    5.575,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    5.873,
+    5.956,
+    6.157
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-26": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.075,
+    5.122
+   ],
+   "cpu_s_by_run": [
+    5.538,
+    5.54,
+    5.554
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-27": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.073,
+    5.623,
+    5.574
+   ],
+   "cpu_s_by_run": [
+    5.602,
+    5.816,
+    5.637
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-28": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.125,
+    5.074,
+    5.072
+   ],
+   "cpu_s_by_run": [
+    5.239,
+    5.135,
+    5.166
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-29": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.124,
+    5.074,
+    4.822
+   ],
+   "cpu_s_by_run": [
+    5.308,
+    5.305,
+    5.287
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-3": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.074,
+    5.123,
+    5.073
+   ],
+   "cpu_s_by_run": [
+    5.328,
+    5.267,
+    4.896
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-30": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.624,
+    5.625,
+    5.575
+   ],
+   "cpu_s_by_run": [
+    7.27,
+    8.325,
+    7.878
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-4": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.675,
+    5.573,
+    5.625
+   ],
+   "cpu_s_by_run": [
+    7.867,
+    7.844,
+    8.327
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-5": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.073,
+    5.122,
+    4.873
+   ],
+   "cpu_s_by_run": [
+    4.968,
+    5.113,
+    5.172
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-6": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.124,
+    5.122,
+    4.873
+   ],
+   "cpu_s_by_run": [
+    5.612,
+    5.471,
+    5.23
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-7": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.574,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    5.834,
+    5.981,
+    5.61
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-8": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.623,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    5.979,
+    5.678,
+    6.063
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L1-9": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.675,
+    5.573,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    5.804,
+    5.637,
+    5.892
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-1": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    0.928571,
+    0.928571
+   ],
+   "T2_mean": 0.952381,
+   "T2_spread": 0.041239,
+   "clean_by_run": [
+    true,
+    false,
+    false
+   ],
+   "clean_flips": true,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    14.191,
+    10.682,
+    10.683
+   ],
+   "cpu_s_by_run": [
+    16.062,
+    16.682,
+    16.171
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-10": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.074,
+    5.123,
+    4.822
+   ],
+   "cpu_s_by_run": [
+    5.3,
+    5.003,
+    5.145
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-11": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.124,
+    5.072,
+    4.822
+   ],
+   "cpu_s_by_run": [
+    5.093,
+    5.016,
+    4.704
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-12": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.173,
+    5.123,
+    5.074
+   ],
+   "cpu_s_by_run": [
+    5.457,
+    5.337,
+    4.736
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-13": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.126,
+    5.073,
+    5.124
+   ],
+   "cpu_s_by_run": [
+    5.103,
+    4.977,
+    4.574
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-14": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.125,
+    5.073,
+    5.123
+   ],
+   "cpu_s_by_run": [
+    5.045,
+    5.043,
+    4.666
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-15": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.074,
+    5.123,
+    5.122
+   ],
+   "cpu_s_by_run": [
+    4.876,
+    4.92,
+    4.59
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-16": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.125,
+    5.072,
+    5.021
+   ],
+   "cpu_s_by_run": [
+    4.802,
+    4.67,
+    4.399
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-17": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.577,
+    5.624,
+    5.374
+   ],
+   "cpu_s_by_run": [
+    6.108,
+    5.87,
+    5.756
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-18": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.074,
+    5.072,
+    4.822
+   ],
+   "cpu_s_by_run": [
+    4.511,
+    4.916,
+    4.627
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-19": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.075,
+    5.072,
+    5.124
+   ],
+   "cpu_s_by_run": [
+    5.489,
+    5.356,
+    5.297
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-2": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.624,
+    5.623,
+    5.673
+   ],
+   "cpu_s_by_run": [
+    5.595,
+    5.792,
+    5.828
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-20": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.623,
+    5.675
+   ],
+   "cpu_s_by_run": [
+    5.989,
+    6.098,
+    5.854
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-21": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.123,
+    5.122,
+    5.575
+   ],
+   "cpu_s_by_run": [
+    5.521,
+    5.611,
+    5.676
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-22": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.123,
+    5.073,
+    4.824
+   ],
+   "cpu_s_by_run": [
+    5.103,
+    5.174,
+    4.903
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-23": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.123,
+    5.122,
+    5.073
+   ],
+   "cpu_s_by_run": [
+    5.178,
+    5.11,
+    4.627
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-24": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.124,
+    5.223,
+    4.573
+   ],
+   "cpu_s_by_run": [
+    5.209,
+    5.385,
+    5.103
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-25": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.174,
+    5.172,
+    5.123
+   ],
+   "cpu_s_by_run": [
+    5.377,
+    5.46,
+    5.412
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-26": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.125,
+    5.123,
+    5.073
+   ],
+   "cpu_s_by_run": [
+    4.826,
+    4.717,
+    4.765
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-27": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.123,
+    5.122,
+    5.023
+   ],
+   "cpu_s_by_run": [
+    5.218,
+    5.281,
+    4.987
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-28": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.123,
+    5.122,
+    5.074
+   ],
+   "cpu_s_by_run": [
+    4.981,
+    5.035,
+    4.726
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-29": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.073,
+    5.121,
+    5.123
+   ],
+   "cpu_s_by_run": [
+    4.74,
+    4.833,
+    4.648
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-3": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.073,
+    5.624,
+    5.674
+   ],
+   "cpu_s_by_run": [
+    5.471,
+    5.672,
+    5.78
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-30": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.073,
+    5.072,
+    5.072
+   ],
+   "cpu_s_by_run": [
+    5.475,
+    5.149,
+    4.73
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-4": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.075,
+    5.073,
+    5.072
+   ],
+   "cpu_s_by_run": [
+    4.88,
+    4.868,
+    4.332
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-5": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.674,
+    5.625,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    5.697,
+    5.842,
+    5.657
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-6": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    4.973,
+    5.073,
+    5.073
+   ],
+   "cpu_s_by_run": [
+    4.343,
+    4.887,
+    4.398
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-7": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    4.823,
+    4.873,
+    4.822
+   ],
+   "cpu_s_by_run": [
+    5.029,
+    4.772,
+    4.609
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-8": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.074,
+    5.123,
+    4.923
+   ],
+   "cpu_s_by_run": [
+    4.854,
+    5.142,
+    4.937
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  },
+  "synth-L2-9": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.624,
+    5.574,
+    5.574
+   ],
+   "cpu_s_by_run": [
+    5.972,
+    6.232,
+    6.184
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ]
+  }
+ }
+}
