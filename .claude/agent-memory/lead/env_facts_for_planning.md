@@ -4,6 +4,14 @@ description: Machine facts that shape task specs: KiCad version, local routed bo
 metadata:
   type: project
 ---
+Checked 2026-10-10 (REVIEW c012331):
+- tests/ (builder): `tools/q uv run python -m pytest -q tests/<file>` works; `uv run pytest` fails at collection
+  (No module named 'router'). scoreboard/tests run with plain `uv run pytest`.
+- router/candidates/<id>.json is ONE line of about 9k characters: read fields with jq ('.version'), never rg.
+- A merged summary (runs/eval/<id>-final or -bar/<suite>/summary.json) is checked with one jq over the quoted
+  paths: group_by(.board), .tiers.T2_legal_completion // 0 (an error row has T2 null), .tiers.detail.prune_rounds.
+- A referee verdict step that finds its job finished takes one cycle step (pcb-wfb step 3: about 42 tool calls with
+  scoreboard/tools/verdict_rerun.py); the re-run of 13 boards took 19 min, not the 65 min worst case I planned on.
 Checked 2026-10-10 (REVIEW c005157):
 - jq over a `*` glob of per-board logs (runs/eval/RUN/SUITE/*/s0/candidate.log, with -s or -n and inputs) needs
   approval and is refused in a cycle; one quoted path works. A count across all boards of a run is the builder's
