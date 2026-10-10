@@ -5,6 +5,8 @@
 Plan JSON: {"name", "release_commit", "worktree", "cpus": [ints], "record": "<path>",
             "runs": [{"spec": "<path>", "suite": "<eval/suites name>", "router_commit": "<sha>"}, ...]}
 Each run has its own spec id (two runs of one id would overwrite runs/eval/<id>/<suite>/).
+A run may name "boards": [<board id>, ...] (the one re-run of changed boards, program.md Gain rules): they go to
+run_suite as --boards, the run meta then carries "subset", and the run must return exactly those boards.
 Steps: preflight (specs exist, ids unique per suite, targets free, worktree absent, release VERSION); pin this
 process to `cpus` (every child inherits it: uv, run_suite, router, Freerouting java, kicad-cli); git worktree add
 --detach at the release commit; per run, in plan order: router/ replaced by router/ at its router commit and checked
@@ -53,6 +55,20 @@ def suite_dir(release: str, suite: str) -> str:
     return (json.loads(out).get("suite") if out else None) or suite
 
 
+def suite_boards(release: str, suite: str) -> set[str]:
+    out = git("show", f"{release}:eval/suites/{suite}.json", check=False)
+    return {b["id"] for b in json.loads(out).get("boards", [])} if out else set()
+
+
+def boards_problem(release: str, suite: str, boards) -> str | None:
+    """Why a run's "boards" value cannot be used (None = ok)."""
+    if not isinstance(boards, list) or not boards or len(set(boards)) != len(boards):
+        return "boards must be a non-empty list without repeats"
+    known = suite_boards(release, suite)
+    unknown = sorted(b for b in boards if not isinstance(b, str) or "," in b or b not in known)
+    return f"{len(unknown)} boards are not in the suite, e.g. {unknown[:3]}" if unknown else None
+
+
 def preflight(plan: dict) -> tuple[list[str], list[dict]]:
     """Problems (empty = ok) and the resolved runs."""
     problems, resolved, seen = [], [], set()
@@ -81,6 +97,10 @@ def preflight(plan: dict) -> tuple[list[str], list[dict]]:
             problems.append(f"{dest.relative_to(MAIN)} exists")
         if not git("cat-file", "-t", f"{r['router_commit']}^{{commit}}", check=False):
             problems.append(f"router commit {r['router_commit']} unknown")
+        if r.get("boards") is not None:
+            bp = boards_problem(rel, r["suite"], r["boards"])
+            if bp:
+                problems.append(f"{spec['id']} on {sd}: {bp}")
         resolved.append({**r, "id": spec["id"], "suite_dir": sd, "dest": str(dest.relative_to(MAIN))})
     return problems, resolved
 
@@ -111,9 +131,13 @@ def one_run(r: dict, wt: Path, rel_full: str, version: str, env: dict) -> dict:
     log.parent.mkdir(parents=True, exist_ok=True)
     before = cpu_s(resource.getrusage(resource.RUSAGE_CHILDREN))
     t0 = time.monotonic()
+    boards = r.get("boards")
+    cmd = ["uv", "run", "python", "-m", "eval.run_suite", r["spec"], r["suite"]]
+    if boards:
+        cmd += ["--boards", ",".join(boards)]
+        rec["boards"] = list(boards)
     with open(log, "w") as f:
-        rc = subprocess.run(["uv", "run", "python", "-m", "eval.run_suite", r["spec"], r["suite"]], cwd=wt,
-                            stdout=f, stderr=subprocess.STDOUT, env=env).returncode
+        rc = subprocess.run(cmd, cwd=wt, stdout=f, stderr=subprocess.STDOUT, env=env).returncode
     rec.update({"rc": rc, "wall_s": round(time.monotonic() - t0, 1),
                 "cpu_s": round(cpu_s(resource.getrusage(resource.RUSAGE_CHILDREN)) - before, 1),
                 "load_end": [round(x, 2) for x in os.getloadavg()], "log": str(log.relative_to(MAIN)),
@@ -129,6 +153,10 @@ def one_run(r: dict, wt: Path, rel_full: str, version: str, env: dict) -> dict:
         raise RuntimeError(f"canary gate not passed: {g}")
     rows = json.loads((src / "summary.json").read_text())["rows"]
     rec["rows"] = len(rows)
+    if boards and (sorted(x["board"] for x in rows) != sorted(boards) or meta.get("subset") != sorted(boards)):
+        raise RuntimeError(f"the run did not return exactly the {len(boards)} boards asked for")
+    if not boards and meta.get("subset"):
+        raise RuntimeError("a full run came back with a board subset in its meta")
     rec["censored"] = sorted(x["board"] for x in rows if x.get("status") == "timeout")
     shutil.copytree(src, MAIN / r["dest"])
     rec["status"] = "done"
@@ -143,7 +171,9 @@ def main(argv=None) -> int:
     plan = load_plan(MAIN / a.plan)
     problems, runs = preflight(plan)
     out = {"name": plan["name"], "release_commit": plan["release_commit"], "worktree": plan["worktree"],
-           "runs": [f"{r['id']} {r['suite']} @{r['router_commit']}" for r in runs], "problems": problems}
+           "runs": [f"{r['id']} {r['suite']} @{r['router_commit']}"
+                    + (f" [{len(r['boards'])} boards]" if r.get("boards") else "") for r in runs],
+           "problems": problems}
     if problems or a.dry_run:
         print(json.dumps(out))
         return 1 if problems else 0

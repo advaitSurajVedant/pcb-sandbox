@@ -78,3 +78,13 @@ Checked 2026-10-07:
 - eval.placement's CLI prints only P0_ok, free and reasons, no per-part side. A footprint's side from a board file:
   `rg -U -o` on the footprint header, its `(layer "F.Cu"|"B.Cu")` line and the Reference property, then
   `rg -o ... | paste - - -`. `rg -U -c '\(footprint "[^"]*"\n\t\t\(layer "B\.Cu"\)'` counts back-side parts.
+- Pairing a candidate with a multi-run bar (seen 2026-10-10, e5; grep before relying on it): eval/compare.py
+  decide() groups rows by board and board_value averages them (T2, T3 mean; clean = share; T0 only if every row).
+  So a 3-run champion bar = one merged summary (rows of the 3 runs, meta of the first) under
+  runs/eval/<bar id>/<suite>/summary.json, and report_candidate.py --champion <bar id> reads it (an id that is
+  not champions.json's champion falls through to that path). No eval/ change, no release. The same trick gives a
+  candidate with re-run rows (2 rows on re-run boards). line_gain (program.md Gain rules) and rule A (decide())
+  are separate verdicts: name both in the scoring spec. Reading a run's .meta is not opening its rows.
+- Two no-slot referee steps while a baseline job holds the slot: the freeze-path step goes first, the routing
+  step second; neither may wait on the job. Builder idle with no line step due: a no-routing measurement on
+  unseen pool boards (runs/builder/pl) beats an unplanned method step.

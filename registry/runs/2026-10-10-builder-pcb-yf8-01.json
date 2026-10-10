@@ -1,0 +1,40 @@
+{
+ "run_id": "2026-10-10-builder-pcb-yf8-01",
+ "role": "builder",
+ "task": "pcb-yf8",
+ "hypothesis": "placement@v3 (placer --channel 1) gives a legal (P0) placement on pool candidates outside place-v1, where it was not developed",
+ "commit": "HEAD c3a6ce2 plus scripts/pool_place_v3.py, pool_summary.py (no router/ change)",
+ "config": {
+  "command": "router.place.placer {input} {fixed} {output} --budget-s 300 --channel 1",
+  "seed": 0,
+  "cpus": "8-15,24-31",
+  "jobs": 8,
+  "hard_limit_s": 120
+ },
+ "dataset": "runs/builder/pl candidates not in place-v1 (104 boards; ref_p0 true 22)",
+ "seeds": [
+  0
+ ],
+ "budget": {
+  "wall_s": 600,
+  "gpu_h": 0
+ },
+ "used": {
+  "wall_s": 60,
+  "gpu_h": 0
+ },
+ "outputs": [
+  "scripts/pool_place_v3.py",
+  "scripts/pool_summary.py",
+  "runs/builder/placement-v3-pool/boards.jsonl",
+  "runs/builder/placement-v3-pool/rows.jsonl",
+  "runs/builder/placement-v3-pool/summary.json"
+ ],
+ "informational_metrics": {
+  "ref_p0_true": "p0_ok 21 of 22 (22nd has 0 free parts; placer exits 'no free parts'), pad-clean 21 of 21 placed",
+  "ref_p0_false": "p0_ok 58 of 82, placed 68, pad-clean 68 of 68; 9 'no board area', 14 placer no-room",
+  "slowest_placer_s": 8.5
+ },
+ "outcome": "No P0 failure on a board whose reference passes; the only miss is raspberrypi-3-usb-hub_usb_hub (0 free parts, placer raises NoRoom instead of copying the input; trivially legal). All 68 placed boards pad-clean.",
+ "status": "done"
+}
