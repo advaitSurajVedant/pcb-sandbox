@@ -60,3 +60,16 @@ rollback:
 
 note for later requests (mine): a request that mentions eval/VERSION should name a higher eN only where its
   default wants that release; the dashboard's approval writes the highest one named.
+
+referee note (pcb-y6d, cycle 20261010-163057-c1; facts with file:line, no letter set, no option or proposal
+  changed, nothing under eval/ edited):
+  Run in the main tree with eval/VERSION = e7: eval.baselines.publish.status on the meta of
+  runs/eval/fr-keepout@v21-e6-aa1/dev-v2 prints "informational (evaluator differs from eval/VERSION)".
+  `git show cce1b7c:eval/VERSION` prints e6. The lines below are read by rg, not run.
+  6A: I found no edit that the stored e6 rows need. The readers of the main tree's file (eval/baselines/publish.py
+    lines 49-53; scoreboard/tools/rows_e5.py:214; by default report_candidate.py:119,166 and baseline_rule.py:82-88)
+    then read e6, the label in the stored rows and in eval/metrics.py:23, and eval/RELEASES has the e6 line (cce1b7c).
+  6B: comparisons of a stored label that need a rule for rows labelled e6: publish.py:52-53; bar_pairing.py:259-260;
+    set_champion.py:55-56 (the results' status against --evaluator); baseline_rule.py:88; noise_e5.py:75,93 and
+    rows_e5.py:212,214; eval/compare.py:125 ("evaluator" is in _SAME; its use was not opened). Which of these are
+    the request's four name checks I did not compare (the request was not opened in this step).

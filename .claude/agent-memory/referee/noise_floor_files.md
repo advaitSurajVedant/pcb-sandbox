@@ -56,6 +56,16 @@ prior art; `git ls-files runs/referee/e5-aa` was empty. Moved to scoreboard/tool
 - e6 results (v21): dev-v2 real SE 0.002058, floor 0.005145 (the first floor above the 0.005 minimum); run means
   0.952366 / 0.949653 / 0.950863; 14 noisy, 3 clean flips; NRC2016_usb_sio 42 percent of the variance. dev-v1 real
   0.982871 and synthetic 1.0, no board moved, floors 0.005. No error row, T0 failure or censored row.
+- Load window INSIDE a run (pcb-y6d, 2026-10-10): noise_e6.py has LOAD_WINDOWS, load_window() and
+  load_window_section(): window boards = that run's cpu.json load_start[0] or load_end[0] above 6; the block goes
+  into the noise JSON (additions only) and the report. A rule "row within 10 s of the 300 s budget" selects NOTHING
+  for fr-keepout: the router stops by itself at about 275 s (candidate.log total_s + fallback.end_left_s), and its
+  deadline-bound rows are 240 to 265 s. Say so before the lead fixes such a rule; the script's wider list (within
+  60 s) with the log counters len(reroute.rounds) and fallback.after[1] (connections left before the cleanup) is
+  the usable one. Report both readings when the written rule is empty; never pick one.
+  `noise_e6.py --check` does not render the report (report() runs only on write): a report change is covered by
+  scoreboard/tests/test_noise_e6_load_window.py (published section = fresh rendering of the JSON block). The step
+  took 36 tool calls against a budget of 28: ask for 35 when a step edits a generator.
 - "Did load beside a run matter" check: a split "noisy inside the window against outside" only says which boards
   sit there (the window is a slice of the suite order, the same boards in every run). The fair reading is, on the
   window's boards, how often each run is the odd one out (run k differs, the other two agree), plus mean T2, wall
