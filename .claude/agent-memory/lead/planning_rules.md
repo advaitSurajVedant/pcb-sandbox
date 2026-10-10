@@ -291,3 +291,9 @@ metadata:
 - Builder-side legality checks (scripts/place_p0.py) are not the scorer: before a suite freeze, have the referee run
   its own scorer (eval/placement.py P0) on the builder's rejects that KiCad DRC passes (33 of 140 in c153218) and on
   the picked references; a scorer stricter than KiCad scores legal placements as P0 fail.
+  It paid off in c181750: 6 of 33 rejects had no rule behind them (whole-footprint box of a no-pad logo; pad box in
+  the board frame at 45 degrees). When a scorer rule is ambiguous and the scorer is still a draft, give the referee a
+  reading the same cycle as an ADR in docs/decisions/ (why + counts) and require the release request to list it for
+  the human; read the suite-building rules first (PCB_END_TO_END section 4 item 3 fixes no-pad footprints).
+- Suite selection rules need a "has work to do" clause: a board with 0 free parts passed every place-v1 check
+  (c181750, usb_hub). Size the suite with a reserve above the minimum, since later checks only drop boards.

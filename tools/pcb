@@ -9,6 +9,8 @@ case "$(head -c 8192 "$0" 2> /dev/null | tr -dc '\r' | head -c 1)" in ?*) _t="${
 #                           cycles in the background. Safe to rerun: whatever is already in place is kept.
 #   bash run.sh --check     shows what it would install or change; changes nothing
 #   bash run.sh --no-start  everything except starting the cycles
+#   bash run.sh --update    only replaces the pcb command and the dashboard with this file's version (no system,
+#                           package or repository changes); a running cycle finishes its step, then the run restarts
 #
 # Afterwards, the same file is the `pcb` command (tools/pcb in the repo, linked from ~/.local/bin):
 #   pcb                 status: running or paused, last steps, plan, tasks, requests waiting for you
@@ -22,10 +24,14 @@ case "$(head -c 8192 "$0" 2> /dev/null | tr -dc '\r' | head -c 1)" in ?*) _t="${
 #                       (pick one to follow it live, with its boards), scores per router version, the method
 #                       lines, the history, and the agents' requests with approve/answer/reject buttons
 #   pcb log             the full run log
+#   pcb heal [status]   the self-check a timer runs every 10 minutes: marks dead jobs ended, keeps the dashboard up,
+#                       restarts cycles that stopped on their own (crash, reboot); pcb heal off|on
 #
 # A cycle: lead plans, builder works, referee checks, lead reviews (tools/cycle.py). Every step is committed;
 # anything a role wasn't allowed to touch is undone. After a cycle with problems the supervisor role diagnoses
 # and fixes what it may, then continues, retries a step or pauses. logbook/ records every step, commit and failure.
+# A cycle that shows no sign of life for 30 minutes (PCB_STALL_MIN) is stopped and the next one starts; three in a
+# row pause the run.
 # Full documentation: START_HERE.md (written into the repo; §2.1 and §7.0 describe this file).
 # Options: REPO=<path> (default ~/pcb-sandbox), DL=<folder with the two reference docs> (default: this file's
 # folder, then ~/Downloads), ASSUME_YES=1. Logs: ~/pcb-setup.log, <repo>/runs/logs/pcb-run.log, <repo>/logbook/.
@@ -33,7 +39,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="7.2"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="7.4"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -128,13 +134,25 @@ bd_requests() {   # open beads tasks for the human: id, title, description, why 
               p && NF && ind($0) > base {print; next}
               {p = 0}' "$ROOT/STATUS.md" 2> /dev/null \
          | grep -oE '[A-Za-z0-9]+-[a-z0-9]{2,8}' | sort -u | tr '\n' ' ')"
+  # an agent's own task (a role: label) is never yours while the agent works on it, and a [human] line that only
+  # names one ("... so pcb-h0g can run") isn't a request either: approving it would close the agent's task
   bd_open | jq -r --arg ids " $ids " '
-    .[] | .id as $id
-    | (if ((.labels // []) | any(test("human"; "i"))) then "label"
-           elif ($ids | contains(" " + $id + " ")) then "status"
-           elif (.title | test("^\\s*RFC"; "i")) then "rfc" else "" end) as $why
+    .[] | .id as $id | ([(.labels // [])[] | strings]) as $l
+    | ($l | any(startswith("role:"))) as $agent
+    | (if $agent and .status == "in_progress" then ""
+           elif ($l | any(test("human"; "i"))) then "label"
+           elif ($ids | contains(" " + $id + " ")) and ($agent | not) then "status"
+           elif ((.title // "") | test("^\\s*RFC"; "i")) then "rfc" else "" end) as $why
     | select($why != "")
-    | "\(.id)\u001f\(.title | gsub("\\s+"; " "))\u001f\(.description // "" | gsub("\\s+"; " "))\u001f\($why)"' 2> /dev/null
+    | "\(.id)\u001f\(.title // "" | gsub("\\s+"; " "))\u001f\(.description // "" | gsub("\\s+"; " "))\u001f\($why)"' 2> /dev/null
+}
+human_lines() {   # the lead's "[human]" bullets in STATUS.md, one per line (wrapped lines joined): things only you can do
+  awk 'function ind(s) { match(s, /^[ \t]*/); return RLENGTH }
+       /\[human\]/ { if (cur != "") print cur; cur = $0; base = ind($0); p = 1; next }
+       p && NF && ind($0) > base { sub(/^[ \t]+/, ""); cur = cur " " $0; next }
+       { if (cur != "") print cur; cur = ""; p = 0 }
+       END { if (cur != "") print cur }' "$ROOT/STATUS.md" 2> /dev/null \
+    | sed -E 's/^[[:space:]]*([-*+][[:space:]]*)?\[human\][[:space:]]*:?[[:space:]]*//'
 }
 collect_requests() {   # REQ_KEY[i] = a comms/rfc file or bd:<id>; REQ_TITLE[i]; REQ_HUMAN[i] = 1 if it needs you
   REQ_KEY=(); REQ_TITLE=(); REQ_HUMAN=()
@@ -1268,11 +1286,38 @@ install_self() {
 }
 
 # ================================================================== Claude Code: one-time steps and checks
+job_alive() {   # job_alive <job folder>: its gpu-run wrapper still runs (the process with that number names the folder;
+                # a number the system has since given to another process doesn't count)
+  local d="${1%/}" pid
+  [[ -f "$d/pid" && ! -f "$d/exit_code" ]] || return 1
+  pid="$(cat "$d/pid" 2> /dev/null)"
+  [[ "$pid" =~ ^[0-9]+$ ]] && alive_pid "$pid" && ps -o args= -p "$pid" 2> /dev/null | grep -qF "$d"
+}
 live_jobs() {   # detached jobs of the agents (tools/gpu-run) that are still running: their ids
   local d
   for d in "$ROOT"/runs/jobs/*/; do
-    [[ -f "$d/pid" && ! -f "$d/exit_code" ]] && alive_pid "$(cat "$d/pid" 2> /dev/null)" && basename "$d"
+    job_alive "$d" && basename "$d"
   done
+}
+reap_lost_jobs() {   # a gpu-run job that died without writing its exit code (killed, or started from inside the Bash
+                     # sandbox, which ends it with the command) leaves its pid file; once the system gives that number
+                     # to another process the job looks alive for good, and a cycle that waits for jobs waits forever.
+                     # Such jobs get exit code 137 (killed) and a note in their log
+  local d pid n=0
+  for d in "$ROOT"/runs/jobs/*/; do
+    d="${d%/}"
+    [[ -f "$d/pid" && ! -f "$d/exit_code" && ! -L "$d" && ! -L "$d/pid" && ! -L "$d/exit_code" && ! -L "$d/out.log" ]] || continue
+    [[ -n "$(find "$d/pid" -mmin +1 2> /dev/null)" ]] || continue   # started less than a minute ago: not yet
+    job_alive "$d" && continue
+    pid="$(head -c 20 "$d/pid" 2> /dev/null | tr -cd '0-9')"
+    echo 137 > "$d/exit_code" 2> /dev/null || continue
+    printf '[pcb %s] no process of this job was left (pid %s is %s); marked as ended with exit code 137\n' "$(date '+%F %T')" \
+      "${pid:-?}" "$( [[ -n "$pid" ]] && ps -o args= -p "$pid" > /dev/null 2>&1 && echo "another process now" || echo "gone")" >> "$d/out.log" 2> /dev/null
+    event job_lost job "$(basename "$d")" pid "${pid:-?}"
+    n=$((n + 1))
+  done
+  (( n )) && say "[pcb $(date '+%H:%M')] $(( n )) job(s) had no process left; marked as ended (exit 137) so nothing waits for them"
+  return 0
 }
 handle_dirty() {   # uncommitted changes would stop the cycle driver, so decide what they are
   [[ -z "$(g status --porcelain)" ]] && return 0
@@ -1384,12 +1429,21 @@ enable_rocm_index() {   # PyPI's torch wheels are CUDA builds; on AMD, pyproject
 }
 wants_torch() { local re=' (torch|torchvision|torchaudio)([ =<>!~[]|$)'; [[ " $* " =~ $re ]]; }
 apply_decisions() {   # carry out answered requests and commit them; only while no cycle runs
-  local d f decision action reason msg ids id note
+  local d f decision action reason msg ids id note k known
+  local -a keys=()
   for d in "$STATE"/decisions/*.env; do
     [[ -e "$d" ]] || continue
     if busy; then say "A cycle is running: your answers are saved and get applied when it's idle."; return 0; fi
     f="$(dget "$d" file)"; decision="$(dget "$d" decision)"; action="$(dget "$d" action)"; reason="$(dget "$d" reason)"
     if [[ "$f" != bd:* && ! -f "$ROOT/$f" ]]; then mv "$d" "$STATE/done/"; continue; fi
+    if [[ "$f" == bd:* ]]; then   # answered earlier, but no longer a request for you (an agent's own task, or closed)
+      if (( ! ${#keys[@]} )); then collect_requests; keys=("${REQ_KEY[@]}" ""); fi
+      known=0; for k in "${keys[@]}"; do [[ "$k" == "$f" ]] && known=1; done
+      if (( ! known )); then
+        event request key "$f" result "not applied: no longer a request for you (an agent's own task, or closed)"
+        mkdir -p "$STATE/done"; mv "$d" "$STATE/done/"; say "  $f: not applied, it isn't a request for you any more"; continue
+      fi
+    fi
     note=""
     if [[ "$decision" == accepted || "$action" == claude ]]; then   # what an approval (or an applied answer) does
       case "$action" in
@@ -1534,6 +1588,7 @@ cmd_setup() {   # run.sh [--check] [--no-start]: everything up to starting the c
     LOGGING=1
     say "=== run.sh (kit $KIT_LABEL), $(date '+%F %T')"
   fi
+  [[ "$mode" != check ]] && swap_cancel   # a pending --update: this full setup replaces it
   if loop_alive || busy; then
     if [[ "$mode" == check ]]; then say "(a run is in progress; run.sh will stop it before changing anything)"
     else
@@ -1576,6 +1631,7 @@ cmd_setup() {   # run.sh [--check] [--no-start]: everything up to starting the c
   if [[ -n "${UPGRADED_FROM:-}" ]] && (( UPGRADED_FROM <= 6 )); then seed_tasks; fi
   if [[ -n "${UPGRADED_FROM:-}" ]] && (( UPGRADED_FROM <= 7 )); then seed_tasks_e2e; fi
   install_self
+  install_heal_timer
   logbook_refresh "setup"
   exec 1>&3 2>&4 3>&- 4>&-   # interactive steps from here on
   LOGGING=
@@ -1640,6 +1696,11 @@ cmd_status() {
   if (( req )); then srow requests "${B}$req waiting for you: pcb inbox${O}"; else srow requests "none for you"; fi
   (( lead_only )) && srow "" "${D}$lead_only more for the lead (handled inside the cycles)${O}"
   (( n )) && srow "" "$n answered, applied before the next cycle"
+  local hl; hl="$(human_lines)"
+  if [[ -n "$hl" ]]; then
+    srow "for you" "$(head -n 1 <<< "$hl" | cut -c1-110)"
+    n="$(wc -l <<< "$hl")"; (( n > 1 )) && srow "" "${D}and $((n - 1)) more from the lead (STATUS.md, lines marked [human])${O}"
+  fi
   if [[ -s registry/incidents.jsonl ]]; then
     n="$(grep -c "\"ts\": \"$(date +%F)" registry/incidents.jsonl || true)"
     (( n )) && srow incidents "$n today: an agent touched files outside its area and the driver undid it"
@@ -1669,12 +1730,14 @@ cmd_start() {   # pcb start [N]
     warn "The 12-hour systemd timer is on as well. Keep one: systemctl --user disable --now pcb-cycle.timer"
   fi
   if take_lock; then apply_decisions; drop_lock; fi
+  reap_lost_jobs
   mkdir -p "$ROOT/runs/logs"
   local -a envs=(env "PATH=$PATH" "PCB_REPO=$ROOT")
   [[ -n "${PCB_CLAUDE_BIN:-}" ]] && envs+=("PCB_CLAUDE_BIN=$PCB_CLAUDE_BIN")
   [[ -n "${PCB_TMUX_SOCKET:-}" ]] && envs+=("PCB_TMUX_SOCKET=$PCB_TMUX_SOCKET")
   [[ -n "${XDG_STATE_HOME:-}" ]] && envs+=("XDG_STATE_HOME=$XDG_STATE_HOME")
   [[ -n "${PCB_CYCLE_ARGS:-}" ]] && envs+=("PCB_CYCLE_ARGS=$PCB_CYCLE_ARGS")
+  [[ -n "${PCB_STALL_MIN:-}" ]] && envs+=("PCB_STALL_MIN=$PCB_STALL_MIN")
   "${TMUX_CMD[@]}" new-session -d -s "$SESSION" -c "$ROOT" "$(printf '%q ' "${envs[@]}" "$ROOT/tools/pcb" _loop ${n:+"$n"})"
   sleep 1
   loop_alive || die "Couldn't start the background session (tmux). Details: $LOG"
@@ -1687,6 +1750,196 @@ cmd_start() {   # pcb start [N]
   if ! dash_alive || ! dash_current; then say; ( cmd_dash start ) || warn "The dashboard didn't start; pcb dash shows why."; fi
 }
 
+SWAP_SESSION="pcb-swap"
+swap_cancel() { "${TMUX_CMD[@]}" kill-session -t "=$SWAP_SESSION" 2> /dev/null; rm -f "$STATE/pcb-next.sh" "$STATE/pcb-next.env"; }
+cmd_update() {   # run.sh --update: this file becomes the pcb command and the dashboard; nothing else changes. While a cycle
+                 # runs the repository can't change (the driver would count a new commit as the agent's), so a running
+                 # loop is asked to stop after its step and a background helper installs and restarts it then
+  [[ $EUID -ne 0 || "${ALLOW_ROOT:-0}" == 1 ]] || die "Run this as your normal user, without sudo: bash $SELF --update"
+  [[ "$(repo_state)" == current ]] || die "$ROOT needs the full setup (it's missing or needs a kit upgrade): bash $SELF"
+  cd "$ROOT" || exit 1
+  bold "Updating the pcb command and the dashboard to run.sh $RUNSH_REV (kit $KIT_LABEL)"
+  if dash_alive && ! dash_current; then   # the dashboard lives outside the repository: now, same link
+    if ( cmd_dash start ) > /dev/null 2>&1; then say "  dashboard: updated (same link)"; else warn "  the dashboard didn't restart; pcb dash shows why"; fi
+  fi
+  reap_lost_jobs   # a cycle waiting for a job that died would never reach the end of its step
+  if ! loop_alive && ! busy; then
+    swap_cancel
+    wait_lock; install_self; drop_lock
+    install_heal_timer
+    event update rev "$RUNSH_REV"
+    say "  pcb: run.sh $RUNSH_REV. The cycles aren't running; start them with: pcb start"
+    return 0
+  fi
+  heal_linger   # here, while there's a terminal for sudo; the timer itself comes with the new pcb (the swap)
+  local next="$STATE/pcb-next.sh" mode=install stop_before=0
+  loop_alive && mode=restart
+  [[ -f "$ROOT/STOP" ]] && stop_before=1
+  mkdir -p "$STATE"
+  cp "$SELF" "$next.tmp" && chmod 755 "$next.tmp" && mv -f "$next.tmp" "$next" || die "couldn't stage $next"
+  touch "$ROOT/STOP"
+  printf 'mode=%s\nstop_mtime=%s\nevents=%s\nstop_before=%s\n' "$mode" "$(stat -c %Y "$ROOT/STOP")" \
+    "$(wc -l < "$STATE/events.jsonl" 2> /dev/null || echo 0)" "$stop_before" > "$STATE/pcb-next.env"
+  local -a envs=(env "PATH=$PATH" "PCB_REPO=$ROOT")
+  [[ -n "${PCB_CLAUDE_BIN:-}" ]] && envs+=("PCB_CLAUDE_BIN=$PCB_CLAUDE_BIN")
+  [[ -n "${PCB_TMUX_SOCKET:-}" ]] && envs+=("PCB_TMUX_SOCKET=$PCB_TMUX_SOCKET")
+  [[ -n "${XDG_STATE_HOME:-}" ]] && envs+=("XDG_STATE_HOME=$XDG_STATE_HOME")
+  [[ -n "${PCB_CYCLE_ARGS:-}" ]] && envs+=("PCB_CYCLE_ARGS=$PCB_CYCLE_ARGS")
+  [[ -n "${PCB_STALL_MIN:-}" ]] && envs+=("PCB_STALL_MIN=$PCB_STALL_MIN")
+  "${TMUX_CMD[@]}" kill-session -t "=$SWAP_SESSION" 2> /dev/null
+  "${TMUX_CMD[@]}" new-session -d -s "$SWAP_SESSION" -c "$ROOT" \
+    "$(printf '%q ' "${envs[@]}" bash "$next" _swap) >> $(printf '%q' "$STATE/update.log") 2>&1"
+  sleep 1
+  if ! "${TMUX_CMD[@]}" has-session -t "=$SWAP_SESSION" 2> /dev/null; then
+    (( stop_before )) || rm -f "$ROOT/STOP"
+    rm -f "$next" "$STATE/pcb-next.env"
+    die "Couldn't start the background update (tmux). Nothing changed and the run goes on; $STATE/update.log may say why."
+  fi
+  event update rev "$RUNSH_REV" handled "the run stops after its current step, then pcb is updated$( [[ $mode == restart ]] && echo " and the cycles start again")"
+  if [[ $mode == restart ]]; then
+    say "  The run stops after the step it is on ($(current_step)). Then run.sh $RUNSH_REV becomes the pcb command and"
+    say "  the cycles start again by themselves. You can close this terminal; pcb (or the dashboard) shows when."
+  else
+    say "  A cycle started outside pcb start is running; it stops after its step and pcb is updated then (not restarted)."
+  fi
+}
+cmd_swap() {   # in tmux, after run.sh --update: wait for the old run to stop, install this file as pcb, start the cycles
+               # again unless you stopped them (or the run paused) in the meantime
+  unset TMUX
+  local f="$STATE/pcb-next.env" mode stop_mtime events stop_before why=""
+  mode="$(dget "$f" mode)"; stop_mtime="$(dget "$f" stop_mtime)"; events="$(dget "$f" events)"; stop_before="$(dget "$f" stop_before)"
+  say "[$(date '+%F %T')] waiting for the run to stop after its step"
+  while loop_alive || busy; do reap_lost_jobs; sleep 10; done
+  cd "$ROOT" || exit 1
+  if [[ "$mode" != restart ]]; then why="it wasn't running in a loop"
+  elif [[ "$stop_before" == 1 ]]; then why="a stop had been requested before the update"
+  elif [[ ! -f "$ROOT/STOP" || "$(stat -c %Y "$ROOT/STOP")" != "$stop_mtime" ]]; then why="it was stopped while the update waited"
+  elif tail -n +"$(( ${events:-0} + 1 ))" "$STATE/events.jsonl" 2> /dev/null | jq -r '.kind // empty' 2> /dev/null | grep -qxE 'stop|stop_now|paused'; then
+    why="it was stopped or paused while the update waited"
+  elif cut -f2 "$STATE/loop.state" 2> /dev/null | grep -qE '^(paused|stopped at once)'; then why="it paused"
+  fi
+  wait_lock
+  if ! stash_leftovers "before run.sh $RUNSH_REV took over"; then   # an interrupted step's edits: set aside, never yours
+    why="its leftover changes couldn't be set aside (git stash failed)"
+  fi
+  install_self
+  drop_lock
+  install_heal_timer < /dev/null
+  rm -f "$f"
+  if [[ -n "$why" ]]; then
+    say "[$(date '+%F %T')] pcb is run.sh $RUNSH_REV; the cycles stay stopped ($why). pcb start starts them."
+    event update rev "$RUNSH_REV" handled "installed; the cycles stay stopped ($why)"
+    return 0
+  fi
+  say "[$(date '+%F %T')] pcb is run.sh $RUNSH_REV; starting the cycles"
+  CHECKED=1 cmd_start < /dev/null
+  event update rev "$RUNSH_REV" handled "restarted on the new version"
+}
+
+# ------------------------------------------------------------------ the self-check: pcb heal, every 10 minutes (pcb-heal.timer)
+in_own_scope() {   # in_own_scope <command...>: under the self-check's systemd service, start it in a scope of its own,
+                   # so the tmux sessions it creates outlive the service (systemd ends a finished service's processes)
+  if [[ -n "${INVOCATION_ID:-}" ]] && have systemd-run; then
+    systemd-run --user --scope --quiet --collect -- "$@" 8>&-   # 8: the self-check's lock stays with the self-check
+  else
+    "$@" 8>&-
+  fi
+}
+cmd_heal() {   # pcb heal [on|off|status]: what the pcb-heal timer runs every 10 minutes, so nobody has to watch the run.
+               # Jobs that died are marked ended, the dashboard is kept up, and cycles that stopped without anyone asking
+               # (a crash, a reboot) start again. A run that paused itself gets the supervisor, then one restart an hour
+               # after the pause. A stop you asked for (pcb stop) or a pause the supervisor chose is left alone.
+  case "${1:-}" in
+    on) install_heal_timer; return 0 ;;
+    off) systemctl --user disable --now pcb-heal.timer > /dev/null 2>&1 && say "Self-check off (pcb heal on turns it back on)." \
+           || say "The self-check timer wasn't on."; return 0 ;;
+    status) systemctl --user list-timers pcb-heal.timer 2> /dev/null | head -n 2
+            say "last self-check: $(date -d "@$(cat "$STATE/heal.last" 2> /dev/null || echo 0)" '+%F %T' 2> /dev/null)"
+            jq -r 'select(.kind == "heal") | "\(.ts)  \(.action)\(if .reason then ": " + .reason else "" end)"' "$STATE/events.jsonl" 2> /dev/null | tail -n 8
+            return 0 ;;
+    "") ;;
+    *) die "usage: pcb heal [on|off|status]" ;;
+  esac
+  [[ -f "$ROOT/CLAUDE.md" && -d "$ROOT/.git" ]] || return 0
+  cd "$ROOT" || return 1
+  mkdir -p "$STATE"
+  exec 8> "$STATE/heal.lock"; flock -n 8 || return 0
+  date +%s > "$STATE/heal.last"
+  reap_lost_jobs > /dev/null
+  if ! dash_alive && [[ -s "$STATE/dash/token" ]]; then   # it was set up before: keep it up (same link)
+    in_own_scope "$SELF" dash start > /dev/null 2>&1 && event heal action "started the dashboard" reason "it wasn't running"
+  elif dash_alive && [[ -z "${PCB_DASH_BIND:-}" ]]; then   # started before Tailscale was up (after a reboot): not reachable
+    local tip; tip="$(tailscale ip -4 2> /dev/null | head -n 1)"
+    if [[ -n "$tip" && -f "$STATE/dash/binds" && "$(cat "$STATE/dash/binds")" != *"$tip"* ]]; then
+      in_own_scope "$SELF" dash start > /dev/null 2>&1 && event heal action "restarted the dashboard" reason "Tailscale ($tip) came up after it"
+    fi
+  fi
+  loop_alive && return 0
+  busy && return 0                                                              # a cycle started outside the loop runs
+  [[ -f "$ROOT/STOP" ]] && return 0                                             # you asked it to stop (pcb stop)
+  "${TMUX_CMD[@]}" has-session -t "=$SWAP_SESSION" 2> /dev/null && return 0    # an update restarts it
+  systemctl --user is-active --quiet pcb-cycle.timer 2> /dev/null && return 0   # you use the 12-hour timer instead
+  [[ "$(repo_state)" == current ]] || return 0
+  local st t now reason src
+  st="$(cut -f2 "$STATE/loop.state" 2> /dev/null)"; t="$(stat -c %Y "$STATE/loop.state" 2> /dev/null || echo 0)"; now="$(date +%s)"
+  case "$st" in
+    ""|stopped*|finished*) return 0 ;;               # never started, stopped by you, or pcb start N is done
+    "paused by the supervisor"*) return 0 ;;         # the supervisor wants you to look first
+    paused*)                                         # the loop paused itself (stalls, driver errors, git)
+      (( now - t >= ${PCB_HEAL_RETRY_SECS:-3600} )) || return 0
+      [[ "$(cat "$STATE/heal.retried" 2> /dev/null)" == "$t" ]] && return 0   # this pause had its retry
+      printf '%s\n' "$t" > "$STATE/heal.retried"
+      take_lock || return 0                          # a chat or inbox session is open: next time
+      stash_leftovers "before the self-check's retry" > /dev/null
+      event heal action "asked the supervisor about a pause" reason "$st"
+      run_driver --supervise "The loop paused itself: $st. The self-check (pcb heal) starts it again once, an hour after such a pause, unless you pause it. The end of the run log (runs/logs/pcb-run.log): $(tail -n 30 "$LOG" 2> /dev/null)" >> "$LOG" 2>&1
+      src=$?
+      drop_lock
+      if (( src == 4 )); then event heal action "left the run paused" reason "the supervisor paused it: $(last_supervisor)"; return 0; fi
+      reason="it had paused itself ($st); the supervisor said to continue" ;;
+    *) reason="the loop had stopped without being asked to (a crash or a reboot; last state: ${st:0:80})" ;;
+  esac
+  if [[ -n "$(g status --porcelain)" ]]; then   # an interrupted step's edits: set aside, never committed as yours
+    take_lock || return 0
+    stash_leftovers "before the self-check started the cycles again" > /dev/null || { drop_lock; event heal action "couldn't set aside leftover changes" reason "git stash failed"; return 0; }
+    drop_lock
+  fi
+  event heal action "started the cycles again" reason "$reason"
+  if ! in_own_scope "$SELF" start < /dev/null > "$STATE/heal-start.log" 2>&1; then
+    event heal action "couldn't start the cycles" reason "$(tail -n 3 "$STATE/heal-start.log" | tr '\n' ' ' | cut -c1-300)"
+  fi
+}
+install_heal_timer() {   # the self-check as a systemd user timer: pcb heal 3 minutes after boot, then every 10 minutes
+  if ! have systemctl || ! systemctl --user show-environment > /dev/null 2>&1; then
+    warn "  no systemd user session here, so the 10-minute self-check isn't on (cron instead: */10 * * * * $HOME/.local/bin/pcb heal)"
+    return 0
+  fi
+  local d="$HOME/.config/systemd/user" p="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.npm-global/bin:$HOME/.bun/bin:$HOME/go/bin:/usr/local/bin:/usr/bin:/bin"
+  mkdir -p "$d"
+  printf '%s\n' "[Unit]" "Description=PCB sandbox self-check (pcb heal): dead jobs, the dashboard, cycles that stopped on their own" \
+    "" "[Service]" "Type=oneshot" "Environment=PATH=$p" "Environment=PCB_REPO=$ROOT" "ExecStart=$HOME/.local/bin/pcb heal" \
+    "TimeoutStartSec=2h" > "$d/pcb-heal.service"
+  printf '%s\n' "[Unit]" "Description=PCB sandbox self-check every 10 minutes" "" "[Timer]" "OnBootSec=3min" "OnUnitActiveSec=10min" \
+    "" "[Install]" "WantedBy=timers.target" > "$d/pcb-heal.timer"
+  if systemctl --user daemon-reload && systemctl --user enable --now pcb-heal.timer > /dev/null 2>&1; then
+    say "  self-check: every 10 minutes (pcb heal status shows what it did; pcb heal off turns it off)"
+  else
+    warn "  couldn't turn on the self-check timer: systemctl --user enable --now pcb-heal.timer"; return 0
+  fi
+  heal_linger
+}
+heal_linger() {   # user timers also run while you're logged out and after a reboot only with "linger" on
+  have loginctl && have systemctl && systemctl --user show-environment > /dev/null 2>&1 || return 0
+  if [[ "$(loginctl show-user "$USER" -p Linger --value 2> /dev/null)" != yes ]]; then
+    if [[ -t 0 ]]; then
+      say "  so it also runs while you're logged out and after a reboot: sudo loginctl enable-linger $USER (sudo may ask for your password)"
+      run_root loginctl enable-linger "$USER" || warn "  that didn't work; until then the self-check runs only while you're logged in"
+    else
+      sudo -n loginctl enable-linger "$USER" 2> /dev/null || warn "  run once: sudo loginctl enable-linger $USER (so the self-check also runs while you're logged out)"
+    fi
+  fi
+}
+
 nap() { local i; for ((i = 0; i < $1; i += 60)); do [[ -f "$ROOT/STOP" ]] && return 0; sleep 60; done; }
 stash_leftovers() {   # an interrupted step leaves changes behind; set them aside so the next step starts clean
   [[ -z "$(g status --porcelain)" ]] && return 0
@@ -1696,8 +1949,112 @@ stash_leftovers() {   # an interrupted step leaves changes behind; set them asid
   setstate "set aside uncommitted leftovers ($files) $1; git stash list shows them"
 }
 last_supervisor() { jq -rs '[.[] | select(.kind == "supervisor")] | last | "\(.reason // "") \(if (.human // "") != "" then "| you: " + .human else "" end)"' "$STATE/events.jsonl" 2> /dev/null; }
+
+# ------------------------------------------------------------------ the watchdog: a cycle that stops showing signs of life
+tx_dir() {   # where Claude Code keeps this repository's session transcripts
+  if [[ -n "${PCB_TRANSCRIPTS:-}" ]]; then printf '%s' "$PCB_TRANSCRIPTS"; return; fi
+  printf '%s/projects/%s' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" "$(printf '%s' "$ROOT" | sed 's/[^A-Za-z0-9]/-/g')"
+}
+tx_list() { find "$(tx_dir)" -name '*.jsonl' -printf '%P\n' 2> /dev/null | sort; }   # the transcripts there now
+progress_mark() {   # progress_mark <transcripts snapshot>: epoch of the newest sign of life from the cycle: a step record,
+                    # a commit, or a Claude transcript (sessions and their helpers) that wasn't there at the snapshot
+  local t newest=0
+  t="$(stat -c %Y "$ROOT/registry/tokens.jsonl" 2> /dev/null)"; [[ "$t" =~ ^[0-9]+$ ]] && (( t > newest )) && newest=$t
+  t="$(g log -1 --format=%ct 2> /dev/null)"; [[ "$t" =~ ^[0-9]+$ ]] && (( t > newest )) && newest=$t
+  t="$(find "$(tx_dir)" -name '*.jsonl' -mmin -720 -printf '%P\t%T@\n' 2> /dev/null \
+       | awk -F'\t' 'FILENAME == ARGV[1] { old[$0] = 1; next } !($1 in old) && $2 + 0 > m { m = $2 + 0 } END { printf "%d\n", m }' "$1" -)"
+  [[ "$t" =~ ^[0-9]+$ ]] && (( t > newest )) && newest=$t
+  printf '%s\n' "$newest"
+}
+descendants() { local p; for p in $(ps -o pid= --ppid "$1" 2> /dev/null); do printf '%s\n' "$p"; descendants "$p"; done; }
+pstart() {   # pstart <pid>: when the process started (clock ticks since boot, /proc/<pid>/stat field 22); fails if gone
+  local s f; s="$(cat "/proc/$1/stat" 2> /dev/null)" || return 1
+  s="${s##*) }"; read -r -a f <<< "$s"; [[ -n "${f[19]:-}" ]] || return 1; printf '%s' "${f[19]}"
+}
+psnap() { local p t; for p in "$@"; do t="$(pstart "$p")" && printf '%s %s\n' "$p" "$t"; done; }   # "pid start" lines
+psnap_kill() {   # psnap_kill <signal> <psnap lines>: signal those that are still the same processes (no reused pids)
+  local p t
+  while read -r p t; do [[ -n "$p" && "$(pstart "$p" 2> /dev/null)" == "$t" ]] && kill "-$1" "$p" 2> /dev/null; done <<< "$2"
+  return 0
+}
+psnap_alive() { local p t; while read -r p t; do [[ -n "$p" && "$(pstart "$p" 2> /dev/null)" == "$t" ]] && return 0; done <<< "$1"; return 1; }
+ps_tree() {   # ps_tree <pid>...: one line each (pid, state, age, what it waits on in the kernel, command line)
+  local list="$1" k; shift
+  for k in "$@"; do list+=",$k"; done
+  ps -ww -o pid=,stat=,etime=,wchan:20=,args= -p "$list" 2> /dev/null | sed -E 's/ +/ /g; s/^ //' | cut -c1-240
+}
+watch_driver() {   # watch_driver <pid>: wait for the cycle driver to end (0). If the cycle shows no sign of life for
+                   # PCB_STALL_MIN minutes (30; a plan-limit sleep the driver announced doesn't count), stop what the
+                   # driver is waiting on (a hung Claude step, say): the driver then records the failed step, undoes
+                   # what the role mustn't touch, commits and carries on. If it still shows nothing 5 minutes later,
+                   # or has no processes to stop, stop the driver itself (1). What they were doing goes to the run log.
+  local pid="$1" stall="${PCB_STALL_SECS:-$(( ${PCB_STALL_MIN:-30} * 60 ))}" every="${PCB_WATCH_EVERY:-60}"
+  local grace="${PCB_STALL_GRACE_SECS:-300}" start now mark mins last=0 snap kicked=0 kids procs tree k lt jobseen=0 limit_until=0
+  local re='plan usage limit; sleeping ([0-9]+) min'
+  start="$(date +%s)"
+  snap="$(mktemp)"; tx_list > "$snap"
+  while kill -0 "$pid" 2> /dev/null; do
+    sleep "${PCB_WATCH_TICK:-5}"
+    now="$(date +%s)"
+    (( now - last < every )) && continue
+    last=$now
+    kill -0 "$pid" 2> /dev/null || break
+    reap_lost_jobs
+    mark="$(progress_mark "$snap")"; (( mark < start )) && mark=$start
+    [[ -n "$(live_jobs)" ]] && jobseen=$now   # an agent's GPU job runs: the driver may be waiting for it
+    (( jobseen > mark )) && mark=$jobseen
+    lt="$(stat -c %Y "$LOG" 2> /dev/null || echo 0)"   # a plan-limit sleep this driver announced: until its end + 10 min
+    if (( lt >= start )) && [[ "$(tail -n 1 "$LOG" 2> /dev/null)" =~ $re ]]; then limit_until=$(( lt + BASH_REMATCH[1] * 60 + 600 )); fi
+    if (( kicked )); then   # its processes were stopped: did the driver carry on?
+      if (( mark >= kicked )); then kicked=0; continue; fi
+      (( now - kicked < grace )) && continue
+    else
+      (( now - mark < stall )) && continue
+      (( now < limit_until )) && continue
+    fi
+    mins=$(( (now - mark) / 60 ))
+    kids="$(descendants "$pid" | tr '\n' ' ')"
+    # shellcheck disable=SC2086  # the pids, one word each
+    tree="$(ps_tree "$pid" $kids)"
+    if (( ! kicked )) && [[ -n "${kids// /}" ]]; then
+      printf '[pcb %s] watchdog: no sign of life for %s min; stopping what the cycle driver waits on (it carries on from there):\n%s\n' \
+        "$(date '+%H:%M')" "$mins" "$tree"
+      event watchdog minutes "$mins" action "stopped the driver's processes" processes "$(printf '%s\n' "$tree" | head -n 12 | tr '\n' ';' | cut -c1-1500)"
+      kicked=$now
+      # shellcheck disable=SC2086
+      procs="$(psnap $kids)"
+      psnap_kill TERM "$procs"
+      for k in 1 2 3 4 5 6 7 8 9 10; do psnap_alive "$procs" || break; sleep 1; done
+      psnap_kill KILL "$procs"
+      continue
+    fi
+    [[ "$(tr '\0' ' ' < "/proc/$pid/cmdline" 2> /dev/null)" == *tools/cycle.py* ]] || break   # that pid is something else now
+    printf '[pcb %s] watchdog: no sign of life for %s min; stopping the cycle driver:\n%s\n' "$(date '+%H:%M')" "$mins" "$tree"
+    event watchdog minutes "$mins" action "stopped the cycle driver" processes "$(printf '%s\n' "$tree" | head -n 12 | tr '\n' ';' | cut -c1-1500)"
+    # shellcheck disable=SC2086
+    procs="$(psnap "$pid" $kids)"
+    psnap_kill TERM "$procs"
+    for k in $(seq 1 15); do psnap_alive "$procs" || break; sleep 2; done
+    psnap_kill KILL "$procs"
+    [[ "$(cat "$LOCK" 2> /dev/null)" == "$pid" ]] && ! alive_pid "$pid" && rm -f "$LOCK"
+    rm -f "$snap"
+    return 1
+  done
+  rm -f "$snap"
+  return 0
+}
+run_driver() {   # run_driver <cycle.py args...>: the cycle driver under the watchdog; its exit code, or 124 if it was stopped
+  local dpid fd
+  exec {fd}<&0 2> /dev/null || exec {fd}< /dev/null   # the driver keeps the loop's terminal and Ctrl-C, as in the foreground
+  ( trap - INT QUIT; exec python3 -u tools/cycle.py "$@" 8>&- 9>&- 0<&"$fd" {fd}<&- ) &   # 8, 9: locks of pcb heal and pcb
+  dpid=$!
+  exec {fd}<&-
+  if watch_driver "$dpid"; then wait "$dpid"; return $?; fi
+  wait "$dpid" 2> /dev/null
+  return 124
+}
 cmd_loop() {   # runs inside the tmux session that pcb start creates
-  local n="${1:-}" done_n=0 rc crashes=0 tail_txt src
+  local n="${1:-}" done_n=0 rc crashes=0 stalls=0 tail_txt src
   cd "$ROOT" || exit 1
   mkdir -p runs/logs
   exec > >(tee -a "$LOG") 2>&1
@@ -1710,23 +2067,33 @@ cmd_loop() {   # runs inside the tmux session that pcb start creates
       until [[ -f STOP ]] || (( $(cycles_today) < $(cap_per_day) )); do sleep 60; done
       continue
     fi
-    while busy; do setstate "another run is active (the systemd timer?); checking again in 5 min"; nap 300; done
+    while busy && [[ ! -f STOP ]]; do setstate "another run is active (the systemd timer?); checking again in 5 min"; nap 300; done
     [[ -f STOP ]] && continue
     wait_lock                       # a chat or inbox session that is open finishes first
     apply_decisions
     stash_leftovers "before cycle $((done_n + 1))" || { drop_lock; setstate "paused: couldn't set aside uncommitted changes (git stash failed)"; break; }
+    reap_lost_jobs
     printf '%s start\n' "$(date '+%F %T')" >> "$STATE/cycles.log"
     setstate "running cycle $( [[ -n "$n" ]] && echo "$((done_n + 1)) of $n" || echo "$(cycles_today) of today's $(cap_per_day)")"
     # shellcheck disable=SC2086  # PCB_CYCLE_ARGS: extra driver options (tests use --pause 0)
-    python3 -u tools/cycle.py --cycles 1 ${PCB_CYCLE_ARGS:-} 9>&-
+    run_driver --cycles 1 ${PCB_CYCLE_ARGS:-}
     rc=$?
     drop_lock
     done_n=$((done_n + 1))
     case "$rc" in
-      0) crashes=0 ;;
-      3) crashes=0; setstate "plan usage limit still on after waiting; trying again in 60 min"; nap 3600 ;;
+      0) crashes=0; stalls=0 ;;
+      3) crashes=0; stalls=0; setstate "plan usage limit still on after waiting; trying again in 60 min"; nap 3600 ;;
       4) setstate "paused by the supervisor: $(last_supervisor)"; event paused by supervisor reason "$(last_supervisor)"; break ;;
+      124)
+        stalls=$((stalls + 1)); crashes=0
+        event loop_error rc 124 detail "the cycle showed no sign of life, so the watchdog stopped the cycle driver (pcb log shows where it hung)"
+        if (( stalls >= 3 )); then
+          setstate "paused: three cycles in a row showed no sign of life; pcb log shows what they were doing"
+          event paused by watchdog reason "three stalled cycles in a row"; break
+        fi
+        setstate "the cycle showed no sign of life, so it was stopped (pcb log shows where it hung); the next one starts now" ;;
       *)
+        if [[ -f STOP ]]; then setstate "stopped (pcb stop)"; break; fi   # e.g. the driver refused to start because of it
         if tail -n 5 "$LOG" | grep -q 'another cycle driver is running'; then
           setstate "another run is active (the systemd timer?); trying again in 10 min"; nap 600; continue
         fi
@@ -1739,7 +2106,7 @@ cmd_loop() {   # runs inside the tmux session that pcb start creates
         fi
         setstate "the cycle driver failed (exit $rc); asking the supervisor"
         wait_lock; stash_leftovers "after a driver error"
-        python3 -u tools/cycle.py --supervise "$tail_txt" 9>&-; src=$?
+        run_driver --supervise "$tail_txt"; src=$?
         drop_lock
         if (( src == 4 )); then setstate "paused by the supervisor: $(last_supervisor)"; event paused by supervisor reason "$(last_supervisor)"; break; fi ;;
     esac
@@ -1945,6 +2312,9 @@ cmd_decide() {   # pcb decide <key> <accepted|rejected|answered|cancel> [action]
   cd "$ROOT" || exit 1
   local key="${1:-}" decision="${2:-}" action="${3:-}" text="${4:-}" k f="" tok
   [[ "$decision" =~ ^(accepted|rejected|answered|cancel)$ ]] || die "usage: pcb decide <request> <accepted|rejected|answered|cancel> [action] [text]"
+  if [[ "$decision" == cancel && -n "$key" && -e "$STATE/decisions/$(basename "$key").env" ]]; then   # even if no longer open
+    rm -f "$STATE/decisions/$(basename "$key").env" && say "cancelled: $key"; return 0
+  fi
   collect_requests
   for k in "${REQ_KEY[@]}"; do [[ "${k#"$ROOT"/}" == "$key" ]] && f="$k"; done
   [[ -n "$f" ]] || die "$key isn't an open request (already answered?)"
@@ -2016,6 +2386,7 @@ cmd_dash() {   # pcb dash [start|stop|url]
   ip="$(tailscale ip -4 2> /dev/null | head -n 1)"
   [[ -n "$ip" ]] && binds+=",$ip"
   [[ -n "${PCB_DASH_BIND:-}" ]] && binds="$PCB_DASH_BIND"
+  printf '%s\n' "$binds" > "$dir/binds"   # pcb heal restarts it if Tailscale came up after it (a reboot)
   local -a envs=(env "PATH=$PATH" "PCB_REPO=$ROOT" "PCB_STATE=$STATE" "PCB_BIN=$ROOT/tools/pcb")
   [[ -n "${XDG_STATE_HOME:-}" ]] && envs+=("XDG_STATE_HOME=$XDG_STATE_HOME")
   [[ -n "${PCB_TMUX_SOCKET:-}" ]] && envs+=("PCB_TMUX_SOCKET=$PCB_TMUX_SOCKET")
@@ -2037,9 +2408,12 @@ main() {
   if [[ -z "$cmd" ]]; then [[ "$CALLED" == pcb ]] && cmd=status || cmd=setup-and-start; fi
   [[ $# -gt 0 ]] && shift
   case "$cmd" in
-    -h|--help|help) sed -n '4,30p' "$SELF"; return 0 ;;
+    -h|--help|help) sed -n '4,37p' "$SELF"; return 0 ;;
     --check) cmd_setup check ;;
     --no-start) cmd_setup apply; say; say "Set up. Start the cycles with: pcb start" ;;
+    --update|update) cmd_update ;;
+    heal) cmd_heal "$@" ;;
+    _swap) cmd_swap ;;
     setup-and-start|setup) cmd_setup apply; cmd_start ;;
     status) cmd_status ;;
     start) cmd_start "$@" ;;
@@ -7888,7 +8262,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "7.2"
+REV = "7.4"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -8221,7 +8595,8 @@ _cpu_lock = threading.Lock()
 
 
 WRAPPERS = {"bash", "sh", "dash", "zsh", "sleep", "timeout", "setsid", "nohup", "env", "cat", "tee", "flock", "xargs",
-            "nice", "ionice", "stdbuf", "time", "uv", "uvx", "tmux", "tmux: server", "bwrap", "script"}
+            "nice", "ionice", "stdbuf", "time", "uv", "uvx", "tmux", "tmux: server", "bwrap", "script",
+            "socat", "apply-seccomp"}   # the last two: Claude Code's sandbox plumbing, not work
 
 
 def proc_label(argv):
@@ -8233,7 +8608,7 @@ def proc_label(argv):
     base = Path(argv[0]).name
     if "-p" in argv and "--agent" in argv:
         return "agent session"
-    if base in WRAPPERS or "_loop" in argv or ".claude/hooks/" in a:
+    if base in WRAPPERS or "_loop" in argv or ".claude/hooks/" in a or "langserver" in a:
         return ""
     if "freerouting" in base.lower() or any(x.lower().endswith(".jar") and "freerouting" in x.lower() for x in argv):
         return "Freerouting"
@@ -8652,6 +9027,18 @@ def job_title(jid, cmd):
     return title, owner, script
 
 
+def job_alive(pid, jdir, launched):
+    """A gpu-run job runs while its wrapper does: the process with that number names the job's folder. A number the
+    system has since given to another process (a crash leaves the pid file behind) doesn't count."""
+    if not alive(pid):
+        return False
+    argv = proc_argv(pid)
+    if argv:
+        return f"runs/jobs/{jdir.name}" in " ".join(argv)
+    st = proc_stat(pid)
+    return bool(st) and abs(st[3] - launched) < 120
+
+
 def job_progress(lines):
     for line in reversed(lines):
         for rx in PROGRESS_RES:
@@ -8680,7 +9067,11 @@ def _job_rows(limit):
     dirs = alld[:limit]
     for d in alld[limit:400]:   # a long job stays listed while it runs, however many jobs started after it
         pid = read(d / "pid").strip()
-        if pid.isdigit() and not (d / "exit_code").exists() and alive(pid):
+        try:
+            launched = (d / "pid").stat().st_mtime
+        except OSError:
+            continue
+        if pid.isdigit() and not (d / "exit_code").exists() and job_alive(pid, d, launched):
             dirs.append(d)
     for d in dirs:
         pid = read(d / "pid").strip()
@@ -8700,7 +9091,7 @@ def _job_rows(limit):
         except OSError:
             end = None
         cmd = read(d / "cmd.txt", 600).strip()
-        running = bool(pid) and not code and alive(pid)
+        running = bool(pid) and pid.isdigit() and not code and job_alive(pid, d, start)
         recent = running or (end and time.time() - end < 3600) or (not code and time.time() - mtime < 3600)
         lines = tail_lines(log, 200, max_bytes=65536) if recent else []
         title, owner, script = job_title(d.name, cmd)
@@ -8745,6 +9136,26 @@ def cycle_records(cycle):
         return []
     return [r for r in jsonl(ROOT / "registry/tokens.jsonl", last=200) if str(r.get("cycle") or "") == cycle
             and not r.get("dry_run")]
+
+
+def quiet_seconds(lockpid, last_commit, now):
+    """Seconds since the run last showed a sign of life: an event, a step record, the run log, a commit, or the cycle
+    driver starting. None when there is nothing to tell it from."""
+    marks = [last_commit or 0]
+    for p in (STATE / "events.jsonl", ROOT / "registry/tokens.jsonl", ROOT / "runs/logs/pcb-run.log"):
+        try:
+            marks.append(p.stat().st_mtime)
+        except OSError:
+            pass
+    st = proc_stat(lockpid) if str(lockpid).isdigit() else None
+    if st:
+        marks.append(st[3])
+    m = max(marks)
+    return max(0, int(now - m)) if m else None
+
+
+STALL_SHOW_S = int(os.environ.get("PCB_STALL_SHOW_S") or 25 * 60)   # past a cycle's normal quiet (pause, self-test,
+                                                                        # doctor: ~20 min); the loop's watchdog acts at 30
 
 
 def limit_wait():
@@ -8895,10 +9306,22 @@ def live():
         headline = f"Waiting for your Claude plan's usage limit to reset (about {datetime.fromtimestamp(lw[0]):%H:%M})"
         sub = f"then the {lw[1]} step runs again by itself"
     elif busy:
-        mode = "between"
-        headline = "Between two steps of the cycle"
-        if last_rec and last_rec.get("step"):
-            sub = f"{short(last_rec.get('step'), 40)} finished; the next step starts in a moment"
+        waiting_job = next((j for j in jobs_ if j["running"]), None)   # a cycle may wait for an agent's GPU job
+        quiet = 0 if waiting_job else quiet_seconds(lockpid, last_commit, now)
+        if quiet is not None and quiet >= STALL_SHOW_S:
+            mode = "stalled"
+            headline = f"No sign of life for {quiet // 60} min"
+            sub = ("no step is running and nothing new was recorded or committed; " +
+                   ("the loop stops a cycle like this after 30 min and starts the next one" if loop_on else
+                    "this cycle wasn't started by pcb start, so nothing stops it: pcb stop now, then pcb start"))
+        else:
+            mode = "between"
+            headline = "Between two steps of the cycle"
+            if waiting_job:
+                sub = (f"the agents' job {waiting_job['title']} is running; the cycle may wait for it before its next "
+                       "step")
+            elif last_rec and last_rec.get("step"):
+                sub = f"{short(last_rec.get('step'), 40)} finished; the next step starts in a moment"
     elif loop_on:
         low = text.lower()
         if low.startswith("waiting"):
@@ -8915,13 +9338,13 @@ def live():
         else:
             mode, headline = "off", "The cycles are off"
             sub = "start them with pcb start" + (f" (last: {text})" if text else "")
-    if (ROOT / "STOP").exists() and mode in ("running", "between"):
+    if (ROOT / "STOP").exists() and mode in ("running", "between", "stalled"):
         sub = (sub + "; " if sub else "") + "a stop was requested: the run ends after this step"
 
     pending_steps = sum(1 for p in pipeline if p["status"] == "pending")
     step_no = sum(1 for p in pipeline if p["status"] != "pending")
     kicker = []
-    if mode in ("running", "between") and cycle:
+    if mode in ("running", "between", "stalled") and cycle:
         kicker.append(f"cycle {done_today} of {cap} today")
         if pipeline:
             kicker.append(f"step {step_no} of {step_no + pending_steps}")
@@ -8942,7 +9365,21 @@ def live():
         "decisions_pending": len(list((STATE / "decisions").glob("*.env"))) if (STATE / "decisions").is_dir() else 0,
         "requests_open": cached_requests_count(),
         "research": research_summary(),
+        "health": health_info(),
     }
+
+
+def health_info():
+    """The self-check (pcb heal, every 10 minutes): when it last ran and the last thing it fixed."""
+    try:
+        last = float(read(STATE / "heal.last").strip() or 0)
+    except ValueError:
+        last = 0
+    fix = next((e for e in reversed(jsonl(STATE / "events.jsonl", last=400)) if e.get("kind") == "heal"), None)
+    text = ""
+    if fix:
+        text = short(fix.get("action"), 80) + (": " + short(fix.get("reason"), 200) if fix.get("reason") else "")
+    return {"last": last or None, "fix": text, "fix_ts": ts_of(fix.get("ts")) if fix else None}
 
 
 def research_summary():
@@ -8980,7 +9417,7 @@ def cached_requests_count():
     if not hit:
         return None
     items = hit[1].get("items") or []
-    return sum(1 for it in items if it.get("human") and not it.get("pending"))
+    return sum(1 for it in items if it.get("human") and not it.get("pending")) + len(hit[1].get("notes") or [])
 
 
 # ------------------------------------------------------------------ one activity in detail
@@ -9969,6 +10406,26 @@ def board(path):
     return cached(("board", str(p), st.st_mtime, st.st_size), 3600, build)
 
 # ------------------------------------------------------------------ requests and decisions
+def lead_notes():
+    """The lead's "[human]" bullets in STATUS.md, wrapped lines joined: things only you can do. The tasks such a line
+    names are the agents' (approving one would close it), so they are shown as this note, not as requests."""
+    out, cur, base = [], None, 0
+    for line in read(ROOT / "STATUS.md", 200000).splitlines():
+        ind = len(line) - len(line.lstrip(" \t"))
+        if "[human]" in line:
+            if cur:
+                out.append(cur)
+            cur, base = line.strip(), ind
+        elif cur is not None and line.strip() and ind > base:
+            cur += " " + line.strip()
+        elif cur is not None:
+            out.append(cur)
+            cur = None
+    if cur:
+        out.append(cur)
+    return [short(re.sub(r"^(?:[-*+]\s*)?\[human\]\s*:?\s*", "", t), 600) for t in out][:12]
+
+
 def requests_list():
     out = sh([PCB, "requests-json"], timeout=90)
     try:
@@ -9990,7 +10447,7 @@ def requests_list():
         if e:
             it["pending"] = {"decision": e.get("decision"), "action": e.get("action"), "text": e.get("reason", "")}
     log = [line[:240] for line in tail_lines(HERE / "actions.log", 12)]
-    return {"items": items, "done": done, "log": log}
+    return {"items": items, "done": done, "log": log, "notes": lead_notes()}
 
 
 def request_text(key):
@@ -10398,7 +10855,7 @@ h3 { font-size: 15px; font-weight: 600; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-3); flex: none; }
 .dot.running { background: var(--good); animation: breathe 2s ease-in-out infinite; }
 .dot.waiting, .dot.limit, .dot.between { background: var(--warn); }
-.dot.paused { background: var(--crit); }
+.dot.paused, .dot.stalled { background: var(--crit); }
 .dot.off { background: transparent; border: 1.5px solid var(--ink-3); }
 @keyframes breathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(43,176,74,.45); } 50% { box-shadow: 0 0 0 6px rgba(43,176,74,0); } }
 .bar .item { color: var(--ink-2); font-size: 14px; }
@@ -10430,7 +10887,7 @@ main { padding: 0 0 40px; }
 .hero::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--ink-3); }
 .hero.m-running::before { background: var(--good); }
 .hero.m-limit::before, .hero.m-waiting::before, .hero.m-between::before { background: var(--warn); }
-.hero.m-paused::before { background: var(--crit); }
+.hero.m-paused::before, .hero.m-stalled::before { background: var(--crit); }
 .kicker { font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
 .hero h1 { font-size: 26px; font-weight: 600; line-height: 1.22; margin-top: 4px; overflow-wrap: anywhere; }
 .hero .sub { color: var(--ink-2); margin-top: 6px; font-size: 14.5px; }
@@ -10649,6 +11106,8 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .btn.quiet { border-color: transparent; color: var(--ink-2); }
 .btn[disabled] { opacity: .5; cursor: default; }
 .note { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
+.item.late b { color: var(--warn); }
+.leadnote { margin-top: 8px; padding-left: 12px; border-left: 3px solid var(--warn); font-size: 14.5px; }
 .form { margin-top: 9px; display: none; }
 .form.open { display: block; }
 textarea { width: 100%; min-height: 64px; resize: vertical; background: var(--page); border: 1px solid var(--hair-2); border-radius: 6px; padding: 8px; }
@@ -10737,6 +11196,7 @@ tr.click:hover td { background: var(--raise); }
     <span class="state"><span class="dot" id="topdot"></span><span id="topstate">Connecting…</span></span>
     <span class="item opt" id="toptoday"></span>
     <span class="item opt" id="toprelease"></span>
+    <span class="item opt" id="tophealth" hidden></span>
     <span class="grow"></span>
     <button class="needs" id="needsbtn" hidden></button>
     <span class="live" id="live" title="How fresh this page is"><i></i><span id="livetext">connecting</span></span>
@@ -10976,10 +11436,17 @@ async function loadLive() {
 function renderTop() {
   const dot = $("topdot");
   dot.className = "dot " + L.mode;
-  const word = {running: "Working", between: "Between steps", limit: "Waiting: usage limit", waiting: "Done for today", paused: "Paused", off: "Off"}[L.mode] || L.mode;
+  const word = {running: "Working", between: "Between steps", stalled: "No sign of life", limit: "Waiting: usage limit", waiting: "Done for today", paused: "Paused", off: "Off"}[L.mode] || L.mode;
   $("topstate").textContent = word;
   $("toptoday").textContent = ""; $("toptoday").append("Today ", el("b", null, `${L.today.done} of ${L.today.cap}`), " cycles");
   $("toprelease").textContent = ""; $("toprelease").append("Release ", el("b", null, L.evaluator || "none yet"));
+  const hb = $("tophealth"), H = L.health || {};
+  if (H.last) {
+    const m = Math.max(0, Math.round((Date.now() / 1000 - H.last) / 60));
+    hb.textContent = ""; hb.append("Self-check ", el("b", null, m < 1 ? "just now" : `${m} min ago`));
+    hb.title = H.fix ? `Last thing it did (${ago(H.fix_ts)}): ${H.fix}` : "Nothing needed fixing so far";
+    hb.classList.toggle("late", m > 30); hb.hidden = false;
+  } else hb.hidden = true;
   const n = L.requests_open;
   if (n != null) setNeeds(n);
   document.title = (L.mode === "running" ? "● " : "") + "PCB sandbox";
@@ -10987,7 +11454,7 @@ function renderTop() {
 function setNeeds(n) {
   const nb = $("needsbtn"), bd = $("needsbadge");
   nb.hidden = !n; bd.hidden = !n;
-  nb.textContent = n === 1 ? "1 request needs you" : `${n} requests need you`;
+  nb.textContent = n === 1 ? "1 thing needs you" : `${n} things need you`;
   bd.textContent = n;
 }
 function stepLabel(s) { return STEP_NAME[s] || (s || "").replace(/^lead:/, "Lead "); }
@@ -10997,7 +11464,7 @@ function renderLive() {   // true when every part rendered (a part that fails is
   const part = (fn, ...args) => { try { fn(...args); } catch (e) { ok = false; console.warn(e); } };
   const hero = $("hero");
   hero.className = "hero m-" + L.mode;
-  $("kicker").textContent = L.kicker || ({limit: "paused by the plan's usage limit", waiting: "the loop is waiting", paused: "the loop is paused", off: "the loop is off", between: "the loop is on"}[L.mode] || " ");
+  $("kicker").textContent = L.kicker || ({limit: "paused by the plan's usage limit", waiting: "the loop is waiting", paused: "the loop is paused", off: "the loop is off", between: "the loop is on", stalled: "the loop is on"}[L.mode] || " ");
   $("headline").textContent = L.headline || "";
   const agent = L.activities.find((a) => a.kind === "agent" || a.kind === "apply");
   const sub = [];
@@ -11937,15 +12404,23 @@ async function loadRequests() { reqData = await api("/api/requests"); renderRequ
 function renderRequests() {
   const R = reqData; if (!R) return;
   const mine = R.items.filter((r) => r.human), lead = R.items.filter((r) => !r.human);
+  const notes = Array.isArray(R.notes) ? R.notes : [];
   const open = mine.filter((r) => !r.pending).length;
-  setNeeds(open);
+  setNeeds(open + notes.length);
   const queued = mine.length - open;
   $("reqcount").textContent = mine.length ? `${open} waiting${queued ? `, ${queued} answered (applied between cycles)` : ""}` : "";
   const list = $("reqlist");
   if ([...list.querySelectorAll(".req")].some((r) => r.dataset.keep === "1")) return;   // don't wipe a form someone is typing in
   list.textContent = "";
-  if (!mine.length) list.append(el("div", "muted", "Nothing needs you right now."));
+  if (!mine.length && !notes.length) list.append(el("div", "muted", "Nothing needs you right now."));
   for (const r of mine) list.append(reqRow(r));
+  if (notes.length) {
+    const nb = el("div", "req leadnotes");
+    nb.append(el("div", "t", "From the lead: things only you can do"));
+    for (const n of notes) nb.append(el("div", "leadnote", n));
+    nb.append(el("div", "note", "These are the lines marked [human] in STATUS.md. The tasks they name are the agents' own, so there's nothing to approve here; a line goes away when the lead removes it."));
+    list.append(nb);
+  }
   const lb = $("leadreq"); lb.textContent = "";
   if (lead.length) { const d = el("details"); d.append(el("summary", null, `${lead.length} more for the lead (handled inside the cycles)`)); for (const r of lead) d.append(reqRow(r)); lb.append(d); }
   const db = $("donereq"); db.textContent = "";
