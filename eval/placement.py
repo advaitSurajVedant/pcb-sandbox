@@ -15,6 +15,10 @@ P0 passes only if all three parts pass:
    outside every rule area that forbids footprints on that side (board-level, or inside another footprint). A
    residue under AREA_TOL_MM2 counts as touching, not as overlap. Pairs on one side with a free part and a part
    without a courtyard are checked here by the same boxes, because KiCad DRC only compares courtyards.
+   Readings of docs/decisions/ADR-0007 (the lead's, for this draft; the human confirms them at the release): the
+   pad box is taken in the part's own frame (the footprint at rotation 0) and turns and moves with the part; a
+   footprint with no courtyard and no pads has no extent, so the outside, keep-out and pair checks skip it and
+   the result names it under "no_extent". The parsed comparison (1) still covers it.
 3. overlap: KiCad DRC (tools/kicad-cli, rules of the input board, courtyards_overlap forced to error) on the placed
    board; a courtyards_overlap item counts when one of its footprints is free. A report capped at
    eval.drc's per-type cap fails closed (the free pairs may have been cut off).
@@ -232,13 +236,7 @@ NM2 = 1e12
 b = P.LoadBoard(board)
 free = set(json.load(open(free_path)))
 
-def shape(fp):
-    """(poly, has_courtyard): courtyard of the footprint's own side, else its pads' bounding box."""
-    s = P.SHAPE_POLY_SET()
-    cy = fp.GetCourtyard(P.B_CrtYd if fp.IsFlipped() else P.F_CrtYd)
-    if cy.OutlineCount() > 0:
-        s.Append(cy)
-        return s, True
+def pad_box(fp):
     r = None
     for p in fp.Pads():
         q = p.GetBoundingBox()
@@ -246,12 +244,32 @@ def shape(fp):
             r = P.BOX2I(q.GetOrigin(), q.GetSize())
         else:
             r.Merge(q)
-    if r is None:
-        r = fp.GetBoundingBox(False)
+    return r
+
+def shape(fp):
+    """(poly, kind) by ADR-0007. "courtyard": the courtyard of the footprint's own side. "pad box": no courtyard, so
+    the pads' bounding box taken in the part's own frame (the footprint at rotation 0), turned and moved with the
+    part: an oriented rectangle. (None, "none"): no courtyard and no pads, so no extent in P0."""
+    s = P.SHAPE_POLY_SET()
+    cy = fp.GetCourtyard(P.B_CrtYd if fp.IsFlipped() else P.F_CrtYd)
+    if cy.OutlineCount() > 0:
+        s.Append(cy)
+        return s, "courtyard"
+    if len(fp.Pads()) == 0:
+        return None, "none"
+    ang = fp.GetOrientation()
+    fp.SetOrientation(P.EDA_ANGLE(0, P.DEGREES_T))
+    r = pad_box(fp)
+    fp.SetOrientation(ang)
     s.NewOutline()
     for x, y in ((r.GetX(), r.GetY()), (r.GetRight(), r.GetY()), (r.GetRight(), r.GetBottom()), (r.GetX(), r.GetBottom())):
         s.Append(x, y)
-    return s, False
+    s.Rotate(ang, fp.GetPosition())
+    # guard on the rotation sense: the turned box must hold every pad centre of the part as it stands on the board
+    if not all(s.Contains(p.GetPosition(), -1, 1000) for p in fp.Pads()):
+        print(json.dumps({"ok": False, "error": "pad box of " + fp.GetReference() + " misses a pad centre"}))
+        sys.exit(3)
+    return s, "pad box"
 
 def inter(a, c):
     t = P.SHAPE_POLY_SET()
@@ -273,12 +291,16 @@ for u, fp in zip(uids, fps):
         if z.GetIsRuleArea() and z.GetDoNotAllowFootprints():
             keeps.append((u, z))
 parts, pairs = [], []
+none = [{"uuid": u, "ref": fp.GetReference(), "free": u in free} for u, fp in zip(uids, fps) if shapes[u][0] is None]
 for u, fp in zip(uids, fps):
     if u not in free:
         continue
-    poly, has_cy = shapes[u]
-    rec = {"uuid": u, "ref": fp.GetReference(), "side": "B" if fp.IsFlipped() else "F", "courtyard": has_cy,
-           "outside_mm2": None, "keepouts": []}
+    poly, kind = shapes[u]
+    rec = {"uuid": u, "ref": fp.GetReference(), "side": "B" if fp.IsFlipped() else "F",
+           "courtyard": kind == "courtyard", "extent": kind, "outside_mm2": None, "keepouts": []}
+    if poly is None:  # no courtyard and no pads: nothing to hold inside the board area or out of a keep-out
+        parts.append(rec)
+        continue
     if area_ok:
         t = P.SHAPE_POLY_SET()
         t.Append(poly)
@@ -299,15 +321,18 @@ for i, fa in enumerate(fps):
             continue
         if fa.IsFlipped() != fb.IsFlipped():
             continue
-        (pa, ca), (pb, cb) = shapes[ua], shapes[ub]
-        if ca and cb:
+        (pa, ka), (pb, kb) = shapes[ua], shapes[ub]
+        if pa is None or pb is None:
+            continue
+        if ka == "courtyard" and kb == "courtyard":
             continue
         if not pa.BBox().Intersects(pb.BBox()):
             continue
         a = inter(pa, pb)
         if a > tol:
             pairs.append({"a": fa.GetReference(), "b": fb.GetReference(), "uuids": [ua, ub], "mm2": round(a, 6)})
-print(json.dumps({"ok": True, "area_ok": area_ok, "keepouts": len(keeps), "parts": parts, "box_overlaps": pairs}))
+print(json.dumps({"ok": True, "area_ok": area_ok, "keepouts": len(keeps), "parts": parts, "box_overlaps": pairs,
+                  "no_extent": none}))
 '''
 
 
@@ -385,6 +410,8 @@ def check(input_board, placed_board, fixed, workdir=None, keep_drc_json=None) ->
         try:
             out["geometry"] = geometry(placed_board, free, Path(td))
             out["reasons"] += out["geometry"]["problems"]
+            # footprints with no courtyard and no pads: no extent in P0 (ADR-0007), named so a report can count them
+            out["no_extent"] = sorted(r["ref"] for r in out["geometry"].get("no_extent", []))
         except PlacementError as e:
             out["geometry"] = {"ok": False, "error": str(e)}
             out["reasons"].append(str(e))

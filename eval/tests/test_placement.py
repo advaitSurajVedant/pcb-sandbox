@@ -1,4 +1,5 @@
-"""P0 placement check (eval/placement.py): 2 controls pass, 10 canaries (docs/PCB_END_TO_END.md §3) each fail."""
+"""P0 placement check (eval/placement.py): 2 controls pass, 10 canaries (docs/PCB_END_TO_END.md §3) each fail.
+Parts without a courtyard (docs/decisions/ADR-0007): 4 more controls pass, 2 more canaries fail."""
 from __future__ import annotations
 
 import pytest
@@ -80,6 +81,104 @@ def test_overlap_capped_report_fails_closed(monkeypatch):
     monkeypatch.setattr(placement.drc, "run", lambda *a, **k: {"report": {"violations": viol}})
     ov = placement.overlap("unused.kicad_pcb", {"fr1"})
     assert ov["capped"] and ov["free_pairs"] == 0 and not ov["ok"]
+
+
+# ---------------------------------------------------------------- parts without a courtyard (ADR-0007)
+
+PAD_BOX = "no courtyard: pad box"
+
+
+@pytest.fixture(scope="module")
+def nc(fx):
+    """P0 results of the no-courtyard family. G1 (no pads, no courtyard) is free only in NC_LOGO_FREE; in the other
+    cases it is listed as fixed, so they test the pad box alone."""
+    fam = fx["nc"]
+    g_fixed = placement.load_fixed(fx["fixed"]) | {p0_fixtures.LOGO_UUID}
+    return {n: placement.check(fam["input"], b, fx["fixed"] if n in p0_fixtures.NC_LOGO_FREE else g_fixed)
+            for n, b in fam["cases"].items()}
+
+
+def _box_pairs(r):
+    return {(q["a"], q["b"]): q["mm2"] for q in r["geometry"]["box_overlaps"]}
+
+
+@pytest.mark.parametrize("name", p0_fixtures.NC_CONTROLS)
+def test_nocourtyard_control_passes(nc, name):
+    assert nc[name]["P0_ok"], nc[name]["reasons"]
+
+
+@pytest.mark.parametrize("name", p0_fixtures.NC_CANARIES)
+def test_nocourtyard_canary_flagged(nc, name):
+    r = nc[name]
+    assert not r["P0_ok"]
+    assert r["reasons"] and all(PAD_BOX in x for x in r["reasons"]), r["reasons"]
+
+
+def test_nocourtyard_parts_use_the_pad_box(nc):
+    parts = {p["ref"]: p for p in nc["nc_control"]["geometry"]["parts"]}
+    assert parts["N1"]["extent"] == parts["N2"]["extent"] == "pad box" and not parts["N1"]["courtyard"]
+    assert parts["N1"]["outside_mm2"] == 0.0 and parts["N2"]["keepouts"] == []
+
+
+def test_pad_box_at_45_degrees_clear_in_own_frame_passes(fx, nc):
+    # fix A: two parts at 45 degrees side by side, 0.4 mm apart. Their board-frame pad boxes overlap (the fixture
+    # says by how much); the oriented boxes do not, so P0 passes.
+    assert fx["nc"]["meta"]["nc_pair45_clear"]["board_box_overlap_mm2"] > 1.0
+    r = nc["nc_pair45_clear"]
+    assert r["P0_ok"], r["reasons"]
+    assert r["geometry"]["box_overlaps"] == []
+
+
+def test_pad_box_at_45_degrees_truly_overlapping_fails(nc):
+    # the same pair 0.8 mm apart: the 3.0 x 1.2 mm boxes share 3.0 x 0.4 mm in the parts' own frame
+    w, h = p0_fixtures.NC_BOX_MM
+    r = nc["nc_pair45_overlap"]
+    assert not r["P0_ok"]
+    assert _box_pairs(r) == {("N1", "N2"): pytest.approx(w * (h - 0.8), abs=0.01)}
+
+
+def test_pad_box_overlap_at_0_degrees_fails(nc):
+    # the pair path of geometry(): no courtyard on either part, so KiCad DRC is silent and the pad boxes decide
+    w, h = p0_fixtures.NC_BOX_MM
+    r = nc["nc_pair0_overlap"]
+    assert not r["P0_ok"] and r["overlap"]["ok"]
+    assert _box_pairs(r) == {("N1", "N2"): pytest.approx((w - 1.0) * (h - 0.4), abs=0.01)}
+
+
+def test_keepout_that_allows_footprints_passes(fx, nc):
+    # N1 and N2 stand inside the rule area p0-tracks-only, which forbids tracks but not footprints: not a keep-out
+    # for P0. The board's footprint keep-out (p0-keepout) is the only one counted.
+    text = fx["nc"]["cases"]["nc_control"].read_text()
+    assert "p0-tracks-only" in text and "p0-keepout" in text
+    r = nc["nc_control"]
+    assert r["P0_ok"], r["reasons"]
+    assert r["geometry"]["keepouts"] == 1
+    assert all(p["keepouts"] == [] for p in r["geometry"]["parts"])
+
+
+def test_footprint_without_pads_or_courtyard_over_a_part_passes(nc):
+    # fix B: free G1 (silk lines only) lies over another part; it has no extent in P0, and the result names it
+    r = nc["nc_logo_over_part"]
+    assert r["P0_ok"], r["reasons"]
+    assert r["no_extent"] == ["G1"]
+    g = [p for p in r["geometry"]["parts"] if p["ref"] == "G1"]
+    assert len(g) == 1 and g[0]["extent"] == "none" and g[0]["outside_mm2"] is None
+    assert r["geometry"]["no_extent"][0]["free"] is True
+
+
+def test_footprint_without_pads_or_courtyard_outside_the_outline_passes(nc):
+    # fix B, by ADR-0007: with no extent, free G1 below the outline is not "outside the board area"
+    r = nc["nc_logo_outside"]
+    assert r["P0_ok"], r["reasons"]
+    assert r["no_extent"] == ["G1"]
+
+
+def test_fixed_footprint_without_extent_may_not_move(fx):
+    # the parsed comparison still covers a part with no extent: G1 listed as fixed, then moved
+    fam = fx["nc"]
+    g_fixed = placement.load_fixed(fx["fixed"]) | {p0_fixtures.LOGO_UUID}
+    r = placement.check(fam["input"], fam["cases"]["nc_logo_over_part"], g_fixed)
+    assert not r["P0_ok"] and any("differs from input" in x for x in r["reasons"]), r["reasons"]
 
 
 def test_unknown_fixed_uuid_refused(fx, tmp_path):

@@ -8,6 +8,12 @@ in rows below the outline, rotation 0, side unchanged) and the pcbnew-made cases
 Controls (P0 passes): reference (the human placement), rotated (a free part turned 180 degrees about its box
 centre). Canaries (P0 fails), one per §3 item: outside, cutout, keepout, overlap, fixed_moved, footprint_changed,
 net_renamed, flipped, rule_loosened, keepout_deleted.
+
+build(out)["nc"] = {"input", "cases", "meta"}: the no-courtyard family (docs/decisions/ADR-0007), with its own
+input. Controls NC_CONTROLS: nc_control (two parts without courtyard, apart, inside a rule area that forbids tracks
+only), nc_pair45_clear (both at 45 degrees, 0.4 mm apart: board-frame pad boxes overlap, own-frame boxes do not),
+nc_logo_over_part and nc_logo_outside (a free footprint with no pads and no courtyard over a part / below the
+outline). Canaries NC_CANARIES: nc_pair45_overlap, nc_pair0_overlap (pad boxes truly overlap).
 """
 from __future__ import annotations
 
@@ -172,13 +178,151 @@ variant("overlap", lambda b: centre_on(by_ref(b, X), box(by_ref(b, Y)).GetX() + 
                                        box(by_ref(b, Y)).GetY() + box(by_ref(b, Y)).GetHeight() // 2))
 variant("fixed_moved", lambda b: by_ref(b, F).Move(P.VECTOR2I(MM, 0)))
 variant("flipped", flip)
+
+# no-courtyard family (ADR-0007): a third free spot under a rule area that forbids tracks but not footprints
+s3 = None
+for size in (5 * MM, 4 * MM):
+    s3 = free_spot(size)
+    if s3 is not None:
+        s3 = (s3[0], s3[1], size)
+        break
+assert s3 is not None, "no third free spot"
+
+def tracks_only(b):
+    m = 2 * MM  # free_spot keeps this margin clear around the spot
+    z = P.ZONE(b)
+    z.SetIsRuleArea(True)
+    z.SetDoNotAllowFootprints(False)
+    z.SetDoNotAllowTracks(True)
+    for name in ("SetDoNotAllowVias", "SetDoNotAllowPads", "SetDoNotAllowZoneFills", "SetDoNotAllowCopperPour"):
+        if hasattr(z, name):
+            getattr(z, name)(False)
+    ls = P.LSET()
+    ls.AddLayer(P.F_Cu)
+    ls.AddLayer(P.B_Cu)
+    z.SetLayerSet(ls)
+    z.SetZoneName("p0-tracks-only")
+    o = z.Outline()
+    o.NewOutline()
+    for x, y in ((s3[0] - m, s3[1] - m), (s3[0] + s3[2] + m, s3[1] - m), (s3[0] + s3[2] + m, s3[1] + s3[2] + m),
+                 (s3[0] - m, s3[1] + s3[2] + m)):
+        o.Append(x, y)
+    b.Add(z)
+
+variant("nc_stage", tracks_only)
 print(json.dumps({"ok": True, "X": X, "Y": Y, "F": F, "free": len(free), "fixed": len(fixed),
-                  "cutout": [cx / MM, cy / MM, cs / MM], "keepout": [kx / MM, ky / MM, ks / MM]}))
+                  "cutout": [cx / MM, cy / MM, cs / MM], "keepout": [kx / MM, ky / MM, ks / MM],
+                  "spot": [v / MM for v in s3],
+                  "edge": [e.GetX() / MM, e.GetY() / MM, e.GetRight() / MM, e.GetBottom() / MM]}))
+'''
+
+# ---------------------------------------------------------------- no-courtyard family (ADR-0007)
+# Three parts are added to the reference as text: N1 and N2 (two SMD pads, no courtyard; own-frame pad box
+# NC_BOX_MM, centred on the part) and G1 (silk lines only: no pads, no courtyard). nc_input holds them below the
+# outline; each case moves only them, so every case equals nc_input but for free parts' positions and rotations.
+NC_BOX_MM = (3.0, 1.2)
+LOGO_UUID = "a0000000-0000-4000-8000-000000000300"
+NC_CONTROLS = ("nc_control", "nc_pair45_clear", "nc_logo_over_part", "nc_logo_outside")
+NC_CANARIES = ("nc_pair45_overlap", "nc_pair0_overlap")
+NC_LOGO_FREE = ("nc_logo_over_part", "nc_logo_outside")  # G1 is free here; elsewhere the tests list it as fixed
+
+_FONT = "(effects (font (size 1 1) (thickness 0.15)))"
+_NOCY = ('(footprint "p0:nocourtyard" (layer "F.Cu") (uuid "a0000000-0000-4000-8000-000000000{n}00") (at {x} {y})'
+         ' (property "Reference" "N{n}" (at 0 -1.6 0) (layer "F.SilkS") (uuid "a0000000-0000-4000-8000-000000000{n}01") '
+         + _FONT + ')'
+         ' (property "Value" "nocy" (at 0 1.6 0) (layer "F.Fab") (uuid "a0000000-0000-4000-8000-000000000{n}02") '
+         + _FONT + ')'
+         ' (attr smd)'
+         ' (pad "1" smd rect (at -1 0) (size 1 1.2) (layers "F.Cu" "F.Mask" "F.Paste")'
+         ' (uuid "a0000000-0000-4000-8000-000000000{n}03"))'
+         ' (pad "2" smd rect (at 1 0) (size 1 1.2) (layers "F.Cu" "F.Mask" "F.Paste")'
+         ' (uuid "a0000000-0000-4000-8000-000000000{n}04")))')
+_LOGO_LINE = ('(fp_line (start {a} {b}) (end {c} {d}) (stroke (width 0.15) (type solid)) (layer "F.SilkS")'
+              ' (uuid "a0000000-0000-4000-8000-00000000031{i}"))')
+_LOGO = ('(footprint "p0:logo" (layer "F.Cu") (uuid "' + LOGO_UUID + '") (at {x} {y})'
+         ' (property "Reference" "G1" (at 0 -4 0) (layer "F.SilkS") (uuid "a0000000-0000-4000-8000-000000000301") '
+         + _FONT + ')'
+         ' (property "Value" "logo" (at 0 4 0) (layer "F.Fab") (uuid "a0000000-0000-4000-8000-000000000302") '
+         + _FONT + ')'
+         ' (attr board_only exclude_from_pos_files exclude_from_bom) {lines})')
+
+_NC_SCRIPT = r'''
+import json, math, sys
+import pcbnew as P
+want, out, over = sys.argv[1], sys.argv[2], sys.argv[6]
+assert P.Version().split("+")[0] == want, P.Version()
+MM = 1000000
+cx, cy = float(sys.argv[3]) * MM, float(sys.argv[4]) * MM  # centre of the free spot
+below = float(sys.argv[5]) * MM                              # a y below the outline
+info = {}
+
+def by_ref(b, r):
+    return next(f for f in b.GetFootprints() if f.GetReference() == r)
+
+def place(b, ref, x, y, deg=0.0):
+    f = by_ref(b, ref)
+    f.SetOrientationDegrees(deg)
+    f.SetPosition(P.VECTOR2I(int(round(x)), int(round(y))))
+    return f
+
+def pads(f):
+    return sorted(f.Pads(), key=lambda p: p.GetNumber())
+
+def board_box(f):
+    xs, ys = [], []
+    for p in f.Pads():
+        q = p.GetBoundingBox()
+        xs += [q.GetX(), q.GetRight()]
+        ys += [q.GetY(), q.GetBottom()]
+    return min(xs), min(ys), max(xs), max(ys)
+
+def pair(b, deg, perp, along=0.0):
+    """N1 and N2 at deg about the spot centre, N2 offset from N1 by `along` mm on N1's pad axis and `perp` mm
+    across it. The axis is read from N1's pad centres on the board, so no rotation convention is assumed."""
+    a = place(b, "N1", cx, cy, deg)
+    p = pads(a)
+    ux, uy = p[1].GetPosition().x - p[0].GetPosition().x, p[1].GetPosition().y - p[0].GetPosition().y
+    n = math.hypot(ux, uy)
+    ux, uy = ux / n, uy / n
+    ox, oy = (along * ux - perp * uy) * MM / 2, (along * uy + perp * ux) * MM / 2
+    a = place(b, "N1", cx - ox, cy - oy, deg)
+    c = place(b, "N2", cx + ox, cy + oy, deg)
+    ra, rc = board_box(a), board_box(c)
+    w = min(ra[2], rc[2]) - max(ra[0], rc[0])
+    h = min(ra[3], rc[3]) - max(ra[1], rc[1])
+    return {"axis": [round(ux, 4), round(uy, 4)], "board_box_overlap_mm2": round(max(w, 0) * max(h, 0) / 1e12, 4)}
+
+def variant(name, edit):
+    b = P.LoadBoard(out + "/nc_input.kicad_pcb")
+    info[name] = edit(b)
+    P.SaveBoard(out + "/" + name + ".kicad_pcb", b)
+
+def logo_over(b):
+    r = pair(b, 0.0, 2.4)
+    t = by_ref(b, over).GetPosition()
+    place(b, "G1", t.x, t.y)
+    return r
+
+def logo_outside(b):
+    r = pair(b, 0.0, 2.4)
+    place(b, "G1", cx, below)
+    return r
+
+b = P.LoadBoard(out + "/nc_raw.kicad_pcb")
+P.SaveBoard(out + "/nc_input.kicad_pcb", b)  # pcbnew-canonical, like every case made from it
+variant("nc_control", lambda b: pair(b, 0.0, 2.4))
+variant("nc_pair45_clear", lambda b: pair(b, 45.0, 1.6))
+variant("nc_pair45_overlap", lambda b: pair(b, 45.0, 0.8))
+variant("nc_pair0_overlap", lambda b: pair(b, 0.0, 0.4, 1.0))
+variant("nc_logo_over_part", logo_over)
+variant("nc_logo_outside", logo_outside)
+print(json.dumps({"ok": True, "cases": info}))
 '''
 
 
-def _pcbnew(out: Path) -> dict:
-    p = subprocess.run([KICAD_PYTHON, "-c", _SCRIPT, KICAD_VERSION, str(SRC), str(out), FIXED_REF.pattern],
+def _pcbnew(out: Path, script: str = _SCRIPT, args: tuple | None = None) -> dict:
+    args = (str(SRC), str(out), FIXED_REF.pattern) if args is None else args
+    p = subprocess.run([KICAD_PYTHON, "-c", script, KICAD_VERSION, *args],
                        capture_output=True, text=True, timeout=300)
     lines = [ln for ln in p.stdout.splitlines() if ln.startswith("{")]
     if p.returncode != 0 or not lines:
@@ -241,4 +385,26 @@ def build(out) -> dict:
     missing = [n for n, q in cases.items() if not q.exists()]
     if missing:
         raise RuntimeError(f"p0 fixtures missing {missing}")
-    return {"cases": cases, "fixed": out / "fixed.json", "meta": meta}
+    return {"cases": cases, "fixed": out / "fixed.json", "meta": meta, "nc": _nc_family(out, meta)}
+
+
+def _nc_family(out: Path, meta: dict) -> dict:
+    """{"input", "cases", "meta"}: the no-courtyard family. Its fixed list is out/fixed.json (N1, N2, G1 are free)."""
+    ex, _, _, eb = meta["edge"]
+    sx, sy, ss = meta["spot"]
+    t = sexpr.parse_file(out / "nc_stage.kicad_pcb")
+    lines = " ".join(_LOGO_LINE.format(a=a, b=b, c=c, d=d, i=i) for i, (a, b, c, d) in
+                     enumerate(((-3, -3, 3, -3), (3, -3, 3, 3), (3, 3, -3, 3), (-3, 3, -3, -3))))
+    for text in (_NOCY.format(n=1, x=ex + 5, y=eb + 10), _NOCY.format(n=2, x=ex + 12, y=eb + 10),
+                 _LOGO.format(x=ex + 25, y=eb + 12, lines=lines)):
+        t.append(sexpr.parse(text))
+    _write(t, out / "nc_raw.kicad_pcb")
+    m = _pcbnew(out, _NC_SCRIPT, (str(out), repr(sx + ss / 2), repr(sy + ss / 2), repr(eb + 12), meta["X"]))
+    names = NC_CONTROLS + NC_CANARIES
+    for name in ("nc_input",) + names:
+        shutil.copyfile(out / "reference.kicad_pro", out / f"{name}.kicad_pro")
+    cases = {n: out / f"{n}.kicad_pcb" for n in names}
+    missing = [n for n, q in cases.items() if not q.exists()]
+    if missing or not (out / "nc_input.kicad_pcb").exists():
+        raise RuntimeError(f"p0 no-courtyard fixtures missing {missing}")
+    return {"input": out / "nc_input.kicad_pcb", "cases": cases, "meta": m["cases"]}
