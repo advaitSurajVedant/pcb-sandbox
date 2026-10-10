@@ -1,0 +1,19 @@
+{
+  "run_id": "2026-10-10-builder-pcb-aji-01",
+  "role": "builder",
+  "task": "pcb-aji",
+  "hypothesis": "rip-up of the unconnected nets (then one crossing net) plus the frozen pass-2 route move, keeping only better states, runs end to end inside the budget and never returns a board worse than state 0",
+  "commit": "HEAD cb7d6a8 + uncommitted router/search/ (driver commits)",
+  "config": {"router": "joint-search v1 (unregistered)", "inner": "fr-keepout v21 f5d8428", "move": "reroute.reroute rounds=1",
+             "value": "(shorts, unconnected after prune replay, DRC errors)"},
+  "dataset": "data/boards/pcbench__mearm-base-pcb_ServoPCB, pcbench__prog-cc-100mA_prog-cc-100mA (dev-v2)",
+  "seeds": [0],
+  "budget": {"wall_s": 300, "gpu_h": 0},
+  "used": {"wall_s": 156, "gpu_h": 0},
+  "outputs": ["runs/builder/joint-search-v1/mearm/", "runs/builder/joint-search-v1/prog-cc/"],
+  "informational_metrics": {"mearm": {"state0_unconnected": 6, "final_unconnected": 6, "moves": 3, "kept": 1, "wall_s": 61.1,
+                                      "T0": true, "shorts": 0, "errors_state0_to_final": "2 -> 0"},
+                            "prog-cc": {"state0_unconnected": 1, "final_unconnected": 1, "moves": 7, "kept": 1, "wall_s": 95.0,
+                                        "T0": true, "shorts": 0, "errors_state0_to_final": "2 -> 0"}},
+  "status": "done"
+}
