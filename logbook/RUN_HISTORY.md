@@ -660,3 +660,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-08 07:40 | lead:REVIEW | ok | 24 | 36/9.3k (613.2k) | 3 | 0 | 9f59e3b | Review for cycle 20261008-070438-c1 is finished. fr-keepout v12 was rejected, and v11 is … |
 | | logbook | | | | | | 069dc2b | run history and failures updated |
 
+near-cap lead:REVIEW 82
