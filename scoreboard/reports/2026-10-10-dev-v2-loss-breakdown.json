@@ -1,0 +1,3413 @@
+{
+ "note": "Diagnosis from stored rows; not a result, no verdict.",
+ "task": "pcb-nig",
+ "evaluator": "e5",
+ "suite": "dev-v2",
+ "inputs": [
+  {
+   "run": "aa1",
+   "kind": "champion",
+   "path": "runs/eval/fr-keepout@v16-e5-aa1/dev-v2/summary.json",
+   "sha256": "822df209a3d2004aef5dcb1b85ae78876a79612d411914820b369d9c2db7762c",
+   "rows": 56
+  },
+  {
+   "run": "aa2",
+   "kind": "champion",
+   "path": "runs/eval/fr-keepout@v16-e5-aa2/dev-v2/summary.json",
+   "sha256": "f0c009705afb5c92ad3838a2e4ef20ca23c3c69b499fdc453174554aa156cda8",
+   "rows": 56
+  },
+  {
+   "run": "aa3",
+   "kind": "champion",
+   "path": "runs/eval/fr-keepout@v16-e5-aa3/dev-v2/summary.json",
+   "sha256": "1636197d62d8dc5b06bded6ec3ea12221e21c9d308b177a218c48281983a20b1",
+   "rows": 56
+  },
+  {
+   "run": "plain",
+   "kind": "plain",
+   "path": "runs/eval/freerouting-2.4.1-e5-aa1/dev-v2/summary.json",
+   "sha256": "188088bbf4628f4758017fd272d89f50c10a2bd869db33d584d5295bd1e4e139",
+   "rows": 56
+  }
+ ],
+ "definitions": {
+  "classes": {
+   "A_cap": "A, time cap",
+   "A_nocap": "A, no time cap",
+   "A_capunk": "A, time cap unknown",
+   "B_router": "B, router deleted only",
+   "B_eval": "B, evaluator deleted only",
+   "B_both": "B, both deleted",
+   "B_neither": "B, neither deleted",
+   "B_evalpos_rns": "B, evaluator deleted > 0 (router: not stored)",
+   "B_evalzero_rns": "B, evaluator deleted 0 (router: not stored)",
+   "U_nosplit": "not split (fr_unrouted not stored)"
+  },
+  "time_cap": {
+   "champion": "candidate_info.reroute.remaining_s <= budget_s - 20 - job_timeout_s (77.0 s with budget 300 and job timeout 203); no remaining_s: no if total_s < job_timeout_s, else unknown",
+   "plain": "candidate_info.freerouting_s >= job_timeout_s",
+   "reroute_margin_s": 20.0
+  }
+ },
+ "rows_file": "runs/referee/loss-breakdown/rows.jsonl",
+ "rows": 224,
+ "per_run": {
+  "aa1": {
+   "rows": 56,
+   "error_rows": [],
+   "lost": 1196,
+   "boards_lost": 31,
+   "required": 8927,
+   "evaluator_deleted": 413,
+   "router_deleted": 1708,
+   "classes": {
+    "A_cap": 866,
+    "A_nocap": 99,
+    "A_capunk": 0,
+    "B_router": 10,
+    "B_eval": 0,
+    "B_both": 220,
+    "B_neither": 0,
+    "B_evalpos_rns": 0,
+    "B_evalzero_rns": 0,
+    "U_nosplit": 1
+   },
+   "class_boards": {
+    "A_cap": 4,
+    "A_nocap": 23,
+    "A_capunk": 0,
+    "B_router": 2,
+    "B_eval": 0,
+    "B_both": 8,
+    "B_neither": 0,
+    "B_evalpos_rns": 0,
+    "B_evalzero_rns": 0,
+    "U_nosplit": 1
+   },
+   "time_cap": {
+    "yes": 5,
+    "no": 51,
+    "unknown": 0
+   },
+   "time_cap_remaining_s_gap": {
+    "largest_yes": 72.5,
+    "smallest_no": 102.9
+   },
+   "freerouting_exit": {
+    "ok": 56
+   },
+   "fr_unrouted_not_stored": [
+    "pcbench__mppt-2420-hc_mppt-2420-hc"
+   ],
+   "fr_above_lost": [
+    {
+     "board": "pcbench__Aleste-520EX_aleste",
+     "fr_unrouted": 693,
+     "lost": 675
+    },
+    {
+     "board": "pcbench__USBtin_USBtin",
+     "fr_unrouted": 1,
+     "lost": 0
+    },
+    {
+     "board": "pcbench__kitspace_PSLab",
+     "fr_unrouted": 85,
+     "lost": 83
+    },
+    {
+     "board": "pcbench__mini-whip_mini-whip",
+     "fr_unrouted": 2,
+     "lost": 1
+    },
+    {
+     "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+     "fr_unrouted": 13,
+     "lost": 10
+    },
+    {
+     "board": "pcbench__wavegen_waveform-generator",
+     "fr_unrouted": 28,
+     "lost": 22
+    }
+   ],
+   "legalize2_rows": 0,
+   "stitch_after": {
+    "rows": 56,
+    "sum": 1199,
+    "lost_same_rows": 1196,
+    "rows_differ": 3,
+    "max_abs_diff": 1
+   },
+   "reroute_unconnected": {
+    "rows": 31,
+    "before": 617,
+    "after": 524
+   },
+   "prune_rounds_max": 25,
+   "sum_matches_lead": true
+  },
+  "aa2": {
+   "rows": 56,
+   "error_rows": [],
+   "lost": 1209,
+   "boards_lost": 30,
+   "required": 8927,
+   "evaluator_deleted": 497,
+   "router_deleted": 1721,
+   "classes": {
+    "A_cap": 863,
+    "A_nocap": 98,
+    "A_capunk": 0,
+    "B_router": 40,
+    "B_eval": 0,
+    "B_both": 207,
+    "B_neither": 0,
+    "B_evalpos_rns": 0,
+    "B_evalzero_rns": 0,
+    "U_nosplit": 1
+   },
+   "class_boards": {
+    "A_cap": 4,
+    "A_nocap": 22,
+    "A_capunk": 0,
+    "B_router": 3,
+    "B_eval": 0,
+    "B_both": 7,
+    "B_neither": 0,
+    "B_evalpos_rns": 0,
+    "B_evalzero_rns": 0,
+    "U_nosplit": 1
+   },
+   "time_cap": {
+    "yes": 5,
+    "no": 51,
+    "unknown": 0
+   },
+   "time_cap_remaining_s_gap": {
+    "largest_yes": 72.4,
+    "smallest_no": 102.0
+   },
+   "freerouting_exit": {
+    "ok": 56
+   },
+   "fr_unrouted_not_stored": [
+    "pcbench__mppt-2420-hc_mppt-2420-hc"
+   ],
+   "fr_above_lost": [
+    {
+     "board": "pcbench__Aleste-520EX_aleste",
+     "fr_unrouted": 691,
+     "lost": 673
+    },
+    {
+     "board": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+     "fr_unrouted": 3,
+     "lost": 2
+    },
+    {
+     "board": "pcbench__USBtin_USBtin",
+     "fr_unrouted": 1,
+     "lost": 0
+    },
+    {
+     "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+     "fr_unrouted": 2,
+     "lost": 1
+    },
+    {
+     "board": "pcbench__kitspace_PSLab",
+     "fr_unrouted": 85,
+     "lost": 83
+    },
+    {
+     "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+     "fr_unrouted": 13,
+     "lost": 10
+    },
+    {
+     "board": "pcbench__tiny-8088_Computer",
+     "fr_unrouted": 1,
+     "lost": 0
+    },
+    {
+     "board": "pcbench__wavegen_waveform-generator",
+     "fr_unrouted": 27,
+     "lost": 23
+    }
+   ],
+   "legalize2_rows": 0,
+   "stitch_after": {
+    "rows": 56,
+    "sum": 1213,
+    "lost_same_rows": 1209,
+    "rows_differ": 3,
+    "max_abs_diff": 2
+   },
+   "reroute_unconnected": {
+    "rows": 32,
+    "before": 1290,
+    "after": 1213
+   },
+   "prune_rounds_max": 19,
+   "sum_matches_lead": true
+  },
+  "aa3": {
+   "rows": 56,
+   "error_rows": [],
+   "lost": 1197,
+   "boards_lost": 30,
+   "required": 8927,
+   "evaluator_deleted": 360,
+   "router_deleted": 1708,
+   "classes": {
+    "A_cap": 868,
+    "A_nocap": 97,
+    "A_capunk": 0,
+    "B_router": 9,
+    "B_eval": 0,
+    "B_both": 222,
+    "B_neither": 0,
+    "B_evalpos_rns": 0,
+    "B_evalzero_rns": 0,
+    "U_nosplit": 1
+   },
+   "class_boards": {
+    "A_cap": 4,
+    "A_nocap": 22,
+    "A_capunk": 0,
+    "B_router": 2,
+    "B_eval": 0,
+    "B_both": 8,
+    "B_neither": 0,
+    "B_evalpos_rns": 0,
+    "B_evalzero_rns": 0,
+    "U_nosplit": 1
+   },
+   "time_cap": {
+    "yes": 5,
+    "no": 51,
+    "unknown": 0
+   },
+   "time_cap_remaining_s_gap": {
+    "largest_yes": 72.5,
+    "smallest_no": 103.5
+   },
+   "freerouting_exit": {
+    "ok": 56
+   },
+   "fr_unrouted_not_stored": [
+    "pcbench__mppt-2420-hc_mppt-2420-hc"
+   ],
+   "fr_above_lost": [
+    {
+     "board": "pcbench__Aleste-520EX_aleste",
+     "fr_unrouted": 691,
+     "lost": 673
+    },
+    {
+     "board": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+     "fr_unrouted": 3,
+     "lost": 2
+    },
+    {
+     "board": "pcbench__USBtin_USBtin",
+     "fr_unrouted": 1,
+     "lost": 0
+    },
+    {
+     "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+     "fr_unrouted": 8,
+     "lost": 6
+    },
+    {
+     "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+     "fr_unrouted": 13,
+     "lost": 10
+    },
+    {
+     "board": "pcbench__tiny-8088_Computer",
+     "fr_unrouted": 1,
+     "lost": 0
+    },
+    {
+     "board": "pcbench__wavegen_waveform-generator",
+     "fr_unrouted": 25,
+     "lost": 23
+    }
+   ],
+   "legalize2_rows": 0,
+   "stitch_after": {
+    "rows": 56,
+    "sum": 1202,
+    "lost_same_rows": 1197,
+    "rows_differ": 3,
+    "max_abs_diff": 2
+   },
+   "reroute_unconnected": {
+    "rows": 32,
+    "before": 1293,
+    "after": 1202
+   },
+   "prune_rounds_max": 16,
+   "sum_matches_lead": true
+  },
+  "plain": {
+   "rows": 56,
+   "error_rows": [
+    "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4"
+   ],
+   "lost": 1478,
+   "boards_lost": 36,
+   "required": 8593,
+   "evaluator_deleted": 5722,
+   "router_deleted": "not stored",
+   "classes": {
+    "A_cap": 764,
+    "A_nocap": 86,
+    "A_capunk": 0,
+    "B_router": 0,
+    "B_eval": 0,
+    "B_both": 0,
+    "B_neither": 0,
+    "B_evalpos_rns": 545,
+    "B_evalzero_rns": 0,
+    "U_nosplit": 83
+   },
+   "class_boards": {
+    "A_cap": 3,
+    "A_nocap": 19,
+    "A_capunk": 0,
+    "B_router": 0,
+    "B_eval": 0,
+    "B_both": 0,
+    "B_neither": 0,
+    "B_evalpos_rns": 26,
+    "B_evalzero_rns": 0,
+    "U_nosplit": 3
+   },
+   "time_cap": {
+    "yes": 5,
+    "no": 50,
+    "unknown": 0
+   },
+   "time_cap_remaining_s_gap": {
+    "largest_yes": null,
+    "smallest_no": null
+   },
+   "freerouting_exit": {
+    "ok": 55
+   },
+   "fr_unrouted_not_stored": [
+    "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "pcbench__mppt-2420-hc_mppt-2420-hc",
+    "pcbench__tiny-8088_Computer"
+   ],
+   "fr_above_lost": [
+    {
+     "board": "pcbench__Aleste-520EX_aleste",
+     "fr_unrouted": 684,
+     "lost": 666
+    },
+    {
+     "board": "pcbench__AmpOne_dev-AmpOne",
+     "fr_unrouted": 2,
+     "lost": 0
+    },
+    {
+     "board": "pcbench__wavegen_waveform-generator",
+     "fr_unrouted": 16,
+     "lost": 13
+    }
+   ],
+   "legalize2_rows": 0,
+   "stitch_after": {
+    "rows": 0,
+    "sum": 0,
+    "lost_same_rows": 0,
+    "rows_differ": 0,
+    "max_abs_diff": 0
+   },
+   "reroute_unconnected": {
+    "rows": 0,
+    "before": 0,
+    "after": 0
+   },
+   "prune_rounds_max": 24,
+   "sum_matches_lead": null
+  }
+ },
+ "champion": {
+  "boards": [
+   {
+    "board": "pcbench__Aleste-520EX_aleste",
+    "required": 1616,
+    "runs": 3,
+    "lost_mean": 673.6666666666666,
+    "lost_min": 673,
+    "lost_max": 675,
+    "lost_runs": [
+     675,
+     673,
+     673
+    ],
+    "classes_mean": {
+     "A_cap": 673.6666666666666,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 3,
+    "fr_above_lost_runs": 3,
+    "router_deleted_mean": 32.0,
+    "evaluator_deleted_mean": 11.0
+   },
+   {
+    "board": "pcbench__kitspace_120-channel-test-board",
+    "required": 249,
+    "runs": 3,
+    "lost_mean": 122.66666666666667,
+    "lost_min": 121,
+    "lost_max": 126,
+    "lost_runs": [
+     121,
+     126,
+     121
+    ],
+    "classes_mean": {
+     "A_cap": 42.666666666666664,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 80.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 3,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 587.3333333333334,
+    "evaluator_deleted_mean": 70.66666666666667
+   },
+   {
+    "board": "pcbench__kitspace_PSLab",
+    "required": 339,
+    "runs": 3,
+    "lost_mean": 83.66666666666667,
+    "lost_min": 83,
+    "lost_max": 85,
+    "lost_runs": [
+     83,
+     83,
+     85
+    ],
+    "classes_mean": {
+     "A_cap": 83.66666666666667,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 3,
+    "fr_above_lost_runs": 2,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__karabas-nano_karabas-nano-revB",
+    "required": 613,
+    "runs": 3,
+    "lost_mean": 65.66666666666667,
+    "lost_min": 65,
+    "lost_max": 67,
+    "lost_runs": [
+     65,
+     65,
+     67
+    ],
+    "classes_mean": {
+     "A_cap": 65.66666666666667,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 3,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__kitspace_dropbot-front-panel",
+    "required": 205,
+    "runs": 3,
+    "lost_mean": 52.666666666666664,
+    "lost_min": 46,
+    "lost_max": 65,
+    "lost_runs": [
+     47,
+     65,
+     46
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 1.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 51.666666666666664,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 338.0,
+    "evaluator_deleted_mean": 198.33333333333334
+   },
+   {
+    "board": "pcbench__NRC2016_usb_sio",
+    "required": 83,
+    "runs": 3,
+    "lost_mean": 33.666666666666664,
+    "lost_min": 33,
+    "lost_max": 34,
+    "lost_runs": [
+     34,
+     34,
+     33
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 3.0,
+     "A_capunk": 0.0,
+     "B_router": 10.333333333333334,
+     "B_eval": 0.0,
+     "B_both": 20.333333333333332,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 222.0,
+    "evaluator_deleted_mean": 6.333333333333333
+   },
+   {
+    "board": "pcbench__srambo_1_srambo_1",
+    "required": 132,
+    "runs": 3,
+    "lost_mean": 26.666666666666668,
+    "lost_min": 26,
+    "lost_max": 28,
+    "lost_runs": [
+     26,
+     26,
+     28
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 26.666666666666668,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 144.0,
+    "evaluator_deleted_mean": 43.0
+   },
+   {
+    "board": "pcbench__wavegen_waveform-generator",
+    "required": 146,
+    "runs": 3,
+    "lost_mean": 22.666666666666668,
+    "lost_min": 22,
+    "lost_max": 23,
+    "lost_runs": [
+     22,
+     23,
+     23
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 22.666666666666668,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 3,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "required": 361,
+    "runs": 3,
+    "lost_mean": 21.666666666666668,
+    "lost_min": 19,
+    "lost_max": 23,
+    "lost_runs": [
+     23,
+     19,
+     23
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 1.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 20.666666666666668,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 140.0,
+    "evaluator_deleted_mean": 55.333333333333336
+   },
+   {
+    "board": "pcbench__4_digit_hex_display_4_digit_display",
+    "required": 108,
+    "runs": 3,
+    "lost_mean": 13.0,
+    "lost_min": 11,
+    "lost_max": 15,
+    "lost_runs": [
+     13,
+     11,
+     15
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 6.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 7.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 79.0,
+    "evaluator_deleted_mean": 16.666666666666668
+   },
+   {
+    "board": "pcbench__bypass_crossmix_bypass_crossmix",
+    "required": 122,
+    "runs": 3,
+    "lost_mean": 13.0,
+    "lost_min": 13,
+    "lost_max": 13,
+    "lost_runs": [
+     13,
+     13,
+     13
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 13.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+    "required": 263,
+    "runs": 3,
+    "lost_mean": 10.0,
+    "lost_min": 10,
+    "lost_max": 10,
+    "lost_runs": [
+     10,
+     10,
+     10
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 10.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 3,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__cat-trainer_teensy_base_pcb",
+    "required": 67,
+    "runs": 3,
+    "lost_mean": 8.333333333333334,
+    "lost_min": 8,
+    "lost_max": 9,
+    "lost_runs": [
+     9,
+     8,
+     8
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 1.0,
+     "A_capunk": 0.0,
+     "B_router": 7.333333333333333,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 83.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+    "required": 66,
+    "runs": 3,
+    "lost_mean": 7.333333333333333,
+    "lost_min": 6,
+    "lost_max": 8,
+    "lost_runs": [
+     8,
+     8,
+     6
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 7.333333333333333,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 1,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+    "required": 317,
+    "runs": 3,
+    "lost_mean": 7.0,
+    "lost_min": 7,
+    "lost_max": 7,
+    "lost_runs": [
+     7,
+     7,
+     7
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 7.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__mearm-base-pcb_ServoPCB",
+    "required": 14,
+    "runs": 3,
+    "lost_mean": 7.0,
+    "lost_min": 7,
+    "lost_max": 7,
+    "lost_runs": [
+     7,
+     7,
+     7
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 2.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 5.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 21.0,
+    "evaluator_deleted_mean": 4.0
+   },
+   {
+    "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+    "required": 334,
+    "runs": 3,
+    "lost_mean": 5.0,
+    "lost_min": 5,
+    "lost_max": 5,
+    "lost_runs": [
+     5,
+     5,
+     5
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 5.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 3,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 20.0,
+    "evaluator_deleted_mean": 13.0
+   },
+   {
+    "board": "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+    "required": 102,
+    "runs": 3,
+    "lost_mean": 5.0,
+    "lost_min": 5,
+    "lost_max": 5,
+    "lost_runs": [
+     5,
+     5,
+     5
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 5.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 5.0,
+    "evaluator_deleted_mean": 5.0
+   },
+   {
+    "board": "pcbench__esp-leipa_esp-12",
+    "required": 23,
+    "runs": 3,
+    "lost_mean": 4.0,
+    "lost_min": 4,
+    "lost_max": 4,
+    "lost_runs": [
+     4,
+     4,
+     4
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 4.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__74Logic_SA_ADC_SA-ADC",
+    "required": 448,
+    "runs": 3,
+    "lost_mean": 3.0,
+    "lost_min": 3,
+    "lost_max": 3,
+    "lost_runs": [
+     3,
+     3,
+     3
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 3.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "required": 382,
+    "runs": 3,
+    "lost_mean": 2.3333333333333335,
+    "lost_min": 2,
+    "lost_max": 3,
+    "lost_runs": [
+     3,
+     2,
+     2
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 2.3333333333333335,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 2,
+    "router_deleted_mean": 18.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__ThinkerShield_ThinkerShield",
+    "required": 75,
+    "runs": 3,
+    "lost_mean": 2.0,
+    "lost_min": 2,
+    "lost_max": 2,
+    "lost_runs": [
+     2,
+     2,
+     2
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 2.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 11.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__deskbot_breakout",
+    "required": 34,
+    "runs": 3,
+    "lost_mean": 2.0,
+    "lost_min": 2,
+    "lost_max": 2,
+    "lost_runs": [
+     2,
+     2,
+     2
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 2.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+    "required": 47,
+    "runs": 3,
+    "lost_mean": 1.6666666666666667,
+    "lost_min": 1,
+    "lost_max": 2,
+    "lost_runs": [
+     2,
+     1,
+     2
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 1.6666666666666667,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 1,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__mini-whip_mini-whip",
+    "required": 28,
+    "runs": 3,
+    "lost_mean": 1.6666666666666667,
+    "lost_min": 1,
+    "lost_max": 2,
+    "lost_runs": [
+     1,
+     2,
+     2
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 1.6666666666666667,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 1,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+    "required": 51,
+    "runs": 3,
+    "lost_mean": 1.0,
+    "lost_min": 1,
+    "lost_max": 1,
+    "lost_runs": [
+     1,
+     1,
+     1
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 1.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__kitspace_RPi_shield",
+    "required": 22,
+    "runs": 3,
+    "lost_mean": 1.0,
+    "lost_min": 1,
+    "lost_max": 1,
+    "lost_runs": [
+     1,
+     1,
+     1
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 1.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__kitspace_flypi",
+    "required": 114,
+    "runs": 3,
+    "lost_mean": 1.0,
+    "lost_min": 1,
+    "lost_max": 1,
+    "lost_runs": [
+     1,
+     1,
+     1
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 1.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__mechkeys_isp",
+    "required": 31,
+    "runs": 3,
+    "lost_mean": 1.0,
+    "lost_min": 1,
+    "lost_max": 1,
+    "lost_runs": [
+     1,
+     1,
+     1
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 1.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__mppt-2420-hc_mppt-2420-hc",
+    "required": 315,
+    "runs": 3,
+    "lost_mean": 1.0,
+    "lost_min": 1,
+    "lost_max": 1,
+    "lost_runs": [
+     1,
+     1,
+     1
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 1.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 12.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__tiny-8088_Computer",
+    "required": 284,
+    "runs": 3,
+    "lost_mean": 0.3333333333333333,
+    "lost_min": 0,
+    "lost_max": 1,
+    "lost_runs": [
+     1,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.3333333333333333,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 2,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+    "required": 87,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__AmpOne_dev-AmpOne",
+    "required": 321,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+    "required": 92,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__ESPLux_Board",
+    "required": 54,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+    "required": 43,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__NiMH-Charger_NiMH_Charger",
+    "required": 45,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__PCB_serie_led_strip",
+    "required": 9,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__RASPMINI_RASPmini",
+    "required": 55,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__Thremal-Printer_thermal_printer",
+    "required": 74,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__USBtin_USBtin",
+    "required": 54,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 3,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__badge2016_Badge_init",
+    "required": 76,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__beast-phat_beast-phat",
+    "required": 42,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+    "required": 20,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__f.60_keyboard",
+    "required": 186,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__kitspace_Control_20Board",
+    "required": 235,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__kitspace_PIS",
+    "required": 47,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__kitspace_led_driver",
+    "required": 48,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__kitspace_ss_relay",
+    "required": 81,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__kitspace_trans_switch_volt_amp",
+    "required": 36,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__kitspace_tt_nano_HAT_b1",
+    "required": 48,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__makerspace-emonth_load_box",
+    "required": 130,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__mechkeys_lfk78-jtag",
+    "required": 10,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__nRF24breakoutBoard_nRF24-breakout",
+    "required": 10,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+    "required": 115,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   },
+   {
+    "board": "pcbench__rotorcontrol_nanomount",
+    "required": 18,
+    "runs": 3,
+    "lost_mean": 0.0,
+    "lost_min": 0,
+    "lost_max": 0,
+    "lost_runs": [
+     0,
+     0,
+     0
+    ],
+    "classes_mean": {
+     "A_cap": 0.0,
+     "A_nocap": 0.0,
+     "A_capunk": 0.0,
+     "B_router": 0.0,
+     "B_eval": 0.0,
+     "B_both": 0.0,
+     "B_neither": 0.0,
+     "B_evalpos_rns": 0.0,
+     "B_evalzero_rns": 0.0,
+     "U_nosplit": 0.0
+    },
+    "time_cap_yes_runs": 0,
+    "fr_above_lost_runs": 0,
+    "router_deleted_mean": 0.0,
+    "evaluator_deleted_mean": 0.0
+   }
+  ],
+  "top10": [
+   {
+    "board": "pcbench__Aleste-520EX_aleste",
+    "lost_mean": 673.67,
+    "required": 1616,
+    "share": 0.5611,
+    "cumulative_share": 0.5611
+   },
+   {
+    "board": "pcbench__kitspace_120-channel-test-board",
+    "lost_mean": 122.67,
+    "required": 249,
+    "share": 0.1022,
+    "cumulative_share": 0.6632
+   },
+   {
+    "board": "pcbench__kitspace_PSLab",
+    "lost_mean": 83.67,
+    "required": 339,
+    "share": 0.0697,
+    "cumulative_share": 0.7329
+   },
+   {
+    "board": "pcbench__karabas-nano_karabas-nano-revB",
+    "lost_mean": 65.67,
+    "required": 613,
+    "share": 0.0547,
+    "cumulative_share": 0.7876
+   },
+   {
+    "board": "pcbench__kitspace_dropbot-front-panel",
+    "lost_mean": 52.67,
+    "required": 205,
+    "share": 0.0439,
+    "cumulative_share": 0.8315
+   },
+   {
+    "board": "pcbench__NRC2016_usb_sio",
+    "lost_mean": 33.67,
+    "required": 83,
+    "share": 0.028,
+    "cumulative_share": 0.8595
+   },
+   {
+    "board": "pcbench__srambo_1_srambo_1",
+    "lost_mean": 26.67,
+    "required": 132,
+    "share": 0.0222,
+    "cumulative_share": 0.8817
+   },
+   {
+    "board": "pcbench__wavegen_waveform-generator",
+    "lost_mean": 22.67,
+    "required": 146,
+    "share": 0.0189,
+    "cumulative_share": 0.9006
+   },
+   {
+    "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "lost_mean": 21.67,
+    "required": 361,
+    "share": 0.018,
+    "cumulative_share": 0.9187
+   },
+   {
+    "board": "pcbench__4_digit_hex_display_4_digit_display",
+    "lost_mean": 13.0,
+    "required": 108,
+    "share": 0.0108,
+    "cumulative_share": 0.9295
+   }
+  ],
+  "sum_of_mean_lost": 1200.67,
+  "class_share_of_lost": {
+   "A_cap": {
+    "mean": 0.721,
+    "min": 0.7138,
+    "max": 0.7251
+   },
+   "A_nocap": {
+    "mean": 0.0816,
+    "min": 0.081,
+    "max": 0.0828
+   },
+   "A_capunk": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "B_router": {
+    "mean": 0.0163,
+    "min": 0.0075,
+    "max": 0.0331
+   },
+   "B_eval": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "B_both": {
+    "mean": 0.1802,
+    "min": 0.1712,
+    "max": 0.1855
+   },
+   "B_neither": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "B_evalpos_rns": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "B_evalzero_rns": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "U_nosplit": {
+    "mean": 0.0008,
+    "min": 0.0008,
+    "max": 0.0008
+   }
+  },
+  "group_share_of_lost": {
+   "A": {
+    "mean": 0.8026,
+    "min": 0.7949,
+    "max": 0.8069
+   },
+   "B": {
+    "mean": 0.1965,
+    "min": 0.1923,
+    "max": 0.2043
+   }
+  },
+  "share_without_first_board": {
+   "board": "pcbench__Aleste-520EX_aleste",
+   "shares": {
+    "A": {
+     "mean": 0.5504,
+     "min": 0.5373,
+     "max": 0.5573
+    },
+    "B": {
+     "mean": 0.4477,
+     "min": 0.4408,
+     "max": 0.4608
+    },
+    "A_cap": {
+     "mean": 0.3644,
+     "min": 0.3545,
+     "max": 0.3721
+    },
+    "A_nocap": {
+     "mean": 0.186,
+     "min": 0.1828,
+     "max": 0.19
+    }
+   }
+  }
+ },
+ "plain": {
+  "boards": [
+   {
+    "board": "pcbench__Aleste-520EX_aleste",
+    "required": 1616,
+    "error": null,
+    "lost": 666,
+    "fr_unrouted": 684,
+    "time_cap": "yes",
+    "classes": {
+     "A_cap": 666
+    },
+    "evaluator_deleted": 160,
+    "prune_rounds": 22,
+    "T3": 87,
+    "champion_lost_mean": 673.67,
+    "plain_minus_champion": -7.67,
+    "champion_lost_runs": [
+     675,
+     673,
+     673
+    ]
+   },
+   {
+    "board": "pcbench__karabas-nano_karabas-nano-revB",
+    "required": 613,
+    "error": null,
+    "lost": 137,
+    "fr_unrouted": 75,
+    "time_cap": "yes",
+    "classes": {
+     "A_cap": 75,
+     "B_evalpos_rns": 62
+    },
+    "evaluator_deleted": 519,
+    "prune_rounds": 24,
+    "T3": 527,
+    "champion_lost_mean": 65.67,
+    "plain_minus_champion": 71.33,
+    "champion_lost_runs": [
+     65,
+     65,
+     67
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_120-channel-test-board",
+    "required": 249,
+    "error": null,
+    "lost": 112,
+    "fr_unrouted": 23,
+    "time_cap": "yes",
+    "classes": {
+     "A_cap": 23,
+     "B_evalpos_rns": 89
+    },
+    "evaluator_deleted": 919,
+    "prune_rounds": 17,
+    "T3": 230,
+    "champion_lost_mean": 122.67,
+    "plain_minus_champion": -10.67,
+    "champion_lost_runs": [
+     121,
+     126,
+     121
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_dropbot-front-panel",
+    "required": 205,
+    "error": null,
+    "lost": 104,
+    "fr_unrouted": 3,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 3,
+     "B_evalpos_rns": 101
+    },
+    "evaluator_deleted": 1257,
+    "prune_rounds": 22,
+    "T3": 202,
+    "champion_lost_mean": 52.67,
+    "plain_minus_champion": 51.33,
+    "champion_lost_runs": [
+     47,
+     65,
+     46
+    ]
+   },
+   {
+    "board": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "required": 382,
+    "error": null,
+    "lost": 61,
+    "fr_unrouted": null,
+    "time_cap": "no",
+    "classes": {
+     "U_nosplit": 61
+    },
+    "evaluator_deleted": 300,
+    "prune_rounds": 9,
+    "T3": 289,
+    "champion_lost_mean": 2.33,
+    "plain_minus_champion": 58.67,
+    "champion_lost_runs": [
+     3,
+     2,
+     2
+    ]
+   },
+   {
+    "board": "pcbench__srambo_1_srambo_1",
+    "required": 132,
+    "error": null,
+    "lost": 54,
+    "fr_unrouted": 0,
+    "time_cap": "yes",
+    "classes": {
+     "B_evalpos_rns": 54
+    },
+    "evaluator_deleted": 545,
+    "prune_rounds": 22,
+    "T3": 332,
+    "champion_lost_mean": 26.67,
+    "plain_minus_champion": 27.33,
+    "champion_lost_runs": [
+     26,
+     26,
+     28
+    ]
+   },
+   {
+    "board": "pcbench__NRC2016_usb_sio",
+    "required": 83,
+    "error": null,
+    "lost": 42,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {
+     "B_evalpos_rns": 42
+    },
+    "evaluator_deleted": 341,
+    "prune_rounds": 11,
+    "T3": 164,
+    "champion_lost_mean": 33.67,
+    "plain_minus_champion": 8.33,
+    "champion_lost_runs": [
+     34,
+     34,
+     33
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_PSLab",
+    "required": 339,
+    "error": null,
+    "lost": 40,
+    "fr_unrouted": 3,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 3,
+     "B_evalpos_rns": 37
+    },
+    "evaluator_deleted": 232,
+    "prune_rounds": 11,
+    "T3": 206,
+    "champion_lost_mean": 83.67,
+    "plain_minus_champion": -43.67,
+    "champion_lost_runs": [
+     83,
+     83,
+     85
+    ]
+   },
+   {
+    "board": "pcbench__4_digit_hex_display_4_digit_display",
+    "required": 108,
+    "error": null,
+    "lost": 29,
+    "fr_unrouted": 9,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 9,
+     "B_evalpos_rns": 20
+    },
+    "evaluator_deleted": 305,
+    "prune_rounds": 22,
+    "T3": 73,
+    "champion_lost_mean": 13.0,
+    "plain_minus_champion": 16.0,
+    "champion_lost_runs": [
+     13,
+     11,
+     15
+    ]
+   },
+   {
+    "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "required": 361,
+    "error": null,
+    "lost": 26,
+    "fr_unrouted": 5,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 5,
+     "B_evalpos_rns": 21
+    },
+    "evaluator_deleted": 195,
+    "prune_rounds": 14,
+    "T3": 218,
+    "champion_lost_mean": 21.67,
+    "plain_minus_champion": 4.33,
+    "champion_lost_runs": [
+     23,
+     19,
+     23
+    ]
+   },
+   {
+    "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+    "required": 263,
+    "error": null,
+    "lost": 26,
+    "fr_unrouted": 6,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 6,
+     "B_evalpos_rns": 20
+    },
+    "evaluator_deleted": 121,
+    "prune_rounds": 11,
+    "T3": 154,
+    "champion_lost_mean": 10.0,
+    "plain_minus_champion": 16.0,
+    "champion_lost_runs": [
+     10,
+     10,
+     10
+    ]
+   },
+   {
+    "board": "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+    "required": 102,
+    "error": null,
+    "lost": 25,
+    "fr_unrouted": 7,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 7,
+     "B_evalpos_rns": 18
+    },
+    "evaluator_deleted": 222,
+    "prune_rounds": 11,
+    "T3": 111,
+    "champion_lost_mean": 5.0,
+    "plain_minus_champion": 20.0,
+    "champion_lost_runs": [
+     5,
+     5,
+     5
+    ]
+   },
+   {
+    "board": "pcbench__cat-trainer_teensy_base_pcb",
+    "required": 67,
+    "error": null,
+    "lost": 21,
+    "fr_unrouted": 1,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 1,
+     "B_evalpos_rns": 20
+    },
+    "evaluator_deleted": 88,
+    "prune_rounds": 5,
+    "T3": 35,
+    "champion_lost_mean": 8.33,
+    "plain_minus_champion": 12.67,
+    "champion_lost_runs": [
+     9,
+     8,
+     8
+    ]
+   },
+   {
+    "board": "pcbench__mppt-2420-hc_mppt-2420-hc",
+    "required": 315,
+    "error": null,
+    "lost": 16,
+    "fr_unrouted": null,
+    "time_cap": "no",
+    "classes": {
+     "U_nosplit": 16
+    },
+    "evaluator_deleted": 89,
+    "prune_rounds": 15,
+    "T3": 58,
+    "champion_lost_mean": 1.0,
+    "plain_minus_champion": 15.0,
+    "champion_lost_runs": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "board": "pcbench__bypass_crossmix_bypass_crossmix",
+    "required": 122,
+    "error": null,
+    "lost": 15,
+    "fr_unrouted": 10,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 10,
+     "B_evalpos_rns": 5
+    },
+    "evaluator_deleted": 24,
+    "prune_rounds": 4,
+    "T3": 23,
+    "champion_lost_mean": 13.0,
+    "plain_minus_champion": 2.0,
+    "champion_lost_runs": [
+     13,
+     13,
+     13
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+    "required": 317,
+    "error": null,
+    "lost": 13,
+    "fr_unrouted": 11,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 11,
+     "B_evalpos_rns": 2
+    },
+    "evaluator_deleted": 6,
+    "prune_rounds": 3,
+    "T3": 5,
+    "champion_lost_mean": 7.0,
+    "plain_minus_champion": 6.0,
+    "champion_lost_runs": [
+     7,
+     7,
+     7
+    ]
+   },
+   {
+    "board": "pcbench__makerspace-emonth_load_box",
+    "required": 130,
+    "error": null,
+    "lost": 13,
+    "fr_unrouted": 1,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 1,
+     "B_evalpos_rns": 12
+    },
+    "evaluator_deleted": 90,
+    "prune_rounds": 7,
+    "T3": 145,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 13.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__wavegen_waveform-generator",
+    "required": 146,
+    "error": null,
+    "lost": 13,
+    "fr_unrouted": 16,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 13
+    },
+    "evaluator_deleted": 12,
+    "prune_rounds": 5,
+    "T3": 16,
+    "champion_lost_mean": 22.67,
+    "plain_minus_champion": -9.67,
+    "champion_lost_runs": [
+     22,
+     23,
+     23
+    ]
+   },
+   {
+    "board": "pcbench__esp-leipa_esp-12",
+    "required": 23,
+    "error": null,
+    "lost": 10,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {
+     "B_evalpos_rns": 10
+    },
+    "evaluator_deleted": 84,
+    "prune_rounds": 12,
+    "T3": 15,
+    "champion_lost_mean": 4.0,
+    "plain_minus_champion": 6.0,
+    "champion_lost_runs": [
+     4,
+     4,
+     4
+    ]
+   },
+   {
+    "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+    "required": 66,
+    "error": null,
+    "lost": 8,
+    "fr_unrouted": 8,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 8
+    },
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 0,
+    "champion_lost_mean": 7.33,
+    "plain_minus_champion": 0.67,
+    "champion_lost_runs": [
+     8,
+     8,
+     6
+    ]
+   },
+   {
+    "board": "pcbench__mearm-base-pcb_ServoPCB",
+    "required": 14,
+    "error": null,
+    "lost": 7,
+    "fr_unrouted": 2,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 2,
+     "B_evalpos_rns": 5
+    },
+    "evaluator_deleted": 25,
+    "prune_rounds": 5,
+    "T3": 13,
+    "champion_lost_mean": 7.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     7,
+     7,
+     7
+    ]
+   },
+   {
+    "board": "pcbench__mechkeys_isp",
+    "required": 31,
+    "error": null,
+    "lost": 7,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {
+     "B_evalpos_rns": 7
+    },
+    "evaluator_deleted": 38,
+    "prune_rounds": 4,
+    "T3": 26,
+    "champion_lost_mean": 1.0,
+    "plain_minus_champion": 6.0,
+    "champion_lost_runs": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "board": "pcbench__deskbot_breakout",
+    "required": 34,
+    "error": null,
+    "lost": 6,
+    "fr_unrouted": 2,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 2,
+     "B_evalpos_rns": 4
+    },
+    "evaluator_deleted": 32,
+    "prune_rounds": 7,
+    "T3": 4,
+    "champion_lost_mean": 2.0,
+    "plain_minus_champion": 4.0,
+    "champion_lost_runs": [
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "board": "pcbench__tiny-8088_Computer",
+    "required": 284,
+    "error": null,
+    "lost": 6,
+    "fr_unrouted": null,
+    "time_cap": "no",
+    "classes": {
+     "U_nosplit": 6
+    },
+    "evaluator_deleted": 37,
+    "prune_rounds": 11,
+    "T3": 19,
+    "champion_lost_mean": 0.33,
+    "plain_minus_champion": 5.67,
+    "champion_lost_runs": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__ESPLux_Board",
+    "required": 54,
+    "error": null,
+    "lost": 4,
+    "fr_unrouted": 1,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 1,
+     "B_evalpos_rns": 3
+    },
+    "evaluator_deleted": 14,
+    "prune_rounds": 4,
+    "T3": 16,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 4.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__ThinkerShield_ThinkerShield",
+    "required": 75,
+    "error": null,
+    "lost": 3,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {
+     "B_evalpos_rns": 3
+    },
+    "evaluator_deleted": 12,
+    "prune_rounds": 4,
+    "T3": 9,
+    "champion_lost_mean": 2.0,
+    "plain_minus_champion": 1.0,
+    "champion_lost_runs": [
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "board": "pcbench__beast-phat_beast-phat",
+    "required": 42,
+    "error": null,
+    "lost": 3,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {
+     "B_evalpos_rns": 3
+    },
+    "evaluator_deleted": 13,
+    "prune_rounds": 5,
+    "T3": 16,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 3.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_flypi",
+    "required": 114,
+    "error": null,
+    "lost": 2,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {
+     "B_evalpos_rns": 2
+    },
+    "evaluator_deleted": 11,
+    "prune_rounds": 4,
+    "T3": 14,
+    "champion_lost_mean": 1.0,
+    "plain_minus_champion": 1.0,
+    "champion_lost_runs": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "board": "pcbench__rotorcontrol_nanomount",
+    "required": 18,
+    "error": null,
+    "lost": 2,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {
+     "B_evalpos_rns": 2
+    },
+    "evaluator_deleted": 12,
+    "prune_rounds": 5,
+    "T3": 4,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 2.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+    "required": 51,
+    "error": null,
+    "lost": 1,
+    "fr_unrouted": 1,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 1
+    },
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 0,
+    "champion_lost_mean": 1.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "board": "pcbench__USBtin_USBtin",
+    "required": 54,
+    "error": null,
+    "lost": 1,
+    "fr_unrouted": 1,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 1
+    },
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 4,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 1.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+    "required": 47,
+    "error": null,
+    "lost": 1,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {
+     "B_evalpos_rns": 1
+    },
+    "evaluator_deleted": 3,
+    "prune_rounds": 2,
+    "T3": 4,
+    "champion_lost_mean": 1.67,
+    "plain_minus_champion": -0.67,
+    "champion_lost_runs": [
+     2,
+     1,
+     2
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_Control_20Board",
+    "required": 235,
+    "error": null,
+    "lost": 1,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {
+     "B_evalpos_rns": 1
+    },
+    "evaluator_deleted": 6,
+    "prune_rounds": 3,
+    "T3": 14,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 1.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_RPi_shield",
+    "required": 22,
+    "error": null,
+    "lost": 1,
+    "fr_unrouted": 1,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 1
+    },
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 5,
+    "champion_lost_mean": 1.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "board": "pcbench__mini-whip_mini-whip",
+    "required": 28,
+    "error": null,
+    "lost": 1,
+    "fr_unrouted": 1,
+    "time_cap": "no",
+    "classes": {
+     "A_nocap": 1
+    },
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 0,
+    "champion_lost_mean": 1.67,
+    "plain_minus_champion": -0.67,
+    "champion_lost_runs": [
+     1,
+     2,
+     2
+    ]
+   },
+   {
+    "board": "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+    "required": 115,
+    "error": null,
+    "lost": 1,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {
+     "B_evalpos_rns": 1
+    },
+    "evaluator_deleted": 10,
+    "prune_rounds": 8,
+    "T3": 42,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 1.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__74Logic_SA_ADC_SA-ADC",
+    "required": 448,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "yes",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 96,
+    "champion_lost_mean": 3.0,
+    "plain_minus_champion": -3.0,
+    "champion_lost_runs": [
+     3,
+     3,
+     3
+    ]
+   },
+   {
+    "board": "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+    "required": 87,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 3,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__AmpOne_dev-AmpOne",
+    "required": 321,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 2,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 0,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+    "required": 92,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 16,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+    "required": 334,
+    "error": "DRCError: legal-completion pruning did not converge",
+    "lost": null,
+    "fr_unrouted": 1,
+    "time_cap": "yes",
+    "classes": {},
+    "evaluator_deleted": null,
+    "prune_rounds": null,
+    "T3": null,
+    "champion_lost_mean": 5.0,
+    "plain_minus_champion": null,
+    "champion_lost_runs": [
+     5,
+     5,
+     5
+    ]
+   },
+   {
+    "board": "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+    "required": 43,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 0,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__NiMH-Charger_NiMH_Charger",
+    "required": 45,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 2,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__PCB_serie_led_strip",
+    "required": 9,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 0,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__RASPMINI_RASPmini",
+    "required": 55,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 35,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__Thremal-Printer_thermal_printer",
+    "required": 74,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 0,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__badge2016_Badge_init",
+    "required": 76,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 199,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+    "required": 20,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 0,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__f.60_keyboard",
+    "required": 186,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 0,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_PIS",
+    "required": 47,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 84,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_led_driver",
+    "required": 48,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 0,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_ss_relay",
+    "required": 81,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 0,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_trans_switch_volt_amp",
+    "required": 36,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 0,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_tt_nano_HAT_b1",
+    "required": 48,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 12,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__mechkeys_lfk78-jtag",
+    "required": 10,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 0,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "board": "pcbench__nRF24breakoutBoard_nRF24-breakout",
+    "required": 10,
+    "error": null,
+    "lost": 0,
+    "fr_unrouted": 0,
+    "time_cap": "no",
+    "classes": {},
+    "evaluator_deleted": 0,
+    "prune_rounds": 0,
+    "T3": 1,
+    "champion_lost_mean": 0.0,
+    "plain_minus_champion": 0.0,
+    "champion_lost_runs": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "fewer_than_champion": [
+   "pcbench__Aleste-520EX_aleste",
+   "pcbench__kitspace_120-channel-test-board",
+   "pcbench__kitspace_PSLab",
+   "pcbench__wavegen_waveform-generator",
+   "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+   "pcbench__mini-whip_mini-whip",
+   "pcbench__74Logic_SA_ADC_SA-ADC"
+  ],
+  "fewer_than_every_champion_run": [
+   "pcbench__Aleste-520EX_aleste",
+   "pcbench__kitspace_120-channel-test-board",
+   "pcbench__kitspace_PSLab",
+   "pcbench__wavegen_waveform-generator",
+   "pcbench__74Logic_SA_ADC_SA-ADC"
+  ],
+  "more_than_champion": 27,
+  "same": 21
+ },
+ "conclusion": [
+  "Champion v16, 3 runs: class A (Freerouting's first pass ended with them unrouted) is 80.3% (79.5 to 80.7) of the lost connections, class B (lost although the first pass counted them routed) 19.7% (19.2 to 20.4), not split 0.1% (0.1 to 0.1); shares are of each run's lost count, range = the 3 runs.",
+  "Shares of all lost, by sub-class: A with time cap 72.1% (71.4 to 72.5) on 4 / 4 / 4 boards (runs 1 / 2 / 3), A without 8.2% (8.1 to 8.3); B on boards with router deletions only 1.6% (0.8 to 3.3), evaluator only 0.0% (0.0 to 0.0), both 18.0% (17.1 to 18.6), neither 0.0% (0.0 to 0.0). Budget 300 s per board, job timeout 203 s.",
+  "The 10 boards with the most lost connections hold 93.0% of the champion's lost connections (the first one 56.1%); 25 of 56 boards lose none in any run.",
+  "Plain Freerouting 2.4.1, one run, 55 boards without its error row: 1478 lost against 1195.7 (champion mean, same boards); plain loses fewer on 7 boards, more on 27, the same on 21.",
+  "These fields cannot tell: which connections are lost (no net or pad in a row, so A and B are counts by subtraction and a board can hide swaps); why (a deletion count above 0 is on the board, not on the lost connection); whether fr_unrouted and lost count the same thing (Freerouting's count against KiCad's); the first pass's own duration for the champion (time_cap is an upper bound); router deletions for plain Freerouting."
+ ]
+}
