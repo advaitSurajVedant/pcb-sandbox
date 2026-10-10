@@ -4,6 +4,16 @@ description: Machine facts that shape task specs: KiCad version, local routed bo
 metadata:
   type: project
 ---
+Checked 2026-10-09 (PLAN c232139):
+- Steering a role's next step: a role resumes its in_progress bead, so make the wanted bead the only one in
+  progress (`bd undefer <id>`, then `bd update <id> --status in_progress`) and `bd defer` the other with a note.
+  Verify with `bd list -s in_progress -l role:<role>` and `bd ready -l role:<role>`.
+- Why a placed board loses connections: the Referee run's <board>/router.log is one JSON line. fr_final.unrouted
+  is what Freerouting itself left, job_timeout_s its cap, fallback.added/after what the grid fallback did,
+  legalize.deleted the deleted copper. Unrouted at the timeout with 0 violations = no paths found (placement
+  congestion or time), not deleted copper. Read nested keys with jq with_entries, not rg.
+- `bd create ... --body-file <file>` works (description from a file under runs/lead/).
+
 Checked 2026-10-09 (REVIEW c193814):
 - Bash refuses a `for b in ...; do ... $b` loop ("simple_expansion") and a `cd <subdir> && jq ...` chain (needs
   approval). To read several JSON files: one jq call with absolute paths and `input_filename` in the output.
