@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Hidden-test planning](hidden_test_planning.md) — sides = committed spec@commit (never a runs/ spec); plumbing after eval/ commits; driver does not wait for tools/holdout; builder routes before the launch step
 - [Verdict REVIEW recipe](verdict_review_recipe.md) — rows are results.jsonl; jq forms that pass; DRC witness; title-claim read; W at a gain; pb used before promote
 - [Gap between verdict jobs](gap_between_verdict_jobs.md) — the PLAN that sees job 1's exit code can open one foreground routing step for the builder before the re-run launch
 - [Load beside a verdict job](load_beside_verdict_job.md) — two uptime readings bound the window; rule out job, hook, builder; report lines before rows are read
