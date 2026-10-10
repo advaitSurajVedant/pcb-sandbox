@@ -16,6 +16,13 @@ prior art; `git ls-files runs/referee/e5-aa` was empty. Moved to scoreboard/tool
 - A/A runs through eval/jobs/aa_runs.py job plans (release worktree, CPUs 0-7,16-23, one spec copy and id per run,
   cpu_wrap prefix); a new reference spec comes from `git show <release commit>:eval/baselines/<spec>.json`
   (runs/referee/e5-aa/make_fr250.py is the pattern). Dry run must print "problems": [] before the bare launch.
+  e6 launch (pcb-npg, 2026-10-10): runs/referee/e6-aa/make_plan.py writes the 3 spec copies from
+  `git show <router commit>:router/candidates/<line>.json` and the plan in one call (copy it for the next
+  release or champion; constants at the top). The plan's release_commit becomes each run's eval_commit (the
+  worktree's HEAD), so name the RELEASES release commit itself (e6: cce1b7c; the e5 jobs used 55827e7, the commit
+  of the RELEASES line, equal apart from bookkeeping). The runs import eval from the worktree; from the main tree
+  the job reads only eval/jobs/cpu_wrap.py and scoreboard/tools/check_router_pin.py before each run. Launch took
+  21 tool calls. Order used: aa1 dev-v2, aa1 dev, aa2 ..., so an early death still leaves whole runs.
 - scoreboard/tools/noise_e5.py (floors) and rows_e5.py (champion bar = per-board mean T2 of the 3 runs, reference
   rows, champions.json block, report) are hard-wired to e5 (RUN_IDS/CH_RUNS, SUITES, RECORDS, EXPECTED at the top):
   copy or parametrise. Both write nothing when a check fails; `--check` is the dry run. Order: noise first, rows

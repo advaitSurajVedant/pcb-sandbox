@@ -23,5 +23,11 @@ Before a real run: the lead's "pgrep -fl freerouting prints nothing" check is em
 (own PID namespace, and pgrep -f matches its own shell). Use what is system-wide instead: newest
 `tools/gpu-run --status <id>` finished, the plumbing job's own end, `uptime`, `/proc/pressure/cpu`; say in the
 bd note that no process list was read. Plumbing 2026-10-10: 69 s wall, canary gate 20/20; 4 quick polls were
-just enough (do real work between them). The first real run: 209 boards.
+just enough (do real work between them). The first real run: 209 boards, about 139 min at 4 boards at a time
+(launched 06:40, over by about 08:59 by the load averages). A running job's status line prints "running since
+<start>" and no progress count; a finished one prints only "yes (N boards)": no start, end or duration, so keep
+the start from a running line. Bare `--status` ends with "this month: N of 4 runs"; plumbing runs are listed
+and not counted. Recording an answer (pcb-t4e): the report's hidden_test gets the three keys by a direct Edit of
+the .json and the .md verdict line (verdict_rerun.py writes null and no code reads the field); champions.json
+changes only with the new champion's bar.
 Related: [[bash-permission-check]], [[sandbox-pid-namespaces]].
