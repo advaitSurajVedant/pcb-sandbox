@@ -47,14 +47,14 @@ Draft placement scorer (e6 material), informational, in no release:
   counts it as a T0 failure with T2 0, the re-run rule fixed before the rows counts it in either run, and a new
   T0 failure is never a gain. The rule stays as written. The cap (30 rounds, one segment per round) is the
   evaluator's (pcb-bmg; the reference's Horticulture row is the same error); how such rows count is the human's.
-- v21's cleanup has no routing run yet: it can pass the 300 s budget or, at its deadline, drop legal fallback
-  connections (NRC2016: v20 ends at 247 s; the cleanup took 39 s on an over-wide set). It calls eval's private code.
+- v21's cleanup has no routing run yet. Code read, effect not measured: when the fallback stops for time, it drops
+  legal connections on the named nets and runs 2 DRCs in the 25 s left; the evaluator kills the run at 300 s (step 1b).
 - v20's dev-v2 first run overlapped foreground batches; only the 13 changed boards are re-run (pcb-eur: no DRC JSON).
 - Placement: a P0 pass alone is not a legal placement (pad rule: the human's option at e6); the pad-box rule rejects
   18 human references KiCad passes. Grid floor: 10 of 35 boards get no placement, so gate 3 would be easy (pcb-tq4).
 - Clean ceiling unmeasured (2c-2). dev-v1 is saturated; 31 of 56 dev-v2 boards can never be clean (input errors).
 
-## Next (REVIEW c20261010-005157)
-- [referee] pcb-wfb step 3 (v20's verdict) once the re-run job has an exit code; else pcb-bmg (P1); later pcb-k9f.
-- [builder] pcb-3yu step 2 at GATE OPEN (re-run job ended): v20 and v21 by one command; rounds, by_deadline, wall time.
+## Next (PLAN c20261010-012331; the re-run job was still running at 01:23, no line changes status)
+- [builder] pcb-3yu step 1b, NO routing: the cleanup ends in a few DRC rounds and inside its deadline; 24-board time count.
+- [referee] pcb-wfb in progress: job has an exit code -> step 3 (v20's verdict); still running -> pcb-bmg. Then pcb-k9f.
 - [human] RFC pcb-tq4; torch; how an evaluator error row counts (after pcb-bmg's report); "both runs" reading.
