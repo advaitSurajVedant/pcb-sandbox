@@ -113,3 +113,14 @@ Checked 2026-10-07:
 - Two no-slot referee steps while a baseline job holds the slot: the freeze-path step goes first, the routing
   step second; neither may wait on the job. Builder idle with no line step due: a no-routing measurement on
   unseen pool boards (runs/builder/pl) beats an unplanned method step.
+- What tools/gpu-run needs committed (its lines 81-85, read 2026-10-10): the script at the last commit and no
+  change under eval/ or router/ since. runs/ is untracked, so a spec and plan under runs/referee/ need no commit:
+  a referee step can write the plan and launch it, as long as it edits nothing under eval/ first. A handoff or
+  playbook line "the plan must be committed" came from a step that also edited eval/jobs/aa_runs.py. Check which
+  file was edited before planning a launch one cycle late.
+- A scoring bead for scoreboard/tools/bar_pairing.py prereg must have three line starts, each once and in this
+  order: "PAIRING, fixed here", "RE-RUN RULE, fixed here", "Step 2 (this referee step" (lines 33-35). Text for a
+  launch step goes above PAIRING, or it ends up inside the pre-registered rule. Count them with jq after bd create.
+- Scoring a candidate takes about 3 referee steps and two jobs (first run about 1 h 45 min on dev-v2 plus dev,
+  then the re-run of changed boards); nobody routes beside either job. So order the routing work of other beads
+  (a placement draft run, a builder's control routes) before the launch or after the verdict, in the same PLAN.

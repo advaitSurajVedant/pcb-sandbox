@@ -31,7 +31,10 @@ seen. A tool-enforced order is the evidence; a promise in a handoff is not (pcb-
 - The re-run is a board-subset run: aa_runs.py plan runs take "boards" (run_suite --boards). Its summary has
   meta.subset, and publish.status alone calls it "informational (... board subset)"; never publish or pair it alone.
 - Verify a spec's file:line claim before building on it (the bead's "--boards at line 166" was run_suite.py's).
-  tools/gpu-run launches only committed eval/, so check the launch path one step early.
+  tools/gpu-run launches only committed eval/, so check the launch path one step early. A spec and plan under
+  runs/ are untracked and need no commit: with eval/ and router/ untouched, prereg, spec, plan, dry-run and the
+  bare launch fit in one step of about 19 calls (pcb-pfo, job e5-v21, 2026-10-10). Bare `tools/gpu-run --status`
+  lists names only; ask for the newest job by id to see its state.
 - An evaluator error row (flags ["error"], T0_integrity_ok true, null T1-T3, "legal-completion pruning did not
   converge" = more than MAX_PRUNE_ROUNDS 30, pcb-bmg) counts as T0 fail with T2 = 0 by the board rule, and it MOVES
   between boards from run to run: v20 had it on NRC2016_usb_sio in the first run (re-run: 0.8795 after 29 rounds)

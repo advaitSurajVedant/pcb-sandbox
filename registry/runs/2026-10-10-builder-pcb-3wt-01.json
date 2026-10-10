@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-10-builder-pcb-3wt-01",
+  "role": "builder",
+  "task": "pcb-3wt",
+  "hypothesis": "the connections placement-v3 still loses on place-v1 fall into a few named mechanisms; the biggest cluster is the target for the next placement block",
+  "commit": "builder step of cycle 20261010-023509-c1 (scripts/place_v3_losses.py, place_v3_losses_summary.py)",
+  "config": {"inputs": "stored v3 routes runs/builder/placement-v3/routed (fr-keepout v19 6263c98, 300 s, seed 0); control runs/builder/pl/routed (same commit, budget, seed)", "routing_now": "none (stored boards only)"},
+  "dataset": "data/manifests/place-v1.json, 7 boards with v3 T2 < 1 in compare_v3.tsv",
+  "seeds": [0],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 240, "gpu_h": 0},
+  "outputs": ["runs/builder/place-v3-losses/lost.jsonl", "runs/builder/place-v3-losses/summary.json", "runs/builder/place-v3-losses/boards.jsonl", "scripts/place_v3_losses.py", "scripts/place_v3_losses_summary.py"],
+  "informational_metrics": {"lost": 65, "classes": {"U": 33, "P": 26, "D": 6}, "mechanisms": {"m5": 40, "m2": 19, "m4": 6, "m1": 0, "m3": 0}, "connected_on_reference": "65 of 65"},
+  "status": "done"
+}
