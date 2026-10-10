@@ -1,6 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [place-v1 release material](place_v1_release_material.md) — make_place_v1 [--check]; suite sha 90f48f35; input_t3 = P0 DRC errors + parts split; pin-move test traps; edits by one script
+- [place-v1 release material](place_v1_release_material.md) — release RFC open (6 options; name = e6+p1 or e7); import_closure.py; make_place_v1 [--check]; sha 90f48f35; input_t3 parts split; pin-move traps
 - [grid first fit](grid_first_fit.md) — first fit 27/35 (26/34 kept), P0 fails 0; grid_fit_ff.py TAG OUT [BASE]; keep old spots before a rule edit; pinned pytest via pin.py
 - [load window from file times](load_window_file_times.md) — load_window.py (lstat only, write once, --check); board folder's newest file = candidate end, scoring in the gap
 - [loss breakdown fields](loss_breakdown_fields.md) — loss_breakdown.py; A/B by subtraction only; time-cap proxy remaining_s <= 77; error row at tiers.detail.error
