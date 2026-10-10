@@ -6,11 +6,11 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [prune-cap error row](prune_cap_error_row.md) — e5 "did not converge" = cap 30; e6 cap 200 (tiers() checked on 10 boards); tiers_rescore.py; case reference = build.materialize, not the manifest flag
 - [FR 2.5.0 check](fr250_reference_check.md) — plain 2.5.0 not better on dev-v2 e5 (fr250_e5.py); rules in docstring before rows; mean without error boards; CPU next to wall
 - [bar pairing + re-run](bar_pairing_rerun.md) — bar_pairing.py steps, then verdict_rerun.py --cfg/--expect/--check; v20 no/reject (2 error rows), v21 yes/promote pending hidden test (pcb-t4e); -win load-window run; first-run changes often don't repeat
-- [noise floor + bar files](noise_floor_files.md) — noise_e5.py then rows_e5.py; T0/clean via compare.board_value (error row: status ok, T0 fail, T2 0); 3-run bar has no champion_run
+- [noise floor + bar files](noise_floor_files.md) — A/A launch = runs/referee/e6-aa/make_plan.py (worktree at release commit); noise_e5.py then rows_e5.py; T0/clean via compare.board_value; 3-run bar has no champion_run
 - [place e2e scorer](place_e2e_scorer.md) — e6 draft; git-archive tree; clean ceiling 33/35; grid fits 25/35; list capped DRC types before a verdict; place_report.py
 - [place P0 calibration](place_p0_calibration.md) — 139 refs; own-frame pad box 59 pass not 61 (round pads at 45°); rerun whole suite before predicting; p0cal.py --tag, pin.py
 - [pcbench input errors](pcbench_input_errors.md) — 31/64 dev-v2 boards have fixed courtyard/mask errors (kept, never clean); matters for P0
-- [holdout plain commands](holdout_plain_commands.md) — every tools/holdout call bare; decision name has no "@" (promote-fr-keepout-v21); pgrep is blind
+- [holdout plain commands](holdout_plain_commands.md) — every tools/holdout call bare; decision name has no "@"; pgrep is blind; 209 boards ~139 min; finished line has no times; answer = direct Edit of the report
 - [audit scope](audit_scope_discipline.md) — audits: report from on-disk JSONs first, only named runs; e1-e3 via *.Cu bias fixed in e4
 - [width + wlt checks](width_and_wlt_checks.md) — e3 misses 0 mm tracks (e4 eval_track_width fixes); compare_reports --width; wlt = [W, L, T]
 - [few-board bootstrap floor](few_board_bootstrap_floor.md) — <=3 improved boards of 97 → cond 3 fails under e2; k=4 barely passes (v16, xu1): do a leave-one-out

@@ -131,8 +131,12 @@
    }
   }
  },
- "hidden_test": null,
- "hidden_test_note": "promote decision pending: run tools/holdout --need not-worse first (not run in this step)",
+ "hidden_test": {
+  "decision": "promote-fr-keepout-v21",
+  "need": "not-worse",
+  "answer": "yes"
+ },
+ "hidden_test_note": "answered yes 2026-10-10 (read 09:03:36), run promote-fr-keepout-v21-20261010-064018, 209 boards, candidate fr-keepout@v21 (f5d8428) against fr-keepout@v16 (20c48ec), an e5 run launched 43 min before e6 was accepted",
  "champions_json": "unchanged",
  "pairing": {
   "dev-v2": {

@@ -1,0 +1,186 @@
+"""joint-search v1 (pcb-aji): frozen fr-keepout v21 as state 0, then rip-up + route moves, keep only better states.
+
+CLI: python -m router.search <input.kicad_pcb> <output.kicad_pcb> <budget_s> <seed>
+Route move = router.fr_keepout.reroute.reroute (pass 2 of the frozen pipeline: existing copper becomes
+(type protect), Freerouting adds the missing routes, session imported into the unrouted base board), 1 round.
+Value of a state = (shorts, unconnected after the evaluator's prune loop, DRC errors before pruning); smaller wins.
+Not the scorer. Place moves are off. Nothing under router/fr_keepout/ is edited.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from eval import drc, geom, integrity, metrics, sexpr
+from router.fr_keepout import fallback, reroute
+
+MARGIN_S = 25.0        # kept at the end (copy, integrity check)
+VALUE_EST_S = 20.0     # value() of a state: DRC + prune rounds (re-estimated from the first one)
+MOVE_MIN_S = 90.0      # reroute needs >= 60 s (MIN_S) and gives Freerouting left-60: below this no move
+MOVE_MAX_S = 200.0
+PRUNE_ROUNDS = 30
+CROSS_BOX_MM = 2.0
+MAX_MOVES = 12
+
+
+def value(path: Path, inp: Path, work: Path, deadline: float) -> dict:
+    """Replay of the evaluator's prune loop (eval/metrics.py tiers), capped by rounds and `deadline`."""
+    t0 = time.monotonic()
+    tree = sexpr.parse_file(path)
+    metrics._normalize_uuids(tree)
+    floor, old = metrics.width_floor(inp), metrics.track_keys(sexpr.parse_file(inp))
+    first = None
+    legal = copy.deepcopy(tree)
+    rounds, deleted = 0, 0
+    cur = metrics._write(legal, work / "v0.kicad_pcb")
+    for ext in (".kicad_pro", ".kicad_dru"):
+        if inp.with_suffix(ext).exists():
+            shutil.copyfile(inp.with_suffix(ext), cur.with_suffix(ext))
+    r = drc.run(cur, rules_from=inp, severity_overrides=metrics.POLICY, return_report=True)
+    shorts = metrics.count_shorts(r["report"], metrics.item_nets(tree))[0]
+    while True:
+        own = metrics.own_checks(legal, floor, old)
+        bad = metrics._bad_uuids(r["report"]) | {o["uuid"] for o in own if o["uuid"]}
+        n_err, _ = metrics._error_count(r)
+        if first is None:
+            first = n_err + len(own)
+        cu = {geom.uuid_of(c) for c in geom.copper(legal)}
+        zones = {geom.uuid_of(z) for z in sexpr.children(legal, "zone")
+                 if any(sexpr.head(c) in geom.FILL_KINDS for c in z)}
+        bad_cu, bad_zones = bad & cu, bad & zones
+        if not bad_cu and not bad_zones:
+            break
+        if rounds >= PRUNE_ROUNDS or time.monotonic() > deadline:
+            break
+        rounds += 1
+        legal[:] = [c for c in legal if not (sexpr.head(c) in geom.COPPER_KINDS and geom.uuid_of(c) in bad_cu)]
+        for z in sexpr.children(legal, "zone"):
+            if geom.uuid_of(z) in bad_zones:
+                z[:] = [c for c in z if sexpr.head(c) not in geom.FILL_KINDS]
+        deleted += len(bad_cu)
+        p = metrics._write(legal, work / f"v{rounds}.kicad_pcb")
+        for ext in (".kicad_pro", ".kicad_dru"):
+            if inp.with_suffix(ext).exists():
+                shutil.copyfile(inp.with_suffix(ext), p.with_suffix(ext))
+        r = drc.run(p, rules_from=inp, severity_overrides=metrics.POLICY, return_report=True)
+    if rounds == 0 and r["unconnected"] < metrics.UNCONNECTED_CAP:
+        u = r["unconnected"]
+    else:
+        u = metrics.unconnected(legal, inp, work, "val")["unconnected"]
+    return {"v": (shorts, u, first), "shorts": shorts, "unconnected": u, "errors": first, "deleted": deleted,
+            "rounds": rounds, "report": r["report"], "tree": tree, "s": round(time.monotonic() - t0, 1)}
+
+
+def rip_sets(val: dict) -> list[list[str]]:
+    """Net sets, tried once each: the nets of the unconnected items; then those plus one crossing net, most
+    copper inside the unconnected items' boxes first."""
+    tree, rep = val["tree"], val["report"]
+    nets = metrics.item_nets(tree)
+    unc, boxes = [], []
+    for v in rep.get("unconnected_items") or []:
+        its = v.get("items") or []
+        ns = {nets.get(i.get("uuid"), "") for i in its} - {""}
+        unc += sorted(ns)
+        pts = [(i["pos"]["x"], i["pos"]["y"]) for i in its if isinstance(i.get("pos"), dict)]
+        if pts:
+            xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+            boxes.append((min(xs) - CROSS_BOX_MM, min(ys) - CROSS_BOX_MM,
+                          max(xs) + CROSS_BOX_MM, max(ys) + CROSS_BOX_MM))
+    base = sorted(set(unc))
+    if not base:
+        return []
+    count: dict[str, int] = {}
+    for c in geom.copper(tree):
+        n = nets.get(geom.uuid_of(c), "")
+        if not n or n in base:
+            continue
+        if any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for x, y in geom.copper_points(c) for b in boxes):
+            count[n] = count.get(n, 0) + 1
+    return [base] + [base + [n] for n, _ in sorted(count.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+
+def rip(src: Path, dst: Path, netset: list[str], inp: Path) -> int:
+    tree = sexpr.parse_file(src)
+    metrics._normalize_uuids(tree)
+    nets, fixed = metrics.item_nets(tree), fallback.copper_fps(inp)
+    s = set(netset)
+    before = len(tree)
+    tree[:] = [c for c in tree if not (sexpr.head(c) in geom.COPPER_KINDS and nets.get(geom.uuid_of(c)) in s
+                                       and fallback._fp(c) not in fixed)]
+    metrics._write(tree, dst)
+    for ext in (".kicad_pro", ".kicad_dru"):
+        if inp.with_suffix(ext).exists():
+            shutil.copyfile(inp.with_suffix(ext), dst.with_suffix(ext))
+    return before - len(tree)
+
+
+def search(inp, out, budget_s: float, seed: int = 0) -> dict:
+    t0 = time.monotonic()
+    inp, out = Path(inp).resolve(), Path(out).resolve()
+    wd = out.parent / "js-work"
+    if wd.exists():
+        shutil.rmtree(wd)
+    (wd / "s0").mkdir(parents=True)
+    log = out.with_name(out.stem + ".moves.jsonl")
+    log.write_text("")
+    s0 = wd / "s0" / "out.kicad_pcb"
+    p = subprocess.run([sys.executable, "-m", "router.fr_keepout", str(inp), str(s0), str(budget_s), str(seed)],
+                       capture_output=True, text=True)
+    info: dict = {"router": "joint-search", "version": 1, "budget_s": budget_s, "seed": seed, "moves": []}
+    if p.returncode != 0 or not s0.exists():
+        print(json.dumps({**info, "error": "state 0 failed", "stderr": p.stderr[-300:], "stdout": p.stdout[-300:]}))
+        sys.exit(2)
+    try:
+        info["state0"] = json.loads(p.stdout.strip().splitlines()[-1])
+    except Exception:
+        info["state0"] = {}
+    info["state0_s"] = round(time.monotonic() - t0, 1)
+    fw = wd / "s0" / "fr-work"
+    base_b, in_b = fw / "board.kicad_pcb", fw / "input.kicad_pcb"
+    end = t0 + budget_s - MARGIN_S
+    best_path, best_val = s0, None
+    can_move = base_b.exists() and in_b.exists()
+    vwork = wd / "val"
+    vwork.mkdir()
+    if end - time.monotonic() >= MOVE_MIN_S + VALUE_EST_S and can_move:
+        best_val = value(s0, inp, vwork, end)
+        info["state0_value"] = {k: best_val[k] for k in ("shorts", "unconnected", "errors", "deleted", "rounds", "s")}
+        est = max(VALUE_EST_S, 1.5 * best_val["s"])
+        sets = rip_sets(best_val) if best_val["unconnected"] > 0 else []
+        info["sets_planned"] = len(sets)
+        for k, ns in enumerate(sets[:MAX_MOVES]):
+            left = end - time.monotonic() - est
+            if left < MOVE_MIN_S:
+                break
+            tm = time.monotonic()
+            mw = wd / f"m{k}"
+            mw.mkdir()
+            start = mw / "state.kicad_pcb"
+            n_rip = rip(best_path, start, ns, inp)
+            rr = reroute.reroute(start, base_b, in_b, inp, mw, [], min(MOVE_MAX_S, left), True, rounds=1)
+            nv = value(start, inp, mw, end)
+            kept = bool(nv["v"] < best_val["v"] and nv["shorts"] == 0 and integrity.compare(inp, start)["ok"])
+            rec = {"move": k, "nets": ns[:12], "n_nets": len(ns), "ripped": n_rip, "s": round(time.monotonic() - tm, 1),
+                   "before": list(best_val["v"]), "after": list(nv["v"]), "kept": kept,
+                   "reroute": {x: rr.get(x) for x in ("skipped", "stopped", "after")}}
+            with open(log, "a") as f:
+                f.write(json.dumps(rec) + "\n")
+            info["moves"].append({x: rec[x] for x in ("move", "s", "before", "after", "kept")})
+            if kept:
+                best_path, best_val = start, nv
+    shutil.copyfile(best_path, out)
+    for src in (best_path, s0):
+        if src.with_suffix(".kicad_pro").exists():
+            shutil.copyfile(src.with_suffix(".kicad_pro"), out.with_suffix(".kicad_pro"))
+            break
+    out.with_suffix(".kicad_prl").unlink(missing_ok=True)
+    info["kept_moves"] = sum(1 for m in info["moves"] if m["kept"])
+    info["final_is_state0"] = best_path == s0
+    info["final_unconnected"] = best_val["unconnected"] if best_val else None
+    info["total_s"] = round(time.monotonic() - t0, 2)
+    return info
