@@ -6,8 +6,8 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 released (RELEASES e5 716d345, pcb-x8c) -> e5 floor (pcb-2mc deferred to about 20:50: job e5-aa-j1-20261009-154227 still running at 19:05, exit about 19:40; then j2, about 2 h) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
-| placement | exploring | gate 1: 0 of 3 steps counted (1 pending: pcb-g6o step 1 counts at placement-v1's Referee result) | 0 | none (builder, informational: placer v1 passes its own P0 check on 35 of 35) | builder: pcb-g6o step 2 (route the 35 placed boards with v19, register placement@v1, scoring task); before the routing job the referee's eval P0 on the 35 placed boards (the placer uses the board-frame pad box, the scorer the own-frame box: ADR-0007 amendment 1); scorer pcb-n03: round-pad fixture, then step 2 (end-to-end score); pcb-bqd deferred behind the block; freeze pcb-6wn deferred until fr-keepout is frozen |
+| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; A/A job 1 exit 0 (19:40) -> job e5-aa-j2 (referee launches it under pcb-n03 item (0): 2 v16 dev-v1 runs, Freerouting on both suites, and v20 on dev-v2 and dev-v1 as its last runs, about 3.5 h) -> e5 floors and v16 rows (pcb-2mc steps 3-4) -> v20's verdict (pcb-wfb step 2, no job of its own) -> hidden test -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
+| placement | exploring | gate 1: 0 of 3 steps counted (1 pending: pcb-g6o step 1 counts at placement-v1's Referee result) | 0 | none (builder, informational: placer v1 passes its own P0 check on 35 of 35) | builder: pcb-g6o step 2 (2nd of the block): the Referee's P0 check on the 35 placed boards first, fix to 35 of 35, then route with v19 in foreground batches, register placement@v1, create the scoring task; referee: pcb-n03 step 2a (round-pad fixture, end-to-end score code), then 2b (grid packing) and 2c (run: human, grid, placement-v1 = the gate 1 verdict); data: pcb-bqd open (min 3 free parts, 4 reserve boards) after pcb-g6o; freeze pcb-6wn deferred until fr-keepout is frozen |
 | joint-search | queued | - | 0 | none | rip-up and route moves on a dev suite first; place moves after placement gate 1 |
 | predictor | queued | - | 0 | none | GPU check pcb-h0g deferred: torch not in pyproject.toml yet (human, run.sh) |
 | own-router | queued | gate 1: 0 of 3 steps | 0 | none | only if the inner router is the bottleneck; pcb-73y deferred |
@@ -52,6 +52,10 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   mean T2 on the current dev suite falls by more than the floor below the parked score, or place-v1 boards fail
   for routing reasons. pcb-qnx, pcb-dp5, pcb-h9a deferred ("Not now: tuning fr-keepout for small gains").
   pcb-jga closed: VERSION = e5 made e4 rows informational.
+- PLAN c20261009-193814: no status change (nothing scored; no floor published). A/A job 1 exited 0 at 19:40 (v16
+  x3 on dev-v2, x1 on dev-v1). Job 2 carries v20 (f1ef758) on dev-v2 and dev-v1 as its last two runs (job2.json
+  takes a spec and a router commit per run), so pcb-wfb needs no job of its own: the referee slot is the critical
+  path to the freeze (floors -> v20 verdict -> hidden test -> pcb-14j). The dev-v2 floor needs only job 1's runs.
 - REVIEW c20261009-183703: no version scored, counts unchanged, no floor: A/A job e5-aa-j1-20261009-154227 still
   running at 19:05 (heartbeat fresh); the referee deferred pcb-2mc to about 20:50. v20's e5 score (pcb-wfb) waits.
 - REVIEW c20261009-114909: no version scored, counts unchanged. e5 released: eval/RELEASES e5 = 716d345 (approved
@@ -109,6 +113,13 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   are unique and nonzero (c6x pool dup == 0, not zero_uuid.json): the pinned v19 commit uses the e4 import-ses.
 - PLAN c20261009-112506: no status change (nothing scored). pcb-512 step 2 also checks that free parts lie wholly
   outside the outline; one gpu-run routing job, polled in step 3. pcb-g6o (block of 2) follows pcb-512.
+- PLAN c20261009-193814: no status change (nothing scored). Block step 2 = pcb-g6o step 2, with one absolute rule:
+  nothing is routed or registered until the Referee's P0 check (python -m eval.placement) passes on all 35 placed
+  boards. Fix named in the spec for a pad-box fail: the board-frame box around the own-frame pad box's corners
+  (legal under both ADR-0007 readings). Routing runs in foreground batches of 8: route_refs.py is hardwired to the
+  references, and a script written in a step cannot launch as a job in that step. Referee pcb-n03 split: 2a score
+  code, 2b grid packing, 2c the run with placement-v1's gate 1 verdict. After the block the builder has no
+  fr-keepout step left (freeze pending), so it goes on with data (pcb-bqd) and placement.
 - PLAN c20261009-183703: no status change on any line (nothing scored since the review; no floor: A/A job 1 still
   running at 18:38). Placement's block of 2 starts: pcb-g6o step 1, spec rewritten (legalizer before global
   placement, since P0 legality is gate 1; fallback if the global step is not done by turn 35; 35 boards). These 2

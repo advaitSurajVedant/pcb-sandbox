@@ -48,3 +48,7 @@ Checked 2026-10-07:
 
 **Why:** these decided what the first M1 specs could ask for without RFCs.
 **How to apply:** re-check them before specs that depend on KiCad version, zone fills or data hosts. See [[planning-rules]].
+- 2026-10-09: eval/jobs/aa_runs.py job files (runs/referee/e5-aa/job*.json) take a spec and a router_commit per run, so a
+  pending candidate (v20) can ride in the A/A job instead of a job of its own; put its runs last. Planned at PLAN
+  c193814, dry run not yet seen: confirm at REVIEW before reusing. router/place/route_refs.py is hardwired to the
+  references in runs/builder/pl. `python -m eval.placement INPUT PLACED FIXED.json` prints the P0 verdict of one board.

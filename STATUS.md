@@ -11,10 +11,10 @@ check passes 35 of 35, slowest 2.6 s. Not yet checked by the Referee's scorer, n
 ADR-0007 amendment 1 (lead reading for the draft scorer; the human confirms it at its release): the own-frame
 pad box stays as written (59 of 139 references pass, not the 61 I expected); the box cut to the board frame
 (61) is not taken and goes to the human as an option in the release request.
-A/A job e5-aa-j1-20261009-154227 (v16 x3 dev-v2 + dev-v1): running at 19:05, exit about 19:40; pcb-2mc deferred
-to about 20:50. Champion: fr-keepout v16 (20c48ec). Candidate v20 (f1ef758, vias-only stitch batch) needs an e5
-score with rule A (pcb-wfb), then the hidden test (harness pcb-0te done, 0 of 4 monthly runs used).
-Method lines (methods.md; no change at REVIEW c183703: nothing scored, no noise floor yet): fr-keepout active,
+A/A job e5-aa-j1-20261009-154227 (v16 x3 dev-v2 + dev-v1): exit 0 at 19:40, nothing published yet. Job 2 (PLAN
+c193814) also carries candidate v20 (f1ef758, vias-only stitch batch) on dev-v2 and dev-v1, so pcb-wfb needs no
+job of its own; then rule A and the hidden test (0 of 4 monthly runs used). Champion: fr-keepout v16 (20c48ec).
+Method lines (methods.md; no change at PLAN c193814: nothing scored, no noise floor yet): fr-keepout active,
 frozen after pcb-wfb and pcb-14j; placement exploring (gate 1: 0 of 3 counted, 1 step pending); 3 lines queued.
 
 ## Results (referee)
@@ -41,7 +41,7 @@ e2 (reference only): Freerouting 2.4.1 dev-v1 mean T2 .9833, clean .897; smoke-v
   Referee's frozen-router re-check can only drop more. Reserve: 5 references (4 projects), never routed.
 - The pad-box rule as written rejects 18 human references that KiCad passes (3 by under 0.1 mm2); the scorer's
   release request must show that count and the cut-box option. No reference exercises the keep-out rule.
-- No e5 counting row yet (pcb-2mc first; its two jobs take about 4 h and 2 h). torch missing (pcb-h0g waits).
+- No e5 counting row yet (job 2 runs about 3.5 h; the referee's one job slot is the path to the freeze). torch missing.
   main-tree eval/ differs from e5 (aa_runs, placement.py): countable runs only from release worktrees.
 - Quick runs (200 s) don't compare with dev scores (300 s). T3 counts input errors too (metrics.py reports
   input_errors but doesn't subtract them); a track under the board minimum counts twice in T3 (e4 limit).
@@ -50,11 +50,11 @@ e2 (reference only): Freerouting 2.4.1 dev-v1 mean T2 .9833, clean .897; smoke-v
 - Cost (1 day): $93 (lead 38.9, referee 38.7); referee steps run long (52 turns for 1b). DRC uses stored zone
   fills (no refill). bms-c1 uses 263-273 of 300 s. A 2nd gpu-run job per role exits 75.
 
-## Next (REVIEW c20261009-183703: for the next PLAN; method lines unchanged, nothing scored, no floor)
-- [builder] pcb-g6o step 2 (2nd of the placement block): first eval P0 on its 35 placed boards and fix any fail,
-  then route them with v19 (6263c98) as one gpu-run job, register placement@v1, create the scoring task.
-- [referee] poll j1 first (exited: pcb-2mc step 2, launch j2). pcb-n03: round-pad fixture, then step 2 (score).
-- Then: pcb-2mc publish (e5 floor, v16 rows), pcb-wfb (v20, rule A, then the hidden test), pcb-14j, pcb-nig.
-- PLAN also: undefer pcb-bqd with a minimum of free parts; a v19 routing job for the 5 reserve references.
-- Lead: after pcb-wfb and pcb-14j publish, park fr-keepout (frozen), placement active; then open pcb-6wn.
-- [human] add torch to pyproject.toml (run.sh) so the GPU check pcb-h0g can run.
+## Next (PLAN c20261009-193814; method lines unchanged, nothing scored, no floor)
+- [builder] pcb-g6o step 2 (P0, 2nd of the placement block): the Referee's P0 check on its 35 placed boards
+  first, fix to 35 of 35, route with v19 (6263c98) in foreground batches, register placement@v1, scoring task.
+- [referee] pcb-n03: (0) launch e5-aa-j2 with v20 as its last two runs (about 3.5 h), then step 2a: round-pad
+  fixture and the end-to-end score code (one board, suite runner, 2 real boards). Later: 2b grid, 2c the run.
+- [builder, after pcb-g6o] pcb-bqd (P1, data): drop usb_hub, min 3 free parts, 4 reserve boards (35 to 39).
+- When j2 exits: pcb-2mc steps 3-4 (floors, v16 rows), pcb-wfb step 2 (v20 verdict, hidden test), pcb-14j.
+- Lead: park fr-keepout (frozen) after pcb-wfb and pcb-14j, then pcb-6wn. [human] torch in pyproject.toml (pcb-h0g).
