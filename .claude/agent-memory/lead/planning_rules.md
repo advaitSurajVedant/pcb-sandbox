@@ -112,6 +112,10 @@ metadata:
   In every REVIEW of a builder close, run `rg -n "import pcbnew|/usr/bin/python3" router/`: v17 (pcb-bi3) shipped
   gridroute.py with direct pcbnew + system numpy, I missed it in REVIEW c40 and caught it in PLAN c41 (RFC pcb-7sc,
   promote held). Open-ended specs ("or a small grid A*") need "pcbnew only via eval.kicad_py" spelled out.
+  SUPERSEDED IN PART 2026-10-08 (RFC pcb-7sc accepted, ADR-0002 last bullet): router/ may run pcbnew in a
+  /usr/bin/python3 subprocess if the script refuses any pcbnew version other than 9.0.8. So the REVIEW grep now
+  checks two things: no `import pcbnew` in the router's own process, and a `pcbnew.Version()` refusal in each
+  script (c202419: router/place/pcb_ops.py and make_input.py have both). Read the ADR before flagging.
 - Bulk data jobs in scripts/ can't use tools/gpu-run, and the 90-min step timeout kills a session with no
   handoff and no token record. Specs must say: batches under 10 min, append results as you go, a per-item timeout,
   and run each batch in the FOREGROUND (one per call). In cycle 202501-c1 the builder started batches 2-9 with &
@@ -324,3 +328,8 @@ metadata:
 - Confirm a cause in PLAN on one board from the code and the run files, say in the spec that only that board is
   confirmed, and make the other boards the builder's first check, with "name the mechanism before fixing" if
   one differs (c202419: per-side occupancy grid in placer.py; IGN01A sides read from the placed board).
+- A fix that changes most boards (c202419, pcb-6ba: 34 of 35 placed files differ from v1's; I first wrote "every
+  placement changed" in 3 files from the fix's description, then measured it with diff -rq) but is verified
+  on the target boards only leaves the rest unmeasured. Count the changed outputs before writing a number. Say in the spec who measures the others (here the
+  Referee run 2c) and list the unmeasured count in STATUS Risks; a builder T3 label ("routing quality") without
+  a breakdown by kind is a guess, like any cause in a handoff.

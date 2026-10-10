@@ -35,6 +35,8 @@ Checked 2026-10-07:
   job no longer blocks a referee launch, but one role's jobs still go one after another (order a launch after
   the previous job's exit_code). Roles pin CPUs: referee 0-7,16-23, builder 8-15,24-31; a referee's foreground
   work during its own A/A job goes on the builder's CPUs (taskset), since steps in a cycle run one at a time.
+  My note c202419 said the reverse (referee check on 0-7,16-23 while job j2 was pinned there); the referee
+  measured the load and used 8-15,24-31. Never name a CPU group in a note without checking which job is on it.
 - Job sizes (e5): fr-keepout v16 on dev-v2 (56 real boards, 300 s cap) 73.5 min wall per run; dev-v1 16 min.
 - A board copied without its .kicad_pro loses its design rules (pcb-ivc: 553 connections lost at harvest).
   Every spec that copies or freezes boards lists the .kicad_pro next to each .kicad_pcb.
