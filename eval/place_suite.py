@@ -1,0 +1,234 @@
+"""The end-to-end score (eval.e2e) over a placement suite manifest. e6 draft: informational until its release.
+
+  human baseline (the reference placement, routed by the pinned inner router):
+    uv run python -m eval.place_suite human-place-v1 --source reference --jobs 4 --cpus 8-15,24-31
+  a candidate placer, run from a git archive of its commit:
+    uv run python -m eval.place_suite placement@v1 --source placer --commit <sha> --jobs 4 --cpus 8-15,24-31 \
+        --cmd "uv run python -m router.place.placer INPUT.kicad_pcb FIXED.json OUT.kicad_pcb --budget-s 300"
+
+Boards: <root>/<id>/{input.kicad_pcb, input.kicad_pro, fixed.json, reference.kicad_pcb, reference.kicad_pro}, ids
+from the manifest (default data/manifests/place-v1.json, root data/boards/placement). A board with no free part is
+skipped and listed. Placer source: INPUT.kicad_pcb, FIXED.json and OUT.kicad_pcb in --cmd are replaced by copies in
+the board's work directory; the command runs in the tree of --commit (eval.e2e.tree) under a wall cap; a placer
+that exits non-zero, hits the cap or writes no board is a P0 failure.
+Rows: runs/eval/<run id>/<suite>/rows.jsonl, one line per board; a board that has a row is skipped, so a rerun
+resumes (meta.json must match: same source, commit, command and inner-router pin). Work files, the routed board and
+the KiCad DRC JSONs: runs/eval/<run id>/<suite>/<board>/. Prints one JSON summary line.
+--jobs N scores N boards at a time; --cpus pins the run, and with N > 1 each worker gets its own physical cores.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import queue
+import shlex
+import shutil
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from . import e2e
+
+ROOT = e2e.ROOT
+OUT = ROOT / "runs" / "eval"
+MANIFEST = ROOT / "data" / "manifests" / "place-v1.json"
+BOARDS = ROOT / "data" / "boards" / "placement"
+PLACER_CAP_S = 300.0  # docs/PCB_END_TO_END.md section 2: a placer followed by the router gets 300 s each
+TOKENS = {"INPUT.kicad_pcb": "input", "FIXED.json": "fixed", "OUT.kicad_pcb": "output",
+          "{input}": "input", "{fixed}": "fixed", "{output}": "output"}
+
+
+def parse_cpus(text: str | None) -> list[int]:
+    out: set[int] = set()
+    for part in (text or "").split(","):
+        if "-" in part:
+            a, b = part.split("-")
+            out.update(range(int(a), int(b) + 1))
+        elif part.strip():
+            out.add(int(part))
+    return sorted(out)
+
+
+def cpu_groups(cpus: list[int], n: int, siblings=None) -> list[set[int]]:
+    """Split cpus into n groups of whole physical cores (hyperthreads of a core stay together)."""
+    def default(c: int) -> str:
+        try:
+            return Path(f"/sys/devices/system/cpu/cpu{c}/topology/thread_siblings_list").read_text().strip()
+        except OSError:
+            return str(c)
+
+    cores: dict[str, list[int]] = {}
+    for c in cpus:
+        cores.setdefault((siblings or default)(c), []).append(c)
+    order = sorted(cores.values(), key=min)
+    n = max(1, min(n, len(order)))
+    groups: list[set[int]] = [set() for _ in range(n)]
+    for i, core in enumerate(order):
+        groups[i * n // len(order)].update(core)
+    return groups
+
+
+def place(src: Path, work: Path, tree_dir: Path, template: list[str], cap_s: float) -> dict:
+    """Run the placer command on copies of the board's input and fixed.json.
+    {"status": "ok" | "exit N" | "timeout" | "no board", "wall_s", "placed": Path or None}."""
+    pdir = work / "place"
+    shutil.rmtree(pdir, ignore_errors=True)
+    pdir.mkdir(parents=True)
+    paths = {"input": e2e.copy_board(src / "input.kicad_pcb", pdir / "input.kicad_pcb"),
+             "fixed": pdir / "fixed.json", "output": pdir / "placed.kicad_pcb"}
+    shutil.copyfile(src / "fixed.json", paths["fixed"])
+    cmd = [str(paths[TOKENS[a]]) if a in TOKENS else a for a in template]
+    status, wall = e2e.run_command(cmd, tree_dir, cap_s, pdir / "placer.log")
+    out = paths["output"]
+    if status == "ok" and not out.is_file():
+        status = "no board"
+    if status == "ok":
+        for ext in e2e.PROJECT_EXTS:  # a placer writes the board; the rules stay the input's
+            if paths["input"].with_suffix(ext).exists() and not out.with_suffix(ext).exists():
+                shutil.copyfile(paths["input"].with_suffix(ext), out.with_suffix(ext))
+    return {"status": status, "wall_s": round(wall, 3), "placed": out if status == "ok" else None}
+
+
+def sha256(path) -> str | None:
+    p = Path(path)
+    return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+
+
+def one_board(bid: str, cfg: dict, score_fn=None, place_fn=None) -> dict:
+    src, work = Path(cfg["boards_root"]) / bid, Path(cfg["out"]) / bid
+    work.mkdir(parents=True, exist_ok=True)
+    row: dict = {"board": bid, "source": cfg["source"], "placer": None}
+    void = None
+    if cfg["source"] == "reference":
+        placed = src / "reference.kicad_pcb"
+    else:
+        tree_dir = Path(cfg["placer_tree"]) if cfg["placer_tree"] else None
+        pl = (place_fn or place)(src, work, tree_dir, cfg["cmd"], cfg["placer_cap_s"])
+        placed = pl["placed"]
+        row["placer"] = {"status": pl["status"], "wall_s": pl["wall_s"]}
+        void = None if placed else f"placer {pl['status']}"
+    try:
+        row.update((score_fn or e2e.score)(src / "input.kicad_pcb", src / "fixed.json", placed, work,
+                                           pin=cfg["pin"], void_reason=void))
+    except Exception as e:  # noqa: BLE001  a scorer error is a row, not a lost run; it never counts as a pass
+        row.update({"P0_ok": False, "P0_reasons": [f"scorer error: {type(e).__name__}: {e}"[:300]], "router": None,
+                    "tiers": e2e.void_tiers(["error", "T0"], None, error=f"{type(e).__name__}: {e}"[:300]),
+                    "scorer_error": True})
+    row["sha256"] = {"input": sha256(src / "input.kicad_pcb"), "placed": sha256(placed) if placed else None,
+                     "routed": sha256(work / "routed.kicad_pcb")}
+    return row
+
+
+def summarize(rows: list[dict]) -> dict:
+    n = len(rows)
+    t = [r["tiers"] for r in rows]
+    return {"n": n, "P0_fails": sum(not r["P0_ok"] for r in rows),
+            "T0_fails": sum(x["T0_integrity_ok"] is not True for x in t),
+            "T1_above_0": sum((x["T1_shorts"] or 0) > 0 for x in t),
+            "mean_T2": round(sum((x["T2_legal_completion"] or 0.0) for x in t) / n, 6) if n else None,
+            "clean": sum(bool(r["P0_ok"] and x["clean_pass"]) for r, x in zip(rows, t)),
+            "router_failed": sorted(r["board"] for r in rows if r["P0_ok"] and (r.get("router") or {}).get("status") != "ok"),
+            "censored": sorted(r["board"] for r in rows if (r.get("router") or {}).get("status") == "timeout"),
+            "scorer_errors": sorted(r["board"] for r in rows if r.get("scorer_error"))}
+
+
+def read_rows(path: Path) -> list[dict]:
+    return [json.loads(ln) for ln in path.read_text().splitlines() if ln.strip()] if path.exists() else []
+
+
+def run(run_id: str, source: str, manifest=MANIFEST, boards_root=BOARDS, commit: str | None = None,
+        cmd: list[str] | None = None, placer_cap_s: float = PLACER_CAP_S, pin: dict | None = None, boards=None,
+        jobs: int = 1, cpus: list[int] | None = None, out_root=None, score_fn=None, place_fn=None) -> dict:
+    man = json.loads(Path(manifest).read_text())
+    suite = man.get("name") or Path(manifest).stem
+    free = {b["id"]: b.get("free") for b in man.get("boards", [])}
+    ids = [b for b in man["ids"] if boards is None or b in boards]
+    unknown = sorted(set(boards or []) - set(man["ids"]))
+    if unknown:
+        raise ValueError(f"boards not in {suite}: {unknown}")
+    skipped = [b for b in ids if free.get(b) == 0]  # nothing to place
+    ids = [b for b in ids if b not in skipped]
+    if source not in ("reference", "placer") or (source == "placer" and not (commit and cmd)):
+        raise ValueError("source is reference, or placer with a commit and a command")
+    pin = {**e2e.INNER_ROUTER, **(pin or {})}
+    out = Path(out_root or OUT) / run_id / suite
+    out.mkdir(parents=True, exist_ok=True)
+    key = {"suite": suite, "manifest_sha256": sha256(manifest), "source": source, "commit": commit, "cmd": cmd,
+           "placer_cap_s": placer_cap_s if source == "placer" else None,
+           "inner_router": {k: pin[k] for k in e2e.PIN_KEYS}, "scorer": e2e.SCORER}
+    meta_p, rows_p = out / "meta.json", out / "rows.jsonl"
+    if meta_p.exists():
+        old = json.loads(meta_p.read_text())["key"]
+        if old != json.loads(json.dumps(key)):
+            raise ValueError(f"{meta_p} is another run (source, commit, command, pin or manifest differ): new id needed")
+    else:
+        meta_p.write_text(json.dumps({"key": key, "id": run_id, "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                                      "cpus": cpus, "jobs": jobs}, indent=1))
+    done = {r["board"] for r in read_rows(rows_p)}
+    todo = [b for b in ids if b not in done]
+    cfg = {"source": source, "boards_root": str(boards_root), "out": str(out), "pin": pin, "cmd": cmd,
+           "placer_cap_s": placer_cap_s, "placer_tree": None}
+    if cpus:
+        os.sched_setaffinity(0, set(cpus) & os.sched_getaffinity(0) or os.sched_getaffinity(0))
+    if todo and source == "placer" and place_fn is None:
+        assert commit is not None
+        d = e2e.tree(commit)
+        e2e.warm_tree(d)
+        cfg["placer_tree"] = str(d)
+    if todo and score_fn is None:  # build and warm the router's tree before any board's clock starts
+        e2e.warm_tree(e2e.tree(pin["commit"], pin.get("eval_commit")))
+    lock = threading.Lock()
+    groups: queue.Queue = queue.Queue()
+    for g in (cpu_groups(sorted(os.sched_getaffinity(0)), jobs) if cpus and jobs > 1 else []):
+        groups.put(g)
+
+    def init():  # a thread's affinity is its own on Linux; the commands it starts inherit it
+        if not groups.empty():
+            os.sched_setaffinity(0, groups.get())
+
+    def work(bid: str):
+        row = one_board(bid, cfg, score_fn, place_fn)
+        row["affinity"] = sorted(os.sched_getaffinity(0))
+        row["load"] = [round(x, 2) for x in os.getloadavg()]
+        with lock, open(rows_p, "a") as f:
+            f.write(json.dumps(row) + "\n")
+
+    with ThreadPoolExecutor(max_workers=max(1, jobs), initializer=init) as ex:
+        list(ex.map(work, todo))
+    rows = [r for r in read_rows(rows_p) if r["board"] in ids]
+    summary = {"id": run_id, "suite": suite, "source": source, **summarize(rows), "scored_now": len(todo),
+               "skipped_no_free_part": skipped, "rows": str(rows_p.relative_to(ROOT)) if rows_p.is_relative_to(ROOT)
+               else str(rows_p)}
+    (out / "summary.json").write_text(json.dumps(summary, indent=1))
+    return summary
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="End-to-end score over a placement suite (e6 draft, informational).")
+    ap.add_argument("run_id", help="runs/eval/<run_id>/<suite>/")
+    ap.add_argument("--source", choices=("reference", "placer"), required=True)
+    ap.add_argument("--manifest", default=str(MANIFEST))
+    ap.add_argument("--boards-root", default=str(BOARDS))
+    ap.add_argument("--commit", help="placer source: the commit whose tree runs --cmd")
+    ap.add_argument("--cmd", help="placer command with INPUT.kicad_pcb FIXED.json OUT.kicad_pcb")
+    ap.add_argument("--placer-cap-s", type=float, default=PLACER_CAP_S)
+    ap.add_argument("--router-commit", default=e2e.INNER_ROUTER["commit"])
+    ap.add_argument("--eval-commit", default=e2e.INNER_ROUTER["eval_commit"])
+    ap.add_argument("--budget-s", type=float, default=e2e.INNER_ROUTER["budget_s"])
+    ap.add_argument("--seed", type=int, default=e2e.INNER_ROUTER["seed"])
+    ap.add_argument("--boards", help="comma-separated board ids (default: the whole manifest)")
+    ap.add_argument("--jobs", type=int, default=1)
+    ap.add_argument("--cpus", help="e.g. 8-15,24-31")
+    a = ap.parse_args(argv)
+    pin = e2e.pin(a.router_commit, a.eval_commit, a.budget_s, a.seed)
+    s = run(a.run_id, a.source, a.manifest, a.boards_root, a.commit, shlex.split(a.cmd) if a.cmd else None,
+            a.placer_cap_s, pin, a.boards.split(",") if a.boards else None, a.jobs, parse_cpus(a.cpus) or None)
+    print(json.dumps(s))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
