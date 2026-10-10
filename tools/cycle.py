@@ -6,9 +6,9 @@ list-price budget cap. Afterwards the driver undoes any commits the agent made (
 restores ignore rules, reverts every change outside the role's write area (logged to
 registry/incidents.jsonl), appends token use to registry/tokens.jsonl, and commits the step. On a plan
 usage limit it sleeps until the reset time it can parse (or --limit-wait-min) and retries the step.
-Before each cycle, while a tools/gpu-run job runs, no builder or referee task is ready and program.md,
-eval/VERSION and comms/rfc/ are unchanged since the last cycle commit, it polls every 60 s for up to
---job-wait-min (logged as "job-wait <id> <minutes>"); --no-job-wait turns this off.
+Before each cycle, while a tools/gpu-run or tools/holdout job runs, no builder or referee task is ready and
+program.md, eval/VERSION and comms/rfc/ are unchanged since the last cycle commit, it polls every 60 s for up
+to --job-wait-min (logged as "job-wait <id> <minutes>"); --no-job-wait turns this off.
 
 After the plan it checks the cycle's health (failed or capped steps, incidents, tools/selftest.py,
 progress). If anything is wrong the supervisor role runs, writes comms/ops/, and decides: continue,
@@ -254,7 +254,8 @@ def job_owner(path, t0):
 
 
 def live_job():
-    """Id of a detached tools/gpu-run job that is still running (live pid, no exit_code), or None."""
+    """Id of a detached tools/gpu-run or tools/holdout job that is still running (live pid, no exit_code), or None.
+    tools/holdout keeps its job in its private state and writes only pid and exit_code under runs/jobs."""
     for d in sorted((ROOT / "runs/jobs").glob("*/")):
         try:
             pid = int((d / "pid").read_text().strip())
@@ -307,7 +308,7 @@ def inputs_changed():
 
 
 def job_wait(args):
-    """While a gpu-run job is live, no builder or referee task is ready and no human input changed, poll every
+    """While a gpu-run or holdout job is live, no builder or referee task is ready and no human input changed, poll every
     60 s for up to --job-wait-min instead of running a cycle that can only note the job is still running.
     Returns (job id, minutes waited), or None when it didn't wait."""
     job, t0 = None, time.time()
@@ -679,8 +680,8 @@ def main(argv=None):
     ap.add_argument("--no-supervise", action="store_true", help="skip the health check and supervisor step")
     ap.add_argument("--supervise", metavar="PROBLEM", help="only run the supervisor on this problem text")
     ap.add_argument("--job-wait-min", type=int, default=180,
-                    help="max minutes to wait before a cycle while a gpu-run job runs and no task is ready")
-    ap.add_argument("--no-job-wait", action="store_true", help="never wait for a running gpu-run job")
+                    help="max minutes to wait before a cycle while a gpu-run or holdout job runs and no task is ready")
+    ap.add_argument("--no-job-wait", action="store_true", help="never wait for a running gpu-run or holdout job")
     args = ap.parse_args(argv)
     plan = [s.strip() for s in args.plan.split(",") if s.strip()]
     if args.task and (len(plan) != 1 or plan[0].startswith("lead")):

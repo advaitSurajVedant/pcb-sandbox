@@ -14,7 +14,7 @@
 # one word:
 #   --need better      yes if x >= y + 0.005 and k <= m   (a line's gate 3)
 #   --need not-worse   yes if x >= y - 0.005 and k <= m   (before a promotion)
-# Everything else stays in ~/.local/state/pcb/holdout/, outside the repository and denied to agents.
+# Everything else stays in ~/.local/state/pcb/holdout/ (denied to agents); runs/jobs/<id>/ gets only pid and exit_code.
 # usage: tools/holdout plumbing <name> --need better|not-worse python3 eval/<script>.py [args...]
 #          the same on 3 small dev-pool boards (the hidden test isn't even visible), with the output shown. First.
 #        tools/holdout run <decision> --need better|not-worse python3 eval/<script>.py [args...]
@@ -196,10 +196,17 @@ if [[ "$mode" == plumbing ]]; then
   [[ -d "$DATA/holdout" ]] && sb+=(--tmpfs "$DATA/holdout")
 fi
 log="-"; [[ "$mode" == run ]] && log="$PRIV/log.tsv"
+# The cycle driver's job-wait (tools/cycle.py live_job) looks in runs/jobs, where tools/gpu-run keeps its jobs: this
+# job's pid and exit_code go there too, nothing else. The folder is made here (never one that exists, or a link), and
+# the exit_code is written after the answer, so a driver that stops waiting finds the answer.
+pub="$ROOT/runs/jobs/$id"
+mkdir -p "$ROOT/runs/jobs" 2> /dev/null && mkdir "$pub" 2> /dev/null || pub=""
 cd "$ROOT"
 PCB_HOLDOUT="$boards" PCB_HOLDOUT_OUT="$dir/work" TMPDIR="$dir/work/tmp" UV_OFFLINE=1 setsid nohup bash -c \
-  '"${@:4}" > "$0/out.log" 2> "$0/err.log" < /dev/null; echo $? > "$0/exit_code"; python3 "$0/verdict.py" "$0" "$2" "$3"' \
-  "$dir" unused "$MARGIN" "$log" "${sb[@]}" -- "$@" > /dev/null 2>&1 < /dev/null 9>&- &
+  '"${@:4}" > "$0/out.log" 2> "$0/err.log" < /dev/null; rc=$?; echo "$rc" > "$0/exit_code"
+   python3 "$0/verdict.py" "$0" "$2" "$3"; [[ -z "$1" || -L "$1/exit_code" ]] || echo "$rc" > "$1/exit_code"' \
+  "$dir" "$pub" "$MARGIN" "$log" "${sb[@]}" -- "$@" > /dev/null 2>&1 < /dev/null 9>&- &
 echo $! > "$dir/pid"
+[[ -z "$pub" ]] || echo $! > "$pub/pid" || true
 echo "[holdout] started $id on $expect boards (need $need)"
 echo "[holdout] poll later (don't wait in this turn): tools/holdout --status $id"
