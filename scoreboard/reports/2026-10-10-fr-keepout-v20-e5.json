@@ -1,0 +1,1520 @@
+{
+ "id": "fr-keepout@v20",
+ "task": "pcb-wfb",
+ "line": "fr-keepout",
+ "router_commit": "f1ef758",
+ "status": "e5",
+ "release": "e5",
+ "release_commit": "55827e7c5a1ec6ad484924bf3d3d7446adfb963f",
+ "date": "2026-10-10",
+ "cycle": "20261010-012331-c1",
+ "generated_by": "scoreboard/tools/verdict_rerun.py",
+ "line_gain": {
+  "verdict": "no",
+  "rule": "never a gain: new T0 failure on dev-v2:pcbench__4_digit_hex_display_4_digit_display, dev-v2:pcbench__NRC2016_usb_sio (Gain rules met otherwise: 2_became_clean, 3_rise_010)",
+  "vs": "fr-keepout@v16 (e5 bar: per board the mean of 3 A/A runs)"
+ },
+ "rule_A": {
+  "overall": "reject",
+  "suites": {
+   "dev-v2": {
+    "champion": "fr-keepout@v16-e5-aa1",
+    "candidate": "fr-keepout@v20-e5",
+    "suite_role": "dev",
+    "wins": 17,
+    "losses": 19,
+    "ties": 20,
+    "per_tier": {
+     "T0": {
+      "win": 0,
+      "loss": 2
+     },
+     "T2": {
+      "win": 15,
+      "loss": 0
+     },
+     "T5_runtime_s": {
+      "win": 1,
+      "loss": 12
+     },
+     "T5_vias": {
+      "win": 1,
+      "loss": 1
+     },
+     "T3": {
+      "win": 0,
+      "loss": 4
+     }
+    },
+    "bootstrap": {
+     "clean_pass": {
+      "n": 56,
+      "mean": 0.068452,
+      "lo": 0.014881,
+      "hi": 0.133929
+     },
+     "T2": {
+      "n": 56,
+      "mean": -0.009803,
+      "lo": -0.053632,
+      "hi": 0.022084
+     },
+     "T3": {
+      "n": 54,
+      "mean": 2.373457,
+      "lo": 0.697531,
+      "hi": 4.496914
+     }
+    },
+    "conditions": {
+     "1_integrity_and_no_shorts": false,
+     "2_not_worse": false,
+     "3_improves": true,
+     "4_no_regression": true,
+     "5_same_conditions": true
+    },
+    "dominates_t0_t3": false,
+    "regressed_boards": [],
+    "mismatch": [],
+    "decision": "reject",
+    "reason": "failed 1_integrity_and_no_shorts"
+   },
+   "dev-v1": {
+    "champion": "fr-keepout@v16-e5-aa1",
+    "candidate": "fr-keepout@v20-e5",
+    "suite_role": "guard",
+    "wins": 3,
+    "losses": 20,
+    "ties": 74,
+    "per_tier": {
+     "T2": {
+      "win": 3,
+      "loss": 0
+     },
+     "T5_vias": {
+      "win": 0,
+      "loss": 1
+     },
+     "T5_runtime_s": {
+      "win": 0,
+      "loss": 19
+     }
+    },
+    "bootstrap": {
+     "clean_pass": {
+      "n": 97,
+      "mean": 0.017182,
+      "lo": 0.0,
+      "hi": 0.044674
+     },
+     "T2": {
+      "n": 97,
+      "mean": 0.004837,
+      "lo": 0.0,
+      "hi": 0.013798
+     },
+     "T3": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     }
+    },
+    "conditions": {
+     "1_integrity_and_no_shorts": true,
+     "2_not_worse": true,
+     "3_improves": true,
+     "4_no_regression": true,
+     "5_same_conditions": true
+    },
+    "dominates_t0_t3": true,
+    "regressed_boards": [],
+    "mismatch": [],
+    "decision": "inconclusive",
+    "reason": "gate holds on guard; promotion needs the dev suite"
+   }
+  }
+ },
+ "hidden_test": null,
+ "hidden_test_note": "not run: no promote decision",
+ "champions_json": "unchanged",
+ "pairing": {
+  "dev-v2": {
+   "A": "runs/eval/fr-keepout@v20-e5-final/dev-v2/summary.json",
+   "A_from": [
+    "runs/eval/fr-keepout@v20-e5/dev-v2/summary.json",
+    "runs/eval/fr-keepout@v20-e5-rr/dev-v2/summary.json"
+   ],
+   "B": "runs/eval/fr-keepout@v16-e5-bar/dev-v2/summary.json",
+   "B_sha256": "c85d0735d6982f98b896eac8d9148213c08e71e57ceb2fc6b99537e2e2935eb9",
+   "bar_file": "scoreboard/baselines/fr-keepout-v16-e5-dev-v2.json",
+   "noise_file": "scoreboard/noise/e5-dev-v2.json"
+  },
+  "dev-v1": {
+   "A": "runs/eval/fr-keepout@v20-e5-final/dev/summary.json",
+   "A_from": [
+    "runs/eval/fr-keepout@v20-e5/dev/summary.json",
+    "runs/eval/fr-keepout@v20-e5-rr/dev/summary.json"
+   ],
+   "B": "runs/eval/fr-keepout@v16-e5-bar/dev/summary.json",
+   "B_sha256": "3a33d9388d8b23fb0b13bb3e6b1bf519f2bf61f4b1338011fc5faa3dc1c772fe",
+   "bar_file": "scoreboard/baselines/fr-keepout-v16-e5-dev-v1.json",
+   "noise_file": "scoreboard/noise/e5-dev-v1.json"
+  }
+ },
+ "re_run": {
+  "job": "e5-v20-rr-20261010-010831",
+  "run_id": "fr-keepout@v20-e5-rr",
+  "record": "runs/referee/e5-aa/job4-record.json",
+  "boards": {
+   "dev-v2": [
+    "pcbench__4_digit_hex_display_4_digit_display",
+    "pcbench__NRC2016_usb_sio",
+    "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+    "pcbench__bypass_crossmix_bypass_crossmix",
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__esp-leipa_esp-12",
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+    "pcbench__mearm-base-pcb_ServoPCB",
+    "pcbench__mechkeys_isp",
+    "pcbench__mini-whip_mini-whip",
+    "pcbench__prog-cc-100mA_prog-cc-100mA",
+    "pcbench__wavegen_waveform-generator"
+   ],
+   "dev-v1": [
+    "opulo-inc__lumenpnp__pi-interface__548176"
+   ]
+  },
+  "subset_note": "board-subset run (meta.subset): never published as a baseline, never paired on its own"
+ },
+ "first_run": {
+  "job": "e5-aa-j2-20261009-200350",
+  "run_id": "fr-keepout@v20-e5",
+  "record": "runs/referee/e5-aa/job2-record.json"
+ },
+ "gain": {
+  "dev-v2": {
+   "n": 56,
+   "bar_mean_T2": 0.930225,
+   "use_mean_T2": 0.936873,
+   "first_run_mean_T2": 0.937991,
+   "diff": 0.006648,
+   "needed": 0.01,
+   "noise_floor": 0.005,
+   "rules": {
+    "1_mean_T2": false,
+    "2_became_clean": true,
+    "3_rise_010": true
+   },
+   "became_clean": [
+    "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__mini-whip_mini-whip"
+   ],
+   "became_unclean": [],
+   "rise_010": [
+    "pcbench__bypass_crossmix_bypass_crossmix",
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__esp-leipa_esp-12",
+    "pcbench__mearm-base-pcb_ServoPCB"
+   ],
+   "rise": [
+    "pcbench__bypass_crossmix_bypass_crossmix",
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__esp-leipa_esp-12",
+    "pcbench__mearm-base-pcb_ServoPCB",
+    "pcbench__mechkeys_isp",
+    "pcbench__prog-cc-100mA_prog-cc-100mA"
+   ],
+   "fall": []
+  },
+  "dev-v1": {
+   "n": 7,
+   "bar_mean_T2": 0.92333,
+   "use_mean_T2": 0.983556,
+   "first_run_mean_T2": 0.983556,
+   "diff": 0.060226,
+   "needed": 0.01,
+   "noise_floor": 0.005,
+   "rules": {
+    "1_mean_T2": true,
+    "2_became_clean": false,
+    "3_rise_010": true
+   },
+   "became_clean": [
+    "opulo-inc__lumenpnp__pi-interface__548176"
+   ],
+   "became_unclean": [],
+   "rise_010": [
+    "opulo-inc__lumenpnp__pi-interface__548176"
+   ],
+   "rise": [
+    "opulo-inc__lumenpnp__pi-interface__548176"
+   ],
+   "fall": []
+  }
+ },
+ "deciding_suite": "dev-v2",
+ "never_a_gain": {
+  "new_T0_failures": [
+   "dev-v2:pcbench__4_digit_hex_display_4_digit_display",
+   "dev-v2:pcbench__NRC2016_usb_sio"
+  ],
+  "new_T1_failures": [],
+  "synthetic": {
+   "n": 90,
+   "bar_mean_T2": 0.999471,
+   "use_mean_T2": 1.0,
+   "diff": 0.000529,
+   "noise_floor": 0.005
+  },
+  "synthetic_fall": false
+ },
+ "clean_mixed_boards_condition_4_only": [],
+ "clean_counts": {
+  "dev-v2": {
+   "real": {
+    "boards": 56,
+    "champion_clean_by_run": [
+     12,
+     13,
+     13
+    ],
+    "champion_clean_in_all_runs": 12,
+    "champion_clean_in_no_run": 43,
+    "candidate_clean_first_run": 17,
+    "candidate_clean_in_every_run": 16
+   }
+  },
+  "dev-v1": {
+   "real": {
+    "boards": 7,
+    "champion_clean_by_run": [
+     5,
+     5,
+     5
+    ],
+    "champion_clean_in_all_runs": 5,
+    "champion_clean_in_no_run": 2,
+    "candidate_clean_first_run": 6,
+    "candidate_clean_in_every_run": 6
+   },
+   "synthetic": {
+    "boards": 90,
+    "champion_clean_by_run": [
+     90,
+     89,
+     89
+    ],
+    "champion_clean_in_all_runs": 89,
+    "champion_clean_in_no_run": 0,
+    "candidate_clean_first_run": 90,
+    "candidate_clean_in_every_run": 90
+   }
+  }
+ },
+ "without_error_boards": [
+  {
+   "boards": [
+    "pcbench__NRC2016_usb_sio"
+   ],
+   "label": "arithmetic only, not a verdict (the variant the lead asked for before the re-run)",
+   "line_gain": {
+    "verdict": "no",
+    "rule": "never a gain: new T0 failure on dev-v2:pcbench__4_digit_hex_display_4_digit_display (Gain rules met otherwise: 2_became_clean, 3_rise_010)",
+    "vs": "fr-keepout@v16 (e5 bar: per board the mean of 3 A/A runs)"
+   },
+   "gain": {
+    "n": 55,
+    "bar_mean_T2": 0.936331,
+    "use_mean_T2": 0.945911,
+    "diff": 0.00958,
+    "needed": 0.01,
+    "rules": {
+     "1_mean_T2": false,
+     "2_became_clean": true,
+     "3_rise_010": true
+    }
+   },
+   "rule_A": {
+    "dev-v2": {
+     "decision": "reject",
+     "reason": "failed 1_integrity_and_no_shorts",
+     "conditions": {
+      "1_integrity_and_no_shorts": false,
+      "2_not_worse": false,
+      "3_improves": true,
+      "4_no_regression": true,
+      "5_same_conditions": true
+     },
+     "wins": 17,
+     "losses": 18,
+     "ties": 20,
+     "bootstrap_T2": {
+      "n": 55,
+      "mean": 0.000826,
+      "lo": -0.037357,
+      "hi": 0.0253
+     }
+    },
+    "dev-v1": {
+     "decision": "inconclusive",
+     "reason": "gate holds on guard; promotion needs the dev suite",
+     "conditions": {
+      "1_integrity_and_no_shorts": true,
+      "2_not_worse": true,
+      "3_improves": true,
+      "4_no_regression": true,
+      "5_same_conditions": true
+     },
+     "wins": 3,
+     "losses": 20,
+     "ties": 74,
+     "bootstrap_T2": {
+      "n": 97,
+      "mean": 0.004837,
+      "lo": 0.0,
+      "hi": 0.013798
+     }
+    }
+   },
+   "rule_A_overall": "reject"
+  },
+  {
+   "boards": [
+    "pcbench__4_digit_hex_display_4_digit_display",
+    "pcbench__NRC2016_usb_sio"
+   ],
+   "label": "arithmetic only, not a verdict (every board with an error row in either run; added after the numbers were seen)",
+   "line_gain": {
+    "verdict": "yes",
+    "rule": "rule 1: real mean T2 +0.0171, needed +0.0100; rule 2: 3 real boards became clean in both runs, 0 became unclean; rule 3: 4 real boards up by 0.10 or more in both runs, 0 falls",
+    "vs": "fr-keepout@v16 (e5 bar: per board the mean of 3 A/A runs)"
+   },
+   "gain": {
+    "n": 54,
+    "bar_mean_T2": 0.937381,
+    "use_mean_T2": 0.954512,
+    "diff": 0.01713,
+    "needed": 0.01,
+    "rules": {
+     "1_mean_T2": true,
+     "2_became_clean": true,
+     "3_rise_010": true
+    }
+   },
+   "rule_A": {
+    "dev-v2": {
+     "decision": "promote",
+     "reason": "all gate conditions hold on the dev suite",
+     "conditions": {
+      "1_integrity_and_no_shorts": true,
+      "2_not_worse": true,
+      "3_improves": true,
+      "4_no_regression": true,
+      "5_same_conditions": true
+     },
+     "wins": 17,
+     "losses": 17,
+     "ties": 20,
+     "bootstrap_T2": {
+      "n": 54,
+      "mean": 0.01713,
+      "lo": 0.007764,
+      "hi": 0.02827
+     }
+    },
+    "dev-v1": {
+     "decision": "inconclusive",
+     "reason": "gate holds on guard; promotion needs the dev suite",
+     "conditions": {
+      "1_integrity_and_no_shorts": true,
+      "2_not_worse": true,
+      "3_improves": true,
+      "4_no_regression": true,
+      "5_same_conditions": true
+     },
+     "wins": 3,
+     "losses": 20,
+     "ties": 74,
+     "bootstrap_T2": {
+      "n": 97,
+      "mean": 0.004837,
+      "lo": 0.0,
+      "hi": 0.013798
+     }
+    }
+   },
+   "rule_A_overall": "promote, pending hidden test"
+  }
+ ],
+ "prune_rounds": {
+  "dev-v2": {
+   "champion_rows": 168,
+   "champion_error_rows": 0,
+   "champion_max_prune_rounds": 25,
+   "champion_rows_20_or_more": 1,
+   "candidate_rows": 68,
+   "candidate_max_prune_rounds": 30,
+   "candidate_error_rows": [
+    "pcbench__4_digit_hex_display_4_digit_display (run 2)",
+    "pcbench__NRC2016_usb_sio (run 1)"
+   ],
+   "candidate_rows_20_or_more": [
+    "pcbench__4_digit_hex_display_4_digit_display (run 1): 25",
+    "pcbench__NRC2016_usb_sio (run 2): 29",
+    "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator (run 1): 30",
+    "pcbench__kitspace_120-channel-test-board (run 1): 21",
+    "pcbench__mearm-base-pcb_ServoPCB (run 1): 29",
+    "pcbench__mearm-base-pcb_ServoPCB (run 2): 29",
+    "pcbench__wavegen_waveform-generator (run 2): 26"
+   ]
+  },
+  "dev-v1": {
+   "champion_rows": 291,
+   "champion_error_rows": 0,
+   "champion_max_prune_rounds": 5,
+   "champion_rows_20_or_more": 0,
+   "candidate_rows": 98,
+   "candidate_max_prune_rounds": 5,
+   "candidate_error_rows": [],
+   "candidate_rows_20_or_more": []
+  }
+ },
+ "changed_boards": {
+  "dev-v2": [
+   {
+    "board": "pcbench__4_digit_hex_display_4_digit_display",
+    "group": "real",
+    "bar_T2": 0.87963,
+    "spread": 0.018519,
+    "threshold": 0.055557,
+    "bar_clean_runs": 0,
+    "use_T2": 0.481481,
+    "delta": -0.398149,
+    "counted": [
+     "new_T0"
+    ],
+    "first_run": {
+     "a_up": true,
+     "a_down": false,
+     "b_clean": false,
+     "b_unclean": false,
+     "c": false
+    },
+    "runs": [
+     {
+      "T2": 0.962963,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 7.0,
+      "flags": [
+       "T2",
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 272.408,
+      "error": null,
+      "required": 108,
+      "unconnected_legal": 4,
+      "deleted_copper": 50,
+      "prune_rounds": 25,
+      "fr_unrouted": 6,
+      "routed_sha256": "790543be9a3b"
+     },
+     {
+      "T2": 0.0,
+      "T2_measured": false,
+      "clean": false,
+      "T0": false,
+      "T1": null,
+      "T3": null,
+      "flags": [
+       "error"
+      ],
+      "status": "ok",
+      "runtime_s": 269.771,
+      "error": "DRCError: legal-completion pruning did not converge",
+      "required": 108,
+      "unconnected_legal": null,
+      "deleted_copper": null,
+      "prune_rounds": null,
+      "fr_unrouted": 6,
+      "routed_sha256": "3b160296e9c0"
+     }
+    ]
+   },
+   {
+    "board": "pcbench__NRC2016_usb_sio",
+    "group": "real",
+    "bar_T2": 0.594378,
+    "spread": 0.006956,
+    "threshold": 0.03,
+    "bar_clean_runs": 0,
+    "use_T2": 0.439759,
+    "delta": -0.154619,
+    "counted": [
+     "new_T0"
+    ],
+    "first_run": {
+     "a_up": false,
+     "a_down": true,
+     "b_clean": false,
+     "b_unclean": false,
+     "c": true
+    },
+    "runs": [
+     {
+      "T2": 0.0,
+      "T2_measured": false,
+      "clean": false,
+      "T0": false,
+      "T1": null,
+      "T3": null,
+      "flags": [
+       "error"
+      ],
+      "status": "ok",
+      "runtime_s": 247.473,
+      "error": "DRCError: legal-completion pruning did not converge",
+      "required": 83,
+      "unconnected_legal": null,
+      "deleted_copper": null,
+      "prune_rounds": null,
+      "fr_unrouted": 3,
+      "routed_sha256": "acf4ff1378ae"
+     },
+     {
+      "T2": 0.879518,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 20.0,
+      "flags": [
+       "T2",
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 218.108,
+      "error": null,
+      "required": 83,
+      "unconnected_legal": 10,
+      "deleted_copper": 111,
+      "prune_rounds": 29,
+      "fr_unrouted": 3,
+      "routed_sha256": "07ef2a8482e5"
+     }
+    ]
+   },
+   {
+    "board": "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+    "group": "real",
+    "bar_T2": 0.980392,
+    "spread": 0.0,
+    "threshold": 0.03,
+    "bar_clean_runs": 0,
+    "use_T2": 1.0,
+    "delta": 0.019608,
+    "counted": [
+     "became_clean"
+    ],
+    "first_run": {
+     "a_up": false,
+     "a_down": false,
+     "b_clean": true,
+     "b_unclean": false,
+     "c": false
+    },
+    "runs": [
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": true,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 0.0,
+      "flags": [],
+      "status": "ok",
+      "runtime_s": 14.09,
+      "error": null,
+      "required": 51,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 1,
+      "routed_sha256": "a7fea6cccff8"
+     },
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": true,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 0.0,
+      "flags": [],
+      "status": "ok",
+      "runtime_s": 14.087,
+      "error": null,
+      "required": 51,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 1,
+      "routed_sha256": "5b979fddb046"
+     }
+    ]
+   },
+   {
+    "board": "pcbench__bypass_crossmix_bypass_crossmix",
+    "group": "real",
+    "bar_T2": 0.893443,
+    "spread": 0.0,
+    "threshold": 0.03,
+    "bar_clean_runs": 0,
+    "use_T2": 1.0,
+    "delta": 0.106557,
+    "counted": [
+     "rise",
+     "rise_010"
+    ],
+    "first_run": {
+     "a_up": true,
+     "a_down": false,
+     "b_clean": false,
+     "b_unclean": false,
+     "c": false
+    },
+    "runs": [
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 3.0,
+      "flags": [
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 40.436,
+      "error": null,
+      "required": 122,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 13,
+      "routed_sha256": "08ac3695a5c7"
+     },
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 3.0,
+      "flags": [
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 39.282,
+      "error": null,
+      "required": 122,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 13,
+      "routed_sha256": "c574b0b18cf2"
+     }
+    ]
+   },
+   {
+    "board": "pcbench__cat-trainer_teensy_base_pcb",
+    "group": "real",
+    "bar_T2": 0.875622,
+    "spread": 0.008617,
+    "threshold": 0.03,
+    "bar_clean_runs": 0,
+    "use_T2": 1.0,
+    "delta": 0.124378,
+    "counted": [
+     "rise",
+     "rise_010",
+     "became_clean"
+    ],
+    "first_run": {
+     "a_up": true,
+     "a_down": false,
+     "b_clean": true,
+     "b_unclean": false,
+     "c": false
+    },
+    "runs": [
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": true,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 0.0,
+      "flags": [],
+      "status": "ok",
+      "runtime_s": 69.489,
+      "error": null,
+      "required": 67,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 1,
+      "routed_sha256": "7d2ebc96d71b"
+     },
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": true,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 0.0,
+      "flags": [],
+      "status": "ok",
+      "runtime_s": 56.329,
+      "error": null,
+      "required": 67,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 1,
+      "routed_sha256": "c988128a6ca0"
+     }
+    ]
+   },
+   {
+    "board": "pcbench__esp-leipa_esp-12",
+    "group": "real",
+    "bar_T2": 0.826087,
+    "spread": 0.0,
+    "threshold": 0.03,
+    "bar_clean_runs": 0,
+    "use_T2": 1.0,
+    "delta": 0.173913,
+    "counted": [
+     "rise",
+     "rise_010"
+    ],
+    "first_run": {
+     "a_up": true,
+     "a_down": false,
+     "b_clean": false,
+     "b_unclean": false,
+     "c": false
+    },
+    "runs": [
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 2.0,
+      "flags": [
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 25.307,
+      "error": null,
+      "required": 23,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 4,
+      "routed_sha256": "2f42f69405a2"
+     },
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 2.0,
+      "flags": [
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 24.956,
+      "error": null,
+      "required": 23,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 4,
+      "routed_sha256": "881df530cd2e"
+     }
+    ]
+   },
+   {
+    "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+    "group": "real",
+    "bar_T2": 0.964539,
+    "spread": 0.012284,
+    "threshold": 0.036852,
+    "bar_clean_runs": 0,
+    "use_T2": 0.989362,
+    "delta": 0.024823,
+    "counted": [],
+    "first_run": {
+     "a_up": false,
+     "a_down": false,
+     "b_clean": true,
+     "b_unclean": false,
+     "c": false
+    },
+    "runs": [
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": true,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 0.0,
+      "flags": [],
+      "status": "ok",
+      "runtime_s": 21.955,
+      "error": null,
+      "required": 47,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 2,
+      "routed_sha256": "230b809da904"
+     },
+     {
+      "T2": 0.978723,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 0.0,
+      "flags": [
+       "T2"
+      ],
+      "status": "ok",
+      "runtime_s": 16.042,
+      "error": null,
+      "required": 47,
+      "unconnected_legal": 1,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 2,
+      "routed_sha256": "30cc70d7dd14"
+     }
+    ]
+   },
+   {
+    "board": "pcbench__mearm-base-pcb_ServoPCB",
+    "group": "real",
+    "bar_T2": 0.5,
+    "spread": 0.0,
+    "threshold": 0.03,
+    "bar_clean_runs": 0,
+    "use_T2": 0.642857,
+    "delta": 0.142857,
+    "counted": [
+     "rise",
+     "rise_010"
+    ],
+    "first_run": {
+     "a_up": true,
+     "a_down": false,
+     "b_clean": false,
+     "b_unclean": false,
+     "c": false
+    },
+    "runs": [
+     {
+      "T2": 0.642857,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 11.0,
+      "flags": [
+       "T2",
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 23.004,
+      "error": null,
+      "required": 14,
+      "unconnected_legal": 5,
+      "deleted_copper": 105,
+      "prune_rounds": 29,
+      "fr_unrouted": 2,
+      "routed_sha256": "dfc99fe4bafd"
+     },
+     {
+      "T2": 0.642857,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 15.0,
+      "flags": [
+       "T2",
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 33.075,
+      "error": null,
+      "required": 14,
+      "unconnected_legal": 5,
+      "deleted_copper": 107,
+      "prune_rounds": 29,
+      "fr_unrouted": 2,
+      "routed_sha256": "cdca1b8f0b01"
+     }
+    ]
+   },
+   {
+    "board": "pcbench__mechkeys_isp",
+    "group": "real",
+    "bar_T2": 0.967742,
+    "spread": 0.0,
+    "threshold": 0.03,
+    "bar_clean_runs": 0,
+    "use_T2": 1.0,
+    "delta": 0.032258,
+    "counted": [
+     "rise"
+    ],
+    "first_run": {
+     "a_up": true,
+     "a_down": false,
+     "b_clean": false,
+     "b_unclean": false,
+     "c": false
+    },
+    "runs": [
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 7.0,
+      "flags": [
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 14.04,
+      "error": null,
+      "required": 31,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 1,
+      "routed_sha256": "b364f5359e8c"
+     },
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 7.0,
+      "flags": [
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 14.04,
+      "error": null,
+      "required": 31,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 1,
+      "routed_sha256": "474c68a3539e"
+     }
+    ]
+   },
+   {
+    "board": "pcbench__mini-whip_mini-whip",
+    "group": "real",
+    "bar_T2": 0.940476,
+    "spread": 0.02062,
+    "threshold": 0.06186,
+    "bar_clean_runs": 0,
+    "use_T2": 1.0,
+    "delta": 0.059524,
+    "counted": [
+     "became_clean"
+    ],
+    "first_run": {
+     "a_up": false,
+     "a_down": false,
+     "b_clean": true,
+     "b_unclean": false,
+     "c": false
+    },
+    "runs": [
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": true,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 0.0,
+      "flags": [],
+      "status": "ok",
+      "runtime_s": 15.042,
+      "error": null,
+      "required": 28,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 2,
+      "routed_sha256": "f74c74f4d0f6"
+     },
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": true,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 0.0,
+      "flags": [],
+      "status": "ok",
+      "runtime_s": 14.539,
+      "error": null,
+      "required": 28,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 2,
+      "routed_sha256": "15af331e7c3e"
+     }
+    ]
+   },
+   {
+    "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+    "group": "real",
+    "bar_T2": 0.888889,
+    "spread": 0.017495,
+    "threshold": 0.052485,
+    "bar_clean_runs": 0,
+    "use_T2": 0.984848,
+    "delta": 0.095959,
+    "counted": [
+     "rise"
+    ],
+    "first_run": {
+     "a_up": true,
+     "a_down": false,
+     "b_clean": false,
+     "b_unclean": false,
+     "c": false
+    },
+    "runs": [
+     {
+      "T2": 0.984848,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 2.0,
+      "flags": [
+       "T2",
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 33.699,
+      "error": null,
+      "required": 66,
+      "unconnected_legal": 1,
+      "deleted_copper": 14,
+      "prune_rounds": 9,
+      "fr_unrouted": 8,
+      "routed_sha256": "1dd9f42f19d5"
+     },
+     {
+      "T2": 0.984848,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 2.0,
+      "flags": [
+       "T2",
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 22.505,
+      "error": null,
+      "required": 66,
+      "unconnected_legal": 1,
+      "deleted_copper": 14,
+      "prune_rounds": 9,
+      "fr_unrouted": 8,
+      "routed_sha256": "8eb4c755b318"
+     }
+    ]
+   },
+   {
+    "board": "pcbench__wavegen_waveform-generator",
+    "group": "real",
+    "bar_T2": 0.844749,
+    "spread": 0.003954,
+    "threshold": 0.03,
+    "bar_clean_runs": 0,
+    "use_T2": 0.880137,
+    "delta": 0.035388,
+    "counted": [],
+    "first_run": {
+     "a_up": true,
+     "a_down": false,
+     "b_clean": false,
+     "b_unclean": false,
+     "c": false
+    },
+    "runs": [
+     {
+      "T2": 0.890411,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 21.0,
+      "flags": [
+       "T2",
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 192.116,
+      "error": null,
+      "required": 146,
+      "unconnected_legal": 16,
+      "deleted_copper": 22,
+      "prune_rounds": 7,
+      "fr_unrouted": 23,
+      "routed_sha256": "5a64e8bcbcc9"
+     },
+     {
+      "T2": 0.869863,
+      "T2_measured": true,
+      "clean": false,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 42.0,
+      "flags": [
+       "T2",
+       "T3"
+      ],
+      "status": "ok",
+      "runtime_s": 165.662,
+      "error": null,
+      "required": 146,
+      "unconnected_legal": 19,
+      "deleted_copper": 60,
+      "prune_rounds": 26,
+      "fr_unrouted": 24,
+      "routed_sha256": "0d994bbe2783"
+     }
+    ]
+   }
+  ],
+  "dev-v1": [
+   {
+    "board": "opulo-inc__lumenpnp__pi-interface__548176",
+    "group": "real",
+    "bar_T2": 0.6,
+    "spread": 0.0,
+    "threshold": 0.03,
+    "bar_clean_runs": 0,
+    "use_T2": 1.0,
+    "delta": 0.4,
+    "counted": [
+     "rise",
+     "rise_010",
+     "became_clean"
+    ],
+    "first_run": {
+     "a_up": true,
+     "a_down": false,
+     "b_clean": true,
+     "b_unclean": false,
+     "c": false
+    },
+    "runs": [
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": true,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 0.0,
+      "flags": [],
+      "status": "ok",
+      "runtime_s": 20.855,
+      "error": null,
+      "required": 10,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 0,
+      "routed_sha256": "7151153b594f"
+     },
+     {
+      "T2": 1.0,
+      "T2_measured": true,
+      "clean": true,
+      "T0": true,
+      "T1": 0.0,
+      "T3": 0.0,
+      "flags": [],
+      "status": "ok",
+      "runtime_s": 20.803,
+      "error": null,
+      "required": 10,
+      "unconnected_legal": 0,
+      "deleted_copper": 0,
+      "prune_rounds": 0,
+      "fr_unrouted": 0,
+      "routed_sha256": "c5c112b83162"
+     }
+    ]
+   }
+  ]
+ },
+ "falls": {
+  "dev-v2:pcbench__4_digit_hex_display_4_digit_display": {
+   "fall_in_every_run": false,
+   "bar_T2": 0.87963,
+   "champion_runs": [
+    {
+     "T2": 0.87963,
+     "required": 108,
+     "unconnected_legal": 13,
+     "deleted_copper": 22,
+     "prune_rounds": 10
+    },
+    {
+     "T2": 0.898148,
+     "required": 108,
+     "unconnected_legal": 11,
+     "deleted_copper": 12,
+     "prune_rounds": 10
+    },
+    {
+     "T2": 0.861111,
+     "required": 108,
+     "unconnected_legal": 15,
+     "deleted_copper": 16,
+     "prune_rounds": 10
+    }
+   ],
+   "candidate_runs": [
+    {
+     "T2": 0.962963,
+     "T2_measured": true,
+     "required": 108,
+     "unconnected_legal": 4,
+     "deleted_copper": 50,
+     "prune_rounds": 25,
+     "fr_unrouted": 6,
+     "error": null
+    },
+    {
+     "T2": 0.0,
+     "T2_measured": false,
+     "required": 108,
+     "unconnected_legal": null,
+     "deleted_copper": null,
+     "prune_rounds": null,
+     "fr_unrouted": 6,
+     "error": "DRCError: legal-completion pruning did not converge"
+    }
+   ]
+  },
+  "dev-v2:pcbench__NRC2016_usb_sio": {
+   "fall_in_every_run": false,
+   "bar_T2": 0.594378,
+   "champion_runs": [
+    {
+     "T2": 0.590361,
+     "required": 83,
+     "unconnected_legal": 34,
+     "deleted_copper": 4,
+     "prune_rounds": 3
+    },
+    {
+     "T2": 0.590361,
+     "required": 83,
+     "unconnected_legal": 34,
+     "deleted_copper": 0,
+     "prune_rounds": 0
+    },
+    {
+     "T2": 0.60241,
+     "required": 83,
+     "unconnected_legal": 33,
+     "deleted_copper": 15,
+     "prune_rounds": 4
+    }
+   ],
+   "candidate_runs": [
+    {
+     "T2": 0.0,
+     "T2_measured": false,
+     "required": 83,
+     "unconnected_legal": null,
+     "deleted_copper": null,
+     "prune_rounds": null,
+     "fr_unrouted": 3,
+     "error": "DRCError: legal-completion pruning did not converge"
+    },
+    {
+     "T2": 0.879518,
+     "T2_measured": true,
+     "required": 83,
+     "unconnected_legal": 10,
+     "deleted_copper": 111,
+     "prune_rounds": 29,
+     "fr_unrouted": 3,
+     "error": null
+    }
+   ]
+  }
+ },
+ "width_scan": {
+  "dev-v2 first_run": {
+   "boards_scanned": 56,
+   "inputs_found": 56,
+   "new_tracks": 33503,
+   "flagged_below_0.1mm": [],
+   "new_zero_width": 0
+  },
+  "dev-v2 re_run": {
+   "boards_scanned": 12,
+   "inputs_found": 12,
+   "new_tracks": 4232,
+   "flagged_below_0.1mm": [],
+   "new_zero_width": 0
+  },
+  "dev-v1 first_run": {
+   "boards_scanned": 97,
+   "inputs_found": 97,
+   "new_tracks": 3643,
+   "flagged_below_0.1mm": [],
+   "new_zero_width": 0
+  },
+  "dev-v1 re_run": {
+   "boards_scanned": 1,
+   "inputs_found": 1,
+   "new_tracks": 24,
+   "flagged_below_0.1mm": [],
+   "new_zero_width": 0
+  }
+ },
+ "timing": {
+  "dev-v2": {
+   "first_run": {
+    "started": "2026-10-09T21:37:12",
+    "finished": "2026-10-09T23:04:21",
+    "wall_s": 5229.2,
+    "cpu_s": 7128.9,
+    "load_start": [
+     1.42,
+     1.44,
+     1.48
+    ],
+    "load_end": [
+     1.73,
+     4.18,
+     6.75
+    ]
+   },
+   "re_run": {
+    "started": "2026-10-10T01:08:32",
+    "finished": "2026-10-10T01:25:48",
+    "wall_s": 1036.1,
+    "cpu_s": 1481.7,
+    "load_start": [
+     0.52,
+     2.8,
+     3.63
+    ],
+    "load_end": [
+     1.81,
+     3.72,
+     6.89
+    ]
+   },
+   "re_run_boards_runtime_s": {
+    "first_run": 969.1,
+    "re_run": 888.4,
+    "champion_mean": 759.1
+   },
+   "champion_runs_wall_s": [
+    4410.0,
+    4394.1,
+    4333.0
+   ]
+  },
+  "dev-v1": {
+   "first_run": {
+    "started": "2026-10-09T23:04:21",
+    "finished": "2026-10-09T23:21:11",
+    "wall_s": 1009.2,
+    "cpu_s": 1073.6,
+    "load_start": [
+     1.73,
+     4.18,
+     6.75
+    ],
+    "load_end": [
+     1.55,
+     1.41,
+     3.16
+    ]
+   },
+   "re_run": {
+    "started": "2026-10-10T01:25:48",
+    "finished": "2026-10-10T01:27:14",
+    "wall_s": 86.5,
+    "cpu_s": 74.8,
+    "load_start": [
+     1.81,
+     3.72,
+     6.89
+    ],
+    "load_end": [
+     0.83,
+     2.93,
+     6.33
+    ]
+   },
+   "re_run_boards_runtime_s": {
+    "first_run": 20.9,
+    "re_run": 20.8,
+    "champion_mean": 18.2
+   },
+   "champion_runs_wall_s": [
+    983.1,
+    981.6,
+    960.0
+   ]
+  }
+ },
+ "reading": [
+  "line_gain is no and rule A is reject, and one thing decides both: an evaluator error row ('legal-completion pruning did not converge': more than 30 prune rounds, MAX_PRUNE_ROUNDS = 30 at eval/metrics.py:40 of the release) on two dev-v2 boards, each in one of its two runs. By the re-run rule a T0 failure in either run counts; decide() takes both boards as T0 failures with T2 = 0, so condition 1 fails, and condition 2 fails too (T2 interval from -0.054).",
+  "The error row is not one board's property. pcbench__NRC2016_usb_sio had it in the first run and scored T2 0.8795 in the re-run after 29 rounds (111 copper items deleted); pcbench__4_digit_hex_display scored 0.9630 in the first run after 25 rounds and had the error in the re-run. Neither row is an integrity failure or a short (T0_integrity_ok true; T1 is not measured on an error row). v16 has no error row in its 459 rows.",
+  "v20 runs close to the cap where v16 does not: 7 of v20's 68 dev-v2 rows were scored after 20 or more rounds (6 boards, one at exactly 30) and 2 more are the error rows, against 1 of v16's 168 rows (most 25). A further run of v20 could put the error row on another board; this was not tested (no second re-run).",
+  "Gain rules on dev-v2's 56 real boards, rows counted as e5 counts them: rule 1 no (+0.0066, needed +0.0100); rule 2 yes (3 boards clean in both runs that v16 never had clean: SynthDrumTrigger, cat-trainer, mini-whip; none became unclean); rule 3 yes (4 boards up by 0.10 or more in both runs: bypass_crossmix, cat-trainer, esp-leipa, mearm-base; no board down in both runs). The two new T0 failures overrule them.",
+  "Arithmetic only, not a verdict: without NRC2016 alone nothing changes (the 4_digit board keeps its error row). Without both boards line_gain would be yes by all three rules (+0.0171 on 54 boards, needed +0.0100) and rule A would be promote on dev-v2 (T2 interval from +0.0078), pending the hidden test. The second variant was added after the numbers were seen.",
+  "Two first-run changes were not confirmed by the re-run and count for nothing: hm-mod-rpi-rtc (clean, then T2 0.9787 and not clean) and wavegen (0.8904, then 0.8699, inside its threshold). Of the 13 re-run boards, 9 have the same T2 in both runs and 4 differ (these two and the two error boards).",
+  "Guard suite dev-v1 holds: 3 boards win on T2 (pi-interface 0.60 to 1.00 in both runs), none loses; synthetic mean +0.0005; no T0 or T1 failure. 'inconclusive' is the most a guard suite can say.",
+  "Lower tiers: 4 dev-v2 boards that tie on T0 to T2 have more DRC errors (T3) under v20; 12 of 56 dev-v2 boards and 19 of 97 dev-v1 boards tie through T3 and lose on runtime (the 12 re-run dev-v2 boards: 969 s in the first run, 888 s in the re-run, 759 s for v16's mean). Runtime does not gate here. No new track under 0.1 mm.",
+  "No promote decision, so no hidden-test run (0 of 4 used) and no change to scoreboard/champions.json: fr-keepout@v16 stays the champion and the bar. Whether v20 becomes the line's best by the Best rule is the lead's ledger (comms/plans/methods.md); how an error row should count is the human's decision by RFC (pcb-bmg)."
+ ]
+}
