@@ -345,3 +345,11 @@ metadata:
 - "Drop a board" from data/ = move its folder under runs/, never delete (program.md: data deletion needs the
   human). When a bead's notes have amended its description more than once, rewrite the description (--body-file)
   so a fresh agent reads one consistent spec; the NEXT block of a multi-step bead goes stale the same way.
+- Recording a gate verdict (c212929, placement gate 1): recompute the report's totals from the run's rows.jsonl
+  with one `jq -s`, and take a second witness from the per-board routed_drc.json (0 shorting_items). Split the
+  boards below T2 = 1 with tiers.detail before naming a failure cluster: unconnected_legal above KiCad's
+  unconnected_items count, with deleted_copper above 0, means the board was routed with illegal copper that the
+  scorer deleted, not left unrouted (1-Wire-Wing, rgb-led). The next PLAN's targets differ for the two kinds.
+- Never write a bead id from memory of a command whose output was cut (c212929: `bd create ... | tail -n 2` hid
+  the id and I wrote one that did not exist into the ledger; caught and fixed in the same step). Read the id
+  back with `bd list -s open --json` and jq before citing it anywhere.
