@@ -6,8 +6,8 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; A/A jobs 1 and 2 exit 0 (job 2 seen 23:22: 6 runs done, 0 censored; v20's rows on dev-v2 and dev-v1 exist, unpublished) -> e5 floors (pcb-2mc step 3, this cycle; its item 0 launches pcb-14j's FR 2.5.0 job) -> v16 and FR 2.4.1 rows (pcb-2mc step 4) -> v20's verdict (pcb-wfb step 2) -> hidden test -> FR 2.5.0 verdict (pcb-14j step 2); then park as the frozen inner router |
-| placement | exploring | gate 1 passed at 3 of 3 steps (2026-10-09, placement-v2); gate 2: 3 of 9 steps | 3 | none on a release (Referee draft, informational, place-v1 35 boards, v19 300 s: placement-v2 at e1bac4a P0 35 of 35, T0 fails 0, T1 0, mean T2 .9878, T2 = 1 on 28, clean 17) | builder: pcb-byh, block of 2 steps (placement-v3: placements the router can finish; first a placed-vs-reference table on all 35, then one change, verified on the 7 boards below T2 = 1 plus 5 slow clean controls); referee: a draft run of v3 once it is registered (task at that PLAN), and pcb-n03 2c-2 (reference and grid, routed: clean ceiling; deferred this cycle, the referee step goes to the e5 floors); grid floor fits 25 of 35 under the strict rule (RFC pcb-tq4 open, strict stays until the human answers); gate 2's condition holds on the draft run but counts only on the released suite; P0 not extended (ADR-0007 amendment 2); freeze pcb-6wn deferred until fr-keepout is frozen |
+| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; e5 floors .005 since 2026-10-09, so the plateau rules apply) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; champion v16 on e5 (Referee, mean of its 3 A/A runs): dev-v2 real .9302 (56), dev-v1 real .9233 (7), synth .9995 (90); e3 ref: v19 real .9805 (7) | no builder steps left; e5 floors published (pcb-2mc step 3); v20's rows on dev-v2 and dev-v1 exist, unopened; FR 2.5.0 job e5-fr250-20261009-233323 running since 23:33 -> v16 and FR 2.4.1 rows (pcb-2mc step 4) -> v20's verdict (pcb-wfb step 2; the re-run of changed boards is fixed before its rows are opened) -> hidden test -> FR 2.5.0 verdict (pcb-14j step 2); then park as the frozen inner router |
+| placement | exploring | gate 1 passed at 3 of 3 steps (2026-10-09, placement-v2); gate 2: 3 of 9 steps counted, 1 pending (pcb-byh step 1) | 4 | none on a release (Referee draft, informational, place-v1 35 boards, v19 300 s: placement-v2 at e1bac4a P0 35 of 35, T0 fails 0, T1 0, mean T2 .9878, T2 = 1 on 28, clean 17) | builder: pcb-byh step 2 of the block (step 1 done: table on all 35, placer --channel S; with S = 1 P0 35 of 35 and 0 pad conflicts, nothing routed yet): route the 7 boards below T2 = 1 and 5 slow clean controls, v2 against v3, then register placement-v3 or not; referee: a draft run of v3 once it is registered (task at that PLAN), and pcb-n03 2c-2 (reference and grid, routed: clean ceiling; deferred, the referee steps go to the freeze path); grid floor fits 25 of 35 under the strict rule (RFC pcb-tq4 open, strict stays until the human answers); gate 2's condition holds on the draft run but counts only on the released suite; P0 not extended (ADR-0007 amendment 2); freeze pcb-6wn deferred until fr-keepout is frozen |
 | joint-search | queued | - | 0 | none | rip-up and route moves on a dev suite first; place moves after placement gate 1 |
 | predictor | queued | - | 0 | none | GPU check pcb-h0g deferred: torch not in pyproject.toml yet (human, run.sh) |
 | own-router | queued | gate 1: 0 of 3 steps | 0 | none | only if the inner router is the bottleneck; pcb-73y deferred |
@@ -23,6 +23,10 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 ## History
 Newest first, one bullet each: "- <date> <cycle>: what happened" (opened, gain, plateau, gate, parked, reopened,
 retired).
+- 2026-10-09 20261009-232139-c1: first e5 noise floors (Referee, 3 A/A runs of champion v16, pcb-2mc step 3):
+  dev-v2 real .005 (SE .001667, 56 boards), dev-v1 real .005 (SE 0, 7), dev-v1 synthetic .005 (SE .000648, 90).
+  From here the plateau and park rules apply (program.md, Noise floor). No line changes status: fr-keepout is at
+  0 of 11 counted steps, placement runs on gates.
 - 2026-10-09 20261009-212929-c1: placement passed gate 1 (legal output end to end) at 3 of 3 builder steps:
   placement-v2 (e1bac4a) on the 35 place-v1 boards, Referee draft run (informational, e6 draft scorer, v19 300 s):
   P0 35 of 35, T0 fails 0, T1 0, pad conflicts 0. The 3 steps (pcb-g6o steps 1-2, pcb-6ba) count. Next gate: gate 2
@@ -56,6 +60,23 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   mean T2 on the current dev suite falls by more than the floor below the parked score, or place-v1 boards fail
   for routing reasons. pcb-qnx, pcb-dp5, pcb-h9a deferred ("Not now: tuning fr-keepout for small gains").
   pcb-jga closed: VERSION = e5 made e4 rows informational.
+- REVIEW c20261009-232139: no version scored, counts unchanged (0 of 11; 2 pending). THE E5 FLOORS EXIST (Referee
+  pcb-2mc step 3, 51 turns; scoreboard/noise/e5-dev-v2.json, e5-dev-v1.json, report 2026-10-09-e5-noise-floor.md):
+  .005 for dev-v2 real, dev-v1 real and dev-v1 synthetic (2.5 x SE = .0042, 0, .0016). Checked by me: the SE
+  recomputed from the files' per-board T2 values gives .001667, 0 and .000648. Champion v16, mean of its 3 runs:
+  dev-v2 real .9302 (clean 12, 13, 13 of 56), dev-v1 real .9233, synthetic .9995; 0 censored, 0 T0 failures, 0
+  shorts. Gain bar on dev-v2 under rule 1: +.01 mean T2 (floor .005; a quarter of the .0698 left is .0174). The
+  bar itself is step 4's publish (per board, the mean of the 3 runs). Noisy: 16 of 56 on dev-v2
+  (dropbot-front-panel spread .0522, 62 percent of the variance), synth-L2-1 on dev-v1.
+  Load: job records keep the machine load only at each run's start and end. dev-v2 run 2 ended at load 22.75 from
+  outside its CPUs; it has the lowest mean and dropbot's drop (.77 -> .68; that board runs 214 to 236 s of its
+  300 s, with less CPU time in run 2: 274 s against 319 and 322). Not shown to be the cause. v20's dev-v2 run (21:37 to 23:04, load 1.4 at the start,
+  4.2 at the end) overlapped pcb-n03 2c-1's foreground batches, which my plan put there. So pcb-wfb step 2 fixes
+  the one re-run of changed boards (Gain rules) before v20's rows are opened, on a machine with no foreground
+  routing. FR 2.5.0: job e5-fr250-20261009-233323 launched 23:33 (dry run clean), running at 23:44 (heartbeat fresh).
+  Open: pcb-eur (suite runs keep no KiCad DRC JSON per board; it can be regenerated from the kept routed boards);
+  KiCad's report cap was reached on 13 dev-v2 boards (no unconnected, short or clearance type; T3 is a lower bound
+  on 2 boards with solder_mask_bridge).
 - PLAN c20261009-232139: no status change. Job e5-aa-j2 exited 0 (6 runs done, 0 censored), so v20's rows on
   dev-v2 and dev-v1 exist, but nothing is scored (no Referee result) and there is no floor yet: no plateau or park
   by rule. Referee this cycle: pcb-2mc step 3 (floors from the three v16 runs; description rewritten, bead back
@@ -136,6 +157,23 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   are unique and nonzero (c6x pool dup == 0, not zero_uuid.json): the pinned v19 commit uses the e4 import-ses.
 - PLAN c20261009-112506: no status change (nothing scored). pcb-512 step 2 also checks that free parts lie wholly
   outside the outline; one gpu-run routing job, polled in step 3. pcb-g6o (block of 2) follows pcb-512.
+- REVIEW c20261009-232139: nothing scored. pcb-byh step 1 (51 turns) made no version, so gate 2 stays at 3 of 9
+  counted with 1 pending (it counts at placement-v3's Referee result, or when the block ends without a version).
+  Builder, informational: runs/builder/placement-v3/compare.tsv (35 boards, v2 against the reference): v2 packs
+  tighter on nearly every board (median free gap .11 mm against .2 to 4.7) and routes slower on the median board
+  (x1.7); no static measure separates the 7 losers from the 28 (best AUC: rudy_p95 .72). Density explains motor,
+  a123 and 1-Wire (fill about twice the reference's) and not 74Logic, sipm-comp or anima (builder's reading).
+  Change: placer --channel S (default 0; router/candidates/placement.json is still version 2, without the
+  flag): box margin per side = .05 + S x min(.5, .03 x signal pads), ladder S, S/2, 0. With S = 1, checked by me
+  in the files: eval_p0.jsonl 35 of 35 pass, pad_check.jsonl 0 conflicts and 0 input errors on 35, and no routed
+  file in the folder (the rule held: legality on all 35 before any routing). On the 7 the median gap grows
+  (motor .107 -> .327 mm, anima .11 -> .36, a123 .16 -> .26, 74Logic .2 -> .23) and motor's fill falls .42 -> .35
+  (reference .22). Whether that routes better is step 2 (12 boards). Not checked: that S = 0 reproduces v2's
+  files (the builder says the logic is the same; the Referee pins e1bac4a for v2 either way).
+  1-Wire-Wing and rgb-led, builder's account, unconfirmed: Freerouting ends with 0 unrouted and fr-keepout's
+  legalize deletes 34 and 3 segments (hole_clearance of CN1's pad against vias). If step 2 shows the same at
+  v3's wider gaps (gap_min .16 -> .3 and .11 -> .25), the cause is in the inner router, and that goes to PLAN
+  as a question about fr-keepout's reopen condition (2 boards do not meet it by themselves).
 - PLAN c20261009-232139: no status change (nothing scored since the review). Block of 2 builder steps = pcb-byh
   (placement-v3). Confirmed on motor-3xdrv8833 only (router.log of the draft run): Freerouting stops at its 203 s
   job timeout with 60 of 195 connections unrouted and 0 violations, the fallback adds 32, and the open ones are

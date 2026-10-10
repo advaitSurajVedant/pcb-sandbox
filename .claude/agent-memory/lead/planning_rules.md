@@ -4,6 +4,12 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- Before a PLAN puts foreground routing batches on the other CPU group, look at which runs the referee's job is
+  in: beside an A/A or baseline run it is fine, beside a candidate's verdict run it is a confound. c232139: the e5
+  A/A run that ended at load 22.75 had the lowest mean and the noisiest board's drop (cause not shown), and v20's
+  dev-v2 verdict run had overlapped the 2c-1 batches my own plan scheduled. Job records keep load only at each
+  run's start and end, so it cannot be checked afterwards. If it happened anyway: the scoring spec fixes the
+  Gain rules' one re-run of changed boards before the rows are opened.
 - A cause named in a handoff is a guess until the failing items are read. In REVIEW, before a cause goes into
   STATUS or a scoring bead, classify the T1 items in the per-board drc.json by kind (pad to pad between two parts,
   or with a track, via or zone). c193814: the builder's handoff and pcb-3se said "router shorts" for T1 > 0 on 6
