@@ -4,6 +4,14 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- A spec that repairs a schema test: count EVERY key of the test's set per class of line in the same PLAN (one
+  jq with has()), not only the keys the failure message names (REVIEW c20261010-064838, pcb-gu9). I counted 2 of
+  11 keys (sha256_reference, pads) and wrote "asks the other 9 keys plus role"; 38 of the 102 role lines (family
+  "placement") lacked license and routable_nets too, so the builder loosened the test to 8 keys for all 102, and
+  the 64 lines that have both keys are no longer asked for them. **Why:** an option written from a partial
+  count forces a deviation, and the builder's widest-fitting fix drops checks the data would pass. **How to
+  apply:** the spec names the key set per class of line from the count; in REVIEW of a loosened test, count
+  which lines needed it and write what the test no longer asks of the rest.
 - A wait PLAN checks FIRST that `bd ready -l role:builder --json` and `-l role:referee --json` are both empty
   (PLAN c20261010-041422). tools/cycle.py nothing_ready() lets the driver wait on a live gpu-run job only then;
   in_progress beads don't count. Two READY referee beads (pcb-k9f, pcb-n03) sat behind the in_progress scoring

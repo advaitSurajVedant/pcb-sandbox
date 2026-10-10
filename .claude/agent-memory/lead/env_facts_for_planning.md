@@ -7,6 +7,9 @@ metadata:
 Checked 2026-10-10 (REVIEW c012331):
 - tests/ (builder): `tools/q uv run python -m pytest -q tests/<file>` works; `uv run pytest` fails at collection
   (No module named 'router'). scoreboard/tests run with plain `uv run pytest`.
+  `uv run python -m pytest tests -q` prints only the dot lines, no "N passed" line (77 tests on 10-10, REVIEW
+  c064838): a pass = no F or E in them. A pipe to tail drops the exit code, so run it bare when the code matters.
+  Bash refuses `cd <repo>; rg ... <relative path>` (Read deny rule): absolute paths in rg, no cd.
 - router/candidates/<id>.json is ONE line of about 9k characters: read fields with jq ('.version'), never rg.
 - A merged summary (runs/eval/<id>-final or -bar/<suite>/summary.json) is checked with one jq over the quoted
   paths: group_by(.board), .tiers.T2_legal_completion // 0 (an error row has T2 null), .tiers.detail.prune_rounds.
@@ -130,3 +133,15 @@ Checked 2026-10-07:
   router/ does not block a later Referee launch; an uncommitted or untracked file there does (exit 65).
 - router/place/route_placed.py: the output folder is a constant in the file (OUT, line 19), it needs
   eval_p0.jsonl there (scripts/eval_p0_all.py with PLACE_OUT) and routes with its own v19 copy (runs/builder/v19).
+- Bash (seen 2026-10-10 PLAN c064838): no shell variables (`D=...; ls "$D"` is refused as "cannot be statically
+  analyzed"), and rg on a relative path after `cd` in a compound command needs approval: absolute paths in every
+  command, quoted when they hold `@`. jq `as $p` is refused like any `$var`; to list paths in a report json use
+  `rg -o 'runs/[A-Za-z0-9_./-]+' <file> | sort -u`.
+- A scored version's stored rows: runs/eval/<line>@v<N>-e5/<suite>/results.jsonl (re-run: ...-e5-rr, window:
+  ...-e5-win), per board <board>/s0/ with routed.kicad_pcb, candidate.log and fr-work/ (board.ses, p2-0.ses,
+  p2-out-0.kicad_pcb). A row's tiers.detail holds deleted_copper, prune_rounds, unconnected_legal, required and
+  error_types (the errors left, not the ones that named deleted copper). No DRC JSON is stored (pcb-eur).
+- A report's hidden_test is edited by hand in the .json and .md (verdict_rerun.py writes null; PROTOCOL line 202
+  names the three keys). There is no scoreboard/tools/publish.py.
+- A gated two-step bead stays in_progress after step 1 and is resumed every cycle (it starves the role's other
+  beads): set the one-step bead in_progress first, and bd defer the gated bead at the PLAN after its step 1.
