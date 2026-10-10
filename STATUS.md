@@ -9,15 +9,16 @@ Champion and bar: fr-keepout v16 (20c48ec), per board the mean of its 3 A/A runs
 v20 (f1ef758) has its verdict (pcb-wfb closed): NO gain, rule A reject, no hidden-test run (0 of 4 used). Its T2
 is up past the threshold on 6 dev-v2 boards in both runs and down in both on none, but 2 boards have an evaluator
 error row in one of their two runs and e5 counts each as a T0 failure (Results, Risks). v16 stays the line's best.
-Fix v21 (pcb-3yu): steps 1 and 1b done, no routing yet. Builder, informational: on v20's kept NRC2016 board the
-evaluator's loop needs 69 rounds (cap 30), one dangling segment per round. The cleanup (router/, unversioned)
-deletes a whole fallback connection when a DRC error names one of its items, in at most 3 DRCs; fallback copper
-that no clean DRC covers is then all deleted. Effect not measured: step 2 is the routing (the verdict job has ended).
-v20's fallback added copper on 24 of 56 dev-v2 boards; 6 of them stopped for time, 7 ended past 260 s of 300 s.
+v21 (router f5d8428) is registered, NOT scored (pcb-3yu closed). Builder, informational, 12 dev-v2 boards routed once:
+no timeout (wall max 264.6 s of 300), at most 19 evaluator rounds (NRC2016 56 -> 2, mearm 29 -> 2 against the v20 side
+of the same run), T0 ok, 0 shorts, no T2 below the board before the fallback. Against the v20 side with the cap lifted
+its T2 is lower on mearm (.643 -> .571) and NRC2016 (.795 -> .771), higher on wavegen and 120-channel, equal on 7.
+Error rows (pcb-bmg closed; Referee replay, not a result): all 3 are the evaluator's 30-round cap, not the board. With
+the cap lifted they end after 32, 69 and 46 rounds at T2 .9281, .8554, .9630. Release request with the human: pcb-g5x.
 Placement: gate 1 passed (placement-v2, e1bac4a); gate 2 at 9 steps: 3 counted, 2 pending. placement-v3 (cb429a4)
 has no Referee number (pcb-k9f). Freeze pcb-6wn waits for fr-keepout's freeze. Scorer (pcb-n03): draft, in no
 release; 2c-2 deferred. Grid packing (the floor) places 25 of 35 boards under the strict row rule (RFC pcb-tq4).
-Method lines (methods.md): fr-keepout active (2 of 11 steps since a gain, 2 pending; v21, then the freeze); placement exploring.
+Method lines (methods.md): fr-keepout active (2 of 11 steps since a gain, 3 pending; v21's score, then the freeze); placement exploring.
 
 ## Results (referee)
 e5 (release commit 55827e7), scoreboard/reports/2026-10-10-e5-champion-rows.md and 2026-10-09-e5-noise-floor.md:
@@ -43,18 +44,17 @@ Draft placement scorer (e6 material), informational, in no release:
 - Step 1b (scoreboard/reports/2026-10-09-place-p0-calibration.md): 139 references, 59 pass; all 36 place-v1 pass.
 
 ## Risks
-- v20's rises wait behind an evaluator error row that moves between runs: 9 of v20's 68 dev-v2 rows are at 20 or
-  more prune rounds or past the cap of 30 (v16: 1 of 168), so a third run could put it on another board (not
-  tested). Whether the cap hides a measurable T2 is not diagnosed (pcb-bmg, not started); how such rows count is
-  the human's (a release). Without both boards v20 would be a gain and a promote: arithmetic, not a verdict.
-- v21's cleanup has no routing run. Code read, not measured: after 3 DRCs it deletes all fallback copper left, also
-  connections no DRC named (the board falls back to its pre-fallback state); it leaves Freerouting's copper alone.
+- v21 can still get an e5 error row: it leaves Freerouting's dangling chains alone (dropbot 19, P8000 18 rounds here;
+  P8000 had 30 in v20's Referee row) and the row moves between runs. 44 of 56 dev-v2 boards were not run with v21.
+- Which version is ahead depends on the human's answer to pcb-g5x: under e5 v21 avoids v20's capped rows; under a raised
+  cap v20's stored boards can be scored without routing, and v21 gives up T2 on mearm and NRC2016 (one run, informational).
 - v20's dev-v2 first run overlapped foreground batches; only the 13 changed boards were re-run (pcb-eur: no DRC JSON).
 - Placement: a P0 pass alone is not a legal placement (pad rule: the human's option at e6); the pad-box rule rejects
   18 human references KiCad passes. Grid floor: 10 of 35 boards get no placement, so gate 3 would be easy (pcb-tq4).
 - Clean ceiling unmeasured (2c-2). dev-v1 is saturated; 31 of 56 dev-v2 boards can never be clean (input errors).
 
-## Next (REVIEW c20261010-012331: v20 scored, no gain; the next PLAN rewrites this)
-- [builder] pcb-3yu step 2 once the PLAN opens it: v20 and v21 routed by one command, per-board cleanup table.
-- [referee] pcb-bmg (the error row: the board's or the 30-round cap's), then v21's e5 scoring, then pcb-k9f.
-- [human] RFC pcb-tq4; torch; how an evaluator error row counts (after pcb-bmg's report); "both runs" reading.
+## Next (REVIEW c20261010-015057: for the next PLAN; no task is in progress, no line changes status)
+- [referee] v21's e5 score against the v16 bar (bead to write: pcb-wfb's procedure, verdict_rerun.py; the re-run rule
+  and the error-row case fixed before any row is read); the hidden test only if rule A says promote. Then pcb-k9f.
+- [builder] a placement block: fr-keepout has no builder work until v21's verdict; the freeze follows that verdict.
+- [human] RFC pcb-g5x (prune cap: keep e5, or cap 200 in a new release; how the bar carries over); pcb-tq4; torch; "both runs" reading.

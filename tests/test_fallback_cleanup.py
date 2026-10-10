@@ -95,3 +95,22 @@ def test_rounds_exhausted_removes_unchecked(tmp_path):
     info = fallback.drop_named_own(b, before, fake_drc(bad), deadline=1e18)
     assert info["rounds"] == 3 and info["capped"] and not info["checked"]
     assert names(b) == {"old"}
+
+
+def test_named_drop_leaves_no_own_copper_is_emptied_not_checked(tmp_path):
+    b = board(tmp_path / "b.kicad_pcb", [seg("old", 100, 101)])
+    before = fallback.copper_fps(b)
+    board(b, [seg("old", 100, 101), seg("own-1", 0, 1), seg("own-2", 1, 2), seg("own-3", 5, 6)])
+
+    info = fallback.drop_named_own(b, before, fake_drc(lambda p: {"own-1", "own-3"} & p), deadline=1e18)
+    assert names(b) == {"old"}
+    assert info["emptied"] and not info["checked"] and not info["capped"]
+    assert info["deleted"] == 3 and info["groups"] == 2 and info["own"] == 3
+
+
+def test_clean_first_round_is_checked_not_emptied(tmp_path):
+    b = board(tmp_path / "b.kicad_pcb", [seg("old", 100, 101)])
+    before = fallback.copper_fps(b)
+    board(b, [seg("old", 100, 101), seg("own-1", 0, 1)])
+    info = fallback.drop_named_own(b, before, fake_drc(lambda p: set()), deadline=1e18)
+    assert info["checked"] and not info["emptied"] and info["deleted"] == 0 and info["groups"] == 1

@@ -4,6 +4,16 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- A gate tests the bead title's claim with a line of its own. pcb-3yu's title said the fallback "hands over none of
+  its own copper that a DRC error names"; my E1-E4 tested rounds, T0, shorts and T2 only, so dropbot passed while the
+  evaluator's loop deleted 17 of its 19 own items (own copper hanging on Freerouting copper pruned in later rounds;
+  c015057 REVIEW). **How to apply:** before a spec goes out, write the title's claim as one measurable gate line
+  (here: routed deleted_own = 0), and in REVIEW read that column in the table even when every gate says PASS.
+- A fix for an evaluator-limit artifact filed in the same cycle as a release request about that limit gives two
+  candidates, not one: the old version under the new release (stored boards, no routing) and the fix under the old
+  one. v21 trades T2 for fewer prune rounds (mearm .643 -> .571), so under a raised cap v20 is ahead on those boards.
+  **How to apply:** have the builder's table carry the old side scored with the limit lifted (it did), and name in
+  STATUS which version each answer of the human favours before the scoring bead is written.
 - Best rule after a release or suite change: the champion's A/A bar IS the line's first scored version there, so
   the line's best = the champion and the candidate is judged against it. Write that in the ledger row at the PLAN
   that asks for the bar (c012331 REVIEW: the row said "v20's e5 score is its best" for a day while pcb-wfb's spec
@@ -410,3 +420,4 @@ metadata:
 - A v-old against v-new table in a builder spec needs both columns from one procedure (same command, --jobs, CPU group, same step). c234745: pcb-byh took its v2 column from the Referee draft run (one board at a time) while v3 ran --jobs 4 beside a job; two of the boards end near the 300 s cap, so the register rule would have compared procedures. Name where each column comes from when writing the spec. Outcome (REVIEW c234745): I put the fix in a bead note and left item 4 of the description as it was; the builder followed the description ("v2 numbers from bead"), ran no same-command v2 routes and registered v3. A note that overrides a numbered item or a register / done-when rule gets skipped: edit that item in the description in the same PLAN, and make the new requirement a done-when file (here: v2-same/route.jsonl with 12 rows).
 - A multi-step bead whose description opens with NEXT = STEP N and 'this text wins over older notes' points a fresh agent at a finished step once step N is done (c234745: pcb-2mc still said step 3, whose item 0 launches a job). Rewrite the description at the PLAN after each step, not only after two note amendments.
 - STATUS.md: the 15 lines for Next only exist if the rest leaves room; the file cap is 60. Run wc -l after the edit (c234745: 66 lines, trimmed to 60 in the same step).
+- "Old and new by one command" with an evidence switch that the fix itself added cannot be run: the old commit has no switch (c015057: my own handoff asked for v20 and v21 with FR_KEEPOUT_KEEP; `git show f1ef758:router/fr_keepout/fallback.py | rg -c FR_KEEPOUT_KEEP` had no match). Check the switch in the old commit at the PLAN. The old side is then the snapshot the new code keeps before its new stage (pre_cleanup), scored beside the output of the same run: a paired comparison, free of Freerouting's run-to-run noise. The spec names what that pairing cannot show (here: the time reserve ends the batches earlier than the old version would). A keep folder read from the environment is one folder per process: the spec says "set it per board", or a batch overwrites its own copies.
