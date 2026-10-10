@@ -72,7 +72,7 @@ def one(args):
         ln = [x for x in p.stdout.splitlines() if x.startswith("{")]
         s = json.loads(ln[-1]) if ln else {"ok": False, "error": (p.stderr or "")[-200:]}
         row.update(placer_ok=bool(s.get("ok")), seconds=s.get("seconds"), hpwl=s.get("hpwl"), free_parts=s.get("free"),
-                   grid=s.get("grid"), error=s.get("error"))
+                   grid=s.get("grid"), channel=s.get("channel"), error=s.get("error"))
         if s.get("ok"):
             c = check(board)
             row.update(fails=c.get("fails"), causes=c.get("causes"), check_ok=c.get("ok"), check_error=c.get("error"))

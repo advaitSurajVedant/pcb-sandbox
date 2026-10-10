@@ -1,0 +1,40 @@
+{
+ "run_id": "2026-10-10-builder-pcb-x07-02",
+ "role": "builder",
+ "task": "pcb-x07",
+ "hypothesis": "a larger --spread (3, 4) lifts motor's free-part area ratio to .82 or more with rule 5 holding (static only, nothing routed)",
+ "commit": "uncommitted (driver commits the step); base 628657b",
+ "config": {
+  "placer": "router.place.placer",
+  "channel": 1,
+  "spread": [2, 3, 4],
+  "budget_s": 60,
+  "commands": [
+   "tools/q uv run python scripts/place_run_all.py --budget-s 60 --out runs/builder/placement-v4-s2 --channel 1 --spread 2",
+   "same with placement-v4-s3 --spread 3 and placement-v4-s4 --spread 4",
+   "uv run python scripts/place_check_dir.py runs/builder/placement-v4-s2 (and s3, s4)",
+   "uv run python scripts/place_sweep_table.py",
+   "uv run python scripts/place_motor_margins.py"
+  ]
+ },
+ "dataset": "data/boards/placement (35 place-v1 boards)",
+ "seeds": [0],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 120, "gpu_h": 0},
+ "outputs": [
+  "runs/builder/placement-v4/sweep.tsv",
+  "runs/builder/placement-v4/s2nd.txt",
+  "runs/builder/placement-v4-s2/",
+  "runs/builder/placement-v4-s3/",
+  "runs/builder/placement-v4-s4/"
+ ],
+ "informational_metrics": {
+  "s2_repeatable_diff": 0,
+  "rung": "s2 35x2.0; s3 35x3.0; s4 33x4.0 2x2.5",
+  "rule5": "s2 35/35 0 conflicts; s3 1 conflict, s4 3 conflicts (RX5808_diversityModule)",
+  "motor_area_ratio": "v3 .623 s2 .719 s3 .767 s4 .789",
+  "S2ND": "none",
+  "routed": "no"
+ },
+ "status": "done"
+}
