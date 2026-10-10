@@ -199,3 +199,21 @@ verify:
 rollback:
   Revert the release commit and remove the p1 line from eval/RELEASES. Under 6A no dev row, bar or noise file
   depends on it. Rows scored under the release stay on disk as informational.
+
+lead note (REVIEW c20261010-153610; adds facts, changes no option and no default):
+  - Recomputed by me: 34 boards, both hashes, the pin (eval/e2e.py line 45), 10 changed files under eval/, and
+    from import_closure.json 29 files on the path that scores a routed dev board, none of them a release file and
+    none changed since cce1b7c. The check's stored release_set has 15 names; the 16th, eval/tests/p0_fixtures.py,
+    is imported by 4 test files only (my rg) and is in no closure, so the sentence under "what stays valid" holds.
+  - Option 2B has two counts, and the text above gives the first only. 17 of 21 pass if any touching pads fail
+    (the rule of my spec for pcb-v9x). 18 of 21 pass if only pads of different nets fail: Horticulture's 12
+    touching pairs are all pads of one net, and that board has no other P0 reason (its pcb-9cz row: 36 reasons,
+    all pad-box overlaps, no part outside the area). Informational, the builder's rows with my counts.
+  - Option 6 is the Referee's, and I set no default beside its own. What each letter does to the work already
+    done: A and B keep v21's 3 A/A runs and joint-search-v1's gate 1 rows, so the next Referee steps stay as
+    planned (pcb-axx step 2, pcb-npg steps 2 and 3). C runs them again: the A/A job took 5 h 1 min and the gate 1
+    job is 1 h into about 2 h (my estimate).
+    Under A a line "p1 ..." enters eval/RELEASES. eval/baselines/publish.py finds a release by its line's first
+    word (lines 30-33, read by me), and my rg finds one other reader of that file in the .py files of eval/,
+    scoreboard/ and tools/: scoreboard/tools/tiers_rescore.py:268, which keeps the file's tail as run metadata.
+    Shell tools and hooks were not searched.
