@@ -4,6 +4,16 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- A gate tests the bead title's claim with a line of its own. pcb-3yu's title said the fallback "hands over none of
+  its own copper that a DRC error names"; my E1-E4 tested rounds, T0, shorts and T2 only, so dropbot passed while the
+  evaluator's loop deleted 17 of its 19 own items (own copper hanging on Freerouting copper pruned in later rounds;
+  c015057 REVIEW). **How to apply:** before a spec goes out, write the title's claim as one measurable gate line
+  (here: routed deleted_own = 0), and in REVIEW read that column in the table even when every gate says PASS.
+- A fix for an evaluator-limit artifact filed in the same cycle as a release request about that limit gives two
+  candidates, not one: the old version under the new release (stored boards, no routing) and the fix under the old
+  one. v21 trades T2 for fewer prune rounds (mearm .643 -> .571), so under a raised cap v20 is ahead on those boards.
+  **How to apply:** have the builder's table carry the old side scored with the limit lifted (it did), and name in
+  STATUS which version each answer of the human favours before the scoring bead is written.
 - Best rule after a release or suite change: the champion's A/A bar IS the line's first scored version there, so
   the line's best = the champion and the candidate is judged against it. Write that in the ledger row at the PLAN
   that asks for the bar (c012331 REVIEW: the row said "v20's e5 score is its best" for a day while pcb-wfb's spec
