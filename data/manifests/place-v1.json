@@ -1,0 +1,517 @@
+{
+ "name": "place-v1",
+ "ids": [
+  "1-Wire-Wing-pcb_1-Wire_Wing",
+  "16x12-bits-I2C_I2C_Servo",
+  "74Logic_SA_ADC_SA-ADC",
+  "APC_AtariPunkConsole",
+  "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+  "Amiga-A1012-PCB_Amiga-A1012",
+  "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+  "AzizLight_AzizLight",
+  "Biscay_Blueeye_sipm-comp",
+  "Biscay_Blueeye_sipm-fpga",
+  "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+  "HellScribe_HellScribe",
+  "IGN01A_IGN01A",
+  "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
+  "PWRmeter_PWMeter",
+  "Phased-Array-Microphone-using-FPGA_SateliteMicrophone",
+  "QRPCard_QRPCard",
+  "RX5808_diversityModule",
+  "SynthDrumTrigger_Synth_Drum_Trigger",
+  "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2",
+  "Teensy-3.5-Breakout-Boaard_Teensy_Uno",
+  "WordClock_v2.0_WordClock_v2",
+  "a123-battery-integration_BCM",
+  "anima_MotorDrive",
+  "basic_esp_board_basic_esp_board",
+  "boards_shift-register-demo-v2",
+  "boatcontrol_NonLatchingNO30A",
+  "cat-trainer_teensy_base_pcb",
+  "kitspace_aquarius",
+  "kitspace_led_driver",
+  "led_array_atmega8_led_array",
+  "one-shift-register_one-shift-register",
+  "ozinverter_ozinverterkicad",
+  "raspberrypi-3-usb-hub_usb_hub",
+  "rgb-led_rgb-led-v2",
+  "two-daisy-chained-shift-registers_two-shift-registers"
+ ],
+ "count": 36,
+ "rule": "place_p0 pass AND 0 KiCad free-part courtyards_overlap AND T0 true (canonical reference vs routed) AND T1 0 AND T2 1.0 under the screening router; one board per source repository kept by more footprints",
+ "screening_router": {
+  "name": "fr-keepout v19",
+  "commit": "6263c98",
+  "budget_s_per_board": 300,
+  "note": "informational"
+ },
+ "candidates": 139,
+ "filter_counts": {
+  "input_errors": 487,
+  "footprint_range": 98,
+  "not_in_pool": 169,
+  "dup_uuid": 55,
+  "candidates": 139,
+  "place_p0 fail": 84,
+  "T2 below 1": 16,
+  "same-repo duplicate": 1,
+  "T1 nonzero": 2,
+  "same_repo_drops": 1,
+  "selected": 36
+ },
+ "boards": [
+  {
+   "id": "1-Wire-Wing-pcb_1-Wire_Wing",
+   "repository": "https://github.com/j3270/1-Wire-Wing-pcb",
+   "author": "j3270",
+   "footprints": 23,
+   "fixed": 5,
+   "free": 18,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 49.2
+  },
+  {
+   "id": "16x12-bits-I2C_I2C_Servo",
+   "repository": "https://github.com/cherault/16x12-bits-I2C",
+   "author": "cherault",
+   "footprints": 55,
+   "fixed": 23,
+   "free": 32,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 10.3
+  },
+  {
+   "id": "74Logic_SA_ADC_SA-ADC",
+   "repository": "https://github.com/schilkp/74Logic_SA_ADC",
+   "author": "schilkp",
+   "footprints": 191,
+   "fixed": 7,
+   "free": 184,
+   "copper_layers": 2,
+   "in_dev": [
+    "dev-v2"
+   ],
+   "author_in_dev": [
+    "dev-v2"
+   ],
+   "screen_route_wall_s": 236.4
+  },
+  {
+   "id": "APC_AtariPunkConsole",
+   "repository": "https://github.com/UEPro/APC",
+   "author": "UEPro",
+   "footprints": 30,
+   "fixed": 9,
+   "free": 21,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 6.3
+  },
+  {
+   "id": "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+   "repository": "https://github.com/madworm/AVR-ISP_level-shifter",
+   "author": "madworm",
+   "footprints": 27,
+   "fixed": 6,
+   "free": 21,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 16.8
+  },
+  {
+   "id": "Amiga-A1012-PCB_Amiga-A1012",
+   "repository": "https://github.com/sgust/Amiga-A1012-PCB",
+   "author": "sgust",
+   "footprints": 24,
+   "fixed": 8,
+   "free": 16,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 29.9
+  },
+  {
+   "id": "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+   "repository": "https://github.com/KaeptnBalu/Arduino_Lipo_Storage_Discharger",
+   "author": "KaeptnBalu",
+   "footprints": 42,
+   "fixed": 6,
+   "free": 36,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 7.3
+  },
+  {
+   "id": "AzizLight_AzizLight",
+   "repository": "https://github.com/devttys0/AzizLight",
+   "author": "devttys0",
+   "footprints": 55,
+   "fixed": 2,
+   "free": 53,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 8.7
+  },
+  {
+   "id": "Biscay_Blueeye_sipm-comp",
+   "repository": "https://github.com/team-impulse/Biscay_Blueeye",
+   "author": "team-impulse",
+   "footprints": 57,
+   "fixed": 6,
+   "free": 51,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 19.0
+  },
+  {
+   "id": "Biscay_Blueeye_sipm-fpga",
+   "repository": "https://github.com/team-impulse/Biscay_Blueeye",
+   "author": "team-impulse",
+   "footprints": 24,
+   "fixed": 7,
+   "free": 17,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 14.3
+  },
+  {
+   "id": "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+   "repository": "https://github.com/wickerbox/E202VAR-Natural-Radio-Receiver",
+   "author": "wickerbox",
+   "footprints": 51,
+   "fixed": 9,
+   "free": 42,
+   "copper_layers": 2,
+   "in_dev": [
+    "dev-v2"
+   ],
+   "author_in_dev": [
+    "dev-v2"
+   ],
+   "screen_route_wall_s": 7.3
+  },
+  {
+   "id": "HellScribe_HellScribe",
+   "repository": "https://github.com/devttys0/HellScribe",
+   "author": "devttys0",
+   "footprints": 51,
+   "fixed": 2,
+   "free": 49,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 8.2
+  },
+  {
+   "id": "IGN01A_IGN01A",
+   "repository": "https://github.com/AstronomickaExpedice/IGN01A",
+   "author": "AstronomickaExpedice",
+   "footprints": 24,
+   "fixed": 4,
+   "free": 20,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 18.9
+  },
+  {
+   "id": "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
+   "repository": "https://github.com/ohdsp/PSU-5V-6V-Dual9V",
+   "author": "ohdsp",
+   "footprints": 103,
+   "fixed": 17,
+   "free": 86,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 9.4
+  },
+  {
+   "id": "PWRmeter_PWMeter",
+   "repository": "https://github.com/F6ITU/PWRmeter",
+   "author": "F6ITU",
+   "footprints": 20,
+   "fixed": 7,
+   "free": 13,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 6.7
+  },
+  {
+   "id": "Phased-Array-Microphone-using-FPGA_SateliteMicrophone",
+   "repository": "https://github.com/LeastSignificantBit/Phased-Array-Microphone-using-FPGA",
+   "author": "LeastSignificantBit",
+   "footprints": 21,
+   "fixed": 5,
+   "free": 16,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 6.7
+  },
+  {
+   "id": "QRPCard_QRPCard",
+   "repository": "https://github.com/devttys0/QRPCard",
+   "author": "devttys0",
+   "footprints": 33,
+   "fixed": 2,
+   "free": 31,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 26.5
+  },
+  {
+   "id": "RX5808_diversityModule",
+   "repository": "https://github.com/Virtex7/RX5808",
+   "author": "Virtex7",
+   "footprints": 44,
+   "fixed": 2,
+   "free": 42,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 37.0
+  },
+  {
+   "id": "SynthDrumTrigger_Synth_Drum_Trigger",
+   "repository": "https://github.com/dqmcdonald/SynthDrumTrigger",
+   "author": "dqmcdonald",
+   "footprints": 31,
+   "fixed": 5,
+   "free": 26,
+   "copper_layers": 2,
+   "in_dev": [
+    "dev-v2"
+   ],
+   "author_in_dev": [
+    "dev-v2"
+   ],
+   "screen_route_wall_s": 14.1
+  },
+  {
+   "id": "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2",
+   "repository": "https://github.com/mjs513/Teensy-3.5-Breakout-Boaard",
+   "author": "mjs513",
+   "footprints": 42,
+   "fixed": 35,
+   "free": 7,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 10.2
+  },
+  {
+   "id": "Teensy-3.5-Breakout-Boaard_Teensy_Uno",
+   "repository": "https://github.com/mjs513/Teensy-3.5-Breakout-Boaard",
+   "author": "mjs513",
+   "footprints": 28,
+   "fixed": 25,
+   "free": 3,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 11.4
+  },
+  {
+   "id": "WordClock_v2.0_WordClock_v2",
+   "repository": "https://github.com/icchalmers/WordClock_v2.0",
+   "author": "icchalmers",
+   "footprints": 25,
+   "fixed": 3,
+   "free": 22,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 6.6
+  },
+  {
+   "id": "a123-battery-integration_BCM",
+   "repository": "https://github.com/MITEVT/a123-battery-integration",
+   "author": "MITEVT",
+   "footprints": 67,
+   "fixed": 11,
+   "free": 56,
+   "copper_layers": 4,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 13.1
+  },
+  {
+   "id": "anima_MotorDrive",
+   "repository": "https://github.com/LeStarch/anima",
+   "author": "LeStarch",
+   "footprints": 62,
+   "fixed": 9,
+   "free": 53,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 34.2
+  },
+  {
+   "id": "basic_esp_board_basic_esp_board",
+   "repository": "https://github.com/wolfeidau/basic_esp_board",
+   "author": "wolfeidau",
+   "footprints": 27,
+   "fixed": 8,
+   "free": 19,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 8.2
+  },
+  {
+   "id": "boards_shift-register-demo-v2",
+   "repository": "https://github.com/OSHPark/boards",
+   "author": "OSHPark",
+   "footprints": 36,
+   "fixed": 3,
+   "free": 33,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 6.8
+  },
+  {
+   "id": "boatcontrol_NonLatchingNO30A",
+   "repository": "https://github.com/antevens/boatcontrol",
+   "author": "antevens",
+   "footprints": 27,
+   "fixed": 11,
+   "free": 16,
+   "copper_layers": 4,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 36.6
+  },
+  {
+   "id": "cat-trainer_teensy_base_pcb",
+   "repository": "https://github.com/james481/cat-trainer",
+   "author": "james481",
+   "footprints": 28,
+   "fixed": 13,
+   "free": 15,
+   "copper_layers": 2,
+   "in_dev": [
+    "dev-v2"
+   ],
+   "author_in_dev": [
+    "dev-v2"
+   ],
+   "screen_route_wall_s": 82.6
+  },
+  {
+   "id": "kitspace_aquarius",
+   "repository": "https://github.com/LincolnUehara/Aquarius",
+   "author": "LincolnUehara",
+   "footprints": 76,
+   "fixed": 6,
+   "free": 70,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 19.2
+  },
+  {
+   "id": "kitspace_led_driver",
+   "repository": "https://github.com/eulerlab/open-visual-stimulator",
+   "author": "eulerlab",
+   "footprints": 26,
+   "fixed": 7,
+   "free": 19,
+   "copper_layers": 2,
+   "in_dev": [
+    "dev-v2"
+   ],
+   "author_in_dev": [
+    "dev-v2"
+   ],
+   "screen_route_wall_s": 8.8
+  },
+  {
+   "id": "led_array_atmega8_led_array",
+   "repository": "https://github.com/jnduli/led_array_atmega8",
+   "author": "jnduli",
+   "footprints": 63,
+   "fixed": 2,
+   "free": 61,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 7.9
+  },
+  {
+   "id": "one-shift-register_one-shift-register",
+   "repository": "https://github.com/MarginallyClever/one-shift-register",
+   "author": "MarginallyClever",
+   "footprints": 25,
+   "fixed": 8,
+   "free": 17,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 6.8
+  },
+  {
+   "id": "ozinverter_ozinverterkicad",
+   "repository": "https://github.com/jdevine82/ozinverter",
+   "author": "jdevine82",
+   "footprints": 68,
+   "fixed": 8,
+   "free": 60,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 8.4
+  },
+  {
+   "id": "raspberrypi-3-usb-hub_usb_hub",
+   "repository": "https://github.com/ar13pit/raspberrypi-3-usb-hub",
+   "author": "ar13pit",
+   "footprints": 21,
+   "fixed": 21,
+   "free": 0,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 22.1
+  },
+  {
+   "id": "rgb-led_rgb-led-v2",
+   "repository": "https://github.com/coredump-ch/rgb-led",
+   "author": "coredump-ch",
+   "footprints": 22,
+   "fixed": 8,
+   "free": 14,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 7.3
+  },
+  {
+   "id": "two-daisy-chained-shift-registers_two-shift-registers",
+   "repository": "https://github.com/MarginallyClever/two-daisy-chained-shift-registers",
+   "author": "MarginallyClever",
+   "footprints": 42,
+   "fixed": 8,
+   "free": 34,
+   "copper_layers": 2,
+   "in_dev": [],
+   "author_in_dev": [],
+   "screen_route_wall_s": 19.1
+  }
+ ]
+}

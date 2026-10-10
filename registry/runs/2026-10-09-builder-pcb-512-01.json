@@ -1,0 +1,19 @@
+{
+  "run_id": "2026-10-09-builder-pcb-512-01",
+  "role": "builder",
+  "task": "pcb-512",
+  "hypothesis": "at least 35 dev-pool boards pass the place-v1 rule",
+  "commit": "3932a75",
+  "config": {"rule": "place_p0 pass AND 0 KiCad free-part courtyards_overlap AND T0 true AND T1 0 AND T2 1.0; one revision per repository", "screening_router": "fr-keepout v19 (6263c98), 300 s per board"},
+  "dataset": "data/manifests/place-v1.json",
+  "seeds": [],
+  "budget": {"wall_s": 0, "gpu_h": 0},
+  "used": {"wall_s": 0, "gpu_h": 0},
+  "outputs": ["data/boards/placement/", "data/manifests/place-v1.json", "data/manifests/place-v1.SHA256SUMS", "scripts/place_v1_build.py", "scripts/place_v1_verify.py", "scripts/place_v1_t0.py"],
+  "informational_metrics": {
+    "filter_counts": {"input_errors": 487, "footprint_range": 98, "not_in_pool": 169, "dup_uuid": 55, "candidates": 139, "place_p0_fail": 84, "T1_nonzero": 2, "T2_below_1": 16, "same_repo_revision_drop": 1, "selected": 36},
+    "kicad_free_overlap_after_p0_pass": 0,
+    "verify": {"sha256_ok": 36, "place_p0_pass_on_data_paths": 36, "T0_true_on_3": true}
+  },
+  "status": "done"
+}
