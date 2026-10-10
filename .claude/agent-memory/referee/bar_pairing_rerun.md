@@ -45,3 +45,21 @@ seen. A tool-enforced order is the evidence; a promise in a handoff is not (pcb-
 - v20 result (e5, 2026-10-10): line_gain no and rule A reject, both decided by the two error rows; without those two
   boards (arithmetic only) all three Gain rules hold (+0.0171 on 54 boards) and dev-v2 says promote. No hidden-test
   run was made (0 of 4 used).
+- v21 result (e5, 2026-10-10, pcb-pfo): line_gain yes by all three rules (dev-v2 +0.0212, Use mean 0.9515 against
+  0.9302), rule A "promote, pending hidden test"; no error row (most prune rounds 16). Hidden-test task pcb-t4e
+  was created, not run; champions.json unchanged. Check its state before quoting v21 as champion.
+- verdict_rerun.py now holds CFGS, one block per candidate (`--cfg v20|v21`). Before opening a new candidate's
+  re-run rows, prove the edit on rows already seen: `--cfg v20 --expect runs/referee/e5-aa/v20-verdict.stdout.json`
+  prints "same": true and writes nothing. `--out-summary <file>` stores the stdout (no shell redirect). After the
+  reading is filled in, `--expect` on the candidate's own stdout file shows the numbers did not move.
+- aa_runs.py jobs remove their worktree when every run passed: rows and board folders are then under
+  runs/eval/<run id>/<suite> (file times kept). Every later step adds its own release worktree and removes it.
+- First-run changes often do not repeat: v21 4 of 15 re-run boards (3 lost clean, 1 fell back to the bar), v20 2 of
+  13. A first-run aggregate (0.9529) overstates the Use mean (0.9515); never hand it to the lead as a result.
+- Load window pattern (see [[load-window-file-times]]): window list from file times before rows; window boards that
+  were not re-run get a `-win` run in the re-run job; report line (4) = each window board's second row alone in
+  place of its verdict value, arithmetic only; "differs" (line_gain verdict or rule A overall text) defined before
+  the rows. The job's cpu_s / wall_s beside the bar's runs says whether the job itself is the load (v21: 1.36
+  against 1.37 to 1.39, so not). About 28 runnable tasks beside 19 boards did not move v21's verdict.
+- Playbook votes go in the handoff's "playbook votes" line; leave the (+n/-m) counters in the playbook file alone
+  (they did not change after the pcb-pfo step-2 votes, so something else applies them).

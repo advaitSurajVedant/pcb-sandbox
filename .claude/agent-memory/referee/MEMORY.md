@@ -5,7 +5,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [playbook line cap](playbook_line_cap.md) — pb.py lint: 80 lines max; score-candidate-release is full; champion update = set_champion.py (single-run only)
 - [prune-cap error row](prune_cap_error_row.md) — "did not converge" = cap 30, not the board (32/69/46 rounds, T2 measurable); prune_replay.py; RFC pcb-g5x open; e5 row stays T0 fail
 - [FR 2.5.0 check](fr250_reference_check.md) — plain 2.5.0 not better on dev-v2 e5 (fr250_e5.py); rules in docstring before rows; mean without error boards; CPU next to wall
-- [bar pairing + re-run](bar_pairing_rerun.md) — bar_pairing.py prereg/merge/publish/changed, then verdict_rerun.py; prune-cap error rows move between runs (v20: no/reject by 2 error rows); worktree add works in sandbox
+- [bar pairing + re-run](bar_pairing_rerun.md) — bar_pairing.py steps, then verdict_rerun.py --cfg/--expect/--check; v20 no/reject (2 error rows), v21 yes/promote pending hidden test (pcb-t4e); -win load-window run; first-run changes often don't repeat
 - [noise floor + bar files](noise_floor_files.md) — noise_e5.py then rows_e5.py; T0/clean via compare.board_value (error row: status ok, T0 fail, T2 0); 3-run bar has no champion_run
 - [place e2e scorer](place_e2e_scorer.md) — e6 draft; git-archive tree; clean ceiling 33/35; grid fits 25/35; list capped DRC types before a verdict; place_report.py
 - [place P0 calibration](place_p0_calibration.md) — 139 refs; own-frame pad box 59 pass not 61 (round pads at 45°); rerun whole suite before predicting; p0cal.py --tag, pin.py

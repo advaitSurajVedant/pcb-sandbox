@@ -47,5 +47,12 @@
   "last_used": "2026-10-08",
   "ok": 12,
   "uses": 12
+ },
+ "score-vs-multi-run-bar": {
+  "created": null,
+  "fail": 0,
+  "last_used": "2026-10-10",
+  "ok": 1,
+  "uses": 1
  }
 }
