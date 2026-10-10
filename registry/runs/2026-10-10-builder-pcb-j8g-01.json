@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-10-builder-pcb-j8g-01",
+  "role": "builder",
+  "task": "pcb-j8g",
+  "hypothesis": "the stored e6 A/A logs of fr-keepout@v21 say where the 300 s go and when the last gain lands (measurement, no line)",
+  "commit": "2584b63",
+  "config": {"script": "scripts/frozen_time_budget.py", "inputs": "runs/eval/fr-keepout@v21-e6-aa1..aa3/dev-v2", "cpus": "8-15,24-31", "routed": false},
+  "dataset": "dev-v2 (stored runs)",
+  "seeds": [0],
+  "budget": {"wall_s": 60, "gpu_h": 0},
+  "used": {"wall_s": 5, "gpu_h": 0},
+  "outputs": ["runs/builder/frozen-time-budget/rows.jsonl", "runs/builder/frozen-time-budget/report.md", "runs/builder/frozen-time-budget/f_rows.txt"],
+  "informational_metrics": {"rows": 168, "incomplete_boards": 22, "pass1_own_end_with_left_3of3_boards": 15, "end_left_ge_30s_runs": "133/168", "boards_unconnected_differs": "13/56"},
+  "status": "done"
+}
