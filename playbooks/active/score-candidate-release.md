@@ -20,6 +20,8 @@ verified_by: [pcb-yr5, pcb-7cf]
   and removes the worktree. After you read the .md, add notes with the same args plus `--report-only --notes
   runs/referee/<id>-notes.md`, which uses a short-lived eval-only worktree. If a step fails after the run, the
   worktree is kept and `--skip-run` resumes from it. Manual fallback: playbook score-candidate-manual.
+- [score-candidate-release-25] (+0/-0) Champion update per suite, no hand edit of champions.json (pcb-j7g): `uv run python
+  scoreboard/tools/set_champion.py ... --dry-run`, then without (args: its docstring); "rows_equal" true, fix "review" keys.
 
 ## Verify
 - [score-candidate-release-7] (+1/-0) Script summary line: "status" is the release name (e1), not
