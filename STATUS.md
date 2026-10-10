@@ -5,18 +5,17 @@ Kit 7.1 (2026-10-08): the goal is end to end (schematic and starter board in, pl
 M1 now covers placement too: the place-v1 suite and the end-to-end scorer. Placement tier P0 comes before T0.
 e5 released (RELEASES e5 = 716d345; pytest 191, canaries 20/20, hashes match); no e5 rows yet. dev-v2 (56 real
 boards) promotes, dev-v1 guards. One gpu-run job per role (9f1f41b).
-Placement data done: pcb-512 closed (c181750, 34 turns). place-v1 = 36 boards in data/boards/placement (input,
-reference, both .kicad_pro, fixed.json); manifest and SHA256SUMS check; place_p0 36/36 on the final paths. 37 met
-the rule; Teensy_35_Breakout_v1 was dropped (a revision of v2). 5 of the 36 are also in dev-v2. Freeze task
-pcb-6wn stays deferred until fr-keepout is frozen. pcb-bqd (builder): drop usb_hub (0 free parts) and t1 -> 35.
-Referee c181750 (44 turns): pcb-n03 step 1c, the P0 calibration (Results). A/A job e5-aa-j1-20261009-154227
-(v16 x3 dev-v2 + dev-v1) was still running at 18:35, exit about 19:40; pcb-2mc is deferred until then.
+Placement data done (pcb-512 closed): place-v1 = 36 boards in data/boards/placement (input, reference, both
+.kicad_pro, fixed.json; manifest and SHA256SUMS check; place_p0 36/36); 5 are also in dev-v2. Freeze pcb-6wn is
+deferred until fr-keepout is frozen; pcb-bqd (drop usb_hub with 0 free parts, and t1 -> 35) is deferred behind
+pcb-g6o. A/A job e5-aa-j1-20261009-154227 (v16 x3 dev-v2 + dev-v1): running at 18:38, exit about 19:40; pcb-2mc deferred.
 Lead reading ADR-0007 (draft scorer; the human confirms it at the scorer's release): the pad box of a part
 without courtyard is taken in the part's own frame; a footprint with no courtyard and no pads has no P0 extent.
 Champion: fr-keepout v16 (20c48ec). Candidate v20 (f1ef758, vias-only stitch batch) needs an e5 score with
 rule A (pcb-wfb), then the hidden test (harness pcb-0te done, 0 of 4 monthly runs used).
-Method lines (methods.md, no change: nothing scored): fr-keepout active, no builder steps left, frozen after
-pcb-wfb and pcb-14j; placement exploring (gate 1: 0 of 3); joint-search, predictor, own-router queued. No floor yet.
+Method lines (methods.md, no change at PLAN c183703: nothing scored): fr-keepout active, no builder steps left,
+frozen after pcb-wfb and pcb-14j; placement exploring (gate 1: 0 of 3; its block of 2 starts now with pcb-g6o);
+joint-search, predictor, own-router queued. No floor yet (j1 still running at 18:38).
 
 ## Results (referee)
 Draft placement scorer, informational, in no release (scoreboard/reports/2026-10-09-place-p0-calibration.md):
@@ -49,12 +48,13 @@ e2 (reference only): Freerouting 2.4.1 dev-v1 mean T2 .9833, clean .897; smoke-v
 - Cost (1 day): $93 (lead 38.9, referee 38.7); referee steps run long (44 turns for 1c). DRC uses stored zone
   fills (no refill). bms-c1 uses 263-273 of 300 s. A 2nd gpu-run job per role exits 75.
 
-## Next (REVIEW c20261009-181750; method lines unchanged: nothing scored, no noise floor yet)
-- [builder] pcb-g6o (P0, placement, block of 2): placer v1 end to end through fr-keepout; it may use the
-  builder's gpu-run slot. pcb-bqd (P2) before the freeze: drop usb_hub and t1, add a minimum of free parts.
-- [referee] poll j1; once it has exited, pcb-2mc step 2 (launch j2, at most 10 turns). pcb-n03 step 1b: the two
-  ADR-0007 fixes with one test each, the 2 missing fixtures, rerun p0cal into a new rows file, full eval pytest.
+## Next (PLAN c20261009-183703; method lines unchanged: nothing scored, no noise floor yet)
+- [builder] pcb-g6o (P0, placement, block of 2), step 1: the placer in router/place/ (legalizer first, then global
+  placement), informational P0 on 35 boards (usb_hub skipped). Step 2: route with v19, register, scoring task.
+- [referee] pcb-n03 step 1b: poll j1 first (exited: pcb-2mc step 2, launch j2, at most 10 turns); the two ADR-0007
+  fixes with tests, rerun into p0cal_1b.jsonl (61 pass expected), full eval pytest, reserve candidates.
 - Then: pcb-2mc publish (e5 floor, v16 rows), pcb-wfb (v20, rule A, then the hidden test), pcb-14j, pcb-nig.
-- PLAN to weigh after 1b: route the newly passing references with v19 (builder job) as reserve boards for place-v1.
+- Next PLAN: pcb-bqd (deferred behind the block) gets the minimum of free parts (manifest: 0, 3, 7, 13, ...)
+  and, if 1b names reserve candidates, a builder job that routes them with v19 (35 is the suite's minimum).
 - Lead: after pcb-wfb and pcb-14j publish, park fr-keepout (frozen), placement active; then open pcb-6wn.
 - [human] add torch to pyproject.toml (run.sh) so the GPU check pcb-h0g can run.
