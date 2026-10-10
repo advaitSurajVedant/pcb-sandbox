@@ -663,3 +663,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-08 02:47 | supervisor | ok | 16 | 22/5.3k (251.1k) | 4 | 0 | fcc0b9b | Cycle 20261008-020142-c1 is fine to continue. The only problem was the referee step runni… |
 | | logbook | | | | | | c7a7937 | run history and failures updated |
 
+near-cap lead:REVIEW 62
