@@ -7,12 +7,12 @@ group, so the plateau and park rules apply; gain bar on dev-v2: +.01 mean T2. No
 Champion and bar: fr-keepout v16 (20c48ec), per board the mean of its 3 A/A runs. Inner router: Freerouting 2.4.1.
 v20 (f1ef758): NO gain, rule A reject (pcb-wfb; Results: 2 evaluator error rows count as T0 failures); v16 stays the line's best; no hidden-test run (0 of 4 used).
 v21 (router f5d8428) is registered, NOT scored. pcb-pfo step 1 of 3 done: job e5-v21-20261010-024836 runs since 02:48:36,
-no exit code at 03:16 (expected about 04:35); rule texts published as a draft before the launch; no v21 row was read. Error rows (pcb-bmg; Referee replay, not a result): all 3 are the evaluator's 30-round cap (RFC pcb-g5x).
-Placement: gate 1 passed (placement-v2, e1bac4a); gate 2 at 9 steps: 3 counted, 3 pending. placement-v3 (cb429a4): no
+no exit code at 03:35 (expected about 04:35); rule texts published as a draft before the launch; no v21 row was read. Where the bar loses connections (pcb-nig; Referee diagnosis from stored rows, not a result): 80% unrouted at the end of Freerouting's first pass, 72% on 4 boards at the time cap (Aleste alone 56%), 20% lost after it, nearly all on boards with deleted copper. Error rows (pcb-bmg; Referee replay, not a result): all 3 are the evaluator's 30-round cap (RFC pcb-g5x).
+Placement: gate 1 passed (placement-v2, e1bac4a); gate 2 at 9 steps: 3 counted, 4 pending. placement-v3 (cb429a4): no
 Referee number (pcb-k9f); builder, informational (pcb-3wt): it loses 65 connections on 5 boards, 59 on motor and 74Logic,
-the reference placement 0. placement-v4 in work, not registered (pcb-x07 step 1 of 2; builder, informational, static,
-nothing routed): --spread 2 moves 35 of 35 placements, P0 35 of 35, pad check 0, but motor stays packed (.72 of the
-reference's free-part area; peak wire demand 2.59 -> 3.28, reference 1.29). Routed T2 (step 2, after the v21 job) is the test; step 1c now (no routing): rung per board, static sweep of --spread 3 and 4.
+the reference placement 0. placement-v4 in work, not registered (pcb-x07 steps 1 and 1c done; builder, informational, static,
+nothing routed): --spread 2 moves 35 of 35 placements, P0 35 of 35, pad check 0, but motor stays packed (.72 of the reference's free-part area;
+peak wire demand 2.59 -> 3.28, reference 1.29). --spread 3 and 4 are out (motor .77 and .79, .82 asked). Routed T2 with --spread 2 (step 2, after the v21 job) is the test.
 Freeze pcb-6wn waits for fr-keepout's freeze. Scorer (pcb-n03): draft; 2c-2 deferred. Grid floor places 25 of 35 (RFC pcb-tq4).
 Method lines (methods.md): fr-keepout active (2 of 11 steps since a gain, 3 pending; v21's score, then the freeze); placement exploring.
 
@@ -44,17 +44,17 @@ Draft placement scorer (e6 material), informational, in no release:
   P8000 had 30 in v20's Referee row) and the row moves between runs. 44 of 56 dev-v2 boards were not run with v21.
 - Which version is ahead depends on the human's answer to pcb-g5x: under e5 v21 avoids v20's capped rows; under a raised
   cap v20's stored boards can be scored without routing, and v21 gives up T2 on mearm and NRC2016 (one run, informational).
-- Load beside verdict runs: v20's dev-v2 first run overlapped foreground batches (13 changed boards re-run; pcb-eur). v21's job: load 4.67 at 03:03 (builder's 4-job placer and DRC batch on its own CPUs, no routing; the rest not checked).
+- Load beside verdict runs: v20's dev-v2 first run overlapped foreground batches (13 changed boards re-run; pcb-eur). v21's job: about 28 runnable tasks beside it from about 03:16 to 03:32 (uptime 28.97, 30.06, 16.86 at 03:27:46; 1.54, 13.14, 15.70 at 03:36:21; my fit). Not the job (bar runs use 1.4 CPUs), not the commit hook, not the builder's pinned 2-minute batches: cause NOT found, CPUs unknown. By v16's board times (v21's not read) karabas-nano and 2 or 3 kitspace boards at the time cap were routed then: a no-gain or rule A reject resting on them is weak, a gain is not.
 - Placement: a P0 pass alone is not a legal placement (pad rule: the human's option at e6); the pad-box rule rejects
   18 human references KiCad passes. Grid floor: 10 of 35 boards get no placement, so gate 3 would be easy (pcb-tq4).
-  pcb-3wt names no cause for 40 of v3's 65 lost connections; more router time is not ruled out. Gate 2: 6 of 9 steps spent, 7 after step 1c; the 9th can fall before place-v1 is released.
+  pcb-3wt names no cause for 40 of v3's 65 lost connections; more router time is not ruled out. Gate 2: 7 of 9 steps spent; the 9th can fall before place-v1 is released. A congestion term (v5 idea) has a column on motor (peak demand 2x the reference), none on 74Logic.
 - Clean ceiling unmeasured (2c-2). dev-v1 is saturated; 31 of 56 dev-v2 boards can never be clean (input errors).
 
-## Next (PLAN c20261010-031614; a wait cycle, no line changes status; e5 is the release, RFCs pcb-g5x and pcb-tq4 open)
+## Next (PLAN c20261010-031614, updated at its REVIEW; a wait cycle, no line changes status; RFCs pcb-g5x and pcb-tq4 open)
 - [referee] pcb-pfo (P0, in progress), STEP 2 once job e5-v21-20261010-024836 has an exit code (about 04:35): rows,
   changed list, the one re-run. Step 3: line_gain, rule A; hidden test ("not worse") only at promote. Until then no
-  routing and no eval/ edit: pcb-nig (P1, rewritten): where v16 and plain Freerouting lose connections on dev-v2, from stored e5 rows.
-- [builder] pcb-x07 (P0, placement) STEP 1c, no routing: the rung each board got, motor's margins, static sweep of --spread 3
-  and 4, the second setting for step 2 fixed before any routing. Next PLAN parks the bead: measurement work until the gate opens.
+  routing and no eval/ edit (pcb-nig is closed). Next PLAN, before any row is read: the load lines for the v21 report (boards routed 03:15 to 03:33, wall_s and cpu_s / wall_s beside the bar runs, the verdict also with those boards' re-run rows alone).
+- [builder] pcb-x07 (P0, placement): step 1c done; step 2 (route 12 boards, --spread 2 only) waits for the job's end. Next PLAN
+  parks the bead (bd defer) and gives the builder no-line measurement work, so no placement step is spent on a gate check.
 - After the verdict (about 4 cycles): pcb-x07 step 2 (route 12 boards); freeze fr-keepout (v21 if promote and the hidden test passes, else v16); placement active; pcb-6wn; pcb-k9f.
-- [human] RFC pcb-g5x (prune cap: keep e5, or cap 200 in a new release; how the bar carries over); pcb-tq4; torch; "both runs" reading; placement gate 2 falls due at 9 builder steps (7 spent after this cycle) and counts only on a released place-v1, which needs the freeze and your yes. Token report 10-10: lead $58 of $122.
+- [human] RFC pcb-g5x (prune cap: keep e5, or cap 200 in a new release; how the bar carries over); pcb-tq4; torch; "both runs" reading; placement gate 2 falls due at 9 builder steps (7 spent) and counts only on a released place-v1, which needs the freeze and your yes; who else ran about 28 tasks on this machine 03:16 to 03:32 (beside the v21 job)? Token report 10-10: lead $62 of $128.
