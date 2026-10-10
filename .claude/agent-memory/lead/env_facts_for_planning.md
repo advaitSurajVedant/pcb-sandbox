@@ -4,6 +4,16 @@ description: Machine facts that shape task specs: KiCad version, local routed bo
 metadata:
   type: project
 ---
+Checked 2026-10-10 (PLAN c005157):
+- Cycle steps are sequential: PLAN, builder, referee, REVIEW (commit times of c234745: 23:53, 00:01, 00:14,
+  00:19). A job the referee launches overlaps the NEXT cycle's builder step, not the same cycle's; the builder's
+  step of the launching cycle may route in the foreground if no referee job is running at PLAN time. Take a
+  step's times from `git log --format=%ci`, not from a handoff's "about" (I first read this as parallel).
+- Per-board router log of a suite run: runs/eval/RUN/SUITE/BOARD/s0/candidate.log (one JSON line: legalize,
+  reroute, stitch, fallback, each with before and after as shorts, unconnected, errors); routed.kicad_pcb and
+  input.kicad_pcb are kept beside it. e5 prune cap: eval/metrics.py MAX_PRUNE_ROUNDS = 30.
+- sed -i on STATUS.md or comms/plans/, and printf with brackets appended to a file, are blocked in a cycle run:
+  Read a few lines, then Edit with a unique substring (several Edits to one file in one message work).
 Checked 2026-10-09 (PLAN c232139):
 - Steering a role's next step: a role resumes its in_progress bead, so make the wanted bead the only one in
   progress (`bd undefer <id>`, then `bd update <id> --status in_progress`) and `bd defer` the other with a note.

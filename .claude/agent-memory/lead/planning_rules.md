@@ -4,6 +4,15 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- A candidate's T0 or T1 error row whose verdict is already fixed by a rule (c005157: v20 on NRC2016, "a T0
+  failure in either run counts"): do not wait for the verdict with an idle builder. In the same PLAN that launches
+  the re-run, diff the candidate's and the champion's router log on that board (2 calls) to find the stage only
+  the candidate has, and open the fix block with a no-routing step 1 on the kept routed board.
+  **Why:** the verdict could not change, and waiting would have cost a cycle; the log diff named the grid fallback
+  (own DRC errors 7 to 15), which v16 does not have.
+  **How to apply:** the spec says "a lead, not a cause" and carries a stop rule (the builder's own measurement
+  contradicts the lead = no code change); the referee's diagnosis bead stays separate; the version is registered
+  only in the routing step, after GATE OPEN.
 - A re-run rule fixed before the rows must say how an evaluator error row counts (error is not an integrity
   diff) and whether the re-run can clear it. c001934: my rule said "a T0 or T1 failure in either run counts"; v20's
   first run had one "pruning did not converge" row (T0_integrity_ok true), which e5's board rule scores as a T0

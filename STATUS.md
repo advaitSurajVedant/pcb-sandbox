@@ -10,17 +10,17 @@ Freerouting 2.4.1 reference (1 run); champions.json is on e5 for dev-v2 and dev-
 v20 (f1ef758) has NO verdict yet. pcb-wfb step 2 is done: pairing and re-run rule copied into the report draft
 before any row was read; first-run rows published; 13 of 153 boards changed (dev-v2 12, dev-v1 1, 0 synthetic).
 First run, not a result: 9 boards up by more than max(.03, 3 x spread), 5 clean where v16 never was, 1 down
-(NRC2016_usb_sio, an evaluator error row: see Risks). The one re-run of the 13 (job4.json, dry run clean) waits
-for the slot: the FR 2.5.0 job (pcb-14j, e5-fr250-20261009-233323) was still running at 00:48. Hidden test: 0 of 4.
+(NRC2016_usb_sio, an evaluator error row: see Risks). The FR 2.5.0 job ended (exit 0, 0 censored): the re-run of
+the 13 (job4.json) launches in this cycle's referee step. Hidden test: 0 of 4. PLAN 005157 opened fix pcb-3yu
+(v21): on NRC2016 v20's only stage beyond v16 is the grid fallback (own DRC errors 7 -> 15); a lead, not a cause.
 Placement: gate 1 passed (placement-v2, e1bac4a); gate 2 at 9 steps: 3 counted, 2 pending. placement-v3 (cb429a4:
-v2 plus --channel 1) has no Referee number (pcb-k9f: draft run on the 35 boards). Builder, informational (pcb-yf8
-closed): v3's placer on 104 pool boards outside place-v1. Reference passes P0 (22): 21 placed, all 21 pass P0 and
-the pad check; the 22nd has 0 free parts and the placer raises instead of returning the input. Reference fails
-P0 (82): 58 pass P0, 0 pad conflicts; 14 "no feasible cell", 9 outlines that do not close, 1 pad-box overlap.
+v2 plus --channel 1) has no Referee number (pcb-k9f: draft run on the 35 boards). Builder, informational (pcb-yf8):
+v3's placer on 104 pool boards outside place-v1. Reference passes P0 (22): 21 placed and pass; 1 has 0 free parts
+and the placer raises. Reference fails P0 (82): 58 pass; 14 no feasible cell, 9 open outlines, 1 pad-box overlap.
 place-v1 data = 35 boards ("about 40" asked); freeze pcb-6wn waits for fr-keepout's freeze. Scorer (pcb-n03):
 draft, in no release; 2c-2 (reference and grid runs, routed) is deferred. Grid packing (the floor) places 25 of
 35 boards under the strict row rule; RFC pcb-tq4 asks the human (strict until answered).
-Method lines (methods.md): fr-keepout active (0 of 11 counted, 2 pending; frozen after v20 and FR 2.5.0); placement exploring.
+Method lines (methods.md): fr-keepout active (0 of 11 counted, 2 pending; v21 fix, then the freeze); placement exploring.
 
 ## Results (referee)
 e5 (release commit 55827e7), scoreboard/reports/2026-10-10-e5-champion-rows.md and 2026-10-09-e5-noise-floor.md:
@@ -53,8 +53,8 @@ Draft placement scorer (e6 material), informational, in no release:
 - Grid floor: 10 of 35 boards get no placement (strict rule), so gate 3 would be easy (RFC pcb-tq4). Clean
   ceiling unmeasured (2c-2). dev-v1 is saturated; 31 of 56 dev-v2 boards can never be clean (input errors).
 
-## Next (REVIEW c20261010-001934; the next PLAN rewrites this)
-- [referee] once the FR 2.5.0 job has an exit code: launch the re-run (job4.json) first, then pcb-14j step 2 (no
-  routing); then pcb-wfb step 3 (verdict: line_gain and rule A, both reported). pcb-bmg (2 error rows) moves up.
-- [builder] no routing beside the re-run job. [referee, later] pcb-k9f (v3 draft run).
-- [human] RFC pcb-tq4; torch; how an evaluator error row counts; pcb-wfb's "both runs" reading.
+## Next (PLAN c20261010-005157)
+- [referee] pcb-14j: item 0 launches v20's re-run (job4.json); then the FR 2.5.0 verdict from stored rows.
+- [builder] pcb-3yu step 1, no routing: prune loop on v20's kept NRC2016 board, one fallback change; step 2 at GATE OPEN.
+- [referee, next] pcb-wfb step 3 (verdict) once the re-run has an exit code, else pcb-bmg (P1); later pcb-k9f.
+- [human] RFC pcb-tq4; torch; how an evaluator error row counts (after pcb-bmg's report); "both runs" reading.
