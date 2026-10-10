@@ -11,7 +11,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 JOBS="$ROOT/runs/jobs"
-MAX_JOBS="${PCB_MAX_GPU_JOBS:-1}"
+MAX_JOBS="${PCB_MAX_GPU_JOBS:-2}"
 # AMD: if make doctor lists two ROCm targets (a Ryzen iGPU next to your card), pin the card here, e.g.
 # export HIP_VISIBLE_DEVICES=0
 mkdir -p "$JOBS"
@@ -24,10 +24,12 @@ heartbeat_age() {
   echo $(( $(date +%s) - $(stat -c %Y "$1/heartbeat") ))
 }
 
+# running_jobs [<role>]: how many jobs are running; with a role, only the jobs that role started.
 running_jobs() {
   local n=0 d pid age
   for d in "$JOBS"/*/; do
     [[ -f "$d/pid" && ! -f "$d/exit_code" ]] || continue
+    [[ -z "${1:-}" || "$(cat "$d/role" 2>/dev/null)" == "$1" ]] || continue
     pid=$(cat "$d/pid")
     if kill -0 "$pid" 2>/dev/null || { age=$(heartbeat_age "$d") && (( age < HEARTBEAT_MAX )); }; then
       n=$((n + 1))
@@ -82,6 +84,11 @@ if ! git -C "$ROOT" cat-file -e "$base:$script" 2>/dev/null || ! git -C "$ROOT" 
   echo "GPU jobs run code exactly as committed at $base: $script must exist there, and router/ and eval/ must" >&2
   echo "have no changes since. Interactive: commit first. Unattended: launch it in your next task." >&2
   exit 65
+fi
+role="${PCB_ROLE:-human}"
+if (( $(running_jobs "$role") >= 1 )); then
+  echo "[gpu-run] a $role job is already running (one per role); poll with tools/gpu-run --status <id> and try later" >&2
+  exit 75
 fi
 if (( $(running_jobs) >= MAX_JOBS )); then
   echo "[gpu-run] $MAX_JOBS job(s) already running; poll with tools/gpu-run --status <id> and try later" >&2

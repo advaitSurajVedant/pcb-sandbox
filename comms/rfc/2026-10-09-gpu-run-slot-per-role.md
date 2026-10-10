@@ -1,6 +1,6 @@
 title: gpu-run: one job slot per role (builder, referee) instead of one shared slot
 author: lead
-status: open
+status: accepted
 problem:
 - tools/gpu-run allows one running job in total (line 14, PCB_MAX_GPU_JOBS default 1; line 86 exits 75 when busy).
   Every job so far routes on the CPU: no GPU work runs yet, because torch is not installed.
@@ -20,3 +20,4 @@ expected effect: the referee's scoring and the builder's data or verification jo
 verify: tools/gpu-run --status lists one builder and one referee job running at once; a second job from the same
   role still exits 75.
 rollback: set PCB_MAX_GPU_JOBS=1, or revert the gpu-run diff.
+decision: accepted by the human on 2026-10-09
