@@ -6,8 +6,8 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 released (RELEASES e5 716d345, pcb-x8c) -> e5 floor (pcb-2mc: job e5-aa-j1-20261009-154227 running, 2 of 4 runs done at 18:17, exit about 19:40; then j2, about 2 h) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
-| placement | exploring | gate 1: 0 of 3 steps | 0 | none | builder now: place-v1 data (pcb-512 step 5, final, no line: the 37 selectable boards, manifest, hashes, deferred referee freeze task); next cycle the block of 2 = pcb-g6o (placer v1, P0); scorer pcb-n03 (step 1c: P0 calibration on the 140 references) |
+| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; no noise floor yet) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; e3 ref: v19 real .9805 (7), synth 1.000 (90); champion v16 (real .9233) | no builder steps left; e5 released (RELEASES e5 716d345, pcb-x8c) -> e5 floor (pcb-2mc: job e5-aa-j1-20261009-154227 still running at 18:35, exit about 19:40; then j2, about 2 h) -> score v20 (pcb-wfb) -> FR 2.5.0 check (pcb-14j); then park as the frozen inner router |
+| placement | exploring | gate 1: 0 of 3 steps | 0 | none | place-v1 data done (pcb-512 closed: 36 boards; 35 after pcb-bqd drops the board with 0 free parts); builder next: block of 2 = pcb-g6o (placer v1, P0); scorer pcb-n03 step 1b (2 P0 fixes by ADR-0007, fixtures, rerun the calibration); freeze pcb-6wn deferred until fr-keepout is frozen |
 | joint-search | queued | - | 0 | none | rip-up and route moves on a dev suite first; place moves after placement gate 1 |
 | predictor | queued | - | 0 | none | GPU check pcb-h0g deferred: torch not in pyproject.toml yet (human, run.sh) |
 | own-router | queued | gate 1: 0 of 3 steps | 0 | none | only if the inner router is the bottleneck; pcb-73y deferred |
@@ -107,6 +107,13 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   are unique and nonzero (c6x pool dup == 0, not zero_uuid.json): the pinned v19 commit uses the e4 import-ses.
 - PLAN c20261009-112506: no status change (nothing scored). pcb-512 step 2 also checks that free parts lie wholly
   outside the outline; one gpu-run routing job, polled in step 3. pcb-g6o (block of 2) follows pcb-512.
+- REVIEW c20261009-181750: nothing scored; gate 1 still 0 of 3 (pcb-512 step 5 was data, 34 turns, closed). place-v1
+  data = 36 boards (37 by the rule, minus a same-repo revision); 5 are also in dev-v2. Referee calibration (pcb-n03
+  1c, 44 turns, informational, draft scorer): eval P0 = builder place_p0 on all 139 real references (55 pass, 84
+  fail), the 37 selectable all pass, 0 raised. Of the 33 rejects KiCad passes, section 3 covers 27; 6 are not
+  covered (4: whole-footprint box of a part with no pads and no courtyard; 2: pad box in the board frame at 45
+  degrees). Lead reading ADR-0007: own-frame pad box, no extent without pads; step 1b applies and measures it
+  (expected 61 pass). usb_hub has 0 free parts (pcb-bqd), so the suite is 35. j1 was still running at 18:35.
 - PLAN c20261009-181750: no status change on any line (nothing scored, no floor: A/A job 1 is at run 3 of 4).
   Builder: pcb-512 step 5 (data, no line) writes data/boards/placement with the 37 selectable boards, .kicad_pro
   included. Referee: pcb-n03 step 1c runs eval/placement.py P0 on all 140 references before any freeze. The
