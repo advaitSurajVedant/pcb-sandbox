@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Wait-cycle tasks](wait_cycle_tasks.md) — open a deferred bead's notes before naming it a candidate; move DRC-only ordered work into the wait (pin CPUs, load notes); driver blind to a run = [human] line, no fake job record
 - [Hidden-test planning](hidden_test_planning.md) — sides = committed spec@commit (never a runs/ spec); plumbing after eval/ commits; driver waits for a tools/holdout run only if launched after 3e23e72 (10-10 07:12); evaluator release accepted mid-run: read how the harness loads the scorer, RFC "which answer decides" with a default, release steps touch no eval .py while live; builder routes before the launch step; decision name promote-<line>-v<N> (no @); launch step 45 calls; lead cannot poll (read the bead's note lines)
 - [Verdict REVIEW recipe](verdict_review_recipe.md) — rows are results.jsonl; jq forms that pass; DRC witness; title-claim read; W at a gain; pb used before promote
 - [Gap between verdict jobs](gap_between_verdict_jobs.md) — the PLAN that sees job 1's exit code can open one foreground routing step for the builder before the re-run launch
