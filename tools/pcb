@@ -26,6 +26,8 @@ case "$(head -c 8192 "$0" 2> /dev/null | tr -dc '\r' | head -c 1)" in ?*) _t="${
 #   pcb log             the full run log
 #   pcb heal [status]   the self-check a timer runs every 10 minutes: marks dead jobs ended, keeps the dashboard up,
 #                       restarts cycles that stopped on their own (crash, reboot); pcb heal off|on
+#   pcb torch [status]  PyTorch for the agents' GPU jobs: pcb torch start downloads it in the background (the cycles go
+#                       on) and it's added to the project between two cycles; pcb torch cancel
 #
 # A cycle: lead plans, builder works, referee checks, lead reviews (tools/cycle.py). Every step is committed;
 # anything a role wasn't allowed to touch is undone. After a cycle with problems the supervisor role diagnoses
@@ -39,7 +41,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="7.4"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="7.5"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -325,7 +327,8 @@ inventory() {
   esac
   TORCH_PLAN=""   # PyTorch for the agents' GPU jobs (approved 2026-10-08, kit 7.1): torch in the project
   if (( gpu_amd || gpu_nv )); then
-    if grep -qsE '^[[:space:]]*"torch([<>=!~;[ ]|")' "$ROOT/pyproject.toml"; then row PyTorch ok "in the project (pyproject.toml)"
+    if torch_in_project; then row PyTorch ok "in the project (pyproject.toml)"
+    elif torch_running || [[ "$(torch_state)" =~ ^(ready|adding)$ ]]; then row PyTorch pending "downloading in the background; it goes into the project between cycles (pcb torch)"
     elif (( free_gb < 12 )); then row PyTorch skipped "under 12 GB free in $HOME (its GPU build takes about 8 GB)"
     else row PyTorch add "its $( (( gpu_amd )) && echo ROCm || echo CUDA ) build goes into the project for the agents' GPU jobs (you approved it)"; TORCH_PLAN=add; fi
   fi
@@ -368,7 +371,7 @@ plan() {
   if [[ -n "$FR_PLAN" ]]; then USER_STEPS+=("download Freerouting $FR_VER (about 90 MB) and unpack it into ~/opt/freerouting"); fi
   if [[ -n "$FR2_PLAN" ]]; then USER_STEPS+=("download Freerouting $FR2_VER (about 90 MB) into $(tilde "$FR2_DIR"); $FR_VER stays the default"); fi
   if [[ -n "$BOARDS_PLAN" ]]; then USER_STEPS+=("download about 1,150 real boards (PCBench, about 40 MB) into $(tilde "$DATA"), with a hidden-test split"); fi
-  if [[ -n "$TORCH_PLAN" ]]; then USER_STEPS+=("add PyTorch to the project for the agents' GPU jobs: torch in pyproject.toml, about 4.5 GB to download (you approved it)"); fi
+  if [[ -n "$TORCH_PLAN" ]]; then USER_STEPS+=("add PyTorch to the project for the agents' GPU jobs (you approved it): about 4.5 GB, downloaded in the background, so setup doesn't wait; it goes into pyproject.toml between two cycles"); fi
   case "$REPO_STATE" in
     none) USER_STEPS+=("create $ROOT (kit $KIT_LABEL)") ;;
     old) USER_STEPS+=("move $ROOT to $OLD_REPO (nothing is deleted), then create a fresh one (kit $KIT_LABEL)") ;;
@@ -1150,32 +1153,305 @@ PY
   if grep -q 'kicad-cli 9 has no pcb upgrade' "$f"; then say "  $(tilde "$f"): KiCad 9 conversion added (kicad-cli 9 has no pcb upgrade)"; fi
 }
 
-torch_add() {   # PyTorch for the agents' GPU jobs (approved 2026-10-08, kit 7.1): torch in pyproject.toml; the ROCm build on AMD
-  [[ "${TORCH_PLAN:-}" == add && -f "$ROOT/pyproject.toml" ]] || return 0
-  local amd=0 chk
+# ------------------------------------------------------------------ PyTorch (approved 2026-10-08): it downloads in the background,
+# into a scratch copy of the project (the cycles go on), and goes into the project between two cycles. pcb torch shows it.
+TORCH_DIR="$STATE/torch"
+TORCH_SESSION="pcb-torch"
+TORCH_CHECK='import sys, torch
+amd = int(sys.argv[1])
+hip = getattr(torch.version, "hip", None)
+cuda = getattr(torch.version, "cuda", None)
+print(torch.__version__ + (" (ROCm %s)" % hip if hip else " (CUDA %s)" % cuda if cuda else " (no GPU build)"))
+sys.exit(0 if hip or not amd else 1)'
+torch_in_project() { grep -qsE '^[[:space:]]*"torch([<>=!~;[ ]|")' "${1:-$ROOT/pyproject.toml}"; }
+nv_gpu() { [[ "${PCB_GPU_VENDOR:-}" == nvidia ]] || { [[ -z "${PCB_GPU_VENDOR:-}" ]] && grep -qs 0x10de /sys/class/drm/card*/device/vendor; }; }
+home_free_gb() { df -Pk "$HOME" 2> /dev/null | awk 'NR == 2 {print int($4 / 1048576)}'; }
+torch_running() { "${TMUX_CMD[@]}" has-session -t "=$TORCH_SESSION" 2> /dev/null; }
+torch_get() { jq -r --arg k "$1" '.[$k] // "" | tostring' "$TORCH_DIR/status.json" 2> /dev/null; }
+torch_state() { torch_get state; }
+torch_status() {   # torch_status <state> [key value]...: $STATE/torch/status.json, which pcb torch and the dashboard show
+  local -a a=(--arg state "$1" --arg ts "$(date +%s)"); shift
+  while (( $# >= 2 )); do [[ -n "$2" ]] && a+=(--arg "$1" "$2"); shift 2; done
+  mkdir -p "$TORCH_DIR"
+  local tmp; tmp="$(mktemp "$TORCH_DIR/.status.XXXXXX")" || return 0
+  if jq -cn "${a[@]}" '$ARGS.named' > "$tmp" 2> /dev/null; then mv -f "$tmp" "$TORCH_DIR/status.json"; else rm -f "$tmp"; fi
+}
+torch_base() { { g show HEAD:pyproject.toml; g show HEAD:uv.lock; } 2> /dev/null | sha256sum | cut -c1-16; }   # the packages at HEAD
+rocm_index_on() { grep -q '^name = "pytorch-rocm"' "$1" && grep -q '^torch = \[{ index = "pytorch-rocm"' "$1"; }
+rx_bytes() {   # bytes this PC has received so far, all network interfaces but loopback: how a download moves along
+  awk 'NR > 2 { l = $0; sub(/^[ \t]+/, "", l); i = index(l, ":"); if (i < 2) next
+                n = substr(l, 1, i - 1); split(substr(l, i + 1), f, " "); if (n != "lo") s += f[1] }
+       END { printf "%.0f\n", s + 0 }' "${PCB_NETDEV:-/proc/net/dev}" 2> /dev/null || echo 0
+}
+lock_py() {   # lock_py <total|changed> <old uv.lock> <new uv.lock> [python tag]: what adding PyTorch changes
+  python3 - "$@" << 'PY' 2> /dev/null
+import platform, re, sys
+try:
+    import tomllib
+except ImportError:
+    sys.exit(0)
+def load(p):
+    try:
+        with open(p, "rb") as fh:
+            return tomllib.load(fh).get("package", [])
+    except (OSError, ValueError):
+        return []
+what, old, new = sys.argv[1], load(sys.argv[2]), load(sys.argv[3])
+tag = sys.argv[4] if len(sys.argv) > 4 else ""
+if what == "changed":   # packages the project has now whose version would change
+    had = {p.get("name"): p.get("version") for p in old}
+    ch = sorted(f"{p.get('name')} {had[p.get('name')]} -> {p.get('version')}" for p in new
+                if p.get("name") in had and had[p.get("name")] != p.get("version"))
+    print(", ".join(ch[:5]) + (f" and {len(ch) - 5} more" if len(ch) > 5 else ""))
+    sys.exit(0)
+have, arch, total = {(p.get("name"), p.get("version")) for p in old}, platform.machine(), 0
+for p in new:   # the download: for each new package, its wheel for this PC
+    if (p.get("name"), p.get("version")) in have:
+        continue
+    best = 0
+    for w in p.get("wheels", []) or []:
+        f = str(w.get("url") or w.get("filename") or w.get("path") or "").rsplit("/", 1)[-1]
+        if not f.endswith(".whl") or ("none-any" not in f and ("linux" not in f or arch not in f)):
+            continue
+        if tag and re.search(r"-cp\d+-", f) and f"-{tag}-" not in f:
+            continue
+        best = max(best, int(w.get("size") or 0))
+    total += best
+print(total or "")
+PY
+}
+torch_watch() {   # torch_watch <seconds allowed> <log> <command...>: run it and report how the download moves; stop it
+                  # when nothing arrives for PCB_TORCH_STALL_SECS (10 min) or the time is up: then T_WHY says which
+  local limit="$1" log="$2"; shift 2
+  local tick="${PCB_TORCH_TICK:-15}" stall="${PCB_TORCH_STALL_SECS:-600}" minb="${PCB_TORCH_STALL_BYTES:-5000000}"
+  local pid t0 now rx rx0 wt wrx prev_t prev_rx rate=0 procs rc
+  T_WHY=""
+  "$@" >> "$log" 2>&1 < /dev/null &
+  pid=$!
+  t0="$(date +%s)"; rx0="$(rx_bytes)"; wt=$t0; wrx=$rx0; prev_t=$t0; prev_rx=$rx0
+  while kill -0 "$pid" 2> /dev/null; do
+    sleep "$tick"
+    kill -0 "$pid" 2> /dev/null || break
+    now="$(date +%s)"; rx="$(rx_bytes)"
+    if (( now > prev_t )); then rate=$(( (rx - prev_rx) / (now - prev_t) )); (( rate < 0 )) && rate=0; fi
+    prev_t=$now; prev_rx=$rx
+    torch_status "$T_PHASE" attempt "$T_ATTEMPT" total "$T_TOTAL" bytes "$(( T_BYTES + rx - rx0 ))" rate "$rate" since "$T_SINCE"
+    if (( rx - wrx >= minb )); then wt=$now; wrx=$rx; fi
+    if (( now - wt >= stall || now - t0 >= limit )); then
+      # shellcheck disable=SC2046  # one pid per word
+      procs="$(psnap "$pid" $(descendants "$pid"))"
+      psnap_kill TERM "$procs"; sleep 3; psnap_kill KILL "$procs"
+      wait "$pid" 2> /dev/null
+      T_BYTES=$(( T_BYTES + $(rx_bytes) - rx0 ))
+      if (( now - t0 >= limit )); then T_WHY=timeout; else T_WHY=stall; fi
+      return 1
+    fi
+  done
+  wait "$pid"; rc=$?
+  T_BYTES=$(( T_BYTES + $(rx_bytes) - rx0 ))
+  return "$rc"
+}
+torch_prep() {   # the download, in the pcb-torch tmux session: resolve and install PyTorch into a scratch copy of the
+                 # project ($STATE/torch/prep; uv keeps the files in its cache), then check that it loads. The repository
+                 # isn't touched, so the cycles go on. Retries when the download stalls or fails, up to 3 tries.
+  local prep="$TORCH_DIR/prep" log="$TORCH_DIR/prep.log" max="${PCB_TORCH_ATTEMPTS:-3}" amd=0 rc why ver base tag="" spec
   amd_gpu && amd=1
-  bold "PyTorch"
-  if (( amd )); then
-    (cd "$ROOT" && enable_rocm_index)
-    if ! grep -q '^name = "pytorch-rocm"' "$ROOT/pyproject.toml" || ! grep -q '^torch = \[{ index = "pytorch-rocm"' "$ROOT/pyproject.toml"; then
-      g checkout -q -- pyproject.toml 2> /dev/null
-      warn "  pyproject.toml has no ROCm index for torch any more (its commented block was edited), so PyTorch wasn't added; START_HERE.md §9 shows the block."
-      event setup part torch result "no ROCm index block"
+  spec="$(sed -n 's/^spec=//p' "$TORCH_DIR/request" 2> /dev/null | head -n 1)"
+  [[ "$spec" =~ ^torch([<>=!~].*)?$ ]] || spec=torch
+  mkdir -p "$TORCH_DIR"; : > "$log"
+  [[ -x "$ROOT/.venv/bin/python" ]] && tag="$("$ROOT/.venv/bin/python" -c 'import sys; print("cp%d%d" % sys.version_info[:2])' 2> /dev/null)"
+  T_ATTEMPT=0; T_TOTAL=""; T_BYTES=0; T_SINCE="$(date +%s)"
+  while :; do
+    T_ATTEMPT=$((T_ATTEMPT + 1))
+    cd "$ROOT" || return 1
+    rm -rf "$prep"; mkdir -p "$prep"
+    base="$(torch_base)"
+    if ! g show HEAD:pyproject.toml > "$prep/pyproject.toml" 2>> "$log"; then
+      torch_status failed detail "couldn't read pyproject.toml from git"; return 1
+    fi
+    g show HEAD:uv.lock > "$prep/uv.lock" 2> /dev/null || rm -f "$prep/uv.lock"
+    g show HEAD:.python-version > "$prep/.python-version" 2> /dev/null || rm -f "$prep/.python-version"
+    [[ -f "$prep/uv.lock" ]] && cp "$prep/uv.lock" "$prep/uv.lock.before"
+    if (( amd )); then
+      enable_rocm_index "$prep/pyproject.toml"
+      if ! rocm_index_on "$prep/pyproject.toml"; then
+        torch_status failed detail "pyproject.toml has no ROCm index block for torch any more (START_HERE.md §9 shows it)"
+        event torch result failed reason "no ROCm index block"; return 1
+      fi
+    fi
+    cd "$prep" || return 1
+    printf '[%s] attempt %s: resolving\n' "$(date '+%F %T')" "$T_ATTEMPT" >> "$log"
+    T_PHASE=resolving; torch_status resolving attempt "$T_ATTEMPT" since "$T_SINCE"
+    torch_watch "${PCB_TORCH_RESOLVE_SECS:-3600}" "$log" uv add --no-sync "$spec"; rc=$?
+    if (( rc == 0 )); then
+      T_TOTAL="$(lock_py total "$prep/uv.lock.before" "$prep/uv.lock" "$tag")"
+      [[ "$T_TOTAL" =~ ^[0-9]+$ ]] && (( T_TOTAL >= 500000000 )) || T_TOTAL=""   # under 0.5 GB: the sizes are missing
+      printf '[%s] downloading%s\n' "$(date '+%F %T')" "${T_TOTAL:+ about $T_TOTAL bytes}" >> "$log"
+      T_PHASE=downloading; torch_status downloading attempt "$T_ATTEMPT" total "$T_TOTAL" since "$T_SINCE"
+      torch_watch "${PCB_TORCH_LIMIT_SECS:-14400}" "$log" uv sync --no-install-project; rc=$?
+    fi
+    if (( rc == 0 )); then
+      T_PHASE=checking; torch_status checking attempt "$T_ATTEMPT" total "$T_TOTAL" bytes "$T_BYTES" since "$T_SINCE"
+      if ver="$(timeout 600 uv run --no-sync python -c "$TORCH_CHECK" "$amd" 2>> "$log")" && [[ -n "$ver" ]]; then
+        cd "$ROOT" || return 1
+        printf '%s\n' "$base" > "$TORCH_DIR/base"
+        printf '[%s] torch %s loads; it goes into the project between two cycles\n' "$(date '+%F %T')" "$ver" >> "$log"
+        torch_status ready version "$ver" attempt "$T_ATTEMPT" total "$T_TOTAL" bytes "$T_BYTES" since "$T_SINCE"
+        event torch result ready version "$ver"
+        return 0
+      fi
+      cd "$ROOT" || return 1
+      torch_status failed detail "it downloaded, but torch doesn't load on this PC: $(grep -v '^[[:space:]]*$' "$log" | tail -n 2 | tr '\n' ' ' | cut -c1-200)"
+      event torch result failed reason "doesn't load"
+      return 1
+    fi
+    cd "$ROOT" || return 1
+    case "$T_WHY" in
+      stall) why="the download stalled (nothing arrived for $(( (${PCB_TORCH_STALL_SECS:-600} + 59) / 60 )) min)" ;;
+      timeout) why="it ran out of time" ;;
+      *) why="uv failed: $(grep -v '^[[:space:]]*$' "$log" | tail -n 2 | tr '\n' ' ' | cut -c1-200)" ;;
+    esac
+    printf '[%s] attempt %s: %s\n' "$(date '+%F %T')" "$T_ATTEMPT" "$why" >> "$log"
+    event torch result retry attempt "$T_ATTEMPT" reason "$why"
+    if (( T_ATTEMPT >= max )); then
+      torch_status failed detail "$why (tried $T_ATTEMPT times; pcb torch start tries again)" attempt "$T_ATTEMPT"
+      return 1
+    fi
+    torch_status retrying detail "$why; trying again in $(( (${PCB_TORCH_RETRY_SECS:-300} + 59) / 60 )) min" attempt "$T_ATTEMPT" since "$T_SINCE"
+    sleep "${PCB_TORCH_RETRY_SECS:-300}"
+    [[ -f "$TORCH_DIR/request" ]] || { torch_status cancelled; return 1; }
+  done
+}
+torch_start() {   # pcb torch start [spec] (the dashboard's Install button): the download starts in the background
+  local spec="${1:-}"
+  cd "$ROOT" || return 1
+  [[ -n "$spec" ]] || spec="$(sed -n 's/^spec=//p' "$TORCH_DIR/request" 2> /dev/null | head -n 1)"
+  [[ "$spec" =~ ^torch([<>=!~][A-Za-z0-9.*+!,<>=~-]*)?$ ]] || spec=torch
+  if torch_in_project; then
+    torch_status installed version "$(torch_get version)"; rm -f "$TORCH_DIR/request"
+    say "PyTorch is in the project already."; return 0
+  fi
+  local why="" f
+  if ! amd_gpu && ! nv_gpu; then why="no AMD or NVIDIA GPU found"
+  elif [[ ! -f "$TORCH_DIR/request" ]]; then   # a new download (a restart's files are mostly in uv's cache already)
+    f="$(home_free_gb)"
+    (( ${f:-0} >= ${PCB_TORCH_MIN_GB:-12} )) || why="${f:-0} GB free in $HOME; it needs ${PCB_TORCH_MIN_GB:-12} GB (the GPU build takes about 8 GB)"
+  fi
+  if [[ -n "$why" ]]; then torch_status failed detail "$why"; rm -f "$TORCH_DIR/request"; warn "PyTorch isn't added: $why."; return 1; fi
+  mkdir -p "$TORCH_DIR"; printf 'time=%s\nspec=%s\n' "$(date +%s)" "$spec" > "$TORCH_DIR/request"
+  if torch_running; then say "PyTorch is downloading already (pcb torch shows how far)."; return 0; fi
+  if [[ "$(torch_state)" == ready && "$(torch_base)" == "$(cat "$TORCH_DIR/base" 2> /dev/null)" ]]; then
+    say "PyTorch is downloaded and checked; it goes into the project before the next cycle."; return 0
+  fi
+  torch_status starting
+  local exe="$ROOT/tools/pcb" n
+  [[ -x "$exe" ]] || exe="$SELF"
+  local -a envs=(env "PATH=$PATH" "PCB_REPO=$ROOT")
+  for n in XDG_STATE_HOME PCB_TMUX_SOCKET PCB_GPU_VENDOR PCB_NETDEV PYTHONPATH $(compgen -v PCB_TORCH_ || true); do
+    [[ -n "${!n:-}" ]] && envs+=("$n=${!n}")
+  done
+  "${TMUX_CMD[@]}" kill-session -t "=$TORCH_SESSION" 2> /dev/null
+  in_own_scope "${TMUX_CMD[@]}" new-session -d -s "$TORCH_SESSION" -c "$ROOT" \
+    "$(printf '%q ' "${envs[@]}" "$exe" torch _prep) >> $(printf '%q' "$TORCH_DIR/session.log") 2>&1" 3>&- 4>&- 9>&-
+    # (a tmux server this starts would keep them: 3 and 4 are setup's terminal, 9 is pcb's lock)
+  sleep 1
+  if ! torch_running && [[ "$(torch_state)" == starting ]]; then
+    torch_status failed detail "the background download didn't start (tmux; $TORCH_DIR/session.log may say why)"
+    warn "The background download didn't start ($TORCH_DIR/session.log may say why)."; return 1
+  fi
+  event torch result started
+  say "PyTorch is downloading in the background (pcb torch shows how far); the cycles go on meanwhile."
+  say "It goes into the project between two cycles, once it's downloaded and checked."
+}
+torch_cancel() {
+  rm -f "$TORCH_DIR/request"
+  "${TMUX_CMD[@]}" kill-session -t "=$TORCH_SESSION" 2> /dev/null
+  rm -rf "$TORCH_DIR/prep"
+  torch_status cancelled
+  event torch result cancelled
+  say "PyTorch download cancelled (pcb torch start starts it again)."
+}
+torch_apply() {   # PyTorch, downloaded and checked, goes into the project: between cycles, the caller holds the pcb lock
+  [[ "$(torch_state)" =~ ^(ready|adding)$ ]] || return 0   # adding: an apply that was interrupted (a stop, a reboot)
+  cd "$ROOT" || return 1
+  local ver amd=0 log="$TORCH_DIR/apply.log" prep="$TORCH_DIR/prep" changed
+  ver="$(torch_get version)"
+  if torch_in_project; then torch_status installed version "$ver"; rm -f "$TORCH_DIR/request"; return 0; fi
+  busy && return 0
+  if [[ "$(torch_base)" != "$(cat "$TORCH_DIR/base" 2> /dev/null)" || ! -s "$prep/pyproject.toml" ]]; then
+    say "  PyTorch: the project's packages changed since it was downloaded; it's checked again in the background"
+    torch_status starting detail "the project's packages changed since the download; checking again"
+    torch_start > /dev/null 2>&1 || true
+    return 0
+  fi
+  if [[ -n "$(g status --porcelain -- pyproject.toml uv.lock .python-version)" ]]; then
+    torch_status ready version "$ver" detail "waits until pyproject.toml and uv.lock have no uncommitted changes"
+    return 0
+  fi
+  changed="$(lock_py changed "$ROOT/uv.lock" "$prep/uv.lock")"
+  if [[ -n "$changed" && -n "$(live_jobs)" ]]; then
+    torch_status ready version "$ver" detail "waits for a moment with no agent job running, because it also changes $changed"
+    return 0
+  fi
+  amd_gpu && amd=1
+  say "  adding PyTorch $ver to the project (it's downloaded already)..."
+  torch_status adding version "$ver"
+  : > "$log"
+  if cp "$prep/pyproject.toml" "$ROOT/pyproject.toml" && cp "$prep/uv.lock" "$ROOT/uv.lock" \
+     && (cd "$ROOT" && timeout "${PCB_TORCH_APPLY_SECS:-1800}" uv sync --inexact >> "$log" 2>&1) \
+     && ver="$(cd "$ROOT" && timeout 600 uv run --no-sync python -c "$TORCH_CHECK" "$amd" 2>> "$log")" && [[ -n "$ver" ]]; then
+    if g add -- pyproject.toml uv.lock && g commit -q -m "human: PyTorch added to the project (approved 2026-10-08, kit 7.1)" -- pyproject.toml uv.lock; then
+      rm -f "$TORCH_DIR/request"; rm -rf "$prep"
+      torch_status installed version "$ver"
+      event torch result installed version "$ver"
+      good "PyTorch in the project: $ver"
       return 0
     fi
+    printf 'git commit failed\n' >> "$log"
   fi
-  say "  adding torch to the project (about 4.5 GB to download; a few minutes)..."
-  chk='import sys, torch; print("torch", torch.__version__, "HIP", torch.version.hip); sys.exit(0 if torch.version.hip or not int(sys.argv[1]) else 1)'
-  if (cd "$ROOT" && uv add torch && uv run python -c "$chk" "$amd"); then
-    g add -- pyproject.toml uv.lock && g commit -q -m "human: PyTorch added to the project (approved 2026-10-08, kit 7.1)" -- pyproject.toml uv.lock
-    good "PyTorch in the project ($( (( amd )) && echo "ROCm build" || echo "CUDA build"); the agents' GPU check runs it on your card)"
-    event setup part torch result ok
-  else
-    g checkout -q -- pyproject.toml uv.lock 2> /dev/null
-    (cd "$ROOT" && uv sync -q > /dev/null 2>&1) || true
-    warn "  PyTorch couldn't be added (the error is above); the project is as it was, and the next bash run.sh tries again."
-    event setup part torch result failed
-  fi
+  g checkout -q -- pyproject.toml uv.lock 2> /dev/null
+  (cd "$ROOT" && timeout 1800 uv sync --inexact > /dev/null 2>&1) || true
+  rm -f "$TORCH_DIR/request"
+  torch_status failed detail "adding it to the project failed: $(grep -v '^[[:space:]]*$' "$log" | tail -n 2 | tr '\n' ' ' | cut -c1-200)"
+  event torch result failed reason "adding it to the project failed"
+  warn "  PyTorch couldn't be added to the project ($log); the project is as it was. pcb torch start tries again."
+}
+gb() { awk -v b="${1:-0}" 'BEGIN { printf "%.1f GB", b / 1e9 }'; }
+mbs() { awk -v b="${1:-0}" 'BEGIN { printf "%.1f MB/s", b / 1e6 }'; }
+torch_show() {   # pcb torch: where PyTorch is
+  local st detail ver bytes total rate since
+  st="$(torch_state)"; detail="$(torch_get detail)"; ver="$(torch_get version)"
+  bytes="$(torch_get bytes)"; total="$(torch_get total)"; rate="$(torch_get rate)"; since="$(torch_get since)"
+  if torch_in_project && [[ "$st" != adding ]]; then say "PyTorch: in the project${ver:+ ($ver)}."; return 0; fi
+  case "$st" in
+    "") say "PyTorch: not in the project. pcb torch start downloads it in the background (about 4.5 GB)." ;;
+    starting|resolving) say "PyTorch: starting the download (working out which files)." ;;
+    downloading) [[ "${total:-0}" =~ ^[0-9]+$ && "${bytes:-0}" =~ ^[0-9]+$ ]] && (( ${total:-0} > ${bytes:-0} )) || total=""
+                 say "PyTorch: downloading, $(gb "${bytes:-0}")${total:+ of about $(gb "$total")} so far${rate:+, $(mbs "$rate")}." ;;
+    checking) say "PyTorch: downloaded; checking that it loads." ;;
+    retrying) say "PyTorch: ${detail:-retrying}." ;;
+    ready) say "PyTorch $ver: downloaded and checked; it goes into the project before the next cycle.${detail:+ ($detail)}" ;;
+    adding) say "PyTorch $ver: being added to the project now." ;;
+    installed) say "PyTorch: in the project${ver:+ ($ver)}." ;;
+    cancelled) say "PyTorch: download cancelled (pcb torch start starts it again)." ;;
+    failed) say "PyTorch: not added: ${detail:-see $TORCH_DIR/prep.log}. pcb torch start tries again." ;;
+    *) say "PyTorch: $st${detail:+ ($detail)}" ;;
+  esac
+  [[ -n "$since" && "$st" =~ ^(resolving|downloading|retrying|checking)$ ]] && say "  started $(date -d "@$since" '+%H:%M' 2> /dev/null); log: $TORCH_DIR/prep.log"
+  return 0
+}
+cmd_torch() {   # pcb torch [status|start|cancel|apply]
+  [[ -f "$ROOT/CLAUDE.md" ]] || die "No sandbox at $ROOT."
+  case "${1:-status}" in
+    status) torch_show ;;
+    start|install) torch_start ;;
+    cancel) torch_cancel ;;
+    apply) cd "$ROOT" || exit 1
+           if busy || ! take_lock; then say "A cycle is running: PyTorch goes into the project before the next one."; return 0; fi
+           torch_apply; drop_lock; torch_show ;;
+    _prep) unset TMUX; cd "$ROOT" || exit 1; torch_prep ;;
+    *) die "usage: pcb torch [status|start|cancel|apply]" ;;
+  esac
 }
 find_ref_docs() {   # prints the folder that holds both reference docs, or nothing
   local d f ok
@@ -1418,8 +1694,9 @@ record() {   # record <rfc file or bd:<id>> <accepted|rejected|answered> <action
     > "$STATE/decisions/$(basename "$1").env"
 }
 amd_gpu() { [[ "${PCB_GPU_VENDOR:-}" == amd ]] || { [[ -z "${PCB_GPU_VENDOR:-}" ]] && grep -qs 0x1002 /sys/class/drm/card*/device/vendor; }; }
-enable_rocm_index() {   # PyPI's torch wheels are CUDA builds; on AMD, pyproject.toml must point torch at ROCm wheels
-  local py="$ROOT/pyproject.toml" extra
+enable_rocm_index() {   # enable_rocm_index <pyproject.toml> [packages]: PyPI's torch wheels are CUDA builds; on AMD,
+                        # pyproject.toml must point torch (and torchvision, torchaudio if named) at ROCm wheels
+  local py="$1" extra; shift
   if grep -q '^# \[\[tool.uv.index\]\]' "$py"; then sed -i '/^# \[\[tool.uv.index\]\]/,/^# pytorch-triton-rocm = /s/^# //' "$py"; fi
   for extra in torchvision torchaudio; do
     if [[ " $* " == *" $extra"* ]] && ! grep -q "^$extra = " "$py"; then
@@ -1450,14 +1727,21 @@ apply_decisions() {   # carry out answered requests and commit them; only while 
         release:e[0-9]*) printf '%s\n' "${action#release:}" > "$ROOT/eval/VERSION"; note="eval/VERSION = ${action#release:}" ;;
         uv:*)
           local -a pk; read -r -a pk <<< "${action#uv:}"
-          if wants_torch "${pk[@]}" && amd_gpu; then enable_rocm_index "${pk[@]}"; fi
-          if (cd "$ROOT" && uv add "${pk[@]}"); then note="uv add ${pk[*]}"
+          if [[ ${#pk[@]} == 1 && "${pk[0]}" =~ ^torch([<>=!~].*)?$ ]]; then   # just torch: downloaded in the background
+            if torch_start "${pk[0]}" > /dev/null 2>&1; then note="PyTorch downloads in the background and goes into the project between cycles (pcb torch)"
+            else
+              warn "PyTorch's download couldn't start ($(torch_get detail)), so $f stays open."
+              event request key "$f" result "PyTorch's download couldn't start: $(torch_get detail)"; rm -f "$d"; continue
+            fi
+          elif wants_torch "${pk[@]}" && amd_gpu; then enable_rocm_index "$ROOT/pyproject.toml" "${pk[@]}"; fi
+          if [[ -n "$note" ]]; then :
+          elif (cd "$ROOT" && uv add "${pk[@]}"); then note="uv add ${pk[*]}"
           else
             warn "uv add ${pk[*]} failed, so $f stays open; answer it again in pcb inbox or the dashboard."
             g checkout -q -- pyproject.toml uv.lock 2> /dev/null; event request key "$f" result "uv add failed"; rm -f "$d"; continue
           fi ;;
         claude)
-          if apply_headless "$( [[ "$f" == bd:* ]] && printf '%s' "$f" || printf '%s' "$ROOT/$f")" "$reason"; then note="change applied by Claude"
+          if apply_headless "$( [[ "$f" == bd:* ]] && printf '%s' "$f" || printf '%s' "$ROOT/$f")" "$reason"; then note="${APPLY_NOTE:-change applied by Claude}"
           else rm -f "$d"; continue; fi ;;
         applied) note="change applied" ;;
       esac
@@ -1515,6 +1799,15 @@ release_in() {   # stdin: a request's text. Prints the evaluator release it prop
 req_text() {   # req_text <rfc file or bd:<id>>: the request as the agents wrote it
   if [[ "$1" == bd:* ]]; then (cd "$ROOT" && bd show "${1#bd:}" 2> /dev/null); else cat "$1" 2> /dev/null; fi
 }
+req_proposal() {   # stdin: a request's text. Its "proposal" section (up to the next one: expected effect, verify, ...),
+                   # what it asks to change; all of it when it has no such section
+  awk '{ l = tolower($0) }
+       !p && l ~ /^[[:space:]*_#>-]*proposal/ { p = 1; print; next }
+       p && l ~ /^[[:space:]*_#>-]*(expected effects?|effects?|verify|verification|rollback|decision|risks?|alternatives?|cost)[[:space:]*_]*([:(]|$)/ { exit }
+       p { print }
+       { all = all $0 "\n" }
+       END { if (!p) printf "%s", all }'
+}
 req_kind() {   # req_kind <rfc file or bd:<id>>: "release eN", "uv <packages>", "change" (files only you can change) or "decide"
   local text rel pk
   text="$(req_text "$1")"
@@ -1522,7 +1815,9 @@ req_kind() {   # req_kind <rfc file or bd:<id>>: "release eN", "uv <packages>", 
   if [[ -n "$rel" ]]; then echo "release $rel"; return; fi
   pk="$(packages_in - <<< "$text")"
   if [[ -n "$pk" ]]; then echo "uv $pk"; return; fi
-  if grep -qiE 'program\.md|CLAUDE\.md|START_HERE|pyproject|\.claude/|tools/|ops/|allowedDomains|git (update-ref|config)' <<< "$text"
+  # what it proposes to change decides: a request that only mentions program.md while it explains is still the agents'
+  local prop; prop="$(req_proposal <<< "$text")"   # (not piped into grep -q: with pipefail, awk's SIGPIPE would count)
+  if grep -qiE 'program\.md|CLAUDE\.md|START_HERE|pyproject|\.claude/|tools/|ops/|allowedDomains|git (update-ref|config)' <<< "$prop"
   then echo change; else echo decide; fi
 }
 apply_headless() {   # apply_headless <rfc file or bd:<id>> [answer]: a headless Claude session makes an approved change
@@ -1532,9 +1827,13 @@ apply_headless() {   # apply_headless <rfc file or bd:<id>> [answer]: a headless
   if [[ -n "$(g status --porcelain)" ]]; then stash_leftovers "before applying $key" || return 1; fi
   say "  Claude is making the change you approved ($key)..."
   out="$(cd "$ROOT" && timeout 1800 env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u PCB_ROLE "$CLAUDE" -p \
-    "The human approved the request $where${answer:+, with this answer: $answer}. Make exactly the change it proposes${answer:+, as the answer says} (if it offers options and the answer doesn't pick one, its recommended option), in the files it names, and nothing else. Don't commit, push or use the network. Then run: make test. End your reply with the word APPLIED if you made the whole change, or INCOMPLETE and the reason if you couldn't." \
+    "The human approved the request $where${answer:+, with this answer: $answer}. Make exactly the change it proposes${answer:+, as the answer says}, in the files it names, and nothing else. If it offers options (A, B, ...) and no answer picks one, change nothing and end with INCOMPLETE: it needs the human's choice. If the chosen option changes nothing, change nothing and end with NOCHANGE. Don't commit, push or use the network. Then run: make test. End your reply with the word APPLIED if you made the whole change, or INCOMPLETE and the reason if you couldn't." \
     --output-format json --permission-mode acceptEdits --max-turns 40 < /dev/null 2>&1)"
   res="$(jq -r '.result // ""' <<< "$out" 2> /dev/null | tail -c 400)"
+  APPLY_NOTE=""
+  if [[ -z "$(g status --porcelain)" && -n "$answer" && "$res" == *NOCHANGE* && "$res" != *INCOMPLETE* ]]; then
+    APPLY_NOTE="the option you chose changes nothing"; return 0
+  fi
   if [[ -z "$(g status --porcelain)" ]]; then
     warn "  Claude made no change for $key, so it stays open (pcb inbox applies it with you watching)."
     event request key "$key" result "not applied: Claude changed nothing" detail "${res:-$(printf '%s' "$out" | tail -c 300)}"
@@ -1627,11 +1926,15 @@ cmd_setup() {   # run.sh [--check] [--no-start]: everything up to starting the c
     current) cd "$ROOT" && handle_dirty; restore_quarantined ;;
   esac
   repo_finish
-  torch_add
   if [[ -n "${UPGRADED_FROM:-}" ]] && (( UPGRADED_FROM <= 6 )); then seed_tasks; fi
   if [[ -n "${UPGRADED_FROM:-}" ]] && (( UPGRADED_FROM <= 7 )); then seed_tasks_e2e; fi
   install_self
   install_heal_timer
+  if [[ "${TORCH_PLAN:-}" == add ]]; then   # it used to download here and could keep setup waiting for hours
+    bold "PyTorch"
+    torch_start | sed 's/^/  /'
+    event setup part torch result "downloading in the background"
+  fi
   logbook_refresh "setup"
   exec 1>&3 2>&4 3>&- 4>&-   # interactive steps from here on
   LOGGING=
@@ -1705,6 +2008,9 @@ cmd_status() {
     n="$(grep -c "\"ts\": \"$(date +%F)" registry/incidents.jsonl || true)"
     (( n )) && srow incidents "$n today: an agent touched files outside its area and the driver undid it"
   fi
+  if [[ -f "$TORCH_DIR/request" || "$(torch_state)" =~ ^(ready|adding|failed)$ ]] && ! torch_in_project; then
+    srow PyTorch "$(torch_show | head -n 1 | sed 's/^PyTorch: //')"
+  fi
   if [[ -f eval/VERSION ]]; then srow evaluator "release $(cat eval/VERSION): scores count"
   else srow evaluator "no release yet: scores don't count until you approve one (it arrives as a request)"; fi
   srow logbook "logbook/RUN_HISTORY.md (every step and commit), logbook/FAILURES.md   (pcb report)"
@@ -1729,7 +2035,7 @@ cmd_start() {   # pcb start [N]
   if systemctl --user is-enabled pcb-cycle.timer > /dev/null 2>&1; then
     warn "The 12-hour systemd timer is on as well. Keep one: systemctl --user disable --now pcb-cycle.timer"
   fi
-  if take_lock; then apply_decisions; drop_lock; fi
+  if take_lock; then apply_decisions; torch_apply; drop_lock; fi
   reap_lost_jobs
   mkdir -p "$ROOT/runs/logs"
   local -a envs=(env "PATH=$PATH" "PCB_REPO=$ROOT")
@@ -1866,6 +2172,9 @@ cmd_heal() {   # pcb heal [on|off|status]: what the pcb-heal timer runs every 10
   exec 8> "$STATE/heal.lock"; flock -n 8 || return 0
   date +%s > "$STATE/heal.last"
   reap_lost_jobs > /dev/null
+  if [[ -f "$TORCH_DIR/request" ]] && ! torch_running && [[ "$(torch_state)" =~ ^(starting|resolving|downloading|checking|retrying)$ ]]; then
+    in_own_scope "$SELF" torch start > /dev/null 2>&1 && event heal action "started the PyTorch download again" reason "it had stopped while $(torch_state) (a reboot?)"
+  fi
   if ! dash_alive && [[ -s "$STATE/dash/token" ]]; then   # it was set up before: keep it up (same link)
     in_own_scope "$SELF" dash start > /dev/null 2>&1 && event heal action "started the dashboard" reason "it wasn't running"
   elif dash_alive && [[ -z "${PCB_DASH_BIND:-}" ]]; then   # started before Tailscale was up (after a reboot): not reachable
@@ -2071,6 +2380,7 @@ cmd_loop() {   # runs inside the tmux session that pcb start creates
     [[ -f STOP ]] && continue
     wait_lock                       # a chat or inbox session that is open finishes first
     apply_decisions
+    torch_apply                     # PyTorch, once it's downloaded and checked (pcb torch)
     stash_leftovers "before cycle $((done_n + 1))" || { drop_lock; setstate "paused: couldn't set aside uncommitted changes (git stash failed)"; break; }
     reap_lost_jobs
     printf '%s start\n' "$(date '+%F %T')" >> "$STATE/cycles.log"
@@ -2408,11 +2718,12 @@ main() {
   if [[ -z "$cmd" ]]; then [[ "$CALLED" == pcb ]] && cmd=status || cmd=setup-and-start; fi
   [[ $# -gt 0 ]] && shift
   case "$cmd" in
-    -h|--help|help) sed -n '4,37p' "$SELF"; return 0 ;;
+    -h|--help|help) sed -n '4,39p' "$SELF"; return 0 ;;
     --check) cmd_setup check ;;
     --no-start) cmd_setup apply; say; say "Set up. Start the cycles with: pcb start" ;;
     --update|update) cmd_update ;;
     heal) cmd_heal "$@" ;;
+    torch) cmd_torch "$@" ;;
     _swap) cmd_swap ;;
     setup-and-start|setup) cmd_setup apply; cmd_start ;;
     status) cmd_status ;;
@@ -8238,6 +8549,7 @@ It never writes into the repository, so it can't disturb a running cycle; it rea
 usage: python3 dash.py [--bind 127.0.0.1,100.x.y.z] [--port 8765]
 """
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -8262,7 +8574,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "7.4"
+REV = "7.5"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -8413,6 +8725,16 @@ def ts_of(v):
         return None
 
 
+def ago_text(secs):
+    """A duration in words: '40 s', '12 min', '2 h 5 min'."""
+    secs = max(0, int(secs or 0))
+    if secs < 90:
+        return f"{secs} s"
+    if secs < 5400:
+        return f"{round(secs / 60)} min"
+    return f"{secs // 3600} h {secs % 3600 // 60} min"
+
+
 def sval(v, n=200):
     """A field as a short string, or None when it is missing."""
     return None if v is None else short(v, n)
@@ -8430,7 +8752,7 @@ def inside(path, *bases):
     """The resolved path if it lies inside one of the given repo-relative folders, else None."""
     try:
         p = (ROOT / path).resolve()
-    except (OSError, RuntimeError):
+    except (OSError, RuntimeError, ValueError):   # ValueError: a NUL byte in the path
         return None
     for b in bases:
         base = (ROOT / b).resolve()
@@ -9017,6 +9339,7 @@ def job_title(jid, cmd):
         title = f"Scoring {router}" + (f" on {suite}" if suite else "")
     else:
         stem = re.sub(r"\bgpu\b", "GPU", Path(script).stem.replace("_", " ").replace("-", " ")) if script else ""
+        stem = re.sub(r"^aa runs?\b", "A/A noise runs", stem, flags=re.I)   # the same version twice: run-to-run noise
         title = (stem[:1].upper() + stem[1:]) if stem else (what[:1].upper() + what[1:] if what else jid)
         if router:
             title += f": {router}"
@@ -9054,6 +9377,74 @@ def job_progress(lines):
 
 def job_rows(limit=12):
     return cached(("jobs", limit), 1.0, lambda: _job_rows(limit))
+
+
+def job_out_dirs(cmd):
+    """The repository folders a job's command names (a file's folder for a file), where it likely writes."""
+    dirs = []
+    root = str(ROOT) + "/"
+    for m in PATH_TOKEN.finditer(cmd.replace(root, "")):
+        p = m.group(1).rstrip("/.:")
+        if p.endswith((".py", ".sh")):   # the program it runs, not where it writes
+            continue
+        d = str(Path(p).parent) if "." in Path(p).name else p
+        if d.startswith("runs/jobs") or d in ("runs", "eval", "router", "data", "scoreboard") or d in dirs:
+            continue
+        r = inside(d, "runs", "scoreboard", "router", "eval", "data")   # resolved: no way out of the repository
+        if not r or r == ROOT or any(part in (".git", ".beads") for part in r.parts):
+            continue
+        dirs.append(d)
+    return dirs[:4]
+
+
+def _newest_file(dirs, limit=4000):
+    """(mtime, path) of the newest file under these repository folders (a few levels deep, a bounded number of entries)."""
+    best, path, n = 0.0, "", 0
+    stack = [(inside(d, "runs", "scoreboard", "router", "eval", "data"), 0) for d in dirs]
+    stack = [(d, depth) for d, depth in stack if d]
+    while stack and n < limit:
+        d, depth = stack.pop()
+        try:
+            with os.scandir(d) as it:
+                for e in it:
+                    n += 1
+                    if n >= limit:
+                        break
+                    try:
+                        if e.is_symlink():
+                            continue
+                        if e.is_dir():
+                            if depth < 3 and e.name not in SKIP_DIRS:
+                                stack.append((Path(e.path), depth + 1))
+                        elif e.is_file():
+                            mt = e.stat().st_mtime
+                            if mt > best:
+                                best, path = mt, e.path
+                    except OSError:
+                        continue
+        except OSError:
+            continue
+    return best or None, path.replace(str(ROOT) + "/", "")
+
+
+def job_work(jid, cmd, pr):
+    """A running job's work right now: its processes (how many, their CPU, when the newest started) and the newest
+    file in the folders its command names. Many jobs write their log only at the end; this shows they are alive."""
+    out = {"procs": 0, "cpu": None, "newest": None, "top": "", "out_mtime": None, "out_path": ""}
+    pid = read(ROOT / "runs/jobs" / jid / "pid").strip()
+    if re.fullmatch(r"[0-9]{1,9}", pid):
+        kids = descendants(pr["rows"], int(pid))
+        work = [k for k in kids if k["label"]]
+        out["procs"] = len(work)
+        cpus = [k["cpu"] for k in kids if k["cpu"] is not None]
+        out["cpu"] = round(sum(cpus), 1) if cpus else None
+        if kids:
+            out["newest"] = max(k["start"] for k in kids)
+        top = sorted(work, key=lambda k: (-(k["cpu"] or 0), -k["start"]))
+        out["top"] = top[0]["label"] if top else ""
+    mt, path = cached(("jobout", jid), 15, lambda: _newest_file(job_out_dirs(cmd)))
+    out["out_mtime"], out["out_path"] = mt, path
+    return out
 
 
 def _job_rows(limit):
@@ -9095,7 +9486,15 @@ def _job_rows(limit):
         recent = running or (end and time.time() - end < 3600) or (not code and time.time() - mtime < 3600)
         lines = tail_lines(log, 200, max_bytes=65536) if recent else []
         title, owner, script = job_title(d.name, cmd)
+        role = read(d / "role", 40).strip()   # tools/gpu-run records who started it (one job slot per role)
+        if role in ("builder", "referee", "lead", "supervisor"):
+            owner = role
+        try:
+            work = job_work(d.name, cmd, procs()) if running else None
+        except Exception:  # noqa: BLE001 - what an agent's job files say mustn't take the live view down
+            work = None
         out.append({"id": d.name, "cmd": cmd, "title": title, "owner": owner, "script": script, "running": running,
+                    "work": work,
                     "exit": code, "start": start, "end": end, "log_mtime": mtime, "log_size": size,
                     "lost": bool(pid) and not code and not running,
                     "progress": job_progress(lines) if running or code else None,
@@ -9250,11 +9649,19 @@ def live():
             acts.append({"id": f"holdout:{h['id']}", "kind": "holdout", "role": "referee", "holdout": h,
                          "start": h["mtime"]})
 
+    # a cycle driver that started after the last step ended: a new cycle that hasn't run a step yet (the agents' driver
+    # lets their running jobs finish first, up to 3 hours)
+    dstat = proc_stat(lockpid) if busy else None
+    last_end = ts_of(last_rec.get("ts")) if last_rec else None
+    starting = bool(busy and dstat and not any(a["kind"] == "agent" for a in acts)
+                    and (not last_end or dstat[3] > last_end + 1))
     # the cycle in progress: its steps so far, the one running, the ones to come
-    if not cycle and last_rec and busy:
+    if not cycle and last_rec and busy and not starting:
         cycle = str(last_rec.get("cycle") or "")
     crecs = cycle_records(cycle) if cycle else []
     pipeline = []
+    if starting:
+        pipeline = [{"step": nm, "role": nm.split(":")[0], "status": "pending"} for nm in STEP_ORDER]
     if cycle:
         done_steps = {}
         for r in crecs:
@@ -9308,7 +9715,21 @@ def live():
     elif busy:
         waiting_job = next((j for j in jobs_ if j["running"]), None)   # a cycle may wait for an agent's GPU job
         quiet = 0 if waiting_job else quiet_seconds(lockpid, last_commit, now)
-        if quiet is not None and quiet >= STALL_SHOW_S:
+        if starting and waiting_job:
+            mode = "between"
+            who = f"the {waiting_job['owner']}'s job" if waiting_job["owner"] else "the agents' job"
+            headline = f"The next cycle is waiting for {who}: {waiting_job['title']}"
+            w = waiting_job.get("work") or {}
+            seen = max([x for x in (w.get("newest"), w.get("out_mtime")) if x] or [0])
+            alive_txt = (f"the job is working (its latest step started {ago_text(now - seen)} ago)" if seen and now - seen < 1800
+                         else "the job shows no new activity for a while")
+            sub = (f"waiting {ago_text(now - dstat[3])}; the agents let their running jobs finish before the lead plans "
+                   f"(up to 3 hours); {alive_txt}")
+        elif starting and not (quiet is not None and quiet >= STALL_SHOW_S):
+            mode = "between"
+            headline = "The next cycle is starting"
+            sub = "the cycle driver checks the repository, then the lead plans"
+        elif quiet is not None and quiet >= STALL_SHOW_S:
             mode = "stalled"
             headline = f"No sign of life for {quiet // 60} min"
             sub = ("no step is running and nothing new was recorded or committed; " +
@@ -9344,7 +9765,9 @@ def live():
     pending_steps = sum(1 for p in pipeline if p["status"] == "pending")
     step_no = sum(1 for p in pipeline if p["status"] != "pending")
     kicker = []
-    if mode in ("running", "between", "stalled") and cycle:
+    if mode in ("running", "between", "stalled") and starting:
+        kicker += [f"cycle {done_today} of {cap} today", "waiting to start" if mode == "between" else "starting"]
+    elif mode in ("running", "between", "stalled") and cycle:
         kicker.append(f"cycle {done_today} of {cap} today")
         if pipeline:
             kicker.append(f"step {step_no} of {step_no + pending_steps}")
@@ -9366,6 +9789,7 @@ def live():
         "requests_open": cached_requests_count(),
         "research": research_summary(),
         "health": health_info(),
+        "torch": torch_info() if (TORCH_DIR / "request").exists() or (TORCH_DIR / "status.json").exists() else None,
     }
 
 
@@ -9417,7 +9841,8 @@ def cached_requests_count():
     if not hit:
         return None
     items = hit[1].get("items") or []
-    return sum(1 for it in items if it.get("human") and not it.get("pending")) + len(hit[1].get("notes") or [])
+    return (sum(1 for it in items if it.get("human") and not it.get("pending"))
+            + sum(1 for n in hit[1].get("notes") or [] if isinstance(n, dict) and not n.get("handled")))
 
 
 # ------------------------------------------------------------------ one activity in detail
@@ -9441,7 +9866,7 @@ def path_hints(texts):
 def job_hints(j):
     texts = [j["cmd"]] + tail_lines(ROOT / "runs/jobs" / j["id"] / "out.log", 200)
     contains = {f"{m.group(1)}-v{m.group(2)}" for m in re.finditer(r"([A-Za-z][A-Za-z0-9_.-]*)@v?(\d+)", j["cmd"])}
-    return path_hints(texts), contains
+    return path_hints(texts) | set(job_out_dirs(j["cmd"])), contains
 
 
 def session_hints(ent):
@@ -9519,9 +9944,16 @@ def activity(aid, since=0):
             return {"id": aid, "gone": True}
         lines, cur, reset, replace = job_log(ROOT / "runs/jobs" / key / "out.log", since)
         h, c = job_hints(j)
+        boards = boards_since(j["start"], h, c, until=(j["end"] + 120) if j["end"] else None, strict=True) if h or c else []
+        pr = procs()
+        kids = []
+        pid = read(ROOT / "runs/jobs" / key / "pid").strip()
+        if j["running"] and re.fullmatch(r"[0-9]{1,9}", pid):
+            kids = [r for r in descendants(pr["rows"], int(pid)) if r["label"]]
         return {"id": aid, "kind": "job", "job": j, "lines": [x[:400] for x in lines], "cursor": cur, "reset": reset,
-                "replace_last": replace,
-                "boards": boards_since(j["start"], h, c, until=(j["end"] + 120) if j["end"] else None, strict=True)}
+                "replace_last": replace, "boards": boards,
+                "procs": [{"label": r["label"], "cpu": r["cpu"], "cmd": r["cmd"], "start": r["start"]}
+                          for r in sorted(kids, key=lambda r: -(r["cpu"] or 0))][:24]}
     if kind == "holdout":
         h = next((x for x in holdout_rows(20) if x["id"] == key), None)
         return {"id": aid, "kind": "holdout", "holdout": h, "gone": h is None}
@@ -10426,6 +10858,140 @@ def lead_notes():
     return [short(re.sub(r"^(?:[-*+]\s*)?\[human\]\s*:?\s*", "", t), 600) for t in out][:12]
 
 
+NOTES_DONE = HERE / "notes-done.json"
+TORCH_DIR = STATE / "torch"
+TORCH_RE = re.compile(r"\b(?:py)?torch\b", re.I)
+RFC_NAME_RE = re.compile(r"(?:comms/rfc/)?(\d{4}-\d{2}-\d{2}-[A-Za-z0-9._-]+\.md)")
+
+
+def note_key(text):
+    return hashlib.sha1(text.encode("utf-8", "replace")).hexdigest()[:12]
+
+
+def notes_done():
+    try:
+        v = json.loads(read(NOTES_DONE) or "{}")
+    except ValueError:
+        v = {}
+    return v if isinstance(v, dict) else {}
+
+
+def torch_info():
+    """PyTorch's way into the project (pcb torch): downloading in the background, ready, added, or failed."""
+    try:
+        st = json.loads(read(TORCH_DIR / "status.json") or "{}")
+    except ValueError:
+        st = {}
+    st = st if isinstance(st, dict) else {}
+    in_project = bool(re.search(r'^\s*"torch([<>=!~;\[ ]|")', read(ROOT / "pyproject.toml"), re.M))
+    def has_session():
+        try:
+            return subprocess.run(["tmux", "-L", TMUX_SOCKET, "has-session", "-t", "=pcb-torch"], capture_output=True,
+                                  timeout=5).returncode == 0
+        except (OSError, subprocess.SubprocessError):
+            return False
+    running = cached(("torch_session",), 3.0, has_session)
+    out = {k: sval(st.get(k), 300) for k in ("state", "detail", "version")}
+    for k in ("bytes", "total", "rate", "since", "ts", "attempt"):
+        out[k] = as_num(st.get(k))
+    out["in_project"] = in_project
+    out["running"] = running
+    out["requested"] = (TORCH_DIR / "request").exists()
+    if in_project and out["state"] not in ("adding",):
+        out["state"] = "installed"
+    return out
+
+
+def note_refs(text, items, pending, done_keys):
+    """What became of the requests and tasks a note names: answered (and when it's applied), or still waiting."""
+    refs, seen = [], set()
+    keys = {it.get("key"): it for it in items}
+    prefix = next((t["id"].split("-", 1)[0] for t in tasks_in_progress() if "-" in t["id"]), None) or next(
+        (str(k)[3:].split("-", 1)[0] for k in keys if str(k).startswith("bd:") and "-" in str(k)), "pcb")
+    for tid in TASK_ID_RE.findall(text):
+        if tid in seen or not tid.startswith(prefix + "-"):
+            continue
+        seen.add(tid)
+        cands = ["bd:" + tid]
+        t = task_by_id(tid)
+        if t:
+            cands += ["comms/rfc/" + m for m in RFC_NAME_RE.findall(t["title"] + " " + t["description"])]
+        state = ""
+        for k in cands:
+            if k in pending:
+                state = "answered: applied before the next cycle"
+                break
+            if k in keys and keys[k].get("human"):   # open now: whatever was answered before
+                state = "waiting for your answer (above)"
+                break
+            if k in done_keys:
+                state = "answered"
+                break
+        if not state and t and t["status"] == "closed":
+            state = "closed"
+        if state:
+            refs.append({"id": tid, "state": state})
+    for name in RFC_NAME_RE.findall(text):
+        k = "comms/rfc/" + name
+        if k in pending:
+            refs.append({"id": name, "state": "answered: applied before the next cycle"})
+        elif k in keys and keys[k].get("human"):
+            refs.append({"id": name, "state": "waiting for your answer (above)"})
+        elif k in done_keys:
+            refs.append({"id": name, "state": "answered"})
+    return refs
+
+
+def notes_list(items, pending, done_keys):
+    """The lead's notes for you, each with what you can do about it: mark it done (it stays hidden until the lead
+    rewrites it), see which of the requests it names you already answered, and install PyTorch when it asks for it."""
+    dn = notes_done()
+    tor = None
+    out = []
+    for text in lead_notes():
+        n = {"key": note_key(text), "text": text, "done": note_key(text) in dn,
+             "refs": note_refs(text, items, pending, done_keys)}
+        if TORCH_RE.search(text):
+            tor = tor or torch_info()
+            n["torch"] = tor
+        # handled (not counted as needing you): you marked it done, or every request it names is answered and the
+        # PyTorch it asks for is on its way. It stays listed until the lead removes it.
+        tracked = bool(n["refs"]) or "torch" in n
+        open_ref = any(r["state"].startswith("waiting") for r in n["refs"])
+        torch_open = "torch" in n and not n["torch"]["running"] and (n["torch"]["state"] or "") in ("", "failed", "cancelled")
+        n["handled"] = n["done"] or (tracked and not open_ref and not torch_open)
+        out.append(n)
+    return out
+
+
+def request_options(text):
+    """The options a request asks you to pick from ("- A. keep the strict rule", "- B. first fit ..."), from its
+    proposal section; [] when it doesn't offer a choice."""
+    lines = text.splitlines()
+    start = next((i for i, x in enumerate(lines) if re.match(r"^[\s*_#>-]*proposal", x, re.I)), None)
+    if start is None:
+        return []
+    end = next((i for i in range(start + 1, len(lines)) if re.match(
+        r"^[\s*_#>-]*(expected effects?|effects?|verify|verification|rollback|decision|risks?|alternatives?|cost)[\s*_]*(?:[:(]|$)",
+        lines[i], re.I)), len(lines))
+    sec = lines[start:end]
+    opts = []
+    for x in sec[1:]:
+        m = re.match(r"^\s*[-*+]?\s*(?:\*\*)?(?:option\s+)?([A-Ha-h])(?:\*\*)?\s*[.):]\s*(?:\*\*)?\s*(\S.*)$", x)
+        if m and (not opts and m.group(1).upper() == "A" or opts and ord(m.group(1).upper()) == ord(opts[-1]["id"]) + 1):
+            opts.append({"id": m.group(1).upper(), "text": m.group(2).strip()})
+        elif opts and x.strip() and x[:1] in (" ", "\t"):
+            opts[-1]["text"] += " " + x.strip()
+    if len(opts) < 2 or not re.search(r"\b(pick|choose|option|options|either|one of)\b", " ".join(sec), re.I):
+        return []
+    for o in opts:
+        t = re.sub(r"\*\*", "", o["text"])
+        m = re.match(r"^(.{3,70}?)[.:;](?:\s|$)", t)
+        o["label"] = m.group(1) if m else short(t, 60)
+        o["text"] = short(t, 600)
+    return opts[:8]
+
+
 def requests_list():
     out = sh([PCB, "requests-json"], timeout=90)
     try:
@@ -10437,17 +11003,24 @@ def requests_list():
         e = env_file(p)
         pending[e.get("file", "")] = e
     done = []
+    done_keys = set()
     if (STATE / "done").is_dir():
-        for p in sorted((STATE / "done").glob("*.env"), key=lambda p: p.stat().st_mtime, reverse=True)[:12]:
+        for p in sorted((STATE / "done").glob("*.env"), key=lambda p: p.stat().st_mtime, reverse=True)[:60]:
             e = env_file(p)
-            done.append({"key": e.get("file", ""), "decision": e.get("decision", ""), "action": e.get("action", ""),
-                         "text": short(e.get("reason", ""), 200), "mtime": p.stat().st_mtime})
+            done_keys.add(e.get("file", ""))
+            if len(done) < 12:
+                done.append({"key": e.get("file", ""), "decision": e.get("decision", ""), "action": e.get("action", ""),
+                             "text": short(e.get("reason", ""), 200), "mtime": p.stat().st_mtime})
     for it in items:
         e = pending.get(it.get("key", ""))
         if e:
             it["pending"] = {"decision": e.get("decision"), "action": e.get("action"), "text": e.get("reason", "")}
+        k = str(it.get("key", ""))
+        if k.startswith("comms/rfc/"):
+            p = inside(k, "comms/rfc")
+            it["options"] = request_options(read(p, 200000)) if p and p.is_file() else []
     log = [line[:240] for line in tail_lines(HERE / "actions.log", 12)]
-    return {"items": items, "done": done, "log": log, "notes": lead_notes()}
+    return {"items": items, "done": done, "log": log, "notes": notes_list(items, pending, done_keys)}
 
 
 def request_text(key):
@@ -10459,6 +11032,44 @@ def request_text(key):
     if not p or not p.is_file():
         raise ValueError("not a request file")
     return read(p, 200000)
+
+
+def note_action(body):
+    """Mark one of the lead's notes done (hidden until the lead rewrites it) or not done."""
+    key = str(body.get("key", ""))
+    if not re.fullmatch(r"[0-9a-f]{12}", key):
+        raise ValueError("bad note")
+    texts = {note_key(t): t for t in lead_notes()}
+    dn = notes_done()
+    if body.get("done"):
+        if key not in texts:
+            raise ValueError("no such note (the lead changed it?)")
+        dn[key] = {"ts": time.time(), "text": short(texts[key], 200)}
+    else:
+        dn.pop(key, None)
+    dn = {k: v for k, v in dn.items() if k in texts}   # notes the lead removed are forgotten
+    tmp = HERE / "notes-done.json.new"
+    tmp.write_text(json.dumps(dn))
+    tmp.replace(NOTES_DONE)
+    with _cache_lock:
+        _cache.pop(("requests",), None)
+    return {"ok": True}
+
+
+def torch_action(body):
+    """Start (or cancel) PyTorch's background download: pcb torch start | cancel."""
+    act = str(body.get("action", ""))
+    if act not in ("start", "cancel"):
+        raise ValueError("action must be start or cancel")
+    log = open(HERE / "actions.log", "a")
+    log.write(f"\n[{datetime.now():%m-%d %H:%M:%S}] torch {act}\n")
+    log.flush()
+    subprocess.Popen([PCB, "torch", act], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                     start_new_session=True, env=dict(os.environ, PCB_NONINTERACTIVE="1"))
+    with _cache_lock:
+        _cache.pop(("requests",), None)
+        _cache.pop(("torch_session",), None)
+    return {"ok": True}
 
 
 def decide(body):
@@ -10720,6 +11331,10 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(n) or b"{}")
             if url.path == "/api/decide":
                 return self.jsend(decide(body))
+            if url.path == "/api/note":
+                return self.jsend(note_action(body))
+            if url.path == "/api/torch":
+                return self.jsend(torch_action(body))
             return self.jsend({"error": "not found"}, 404)
         except ValueError as e:
             return self.jsend({"error": str(e)}, 400)
@@ -11107,7 +11722,17 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .btn[disabled] { opacity: .5; cursor: default; }
 .note { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
 .item.late b { color: var(--warn); }
-.leadnote { margin-top: 8px; padding-left: 12px; border-left: 3px solid var(--warn); font-size: 14.5px; }
+.leadnote { margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--warn); font-size: 14.5px; }
+.leadnote.handled { border-left-color: var(--good); }
+.leadnote .racts { margin-top: 6px; }
+.nref { font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+.nref b { font-weight: 600; }
+.torch { margin-top: 6px; font-size: 13.5px; color: var(--ink-2); }
+.torch .bar2 { margin-top: 6px; }
+.optbtn { text-align: left; max-width: 100%; white-space: normal; }
+.optbtn b { font-weight: 700; margin-right: 4px; }
+.donenotes { margin-top: 10px; font-size: 13px; color: var(--ink-3); }
+.donenotes .leadnote { opacity: .75; }
 .form { margin-top: 9px; display: none; }
 .form.open { display: block; }
 textarea { width: 100%; min-height: 64px; resize: vertical; background: var(--page); border: 1px solid var(--hair-2); border-radius: 6px; padding: 8px; }
@@ -11430,7 +12055,7 @@ async function loadLive() {
   L = await api("/api/live");
   const lv = $("live"); lv.classList.add("tick"); setTimeout(() => lv.classList.remove("tick"), 300);
   renderTop();
-  const s = sig({h: L.headline, s: L.sub, k: L.kicker, m: L.mode, p: L.pipeline, a: L.activities.map((a) => [a.id, a.turns, a.narration, a.waiting_on, a.last_event, a.task && a.task.id, a.job && [a.job.progress, a.job.running, a.job.exit, a.job.last, a.job.log_mtime], a.holdout && a.holdout.answer, a.procs]), pr: L.procs, plan: L.plan, r: L.research, st: L.loop.stop_requested});
+  const s = sig({h: L.headline, s: L.sub, k: L.kicker, m: L.mode, p: L.pipeline, a: L.activities.map((a) => [a.id, a.turns, a.narration, a.waiting_on, a.last_event, a.task && a.task.id, a.job && [a.job.progress, a.job.running, a.job.exit, a.job.last, a.job.log_mtime, a.job.work && [a.job.work.newest, a.job.work.out_mtime, a.job.work.top, Math.round((a.job.work.cpu || 0) / 25)]], a.holdout && a.holdout.answer, a.procs]), pr: L.procs, plan: L.plan, r: L.research, st: L.loop.stop_requested});
   if (s !== lastLiveSig && renderLive()) lastLiveSig = s;
 }
 function renderTop() {
@@ -11449,6 +12074,7 @@ function renderTop() {
   } else hb.hidden = true;
   const n = L.requests_open;
   if (n != null) setNeeds(n);
+  if (L.torch) for (const t of document.querySelectorAll("[data-torch]")) fillTorch(t, L.torch);
   document.title = (L.mode === "running" ? "● " : "") + "PCB sandbox";
 }
 function setNeeds(n) {
@@ -11524,6 +12150,8 @@ function renderPulse(agent) {
   } else if (L.mode === "running") chip("", "computing:", "nothing heavy right now");
   const jr = L.heartbeat.jobs_running;
   if (jr) chip("ok", "background jobs:", String(jr));
+  const T = L.torch;
+  if (T && TORCH_ACTIVE.includes(T.state)) chip("ok", "PyTorch:", T.state === "downloading" ? `${((T.bytes || 0) / 1e9).toFixed(1)}${T.total && T.total > (T.bytes || 0) ? " of " + (T.total / 1e9).toFixed(1) : ""} GB` : T.state, "PyTorch downloading in the background (pcb torch)");
   if (L.heartbeat.last_commit) { const c = chip("", "last commit", ago(L.heartbeat.last_commit)); c.dataset.ts = L.heartbeat.last_commit; c.dataset.kind = "commit"; }
   if (L.loop.stop_requested) chip("warn", "stop requested:", "ends after this step");
 }
@@ -11618,6 +12246,12 @@ function actTitle(a) {
   return a.id;
 }
 const isLive = (a) => a.kind === "job" ? a.job.running : a.kind === "holdout" ? a.holdout.running : true;
+function jobAct(j) {   // when a running job last showed it works: its log, its newest process, or a file it wrote
+  const w = j.work || {};
+  const m = [[j.log_size > 0 ? j.log_mtime : 0, "log updated "], [w.newest || 0, "latest step started "], [w.out_mtime || 0, "last wrote a file "]];
+  m.sort((x, y) => y[0] - x[0]);
+  return m[0][0] ? {ts: m[0][0], prefix: m[0][1]} : {ts: j.start, prefix: "started "};
+}
 function ageLine(prefix, ts, warnAfter) {
   const d = el("div", "meta muted"); d.dataset.ago = ts || ""; d.dataset.prefix = prefix; d.textContent = ts ? prefix + ago(ts) : "";
   if (ts && warnAfter && nowS() - ts > warnAfter) d.style.color = "var(--warn)";
@@ -11649,7 +12283,9 @@ function renderActs() {
       meta.append(j.running ? `running ${dur(nowS() - j.start)}` : j.exit === "0" ? `finished ${ago(j.end)} · exit 0` : j.exit ? `failed ${ago(j.end)} · exit ${j.exit}` : "stopped without an exit code");
       if (j.progress) meta.append(` · ${j.progress.done} of ${j.progress.total}`);
       if (j.running && j.progress && j.progress.done > 0 && j.start) meta.append(` · about ${dur((nowS() - j.start) * (j.progress.total - j.progress.done) / j.progress.done)} left`);
-      if (j.running) age = ageLine("log updated ", j.log_mtime, 600);
+      const w = j.work || {};
+      if (j.running && w.procs) meta.append(` · ${w.top || "working"}${w.cpu != null ? " " + Math.round(w.cpu) + "% CPU" : ""}`);
+      if (j.running) { const ja = jobAct(j); age = ageLine(ja.prefix, ja.ts, 1800); }
     } else if (a.kind === "holdout") {
       const h = a.holdout;
       meta.append(h.running ? `running · need ${h.need}` : h.answer ? `answered ${h.answer} · need ${h.need}` : "stopped without an answer");
@@ -11736,7 +12372,8 @@ function renderDetail() {
     const j = a.job;
     $("dtitle").textContent = j.title || j.id;
     $("dsub").textContent = `${j.owner ? "started by the " + j.owner + " · " : ""}job ${j.id}`;
-    once(facts, sig([j.running, j.exit, j.progress, j.lost]), () => {
+    const w = j.work || {};
+    once(facts, sig([j.running, j.exit, j.progress, j.lost, w.newest, w.out_mtime, w.top, Math.round((w.cpu || 0) / 25), j.log_size > 0]), () => {
       facts.hidden = false; facts.textContent = "";
       fact("status", j.running ? "running" : j.exit === "0" ? "finished" : j.exit ? "failed, exit " + j.exit : j.lost ? "stopped without an exit code" : "–");
       if (j.start) fact("started", hhmm(j.start));
@@ -11745,7 +12382,11 @@ function renderDetail() {
         fact("progress", `${j.progress.done} of ${j.progress.total}`);
         if (j.running && j.progress.done > 0 && j.start) fact("about", dur((nowS() - j.start) * (j.progress.total - j.progress.done) / j.progress.done) + " left");
       }
-      fact("log updated", ago(j.log_mtime)).querySelector("b").dataset.ago = j.log_mtime;
+      if (j.running && w.procs) fact("working", `${w.procs} process${w.procs > 1 ? "es" : ""}${w.top ? ", busiest " + w.top : ""}${w.cpu != null ? ", " + Math.round(w.cpu) + "% CPU" : ""}`);
+      if (j.running && w.newest) fact("latest step started", ago(w.newest)).querySelector("b").dataset.ago = w.newest;
+      if (w.out_mtime) { const f = fact("last wrote a file", ago(w.out_mtime)); f.querySelector("b").dataset.ago = w.out_mtime; f.title = w.out_path || ""; }
+      if (j.log_size > 0) fact("log updated", ago(j.log_mtime)).querySelector("b").dataset.ago = j.log_mtime;
+      else fact("log", "empty so far (many jobs write it only at the end)");
     });
     once(tb, j.cmd, () => { tb.hidden = false; tb.textContent = ""; tb.append(el("div", "mono", j.cmd)); });
   } else if (a.kind === "holdout") {
@@ -11787,7 +12428,8 @@ function renderStream() {
     for (const e of add) frag.append(evRow(e, fresh));
     box.append(frag);
   } else if (!box.querySelector(".ev, .logline, .empty")) {
-    box.append(el("div", "empty", a.kind === "job" ? "The job hasn't written anything yet." : streamMode === "story" && streamItems.length ? "No words yet: it has only used tools so far." : "Nothing yet: the session is starting."));
+    const jw = a.kind === "job" && a.job && a.job.running && a.job.work && a.job.work.procs;
+    box.append(el("div", "empty", a.kind === "job" ? (jw ? "Its log is empty so far: this job writes it only when it finishes. It is working: its processes are listed under the board view." : "The job hasn't written anything yet.") : streamMode === "story" && streamItems.length ? "No words yet: it has only used tools so far." : "Nothing yet: the session is starting."));
   }
   if (a.waiting_on && a.kind !== "job") {
     const w = a.waiting_on, row = el("div", "ev wait"), tx = el("span", "tx mono", `${w.name}: ${w.text}`);
@@ -12404,9 +13046,9 @@ async function loadRequests() { reqData = await api("/api/requests"); renderRequ
 function renderRequests() {
   const R = reqData; if (!R) return;
   const mine = R.items.filter((r) => r.human), lead = R.items.filter((r) => !r.human);
-  const notes = Array.isArray(R.notes) ? R.notes : [];
+  const notes = (Array.isArray(R.notes) ? R.notes : []).map((n) => typeof n === "string" ? {key: "", text: n, refs: [], done: false, handled: false} : n);
   const open = mine.filter((r) => !r.pending).length;
-  setNeeds(open + notes.length);
+  setNeeds(open + notes.filter((n) => !n.handled).length);
   const queued = mine.length - open;
   $("reqcount").textContent = mine.length ? `${open} waiting${queued ? `, ${queued} answered (applied between cycles)` : ""}` : "";
   const list = $("reqlist");
@@ -12417,8 +13059,15 @@ function renderRequests() {
   if (notes.length) {
     const nb = el("div", "req leadnotes");
     nb.append(el("div", "t", "From the lead: things only you can do"));
-    for (const n of notes) nb.append(el("div", "leadnote", n));
-    nb.append(el("div", "note", "These are the lines marked [human] in STATUS.md. The tasks they name are the agents' own, so there's nothing to approve here; a line goes away when the lead removes it."));
+    const shownN = notes.filter((n) => !n.done), doneN = notes.filter((n) => n.done);
+    for (const n of shownN) nb.append(noteRow(n));
+    if (!shownN.length) nb.append(el("div", "muted", "You've marked all of them done."));
+    if (doneN.length) {
+      const d = el("details", "donenotes"); d.append(el("summary", null, `${doneN.length} marked done`));
+      for (const n of doneN) d.append(noteRow(n));
+      nb.append(d);
+    }
+    nb.append(el("div", "note", "These are the lines marked [human] in STATUS.md. Done hides one until the lead rewrites it, and a line goes away when the lead removes it. Requests a line names are answered above."));
     list.append(nb);
   }
   const lb = $("leadreq"); lb.textContent = "";
@@ -12430,6 +13079,52 @@ function renderRequests() {
     db.append(d);
   }
 }
+function noteRow(n) {
+  const box = el("div", "leadnote" + (n.handled && !n.done ? " handled" : ""));
+  box.append(el("div", null, n.text));
+  for (const r of n.refs || []) { const d = el("div", "nref"); d.append(el("b", null, r.id), ": " + r.state); box.append(d); }
+  if (n.torch) { const t = el("div", "torch"); t.dataset.torch = "1"; fillTorch(t, (L && L.torch) || n.torch); box.append(t); }
+  if (n.key) {
+    const acts = el("div", "racts");
+    const b = mkBtn(n.done ? "Not done" : "Done", n.done ? "quiet" : "", async () => {
+      b.disabled = true;
+      try { await api("/api/note", {method: "POST", headers: {"Content-Type": "application/json", "X-PCB": "1"}, body: JSON.stringify({key: n.key, done: !n.done})}); setTimeout(refreshRequests, 300); }
+      catch (e) { alert("Couldn't save that: " + e.message); b.disabled = false; }
+    });
+    b.title = n.done ? "Show it again" : "You've done what it asks (or don't want to): hide it until the lead rewrites it";
+    acts.append(b); box.append(acts);
+  }
+  return box;
+}
+const TORCH_ACTIVE = ["starting", "resolving", "downloading", "checking", "retrying"];
+function fillTorch(box, t) {   // PyTorch's way into the project, and the button that moves it on
+  box.textContent = "";
+  const st = t.state || "", gb = (b) => (b / 1e9).toFixed(1) + " GB";
+  let txt;
+  const total = t.total && t.total > (t.bytes || 0) ? t.total : 0;
+  if (t.in_project || st === "installed") txt = `PyTorch is in the project${t.version ? " (" + t.version + ")" : ""}.`;
+  else if (st === "downloading") txt = `PyTorch is downloading in the background: ${gb(t.bytes || 0)}${total ? " of about " + gb(total) : ""}${t.rate ? ", " + (t.rate / 1e6).toFixed(1) + " MB/s" : ""}. The cycles go on meanwhile.`;
+  else if (st === "starting" || st === "resolving") txt = "PyTorch: the download is starting (working out which files).";
+  else if (st === "checking") txt = "PyTorch is downloaded; checking that it loads.";
+  else if (st === "retrying") txt = `PyTorch: ${t.detail || "the download stopped; trying again"}.`;
+  else if (st === "ready") txt = `PyTorch ${t.version || ""} is downloaded and checked; it goes into the project before the next cycle.${t.detail ? " (" + t.detail + ")" : ""}`;
+  else if (st === "adding") txt = "PyTorch is being added to the project now.";
+  else if (st === "failed") txt = `PyTorch wasn't added: ${t.detail || "pcb torch shows why"}.`;
+  else if (st === "cancelled") txt = "The PyTorch download was cancelled.";
+  else txt = "PyTorch isn't in the project yet. Install downloads it in the background (about 4.5 GB, so it can take a while); the cycles go on, and it goes into the project between two cycles.";
+  box.append(el("div", null, txt));
+  if (st === "downloading" && total) { const bar = el("div", "bar2"), f = el("i"); f.style.width = Math.min(100, Math.round(100 * (t.bytes || 0) / total)) + "%"; bar.append(f); box.append(bar); }
+  if (t.in_project || ["installed", "ready", "adding"].includes(st)) return;
+  const acts = el("div", "racts");
+  const send = async (action, b) => {
+    b.disabled = true;
+    try { await api("/api/torch", {method: "POST", headers: {"Content-Type": "application/json", "X-PCB": "1"}, body: JSON.stringify({action})}); setTimeout(refreshRequests, 2500); setTimeout(refreshRequests, 8000); }
+    catch (e) { alert("Couldn't send that: " + e.message); b.disabled = false; }
+  };
+  if (t.running || TORCH_ACTIVE.includes(st)) { const c = mkBtn("Cancel the download", "quiet", () => send("cancel", c)); acts.append(c); }
+  else { const b = mkBtn(st === "failed" || st === "cancelled" ? "Try again" : "Install PyTorch", "primary", () => send("start", b)); acts.append(b); }
+  box.append(acts);
+}
 function reqRow(r) {
   const box = el("div", "req"); box.dataset.key = r.key;
   box.append(el("div", "t", r.title || r.key));
@@ -12440,12 +13135,23 @@ function reqRow(r) {
   const detail = el("div", "rdetail");
   if (r.pending) {
     const q = el("div", "queued"), verb = {accepted: "Approved", rejected: "Rejected", answered: "Answered"}[r.pending.decision] || r.pending.decision;
-    q.append(el("span", null, `${verb}. It's applied before the next cycle, or now if nothing is running.`));
+    q.append(el("span", null, `${verb}${r.pending.text ? " (" + r.pending.text + ")" : ""}. It's applied before the next cycle, or now if nothing is running.`));
     const c = mkBtn("Cancel", "quiet", () => send(r, "cancel", "", "", c)); q.append(c); box.append(q); return box;
   }
   const acts = el("div", "racts"), form = el("div", "form"), ta = el("textarea"), formActs = el("div", "racts");
   form.append(ta, formActs);
   let primary;
+  const opts = Array.isArray(r.options) && (r.kind === "change" || r.kind === "decide") ? r.options : [];
+  if (opts.length >= 2) {   // it asks you to pick one: a button each (Approve wouldn't say which)
+    box.append(el("div", "note", "It asks you to choose. " + (r.kind === "change" ? "Claude then makes the change you chose, before the next cycle." : "The agents act on your choice in the next cycle.")));
+    const oa = el("div", "racts");
+    for (const o of opts) {
+      const b = el("button", "btn optbtn"); b.type = "button"; b.append(el("b", null, o.id), o.label); b.title = o.text;
+      b.onclick = () => send(r, r.kind === "change" ? "accepted" : "answered", r.kind === "change" ? "claude" : "", `${o.id}: ${o.label}`, b);
+      oa.append(b);
+    }
+    box.append(oa);
+  }
   if (r.kind === "release") primary = mkBtn(`Approve release ${r.detail}`, "primary", () => send(r, "accepted", "release:" + r.detail, "", primary));
   else if (r.kind === "uv") primary = mkBtn(`Approve: uv add ${r.detail}`, "primary", () => send(r, "accepted", "uv:" + r.detail, "", primary));
   else if (r.kind === "change") primary = mkBtn("Approve and apply", "primary", () => send(r, "accepted", "claude", "", primary));
@@ -12458,7 +13164,8 @@ function reqRow(r) {
       catch (e) { detail.textContent = "Couldn't load it: " + e.message; }
     }
   });
-  acts.append(primary, mkBtn("Answer…", "", () => openForm("answer")), mkBtn("Reject…", "", () => openForm("reject")), det);
+  if (opts.length >= 2) acts.append(mkBtn("Answer…", "", () => openForm("answer")), mkBtn("Reject…", "", () => openForm("reject")), det);
+  else acts.append(primary, mkBtn("Answer…", "", () => openForm("answer")), mkBtn("Reject…", "", () => openForm("reject")), det);
   box.append(acts);
   if (r.kind === "change") box.append(el("div", "note", "Claude makes the change before the next cycle, then the self-tests run. If they fail, the change is set aside and the request stays open."));
   function openForm(which) {
