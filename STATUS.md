@@ -42,8 +42,7 @@ e3 (reference only, reports/2026-10-08-dev-v1-fr-keepout-v19-e3.md): dev-v1 real
 ## Risks
 - The reference's dev-v2 mean holds one evaluator error row scored 0 ("pruning did not converge", pcb-bmg): fair
   or an evaluator limit is not known; a fix is an RFC and a new release. FR 2.5.0's rows may carry it too.
-- v20 has nothing to be paired with yet: the bar is a 3-run mean, report_candidate.py pairs with one run. Its
-  dev-v2 run also overlapped foreground batches (load is kept only at a run's start and end): fixed re-run rule.
+- v20's dev-v2 run overlapped foreground batches (load is kept only at a run's start and end): fixed re-run rule.
 - placement-v3's v2 column is another procedure (the Referee's draft run; the same-command v2 routes were not
   run). motor-3xdrv8833 and 74Logic end within 30 s of the 300 s budget: their rises are not evidence. Why
   1-Wire, a123 and rgb-led stay below T2 = 1 is the builder's guess.
@@ -53,8 +52,9 @@ e3 (reference only, reports/2026-10-08-dev-v1-fr-keepout-v19-e3.md): dev-v1 real
 - Grid floor: 10 of 35 boards get no placement (strict rule), so gate 3 would be easy (RFC pcb-tq4). Clean
   ceiling unmeasured (2c-2). dev-v1 is saturated; 31 of 56 dev-v2 boards can never be clean (input errors).
 
-## Next (for the PLAN after REVIEW c234745)
-- [referee] pcb-wfb step 2 (v20's verdict): name the pairing (the bar rows) in its spec first; make it the only
-  in_progress referee bead; hidden test if rule A says promote. Then pcb-14j step 2 once the job has ended.
-- [referee] new: a draft run of placement-v3 on all 35 boards with the procedure of v2's draft run. [builder] no
-  foreground routing beside v20's re-run job. [human] RFC pcb-tq4; torch; pcb-wfb's "both runs" reading.
+## Next (PLAN c20261010-001934)
+- [referee] pcb-wfb step 2 (only in_progress bead, no routing): v20 is paired with all 3 champion runs' rows
+  together (released decide() averages per board); publish first-run rows, list changed boards. Slot busy (FR
+  2.5.0 to about 01:15): the re-run launch rides the next referee step with pcb-14j step 2. Then verdict, freeze.
+- [builder] pcb-yf8 (measure, no line, no routing): placement-v3 placer, P0 and pad check on pool boards outside
+  place-v1. [referee, later] pcb-k9f (v3 draft run). [human] RFC pcb-tq4; torch; pcb-wfb's "both runs" reading.
