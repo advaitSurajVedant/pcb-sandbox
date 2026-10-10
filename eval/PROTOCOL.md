@@ -44,7 +44,10 @@ Only reports produced under this protocol count as results.
   always under the input's project files (`rules_from=input`) plus the severity policy `metrics.POLICY`.
 - Tier definitions, policy, own checks, cap handling and the copy check: eval/README.md "eval/metrics.py".
   Constants: `ENV_TYPES` (lib_footprint_issues, lib_footprint_mismatch) never counted; `COPY_THRESHOLD` 0.5;
-  pruning at most 30 rounds; unconnected partition load 300.
+  unconnected partition load 300.
+  Legal-completion pruning runs at most `metrics.MAX_PRUNE_ROUNDS` = 200 rounds (30 up to e5; RFC
+  comms/rfc/2026-10-10-prune-cap.md, option b), and a board that needs more fails closed as in §2: flag `error`,
+  no T1, T2 or T3, counted as a T0 failure with T2 = 0.
 
 ## 2. Per-board result (`metrics.tiers`)
 T0 integrity_ok, T1 shorts, T2 legal_completion, T3 drc_errors, T4 constraint_violations (None in e1 to e5),

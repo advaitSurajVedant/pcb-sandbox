@@ -20,7 +20,7 @@ from pathlib import Path
 from eval import drc, geom, integrity, sexpr
 from eval.sexpr import Q
 
-EVALUATOR = "e5"
+EVALUATOR = "e6"
 # Types the evaluator always treats as errors, whatever the input project says. Floating copper
 # (track_dangling, via_dangling) is illegal copper here; unconnected_items must never be ignored or the
 # completion count would read 0.
@@ -37,7 +37,7 @@ VIOLATION_CAP = 199
 UNCONNECTED_CAP = 499
 PARTITION_LOAD = 300  # max sum(pads - 1) per net group when partitioning
 MIN_TRACK_MM = 0.1  # e4: new tracks narrower than max(board min_track_width, this) are eval_track_width errors
-MAX_PRUNE_ROUNDS = 30
+MAX_PRUNE_ROUNDS = 200
 _NS = uuidlib.UUID("6f1d3c52-5e0a-4f61-9a43-2b7c1e0d9a10")
 NET_KINDS = ("segment", "arc", "via", "zone", "pad")  # items that carry a net; any other copper is netless
 _ACTUAL = re.compile(r"actual (-?[0-9]+(?:\.[0-9]+)?) mm")
