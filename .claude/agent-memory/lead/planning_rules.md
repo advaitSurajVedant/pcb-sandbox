@@ -333,3 +333,23 @@ metadata:
   on the target boards only leaves the rest unmeasured. Count the changed outputs before writing a number. Say in the spec who measures the others (here the
   Referee run 2c) and list the unmeasured count in STATUS Risks; a builder T3 label ("routing quality") without
   a breakdown by kind is a guess, like any cause in a handoff.
+- Before queuing a suite run behind a busy job slot, size it (c212929): sum the wall seconds of an earlier run of
+  the same boards (here runs/builder/placement-v1/route.jsonl: 2463 s for 35 boards) and divide by --jobs. A run
+  that resumes by row (eval.place_suite skips boards with a row) and fits in a few Bash calls under 10 min goes
+  in the foreground on the other role's idle CPUs, so a gate verdict does not wait hours for the slot. I had queued
+  pcb-n03 2c behind j2 for two cycles without doing this sum. Keep job-slot time for runs that count (pinned).
+  **Why:** the referee's one slot was the critical path for both the freeze and placement's gate 1.
+  **How to apply:** at PLAN, for every "after job X" item, ask whether it needs the slot at all.
+- Spec budgets in tool calls, not turns (c212929): the driver counts one per tool call, the roles count messages
+  (ops report c202419: 94 calls in 43 messages recorded as 96; "note by turn 45" bounded nothing).
+- "Drop a board" from data/ = move its folder under runs/, never delete (program.md: data deletion needs the
+  human). When a bead's notes have amended its description more than once, rewrite the description (--body-file)
+  so a fresh agent reads one consistent spec; the NEXT block of a multi-step bead goes stale the same way.
+- Recording a gate verdict (c212929, placement gate 1): recompute the report's totals from the run's rows.jsonl
+  with one `jq -s`, and take a second witness from the per-board routed_drc.json (0 shorting_items). Split the
+  boards below T2 = 1 with tiers.detail before naming a failure cluster: unconnected_legal above KiCad's
+  unconnected_items count, with deleted_copper above 0, means the board was routed with illegal copper that the
+  scorer deleted, not left unrouted (1-Wire-Wing, rgb-led). The next PLAN's targets differ for the two kinds.
+- Never write a bead id from memory of a command whose output was cut (c212929: `bd create ... | tail -n 2` hid
+  the id and I wrote one that did not exist into the ledger; caught and fixed in the same step). Read the id
+  back with `bd list -s open --json` and jq before citing it anywhere.

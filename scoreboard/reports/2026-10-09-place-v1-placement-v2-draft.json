@@ -1,0 +1,1395 @@
+{
+ "id": "placement-v2-place-v1-draft",
+ "informational": true,
+ "scorer": "e6-draft",
+ "release": null,
+ "note": "draft scorer (e6 material, in no release); counts only as the pass/fail legality check of gate 1",
+ "suite": "place-v1",
+ "manifest": {
+  "commit": "22d093f",
+  "sha256": "d8931d1c99548deb98cbb59f65ace1d5f8008f8c4f1a3e556ce6c3c95a854f9f",
+  "boards": 35
+ },
+ "placer": {
+  "commit": "e1bac4a",
+  "cmd": [
+   "uv",
+   "run",
+   "python",
+   "-m",
+   "router.place.placer",
+   "INPUT.kicad_pcb",
+   "FIXED.json",
+   "OUT.kicad_pcb",
+   "--budget-s",
+   "300"
+  ],
+  "cap_s": 300.0
+ },
+ "inner_router": {
+  "name": "fr-keepout v19",
+  "commit": "6263c98",
+  "eval_commit": "55827e7",
+  "budget_s": 300.0,
+  "seed": 0,
+  "command": [
+   "uv",
+   "run",
+   "python",
+   "-m",
+   "router.fr_keepout",
+   "{input}",
+   "{output}",
+   "{budget_s}",
+   "{seed}"
+  ]
+ },
+ "cpus": [
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31
+ ],
+ "jobs": 4,
+ "started": "2026-10-09T21:45:00",
+ "rows_file": "runs/eval/placement-v2-place-v1-draft/place-v1/rows.jsonl",
+ "totals": {
+  "boards": 35,
+  "P0_fails": 0,
+  "T0_fails": 0,
+  "T1_above_0": 0,
+  "pad_conflicts_above_0": 0,
+  "pad_conflicts_unknown": 0,
+  "mean_T2": 0.987821,
+  "T2_eq_1": 28,
+  "T3_eq_0": 20,
+  "clean": 17,
+  "slowest_router": {
+   "board": "motor-3xdrv8833-hw_ver1",
+   "router_s": 271.636
+  },
+  "capped_boards": 8,
+  "capped_types": [
+   "silk_over_copper",
+   "silk_overlap"
+  ],
+  "router_s_total": 1840.0,
+  "placer_s_total": 31.1,
+  "placer_s_max": 2.99
+ },
+ "gate1": {
+  "verdict": "pass",
+  "rule": "pass = P0_ok on every board and no T0 or T1 failure on any board",
+  "failing": [],
+  "missing_boards": []
+ },
+ "checks": {
+  "placer_not_ok": [],
+  "router_not_ok": [],
+  "free_differs_from_manifest": [],
+  "capped": [
+   "74Logic_SA_ADC_SA-ADC",
+   "Open-Source-Power-Supply_PowerSupply_PCB",
+   "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
+   "SynthDrumTrigger_Synth_Drum_Trigger",
+   "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2",
+   "led_array_atmega8_led_array",
+   "motor-3xdrv8833-hw_ver1",
+   "ozinverter_ozinverterkicad"
+  ],
+  "t1_kinds_total_differs": [],
+  "kinds_error": [],
+  "affinity_outside": [],
+  "flags_censored": []
+ },
+ "grid_fit": {
+  "fits": 25,
+  "of": 35,
+  "params": null,
+  "no_fit": [
+   {
+    "board": "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+    "first_unplaced": "U3",
+    "placed": 28,
+    "free": 36,
+    "size_mm": [
+     37.135,
+     17.526
+    ],
+    "status": "no fit"
+   },
+   {
+    "board": "AzizLight_AzizLight",
+    "first_unplaced": "SW2",
+    "placed": 49,
+    "free": 53,
+    "size_mm": [
+     6.223,
+     10.922
+    ],
+    "status": "no fit"
+   },
+   {
+    "board": "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+    "first_unplaced": "SW1",
+    "placed": 19,
+    "free": 21,
+    "size_mm": [
+     14.466,
+     7.862
+    ],
+    "status": "no fit"
+   },
+   {
+    "board": "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+    "first_unplaced": "U1",
+    "placed": 38,
+    "free": 42,
+    "size_mm": [
+     11.09,
+     25.152
+    ],
+    "status": "no fit"
+   },
+   {
+    "board": "WordClock_v2.0_WordClock_v2",
+    "first_unplaced": "U4",
+    "placed": 21,
+    "free": 22,
+    "size_mm": [
+     8.0,
+     4.2
+    ],
+    "status": "no fit"
+   },
+   {
+    "board": "RX5808_diversityModule",
+    "first_unplaced": "SMA_E1",
+    "placed": 39,
+    "free": 42,
+    "size_mm": [
+     4.578,
+     11.213
+    ],
+    "status": "no fit"
+   },
+   {
+    "board": "boards_shift-register-demo-v2",
+    "first_unplaced": "U2",
+    "placed": 32,
+    "free": 33,
+    "size_mm": [
+     10.49,
+     22.79
+    ],
+    "status": "no fit"
+   },
+   {
+    "board": "boatcontrol_NonLatchingNO30A",
+    "first_unplaced": "K115",
+    "placed": 14,
+    "free": 16,
+    "size_mm": [
+     32.79,
+     18.69
+    ],
+    "status": "no fit"
+   },
+   {
+    "board": "cat-trainer_teensy_base_pcb",
+    "first_unplaced": "U3",
+    "placed": 12,
+    "free": 15,
+    "size_mm": [
+     34.92,
+     17.14
+    ],
+    "status": "no fit"
+   },
+   {
+    "board": "led_array_atmega8_led_array",
+    "first_unplaced": "IC1",
+    "placed": 51,
+    "free": 61,
+    "size_mm": [
+     11.09,
+     36.49
+    ],
+    "status": "no fit"
+   }
+  ],
+  "lines": "runs/referee/p0/grid_fit_place-v1.jsonl"
+ },
+ "rows": [
+  {
+   "board": "1-Wire-Wing-pcb_1-Wire_Wing",
+   "free": 18,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 0.9375,
+   "T3": 23,
+   "t3_kinds": {
+    "clearance": 4,
+    "hole_clearance": 6,
+    "solder_mask_bridge": 13
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T2",
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.415,
+   "router_status": "ok",
+   "router_s": 68.623,
+   "capped_types": []
+  },
+  {
+   "board": "16x12-bits-I2C_I2C_Servo",
+   "free": 32,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 26,
+   "t3_kinds": {
+    "solder_mask_bridge": 26
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.464,
+   "router_status": "ok",
+   "router_s": 17.302,
+   "capped_types": []
+  },
+  {
+   "board": "74Logic_SA_ADC_SA-ADC",
+   "free": 184,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 0.921875,
+   "T3": 104,
+   "t3_kinds": {
+    "clearance": 7,
+    "hole_to_hole": 1,
+    "solder_mask_bridge": 96
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T2",
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 2.99,
+   "router_status": "ok",
+   "router_s": 269.302,
+   "capped_types": [
+    "silk_overlap"
+   ]
+  },
+  {
+   "board": "APC_AtariPunkConsole",
+   "free": 21,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 7,
+   "t3_kinds": {
+    "solder_mask_bridge": 7
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.565,
+   "router_status": "ok",
+   "router_s": 7.693,
+   "capped_types": []
+  },
+  {
+   "board": "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+   "free": 21,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.464,
+   "router_status": "ok",
+   "router_s": 31.889,
+   "capped_types": []
+  },
+  {
+   "board": "Amiga-A1012-PCB_Amiga-A1012",
+   "free": 16,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.625,
+   "router_status": "ok",
+   "router_s": 15.526,
+   "capped_types": []
+  },
+  {
+   "board": "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+   "free": 36,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.619,
+   "router_status": "ok",
+   "router_s": 12.203,
+   "capped_types": []
+  },
+  {
+   "board": "AzizLight_AzizLight",
+   "free": 53,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.625,
+   "router_status": "ok",
+   "router_s": 22.397,
+   "capped_types": []
+  },
+  {
+   "board": "Biscay_Blueeye_sipm-comp",
+   "free": 51,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 0.9950738916256158,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T2"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.565,
+   "router_status": "ok",
+   "router_s": 146.243,
+   "capped_types": []
+  },
+  {
+   "board": "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+   "free": 42,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 12,
+   "t3_kinds": {
+    "malformed_courtyard": 12
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.842,
+   "router_status": "ok",
+   "router_s": 64.575,
+   "capped_types": []
+  },
+  {
+   "board": "HellScribe_HellScribe",
+   "free": 49,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.825,
+   "router_status": "ok",
+   "router_s": 20.771,
+   "capped_types": []
+  },
+  {
+   "board": "IGN01A_IGN01A",
+   "free": 20,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.515,
+   "router_status": "ok",
+   "router_s": 9.409,
+   "capped_types": []
+  },
+  {
+   "board": "Open-Source-Power-Supply_PowerSupply_PCB",
+   "free": 45,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 12,
+   "t3_kinds": {
+    "solder_mask_bridge": 12
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 1.535,
+   "router_status": "ok",
+   "router_s": 15.066,
+   "capped_types": [
+    "silk_over_copper",
+    "silk_overlap"
+   ]
+  },
+  {
+   "board": "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
+   "free": 86,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 11,
+   "t3_kinds": {
+    "solder_mask_bridge": 11
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 1.479,
+   "router_status": "ok",
+   "router_s": 39.095,
+   "capped_types": [
+    "silk_over_copper",
+    "silk_overlap"
+   ]
+  },
+  {
+   "board": "PWRmeter_PWMeter",
+   "free": 13,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.515,
+   "router_status": "ok",
+   "router_s": 8.637,
+   "capped_types": []
+  },
+  {
+   "board": "Phased-Array-Microphone-using-FPGA_SateliteMicrophone",
+   "free": 16,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 12,
+   "t3_kinds": {
+    "solder_mask_bridge": 12
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.58,
+   "router_status": "ok",
+   "router_s": 8.348,
+   "capped_types": []
+  },
+  {
+   "board": "QRPCard_QRPCard",
+   "free": 31,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 2,
+   "t3_kinds": {
+    "copper_edge_clearance": 2
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.737,
+   "router_status": "ok",
+   "router_s": 59.865,
+   "capped_types": []
+  },
+  {
+   "board": "RX5808_diversityModule",
+   "free": 42,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 30,
+   "t3_kinds": {
+    "solder_mask_bridge": 30
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.619,
+   "router_status": "ok",
+   "router_s": 104.507,
+   "capped_types": []
+  },
+  {
+   "board": "SynthDrumTrigger_Synth_Drum_Trigger",
+   "free": 26,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.524,
+   "router_status": "ok",
+   "router_s": 7.68,
+   "capped_types": [
+    "silk_overlap"
+   ]
+  },
+  {
+   "board": "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2",
+   "free": 7,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 17,
+   "t3_kinds": {
+    "courtyards_overlap": 17
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 17,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.515,
+   "router_status": "ok",
+   "router_s": 43.86,
+   "capped_types": [
+    "silk_over_copper"
+   ]
+  },
+  {
+   "board": "WordClock_v2.0_WordClock_v2",
+   "free": 22,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.515,
+   "router_status": "ok",
+   "router_s": 29.474,
+   "capped_types": []
+  },
+  {
+   "board": "a123-battery-integration_BCM",
+   "free": 56,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 0.9938271604938271,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T2"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.823,
+   "router_status": "ok",
+   "router_s": 139.23,
+   "capped_types": []
+  },
+  {
+   "board": "anima_MotorDrive",
+   "free": 53,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 0.9921259842519685,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T2"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.955,
+   "router_status": "ok",
+   "router_s": 79.284,
+   "capped_types": []
+  },
+  {
+   "board": "basic_esp_board_basic_esp_board",
+   "free": 19,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 2,
+   "t3_kinds": {
+    "malformed_courtyard": 2
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.414,
+   "router_status": "ok",
+   "router_s": 10.559,
+   "capped_types": []
+  },
+  {
+   "board": "boards_shift-register-demo-v2",
+   "free": 33,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.816,
+   "router_status": "ok",
+   "router_s": 11.409,
+   "capped_types": []
+  },
+  {
+   "board": "boatcontrol_NonLatchingNO30A",
+   "free": 16,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.977,
+   "router_status": "ok",
+   "router_s": 14.564,
+   "capped_types": []
+  },
+  {
+   "board": "cat-trainer_teensy_base_pcb",
+   "free": 15,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 4,
+   "t3_kinds": {
+    "hole_to_hole": 2,
+    "solder_mask_bridge": 2
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.866,
+   "router_status": "ok",
+   "router_s": 109.05,
+   "capped_types": []
+  },
+  {
+   "board": "kitspace_aquarius",
+   "free": 70,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 2.197,
+   "router_status": "ok",
+   "router_s": 27.832,
+   "capped_types": []
+  },
+  {
+   "board": "kitspace_led_driver",
+   "free": 19,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.665,
+   "router_status": "ok",
+   "router_s": 13.304,
+   "capped_types": []
+  },
+  {
+   "board": "led_array_atmega8_led_array",
+   "free": 61,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 1.199,
+   "router_status": "ok",
+   "router_s": 71.509,
+   "capped_types": [
+    "silk_over_copper"
+   ]
+  },
+  {
+   "board": "motor-3xdrv8833-hw_ver1",
+   "free": 59,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 0.7487179487179487,
+   "T3": 10,
+   "t3_kinds": {
+    "clearance": 1,
+    "hole_clearance": 2,
+    "hole_to_hole": 2,
+    "solder_mask_bridge": 4,
+    "track_dangling": 1
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T2",
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.665,
+   "router_status": "ok",
+   "router_s": 271.636,
+   "capped_types": [
+    "silk_over_copper",
+    "silk_overlap"
+   ]
+  },
+  {
+   "board": "one-shift-register_one-shift-register",
+   "free": 17,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.766,
+   "router_status": "ok",
+   "router_s": 20.642,
+   "capped_types": []
+  },
+  {
+   "board": "ozinverter_ozinverterkicad",
+   "free": 60,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 2.77,
+   "router_status": "ok",
+   "router_s": 14.507,
+   "capped_types": [
+    "silk_over_copper",
+    "silk_overlap"
+   ]
+  },
+  {
+   "board": "rgb-led_rgb-led-v2",
+   "free": 14,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 0.9846153846153847,
+   "T3": 2,
+   "t3_kinds": {
+    "solder_mask_bridge": 2
+   },
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": false,
+   "flags": [
+    "T2",
+    "T3"
+   ],
+   "placer_status": "ok",
+   "placer_s": 0.734,
+   "router_status": "ok",
+   "router_s": 21.685,
+   "capped_types": []
+  },
+  {
+   "board": "two-daisy-chained-shift-registers_two-shift-registers",
+   "free": 34,
+   "P0_ok": true,
+   "P0_reasons": [],
+   "pad_conflicts": 0,
+   "T0": true,
+   "T1": 0,
+   "t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 0
+   },
+   "T2": 1.0,
+   "T3": 0,
+   "t3_kinds": {},
+   "t3_courtyards_overlap": {
+    "fixed_fixed": 0,
+    "with_free": 0
+   },
+   "clean": true,
+   "flags": [],
+   "placer_status": "ok",
+   "placer_s": 0.766,
+   "router_status": "ok",
+   "router_s": 32.315,
+   "capped_types": []
+  }
+ ],
+ "line_gain": null,
+ "line_gain_note": "gate 1 legality check only; the line has no best on a release and suite yet",
+ "hidden_test": null,
+ "run_summary": {
+  "censored": [],
+  "placer_failed": [],
+  "router_failed": [],
+  "scorer_errors": []
+ }
+}

@@ -24,20 +24,32 @@ p0 = {r["board"]: r for r in jl(PL / "p0_vs_drc.jsonl")}
 t0 = {r["board"]: r for r in jl(PL / "t0_canon.jsonl")}
 p0c = {r["board"]: r for r in jl(PL / "p0.jsonl")}
 route = {r["board"]: r for r in jl(PL / "route.jsonl")}
+# pcb-bqd: place_p0 is the own-frame reading of ADR-0007 now (p0.jsonl rerun); the reserve boards were screened by
+# scripts/place_reserve.py (Referee P0 check, v19 route of the canonical reference), their rows join t0 and route.
+for r in jl(PL / "reserve_route.jsonl"):
+    t0[r["board"]] = {"board": r["board"], "T0": r["T0"], "T1": r["T1"], "T2": r["T2"]}
+    route[r["board"]] = r
+MIN_FREE = 3  # a board with fewer free parts is no placement task (pcb-bqd)
+
+
+def nfree(b):
+    return cands[b]["fp"] - len(json.load(open(PL / b / "fixed.json"))["fixed"])
 
 
 def select():
-    sel = [b for b in sorted(cands) if b in t0 and p0[b]["place_p0"] and p0[b]["kicad_free_overlaps"] == 0
-           and t0[b]["T0"] and t0[b]["T1"] == 0 and t0[b]["T2"] == 1.0]
+    sel = [b for b in sorted(cands) if b in t0 and p0c[b]["pass"] and p0[b]["kicad_free_overlaps"] == 0
+           and t0[b]["T0"] and t0[b]["T1"] == 0 and t0[b]["T2"] == 1.0 and nfree(b) >= MIN_FREE]
+    # one board per source repository (the manifest's `repository` field), kept by more footprints
     byrepo = {}
     for b in sel:
         byrepo.setdefault(cands[b]["author"], []).append(b)
-    # revision of v2 (42 fp) from the same repository
-    drops = ["Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v1"]
-    sel = [b for b in sel if b not in drops]
+    drops = []
     for repo, bs in byrepo.items():
         if len(bs) > 1:
-            print("MULTI", repo, [(b, cands[b]["fp"]) for b in bs])
+            keep = max(bs, key=lambda x: (cands[x]["fp"], x))
+            drops += [x for x in bs if x != keep]
+            print("MULTI", repo, [(x, cands[x]["fp"]) for x in bs], "keep", keep)
+    sel = [b for b in sel if b not in drops]
     return sel, drops
 
 
@@ -78,7 +90,7 @@ def write(sel, drops):
             continue
         if b in drops:
             reasons["same-repo duplicate"] += 1
-        elif not p0[b]["place_p0"]:
+        elif not p0c[b]["pass"]:
             reasons["place_p0 fail"] += 1
         elif p0[b]["kicad_free_overlaps"] != 0:
             reasons["kicad free-part overlap"] += 1
@@ -88,11 +100,14 @@ def write(sel, drops):
             reasons["T0 false"] += 1
         elif t0[b]["T1"] != 0:
             reasons["T1 nonzero"] += 1
+        elif t0[b]["T2"] == 1.0 and nfree(b) < MIN_FREE:
+            reasons["free parts under 3"] += 1
         else:
             reasons["T2 below 1"] += 1
     man = {"name": "place-v1", "ids": sel, "count": len(sel),
            "rule": "place_p0 pass AND 0 KiCad free-part courtyards_overlap AND T0 true (canonical reference vs routed) "
-                   "AND T1 0 AND T2 1.0 under the screening router; one board per source repository kept by more footprints",
+                   "AND T1 0 AND T2 1.0 under the screening router AND at least 3 free parts; one board per source repository "
+                   "(the repository field) kept by more footprints; place_p0 reads ADR-0007 (pads' box in the part's own frame)",
            "screening_router": {"name": "fr-keepout v19", "commit": "6263c98", "budget_s_per_board": 300,
                                 "note": "informational"},
            "candidates": len(cands),
