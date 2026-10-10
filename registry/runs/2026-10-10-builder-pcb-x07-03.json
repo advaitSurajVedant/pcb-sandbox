@@ -1,0 +1,33 @@
+{
+ "run_id": "2026-10-10-builder-pcb-x07-03",
+ "role": "builder",
+ "task": "pcb-x07",
+ "hypothesis": "placement-v4 (--spread 2) routes motor or 74Logic to >= .05 T2 above v3 with no T2 loss on the 7 boards at 1.0 (informational)",
+ "commit": "uncommitted (driver commits the step); base 7496991",
+ "config": {
+  "router": "fr-keepout v19 6263c98 (runs/builder/v19), 300 s, seed 0, --jobs 4, pinned CPUs 8-15,24-31 by route_placed.py",
+  "commands": [
+   "uv run python scripts/route_placed_to.py runs/builder/placement-v4 --budget 300 --jobs 4 <12 boards of placement-v3/route.jsonl> (2 calls: 4 boards 04:35:12-04:39:41, 8 boards 04:39:46-04:41:44)",
+   "uv run python scripts/route_placed_to.py runs/builder/placement-v4-s3 --budget 300 --jobs 4 74Logic_SA_ADC_SA-ADC motor-3xdrv8833-hw_ver1 (04:41:46-04:45:45)",
+   "python3 scripts/route_table.py"
+  ],
+  "change": "router/place/route_placed.py: OUT from env ROUTE_OUT (default placement-v3); scripts/route_placed_to.py sets it"
+ },
+ "dataset": "12 boards of placement-v3/route.jsonl",
+ "seeds": [0],
+ "budget": {"wall_s": 900, "gpu_h": 0},
+ "used": {"wall_s": 625, "gpu_h": 0},
+ "outputs": [
+  "runs/builder/placement-v4/route.jsonl",
+  "runs/builder/placement-v4/route_table.tsv",
+  "runs/builder/placement-v4-s3/route.jsonl"
+ ],
+ "informational_metrics": {
+  "motor_T2": "v3 .826 -> s2 .928 -> s3 .985",
+  "74Logic_T2": "v3 .944 -> s2 .993 -> s3 .996",
+  "others_T2": "1-Wire .9375 -> .979; a123 .9877 -> .9938; rgb-led .9846 -> .9846",
+  "control_losses": "RX5808 1.0 -> .9898 (T2 loss; rule 5 fails); T3 up on cat-trainer 0->4",
+  "registered": "no (rule 5: a board at T2 1.0 under v3 lost T2)"
+ },
+ "status": "done"
+}

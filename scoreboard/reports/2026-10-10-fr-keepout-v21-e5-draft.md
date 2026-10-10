@@ -54,3 +54,28 @@ do not change it afterwards. Where program.md's text leaves a choice, this is th
 - Load: if anything else routed on this PC during a run (the job record's load at start and end; `uptime` at your
   status checks), the report says so as a caveat. It changes no rule above.
 ```
+
+<!-- changed-boards:start -->
+## Changed boards (first run of the candidate against the bar; no verdict)
+
+Written by scoreboard/tools/bar_pairing.py changed from scoreboard/baselines/fr-keepout-v16-e5-dev-v2.json, scoreboard/baselines/fr-keepout-v16-e5-dev-v1.json and runs/eval/fr-keepout@v21-e5/dev-v2/summary.json, runs/eval/fr-keepout@v21-e5/dev/summary.json. Rule constants: more than max(0.03, 3 x spread); (b) only against 0 of 3 or 3 of 3 clean champion runs; (c) T0 or T1 failure.
+Changed: 15 of 153 boards ({"dev-v2": 14, "dev-v1": 1}; by reason {"a": 11, "b": 7, "c": 0}). Worst case of the one re-run: 15 x 300 s = 4500 s.
+
+| suite | board | group | bar T2 | spread | threshold | first-run T2 | delta | champion clean runs | first run clean | T0 ok | T1 | reason |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| dev-v2 | pcbench__NRC2016_usb_sio | real | 0.5944 | 0.0070 | 0.0300 | 0.8795 | +0.2851 | 0 | no | yes | 0.0 | a |
+| dev-v2 | pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield | real | 0.9939 | 0.0015 | 0.0300 | 1.0000 | +0.0061 | 0 | yes | yes | 0.0 | b |
+| dev-v2 | pcbench__SynthDrumTrigger_Synth_Drum_Trigger | real | 0.9804 | 0.0000 | 0.0300 | 1.0000 | +0.0196 | 0 | yes | yes | 0.0 | b |
+| dev-v2 | pcbench__bypass_crossmix_bypass_crossmix | real | 0.8934 | 0.0000 | 0.0300 | 1.0000 | +0.1066 | 0 | no | yes | 0.0 | a |
+| dev-v2 | pcbench__cat-trainer_teensy_base_pcb | real | 0.8756 | 0.0086 | 0.0300 | 1.0000 | +0.1244 | 0 | yes | yes | 0.0 | a, b |
+| dev-v2 | pcbench__deskbot_breakout | real | 0.9412 | 0.0000 | 0.0300 | 1.0000 | +0.0588 | 0 | yes | yes | 0.0 | a, b |
+| dev-v2 | pcbench__esp-leipa_esp-12 | real | 0.8261 | 0.0000 | 0.0300 | 1.0000 | +0.1739 | 0 | no | yes | 0.0 | a |
+| dev-v2 | pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc | real | 0.9645 | 0.0123 | 0.0369 | 1.0000 | +0.0355 | 0 | yes | yes | 0.0 | b |
+| dev-v2 | pcbench__kitspace_RPi_shield | real | 0.9545 | 0.0000 | 0.0300 | 1.0000 | +0.0455 | 0 | no | yes | 0.0 | a |
+| dev-v2 | pcbench__mearm-base-pcb_ServoPCB | real | 0.5000 | 0.0000 | 0.0300 | 0.5714 | +0.0714 | 0 | no | yes | 0.0 | a |
+| dev-v2 | pcbench__mechkeys_isp | real | 0.9677 | 0.0000 | 0.0300 | 1.0000 | +0.0323 | 0 | no | yes | 0.0 | a |
+| dev-v2 | pcbench__mini-whip_mini-whip | real | 0.9405 | 0.0206 | 0.0619 | 1.0000 | +0.0595 | 0 | yes | yes | 0.0 | b |
+| dev-v2 | pcbench__prog-cc-100mA_prog-cc-100mA | real | 0.8889 | 0.0175 | 0.0525 | 0.9848 | +0.0960 | 0 | no | yes | 0.0 | a |
+| dev-v2 | pcbench__wavegen_waveform-generator | real | 0.8447 | 0.0040 | 0.0300 | 0.8904 | +0.0457 | 0 | no | yes | 0.0 | a |
+| dev-v1 | opulo-inc__lumenpnp__pi-interface__548176 | real | 0.6000 | 0.0000 | 0.0300 | 1.0000 | +0.4000 | 0 | yes | yes | 0.0 | a, b |
+<!-- changed-boards:end -->
