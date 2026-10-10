@@ -13,6 +13,13 @@
   "ok": 0,
   "uses": 0
  },
+ "review-nothing-scored": {
+  "created": "2026-10-10",
+  "fail": 0,
+  "last_used": null,
+  "ok": 0,
+  "uses": 0
+ },
  "run-hidden-test": {
   "created": "2026-10-08",
   "fail": 0,

@@ -46,11 +46,9 @@ verified_by: [pcb-yr5, pcb-7cf]
 - [score-candidate-release-14] (+0/-0) fr-keepout v3 smoke took 946 s (coldfire and video take about 220 s
   each). Foreground sleep is blocked, so wait with a python time.sleep loop that polls for summary.json
   (at most 540 s per Bash call, timeout 600000). That costs 2 turns instead of many short polls.
-- [score-candidate-release-16] (+0/-0) Quarantine recovery (pcb-330; needed until RFC pcb-kak is fixed): a detached
-  score job that exits during another role's step gets its scoreboard/ writes reverted and its reports moved to
-  runs/quarantine/<cycle>/. The run in runs/eval/<id>/<suite>/ survives. Back it up, recreate the worktree
-  (score-candidate-manual-2), restore router at the scored commit, cp the run in, then run score_release.py with the same args plus
-  `--skip-run --notes <file> --check <quarantined json>`. Expect differing_keys ["notes"] only. Nothing reroutes.
+- [score-candidate-release-16] (+0/-0) Quarantine recovery is retired: RFC pcb-kak was accepted 2026-10-08 (the driver
+  keeps a detached job's writes). If reports still land in runs/quarantine/<cycle>/, the old 5-line procedure (pcb-330) is
+  bullet 16 of `git show 2ca0467:playbooks/active/score-candidate-release.md`.
 - [score-candidate-release-17] (+7/-0) router/ calls to eval.kicad_py run against the release eval/ (pcb-e4s: v7 op
   "refill" was HEAD-only, so 4 boards exited 1 and v7 was rejected). Before launch, check `rg -n 'kicad_py.run' router/`
   ops in `git show 1e396ba:eval/kicad_py.py`; the dry run misses this. If an op is missing, still score, and note it.
