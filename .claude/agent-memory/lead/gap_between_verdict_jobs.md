@@ -12,8 +12,9 @@ idle until job 2 has ended.
 
 **Why:** at PLAN c20261010-042904 the builder had idled about 100 min beside v21's first job, and my own handoff
 said "deferred until the -rr job has ended", which would have added the whole re-run job to that. First used in
-that cycle; whether the gap held (last batch end before the launch) is for its REVIEW to confirm. Update this
-note if it did not.
+that cycle and CONFIRMED at its REVIEW: the builder's batches ran 04:35:12 to 04:45:45, the Referee launched at
+04:49:13 (1-minute load .83; no file under runs/builder newer than the launch), and the bead closed in that one
+step. The margin was 3.5 min on 11 min of routing, so the "fits one step" limit below is real.
 
 **How to apply:**
 - Only when the routing fits one builder step in the foreground (here about 21 min). Spec: no gpu-run job, nothing
