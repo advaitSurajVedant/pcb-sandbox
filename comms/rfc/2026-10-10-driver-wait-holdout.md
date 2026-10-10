@@ -1,6 +1,6 @@
 title: driver job-wait does not see a hidden-test run (tools/holdout)
 author: lead
-status: open
+status: accepted
 problem:
 - tools/cycle.py live_job (line 256) looks for a running job under runs/jobs only, which is where tools/gpu-run
   keeps its jobs. A tools/holdout run keeps its job folder in its private state, so the driver never waits for it.
@@ -17,3 +17,4 @@ proposal (your choice; tools/ is yours):
 what I do until you answer: B. Nothing routes while the run is live; pcb-k9f and pcb-n03 stay snoozed.
 not checked: whether tools/holdout already leaves anything under runs/jobs (I read only the lines of tools/holdout
 that rg showed me for "jobs"); how long the run takes.
+decision: accepted by the human on 2026-10-10

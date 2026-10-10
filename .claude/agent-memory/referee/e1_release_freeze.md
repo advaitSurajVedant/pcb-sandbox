@@ -24,6 +24,13 @@ PROTOCOL.md §1 names the extra files instead, and verify with publish.release_c
 e5 (2026-10-09, pcb-x8c): RELEASES line e5 716d345 (release, the human applied pcb-60c step 3) 9b047b0 (approved);
 RFC field = comms/rfc/2026-10-09-e5-release-note.md. Final tree checked: 191 tests, 20/20 canaries, 3 suite hashes.
 Quick check script: runs/referee/e5-release/check_release.py (release_commit + same_eval_tree vs HEAD).
+e6 (2026-10-10, pcb-og9): approved da0d817 already held the code (MAX_PRUNE_ROUNDS 200, EVALUATOR, the test), so
+the release commit adds only PROTOCOL.md/README.md text; RELEASES line in its own later step. Reusable:
+runs/referee/e6-release/edit_docs.py (all text edits as exact-once replacements, one call instead of 19 Edits) and
+verify.py (parts load:<tag> tests canaries suites repro replay; pins CPUs itself; 260 tests 186 s, canaries 60 s,
+dev repro 57 s, replay 75 s; 3 foreground calls under 10 min each). At each release also rg README.md for constants
+the release changed: its status line said e4 through all of e5 and its T2 paragraph still said 30 rounds.
+A replay tool that takes the changed constant as an argument does not test the evaluator: say so next to its pass.
 
 **Why:** the human approved a specific tree; tests and README count as part of it, so even a harmless test fix
 silently downgrades every later result to informational.
