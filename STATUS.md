@@ -9,11 +9,10 @@ Champion and bar: fr-keepout v16 (20c48ec), per board the mean of its 3 A/A runs
 v20 (f1ef758) has its verdict (pcb-wfb closed): NO gain, rule A reject, no hidden-test run (0 of 4 used). Its T2
 is up past the threshold on 6 dev-v2 boards in both runs and down in both on none, but 2 boards have an evaluator
 error row in one of their two runs and e5 counts each as a T0 failure (Results, Risks). v16 stays the line's best.
-Fix v21 (pcb-3yu): steps 1 and 1b done, no routing yet. Builder, informational: on v20's kept NRC2016 board the
-evaluator's loop needs 69 rounds (cap 30), one dangling segment per round. The cleanup (router/, unversioned)
-deletes a whole fallback connection when a DRC error names one of its items, in at most 3 DRCs; fallback copper
-that no clean DRC covers is then all deleted. Effect not measured: step 2 is the routing (the verdict job has ended).
-v20's fallback added copper on 24 of 56 dev-v2 boards; 6 of them stopped for time, 7 ended past 260 s of 300 s.
+Fix v21 (pcb-3yu): step 2 opened at PLAN c20261010-015057, no routing yet. Builder, informational: v20's kept NRC2016
+board needs 69 evaluator rounds (cap 30), one dangling segment per round; the cleanup (router/, unversioned) deletes a
+whole fallback connection that a DRC error names, in at most 3 DRCs, then all fallback copper no clean DRC covers.
+Effect not measured. v20's fallback added copper on 24 of 56 dev-v2 boards; 6 stopped for time, 7 ended past 260 s of 300.
 Placement: gate 1 passed (placement-v2, e1bac4a); gate 2 at 9 steps: 3 counted, 2 pending. placement-v3 (cb429a4)
 has no Referee number (pcb-k9f). Freeze pcb-6wn waits for fr-keepout's freeze. Scorer (pcb-n03): draft, in no
 release; 2c-2 deferred. Grid packing (the floor) places 25 of 35 boards under the strict row rule (RFC pcb-tq4).
@@ -54,7 +53,8 @@ Draft placement scorer (e6 material), informational, in no release:
   18 human references KiCad passes. Grid floor: 10 of 35 boards get no placement, so gate 3 would be easy (pcb-tq4).
 - Clean ceiling unmeasured (2c-2). dev-v1 is saturated; 31 of 56 dev-v2 boards can never be clean (input errors).
 
-## Next (REVIEW c20261010-012331: v20 scored, no gain; the next PLAN rewrites this)
-- [builder] pcb-3yu step 2 once the PLAN opens it: v20 and v21 routed by one command, per-board cleanup table.
-- [referee] pcb-bmg (the error row: the board's or the 30-round cap's), then v21's e5 scoring, then pcb-k9f.
-- [human] RFC pcb-tq4; torch; how an evaluator error row counts (after pcb-bmg's report); "both runs" reading.
+## Next (PLAN c20261010-015057: no line changes status; both tasks are in progress for their roles)
+- [builder] pcb-3yu step 2 (GATE OPEN): log fix, then 12 dev-v2 boards routed once with v21; per run the board before the
+  fallback, before the cleanup (the v20 side: v20 has no keep switch) and as routed is scored; register only if E1-E4 hold.
+- [referee] pcb-bmg: uncapped replay on 3 error and 7 near-cap rows, report, release request; then v21's scoring, pcb-k9f.
+- [human] RFC pcb-tq4; torch; how an evaluator error row counts (the Referee's request, after pcb-bmg); "both runs" reading.
