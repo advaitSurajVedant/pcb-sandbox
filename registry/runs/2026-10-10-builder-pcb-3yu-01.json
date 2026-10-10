@@ -1,0 +1,46 @@
+{
+ "run_id": "2026-10-10-builder-pcb-3yu-01",
+ "role": "builder",
+ "task": "pcb-3yu",
+ "hypothesis": "v20's evaluator error row on NRC2016_usb_sio (pruning did not converge in 30 rounds) comes from copper the grid fallback added that a DRC error names; deleting its own named copper inside fallback() makes the evaluator's loop converge (step 1, no routing)",
+ "commit": "builder step 1 of cycle 20261010-005157-c1 (router/fr_keepout/fallback.py drop_named_own, scripts/prune_loop.py, scripts/v21_apply.py)",
+ "config": {
+  "candidate": "fr-keepout-v21 = v20 (f1ef758) + fallback.drop_named_own; version not bumped, not in registry/pending.txt",
+  "inner_router": "not run (no Freerouting, no gridroute)",
+  "board": "runs/builder/v21-nrc/ (copy of runs/eval/fr-keepout@v20-e5/dev-v2/pcbench__NRC2016_usb_sio/s0)",
+  "scorer": "main-tree eval/ (git diff 55827e7 -- eval/metrics.py eval/drc.py eval/compare.py is empty); canary gate not run: informational"
+ },
+ "dataset": "NRC2016_usb_sio (1 kept board); candidate.log of 56 dev-v2 boards under runs/eval/fr-keepout@v20-e5/dev-v2",
+ "seeds": [0],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 200, "gpu_h": 0},
+ "outputs": [
+  "scripts/prune_loop.py",
+  "scripts/v21_apply.py",
+  "scripts/v21_origin.py",
+  "scripts/v21_deleted.py",
+  "tests/test_fallback_cleanup.py",
+  "runs/builder/v21-nrc/prune.jsonl",
+  "runs/builder/v21-nrc/prune.legal.kicad_pcb",
+  "runs/builder/v21-nrc/after/score.json",
+  "runs/builder/v21-nrc/after/prune.jsonl",
+  "runs/builder/v21-nrc/fallback_table.json"
+ ],
+ "informational_metrics": {
+  "stop_rule": "not triggered: the loop needs 69 rounds on the unchanged copy (cap 30); converges without a cap",
+  "rounds_before": 69,
+  "rounds_after": 0,
+  "mechanism": "round 0 names 7 copper items (courtyards_overlap 7 stay to the end: footprints, not copper; hole_to_hole 2, solder_mask_bridge 6 name copper); deleting them leaves dangling stubs: track_dangling 11 at round 1, and the loop then peels one segment per round (68 rounds name track_dangling, last rounds 1 item); the error type that keeps the loop going is track_dangling (via_dangling 1)",
+  "deleted_copper_before": "259 items (256 segments of 916, 3 vias of 36) on 7 nets: /S1 92, /D5 71, /S2 46, /~{M1} 30, Net-(D1-Pad2) 10, GND 9, VCC 1. All 7 are nets the fallback touched (its log lists /S1 /S2 /D5 /~{M1} GND VCC among its batch nets)",
+  "attribution_limit": "no pre-fallback board is kept; per-item split of fallback copper vs Freerouting copper is not measured. The last Freerouting import (fr-work/p2-out-2) holds 148 of 952 items, so it is no bound. The 259 are named per net, not per item",
+  "unconnected_pairs_before": "12 at the end of the replay (fallback itself ended at 6; its log: before [0,34,7], after [0,6,15] as (shorts, unconnected, errors))",
+  "unconnected_pairs_after": "12 (same script, cleaned copy: 0 rounds, errors 7 = courtyards_overlap only)",
+  "cleanup_run": "own set = copper not in p2-out-2 (804, over-wide, includes Freerouting copper): drop_named_own deleted 259 in 69 rounds, 39 s. This equals the evaluator's loop, so rounds_after 0 is by construction; the real fix uses the board at fallback entry as `before`",
+  "score_cleaned_copy": {"T0": true, "T1": 0, "T2_legal_completion": 0.8554, "T3": 7, "flags": ["T2", "T3"], "error": null, "prune_rounds": 0},
+  "table_56": "24 of 56 dev-v2 boards have fallback.added > 0; error count (3rd number) rises on 11 of 24, by 139 in total (kitspace_120-channel +42, P8000 +32, dropbot +16, wavegen +11, mearm +9, NRC2016 +8, Horticulture +8, ThinkerShield +6, 4_digit_hex +5, deskbot +1, srambo +1); falls on none; equal on the other 13; list in fallback_table.json",
+  "form_of_change": "after the last batch: delete the fallback's own copper (fingerprint kind, layer, points, width not in the board at entry) that an error names, DRC, repeat until none is named; at the deadline delete all its copper on the nets still named. Its legal connections stay. Not accept_batch rejection",
+  "unit_tests": "tests/test_fallback_cleanup.py 3 pass; tests/test_fallback.py pass"
+ },
+ "status": "done",
+ "outcome": "Step 1 done, informational. v20's NRC2016 error row is the fallback's: the evaluator's loop needs 69 rounds (cap 30) because each deletion exposes one dangling stub; 259 of 952 copper items go. fallback.drop_named_own added to router/fr_keepout/fallback.py (not versioned, not pending). Step 2 (route v20 and v21 on NRC2016 and controls) waits for GATE OPEN."
+}
