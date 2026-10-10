@@ -4,6 +4,16 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- A wait PLAN with no builder task is the time to rewrite the deferred bead's spec (PLAN c20261010-040541). The
+  handoff had left two things "for the PLAN that undefers pcb-x07" (a stale "NEXT = STEP 1c" text of 12.8k chars,
+  and whether step 2 also routes two boards at a second setting); that PLAN will be the verdict one, with the least
+  slack. **Why:** deciding and rewriting in the wait cycle cost about 6 tool calls and leaves the later PLAN one
+  bd undefer. **How to apply:** in a wait cycle, after the no-builder-task check, open the deferred bead: if its
+  header names a finished step or the last handoff postpones a decision about it, write the new text to
+  runs/lead/<bead>-desc-<cycle>.md, bd update --body-file, read status and length back, keep it deferred. Give
+  an informational extra column a pre-written reading (what result sends the next task where). Before a "which
+  boards can never be clean" question: jq .rule and .filter_counts of the suite manifest under data/manifests
+  (place-v1 drops input-error boards at selection, so only the routed ceiling is open).
 - A [measure] bead over stored runs: search the ledger and count the rows first (REVIEW c20261010-034313). pcb-spy
   ("do static placement numbers go with routed loss?", 4 stored Referee runs) cost a builder step and came back
   with the answer comms/plans/methods.md already held from pcb-byh step 1, on the same 35 rows: the 4 runs held
