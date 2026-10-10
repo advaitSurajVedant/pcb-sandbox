@@ -1,0 +1,139 @@
+"""pcbnew-side ops for the placer (pcbnew runs in a subprocess of the system Python, ADR-0002; never imported here).
+
+    dump(board, fixed_json)  -> geometry for the placer (mm): board area rings, footprint keep-outs, every footprint's
+                                box (courtyard of its own side, else the pad box) and pads, per rotation 0/90/180/270
+                                for free parts (computed by pcbnew itself, so flips and odd frames are exact)
+    write(board, out, plan)  -> set position (mm) and rotation (degrees) of the listed uuids and save; nothing else
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+KICAD_PYTHON = "/usr/bin/python3"
+KICAD_VERSION = "9.0.8"
+
+_SCRIPT = r'''
+import json, sys
+import pcbnew
+want, op, args = sys.argv[1], sys.argv[2], sys.argv[3:]
+if pcbnew.Version().split("+")[0] != want:
+    print(json.dumps({"ok": False, "error": "pcbnew version " + pcbnew.Version()})); sys.exit(2)
+MM = 1e6
+b = pcbnew.LoadBoard(args[0])
+
+def rings(sps):
+    out = []
+    for i in range(sps.OutlineCount()):
+        for j in range(1 + sps.HoleCount(i)):
+            ch = sps.Outline(i) if j == 0 else sps.Hole(i, j - 1)
+            out.append([[ch.CPoint(k).x / MM, ch.CPoint(k).y / MM] for k in range(ch.PointCount())])
+    return out
+
+def box(fp):
+    layer = pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd
+    try:
+        fp.BuildCourtyardCaches()
+    except Exception:
+        pass
+    cy = fp.GetCourtyard(layer)
+    r = None
+    src = "courtyard"
+    if cy.OutlineCount() > 0:
+        q = cy.BBox()
+        r = (q.GetX(), q.GetY(), q.GetRight(), q.GetBottom())
+    else:
+        src = "pads"
+        for p in fp.Pads():
+            q = p.GetBoundingBox()
+            t = (q.GetX(), q.GetY(), q.GetRight(), q.GetBottom())
+            r = t if r is None else (min(r[0], t[0]), min(r[1], t[1]), max(r[2], t[2]), max(r[3], t[3]))
+        if r is None:
+            q = fp.GetBoundingBox(False)
+            r = (q.GetX(), q.GetY(), q.GetRight(), q.GetBottom())
+    return [v / MM for v in r], src
+
+def pads(fp):
+    return [[p.GetNetname(), p.GetPosition().x / MM, p.GetPosition().y / MM] for p in fp.Pads() if p.GetNetname()]
+
+if op == "dump":
+    fixed = set(f["uuid"] for f in json.load(open(args[1]))["fixed"])
+    area = pcbnew.SHAPE_POLY_SET()
+    ok = b.GetBoardPolygonOutlines(area)
+    keeps = []
+    for z in b.Zones():
+        if z.GetIsRuleArea() and z.GetDoNotAllowFootprints():
+            keeps.append({"F": bool(z.IsOnLayer(pcbnew.F_Cu)), "B": bool(z.IsOnLayer(pcbnew.B_Cu)),
+                          "rings": rings(z.Outline())})
+    parts = []
+    for fp in b.GetFootprints():
+        u = fp.m_Uuid.AsString()
+        pos = fp.GetPosition()
+        d = {"uuid": u, "ref": fp.GetReference(), "side": 1 if fp.IsFlipped() else 0, "free": u not in fixed,
+             "x": pos.x / MM, "y": pos.y / MM, "rot0": fp.GetOrientationDegrees()}
+        if u in fixed:
+            bx, src = box(fp)
+            d.update(box=bx, src=src, pads=pads(fp))
+        else:
+            orig = fp.GetOrientationDegrees()
+            d["var"] = []
+            for r in range(4):
+                fp.SetOrientationDegrees(90 * r)
+                bx, src = box(fp)
+                bx = [bx[0] - d["x"], bx[1] - d["y"], bx[2] - d["x"], bx[3] - d["y"]]
+                pd = [[n, x - d["x"], y - d["y"]] for n, x, y in pads(fp)]
+                d["var"].append({"box": bx, "src": src, "pads": pd})
+            fp.SetOrientationDegrees(orig)
+        parts.append(d)
+    print(json.dumps({"ok": bool(ok), "area": rings(area), "keepouts": keeps, "parts": parts}))
+elif op == "write":
+    plan = json.load(open(args[2]))  # {uuid: [x_mm, y_mm, rot_deg]}
+    by = dict((fp.m_Uuid.AsString(), fp) for fp in b.GetFootprints())
+    for u, (x, y, r) in plan.items():
+        fp = by[u]
+        fp.SetOrientationDegrees(r)
+        fp.SetPosition(pcbnew.VECTOR2I(int(round(x * MM)), int(round(y * MM))))
+    print(json.dumps({"ok": bool(pcbnew.SaveBoard(args[1], b)), "moved": len(plan)}))
+else:
+    print(json.dumps({"ok": False, "error": "unknown op " + op}))
+'''
+
+
+class PcbOpError(RuntimeError):
+    pass
+
+
+def _run(op: str, *args, timeout: float = 300.0) -> dict:
+    cmd = [KICAD_PYTHON, "-c", _SCRIPT, KICAD_VERSION, op, *map(str, args)]
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        raise PcbOpError(f"{op}: timeout") from e
+    lines = [ln for ln in p.stdout.splitlines() if ln.startswith("{")]
+    res = json.loads(lines[-1]) if lines else {"ok": False, "error": (p.stderr or "no output")[-300:]}
+    if p.returncode != 0:
+        raise PcbOpError(f"{op}: {res.get('error', p.returncode)}")
+    return res
+
+
+def dump(board: str | Path, fixed_json: str | Path) -> dict:
+    res = _run("dump", board, fixed_json)
+    res["area_ok"] = res.pop("ok")
+    return res
+
+
+def write(board: str | Path, out: str | Path, plan: dict) -> dict:
+    """plan: {uuid: (x_mm, y_mm, rot_deg)} -> saved board at out."""
+    import tempfile
+
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump({u: list(v) for u, v in plan.items()}, f)
+        pth = f.name
+    try:
+        res = _run("write", board, out, pth)
+    finally:
+        Path(pth).unlink(missing_ok=True)
+    if not res.get("ok"):
+        raise PcbOpError("write: save failed")
+    return res

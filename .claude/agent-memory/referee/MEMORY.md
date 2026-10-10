@@ -1,6 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [place P0 calibration](place_p0_calibration.md) — 139 refs (not 140); P0 = place_p0; pad-box artifacts (no-pad parts, 45° box); rerun p0cal.py
+- [place P0 calibration](place_p0_calibration.md) — 139 refs; own-frame pad box 59 pass not 61 (round pads at 45°); rerun whole suite before predicting; p0cal.py --tag, pin.py
 - [pcbench input errors](pcbench_input_errors.md) — 31/64 dev-v2 boards have fixed courtyard/mask errors (kept, never clean); matters for P0
 - [holdout plain commands](holdout_plain_commands.md) — every tools/holdout call bare, --status too; `; date` → false "no such job"
 - [audit scope](audit_scope_discipline.md) — audits: report from on-disk JSONs first, only named runs; e1-e3 via *.Cu bias fixed in e4

@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-09-builder-pcb-g6o-01",
+  "role": "builder",
+  "task": "pcb-g6o",
+  "hypothesis": "a grid-occupancy constructive placer (legal by construction, HPWL-greedy plus lift-and-reinsert sweeps) passes P0 on all 35 place-v1 boards in under 300 s each",
+  "commit": "uncommitted at write time (driver commits the step)",
+  "config": {"entry": "uv run python -m router.place.placer INPUT FIXED OUT --budget-s 300", "grid_mm": 0.25, "margin_mm": 0.05, "rotations": "0/90/180/270", "orders": "connectivity, then area-first and seeded shuffles on failure", "refine_sweeps_max": 8},
+  "dataset": "data/manifests/place-v1.json (35 boards, raspberrypi-3-usb-hub_usb_hub skipped)",
+  "seeds": [],
+  "budget": {"wall_s": 300, "gpu_h": 0},
+  "used": {"wall_s": 60, "gpu_h": 0},
+  "outputs": ["router/place/placer.py", "router/place/pcb_ops.py", "scripts/place_run_all.py", "tests/test_placer.py", "runs/builder/placement-v1/p0.jsonl"],
+  "informational_metrics": {"p0_pass": "35/35 (scripts/place_p0.py checks vs input + 0 KiCad free-part courtyards_overlap)", "slowest_board_s": 2.6, "routed": "not yet (step 2)"},
+  "status": "done"
+}

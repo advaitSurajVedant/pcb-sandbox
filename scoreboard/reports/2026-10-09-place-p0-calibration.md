@@ -132,3 +132,102 @@ check raised on 0 boards. No board took over 120 s: median 0.6 s, maximum 2.5 s.
 
 After fixes 1 and 2 the expected change on these 139 references is 6 more passes (61 pass, 78 fail); to be
 measured in step 1b, not assumed.
+
+## Step 1b: the two ADR-0007 readings in the scorer, measured (2026-10-09; informational, e6 draft)
+
+Changed: eval/placement.py (the pcbnew snippet's shape() and its callers). Fix A: a part without a courtyard takes
+its pads' bounding box in its own frame (the footprint at rotation 0), turned and moved with the part; a guard
+fails the check if that box misses a pad centre (it never fired on the 139 boards). Fix B: a footprint with no
+courtyard and no pads has no extent (pair, outside and keep-out checks skip it); the result names such parts under
+`no_extent`. The parsed comparison is unchanged.
+
+Tests: eval/tests/test_placement.py 34 pass (20 before); full `pytest -q eval` exit 0, 230 tests
+(runs/logs/20261009-185746-uv-4.log). New fixture family in eval/tests/p0_fixtures.py (two parts without courtyard,
+own-frame pad box 3.0 x 1.2 mm, and a silk-only logo):
+
+| fixture | must | old scorer (git HEAD) | new scorer |
+|---|---|---|---|
+| nc_control (apart, inside a rule area that forbids tracks only) | pass | pass | pass |
+| nc_pair45_clear (both at 45 degrees, 0.4 mm apart) | pass | fail, 3.380 mm2 by board-frame boxes | pass |
+| nc_pair45_overlap (0.8 mm apart) | fail | fail, 5.780 mm2 | fail, 1.2 mm2 (= 3.0 x 0.4) |
+| nc_pair0_overlap (0 degrees) | fail | fail, 1.600 mm2 | fail, 1.6 mm2 |
+| nc_logo_over_part (free logo over C1) | pass | fail, 33.830 mm2 | pass |
+| nc_logo_outside (free logo below the outline) | pass | fail, outside 37.822 mm2 | pass |
+
+(old against new: runs/referee/p0cal/old_vs_new.json.)
+
+### Rerun on the 139 references (rows runs/referee/p0cal/p0cal_1b.jsonl; step 1c rows kept in p0cal.jsonl)
+
+| | pass | fail | raised |
+|---|---|---|---|
+| step 1c draft | 55 | 84 | 0 |
+| step 1b (ADR-0007 as written) | **59** | **80** | 0 |
+| expected in the ADR | 61 | 78 | |
+
+The expectation was not met: 5 of the 6 named boards flip, 1 does not, and 1 board flips the wrong way.
+
+- fail -> pass (5): DasBlinkinput_Das_Blinkinput, MYS-PMS7003_MYS-PMS7003, Open-Source-Power-Supply_PowerSupply_PCB,
+  Open-Source-Power-Supply_PowerSupply_PCB_backup (fix B), motor-3xdrv8833-hw_ver1 (fix A).
+- still fail (1 of the 6): HIDIRT-for-STM32F103C8T6-DevBoard_STM32F103C8T6-DEV-BOARD-addon. Its board-frame pairs
+  are gone, but one new pair appears: R4 (no courtyard, round pads, at -135 degrees) against Q1 (courtyard):
+  0.062 mm2 by the own-frame box, 0 by the board-frame box.
+- pass -> fail (1): Photodiode_dethead. Q1 (no courtyard, -90 degrees) against Q2 (no courtyard, round and
+  rectangular pads, at 45 degrees): 0.034 mm2 by the own-frame boxes, 0 by the board-frame boxes.
+- No other board changes status. 10 boards keep their status with other reason counts (compare_1b.json).
+
+Cause, the same for both (flip_probe.json): the own-frame box is not always inside the board-frame box. On a part
+with round pads at 45 degrees, the board-frame box merged from the pads hugs the circles, and the corners of the
+oriented rectangle reach outside it. So the own-frame reading is looser on most boards but not on every board.
+Step 1c's evidence ("0 of 9 pairs overlap in the own frame") looked only at pairs that overlapped by the
+board-frame box, so it could not see new pairs; my estimate of 61 rested on it and was wrong.
+
+This is the reading, not a code defect: the scorer builds the oriented rectangle the ADR and the task text ask
+for, and the fixtures match the hand numbers. The step said "a pass -> fail flip is a bug: fix it in this step";
+removing this flip needs a different reading of the rule, which changes what P0 accepts, so eval/placement.py
+stays at ADR-0007 as written and the choice goes to the lead.
+
+**Lead decision asked (ADR-0007):** which pad box. Measured what-if, eval/ not changed
+(runs/referee/p0cal/whatif_1b.py patches the snippet in memory; rows p0cal_whatif.jsonl):
+
+| reading of "pads' bounding box" (fix B in every row but the first) | pass | fail | against step 1c |
+|---|---|---|---|
+| step 1c draft: board-frame box, whole-footprint fallback | 55 | 84 | |
+| ADR-0007 as written: own-frame box (in the scorer now) | 59 | 80 | +5, -1 |
+| own-frame box cut to the board-frame box (the area both share) | 61 | 78 | +6, -0: exactly the six named boards |
+
+The third reading is safe in one sense (both boxes hold every pad, so the shared area does, and it can never
+reject what either box accepts) and costs 6 lines. Against it: the extent depends on the angle again, which is
+the ADR's own reason for the own-frame box (corners are cut at 45 degrees, not at 0).
+Neither Photodiode_dethead nor the HIDIRT addon is in place-v1: all 36 place-v1 references pass P0 under both
+readings.
+
+### Counts for the release request
+
+- KiCad-clean references (88): 59 pass, 29 fail. The 29 rest on: no board area 4, outside 7, pad box 18.
+- Pad-box rule on KiCad-clean references: 18 rejected (16 before, plus the two corner cases above; 16 under the
+  third reading). Smallest overlaps: Photodiode_dethead 0.034 mm2, rgb-strip-controller__autosave-rgb-strip
+  0.056 mm2 (then the HIDIRT addon 0.062, T962A-UpgradeBoard 0.190).
+- All 80 fails by reason, boards/items, step 1c -> 1b: courtyard overlap 51/278 -> 51/278; pad box 45/503 -> 37/363;
+  outside 16/38 -> 15/34; no board area 9/9 -> 9/9; parsed comparison 0; keep-out 0; capped report 0.
+- No extent: 98 footprints on 49 boards (at most 8 on one board); 18 of those boards pass P0. None of the 98 is
+  free: fixed.json fixes every footprint without pads, so fix B acts only on pairs of a free part with such a
+  footprint.
+- Slowest board 2.4 s; whole run 11.6 s.
+
+### Reserve candidates for the lead
+
+Pass P0 now, kicad_free_overlaps 0, no row in runs/builder/pl/t0_canon.jsonl (never routed): 5 boards.
+
+| board | free parts | fixed |
+|---|---|---|
+| DasBlinkinput_Das_Blinkinput | 21 | 15 |
+| MYS-PMS7003_MYS-PMS7003 | 21 | 22 |
+| Open-Source-Power-Supply_PowerSupply_PCB | 45 | 5 |
+| Open-Source-Power-Supply_PowerSupply_PCB_backup | 46 | 9 |
+| motor-3xdrv8833-hw_ver1 | 59 | 14 |
+
+The two Open-Source-Power-Supply boards are one project (a board and its backup copy): they are not two
+independent boards. None of the five has been routed, so routability is unknown.
+
+Files: runs/referee/p0cal/{p0cal_1b.jsonl, detail_1b/, drc_1b/, compare_1b.py, compare_1b.json, old_vs_new.py,
+old_vs_new.json, flip_probe.py, flip_probe.json, whatif_1b.py, whatif_1b.json, p0cal_whatif.jsonl}.

@@ -41,6 +41,10 @@ Checked 2026-10-07:
   leave those fields out. Also no `$TMPDIR` in commands: write scratch files to runs/lead/.
   A bead "parked" only in prose still shows in bd ready and gets claimed: park it with `bd defer <id>` + a note
   (pcb-a69, c46). Re-check handoff "next" lines against gpu-run limits (scripts/ can't run there).
+- Rewriting a multi-step bead so its NEXT step is on top, without retyping it (2026-10-09, pcb-n03, pcb-g6o):
+  `bd show <id> --json | jq -r '.[0].description' > runs/lead/<id>-desc.txt`, edit the file, then
+  `bd update <id> --body-file runs/lead/<id>-desc.txt`. Do it when notes have begun to contradict the description
+  (a fresh agent reads the description first); add one --append-notes line saying the description replaces them.
 
 **Why:** these decided what the first M1 specs could ask for without RFCs.
 **How to apply:** re-check them before specs that depend on KiCad version, zone fills or data hosts. See [[planning-rules]].
