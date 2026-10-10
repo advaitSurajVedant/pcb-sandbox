@@ -1,0 +1,21 @@
+{
+ "id": "joint-search",
+ "command": [
+  "uv",
+  "run",
+  "python",
+  "-m",
+  "router.search",
+  "{input}",
+  "{output}",
+  "{budget_s}",
+  "{seed}"
+ ],
+ "seeds": [
+  0
+ ],
+ "cwd": ".",
+ "deterministic": "no: state 0 is the frozen fr-keepout v21 (deterministic when Freerouting finishes before its job_timeout); moves are time-capped",
+ "note": "v1 (pcb-aji): state 0 = frozen fr-keepout v21 (f5d8428) in a subprocess; rip-up sets (unconnected nets, then those plus one crossing net) + route move = fr_keepout.reroute.reroute(rounds=1); value (shorts, unconnected after prune replay, DRC errors); a state is kept only if better, shorts 0 and integrity ok; returns the best kept state; no place moves. Registered on the rule of pcb-aji: 9 boards at budget 300 s, informational table runs/builder/joint-search-v1/table.tsv.",
+ "version": 1
+}
