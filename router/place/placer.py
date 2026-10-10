@@ -1,0 +1,385 @@
+"""Classical placer v1 (candidate placement-v1): legal by construction, then HPWL refinement on the same grid.
+
+    uv run python -m router.place.placer INPUT.kicad_pcb FIXED.json OUT.kicad_pcb --budget-s 300
+
+Method (all lengths mm):
+  * pcbnew dump (router/place/pcb_ops.py): board area, footprint keep-outs, every part's courtyard box (else pad box)
+    for rotations 0/90/180/270, pads with nets. The placer never reads a reference placement.
+  * a grid (0.25 mm; coarser on very large boards) with one occupancy count per board side; a cell is blocked when it
+    is outside the area, touched by an outline edge or hole edge, inside a keep-out, or touched by a fixed part's box.
+    A free part's box is grown by a margin (0.05 mm) and snapped outward to cells, so cells that do not collide mean
+    boxes that do not collide: the result is legal by construction (box >= courtyard polygon).
+  * constructive placement: parts in connectivity order; each goes to the feasible (rotation, cell) of least added
+    half-perimeter wirelength (separable in x and y, so a whole grid of candidates costs two 1-D arrays),
+    ties pulled to the centroid of the fixed pins.
+  * refinement sweeps: lift one part, put it at its best feasible cell (its old cell is a candidate, so HPWL never
+    worsens), until a sweep gains <0.1 %, the sweep cap, or half the budget.
+If some part has no feasible cell the grid is halved (down to 0.1 mm); if still none the summary says so, exit code 3,
+and no board is written.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import shutil
+import sys
+import time
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+from router.place import pcb_ops
+
+MARGIN_MM = 0.05
+BIG_NET = 40  # nets with more pads than this do not pull (power rails)
+EPS = 1e-9
+
+
+class NoRoom(RuntimeError):
+    pass
+
+
+def _even_odd(rings, ox, oy, g, H, W):
+    """Boolean HxW mask of cell centres inside the rings (even-odd)."""
+    par = np.zeros((H, W + 1), dtype=np.uint8)
+    for ring in rings:
+        n = len(ring)
+        for k in range(n):
+            x0, y0 = ring[k]
+            x1, y1 = ring[(k + 1) % n]
+            if y0 == y1:
+                continue
+            if y0 > y1:
+                x0, y0, x1, y1 = x1, y1, x0, y0
+            r0 = max(int(math.ceil((y0 - oy) / g - 0.5)), 0)
+            r1 = min(int(math.ceil((y1 - oy) / g - 0.5)) - 1, H - 1)  # centre y in [y0, y1)
+            if r1 < r0:
+                continue
+            rows = np.arange(r0, r1 + 1)
+            yc = oy + (rows + 0.5) * g
+            xs = x0 + (yc - y0) * (x1 - x0) / (y1 - y0)
+            cols = np.clip(np.ceil((xs - ox) / g - 0.5).astype(int), 0, W)  # first cell with centre >= xs
+            np.bitwise_xor.at(par, (rows, cols), 1)
+    return (np.cumsum(par[:, :W], axis=1) % 2).astype(bool)
+
+
+def _edge_cells(rings, ox, oy, g, H, W):
+    m = np.zeros((H, W), dtype=bool)
+    for ring in rings:
+        n = len(ring)
+        for k in range(n):
+            x0, y0 = ring[k]
+            x1, y1 = ring[(k + 1) % n]
+            ln = math.hypot(x1 - x0, y1 - y0)
+            steps = max(int(ln / (g / 4)) + 1, 2)
+            t = np.linspace(0.0, 1.0, steps)
+            ci = np.floor((x0 + (x1 - x0) * t - ox) / g).astype(int)
+            cj = np.floor((y0 + (y1 - y0) * t - oy) / g).astype(int)
+            ok = (ci >= 0) & (ci < W) & (cj >= 0) & (cj < H)
+            m[cj[ok], ci[ok]] = True
+    return m
+
+
+def _cells(box, ox, oy, g, H, W):
+    i0 = int(math.floor((box[0] - ox) / g + EPS))
+    j0 = int(math.floor((box[1] - oy) / g + EPS))
+    i1 = int(math.ceil((box[2] - ox) / g - EPS))
+    j1 = int(math.ceil((box[3] - oy) / g - EPS))
+    return max(i0, 0), max(j0, 0), min(i1, W), min(j1, H)
+
+
+class Problem:
+    def __init__(self, dump: dict):
+        if not dump["area"]:
+            raise NoRoom("no board area (outline not closed)")
+        self.dump = dump
+        self.parts = dump["parts"]
+        self.free = [p for p in self.parts if p["free"]]
+        self.fixed = [p for p in self.parts if not p["free"]]
+        pts = np.array([pt for ring in dump["area"] for pt in ring])
+        self.bbox = (pts[:, 0].min(), pts[:, 1].min(), pts[:, 0].max(), pts[:, 1].max())
+        # nets: fixed pins and the free parts' pins by rotation
+        self.fixed_pins = defaultdict(list)
+        for p in self.fixed:
+            for n, x, y in p["pads"]:
+                self.fixed_pins[n].append((x, y))
+        self.net_size = defaultdict(int)
+        for n, pl in self.fixed_pins.items():
+            self.net_size[n] += len(pl)
+        for p in self.free:
+            for n, _, _ in p["var"][0]["pads"]:
+                self.net_size[n] += 1
+        # per free part, per rotation: {net: (dxmin, dxmax, dymin, dymax)} relative to the box corner
+        self.pn = []
+        for p in self.free:
+            per_rot = []
+            for v in p["var"]:
+                bx = v["box"]
+                d = {}
+                for n, x, y in v["pads"]:
+                    if self.net_size[n] < 2 or self.net_size[n] > BIG_NET:
+                        continue
+                    px, py = x - bx[0] + MARGIN_MM, y - bx[1] + MARGIN_MM
+                    o = d.get(n)
+                    d[n] = (px, px, py, py) if o is None else (min(o[0], px), max(o[1], px), min(o[2], py), max(o[3], py))
+                per_rot.append(d)
+            self.pn.append(per_rot)
+        fx = [pt for pl in self.fixed_pins.values() for pt in pl]
+        self.anchor = tuple(np.mean(fx, axis=0)) if fx else ((self.bbox[0] + self.bbox[2]) / 2, (self.bbox[1] + self.bbox[3]) / 2)
+        self.nets_of = [set(n for d in per for n in d) for per in self.pn]
+
+
+def _make_grid(prob: Problem, g: float):
+    x0, y0, x1, y1 = prob.bbox
+    ox, oy = x0 - g, y0 - g
+    W, H = int(math.ceil((x1 - ox) / g)) + 2, int(math.ceil((y1 - oy) / g)) + 2
+    inside = _even_odd(prob.dump["area"], ox, oy, g, H, W)
+    blocked = ~inside | _edge_cells(prob.dump["area"], ox, oy, g, H, W)
+    static = [blocked.copy(), blocked.copy()]
+    for z in prob.dump["keepouts"]:
+        zin = _even_odd(z["rings"], ox, oy, g, H, W) | _edge_cells(z["rings"], ox, oy, g, H, W)
+        for s, key in ((0, "F"), (1, "B")):
+            if z[key]:
+                static[s] |= zin
+    for p in prob.fixed:
+        i0, j0, i1, j1 = _cells(p["box"], ox, oy, g, H, W)
+        static[p["side"]][j0:j1, i0:i1] = True
+    return ox, oy, H, W, static
+
+
+class Placer:
+    def __init__(self, prob: Problem, g: float, deadline: float):
+        self.p, self.g, self.deadline = prob, g, deadline
+        self.ox, self.oy, self.H, self.W, self.static = _make_grid(prob, g)
+        self.occ = [np.zeros((self.H, self.W), dtype=np.int16) for _ in range(2)]
+        n = len(prob.free)
+        self.pos = [None] * n  # (rot, i, j)
+        # cell footprint per part per rotation
+        self.hw = []
+        for p in prob.free:
+            row = []
+            for v in p["var"]:
+                bx = v["box"]
+                w, h = bx[2] - bx[0] + 2 * MARGIN_MM, bx[3] - bx[1] + 2 * MARGIN_MM
+                row.append((int(math.ceil(w / g - EPS)), int(math.ceil(h / g - EPS))))
+            self.hw.append(row)
+
+    # pin coordinate of part k at (rot,i,j): corner + offset
+    def corner(self, i, j):
+        return self.ox + i * self.g, self.oy + j * self.g
+
+    def _net_boxes(self, skip):
+        """bbox of placed pins by net, ignoring part `skip` (fixed pins and the other placed free parts)."""
+        nb = {}
+        for n, pl in self.p.fixed_pins.items():
+            if 2 <= self.p.net_size[n] <= BIG_NET:
+                a = np.array(pl)
+                nb[n] = [a[:, 0].min(), a[:, 0].max(), a[:, 1].min(), a[:, 1].max()]
+        for k, ps in enumerate(self.pos):
+            if ps is None or k == skip:
+                continue
+            r, i, j = ps
+            cx, cy = self.corner(i, j)
+            for n, (xa, xb, ya, yb) in self.p.pn[k][r].items():
+                b = nb.get(n)
+                if b is None:
+                    nb[n] = [cx + xa, cx + xb, cy + ya, cy + yb]
+                else:
+                    b[0], b[1] = min(b[0], cx + xa), max(b[1], cx + xb)
+                    b[2], b[3] = min(b[2], cy + ya), max(b[3], cy + yb)
+        return nb
+
+    def _add(self, k, ps, sign):
+        r, i, j = ps
+        w, h = self.hw[k][r]
+        self.occ[self.p.free[k]["side"]][j:j + h, i:i + w] += sign
+
+    def best(self, k, nb):
+        """Best feasible (cost, rot, i, j) for part k given the current occupancy; None if no feasible cell."""
+        side = self.p.free[k]["side"]
+        blk = (self.occ[side] > 0) | self.static[side]
+        S = np.zeros((self.H + 1, self.W + 1), dtype=np.int32)
+        np.cumsum(np.cumsum(blk, axis=0, dtype=np.int32), axis=1, out=S[1:, 1:])
+        res = None
+        ax, ay = self.p.anchor
+        for r in range(4):
+            w, h = self.hw[k][r]
+            if w > self.W or h > self.H:
+                continue
+            cnt = S[h:, w:] - S[:-h, w:] - S[h:, :-w] + S[:-h, :-w]
+            feas = cnt == 0
+            if not feas.any():
+                continue
+            ni, nj = feas.shape[1], feas.shape[0]
+            X = self.ox + np.arange(ni) * self.g
+            Y = self.oy + np.arange(nj) * self.g
+            cx = 1e-3 * np.abs(X + w * self.g / 2 - ax)
+            cy = 1e-3 * np.abs(Y + h * self.g / 2 - ay)
+            for n, (xa, xb, ya, yb) in self.p.pn[k][r].items():
+                b = nb.get(n)
+                if b is None:
+                    continue
+                cx = cx + np.maximum(b[1], X + xb) - np.minimum(b[0], X + xa) - (b[1] - b[0])
+                cy = cy + np.maximum(b[3], Y + yb) - np.minimum(b[2], Y + ya) - (b[3] - b[2])
+            tot = np.where(feas, cy[:, None] + cx[None, :], np.inf)
+            idx = int(np.argmin(tot))
+            j, i = divmod(idx, ni)
+            c = float(tot[j, i])
+            if res is None or c < res[0] - 1e-12:
+                res = (c, r, i, j)
+        return res
+
+    def construct(self, mode=0):
+        """mode 0: connectivity first, area second; mode 1: area first; mode >=2: area first, seeded shuffle."""
+        prob, n = self.p, len(self.p.free)
+        rng = np.random.default_rng(mode)
+        jit = rng.random(n) * 0.3 if mode >= 2 else np.zeros(n)
+        left = set(range(n))
+        placed_nets = set(prob.fixed_pins)
+        area = [(v["box"][2] - v["box"][0]) * (v["box"][3] - v["box"][1]) for v in (p["var"][0] for p in prob.free)]
+        amax = max(area) if area else 1.0
+        while left:
+            if time.time() > self.deadline:
+                raise NoRoom("deadline while constructing")
+            if mode == 0:
+                def key(q):
+                    return (len(prob.nets_of[q] & placed_nets) + 0.5 * area[q] / amax, -q)
+            else:
+                def key(q):
+                    return (area[q] / amax + jit[q], len(prob.nets_of[q] & placed_nets), -q)
+            k = max(left, key=key)
+            left.discard(k)
+            r = self.best(k, self._net_boxes(-1))
+            if r is None:
+                raise NoRoom(f"no feasible cell for {prob.free[k]['ref']}")
+            _, rot, i, j = r
+            self.pos[k] = (rot, i, j)
+            self._add(k, self.pos[k], 1)
+            placed_nets |= prob.nets_of[k]
+
+    def refine(self, sweeps=8, stop_frac=0.5):
+        n = len(self.p.free)
+        t_end = time.time() + max(0.0, (self.deadline - time.time()) * stop_frac)
+        last = self.hpwl()
+        done = 0
+        for _ in range(sweeps):
+            if time.time() > t_end:
+                break
+            for k in sorted(range(n), key=lambda q: -len(self.p.nets_of[q])):
+                if time.time() > t_end:
+                    break
+                old = self.pos[k]
+                self._add(k, old, -1)
+                r = self.best(k, self._net_boxes(k))
+                new = (r[1], r[2], r[3]) if r else old
+                self.pos[k] = new
+                self._add(k, new, 1)
+            done += 1
+            cur = self.hpwl()
+            if last - cur < 1e-3 * max(last, 1.0):
+                break
+            last = cur
+        return done
+
+    def plan(self):
+        out = {}
+        for k, p in enumerate(self.p.free):
+            r, i, j = self.pos[k]
+            cx, cy = self.corner(i, j)
+            bx = p["var"][r]["box"]
+            out[p["uuid"]] = (cx + MARGIN_MM - bx[0], cy + MARGIN_MM - bx[1], 90 * r)
+        return out
+
+    def hpwl(self):
+        return result_hpwl(self.p, self.pos, self)
+
+
+def result_hpwl(prob: Problem, pos, pl: Placer) -> float:
+    """Plain HPWL over all nets with >=2 pads (including power rails) for the placement `pos`."""
+    pts = defaultdict(list)
+    for n, pp in prob.fixed_pins.items():
+        pts[n].extend(pp)
+    for k, p in enumerate(prob.free):
+        r, i, j = pos[k]
+        cx, cy = pl.corner(i, j)
+        bx = p["var"][r]["box"]
+        for n, x, y in p["var"][r]["pads"]:
+            pts[n].append((cx + MARGIN_MM + x - bx[0], cy + MARGIN_MM + y - bx[1]))
+    tot = 0.0
+    for pp in pts.values():
+        if len(pp) >= 2:
+            a = np.array(pp)
+            tot += (a[:, 0].max() - a[:, 0].min()) + (a[:, 1].max() - a[:, 1].min())
+    return float(tot)
+
+
+def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0) -> dict:
+    t0 = time.time()
+    deadline = t0 + budget_s
+    summary = {"ok": False, "input": str(input_pcb)}
+    dump = pcb_ops.dump(input_pcb, fixed_json)
+    prob = Problem(dump)
+    summary["free"] = len(prob.free)
+    if not prob.free:
+        raise NoRoom("no free parts")
+    xs, ys = prob.bbox[2] - prob.bbox[0], prob.bbox[3] - prob.bbox[1]
+    g = 0.25 if max(xs, ys) <= 250 else 0.5
+    pl, err = None, None
+    while g >= 0.1 - 1e-9:
+        for mode in range(8):
+            try:
+                pl = Placer(prob, g, deadline)
+                pl.construct(mode)
+                err = None
+                break
+            except NoRoom as e:
+                err, pl = str(e), None
+                if time.time() > deadline:
+                    break
+        if pl is not None or time.time() > deadline:
+            break
+        g = g / 2 if g > 0.2 else g - 0.05
+    if pl is None:
+        summary.update(error=err, seconds=round(time.time() - t0, 1))
+        raise NoRoom(json.dumps(summary))
+    hp0 = pl.hpwl()
+    sweeps = pl.refine()
+    plan = pl.plan()
+    Path(out_pcb).parent.mkdir(parents=True, exist_ok=True)
+    pcb_ops.write(input_pcb, out_pcb, plan)
+    src_pro = Path(input_pcb).with_suffix(".kicad_pro")
+    if src_pro.exists():
+        shutil.copyfile(src_pro, Path(out_pcb).with_suffix(".kicad_pro"))
+    summary.update(ok=True, grid=g, sweeps=sweeps, hpwl_construct=round(hp0, 1), hpwl=round(pl.hpwl(), 1),
+                   seconds=round(time.time() - t0, 1))
+    return summary
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("input")
+    ap.add_argument("fixed")
+    ap.add_argument("out")
+    ap.add_argument("--budget-s", type=float, default=300.0)
+    a = ap.parse_args(argv)
+    try:
+        s = place(a.input, a.fixed, a.out, a.budget_s)
+    except NoRoom as e:
+        msg = str(e)
+        try:
+            s = json.loads(msg)
+        except ValueError:
+            s = {"ok": False, "error": msg}
+        print(json.dumps(s))
+        return 3
+    except pcb_ops.PcbOpError as e:
+        print(json.dumps({"ok": False, "error": str(e)}))
+        return 2
+    print(json.dumps(s))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
