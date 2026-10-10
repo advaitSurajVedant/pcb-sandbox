@@ -3,30 +3,34 @@
 ## Now
 Kit 7.1 (2026-10-08): the goal is end to end (schematic and starter board in, placed and routed board out);
 M1 covers placement too: the place-v1 suite and the end-to-end scorer. Placement tier P0 comes before T0.
-e5 released (RELEASES e5 = 716d345). dev-v2 (56 real boards) promotes, dev-v1 guards.
-First e5 noise floors published at REVIEW c232139 (pcb-2mc step 3): .005 for dev-v2 real, dev-v1 real and dev-v1
-synthetic. From here the plateau and park rules apply; no line changes status. Gain bar on dev-v2: +.01 mean T2.
-Not published yet: the champion rows and the FR 2.4.1 baseline (pcb-2mc step 4), v20's verdict (pcb-wfb step 2;
-its rows exist, unopened), the hidden test (0 of 4 monthly runs used). FR 2.5.0: job e5-fr250-20261009-233323
-(2 plain runs on dev-v2) launched 23:33, running at 23:44. Champion: fr-keepout v16 (20c48ec).
-Placement: gate 1 passed (placement-v2, e1bac4a); gate 2 at 9 steps: 3 counted, 1 pending. pcb-byh step 1 is done
-(no version yet): v2 packs tighter than the human references on nearly every board and routes slower; the placer
-has a new option --channel S (routing room around parts by pin count). With S = 1: P0 35 of 35, 0 pad conflicts,
-nothing routed yet (builder, informational). Step 2 routes 12 boards and decides whether placement-v3 is registered.
+e5 released (RELEASES e5 = 716d345). dev-v2 (56 real boards) promotes, dev-v1 guards. Noise floors .005 on each
+group, so the plateau and park rules apply; gain bar on dev-v2: +.01 mean T2. No line changes status.
+The e5 bar is published (pcb-2mc closed): champion fr-keepout v16 (20c48ec), per board the mean of its 3 A/A
+runs, and the plain Freerouting 2.4.1 reference (1 run); champions.json is on e5 for dev-v2 and dev-v1.
+Not published yet: v20's verdict (pcb-wfb step 2; its rows exist, unopened), the hidden test (0 of 4 monthly runs
+used), FR 2.5.0 (pcb-14j step 2; job e5-fr250-20261009-233323, 2 plain runs on dev-v2, running at this REVIEW).
+Placement: gate 1 passed (placement-v2, e1bac4a); gate 2 at 9 steps: 3 counted, 2 pending. placement-v3 is
+registered (pcb-byh closed): v2 plus --channel 1 (routing room around parts by pin count). Builder, informational,
+one run: P0 35 of 35, 0 pad conflicts; of 12 routed boards, 2 of the 7 below T2 = 1 reach 1.0, the 5 controls
+stay at 1.0, no T0 or T1 failure. No Referee number on v3 yet.
 place-v1 data = 35 boards ("about 40" asked); freeze pcb-6wn waits for fr-keepout's freeze. Scorer (pcb-n03):
-draft, in no release; 2c-2 (reference and grid runs, routed) is deferred behind the freeze path. Grid packing
-(the floor) places 25 of 35 boards under the strict row rule; RFC pcb-tq4 asks the human (strict until answered).
-Method lines (methods.md): fr-keepout active, 0 of 11 counted steps, frozen after pcb-wfb and pcb-14j;
-placement exploring; 3 lines queued.
+draft, in no release; 2c-2 (reference and grid runs, routed) is deferred. Grid packing (the floor) places 25 of
+35 boards under the strict row rule; RFC pcb-tq4 asks the human (strict until answered).
+Method lines (methods.md): fr-keepout active (0 of 11 counted, frozen after pcb-wfb and pcb-14j); placement exploring.
 
 ## Results (referee)
-e5 (release commit 55827e7), scoreboard/reports/2026-10-09-e5-noise-floor.md, files in scoreboard/noise/:
-- Noise floors from 3 A/A runs of champion v16: dev-v2 real (56) SE .001667, floor .005; dev-v1 real (7) SE 0,
-  floor .005; dev-v1 synthetic (90) SE .000648, floor .005. 0 censored rows, no board at 300 s.
-- v16 in those runs: dev-v2 real mean T2 .9308 / .9294 / .9305, clean 12 / 13 / 13 of 56; dev-v1 real .9233 in
-  each, clean 5 of 7; synthetic 1.0 / .9992 / .9992. T0 failures 0, shorts 0, canaries 20 of 20 per run.
-- Noisy boards: 16 of 56 on dev-v2 (largest spread dropbot-front-panel .0522; 1 clean flip, tiny-8088), 1 of 97
-  on dev-v1 (synth-L2-1, clean flip). The 7 real dev-v1 boards gave the same T2 in all 3 runs.
+e5 (release commit 55827e7), scoreboard/reports/2026-10-10-e5-champion-rows.md and 2026-10-09-e5-noise-floor.md:
+- Bar, champion v16 (mean of 3 A/A runs): dev-v2 real (56) mean T2 .9302 (runs .9308 / .9294 / .9305), clean
+  12 / 13 / 13, in all 3 runs 12; dev-v1 real (7) .9233, clean 5; dev-v1 synthetic (90) .9995, clean in all 3
+  runs 89. T0 failures 0, shorts 0, error rows 0, 0 censored, no board at 300 s, canaries 20 of 20 per run.
+- Reference, plain Freerouting 2.4.1, ONE run: dev-v2 real .8726, clean 10 of 56, 15 shorts on 2 boards, 1 T0
+  failure (an evaluator error row counted as T2 = 0, pcb-bmg); dev-v1 real .8995, clean 4 of 7; synthetic .9898,
+  clean 83 of 90. Ahead of the bar by more than max(.03, 3 x spread) on 3 dev-v2 boards (PSLab +.129, wavegen
+  +.066, 120-channel-test-board +.043; none clean on either side); the champion is ahead on 18. A lead only.
+- Noise floors .005 each (SE: dev-v2 real .001667, dev-v1 real 0, synthetic .000648). Noisy boards: 16 of 56 on
+  dev-v2 (largest spread dropbot-front-panel .0522; 1 clean flip, tiny-8088), 1 of 97 on dev-v1 (synth-L2-1).
+- DRC report cap reached on 13 dev-v2 boards and 1 dev-v1 board (no unconnected, short or clearance type); T3 is
+  a lower bound on 2 champion boards (badge2016, karabas-nano). Every row carries drc_capped and t3_lower_bound.
 Draft placement scorer (e6 material), informational, in no release:
 - Gate 1 run (scoreboard/reports/2026-10-09-place-v1-placement-v2-draft.md): placement-v2 (e1bac4a), place-v1
   35 boards, inner router v19 (6263c98, 300 s, seed 0): P0 fails 0, T0 fails 0, T1 0 on 35, pad conflicts 0, mean
@@ -36,25 +40,21 @@ Draft placement scorer (e6 material), informational, in no release:
 e3 (reference only, reports/2026-10-08-dev-v1-fr-keepout-v19-e3.md): dev-v1 real v19 .9805, v16 .9233, FR .8995.
 
 ## Risks
-- Machine load in counting runs (a job record keeps it only at each run's start and end): the A/A run that ended
-  at load 22.75 has the lowest mean and dropbot's drop (.77 to .68); cause not shown. v20's dev-v2 run overlapped
-  the referee's foreground batches (my plan), so pcb-wfb step 2 fixes its re-run of changed boards beforehand.
-- Suite runs keep no KiCad DRC JSON per board (pcb-eur): splitting a T2 loss by kind needs DRC run again on the
-  kept boards. Report cap reached on 13 dev-v2 boards (no T1 or T2 type; T3 a lower bound on 2), unflagged so far.
-- Gate 1 rests on one draft run: enough for legality, not for a comparison. motor-3xdrv8833 and 74Logic end
-  within 31 s of the 300 s budget, so one run of v3 is not evidence either.
-- A P0 pass alone is not a legal placement (v1 overlapped pads on 6 boards); a pad rule is the human's option at e6.
-- Grid floor: 10 of 35 boards get no placement (strict rule), so gate 3 would be easy (RFC pcb-tq4).
-- Clean ceiling unmeasured: placement-v2 is clean on 17 of 35; which T3 kinds the references have too is 2c-2.
-- The pad-box rule as written rejects 18 human references that KiCad passes (ADR-0007 amendment 1, for e6).
-- dev-v1 is saturated (guard only); 31 of 56 dev-v2 boards can never be clean (input errors).
+- The reference's dev-v2 mean holds one evaluator error row scored 0 ("pruning did not converge", pcb-bmg): fair
+  or an evaluator limit is not known; a fix is an RFC and a new release. FR 2.5.0's rows may carry it too.
+- v20 has nothing to be paired with yet: the bar is a 3-run mean, report_candidate.py pairs with one run. Its
+  dev-v2 run also overlapped foreground batches (load is kept only at a run's start and end): fixed re-run rule.
+- placement-v3's v2 column is another procedure (the Referee's draft run; the same-command v2 routes were not
+  run). motor-3xdrv8833 and 74Logic end within 30 s of the 300 s budget: their rises are not evidence. Why
+  1-Wire, a123 and rgb-led stay below T2 = 1 is the builder's guess.
+- Suite runs keep no KiCad DRC JSON per board (pcb-eur): splitting a T2 loss by kind needs DRC run again.
+- A P0 pass alone is not a legal placement (v1 overlapped pads on 6 boards); a pad rule is the human's option at
+  e6. The pad-box rule as written rejects 18 human references that KiCad passes (ADR-0007 amendment 1).
+- Grid floor: 10 of 35 boards get no placement (strict rule), so gate 3 would be easy (RFC pcb-tq4). Clean
+  ceiling unmeasured (2c-2). dev-v1 is saturated; 31 of 56 dev-v2 boards can never be clean (input errors).
 
-## Next (PLAN c20261009-234745; no line changes status; 2 tasks, both in progress)
-- [referee] pcb-2mc step 4, the last (rewritten): from stored rows, v16's e5 champion rows (per board the mean of
-  its 3 runs) and the FR 2.4.1 baseline on dev-v2 and dev-v1, DRC-cap flag, champions.json; v20's rows stay shut.
-- [builder] pcb-byh step 2: route 12 boards with --channel 1 and (new) v2's placement of the same 12 with the same
-  command; register placement-v3 or close with the numbers.
-- Referee queue: pcb-wfb (v20's verdict; the one re-run of changed boards is fixed in its spec before the rows are
-  opened), the hidden test if rule A says promote, pcb-14j step 2 (job ends about 01:15), then park fr-keepout.
-- pcb-eur: keep_json with e6, DRC JSON backfill after the freeze path (deferred). [human] RFC pcb-tq4; torch; and
-  pcb-wfb's "a change counts only if both runs show it" is my reading of "confirmed by the re-run" (Gain rules).
+## Next (for the PLAN after REVIEW c234745)
+- [referee] pcb-wfb step 2 (v20's verdict): name the pairing (the bar rows) in its spec first; make it the only
+  in_progress referee bead; hidden test if rule A says promote. Then pcb-14j step 2 once the job has ended.
+- [referee] new: a draft run of placement-v3 on all 35 boards with the procedure of v2's draft run. [builder] no
+  foreground routing beside v20's re-run job. [human] RFC pcb-tq4; torch; pcb-wfb's "both runs" reading.
