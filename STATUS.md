@@ -11,12 +11,12 @@ the released suite). 7 boards are below T2 = 1: 5 are not fully routed in 300 s 
 open, 74Logic 30, 3 boards 1 each); 1-Wire-Wing and rgb-led are fully routed, with copper the scorer deletes.
 place-v1 data = 35 boards, "about 40" asked (pcb-bqd closed: 3 out, 2 reserve boards in, neither in a dev
 suite; dropped folders moved to runs/builder/place-v1-dropped/); freeze pcb-6wn waits for fr-keepout's freeze.
-Scorer (pcb-n03 in progress; 2c-1 done; 2c-2 = the reference and grid runs, routed): draft, in no release.
+Scorer (pcb-n03, 2c-1 done; 2c-2 = the reference and grid runs, routed, deferred one cycle): draft, in no release.
 Grid packing (the floor) places 25 of 35 boards under the strict row rule. RFC pcb-tq4 asks the human: keep it,
 or allow first fit. The strict rule stays until the answer.
-A/A: job 1 exit 0 at 19:40, nothing published yet. Job e5-aa-j2-20261009-200350 running (heartbeat fresh at 22:08;
-6 runs; v20 at f1ef758 on dev-v2 and dev-v1 last; exit expected about 23:35); then floors, v20's verdict, rule A
-and the hidden test (0 of 4 monthly runs used). Champion: fr-keepout v16 (20c48ec).
+A/A: jobs 1 and 2 exit 0 (job 2 seen 23:22: 6 runs done, 0 censored; v20's rows exist), nothing published yet.
+Next on the freeze path: e5 floors (pcb-2mc step 3), v16 and FR 2.4.1 rows, v20's verdict, rule A, the hidden
+test (0 of 4 monthly runs used), FR 2.5.0 (pcb-14j; job launched with step 3). Champion: fr-keepout v16 (20c48ec).
 Method lines (methods.md): fr-keepout active, frozen after pcb-wfb and pcb-14j (nothing scored, no noise floor);
 placement exploring, gate 1 passed, gate 2 at 3 of 9 steps; 3 lines queued.
 
@@ -50,11 +50,11 @@ e3 (reference only since e4 was accepted; no e4 or e5 rows yet):
 - No e5 counting row yet (one referee job slot; a 2nd job exits 75). Countable runs only from release worktrees.
 - dev-v1 is saturated (guard only); smoke can only reject; 31 of 56 dev-v2 boards can never be clean (input errors).
 
-## Next (after REVIEW c20261009-212929)
-- Next PLAN: the builder's placement block (normal work toward gates 2 and 3) from the 7 boards below T2 = 1.
-  First check: why each loses where its reference placement routes fully (pad spacing, congestion, time).
-- [referee] when j2 exits (about 23:35): pcb-2mc step 3 (floors, v16 rows), pcb-wfb step 2 (v20 verdict, hidden
-  test), pcb-14j. pcb-n03 2c-2 in the foreground: reference and grid on the 35 boards (clean ceiling by t3_kinds,
-  references with pad conflicts, grid rows next to the 25 of 35), and the playbook for a place-suite run.
-- Lead: park fr-keepout (frozen) after pcb-wfb and pcb-14j; placement then becomes active and pcb-6wn opens.
+## Next (PLAN c20261009-232139)
+- [builder] pcb-byh P0, placement block of 2 steps: placement-v3. On motor-3xdrv8833 Freerouting leaves 60 of 195
+  unrouted at its 203 s timeout (no deleted copper); the reason is open. Table placed vs reference on all 35
+  first, then one change; P0 and pad check on 35 before routing; 12 boards routed (7 losers, 5 controls).
+- [referee] pcb-2mc step 3 (in progress): launch pcb-14j's FR 2.5.0 job (item 0), then the e5 noise files. Later
+  steps: step 4 (v16, FR 2.4.1 rows), pcb-wfb step 2, hidden test, pcb-14j step 2; pcb-n03 2c-2 (deferred +3h).
+- Lead: a Referee draft run of v3 once registered; park fr-keepout (frozen) after pcb-wfb and pcb-14j.
 - [human] RFC pcb-tq4 (grid floor: strict or first fit); torch (pcb-h0g waits).
