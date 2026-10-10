@@ -1,6 +1,6 @@
 # eval/ (referee-owned)
 Evaluation harness: drc.py, integrity.py, metrics.py, compare.py, run_suite.py, holdout.py, canaries/, suites/, baselines/, tests/.
-Evaluator e4 is in force (eval/VERSION, human-owned; release commit in eval/RELEASES; rules in PROTOCOL.md).
+Evaluator e6 is in force (eval/VERSION, human-owned; release commit in eval/RELEASES; rules in PROTOCOL.md).
 A run counts only if its eval/ tree equals the release commit's (`eval/baselines/publish.py` status).
 
 **Zone fills:** kicad-cli 9.0.8 DRC uses the zone fills stored in the file and does not refill them
@@ -114,7 +114,7 @@ Method (every DRC run uses the input's project files, `rules_from=input`, plus `
      tracks (fr-keepout v17 on opulo pi-interface scored T2 1.0 on 17 such tracks; under e4 T2 .6, T3 17).
      `detail.track_width_floor_mm` records the floor.
 5. **T2 legal completion**: delete every copper item named in an error-level violation or own check, strip the
-   fill of every zone named in one, rerun DRC, repeat until no copper is named (at most 30 rounds; the
+   fill of every zone named in one, rerun DRC, repeat until no copper is named (at most `MAX_PRUNE_ROUNDS` = 200 rounds, 30 up to e5; the
    199-per-type cap can hide items in the first report). Then `T2 = max(0, 1 - unconnected_after / required)`
    (required 0: 1.0 if nothing is unconnected, else 0.0). Illegal copper therefore never counts as routed.
 6. **T5**: `wl_ratio` = total track + arc length / sum over nets of the half-perimeter of the net's pad
@@ -173,7 +173,7 @@ through pcbnew would fail T0. The resave must happen in a writable copy, or KiCa
 Teardrops: KiCad stores them as zones with `(attr (teardrop ...))` (flat_hierarchy 176, complex_hierarchy 165,
 custom_pads_test 6). They are routing copper: left in the input they mark where the reference's tracks met the
 pads, and the DSN export turns them into planes that blocked Freerouting (108 of 114 unrouted). The input has
-them removed (`stats.teardrops_removed`); a router that adds teardrops fails T0 in e1.
+them removed (`stats.teardrops_removed`); a router that adds teardrops fails T0 in e1 to e6.
 `python3 -m eval.suites.build --survey <out.jsonl> <pcb>...` scores candidate source boards (required
 connections, input DRC errors, reference tiers) for selection. `make_smoke.py` regenerates smoke.json
 (selection rule and exclusions in its docstring); changing it means a new manifest version and an RFC.

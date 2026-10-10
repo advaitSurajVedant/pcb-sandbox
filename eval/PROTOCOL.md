@@ -1,15 +1,21 @@
-# Evaluation protocol: evaluator e5
+# Evaluation protocol: evaluator e6
 
-Owner: referee. Changes only by RFC in comms/rfc/ approved by the human; every change bumps the version (e5, ...)
+Owner: referee. Changes only by RFC in comms/rfc/ approved by the human; every change bumps the version (e6, ...)
 and triggers re-scoring of all champions (docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md §11.5).
 Only reports produced under this protocol count as results.
 
-## 1. What e5 fixes
+## 1. What e6 fixes
 - Tools: `tools/kicad-cli` (KiCad 9.0.8; a different version is a protocol change), Python stdlib only.
 - KiCad's Python (`/usr/bin/python3` with pcbnew 9.0.8) only to build suite cases and in the baseline adapter.
 - Code: eval/{sexpr,drc,integrity,geom,metrics,compare,run_suite,kicad_py,holdout}.py, eval/suites/, eval/canaries/,
   eval/run_canaries.py, eval/baselines/, eval/jobs/, as of the release commit recorded in eval/RELEASES.
-  eval/VERSION (human-owned) names the evaluator in force. e5 = e4 + four changes (the human approved release
+  eval/VERSION (human-owned) names the evaluator in force. e6 = e5 + one change (the human accepted RFC
+  comms/rfc/2026-10-10-prune-cap.md, option b, and committed eval/VERSION "e6" in da0d817 together with the
+  change): legal-completion pruning runs at most `metrics.MAX_PRUNE_ROUNDS` = 200 rounds instead of 30 (below;
+  eval/tests/test_prune_cap_e6.py), so a board that needs 31 to 200 rounds gets its T1, T2 and T3 instead of
+  an error row. The release commit differs from da0d817 only in the text of this file and of eval/README.md.
+  Tiers, `metrics.POLICY`, the own checks, the suites, the canaries, the comparison and the decision are
+  unchanged from e5. e5 = e4 + four changes (the human approved release
   e5 on bead pcb-60c and committed eval/VERSION "e5" in 9b047b0; release note
   comms/rfc/2026-10-09-e5-release-note.md): (a) the SES import op in eval/kicad_py.py puts footprints back by
   list position, checked against (uuid, reference), and fails closed if the list changed (e4 keyed them by uuid,
@@ -34,9 +40,9 @@ Only reports produced under this protocol count as results.
   addendum pcb-a69) and committed eval/VERSION "e4" in 1d48870; the e4 tree is the referee's implementation of
   that RFC plus the hidden-test harness (pcb-0te), and its release commit is recorded in eval/RELEASES.
   e1 (approved afba448, release 9b30057), e2 (approved ec94c66, release 69e40e9), e3 (approved 10afaed,
-  release ece601a, RFC comms/rfc/2026-10-08-evaluator-e3-rule-a.md) and e4 (approved 1d48870, release 5942bb3)
-  stay recorded in eval/RELEASES; results of different evaluators are never compared with each other (§6
-  condition 5), so every champion and baseline is re-scored under e5. A result counts as e5 only if its run's
+  release ece601a, RFC comms/rfc/2026-10-08-evaluator-e3-rule-a.md), e4 (approved 1d48870, release 5942bb3) and
+  e5 (approved 9b047b0, release 716d345) stay recorded in eval/RELEASES; results of different evaluators are never compared with each other (§6
+  condition 5), so every champion and baseline is re-scored under e6. A result counts as e6 only if its run's
   eval/ tree equals the release commit's, apart
   from VERSION and RELEASES (`eval/baselines/publish.py` status); any other change to eval/ needs a new release
   by RFC. Every report records the run's commit and the sha256 of each scored file.
@@ -50,7 +56,7 @@ Only reports produced under this protocol count as results.
   no T1, T2 or T3, counted as a T0 failure with T2 = 0.
 
 ## 2. Per-board result (`metrics.tiers`)
-T0 integrity_ok, T1 shorts, T2 legal_completion, T3 drc_errors, T4 constraint_violations (None in e1 to e5),
+T0 integrity_ok, T1 shorts, T2 legal_completion, T3 drc_errors, T4 constraint_violations (None in e1 to e6),
 T5 wl_ratio, vias, runtime_s; `clean_pass` = T0 and T1 = 0 and T2 = 1.0 and T3 = 0.
 T1 counts contacts between copper of two different nets, including through one netless item (copper text,
 graphic, pad without net) touching two or more nets; a single net touching netless copper is a T3 error only,
@@ -68,7 +74,7 @@ If not, no report is issued, all promotions stop, and the referee files a bead a
   source board and its project files, the sha256 of the built reference and input. `eval/suites/build.py`
   builds each case: KiCad 9.0.8 loads and saves the source (pcbnew, `eval/kicad_py.py`) = the reference
   solution; stripping its tracks, vias, zone fills and teardrop zones (routing copper KiCad stores as zones)
-  = the input. Routers may not add teardrops in e1 to e5. The resave normalizes the files so that a
+  = the input. Routers may not add teardrops in e1 to e6. The resave normalizes the files so that a
   router which itself loads and saves with KiCad does not fail T0 on KiCad's own rewrites. Every run rebuilds
   or verifies the cases and stops on any hash mismatch. A manifest is frozen once used in a report; a new or
   changed manifest is announced by RFC with its sha256. Selection rule per manifest (in its `selection` field):
@@ -76,7 +82,7 @@ If not, no report is issued, all promotions stop, and the referee files a bead a
   footprint/pad types below), no test-set board, no family split across suites. Smoke for every candidate (it
   may only reject), dev-v2 for promotion decisions, dev-v1 as a regression guard (below). The hidden test is
   run only through tools/holdout (§10).
-- Suites of e5 (the e2 manifests, unchanged and frozen; their own `evaluator` field names the release that
+- Suites of e6 (the e2 manifests, unchanged and frozen; their own `evaluator` field names the release that
   froze them; budget 300 s/board, 3 seeds if the router is stochastic, same for both sides):
   smoke-v1 = eval/suites/smoke.json (sha256 cd725e12eca2c9f453d8c64cc3417a3e4eacd73ca9dbe90df16c81263d3d69ad;
   14 KiCad demo boards; eval/suites/make_smoke.py); dev-v1 = eval/suites/dev.json (sha256
@@ -84,7 +90,7 @@ If not, no report is issued, all promotions stop, and the referee files a bead a
   boards from 4 repos; selection rule and build in the eval/suites/make_dev.py docstring). dev-v1 sources are
   the builder's git-ignored data/boards/<id>/ files, named by absolute path in the manifest and checked by
   sha256 on every run: a changed or missing source stops the run (fail closed). Limits: §9.
-- e5 adds dev-v2 = eval/suites/dev-v2.json (sha256
+- Since e5 (unchanged in e6): dev-v2 = eval/suites/dev-v2.json (sha256
   2dd54ac0be911f03f8731fbda84b566bf33c6cc03094a36bd39cdab271cb2478; built by eval/suites/make_dev2.py, selection
   and build in its docstring): 56 real boards from 54 author repositories (family `github:<owner>/<repo>`; tiers
   A 22, B 18, C 14, D 2; 10 marked `pool_role: guard` by the builder, informational) out of the 64 of the
@@ -97,11 +103,11 @@ If not, no report is issued, all promotions stop, and the referee files a bead a
   footprints (checked on all 31: runs/referee/e5/check_dev2_input_errors.py), which T0 keeps identical and
   legal completion never prunes, so they add the same count to T3 on both sides of a comparison; T3 includes
   them and `clean_pass` is out of reach on those boards for every router.
-- Suite roles under e5 (`run_suite.SUITE_ROLES`, recorded as `suite_role` in every run's meta): dev-v2 is the
+- Suite roles since e5 (`run_suite.SUITE_ROLES`, recorded as `suite_role` in every run's meta): dev-v2 is the
   dev suite, the only one on which §6 may promote, and the suite of line_gain verdicts (program.md "Real boards
   decide"; all its boards are real). dev-v1 keeps its frozen manifest (role "dev" inside it) but runs with
   role `guard`: like smoke it may reject or be inconclusive, never promote. Its 90 synthetic boards are the
-  synthetic group of the Gain rules: a version whose dev-v1 synthetic mean T2 falls by more than the e5
+  synthetic group of the Gain rules: a version whose dev-v1 synthetic mean T2 falls by more than the e6
   synthetic noise floor is never a gain; its 7 GitHub boards are reported, and do not decide. A promotion
   needs promote on dev-v2 and no reject on smoke-v1 or dev-v1.
 - Candidate spec (JSON): `{id, command: [... "{input}" "{output}" "{budget_s}" "{seed}" ...], seeds, cwd}`.
@@ -144,7 +150,7 @@ on any other suite -> inconclusive ("promotion needs the dev suite"). Condition 
 - `eval/baselines/freerouting.json`: Freerouting 2.4.1 via `tools/freerouting`, one thread, KiCad 9.0.8 DSN
   export and SES import with zone refill, inside the same budget (eval/baselines/freerouting.py). Deterministic
   when it finishes before its own timeout; on boards where it times out the result depends on machine speed.
-- `eval/baselines/freerouting-2.5.0.json` (e5): the same adapter with Freerouting 2.5.0 (`--fr-version 2.5.0`;
+- `eval/baselines/freerouting-2.5.0.json` (since e5): the same adapter with Freerouting 2.5.0 (`--fr-version 2.5.0`;
   2.4.1 stays the default and the reference). The adapter pins the version for tools/freerouting (each
   version keeps its own settings folder runs/freerouting/v<version>/), records `freerouting_version_seen`
   from Freerouting's log and fails the run if it names another version. Both versions get
@@ -157,14 +163,14 @@ on any other suite -> inconclusive ("promotion needs the dev suite"). Condition 
 Baseline numbers are produced by the harness like any candidate and stored in scoreboard/baselines/.
 
 ## 8. Report: scoreboard/reports/<id>.json
-`{id, evaluator: "e5", eval_commit, kicad_version, suite, suite_version, suite_sha256, canary_gate: {total,
+`{id, evaluator: "e6", eval_commit, kicad_version, suite, suite_version, suite_sha256, canary_gate: {total,
 flagged, false_positives}, budget, hardware, seeds, boards: [{board, seed, status, runtime_s, input_sha256,
 routed_sha256, tiers...}], aggregate: {n, clean_pass_rate, mean_T2, total_T1, T1_unmeasured, T0_failures,
 mean_T3, T3_unmeasured, median_wl_ratio, total_vias}, comparison: the output of `compare.decide` against the
 champion (per_tier, bootstrap, conditions, wins/losses/ties, per_board), decision, notes}`. Then the id is appended to
 scoreboard/evaluated.txt; scoreboard/champions.json changes only on promote.
 
-## 9. Known limits of e5 (see eval/README.md "Known behaviour")
+## 9. Known limits of e6 (see eval/README.md "Known behaviour")
 T1/T3 are lower bounds when a violation type reaches KiCad's 199-per-type cap; zone fills are checked for
 containment, not for matching a refill; copy detection needs a registered reference; T4 is not measured;
 statistics are means with bootstrap intervals (no interquartile means yet, §11.4); smoke-v1 has 14 boards, below
@@ -173,6 +179,10 @@ the ~20 the architecture asks for, until builder boards for L0-L2 and L5-L6 exis
 rules, and a new track under the board minimum is counted twice in T3 (KiCad `track_width` plus
 `eval_track_width`); input tracks are matched on kind, layer, end points and width, so an input track that a router
 moves or widens counts as new.
+Pruning removes only the copper a DRC error names and then runs DRC again, so a dangling run comes off round by
+round (the three e5 error boards needed 32, 69 and 46 rounds in the replay of RFC
+comms/rfc/2026-10-10-prune-cap.md); a board that needs more than `metrics.MAX_PRUNE_ROUNDS` = 200 rounds is still
+an error row (T0 failure, T2 = 0).
 Rule A (§6 condition 3) counts board wins, not effect size: one board won on T2 by just over 0.005 with no
 T0..T3 loss satisfies condition 3, so a promote by `dominates_t0_t3` alone can rest on a noise-sized win.
 The smoke reject rule does not use rule A (RFC option C not included): a candidate that dominates on dev but whose
