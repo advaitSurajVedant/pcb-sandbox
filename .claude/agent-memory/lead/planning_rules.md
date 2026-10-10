@@ -4,6 +4,18 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- A no-routing fix step on a stage of the router needs the board at that stage's ENTRY; check in PLAN that the
+  run kept it (c005157 REVIEW: pcb-3yu step 1 had only the final board, so fallback copper against Freerouting
+  copper could not be split per item, and its "after" numbers came from an over-wide set that equals the
+  evaluator's own loop: true by construction, no evidence).
+  **Why:** the builder said so plainly, but the step proved the lead and not the fix; the proof moved to step 2.
+  **How to apply:** the spec names the artefact; if it is not kept, step 1's first act is one re-route of that
+  board that saves it (foreground only when no verdict job runs), or the spec says the fix is unproven until
+  step 2. In REVIEW, an "after" figure made by replaying the scorer's procedure is not a result of the change.
+- A fix appended after a deadline-bounded stage: read in the diff how much time the stage leaves (c005157: the
+  fallback's batch loop stops with about one DRC left; the cleanup runs 2 DRCs and, at its deadline, drops all
+  own copper on the named nets). The routing step's done-when lists per board: rounds, deleted, by_deadline,
+  wall time against the budget. Also note when router/ starts calling eval's private functions.
 - A candidate's T0 or T1 error row whose verdict is already fixed by a rule (c005157: v20 on NRC2016, "a T0
   failure in either run counts"): do not wait for the verdict with an idle builder. In the same PLAN that launches
   the re-run, diff the candidate's and the champion's router log on that board (2 calls) to find the stage only

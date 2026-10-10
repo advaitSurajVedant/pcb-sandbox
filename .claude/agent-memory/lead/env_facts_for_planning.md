@@ -4,6 +4,13 @@ description: Machine facts that shape task specs: KiCad version, local routed bo
 metadata:
   type: project
 ---
+Checked 2026-10-10 (REVIEW c005157):
+- jq over a `*` glob of per-board logs (runs/eval/RUN/SUITE/*/s0/candidate.log, with -s or -n and inputs) needs
+  approval and is refused in a cycle; one quoted path works. A count across all boards of a run is the builder's
+  first check in its step (name it in the spec), not a lead query.
+- aa_runs job record (runs/referee/e5-aa/jobN-record.json): job4's was absent at 01:20 while the job ran (the
+  ended jobs 1-3 have theirs), so it is probably written at the end (not verified in aa_runs.py). Until then
+  --status with a fresh heartbeat is the only sign; do not read a missing record as a failed launch.
 Checked 2026-10-10 (PLAN c005157):
 - Cycle steps are sequential: PLAN, builder, referee, REVIEW (commit times of c234745: 23:53, 00:01, 00:14,
   00:19). A job the referee launches overlaps the NEXT cycle's builder step, not the same cycle's; the builder's

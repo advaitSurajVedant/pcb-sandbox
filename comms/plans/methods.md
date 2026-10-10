@@ -6,7 +6,7 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 
 | line | status | since gain | builder steps | best (release, suite) | next |
 |---|---|---|---|---|---|
-| fr-keepout | active, freeze pending | 0 of 11 counted (2 pending: pcb-lhd steps 1-2 count at v20's e5 score; e5 floors .005 since 2026-10-09, so the plateau rules apply) | 2 | pending e5: v20's e5 score (pcb-wfb) is its best; champion v16 bar on e5 (Referee, per board the mean of its 3 A/A runs; rows published 2026-10-10): dev-v2 real .9302 (56; clean in all 3 runs 12), dev-v1 real .9233 (7), synth .9995 (90); plain FR 2.4.1 on e5 (1 run): .8726, .8995, .9898; e3 ref: v19 real .9805 (7) | PLAN c20261010-005157: the FR 2.5.0 job ended (exit 0, 0 censored), so its verdict (pcb-14j step 2) is this cycle's referee step and the re-run of v20's 13 boards launches as that step's item 0; builder: pcb-3yu (v21 = v20 plus one change to the grid fallback; a block of 2 steps, step 1 with no routing; opened because v20's error row on NRC2016_usb_sio is a T0 failure under e5 whatever the re-run shows, see Notes); v21 needs its own e5 scoring before the freeze. Earlier text: e5 floors and the v16 bar are published (pcb-2mc closed 2026-10-10); v20's first-run rows are published, no verdict (pcb-wfb step 2 done 2026-10-10: pairing and re-run rule copied into the report draft before any row was read; 13 of 153 boards changed, one of them an evaluator error row, NRC2016_usb_sio) -> the one re-run of the 13 (runs/referee/e5-aa/job4.json, when the slot is free) -> v20's verdict (pcb-wfb step 3) -> hidden test if rule A says promote -> FR 2.5.0 verdict (pcb-14j step 2; job e5-fr250-20261009-233323 still running at 00:17) -> park as the frozen inner router. Leads for joint-search, 1 reference run: plain FR 2.4.1 is ahead of v16 on 3 dev-v2 boards (PSLab +.129, wavegen +.066, 120-channel-test-board +.043), v16 ahead on 18 |
+| fr-keepout | active, freeze pending | 0 of 11 counted (3 pending: pcb-lhd steps 1-2 count at v20's e5 score, pcb-3yu step 1 at v21's; e5 floors .005 since 2026-10-09, so the plateau rules apply) | 3 | pending e5: v20's e5 score (pcb-wfb) is its best; champion v16 bar on e5 (Referee, per board the mean of its 3 A/A runs; rows published 2026-10-10): dev-v2 real .9302 (56; clean in all 3 runs 12), dev-v1 real .9233 (7), synth .9995 (90); plain FR 2.4.1 on e5 (1 run): .8726, .8995, .9898; plain FR 2.5.0 on e5, dev-v2 only (mean of 2 runs): .8459, not better; e3 ref: v19 real .9805 (7) | REVIEW c20261010-005157: the FR 2.5.0 check is done (pcb-14j closed): plain 2.5.0 is not better than plain 2.4.1 on dev-v2 under e5, so the inner router stays 2.4.1. Of the two things before the freeze, that one is done; the fixes in progress are left (v20's verdict, then v21). v20's re-run job e5-v20-rr-20261010-010831 was running at 01:20 (exit code expected about 02:15); pcb-wfb step 3 is the verdict. Builder: pcb-3yu step 1 done (drop_named_own in fallback.py, unversioned, informational: the evaluator's loop needs 69 rounds on v20's NRC2016 board, cap 30); step 2 (routing, register v21) waits for GATE OPEN; v21 needs its own e5 scoring before the freeze. Earlier text: e5 floors and the v16 bar are published (pcb-2mc closed 2026-10-10); v20's first-run rows are published, no verdict (pcb-wfb step 2 done 2026-10-10: pairing and re-run rule copied into the report draft before any row was read; 13 of 153 boards changed, one of them an evaluator error row, NRC2016_usb_sio) -> the one re-run of the 13 (job4.json, launched 01:08) -> v20's verdict (pcb-wfb step 3) -> v21's e5 score -> hidden test if rule A says promote -> park as the frozen inner router. Leads for joint-search, 1 reference run: plain FR 2.4.1 is ahead of v16 on 3 dev-v2 boards (PSLab +.129, wavegen +.066, 120-channel-test-board +.043), v16 ahead on 18 |
 | placement | exploring | gate 1 passed at 3 of 3 steps (2026-10-09, placement-v2); gate 2: 3 of 9 steps counted, 2 pending (pcb-byh steps 1-2 count at placement-v3's Referee draft run) | 5 | none on a release (Referee draft, informational, place-v1 35 boards, v19 300 s: placement-v2 at e1bac4a P0 35 of 35, T0 fails 0, T1 0, mean T2 .9878, T2 = 1 on 28, clean 17) | placement-v3 registered 2026-10-10 (pcb-byh closed; v2 plus --channel 1, routing room around parts by pin count). Builder, informational, one run of 12 boards (v19, 300 s): P0 35 of 35, 0 pad conflicts, T0 fails 0, T1 0; sipm-comp and anima reach T2 1.0, the 5 controls stay at 1.0, a123, rgb-led and 1-Wire stay below 1. Its v2 column is the Referee's draft run (another procedure: the same-command v2 routes I asked for were not run), so motor .749 -> .826 and 74Logic .922 -> .944 (both at the time cap) and the shorter times are not evidence. referee: a draft run of v3 on all 35 boards with the procedure of v2's draft run (pcb-k9f, in a step with no candidate's verdict job running; that is the v2-v3 comparison); builder: pcb-yf8 closed 2026-10-10 (measurement, no line, informational: v3's placer on 104 pool boards outside place-v1; reference passes P0 on 22: 21 placed, 21 pass P0 and the pad check, the 22nd has 0 free parts and the placer raises; reference fails P0 on 82: 58 pass P0, 14 no feasible cell, 9 open outlines, 1 pad-box overlap), and pcb-n03 2c-2 (reference and grid, routed: clean ceiling; deferred, the referee steps go to the freeze path); grid floor fits 25 of 35 under the strict rule (RFC pcb-tq4 open, strict stays until the human answers); gate 2's condition holds on the draft run but counts only on the released suite; P0 not extended (ADR-0007 amendment 2); freeze pcb-6wn deferred until fr-keepout is frozen |
 | joint-search | queued | - | 0 | none | rip-up and route moves on a dev suite first; place moves after placement gate 1 |
 | predictor | queued | - | 0 | none | GPU check pcb-h0g deferred: torch not in pyproject.toml yet (human, run.sh) |
@@ -23,6 +23,10 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 ## History
 Newest first, one bullet each: "- <date> <cycle>: what happened" (opened, gain, plateau, gate, parked, reopened,
 retired).
+- 2026-10-10 20261010-005157-c1: Freerouting 2.5.0 check done (Referee, pcb-14j, e5, dev-v2 56 real boards): plain
+  2.5.0 is not better than plain 2.4.1 (mean T2 .8459 over 2 runs against .8726 in 1 run; no Gain rule met), so
+  fr-keepout's inner router stays 2.4.1. No line changes status: fr-keepout stays active with the freeze pending
+  on the fixes in progress (v20's verdict, v21).
 - 2026-10-09 20261009-232139-c1: first e5 noise floors (Referee, 3 A/A runs of champion v16, pcb-2mc step 3):
   dev-v2 real .005 (SE .001667, 56 boards), dev-v1 real .005 (SE 0, 7), dev-v1 synthetic .005 (SE .000648, 90).
   From here the plateau and park rules apply (program.md, Noise floor). No line changes status: fr-keepout is at
@@ -46,6 +50,31 @@ One short section per line: hypothesis, its gate 2 milestone, its record (gains 
 window), the small changes tried, and for a parked line its post-mortem and reopen condition.
 
 ### fr-keepout
+- REVIEW c20261010-005157: no version scored (v20's re-run job was still running at 01:20), so counted steps stay
+  0 of 11; builder steps 3, 3 pending (pcb-3yu step 1 counts at v21's Referee result).
+  Referee (pcb-14j closed; scoreboard/reports/2026-10-10-freerouting-2.5.0-e5.md; e5, dev-v2, 56 boards): plain FR
+  2.5.0 is NOT better than plain 2.4.1. Mean T2 .8459 (2 runs: .8458, .8461) against .8726 (1 run): -.0267 where
+  +.01 is needed, paired 95% [-.062, +.018]. Past max(.03, 3 x spread): 10 boards up, 24 down. Clean 5 and 5
+  against 10; shorts 0 against 15; T0 failures 0 against 1 (2.4.1's is the Horticulture error row, pcb-bmg); mean
+  T3 124.9 and 124.6 against 64.1. I recomputed the means, clean counts, shorts, censored rows and runtime sums
+  from the three baseline files: equal to the report. Not measured: a keepout version on 2.5.0, the synthetic
+  guard (no 2.5.0 run on dev-v1), why 2.5.0 uses 4.5 CPU s per wall s on a 1-thread spec. Lead for joint-search:
+  2.5.0 is up by .10 or more on 4 boards in both runs and has no shorts (inner router chosen per board).
+  Builder (pcb-3yu step 1, informational, no routing): the PLAN lead holds on the kept v20 NRC2016 board. The
+  evaluator's loop needs 69 rounds (cap 30) and deletes 259 of 952 copper items on 7 nets, all nets the fallback
+  touched; after round 0 it is track_dangling that keeps it going, one segment per round. Fallback copper against
+  Freerouting copper per item is NOT measured (no pre-fallback board is kept). The change (drop_named_own) deletes
+  the fallback's own copper that an error names, repeats, and at the deadline deletes all its copper on the nets
+  still named. Its "after" figures (0 rounds; T2 .8554 with 12 unconnected, v16 .594) come from an over-wide own
+  set that equals the evaluator's loop, so they say nothing about the real own set: step 2 does. Over the 56
+  dev-v2 logs of v20: the fallback added copper on 24 boards; errors rose on 11 (+139 in all), fell on none.
+  My reading of the diff, for step 2's spec: (a) time: v20 ends NRC2016 at 247 s of 300 s and the over-wide cleanup
+  took 39 s; where the batch loop stops on time, the cleanup still runs 2 DRCs (one before its deadline test, one
+  after) and then drops every own item on the named nets, so step 2 reports rounds, deleted, by_deadline and wall
+  time per board. How many of the 24 boards stop on time: not counted (my query over the 56 logs was refused).
+  (b) fallback.py now calls the evaluator's private functions (metrics._bad_uuids, _normalize_uuids, _write,
+  item_nets), so v21's output depends on the eval tree it runs with. (c) One segment per round against a cap of 30
+  is a property of the evaluator too (pcb-bmg); changing it is a release, the human's decision.
 - PLAN c20261010-005157: lead check of v20's error row on NRC2016_usb_sio, from the two candidate.log files: v20 and
   v16-aa1 are equal through legalize (3 passes; errors 122, 96, 62) and close in reroute ([0,34,7] against [0,34,9]:
   shorts, unconnected, errors). v20's only extra stage is the grid fallback (in v17 to v20, not in v16): 34
