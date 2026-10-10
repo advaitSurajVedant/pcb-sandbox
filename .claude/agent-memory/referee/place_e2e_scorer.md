@@ -1,10 +1,10 @@
 ---
 name: place-e2e-scorer
-description: End-to-end placement scorer (e6 draft) facts that are not in the code - pinned router trees via git archive in the sandbox, the clean-pass ceiling on place-v1, how rows read
+description: End-to-end placement scorer (e6 draft) facts that are not in the code - pinned router trees via git archive in the sandbox, the clean-pass ceiling on place-v1, how rows read, grid-packing floor limits, where to pin a foreground check
 metadata:
   type: project
 ---
-The end-to-end scorer (eval/e2e.py, eval/place_suite.py, pcb-n03 step 2a, 2026-10-09) is e6 draft: every number
+The end-to-end scorer (eval/e2e.py, eval/place_suite.py, pcb-n03 steps 2a-2b, 2026-10-09) is e6 draft: every number
 from it is informational until the human releases e6 with place-v1.
 
 - Pinned router in a foreground (sandboxed) run: `git worktree add` needs a writable .git, so it only works under
@@ -13,12 +13,26 @@ from it is informational until the human releases e6 with place-v1.
   the router's and the evaluator's (e5 line = 55827e7).
 - place-v1 clean-pass ceiling: the two Teensy-3.5-Breakout-Boaard references have courtyards_overlap between FIXED
   parts (T3 12 and 17 on the routed reference, 0 pairs with a free part). No placement can be clean there: at most
-  33 of 35 until the lead decides pcb-p73 (drop them, accept the ceiling, or change T3 by the e6 request).
+  33 of 35. pcb-p73 is closed with no scorer change (the ceiling is accepted); the row's t3_kinds
+  courtyards_overlap fixed_fixed / with_free split is how to show it.
 - Reading a row: P0 fail = T2 0.0 and T0 false, router not run. Router failure or time cap on a P0-pass board =
   T2 None (counted as 0 in mean T2, listed under router_failed / censored), never a pass.
 - A run id is tied to its source, commit, command, pin and manifest hash: a change needs a new id.
+- P0 is not extended for pads (ADR-0007 amendment 2): a through-hole part under a surface part on the other side
+  passes P0 and fails T1. The row's pad_conflicts shows it before routing; t1_kinds says pad_to_pad vs router
+  copper. T1 is metrics.count_shorts (net contacts), not a count of shorting_items: break it down by calling
+  count_shorts on subsets, never by re-counting violations.
+- pad_conflicts reads P0's DRC report, and P0's run forces only courtyards_overlap to error: a project that sets
+  clearance or shorting_items to ignore would hide them. Not checked across the suite.
+- Grid-packing floor (eval/grid_pack.py): the strict rule (reference order, cursor never goes back) failed my own
+  52 x 46 mm fixture (6 of 7; a 21 mm part last in order). A no-fit board is a P0 failure row, so the floor can be
+  mostly P0 failures: report the fit rate next to the floor's numbers. Loosening the rule is the lead's call.
 
-**Why:** step 2c and the hidden-test script reuse this; the ceiling changes how the headline must be reported.
+**Why:** step 2c and the hidden-test script reuse this; the ceiling and the fit rate change how the headline must
+be reported.
 **How to apply:** report the clean-pass rate with its ceiling next to it; rebuild nothing by hand in _trees (tree()
-verifies every file on each call). Related: [[place-p0-calibration]], [[pcbench-input-errors]],
-[[gpu-run-detached-eval]], [[bash-permission-check]].
+verifies every file on each call). Before pinning a foreground check, read the running job's cpus (its job file
+under runs/referee/) and sample both CPU groups with runs/referee/cpu_load.py: a PLAN note named the job's own
+cores once (2b), and load there goes into the noise floors. Say any such deviation in the bd note. Related:
+[[place-p0-calibration]], [[pcbench-input-errors]], [[gpu-run-detached-eval]], [[bash-permission-check]],
+[[kicad-cli-drc-quirks]].

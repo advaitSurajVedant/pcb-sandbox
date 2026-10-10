@@ -2,6 +2,9 @@
 
   human baseline (the reference placement, routed by the pinned inner router):
     uv run python -m eval.place_suite human-place-v1 --source reference --jobs 4 --cpus 8-15,24-31
+  grid packing (eval.grid_pack: the free parts in rows inside the outline, reference order; the floor). A board
+  whose rows do not fit is a P0 failure, counted in the summary, not skipped:
+    uv run python -m eval.place_suite grid-place-v1 --source grid --jobs 4 --cpus 8-15,24-31
   a candidate placer, run from a git archive of its commit:
     uv run python -m eval.place_suite placement@v1 --source placer --commit <sha> --jobs 4 --cpus 8-15,24-31 \
         --cmd "uv run python -m router.place.placer INPUT.kicad_pcb FIXED.json OUT.kicad_pcb --budget-s 300"
@@ -30,8 +33,9 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import e2e
+from . import e2e, grid_pack
 
+SOURCES = ("reference", "grid", "placer")
 ROOT = e2e.ROOT
 OUT = ROOT / "runs" / "eval"
 MANIFEST = ROOT / "data" / "manifests" / "place-v1.json"
@@ -92,6 +96,29 @@ def place(src: Path, work: Path, tree_dir: Path, template: list[str], cap_s: flo
     return {"status": status, "wall_s": round(wall, 3), "placed": out if status == "ok" else None}
 
 
+def grid_place(src: Path, work: Path, tree_dir=None, template=None, cap_s: float = grid_pack.CAP_S) -> dict:
+    """The grid-packing baseline (eval.grid_pack) on copies of the board's input and fixed.json; same result keys
+    as place(). Rows that do not fit give status "no fit: ..." and no board, which the row counts as a P0 failure.
+    The placed board gets the input's project files: the rules stay the input's."""
+    pdir = work / "place"
+    shutil.rmtree(pdir, ignore_errors=True)
+    pdir.mkdir(parents=True)
+    inp = e2e.copy_board(src / "input.kicad_pcb", pdir / "input.kicad_pcb")
+    shutil.copyfile(src / "fixed.json", pdir / "fixed.json")
+    r = grid_pack.pack(inp, pdir / "fixed.json", pdir / "placed.kicad_pcb", timeout=cap_s)
+    (pdir / "grid_pack.json").write_text(json.dumps({k: (str(v) if isinstance(v, Path) else v) for k, v in r.items()}))
+    status, det = r["status"], r["detail"]
+    if status == "ok":
+        for ext in e2e.PROJECT_EXTS:
+            if inp.with_suffix(ext).exists():
+                shutil.copyfile(inp.with_suffix(ext), r["placed"].with_suffix(ext))
+    elif status == "no fit":
+        status = f"no fit: {det.get('error')} ({det.get('placed')} of {det.get('free', '?')} free parts placed)"
+    elif status == "error":
+        status = f"error: {str(det.get('error'))[:150]}"
+    return {"status": status, "wall_s": r["wall_s"], "placed": r["placed"]}
+
+
 def sha256(path) -> str | None:
     p = Path(path)
     return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
@@ -105,11 +132,12 @@ def one_board(bid: str, cfg: dict, score_fn=None, place_fn=None) -> dict:
     if cfg["source"] == "reference":
         placed = src / "reference.kicad_pcb"
     else:
+        grid = cfg["source"] == "grid"
         tree_dir = Path(cfg["placer_tree"]) if cfg["placer_tree"] else None
-        pl = (place_fn or place)(src, work, tree_dir, cfg["cmd"], cfg["placer_cap_s"])
+        pl = (place_fn or (grid_place if grid else place))(src, work, tree_dir, cfg["cmd"], cfg["placer_cap_s"])
         placed = pl["placed"]
         row["placer"] = {"status": pl["status"], "wall_s": pl["wall_s"]}
-        void = None if placed else f"placer {pl['status']}"
+        void = None if placed else f"{'grid packing' if grid else 'placer'} {pl['status']}"
     try:
         row.update((score_fn or e2e.score)(src / "input.kicad_pcb", src / "fixed.json", placed, work,
                                            pin=cfg["pin"], void_reason=void))
@@ -130,6 +158,8 @@ def summarize(rows: list[dict]) -> dict:
             "T1_above_0": sum((x["T1_shorts"] or 0) > 0 for x in t),
             "mean_T2": round(sum((x["T2_legal_completion"] or 0.0) for x in t) / n, 6) if n else None,
             "clean": sum(bool(r["P0_ok"] and x["clean_pass"]) for r, x in zip(rows, t)),
+            # a placer (or the grid packing) that gave no board: these rows are P0 failures, counted above
+            "placer_failed": sorted(r["board"] for r in rows if r.get("placer") and r["placer"].get("status") != "ok"),
             "router_failed": sorted(r["board"] for r in rows if r["P0_ok"] and (r.get("router") or {}).get("status") != "ok"),
             "censored": sorted(r["board"] for r in rows if (r.get("router") or {}).get("status") == "timeout"),
             "scorer_errors": sorted(r["board"] for r in rows if r.get("scorer_error"))}
@@ -151,14 +181,18 @@ def run(run_id: str, source: str, manifest=MANIFEST, boards_root=BOARDS, commit:
         raise ValueError(f"boards not in {suite}: {unknown}")
     skipped = [b for b in ids if free.get(b) == 0]  # nothing to place
     ids = [b for b in ids if b not in skipped]
-    if source not in ("reference", "placer") or (source == "placer" and not (commit and cmd)):
-        raise ValueError("source is reference, or placer with a commit and a command")
+    if source not in SOURCES or (source == "placer" and not (commit and cmd)):
+        raise ValueError("source is reference, grid, or placer with a commit and a command")
+    if source != "placer":
+        commit = cmd = None
     pin = {**e2e.INNER_ROUTER, **(pin or {})}
     out = Path(out_root or OUT) / run_id / suite
     out.mkdir(parents=True, exist_ok=True)
     key = {"suite": suite, "manifest_sha256": sha256(manifest), "source": source, "commit": commit, "cmd": cmd,
            "placer_cap_s": placer_cap_s if source == "placer" else None,
            "inner_router": {k: pin[k] for k in e2e.PIN_KEYS}, "scorer": e2e.SCORER}
+    if source == "grid":  # the baseline's definition is part of the run's identity
+        key.update(placer_cap_s=placer_cap_s, grid=grid_pack.PARAMS)
     meta_p, rows_p = out / "meta.json", out / "rows.jsonl"
     if meta_p.exists():
         old = json.loads(meta_p.read_text())["key"]
@@ -209,7 +243,7 @@ def run(run_id: str, source: str, manifest=MANIFEST, boards_root=BOARDS, commit:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="End-to-end score over a placement suite (e6 draft, informational).")
     ap.add_argument("run_id", help="runs/eval/<run_id>/<suite>/")
-    ap.add_argument("--source", choices=("reference", "placer"), required=True)
+    ap.add_argument("--source", choices=SOURCES, required=True)
     ap.add_argument("--manifest", default=str(MANIFEST))
     ap.add_argument("--boards-root", default=str(BOARDS))
     ap.add_argument("--commit", help="placer source: the commit whose tree runs --cmd")
