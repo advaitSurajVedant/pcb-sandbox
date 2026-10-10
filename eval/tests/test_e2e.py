@@ -50,13 +50,12 @@ def fake_tiers(monkeypatch):
     return seen
 
 
-def test_pin_default_is_the_screening_router():
-    man = json.loads(place_suite.MANIFEST.read_text()) if place_suite.MANIFEST.exists() else None
+def test_pin_default_is_the_suite_pin():
+    man = json.loads(place_suite.MANIFEST.read_text())  # eval/suites/place-v1.json names the pin of its release
     p = e2e.INNER_ROUTER
-    assert (p["commit"], p["budget_s"], p["seed"]) == ("6263c98", 300.0, 0)
-    if man:  # data/ is the builder's; the manifest names the router the suite was screened with
-        assert man["screening_router"]["commit"] == p["commit"]
-        assert man["screening_router"]["budget_s_per_board"] == p["budget_s"]
+    assert (p["name"], p["commit"], p["eval_commit"], p["budget_s"], p["seed"]) == (
+        "fr-keepout v21", "f5d8428", "cce1b7c", 300.0, 0)
+    assert man["inner_router"] == {k: p[k] for k in ("name", "commit", "eval_commit", "budget_s", "seed")}
     assert e2e.pin()["name"] == p["name"] and e2e.pin("abc1234")["name"] == "router@abc1234"
     assert e2e.pin(budget_s=60, seed=3)["budget_s"] == 60.0 and e2e.pin(seed=3)["seed"] == 3
 
@@ -88,8 +87,8 @@ def test_p0_pass_routes_once_with_the_pin_and_returns_the_tiers(fx, fake_tiers, 
     assert row["P0_ok"] is True and row["P0_reasons"] == []
     assert len(router.calls) == 1
     pin = router.calls[0]["pin"]
-    assert (pin["commit"], pin["eval_commit"], pin["budget_s"], pin["seed"]) == ("6263c98", "55827e7", 300.0, 0)
-    assert row["inner_router"]["commit"] == "6263c98" and row["inner_router"]["budget_s"] == 300.0
+    assert (pin["commit"], pin["eval_commit"], pin["budget_s"], pin["seed"]) == ("f5d8428", "cce1b7c", 300.0, 0)
+    assert row["inner_router"]["commit"] == "f5d8428" and row["inner_router"]["budget_s"] == 300.0
     # T0..T5 come from metrics.tiers with the PLACED board as the router's input, the routed board and the wall time
     assert len(fake_tiers) == 1
     seen = fake_tiers[0]
@@ -126,8 +125,8 @@ def test_tree_holds_router_and_eval_of_their_commits(tmp_path):
     info = json.loads((d / ".tree.json").read_text())
     assert info["router_commit"].startswith(p["commit"]) and info["eval_commit"].startswith(p["eval_commit"])
     assert (d / "router" / "fr_keepout" / "__main__.py").is_file() and (d / "eval" / "metrics.py").is_file()
-    assert (d / "eval" / "VERSION").read_text().split()[0] == "e5" and (d / "tools" / "kicad-cli").is_file()
-    assert not (d / "router" / "place").exists()  # the main tree's newer router/ is not in it
+    assert (d / "eval" / "VERSION").read_text().split()[0] == "e6" and (d / "tools" / "kicad-cli").is_file()
+    assert not (d / "router" / "search").exists()  # the main tree's newer router/ is not in it
     assert e2e.tree(p["commit"], p["eval_commit"], root=tmp_path) == d  # reused, verified again
     (d / "router" / "fr_keepout" / "__main__.py").write_text("# edited\n")
     (d / "router" / "extra.py").write_text("x = 1\n")
@@ -182,7 +181,7 @@ def test_runner_reference_mode_resumes_and_skips_the_board_without_free_parts(fx
     a = place_suite.run("human", "reference", boards=["b1", "empty"], score_fn=s1, **kw)
     assert a["n"] == 1 and a["scored_now"] == 1 and a["skipped_no_free_part"] == ["empty"]
     assert [c["board"] for c in s1.calls] == ["b1"] and s1.calls[0]["placed"] == root / "b1" / "reference.kicad_pcb"
-    assert s1.calls[0]["pin"]["commit"] == "6263c98"
+    assert s1.calls[0]["pin"]["commit"] == "f5d8428"
     s2 = Scorer(t2=0.5)
     b = place_suite.run("human", "reference", score_fn=s2, **kw)
     assert sorted(c["board"] for c in s2.calls) == ["b2", "b3"]  # b1 has its row: not scored again

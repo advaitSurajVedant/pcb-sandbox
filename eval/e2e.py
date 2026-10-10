@@ -37,11 +37,12 @@ TREES = ROOT / "runs" / "eval" / "_trees"
 SCORER = "e6-draft"
 PROJECT_EXTS = (".kicad_pro", ".kicad_dru")
 BASE_PATHS = ("eval", "tools", "pyproject.toml", "uv.lock")
-# The pinned inner router: its default is here and nowhere else. fr-keepout v19 is the screening router of
-# data/manifests/place-v1.json; fr-keepout's frozen version replaces it at the suite's release. eval_commit is the
-# evaluator the router imports (eval.drc, eval.metrics, ...): the commit of the e5 line in eval/RELEASES.
+# The pinned inner router: its default is here and nowhere else. fr-keepout v21 (f5d8428) is the line's frozen
+# version and the pin of eval/suites/place-v1.json (eval/tests/test_place_v1.py keeps the two equal). eval_commit is
+# the evaluator the router imports (eval.drc, eval.metrics, ...): cce1b7c, the release commit of the e6 line in
+# eval/RELEASES, the evaluator v21 ran with in the suite's reference run (runs/eval/place-v1-reference-v21-e6).
 INNER_ROUTER = {
-    "name": "fr-keepout v19", "commit": "6263c98", "eval_commit": "55827e7", "budget_s": 300.0, "seed": 0,
+    "name": "fr-keepout v21", "commit": "f5d8428", "eval_commit": "cce1b7c", "budget_s": 300.0, "seed": 0,
     "command": ["uv", "run", "python", "-m", "router.fr_keepout", "{input}", "{output}", "{budget_s}", "{seed}"],
 }
 PIN_KEYS = ("name", "commit", "eval_commit", "budget_s", "seed", "command")

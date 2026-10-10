@@ -1,0 +1,24 @@
+{
+ "run_id": "2026-10-10-builder-pcb-9cz-01",
+ "role": "builder",
+ "task": "pcb-9cz",
+ "hypothesis": "the scorer's P0 check names what the 21 place-v1 candidate references fail on where KiCad reports no free-part courtyard overlap",
+ "commit": "HEAD plus scripts/p0_reference_split.py, p0_reference_table.py (no router/ or eval/ change)",
+ "config": {"check": "eval.placement.check(input, reference, fixed)", "cpus": "8-15,24-31", "routing": false},
+ "dataset": "runs/builder/pl: p0.jsonl pass false, cause overlap, p0_vs_drc kicad_free_overlaps 0 (21 boards)",
+ "seeds": [],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 30, "gpu_h": 0},
+ "outputs": [
+  "scripts/p0_reference_split.py",
+  "scripts/p0_reference_table.py",
+  "runs/builder/p0-ref-split/rows.jsonl",
+  "runs/builder/p0-ref-split/table.tsv"
+ ],
+ "informational_metrics": {
+  "boards": 21, "scorer_ok": 0, "all_pairs_class_d": 21, "class_c": 0, "with_fixed_part_in_pair": 12,
+  "area_ok_false": 0, "outside_board_reason": 3, "exceptions": 0, "mm2_range": [0.00213, 187.8656]
+ },
+ "outcome": "Every one of the 21 fails the scorer's check on pairs where at least one part has no courtyard (pad box); none fails on a courtyard-courtyard pair. Fixed parts' courtyard presence is read from the file (scorer's parts list holds free parts only).",
+ "status": "done"
+}

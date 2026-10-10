@@ -1,0 +1,41 @@
+---
+name: wait-plan-builder-measure
+description: In a wait PLAN before a suite release, find the builder's no-routing measurement by splitting the biggest filter of the suite manifest from the stored screen rows; field names and the jq join that passed
+metadata:
+  type: feedback
+---
+
+Before writing "builder: no task" a second time in a wait, open the suite manifest's .filter_counts, take the
+filter that removes the most candidates, and split it by kind from the builder's stored rows in the same PLAN.
+If the split leaves a class the stored rows cannot explain, that class is one no-line [measure] step that routes
+nothing (the scorer's own check on those boards), and its counts go into the release request as a fact.
+
+**Why:** At PLAN c20261010-150312 the place-v1 request was one cycle away with "at most 3 replacements" as the
+only pool fact. One jq showed the P0 screen fails 80 of 139 human placements, 72 by overlap, 21 of them where
+KiCad reports no free-part courtyard overlap. The human decides suite size at the release; that count was missing.
+
+**How to apply:**
+- place-v1: data/manifests/place-v1.json .candidates is a number (139), not a list. Per-candidate rows are in
+  runs/builder/pl/: p0.jsonl (140 rows: board, pass, fails, causes as kind names only, no pairs), p0_vs_drc.jsonl
+  (kicad_free_overlaps, kicad_overlaps_total), t0_canon.jsonl and route.jsonl (55 rows: only boards that passed
+  P0, so a P0-fail board has no routing row). scripts/place_v1_build.py lines 22-26 name the files.
+- Join two jsonl files by board in one jq: `jq -c -s 'group_by(.board) | map(add) | ...' a.jsonl b.jsonl`.
+- p0.jsonl is the builder's script, not the scorer (eval/placement.py check gives box_overlaps pairs with mm2):
+  the spec asks for the scorer's check and has a class "scorer says ok".
+- Classes over a check's output: read the check's emit condition (the `if` above the append) in the same PLAN.
+  My class c (a courtyard on both parts) could never occur: eval/placement.py:330 skips those pairs (KiCad's DRC
+  compares them), so the builder's "class c: 0" was no finding and the REVIEW had to say so. I had cited lines
+  337 and 384 from the docstring and not read 330. Split what the emitter does emit instead (here: one part
+  without a courtyard, 142 pairs, or both, 83 pairs).
+- The REVIEW of that step: one `jq -s` over rows.jsonl recomputes every count of the note (pairs sit under
+  .pairs[] with .pa and .pb: fixed, courtyard, source); a count that fits an older one (21 minus 3 = ADR-0007's
+  18) is the same number, not the same set.
+- A Referee material step that adds files no spec ordered (a rebuild script, a guard): not an incident inside
+  eval/; list them under Risks and make them an option of the request. Tests beside a live job, with no load from
+  me: the Referee's tools/q logs under runs/logs/<date>-<time>-python3-*.log hold the dot lines (count the items,
+  look for F or E).
+- A release step beside a live aa_runs job: the job takes from the main tree only eval/jobs/cpu_wrap.py and
+  scoreboard/tools/check_router_pin.py (aa_runs.py lines 13, 34, 113; suites run with cwd = the worktree), so
+  other eval/ edits are safe. Split material (suite file, frozen copy, pin, tests before and after) from the
+  request step: the request cites the suite file's hash, and one suite file with a per-board field serves both
+  of the human's options (keep or drop). See [[wait-cycle-tasks]] and [[plan-at-job-exit]].

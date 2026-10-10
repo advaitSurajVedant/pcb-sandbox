@@ -1,0 +1,997 @@
+{
+ "name": "place-v1",
+ "kind": "placement suite (docs/PCB_END_TO_END.md section 4); built by eval/make_place_v1.py",
+ "boards_root": "data/boards/placement",
+ "files": [
+  "input.kicad_pcb",
+  "input.kicad_pro",
+  "reference.kicad_pcb",
+  "reference.kicad_pro",
+  "fixed.json"
+ ],
+ "source_manifest": {
+  "path": "data/manifests/place-v1.json",
+  "sha256": "d8931d1c99548deb98cbb59f65ace1d5f8008f8c4f1a3e556ce6c3c95a854f9f"
+ },
+ "hashes": {
+  "path": "data/manifests/place-v1.SHA256SUMS",
+  "sha256": "c118491918fed39ef2009144c000f3a3a6f9dc1dde62ac2ab218930b278f1b7b"
+ },
+ "conversion": {
+  "frozen_copy": "eval/place_v1_make_input.py",
+  "frozen_copy_sha256": "4497a49f6f7ec71bcd00774f3496c9cf7b70516149d50dfcaa6b9148d6c0858a",
+  "source": "router/place/make_input.py",
+  "source_commit": "4e8428fff68d6096896ed0fce93cd8f1cb537dfa",
+  "source_sha256": "6c5e7f8af13d78dc7a3a3595493a49d610cc84da8ecbce86ad1bac2f3926f073"
+ },
+ "inner_router": {
+  "name": "fr-keepout v21",
+  "commit": "f5d8428",
+  "eval_commit": "cce1b7c",
+  "budget_s": 300.0,
+  "seed": 0
+ },
+ "reference_run": {
+  "id": "place-v1-reference-v21-e6",
+  "rows": "runs/eval/place-v1-reference-v21-e6/place-v1/rows.jsonl",
+  "rows_sha256": "c38c8d9231eb4c6e950e3b86cb7e62ebc727c4c5e51af03a6163e323c493121c",
+  "report": "scoreboard/reports/2026-10-10-place-v1-reference-v21-e6.md"
+ },
+ "keep_rule": "A board stays when its reference placement passes P0 and the pinned router gives T0 ok, T1 = 0 and T2 = 1 on it. A board that fails is run once more: failing both runs drops it, passing one of the two keeps it and lists it under one_of_two.",
+ "input_t3": "input_t3 = the error items of KiCad's DRC on the placed, unrouted reference board (p0_drc.json of the reference run): n, by kind, and by the parts an item touches: one_part (inside one footprint), fixed_parts (two or more footprints, all fixed), with_free (two or more footprints, at least one free: another placement can clear it), other (an item that is not a pad or a footprint). The P0 DRC runs with the board's own severities and only courtyards_overlap forced to error; the T3 tier uses eval.metrics.POLICY.",
+ "ids": [
+  "1-Wire-Wing-pcb_1-Wire_Wing",
+  "16x12-bits-I2C_I2C_Servo",
+  "74Logic_SA_ADC_SA-ADC",
+  "APC_AtariPunkConsole",
+  "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+  "Amiga-A1012-PCB_Amiga-A1012",
+  "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+  "AzizLight_AzizLight",
+  "Biscay_Blueeye_sipm-comp",
+  "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+  "HellScribe_HellScribe",
+  "IGN01A_IGN01A",
+  "Open-Source-Power-Supply_PowerSupply_PCB",
+  "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
+  "PWRmeter_PWMeter",
+  "Phased-Array-Microphone-using-FPGA_SateliteMicrophone",
+  "QRPCard_QRPCard",
+  "RX5808_diversityModule",
+  "SynthDrumTrigger_Synth_Drum_Trigger",
+  "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2",
+  "WordClock_v2.0_WordClock_v2",
+  "a123-battery-integration_BCM",
+  "basic_esp_board_basic_esp_board",
+  "boards_shift-register-demo-v2",
+  "boatcontrol_NonLatchingNO30A",
+  "cat-trainer_teensy_base_pcb",
+  "kitspace_aquarius",
+  "kitspace_led_driver",
+  "led_array_atmega8_led_array",
+  "motor-3xdrv8833-hw_ver1",
+  "one-shift-register_one-shift-register",
+  "ozinverter_ozinverterkicad",
+  "rgb-led_rgb-led-v2",
+  "two-daisy-chained-shift-registers_two-shift-registers"
+ ],
+ "dropped": [
+  {
+   "id": "anima_MotorDrive",
+   "repository": "https://github.com/LeStarch/anima",
+   "footprints": 62,
+   "free": 53,
+   "fixed": 9,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "7e0655ac4c0ab10b8c57eb20c20b15e82a3ae30fb74931a0e9097777e462c58c",
+    "input.kicad_pro": "56961528df4f219d82283732d9d99fb4e6cff1105598b7105b357f578df563d9",
+    "reference.kicad_pcb": "0e9789a8010064bcb0015e212e71448fde299567773b5f49e314df4f626d2e92",
+    "reference.kicad_pro": "56961528df4f219d82283732d9d99fb4e6cff1105598b7105b357f578df563d9",
+    "fixed.json": "950f5060b328690189f62ef0e53bd13f56844760f6327cca8cae662b0fc653fa"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   },
+   "tier": "T2",
+   "report": "scoreboard/reports/2026-10-10-place-v1-reference-v21-e6.md",
+   "reason": "the keep rule fails at T2 in 2 of 2 runs of the pinned router on the reference placement",
+   "runs": [
+    {
+     "run": "place-v1-reference-v21-e6",
+     "T2": 0.9921259842519685,
+     "required": 127,
+     "unconnected_legal": 1
+    },
+    {
+     "run": "place-v1-reference-v21-e6-rr",
+     "T2": 0.9921259842519685,
+     "required": 127,
+     "unconnected_legal": 1
+    }
+   ]
+  }
+ ],
+ "one_of_two": [],
+ "boards": [
+  {
+   "id": "1-Wire-Wing-pcb_1-Wire_Wing",
+   "repository": "https://github.com/j3270/1-Wire-Wing-pcb",
+   "footprints": 23,
+   "free": 18,
+   "fixed": 5,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "972f6874d51f053577854d63c59e932a90d6ce5e36419cd3d8cffcd0c080a809",
+    "input.kicad_pro": "1ffe3a5b88ca46b1dc44406d4fbfc3a5470a35bd6ee57f30600bffe62719fba6",
+    "reference.kicad_pcb": "4b344f80cb0e9e1132c9c62cf6e595fb3461130eaa66a09acbfb4d71fc695cd6",
+    "reference.kicad_pro": "1ffe3a5b88ca46b1dc44406d4fbfc3a5470a35bd6ee57f30600bffe62719fba6",
+    "fixed.json": "27a8002239a64babf8c852da6537a849199157c33fefb0cb0d17b918b5b3af61"
+   },
+   "input_t3": {
+    "n": 11,
+    "kinds": {
+     "solder_mask_bridge": 11
+    },
+    "parts": {
+     "one_part": 11,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "16x12-bits-I2C_I2C_Servo",
+   "repository": "https://github.com/cherault/16x12-bits-I2C",
+   "footprints": 55,
+   "free": 32,
+   "fixed": 23,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "1c06f98b497759c387a7ca9fc1ecf9bcea8bad75f071ff6e38c59185829670ac",
+    "input.kicad_pro": "12ab7a9186d469fd479ba7fcaa1e808c9ef053e2907df5ed606055bec2fcac67",
+    "reference.kicad_pcb": "9cdff29d5febdbe1a6391adf64d231615d516494bbb17958fa885a640fa6ad1f",
+    "reference.kicad_pro": "12ab7a9186d469fd479ba7fcaa1e808c9ef053e2907df5ed606055bec2fcac67",
+    "fixed.json": "cae34f8ed823496ff258b3cdc20e24a66d56e07a0171cbb7398275b7c7802579"
+   },
+   "input_t3": {
+    "n": 26,
+    "kinds": {
+     "solder_mask_bridge": 26
+    },
+    "parts": {
+     "one_part": 26,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "74Logic_SA_ADC_SA-ADC",
+   "repository": "https://github.com/schilkp/74Logic_SA_ADC",
+   "footprints": 191,
+   "free": 184,
+   "fixed": 7,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "dc8ddf08e2eba160b4ef2bd976bafabb059bbe2822416af11a385e8c38e486a8",
+    "input.kicad_pro": "2536ca26c40ab20d689ed27a7fbf38ec578cfd2ac54fabaf13b3a0a5db8e19ed",
+    "reference.kicad_pcb": "18665298b412ed64a2035180dc3a52ea7a6d39d6881a6f7ecfc70f75e4abd1f5",
+    "reference.kicad_pro": "2536ca26c40ab20d689ed27a7fbf38ec578cfd2ac54fabaf13b3a0a5db8e19ed",
+    "fixed.json": "8fba502ff6c54b75e102311a0c07e1a4b95bd368e497dcdbe27a2d9033c951ca"
+   },
+   "input_t3": {
+    "n": 96,
+    "kinds": {
+     "solder_mask_bridge": 96
+    },
+    "parts": {
+     "one_part": 96,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "APC_AtariPunkConsole",
+   "repository": "https://github.com/UEPro/APC",
+   "footprints": 30,
+   "free": 21,
+   "fixed": 9,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "b0b4ba3d52211ef7d83532f36ff29e8b3404ca9ff848305bbebcefc8653db0dc",
+    "input.kicad_pro": "94f39cae15e4b6f869faa719a09a8e65342959c0f216f182f07624c9746cb07a",
+    "reference.kicad_pcb": "a45fae6042b1f570f082f9790440c86ff784a31de2776c61274fc63815728683",
+    "reference.kicad_pro": "94f39cae15e4b6f869faa719a09a8e65342959c0f216f182f07624c9746cb07a",
+    "fixed.json": "a28704cfd2906a217defd497815eaa3c329a2eb5f0de62ed16d8b58863846da7"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+   "repository": "https://github.com/madworm/AVR-ISP_level-shifter",
+   "footprints": 27,
+   "free": 21,
+   "fixed": 6,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "4c17743e5689dadc1cd6b4af252fdf481d587fcd662da0503c3f5596b13e10e5",
+    "input.kicad_pro": "aaab62b41816b84fc0d0e4dfe4f7785095118d08f4e008dfb62f37c92fa94d51",
+    "reference.kicad_pcb": "7cee99d5504bfc42f58cb3045866f8e99a10eacdd52ec635f139995d107a5b4e",
+    "reference.kicad_pro": "aaab62b41816b84fc0d0e4dfe4f7785095118d08f4e008dfb62f37c92fa94d51",
+    "fixed.json": "d8be55ab3e0c40f2857bff3519ecbd35119c6551d6eef3c33cd83cad0759d36a"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "Amiga-A1012-PCB_Amiga-A1012",
+   "repository": "https://github.com/sgust/Amiga-A1012-PCB",
+   "footprints": 24,
+   "free": 16,
+   "fixed": 8,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "f662a5bbd8909b83d24e8c525e1defe2849b069044b4dd95e12b55d7d57d45fe",
+    "input.kicad_pro": "1c1363856c7dbc9da4532a0cecd278317283ba89eb07bec5905a806bc8ba8b01",
+    "reference.kicad_pcb": "46b8b423ff7abc4c651c3c5edc86d6cd6ed26538ac8822f57573679e70cec746",
+    "reference.kicad_pro": "1c1363856c7dbc9da4532a0cecd278317283ba89eb07bec5905a806bc8ba8b01",
+    "fixed.json": "ab96e85ce739ef03a681c54c817ceb4881e295c09df9dcfaa2f419cf772c0bdc"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+   "repository": "https://github.com/KaeptnBalu/Arduino_Lipo_Storage_Discharger",
+   "footprints": 42,
+   "free": 36,
+   "fixed": 6,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "7e167e5164760c443641ee0314fdea968e708ecb58bd6ab630b0a2ea433a1a67",
+    "input.kicad_pro": "10b1e07adef30ec7fb17895c0a35a4b6575219dafcd170f4593d966e4f5ce515",
+    "reference.kicad_pcb": "5a19de3f3eb057af5ced4d948472647ec94d426c5d85b35604ef76d699309406",
+    "reference.kicad_pro": "10b1e07adef30ec7fb17895c0a35a4b6575219dafcd170f4593d966e4f5ce515",
+    "fixed.json": "d77eb584e9379dce0823f35a0ed3679fccfe5d556a0360eb7a68092bd9054030"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "AzizLight_AzizLight",
+   "repository": "https://github.com/devttys0/AzizLight",
+   "footprints": 55,
+   "free": 53,
+   "fixed": 2,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "26f145ca14101938171f25287ca7424ba25e0f59812e3dd57fa611bc2e26fd07",
+    "input.kicad_pro": "abc8c6a82b8148c0b01e89939186b4e8e343d074f4d92ab9e66e591588afee13",
+    "reference.kicad_pcb": "58ec951c096760f7b9169bc4214ebf3211998232ab9b0a44693f17a3ece28e76",
+    "reference.kicad_pro": "abc8c6a82b8148c0b01e89939186b4e8e343d074f4d92ab9e66e591588afee13",
+    "fixed.json": "082de4311061302f2ba1c9424d69aff3fa6419439e11f2f53dfac49de5fa746d"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "Biscay_Blueeye_sipm-comp",
+   "repository": "https://github.com/team-impulse/Biscay_Blueeye",
+   "footprints": 57,
+   "free": 51,
+   "fixed": 6,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "3f57cb2ad3259a12f4294193235b6de907d3024658384490f61df8d8657834b4",
+    "input.kicad_pro": "e5d02923f35307c62010007966650e90e9952b17bb956287480dea58db412589",
+    "reference.kicad_pcb": "f128b8169e7eff0abd58c8409010c94524ae17883c456397bb67cfef63c77f36",
+    "reference.kicad_pro": "e5d02923f35307c62010007966650e90e9952b17bb956287480dea58db412589",
+    "fixed.json": "51d829b2366bff9523f34cd45a3689138be7d7fc2c689b2e2f829c2163c56a84"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+   "repository": "https://github.com/wickerbox/E202VAR-Natural-Radio-Receiver",
+   "footprints": 51,
+   "free": 42,
+   "fixed": 9,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "e264dc5e13070b46aa45b5ff0cddca30b4ba9d502e42bbfede96255bb52db5ca",
+    "input.kicad_pro": "170c59a68c53af7d36a0269e5273efc9e04140305f741e157bc68e9fae61027f",
+    "reference.kicad_pcb": "55e6b801cc4ab6e8be86f9aeaf3ce4eea8cc4f7412de219e3fa147a1d6e3ad3d",
+    "reference.kicad_pro": "170c59a68c53af7d36a0269e5273efc9e04140305f741e157bc68e9fae61027f",
+    "fixed.json": "ebd6fe5553e496580247e7d2779e7e34f3628ab10c819728ce7291adb36e82c0"
+   },
+   "input_t3": {
+    "n": 16,
+    "kinds": {
+     "malformed_courtyard": 16
+    },
+    "parts": {
+     "one_part": 16,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "HellScribe_HellScribe",
+   "repository": "https://github.com/devttys0/HellScribe",
+   "footprints": 51,
+   "free": 49,
+   "fixed": 2,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "095a9d0b407d05b98a4186d9321a720e03514f2dc4dc9ddf93c60172a6f8bfbe",
+    "input.kicad_pro": "d59cd9fc597d79fa9ff8d8119456375434252fcd206c36102f4932ac472b8b56",
+    "reference.kicad_pcb": "a042069ab0a6ff537aeb11265c361cfe6069de79c8e7ad85cc4abbb6fb7e97f7",
+    "reference.kicad_pro": "d59cd9fc597d79fa9ff8d8119456375434252fcd206c36102f4932ac472b8b56",
+    "fixed.json": "526debc9196994ca9c1a2135a716389a3e7b83ef8243a9146f2774b7d87c03e8"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "IGN01A_IGN01A",
+   "repository": "https://github.com/AstronomickaExpedice/IGN01A",
+   "footprints": 24,
+   "free": 20,
+   "fixed": 4,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "6e4c1a6ee8380b01f9126a44b7c5735098f12df29fded8a23aec0b330a82f25b",
+    "input.kicad_pro": "62e17780577be72c228928b0b5f2c5afcc89666c13a1e946f4fa6063f2ff72ea",
+    "reference.kicad_pcb": "4949b46b1381acac473f675266a4b408d473b32e1038b4bb755ba7b5e5949cc8",
+    "reference.kicad_pro": "62e17780577be72c228928b0b5f2c5afcc89666c13a1e946f4fa6063f2ff72ea",
+    "fixed.json": "da0ced6a2e8f69094334bbeea59c1ea12ab9fb21a8fb106ee4da7471919eb41a"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "Open-Source-Power-Supply_PowerSupply_PCB",
+   "repository": "https://github.com/Ardelean-Calin/Open-Source-Power-Supply",
+   "footprints": 50,
+   "free": 45,
+   "fixed": 5,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "959fd24119ffa3685ab8ea734b88f6f0d6fb8d360034c06040e899c04efc3a8d",
+    "input.kicad_pro": "36d887f19a14936c90d2e7e12e9f7c93f67cf960baeba84c3a4734701a1ecd9d",
+    "reference.kicad_pcb": "f3bfbd22d0e1efa001f5635d4a1bf27c80a33e5037b5b7e8c6a7e2fa4e50a6c2",
+    "reference.kicad_pro": "36d887f19a14936c90d2e7e12e9f7c93f67cf960baeba84c3a4734701a1ecd9d",
+    "fixed.json": "0939273689bec63c730326720d21114abd075b6dc351d72c3417ba2acbbee4c7"
+   },
+   "input_t3": {
+    "n": 12,
+    "kinds": {
+     "solder_mask_bridge": 12
+    },
+    "parts": {
+     "one_part": 12,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
+   "repository": "https://github.com/ohdsp/PSU-5V-6V-Dual9V",
+   "footprints": 103,
+   "free": 86,
+   "fixed": 17,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "222ccc19859955b2fe762413e27447fada2e2c39ff68bdf838f5c24c7b5e93cc",
+    "input.kicad_pro": "ef2b53631a286a76777505fb88b07f5398ef60e06c903f3f4486cd13a7bc349e",
+    "reference.kicad_pcb": "42b6c12b39109099d74fe0d142379055ae2fcfc6923bd26beb60782745060f13",
+    "reference.kicad_pro": "ef2b53631a286a76777505fb88b07f5398ef60e06c903f3f4486cd13a7bc349e",
+    "fixed.json": "2c577cf9a407ebdd94ee90c898ed334f32213401158882d7c7af7ab4b73b7037"
+   },
+   "input_t3": {
+    "n": 8,
+    "kinds": {
+     "solder_mask_bridge": 8
+    },
+    "parts": {
+     "one_part": 8,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "PWRmeter_PWMeter",
+   "repository": "https://github.com/F6ITU/PWRmeter",
+   "footprints": 20,
+   "free": 13,
+   "fixed": 7,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "7ec332dc3fcff3c47ddad5d14537f3b897d3000a8036e6d85d7c17fb63b2ea4a",
+    "input.kicad_pro": "34875b0096a580cbec6bc27321c61b7881c12d0c0080880693cf1835e2f7588c",
+    "reference.kicad_pcb": "e796caafae5fe2d1912ba1142ae93a7f00b533834722c72cd8989cfc557846ff",
+    "reference.kicad_pro": "34875b0096a580cbec6bc27321c61b7881c12d0c0080880693cf1835e2f7588c",
+    "fixed.json": "a11ab348bca77b9b5aeb32651eb6e41be1d99a99cf57e20c0436ff77f7c90e47"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "Phased-Array-Microphone-using-FPGA_SateliteMicrophone",
+   "repository": "https://github.com/LeastSignificantBit/Phased-Array-Microphone-using-FPGA",
+   "footprints": 21,
+   "free": 16,
+   "fixed": 5,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "4d83f2e5d1a2186f643b1ee36aef20ad738f61365b809a8cbb4355ecfdfa596a",
+    "input.kicad_pro": "39b35275d6e136c3d1f2e661775e84c41747ca5c281c56fcdc01e0315d7b841e",
+    "reference.kicad_pcb": "005487a5665ba7fdbe3fcfada605b1e4359881fff315c5e9b311a11de685108e",
+    "reference.kicad_pro": "39b35275d6e136c3d1f2e661775e84c41747ca5c281c56fcdc01e0315d7b841e",
+    "fixed.json": "757ad46d1f784d476aa47ea220f7e7cad7f2ca72fbd8bfd9a8f06efe2f4900d8"
+   },
+   "input_t3": {
+    "n": 12,
+    "kinds": {
+     "solder_mask_bridge": 12
+    },
+    "parts": {
+     "one_part": 12,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "QRPCard_QRPCard",
+   "repository": "https://github.com/devttys0/QRPCard",
+   "footprints": 33,
+   "free": 31,
+   "fixed": 2,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "f16522352eaf02385ada5a322e108714b2b640453f85b1829ee7f2157191fda4",
+    "input.kicad_pro": "18ce28007f4460b3e5e8dd2cf51524c22e3241ff2a3d8ed6bbaa802dff54876f",
+    "reference.kicad_pcb": "6c9c94e9a2b3fccccb2f68e8389009b5d757b7e442d8215bb37a4225bb33b10b",
+    "reference.kicad_pro": "18ce28007f4460b3e5e8dd2cf51524c22e3241ff2a3d8ed6bbaa802dff54876f",
+    "fixed.json": "efd4c8deb03ea8a9656b9ce569a704daf3cdfc3a6d2b5a9fbc10daf5e83cb7e9"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "RX5808_diversityModule",
+   "repository": "https://github.com/Virtex7/RX5808",
+   "footprints": 44,
+   "free": 42,
+   "fixed": 2,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "36d29bd3c6ce347510fd65e7f17ba604de2372a9d807b7e0842f82ca1990f7d7",
+    "input.kicad_pro": "2be15a40b5b398846a11cf6fb1f4620b2032d5bc8a8e72618cfb0c21c001dddf",
+    "reference.kicad_pcb": "5895af0dd6d97e38fb4d15f470510a8ba48f74bac5cc93089386359c64e3bff0",
+    "reference.kicad_pro": "2be15a40b5b398846a11cf6fb1f4620b2032d5bc8a8e72618cfb0c21c001dddf",
+    "fixed.json": "a39d602c9efba6ab71167e7cc763490d1825f62b2c22241beee6e3afbcc127db"
+   },
+   "input_t3": {
+    "n": 30,
+    "kinds": {
+     "solder_mask_bridge": 30
+    },
+    "parts": {
+     "one_part": 30,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "SynthDrumTrigger_Synth_Drum_Trigger",
+   "repository": "https://github.com/dqmcdonald/SynthDrumTrigger",
+   "footprints": 31,
+   "free": 26,
+   "fixed": 5,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "fd274b02a1ada7761860cd0eb3161d6a774fa0a2d22002096bf392843ca34cf7",
+    "input.kicad_pro": "b8f5fe2918c20e85ff6818d543dab2927c2a3488f11038dcf773fca5e0b9a419",
+    "reference.kicad_pcb": "f840a9109e1354ee17d0a7f81b955566bb4bbfab668bb4e1e5589dfef3ca7ac0",
+    "reference.kicad_pro": "b8f5fe2918c20e85ff6818d543dab2927c2a3488f11038dcf773fca5e0b9a419",
+    "fixed.json": "41bc835841c390e14130c91476b3eeceddca893ea1e37dd1558528c0be125379"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2",
+   "repository": "https://github.com/mjs513/Teensy-3.5-Breakout-Boaard",
+   "footprints": 42,
+   "free": 7,
+   "fixed": 35,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "e5ae373d32b60bcfbcde18e1fc852b34ed4dda12dca7bef6ee5524bf4f8e079a",
+    "input.kicad_pro": "70feb7bf8df4b29ffda09ce0c3b2ac79841c086d6d9a5f8ba1bc11496d9083ab",
+    "reference.kicad_pcb": "bd9ccf84c4a58f2f17742661bd8f82cb152fdc41b79d2726041a855b6c94b0c1",
+    "reference.kicad_pro": "70feb7bf8df4b29ffda09ce0c3b2ac79841c086d6d9a5f8ba1bc11496d9083ab",
+    "fixed.json": "760854951f708423e1efee45a56c25b48c97568de42836fcda6caefd4008c743"
+   },
+   "input_t3": {
+    "n": 17,
+    "kinds": {
+     "courtyards_overlap": 17
+    },
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 17,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "WordClock_v2.0_WordClock_v2",
+   "repository": "https://github.com/icchalmers/WordClock_v2.0",
+   "footprints": 25,
+   "free": 22,
+   "fixed": 3,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "cec4f9687e9896014216429d84b18fdbcffbb7b0788a2e5ced42b6597467c1f5",
+    "input.kicad_pro": "65469e6f420f87aa85916595bdf9cb49af1d8923830e2b2c2cff846a311f62e6",
+    "reference.kicad_pcb": "e9aeee9cbf9788b3290b5c8f466975ae2ece890a4d0e30459f5311262dda7600",
+    "reference.kicad_pro": "65469e6f420f87aa85916595bdf9cb49af1d8923830e2b2c2cff846a311f62e6",
+    "fixed.json": "dba901d024c267a4530a5341ab761a49c468bf0de4ea4b3acedb8626a542f4e5"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "a123-battery-integration_BCM",
+   "repository": "https://github.com/MITEVT/a123-battery-integration",
+   "footprints": 67,
+   "free": 56,
+   "fixed": 11,
+   "copper_layers": 4,
+   "sha256": {
+    "input.kicad_pcb": "e960fe7b178ec4524f1e9a9ccf0f3b18673341ccbd7da82ccc7de3dc8df7238d",
+    "input.kicad_pro": "ac63c6be8733765d7330172224f7ede25812779fb83608bd215fb3d8a58ca7f0",
+    "reference.kicad_pcb": "2f94dfe8046b52b2be2d8e2f8a28b390a2e2565969aa5f0f12994d1bd97a954e",
+    "reference.kicad_pro": "ac63c6be8733765d7330172224f7ede25812779fb83608bd215fb3d8a58ca7f0",
+    "fixed.json": "e8bd4c4e8aea31251400dbfdc6a7b7b01b2f0a70485086864bf215305118e696"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "basic_esp_board_basic_esp_board",
+   "repository": "https://github.com/wolfeidau/basic_esp_board",
+   "footprints": 27,
+   "free": 19,
+   "fixed": 8,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "471409b13e152b1de1df7b460ea322faa8633f7e6455c031b5e539919f771916",
+    "input.kicad_pro": "ce2be728f51ea968f87df786af599a2e3cb89bcb8e82338c34245faad8da334f",
+    "reference.kicad_pcb": "6841c811ac32254da456874bf88fbc03f63466f82cf6a24be00fffbf671c4f87",
+    "reference.kicad_pro": "ce2be728f51ea968f87df786af599a2e3cb89bcb8e82338c34245faad8da334f",
+    "fixed.json": "6133443bc45e59c778eb3a268067099b0337f0f350ecab9b23cd5309dcb2b4ae"
+   },
+   "input_t3": {
+    "n": 2,
+    "kinds": {
+     "malformed_courtyard": 2
+    },
+    "parts": {
+     "one_part": 2,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "boards_shift-register-demo-v2",
+   "repository": "https://github.com/OSHPark/boards",
+   "footprints": 36,
+   "free": 33,
+   "fixed": 3,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "5a70cff8d81a93b688bd21e392b0295d5eb8165e5d83d505940d8ca0be3c9d99",
+    "input.kicad_pro": "5ea96d9e54132b04013a311a6210a6e286ea736bf1d0b3bca8572f09f69cdefa",
+    "reference.kicad_pcb": "cd4466ee8827d4f86ccfe64419f345396c988ba7a96b511a3cac0f6e05b682bc",
+    "reference.kicad_pro": "5ea96d9e54132b04013a311a6210a6e286ea736bf1d0b3bca8572f09f69cdefa",
+    "fixed.json": "340b26cf3aa402a309a6e93b1abf354cc972bc1ac7a633067d4accc3a59d88bc"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "boatcontrol_NonLatchingNO30A",
+   "repository": "https://github.com/antevens/boatcontrol",
+   "footprints": 27,
+   "free": 16,
+   "fixed": 11,
+   "copper_layers": 4,
+   "sha256": {
+    "input.kicad_pcb": "15171be69def7fc6abf3140e8de4477fc10f64e49fd305b06c21c7a697a9e0ed",
+    "input.kicad_pro": "c12116b0805b25f061ec4d6d71f376de9aa5bd0642e6411eda1c026d65a32917",
+    "reference.kicad_pcb": "0c9ff4febb0bf6573ff8627ceeed4105a5754ba2dd5046d656af94d15090cf17",
+    "reference.kicad_pro": "c12116b0805b25f061ec4d6d71f376de9aa5bd0642e6411eda1c026d65a32917",
+    "fixed.json": "f4df8cab32182851548787b786d89a2e92ac6c4c4b456b216e7bca5965f247b0"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "cat-trainer_teensy_base_pcb",
+   "repository": "https://github.com/james481/cat-trainer",
+   "footprints": 28,
+   "free": 15,
+   "fixed": 13,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "0f45c5bff1034ee733336b119b3a4315beb81fbdbd650a758bc45bc9f0b7feb9",
+    "input.kicad_pro": "3ef1655a4dd4ee9daeebdf3a214ae4b41c69c96848750176ea73599889343400",
+    "reference.kicad_pcb": "c0d21d4a3c5a4e5588b4d924cb1d3048cfdb9e2e9997df82ab267c397be28c59",
+    "reference.kicad_pro": "3ef1655a4dd4ee9daeebdf3a214ae4b41c69c96848750176ea73599889343400",
+    "fixed.json": "c89ddff54ee4d6caeac8a0563cdd4dfad81310b8e46b6132a7dee42a8b149b79"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "kitspace_aquarius",
+   "repository": "https://github.com/LincolnUehara/Aquarius",
+   "footprints": 76,
+   "free": 70,
+   "fixed": 6,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "100d17a16048cc63a4599d854f77642710a7b2c9e07281d8732336a1d8364597",
+    "input.kicad_pro": "f521f5b0ea422ca76835be04f0c04611b1a3e72fa3451c0fabe1140ecbd3be92",
+    "reference.kicad_pcb": "4b72534b484cfeeda3f0921f2b7d7ac5cd3f8c6cce1b09722e0e0610d58a843a",
+    "reference.kicad_pro": "f521f5b0ea422ca76835be04f0c04611b1a3e72fa3451c0fabe1140ecbd3be92",
+    "fixed.json": "25f8f78df1378cd5e9ab37504469a4282567a5e19dec70b47f094bb9e772913c"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "kitspace_led_driver",
+   "repository": "https://github.com/eulerlab/open-visual-stimulator",
+   "footprints": 26,
+   "free": 19,
+   "fixed": 7,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "e9bbbda418bccf36486d1383fa32482c2c227328c5a331603b4fe184c40cfd22",
+    "input.kicad_pro": "262cf2a258eb20c9d75b407c08a8c6063c2cb2a676519bb7ee011cbe5abe7707",
+    "reference.kicad_pcb": "c8e5bb4cdcfb3f108c9a0a3ee9c284d84bcbfd48ccdf3c1efb1e731589028cc8",
+    "reference.kicad_pro": "262cf2a258eb20c9d75b407c08a8c6063c2cb2a676519bb7ee011cbe5abe7707",
+    "fixed.json": "5fc89f190b09a591ee05f5fdd342aa26e9e1793d327934d8368a379fead2351f"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "led_array_atmega8_led_array",
+   "repository": "https://github.com/jnduli/led_array_atmega8",
+   "footprints": 63,
+   "free": 61,
+   "fixed": 2,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "66e202afc115fc9c4aed8885f828507cd490bf1d866d7ce72d375febac15d314",
+    "input.kicad_pro": "10df25ed4395207d68e7ec10b228053c1c8fb04d022d259bcafeff7691a64a7d",
+    "reference.kicad_pcb": "1a78681a351f6afc00d19f2b9ab2de208bfbc806349dae0220dce801114915b8",
+    "reference.kicad_pro": "10df25ed4395207d68e7ec10b228053c1c8fb04d022d259bcafeff7691a64a7d",
+    "fixed.json": "992d5a5b01945ffd874f37b7f96bd52e8f8a0d71518416d5bcd8caf0f1015203"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "motor-3xdrv8833-hw_ver1",
+   "repository": "https://github.com/ledalert/motor-3xdrv8833-hw",
+   "footprints": 73,
+   "free": 59,
+   "fixed": 14,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "aff8277f1d42e4de64c558ffbbfe16f11bedfc58f207ec69e44b043e786a00ff",
+    "input.kicad_pro": "0b53c35025ea112f294f01380341bafe1627df83a795d31c98ef4d64fe916ad4",
+    "reference.kicad_pcb": "9ee27f7e6be951279a36b97a17bc70290af14d325a1d1fad2f01bbce89467b80",
+    "reference.kicad_pro": "0b53c35025ea112f294f01380341bafe1627df83a795d31c98ef4d64fe916ad4",
+    "fixed.json": "a45d608f0579f3e891e2b50b531befcc3e4ff57f2962c586b3503a186539c976"
+   },
+   "input_t3": {
+    "n": 4,
+    "kinds": {
+     "solder_mask_bridge": 4
+    },
+    "parts": {
+     "one_part": 4,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "one-shift-register_one-shift-register",
+   "repository": "https://github.com/MarginallyClever/one-shift-register",
+   "footprints": 25,
+   "free": 17,
+   "fixed": 8,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "38a5023b4f25481f4b7c206c911ae34335aa4321de4b032200c2bc4fe9e3732d",
+    "input.kicad_pro": "672512fe37f8fc0c6946eba1f986c00fcbf250a07cd930d08644dc0161929af4",
+    "reference.kicad_pcb": "61956a681ba682cb540bd49fb5aec99fc6f7a06f4716ffd3038d795f5284a0c8",
+    "reference.kicad_pro": "672512fe37f8fc0c6946eba1f986c00fcbf250a07cd930d08644dc0161929af4",
+    "fixed.json": "73d471a804cb5e918ee2260f02303f61506c7f0d3b746d9e4d434479851cc287"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "ozinverter_ozinverterkicad",
+   "repository": "https://github.com/jdevine82/ozinverter",
+   "footprints": 68,
+   "free": 60,
+   "fixed": 8,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "d80aa07e8f198e4e0b30c565083a947743ce416b4c8eb2a330b574671dbe9fb3",
+    "input.kicad_pro": "d7d93f9f1c3c3db56e1f4a228103522cd05c9eae6ff2e8cbbb74200346c05a05",
+    "reference.kicad_pcb": "5251592884d89d11d2f5c562a53372e34b1f63fb199184d0cb64d0e5ee2f35c6",
+    "reference.kicad_pro": "d7d93f9f1c3c3db56e1f4a228103522cd05c9eae6ff2e8cbbb74200346c05a05",
+    "fixed.json": "038365720ef3f0c2433152568cd2abe13f44e6552dc5027ade367d0a117602c0"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "rgb-led_rgb-led-v2",
+   "repository": "https://github.com/coredump-ch/rgb-led",
+   "footprints": 22,
+   "free": 14,
+   "fixed": 8,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "de3487d39dbef50b96c9ee56b081973ae8f3c0bc49d60cd1dd2cae7a9e8ce706",
+    "input.kicad_pro": "8faf832c7883238fe8497c4fd59c383cccee9069b94207c8f041967620f02129",
+    "reference.kicad_pcb": "a07e060562ce2c9abc596f5e5efa812b1a4e965729ca389debdd4b03cf3074a2",
+    "reference.kicad_pro": "8faf832c7883238fe8497c4fd59c383cccee9069b94207c8f041967620f02129",
+    "fixed.json": "2622a96c857090a8e305f4210ac6ac5114156dc7e98dc9ca0aa66a85c8d75dec"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  },
+  {
+   "id": "two-daisy-chained-shift-registers_two-shift-registers",
+   "repository": "https://github.com/MarginallyClever/two-daisy-chained-shift-registers",
+   "footprints": 42,
+   "free": 34,
+   "fixed": 8,
+   "copper_layers": 2,
+   "sha256": {
+    "input.kicad_pcb": "3778e7f95bea67d8872742c27bcbe06f513464f7705879f5d9e11d9bcebc106c",
+    "input.kicad_pro": "2dbe912678e064306d07c3f2d4baee212551024ace2a17bfc12a7d28a9d2512a",
+    "reference.kicad_pcb": "6d066f12f5b96af471520ca3b32d389b58770582a1e4729c805c9001928736be",
+    "reference.kicad_pro": "2dbe912678e064306d07c3f2d4baee212551024ace2a17bfc12a7d28a9d2512a",
+    "fixed.json": "5eadddf0dc6fabcb30bb59512c6882b9268dc25c257771e2ed772c6d76b58915"
+   },
+   "input_t3": {
+    "n": 0,
+    "kinds": {},
+    "parts": {
+     "one_part": 0,
+     "fixed_parts": 0,
+     "with_free": 0,
+     "other": 0
+    }
+   }
+  }
+ ]
+}

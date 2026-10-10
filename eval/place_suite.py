@@ -10,7 +10,8 @@
         --cmd "uv run python -m router.place.placer INPUT.kicad_pcb FIXED.json OUT.kicad_pcb --budget-s 300"
 
 Boards: <root>/<id>/{input.kicad_pcb, input.kicad_pro, fixed.json, reference.kicad_pcb, reference.kicad_pro}, ids
-from the manifest (default data/manifests/place-v1.json, root data/boards/placement). A board with no free part is
+from the suite file (default eval/suites/place-v1.json: its kept boards; root data/boards/placement); a board file
+whose sha256 is not the suite file's stops the run before any board is scored. A board with no free part is
 skipped and listed. Placer source: INPUT.kicad_pcb, FIXED.json and OUT.kicad_pcb in --cmd are replaced by copies in
 the board's work directory; the command runs in the tree of --commit (eval.e2e.tree) under a wall cap; a placer
 that exits non-zero, hits the cap or writes no board is a P0 failure.
@@ -38,7 +39,7 @@ from . import e2e, grid_pack
 SOURCES = ("reference", "grid", "placer")
 ROOT = e2e.ROOT
 OUT = ROOT / "runs" / "eval"
-MANIFEST = ROOT / "data" / "manifests" / "place-v1.json"
+MANIFEST = ROOT / "eval" / "suites" / "place-v1.json"  # built by eval.make_place_v1 from data/manifests/
 BOARDS = ROOT / "data" / "boards" / "placement"
 PLACER_CAP_S = 300.0  # docs/PCB_END_TO_END.md section 2: a placer followed by the router gets 300 s each
 TOKENS = {"INPUT.kicad_pcb": "input", "FIXED.json": "fixed", "OUT.kicad_pcb": "output",
@@ -124,6 +125,13 @@ def sha256(path) -> str | None:
     return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
 
 
+def changed_files(man: dict, boards_root, ids) -> list[str]:
+    """Files of the given boards whose sha256 is not the suite file's (boards[].sha256); [] when it names none."""
+    want = {b["id"]: b.get("sha256") or {} for b in man.get("boards", [])}
+    return sorted(f"{bid}/{name}" for bid in ids for name, h in want.get(bid, {}).items()
+                  if sha256(Path(boards_root) / bid / name) != h)
+
+
 def one_board(bid: str, cfg: dict, score_fn=None, place_fn=None) -> dict:
     src, work = Path(cfg["boards_root"]) / bid, Path(cfg["out"]) / bid
     work.mkdir(parents=True, exist_ok=True)
@@ -181,6 +189,9 @@ def run(run_id: str, source: str, manifest=MANIFEST, boards_root=BOARDS, commit:
         raise ValueError(f"boards not in {suite}: {unknown}")
     skipped = [b for b in ids if free.get(b) == 0]  # nothing to place
     ids = [b for b in ids if b not in skipped]
+    bad = changed_files(man, boards_root, ids)
+    if bad:
+        raise ValueError(f"{suite}: {len(bad)} board files differ from the suite file's sha256, e.g. {bad[:3]}")
     if source not in SOURCES or (source == "placer" and not (commit and cmd)):
         raise ValueError("source is reference, grid, or placer with a commit and a command")
     if source != "placer":
