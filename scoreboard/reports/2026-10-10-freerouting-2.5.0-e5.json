@@ -1,0 +1,2897 @@
+{
+ "id": "freerouting-2.5.0-e5-dev-v2",
+ "date": "2026-10-10",
+ "task": "pcb-14j step 2",
+ "kind": "reference baseline check: no candidate, no line_gain, no promotion, no hidden-test run",
+ "release": "e5",
+ "release_commit": "55827e7c5a1ec6ad484924bf3d3d7446adfb963f",
+ "suite": "dev-v2",
+ "new": {
+  "baseline": "freerouting-2.5.0",
+  "runs": [
+   {
+    "run": 1,
+    "id": "freerouting-2.5.0-e5-r1",
+    "summary": "runs/eval/freerouting-2.5.0-e5-r1/dev-v2/summary.json",
+    "summary_sha256": "1c4ff6f68969f98be0dacb0de52f3b0fcb2d8eefa433a839799e4e0356dda457",
+    "job_record": "runs/referee/e5-aa/job3-record.json",
+    "router_commit": "55827e7",
+    "started": "2026-10-09T23:33:23",
+    "finished": "2026-10-10T00:11:10",
+    "wall_s": 2267.4,
+    "cpu_s": 8248.4,
+    "load_start": [
+     0.6,
+     0.63,
+     1.72
+    ],
+    "load_end": [
+     2.37,
+     3.69,
+     4.57
+    ],
+    "affinity": [
+     "0-7,16-23"
+    ],
+    "canary_gate": {
+     "total": 20,
+     "flagged": 20,
+     "false_positives": []
+    },
+    "aggregate": {
+     "n": 56,
+     "clean_pass_rate": 0.08928571428571429,
+     "mean_T2": 0.8457956536180626,
+     "total_T1": 0.0,
+     "T1_unmeasured": 0,
+     "T0_failures": 0,
+     "mean_T3": 124.85714285714286,
+     "T3_unmeasured": 0,
+     "median_wl_ratio": 1.163165,
+     "total_vias": 2263.0
+    }
+   },
+   {
+    "run": 2,
+    "id": "freerouting-2.5.0-e5-r2",
+    "summary": "runs/eval/freerouting-2.5.0-e5-r2/dev-v2/summary.json",
+    "summary_sha256": "632aed402ab41e850a3f7d9731874558e78f65bf20d0638600df79a0ee497e50",
+    "job_record": "runs/referee/e5-aa/job3-record.json",
+    "router_commit": "55827e7",
+    "started": "2026-10-10T00:11:10",
+    "finished": "2026-10-10T00:48:38",
+    "wall_s": 2247.4,
+    "cpu_s": 8231.2,
+    "load_start": [
+     2.37,
+     3.69,
+     4.57
+    ],
+    "load_end": [
+     2.63,
+     3.56,
+     4.05
+    ],
+    "affinity": [
+     "0-7,16-23"
+    ],
+    "canary_gate": {
+     "total": 20,
+     "flagged": 20,
+     "false_positives": []
+    },
+    "aggregate": {
+     "n": 56,
+     "clean_pass_rate": 0.08928571428571429,
+     "mean_T2": 0.8460578302668624,
+     "total_T1": 0.0,
+     "T1_unmeasured": 0,
+     "T0_failures": 0,
+     "mean_T3": 124.625,
+     "T3_unmeasured": 0,
+     "median_wl_ratio": 1.163165,
+     "total_vias": 2276.0
+    }
+   }
+  ],
+  "published_as": [
+   "scoreboard/baselines/freerouting-2.5.0-e5-r1-dev-v2.json",
+   "scoreboard/baselines/freerouting-2.5.0-e5-r2-dev-v2.json"
+  ],
+  "boards_where_freerouting_printed_v2.5.0": [
+   56,
+   56
+  ]
+ },
+ "old": {
+  "baseline": "freerouting-2.4.1",
+  "run": "freerouting-2.4.1-e5-aa1",
+  "n_runs": 1,
+  "published_as": "scoreboard/baselines/freerouting-2.4.1-e5-dev-v2.json"
+ },
+ "verdict": {
+  "better_on_real_boards": "no",
+  "rule": "no Gain rule met",
+  "synthetic_guard": "not measured (no synthetic boards in dev-v2, no 2.5.0 run on dev-v1)"
+ },
+ "rules": {
+  "gain": false,
+  "rule": "no Gain rule met",
+  "rules_met": [],
+  "veto": false,
+  "old_mean_T2": 0.872601,
+  "new_mean_T2": 0.845927,
+  "mean_diff": -0.026674,
+  "needed": 0.01,
+  "noise_floor": 0.005,
+  "rule1": false,
+  "rule2": false,
+  "rule3": false,
+  "wins": [
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "pcbench__NRC2016_usb_sio",
+   "pcbench__deskbot_breakout",
+   "pcbench__esp-leipa_esp-12",
+   "pcbench__kitspace_120-channel-test-board",
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+   "pcbench__mechkeys_isp",
+   "pcbench__prog-cc-100mA_prog-cc-100mA",
+   "pcbench__rotorcontrol_nanomount",
+   "pcbench__wavegen_waveform-generator"
+  ],
+  "losses": [
+   "pcbench__4_digit_hex_display_4_digit_display",
+   "pcbench__ESPLux_Board",
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+   "pcbench__RASPMINI_RASPmini",
+   "pcbench__ThinkerShield_ThinkerShield",
+   "pcbench__Thremal-Printer_thermal_printer",
+   "pcbench__badge2016_Badge_init",
+   "pcbench__f.60_keyboard",
+   "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+   "pcbench__karabas-nano_karabas-nano-revB",
+   "pcbench__kitspace_Control_20Board",
+   "pcbench__kitspace_PIS",
+   "pcbench__kitspace_flypi",
+   "pcbench__kitspace_trans_switch_volt_amp",
+   "pcbench__kitspace_tt_nano_HAT_b1",
+   "pcbench__makerspace-emonth_load_box",
+   "pcbench__mechkeys_lfk78-jtag",
+   "pcbench__mppt-2420-hc_mppt-2420-hc",
+   "pcbench__nRF24breakoutBoard_nRF24-breakout",
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+   "pcbench__pwm-2420-lus_pwm-2420-lus",
+   "pcbench__srambo_1_srambo_1",
+   "pcbench__tiny-8088_Computer"
+  ],
+  "newly_clean_both_runs": [
+   "pcbench__rotorcontrol_nanomount"
+  ],
+  "clean_in_one_run_only": [],
+  "became_unclean": [
+   "pcbench__AmpOne_dev-AmpOne",
+   "pcbench__Thremal-Printer_thermal_printer",
+   "pcbench__f.60_keyboard",
+   "pcbench__kitspace_led_driver",
+   "pcbench__kitspace_trans_switch_volt_amp",
+   "pcbench__mechkeys_lfk78-jtag"
+  ],
+  "up_0.10_both_runs": [
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "pcbench__kitspace_dropbot-front-panel",
+   "pcbench__prog-cc-100mA_prog-cc-100mA",
+   "pcbench__rotorcontrol_nanomount"
+  ],
+  "new_T0_failures": [],
+  "fixed_T0_failures": [
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4"
+  ],
+  "new_T1_failures": []
+ },
+ "aggregates": {
+  "new_run_mean_T2": [
+   0.845796,
+   0.846058
+  ],
+  "bootstrap": {
+   "n": 56,
+   "mean": -0.026674392857142855,
+   "lo": -0.062111625000000004,
+   "hi": 0.018378214285714286
+  },
+  "old_clean": 10,
+  "new_clean_by_run": [
+   5,
+   5
+  ],
+  "old_T0_failures": 1,
+  "new_T0_failures_by_run": [
+   0,
+   0
+  ],
+  "new_T0_failure_boards_by_run": [
+   [],
+   []
+  ],
+  "old_T1_total": 15,
+  "new_T1_total_by_run": [
+   0,
+   0
+  ],
+  "old_boards_with_shorts": [
+   "pcbench__Aleste-520EX_aleste",
+   "pcbench__tiny-8088_Computer"
+  ],
+  "new_boards_with_shorts_by_run": [
+   [],
+   []
+  ],
+  "old_mean_T3": 64.145455,
+  "new_mean_T3_by_run": [
+   124.857143,
+   124.625
+  ],
+  "old_drc_capped": 13,
+  "new_drc_capped_by_run": [
+   14,
+   14
+  ],
+  "old_t3_lower_bound": 4,
+  "new_t3_lower_bound_by_run": [
+   4,
+   4
+  ],
+  "new_t12_capped_by_run": [
+   [],
+   []
+  ],
+  "error_boards": [
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4"
+  ],
+  "arith_old_mean_T2": 0.888467,
+  "arith_new_mean_T2": 0.844759,
+  "arith_diff": -0.043708,
+  "arith_bootstrap": {
+   "n": 55,
+   "mean": -0.04370810909090909,
+   "lo": -0.06749627272727272,
+   "hi": -0.020214
+  },
+  "v16_bar_mean_T2": 0.930225,
+  "v16_bar_T1_worst_of_3_total": 0
+ },
+ "r1_vs_r2": {
+  "boards_differing": 1,
+  "over_threshold": [],
+  "differing": [
+   {
+    "board": "pcbench__karabas-nano_karabas-nano-revB",
+    "r1": 0.66721,
+    "r2": 0.681892,
+    "threshold": 0.03
+   }
+  ],
+  "clean_flips": []
+ },
+ "errors": {
+  "old": {
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4": "DRCError: legal-completion pruning did not converge"
+  },
+  "new_by_run": [
+   {},
+   {}
+  ]
+ },
+ "horticulture": {
+  "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+  "old_T2": 0.0,
+  "new_T2": 0.91018,
+  "new_T2_by_run": [
+   0.91018,
+   0.91018
+  ],
+  "diff": 0.91018,
+  "v16_spread": 0.0,
+  "threshold": 0.03,
+  "old_clean": false,
+  "new_clean_runs": 0,
+  "new_runs": 2,
+  "old_T0_ok": false,
+  "new_T0_ok_by_run": [
+   true,
+   true
+  ],
+  "old_T1": null,
+  "new_T1_by_run": [
+   0.0,
+   0.0
+  ],
+  "old_T3": null,
+  "new_T3_by_run": [
+   256.0,
+   256.0
+  ],
+  "old_error": "DRCError: legal-completion pruning did not converge",
+  "new_error_by_run": [
+   null,
+   null
+  ],
+  "old_runtime_s": 206.308,
+  "new_runtime_s_by_run": [
+   14.853,
+   14.489
+  ],
+  "r1_minus_r2": 0.0,
+  "new_unrouted_by_run": [
+   0,
+   0
+  ]
+ },
+ "time": {
+  "budget_s": 300,
+  "old": {
+   "run": "freerouting-2.4.1-e5-aa1",
+   "sum_runtime_s": 2430.4,
+   "sum_cpu_s": 3502.5,
+   "at_or_over_budget": [],
+   "freerouting_exit_counts": {
+    "ok": 56
+   },
+   "rows_at_freerouting_job_timeout": 6,
+   "max_runtime_s": 208.388
+  },
+  "new": [
+   {
+    "run": "freerouting-2.5.0-e5-r1",
+    "sum_runtime_s": 1717.5,
+    "sum_cpu_s": 7810.1,
+    "at_or_over_budget": [],
+    "freerouting_exit_counts": {
+     "ok": 56
+    },
+    "rows_at_freerouting_job_timeout": 4,
+    "max_runtime_s": 207.538
+   },
+   {
+    "run": "freerouting-2.5.0-e5-r2",
+    "sum_runtime_s": 1706.8,
+    "sum_cpu_s": 7801.7,
+    "at_or_over_budget": [],
+    "freerouting_exit_counts": {
+     "ok": 56
+    },
+    "rows_at_freerouting_job_timeout": 4,
+    "max_runtime_s": 207.255
+   }
+  ],
+  "job_wall_s": [
+   2267.4,
+   2247.4
+  ],
+  "old_job_wall_s": 2974.9
+ },
+ "reading": "Referee reading (written after the numbers; the decision is the lead's). The Freerouting 2.5.0 check says no switch: on dev-v2 plain 2.5.0 does not meet program.md's condition \"better under KiCad DRC\". It completes less legal copper on 24 boards and more on 10. Its mean deficit is understated by the Horticulture board, where 2.4.1's 0 is an evaluator error row (pcb-bmg) and not a routing result: without that board the difference is -0.04371 with a paired 95% interval of [-0.06750, -0.02021] (arithmetic only), while with it the interval includes 0. 6 boards that 2.4.1 routes clean are not clean on 2.5.0 and 1 becomes clean; mean KiCad DRC errors per board (T3, a lower bound on capped boards) are 124.9 and 124.6 against 64.1. What 2.5.0 does better: no shorts (2.4.1 has 15, on Aleste-520EX and tiny-8088; on tiny-8088 2.5.0's T2 is 0.158 lower), no error row, 4 boards up by 0.10 or more in both runs (one of them the Horticulture board), and about 30 percent less wall time (board runtimes sum to 1717 s and 1707 s against 2430 s) at 2.2 times the CPU (7810 s against 3502 s: 4.5 CPU seconds per wall second against 1.4, although both specs ask for 1 thread; the cause was not looked into). Rule 2 fails twice (1 newly clean board where 2 are needed, 6 boards that lose clean status), rule 3 on the 24 losses. The two 2.5.0 runs agree almost exactly, so the load overlap of caveat (a) does not touch the result. Inner router: these numbers are about plain Freerouting and give no reason to move fr-keepout to 2.5.0; a keepout version on 2.5.0 was not measured. For scale, the champion bar (fr-keepout v16, inner router 2.4.1) has mean T2 0.93022 and 0 shorts (worst of its 3 runs, summed over the boards) on the same 56 boards. Trying 2.5.0 inside the line would be a new fr-keepout version.",
+ "boards": [
+  {
+   "board": "pcbench__4_digit_hex_display_4_digit_display",
+   "old_T2": 0.731481,
+   "new_T2": 0.592593,
+   "new_T2_by_run": [
+    0.592593,
+    0.592593
+   ],
+   "diff": -0.138889,
+   "v16_spread": 0.018519,
+   "threshold": 0.055557,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 73.0,
+   "new_T3_by_run": [
+    273.0,
+    273.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 40.339,
+   "new_runtime_s_by_run": [
+    13.85,
+    13.81
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__74Logic_SA_ADC_SA-ADC",
+   "old_T2": 1.0,
+   "new_T2": 0.986607,
+   "new_T2_by_run": [
+    0.986607,
+    0.986607
+   ],
+   "diff": -0.013393,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 96.0,
+   "new_T3_by_run": [
+    141.0,
+    141.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 208.388,
+   "new_runtime_s_by_run": [
+    207.538,
+    207.255
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+   "old_T2": 1.0,
+   "new_T2": 0.988506,
+   "new_T2_by_run": [
+    0.988506,
+    0.988506
+   ],
+   "diff": -0.011494,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 3.0,
+   "new_T3_by_run": [
+    7.0,
+    7.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 5.725,
+   "new_runtime_s_by_run": [
+    5.172,
+    5.273
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__Aleste-520EX_aleste",
+   "old_T2": 0.587871,
+   "new_T2": 0.592203,
+   "new_T2_by_run": [
+    0.592203,
+    0.592203
+   ],
+   "diff": 0.004332,
+   "v16_spread": 0.000715,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 4.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 87.0,
+   "new_T3_by_run": [
+    77.0,
+    77.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 207.111,
+   "new_runtime_s_by_run": [
+    206.714,
+    206.646
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    680,
+    680
+   ]
+  },
+  {
+   "board": "pcbench__AmpOne_dev-AmpOne",
+   "old_T2": 1.0,
+   "new_T2": 0.996885,
+   "new_T2_by_run": [
+    0.996885,
+    0.996885
+   ],
+   "diff": -0.003115,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": true,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 0.0,
+   "new_T3_by_run": [
+    3.0,
+    3.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 25.263,
+   "new_runtime_s_by_run": [
+    12.79,
+    12.537
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+   "old_T2": 1.0,
+   "new_T2": 1.0,
+   "new_T2_by_run": [
+    1.0,
+    1.0
+   ],
+   "diff": 0.0,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 16.0,
+   "new_T3_by_run": [
+    16.0,
+    16.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 4.22,
+   "new_runtime_s_by_run": [
+    4.271,
+    4.422
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__ESPLux_Board",
+   "old_T2": 0.925926,
+   "new_T2": 0.796296,
+   "new_T2_by_run": [
+    0.796296,
+    0.796296
+   ],
+   "diff": -0.12963,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 16.0,
+   "new_T3_by_run": [
+    48.0,
+    48.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 6.727,
+   "new_runtime_s_by_run": [
+    7.134,
+    7.355
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "old_T2": 0.0,
+   "new_T2": 0.91018,
+   "new_T2_by_run": [
+    0.91018,
+    0.91018
+   ],
+   "diff": 0.91018,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": false,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": null,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": null,
+   "new_T3_by_run": [
+    256.0,
+    256.0
+   ],
+   "old_error": "DRCError: legal-completion pruning did not converge",
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 206.308,
+   "new_runtime_s_by_run": [
+    14.853,
+    14.489
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__NRC2016_usb_sio",
+   "old_T2": 0.493976,
+   "new_T2": 0.554217,
+   "new_T2_by_run": [
+    0.554217,
+    0.554217
+   ],
+   "diff": 0.060241,
+   "v16_spread": 0.006956,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 164.0,
+   "new_T3_by_run": [
+    144.0,
+    144.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 24.31,
+   "new_runtime_s_by_run": [
+    9.999,
+    10.033
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+   "old_T2": 1.0,
+   "new_T2": 1.0,
+   "new_T2_by_run": [
+    1.0,
+    1.0
+   ],
+   "diff": 0.0,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": true,
+   "new_clean_runs": 2,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 0.0,
+   "new_T3_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.22,
+   "new_runtime_s_by_run": [
+    3.069,
+    3.068
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__NiMH-Charger_NiMH_Charger",
+   "old_T2": 1.0,
+   "new_T2": 1.0,
+   "new_T2_by_run": [
+    1.0,
+    1.0
+   ],
+   "diff": 0.0,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 2.0,
+   "new_T3_by_run": [
+    2.0,
+    2.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.723,
+   "new_runtime_s_by_run": [
+    3.87,
+    3.822
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "old_T2": 0.840314,
+   "new_T2": 0.856021,
+   "new_T2_by_run": [
+    0.856021,
+    0.856021
+   ],
+   "diff": 0.015707,
+   "v16_spread": 0.001511,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 289.0,
+   "new_T3_by_run": [
+    298.0,
+    298.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 79.774,
+   "new_runtime_s_by_run": [
+    49.334,
+    50.068
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+   "old_T2": 0.927978,
+   "new_T2": 0.819945,
+   "new_T2_by_run": [
+    0.819945,
+    0.819945
+   ],
+   "diff": -0.108033,
+   "v16_spread": 0.006397,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 218.0,
+   "new_T3_by_run": [
+    675.0,
+    675.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 75.807,
+   "new_runtime_s_by_run": [
+    189.218,
+    188.079
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__PCB_serie_led_strip",
+   "old_T2": 1.0,
+   "new_T2": 1.0,
+   "new_T2_by_run": [
+    1.0,
+    1.0
+   ],
+   "diff": 0.0,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": true,
+   "new_clean_runs": 2,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 0.0,
+   "new_T3_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 2.718,
+   "new_runtime_s_by_run": [
+    2.819,
+    2.819
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__RASPMINI_RASPmini",
+   "old_T2": 1.0,
+   "new_T2": 0.763636,
+   "new_T2_by_run": [
+    0.763636,
+    0.763636
+   ],
+   "diff": -0.236364,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 35.0,
+   "new_T3_by_run": [
+    131.0,
+    131.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 5.072,
+   "new_runtime_s_by_run": [
+    6.179,
+    6.081
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+   "old_T2": 0.980392,
+   "new_T2": 0.960784,
+   "new_T2_by_run": [
+    0.960784,
+    0.960784
+   ],
+   "diff": -0.019608,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 0.0,
+   "new_T3_by_run": [
+    3.0,
+    3.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 4.22,
+   "new_runtime_s_by_run": [
+    3.169,
+    3.169
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__ThinkerShield_ThinkerShield",
+   "old_T2": 0.96,
+   "new_T2": 0.906667,
+   "new_T2_by_run": [
+    0.906667,
+    0.906667
+   ],
+   "diff": -0.053333,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 9.0,
+   "new_T3_by_run": [
+    41.0,
+    41.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 12.237,
+   "new_runtime_s_by_run": [
+    4.32,
+    4.273
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__Thremal-Printer_thermal_printer",
+   "old_T2": 1.0,
+   "new_T2": 0.959459,
+   "new_T2_by_run": [
+    0.959459,
+    0.959459
+   ],
+   "diff": -0.040541,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": true,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 0.0,
+   "new_T3_by_run": [
+    9.0,
+    9.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.72,
+   "new_runtime_s_by_run": [
+    4.786,
+    4.777
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__USBtin_USBtin",
+   "old_T2": 0.981481,
+   "new_T2": 0.981481,
+   "new_T2_by_run": [
+    0.981481,
+    0.981481
+   ],
+   "diff": 0.0,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 4.0,
+   "new_T3_by_run": [
+    7.0,
+    7.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 4.821,
+   "new_runtime_s_by_run": [
+    3.32,
+    3.369
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__badge2016_Badge_init",
+   "old_T2": 1.0,
+   "new_T2": 0.921053,
+   "new_T2_by_run": [
+    0.921053,
+    0.921053
+   ],
+   "diff": -0.078947,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 199.0,
+   "new_T3_by_run": [
+    225.0,
+    225.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 12.739,
+   "new_runtime_s_by_run": [
+    4.572,
+    4.571
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__beast-phat_beast-phat",
+   "old_T2": 0.928571,
+   "new_T2": 0.952381,
+   "new_T2_by_run": [
+    0.952381,
+    0.952381
+   ],
+   "diff": 0.02381,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 16.0,
+   "new_T3_by_run": [
+    12.0,
+    12.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.319,
+   "new_runtime_s_by_run": [
+    4.781,
+    4.78
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__bypass_crossmix_bypass_crossmix",
+   "old_T2": 0.877049,
+   "new_T2": 0.901639,
+   "new_T2_by_run": [
+    0.901639,
+    0.901639
+   ],
+   "diff": 0.02459,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 23.0,
+   "new_T3_by_run": [
+    56.0,
+    56.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 12.735,
+   "new_runtime_s_by_run": [
+    8.277,
+    8.681
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__cat-trainer_teensy_base_pcb",
+   "old_T2": 0.686567,
+   "new_T2": 0.671642,
+   "new_T2_by_run": [
+    0.671642,
+    0.671642
+   ],
+   "diff": -0.014925,
+   "v16_spread": 0.008617,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 35.0,
+   "new_T3_by_run": [
+    84.0,
+    84.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 5.824,
+   "new_runtime_s_by_run": [
+    3.67,
+    3.67
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+   "old_T2": 1.0,
+   "new_T2": 1.0,
+   "new_T2_by_run": [
+    1.0,
+    1.0
+   ],
+   "diff": 0.0,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": true,
+   "new_clean_runs": 2,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 0.0,
+   "new_T3_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.268,
+   "new_runtime_s_by_run": [
+    3.57,
+    3.42
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__deskbot_breakout",
+   "old_T2": 0.823529,
+   "new_T2": 0.882353,
+   "new_T2_by_run": [
+    0.882353,
+    0.882353
+   ],
+   "diff": 0.058824,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 4.0,
+   "new_T3_by_run": [
+    4.0,
+    4.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 4.721,
+   "new_runtime_s_by_run": [
+    3.471,
+    3.469
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__esp-leipa_esp-12",
+   "old_T2": 0.565217,
+   "new_T2": 0.608696,
+   "new_T2_by_run": [
+    0.608696,
+    0.608696
+   ],
+   "diff": 0.043478,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 15.0,
+   "new_T3_by_run": [
+    36.0,
+    36.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.72,
+   "new_runtime_s_by_run": [
+    5.728,
+    5.78
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__f.60_keyboard",
+   "old_T2": 1.0,
+   "new_T2": 0.892473,
+   "new_T2_by_run": [
+    0.892473,
+    0.892473
+   ],
+   "diff": -0.107527,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": true,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 0.0,
+   "new_T3_by_run": [
+    130.0,
+    130.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 6.225,
+   "new_runtime_s_by_run": [
+    6.376,
+    6.675
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+   "old_T2": 0.978723,
+   "new_T2": 0.893617,
+   "new_T2_by_run": [
+    0.893617,
+    0.893617
+   ],
+   "diff": -0.085106,
+   "v16_spread": 0.012284,
+   "threshold": 0.036852,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 4.0,
+   "new_T3_by_run": [
+    26.0,
+    26.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.719,
+   "new_runtime_s_by_run": [
+    4.726,
+    4.871
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__karabas-nano_karabas-nano-revB",
+   "old_T2": 0.776509,
+   "new_T2": 0.674551,
+   "new_T2_by_run": [
+    0.66721,
+    0.681892
+   ],
+   "diff": -0.101958,
+   "v16_spread": 0.001884,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 527.0,
+   "new_T3_by_run": [
+    872.0,
+    861.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 206.808,
+   "new_runtime_s_by_run": [
+    206.547,
+    206.599
+   ],
+   "r1_minus_r2": -0.014682,
+   "new_unrouted_by_run": [
+    69,
+    58
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_120-channel-test-board",
+   "old_T2": 0.550201,
+   "new_T2": 0.598394,
+   "new_T2_by_run": [
+    0.598394,
+    0.598394
+   ],
+   "diff": 0.048193,
+   "v16_spread": 0.011593,
+   "threshold": 0.034779,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 230.0,
+   "new_T3_by_run": [
+    364.0,
+    364.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 206.821,
+   "new_runtime_s_by_run": [
+    70.596,
+    61.17
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    5,
+    5
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+   "old_T2": 0.958991,
+   "new_T2": 0.996845,
+   "new_T2_by_run": [
+    0.996845,
+    0.996845
+   ],
+   "diff": 0.037855,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 5.0,
+   "new_T3_by_run": [
+    7.0,
+    7.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 117.931,
+   "new_runtime_s_by_run": [
+    50.361,
+    49.413
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_Control_20Board",
+   "old_T2": 0.995745,
+   "new_T2": 0.851064,
+   "new_T2_by_run": [
+    0.851064,
+    0.851064
+   ],
+   "diff": -0.144681,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 14.0,
+   "new_T3_by_run": [
+    158.0,
+    158.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 16.798,
+   "new_runtime_s_by_run": [
+    19.25,
+    19.051
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_PIS",
+   "old_T2": 1.0,
+   "new_T2": 0.851064,
+   "new_T2_by_run": [
+    0.851064,
+    0.851064
+   ],
+   "diff": -0.148936,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 84.0,
+   "new_T3_by_run": [
+    119.0,
+    119.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 5.723,
+   "new_runtime_s_by_run": [
+    3.82,
+    3.669
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_PSLab",
+   "old_T2": 0.882006,
+   "new_T2": 0.852507,
+   "new_T2_by_run": [
+    0.852507,
+    0.852507
+   ],
+   "diff": -0.029499,
+   "v16_spread": 0.003406,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 206.0,
+   "new_T3_by_run": [
+    311.0,
+    309.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 80.825,
+   "new_runtime_s_by_run": [
+    206.643,
+    206.577
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_RPi_shield",
+   "old_T2": 0.954545,
+   "new_T2": 0.954545,
+   "new_T2_by_run": [
+    0.954545,
+    0.954545
+   ],
+   "diff": 0.0,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 5.0,
+   "new_T3_by_run": [
+    9.0,
+    9.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.72,
+   "new_runtime_s_by_run": [
+    3.019,
+    2.969
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_dropbot-front-panel",
+   "old_T2": 0.492683,
+   "new_T2": 0.619512,
+   "new_T2_by_run": [
+    0.619512,
+    0.619512
+   ],
+   "diff": 0.126829,
+   "v16_spread": 0.052159,
+   "threshold": 0.156477,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 202.0,
+   "new_T3_by_run": [
+    353.0,
+    353.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 198.834,
+   "new_runtime_s_by_run": [
+    106.745,
+    108.479
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_flypi",
+   "old_T2": 0.982456,
+   "new_T2": 0.807018,
+   "new_T2_by_run": [
+    0.807018,
+    0.807018
+   ],
+   "diff": -0.175439,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 14.0,
+   "new_T3_by_run": [
+    122.0,
+    122.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 70.056,
+   "new_runtime_s_by_run": [
+    9.132,
+    9.131
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_led_driver",
+   "old_T2": 1.0,
+   "new_T2": 1.0,
+   "new_T2_by_run": [
+    1.0,
+    1.0
+   ],
+   "diff": 0.0,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": true,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 0.0,
+   "new_T3_by_run": [
+    1.0,
+    1.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 6.124,
+   "new_runtime_s_by_run": [
+    4.222,
+    4.274
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_ss_relay",
+   "old_T2": 1.0,
+   "new_T2": 1.0,
+   "new_T2_by_run": [
+    1.0,
+    1.0
+   ],
+   "diff": 0.0,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": true,
+   "new_clean_runs": 2,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 0.0,
+   "new_T3_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 4.321,
+   "new_runtime_s_by_run": [
+    6.385,
+    6.536
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_trans_switch_volt_amp",
+   "old_T2": 1.0,
+   "new_T2": 0.916667,
+   "new_T2_by_run": [
+    0.916667,
+    0.916667
+   ],
+   "diff": -0.083333,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": true,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 0.0,
+   "new_T3_by_run": [
+    12.0,
+    12.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.32,
+   "new_runtime_s_by_run": [
+    3.32,
+    3.32
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_tt_nano_HAT_b1",
+   "old_T2": 1.0,
+   "new_T2": 0.8125,
+   "new_T2_by_run": [
+    0.8125,
+    0.8125
+   ],
+   "diff": -0.1875,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 12.0,
+   "new_T3_by_run": [
+    56.0,
+    56.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.17,
+   "new_runtime_s_by_run": [
+    3.169,
+    3.269
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__makerspace-emonth_load_box",
+   "old_T2": 0.9,
+   "new_T2": 0.861538,
+   "new_T2_by_run": [
+    0.861538,
+    0.861538
+   ],
+   "diff": -0.038462,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 145.0,
+   "new_T3_by_run": [
+    149.0,
+    149.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 8.932,
+   "new_runtime_s_by_run": [
+    7.034,
+    7.085
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__mearm-base-pcb_ServoPCB",
+   "old_T2": 0.5,
+   "new_T2": 0.5,
+   "new_T2_by_run": [
+    0.5,
+    0.5
+   ],
+   "diff": 0.0,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 13.0,
+   "new_T3_by_run": [
+    45.0,
+    45.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 5.222,
+   "new_runtime_s_by_run": [
+    4.675,
+    4.621
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__mechkeys_isp",
+   "old_T2": 0.774194,
+   "new_T2": 0.806452,
+   "new_T2_by_run": [
+    0.806452,
+    0.806452
+   ],
+   "diff": 0.032258,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 26.0,
+   "new_T3_by_run": [
+    28.0,
+    28.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.019,
+   "new_runtime_s_by_run": [
+    3.62,
+    3.62
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__mechkeys_lfk78-jtag",
+   "old_T2": 1.0,
+   "new_T2": 0.8,
+   "new_T2_by_run": [
+    0.8,
+    0.8
+   ],
+   "diff": -0.2,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": true,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 0.0,
+   "new_T3_by_run": [
+    8.0,
+    8.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.019,
+   "new_runtime_s_by_run": [
+    3.119,
+    3.17
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__mini-whip_mini-whip",
+   "old_T2": 0.964286,
+   "new_T2": 0.964286,
+   "new_T2_by_run": [
+    0.964286,
+    0.964286
+   ],
+   "diff": 0.0,
+   "v16_spread": 0.02062,
+   "threshold": 0.06186,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 0.0,
+   "new_T3_by_run": [
+    6.0,
+    6.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 4.321,
+   "new_runtime_s_by_run": [
+    3.42,
+    3.42
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__mppt-2420-hc_mppt-2420-hc",
+   "old_T2": 0.949206,
+   "new_T2": 0.907937,
+   "new_T2_by_run": [
+    0.907937,
+    0.907937
+   ],
+   "diff": -0.04127,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 58.0,
+   "new_T3_by_run": [
+    139.0,
+    139.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 46.603,
+   "new_runtime_s_by_run": [
+    31.129,
+    30.924
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__nRF24breakoutBoard_nRF24-breakout",
+   "old_T2": 1.0,
+   "new_T2": 0.7,
+   "new_T2_by_run": [
+    0.7,
+    0.7
+   ],
+   "diff": -0.3,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 1.0,
+   "new_T3_by_run": [
+    20.0,
+    20.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.219,
+   "new_runtime_s_by_run": [
+    3.62,
+    3.57
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+   "old_T2": 0.754902,
+   "new_T2": 0.666667,
+   "new_T2_by_run": [
+    0.666667,
+    0.666667
+   ],
+   "diff": -0.088235,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 111.0,
+   "new_T3_by_run": [
+    213.0,
+    213.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 52.263,
+   "new_runtime_s_by_run": [
+    17.192,
+    17.493
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    1,
+    1
+   ]
+  },
+  {
+   "board": "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+   "old_T2": 0.991304,
+   "new_T2": 0.808696,
+   "new_T2_by_run": [
+    0.808696,
+    0.808696
+   ],
+   "diff": -0.182609,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 42.0,
+   "new_T3_by_run": [
+    146.0,
+    146.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 22.757,
+   "new_runtime_s_by_run": [
+    7.647,
+    7.58
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+   "old_T2": 0.878788,
+   "new_T2": 0.984848,
+   "new_T2_by_run": [
+    0.984848,
+    0.984848
+   ],
+   "diff": 0.106061,
+   "v16_spread": 0.017495,
+   "threshold": 0.052485,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 0.0,
+   "new_T3_by_run": [
+    4.0,
+    4.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 5.723,
+   "new_runtime_s_by_run": [
+    3.82,
+    3.775
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+   "old_T2": 0.901141,
+   "new_T2": 0.790875,
+   "new_T2_by_run": [
+    0.790875,
+    0.790875
+   ],
+   "diff": -0.110266,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 154.0,
+   "new_T3_by_run": [
+    220.0,
+    220.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 70.801,
+   "new_runtime_s_by_run": [
+    47.445,
+    48.046
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    24,
+    24
+   ]
+  },
+  {
+   "board": "pcbench__rotorcontrol_nanomount",
+   "old_T2": 0.888889,
+   "new_T2": 1.0,
+   "new_T2_by_run": [
+    1.0,
+    1.0
+   ],
+   "diff": 0.111111,
+   "v16_spread": 0.0,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 2,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 4.0,
+   "new_T3_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 3.069,
+   "new_runtime_s_by_run": [
+    3.77,
+    3.72
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__srambo_1_srambo_1",
+   "old_T2": 0.590909,
+   "new_T2": 0.477273,
+   "new_T2_by_run": [
+    0.477273,
+    0.477273
+   ],
+   "diff": -0.113636,
+   "v16_spread": 0.008748,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 332.0,
+   "new_T3_by_run": [
+    599.0,
+    599.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 205.862,
+   "new_runtime_s_by_run": [
+    33.422,
+    32.42
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    1,
+    1
+   ]
+  },
+  {
+   "board": "pcbench__tiny-8088_Computer",
+   "old_T2": 0.978873,
+   "new_T2": 0.820423,
+   "new_T2_by_run": [
+    0.820423,
+    0.820423
+   ],
+   "diff": -0.158451,
+   "v16_spread": 0.002033,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 11.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 19.0,
+   "new_T3_by_run": [
+    298.0,
+    298.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 35.329,
+   "new_runtime_s_by_run": [
+    30.091,
+    29.172
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__wavegen_waveform-generator",
+   "old_T2": 0.910959,
+   "new_T2": 0.958904,
+   "new_T2_by_run": [
+    0.958904,
+    0.958904
+   ],
+   "diff": 0.047945,
+   "v16_spread": 0.003954,
+   "threshold": 0.03,
+   "old_clean": false,
+   "new_clean_runs": 0,
+   "new_runs": 2,
+   "old_T0_ok": true,
+   "new_T0_ok_by_run": [
+    true,
+    true
+   ],
+   "old_T1": 0.0,
+   "new_T1_by_run": [
+    0.0,
+    0.0
+   ],
+   "old_T3": 16.0,
+   "new_T3_by_run": [
+    29.0,
+    29.0
+   ],
+   "old_error": null,
+   "new_error_by_run": [
+    null,
+    null
+   ],
+   "old_runtime_s": 55.869,
+   "new_runtime_s_by_run": [
+    26.713,
+    26.511
+   ],
+   "r1_minus_r2": 0.0,
+   "new_unrouted_by_run": [
+    4,
+    4
+   ]
+  }
+ ]
+}
