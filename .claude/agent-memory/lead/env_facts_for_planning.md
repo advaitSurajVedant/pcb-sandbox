@@ -124,3 +124,9 @@ Checked 2026-10-07:
 - Scoring a candidate takes about 3 referee steps and two jobs (first run about 1 h 45 min on dev-v2 plus dev,
   then the re-run of changed boards); nobody routes beside either job. So order the routing work of other beads
   (a placement draft run, a builder's control routes) before the launch or after the verdict, in the same PLAN.
+- Bare `tools/gpu-run --status` lists job ids only, no state (seen 2026-10-10). A "no job running" gate in a spec
+  must ask for `tools/gpu-run --status <id>` per id and name the id prefix (e.g. every id starting with e5-v21).
+  gpu-run's launch check (lines 81-87) compares router/ and eval/ with HEAD, so a committed builder change under
+  router/ does not block a later Referee launch; an uncommitted or untracked file there does (exit 65).
+- router/place/route_placed.py: the output folder is a constant in the file (OUT, line 19), it needs
+  eval_p0.jsonl there (scripts/eval_p0_all.py with PLACE_OUT) and routes with its own v19 copy (runs/builder/v19).

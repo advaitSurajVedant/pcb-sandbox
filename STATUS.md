@@ -51,10 +51,10 @@ Draft placement scorer (e6 material), informational, in no release:
   pcb-3wt names no cause for 40 of v3's 65 lost connections (its "rest" class); more router time is not ruled out.
 - Clean ceiling unmeasured (2c-2). dev-v1 is saturated; 31 of 56 dev-v2 boards can never be clean (input errors).
 
-## Next (REVIEW c20261010-023509; no line changes status; e5 is still the release, RFCs pcb-g5x and pcb-tq4 open)
+## Next (PLAN c20261010-025421; no line changes status; e5 is still the release, RFCs pcb-g5x and pcb-tq4 open)
 - [referee] pcb-pfo (P0, in progress), STEP 2 once job e5-v21-20261010-024836 has an exit code (about 04:35): rows,
   changed list, the one re-run. Step 3: line_gain, rule A; hidden test ("not worse") only at promote. Until the exit
-  code: pcb-j7g (no routing). pcb-k9f after the verdict. Nobody routes beside the job.
-- [builder] no routing while a v21 job runs. Next placement method step, in its block: fewer crossings on motor, 74Logic.
+  code: pcb-j7g (no routing, not set in progress). pcb-k9f after the verdict. Nobody routes beside the job.
+- [builder] pcb-x07 (P0, placement block of 2): placement-v4. Step 1 has no routing (motor: v3 packs into .62 of the reference's area); step 2 routes v3's 12 boards only when no e5-v21 job runs.
 - After the verdict: freeze fr-keepout (v21 if promote and the hidden test passes, else v16); placement active; pcb-6wn.
 - [human] RFC pcb-g5x (prune cap: keep e5, or cap 200 in a new release; how the bar carries over); pcb-tq4; torch; "both runs" reading.

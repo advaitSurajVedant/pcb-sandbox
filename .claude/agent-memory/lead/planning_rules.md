@@ -4,6 +4,13 @@ description: Lead planning lessons: where generated boards go, what to check bef
 metadata:
   type: project
 ---
+- A REVIEW's "next method step" aim needs a column behind it. My REVIEW c20261010-023509 named "fewer crossings on
+  motor and 74Logic" from pcb-3wt's routed-copper crossings; the placement table (compare_v3.tsv) has no crossing
+  column, and its motor row showed something else (v3 in .62 of the reference's area, rudy_peak twice), while
+  74Logic's row differed again. **Why:** an unrouted connection on a dense 2-layer board is nearly always "crossed",
+  so that class names no placement property. **How to apply:** before a method spec names its aim, read the target
+  board's row of the existing comparison table in the same PLAN, write the numbers in the spec as a lead, say where
+  the second board differs, and make "the table shows what I read" the builder's first check.
 - A classification spec with a "rest" class can come back with rest as the biggest group. pcb-3wt: m5 = rest held 40
   of 65 lost connections and the handoff named a cause for it ("router stalled") that no threshold measured; I had to
   split it by its evidence fields in REVIEW (36 crossed on both layers with a via spot). **How to apply:** the spec's

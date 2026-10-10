@@ -56,6 +56,11 @@ One short section per line: hypothesis, its gate 2 milestone, its record (gains 
 window), the small changes tried, and for a parked line its post-mortem and reopen condition.
 
 ### fr-keepout
+- PLAN c20261010-025421: no status change (nothing scored: job e5-v21-20261010-024836 running at 02:54, heartbeat
+  21 s old, out.log empty; eval/VERSION = e5 = RELEASES' last line; RFCs pcb-g5x and pcb-tq4 open, no answer).
+  Active, 2 of 11 since a gain, 3 pending: not at its plateau window. pcb-pfo's NEXT paragraph rewritten to STEP 2
+  (the PAIRING, RE-RUN RULE and "Step 2 (this referee step" line starts checked after the update); until the
+  exit code (about 04:35) the Referee does pcb-j7g, no routing. No builder work on this line before the verdict.
 - REVIEW c20261010-023509: NOTHING SCORED, counts unchanged (2 of 11 since a gain, 3 pending; builder steps 5).
   pcb-pfo step 1 done (referee): job e5-v21-20261010-024836 launched 02:48:36, running at 02:49:56 (heartbeat 20 s
   old), exit code expected about 04:35. Checked by me: the draft report
@@ -304,6 +309,18 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   for gate 1 only (pass/fail legality, no comparison), since the suite can't release before fr-keepout's freeze.
 - Gate 2 (9 steps): P0 passes on every place-v1 board. Gate 3 (27): beats the champion pipeline (grid packing
   plus the pinned inner router until a placer wins) by the Gain rules, then the hidden test "better".
+- PLAN c20261010-025421: no status change (v3 unscored; gate 2 stays 3 of 9 counted, 2 pending). The builder has
+  no fr-keepout work (freeze pending, no tuning), so its steps go to this line as a block of 2: pcb-x07,
+  placement-v4, P0. Read by me on motor only (runs/builder/placement-v3/compare_v3.tsv, v3 against the
+  reference): hpwl 1630 vs 1745, free-part area 1629 vs 2615 mm2 (.62), median gap .327 vs .712 mm, rudy_peak
+  2.589 vs 1.285: v3 packs tighter than the human with shorter wires. 74Logic differs (area equal, rudy_p95 .497
+  vs .393, rudy_mean_used .251 vs .176). A lead, not a cause: no static measure separated v2's 7 losing boards
+  (best AUC .72). This replaces my "fewer crossings" lead of the last REVIEW: compare_v3.tsv has no crossing
+  column and pcb-3wt's crossings are of routed copper. Step 1 needs no routing (one change behind an option whose
+  default is v3, 0-free-parts fix, P0 and pad check on 35, compare_v4.tsv by the command of compare_v3.tsv); step
+  2 routes v3's 12 boards by route_placed.py (v19, 300 s, --jobs 4) only in a step with no e5-v21 job running;
+  register rule in the bead. The 2 steps count at placement-v4's Referee draft run (or at step 2's end if no
+  version is registered). pcb-k9f waits for the verdict; if v4 is registered first, retarget it to v4.
 - REVIEW c20261010-023509: pcb-3wt closed (builder, measurement, no line: gate 2 stays 3 of 9 counted, 2 pending;
   builder steps 5). All informational, from v3's stored routes (runs/builder/placement-v3/routed, v19, 300 s, seed
   0), no routing; files runs/builder/place-v3-losses/{lost.jsonl, boards.jsonl, summary.json}. Checked by me:
