@@ -1,6 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [noise floor files](noise_floor_files.md) — generators in scoreboard/tools (runs/ untracked); e5 floors all 0.005; pre-publish checklist; aa_runs job pattern
+- [noise floor + bar files](noise_floor_files.md) — noise_e5.py then rows_e5.py; T0/clean via compare.board_value (error row: status ok, T0 fail, T2 0); 3-run bar has no champion_run
 - [place e2e scorer](place_e2e_scorer.md) — e6 draft; git-archive tree; clean ceiling 33/35; grid fits 25/35; list capped DRC types before a verdict; place_report.py
 - [place P0 calibration](place_p0_calibration.md) — 139 refs; own-frame pad box 59 pass not 61 (round pads at 45°); rerun whole suite before predicting; p0cal.py --tag, pin.py
 - [pcbench input errors](pcbench_input_errors.md) — 31/64 dev-v2 boards have fixed courtyard/mask errors (kept, never clean); matters for P0
