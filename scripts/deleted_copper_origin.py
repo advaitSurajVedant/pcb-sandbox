@@ -21,6 +21,7 @@ from __future__ import annotations
 import copy
 import json
 import math
+import os
 import shutil
 import sys
 from collections import Counter
@@ -190,6 +191,7 @@ def table(root: Path) -> None:
 
 
 if __name__ == "__main__":
+    os.sched_setaffinity(0, set(range(8, 16)) | set(range(24, 32)))
     if sys.argv[1] == "--table":
         table(Path(sys.argv[2]))
     else:

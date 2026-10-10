@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-10-builder-pcb-wi6-02",
+  "role": "builder",
+  "task": "pcb-wi6",
+  "hypothesis": "the copper the e5 evaluator deletes from fr-keepout@v21 boards is laid by Freerouting passes, not by the fallback",
+  "commit": "HEAD (scripts/deleted_copper_origin.py + os.sched_setaffinity CPUs 8-15,24-31)",
+  "config": {"script": "scripts/deleted_copper_origin.py", "kicad_drc_only": true, "routing": false},
+  "dataset": "runs/eval/fr-keepout@v21-e5/dev-v2 (8 boards) + step 1's 3",
+  "seeds": [0],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 120, "gpu_h": 0},
+  "outputs": ["runs/builder/deleted-origin/table.tsv"],
+  "informational_metrics": {"boards": 11, "replay_equals_row": 11, "deleted_items": 351, "origin_fallback": 0, "origin_fr_pass1": 275, "origin_fr_pass2": 62, "origin_not_separable": 14},
+  "status": "done"
+}
