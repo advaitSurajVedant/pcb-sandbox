@@ -8,6 +8,7 @@ plus kicad-cli DRC courtyards_overlap items that name a free part. Prints one JS
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -22,7 +23,7 @@ import place_p0  # noqa: E402
 from router.place.make_input import KICAD_PYTHON, KICAD_VERSION  # noqa: E402
 
 SUITE = R / "data/boards/placement"
-OUT = R / "runs/builder/placement-v1"
+OUT = R / os.environ.get("PLACE_OUT", "runs/builder/placement-v2")
 CPUS = "8-15,24-31"
 SKIP = {"raspberrypi-3-usb-hub_usb_hub"}
 

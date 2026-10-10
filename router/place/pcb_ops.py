@@ -1,7 +1,7 @@
 """pcbnew-side ops for the placer (pcbnew runs in a subprocess of the system Python, ADR-0002; never imported here).
 
     dump(board, fixed_json)  -> geometry for the placer (mm): board area rings, footprint keep-outs, every footprint's
-                                box (courtyard of its own side, else the pad box) and pads, per rotation 0/90/180/270
+                                box (courtyard of its own side united with every pad grown by half the copper/hole clearance; th = boxes of pads with a hole) and pads, per rotation 0/90/180/270
                                 for free parts (computed by pcbnew itself, so flips and odd frames are exact)
     write(board, out, plan)  -> set position (mm) and rotation (degrees) of the listed uuids and save; nothing else
 """
@@ -31,6 +31,27 @@ def rings(sps):
             out.append([[ch.CPoint(k).x / MM, ch.CPoint(k).y / MM] for k in range(ch.PointCount())])
     return out
 
+_d = b.GetDesignSettings()
+CLR = max(_d.m_NetSettings.GetDefaultNetclass().GetClearance(), _d.m_HoleClearance) / MM
+if CLR <= 0:
+    CLR = 0.2
+HALF = CLR / 2.0  # two parts whose boxes (courtyard or pads grown by HALF) do not overlap have pads >= CLR apart
+
+def padrects(fp):
+    """([box of every pad grown by HALF], [boxes of pads with a hole (plated or not), grown by HALF]) in mm."""
+    al, th = [], []
+    for p in fp.Pads():
+        q = p.GetBoundingBox()
+        try:  # a pad's own clearance (local override, e.g. 1.6 mm on a mounting hole) counts, minus the other's HALF
+            gr = max(HALF, p.GetOwnClearance(p.GetLayer()) / MM - HALF)
+        except Exception:
+            gr = HALF
+        t = [q.GetX() / MM - gr, q.GetY() / MM - gr, q.GetRight() / MM + gr, q.GetBottom() / MM + gr]
+        al.append(t)
+        if p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH) or p.GetDrillSize().x > 0:
+            th.append(t)
+    return al, th
+
 def box(fp):
     layer = pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd
     try:
@@ -52,7 +73,11 @@ def box(fp):
         if r is None:
             q = fp.GetBoundingBox(False)
             r = (q.GetX(), q.GetY(), q.GetRight(), q.GetBottom())
-    return [v / MM for v in r], src
+    r = [v / MM for v in r]
+    al, th = padrects(fp)
+    for t in al:
+        r = [min(r[0], t[0]), min(r[1], t[1]), max(r[2], t[2]), max(r[3], t[3])]
+    return r, src, th, al
 
 def pads(fp):
     return [[p.GetNetname(), p.GetPosition().x / MM, p.GetPosition().y / MM] for p in fp.Pads() if p.GetNetname()]
@@ -73,20 +98,21 @@ if op == "dump":
         d = {"uuid": u, "ref": fp.GetReference(), "side": 1 if fp.IsFlipped() else 0, "free": u not in fixed,
              "x": pos.x / MM, "y": pos.y / MM, "rot0": fp.GetOrientationDegrees()}
         if u in fixed:
-            bx, src = box(fp)
-            d.update(box=bx, src=src, pads=pads(fp))
+            bx, src, th, al = box(fp)
+            d.update(box=bx, src=src, pads=pads(fp), th=th, cu=al)
         else:
             orig = fp.GetOrientationDegrees()
             d["var"] = []
             for r in range(4):
                 fp.SetOrientationDegrees(90 * r)
-                bx, src = box(fp)
+                bx, src, th, _ = box(fp)
                 bx = [bx[0] - d["x"], bx[1] - d["y"], bx[2] - d["x"], bx[3] - d["y"]]
+                th = [[t[0] - d["x"], t[1] - d["y"], t[2] - d["x"], t[3] - d["y"]] for t in th]
                 pd = [[n, x - d["x"], y - d["y"]] for n, x, y in pads(fp)]
-                d["var"].append({"box": bx, "src": src, "pads": pd})
+                d["var"].append({"box": bx, "src": src, "pads": pd, "th": th})
             fp.SetOrientationDegrees(orig)
         parts.append(d)
-    print(json.dumps({"ok": bool(ok), "area": rings(area), "keepouts": keeps, "parts": parts}))
+    print(json.dumps({"ok": bool(ok), "area": rings(area), "keepouts": keeps, "parts": parts, "clr": CLR}))
 elif op == "write":
     plan = json.load(open(args[2]))  # {uuid: [x_mm, y_mm, rot_deg]}
     by = dict((fp.m_Uuid.AsString(), fp) for fp in b.GetFootprints())

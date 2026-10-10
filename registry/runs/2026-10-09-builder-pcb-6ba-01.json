@@ -1,0 +1,21 @@
+{
+  "run_id": "2026-10-09-builder-pcb-6ba-01",
+  "role": "builder",
+  "task": "pcb-6ba",
+  "hypothesis": "if hole pads block both sides' occupancy grids (and boxes are courtyard united with pads grown by half the clearance), the placer's output has 0 pad conflicts (KiCad DRC shorting/clearance/hole_clearance between pads of two footprints, one free) and P0 35 of 35, so the 6 boards with v1 T1>0 route with T1 = 0",
+  "commit": "the builder commit of cycle 20261009-202419-c1 (router/place/placer.py, router/place/pcb_ops.py)",
+  "config": {"placer": "router.place.placer v2 (budget 300 s, grid 0.25)", "inner_router": "fr-keepout v19 (6263c98), 300 s, seed 0", "parallel": 6},
+  "dataset": "data/manifests/place-v1.json (35 boards, raspberrypi-3-usb-hub_usb_hub skipped)",
+  "seeds": [0],
+  "budget": {"wall_s": 300, "gpu_h": 0},
+  "used": {"wall_s": 400, "gpu_h": 0},
+  "outputs": ["scripts/pad_check.py", "scripts/pad_check_all.py", "scripts/side_table.py", "tests/test_placer_th.py",
+              "router/candidates/placement.json", "runs/builder/placement-v2/p0.jsonl", "runs/builder/placement-v2/eval_p0.jsonl",
+              "runs/builder/placement-v2/pad_check.jsonl", "runs/builder/placement-v2/route.jsonl", "runs/builder/placement-v2/side_table.txt"],
+  "informational_metrics": {"eval_p0_ok": "35/35", "pad_conflicts_v1": 132, "pad_conflicts_v2": 0, "input_errors": 0,
+                            "six_boards_T0_true": "6/6", "six_boards_T1_zero": "6/6",
+                            "six_boards_T2": {"PWRmeter": 1.0, "IGN01A": 1.0, "AVR-ISP": 1.0, "PSU-5V-6V": 1.0, "1-Wire-Wing": 0.9375, "RX5808": 1.0},
+                            "six_boards_T3": {"PWRmeter": 0, "IGN01A": 0, "AVR-ISP": 0, "PSU-5V-6V": 11, "1-Wire-Wing": 24, "RX5808": 30},
+                            "slowest_route_wall_s": 116.4},
+  "status": "done"
+}

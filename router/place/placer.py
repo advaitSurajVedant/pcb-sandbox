@@ -33,6 +33,7 @@ import numpy as np
 from router.place import pcb_ops
 
 MARGIN_MM = 0.05
+MAX_TH = 12  # hole-pad rects per part and rotation checked on the other side (merged beyond this)
 BIG_NET = 40  # nets with more pads than this do not pull (power rails)
 EPS = 1e-9
 
@@ -143,28 +144,57 @@ def _make_grid(prob: Problem, g: float):
         for s, key in ((0, "F"), (1, "B")):
             if z[key]:
                 static[s] |= zin
+    # solid[s]: copper that a through-hole pad of a free part on the other side must not touch (no keep-outs):
+    # fixed parts' pads on side s, and fixed parts' hole pads on both sides
+    solid = [np.zeros((H, W), dtype=bool), np.zeros((H, W), dtype=bool)]
     for p in prob.fixed:
         i0, j0, i1, j1 = _cells(p["box"], ox, oy, g, H, W)
         static[p["side"]][j0:j1, i0:i1] = True
-    return ox, oy, H, W, static
+        for t in p.get("cu", []):  # copper only: a part's courtyard is not copper
+            a0, b0, a1, b1 = _cells(t, ox, oy, g, H, W)
+            solid[p["side"]][b0:b1, a0:a1] = True
+        for t in p.get("th", []):
+            a0, b0, a1, b1 = _cells(t, ox, oy, g, H, W)
+            for s_ in (0, 1):
+                static[s_][b0:b1, a0:a1] = True
+                solid[s_][b0:b1, a0:a1] = True
+    return ox, oy, H, W, static, solid
 
 
 class Placer:
     def __init__(self, prob: Problem, g: float, deadline: float):
         self.p, self.g, self.deadline = prob, g, deadline
-        self.ox, self.oy, self.H, self.W, self.static = _make_grid(prob, g)
+        self.ox, self.oy, self.H, self.W, self.static, self.solid = _make_grid(prob, g)
         self.occ = [np.zeros((self.H, self.W), dtype=np.int16) for _ in range(2)]
         n = len(prob.free)
         self.pos = [None] * n  # (rot, i, j)
         # cell footprint per part per rotation
         self.hw = []
+        self.th = []  # per part, per rotation: hole-pad rects in cells relative to the part's corner (i0, j0, i1, j1)
         for p in prob.free:
-            row = []
+            row, trow = [], []
             for v in p["var"]:
                 bx = v["box"]
                 w, h = bx[2] - bx[0] + 2 * MARGIN_MM, bx[3] - bx[1] + 2 * MARGIN_MM
-                row.append((int(math.ceil(w / g - EPS)), int(math.ceil(h / g - EPS))))
+                wc, hc = int(math.ceil(w / g - EPS)), int(math.ceil(h / g - EPS))
+                row.append((wc, hc))
+                rects = set()
+                for t in v.get("th", []):
+                    r = (max(int(math.floor((MARGIN_MM + t[0] - bx[0]) / g + EPS)), 0),
+                         max(int(math.floor((MARGIN_MM + t[1] - bx[1]) / g + EPS)), 0),
+                         min(int(math.ceil((MARGIN_MM + t[2] - bx[0]) / g - EPS)), wc),
+                         min(int(math.ceil((MARGIN_MM + t[3] - bx[1]) / g - EPS)), hc))
+                    if r[2] > r[0] and r[3] > r[1]:
+                        rects.add(r)
+                rects = sorted(rects)
+                if len(rects) > MAX_TH:  # merge neighbours (conservative: the merged rect covers more)
+                    k = int(math.ceil(len(rects) / MAX_TH))
+                    rects = [(min(q[0] for q in rects[a:a + k]), min(q[1] for q in rects[a:a + k]),
+                              max(q[2] for q in rects[a:a + k]), max(q[3] for q in rects[a:a + k]))
+                             for a in range(0, len(rects), k)]
+                trow.append(rects)
             self.hw.append(row)
+            self.th.append(trow)
 
     # pin coordinate of part k at (rot,i,j): corner + offset
     def corner(self, i, j):
@@ -194,7 +224,10 @@ class Placer:
     def _add(self, k, ps, sign):
         r, i, j = ps
         w, h = self.hw[k][r]
-        self.occ[self.p.free[k]["side"]][j:j + h, i:i + w] += sign
+        side = self.p.free[k]["side"]
+        self.occ[side][j:j + h, i:i + w] += sign
+        for a0, b0, a1, b1 in self.th[k][r]:  # a hole pad has copper on the other side too
+            self.occ[1 - side][j + b0:j + b1, i + a0:i + a1] += sign
 
     def best(self, k, nb):
         """Best feasible (cost, rot, i, j) for part k given the current occupancy; None if no feasible cell."""
@@ -202,6 +235,9 @@ class Placer:
         blk = (self.occ[side] > 0) | self.static[side]
         S = np.zeros((self.H + 1, self.W + 1), dtype=np.int32)
         np.cumsum(np.cumsum(blk, axis=0, dtype=np.int32), axis=1, out=S[1:, 1:])
+        blo = (self.occ[1 - side] > 0) | self.solid[1 - side]
+        So = np.zeros((self.H + 1, self.W + 1), dtype=np.int32)
+        np.cumsum(np.cumsum(blo, axis=0, dtype=np.int32), axis=1, out=So[1:, 1:])
         res = None
         ax, ay = self.p.anchor
         for r in range(4):
@@ -210,9 +246,14 @@ class Placer:
                 continue
             cnt = S[h:, w:] - S[:-h, w:] - S[h:, :-w] + S[:-h, :-w]
             feas = cnt == 0
+            ni, nj = feas.shape[1], feas.shape[0]
+            for a0, b0, a1, b1 in self.th[k][r]:
+                if not feas.any():
+                    break
+                c2 = So[b1:b1 + nj, a1:a1 + ni] - So[b0:b0 + nj, a1:a1 + ni] - So[b1:b1 + nj, a0:a0 + ni] + So[b0:b0 + nj, a0:a0 + ni]
+                feas &= c2 == 0
             if not feas.any():
                 continue
-            ni, nj = feas.shape[1], feas.shape[0]
             X = self.ox + np.arange(ni) * self.g
             Y = self.oy + np.arange(nj) * self.g
             cx = 1e-3 * np.abs(X + w * self.g / 2 - ax)
