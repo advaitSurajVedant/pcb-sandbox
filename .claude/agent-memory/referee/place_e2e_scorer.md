@@ -27,6 +27,18 @@ from it is informational until the human releases e6 with place-v1.
 - Grid-packing floor (eval/grid_pack.py): the strict rule (reference order, cursor never goes back) failed my own
   52 x 46 mm fixture (6 of 7; a 21 mm part last in order). A no-fit board is a P0 failure row, so the floor can be
   mostly P0 failures: report the fit rate next to the floor's numbers. Loosening the rule is the lead's call.
+  Measured 2026-10-09 (step 2c-1, manifest 22d093f, 35 boards): 25 fit, 10 do not (packer alone, 8 threads, under
+  1 min: runs/referee/p0/grid_fit.py; lines in runs/referee/p0/grid_fit_place-v1.jsonl).
+- A whole place-v1 placer run in the foreground (placement@v2 + fr-keepout v19, 300 s): 6 batches of at most 6
+  boards with --jobs 4 took 17 min of wall time, the longest batch 5 min; router total 1840 s, placer 31 s. The slow
+  board is motor-3xdrv8833-hw_ver1 (272 s, T2 0.75), not the two a PLAN named from v1's timings. A last call with
+  no --boards scores nothing and rewrites summary.json for the whole suite.
+- Before a legality verdict, list the capped DRC types per board (tiers.detail.capped_types): on place-v1 8 boards
+  reach kicad-cli's cap, but only on silk_over_copper / silk_overlap (warnings, in none of P0, T1, T3). A capped
+  shorting, clearance or courtyard type would be another matter (P0's courtyard report fails closed).
+- The gate 1 report (rows table, totals, verdict line, grid fit, cap note) is built by
+  runs/referee/place_report.py RUN_ID GRID_FIT.jsonl OUT_STEM MANIFEST_COMMIT; first result: placement@v2 passed
+  gate 1 (P0 35/35, T0 and T1 failures 0), report scoreboard/reports/2026-10-09-place-v1-placement-v2-draft.md.
 
 **Why:** step 2c and the hidden-test script reuse this; the ceiling and the fit rate change how the headline must
 be reported.
