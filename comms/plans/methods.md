@@ -23,6 +23,21 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 ## History
 Newest first, one bullet each: "- <date> <cycle>: what happened" (opened, gain, plateau, gate, parked, reopened,
 retired).
+- 2026-10-11 20261011-030937-c1: no version scored, no gate, no status change; counts unchanged (placement 10 of 27,
+  joint-search 7 of 27). One builder [measure] step with no line (pcb-0suz, closed, e8d99a1; informational; nothing
+  under router/ changed): a routed trial of the frozen router with every DSN clearance raised to 0.21 mm (G) against
+  the control (C), 2 routes per arm on 1-Wire-Wing and cat-trainer under joint-search-v2's placement and under the
+  human's (16 routes). G ends the router's own legalize deleting on 4 of 4 inputs (29, 34, 114, 83 items -> 0). Open
+  connections: 1-Wire-Wing under the search's placement 1, 1 -> 0, 0 (CLOSES); cat-trainer 0, 1 -> 0, 0 (NO
+  DIFFERENCE by the fixed rule: the control closed once by itself); human side 0 -> 0 on both; no HARMS. The PLAN's
+  rule (CLOSES on both boards) reads "anything else". Reach on dev-v2, my recount with the smallest untyped DSN
+  clearance (runs/lead/review-030937/gap_default.tsv; the builder's 35 of 56 follow my spec's wider definition, which
+  takes in smd_smd rules): 6 of 56 boards, the scorer deletes copper on all 6 in at least one of v21's 3 e6 runs,
+  .0203 of the .0490 mean T2 missing; 16 more boards at margin = clearance, 5 of them with scorer-deleted copper
+  (.0166). No dev-v2 board was routed under G. fr-keepout stays parked (frozen at v21); a fix version would reopen it
+  and change the pin (a release request): the next PLAN's decision. Referee: pcb-82go step 1 (322cb2b), the
+  hidden-test path for placement under p1 as a patch file under runs/referee/holdout-place/ (no eval/ edit); it
+  expects about 9 of the 209 hidden boards kept. Files: runs/builder/fr-clearance-trial/README.md, trial.tsv.
 - 2026-10-11 20261011-002824-c1: joint-search GATE 2 PASSED at 7 of 9 builder steps, and a GAIN by the Referee's
   line_gain (against the grid bar). The Referee's run (pcb-l40, 70a6aac;
   scoreboard/reports/2026-10-11-joint-search-v2-place-v1-p1.md) of joint-search-v2 (registered by the builder at
