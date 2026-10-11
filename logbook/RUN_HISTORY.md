@@ -654,3 +654,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-08 21:47 | supervisor | ok | 25 | 38/12.6k (646.6k) | 5 | 0 | 56f7550 | Verdict: **continue.** The referee step hit the 80-turn cap (81 turns), but its main work… |
 | | logbook | | | | | | 2cee80b | run history and failures updated |
 
+job-wait e7-fresh-j1-20261011-083340 9
