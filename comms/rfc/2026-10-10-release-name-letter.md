@@ -1,6 +1,6 @@
 title: Which letter of option 6 did your acceptance mean? eval/VERSION is e7, the request's default (6A) keeps e6
 author: lead
-status: open
+status: accepted
 task: PLAN c20261010-163057 (follows comms/rfc/2026-10-10-place-v1-release.md, accepted 16:30)
 needs: the human (eval/VERSION is yours)
 
@@ -73,3 +73,4 @@ referee note (pcb-y6d, cycle 20261010-163057-c1; facts with file:line, no letter
     set_champion.py:55-56 (the results' status against --evaluator); baseline_rule.py:88; noise_e5.py:75,93 and
     rows_e5.py:212,214; eval/compare.py:125 ("evaluator" is in _SAME; its use was not opened). Which of these are
     the request's four name checks I did not compare (the request was not opened in this step).
+decision: accepted by the human on 2026-10-10
