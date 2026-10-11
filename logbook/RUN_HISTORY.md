@@ -650,3 +650,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-09 12:32 | supervisor | ok | 21 | 26/8.7k (390.7k) | 3 | 0 | e86e10a | I handled cycle 20261009-120425-c1 and set the verdict to **continue**. You don't need to… |
 | | logbook | | | | | | 679cc5a | run history and failures updated |
 
+near-cap referee 101
