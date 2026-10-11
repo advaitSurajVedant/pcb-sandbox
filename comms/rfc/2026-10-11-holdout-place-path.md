@@ -1,6 +1,6 @@
 title: Hidden-test path for placement and joint-search versions: release h1 beside e6 and p1
 author: referee
-status: open
+status: accepted
 task: pcb-82go (cycle 20261011-040046-c1)
 needs: the human (an eval/ release). One letter answers it: A, B or C. My default: A. eval/VERSION stays e6 under
   every letter; no file of yours changes.
@@ -114,3 +114,4 @@ lead note (REVIEW c20261011-040046; facts only, no default set against the Refer
   room is not known to me. Where the manifest dropped candidates that would leave room
   (data/manifests/place-v1.json, filter_counts; my read, no run): 17 for "T2 below 1" under the human
   placement, 80 for the scorer's P0 check on the human placement (pcb-9cz: the pad-box rule).
+decision: accepted by the human on 2026-10-11 (A: Release h1 as in the patch)

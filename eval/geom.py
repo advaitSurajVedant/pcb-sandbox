@@ -3,6 +3,8 @@
 Units are mm in KiCad board coordinates (y grows downward). A footprint at (fx, fy, a) maps a local point
 (x, y) to (fx + x cos a + y sin a, fy - x sin a + y cos a); pad angles in the file are absolute (they already
 include the footprint rotation). Both facts are checked by eval/tests/test_geom.py on demo boards.
+A pad's (x, y) is its hole (KiCad's pad position). Its copper shape is centred at Pad.centre(): the hole plus
+the pad's (drill ... (offset dx dy)) turned by the pad angle, as KiCad's PAD::ShapePos.
 """
 from __future__ import annotations
 
@@ -66,6 +68,14 @@ class Pad:
     w: float
     h: float
     layers: list[str] = field(default_factory=list)
+    ox: float = 0.0  # (drill ... (offset ox oy)): the copper centre relative to the hole, in the pad's frame
+    oy: float = 0.0
+
+    def centre(self) -> tuple[float, float]:
+        """Centre of the copper shape: the hole (x, y) unless the pad has a drill offset."""
+        if self.ox == 0.0 and self.oy == 0.0:
+            return self.x, self.y
+        return transform(self.x, self.y, self.angle, self.ox, self.oy)
 
     def on_layer(self, layer: str) -> bool:
         return any(_layer_match(spec, layer) for spec in self.layers)
@@ -74,7 +84,8 @@ class Pad:
         """Is the point inside the pad's main shape (custom pads: anchor only; roundrect: as rect)?"""
         a = math.radians(self.angle)
         c, s = math.cos(a), math.sin(a)
-        dx, dy = px - self.x, py - self.y
+        cx0, cy0 = self.centre()
+        dx, dy = px - cx0, py - cy0
         lx, ly = dx * c - dy * s, dx * s + dy * c  # inverse of transform()
         w2, h2 = self.w / 2, self.h / 2
         if self.shape == "circle":
@@ -113,9 +124,12 @@ def pads(tree, nm=None) -> list[Pad]:
             size = sexpr.find(p, "size")
             w, h = (float(size[1]), float(size[2])) if size is not None else (0.0, 0.0)
             lay = sexpr.find(p, "layers")
+            drill = sexpr.find(p, "drill")
+            off = sexpr.find(drill, "offset") if drill is not None else None
+            ox, oy = (float(off[1]), float(off[2])) if off is not None and len(off) > 2 else (0.0, 0.0)
             x, y = transform(fx, fy, fa, px, py)
             out.append(Pad(ref, str(p[1]), net_of(p, nm), x, y, pa, str(p[3]) if len(p) > 3 else "?", w, h,
-                           [str(a) for a in lay[1:]] if lay is not None else []))
+                           [str(a) for a in lay[1:]] if lay is not None else [], ox, oy))
     return out
 
 

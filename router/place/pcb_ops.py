@@ -79,6 +79,19 @@ def box(fp):
         r = [min(r[0], t[0]), min(r[1], t[1]), max(r[2], t[2]), max(r[3], t[3])]
     return r, src, th, al
 
+def cupads(fp):
+    """Copper extent of every pad (bounding box, NOT grown), mm; pads with no copper layer and no hole are skipped."""
+    out = []
+    for p in fp.Pads():
+        try:
+            cu = p.IsOnCopperLayer() or p.GetDrillSize().x > 0
+        except Exception:
+            cu = True
+        if cu:
+            q = p.GetBoundingBox()
+            out.append([q.GetX() / MM, q.GetY() / MM, q.GetRight() / MM, q.GetBottom() / MM])
+    return out
+
 def pads(fp):
     return [[p.GetNetname(), p.GetPosition().x / MM, p.GetPosition().y / MM] for p in fp.Pads() if p.GetNetname()]
 
@@ -109,10 +122,12 @@ if op == "dump":
                 bx = [bx[0] - d["x"], bx[1] - d["y"], bx[2] - d["x"], bx[3] - d["y"]]
                 th = [[t[0] - d["x"], t[1] - d["y"], t[2] - d["x"], t[3] - d["y"]] for t in th]
                 pd = [[n, x - d["x"], y - d["y"]] for n, x, y in pads(fp)]
-                d["var"].append({"box": bx, "src": src, "pads": pd, "th": th})
+                cu = [[t[0] - d["x"], t[1] - d["y"], t[2] - d["x"], t[3] - d["y"]] for t in cupads(fp)]
+                d["var"].append({"box": bx, "src": src, "pads": pd, "th": th, "cu": cu})
             fp.SetOrientationDegrees(orig)
         parts.append(d)
-    print(json.dumps({"ok": bool(ok), "area": rings(area), "keepouts": keeps, "parts": parts, "clr": CLR}))
+    print(json.dumps({"ok": bool(ok), "area": rings(area), "keepouts": keeps, "parts": parts, "clr": CLR,
+                      "edge_clr": _d.m_CopperEdgeClearance / MM}))
 elif op == "write":
     plan = json.load(open(args[2]))  # {uuid: [x_mm, y_mm, rot_deg]}
     by = dict((fp.m_Uuid.AsString(), fp) for fp in b.GetFootprints())

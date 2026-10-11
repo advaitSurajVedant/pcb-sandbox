@@ -345,6 +345,46 @@ def r_dup_uuid_reordered(tree) -> None:
     _swap_in_file(tree, *_dup_pair(tree))
 
 
+OFFSET_PAD_SHIFT = 0.4  # mm: p_offset_pad shortens the pad's long side by this and moves the copper by half of it
+
+
+def p_offset_pad(tree) -> None:
+    """e7: the first (file order) through-hole rect or oval pad on a zone-free signal net, with a round drill and
+    room for it, gets a drill offset: its long side becomes OFFSET_PAD_SHIFT shorter and the copper moves by half of
+    that along the side. The new copper lies inside the old (no new clearance error) and the hole stays inside it
+    with at least 0.25 mm of ring. Suite boards with such pads: prog-cc-100mA, badge2016, PWRmeter (pcb-t83)."""
+    nets, nm = set(_signal_nets(tree)), geom.netmap(tree)
+    for fp in sexpr.children(tree, "footprint"):
+        for pad in sexpr.children(fp, "pad"):
+            size, drill = sexpr.find(pad, "size"), sexpr.find(pad, "drill")
+            if (len(pad) < 4 or str(pad[2]) != "thru_hole" or str(pad[3]) not in ("rect", "oval") or size is None
+                    or drill is None or len(drill) != 2 or geom.net_of(pad, nm) not in nets):
+                continue
+            w, h, hole = float(size[1]), float(size[2]), float(drill[1])
+            if max(w, h) - hole < 2 * OFFSET_PAD_SHIFT + 0.5 or (
+                    str(pad[3]) == "oval" and max(w, h) - OFFSET_PAD_SHIFT < min(w, h)):
+                continue
+            i = 1 if w >= h else 2  # the long side: the pad's own x or y
+            size[i] = f"{float(size[i]) - OFFSET_PAD_SHIFT:g}"
+            off = ["0", "0"]
+            off[i - 1] = f"{OFFSET_PAD_SHIFT / 2:g}"
+            drill.append(["offset", *off])
+            return
+    raise CanaryError("no through-hole pad can take a drill offset")
+
+
+def d_offset_pad_foreign_track(tree, pro, name):
+    """A 1.1 mm F.Cu track of another signal net along the offset pad's long side, ending 0.1 mm inside the far end
+    of its real copper. A box centred on the hole ends OFFSET_PAD_SHIFT / 2 short of that end and misses it."""
+    pad = next(p for p in geom.pads(tree) if (p.ox, p.oy) != (0.0, 0.0))
+    (cx, cy), half = pad.centre(), (pad.w if pad.ox else pad.h) / 2
+    n = math.hypot(cx - pad.x, cy - pad.y)
+    ux, uy = (cx - pad.x) / n, (cy - pad.y) / n
+    other = next(s for s in _signal_nets(tree) if s != pad.net)
+    tree.append(_seg(tree, name, cx + ux * (half + 1.0), cy + uy * (half + 1.0),
+                     cx + ux * (half - 0.1), cy + uy * (half - 0.1), other, "F.Cu", 0.25))
+
+
 DEFECTS = {k[2:]: v for k, v in globals().items() if k.startswith("d_")}
 PREPS = {k[2:]: v for k, v in globals().items() if k.startswith("p_")}
 CONTROL_EDITS = {k[2:]: v for k, v in globals().items() if k.startswith("r_")}
