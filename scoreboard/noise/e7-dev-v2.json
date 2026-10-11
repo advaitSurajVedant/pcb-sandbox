@@ -1,0 +1,6149 @@
+{
+ "release": "e7",
+ "release_commit": "fdd5eef",
+ "eval_tree": "fdd5eef",
+ "suite": "dev-v2",
+ "suite_folder": "dev-v2",
+ "suite_sha256": "2dd54ac0be911f03f8731fbda84b566bf33c6cc03094a36bd39cdab271cb2478",
+ "champion": "fr-keepout@v21",
+ "router_commit": "f5d8428",
+ "task": "pcb-cead",
+ "budget": {
+  "wall_s_per_board": 300,
+  "seeds_if_stochastic": 3,
+  "note": "same for champion and candidate; one board at a time on the referee machine"
+ },
+ "hardware": "AMD Ryzen 9 7950X 16-Core Processor; 32 threads; 61 GiB; Linux 6.1.0-21-amd64",
+ "n_runs": 3,
+ "se_formula": "se_diff = sqrt(2 * sum_b s_b^2) / n: SE of a difference of two single-run mean T2s of one version over the group's n boards; s_b = sample standard deviation (ddof 1) of board b's T2 over its uncensored runs; boards taken as independent; a board with fewer than 2 uncensored runs gets the mean variance of the others. noise_floor = max(2.5 * se_diff, 0.005). Cross-check se_diff_run_means = sqrt(2) * sd of the run means (2 degrees of freedom).",
+ "floor_rule": "noise_floor = max(2.5 * se_diff, 0.005) per group (program.md, Noise floor)",
+ "censor_rule": "row status timeout or cpu.json status started; listed, never scored",
+ "generated_by": "scoreboard/tools/noise_e7.py (rows: scoreboard/tools/compose_e7.py; arithmetic: scoreboard/tools/noise_e6.py and noise_e5.py, unchanged)",
+ "groups": {
+  "real": {
+   "n_boards": 56,
+   "n_boards_spread_unknown": 0,
+   "noisy_boards": [
+    "pcbench__4_digit_hex_display_4_digit_display",
+    "pcbench__NRC2016_usb_sio",
+    "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "pcbench__ThinkerShield_ThinkerShield",
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__deskbot_breakout",
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+    "pcbench__karabas-nano_karabas-nano-revB",
+    "pcbench__kitspace_120-channel-test-board",
+    "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+    "pcbench__kitspace_dropbot-front-panel",
+    "pcbench__srambo_1_srambo_1",
+    "pcbench__wavegen_waveform-generator"
+   ],
+   "clean_flip_boards": [
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__deskbot_breakout",
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+   ],
+   "censored_boards": [],
+   "run_means_T2": [
+    0.952637,
+    0.949924,
+    0.951134
+   ],
+   "run_clean_counts": [
+    16,
+    18,
+    18
+   ],
+   "run_means_over_boards": 56,
+   "mean_T2_all_runs": 0.951232,
+   "se_diff": 0.002058,
+   "se_diff_run_means": 0.001922,
+   "noise_floor": 0.005145,
+   "informational_se_one_run_vs_mean_of_runs": 0.00168,
+   "informational_se_diff_if_top_board_had_no_spread": 0.001574,
+   "max_board_spread": 0.052517,
+   "top_variance_boards": [
+    {
+     "board": "pcbench__NRC2016_usb_sio",
+     "spread": 0.052517,
+     "share_of_variance": 0.415297
+    },
+    {
+     "board": "pcbench__kitspace_dropbot-front-panel",
+     "spread": 0.045325,
+     "share_of_variance": 0.309337
+    },
+    {
+     "board": "pcbench__wavegen_waveform-generator",
+     "spread": 0.031388,
+     "share_of_variance": 0.148346
+    },
+    {
+     "board": "pcbench__deskbot_breakout",
+     "spread": 0.016981,
+     "share_of_variance": 0.043419
+    },
+    {
+     "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+     "spread": 0.012284,
+     "share_of_variance": 0.022722
+    }
+   ]
+  }
+ },
+ "drc_cap": {
+  "boards_per_capped_type_run_1": {
+   "lib_footprint_issues": 6,
+   "silk_over_copper": 8,
+   "silk_overlap": 1,
+   "solder_mask_bridge": 2,
+   "text_height": 1
+  },
+  "boards_with_a_capped_type_run_1": 13,
+  "same_types_in_every_run": true,
+  "boards_with_a_capped_error_type": [
+   "pcbench__badge2016_Badge_init",
+   "pcbench__karabas-nano_karabas-nano-revB"
+  ],
+  "capped_error_types": [
+   "solder_mask_bridge"
+  ],
+  "t1_t2_types_capped": [],
+  "note": "kicad-cli lists at most 199 violations per type (499 for clearance); a capped type that the evaluator counts as an error makes T3 a lower bound on that board"
+ },
+ "censored": [],
+ "runs": [
+  {
+   "run": 1,
+   "id": "fr-keepout@v21-e7-c1",
+   "dir": "runs/eval/fr-keepout@v21-e7-c1/dev-v2",
+   "results_sha256": "91896c98cb419cb8b6796dfdc8283eeebb9580ca45be7cf1e893e73af63c4a1a",
+   "job_record": "runs/referee/e7-step3/composed-record.json",
+   "router_commit": "f5d8428",
+   "started": "2026-10-10T09:41:52",
+   "finished": "2026-10-10T11:05:08",
+   "rows": 56,
+   "censored": [],
+   "errors": [],
+   "T0_failures": 0,
+   "T1_total": 0,
+   "wall_s": 4995.9,
+   "cpu_s": 6897.2,
+   "cpu_s_sum_of_boards": 6675.2,
+   "cpu_json_missing": 0,
+   "load_start": [
+    0.72,
+    1.04,
+    1.19
+   ],
+   "load_end": [
+    1.51,
+    1.76,
+    2.19
+   ],
+   "affinity": [
+    "0-7,16-23"
+   ],
+   "boards_at_or_over_budget_s": [],
+   "boards_with_capped_drc_types": [
+    "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+    "pcbench__Aleste-520EX_aleste",
+    "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+    "pcbench__NRC2016_usb_sio",
+    "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "pcbench__badge2016_Badge_init",
+    "pcbench__f.60_keyboard",
+    "pcbench__karabas-nano_karabas-nano-revB",
+    "pcbench__kitspace_120-channel-test-board",
+    "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+    "pcbench__kitspace_dropbot-front-panel",
+    "pcbench__ponchoeduciaaiot_ponchoeduciaaiot"
+   ],
+   "canary_gate": {
+    "total": 21,
+    "flagged": 21,
+    "false_positives": []
+   },
+   "kicad_version": "9.0.8",
+   "eval_commit": "fdd5eefafc985e75f08355fe89c331aff3835951",
+   "evaluator": "e7",
+   "boards_with_kept_drc_json": 0,
+   "aggregate_checked": {
+    "n": 56,
+    "mean_T2": 0.9526368839493918,
+    "clean_pass_rate": 0.2857142857142857,
+    "T0_failures": 0,
+    "total_T1": 0.0
+   }
+  },
+  {
+   "run": 2,
+   "id": "fr-keepout@v21-e7-c2",
+   "dir": "runs/eval/fr-keepout@v21-e7-c2/dev-v2",
+   "results_sha256": "d0c65900aa643c1dbb8362c2c8860ca7d20d84b998d02f06ea47bc165d84af91",
+   "job_record": "runs/referee/e7-step3/composed-record.json",
+   "router_commit": "f5d8428",
+   "started": "2026-10-10T11:21:57",
+   "finished": "2026-10-10T12:45:43",
+   "rows": 56,
+   "censored": [],
+   "errors": [],
+   "T0_failures": 0,
+   "T1_total": 0,
+   "wall_s": 5026.2,
+   "cpu_s": 6884.8,
+   "cpu_s_sum_of_boards": 6625.3,
+   "cpu_json_missing": 0,
+   "load_start": [
+    1.47,
+    1.43,
+    1.61
+   ],
+   "load_end": [
+    1.46,
+    1.54,
+    2.57
+   ],
+   "affinity": [
+    "0-7,16-23"
+   ],
+   "boards_at_or_over_budget_s": [],
+   "boards_with_capped_drc_types": [
+    "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+    "pcbench__Aleste-520EX_aleste",
+    "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+    "pcbench__NRC2016_usb_sio",
+    "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "pcbench__badge2016_Badge_init",
+    "pcbench__f.60_keyboard",
+    "pcbench__karabas-nano_karabas-nano-revB",
+    "pcbench__kitspace_120-channel-test-board",
+    "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+    "pcbench__kitspace_dropbot-front-panel",
+    "pcbench__ponchoeduciaaiot_ponchoeduciaaiot"
+   ],
+   "canary_gate": {
+    "total": 21,
+    "flagged": 21,
+    "false_positives": []
+   },
+   "kicad_version": "9.0.8",
+   "eval_commit": "fdd5eefafc985e75f08355fe89c331aff3835951",
+   "evaluator": "e7",
+   "boards_with_kept_drc_json": 0,
+   "aggregate_checked": {
+    "n": 56,
+    "mean_T2": 0.949923845778514,
+    "clean_pass_rate": 0.32142857142857145,
+    "T0_failures": 0,
+    "total_T1": 0.0
+   }
+  },
+  {
+   "run": 3,
+   "id": "fr-keepout@v21-e7-c3",
+   "dir": "runs/eval/fr-keepout@v21-e7-c3/dev-v2",
+   "results_sha256": "701748c1ca0517eca2568515c32639fd5d3193cccbb6d87eb1123b6b1b04a26d",
+   "job_record": "runs/referee/e7-step3/composed-record.json",
+   "router_commit": "f5d8428",
+   "started": "2026-10-10T13:02:21",
+   "finished": "2026-10-10T14:26:15",
+   "rows": 56,
+   "censored": [],
+   "errors": [],
+   "T0_failures": 0,
+   "T1_total": 0,
+   "wall_s": 5034.0,
+   "cpu_s": 6867.5,
+   "cpu_s_sum_of_boards": 6658.0,
+   "cpu_json_missing": 0,
+   "load_start": [
+    1.27,
+    1.28,
+    1.75
+   ],
+   "load_end": [
+    2.26,
+    1.82,
+    1.73
+   ],
+   "affinity": [
+    "0-7,16-23"
+   ],
+   "boards_at_or_over_budget_s": [],
+   "boards_with_capped_drc_types": [
+    "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+    "pcbench__Aleste-520EX_aleste",
+    "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+    "pcbench__NRC2016_usb_sio",
+    "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "pcbench__badge2016_Badge_init",
+    "pcbench__f.60_keyboard",
+    "pcbench__karabas-nano_karabas-nano-revB",
+    "pcbench__kitspace_120-channel-test-board",
+    "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+    "pcbench__kitspace_dropbot-front-panel",
+    "pcbench__ponchoeduciaaiot_ponchoeduciaaiot"
+   ],
+   "canary_gate": {
+    "total": 21,
+    "flagged": 21,
+    "false_positives": []
+   },
+   "kicad_version": "9.0.8",
+   "eval_commit": "fdd5eefafc985e75f08355fe89c331aff3835951",
+   "evaluator": "e7",
+   "boards_with_kept_drc_json": 0,
+   "aggregate_checked": {
+    "n": 56,
+    "mean_T2": 0.9511339069226673,
+    "clean_pass_rate": 0.32142857142857145,
+    "T0_failures": 0,
+    "total_T1": 0.0
+   }
+  }
+ ],
+ "boards": {
+  "pcbench__4_digit_hex_display_4_digit_display": {
+   "group": "real",
+   "T2_by_run": [
+    0.925926,
+    0.925926,
+    0.944444
+   ],
+   "T2_mean": 0.932099,
+   "T2_spread": 0.010692,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    2,
+    3,
+    3
+   ],
+   "runtime_s_by_run": [
+    264.329,
+    261.09,
+    264.305
+   ],
+   "cpu_s_by_run": [
+    366.503,
+    359.729,
+    363.274
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    264.278,
+    261.043,
+    264.277
+   ],
+   "started_by_run": [
+    "2026-10-10T09:42:55",
+    "2026-10-10T11:22:51",
+    "2026-10-10T13:03:15"
+   ],
+   "finished_by_run": [
+    "2026-10-10T09:47:19",
+    "2026-10-10T11:27:12",
+    "2026-10-10T13:07:39"
+   ],
+   "load1_start_by_run": [
+    0.82,
+    1.26,
+    1.26
+   ],
+   "load1_end_by_run": [
+    1.39,
+    1.77,
+    1.23
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__74Logic_SA_ADC_SA-ADC": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    96,
+    96,
+    96
+   ],
+   "runtime_s_by_run": [
+    237.576,
+    237.42,
+    238.132
+   ],
+   "cpu_s_by_run": [
+    293.137,
+    296.608,
+    296.411
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    237.542,
+    237.373,
+    238.096
+   ],
+   "started_by_run": [
+    "2026-10-10T09:47:27",
+    "2026-10-10T11:27:19",
+    "2026-10-10T13:07:47"
+   ],
+   "finished_by_run": [
+    "2026-10-10T09:51:24",
+    "2026-10-10T11:31:17",
+    "2026-10-10T13:11:45"
+   ],
+   "load1_start_by_run": [
+    1.33,
+    1.63,
+    1.19
+   ],
+   "load1_end_by_run": [
+    1.63,
+    1.42,
+    1.11
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    3,
+    3,
+    3
+   ],
+   "runtime_s_by_run": [
+    8.028,
+    7.977,
+    8.48
+   ],
+   "cpu_s_by_run": [
+    21.274,
+    18.448,
+    23.564
+   ],
+   "capped_types_by_run": [
+    [
+     "silk_over_copper"
+    ],
+    [
+     "silk_over_copper"
+    ],
+    [
+     "silk_over_copper"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    7.975,
+    7.926,
+    8.45
+   ],
+   "started_by_run": [
+    "2026-10-10T09:51:26",
+    "2026-10-10T11:31:19",
+    "2026-10-10T13:11:47"
+   ],
+   "finished_by_run": [
+    "2026-10-10T09:51:34",
+    "2026-10-10T11:31:27",
+    "2026-10-10T13:11:56"
+   ],
+   "load1_start_by_run": [
+    1.63,
+    1.42,
+    1.02
+   ],
+   "load1_end_by_run": [
+    1.45,
+    1.95,
+    1.5
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__Aleste-520EX_aleste": {
+   "group": "real",
+   "T2_by_run": [
+    0.58354,
+    0.58354,
+    0.58354
+   ],
+   "T2_mean": 0.58354,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    24,
+    24,
+    24
+   ],
+   "runtime_s_by_run": [
+    257.32,
+    256.937,
+    257.732
+   ],
+   "cpu_s_by_run": [
+    321.338,
+    320.627,
+    326.446
+   ],
+   "capped_types_by_run": [
+    [
+     "lib_footprint_issues",
+     "silk_over_copper",
+     "silk_overlap"
+    ],
+    [
+     "lib_footprint_issues",
+     "silk_over_copper",
+     "silk_overlap"
+    ],
+    [
+     "lib_footprint_issues",
+     "silk_over_copper",
+     "silk_overlap"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    257.263,
+    256.905,
+    257.707
+   ],
+   "started_by_run": [
+    "2026-10-10T09:51:35",
+    "2026-10-10T11:31:28",
+    "2026-10-10T13:11:56"
+   ],
+   "finished_by_run": [
+    "2026-10-10T09:55:53",
+    "2026-10-10T11:35:45",
+    "2026-10-10T13:16:14"
+   ],
+   "load1_start_by_run": [
+    1.45,
+    1.95,
+    1.46
+   ],
+   "load1_end_by_run": [
+    3.4,
+    1.87,
+    1.74
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__AmpOne_dev-AmpOne": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    16.946,
+    16.948,
+    16.997
+   ],
+   "cpu_s_by_run": [
+    36.362,
+    36.451,
+    36.827
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    16.916,
+    16.916,
+    16.967
+   ],
+   "started_by_run": [
+    "2026-10-10T09:56:54",
+    "2026-10-10T11:36:46",
+    "2026-10-10T13:17:16"
+   ],
+   "finished_by_run": [
+    "2026-10-10T09:57:11",
+    "2026-10-10T11:37:03",
+    "2026-10-10T13:17:33"
+   ],
+   "load1_start_by_run": [
+    1.84,
+    1.5,
+    1.56
+   ],
+   "load1_end_by_run": [
+    2.12,
+    1.62,
+    1.79
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    16,
+    16,
+    16
+   ],
+   "runtime_s_by_run": [
+    7.379,
+    7.427,
+    7.478
+   ],
+   "cpu_s_by_run": [
+    15.163,
+    14.769,
+    14.698
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    7.343,
+    7.385,
+    7.414
+   ],
+   "started_by_run": [
+    "2026-10-10T09:57:12",
+    "2026-10-10T11:37:04",
+    "2026-10-10T13:17:34"
+   ],
+   "finished_by_run": [
+    "2026-10-10T09:57:20",
+    "2026-10-10T11:37:12",
+    "2026-10-10T13:17:42"
+   ],
+   "load1_start_by_run": [
+    2.03,
+    1.62,
+    1.79
+   ],
+   "load1_end_by_run": [
+    1.94,
+    1.96,
+    1.66
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__ESPLux_Board": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    2,
+    2,
+    2
+   ],
+   "runtime_s_by_run": [
+    33.383,
+    33.385,
+    33.381
+   ],
+   "cpu_s_by_run": [
+    54.328,
+    53.818,
+    55.604
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    33.331,
+    33.335,
+    33.32
+   ],
+   "started_by_run": [
+    "2026-10-10T09:57:21",
+    "2026-10-10T11:37:13",
+    "2026-10-10T13:17:43"
+   ],
+   "finished_by_run": [
+    "2026-10-10T09:57:54",
+    "2026-10-10T11:37:46",
+    "2026-10-10T13:18:16"
+   ],
+   "load1_start_by_run": [
+    1.94,
+    1.96,
+    1.66
+   ],
+   "load1_end_by_run": [
+    1.86,
+    1.86,
+    1.84
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4": {
+   "group": "real",
+   "T2_by_run": [
+    0.991018,
+    0.991018,
+    0.991018
+   ],
+   "T2_mean": 0.991018,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    33,
+    33,
+    33
+   ],
+   "runtime_s_by_run": [
+    235.137,
+    235.406,
+    246.505
+   ],
+   "cpu_s_by_run": [
+    283.082,
+    289.773,
+    304.526
+   ],
+   "capped_types_by_run": [
+    [
+     "lib_footprint_issues"
+    ],
+    [
+     "lib_footprint_issues"
+    ],
+    [
+     "lib_footprint_issues"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    235.085,
+    235.377,
+    246.439
+   ],
+   "started_by_run": [
+    "2026-10-10T09:57:55",
+    "2026-10-10T11:37:47",
+    "2026-10-10T13:18:17"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:01:50",
+    "2026-10-10T11:41:42",
+    "2026-10-10T13:22:24"
+   ],
+   "load1_start_by_run": [
+    1.86,
+    1.71,
+    1.7
+   ],
+   "load1_end_by_run": [
+    1.38,
+    1.92,
+    1.59
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__NRC2016_usb_sio": {
+   "group": "real",
+   "T2_by_run": [
+    0.903614,
+    0.807229,
+    0.819277
+   ],
+   "T2_mean": 0.843373,
+   "T2_spread": 0.052517,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    11,
+    9,
+    11
+   ],
+   "runtime_s_by_run": [
+    232.787,
+    242.505,
+    239.844
+   ],
+   "cpu_s_by_run": [
+    342.082,
+    359.777,
+    348.52
+   ],
+   "capped_types_by_run": [
+    [
+     "silk_over_copper"
+    ],
+    [
+     "silk_over_copper"
+    ],
+    [
+     "silk_over_copper"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    232.735,
+    242.488,
+    239.779
+   ],
+   "started_by_run": [
+    "2026-10-10T10:01:58",
+    "2026-10-10T11:41:50",
+    "2026-10-10T13:22:31"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:05:50",
+    "2026-10-10T11:45:53",
+    "2026-10-10T13:26:30"
+   ],
+   "load1_start_by_run": [
+    1.33,
+    1.76,
+    1.46
+   ],
+   "load1_end_by_run": [
+    1.26,
+    6.67,
+    1.11
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__Neptune-Hardware_DataAcquisitionBoard": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.923,
+    6.174,
+    6.225
+   ],
+   "cpu_s_by_run": [
+    8.053,
+    8.185,
+    8.362
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.903,
+    6.151,
+    6.161
+   ],
+   "started_by_run": [
+    "2026-10-10T10:05:55",
+    "2026-10-10T11:45:55",
+    "2026-10-10T13:26:36"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:06:01",
+    "2026-10-10T11:46:01",
+    "2026-10-10T13:26:42"
+   ],
+   "load1_start_by_run": [
+    1.24,
+    6.67,
+    1.1
+   ],
+   "load1_end_by_run": [
+    1.22,
+    6.86,
+    1.17
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__NiMH-Charger_NiMH_Charger": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    2,
+    2,
+    2
+   ],
+   "runtime_s_by_run": [
+    6.727,
+    6.675,
+    6.676
+   ],
+   "cpu_s_by_run": [
+    11.149,
+    11.604,
+    12.477
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.688,
+    6.643,
+    6.634
+   ],
+   "started_by_run": [
+    "2026-10-10T10:06:02",
+    "2026-10-10T11:46:02",
+    "2026-10-10T13:26:43"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:06:09",
+    "2026-10-10T11:46:08",
+    "2026-10-10T13:26:49"
+   ],
+   "load1_start_by_run": [
+    1.22,
+    6.86,
+    1.24
+   ],
+   "load1_end_by_run": [
+    1.1,
+    5.96,
+    1.3
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+   "group": "real",
+   "T2_by_run": [
+    0.992147,
+    0.994764,
+    0.997382
+   ],
+   "T2_mean": 0.994764,
+   "T2_spread": 0.002618,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    255.34,
+    255.52,
+    248.786
+   ],
+   "cpu_s_by_run": [
+    327.062,
+    327.469,
+    324.315
+   ],
+   "capped_types_by_run": [
+    [
+     "text_height"
+    ],
+    [
+     "text_height"
+    ],
+    [
+     "text_height"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    255.284,
+    255.462,
+    248.755
+   ],
+   "started_by_run": [
+    "2026-10-10T10:06:09",
+    "2026-10-10T11:46:09",
+    "2026-10-10T13:26:50"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:10:25",
+    "2026-10-10T11:50:25",
+    "2026-10-10T13:30:59"
+   ],
+   "load1_start_by_run": [
+    1.1,
+    5.96,
+    1.3
+   ],
+   "load1_end_by_run": [
+    3.43,
+    59.6,
+    1.68
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+   "group": "real",
+   "T2_by_run": [
+    0.941828,
+    0.939058,
+    0.939058
+   ],
+   "T2_mean": 0.939982,
+   "T2_spread": 0.001599,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    183,
+    194,
+    189
+   ],
+   "runtime_s_by_run": [
+    257.089,
+    257.032,
+    257.251
+   ],
+   "cpu_s_by_run": [
+    387.378,
+    371.466,
+    376.276
+   ],
+   "capped_types_by_run": [
+    [
+     "lib_footprint_issues",
+     "silk_over_copper"
+    ],
+    [
+     "lib_footprint_issues",
+     "silk_over_copper"
+    ],
+    [
+     "lib_footprint_issues",
+     "silk_over_copper"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    257.069,
+    256.968,
+    257.209
+   ],
+   "started_by_run": [
+    "2026-10-10T10:10:26",
+    "2026-10-10T11:50:27",
+    "2026-10-10T13:31:00"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:14:43",
+    "2026-10-10T11:54:44",
+    "2026-10-10T13:35:18"
+   ],
+   "load1_start_by_run": [
+    3.43,
+    62.27,
+    1.68
+   ],
+   "load1_end_by_run": [
+    3.26,
+    9.59,
+    2.19
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__PCB_serie_led_strip": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.724,
+    7.148,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    5.491,
+    6.23,
+    5.121
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.674,
+    7.093,
+    5.602
+   ],
+   "started_by_run": [
+    "2026-10-10T10:15:02",
+    "2026-10-10T11:55:19",
+    "2026-10-10T13:35:46"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:15:08",
+    "2026-10-10T11:55:26",
+    "2026-10-10T13:35:52"
+   ],
+   "load1_start_by_run": [
+    3.51,
+    14.04,
+    1.72
+   ],
+   "load1_end_by_run": [
+    3.95,
+    14.04,
+    1.58
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__RASPMINI_RASPmini": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    35,
+    35,
+    35
+   ],
+   "runtime_s_by_run": [
+    7.326,
+    8.131,
+    7.327
+   ],
+   "cpu_s_by_run": [
+    15.833,
+    20.031,
+    15.963
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    7.298,
+    8.094,
+    7.285
+   ],
+   "started_by_run": [
+    "2026-10-10T10:15:09",
+    "2026-10-10T11:55:26",
+    "2026-10-10T13:35:53"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:15:16",
+    "2026-10-10T11:55:35",
+    "2026-10-10T13:36:00"
+   ],
+   "load1_start_by_run": [
+    3.71,
+    14.04,
+    1.53
+   ],
+   "load1_end_by_run": [
+    3.5,
+    13.03,
+    1.41
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__SynthDrumTrigger_Synth_Drum_Trigger": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    18.196,
+    16.259,
+    14.59
+   ],
+   "cpu_s_by_run": [
+    32.045,
+    29.738,
+    26.536
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    18.137,
+    16.21,
+    14.528
+   ],
+   "started_by_run": [
+    "2026-10-10T10:15:17",
+    "2026-10-10T11:55:35",
+    "2026-10-10T13:36:01"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:15:35",
+    "2026-10-10T11:55:52",
+    "2026-10-10T13:36:16"
+   ],
+   "load1_start_by_run": [
+    3.5,
+    13.03,
+    1.41
+   ],
+   "load1_end_by_run": [
+    4.14,
+    11.78,
+    1.18
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__ThinkerShield_ThinkerShield": {
+   "group": "real",
+   "T2_by_run": [
+    0.973333,
+    0.973333,
+    0.96
+   ],
+   "T2_mean": 0.968889,
+   "T2_spread": 0.007698,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    47.102,
+    45.943,
+    48.405
+   ],
+   "cpu_s_by_run": [
+    83.165,
+    80.772,
+    84.06
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    47.064,
+    45.891,
+    48.365
+   ],
+   "started_by_run": [
+    "2026-10-10T10:15:36",
+    "2026-10-10T11:55:53",
+    "2026-10-10T13:36:16"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:16:23",
+    "2026-10-10T11:56:38",
+    "2026-10-10T13:37:05"
+   ],
+   "load1_start_by_run": [
+    4.14,
+    11.23,
+    1.18
+   ],
+   "load1_end_by_run": [
+    3.42,
+    7.2,
+    1.47
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__Thremal-Printer_thermal_printer": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    7.427,
+    7.326,
+    7.327
+   ],
+   "cpu_s_by_run": [
+    15.555,
+    14.538,
+    14.57
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    7.372,
+    7.293,
+    7.267
+   ],
+   "started_by_run": [
+    "2026-10-10T10:16:24",
+    "2026-10-10T11:56:39",
+    "2026-10-10T13:37:06"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:16:31",
+    "2026-10-10T11:56:47",
+    "2026-10-10T13:37:13"
+   ],
+   "load1_start_by_run": [
+    3.39,
+    7.2,
+    1.47
+   ],
+   "load1_end_by_run": [
+    3.2,
+    7.18,
+    1.4
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__USBtin_USBtin": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    4,
+    4,
+    4
+   ],
+   "runtime_s_by_run": [
+    19.098,
+    28.027,
+    19.448
+   ],
+   "cpu_s_by_run": [
+    30.61,
+    42.759,
+    33.961
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    19.064,
+    27.997,
+    19.391
+   ],
+   "started_by_run": [
+    "2026-10-10T10:16:32",
+    "2026-10-10T11:56:48",
+    "2026-10-10T13:37:14"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:16:51",
+    "2026-10-10T11:57:16",
+    "2026-10-10T13:37:33"
+   ],
+   "load1_start_by_run": [
+    3.2,
+    6.77,
+    1.4
+   ],
+   "load1_end_by_run": [
+    3.17,
+    32.54,
+    2.18
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__badge2016_Badge_init": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    199,
+    199,
+    199
+   ],
+   "runtime_s_by_run": [
+    15.843,
+    16.096,
+    16.094
+   ],
+   "cpu_s_by_run": [
+    27.92,
+    29.393,
+    27.992
+   ],
+   "capped_types_by_run": [
+    [
+     "lib_footprint_issues",
+     "solder_mask_bridge"
+    ],
+    [
+     "lib_footprint_issues",
+     "solder_mask_bridge"
+    ],
+    [
+     "lib_footprint_issues",
+     "solder_mask_bridge"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [
+     "solder_mask_bridge"
+    ],
+    [
+     "solder_mask_bridge"
+    ],
+    [
+     "solder_mask_bridge"
+    ]
+   ],
+   "wall_s_by_run": [
+    15.793,
+    16.057,
+    16.069
+   ],
+   "started_by_run": [
+    "2026-10-11T08:34:46",
+    "2026-10-11T08:38:02",
+    "2026-10-11T08:52:41"
+   ],
+   "finished_by_run": [
+    "2026-10-11T08:35:02",
+    "2026-10-11T08:38:18",
+    "2026-10-11T08:52:57"
+   ],
+   "load1_start_by_run": [
+    0.92,
+    0.95,
+    1.21
+   ],
+   "load1_end_by_run": [
+    1.08,
+    1.08,
+    1.02
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__beast-phat_beast-phat": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    7.025,
+    11.958,
+    6.877
+   ],
+   "cpu_s_by_run": [
+    14.594,
+    19.743,
+    13.457
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.967,
+    11.889,
+    6.816
+   ],
+   "started_by_run": [
+    "2026-10-10T10:17:10",
+    "2026-10-10T11:57:47",
+    "2026-10-10T13:37:52"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:17:17",
+    "2026-10-10T11:57:59",
+    "2026-10-10T13:37:58"
+   ],
+   "load1_start_by_run": [
+    3.02,
+    46.09,
+    2.4
+   ],
+   "load1_end_by_run": [
+    3.58,
+    47.97,
+    2.26
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__bypass_crossmix_bypass_crossmix": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    3,
+    3,
+    3
+   ],
+   "runtime_s_by_run": [
+    43.592,
+    63.66,
+    40.735
+   ],
+   "cpu_s_by_run": [
+    88.138,
+    111.005,
+    81.744
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    43.526,
+    63.616,
+    40.701
+   ],
+   "started_by_run": [
+    "2026-10-10T10:17:18",
+    "2026-10-10T11:58:00",
+    "2026-10-10T13:37:59"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:18:02",
+    "2026-10-10T11:59:04",
+    "2026-10-10T13:38:40"
+   ],
+   "load1_start_by_run": [
+    3.45,
+    47.97,
+    2.26
+   ],
+   "load1_end_by_run": [
+    4.59,
+    45.23,
+    2.06
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__cat-trainer_teensy_base_pcb": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    true,
+    true
+   ],
+   "clean_flips": true,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    1,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    65.381,
+    61.135,
+    69.391
+   ],
+   "cpu_s_by_run": [
+    124.786,
+    119.607,
+    117.958
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    65.338,
+    61.112,
+    69.349
+   ],
+   "started_by_run": [
+    "2026-10-10T10:18:03",
+    "2026-10-10T11:59:05",
+    "2026-10-10T13:38:41"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:19:08",
+    "2026-10-10T12:00:06",
+    "2026-10-10T13:39:50"
+   ],
+   "load1_start_by_run": [
+    4.59,
+    45.23,
+    2.06
+   ],
+   "load1_end_by_run": [
+    3.58,
+    20.52,
+    2.03
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__cobwebb-junction-box_CobwebbJunctionBox": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.174,
+    6.274,
+    6.175
+   ],
+   "cpu_s_by_run": [
+    7.504,
+    7.718,
+    7.285
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.155,
+    6.242,
+    6.125
+   ],
+   "started_by_run": [
+    "2026-10-10T10:19:10",
+    "2026-10-10T12:00:07",
+    "2026-10-10T13:39:51"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:19:16",
+    "2026-10-10T12:00:13",
+    "2026-10-10T13:39:57"
+   ],
+   "load1_start_by_run": [
+    3.58,
+    20.52,
+    2.03
+   ],
+   "load1_end_by_run": [
+    3.53,
+    18.11,
+    2.03
+   ],
+   "ran_in_beside_window_of_runs": [
+    1,
+    3
+   ]
+  },
+  "pcbench__deskbot_breakout": {
+   "group": "real",
+   "T2_by_run": [
+    0.970588,
+    0.970588,
+    1.0
+   ],
+   "T2_mean": 0.980392,
+   "T2_spread": 0.016981,
+   "clean_by_run": [
+    false,
+    false,
+    true
+   ],
+   "clean_flips": true,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    18.246,
+    18.348,
+    23.216
+   ],
+   "cpu_s_by_run": [
+    37.19,
+    38.879,
+    48.086
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    18.189,
+    18.33,
+    23.154
+   ],
+   "started_by_run": [
+    "2026-10-10T10:19:17",
+    "2026-10-10T12:00:14",
+    "2026-10-10T13:39:58"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:19:35",
+    "2026-10-10T12:00:32",
+    "2026-10-10T13:40:21"
+   ],
+   "load1_start_by_run": [
+    3.53,
+    18.11,
+    1.94
+   ],
+   "load1_end_by_run": [
+    3.38,
+    15.36,
+    1.66
+   ],
+   "ran_in_beside_window_of_runs": [
+    1,
+    3
+   ]
+  },
+  "pcbench__esp-leipa_esp-12": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    2,
+    2,
+    2
+   ],
+   "runtime_s_by_run": [
+    26.617,
+    25.959,
+    25.857
+   ],
+   "cpu_s_by_run": [
+    57.075,
+    55.172,
+    53.542
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    26.553,
+    25.93,
+    25.832
+   ],
+   "started_by_run": [
+    "2026-10-10T10:19:36",
+    "2026-10-10T12:00:33",
+    "2026-10-10T13:40:22"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:20:03",
+    "2026-10-10T12:00:59",
+    "2026-10-10T13:40:48"
+   ],
+   "load1_start_by_run": [
+    3.38,
+    14.45,
+    1.66
+   ],
+   "load1_end_by_run": [
+    3.32,
+    10.53,
+    1.75
+   ],
+   "ran_in_beside_window_of_runs": [
+    1,
+    3
+   ]
+  },
+  "pcbench__f.60_keyboard": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    9.931,
+    9.43,
+    9.381
+   ],
+   "cpu_s_by_run": [
+    26.158,
+    22.435,
+    24.222
+   ],
+   "capped_types_by_run": [
+    [
+     "silk_over_copper"
+    ],
+    [
+     "silk_over_copper"
+    ],
+    [
+     "silk_over_copper"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    9.899,
+    9.365,
+    9.337
+   ],
+   "started_by_run": [
+    "2026-10-10T10:20:04",
+    "2026-10-10T12:01:00",
+    "2026-10-10T13:40:49"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:20:13",
+    "2026-10-10T12:01:09",
+    "2026-10-10T13:40:58"
+   ],
+   "load1_start_by_run": [
+    3.21,
+    10.53,
+    1.75
+   ],
+   "load1_end_by_run": [
+    3.32,
+    9.81,
+    2.44
+   ],
+   "ran_in_beside_window_of_runs": [
+    1,
+    3
+   ]
+  },
+  "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc": {
+   "group": "real",
+   "T2_by_run": [
+    0.978723,
+    1.0,
+    0.978723
+   ],
+   "T2_mean": 0.985816,
+   "T2_spread": 0.012284,
+   "clean_by_run": [
+    false,
+    true,
+    false
+   ],
+   "clean_flips": true,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    17.394,
+    22.352,
+    16.542
+   ],
+   "cpu_s_by_run": [
+    35.137,
+    41.122,
+    34.12
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    17.351,
+    22.288,
+    16.478
+   ],
+   "started_by_run": [
+    "2026-10-10T10:20:15",
+    "2026-10-10T12:01:11",
+    "2026-10-10T13:40:59"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:20:32",
+    "2026-10-10T12:01:33",
+    "2026-10-10T13:41:16"
+   ],
+   "load1_start_by_run": [
+    3.32,
+    9.81,
+    2.44
+   ],
+   "load1_end_by_run": [
+    3.29,
+    7.33,
+    2.64
+   ],
+   "ran_in_beside_window_of_runs": [
+    1,
+    3
+   ]
+  },
+  "pcbench__karabas-nano_karabas-nano-revB": {
+   "group": "real",
+   "T2_by_run": [
+    0.898858,
+    0.898858,
+    0.892333
+   ],
+   "T2_mean": 0.896683,
+   "T2_spread": 0.003767,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    200,
+    200,
+    200
+   ],
+   "runtime_s_by_run": [
+    257.941,
+    256.484,
+    261.098
+   ],
+   "cpu_s_by_run": [
+    314.26,
+    312.886,
+    317.581
+   ],
+   "capped_types_by_run": [
+    [
+     "solder_mask_bridge"
+    ],
+    [
+     "solder_mask_bridge"
+    ],
+    [
+     "solder_mask_bridge"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [
+     "solder_mask_bridge"
+    ],
+    [
+     "solder_mask_bridge"
+    ],
+    [
+     "solder_mask_bridge"
+    ]
+   ],
+   "wall_s_by_run": [
+    257.915,
+    256.424,
+    261.038
+   ],
+   "started_by_run": [
+    "2026-10-10T10:20:33",
+    "2026-10-10T12:01:34",
+    "2026-10-10T13:41:17"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:24:51",
+    "2026-10-10T12:05:50",
+    "2026-10-10T13:45:38"
+   ],
+   "load1_start_by_run": [
+    3.29,
+    7.33,
+    2.64
+   ],
+   "load1_end_by_run": [
+    2.87,
+    1.46,
+    1.54
+   ],
+   "ran_in_beside_window_of_runs": [
+    1,
+    3
+   ]
+  },
+  "pcbench__kitspace_120-channel-test-board": {
+   "group": "real",
+   "T2_by_run": [
+    0.526104,
+    0.53012,
+    0.542169
+   ],
+   "T2_mean": 0.532798,
+   "T2_spread": 0.00836,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    21,
+    20,
+    22
+   ],
+   "runtime_s_by_run": [
+    263.958,
+    262.715,
+    262.723
+   ],
+   "cpu_s_by_run": [
+    343.161,
+    343.157,
+    343.46
+   ],
+   "capped_types_by_run": [
+    [
+     "lib_footprint_issues",
+     "silk_over_copper"
+    ],
+    [
+     "lib_footprint_issues",
+     "silk_over_copper"
+    ],
+    [
+     "lib_footprint_issues",
+     "silk_over_copper"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    263.93,
+    262.673,
+    262.675
+   ],
+   "started_by_run": [
+    "2026-10-10T10:24:55",
+    "2026-10-10T12:05:54",
+    "2026-10-10T13:45:42"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:29:19",
+    "2026-10-10T12:10:17",
+    "2026-10-10T13:50:04"
+   ],
+   "load1_start_by_run": [
+    2.72,
+    1.43,
+    1.5
+   ],
+   "load1_end_by_run": [
+    2.35,
+    1.32,
+    2.52
+   ],
+   "ran_in_beside_window_of_runs": [
+    1,
+    3
+   ]
+  },
+  "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+   "group": "real",
+   "T2_by_run": [
+    0.984227,
+    0.981073,
+    0.981073
+   ],
+   "T2_mean": 0.982124,
+   "T2_spread": 0.001821,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    2,
+    2,
+    2
+   ],
+   "runtime_s_by_run": [
+    261.488,
+    261.986,
+    261.893
+   ],
+   "cpu_s_by_run": [
+    332.157,
+    337.379,
+    334.595
+   ],
+   "capped_types_by_run": [
+    [
+     "lib_footprint_issues"
+    ],
+    [
+     "lib_footprint_issues"
+    ],
+    [
+     "lib_footprint_issues"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    261.454,
+    261.95,
+    261.846
+   ],
+   "started_by_run": [
+    "2026-10-10T10:29:25",
+    "2026-10-10T12:10:24",
+    "2026-10-10T13:50:12"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:33:47",
+    "2026-10-10T12:14:46",
+    "2026-10-10T13:54:34"
+   ],
+   "load1_start_by_run": [
+    2.32,
+    1.19,
+    2.32
+   ],
+   "load1_end_by_run": [
+    5.81,
+    2.07,
+    1.48
+   ],
+   "ran_in_beside_window_of_runs": [
+    1,
+    3
+   ]
+  },
+  "pcbench__kitspace_Control_20Board": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    8,
+    8,
+    8
+   ],
+   "runtime_s_by_run": [
+    22.506,
+    21.954,
+    21.6
+   ],
+   "cpu_s_by_run": [
+    45.74,
+    43.731,
+    43.482
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    22.476,
+    21.904,
+    21.561
+   ],
+   "started_by_run": [
+    "2026-10-10T10:33:49",
+    "2026-10-10T12:14:48",
+    "2026-10-10T13:54:36"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:34:11",
+    "2026-10-10T12:15:10",
+    "2026-10-10T13:54:57"
+   ],
+   "load1_start_by_run": [
+    5.67,
+    2.07,
+    1.48
+   ],
+   "load1_end_by_run": [
+    5.6,
+    1.84,
+    2.11
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__kitspace_PIS": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    84,
+    84,
+    84
+   ],
+   "runtime_s_by_run": [
+    8.378,
+    8.328,
+    8.18
+   ],
+   "cpu_s_by_run": [
+    22.154,
+    21.762,
+    21.277
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    8.341,
+    8.303,
+    8.136
+   ],
+   "started_by_run": [
+    "2026-10-10T10:34:13",
+    "2026-10-10T12:15:12",
+    "2026-10-10T13:54:59"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:34:21",
+    "2026-10-10T12:15:20",
+    "2026-10-10T13:55:07"
+   ],
+   "load1_start_by_run": [
+    5.6,
+    1.84,
+    2.02
+   ],
+   "load1_end_by_run": [
+    5.29,
+    1.64,
+    2.02
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__kitspace_PSLab": {
+   "group": "real",
+   "T2_by_run": [
+    0.749263,
+    0.749263,
+    0.749263
+   ],
+   "T2_mean": 0.749263,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    8,
+    8,
+    8
+   ],
+   "runtime_s_by_run": [
+    252.856,
+    252.827,
+    252.642
+   ],
+   "cpu_s_by_run": [
+    316.874,
+    314.865,
+    315.873
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    252.806,
+    252.778,
+    252.612
+   ],
+   "started_by_run": [
+    "2026-10-10T10:34:22",
+    "2026-10-10T12:15:21",
+    "2026-10-10T13:55:08"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:38:35",
+    "2026-10-10T12:19:34",
+    "2026-10-10T13:59:20"
+   ],
+   "load1_start_by_run": [
+    5.29,
+    1.64,
+    2.02
+   ],
+   "load1_end_by_run": [
+    3.84,
+    1.14,
+    2.17
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__kitspace_RPi_shield": {
+   "group": "real",
+   "T2_by_run": [
+    0.954545,
+    0.954545,
+    0.954545
+   ],
+   "T2_mean": 0.954545,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    5,
+    5,
+    5
+   ],
+   "runtime_s_by_run": [
+    12.786,
+    12.838,
+    12.286
+   ],
+   "cpu_s_by_run": [
+    20.217,
+    20.106,
+    19.511
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    12.725,
+    12.785,
+    12.254
+   ],
+   "started_by_run": [
+    "2026-10-10T10:38:36",
+    "2026-10-10T12:19:35",
+    "2026-10-10T13:59:22"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:38:49",
+    "2026-10-10T12:19:48",
+    "2026-10-10T13:59:34"
+   ],
+   "load1_start_by_run": [
+    3.84,
+    1.13,
+    2.17
+   ],
+   "load1_end_by_run": [
+    4.43,
+    3.39,
+    2.21
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__kitspace_dropbot-front-panel": {
+   "group": "real",
+   "T2_by_run": [
+    0.770732,
+    0.687805,
+    0.760976
+   ],
+   "T2_mean": 0.739837,
+   "T2_spread": 0.045325,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    40,
+    72,
+    54
+   ],
+   "runtime_s_by_run": [
+    260.818,
+    264.258,
+    261.937
+   ],
+   "cpu_s_by_run": [
+    363.439,
+    333.231,
+    352.144
+   ],
+   "capped_types_by_run": [
+    [
+     "silk_over_copper"
+    ],
+    [
+     "silk_over_copper"
+    ],
+    [
+     "silk_over_copper"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    260.763,
+    264.226,
+    261.883
+   ],
+   "started_by_run": [
+    "2026-10-10T10:38:50",
+    "2026-10-10T12:19:49",
+    "2026-10-10T13:59:35"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:43:11",
+    "2026-10-10T12:24:13",
+    "2026-10-10T14:03:57"
+   ],
+   "load1_start_by_run": [
+    4.43,
+    3.39,
+    2.21
+   ],
+   "load1_end_by_run": [
+    3.24,
+    1.36,
+    1.22
+   ],
+   "ran_in_beside_window_of_runs": [
+    1
+   ]
+  },
+  "pcbench__kitspace_flypi": {
+   "group": "real",
+   "T2_by_run": [
+    0.991228,
+    0.991228,
+    0.991228
+   ],
+   "T2_mean": 0.991228,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    35.481,
+    35.532,
+    37.036
+   ],
+   "cpu_s_by_run": [
+    62.208,
+    63.371,
+    66.621
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    35.424,
+    35.495,
+    36.98
+   ],
+   "started_by_run": [
+    "2026-10-10T10:43:24",
+    "2026-10-10T12:24:30",
+    "2026-10-10T14:04:12"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:43:59",
+    "2026-10-10T12:25:06",
+    "2026-10-10T14:04:49"
+   ],
+   "load1_start_by_run": [
+    2.97,
+    1.32,
+    1.09
+   ],
+   "load1_end_by_run": [
+    2.88,
+    1.55,
+    1.47
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__kitspace_led_driver": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    8.932,
+    8.931,
+    8.93
+   ],
+   "cpu_s_by_run": [
+    19.742,
+    23.135,
+    20.288
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    8.906,
+    8.904,
+    8.899
+   ],
+   "started_by_run": [
+    "2026-10-10T10:44:01",
+    "2026-10-10T12:25:07",
+    "2026-10-10T14:04:50"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:44:09",
+    "2026-10-10T12:25:16",
+    "2026-10-10T14:04:59"
+   ],
+   "load1_start_by_run": [
+    2.88,
+    1.55,
+    1.47
+   ],
+   "load1_end_by_run": [
+    2.74,
+    1.47,
+    1.55
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__kitspace_ss_relay": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    7.429,
+    7.477,
+    7.427
+   ],
+   "cpu_s_by_run": [
+    14.513,
+    15.186,
+    14.973
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    7.391,
+    7.41,
+    7.361
+   ],
+   "started_by_run": [
+    "2026-10-10T10:44:10",
+    "2026-10-10T12:25:17",
+    "2026-10-10T14:05:00"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:44:18",
+    "2026-10-10T12:25:24",
+    "2026-10-10T14:05:07"
+   ],
+   "load1_start_by_run": [
+    2.74,
+    1.47,
+    1.55
+   ],
+   "load1_end_by_run": [
+    2.52,
+    1.69,
+    1.42
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__kitspace_trans_switch_volt_amp": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.276,
+    6.577,
+    6.578
+   ],
+   "cpu_s_by_run": [
+    9.835,
+    9.983,
+    9.903
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.245,
+    6.539,
+    6.538
+   ],
+   "started_by_run": [
+    "2026-10-10T10:44:19",
+    "2026-10-10T12:25:25",
+    "2026-10-10T14:05:08"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:44:25",
+    "2026-10-10T12:25:32",
+    "2026-10-10T14:05:15"
+   ],
+   "load1_start_by_run": [
+    2.52,
+    1.69,
+    1.42
+   ],
+   "load1_end_by_run": [
+    2.28,
+    1.79,
+    1.28
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__kitspace_tt_nano_HAT_b1": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    12,
+    12,
+    12
+   ],
+   "runtime_s_by_run": [
+    6.777,
+    6.727,
+    6.725
+   ],
+   "cpu_s_by_run": [
+    10.692,
+    10.653,
+    11.138
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.729,
+    6.688,
+    6.662
+   ],
+   "started_by_run": [
+    "2026-10-10T10:44:26",
+    "2026-10-10T12:25:33",
+    "2026-10-10T14:05:16"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:44:33",
+    "2026-10-10T12:25:39",
+    "2026-10-10T14:05:23"
+   ],
+   "load1_start_by_run": [
+    2.28,
+    1.79,
+    1.28
+   ],
+   "load1_end_by_run": [
+    2.1,
+    1.52,
+    1.42
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__makerspace-emonth_load_box": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    63,
+    63,
+    63
+   ],
+   "runtime_s_by_run": [
+    9.984,
+    9.481,
+    9.982
+   ],
+   "cpu_s_by_run": [
+    26.343,
+    23.54,
+    23.675
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    9.959,
+    9.453,
+    9.958
+   ],
+   "started_by_run": [
+    "2026-10-10T10:44:33",
+    "2026-10-10T12:25:40",
+    "2026-10-10T14:05:23"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:44:43",
+    "2026-10-10T12:25:50",
+    "2026-10-10T14:05:33"
+   ],
+   "load1_start_by_run": [
+    2.1,
+    1.52,
+    1.42
+   ],
+   "load1_end_by_run": [
+    1.94,
+    1.81,
+    1.59
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__mearm-base-pcb_ServoPCB": {
+   "group": "real",
+   "T2_by_run": [
+    0.571429,
+    0.571429,
+    0.571429
+   ],
+   "T2_mean": 0.571429,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    2,
+    2,
+    2
+   ],
+   "runtime_s_by_run": [
+    26.463,
+    26.011,
+    26.56
+   ],
+   "cpu_s_by_run": [
+    46.755,
+    47.255,
+    46.521
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    26.406,
+    25.977,
+    26.504
+   ],
+   "started_by_run": [
+    "2026-10-10T10:44:44",
+    "2026-10-10T12:25:51",
+    "2026-10-10T14:05:34"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:45:11",
+    "2026-10-10T12:26:17",
+    "2026-10-10T14:06:01"
+   ],
+   "load1_start_by_run": [
+    1.78,
+    1.81,
+    1.54
+   ],
+   "load1_end_by_run": [
+    1.65,
+    2.35,
+    1.7
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__mechkeys_isp": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    7,
+    7,
+    7
+   ],
+   "runtime_s_by_run": [
+    15.043,
+    14.992,
+    14.538
+   ],
+   "cpu_s_by_run": [
+    27.506,
+    26.88,
+    24.909
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    14.996,
+    14.956,
+    14.493
+   ],
+   "started_by_run": [
+    "2026-10-10T10:45:13",
+    "2026-10-10T12:26:19",
+    "2026-10-10T14:06:03"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:45:28",
+    "2026-10-10T12:26:34",
+    "2026-10-10T14:06:18"
+   ],
+   "load1_start_by_run": [
+    1.65,
+    2.35,
+    1.7
+   ],
+   "load1_end_by_run": [
+    1.43,
+    1.97,
+    1.74
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__mechkeys_lfk78-jtag": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.926,
+    6.276,
+    6.225
+   ],
+   "cpu_s_by_run": [
+    6.559,
+    6.609,
+    6.685
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.863,
+    6.227,
+    6.2
+   ],
+   "started_by_run": [
+    "2026-10-10T10:45:29",
+    "2026-10-10T12:26:35",
+    "2026-10-10T14:06:18"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:45:35",
+    "2026-10-10T12:26:41",
+    "2026-10-10T14:06:25"
+   ],
+   "load1_start_by_run": [
+    1.43,
+    1.9,
+    1.74
+   ],
+   "load1_end_by_run": [
+    1.29,
+    1.82,
+    1.63
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__mini-whip_mini-whip": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    15.092,
+    15.09,
+    15.091
+   ],
+   "cpu_s_by_run": [
+    26.637,
+    24.113,
+    24.887
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    15.029,
+    15.043,
+    15.027
+   ],
+   "started_by_run": [
+    "2026-10-10T10:45:36",
+    "2026-10-10T12:26:42",
+    "2026-10-10T14:06:25"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:45:51",
+    "2026-10-10T12:26:57",
+    "2026-10-10T14:06:40"
+   ],
+   "load1_start_by_run": [
+    1.29,
+    1.82,
+    1.63
+   ],
+   "load1_end_by_run": [
+    1.15,
+    4.26,
+    1.57
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__mppt-2420-hc_mppt-2420-hc": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    8,
+    8,
+    8
+   ],
+   "runtime_s_by_run": [
+    147.195,
+    167.691,
+    169.434
+   ],
+   "cpu_s_by_run": [
+    194.435,
+    220.275,
+    217.634
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    147.172,
+    167.667,
+    169.388
+   ],
+   "started_by_run": [
+    "2026-10-10T10:45:51",
+    "2026-10-10T12:26:57",
+    "2026-10-10T14:06:41"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:48:19",
+    "2026-10-10T12:29:45",
+    "2026-10-10T14:09:31"
+   ],
+   "load1_start_by_run": [
+    1.15,
+    4.26,
+    1.57
+   ],
+   "load1_end_by_run": [
+    2.98,
+    1.68,
+    1.68
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__nRF24breakoutBoard_nRF24-breakout": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    1,
+    1,
+    1
+   ],
+   "runtime_s_by_run": [
+    6.174,
+    6.076,
+    6.125
+   ],
+   "cpu_s_by_run": [
+    6.263,
+    6.434,
+    6.714
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.128,
+    6.059,
+    6.107
+   ],
+   "started_by_run": [
+    "2026-10-10T10:48:20",
+    "2026-10-10T12:29:47",
+    "2026-10-10T14:09:32"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:48:26",
+    "2026-10-10T12:29:53",
+    "2026-10-10T14:09:39"
+   ],
+   "load1_start_by_run": [
+    3.06,
+    1.68,
+    1.68
+   ],
+   "load1_end_by_run": [
+    2.81,
+    1.87,
+    1.55
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+   "group": "real",
+   "T2_by_run": [
+    0.95098,
+    0.95098,
+    0.95098
+   ],
+   "T2_mean": 0.95098,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    4,
+    6,
+    6
+   ],
+   "runtime_s_by_run": [
+    135.666,
+    83.668,
+    82.674
+   ],
+   "cpu_s_by_run": [
+    219.874,
+    142.367,
+    138.043
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    135.609,
+    83.628,
+    82.625
+   ],
+   "started_by_run": [
+    "2026-10-10T10:48:27",
+    "2026-10-10T12:29:54",
+    "2026-10-10T14:09:39"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:50:43",
+    "2026-10-10T12:31:17",
+    "2026-10-10T14:11:02"
+   ],
+   "load1_start_by_run": [
+    2.81,
+    1.87,
+    1.5
+   ],
+   "load1_end_by_run": [
+    3.06,
+    1.31,
+    1.65
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    36,
+    36,
+    36
+   ],
+   "runtime_s_by_run": [
+    23.161,
+    23.108,
+    23.107
+   ],
+   "cpu_s_by_run": [
+    46.332,
+    46.159,
+    44.167
+   ],
+   "capped_types_by_run": [
+    [
+     "silk_over_copper"
+    ],
+    [
+     "silk_over_copper"
+    ],
+    [
+     "silk_over_copper"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    23.095,
+    23.089,
+    23.085
+   ],
+   "started_by_run": [
+    "2026-10-10T10:50:44",
+    "2026-10-10T12:31:21",
+    "2026-10-10T14:11:06"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:51:07",
+    "2026-10-10T12:31:44",
+    "2026-10-10T14:11:29"
+   ],
+   "load1_start_by_run": [
+    3.06,
+    1.28,
+    1.6
+   ],
+   "load1_end_by_run": [
+    2.97,
+    2.02,
+    1.55
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__prog-cc-100mA_prog-cc-100mA": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    22.905,
+    23.154,
+    29.016
+   ],
+   "cpu_s_by_run": [
+    48.151,
+    50.502,
+    65.994
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    22.856,
+    23.087,
+    28.98
+   ],
+   "started_by_run": [
+    "2026-10-11T08:35:04",
+    "2026-10-11T08:38:20",
+    "2026-10-11T08:52:58"
+   ],
+   "finished_by_run": [
+    "2026-10-11T08:35:27",
+    "2026-10-11T08:38:43",
+    "2026-10-11T08:53:27"
+   ],
+   "load1_start_by_run": [
+    1.08,
+    1.08,
+    0.93
+   ],
+   "load1_end_by_run": [
+    1.05,
+    1.39,
+    1.44
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__pwm-2420-lus_pwm-2420-lus": {
+   "group": "real",
+   "T2_by_run": [
+    0.980989,
+    0.980989,
+    0.980989
+   ],
+   "T2_mean": 0.980989,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    47,
+    47,
+    47
+   ],
+   "runtime_s_by_run": [
+    249.57,
+    257.874,
+    254.679
+   ],
+   "cpu_s_by_run": [
+    323.912,
+    329.88,
+    329.839
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    249.507,
+    257.841,
+    254.648
+   ],
+   "started_by_run": [
+    "2026-10-10T10:51:37",
+    "2026-10-10T12:32:20",
+    "2026-10-10T14:11:59"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:55:46",
+    "2026-10-10T12:36:38",
+    "2026-10-10T14:16:14"
+   ],
+   "load1_start_by_run": [
+    3.02,
+    6.8,
+    1.82
+   ],
+   "load1_end_by_run": [
+    1.22,
+    1.42,
+    1.2
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__rotorcontrol_nanomount": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.726,
+    6.776,
+    6.775
+   ],
+   "cpu_s_by_run": [
+    11.279,
+    11.755,
+    11.79
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.707,
+    6.751,
+    6.752
+   ],
+   "started_by_run": [
+    "2026-10-10T10:55:48",
+    "2026-10-10T12:36:40",
+    "2026-10-10T14:16:15"
+   ],
+   "finished_by_run": [
+    "2026-10-10T10:55:54",
+    "2026-10-10T12:36:47",
+    "2026-10-10T14:16:22"
+   ],
+   "load1_start_by_run": [
+    1.22,
+    1.39,
+    1.35
+   ],
+   "load1_end_by_run": [
+    1.12,
+    1.27,
+    1.32
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "pcbench__srambo_1_srambo_1": {
+   "group": "real",
+   "T2_by_run": [
+    0.818182,
+    0.80303,
+    0.825758
+   ],
+   "T2_mean": 0.815657,
+   "T2_spread": 0.011572,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    108,
+    109,
+    107
+   ],
+   "runtime_s_by_run": [
+    261.217,
+    262.364,
+    261.596
+   ],
+   "cpu_s_by_run": [
+    331.481,
+    334.193,
+    332.156
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    261.179,
+    262.311,
+    261.56
+   ],
+   "started_by_run": [
+    "2026-10-10T10:55:55",
+    "2026-10-10T12:36:47",
+    "2026-10-10T14:16:23"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:00:16",
+    "2026-10-10T12:41:10",
+    "2026-10-10T14:20:44"
+   ],
+   "load1_start_by_run": [
+    1.11,
+    1.27,
+    1.32
+   ],
+   "load1_end_by_run": [
+    2.05,
+    1.31,
+    1.57
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "pcbench__tiny-8088_Computer": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    57.573,
+    70.241,
+    56.215
+   ],
+   "cpu_s_by_run": [
+    96.649,
+    116.185,
+    101.017
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    57.51,
+    70.208,
+    56.163
+   ],
+   "started_by_run": [
+    "2026-10-10T11:00:26",
+    "2026-10-10T12:41:19",
+    "2026-10-10T14:20:54"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:01:23",
+    "2026-10-10T12:42:29",
+    "2026-10-10T14:21:50"
+   ],
+   "load1_start_by_run": [
+    1.97,
+    1.25,
+    1.47
+   ],
+   "load1_end_by_run": [
+    2.16,
+    1.3,
+    1.22
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "pcbench__wavegen_waveform-generator": {
+   "group": "real",
+   "T2_by_run": [
+    0.890411,
+    0.910959,
+    0.849315
+   ],
+   "T2_mean": 0.883562,
+   "T2_spread": 0.031388,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": true,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    10,
+    10,
+    10
+   ],
+   "runtime_s_by_run": [
+    222.166,
+    191.468,
+    262.226
+   ],
+   "cpu_s_by_run": [
+    319.948,
+    281.828,
+    333.204
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    222.137,
+    191.413,
+    262.159
+   ],
+   "started_by_run": [
+    "2026-10-10T11:01:25",
+    "2026-10-10T12:42:31",
+    "2026-10-10T14:21:52"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:05:07",
+    "2026-10-10T12:45:42",
+    "2026-10-10T14:26:14"
+   ],
+   "load1_start_by_run": [
+    2.16,
+    1.19,
+    1.22
+   ],
+   "load1_end_by_run": [
+    1.51,
+    1.46,
+    2.26
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  }
+ },
+ "job": "e6-aa-j1-20261010-094152 (the routing of every row scored again) and e7-fresh-j1-20261011-083340 (the 2 fresh boards of dev-v2)",
+ "error_rows_and_T0_failures": [],
+ "stop_before_step_3": false,
+ "beside": [
+  {
+   "run": 1,
+   "from": "2026-10-10T10:08:00",
+   "to": "2026-10-10T10:41:41",
+   "routing": true,
+   "what": "routing by two cycle steps: the builder about 10:08 to 10:28:20 (9 boards, one at a time), then the Referee 10:30:54 to 10:41:41 (pcb-6wn step 1: 36 board runs, jobs 4, highest 1-minute load 6.4 on the whole machine)",
+   "source": "bd notes on pcb-npg (Referee c20261010-092044 and later; lead PLAN c20261010-160200)",
+   "cpus": "8-15,24-31",
+   "boards_in_window": [
+    "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "pcbench__PCB_serie_led_strip",
+    "pcbench__RASPMINI_RASPmini",
+    "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+    "pcbench__ThinkerShield_ThinkerShield",
+    "pcbench__Thremal-Printer_thermal_printer",
+    "pcbench__USBtin_USBtin",
+    "pcbench__beast-phat_beast-phat",
+    "pcbench__bypass_crossmix_bypass_crossmix",
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+    "pcbench__deskbot_breakout",
+    "pcbench__esp-leipa_esp-12",
+    "pcbench__f.60_keyboard",
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+    "pcbench__karabas-nano_karabas-nano-revB",
+    "pcbench__kitspace_120-channel-test-board",
+    "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+    "pcbench__kitspace_Control_20Board",
+    "pcbench__kitspace_PIS",
+    "pcbench__kitspace_PSLab",
+    "pcbench__kitspace_RPi_shield",
+    "pcbench__kitspace_dropbot-front-panel"
+   ],
+   "mean_T2_by_run": [
+    0.9475,
+    0.944958,
+    0.948167
+   ],
+   "clean_by_run": [
+    6,
+    8,
+    8
+   ],
+   "wall_s_by_run": [
+    2151.35,
+    2184.823,
+    2148.199
+   ],
+   "cpu_s_by_run": [
+    3045.723,
+    3035.801,
+    3009.139
+   ],
+   "boards_where_this_run_differs_from_another": [
+    "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "pcbench__ThinkerShield_ThinkerShield",
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__deskbot_breakout",
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+    "pcbench__karabas-nano_karabas-nano-revB",
+    "pcbench__kitspace_120-channel-test-board",
+    "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+    "pcbench__kitspace_dropbot-front-panel"
+   ],
+   "boards_where_this_run_alone_differs": [
+    {
+     "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+     "T2_by_run": [
+      0.941828,
+      0.939058,
+      0.939058
+     ],
+     "clean_by_run": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "board": "pcbench__cat-trainer_teensy_base_pcb",
+     "T2_by_run": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "clean_by_run": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "board": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+     "T2_by_run": [
+      0.984227,
+      0.981073,
+      0.981073
+     ],
+     "clean_by_run": [
+      false,
+      false,
+      false
+     ]
+    }
+   ],
+   "boards_where_each_run_alone_differs_count": [
+    3,
+    1,
+    3
+   ],
+   "noisy_in_window": 10,
+   "noisy_outside_window": 4,
+   "boards_outside_window": 32
+  },
+  {
+   "run": 2,
+   "from": "2026-10-10T12:38:00",
+   "to": "2026-10-10T12:49:25",
+   "routing": false,
+   "what": "no routing: the Referee's grid packer on the 35 place-v1 boards twice, KiCad DRC on 27 boards, and pytest eval 12:46:35 to 12:49:25 (pcb-n03 step 2c-2a)",
+   "source": "bd note on pcb-npg (Referee c20261010-122653)",
+   "cpus": "8-15,24-31",
+   "boards_in_window": [
+    "pcbench__srambo_1_srambo_1",
+    "pcbench__tiny-8088_Computer",
+    "pcbench__wavegen_waveform-generator"
+   ],
+   "mean_T2_by_run": [
+    0.903,
+    0.904667,
+    0.891667
+   ],
+   "clean_by_run": [
+    1,
+    1,
+    1
+   ],
+   "wall_s_by_run": [
+    540.826,
+    523.932,
+    579.882
+   ],
+   "cpu_s_by_run": [
+    748.078,
+    732.206,
+    766.377
+   ],
+   "boards_where_this_run_differs_from_another": [
+    "pcbench__srambo_1_srambo_1",
+    "pcbench__wavegen_waveform-generator"
+   ],
+   "boards_where_this_run_alone_differs": [],
+   "boards_where_each_run_alone_differs_count": [
+    0,
+    0,
+    0
+   ],
+   "noisy_in_window": 2,
+   "noisy_outside_window": 12,
+   "boards_outside_window": 53
+  },
+  {
+   "run": 3,
+   "from": "2026-10-10T13:39:53",
+   "to": "2026-10-10T13:50:53",
+   "routing": false,
+   "what": "no cycle step ran beside run 3. runs/state/load.tsv (first line 13:06:53, so run 3 only) has the other CPUs at 1 to 3 percent busy but for its line of 13:50:53: CPU 11 at 8 percent and CPU 27 at 22 percent over the 11 minutes before it; cause not checked",
+   "source": "runs/state/load.tsv lines 13:39:53 and 13:50:53; lead REVIEW c20261010-144258",
+   "cpus": "8-15,24-31",
+   "boards_in_window": [
+    "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+    "pcbench__deskbot_breakout",
+    "pcbench__esp-leipa_esp-12",
+    "pcbench__f.60_keyboard",
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+    "pcbench__karabas-nano_karabas-nano-revB",
+    "pcbench__kitspace_120-channel-test-board",
+    "pcbench__kitspace_BalthazarKeyboard3-keycaps"
+   ],
+   "mean_T2_by_run": [
+    0.919875,
+    0.922625,
+    0.92425
+   ],
+   "clean_by_run": [
+    2,
+    3,
+    3
+   ],
+   "wall_s_by_run": [
+    861.446,
+    863.202,
+    866.485
+   ],
+   "cpu_s_by_run": [
+    1152.642,
+    1158.748,
+    1162.891
+   ],
+   "boards_where_this_run_differs_from_another": [
+    "pcbench__deskbot_breakout",
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+    "pcbench__karabas-nano_karabas-nano-revB",
+    "pcbench__kitspace_120-channel-test-board",
+    "pcbench__kitspace_BalthazarKeyboard3-keycaps"
+   ],
+   "boards_where_this_run_alone_differs": [
+    {
+     "board": "pcbench__deskbot_breakout",
+     "T2_by_run": [
+      0.970588,
+      0.970588,
+      1.0
+     ],
+     "clean_by_run": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "board": "pcbench__karabas-nano_karabas-nano-revB",
+     "T2_by_run": [
+      0.898858,
+      0.898858,
+      0.892333
+     ],
+     "clean_by_run": [
+      false,
+      false,
+      false
+     ]
+    }
+   ],
+   "boards_where_each_run_alone_differs_count": [
+    1,
+    1,
+    2
+   ],
+   "noisy_in_window": 5,
+   "noisy_outside_window": 9,
+   "boards_outside_window": 48
+  }
+ ],
+ "load_window": {
+  "run": 2,
+  "name": "aa2",
+  "about": "about 11:45 to 12:05 on 2026-10-10; by the lead's notes no cycle step ran then; cause not found",
+  "task": "pcb-y6d",
+  "rule": {
+   "load1_above": 6.0,
+   "near_budget_s": 10.0,
+   "wider_s": 60.0
+  },
+  "budget_s": 300.0,
+  "n_boards": 21,
+  "n_by_start_value_alone": 19,
+  "boards": [
+   {
+    "board": "pcbench__NRC2016_usb_sio",
+    "T2_by_run": [
+     0.903614,
+     0.807229,
+     0.819277
+    ],
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "wall_s_by_run": [
+     232.735,
+     242.488,
+     239.779
+    ],
+    "cpu_s_by_run": [
+     342.082,
+     359.777,
+     348.52
+    ],
+    "cpu_per_wall_by_run": [
+     1.47,
+     1.484,
+     1.454
+    ],
+    "load1_start": 1.76,
+    "load1_end": 6.67,
+    "runtime_s": 242.505,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "wall_s_by_run": [
+     5.903,
+     6.151,
+     6.161
+    ],
+    "cpu_s_by_run": [
+     8.053,
+     8.185,
+     8.362
+    ],
+    "cpu_per_wall_by_run": [
+     1.364,
+     1.331,
+     1.357
+    ],
+    "load1_start": 6.67,
+    "load1_end": 6.86,
+    "runtime_s": 6.174,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__NiMH-Charger_NiMH_Charger",
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "wall_s_by_run": [
+     6.688,
+     6.643,
+     6.634
+    ],
+    "cpu_s_by_run": [
+     11.149,
+     11.604,
+     12.477
+    ],
+    "cpu_per_wall_by_run": [
+     1.667,
+     1.747,
+     1.881
+    ],
+    "load1_start": 6.86,
+    "load1_end": 5.96,
+    "runtime_s": 6.675,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "T2_by_run": [
+     0.992147,
+     0.994764,
+     0.997382
+    ],
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "wall_s_by_run": [
+     255.284,
+     255.462,
+     248.755
+    ],
+    "cpu_s_by_run": [
+     327.062,
+     327.469,
+     324.315
+    ],
+    "cpu_per_wall_by_run": [
+     1.281,
+     1.282,
+     1.304
+    ],
+    "load1_start": 5.96,
+    "load1_end": 59.6,
+    "runtime_s": 255.52,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "T2_by_run": [
+     0.941828,
+     0.939058,
+     0.939058
+    ],
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "wall_s_by_run": [
+     257.069,
+     256.968,
+     257.209
+    ],
+    "cpu_s_by_run": [
+     387.378,
+     371.466,
+     376.276
+    ],
+    "cpu_per_wall_by_run": [
+     1.507,
+     1.446,
+     1.463
+    ],
+    "load1_start": 62.27,
+    "load1_end": 9.59,
+    "runtime_s": 257.032,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__PCB_serie_led_strip",
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "wall_s_by_run": [
+     5.674,
+     7.093,
+     5.602
+    ],
+    "cpu_s_by_run": [
+     5.491,
+     6.23,
+     5.121
+    ],
+    "cpu_per_wall_by_run": [
+     0.968,
+     0.878,
+     0.914
+    ],
+    "load1_start": 14.04,
+    "load1_end": 14.04,
+    "runtime_s": 7.148,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__RASPMINI_RASPmini",
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "wall_s_by_run": [
+     7.298,
+     8.094,
+     7.285
+    ],
+    "cpu_s_by_run": [
+     15.833,
+     20.031,
+     15.963
+    ],
+    "cpu_per_wall_by_run": [
+     2.169,
+     2.475,
+     2.191
+    ],
+    "load1_start": 14.04,
+    "load1_end": 13.03,
+    "runtime_s": 8.131,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "wall_s_by_run": [
+     18.137,
+     16.21,
+     14.528
+    ],
+    "cpu_s_by_run": [
+     32.045,
+     29.738,
+     26.536
+    ],
+    "cpu_per_wall_by_run": [
+     1.767,
+     1.835,
+     1.827
+    ],
+    "load1_start": 13.03,
+    "load1_end": 11.78,
+    "runtime_s": 16.259,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__ThinkerShield_ThinkerShield",
+    "T2_by_run": [
+     0.973333,
+     0.973333,
+     0.96
+    ],
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "wall_s_by_run": [
+     47.064,
+     45.891,
+     48.365
+    ],
+    "cpu_s_by_run": [
+     83.165,
+     80.772,
+     84.06
+    ],
+    "cpu_per_wall_by_run": [
+     1.767,
+     1.76,
+     1.738
+    ],
+    "load1_start": 11.23,
+    "load1_end": 7.2,
+    "runtime_s": 45.943,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__Thremal-Printer_thermal_printer",
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "wall_s_by_run": [
+     7.372,
+     7.293,
+     7.267
+    ],
+    "cpu_s_by_run": [
+     15.555,
+     14.538,
+     14.57
+    ],
+    "cpu_per_wall_by_run": [
+     2.11,
+     1.993,
+     2.005
+    ],
+    "load1_start": 7.2,
+    "load1_end": 7.18,
+    "runtime_s": 7.326,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__USBtin_USBtin",
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "wall_s_by_run": [
+     19.064,
+     27.997,
+     19.391
+    ],
+    "cpu_s_by_run": [
+     30.61,
+     42.759,
+     33.961
+    ],
+    "cpu_per_wall_by_run": [
+     1.606,
+     1.527,
+     1.751
+    ],
+    "load1_start": 6.77,
+    "load1_end": 32.54,
+    "runtime_s": 28.027,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__beast-phat_beast-phat",
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "wall_s_by_run": [
+     6.967,
+     11.889,
+     6.816
+    ],
+    "cpu_s_by_run": [
+     14.594,
+     19.743,
+     13.457
+    ],
+    "cpu_per_wall_by_run": [
+     2.095,
+     1.661,
+     1.974
+    ],
+    "load1_start": 46.09,
+    "load1_end": 47.97,
+    "runtime_s": 11.958,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__bypass_crossmix_bypass_crossmix",
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "wall_s_by_run": [
+     43.526,
+     63.616,
+     40.701
+    ],
+    "cpu_s_by_run": [
+     88.138,
+     111.005,
+     81.744
+    ],
+    "cpu_per_wall_by_run": [
+     2.025,
+     1.745,
+     2.008
+    ],
+    "load1_start": 47.97,
+    "load1_end": 45.23,
+    "runtime_s": 63.66,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__cat-trainer_teensy_base_pcb",
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clean_by_run": [
+     false,
+     true,
+     true
+    ],
+    "wall_s_by_run": [
+     65.338,
+     61.112,
+     69.349
+    ],
+    "cpu_s_by_run": [
+     124.786,
+     119.607,
+     117.958
+    ],
+    "cpu_per_wall_by_run": [
+     1.91,
+     1.957,
+     1.701
+    ],
+    "load1_start": 45.23,
+    "load1_end": 20.52,
+    "runtime_s": 61.135,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "wall_s_by_run": [
+     6.155,
+     6.242,
+     6.125
+    ],
+    "cpu_s_by_run": [
+     7.504,
+     7.718,
+     7.285
+    ],
+    "cpu_per_wall_by_run": [
+     1.219,
+     1.236,
+     1.189
+    ],
+    "load1_start": 20.52,
+    "load1_end": 18.11,
+    "runtime_s": 6.274,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__deskbot_breakout",
+    "T2_by_run": [
+     0.970588,
+     0.970588,
+     1.0
+    ],
+    "clean_by_run": [
+     false,
+     false,
+     true
+    ],
+    "wall_s_by_run": [
+     18.189,
+     18.33,
+     23.154
+    ],
+    "cpu_s_by_run": [
+     37.19,
+     38.879,
+     48.086
+    ],
+    "cpu_per_wall_by_run": [
+     2.045,
+     2.121,
+     2.077
+    ],
+    "load1_start": 18.11,
+    "load1_end": 15.36,
+    "runtime_s": 18.348,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__esp-leipa_esp-12",
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "wall_s_by_run": [
+     26.553,
+     25.93,
+     25.832
+    ],
+    "cpu_s_by_run": [
+     57.075,
+     55.172,
+     53.542
+    ],
+    "cpu_per_wall_by_run": [
+     2.149,
+     2.128,
+     2.073
+    ],
+    "load1_start": 14.45,
+    "load1_end": 10.53,
+    "runtime_s": 25.959,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__f.60_keyboard",
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "wall_s_by_run": [
+     9.899,
+     9.365,
+     9.337
+    ],
+    "cpu_s_by_run": [
+     26.158,
+     22.435,
+     24.222
+    ],
+    "cpu_per_wall_by_run": [
+     2.642,
+     2.396,
+     2.594
+    ],
+    "load1_start": 10.53,
+    "load1_end": 9.81,
+    "runtime_s": 9.43,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+    "T2_by_run": [
+     0.978723,
+     1.0,
+     0.978723
+    ],
+    "clean_by_run": [
+     false,
+     true,
+     false
+    ],
+    "wall_s_by_run": [
+     17.351,
+     22.288,
+     16.478
+    ],
+    "cpu_s_by_run": [
+     35.137,
+     41.122,
+     34.12
+    ],
+    "cpu_per_wall_by_run": [
+     2.025,
+     1.845,
+     2.071
+    ],
+    "load1_start": 9.81,
+    "load1_end": 7.33,
+    "runtime_s": 22.352,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__karabas-nano_karabas-nano-revB",
+    "T2_by_run": [
+     0.898858,
+     0.898858,
+     0.892333
+    ],
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "wall_s_by_run": [
+     257.915,
+     256.424,
+     261.038
+    ],
+    "cpu_s_by_run": [
+     314.26,
+     312.886,
+     317.581
+    ],
+    "cpu_per_wall_by_run": [
+     1.218,
+     1.22,
+     1.217
+    ],
+    "load1_start": 7.33,
+    "load1_end": 1.46,
+    "runtime_s": 256.484,
+    "within_near_budget": false
+   },
+   {
+    "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+    "T2_by_run": [
+     0.980989,
+     0.980989,
+     0.980989
+    ],
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "wall_s_by_run": [
+     249.507,
+     257.841,
+     254.648
+    ],
+    "cpu_s_by_run": [
+     323.912,
+     329.88,
+     329.839
+    ],
+    "cpu_per_wall_by_run": [
+     1.298,
+     1.279,
+     1.295
+    ],
+    "load1_start": 6.8,
+    "load1_end": 1.42,
+    "runtime_s": 257.874,
+    "within_near_budget": false
+   }
+  ],
+  "a_run_alone_differs_count": [
+   2,
+   1,
+   3
+  ],
+  "a_boards_by_run": [
+   [
+    "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "pcbench__cat-trainer_teensy_base_pcb"
+   ],
+   [
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+   ],
+   [
+    "pcbench__ThinkerShield_ThinkerShield",
+    "pcbench__deskbot_breakout",
+    "pcbench__karabas-nano_karabas-nano-revB"
+   ]
+  ],
+  "b_mean_T2_by_run": [
+   0.982861,
+   0.979277,
+   0.979417
+  ],
+  "b_window_run_vs_mean_of_others": 0.001862,
+  "b_others_apart": 0.003444,
+  "se_diff_window_boards": 0.003857,
+  "wall_s_by_run": [
+   1563.7,
+   1613.3,
+   1574.5
+  ],
+  "cpu_s_by_run": [
+   2287.2,
+   2331.0,
+   2278.0
+  ],
+  "c_within_near_budget": [],
+  "c_wider": [
+   "pcbench__NRC2016_usb_sio",
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+   "pcbench__karabas-nano_karabas-nano-revB",
+   "pcbench__pwm-2420-lus_pwm-2420-lus"
+  ],
+  "c_work": {
+   "pcbench__NRC2016_usb_sio": [
+    {
+     "pass1_unrouted": 3,
+     "legalize_passes": 3,
+     "reroute_rounds": 3,
+     "fallback_tried": 33,
+     "fallback_added": 32,
+     "left_before_cleanup": 8,
+     "end_left_s": 42.3,
+     "total_s": 232.66
+    },
+    {
+     "pass1_unrouted": 3,
+     "legalize_passes": 3,
+     "reroute_rounds": 3,
+     "fallback_tried": 36,
+     "fallback_added": 36,
+     "left_before_cleanup": 16,
+     "end_left_s": 32.6,
+     "total_s": 242.42
+    },
+    {
+     "pass1_unrouted": 3,
+     "legalize_passes": 3,
+     "reroute_rounds": 3,
+     "fallback_tried": 35,
+     "fallback_added": 35,
+     "left_before_cleanup": 15,
+     "end_left_s": 35.3,
+     "total_s": 239.7
+    }
+   ],
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": [
+    {
+     "pass1_unrouted": 3,
+     "legalize_passes": 3,
+     "reroute_rounds": 2,
+     "fallback_tried": 3,
+     "fallback_added": 0,
+     "left_before_cleanup": 3,
+     "end_left_s": 19.8,
+     "total_s": 255.21
+    },
+    {
+     "pass1_unrouted": 3,
+     "legalize_passes": 3,
+     "reroute_rounds": 2,
+     "fallback_tried": 2,
+     "fallback_added": 0,
+     "left_before_cleanup": 2,
+     "end_left_s": 19.6,
+     "total_s": 255.37
+    },
+    {
+     "pass1_unrouted": 3,
+     "legalize_passes": 3,
+     "reroute_rounds": 2,
+     "fallback_tried": 2,
+     "fallback_added": 2,
+     "left_before_cleanup": 1,
+     "end_left_s": 26.3,
+     "total_s": 248.67
+    }
+   ],
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": [
+    {
+     "pass1_unrouted": 1,
+     "legalize_passes": 3,
+     "reroute_rounds": 3,
+     "fallback_tried": 8,
+     "fallback_added": 8,
+     "left_before_cleanup": 21,
+     "end_left_s": 18.0,
+     "total_s": 256.99
+    },
+    {
+     "pass1_unrouted": 1,
+     "legalize_passes": 3,
+     "reroute_rounds": 2,
+     "fallback_tried": 8,
+     "fallback_added": 8,
+     "left_before_cleanup": 22,
+     "end_left_s": 18.2,
+     "total_s": 256.81
+    },
+    {
+     "pass1_unrouted": 1,
+     "legalize_passes": 3,
+     "reroute_rounds": 3,
+     "fallback_tried": 8,
+     "fallback_added": 8,
+     "left_before_cleanup": 22,
+     "end_left_s": 17.9,
+     "total_s": 257.13
+    }
+   ],
+   "pcbench__karabas-nano_karabas-nano-revB": [
+    {
+     "pass1_unrouted": 63,
+     "legalize_passes": 1,
+     "reroute_rounds": null,
+     "fallback_tried": 8,
+     "fallback_added": 8,
+     "left_before_cleanup": 62,
+     "end_left_s": 17.2,
+     "total_s": 257.84
+    },
+    {
+     "pass1_unrouted": 63,
+     "legalize_passes": 1,
+     "reroute_rounds": null,
+     "fallback_tried": 8,
+     "fallback_added": 8,
+     "left_before_cleanup": 62,
+     "end_left_s": 18.7,
+     "total_s": 256.35
+    },
+    {
+     "pass1_unrouted": 67,
+     "legalize_passes": 1,
+     "reroute_rounds": null,
+     "fallback_tried": 16,
+     "fallback_added": 8,
+     "left_before_cleanup": 66,
+     "end_left_s": 14.0,
+     "total_s": 260.97
+    }
+   ],
+   "pcbench__pwm-2420-lus_pwm-2420-lus": [
+    {
+     "pass1_unrouted": 13,
+     "legalize_passes": 1,
+     "reroute_rounds": 1,
+     "fallback_tried": 11,
+     "fallback_added": 7,
+     "left_before_cleanup": 5,
+     "end_left_s": 25.6,
+     "total_s": 249.43
+    },
+    {
+     "pass1_unrouted": 13,
+     "legalize_passes": 1,
+     "reroute_rounds": 1,
+     "fallback_tried": 11,
+     "fallback_added": 7,
+     "left_before_cleanup": 5,
+     "end_left_s": 17.2,
+     "total_s": 257.77
+    },
+    {
+     "pass1_unrouted": 13,
+     "legalize_passes": 1,
+     "reroute_rounds": 1,
+     "fallback_tried": 11,
+     "fallback_added": 7,
+     "left_before_cleanup": 5,
+     "end_left_s": 20.4,
+     "total_s": 254.57
+    }
+   ]
+  },
+  "c_less_work_by_run": {
+   "pcbench__NRC2016_usb_sio": [
+    false,
+    true,
+    false
+   ],
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": [
+    true,
+    false,
+    false
+   ],
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": [
+    false,
+    true,
+    false
+   ],
+   "pcbench__karabas-nano_karabas-nano-revB": [
+    null,
+    null,
+    null
+   ],
+   "pcbench__pwm-2420-lus_pwm-2420-lus": [
+    false,
+    false,
+    false
+   ]
+  },
+  "c_less_work_count_wider": [
+   1,
+   2,
+   0
+  ],
+  "c_router_end_s_range": [
+   275.0,
+   275.1
+  ],
+  "d_se_diff_without_window_run": 0.001846,
+  "d_floor_without_window_run": 0.005,
+  "tests": {
+   "a": true,
+   "b": true,
+   "c": true
+  },
+  "reading": "S",
+  "reading_if_c_on_wider_list": "D"
+ }
+}
