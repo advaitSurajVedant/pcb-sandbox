@@ -17,6 +17,19 @@ CPUS = "8-15,24-31"
 
 GRID = ROOT / "runs/builder/pool-v2-grid"
 SIDES = {"v4": OUT, "v4b": ROOT / "runs/builder/pool-v2-route-b", "grid": GRID}
+CANDS = ROOT / "runs/builder/pool-v2-cands/table.tsv"
+SET = None
+
+
+def use_set(name):
+    """--set b6 (pcb-i2xa): the 6 rule-B-only boards. Every output goes under runs/builder/pool-v2-b6/."""
+    global OUT, GRID, SIDES, SET
+    if name != "b6":
+        raise SystemExit("unknown set " + name)
+    SET = name
+    OUT = ROOT / "runs/builder/pool-v2-b6"
+    GRID = OUT / "grid"
+    SIDES = {"v4": OUT / "v4", "v4b": OUT / "v4b", "grid": GRID}
 
 
 def classify(row, grid_status=None):
@@ -77,7 +90,29 @@ def boards():
     return rows
 
 
+def b6_boards():
+    """Rule B, not rule A, kept by rule B (candidate table), sorted like boards()."""
+    with open(CANDS) as f:
+        rows = [r for r in csv.DictReader(f, delimiter="\t")
+                if r["rule_B"] == "yes" and r["rule_A"] == "no" and r["kept_B"] == "yes"]
+    rows.sort(key=lambda r: (int(r["connections"]), r["board"]))
+    return rows
+
+
+def b6_init():
+    OUT.mkdir(parents=True, exist_ok=True)
+    f = OUT / "boards.txt"
+    if f.exists():
+        return
+    with open(f, "w") as o:
+        for r in b6_boards():
+            o.write(r["board"] + "\t" + r["connections"] + "\t"
+                    + sha(POOL / r["board"] / "placed.kicad_pcb") + "\n")
+
+
 def init():
+    if SET == "b6":
+        return  # boards.txt is written by the explicit b6init command only
     OUT.mkdir(parents=True, exist_ok=True)
     f = OUT / "boards.txt"
     if f.exists():
@@ -143,7 +178,7 @@ def check():
     """Item 0: placed boards still have boards.txt's sha256; run-1 rows exist."""
     ids = [l.split("\t") for l in (OUT / "boards.txt").read_text().splitlines()]
     ok_sha = sum(sha(POOL / b / "placed.kicad_pcb") == h for b, _, h in ids)
-    rows = sum((OUT / b / "row.json").exists() for b, _, _ in ids)
+    rows = sum((SIDES["v4"] / b / "row.json").exists() for b, _, _ in ids)
     print(json.dumps({"n": len(ids), "sha_ok": ok_sha, "run1_rows": rows}))
 
 
@@ -254,9 +289,62 @@ def table():
     print(json.dumps(s))
 
 
+def table_b6():
+    """pcb-i2xa: table.tsv and summary.json of the 6 boards, from the 3 sides' rows. Informational, no verdict word."""
+    ids = [l.split("\t") for l in (OUT / "boards.txt").read_text().splitlines()]
+    cand = {r["board"]: r for r in b6_boards()}
+    cols = ["board", "connections", "placement_types", "grid_pack_status"]
+    for s in ("v4", "v4b", "grid"):
+        cols += [f"{s}_{k}" for k in ("p0", "class", "T2", "open_conn", "drc_items", "T5_runtime_s", "wall_s")]
+    cols += ["aa_moved", "grid_moved", "direction"]
+    out, cnt = [], {"v4": {}, "v4b": {}, "grid": {}}
+    aa_n = gm_n = ok_n = nofit_n = not_run = t5 = 0
+    for b, conn, _ in ids:
+        gs = grid_status(b)
+        rows = {s: load(s, b) for s in SIDES}
+        cl = {"v4": classify(rows["v4"]), "v4b": classify(rows["v4b"]),
+              "grid": classify(rows["grid"], gs if gs is not None else "not packed")}
+        line = [b, conn, cand[b]["placement_types"], gs if gs is not None else "not run"]
+        for s in ("v4", "v4b", "grid"):
+            r = rows[s] or {}
+            cnt[s][cl[s]] = cnt[s].get(cl[s], 0) + 1
+            t2 = r.get("T2")
+            op = round((1 - t2) * int(conn)) if t2 is not None else ""
+            wall = r.get("wall_s") or ("cut" if (SIDES[s] / b / "cut").exists() else "")
+            line += [r.get("P0_ok"), cl[s], t2, op, r.get("T3"), r.get("T5_runtime_s"), wall]
+            t5 += (r.get("T5_runtime_s") or 0) >= 250
+            not_run += cl[s] == "NOT RUN"
+        a = m = None
+        d = ""
+        t = {s: (rows[s] or {}).get("T2") for s in SIDES}
+        if t["v4"] is not None and t["v4b"] is not None:
+            a = aa_moved(cl["v4"], cl["v4b"], t["v4"], t["v4b"])
+            aa_n += a
+            if cl["grid"] in ROUTED and t["grid"] is not None:
+                m, d = grid_moved(cl["grid"], t["grid"], cl["v4"], cl["v4b"], t["v4"], t["v4b"])
+                gm_n += m
+        ok_n += gs == "ok"
+        nofit_n += gs is not None and gs != "ok"
+        out.append(line + [a, m, d])
+    with open(OUT / "table.tsv", "w") as f:
+        w = csv.writer(f, delimiter="\t")
+        w.writerow(cols)
+        w.writerows(out)
+    s = {"informational": True, "n": len(ids), "per_class": cnt, "aa_moved": aa_n, "grid_moved": gm_n,
+         "grid_pack_ok": ok_n, "grid_pack_nofit": nofit_n, "grid_pack_not_run": len(ids) - ok_n - nofit_n,
+         "rule_B_grid_pack_ok": 23 + ok_n, "rule_B_grid_pack_nofit": 7 + nofit_n,
+         "not_run_cells": not_run, "t5_ge_250_rows": t5}
+    (OUT / "summary.json").write_text(json.dumps(s))
+    print(json.dumps(s))
+
+
 def main():
     args = sys.argv[1:]
     side = "v4"
+    if "--set" in args:
+        i = args.index("--set")
+        use_set(args[i + 1])
+        del args[i:i + 2]
     if "--side" in args:
         i = args.index("--side")
         side = args[i + 1]
@@ -272,6 +360,10 @@ def main():
         table_grid() if side == "grid" else table()
     elif cmd == "pack":
         grid_pack_all()
+    elif cmd == "b6init":
+        b6_init()
+    elif cmd == "b6table":
+        table_b6()
     elif cmd == "check":
         check()
     elif cmd == "project":
