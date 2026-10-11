@@ -1,0 +1,16 @@
+{
+  "run_id": "2026-10-11-builder-r6xi-01",
+  "role": "builder",
+  "task": "pcb-r6xi",
+  "hypothesis": "(measure, no line) the RX5808 open-count spread under the frozen router v21 comes from a stage after Freerouting; PART B counts its reach in stored runs",
+  "commit": "38c28e6",
+  "config": {"router": "fr-keepout@v21 (f5d8428), unchanged", "part_a": "2 whole routes + 20 isolated fallback() runs (10 random hash seed, 10 PYTHONHASHSEED=0)", "part_b": "stored files only"},
+  "dataset": "runs/eval stored runs: placement-v4-place-v1-p1(-aa2,-aa3), joint-search-v2-place-v1-p1(-rr), fr-keepout@v21-e6-aa1..3",
+  "seeds": [0],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 300, "gpu_h": 0},
+  "outputs": ["runs/builder/route-repeat/README.md", "scripts/route_repeat.py"],
+  "informational_metrics": {"class": "PATH-DIFFERS", "a2_accepted_random_seed": "3/10", "a2_accepted_hashseed0": "1/10",
+    "b1_dev_v2": 10, "b2_dev_v2": 4, "b3_dev_v2": 25, "b4_dev_v2": 4, "b1_place_v1": 1, "b2_place_v1": 0, "b3_place_v1": 10, "b4_place_v1": 2},
+  "status": "done"
+}
