@@ -23,6 +23,18 @@ step 2 = the RELEASES line, then `tools/holdout plumbing` as a bare command. Che
   **Why:** I had read the tool's usage text, not its code, and tested the script outside the tool. **How to apply:**
   before asking for a release of anything a human tool starts, read the tool's acceptance code (every `done("error"`),
   and run the script's output through it on made-up folders.
+- **The count patch was REBUILT 2026-10-11 15:16 (lead's review find): sha256 1ae6444d..., 22 added, 5 removed;
+  the first one (0ad0f263..., kept as holdout-count.v1.patch) must not be applied.** Its name rule
+  `[A-Za-z0-9._-]+` took "." and "..", and the tool's `cp -r "$DATA/pcbench/$b"` would have copied ~/pcb-data's
+  content (the hidden folder lies there) into the plumbing sample. Both rules now start with `[A-Za-z0-9]` (the
+  --boards parse and the tool's own copy line; the committed tool has the same hole for an index row named "..").
+  **Why:** my 8 parse cases tried a slash but no dot name, and none ran the copy itself. **How to apply:** a name
+  that reaches a path gets a first-character rule; test ".", "..", "a,..", "-x" at the parse AND at the command
+  that uses the name (cut the block out, run it on a made-up pool with a marker folder beside it); run each such
+  case on the previous version too, so it is seen to fail; set HOME to a made-up folder for every case
+  (make_patch.py: 10 verdict + 13 parse + 7 copy cases). After a letter A: `cmp tools/holdout
+  runs/referee/holdout-count/holdout.patched` before the plumbing. Bash refuses `[ -e x ] || cp` and `cmd; echo
+  rc`: use `cp -pn` and one plain command a call.
 - **A request that names eval/VERSION must not name a higher eN.** tools/pcb release_in() offers the highest
   `\be[0-9]+\b` of the text above the release in force, and the dashboard's approval writes it into eval/VERSION
   (that made the e6/e7 letter of 2026-10-10). **How to apply:** before filing, run

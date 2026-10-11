@@ -4,6 +4,8 @@ status: open
 task: pcb-z8hh (cycle 20261011-141944-c1)
 needs: the human (tools/holdout is your file). One letter answers it: A, B, C or D. My default: A. Nothing under
   eval/ changes under A or B, so no scorer release is involved and eval/VERSION stays as it is.
+patch rebuilt 2026-10-11 15:16: dot names refused (lead note). Letter A now means the rebuilt patch (sha256
+  1ae6444d...6bb19682, 22 lines added, 5 removed); the first patch (0ad0f263...) is replaced and must not be applied.
 
 In short: the placement method is waiting for the hidden test (the roughly 200 real boards that no agent sees), which
   is the second half of its third gate. Today I ran the small rehearsal that comes before any hidden-test run, and it
@@ -13,7 +15,11 @@ In short: the placement method is waiting for the hidden test (the roughly 200 r
   of 209, by my estimate). Second, the rehearsal always uses the same 3 smallest practice boards, and the filters drop
   all 3, so a rehearsal can never show the placer and the router working inside the tool. So I launched nothing, and
   this month's count of hidden-test runs is still 1 of 4. The question: may the hidden-test tool be changed so that a
-  placement version can be rehearsed and then run? Option A: apply my patch to the tool (21 lines added, 4 removed).
+  placement version can be rehearsed and then run? Option A: apply my patch to the tool (22 lines added, 5 removed).
+  PATCH REBUILT today at 15:16: the lead's review found that the patch's first version took "." and ".." as names of
+  practice boards, and a rehearsal named that way would have copied everything that lies beside the practice boards,
+  the hidden test included, into a rehearsal whose output I can see. That version was never applied and never run
+  on real folders. The rebuilt patch refuses such names in two places, and it replaces the first version.
   It accepts a run that scored fewer boards when the script reports that it looked at every board and scored the ones
   its filters kept, and it lets a rehearsal use practice boards I name. It gains a rehearsed run and an answer; it
   costs one change to your tool, and the check for router versions stays as it is. Option B: only the first half of
@@ -61,8 +67,13 @@ problem:
   command; tools/, eval/, router/ and scoreboard/ are unchanged (git status empty).
 
 proposal (your file; I edit nothing): runs/referee/holdout-count/holdout-count.patch
-  (sha256 0ad0f263...485897c4; git apply --check passes against HEAD fa59b5f; 21 lines added, 4 removed;
-  make_patch.py in the same folder rebuilds it and runs the cases below). Two parts:
+  PATCH REBUILT 2026-10-11 15:16 (sha256 1ae6444d18de9c4ecb203553f0c1d1e4758c3143646054643a2846966bb19682; git apply
+  --check passes against HEAD 2f0ab60; 22 lines added, 5 removed; make_patch.py in the same folder rebuilds it and
+  runs the cases below). It replaces the first patch (sha256 0ad0f263...485897c4; 21 added, 4 removed), which is
+  kept beside it as holdout-count.v1.patch and must not be applied: its --boards rule took ".", ".." and "a,.." as
+  board names, and the tool's copy line (cp -r of ~/pcb-data/pcbench/<name>) would then have copied the content of
+  ~/pcb-data, where the hidden-test folder lies, into the rehearsal's sample. It was never applied and its cases ran
+  on made-up job folders only. Two parts:
   Part 1, the count check (7 lines added, 1 removed). A run that scored fewer boards than the folder holds is accepted only when
     the line before the verdict line is the script's summary and says filters.screened = the folder's count and
     filters.scored = the verdict line's "boards", with at least 1 board. eval/holdout_place.py prints that line
@@ -76,9 +87,14 @@ proposal (your file; I edit nothing): runs/referee/holdout-count/holdout-count.p
         -if n != expect:
         +if n != expect and not filtered():
              done("error", f"it scored {n} of the {expect} boards", n)
-  Part 2, practice boards by name (14 lines added, 3 removed; one of them a usage line). Rehearsal only:
+  Part 2, practice boards by name (15 lines added, 4 removed; one of them a usage line). Rehearsal only:
         tools/holdout plumbing <name> --need better --boards a,b,c python3 eval/<script>.py ...
-    1 to 6 names of ~/pcb-data/pcbench folders (letters, digits, . _ - only, so no path); "run" refuses --boards
+    1 to 6 names of ~/pcb-data/pcbench folders. A name starts with a letter or digit, then letters, digits, . _ -
+    only: no slash, no "." or "..", no leading dash, so no path. The same first-character rule goes into the tool's
+    own copy line (its line 135; the 1 line changed on top of the first patch): as committed, that line would also
+    copy ~/pcb-data's content for an index row named ".." (shown on a made-up pool; the real index has no such
+    row). Nothing is lost by the rule: 0 of the pool's 948 folder names and 0 of its 948 index names start
+    otherwise, and the 4 names of the rehearsal below pass (pool_names.py, a listing only). "run" refuses --boards
     (exit 64); a name the pool does not hold is refused before anything is written (exit 69). Without --boards the
     rehearsal takes the 3 smallest boards as today.
   The letters:
@@ -105,9 +121,16 @@ expected effect:
   from about 9 boards (an estimate; the tool will show the count as "yes (N boards)").
 
 verify (informational; made-up job folders, no board): uv run python runs/referee/holdout-count/make_patch.py --check
-  -> cases.json: 10 verdict cases, each run through the tool's verdict step as it is and as patched, and 8 parse
-  cases on the patched copy (it lives outside tools/, so every call ends before the tool writes anything); all 18
-  read as expected, bash -n passes. Among them: router path with every board: yes / yes; router path with boards
+  -> cases.json: 10 verdict cases, each run through the tool's verdict step as it is and as patched; 13 parse
+  cases on the patched copy (it lives outside tools/, so every call ends before the tool writes anything; checked:
+  no state folder appears); 7 copy cases (the rehearsal's copy block cut out of the tool, on a made-up pool with a
+  folder beside it). All 30 read as expected, bash -n passes, git apply --check passes. Every parse and copy case
+  runs with HOME on a made-up folder in a temporary directory: the patched copy never sees the real pool or the
+  hidden-test folder. Dot names: ".", "..", "a,..", "-x" and ".b1" are each refused with the names message (exit
+  64) before anything is written, and in the copy cases "..", ".", "a,..", "-x" and an index row named ".." leave
+  only named pool boards in the sample. Each of these 10 is also run on the first patch and reads differently
+  there (the name passes its rule; with ".." the folder beside the pool lands in the sample), so the cases can
+  fail. Among them: router path with every board: yes / yes; router path with boards
   missing: error / error; placement path, 9 of 209 kept: error today, yes or no by the numbers when patched; summary
   says 150 screened of 209: error / error; summary and verdict line disagree: error / error; no board kept (exit 5):
   error / error.
