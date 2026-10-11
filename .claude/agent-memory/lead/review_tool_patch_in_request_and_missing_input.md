@@ -35,5 +35,23 @@ a folder under runs/). Second time a spec of mine died on a file I could have li
 - The Read tool is refused on ~/pcb-data/README.md; `rg -n "" <file> | rg "^(2[6-9]|3[0-7]):"` passes.
 - At a PLAN, before `bd create` of a [measure] on "the human's X": `ls` one board's folder for X. No X = the spec's
   item 0 is the documented fetch (one call; refused by the proxy = stop and a [human] line), or another measure.
+- THE REBUILT PATCH, one REVIEW later (c20261011-145603; template runs/lead/review-152000/t.sh, apply.py, check.py;
+  the whole REVIEW cost about $1.5): (a) t.sh finds each rule line in the patch by `grep -c -F` before testing it, so
+  the test runs the patch's rules and not my retyping; (b) `cp tools/holdout` into a temp folder, `patch -p1 -s` there,
+  `cmp` with the author's patched copy (equal = the author's "cmp first" check after the human applies it means
+  something), `bash -n`, and `sed -n 'a,bp'` of the heredoc Python part + `python3 -m py_compile`; (c) say what nobody
+  covered: a run of the patched tool (only the human applies it), so the first real exercise is the rehearsal;
+  (d) a second marked "lead note 2" at the request's end, never an edit of note 1 or of the author's text; the
+  [human] line names the file to apply AND the replaced file not to apply.
+- A fetched folder of the human's routed boards (runs/fixtures, 948 pool boards, the dev suites' included) is the
+  dev suites' solutions: `rg -c fixtures .claude/hooks/guard.py tools/cycle.py` printed nothing (no guard rule), so
+  write "no candidate may read runs/fixtures" in every method spec; tools/holdout mounts a tmpfs over runs/ for its job.
+- A FETCHED table recounts with `cut -f1,7 conn.tsv | sort | uniq -c` (cells) and `cut -f1,2,7 | sort -u | cut -f1,3 |
+  sort | uniq -c` (boards per class); a "reach" line needs a check.py (class count / board total / suite size) and its
+  spread (boards giving .001 or more, the top 5's share), since 475 of 842 connections sat on one board with .0052 of
+  the .037.
+- Bash: a chain with `; echo "x=$?"` after git apply is refused ("multiple operations"): use `a && b`, one call per
+  tool family. `git status --short` inside the sandbox lists `?? .bashrc .gitconfig .gitmodules .idea ...`: they are
+  character devices bound by the sandbox (ls -la), not a step's files.
 - Load burst at a run's start with my PLAN live: one load.tsv row is all there is (rows come at step boundaries);
   witnesses = that row's per-CPU column, the newest job folder's exit_code, the Referee's guard readings.
