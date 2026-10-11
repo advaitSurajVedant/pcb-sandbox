@@ -656,3 +656,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-08 14:49 | supervisor | ok | 19 | 24/6.8k (328.2k) | 3 | 0 | 0f41d5b | The cycle can continue. The referee step ran out of turns (61 of 60) for the second cycle… |
 | | logbook | | | | | | b96eb1c | run history and failures updated |
 
+near-cap lead:REVIEW 60
