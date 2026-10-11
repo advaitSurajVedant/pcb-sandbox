@@ -17,10 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / "runs/builder/joint-search-v2"
 V4_ROWS = ROOT / "runs/eval/placement-v4-place-v1-p1/place-v1/rows.jsonl"
-BOARDS = ["74Logic_SA_ADC_SA-ADC", "motor-3xdrv8833-hw_ver1", "RX5808_diversityModule",
-          "1-Wire-Wing-pcb_1-Wire_Wing", "rgb-led_rgb-led-v2", "a123-battery-integration_BCM",
-          "cat-trainer_teensy_base_pcb", "QRPCard_QRPCard", "Biscay_Blueeye_sipm-comp",
-          "PWRmeter_PWMeter", "two-daisy-chained-shift-registers_two-shift-registers"]
+BOARDS = json.loads((ROOT / "eval/suites/place-v1.json").read_text())["ids"]   # all place-v1 boards, suite order
 CONTROLS = {"QRPCard_QRPCard", "Biscay_Blueeye_sipm-comp", "PWRmeter_PWMeter",
             "two-daisy-chained-shift-registers_two-shift-registers"}
 PAIR = 1

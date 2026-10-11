@@ -1,0 +1,28 @@
+{
+ "run_id": "2026-10-11-builder-bq5-03",
+ "role": "builder",
+ "task": "pcb-bq5",
+ "hypothesis": "The pair search at placement-v4's setting + icm4 (spread0/spread3 only if neither is complete), run through all 34 place-v1 boards 4 at a time, returns a P0-legal placement without track or via on 34 of 34 inside 290 s, never a value worse than state 0, and a placement the scorer routes with T0 true, T1 0 and T2 not below v4's lowest",
+ "commit": "4caa5f9 for router/search and router/place (unchanged: git diff --stat 4caa5f9 -- router/search router/place prints nothing); edits only in scripts/place_search_table.py (BOARDS = all suite ids), scripts/place_search_rule.py, router/candidates/joint-search.json, registry/",
+ "config": {
+  "command": "scripts/place_search_table.py --jobs 4 --no-e2e --out runs/builder/joint-search-v2-reg --only <4 ids> (x9), then --only <4 ids> without --no-e2e (the script routed all 7 changed boards); eval.place_suite builder-js2-form --source placer --commit 4caa5f9 --jobs 2 (a123, PWRmeter)",
+  "seed": 0,
+  "pair": 1,
+  "start": "2026-10-11 00:38 PDT, 32 CPUs, load 0.5",
+  "uptime_load1": "0.5 to 6.0 during item 2; 13.7 and then 46 to 48 at item 3 and item 4 start (other jobs on the machine)"
+ },
+ "dataset": "place-v1, 34 boards",
+ "seeds": [0],
+ "budget": {"wall_s": 3300, "gpu_h": 0},
+ "used": {"wall_s": 2200, "gpu_h": 0},
+ "outputs": ["runs/builder/joint-search-v2-reg/table.tsv", "runs/builder/joint-search-v2-reg/*/log.json", "runs/eval/builder-js2-form/place-v1/rows.jsonl"],
+ "informational_metrics": {
+  "G1": "yes, 34 of 34 P0 True, no track or via",
+  "G2": "yes, longest 263.4 s motor, 230.2 74Logic, 212.1 Biscay, 186.3 cat-trainer, 179.6 1-Wire; no router killed",
+  "G3": "yes, no board with returned value worse than state 0",
+  "G4": "yes, 7 boards changed (E202VAR spread0, RX5808 icm4, a123 icm4, cat-trainer spread0, kitspace_aquarius icm4, motor icm4, rgb-led spread3), each T0 true, T1 0, T2 1.0",
+  "G5": "changed 7; T2 above v4 mean on 5 (RX5808, a123, cat-trainer, motor, rgb-led); clean new on 4 (a123, cat-trainer, kitspace_aquarius, rgb-led); clean lost 0; against the 11-board pair table: same return on 9 of 11; 74Logic icm4 -> v4-spread2 (state 0 [0,0,96] here against [0,1,96] there; icm4 [0,2,96] against [0,0,96]: the open count of one setting differs between runs); cat-trainer icm4 -> spread0 (state 0 [0,4,0], icm4 [0,0,2] here against [0,3,2] there; spread0 [0,0,0] tried here as neither was complete). New boards changed: E202VAR spread0, kitspace_aquarius icm4",
+  "G6": "yes, builder-js2-form: both placer ok, P0 ok, wall 108.6 s (a123) and 32.9 s (PWRmeter), PWRmeter sha256.placed equals placement-v4's"
+ },
+ "label": "informational (builder; not a Referee row)"
+}
