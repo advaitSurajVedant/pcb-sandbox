@@ -133,3 +133,15 @@ rollback: revert the release commit and its RELEASES line; place-v2 rows turn in
    (the request names them; my recount of the type counts agrees).
 5. If you write only "accepted": I take B, with the headline staying on place-v1. Until a letter I order no release
    step; the builder's 6-board table and placement-v5's verdict on place-v1 come first.
+
+lead note 2 (REVIEW c20261011-121239, 2026-10-11 13:15; facts only, my default stays B):
+6. Rule B's 6 added boards are no longer "not run" (builder, pcb-i2xa, closed, 8e58558; informational, ONE run per
+   side, no bar and no floor; runs/builder/pool-v2-b6/README.md). My recount from its row files
+   (runs/lead/review-121239/check.py) agrees with its table: placement-v4's placement passes P0 on 6 of 6; its two
+   routes leave connections open on 6 and on 5 (the sixth complete, not clean) and differ on 2 of the 6; grid
+   packing fits 3 and does not fit 3, and its 3 routed boards are below both placement-v4 routes on T2 (.747 .789
+   .947 against .987 .956 .992) and are the only rows at the pin's stop (263 to 264 s). So over rule B's 36 boards
+   grid packing fits 26 and does not fit 10, none left unrun (23 + 3, 7 + 3).
+7. Not recounted by me, the builder's DRC split: placement-v4's placed board carries items of its own making on
+   all 6 (1 to 16 per board), so none of the 6 can read clean under that placement; LED_port-status is the weakest
+   (T2 .600 in both routes). Limits as before: one run per side, and on the 3 no-fit boards there is no grid side.
