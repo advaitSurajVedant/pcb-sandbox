@@ -1,0 +1,647 @@
+{
+ "rules": {
+  "draft": "scoreboard/reports/2026-10-11-fr-keepout-v22-e7-draft.md",
+  "bead_rule_blocks": 2,
+  "pairing_sha256": "ecdf69dcb49f",
+  "rerun_sha256": "3ea05a0d18e8",
+  "reading_rules_sha256": "d9ccfb951e3c",
+  "reading_rules_in_draft": true,
+  "hashed_at": "2026-10-11T15:48:43",
+  "note": "written before any row of the candidate was read"
+ },
+ "falls": [],
+ "n_falls": 0,
+ "id": "fr-keepout@v22-e7",
+ "candidate": "fr-keepout@v22",
+ "line": "fr-keepout",
+ "task": "pcb-fq8p",
+ "release": "e7",
+ "release_commit": "fdd5eef",
+ "router_commit": "5a50705",
+ "deciding_suite": "dev-v2",
+ "line_gain": {
+  "verdict": "yes",
+  "rule": "rule 1: real mean T2 +0.0138, needed +0.0100; rule 3: 4 real boards up by 0.10 or more in both runs, 0 falls",
+  "vs": "fr-keepout@v21 (e7 bar: per board the mean of its 3 composed e7 runs)"
+ },
+ "rule_A": {
+  "overall": "inconclusive",
+  "by_suite": {
+   "dev-v2": {
+    "champion": "fr-keepout@v21-e7-c1",
+    "candidate": "fr-keepout@v22-e7-c1",
+    "suite_role": "dev",
+    "wins": 13,
+    "losses": 5,
+    "ties": 38,
+    "per_tier": {
+     "T2": {
+      "win": 6,
+      "loss": 3
+     },
+     "T3": {
+      "win": 2,
+      "loss": 0
+     },
+     "T5_vias": {
+      "win": 1,
+      "loss": 1
+     },
+     "T5_runtime_s": {
+      "win": 3,
+      "loss": 1
+     },
+     "T5_wl_ratio": {
+      "win": 1,
+      "loss": 0
+     }
+    },
+    "bootstrap": {
+     "clean_pass": {
+      "n": 56,
+      "mean": -0.02381,
+      "lo": -0.053571,
+      "hi": 0.0
+     },
+     "T2": {
+      "n": 56,
+      "mean": 0.013799,
+      "lo": 0.002363,
+      "hi": 0.028063
+     },
+     "T3": {
+      "n": 56,
+      "mean": -1.404762,
+      "lo": -2.904762,
+      "hi": -0.261905
+     }
+    },
+    "conditions": {
+     "1_integrity_and_no_shorts": true,
+     "2_not_worse": false,
+     "3_improves": true,
+     "4_no_regression": true,
+     "5_same_conditions": true
+    },
+    "dominates_t0_t3": false,
+    "regressed_boards": [],
+    "mismatch": [],
+    "decision": "inconclusive",
+    "reason": "failed 2_not_worse"
+   },
+   "dev-v1": {
+    "champion": "fr-keepout@v21-e7-c1",
+    "candidate": "fr-keepout@v22-e7-c1",
+    "suite_role": "guard",
+    "wins": 0,
+    "losses": 0,
+    "ties": 97,
+    "per_tier": {},
+    "bootstrap": {
+     "clean_pass": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "T2": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "T3": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     }
+    },
+    "conditions": {
+     "1_integrity_and_no_shorts": true,
+     "2_not_worse": true,
+     "3_improves": false,
+     "4_no_regression": true,
+     "5_same_conditions": true
+    },
+    "dominates_t0_t3": false,
+    "regressed_boards": [],
+    "mismatch": [],
+    "decision": "inconclusive",
+    "reason": "failed 3_improves"
+   }
+  }
+ },
+ "gain": {
+  "n": 56,
+  "bar_mean_T2": 0.951232,
+  "use_mean_T2": 0.965031,
+  "first_run_mean_T2": 0.965279,
+  "diff": 0.013799,
+  "needed": 0.01,
+  "noise_floor": 0.005145,
+  "rules": {
+   "1_mean_T2": true,
+   "2_became_clean": false,
+   "3_rise_010": true
+  },
+  "became_clean": [],
+  "became_unclean": [],
+  "rise_010": [
+   "pcbench__NRC2016_usb_sio",
+   "pcbench__kitspace_120-channel-test-board",
+   "pcbench__kitspace_dropbot-front-panel",
+   "pcbench__srambo_1_srambo_1"
+  ],
+  "rise": [
+   "pcbench__kitspace_120-channel-test-board",
+   "pcbench__kitspace_dropbot-front-panel",
+   "pcbench__srambo_1_srambo_1"
+  ],
+  "fall": [],
+  "one_row_not_clean_where_bar_always": [],
+  "one_row_clean_where_bar_never": [],
+  "one_row_rise": []
+ },
+ "gain_dev_v1_real_informational": {
+  "n": 7,
+  "bar_mean_T2": 0.982871,
+  "use_mean_T2": 0.982871,
+  "first_run_mean_T2": 0.982871,
+  "diff": -0.0,
+  "needed": 0.005,
+  "noise_floor": 0.005,
+  "rules": {
+   "1_mean_T2": false,
+   "2_became_clean": false,
+   "3_rise_010": false
+  },
+  "became_clean": [],
+  "became_unclean": [],
+  "rise_010": [],
+  "rise": [],
+  "fall": [],
+  "one_row_not_clean_where_bar_always": [],
+  "one_row_clean_where_bar_never": [],
+  "one_row_rise": []
+ },
+ "never_a_gain": {
+  "new_T0_failures": [],
+  "new_T1_failures": [],
+  "synthetic": {
+   "n": 90,
+   "bar_mean_T2": 1.0,
+   "use_mean_T2": 1.0,
+   "diff": 0.0,
+   "noise_floor": 0.005
+  },
+  "synthetic_fall": false
+ },
+ "clean_counts": {
+  "boards": 56,
+  "champion_clean_by_run": [
+   16,
+   18,
+   18
+  ],
+  "champion_clean_in_all_runs": 16,
+  "champion_clean_in_no_run": 37,
+  "candidate_clean_first_run": 16,
+  "candidate_clean_in_every_run": 16
+ },
+ "treated": [
+  {
+   "board": "pcbench__cat-trainer_teensy_base_pcb",
+   "bar_T2": 1.0,
+   "spread": 0.0,
+   "threshold": 0.03,
+   "bar_unconnected_legal_by_run": [
+    0,
+    0,
+    0
+   ],
+   "bar_clean_runs": 2,
+   "use_T2": 0.985075,
+   "delta": -0.014925,
+   "rows": [
+    {
+     "T2": 0.985075,
+     "clean": false,
+     "unconnected_legal": 1,
+     "deleted_copper": 0,
+     "T3": 0.0,
+     "runtime_s": 19.7,
+     "prune_rounds": 0,
+     "error": null
+    },
+    {
+     "T2": 0.985075,
+     "clean": false,
+     "unconnected_legal": 1,
+     "deleted_copper": 0,
+     "T3": 0.0,
+     "runtime_s": 20.253,
+     "prune_rounds": 0,
+     "error": null
+    }
+   ],
+   "counted": []
+  },
+  {
+   "board": "pcbench__4_digit_hex_display_4_digit_display",
+   "bar_T2": 0.932099,
+   "spread": 0.010692,
+   "threshold": 0.032076,
+   "bar_unconnected_legal_by_run": [
+    8,
+    8,
+    6
+   ],
+   "bar_clean_runs": 0,
+   "use_T2": 0.976852,
+   "delta": 0.044753,
+   "rows": [
+    {
+     "T2": 0.990741,
+     "clean": false,
+     "unconnected_legal": 1,
+     "deleted_copper": 0,
+     "T3": 0.0,
+     "runtime_s": 85.867,
+     "prune_rounds": 0,
+     "error": null
+    },
+    {
+     "T2": 0.962963,
+     "clean": false,
+     "unconnected_legal": 4,
+     "deleted_copper": 0,
+     "T3": 0.0,
+     "runtime_s": 76.758,
+     "prune_rounds": 0,
+     "error": null
+    }
+   ],
+   "counted": []
+  },
+  {
+   "board": "pcbench__NRC2016_usb_sio",
+   "bar_T2": 0.843373,
+   "spread": 0.052517,
+   "threshold": 0.157551,
+   "bar_unconnected_legal_by_run": [
+    8,
+    16,
+    15
+   ],
+   "bar_clean_runs": 0,
+   "use_T2": 0.975904,
+   "delta": 0.132531,
+   "rows": [
+    {
+     "T2": 0.975904,
+     "clean": false,
+     "unconnected_legal": 2,
+     "deleted_copper": 0,
+     "T3": 7.0,
+     "runtime_s": 58.169,
+     "prune_rounds": 0,
+     "error": null
+    },
+    {
+     "T2": 0.975904,
+     "clean": false,
+     "unconnected_legal": 2,
+     "deleted_copper": 0,
+     "T3": 7.0,
+     "runtime_s": 55.215,
+     "prune_rounds": 0,
+     "error": null
+    }
+   ],
+   "counted": [
+    "rise_010"
+   ]
+  },
+  {
+   "board": "pcbench__srambo_1_srambo_1",
+   "bar_T2": 0.815657,
+   "spread": 0.011572,
+   "threshold": 0.034716,
+   "bar_unconnected_legal_by_run": [
+    24,
+    26,
+    23
+   ],
+   "bar_clean_runs": 0,
+   "use_T2": 1.0,
+   "delta": 0.184343,
+   "rows": [
+    {
+     "T2": 1.0,
+     "clean": false,
+     "unconnected_legal": 0,
+     "deleted_copper": 0,
+     "T3": 96.0,
+     "runtime_s": 100.698,
+     "prune_rounds": 0,
+     "error": null
+    },
+    {
+     "T2": 1.0,
+     "clean": false,
+     "unconnected_legal": 0,
+     "deleted_copper": 0,
+     "T3": 96.0,
+     "runtime_s": 99.255,
+     "prune_rounds": 0,
+     "error": null
+    }
+   ],
+   "counted": [
+    "rise",
+    "rise_010"
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_dropbot-front-panel",
+   "bar_T2": 0.739837,
+   "spread": 0.045325,
+   "threshold": 0.135975,
+   "bar_unconnected_legal_by_run": [
+    47,
+    64,
+    49
+   ],
+   "bar_clean_runs": 0,
+   "use_T2": 1.0,
+   "delta": 0.260163,
+   "rows": [
+    {
+     "T2": 1.0,
+     "clean": false,
+     "unconnected_legal": 0,
+     "deleted_copper": 0,
+     "T3": 24.0,
+     "runtime_s": 204.508,
+     "prune_rounds": 0,
+     "error": null
+    },
+    {
+     "T2": 1.0,
+     "clean": false,
+     "unconnected_legal": 0,
+     "deleted_copper": 0,
+     "T3": 24.0,
+     "runtime_s": 201.787,
+     "prune_rounds": 0,
+     "error": null
+    }
+   ],
+   "counted": [
+    "rise",
+    "rise_010"
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_120-channel-test-board",
+   "bar_T2": 0.532798,
+   "spread": 0.00836,
+   "threshold": 0.03,
+   "bar_unconnected_legal_by_run": [
+    118,
+    117,
+    114
+   ],
+   "bar_clean_runs": 0,
+   "use_T2": 0.710843,
+   "delta": 0.178045,
+   "rows": [
+    {
+     "T2": 0.710843,
+     "clean": false,
+     "unconnected_legal": 72,
+     "deleted_copper": 0,
+     "T3": 0.0,
+     "runtime_s": 263.341,
+     "prune_rounds": 0,
+     "error": null
+    },
+    {
+     "T2": 0.710843,
+     "clean": false,
+     "unconnected_legal": 72,
+     "deleted_copper": 0,
+     "T3": 0.0,
+     "runtime_s": 263.451,
+     "prune_rounds": 0,
+     "error": null
+    }
+   ],
+   "counted": [
+    "rise",
+    "rise_010"
+   ]
+  }
+ ],
+ "untreated_extremes": [
+  {
+   "what": "largest fall",
+   "board": "pcbench__deskbot_breakout",
+   "bar_T2": 0.980392,
+   "T2": 0.970588,
+   "delta": -0.009804,
+   "spread": 0.016981,
+   "threshold": 0.050943,
+   "rows": 1
+  },
+  {
+   "what": "largest rise",
+   "board": "pcbench__wavegen_waveform-generator",
+   "bar_T2": 0.883562,
+   "T2": 0.890411,
+   "delta": 0.006849,
+   "spread": 0.031388,
+   "threshold": 0.094164,
+   "rows": 1
+  }
+ ],
+ "witness": {
+  "treated": {
+   "pcbench__cat-trainer_teensy_base_pcb": {
+    "v22_first": 210.0,
+    "v22_rerun": 210.0,
+    "v21": 152.4,
+    "expected": 210.0
+   },
+   "pcbench__4_digit_hex_display_4_digit_display": {
+    "v22_first": 210.0,
+    "v22_rerun": 210.0,
+    "v21": 177.8,
+    "expected": 210.0
+   },
+   "pcbench__NRC2016_usb_sio": {
+    "v22_first": 210.0,
+    "v22_rerun": 210.0,
+    "v21": 152.4,
+    "expected": 210.0
+   },
+   "pcbench__srambo_1_srambo_1": {
+    "v22_first": 210.0,
+    "v22_rerun": 210.0,
+    "v21": 190.0,
+    "expected": 210.0
+   },
+   "pcbench__kitspace_dropbot-front-panel": {
+    "v22_first": 210.0,
+    "v22_rerun": 210.0,
+    "v21": 150.0,
+    "expected": 210.0
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "v22_first": 264.0,
+    "v22_rerun": 264.0,
+    "v21": 177.8,
+    "expected": 264.0
+   }
+  },
+  "untreated": {
+   "pcbench__74Logic_SA_ADC_SA-ADC": {
+    "v22_first": 100.0,
+    "v21": 100.0
+   },
+   "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog": {
+    "v22_first": 250.0,
+    "v21": 250.0
+   },
+   "pcbench__Aleste-520EX_aleste": {
+    "v22_first": 200.0,
+    "v21": 200.0
+   }
+  }
+ },
+ "window": {
+  "file": "runs/referee/fr-keepout-v22-e7/window-dev-v2.json",
+  "window": [
+   "2026-10-11T06:46:00",
+   "2026-10-11T07:26:00"
+  ],
+  "n": 26,
+  "of_the_six": [
+   "pcbench__kitspace_dropbot-front-panel",
+   "pcbench__srambo_1_srambo_1"
+  ],
+  "fresh_row_used_instead": [
+   "pcbench__prog-cc-100mA_prog-cc-100mA"
+  ],
+  "untreated": 23,
+  "untreated_first_row_below_threshold": [],
+  "untreated_first_row_above_threshold": []
+ },
+ "error_rows": [],
+ "prune_rounds_max": 9,
+ "prog_cc": {
+  "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+  "bar_T2": 1.0,
+  "bar_T3_by_run": [
+   0,
+   0,
+   0
+  ],
+  "bar_clean_runs": 3,
+  "v22": [
+   {
+    "T2": 1.0,
+    "T2_measured": true,
+    "clean": true,
+    "T0": true,
+    "T1": 0.0,
+    "T3": 0.0,
+    "flags": [],
+    "status": "ok",
+    "runtime_s": 22.452,
+    "error": null,
+    "required": 66,
+    "unconnected_legal": 0,
+    "deleted_copper": 0,
+    "prune_rounds": 0,
+    "fr_unrouted": 8,
+    "routed_sha256": "8dee221037ea"
+   }
+  ]
+ },
+ "rows": {
+  "first": {
+   "dev-v2": {
+    "run": "runs/eval/fr-keepout@v22-e7-c1/dev-v2/summary.json",
+    "sha256": "52bbc8872003e4075c82dc522f5148e87047e1773ef194475f3e07f39585ab87",
+    "rows": 56
+   },
+   "dev-v1": {
+    "run": "runs/eval/fr-keepout@v22-e7-c1/dev/summary.json",
+    "sha256": "717f1cd01d7b2b8d7ac4bcd7892342566fca655e7143bee2c48709fb7d511cc6",
+    "rows": 97
+   }
+  },
+  "second": [
+   {
+    "run": "runs/eval/fr-keepout@v22-e7-rr/dev-v2/summary.json",
+    "sha256": "824df69bd6fd2f208ffa93b27597198c114ba13806e97a51e5e2587f2a0230c9",
+    "rows": 6,
+    "started": "2026-10-11T08:38:44",
+    "finished": "2026-10-11T08:51:44"
+   }
+  ],
+  "bar": {
+   "dev-v2": {
+    "file": "scoreboard/baselines/fr-keepout-v21-e7-dev-v2.json",
+    "sha256": "b3f01145cbe18c9ca9f14baa043d7c0955f15fa537d2b3ce321f212c20ff0f2d"
+   },
+   "dev-v1": {
+    "file": "scoreboard/baselines/fr-keepout-v21-e7-dev-v1.json",
+    "sha256": "c24a14df8fa348c808d3b7f95336da0412a200f730dbed7217270acc31752ded"
+   }
+  },
+  "floors": {
+   "dev-v2": {
+    "real": 0.005145
+   },
+   "dev-v1": {
+    "real": 0.005,
+    "synthetic": 0.005
+   }
+  }
+ },
+ "status": "Referee result",
+ "date": "2026-10-11",
+ "cycle": "20261011-152454-c1",
+ "generated_by": "scoreboard/tools/verdict_v22_e7.py",
+ "reading": [
+  "line_gain is yes, by rule 1 and by rule 3. Rule 1: dev-v2's mean T2 is 0.9650 against the bar's 0.9512, +0.0138 where +0.0100 was needed (floor 0.005145). Rule 3: four treated boards are up by 0.10 or more in both rows (NRC2016_usb_sio +0.1325, srambo_1 +0.1843, dropbot-front-panel +0.2602, 120-channel-test-board +0.1780) and no board falls beyond its threshold in any row. The fall list from the first rows was empty, so nothing was routed in this step. Rule 2: no (no board became clean). No new T0 or T1 failure and no evaluator error row; dev-v1's synthetic mean T2 is the bar's (1.0000).",
+  "Rule A is inconclusive: no promotion and no rejection. On dev-v2 four of the five conditions hold. Condition 2 (not worse) fails on the clean share alone: its paired interval is [-0.0536, 0.0000] (mean -0.0238), while the T2 interval is [+0.0024, +0.0281] and the T3 interval [-2.90, -0.26] (fewer DRC errors). Boards won / lost / tied: 13 / 5 / 38. The clean-share loss is three boards that v21 had clean in some of its 3 runs and v22 in none of its rows: cat-trainer (v21 clean in 2 of 3), deskbot_breakout (1 of 3) and hm-mod-rpi-rtc (1 of 3). No board that v21 had clean in all 3 runs lost it (condition 4 holds).",
+  "Of those three only cat-trainer is a treated board, and there the loss repeats: v21 connected everything in all 3 runs (T2 1.0), v22 leaves 1 connection open in both rows (T2 0.9851, -0.0149; inside the threshold of 0.03, so not a fall by the rule). deskbot and hm-mod-rpi-rtc are untreated (by the builder's description v22 hands Freerouting v21's input there; the witness below covers 3 other untreated boards, not these two) and each has one v22 row whose T2 equals the value v21 had in 2 of its 3 runs (0.970588 and 0.978723). v22's first rows have 16 clean boards; v21's runs had 16, 18 and 18.",
+  "The other five treated boards improve in both rows. Open connections, v21's 3 runs -> v22's 2 rows: 4_digit_hex_display 8, 8, 6 -> 1, 4; NRC2016 8, 16, 15 -> 2, 2; srambo_1 24, 26, 23 -> 0, 0; dropbot 47, 64, 49 -> 0, 0; 120-channel 118, 117, 114 -> 72, 72. DRC errors (T3): 4_digit 2 to 3 -> 0; NRC2016 9 to 11 -> 7; srambo_1 107 to 109 -> 96; dropbot 40 to 72 -> 24; 120-channel 20 to 22 -> 0. srambo_1 and dropbot are fully connected and still not clean (96 and 24 DRC errors). No copper was deleted by the scorer on any of the six (prune rounds 0; the most on any row of either suite is 9). 4_digit_hex_display's two rows differ (0.9907 and 0.9630): it enters the mean with +0.0448 and counts as no rise (the second row is inside its threshold). Runtime: v21 ran 4_digit, srambo_1, dropbot and NRC2016 for 233 to 264 s; v22 takes 77 to 86 s, 99 to 101 s, 202 to 205 s and 55 to 58 s; cat-trainer 61 to 69 s -> 20 s.",
+  "The 50 untreated dev-v2 boards: the largest fall is deskbot_breakout -0.0098 (spread 0.0170, threshold 0.0509), the largest rise wavegen +0.0068 (spread 0.0314, threshold 0.0942); none is beyond its threshold in its one row. dev-v1 (guard): all 97 boards tie on every tier, the real mean T2 is the bar's (0.9829); 'inconclusive' is the most a guard suite can say.",
+  "Load window (R10): by file times 26 dev-v2 boards of the stored first run were routed between 06:46 and 07:26 beside other work. Two are treated (dropbot, srambo_1): their second rows of 08:38 to 08:52 give the same T2 as the window rows. prog-cc's window row is not used (its first row is the fresh e7 row). Of the other 23 none has a first row beyond its threshold in either direction. No row was dropped or replaced.",
+  "prog-cc-100mA under e7: v22's fresh row is clean (T2 1.0, 0 DRC errors, no flag) and v21's bar has it clean in all 3 runs; the pad-offset scorer flag of e6 (pcb-t83) is on neither side now.",
+  "Witness: each treated board's stored DSN holds a smallest untyped clearance of 210 (264 on 120-channel) in both v22 runs, above v21's stored value (150 to 190); 3 untreated boards hold v21's value (100, 250, 200). The switch was on in both runs.",
+  "Not decided here: by program.md's Best rule a gain makes fr-keepout-v22 the line's best, which the lead's ledger records (comms/plans/methods.md). The champion and the pinned inner router stay fr-keepout@v21: rule A gives no promote decision, so no hidden-test question was asked and scoreboard/champions.json is unchanged. Two clauses of my own reading rules were not exercised: R4's re-run of a fresh board that falls (no board fell) and R6's block of rule 2 (no one-row board lost a clean status v21 had in all 3 runs)."
+ ],
+ "hidden_test": null,
+ "hidden_test_note": "not run: the task orders no hidden-test call; champions.json unchanged",
+ "champions_json": "unchanged",
+ "not_checked": [
+  "No hidden-test run: the task orders none and rule A gives no promote decision.",
+  "Whether cat-trainer's open connection is the switch's effect or chance: both v22 rows agree and all 3 v21 runs differ from them; the rule allows no further run and none was made.",
+  "A single v21 run against v21's own 3-run bar was not put through decide(): whether condition 2's clean-share test would also fail there is not known from this report.",
+  "The DSN of deskbot and hm-mod-rpi-rtc was not compared with v21's (the witness checks 3 other untreated boards).",
+  "dev-v1 has no row routed under e7 (v22 treats none of its boards): its 97 rows are the stored boards of the e6 run scored again. On dev-v2 54 first rows are stored boards scored again, 2 are fresh (prog-cc, badge2016).",
+  "E0 (the KiCad DRC JSON kept per scored board): not checked for these rows in this step.",
+  "Seed 0 only (the line's seeds are inert); the first run's load window was listed, not removed."
+ ],
+ "load": [
+  "First run (job fr-keepout-v22-e6-20261011-060404, routed under e6, scored again under e7): uptime at launch 06:04:01 load 0.59, 0.50, 0.61, CPU pressure 0.00; the job ended 07:34 with exit code 0. Beside it, on the other CPU group: the builder's replays 06:46 to 07:15 (1-min load 5.81 at 06:52:53, 7.18 at 07:03:53, 7.76 at 07:14:53) and the Referee's KiCad DRC batch 07:22:27 to 07:24:01 (load 3.58 at 07:25:37).",
+  "Re-run of the six (run fr-keepout@v22-e7-rr, 08:38:44 to 08:51:44, routed and scored under e7): 1-min load in runs/state/load.tsv 0.38 at 08:31:53, 2.74 at 08:42:34, 1.10 at 08:52:53 (added at the report step).",
+  "This step (15:44, load 0.17) read stored rows and routed nothing: the fall list was empty."
+ ]
+}
