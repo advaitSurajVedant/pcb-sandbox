@@ -267,7 +267,7 @@ def main():
         return round(v / 1e6, 6)
 
     def lname(i):
-        return R.GetLayerName(cr[i])
+        return pcbnew.BOARD.GetStandardLayerName(cr[i])
 
     added = {}  # piece key -> uuid
     adds = []

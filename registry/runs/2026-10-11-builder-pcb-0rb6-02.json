@@ -1,0 +1,16 @@
+{
+  "run_id": "2026-10-11-builder-pcb-0rb6-02",
+  "role": "builder",
+  "task": "pcb-0rb6",
+  "hypothesis": "the human's same-rules paths for the pin's leftover connections are mostly FREE on the router's final board (residual router) rather than TAKEN by router copper",
+  "commit": "HEAD b708873 + uncommitted scripts/corridor_*.py (hashes in runs/builder/corridor/summary.json)",
+  "config": {"part": "A", "boards": 18, "router_run": "fr-keepout@v21-e7 c1", "layer_name_fix": "standard layer names in overlay"},
+  "dataset": "dev-v2 part A (842 SAME-RULES connections)",
+  "seeds": [],
+  "budget": {"wall_s": 3600, "gpu_h": 0},
+  "used": {"wall_s": 200, "gpu_h": 0},
+  "outputs": ["runs/builder/corridor/corridor.tsv", "runs/builder/corridor/summary.json", "runs/builder/corridor/README.md"],
+  "informational_metrics": {"word": "TAKEN", "reach_FREE": 0.00964, "reach_TAKEN": 0.02281, "boards_done": 18,
+                            "rows": {"TAKEN": 494, "FREE": 231, "RULES": 47, "NO-PATH": 55, "STILL-OPEN": 15}},
+  "status": "done"
+}

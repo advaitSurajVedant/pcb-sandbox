@@ -1,0 +1,992 @@
+{
+ "id": "rule-a-null-v21-e7",
+ "label": "measurement, no verdict",
+ "task": "pcb-7yts",
+ "champion": "fr-keepout@v21",
+ "release": "e7",
+ "release_commit": "fdd5eef",
+ "rules": {
+  "draft": "scoreboard/reports/2026-10-11-rule-a-null-v21-e7-draft.md",
+  "reading_sha256": "bdc10cc9f83b7c74b9c9e02e6cd6568a1d90e4451e31c7dbd9f2a97a405ce62d",
+  "reading_in_draft": true,
+  "written": "2026-10-11T16:17:38-07:00",
+  "head": "ab2a82a"
+ },
+ "params": {
+  "T2_TOL": 0.005,
+  "GATE_EPS": 0.005,
+  "N_BOOT": 10000,
+  "SEED": 0,
+  "CONF": 0.95
+ },
+ "suites_measured": [
+  "dev-v2",
+  "dev-v1"
+ ],
+ "suites_not_measured": [],
+ "reading": {
+  "dev-v2": {
+   "own_bar_fails": 3,
+   "leave_one_out_fails": 3,
+   "sentence": "condition 2 fails for the champion's own run in 3 of 3 (own bar) and 3 of 3 (leave one out) on dev-v2",
+   "failing": [
+    "c1 own bar: clean share",
+    "c2 own bar: clean share",
+    "c3 own bar: clean share",
+    "c1 leave one out: clean share",
+    "c2 leave one out: clean share and T2",
+    "c3 leave one out: clean share"
+   ]
+  },
+  "dev-v1": {
+   "own_bar_fails": 0,
+   "leave_one_out_fails": 0,
+   "sentence": "condition 2 fails for the champion's own run in 0 of 3 (own bar) and 0 of 3 (leave one out) on dev-v1",
+   "failing": []
+  }
+ },
+ "lines": [
+  {
+   "suite": "dev-v2",
+   "side": "v22 (control)",
+   "run": "-",
+   "a_rows": 62,
+   "b_rows": 168,
+   "role": "dev",
+   "decision": "inconclusive",
+   "reason": "failed 2_not_worse",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": true,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "cond2_fails": true,
+   "cond2_failing_parts": [
+    "clean share"
+   ],
+   "clean_share": {
+    "n": 56,
+    "mean": -0.02381,
+    "lo": -0.053571,
+    "hi": 0.0
+   },
+   "T2": {
+    "n": 56,
+    "mean": 0.013799,
+    "lo": 0.002363,
+    "hi": 0.028063
+   },
+   "T3": {
+    "n": 56,
+    "mean": -1.404762,
+    "lo": -2.904762,
+    "hi": -0.261905
+   },
+   "won": 13,
+   "lost": 5,
+   "tied": 38,
+   "per_tier": {
+    "T2": {
+     "win": 6,
+     "loss": 3
+    },
+    "T3": {
+     "win": 2,
+     "loss": 0
+    },
+    "T5_vias": {
+     "win": 1,
+     "loss": 1
+    },
+    "T5_runtime_s": {
+     "win": 3,
+     "loss": 1
+    },
+    "T5_wl_ratio": {
+     "win": 1,
+     "loss": 0
+    }
+   },
+   "regressed_boards": [],
+   "a_clean": 16.0,
+   "a_clean_below_b": [
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__deskbot_breakout",
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+   ],
+   "a_clean_above_b": [],
+   "differs_from_published": [],
+   "reproduces_published": true
+  },
+  {
+   "suite": "dev-v2",
+   "side": "own bar",
+   "run": 1,
+   "a_rows": 56,
+   "b_rows": 168,
+   "role": "dev",
+   "decision": "inconclusive",
+   "reason": "failed 2_not_worse, 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "cond2_fails": true,
+   "cond2_failing_parts": [
+    "clean share"
+   ],
+   "clean_share": {
+    "n": 56,
+    "mean": -0.02381,
+    "lo": -0.053571,
+    "hi": 0.0
+   },
+   "T2": {
+    "n": 56,
+    "mean": 0.001405,
+    "lo": -0.000517,
+    "hi": 0.004147
+   },
+   "T3": {
+    "n": 56,
+    "mean": -0.386905,
+    "lo": -1.047619,
+    "hi": 0.011905
+   },
+   "won": 9,
+   "lost": 6,
+   "tied": 41,
+   "per_tier": {
+    "T2": {
+     "win": 3,
+     "loss": 4
+    },
+    "T3": {
+     "win": 2,
+     "loss": 1
+    },
+    "T5_vias": {
+     "win": 1,
+     "loss": 1
+    },
+    "T5_runtime_s": {
+     "win": 3,
+     "loss": 0
+    }
+   },
+   "regressed_boards": [],
+   "a_clean": 16.0,
+   "a_clean_below_b": [
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__deskbot_breakout",
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+   ],
+   "a_clean_above_b": []
+  },
+  {
+   "suite": "dev-v2",
+   "side": "own bar",
+   "run": 2,
+   "a_rows": 56,
+   "b_rows": 168,
+   "role": "dev",
+   "decision": "inconclusive",
+   "reason": "failed 2_not_worse, 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "cond2_fails": true,
+   "cond2_failing_parts": [
+    "clean share"
+   ],
+   "clean_share": {
+    "n": 56,
+    "mean": 0.011905,
+    "lo": -0.011905,
+    "hi": 0.041667
+   },
+   "T2": {
+    "n": 56,
+    "mean": -0.001308,
+    "lo": -0.004057,
+    "hi": 0.000939
+   },
+   "T3": {
+    "n": 56,
+    "mean": 0.380952,
+    "lo": -0.041667,
+    "hi": 1.089286
+   },
+   "won": 5,
+   "lost": 12,
+   "tied": 39,
+   "per_tier": {
+    "T2": {
+     "win": 2,
+     "loss": 5
+    },
+    "T3": {
+     "win": 2,
+     "loss": 2
+    },
+    "T5_runtime_s": {
+     "win": 0,
+     "loss": 4
+    },
+    "T5_vias": {
+     "win": 1,
+     "loss": 1
+    }
+   },
+   "regressed_boards": [],
+   "a_clean": 18.0,
+   "a_clean_below_b": [
+    "pcbench__deskbot_breakout"
+   ],
+   "a_clean_above_b": [
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+   ]
+  },
+  {
+   "suite": "dev-v2",
+   "side": "own bar",
+   "run": 3,
+   "a_rows": 56,
+   "b_rows": 168,
+   "role": "dev",
+   "decision": "inconclusive",
+   "reason": "failed 2_not_worse, 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "cond2_fails": true,
+   "cond2_failing_parts": [
+    "clean share"
+   ],
+   "clean_share": {
+    "n": 56,
+    "mean": 0.011905,
+    "lo": -0.011905,
+    "hi": 0.041667
+   },
+   "T2": {
+    "n": 56,
+    "mean": -9.8e-05,
+    "lo": -0.002157,
+    "hi": 0.001744
+   },
+   "T3": {
+    "n": 56,
+    "mean": 0.005952,
+    "lo": -0.071429,
+    "hi": 0.083333
+   },
+   "won": 9,
+   "lost": 8,
+   "tied": 39,
+   "per_tier": {
+    "T2": {
+     "win": 5,
+     "loss": 4
+    },
+    "T3": {
+     "win": 1,
+     "loss": 2
+    },
+    "T5_vias": {
+     "win": 0,
+     "loss": 1
+    },
+    "T5_runtime_s": {
+     "win": 3,
+     "loss": 1
+    }
+   },
+   "regressed_boards": [],
+   "a_clean": 18.0,
+   "a_clean_below_b": [
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+   ],
+   "a_clean_above_b": [
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__deskbot_breakout"
+   ]
+  },
+  {
+   "suite": "dev-v2",
+   "side": "leave one out",
+   "run": 1,
+   "a_rows": 56,
+   "b_rows": 112,
+   "role": "dev",
+   "decision": "reject",
+   "reason": "failed 4_no_regression",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": false,
+    "5_same_conditions": true
+   },
+   "cond2_fails": true,
+   "cond2_failing_parts": [
+    "clean share"
+   ],
+   "clean_share": {
+    "n": 56,
+    "mean": -0.035714,
+    "lo": -0.080357,
+    "hi": 0.0
+   },
+   "T2": {
+    "n": 56,
+    "mean": 0.002108,
+    "lo": -0.000776,
+    "hi": 0.00622
+   },
+   "T3": {
+    "n": 56,
+    "mean": -0.580357,
+    "lo": -1.571429,
+    "hi": 0.017857
+   },
+   "won": 13,
+   "lost": 6,
+   "tied": 37,
+   "per_tier": {
+    "T2": {
+     "win": 4,
+     "loss": 4
+    },
+    "T3": {
+     "win": 2,
+     "loss": 1
+    },
+    "T5_runtime_s": {
+     "win": 6,
+     "loss": 0
+    },
+    "T5_vias": {
+     "win": 1,
+     "loss": 1
+    }
+   },
+   "regressed_boards": [
+    "pcbench__cat-trainer_teensy_base_pcb"
+   ],
+   "a_clean": 16.0,
+   "a_clean_below_b": [
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__deskbot_breakout",
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+   ],
+   "a_clean_above_b": []
+  },
+  {
+   "suite": "dev-v2",
+   "side": "leave one out",
+   "run": 2,
+   "a_rows": 56,
+   "b_rows": 112,
+   "role": "dev",
+   "decision": "inconclusive",
+   "reason": "failed 2_not_worse, 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "cond2_fails": true,
+   "cond2_failing_parts": [
+    "clean share",
+    "T2"
+   ],
+   "clean_share": {
+    "n": 56,
+    "mean": 0.017857,
+    "lo": -0.017857,
+    "hi": 0.0625
+   },
+   "T2": {
+    "n": 56,
+    "mean": -0.001962,
+    "lo": -0.006085,
+    "hi": 0.001408
+   },
+   "T3": {
+    "n": 56,
+    "mean": 0.571429,
+    "lo": -0.0625,
+    "hi": 1.633929
+   },
+   "won": 7,
+   "lost": 12,
+   "tied": 37,
+   "per_tier": {
+    "T2": {
+     "win": 3,
+     "loss": 5
+    },
+    "T3": {
+     "win": 2,
+     "loss": 2
+    },
+    "T5_runtime_s": {
+     "win": 1,
+     "loss": 4
+    },
+    "T5_vias": {
+     "win": 1,
+     "loss": 1
+    }
+   },
+   "regressed_boards": [],
+   "a_clean": 18.0,
+   "a_clean_below_b": [
+    "pcbench__deskbot_breakout"
+   ],
+   "a_clean_above_b": [
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+   ]
+  },
+  {
+   "suite": "dev-v2",
+   "side": "leave one out",
+   "run": 3,
+   "a_rows": 56,
+   "b_rows": 112,
+   "role": "dev",
+   "decision": "inconclusive",
+   "reason": "failed 2_not_worse, 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "cond2_fails": true,
+   "cond2_failing_parts": [
+    "clean share"
+   ],
+   "clean_share": {
+    "n": 56,
+    "mean": 0.017857,
+    "lo": -0.017857,
+    "hi": 0.0625
+   },
+   "T2": {
+    "n": 56,
+    "mean": -0.000146,
+    "lo": -0.003236,
+    "hi": 0.002616
+   },
+   "T3": {
+    "n": 56,
+    "mean": 0.008929,
+    "lo": -0.107143,
+    "hi": 0.125
+   },
+   "won": 11,
+   "lost": 9,
+   "tied": 36,
+   "per_tier": {
+    "T2": {
+     "win": 5,
+     "loss": 5
+    },
+    "T3": {
+     "win": 1,
+     "loss": 2
+    },
+    "T5_runtime_s": {
+     "win": 5,
+     "loss": 1
+    },
+    "T5_vias": {
+     "win": 0,
+     "loss": 1
+    }
+   },
+   "regressed_boards": [],
+   "a_clean": 18.0,
+   "a_clean_below_b": [
+    "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+   ],
+   "a_clean_above_b": [
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__deskbot_breakout"
+   ]
+  },
+  {
+   "suite": "dev-v1",
+   "side": "v22 (control)",
+   "run": "-",
+   "a_rows": 97,
+   "b_rows": 291,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "failed 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "cond2_fails": false,
+   "cond2_failing_parts": [],
+   "clean_share": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T3": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 0,
+   "lost": 0,
+   "tied": 97,
+   "per_tier": {},
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "a_clean_below_b": [],
+   "a_clean_above_b": [],
+   "differs_from_published": [],
+   "reproduces_published": true
+  },
+  {
+   "suite": "dev-v1",
+   "side": "own bar",
+   "run": 1,
+   "a_rows": 97,
+   "b_rows": 291,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "failed 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "cond2_fails": false,
+   "cond2_failing_parts": [],
+   "clean_share": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T3": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 0,
+   "lost": 0,
+   "tied": 97,
+   "per_tier": {},
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "a_clean_below_b": [],
+   "a_clean_above_b": []
+  },
+  {
+   "suite": "dev-v1",
+   "side": "own bar",
+   "run": 2,
+   "a_rows": 97,
+   "b_rows": 291,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "failed 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "cond2_fails": false,
+   "cond2_failing_parts": [],
+   "clean_share": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T3": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 0,
+   "lost": 0,
+   "tied": 97,
+   "per_tier": {},
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "a_clean_below_b": [],
+   "a_clean_above_b": []
+  },
+  {
+   "suite": "dev-v1",
+   "side": "own bar",
+   "run": 3,
+   "a_rows": 97,
+   "b_rows": 291,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "failed 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "cond2_fails": false,
+   "cond2_failing_parts": [],
+   "clean_share": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T3": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 0,
+   "lost": 0,
+   "tied": 97,
+   "per_tier": {},
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "a_clean_below_b": [],
+   "a_clean_above_b": []
+  },
+  {
+   "suite": "dev-v1",
+   "side": "leave one out",
+   "run": 1,
+   "a_rows": 97,
+   "b_rows": 194,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "gate holds on guard; promotion needs the dev suite",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": true,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "cond2_fails": false,
+   "cond2_failing_parts": [],
+   "clean_share": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T3": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 2,
+   "lost": 0,
+   "tied": 95,
+   "per_tier": {
+    "T5_runtime_s": {
+     "win": 2,
+     "loss": 0
+    }
+   },
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "a_clean_below_b": [],
+   "a_clean_above_b": []
+  },
+  {
+   "suite": "dev-v1",
+   "side": "leave one out",
+   "run": 2,
+   "a_rows": 97,
+   "b_rows": 194,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "failed 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "cond2_fails": false,
+   "cond2_failing_parts": [],
+   "clean_share": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T3": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 1,
+   "lost": 1,
+   "tied": 95,
+   "per_tier": {
+    "T5_runtime_s": {
+     "win": 1,
+     "loss": 1
+    }
+   },
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "a_clean_below_b": [],
+   "a_clean_above_b": []
+  },
+  {
+   "suite": "dev-v1",
+   "side": "leave one out",
+   "run": 3,
+   "a_rows": 97,
+   "b_rows": 194,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "failed 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "cond2_fails": false,
+   "cond2_failing_parts": [],
+   "clean_share": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "T3": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 0,
+   "lost": 3,
+   "tied": 94,
+   "per_tier": {
+    "T5_runtime_s": {
+     "win": 0,
+     "loss": 3
+    }
+   },
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "a_clean_below_b": [],
+   "a_clean_above_b": []
+  }
+ ],
+ "v22_published": {
+  "dev-v2": {
+   "decision": "inconclusive",
+   "reason": "failed 2_not_worse",
+   "wins": 13,
+   "losses": 5,
+   "ties": 38,
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": true,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "bootstrap": {
+    "clean_pass": {
+     "n": 56,
+     "mean": -0.02381,
+     "lo": -0.053571,
+     "hi": 0.0
+    },
+    "T2": {
+     "n": 56,
+     "mean": 0.013799,
+     "lo": 0.002363,
+     "hi": 0.028063
+    },
+    "T3": {
+     "n": 56,
+     "mean": -1.404762,
+     "lo": -2.904762,
+     "hi": -0.261905
+    }
+   }
+  },
+  "dev-v1": {
+   "decision": "inconclusive",
+   "reason": "failed 3_improves",
+   "wins": 0,
+   "losses": 0,
+   "ties": 97,
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "bootstrap": {
+    "clean_pass": {
+     "n": 97,
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "T2": {
+     "n": 97,
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "T3": {
+     "n": 97,
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   }
+  }
+ },
+ "v21_clean_by_run_published": [
+  16,
+  18,
+  18
+ ],
+ "sources": {
+  "dev-v2": {
+   "champion_runs": [
+    "runs/eval/fr-keepout@v21-e7-c1/dev-v2/summary.json",
+    "runs/eval/fr-keepout@v21-e7-c2/dev-v2/summary.json",
+    "runs/eval/fr-keepout@v21-e7-c3/dev-v2/summary.json"
+   ],
+   "champion_runs_sha256": [
+    "88c340151c3989628a7ce0af18ff90e17551bccafe262ceebfd8fac03b8e562e",
+    "cb83eeae4d5b49ad379d5b13f2a00044b71c1cd4bb483d368f9b3624ea9e8f61",
+    "9002d5dfa799cbc9a253995d118d85287369bf12fc04bf08f7d473b39eb4835b"
+   ],
+   "v22_first": {
+    "run": "runs/eval/fr-keepout@v22-e7-c1/dev-v2/summary.json",
+    "sha256": "52bbc8872003e4075c82dc522f5148e87047e1773ef194475f3e07f39585ab87",
+    "rows": 56
+   },
+   "v22_second": [
+    {
+     "run": "runs/eval/fr-keepout@v22-e7-rr/dev-v2/summary.json",
+     "sha256": "824df69bd6fd2f208ffa93b27597198c114ba13806e97a51e5e2587f2a0230c9",
+     "rows": 6,
+     "started": "2026-10-11T08:38:44",
+     "finished": "2026-10-11T08:51:44"
+    }
+   ]
+  },
+  "dev-v1": {
+   "champion_runs": [
+    "runs/eval/fr-keepout@v21-e7-c1/dev/summary.json",
+    "runs/eval/fr-keepout@v21-e7-c2/dev/summary.json",
+    "runs/eval/fr-keepout@v21-e7-c3/dev/summary.json"
+   ],
+   "champion_runs_sha256": [
+    "f6e5e859fbda2299316f4e41b84dea19a63dd89f39e54dfe0ca9e1c66e9d257d",
+    "51af1bf24ded6df6c63c73ec6852cf3def5f2bbbe7f1001a0119cc6dfc7d55b2",
+    "39075180c5168f1a05d83585e8dc5d9a013b84492c5653f30c62b0ae35716b1f"
+   ],
+   "v22_first": {
+    "run": "runs/eval/fr-keepout@v22-e7-c1/dev/summary.json",
+    "sha256": "717f1cd01d7b2b8d7ac4bcd7892342566fca655e7143bee2c48709fb7d511cc6",
+    "rows": 97
+   },
+   "v22_second": []
+  }
+ }
+}
