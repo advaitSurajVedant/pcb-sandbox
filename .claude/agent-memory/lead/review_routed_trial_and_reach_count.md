@@ -30,4 +30,23 @@ count an upper bound; the wide definition was mine, and STATUS says so.
   or a pipe, `echo ====` under zsh. What passes: a python file by Write under runs/lead/<review>/ and one
   `python3 file | cut | head`; `rg -cP` with a backreference for "column 2 equals column 4".
 - STATUS from part files: head / sed -n / cat joined by && into runs/lead/<review>/STATUS.new, wc -l, then cp. A ledger
-  History line: head -25, the part, tail -n +26, cp.
+  History line: head -25, the part, tail -n +26, cp (or Read offset 24 limit 3, then one Edit on the newest bullet).
+
+**The second trial (pcb-ll1p, 40 routes on dev-v2, REVIEW c20261011-040046): my three-branch rule could not settle.**
+FIX had a clause "no routed board reads HARMS", the trial routed a side class too (equal margin, 4 boards), and REPEAT
+said "a second pair of waves on the strict boards". One side-class board (Aleste-520EX) read HARMS, so the branch was
+REPEAT, and the repeat as written could never change that clause. I wrote "my rule's defect" in STATUS and left the
+choice to the PLAN (repeat plus that board / a fix limited to the strict class, named as a departure from the rule /
+no fix).
+- PLAN side, when writing FIX / NO FIX / REPEAT: for each FIX clause name the boards that can fail it, and make REPEAT
+  re-route exactly those. A side class routed "to see" gets its own sentence in the rule (does it veto, or is it a
+  second question?), with the mechanism counter as its test (here: first-pass mask bridges did not change in the equal
+  class, so the mechanism was absent there).
+- A HARMS on a board whose routes end at the time budget: put beside the word the wall time, the DSN diff against the
+  stored run (path line only = same input) and the fresh control's own distance from the stored runs (here 8, more
+  than the effect of 7), plus the change in units of the suite mean (-.00008). Then the PLAN can weigh it.
+- One script does the recount: runs/lead/review-040046/check.py (words, stored marks, pooled against fresh and
+  against stored means, witness over every G DSN file, T3 sums, loads, the branch) writes check.tsv and prints 15
+  lines; `cut -f` of check.tsv for the per-board view. With `diff ... | wc -l` for check 0 the trial part cost 4 calls.
+- The Referee's request of the same cycle: my note at its end also names how many hidden-test runs the month has
+  left and which decisions compete for them (a fix version of the router is one more).

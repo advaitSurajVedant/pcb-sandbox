@@ -11,9 +11,10 @@ from router.fr_keepout import __main__ as M  # noqa: E402
 from router.fr_keepout import keepout  # noqa: E402
 
 arm, inp, out = sys.argv[1:4]
+gval = float(sys.argv[4]) if len(sys.argv) > 4 else 0.21
 if arm == "G":
     _orig = keepout.clamp_dsn
-    keepout.clamp_dsn = lambda text, minima: _orig(text, {**minima, "min_clearance": max(minima.get("min_clearance", 0), 0.21)})
+    keepout.clamp_dsn = lambda text, minima: _orig(text, {**minima, "min_clearance": max(minima.get("min_clearance", 0), gval)})
 elif arm != "C":
     raise SystemExit("arm must be C or G")
 print(json.dumps(M.route(inp, out, 300.0, 0)))
