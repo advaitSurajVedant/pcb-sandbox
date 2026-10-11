@@ -83,3 +83,33 @@ expected effect: tiers as in the table; tokens: A 3 referee steps, B and C none 
 verify: under A, eval tests and canaries pass in the main tree, the new canary is flagged, and scoring the stored
   boards again gives the table's rows (uv run python runs/referee/pad-offset/reach.py does it for the copy, 85 s).
 rollback: revert the release commit and its RELEASES line. e6 and p1 rows are never edited, so they stay valid.
+
+lead note (REVIEW c20261011-023326; facts beside the letters; no option and no default is changed by me):
+  1. Checked by me: the patch applies to HEAD (git apply --check), eval/geom.py only, 16 added / 2 removed; nothing
+     under eval/, scoreboard/, router/ or tools/ changed in this cycle (git diff --stat 1a084cd c8799d8); reach.json's
+     moved list is prog-cc in aa1, aa2, aa3 plus tests a and c; +.000271 = .015152 / 56. The router's imports of
+     eval are as the request says, and wider (reroute.py, stub.py, stitch.py import metrics too).
+     Not run again by me: cmp_pcbnew, the 44 tests, reach.py.
+  2. Which pad model the frozen router reads under A depends on the suite (my read of the code, not a run):
+     - dev-v2 and dev-v1 (eval/jobs/aa_runs.py:118-124 and 190): the worktree is the release commit and only router/
+       is restored to the candidate's commit. v21 (f5d8428) then imports the NEW eval/geom.py in keepout.py,
+       legalize.py and fallback.py. A release that edits geom.py changes what the frozen router does beside offset
+       pads; the 6 fresh board runs of A are what measures it.
+     - place-v1 (eval/e2e.py:116-131, eval/place_suite.py:272): the pin is a tree with router/ at f5d8428 and eval/
+       at cce1b7c. Its own legalizing keeps the OLD model while the scorer has the new one, unless the pin's eval
+       commit moves too (a new pin: the p1 rows are then a new series). Cost of the old model seen there: none in the
+       one stored run I read (PWRmeter under placement-v4: the pin deleted 0, T2 1, T3 0).
+     So under A as written, one router commit runs with two pad models, one per suite. The request says the pin's
+     tree stays; it does not name this.
+  3. What each letter costs the plan:
+     A. 3 referee steps and your VERSION commit with the name. v21's bar is published twice (e6 now, the new name
+        after). If you want the 3 full A/A runs instead of the 6 board runs: 3 pairs of dev-v2 + dev-v1 runs, about
+        100 min a pair by my notes of the e6 job (not read again).
+     B. No step. prog-cc stays T2 .984848 and not clean in v21's bar for a reason that is the scorer's: in mean T2
+        that is .00027, far under the +.01 rule and the floor .005145; but a candidate whose track happens not to
+        end in the false box reads as one board newly clean, and the gain rules that count clean boards see that.
+     C. As B until the next release. Two changes that would each need a release or a new pin are in sight and
+        neither is decided: the placement hidden-test path (pcb-82go, not built) and, new in this cycle, the frozen
+        router's handoff to Freerouting (pcb-2zca, builder, informational: on 1-Wire-Wing and cat-trainer the
+        clearance in the DSN is below the board's solder mask margin, and the copper deleted there is mask bridges
+        of a track against a pad). If the PLAN orders that fix, one new pin and one new series cost less than two.
