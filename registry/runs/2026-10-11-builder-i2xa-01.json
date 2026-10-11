@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-11-builder-i2xa-01",
+  "role": "builder",
+  "task": "pcb-i2xa",
+  "hypothesis": "(measure, no line) the 6 rule-B-only pool boards can be packed and routed with pcb-6cur's tool; fills the no-fit and class cells of the second-suite request",
+  "commit": "0bf46c6",
+  "config": {"router": "eval.e2e as in pcb-6cur, unchanged", "sides": "v4, v4b, grid", "set": "b6"},
+  "dataset": "runs/builder/pool-v2-b6 (6 boards)",
+  "seeds": [0],
+  "budget": {"wall_s": 3600, "gpu_h": 0},
+  "used": {"wall_s": 900, "gpu_h": 0},
+  "outputs": ["runs/builder/pool-v2-b6/table.tsv", "runs/builder/pool-v2-b6/split.tsv", "runs/builder/pool-v2-b6/README.md"],
+  "informational_metrics": {"grid_pack_ok": 3, "grid_pack_nofit": 3, "v4_open": 6, "v4b_open": 5, "grid_open": 3, "aa_moved": 2, "grid_moved": 3},
+  "status": "done"
+}

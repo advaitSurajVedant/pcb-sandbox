@@ -33,6 +33,24 @@ scoreboard/reports/2026-10-10-placement-v4-place-v1-p1.{md,json}. See [[p1-score
 - "T3 = 0 on n" is not the clean count: a board with T3 0 and T2 below 1 is not clean (cat-trainer here).
 - Capped DRC types on 7 boards, silk only (warnings): say it next to the gate reading.
 
+**Under e7, a placer version (pcb-tfe9 step 1, 2026-10-11, placement@v5):** recorder
+runs/referee/placement-v5-p1/rec.py (`check RUN` = the guard and the wave lists; `pre RUN N && place_suite ... >
+wave-N.out 2>&1 ; rec.py post RUN N`; waves 1..9 in suite order, r1 and r2 = the re-run boards) and closing.py
+(times, loads, sha256 of the placed boards; no tier). For the next version: copy both, change C, CMD, RR, the version.
+- A place-v1 run CANNOT be a tools/gpu-run job: eval/place_suite.py has relative imports (no script form) and
+  eval/jobs/aa_runs.py runs eval.run_suite only. An order "one job through gpu-run" for place-v1 = foreground waves
+  by the playbook, said in the note as "for the lead to overrule" (pcb-u85u holds the choices). eval/jobs/cpu_wrap.py
+  would start any command under gpu-run: never use it as an entry point, that rule is the human's.
+- The e7 tree checks: diff fdd5eef..HEAD in eval/ = RELEASES only, same_eval_tree(fdd5eef, HEAD), SCORER p1 and
+  metrics.EVALUATOR e7, rows carry "scorer" and "evaluator". The pin's tree is f5d8428's router + cce1b7c's eval
+  (the frozen pin keeps e6's eval files): check it blob for blob, HEAD's router/fr_keepout differs since v22.
+- Time: 34 boards in 9 calls took 18 min (router 1495 s), the 8-board re-run 3 min in ONE call (both waves chained);
+  the whole step 46 tool calls in 25 messages with the recorder written in it (a repeat: about 25 calls). A
+  launch-sized call cap (25) does not hold a run. Count the calls from the transcript before writing the number in a
+  note: my first note said 26 and needed a correction line.
+- Read the placed sha256 before any tier: placed differs from v4 on exactly the builder's 8 boards, and the re-run's
+  placement equals run 1's (deterministic placer), so a re-run of a placer version varies the route only.
+
 **A/A runs (pcb-cld, from 2026-10-10 19:28):** the wave recorder is runs/referee/place-v1-p1-aa/rec.py (git-ignored, on
 disk): `rec.py pre RUN N [go] && place_suite ... --boards <wave N> && rec.py post RUN N`, one Bash call per wave;
 step.json holds item 0's date for the 55-minute rule; playbook draft run-place-suite-waves.
