@@ -54,6 +54,22 @@ step.json holds item 0's date for the 55-minute rule; playbook draft run-place-s
 - Load bursts not from the run do happen (1-minute load 16.4 for a few minutes at 20:15): ps is blind in the sandbox,
   so `rec.py reading` samples /proc/stat per core for 2 s (is the burst still on, and on the pinned cores?).
 
+**A search scored as a placer (pcb-l40, 2026-10-11, joint-search@v2, closed):** tools in
+runs/referee/joint-search-v2-p1/: `rec.py pre RUN <wave no. or comma list> && place_suite ... > wave-N.out 2>&1;
+rec.py post RUN <same>` (explicit waves, 60-minute rule, load mark taken by itself with a 2 s per-core reading, checks
+the archive tree of the search's commit), `rrlist.py` (re-run list from sha256 and status only), `report.py [--check]`.
+- When a task fixes rules "before any T2 is read": send place_suite's stdout to a file (its summary line prints
+  mean_T2) and let the recorder print status fields and seconds only; write the RULES section after wave 1.
+- Time: 34 boards in 10 calls took 40 min (the search is the placer stage: motor 263 s + router 227 s = one call of
+  8.2 min; 74Logic 7.3 min); the re-run of 8 changed boards 22 min in 3 calls. Both fitted in one step only because
+  every wave started the moment the last ended: write nothing long before the last routing call is launched (text
+  written in a message delays every call in it), and run the two longest boards last, the longest of all at the end.
+- The search's returned state is the last JSON line of <board>/place/placer.log ("returned", "trials"), not a log.json.
+- Result: gate 2 yes; line_gain yes against the grid bar; against placement-v4 B1 no (+.0033 < .005), B2 yes (3 newly
+  clean), B3 no. The pick changed between run and re-run on 2 of 8 boards (74Logic, Biscay).
+- Exploring with `$(...)` or `find -exec` is refused ([[bash-permission-check]]): two calls lost; write a small
+  explore.py at once.
+
 **Publish (pcb-cld step 3, 2026-10-10 23:19, bead closed):** `uv run python scoreboard/tools/noise_place_p1.py --check`,
 then without --check: writes scoreboard/noise/p1-place-v1.json, scoreboard/baselines/grid-p1-place-v1.json (bar = per
 board the mean T2 of the grid's 3 runs) and scoreboard/reports/2026-10-10-place-v1-p1-noise.{md,json}. Arithmetic is

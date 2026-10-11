@@ -5,17 +5,29 @@
   "run",
   "python",
   "-m",
-  "router.search",
+  "router.search.place_search",
   "{input}",
+  "{fixed}",
   "{output}",
-  "{budget_s}",
-  "{seed}"
+  "--budget-s",
+  "{budget_s}"
  ],
  "seeds": [
   0
  ],
  "cwd": ".",
- "deterministic": "no: state 0 is the frozen fr-keepout v21 (deterministic when Freerouting finishes before its job_timeout); moves are time-capped",
- "note": "v1 (pcb-aji): state 0 = frozen fr-keepout v21 (f5d8428) in a subprocess; rip-up sets (unconnected nets, then those plus one crossing net) + route move = fr_keepout.reroute.reroute(rounds=1); value (shorts, unconnected after prune replay, DRC errors); a state is kept only if better, shorts 0 and integrity ok; returns the best kept state; no place moves. Registered on the rule of pcb-aji: 9 boards at budget 300 s, informational table runs/builder/joint-search-v1/table.tsv.",
- "version": 1
+ "deterministic": "v2: state 0 is the pinned router's result (deterministic when Freerouting finishes before its job_timeout); the pick depends on routers finishing inside 275 s. v1: no: state 0 is the frozen fr-keepout v21 (deterministic when Freerouting finishes before its job_timeout); moves are time-capped",
+ "note": "v2 (pcb-bq5): place search by routed value. Per board: the registered placer at placement-v4's setting (state 0) and + --ic-margin 4 (icm4) are routed at the same time by the pin (fr-keepout v21, f5d8428, 300 s, seed 0); state 0 is returned unless another value (shorts, unconnected, DRC) is strictly better; spread0 and spread3 are tried only if neither is complete; routers stop at 275 s. Registered code: C = 4caa5f9 (router/search, router/place). Builder informational, 34 boards of place-v1 at 4 boards at a time (jobs 4), load 2-14: G1 yes (P0 34/34, no track or via); G2 yes (longest 263.4 s motor, 230.2 74Logic, 212.1 Biscay, 186.3 cat-trainer, 179.6 1-Wire; no router killed); G3 yes (no returned value worse than state 0); G4 yes (7 boards changed: E202VAR spread0, RX5808 icm4, a123 icm4, cat-trainer spread0, kitspace_aquarius icm4, motor icm4, rgb-led spread3; scorer T0 true, T1 0, T2 1.0 on all 7, none below v4's lowest); G5 changed 7, T2 above v4 mean on 5, clean new on 4 (a123, cat-trainer, kitspace_aquarius, rgb-led), clean lost 0; G6 yes (scorer form run builder-js2-form: both placer ok, P0 ok, walls 108.6 s and 32.9 s, PWRmeter sha256 = placement-v4's). Table runs/builder/joint-search-v2-reg/table.tsv. The Referee scores it on place-v1 under p1. v1 (kept; command_v1): v1 (pcb-aji): state 0 = frozen fr-keepout v21 (f5d8428) in a subprocess; rip-up sets (unconnected nets, then those plus one crossing net) + route move = fr_keepout.reroute.reroute(rounds=1); value (shorts, unconnected after prune replay, DRC errors); a state is kept only if better, shorts 0 and integrity ok; returns the best kept state; no place moves. Registered on the rule of pcb-aji: 9 boards at budget 300 s, informational table runs/builder/joint-search-v1/table.tsv.",
+ "version": 2,
+ "command_v1": [
+  "uv",
+  "run",
+  "python",
+  "-m",
+  "router.search",
+  "{input}",
+  "{output}",
+  "{budget_s}",
+  "{seed}"
+ ]
 }
