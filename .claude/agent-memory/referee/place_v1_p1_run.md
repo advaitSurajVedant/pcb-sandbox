@@ -53,3 +53,23 @@ step.json holds item 0's date for the 55-minute rule; playbook draft run-place-s
   on Amiga-A1012 and RX5808 in every run; placement-v4 run 1 = aa2 on its first 28 boards.
 - Load bursts not from the run do happen (1-minute load 16.4 for a few minutes at 20:15): ps is blind in the sandbox,
   so `rec.py reading` samples /proc/stat per core for 2 s (is the burst still on, and on the pinned cores?).
+
+**Publish (pcb-cld step 3, 2026-10-10 23:19, bead closed):** `uv run python scoreboard/tools/noise_place_p1.py --check`,
+then without --check: writes scoreboard/noise/p1-place-v1.json, scoreboard/baselines/grid-p1-place-v1.json (bar = per
+board the mean T2 of the grid's 3 runs) and scoreboard/reports/2026-10-10-place-v1-p1-noise.{md,json}. Arithmetic is
+noise_e5.group_stats, run counts are eval.place_suite.summarize checked against each summary.json. For a new column or
+champion: change the constants at its top.
+- Floors: grid (champion pipeline) SE .001002, floor .005; placement-v4 (line's best, not the champion) SE .000245,
+  floor .005. Grid 3-run mean T2 .722373 (P0 fails 8), placement-v4 .99462 (P0 fails 0). No verdict was asked.
+- champions.json was left alone: my brief allows a change only on a promote decision and the grid is a floor, not a
+  promoted placer. Said in the note as "for the lead to overrule": read the lead's answer before the first place-v1
+  scoring task.
+- Put the closing checks into the generator from the start (capped DRC types and their severity, longest router time
+  against the budget, the board with most of the variance, marked waves): I found them missing only when I read the
+  report (publish-noise-floor-and-bar bullet 10).
+- A "T1 kinds from the DRC files" table needs the row's tiers.detail.shorts beside it: Amiga's T1 is netless_bridges
+  (the scorer's count, no DRC item); RX5808's 6 grid shorts are pad to pad and already in p0_drc.json while P0 passes.
+- The 1-minute average stays above 6 for about 4 min after a burst ends (55 at 23:01, 13.6 at 23:04 with 2 cores
+  busy): a marked wave may have run on an idle machine, so put the reading beside the mark and name no cause.
+- Step size: 11 waves and the publish took about 33 messages. Write the generator and its test in the same message as
+  a wave call, and run --check as soon as the last row lands.
