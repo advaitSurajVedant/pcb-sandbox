@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: an overlay table reads a pre-fixed opening rule; the promote comparison fails the champion's own runs](review_opening_rule_read_and_null_measure.md) — branch recorded, opening left to the PLAN; reach splits (boards the best already treats, one-blocker rows) belong in the rule; wit.py with eval.drc.run on a copy; bootstrap witness from clean_by_run
 - [PLAN after a builder [measure] step cut by the 60-turn cap](plan_after_turn_cap_cut_measure.md) — call budget, not a clock rule; description rewritten by head + old lines + tail (--body-file); null read of rule A ordered from clean-count arithmetic
 - [REVIEW of a gain without a promotion on the frozen line, beside an errored builder step](review_gain_without_promotion_frozen_line.md) — ledger takes the gain, pin and champion stay; check.py + apply.py (all edits, asserts, one run); refused Bash forms
 - [PLAN: reopen question decided by an opening rule + a no-routing overlay measure](plan_reopen_decided_by_overlay_measure.md) — human path on the router's final board, FREE = own-router (residual), TAKEN = joint-search rip-up; bd create --body-file; layers by order
