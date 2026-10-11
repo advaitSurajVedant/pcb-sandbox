@@ -121,3 +121,37 @@ verify (informational; made-up job folders, no board): uv run python runs/refere
 
 rollback: revert the tool's commit. Job folders keep the same files, so earlier jobs and the month's count read as
   before.
+
+lead note (REVIEW c20261011-141944; my facts and reads; the request's text above is the Referee's, unchanged):
+  In plain words: I agree with the request and with letter A, but the patch file as it is today should not go into
+  your tool yet. Its second part (practice boards by name) accepts "." and ".." as a board name. With ".." the tool's
+  own copy step would copy the whole data folder that sits above the practice boards into the rehearsal's sample
+  folder, and a rehearsal shows the script's output. Whether that copy could reach the hidden boards I did not test
+  and did not try to find out. The fix is one line, and no practice board's name is lost by it. The Referee is asked
+  to rebuild the patch; until this request says "patch rebuilt", letter A means the corrected patch. If you want to
+  apply today's file yourself, change the two name patterns as item 1 says.
+  1. THE GAP (my read of the patch, lines 23-24 and 40 of the patch file, and a run on made-up folders only:
+     runs/lead/review-144300/t.sh; I did not run the tool, its copy or the Referee's cases). The parse line is
+       [[ "$pick" =~ ^[A-Za-z0-9._-]+(,[A-Za-z0-9._-]+){0,5}$ ]]   and then   [[ -d "$HOME/pcb-data/pcbench/$b" ]]
+     ".", ".." and "a,.." pass both (pcbench/.. is a folder). The copy line `cp -r "$DATA/pcbench/$b" "$boards/"`
+     then puts the content of the pool's parent folder into sample/ (in my made-up tree: sample/pcbench and
+     sample/other). The request's "(letters, digits, . _ - only, so no path)" does not hold for dot names, and
+     none of the 8 parse cases tries one (slash, 7 names, no name, a missing board, 2 that parse, usage, run).
+     FIX: a name starts with a letter or digit, in both places:
+       ^[A-Za-z0-9][A-Za-z0-9._-]*(,[A-Za-z0-9][A-Za-z0-9._-]*){0,5}$      and      ^[A-Za-z0-9][A-Za-z0-9._-]*$
+     0 of the pool's folder names start with another character (my count), so no board is lost; "-x" is refused
+     too. Nobody used the gap: the patch is not applied and tools/holdout is as committed on 2026-10-10 (3e23e72).
+  2. What I checked of the rest: the patch applies to HEAD 80f8f16 (git apply --check, exit 0), 21 lines added and
+     4 removed, its sha256 begins 0ad0f263e3b23e0f as the request says. Part 1 (the count check) I read and have
+     nothing against: it accepts fewer boards only when the script's summary line says it screened every board of
+     the folder and scored exactly the verdict line's count. The 18 cases are the Referee's run, not mine.
+  3. Nothing in A or B changes what you accepted with h1 this morning: that request already said "about 9 boards,
+     not about 40" (its item 1, an estimate from 34 of 779 pool boards) and "a dropped board is not in N" (its item
+     c). A "better" from about 9 boards is a coarse answer; the second-placement-suite request (its section iv, the
+     hidden filter) is where that count could change, and any path that filters boards meets this same count check.
+  4. What each letter costs in steps, from here: A: one Referee step to rebuild the patch (no tool call), then
+     after your commit one Referee step (rehearsal, then the launch) and one PLAN for the answer. B: the same without
+     the rehearsal; part 2's gap is then not in your tool at all. C: a new release of the hidden-test path (at
+     least a content step and a step for its release line) and the answer spread over 209 boards. D: nothing to do.
+     Nothing else waits on the letter: the placement line's gate 3 is due at its step 27 and it is at 11; the
+     router fix version's verdict and the builder's work go on.
