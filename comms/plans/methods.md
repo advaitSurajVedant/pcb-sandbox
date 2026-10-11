@@ -23,6 +23,17 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 ## History
 Newest first, one bullet each: "- <date> <cycle>: what happened" (opened, gain, plateau, gate, parked, reopened,
 retired).
+- 2026-10-11 20261011-040046-c1: no version scored, no gate, no status change; counts unchanged (placement 10 of 27,
+  joint-search 7 of 27). One builder [measure] step with no line (pcb-ll1p, closed, b43103e; informational; nothing
+  under router/ or eval/ changed): the DSN clearance raised to the solder mask margin + 0.01 mm (G) beside a fresh
+  control on the 10 dev-v2 boards with the gap, 40 routes of the frozen router. The rule fixed before routing reads
+  REPEAT. Strict class (6 boards): srambo_1 closes, 4 boards helped beyond the 3 stored e6 runs, cat-trainer no
+  difference; the router's own deleting ends on all 6; pooled mean T2 +.1322 over the 6 = +.0142 of the dev-v2 mean
+  (2 routes per arm; +.0135 against the stored means). Equal class (4): 3 no difference, Aleste-520EX harmed beyond
+  the stored runs (681 -> 688 open; its fresh control is 8 above the stored 673; time-bound), which alone keeps the
+  rule from FIX; the rule's REPEAT re-routes only strict boards (the lead's defect, left to the PLAN). Referee:
+  pcb-82go closed with the release request for the placement hidden-test path (h1 beside e6 and p1; letters A, B, C;
+  about 9 hidden boards expected, program.md says about 40). Recount: runs/lead/review-040046/check.py, check.tsv.
 - 2026-10-11 20261011-030937-c1: no version scored, no gate, no status change; counts unchanged (placement 10 of 27,
   joint-search 7 of 27). One builder [measure] step with no line (pcb-0suz, closed, e8d99a1; informational; nothing
   under router/ changed): a routed trial of the frozen router with every DSN clearance raised to 0.21 mm (G) against

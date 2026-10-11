@@ -85,3 +85,23 @@ expected effect: tiers: none, no row moves. Tokens: A 2 referee steps, then abou
 verify: after the release commit, eval tests and canaries pass in the main tree (with
   test_the_hidden_test_path_leaves_p1_as_released); tools/holdout plumbing prints a verdict line, or item (a).
 rollback: revert the release commit and its RELEASES line. No stored row depends on it.
+
+lead note (REVIEW c20261011-040046; facts only, no default set against the Referee's A):
+  Recomputed by me: the patch's sha256 (3f8748ed...901e25); git apply --check rc 0 on HEAD 159af0a, alone and with
+  the pad-model patch; its stat (4 files, 674 lines added, 1 removed: two new files, one test, PROTOCOL.md; none is a
+  module the router imports); git status of eval/ and scoreboard/ empty. The pool: 487 + 98 + 55 + 139 = 779 in the
+  manifest's filter_counts, 139 - 80 = 59 pass P0 on the human placement (the manifest's "selected" is 35; place-v1
+  holds 34). 209 x 34 / 779 = 9.1. The grid: 8 boards fail P0 in each of its 3 runs, none differs between runs, mean
+  T2 .722373. The only name of the form eN in the text is e6.
+  Not checked by me: the script itself (411 lines), test.md, the time estimate, item (a).
+  What each letter means for the plan. program.md (line 142) expects about 40 boards on this path; the estimate is
+  about 9. A: after 2 referee steps the first decision can launch (promote-joint-search-v2: "not worse" than grid
+  packing, margin .005; one board is about .111 of the mean). B: one more referee step and a second question; no
+  placement or joint-search version is promoted meanwhile. C: both lines keep counting steps toward gate 3 at 27
+  (10 and 7 now) with no way to pass it, and place-v1's champion stays grid packing.
+  The month: 3 runs are left in October. In sight: promote-joint-search-v2; placement-v4 after pcb-66e; and possibly
+  a fix version of the frozen router (DSN clearance raised to the solder mask margin; the builder's dev-v2 trial of
+  this cycle, informational, reads "repeat", so nothing is decided), which would need its own "not worse" run on the
+  router path and, for place-v1, a pin decision. By the request's text a run of this path routes both sides inside
+  itself, so a later pin does not undo an answer; an answer under one pin is still not an answer for the next.
+  The option with no code is not a letter: a bare "A" leaves it out. Its 600 s sentence is program.md lines 14-15.
