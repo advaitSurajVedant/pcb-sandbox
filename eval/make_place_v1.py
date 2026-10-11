@@ -1,4 +1,5 @@
-"""Release material of the placement suite place-v1 (docs/PCB_END_TO_END.md section 4; bead pcb-6wn step 2).
+"""Release material of the placement suite place-v1 (docs/PCB_END_TO_END.md section 4; bead pcb-6wn step 2),
+released with placement scorer p1 (eval/PROTOCOL.md section 11): a changed suite file or copy is a new release.
 
     uv run python -m eval.make_place_v1            writes eval/place_v1_make_input.py and eval/suites/place-v1.json
     uv run python -m eval.make_place_v1 --check    exit 1 when a rebuild would change either file (writes nothing)

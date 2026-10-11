@@ -1,4 +1,5 @@
-"""The end-to-end score (eval.e2e) over a placement suite manifest. e6 draft: informational until its release.
+"""The end-to-end score (eval.e2e) over a placement suite manifest. Placement scorer p1 (eval/PROTOCOL.md section
+11): a row counts as p1 only when it was scored from the eval/ tree of the p1 release commit (eval/RELEASES).
 
   human baseline (the reference placement, routed by the pinned inner router):
     uv run python -m eval.place_suite human-place-v1 --source reference --jobs 4 --cpus 8-15,24-31

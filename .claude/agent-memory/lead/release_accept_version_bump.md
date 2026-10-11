@@ -31,5 +31,18 @@ chose B or C, and B against C was about 7 hours of re-runs.
   the bar: note, status open, bd defer.
 - A snoozed bead can wake during the PLAN (pcb-eur at 16:32): run bd ready again before choosing the referee
   step, and snooze what cannot run now.
+- PLAN that finds the letter answered (2026-10-10 17:26, f2afd0b: bare accept = my proposal, VERSION written
+  back): `cat eval/VERSION`, then `git diff --stat <commit at which that release's rows last counted> HEAD -- eval/`
+  (empty = stored rows stand where they stood; I cannot run the status tool, inline python is blocked). With that
+  a waiting gate reading is decided AT THIS PLAN (ledger row, History, Now), naming what is not printed; the
+  status print is item 0 of the Referee's next step and "informational" there reopens the decision at the REVIEW.
+  A report's stale status line is refreshed in a step that is not the release commit (rollback = revert).
+- A release under a new name is 2 referee steps (content, committed by the driver = release commit; then the
+  eval/RELEASES line that names it) and the first run launches in a third (gpu-run wants eval/ equal to HEAD).
+  So the release goes before a bar step when the active line's gate waits on the suite; the bar step (no routing)
+  goes beside the first job. Spec restates the request's change list and names the request by title: an RFC
+  filename in a bead gets the bead auto-closed.
+- A bare "accepted" under a [human] STATUS line with several items = the defaults the note names; a question in
+  it stays unanswered. Say both on the next [human] line.
 - No builder task is still right when both lines wait on Referee rows. See [[wait-cycle-tasks]],
   [[review-release-request]], [[hidden-test-planning]].
