@@ -1,47 +1,137 @@
 {
- "evaluator": "e5",
- "release_commit": "55827e7c5a1ec6ad484924bf3d3d7446adfb963f",
- "eval_tree": "716d345",
- "decided_by": "eval/RELEASES e5 = 716d345 (release commit 55827e7); every champion and baseline is re-scored under e5 (eval/PROTOCOL.md). Lead task pcb-2mc step 4 (PLAN c20261009-234745): champion rows from three A/A runs of fr-keepout@v16, reference from one run of plain Freerouting 2.4.1, on dev-v2 and dev-v1. No promote decision: the champion is unchanged.",
- "note": "smoke-v1 has no e5 rows: its entry still holds the e3 champion rows and the e2 reference (champion_evaluator e3, reference_evaluator e2), which are not comparable with e5 results. Noise floors: scoreboard/noise/e5-dev-v2.json and e5-dev-v1.json.",
+ "evaluator": "e6",
+ "release_commit": "cce1b7cd7646cd12916b5f73ea33da4d79d507c1",
+ "eval_tree": "cce1b7c",
+ "decided_by": "eval/RELEASES e6 (release commit cce1b7c; the placement scorer p1 beside it leaves every e6 row as it is). promote of fr-keepout@v21 over fr-keepout@v16, decided under e5: line_gain yes against the e5 bar (scoreboard/reports/2026-10-10-fr-keepout-v21-e5.json, pcb-pfo) and the hidden test's yes (hidden_test: decision promote-fr-keepout-v21, need not-worse, answer yes; pcb-t4e; the human confirmed that the e5 yes decides, 7ed33a3). Rows under e6: three A/A runs of fr-keepout@v21, pcb-npg steps 1 to 3 (lead PLAN c20261011-050054). pcb-npg holds no verdict and no hidden-test run.",
+ "note": "smoke-v1 is not touched: its entry still holds fr-keepout@v16's e3 champion rows and the e2 reference (not comparable with e6 results); no smoke-v1 run of fr-keepout@v21 under e6 is recorded here. Noise floors: scoreboard/noise/e6-dev-v2.json and e6-dev-v1.json. The dev-v2 bar carries a known scorer defect on one board (suites.dev-v2.bar_notes).",
  "previous": {
-  "evaluator": "e3",
-  "release_commit": "ece601aaa42c2dbe5b5ebafe3852869a4f11f2e1",
-  "champions_json_commit": "1a5b7ac",
-  "decided_by": "comms/rfc/2026-10-08-evaluator-e3-rule-a.md (accepted by the human 2026-10-08, option 1 without C, VERSION fd7d52a; approved tree 10afaed): the champion fr-keepout@v16 is re-scored under e3, dev-v1 first (pcb-zxo), then smoke-v1 (pcb-eci). Both suites now hold fr-keepout@v16 e3 rows; the Freerouting references are still e2",
+  "evaluator": "e5",
+  "release_commit": "55827e7c5a1ec6ad484924bf3d3d7446adfb963f",
+  "eval_tree": "716d345",
+  "champions_json_commit": "933f488",
+  "decided_by": "eval/RELEASES e5 = 716d345 (release commit 55827e7); every champion and baseline is re-scored under e5 (eval/PROTOCOL.md). Lead task pcb-2mc step 4 (PLAN c20261009-234745): champion rows from three A/A runs of fr-keepout@v16, reference from one run of plain Freerouting 2.4.1, on dev-v2 and dev-v1. No promote decision: the champion is unchanged.",
+  "note": "smoke-v1 has no e5 rows: its entry still holds the e3 champion rows and the e2 reference (champion_evaluator e3, reference_evaluator e2), which are not comparable with e5 results. Noise floors: scoreboard/noise/e5-dev-v2.json and e5-dev-v1.json.",
+  "superseded_note": "e5 results are never compared with e6 results (compare._SAME includes evaluator). With the e6 block the champion on dev-v2 and dev-v1 went from fr-keepout@v16 to fr-keepout@v21.",
   "suites": {
-   "dev-v1": {
-    "suite": "dev",
-    "suite_sha256": "47165fa1a8b1dbde336e5ff46840f6aeda6ed6e697cbe6e5160bb21081ee605f",
+   "dev-v2": {
+    "suite": "dev-v2",
+    "suite_sha256": "2dd54ac0be911f03f8731fbda84b566bf33c6cc03094a36bd39cdab271cb2478",
+    "suite_role": "dev",
     "champion": "fr-keepout@v16",
     "champion_spec": "router/candidates/fr-keepout.json at 20c48ec (spec version 16)",
     "champion_router_commit": "20c48ec",
-    "champion_results": "scoreboard/baselines/fr-keepout-v16-e3-dev-v1.json",
-    "champion_run": "runs/eval/fr-keepout@v16-e3/dev/summary.json",
-    "champion_evaluator": "e3",
-    "decided_by": "scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v16.json (e2: promote vs fr-keepout@v13, 4-92-1, pcb-xu1) and the lead decision in bead pcb-zxo (v16 is champion; e3 rule A only widens promotion, so v13 and v15 are not rescored). e3 rows: scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v16-e3.json (status e3, job v16-dev-e3-20261008-133750, pcb-zxo)",
-    "previous_champion": {
-     "champion": "fr-keepout@v13",
-     "champion_spec": "router/candidates/fr-keepout.json at d273784 (spec version 13)",
-     "champion_results": "scoreboard/baselines/fr-keepout-v13-dev-v1.json",
-     "champion_run": "runs/eval/fr-keepout@v13/dev/summary.json",
-     "champion_evaluator": "e2",
-     "since": "2026-10-08"
+    "champion_results": "scoreboard/baselines/fr-keepout-v16-e5-dev-v2.json",
+    "champion_results_sha256": "935cdbce4f2ab529c8645108712d6b13649b88ffe5c2b2bf273dbb4961c592b9",
+    "champion_runs": [
+     "runs/eval/fr-keepout@v16-e5-aa1/dev-v2/summary.json",
+     "runs/eval/fr-keepout@v16-e5-aa2/dev-v2/summary.json",
+     "runs/eval/fr-keepout@v16-e5-aa3/dev-v2/summary.json"
+    ],
+    "champion_runs_sha256": [
+     "822df209a3d2004aef5dcb1b85ae78876a79612d411914820b369d9c2db7762c",
+     "f0c009705afb5c92ad3838a2e4ef20ca23c3c69b499fdc453174554aa156cda8",
+     "1636197d62d8dc5b06bded6ec3ea12221e21c9d308b177a218c48281983a20b1"
+    ],
+    "champion_evaluator": "e5",
+    "champion_bar": "per board, T2 = the mean of its 3 A/A runs (program.md, New champion)",
+    "champion_mean_T2": {
+     "real": 0.930225
     },
+    "noise": "scoreboard/noise/e5-dev-v2.json",
+    "decided_by": "no promote decision: fr-keepout@v16 stays the champion (e2 promote vs fr-keepout@v13, pcb-xu1; one router is champion on every suite, lead rule pcb-urr) and is re-scored under e5 because every champion and baseline is re-scored after an evaluator release (eval/PROTOCOL.md). Rows: scoreboard/reports/2026-10-10-e5-champion-rows.md (pcb-2mc step 4, lead PLAN c20261009-234745)",
     "reference_baseline": "freerouting-2.4.1",
-    "reference_spec": "eval/baselines/freerouting.json",
-    "reference_results": "scoreboard/baselines/freerouting-2.4.1-dev-v1.json",
-    "reference_evaluator": "e2",
+    "reference_spec": "eval/baselines/freerouting.json at 55827e7",
+    "reference_results": "scoreboard/baselines/freerouting-2.4.1-e5-dev-v2.json",
+    "reference_run": "runs/eval/freerouting-2.4.1-e5-aa1/dev-v2/summary.json",
+    "reference_evaluator": "e5",
+    "reference_runs": 1,
+    "since": "2026-10-10",
+    "e5_rows_since": "2026-10-10",
+    "note": "No champion_run: the bar is a 3-run mean, so there is no single pinned run for report_candidate.py to pair a candidate with; how a candidate is compared with the bar is fixed in pcb-wfb. The reference is one run (reference_run, rebuildable from reference_results). dev-v2 promotes and decides line_gain (eval/PROTOCOL.md, suite roles under e5)."
+   },
+   "dev-v1": {
+    "suite": "dev",
+    "suite_sha256": "47165fa1a8b1dbde336e5ff46840f6aeda6ed6e697cbe6e5160bb21081ee605f",
+    "suite_role": "guard",
+    "champion": "fr-keepout@v16",
+    "champion_spec": "router/candidates/fr-keepout.json at 20c48ec (spec version 16)",
+    "champion_router_commit": "20c48ec",
+    "champion_results": "scoreboard/baselines/fr-keepout-v16-e5-dev-v1.json",
+    "champion_results_sha256": "5bdbd6c3166cf2d00f7dd2ea45604087421e4541e973fd6cb433e9de219e9a01",
+    "champion_runs": [
+     "runs/eval/fr-keepout@v16-e5-aa1/dev/summary.json",
+     "runs/eval/fr-keepout@v16-e5-aa2/dev/summary.json",
+     "runs/eval/fr-keepout@v16-e5-aa3/dev/summary.json"
+    ],
+    "champion_runs_sha256": [
+     "faf06b3a44575b9e481fa9b80bf83a33c4013e3fe9046fcf500aa0b87efc739a",
+     "a2958df54a357caff4a17975e012b42bd3436a1ca6ceb2b8fee48c64ecf25d35",
+     "2e24de156f87cc9d978f6b5db9fd3f5afded319a50eb72c94865cc81b72867f0"
+    ],
+    "champion_evaluator": "e5",
+    "champion_bar": "per board, T2 = the mean of its 3 A/A runs (program.md, New champion)",
+    "champion_mean_T2": {
+     "real": 0.92333,
+     "synthetic": 0.999471
+    },
+    "noise": "scoreboard/noise/e5-dev-v1.json",
+    "decided_by": "no promote decision: fr-keepout@v16 stays the champion (e2 promote vs fr-keepout@v13, pcb-xu1; one router is champion on every suite, lead rule pcb-urr) and is re-scored under e5 because every champion and baseline is re-scored after an evaluator release (eval/PROTOCOL.md). Rows: scoreboard/reports/2026-10-10-e5-champion-rows.md (pcb-2mc step 4, lead PLAN c20261009-234745)",
+    "reference_baseline": "freerouting-2.4.1",
+    "reference_spec": "eval/baselines/freerouting.json at 55827e7",
+    "reference_results": "scoreboard/baselines/freerouting-2.4.1-e5-dev-v1.json",
+    "reference_run": "runs/eval/freerouting-2.4.1-e5-aa1/dev/summary.json",
+    "reference_evaluator": "e5",
+    "reference_runs": 1,
     "since": "2026-10-08",
-    "note": "promotion suite (PROTOCOL \u00a76). The champion id is fr-keepout@v16, not fr-keepout, so the next fr-keepout run cannot overwrite the champion rows, and report_candidate.py refuses a champion id equal to the candidate id. It reads the champion rows from champion_run, stops if its sha256 differs from champion_results summary_sha256, and rebuilds it from champion_results when missing (pcb-urr). The reference is still the e2 Freerouting run (shown only, not comparable under e3) until Freerouting dev is rerun under e3. The e2 v16 run is kept in runs/eval/fr-keepout@v16/dev (scoreboard/baselines/fr-keepout-v16-dev-v1.json). Informational synth vs GitHub split: scoreboard/baselines/<id>-dev-v1.split.json"
+    "e5_rows_since": "2026-10-10",
+    "note": "No champion_run: the bar is a 3-run mean, so there is no single pinned run for report_candidate.py to pair a candidate with; how a candidate is compared with the bar is fixed in pcb-wfb. The reference is one run (reference_run, rebuildable from reference_results). dev-v1 only guards (eval/PROTOCOL.md, suite roles under e5).",
+    "previous_rows": {
+     "champion": "fr-keepout@v16",
+     "champion_results": "scoreboard/baselines/fr-keepout-v16-e3-dev-v1.json",
+     "champion_run": "runs/eval/fr-keepout@v16-e3/dev/summary.json",
+     "champion_evaluator": "e3"
+    }
    }
   },
-  "note": "e3 results are never compared with e5 results (compare._SAME includes evaluator). This file went from the e3 block to the e5 block; it never held an e4 block.",
   "previous": {
-   "evaluator": "e2",
-   "release_commit": "69e40e9868fee6052c7c2229198bd5fe50f683ac",
-   "champions_json_commit": "bcc59a7",
-   "note": "e2 results are never compared with e3 results (compare._SAME includes evaluator). Older: e1 9b30057, champions.json 7389dae"
+   "evaluator": "e3",
+   "release_commit": "ece601aaa42c2dbe5b5ebafe3852869a4f11f2e1",
+   "champions_json_commit": "1a5b7ac",
+   "decided_by": "comms/rfc/2026-10-08-evaluator-e3-rule-a.md (accepted by the human 2026-10-08, option 1 without C, VERSION fd7d52a; approved tree 10afaed): the champion fr-keepout@v16 is re-scored under e3, dev-v1 first (pcb-zxo), then smoke-v1 (pcb-eci). Both suites now hold fr-keepout@v16 e3 rows; the Freerouting references are still e2",
+   "suites": {
+    "dev-v1": {
+     "suite": "dev",
+     "suite_sha256": "47165fa1a8b1dbde336e5ff46840f6aeda6ed6e697cbe6e5160bb21081ee605f",
+     "champion": "fr-keepout@v16",
+     "champion_spec": "router/candidates/fr-keepout.json at 20c48ec (spec version 16)",
+     "champion_router_commit": "20c48ec",
+     "champion_results": "scoreboard/baselines/fr-keepout-v16-e3-dev-v1.json",
+     "champion_run": "runs/eval/fr-keepout@v16-e3/dev/summary.json",
+     "champion_evaluator": "e3",
+     "decided_by": "scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v16.json (e2: promote vs fr-keepout@v13, 4-92-1, pcb-xu1) and the lead decision in bead pcb-zxo (v16 is champion; e3 rule A only widens promotion, so v13 and v15 are not rescored). e3 rows: scoreboard/reports/2026-10-08-dev-v1-fr-keepout-v16-e3.json (status e3, job v16-dev-e3-20261008-133750, pcb-zxo)",
+     "previous_champion": {
+      "champion": "fr-keepout@v13",
+      "champion_spec": "router/candidates/fr-keepout.json at d273784 (spec version 13)",
+      "champion_results": "scoreboard/baselines/fr-keepout-v13-dev-v1.json",
+      "champion_run": "runs/eval/fr-keepout@v13/dev/summary.json",
+      "champion_evaluator": "e2",
+      "since": "2026-10-08"
+     },
+     "reference_baseline": "freerouting-2.4.1",
+     "reference_spec": "eval/baselines/freerouting.json",
+     "reference_results": "scoreboard/baselines/freerouting-2.4.1-dev-v1.json",
+     "reference_evaluator": "e2",
+     "since": "2026-10-08",
+     "note": "promotion suite (PROTOCOL \u00a76). The champion id is fr-keepout@v16, not fr-keepout, so the next fr-keepout run cannot overwrite the champion rows, and report_candidate.py refuses a champion id equal to the candidate id. It reads the champion rows from champion_run, stops if its sha256 differs from champion_results summary_sha256, and rebuilds it from champion_results when missing (pcb-urr). The reference is still the e2 Freerouting run (shown only, not comparable under e3) until Freerouting dev is rerun under e3. The e2 v16 run is kept in runs/eval/fr-keepout@v16/dev (scoreboard/baselines/fr-keepout-v16-dev-v1.json). Informational synth vs GitHub split: scoreboard/baselines/<id>-dev-v1.split.json"
+    }
+   },
+   "note": "e3 results are never compared with e5 results (compare._SAME includes evaluator). This file went from the e3 block to the e5 block; it never held an e4 block.",
+   "previous": {
+    "evaluator": "e2",
+    "release_commit": "69e40e9868fee6052c7c2229198bd5fe50f683ac",
+    "champions_json_commit": "bcc59a7",
+    "note": "e2 results are never compared with e3 results (compare._SAME includes evaluator). Older: e1 9b30057, champions.json 7389dae"
+   }
   }
  },
  "default": {
@@ -87,79 +177,121 @@
    "suite": "dev-v2",
    "suite_sha256": "2dd54ac0be911f03f8731fbda84b566bf33c6cc03094a36bd39cdab271cb2478",
    "suite_role": "dev",
-   "champion": "fr-keepout@v16",
-   "champion_spec": "router/candidates/fr-keepout.json at 20c48ec (spec version 16)",
-   "champion_router_commit": "20c48ec",
-   "champion_results": "scoreboard/baselines/fr-keepout-v16-e5-dev-v2.json",
-   "champion_results_sha256": "935cdbce4f2ab529c8645108712d6b13649b88ffe5c2b2bf273dbb4961c592b9",
+   "champion": "fr-keepout@v21",
+   "champion_spec": "router/candidates/fr-keepout.json at f5d8428 (spec version 21)",
+   "champion_router_commit": "f5d8428",
+   "champion_results": "scoreboard/baselines/fr-keepout-v21-e6-dev-v2.json",
+   "champion_results_sha256": "685a46abbd9a9d9c776ca788241e42cbb0cb5fd0aade41f53070f4e0c23fb8f0",
    "champion_runs": [
-    "runs/eval/fr-keepout@v16-e5-aa1/dev-v2/summary.json",
-    "runs/eval/fr-keepout@v16-e5-aa2/dev-v2/summary.json",
-    "runs/eval/fr-keepout@v16-e5-aa3/dev-v2/summary.json"
+    "runs/eval/fr-keepout@v21-e6-aa1/dev-v2/summary.json",
+    "runs/eval/fr-keepout@v21-e6-aa2/dev-v2/summary.json",
+    "runs/eval/fr-keepout@v21-e6-aa3/dev-v2/summary.json"
    ],
    "champion_runs_sha256": [
-    "822df209a3d2004aef5dcb1b85ae78876a79612d411914820b369d9c2db7762c",
-    "f0c009705afb5c92ad3838a2e4ef20ca23c3c69b499fdc453174554aa156cda8",
-    "1636197d62d8dc5b06bded6ec3ea12221e21c9d308b177a218c48281983a20b1"
+    "7ecf02d9c275c2748f7362553b53dc4e7901d2192836df1fe94ff9d82c6ef25c",
+    "926b9213d06041c25011fb464b8134c289664367ef895db45146469183139c37",
+    "53c55408fb47117cf591ab8e3a37ae53d4aacd9f250c28915e9eb3af456df12a"
    ],
-   "champion_evaluator": "e5",
+   "champion_evaluator": "e6",
    "champion_bar": "per board, T2 = the mean of its 3 A/A runs (program.md, New champion)",
    "champion_mean_T2": {
-    "real": 0.930225
+    "real": 0.950961
    },
-   "noise": "scoreboard/noise/e5-dev-v2.json",
-   "decided_by": "no promote decision: fr-keepout@v16 stays the champion (e2 promote vs fr-keepout@v13, pcb-xu1; one router is champion on every suite, lead rule pcb-urr) and is re-scored under e5 because every champion and baseline is re-scored after an evaluator release (eval/PROTOCOL.md). Rows: scoreboard/reports/2026-10-10-e5-champion-rows.md (pcb-2mc step 4, lead PLAN c20261009-234745)",
+   "noise": "scoreboard/noise/e6-dev-v2.json",
+   "noise_floor": {
+    "real": 0.005145
+   },
+   "decided_by": "promote of fr-keepout@v21 over fr-keepout@v16, decided under e5: line_gain yes against the e5 bar (scoreboard/reports/2026-10-10-fr-keepout-v21-e5.json, pcb-pfo) and the hidden test's yes (hidden_test: decision promote-fr-keepout-v21, need not-worse, answer yes; pcb-t4e; the human confirmed that the e5 yes decides, 7ed33a3). Rows under e6: three A/A runs of fr-keepout@v21, pcb-npg steps 1 to 3 (lead PLAN c20261011-050054). pcb-npg holds no verdict and no hidden-test run.",
    "reference_baseline": "freerouting-2.4.1",
-   "reference_spec": "eval/baselines/freerouting.json at 55827e7",
-   "reference_results": "scoreboard/baselines/freerouting-2.4.1-e5-dev-v2.json",
-   "reference_run": "runs/eval/freerouting-2.4.1-e5-aa1/dev-v2/summary.json",
-   "reference_evaluator": "e5",
+   "reference_spec": "eval/baselines/freerouting.json at the e5 run's commit 55827e7 (no run under e6)",
+   "reference_results": "scoreboard/baselines/freerouting-2.4.1-e6-dev-v2.json",
+   "reference_results_sha256": "86c51ce5283180cdfef810447f81056160b49dba2d78ce0040858675665768e8",
+   "reference_evaluator": "e6",
    "reference_runs": 1,
-   "since": "2026-10-10",
-   "e5_rows_since": "2026-10-10",
-   "note": "No champion_run: the bar is a 3-run mean, so there is no single pinned run for report_candidate.py to pair a candidate with; how a candidate is compared with the bar is fixed in pcb-wfb. The reference is one run (reference_run, rebuildable from reference_results). dev-v2 promotes and decides line_gain (eval/PROTOCOL.md, suite roles under e5)."
+   "reference_rescored_from": "runs/eval/freerouting-2.4.1-e5-aa1/dev-v2/summary.json",
+   "since": "2026-10-11",
+   "note": "No champion_run: the bar is a 3-run mean (pairing: scoreboard/tools/bar_pairing.py, verdict_rerun.py). No reference_run: the reference rows are an e6 re-score of the e5 run's boards, not a run under e6, so report_candidate.py cannot rebuild a run summary from them. dev-v2 promotes and decides line_gain (eval/PROTOCOL.md, suite roles).",
+   "bar_notes": [
+    "pcbench__prog-cc-100mA_prog-cc-100mA (T2 by run [0.984848, 0.984848, 0.984848], T3 by run [2, 2, 2], clean in 0 of 3): known scorer defect, kept: the released scorer (e5, e6) ignores a pad's drill offset and reports a false eval_net_mismatch on this board (pcb-t83, pcb-vzyj; request 'Pad model with drill offset' open in comms/rfc/). The bar keeps the released scorer's rows; the defect is on both sides of any e6 comparison (lead PLAN c20261011-050054). If a release takes the pad model, the bar is published again under that release.",
+    "a load window lies inside aa2's dev-v2 run (scoreboard/noise/e6-dev-v2.json load_window; pcb-y6d): a cost of the load is neither shown nor ruled out; aa2 stays in the floor and in the bar (lead REVIEW c20261010-163057; the human's 'accepted' of 2026-10-10 17:23 leaves that default)."
+   ],
+   "previous_rows": {
+    "champion": "fr-keepout@v21",
+    "champion_results": "scoreboard/baselines/fr-keepout@v21-e5-dev-v2.json",
+    "champion_evaluator": "e5",
+    "note": "the same router's e5 verdict run (one run): not the bar"
+   },
+   "previous_champion": {
+    "champion": "fr-keepout@v16",
+    "champion_router_commit": "20c48ec",
+    "champion_results": "scoreboard/baselines/fr-keepout-v16-e5-dev-v2.json",
+    "champion_results_sha256": "935cdbce4f2ab529c8645108712d6b13649b88ffe5c2b2bf273dbb4961c592b9",
+    "champion_evaluator": "e5",
+    "champion_mean_T2": {
+     "real": 0.930225
+    },
+    "noise": "scoreboard/noise/e5-dev-v2.json",
+    "since": "2026-10-10"
+   }
   },
   "dev-v1": {
    "suite": "dev",
    "suite_sha256": "47165fa1a8b1dbde336e5ff46840f6aeda6ed6e697cbe6e5160bb21081ee605f",
    "suite_role": "guard",
-   "champion": "fr-keepout@v16",
-   "champion_spec": "router/candidates/fr-keepout.json at 20c48ec (spec version 16)",
-   "champion_router_commit": "20c48ec",
-   "champion_results": "scoreboard/baselines/fr-keepout-v16-e5-dev-v1.json",
-   "champion_results_sha256": "5bdbd6c3166cf2d00f7dd2ea45604087421e4541e973fd6cb433e9de219e9a01",
+   "champion": "fr-keepout@v21",
+   "champion_spec": "router/candidates/fr-keepout.json at f5d8428 (spec version 21)",
+   "champion_router_commit": "f5d8428",
+   "champion_results": "scoreboard/baselines/fr-keepout-v21-e6-dev-v1.json",
+   "champion_results_sha256": "d5f09d755d423faeafaa2576427954e4ae5466ebc33cbdd8b53ff4286f7adbf1",
    "champion_runs": [
-    "runs/eval/fr-keepout@v16-e5-aa1/dev/summary.json",
-    "runs/eval/fr-keepout@v16-e5-aa2/dev/summary.json",
-    "runs/eval/fr-keepout@v16-e5-aa3/dev/summary.json"
+    "runs/eval/fr-keepout@v21-e6-aa1/dev/summary.json",
+    "runs/eval/fr-keepout@v21-e6-aa2/dev/summary.json",
+    "runs/eval/fr-keepout@v21-e6-aa3/dev/summary.json"
    ],
    "champion_runs_sha256": [
-    "faf06b3a44575b9e481fa9b80bf83a33c4013e3fe9046fcf500aa0b87efc739a",
-    "a2958df54a357caff4a17975e012b42bd3436a1ca6ceb2b8fee48c64ecf25d35",
-    "2e24de156f87cc9d978f6b5db9fd3f5afded319a50eb72c94865cc81b72867f0"
+    "509bb7a8b57b82f37bfdc2aa14ddf28acb4e0b3622237624ba8e6570292280e5",
+    "67cfab02a16a9bb5966b89867b35b1100f0b0adc47d00454167b553bc45b00ac",
+    "5139b27095d19f721daef0f99e7ac6e0dc8b8882c15d4e7a0fa77172f60a395f"
    ],
-   "champion_evaluator": "e5",
+   "champion_evaluator": "e6",
    "champion_bar": "per board, T2 = the mean of its 3 A/A runs (program.md, New champion)",
    "champion_mean_T2": {
-    "real": 0.92333,
-    "synthetic": 0.999471
+    "real": 0.982871,
+    "synthetic": 1.0
    },
-   "noise": "scoreboard/noise/e5-dev-v1.json",
-   "decided_by": "no promote decision: fr-keepout@v16 stays the champion (e2 promote vs fr-keepout@v13, pcb-xu1; one router is champion on every suite, lead rule pcb-urr) and is re-scored under e5 because every champion and baseline is re-scored after an evaluator release (eval/PROTOCOL.md). Rows: scoreboard/reports/2026-10-10-e5-champion-rows.md (pcb-2mc step 4, lead PLAN c20261009-234745)",
+   "noise": "scoreboard/noise/e6-dev-v1.json",
+   "noise_floor": {
+    "real": 0.005,
+    "synthetic": 0.005
+   },
+   "decided_by": "promote of fr-keepout@v21 over fr-keepout@v16, decided under e5: line_gain yes against the e5 bar (scoreboard/reports/2026-10-10-fr-keepout-v21-e5.json, pcb-pfo) and the hidden test's yes (hidden_test: decision promote-fr-keepout-v21, need not-worse, answer yes; pcb-t4e; the human confirmed that the e5 yes decides, 7ed33a3). Rows under e6: three A/A runs of fr-keepout@v21, pcb-npg steps 1 to 3 (lead PLAN c20261011-050054). pcb-npg holds no verdict and no hidden-test run.",
    "reference_baseline": "freerouting-2.4.1",
-   "reference_spec": "eval/baselines/freerouting.json at 55827e7",
-   "reference_results": "scoreboard/baselines/freerouting-2.4.1-e5-dev-v1.json",
-   "reference_run": "runs/eval/freerouting-2.4.1-e5-aa1/dev/summary.json",
-   "reference_evaluator": "e5",
+   "reference_spec": "eval/baselines/freerouting.json at the e5 run's commit 55827e7 (no run under e6)",
+   "reference_results": "scoreboard/baselines/freerouting-2.4.1-e6-dev-v1.json",
+   "reference_results_sha256": "3c68cf8421fd0c69617d7ad6dda43530014030f3c9887da47c77b2f4f7b516bb",
+   "reference_evaluator": "e6",
    "reference_runs": 1,
-   "since": "2026-10-08",
-   "e5_rows_since": "2026-10-10",
-   "note": "No champion_run: the bar is a 3-run mean, so there is no single pinned run for report_candidate.py to pair a candidate with; how a candidate is compared with the bar is fixed in pcb-wfb. The reference is one run (reference_run, rebuildable from reference_results). dev-v1 only guards (eval/PROTOCOL.md, suite roles under e5).",
+   "reference_rescored_from": "runs/eval/freerouting-2.4.1-e5-aa1/dev/summary.json",
+   "since": "2026-10-11",
+   "note": "No champion_run: the bar is a 3-run mean (pairing: scoreboard/tools/bar_pairing.py, verdict_rerun.py). No reference_run: the reference rows are an e6 re-score of the e5 run's boards, not a run under e6, so report_candidate.py cannot rebuild a run summary from them. dev-v1 only guards (eval/PROTOCOL.md, suite roles).",
    "previous_rows": {
+    "champion": "fr-keepout@v21",
+    "champion_results": "scoreboard/baselines/fr-keepout@v21-e5-dev-v1.json",
+    "champion_evaluator": "e5",
+    "note": "the same router's e5 verdict run (one run): not the bar"
+   },
+   "previous_champion": {
     "champion": "fr-keepout@v16",
-    "champion_results": "scoreboard/baselines/fr-keepout-v16-e3-dev-v1.json",
-    "champion_run": "runs/eval/fr-keepout@v16-e3/dev/summary.json",
-    "champion_evaluator": "e3"
+    "champion_router_commit": "20c48ec",
+    "champion_results": "scoreboard/baselines/fr-keepout-v16-e5-dev-v1.json",
+    "champion_results_sha256": "5bdbd6c3166cf2d00f7dd2ea45604087421e4541e973fd6cb433e9de219e9a01",
+    "champion_evaluator": "e5",
+    "champion_mean_T2": {
+     "real": 0.92333,
+     "synthetic": 0.999471
+    },
+    "noise": "scoreboard/noise/e5-dev-v1.json",
+    "since": "2026-10-08"
    }
   }
  }

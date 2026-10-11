@@ -152,12 +152,23 @@ def test_published_reference_is_one_rebuildable_run(label):
     assert sum(g["clean"] for g in r["groups"].values()) == round(r["aggregate"]["clean_pass_rate"] * len(r["boards"]))
 
 
-def test_champions_json_points_at_the_e5_rows():
+def e5_block():
+    """The e5 block of scoreboard/champions.json: the live block until the e6 block was published (pcb-npg step 3,
+    scoreboard/tools/rows_e6.py), under "previous" since then. Its content must not change with the move."""
     ch = load("scoreboard/champions.json")
+    while ch and ch.get("evaluator") != "e5":
+        ch = ch.get("previous")
+    assert ch, "scoreboard/champions.json holds no e5 block"
+    return ch
+
+
+def test_champions_json_points_at_the_e5_rows():
+    ch = e5_block()
     assert ch["evaluator"] == "e5" and ch["release_commit"].startswith(rows_e5.RELEASE_COMMIT)
     assert ch["previous"]["evaluator"] == "e3" and ch["previous"]["previous"]["evaluator"] == "e2"
     assert ch["previous"]["suites"]["dev-v1"]["champion_evaluator"] == "e3"
-    assert ch["suites"]["smoke-v1"]["champion_evaluator"] == "e3" and "smoke-v1 has no e5 rows" in ch["note"]
+    assert load("scoreboard/champions.json")["suites"]["smoke-v1"]["champion_evaluator"] == "e3"
+    assert "smoke-v1 has no e5 rows" in ch["note"]
     for label in LABELS:
         cs = ch["suites"][label]
         assert cs["champion"] == "fr-keepout@v16" and cs["champion_evaluator"] == "e5" and "champion_run" not in cs
@@ -178,7 +189,7 @@ def test_stored_runs_still_match_when_present():
                for rid in [*rows_e5.CH_RUNS, rows_e5.REF_RUN]) or not (rows_e5.HERE / "job1-record.json").exists():
         pytest.skip("runs/eval A/A runs are not on this machine")
     for label in LABELS:
-        cs = load("scoreboard/champions.json")["suites"][label]
+        cs = e5_block()["suites"][label]
         for p, s in zip([*cs["champion_runs"], cs["reference_run"]],
                         [*cs["champion_runs_sha256"], load(cs["reference_results"])["summary_sha256"]]):
             assert hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == s
