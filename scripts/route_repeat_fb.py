@@ -38,7 +38,7 @@ _run = subprocess.run
 
 def run(cmd, *a, **k):
     r = _run(cmd, *a, **k)
-    if isinstance(cmd, list) and len(cmd) > 2 and str(cmd[1]).endswith("gridroute.py"):
+    if isinstance(cmd, list) and len(cmd) > 2 and "gridroute" in Path(str(cmd[1])).name:
         try:
             j = json.loads([ln for ln in r.stdout.splitlines() if ln.startswith("{")][-1])
         except Exception:
@@ -69,6 +69,9 @@ def drun(path, *a, **k):
 
 
 drc.run = drun
+import os
+if os.environ.get("FB_ISLAND"):
+    fallback.GRIDROUTE = ROOT / "scripts/gridroute_island.py"
 t = time.monotonic()
 info = fallback.fallback(out, placed, time.monotonic() + 240)
 rec["info"] = {k: info.get(k) for k in ("tried", "added", "routed_fail", "before", "after", "batches", "unconnected")}
