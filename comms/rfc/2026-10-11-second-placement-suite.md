@@ -108,3 +108,28 @@ verify: after the release commit eval/tests pass, test_p1_release shows p1's fil
   has its DRC JSON.
 rollback: revert the release commit and its RELEASES line; place-v2 rows turn informational, no other row depends
   on them.
+
+--- lead note (REVIEW c20261011-114252; the human decides, these are my facts) ---
+1. Recount (runs/lead/review-114252/check.py, check2.py; from the builder's three tables, not from the Referee's
+   counts.json): every number I recounted agrees. 104 rows; rule A 31 / 30 kept, rule B 37 / 36 kept; P0-passing
+   human placement 7 / 9; in a dev suite 4 / 5, by a dev author 8 / 9; grid fits 23, no fit 7, not run 6; on rule
+   A's 30 mean T2 .918 and .923 against .650; SE of the two routes' difference .0025; 16 of 31 open, 15 again, 8 of
+   the 16 stopped at 253 to 266 s; the 6 boards the screen's router left incomplete open in both routes, 5 with a
+   P0-passing human placement; grid below both routes on 16 of 24, 8 by under .05; routes differ in T2 on 8 of 30;
+   rule B's screen classes 27 / 8 + 1; the item types of the 6 added boards; the grid's 60.9 min over 23 boards.
+   The "+.005" of rule 1 is program.md's rule at joint-search-v2's level. Not recounted: the step and job-hour
+   estimates, the hidden-test counts ("about 9", "about 19"), "5 / 5 of 35", place-v1's 34-minute grid run.
+2. The 6 boards rule B adds are still not packed and not routed: pcb-i2xa's first step stopped at its load guard
+   (1-minute load 10.7 at 11:53, from outside the cycle); its next step runs them. Until then a rule-B bar has an
+   unknown number of T0 rows among those 6.
+3. What a letter does to the method lines (program.md's sentence in (iii); I apply it). A, B, C: for placement and
+   joint-search the first version scored on place-v2 is the line's best with no gain read, and the steps without a
+   gain count from 0; by my reading the gate counts (10 of 27, 7 of 27) do not restart. Gate 3's "better" stays an
+   h1 call on boards of place-v1's kind until a hidden filter for the new rule exists. D: both lines stay on
+   place-v1, where joint-search has no room left under any Gain rule and placement has rule 2 only; a plateau
+   there would be the suite's, not the method's.
+4. A lean I can name beside the request's: placement-v5 (pending, pcb-tfe9; one change, --copper-edge) is aimed at
+   an item type that rule A excludes by construction; under rule B 2 of the 36 boards carry it under placement-v4
+   (the request names them; my recount of the type counts agrees).
+5. If you write only "accepted": I take B, with the headline staying on place-v1. Until a letter I order no release
+   step; the builder's 6-board table and placement-v5's verdict on place-v1 come first.
