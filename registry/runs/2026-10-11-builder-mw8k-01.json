@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-11-builder-mw8k-01",
+  "role": "builder",
+  "task": "pcb-mw8k",
+  "hypothesis": "some of the 104 pool boards outside place-v1 are placeable by placement-v4 with P0 pass and no counted DRC item before routing, so a second placement suite could have room",
+  "commit": "66c5f56",
+  "config": {"placer": "placement-v4 (--channel 1 --spread 2, budget 300 s)", "check": "eval.placement P0 + kicad-cli drc --severity-all", "routing": "none"},
+  "dataset": "runs/builder/placement-v3-pool/boards.jsonl (104 boards)",
+  "seeds": [0],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 60, "gpu_h": 0},
+  "outputs": ["runs/builder/pool-v2/table.tsv", "runs/builder/pool-v2/README.md", "runs/builder/pool-v2/summary.json", "scripts/pool_v2.py"],
+  "informational_metrics": {"can_be_clean": 31, "input_items": 48, "not_placed": 25, "can_be_clean_ref_p0_pass": 8},
+  "status": "done"
+}
