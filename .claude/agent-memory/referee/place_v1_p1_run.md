@@ -70,6 +70,15 @@ the archive tree of the search's commit), `rrlist.py` (re-run list from sha256 a
 - Exploring with `$(...)` or `find -exec` is refused ([[bash-permission-check]]): two calls lost; write a small
   explore.py at once.
 
+**line_gain from stored rows (pcb-66e, 2026-10-11, closed):** `python3 runs/referee/pin.py uv run python
+scoreboard/tools/gain_place_p1.py [--check]` (3-run placer against the grid bar; gain() is pure and tested; the .md's
+RULES section is written by hand first, the tool appends below the marker). About 30 tool calls with the tool written.
+- placement-v4 against the grid: yes by rule 1 (+.272247) and rule 3 (11 boards); rule 2 fails on ONE lost board,
+  kitspace_aquarius (pad 2 of RV1 0.445 mm from the edge, rule 0.5: a copper_edge_clearance error that P0 does not see
+  because P0 checks courtyards only). Always name the lost boards with their DRC item, from p0_drc.json too.
+- "Falls by more than the bound" needs an epsilon: 1.0 - 0.97 > 0.03 is True in floats.
+- For another placer: CAND, STEM and the source of the published rows hashes at the tool's top.
+
 **Publish (pcb-cld step 3, 2026-10-10 23:19, bead closed):** `uv run python scoreboard/tools/noise_place_p1.py --check`,
 then without --check: writes scoreboard/noise/p1-place-v1.json, scoreboard/baselines/grid-p1-place-v1.json (bar = per
 board the mean T2 of the grid's 3 runs) and scoreboard/reports/2026-10-10-place-v1-p1-noise.{md,json}. Arithmetic is
