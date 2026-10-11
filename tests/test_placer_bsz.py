@@ -114,3 +114,25 @@ def test_sweeps_zero_is_constructive_only():
     before = list(pl.pos)
     assert pl.refine(0) == 0
     assert pl.pos == before
+
+
+def test_defaults_reproduce_placement_v4_sha256(tmp_path):
+    """pcb-bq5 item 0: placer at HEAD with placement-v4's flags gives the stored v4 placement, byte for byte."""
+    import hashlib
+    import json
+    import subprocess
+
+    import pytest
+
+    root = Path(__file__).resolve().parent.parent
+    want = json.load(open(root / "tests/data/placement_v4_sha256.json"))
+    ids = ["APC_AtariPunkConsole", "kitspace_aquarius", "16x12-bits-I2C_I2C_Servo"]
+    if not all((root / "data/boards/placement" / b / "input.kicad_pcb").is_file() for b in ids):
+        pytest.skip("place-v1 inputs absent")
+    for b in ids:
+        src = root / "data/boards/placement" / b
+        o = tmp_path / (b + ".kicad_pcb")
+        cmd = [sys.executable, "-m", "router.place.placer", str(src / "input.kicad_pcb"), str(src / "fixed.json"),
+               str(o), "--budget-s", "300", "--channel", "1", "--spread", "2"]
+        subprocess.run(cmd, cwd=root, capture_output=True, text=True)
+        assert hashlib.sha256(o.read_bytes()).hexdigest() == want[b], b

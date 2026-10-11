@@ -1,0 +1,28 @@
+{
+ "run_id": "2026-10-11-builder-bq5-02",
+ "role": "builder",
+ "task": "pcb-bq5",
+ "hypothesis": "Routing state 0 (placement-v4 setting) and trial icm4 (same + --ic-margin 4) at the same time, returning state 0's placement unless icm4's value is strictly better, returns icm4 on boards state 0 leaves incomplete and state 0's placement byte for byte on boards it completes, inside 300 s",
+ "commit": "HEAD 020b0c7 plus router/place/placer.py (default-path cost sum back to c28ee7c's form), router/search/place_search.py (pair), scripts/place_search_table.py, tests/test_placer_bsz.py, tests/test_place_search.py, tests/data/placement_v4_sha256.json",
+ "config": {
+  "command": "scripts/place_search_table.py --jobs 2 --no-e2e --out runs/builder/joint-search-v2-pair --only <2 ids> (x5, then 1 id), then the same without --no-e2e for item 3",
+  "seed": 0,
+  "pair": 1,
+  "uptime_load1": "0.4 to 4.2 before and after the calls; none above 6"
+ },
+ "dataset": "11 place-v1 boards (6 incomplete under v4, 4 complete controls, 1-Wire)",
+ "seeds": [0],
+ "budget": {"wall_s": 5400, "gpu_h": 0},
+ "used": {"wall_s": 2200, "gpu_h": 0},
+ "outputs": ["runs/builder/joint-search-v2-pair/table.tsv", "runs/builder/joint-search-v2-pair/*/log.json"],
+ "informational_metrics": {
+  "item0": "placer default back to placement-v4: repro 34 of 34 (was 32); test fails without fix (APC sha mismatch), passes with it",
+  "R1": "yes, 11 of 11 P0 True, no track or via",
+  "R2": "yes, longest 262.3 s (motor)",
+  "R3": "yes on every board by the value order",
+  "R4": "yes, 4 of 4 sha equal to v4",
+  "R5": "icm4 returned on 5 of 6 (motor, 74Logic, RX5808, a123, cat-trainer; rgb-led got spread3); scorer T2 above v4's stored on 5 of 5, clean on a123 (and rgb-led via spread3)"
+ },
+ "outcome": "pair search works inside 300 s; informational only, no verdict.",
+ "status": "done"
+}
