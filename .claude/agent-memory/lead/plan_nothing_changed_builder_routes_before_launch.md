@@ -28,4 +28,14 @@ launch due, pcb-fq8p waiting). Done for about $1.3 of $4 in 14 calls; no line ch
   cycle that runs it. A full rewrite of the description waits for a PLAN with budget.
 - `bd update <id> --status in_progress --append-notes "..."` does both in one call; `bd note <id> "..."` appends.
   No braces, backticks or `$` inside the quoted text.
+- No builder bead open while every line waits (a verdict pending, the suite at its ceiling, a human letter open;
+  PLAN c20261011-130937, $1.7, 21 calls): the step is a no-routing [measure] on the builder's own stored tables.
+  Find it in one read: the "Not measured" lines of runs/builder/<table>/README.md name the open question (pool
+  boards OPEN: budget or placement?). About $0.5 went on other candidates first (predictor data, a joint-search
+  step) that the goal-room sum and the open suite request had already ruled out. Spec parts: item 0 = file and key
+  of every column with the router line that writes it; stage words in a fixed decision order with NOT READ first;
+  a per-board reading fixed before rows; an exit word when the comparison side is not the pin ("do not route to
+  find out"); "do not open" the Referee's pending run folders.
+- Add nothing to a preregistered verdict step: a cross-tab I want from its rows (clean set against another line's
+  stored rows) goes into my REVIEW recount, and the spec path of a hidden-test side I can read myself.
 - See [[plan-two-foreground-routing-steps]], [[plan-at-job-exit]], [[review-request-from-tables-and-guard-stop]].
