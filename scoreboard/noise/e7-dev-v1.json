@@ -1,0 +1,8221 @@
+{
+ "release": "e7",
+ "release_commit": "fdd5eef",
+ "eval_tree": "fdd5eef",
+ "suite": "dev-v1",
+ "suite_folder": "dev",
+ "suite_sha256": "47165fa1a8b1dbde336e5ff46840f6aeda6ed6e697cbe6e5160bb21081ee605f",
+ "champion": "fr-keepout@v21",
+ "router_commit": "f5d8428",
+ "task": "pcb-cead",
+ "budget": {
+  "wall_s_per_board": 300,
+  "seeds_if_stochastic": 3,
+  "note": "same for champion and candidate; one board at a time on the referee machine"
+ },
+ "hardware": "AMD Ryzen 9 7950X 16-Core Processor; 32 threads; 61 GiB; Linux 6.1.0-21-amd64",
+ "n_runs": 3,
+ "se_formula": "se_diff = sqrt(2 * sum_b s_b^2) / n: SE of a difference of two single-run mean T2s of one version over the group's n boards; s_b = sample standard deviation (ddof 1) of board b's T2 over its uncensored runs; boards taken as independent; a board with fewer than 2 uncensored runs gets the mean variance of the others. noise_floor = max(2.5 * se_diff, 0.005). Cross-check se_diff_run_means = sqrt(2) * sd of the run means (2 degrees of freedom).",
+ "floor_rule": "noise_floor = max(2.5 * se_diff, 0.005) per group (program.md, Noise floor)",
+ "censor_rule": "row status timeout or cpu.json status started; listed, never scored",
+ "generated_by": "scoreboard/tools/noise_e7.py (rows: scoreboard/tools/compose_e7.py; arithmetic: scoreboard/tools/noise_e6.py and noise_e5.py, unchanged)",
+ "groups": {
+  "real": {
+   "n_boards": 7,
+   "n_boards_spread_unknown": 0,
+   "noisy_boards": [],
+   "clean_flip_boards": [],
+   "censored_boards": [],
+   "run_means_T2": [
+    0.982871,
+    0.982871,
+    0.982871
+   ],
+   "run_clean_counts": [
+    6,
+    6,
+    6
+   ],
+   "run_means_over_boards": 7,
+   "mean_T2_all_runs": 0.982871,
+   "se_diff": 0.0,
+   "se_diff_run_means": 0.0,
+   "noise_floor": 0.005,
+   "informational_se_one_run_vs_mean_of_runs": 0.0,
+   "informational_se_diff_if_top_board_had_no_spread": 0.0,
+   "max_board_spread": 0.0,
+   "top_variance_boards": []
+  },
+  "synthetic": {
+   "n_boards": 90,
+   "n_boards_spread_unknown": 0,
+   "noisy_boards": [],
+   "clean_flip_boards": [],
+   "censored_boards": [],
+   "run_means_T2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "run_clean_counts": [
+    90,
+    90,
+    90
+   ],
+   "run_means_over_boards": 90,
+   "mean_T2_all_runs": 1.0,
+   "se_diff": 0.0,
+   "se_diff_run_means": 0.0,
+   "noise_floor": 0.005,
+   "informational_se_one_run_vs_mean_of_runs": 0.0,
+   "informational_se_diff_if_top_board_had_no_spread": 0.0,
+   "max_board_spread": 0.0,
+   "top_variance_boards": []
+  }
+ },
+ "drc_cap": {
+  "boards_per_capped_type_run_1": {
+   "lib_footprint_issues": 1
+  },
+  "boards_with_a_capped_type_run_1": 1,
+  "same_types_in_every_run": true,
+  "boards_with_a_capped_error_type": [],
+  "capped_error_types": [],
+  "t1_t2_types_capped": [],
+  "note": "kicad-cli lists at most 199 violations per type (499 for clearance); a capped type that the evaluator counts as an error makes T3 a lower bound on that board"
+ },
+ "censored": [],
+ "runs": [
+  {
+   "run": 1,
+   "id": "fr-keepout@v21-e7-c1",
+   "dir": "runs/eval/fr-keepout@v21-e7-c1/dev",
+   "results_sha256": "80033b514a4648522d66db590bf1ca2ebe8a6eeface4e69fb2075404f47382fa",
+   "job_record": "runs/referee/e7-step3/composed-record.json",
+   "router_commit": "f5d8428",
+   "started": "2026-10-10T11:05:08",
+   "finished": "2026-10-10T11:21:57",
+   "rows": 97,
+   "censored": [],
+   "errors": [],
+   "T0_failures": 0,
+   "T1_total": 0,
+   "wall_s": 1008.7,
+   "cpu_s": 1074.0,
+   "cpu_s_sum_of_boards": 958.3,
+   "cpu_json_missing": 0,
+   "load_start": [
+    1.51,
+    1.76,
+    2.19
+   ],
+   "load_end": [
+    1.47,
+    1.43,
+    1.61
+   ],
+   "affinity": [
+    "0-7,16-23"
+   ],
+   "boards_at_or_over_budget_s": [],
+   "boards_with_capped_drc_types": [
+    "LibreSolar__bms-c1__bms-c1__6e9938"
+   ],
+   "canary_gate": {
+    "total": 21,
+    "flagged": 21,
+    "false_positives": []
+   },
+   "kicad_version": "9.0.8",
+   "eval_commit": "fdd5eefafc985e75f08355fe89c331aff3835951",
+   "evaluator": "e7",
+   "boards_with_kept_drc_json": 0,
+   "aggregate_checked": {
+    "n": 97,
+    "mean_T2": 0.9987638754975401,
+    "clean_pass_rate": 0.9896907216494846,
+    "T0_failures": 0,
+    "total_T1": 0.0
+   }
+  },
+  {
+   "run": 2,
+   "id": "fr-keepout@v21-e7-c2",
+   "dir": "runs/eval/fr-keepout@v21-e7-c2/dev",
+   "results_sha256": "c963e0c6e0e944fed4ee668cda5ca67c5697240c1c1990f9571e87941482c571",
+   "job_record": "runs/referee/e7-step3/composed-record.json",
+   "router_commit": "f5d8428",
+   "started": "2026-10-10T12:45:43",
+   "finished": "2026-10-10T13:02:21",
+   "rows": 97,
+   "censored": [],
+   "errors": [],
+   "T0_failures": 0,
+   "T1_total": 0,
+   "wall_s": 997.3,
+   "cpu_s": 1055.6,
+   "cpu_s_sum_of_boards": 951.6,
+   "cpu_json_missing": 0,
+   "load_start": [
+    1.46,
+    1.54,
+    2.57
+   ],
+   "load_end": [
+    1.27,
+    1.28,
+    1.75
+   ],
+   "affinity": [
+    "0-7,16-23"
+   ],
+   "boards_at_or_over_budget_s": [],
+   "boards_with_capped_drc_types": [
+    "LibreSolar__bms-c1__bms-c1__6e9938"
+   ],
+   "canary_gate": {
+    "total": 21,
+    "flagged": 21,
+    "false_positives": []
+   },
+   "kicad_version": "9.0.8",
+   "eval_commit": "fdd5eefafc985e75f08355fe89c331aff3835951",
+   "evaluator": "e7",
+   "boards_with_kept_drc_json": 0,
+   "aggregate_checked": {
+    "n": 97,
+    "mean_T2": 0.9987638754975401,
+    "clean_pass_rate": 0.9896907216494846,
+    "T0_failures": 0,
+    "total_T1": 0.0
+   }
+  },
+  {
+   "run": 3,
+   "id": "fr-keepout@v21-e7-c3",
+   "dir": "runs/eval/fr-keepout@v21-e7-c3/dev",
+   "results_sha256": "00fbe3a7d47794fdc2423af52c8d8df5fb4015966ca7686e2583a49ec19b8feb",
+   "job_record": "runs/referee/e7-step3/composed-record.json",
+   "router_commit": "f5d8428",
+   "started": "2026-10-10T14:26:15",
+   "finished": "2026-10-10T14:43:00",
+   "rows": 97,
+   "censored": [],
+   "errors": [],
+   "T0_failures": 0,
+   "T1_total": 0,
+   "wall_s": 1004.9,
+   "cpu_s": 1064.0,
+   "cpu_s_sum_of_boards": 959.5,
+   "cpu_json_missing": 0,
+   "load_start": [
+    2.24,
+    1.82,
+    1.73
+   ],
+   "load_end": [
+    1.53,
+    1.45,
+    1.49
+   ],
+   "affinity": [
+    "0-7,16-23"
+   ],
+   "boards_at_or_over_budget_s": [],
+   "boards_with_capped_drc_types": [
+    "LibreSolar__bms-c1__bms-c1__6e9938"
+   ],
+   "canary_gate": {
+    "total": 21,
+    "flagged": 21,
+    "false_positives": []
+   },
+   "kicad_version": "9.0.8",
+   "eval_commit": "fdd5eefafc985e75f08355fe89c331aff3835951",
+   "evaluator": "e7",
+   "boards_with_kept_drc_json": 0,
+   "aggregate_checked": {
+    "n": 97,
+    "mean_T2": 0.9987638754975401,
+    "clean_pass_rate": 0.9896907216494846,
+    "T0_failures": 0,
+    "total_T1": 0.0
+   }
+  }
+ ],
+ "boards": {
+  "LibreSolar__bms-c1__bms-c1__6e9938": {
+   "group": "real",
+   "T2_by_run": [
+    0.880096,
+    0.880096,
+    0.880096
+   ],
+   "T2_mean": 0.880096,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    1,
+    1,
+    1
+   ],
+   "runtime_s_by_run": [
+    255.775,
+    256.238,
+    255.377
+   ],
+   "cpu_s_by_run": [
+    311.211,
+    311.978,
+    311.708
+   ],
+   "capped_types_by_run": [
+    [
+     "lib_footprint_issues"
+    ],
+    [
+     "lib_footprint_issues"
+    ],
+    [
+     "lib_footprint_issues"
+    ]
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    255.722,
+    256.193,
+    255.354
+   ],
+   "started_by_run": [
+    "2026-10-10T11:15:58",
+    "2026-10-10T12:56:22",
+    "2026-10-10T14:37:02"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:20:14",
+    "2026-10-10T13:00:38",
+    "2026-10-10T14:41:17"
+   ],
+   "load1_start_by_run": [
+    0.93,
+    2.35,
+    0.96
+   ],
+   "load1_end_by_run": [
+    1.01,
+    0.97,
+    1.44
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "opulo-inc__lumenpnp__blade-ph-idc-adapter__33b689": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.175,
+    6.174,
+    6.176
+   ],
+   "cpu_s_by_run": [
+    5.944,
+    5.48,
+    5.879
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.139,
+    6.123,
+    6.113
+   ],
+   "started_by_run": [
+    "2026-10-10T11:20:25",
+    "2026-10-10T13:00:49",
+    "2026-10-10T14:41:29"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:20:31",
+    "2026-10-10T13:00:55",
+    "2026-10-10T14:41:35"
+   ],
+   "load1_start_by_run": [
+    1.01,
+    0.82,
+    1.29
+   ],
+   "load1_end_by_run": [
+    1.15,
+    0.75,
+    1.19
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "opulo-inc__lumenpnp__pi-interface__548176": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    21.302,
+    21.304,
+    21.305
+   ],
+   "cpu_s_by_run": [
+    26.283,
+    25.14,
+    26.044
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    21.253,
+    21.27,
+    21.259
+   ],
+   "started_by_run": [
+    "2026-10-10T11:20:32",
+    "2026-10-10T13:00:56",
+    "2026-10-10T14:41:36"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:20:53",
+    "2026-10-10T13:01:17",
+    "2026-10-10T14:41:57"
+   ],
+   "load1_start_by_run": [
+    1.15,
+    0.85,
+    1.09
+   ],
+   "load1_end_by_run": [
+    2.25,
+    0.69,
+    1.34
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "opulo-inc__lumenpnp__xy-limit__804daf": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    7.228,
+    7.178,
+    7.231
+   ],
+   "cpu_s_by_run": [
+    7.484,
+    7.763,
+    7.457
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    7.18,
+    7.16,
+    7.19
+   ],
+   "started_by_run": [
+    "2026-10-10T11:20:54",
+    "2026-10-10T13:01:18",
+    "2026-10-10T14:41:58"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:21:01",
+    "2026-10-10T13:01:25",
+    "2026-10-10T14:42:05"
+   ],
+   "load1_start_by_run": [
+    2.25,
+    0.69,
+    1.34
+   ],
+   "load1_end_by_run": [
+    2.22,
+    0.63,
+    1.23
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "scottbez1__smartknob__view_screen__b865c8": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    22.306,
+    22.406,
+    21.907
+   ],
+   "cpu_s_by_run": [
+    41.011,
+    39.712,
+    36.19
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    22.282,
+    22.358,
+    21.884
+   ],
+   "started_by_run": [
+    "2026-10-10T11:21:02",
+    "2026-10-10T13:01:26",
+    "2026-10-10T14:42:06"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:21:25",
+    "2026-10-10T13:01:49",
+    "2026-10-10T14:42:28"
+   ],
+   "load1_start_by_run": [
+    2.22,
+    0.66,
+    1.21
+   ],
+   "load1_end_by_run": [
+    2.08,
+    0.74,
+    1.07
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "scottbez1__splitflap__chainlinkBuddyTDisplay__09c071": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    23.355,
+    22.905,
+    22.807
+   ],
+   "cpu_s_by_run": [
+    33.54,
+    36.479,
+    34.513
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    23.333,
+    22.884,
+    22.771
+   ],
+   "started_by_run": [
+    "2026-10-10T11:21:33",
+    "2026-10-10T13:01:57",
+    "2026-10-10T14:42:36"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:21:56",
+    "2026-10-10T13:02:20",
+    "2026-10-10T14:42:59"
+   ],
+   "load1_start_by_run": [
+    1.92,
+    0.71,
+    1.36
+   ],
+   "load1_end_by_run": [
+    1.51,
+    1.27,
+    1.53
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "scottbez1__splitflap__sensor_smd__7b9970": {
+   "group": "real",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.326,
+    6.575,
+    6.577
+   ],
+   "cpu_s_by_run": [
+    6.328,
+    6.465,
+    6.189
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.28,
+    6.557,
+    6.553
+   ],
+   "started_by_run": [
+    "2026-10-10T11:21:26",
+    "2026-10-10T13:01:50",
+    "2026-10-10T14:42:29"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:21:32",
+    "2026-10-10T13:01:56",
+    "2026-10-10T14:42:35"
+   ],
+   "load1_start_by_run": [
+    2.08,
+    0.74,
+    1.07
+   ],
+   "load1_end_by_run": [
+    1.92,
+    0.71,
+    1.39
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L0-1": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.125,
+    5.873,
+    6.125
+   ],
+   "cpu_s_by_run": [
+    6.144,
+    6.17,
+    6.535
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.085,
+    5.85,
+    6.094
+   ],
+   "started_by_run": [
+    "2026-10-10T11:06:13",
+    "2026-10-10T12:46:37",
+    "2026-10-10T14:27:09"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:06:19",
+    "2026-10-10T12:46:43",
+    "2026-10-10T14:27:15"
+   ],
+   "load1_start_by_run": [
+    1.2,
+    1.75,
+    1.66
+   ],
+   "load1_end_by_run": [
+    1.1,
+    1.69,
+    1.4
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-10": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.574,
+    5.873,
+    6.124
+   ],
+   "cpu_s_by_run": [
+    5.815,
+    5.64,
+    5.802
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.509,
+    5.832,
+    6.074
+   ],
+   "started_by_run": [
+    "2026-10-10T11:07:10",
+    "2026-10-10T12:47:33",
+    "2026-10-10T14:28:06"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:07:15",
+    "2026-10-10T12:47:39",
+    "2026-10-10T14:28:12"
+   ],
+   "load1_start_by_run": [
+    1.03,
+    1.87,
+    0.9
+   ],
+   "load1_end_by_run": [
+    1.27,
+    1.8,
+    0.83
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-11": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.574,
+    5.372,
+    5.623
+   ],
+   "cpu_s_by_run": [
+    5.191,
+    5.341,
+    5.336
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.52,
+    5.333,
+    5.572
+   ],
+   "started_by_run": [
+    "2026-10-10T11:07:16",
+    "2026-10-10T12:47:40",
+    "2026-10-10T14:28:13"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:07:22",
+    "2026-10-10T12:47:45",
+    "2026-10-10T14:28:18"
+   ],
+   "load1_start_by_run": [
+    1.25,
+    1.8,
+    0.83
+   ],
+   "load1_end_by_run": [
+    1.23,
+    1.76,
+    0.84
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-12": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.073,
+    5.373,
+    5.324
+   ],
+   "cpu_s_by_run": [
+    5.402,
+    5.402,
+    5.6
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.017,
+    5.324,
+    5.26
+   ],
+   "started_by_run": [
+    "2026-10-10T11:07:22",
+    "2026-10-10T12:47:46",
+    "2026-10-10T14:28:19"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:07:27",
+    "2026-10-10T12:47:51",
+    "2026-10-10T14:28:24"
+   ],
+   "load1_start_by_run": [
+    1.23,
+    1.76,
+    0.84
+   ],
+   "load1_end_by_run": [
+    1.13,
+    1.62,
+    0.78
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-13": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.074,
+    6.123,
+    6.125
+   ],
+   "cpu_s_by_run": [
+    5.908,
+    5.946,
+    5.967
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.019,
+    6.08,
+    6.062
+   ],
+   "started_by_run": [
+    "2026-10-10T11:07:28",
+    "2026-10-10T12:47:52",
+    "2026-10-10T14:28:25"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:07:34",
+    "2026-10-10T12:47:58",
+    "2026-10-10T14:28:31"
+   ],
+   "load1_start_by_run": [
+    1.13,
+    1.62,
+    0.71
+   ],
+   "load1_end_by_run": [
+    1.04,
+    1.49,
+    0.74
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-14": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.126,
+    5.974,
+    6.074
+   ],
+   "cpu_s_by_run": [
+    6.063,
+    6.058,
+    6.214
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.08,
+    5.932,
+    6.043
+   ],
+   "started_by_run": [
+    "2026-10-10T11:07:35",
+    "2026-10-10T12:47:59",
+    "2026-10-10T14:28:32"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:07:41",
+    "2026-10-10T12:48:05",
+    "2026-10-10T14:28:38"
+   ],
+   "load1_start_by_run": [
+    1.04,
+    1.49,
+    0.74
+   ],
+   "load1_end_by_run": [
+    1.03,
+    1.45,
+    0.68
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-15": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.573,
+    5.622,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    5.235,
+    5.111,
+    5.161
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.551,
+    5.579,
+    5.512
+   ],
+   "started_by_run": [
+    "2026-10-10T11:07:41",
+    "2026-10-10T12:48:06",
+    "2026-10-10T14:28:39"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:07:47",
+    "2026-10-10T12:48:11",
+    "2026-10-10T14:28:44"
+   ],
+   "load1_start_by_run": [
+    1.03,
+    1.49,
+    0.68
+   ],
+   "load1_end_by_run": [
+    1.03,
+    1.45,
+    0.7
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-16": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.075,
+    6.124,
+    6.123
+   ],
+   "cpu_s_by_run": [
+    6.348,
+    6.335,
+    6.315
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.009,
+    6.086,
+    6.076
+   ],
+   "started_by_run": [
+    "2026-10-10T11:07:48",
+    "2026-10-10T12:48:12",
+    "2026-10-10T14:28:45"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:07:54",
+    "2026-10-10T12:48:18",
+    "2026-10-10T14:28:51"
+   ],
+   "load1_start_by_run": [
+    1.03,
+    1.45,
+    0.81
+   ],
+   "load1_end_by_run": [
+    1.27,
+    1.42,
+    0.82
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-17": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.025,
+    6.123,
+    5.623
+   ],
+   "cpu_s_by_run": [
+    6.268,
+    6.034,
+    5.922
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.004,
+    6.089,
+    5.579
+   ],
+   "started_by_run": [
+    "2026-10-10T11:07:55",
+    "2026-10-10T12:48:19",
+    "2026-10-10T14:28:52"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:08:01",
+    "2026-10-10T12:48:25",
+    "2026-10-10T14:28:57"
+   ],
+   "load1_start_by_run": [
+    1.27,
+    1.42,
+    0.82
+   ],
+   "load1_end_by_run": [
+    1.22,
+    1.38,
+    0.92
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-18": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.424,
+    6.124,
+    6.125
+   ],
+   "cpu_s_by_run": [
+    5.376,
+    5.781,
+    5.546
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.369,
+    6.076,
+    6.066
+   ],
+   "started_by_run": [
+    "2026-10-10T11:08:01",
+    "2026-10-10T12:48:26",
+    "2026-10-10T14:28:58"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:08:07",
+    "2026-10-10T12:48:32",
+    "2026-10-10T14:29:04"
+   ],
+   "load1_start_by_run": [
+    1.22,
+    1.43,
+    0.92
+   ],
+   "load1_end_by_run": [
+    1.21,
+    1.4,
+    0.92
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-19": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    4.823,
+    4.822,
+    5.523
+   ],
+   "cpu_s_by_run": [
+    5.25,
+    5.384,
+    5.333
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    4.762,
+    4.766,
+    5.503
+   ],
+   "started_by_run": [
+    "2026-10-10T11:08:07",
+    "2026-10-10T12:48:33",
+    "2026-10-10T14:29:05"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:08:12",
+    "2026-10-10T12:48:37",
+    "2026-10-10T14:29:10"
+   ],
+   "load1_start_by_run": [
+    1.21,
+    1.4,
+    0.93
+   ],
+   "load1_end_by_run": [
+    1.19,
+    1.45,
+    0.94
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-2": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.574,
+    5.322,
+    5.524
+   ],
+   "cpu_s_by_run": [
+    5.578,
+    5.023,
+    5.317
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.51,
+    5.261,
+    5.505
+   ],
+   "started_by_run": [
+    "2026-10-10T11:06:20",
+    "2026-10-10T12:46:44",
+    "2026-10-10T14:27:16"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:06:26",
+    "2026-10-10T12:46:49",
+    "2026-10-10T14:27:21"
+   ],
+   "load1_start_by_run": [
+    1.1,
+    1.69,
+    1.4
+   ],
+   "load1_end_by_run": [
+    1.09,
+    2.36,
+    1.29
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-20": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.874,
+    5.824,
+    6.125
+   ],
+   "cpu_s_by_run": [
+    5.694,
+    5.836,
+    6.078
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.819,
+    5.78,
+    6.086
+   ],
+   "started_by_run": [
+    "2026-10-10T11:08:13",
+    "2026-10-10T12:48:38",
+    "2026-10-10T14:29:11"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:08:19",
+    "2026-10-10T12:48:44",
+    "2026-10-10T14:29:17"
+   ],
+   "load1_start_by_run": [
+    1.19,
+    1.45,
+    0.94
+   ],
+   "load1_end_by_run": [
+    1.09,
+    1.33,
+    0.94
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-21": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.075,
+    5.823,
+    5.574
+   ],
+   "cpu_s_by_run": [
+    6.25,
+    5.89,
+    5.808
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.017,
+    5.775,
+    5.524
+   ],
+   "started_by_run": [
+    "2026-10-10T11:08:19",
+    "2026-10-10T12:48:45",
+    "2026-10-10T14:29:18"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:08:26",
+    "2026-10-10T12:48:50",
+    "2026-10-10T14:29:24"
+   ],
+   "load1_start_by_run": [
+    1.09,
+    1.33,
+    0.94
+   ],
+   "load1_end_by_run": [
+    0.93,
+    1.58,
+    0.95
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-22": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.323,
+    5.624,
+    5.123
+   ],
+   "cpu_s_by_run": [
+    5.321,
+    5.433,
+    5.202
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.257,
+    5.576,
+    5.068
+   ],
+   "started_by_run": [
+    "2026-10-10T11:08:26",
+    "2026-10-10T12:48:51",
+    "2026-10-10T14:29:24"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:08:32",
+    "2026-10-10T12:48:57",
+    "2026-10-10T14:29:29"
+   ],
+   "load1_start_by_run": [
+    0.93,
+    1.58,
+    0.95
+   ],
+   "load1_end_by_run": [
+    0.93,
+    1.53,
+    1.19
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-23": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.124,
+    5.874,
+    6.125
+   ],
+   "cpu_s_by_run": [
+    6.641,
+    6.278,
+    6.622
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.071,
+    5.825,
+    6.074
+   ],
+   "started_by_run": [
+    "2026-10-10T11:08:32",
+    "2026-10-10T12:48:58",
+    "2026-10-10T14:29:30"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:08:38",
+    "2026-10-10T12:49:03",
+    "2026-10-10T14:29:36"
+   ],
+   "load1_start_by_run": [
+    0.93,
+    1.53,
+    1.1
+   ],
+   "load1_end_by_run": [
+    0.86,
+    1.81,
+    1.01
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-24": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.076,
+    5.823,
+    6.124
+   ],
+   "cpu_s_by_run": [
+    6.091,
+    5.92,
+    6.261
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.013,
+    5.775,
+    6.07
+   ],
+   "started_by_run": [
+    "2026-10-10T11:08:39",
+    "2026-10-10T12:49:04",
+    "2026-10-10T14:29:37"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:08:45",
+    "2026-10-10T12:49:10",
+    "2026-10-10T14:29:43"
+   ],
+   "load1_start_by_run": [
+    0.86,
+    1.81,
+    1.01
+   ],
+   "load1_end_by_run": [
+    0.79,
+    1.75,
+    1.01
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-25": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.072,
+    5.574,
+    6.124
+   ],
+   "cpu_s_by_run": [
+    5.519,
+    5.538,
+    5.516
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.05,
+    5.521,
+    6.062
+   ],
+   "started_by_run": [
+    "2026-10-10T11:08:46",
+    "2026-10-10T12:49:11",
+    "2026-10-10T14:29:44"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:08:51",
+    "2026-10-10T12:49:16",
+    "2026-10-10T14:29:50"
+   ],
+   "load1_start_by_run": [
+    0.81,
+    1.77,
+    1.01
+   ],
+   "load1_end_by_run": [
+    0.82,
+    1.71,
+    0.93
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-26": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.573,
+    5.623,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    5.183,
+    5.201,
+    4.939
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.512,
+    5.572,
+    5.553
+   ],
+   "started_by_run": [
+    "2026-10-10T11:08:52",
+    "2026-10-10T12:49:17",
+    "2026-10-10T14:29:51"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:08:57",
+    "2026-10-10T12:49:22",
+    "2026-10-10T14:29:56"
+   ],
+   "load1_start_by_run": [
+    0.82,
+    1.71,
+    0.93
+   ],
+   "load1_end_by_run": [
+    0.84,
+    1.65,
+    0.94
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-27": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.323,
+    5.172,
+    5.323
+   ],
+   "cpu_s_by_run": [
+    4.807,
+    5.26,
+    5.118
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.263,
+    5.138,
+    5.281
+   ],
+   "started_by_run": [
+    "2026-10-10T11:08:58",
+    "2026-10-10T12:49:23",
+    "2026-10-10T14:29:57"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:09:03",
+    "2026-10-10T12:49:28",
+    "2026-10-10T14:30:02"
+   ],
+   "load1_start_by_run": [
+    0.84,
+    1.65,
+    0.94
+   ],
+   "load1_end_by_run": [
+    0.77,
+    1.6,
+    0.86
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-28": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.125,
+    5.825,
+    6.124
+   ],
+   "cpu_s_by_run": [
+    6.051,
+    5.708,
+    5.711
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.059,
+    5.761,
+    6.078
+   ],
+   "started_by_run": [
+    "2026-10-10T11:09:04",
+    "2026-10-10T12:49:29",
+    "2026-10-10T14:30:03"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:09:10",
+    "2026-10-10T12:49:35",
+    "2026-10-10T14:30:09"
+   ],
+   "load1_start_by_run": [
+    0.77,
+    1.6,
+    0.86
+   ],
+   "load1_end_by_run": [
+    0.71,
+    1.47,
+    0.95
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L0-29": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.125,
+    5.774,
+    6.125
+   ],
+   "cpu_s_by_run": [
+    6.053,
+    5.749,
+    5.826
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.074,
+    5.716,
+    6.078
+   ],
+   "started_by_run": [
+    "2026-10-10T11:09:11",
+    "2026-10-10T12:49:36",
+    "2026-10-10T14:30:10"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:09:17",
+    "2026-10-10T12:49:41",
+    "2026-10-10T14:30:16"
+   ],
+   "load1_start_by_run": [
+    0.73,
+    1.43,
+    0.95
+   ],
+   "load1_end_by_run": [
+    0.67,
+    1.4,
+    0.96
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L0-3": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.576,
+    5.272,
+    5.575
+   ],
+   "cpu_s_by_run": [
+    5.302,
+    4.797,
+    5.062
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.541,
+    5.251,
+    5.515
+   ],
+   "started_by_run": [
+    "2026-10-10T11:06:26",
+    "2026-10-10T12:46:50",
+    "2026-10-10T14:27:22"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:06:32",
+    "2026-10-10T12:46:55",
+    "2026-10-10T14:27:28"
+   ],
+   "load1_start_by_run": [
+    1.09,
+    2.36,
+    1.29
+   ],
+   "load1_end_by_run": [
+    1.0,
+    2.33,
+    1.27
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-30": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.574,
+    5.322,
+    5.574
+   ],
+   "cpu_s_by_run": [
+    5.305,
+    4.775,
+    5.087
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.555,
+    5.264,
+    5.555
+   ],
+   "started_by_run": [
+    "2026-10-10T11:09:18",
+    "2026-10-10T12:49:42",
+    "2026-10-10T14:30:17"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:09:23",
+    "2026-10-10T12:49:47",
+    "2026-10-10T14:30:22"
+   ],
+   "load1_start_by_run": [
+    0.67,
+    1.4,
+    0.96
+   ],
+   "load1_end_by_run": [
+    0.62,
+    1.36,
+    0.96
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L0-4": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.374,
+    5.422,
+    5.625
+   ],
+   "cpu_s_by_run": [
+    5.573,
+    4.836,
+    5.524
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.316,
+    5.374,
+    5.564
+   ],
+   "started_by_run": [
+    "2026-10-10T11:06:33",
+    "2026-10-10T12:46:56",
+    "2026-10-10T14:27:28"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:06:38",
+    "2026-10-10T12:47:01",
+    "2026-10-10T14:27:34"
+   ],
+   "load1_start_by_run": [
+    1.0,
+    2.54,
+    1.27
+   ],
+   "load1_end_by_run": [
+    1.0,
+    2.5,
+    1.16
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-5": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.375,
+    5.623,
+    5.374
+   ],
+   "cpu_s_by_run": [
+    5.422,
+    5.737,
+    5.508
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.321,
+    5.577,
+    5.31
+   ],
+   "started_by_run": [
+    "2026-10-10T11:06:39",
+    "2026-10-10T12:47:02",
+    "2026-10-10T14:27:35"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:06:44",
+    "2026-10-10T12:47:07",
+    "2026-10-10T14:27:40"
+   ],
+   "load1_start_by_run": [
+    1.0,
+    2.5,
+    1.16
+   ],
+   "load1_end_by_run": [
+    0.92,
+    2.46,
+    1.06
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-6": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.525,
+    5.371,
+    5.525
+   ],
+   "cpu_s_by_run": [
+    5.378,
+    5.192,
+    5.489
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.5,
+    5.354,
+    5.505
+   ],
+   "started_by_run": [
+    "2026-10-10T11:06:45",
+    "2026-10-10T12:47:08",
+    "2026-10-10T14:27:41"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:06:50",
+    "2026-10-10T12:47:13",
+    "2026-10-10T14:27:46"
+   ],
+   "load1_start_by_run": [
+    0.92,
+    2.46,
+    1.06
+   ],
+   "load1_end_by_run": [
+    0.92,
+    2.42,
+    1.05
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-7": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.173,
+    5.473,
+    5.574
+   ],
+   "cpu_s_by_run": [
+    5.191,
+    5.199,
+    5.493
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.107,
+    5.418,
+    5.52
+   ],
+   "started_by_run": [
+    "2026-10-10T11:06:51",
+    "2026-10-10T12:47:14",
+    "2026-10-10T14:27:47"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:06:56",
+    "2026-10-10T12:47:20",
+    "2026-10-10T14:27:53"
+   ],
+   "load1_start_by_run": [
+    0.92,
+    2.42,
+    1.05
+   ],
+   "load1_end_by_run": [
+    0.93,
+    2.23,
+    0.97
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-8": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.873,
+    6.123,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    5.717,
+    5.84,
+    5.738
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.82,
+    6.094,
+    5.525
+   ],
+   "started_by_run": [
+    "2026-10-10T11:06:57",
+    "2026-10-10T12:47:20",
+    "2026-10-10T14:27:53"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:07:03",
+    "2026-10-10T12:47:26",
+    "2026-10-10T14:27:59"
+   ],
+   "load1_start_by_run": [
+    0.93,
+    2.13,
+    0.97
+   ],
+   "load1_end_by_run": [
+    0.86,
+    2.04,
+    0.89
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L0-9": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.573,
+    5.623,
+    5.574
+   ],
+   "cpu_s_by_run": [
+    5.751,
+    5.89,
+    5.707
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.521,
+    5.564,
+    5.556
+   ],
+   "started_by_run": [
+    "2026-10-10T11:07:03",
+    "2026-10-10T12:47:27",
+    "2026-10-10T14:28:00"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:07:09",
+    "2026-10-10T12:47:33",
+    "2026-10-10T14:28:05"
+   ],
+   "load1_start_by_run": [
+    0.86,
+    2.04,
+    0.89
+   ],
+   "load1_end_by_run": [
+    1.03,
+    1.87,
+    0.9
+   ],
+   "ran_in_beside_window_of_runs": [
+    2
+   ]
+  },
+  "synth-L1-1": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.075,
+    5.825,
+    6.124
+   ],
+   "cpu_s_by_run": [
+    6.861,
+    6.538,
+    6.85
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.031,
+    5.762,
+    6.083
+   ],
+   "started_by_run": [
+    "2026-10-10T11:09:24",
+    "2026-10-10T12:49:48",
+    "2026-10-10T14:30:23"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:09:30",
+    "2026-10-10T12:49:54",
+    "2026-10-10T14:30:29"
+   ],
+   "load1_start_by_run": [
+    0.62,
+    1.36,
+    0.96
+   ],
+   "load1_end_by_run": [
+    0.57,
+    1.25,
+    1.05
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-10": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.124,
+    6.125,
+    6.126
+   ],
+   "cpu_s_by_run": [
+    6.778,
+    6.518,
+    6.622
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.076,
+    6.062,
+    6.089
+   ],
+   "started_by_run": [
+    "2026-10-10T11:10:23",
+    "2026-10-10T12:50:47",
+    "2026-10-10T14:31:23"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:10:29",
+    "2026-10-10T12:50:53",
+    "2026-10-10T14:31:29"
+   ],
+   "load1_start_by_run": [
+    1.05,
+    1.48,
+    1.21
+   ],
+   "load1_end_by_run": [
+    0.96,
+    1.52,
+    1.43
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-11": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.124,
+    6.125,
+    6.124
+   ],
+   "cpu_s_by_run": [
+    5.958,
+    6.065,
+    5.844
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.074,
+    6.062,
+    6.064
+   ],
+   "started_by_run": [
+    "2026-10-10T11:10:30",
+    "2026-10-10T12:50:54",
+    "2026-10-10T14:31:29"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:10:36",
+    "2026-10-10T12:51:00",
+    "2026-10-10T14:31:36"
+   ],
+   "load1_start_by_run": [
+    0.96,
+    1.52,
+    1.43
+   ],
+   "load1_end_by_run": [
+    0.97,
+    1.4,
+    1.44
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-12": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.874,
+    6.126,
+    6.124
+   ],
+   "cpu_s_by_run": [
+    6.26,
+    6.535,
+    6.37
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.822,
+    6.061,
+    6.084
+   ],
+   "started_by_run": [
+    "2026-10-10T11:10:37",
+    "2026-10-10T12:51:00",
+    "2026-10-10T14:31:36"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:10:43",
+    "2026-10-10T12:51:06",
+    "2026-10-10T14:31:42"
+   ],
+   "load1_start_by_run": [
+    0.97,
+    1.28,
+    1.44
+   ],
+   "load1_end_by_run": [
+    0.89,
+    1.26,
+    1.4
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-13": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.572,
+    5.324,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    5.302,
+    4.772,
+    5.353
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.507,
+    5.298,
+    5.509
+   ],
+   "started_by_run": [
+    "2026-10-10T11:10:44",
+    "2026-10-10T12:51:07",
+    "2026-10-10T14:31:43"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:10:49",
+    "2026-10-10T12:51:13",
+    "2026-10-10T14:31:49"
+   ],
+   "load1_start_by_run": [
+    0.89,
+    1.26,
+    1.4
+   ],
+   "load1_end_by_run": [
+    1.14,
+    1.24,
+    1.45
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-14": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.125,
+    6.075,
+    6.074
+   ],
+   "cpu_s_by_run": [
+    5.921,
+    6.096,
+    6.291
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.059,
+    6.029,
+    6.038
+   ],
+   "started_by_run": [
+    "2026-10-10T11:10:50",
+    "2026-10-10T12:51:13",
+    "2026-10-10T14:31:49"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:10:56",
+    "2026-10-10T12:51:19",
+    "2026-10-10T14:31:55"
+   ],
+   "load1_start_by_run": [
+    1.14,
+    1.24,
+    1.45
+   ],
+   "load1_end_by_run": [
+    1.11,
+    1.38,
+    1.92
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-15": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.323,
+    5.573,
+    6.075
+   ],
+   "cpu_s_by_run": [
+    5.428,
+    5.833,
+    5.904
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.259,
+    5.551,
+    6.057
+   ],
+   "started_by_run": [
+    "2026-10-10T11:10:57",
+    "2026-10-10T12:51:20",
+    "2026-10-10T14:31:56"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:11:02",
+    "2026-10-10T12:51:26",
+    "2026-10-10T14:32:02"
+   ],
+   "load1_start_by_run": [
+    1.11,
+    1.38,
+    1.92
+   ],
+   "load1_end_by_run": [
+    1.1,
+    1.48,
+    1.92
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-16": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.573,
+    5.573,
+    5.574
+   ],
+   "cpu_s_by_run": [
+    5.164,
+    5.034,
+    5.016
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.554,
+    5.517,
+    5.55
+   ],
+   "started_by_run": [
+    "2026-10-10T11:11:03",
+    "2026-10-10T12:51:26",
+    "2026-10-10T14:32:03"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:11:08",
+    "2026-10-10T12:51:32",
+    "2026-10-10T14:32:09"
+   ],
+   "load1_start_by_run": [
+    1.1,
+    1.48,
+    1.92
+   ],
+   "load1_end_by_run": [
+    1.09,
+    1.36,
+    2.01
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-17": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.074,
+    5.874,
+    6.126
+   ],
+   "cpu_s_by_run": [
+    6.092,
+    6.084,
+    5.783
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.013,
+    5.826,
+    6.068
+   ],
+   "started_by_run": [
+    "2026-10-10T11:11:09",
+    "2026-10-10T12:51:33",
+    "2026-10-10T14:32:09"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:11:15",
+    "2026-10-10T12:51:38",
+    "2026-10-10T14:32:15"
+   ],
+   "load1_start_by_run": [
+    1.09,
+    1.36,
+    2.01
+   ],
+   "load1_end_by_run": [
+    1.09,
+    1.25,
+    1.85
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-18": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.525,
+    5.475,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    5.363,
+    4.845,
+    5.174
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.502,
+    5.411,
+    5.563
+   ],
+   "started_by_run": [
+    "2026-10-10T11:11:16",
+    "2026-10-10T12:51:39",
+    "2026-10-10T14:32:16"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:11:21",
+    "2026-10-10T12:51:45",
+    "2026-10-10T14:32:22"
+   ],
+   "load1_start_by_run": [
+    1.08,
+    1.25,
+    1.85
+   ],
+   "load1_end_by_run": [
+    1.07,
+    1.23,
+    1.71
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-19": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.074,
+    5.875,
+    6.075
+   ],
+   "cpu_s_by_run": [
+    6.048,
+    5.972,
+    6.028
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.023,
+    5.822,
+    6.022
+   ],
+   "started_by_run": [
+    "2026-10-10T11:11:22",
+    "2026-10-10T12:51:45",
+    "2026-10-10T14:32:22"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:11:28",
+    "2026-10-10T12:51:51",
+    "2026-10-10T14:32:28"
+   ],
+   "load1_start_by_run": [
+    1.07,
+    1.14,
+    1.71
+   ],
+   "load1_end_by_run": [
+    1.07,
+    1.12,
+    1.57
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-2": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.125,
+    6.125,
+    6.076
+   ],
+   "cpu_s_by_run": [
+    6.479,
+    6.878,
+    6.412
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.081,
+    6.072,
+    6.05
+   ],
+   "started_by_run": [
+    "2026-10-10T11:09:31",
+    "2026-10-10T12:49:55",
+    "2026-10-10T14:30:30"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:09:37",
+    "2026-10-10T12:50:01",
+    "2026-10-10T14:30:36"
+   ],
+   "load1_start_by_run": [
+    0.6,
+    1.25,
+    1.05
+   ],
+   "load1_end_by_run": [
+    0.55,
+    1.14,
+    1.04
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-20": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.823,
+    5.874,
+    6.125
+   ],
+   "cpu_s_by_run": [
+    7.391,
+    6.748,
+    7.328
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.775,
+    5.824,
+    6.073
+   ],
+   "started_by_run": [
+    "2026-10-10T11:11:29",
+    "2026-10-10T12:51:52",
+    "2026-10-10T14:32:29"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:11:35",
+    "2026-10-10T12:51:58",
+    "2026-10-10T14:32:35"
+   ],
+   "load1_start_by_run": [
+    1.07,
+    1.12,
+    1.57
+   ],
+   "load1_end_by_run": [
+    0.98,
+    1.19,
+    1.33
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-21": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.125,
+    6.075,
+    6.124
+   ],
+   "cpu_s_by_run": [
+    8.13,
+    8.657,
+    8.357
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.075,
+    6.026,
+    6.09
+   ],
+   "started_by_run": [
+    "2026-10-10T11:11:35",
+    "2026-10-10T12:51:59",
+    "2026-10-10T14:32:36"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:11:42",
+    "2026-10-10T12:52:05",
+    "2026-10-10T14:32:42"
+   ],
+   "load1_start_by_run": [
+    1.06,
+    1.19,
+    1.33
+   ],
+   "load1_end_by_run": [
+    0.98,
+    1.34,
+    1.3
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-22": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.373,
+    5.323,
+    5.574
+   ],
+   "cpu_s_by_run": [
+    5.554,
+    5.201,
+    5.612
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.32,
+    5.261,
+    5.519
+   ],
+   "started_by_run": [
+    "2026-10-10T11:11:42",
+    "2026-10-10T12:52:05",
+    "2026-10-10T14:32:43"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:11:48",
+    "2026-10-10T12:52:11",
+    "2026-10-10T14:32:48"
+   ],
+   "load1_start_by_run": [
+    0.98,
+    1.23,
+    1.3
+   ],
+   "load1_end_by_run": [
+    0.9,
+    1.21,
+    1.76
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-23": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.373,
+    5.573,
+    6.076
+   ],
+   "cpu_s_by_run": [
+    5.449,
+    5.204,
+    5.632
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.31,
+    5.517,
+    6.025
+   ],
+   "started_by_run": [
+    "2026-10-10T11:11:48",
+    "2026-10-10T12:52:11",
+    "2026-10-10T14:32:49"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:11:54",
+    "2026-10-10T12:52:17",
+    "2026-10-10T14:32:55"
+   ],
+   "load1_start_by_run": [
+    0.9,
+    1.21,
+    1.76
+   ],
+   "load1_end_by_run": [
+    1.23,
+    1.12,
+    1.49
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-24": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.075,
+    6.075,
+    6.024
+   ],
+   "cpu_s_by_run": [
+    6.039,
+    6.596,
+    6.177
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.025,
+    6.048,
+    6.005
+   ],
+   "started_by_run": [
+    "2026-10-10T11:11:54",
+    "2026-10-10T12:52:18",
+    "2026-10-10T14:32:56"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:12:01",
+    "2026-10-10T12:52:24",
+    "2026-10-10T14:33:02"
+   ],
+   "load1_start_by_run": [
+    1.23,
+    1.12,
+    1.49
+   ],
+   "load1_end_by_run": [
+    1.28,
+    1.19,
+    1.45
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-25": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.124,
+    6.125,
+    6.075
+   ],
+   "cpu_s_by_run": [
+    6.404,
+    6.29,
+    6.305
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.072,
+    6.066,
+    6.054
+   ],
+   "started_by_run": [
+    "2026-10-10T11:12:01",
+    "2026-10-10T12:52:24",
+    "2026-10-10T14:33:03"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:12:07",
+    "2026-10-10T12:52:31",
+    "2026-10-10T14:33:09"
+   ],
+   "load1_start_by_run": [
+    1.28,
+    1.19,
+    1.45
+   ],
+   "load1_end_by_run": [
+    1.26,
+    1.0,
+    1.57
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-26": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.024,
+    5.373,
+    6.074
+   ],
+   "cpu_s_by_run": [
+    5.667,
+    5.28,
+    5.917
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.001,
+    5.315,
+    6.021
+   ],
+   "started_by_run": [
+    "2026-10-10T11:12:08",
+    "2026-10-10T12:52:31",
+    "2026-10-10T14:33:10"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:12:14",
+    "2026-10-10T12:52:37",
+    "2026-10-10T14:33:16"
+   ],
+   "load1_start_by_run": [
+    1.26,
+    1.0,
+    1.57
+   ],
+   "load1_end_by_run": [
+    1.16,
+    0.92,
+    1.71
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-27": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.573,
+    6.074,
+    6.074
+   ],
+   "cpu_s_by_run": [
+    5.707,
+    5.837,
+    5.955
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.511,
+    6.021,
+    6.02
+   ],
+   "started_by_run": [
+    "2026-10-10T11:12:15",
+    "2026-10-10T12:52:37",
+    "2026-10-10T14:33:16"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:12:20",
+    "2026-10-10T12:52:43",
+    "2026-10-10T14:33:22"
+   ],
+   "load1_start_by_run": [
+    1.16,
+    0.92,
+    1.71
+   ],
+   "load1_end_by_run": [
+    1.22,
+    0.85,
+    1.66
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-28": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.323,
+    5.623,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    5.113,
+    5.4,
+    5.519
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.263,
+    5.563,
+    5.519
+   ],
+   "started_by_run": [
+    "2026-10-10T11:12:21",
+    "2026-10-10T12:52:44",
+    "2026-10-10T14:33:23"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:12:26",
+    "2026-10-10T12:52:50",
+    "2026-10-10T14:33:29"
+   ],
+   "load1_start_by_run": [
+    1.21,
+    0.85,
+    1.66
+   ],
+   "load1_end_by_run": [
+    1.19,
+    0.94,
+    1.6
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-29": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.572,
+    5.273,
+    5.623
+   ],
+   "cpu_s_by_run": [
+    5.074,
+    5.002,
+    5.468
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.507,
+    5.254,
+    5.572
+   ],
+   "started_by_run": [
+    "2026-10-10T11:12:27",
+    "2026-10-10T12:52:51",
+    "2026-10-10T14:33:29"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:12:33",
+    "2026-10-10T12:52:56",
+    "2026-10-10T14:33:35"
+   ],
+   "load1_start_by_run": [
+    1.19,
+    0.87,
+    1.6
+   ],
+   "load1_end_by_run": [
+    1.25,
+    0.88,
+    1.47
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-3": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.574,
+    5.325,
+    5.623
+   ],
+   "cpu_s_by_run": [
+    5.382,
+    5.203,
+    5.481
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.508,
+    5.259,
+    5.576
+   ],
+   "started_by_run": [
+    "2026-10-10T11:09:38",
+    "2026-10-10T12:50:02",
+    "2026-10-10T14:30:37"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:09:43",
+    "2026-10-10T12:50:07",
+    "2026-10-10T14:30:42"
+   ],
+   "load1_start_by_run": [
+    0.55,
+    1.14,
+    1.04
+   ],
+   "load1_end_by_run": [
+    0.67,
+    1.36,
+    0.96
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-30": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.124,
+    6.126,
+    6.125
+   ],
+   "cpu_s_by_run": [
+    7.837,
+    8.301,
+    7.854
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.076,
+    6.061,
+    6.07
+   ],
+   "started_by_run": [
+    "2026-10-10T11:12:33",
+    "2026-10-10T12:52:57",
+    "2026-10-10T14:33:36"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:12:40",
+    "2026-10-10T12:53:03",
+    "2026-10-10T14:33:42"
+   ],
+   "load1_start_by_run": [
+    1.25,
+    0.88,
+    1.44
+   ],
+   "load1_end_by_run": [
+    1.55,
+    0.89,
+    1.32
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-4": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.126,
+    6.076,
+    6.075
+   ],
+   "cpu_s_by_run": [
+    8.15,
+    7.527,
+    7.795
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.072,
+    6.057,
+    6.031
+   ],
+   "started_by_run": [
+    "2026-10-10T11:09:44",
+    "2026-10-10T12:50:07",
+    "2026-10-10T14:30:43"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:09:50",
+    "2026-10-10T12:50:13",
+    "2026-10-10T14:30:49"
+   ],
+   "load1_start_by_run": [
+    0.67,
+    1.36,
+    0.96
+   ],
+   "load1_end_by_run": [
+    0.62,
+    1.26,
+    1.36
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-5": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.523,
+    5.524,
+    5.574
+   ],
+   "cpu_s_by_run": [
+    5.125,
+    5.216,
+    5.311
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.463,
+    5.497,
+    5.514
+   ],
+   "started_by_run": [
+    "2026-10-10T11:09:51",
+    "2026-10-10T12:50:14",
+    "2026-10-10T14:30:50"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:09:56",
+    "2026-10-10T12:50:20",
+    "2026-10-10T14:30:55"
+   ],
+   "load1_start_by_run": [
+    0.65,
+    1.26,
+    1.36
+   ],
+   "load1_end_by_run": [
+    0.68,
+    1.15,
+    1.63
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-6": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.573,
+    5.223,
+    5.574
+   ],
+   "cpu_s_by_run": [
+    5.741,
+    5.715,
+    5.554
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.523,
+    5.191,
+    5.52
+   ],
+   "started_by_run": [
+    "2026-10-10T11:09:57",
+    "2026-10-10T12:50:20",
+    "2026-10-10T14:30:56"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:10:02",
+    "2026-10-10T12:50:26",
+    "2026-10-10T14:31:01"
+   ],
+   "load1_start_by_run": [
+    0.68,
+    1.06,
+    1.63
+   ],
+   "load1_end_by_run": [
+    0.62,
+    1.06,
+    1.58
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-7": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.124,
+    6.074,
+    6.075
+   ],
+   "cpu_s_by_run": [
+    5.858,
+    5.89,
+    5.957
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.067,
+    6.02,
+    6.056
+   ],
+   "started_by_run": [
+    "2026-10-10T11:10:03",
+    "2026-10-10T12:50:26",
+    "2026-10-10T14:31:02"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:10:09",
+    "2026-10-10T12:50:32",
+    "2026-10-10T14:31:08"
+   ],
+   "load1_start_by_run": [
+    0.62,
+    1.06,
+    1.58
+   ],
+   "load1_end_by_run": [
+    0.97,
+    0.97,
+    1.45
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-8": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.823,
+    6.074,
+    6.125
+   ],
+   "cpu_s_by_run": [
+    5.929,
+    5.817,
+    6.049
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.779,
+    6.02,
+    6.077
+   ],
+   "started_by_run": [
+    "2026-10-10T11:10:10",
+    "2026-10-10T12:50:33",
+    "2026-10-10T14:31:09"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:10:16",
+    "2026-10-10T12:50:39",
+    "2026-10-10T14:31:15"
+   ],
+   "load1_start_by_run": [
+    0.97,
+    0.97,
+    1.45
+   ],
+   "load1_end_by_run": [
+    1.05,
+    1.37,
+    1.23
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L1-9": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.075,
+    6.075,
+    6.075
+   ],
+   "cpu_s_by_run": [
+    5.836,
+    5.935,
+    5.973
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.016,
+    6.019,
+    6.015
+   ],
+   "started_by_run": [
+    "2026-10-10T11:10:17",
+    "2026-10-10T12:50:40",
+    "2026-10-10T14:31:16"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:10:23",
+    "2026-10-10T12:50:46",
+    "2026-10-10T14:31:22"
+   ],
+   "load1_start_by_run": [
+    1.05,
+    1.37,
+    1.23
+   ],
+   "load1_end_by_run": [
+    1.05,
+    1.48,
+    1.21
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-1": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    12.336,
+    14.489,
+    12.637
+   ],
+   "cpu_s_by_run": [
+    18.556,
+    15.353,
+    17.778
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    12.295,
+    14.435,
+    12.57
+   ],
+   "started_by_run": [
+    "2026-10-10T11:12:40",
+    "2026-10-10T12:53:03",
+    "2026-10-10T14:33:43"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:12:53",
+    "2026-10-10T12:53:18",
+    "2026-10-10T14:33:55"
+   ],
+   "load1_start_by_run": [
+    1.55,
+    0.89,
+    1.32
+   ],
+   "load1_end_by_run": [
+    1.43,
+    0.76,
+    1.85
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-10": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.575,
+    5.122,
+    5.575
+   ],
+   "cpu_s_by_run": [
+    5.113,
+    5.324,
+    5.309
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.514,
+    5.058,
+    5.509
+   ],
+   "started_by_run": [
+    "2026-10-10T11:13:45",
+    "2026-10-10T12:54:10",
+    "2026-10-10T14:34:48"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:13:51",
+    "2026-10-10T12:54:15",
+    "2026-10-10T14:34:54"
+   ],
+   "load1_start_by_run": [
+    1.83,
+    0.7,
+    1.95
+   ],
+   "load1_end_by_run": [
+    1.62,
+    1.93,
+    2.19
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-11": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.575,
+    5.574,
+    5.623
+   ],
+   "cpu_s_by_run": [
+    5.404,
+    5.175,
+    5.383
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.557,
+    5.522,
+    5.578
+   ],
+   "started_by_run": [
+    "2026-10-10T11:13:51",
+    "2026-10-10T12:54:16",
+    "2026-10-10T14:34:55"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:13:57",
+    "2026-10-10T12:54:22",
+    "2026-10-10T14:35:00"
+   ],
+   "load1_start_by_run": [
+    1.62,
+    1.77,
+    2.19
+   ],
+   "load1_end_by_run": [
+    1.73,
+    1.71,
+    2.18
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-12": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.575,
+    5.324,
+    5.623
+   ],
+   "cpu_s_by_run": [
+    5.199,
+    5.19,
+    5.55
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.519,
+    5.277,
+    5.586
+   ],
+   "started_by_run": [
+    "2026-10-10T11:13:58",
+    "2026-10-10T12:54:22",
+    "2026-10-10T14:35:01"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:14:03",
+    "2026-10-10T12:54:28",
+    "2026-10-10T14:35:07"
+   ],
+   "load1_start_by_run": [
+    1.73,
+    1.71,
+    2.0
+   ],
+   "load1_end_by_run": [
+    1.6,
+    1.65,
+    1.92
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-13": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.374,
+    5.323,
+    5.575
+   ],
+   "cpu_s_by_run": [
+    4.945,
+    4.928,
+    5.257
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.329,
+    5.266,
+    5.529
+   ],
+   "started_by_run": [
+    "2026-10-10T11:14:04",
+    "2026-10-10T12:54:28",
+    "2026-10-10T14:35:07"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:14:09",
+    "2026-10-10T12:54:34",
+    "2026-10-10T14:35:13"
+   ],
+   "load1_start_by_run": [
+    1.6,
+    1.65,
+    1.92
+   ],
+   "load1_end_by_run": [
+    1.47,
+    1.6,
+    1.77
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-14": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.525,
+    5.323,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    5.257,
+    5.32,
+    5.283
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.502,
+    5.262,
+    5.565
+   ],
+   "started_by_run": [
+    "2026-10-10T11:14:10",
+    "2026-10-10T12:54:34",
+    "2026-10-10T14:35:14"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:14:16",
+    "2026-10-10T12:54:40",
+    "2026-10-10T14:35:19"
+   ],
+   "load1_start_by_run": [
+    1.47,
+    1.6,
+    1.77
+   ],
+   "load1_end_by_run": [
+    1.51,
+    1.47,
+    1.63
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-15": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.574,
+    5.574,
+    5.575
+   ],
+   "cpu_s_by_run": [
+    5.267,
+    5.026,
+    5.147
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.526,
+    5.521,
+    5.509
+   ],
+   "started_by_run": [
+    "2026-10-10T11:14:16",
+    "2026-10-10T12:54:40",
+    "2026-10-10T14:35:20"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:14:22",
+    "2026-10-10T12:54:46",
+    "2026-10-10T14:35:25"
+   ],
+   "load1_start_by_run": [
+    1.55,
+    1.35,
+    1.63
+   ],
+   "load1_end_by_run": [
+    1.67,
+    1.33,
+    1.45
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-16": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.574,
+    5.575,
+    5.524
+   ],
+   "cpu_s_by_run": [
+    4.991,
+    4.679,
+    4.989
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.544,
+    5.553,
+    5.506
+   ],
+   "started_by_run": [
+    "2026-10-10T11:14:23",
+    "2026-10-10T12:54:47",
+    "2026-10-10T14:35:26"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:14:28",
+    "2026-10-10T12:54:52",
+    "2026-10-10T14:35:32"
+   ],
+   "load1_start_by_run": [
+    1.67,
+    1.33,
+    1.45
+   ],
+   "load1_end_by_run": [
+    1.53,
+    1.3,
+    1.41
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-17": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.125,
+    6.074,
+    6.075
+   ],
+   "cpu_s_by_run": [
+    6.613,
+    6.048,
+    6.426
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.071,
+    6.027,
+    6.026
+   ],
+   "started_by_run": [
+    "2026-10-10T11:14:29",
+    "2026-10-10T12:54:53",
+    "2026-10-10T14:35:32"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:14:35",
+    "2026-10-10T12:54:59",
+    "2026-10-10T14:35:38"
+   ],
+   "load1_start_by_run": [
+    1.53,
+    1.3,
+    1.41
+   ],
+   "load1_end_by_run": [
+    1.49,
+    1.44,
+    1.3
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-18": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.524,
+    5.374,
+    5.524
+   ],
+   "cpu_s_by_run": [
+    5.311,
+    5.022,
+    5.173
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.489,
+    5.311,
+    5.499
+   ],
+   "started_by_run": [
+    "2026-10-10T11:14:36",
+    "2026-10-10T12:55:00",
+    "2026-10-10T14:35:39"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:14:41",
+    "2026-10-10T12:55:05",
+    "2026-10-10T14:35:45"
+   ],
+   "load1_start_by_run": [
+    1.37,
+    1.44,
+    1.3
+   ],
+   "load1_end_by_run": [
+    1.26,
+    1.48,
+    1.2
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-19": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.623,
+    5.574,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    5.519,
+    5.458,
+    5.62
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.575,
+    5.518,
+    5.516
+   ],
+   "started_by_run": [
+    "2026-10-10T11:14:42",
+    "2026-10-10T12:55:06",
+    "2026-10-10T14:35:45"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:14:47",
+    "2026-10-10T12:55:11",
+    "2026-10-10T14:35:51"
+   ],
+   "load1_start_by_run": [
+    1.26,
+    1.52,
+    1.1
+   ],
+   "load1_end_by_run": [
+    1.24,
+    1.4,
+    1.01
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-2": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.124,
+    6.074,
+    6.124
+   ],
+   "cpu_s_by_run": [
+    6.016,
+    5.973,
+    6.257
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.085,
+    6.021,
+    6.078
+   ],
+   "started_by_run": [
+    "2026-10-10T11:12:53",
+    "2026-10-10T12:53:19",
+    "2026-10-10T14:33:56"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:12:59",
+    "2026-10-10T12:53:25",
+    "2026-10-10T14:34:02"
+   ],
+   "load1_start_by_run": [
+    1.43,
+    0.76,
+    1.79
+   ],
+   "load1_end_by_run": [
+    1.79,
+    1.02,
+    1.96
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-20": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.124,
+    6.074,
+    6.074
+   ],
+   "cpu_s_by_run": [
+    6.242,
+    6.287,
+    6.04
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.088,
+    6.023,
+    6.03
+   ],
+   "started_by_run": [
+    "2026-10-10T11:14:48",
+    "2026-10-10T12:55:12",
+    "2026-10-10T14:35:52"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:14:54",
+    "2026-10-10T12:55:18",
+    "2026-10-10T14:35:58"
+   ],
+   "load1_start_by_run": [
+    1.24,
+    1.4,
+    1.01
+   ],
+   "load1_end_by_run": [
+    1.46,
+    1.37,
+    0.93
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-21": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.124,
+    6.124,
+    6.074
+   ],
+   "cpu_s_by_run": [
+    5.953,
+    5.876,
+    5.859
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.059,
+    6.066,
+    6.024
+   ],
+   "started_by_run": [
+    "2026-10-10T11:14:55",
+    "2026-10-10T12:55:19",
+    "2026-10-10T14:35:58"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:15:01",
+    "2026-10-10T12:55:25",
+    "2026-10-10T14:36:05"
+   ],
+   "load1_start_by_run": [
+    1.46,
+    1.37,
+    0.93
+   ],
+   "load1_end_by_run": [
+    1.53,
+    1.26,
+    1.02
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-22": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.574,
+    5.624,
+    5.575
+   ],
+   "cpu_s_by_run": [
+    5.503,
+    5.516,
+    5.48
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.512,
+    5.584,
+    5.516
+   ],
+   "started_by_run": [
+    "2026-10-10T11:15:02",
+    "2026-10-10T12:55:26",
+    "2026-10-10T14:36:05"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:15:07",
+    "2026-10-10T12:55:31",
+    "2026-10-10T14:36:11"
+   ],
+   "load1_start_by_run": [
+    1.53,
+    1.24,
+    1.02
+   ],
+   "load1_end_by_run": [
+    1.49,
+    1.3,
+    0.93
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-23": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.373,
+    5.323,
+    5.576
+   ],
+   "cpu_s_by_run": [
+    4.969,
+    5.413,
+    5.558
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.313,
+    5.28,
+    5.517
+   ],
+   "started_by_run": [
+    "2026-10-10T11:15:08",
+    "2026-10-10T12:55:32",
+    "2026-10-10T14:36:12"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:15:14",
+    "2026-10-10T12:55:37",
+    "2026-10-10T14:36:17"
+   ],
+   "load1_start_by_run": [
+    1.49,
+    1.3,
+    0.93
+   ],
+   "load1_end_by_run": [
+    1.45,
+    1.27,
+    0.94
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-24": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.275,
+    5.324,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    4.852,
+    5.271,
+    5.424
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.254,
+    5.27,
+    5.563
+   ],
+   "started_by_run": [
+    "2026-10-10T11:15:14",
+    "2026-10-10T12:55:38",
+    "2026-10-10T14:36:18"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:15:20",
+    "2026-10-10T12:55:43",
+    "2026-10-10T14:36:23"
+   ],
+   "load1_start_by_run": [
+    1.45,
+    1.27,
+    0.94
+   ],
+   "load1_end_by_run": [
+    1.33,
+    1.81,
+    0.94
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-25": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.624,
+    5.574,
+    5.574
+   ],
+   "cpu_s_by_run": [
+    5.549,
+    5.569,
+    5.599
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.573,
+    5.524,
+    5.526
+   ],
+   "started_by_run": [
+    "2026-10-10T11:15:20",
+    "2026-10-10T12:55:44",
+    "2026-10-10T14:36:24"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:15:26",
+    "2026-10-10T12:55:50",
+    "2026-10-10T14:36:30"
+   ],
+   "load1_start_by_run": [
+    1.33,
+    1.81,
+    0.94
+   ],
+   "load1_end_by_run": [
+    1.2,
+    1.67,
+    0.87
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-26": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.573,
+    5.473,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    5.009,
+    4.621,
+    4.859
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.555,
+    5.45,
+    5.554
+   ],
+   "started_by_run": [
+    "2026-10-10T11:15:27",
+    "2026-10-10T12:55:51",
+    "2026-10-10T14:36:30"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:15:32",
+    "2026-10-10T12:55:56",
+    "2026-10-10T14:36:36"
+   ],
+   "load1_start_by_run": [
+    1.2,
+    1.53,
+    0.8
+   ],
+   "load1_end_by_run": [
+    1.1,
+    1.57,
+    0.73
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-27": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.574,
+    5.623
+   ],
+   "cpu_s_by_run": [
+    5.363,
+    5.288,
+    5.438
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.562,
+    5.511,
+    5.564
+   ],
+   "started_by_run": [
+    "2026-10-10T11:15:33",
+    "2026-10-10T12:55:57",
+    "2026-10-10T14:36:37"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:15:38",
+    "2026-10-10T12:56:02",
+    "2026-10-10T14:36:42"
+   ],
+   "load1_start_by_run": [
+    1.1,
+    1.57,
+    0.73
+   ],
+   "load1_end_by_run": [
+    1.1,
+    1.53,
+    0.68
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-28": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.574,
+    5.575,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    5.26,
+    4.816,
+    5.037
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.542,
+    5.526,
+    5.552
+   ],
+   "started_by_run": [
+    "2026-10-10T11:15:39",
+    "2026-10-10T12:56:03",
+    "2026-10-10T14:36:43"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:15:45",
+    "2026-10-10T12:56:09",
+    "2026-10-10T14:36:49"
+   ],
+   "load1_start_by_run": [
+    1.1,
+    1.53,
+    0.68
+   ],
+   "load1_end_by_run": [
+    1.01,
+    1.4,
+    0.94
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-29": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.625,
+    5.374,
+    5.623
+   ],
+   "cpu_s_by_run": [
+    4.951,
+    4.68,
+    5.241
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.564,
+    5.311,
+    5.568
+   ],
+   "started_by_run": [
+    "2026-10-10T11:15:46",
+    "2026-10-10T12:56:09",
+    "2026-10-10T14:36:49"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:15:51",
+    "2026-10-10T12:56:15",
+    "2026-10-10T14:36:55"
+   ],
+   "load1_start_by_run": [
+    1.01,
+    1.4,
+    0.94
+   ],
+   "load1_end_by_run": [
+    0.93,
+    1.29,
+    0.87
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-3": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.074,
+    6.074,
+    6.125
+   ],
+   "cpu_s_by_run": [
+    5.856,
+    6.005,
+    6.119
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.043,
+    6.045,
+    6.097
+   ],
+   "started_by_run": [
+    "2026-10-10T11:13:00",
+    "2026-10-10T12:53:25",
+    "2026-10-10T14:34:03"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:13:06",
+    "2026-10-10T12:53:31",
+    "2026-10-10T14:34:09"
+   ],
+   "load1_start_by_run": [
+    1.79,
+    1.02,
+    1.96
+   ],
+   "load1_end_by_run": [
+    1.67,
+    0.94,
+    1.81
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-30": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.573,
+    5.574,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    5.587,
+    5.54,
+    5.823
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.554,
+    5.509,
+    5.569
+   ],
+   "started_by_run": [
+    "2026-10-10T11:15:52",
+    "2026-10-10T12:56:15",
+    "2026-10-10T14:36:56"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:15:57",
+    "2026-10-10T12:56:21",
+    "2026-10-10T14:37:01"
+   ],
+   "load1_start_by_run": [
+    0.93,
+    1.29,
+    0.96
+   ],
+   "load1_end_by_run": [
+    0.93,
+    2.35,
+    0.96
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-4": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.525,
+    5.624,
+    5.573
+   ],
+   "cpu_s_by_run": [
+    4.869,
+    4.597,
+    5.184
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.459,
+    5.561,
+    5.556
+   ],
+   "started_by_run": [
+    "2026-10-10T11:13:07",
+    "2026-10-10T12:53:32",
+    "2026-10-10T14:34:10"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:13:12",
+    "2026-10-10T12:53:38",
+    "2026-10-10T14:34:15"
+   ],
+   "load1_start_by_run": [
+    1.67,
+    0.94,
+    1.81
+   ],
+   "load1_end_by_run": [
+    1.62,
+    0.94,
+    2.13
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-5": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.874,
+    6.075,
+    6.125
+   ],
+   "cpu_s_by_run": [
+    5.825,
+    5.956,
+    6.157
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.829,
+    6.029,
+    6.088
+   ],
+   "started_by_run": [
+    "2026-10-10T11:13:13",
+    "2026-10-10T12:53:38",
+    "2026-10-10T14:34:16"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:13:19",
+    "2026-10-10T12:53:45",
+    "2026-10-10T14:34:22"
+   ],
+   "load1_start_by_run": [
+    1.62,
+    0.94,
+    2.13
+   ],
+   "load1_end_by_run": [
+    1.65,
+    0.87,
+    2.04
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-6": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.624,
+    5.273,
+    5.625
+   ],
+   "cpu_s_by_run": [
+    4.715,
+    5.099,
+    5.145
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.562,
+    5.254,
+    5.577
+   ],
+   "started_by_run": [
+    "2026-10-10T11:13:20",
+    "2026-10-10T12:53:45",
+    "2026-10-10T14:34:23"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:13:25",
+    "2026-10-10T12:53:51",
+    "2026-10-10T14:34:28"
+   ],
+   "load1_start_by_run": [
+    1.65,
+    0.87,
+    2.04
+   ],
+   "load1_end_by_run": [
+    1.59,
+    0.81,
+    2.04
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-7": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.424,
+    5.323,
+    5.624
+   ],
+   "cpu_s_by_run": [
+    4.947,
+    5.09,
+    5.203
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.406,
+    5.267,
+    5.57
+   ],
+   "started_by_run": [
+    "2026-10-10T11:13:26",
+    "2026-10-10T12:53:51",
+    "2026-10-10T14:34:29"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:13:32",
+    "2026-10-10T12:53:57",
+    "2026-10-10T14:34:34"
+   ],
+   "load1_start_by_run": [
+    1.55,
+    0.81,
+    2.04
+   ],
+   "load1_end_by_run": [
+    1.5,
+    0.74,
+    1.87
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-8": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    5.373,
+    5.425,
+    5.574
+   ],
+   "cpu_s_by_run": [
+    4.665,
+    4.737,
+    5.178
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    5.306,
+    5.365,
+    5.515
+   ],
+   "started_by_run": [
+    "2026-10-10T11:13:32",
+    "2026-10-10T12:53:57",
+    "2026-10-10T14:34:35"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:13:38",
+    "2026-10-10T12:54:03",
+    "2026-10-10T14:34:41"
+   ],
+   "load1_start_by_run": [
+    1.5,
+    0.74,
+    1.87
+   ],
+   "load1_end_by_run": [
+    1.38,
+    0.76,
+    2.03
+   ],
+   "ran_in_beside_window_of_runs": []
+  },
+  "synth-L2-9": {
+   "group": "synthetic",
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "T2_mean": 1.0,
+   "T2_spread": 0.0,
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_flips": false,
+   "noisy": false,
+   "censored_runs": [],
+   "errors": [],
+   "T0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ],
+   "T3_by_run": [
+    0,
+    0,
+    0
+   ],
+   "runtime_s_by_run": [
+    6.076,
+    6.125,
+    6.125
+   ],
+   "cpu_s_by_run": [
+    6.286,
+    6.396,
+    6.377
+   ],
+   "capped_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "capped_error_types_by_run": [
+    [],
+    [],
+    []
+   ],
+   "wall_s_by_run": [
+    6.012,
+    6.083,
+    6.073
+   ],
+   "started_by_run": [
+    "2026-10-10T11:13:38",
+    "2026-10-10T12:54:03",
+    "2026-10-10T14:34:41"
+   ],
+   "finished_by_run": [
+    "2026-10-10T11:13:44",
+    "2026-10-10T12:54:10",
+    "2026-10-10T14:34:48"
+   ],
+   "load1_start_by_run": [
+    1.38,
+    0.76,
+    2.03
+   ],
+   "load1_end_by_run": [
+    1.83,
+    0.7,
+    1.95
+   ],
+   "ran_in_beside_window_of_runs": []
+  }
+ },
+ "job": "e6-aa-j1-20261010-094152 (the routing of every row scored again) and e7-fresh-j1-20261011-083340 (the 2 fresh boards of dev-v2)",
+ "error_rows_and_T0_failures": [],
+ "stop_before_step_3": false,
+ "beside": [
+  {
+   "run": 1,
+   "from": "2026-10-10T10:08:00",
+   "to": "2026-10-10T10:41:41",
+   "routing": true,
+   "what": "routing by two cycle steps: the builder about 10:08 to 10:28:20 (9 boards, one at a time), then the Referee 10:30:54 to 10:41:41 (pcb-6wn step 1: 36 board runs, jobs 4, highest 1-minute load 6.4 on the whole machine)",
+   "source": "bd notes on pcb-npg (Referee c20261010-092044 and later; lead PLAN c20261010-160200)",
+   "cpus": "8-15,24-31",
+   "boards_in_window": [],
+   "mean_T2_by_run": [
+    null,
+    null,
+    null
+   ],
+   "clean_by_run": [
+    0,
+    0,
+    0
+   ],
+   "wall_s_by_run": [
+    0,
+    0,
+    0
+   ],
+   "cpu_s_by_run": [
+    0,
+    0,
+    0
+   ],
+   "boards_where_this_run_differs_from_another": [],
+   "boards_where_this_run_alone_differs": [],
+   "boards_where_each_run_alone_differs_count": [
+    0,
+    0,
+    0
+   ],
+   "noisy_in_window": 0,
+   "noisy_outside_window": 0,
+   "boards_outside_window": 97
+  },
+  {
+   "run": 2,
+   "from": "2026-10-10T12:38:00",
+   "to": "2026-10-10T12:49:25",
+   "routing": false,
+   "what": "no routing: the Referee's grid packer on the 35 place-v1 boards twice, KiCad DRC on 27 boards, and pytest eval 12:46:35 to 12:49:25 (pcb-n03 step 2c-2a)",
+   "source": "bd note on pcb-npg (Referee c20261010-122653)",
+   "cpus": "8-15,24-31",
+   "boards_in_window": [
+    "synth-L0-1",
+    "synth-L0-10",
+    "synth-L0-11",
+    "synth-L0-12",
+    "synth-L0-13",
+    "synth-L0-14",
+    "synth-L0-15",
+    "synth-L0-16",
+    "synth-L0-17",
+    "synth-L0-18",
+    "synth-L0-19",
+    "synth-L0-2",
+    "synth-L0-20",
+    "synth-L0-21",
+    "synth-L0-22",
+    "synth-L0-23",
+    "synth-L0-24",
+    "synth-L0-25",
+    "synth-L0-26",
+    "synth-L0-27",
+    "synth-L0-3",
+    "synth-L0-4",
+    "synth-L0-5",
+    "synth-L0-6",
+    "synth-L0-7",
+    "synth-L0-8",
+    "synth-L0-9"
+   ],
+   "mean_T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "clean_by_run": [
+    27,
+    27,
+    27
+   ],
+   "wall_s_by_run": [
+    150.563,
+    151.802,
+    153.559
+   ],
+   "cpu_s_by_run": [
+    152.418,
+    151.072,
+    153.113
+   ],
+   "boards_where_this_run_differs_from_another": [],
+   "boards_where_this_run_alone_differs": [],
+   "boards_where_each_run_alone_differs_count": [
+    0,
+    0,
+    0
+   ],
+   "noisy_in_window": 0,
+   "noisy_outside_window": 0,
+   "boards_outside_window": 70
+  },
+  {
+   "run": 3,
+   "from": "2026-10-10T13:39:53",
+   "to": "2026-10-10T13:50:53",
+   "routing": false,
+   "what": "no cycle step ran beside run 3. runs/state/load.tsv (first line 13:06:53, so run 3 only) has the other CPUs at 1 to 3 percent busy but for its line of 13:50:53: CPU 11 at 8 percent and CPU 27 at 22 percent over the 11 minutes before it; cause not checked",
+   "source": "runs/state/load.tsv lines 13:39:53 and 13:50:53; lead REVIEW c20261010-144258",
+   "cpus": "8-15,24-31",
+   "boards_in_window": [],
+   "mean_T2_by_run": [
+    null,
+    null,
+    null
+   ],
+   "clean_by_run": [
+    0,
+    0,
+    0
+   ],
+   "wall_s_by_run": [
+    0,
+    0,
+    0
+   ],
+   "cpu_s_by_run": [
+    0,
+    0,
+    0
+   ],
+   "boards_where_this_run_differs_from_another": [],
+   "boards_where_this_run_alone_differs": [],
+   "boards_where_each_run_alone_differs_count": [
+    0,
+    0,
+    0
+   ],
+   "noisy_in_window": 0,
+   "noisy_outside_window": 0,
+   "boards_outside_window": 97
+  }
+ ]
+}

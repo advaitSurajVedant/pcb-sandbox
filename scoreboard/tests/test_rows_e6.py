@@ -81,7 +81,17 @@ def test_bar_names_the_known_scorer_defect_and_the_load_window():
     assert "aa2 stays" in c["notes"][1] and load(rows_e6.champ_file("dev-v1"))["notes"] == []
     b = next(b for b in c["boards"] if "prog-cc" in b["board"])
     assert b["T2_by_run"] == [0.984848] * 3 and b["T3_by_run"] == [2, 2, 2] and b["clean_runs"] == 0
-    assert load("scoreboard/champions.json")["suites"]["dev-v2"]["bar_notes"] == c["notes"]
+    assert e6_block()["suites"]["dev-v2"]["bar_notes"] == c["notes"]
+
+
+def e6_block():
+    """The e6 block of scoreboard/champions.json: the live block until the e7 block was published (pcb-cead,
+    scoreboard/tools/rows_e7.py), under "previous" since then. Its content must not change with the move."""
+    ch = load("scoreboard/champions.json")
+    while ch and ch.get("evaluator") != "e6":
+        ch = ch.get("previous")
+    assert ch, "scoreboard/champions.json holds no e6 block"
+    return ch
 
 
 @pytest.mark.parametrize("label", LABELS)
@@ -122,10 +132,11 @@ def test_the_e5_error_row_is_scored_under_e6():
 
 
 def test_champions_json_points_at_the_e6_rows():
-    ch = load("scoreboard/champions.json")
+    ch = e6_block()
     assert ch["evaluator"] == "e6" and ch["release_commit"].startswith(rows_e6.RELEASE_COMMIT)
     assert ch["previous"]["evaluator"] == "e5" and ch["previous"]["previous"]["evaluator"] == "e3"
-    assert ch["suites"]["smoke-v1"]["champion_evaluator"] == "e3" and "smoke-v1 is not touched" in ch["note"]
+    assert load("scoreboard/champions.json")["suites"]["smoke-v1"]["champion_evaluator"] == "e3"
+    assert "smoke-v1 is not touched" in ch["note"]
     assert "promote-fr-keepout-v21" in ch["decided_by"] and "pcb-npg" in ch["decided_by"]
     v21 = load(rows_e6.V21_E5_REPORT)
     assert v21["hidden_test"] == rows_e6.HIDDEN_TEST and v21["line_gain"]["verdict"] == "yes"
@@ -155,6 +166,6 @@ def test_stored_runs_still_match_when_present():
     if not all((ROOT / "runs/eval" / rid / "dev-v2/summary.json").exists() for rid in rows_e6.CH_RUNS):
         pytest.skip("runs/eval A/A runs are not on this machine")
     for label in LABELS:
-        cs = load("scoreboard/champions.json")["suites"][label]
+        cs = e6_block()["suites"][label]
         for p, s in zip(cs["champion_runs"], cs["champion_runs_sha256"]):
             assert hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == s

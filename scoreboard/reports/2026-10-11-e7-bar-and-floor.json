@@ -1,0 +1,620 @@
+{
+ "task": "pcb-cead",
+ "release": "e7",
+ "release_commit": "fdd5eef",
+ "champion": "fr-keepout@v21",
+ "what": "floors, bar and reference rows under e7; no verdict, no hidden-test run",
+ "says": [
+  "Composed runs stand in for the 3 A/A runs by letter A of the pad-model request (comms/rfc/2026-10-11-pad-model-drill-offset.md, accepted 2026-10-11): composed run N = the rows of fresh run N on pcbench__prog-cc-100mA_prog-cc-100mA and pcbench__badge2016_Badge_init + on each of the other 54 dev-v2 boards the row of stored run fr-keepout@v21-e6-aaN scored again under e7; on dev-v1 all 97 rows are stored rows scored again. N was written down before the fresh job was launched (runs/referee/e7-fresh/numbering.json).",
+  "eval/baselines/publish.status calls the 2-board fresh runs \"informational (canary gate skipped or board subset)\": no fresh run is a suite run by itself; only the composed runs are read here.",
+  "On 54 of dev-v2's 56 boards and on all 97 dev-v1 boards the e7 floor is e6's routing scored again (no new routes); only 2 dev-v2 boards have fresh routes. The spread of a board scored again is the spread of the same three routed boards as under e6, read by the e7 scorer.",
+  "E0 is met for the tier vector only: the re-score keeps each board's whole tier vector (tiers-full.json) and not KiCad's DRC JSON (pcb-37dp)."
+ ],
+ "checks_replaced": [
+  "Job record of the run (status done, rc 0, router commit): a composed run has no job. Replaced by the records of the stored routing run and of the fresh run (both done, rc 0, router f5d8428, nothing censored; checked by compose_e7.py, carried in runs/referee/e7-step3/composed-record.json). Wall time, CPU time and load of a run are the stored routing run's.",
+  "compare.aggregate of the rows = the run's stored summary aggregate: a composed summary's aggregate is computed by compose_e7.py from the same rows, so here the check cannot fail. Replaced, per row scored again, by its table.json row (exit 0, evaluator e7, cap 200, the three sha_ok flags true), the child's input and routed sha256 equal to the stored row's, and the child's tier vector equal to tiers-full.json on T0 to T5, clean_pass and flags; per fresh row by the fresh run's own results.jsonl row (evaluator e7, the stored row's input).",
+  "eval_commit of each run = the release commit: the composed summary carries the fresh run's eval_commit. For the rows scored again it is replaced by the re-score table's head: eval/ there differs from fdd5eef in eval/RELEASES only and git status of eval/ was empty.",
+  "Canary gate of the run: the composed summary carries the gate of fresh run N (the e7 scorer's gate); a re-score runs no gate of its own.",
+  "cpu.json per board: not replaced. Each composed board folder links to the folder of the routing run that made the board, so CPU time, wall time, start, end and load are the routing's own (2026-10-10 for a row scored again, 2026-10-11 for a fresh row).",
+  "Reference rows, 'only a row that was an error row under e5 may differ from its e5 row': an e6 fact (e6 changed the prune cap only). Under e7 the pad model may move any board with an offset pad, so the rows that differ from their e6 row are listed in section 'e6 to e7' and are not a stop."
+ ],
+ "suites": {
+  "dev-v2": {
+   "floors": {
+    "real": 0.005145
+   },
+   "noise_groups": {
+    "real": {
+     "n_boards": 56,
+     "n_boards_spread_unknown": 0,
+     "noisy_boards": [
+      "pcbench__4_digit_hex_display_4_digit_display",
+      "pcbench__NRC2016_usb_sio",
+      "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+      "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+      "pcbench__ThinkerShield_ThinkerShield",
+      "pcbench__cat-trainer_teensy_base_pcb",
+      "pcbench__deskbot_breakout",
+      "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+      "pcbench__karabas-nano_karabas-nano-revB",
+      "pcbench__kitspace_120-channel-test-board",
+      "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+      "pcbench__kitspace_dropbot-front-panel",
+      "pcbench__srambo_1_srambo_1",
+      "pcbench__wavegen_waveform-generator"
+     ],
+     "clean_flip_boards": [
+      "pcbench__cat-trainer_teensy_base_pcb",
+      "pcbench__deskbot_breakout",
+      "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+     ],
+     "censored_boards": [],
+     "run_means_T2": [
+      0.952637,
+      0.949924,
+      0.951134
+     ],
+     "run_clean_counts": [
+      16,
+      18,
+      18
+     ],
+     "run_means_over_boards": 56,
+     "mean_T2_all_runs": 0.951232,
+     "se_diff": 0.002058,
+     "se_diff_run_means": 0.001922,
+     "noise_floor": 0.005145,
+     "informational_se_one_run_vs_mean_of_runs": 0.00168,
+     "informational_se_diff_if_top_board_had_no_spread": 0.001574,
+     "max_board_spread": 0.052517,
+     "top_variance_boards": [
+      {
+       "board": "pcbench__NRC2016_usb_sio",
+       "spread": 0.052517,
+       "share_of_variance": 0.415297
+      },
+      {
+       "board": "pcbench__kitspace_dropbot-front-panel",
+       "spread": 0.045325,
+       "share_of_variance": 0.309337
+      },
+      {
+       "board": "pcbench__wavegen_waveform-generator",
+       "spread": 0.031388,
+       "share_of_variance": 0.148346
+      },
+      {
+       "board": "pcbench__deskbot_breakout",
+       "spread": 0.016981,
+       "share_of_variance": 0.043419
+      },
+      {
+       "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+       "spread": 0.012284,
+       "share_of_variance": 0.022722
+      }
+     ]
+    }
+   },
+   "champion_groups": {
+    "real": {
+     "n_boards": 56,
+     "mean_T2": 0.951232,
+     "run_means_T2": [
+      0.952637,
+      0.949924,
+      0.951134
+     ],
+     "mean_of_run_means_T2": 0.951232,
+     "clean_by_run": [
+      16,
+      18,
+      18
+     ],
+     "clean_in_all_runs": 16,
+     "clean_in_some_runs": 3,
+     "clean_in_no_run": 37,
+     "T0_failures": 0,
+     "T0_failures_by_run": [
+      0,
+      0,
+      0
+     ],
+     "T1_shorts_total_worst": 0,
+     "T1_total_by_run": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean_T3_by_run": [
+      22.892857,
+      23.660714,
+      23.285714
+     ],
+     "censored_boards": [],
+     "error_boards": [],
+     "boards_at_or_over_budget_by_run": [
+      [],
+      [],
+      []
+     ],
+     "drc_capped_boards": [
+      "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+      "pcbench__Aleste-520EX_aleste",
+      "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+      "pcbench__NRC2016_usb_sio",
+      "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+      "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+      "pcbench__badge2016_Badge_init",
+      "pcbench__f.60_keyboard",
+      "pcbench__karabas-nano_karabas-nano-revB",
+      "pcbench__kitspace_120-channel-test-board",
+      "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+      "pcbench__kitspace_dropbot-front-panel",
+      "pcbench__ponchoeduciaaiot_ponchoeduciaaiot"
+     ],
+     "t3_lower_bound_boards": [
+      "pcbench__badge2016_Badge_init",
+      "pcbench__karabas-nano_karabas-nano-revB"
+     ]
+    }
+   },
+   "reference_groups": {
+    "real": {
+     "n_boards": 56,
+     "scored_boards": 56,
+     "mean_T2": 0.889175,
+     "clean": 10,
+     "T0_failures": [],
+     "T1_shorts_total": 15,
+     "boards_with_shorts": [
+      "pcbench__Aleste-520EX_aleste",
+      "pcbench__tiny-8088_Computer"
+     ],
+     "T1_unmeasured": [],
+     "mean_T3": 65.589286,
+     "T3_unmeasured": 0,
+     "censored_boards": [],
+     "errors": {},
+     "boards_at_or_over_budget": [],
+     "drc_capped_boards": [
+      "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+      "pcbench__Aleste-520EX_aleste",
+      "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+      "pcbench__NRC2016_usb_sio",
+      "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+      "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+      "pcbench__badge2016_Badge_init",
+      "pcbench__f.60_keyboard",
+      "pcbench__karabas-nano_karabas-nano-revB",
+      "pcbench__kitspace_120-channel-test-board",
+      "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+      "pcbench__kitspace_dropbot-front-panel",
+      "pcbench__ponchoeduciaaiot_ponchoeduciaaiot"
+     ],
+     "t3_lower_bound_boards": [
+      "pcbench__badge2016_Badge_init",
+      "pcbench__karabas-nano_karabas-nano-revB",
+      "pcbench__kitspace_120-channel-test-board",
+      "pcbench__kitspace_dropbot-front-panel"
+     ]
+    }
+   },
+   "ahead": {
+    "rule": "reference T2 - champion T2 (mean of 3) > max(0.03, 3 x the champion's spread on the board)",
+    "ahead": [
+     {
+      "board": "pcbench__kitspace_PSLab",
+      "group": "real",
+      "reference_T2": 0.882006,
+      "champion_T2": 0.749263,
+      "diff": 0.132743,
+      "threshold": 0.03,
+      "champion_spread": 0.0,
+      "reference_T0_ok": true,
+      "reference_T1": 0,
+      "champion_T1": 0,
+      "reference_clean": false,
+      "champion_clean_runs": 0,
+      "legal_order_ok": true
+     }
+    ],
+    "champion_ahead_by_the_same_rule": 22
+   },
+   "reference_rescore": {
+    "tool": "runs/referee/e7-rescore/run_call.py <label> (scoreboard/tools/tiers_rescore.py --pairs ... --expect-evaluator e7 --expect-cap 200)",
+    "tables": [
+     "runs/referee/e7-rescore/out/freerouting-2.4.1-e5-aa1-dev-v2/table.json"
+    ],
+    "head": [
+     "6d5eb19bb4e0af442af879e36b266130de9fa9b1"
+    ],
+    "evaluator": "e7",
+    "prune_cap": 200,
+    "from_results": "scoreboard/baselines/freerouting-2.4.1-e5-dev-v2.json",
+    "from_run": "runs/eval/freerouting-2.4.1-e5-aa1/dev-v2/summary.json",
+    "from_run_summary_sha256": "188088bbf4628f4758017fd272d89f50c10a2bd869db33d584d5295bd1e4e139",
+    "routed_under": {
+     "evaluator": "e5",
+     "eval_commit": "55827e7c5a1ec6ad484924bf3d3d7446adfb963f"
+    },
+    "rows": 56,
+    "rows_equal_to_the_e5_row": 55,
+    "rows_changed": [
+     "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4"
+    ],
+    "rows_that_differ_from_the_e6_row": [],
+    "wall_s": 178.9
+   },
+   "e6_to_e7": {
+    "named_by_the_request": [
+     "pcbench__prog-cc-100mA_prog-cc-100mA",
+     "pcbench__badge2016_Badge_init"
+    ],
+    "compared": "the stored routed board under e6 (its stored row) and under e7 (scored again), on T0_integrity_ok, T1_shorts, T2_legal_completion, T3_drc_errors, T4_constraint_violations, T5_wl_ratio, T5_vias, clean_pass, flags",
+    "runs": [
+     {
+      "run": 1,
+      "stored_run": "fr-keepout@v21-e6-aa1",
+      "rows": 56,
+      "rows_that_differ": 1,
+      "boards": [
+       {
+        "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+        "keys": [
+         "T2_legal_completion",
+         "T3_drc_errors",
+         "clean_pass",
+         "flags"
+        ],
+        "e6": {
+         "T2_legal_completion": 0.9848484848484849,
+         "T3_drc_errors": 2,
+         "clean_pass": false,
+         "flags": [
+          "T2",
+          "T3"
+         ]
+        },
+        "e7": {
+         "T2_legal_completion": 1.0,
+         "T3_drc_errors": 0,
+         "clean_pass": true,
+         "flags": []
+        }
+       }
+      ],
+      "not_named_by_the_request": []
+     },
+     {
+      "run": 2,
+      "stored_run": "fr-keepout@v21-e6-aa2",
+      "rows": 56,
+      "rows_that_differ": 1,
+      "boards": [
+       {
+        "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+        "keys": [
+         "T2_legal_completion",
+         "T3_drc_errors",
+         "clean_pass",
+         "flags"
+        ],
+        "e6": {
+         "T2_legal_completion": 0.9848484848484849,
+         "T3_drc_errors": 2,
+         "clean_pass": false,
+         "flags": [
+          "T2",
+          "T3"
+         ]
+        },
+        "e7": {
+         "T2_legal_completion": 1.0,
+         "T3_drc_errors": 0,
+         "clean_pass": true,
+         "flags": []
+        }
+       }
+      ],
+      "not_named_by_the_request": []
+     },
+     {
+      "run": 3,
+      "stored_run": "fr-keepout@v21-e6-aa3",
+      "rows": 56,
+      "rows_that_differ": 1,
+      "boards": [
+       {
+        "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+        "keys": [
+         "T2_legal_completion",
+         "T3_drc_errors",
+         "clean_pass",
+         "flags"
+        ],
+        "e6": {
+         "T2_legal_completion": 0.9848484848484849,
+         "T3_drc_errors": 2,
+         "clean_pass": false,
+         "flags": [
+          "T2",
+          "T3"
+         ]
+        },
+        "e7": {
+         "T2_legal_completion": 1.0,
+         "T3_drc_errors": 0,
+         "clean_pass": true,
+         "flags": []
+        }
+       }
+      ],
+      "not_named_by_the_request": []
+     }
+    ],
+    "note": "on dev-v2 the bar takes fresh routes on the 2 named boards; the stored boards of those 2 scored again are shown here as a check beside and are not bar rows"
+   },
+   "files": [
+    "scoreboard/baselines/fr-keepout-v21-e7-dev-v2.json",
+    "scoreboard/baselines/freerouting-2.4.1-e7-dev-v2.json",
+    "scoreboard/noise/e7-dev-v2.json"
+   ]
+  },
+  "dev-v1": {
+   "floors": {
+    "real": 0.005,
+    "synthetic": 0.005
+   },
+   "noise_groups": {
+    "real": {
+     "n_boards": 7,
+     "n_boards_spread_unknown": 0,
+     "noisy_boards": [],
+     "clean_flip_boards": [],
+     "censored_boards": [],
+     "run_means_T2": [
+      0.982871,
+      0.982871,
+      0.982871
+     ],
+     "run_clean_counts": [
+      6,
+      6,
+      6
+     ],
+     "run_means_over_boards": 7,
+     "mean_T2_all_runs": 0.982871,
+     "se_diff": 0.0,
+     "se_diff_run_means": 0.0,
+     "noise_floor": 0.005,
+     "informational_se_one_run_vs_mean_of_runs": 0.0,
+     "informational_se_diff_if_top_board_had_no_spread": 0.0,
+     "max_board_spread": 0.0,
+     "top_variance_boards": []
+    },
+    "synthetic": {
+     "n_boards": 90,
+     "n_boards_spread_unknown": 0,
+     "noisy_boards": [],
+     "clean_flip_boards": [],
+     "censored_boards": [],
+     "run_means_T2": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "run_clean_counts": [
+      90,
+      90,
+      90
+     ],
+     "run_means_over_boards": 90,
+     "mean_T2_all_runs": 1.0,
+     "se_diff": 0.0,
+     "se_diff_run_means": 0.0,
+     "noise_floor": 0.005,
+     "informational_se_one_run_vs_mean_of_runs": 0.0,
+     "informational_se_diff_if_top_board_had_no_spread": 0.0,
+     "max_board_spread": 0.0,
+     "top_variance_boards": []
+    }
+   },
+   "champion_groups": {
+    "real": {
+     "n_boards": 7,
+     "mean_T2": 0.982871,
+     "run_means_T2": [
+      0.982871,
+      0.982871,
+      0.982871
+     ],
+     "mean_of_run_means_T2": 0.982871,
+     "clean_by_run": [
+      6,
+      6,
+      6
+     ],
+     "clean_in_all_runs": 6,
+     "clean_in_some_runs": 0,
+     "clean_in_no_run": 1,
+     "T0_failures": 0,
+     "T0_failures_by_run": [
+      0,
+      0,
+      0
+     ],
+     "T1_shorts_total_worst": 0,
+     "T1_total_by_run": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean_T3_by_run": [
+      0.142857,
+      0.142857,
+      0.142857
+     ],
+     "censored_boards": [],
+     "error_boards": [],
+     "boards_at_or_over_budget_by_run": [
+      [],
+      [],
+      []
+     ],
+     "drc_capped_boards": [
+      "LibreSolar__bms-c1__bms-c1__6e9938"
+     ],
+     "t3_lower_bound_boards": []
+    },
+    "synthetic": {
+     "n_boards": 90,
+     "mean_T2": 1.0,
+     "run_means_T2": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mean_of_run_means_T2": 1.0,
+     "clean_by_run": [
+      90,
+      90,
+      90
+     ],
+     "clean_in_all_runs": 90,
+     "clean_in_some_runs": 0,
+     "clean_in_no_run": 0,
+     "T0_failures": 0,
+     "T0_failures_by_run": [
+      0,
+      0,
+      0
+     ],
+     "T1_shorts_total_worst": 0,
+     "T1_total_by_run": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean_T3_by_run": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "censored_boards": [],
+     "error_boards": [],
+     "boards_at_or_over_budget_by_run": [
+      [],
+      [],
+      []
+     ],
+     "drc_capped_boards": [],
+     "t3_lower_bound_boards": []
+    }
+   },
+   "reference_groups": {
+    "real": {
+     "n_boards": 7,
+     "scored_boards": 7,
+     "mean_T2": 0.899486,
+     "clean": 4,
+     "T0_failures": [],
+     "T1_shorts_total": 0,
+     "boards_with_shorts": [],
+     "T1_unmeasured": [],
+     "mean_T3": 12.857143,
+     "T3_unmeasured": 0,
+     "censored_boards": [],
+     "errors": {},
+     "boards_at_or_over_budget": [],
+     "drc_capped_boards": [
+      "LibreSolar__bms-c1__bms-c1__6e9938"
+     ],
+     "t3_lower_bound_boards": []
+    },
+    "synthetic": {
+     "n_boards": 90,
+     "scored_boards": 90,
+     "mean_T2": 0.989808,
+     "clean": 83,
+     "T0_failures": [],
+     "T1_shorts_total": 0,
+     "boards_with_shorts": [],
+     "T1_unmeasured": [],
+     "mean_T3": 0.311111,
+     "T3_unmeasured": 0,
+     "censored_boards": [],
+     "errors": {},
+     "boards_at_or_over_budget": [],
+     "drc_capped_boards": [],
+     "t3_lower_bound_boards": []
+    }
+   },
+   "ahead": {
+    "rule": "reference T2 - champion T2 (mean of 3) > max(0.03, 3 x the champion's spread on the board)",
+    "ahead": [],
+    "champion_ahead_by_the_same_rule": 10
+   },
+   "reference_rescore": {
+    "tool": "runs/referee/e7-rescore/run_call.py <label> (scoreboard/tools/tiers_rescore.py --pairs ... --expect-evaluator e7 --expect-cap 200)",
+    "tables": [
+     "runs/referee/e7-rescore/out/freerouting-2.4.1-e5-aa1-dev-part1of2/table.json",
+     "runs/referee/e7-rescore/out/freerouting-2.4.1-e5-aa1-dev-part2of2/table.json"
+    ],
+    "head": [
+     "6d5eb19bb4e0af442af879e36b266130de9fa9b1"
+    ],
+    "evaluator": "e7",
+    "prune_cap": 200,
+    "from_results": "scoreboard/baselines/freerouting-2.4.1-e5-dev-v1.json",
+    "from_run": "runs/eval/freerouting-2.4.1-e5-aa1/dev/summary.json",
+    "from_run_summary_sha256": "531ce56a673efe9ee1c2c982d355cb73cd7fde4ba77126626919004d06f7ac27",
+    "routed_under": {
+     "evaluator": "e5",
+     "eval_commit": "55827e7c5a1ec6ad484924bf3d3d7446adfb963f"
+    },
+    "rows": 97,
+    "rows_equal_to_the_e5_row": 97,
+    "rows_changed": [],
+    "rows_that_differ_from_the_e6_row": [],
+    "wall_s": 29.9
+   },
+   "e6_to_e7": {
+    "named_by_the_request": [],
+    "compared": "the stored routed board under e6 (its stored row) and under e7 (scored again), on T0_integrity_ok, T1_shorts, T2_legal_completion, T3_drc_errors, T4_constraint_violations, T5_wl_ratio, T5_vias, clean_pass, flags",
+    "runs": [
+     {
+      "run": 1,
+      "stored_run": "fr-keepout@v21-e6-aa1",
+      "rows": 97,
+      "rows_that_differ": 0,
+      "boards": [],
+      "not_named_by_the_request": []
+     },
+     {
+      "run": 2,
+      "stored_run": "fr-keepout@v21-e6-aa2",
+      "rows": 97,
+      "rows_that_differ": 0,
+      "boards": [],
+      "not_named_by_the_request": []
+     },
+     {
+      "run": 3,
+      "stored_run": "fr-keepout@v21-e6-aa3",
+      "rows": 97,
+      "rows_that_differ": 0,
+      "boards": [],
+      "not_named_by_the_request": []
+     }
+    ],
+    "note": "no board of this suite has an offset pad (the request's test b)"
+   },
+   "files": [
+    "scoreboard/baselines/fr-keepout-v21-e7-dev-v1.json",
+    "scoreboard/baselines/freerouting-2.4.1-e7-dev-v1.json",
+    "scoreboard/noise/e7-dev-v1.json"
+   ]
+  }
+ }
+}
