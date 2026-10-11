@@ -20,6 +20,7 @@ import signal
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,7 +29,10 @@ VALUE_EST_S = 20.0       # value() of a state, until measured
 PLACER_BUDGET_S = 300.0
 # placer settings, fixed before the table: (name, --spread). State 0 is the registered one (channel 1, spread 2).
 STATE0 = ("v4-spread2", 2.0)
-SETTINGS = [("spread0", 0.0), ("spread3", 3.0), ("spread1", 1.0)]  # at most 3 trials: 4 settings in all
+# trials after state 0: (name, --spread, extra placer flags). "icm4" is the first place move (pcb-bq5 step 1d): routed
+# at the same time as state 0 (--pair 1). spread0 and spread3 run only if neither of the two is complete.
+ICM4 = ("icm4", 2.0, ("--ic-margin", "4"))
+SETTINGS = [ICM4, ("spread0", 0.0, ()), ("spread3", 3.0, ())]  # 3 trials: 4 settings in all
 CHANNEL = 1.0
 # copy of eval.e2e.INNER_ROUTER (a test compares them)
 INNER_ROUTER = {
@@ -66,9 +70,10 @@ def _run(cmd, cwd, limit_s: float, log: Path) -> tuple[str, float]:
     return st, time.monotonic() - t0
 
 
-def place_with(inp: Path, fixed: Path, out: Path, spread: float, log: Path, limit_s: float = PLACER_BUDGET_S) -> bool:
+def place_with(inp: Path, fixed: Path, out: Path, spread: float, log: Path, limit_s: float = PLACER_BUDGET_S,
+               extra=()) -> bool:
     cmd = [sys.executable, "-m", "router.place.placer", str(inp), str(fixed), str(out),
-           "--budget-s", f"{PLACER_BUDGET_S:g}", "--channel", f"{CHANNEL:g}", "--spread", f"{spread:g}"]
+           "--budget-s", f"{PLACER_BUDGET_S:g}", "--channel", f"{CHANNEL:g}", "--spread", f"{spread:g}", *extra]
     st, _ = _run(cmd, ROOT, max(1.0, min(PLACER_BUDGET_S, limit_s)), log)
     return st == "ok" and out.is_file()
 
@@ -108,7 +113,26 @@ def _copy(src: Path, dst: Path) -> None:
         shutil.copyfile(pro, Path(dst).with_suffix(".kicad_pro"))
 
 
-def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn=None, place_fn=None) -> dict:
+def p0_ok(inp: Path, placed: Path, fixed: Path) -> bool:
+    """P0 of a placement by eval.placement (about 0.5 s)."""
+    try:
+        r = subprocess.run([sys.executable, "-m", "eval.placement", str(inp), str(placed), str(fixed)], cwd=ROOT,
+                           capture_output=True, text=True, timeout=120)
+        return bool(json.loads(r.stdout.strip().splitlines()[-1]).get("P0_ok"))
+    except Exception:
+        return False
+
+
+def _complete(v) -> bool:
+    return v is not None and tuple(v) == (0, 0, 0)
+
+
+def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn=None, place_fn=None,
+           pair: bool = True, p0_fn=None) -> dict:
+    """State 0 and trial icm4: placed first, then (pair) routed at the same time, each killed at the time left.
+    State 0 complete -> state 0 is returned and nothing else starts. Else the better value wins, a tie returns state 0,
+    a killed or failed routing has no value. If neither is complete and time is left, spread0 and spread3 follow one
+    after the other. pair=False: state 0, icm4, spread0, spread3 one after the other (comparison)."""
     t0 = time.monotonic()
     inp, fixed, out = Path(inp).resolve(), Path(fixed).resolve(), Path(out).resolve()
     wd = Path(work).resolve() if work else out.parent / (out.stem + ".ps-work")
@@ -117,60 +141,117 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
     wd.mkdir(parents=True)
     end = t0 + budget_s - MARGIN_S
     place = place_fn or place_with
+    p0 = p0_fn or (lambda p: p0_ok(inp, p, fixed))
 
     def limit() -> float:   # kill limit of a placer call: min(300, seconds left until end), at least 1 s
         return max(1.0, min(PLACER_BUDGET_S, end - time.monotonic()))
-    log = {"router": "joint-search", "version": 2, "mode": "place", "budget_s": budget_s, "trials": []}
-    cands = []   # (name, path)
+
+    def rel() -> float:
+        return round(time.monotonic() - t0, 1)
+    log = {"router": "joint-search", "version": 2, "mode": "place", "pair": bool(pair), "budget_s": budget_s,
+           "trials": []}
     s0 = wd / "s0" / "placed.kicad_pcb"
     s0.parent.mkdir()
-    if not place(inp, fixed, s0, STATE0[1], wd / "s0" / "placer.log", limit()):
+    if not place(inp, fixed, s0, STATE0[1], wd / "s0" / "placer.log", limit(), ()):
         log["error"] = "state 0 failed"
         print(json.dumps(log))
         sys.exit(3)
     _copy(s0, out)           # a legal answer exists from now on
-    cands.append((STATE0[0], s0))
     seen = {sha(s0): STATE0[0]}
-    for name, sp in SETTINGS:
+    byname = {STATE0[0]: s0}
+    entries = {STATE0[0]: {"setting": STATE0[0], "sha256": sha(s0)}}
+    order = [STATE0[0]]      # trials in the log, in order
+
+    def make(name, sp, extra) -> bool:   # place a trial; False = it is not routed
         d = wd / name
         d.mkdir()
         p = d / "placed.kicad_pcb"
+        e = {"setting": name}
+        entries[name] = e
+        order.append(name)
         if time.monotonic() > end:
-            log["trials"].append({"setting": name, "status": "no time to place"})
-            continue
-        if not place(inp, fixed, p, sp, d / "placer.log", limit()):
-            log["trials"].append({"setting": name, "status": "placer failed"})
-            continue
+            e["status"] = "no time to place"
+            return False
+        if not place(inp, fixed, p, sp, d / "placer.log", limit(), extra):
+            e["status"] = "placer failed"
+            return False
         h = sha(p)
+        e["sha256"] = h
         if h in seen:
-            log["trials"].append({"setting": name, "status": "same placement as " + seen[h]})
-            continue
+            e["status"] = "same placement as " + seen[h]
+            return False
+        if not p0(p):
+            e["status"] = "P0 failed"
+            return False
         seen[h] = name
-        cands.append((name, p))
-    best_name, best_val = cands[0][0], None
+        byname[name] = p
+        return True
+
+    best_name, best_val = STATE0[0], None
     longest, vlongest = 0.0, VALUE_EST_S
-    s0_ok = False
-    for i, (name, p) in enumerate(cands):
-        left = end - time.monotonic()
-        if i > 0 and (not s0_ok or not trial_fits(left, longest, vlongest)):
-            log["trials"].append({"setting": name, "status": "no time" if s0_ok else "state 0 has no value"})
-            continue
-        r = route_value(p, wd / name, left, end, router_fn, value_fn)
+
+    def go(name) -> dict:   # route + value one placement (any thread)
+        start = rel()
+        r = route_value(byname[name], wd / name, max(1.0, end - time.monotonic()), end, router_fn, value_fn)
+        r.update(start_s=start, end_s=rel(), killed=(r["status"] == "timeout"))
+        return r
+
+    def record(name, r) -> None:
+        nonlocal longest, vlongest
         longest = max(longest, r["route_s"])
         if r["value_s"]:
             vlongest = max(vlongest, r["value_s"])
-        log["trials"].append({"setting": name, "status": r["status"], "route_s": r["route_s"],
-                              "value": r["value"], "value_s": r["value_s"]})
-        if i == 0:
-            s0_ok = r["value"] is not None
-            if s0_ok:
-                best_val = r["value"]
-                if tuple(best_val) == (0, 0, 0):
-                    break
+        entries[name].update(status=r["status"], route_s=r["route_s"], value=r["value"], value_s=r["value_s"],
+                             start_s=r["start_s"], end_s=r["end_s"], killed=r["killed"])
+
+    def consider(name, val) -> None:   # keep a trial only if strictly better than the best so far
+        nonlocal best_name, best_val
+        if better(val, best_val):
+            best_name, best_val = name, val
+            _copy(byname[name], out)
+
+    rest = list(SETTINGS)
+    first = [STATE0[0]]
+    if pair:
+        n, sp, ex = rest.pop(0)
+        if make(n, sp, ex):
+            first.append(n)
+        results = {}
+        if len(first) == 1:
+            results[STATE0[0]] = go(STATE0[0])
+        else:
+            with ThreadPoolExecutor(2) as pool:
+                futs = {nm: pool.submit(go, nm) for nm in first}
+                results = {nm: f.result() for nm, f in futs.items()}
+        for nm in first:
+            record(nm, results[nm])
+        v0 = results[STATE0[0]]["value"]
+        best_val = v0
+        for nm in first[1:]:
+            consider(nm, results[nm]["value"])
+        # a tie returns state 0: consider() keeps a trial only if strictly better than the best so far
+        if _complete(v0):
+            rest = []
+    else:
+        r0 = go(STATE0[0])
+        record(STATE0[0], r0)
+        best_val = r0["value"]
+        if _complete(best_val):
+            rest = []
+    for n, sp, ex in rest:
+        if _complete(best_val):
+            break
+        left = end - time.monotonic()
+        if not trial_fits(left, longest, vlongest):
+            order.append(n)
+            entries[n] = {"setting": n, "status": "no time"}
             continue
-        if better(r["value"], best_val):
-            best_name, best_val = name, r["value"]
-            _copy(p, out)
+        if not make(n, sp, ex):
+            continue
+        r = go(n)
+        record(n, r)
+        consider(n, r["value"])
+    log["trials"] = [entries[n] for n in order]
     log.update(returned=best_name, value=best_val, seconds=round(time.monotonic() - t0, 1), out_sha=sha(out))
     return log
 
@@ -182,8 +263,9 @@ def main(argv=None) -> int:
     ap.add_argument("out")
     ap.add_argument("--budget-s", type=float, default=300.0)
     ap.add_argument("--work", default=None)
+    ap.add_argument("--pair", type=int, default=1, help="1: state 0 and icm4 routed at the same time; 0: one by one")
     a = ap.parse_args(argv)
-    log = search(a.input, a.fixed, a.out, a.budget_s, a.work)
+    log = search(a.input, a.fixed, a.out, a.budget_s, a.work, pair=bool(a.pair))
     print(json.dumps(log))
     return 0
 

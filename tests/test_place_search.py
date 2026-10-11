@@ -1,6 +1,10 @@
-"""joint-search v2 place mode: value order, tie rule, time rule, pin copy. No routing."""
+"""joint-search v2 place mode: value order, tie rule, time rule, pair, pin copy. No routing (fakes)."""
+import time
+
 from eval import e2e
 from router.search import place_search as ps
+
+S0, ICM, SP0, SP3 = "placed-2.0", "placed-2.0+icm", "placed-0.0", "placed-3.0"
 
 
 def test_inner_router_copy_equals_pin():
@@ -23,17 +27,22 @@ def test_trial_fits():
     assert ps.trial_fits(100 + 20 + ps.MARGIN_S, 100, 20)
 
 
-def _fake(tmp_path, values):
+def _fake(tmp_path, values, sleep=0.0, killed=()):
     inp = tmp_path / "in.kicad_pcb"
     inp.write_text("in")
     fx = tmp_path / "fixed.json"
     fx.write_text("{}")
 
-    def place_fn(i, f, o, sp, lg, lim=300.0):
-        o.write_text("placed-%s" % sp)
+    def place_fn(i, f, o, sp, lg, lim=300.0, extra=()):
+        o.write_text("placed-%s" % sp + ("+icm" if extra else ""))
         return True
 
     def router_fn(placed, routed, limit):
+        txt = placed.read_text()
+        if sleep:
+            time.sleep(sleep)
+        if txt in killed:
+            return "timeout", 275.0
         routed.write_text("r")
         return "ok", 10.0
 
@@ -42,59 +51,99 @@ def _fake(tmp_path, values):
     return inp, fx, place_fn, router_fn, value_fn
 
 
-def test_best_returned_and_tie_stays_earlier(tmp_path):
-    vals = {"placed-2.0": (0, 2, 0), "placed-0.0": (0, 2, 0), "placed-3.0": (0, 1, 5), "placed-1.0": (0, 1, 5)}
-    inp, fx, pf, rf, vf = _fake(tmp_path, vals)
-    out = tmp_path / "o" / "out.kicad_pcb"
-    log = ps.search(inp, fx, out, 400, tmp_path / "w", rf, vf, pf)
-    assert log["returned"] == "spread3" and out.read_text() == "placed-3.0"   # spread1 ties spread3
-    vals2 = {k: (0, 2, 0) for k in vals}
-    inp, fx, pf, rf, vf = _fake(tmp_path, vals2)
-    log = ps.search(inp, fx, out, 400, tmp_path / "w2", rf, vf, pf)
-    assert log["returned"] == ps.STATE0[0] and out.read_text() == "placed-2.0"
+def _run(tmp_path, vals, name="o", budget=400, pair=True, **kw):
+    inp, fx, pf, rf, vf = _fake(tmp_path, vals, **kw)
+    out = tmp_path / name / "out.kicad_pcb"
+    log = ps.search(inp, fx, out, budget, tmp_path / ("w" + name), rf, vf, pf, pair=pair, p0_fn=lambda p: True)
+    return log, out
 
 
-def test_clean_state0_returns_at_once(tmp_path):
-    inp, fx, pf, rf, vf = _fake(tmp_path, {"placed-2.0": (0, 0, 0)})
-    out = tmp_path / "out.kicad_pcb"
-    log = ps.search(inp, fx, out, 400, tmp_path / "w", rf, vf, pf)
-    assert log["returned"] == ps.STATE0[0] and len([t for t in log["trials"] if "route_s" in t]) == 1
+def test_best_returned_and_tie_returns_state0(tmp_path):
+    vals = {S0: (0, 2, 0), ICM: (0, 2, 0), SP0: (0, 2, 0), SP3: (0, 1, 5)}
+    log, out = _run(tmp_path, vals)
+    assert log["returned"] == "spread3" and out.read_text() == SP3
+    vals = {k: (0, 2, 0) for k in vals}
+    log, out = _run(tmp_path, vals, "o2")
+    assert log["returned"] == ps.STATE0[0] and out.read_text() == S0
 
 
-def test_time_rule_no_trial_when_slow(tmp_path):
-    vals = {"placed-2.0": (0, 2, 0), "placed-0.0": (0, 0, 0), "placed-3.0": (0, 0, 0), "placed-1.0": (0, 0, 0)}
+def test_icm4_strictly_better_returns_icm4(tmp_path):
+    log, out = _run(tmp_path, {S0: (0, 3, 0), ICM: (0, 1, 0), SP0: (0, 2, 0), SP3: (0, 3, 0)})
+    assert log["returned"] == "icm4" and out.read_text() == ICM
+    assert [t["setting"] for t in log["trials"]][:2] == [ps.STATE0[0], "icm4"]
+    assert log["pair"] is True
+    for t in log["trials"][:2]:
+        assert {"start_s", "end_s", "killed", "sha256"} <= set(t)
+
+
+def test_icm4_tie_returns_state0_bytes(tmp_path):
+    log, out = _run(tmp_path, {S0: (0, 3, 0), ICM: (0, 3, 0), SP0: (0, 3, 0), SP3: (0, 3, 0)})
+    assert log["returned"] == ps.STATE0[0] and out.read_text() == S0
+
+
+def test_state0_killed_icm4_complete_returns_icm4(tmp_path):
+    log, out = _run(tmp_path, {ICM: (0, 0, 0)}, killed=(S0,))
+    assert log["returned"] == "icm4" and out.read_text() == ICM
+    assert log["trials"][0]["killed"] is True and log["trials"][0]["value"] is None
+
+
+def test_both_without_value_returns_state0(tmp_path):
+    log, out = _run(tmp_path, {}, killed=(S0, ICM), budget=300)
+    assert log["returned"] == ps.STATE0[0] and log["value"] is None and out.read_text() == S0
+
+
+def test_state0_complete_starts_nothing_else(tmp_path):
+    log, out = _run(tmp_path, {S0: (0, 0, 0), ICM: (0, 0, 0)})
+    assert log["returned"] == ps.STATE0[0]
+    assert [t["setting"] for t in log["trials"]] == [ps.STATE0[0], "icm4"]
+
+
+def test_pair_overlaps_in_time(tmp_path):
+    t = time.monotonic()
+    log, _ = _run(tmp_path, {S0: (0, 1, 0), ICM: (0, 2, 0), SP0: (0, 1, 0), SP3: (0, 1, 0)}, sleep=1.0)
+    assert log["trials"][0]["start_s"] < log["trials"][1]["end_s"]
+    a, b = log["trials"][0], log["trials"][1]
+    assert a["start_s"] < b["end_s"] and b["start_s"] < a["end_s"]
+    assert a["end_s"] - a["start_s"] < 1.8 and b["end_s"] - b["start_s"] < 1.8
+    assert time.monotonic() - t < 1.8 + 2.2   # pair 1 s, then spread0 and spread3 one after the other
+
+
+def test_pair_off_goes_one_by_one(tmp_path):
+    log, out = _run(tmp_path, {S0: (0, 3, 0), ICM: (0, 1, 0), SP0: (0, 1, 0), SP3: (0, 0, 0)}, pair=False)
+    assert log["pair"] is False and log["returned"] == "spread3" and out.read_text() == SP3
+
+
+def test_time_rule_no_spread_trial_when_slow(tmp_path):
+    vals = {S0: (0, 2, 0), ICM: (0, 2, 0), SP0: (0, 0, 0), SP3: (0, 0, 0)}
     inp, fx, pf, _, vf = _fake(tmp_path, vals)
 
     def slow(placed, routed, limit):
         routed.write_text("r")
         return "ok", 240.0
     out = tmp_path / "out.kicad_pcb"
-    log = ps.search(inp, fx, out, 300, tmp_path / "w", slow, vf, pf)
+    log = ps.search(inp, fx, out, 300, tmp_path / "w", slow, vf, pf, p0_fn=lambda p: True)
     assert log["returned"] == ps.STATE0[0]
-    assert all(t["status"] == "no time" for t in log["trials"][1:])
+    assert all(t["status"] == "no time" for t in log["trials"][2:])
 
 
-def test_state0_without_value_returns_state0(tmp_path):
-    inp, fx, pf, _, vf = _fake(tmp_path, {})
-
-    def killed(placed, routed, limit):
-        return "timeout", 275.0
+def test_p0_failure_not_routed(tmp_path):
+    inp, fx, pf, rf, vf = _fake(tmp_path, {S0: (0, 3, 0), ICM: (0, 0, 0)})
     out = tmp_path / "out.kicad_pcb"
-    log = ps.search(inp, fx, out, 300, tmp_path / "w", killed, vf, pf)
-    assert log["returned"] == ps.STATE0[0] and log["value"] is None and out.read_text() == "placed-2.0"
+    log = ps.search(inp, fx, out, 400, tmp_path / "w", rf, vf, pf, p0_fn=lambda p: p.read_text() == S0)
+    assert log["returned"] == ps.STATE0[0]
+    assert log["trials"][1]["status"] == "P0 failed"
 
 
 def test_placer_limit_is_time_left(tmp_path):
-    inp, fx, _, rf, vf = _fake(tmp_path, {"placed-2.0": (0, 2, 0), "placed-0.0": (0, 2, 0),
-                                          "placed-3.0": (0, 2, 0), "placed-1.0": (0, 2, 0)})
+    inp, fx, _, rf, vf = _fake(tmp_path, {S0: (0, 2, 0), ICM: (0, 2, 0), SP0: (0, 2, 0), SP3: (0, 2, 0)})
     lims = []
 
-    def pf(i, f, o, sp, lg, lim):
+    def pf(i, f, o, sp, lg, lim, extra=()):
         lims.append(lim)
-        o.write_text("placed-%s" % sp)
+        o.write_text("placed-%s" % sp + ("+icm" if extra else ""))
         return True
-    ps.search(inp, fx, tmp_path / "out.kicad_pcb", 100, tmp_path / "w", rf, vf, pf)
+    ps.search(inp, fx, tmp_path / "out.kicad_pcb", 100, tmp_path / "w", rf, vf, pf, p0_fn=lambda p: True)
     assert lims and lims[0] <= 75 and all(1.0 <= x <= 75 for x in lims)
     lims.clear()
-    ps.search(inp, fx, tmp_path / "out2.kicad_pcb", 1000, tmp_path / "w2", rf, vf, pf)
+    ps.search(inp, fx, tmp_path / "out2.kicad_pcb", 1000, tmp_path / "w2", rf, vf, pf, p0_fn=lambda p: True)
     assert max(lims) == 300.0

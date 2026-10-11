@@ -316,7 +316,11 @@ class Placer:
                 b = nb.get(n)
                 if b is None:
                     continue
-                wn = wt.get(n, 1.0) if wt else 1.0
+                if not wt:  # default path: the exact sum of placement-v4 (c28ee7c); another grouping rounds differently
+                    cx = cx + np.maximum(b[1], X + xb) - np.minimum(b[0], X + xa) - (b[1] - b[0])
+                    cy = cy + np.maximum(b[3], Y + yb) - np.minimum(b[2], Y + ya) - (b[3] - b[2])
+                    continue
+                wn = wt.get(n, 1.0)
                 cx = cx + wn * (np.maximum(b[1], X + xb) - np.minimum(b[0], X + xa) - (b[1] - b[0]))
                 cy = cy + wn * (np.maximum(b[3], Y + yb) - np.minimum(b[2], Y + ya) - (b[3] - b[2]))
             tot = np.where(feas, cy[:, None] + cx[None, :], np.inf)
