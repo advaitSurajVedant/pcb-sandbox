@@ -1,0 +1,9 @@
+{"run_id": "2026-10-11-builder-pcb-msfx-01", "role": "builder", "task": "pcb-msfx",
+ "hypothesis": "measure only: of the 104 pool boards, rule B (input only) keeps boards that rule A (placement-v4 clean) leaves out",
+ "commit": "uncommitted (driver commits the step); base 316920c",
+ "config": {"commands": ["uv run python scripts/pool_v2_cands.py table", "python3 scripts/pool_v2_cands_files.py", "tools/q uv run pytest -q tests/test_pool_v2_cands.py"], "pinning": "sched_setaffinity 8-15,24-31, foreground, eval at e7"},
+ "dataset": "runs/builder/pool-v2/table.tsv (104 pool boards)", "seeds": [],
+ "budget": {"wall_s": 3600, "gpu_h": 0}, "used": {"wall_s": 600, "gpu_h": 0},
+ "outputs": ["runs/builder/pool-v2-cands/table.tsv", "runs/builder/pool-v2-cands/summary.json", "runs/builder/pool-v2-cands/README.md", "data/manifests/place-v2-candidates.json", "scripts/pool_v2_cands.py", "scripts/pool_v2_cands_files.py", "scripts/_uuidmap.py", "tests/test_pool_v2_cands.py"],
+ "informational_metrics": {"rule_A": 31, "rule_B": 37, "kept_A": 30, "kept_B": 36, "B_not_A": 6, "A_not_B": 0, "no_fit_in_kept_B": 7, "split_matches_lead_42_6": true, "unmapped_uuids": 0},
+ "status": "done"}
