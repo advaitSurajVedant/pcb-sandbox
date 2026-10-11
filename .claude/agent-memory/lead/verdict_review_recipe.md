@@ -25,6 +25,15 @@ REVIEW of a scored version (worked for fr-keepout@v21, 2026-10-10, about 30 call
 7. `tools/pb.py promote <name>` refuses until `tools/pb.py used <name> ok` is recorded; a Referee handoff that says
    the bullets ran as written is the evidence.
 8. STATUS: Write it whole, then wc -l (cap 60); join wrapped lines to get under it.
+9. A gate reading with no bar (joint-search-v1's gate 1, 2026-10-10) gets the same row read: one `jq -s` per
+   results.jsonl for the totals, then one `jq -s` over the candidate's rows plus the champion's stored runs,
+   `group_by(.board)`, comparing `.tiers.detail.deleted_copper` per board. Tell the runs apart by a field in the
+   row (`.candidate_info.router == "joint-search"`): under `-s`, `input_filename` is the last file for every row.
+   The report's T2 table did not show that a kept move made the evaluator delete copper (ThinkerShield 0,0,0 -> 4)
+   or stop deleting it (mearm 4 -> 0, prog-cc 14 -> 0); the loop's own value per move is in s0/candidate.log
+   (`.moves[] | {before, after, kept}`, `.state0_value`).
+10. Rebuilding a ledger row by byte offset: the Write tool drops a part file's trailing space, so start the kept
+    tail one byte earlier (at the space before the marker) and rg the junction before the cp.
 
 **Why:** two calls were lost to rows.jsonl and to refused jq filters; the report's totals and my recompute agreed,
 but the title's claim ("none of its own copper") was not shown by the verdict and only the row read found that.
