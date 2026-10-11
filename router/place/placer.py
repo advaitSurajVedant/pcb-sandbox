@@ -95,7 +95,7 @@ def _cells(box, ox, oy, g, H, W):
 
 class Problem:
     def __init__(self, dump: dict, channel: float = 0.0, ic_extra: float = 0.0, edge_band: float = 0.0,
-                 pair_w: float = 1.0, anchor_w: float = 1e-3):
+                 pair_w: float = 1.0, anchor_w: float = 1e-3, edge_clr: float = 0.0):
         """channel: 0 = v2 margins (0.05 mm); 1 = full routing channels; between = scaled (the retry ladder in place())."""
         if not dump["area"]:
             raise NoRoom("no board area (outline not closed)")
@@ -120,6 +120,7 @@ class Problem:
         self.mg = []  # per free part: margin of its box (mm); the box plus mg stays legal by construction
         self.big, self.wt = [], []  # pcb-bsz: part has more than 8 signal pads; per-part net weights (T4)
         self.edge_band, self.anchor_w = edge_band, anchor_w
+        self.edge_clr = edge_clr  # v5: copper-to-edge clearance (mm) a free part's pads keep from the outline; 0 = off
         npins = []
         for p in self.free:
             npin = sum(1 for n, _, _ in p["var"][0]["pads"] if 2 <= self.net_size[n] <= BIG_NET)
@@ -207,6 +208,17 @@ class Placer:
                 k2 = 2 * n + 1
                 win = S[k2:, k2:] - S[:-k2, k2:] - S[k2:, :-k2] + S[:-k2, :-k2]
                 self.bands.append(win > 0)
+        # v5 (edge_clr > 0): integral image of "outside or on an outline/hole edge" cells, padded with blocked cells
+        self.ec_rects = None
+        if prob.edge_clr > 0:
+            ins = _even_odd(prob.dump["area"], self.ox, self.oy, g, self.H, self.W)
+            bad = ~ins | _edge_cells(prob.dump["area"], self.ox, self.oy, g, self.H, self.W)
+            self.ecP = int(math.ceil(prob.edge_clr / g)) + 3
+            PB = np.pad(bad.astype(np.int32), self.ecP, constant_values=1)
+            self.ecS = np.zeros((PB.shape[0] + 1, PB.shape[1] + 1), dtype=np.int32)
+            np.cumsum(np.cumsum(PB, axis=0, dtype=np.int32), axis=1, out=self.ecS[1:, 1:])
+            self.ec_rects = []
+        self.edge_fb = {}  # part index -> True when its last placement ignored the edge clearance (no room)
         self.occ = [np.zeros((self.H, self.W), dtype=np.int16) for _ in range(2)]
         n = len(prob.free)
         self.pos = [None] * n  # (rot, i, j)
@@ -238,6 +250,25 @@ class Placer:
                 trow.append(rects)
             self.hw.append(row)
             self.th.append(trow)
+            if self.ec_rects is not None:
+                erow = []
+                e = prob.edge_clr
+                for v in p["var"]:
+                    bx = v["box"]
+                    rects = set()
+                    for t in v.get("cu", []):
+                        rects.add((int(math.floor((m + t[0] - bx[0] - e) / g + EPS)),
+                                   int(math.floor((m + t[1] - bx[1] - e) / g + EPS)),
+                                   int(math.ceil((m + t[2] - bx[0] + e) / g - EPS)),
+                                   int(math.ceil((m + t[3] - bx[1] + e) / g - EPS))))
+                    rects = sorted(rects)
+                    if len(rects) > MAX_TH:
+                        k = int(math.ceil(len(rects) / MAX_TH))
+                        rects = [(min(q[0] for q in rects[a:a + k]), min(q[1] for q in rects[a:a + k]),
+                                  max(q[2] for q in rects[a:a + k]), max(q[3] for q in rects[a:a + k]))
+                                 for a in range(0, len(rects), k)]
+                    erow.append(rects)
+                self.ec_rects.append(erow)
 
     # pin coordinate of part k at (rot,i,j): corner + offset
     def corner(self, i, j):
@@ -273,14 +304,20 @@ class Placer:
             self.occ[1 - side][j + b0:j + b1, i + a0:i + a1] += sign
 
     def best(self, k, nb):
-        if self.bands and self.p.big[k]:
-            for m in self.bands:
-                r = self._best(k, nb, m)
-                if r is not None:
-                    return r
-        return self._best(k, nb, None)
+        for edge in ((True, False) if self.ec_rects is not None else (False,)):
+            if self.bands and self.p.big[k]:
+                for m in self.bands:
+                    r = self._best(k, nb, m, edge)
+                    if r is not None:
+                        self.edge_fb[k] = self.ec_rects is not None and not edge
+                        return r
+            r = self._best(k, nb, None, edge)
+            if r is not None:
+                self.edge_fb[k] = self.ec_rects is not None and not edge
+                return r
+        return None
 
-    def _best(self, k, nb, band):
+    def _best(self, k, nb, band, edge=False):
         """Best feasible (cost, rot, i, j) for part k given the current occupancy; None if no feasible cell."""
         side = self.p.free[k]["side"]
         blk = (self.occ[side] > 0) | self.static[side]
@@ -305,6 +342,14 @@ class Placer:
                     break
                 c2 = So[b1:b1 + nj, a1:a1 + ni] - So[b0:b0 + nj, a1:a1 + ni] - So[b1:b1 + nj, a0:a0 + ni] + So[b0:b0 + nj, a0:a0 + ni]
                 feas &= c2 == 0
+            if edge and feas.any():
+                P, S2 = self.ecP, self.ecS
+                for a0, b0, a1, b1 in self.ec_rects[k][r]:
+                    if not feas.any():
+                        break
+                    c3 = (S2[P + b1:P + b1 + nj, P + a1:P + a1 + ni] - S2[P + b0:P + b0 + nj, P + a1:P + a1 + ni]
+                          - S2[P + b1:P + b1 + nj, P + a0:P + a0 + ni] + S2[P + b0:P + b0 + nj, P + a0:P + a0 + ni])
+                    feas &= c3 == 0
             if not feas.any():
                 continue
             X = self.ox + np.arange(ni) * self.g
@@ -418,12 +463,36 @@ def result_hpwl(prob: Problem, pos, pl: Placer) -> float:
 
 def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0, channel: float = 0.0,
           spread: float = 0.0, ic_margin: float = 0.0, edge_band: float = 0.0, pair_w: float = 1.0,
-          anchor_w: float = 1e-3, sweeps_max: int = 8) -> dict:
+          anchor_w: float = 1e-3, sweeps_max: int = 8, copper_edge: bool = False) -> dict:
+    """copper_edge (v5): free parts' pads keep the board's copper-to-edge clearance from the outline; a part with no
+    such cell is placed as v4 would and counted (summary edge_fallback). Off = placement-v4's code path exactly."""
+    t0 = time.time()
+    if copper_edge:
+        try:
+            s = _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w,
+                       anchor_w, sweeps_max, True)
+            return s
+        except NoRoom:  # no legal placement with the clearance on any rung: v4's behaviour
+            left = budget_s - (time.time() - t0)
+            if left < 5:
+                raise
+            s = _place(input_pcb, fixed_json, out_pcb, left, channel, spread, ic_margin, edge_band, pair_w,
+                       anchor_w, sweeps_max, False)
+            s["edge_clr"] = 0.0
+            s["edge_fallback"] = "all"
+            return s
+    return _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w,
+                  anchor_w, sweeps_max, False)
+
+
+def _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w, anchor_w,
+           sweeps_max, copper_edge) -> dict:
     t0 = time.time()
     deadline = t0 + budget_s
     summary = {"ok": False, "input": str(input_pcb)}
     dump = pcb_ops.dump(input_pcb, fixed_json)
-    prob = Problem(dump, 0.0, 0.0, edge_band, pair_w, anchor_w)
+    ecl = float(dump.get("edge_clr", 0.0)) if copper_edge else 0.0
+    prob = Problem(dump, 0.0, 0.0, edge_band, pair_w, anchor_w, ecl)
     summary["free"] = len(prob.free)
     if not prob.free:
         # pcb-yf8: nothing to place; the output is the input, unchanged
@@ -446,7 +515,7 @@ def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0
     up = [channel * s for s in (spread, (1 + spread) / 2)] if spread > 1 and channel > 0 else []
     for ch in up + [c for c in (channel, channel / 2) if c > 0] + [0.0]:
         # pcb-bsz T2: the extra box margin of big parts scales with the rung (none on the rung without channels)
-        prob = Problem(dump, ch, ic_margin * min(1.0, ch / channel) if channel > 0 else 0.0, edge_band, pair_w, anchor_w)
+        prob = Problem(dump, ch, ic_margin * min(1.0, ch / channel) if channel > 0 else 0.0, edge_band, pair_w, anchor_w, ecl)
         for mode in range(8):
             try:
                 pl = Placer(prob, g0, deadline)
@@ -487,6 +556,8 @@ def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0
         shutil.copyfile(src_pro, Path(out_pcb).with_suffix(".kicad_pro"))
     summary.update(ok=True, grid=g, channel=used, sweeps=sweeps, hpwl_construct=round(hp0, 1), hpwl=round(pl.hpwl(), 1),
                    seconds=round(time.time() - t0, 1))
+    if copper_edge:
+        summary.update(edge_clr=ecl, edge_fallback=sum(1 for v in pl.edge_fb.values() if v))
     return summary
 
 
@@ -503,10 +574,11 @@ def main(argv=None) -> int:
     ap.add_argument("--pair-w", type=float, default=1.0, help="pcb-bsz T4: net weight of a 2-signal-pad part's nets that touch a part with more than 8 signal pads; 1 = off")
     ap.add_argument("--anchor-w", type=float, default=1e-3, help="pcb-bsz: weight of the pull to the centroid of the fixed pins (tie-break)")
     ap.add_argument("--sweeps", type=int, default=8, help="pcb-bsz: refinement sweep cap (0 = constructive placement only)")
+    ap.add_argument("--copper-edge", action="store_true", help="v5: free parts' pads keep the board's copper-to-edge clearance from the outline (a part with no such cell is placed as v4 and counted); off = v4")
     a = ap.parse_args(argv)
     try:
         s = place(a.input, a.fixed, a.out, a.budget_s, a.channel, a.spread, a.ic_margin, a.edge_band, a.pair_w,
-                  a.anchor_w, a.sweeps)
+                  a.anchor_w, a.sweeps, a.copper_edge)
     except NoRoom as e:
         msg = str(e)
         try:

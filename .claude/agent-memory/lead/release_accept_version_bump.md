@@ -44,5 +44,21 @@ chose B or C, and B against C was about 7 hours of re-runs.
   filename in a bead gets the bead auto-closed.
 - A bare "accepted" under a [human] STATUS line with several items = the defaults the note names; a question in
   it stays unanswered. Say both on the next [human] line.
+- PLAN that finds VERSION = eN EQUAL to the request's default (2026-10-11 07:36, the pad-model request: e7 stood
+  only inside default A), a second request accepted as "change applied by Claude" (the human's commit put the h1
+  patch into eval/) and a scoring job that ended under the old release 2 minutes earlier: no letter to ask.
+  Checks, each its own Bash call (a compound with `$?` or `echo =====` is refused): `git apply --check <patch>`
+  passes = not in the tree yet; `git apply --check --reverse <patch>` passes = in HEAD as written. Then:
+  (1) the release's content step is the Referee's only in_progress bead and its spec says "a step that cannot
+  finish leaves eval/ as HEAD has it" (the driver's commit of that step IS the release commit);
+  (2) rg the eval tests for a pin on the old release's bytes (eval/tests/test_p1_release.py pins every file outside
+  the placement set to e6) and name that file in the spec: the accepted change list did not;
+  (3) the finished old-release run gets ONE verdict, under the new release (stored boards scored again in the
+  release's rescoring step, its fixed re-run set in the fresh-run job), written as a decision with the cost of a
+  full re-run on the [human] line; its bead stays deferred (the spec's own VERSION guard stops it);
+  (4) write how the month's hidden-test runs will be used on the [human] line before the launch PLAN.
+  STATUS at 61 lines after a dashboard answer line: apply.py with asserts on line starts, join two Risks bullets of
+  one topic, keep the answer line and put "[reply from the lead]" under it. Cost: about $2.4 of 4 (the two request
+  files read whole were $0.15; program.md lines 83-176 $0.10).
 - No builder task is still right when both lines wait on Referee rows. See [[wait-cycle-tasks]],
   [[review-release-request]], [[hidden-test-planning]].

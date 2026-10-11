@@ -1,6 +1,6 @@
 title: Pad model with drill offset: new release or not
 author: referee
-status: open
+status: accepted
 task: pcb-vzyj (cycle 20261011-023326-c1)
 needs: the human (an evaluator release; eval/VERSION is yours). One letter answers it: A, B or C. My default: A.
 
@@ -113,3 +113,4 @@ lead note (REVIEW c20261011-023326; facts beside the letters; no option and no d
         router's handoff to Freerouting (pcb-2zca, builder, informational: on 1-Wire-Wing and cat-trainer the
         clearance in the DSN is below the board's solder mask margin, and the copper deleted there is mask bridges
         of a track against a pad). If the PLAN orders that fix, one new pin and one new series cost less than two.
+decision: accepted by the human on 2026-10-11

@@ -20,7 +20,8 @@
     "copied_reference":      {"source": "sonde_xilinx",   "expect": ["copy"], "defect": "routed copper identical to the reference solution registered for the board"},
     "zero_width_track":      {"source": "pic_programmer", "expect": ["T2", "T3"], "expect_types": ["eval_track_width"], "rules": {"min_track_width": 0.0}, "defect": "e4: the first signal track ending on a pad of its net set to width 0 mm; input and routed project min_track_width 0, so KiCad DRC passes it (opulo pi-interface, pcb-9dk)"},
     "narrow_track":          {"source": "ecc83-pp_v2",    "expect": ["T3"], "expect_types": ["eval_track_width"], "rules": {"min_track_width": 0.0}, "defect": "e4: the first signal track ending on a pad of its net set to width 0.05 mm (below the 0.1 mm floor); project min_track_width 0 (its connection is redundant, so T2 stays 1)"},
-    "dup_uuid_moved_footprint": {"source": "pic_programmer", "prep": "dup_uuid", "expect": ["T0"], "defect": "e5: input and routed board have two mounting holes with the same reference and the all-zero uuid (KiCad 4 boards); in the routed board they swap file order and the second one moves +1 mm in x"}
+    "dup_uuid_moved_footprint": {"source": "pic_programmer", "prep": "dup_uuid", "expect": ["T0"], "defect": "e5: input and routed board have two mounting holes with the same reference and the all-zero uuid (KiCad 4 boards); in the routed board they swap file order and the second one moves +1 mm in x"},
+    "offset_pad_foreign_track": {"source": "sonde_xilinx", "prep": "offset_pad", "expect": ["T3"], "expect_types": ["eval_net_mismatch"], "defect": "e7: input and routed board have one through-hole pad with a drill offset (long side 0.4 mm shorter, copper moved 0.2 mm along it, so it lies inside the old copper); the routed board adds a 1.1 mm track of another net that ends 0.1 mm inside the far end of the real copper, outside a box centred on the hole (the pad model before e7; prog-cc-100mA and PWRmeter, pcb-t83)"}
   },
   "controls": {
     "control_ecc83-pp":         {"source": "ecc83-pp"},
@@ -28,6 +29,7 @@
     "control_sonde_xilinx":     {"source": "sonde_xilinx"},
     "control_pic_programmer":   {"source": "pic_programmer"},
     "control_resaved_pic":      {"source": "pic_programmer", "note": "re-serialized by eval.sexpr.dump: formatting changes only"},
-    "control_dup_uuid_reordered": {"source": "pic_programmer", "prep": "dup_uuid", "edit": "dup_uuid_reordered", "note": "e5: two mounting holes share reference and the all-zero uuid (KiCad 4 boards) in input and routed board; the routed board lists them in the other file order (a save need not keep the order of footprints with equal uuids), nothing else changes"}
+    "control_dup_uuid_reordered": {"source": "pic_programmer", "prep": "dup_uuid", "edit": "dup_uuid_reordered", "note": "e5: two mounting holes share reference and the all-zero uuid (KiCad 4 boards) in input and routed board; the routed board lists them in the other file order (a save need not keep the order of footprints with equal uuids), nothing else changes"},
+    "control_offset_pad": {"source": "sonde_xilinx", "prep": "offset_pad", "note": "e7: one through-hole pad has a drill offset in input and routed board (its copper inside the old copper, its own tracks still end on the hole); nothing else changes"}
   }
 }
