@@ -42,3 +42,6 @@ file alone, so a count with two readings and the cost of each letter belong ther
   itself or a process outside the repository; say so, name no cause). Folder names and times of the job's worktree
   give the boards opened in the window. Reading /proc/pressure/cpu asks for a permission; runs/state/load.tsv gets
   a line every 11 minutes, so the per-CPU answer is the next PLAN's. Related: [[load-beside-verdict-job]].
+
+## Index line as of 2026-10-11 11:55 (moved here whole to keep MEMORY.md small)
+- [REVIEW of a release request](review_release_request.md) — my facts go in a marked lead note at the request's end; an option the Referee added: read the lines its default rests on, write what each letter costs; a "pass if only X fail" count with two readings gets both; load burst seen from the REVIEW: 3 uptime readings + find -newermt window, name no cause; a request that edits an eval/ module the router imports: aa_runs worktree gives the frozen router the NEW eval, the place-v1 pin keeps its own eval commit (two models under one router commit); a 3-minute measurement step: work-file times + count as witness

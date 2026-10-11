@@ -17,3 +17,6 @@ In a wait cycle, give the roles work that was already ordered behind the answer,
 
 **Why:** idle cycles cost a lead PLAN and REVIEW each (the weekly limit was hit on 2026-10-10 07:30), and a made-up bead costs a builder step too.
 **How to apply:** first check of a wait PLAN, after the job's note. See [[planning-rules]] (wait cycles, wait PLAN bullets) and [[hidden-test-planning]].
+
+## Index line as of 2026-10-11 11:55 (moved here whole to keep MEMORY.md small)
+- [Wait-cycle tasks](wait_cycle_tasks.md) — open a deferred bead's notes before naming it a candidate; move DRC-only ordered work into the wait (pin CPUs, load notes); driver blind to a run = [human] line, no fake job record; cycle cut after its PLAN = same beads; kit update beside a live job: read its between-cycle actions; bare "accepted" on an options RFC changes nothing

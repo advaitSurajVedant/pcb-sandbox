@@ -60,3 +60,6 @@ would credit the search with the placer's level.
 - The Best rule after a suite change: the first version scored on the new suite is the line's best there; the
   next version is compared with it, so the floor-bar question does not come back.
 - Token report: if the earlier REVIEW of the same calendar day ran it, write "not repeated" and skip it.
+
+## Index line as of 2026-10-11 11:55 (moved here whole to keep MEMORY.md small)
+- [REVIEW of a gate run and a search table](review_gate_run_and_search_table.md) — compare the search's own value with the scorer column per changed board (same sha256, two router logs); place-v1 recount jq; margin counted twice in a time rule; STATUS from one part file + sed -n slices; a search candidate's own gate run: line_gain against a floor bar = state 0's level (write comparison B beside it), placer.log trials of both runs, builder table beside Referee rows (time cap decides the pick), python file by Write, whole ledger row by slices
