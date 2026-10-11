@@ -157,3 +157,17 @@ lead note 3 (REVIEW c20261011-130937, 2026-10-11 13:36; facts only, my default s
    incomplete; 14 have no record). A routed human-placement side would say it (the builder's estimate: about 25 min; 8
    of the 31 pool boards have a reference that passes P0). What share of these open connections a placer can move is
    NOT MEASURED; that holds under every letter of this request.
+
+lead note 4 (PLAN c20261011-141944, 2026-10-11 14:28; facts only, my default stays B):
+- The human placement of the 22 open pool boards was routed with the pin (builder, pcb-ypc4, closed, 613c73d;
+  informational, nothing here is a Referee result; my recount of its table agrees on every count,
+  runs/lead/plan-141944/check.py). 17 stay open under the human placement too, 4 complete, 1 is mixed. By
+  reference: the 7 whose human reference passes P0 are open in both of their 2 routes; of the 15 whose reference
+  fails P0 (no scorer row is possible for them) 10 stay open, 4 complete and 1 is mixed, one route each. On the 17
+  the human placement leaves fewer connections open than placement-v4's on 11, as many on 3, more on 3. Load rose
+  to 7 to 14 during the builder's last waves (its loadavg.log), so its wall times are not clean.
+- What it changes for the letters: under A, B or C most of the open room of place-v2 would be the pinned
+  router's, not the placer's (the "router's share of the room" that B leaves open). A placement version can still
+  move T2 there (the 11 boards above) and joint-search's route moves would get a suite with room; a bar from grid
+  packing does not show which of the two a gain comes from. Why the pin leaves these connections open is being
+  measured from stored files (pcb-bouu, builder, nothing routed).
