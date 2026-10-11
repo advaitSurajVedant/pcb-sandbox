@@ -23,6 +23,13 @@ briefing, `pcb` and the dashboard show the table, so keep it first in the file, 
 ## History
 Newest first, one bullet each: "- <date> <cycle>: what happened" (opened, gain, plateau, gate, parked, reopened,
 retired).
+- 2026-10-11 PLAN c20261011-050054: no status change on any line (nothing scored). fr-keepout stays parked as the
+  frozen inner router; it gets a FIX VERSION, fr-keepout-v22 (builder pcb-djlh; Referee pcb-fq8p), as a fix the
+  other lines need (1-Wire-Wing on place-v1 stays open under v21 for this cause), not a reopen: the mask margin +
+  0.01 mm as clearance only on boards whose margin is above the DSN's untyped clearance (6 of 56 dev-v2 boards),
+  switch off by default. The builder's trial rule read REPEAT; ordering the fix for the strict class without the
+  repeat is the lead's departure from its own rule after the data (STATUS, Now). The step counts on fr-keepout at
+  v22's Referee result (5 steps so far). v21's e6 bar is undeferred for it (pcb-npg step 3).
 - 2026-10-11 20261011-040046-c1: no version scored, no gate, no status change; counts unchanged (placement 10 of 27,
   joint-search 7 of 27). One builder [measure] step with no line (pcb-ll1p, closed, b43103e; informational; nothing
   under router/ or eval/ changed): the DSN clearance raised to the solder mask margin + 0.01 mm (G) beside a fresh
