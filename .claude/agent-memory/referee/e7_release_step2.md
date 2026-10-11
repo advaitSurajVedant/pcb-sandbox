@@ -25,6 +25,18 @@ against the release commit, not by when the line was written.
 - tiers_rescore.py keeps tiers-full.json per pair, never KiCad's DRC JSON. e0_backfill.py keeps the JSON but is
   fixed to e5 (constant RELEASE, RUNS list): for e6 or e7 it needs a twin and a tree at the release commit. See
   [[e0-backfill]].
+- Step 2b DONE (pcb-iy84, 2026-10-11): 834 of 834 pairs scored under e7 in 8 minutes of wall, not 69: dev-v2 1.22 s
+  per pair, place-v1 0.47, dev-v1 0.24 (4 at a time). Plan a rescore at 1.5 s per pair, not 20. Rows by
+  runs/referee/e7-rescore/rows_map.json and DONE.md; run_call.py (one call + checks + done.tsv line; chain with &&),
+  close_check.py (closing check that can fail).
+- PLACE-V1 PAIRS NEED stored_sha256: build_pairs.py's place_pairs() wrote none, so tiers_rescore's input_is_row and
+  routed_is_row failed on every row. The row's hashes are rows.jsonl sha256.placed (= the pair's input) and
+  sha256.routed: sha_place.py `fix placed routed` writes pairs/<label>-sha.json; the place-v1 e7 rows live in
+  out/<label>-sha, and out/grid-place-v1-p1-aa1-place-v1 is the failed call (not rows).
+- tiers_rescore.py PRINTS counts of rows that differ from the stored ones (and summary.md holds them): when a
+  bead says "no tier read", run it through a wrapper that keeps stdout in a file and checks only exit, evaluator,
+  cap, sha_ok. A check that fails by construction (a missing witness) is a defect of the plan file: stop, find the
+  witness the row records, score again into a new folder, keep the old one, name it.
 - pytest through tools/q with -q prints dots only here (pyproject already passes -q): count the dots, or leave -q
   out to get the "N passed" line.
 - A one-board check leaves a run folder (fr-keepout@v21-e7-one) that is not a numbered run: name it in the handoff
