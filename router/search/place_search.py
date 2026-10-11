@@ -66,10 +66,10 @@ def _run(cmd, cwd, limit_s: float, log: Path) -> tuple[str, float]:
     return st, time.monotonic() - t0
 
 
-def place_with(inp: Path, fixed: Path, out: Path, spread: float, log: Path) -> bool:
+def place_with(inp: Path, fixed: Path, out: Path, spread: float, log: Path, limit_s: float = PLACER_BUDGET_S) -> bool:
     cmd = [sys.executable, "-m", "router.place.placer", str(inp), str(fixed), str(out),
            "--budget-s", f"{PLACER_BUDGET_S:g}", "--channel", f"{CHANNEL:g}", "--spread", f"{spread:g}"]
-    st, _ = _run(cmd, ROOT, PLACER_BUDGET_S, log)
+    st, _ = _run(cmd, ROOT, max(1.0, min(PLACER_BUDGET_S, limit_s)), log)
     return st == "ok" and out.is_file()
 
 
@@ -117,11 +117,14 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
     wd.mkdir(parents=True)
     end = t0 + budget_s - MARGIN_S
     place = place_fn or place_with
+
+    def limit() -> float:   # kill limit of a placer call: min(300, seconds left until end), at least 1 s
+        return max(1.0, min(PLACER_BUDGET_S, end - time.monotonic()))
     log = {"router": "joint-search", "version": 2, "mode": "place", "budget_s": budget_s, "trials": []}
     cands = []   # (name, path)
     s0 = wd / "s0" / "placed.kicad_pcb"
     s0.parent.mkdir()
-    if not place(inp, fixed, s0, STATE0[1], wd / "s0" / "placer.log"):
+    if not place(inp, fixed, s0, STATE0[1], wd / "s0" / "placer.log", limit()):
         log["error"] = "state 0 failed"
         print(json.dumps(log))
         sys.exit(3)
@@ -135,7 +138,7 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
         if time.monotonic() > end:
             log["trials"].append({"setting": name, "status": "no time to place"})
             continue
-        if not place(inp, fixed, p, sp, d / "placer.log"):
+        if not place(inp, fixed, p, sp, d / "placer.log", limit()):
             log["trials"].append({"setting": name, "status": "placer failed"})
             continue
         h = sha(p)
