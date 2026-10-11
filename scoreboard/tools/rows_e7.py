@@ -212,6 +212,25 @@ def build_reference(core, label: str, champ: dict, problems: list) -> dict:
             "drc_cap": core.cap_summary(boards), "boards": boards}
 
 
+PLACE_RECORD = "runs/referee/e7-step3/place-composed-record.json"
+PLACE_NAMED = ["PWRmeter_PWMeter"]  # the place-v1 board the pad-model request named
+
+
+def place_e6_to_e7(root=None):
+    """place-v1 (pcb-cead step 2): per composed e7 run the rows whose tier vector differs from the stored e6 row.
+    None until scoreboard/tools/compose_place_e7.py has written its record."""
+    p = (root or ROOT) / PLACE_RECORD
+    if not p.exists():
+        return None
+    runs = [{"run": r["id"], "stored_run": r["stored"], "rows": r["rows"], "scored_again": r["rows_scored_again"],
+             "rows_that_differ": len(r["tier_vector_differs_from_stored"]),
+             "boards": sorted(r["tier_vector_differs_from_stored"]),
+             "not_named_by_the_request": sorted(b for b in r["tier_vector_differs_from_stored"]
+                                                if b not in PLACE_NAMED)}
+            for r in json.loads(p.read_text())["runs"]]
+    return {"record": PLACE_RECORD, "named_by_the_request": PLACE_NAMED, "runs": runs}
+
+
 def e6_to_e7(label: str, problems: list) -> dict:
     """Per run: the stored boards whose e7 tier vector differs from their stored e6 row (same routed board)."""
     folder = SUITES[label][0]
@@ -397,7 +416,23 @@ def report(res: dict) -> str:
         L.append(f"- {label} reference: {len(ch)} rows differ from their e6 row"
                  + "".join(f"; {m['board']}: e6 {m['e6']} -> e7 {m['e7']}" for m in ch) + ".")
     L += ["- On dev-v2 the bar does not use the stored boards of the 2 named boards scored again: it takes their "
-          "fresh routes (the rule). The lines above show those stored boards as a check beside.", "",
+          "fresh routes (the rule). The lines above show those stored boards as a check beside."]
+    pl = place_e6_to_e7()
+    if pl:
+        L += ["", "place-v1 (step 2 of pcb-cead: the stored p1 runs' boards scored again, composed by "
+              "scoreboard/tools/compose_place_e7.py; compared on T0..T5, clean_pass and flags). The request named "
+              f"{', '.join(pl['named_by_the_request'])} on place-v1 and predicted that no key moves there.", "",
+              "| suite | run (stored) | rows | scored again | rows that differ | boards | not named by the request |",
+              "|---|---|---|---|---|---|---|"]
+        L += [f"| place-v1 | {x['run']} ({x['stored_run']}) | {x['rows']} | {x['scored_again']} | "
+              f"{x['rows_that_differ']} | {', '.join(x['boards']) or '-'} | "
+              f"{', '.join(x['not_named_by_the_request']) or '-'} |" for x in pl["runs"]]
+        L += ["", "Rows not scored again on place-v1 are the grid's stored rows with no routed board (no placement, or a "
+              "P0 failure): they have no tier vector to score and stay rows with T2 = 0 (the place-v1 rule).",
+              "", "place-v1's floor, bar and line_gain reports under e7: scoreboard/reports/"
+              "2026-10-11-place-v1-e7-noise.md, 2026-10-11-placement-v4-vs-grid-place-v1-e7.md, "
+              "2026-10-11-joint-search-v2-place-v1-e7.md."]
+    L += ["",
           "## Checks that passed before publishing", "",
           f"- Every composed run: evaluator e7 at {RELEASE_COMMIT}, publish.status e7, canary gate complete, router "
           f"{ROUTER_COMMIT}, row count; see 'Checks replaced' for what stands in for a job record and a stored "
@@ -468,6 +503,7 @@ def main() -> int:
             "task": TASK, "release": RELEASE, "release_commit": RELEASE_COMMIT, "champion": CHAMPION,
             "what": "floors, bar and reference rows under e7; no verdict, no hidden-test run",
             "says": noise_e7.SAYS, "checks_replaced": noise_e7.CHECKS_REPLACED + [REF_CHECK_REPLACED],
+            "e6_to_e7_place_v1": place_e6_to_e7(),
             "suites": {label: {"floors": d["floors"], "noise_groups": d["noise_groups"],
                                "champion_groups": d["champion"]["groups"],
                                "reference_groups": d["reference"]["groups"], "ahead": d["ahead"],

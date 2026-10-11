@@ -70,6 +70,23 @@ The same stored routed board under e6 (its stored row) and under e7 (scored agai
 - dev-v1 reference: 0 rows differ from their e6 row.
 - On dev-v2 the bar does not use the stored boards of the 2 named boards scored again: it takes their fresh routes (the rule). The lines above show those stored boards as a check beside.
 
+place-v1 (step 2 of pcb-cead: the stored p1 runs' boards scored again, composed by scoreboard/tools/compose_place_e7.py; compared on T0..T5, clean_pass and flags). The request named PWRmeter_PWMeter on place-v1 and predicted that no key moves there.
+
+| suite | run (stored) | rows | scored again | rows that differ | boards | not named by the request |
+|---|---|---|---|---|---|---|
+| place-v1 | grid-place-v1-p1-aa1-e7 (grid-place-v1-p1-aa1) | 34 | 26 | 0 | - | - |
+| place-v1 | grid-place-v1-p1-aa2-e7 (grid-place-v1-p1-aa2) | 34 | 26 | 0 | - | - |
+| place-v1 | grid-place-v1-p1-aa3-e7 (grid-place-v1-p1-aa3) | 34 | 26 | 0 | - | - |
+| place-v1 | placement-v4-place-v1-p1-e7 (placement-v4-place-v1-p1) | 34 | 34 | 0 | - | - |
+| place-v1 | placement-v4-place-v1-p1-aa2-e7 (placement-v4-place-v1-p1-aa2) | 34 | 34 | 0 | - | - |
+| place-v1 | placement-v4-place-v1-p1-aa3-e7 (placement-v4-place-v1-p1-aa3) | 34 | 34 | 0 | - | - |
+| place-v1 | joint-search-v2-place-v1-p1-e7 (joint-search-v2-place-v1-p1) | 34 | 34 | 0 | - | - |
+| place-v1 | joint-search-v2-place-v1-p1-rr-e7 (joint-search-v2-place-v1-p1-rr) | 8 | 8 | 0 | - | - |
+
+Rows not scored again on place-v1 are the grid's stored rows with no routed board (no placement, or a P0 failure): they have no tier vector to score and stay rows with T2 = 0 (the place-v1 rule).
+
+place-v1's floor, bar and line_gain reports under e7: scoreboard/reports/2026-10-11-place-v1-e7-noise.md, 2026-10-11-placement-v4-vs-grid-place-v1-e7.md, 2026-10-11-joint-search-v2-place-v1-e7.md.
+
 ## Checks that passed before publishing
 
 - Every composed run: evaluator e7 at fdd5eef, publish.status e7, canary gate complete, router f5d8428, row count; see 'Checks replaced' for what stands in for a job record and a stored aggregate.

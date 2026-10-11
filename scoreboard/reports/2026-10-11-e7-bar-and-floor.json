@@ -18,6 +18,86 @@
   "cpu.json per board: not replaced. Each composed board folder links to the folder of the routing run that made the board, so CPU time, wall time, start, end and load are the routing's own (2026-10-10 for a row scored again, 2026-10-11 for a fresh row).",
   "Reference rows, 'only a row that was an error row under e5 may differ from its e5 row': an e6 fact (e6 changed the prune cap only). Under e7 the pad model may move any board with an offset pad, so the rows that differ from their e6 row are listed in section 'e6 to e7' and are not a stop."
  ],
+ "e6_to_e7_place_v1": {
+  "record": "runs/referee/e7-step3/place-composed-record.json",
+  "named_by_the_request": [
+   "PWRmeter_PWMeter"
+  ],
+  "runs": [
+   {
+    "run": "grid-place-v1-p1-aa1-e7",
+    "stored_run": "grid-place-v1-p1-aa1",
+    "rows": 34,
+    "scored_again": 26,
+    "rows_that_differ": 0,
+    "boards": [],
+    "not_named_by_the_request": []
+   },
+   {
+    "run": "grid-place-v1-p1-aa2-e7",
+    "stored_run": "grid-place-v1-p1-aa2",
+    "rows": 34,
+    "scored_again": 26,
+    "rows_that_differ": 0,
+    "boards": [],
+    "not_named_by_the_request": []
+   },
+   {
+    "run": "grid-place-v1-p1-aa3-e7",
+    "stored_run": "grid-place-v1-p1-aa3",
+    "rows": 34,
+    "scored_again": 26,
+    "rows_that_differ": 0,
+    "boards": [],
+    "not_named_by_the_request": []
+   },
+   {
+    "run": "placement-v4-place-v1-p1-e7",
+    "stored_run": "placement-v4-place-v1-p1",
+    "rows": 34,
+    "scored_again": 34,
+    "rows_that_differ": 0,
+    "boards": [],
+    "not_named_by_the_request": []
+   },
+   {
+    "run": "placement-v4-place-v1-p1-aa2-e7",
+    "stored_run": "placement-v4-place-v1-p1-aa2",
+    "rows": 34,
+    "scored_again": 34,
+    "rows_that_differ": 0,
+    "boards": [],
+    "not_named_by_the_request": []
+   },
+   {
+    "run": "placement-v4-place-v1-p1-aa3-e7",
+    "stored_run": "placement-v4-place-v1-p1-aa3",
+    "rows": 34,
+    "scored_again": 34,
+    "rows_that_differ": 0,
+    "boards": [],
+    "not_named_by_the_request": []
+   },
+   {
+    "run": "joint-search-v2-place-v1-p1-e7",
+    "stored_run": "joint-search-v2-place-v1-p1",
+    "rows": 34,
+    "scored_again": 34,
+    "rows_that_differ": 0,
+    "boards": [],
+    "not_named_by_the_request": []
+   },
+   {
+    "run": "joint-search-v2-place-v1-p1-rr-e7",
+    "stored_run": "joint-search-v2-place-v1-p1-rr",
+    "rows": 8,
+    "scored_again": 8,
+    "rows_that_differ": 0,
+    "boards": [],
+    "not_named_by_the_request": []
+   }
+  ]
+ },
  "suites": {
   "dev-v2": {
    "floors": {

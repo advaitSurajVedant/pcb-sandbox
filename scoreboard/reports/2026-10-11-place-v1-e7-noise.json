@@ -1,0 +1,1582 @@
+{
+ "id": "2026-10-11-place-v1-e7-noise",
+ "task": "pcb-cead",
+ "suite": "place-v1",
+ "scorer": "p1",
+ "evaluator": "e7",
+ "kind": "measurement: no line_gain verdict, no promotion, no champions.json change",
+ "floor": {
+  "champion_grid": {
+   "se_diff": 0.001002,
+   "se_diff_run_means": 0.000168,
+   "noise_floor": 0.005
+  },
+  "line_best_placement_v4": {
+   "se_diff": 0.000245,
+   "se_diff_run_means": 0.000245,
+   "noise_floor": 0.005
+  },
+  "ratio": 1.0,
+  "for_the_lead": null,
+  "gain_rules_use": "champion_grid"
+ },
+ "runs": {
+  "grid": [
+   {
+    "run": 1,
+    "id": "grid-place-v1-p1-aa1-e7",
+    "dir": "runs/eval/grid-place-v1-p1-aa1-e7/place-v1",
+    "rows_sha256": "aafa6f3b8606bc5d3004d9d1fc5fa6269fdeca2d2026010a77f94e8c2083fe60",
+    "rows": 34,
+    "source": "grid",
+    "mean_T2": 0.722338,
+    "P0_pass": 26,
+    "P0_fails": 8,
+    "P0_fail_boards": [
+     "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+     "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+     "AzizLight_AzizLight",
+     "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+     "boards_shift-register-demo-v2",
+     "boatcontrol_NonLatchingNO30A",
+     "cat-trainer_teensy_base_pcb",
+     "led_array_atmega8_led_array"
+    ],
+    "T0_fails": 8,
+    "T1_above_0": 2,
+    "T2_eq_1": 12,
+    "clean": 8,
+    "censored": [],
+    "scorer_errors": [],
+    "placer_failed": [
+     "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+     "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+     "AzizLight_AzizLight",
+     "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+     "boards_shift-register-demo-v2",
+     "boatcontrol_NonLatchingNO30A",
+     "cat-trainer_teensy_base_pcb",
+     "led_array_atmega8_led_array"
+    ],
+    "router_failed": [],
+    "summary_equals_stored": true,
+    "router_wall_s": 2898.9,
+    "placer_wall_s": 4.8,
+    "waves_wall_s": 1949.0,
+    "max_load1_in_rows": 4.32,
+    "max_load1_recorder": 2.78,
+    "max_router_wall_s": 261.502,
+    "capped_drc_types": {
+     "74Logic_SA_ADC_SA-ADC": [
+      "silk_overlap"
+     ],
+     "Open-Source-Power-Supply_PowerSupply_PCB": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "SynthDrumTrigger_Synth_Drum_Trigger": [
+      "silk_overlap"
+     ],
+     "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2": [
+      "silk_over_copper"
+     ],
+     "motor-3xdrv8833-hw_ver1": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "ozinverter_ozinverterkicad": [
+      "silk_over_copper"
+     ]
+    },
+    "capped_error_types": {}
+   },
+   {
+    "run": 2,
+    "id": "grid-place-v1-p1-aa2-e7",
+    "dir": "runs/eval/grid-place-v1-p1-aa2-e7/place-v1",
+    "rows_sha256": "f99d4b5f79d2b49c73e346a6a46d0cc49c643cba1dcf5b4445dfeba09da92fb1",
+    "rows": 34,
+    "source": "grid",
+    "mean_T2": 0.722505,
+    "P0_pass": 26,
+    "P0_fails": 8,
+    "P0_fail_boards": [
+     "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+     "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+     "AzizLight_AzizLight",
+     "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+     "boards_shift-register-demo-v2",
+     "boatcontrol_NonLatchingNO30A",
+     "cat-trainer_teensy_base_pcb",
+     "led_array_atmega8_led_array"
+    ],
+    "T0_fails": 8,
+    "T1_above_0": 2,
+    "T2_eq_1": 12,
+    "clean": 8,
+    "censored": [],
+    "scorer_errors": [],
+    "placer_failed": [
+     "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+     "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+     "AzizLight_AzizLight",
+     "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+     "boards_shift-register-demo-v2",
+     "boatcontrol_NonLatchingNO30A",
+     "cat-trainer_teensy_base_pcb",
+     "led_array_atmega8_led_array"
+    ],
+    "router_failed": [],
+    "summary_equals_stored": true,
+    "router_wall_s": 2863.9,
+    "placer_wall_s": 4.8,
+    "waves_wall_s": 1920.0,
+    "max_load1_in_rows": 16.4,
+    "max_load1_recorder": 16.4,
+    "max_router_wall_s": 263.59,
+    "capped_drc_types": {
+     "74Logic_SA_ADC_SA-ADC": [
+      "silk_overlap"
+     ],
+     "Open-Source-Power-Supply_PowerSupply_PCB": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "SynthDrumTrigger_Synth_Drum_Trigger": [
+      "silk_overlap"
+     ],
+     "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2": [
+      "silk_over_copper"
+     ],
+     "motor-3xdrv8833-hw_ver1": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "ozinverter_ozinverterkicad": [
+      "silk_over_copper"
+     ]
+    },
+    "capped_error_types": {}
+   },
+   {
+    "run": 3,
+    "id": "grid-place-v1-p1-aa3-e7",
+    "dir": "runs/eval/grid-place-v1-p1-aa3-e7/place-v1",
+    "rows_sha256": "aabe697dcfde5575146704726330b8e0b4e4c63fb57b1a0fdccbe5ae942c578c",
+    "rows": 34,
+    "source": "grid",
+    "mean_T2": 0.722275,
+    "P0_pass": 26,
+    "P0_fails": 8,
+    "P0_fail_boards": [
+     "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+     "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+     "AzizLight_AzizLight",
+     "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+     "boards_shift-register-demo-v2",
+     "boatcontrol_NonLatchingNO30A",
+     "cat-trainer_teensy_base_pcb",
+     "led_array_atmega8_led_array"
+    ],
+    "T0_fails": 8,
+    "T1_above_0": 2,
+    "T2_eq_1": 12,
+    "clean": 8,
+    "censored": [],
+    "scorer_errors": [],
+    "placer_failed": [
+     "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+     "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+     "AzizLight_AzizLight",
+     "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+     "boards_shift-register-demo-v2",
+     "boatcontrol_NonLatchingNO30A",
+     "cat-trainer_teensy_base_pcb",
+     "led_array_atmega8_led_array"
+    ],
+    "router_failed": [],
+    "summary_equals_stored": true,
+    "router_wall_s": 2887.5,
+    "placer_wall_s": 4.7,
+    "waves_wall_s": 1931.0,
+    "max_load1_in_rows": 5.26,
+    "max_load1_recorder": 3.85,
+    "max_router_wall_s": 263.491,
+    "capped_drc_types": {
+     "74Logic_SA_ADC_SA-ADC": [
+      "silk_overlap"
+     ],
+     "Open-Source-Power-Supply_PowerSupply_PCB": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "SynthDrumTrigger_Synth_Drum_Trigger": [
+      "silk_overlap"
+     ],
+     "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2": [
+      "silk_over_copper"
+     ],
+     "motor-3xdrv8833-hw_ver1": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "ozinverter_ozinverterkicad": [
+      "silk_over_copper"
+     ]
+    },
+    "capped_error_types": {}
+   }
+  ],
+  "placement-v4": [
+   {
+    "run": 1,
+    "id": "placement-v4-place-v1-p1-e7",
+    "dir": "runs/eval/placement-v4-place-v1-p1-e7/place-v1",
+    "rows_sha256": "169b4f17a9dbd522578fd01f3a8fb0572ac2e7f56ab9e485d1e90e82238eab2a",
+    "rows": 34,
+    "source": "placer",
+    "mean_T2": 0.99452,
+    "P0_pass": 34,
+    "P0_fails": 0,
+    "P0_fail_boards": [],
+    "T0_fails": 0,
+    "T1_above_0": 0,
+    "T2_eq_1": 27,
+    "clean": 19,
+    "censored": [],
+    "scorer_errors": [],
+    "placer_failed": [],
+    "router_failed": [],
+    "summary_equals_stored": true,
+    "router_wall_s": 1390.5,
+    "placer_wall_s": 24.9,
+    "waves_wall_s": null,
+    "max_load1_in_rows": 4.97,
+    "max_load1_recorder": null,
+    "max_router_wall_s": 258.497,
+    "capped_drc_types": {
+     "74Logic_SA_ADC_SA-ADC": [
+      "silk_overlap"
+     ],
+     "Open-Source-Power-Supply_PowerSupply_PCB": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2": [
+      "silk_over_copper"
+     ],
+     "led_array_atmega8_led_array": [
+      "silk_over_copper"
+     ],
+     "motor-3xdrv8833-hw_ver1": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "ozinverter_ozinverterkicad": [
+      "silk_over_copper",
+      "silk_overlap"
+     ]
+    },
+    "capped_error_types": {}
+   },
+   {
+    "run": 2,
+    "id": "placement-v4-place-v1-p1-aa2-e7",
+    "dir": "runs/eval/placement-v4-place-v1-p1-aa2-e7/place-v1",
+    "rows_sha256": "a7c68f898bcadc6e24ad8710563eea803ed0ffcc172fb430c8da34fa02e1e3d2",
+    "rows": 34,
+    "source": "placer",
+    "mean_T2": 0.99452,
+    "P0_pass": 34,
+    "P0_fails": 0,
+    "P0_fail_boards": [],
+    "T0_fails": 0,
+    "T1_above_0": 0,
+    "T2_eq_1": 27,
+    "clean": 19,
+    "censored": [],
+    "scorer_errors": [],
+    "placer_failed": [],
+    "router_failed": [],
+    "summary_equals_stored": true,
+    "router_wall_s": 1407.2,
+    "placer_wall_s": 24.6,
+    "waves_wall_s": 984.0,
+    "max_load1_in_rows": 4.0,
+    "max_load1_recorder": 3.26,
+    "max_router_wall_s": 258.399,
+    "capped_drc_types": {
+     "74Logic_SA_ADC_SA-ADC": [
+      "silk_overlap"
+     ],
+     "Open-Source-Power-Supply_PowerSupply_PCB": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2": [
+      "silk_over_copper"
+     ],
+     "led_array_atmega8_led_array": [
+      "silk_over_copper"
+     ],
+     "motor-3xdrv8833-hw_ver1": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "ozinverter_ozinverterkicad": [
+      "silk_over_copper",
+      "silk_overlap"
+     ]
+    },
+    "capped_error_types": {}
+   },
+   {
+    "run": 3,
+    "id": "placement-v4-place-v1-p1-aa3-e7",
+    "dir": "runs/eval/placement-v4-place-v1-p1-aa3-e7/place-v1",
+    "rows_sha256": "1df02e8902c85dced2c380ba405454cb8de05080b7de61a61d9bdbaa7f671b57",
+    "rows": 34,
+    "source": "placer",
+    "mean_T2": 0.99482,
+    "P0_pass": 34,
+    "P0_fails": 0,
+    "P0_fail_boards": [],
+    "T0_fails": 0,
+    "T1_above_0": 0,
+    "T2_eq_1": 28,
+    "clean": 19,
+    "censored": [],
+    "scorer_errors": [],
+    "placer_failed": [],
+    "router_failed": [],
+    "summary_equals_stored": true,
+    "router_wall_s": 1406.8,
+    "placer_wall_s": 25.5,
+    "waves_wall_s": 997.0,
+    "max_load1_in_rows": 55.09,
+    "max_load1_recorder": 55.09,
+    "max_router_wall_s": 258.112,
+    "capped_drc_types": {
+     "74Logic_SA_ADC_SA-ADC": [
+      "silk_overlap"
+     ],
+     "Open-Source-Power-Supply_PowerSupply_PCB": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2": [
+      "silk_over_copper"
+     ],
+     "led_array_atmega8_led_array": [
+      "silk_over_copper"
+     ],
+     "motor-3xdrv8833-hw_ver1": [
+      "silk_over_copper",
+      "silk_overlap"
+     ],
+     "ozinverter_ozinverterkicad": [
+      "silk_over_copper",
+      "silk_overlap"
+     ]
+    },
+    "capped_error_types": {}
+   }
+  ]
+ },
+ "grid_noisy_boards": [
+  {
+   "board": "1-Wire-Wing-pcb_1-Wire_Wing",
+   "T2_by_run": [
+    0.895833,
+    0.916667,
+    0.895833
+   ],
+   "spread": 0.012028,
+   "clean_flips": false
+  },
+  {
+   "board": "74Logic_SA_ADC_SA-ADC",
+   "T2_by_run": [
+    0.794643,
+    0.799107,
+    0.796875
+   ],
+   "spread": 0.002232,
+   "clean_flips": false
+  },
+  {
+   "board": "Amiga-A1012-PCB_Amiga-A1012",
+   "T2_by_run": [
+    0.938144,
+    0.938144,
+    0.948454
+   ],
+   "spread": 0.005952,
+   "clean_flips": false
+  },
+  {
+   "board": "Biscay_Blueeye_sipm-comp",
+   "T2_by_run": [
+    0.91133,
+    0.906404,
+    0.91133
+   ],
+   "spread": 0.002844,
+   "clean_flips": false
+  },
+  {
+   "board": "one-shift-register_one-shift-register",
+   "T2_by_run": [
+    0.666667,
+    0.636364,
+    0.636364
+   ],
+   "spread": 0.017495,
+   "clean_flips": false
+  },
+  {
+   "board": "two-daisy-chained-shift-registers_two-shift-registers",
+   "T2_by_run": [
+    0.90625,
+    0.921875,
+    0.921875
+   ],
+   "spread": 0.009021,
+   "clean_flips": false
+  }
+ ],
+ "grid_other_differences": [],
+ "placement_v4": {
+  "label": "the placement line's best, not the champion",
+  "boards": [
+   {
+    "board": "1-Wire-Wing-pcb_1-Wire_Wing",
+    "below_1_in_run_1": true,
+    "differs_between_runs": false,
+    "runs": [
+     {
+      "run": "placement-v4-place-v1-p1-e7",
+      "T2": 0.979167,
+      "required": 48,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 0,
+      "T3": 11,
+      "clean": false,
+      "router_wall_s": 55.948,
+      "load1": 2.65,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa2-e7",
+      "T2": 0.979167,
+      "required": 48,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 0,
+      "T3": 11,
+      "clean": false,
+      "router_wall_s": 76.932,
+      "load1": 3.2,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa3-e7",
+      "T2": 0.979167,
+      "required": 48,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 0,
+      "T3": 11,
+      "clean": false,
+      "router_wall_s": 56.865,
+      "load1": 3.57,
+      "marked_for_load": false
+     }
+    ]
+   },
+   {
+    "board": "74Logic_SA_ADC_SA-ADC",
+    "below_1_in_run_1": true,
+    "differs_between_runs": false,
+    "runs": [
+     {
+      "run": "placement-v4-place-v1-p1-e7",
+      "T2": 0.997768,
+      "required": 448,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 0,
+      "T3": 96,
+      "clean": false,
+      "router_wall_s": 214.026,
+      "load1": 2.41,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa2-e7",
+      "T2": 0.997768,
+      "required": 448,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 0,
+      "T3": 96,
+      "clean": false,
+      "router_wall_s": 214.009,
+      "load1": 1.38,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa3-e7",
+      "T2": 0.997768,
+      "required": 448,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 0,
+      "T3": 96,
+      "clean": false,
+      "router_wall_s": 214.05,
+      "load1": 1.41,
+      "marked_for_load": false
+     }
+    ]
+   },
+   {
+    "board": "RX5808_diversityModule",
+    "below_1_in_run_1": true,
+    "differs_between_runs": true,
+    "runs": [
+     {
+      "run": "placement-v4-place-v1-p1-e7",
+      "T2": 0.989796,
+      "required": 98,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 0,
+      "T3": 30,
+      "clean": false,
+      "router_wall_s": 31.76,
+      "load1": 2.42,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa2-e7",
+      "T2": 0.989796,
+      "required": 98,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 0,
+      "T3": 30,
+      "clean": false,
+      "router_wall_s": 31.925,
+      "load1": 2.62,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa3-e7",
+      "T2": 1.0,
+      "required": 98,
+      "lost": 0,
+      "open_in_returned_board": 0,
+      "deleted_copper": 0,
+      "T3": 30,
+      "clean": false,
+      "router_wall_s": 33.931,
+      "load1": 15.75,
+      "marked_for_load": true
+     }
+    ]
+   },
+   {
+    "board": "a123-battery-integration_BCM",
+    "below_1_in_run_1": true,
+    "differs_between_runs": false,
+    "runs": [
+     {
+      "run": "placement-v4-place-v1-p1-e7",
+      "T2": 0.993827,
+      "required": 162,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 0,
+      "T3": 2,
+      "clean": false,
+      "router_wall_s": 92.148,
+      "load1": 1.5,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa2-e7",
+      "T2": 0.993827,
+      "required": 162,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 0,
+      "T3": 2,
+      "clean": false,
+      "router_wall_s": 92.017,
+      "load1": 2.27,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa3-e7",
+      "T2": 0.993827,
+      "required": 162,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 0,
+      "T3": 2,
+      "clean": false,
+      "router_wall_s": 94.541,
+      "load1": 4.36,
+      "marked_for_load": true
+     }
+    ]
+   },
+   {
+    "board": "cat-trainer_teensy_base_pcb",
+    "below_1_in_run_1": true,
+    "differs_between_runs": false,
+    "runs": [
+     {
+      "run": "placement-v4-place-v1-p1-e7",
+      "T2": 0.940299,
+      "required": 67,
+      "lost": 4,
+      "open_in_returned_board": 4,
+      "deleted_copper": 0,
+      "T3": 0,
+      "clean": false,
+      "router_wall_s": 52.469,
+      "load1": 2.65,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa2-e7",
+      "T2": 0.940299,
+      "required": 67,
+      "lost": 4,
+      "open_in_returned_board": 4,
+      "deleted_copper": 0,
+      "T3": 0,
+      "clean": false,
+      "router_wall_s": 53.644,
+      "load1": 3.23,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa3-e7",
+      "T2": 0.940299,
+      "required": 67,
+      "lost": 4,
+      "open_in_returned_board": 4,
+      "deleted_copper": 0,
+      "T3": 0,
+      "clean": false,
+      "router_wall_s": 54.387,
+      "load1": 3.18,
+      "marked_for_load": false
+     }
+    ]
+   },
+   {
+    "board": "motor-3xdrv8833-hw_ver1",
+    "below_1_in_run_1": true,
+    "differs_between_runs": false,
+    "runs": [
+     {
+      "run": "placement-v4-place-v1-p1-e7",
+      "T2": 0.928205,
+      "required": 195,
+      "lost": 14,
+      "open_in_returned_board": 14,
+      "deleted_copper": 0,
+      "T3": 4,
+      "clean": false,
+      "router_wall_s": 258.497,
+      "load1": 1.03,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa2-e7",
+      "T2": 0.928205,
+      "required": 195,
+      "lost": 14,
+      "open_in_returned_board": 14,
+      "deleted_copper": 0,
+      "T3": 4,
+      "clean": false,
+      "router_wall_s": 258.399,
+      "load1": 3.26,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa3-e7",
+      "T2": 0.928205,
+      "required": 195,
+      "lost": 14,
+      "open_in_returned_board": 14,
+      "deleted_copper": 0,
+      "T3": 4,
+      "clean": false,
+      "router_wall_s": 258.112,
+      "load1": 1.25,
+      "marked_for_load": false
+     }
+    ]
+   },
+   {
+    "board": "rgb-led_rgb-led-v2",
+    "below_1_in_run_1": true,
+    "differs_between_runs": false,
+    "runs": [
+     {
+      "run": "placement-v4-place-v1-p1-e7",
+      "T2": 0.984615,
+      "required": 65,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 1,
+      "T3": 2,
+      "clean": false,
+      "router_wall_s": 18.801,
+      "load1": 0.98,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa2-e7",
+      "T2": 0.984615,
+      "required": 65,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 1,
+      "T3": 2,
+      "clean": false,
+      "router_wall_s": 18.348,
+      "load1": 3.14,
+      "marked_for_load": false
+     },
+     {
+      "run": "placement-v4-place-v1-p1-aa3-e7",
+      "T2": 0.984615,
+      "required": 65,
+      "lost": 1,
+      "open_in_returned_board": 1,
+      "deleted_copper": 1,
+      "T3": 2,
+      "clean": false,
+      "router_wall_s": 16.904,
+      "load1": 0.6,
+      "marked_for_load": false
+     }
+    ]
+   }
+  ],
+  "placed_sha256_equal_run_1": {
+   "placement-v4-place-v1-p1-aa2-e7": {
+    "equal": 34,
+    "of": 34,
+    "differ": []
+   },
+   "placement-v4-place-v1-p1-aa3-e7": {
+    "equal": 34,
+    "of": 34,
+    "differ": []
+   }
+  },
+  "noisy_boards": [
+   "RX5808_diversityModule"
+  ],
+  "clean_flip_boards": []
+ },
+ "side_by_side": {
+  "grid_mean_T2_3_runs": 0.722373,
+  "grid_P0_fails_by_run": [
+   8,
+   8,
+   8
+  ],
+  "placement_v4_mean_T2_3_runs": 0.99462,
+  "placement_v4_P0_fails_by_run": [
+   0,
+   0,
+   0
+  ],
+  "floor": 0.005,
+  "verdict": null
+ },
+ "t1_table": [
+  {
+   "run": "grid-place-v1-p1-aa1-e7",
+   "board": "Amiga-A1012-PCB_Amiga-A1012",
+   "T1": 1,
+   "row_shorts": {
+    "net_contacts": 0,
+    "netless_contacts": 3,
+    "netless_bridges": 1,
+    "kicad_short_violations": 0
+   },
+   "row_t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 1,
+    "total": 1
+   },
+   "routed_drc": {
+    "present": true,
+    "short_items": 0,
+    "kinds": {},
+    "copper_types": {
+     "clearance": 8,
+     "solder_mask_bridge": 8
+    }
+   },
+   "p0_drc": {
+    "present": true,
+    "short_items": 0,
+    "copper_types": {
+     "clearance": 8,
+     "solder_mask_bridge": 8
+    }
+   },
+   "same_items_in_p0_drc": {
+    "by_uuid": 0,
+    "by_description": 0
+   }
+  },
+  {
+   "run": "grid-place-v1-p1-aa1-e7",
+   "board": "RX5808_diversityModule",
+   "T1": 6,
+   "row_shorts": {
+    "net_contacts": 6,
+    "netless_contacts": 0,
+    "netless_bridges": 0,
+    "kicad_short_violations": 6
+   },
+   "row_t1_kinds": {
+    "pad_to_pad": 6,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 6
+   },
+   "routed_drc": {
+    "present": true,
+    "short_items": 6,
+    "kinds": {
+     "pad to pad": 6
+    },
+    "copper_types": {
+     "shorting_items": 6,
+     "solder_mask_bridge": 36
+    }
+   },
+   "p0_drc": {
+    "present": true,
+    "short_items": 6,
+    "copper_types": {
+     "shorting_items": 6,
+     "solder_mask_bridge": 36
+    }
+   },
+   "same_items_in_p0_drc": {
+    "by_uuid": 6,
+    "by_description": 6
+   }
+  },
+  {
+   "run": "grid-place-v1-p1-aa2-e7",
+   "board": "Amiga-A1012-PCB_Amiga-A1012",
+   "T1": 1,
+   "row_shorts": {
+    "net_contacts": 0,
+    "netless_contacts": 3,
+    "netless_bridges": 1,
+    "kicad_short_violations": 0
+   },
+   "row_t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 1,
+    "total": 1
+   },
+   "routed_drc": {
+    "present": true,
+    "short_items": 0,
+    "kinds": {},
+    "copper_types": {
+     "clearance": 8,
+     "solder_mask_bridge": 8
+    }
+   },
+   "p0_drc": {
+    "present": true,
+    "short_items": 0,
+    "copper_types": {
+     "clearance": 8,
+     "solder_mask_bridge": 8
+    }
+   },
+   "same_items_in_p0_drc": {
+    "by_uuid": 0,
+    "by_description": 0
+   }
+  },
+  {
+   "run": "grid-place-v1-p1-aa2-e7",
+   "board": "RX5808_diversityModule",
+   "T1": 6,
+   "row_shorts": {
+    "net_contacts": 6,
+    "netless_contacts": 0,
+    "netless_bridges": 0,
+    "kicad_short_violations": 6
+   },
+   "row_t1_kinds": {
+    "pad_to_pad": 6,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 6
+   },
+   "routed_drc": {
+    "present": true,
+    "short_items": 6,
+    "kinds": {
+     "pad to pad": 6
+    },
+    "copper_types": {
+     "shorting_items": 6,
+     "solder_mask_bridge": 36
+    }
+   },
+   "p0_drc": {
+    "present": true,
+    "short_items": 6,
+    "copper_types": {
+     "shorting_items": 6,
+     "solder_mask_bridge": 36
+    }
+   },
+   "same_items_in_p0_drc": {
+    "by_uuid": 6,
+    "by_description": 6
+   }
+  },
+  {
+   "run": "grid-place-v1-p1-aa3-e7",
+   "board": "Amiga-A1012-PCB_Amiga-A1012",
+   "T1": 1,
+   "row_shorts": {
+    "net_contacts": 0,
+    "netless_contacts": 3,
+    "netless_bridges": 1,
+    "kicad_short_violations": 0
+   },
+   "row_t1_kinds": {
+    "pad_to_pad": 0,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 1,
+    "total": 1
+   },
+   "routed_drc": {
+    "present": true,
+    "short_items": 0,
+    "kinds": {},
+    "copper_types": {
+     "clearance": 8,
+     "solder_mask_bridge": 8
+    }
+   },
+   "p0_drc": {
+    "present": true,
+    "short_items": 0,
+    "copper_types": {
+     "clearance": 8,
+     "solder_mask_bridge": 8
+    }
+   },
+   "same_items_in_p0_drc": {
+    "by_uuid": 0,
+    "by_description": 0
+   }
+  },
+  {
+   "run": "grid-place-v1-p1-aa3-e7",
+   "board": "RX5808_diversityModule",
+   "T1": 6,
+   "row_shorts": {
+    "net_contacts": 6,
+    "netless_contacts": 0,
+    "netless_bridges": 0,
+    "kicad_short_violations": 6
+   },
+   "row_t1_kinds": {
+    "pad_to_pad": 6,
+    "with_track_via_zone": 0,
+    "other": 0,
+    "netless_bridges": 0,
+    "total": 6
+   },
+   "routed_drc": {
+    "present": true,
+    "short_items": 6,
+    "kinds": {
+     "pad to pad": 6
+    },
+    "copper_types": {
+     "shorting_items": 6,
+     "solder_mask_bridge": 36
+    }
+   },
+   "p0_drc": {
+    "present": true,
+    "short_items": 6,
+    "copper_types": {
+     "shorting_items": 6,
+     "solder_mask_bridge": 36
+    }
+   },
+   "same_items_in_p0_drc": {
+    "by_uuid": 6,
+    "by_description": 6
+   }
+  }
+ ],
+ "load": {
+  "rule": "a wave whose 1-minute load was above 6 before it started is marked; no run is dropped",
+  "marked": {
+   "grid-place-v1-p1-aa2-e7": {
+    "waves": [
+     4,
+     5
+    ],
+    "load1_before": [
+     13.8,
+     6.18
+    ],
+    "boards": [
+     "Open-Source-Power-Supply_PowerSupply_PCB",
+     "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
+     "PWRmeter_PWMeter",
+     "Phased-Array-Microphone-using-FPGA_SateliteMicrophone",
+     "QRPCard_QRPCard",
+     "RX5808_diversityModule",
+     "SynthDrumTrigger_Synth_Drum_Trigger",
+     "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2"
+    ]
+   },
+   "placement-v4-place-v1-p1-aa3-e7": {
+    "waves": [
+     4,
+     5,
+     6
+    ],
+    "load1_before": [
+     48.45,
+     23.55,
+     13.63
+    ],
+    "boards": [
+     "Open-Source-Power-Supply_PowerSupply_PCB",
+     "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
+     "PWRmeter_PWMeter",
+     "Phased-Array-Microphone-using-FPGA_SateliteMicrophone",
+     "QRPCard_QRPCard",
+     "RX5808_diversityModule",
+     "SynthDrumTrigger_Synth_Drum_Trigger",
+     "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2",
+     "WordClock_v2.0_WordClock_v2",
+     "a123-battery-integration_BCM",
+     "basic_esp_board_basic_esp_board",
+     "boards_shift-register-demo-v2"
+    ]
+   }
+  },
+  "ended_above_6_unmarked": {
+   "grid-place-v1-p1-aa2-e7": [
+    [
+     "Biscay_Blueeye_sipm-comp",
+     16.4
+    ]
+   ],
+   "placement-v4-place-v1-p1-aa3-e7": [
+    [
+     "Biscay_Blueeye_sipm-comp",
+     55.09
+    ]
+   ]
+  },
+  "readings": [
+   {
+    "time": "2026-10-10 20:16:40",
+    "step": 1,
+    "minute": 47.8,
+    "run": "-",
+    "wave": "-",
+    "label": "reading: load 16.4 at the end of aa2 wave 3, before wave 4",
+    "loadavg": [
+     16.04,
+     7.05,
+     3.98
+    ],
+    "pressure_cpu": "some avg10=0.65 avg60=3.50 avg300=1.34 total=13742059372",
+    "top": [
+     "%CPU ELAPSED COMMAND",
+     "50.0       0 python",
+     "25.0       0 zsh",
+     " 0.0       0 3",
+     " 0.0       0 uv",
+     " 0.0       0 ps"
+    ],
+    "cpu_2s": {
+     "busy_cpus_over_half": [
+      12,
+      17
+     ],
+     "mean_busy_pinned": 0.08,
+     "mean_busy_other": 0.1,
+     "n_cpus": 32,
+     "procs_running": "6/3644"
+    },
+    "busy": {
+     "0": 0.1,
+     "1": 0.18,
+     "2": 0.02,
+     "3": 0.08,
+     "4": 0.01,
+     "5": 0.01,
+     "6": 0.01,
+     "7": 0.01,
+     "8": 0.28,
+     "9": 0.01,
+     "10": 0.01,
+     "11": 0.0,
+     "12": 1.0,
+     "13": 0.02,
+     "14": 0.0,
+     "15": 0.0,
+     "16": 0.01,
+     "17": 0.82,
+     "18": 0.02,
+     "19": 0.02,
+     "20": 0.0,
+     "21": 0.0,
+     "22": 0.01,
+     "23": 0.04,
+     "24": 0.0,
+     "25": 0.0,
+     "26": 0.0,
+     "27": 0.18,
+     "28": 0.0,
+     "29": 0.01,
+     "30": 0.0,
+     "31": 0.01
+    }
+   },
+   {
+    "time": "2026-10-10 20:21:26",
+    "step": 1,
+    "minute": 52.5,
+    "run": "-",
+    "wave": "-",
+    "label": "reading: load 7.21 after aa2 wave 4, before wave 5",
+    "loadavg": [
+     6.72,
+     7.52,
+     4.94
+    ],
+    "pressure_cpu": "some avg10=0.04 avg60=1.44 avg300=1.68 total=13747857838",
+    "top": [
+     "%CPU ELAPSED COMMAND",
+     "50.0       0 python",
+     "25.0       0 zsh",
+     " 0.0       0 3",
+     " 0.0       0 uv",
+     " 0.0       0 ps"
+    ],
+    "cpu_2s": {
+     "busy_cpus_over_half": [],
+     "mean_busy_pinned": 0.02,
+     "mean_busy_other": 0.01,
+     "n_cpus": 32,
+     "procs_running": "1/3466"
+    },
+    "busy": {
+     "0": 0.01,
+     "1": 0.06,
+     "2": 0.01,
+     "3": 0.01,
+     "4": 0.01,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.02,
+     "8": 0.01,
+     "9": 0.02,
+     "10": 0.03,
+     "11": 0.01,
+     "12": 0.01,
+     "13": 0.01,
+     "14": 0.0,
+     "15": 0.02,
+     "16": 0.02,
+     "17": 0.02,
+     "18": 0.01,
+     "19": 0.03,
+     "20": 0.03,
+     "21": 0.01,
+     "22": 0.0,
+     "23": 0.01,
+     "24": 0.0,
+     "25": 0.03,
+     "26": 0.02,
+     "27": 0.0,
+     "28": 0.01,
+     "29": 0.0,
+     "30": 0.0,
+     "31": 0.0
+    }
+   },
+   {
+    "time": "2026-10-10 23:02:03",
+    "step": 3,
+    "minute": 14.0,
+    "run": "-",
+    "wave": "-",
+    "label": "reading: after placement-v4 aa3 wave 3, load 55 at its end",
+    "loadavg": [
+     55.08,
+     22.02,
+     9.64
+    ],
+    "pressure_cpu": "some avg10=32.34 avg60=34.41 avg300=14.18 total=13917022463",
+    "top": [
+     "%CPU ELAPSED COMMAND",
+     "50.0       0 python",
+     " 0.0       0 3",
+     " 0.0       0 zsh",
+     " 0.0       0 uv",
+     " 0.0       0 ps"
+    ],
+    "cpu_2s": {
+     "busy_cpus_over_half": [
+      2,
+      3,
+      4,
+      8,
+      12,
+      13,
+      16,
+      17,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      31
+     ],
+     "mean_busy_pinned": 0.56,
+     "mean_busy_other": 0.52,
+     "n_cpus": 32,
+     "procs_running": "13/4298"
+    },
+    "busy": {
+     "0": 0.46,
+     "1": 0.39,
+     "2": 0.51,
+     "3": 0.88,
+     "4": 0.75,
+     "5": 0.45,
+     "6": 0.38,
+     "7": 0.47,
+     "8": 0.51,
+     "9": 0.31,
+     "10": 0.31,
+     "11": 0.25,
+     "12": 0.51,
+     "13": 0.81,
+     "14": 0.43,
+     "15": 0.34,
+     "16": 0.82,
+     "17": 0.56,
+     "18": 0.27,
+     "19": 0.24,
+     "20": 0.5,
+     "21": 0.71,
+     "22": 0.89,
+     "23": 0.69,
+     "24": 0.66,
+     "25": 0.89,
+     "26": 0.66,
+     "27": 1.0,
+     "28": 0.26,
+     "29": 0.39,
+     "30": 0.44,
+     "31": 0.57
+    }
+   },
+   {
+    "time": "2026-10-10 23:03:03",
+    "step": 3,
+    "minute": 15.0,
+    "run": "-",
+    "wave": "-",
+    "label": "reading: before placement-v4 aa3 wave 5",
+    "loadavg": [
+     25.43,
+     19.67,
+     9.61
+    ],
+    "pressure_cpu": "some avg10=0.14 avg60=13.35 avg300=11.81 total=13917963938",
+    "top": [
+     "%CPU ELAPSED COMMAND",
+     "50.0       0 python",
+     " 0.0       0 3",
+     " 0.0       0 zsh",
+     " 0.0       0 uv",
+     " 0.0       0 ps"
+    ],
+    "cpu_2s": {
+     "busy_cpus_over_half": [
+      13,
+      16
+     ],
+     "mean_busy_pinned": 0.07,
+     "mean_busy_other": 0.07,
+     "n_cpus": 32,
+     "procs_running": "3/3675"
+    },
+    "busy": {
+     "0": 0.01,
+     "1": 0.02,
+     "2": 0.01,
+     "3": 0.01,
+     "4": 0.01,
+     "5": 0.02,
+     "6": 0.0,
+     "7": 0.03,
+     "8": 0.01,
+     "9": 0.0,
+     "10": 0.02,
+     "11": 0.0,
+     "12": 0.02,
+     "13": 1.0,
+     "14": 0.0,
+     "15": 0.0,
+     "16": 1.0,
+     "17": 0.01,
+     "18": 0.0,
+     "19": 0.0,
+     "20": 0.0,
+     "21": 0.0,
+     "22": 0.02,
+     "23": 0.0,
+     "24": 0.01,
+     "25": 0.01,
+     "26": 0.03,
+     "27": 0.01,
+     "28": 0.02,
+     "29": 0.0,
+     "30": 0.01,
+     "31": 0.01
+    }
+   },
+   {
+    "time": "2026-10-10 23:03:48",
+    "step": 3,
+    "minute": 15.7,
+    "run": "-",
+    "wave": "-",
+    "label": "reading: before placement-v4 aa3 wave 6",
+    "loadavg": [
+     14.64,
+     17.68,
+     9.42
+    ],
+    "pressure_cpu": "some avg10=0.02 avg60=6.44 avg300=10.16 total=13918088352",
+    "top": [
+     "%CPU ELAPSED COMMAND",
+     "50.0       0 python",
+     "25.0       0 zsh",
+     " 0.0       0 3",
+     " 0.0       0 uv",
+     " 0.0       0 ps"
+    ],
+    "cpu_2s": {
+     "busy_cpus_over_half": [
+      0,
+      13
+     ],
+     "mean_busy_pinned": 0.08,
+     "mean_busy_other": 0.07,
+     "n_cpus": 32,
+     "procs_running": "3/3667"
+    },
+    "busy": {
+     "0": 0.85,
+     "1": 0.12,
+     "2": 0.01,
+     "3": 0.01,
+     "4": 0.02,
+     "5": 0.0,
+     "6": 0.03,
+     "7": 0.0,
+     "8": 0.03,
+     "9": 0.0,
+     "10": 0.0,
+     "11": 0.0,
+     "12": 0.01,
+     "13": 1.0,
+     "14": 0.0,
+     "15": 0.0,
+     "16": 0.15,
+     "17": 0.01,
+     "18": 0.01,
+     "19": 0.01,
+     "20": 0.03,
+     "21": 0.03,
+     "22": 0.02,
+     "23": 0.0,
+     "24": 0.0,
+     "25": 0.0,
+     "26": 0.0,
+     "27": 0.0,
+     "28": 0.0,
+     "29": 0.0,
+     "30": 0.03,
+     "31": 0.01
+    }
+   }
+  ]
+ },
+ "bar_file": "scoreboard/baselines/grid-e7-place-v1.json",
+ "noise_file": "scoreboard/noise/e7-place-v1.json",
+ "not_in_this_report": [
+  "no reference run of place-v1 under p1 or e7",
+  "no line_gain verdict",
+  "no promotion",
+  "scoreboard/champions.json is unchanged (no place-v1 entry)"
+ ],
+ "release": "e7",
+ "release_commit": "fdd5eef",
+ "scorer_release_commit": "c7abc45",
+ "rows": "Rows: the stored p1 runs' placed and routed boards scored again under e7 (pcb-iy84), composed into run folders runs/eval/<stored id>-e7 by scoreboard/tools/compose_place_e7.py; nothing was routed or placed again (letter A of the pad-model request; runs/referee/e7-rescore/PLAN.md lines 34-35). A board with no routed board keeps the suite's P0 row (T2 = 0).",
+ "composed_record": "runs/referee/e7-step3/place-composed-record.json",
+ "composed_from": {
+  "grid-place-v1-p1-aa1-e7": "grid-place-v1-p1-aa1",
+  "grid-place-v1-p1-aa2-e7": "grid-place-v1-p1-aa2",
+  "grid-place-v1-p1-aa3-e7": "grid-place-v1-p1-aa3",
+  "placement-v4-place-v1-p1-e7": "placement-v4-place-v1-p1",
+  "placement-v4-place-v1-p1-aa2-e7": "placement-v4-place-v1-p1-aa2",
+  "placement-v4-place-v1-p1-aa3-e7": "placement-v4-place-v1-p1-aa3"
+ },
+ "checks_replaced": [
+  "summary.json = summarize(rows): the composer writes the summary from the composed rows, so the check cannot fail; in its place the composer compares the e7 summary with the stored run's summary.json and lists the keys that differ (place-composed-record.json: summary_keys_that_differ_from_stored)",
+  "the rows' evaluator label: written by the composer; the witness is each row's table.json row (exit 0, evaluator e7, cap 200, three sha_ok flags), its child tier vector equal to tiers-full.json, and the child's input and routed sha256 equal to the stored row's sha256.placed and sha256.routed",
+  "P0 under e7: not computed again; eval/placement.py and the eval modules it imports are the same blobs at fdd5eef as at c7abc45 (git diff, checked by the composer)",
+  "KiCad DRC JSON (routed_drc.json, p0_drc.json): the routing-time reports of the same board files, reached through the composed folders' links; the re-score kept no DRC JSON (E0 is met for the tier vector only: pcb-37dp)",
+  "the wave recorder's loads, marks and wall times, cpus and jobs: the stored runs' (no routing under e7)",
+  "t1_kinds and t3_kinds of a row: the stored values, kept only where the e7 tier vector leaves T1, detail.shorts and detail.error_types as stored (the composer sets them to null elsewhere and lists the rows)"
+ ],
+ "e6_to_e7": {
+  "runs": {
+   "grid-place-v1-p1-aa1-e7": {
+    "rows": 34,
+    "scored_again": 26,
+    "tier_vector_differs": {},
+    "summary_keys_that_differ": []
+   },
+   "grid-place-v1-p1-aa2-e7": {
+    "rows": 34,
+    "scored_again": 26,
+    "tier_vector_differs": {},
+    "summary_keys_that_differ": []
+   },
+   "grid-place-v1-p1-aa3-e7": {
+    "rows": 34,
+    "scored_again": 26,
+    "tier_vector_differs": {},
+    "summary_keys_that_differ": []
+   },
+   "placement-v4-place-v1-p1-e7": {
+    "rows": 34,
+    "scored_again": 34,
+    "tier_vector_differs": {},
+    "summary_keys_that_differ": []
+   },
+   "placement-v4-place-v1-p1-aa2-e7": {
+    "rows": 34,
+    "scored_again": 34,
+    "tier_vector_differs": {},
+    "summary_keys_that_differ": []
+   },
+   "placement-v4-place-v1-p1-aa3-e7": {
+    "rows": 34,
+    "scored_again": 34,
+    "tier_vector_differs": {},
+    "summary_keys_that_differ": []
+   }
+  },
+  "boards_that_differ": [],
+  "request": "comms/rfc/2026-10-11-pad-model-drill-offset.md",
+  "request_named": [
+   "PWRmeter_PWMeter"
+  ],
+  "differ_and_not_named_by_the_request": [],
+  "keys_compared": "T0..T5 (wl ratio, vias, runtime), clean_pass, flags"
+ },
+ "against_p1": {
+  "p1_files": [
+   "scoreboard/noise/p1-place-v1.json",
+   "scoreboard/baselines/grid-p1-place-v1.json"
+  ],
+  "floor": {
+   "p1": 0.005,
+   "e7": 0.005
+  },
+  "se_diff": {
+   "p1": 0.001002,
+   "e7": 0.001002
+  },
+  "bar_mean_T2": {
+   "p1": 0.722373,
+   "e7": 0.722373
+  },
+  "boards_with_another_bar_T2": [],
+  "boards_with_another_clean_by_run": [],
+  "line_best_floor": {
+   "p1": 0.005,
+   "e7": 0.005
+  }
+ }
+}
