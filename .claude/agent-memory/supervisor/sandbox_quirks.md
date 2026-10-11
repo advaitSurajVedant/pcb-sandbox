@@ -16,8 +16,10 @@ metadata:
   (subtype != success OR the role has an in_progress bead). So a successful multi-step bead left in_progress
   trips it. A step can report turns above the cap (90/80) and still end with subtype success. Check `bd show`,
   the commit and the handoff before you treat it as stuck.
-- The `turns` in registry/tokens.jsonl count tool calls, not messages (202419: 94 calls in 43 messages gave 96, and
-  `--max-turns 80` did not cut the step). Roles count messages, so a handoff's "about N turns" is about half. To
+- The `turns` in registry/tokens.jsonl do not map to one thing. 10-09 (202419): 94 calls in 43 messages gave 96, and
+  `--max-turns 80` did not cut the step. 10-11 (152454, builder): 78 calls in 60 messages gave 61, and the cap of 60
+  cut the step. So count both each time and say which one matches; do not assume. A cut step is cut by messages.
+  Roles count messages, so a handoff's "about N turns" can be about half the recorded turns. To
   count the messages: grep '"type":"tool_use"' <f> | grep -o '"id":"msg_[^"]*"' | sort -u | wc -l. My own cap is 30.
 - pgrep here sees only the sandbox's own processes. For a job, read the heartbeat: `tools/gpu-run --status <id>`.
 - Bash blocks `f=~/...` (tilde in an assignment). Use the absolute path /home/advait/.claude/projects/... instead.
