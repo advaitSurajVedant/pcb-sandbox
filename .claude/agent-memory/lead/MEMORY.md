@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of an open-connection table](review_open_connection_table.md) — read each class against the stored human-placement run (rows + router logs) before calling it a cause; threshold margins; class order hides budget-bound rows; A/A runs pair per board; place meta has no scorer field
+- [PLAN after a gate pass with no known cause](plan_after_gate_pass_no_cause.md) — jq reads of the stored run first; builder [measure] with log-backed columns and fixed cluster names; grid A/A ids (34 min per grid run); defer the exploring line's in_progress bead; never cd
 - [REVIEW of a gate run and a search table](review_gate_run_and_search_table.md) — compare the search's own value with the scorer column per changed board (same sha256, two router logs); place-v1 recount jq; margin counted twice in a time rule; STATUS from one part file + sed -n slices
 - [PLAN: builder table and Referee run both route](plan_two_foreground_routing_steps.md) — both in the foreground of one cycle (steps are sequential); size calls from the script's sh() limits; step ends at 90 min; place_suite skips boards with rows (-rr run id); p1 record = item 0; uptime first
 - [REVIEW of a table run cut at the step's end](review_cut_background_table.md) — "foreground, each call under 10 min" must hold one board's worst case (sum the stages), else run_in_background dies with the session; code + tests + table = 2 steps; witness by file times, no ps

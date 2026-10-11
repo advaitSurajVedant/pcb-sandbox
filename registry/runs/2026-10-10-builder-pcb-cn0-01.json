@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-10-builder-pcb-cn0-01",
+  "role": "builder",
+  "task": "pcb-cn0",
+  "hypothesis": "the 23 open connections of placement-v4 on 7 place-v1 boards fall into few named causes readable from stored files (pad gaps, part distance, sides, router time left)",
+  "commit": "34a4843",
+  "config": {"script": "scripts/place_open_diag.py", "inputs": ["runs/eval/placement-v4-place-v1-p1", "runs/eval/place-v1-reference-v21-e6"], "need_gap": "2 x Default netclass clearance + Default track width, routed.kicad_pro"},
+  "dataset": "7 place-v1 boards of placement-v4 with T2 < 1",
+  "seeds": [],
+  "budget": {"wall_s": 0, "gpu_h": 0},
+  "used": {"wall_s": 60, "gpu_h": 0},
+  "outputs": ["runs/builder/place-open-diag/table.tsv", "scripts/place_open_diag.py", "tests/test_place_open_diag.py"],
+  "informational_metrics": {"rows": 23, "G1": 4, "G2": 2, "G3": 0, "G4": 3, "G5": 10, "REST": 6, "in_two_of_G1_G3": 2, "motor_rows": 14, "no_routing": true},
+  "status": "done"
+}
