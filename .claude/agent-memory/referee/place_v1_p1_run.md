@@ -32,3 +32,14 @@ scoreboard/reports/2026-10-10-placement-v4-place-v1-p1.{md,json}. See [[p1-score
   and 214 s with no reroute stage in router.log.
 - "T3 = 0 on n" is not the clean count: a board with T3 0 and T2 below 1 is not clean (cat-trainer here).
 - Capped DRC types on 7 boards, silk only (warnings): say it next to the gate reading.
+
+**A/A runs (pcb-cld, from 2026-10-10 19:28):** the wave recorder is runs/referee/place-v1-p1-aa/rec.py (git-ignored, on
+disk): `rec.py pre RUN N [go] && place_suite ... --boards <wave N> && rec.py post RUN N`, one Bash call per wave;
+step.json holds item 0's date for the 55-minute rule; playbook draft run-place-suite-waves.
+- A GRID run takes about 34 min, not 18: in most waves one board runs to about 260 s. A step holds one grid run plus
+  about 6 waves. Plan steps from measured minutes per run, and say so to the lead when the bead's step count is tight.
+- The grid finds no fit on 8 of 34 boards under p1 (placer status failed, P0 fail, T2 0): a result, never re-run.
+- The line place_suite prints after a --boards call covers that call's boards only; wave 9 can be chained with the
+  no --boards call (scored_now 0) and `post RUN summary` in one Bash call.
+- Load bursts not from the run do happen (1-minute load 16.4 for a few minutes at 20:15): ps is blind in the sandbox,
+  so `rec.py reading` samples /proc/stat per core for 2 s (is the burst still on, and on the pinned cores?).
