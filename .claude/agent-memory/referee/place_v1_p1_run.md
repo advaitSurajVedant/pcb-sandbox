@@ -1,0 +1,34 @@
+---
+name: place-v1-p1-run
+description: How a place-v1 run that counts under scorer p1 is launched, recorded and reported (first rows 2026-10-10, placement@v4, gate 2 PASS); timings, row fields and traps
+metadata:
+  type: project
+---
+
+The first rows under placement scorer p1 are placement@v4's (pcb-k9f, 2026-10-10): run id placement-v4-place-v1-p1,
+gate 2 reading PASS (P0 34/34, T0 and T1 failures 0, mean T2 .99452, T2 = 1 on 27, clean 19/34 and 19 of the 23
+boards with input_t3.n = 0). One run: no bar, no noise file, no line_gain. Report
+scoreboard/reports/2026-10-10-placement-v4-place-v1-p1.{md,json}. See [[p1-scorer-release]], [[place-e2e-scorer]].
+
+**Why:** the grid floor's A/A runs and the p1 reference run must use the same procedure and the same two values
+(--jobs 4, --cpus 0-7,16-23), or the columns of the place-v1 table are not comparable.
+
+**How to apply:**
+- Procedure (scratch in runs/referee/placement-v4-p1/, nothing under eval/): `rec.py pre && place_suite ... --boards
+  A,B,C,D; rec.py load "<label>"; rec.py post <run dir> after-batch-1`, 8 more batch calls, one call with no --boards
+  (scored_now 0, whole-suite summary.json), `rec.py post <run dir> at-end`, `report.py`. rec.py pre exits 1 when the
+  tree is not the p1 tree (status, diff names, VERSION, same_eval_tree, SCORER, pin and placer diffs, registered
+  command), so routing cannot start. report.py has the run id and the report stem typed in: copy it for a new run.
+- 34 boards in 9 foreground calls of 4 took 18 min of wall time (a call 1 to 4.5 min, far under the 10 min cap);
+  router 1390 s in sum, placer 25 s. About 43 tool calls with the scripts written in the step; a repeat needs about 20.
+- `tools/gpu-run --status` with no id only lists job ids: read the newest ones by id to see "finished".
+- A `uv run python -c "..."` call is refused by the permission check: put the call in a script file
+  ([[bash-permission-check]]).
+- Rows are keyed by "board" (not "id"). The suite file's top-level "input_t3" is a text; the per-board count is
+  boards[].input_t3.n (23 boards at 0). summary.json's "clean" counts over rows only.
+- Below T2 = 1: routed_drc.json is the DRC of the board as the router returned it (the same call tiers makes), so
+  open = min(lost, its unconnected_items), deleted = the rest. In this run all 7 boards' losses were open connections;
+  5 of the 7 ended at 19 to 92 s of 300 (the router returns early with connections open), motor and 74Logic ran 258
+  and 214 s with no reroute stage in router.log.
+- "T3 = 0 on n" is not the clean count: a board with T3 0 and T2 below 1 is not clean (cat-trainer here).
+- Capped DRC types on 7 boards, silk only (warnings): say it next to the gate reading.
