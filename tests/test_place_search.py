@@ -29,7 +29,7 @@ def _fake(tmp_path, values):
     fx = tmp_path / "fixed.json"
     fx.write_text("{}")
 
-    def place_fn(i, f, o, sp, lg):
+    def place_fn(i, f, o, sp, lg, lim=300.0):
         o.write_text("placed-%s" % sp)
         return True
 
@@ -82,3 +82,19 @@ def test_state0_without_value_returns_state0(tmp_path):
     out = tmp_path / "out.kicad_pcb"
     log = ps.search(inp, fx, out, 300, tmp_path / "w", killed, vf, pf)
     assert log["returned"] == ps.STATE0[0] and log["value"] is None and out.read_text() == "placed-2.0"
+
+
+def test_placer_limit_is_time_left(tmp_path):
+    inp, fx, _, rf, vf = _fake(tmp_path, {"placed-2.0": (0, 2, 0), "placed-0.0": (0, 2, 0),
+                                          "placed-3.0": (0, 2, 0), "placed-1.0": (0, 2, 0)})
+    lims = []
+
+    def pf(i, f, o, sp, lg, lim):
+        lims.append(lim)
+        o.write_text("placed-%s" % sp)
+        return True
+    ps.search(inp, fx, tmp_path / "out.kicad_pcb", 100, tmp_path / "w", rf, vf, pf)
+    assert lims and lims[0] <= 75 and all(1.0 <= x <= 75 for x in lims)
+    lims.clear()
+    ps.search(inp, fx, tmp_path / "out2.kicad_pcb", 1000, tmp_path / "w2", rf, vf, pf)
+    assert max(lims) == 300.0

@@ -1,0 +1,30 @@
+{
+ "run_id": "2026-10-10-builder-bq5-01",
+ "role": "builder",
+ "task": "pcb-bq5",
+ "hypothesis": "Choosing per board among placer settings by the pinned router's routed value raises completion and clean count over placement-v4's single setting, inside the 300 s placer cap",
+ "commit": "HEAD 7aa00cf plus router/search/place_search.py (placer kill limit = min(300, time left)) and tests/test_place_search.py (+1 test)",
+ "config": {
+  "command": "scripts/place_search_table.py --jobs 3 --no-e2e --only <3 ids> (x3), then --only <id> for 3 changed boards, then no flags",
+  "seed": 0,
+  "cpus": "none (no CPU group)",
+  "jobs": 3,
+  "uptime_load1": "0.92 at 18:29, 1.8 before call 1, 2.0 before call 2, 2.8 before call 3, 2.8/4.3/2.0 before e2e calls"
+ },
+ "dataset": "9 place-v1 boards of scripts/place_search_table.BOARDS (informational)",
+ "seeds": [0],
+ "budget": {"wall_s": 5400, "gpu_h": 0},
+ "used": {"wall_s": 1000, "gpu_h": 0},
+ "outputs": ["runs/builder/joint-search-v2/table.tsv", "runs/builder/joint-search-v2/*/log.json"],
+ "informational_metrics": {
+  "boards_changed": "3 of 9: RX5808 (spread0), cat-trainer (spread0), rgb-led (spread3)",
+  "e2e_T2_state0_to_returned": "RX5808 .9898 -> 1.0; rgb-led .9846 -> 1.0 (clean True); cat-trainer .9403 -> .9851",
+  "R1": "yes, all 9 p0 True, no track/via",
+  "R2": "yes, longest wall 262.9 s (motor-3xdrv8833-hw_ver1)",
+  "R3": "yes",
+  "R4": "yes, QRPCard and Biscay return v4-spread2",
+  "no_time": "trials skipped for time on 74Logic (2), motor (2), a123 (1), 1-Wire (1), cat-trainer (1)"
+ },
+ "outcome": "3 of 9 boards improved by the routed-value choice, none worse; time rule skips trials on slow boards (not tuned here).",
+ "status": "done"
+}

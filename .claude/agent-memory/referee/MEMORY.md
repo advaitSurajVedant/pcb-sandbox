@@ -1,5 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [place-v1 p1 run](place_v1_p1_run.md) — first p1 rows: placement@v4 gate 2 PASS (34/34); rec.py pre/post/load + report.py; 9 calls of 4 boards, 18 min; --jobs 4 --cpus 0-7,16-23 for every later column; rows keyed "board"
 - [p1 scorer release](p1_scorer_release.md) — p1 released beside e6 (c7abc45, RELEASES line done); test_p1_release fails on any eval/ file outside the placement set; write tree commit + git status at each place-v1 launch; RELEASES' last line is no longer the evaluator's
 - [gate reading from stored rows](gate_reading_stored_rows.md) — read_rows → check_rows → keep_e0 → make_report (joint-search-v1-e6); E0 in <run>/e0/, not s0; load list by rule ≠ folder-time guess
 - [place-v1 release material](place_v1_release_material.md) — release RFC accepted with every default (name p1 beside e6: p1 scorer release); import_closure.py; make_place_v1 [--check]; sha 90f48f35; input_t3 parts split; pin-move traps
