@@ -205,7 +205,240 @@ def build(label: str, records: list, problems: list) -> dict:
     d["beside"] = beside_rows(d)
     for b, v in d["boards"].items():
         v["ran_in_beside_window_of_runs"] = [w["run"] for w in d["beside"] if b in w["boards_in_window"]]
+    lw = load_window(d, label)
+    if lw is not None:
+        d["load_window"] = lw
     return d
+
+
+# Load window inside one run (pcb-y6d). Which boards, the counts a to d and the readings S and D were fixed in the
+# bead before the table was read; "wider_s" and less_work() are the Referee's additions, fixed before the rows were
+# read. The floors are not touched by anything here.
+LOAD_WINDOWS = {"dev-v2": {"run": 2, "name": "aa2", "load1_above": 6.0, "near_budget_s": 10.0, "wider_s": 60.0,
+                           "about": "about 11:45 to 12:05 on 2026-10-10; by the lead's notes no cycle step ran "
+                                    "then; cause not found"}}
+LOG_KEYS = ("fr_final.unrouted, legalize.passes, len(reroute.rounds), fallback.tried, fallback.added, "
+            "fallback.after[1] (reroute.after[1] where the log has no fallback), fallback.end_left_s, total_s")
+
+
+def _dig(x, *keys):
+    for key in keys:
+        if isinstance(x, dict):
+            x = x.get(key)
+        elif isinstance(x, list) and isinstance(key, int) and -len(x) <= key < len(x):
+            x = x[key]
+        else:
+            return None
+    return x
+
+
+def log_counters(run_id: str, folder: str, board: str) -> dict:
+    """The router's own counters (LOG_KEYS) from the last JSON line of the board's candidate.log; {} if none."""
+    p = ROOT / "runs/eval" / run_id / folder / board / "s0" / "candidate.log"
+    log = None
+    for ln in reversed(p.read_text().splitlines() if p.exists() else []):
+        try:
+            x = json.loads(ln)
+        except ValueError:
+            continue
+        if isinstance(x, dict):
+            log = x
+            break
+    if log is None:
+        return {}
+    rounds, left = _dig(log, "reroute", "rounds"), _dig(log, "fallback", "after", 1)
+    return {"pass1_unrouted": _dig(log, "fr_final", "unrouted"), "legalize_passes": _dig(log, "legalize", "passes"),
+            "reroute_rounds": len(rounds) if isinstance(rounds, list) else None,
+            "fallback_tried": _dig(log, "fallback", "tried"), "fallback_added": _dig(log, "fallback", "added"),
+            "left_before_cleanup": left if left is not None else _dig(log, "reroute", "after", 1),
+            "end_left_s": _dig(log, "fallback", "end_left_s"), "total_s": log.get("total_s")}
+
+
+def less_work(c: list, k: int):
+    """True if run k has more connections left before the cleanup than every other run, or fewer reroute rounds
+    than every other run without fewer connections left than all of them. None if a counter is missing."""
+    r, u = [x.get("reroute_rounds") for x in c], [x.get("left_before_cleanup") for x in c]
+    if any(v is None for v in r + u):
+        return None
+    o = [j for j in range(len(c)) if j != k]
+    return bool(u[k] > max(u[j] for j in o) or (r[k] < min(r[j] for j in o) and not u[k] < min(u[j] for j in o)))
+
+
+def load_window(d: dict, label: str):
+    """One run's boards that started or ended above a 1-minute load, compared across the runs (pcb-y6d). None if
+    the suite has no such window or no board in it."""
+    cfg, nr, B = LOAD_WINDOWS.get(label), d["n_runs"], d["boards"]
+    if not cfg or nr < 3 or cfg["run"] > nr:
+        return None
+    k = cfg["run"] - 1
+    o = [j for j in range(nr) if j != k]
+
+    def above(x):
+        return x is not None and x > cfg["load1_above"]
+
+    by_start = [b for b, v in B.items() if above(v["load1_start_by_run"][k])]
+    names = [b for b, v in B.items() if b in by_start or above(v["load1_end_by_run"][k])]
+    if not names:
+        return None
+    names.sort(key=lambda b: (B[b]["started_by_run"][k] or "", b))
+    budget = float((d.get("budget") or {}).get("wall_s_per_board") or 300)
+
+    def near(b, s):
+        rt = B[b]["runtime_s_by_run"][k]
+        return rt is not None and rt >= budget - s
+
+    def se(boards, runs):
+        rows = [[B[b]["T2_by_run"][j] for j in runs] for b in boards]
+        if not rows or any(x is None for row in rows for x in row):
+            return None
+        var = [sum((x - sum(row) / len(row)) ** 2 for x in row) / (len(row) - 1) for row in rows]
+        return round((2 * sum(var)) ** 0.5 / len(rows), 6)
+
+    def total(key, j):
+        col = [B[b][key][j] for b in names]
+        return None if any(x is None for x in col) else round(sum(col), 1)
+
+    def ratio(b, j):
+        c, w = B[b]["cpu_s_by_run"][j], B[b]["wall_s_by_run"][j]
+        return round(c / w, 3) if c is not None and w else None
+
+    means = [round(sum(B[b]["T2_by_run"][j] or 0.0 for b in names) / len(names), 6) for j in range(nr)]
+    alone = [odd_one_out(d, names, j) for j in range(nr)]
+    d_win = abs(means[k] - sum(means[j] for j in o) / len(o))
+    d_oth = max(abs(means[i] - means[j]) for i in o for j in o)
+    wider = [b for b in names if near(b, cfg["wider_s"])]
+    bound = [b for b in wider if near(b, cfg["near_budget_s"])]
+    work = {b: [log_counters(rid, SUITES[label][0], b) for rid in RUN_IDS[:nr]] for b in wider}
+    flags = {b: [less_work(c, j) for j in range(nr)] for b, c in work.items()}
+    ends = [c["total_s"] + c["end_left_s"] for cs in work.values() for c in cs
+            if c.get("total_s") is not None and c.get("end_left_s") is not None]
+    se_o = se([b for b, v in B.items() if v["group"] == "real"], o)
+    tests = {"a": len(alone[k]) <= max(len(alone[j]) for j in o), "b": d_win <= d_oth + 1e-9,
+             "c": all(flags[b][k] is False for b in bound)}
+    c_wider = all(flags[b][k] is False for b in wider)
+    return {"run": cfg["run"], "name": cfg["name"], "about": cfg["about"], "task": "pcb-y6d",
+            "rule": {key: cfg[key] for key in ("load1_above", "near_budget_s", "wider_s")}, "budget_s": budget,
+            "n_boards": len(names), "n_by_start_value_alone": len(by_start),
+            "boards": [{"board": b, "T2_by_run": B[b]["T2_by_run"], "clean_by_run": B[b]["clean_by_run"],
+                        "wall_s_by_run": B[b]["wall_s_by_run"], "cpu_s_by_run": B[b]["cpu_s_by_run"],
+                        "cpu_per_wall_by_run": [ratio(b, j) for j in range(nr)],
+                        "load1_start": B[b]["load1_start_by_run"][k], "load1_end": B[b]["load1_end_by_run"][k],
+                        "runtime_s": B[b]["runtime_s_by_run"][k],
+                        "within_near_budget": near(b, cfg["near_budget_s"])} for b in names],
+            "a_run_alone_differs_count": [len(x) for x in alone], "a_boards_by_run": alone,
+            "b_mean_T2_by_run": means, "b_window_run_vs_mean_of_others": round(d_win, 6),
+            "b_others_apart": round(d_oth, 6), "se_diff_window_boards": se(names, range(nr)),
+            "wall_s_by_run": [total("wall_s_by_run", j) for j in range(nr)],
+            "cpu_s_by_run": [total("cpu_s_by_run", j) for j in range(nr)],
+            "c_within_near_budget": bound, "c_wider": wider, "c_work": work, "c_less_work_by_run": flags,
+            "c_less_work_count_wider": [sum(1 for b in wider if flags[b][j] is True) for j in range(nr)],
+            "c_router_end_s_range": [round(min(ends), 1), round(max(ends), 1)] if ends else None,
+            "d_se_diff_without_window_run": se_o,
+            "d_floor_without_window_run": None if se_o is None else max(round(2.5 * se_o, 6), 0.005),
+            "tests": tests, "reading": "S" if all(tests.values()) else "D",
+            "reading_if_c_on_wider_list": "S" if tests["a"] and tests["b"] and c_wider else "D"}
+
+
+def load_sentence(d: dict) -> str:
+    """Which load values the 'no run is dropped' line used, with the per-board values beside them."""
+    nr, hi, n_above = d["n_runs"], [], []
+    for j in range(nr):
+        pairs = [((v.get("load1_start_by_run") or [None] * nr)[j], (v.get("load1_end_by_run") or [None] * nr)[j])
+                 for v in d["boards"].values()]
+        vals = [x for p in pairs for x in p if x is not None]
+        hi.append(float(max(vals)) if vals else None)
+        n_above.append(sum(1 for p in pairs if any(x is not None and x > 6 for x in p)))
+    x = d.get("load_window")
+    see = f" (section Load window inside {x['name']})" if x else ""
+    return ("No run is dropped for load. This line used only those two 5-minute values per run. Per board, the "
+            "1-minute load at its start and at its end (cpu.json load_start[0], load_end[0]) was at most "
+            f"{tri(hi, 2)} in run 1 / 2 / 3, and {tri(n_above)} boards started or ended above 6{see}.")
+
+
+def load_window_section(res: dict) -> list:
+    out = []
+    for label, d in res.items():
+        x = d.get("load_window")
+        if not x:
+            continue
+        r, n, B, rule, t = x["run"], x["n_boards"], d["boards"], x["rule"], x["tests"]
+        a, bound, wider, flags = x["a_run_alone_differs_count"], x["c_within_near_budget"], x["c_wider"], \
+            x["c_less_work_by_run"]
+        out += ["", f"## Load window inside {x['name']}", "",
+                f"{label}, run {r} ({x['about']}). Window boards, by the rule fixed in {x['task']} before this table "
+                f"was read: the 1-minute load at the board's start or at its end in run {r} (cpu.json load_start[0], "
+                f"load_end[0]) is above {rule['load1_above']:g}: {n} of {len(B)} boards "
+                f"({x['n_by_start_value_alone']} by the start value alone), listed in the order they ran. No number "
+                "outside this section is changed by it: the floors come from all 3 runs.", "",
+                "| board | T2 run 1 / 2 / 3 | clean | wall s 1 / 2 / 3 | CPU s 1 / 2 / 3 | CPU s per wall s 1 / 2 / 3 "
+                f"| run {r} load at start | at end | run {r} row within {rule['near_budget_s']:g} s of "
+                f"{x['budget_s']:g} s (its runtime_s) |", "|---|---|---|---|---|---|---|---|---|"]
+        for e in x["boards"]:
+            out.append(f"| {e['board']} | {tri(e['T2_by_run'], 4)} | {yn(e['clean_by_run'])} | "
+                       f"{tri(e['wall_s_by_run'])} | {tri(e['cpu_s_by_run'])} | {tri(e['cpu_per_wall_by_run'], 2)} | "
+                       f"{fmt(e['load1_start'], 2)} | {fmt(e['load1_end'], 2)} | "
+                       f"{'yes' if e['within_near_budget'] else 'no'} ({fmt(e['runtime_s'], 1)}) |")
+
+        def work(b):
+            e = next(e for e in x["boards"] if e["board"] == b)
+
+            def col(key):
+                return tri([w.get(key) for w in x["c_work"][b]])
+
+            return (f"  - {b}: CPU s per wall s {tri(e['cpu_per_wall_by_run'], 2)}; unrouted after pass 1 "
+                    f"{col('pass1_unrouted')}; legalize passes {col('legalize_passes')}; reroute rounds "
+                    f"{col('reroute_rounds')}; fallback tried {col('fallback_tried')}, added {col('fallback_added')}; "
+                    f"connections left before the cleanup {col('left_before_cleanup')}; end_left_s "
+                    f"{col('end_left_s')}; less work than both other runs, run 1 / 2 / 3: {yn(flags[b])}")
+
+        k_alone = x["a_boards_by_run"][r - 1]
+        named = "; ".join(f"{b} (T2 {tri(B[b]['T2_by_run'], 4)}, clean {yn(B[b]['clean_by_run'])})" for b in k_alone)
+        tail = f" Run {r} alone: {named}." if named else ""
+        span = x["c_router_end_s_range"]
+        why = (f"the router stops by itself before the budget: total_s + fallback.end_left_s is {tri(span)} s, "
+               "lowest and highest, in the logs read here" if span else "no log read")
+        rest = [b for b in wider if b not in bound]
+        g = d["groups"]["real"]
+        oth = " and ".join(str(j + 1) for j in range(d["n_runs"]) if j != r - 1)
+        c_hit = [b for b in bound if flags[b][r - 1] is not False]
+        w_hit = [b for b in wider if flags[b][r - 1] is not False]
+        word = {True: "holds", False: "FAILS"}
+        verdict = (f"run {r} ({x['name']}) stays; the published floor stands." if x["reading"] == "S" else
+                   f"boards: {', '.join(sorted(set(k_alone) | set(c_hit))) or 'none singly (the means, b)'}. No "
+                   "number is changed and no run is ordered: dropping a run for load is the human's decision.")
+        out += ["", f"- a. Boards where one run alone differs in T2 or clean status and the other two agree, run 1 / "
+                    f"2 / 3: {tri(a)}.{tail}",
+                f"- b. Mean T2 of the {n} window boards, run 1 / 2 / 3: {tri(x['b_mean_T2_by_run'], 6)}. Run {r} "
+                f"against the mean of the other two: {fmt(x['b_window_run_vs_mean_of_others'], 6)}; the other two "
+                f"apart: {fmt(x['b_others_apart'], 6)}. For scale only: the SE of a difference of two runs' means on "
+                f"these {n} boards is {fmt(x['se_diff_window_boards'], 6)}; their wall s {tri(x['wall_s_by_run'])}, "
+                f"CPU s {tri(x['cpu_s_by_run'])}.",
+                f"- c. Window boards whose run {r} row is within {rule['near_budget_s']:g} s of the "
+                f"{x['budget_s']:g} s budget: {len(bound)}{': ' + ', '.join(bound) if bound else ''}. Log keys "
+                f"(candidate.log, per run): {LOG_KEYS}. Less work = more connections left before the cleanup than in "
+                "both other runs, or fewer reroute rounds than in both without fewer connections left than both."]
+        out += [work(b) for b in bound]
+        out.append(f"- c, wider list (the Referee's addition, fixed before the rows were read; {why}): run {r} row "
+                   f"within {rule['wider_s']:g} s of the budget: {len(wider)} boards, {len(rest)} beyond those "
+                   f"above. Boards with less work than both other runs, run 1 / 2 / 3: "
+                   f"{tri(x['c_less_work_count_wider'])}.")
+        out += [work(b) for b in rest]
+        out += [f"- d. SE and floor of {label} real from runs {oth} alone (from the 6-decimal T2 values of the noise "
+                f"file): {fmt(x['d_se_diff_without_window_run'], 6)} and {fmt(x['d_floor_without_window_run'], 6)}; "
+                f"published from the 3 runs: {fmt(g['se_diff'], 6)} and {fmt(g['noise_floor'], 6)}. Informational: "
+                "the published floor is not changed.", "",
+                f"READING {x['reading']} (S and D as {x['task']} defines them). a {word[t['a']]}: run {r} alone "
+                f"differs on {a[r - 1]} boards, another run on at most "
+                f"{max(v for j, v in enumerate(a) if j != r - 1)}. b {word[t['b']]} (as written down before the "
+                f"numbers were read: run {r}'s mean is no further from the mean of the other two than those two are "
+                f"apart). c {word[t['c']]}: {len(c_hit)} of {len(bound)} boards at the budget have less work in run "
+                f"{r} than in both other runs (a missing counter counts as less). So: {verdict}",
+                f"With c read on the wider list of {len(wider)} boards instead: {x['reading_if_c_on_wider_list']}. Less "
+                f"work in run {r} than in both other runs: "
+                f"{', '.join(b for b in w_hit if flags[b][r - 1] is True) or 'no board'}. A counter missing in a "
+                f"log, so not compared: {', '.join(b for b in w_hit if flags[b][r - 1] is None) or 'no board'}. The "
+                f"same test names run 1 / 2 / 3 on {tri(x['c_less_work_count_wider'])} of these boards."]
+    return out
 
 
 def fmt(x, nd=4):
@@ -300,7 +533,7 @@ def report(res: dict) -> str:
                        f"agree) on {len(alone)}{': ' + names if alone else ''}. On the same {n} boards, the count "
                        f"of boards where run 1 / 2 / 3 is the one that alone differs: "
                        f"{tri(x['boards_where_each_run_alone_differs_count'])}.")
-    out += ["", "## Notes", ""]
+    out += load_window_section(res) + ["", "## Notes", ""]
     for label, d in res.items():
         for g, s in d["groups"].items():
             top = s["top_variance_boards"]
@@ -319,7 +552,7 @@ def report(res: dict) -> str:
         cens = sum(len(r["censored"]) for r in d["runs"])
         out.append(f"- {label} machine load (5-minute average at the start and end of each run; the job had 16 "
                    f"pinned CPUs): {loads}. Censored rows (killed at the wall cap): {cens}; rows at or over 300 s: "
-                   f"{over}. No run is dropped for load.")
+                   f"{over}. {load_sentence(d)}")
         c = d["drc_cap"]
         types = ", ".join(f"{t} {n}" for t, n in c["boards_per_capped_type_run_1"].items())
         out.append(f"- {label} KiCad DRC report cap reached on {c['boards_with_a_capped_type_run_1']} boards "

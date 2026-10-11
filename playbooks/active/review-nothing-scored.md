@@ -13,10 +13,10 @@ verified_by: [c20261010-025421]
   under Results; read only the aggregate block of the published file, the row recompute is the verdict REVIEW's.
 
 ## Steps
-- [review-nothing-scored-2] (+16/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
+- [review-nothing-scored-2] (+17/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
   scoreboard/reports (head -4 each), `wc -l registry/incidents.jsonl`, `git log -8 --format='%h %ci %s'`. Call 2:
   `bd list -s closed -n 10` and `bd list -s in_progress`. Read only the handoffs newer than the last REVIEW commit.
-- [review-nothing-scored-3] (+8/-0) Job: one bare `tools/gpu-run --status <id>`. Open no row under runs/eval/.
+- [review-nothing-scored-3] (+9/-0) Job: one bare `tools/gpu-run --status <id>`. Open no row under runs/eval/.
   Where it is, for the expected exit time (names and times only): `find "<run dir>/<suite>" -mindepth 1 -maxdepth 1
   -type d -printf '%T+ %f\n' | sort | tail -3`. dev-v2 runs first (about 73 min), then dev: its 90 synthetic boards
   (about 6.5 s each), then its 7 real boards (minutes each). While the job runs, the run dir is in its worktree,
@@ -60,7 +60,7 @@ verified_by: [c20261010-025421]
   `has("<key>") | not`, grouped by the class the test now branches on) and write what the test no longer asks of
   the rest. Re-run `uv run python -m pytest tests -q` bare (dot lines only, no "passed" line; a pipe to tail
   drops the exit code). A test or data step with no line counts on no line: one note per line, counts unchanged.
-- [review-nothing-scored-10] (+5/-0) A builder measurement over stored runs: runs/ is git-ignored, so a handoff's
+- [review-nothing-scored-10] (+6/-0) A builder measurement over stored runs: runs/ is git-ignored, so a handoff's
   "git shows no change" proves nothing for a file under runs/. What the step touched: `find <stored run dirs>
   -newermt '<step start>' -type f`, then the same with `-type d` (an entry made and removed shows only in the
   folder's time). A rewritten table: `cut -f` the columns it shares with an untouched sibling into two files
@@ -69,7 +69,7 @@ verified_by: [c20261010-025421]
   -printf '%T+ %P\n'`); that shows who laid it, not what made it dangle.
 - [review-nothing-scored-8] (+6/-0) Daily token report: `rg -il "token.report" comms/handoffs/lead/<today>-*` first
   (the handoffs write "Token report"); on 2026-10-10 the last run was two days old. Playbooks: `tools/pb.py list --inbox` only, unless a handoff asks for a trim.
-- [review-nothing-scored-9] (+10/-0) The Referee's load reading beside a job has no cause in the job record (load is
+- [review-nothing-scored-9] (+11/-0) The Referee's load reading beside a job has no cause in the job record (load is
   kept at run start and end): match it with the mtimes of the builder's batch files and say what was not checked.
   Take a second reading (`uptime` alone; chained with date or cat it is refused): two readings of the 1, 5 and
   15-minute averages give the window's start and end. The job's own load is cpu_s / wall_s of the bar runs in
