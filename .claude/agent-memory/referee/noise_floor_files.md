@@ -66,6 +66,21 @@ prior art; `git ls-files runs/referee/e5-aa` was empty. Moved to scoreboard/tool
   `noise_e6.py --check` does not render the report (report() runs only on write): a report change is covered by
   scoreboard/tests/test_noise_e6_load_window.py (published section = fresh rendering of the JSON block). The step
   took 36 tool calls against a budget of 28: ask for 35 when a step edits a generator.
+- e6 bar (pcb-npg step 3, 2026-10-11; 42 tool calls): scoreboard/tools/rows_e6.py loads rows_e5.py as a private
+  module (same pattern as noise_e6; champ_file/ref_file are set on the instance too) and uses its build_champion
+  unchanged; it has its own build_reference, champions() and report(). For the next release or champion: copy its
+  constants block; EXPECTED = the noise file's mean of run means to 5 decimals. A second publish must write the same
+  bytes (sha256sum to runs/referee/<topic>/rows_sha1.txt, then sha256sum -c).
+- A reference with no run under the new release = a RE-SCORE: `tiers_rescore.py --run <old run> --suite <folder>
+  --out <dir> --expect-evaluator eN --expect-cap N` (153 boards in 200 s; per board the cut tiers are the last
+  `{"name"` line of <out>/<board>/child.log; table.json has equal_stored and sha_ok). Publish it with status
+  "re-score", no summary_sha256, no meta, no reference_run, and the rule "a row may differ only where the old
+  release had an error row". e6: 152 of 153 equal; Horticulture .928144 (32 rounds); reference dev-v2 .889175.
+- Moving champions.json to a new block breaks tests that read the live block: test_rows_e5 now walks `previous`
+  until evaluator == "e5" (e5_block()); do the same for test_rows_e6 at the next release. bar_pairing and
+  verdict_rerun need release_commit (the FULL sha = runs' eval_commit), champion_runs(+sha256), champion_results,
+  noise. smoke-v1 was left at v16/e3 (lead task pcb-gx06).
+- e6 bar values: dev-v2 real .950961, clean in all 3 runs 15 of 56; dev-v1 real .982871; synthetic 1.0.
 - "Did load beside a run matter" check: a split "noisy inside the window against outside" only says which boards
   sit there (the window is a slice of the suite order, the same boards in every run). The fair reading is, on the
   window's boards, how often each run is the odd one out (run k differs, the other two agree), plus mean T2, wall

@@ -148,6 +148,32 @@ def clamp_dsn(text: str, minima: dict) -> str:
     return re.sub(pad, fix_via, text) if mv else text
 
 
+def pad_to_mask_mm(pcb_path) -> float:
+    """v22: the board's pad_to_mask_clearance in mm (the .kicad_pcb setup block); missing = 0."""
+    try:
+        with open(pcb_path, errors="replace") as f:
+            head = f.read(400000)
+    except OSError:
+        return 0.0
+    m = re.search(r"\(pad_to_mask_clearance\s+([-\d.]+)\)", head)
+    return float(m.group(1)) if m else 0.0
+
+
+def smallest_untyped_clearance(text: str) -> float | None:
+    """v22: the smallest untyped '(clearance N)' rule of a DSN, in mm (None when there is none)."""
+    v = [float(x) for x in re.findall(r"\(clearance\s+([\d.]+)\s*\)", text)]
+    return min(v) / 1000 if v else None
+
+
+def mask_clearance_floor(text: str, mask_mm: float) -> float:
+    """v22 (--mask-clearance): the min_clearance floor in mm for this run, 0 when the run stays v21.
+    Strict class only: mask margin above the DSN's smallest untyped clearance; the floor is margin + 0.01 mm."""
+    c = smallest_untyped_clearance(text)
+    if c is None or not mask_mm > c + 0.0005:
+        return 0.0
+    return mask_mm + 0.01
+
+
 _ALL_LAYER_KEEPOUT = re.compile(r'(\(keepout\s+"[^"]*"\s+\(polygon\s+signal\s+\S+\s+)([^()]*)(\))')
 
 
