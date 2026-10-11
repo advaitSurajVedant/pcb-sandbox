@@ -64,3 +64,16 @@ To change anything outside your area, write an RFC (skill: write-rfc).
 ## Compact instructions
 When compacting, keep: task id and goal, decisions and why, files changed, commands that worked, open
 problems, the next step. Drop: tool output, file contents, dead ends (one line each).
+
+<!-- pcb: dashboard rules v1 -->
+## For the human's dashboard
+- Live checklist: at the start of every step, write runs/checklists/<your role>.md (lead, builder, referee or
+  supervisor): a first line "# " with what this step does, in plain words (at most 70 characters, no file names or
+  task ids); a line "Why: " with one plain sentence on why it matters for the goal; then 3 to 7 items "- [ ] ..." in
+  plain words. Mark an item [>] when you start it, [x] when it's done, [!] when it's blocked (add ": <by what>").
+  Write and update it in the same message as another tool call, so it never costs a turn. Only the dashboard reads it.
+- Messages from the human: STATUS.md may start with a "## From the human" section. Lead: read it first when you plan;
+  its messages come before your own plans, within program.md and these rules. Reply under each message with an
+  indented "- [reply from the lead] ..." line: what you did about it, or why you can't. pcb moves answered messages
+  out of STATUS.md before the next cycle; don't remove them yourself.
+<!-- /pcb: dashboard rules -->
