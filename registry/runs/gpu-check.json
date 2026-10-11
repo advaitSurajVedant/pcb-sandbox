@@ -1,0 +1,44 @@
+{
+  "label": "informational",
+  "versions": {
+    "torch": "2.14.1+rocm7.2",
+    "hip": "7.2.53211",
+    "python": "3.12.14",
+    "HIP_VISIBLE_DEVICES": null,
+    "HSA_OVERRIDE_GFX_VERSION": null
+  },
+  "available": true,
+  "devices": [
+    {
+      "index": 0,
+      "name": "AMD Radeon Graphics",
+      "total_memory": 21458059264,
+      "gfx": "gfx1100"
+    },
+    {
+      "index": 1,
+      "name": "AMD Ryzen 9 7950X 16-Core Processor",
+      "total_memory": 536870912,
+      "gfx": "gfx1036"
+    }
+  ],
+  "device_used": 0,
+  "device_used_why": "largest memory of 2 devices (discrete card)",
+  "env_set_by_script": {},
+  "timings": {
+    "cpu_threads": 16,
+    "cpu_matmul_fp32_s": 0.09624177124351263,
+    "cpu_conv_fp32_s": 0.02605831390246749,
+    "gpu_matmul_fp32_s": 0.006181805860251188,
+    "gpu_matmul_fp16_s": 0.0026292549446225166,
+    "gpu_conv_fp32_s": 0.0004237489774823189,
+    "gpu_over_cpu_matmul": 15.568552849959929,
+    "gpu_over_cpu_conv": 61.49469447051299
+  },
+  "agreement": {
+    "tolerance": 0.01,
+    "max_abs_diff_matmul": 0.001007080078125,
+    "max_abs_diff_conv": 6.4849853515625e-05
+  },
+  "errors": {}
+}
