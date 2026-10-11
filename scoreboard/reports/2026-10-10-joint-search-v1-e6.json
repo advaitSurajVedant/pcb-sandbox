@@ -6,11 +6,12 @@
  "router_commit": "82570db",
  "evaluator": "e6",
  "eval_commit": "cce1b7cd7646cd12916b5f73ea33da4d79d507c1",
- "status": "informational (evaluator differs from eval/VERSION)",
+ "status": "e6",
  "status_by_suite": {
-  "dev-v2": "informational (evaluator differs from eval/VERSION)",
-  "dev": "informational (evaluator differs from eval/VERSION)"
+  "dev-v2": "e6",
+  "dev": "e6"
  },
+ "status_refreshed": "2026-10-10 (pcb-0dp step 2): eval.baselines.publish.status prints e6 for both stored runs from the main tree, eval/VERSION = e6 again since f2afd0b; the three status values read 'informational (evaluator differs from eval/VERSION)' until then, written while eval/VERSION = e7. No number and no other line changed.",
  "gate1": {
   "verdict": "PASS",
   "rule": "every dev-v2 and dev board has a row with T0 ok and T1 = 0, after the re-run rule (bead pcb-axx, fixed before the rows)",

@@ -4,7 +4,7 @@ GATE 1 VERDICT: PASS
 e6 rows at cce1b7c, read while eval/VERSION = e7
 counts as the gate 1 result under 6A or 6B once the release's name is in the tree; void under 6C (the job runs again)
 
-Status as the tool prints it from the main tree, both suites: informational (evaluator differs from eval/VERSION)
+Status as the tool prints it from the main tree, both suites: e6 (line replaced 2026-10-10, pcb-0dp step 2; it read "informational (evaluator differs from eval/VERSION)" while eval/VERSION was e7; e6 again since f2afd0b)
 The lead decides the gate at a REVIEW after the release-name letter. No line_gain, no rule A, no hidden test
 (the line has no best yet; gate 1 compares with no bar).
 

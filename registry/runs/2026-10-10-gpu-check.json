@@ -1,0 +1,16 @@
+{
+  "run_id": "2026-10-10-gpu-check",
+  "role": "builder",
+  "task": "pcb-h0g",
+  "hypothesis": "the ROCm torch install in this tree runs matmul and conv on the GPU and agrees with the CPU",
+  "commit": "14005a2",
+  "config": {"script": "router/learn/gpu_check.py", "job": "gpu-check-20261010-173452"},
+  "dataset": "none (synthetic matmul and conv)",
+  "seeds": [],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": null, "gpu_h": 0},
+  "outputs": ["registry/runs/gpu-check.json", "runs/jobs/gpu-check-20261010-173452/out.log"],
+  "informational_metrics": {"available": true, "device": "0 gfx1100", "gpu_over_cpu_matmul": 15.6, "gpu_over_cpu_conv": 61.5,
+                             "max_abs_diff_matmul": 0.001, "max_abs_diff_conv": 6.5e-05, "errors": {}},
+  "label": "informational"
+}

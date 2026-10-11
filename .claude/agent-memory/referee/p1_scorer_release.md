@@ -6,9 +6,10 @@ metadata:
 ---
 
 Placement is released as scorer **p1** beside evaluator e6 (option 6A of comms/rfc/2026-10-10-place-v1-release.md,
-accepted 77c5561; letter confirmed f2afd0b, eval/VERSION e6 again). Release commit = the driver's commit of pcb-0dp
-step 1 (cycle 20261010-172652-c1); the p1 line of eval/RELEASES is step 2 and no place-v1 row counts before it.
-This supersedes "release RFC open" in [[place-v1-release-material]]. Rules: eval/PROTOCOL.md section 11.
+accepted 77c5561; letter confirmed f2afd0b, eval/VERSION e6 again). Release commit = c7abc45 (the driver's commit
+of pcb-0dp step 1); the p1 line of eval/RELEASES was added in step 2 (bead closed 2026-10-10). No place-v1 row
+existed at the release. This supersedes "release RFC open" in [[place-v1-release-material]]. Rules:
+eval/PROTOCOL.md section 11.
 
 **Why:** two names for two things: a later placement change (P0 by pad shapes, a pad rule) never puts the routing
 suites' e6 rows in question, and nothing was run again.
@@ -24,6 +25,17 @@ suites' e6 rows in question, and nothing was run again.
   pin, not the scoring tree's commit or a dirty flag. Before every place-v1 launch write the tree's commit and
   `git status --porcelain -- eval` into the run folder and the report (PROTOCOL section 11, Limits: without that
   record a run stays informational). A runner edit that records it is a new placement release.
+- eval/RELEASES now ends with a non-evaluator line. publish.release_commit looks a name up by a line's first word
+  (e6 still found), but anything that reads the LAST line gets p1: scoreboard/tools/tiers_rescore.py stores it as
+  "releases_tail" (a record only). Read the evaluator's line by name.
+- publish.status cannot print "p1": it returns the meta's evaluator only when it equals eval/VERSION, else an
+  "informational" string. No script checks "this place-v1 run counts as p1" (tree = the p1 line's commit, the
+  launch record, the pin in every row); the first place-v1 report needs one, outside eval/.
+- Refreshing a stored report's status after a VERSION change: print publish.status for every suite of the run
+  (runs/referee/p1-release/step2_check.py), set "status" to the bare tool string (scripts read it), put the date
+  and the old string in one added key, leave the lines that describe the day of the reading.
+- `bd update --append-notes` takes a string only (no file flag): single quotes, text without apostrophes; keep the
+  full note as a file in the scratch folder and name it in the note.
 - "Clean over the 23" is the report's job: place_suite.summarize counts clean over the rows only; the 23 are the
   suite file's boards with input_t3.n = 0.
 - A bead that says "these docstrings and no other edit" means it: stale help strings and test docstrings ("e6
