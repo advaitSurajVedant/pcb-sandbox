@@ -130,6 +130,25 @@ def test_rule_texts_and_draft():
         bp.rule_texts(DESC.replace("RE-RUN RULE, fixed here", "RE-RUN RULE"))
 
 
+ONE = "\n".join(["LINE: x", "", "RULE, fixed here before any row is read:", "- Bar: b", "  more bar",
+                 "- Re-run set, fixed now: six boards,", "  once each. No other re-run.", "- Two verdicts", "",
+                 "REPORT (scoreboard/reports/):", "- lines"])
+
+
+def test_rule_texts_one_block_layout():
+    pairing, rerun = bp.rule_texts(ONE)
+    assert pairing == "\n".join(ONE.splitlines()[2:8])            # the whole block, unchanged, without the blank end
+    assert rerun == "- Re-run set, fixed now: six boards,\n  once each. No other re-run."
+    assert rerun in pairing
+    text = bp.draft_text({"id": "pcb-x", "updated_at": "t"}, pairing, rerun, "title")
+    assert bp.holds_rules(text, pairing, rerun) and bp.H_PAIRING in text and bp.H_RERUN in text
+    with pytest.raises(SystemExit, match="expected one line"):
+        bp.rule_texts(ONE.replace("- Re-run set, fixed now", "- Re-run set"))
+    with pytest.raises(SystemExit, match="expected one line"):
+        bp.rule_texts(ONE.replace("REPORT (", "Report ("))
+    assert bp.rule_texts(DESC)[0].startswith("PAIRING")           # the two-block layout still wins when present
+
+
 def test_changed_for_suite(tmp_path):
     bar = {"n_runs": 3, "suite_sha256": "s",
            "boards": [bar_board(t2=0.9, board="a"), bar_board(t2=1.0, clean_runs=3, board="b"),

@@ -33,6 +33,7 @@ BORDER = 2e-6         # the bar file rounds T2 and spread to 6 decimals; nearer 
 PAIRING_START = "PAIRING, fixed here"
 RERUN_START = "RE-RUN RULE, fixed here"
 RULES_END = "Step 2 (this referee step"
+RULE_START, RULE_END, RERUN_BULLET = "RULE, fixed here", "REPORT (", "- Re-run set, fixed now"  # one-block layout
 H_PAIRING, H_RERUN = "## Pairing (sha256 ", "## Re-run rule (sha256 "
 MARK_A, MARK_B = "<!-- changed-boards:start -->", "<!-- changed-boards:end -->"
 
@@ -104,6 +105,16 @@ def rule_texts(description: str) -> tuple[str, str]:
             stop(f"expected one line starting with {prefix!r} in the bead description, found {len(hits)}")
         return hits[0]
 
+    if not any(ln.startswith(PAIRING_START) for ln in lines) and any(ln.startswith(RULE_START) for ln in lines):
+        # one-block layout (pcb-fq8p): "RULE, fixed here ..." up to the "REPORT (" line is the pairing text, whole;
+        # its bullet "- Re-run set, fixed now" (with its indented continuation lines) is the re-run text.
+        a, c, b = idx(RULE_START), idx(RULE_END), idx(RERUN_BULLET)
+        if not a < b < c:
+            stop("the rule block of the bead description is out of order")
+        e = b + 1
+        while e < c and lines[e].startswith(" ") and lines[e].strip():
+            e += 1
+        return "\n".join(lines[a:c]).strip("\n"), "\n".join(lines[b:e])
     a, b, c = idx(PAIRING_START), idx(RERUN_START), idx(RULES_END)
     if not a < b < c:
         stop("the rule sections of the bead description are out of order")
