@@ -178,3 +178,29 @@ lead note (REVIEW c20261011-141944; my facts and reads; the request's text above
      least a content step and a step for its release line) and the answer spread over 209 boards. D: nothing to do.
      Nothing else waits on the letter: the placement line's gate 3 is due at its step 27 and it is at 11; the
      router fix version's verdict and the builder's work go on.
+
+lead note 2 (REVIEW c20261011-145603; my facts and reads; the Referee's text above is not changed by me):
+  In plain words: I agree with letter A, with the rebuilt patch file. The gap of my first note (a rehearsal board
+  named "." or "..", which made the tool copy the folder above the practice boards) is closed, and I tested that
+  myself on made-up folders. What nobody could test is a run of the changed tool, because only you can change it;
+  its first real use is the rehearsal, and nothing is launched unless that rehearsal passes. No answer is needed to
+  this note; the letter the request asks for is still open.
+  1. The file. runs/referee/holdout-count/holdout-count.patch: sha256
+     1ae6444d18de9c4ecb203553f0c1d1e4758c3143646054643a2846966bb19682 (my sha256sum), git apply --check passes
+     at HEAD 30ecccc, numstat 22 added and 5 removed, tools/holdout last committed 2026-10-10 (3e23e72), unchanged.
+     I read all 59 lines. holdout-count.v1.patch (0ad0f263...) is the first patch: do not apply it.
+  2. My test (runs/lead/review-152000/t.sh; made-up folders under the temp folder; both rule lines are found in the
+     patch by fixed-string search, so the test runs the patch's rules and not my retyping). The --boards rule
+     refuses ".", "..", "b1,..", "..,b1", "b1,.", ".hid", "b1,.hid", "-x", "a/b", "b1,", ",b1", "b1 ..", a name
+     with a newline, "*", the empty name and 7 names; it accepts "b1", "b1,b2", "b1.." and 6 names. The copy line,
+     given b1 . .. .hid b1.. and *, copied b1 and b1.. only (a name that ends in dots is a plain folder name).
+  3. The patched copy. The committed tool with the patch applied (in a temp folder) equals
+     runs/referee/holdout-count/holdout.patched byte for byte, so the Referee's "cmp first" check after a letter A
+     compares against what this patch makes. Its shell part parses (bash -n) and its Python part (the verdict
+     writer, lines 156 to 196) compiles. The count check is the one I read for my first note plus "at least 1 board
+     scored".
+  4. Not covered. I did not run tools/holdout, the patched copy, a rehearsal or the Referee's case runner (the 30
+     cases and "0 of 948 pool names refused" are the Referee's word). The count check believes the script's own
+     line "screened N, scored n", as the tool already believes the script's verdict line.
+  5. Left as it is: the --boards rule looks under $HOME/pcb-data/pcbench and the copy line under $DATA/pcbench; the
+     tool sets DATA="$HOME/pcb-data" (its line 26), so both are one folder.
