@@ -1,5 +1,6 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [E0 backfill](e0_backfill.md) — scoreboard/tools/e0_backfill.py --tree runs/eval/_trees/<..> (e5 done: 1067/1067 T1+T3 same; e6 open, pcb-37dp); T1/T3 = first DRC, before pruning; JSON in <run>/e0/, never s0; `--summary` alone runs no DRC; verify.py = can-it-fail checks
 - [fix version launch](fix_version_launch.md) — fr-keepout-v22-e6/prep.py (plan, one on a TREATED board; DSN clearance = the only witness of the switch); RELEASES guard = newest eN line, not the last (p1); prereg takes a one-block RULE layout; `changed` is two-sided, a fixed re-run set needs its own mode
 - [hidden-test placement path](holdout_place_path.md) — patch in runs/referee/holdout-place/ (make_patch.py, standin.py); request "release h1 beside e6 and p1" open (default A); about 9 of 209 boards, not 40; convert() needs finish(); never write a higher eN in a request that names eval/VERSION (the dashboard's approval writes it)
 - [scorer pad offset error](scorer_pad_offset_error.md) — geom.Pad ignores drill offset: false eval_net_mismatch (prog-cc v21 aa1-3, PWRmeter); NOT fixed, request open (default A); geom.patch + make_tree/cmp_pcbnew/reach.py; router imports eval, so rescoring stored boards ≠ a fresh run on boards a scorer change reaches
