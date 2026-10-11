@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-10-11-builder-djlh-01",
+  "role": "builder",
+  "task": "pcb-djlh",
+  "hypothesis": "raising DSN clearances to mask margin + 0.01 mm on the 6 strict boards ends the router's deleting there and closes or helps their open connections, with v21 byte for byte elsewhere",
+  "commit": "7099d70",
+  "config": {"router": "fr-keepout", "version": 22, "switch": "--mask-clearance", "budget_s": 300, "seed": 0},
+  "dataset": "runs/eval/fr-keepout@v21-e6-aa1/dev-v2 (6 strict boards, one route each; class list over dev-v2 56 and dev-v1 97)",
+  "seeds": [0],
+  "budget": {"wall_s": 1500, "gpu_h": 0},
+  "used": {"wall_s": 1000, "gpu_h": 0},
+  "outputs": ["runs/builder/fr-v22/rows.tsv", "runs/builder/fr_v22_class.json", "router/candidates/fr-keepout.json"],
+  "informational_metrics": {
+    "class_list": "6 of 56 dev-v2, 0 of 97 dev-v1, exactly the ordered 6",
+    "open_connections_v22": {"srambo_1": 0, "cat-trainer": 0, "4_digit_hex_display": 4, "NRC2016_usb_sio": 3, "dropbot-front-panel": 0, "120-channel-test-board": 74},
+    "legalize_deleted": "0 on all 6",
+    "mean_T2_on_6": 0.9368
+  },
+  "status": "done"
+}

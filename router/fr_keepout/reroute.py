@@ -55,7 +55,7 @@ def _shrink(s: dict) -> dict:
 
 
 def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: float, no_fanout: bool = True,
-            rounds: int = MAX_ROUNDS) -> dict:
+            rounds: int = MAX_ROUNDS, clr_floor: float = 0.0) -> dict:
     """Edit `out` in place with the best of up to `rounds` second-pass results (DRC score never worse than
     the input board's). Starved spots found in a round are keepouts for the next. Returns info."""
     t0 = time.monotonic()
@@ -68,6 +68,8 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
     info["before"] = best
     tree = sexpr.parse_file(inp)
     minima = keepout.board_minima(Path(inp).with_suffix(".kicad_pro"))
+    if clr_floor:  # v22: same raised clearance as the first pass
+        minima = {**minima, "min_clearance": max(minima.get("min_clearance", 0), clr_floor)}
     items = keepout.netless_items(tree)
     spots = list(spots)
     cur = out

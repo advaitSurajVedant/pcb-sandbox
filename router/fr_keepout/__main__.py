@@ -32,6 +32,7 @@ REROUTE = True
 REROUTE_MARGIN_S = 20.0
 REROUTE_NOSPOT_MIN_S = 90.0  # v18: with no starved spots the pass needs this much time to be worth its fixed ~20 s
 FALLBACK = True  # v17 (pcb-bi3): grid A* for connections still unconnected at the end; `--no-fallback` = v16
+MASK_CLEARANCE = False  # v22: `--mask-clearance` raises DSN clearances to mask margin + 0.01 mm on strict boards only
 STITCH = True  # v16 (pcb-kpn): same-net zone fills joined by through vias; `--no-stitch` = v15
 
 
@@ -57,6 +58,12 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
         dsn.read_text(), keepout.permissive_zone_polygons(sexpr.parse_file(inp)))
     text, info["power_layers_to_signal"] = keepout.power_layers_to_signal(text)
     text = keepout.clamp_dsn(keepout.patch_dsn(text, items), minima)
+    clr_floor = 0.0
+    if MASK_CLEARANCE:
+        clr_floor = keepout.mask_clearance_floor(text, keepout.pad_to_mask_mm(inp))
+        info["mask_clearance_floor_mm"] = clr_floor
+        if clr_floor:
+            text = keepout.clamp_dsn(text, {**minima, "min_clearance": max(minima.get("min_clearance", 0), clr_floor)})
     text, info["edge_keepouts_grown"] = keepout.inflate_edge_keepouts(text, minima.get("min_copper_edge_clearance", 0))
     dsn.write_text(text)
     info["minima"] = minima
@@ -107,7 +114,8 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 info["reroute"] = {"skipped": "no spots, little time"}
             elif REROUTE:
                 info["reroute"] = reroute.reroute(out, board, work / "input.kicad_pcb", inp, work, spots,
-                                                  budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S, NO_FANOUT)
+                                                  budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S, NO_FANOUT,
+                                                  clr_floor=clr_floor)
             if budget_s - (time.monotonic() - t0) >= STUB_MIN_S:
                 info["stub"] = stub.stub_starved(out, work / "input.kicad_pcb", minima["min_track_width"],
                                                  t0 + budget_s - STUB_MARGIN_S)
@@ -144,6 +152,9 @@ if __name__ == "__main__":
     if "--no-fallback" in a:
         a.remove("--no-fallback")
         FALLBACK = False
+    if "--mask-clearance" in a:
+        a.remove("--mask-clearance")
+        MASK_CLEARANCE = True
     if "--fanout" in a:
         a.remove("--fanout")
         NO_FANOUT = False
