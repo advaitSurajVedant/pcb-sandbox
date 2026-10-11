@@ -658,3 +658,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-08 12:07 | lead:REVIEW | ok | 26 | 50/15.3k (922.6k) | 4 | 0 | e96546c | Review of cycle 20261008-114158-c1 is done. The champion is still fr-keepout v13 until yo… |
 | | logbook | | | | | | 162dde5 | run history and failures updated |
 
+near-cap builder 72
