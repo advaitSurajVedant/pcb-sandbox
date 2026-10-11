@@ -51,6 +51,22 @@ wave-N.out 2>&1 ; rec.py post RUN N`; waves 1..9 in suite order, r1 and r2 = the
 - Read the placed sha256 before any tier: placed differs from v4 on exactly the builder's 8 boards, and the re-run's
   placement equals run 1's (deterministic placer), so a re-run of a placer version varies the route only.
 
+**Verdict of a placer version against the line's best (pcb-tfe9 step 2, 2026-10-11, closed):** placement-v5 against
+placement-v4 = line_gain NO (rule 1 -.000677 against .005; rule 2: 1 newly clean, 2 lost; rule 3 nothing). Tool
+`scoreboard/tools/gain_placement_v5_e7.py [--check]`, tests scoreboard/tests/test_gain_placement_v5_e7.py, recount
+runs/referee/placement-v5-p1/verify.py. For the next version: copy the three, change CAND, RR, EDGE, STEM, SCRATCH.
+- gain() of gain_place_p1.py takes a run with re-run rows on some boards only as `[run1, run1 with the re-run rows
+  put in]`: the mean of a row with itself is the row, so the tested arithmetic runs unchanged; decide() then applies
+  what the RULES add (a newly clean or up board counts only with two rows; a re-run board's fall is final).
+- The bar side for a line's-best comparison is noise file `line_best` (runs with rows_sha256, boards.<id>.T2_spread,
+  floors.line_best_placement_v4), not the baselines/ grid file.
+- RULES first: write the head, `sha256sum` it into the scratch folder, and let the tool refuse another head. Take the
+  time stamp from `date` in the same call: I typed a guessed minute and had to correct it and hash again.
+- An edge fix can cost elsewhere: v5 cleared the 3 edge items but left 1 open connection on 2 boards that had no
+  edge item (the placer moved parts there too). Always list every changed board, not only the targeted ones.
+- 44 tool calls with tool, tests and recount written; a repeat with the copies should take about 20.
+- Tests for scoreboard tools live in scoreboard/tests/ (eval/ is frozen by the release: no file may be added there).
+
 **A/A runs (pcb-cld, from 2026-10-10 19:28):** the wave recorder is runs/referee/place-v1-p1-aa/rec.py (git-ignored, on
 disk): `rec.py pre RUN N [go] && place_suite ... --boards <wave N> && rec.py post RUN N`, one Bash call per wave;
 step.json holds item 0's date for the 55-minute rule; playbook draft run-place-suite-waves.

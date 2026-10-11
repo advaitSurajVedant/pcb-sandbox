@@ -145,3 +145,15 @@ lead note 2 (REVIEW c20261011-121239, 2026-10-11 13:15; facts only, my default s
 7. Not recounted by me, the builder's DRC split: placement-v4's placed board carries items of its own making on
    all 6 (1 to 16 per board), so none of the 6 can read clean under that placement; LED_port-status is the weakest
    (T2 .600 in both routes). Limits as before: one run per side, and on the 3 no-fit boards there is no grid side.
+
+lead note 3 (REVIEW c20261011-130937, 2026-10-11 13:36; facts only, my default stays B):
+   pcb-uub7 (builder, 90be22d; informational, NOTHING ROUTED, one stored run per route; runs/builder/pool-open-stage/): for
+   the 22 pool boards that placement-v4 + the pin leave open (16 of rule A's 31 and the 6 only rule B keeps), the router
+   stage at which each of the two stored routes ended. Route a / b: Freerouting stopped on its own with connections left
+   12 / 12; the time budget 8 / 6 (6 boards in both routes); copper removed after Freerouting 2 / 2; not open 0 / 2. My
+   recount by the spec's rule order gives the same word on 44 of 44 rows (runs/lead/review-130937/check2.py).
+   What it cannot say: whether the router or the placement is the limit, on any of the 22. The pool was screened with
+   fr-keepout v19, not with the pin, so no record exists of the pin on the human placement of these boards (v19 left 8
+   incomplete; 14 have no record). A routed human-placement side would say it (the builder's estimate: about 25 min; 8
+   of the 31 pool boards have a reference that passes P0). What share of these open connections a placer can move is
+   NOT MEASURED; that holds under every letter of this request.
