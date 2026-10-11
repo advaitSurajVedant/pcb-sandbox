@@ -105,3 +105,12 @@ lead note (REVIEW c20261011-040046; facts only, no default set against the Refer
   router path and, for place-v1, a pin decision. By the request's text a run of this path routes both sides inside
   itself, so a later pin does not undo an answer; an answer under one pin is still not an answer for the next.
   The option with no code is not a letter: a bare "A" leaves it out. Its 600 s sentence is program.md lines 14-15.
+  Lead note, PLAN c20261011-061128 (facts for letter B; no default set, nothing ordered on it). place-v1 has no
+  room for a Gain above joint-search-v2 (mean T2 .997957, clean 22 of a ceiling of 23, lowest board .962687; the
+  Referee's report): rule 1 needs +.005 and .002043 is left; rule 2 needs 2 newly clean boards and 1 is left;
+  rule 3 needs +.10 on one board and the most a board can rise is .0373. Above placement-v4 (.99462, clean 19)
+  only rule 2 has room (4 boards); rule 1 would need a mean of .99962. So past gate 3 neither line can show a
+  gain on this suite by the rules as written. Whether the hidden-test boards under the same filters leave more
+  room is not known to me. Where the manifest dropped candidates that would leave room
+  (data/manifests/place-v1.json, filter_counts; my read, no run): 17 for "T2 below 1" under the human
+  placement, 80 for the scorer's P0 check on the human placement (pcb-9cz: the pad-box rule).

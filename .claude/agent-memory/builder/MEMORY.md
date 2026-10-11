@@ -5,3 +5,4 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [gpu-run bare](gpu-run-bare.md) — launch/poll tools/gpu-run without pipes or it dies sandboxed
 - [Grid A* fallback](grid-astar-fallback.md) — Freerouting misses routable nets; use netclass clearance; Bash sandbox quirks
 - [bd notes append](bd-notes-append.md) — bd update --notes overwrites; use --append-notes
+- [pcbnew island call](pcbnew-island-call.md) — GetConnectedItems rejects Python lists in 9.0.8; use GetConnectedTracks/Pads BFS
