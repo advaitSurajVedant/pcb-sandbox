@@ -2,6 +2,9 @@
 Evaluation harness: drc.py, integrity.py, metrics.py, compare.py, run_suite.py, holdout.py, canaries/, suites/, baselines/, tests/.
 Evaluator e6 is in force (eval/VERSION, human-owned; release commit in eval/RELEASES; rules in PROTOCOL.md).
 A run counts only if its eval/ tree equals the release commit's (`eval/baselines/publish.py` status).
+Placement scorer p1 (suite place-v1 and the end-to-end score; section "Placement" below, PROTOCOL.md §11) is
+released beside e6. It adds the placement set and changes no other file: smoke-v1, dev-v1 and dev-v2 stay e6,
+scored from a tree at e6's release commit cce1b7c, and place-v1 is scored from p1's release commit.
 
 **Zone fills:** kicad-cli 9.0.8 DRC uses the zone fills stored in the file and does not refill them
 (stripping the fills on ecc83-pp gives 6 unconnected items; `test_stored_zone_fills_are_used`).
@@ -208,6 +211,37 @@ KiCad 5 board twice with pcbnew 9.0.8 (kicad-cli 9.0.8 has no `pcb upgrade`; one
 names), and scores with `run_suite.run_one`. It writes only in $PCB_HOLDOUT_OUT and prints a start line, a summary
 line and the verdict line (last). Per-board rows: $PCB_HOLDOUT_OUT/rows-<side>.jsonl (private under tools/holdout).
 
+## Placement: scorer p1 (placement.py, e2e.py, place_suite.py, grid_pack.py, suites/place-v1.json)
+Rules: PROTOCOL.md §11. Released as scorer p1 beside evaluator e6 (request
+comms/rfc/2026-10-10-place-v1-release.md, accepted with every default in 77c5561; letter 6A confirmed in f2afd0b).
+A place-v1 result counts as p1 only when it was scored from the p1 release commit's eval/ tree (the p1 line of
+eval/RELEASES; VERSION and RELEASES apart). A row says scorer "p1", evaluator "e6" and the pin. smoke-v1, dev-v1
+and dev-v2 stay e6, scored from a tree at cce1b7c; no e6 row is changed.
+- `placement.check(input, placed, fixed)` = P0: the placed board equals the input except the free parts' positions
+  and rotations; every free part's extent inside the board area and outside footprint keep-outs; no courtyard
+  overlap that involves a free part. A part without a courtyard counts by the box of its pads, in its own frame
+  (docs/decisions/ADR-0007).
+- `uv run python -m eval.e2e INPUT.kicad_pcb FIXED.json PLACED.kicad_pcb WORKDIR`: one board. P0 fail = void
+  (T2 = 0, a T0 failure, the router is not run); P0 pass = the pinned inner router, then `metrics.tiers` against
+  the placed board.
+- Pin (`e2e.INNER_ROUTER`): fr-keepout v21, router commit f5d8428, evaluator commit cce1b7c, 300 s, seed 0; run
+  from a git-archive tree under runs/eval/_trees/, never from the main tree's router/.
+- `uv run python -m eval.place_suite <run id> --source reference|grid|placer ...` (its docstring has the three
+  command lines): the suite; rows in runs/eval/<run id>/place-v1/rows.jsonl, one line a board, a rerun resumes.
+  The run's meta.json does not record the commit of the scoring tree: record it at launch (PROTOCOL.md §11, limits).
+- Suite file: eval/suites/place-v1.json, 34 boards,
+  sha256 90f48f358a24ecad2a85ca57a930c784f872306c770949bcb34755c32402b678.
+  Frozen input conversion: eval/place_v1_make_input.py,
+  sha256 4497a49f6f7ec71bcd00774f3496c9cf7b70516149d50dfcaa6b9148d6c0858a.
+  Both are generated: `uv run python -m eval.make_place_v1 [--check]` (needs the reference run under runs/).
+- Keep rule: reference placement passes P0 and the pin gives T0 ok, T1 = 0, T2 = 1 (one more run after a fail;
+  dropped: anima_MotorDrive). Clean ceiling 23 of 34: 11 boards carry T3 items in their input, and every report
+  gives clean over the 34 and over the 23.
+- `eval/grid_pack.py`: the grid floor (first fit), with the pin the suite's first champion; a board whose rows do
+  not fit has no placement, fails P0 and scores T2 = 0.
+- `eval/tests/test_p1_release.py`: every eval/ file outside the placement set (listed there by name), PROTOCOL.md,
+  README.md, RELEASES and VERSION is byte-equal to its content at cce1b7c.
+
 ## Known behaviour and limits (kicad-cli 9.0.8)
 - DRC exclusions: 12 attempts to add a project `drc_exclusions` entry did not exclude anything (the marker
   position in the key is not in the JSON report). Either way, integrity rejects any change to
@@ -232,6 +266,8 @@ span; in-memory boards, no DRC), test_canaries (runs the full gate; canaries may
 types that must appear in `detail.error_types`, and `rules`, board rules set in both input and routed project),
 test_suites, test_compare, test_run_suite, test_baseline (runs Freerouting on the fixture; skipped without it),
 test_holdout (verdict numbers from synthetic rows; end to end null vs null on a fake hidden-test folder).
+Placement (scorer p1): test_placement, test_e2e_kinds, test_e2e, test_grid_pack, test_place_v1 (the suite file,
+the frozen conversion, the hash check of the runner) and test_p1_release (the rest of eval/ equals e6's).
 Fixture: `fixtures/ecc83-pp.kicad_pcb` + `.kicad_pro` (KiCad 9.0 demo, 2 layers, 15 footprints, routed, GND
 zone on B.Cu). `conftest.py` builds mutated copies (add_short, strip_tracks, strip_zone_fills,
 to_kicad10_nets, project edits).

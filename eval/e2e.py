@@ -1,5 +1,5 @@
-"""End-to-end score of ONE placed board (docs/PCB_END_TO_END.md sections 3-4). e6 draft: informational until its
-release; not part of the e5 evaluator.
+"""End-to-end score of ONE placed board (docs/PCB_END_TO_END.md sections 3-4). Placement scorer p1 (the p1 line of
+eval/RELEASES; eval/PROTOCOL.md section 11); the tiers are evaluator e6's (eval.metrics).
 
   uv run python -m eval.e2e INPUT.kicad_pcb FIXED.json PLACED.kicad_pcb WORKDIR
                             [--router-commit SHA] [--eval-commit SHA] [--budget-s N] [--seed N]
@@ -34,7 +34,7 @@ from . import drc, e2e_kinds, metrics, placement
 
 ROOT = Path(__file__).resolve().parent.parent
 TREES = ROOT / "runs" / "eval" / "_trees"
-SCORER = "e6-draft"
+SCORER = "p1"
 PROJECT_EXTS = (".kicad_pro", ".kicad_dru")
 BASE_PATHS = ("eval", "tools", "pyproject.toml", "uv.lock")
 # The pinned inner router: its default is here and nowhere else. fr-keepout v21 (f5d8428) is the line's frozen

@@ -1,4 +1,5 @@
-"""Grid-packing baseline placer (docs/PCB_END_TO_END.md section 4, Baselines: the floor). e6 draft, informational.
+"""Grid-packing baseline placer (docs/PCB_END_TO_END.md section 4, Baselines: the floor). Part of placement scorer
+p1 (eval/PROTOCOL.md section 11): with the pinned inner router it is the first champion of place-v1.
 
   uv run python -m eval.grid_pack INPUT.kicad_pcb FIXED.json OUT.kicad_pcb
 
