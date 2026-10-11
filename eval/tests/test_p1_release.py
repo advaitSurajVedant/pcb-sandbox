@@ -1,8 +1,10 @@
 """Option 6A of comms/rfc/2026-10-10-place-v1-release.md (accepted in 77c5561, the letter confirmed in f2afd0b): the
 placement scorer p1 is released beside evaluator e6 and changes nothing that scores a routed board. Every file under
 eval/ outside the placement set, PROTOCOL.md, README.md, RELEASES and VERSION has the bytes it had at e6's release
-commit (compared by git blob id, the sha1 of the bytes). A later evaluator release changes this test in its own RFC;
-a later placement release may edit files of PLACEMENT only."""
+commit (compared by git blob id, the sha1 of the bytes), except the files evaluator e7 changed or added (E7_FILES;
+comms/rfc/2026-10-11-pad-model-drill-offset.md, option A): those have exactly the bytes of e7's content, pinned here
+by blob id, so the test still fails on any other edit under eval/. A later evaluator release changes this test in
+its own RFC; a later placement release may edit files of PLACEMENT only."""
 from __future__ import annotations
 
 import hashlib
@@ -26,6 +28,15 @@ DOCS = ("eval/PROTOCOL.md", "eval/README.md")
 HIDDEN = ("eval/holdout_place.py", "eval/tests/test_holdout_place.py")
 P1_RELEASE = "c7abc45a1fc996faf9eb8cfd5c24bc9e874b158d"
 EXEMPT = set(PLACEMENT) | set(DOCS) | set(publish.BOOKKEEPING) | set(HIDDEN)
+# Evaluator e7 = e6 + the pad model with a drill offset. Its files outside the placement set, by the git
+# blob id of the release content (git hash-object); test_pad_offset.py is new, the others replace e6's.
+E7_FILES = {
+    "eval/canaries/expected.json": "b9fed054e8b20db2924d86b524dbef9fa0370f13",
+    "eval/canaries/make.py": "29dcf4c1f7504bf66eac85a43e0bdff66be974b4",
+    "eval/geom.py": "330c387cfdcc106f5fd877d94c93f15b5fda32d1",
+    "eval/metrics.py": "911c8b63b24f7ad34e3903e3a1028387b8c546cc",
+    "eval/tests/test_pad_offset.py": "26c7c064b149ddb59d4009bb2290c37e0617a2cc",
+}
 
 
 def _git(*args: str) -> bytes:
@@ -36,7 +47,7 @@ def _blob_id(data: bytes) -> str:
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
-def test_everything_outside_the_placement_set_is_e6():
+def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     assert publish.release_commit("e6", ROOT) == E6_RELEASE  # the e6 line of eval/RELEASES is found as before
     then: dict[str, str] = {}
     for entry in _git("ls-tree", "-r", "-z", E6_RELEASE, "--", "eval").split(b"\0"):
@@ -49,12 +60,16 @@ def test_everything_outside_the_placement_set_is_e6():
            _git("ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "eval").split(b"\0") if p]
     assert len(set(PLACEMENT)) == 15
     assert not sorted(p for p in PLACEMENT + DOCS + publish.BOOKKEEPING if p not in now)
+    # e7's files are pinned to its content: each really differs from e6's bytes, and one is new
+    assert not [p for p in E7_FILES if p in EXEMPT or then.get(p) == E7_FILES[p]]
+    assert [p for p in E7_FILES if p not in then] == ["eval/tests/test_pad_offset.py"]
+    want = then | E7_FILES
     changed = sorted(p for p in now if p not in EXEMPT and (
-        p not in then or not (ROOT / p).is_file() or _blob_id((ROOT / p).read_bytes()) != then[p]))
-    gone = sorted(p for p in then if p not in EXEMPT and p not in now)
-    assert not changed, f"not e6's bytes (cce1b7c): {changed[:10]}"
-    assert not gone, f"in e6's eval/ and no longer here: {gone[:10]}"
-    assert len([p for p in now if p not in EXEMPT]) == len([p for p in then if p not in EXEMPT])
+        p not in want or not (ROOT / p).is_file() or _blob_id((ROOT / p).read_bytes()) != want[p]))
+    gone = sorted(p for p in want if p not in EXEMPT and p not in now)
+    assert not changed, f"not e6's bytes (cce1b7c) and not e7's pinned content: {changed[:10]}"
+    assert not gone, f"in e6's eval/ or in e7's list and no longer here: {gone[:10]}"
+    assert len([p for p in now if p not in EXEMPT]) == len([p for p in want if p not in EXEMPT])
 
 
 def test_the_hidden_test_path_leaves_p1_as_released():

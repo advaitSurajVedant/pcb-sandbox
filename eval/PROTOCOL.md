@@ -1,16 +1,42 @@
-# Evaluation protocol: evaluator e6
+# Evaluation protocol: evaluator e7
 
 Owner: referee. Changes only by RFC in comms/rfc/ approved by the human; every change bumps the version (e6, ...)
 and triggers re-scoring of all champions (docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md §11.5).
 Only reports produced under this protocol count as results.
 Placement results (suite place-v1, the end-to-end score) are scored by placement scorer p1, released beside e6: §11.
+Evaluator e7 = e6 + one change, the pad model with a drill offset (§1, the Code item). Where a section below says e6
+for a rule, a suite, a limit or the evaluator field of a row or report, the same holds for a run made under e7, with
+e7 in that field. Rows, bars and noise files made under e6 stay e6's and are not edited.
 
-## 1. What e6 fixes
+## 1. What e7 fixes
 - Tools: `tools/kicad-cli` (KiCad 9.0.8; a different version is a protocol change), Python stdlib only.
 - KiCad's Python (`/usr/bin/python3` with pcbnew 9.0.8) only to build suite cases and in the baseline adapter.
 - Code: eval/{sexpr,drc,integrity,geom,metrics,compare,run_suite,kicad_py,holdout}.py, eval/suites/, eval/canaries/,
   eval/run_canaries.py, eval/baselines/, eval/jobs/, as of the release commit recorded in eval/RELEASES.
-  eval/VERSION (human-owned) names the evaluator in force. e6 = e5 + one change (the human accepted RFC
+  eval/VERSION (human-owned) names the evaluator in force. e7 = e6 + one change (the human accepted RFC
+  comms/rfc/2026-10-11-pad-model-drill-offset.md with its default, option A, and committed eval/VERSION "e7"
+  in 7195ef5; the change itself is in the release commit, the referee's): a pad's copper shape is centred on
+  `geom.Pad.centre()`, the hole plus the pad's `(drill ... (offset dx dy))` turned by the pad angle (KiCad's
+  PAD::ShapePos), where e6 and every release before it centred it on the hole. `Pad.x` and `Pad.y` stay the
+  hole, so HPWL is unchanged, and a pad without an offset is scored exactly as before. What it corrects: the
+  own check eval_net_mismatch flagged a track end of another net in the strip the old box covered and the
+  copper does not (T3 +1 per item, the copper deleted before T2), and missed one in the strip the copper covers
+  and the old box did not. Boards with such pads: prog-cc-100mA (16 pads) and badge2016 (4) on dev-v2, PWRmeter
+  (1) on place-v1, none on dev-v1. Tests: eval/tests/test_pad_offset.py; canary offset_pad_foreign_track
+  (flagged: T3 with `expect_types` eval_net_mismatch) and control_offset_pad (must pass), 21 flagged canaries
+  and 7 controls in all. `metrics.EVALUATOR` is "e7" (the name written into rows and reports; no tier reads
+  it). Tiers, `metrics.POLICY`, the other own checks, the prune cap, the suites, the comparison and the decision
+  are unchanged from e6. What stands in for the 3 A/A runs after an evaluator change (option A as accepted):
+  the stored boards of the champion's three e6 runs and of the place-v1 runs are scored again under e7 without
+  routing, E0 kept; prog-cc-100mA and badge2016 are run fresh (the router reads eval.geom and
+  `metrics.own_checks` from the tree it runs in, so a stored board is not what would have been routed under
+  e7); bars and floors are then computed and published under e7. Rows, bars and noise files of e6 and the p1
+  rows made before this release are not edited. The pinned inner router of §11 stays as it is (router f5d8428
+  with its own eval/ tree at cce1b7c). The placement set of p1 keeps its bytes; eval/tests/test_p1_release.py
+  now pins the 5 files e7 changed or added outside that set (eval/geom.py, eval/metrics.py,
+  eval/canaries/make.py, eval/canaries/expected.json, eval/tests/test_pad_offset.py) to e7's content by git
+  blob id and keeps every other file at e6's bytes.
+  e6 = e5 + one change (the human accepted RFC
   comms/rfc/2026-10-10-prune-cap.md, option b, and committed eval/VERSION "e6" in da0d817 together with the
   change): legal-completion pruning runs at most `metrics.MAX_PRUNE_ROUNDS` = 200 rounds instead of 30 (below;
   eval/tests/test_prune_cap_e6.py), so a board that needs 31 to 200 rounds gets its T1, T2 and T3 instead of
@@ -41,9 +67,9 @@ Placement results (suite place-v1, the end-to-end score) are scored by placement
   addendum pcb-a69) and committed eval/VERSION "e4" in 1d48870; the e4 tree is the referee's implementation of
   that RFC plus the hidden-test harness (pcb-0te), and its release commit is recorded in eval/RELEASES.
   e1 (approved afba448, release 9b30057), e2 (approved ec94c66, release 69e40e9), e3 (approved 10afaed,
-  release ece601a, RFC comms/rfc/2026-10-08-evaluator-e3-rule-a.md), e4 (approved 1d48870, release 5942bb3) and
-  e5 (approved 9b047b0, release 716d345) stay recorded in eval/RELEASES; results of different evaluators are never compared with each other (§6
-  condition 5), so every champion and baseline is re-scored under e6. A result counts as e6 only if its run's
+  release ece601a, RFC comms/rfc/2026-10-08-evaluator-e3-rule-a.md), e4 (approved 1d48870, release 5942bb3),
+  e5 (approved 9b047b0, release 716d345) and e6 (approved da0d817, release cce1b7c) stay recorded in eval/RELEASES; results of different evaluators are never compared with each other (§6
+  condition 5), so every champion and baseline is scored again under e7 (in the way named above). A result counts as e7 only if its run's
   eval/ tree equals the release commit's, apart
   from VERSION and RELEASES (`eval/baselines/publish.py` status); any other change to eval/ needs a new release
   by RFC. Every report records the run's commit and the sha256 of each scored file.
@@ -246,7 +272,10 @@ records it, and no place-v1 result counts before that line exists.
   make_place_v1.py, place_v1_make_input.py, suites/place-v1.json and eval/tests/{p0_fixtures, test_placement,
   test_e2e, test_e2e_kinds, test_grid_pack, test_place_v1, test_p1_release}.py. Every other file under eval/ (this
   file, README.md, RELEASES and VERSION apart) is byte-equal to its content at e6's release commit cce1b7c
-  (eval/tests/test_p1_release.py lists the set by name and checks it).
+  (eval/tests/test_p1_release.py lists the set by name and checks it). Since e7: except the 5 files e7 changed
+  or added (§1), which the same test pins to e7's content. A place-v1 row made from a tree with e7 says
+  `evaluator` "e7" beside `scorer` "p1" and its tiers are e7's (PWRmeter is the one place-v1 board with an
+  offset pad); p1 rows made before e7 say "e6" and are not edited.
 - smoke-v1, dev-v1 and dev-v2 stay e6. They are scored from a tree at cce1b7c, as before this release (a run from
   the main tree is labelled informational by `publish.status`, whose tree comparison exempts VERSION and RELEASES
   only). No e6 row, bar or noise file is changed or run again by this release.
