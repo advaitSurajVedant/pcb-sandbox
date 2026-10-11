@@ -12,8 +12,8 @@ champions.json untouched, the pin stays v21. About 40 tool calls, nothing routed
 **Why:** rule A's condition 2 needs the clean-share interval's lower end at 0 or above. Against a 3-run bar a board
 clean in 1 or 2 of the bar's runs counts as a fractional loss when the candidate's row is not clean, so two untreated
 flip boards (deskbot, hm-mod-rpi-rtc) plus one treated board that lost a connection (cat-trainer) gave -.0536. A
-single champion run has 16 clean boards against 16, 18, 18: whether a plain A/A run would fail condition 2 the same
-way was not computed (say so, do not guess).
+single champion run has 16 clean boards against 16, 18, 18. Computed later (pcb-7yts): every single v21 run fails
+condition 2 the same way on dev-v2, see [[rule-a-null-champion]].
 
 **How to apply:**
 - Copy scoreboard/tools/verdict_v22_e7.py for the next version whose re-run set the bead fixes (named boards plus
