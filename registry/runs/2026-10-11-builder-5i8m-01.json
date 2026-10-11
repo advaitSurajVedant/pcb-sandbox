@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-11-builder-5i8m-01",
+  "role": "builder",
+  "task": "pcb-5i8m",
+  "hypothesis": "(measure, no line) placement-v4's 31 CAN BE CLEAN pool boards leave room: the pinned router leaves 4 or more not clean or mean T2 at .98 or less",
+  "commit": "9e87d81",
+  "config": {"router": "pinned inner router via eval.e2e (evaluator e7)", "placements": "runs/builder/pool-v2 (placement-v4, stored 2026-10-11 08:27)", "runs_per_board": 1},
+  "dataset": "31 pool boards outside place-v1 (class CAN BE CLEAN, pcb-mw8k)",
+  "seeds": [0],
+  "budget": {"wall_s": 5400, "gpu_h": 0},
+  "used": {"wall_s": 1470, "gpu_h": 0},
+  "outputs": ["runs/builder/pool-v2-route/README.md", "runs/builder/pool-v2-route/table.tsv", "scripts/pool_v2_route.py"],
+  "informational_metrics": {"reading": "ROOM", "clean": 15, "open": 16, "complete_not_clean": 0, "failed": 0, "not_run": 0, "mean_T2": 0.920866, "mean_T2_ref_p0_yes": 0.845358, "uptime_load_start": 0.30},
+  "status": "done"
+}
