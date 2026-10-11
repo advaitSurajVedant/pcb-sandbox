@@ -62,3 +62,6 @@ chose B or C, and B against C was about 7 hours of re-runs.
   files read whole were $0.15; program.md lines 83-176 $0.10).
 - No builder task is still right when both lines wait on Referee rows. See [[wait-cycle-tasks]],
   [[review-release-request]], [[hidden-test-planning]].
+
+## Index line as of 2026-10-11 11:55 (moved here whole to keep MEMORY.md small)
+- [Release accepted, VERSION bumped past the default](release_accept_version_bump.md) — dashboard writes the highest eN a request names; compare with the request's default; e6 rows read informational; ask the letter (one proposal), no bar or release commit meanwhile; new one-step bead for readings; bd ready again (a snooze can wake mid-PLAN); letter answered: git diff --stat <commit where the rows last counted> HEAD -- eval/ empty = decide the waiting gate at that PLAN, status print = item 0 of the Referee's step; a new-name release = 2 referee steps + launch in the third; bead names the request by title (RFC filename = auto-close); bare "accepted" under a multi-item [human] line = the note's defaults; VERSION equal to the default + a patch the human applied + a job ended under the old release: git apply --check / --reverse, content step with a no-half-release rule, the test that pins the old bytes, one verdict under the new release, hidden-test run order on the [human] line

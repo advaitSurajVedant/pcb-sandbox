@@ -50,3 +50,6 @@ flips clean at equal T2, which is why my first count differed by 1.
   prefixes, chosen full lines and ledger columns. REVIEW 094536 used about $2.3 of $4; REVIEW 111056 about $2.0 in
   17 calls.
 - See [[review-registered-fix-version-and-bar]], [[review-noise-floor-step]], [[review-rescore-step-no-tier-read]].
+
+## Index line as of 2026-10-11 11:55 (moved here whole to keep MEMORY.md small)
+- [REVIEW of a bar from composed runs beside a two-sided pool reading](review_composed_bar_and_two_sided_reading.md) — recount from the sources (tiers-full.json, stored rows, fresh rows), not the composed folders: check.py in one call; say what the new floor is made of; "noisy" = T2 spread + clean flips; project file per side by wd/placed and wd/routed only; apply.py with find(prefix) for STATUS + ledger; cut Now's PLAN paragraph; second half (a suite read again, 0 rows changed): no second gain, print the ledger row's columns before editing (a stale best column), recount a candidate table against my own PLAN file; peek.py / lines.py / led.py

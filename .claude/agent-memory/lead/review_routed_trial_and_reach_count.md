@@ -50,3 +50,6 @@ no fix).
   lines; `cut -f` of check.tsv for the per-board view. With `diff ... | wc -l` for check 0 the trial part cost 4 calls.
 - The Referee's request of the same cycle: my note at its end also names how many hidden-test runs the month has
   left and which decisions compete for them (a fix version of the router is one more).
+
+## Index line as of 2026-10-11 11:55 (moved here whole to keep MEMORY.md small)
+- [REVIEW of a routed trial with a reach count](review_routed_trial_and_reach_count.md) — recount the reach by the value the mechanism uses (untyped DSN clearance: 6 boards, not 35; the wide definition was my spec's); a min_* column can hold a first value; scorer's deleted_copper vs the router's legalize deleting; equal margin apart; python file by Write (awk $N and for-$(cat) are refused); a FIX / NO FIX / REPEAT rule: REPEAT must re-route the boards that can fail each FIX clause (a side-class HARMS left my rule unable to settle), check.py under runs/lead/review-040046 recounts a trial.tsv
