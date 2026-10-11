@@ -1,0 +1,226 @@
+"""eval/holdout_place.py: the filters, the fixed order, the commands, and the verdict line through main() with the
+board work replaced by fakes. Nothing here converts, places or routes a board (runs/referee/holdout-place/test.md
+has a run on dev-pool boards)."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from eval import e2e, holdout, place_suite
+from eval import holdout_place as hp
+
+SPEC = "router/candidates/placement.json@HEAD"
+
+
+def _row(board: str, t2: float | None = 1.0, p0: bool = True, t0: bool = True, t1: int = 0, **extra) -> dict:
+    tiers = {**e2e.void_tiers([], t2), "T0_integrity_ok": t0, "T1_shorts": t1, "T3_drc_errors": 0,
+             "clean_pass": t2 == 1.0}
+    return {"board": board, "P0_ok": p0, "placer": None, "router": {"status": "ok"},
+            "tiers": tiers if p0 else e2e.void_tiers(["P0", "T0"], 0.0), **extra}
+
+
+def test_static_filters_in_order():
+    ok = {"free": 20, "fixed": 5, "layers": 2}
+    assert hp.static_why(ok, ["a", "b"]) is None
+    assert hp.static_why({**ok, "layers": 6}, []) == "layers"
+    assert hp.static_why({**ok, "layers": 4}, []) is None
+    assert hp.static_why({"free": 10, "fixed": 9, "layers": 2}, []) == "footprint range"
+    assert hp.static_why({"free": 300, "fixed": 1, "layers": 2}, []) == "footprint range"
+    assert hp.static_why({"free": 2, "fixed": 30, "layers": 2}, []) == "free parts under 3"
+    assert hp.static_why(ok, ["a", hp.ZERO_UUID]) == "zero uuid"
+    assert hp.static_why(ok, ["a"], copper_errors=1) == "input errors"
+    assert len(hp.COPPER) == 15 and "clearance" in hp.COPPER and "courtyards_overlap" not in hp.COPPER
+
+
+def test_finish_saves_both_boards_again_and_takes_the_raw_boards_project_file(tmp_path, monkeypatch):
+    from eval import kicad_py
+
+    calls = []
+
+    def run(op, src, dst, timeout=None):
+        calls.append((op, Path(src).name, Path(dst).name))
+        Path(dst).write_text(Path(src).read_text() + "+saved")
+        if Path(src).name == "unrouted.kicad_pcb":
+            Path(dst).with_suffix(".kicad_pro").write_text("raw rules")
+        return {"ok": True}
+
+    monkeypatch.setattr(kicad_py, "run", run)
+    d, raw = tmp_path / "b", tmp_path / "unrouted.kicad_pcb"
+    d.mkdir()
+    raw.write_text("raw")
+    for n in ("input", "reference"):
+        (d / f"{n}.kicad_pcb").write_text(n)
+        (d / f"{n}.kicad_pro").write_text("stale")
+    hp.finish(raw, d)
+    assert calls == [("resave", "input.orig.kicad_pcb", "input.kicad_pcb"),
+                     ("resave", "reference.orig.kicad_pcb", "reference.kicad_pcb"),
+                     ("resave", "unrouted.kicad_pcb", "reference.kicad_pcb")]
+    assert (d / "input.kicad_pcb").read_text() == "input+saved"
+    assert (d / "input.kicad_pro").read_text() == (d / "reference.kicad_pro").read_text() == "raw rules"
+    assert not (d / "raw-save").exists()
+
+
+def test_keep_rule_routes_once_more_only_after_a_routed_failure():
+    calls: list[int] = []
+
+    def runs(*rows):
+        def run(n):
+            calls.append(n)
+            return rows[n - 1]
+        return run
+
+    assert hp.keep_rule(runs(_row("a")))[0] is True and calls == [1]
+    calls.clear()
+    kept, rows = hp.keep_rule(runs(_row("a", t2=0.98), _row("a")))
+    assert kept is True and calls == [1, 2] and len(rows) == 2  # one of two
+    calls.clear()
+    assert hp.keep_rule(runs(_row("a", t2=0.98), _row("a", t1=1)))[0] is False and calls == [1, 2]
+    calls.clear()
+    assert hp.keep_rule(runs(_row("a", p0=False)))[0] is False and calls == [1]  # P0 routes nothing: no second run
+
+
+def test_one_board_per_repository_by_footprints():
+    recs = [{"board": "a", "repository": "r1", "footprints": 30}, {"board": "b", "repository": "r1", "footprints": 40},
+            {"board": "c", "repository": None, "footprints": 25}, {"board": "d", "repository": None, "footprints": 25},
+            {"board": "e", "repository": "r2", "footprints": 30}, {"board": "f", "repository": "r2", "footprints": 30}]
+    assert [r["board"] for r in hp.one_per_repository(recs)] == ["b", "c", "d", "f"]
+
+
+def test_repository_reads_the_metadata_source(tmp_path):
+    (tmp_path / "metadata.normalized.json").write_text(json.dumps({"source": "https://Example.org/u/Repo/"}))
+    assert hp.repository(tmp_path) == "https://example.org/u/repo"
+    assert hp.repository(tmp_path / "none") is None
+
+
+def test_order_is_fixed_and_cut_to_keep():
+    ids = [f"b{i:02d}" for i in range(30)]
+    full = hp.order(ids, keep=30)
+    assert full == hp.order(reversed(ids), keep=30) and sorted(full) == ids and full != ids
+    assert hp.order(ids, keep=7) == full[:7] and len(hp.order(ids)) == 30 and hp.KEEP == 40
+    assert hp.order(ids, keep=30, seed=hp.ORDER_SEED + 1) != full
+
+
+def test_placer_command_is_the_form_p1_runs():
+    spec = ["uv", "run", "python", "-m", "router.place.placer", "{input}", "{fixed}", "{output}", "--budget-s",
+            "{budget_s}", "--seed", "{seed}"]
+    cmd = hp.placer_command(spec, place_suite.PLACER_CAP_S, "/venv/python")
+    assert cmd == ["/venv/python", "-m", "router.place.placer", "{input}", "{fixed}", "{output}", "--budget-s", "300",
+                   "--seed", "0"]
+    assert all(a in place_suite.TOKENS for a in cmd if "{" in a)  # eval.place_suite.place fills the rest
+
+
+def test_lock_conflicts_names_what_head_does_not_pin(monkeypatch):
+    locks = {"HEAD:uv.lock": '[[package]]\nname = "a"\nversion = "1"\n[[package]]\nname = "t"\nversion = "2"\n',
+             "old:uv.lock": '[[package]]\nname = "a"\nversion = "1"\n',
+             "other:uv.lock": '[[package]]\nname = "a"\nversion = "0.9"\n'}
+    monkeypatch.setattr(hp.H, "git", lambda *args: locks[args[1]])
+    assert hp.lock_conflicts(["old"]) == []  # HEAD only adds packages
+    assert hp.lock_conflicts(["old", "other"]) == ["other: a 0.9"]
+
+
+def test_the_pin_runs_from_a_tree_under_out_with_this_interpreter(tmp_path, monkeypatch):
+    seen: dict = {}
+    placed = tmp_path / "p.kicad_pcb"
+    placed.write_text("(kicad_pcb)\n")
+
+    def tree(commit, eval_commit=None, root=None):
+        seen["tree"] = (commit, eval_commit, root)
+        return tmp_path / "trees" / "t"
+
+    def run_command(cmd, cwd, limit_s, log):
+        seen.update(cmd=cmd, cwd=cwd, limit=limit_s)
+        Path(cmd[cmd.index("-m") + 3]).write_text("(kicad_pcb)\n")
+        return "ok", 1.0
+
+    monkeypatch.setattr(e2e, "tree", tree)
+    monkeypatch.setattr(e2e, "run_command", run_command)
+    r = hp.make_route(tmp_path / "trees", "/venv/python")(placed, tmp_path / "w", dict(e2e.INNER_ROUTER))
+    pin = e2e.INNER_ROUTER
+    assert seen["tree"] == (pin["commit"], pin["eval_commit"], tmp_path / "trees")
+    assert seen["cmd"][:3] == ["/venv/python", "-m", "router.fr_keepout"] and seen["cmd"][-2:] == ["300", "0"]
+    assert seen["cwd"] == tmp_path / "trees" / "t" and seen["limit"] == 300.0
+    assert r["status"] == "ok" and r["routed"] == tmp_path / "w" / "routed.kicad_pcb"
+
+
+def test_a_p0_failure_is_t2_zero_and_a_t0_failure_in_the_verdict():
+    rows = {"candidate": [_row("a"), _row("b", p0=False)], "reference": [_row("a", t2=0.9), _row("b", t1=2)]}
+    v = holdout.verdict(rows)
+    assert v == {"boards": 2, "candidate": {"mean_t2": 0.5, "t0t1": 1}, "reference": {"mean_t2": 0.95, "t0t1": 1}}
+    assert hp.side_counts(rows["candidate"])["P0_fails"] == 1
+
+
+@pytest.fixture
+def fake_run(tmp_path, monkeypatch):
+    """main() with the canary gate, the trees, the conversion and the scoring replaced; returns a runner."""
+    hold, out = tmp_path / "hold", tmp_path / "out"
+    names = ["secret-a", "secret-b", "secret-c", "secret-d"]
+    for n in names:
+        (hold / n).mkdir(parents=True)
+        (hold / n / "unrouted.kicad_pcb").write_text("(kicad_pcb)\n")
+    monkeypatch.setenv("PCB_HOLDOUT", str(hold))
+    monkeypatch.setenv("PCB_HOLDOUT_OUT", str(out))
+    monkeypatch.setattr(hp, "canary_gate", lambda o: (True, {"total": 12, "flagged": 12, "false_positives": 0}))
+    monkeypatch.setattr(hp, "lock_conflicts", lambda commits: [])
+    monkeypatch.setattr(hp, "prepare_code", lambda sides, pin, o: None)
+    state = {"drop": {"secret-d": "layers"}, "rows": {}, "calls": []}
+
+    def screen(src, d):
+        why = state["drop"].get(src.name)
+        return {"board": src.name, "ok": why is None, "why": why, "repository": None, "footprints": 30}
+
+    def board_row(bid, cfg, score_fn):
+        state["calls"].append((cfg["source"], Path(cfg["out"]).name, bid))
+        return dict(state["rows"].get((cfg["source"], bid)) or _row(bid))
+
+    monkeypatch.setattr(hp, "screen", screen)
+    monkeypatch.setattr(hp, "board_row", board_row)
+    return state, out, names
+
+
+def test_main_prints_the_line_tools_holdout_reads(fake_run, capsys):
+    state, out, names = fake_run
+    state["rows"][("reference", "secret-c")] = _row("secret-c", t2=0.9)   # the human placement: routed twice, dropped
+    state["rows"][("grid", "secret-a")] = _row("secret-a", p0=False)      # the grid does not fit
+    state["rows"][("placer", "secret-b")] = _row("secret-b", t2=0.5)
+    assert hp.main(["--candidate", SPEC, "--jobs", "2"]) == 0
+    cap = capsys.readouterr()
+    lines = cap.out.strip().splitlines()
+    assert json.loads(lines[0])["path"] == "placement" and json.loads(lines[0])["reference"] == "grid packing"
+    assert json.loads(lines[-1]) == {"boards": 2, "candidate": {"mean_t2": 0.75, "t0t1": 0},
+                                     "reference": {"mean_t2": 0.5, "t0t1": 1}}
+    f = json.loads(lines[-2])["filters"]
+    assert f["dropped_by_screen"] == {"layers": 1} and f["keep_rule"] == {"scored": 3, "routed_twice": 1, "kept": 2,
+                                                                         "one_of_two": 0} and f["scored"] == 2
+    assert not any(n in cap.out or n in cap.err for n in names)  # no board name leaves the private folder
+    assert sorted(c for c in state["calls"] if c[0] == "reference") == [
+        ("reference", "filter1", "secret-a"), ("reference", "filter1", "secret-b"),
+        ("reference", "filter1", "secret-c"), ("reference", "filter2", "secret-c")]
+    assert sorted(c[1:] for c in state["calls"] if c[0] != "reference") == [
+        ("candidate", "secret-a"), ("candidate", "secret-b"), ("reference", "secret-a"), ("reference", "secret-b")]
+    for name in ("screen.jsonl", "rows-filter.jsonl", "rows-candidate.jsonl", "rows-reference.jsonl", "summary.json"):
+        assert (out / name).is_file()
+
+
+def test_main_without_a_kept_board_gives_no_verdict(fake_run, capsys):
+    state, out, names = fake_run
+    state["drop"] = {n: "footprint range" for n in names}
+    assert hp.main(["--candidate", SPEC]) == 5
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert last["holdout"] == "no board kept" and "candidate" not in last
+
+
+def test_main_one_sided_harness_exception_gives_no_verdict(fake_run, capsys):
+    state, out, names = fake_run
+    state["rows"][("grid", "secret-a")] = _row("secret-a", p0=False, harness_exception=True)
+    assert hp.main(["--candidate", SPEC]) == 3
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert last["holdout"] == "summary" and last["harness_exceptions"] == {"candidate": 0, "reference": 1}
+
+
+def test_main_refuses_grid_as_candidate_and_a_foreign_lock(fake_run, monkeypatch, capsys):
+    assert hp.main(["--candidate", "grid"]) == 2
+    monkeypatch.setattr(hp, "lock_conflicts", lambda commits: ["abc1234: numpy 1.0"])
+    assert hp.main(["--candidate", SPEC]) == 2
+    assert capsys.readouterr().out == ""

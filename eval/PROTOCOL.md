@@ -219,6 +219,23 @@ harness exception on one side of a board ends the run without a verdict (tools/h
 count). Freerouting 2.5.0 was developed on these boards, so a yes for a switch to it proves less (say so in the
 report).
 
+Placement path (eval/holdout_place.py; program.md, Plateau and pivot rules). A placement or joint-search version
+runs as `tools/holdout run gate3-<line> --need better python3 eval/holdout_place.py --candidate
+<spec>@<commit> --reference grid` (the reference is the placement suite's champion pipeline: `grid` until a
+placer is promoted, then `<spec>@<commit>`). The script holds no scoring code: each hidden board goes through
+the suite's frozen conversion (eval/place_v1_make_input.py), the two finishing saves of the suite's build
+(`finish`: input and reference saved once more, the raw board's project file) and place-v1's filters (the
+conversion works; 2 or
+4 copper layers, 20 to 300 footprints, at least 3 free parts, no all-zero uuid; no copper-type DRC error on the
+human placement; the keep rule of eval/make_place_v1.py, which routes the human placement with the pin once or
+twice; one board per source repository), the kept boards are put in a fixed seeded order and the first 40 are
+scored. A side is one p1 row per board (§11: placer or grid packing, P0, the pin for 300 s, e6's tiers against
+the placed board); a P0 failure is T2 = 0 and a T0 failure. A dropped board is in neither side's rows. The
+last line and tools/holdout's answer are as above (`eval.holdout.verdict`). The run ends without a verdict
+when the canary gate fails, when a scorer error or a grid-packing error is on one side of a board only, or
+when no board is kept. The pin and the placer run under the repository's .venv from trees built in the run's
+private folder; the run refuses to start when their uv.lock pins a package that HEAD's does not pin the same.
+
 ## 11. Placement: scorer p1 and suite place-v1 (eval/placement.py, e2e.py, place_suite.py, grid_pack.py)
 Release. The human accepted the release request comms/rfc/2026-10-10-place-v1-release.md with every default (1A 2A
 3A 4A 5A 6A) in 77c5561 and confirmed the letter 6A in f2afd0b (comms/rfc/2026-10-10-release-name-letter.md;

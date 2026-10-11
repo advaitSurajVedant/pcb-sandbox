@@ -21,7 +21,11 @@ PLACEMENT = (  # the placement set, by name: what scorer p1 is made of (eval/PRO
     "eval/tests/test_placement.py",
 )
 DOCS = ("eval/PROTOCOL.md", "eval/README.md")
-EXEMPT = set(PLACEMENT) | set(DOCS) | set(publish.BOOKKEEPING)
+# The hidden test's placement path (eval/PROTOCOL.md section 10): a runner and its test, added after p1.
+# It calls p1's and the hidden test's functions and holds no scoring code of its own.
+HIDDEN = ("eval/holdout_place.py", "eval/tests/test_holdout_place.py")
+P1_RELEASE = "c7abc45a1fc996faf9eb8cfd5c24bc9e874b158d"
+EXEMPT = set(PLACEMENT) | set(DOCS) | set(publish.BOOKKEEPING) | set(HIDDEN)
 
 
 def _git(*args: str) -> bytes:
@@ -51,3 +55,18 @@ def test_everything_outside_the_placement_set_is_e6():
     assert not changed, f"not e6's bytes (cce1b7c): {changed[:10]}"
     assert not gone, f"in e6's eval/ and no longer here: {gone[:10]}"
     assert len([p for p in now if p not in EXEMPT]) == len([p for p in then if p not in EXEMPT])
+
+
+def test_the_hidden_test_path_leaves_p1_as_released():
+    """Every file of the placement set except this test has the bytes of p1's release commit: a p1 row
+    scored before the hidden-test path was added is scored by the same code after it."""
+    assert publish.release_commit("p1", ROOT) == P1_RELEASE
+    then = {}
+    for entry in _git("ls-tree", "-r", "-z", P1_RELEASE, "--", "eval").split(b"\0"):
+        if entry:
+            head, path = entry.split(b"\t", 1)
+            then[path.decode()] = head.split()[2].decode()
+    changed = sorted(p for p in PLACEMENT if p != "eval/tests/test_p1_release.py"
+                     and _blob_id((ROOT / p).read_bytes()) != then.get(p))
+    assert not changed, f"not p1's bytes (c7abc45): {changed}"
+    assert all((ROOT / p).is_file() for p in HIDDEN) and not set(HIDDEN) & set(then)
