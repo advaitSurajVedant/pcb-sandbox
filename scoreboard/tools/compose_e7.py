@@ -51,6 +51,9 @@ OUT_RECORD = "runs/referee/e7-step3/composed-record.json"
 ALLOWED_EVAL_DIFF = {"eval/RELEASES"}  # the release's own line; the scorer's code is the release commit's
 TIER_KEYS = ("T0_integrity_ok", "T1_shorts", "T2_legal_completion", "T3_drc_errors", "T4_constraint_violations",
              "T5_wl_ratio", "T5_vias", "T5_runtime_s", "clean_pass", "flags")
+RUNS = (1, 2, 3)  # the composed runs; a twin for another version overwrites these names (compose_v22_e7.py)
+GENERATED_BY = "scoreboard/tools/compose_e7.py"
+RECORD_NAME = "e7-composed"
 RULE = ("composed run N = fresh run N's rows on the 2 boards of numbering.json 'two' (dev-v2 only) + the stored "
         "run N's other rows scored again under e7; PLAN.md lines 22-39 of runs/referee/e7-rescore")
 
@@ -186,7 +189,7 @@ def compose(n: int, label: str, numbering: dict, rows_map: list, problems: list)
                 "eval_commit_is": f"the fresh run's ({fresh_id}): the release commit; the rows scored again were "
                                   "scored at rescore_heads, whose eval/ differs from it in eval/RELEASES only",
                 "canary_gate_is": f"the gate of {fresh_id} (the {RELEASE} scorer's; a re-score runs no gate)",
-                "generated_by": "scoreboard/tools/compose_e7.py"}
+                "generated_by": GENERATED_BY}
     meta = dict(s["meta"]) | {"candidate": cid, "evaluator": RELEASE, "eval_commit": fmeta.get("eval_commit"),
                               "canary_gate": gate, "composed": composed}
     summary = {"meta": meta, "rows": out_rows, "aggregate": compare.aggregate(out_rows) if out_rows else {}}
@@ -206,17 +209,21 @@ def compose(n: int, label: str, numbering: dict, rows_map: list, problems: list)
             "links": {f"runs/eval/{cid}/{folder}/{b}/s{seed}": tgt for b, (seed, tgt) in links.items()}}
 
 
+def load_numbering() -> dict:
+    return json.loads((ROOT / NUMBERING).read_text())
+
+
 def main() -> int:
     check = "--check" in sys.argv[1:]
-    numbering = json.loads((ROOT / NUMBERING).read_text())
+    numbering = load_numbering()
     rows_map = json.loads((ROOT / ROWS_MAP).read_text())
     problems: list = []
-    parts = [compose(n, label, numbering, rows_map, problems) for n in (1, 2, 3) for label in SUITES]
+    parts = [compose(n, label, numbering, rows_map, problems) for n in RUNS for label in SUITES]
     files, links = {}, {}
     for p in parts:
         files |= p["files"]
         links |= p["links"]
-    files[OUT_RECORD] = json.dumps({"name": "e7-composed", "release_commit": RELEASE_COMMIT, "evaluator": RELEASE,
+    files[OUT_RECORD] = json.dumps({"name": RECORD_NAME, "release_commit": RELEASE_COMMIT, "evaluator": RELEASE,
                                     "rule": RULE, "runs": [p["record"] for p in parts]}, indent=1) + "\n"
     short = {"problems": problems[:10], "n_problems": len(problems), "check": check,
              "runs": {f"{p['id']}/{p['folder']}": p["rows"] for p in parts}, "links": len(links), "written": 0}

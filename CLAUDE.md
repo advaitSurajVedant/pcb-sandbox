@@ -65,7 +65,7 @@ To change anything outside your area, write an RFC (skill: write-rfc).
 When compacting, keep: task id and goal, decisions and why, files changed, commands that worked, open
 problems, the next step. Drop: tool output, file contents, dead ends (one line each).
 
-<!-- pcb: dashboard rules v1 -->
+<!-- pcb: dashboard rules v2 -->
 ## For the human's dashboard
 - Live checklist: at the start of every step, write runs/checklists/<your role>.md (lead, builder, referee or
   supervisor): a first line "# " with what this step does, in plain words (at most 70 characters, no file names or
@@ -76,4 +76,12 @@ problems, the next step. Drop: tool output, file contents, dead ends (one line e
   its messages come before your own plans, within program.md and these rules. Reply under each message with an
   indented "- [reply from the lead] ..." line: what you did about it, or why you can't. pcb moves answered messages
   out of STATUS.md before the next cycle; don't remove them yourself.
+- Writing for the human: they set the goal and check in now and then; they know the big picture, not this run's
+  details, and they decide from what you write. Whatever you write for them ([human] lines in STATUS.md, replies to
+  their messages, and a request in comms/rfc/ that needs their decision) starts in plain words: what it is about and
+  why it comes up now; the exact question; each option with what it changes, what it gains and what it costs; which
+  you would pick and why; what happens if they don't answer. Write "No answer needed." when none is. In that part,
+  no task ids, file names, version codes or abbreviations unless the same sentence says what they are. A request
+  starts with that part as a paragraph "In short: ..." before its problem section. Prefer one question per [human]
+  line. Your expert detail can follow, after the plain part.
 <!-- /pcb: dashboard rules -->
