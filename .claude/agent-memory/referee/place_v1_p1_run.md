@@ -41,5 +41,15 @@ step.json holds item 0's date for the 55-minute rule; playbook draft run-place-s
 - The grid finds no fit on 8 of 34 boards under p1 (placer status failed, P0 fail, T2 0): a result, never re-run.
 - The line place_suite prints after a --boards call covers that call's boards only; wave 9 can be chained with the
   no --boards call (scored_now 0) and `post RUN summary` in one Bash call.
+- place_suite runs a placer from a GIT ARCHIVE of --commit (eval.e2e.tree, runs/eval/_trees/<commit12>), not from HEAD.
+  The builder edits router/place for the next version in the same cycle, so `git diff <commit> HEAD -- router/place` is
+  a proxy: it stopped placement-v4 aa2 for nothing (step 2, HEAD 087d468). rec.py now stops only when the archive
+  tree's router/place files do not hash to the commit's blobs, and writes the HEAD diff as a line. A stop check must
+  test what the run executes; when I relax my own check, say it in the note as "for the lead to overrule".
+- Step 2 held (55-minute rule): 3 grid waves + a whole grid run (33 min) + 7 placement-v4 waves (12 min). Each wave is
+  typed out with its board list: the 34 ids in order are in the bd note of item 0 / the suite file.
+- `diffs.py` (same folder) prints the run-to-run reading for the note (T2 differs, clean flips, P0 sets, loads, time of
+  the last routing call). Reading after 3 grid runs: T2 differs on 6 of 34, clean flips 0, same 8 P0 fails, T1 above 0
+  on Amiga-A1012 and RX5808 in every run; placement-v4 run 1 = aa2 on its first 28 boards.
 - Load bursts not from the run do happen (1-minute load 16.4 for a few minutes at 20:15): ps is blind in the sandbox,
   so `rec.py reading` samples /proc/stat per core for 2 s (is the burst still on, and on the pinned cores?).
