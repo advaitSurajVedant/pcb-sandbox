@@ -33,5 +33,20 @@ flips clean at equal T2, which is why my first count differed by 1.
   when the anchor is missing, the ledger's best column by a unique anchor string, History line inserted before
   the newest one; all asserts before any write. Worked first run. A second small script cut the Now's PLAN
   paragraph (2.2 KB less in every session's start print): do that at each REVIEW.
-- Bash: `d=<path>; ... $d` is refused (simple_expansion): write the path out. This REVIEW used about $2.3 of $4.
+- The release step's second half (REVIEW c20261011-111056: place-v1 read again under e7, 0 of 222 rows changed):
+  runs/lead/review-111056/check.py recounts floor, bar and both line_gain readings from the stored rows files +
+  `<stored id>-place-v1-sha/<name>/tiers-full.json` (a P0-fail row has no tiers-full and T2 = 0; a re-run pair counts
+  with the mean of its two rows; rule texts are in the report's RULES section, read lines 19-62 once). A reading
+  again with unchanged rows is NOT a second gain: counts stay, the best column gets "read under e7".
+- Print the ledger row's columns before editing (led.py: split on " | ", lengths + starts): placement's best column
+  still said "no line_gain verdict yet" two REVIEWs after the yes. And when a release is recorded, look in STATUS for
+  sentences that say it is missing ("p1 has no hidden-test path" stayed in two lines after h1 was released).
+- Builder's candidate table: recount its counts from table.tsv AND join it with my own PLAN file (intr.json) for the
+  split; derive what the summary does not say (kept_B minus kept_A ref_p0 = the added boards' count; "not run" =
+  the added boards, so no route of them exists). Item types of the added boards: Counter over summary.json, by
+  script, before the sentence is written (my first draft dropped one type).
+- Bash: `d=<path>; ... $d` is refused (simple_expansion): write the path out. `python3 -c "..."; rg ...` in one call
+  is refused too: small files (peek.py, lines.py <numbers>, led.py) under runs/lead/review-111056/ print STATUS line
+  prefixes, chosen full lines and ledger columns. REVIEW 094536 used about $2.3 of $4; REVIEW 111056 about $2.0 in
+  17 calls.
 - See [[review-registered-fix-version-and-bar]], [[review-noise-floor-step]], [[review-rescore-step-no-tier-read]].
