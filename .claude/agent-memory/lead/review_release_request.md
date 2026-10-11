@@ -23,6 +23,19 @@ file alone, so a count with two readings and the cost of each letter belong ther
 - A builder count "pass if only X fail" hides a class rule: when the touching class splits (same net / different
   net), give both counts from the table's "other reason" column and the stored row of the board that flips. In the
   next spec the done-when names both.
+- A request that edits an eval/ module: `rg -n "from eval import" router --glob "*.py"` first. The router imports
+  eval (geom, metrics, drc) from the tree it runs in, and the two harnesses build that tree differently:
+  eval/jobs/aa_runs.py (dev suites) = worktree at the RELEASE commit with only router/ restored to the candidate's
+  commit, so a "frozen" router reads the new eval code; eval/e2e.py tree() (place-v1's pin) = router/ at the pin
+  commit and eval/ at the pin's own eval commit, so it keeps the old code until the pin moves (a new series).
+  On 2026-10-11 the pad-model request (option A) left one router commit running with two pad models; the request
+  did not name it. Write it in the lead note with the file:line pairs, plus any other pending change that would
+  need a new pin (one new series instead of two).
+- When the request's "X does not wait" contradicts my last PLAN's order: both sentences into Risks, the bead's
+  state by `bd list -s deferred -l role:referee`, the choice left to the PLAN.
+- A measurement step that took 3 minutes (registry/tokens.jsonl wall_s): `find <its work dir> -type f -printf
+  "%TT %s %P\n" | sort | head` and `| tail`, plus `| wc -l` (files = boards x files per board), shows whether the
+  runs happened inside the step. `$?` in a Bash command asks for approval (no shell variables).
 - Load from inside a REVIEW: the second `uptime` can show a burst no step explains (13.7 two minutes after 1.4).
   Readings 10 s and 90 s later give its end (fit of the 1-minute value); `find <repo> -path runs/wt -prune -o -path
   .git -prune -o -type f -newermt A ! -newermt B` shows whether any repository process wrote then (none = the job
