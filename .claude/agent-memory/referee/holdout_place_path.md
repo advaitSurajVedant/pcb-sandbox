@@ -1,23 +1,34 @@
 ---
 name: holdout-place-path
-description: Hidden-test path for placement versions (pcb-82go): where the patch and stand-in live, why convert() alone fails P0, how many boards the filters keep, what plumbing must still show
+description: Hidden-test path for placement versions (h1, released; pcb-82go, pcb-z8hh): plumbing NOT PASSED on 2026-10-11 and why the tool cannot answer yet (board-count check, fixed plumbing sample; request filed), why convert() alone fails P0, how many boards the filters keep
 metadata:
   type: project
 ---
 
-The hidden-test path for placement and joint-search versions is a patch, not released: runs/referee/holdout-place/
+STATE 2026-10-11 14:40: h1 is released (eval/RELEASES, fdd5eef); the text of this paragraph is the history of its
+patch. The hidden-test path for placement and joint-search versions began as a patch: runs/referee/holdout-place/
 (design.md, holdout-place.patch, test.md; make_patch.py [--tests] rebuilds the patch from the detached worktree tree/;
 standin.py run <dev-pool ids> / check runs it outside tools/holdout). The release request is filed (2026-10-11,
 comms/rfc/2026-10-11-holdout-place-path.md, name h1 beside e6 and p1, letters A/B/C, default A; lead task pcb-0zeq).
 After an "accepted": step 1 = git apply the patch, eval tests and canaries in the main tree (the release commit);
 step 2 = the RELEASES line, then `tools/holdout plumbing` as a bare command. Check first that the patch still applies.
 
+- **h1's plumbing ran 2026-10-11 (pcb-z8hh): NOT PASSED, nothing launched.** Two blocks, both in the human's
+  tools/holdout, request comms/rfc/2026-10-11-holdout-board-count.md (default A; patch + cases in
+  runs/referee/holdout-count/, make_patch.py --check): (1) its verdict step ends a run as "error: it scored n of the
+  expect boards" unless the verdict line's boards = the folder's board count, and holdout_place prints the KEPT
+  count, so the real run would end as an error; (2) the plumbing sample is fixed, not drawn (the 3 pool boards with
+  the fewest nets: 17, 19, 21 components), so "no board kept" (exit 5) repeats every time. After an A: the plumbing
+  command with `--boards` is in the request's verify (4 named pool boards, 3 kept, reference mean about .5948).
+  **Why:** I had read the tool's usage text, not its code, and tested the script outside the tool. **How to apply:**
+  before asking for a release of anything a human tool starts, read the tool's acceptance code (every `done("error"`),
+  and run the script's output through it on made-up folders.
 - **A request that names eval/VERSION must not name a higher eN.** tools/pcb release_in() offers the highest
   `\be[0-9]+\b` of the text above the release in force, and the dashboard's approval writes it into eval/VERSION
   (that made the e6/e7 letter of 2026-10-10). **How to apply:** before filing, run
   `grep -oE '\be[0-9]+\b' <rfc> | sort | uniq -c`; name another request's release by its file, not by its eN.
-- **Plumbing will probably keep no board:** 3 pool-like boards at 4.4 % = 1 chance in 8 that one stays; exit 5 comes
-  before a placer or the pin runs in the sandbox. Then ask the human for plumbing boards from place-v1 (their file).
+- **Plumbing keeps no board with the tool as it is** (fixed sample, see above; the old "1 chance in 8" was wrong);
+  exit 5 comes before a placer or the pin runs in the sandbox.
 - Stage counts for scaling (data/manifests/place-v1.json filter_counts): 779 pool, 139 pass the static filters,
   59 pass P0 on the human placement, 34 kept. Of 209: about 37, 16, 9.
 

@@ -22,9 +22,9 @@ case "$(head -c 8192 "$0" 2> /dev/null | tr -dc '\r' | head -c 1)" in ?*) _t="${
 #   pcb tell ".."       a message to the lead: it reads it first when it next plans; pcb tell lists the last ones
 #   pcb chat [role]     talk to Claude yourself, or as lead/builder/referee/supervisor; committed at the end
 #   pcb report          logbook summary (logbook/RUN_HISTORY.md, logbook/FAILURES.md)
-#   pcb dash [stop]     the live dashboard in your browser: what the agents work toward and do right now, in plain
-#                       words, with the files each step changes; results, history, approve/answer buttons, and a
-#                       chat to tell the lead what to do or ask about the run
+#   pcb dash [stop]     the live dashboard in your browser, in plain words: what the agents do and why; what needs
+#                       you, each item explained (its options, what each gains and costs, what happens if you don't
+#                       answer) with a button per choice; results, history, and a chat with the lead
 #   pcb log             the full run log
 #   pcb heal [status]   the self-check a timer runs every 10 minutes: marks dead jobs ended, keeps the dashboard up,
 #                       restarts cycles that stopped on their own (crash, reboot); pcb heal off|on
@@ -43,7 +43,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="7.9"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="7.10"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -2079,8 +2079,8 @@ cmd_tell() {   # pcb tell "message": the lead reads it first when it next plans;
   apply_if_idle
 }
 # ------------------------------------------------------------------ CLAUDE.md: what the dashboard needs from the agents
-DASH_RULES_MARK="<!-- pcb: dashboard rules v1 -->"
-ensure_dashboard_rules() {   # a live checklist for each step, and how the lead treats your messages: once, as your commit
+DASH_RULES_MARK="<!-- pcb: dashboard rules v2 -->"
+ensure_dashboard_rules() {   # a live checklist, your messages, writing for you in plain words: once per version, as your commit
   [[ -f "$ROOT/CLAUDE.md" ]] || return 0
   mkdir -p "$ROOT/runs/checklists"
   grep -qF "$DASH_RULES_MARK" "$ROOT/CLAUDE.md" && return 0
@@ -2107,6 +2107,14 @@ block = mark + """
   its messages come before your own plans, within program.md and these rules. Reply under each message with an
   indented "- [reply from the lead] ..." line: what you did about it, or why you can't. pcb moves answered messages
   out of STATUS.md before the next cycle; don't remove them yourself.
+- Writing for the human: they set the goal and check in now and then; they know the big picture, not this run's
+  details, and they decide from what you write. Whatever you write for them ([human] lines in STATUS.md, replies to
+  their messages, and a request in comms/rfc/ that needs their decision) starts in plain words: what it is about and
+  why it comes up now; the exact question; each option with what it changes, what it gains and what it costs; which
+  you would pick and why; what happens if they don't answer. Write "No answer needed." when none is. In that part,
+  no task ids, file names, version codes or abbreviations unless the same sentence says what they are. A request
+  starts with that part as a paragraph "In short: ..." before its problem section. Prefer one question per [human]
+  line. Your expert detail can follow, after the plain part.
 <!-- /pcb: dashboard rules -->
 """
 text = text.rstrip("\n") + "\n\n" + block
@@ -2115,8 +2123,8 @@ with open(path + ".pcb-new", "w", encoding="utf-8", errors="surrogateescape") as
 os.replace(path + ".pcb-new", path)
 PY
   g add -- CLAUDE.md && { g diff --cached --quiet -- CLAUDE.md \
-    || g commit -q -m "human: CLAUDE.md: the dashboard's rules (a live checklist for each step; your messages in STATUS.md)" -- CLAUDE.md; }
-  event dashboard_rules file "CLAUDE.md" what "a live checklist for each step (runs/checklists/), and how the lead treats your messages"
+    || g commit -q -m "human: CLAUDE.md: the dashboard's rules v2 (a live checklist for each step; your messages in STATUS.md; writing for you in plain words)" -- CLAUDE.md; }
+  event dashboard_rules file "CLAUDE.md" what "the dashboard's rules v2: a live checklist for each step (runs/checklists/), how the lead treats your messages, and writing for you in plain words"
 }
 apply_decisions() {   # carry out answered requests and commit them; only while no cycle runs
   local d f decision action reason msg ids id note k known sha
@@ -9105,7 +9113,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "7.9"
+REV = "7.10"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -9306,6 +9314,12 @@ def short(v, n=160):
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
+def clip(v, n):
+    """A model's text field as one line of at most n characters ("" for anything that isn't text or a number)."""
+    s = " ".join(str(v).split()) if isinstance(v, (str, int, float)) and not isinstance(v, bool) else ""
+    return s if len(s) <= n else s[: n - 1].rstrip() + "…"
+
+
 def as_num(v):
     if isinstance(v, bool):
         return 1.0 if v else 0.0
@@ -9467,7 +9481,7 @@ def proc_label(argv):
     if not argv:
         return ""
     a = " ".join(argv)
-    base = Path(argv[0]).name
+    base = Path(argv[0]).name.lstrip("-")   # a login shell's name starts with "-" ("-zsh")
     if "-p" in argv and "--agent" in argv:
         return "agent session"
     if base in WRAPPERS or "_loop" in argv or ".claude/hooks/" in a or "langserver" in a:
@@ -9584,6 +9598,7 @@ OPS = {"Read": "read", "NotebookRead": "read", "Grep": "search", "Glob": "search
        "TodoWrite": "todo"}
 PYTEST_SUM = re.compile(r"\b(\d+ (?:failed|passed|errors?|skipped|xfailed|xpassed)"
                         r"(?:, \d+ (?:failed|passed|errors?|skipped|xfailed|xpassed|deselected|warnings?))*)\b")
+TESTS_CMD = re.compile(r"pytest|py\.test|unittest|\btests?\b|make\s+(?:test|check)", re.I)
 
 
 def _nlines(s):
@@ -9659,7 +9674,8 @@ def _tool_result(ev, c, tur, t):
                     d += 1
         if a or d:
             ev["add"], ev["del"] = a, d
-    if ev["name"] == "Bash":
+    if ev["name"] == "Bash" and TESTS_CMD.search((ev.get("text") or "") + " " + (ev.get("desc") or "")):
+        # a test summary only from a command that runs tests ("0 passed" in a file it printed is not one)
         out = " ".join(str(tur.get(k) or "") for k in ("stdout", "stderr")) if tur else ""
         m = None
         for m in PYTEST_SUM.finditer((out + " " + body)[-6000:]):
@@ -9667,8 +9683,9 @@ def _tool_result(ev, c, tur, t):
         if m:
             ev["res"] = m.group(1)
     if ev.get("err") and not ev.get("res"):
+        # the page says "didn't work" and keeps this first line for its tooltip (it is often the tool's own wording)
         first = next((x.strip() for x in body.splitlines() if x.strip() and not re.match(r"(?i)exit code \d+$", x.strip())), "")
-        ev["res"] = short(first, 140) if first else "failed"
+        ev["err_text"] = short(first, 200) if first else ""
 
 
 def _tx_line(ent, obj, root):
@@ -10428,6 +10445,7 @@ def live():
             kicker.append(f"step {step_no} of {step_no + pending_steps}")
     last_event = max([a.get("last_event") or 0 for a in acts if a["kind"] in ("agent", "apply")] or [0])
     jobs_running = [a for a in acts if a["kind"] == "job" and a["job"]["running"]]
+    rq = cached_requests_counts()
     return {
         "ts": now, "rev": REV, "kit": kit_label(), "root": str(ROOT),
         "mode": mode, "headline": headline, "sub": sub, "kicker": " · ".join(kicker),
@@ -10441,7 +10459,7 @@ def live():
         "evaluator": read(ROOT / "eval/VERSION").strip(),
         "git": {"head": head[0] if head else "", "subject": short(head[2], 160) if len(head) > 2 else ""},
         "decisions_pending": len(list((STATE / "decisions").glob("*.env"))) if (STATE / "decisions").is_dir() else 0,
-        "requests_open": cached_requests_count(),
+        "requests_open": rq[0], "requests_optional": rq[1],
         "research": research_summary(),
         "health": health_info(),
         "torch": torch_info() if (TORCH_DIR / "request").exists() or (TORCH_DIR / "status.json").exists() else None,
@@ -10490,14 +10508,13 @@ def research_summary():
             "newest": brief(max(reports, key=lambda e: e["mtime"]) if reports else None)}
 
 
-def cached_requests_count():
+def cached_requests_counts():
+    """(needed, optional) from the requests as last read: (None, None) before the first read."""
     with _cache_lock:
         hit = _cache.get(("requests",))
     if not hit:
-        return None
-    items = hit[1].get("items") or []
-    return (sum(1 for it in items if it.get("human") and not it.get("pending"))
-            + sum(1 for n in hit[1].get("notes") or [] if isinstance(n, dict) and not n.get("handled")))
+        return None, None
+    return needs_counts(hit[1])
 
 
 # ------------------------------------------------------------------ one activity in detail
@@ -11659,24 +11676,34 @@ def replies_elsewhere(notes):
 
 
 def request_options(text):
-    """The options a request asks you to pick from ("- A. keep the strict rule", "- B. first fit ..."), from its
-    proposal section; [] when it doesn't offer a choice."""
+    """The options a request asks you to pick from ("A. keep the strict rule", "B. first fit ..."), from its OPTIONS
+    part (else its proposal section); [] when it doesn't offer a choice. Only capital letters name options: lower-case
+    "a." "b." lines inside a proposal are its tests or steps."""
     lines = text.splitlines()
-    start = next((i for i, x in enumerate(lines) if re.match(r"^[\s*_#>-]*proposal", x, re.I)), None)
+    start = next((i for i, x in enumerate(lines) if re.match(r"^[\s*_#>-]*options?\b[\s*_]*(?:[:(]|$)", x, re.I)), None)
+    headed = start is not None   # an OPTIONS part: its letters are choices
+    if start is None:
+        start = next((i for i, x in enumerate(lines) if re.match(r"^[\s*_#>-]*proposal", x, re.I)), None)
     if start is None:
         return []
     end = next((i for i in range(start + 1, len(lines)) if re.match(
         r"^[\s*_#>-]*(expected effects?|effects?|verify|verification|rollback|decision|risks?|alternatives?|cost)[\s*_]*(?:[:(]|$)",
         lines[i], re.I)), len(lines))
     sec = lines[start:end]
-    opts = []
+    opts, cur, ind = [], None, 0
     for x in sec[1:]:
-        m = re.match(r"^\s*[-*+]?\s*(?:\*\*)?(?:option\s+)?([A-Ha-h])(?:\*\*)?\s*[.):]\s*(?:\*\*)?\s*(\S.*)$", x)
-        if m and (not opts and m.group(1).upper() == "A" or opts and ord(m.group(1).upper()) == ord(opts[-1]["id"]) + 1):
-            opts.append({"id": m.group(1).upper(), "text": m.group(2).strip()})
-        elif opts and x.strip() and x[:1] in (" ", "\t"):
-            opts[-1]["text"] += " " + x.strip()
-    if len(opts) < 2 or not re.search(r"\b(pick|choose|choice|option|options|either|one of)\b", " ".join(sec), re.I):
+        m = re.match(r"^(\s*)[-*+]?\s*(?:\*\*)?(?:option\s+)?([A-H])(?:\*\*)?\s*[.):]\s*(?:\*\*)?\s*(\S.*)$", x)
+        if m and (not opts and m.group(2) == "A" or opts and ord(m.group(2)) == ord(opts[-1]["id"]) + 1):
+            cur = {"id": m.group(2), "text": m.group(3).strip()}
+            ind = len(m.group(1).expandtabs())
+            opts.append(cur)
+        elif cur is not None and x.strip() and len(x) - len(x.lstrip()) > ind:
+            cur["text"] += " " + x.strip()   # the option's own wrapped lines (indented deeper than its letter)
+        elif cur is not None and x.strip():
+            cur = None                       # e.g. "Why A: ..." at the letters' indent: not part of an option
+    # in a proposal, capital letters may be the parts of one plan: they are choices only if the section says so
+    if len(opts) < 2 or not headed and not re.search(r"\b(pick|choose|choice|option|options|either|one of|letter)\b",
+                                                     " ".join(sec), re.I):
         return []
     for o in opts:
         t = re.sub(r"\*\*", "", o["text"])
@@ -11712,10 +11739,87 @@ def requests_list():
         k = str(it.get("key", ""))
         if k.startswith("comms/rfc/"):
             p = inside(k, "comms/rfc")
-            it["options"] = request_options(read(p, 200000)) if p and p.is_file() else []
+            text = read(p, 200000) if p and p.is_file() else ""
+            it["options"] = request_options(text)
+            body = "\n".join(x for x in text.splitlines() if not re.match(r"^[\s*_>#-]*(status|decision)[*_]*\s*:", x, re.I))
+            it["hash"] = hashlib.sha1((body + str(it.get("kind")) + str(it.get("detail"))).encode("utf-8", "replace")).hexdigest()[:12]
     log = [line[:240] for line in tail_lines(HERE / "actions.log", 12)]
     notes = notes_list(items, pending, done_keys)
     return {"items": items, "done": done, "log": log, "notes": notes, "replies_other": replies_elsewhere(notes)}
+
+
+def requests_view():
+    """The requests and the lead's notes as the page shows them: each with its plain explanation (or the one of its
+    earlier version while the new one is written), your recent answers in plain words, and how many need you."""
+    r = cached(("requests",), busy_ttl(20, 120), requests_list)
+    out = dict(r)
+    items = []
+    for it in r.get("items") or []:
+        y = dict(it)
+        if it.get("human"):
+            y["brief"], y["brief_approx"] = request_brief(it, queue=not it.get("pending"))
+        items.append(y)
+    notes = []
+    raw = [n for n in r.get("notes") or [] if isinstance(n, dict)]
+    for n, (b, approx, sendable) in zip(raw, note_briefs(raw)):
+        notes.append(dict(n, brief=b, brief_approx=approx, brief_sendable=sendable))
+    out["items"], out["notes"] = items, notes
+    out["done"] = [dict(d, plain=done_plain(d)) for d in r.get("done") or []]
+    out["brief"] = BRIEF.status()
+    out["needed"], out["optional"] = needs_counts(out)
+    return out
+
+
+def needs_counts(r, queue=False):
+    """(needed, optional): the items that wait for your answer, and the lead's notes that only offer you a choice.
+    A note explained as "just so you know" counts as neither; one not explained yet counts as needed."""
+    needed = optional = 0
+    for it in r.get("items") or []:
+        if isinstance(it, dict) and it.get("human") and not it.get("pending"):
+            needed += 1
+    notes = [n for n in r.get("notes") or [] if isinstance(n, dict)]
+    briefs = [n["brief"] for n in notes] if all("brief" in n for n in notes) else [x[0] for x in note_briefs(notes, queue=queue)]
+    for n, b in zip(notes, briefs):
+        if n.get("handled"):
+            continue
+        act = (b or {}).get("action") or "needed"
+        if act == "needed":
+            needed += 1
+        elif act == "optional":
+            optional += 1
+    return needed, optional
+
+
+def brief_title_for(item_key):
+    with BRIEF.lock:
+        xs = [x for x in BRIEF.cache.values() if x.get("item") == item_key]
+    return max(xs, key=lambda x: x["ts"])["v"].get("title") or "" if xs else ""
+
+
+def request_title(key):
+    """A request's own title: the RFC's title line, or the task's title (from the cache; fetched in the background)."""
+    if key.startswith("bd:"):
+        t = task_peek(key[3:])
+        return (t or {}).get("title") or key[3:]
+    p = inside(key, "comms/rfc")
+    head = read(p, 4000) if p and p.is_file() else ""
+    m = re.search(r"^[\s*_#-]*(?:title\s*:\s*|RFC\s*:\s*|#\s+)(.+)$", head, re.I | re.M)
+    return short(m.group(1).strip(" *_"), 160) if m else re.sub(r"^\d{4}-\d{2}-\d{2}-|\.md$", "", Path(key).name).replace("-", " ")
+
+
+def done_plain(d):
+    """One of your recent answers in plain words: "You approved: <what it was about>"."""
+    k = str(d.get("key") or "")
+    verb = {"accepted": "You approved", "rejected": "You turned down", "answered": "You answered"}.get(d.get("decision"), "You answered")
+    title = brief_title_for(k)
+    if title:
+        return f"{verb}: {lowerfirst(title)}" + (f" (“{short(d.get('text'), 120)}”)" if d.get("text") else "")
+    what = (f"The owner {d.get('decision') or 'answered'} the agents' request \"{request_title(k)}\"" +
+            (f" (action: {d['action']})" if d.get("action") else "") + (f", writing: {d['text']}" if d.get("text") else ""))
+    pv = PLAIN.get("done:" + hashlib.sha1(what.encode("utf-8", "replace")).hexdigest()[:12], "decision",
+                   {"what they wrote": what, "write it as": "\"You approved ...\" / \"You turned down ...\" / \"You answered ...\""},
+                   prio=8) or {}
+    return pv.get("sentence") or ""
 
 
 def request_text(key):
@@ -11753,12 +11857,15 @@ def note_action(body):
             raise ValueError("the answer is empty")
         if key in notes:
             start = notes[key]["text"][:100]
+            b = note_brief(notes[key], queue=False, others=[m["text"] for m in notes.values()])[0]
+            re_title = (b or {}).get("title") or ""
         else:   # the lead rewrote the note meanwhile: the answer goes in anyway, with the words you answered
             start = " ".join(str(body.get("start", "")).split())[:100]
+            re_title = clip(body.get("re"), 120)
             if not start:
                 raise ValueError("no such note (the lead changed it?)")
         queue_reply(start, text)   # queued here, so it waits even while an update still has the older pcb in place
-        chat_log({"who": "you", "mode": "answer", "text": text, "note": start})
+        chat_log({"who": "you", "mode": "answer", "text": text, "note": start, "re": re_title})
         return spawn_pcb(["note-reply", "apply"], f"answer to the note \"{start[:60]}...\": {text[:80]}")
     dn = notes_done()
     if body.get("done"):
@@ -12325,7 +12432,7 @@ def _tests_phrase(args):
 def act_from_event(e, open_tids, focus_task=""):
     op = e.get("op") or OPS.get(e.get("name"), "other")
     a = {"t": e.get("t"), "end": e.get("end"), "err": bool(e.get("err")), "res": e.get("res") or "",
-         "running": e.get("tid") in open_tids, "n": 1}
+         "why": e.get("err_text") or "", "running": e.get("tid") in open_tids, "n": 1}
     f = e.get("file") or ""
     if op == "read":
         a.update(kind="read", files=[f or e.get("text") or "?"])
@@ -12355,12 +12462,14 @@ def add_action(acts, a):
                 if f not in last["files"]:
                     last["files"].append(f)
             last["err"] = last["err"] or a["err"]
+            last["why"] = last.get("why") or a.get("why", "")
             last["end"] = a["end"] or last["end"]
             return
         if a["kind"] == "search":
             last["pats"] += a["pats"]
             last["n"] += 1
             last["err"] = last["err"] or a["err"]
+            last["why"] = last.get("why") or a.get("why", "")
             return
     if (last and not last["running"] and not a["running"] and a["kind"] == "edit"
             and last["kind"] in ("edit", "create", "rewrite") and last.get("file") == a.get("file")):
@@ -12368,6 +12477,7 @@ def add_action(acts, a):
         last["add"] = (last.get("add") or 0) + (a.get("add") or 0)
         last["dl"] = (last.get("dl") or 0) + (a.get("dl") or 0)
         last["err"] = last["err"] or a["err"]
+        last["why"] = last.get("why") or a.get("why", "")
         return
     acts.append(a)
 
@@ -12483,6 +12593,43 @@ def checklist(role, since=0):
             st = {"x": "done", "X": "done", ">": "doing", "!": "blocked", "~": "skipped", "-": "skipped"}.get(m.group(1), "todo")
             out["items"].append({"state": st, "text": short(m.group(2), 200)})
     return out if out["title"] or out["items"] else None
+
+
+PROGRESS_TAIL = re.compile(r"\s*(?:[(\[]\s*\d+\s*(?:/|of)\s*\d+[^)\]]{0,30}[)\]]|[:,\u2014\u2013-]\s*\d+\s*(?:/|of)\s*\d+(?:\s+\w+){0,3})\s*$")
+
+
+def _core(text):
+    """A checklist line without a progress count at its end ("(12/56 boards)"): (the line, the count)."""
+    m = PROGRESS_TAIL.search(text or "")
+    if not m or m.start() == 0:
+        return text or "", ""
+    tail = m.group(0).strip()
+    return text[:m.start()].rstrip(), tail if tail[:1] in "([" else "(" + tail.lstrip(":,\u2014\u2013- ") + ")"
+
+
+def plain_checklist(cl, prio=2):
+    """A checklist in plain words (the Plainer's "check" kind), line by line: a line already written plainly keeps its
+    plain version when the agent adds or changes other lines, or only moves a progress count at its end; only the new
+    lines are sent, and they show in the agent's words until theirs are ready. The agent's own words stay beside them
+    (raw_title, raw_why, each item's raw)."""
+    if not cl:
+        return cl
+    title, why = cl.get("title") or "", cl.get("why") or ""
+    items = [_core(i["text"]) for i in cl.get("items", [])]
+    missing = {"title": title if title and PLAIN.line(title) is None else "",
+               "why": why if why and PLAIN.line(why) is None else "",
+               "items": [c for c, _t in items if c and PLAIN.line(c) is None]}
+    if missing["title"] or missing["why"] or missing["items"]:
+        src = {k: v for k, v in missing.items() if v}
+        key = "check:" + hashlib.sha1(json.dumps(src, sort_keys=True).encode("utf-8", "replace")).hexdigest()[:12]
+        PLAIN.get(key, "check", src, prio)   # (an answer with another number of lines leaves them in the agent's words)
+    out = dict(cl, raw_title=title, raw_why=why)
+    out["title"] = PLAIN.line(title) or title if title else ""
+    out["why"] = PLAIN.line(why) or why if why else ""
+    out["items"] = [dict(i, raw=i["text"], text=((PLAIN.line(c) or c) + (" " + t if t else "")) if PLAIN.line(c) else i["text"])
+                    for i, (c, t) in zip(cl.get("items", []), items)]
+    out["plain"] = not (missing["title"] or missing["why"] or missing["items"])
+    return out
 
 
 # ------------------------------------------------------------------ files a step changes
@@ -12659,10 +12806,59 @@ def session_issues(ent, groups, cl, turns, cap, incidents, running, now):
 CLAUDE_BIN = os.environ.get("PCB_CLAUDE_BIN") or "claude"
 CLAUDE_CWD = HERE / "claude-cwd"   # outside the repository: no project rules or hooks, and never seen as an agent
 PLAIN_FILE = HERE / "plain.json"
+PROJECT = """AI agents work around the clock, in cycles, to build software that designs printed circuit boards end to
+end: a schematic and an empty board outline go in; a board with every part placed and every connection routed comes
+out. The owner set the goal and the rules (program.md) and decides what only they may decide (new scoring rules,
+new tools or packages, changes to their files); the agents ask through the dashboard."""
+
+GLOSSARY = """Roles: the Lead plans each cycle and reviews it; the Builder writes the code; the Referee runs the official
+measurements (only its numbers count); the Supervisor fixes problems with the run itself. A cycle = plan, build,
+measure, review; a "step" is one role's turn in a cycle ("builder step" = one Builder turn). PLAN, REVIEW = the
+Lead's two steps.
+Router = the program that draws the copper connections (tracks) between the parts of a board. Placer, placement =
+the program that decides where each part sits before routing. KiCad = the circuit-board design program whose files
+and design-rule check ("DRC") the project uses. Freerouting = the open-source automatic router the project builds on.
+The inner router, "fr-keepout" = the project's router (Freerouting steered with its own fixes); it is "parked" or
+"frozen" at one version ("pinned", "the pin") so that placement can be judged with a fixed router.
+Research areas ("lines"): the approaches the agents try, each with a budget and checkpoints: fr-keepout (the
+router), placement (a classical placer), joint-search (a game-AI-style search that tries placing and routing moves
+together), predictor (a model trained on the graphics card to guess quickly how well a board will route).
+Area states: active = the main focus; exploring = a side bet with a smaller budget; parked = done for now, its best
+version kept; queued = waiting its turn; retired = dropped. Gates 1, 2, 3 = an area's checkpoints after 3, 9 and 27
+builder steps (working output; its own milestone; beating the best so far plus a yes from the hidden test). Plateau =
+several steps in a row without a real improvement; then a few small changes, then the area is parked ("pivot").
+v21, placement-v4, joint-search-v2 = the 21st router version, the 4th placer version, the 2nd search version.
+A board is "clean" when every connection is routed and the design-rule check finds no error. Headline score = how
+many boards of the placement test set come out clean, at 10 minutes per board. T2 = the share of a board's
+connections routed legally (1.0 = all; "mean T2 .95" = 95% on average); T3 = design-rule errors; T0, T1 = a broken
+board, a short circuit (never allowed); P0 = the placement is legal (parts inside the board, not overlapping).
+Test sets ("suites"): fixed sets of real boards: dev-v2 (56 real boards; decides router improvements), dev-v1
+(older; guards against getting worse), place-v1 (34 boards whose parts must be placed; for placement). The "pool" =
+the larger collection of real boards the test sets were picked from.
+Evaluator release (e5, e6, e7; p1 = the placement scorer's; h1 = the hidden test's path for placement versions) = a
+frozen version of the scoring rules and test sets. Scores compare only within one release; a new release needs the
+owner's approval and means re-measuring. "Rows" = stored scores of one board under one release.
+Measuring fairly: one version scores slightly differently run to run, so the Referee runs the best version 3 times
+("A/A runs", aa1 to aa3) to learn this noise; the "noise floor" (about 0.005) is the smallest change that counts.
+"Bar" = the score of the best version so far (the "champion") that a new version must beat; "promote" = make it the
+new champion; "gain" = a real improvement by the project's rules ("line_gain" = the Referee's yes or no on that);
+"verdict" = the Referee's official result on a version; "informational" = measured once, not an official result.
+The hidden test = about 200 real boards no agent ever sees; it answers only yes or no ("better" or "not worse" than
+the champion), at most 4 times a month, so each run is precious.
+Requests ("RFC", comms/rfc/) = the agents' written requests for the owner's decision, often with lettered options
+("a letter" = the owner's pick: A, B, C). pcb-xxxx = an internal task id. STATUS.md = the Lead's running notes;
+program.md = the owner's goals and rules for the agents. E0 = the owner's rule (program.md) to keep, for every
+scored board, KiCad's full error report ("DRC JSON") and the score breakdown ("tier vector"). Grid packing = a
+deliberately simple placement (parts in rows) used as the first bar for placers. ROOM / NO ROOM = the Lead's reading
+of whether a test set still leaves room to show an improvement. Pad model, drill offset = how the scorer models where
+a part's copper pad sits; a mistake there made legal copper look wrong on a few boards."""
+
+PLAIN_VERSION = "2"   # part of every key: a new version of the rules writes every label again
 PLAIN_KINDS = {
     "task": ("one task an agent works on", "\"title\" (what the task does, starting with a verb, at most 60 characters), "
              "\"why\" (one sentence: why it matters for the goal, at most 150 characters), \"area\" (the id of the "
-             "research area it serves, or \"\" if none)", {"title": 70, "why": 170, "area": 40}),
+             "research area it serves, or \"\" if none), \"result\" (only if the input has an outcome: what came of it, "
+             "one sentence, at most 150 characters; else \"\")", {"title": 70, "why": 170, "area": 40, "result": 170}),
     "now": ("what an agent is doing right now", "\"sentence\" (one sentence, at most 130 characters, present tense, "
             "starting with \"The <Role> is\": what it is doing and, if the input says, why)", {"sentence": 150}),
     "area": ("one research area and where it stands", "\"name\" (a plain name, at most 35 characters, like \"Training "
@@ -12678,22 +12874,28 @@ PLAIN_KINDS = {
              "sentence, at most 150 characters)", {"goal": 70, "measure": 170}),
     "coming": ("what the agents plan next", "\"for_you\" (one sentence, at most 180 characters, naming an approval or "
                "decision the owner will be asked for soon; \"\" if the text mentions none)", {"for_you": 200}),
+    "check": ("an agent's plan for its current step: a title, why, and its numbered items", "\"title\" (what the step "
+              "does, at most 70 characters), \"why\" (one sentence, at most 150 characters, or \"\" if the input has "
+              "none), \"items\" (a list with exactly one plain sentence per numbered input item, same order, each at "
+              "most 110 characters)", {"title": 80, "why": 170, "items": [120]}),
+    "summary": ("what an agent reported when it finished a step", "\"plain\" (2 to 4 short sentences, at most 450 "
+                "characters: what it did and found, and what it means for the project)", {"plain": 480}),
 }
 PLAIN_INTRO = """PCB-DASH-PLAIN
-You write the plain-English labels of a dashboard that shows an autonomous AI research run to its owner. The owner is
-smart but doesn't follow the technical details: write what a curious newcomer understands at a glance.
+You write the plain-English labels of a dashboard that shows an autonomous AI research run to its owner. The owner
+set the goal but doesn't follow the details and checks in only now and then: write what a smart newcomer understands
+at a glance, without any other context.
 
-The run: AI agents work in cycles to build software that designs printed circuit boards: a schematic goes in, a board
-with every part placed and every connection routed comes out. Roles: the Lead plans and reviews, the Builder writes
-the code, the Referee measures results (only its numbers count), the Supervisor fixes problems.
+The project: {project}
 Research areas (id: plain name): {areas}
-Their words: T2 = share of connections routed legally; clean = fully routed with no design-rule errors; P0 = the
-placement is legal; suite = a fixed set of test boards; an evaluator release (e5) = a frozen version of the scoring
-rules; the hidden test = boards no agent has seen, which answer only yes or no; gate, plateau = checkpoints that decide
-whether a research area goes on; v21 = version 21; DRC = design-rule check.
 
-Rules: plain words; no file paths, task ids (like pcb-6wn), command names or flags; keep the numbers that matter; say
-only what the input supports, never invent results; stay within each field's length.
+The agents' words, explained:
+{glossary}
+
+Rules: plain words, from the owner's big picture; no file paths, task ids (like pcb-6wn), commit ids, command names,
+flags or version codes (e7, v21, p1) unless you say in the same breath what they are ("the new scoring rules"); keep
+the numbers that matter, said plainly ("19 of 34 test boards come out perfect"); say only what the input supports,
+never invent results; stay within each field's length.
 
 Answer with one JSON object and nothing else: {{"<item key>": {{<the item's fields>}}, ...}}, one entry per item.
 
@@ -12711,13 +12913,17 @@ class Plainer:
         self.thread = None
         self.dirty = False
         self.areas = ""
+        self.lines = {}   # a checklist's own line -> its plain version: kept when the list changes around it
         self.cap = int(os.environ.get("PCB_PLAIN_DAY_CAP") or 400)
         try:
             v = json.loads(PLAIN_FILE.read_text())
             if isinstance(v, dict):
                 items = v.get("items") if isinstance(v.get("items"), dict) else {}
                 self.cache = {k: x for k, x in items.items() if isinstance(x, dict) and isinstance(x.get("v"), dict)}
-                self.calls = v.get("calls") if isinstance(v.get("calls"), dict) else {}
+                calls = v.get("calls") if isinstance(v.get("calls"), dict) else {}
+                self.calls = {d: n for d, n in calls.items() if isinstance(n, int) and not isinstance(n, bool)}
+                lines = v.get("lines") if isinstance(v.get("lines"), dict) else {}
+                self.lines = {k: x for k, x in lines.items() if isinstance(k, str) and isinstance(x, str)}
         except (OSError, ValueError):
             pass
 
@@ -12732,11 +12938,16 @@ class Plainer:
 
     def peek(self, key):
         with self.lock:
-            hit = self.cache.get(key)
+            hit = self.cache.get(PLAIN_VERSION + ":" + key)
         return hit["v"] if hit else None
+
+    def line(self, text):
+        with self.lock:
+            return self.lines.get(text)
 
     def get(self, key, kind, inp, prio=5):
         """The plain version of an item, or None while it is being written (then it is queued)."""
+        key = PLAIN_VERSION + ":" + key
         with self.lock:
             hit = self.cache.get(key)
             if hit:
@@ -12771,7 +12982,8 @@ class Plainer:
                 return
             items = dict(sorted(self.cache.items(), key=lambda kv: kv[1].get("ts", 0))[-4000:])
             cutoff = datetime.fromtimestamp(time.time() - 8 * 86400).strftime("%Y-%m-%d")
-            data = {"items": items, "calls": {d: n for d, n in self.calls.items() if d >= cutoff}}
+            data = {"items": items, "calls": {d: n for d, n in self.calls.items() if d >= cutoff},
+                    "lines": dict(list(self.lines.items())[-3000:])}
             self.dirty = False
         try:
             tmp = PLAIN_FILE.with_name(PLAIN_FILE.name + ".new")
@@ -12813,17 +13025,26 @@ class Plainer:
         parts = []
         for i, (_k, q) in enumerate(batch, 1):
             what, fields, _ = PLAIN_KINDS[q["kind"]]
-            body = "\n".join(f"  {name}: {short(val, 1600) if not isinstance(val, list) else '; '.join(short(x, 200) for x in val)}"
-                             for name, val in q["input"].items() if val)
-            parts.append(f"k{i} ({q['kind']}: {what}). Fields: {fields}.\n{body}\n")
-        return PLAIN_INTRO.format(areas=self.areas or "(none yet)") + "\n".join(parts)
+            rows = []
+            for name, val in q["input"].items():
+                if not val:
+                    continue
+                if isinstance(val, list):   # one numbered line each, so an answer can keep their order
+                    rows.append(f"  {name}:")
+                    rows += [f"    {j}. {short(x, 300)}" for j, x in enumerate(val, 1)]
+                else:
+                    rows.append(f"  {name}: {short(val, 2400)}")
+            parts.append(f"k{i} ({q['kind']}: {what}). Fields: {fields}.\n" + "\n".join(rows) + "\n")
+        return PLAIN_INTRO.format(project=PROJECT, glossary=GLOSSARY, areas=self.areas or "(none yet)") + "\n".join(parts)
 
     def call(self, batch):
         with self.lock:
             self.state["busy"] = True
         model = self.state["model"]
+        reached = False
         try:
             text = claude_run(self.prompt(batch), model, int(os.environ.get("PCB_PLAIN_TIMEOUT") or 120))
+            reached = True
             obj = parse_json_obj(text)
         except Exception as e:  # noqa: BLE001 - the page shows the agents' own words meanwhile
             msg = short(str(e), 300)
@@ -12837,7 +13058,8 @@ class Plainer:
                 for k, _q in batch:
                     tries = self.failed.get(k, (0, 0))[0] + 1
                     self.failed[k] = (tries, time.time() + min(3600, 120 * 2 ** tries))
-                self.count_call()
+                if reached:
+                    self.count_call()
             return
         with self.lock:
             self.state.update(busy=False, last_ok=time.time(), fails=0, last_error="")
@@ -12852,12 +13074,23 @@ class Plainer:
                     continue
                 out = {}
                 for f, n in limits.items():
-                    s = " ".join(str(v.get(f) or "").split())
-                    out[f] = s if len(s) <= n else s[: n - 1].rstrip() + "…"
+                    if isinstance(n, list):   # a list of plain lines, one per input line
+                        want = q["input"].get(f) if isinstance(q["input"].get(f), list) else []
+                        got = v.get(f) if isinstance(v.get(f), list) else []
+                        out[f] = [clip(x, n[0]) for x in got] if len(got) == len(want) else []
+                        continue
+                    out[f] = clip(v.get(f), n)
                 if "area" in out and out["area"] not in lines:
                     out["area"] = ""
                 self.cache[k] = {"v": out, "ts": time.time(), "kind": q["kind"]}
                 self.failed.pop(k, None)
+                if q["kind"] == "check":   # each line's plain version, for the next version of the list
+                    src = q["input"]
+                    for a, b in [(src.get("title"), out.get("title")), (src.get("why"), out.get("why"))] + \
+                            list(zip(src.get("items") or [], out.get("items") or [])):
+                        if a and b:
+                            self.lines.pop(a, None)
+                            self.lines[a] = b
             self.dirty = True
 
     def count_call(self):
@@ -12922,17 +13155,641 @@ def parse_json_obj(text):
 PLAIN = Plainer()
 
 
-def task_key(t):
-    return "task:" + t["id"] + ":" + hashlib.sha1((t["title"] + "\n" + (t.get("description") or "")).encode("utf-8", "replace")).hexdigest()[:10]
+# ------------------------------------------------------------------ briefings: what the agents ask you, explained (7.10)
+BRIEF_FILE = HERE / "briefs.json"
+BRIEF_PROMPT = """PCB-DASH-BRIEF
+You write the plain explanation of one item that the AI agents of a research run put to its owner. It appears on the
+owner's dashboard, and the owner decides from it.
+
+The owner set the project's goal and rules but does not follow the day-to-day work: they check in now and then, often
+after hours away, and know only the big picture. Everything you write must make sense to them with no other context.
+
+The project: {project}
+
+The agents' words, explained:
+{glossary}
+
+=== THE ITEM: {what} ===
+{item}
+=== END OF THE ITEM ===
+
+{answer_rules}
+
+How to write:
+- Speak to the owner as "you" ("you approved", "your rule").
+- Start from the big picture: which part of the project this concerns, why it comes up now, and why it matters for
+  the goal. Then the question, if there is one.
+- Plain words. No task ids (like pcb-37dp), file names, line numbers, commit ids or version codes (e7, v21, p1)
+  unless you say in the same breath what they are ("the new scoring rules (e7)"); prefer a description to a code.
+- For each option: what happens if they pick it, what it gains, and what it costs or risks (time, measurements,
+  accuracy, delay), concretely where the item says (minutes, cycles, boards).
+- Say which option the agents recommend, which one happens if nobody answers, and what not answering means.
+- Never invent facts, numbers or options that the item and its background don't support. Where the item is unclear,
+  say what is unclear.
+- Brief: the whole explanation reads in about a minute.
+
+Answer with one JSON object and nothing else, in this shape:
+{schema}
+
+Background, for you to understand the item (the owner doesn't see it):
+{context}
+"""
+NOTE_SCHEMA = """{"title": "what this is about, in plain words, at most 80 characters",
+ "action": "needed" if the agents wait for the owner's answer, "optional" if the owner may change something but nothing waits, "none" if it only informs,
+ "about": "2 to 4 sentences: the big picture, and why it comes up now",
+ "decisions": [{"ask": "the question, one plain sentence",
+   "options": [{"id": "1", "label": "the choice in a few words, at most 50 characters",
+     "what": "what happens if they pick it, 1 or 2 sentences",
+     "good": "what it gains, one sentence",
+     "bad": "what it costs or risks, one sentence, or \\"\\"",
+     "suggested": true if the agents recommend it, else false,
+     "default": true if it is what happens without an answer, else false,
+     "reply": "the words the dashboard sends the Lead for this choice: the phrase the item asks for when it gives one (like \\"E0 first\\"), else one short sentence the Lead understands on its own, naming the choice (like \\"Keep publishing the scores first, as planned\\")"}],
+   "if_nothing": "what happens if the owner doesn't answer, one sentence"}],
+ "fyi": ["something else in the item the owner should know but needn't act on, one plain sentence"],
+ "terms": [{"term": "a word from the item that the owner will meet on the dashboard", "means": "what it means, one sentence"}]}
+One decision per separate question the item asks ("decisions": [] if it asks nothing); at most 4 decisions with 2 to 4
+options each; at most 5 fyi and 5 terms."""
+REQUEST_SCHEMA = """{"title": "what this request is about, in plain words, at most 80 characters",
+ "action": "needed",
+ "about": "2 to 4 sentences: the big picture, and why it comes up now",
+ "decisions": [{"ask": "the question, one plain sentence",
+   "options": [{"id": "the option's id, as given above",
+     "label": "the choice in a few words, at most 50 characters",
+     "what": "what happens if they pick it, 1 or 2 sentences",
+     "good": "what it gains, one sentence",
+     "bad": "what it costs or risks, one sentence, or \\"\\"",
+     "suggested": true if the agents recommend it, else false,
+     "default": true if it is what happens without an answer, else false{release_field}}],
+   "if_nothing": "what happens if the owner doesn't answer, one sentence"}],
+ "fyi": ["something else in the request the owner should know, one plain sentence"],
+ "terms": [{"term": "a word from the request that the owner will meet on the dashboard", "means": "what it means, one sentence"}]}
+At most 5 fyi and 5 terms."""
+NOTE_RULES = """How the owner answers a note on the dashboard: for each question you list, they pick one option, and the
+dashboard sends that option's "reply" words to the Lead under the note (or they write their own words). The Lead reads
+them at its next plan."""
+APPROVE_EFFECT = {
+    "release": "pcb records evaluator release {detail}: the new scoring rules become the official ones, and the Referee "
+               "measures again under them",
+    "uv": "pcb adds the Python package(s) {detail} to the project",
+    "change": "Claude makes the change the request describes, between two cycles; the project's self-tests run after "
+              "it, and the change is set aside if they fail",
+    "decide": "the Lead goes ahead with what the request proposes (its defaults where it asks questions)",
+}
+OVERVIEW_PROMPT = """PCB-DASH-OVERVIEW
+You write the "Where things stand" box at the top of the owner's dashboard for an autonomous AI research run. The owner
+set the goal but doesn't follow the details; they check in now and then and need the big picture first.
+
+The project: {project}
+
+The agents' words, explained:
+{glossary}
+
+Write plain words from the owner's point of view, speaking to them as "you": no task ids, file names, commit ids or
+version codes unless you say in the same breath what they are; keep the few numbers that matter, said plainly ("19 of 34 test boards come out
+perfect"); say only what the notes below support.
+
+Answer with one JSON object and nothing else:
+{{"headline": "one sentence, at most 160 characters: where the project stands overall",
+ "points": ["3 to 5 short sentences, each at most 200 characters: what works now, what the agents are trying, what comes next, and anything that waits for the owner"]}}
+
+The agents' current notes:
+{context}
+"""
+
+
+def _words(text):
+    return set(re.findall(r"[a-z0-9]+", str(text or "").lower()))
+
+
+def _jaccard(a, b):
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+class Briefer:
+    """Plain explanations of what the agents put to you, written one at a time by a stronger model (Sonnet) that gets
+    the item with its background (STATUS.md, program.md, the tasks and requests it names, your recent answers): what
+    it is about and why now, the question, each option's gain and cost, the agents' pick, and what happens without an
+    answer. Cached by the item's words. The lead rewrites its notes every cycle: a note with nearly the same words
+    keeps its explanation meanwhile and is explained again at most every 2 hours. Also "Where things stand"."""
+
+    REUSE_S = 2 * 3600
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.cache, self.calls, self.queue, self.failed = {}, {}, {}, {}
+        self.state = {"busy": False, "last_ok": None, "last_error": "", "error_ts": None, "fails": 0,
+                      "backoff_until": 0.0, "model": os.environ.get("PCB_BRIEF_MODEL") or "sonnet"}
+        self.cap = int(os.environ.get("PCB_BRIEF_DAY_CAP") or 40)
+        self.wake = threading.Event()
+        self.thread = None
+        self.dirty = False
+        try:
+            v = json.loads(BRIEF_FILE.read_text())
+            if isinstance(v, dict):
+                items = v.get("items") if isinstance(v.get("items"), dict) else {}
+                self.cache = {k: x for k, x in items.items() if isinstance(x, dict) and isinstance(x.get("v"), dict)
+                              and isinstance(x.get("ts"), (int, float)) and not isinstance(x.get("ts"), bool)}
+                calls = v.get("calls") if isinstance(v.get("calls"), dict) else {}
+                self.calls = {d: n for d, n in calls.items() if isinstance(n, int) and not isinstance(n, bool)}
+        except (OSError, ValueError):
+            pass
+        self.wsets = {}   # a note's words as a set, for the similarity of a rewritten note (not kept on disk)
+        self.holds = {}   # item key -> whether the earlier explanation shown for it still holds
+
+    def enabled(self):
+        if os.environ.get("PCB_BRIEF", os.environ.get("PCB_PLAIN", "1")) == "0":
+            return False, "turned off (PCB_BRIEF=0)"
+        if not claude_found():
+            return False, "Claude Code isn't on the dashboard's PATH"
+        if self.calls.get(datetime.now().strftime("%Y-%m-%d"), 0) >= self.cap:
+            return False, f"today's {self.cap} explanations are written; new ones come tomorrow"
+        return True, ""
+
+    def lookup(self, key, job, family=None, prio=5, queue=True, exclude=(), reusable=None):
+        """(explanation, approx) of an item. approx: the explanation of an earlier version of it (a note the lead has
+        since rewritten, a request file edited) while the new one is written; never one of an item in `exclude` (the
+        other items listed now). It is written again at once unless `reusable(it)` says the earlier one still holds,
+        then at most every 2 hours. (None, False) while there is none. The answer of reusable() for the earlier one
+        is kept in self.holds[key] (the page's buttons stay on only while it holds)."""
+        now = time.time()
+        with self.lock:
+            hit = self.cache.get(key)
+            if hit:
+                return hit["v"], False
+            best = None
+            if family:
+                fkind, fwords, fitem = family
+                for k, x in self.cache.items():
+                    if x.get("kind") != fkind or now - x["ts"] > 3 * 86400 or k in exclude:
+                        continue
+                    if fitem:
+                        score = 1.0 if x.get("item") == fitem else 0.0
+                    else:
+                        ws = self.wsets.get(k)
+                        if ws is None:
+                            ws = self.wsets[k] = frozenset(w for w in x.get("words") or [] if isinstance(w, str))
+                        score = _jaccard(fwords, ws)
+                    if score >= 0.7 and (best is None or (score, x["ts"]) > (best[0], best[1]["ts"])):
+                        best = (score, x)
+            holds = bool(best) and reusable is not None and bool(reusable(best[1]))
+            self.holds[key] = holds
+            fresh = holds and now - best[1]["ts"] < self.REUSE_S
+            go = queue and not fresh and self._enqueue(key, job, prio)
+        if go:
+            self.wake.set()
+        return (best[1]["v"], True) if best else (None, False)
+
+    def peek_ts(self, key):
+        with self.lock:
+            hit = self.cache.get(key)
+        return hit["ts"] if hit else None
+
+    def _enqueue(self, key, job, prio):   # with the lock held
+        if not self.enabled()[0]:
+            return False
+        f = self.failed.get(key)
+        if f and f[1] > time.time():
+            return False
+        q = self.queue.get(key)
+        if q:
+            q.update(prio=min(prio, q["prio"]), seen=time.time(), job=job)
+        elif len(self.queue) < 40:
+            self.queue[key] = {"job": job, "prio": prio, "ts": time.time(), "seen": time.time()}
+        else:
+            return False
+        if self.thread is None:
+            self.thread = threading.Thread(target=self.run, daemon=True)
+            self.thread.start()
+        return True
+
+    def pending(self, key):
+        with self.lock:
+            return key in self.queue or self.state.get("current") == key
+
+    def status(self):
+        on, why = self.enabled()
+        with self.lock:
+            return {"on": on, "why": why, "pending": len(self.queue) + (1 if self.state["busy"] else 0),
+                    "busy": self.state["busy"], "calls_today": self.calls.get(datetime.now().strftime("%Y-%m-%d"), 0),
+                    "cap": self.cap, "last_ok": self.state["last_ok"], "last_error": self.state["last_error"],
+                    "error_ts": self.state["error_ts"], "model": self.state["model"]}
+
+    def take(self):
+        now = time.time()
+        with self.lock:
+            if now < self.state["backoff_until"] or not self.enabled()[0]:
+                return None
+            for k in [k for k, q in self.queue.items() if now - q["seen"] > 1800]:   # nobody asked for it lately
+                self.queue.pop(k, None)
+            if not self.queue:
+                return None
+            k = min(self.queue, key=lambda k: (self.queue[k]["prio"], self.queue[k]["ts"]))
+            q = self.queue.pop(k)
+            self.state.update(busy=True, current=k)
+            return k, q["job"]
+
+    def run(self):
+        while True:
+            self.wake.wait(30)
+            self.wake.clear()
+            while True:
+                nxt = self.take()
+                if not nxt:
+                    break
+                self.call(*nxt)
+                self.save()
+                time.sleep(float(os.environ.get("PCB_BRIEF_GAP") or 3))
+
+    def call(self, key, job):
+        model = self.state["model"]
+        reached = False   # a call that never reached the model (logged out, no network) doesn't count against the cap
+        try:
+            prompt = overview_prompt(job) if job["type"] == "overview" else brief_prompt(job)
+            text = claude_run(prompt, model, int(os.environ.get("PCB_BRIEF_TIMEOUT") or 240))
+            reached = True
+            v = overview_clean(parse_json_obj(text)) if job["type"] == "overview" else brief_clean(parse_json_obj(text), job)
+        except Exception as e:  # noqa: BLE001 - the page shows the agents' own words meanwhile
+            msg = short(str(e), 300)
+            with self.lock:
+                self.state.update(busy=False, current="", last_error=msg, error_ts=time.time(), fails=self.state["fails"] + 1)
+                if model == "sonnet" and re.search(r"\bmodel\b", msg, re.I) and not os.environ.get("PCB_BRIEF_MODEL"):
+                    self.state["model"] = "haiku"   # this account or version has no sonnet: the small model, then
+                    self.state["backoff_until"] = time.time() + 5
+                else:
+                    self.state["backoff_until"] = time.time() + min(1800, 60 * 2 ** min(5, self.state["fails"]))
+                tries = self.failed.get(key, (0, 0))[0] + 1
+                self.failed[key] = (tries, time.time() + min(6 * 3600, 300 * 2 ** tries))
+                if reached:
+                    self.count_call()
+            return
+        with self.lock:
+            self.state.update(busy=False, current="", last_ok=time.time(), fails=0, last_error="")
+            self.count_call()
+            self.cache[key] = {"v": v, "ts": time.time(), "kind": job["type"], "item": job.get("item"),
+                               "words": sorted(_words(job.get("text")))[:400] if job["type"] == "note" else None,
+                               "text": short(job.get("text"), 3000) if job["type"] == "note" else None,
+                               "inputs": job.get("sig")}
+            self.failed.pop(key, None)
+            self.dirty = True
+        with _cache_lock:   # the page gets it at its next poll
+            _cache.pop(("chat",), None)
+            _cache.pop(("overview",), None)
+
+    def count_call(self):
+        d = datetime.now().strftime("%Y-%m-%d")
+        self.calls[d] = self.calls.get(d, 0) + 1
+        self.dirty = True
+
+    def save(self):
+        with self.lock:
+            if not self.dirty:
+                return
+            items = dict(sorted(self.cache.items(), key=lambda kv: kv[1].get("ts", 0))[-300:])
+            cutoff = datetime.fromtimestamp(time.time() - 8 * 86400).strftime("%Y-%m-%d")
+            data = {"items": items, "calls": {d: n for d, n in self.calls.items() if d >= cutoff}}
+            self.cache = items
+            self.wsets = {k: w for k, w in self.wsets.items() if k in items}
+            self.dirty = False
+        try:
+            tmp = BRIEF_FILE.with_name(BRIEF_FILE.name + ".new")
+            tmp.write_text(json.dumps(data))
+            tmp.replace(BRIEF_FILE)
+        except OSError:
+            pass
+
+
+BRIEF = Briefer()
+
+
+def md_sections(text):
+    """A markdown file's "## " sections: [(title, body)], the part before the first heading as ("", ...)."""
+    out, title, buf = [], "", []
+    for line in text.splitlines():
+        if line.startswith("## "):
+            out.append((title, "\n".join(buf)))
+            title, buf = line[3:].strip(), []
+        else:
+            buf.append(line)
+    out.append((title, "\n".join(buf)))
+    return [(t, b.strip()) for t, b in out if b.strip()]
+
+
+def status_digest(limit):
+    """STATUS.md for a model, the sections that tell the most first: Now, Next, Risks, the human's messages, then the
+    rest (Results last)."""
+    secs = md_sections(read(ROOT / "STATUS.md", 400000))
+    rank = lambda t: next((i for i, w in enumerate(("now", "next", "risk", "from the human")) if t.lower().startswith(w)), 5 if t.lower().startswith("result") else 4)  # noqa: E731
+    out, n = [], 0
+    for t, b in sorted(secs, key=lambda tb: rank(tb[0])):
+        part = (f"## {t}\n" if t else "") + b
+        if n + len(part) > limit:
+            part = part[: max(0, limit - n - 20)] + "\n[... cut]"
+        out.append(part)
+        n += len(part)
+        if n >= limit:
+            break
+    return "\n\n".join(out)
+
+
+def program_digest(item_text, limit):
+    """program.md's parts that frame a decision: the goal, what needs the owner, the milestone, the method order and
+    what the owner already approved; and any line an item names ("program.md line 78")."""
+    text = read(ROOT / "program.md", 120000)
+    keep = {"goal contract": 2500, "needs your approval": 800, "current milestone": 600, "method direction": 3500,
+            "approved by you": 2500}
+    out = []
+    for t, b in md_sections(text):
+        n = next((v for k, v in keep.items() if t.lower().startswith(k)), 0)
+        if n:
+            out.append(f"## {t}\n{b[:n]}")
+    lines = text.splitlines()
+    for m in re.finditer(r"program\.md(?:'s)?\s+lines?\s+(\d{1,4})", item_text or "", re.I):
+        k = int(m.group(1))
+        if 0 < k <= len(lines):
+            out.append(f"(program.md lines {max(1, k - 3)} to {min(len(lines), k + 3)}, named by the item:)\n" +
+                       "\n".join(lines[max(0, k - 4): k + 3]))
+    return "\n\n".join(out)[:limit]
+
+
+def brief_background(item_text, limit=42000):
+    """What a briefing's model reads besides the item."""
+    parts = []
+    try:
+        rows = cached(("methods",), 10, methods).get("rows", [])
+    except Exception:  # noqa: BLE001
+        rows = []
+    if rows:
+        parts.append("RESEARCH AREAS (the Lead's ledger):\n" + "\n".join(
+            f"- {r['line']} ({area_name(r['line'])}): {short(r.get('status'), 120)}; best: {short(r.get('best'), 160)}; "
+            f"next: {short(r.get('next'), 200)}" for r in rows[:10]))
+    seen = set()
+    prefix = next((t["id"].split("-", 1)[0] for t in tasks_in_progress() if "-" in t["id"]), "pcb") + "-"
+    for tid in TASK_ID_RE.findall(item_text or ""):
+        if tid in seen or len(seen) >= 4 or not tid.startswith(prefix):
+            continue
+        seen.add(tid)
+        t = task_by_id(tid)
+        if t:
+            parts.append(f"TASK {tid} (named by the item; {t.get('status') or '?'}): {t['title']}\n{short(t['description'], 900)}")
+    for name in list(dict.fromkeys(RFC_NAME_RE.findall(item_text or "")))[:2]:
+        p = inside("comms/rfc/" + name, "comms/rfc")
+        if p and p.is_file():
+            parts.append(f"REQUEST {name} (named by the item):\n{read(p, 2500)}")
+    done = []
+    if (STATE / "done").is_dir():
+        for p in sorted((STATE / "done").glob("*.env"), key=lambda p: p.stat().st_mtime, reverse=True)[:6]:
+            e = env_file(p)
+            done.append(f"- {datetime.fromtimestamp(p.stat().st_mtime):%m-%d %H:%M}: {e.get('decision', '')} "
+                        f"{e.get('file', '')}{' (' + e['action'] + ')' if e.get('action') else ''}"
+                        f"{': ' + short(e.get('reason'), 200) if e.get('reason') else ''}")
+    if done:
+        parts.append("THE OWNER'S RECENT ANSWERS (newest first):\n" + "\n".join(done))
+    pg = program_digest(item_text, 9000)
+    if pg:
+        parts.append("THE OWNER'S RULES FOR THE AGENTS (program.md, excerpts):\n" + pg)
+    used = sum(len(x) for x in parts)
+    st = status_digest(max(6000, limit - used - 200))
+    if st:
+        parts.insert(0, "THE LEAD'S RUNNING NOTES (STATUS.md):\n" + st)
+    return "\n\n".join(parts)[:limit]
+
+
+def brief_prompt(job):
+    meta = job.get("meta") or {}
+    if job["type"] == "note":
+        what = "a note the Lead wrote for the owner in its running notes (a line marked [human] in STATUS.md)"
+        item = job["text"]
+        if meta.get("answers"):
+            item += "\n\nThe owner's answers under it so far:\n" + "\n".join(f"- {a}" for a in meta["answers"])
+        rules, schema = NOTE_RULES, NOTE_SCHEMA
+    else:
+        kind, detail = meta.get("kind") or "decide", meta.get("detail") or ""
+        what = "a request the agents filed for the owner's decision" + {
+            "release": f" (a new evaluator release, {detail})", "uv": f" (a Python package: {detail})",
+            "change": " (a change to files only the owner may change)"}.get(kind, "")
+        if job.get("task"):   # a task labelled for the owner: its words from beads, read here (off the page's path)
+            t = task_by_id(job["task"]) or {}
+            job = dict(job, text=f"{t.get('title') or meta.get('title') or ''}\n\n{t.get('description') or ''}".strip())
+            item = "A task the agents labelled for the owner:\n" + job["text"]
+        else:
+            item = (f"Its title: {meta.get('title')}\n\n" if meta.get("title") else "") + job["text"]
+        letters = meta.get("options") or []
+        if letters:
+            rules = ("How the owner answers this request on the dashboard: they pick one of the request's own options: " +
+                     "; ".join(f"{o['id']} ({short(o.get('label'), 70)})" for o in letters) +
+                     f". Use exactly these ids ({', '.join(o['id'] for o in letters)}) for your options, in one decision.")
+            if kind == "release":
+                rules += (" This is an evaluator release: set \"release\": true on the option(s) that approve the new "
+                          "release, false on the others.")
+        else:
+            eff = APPROVE_EFFECT.get(kind, APPROVE_EFFECT["decide"]).format(detail=detail)
+            rules = ("How the owner answers this request on the dashboard: they approve or reject it. Use exactly two "
+                     f"options, in one decision: id \"approve\" (approving means: {eff}) and id \"reject\" (the agents "
+                     "don't do it, and read the owner's reason if they give one). If the request also asks questions, "
+                     "say so under fyi: the owner can answer them in their own words.")
+        schema = REQUEST_SCHEMA.replace("{release_field}", ",\n     \"release\": true if picking it approves the new release, else false"
+                                        if kind == "release" and letters else "")
+    return BRIEF_PROMPT.format(project=PROJECT, glossary=GLOSSARY, what=what, item=short_block(item, 16000),
+                               answer_rules=rules, schema=schema, context=brief_background(job["text"]))
+
+
+def short_block(text, n):
+    """A multi-line text kept as it is, cut at n characters."""
+    text = str(text or "")
+    return text if len(text) <= n else text[:n] + "\n[... the rest is cut]"
+
+
+def brief_clean(obj, job):
+    """A model's explanation, checked: every field its type and length; a request's options only with the ids the
+    dashboard can act on."""
+    meta = job.get("meta") or {}
+    req = job["type"] == "request"
+    letters = [o["id"] for o in meta.get("options") or []]
+    allowed = set(letters) if letters else {"approve", "reject"}
+    out = {"title": clip(obj.get("title"), 90) or clip(meta.get("title"), 90) or "A question from the agents",
+           "action": obj.get("action") if obj.get("action") in ("needed", "optional", "none") else ("needed" if req else "optional"),
+           "about": clip(obj.get("about"), 800), "decisions": [], "fyi": [], "terms": []}
+    if req:
+        out["action"] = "needed"   # a request always waits for an answer
+    for d in obj.get("decisions") if isinstance(obj.get("decisions"), list) else []:
+        if not isinstance(d, dict) or len(out["decisions"]) >= (1 if req else 4):
+            continue
+        opts, ids = [], set()
+        for o in d.get("options") if isinstance(d.get("options"), list) else []:
+            if not isinstance(o, dict) or len(opts) >= (8 if req else 4):
+                continue
+            oid = clip(o.get("id"), 12)
+            label = clip(o.get("label"), 70)
+            if req:
+                oid = oid.upper() if oid.upper() in allowed else oid.lower()
+                if oid not in allowed or oid in ids:
+                    continue
+            elif not label:
+                continue
+            else:
+                oid = oid if oid and oid not in ids else str(len(opts) + 1)
+                while oid in ids:
+                    oid += "+"
+            ids.add(oid)
+            opt = {"id": oid, "label": label or oid, "what": clip(o.get("what"), 360), "good": clip(o.get("good"), 240),
+                   "bad": clip(o.get("bad"), 240), "suggested": o.get("suggested") is True, "default": o.get("default") is True}
+            if req and meta.get("kind") == "release" and letters:
+                src = next((x for x in meta.get("options") or [] if x.get("id") == oid), {})
+                own, gist = src.get("text") or "", src.get("label") or ""
+                opt["release"] = (o.get("release") is True and bool(re.search(
+                    r"\brelease\b|eval/VERSION|\b" + re.escape(str(meta.get("detail") or "e?")) + r"\b", own, re.I))
+                    and not re.search(r"\b(?:don'?t|do not|not|no|never|keep|stays?|wait|waits|after|later|postpone|defer|"
+                                      r"reject|skip|instead|until)\b", gist, re.I))
+            if not req:
+                opt["reply"] = clip(o.get("reply"), 300) or label
+            opts.append(opt)
+        explained = any(o["what"] or o["good"] or o["bad"] for o in opts)
+        if req:   # every option of the request gets a button, explained or not
+            for oid in (letters or ["approve", "reject"]):
+                if oid not in ids:
+                    src = next((o for o in meta.get("options") or [] if o["id"] == oid), {})
+                    opts.append({"id": oid, "label": clip(src.get("label"), 70) or {"approve": "Approve", "reject": "Reject"}.get(oid, oid),
+                                 "what": clip(src.get("text"), 360), "good": "", "bad": "", "suggested": False, "default": False})
+                    if meta.get("kind") == "release" and letters:
+                        opts[-1]["release"] = False
+            if not explained:
+                continue
+            order = letters or ["approve", "reject"]
+            opts.sort(key=lambda o: order.index(o["id"]) if o["id"] in order else 99)
+        if len(opts) < (1 if req else 2):
+            continue
+        out["decisions"].append({"ask": clip(d.get("ask"), 320), "options": opts, "if_nothing": clip(d.get("if_nothing"), 320)})
+    if req and not out["decisions"]:
+        raise ValueError("the explanation had no options for the request")
+    for x in obj.get("fyi") if isinstance(obj.get("fyi"), list) else []:
+        if clip(x, 300) and len(out["fyi"]) < 5:
+            out["fyi"].append(clip(x, 300))
+    for t in obj.get("terms") if isinstance(obj.get("terms"), list) else []:
+        if isinstance(t, dict) and clip(t.get("term"), 50) and clip(t.get("means"), 240) and len(out["terms"]) < 6:
+            out["terms"].append({"term": clip(t.get("term"), 50), "means": clip(t.get("means"), 240)})
+    if not out["about"] and not out["decisions"] and not out["fyi"]:
+        raise ValueError("the explanation was empty")
+    return out
+
+
+def note_brief_key(text):
+    return "note:" + hashlib.sha1(str(text).encode("utf-8", "replace")).hexdigest()[:16]
+
+
+def decision_words(text):
+    """What a note's choices hang on: the phrases it asks you to write ("E0 first"), versions and releases (e7, v21,
+    p1) and task ids. A rewording that keeps all of them keeps its choices."""
+    t = str(text or "")
+    out = {" ".join(x.lower().split()) for x in re.findall(r'"([^"\n]{1,80})"|\u201c([^\u201d\n]{1,80})\u201d', t) for x in x if x}
+    out |= set(re.findall(r"\b[ephv]\d{1,3}\b", t.lower()))
+    out |= {x for x in TASK_ID_RE.findall(t.lower()) if re.search(r"\d", x)}
+    return out
+
+
+def wording_holds(entry, text):
+    """Whether the explanation of an earlier wording (a cache entry, with its text) still answers this one."""
+    old = entry.get("text") if isinstance(entry, dict) else None
+    return bool(old) and decision_words(old) == decision_words(text)
+
+
+def note_brief(n, prio=3, queue=True, others=()):
+    """A lead note's explanation: (brief, approx, sendable). approx: the explanation of an earlier wording of it (never
+    of another note listed now: `others`, their texts); sendable: its answer buttons still fit this wording."""
+    text = n["text"]
+    key = note_brief_key(text)
+    job = {"type": "note", "text": text, "meta": {"answers": [a["text"] for a in n.get("answers") or []][-3:]}}
+    exclude = {note_brief_key(t) for t in others if t != text}
+    b, approx = BRIEF.lookup(key, job, family=("note", _words(text), None), prio=prio, queue=queue, exclude=exclude,
+                             reusable=lambda entry: wording_holds(entry, text))
+    return b, approx, bool(b) and (not approx or BRIEF.holds.get(key, False))
+
+
+def note_briefs(notes, queue=True):
+    """note_brief for each listed note, each kept from borrowing another's."""
+    texts = [n["text"] for n in notes if isinstance(n, dict) and n.get("text")]
+    return [note_brief(n, queue=queue and not n.get("done"), others=texts) for n in notes]
+
+
+def request_brief(it, prio=2, queue=True):
+    """A request's explanation (RFC file or task): (brief, approx)."""
+    k = str(it.get("key") or "")
+    sig = it.get("hash") or hashlib.sha1((str(it.get("title")) + str(it.get("kind")) + str(it.get("detail"))).encode()).hexdigest()[:12]
+    key = "req:" + k + ":" + sig
+    letters = it.get("options") or [] if it.get("kind") in ("change", "decide", "release") else []
+    job = {"type": "request", "item": k, "text": "", "meta": {"kind": it.get("kind"), "detail": it.get("detail"),
+                                                            "title": it.get("title"), "options": letters}}
+    if k.startswith("comms/rfc/"):
+        p = inside(k, "comms/rfc")
+        job["text"] = read(p, 200000) if p and p.is_file() else ""
+    else:
+        job["task"] = k[3:]
+    b, approx = BRIEF.lookup(key, job, family=("request", None, k), prio=prio, queue=queue, reusable=lambda v: False)
+    return (None, False) if approx else (b, False)   # the old one may name options this version doesn't have
+
+
+def overview_prompt(job):
+    return OVERVIEW_PROMPT.format(project=PROJECT, glossary=GLOSSARY, context=job["text"])
+
+
+def overview_clean(obj):
+    pts = [clip(x, 220) for x in obj.get("points") if clip(x, 220)] if isinstance(obj.get("points"), list) else []
+    out = {"headline": clip(obj.get("headline"), 180), "points": pts[:5]}
+    if not out["headline"] and not out["points"]:
+        raise ValueError("the overview was empty")
+    return out
+
+
+_overview = {"key": None}
+
+
+def overview_view():
+    """"Where things stand": the big picture in a few plain sentences, from the ledger and the lead's notes (Now,
+    Next, Risks). Written again when they change, at most every 2 hours; the last one shows meanwhile."""
+    try:
+        rows = cached(("methods",), 10, methods).get("rows", [])
+    except Exception:  # noqa: BLE001
+        rows = []
+    st = status_digest(14000)
+    if not rows and not st:
+        return None
+    ledger = "\n".join(f"- {r['line']} ({area_name(r['line'])}): {short(r.get('status'), 120)}; best: "
+                       f"{short(r.get('best'), 200)}; next: {short(r.get('next'), 200)}" for r in rows[:10])
+    sig = hashlib.sha1((ledger + "\n" + st).encode("utf-8", "replace")).hexdigest()[:16]   # what the agents wrote
+    goal = goal_view()
+    text = (f"The goal: {goal.get('goal')}. {goal.get('measure')}\n\nRESEARCH AREAS (the Lead's ledger):\n{ledger}"
+            "\n\nTHE LEAD'S RUNNING NOTES (STATUS.md):\n" + st)
+    with BRIEF.lock:
+        last = max((x for x in BRIEF.cache.values() if x.get("kind") == "overview"), key=lambda x: x["ts"], default=None)
+    key = "overview:" + sig
+    if last and last.get("inputs") == sig:
+        return dict(last["v"], ts=last["ts"])
+    recent = last and time.time() - last["ts"] < BRIEF.REUSE_S
+    if not recent:
+        BRIEF.lookup(key, {"type": "overview", "text": text, "sig": sig}, prio=6)
+    return dict(last["v"], ts=last["ts"], old=True) if last else None
+
+
+def task_key(t, outcome=True):
+    text = t["title"] + "\n" + (t.get("description") or "")
+    if outcome and t.get("status") == "closed" and t.get("reason"):
+        text += "\n" + t["reason"]   # closed: written again with what came of it
+    return "task:" + t["id"] + ":" + hashlib.sha1(text.encode("utf-8", "replace")).hexdigest()[:10]
 
 
 def plain_task(t, lines, prio=5, enqueue=True):
-    """A task's plain title, why and area (the Plainer's, or a guess from its own words meanwhile)."""
+    """A task's plain title, why, area and (closed) outcome: the Plainer's, or a guess from its own words meanwhile."""
     key = task_key(t)
-    pv = (PLAIN.get(key, "task", {"title": t["title"], "description": short(t.get("description"), 700)}, prio)
-          if enqueue else PLAIN.peek(key)) or {}
+    inp = {"title": t["title"], "description": short(t.get("description"), 700)}
+    if t.get("status") == "closed" and t.get("reason"):
+        inp["outcome"] = short(t["reason"], 500)
+    pv = (PLAIN.get(key, "task", inp, prio) if enqueue else PLAIN.peek(key)) or {}
+    exact = bool(pv)
+    if not pv and "outcome" in inp:   # its plain title from before it closed, while the outcome is being written
+        pv = dict(PLAIN.peek(task_key(t, outcome=False)) or {}, result="")
     return {"title": pv.get("title") or plain_title_guess(t["title"]), "why": pv.get("why") or "",
-            "area": pv.get("area") or area_guess(t["title"], t.get("description") or "", lines), "plain": bool(pv)}
+            "area": pv.get("area") or area_guess(t["title"], t.get("description") or "", lines),
+            "result": (pv.get("result") or "") if "outcome" in inp else "", "plain": exact}
 
 
 # ------------------------------------------------------------------ tasks: open, in progress and recently closed
@@ -13014,6 +13871,18 @@ def area_state(r):
     return ". ".join(bits) or AREA_ABOUT.get(r["line"]) or humanize(r.get("status") or ""), pv
 
 
+def holdout_title(h):
+    """A hidden-test run's title in plain words ("fr-keepout-v19-promote" says little)."""
+    d = str(h.get("decision") or "")
+    if not d:
+        return "Hidden test"
+    pv = PLAIN.get("holdout:" + d, "job", {"name": "a run of the hidden test, named " + d,
+                                           "what it is": "boards no agent has seen answer one question with yes or no: is "
+                                                         "this version better than (or not worse than) the champion?"},
+                   prio=6) or {}
+    return pv.get("title") or f"Hidden test: {d}"
+
+
 def job_plain(j, lines):
     key = "job:" + j["id"]
     pv = PLAIN.get(key, "job", {"name": j["id"], "command": short(j.get("cmd"), 400), "started by": j.get("owner")}, prio=5) or {}
@@ -13046,8 +13915,8 @@ def tree(lv, m, agent, cl):
         pt = plain_task(t, lines, enqueue=False)
         st = {"in_progress": "doing", "closed": "done", "blocked": "blocked"}.get(t["status"], "todo")
         item = {"type": "task", "id": t["id"], "title": pt["title"], "raw": t["title"], "why": pt["why"], "role": t["role"],
-                "state": st, "t": t["closed"] or t["updated"], "result": t["reason"], "priority": t["priority"],
-                "_t": t, "_plain": pt["plain"]}
+                "state": st, "t": t["closed"] or t["updated"], "result": pt["result"] or t["reason"],
+                "raw_result": t["reason"], "priority": t["priority"], "_t": t, "_plain": pt["plain"]}
         if agent and agent_task.get("id") == t["id"]:
             item.update(state="now", focus=agent["id"], start=agent["start"], checklist=cl)
         (areas.get(pt["area"]) or other)["items"].append(item)
@@ -13062,8 +13931,7 @@ def tree(lv, m, agent, cl):
             (areas.get(jp["area"]) or other)["items"].append(item)
         elif a["kind"] == "holdout":
             h = a["holdout"]
-            item = {"type": "holdout", "id": a["id"], "focus": a["id"], "role": "referee",
-                    "title": "Hidden test" + (f": {h['decision']}" if h.get("decision") else ""),
+            item = {"type": "holdout", "id": a["id"], "focus": a["id"], "role": "referee", "title": holdout_title(h),
                     "state": "running" if h["running"] else "done" if h.get("answer") else "failed",
                     "answer": h.get("answer"), "t": h.get("mtime")}
             line = area_guess(h.get("decision") or "", "", lines)
@@ -13090,6 +13958,7 @@ def tree(lv, m, agent, cl):
                 pt = plain_task(t, lines, prio=2 if x["state"] in ("now", "doing") else 6)
                 if pt["plain"]:
                     x["title"], x["why"] = pt["title"], pt["why"]
+                    x["result"] = pt["result"] or x.get("result", "")
             x.pop("_plain", None)
         ar["items"] = keep
         ar["current"] = any(x["state"] in ("now", "doing", "running") for x in keep)
@@ -13142,11 +14011,12 @@ def now_sentence(agent, task_plain, cl):
     if agent["step"] == "lead:REVIEW" and not cl:
         return "The Lead is reviewing what this cycle produced"
     task = agent.get("task") or {}
+    c = cl or {}
     inp = {"role": role, "step": agent["step"], "task": task.get("title"), "task description": short(task.get("description"), 500),
-           "its own plan": (cl or {}).get("title"), "why, in its words": (cl or {}).get("why"),
-           "its plan items": [i["text"] + f" ({i['state']})" for i in (cl or {}).get("items", [])][:7],
+           "its own plan": c.get("raw_title", c.get("title")), "why, in its words": c.get("raw_why", c.get("why")),
+           "its plan items": [i.get("raw", i["text"]) + f" ({i['state']})" for i in c.get("items", [])][:7],
            "its latest words": short(((agent.get("narration") or {}).get("text")), 300)}
-    key = "now:" + (agent.get("sid") or str(agent["id"])) + ":" + str(task.get("id") or "") + ":" + str((cl or {}).get("title") or "")
+    key = "now:" + (agent.get("sid") or str(agent["id"])) + ":" + str(task.get("id") or "") + ":" + str(c.get("raw_title", c.get("title")) or "")
     pv = PLAIN.get(key, "now", inp, prio=1) if (task or cl) else None
     if pv and pv.get("sentence"):
         return pv["sentence"]
@@ -13178,7 +14048,7 @@ def now_view():
         m = {"rows": []}
     lines = [r["line"] for r in ledger_areas(m)]
     agent = next((a for a in lv["activities"] if a["kind"] in ("agent", "apply")), None)
-    cl = checklist(agent["role"], agent["start"]) if agent else None
+    cl = plain_checklist(checklist(agent["role"], agent["start"]), prio=1) if agent else None
     task_plain = plain_task(dict(agent["task"], description=agent["task"].get("description") or ""), lines, prio=1) \
         if agent and agent.get("task") and agent["task"].get("id") else None
     areas, dropped = tree(lv, m, agent, cl)
@@ -13228,7 +14098,9 @@ def now_view():
         "loop": lv["loop"], "pipeline": pipe, "plan": lv["plan"], "focus": focus,
         "agent": {k2: agent.get(k2) for k2 in ("id", "role", "step", "start", "turns", "turn_cap", "last_event", "sid")} if agent else None,
         "areas": areas, "dropped": dropped, "goal": goal_view(), "coming": coming_view(),
-        "requests_open": lv["requests_open"], "decisions_pending": lv["decisions_pending"], "torch": lv["torch"],
+        "overview": cached(("overview",), 30, overview_view),
+        "requests_open": lv["requests_open"], "requests_optional": lv.get("requests_optional"),
+        "decisions_pending": lv["decisions_pending"], "torch": lv["torch"],
         "health": lv["health"], "procs": lv["procs"], "heartbeat": lv["heartbeat"],
         "jobs_running": lv["heartbeat"]["jobs_running"],
         "control": control_state(lv, stop), "plain": PLAIN.status(), "pc_utc_offset": pc_utc_offset(),
@@ -13238,7 +14110,7 @@ def now_view():
 def session_plain(ent, role, step, start, running, task=None, cycle="", rec=None, turn_cap=None, lines=()):
     now = time.time()
     tp = plain_task(dict(task, description=task.get("description") or ""), lines, prio=1) if task and task.get("id") else None
-    cl = checklist(role, start) if running else None
+    cl = plain_checklist(checklist(role, start)) if running else None
     groups, hidden = plain_groups(ent, (task or {}).get("id", ""))
     files, more = focus_files(ent, running, rec, cycle, role)
     incs = step_incidents(cycle, role) if cycle else []
@@ -13252,6 +14124,12 @@ def session_plain(ent, role, step, start, running, task=None, cycle="", rec=None
     if not why and task:
         why = short(re.split(r"(?<=[.!?])\s", (task.get("description") or "").strip(), maxsplit=1)[0], 200)
     res = (ent or {}).get("result") or {}
+    summary = short((rec or {}).get("summary") or res.get("text") or "", 1500)
+    summary_plain = ""
+    if summary and not running:   # its report in plain words, written when someone looks at the step
+        pv = PLAIN.get("sum:" + hashlib.sha1(summary.encode("utf-8", "replace")).hexdigest()[:12], "summary",
+                       {"role": ROLE_TITLE.get(role, role), "step": step, "what it reported": summary}, prio=3) or {}
+        summary_plain = pv.get("plain") or ""
     return {
         "role": role, "step": step, "running": running, "cycle": cycle, "title": title, "why": why,
         "task_id": (task or {}).get("id", ""), "raw_title": (task or {}).get("title", ""),
@@ -13260,7 +14138,7 @@ def session_plain(ent, role, step, start, running, task=None, cycle="", rec=None
         "turns": (ent or {}).get("turns"), "turn_cap": turn_cap, "checklist": cl, "groups": groups,
         "hidden_groups": hidden, "files": files, "files_more": more,
         "issues": session_issues(ent, groups, cl, (ent or {}).get("turns"), turn_cap, incs, running, now),
-        "summary": short((rec or {}).get("summary") or res.get("text") or "", 1500),
+        "summary": summary, "summary_plain": summary_plain,
         "outcome": ("hit its turn limit" if "max_turns" in str((rec or res).get("subtype") or "") else
                     "stopped by the usage limit" if (rec or {}).get("limited") else
                     "failed" if (rec or {}).get("is_error") or res.get("error") else "done") if not running else "",
@@ -13346,7 +14224,7 @@ def focus_view(fid):
         h = next((x for x in holdout_rows(20) if x["id"] == key), None)
         if not h:
             return {"id": fid, "gone": True}
-        return {"id": fid, "kind": "holdout", "title": "Hidden test" + (f": {h['decision']}" if h.get("decision") else ""),
+        return {"id": fid, "kind": "holdout", "title": holdout_title(h), "raw_title": h.get("decision") or "",
                 "role": "referee", "running": h["running"], "answer": h.get("answer"), "need": h.get("need"),
                 "start": ts_of(h.get("started")) or h.get("mtime"),
                 "why": "Boards no agent has ever seen check that a gain is real. Only yes or no comes back; the per-board "
@@ -13568,7 +14446,7 @@ def chat_items():
                 not isinstance(x.get("text", ""), str) or as_num(x.get("ts")) is None:
             continue
         y = dict(x, ts=as_num(x.get("ts")))
-        for k in ("mid", "to", "id", "key", "note"):
+        for k in ("mid", "to", "id", "key", "note", "re"):
             if k in y and not isinstance(y[k], str):
                 y.pop(k)
         out.append(y)
@@ -13625,19 +14503,9 @@ def _similar(a, b):
 
 
 def chat_sync():
-    """Log what the lead says to you when it first shows up: its notes for you ([human] lines) and its replies to
-    your messages (in STATUS.md, or in pcb's archive of answered messages)."""
+    """Log the lead's replies to your messages when they first show up (in STATUS.md, or in pcb's archive of answered
+    messages). Its notes for you ([human] lines) are in Needs you, explained, not in the chat."""
     items = chat_items()
-    now = time.time()
-    notes_seen = [x for x in items if x.get("who") == "lead" and x.get("mode") == "note"]
-    keys = {x.get("key") for x in notes_seen}
-    for n in lead_notes_full():
-        k = note_key(n["text"])
-        if k in keys or any(_similar(n["text"], x.get("text", "")) and now - (x.get("ts") or 0) < 3 * 86400 for x in notes_seen):
-            continue
-        chat_log({"who": "lead", "mode": "note", "text": n["text"], "key": k})
-        notes_seen.append({"text": n["text"], "ts": now})
-        keys.add(k)
     sent = {x.get("mid"): x for x in items if x.get("mode") == "tell" and x.get("mid")}
     for d in (MESSAGES / "applied", MESSAGES):   # messages sent with pcb tell
         try:
@@ -13700,10 +14568,21 @@ def chat_view():
         if x.get("mode") == "reply" and x.get("to"):
             replies.setdefault(x["to"], []).append({"text": x.get("text"), "ts": x.get("ts")})
     out = []
+    notes_now = None
     for x in items[-60:]:
         if x.get("mode") == "reply" and x.get("to") and any(i.get("mid") == x["to"] for i in items):
             continue   # shown under the message it answers
+        if x.get("who") == "lead" and x.get("mode") == "note":
+            continue   # 7.9 logged the lead's notes here; they are in Needs you now
         y = {k: x.get(k) for k in ("id", "ts", "who", "mode", "text", "to", "err")}
+        if x.get("mode") == "answer" and x.get("note"):   # your answer to a note: which one, in plain words
+            y["re"] = x.get("re")
+            if not y["re"]:
+                if notes_now is None:
+                    notes_now = lead_notes_full()
+                n = next((n for n in notes_now if n["text"].startswith(x["note"])), None)
+                b = note_brief(n, queue=False, others=[m["text"] for m in notes_now])[0] if n else None
+                y["re"] = (b or {}).get("title") or short(x["note"], 90)
         if x.get("mid") and replies.get(x["mid"]):
             y["replies"] = replies[x["mid"]]
             y["sort"] = max(r["ts"] or 0 for r in y["replies"])
@@ -13801,12 +14680,17 @@ def ask_context(question_id):
 
 ASK_PROMPT = """PCB-DASH-ASK
 You answer the owner's question about an autonomous AI research run, using only the snapshot below, taken just now by
-their dashboard. The run: AI agents (the Lead plans and reviews, the Builder writes code, the Referee scores results,
-the Supervisor fixes problems) work in cycles on software that places and routes printed circuit boards.
+their dashboard. The owner set the goal but doesn't follow the details; they check in now and then.
 
-Rules: answer in plain words, at most 150 words; start with the answer itself; say so when the snapshot doesn't tell,
-and where on the dashboard to look; you can't change anything: if the owner wants to steer the agents, say they can
-send it with "Tell the lead".
+The project: {project}
+
+The agents' words, explained:
+{glossary}
+
+Rules: answer in plain words, from the owner's big picture, in at most 150 words; start with the answer itself; no task
+ids, file names or version codes unless you say in the same breath what they are; say so when the snapshot doesn't
+tell, and where on the dashboard to look; you can't change anything: if the owner wants to steer the agents, say they
+can send it with "Tell the lead".
 
 Snapshot:
 {context}
@@ -13836,7 +14720,8 @@ def ask_start(qid, question, tz=None):
 
     def go():
         try:
-            text = claude_run(ASK_PROMPT.format(context=ask_context(qid) + clock, question=question),
+            text = claude_run(ASK_PROMPT.format(project=PROJECT, glossary=GLOSSARY, context=ask_context(qid) + clock,
+                                                question=question),
                               os.environ.get("PCB_ASK_MODEL") or "sonnet", int(os.environ.get("PCB_ASK_TIMEOUT") or 150))
             chat_log({"who": "helper", "mode": "ask", "to": qid, "text": short(text, 3000) or "(an empty answer)"})
         except Exception as e:  # noqa: BLE001
@@ -14013,7 +14898,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.jsend(board(arg("path")))
             if url.path == "/api/requests":
                 # beads is a small embedded database the agents write to: ask it rarely while a cycle runs
-                return self.jsend(cached(("requests",), busy_ttl(20, 120), requests_list))
+                PAGE_SEEN[0] = time.time()
+                return self.jsend(requests_view())
             if url.path == "/api/request":
                 key = arg("key")
                 return self.jsend({"key": key, "text": cached(("rq", key), 30, lambda: request_text(key))})
@@ -14060,7 +14946,7 @@ class Handler(BaseHTTPRequestHandler):
 def warm():
     """Keep the tasks in progress and the requests fresh in the background, so a page never waits for beads; while a
     page is open, also every task of the tree. What the lead says to you is logged even with no page open (a reply
-    the lead writes at its plan may be gone from STATUS.md after its review)."""
+    the lead writes at its plan may be gone from STATUS.md after its review), and what needs you gets explained."""
     n = 0
     while True:
         fns = [lambda: bd_json(IN_PROGRESS, busy_ttl(10, 30)),
@@ -14069,6 +14955,8 @@ def warm():
             fns += [lambda: bd_bg(BD_OPEN, busy_ttl(30, 90)), lambda: bd_bg(BD_CLOSED, busy_ttl(60, 180))]
         if n % 3 == 0:
             fns.append(chat_sync)
+        if n % 12 == 0:   # the plain explanations of what needs you get written even while no page is open
+            fns.append(requests_view)
         n += 1
         for fn in fns:
             try:
@@ -14419,6 +15307,57 @@ textarea { width: 100%; min-height: 72px; resize: vertical; background: var(--pa
 .tag.bad { border-color: var(--crit); color: var(--ink); }
 .tag.rel { border-color: var(--accent); color: var(--ink); }
 .coming { border: 1px dashed var(--hair-3); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; color: var(--ink-soft); }
+/* an item explained: what it is, the question, the options */
+.bcard { padding: 14px 0 16px; border-top: 1px solid var(--hair); display: flex; flex-direction: column; gap: 10px; }
+#reqlist > .bcard:first-child, #reqlist > .req:first-child { border-top: 0; padding-top: 0; }
+.bchead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.badge { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.badge.needed { background: var(--accent); color: var(--accent-ink); }
+.badge.optional { background: var(--blue-wash); color: var(--blue-2); }
+.badge.none, .badge.answered { background: var(--raise-2); color: var(--ink-2); }
+.bsrc { font-size: 12.5px; color: var(--ink-3); }
+.btitle { font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.babout { margin: 0; color: var(--ink-soft); overflow-wrap: anywhere; }
+.bcard.handled .btitle, .bcard.answered .btitle { color: var(--ink-2); }
+.bdec { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+.bask { font-weight: 600; overflow-wrap: anywhere; }
+.bopts { display: flex; flex-direction: column; gap: 8px; }
+.bopt { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--hair-3); background: var(--raise); color: var(--ink); cursor: pointer; overflow-wrap: anywhere; }
+.bopt:hover { border-color: var(--ink-3); }
+.bopt.sel { border-color: var(--accent); background: var(--accent-wash-2); box-shadow: inset 0 0 0 1px var(--accent); }
+.bopt.sent { border-color: var(--good); }
+.bopt[disabled] { cursor: default; opacity: .8; }
+.bo-h { display: flex; align-items: flex-start; gap: 8px; }
+.bo-tags { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.bo-id { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 6px; background: var(--raise-2); font-size: 13px; }
+.bopt.sel .bo-id { background: var(--accent); color: var(--accent-ink); }
+.bo-l { font-weight: 600; min-width: 0; padding-top: 1px; }
+.tagx { font-size: 11.5px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--hair-3); color: var(--ink-2); }
+.tagx.sug { border-color: var(--good); color: var(--good-2); }
+.tagx.rel { border-color: var(--accent-edge); color: var(--accent-2); }
+.tagx.sentx { background: var(--good-wash); border-color: var(--good); color: var(--good-2); }
+.bo-w { color: var(--ink-soft); font-size: 13.5px; }
+.bo-g, .bo-b { display: flex; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.bo-g .pm { color: var(--good); font-weight: 700; }
+.bo-b .pm { color: var(--crit); font-weight: 700; }
+.bnothing { font-size: 13px; color: var(--ink-2); }
+.bnothing b { font-weight: 600; color: var(--ink-soft); }
+.bsend { border: 1px solid var(--accent-edge); background: var(--accent-wash-2); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.bsend .racts { margin-top: 6px; }
+.bfyi ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-soft); font-size: 13.5px; }
+.bfyi li + li { margin-top: 3px; }
+.bterms > summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+.bterms dl { margin: 8px 0 0; font-size: 13px; }
+.bterms dt { font-weight: 600; }
+.bterms dd { margin: 0 0 6px; color: var(--ink-2); }
+.bwriting { font-size: 13px; color: var(--ink-3); margin-bottom: 6px; }
+.bcard .racts { margin-top: 0; }
+.needs.opt { background: var(--blue-wash); color: var(--blue-2); }
+.needs.opt .n { background: var(--blue); color: var(--page); }
+.overview { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 4px; }
+.overview b { font-weight: 600; }
+.overview ul { margin: 2px 0 0; padding-left: 18px; color: var(--ink-soft); font-size: 13.5px; }
+.overview li + li { margin-top: 3px; }
 
 /* the rail: talk to the lead */
 .thread { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; padding-right: 2px; }
@@ -14651,6 +15590,7 @@ tr.click:hover td { background: var(--raise); }
       <section class="card tree" id="treecard" aria-label="What it's working toward">
         <h2>What it's working toward</h2>
         <div class="goal" id="goal"><div class="lbl">Goal</div><b id="goaltext">…</b><div class="sub" id="goalmeasure"></div></div>
+        <div class="overview" id="overview" hidden><div class="lbl">Where things stand</div><b id="ovhead"></b><ul id="ovpoints"></ul><div class="note" id="ovnote"></div></div>
         <div class="areas" id="areas"><div class="empty">Loading…</div></div>
         <div class="dropped" id="dropped" hidden></div>
         <div class="note" id="plainnote" hidden></div>
@@ -14948,16 +15888,20 @@ function renderTop() {
   $("topdot").className = "dot " + N.mode;
   $("topstate").textContent = MODE_WORD[N.mode] || N.mode;
   $("topcycle").textContent = `Cycle ${N.today.done} of ${N.today.cap} today`;
-  $("topeval").textContent = N.evaluator ? `Evaluator ${N.evaluator}` : "No evaluator release yet";
-  if (N.requests_open != null) setNeeds(N.requests_open);
+  $("topeval").textContent = N.evaluator ? `Scoring rules ${N.evaluator}` : "No scoring rules frozen yet";
+  $("topeval").title = "The version of the scoring rules in force (the agents call it the evaluator release). Results compare only within one version; a new version needs your approval.";
+  if (N.requests_open != null) setNeeds(N.requests_open, N.requests_optional || 0);
   document.title = (N.mode === "running" ? "● " : "") + "PCB sandbox";
   renderControl();
 }
-function setNeeds(n) {
+function setNeeds(n, opt) {   // the pill: what waits for your answer; else the choices you may make
   const nb = $("needsbtn"), c = $("needscount");
-  nb.hidden = !n; c.hidden = !n;
-  $("needsn").textContent = n; c.textContent = n;
-  $("needstext").textContent = "needs you";
+  const show = n || opt || 0;
+  nb.hidden = !show; c.hidden = !n;
+  nb.classList.toggle("opt", !n && !!opt);
+  $("needsn").textContent = show; c.textContent = n;
+  $("needstext").textContent = n ? (n === 1 ? "needs you" : "need you") : "optional";
+  nb.title = n ? `${n} ${n === 1 ? "item waits" : "items wait"} for your answer${opt ? `; ${opt} more you may change` : ""}` : `${opt} choice${opt === 1 ? "" : "s"} you may make; nothing waits`;
 }
 let armed = null;
 function renderControl() {
@@ -15066,6 +16010,13 @@ function renderTree() {
   const g = N.goal || {};
   $("goaltext").textContent = g.goal || "";
   $("goalmeasure").textContent = g.measure || "";
+  const ov = N.overview, ob = $("overview");
+  ob.hidden = !(ov && (ov.headline || (ov.points || []).length));
+  if (!ob.hidden) {
+    $("ovhead").textContent = ov.headline || "";
+    const ul = $("ovpoints"); ul.textContent = ""; for (const p of ov.points || []) ul.append(el("li", null, p));
+    $("ovnote").textContent = ov.ts ? `Written ${ago(ov.ts)} from the lead's notes.` : "";
+  }
   const box = $("areas"); box.textContent = "";
   if (!N.areas.length) box.append(el("div", "empty", "The lead fills in its research areas (the method ledger) at its next plan."));
   for (const a of N.areas) {
@@ -15162,6 +16113,7 @@ function actNode(a) {
     if (a.code) t.append(" ", code(a.code));
   }
   if (a.res) t.append(el("span", "res " + (a.err || /fail|error/i.test(a.res) ? "bad" : /pass/i.test(a.res) ? "ok" : ""), " · " + a.res));
+  else if (a.err) { const r = el("span", "res bad", " · didn't work"); r.title = a.why || "It reported an error"; t.append(r); }
   if (now && a.t) t.append(el("span", "el", " · "), Object.assign(elapsedSpan(a.t), {className: "el"}));
   row.append(t);
   return row;
@@ -15197,7 +16149,7 @@ function renderFocus() {
     else if (f.end) meta.append(` · ended ${hhmm(f.end)}`);
   } else if (f.kind === "holdout" && f.start) meta.append(`started ${hhmm(f.start)}`);
   $("ftitle").textContent = f.title || "";
-  $("fraw").textContent = f.task_id ? `${f.task_id} · its title: “${f.raw_title}”` : f.kind === "job" ? `job ${f.raw_title}` : "";
+  $("fraw").textContent = f.task_id ? `${f.task_id} · its title: “${f.raw_title}”` : f.kind === "job" ? `job ${f.raw_title}` : f.kind === "holdout" && f.raw_title ? `its name: ${f.raw_title}` : "";
   $("fwhy").hidden = !f.why; $("fwhytext").textContent = f.why || "";
   const cl = f.checklist;
   $("fplan").hidden = !(cl && cl.items && cl.items.length);
@@ -15255,7 +16207,17 @@ function renderFocus() {
   for (const i of iss) { const d = el("div", "issue"); d.append(icon({ok: "done", wait: "clock", turns: "clock"}[i.kind] || "warn"), el("span", null, i.text)); il.append(d); }
   // what it reported
   $("fsum").hidden = !(f.kind === "session" && f.summary);
-  if (f.kind === "session" && f.summary) $("fsumtext").innerHTML = md(f.summary);
+  if (f.kind === "session" && f.summary) {
+    const box = $("fsumtext"), sig2 = (f.summary_plain || "") + "\u0000" + f.summary;
+    if (box.dataset.sig !== sig2) {
+      box.dataset.sig = sig2; box.textContent = "";
+      if (f.summary_plain) {
+        box.append(el("p", "babout", f.summary_plain));
+        const d = el("details", "more"); d.append(el("summary", null, "In its own words"));
+        const m = el("div", "md"); m.innerHTML = md(f.summary); d.append(m); box.append(d);
+      } else box.innerHTML = md(f.summary);
+    }
+  }
   if (N) renderStepper();
   if (!$("frawd").hidden && $("frawd").open || !$("fboardsd").hidden && $("fboardsd").open) refreshAct();
 }
@@ -15990,46 +16952,267 @@ async function openSession(sid, title) {
 
 
 /* ---------- NEEDS YOU ---------- */
+/* Every request and every note of the lead's comes with a plain explanation (written on the PC by Claude, from the
+   item and its background): what it is about and why now, the question, each option with what it gains and costs,
+   what the agents suggest, what happens if you don't answer. You pick an option, see exactly what will be sent, and
+   send it. Until an explanation is written, the item shows as before, in the agents' own words. */
 const KIND_LABEL = {release: "Evaluator release", uv: "Packages", change: "Changes files only you can change", decide: "Decision"};
+const ROLE_OF_REQ = (r) => r.key.startsWith("bd:") ? "a task the agents labelled for you" : "a request";
 let reqData = null;
+const chosen = {};   // an explanation (item + its options) -> {question index: option id}: kept across refreshes until sent
+const origText = {};   // a request's own words, once loaded (per version of it; a task's for 2 minutes)
+const hashStr = (t) => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
 async function loadRequests() { reqData = await api("/api/requests"); renderRequests(); }
 function renderRequests() {
   const R = reqData; if (!R) return;
   const mine = R.items.filter((r) => r.human), lead = R.items.filter((r) => !r.human);
   const notes = (Array.isArray(R.notes) ? R.notes : []).map((n) => typeof n === "string" ? {key: "", text: n, refs: [], done: false, handled: false} : n);
-  const open = mine.filter((r) => !r.pending).length;
-  setNeeds(open + notes.filter((n) => !n.handled).length);
-  const queued = mine.length - open;
-  $("reqcount").textContent = mine.length ? `${open} waiting${queued ? `, ${queued} answered (applied between cycles)` : ""}` : "";
+  const needed = R.needed != null ? R.needed : mine.filter((r) => !r.pending).length + notes.filter((n) => !n.handled).length;
+  const optional = R.optional || 0;
+  setNeeds(needed, optional);
+  const answered = mine.filter((r) => r.pending).length;
+  const bits = [];
+  if (needed) bits.push(`${needed} ${needed === 1 ? "needs" : "need"} your answer`);
+  if (optional) bits.push(`${optional} optional`);
+  if (answered) bits.push(`${answered} answered (applied between cycles)`);
+  $("reqcount").textContent = bits.join(" · ");
   const list = $("reqlist");
-  if ([...list.querySelectorAll(".req")].some((r) => r.dataset.keep === "1")) return;   // don't wipe a form someone is typing in
+  if ([...list.querySelectorAll(".req, .bcard")].some((r) => r.dataset.keep === "1")) return;   // don't wipe a form someone is typing in
+  const keepOpen = new Set([...list.querySelectorAll("details[open][data-k]")].map((d) => d.dataset.k));
   list.textContent = "";
-  if (!mine.length && !notes.length) list.append(el("div", "muted", "Nothing needs you right now."));
-  for (const r of mine) list.append(reqRow(r));
-  if (notes.length) {
-    const nb = el("div", "req leadnotes");
-    nb.append(el("div", "t", "From the lead: things only you can do"));
-    const shownN = notes.filter((n) => !n.done), doneN = notes.filter((n) => n.done);
-    for (const n of shownN) nb.append(noteRow(n));
-    if (!shownN.length) nb.append(el("div", "muted", "You've marked all of them done."));
-    if (doneN.length) {
-      const d = el("details", "donenotes"); d.append(el("summary", null, `${doneN.length} marked done`));
-      for (const n of doneN) d.append(noteRow(n));
-      nb.append(d);
-    }
-    for (const q of Array.isArray(R.replies_other) ? R.replies_other : []) nb.append(replyRow(q, "Your answer to a note the lead has changed since"));
-    nb.append(el("div", "note", "The lead's lines marked [human] in STATUS.md. Answer… puts your reply under the line (between two cycles); the lead reads it at its next plan. Done hides a line until the lead rewrites it."));
-    list.append(nb);
+  const BR = R.brief || {};
+  const open = mine.filter((r) => !r.pending), done = mine.filter((r) => r.pending);
+  const rank = (n) => n.done ? 9 : n.handled ? 5 : ({needed: 0, optional: 2, none: 4}[(n.brief || {}).action] ?? 1);
+  const shownN = notes.filter((n) => !n.done).sort((a, b) => rank(a) - rank(b));
+  const doneN = notes.filter((n) => n.done);
+  if (!open.length && !shownN.length && !done.length) list.append(el("div", "muted", "Nothing needs you right now."));
+  for (const r of open) list.append(r.brief ? briefCard(r, "request") : plainPending(reqRow(r), BR));
+  for (const n of shownN) list.append(n.brief ? briefCard(n, "note") : plainPending(noteBox(n), BR));
+  for (const r of done) list.append(r.brief ? briefCard(r, "request") : reqRow(r));
+  if (doneN.length) {
+    const d = el("details", "donenotes"); d.dataset.k = "donenotes";
+    d.append(el("summary", null, `${doneN.length} of the lead's notes you marked done`));
+    for (const n of doneN) d.append(n.brief ? briefCard(n, "note") : noteBox(n));
+    list.append(d);
   }
+  for (const q of Array.isArray(R.replies_other) ? R.replies_other : []) list.append(replyRow(q, "Your answer to a note the lead has changed since"));
+  if (BR.on === false && (open.length || shownN.length)) list.append(el("div", "note", `Plain explanations are off (${BR.why}): you see the agents' own words.`));
+  else if (BR.last_error && (open.length || shownN.length) && [...open, ...shownN].some((x) => !x.brief)) list.append(el("div", "note", `Plain explanations: the last try failed (${BR.last_error}); it tries again in a while.`));
+  for (const d of list.querySelectorAll("details[data-k]")) if (keepOpen.has(d.dataset.k)) d.open = true;
   const lb = $("leadreq"); lb.textContent = "";
-  if (lead.length) { const d = el("details"); d.append(el("summary", null, `${lead.length} more for the lead (handled inside the cycles)`)); for (const r of lead) d.append(reqRow(r)); lb.append(d); }
+  if (lead.length) { const d = el("details"); d.append(el("summary", null, `${lead.length} more for the lead (it handles them inside the cycles)`)); for (const r of lead) d.append(reqRow(r)); lb.append(d); }
   const db = $("donereq"); db.textContent = "";
   if (R.done.length) {
     const d = el("details"); d.append(el("summary", null, "Recently answered"));
-    for (const x of R.done.slice(0, 10)) { const verb = {accepted: "Approved", rejected: "Rejected", answered: "Answered"}[x.decision] || x.decision; d.append(el("div", "done-row", `${verb} ${x.key}${x.action ? " (" + x.action + ")" : ""}, ${ago(x.mtime)}${x.text ? ": " + x.text : ""}`)); }
+    for (const x of R.done.slice(0, 10)) {
+      const verb = {accepted: "Approved", rejected: "Rejected", answered: "Answered"}[x.decision] || x.decision;
+      const row = el("div", "done-row", (x.plain || `${verb} ${x.key}${x.action ? " (" + x.action + ")" : ""}${x.text ? ": " + x.text : ""}`) + ` · ${ago(x.mtime)}`);
+      row.title = `${verb} ${x.key}${x.action ? " (" + x.action + ")" : ""}`;
+      d.append(row);
+    }
     db.append(d);
   }
 }
+function plainPending(box, BR) {   // an item whose plain explanation isn't written yet
+  if (BR && BR.on) {
+    const w = el("div", "bwriting"); w.append(el("span", "thinking", "Writing a plain explanation of this (usually under a minute)"));
+    box.prepend(w);
+  }
+  return box;
+}
+function noteBox(n) {   // a note of the lead's in its own words, as 7.9 showed it
+  const wrap = el("div", "req leadnotes");
+  wrap.append(el("div", "t", "A note from the lead"));
+  wrap.append(noteRow(n));
+  return wrap;
+}
+
+/* the explanation card */
+function briefCard(x, type) {
+  const b = x.brief, req = type === "request";
+  const key = req ? "r:" + x.key : "n:" + x.key;
+  const pend = req && x.pending;
+  const act = req ? "needed" : (b.action || "optional");
+  const handled = !req && (x.handled || x.done);
+  const box = el("div", "bcard " + (pend ? "answered" : handled ? "handled" : act));
+  box.dataset.key = req ? x.key : "";
+  box.dataset.bkey = key;
+  const head = el("div", "bchead");
+  head.append(el("span", "badge " + (pend ? "answered" : act), pend ? "Answered" : x.done ? "Marked done" : handled ? "You answered" :
+    {needed: "Needs your answer", optional: "Your choice (optional)", none: "Just so you know"}[act] || "Needs your answer"));
+  head.append(el("span", "bsrc", req ? (x.kind === "release" ? "a request: new scoring rules" : x.kind === "uv" ? "a request: a new package" : ROLE_OF_REQ(x)) : "a note from the lead"));
+  box.append(head);
+  box.append(el("h3", "btitle", b.title || (req ? x.title : "A note from the lead")));
+  if (b.about) box.append(el("p", "babout", b.about));
+  const sendable = !(req ? x.pending : x.done) && (req || x.brief_sendable !== false);
+  if (x.brief_approx) box.append(el("div", "note", sendable ? "This explains an earlier wording of it (the lead has reworded it since); the explanation of the new wording is being written." : "This explains an earlier wording of it; its buttons come back when the explanation of the new wording is written (usually a minute or two). Meanwhile you can answer in your own words."));
+  // what you already did about it
+  if (pend) {
+    const q = el("div", "queued"), verb = {accepted: "You approved it", rejected: "You rejected it", answered: "You answered"}[x.pending.decision] || x.pending.decision;
+    q.append(el("span", null, `${verb}${x.pending.text ? ": “" + x.pending.text + "”" : ""}. It's applied before the next cycle (now, if nothing is running).`));
+    const c = mkBtn("Take it back", "quiet", () => send(x, "cancel", "", "", c)); q.append(c); box.append(q);
+  }
+  if (!req) {
+    for (const a of x.answers || []) box.append(el("div", "nref", `You answered${a.when ? " (" + a.when + ")" : ""}: “${a.text}”. The lead reads it at its next plan.`));
+    for (const q of x.replies || []) box.append(replyRow(q, "Your answer"));
+    for (const r of x.refs || []) { const d = el("div", "nref"); d.append(el("b", null, "Named in it: " + r.id), ": " + r.state); box.append(d); }
+    if (x.torch) { const t = el("div", "torch"); t.dataset.torch = "1"; fillTorch(t, (L && L.torch) || x.torch); box.append(t); }
+  }
+  // the questions, each with its options
+  const sentNow = new Set([...(x.answers || []).map((a) => normTxt(a.text)), ...(x.replies || []).map((q) => normTxt(q.text))]);
+  const decs = b.decisions || [];
+  const ckey = key + "|" + hashStr(JSON.stringify(decs.map((d) => [d.ask, (d.options || []).map((o) => [o.id, o.label, o.reply || "", !!o.release])])));
+  const sel = chosen[ckey] || (chosen[ckey] = {});
+  const bars = [];
+  decs.forEach((d, i) => {
+    const dv = el("div", "bdec");
+    if (d.ask) dv.append(el("div", "bask", (decs.length > 1 ? `${i + 1}. ` : "") + d.ask));
+    const opts = el("div", "bopts");
+    for (const o of d.options || []) {
+      const sent = !req && o.reply && sentNow.has(normTxt(o.reply));
+      const ob = el("button", "bopt" + (sel[i] === o.id ? " sel" : "") + (sent ? " sent" : "")); ob.type = "button";
+      ob.setAttribute("aria-pressed", String(sel[i] === o.id));
+      const h = el("div", "bo-h");
+      if (req && o.id.length <= 2) h.append(el("b", "bo-id", o.id));
+      h.append(el("span", "bo-l", o.label || o.id));
+      ob.append(h);
+      const tags = el("div", "bo-tags");
+      if (o.suggested) tags.append(el("span", "tagx sug", "The agents suggest this"));
+      if (o.default) tags.append(el("span", "tagx def", "Happens if you don't answer"));
+      if (o.release) tags.append(el("span", "tagx rel", "Approves the new scoring rules"));
+      if (sent) tags.append(el("span", "tagx sentx", "You sent this"));
+      if (tags.childNodes.length) ob.append(tags);
+      if (o.what) ob.append(el("div", "bo-w", o.what));
+      if (o.good) { const g = el("div", "bo-g"); g.append(el("span", "pm", "+"), el("span", null, o.good)); ob.append(g); }
+      if (o.bad) { const g = el("div", "bo-b"); g.append(el("span", "pm", "−"), el("span", null, o.bad)); ob.append(g); }
+      if (!sendable) ob.disabled = true;
+      ob.onclick = () => { if (sel[i] === o.id) delete sel[i]; else sel[i] = o.id; refreshCard(); };
+      opts.append(ob);
+    }
+    dv.append(opts);
+    if (d.if_nothing) { const n = el("div", "bnothing"); n.append(el("b", null, "If you don't answer: "), d.if_nothing); dv.append(n); }
+    const bar = el("div", "bsend"); bars.push(bar); dv.append(bar);   // what you picked here, and Send, right below it
+    box.append(dv);
+  });
+  function refreshCard() {   // the selection and what will be sent
+    for (const [i, dv] of [...box.querySelectorAll(".bdec")].entries()) {
+      const d = decs[i];
+      [...dv.querySelectorAll(".bopt")].forEach((ob, j) => { const on = sel[i] === d.options[j].id; ob.classList.toggle("sel", on); ob.setAttribute("aria-pressed", String(on)); });
+      fillSendBar(bars[i], x, b, type, d, sendable ? d.options.find((o) => o.id === sel[i]) : null, () => { delete sel[i]; refreshCard(); },
+                  () => { delete chosen[ckey]; });
+    }
+  }
+  refreshCard();
+  if (b.fyi && b.fyi.length) {
+    const f = el("div", "bfyi"); f.append(el("div", "lbl", decs.length ? "Also in it (nothing to do)" : "What it says"));
+    const ul = el("ul"); for (const t of b.fyi) ul.append(el("li", null, t)); f.append(ul); box.append(f);
+  }
+  if (b.terms && b.terms.length) {
+    const d = el("details", "bterms"); d.dataset.k = key + ":terms";
+    d.append(el("summary", null, "Words used here"));
+    const dl = el("dl"); for (const t of b.terms) dl.append(el("dt", null, t.term), el("dd", null, t.means)); d.append(dl); box.append(d);
+  }
+  // your own words, the original, done
+  const acts = el("div", "racts"), form = el("div", "form"), ta = el("textarea"), formActs = el("div", "racts");
+  form.append(ta, formActs);
+  const lettered = req && decs.some((d) => (d.options || []).some((o) => !["approve", "reject"].includes(o.id)));
+  if (req && x.kind === "release" && lettered && sendable && !decs.some((d) => (d.options || []).some((o) => o.release))) {
+    const ap = mkBtn(`Approve release ${x.detail}`, "primary", () => send(x, "accepted", "release:" + x.detail, "", ap, null, () => { delete chosen[ckey]; }));
+    ap.title = "None of the letters above says it makes the release: this approves the release itself";
+    acts.append(ap);
+  }
+  // the item in the agents' own words (stays open across refreshes)
+  const orig = el("details", "bterms borig"); orig.dataset.k = key + ":orig";
+  orig.append(el("summary", null, req ? "The request in the agents' own words" : "The note in the lead's own words"));
+  const detail = el("div", "rdetail open"); orig.append(detail);
+  const okey = x.key + "|" + (x.hash || "") + "|" + (x.title || "");
+  orig.addEventListener("toggle", async () => {
+    if (!orig.open || detail.dataset.loaded) return;
+    if (!req) { detail.textContent = x.text; detail.dataset.loaded = "1"; return; }
+    const hit = origText[okey];
+    if (hit && Date.now() - hit.t < 120000) { detail.textContent = hit.text; detail.dataset.loaded = "1"; return; }
+    detail.textContent = "Loading…";
+    try { const j = await api("/api/request?key=" + encodeURIComponent(x.key)); detail.textContent = j.text || "(empty)"; origText[okey] = {text: detail.textContent, t: Date.now()}; detail.dataset.loaded = "1"; }
+    catch (e) { detail.textContent = "Couldn't load it: " + e.message; }
+  });
+  if (!pend) acts.append(mkBtn("Answer in your own words", "", () => {
+    box.dataset.keep = "1"; form.classList.add("open"); formActs.textContent = "";
+    ta.placeholder = req ? "Your answer (the agents read it)" : "Your answer to the lead (it reads it at its next plan)";
+    if (req) {
+      const act = approveAction(x);
+      const forget = () => { delete chosen[ckey]; };
+      const appr = mkBtn(x.kind === "release" ? `Approve release ${x.detail} with this answer` : x.kind === "change" ? "Approve and apply with this answer" : "Approve with this answer", "primary", () => { if (ta.value.trim()) send(x, "accepted", act, ta.value, appr, null, forget); });
+      const only = mkBtn("Only answer", "", () => { if (ta.value.trim()) send(x, "answered", "", ta.value, only, null, forget); });
+      const rej = mkBtn("Reject with this reason", "", () => send(x, "rejected", "", ta.value, rej, null, forget));
+      formActs.append(appr, only, rej);
+    } else {
+      const s = mkBtn("Send to the lead", "primary", () => { if (ta.value.trim()) sendNote(x, b, ta.value, s, () => { delete chosen[ckey]; }); });
+      formActs.append(s);
+    }
+    formActs.append(mkBtn("Cancel", "quiet", () => { form.classList.remove("open"); box.dataset.keep = ""; }));
+    ta.focus();
+  }));
+  if (!req && x.key) {
+    const d = mkBtn(x.done ? "Show it again" : act === "none" && !handled ? "Got it" : "Done", "quiet", async () => {
+      d.disabled = true;
+      try { await post("/api/note", {key: x.key, done: !x.done}); setTimeout(refreshRequests, 300); }
+      catch (e) { d.disabled = false; showCardErr(box, "Couldn't save that: " + e.message); }
+    });
+    d.title = x.done ? "Show it among the others again" : "Hide it until the lead rewrites it";
+    acts.append(d);
+  }
+  box.append(orig, acts, form);
+  return box;
+}
+const normTxt = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/[.!]+$/, "");
+function approveAction(r) {
+  return r.kind === "release" ? "release:" + r.detail : r.kind === "uv" ? "uv:" + r.detail : r.kind === "change" ? "claude" : "";
+}
+function fillSendBar(bar, x, b, type, d, pick, clear, sent) {   // one question: what you picked and what Send does
+  bar.textContent = "";
+  bar.hidden = !pick;
+  if (!pick) return;
+  const done = () => { clear(); if (sent) sent(); };
+  let what, sendFn, label = "Send";
+  if (type === "note") {
+    const text = pick.reply || pick.label;
+    what = el("div"); what.append("The lead gets: ", el("b", null, "“" + text + "”"));
+    what.append(el("div", "note", "It goes under the note, and the lead reads it when it next plans."));
+    label = "Send to the lead";
+    sendFn = (btn) => sendNote(x, b, text, btn, done);
+  } else if (["approve", "reject"].includes(pick.id)) {
+    const r = x, ok = pick.id === "approve";
+    what = el("div", null, ok ? (r.kind === "release" ? `You approve the new scoring rules (release ${r.detail}).` : r.kind === "uv" ? `You approve adding ${r.detail}.` : r.kind === "change" ? "You approve the change: Claude makes it before the next cycle, then the self-tests run." : "You approve: the lead goes ahead as it proposes.") : "You reject it: the agents don't do it.");
+    label = ok ? "Approve" : "Reject";
+    sendFn = (btn) => send(r, ok ? "accepted" : "rejected", ok ? approveAction(r) : "", "", btn, done);
+  } else {
+    const r = x, own = (r.options || []).find((o) => o.id === pick.id);
+    const text = own ? `${own.id}: ${own.label}` : `${pick.id}: ${pick.label}`;   // the request's own words for it
+    const rel = r.kind === "release" && pick.release;
+    const decision = rel || r.kind === "change" ? "accepted" : "answered";
+    const action = rel ? "release:" + r.detail : r.kind === "change" ? "claude" : "";
+    what = el("div"); what.append("Your answer: ", el("b", null, `${pick.id} (${pick.label})`));
+    what.append(el("div", "note", (rel ? `This approves the new scoring rules (release ${r.detail}). ` : r.kind === "release" ? "This doesn't approve the new release. " : r.kind === "change" ? "Claude makes the change you chose before the next cycle. " : "The agents act on it in the next cycle. ") + `The agents get: “${text}”.`));
+    sendFn = (btn) => send(r, decision, action, text, btn, done);
+  }
+  bar.append(what);
+  const acts = el("div", "racts");
+  const s2 = mkBtn(label, "primary", () => sendFn(s2));
+  acts.append(s2, mkBtn("Clear", "quiet", clear));
+  bar.append(acts);
+}
+function showCardErr(box, msg) { let e = box.querySelector(".senderr"); if (!e) { e = el("div", "senderr"); box.append(e); } e.textContent = msg; }
+async function sendNote(n, b, text, btn, clear) {
+  if (btn) btn.disabled = true;
+  try {
+    await post("/api/note", {key: n.key, start: n.start || "", reply: text, re: (b && b.title) || ""});
+    if (clear) clear();
+    const box = btn && btn.closest(".bcard, .req"); if (box) box.dataset.keep = "";
+    setTimeout(refreshRequests, 1500); setTimeout(refreshRequests, 6000); refreshChat();
+  } catch (e) { if (btn) { btn.disabled = false; showCardErr(btn.closest(".bcard, .req") || $("reqlist"), "Couldn't send that: " + e.message); } }
+}
+
+/* 7.9's rows: an item before its explanation is written (or with explanations off) */
 function noteRow(n) {
   const box = el("div", "leadnote" + (n.handled && !n.done ? " handled" : ""));
   box.append(el("div", null, n.text));
@@ -16049,10 +17232,10 @@ function noteRow(n) {
         if (!ta.value.trim()) return;
         s.disabled = true;
         try {
-          await api("/api/note", {method: "POST", headers: {"Content-Type": "application/json", "X-PCB": "1"}, body: JSON.stringify({key: n.key, start: n.start || "", reply: ta.value})});
+          await post("/api/note", {key: n.key, start: n.start || "", reply: ta.value});
           const h2 = holder(); if (h2) h2.dataset.keep = "";
           setTimeout(refreshRequests, 1500); setTimeout(refreshRequests, 6000); refreshChat();
-        } catch (e) { alert("Couldn't send that: " + e.message); s.disabled = false; }
+        } catch (e) { showCardErr(box, "Couldn't send that: " + e.message); s.disabled = false; }
       });
       formActs.append(s, mkBtn("Cancel", "quiet", () => { form.classList.remove("open"); const h2 = holder(); if (h2) h2.dataset.keep = ""; }));
       ta.focus();
@@ -16060,8 +17243,8 @@ function noteRow(n) {
     ans.title = "Write the lead an answer: it goes into STATUS.md under this line";
     const b = mkBtn(n.done ? "Not done" : "Done", n.done ? "quiet" : "", async () => {
       b.disabled = true;
-      try { await api("/api/note", {method: "POST", headers: {"Content-Type": "application/json", "X-PCB": "1"}, body: JSON.stringify({key: n.key, done: !n.done})}); setTimeout(refreshRequests, 300); }
-      catch (e) { alert("Couldn't save that: " + e.message); b.disabled = false; }
+      try { await post("/api/note", {key: n.key, done: !n.done}); setTimeout(refreshRequests, 300); }
+      catch (e) { showCardErr(box, "Couldn't save that: " + e.message); b.disabled = false; }
     });
     b.title = n.done ? "Show it again" : "You've done what it asks (or don't want to): hide it until the lead rewrites it";
     acts.append(ans, b); box.append(acts, form);
@@ -16070,11 +17253,11 @@ function noteRow(n) {
 }
 function replyRow(q, label) {   // an answer of yours that waits for the end of the cycle, with a way to take it back
   const d = el("div", "queued");
-  d.append(el("span", null, `${label}: ${q.text}. It goes into STATUS.md before the next cycle, or now if nothing is running.`));
+  d.append(el("span", null, `${label}: “${q.text}”. It goes to the lead before its next plan (now, if nothing is running).`));
   const c = mkBtn("Take it back", "quiet", async () => {
     c.disabled = true;
-    try { await api("/api/note", {method: "POST", headers: {"Content-Type": "application/json", "X-PCB": "1"}, body: JSON.stringify({cancel_reply: q.id})}); setTimeout(refreshRequests, 1500); }
-    catch (e) { alert("Couldn't take it back: " + e.message); c.disabled = false; }
+    try { await post("/api/note", {cancel_reply: q.id}); setTimeout(refreshRequests, 1500); }
+    catch (e) { showCardErr(d, "Couldn't take it back: " + e.message); c.disabled = false; }
   });
   d.append(c);
   return d;
@@ -16099,13 +17282,13 @@ function fillTorch(box, t) {   // PyTorch's way into the project, and the button
   if (st === "downloading" && total) { const bar = el("div", "bar2"), f = el("i"); f.style.width = Math.min(100, Math.round(100 * (t.bytes || 0) / total)) + "%"; bar.append(f); box.append(bar); }
   if (t.in_project || ["installed", "ready", "adding"].includes(st)) return;
   const acts = el("div", "racts");
-  const send = async (action, b) => {
+  const go = async (action, b) => {
     b.disabled = true;
-    try { await api("/api/torch", {method: "POST", headers: {"Content-Type": "application/json", "X-PCB": "1"}, body: JSON.stringify({action})}); setTimeout(refreshRequests, 2500); setTimeout(refreshRequests, 8000); }
-    catch (e) { alert("Couldn't send that: " + e.message); b.disabled = false; }
+    try { await post("/api/torch", {action}); setTimeout(refreshRequests, 2500); setTimeout(refreshRequests, 8000); }
+    catch (e) { showCardErr(box, "Couldn't send that: " + e.message); b.disabled = false; }
   };
-  if (t.running || TORCH_ACTIVE.includes(st)) { const c = mkBtn("Cancel the download", "quiet", () => send("cancel", c)); acts.append(c); }
-  else { const b = mkBtn(st === "failed" || st === "cancelled" ? "Try again" : "Install PyTorch", "primary", () => send("start", b)); acts.append(b); }
+  if (t.running || TORCH_ACTIVE.includes(st)) { const c = mkBtn("Cancel the download", "quiet", () => go("cancel", c)); acts.append(c); }
+  else { const b = mkBtn(st === "failed" || st === "cancelled" ? "Try again" : "Install PyTorch", "primary", () => go("start", b)); acts.append(b); }
   box.append(acts);
 }
 function reqRow(r) {
@@ -16156,7 +17339,7 @@ function reqRow(r) {
     box.dataset.keep = "1"; form.classList.add("open"); formActs.textContent = "";
     ta.placeholder = which === "answer" ? "Your answer (the agents read it)" : "Why (the agents read it)";
     if (which === "answer") {
-      const act = r.kind === "release" ? "release:" + r.detail : r.kind === "uv" ? "uv:" + r.detail : r.kind === "change" ? "claude" : "";
+      const act = approveAction(r);
       const appr = mkBtn(r.kind === "release" ? `Approve release ${r.detail} with this answer` : r.kind === "change" ? "Approve and apply with this answer" : "Approve with this answer", "primary", () => { if (ta.value.trim()) send(r, "accepted", act, ta.value, appr); });
       const sendA = mkBtn("Only answer", "", () => { if (ta.value.trim()) send(r, "answered", "", ta.value, sendA); });
       formActs.append(appr, sendA);
@@ -16167,15 +17350,20 @@ function reqRow(r) {
   box.append(form, detail);
   return box;
 }
-async function send(r, decision, action, text, btn) {
+async function send(r, decision, action, text, btn, clear, after) {
   if (btn) btn.disabled = true;
   try {
-    await api("/api/decide", {method: "POST", headers: {"Content-Type": "application/json", "X-PCB": "1"}, body: JSON.stringify({key: r.key, decision, action, text})});
-    const row = document.querySelector(`.req[data-key="${CSS.escape(r.key)}"]`); if (row) row.dataset.keep = "";
+    await post("/api/decide", {key: r.key, decision, action, text});
+    if (clear) clear();
+    if (after) after();
+    const row = document.querySelector(`[data-key="${CSS.escape(r.key)}"]`); if (row) row.dataset.keep = "";
     setTimeout(refreshRequests, 1500); setTimeout(refreshRequests, 6000);
-  } catch (e) { alert("Couldn't send that: " + e.message); if (btn) btn.disabled = false; }
+  } catch (e) {
+    if (btn) btn.disabled = false;
+    const row = document.querySelector(`[data-key="${CSS.escape(r.key)}"]`);
+    showCardErr(row || $("reqlist"), "Couldn't send that: " + e.message);
+  }
 }
-
 
 /* ---------- talk to the lead ---------- */
 let C = null, chatMode = "tell";
@@ -16187,7 +17375,7 @@ function bubbleMeta(x) {
   else parts.push("Answer (read-only: it changes nothing)");
   if (x.ts) parts.push((x.who === "lead" && x.mode === "note" ? "seen " : "") + hhmm(x.ts));
   if (x.mode === "ask" && x.who === "you") parts.push(x.state === "thinking" ? "" : x.state === "no answer" ? "no answer came" : "asked");
-  if (x.mode === "answer") parts.push("your answer to its note");
+  if (x.mode === "answer") parts.push(x.re ? `your answer to: ${x.re}` : "your answer to its note");
   if (x.mode === "tell") {
     if (x.state === "waiting") parts.push("waiting: it goes into STATUS.md before the lead's next plan (right away if no cycle is running)");
     else if (x.state === "cancelled") parts.push("taken back");
