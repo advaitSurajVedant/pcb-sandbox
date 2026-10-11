@@ -7,7 +7,19 @@ metadata:
 
 The hidden-test path for placement and joint-search versions is a patch, not released: runs/referee/holdout-place/
 (design.md, holdout-place.patch, test.md; make_patch.py [--tests] rebuilds the patch from the detached worktree tree/;
-standin.py run <dev-pool ids> / check runs it outside tools/holdout). Step 2 of pcb-82go is the release request.
+standin.py run <dev-pool ids> / check runs it outside tools/holdout). The release request is filed (2026-10-11,
+comms/rfc/2026-10-11-holdout-place-path.md, name h1 beside e6 and p1, letters A/B/C, default A; lead task pcb-0zeq).
+After an "accepted": step 1 = git apply the patch, eval tests and canaries in the main tree (the release commit);
+step 2 = the RELEASES line, then `tools/holdout plumbing` as a bare command. Check first that the patch still applies.
+
+- **A request that names eval/VERSION must not name a higher eN.** tools/pcb release_in() offers the highest
+  `\be[0-9]+\b` of the text above the release in force, and the dashboard's approval writes it into eval/VERSION
+  (that made the e6/e7 letter of 2026-10-10). **How to apply:** before filing, run
+  `grep -oE '\be[0-9]+\b' <rfc> | sort | uniq -c`; name another request's release by its file, not by its eN.
+- **Plumbing will probably keep no board:** 3 pool-like boards at 4.4 % = 1 chance in 8 that one stays; exit 5 comes
+  before a placer or the pin runs in the sandbox. Then ask the human for plumbing boards from place-v1 (their file).
+- Stage counts for scaling (data/manifests/place-v1.json filter_counts): 779 pool, 139 pass the static filters,
+  59 pass P0 on the human placement, 34 kept. Of 209: about 37, 16, 9.
 
 - **convert() is not the suite's whole build.** eval/place_v1_make_input.py saves the reference once; place-v1's files
   also went through the builder's scripts/place_canon.py (canon: input and reference saved once more; fixpro: project
