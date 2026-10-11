@@ -94,7 +94,8 @@ def _cells(box, ox, oy, g, H, W):
 
 
 class Problem:
-    def __init__(self, dump: dict, channel: float = 0.0):
+    def __init__(self, dump: dict, channel: float = 0.0, ic_extra: float = 0.0, edge_band: float = 0.0,
+                 pair_w: float = 1.0, anchor_w: float = 1e-3):
         """channel: 0 = v2 margins (0.05 mm); 1 = full routing channels; between = scaled (the retry ladder in place())."""
         if not dump["area"]:
             raise NoRoom("no board area (outline not closed)")
@@ -117,9 +118,28 @@ class Problem:
                 self.net_size[n] += 1
         # per free part, per rotation: {net: (dxmin, dxmax, dymin, dymax)} relative to the box corner
         self.mg = []  # per free part: margin of its box (mm); the box plus mg stays legal by construction
+        self.big, self.wt = [], []  # pcb-bsz: part has more than 8 signal pads; per-part net weights (T4)
+        self.edge_band, self.anchor_w = edge_band, anchor_w
+        npins = []
         for p in self.free:
             npin = sum(1 for n, _, _ in p["var"][0]["pads"] if 2 <= self.net_size[n] <= BIG_NET)
-            self.mg.append(MARGIN_MM + channel * min(CH_MAX, CH_PER_PIN * npin))
+            npins.append(npin)
+            self.big.append(npin > 8)
+            self.mg.append(MARGIN_MM + channel * min(CH_MAX, CH_PER_PIN * npin) + (ic_extra if npin > 8 else 0.0))
+        ic_nets = set()
+        if pair_w != 1.0:
+            for p in self.fixed:
+                sig = [n for n, _, _ in p["pads"] if 2 <= self.net_size[n] <= BIG_NET]
+                if len(sig) > 8:
+                    ic_nets.update(sig)
+            for q, p in enumerate(self.free):
+                if self.big[q]:
+                    ic_nets.update(n for n, _, _ in p["var"][0]["pads"] if 2 <= self.net_size[n] <= BIG_NET)
+        for q, p in enumerate(self.free):
+            if pair_w != 1.0 and npins[q] == 2:
+                self.wt.append({n: pair_w for n, _, _ in p["var"][0]["pads"] if n in ic_nets})
+            else:
+                self.wt.append(None)
         self.pn = []
         for q, p in enumerate(self.free):
             m = self.mg[q]
@@ -173,6 +193,20 @@ class Placer:
     def __init__(self, prob: Problem, g: float, deadline: float):
         self.p, self.g, self.deadline = prob, g, deadline
         self.ox, self.oy, self.H, self.W, self.static, self.solid = _make_grid(prob, g)
+        # pcb-bsz T3 (edge_band > 0): parts with more than 8 signal pads keep this band (mm) free to the board edge
+        # when the board has room (bands band, band/2, then none)
+        self.bands = []
+        if prob.edge_band > 0 and any(prob.big):
+            inside = _even_odd(prob.dump["area"], self.ox, self.oy, g, self.H, self.W)
+            bad = (~inside | _edge_cells(prob.dump["area"], self.ox, self.oy, g, self.H, self.W)).astype(np.int32)
+            for bw in (prob.edge_band, prob.edge_band / 2):
+                n = int(math.ceil(bw / g))
+                P = np.pad(bad, n)
+                S = np.zeros((P.shape[0] + 1, P.shape[1] + 1), dtype=np.int32)
+                np.cumsum(np.cumsum(P, axis=0, dtype=np.int32), axis=1, out=S[1:, 1:])
+                k2 = 2 * n + 1
+                win = S[k2:, k2:] - S[:-k2, k2:] - S[k2:, :-k2] + S[:-k2, :-k2]
+                self.bands.append(win > 0)
         self.occ = [np.zeros((self.H, self.W), dtype=np.int16) for _ in range(2)]
         n = len(prob.free)
         self.pos = [None] * n  # (rot, i, j)
@@ -239,9 +273,19 @@ class Placer:
             self.occ[1 - side][j + b0:j + b1, i + a0:i + a1] += sign
 
     def best(self, k, nb):
+        if self.bands and self.p.big[k]:
+            for m in self.bands:
+                r = self._best(k, nb, m)
+                if r is not None:
+                    return r
+        return self._best(k, nb, None)
+
+    def _best(self, k, nb, band):
         """Best feasible (cost, rot, i, j) for part k given the current occupancy; None if no feasible cell."""
         side = self.p.free[k]["side"]
         blk = (self.occ[side] > 0) | self.static[side]
+        if band is not None:
+            blk = blk | band
         S = np.zeros((self.H + 1, self.W + 1), dtype=np.int32)
         np.cumsum(np.cumsum(blk, axis=0, dtype=np.int32), axis=1, out=S[1:, 1:])
         blo = (self.occ[1 - side] > 0) | self.solid[1 - side]
@@ -265,14 +309,16 @@ class Placer:
                 continue
             X = self.ox + np.arange(ni) * self.g
             Y = self.oy + np.arange(nj) * self.g
-            cx = 1e-3 * np.abs(X + w * self.g / 2 - ax)
-            cy = 1e-3 * np.abs(Y + h * self.g / 2 - ay)
+            cx = self.p.anchor_w * np.abs(X + w * self.g / 2 - ax)
+            cy = self.p.anchor_w * np.abs(Y + h * self.g / 2 - ay)
+            wt = self.p.wt[k]
             for n, (xa, xb, ya, yb) in self.p.pn[k][r].items():
                 b = nb.get(n)
                 if b is None:
                     continue
-                cx = cx + np.maximum(b[1], X + xb) - np.minimum(b[0], X + xa) - (b[1] - b[0])
-                cy = cy + np.maximum(b[3], Y + yb) - np.minimum(b[2], Y + ya) - (b[3] - b[2])
+                wn = wt.get(n, 1.0) if wt else 1.0
+                cx = cx + wn * (np.maximum(b[1], X + xb) - np.minimum(b[0], X + xa) - (b[1] - b[0]))
+                cy = cy + wn * (np.maximum(b[3], Y + yb) - np.minimum(b[2], Y + ya) - (b[3] - b[2]))
             tot = np.where(feas, cy[:, None] + cx[None, :], np.inf)
             idx = int(np.argmin(tot))
             j, i = divmod(idx, ni)
@@ -367,12 +413,13 @@ def result_hpwl(prob: Problem, pos, pl: Placer) -> float:
 
 
 def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0, channel: float = 0.0,
-          spread: float = 0.0) -> dict:
+          spread: float = 0.0, ic_margin: float = 0.0, edge_band: float = 0.0, pair_w: float = 1.0,
+          anchor_w: float = 1e-3, sweeps_max: int = 8) -> dict:
     t0 = time.time()
     deadline = t0 + budget_s
     summary = {"ok": False, "input": str(input_pcb)}
     dump = pcb_ops.dump(input_pcb, fixed_json)
-    prob = Problem(dump, 0.0)
+    prob = Problem(dump, 0.0, 0.0, edge_band, pair_w, anchor_w)
     summary["free"] = len(prob.free)
     if not prob.free:
         # pcb-yf8: nothing to place; the output is the input, unchanged
@@ -394,7 +441,8 @@ def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0
     # so the free parts use the room the board has; the first that has room wins.
     up = [channel * s for s in (spread, (1 + spread) / 2)] if spread > 1 and channel > 0 else []
     for ch in up + [c for c in (channel, channel / 2) if c > 0] + [0.0]:
-        prob = Problem(dump, ch)
+        # pcb-bsz T2: the extra box margin of big parts scales with the rung (none on the rung without channels)
+        prob = Problem(dump, ch, ic_margin * min(1.0, ch / channel) if channel > 0 else 0.0, edge_band, pair_w, anchor_w)
         for mode in range(8):
             try:
                 pl = Placer(prob, g0, deadline)
@@ -426,7 +474,7 @@ def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0
         summary.update(error=err, seconds=round(time.time() - t0, 1))
         raise NoRoom(json.dumps(summary))
     hp0 = pl.hpwl()
-    sweeps = pl.refine()
+    sweeps = pl.refine(sweeps_max)
     plan = pl.plan()
     Path(out_pcb).parent.mkdir(parents=True, exist_ok=True)
     pcb_ops.write(input_pcb, out_pcb, plan)
@@ -446,9 +494,15 @@ def main(argv=None) -> int:
     ap.add_argument("--budget-s", type=float, default=300.0)
     ap.add_argument("--channel", type=float, default=0.0, help="routing channel scale; 0 = placement-v2 margins (default until v3 is registered)")
     ap.add_argument("--spread", type=float, default=0.0, help="pcb-x07: >1 tries channel*spread and channel*(1+spread)/2 before --channel; 0 = off")
+    ap.add_argument("--ic-margin", type=float, default=0.0, help="pcb-bsz T2: extra box margin (mm) per side for parts with more than 8 signal pads, scaled by rung/channel; 0 = off")
+    ap.add_argument("--edge-band", type=float, default=0.0, help="pcb-bsz T3: parts with more than 8 signal pads keep this band (mm) free to the board edge when there is room (then half); 0 = off")
+    ap.add_argument("--pair-w", type=float, default=1.0, help="pcb-bsz T4: net weight of a 2-signal-pad part's nets that touch a part with more than 8 signal pads; 1 = off")
+    ap.add_argument("--anchor-w", type=float, default=1e-3, help="pcb-bsz: weight of the pull to the centroid of the fixed pins (tie-break)")
+    ap.add_argument("--sweeps", type=int, default=8, help="pcb-bsz: refinement sweep cap (0 = constructive placement only)")
     a = ap.parse_args(argv)
     try:
-        s = place(a.input, a.fixed, a.out, a.budget_s, a.channel, a.spread)
+        s = place(a.input, a.fixed, a.out, a.budget_s, a.channel, a.spread, a.ic_margin, a.edge_band, a.pair_w,
+                  a.anchor_w, a.sweeps)
     except NoRoom as e:
         msg = str(e)
         try:

@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-10-builder-pcb-bsz-01",
+  "role": "builder",
+  "task": "pcb-bsz",
+  "hypothesis": "an extra box margin for parts with more than 8 signal pads (--ic-margin) keeps placement-v4's ICs apart and gives the router its budget back on motor-3xdrv8833-hw_ver1 (14 open under v4), without costing the boards that are complete",
+  "commit": "driver commits the step (router/place/placer.py: flags --ic-margin --edge-band --pair-w --anchor-w --sweeps, defaults leave v4 byte-identical)",
+  "config": {"pin": "fr-keepout v21 f5d8428, 300 s, seed 0", "trials": {"T1a": "--channel 1 --spread 3", "T1b": "--channel 2 --spread 2", "T2": "--ic-margin 4", "T3": "--edge-band 15", "T4": "--pair-w 4", "T5": "--anchor-w 0.3", "T6": "--sweeps 0"}, "base": "--channel 1 --spread 2", "post_rule_diag": "ic-margin 2 and 3 on motor, PWRmeter, two-daisy-chained (one routing each)"},
+  "dataset": "eval/suites/place-v1.json (34 ids; 25 changed under ic-margin 4)",
+  "seeds": [0],
+  "budget": {"wall_s": 300, "gpu_h": 0},
+  "used": {"wall_s": 9000, "gpu_h": 0},
+  "outputs": ["runs/builder/placement-v5-motor/trials.tsv", "runs/builder/placement-v5-motor/suite/suite.tsv", "runs/builder/placement-v5-motor/extra/", "scripts/bsz_trials.py", "scripts/bsz_suite.py", "scripts/bsz_static.py", "tests/test_placer_bsz.py"],
+  "informational_metrics": {"motor_open_control_mean": 14, "motor_open_T2_mean": 0, "motor_open_T1a": 3, "motor_open_T1b": 1, "suite_changed": 25, "suite_sumT2_v4_vs_v5": [24.8345, 24.8982], "below1_after_3_routings": ["PWRmeter_PWMeter", "two-daisy-chained-shift-registers_two-shift-registers"], "registered": false},
+  "status": "done"
+}
