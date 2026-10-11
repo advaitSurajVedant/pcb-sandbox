@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a gate run and a search table](review_gate_run_and_search_table.md) — compare the search's own value with the scorer column per changed board (same sha256, two router logs); place-v1 recount jq; margin counted twice in a time rule; STATUS from one part file + sed -n slices
 - [PLAN: builder table and Referee run both route](plan_two_foreground_routing_steps.md) — both in the foreground of one cycle (steps are sequential); size calls from the script's sh() limits; step ends at 90 min; place_suite skips boards with rows (-rr run id); p1 record = item 0; uptime first
 - [REVIEW of a table run cut at the step's end](review_cut_background_table.md) — "foreground, each call under 10 min" must hold one board's worst case (sum the stages), else run_in_background dies with the session; code + tests + table = 2 steps; witness by file times, no ps
 - [PLAN after a missing REVIEW; scorer interface](plan_after_missing_review_and_scorer_interface.md) — run ended before the REVIEW: PLAN reads both handoffs and answers "open for the lead" points by bd note; p1 scores only the placement (placer-form command, cap 300 s, no hidden-test path): read the scorer's docstring before aiming a method step; measure bead's paperwork = item 0 of the method bead
