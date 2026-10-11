@@ -1,6 +1,6 @@
 ---
 name: review-gate-run-and-search-table
-description: REVIEW of a place-v1 gate run under p1 and of a builder search table; recount recipe, and the check that found a search value the scorer's routing did not repeat
+description: REVIEW of a place-v1 gate run under p1 and of a builder search table; recount recipe, the check that found a search value the scorer's routing did not repeat, and the REVIEW of a search candidate's own gate run whose line_gain is against a floor bar
 metadata:
   type: feedback
 ---
@@ -30,3 +30,33 @@ A choice among placements from one routing each is a pick among noisy draws; p1 
 - STATUS rewrite that worked in one pass: one Edit first, then ONE part file with one paragraph per line, and
   `sed -n 'A,Bp'` slices of both files appended with `>>` (no braces), wc -l, cp. Related:
   [[review-ledger-surgery]], [[verdict-review-recipe]].
+
+## A search candidate's own gate run (REVIEW c20261011-002824, joint-search-v2, pcb-l40)
+
+The Referee's line_gain was a yes against the suite's floor bar (grid), which the search's state 0 (the registered
+placer) clears alone. Record the verdict as given (gains 1), and write beside it, in the row, History, STATUS Now
+and Risks, that the search's own worth is comparison B (against its state 0), with B's three answers.
+
+**Why:** A read +.2756, B read +.0033 (under the floor) and 3 clean boards; a reader of "line_gain yes" alone
+would credit the search with the placer's level.
+
+**How to apply:**
+- Three reads beyond the recount that found what the report did not have, about 5 calls together:
+  (1) the last line of each board's place/placer.log in BOTH runs (`.trials[]`: setting, value, route_s;
+  `.returned`): which picks repeat. A trial that was skipped has no `value` or `route_s` (status "no time",
+  "same placement as ..."): use .get.
+  (2) the builder's registration table.tsv row beside the Referee's for every board whose returned setting
+  differs: on cat-trainer the builder's run reached a third setting (complete, clean) and the Referee's runs had
+  no time for it, because the first two routings ran 93 to 173 s against 57 and 111 s. A search under a wall-time
+  cap returns different things at different routing speeds: say so, name no cause.
+  (3) sha256.placed of every row against the stored hashes of state 0 = the re-run list, exactly.
+- One python file under runs/lead/review-<cycle>/ (Write tool, then `python3 <abs path>`) does the recount of A
+  and B from the rows; a heredoc with braces and quotes is refused, and so is a `;` chain of several jq calls
+  (one jq per Bash call, sent in parallel).
+- Ledger: a whole table row is replaced by `sed -n '1,10p'` + part file + `sed -n '12,25p'` ... + `tail -n +N`
+  (History and Notes inserts in the same assembly; check wc -l = old + inserted lines, then cp). The old 11 KB
+  cell goes away with a pointer `git show <last commit>:comms/plans/methods.md`. A later fix to the installed
+  ledger: Read lines 1 to 6, then Edit on a unique anchor.
+- The Best rule after a suite change: the first version scored on the new suite is the line's best there; the
+  next version is compared with it, so the floor-bar question does not come back.
+- Token report: if the earlier REVIEW of the same calendar day ran it, write "not repeated" and skip it.
