@@ -38,3 +38,6 @@ Referee's pcb-t83 found 3 released rows with eval_net_mismatch where my PLAN's j
 - Bash forms refused or broken this session: `echo =====` (zsh reads = as a command lookup; use "-----"); a path
   with `{a,b}` ("Brace expansion"; use a glob). git status inside the sandbox lists character-device placeholders
   (.bashrc, .gitconfig, .claude/launch.json and the like): they are the sandbox's mount points, not files.
+
+## Index line as of 2026-10-11 11:55 (moved here whole to keep MEMORY.md small)
+- [REVIEW of a default-restoring fix, a search table and a scorer measurement](review_fix_step_and_scorer_measurement.md) — own repro run on every board (repro.py form); reach of a scorer flag by one rg over all runs (my jq had 1 row of 3); gain arithmetic left for the PLAN; scorer defect = Results line + "FOR THE HUMAN"; cut STATUS Now (12 KB, printed to every session)

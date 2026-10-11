@@ -31,4 +31,24 @@ judge. A request written without that would have offered the human one biased ru
 - git status inside the command sandbox lists untracked root dotfiles (.bashrc, .gitconfig, .claude/commands):
   not mine; say so in the handoff once, do not chase.
 
-Related: [[plan-publish-step-and-two-sided-pool-measure]], [[wait-plan-builder-measure]].
+**The PLAN after it (c20261011-114252: request bead ready, builder idle, a pending version with a deferred scoring bead):**
+- Read the request spec for cells it will have to write as "not run" (here rule B's 6 extra boards: no grid packing,
+  no route). Order the builder a [measure] that fills exactly those with the EARLIER measure's tool and readings
+  (scripts/pool_v2_route.py: run_one takes any board name, its lists and tables read boards.txt of the 31), output in
+  a new folder, old folders' bytes guarded by a test, "decides nothing, not added to the earlier counts" fixed in the
+  spec. No dependency: a note on the request bead says "use the table if it exists, do not wait" (the builder runs
+  before the Referee in a cycle, so it normally exists).
+- Referee order = request (set in progress: `bd ready --claim` does not follow priority), then the pending version's
+  launch, then the no-routing verdict beside that job, then the verdict. On the no-routing verdict bead: a note that
+  a fall re-run waits for the live job's exit code. Rewrite a deferred scoring bead with --body-file (notes stay):
+  paths of bar, floor and composed rows from the Referee's last handoff, checked with one ls.
+- No ledger edit when no version was scored: say so in the handoff. Hidden-test call waits for the pending verdict
+  (the line's best is not known before it).
+- Forms: `echo ======` kills the rest of a zsh command ("= not found"): use `echo ---`. A 16 KB bead: bd show into
+  a runs/lead file, then sed -n slices. Every bd write prints a sandbox violation for eventsapi.dolthub.com
+  (dolt telemetry): the write still goes through. This PLAN: $2.0 in 16 calls.
+
+Related: [[plan-publish-step-and-two-sided-pool-measure]], [[wait-plan-builder-measure]], [[plan-at-job-exit]].
+
+## Index line as of 2026-10-11 11:55 (moved here whole to keep MEMORY.md small)
+- [PLAN of a suite request after a builder's pool reading](plan_suite_request_after_pool_reading.md) — read how the pool class was selected (the best version's own output = a leaning rule): intr.py splits stored drc.json items by fixed.json refs in one call; builder material bead with an input-only rule beside it, request bead P0 with bd dep add; a PLAN costs about $2 in 20 calls; the PLAN after it: builder [measure] on the cells the request would call "not run" (no dependency, "use if it exists"), request in progress, then the pending version's launch before the no-routing verdict; `echo ======` breaks zsh
