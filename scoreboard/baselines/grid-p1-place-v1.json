@@ -1,0 +1,833 @@
+{
+ "suite": "place-v1",
+ "suite_sha256": "90f48f358a24ecad2a85ca57a930c784f872306c770949bcb34755c32402b678",
+ "scorer": "p1",
+ "evaluator": "e6",
+ "release_commit": "c7abc45",
+ "pipeline": "grid packing (eval.place_suite --source grid) + inner router fr-keepout v21 (f5d8428, 300 s, seed 0)",
+ "status": "the champion pipeline of place-v1 while no placer is promoted; scoreboard/champions.json has no place-v1 entry and is not changed by this file",
+ "bar": "per board, T2 = the mean of the 3 A/A runs; P0 as in each run (P0 comes before T2)",
+ "runs": [
+  {
+   "id": "grid-place-v1-p1-aa1",
+   "rows_sha256": "5f4d46afb3f22f249273f979a17a4916b75fb401615c3a4b2572a9b735b9e744",
+   "mean_T2": 0.722338,
+   "P0_fails": 8,
+   "clean": 8
+  },
+  {
+   "id": "grid-place-v1-p1-aa2",
+   "rows_sha256": "37a13d34467f4f9916aff4d65985d3ebddd6ad8f01e718075654346f046d4146",
+   "mean_T2": 0.722505,
+   "P0_fails": 8,
+   "clean": 8
+  },
+  {
+   "id": "grid-place-v1-p1-aa3",
+   "rows_sha256": "f36f3ffb361ac40387c399278944f0c62aa1a2eff4eb11b204dc453449b540d9",
+   "mean_T2": 0.722275,
+   "P0_fails": 8,
+   "clean": 8
+  }
+ ],
+ "n": 34,
+ "mean_T2": 0.722373,
+ "P0_fail_in_every_run": [
+  "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+  "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+  "AzizLight_AzizLight",
+  "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+  "boards_shift-register-demo-v2",
+  "boatcontrol_NonLatchingNO30A",
+  "cat-trainer_teensy_base_pcb",
+  "led_array_atmega8_led_array"
+ ],
+ "P0_differs_between_runs": [],
+ "noise_file": "scoreboard/noise/p1-place-v1.json",
+ "noise_floor": 0.005,
+ "generated_by": "scoreboard/tools/noise_place_p1.py",
+ "boards": {
+  "1-Wire-Wing-pcb_1-Wire_Wing": {
+   "T2": 0.902778,
+   "T2_by_run": [
+    0.895833,
+    0.916667,
+    0.895833
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "16x12-bits-I2C_I2C_Servo": {
+   "T2": 0.991071,
+   "T2_by_run": [
+    0.991071,
+    0.991071,
+    0.991071
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "74Logic_SA_ADC_SA-ADC": {
+   "T2": 0.796875,
+   "T2_by_run": [
+    0.794643,
+    0.799107,
+    0.796875
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "APC_AtariPunkConsole": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "AVR-ISP_level-shifter_AVR-ISP_level-shifter": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "Amiga-A1012-PCB_Amiga-A1012": {
+   "T2": 0.941581,
+   "T2_by_run": [
+    0.938144,
+    0.938144,
+    0.948454
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    1,
+    1,
+    1
+   ]
+  },
+  "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "AzizLight_AzizLight": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "Biscay_Blueeye_sipm-comp": {
+   "T2": 0.909688,
+   "T2_by_run": [
+    0.91133,
+    0.906404,
+    0.91133
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "HellScribe_HellScribe": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "IGN01A_IGN01A": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Open-Source-Power-Supply_PowerSupply_PCB": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V": {
+   "T2": 0.915254,
+   "T2_by_run": [
+    0.915254,
+    0.915254,
+    0.915254
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "PWRmeter_PWMeter": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Phased-Array-Microphone-using-FPGA_SateliteMicrophone": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "QRPCard_QRPCard": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "RX5808_diversityModule": {
+   "T2": 0.948454,
+   "T2_by_run": [
+    0.948454,
+    0.948454,
+    0.948454
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    6,
+    6,
+    6
+   ]
+  },
+  "SynthDrumTrigger_Synth_Drum_Trigger": {
+   "T2": 0.784314,
+   "T2_by_run": [
+    0.784314,
+    0.784314,
+    0.784314
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "WordClock_v2.0_WordClock_v2": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "a123-battery-integration_BCM": {
+   "T2": 0.987654,
+   "T2_by_run": [
+    0.987654,
+    0.987654,
+    0.987654
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "basic_esp_board_basic_esp_board": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "boards_shift-register-demo-v2": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "boatcontrol_NonLatchingNO30A": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "cat-trainer_teensy_base_pcb": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "kitspace_aquarius": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "kitspace_led_driver": {
+   "T2": 0.958333,
+   "T2_by_run": [
+    0.958333,
+    0.958333,
+    0.958333
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "led_array_atmega8_led_array": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "motor-3xdrv8833-hw_ver1": {
+   "T2": 0.923077,
+   "T2_by_run": [
+    0.923077,
+    0.923077,
+    0.923077
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "one-shift-register_one-shift-register": {
+   "T2": 0.646465,
+   "T2_by_run": [
+    0.666667,
+    0.636364,
+    0.636364
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "ozinverter_ozinverterkicad": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "rgb-led_rgb-led-v2": {
+   "T2": 0.938462,
+   "T2_by_run": [
+    0.938462,
+    0.938462,
+    0.938462
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "two-daisy-chained-shift-registers_two-shift-registers": {
+   "T2": 0.916667,
+   "T2_by_run": [
+    0.90625,
+    0.921875,
+    0.921875
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}
