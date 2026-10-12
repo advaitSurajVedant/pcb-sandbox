@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: a default-off fix version of the pinned router beside a pending main-tree series](plan_fix_version_on_frozen_line_beside_pending_series.md) — no-worse rule sized by where the callee starts; pin the series
 - [REVIEW of a screen word whose parts close a board only together](review_screen_word_parts_close_only_together.md) — flag = the screened combination; room vs each gain rule; script via Write
 - [PLAN after a MIXED table with a dominant "other" class](plan_split_other_class_by_board_and_code_cause.md) — split per board by type; rg the callee; screen in a copy
 - [REVIEW of a verdict whose word hangs on a rule reading left for me to overrule, beside a class table whose largest class my words missed](review_guard_reading_to_overrule_and_word_outside_my_list.md) — rule it now, 4 places; OTHER-DOMINANT word
