@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-11-builder-2qnw-01",
+  "role": "builder",
+  "task": "pcb-2qnw",
+  "hypothesis": "(measure, no line) joint-search-v2 as registered closes 3 or more of the 20 CORE open pool boards",
+  "commit": "86c20af",
+  "config": {"candidate": "joint-search@v2 (router/candidates/joint-search.json), budget_s 300, 4 boards per wave, taskset 8-15,24-31", "confirm": "returned placement of CLOSED boards routed with the pin, eval.e2e budget 300"},
+  "dataset": "runs/builder/pool-open-stage/boards.tsv (22 open boards: 20 CORE, 2 FLIP)",
+  "seeds": [0],
+  "budget": {"wall_s": 5400, "gpu_h": 0},
+  "used": {"wall_s": 2700, "gpu_h": 0},
+  "outputs": ["runs/builder/pool-search/README.md", "runs/builder/pool-search/table.tsv", "runs/builder/pool-search/summary.json", "scripts/pool_search.py", "tests/test_pool_search.py"],
+  "informational_metrics": {"word": "SEARCH-PARTLY", "n": 15, "core_closed": 1, "core_better": 6, "core_same": 8, "core_cut": 1, "flip_closed": 2, "confirmed": 3, "loaded_core": 4},
+  "status": "done"
+}
