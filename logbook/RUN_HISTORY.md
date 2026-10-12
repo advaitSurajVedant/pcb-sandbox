@@ -648,3 +648,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-10 10:53 | lead:REVIEW | ok | 51 | 46/46.4k (1.5M) | 6 | 0 | 2a8a692 | REVIEW for cycle 20261010-100243-c1 is done: no version was scored, no method line change… |
 | | logbook | | | | | | e4727a2 | run history and failures updated |
 
+near-cap builder 70
