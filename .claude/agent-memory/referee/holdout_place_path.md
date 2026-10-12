@@ -1,6 +1,6 @@
 ---
 name: holdout-place-path
-description: Hidden-test path for placement versions (h1, released; pcb-82go, pcb-z8hh): tool fixed by letter A, rehearsal with --boards PASSED and the gate 3 run for placement-v4 launched 2026-10-11 17:49:56 (answer open); the order of a launch step; the first plumbing's two blocks (board-count check, fixed sample); why convert() alone fails P0; how many boards the filters keep
+description: Hidden-test path for placement versions (h1, released; pcb-82go, pcb-z8hh closed): the gate 3 run for placement-v4 answered yes on 18 boards (2026-10-11); how an answer is recorded in a generated report; the order of a launch step; the first plumbing's two blocks (board-count check, fixed sample); why convert() alone fails P0; how many boards the filters keep
 metadata:
   type: project
 ---
@@ -13,6 +13,17 @@ comms/rfc/2026-10-11-holdout-place-path.md, name h1 beside e6 and p1, letters A/
 After an "accepted": step 1 = git apply the patch, eval tests and canaries in the main tree (the release commit);
 step 2 = the RELEASES line, then `tools/holdout plumbing` as a bare command. Check first that the patch still applies.
 
+- **STATE 2026-10-11 18:47: ANSWERED YES (18 boards), pcb-z8hh CLOSED.** The run launched 17:49:56 read running at
+  18:09:40 and finished at my 18:43 call (under 54 min for 209 screened, 18 kept; the estimate of about 9 kept was
+  low by half). The month stays 2 of 4. The record lives in the report's GENERATOR, not in a hand edit of the
+  report: scoreboard/tools/gain_place_e7.py HIDDEN_TEST (the three keys only) + HIDDEN_NOTE (run id, times, N,
+  releases, month count), then `uv run python scoreboard/tools/gain_place_e7.py` and a diff against a copy taken
+  before (1 md line, 5 json keys, no number). **Why:** a generated report loses a hand edit at the next
+  regeneration; v21's report had no generator, so a direct Edit was right there. **How to apply:** for the next
+  answer (joint-search-v2: gain_joint_search_v2_e7.py has its own HIDDEN string and swap line) copy the same three
+  edits and the two tests at the end of scoreboard/tests/test_place_e7.py; write the test first and see it fail on
+  the old report. Champions.json and gate 3 are the lead's PLAN; a promotion's own not-worse call on the same two
+  sides is an open question I put to the lead (handoff 2026-10-11-pcb-z8hh-answer.md).
 - **STATE 2026-10-11 17:50: the tool is fixed (letter A, 5a93736 = holdout.patched byte for byte), the rehearsal
   PASSED and the gate 3 run for placement-v4 is LAUNCHED** (pcb-z8hh; run id gate3-placement-v4-20261011-174956,
   17:49:56, 209 boards, need better, reference grid; the month at 2 of 4). Rehearsal = the request's verify command

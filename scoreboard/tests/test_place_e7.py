@@ -170,3 +170,26 @@ def test_published_gain_reports_carry_the_record_and_the_copied_rules(stem):
     assert rep["evaluator"] == "e7" and rep["task"] == "pcb-cead" and rep["checks_replaced"] == E7.CHECKS_REPLACED
     assert E7.rules_copied(ROOT / (stem + ".md"), ROOT / (stem[:-2] + "p1.md"))
     assert rep["e6_to_e7"]["differ_and_not_named_by_the_request"] == []
+
+
+def test_the_placement_v4_report_records_the_hidden_tests_answer_and_only_the_answer():
+    """pcb-z8hh: the record is the tool's three words; the count, run id and times stand in the note beside it."""
+    rep = json.loads((ROOT / (GP.E7_STEM + ".json")).read_text())
+    ht = rep["hidden_test"]
+    assert ht == GP.HIDDEN_TEST and set(ht) == {"decision", "need", "answer"}
+    assert ht == {"decision": "gate3-placement-v4", "need": "better", "answer": "yes"}
+    assert rep["hidden_test_note"] == GP.HIDDEN_NOTE and rep["hidden_test_task"] == "pcb-z8hh"
+    assert "gate3-placement-v4-20261011-174956" in rep["hidden_test_note"] and "2 of 4" in rep["hidden_test_note"]
+    assert "not decided here" in rep["gate3"] and rep["champions_json"].startswith("unchanged")
+    assert rep["task"] == "pcb-cead" and rep["line_gain"]["verdict"] == "yes"   # the verdict is the first task's
+    md = (ROOT / (GP.E7_STEM + ".md")).read_text()
+    assert md.count("hidden_test: " + json.dumps(ht) + "\n") == 1 and md.count(GP.HIDDEN_NOTE) == 1
+    assert "hidden_test: not asked" not in md
+
+
+def test_the_hidden_test_note_holds_no_score():
+    """Per-board results and means stay in the tool: the note may name counts, ids and times, never a T2 figure."""
+    import re
+    note = GP.HIDDEN_NOTE
+    assert not re.search(r"\d?\.\d{3,}", note) and "mean T2 0" not in note and "mean_t2" not in note
+    assert re.search(r"Boards in the verdict: \d+\.", note)

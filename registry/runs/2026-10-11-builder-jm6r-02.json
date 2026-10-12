@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-11-builder-jm6r-02",
+  "role": "builder",
+  "task": "pcb-jm6r",
+  "hypothesis": "(data step, no line) byte copies of the stored conversion output give place-v2's 36 board folders, pinned by hashes",
+  "commit": "0c8ccee",
+  "config": {"script": "scripts/place_v2_copy.py", "source": "runs/builder/pl", "witness": "runs/builder/place-v2-build/work"},
+  "dataset": "data/manifests/place-v2-candidates.json ids_B (36)",
+  "seeds": [],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 60, "gpu_h": 0},
+  "outputs": ["data/manifests/place-v2.json", "data/manifests/place-v2.SHA256SUMS", "tests/test_place_v2_files.py", "runs/builder/place-v2-build/README.md"],
+  "informational_metrics": {"word": "BUILT-36", "copies": 180, "equal": 108, "masked_equal": 44, "sorted_equal": 28, "differs": 0},
+  "status": "done"
+}
