@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-11-builder-vhyw-01",
+  "role": "builder",
+  "task": "pcb-vhyw",
+  "hypothesis": "(measure, no version) A: an early reading of the pin's route (u(t), t in 30..120 s) ranks I against S as the full route does on the 7 pool boards; B: a margin-8 placement (X) routes to fewer open connections than the search's icm4 pick (I): X-HOLDS on 4 or more of 7",
+  "commit": "495af85",
+  "config": {"router": "pinned (eval.e2e as pc2_confirm), budget_s 300, seed 0, 2 routes per side per board, 4 per wave, taskset 8-15,24-31", "X": "router.place.placer --spread 2 --ic-margin 8 --channel 1 --budget-s 300"},
+  "dataset": "7 BETTER pool boards of runs/builder/pool-confirm2/item0.json",
+  "seeds": [0],
+  "budget": {"wall_s": 5400, "gpu_h": 0},
+  "used": {"wall_s": 2700, "gpu_h": 0},
+  "outputs": ["runs/builder/margin8/README.md", "runs/builder/margin8/early.tsv", "runs/builder/margin8/table.tsv", "runs/builder/margin8/summary.json", "runs/builder/margin8/item0.json", "runs/builder/margin8/wordA.json", "runs/builder/margin8/item3.json", "scripts/m8_item0.py", "scripts/m8_lib.py", "scripts/m8_early.py", "scripts/m8_confirm.py", "tests/test_m8_lib.py"],
+  "informational_metrics": {"word_A": "EARLY-RANKS", "t_star_s": 120, "word_B": "NO-ROOM", "n": 7, "x_holds": 0, "x_reversed": 5, "overlap": 2, "sum_dT2_X_minus_I": -0.3365},
+  "status": "done"
+}
