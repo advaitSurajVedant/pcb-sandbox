@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-11-builder-jm6r-01",
+  "role": "builder",
+  "task": "pcb-jm6r",
+  "hypothesis": "the frozen place-v1 conversion (convert + finish) rebuilds the 36 rule-B boards of place-v2 byte for byte on a repeat",
+  "commit": "0fd37ff",
+  "config": {"script": "scripts/place_v2_build.py", "conversion": "eval/place_v1_make_input.py + eval/holdout_place.py finish()", "workers": 4},
+  "dataset": "data/manifests/place-v2-candidates.json (ids_B, 36)",
+  "seeds": [],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 90, "gpu_h": 0},
+  "outputs": ["runs/builder/place-v2-build/README.md", "runs/builder/place-v2-build/table.tsv", "scripts/place_v2_build.py"],
+  "informational_metrics": {"word": "NOT-BUILT", "converted": 36, "errors": 0, "repeat_equal_of_2": 0, "uuid_masked_equal_of_36": 22, "reordered_only_of_36": 13, "differs_of_36": 1},
+  "status": "done"
+}
