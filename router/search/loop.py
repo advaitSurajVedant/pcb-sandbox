@@ -9,6 +9,7 @@ Not the scorer. Place moves are off. Nothing under router/fr_keepout/ is edited.
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import shutil
 import subprocess
@@ -107,9 +108,58 @@ def rip_sets_per_item(val: dict, k: int) -> list[list[str]]:
     return [list(ns) for ns, _ in sorted(seen.items(), key=lambda kv: (len(kv[0]), kv[1], kv[0]))]
 
 
-def rip_sets(val: dict, k: int = 1) -> list[list[str]]:
+def zone_nets(tree, nets: dict[str, str]) -> set[str]:
+    return {nets.get(geom.uuid_of(z), "") for z in sexpr.children(tree, "zone")} - {""}
+
+
+def rule_one_sets(val: dict) -> tuple[list[list[str]], list[dict]]:
+    """--rip-rule one: per open connection, one set per corridor net = its own net(s) + that ONE net.
+    Corridor = box of the item's ends grown by CROSS_BOX_MM. Added nets with the fewest copper items first
+    (global order: fewest ripped items); a net with a zone, or with more copper items than a tenth of the board's
+    copper items, is never added (left out, with the reason, in the 2nd result). v1's base set last."""
+    tree, rep = val["tree"], val["report"]
+    nets = metrics.item_nets(tree)
+    cu = [(c, nets.get(geom.uuid_of(c), "")) for c in geom.copper(tree)]
+    per_net: dict[str, int] = {}
+    for _, n in cu:
+        if n:
+            per_net[n] = per_net.get(n, 0) + 1
+    zn, big = zone_nets(tree, nets), len(cu) / 10.0
+    seen: dict[tuple, int] = {}
+    left: list[dict] = []
+    for v in rep.get("unconnected_items") or []:
+        its = v.get("items") or []
+        own = sorted({nets.get(i.get("uuid"), "") for i in its} - {""})
+        pts = [(i["pos"]["x"], i["pos"]["y"]) for i in its if isinstance(i.get("pos"), dict)]
+        if not own or not pts:
+            continue
+        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+        b = (min(xs) - CROSS_BOX_MM, min(ys) - CROSS_BOX_MM, max(xs) + CROSS_BOX_MM, max(ys) + CROSS_BOX_MM)
+        corr = {n for c, n in cu if n and n not in own
+                and any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for x, y in geom.copper_points(c))}
+        out = {}
+        for n in sorted(corr):
+            if n in zn:
+                out[n] = "zone"
+            elif per_net.get(n, 0) > big:
+                out[n] = "size"
+            else:
+                ns = tuple(sorted(own + [n]))
+                seen.setdefault(ns, sum(per_net.get(m, 0) for m in ns))
+        left.append({"own": own, "left_out": out})
+    sets = [list(ns) for ns, _ in sorted(seen.items(), key=lambda kv: (len(kv[0]), kv[1], kv[0]))]
+    base = rip_sets(val, 1)[:1]  # v1's base set only
+    return sets + [b for b in base if b not in sets], left
+
+
+def rip_sets(val: dict, k: int = 1, rule: str | None = None) -> list[list[str]]:
     """Net sets, tried once each: the nets of the unconnected items; then those plus one crossing net, most
-    copper inside the unconnected items' boxes first. k > 1: rip_sets_per_item (corridor sets)."""
+    copper inside the unconnected items' boxes first. k > 1: rip_sets_per_item (corridor sets).
+    rule "one": rule_one_sets; rule "none": MAX_MOVES empty sets (the control: route move only)."""
+    if rule == "none":
+        return [[] for _ in range(MAX_MOVES)] if (val["report"].get("unconnected_items")) else []
+    if rule == "one":
+        return rule_one_sets(val)[0]
     if k > 1:
         return rip_sets_per_item(val, k)
     tree, rep = val["tree"], val["report"]
@@ -152,8 +202,11 @@ def rip(src: Path, dst: Path, netset: list[str], inp: Path) -> int:
     return before - len(tree)
 
 
-def search(inp, out, budget_s: float, seed: int = 0, rip_k: int = 1) -> dict:
+def search(inp, out, budget_s: float, seed: int = 0, rip_k: int = 1, state0: str | None = None,
+           state0_s: float = 0.0, rip_rule: str | None = None) -> dict:
     t0 = time.monotonic()
+    if state0:
+        t0 -= state0_s  # the pin's time was spent elsewhere; it counts against the budget
     inp, out = Path(inp).resolve(), Path(out).resolve()
     wd = out.parent / "js-work"
     if wd.exists():
@@ -162,9 +215,21 @@ def search(inp, out, budget_s: float, seed: int = 0, rip_k: int = 1) -> dict:
     log = out.with_name(out.stem + ".moves.jsonl")
     log.write_text("")
     s0 = wd / "s0" / "out.kicad_pcb"
-    p = subprocess.run([sys.executable, "-m", "router.fr_keepout", str(inp), str(s0), str(budget_s), str(seed)],
-                       capture_output=True, text=True)
     info: dict = {"router": "joint-search", "version": 1, "budget_s": budget_s, "seed": seed, "rip_k": rip_k, "moves": []}
+    if state0:
+        sp = Path(state0).resolve()
+        shutil.copyfile(sp, s0)
+        shutil.copytree(sp.parent / "fr-work", s0.parent / "fr-work")
+        for ext in (".kicad_pro", ".kicad_dru"):
+            if sp.with_suffix(ext).exists():
+                shutil.copyfile(sp.with_suffix(ext), s0.with_suffix(ext))
+        info.update(state0_sha256=hashlib.sha256(sp.read_bytes()).hexdigest(), rip_rule=rip_rule)
+        p = subprocess.CompletedProcess([], 0, "{}", "")
+    else:
+        p = subprocess.run([sys.executable, "-m", "router.fr_keepout", str(inp), str(s0), str(budget_s), str(seed)],
+                           capture_output=True, text=True)
+        if rip_rule:
+            info["rip_rule"] = rip_rule
     if p.returncode != 0 or not s0.exists():
         print(json.dumps({**info, "error": "state 0 failed", "stderr": p.stderr[-300:], "stdout": p.stdout[-300:]}))
         sys.exit(2)
@@ -172,7 +237,7 @@ def search(inp, out, budget_s: float, seed: int = 0, rip_k: int = 1) -> dict:
         info["state0"] = json.loads(p.stdout.strip().splitlines()[-1])
     except Exception:
         info["state0"] = {}
-    info["state0_s"] = round(time.monotonic() - t0, 1)
+    info["state0_s"] = state0_s if state0 else round(time.monotonic() - t0, 1)
     fw = wd / "s0" / "fr-work"
     base_b, in_b = fw / "board.kicad_pcb", fw / "input.kicad_pcb"
     end = t0 + budget_s - MARGIN_S
@@ -184,7 +249,10 @@ def search(inp, out, budget_s: float, seed: int = 0, rip_k: int = 1) -> dict:
         best_val = value(s0, inp, vwork, end)
         info["state0_value"] = {k: best_val[k] for k in ("shorts", "unconnected", "errors", "deleted", "rounds", "s")}
         est = max(VALUE_EST_S, 1.5 * best_val["s"])
-        sets = rip_sets(best_val, rip_k) if best_val["unconnected"] > 0 else []
+        if best_val["unconnected"] > 0 and rip_rule == "one":
+            sets, info["rip_left_out"] = rule_one_sets(best_val)
+        else:
+            sets = rip_sets(best_val, rip_k, rip_rule) if best_val["unconnected"] > 0 else []
         info["sets_planned"] = len(sets)
         for k, ns in enumerate(sets[:MAX_MOVES]):
             left = end - time.monotonic() - est
