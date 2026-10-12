@@ -105,3 +105,19 @@ def test_toy_free_taken_rules(tmp_path, have_kicad):
     rules.mkdir()
     # a pad of net B sits on the path in the router's input (and so in both boards): the path is not legal under its rules
     assert run_case(rules, board(extra_pads=[("Q3", 15, 10)]), board(extra_pads=[("Q3", 15, 10)], tracks=[seg(10, 10, 20, 10, 1)])) == "RULES"
+
+
+def test_tables_part_b_reads_part_b_rows_and_divides_by_35():
+    import corridor_tables as ct
+
+    conn = [{"part": "B", "board": "X", "class": "SAME-RULES"}, {"part": "B", "board": "X", "class": "SAME-RULES"},
+            {"part": "B", "board": "X", "class": "ZONE-NET"}, {"part": "B", "board": "Y", "class": "SAME-RULES"}]
+    totals = {"X": 10, "Y": 5}
+    rowsj = {"X": {"rows": [{"i": 0, "class": "FREE"}, {"i": 1, "class": "TAKEN"}]}, "Y": {"rows": [{"i": 0, "class": "TAKEN"}]}}
+    ids = {"b" + str(k) for k in range(33)} | {"X", "Y"}
+    assert len(ids) == 35
+    s = ct.build_b(conn, totals, rowsj, ids)
+    assert s["all"]["class_rows"] == {"FREE": 1, "TAKEN": 2}
+    assert abs(s["all"]["reach"]["TAKEN"] - (1 / 10 + 1 / 5) / 35) < 1e-4
+    assert s["other_classes_per_board"] == {"X": {"ZONE-NET": 1}}
+    assert s["word"] == "TAKEN"

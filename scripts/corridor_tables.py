@@ -3,6 +3,7 @@ Writes corridor.tsv, summary.json, README.md under runs/builder/corridor/. Infor
 import collections
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 OUT = Path("runs/builder/corridor")
@@ -15,6 +16,108 @@ def tsv(p):
     ls = Path(p).read_text().splitlines()
     h = ls[0].split("\t")
     return [dict(zip(h, ln.split("\t"))) for ln in ls[1:]]
+
+
+def build_b(conn, totals, rowsj, ids, big="pcbench__kitspace_120-channel-test-board".replace("pcbench__", "")):
+    """Part B tables from made-up or real inputs. conn: part-B conn.tsv rows (dicts); totals: {board: connections};
+    rowsj: {board: rows.json dict}; ids: the 35 place-v2 ids. Returns the summary dict (no file I/O)."""
+    allrows = collections.defaultdict(list)
+    for r in conn:
+        allrows[r["board"]].append(r)
+    cls_rows = []  # (board, class) per SAME-RULES row
+    other = collections.defaultdict(collections.Counter)  # conn.tsv-only classes per board
+    for b, rs in allrows.items():
+        for k, r in enumerate(rs):
+            if r["class"] != "SAME-RULES":
+                other[b][r["class"]] += 1
+    for b, d in rowsj.items():
+        for r in d["rows"]:
+            cls_rows.append((b, r["class"], allrows[b][r["i"]]))
+
+    def tally(skip):
+        rows = [x for x in cls_rows if x[0] != skip]
+        cnt = collections.Counter(x[1] for x in rows)
+        reach = collections.defaultdict(float)
+        per = collections.defaultdict(collections.Counter)
+        for b, c, _ in rows:
+            per[b][c] += 1
+        for b, cc in per.items():
+            if b in ids:
+                for c, k in cc.items():
+                    reach[c] += k / totals[b] / len(ids)
+        return {"rows": len(rows), "class_rows": dict(cnt), "reach": {c: round(v, 5) for c, v in reach.items()}}
+
+    full, noal = tally(None), tally(big)
+
+    def largest(t, c):
+        cr = t["class_rows"]
+        return bool(cr) and cr.get(c, 0) > max([v for k, v in cr.items() if k != c] or [0])
+
+    word = "NO CLUSTER"
+    for c in ("FREE", "TAKEN"):
+        if largest(full, c) and largest(noal, c):
+            word = c
+            break
+    o_reach = collections.defaultdict(float)
+    for b, cc in other.items():
+        if b in ids:
+            for c, k in cc.items():
+                o_reach[c] += k / totals[b] / len(ids)
+    other_tbl = {b: dict(cc) for b, cc in sorted(other.items())}
+    near = {}
+    for b, rs in allrows.items():
+        if 1 <= len(rs) <= 6:
+            ov = {r["i"]: r["class"] for r in rowsj.get(b, {"rows": []})["rows"]}
+            near[b] = [ov.get(k, r["class"]) for k, r in enumerate(rs)]
+    return {"word": word, "all": full, "without_big": noal, "other_classes_per_board": other_tbl,
+            "other_reach": {c: round(v, 5) for c, v in o_reach.items()}, "one_from_complete": near,
+            "in_place_v2": sorted(b for b in allrows if b in ids)}
+
+
+def main_b():
+    conn = [r for r in tsv(SRC / "conn.tsv") if r["part"] == "B"]
+    totals = {r["board"]: int(r["connections"]) for r in tsv(SRC / "boards.tsv") if r["part"] == "B"}
+    ids = set(json.loads(Path("eval/suites/place-v2.json").read_text())["ids"])
+    rowsj = {}
+    for b in sorted({r["board"] for r in conn if r["class"] == "SAME-RULES"}):
+        f = OUT / b / "rows.json"
+        if f.exists():
+            rowsj[b] = json.loads(f.read_text())
+    s = build_b(conn, totals, rowsj, ids)
+    line = (f"{s['word']}; reach FREE {s['all']['reach'].get('FREE', 0)} / TAKEN {s['all']['reach'].get('TAKEN', 0)} "
+            f"against .01 on place-v2 (human placement, run r1, informational)")
+    s["word_line"] = line
+    s["boards_read"] = {b: d.get("item0_c") for b, d in rowsj.items()}
+    s["script_hashes"] = {p: subprocess.run(["git", "hash-object", p], capture_output=True, text=True).stdout.strip()
+                          for p in ("scripts/corridor_overlay.py", "scripts/corridor_pcbnew.py")}
+    (OUT / "summary_b.json").write_text(json.dumps(s, indent=1))
+    hdr = ["part", "board", "run", "net", "pad_a", "pad_b", "class", "blocker_nets", "blocker_items", "path_len_mm", "path_vias"]
+    allrows = collections.defaultdict(list)
+    for r in conn:
+        allrows[r["board"]].append(r)
+    out = [hdr]
+    for b, d in rowsj.items():
+        for r in d["rows"]:
+            c = allrows[b][r["i"]]
+            out.append(["B", b, d["run"], c["net"], c["pad_a"], c["pad_b"], r["class"], ";".join(r.get("blocker_nets") or []),
+                        str(len(r.get("blocker_items") or [])), str(r.get("path_len", "")), str(r.get("path_vias", ""))])
+    (OUT / "corridor_b.tsv").write_text("\n".join("\t".join(r) for r in out) + "\n")
+    near = "; ".join(f"{b.split('_')[0]}: {','.join(v)}" for b, v in s["one_from_complete"].items())
+    md = [line, "", "Informational; nothing routed; part B = the 12 place-v2 pool boards' human placement on the pin's final board (r1).",
+          f"all: {s['all']['rows']} SAME-RULES rows {s['all']['class_rows']}; reach {s['all']['reach']}",
+          f"without kitspace_120-channel-test-board: {s['without_big']['rows']} rows {s['without_big']['class_rows']}; "
+          f"reach {s['without_big']['reach']}",
+          f"not SAME-RULES (conn.tsv only), reach {s['other_reach']}: {s['other_classes_per_board']}",
+          f"one connection from complete (1 to 6 open rows, class per row): {near}",
+          "Reach = sum over place-v2 boards of rows / board's connections (boards.tsv, part B) / 35; bikedar has rows, no reach.",
+          "Word rule fixed before data: class is the strictly largest SAME-RULES class in both counts.",
+          "LIMITS: one route (r1) of the human placement, not placement-v4's or the search's.",
+          "The human placement fails P0 under the scorer on 9 of 16 router-bound boards (void rows there).",
+          "A FREE row says the human's path fits on the pin's final board, not that a router finds it.",
+          "Pool tables' connections differ from boards.tsv on some boards (LED_port-status 136 vs 40): boards.tsv used."]
+    (OUT / "README_b.md").write_text("\n".join(md) + "\n")
+    print(line)
+    print(json.dumps({"all": s["all"], "wo": s["without_big"], "other": s["other_reach"]})[:700])
 
 
 def main():
@@ -106,4 +209,8 @@ def main():
     print(json.dumps({"with": full, "without": noal, "hist": dict(hist)})[:900])
 
 
-main()
+if __name__ == "__main__":
+    if "--part" in sys.argv and sys.argv[sys.argv.index("--part") + 1] == "B":
+        main_b()
+    else:
+        main()
