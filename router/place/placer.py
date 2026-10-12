@@ -38,6 +38,7 @@ BIG_NET = 40  # nets with more pads than this do not pull (power rails)
 CH_PER_PIN = 0.03  # v3 routing channel: each side of a free part's box grows by CH_PER_PIN * pads (signal pads), at most CH_MAX
 CH_MAX = 0.5
 EPS = 1e-9
+MAX_NL = 16  # netless-contact rects per part, rotation and layer group (merged beyond this: conservative)
 
 
 class NoRoom(RuntimeError):
@@ -120,6 +121,7 @@ class Problem:
         self.mg = []  # per free part: margin of its box (mm); the box plus mg stays legal by construction
         self.big, self.wt = [], []  # pcb-bsz: part has more than 8 signal pads; per-part net weights (T4)
         self.edge_band, self.anchor_w = edge_band, anchor_w
+        self.nl = "nlb" in dump  # v6: the dump carries netless copper items
         self.edge_clr = edge_clr  # v5: copper-to-edge clearance (mm) a free part's pads keep from the outline; 0 = off
         npins = []
         for p in self.free:
@@ -219,6 +221,8 @@ class Placer:
             np.cumsum(np.cumsum(PB, axis=0, dtype=np.int32), axis=1, out=self.ecS[1:, 1:])
             self.ec_rects = []
         self.edge_fb = {}  # part index -> True when its last placement ignored the edge clearance (no room)
+        self.nl_on = bool(prob.nl)
+        self.nl_fb = {}  # part index -> True when its last placement ignored netless copper (no room)
         self.occ = [np.zeros((self.H, self.W), dtype=np.int16) for _ in range(2)]
         n = len(prob.free)
         self.pos = [None] * n  # (rot, i, j)
@@ -269,6 +273,67 @@ class Placer:
                                  for a in range(0, len(rects), k)]
                     erow.append(rects)
                 self.ec_rects.append(erow)
+        if self.nl_on:
+            self._init_nl(prob, g)
+
+    def _init_nl(self, prob, g):
+        """v6: netless copper contact. Pads of a free part keep off netless copper-layer items (the board's, fixed parts',
+        placed free parts'), and a free part's own netless items keep off every other part's pad copper. All rects are
+        grown by half the clearance on both sides, snapped outward to cells, so cells that do not overlap mean >= clearance."""
+        ox, oy, H, W = self.ox, self.oy, self.H, self.W
+        nlst = [np.zeros((H, W), dtype=bool), np.zeros((H, W), dtype=bool)]  # netless copper by layer (static)
+        fpad = [np.zeros((H, W), dtype=bool), np.zeros((H, W), dtype=bool)]  # fixed parts' pad copper by layer
+        for s_, x0, y0, x1, y1 in prob.dump["nlb"]:
+            a0, b0, a1, b1 = _cells((x0, y0, x1, y1), ox, oy, g, H, W)
+            nlst[s_][b0:b1, a0:a1] = True
+        for p in prob.fixed:
+            for s_, x0, y0, x1, y1 in p.get("nlc", []):
+                a0, b0, a1, b1 = _cells((x0, y0, x1, y1), ox, oy, g, H, W)
+                nlst[s_][b0:b1, a0:a1] = True
+            for x0, y0, x1, y1, m_ in p.get("cu2", []):
+                a0, b0, a1, b1 = _cells((x0, y0, x1, y1), ox, oy, g, H, W)
+                for s_ in (0, 1):
+                    if m_ >> s_ & 1:
+                        fpad[s_][b0:b1, a0:a1] = True
+        # relative rects per free part and rotation, in cells from the part's corner (may lie outside its box)
+        self.pr, self.ir = [], []
+        ext = 0
+
+        def rel(t, bx, m):
+            return (int(math.floor((m + t[0] - bx[0]) / g + EPS)), int(math.floor((m + t[1] - bx[1]) / g + EPS)),
+                    int(math.ceil((m + t[2] - bx[0]) / g - EPS)), int(math.ceil((m + t[3] - bx[1]) / g - EPS)))
+
+        def merged(rs):
+            rs = sorted(set(rs))
+            if len(rs) > MAX_NL:
+                k = int(math.ceil(len(rs) / MAX_NL))
+                rs = [(min(q[0] for q in rs[a:a + k]), min(q[1] for q in rs[a:a + k]),
+                       max(q[2] for q in rs[a:a + k]), max(q[3] for q in rs[a:a + k])) for a in range(0, len(rs), k)]
+            return rs
+        for q, p in enumerate(prob.free):
+            m = prob.mg[q]
+            prow, irow = [], []
+            for r, v in enumerate(p["var"]):
+                bx = v["box"]
+                wc, hc = self.hw[q][r]
+                pl_, il_ = [], []
+                for m_ in (1, 2, 3):
+                    for t in merged([rel(t, bx, m) for t in v.get("cu2", []) if t[4] == m_]):
+                        pl_.append(t + (m_,))
+                for s_ in (0, 1):
+                    for t in merged([rel(t[1:], bx, m) for t in v.get("nlc", []) if t[0] == s_]):
+                        il_.append(t + (s_,))
+                for t in pl_ + il_:
+                    ext = max(ext, -t[0], -t[1], t[2] - wc, t[3] - hc)
+                prow.append(pl_)
+                irow.append(il_)
+            self.pr.append(prow)
+            self.ir.append(irow)
+        self.nlP = P = ext + 2
+        self.nlst = [np.pad(a, P) for a in nlst]
+        self.fpad = [np.pad(a, P) for a in fpad]
+        self.pocc = [np.zeros((H + 2 * P, W + 2 * P), dtype=np.int16) for _ in range(2)]  # placed free parts' pads
+        self.iocc = [np.zeros((H + 2 * P, W + 2 * P), dtype=np.int16) for _ in range(2)]  # placed free parts' items
 
     # pin coordinate of part k at (rot,i,j): corner + offset
     def corner(self, i, j):
@@ -302,6 +367,14 @@ class Placer:
         self.occ[side][j:j + h, i:i + w] += sign
         for a0, b0, a1, b1 in self.th[k][r]:  # a hole pad has copper on the other side too
             self.occ[1 - side][j + b0:j + b1, i + a0:i + a1] += sign
+        if self.nl_on:
+            P = self.nlP
+            for a0, b0, a1, b1, m_ in self.pr[k][r]:
+                for s_ in (0, 1):
+                    if m_ >> s_ & 1:
+                        self.pocc[s_][P + j + b0:P + j + b1, P + i + a0:P + i + a1] += sign
+            for a0, b0, a1, b1, s_ in self.ir[k][r]:
+                self.iocc[s_][P + j + b0:P + j + b1, P + i + a0:P + i + a1] += sign
 
     def best(self, k, nb):
         for edge in ((True, False) if self.ec_rects is not None else (False,)):
@@ -317,7 +390,68 @@ class Placer:
                 return r
         return None
 
-    def _best(self, k, nb, band, edge=False):
+    def best_strict(self, k, nb):
+        """v6: best cell of part k that keeps off netless copper (cell-conservative); None when there is none."""
+        if self.bands and self.p.big[k]:
+            for m in self.bands:
+                r = self._best(k, nb, m, False, True)
+                if r is not None:
+                    return r
+        return self._best(k, nb, None, False, True)
+
+    def _contacts(self):
+        """v6: free parts in exact contact (grown rects overlap) with netless copper or with a pad they must not touch."""
+        st_items = [(t[1], t[2], t[3], t[4], t[0]) for t in self.p.dump["nlb"]]
+        st_pads = []
+        for p in self.p.fixed:
+            st_items += [(t[1], t[2], t[3], t[4], t[0]) for t in p.get("nlc", [])]
+            st_pads += [tuple(t) for t in p.get("cu2", [])]
+        pads, items = [], []
+        for k, p in enumerate(self.p.free):
+            r, i, j = self.pos[k]
+            cx, cy = self.corner(i, j)
+            v = p["var"][r]
+            ox_, oy_ = cx + self.p.mg[k] - v["box"][0], cy + self.p.mg[k] - v["box"][1]
+            pads.append([(ox_ + t[0], oy_ + t[1], ox_ + t[2], oy_ + t[3], t[4]) for t in v.get("cu2", [])])
+            items.append([(ox_ + t[1], oy_ + t[2], ox_ + t[3], oy_ + t[4], t[0]) for t in v.get("nlc", [])])
+
+        def hit(a, b, side_item, mask_pad):
+            return (a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3] and (mask_pad >> side_item) & 1)
+        bad = set()
+        for k in range(len(pads)):
+            if any(hit(t, it, it[4], t[4]) for t in pads[k] for it in st_items):
+                bad.add(k)
+            if any(hit(t, it, it[4], t[4]) for it in items[k] for t in st_pads):
+                bad.add(k)
+        for k in range(len(pads)):
+            if not items[k]:
+                continue
+            for l in range(len(pads)):
+                if l != k and any(hit(t, it, it[4], t[4]) for it in items[k] for t in pads[l]):
+                    bad.update((k, l))
+        return bad
+
+    def repair(self, rounds=3):
+        """v6: from the v4 placement, re-place only the parts in contact, each at its best cell that keeps off netless
+        copper (others stay). Returns (parts in contact before, parts still in contact after)."""
+        bad = self._contacts()
+        n0 = len(bad)
+        for _ in range(rounds):
+            if not bad or time.time() > self.deadline:
+                break
+            for k in sorted(bad):
+                if k not in self._contacts():
+                    continue
+                old = self.pos[k]
+                self._add(k, old, -1)
+                r = self.best_strict(k, self._net_boxes(k))
+                new = (r[1], r[2], r[3]) if r else old
+                self.pos[k] = new
+                self._add(k, new, 1)
+            bad = self._contacts()
+        return n0, len(bad)
+
+    def _best(self, k, nb, band, edge=False, nl=False):
         """Best feasible (cost, rot, i, j) for part k given the current occupancy; None if no feasible cell."""
         side = self.p.free[k]["side"]
         blk = (self.occ[side] > 0) | self.static[side]
@@ -328,6 +462,12 @@ class Placer:
         blo = (self.occ[1 - side] > 0) | self.solid[1 - side]
         So = np.zeros((self.H + 1, self.W + 1), dtype=np.int32)
         np.cumsum(np.cumsum(blo, axis=0, dtype=np.int32), axis=1, out=So[1:, 1:])
+        if nl:  # v6: integral images of what a pad must not touch (netless copper) and what an item must not touch (pads)
+            Pn = self.nlP
+            bn = [np.zeros((self.H + 2 * Pn + 1, self.W + 2 * Pn + 1), dtype=np.int32) for _ in range(4)]
+            for s_ in (0, 1):
+                np.cumsum(np.cumsum(self.nlst[s_] | (self.iocc[s_] > 0), axis=0, dtype=np.int32), axis=1, out=bn[s_][1:, 1:])
+                np.cumsum(np.cumsum(self.fpad[s_] | (self.pocc[s_] > 0), axis=0, dtype=np.int32), axis=1, out=bn[2 + s_][1:, 1:])
         res = None
         ax, ay = self.p.anchor
         for r in range(4):
@@ -350,6 +490,20 @@ class Placer:
                     c3 = (S2[P + b1:P + b1 + nj, P + a1:P + a1 + ni] - S2[P + b0:P + b0 + nj, P + a1:P + a1 + ni]
                           - S2[P + b1:P + b1 + nj, P + a0:P + a0 + ni] + S2[P + b0:P + b0 + nj, P + a0:P + a0 + ni])
                     feas &= c3 == 0
+            if nl and feas.any():
+                for a0, b0, a1, b1, m_ in self.pr[k][r]:  # own pads off netless copper
+                    for s_ in (0, 1):
+                        if m_ >> s_ & 1 and feas.any():
+                            S3 = bn[s_]
+                            c4 = (S3[Pn + b1:Pn + b1 + nj, Pn + a1:Pn + a1 + ni] - S3[Pn + b0:Pn + b0 + nj, Pn + a1:Pn + a1 + ni]
+                                  - S3[Pn + b1:Pn + b1 + nj, Pn + a0:Pn + a0 + ni] + S3[Pn + b0:Pn + b0 + nj, Pn + a0:Pn + a0 + ni])
+                            feas &= c4 == 0
+                for a0, b0, a1, b1, s_ in self.ir[k][r]:  # own netless items off every pad
+                    if feas.any():
+                        S3 = bn[2 + s_]
+                        c4 = (S3[Pn + b1:Pn + b1 + nj, Pn + a1:Pn + a1 + ni] - S3[Pn + b0:Pn + b0 + nj, Pn + a1:Pn + a1 + ni]
+                              - S3[Pn + b1:Pn + b1 + nj, Pn + a0:Pn + a0 + ni] + S3[Pn + b0:Pn + b0 + nj, Pn + a0:Pn + a0 + ni])
+                        feas &= c4 == 0
             if not feas.any():
                 continue
             X = self.ox + np.arange(ni) * self.g
@@ -463,34 +617,35 @@ def result_hpwl(prob: Problem, pos, pl: Placer) -> float:
 
 def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0, channel: float = 0.0,
           spread: float = 0.0, ic_margin: float = 0.0, edge_band: float = 0.0, pair_w: float = 1.0,
-          anchor_w: float = 1e-3, sweeps_max: int = 8, copper_edge: bool = False) -> dict:
+          anchor_w: float = 1e-3, sweeps_max: int = 8, copper_edge: bool = False,
+          copper_contact: bool = False) -> dict:
     """copper_edge (v5): free parts' pads keep the board's copper-to-edge clearance from the outline; a part with no
     such cell is placed as v4 would and counted (summary edge_fallback). Off = placement-v4's code path exactly."""
     t0 = time.time()
     if copper_edge:
         try:
             s = _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w,
-                       anchor_w, sweeps_max, True)
+                       anchor_w, sweeps_max, True, copper_contact)
             return s
         except NoRoom:  # no legal placement with the clearance on any rung: v4's behaviour
             left = budget_s - (time.time() - t0)
             if left < 5:
                 raise
             s = _place(input_pcb, fixed_json, out_pcb, left, channel, spread, ic_margin, edge_band, pair_w,
-                       anchor_w, sweeps_max, False)
+                       anchor_w, sweeps_max, False, copper_contact)
             s["edge_clr"] = 0.0
             s["edge_fallback"] = "all"
             return s
     return _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w,
-                  anchor_w, sweeps_max, False)
+                  anchor_w, sweeps_max, False, copper_contact)
 
 
 def _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w, anchor_w,
-           sweeps_max, copper_edge) -> dict:
+           sweeps_max, copper_edge, copper_contact=False) -> dict:
     t0 = time.time()
     deadline = t0 + budget_s
     summary = {"ok": False, "input": str(input_pcb)}
-    dump = pcb_ops.dump(input_pcb, fixed_json)
+    dump = pcb_ops.dump(input_pcb, fixed_json, netless=copper_contact)
     ecl = float(dump.get("edge_clr", 0.0)) if copper_edge else 0.0
     prob = Problem(dump, 0.0, 0.0, edge_band, pair_w, anchor_w, ecl)
     summary["free"] = len(prob.free)
@@ -548,6 +703,7 @@ def _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin,
         raise NoRoom(json.dumps(summary))
     hp0 = pl.hpwl()
     sweeps = pl.refine(sweeps_max)
+    contact = pl.repair() if copper_contact and pl.nl_on else None  # v6: only parts in contact move
     plan = pl.plan()
     Path(out_pcb).parent.mkdir(parents=True, exist_ok=True)
     pcb_ops.write(input_pcb, out_pcb, plan)
@@ -556,6 +712,8 @@ def _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin,
         shutil.copyfile(src_pro, Path(out_pcb).with_suffix(".kicad_pro"))
     summary.update(ok=True, grid=g, channel=used, sweeps=sweeps, hpwl_construct=round(hp0, 1), hpwl=round(pl.hpwl(), 1),
                    seconds=round(time.time() - t0, 1))
+    if copper_contact:
+        summary.update(contact_parts=contact[0] if contact else 0, contact_fallback=contact[1] if contact else 0)
     if copper_edge:
         summary.update(edge_clr=ecl, edge_fallback=sum(1 for v in pl.edge_fb.values() if v))
     return summary
@@ -575,10 +733,11 @@ def main(argv=None) -> int:
     ap.add_argument("--anchor-w", type=float, default=1e-3, help="pcb-bsz: weight of the pull to the centroid of the fixed pins (tie-break)")
     ap.add_argument("--sweeps", type=int, default=8, help="pcb-bsz: refinement sweep cap (0 = constructive placement only)")
     ap.add_argument("--copper-edge", action="store_true", help="v5: free parts' pads keep the board's copper-to-edge clearance from the outline (a part with no such cell is placed as v4 and counted); off = v4")
+    ap.add_argument("--copper-contact", action="store_true", help="v6: free parts' pads keep off netless copper-layer items (other parts', board text/graphics) and their own netless items keep off other parts' pads; a part with no such cell is placed as v4 and counted (contact_fallback); off = v4")
     a = ap.parse_args(argv)
     try:
         s = place(a.input, a.fixed, a.out, a.budget_s, a.channel, a.spread, a.ic_margin, a.edge_band, a.pair_w,
-                  a.anchor_w, a.sweeps, a.copper_edge)
+                  a.anchor_w, a.sweeps, a.copper_edge, a.copper_contact)
     except NoRoom as e:
         msg = str(e)
         try:
