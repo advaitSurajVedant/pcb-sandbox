@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a routed trial with two fixed words beside a section 6 reading from stored rows](review_trial_words_load_burst_and_section6_recount.md) — a load burst inside a wave (load.tsv against wave windows); a count lives in two ledger cells
 - [PLAN: a block I tied to a bar 3 Referee steps away, opened as a departure; early-reading dry run](plan_block_before_bar_and_early_reading_dry_run.md) — freerouting.log pass lines = time series; look.py checks defined, not the outcome
 - [REVIEW of an apply step of a checked patch beside a fresh-route confirm](review_apply_step_and_confirm_word.md) — patch-id + bytes in one check.py; a confirm word is not room for the next version; apply.py asserts STATUS bytes
 - [PLAN: a class from one route sample, fresh routes of both sides; spec fields checked before create; Risks cut by anchors](plan_fresh_route_confirm_and_risks_cut.md) — HOLDS chance 1 in 6
