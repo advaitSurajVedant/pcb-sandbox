@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN resumed after a usage-limit cut; new bead's id taken from a regex on bd create --json](plan_resume_after_cutoff_and_bead_id_from_json.md) — parse the id field, assert the title; id file vs bd ready vs STATUS
 - [PLAN with nothing changed: builder routes, then the Referee launches, same cycle](plan_nothing_changed_builder_routes_before_launch.md) — run ended after my PLAN: notes only; spare budget = STATUS cut by rule
 - [PLAN: a default-off fix version of the pinned router beside a pending main-tree series](plan_fix_version_on_frozen_line_beside_pending_series.md) — no-worse rule sized by where the callee starts; pin the series
 - [REVIEW of a screen word whose parts close a board only together](review_screen_word_parts_close_only_together.md) — flag = the screened combination; room vs each gain rule; script via Write
