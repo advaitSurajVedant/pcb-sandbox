@@ -210,7 +210,11 @@ def test_published_noise_file_recomputes():
     assert abs(_se(boards, 35) - g["se_diff"]) < 2e-6
     assert abs(max(2.5 * _se(boards, 35), 0.005) - g["noise_floor"]) < 5e-6
     assert noise["floors"]["champion_grid"] == g["noise_floor"]
-    assert noise["line_best"] is None and "absent" in noise["line_best_note"]
+    if noise["floors"]["line_best"] is None:   # before a version's verdict on place-v2
+        assert noise["line_best"] is None and "absent" in noise["line_best_note"]
+    else:   # since pcb-jy5i step 4 these keys are gain_place_v2_e7.py's (tests in test_gain_place_v2_e7.py)
+        assert noise["line_best"]["generated_by"] == "scoreboard/tools/gain_place_v2_e7.py"
+        assert "gain_place_v2_e7.py" in noise["line_best_note"]
     assert sorted(g["noisy_boards"]) == sorted(b for b, d in boards.items() if d["noisy"])
     assert [r["id"] for r in noise["runs"]] == M.GRID_RUNS
     assert [r["mean_T2"] for r in noise["runs"]] == g["run_means_T2"] == [0.598157, 0.597604, 0.599623]

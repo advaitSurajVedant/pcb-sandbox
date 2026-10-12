@@ -2124,12 +2124,1796 @@
    ]
   ]
  },
- "line_best": null,
- "line_best_note": "absent: place-v2 has no Referee runs of a placement or search version yet, so no second floor stands beside the grid's",
+ "line_best": {
+  "label": "placement-v4: the placement line's best on place-v2, NOT the champion. The Gain rules use the champion's floor (floors.champion_grid).",
+  "version": "placement@v4",
+  "placer_commit": "c28ee7c",
+  "generated_by": "scoreboard/tools/gain_place_v2_e7.py",
+  "task": "pcb-jy5i",
+  "runs": [
+   {
+    "id": "placement-v4-place-v2-e7-r1",
+    "rows_sha256": "7235a47ceae8e23ff51328fcfaeef8bef293595e7d335483e1b7bf06b0ce404c",
+    "mean_T2": 0.917742,
+    "P0_pass": 35,
+    "clean": 16,
+    "run_report": "scoreboard/reports/2026-10-12-placement-v4-place-v2-e7-run1.json"
+   },
+   {
+    "id": "placement-v4-place-v2-e7-r2",
+    "rows_sha256": "017729c4f9eda4f878c19c97382360d64eed59b7dd63c677485f4774887d84fb",
+    "mean_T2": 0.917593,
+    "P0_pass": 35,
+    "clean": 15,
+    "run_report": "scoreboard/reports/2026-10-12-placement-v4-place-v2-e7-run2.json"
+   },
+   {
+    "id": "placement-v4-place-v2-e7-r3",
+    "rows_sha256": "e5b33290839ccc208af498f4e390aa89a3e9f1c71a70cb4608091b2047ac7db2",
+    "mean_T2": 0.918641,
+    "P0_pass": 35,
+    "clean": 14,
+    "run_report": "scoreboard/reports/2026-10-12-placement-v4-place-v2-e7-run3.json"
+   }
+  ],
+  "groups": {
+   "real": {
+    "n_boards": 35,
+    "n_boards_spread_unknown": 0,
+    "noisy_boards": [
+     "FlashProgrammer_flash_programmer",
+     "LiPoSensor_lipo_sensor",
+     "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+     "OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+     "TMC261-stepstick_TMC261-stepstick-v1.1",
+     "ThinkerShield_ThinkerShield",
+     "VariableGainAmplifier_AnalogFrontEnd",
+     "bee-light-measurement-matrix_bee-light-measurement-matrix",
+     "bobc_matrix_clock",
+     "kitspace_120-channel-test-board",
+     "kitspace_Driverino-Shield",
+     "rgb-strip-controller__autosave-rgb-strip"
+    ],
+    "clean_flip_boards": [
+     "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+     "bee-light-measurement-matrix_bee-light-measurement-matrix"
+    ],
+    "censored_boards": [],
+    "run_means_T2": [
+     0.917742,
+     0.917593,
+     0.918641
+    ],
+    "run_clean_counts": [
+     16,
+     15,
+     14
+    ],
+    "run_means_over_boards": 35,
+    "mean_T2_all_runs": 0.917992,
+    "se_diff": 0.001814,
+    "se_diff_run_means": 0.000802,
+    "noise_floor": 0.005,
+    "informational_se_one_run_vs_mean_of_runs": 0.001481,
+    "informational_se_diff_if_top_board_had_no_spread": 0.001433,
+    "max_board_spread": 0.027523,
+    "top_variance_boards": [
+     {
+      "board": "VariableGainAmplifier_AnalogFrontEnd",
+      "spread": 0.027523,
+      "share_of_variance": 0.375938
+     },
+     {
+      "board": "kitspace_120-channel-test-board",
+      "spread": 0.021251,
+      "share_of_variance": 0.224122
+     },
+     {
+      "board": "ThinkerShield_ThinkerShield",
+      "spread": 0.015396,
+      "share_of_variance": 0.117636
+     },
+     {
+      "board": "rgb-strip-controller__autosave-rgb-strip",
+      "spread": 0.014804,
+      "share_of_variance": 0.108761
+     },
+     {
+      "board": "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+      "spread": 0.008617,
+      "share_of_variance": 0.036851
+     }
+    ]
+   }
+  },
+  "boards": {
+   "DasBlinkinput_Das_Blinkinput": {
+    "T2_by_run": [
+     0.972222,
+     0.972222,
+     0.972222
+    ],
+    "T2_mean": 0.972222,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     77.781,
+     92.813,
+     81.379
+    ],
+    "load1_by_run": [
+     2.5,
+     2.55,
+     2.81
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "ESP07-Breakout_ESP07-Breakout": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     39.791,
+     38.338,
+     39.856
+    ],
+    "load1_by_run": [
+     2.88,
+     3.09,
+     2.82
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "FlashProgrammer_flash_programmer": {
+    "T2_by_run": [
+     0.957447,
+     0.943262,
+     0.943262
+    ],
+    "T2_mean": 0.947991,
+    "T2_spread": 0.008189,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": true,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     247.897,
+     263.021,
+     250.257
+    ],
+    "load1_by_run": [
+     1.51,
+     1.31,
+     1.33
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "LED_port-status_LED_port-status": {
+    "T2_by_run": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "T2_mean": 0.6,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     16,
+     16,
+     16
+    ],
+    "router_wall_s_by_run": [
+     49.958,
+     49.718,
+     49.463
+    ],
+    "load1_by_run": [
+     2.72,
+     3.24,
+     3.95
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "LiPoSensor_lipo_sensor": {
+    "T2_by_run": [
+     0.902778,
+     0.888889,
+     0.888889
+    ],
+    "T2_mean": 0.893519,
+    "T2_spread": 0.008019,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": true,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     2,
+     2,
+     2
+    ],
+    "router_wall_s_by_run": [
+     70.107,
+     55.931,
+     53.838
+    ],
+    "load1_by_run": [
+     2.57,
+     3.32,
+     3.71
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     0.985075
+    ],
+    "T2_mean": 0.995025,
+    "T2_spread": 0.008617,
+    "clean_by_run": [
+     true,
+     true,
+     false
+    ],
+    "clean_flips": true,
+    "noisy": true,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     94.124,
+     91.532,
+     102.765
+    ],
+    "load1_by_run": [
+     2.38,
+     2.71,
+     2.75
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "NRC2016_z80": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     61.649,
+     63.703,
+     61.711
+    ],
+    "load1_by_run": [
+     3.01,
+     3.15,
+     4.02
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "NavigationThing_NavigationThing": {
+    "T2_by_run": [
+     0.955556,
+     0.955556,
+     0.955556
+    ],
+    "T2_mean": 0.955556,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     1,
+     1,
+     1
+    ],
+    "T3_by_run": [
+     6,
+     6,
+     6
+    ],
+    "router_wall_s_by_run": [
+     51.541,
+     53.683,
+     55.762
+    ],
+    "load1_by_run": [
+     3.19,
+     3.54,
+     3.41
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "NiMH-Charger_NiMH_Charger": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     23.562,
+     23.974,
+     22.723
+    ],
+    "load1_by_run": [
+     2.99,
+     3.85,
+     3.37
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "T2_by_run": [
+     0.908377,
+     0.910995,
+     0.91623
+    ],
+    "T2_mean": 0.911867,
+    "T2_spread": 0.003999,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": true,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     260.277,
+     260.294,
+     260.277
+    ],
+    "load1_by_run": [
+     1.35,
+     1.27,
+     1.24
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "PCB_small_halogen_replacement": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     20.144,
+     19.641,
+     19.53
+    ],
+    "load1_by_run": [
+     3.55,
+     3.34,
+     3.1
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "Photodiode_dethead": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     8.001,
+     7.508,
+     8.06
+    ],
+    "load1_by_run": [
+     3.27,
+     3.38,
+     3.33
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "Prototyping_Workshop_Prototyping_PCB": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     29.571,
+     29.637,
+     42.871
+    ],
+    "load1_by_run": [
+     2.14,
+     3.19,
+     2.06
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "S4A-Mini-board_s4a-mini-board": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     8.733,
+     8.779,
+     8.684
+    ],
+    "load1_by_run": [
+     2.02,
+     2.54,
+     1.79
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "TMC261-stepstick_TMC261-stepstick-v1.1": {
+    "T2_by_run": [
+     0.747934,
+     0.760331,
+     0.760331
+    ],
+    "T2_mean": 0.756198,
+    "T2_spread": 0.007157,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": true,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     262.742,
+     263.53,
+     264.17
+    ],
+    "load1_by_run": [
+     1.15,
+     1.31,
+     1.25
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "ThinkerShield_ThinkerShield": {
+    "T2_by_run": [
+     0.96,
+     0.96,
+     0.986667
+    ],
+    "T2_mean": 0.968889,
+    "T2_spread": 0.015396,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": true,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     2,
+     2,
+     2
+    ],
+    "router_wall_s_by_run": [
+     60.742,
+     61.25,
+     56.688
+    ],
+    "load1_by_run": [
+     3.47,
+     3.59,
+     3.36
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "VariableGainAmplifier_AnalogFrontEnd": {
+    "T2_by_run": [
+     0.873874,
+     0.927928,
+     0.891892
+    ],
+    "T2_mean": 0.897898,
+    "T2_spread": 0.027523,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": true,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     264.547,
+     232.086,
+     262.924
+    ],
+    "load1_by_run": [
+     1.2,
+     1.37,
+     1.65
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "WeatherSpot_Weather_station_unit": {
+    "T2_by_run": [
+     0.925532,
+     0.925532,
+     0.925532
+    ],
+    "T2_mean": 0.925532,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     3,
+     3,
+     3
+    ],
+    "router_wall_s_by_run": [
+     110.284,
+     109.967,
+     92.581
+    ],
+    "load1_by_run": [
+     3.06,
+     3.07,
+     2.96
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "avr_frs_shield_avr_frs": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     9.189,
+     9.129,
+     9.131
+    ],
+    "load1_by_run": [
+     2.53,
+     2.12,
+     2.45
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "bee-light-measurement-matrix_bee-light-measurement-matrix": {
+    "T2_by_run": [
+     1.0,
+     0.993939,
+     0.993939
+    ],
+    "T2_mean": 0.99596,
+    "T2_spread": 0.003499,
+    "clean_by_run": [
+     true,
+     false,
+     false
+    ],
+    "clean_flips": true,
+    "noisy": true,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     60.956,
+     64.793,
+     60.751
+    ],
+    "load1_by_run": [
+     2.94,
+     2.3,
+     2.44
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "bobc_matrix_clock": {
+    "T2_by_run": [
+     0.621622,
+     0.621622,
+     0.610811
+    ],
+    "T2_mean": 0.618018,
+    "T2_spread": 0.006242,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": true,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     260.787,
+     262.109,
+     261.396
+    ],
+    "load1_by_run": [
+     1.56,
+     1.62,
+     1.33
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "bypass_crossmix_bypass_crossmix": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     96.892,
+     93.159,
+     96.14
+    ],
+    "load1_by_run": [
+     3.42,
+     3.68,
+     3.07
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "clock_cb2": {
+    "T2_by_run": [
+     0.99115,
+     0.99115,
+     0.99115
+    ],
+    "T2_mean": 0.99115,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     15,
+     15,
+     14
+    ],
+    "router_wall_s_by_run": [
+     166.738,
+     169.135,
+     164.945
+    ],
+    "load1_by_run": [
+     2.26,
+     2.07,
+     1.82
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "fan_controller_fan_controller": {
+    "T2_by_run": [
+     0.991304,
+     0.991304,
+     0.991304
+    ],
+    "T2_mean": 0.991304,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     55.09,
+     56.339,
+     53.539
+    ],
+    "load1_by_run": [
+     3.75,
+     3.91,
+     3.23
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "filament_extruder_extruder": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     9.732,
+     9.739,
+     9.742
+    ],
+    "load1_by_run": [
+     3.21,
+     2.98,
+     2.66
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "iCE40-IO_ICE40-IO_Rev_A": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     31.486,
+     30.945,
+     31.914
+    ],
+    "load1_by_run": [
+     3.2,
+     2.88,
+     2.82
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "kitspace_120-channel-test-board": {
+    "T2_by_run": [
+     0.48996,
+     0.449799,
+     0.481928
+    ],
+    "T2_mean": 0.473896,
+    "T2_spread": 0.021251,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": true,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     9,
+     12,
+     13
+    ],
+    "router_wall_s_by_run": [
+     263.88,
+     260.851,
+     262.988
+    ],
+    "load1_by_run": [
+     1.18,
+     1.12,
+     1.34
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "kitspace_Driverino-Shield": {
+    "T2_by_run": [
+     0.929825,
+     0.929825,
+     0.938596
+    ],
+    "T2_mean": 0.932749,
+    "T2_spread": 0.005064,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": true,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     28,
+     30,
+     36
+    ],
+    "router_wall_s_by_run": [
+     242.007,
+     234.795,
+     181.706
+    ],
+    "load1_by_run": [
+     1.27,
+     1.57,
+     2.39
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "kitspace_Potentiometer_mount_16LED": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     8.736,
+     9.183,
+     8.734
+    ],
+    "load1_by_run": [
+     2.06,
+     1.35,
+     2.41
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "kitspace_USB-C-Screen-Adapter-LDR6023SS": {
+    "T2_by_run": [
+     0.947761,
+     0.947761,
+     0.947761
+    ],
+    "T2_mean": 0.947761,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     148.735,
+     147.694,
+     149.241
+    ],
+    "load1_by_run": [
+     2.67,
+     2.66,
+     2.65
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "newer-motor-controllers_stm32f407riser": {
+    "T2_by_run": [
+     0.644928,
+     0.644928,
+     0.644928
+    ],
+    "T2_mean": 0.644928,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     265.701,
+     265.265,
+     265.652
+    ],
+    "load1_by_run": [
+     1.23,
+     1.39,
+     1.26
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "phone_rtty_interface_phone_rtty_rev_b": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     7.78,
+     7.78,
+     7.729
+    ],
+    "load1_by_run": [
+     1.61,
+     2.04,
+     2.7
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "rgb-strip-controller__autosave-rgb-strip": {
+    "T2_by_run": [
+     0.717949,
+     0.717949,
+     0.74359
+    ],
+    "T2_mean": 0.726496,
+    "T2_spread": 0.014804,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": true,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     59.883,
+     61.695,
+     62.157
+    ],
+    "load1_by_run": [
+     3.0,
+     2.65,
+     2.91
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "shutter_Shutter_V4": {
+    "T2_by_run": [
+     0.982759,
+     0.982759,
+     0.982759
+    ],
+    "T2_mean": 0.982759,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     false,
+     false,
+     false
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     22.557,
+     22.507,
+     22.556
+    ],
+    "load1_by_run": [
+     1.75,
+     2.05,
+     2.16
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   },
+   "wavegen_wavegen-alt": {
+    "T2_by_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2_mean": 1.0,
+    "T2_spread": 0.0,
+    "clean_by_run": [
+     true,
+     true,
+     true
+    ],
+    "clean_flips": false,
+    "noisy": false,
+    "P0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T0_by_run": [
+     true,
+     true,
+     true
+    ],
+    "T1_by_run": [
+     0,
+     0,
+     0
+    ],
+    "T3_by_run": [
+     0,
+     0,
+     0
+    ],
+    "router_wall_s_by_run": [
+     24.074,
+     23.248,
+     24.038
+    ],
+    "load1_by_run": [
+     1.75,
+     2.05,
+     2.16
+    ],
+    "placed_sha256_same": true,
+    "censored_runs": []
+   }
+  }
+ },
+ "line_best_note": "written by scoreboard/tools/gain_place_v2_e7.py (pcb-jy5i step 4) from placement-v4's 3 Referee runs; every other key of this file is noise_place_v2_e7.py's",
  "floors": {
   "champion_grid": 0.005,
-  "line_best": null,
-  "ratio": null,
+  "line_best": 0.005,
+  "ratio": 1.0,
   "for_the_lead": null
  },
  "set_aside_runs": [
