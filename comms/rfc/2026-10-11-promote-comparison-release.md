@@ -382,3 +382,17 @@ index bb9e133..3a021e2 100644
      assert len([p for p in now if p not in EXEMPT]) == len([p for p in want if p not in EXEMPT])
  
 ````
+
+## Lead note (REVIEW c20261011-180018; the lead's facts, not the Referee's)
+- Checked by me in one run (runs/lead/review-182300/t.py), before this note was added: the diff above equals the patch
+  file byte for byte (sha256 c8a6f506...); it touches only the 4 named files; applied to a temp copy of HEAD's eval/
+  (e94cfec) it gives the 4 files of the Referee's scratch tree and leaves every other eval file as it is;
+  eval/tests/test_compare.py in that copy: 42 pass, and 2 fail with the one line put back (condition 2 reading every
+  board). I read the eval/compare.py hunk: it is R1 to R5 and nothing else; conditions 1, 3, 4, 5, `better` and the
+  reject test read the all-board intervals as before. eval/ in the main tree was clean.
+- Not checked by me: the 16 tests of the 3 other files, the 18 stored-row lines of run.py.
+- What a yes sets in motion beyond this request: I order a new verdict for fr-keepout-v22 (a Referee task on stored
+  rows, no routing). If it reads promote, the promotion needs the hidden test's "not worse"; October has 2 of 4 runs
+  left, and placement-v4's promotion and joint-search-v2's gate 3 wait for them too. A no costs nothing today and
+  leaves rule A on dev-v2 unable to say yes to any version.
+- My pick: yes. The [human] line in STATUS.md (Next) asks the question in plain words.
