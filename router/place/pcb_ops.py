@@ -95,6 +95,84 @@ def cupads(fp):
 def pads(fp):
     return [[p.GetNetname(), p.GetPosition().x / MM, p.GetPosition().y / MM] for p in fp.Pads() if p.GetNetname()]
 
+NL = len(args) > 2 and args[2] == "nl" and op == "dump"
+CU = (pcbnew.F_Cu, pcbnew.B_Cu)
+
+def _grow(r, g):
+    return [r[0] - g, r[1] - g, r[2] + g, r[3] + g]
+
+def item_rects(it):
+    """Absolute rects (mm, not grown) of a drawing/zone item; long straight segments are split into <= 1 mm chunks."""
+    try:
+        if it.GetClass() == "PCB_SHAPE" and it.GetShape() == pcbnew.SHAPE_T_SEGMENT:
+            a, z = it.GetStart(), it.GetEnd()
+            w = it.GetWidth() / 2.0 / MM
+            ax, ay, zx, zy = a.x / MM, a.y / MM, z.x / MM, z.y / MM
+            n = max(1, int(((zx - ax) ** 2 + (zy - ay) ** 2) ** 0.5))
+            out = []
+            for k in range(n):
+                x0, y0 = ax + (zx - ax) * k / n, ay + (zy - ay) * k / n
+                x1, y1 = ax + (zx - ax) * (k + 1) / n, ay + (zy - ay) * (k + 1) / n
+                out.append([min(x0, x1) - w, min(y0, y1) - w, max(x0, x1) + w, max(y0, y1) + w])
+            return out
+    except Exception:
+        pass
+    q = it.GetBoundingBox()
+    return [[q.GetX() / MM, q.GetY() / MM, q.GetRight() / MM, q.GetBottom() / MM]]
+
+def netless_items(fp):
+    """[[side, x0, y0, x1, y1]] (absolute, grown by HALF): netless copper-layer drawings, text and zones of a footprint."""
+    out = []
+    its = []
+    for getter in (lambda: fp.GraphicalItems(), lambda: fp.GetFields(), lambda: fp.Zones()):
+        try:
+            its += list(getter())
+        except Exception:
+            pass
+    for it in its:
+        try:
+            lay = it.GetLayer()
+            if it.GetClass() == "ZONE" and (it.GetIsRuleArea() or it.GetNetCode() != 0):
+                continue
+            if lay in CU:
+                for r in item_rects(it):
+                    out.append([0 if lay == pcbnew.F_Cu else 1] + _grow(r, HALF))
+        except Exception:
+            pass
+    return out
+
+def board_netless():
+    out = []
+    for it in list(b.GetDrawings()) + list(b.GetTracks()) + list(b.Zones()):
+        try:
+            lay = it.GetLayer()
+            cls = it.GetClass()
+            if cls in ("PCB_TRACK", "PCB_ARC", "PCB_VIA") and it.GetNetCode() != 0:
+                continue
+            if cls == "ZONE" and (it.GetIsRuleArea() or it.GetNetCode() != 0):
+                continue
+            if lay in CU:
+                for r in item_rects(it):
+                    out.append([0 if lay == pcbnew.F_Cu else 1] + _grow(r, HALF))
+        except Exception:
+            pass
+    return out
+
+def cu2(fp):
+    """[[x0, y0, x1, y1, mask]] copper extent of every pad grown by HALF; mask bit 1 = F.Cu, bit 2 = B.Cu (hole = both)."""
+    out = []
+    for p in fp.Pads():
+        m = (1 if p.IsOnLayer(pcbnew.F_Cu) else 0) | (2 if p.IsOnLayer(pcbnew.B_Cu) else 0)
+        try:
+            if p.GetDrillSize().x > 0:
+                m = 3
+        except Exception:
+            pass
+        if m:
+            q = p.GetBoundingBox()
+            out.append(_grow([q.GetX() / MM, q.GetY() / MM, q.GetRight() / MM, q.GetBottom() / MM], HALF) + [m])
+    return out
+
 if op == "dump":
     fixed = set(f["uuid"] for f in json.load(open(args[1]))["fixed"])
     area = pcbnew.SHAPE_POLY_SET()
@@ -113,6 +191,8 @@ if op == "dump":
         if u in fixed:
             bx, src, th, al = box(fp)
             d.update(box=bx, src=src, pads=pads(fp), th=th, cu=al)
+            if NL:
+                d.update(nlc=netless_items(fp), cu2=cu2(fp))
         else:
             orig = fp.GetOrientationDegrees()
             d["var"] = []
@@ -123,11 +203,19 @@ if op == "dump":
                 th = [[t[0] - d["x"], t[1] - d["y"], t[2] - d["x"], t[3] - d["y"]] for t in th]
                 pd = [[n, x - d["x"], y - d["y"]] for n, x, y in pads(fp)]
                 cu = [[t[0] - d["x"], t[1] - d["y"], t[2] - d["x"], t[3] - d["y"]] for t in cupads(fp)]
-                d["var"].append({"box": bx, "src": src, "pads": pd, "th": th, "cu": cu})
+                v = {"box": bx, "src": src, "pads": pd, "th": th, "cu": cu}
+                if NL:
+                    px_, py_ = d["x"], d["y"]
+                    v["nlc"] = [[t[0], t[1] - px_, t[2] - py_, t[3] - px_, t[4] - py_] for t in netless_items(fp)]
+                    v["cu2"] = [[t[0] - px_, t[1] - py_, t[2] - px_, t[3] - py_, t[4]] for t in cu2(fp)]
+                d["var"].append(v)
             fp.SetOrientationDegrees(orig)
         parts.append(d)
-    print(json.dumps({"ok": bool(ok), "area": rings(area), "keepouts": keeps, "parts": parts, "clr": CLR,
-                      "edge_clr": _d.m_CopperEdgeClearance / MM}))
+    res = {"ok": bool(ok), "area": rings(area), "keepouts": keeps, "parts": parts, "clr": CLR,
+           "edge_clr": _d.m_CopperEdgeClearance / MM}
+    if NL:
+        res["nlb"] = board_netless()
+    print(json.dumps(res))
 elif op == "write":
     plan = json.load(open(args[2]))  # {uuid: [x_mm, y_mm, rot_deg]}
     by = dict((fp.m_Uuid.AsString(), fp) for fp in b.GetFootprints())
@@ -158,8 +246,10 @@ def _run(op: str, *args, timeout: float = 300.0) -> dict:
     return res
 
 
-def dump(board: str | Path, fixed_json: str | Path) -> dict:
-    res = _run("dump", board, fixed_json)
+def dump(board: str | Path, fixed_json: str | Path, netless: bool = False) -> dict:
+    """netless=True (placement-v6): parts also carry nlc (netless copper-layer items [side, x0, y0, x1, y1]) and cu2
+    (pad copper [x0, y0, x1, y1, layer mask]), grown by half the clearance; dump["nlb"] = the board's own items."""
+    res = _run("dump", board, fixed_json, *(["nl"] if netless else []))
     res["area_ok"] = res.pop("ok")
     return res
 

@@ -32,6 +32,10 @@ metadata:
   Grep its literal start instead: grep -o 'bd update pcb-x --notes .\{0,1400\}'.
   To see whether code was edited after the last test run, use transcript line numbers:
   grep -n -o -E 'pytest -q [^"]{0,60}|<file> has been updated' <f> | uniq. tools/q logs are runs/logs/<HHMMSS>-uv-*.log, and an empty one means the run was cut off.
+- A hidden-test job (runs/jobs/gate3-*) holds only a `pid` file while it runs; its state lives outside the sandbox on
+  purpose. It is the one job without an exit_code, and its Referee bead stays in_progress by plan. Do not poll it.
+- A role's `bd close` chained after `cd ...; ls ...` gets blocked by the shell guard ("needs approval"). When a step is
+  cut with the handoff written but the bead open, look at the last 10 transcript lines for that blocked call.
 - `bd update <id> --notes` REPLACES the notes. To add a note, use `--append-notes`. Use separate Bash calls for
   pgrep and bd, because chained commands with `;` and `$?` need approval.
 - Process substitution `<(...)` is blocked. To find a job without an exit_code, compare `ls -la runs/jobs/` with
