@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a class table whose word comes from per-board classes, beside a whole grid run](review_class_table_word_one_flip_and_remeasure.md) — list every one-board flip that changes the word and measure those boards again; eval diff allows RELEASES; rows.jsonl tiers.T2_legal_completion
 - [PLAN that ends a two-step block at step 1 and reads a yardstick's legality before making it a target](plan_end_block_at_step1_and_yardstick_legality.md) — bd search BEFORE counting; gap against the promotion candidate; load rule by load alone
 - [REVIEW of step 1 of a two-step trial whose block word was settled after step 1; a run stopped at a LOADED wave](review_two_step_block_word_settled_after_step1.md) — walk the word table per step 1 word at the PLAN; raw re-route vs prune in out.moves.jsonl; loop stops at 90 s left with sets untried; a load rule's cost per sample
 - [PLAN that issues a trial fixed before the data: count its condition on the pipeline's own placement](plan_issue_fixed_trial_count_condition_on_pipeline_placement.md) — reach .023 -> .005 with time left; the scorer routes with the pin, so the yes-word leads to a request; block = route a, then route b
