@@ -1,0 +1,9 @@
+---
+name: plan-active-line-without-next-step-stage-clusters
+description: PLAN where the active line has no specified next step and a new suite just got its bar; how the builder's step was found from stored tables and how a floor question was ruled
+metadata:
+  type: feedback
+---
+When the active line has no specified next step, join the stored per-board table of what the best leaves (runs/lead/plan-034952/target.tsv: v4_worth) with the stage table (runs/builder/pool-open-stage/table.tsv) and sum the worth per stage BEFORE choosing a task (stage.py, 2 calls): on place-v2 it gave BUDGET .048, FR-STOP .022, DELETED .009 of .084, and the BUDGET cluster had never been read.
+**Why:** the earlier trials (rip move, human placement as target) had all aimed at the FR-STOP boards or at the placement; the largest cluster by stage was untested and a cluster sum by a different key showed it.
+**How to apply:** (1) screen with a high-leaning estimator and a margin (rate of the last 120 s x the time the contract leaves, against gain rule 1's .01), so a null settles and a yes only orders a routed trial; (2) check the log really is a time series before the spec (logs.py: pass lines with stamps and unrouted counts); (3) a floor question from the Referee: read the gain tool and the noise file first (floors.champion_grid, floors.line_best already exist) and rule by program.md's text plus the first suite's practice, with a line for the lead when a word would differ; (4) a placer version's run takes --source placer --commit <version commit>, so no router/ diff guard is needed; (5) Bash refused `VAR=$(...)`, `for w in ...` and quoted find/rg chains (simple_expansion): write a .py at once (bds.py runs bd search through subprocess). Related: [[plan-no-ready-builder-task-join-stored-tables]], [[plan-screen-before-version-and-nontarget-reach]].
