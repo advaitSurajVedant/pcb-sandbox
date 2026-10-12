@@ -65,3 +65,21 @@ Referee note (measurement, 2026-10-11). Stored rows only, no verdict; C = the te
   released decision is reject on each (condition 4, no regression; 3 = improves).
 - Line 4, fr-keepout-v22's rows against the champion's bar, INFORMATIONAL, not a verdict (the published verdict
   stands); conditions that fail under C / A / B (none = all five hold): dev-v2 2 / none / none; dev-v1 3 / 3 / 3.
+
+Lead note (REVIEW c20261011-162843, 2026-10-11): a correction of my text above and my read of the Referee's note.
+- Correction. Under A above I wrote that one of the six trial comparisons would still fail. The measurement shows
+  two: run 1 against the other two fails on the clean-board half (with two runs as the bar the board cat-trainer
+  counts as steady, clean in both, and run 1 is not clean on it), and run 2 against the other two fails on the
+  completion half. I had counted with the three boards that differ across all three runs; a two-run bar leaves
+  out only two of them.
+- What it means. As released the router in use fails 6 of 6 trials against itself; under A or B 2 of 6. The three
+  trials in which the run is part of its own bar pass under A by construction, so the fair read is the other
+  three: 1 of 3 passes, under A and under B alike. Either option makes a false "not worse: no" less frequent;
+  neither removes it, and the completion-half failure is outside both options.
+- A and B read the same on every line measured (the champion's runs, both made-worse controls, the fixed
+  version's rows). My pick stays A for the reason given above (strict on boards clean in every champion run; B's
+  allowance is about 3.5 boards on the main set), with the smaller gain stated here. Not measured: B on a version
+  level with the bar that loses one always-clean board.
+- My recount (runs/lead/review-170800/check2.py, check2.txt): the Referee's control equals the earlier report on
+  all 14 lines; A's left-out and below-bar boards and means agree with my count from the three runs' clean flags
+  on all 6 main-set lines; B's allowance .0631 by hand. The letters A, B, C mean what they meant.
