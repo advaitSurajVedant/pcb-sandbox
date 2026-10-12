@@ -8,11 +8,17 @@ metadata:
 pcb-jy5i scores placement-v4 (c28ee7c) on place-v2 under e7 / p1: 3 complete runs, ONE PER STEP, then the line_gain
 verdict against the grid bar in a 4th step. Follows [[place-v2-floor-bar]] and [[place-v2-grid-runs]].
 
-**State (2026-10-12 06:40):** step 1 done. Run 1 `placement-v4-place-v2-e7-r1`: P0 35 of 35, mean T2 .917742,
-clean 16 of 35, shorts on 1 board (NavigationThing), 7 boards at the DRC report cap, censored and error rows 0,
-longest router 265.7 s, longest placement 3.0 s, wall 42.6 min, no LOADED wave (tree a4ed702). Report
-scoreboard/reports/2026-10-12-placement-v4-place-v2-e7-run1.json and .md. Left: runs -r2 and -r3 (steps 2, 3), then
-the verdict (step 4).
+**State (2026-10-12 07:53):** steps 1 and 2 done. Run 1 `placement-v4-place-v2-e7-r1`: P0 35 of 35, mean T2
+.917742, clean 16 of 35, shorts on 1 board (NavigationThing), 7 boards at the DRC report cap, censored and error
+rows 0, longest router 265.7 s, longest placement 3.0 s, wall 42.6 min, no LOADED wave (tree a4ed702). Run 2
+`-r2`: P0 35 of 35, mean T2 .917593, clean 15 of 35, shorts on the same 1 board, 7 at the cap, censored and error
+rows 0, longest router 265.3 s, wall 41.6 min, no LOADED wave (tree 1d95582). Reports
+scoreboard/reports/2026-10-12-placement-v4-place-v2-e7-run1.json, -run2.json and .md. Left: run -r3 (step 3), then
+the verdict (step 4). Handoff comms/handoffs/referee/2026-10-12-pcb-jy5i-step2.md has the exact next commands.
+
+**The lead's extra guard (REVIEW c20261012-053748):** before wave 1 of each later run,
+`git diff --name-only a4ed702 HEAD -- router eval` must print nothing; write its output on the bead first; a file
+printed = do not start, leave a line for the lead.
 
 **Why:** place-v2 decides promotion of placement and search versions; by program.md's Best rule the line's best must
 have rows there before any later version can be compared.
@@ -45,3 +51,6 @@ Lessons:
 - Two times I typed without reading them were wrong (a note's "05:56", a "29 s"); take times from `date` or a stamp.
 - A backslash inside an f-string expression fails under Python 3.11: compute the value on its own line.
 - Cost: long thinking and one-call 300-line files are what cost money, not the waves (about 0.05 dollars each).
+  Run 2 took 39 calls and about 1.2 dollars; the routing ended at call 22.
+- Do not pipe tools/q through `tail`: it hides the exit line, and pytest's count then has to be read from the dots.
+  Read report fields with rg on the JSON (python -c is refused), or add them to the tool's printed line.

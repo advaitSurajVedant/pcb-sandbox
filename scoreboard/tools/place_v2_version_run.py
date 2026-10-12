@@ -22,7 +22,8 @@ import place_v2_grid_run as G  # noqa: E402
 SUITE, REL, FMT = "place-v2", "9bf28c5", "%Y-%m-%d %H:%M:%S"
 CFG = {"version": "placement-v4", "commit": "c28ee7c", "bead": "pcb-jy5i", "rec": "runs/referee/placement-v4-place-v2",
        "wave_size": 3, "start_below": 6.0, "loaded_above": 20.0, "gap_s": 60,
-       "runs": {1: ("placement-v4-place-v2-e7-r1", "2026-10-12")}}
+       "runs": {1: ("placement-v4-place-v2-e7-r1", "2026-10-12"),
+                2: ("placement-v4-place-v2-e7-r2", "2026-10-12")}}
 FIRST = ("ONE RUN, NO VERDICT: {v} ({c}) on place-v2 (35 boards), run {n} of the 3 its line_gain verdict needs "
          "(evaluator e7, scorer p1, pin fr-keepout v21 f5d8428, 300 s, seed 0). No number here is compared with the "
          "grid bar: the verdict's rules are written first, in the bead's step 4.")
