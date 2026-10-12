@@ -23,7 +23,15 @@ SUITE, REL, FMT = "place-v2", "9bf28c5", "%Y-%m-%d %H:%M:%S"
 CFG = {"version": "placement-v4", "commit": "c28ee7c", "bead": "pcb-jy5i", "rec": "runs/referee/placement-v4-place-v2",
        "wave_size": 3, "start_below": 6.0, "loaded_above": 20.0, "gap_s": 60,
        "runs": {1: ("placement-v4-place-v2-e7-r1", "2026-10-12"),
-                2: ("placement-v4-place-v2-e7-r2", "2026-10-12")}}
+                2: ("placement-v4-place-v2-e7-r2", "2026-10-12"),
+                3: ("placement-v4-place-v2-e7-r3", "2026-10-12")},
+       # run number -> the run whose placed boards it must equal (the ruling below); runs 1 and 2 have none
+       "placed_ref": {3: 1}}
+PLACED_RULE = ("Referee's ruling of pcb-jy5i step 3 (bd note 2026-10-12 10:13, before wave 1): a run from a main tree "
+               "whose router/ differs from run 1's tree (placement-v6's default-off switch, 38c2535) counts when the "
+               "placer's archive tree equals c28ee7c blob for blob (the recorder's check) and the sha256 of every "
+               "placed board equals the reference run's; no module under eval/ imports router/, the placer and the "
+               "inner router run from git archives")
 FIRST = ("ONE RUN, NO VERDICT: {v} ({c}) on place-v2 (35 boards), run {n} of the 3 its line_gain verdict needs "
          "(evaluator e7, scorer p1, pin fr-keepout v21 f5d8428, 300 s, seed 0). No number here is compared with the "
          "grid bar: the verdict's rules are written first, in the bead's step 4.")
@@ -66,7 +74,8 @@ def wave_table(loads: list, run_id: str, tsv: list, loaded_above: float, gap_s: 
 
 
 def build(run_id: str, n: int, rows: list, summary: dict, meta: dict, tree: dict, loads: list, ids: list,
-          suite_sha: str, tsv: list, e0_missing: dict, cfg: dict = CFG) -> dict:
+          suite_sha: str, tsv: list, e0_missing: dict, cfg: dict = CFG, placed_ref: dict | None = None) -> dict:
+    """placed_ref = {"run_id": ..., "placed": {board: sha256}} only for a run under PLACED_RULE."""
     by = {r["board"]: r for r in rows}
     k = cfg["wave_size"]
     n_waves = (len(ids) + k - 1) // k
@@ -124,6 +133,11 @@ def build(run_id: str, n: int, rows: list, summary: dict, meta: dict, tree: dict
         "e0_files_kept_for_every_board": not e0_missing and len(out_rows) == len(ids),
         "a_P0_fail_row_has_T2_0": all(r["T2"] == 0.0 and not r["clean"] for r in out_rows if not r["P0"]),
     }
+    differ: list = []
+    if placed_ref is not None:  # written only for a run under PLACED_RULE, so earlier runs' reports regenerate unchanged
+        mine = {b: (by.get(b, {}).get("sha256") or {}).get("placed") for b in ids}
+        differ = [b for b in ids if not mine[b] or mine[b] != placed_ref["placed"].get(b)]
+        checks["placed_boards_equal_the_reference_run"] = not differ
     failed = [c for c, v in checks.items() if not v]
     return {
         "first_line": FIRST.format(v=cfg["version"], c=cfg["commit"], n=n), "bead": cfg["bead"], "run_id": run_id,
@@ -137,6 +151,9 @@ def build(run_id: str, n: int, rows: list, summary: dict, meta: dict, tree: dict
             **({"counts_by_tree_rule": all(v.get("tree_rule_ok") is True for v in waves.values()),
                 "tree_rule": "scoreboard/tools/place_v2_tree_rule.py RULE (pcb-47ma)"}
                if any("tree_rule_ok" in v for v in waves.values()) else {}),
+            **({"placed_boards": {"rule": PLACED_RULE, "reference_run": placed_ref["run_id"],
+                                  "equal": len(ids) - len(differ), "of": len(ids), "differ": differ}}
+               if placed_ref is not None else {}),
             "record": f"runs/eval/{run_id}/{SUITE}/tree_record.json"},
         "n": len(out_rows), "P0_pass": sum(r["P0"] for r in out_rows), "P0_fails": sum(not r["P0"] for r in out_rows),
         "T0_fails": sum(not r["T0"] for r in out_rows), "T1_above_0": sum((r["T1"] or 0) > 0 for r in out_rows),
@@ -187,6 +204,12 @@ def markdown(rep: dict) -> str:
          f"{rep['tree']['eval_equals_release_commit']}; suite sha256 {rep['suite_sha256'][:8]}.",
          f"- Closing checks: {len(rep['checks'])}, failed: {rep['checks_failed'] or 'none'}. Complete run for the "
          f"verdict: {'yes' if rep['complete_run_for_the_verdict'] else 'NO'}."]
+    pb = rep["tree"].get("placed_boards")
+    if pb:  # a run under PLACED_RULE: say by what it counts, before the closing line
+        L.insert(-1, f"- eval/ counts by the tree rule (it differs from the release commit only in eval/RELEASES and "
+                     f"release h2's three files): {rep['tree'].get('counts_by_tree_rule')}. Placed boards equal to "
+                     f"{pb['reference_run']}'s by sha256: {pb['equal']} of {pb['of']}"
+                     f"{'' if not pb['differ'] else ' (differ: ' + ', '.join(pb['differ']) + ')'}. {pb['rule']}.")
     return "\n".join(L) + "\n"
 
 
@@ -204,9 +227,16 @@ def main(argv: list) -> int:
         if miss:
             e0[r["board"]] = miss
     loads = [json.loads(x) for x in (ROOT / CFG["rec"] / "loads.jsonl").read_text().splitlines() if x.strip()]
+    ref, ref_n = None, CFG.get("placed_ref", {}).get(n)
+    if ref_n is not None:  # the reference run's placed sha256 only; no tier of it is read here
+        ref_id = CFG["runs"][ref_n][0]
+        ref_rows = (ROOT / "runs/eval" / ref_id / SUITE / "rows.jsonl").read_text().splitlines()
+        ref = {"run_id": ref_id, "placed": {r["board"]: (r.get("sha256") or {}).get("placed")
+                                            for r in (json.loads(x) for x in ref_rows if x.strip())}}
     rep = build(run_id, n, rows, json.loads((run / "summary.json").read_text()),
                 json.loads((run / "meta.json").read_text()), json.loads((run / "tree_record.json").read_text()),
-                loads, ids, hashlib.sha256(man).hexdigest(), read_tsv(ROOT / "runs/state/load.tsv"), e0)
+                loads, ids, hashlib.sha256(man).hexdigest(), read_tsv(ROOT / "runs/state/load.tsv"), e0,
+                placed_ref=ref)
     out = ROOT / "scoreboard/reports" / f"{date}-{CFG['version']}-place-v2-e7-run{n}.json"
     if check:
         same = out.exists() and json.loads(out.read_text()) == json.loads(json.dumps(rep))
