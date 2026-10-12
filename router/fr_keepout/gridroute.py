@@ -205,6 +205,10 @@ def main():
                 if it.GetNetCode() == netcode:
                     continue
                 if isinstance(it, pcbnew.PCB_TRACK) and it.Type() != pcbnew.PCB_VIA_T:
+                    # pcb-no12: on a routed layer the copper rule above (c + via_d/2) already holds this capsule when
+                    # c + via_d/2 >= hclr + via_dr/2; stamping it again only costs deadline time (pwm-2420-lus: +5 s per call)
+                    if c + via_d / 2 >= hclr + via_dr / 2 and it.GetLayer() in lidx:
+                        continue
                     s, en = it.GetStart(), it.GetEnd()
                     _capsule(vblk, s.x, s.y, en.x, en.y, ox, oy, pitch, it.GetWidth() / 2 + hclr + via_dr / 2 + slack)
                 elif not isinstance(it, pcbnew.PCB_TRACK):
