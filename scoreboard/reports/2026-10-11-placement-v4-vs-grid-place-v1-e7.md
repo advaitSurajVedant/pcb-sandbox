@@ -66,7 +66,11 @@ decision.
 
 line_gain: yes; rule: rule 1 and rule 3 (rule 1: mean T2 +0.272247 against 0.010000; rule 2: 12 boards newly clean, 1 lost; rule 3: 11 boards up by .10 or more, 0 beyond the fall bound); vs: grid packing + the pin (bar scoreboard/baselines/grid-e7-place-v1.json, p1 beside e7, place-v1)
 
-hidden_test: not asked in this task (pcb-cead names the hidden test 'not in this bead'; the path for placement versions is h1). gate3: Gain part only, not decided. scoreboard/champions.json: unchanged.
+hidden_test: {"decision": "gate3-placement-v4", "need": "better", "answer": "yes"}
+
+Hidden test (added by pcb-z8hh; the rows and the line_gain of this report are pcb-cead's, unchanged): answered yes to 'better' (program.md lines 152-154) on 2026-10-11, read at 18:43. Run gate3-placement-v4-20261011-174956, launched 17:49:56 on the 209 hidden boards; the tool prints no end time (it read running at 18:09:40, so the run ended between 18:09:40 and 18:43:45). Candidate placement-v4 (router/candidates/placement.json@c28ee7c) against grid packing, each followed by the pinned inner router (fr-keepout v21, f5d8428). Releases: e7 (evaluator), p1 (placement scorer) and h1 (the hidden-test path for placement versions, eval/holdout_place.py), release commit fdd5eef; run from the tree at 302c071, whose eval/ is the release commit's plus the RELEASES lines of 3f98bc8. The month's count after it: 2 of 4 runs. Boards in the verdict: 18. That is what the path's screen and keep rule left of the 209 (the release request estimated about 9 from the dev pool's share, 34 of 779; program.md line 142 expected about 40); nothing else was read from the run, and per-board results stay private. Remark, not a result: by program.md line 139 a board without a legal placement counts as T2 = 0 on either side, and on place-v1 the grid has none on 8 of 34 boards; how much of this yes is 'the grid does not fit' on the hidden boards is not known to anyone.
+
+gate3: both parts answered yes (Gain: this report's line_gain; hidden test: hidden_test); gate 3 itself is applied by the lead's PLAN, not decided here. scoreboard/champions.json: unchanged.
 
 Checks before the comparison: 6 runs of 34 rows, every rows file the published one (sha256), scorer p1 and inner router f5d8428 on every row and in every run's key, the bar equal to the mean of the grid's stored rows. No stop condition met.
 
