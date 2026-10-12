@@ -52,3 +52,16 @@ judged is a separate task after the release.
   already fails, so I do not expect it to.
 - What A and B read on the champion's runs, on two "made worse" controls and on the fixed version's rows: the
   Referee measures this on stored rows this cycle and appends a marked note below.
+
+Referee note (measurement, 2026-10-11). Stored rows only, no verdict; C = the test as released, and its lines were
+  reproduced first (task pcb-n1bx; scoreboard/reports/2026-10-11-rule-a-options-v21-e7.md).
+- dev-v2 (main set), the champion's own runs in 6 trial comparisons; condition 2 (not worse) holds / fails on its
+  clean-board half / fails on its completion half: C 0 / 6 / 1; A 4 / 1 / 1; B 4 / 1 / 1. Failing under A and under
+  B alike: run 1 against the other two (clean boards); run 2 against the other two (completion).
+- dev-v1 (guard set), the same three counts: C 6 / 0 / 0; A 6 / 0 / 0; B 6 / 0 / 0.
+- Option B's allowance m, from the champion's 3 runs: dev-v2 0.0631 = 3.5 boards; dev-v1 0.0050 = 0.5 boards.
+- Controls (run 1 with 1 or 3 always-clean boards made unclean), conditions that fail under C / A / B: 2,3,4 / 2,3,4
+  / 2,3,4 on dev-v2 and dev-v1, WORSE-1 and WORSE-3 alike. Condition 2 fails on its clean-board half in each. The
+  released decision is reject on each (condition 4, no regression; 3 = improves).
+- Line 4, fr-keepout-v22's rows against the champion's bar, INFORMATIONAL, not a verdict (the published verdict
+  stands); conditions that fail under C / A / B (none = all five hold): dev-v2 2 / none / none; dev-v1 3 / 3 / 3.
