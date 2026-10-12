@@ -1,0 +1,871 @@
+{
+ "suite": "place-v2",
+ "suite_sha256": "de7d9abe620190cd286b9f4b40f2ee9d20c14a67a01a0c83e31b07f0448eb75b",
+ "suite_release_commit": "9bf28c5",
+ "scorer": "p1",
+ "evaluator": "e7",
+ "release": "e7",
+ "release_commit": "fdd5eef",
+ "scorer_release_commit": "c7abc45",
+ "task": "pcb-o1sv",
+ "pipeline": "grid packing (eval.place_suite --source grid --manifest eval/suites/place-v2.json) + inner router fr-keepout v21 (f5d8428, 300 s, seed 0)",
+ "status": "the pipeline place-v2's bar is made of while no placer is promoted; scoreboard/champions.json has no place-v2 entry and is not changed by this file",
+ "bar": "per board, T2 = the mean of the 3 grid runs; P0 as in each run (P0 comes before T2); a board with no grid fit is a row: P0 fails, T2 = 0, a T0 failure (no row is left out or weighted)",
+ "runs": [
+  {
+   "id": "grid-place-v2-e7-aa1",
+   "rows_sha256": "7f001613cff456e28a3a7e4015d74f0d2a7bfff61fc7f44ccf5cdd56048e5961",
+   "mean_T2": 0.598157,
+   "P0_fails": 10,
+   "clean": 3
+  },
+  {
+   "id": "grid-place-v2-e7-aa2b",
+   "rows_sha256": "5e938b6746c21cdfff214d405c0da11a94d155768565e8d4e107f0b7addf20eb",
+   "mean_T2": 0.597604,
+   "P0_fails": 10,
+   "clean": 2
+  },
+  {
+   "id": "grid-place-v2-e7-aa3b",
+   "rows_sha256": "47be072e24f9874ff5378799606d926868f12dc9ec71d7f01e3d3d455484d856",
+   "mean_T2": 0.599623,
+   "P0_fails": 10,
+   "clean": 2
+  }
+ ],
+ "n": 35,
+ "mean_T2": 0.598462,
+ "clean_by_run": [
+  3,
+  2,
+  2
+ ],
+ "clean_in_every_run": [
+  "Prototyping_Workshop_Prototyping_PCB",
+  "kitspace_Potentiometer_mount_16LED"
+ ],
+ "P0_fail_in_every_run": [
+  "DasBlinkinput_Das_Blinkinput",
+  "ESP07-Breakout_ESP07-Breakout",
+  "LED_port-status_LED_port-status",
+  "LiPoSensor_lipo_sensor",
+  "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+  "NRC2016_z80",
+  "WeatherSpot_Weather_station_unit",
+  "clock_cb2",
+  "filament_extruder_extruder",
+  "phone_rtty_interface_phone_rtty_rev_b"
+ ],
+ "P0_differs_between_runs": [],
+ "noise_file": "scoreboard/noise/e7-place-v2.json",
+ "noise_floor": 0.005,
+ "generated_by": "scoreboard/tools/noise_place_v2_e7.py",
+ "boards": {
+  "DasBlinkinput_Das_Blinkinput": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "ESP07-Breakout_ESP07-Breakout": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "FlashProgrammer_flash_programmer": {
+   "T2": 0.768322,
+   "T2_by_run": [
+    0.758865,
+    0.780142,
+    0.765957
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "LED_port-status_LED_port-status": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "LiPoSensor_lipo_sensor": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "NRC2016_z80": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "NavigationThing_NavigationThing": {
+   "T2": 0.792593,
+   "T2_by_run": [
+    0.777778,
+    0.788889,
+    0.811111
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    3,
+    3,
+    3
+   ]
+  },
+  "NiMH-Charger_NiMH_Charger": {
+   "T2": 0.918519,
+   "T2_by_run": [
+    0.933333,
+    0.911111,
+    0.911111
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+   "T2": 0.614311,
+   "T2_by_run": [
+    0.617801,
+    0.604712,
+    0.620419
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "PCB_small_halogen_replacement": {
+   "T2": 0.980769,
+   "T2_by_run": [
+    0.980769,
+    0.980769,
+    0.980769
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Photodiode_dethead": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Prototyping_Workshop_Prototyping_PCB": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "S4A-Mini-board_s4a-mini-board": {
+   "T2": 0.980769,
+   "T2_by_run": [
+    0.980769,
+    0.980769,
+    0.980769
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "TMC261-stepstick_TMC261-stepstick-v1.1": {
+   "T2": 0.644628,
+   "T2_by_run": [
+    0.640496,
+    0.657025,
+    0.636364
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "ThinkerShield_ThinkerShield": {
+   "T2": 0.742222,
+   "T2_by_run": [
+    0.72,
+    0.746667,
+    0.76
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "VariableGainAmplifier_AnalogFrontEnd": {
+   "T2": 0.693694,
+   "T2_by_run": [
+    0.702703,
+    0.693694,
+    0.684685
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    1,
+    1,
+    1
+   ]
+  },
+  "WeatherSpot_Weather_station_unit": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "avr_frs_shield_avr_frs": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    4,
+    4,
+    4
+   ]
+  },
+  "bee-light-measurement-matrix_bee-light-measurement-matrix": {
+   "T2": 0.945455,
+   "T2_by_run": [
+    0.945455,
+    0.945455,
+    0.945455
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "bobc_matrix_clock": {
+   "T2": 0.410811,
+   "T2_by_run": [
+    0.410811,
+    0.410811,
+    0.410811
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "bypass_crossmix_bypass_crossmix": {
+   "T2": 0.994536,
+   "T2_by_run": [
+    1.0,
+    0.991803,
+    0.991803
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    true,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "clock_cb2": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "fan_controller_fan_controller": {
+   "T2": 0.991304,
+   "T2_by_run": [
+    0.991304,
+    0.991304,
+    0.991304
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "filament_extruder_extruder": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "iCE40-IO_ICE40-IO_Rev_A": {
+   "T2": 0.907407,
+   "T2_by_run": [
+    0.907407,
+    0.907407,
+    0.907407
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "kitspace_120-channel-test-board": {
+   "T2": 0.427041,
+   "T2_by_run": [
+    0.441767,
+    0.409639,
+    0.429719
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "kitspace_Driverino-Shield": {
+   "T2": 0.959064,
+   "T2_by_run": [
+    0.964912,
+    0.947368,
+    0.964912
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "kitspace_Potentiometer_mount_16LED": {
+   "T2": 1.0,
+   "T2_by_run": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    true,
+    true,
+    true
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "kitspace_USB-C-Screen-Adapter-LDR6023SS": {
+   "T2": 0.91791,
+   "T2_by_run": [
+    0.91791,
+    0.91791,
+    0.91791
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "newer-motor-controllers_stm32f407riser": {
+   "T2": 0.664251,
+   "T2_by_run": [
+    0.65942,
+    0.666667,
+    0.666667
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "phone_rtty_interface_phone_rtty_rev_b": {
+   "T2": 0.0,
+   "T2_by_run": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0_by_run": [
+    false,
+    false,
+    false
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    null,
+    null,
+    null
+   ]
+  },
+  "rgb-strip-controller__autosave-rgb-strip": {
+   "T2": 0.675214,
+   "T2_by_run": [
+    0.666667,
+    0.666667,
+    0.692308
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "shutter_Shutter_V4": {
+   "T2": 0.931034,
+   "T2_by_run": [
+    0.931034,
+    0.931034,
+    0.931034
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  },
+  "wavegen_wavegen-alt": {
+   "T2": 0.986301,
+   "T2_by_run": [
+    0.986301,
+    0.986301,
+    0.986301
+   ],
+   "P0_by_run": [
+    true,
+    true,
+    true
+   ],
+   "clean_by_run": [
+    false,
+    false,
+    false
+   ],
+   "T1_by_run": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

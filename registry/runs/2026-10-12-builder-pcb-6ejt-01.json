@@ -1,0 +1,8 @@
+{"run_id": "2026-10-12-builder-pcb-6ejt-01", "role": "builder", "task": "pcb-6ejt",
+ "hypothesis": "the human placement keeps its routing advantage on place-v2 once its P0-violating parts are placed legally by our placer (K >= .010 or VGA and Mini-Ultra both clean2)",
+ "commit": "0249d3f", "config": {"router": "fr-keepout v21 pin via eval.e2e, 300 s, seed 0", "placer": "placement-v4 settings, 60 s, V parts only"},
+ "dataset": "9 place-v2 boards (6 word, 3 control)", "seeds": [0],
+ "budget": {"wall_s": 2100, "gpu_h": 0}, "used": {"wall_s": 1500, "gpu_h": 0},
+ "outputs": ["runs/builder/pv2-legal-human/"],
+ "informational_metrics": {"word": "NOT-REACHABLE", "K": 0.00665, "forms_routed": 5, "no_legal_form": 4, "loaded_calls": 0},
+ "status": "done"}
