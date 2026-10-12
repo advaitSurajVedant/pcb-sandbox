@@ -491,6 +491,15 @@ def main(argv: list) -> int:
     summary = {"check": check, "problems": problems[:12]}
     if res and not problems:
         noise, bar, rep = res
+        # floors.line_best, floors.ratio, floors.for_the_lead, line_best and line_best_note belong to
+        # gain_place_v2_e7.py since pcb-jy5i step 4 (the line's best has its own floor beside the grid's): a check
+        # or a new write keeps the stored ones; every other key is rebuilt here from the grid's runs.
+        kept = json.loads((ROOT / NOISE).read_text()) if (ROOT / NOISE).exists() else {}
+        if (kept.get("floors") or {}).get("line_best") is not None:
+            noise["line_best"], noise["line_best_note"] = kept["line_best"], kept["line_best_note"]
+            noise["floors"] = dict(noise["floors"], **{k: kept["floors"][k] for k in ("line_best", "ratio",
+                                                                                      "for_the_lead")})
+            summary["line_best_keys_kept_from"] = "scoreboard/tools/gain_place_v2_e7.py"
         if check:
             # The stored "tree" block is the tree at publication. Since release h2 (pcb-47ma) the main tree names
             # h2's three files, so a check compares every other byte and says beside it whether the block moved;

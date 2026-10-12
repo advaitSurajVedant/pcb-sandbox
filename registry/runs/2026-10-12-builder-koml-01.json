@@ -1,0 +1,8 @@
+{"run_id": "2026-10-12-builder-koml-01", "role": "builder", "task": "pcb-koml",
+ "hypothesis": "the fallback's own cleanup deletes its copper mainly for clearances the grid model gets wrong (R+G >= 60 percent of dropped groups)",
+ "commit": "596e4d5", "config": {"replays": "stock fallback() x2 per board, no router edit, wrapper in scripts/fb_deleted_board.py", "boards": "5 dev-v2 (v22 e7 c1) + 4 place-v2 (placement-v4 r1) + LED_port-status from stored pcb-w2nj files"},
+ "dataset": "runs/eval/fr-keepout@v22-e7-c1/dev-v2, runs/eval/placement-v4-place-v2-e7-r1/place-v2", "seeds": [0],
+ "budget": {"wall_s": 3600, "gpu_h": 0}, "used": {"wall_s": 300, "gpu_h": 0},
+ "outputs": ["runs/builder/fb-deleted/README.md", "runs/builder/fb-deleted/table.tsv", "runs/builder/fb-deleted/summary.json"],
+ "informational_metrics": {"word": "MIXED", "R": 0, "G_groups_r1_r2": [6, 6], "X_groups_r1_r2": [24, 25], "S_groups": 2, "witness_pass": "9 of 9"},
+ "status": "done"}
