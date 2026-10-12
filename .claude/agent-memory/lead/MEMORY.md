@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of an overlay word table (consequence fixed at the PLAN) beside one more grid run](review_overlay_word_table_beside_grid_run.md) — recount from per-item files with the join asserted; the consequence's board set is not the table's; STATUS line 5 rewritten compact
+- [PLAN with no ready builder task: join the stored tables on the new suite's ids](plan_no_ready_builder_task_join_stored_tables.md) — a voided part of an older measure bead; inputs.py dry run; write a .py at the first refused Bash form
 - [REVIEW of a stopped-route screen beside a floor run](review_stopped_route_screen_and_burst_spacing.md) — log span past the stop = Java not killed; short logs = finished stages; lowest-count check; a step starts at the previous commit
 - [PLAN: a fixed consequence read as "build the version"; screen first](plan_screen_before_version_and_nontarget_reach.md) — read the trial list (SETTINGS had the axis, "no time"); count a mechanism's reach on stored search records
 - [REVIEW of a routed trial with two fixed words beside a section 6 reading from stored rows](review_trial_words_load_burst_and_section6_recount.md) — a load burst inside a wave (load.tsv against wave windows); a count lives in two ledger cells
