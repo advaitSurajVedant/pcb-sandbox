@@ -998,7 +998,11 @@
   "max_load1_before_a_call": 4.0,
   "max_load1_in_rows": 8.33
  },
- "hidden_test": "not asked in this task (pcb-cead: 'not in this bead'; the path for placement versions is h1)",
+ "hidden_test": {
+  "decision": "gate3-joint-search-v2",
+  "need": "better",
+  "answer": "yes"
+ },
  "champions_json": "unchanged",
  "generated_by": "scoreboard/tools/gain_joint_search_v2_e7.py",
  "pick_not_repeated_in_rerun": [
@@ -1010,6 +1014,9 @@
  ],
  "first_report": "scoreboard/reports/2026-10-11-joint-search-v2-place-v1-p1.json (pcb-l40)",
  "e7_release_commit": "fdd5eef",
+ "hidden_test_note": "Hidden test (added by pcb-ne85 on 2026-10-12; the rows, gate 2 and the line_gain of this report are pcb-cead's, unchanged, and the head's sentence 'not asked in this task' speaks of pcb-cead): answered yes to 'better' (program.md lines 152-154), read at 09:41 on 2026-10-12. Run gate3-joint-search-v2-20261012-091451, launched 09:14:51 on the 209 hidden boards; the tool prints no end time (it read running right after the launch and answered at 09:41, so the run took under 27 minutes). Candidate joint-search version 2 (router/candidates/joint-search.json@e1d8e17, the place_search command; its code is the registered commit 4caa5f9) against grid packing, each followed by the pinned inner router (fr-keepout v21, f5d8428). Releases: e7 (evaluator), p1 (placement scorer), h1 (the hidden-test path for placement versions, eval/holdout_place.py; release commit fdd5eef) and h2 (the path's stand-in for uv; release commit d12108c); launched from the tree at 38c2535, whose eval/ had no commit after h2's RELEASES line (601bb12). The month's count after it: 3 of 4 runs. Boards in the verdict: 18. That is what the path's screen and keep rule left of the 209, the same count as in placement-v4's run of 2026-10-11; nothing else was read from the run, and per-board results stay private. Limits of this answer (remarks, not results). (1) The reference. By program.md line 139 a board without a legal placement counts as T2 = 0 on either side; on place-v1 the grid has none on 8 of 34 boards, and placement-v4, whose placer this search calls, already got a yes to 'better' against the grid (gate3-placement-v4). So this yes says little about the search against the plain placer, and how much of it is 'the grid does not fit' on the hidden boards is not known to anyone. (2) The search's trials. A real run prints the answer and the board count only, no count of the search's routing calls. That those calls work inside the tool rests on the practice run of the same command six minutes before the launch (holdout-plumbing-gate3-joint-search-v2-20261012-090836: 5 calls through the stand-in, 0 failed, on the 3 practice boards kept of the 4 named with --boards), not on the run itself; if they had failed there, the search would have returned placement-v4's placement without a message (seen in the rehearsal of 2026-10-11, before h2). (3) Load. The two readings before the launch were 0.56 and 0.38 and no reading was taken while the run was live. The first reading after the answer (09:41:19) was 0.67 over 1 minute, 3.89 over 5 and 4.27 over 15, so the load was above 2 for part of the run; these averages include the run's own processes, and the one builder step in that window (pcb-6nsn) routed and placed nothing by its own handoff. (4) Promotion. The human's answer of 2026-10-12 (commit 7b180e6): 'Yes: for the search method only, one hidden-test yes to \"better\" also counts as \"not worse\" for its promotion'. The promotion itself is the lead's and waits for the search's runs on place-v2.",
+ "hidden_test_task": "pcb-ne85",
+ "gate3": "both parts answered yes (Gain: this report's line_gain against the grid bar on place-v1; hidden test: hidden_test); gate 3 itself is applied by the lead's PLAN, not decided here",
  "old_tool": {
   "file": "scoreboard/tools/joint_search_v2_p1_report.py",
   "sha256": "b01fe7e89ba37abc0848fe9307ebfa5a99b2b2d65fa12eb4894276d820cb3cc0",

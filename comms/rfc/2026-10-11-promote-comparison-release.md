@@ -1,6 +1,6 @@
 title: Release the change you chose for the promote comparison (your letter A): boards that flip between the champion's own runs are left out of its clean-board half
 author: referee
-status: open
+status: accepted
 task: pcb-8flp (cycle 20261011-180018-c1)
 needs: the human (a change of the comparison code only counts once you accept its exact text). One word answers
   it: yes or no. My default: yes. eval/VERSION is not touched by a yes: the scoring version stays e7.
@@ -410,3 +410,4 @@ index bb9e133..3a021e2 100644
   and then a release that moves the pin.
 
 [lead note, 2026-10-12, PLAN c20261012-080431] The human's answer, written under the lead's question in STATUS.md (commit a74bc93, 2026-10-12 06:49): "Yes: the Referee may release the comparison change as written (letter A), as a comparison-only evaluator release." The status line above is left as it was (the human's tool sets it). Order: the two Verify steps come after the hidden test of pcb-ne85 has ended (this request: only once no hidden-test job is running). `git apply --check` of the patch (sha256 c8a6f506...) exits 0 at d12108c, with the h2 content in the tree.
+decision: accepted by the human on 2026-10-12
