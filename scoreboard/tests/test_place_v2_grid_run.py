@@ -184,3 +184,51 @@ def test_sample_between_waves_goes_to_the_wave_before():
     assert rep["load"]["tsv_samples_between_waves [time, load1, wave before]"] == \
         [["2026-10-12T01:11:30", 30.0, "2"], ["2026-10-12T01:17:30", 5.0, "3"]]
     assert rep["load"]["loaded_waves"] == ["2"] and rep["may_enter_floor_and_bar"] is False
+
+
+AA3B = "grid-place-v2-e7-aa3b"
+
+
+def start_rule_loads(post=None):
+    """loads() under the start rule's run id, with two hold readings before wave 3's start (pre 01:12:00)."""
+    ls = [dict(x, run=AA3B) for x in loads(post)]
+    hold = {"step": 4, "minute": 11, "run": AA3B, "wave": "3", "label": "hold"}
+    return ls[:4] + [{**hold, "time": "2026-10-12 01:11:10", "loadavg": [9.0, 1.0, 1.0]},
+                     {**hold, "time": "2026-10-12 01:11:40", "loadavg": [7.0, 1.0, 1.0]}] + ls[4:]
+
+
+def test_wave_table_lists_every_wave_with_its_readings_and_holds():
+    tab = g.wave_table(start_rule_loads(), AA3B, [["2026-10-12T01:11:30", 9.5]])
+    assert [w["wave"] for w in tab] == [str(i) for i in range(1, 10)]
+    assert (tab[0]["pre_time"], tab[0]["post_time"], tab[0]["pre_load1"], tab[0]["post_load1"]) == \
+        ("2026-10-12 01:00:00", "2026-10-12 01:05:00", 1.0, 3.0)
+    assert tab[2]["holds_before"] == [["2026-10-12 01:11:10", 9.0, "hold"], ["2026-10-12 01:11:40", 7.0, "hold"]]
+    assert all(not w["holds_before"] for w in tab if w["wave"] != "3")
+    assert tab[1]["tsv_gap_after"] == [["2026-10-12T01:11:30", 9.5]] and not any(w["loaded"] for w in tab)
+    assert g.wave_table(start_rule_loads(), "another-run", []) == []
+
+
+def test_wave_table_is_loaded_by_a_post_reading_an_inside_sample_or_a_gap_sample():
+    ls = start_rule_loads({"6": 46.44, "5": 21.4})
+    for x in ls:
+        if x["wave"] == "8" and x["label"] == "after":
+            x["tsv_samples"] = [["2026-10-12T01:45:00", 25.0]]
+    tab = g.wave_table(ls, AA3B, [["2026-10-12T01:11:30", 30.0]])
+    assert [w["wave"] for w in tab if w["loaded"]] == ["2", "6", "8"]
+
+
+def test_start_rule_run_reports_the_wave_table_and_its_checks():
+    rep = g.build(AA3B, 3, rows(), SUMMARY, META, tree(), start_rule_loads(), IDS, SHA, [])
+    assert rep["checks_failed"] == [] and len(rep["load"]["waves"]) == 9 and rep["load"]["repeated_waves"] == []
+    assert rep["load"]["refused_starts"] == 0 and "under 6" in rep["load"]["start_rule"]
+    md = g.markdown(rep)
+    assert "- Each wave" in md and "holds 2" in md and "LOADED;" not in md.split("- Each wave")[1].split("\n")[0]
+    bad = g.build(AA3B, 3, rows(), SUMMARY, META, tree(), start_rule_loads({"6": 46.44}), IDS, SHA, [])
+    assert bad["checks_failed"] == ["no_loaded_wave_so_no_repeat"]
+    late = start_rule_loads()
+    for x in late:
+        if x["wave"] == "4" and x["label"] == "before":
+            x["loadavg"] = [6.0, 1.0, 1.0]
+    assert g.build(AA3B, 3, rows(), SUMMARY, META, tree(), late, IDS, SHA, [])["checks_failed"] == \
+        ["nine_waves_each_started_under_6"]
+    assert "waves" not in g.build(RUN, 1, rows(), SUMMARY, META, tree(), loads(), IDS, SHA)["load"]
