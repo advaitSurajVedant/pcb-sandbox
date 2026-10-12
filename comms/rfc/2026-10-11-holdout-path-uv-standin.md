@@ -139,3 +139,36 @@ After the release: the plumbing of pcb-ne85 shows `"uv_standin": {"calls": n, "f
 
 Before a run under h2 nothing depends on it: apply the patch in reverse (`git apply -R`) as its own release line.
 After a run, the answer keeps its release name in the report's note; a rollback does not change it.
+
+## Lead note (REVIEW c20261011-192423, 2026-10-11 20:35; the lead's checks and pick; this note takes no letter)
+
+My pick: A, as the Referee's. Way A was my choice at the plan (task pcb-s6zi); nothing I checked speaks against it.
+
+What I checked myself (script and record: runs/lead/review-192423/t.py, t.json):
+- The patch file: sha256 3e351d7c..., 316 lines; `git apply --check` rc 0 on the main tree; `patch -p1` on a temp
+  copy of HEAD's three files gives the bytes of the Referee's scratch tree; that tree differs from HEAD in these
+  three files only; the main tree's eval/, tools/, router/ and scoreboard/ are unchanged.
+- My run of the three test files in the scratch tree: 41 passed.
+- The stand-in on 9 forms of my own: `uv run python -c ...` passes the exit code on (7), keeps an argument with a
+  space and a quote, and runs the runner's interpreter in the caller's folder; `uv run -q python ...`,
+  `uv --offline run python ...`, `uv run --directory . python ...` and `uv --version` are refused with exit 2;
+  totals 9 calls, 6 failed, as expected; afterwards the folder holds bin/ and the log only.
+- What the tool shows an agent (tools/holdout lines 40 to 52): for a real run the answer word and the board count;
+  the last 15 output lines, cut to 240 characters, for a plumbing only. So the two totals reach an agent in a
+  plumbing only, as the request says.
+
+Three precisions (none changes the pick):
+1. "Nothing can be installed through it" holds for uv's own forms. `uv run python -m pip ...` is a mapped form,
+   since it starts Python; here it ends with exit 1 (the .venv has no pip). It opens nothing new: the candidate's
+   command already runs under that interpreter and can start it itself, the box has no network, and the repository
+   is read-only in it.
+2. A version that puts a uv flag before `python` (`uv run -q python ...`) is refused, and in a real run it would
+   then fall back as silently as today. The plumbing with the same code is what catches it; joint-search-v2 uses the
+   plain form (check a: 4 calls, 0 failed).
+3. The protocol's "calls above failed" is the minimum. In the launch task (pcb-ne85) I ask for failed = 0 on the
+   plumbing's boards, or each failed call named with its cause. The log lies in a folder the candidate can write, as
+   the run's row files do: the totals are a witness for our own candidates, not a guard against a hostile one.
+Small: the stand-in file has 14 lines, not 13.
+
+Not checked by me: checks a, c and f run again (I read their records); execution of a file in the job's folder
+inside the tool's box (tried by nobody; the self-test decides at the first plumbing).
