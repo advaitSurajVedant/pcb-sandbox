@@ -107,6 +107,31 @@ def test_loaded_wave_keeps_the_run_out():
     assert g.build(RUN, 1, rows(), SUMMARY, META, tree(), loads({"6": 21.4}), IDS, SHA)["load"]["loaded_waves"] == []
 
 
+def test_set_aside_run_is_named_from_disk(tmp_path):
+    rid = next(iter(g.ASIDE))
+    d = tmp_path / "runs/eval" / rid / g.SUITE
+    d.mkdir(parents=True)
+    (d / "rows.jsonl").write_text("{}\n{}\n{}\n{}\n")
+    pre = "2026-10-12 01:10:46"
+    ls = [{"time": pre, "step": 1, "run": rid, "wave": "1", "label": "before", "loadavg": [45.69, 1.0, 1.0],
+           "marked": True},
+          {"time": "2026-10-12 01:15:16", "step": 1, "run": rid, "wave": "1", "label": "after",
+           "loadavg": [6.87, 1.0, 1.0], "pre_time": pre, "tsv_samples": [["2026-10-12T01:12:34", 43.5]],
+           "loaded_above": 21.4, "loaded": True}]
+    aside = g.set_aside(ls + loads(), tmp_path)
+    assert aside[0]["rows"] == 4 and aside[0]["loaded_waves"] == ["1"] and aside[0]["pre_load1"] == {"1": 45.69}
+    plain = g.build(RUN, 2, rows(), SUMMARY, META, tree(), loads(), IDS, SHA)
+    rep = g.with_aside(plain, aside)
+    assert rep["checks_failed"] == [] and list(rep)[-1] == "rows" and rep["set_aside_runs"] == aside
+    assert rep["mean_T2"] == plain["mean_T2"] and rep["rows"] == plain["rows"]
+    assert f"Set aside: {rid} (4 rows; LOADED waves ['1']" in g.markdown(rep) and "Set aside" not in g.markdown(plain)
+    # both checks can fail: the reported run is itself set aside; a set-aside run the disk shows whole and unloaded
+    assert g.with_aside(plain, [{**aside[0], "run_id": RUN}])["checks_failed"] == ["this_run_is_not_set_aside"]
+    assert g.with_aside(plain, [{**aside[0], "rows": 35, "loaded_waves": []}])["checks_failed"] == \
+        ["a_set_aside_run_shows_why_on_disk"]
+    assert g.set_aside(loads(), tmp_path / "none")[0]["rows"] == 0
+
+
 def test_sample_between_waves_goes_to_the_wave_before():
     tsv = [["2026-10-12T01:03:00", 40.0],   # inside wave 1: the recorder's business, not a gap sample
            ["2026-10-12T01:11:30", 30.0],   # between wave 2's post (01:11) and wave 3's pre (01:12)
