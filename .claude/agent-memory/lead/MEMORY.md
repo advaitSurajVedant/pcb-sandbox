@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a routed trial with a K-threshold word beside a floor and bar publish step](review_threshold_word_trial_and_floor_publish.md) — recount side columns too (kept_v4 was 0 on every row); open count at which K reaches x; spread = sample sd; print a table's header first
 - [PLAN that turns an UNSETTLED measure into a routed trial and orders a second suite's publish step](plan_trial_from_unsettled_measure_and_publish_by_first_suite_rules.md) — legal form by the pipeline's placer, two-word rule; inputs.py asserts; first suite's tool docstring before file names
 - [REVIEW of a class table whose word comes from per-board classes, beside a whole grid run](review_class_table_word_one_flip_and_remeasure.md) — list every one-board flip that changes the word and measure those boards again; eval diff allows RELEASES; rows.jsonl tiers.T2_legal_completion
 - [PLAN that ends a two-step block at step 1 and reads a yardstick's legality before making it a target](plan_end_block_at_step1_and_yardstick_legality.md) — bd search BEFORE counting; gap against the promotion candidate; load rule by load alone
