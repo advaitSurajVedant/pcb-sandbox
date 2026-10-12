@@ -1,0 +1,1297 @@
+{
+ "task": "pcb-c674",
+ "date": "2026-10-11",
+ "kind": "section 6 gate reading from stored rows (no run, no promote decision, no hidden-test call)",
+ "suite": "place-v1",
+ "release": "e7",
+ "scorer": "p1",
+ "release_commit": "fdd5eef",
+ "generated_by": "scoreboard/tools/decide_place_v1_e7.py",
+ "path": {
+  "decide_reads_the_stored_rows": true,
+  "decide_reads_the_stored_meta": false,
+  "role_named_in_code": false,
+  "word": "PATH-WITH-ADAPTER",
+  "note": "eval.compare.decide() is called on the stored rows; the condition-5 fields and the role come from the adapter (rules R3 and R5). Conditions 1 to 4 and the words are decide()'s own."
+ },
+ "rules": [
+  "R1 SIDES. Champion B = grid packing: the rows of its 3 A/A runs under e7 (grid-place-v1-p1-aa1-e7, -aa2-e7, -aa3-e7) as 3 seeds a board. They are the runs of the published bar (scoreboard/baselines/grid-e7-place-v1.json; eval/PROTOCOL.md section 11: the bar comes from 3 A/A runs). Candidate A = every stored e7 run of the version as seeds: placement-v4 its 3 runs (3 rows a board); joint-search-v2 its first run and the re-run of 8 boards (2 rows on those 8, 1 row on the other 26). The text: eval/compare.py takes per-(board, seed) rows and averages a board's seeds before anything else; section 6 condition 4 reads 'clean on every seed' for B and 'not clean' for A, which decide() reads as A's clean share below 1.",
+  "R2 SECOND READING, fixed now and labelled 'first run alone': A = the version's first run only (placement-v4-place-v1-p1-e7; joint-search-v2-place-v1-p1-e7), B as in R1. It never replaces R1's word; the report says whether it differs.",
+  "R3 ROLE. decide() promotes on the role 'dev' only, and no code names a role for a placement suite. The word of this task ('as far as the suite's own comparison goes') is decide() with the role dev. Beside it the report gives decide() with a guard role: that is place-v1's role since the human's letter B and the place-v2 release (comms/rfc/2026-10-11-second-placement-suite.md part (iii): place-v2 decides promotion, place-v1 guards), and there the best possible word is INCONCLUSIVE (promotion needs the dev suite).",
+  "R4 P0 FIRST. A void row (P0_ok false) must carry T0 false, T2 = 0, clean false and the flag P0, so that decide() reads it as a T0 failure with T2 0; a row that breaks this stops the tool.",
+  "R5 CONDITION 5 through an adapter (place_suite's meta.json has none of decide()'s six names): evaluator = the rows' evaluator; suite and suite_sha256 = the meta key's suite and manifest_sha256; budget = the pin (name, commit, eval_commit, budget_s, seed) and placer_cap_s; kicad_version = the versions in the routed rows' detail; hardware = the number of pinned CPUs and the jobs of the run (the runner stores no machine name: a gap, named in the report). Runs of one side that differ among themselves in these fields stop the tool. Every row must say scorer p1 and carry the pin.",
+  "R6 REGRESSION LIST. None exists for place-v1 (no earlier champion): condition 4 reads this suite only.",
+  "R7 WHAT COUNTS. Each rows.jsonl must be the composed e7 file (sha256 in runs/referee/e7-step3/place-composed-record.json; the grid's also in the bar file), and eval/ may differ from e7's release commit fdd5eef only in the release list and the five files of the place-v2 release, so eval/compare.py has the release's bytes. This is a gate reading, not a promote decision: a promotion also needs the hidden test's not-worse and, since letter B, rows on place-v2."
+ ],
+ "rules_sha256": "d8b3e4d0b214c19d9ddf5b4948f3f957d46694a1976e6b94d48b0344c5597001",
+ "rules_fixed": "2026-10-11 23:39:52",
+ "champion": {
+  "name": "grid packing",
+  "runs": [
+   "grid-place-v1-p1-aa1-e7",
+   "grid-place-v1-p1-aa2-e7",
+   "grid-place-v1-p1-aa3-e7"
+  ],
+  "rows": 102,
+  "bar": "scoreboard/baselines/grid-e7-place-v1.json",
+  "condition_5_fields": {
+   "evaluator": "e7",
+   "suite": "place-v1",
+   "suite_sha256": "90f48f358a24ecad2a85ca57a930c784f872306c770949bcb34755c32402b678",
+   "budget": {
+    "inner_router": {
+     "name": "fr-keepout v21",
+     "commit": "f5d8428",
+     "eval_commit": "cce1b7c",
+     "budget_s": 300.0,
+     "seed": 0
+    },
+    "placer_cap_s": 300.0
+   },
+   "hardware": {
+    "pinned_cpus": 16,
+    "jobs": 4
+   },
+   "kicad_version": "9.0.8"
+  }
+ },
+ "candidates": {
+  "placement-v4": {
+   "word": "REJECT",
+   "reason": "failed 4_no_regression",
+   "word_as_guard": "REJECT",
+   "reason_as_guard": "failed 4_no_regression",
+   "runs": [
+    "placement-v4-place-v1-p1-e7",
+    "placement-v4-place-v1-p1-aa2-e7",
+    "placement-v4-place-v1-p1-aa3-e7"
+   ],
+   "rows": 102,
+   "condition_5_fields": {
+    "evaluator": "e7",
+    "suite": "place-v1",
+    "suite_sha256": "90f48f358a24ecad2a85ca57a930c784f872306c770949bcb34755c32402b678",
+    "budget": {
+     "inner_router": {
+      "name": "fr-keepout v21",
+      "commit": "f5d8428",
+      "eval_commit": "cce1b7c",
+      "budget_s": 300.0,
+      "seed": 0
+     },
+     "placer_cap_s": 300.0
+    },
+    "hardware": {
+     "pinned_cpus": 16,
+     "jobs": 4
+    },
+    "kicad_version": "9.0.8"
+   },
+   "condition_4_boards": [
+    {
+     "board": "kitspace_aquarius",
+     "A_rows": [
+      {
+       "run": "placement-v4-place-v1-p1-e7",
+       "P0_ok": true,
+       "clean": false,
+       "T2": 1.0,
+       "T3": 1,
+       "t3_kinds": {
+        "by_type": {
+         "copper_edge_clearance": 1
+        },
+        "courtyards_overlap": {
+         "fixed_fixed": 0,
+         "with_free": 0
+        }
+       }
+      },
+      {
+       "run": "placement-v4-place-v1-p1-aa2-e7",
+       "P0_ok": true,
+       "clean": false,
+       "T2": 1.0,
+       "T3": 1,
+       "t3_kinds": {
+        "by_type": {
+         "copper_edge_clearance": 1
+        },
+        "courtyards_overlap": {
+         "fixed_fixed": 0,
+         "with_free": 0
+        }
+       }
+      },
+      {
+       "run": "placement-v4-place-v1-p1-aa3-e7",
+       "P0_ok": true,
+       "clean": false,
+       "T2": 1.0,
+       "T3": 1,
+       "t3_kinds": {
+        "by_type": {
+         "copper_edge_clearance": 1
+        },
+        "courtyards_overlap": {
+         "fixed_fixed": 0,
+         "with_free": 0
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "all_runs_as_seeds": {
+    "word": "REJECT",
+    "reason": "failed 4_no_regression",
+    "word_as_guard": "REJECT",
+    "reason_as_guard": "failed 4_no_regression",
+    "conditions": {
+     "1_integrity_and_no_shorts": true,
+     "2_not_worse": true,
+     "3_improves": true,
+     "4_no_regression": false,
+     "5_same_conditions": true
+    },
+    "numbers": {
+     "1": {
+      "A_boards_with_T0_false_or_T1_not_0": []
+     },
+     "2": {
+      "T2_lower_bound": 0.144861,
+      "clean_pass_lower_bound": 0.147059,
+      "needs_at_least": -0.005
+     },
+     "3": {
+      "T2": {
+       "n": 34,
+       "mean": 0.272247,
+       "lo": 0.144861,
+       "hi": 0.418294
+      },
+      "clean_pass": {
+       "n": 34,
+       "mean": 0.323529,
+       "lo": 0.147059,
+       "hi": 0.5
+      },
+      "T3": {
+       "n": 26,
+       "mean": -3.602564,
+       "lo": -7.038462,
+       "hi": -0.820513
+      },
+      "dominates_t0_t3": false,
+      "wins": 23,
+      "losses": 11,
+      "ties": 0,
+      "per_tier": {
+       "T2": {
+        "win": 12,
+        "loss": 0
+       },
+       "T5_vias": {
+        "win": 1,
+        "loss": 0
+       },
+       "T0": {
+        "win": 8,
+        "loss": 0
+       },
+       "T1": {
+        "win": 2,
+        "loss": 0
+       },
+       "T5_wl_ratio": {
+        "win": 0,
+        "loss": 10
+       },
+       "T3": {
+        "win": 0,
+        "loss": 1
+       }
+      }
+     },
+     "4": {
+      "B_clean_on_every_seed": [
+       "APC_AtariPunkConsole",
+       "HellScribe_HellScribe",
+       "IGN01A_IGN01A",
+       "PWRmeter_PWMeter",
+       "QRPCard_QRPCard",
+       "WordClock_v2.0_WordClock_v2",
+       "kitspace_aquarius",
+       "ozinverter_ozinverterkicad"
+      ],
+      "rows_of_A_on_them": {
+       "APC_AtariPunkConsole": 3,
+       "HellScribe_HellScribe": 3,
+       "IGN01A_IGN01A": 3,
+       "PWRmeter_PWMeter": 3,
+       "QRPCard_QRPCard": 3,
+       "WordClock_v2.0_WordClock_v2": 3,
+       "kitspace_aquarius": 3,
+       "ozinverter_ozinverterkicad": 3
+      },
+      "of_them_not_clean_for_A": [
+       "kitspace_aquarius"
+      ]
+     },
+     "5": {
+      "mismatch": []
+     }
+    },
+    "seeds_of_A_per_board": [
+     3
+    ],
+    "aggregate_A": {
+     "n": 34,
+     "clean_pass_rate": 0.558824,
+     "mean_T2": 0.99462,
+     "total_T1": 0.0,
+     "T1_unmeasured": 0,
+     "T0_failures": 0,
+     "mean_T3": 6.970588,
+     "T3_unmeasured": 0,
+     "median_wl_ratio": 1.357499,
+     "total_vias": 755.333333
+    },
+    "aggregate_B": {
+     "n": 34,
+     "clean_pass_rate": 0.235294,
+     "mean_T2": 0.722373,
+     "total_T1": 7.0,
+     "T1_unmeasured": 8,
+     "T0_failures": 8,
+     "mean_T3": 12.179487,
+     "T3_unmeasured": 8,
+     "median_wl_ratio": 1.167264,
+     "total_vias": 1545.666667
+    },
+    "per_board": [
+     {
+      "board": "1-Wire-Wing-pcb_1-Wire_Wing",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 0.979167,
+      "B_T2": 0.902778
+     },
+     {
+      "board": "16x12-bits-I2C_I2C_Servo",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.991071
+     },
+     {
+      "board": "74Logic_SA_ADC_SA-ADC",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 0.997768,
+      "B_T2": 0.796875
+     },
+     {
+      "board": "APC_AtariPunkConsole",
+      "result": "win",
+      "tier": "T5_vias",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "Amiga-A1012-PCB_Amiga-A1012",
+      "result": "win",
+      "tier": "T1",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.941581
+     },
+     {
+      "board": "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "AzizLight_AzizLight",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "Biscay_Blueeye_sipm-comp",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.909688
+     },
+     {
+      "board": "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "HellScribe_HellScribe",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "IGN01A_IGN01A",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "Open-Source-Power-Supply_PowerSupply_PCB",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.915254
+     },
+     {
+      "board": "PWRmeter_PWMeter",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "Phased-Array-Microphone-using-FPGA_SateliteMicrophone",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "QRPCard_QRPCard",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "RX5808_diversityModule",
+      "result": "win",
+      "tier": "T1",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 0.993197,
+      "B_T2": 0.948454
+     },
+     {
+      "board": "SynthDrumTrigger_Synth_Drum_Trigger",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.784314
+     },
+     {
+      "board": "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "WordClock_v2.0_WordClock_v2",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "a123-battery-integration_BCM",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 0.993827,
+      "B_T2": 0.987654
+     },
+     {
+      "board": "basic_esp_board_basic_esp_board",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "boards_shift-register-demo-v2",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "boatcontrol_NonLatchingNO30A",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "cat-trainer_teensy_base_pcb",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 0.940299,
+      "B_T2": 0.0
+     },
+     {
+      "board": "kitspace_aquarius",
+      "result": "loss",
+      "tier": "T3",
+      "A_clean": 0.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "kitspace_led_driver",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.958333
+     },
+     {
+      "board": "led_array_atmega8_led_array",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "motor-3xdrv8833-hw_ver1",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 0.928205,
+      "B_T2": 0.923077
+     },
+     {
+      "board": "one-shift-register_one-shift-register",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.646465
+     },
+     {
+      "board": "ozinverter_ozinverterkicad",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "rgb-led_rgb-led-v2",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 0.984615,
+      "B_T2": 0.938462
+     },
+     {
+      "board": "two-daisy-chained-shift-registers_two-shift-registers",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.916667
+     }
+    ]
+   },
+   "first_run_alone": {
+    "word": "REJECT",
+    "reason": "failed 4_no_regression",
+    "word_as_guard": "REJECT",
+    "conditions": {
+     "1_integrity_and_no_shorts": true,
+     "2_not_worse": true,
+     "3_improves": true,
+     "4_no_regression": false,
+     "5_same_conditions": true
+    },
+    "numbers": {
+     "1": {
+      "A_boards_with_T0_false_or_T1_not_0": []
+     },
+     "2": {
+      "T2_lower_bound": 0.144788,
+      "clean_pass_lower_bound": 0.147059,
+      "needs_at_least": -0.005
+     },
+     "3": {
+      "T2": {
+       "n": 34,
+       "mean": 0.272147,
+       "lo": 0.144788,
+       "hi": 0.418294
+      },
+      "clean_pass": {
+       "n": 34,
+       "mean": 0.323529,
+       "lo": 0.147059,
+       "hi": 0.5
+      },
+      "T3": {
+       "n": 26,
+       "mean": -3.602564,
+       "lo": -7.038462,
+       "hi": -0.820513
+      },
+      "dominates_t0_t3": false,
+      "wins": 23,
+      "losses": 11,
+      "ties": 0,
+      "per_tier": {
+       "T2": {
+        "win": 12,
+        "loss": 0
+       },
+       "T5_vias": {
+        "win": 1,
+        "loss": 0
+       },
+       "T0": {
+        "win": 8,
+        "loss": 0
+       },
+       "T1": {
+        "win": 2,
+        "loss": 0
+       },
+       "T5_wl_ratio": {
+        "win": 0,
+        "loss": 10
+       },
+       "T3": {
+        "win": 0,
+        "loss": 1
+       }
+      }
+     },
+     "4": {
+      "B_clean_on_every_seed": [
+       "APC_AtariPunkConsole",
+       "HellScribe_HellScribe",
+       "IGN01A_IGN01A",
+       "PWRmeter_PWMeter",
+       "QRPCard_QRPCard",
+       "WordClock_v2.0_WordClock_v2",
+       "kitspace_aquarius",
+       "ozinverter_ozinverterkicad"
+      ],
+      "rows_of_A_on_them": {
+       "APC_AtariPunkConsole": 1,
+       "HellScribe_HellScribe": 1,
+       "IGN01A_IGN01A": 1,
+       "PWRmeter_PWMeter": 1,
+       "QRPCard_QRPCard": 1,
+       "WordClock_v2.0_WordClock_v2": 1,
+       "kitspace_aquarius": 1,
+       "ozinverter_ozinverterkicad": 1
+      },
+      "of_them_not_clean_for_A": [
+       "kitspace_aquarius"
+      ]
+     },
+     "5": {
+      "mismatch": []
+     }
+    },
+    "aggregate_A": {
+     "n": 34,
+     "clean_pass_rate": 0.558824,
+     "mean_T2": 0.99452,
+     "total_T1": 0.0,
+     "T1_unmeasured": 0,
+     "T0_failures": 0,
+     "mean_T3": 6.970588,
+     "T3_unmeasured": 0,
+     "median_wl_ratio": 1.357499,
+     "total_vias": 756.0
+    }
+   },
+   "first_run_alone_differs": false
+  },
+  "joint-search-v2": {
+   "word": "PROMOTE",
+   "reason": "all gate conditions hold on the dev suite",
+   "word_as_guard": "INCONCLUSIVE",
+   "reason_as_guard": "gate holds on guard; promotion needs the dev suite",
+   "runs": [
+    "joint-search-v2-place-v1-p1-e7",
+    "joint-search-v2-place-v1-p1-rr-e7"
+   ],
+   "rows": 42,
+   "condition_5_fields": {
+    "evaluator": "e7",
+    "suite": "place-v1",
+    "suite_sha256": "90f48f358a24ecad2a85ca57a930c784f872306c770949bcb34755c32402b678",
+    "budget": {
+     "inner_router": {
+      "name": "fr-keepout v21",
+      "commit": "f5d8428",
+      "eval_commit": "cce1b7c",
+      "budget_s": 300.0,
+      "seed": 0
+     },
+     "placer_cap_s": 300.0
+    },
+    "hardware": {
+     "pinned_cpus": 16,
+     "jobs": 4
+    },
+    "kicad_version": "9.0.8"
+   },
+   "condition_4_boards": [],
+   "all_runs_as_seeds": {
+    "word": "PROMOTE",
+    "reason": "all gate conditions hold on the dev suite",
+    "word_as_guard": "INCONCLUSIVE",
+    "reason_as_guard": "gate holds on guard; promotion needs the dev suite",
+    "conditions": {
+     "1_integrity_and_no_shorts": true,
+     "2_not_worse": true,
+     "3_improves": true,
+     "4_no_regression": true,
+     "5_same_conditions": true
+    },
+    "numbers": {
+     "1": {
+      "A_boards_with_T0_false_or_T1_not_0": []
+     },
+     "2": {
+      "T2_lower_bound": 0.147932,
+      "clean_pass_lower_bound": 0.235294,
+      "needs_at_least": -0.005
+     },
+     "3": {
+      "T2": {
+       "n": 34,
+       "mean": 0.275584,
+       "lo": 0.147932,
+       "hi": 0.421545
+      },
+      "clean_pass": {
+       "n": 34,
+       "mean": 0.411765,
+       "lo": 0.235294,
+       "hi": 0.588235
+      },
+      "T3": {
+       "n": 26,
+       "mean": -3.794872,
+       "lo": -7.192308,
+       "hi": -1.076923
+      },
+      "dominates_t0_t3": true,
+      "wins": 23,
+      "losses": 11,
+      "ties": 0,
+      "per_tier": {
+       "T2": {
+        "win": 12,
+        "loss": 0
+       },
+       "T5_vias": {
+        "win": 1,
+        "loss": 0
+       },
+       "T0": {
+        "win": 8,
+        "loss": 0
+       },
+       "T1": {
+        "win": 2,
+        "loss": 0
+       },
+       "T5_wl_ratio": {
+        "win": 0,
+        "loss": 11
+       }
+      }
+     },
+     "4": {
+      "B_clean_on_every_seed": [
+       "APC_AtariPunkConsole",
+       "HellScribe_HellScribe",
+       "IGN01A_IGN01A",
+       "PWRmeter_PWMeter",
+       "QRPCard_QRPCard",
+       "WordClock_v2.0_WordClock_v2",
+       "kitspace_aquarius",
+       "ozinverter_ozinverterkicad"
+      ],
+      "rows_of_A_on_them": {
+       "APC_AtariPunkConsole": 1,
+       "HellScribe_HellScribe": 1,
+       "IGN01A_IGN01A": 1,
+       "PWRmeter_PWMeter": 1,
+       "QRPCard_QRPCard": 1,
+       "WordClock_v2.0_WordClock_v2": 1,
+       "kitspace_aquarius": 2,
+       "ozinverter_ozinverterkicad": 1
+      },
+      "of_them_not_clean_for_A": []
+     },
+     "5": {
+      "mismatch": []
+     }
+    },
+    "seeds_of_A_per_board": [
+     1,
+     2
+    ],
+    "aggregate_A": {
+     "n": 34,
+     "clean_pass_rate": 0.647059,
+     "mean_T2": 0.997957,
+     "total_T1": 0.0,
+     "T1_unmeasured": 0,
+     "T0_failures": 0,
+     "mean_T3": 6.794118,
+     "T3_unmeasured": 0,
+     "median_wl_ratio": 1.367751,
+     "total_vias": 819.0
+    },
+    "aggregate_B": {
+     "n": 34,
+     "clean_pass_rate": 0.235294,
+     "mean_T2": 0.722373,
+     "total_T1": 7.0,
+     "T1_unmeasured": 8,
+     "T0_failures": 8,
+     "mean_T3": 12.179487,
+     "T3_unmeasured": 8,
+     "median_wl_ratio": 1.167264,
+     "total_vias": 1545.666667
+    },
+    "per_board": [
+     {
+      "board": "1-Wire-Wing-pcb_1-Wire_Wing",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 0.979167,
+      "B_T2": 0.902778
+     },
+     {
+      "board": "16x12-bits-I2C_I2C_Servo",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.991071
+     },
+     {
+      "board": "74Logic_SA_ADC_SA-ADC",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 0.998884,
+      "B_T2": 0.796875
+     },
+     {
+      "board": "APC_AtariPunkConsole",
+      "result": "win",
+      "tier": "T5_vias",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "AVR-ISP_level-shifter_AVR-ISP_level-shifter",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "Amiga-A1012-PCB_Amiga-A1012",
+      "result": "win",
+      "tier": "T1",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.941581
+     },
+     {
+      "board": "Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "AzizLight_AzizLight",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "Biscay_Blueeye_sipm-comp",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.909688
+     },
+     {
+      "board": "E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "HellScribe_HellScribe",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "IGN01A_IGN01A",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "Open-Source-Power-Supply_PowerSupply_PCB",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "PSU-5V-6V-Dual9V_PSU-5V-6V-Dual9V",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.915254
+     },
+     {
+      "board": "PWRmeter_PWMeter",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "Phased-Array-Microphone-using-FPGA_SateliteMicrophone",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "QRPCard_QRPCard",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "RX5808_diversityModule",
+      "result": "win",
+      "tier": "T1",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 0.989796,
+      "B_T2": 0.948454
+     },
+     {
+      "board": "SynthDrumTrigger_Synth_Drum_Trigger",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.784314
+     },
+     {
+      "board": "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "WordClock_v2.0_WordClock_v2",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "a123-battery-integration_BCM",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.987654
+     },
+     {
+      "board": "basic_esp_board_basic_esp_board",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "boards_shift-register-demo-v2",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "boatcontrol_NonLatchingNO30A",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "cat-trainer_teensy_base_pcb",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 0.962687,
+      "B_T2": 0.0
+     },
+     {
+      "board": "kitspace_aquarius",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "kitspace_led_driver",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.958333
+     },
+     {
+      "board": "led_array_atmega8_led_array",
+      "result": "win",
+      "tier": "T0",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.0
+     },
+     {
+      "board": "motor-3xdrv8833-hw_ver1",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 0.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.923077
+     },
+     {
+      "board": "one-shift-register_one-shift-register",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.646465
+     },
+     {
+      "board": "ozinverter_ozinverterkicad",
+      "result": "loss",
+      "tier": "T5_wl_ratio",
+      "A_clean": 1.0,
+      "B_clean": 1.0,
+      "A_T2": 1.0,
+      "B_T2": 1.0
+     },
+     {
+      "board": "rgb-led_rgb-led-v2",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.938462
+     },
+     {
+      "board": "two-daisy-chained-shift-registers_two-shift-registers",
+      "result": "win",
+      "tier": "T2",
+      "A_clean": 1.0,
+      "B_clean": 0.0,
+      "A_T2": 1.0,
+      "B_T2": 0.916667
+     }
+    ]
+   },
+   "first_run_alone": {
+    "word": "PROMOTE",
+    "reason": "all gate conditions hold on the dev suite",
+    "word_as_guard": "INCONCLUSIVE",
+    "conditions": {
+     "1_integrity_and_no_shorts": true,
+     "2_not_worse": true,
+     "3_improves": true,
+     "4_no_regression": true,
+     "5_same_conditions": true
+    },
+    "numbers": {
+     "1": {
+      "A_boards_with_T0_false_or_T1_not_0": []
+     },
+     "2": {
+      "T2_lower_bound": 0.148142,
+      "clean_pass_lower_bound": 0.235294,
+      "needs_at_least": -0.005
+     },
+     "3": {
+      "T2": {
+       "n": 34,
+       "mean": 0.275836,
+       "lo": 0.148142,
+       "hi": 0.421817
+      },
+      "clean_pass": {
+       "n": 34,
+       "mean": 0.411765,
+       "lo": 0.235294,
+       "hi": 0.588235
+      },
+      "T3": {
+       "n": 26,
+       "mean": -3.794872,
+       "lo": -7.192308,
+       "hi": -1.076923
+      },
+      "dominates_t0_t3": true,
+      "wins": 23,
+      "losses": 11,
+      "ties": 0,
+      "per_tier": {
+       "T2": {
+        "win": 12,
+        "loss": 0
+       },
+       "T5_vias": {
+        "win": 1,
+        "loss": 0
+       },
+       "T0": {
+        "win": 8,
+        "loss": 0
+       },
+       "T1": {
+        "win": 2,
+        "loss": 0
+       },
+       "T5_wl_ratio": {
+        "win": 0,
+        "loss": 11
+       }
+      }
+     },
+     "4": {
+      "B_clean_on_every_seed": [
+       "APC_AtariPunkConsole",
+       "HellScribe_HellScribe",
+       "IGN01A_IGN01A",
+       "PWRmeter_PWMeter",
+       "QRPCard_QRPCard",
+       "WordClock_v2.0_WordClock_v2",
+       "kitspace_aquarius",
+       "ozinverter_ozinverterkicad"
+      ],
+      "rows_of_A_on_them": {
+       "APC_AtariPunkConsole": 1,
+       "HellScribe_HellScribe": 1,
+       "IGN01A_IGN01A": 1,
+       "PWRmeter_PWMeter": 1,
+       "QRPCard_QRPCard": 1,
+       "WordClock_v2.0_WordClock_v2": 1,
+       "kitspace_aquarius": 1,
+       "ozinverter_ozinverterkicad": 1
+      },
+      "of_them_not_clean_for_A": []
+     },
+     "5": {
+      "mismatch": []
+     }
+    },
+    "aggregate_A": {
+     "n": 34,
+     "clean_pass_rate": 0.647059,
+     "mean_T2": 0.998209,
+     "total_T1": 0.0,
+     "T1_unmeasured": 0,
+     "T0_failures": 0,
+     "mean_T3": 6.794118,
+     "T3_unmeasured": 0,
+     "median_wl_ratio": 1.367751,
+     "total_vias": 831.0
+    }
+   },
+   "first_run_alone_differs": false
+  }
+ },
+ "params": {
+  "GATE_EPS": 0.005,
+  "T2_TOL": 0.005,
+  "N_BOOT": 10000,
+  "SEED": 0,
+  "CONF": 0.95
+ },
+ "tree": {
+  "eval_differs_from_release_only_in": [
+   "eval/PROTOCOL.md",
+   "eval/RELEASES",
+   "eval/make_place_v2.py",
+   "eval/suites/place-v2.json",
+   "eval/tests/test_p1_release.py",
+   "eval/tests/test_place_v2.py"
+  ]
+ },
+ "release_would_add": [
+  "place_suite's meta.json under decide()'s names: candidate, evaluator, suite, suite_sha256, budget, hardware (as run_suite.hardware()), kicad_version, suite_role, and the scoring tree's commit (section 11's Limits already names the missing commit)",
+  "a role for each placement suite in eval/ (place-v2 dev, place-v1 guard), as run_suite.SUITE_ROLES has for the routing suites; today the roles stand only in the accepted request's part (iii)",
+  "a summary file that `python3 -m eval.compare A B` can read (it wants 'rows' and 'meta'; place_suite's summary.json has neither in that shape)",
+  "P0 as its own column of the per-board comparison (section 11: 'comparisons put P0 first'); decide() sees a P0 failure only as the void row's T0 failure"
+ ],
+ "limits": [
+  "The rows are stored rows scored again under e7 (composed runs); nothing was routed for this report.",
+  "Hardware in condition 5 is the pinned CPU count and jobs only; load at run time is in each row but not compared.",
+  "A candidate with 3 runs is held to 'clean in every run' on the champion's always-clean boards, a candidate with 1 run to that one run: the two candidates are not held to the same number of seeds (R1).",
+  "No place-v2 row exists yet, so no promote decision can be taken for a placement or search version today."
+ ],
+ "champions_json": "unchanged (no promote decision here)",
+ "hidden_test": "not called"
+}

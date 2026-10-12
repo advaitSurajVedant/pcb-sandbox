@@ -5,8 +5,22 @@ metadata:
   type: project
 ---
 
-place-v2 (second placement suite, rule B, scorer p1 unchanged): step 1 is **IN TREE** (2026-10-11 22:34, pcb-g10x,
-still in progress). 35 of the builder's 36 boards kept, bikedar_bikedar dropped (clause 3, one invalid_outline error
+**RELEASED 2026-10-11 23:30 (pcb-g10x CLOSED, step 2):** eval/RELEASES line `place-v2 9bf28c5… 1bc91bb…
+comms/rfc/2026-10-11-second-placement-suite.md`; release note comms/rfc/2026-10-11-place-v2-release-note.md (status
+accepted, no answer needed); the answered request's header set to `status: answered` (tools/pcb counts "status: open").
+No place-v2 row, bar or floor exists yet: NEXT = the first grid run (3 runs for bar + floor), specified by the lead.
+- **Tree rule since 9bf28c5:** the main tree's eval/ differs from e7's fdd5eef in the five place-v2 files, so
+  `publish.same_eval_tree("fdd5eef","HEAD")` is False: dev-v2 / dev-v1 / place-v1 runs from the main tree read
+  "informational" (worktree at fdd5eef needed); place-v2 runs count from a tree equal to 9bf28c5's eval/ (the main tree
+  until a waiting eval/ patch is applied).
+- **place-v2 grid run needs a recorder copy:** runs/referee/placement-v5-p1/rec.py pins REL fdd5eef + place-v1 and its
+  `pre` exits 1 in the main tree now. Copy it: same_eval_tree("9bf28c5","HEAD"), suite file place-v2 (35 ids = 9 waves,
+  last 3), `--manifest eval/suites/place-v2.json` on every place_suite call, tree commit + eval status into the run folder.
+- Slips to avoid: say a check's exit code only after seeing it (run it plain, alone); `git worktree prune` in a compound
+  call is refused; never write a clock time from memory into a note (take it from `date`).
+
+History of step 1: place-v2 (second placement suite, rule B, scorer p1 unchanged): step 1 was **IN TREE** (2026-10-11 22:34, pcb-g10x).
+35 of the builder's 36 boards kept, bikedar_bikedar dropped (clause 3, one invalid_outline error
 of the board itself). Applied patch `runs/referee/place-v2-draft/place-v2.patch` (sha256 9d1a619b…6d24, 5 files);
 `eval/suites/place-v2.json` sha256 de7d9abe…eb75b. Whole eval/tests in the main tree: 312 passed.
 Follows [[second-placement-suite-request]].

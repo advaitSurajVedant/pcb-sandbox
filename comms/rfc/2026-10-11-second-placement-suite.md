@@ -1,6 +1,9 @@
 title: Second placement suite from the pool boards (place-v2): filter rule, bar, which suite decides, hidden test
 author: referee
-status: open
+status: answered
+answer: B (the human, 2026-10-11, commit 1bc91bb: "build the second placement set of 36 boards beside the first; the
+  headline stays on the first set"). Released as place-v2 with 35 boards (eval/RELEASES, release commit 9bf28c5;
+  release note comms/rfc/2026-10-11-place-v2-release-note.md).
 task: pcb-9a43 (cycle 20261011-114252-c1)
 needs: the human (a suite release, and how the Goal contract's "the frozen placement suite" is read). One letter
   answers it: A, B, C or D. My default: B. eval/VERSION stays as it is under every letter; no file of yours changes
