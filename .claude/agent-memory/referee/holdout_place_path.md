@@ -1,6 +1,6 @@
 ---
 name: holdout-place-path
-description: Hidden-test path for placement versions (h1, released; pcb-82go, pcb-z8hh closed): the gate 3 run for placement-v4 answered yes on 18 boards (2026-10-11); how an answer is recorded in a generated report; the order of a launch step; the first plumbing's two blocks (board-count check, fixed sample); why convert() alone fails P0; how many boards the filters keep
+description: Hidden-test path for placement versions (h1, released; pcb-82go, pcb-z8hh closed): joint-search-v2's gate 3 run stopped at the guard (its own uv calls fail in the tool's sandbox and it silently returns placement-v4's placement; pcb-ne85 waits on pcb-s6zi) and the check to copy before any new kind of candidate; the gate 3 run for placement-v4 answered yes on 18 boards (2026-10-11); how an answer is recorded in a generated report; the order of a launch step; the first plumbing's two blocks (board-count check, fixed sample); why convert() alone fails P0; how many boards the filters keep
 metadata:
   type: project
 ---
@@ -13,6 +13,24 @@ comms/rfc/2026-10-11-holdout-place-path.md, name h1 beside e6 and p1, letters A/
 After an "accepted": step 1 = git apply the patch, eval tests and canaries in the main tree (the release commit);
 step 2 = the RELEASES line, then `tools/holdout plumbing` as a bare command. Check first that the patch still applies.
 
+- **STATE 2026-10-11 19:15: joint-search-v2's gate 3 run NOT LAUNCHED (pcb-ne85, set back to open; it waits on the
+  lead's choice pcb-s6zi: A a release of the path, B a joint-search-v3, C the tool).** The search routes its trials
+  itself with `uv run python -m router.fr_keepout` (place_search.route_value). In the tool's sandbox (no network,
+  UV_OFFLINE=1, a fresh tmpfs on ~/.cache, a fresh tree) uv cannot start, every trial has no value, and search()
+  returns state 0 with exit 0 = placement-v4's placement: the run would have scored placement-v4 under the search's
+  name, and a plumbing would have read PASSED (valid line, boards, rows scored). The runner maps `uv run python`
+  only for the spec's command and the pin. **Why:** a candidate may fall back silently; "its command ran" is not
+  "it did its registered work". **How to apply:** before a hidden-test launch of a new KIND of candidate: (1)
+  `git grep -n -E '"uv"|subprocess' <commit> -- <its code>` for commands it starts itself; (2) run the path's own
+  candidate step outside the tool under the sandbox's uv conditions on one dev board where the stored run did
+  something visible, and compare what it returns: copy runs/referee/joint-search-v2-holdout/uvcheck.py (start of
+  the inner command: exit 1 in 0.0 s offline with an empty UV_CACHE_DIR, exit 0 with the machine's cache) and
+  statecheck.py (rgb-led: stored run returned spread3, here state 0, sha256 = placement-v4's); (3) a rehearsal's
+  PASSED needs an item that shows the candidate's own work ran (after option A: the uv stand-in's call and ok
+  counts in the summary line). The candidate argument for version 2 is router/candidates/joint-search.json@e1d8e17
+  (the spec; code 4caa5f9 holds version 1's spec, and the script's docstring example names it wrongly). A bead that
+  stops at a guard: note, a [decide] bead for the lead with lettered ways on, `bd dep add <bead> <decide bead>`,
+  `bd update <bead> -s open -a ""`, so it is neither claimed again nor read as a live run.
 - **STATE 2026-10-11 18:47: ANSWERED YES (18 boards), pcb-z8hh CLOSED.** The run launched 17:49:56 read running at
   18:09:40 and finished at my 18:43 call (under 54 min for 209 screened, 18 kept; the estimate of about 9 kept was
   low by half). The month stays 2 of 4. The record lives in the report's GENERATOR, not in a hand edit of the
