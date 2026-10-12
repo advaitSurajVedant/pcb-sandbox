@@ -649,3 +649,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-10 08:53 | lead:PLAN | ok | 39 | 32/39.9k (951.9k) | 4 | 0 | cd0b810 | PLAN for cycle 20261010-084627-c1 is done. It is a wait cycle: the hidden test for fr-kee… |
 | | logbook | | | | | | d5c243a | run history and failures updated |
 
+near-cap builder 65
