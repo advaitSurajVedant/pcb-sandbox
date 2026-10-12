@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a hidden-test launch the Referee stopped: the candidate starts uv itself](review_hidden_test_not_launched_inner_uv.md) — my guard list missed what the candidate starts in the sandbox; git grep -c per tested commit as witness; a folder list by -newermt is not a file change; decision bead for the PLAN gets a lead note with a lean
 - [PLAN after a gate 3 pass: 2 hidden-test runs left for 3 uses](plan_hidden_run_order_after_gate3.md) — section 6 condition 4 from stored rows names the promotion candidate; spec@commit trap (code commit 4caa5f9 = spec v1, v2 at e1d8e17); launch first, no-routing steps beside it; $0.2 per call past 100k tokens
 - [REVIEW: a hidden-test yes passes gate 3 beside a data-copy step](review_gate3_hidden_yes_beside_data_copy.md) — W at gate 3 from the record (21 -> 15), since-gain counts no-version steps; lead witnesses = report diff + bead note + tests; count board folders by id (a .claude folder sits there); never cat a json of unknown size
 - [PLAN that rewrites a data spec my own check had failed](plan_rewrite_failed_data_spec_dry_run.md) — look.py runs every assertion of the new spec on stored files first; bd through subprocess list args; scratch-first Referee content step
