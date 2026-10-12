@@ -1,0 +1,8 @@
+{"run_id": "2026-10-12-builder-h5nb-01", "role": "builder", "task": "pcb-h5nb",
+ "hypothesis": "fr-keepout-v22's --mask-clearance keeps the copper the pinned router deletes on place-v2 boards (G >= .010 of mean T2)",
+ "commit": "643444d", "config": {"router": "fr-keepout tree 5a50705, 300 s, seed 0; OFF = default, ON = --mask-clearance", "eval_commit": "cce1b7c", "scripts": ["scripts/pv2_deleted_type.py", "scripts/pv2_mask_trial.py"]},
+ "dataset": "place-v2 placement-v4 boards with COND yes (kitspace_120, rgb-strip)", "seeds": [0],
+ "budget": {"wall_s": 3000, "gpu_h": 0}, "used": {"wall_s": 620, "gpu_h": 0},
+ "outputs": ["runs/builder/pv2-deleted-type/"],
+ "informational_metrics": {"word": "MASK-KEEPS", "G": 0.013262, "boards_cond_yes": 2, "mean_open_off_on": {"kitspace_120": [134.5, 70], "rgb-strip": [12, 4]}},
+ "status": "done"}
