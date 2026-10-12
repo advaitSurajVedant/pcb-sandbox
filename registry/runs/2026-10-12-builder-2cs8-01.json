@@ -1,0 +1,8 @@
+{"run_id": "2026-10-12-builder-2cs8-01", "role": "builder", "task": "pcb-2cs8",
+ "hypothesis": "once the fallback's grid knows edge arcs (ARC), drilled holes (HOLE) and pad mask openings (MASK), the copper it closes survives its own cleanup (share >= .10 of connections on mearm)",
+ "commit": "dbd2a1d (+ uncommitted scripts)", "config": {"grid": "scripts/gridroute_x.py, env GRIDX = ARC,HOLE,MASK (diff 106 lines, all behind switches)", "replays": "scripts/grid_x_board.py (copy of fb_deleted_board.py, fallback.GRIDROUTE swapped), no Freerouting, no router edit", "boards": "3 dev-v2 (v22 e7 c1) + 3 place-v2 (placement-v4 r1; LED from the pcb-w2nj stored run)"},
+ "dataset": "runs/eval/fr-keepout@v22-e7-c1/dev-v2, runs/eval/placement-v4-place-v2-e7-r1/place-v2", "seeds": [0],
+ "budget": {"wall_s": 3600, "gpu_h": 0}, "used": {"wall_s": 400, "gpu_h": 0},
+ "outputs": ["runs/builder/grid-x/README.md", "runs/builder/grid-x/table.tsv", "runs/builder/grid-x/summary.json"],
+ "informational_metrics": {"word": "FIX-CLOSES", "mearm_share": 0.4286, "rgb_strip_share": 0.2821, "no_worse": true, "calls": 20},
+ "status": "done"}
