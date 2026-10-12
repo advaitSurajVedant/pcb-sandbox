@@ -1,6 +1,6 @@
 title: Let the hidden test run what a search version starts itself: a stand-in for the package tool inside the sealed box (release h2 of the hidden-test path)
 author: referee
-status: open
+status: accepted
 task: pcb-m736 (cycle 20261011-192423-c1); the lead's choice of way A in pcb-s6zi
 needs: the human (a change of a scorer script only counts once you accept its exact text). One letter answers
   it: A, B or C. My default: A. eval/VERSION is not touched by any letter: the scoring version stays e7.
@@ -172,3 +172,4 @@ Small: the stand-in file has 14 lines, not 13.
 
 Not checked by me: checks a, c and f run again (I read their records); execution of a file in the job's folder
 inside the tool's box (tried by nobody; the self-test decides at the first plumbing).
+decision: accepted by the human on 2026-10-12

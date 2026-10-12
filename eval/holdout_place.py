@@ -4,7 +4,7 @@ hidden test, a placement version runs as the champion router does"; eval/PROTOCO
 tools/holdout starts it as it starts eval/holdout.py: the same sandbox, PCB_HOLDOUT and PCB_HOLDOUT_OUT, and the
 same last output line  {"boards": N, "candidate": {"mean_t2": x, "t0t1": k}, "reference": {"mean_t2": y, "t0t1": m}}
   tools/holdout plumbing NAME --need better python3 eval/holdout_place.py \
-      --candidate router/candidates/joint-search.json@4caa5f9 --reference grid
+      --candidate router/candidates/joint-search.json@e1d8e17 --reference grid
   options: --reference grid | <spec path>@<commit> (default grid), --jobs J (default 4), --keep N (default 40)
 
 It scores nothing by itself: P0, the pinned inner router and the tiers are scorer p1's (eval.place_suite.one_board,
@@ -17,6 +17,13 @@ copy (eval.place_v1_make_input.convert) and the keep rule is eval.make_place_v1.
    its pinned tree. Trees are built under PCB_HOLDOUT_OUT/trees (the repository is read-only here), and commands
    that start with "uv run python" run under this interpreter (no network for uv), as in eval/holdout.py. The run
    stops (exit 2) when a side's or the pin's uv.lock pins a package that HEAD's uv.lock does not pin the same way.
+   What a candidate starts itself goes the same way (release h2): after that lock check a stand-in named uv is
+   put first on PATH for every process of the run (PCB_HOLDOUT_OUT/bin/uv). `uv run python <args>` runs <args>
+   under this interpreter; every other uv call is refused with exit 2 and one line on stderr, so no package can
+   enter this way. Per call it appends "start" and then "ok" or the exit code to PCB_HOLDOUT_OUT/uv-standin.log,
+   and the summary line has two totals: calls, and failed = the calls that did not end with exit 0 (a non-zero
+   exit, a refused call, or a call killed before its end, as at its caller's time limit). The run stops
+   (exit 2) when a child process does not find the stand-in as its uv.
 2. Gate: the canary gate (PROTOCOL §3), as in eval/holdout.py; a failure ends the run without a verdict (exit 4).
 3. Boards. Every PCB_HOLDOUT/*/unrouted.kicad_pcb goes through the frozen conversion (reference = the human
    placement, input = the free parts below the outline, fixed.json) and then through finish(): the two steps
@@ -42,7 +49,7 @@ copy (eval.place_v1_make_input.convert) and the keep rule is eval.make_place_v1.
    that ends in an error (not "no fit"), ends the run without a verdict (exit 3); no board kept: exit 5, no verdict.
 Private files in PCB_HOLDOUT_OUT: screen.jsonl, rows-filter.jsonl, rows-candidate.jsonl, rows-reference.jsonl,
 summary.json. stdout has a start line, a summary line of counts and the verdict line; stderr has progress lines.
-None of them names a board.
+None of them names a board. The stand-in's two files are private too: bin/uv and uv-standin.log.
 """
 from __future__ import annotations
 
@@ -52,7 +59,9 @@ import json
 import os
 import queue
 import random
+import shlex
 import shutil
+import subprocess
 import sys
 import time
 from collections import Counter
@@ -103,6 +112,66 @@ def lock_conflicts(commits: list[str]) -> list[str]:
     """Packages that a commit's uv.lock pins and HEAD's uv.lock (what the .venv is built from) does not pin so."""
     head = lock_pins(H.git("show", "HEAD:uv.lock"))
     return sorted({f"{c[:7]}: {n} {v}" for c in commits for n, v in lock_pins(H.git("show", f"{c}:uv.lock")) - head})
+
+
+UV_LOG = "uv-standin.log"
+# The stand-in's text; {log} and {py} are shell-quoted absolute paths (install_uv_standin).
+UV_STANDIN = """#!/bin/sh
+# Stand-in for uv in the hidden test's sandbox (eval/holdout_place.py, release h2): no network, no package enters.
+# `uv run python <args>` runs <args> under the runner's interpreter; every other call is refused.
+echo start >> {log}
+if [ "$1" = run ] && [ "$2" = python ]; then
+  shift 2
+  {py} "$@"
+  rc=$?
+else
+  echo "uv stand-in (hidden test): only 'uv run python <args>' runs here" >&2
+  rc=2
+fi
+if [ "$rc" -eq 0 ]; then echo ok >> {log}; else echo "$rc" >> {log}; fi
+exit "$rc"
+"""
+
+
+def install_uv_standin(out: Path, py: str) -> Path:
+    """Write the stand-in as out/bin/uv and put out/bin first on this process's PATH. Every command of the run
+    inherits it (eval.e2e.child_env keeps PATH), and so does what a candidate starts with a copy of its own
+    environment. Returns the call log, out/uv-standin.log."""
+    out = Path(os.path.abspath(out))
+    log, bindir = out / UV_LOG, out / "bin"
+    bindir.mkdir(parents=True, exist_ok=True)
+    (bindir / "uv").write_text(UV_STANDIN.format(log=shlex.quote(str(log)), py=shlex.quote(str(py))))
+    os.chmod(bindir / "uv", 0o755)
+    rest = [p for p in os.environ.get("PATH", "").split(os.pathsep) if p and p != str(bindir)]
+    os.environ["PATH"] = os.pathsep.join([str(bindir), *rest])
+    return log
+
+
+def uv_standin_works(log: Path) -> bool:
+    """True when a child process that calls `uv` gets the stand-in (not another uv further down PATH, as it would
+    where the folder forbids execution) and Python runs through it. The self-test's own lines leave the log."""
+    from eval import e2e
+
+    try:
+        r = subprocess.run(["uv", "run", "python", "-c", "print('uv-standin-ok')"], env=e2e.child_env(),
+                           capture_output=True, text=True, timeout=120)
+        lines = log.read_text().split()
+    except (OSError, subprocess.SubprocessError):
+        return False
+    finally:
+        log.unlink(missing_ok=True)
+    return r.returncode == 0 and r.stdout.strip() == "uv-standin-ok" and lines == ["start", "ok"]
+
+
+def uv_totals(log: Path) -> dict:
+    """calls: every call of the stand-in. failed: the calls that did not end with exit 0 (a non-zero exit, a
+    refused call, or a call killed before its end, as at its caller's time limit)."""
+    try:
+        lines = log.read_text().split()
+    except OSError:
+        lines = []
+    calls = lines.count("start")
+    return {"calls": calls, "failed": calls - lines.count("ok")}
 
 
 def placer_command(cmd: list[str], cap_s: float, py: str) -> list[str]:
@@ -327,6 +396,10 @@ def main(argv: list[str] | None = None) -> int:
     if bad:
         print(f"holdout_place: uv.lock of a side or of the pin is not HEAD's for {bad[:5]}", file=sys.stderr)
         return 2
+    uv_log = install_uv_standin(out, sys.executable)
+    if not uv_standin_works(uv_log):
+        print("holdout_place: a child process does not find the uv stand-in as its uv", file=sys.stderr)
+        return 2
     meta = {"holdout": "start", "path": "placement", "boards": len(boards), "keep": a.keep, "order_seed": ORDER_SEED,
             "jobs": a.jobs, "cpus": len(cpus), "scorer": e2e.SCORER, "evaluator": metrics.EVALUATOR,
             "eval_commit": head[:12], "placer_cap_s": cap,
@@ -394,8 +467,10 @@ def main(argv: list[str] | None = None) -> int:
 
     exc = {s: {r["board"] for r in rows[s] if r.get("harness_exception")} for s in SIDES}
     one_sided = exc["candidate"] ^ exc["reference"]
-    summary = {"holdout": "summary", "wall_s": round(time.monotonic() - t_start, 1), "filters": filters,
-               "harness_exceptions": {s: len(exc[s]) for s in SIDES}, **{s: side_counts(rows[s]) for s in SIDES}}
+    # the stand-in's totals come second: tools/holdout shows the first 240 characters of a plumbing's lines
+    summary = {"holdout": "summary", "uv_standin": uv_totals(uv_log), "wall_s": round(time.monotonic() - t_start, 1),
+               "filters": filters, "harness_exceptions": {s: len(exc[s]) for s in SIDES},
+               **{s: side_counts(rows[s]) for s in SIDES}}
     (out / "summary.json").write_text(json.dumps({"meta": meta, "summary": summary, "verdict": H.verdict(rows)},
                                                  indent=1))
     print(json.dumps(summary), flush=True)
