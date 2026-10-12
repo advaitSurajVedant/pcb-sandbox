@@ -27,6 +27,19 @@ The lead's stop rules for runs 2 and 3: a LOADED wave stops the run at that wave
 aa2c / aa3b); 3 recorder refusals (exit 3) in a row end the step; no sleep loops. A new run id must be added to
 rec.py's RUNS and to plan.json's runs (check compares them), and a set-aside run to the report tool's ASIDE.
 
+**State after step 3 (2026-10-12 03:41):** run 3 is NOT done. `grid-place-v2-e7-aa3` was stopped at wave 2 by the
+lead's rule 1 (load.tsv sample 23.59 at 03:33:53 inside the wave; 8 rows, informational, in no floor and no bar).
+Report scoreboard/reports/2026-10-12-place-v2-grid-run3-not-entered.json and .md (tool mode
+`place_v2_grid_run.py RUN N --stopped`, the run must be in NEXT_ID). Prepared: rec.py RUNS and plan.json end with
+`grid-place-v2-e7-aa3b` (check ok), ASIDE names aa3 from report 3 on (ASIDE_FROM), so the next step is step 4 =
+aa3b's 9 waves, `place_v2_grid_run.py grid-place-v2-e7-aa3b 3`, close with aa1, aa2b, aa3b. Read the bead's last
+note and the PLAN first: I asked the lead whether to fix (a) a between-waves hold or (b) a run composed from
+not-LOADED waves before aa3b's data. Bursts that night: 03:21:49 (23.05) and 03:33:53 (23.59), 12 min apart, half
+the height of the 2-hourly ones (43 to 52); a wait rule I wrote on the bead before the readings avoided the first
+and not the second. A pre-wait is my own choice, not the lead's spec: write its rule on the bead BEFORE the
+readings, with a latest start time, and say it in the note. place_suite writes summary.json after every wave
+(n = rows so far): unfinished = n != 35, not a missing file.
+
 **The slip to avoid:** I started aa2's wave 1 although `pre` printed a 1-minute load of 45.69 (all 32 CPUs busy),
 because the recorder only marked waves above 6. A reading before a wave that is above the LOADED limit spoils the
 run before it starts. rec.py `pre` now exits 3 there (4th word `go` overrides): on exit 3 wait and read again in a
