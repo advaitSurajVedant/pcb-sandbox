@@ -1,0 +1,22 @@
+{
+ "run_id": "2026-10-11-builder-0m6o-01",
+ "role": "builder",
+ "task": "pcb-0m6o",
+ "hypothesis": "With budget_s 540 in place of 300 (pin fr-keepout v21 f5d8428, seed 0, placement-v4 stored placements) at least 3 of the CORE boards (budget_both True, 6 expected) end with open_540 = 0 and T2 = 1.",
+ "commit": "2016981",
+ "config": {
+  "router": "fr-keepout v21 f5d8428 via eval.e2e",
+  "budget_s": 540,
+  "seed": 0,
+  "waves": "4 boards at a time, taskset 8-15,24-31, process killed at 585 s",
+  "sets": "runs/builder/pool-time/sets.json (CORE 6, EDGE 2, CHECK 4)",
+  "word_rule": "over routed non-LOADED CORE (n): TIME-CLOSES closed>=3; TIME-PARTLY closed<=2 and below_band>=4 (all if n<6); TIME-NO else; CUT if n<4. LOADED = load1>8.0 at wave start."
+ },
+ "dataset": "runs/builder/pool-open-stage/boards.tsv",
+ "seeds": [0],
+ "budget": {"wall_s": 3600, "gpu_h": 0},
+ "used": {"wall_s": 1700, "gpu_h": 0},
+ "outputs": ["runs/builder/pool-time/"],
+ "informational_metrics": {"word": "TIME-PARTLY", "core_closed": 0, "core_below_band": 5, "edge_closed": 0, "check_outside_band": 0},
+ "status": "done"
+}
