@@ -1,0 +1,8 @@
+{"run_id": "2026-10-12-builder-no12-01", "role": "builder", "task": "pcb-no12",
+ "hypothesis": "the extra open connections of --grid-rules on pwm-2420-lus come from one term of the drilled-hole rule that over-blocks; making it exact lets --grid-rules pass R1 to R5",
+ "commit": "uncommitted at run time (driver commits the step)", "config": {"router": "fr_keepout, fallback grid replays (no Freerouting) + 3 routed mearm runs and 2 rgb-strip runs of the v23 command", "switch": "grid-rules", "set": "ARC+HOLE(H4 skipped when covered)+MASK"},
+ "dataset": "runs/builder/grid-v23/boards.json (28 dev-v2 under v22 e7 c1 + 23 place-v2 under placement-v4 r1)", "seeds": [0],
+ "budget": {"wall_s": 3600, "gpu_h": 0}, "used": {"wall_s": 2400, "gpu_h": 0},
+ "outputs": ["runs/builder/grid-v23b/README.md", "runs/builder/grid-v23b/r3.json", "router/candidates/fr-keepout.json"],
+ "informational_metrics": {"cause": "H4 (via drill vs track) is a subset of the copper rule: no extra obstacle, +5 s grid time per call, pwm loses 2 connections to the deadline", "R1": "pass", "R2": "pass", "R3": "pass: 51 boards, 10 better, 40 same, 0 worse", "R4": "pass: mearm 3 of 3 T2 1.0 T3 0", "R5": "pass", "word": "REGISTERED fr-keepout-v23"},
+ "status": "done"}
