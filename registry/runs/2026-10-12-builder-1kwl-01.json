@@ -1,0 +1,8 @@
+{"run_id": "2026-10-12-builder-1kwl-01", "role": "builder", "task": "pcb-1kwl",
+ "hypothesis": "on place-v2's BUDGET boards under placement-v4 the pinned router was still closing connections when cut: P >= .010 from the last-120 s rate x 240 s",
+ "commit": "f025846", "config": {"router": "none (stored logs of fr-keepout v21 pin, 300 s)", "rule": "runs/builder/pv2-budget-time/RULE.md"},
+ "dataset": "runs/builder/pool-v2-route{,-b}, pool-v2-b6/v4{,b}, pool-ref-route (stored)", "seeds": [],
+ "budget": {"wall_s": 0, "gpu_h": 0}, "used": {"wall_s": 5, "gpu_h": 0},
+ "outputs": ["runs/builder/pv2-budget-time/"],
+ "informational_metrics": {"word": "TIME-BOUND", "P": 0.013098, "P_max_ab": 0.016269, "P_late60": 0.014812, "P_human120": 0.005534, "not_read_rows": 0},
+ "status": "done"}

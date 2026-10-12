@@ -233,7 +233,7 @@ def table():
                 "open_r1": rt["r1"]["open"] if rt["r1"] else None, "open_r2": rt["r2"]["open"] if rt["r2"] else None,
                 "open_legal": ol, "search_left": sl, "open_human_r1": g["open_human_r1"],
                 "kept": round(kept(sl, ol, conn), 6) if ol is not None else 0.0,
-                "kept_v4": round(kept(sl, ov4, conn), 6) if ok_form else 0.0,
+                "kept_v4": round(kept(ov4, ol, conn), 6) if ol is not None else 0.0,
                 "left_worth": g["left_worth"], "clean_r1": rt["r1"]["clean"] if rt["r1"] else None,
                 "clean_r2": rt["r2"]["clean"] if rt["r2"] else None,
                 "loaded": ",".join(r for r in ("r1", "r2") if (b, r) in loaded_b), "_clean2": clean2})
