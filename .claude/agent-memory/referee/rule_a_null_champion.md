@@ -1,6 +1,6 @@
 ---
 name: rule-a-null-champion
-description: Rule A (eval.compare.decide) passes none of the champion's own 3 runs on dev-v2 under e7 (measured 2026-10-11, pcb-7yts closed) - what that means when a rule A verdict reads inconclusive, and the tool pair to copy for the next null check
+description: Rule A (eval.compare.decide) passes none of the champion's own 3 runs on dev-v2 under e7 (pcb-7yts), and what the request's options A and B read there (pcb-n1bx, 4 of 6 each) - what to write beside an inconclusive, and the tool pairs to copy
 metadata:
   type: project
 ---
@@ -15,6 +15,13 @@ clean-share line equals fr-keepout-v22's published one figure for figure (-.0238
 .00595, more than GATE_EPS .005, and the bootstrap's lower end lands there even when the mean is positive (c2, c3:
 18 clean boards, mean +.0119, lower end -.0119).
 
+Options of the lead's request (comms/rfc/2026-10-11-promote-comparison-flipping-boards.md, open; pcb-n1bx closed;
+report scoreboard/reports/2026-10-11-rule-a-options-v21-e7.md): condition 2 holds in 0 of 6 dev-v2 null lines as
+released, 4 of 6 under A (clean share over boards steady in B's rows) and 4 of 6 under B (lower end against -m,
+m = 2.5 x the noise files' se on the clean flag = .0631 = 3.5 boards). The same two fail under both: c1 with one
+left out (clean share) and c2 with one left out (T2). v22's rows: no failing condition on dev-v2 under A or B
+(informational, not a verdict).
+
 **How to apply:**
 - When a rule A verdict on dev-v2 reads inconclusive by condition 2's clean share, write beside it that the
   champion's own runs read the same (cite the report). It is a fact about the comparison, not about the candidate.
@@ -23,7 +30,17 @@ clean-share line equals fr-keepout-v22's published one figure for figure (-.0238
 - After a champion or bar change, repeat the null check before reading a rule A verdict: copy
   scoreboard/tools/rule_a_null_v21_e7.py (steps rules, run; control = the last published verdict out of the tool's
   own path) and runs/referee/rule-a-null/verify.py (raw rows, no eval.compare, --selftest). About 35 tool calls.
+- If the human accepts A or B: my release request starts from scoreboard/tools/rule_a_options_v21_e7.py (rules,
+  run, note; formulas O4, O5 in its READING) and runs/referee/rule-a-options/verify.py (701 checks); acceptance =
+  the null run and the two controls again.
+- A "steady in B's rows" rule depends on how many runs the bar has: over 2 runs a 3-run flip board can look steady
+  (c1 with one left out fails option A on cat-trainer). Say per line which boards were left out.
+- A made-worse control built on a run that already sits below the bar (c1: none of the 3 flip boards clean) cannot
+  show how loose a margin rule is. Ask for, or name as not run, a control level with the bar.
 - Do not predict a bootstrap lower end from the mean or from clean counts: my guess (only the run with fewer clean
   boards fails) was wrong. Write the reading first, then run.
 - Condition 2 has two parts (T2, clean share); T3 is not in it (eval/compare.py 170-171, PROTOCOL.md 164).
+- A note with a line cap for another role's file: generate it, refuse to append above the cap, put an unbreakable
+  path last in its sentence (it cost a wrapped line twice), append once by the script, and check with git diff
+  that only lines were added.
 - JSON peeks in a bead that forbids inline python: `jq -c '<filter>' file` as one plain command.

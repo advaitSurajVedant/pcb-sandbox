@@ -16,9 +16,10 @@ from router.search.loop import search  # noqa: E402
 
 name, outdir = sys.argv[1], Path(sys.argv[2])
 budget = float(sys.argv[3]) if len(sys.argv) > 3 else 300.0
+rip_k = int(sys.argv[4]) if len(sys.argv) > 4 else 1
 outdir.mkdir(parents=True, exist_ok=True)
 t0, t_start = time.monotonic(), time.strftime("%T")
-info = search(Path("data/boards") / name / "input.kicad_pcb", outdir / "out.kicad_pcb", budget, 0)
+info = search(Path("data/boards") / name / "input.kicad_pcb", outdir / "out.kicad_pcb", budget, 0, rip_k)
 info["wall_s"] = round(time.monotonic() - t0, 1)
 info["started"], info["ended"] = t_start, time.strftime("%T")
 (outdir / "info.json").write_text(json.dumps(info) + "\n")

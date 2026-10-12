@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-11-builder-pcb-xbj1-01",
+  "role": "builder",
+  "task": "pcb-xbj1",
+  "hypothesis": "rip sets per open connection (own net + up to 3 corridor nets) close connections that v1's sets leave open, on 4 dev-v2 boards where time is not the limit",
+  "commit": "bbb3a6e + uncommitted working tree (router/search/loop.py --rip-k)",
+  "config": {"router": "joint-search", "version": 1, "rip_k": [1, 3], "budget_s": 300, "place_moves": false},
+  "dataset": "4 dev-v2 boards: ServoPCB, deskbot_breakout, ThinkerShield, NunchukRF_V3",
+  "seeds": [0],
+  "budget": {"wall_s": 300, "gpu_h": 0},
+  "used": {"wall_s": 1700, "gpu_h": 0},
+  "outputs": ["runs/builder/js-v3/README.md", "runs/builder/js-v3/trial1.tsv"],
+  "informational_metrics": {"word": "K3-MIXED", "boards_k3_fewer_unconnected": 0, "boards_k3_more_unconnected": 2},
+  "status": "done"
+}
