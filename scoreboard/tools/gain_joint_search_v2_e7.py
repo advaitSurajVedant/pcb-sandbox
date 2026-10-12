@@ -9,6 +9,10 @@ only (R1): it points the copy at the composed e7 runs, the e7 bar and the e7 noi
 scratch folder, then swaps the labels and appends the e7 notes. Every value, rule and threshold is the old tool's.
 The RULES section of the .md was copied byte for byte from the p1 report before any e7 row of place-v1 was read.
 
+Since pcb-ne85 the report also carries the hidden test's answer for gate 3 (HIDDEN_TEST, HIDDEN_NOTE below): three
+words from the tool and a note with the limits of that answer, written into the results; the head, the RULES section
+and every number stay as published.
+
 usage: uv run python scoreboard/tools/gain_joint_search_v2_e7.py [--check]   (--check writes nothing under scoreboard/)
 exit 2 = a stop condition (nothing written).
 """
@@ -34,7 +38,43 @@ P1_STEM = "scoreboard/reports/2026-10-11-joint-search-v2-place-v1-p1"
 E7_STEM = "scoreboard/reports/2026-10-11-joint-search-v2-place-v1-e7"
 MARKER = ("<!-- results below: written by scoreboard/tools/gain_joint_search_v2_e7.py; everything above this line was "
           "written first -->")
-HIDDEN = "not asked in this task (pcb-cead: 'not in this bead'; the path for placement versions is h1)"
+# The hidden test's answer (pcb-ne85, 2026-10-12), added after the report was published: the record holds the tool's
+# answer only; the note holds what the tool's own status lines print, what the launch note recorded and the limits the
+# order asked to be written beside it. No row of this report was read again for it and no per-board result of the
+# hidden test exists outside the tool.
+HIDDEN_TEST = {"decision": "gate3-joint-search-v2", "need": "better", "answer": "yes"}
+HIDDEN_TASK = "pcb-ne85"
+HIDDEN_NOTE = (
+    "Hidden test (added by pcb-ne85 on 2026-10-12; the rows, gate 2 and the line_gain of this report are pcb-cead's, "
+    "unchanged, and the head's sentence 'not asked in this task' speaks of pcb-cead): answered yes to 'better' "
+    "(program.md lines 152-154), read at 09:41 on 2026-10-12. Run gate3-joint-search-v2-20261012-091451, launched "
+    "09:14:51 on the 209 hidden boards; the tool prints no end time (it read running right after the launch and "
+    "answered at 09:41, so the run took under 27 minutes). Candidate joint-search version 2 "
+    "(router/candidates/joint-search.json@e1d8e17, the place_search command; its code is the registered commit "
+    "4caa5f9) against grid packing, each followed by the pinned inner router (fr-keepout v21, f5d8428). Releases: e7 "
+    "(evaluator), p1 (placement scorer), h1 (the hidden-test path for placement versions, eval/holdout_place.py; "
+    "release commit fdd5eef) and h2 (the path's stand-in for uv; release commit d12108c); launched from the tree at "
+    "38c2535, whose eval/ had no commit after h2's RELEASES line (601bb12). The month's count after it: 3 of 4 runs. "
+    "Boards in the verdict: 18. That is what the path's screen and keep rule left of the 209, the same count as in "
+    "placement-v4's run of 2026-10-11; nothing else was read from the run, and per-board results stay private. "
+    "Limits of this answer (remarks, not results). (1) The reference. By program.md line 139 a board without a legal "
+    "placement counts as T2 = 0 on either side; on place-v1 the grid has none on 8 of 34 boards, and placement-v4, "
+    "whose placer this search calls, already got a yes to 'better' against the grid (gate3-placement-v4). So this yes "
+    "says little about the search against the plain placer, and how much of it is 'the grid does not fit' on the "
+    "hidden boards is not known to anyone. (2) The search's trials. A real run prints the answer and the board count "
+    "only, no count of the search's routing calls. That those calls work inside the tool rests on the practice run of "
+    "the same command six minutes before the launch (holdout-plumbing-gate3-joint-search-v2-20261012-090836: 5 calls "
+    "through the stand-in, 0 failed, on the 3 practice boards kept of the 4 named with --boards), not on the run "
+    "itself; if they had failed there, the search would have returned placement-v4's placement without a message "
+    "(seen in the rehearsal of 2026-10-11, before h2). (3) Load. The two readings before the launch were 0.56 and 0.38 and no reading was taken while the "
+    "run was live. The first reading after the answer (09:41:19) was 0.67 over 1 minute, 3.89 over 5 and 4.27 over "
+    "15, so the load was above 2 for part of the run; these averages include the run's own processes, and the one "
+    "builder step in that window (pcb-6nsn) routed and placed nothing by its own handoff. (4) Promotion. The human's "
+    "answer of 2026-10-12 (commit 7b180e6): 'Yes: for the search method only, one hidden-test yes to \"better\" also "
+    "counts as \"not worse\" for its promotion'. The promotion itself is the lead's and waits for the search's runs "
+    "on place-v2.")
+GATE3 = ("both parts answered yes (Gain: this report's line_gain against the grid bar on place-v1; hidden test: "
+         "hidden_test); gate 3 itself is applied by the lead's PLAN, not decided here")
 
 
 class Stop(Exception):
@@ -120,9 +160,12 @@ def build():
     if out["line_gain"].get("vs") != old_vs:
         raise Stop("the old tool's vs label changed")
     out["line_gain"]["vs"] = VS
+    if out["line_gain"].get("verdict") != "yes":
+        raise Stop("GATE3's sentence says the Gain part is a yes; this line_gain is not")
     mv = E7.e6_to_e7({c: rec[c] for c in [J.RUN, J.RR] + J.V4})
     out.update({"task": TASK, "first_report": P1_STEM + ".json (pcb-l40)", "evaluator": E7.RELEASE,
-                "e7_release_commit": E7.RELEASE_COMMIT, "hidden_test": HIDDEN, "generated_by": ME,
+                "e7_release_commit": E7.RELEASE_COMMIT, "hidden_test": dict(HIDDEN_TEST),
+                "hidden_test_note": HIDDEN_NOTE, "hidden_test_task": HIDDEN_TASK, "gate3": GATE3, "generated_by": ME,
                 "kind": "gate 2 read again, line_gain (A), ledger comparison (B): stored boards scored again under e7",
                 "old_tool": {"file": OLD_TOOL, "sha256": OLD_TOOL_SHA256, "copied_from": OLD_TOOL_SOURCE},
                 "rows": E7.ROW_SOURCE, "composed_record": E7.RECORD,
@@ -133,7 +176,8 @@ def build():
     md = E7.swap(md, "## RESULTS (generated by runs/referee/joint-search-v2-p1/report.py from the stored rows)",
                  f"## RESULTS (generated by {ME}: the p1 report's tool, unchanged, on the e7 rows)")
     md = E7.swap(md, old_vs, VS)
-    md = E7.swap(md, "- Hidden test: not asked (gate 2; p1 has no hidden-test path).", f"- Hidden test: {HIDDEN}.")
+    md = E7.swap(md, "- Hidden test: not asked (gate 2; p1 has no hidden-test path).",
+                 f"- hidden_test: {json.dumps(out['hidden_test'])}\n  {out['hidden_test_note']}\n- gate3: {out['gate3']}.")
     md = E7.swap(md, "- E0: each board's routed_drc.json, p0.json and row are under runs/eval/<run id>/place-v1/.",
                  "- E0: under e7 the tier vector only (pcb-37dp); each board's routed_drc.json and p0.json are the "
                  "routing-time files, reached through the links of runs/eval/<run id>/place-v1/.")
@@ -172,6 +216,7 @@ def main(check: bool) -> int:
                                                            a["rule1"]["rise"], a["rule1"]["threshold"]],
                       "B": [b["B1"]["answer"], b["B2"]["answer"], b["B3"]["answer"], b["B1"]["rise"]],
                       "cand_mean": a["candidate_mean_T2"], "v2_clean": b["v2_clean"], "v4_clean": b["v4_clean_3_of_3"],
+                      "hidden_test": out["hidden_test"],
                       "against_p1": {k: out["against_p1"][k] for k in ("gate2", "line_gain", "B",
                                                                        "changed_boards_same_as_p1")}}))
     return 0

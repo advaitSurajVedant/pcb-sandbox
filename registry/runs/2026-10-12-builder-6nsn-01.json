@@ -1,0 +1,8 @@
+{"run_id": "2026-10-12-builder-6nsn-01", "role": "builder", "task": "pcb-6nsn",
+ "hypothesis": "the open connections of the 7 near-clean place-v2 boards under placement-v4 are caused by a pad the placer boxed in with free parts (gain rule 2 within the placer's reach)",
+ "commit": "bcd9e28", "config": {"measure": "stored files only; pcbnew read-only; no routing, no placer, no DRC"},
+ "dataset": "runs/eval/placement-v4-place-v2-e7-r1 and -r2 (place-v2), runs/builder/pool-ref-route", "seeds": [],
+ "budget": {"wall_s": 600, "gpu_h": 0}, "used": {"wall_s": 120, "gpu_h": 0},
+ "outputs": ["runs/builder/near-clean/"],
+ "informational_metrics": {"word": "NO-REACH", "PLACER-CAUSE": 0, "PIN-CAUSE": 0, "BOARD-BOUND": 1, "MIXED": 1, "UNKNOWN": 4, "NEEDS-ROUTE": 1, "rows_FR-UNROUTED": 24},
+ "status": "done"}

@@ -1,6 +1,6 @@
 ---
 name: holdout-place-path
-description: Hidden-test path for placement versions (h1, released; pcb-82go, pcb-z8hh closed): the release request h2 for a uv stand-in is filed (pcb-m736; what to do after the human's letter, and how tools/holdout shows output); joint-search-v2's gate 3 run stopped at the guard (its own uv calls fail in the tool's sandbox and it silently returns placement-v4's placement; pcb-ne85 waits on pcb-s6zi) and the check to copy before any new kind of candidate; the gate 3 run for placement-v4 answered yes on 18 boards (2026-10-11); how an answer is recorded in a generated report; the order of a launch step; the first plumbing's two blocks (board-count check, fixed sample); why convert() alone fails P0; how many boards the filters keep
+description: Hidden-test path for placement versions (h1 and h2 released; pcb-82go, pcb-z8hh, pcb-ne85 closed): joint-search-v2's gate 3 run answered yes on 18 boards (2026-10-12, October at 3 of 4 runs) and the steps of recording an answer through a report generator (keep a copy, test first, diff); the release request h2 for a uv stand-in (pcb-m736; how tools/holdout shows output); joint-search-v2's first try stopped at the guard (its own uv calls fail in the tool's sandbox and it silently returns placement-v4's placement) and the check to copy before any new kind of candidate; the gate 3 run for placement-v4 answered yes on 18 boards (2026-10-11); how an answer is recorded in a generated report; the order of a launch step; the first plumbing's two blocks (board-count check, fixed sample); why convert() alone fails P0; how many boards the filters keep
 metadata:
   type: project
 ---
@@ -13,11 +13,21 @@ comms/rfc/2026-10-11-holdout-place-path.md, name h1 beside e6 and p1, letters A/
 After an "accepted": step 1 = git apply the patch, eval tests and canaries in the main tree (the release commit);
 step 2 = the RELEASES line, then `tools/holdout plumbing` as a bare command. Check first that the patch still applies.
 
-- **STATE 2026-10-12 09:15: joint-search-v2's GATE 3 RUN IS LAUNCHED (pcb-ne85 in progress): run id
-  gate3-joint-search-v2-20261012-091451, 09:14:51, 209 boards, need better, reference grid, run 3 of the month's
-  4.** Next step's first call = bare `tools/holdout --status <that id>`, once; RUNNING: note the time, then pcb-x3di,
-  then pcb-vb42 (no routing, no eval/ edit while live); ANSWERED: record through gain_joint_search_v2_e7.py (HIDDEN
-  string + swap line, tests first) and close. What the step taught: (a) an order's plumbing text without `--boards`
+- **STATE 2026-10-12 09:45: joint-search-v2's GATE 3 RUN ANSWERED YES on 18 boards (pcb-ne85 CLOSED; run
+  gate3-joint-search-v2-20261012-091451, launched 09:14:51, read answered 09:41: under 27 min, not the 65 I
+  estimated; October is at 3 of 4 runs).** Recorded in scoreboard/reports/2026-10-11-joint-search-v2-place-v1-e7
+  through gain_joint_search_v2_e7.py (HIDDEN_TEST three keys, HIDDEN_NOTE with the limits, GATE3; a Stop when
+  line_gain is not yes). Gate 3, methods.md and any promotion are the lead's; champions.json untouched. **How to
+  apply at the next answer:** (i) the status call alone, then `date; cat /proc/loadavg` at once: when no referee
+  step ran while the job was live, the 5- and 15-minute averages are the only witness of "load above 2 while live"
+  (they include the job's own processes: say so); (ii) `answer_check.py keep` BEFORE the generator edit and `diff`
+  after it (runs/referee/joint-search-v2-holdout/answer_check.py: only hidden_test changed, three keys added, one
+  .md line out and three in; copy it for the next report); (iii) edit generator + test in one message, run the test
+  and see it fail on the old report, `--check`, write, diff, `--check` again for same bytes, all scoreboard/tests;
+  (iv) a real run prints no stand-in count: say in the note that the search's trials inside the tool rest on the
+  plumbing only; (v) quote a human's sentence from its commit (`git show --stat <sha>`), and name a time that
+  differs from the order's (7b180e6 carries 08:02, the order said 06:49) in the bd note, not in the report; (vi) the
+  whole answer step took about 20 calls and 1.6 dollars. The launch step taught: (a) an order's plumbing text without `--boards`
   can only end "no board kept": run it with the four pool boards of the board-count request (handoff
   2026-10-12-pcb-ne85-launch.md has the line) and name the departure in the note; (b) guard 0d =
   `statecheck.py --standin` (72 s: calls 4, failed 0, spread3, sha256 = the stored search placement); (c) stand-in
