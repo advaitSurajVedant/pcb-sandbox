@@ -1,0 +1,8 @@
+{"run_id": "2026-10-12-builder-umd6-01", "role": "builder", "task": "pcb-umd6",
+ "hypothesis": "placer spread0/spread3 placements route better than the search's pick I at 120 s on the 7 pool boards",
+ "commit": "af1b1a2", "config": {"router": "fr-keepout v21 pin, budget 300, seed 0, early stop 140 s", "settings": ["spread0", "spread3"]},
+ "dataset": "runs/builder/margin8/item0.json (7 confirmed pool boards)", "seeds": [0],
+ "budget": {"wall_s": 1500, "gpu_h": 0}, "used": {"wall_s": 1100, "gpu_h": 0},
+ "outputs": ["runs/builder/spread-screen/"],
+ "informational_metrics": {"word_C": "NO-SPREAD-ROOM", "early_holds": 0, "early_reversed": 10, "overlap": 4},
+ "status": "done"}
