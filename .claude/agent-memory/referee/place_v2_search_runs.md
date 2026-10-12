@@ -1,6 +1,6 @@
 ---
 name: place-v2-search-runs
-description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 done 2026-10-12: the main-tree ruling for a search candidate and its named check, the tools for runs 1 to 3, the minutes a run takes, and the traps found while writing them
+description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 and run 1's first half done 2026-10-12: the main-tree ruling for a search candidate and its named check, the split-run ruling and its byte witness, what the recorder's post reading does not check, the tools for runs 1 to 3, the minutes a run takes, and the traps found
 metadata:
   type: project
 ---
@@ -34,7 +34,27 @@ search block and 3 checks; a run step adds its line to CFG["runs"]); tests score
 plan as the bar's and placement-v4's runs). A 25 s background call reported back in the session; a 9-minute one was
 not tested (wave 1 of run 1 is the test).
 
-Lessons:
+**Run 1, first half DONE 2026-10-12 16:24 (waves 1 to 6, 18 boards, no score read):** minutes 8.85, 3.95, 3.82,
+9.0, 8.88, 7.35; no hold, no LOADED wave. NEXT = second half by the handoff 2026-10-12-pcb-n4o3-run1-half1.md
+(tree rule, step.json, `rec.py check`, `half.py RUN 6 --check`, waves 7 to 12, summary, place_v2_search_run.py 1).
+Split ruling (mine, on the bead before wave 1): one run when every wave's checks pass in both steps, `rec.py check`
+at the start of each step, the first half's files unchanged (half.py: sha256 of the 18 board folders + the
+rows.jsonl prefix, written once after wave 6), same plan and load rule, no other routing.
+
+Lessons of run 1's first half:
+- The wave recorder's POST reading (place-v2-grid/rec.py post, loaded by every later recorder) holds the eval status
+  and the rows' status fields only; the archive blob check and the tree rule are in PRE and `check`. My rulings said
+  "pre and post" from memory of the tool. Read off the record (`jq '.checks["post-1"] | keys'`) what a reading holds
+  before a ruling names it. Repair: `rec.py full RUN after-N` (appends to <run>.full.jsonl) at the end of each wave's
+  call; pcb-kjca checks the wording of the published place-v2 runs.
+- Every wave as a background call + wait.py, short ones too: the 9-minute background call reports back (6 of 6).
+- A split run needs a byte witness of the first half that covers the suite's rows.jsonl (rows are not in the board
+  folders): hash its prefix, never parse it.
+- A note's clock time comes from a `date` reading made in the same call or just before, not from a guess ahead.
+- `cp -n` (any cp flag) is refused; plain cp runs.
+- The first half cost about 30 calls and 2.2 dollars.
+
+Lessons of step 0:
 - `git hash-object --stdin-paths` run inside an archive tree under the repo reads the paths from the repository's
   top level: it compared the MAIN tree's files and named exactly the files that differ between the commit and HEAD.
   Hash in Python (sha1 of "blob <len>\0" + bytes) or pass absolute paths as arguments (the grid recorder's way).
