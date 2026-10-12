@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-12-builder-pcb-w2nj-01",
+  "role": "builder",
+  "task": "pcb-w2nj",
+  "hypothesis": "most of the 16 open connections of LED_port-status on place-v2 are lost to solder_mask_bridge deletions against the F.Mask text (MASK-OPENING)",
+  "commit": "cea7e3f",
+  "config": {"router": "fr-keepout v21 command (pin, v22 flag off)", "budget_s": 300, "seed": 0, "board": "LED_port-status_LED_port-status placed by placement-v4"},
+  "dataset": "place-v2 (one board, stored placed boards of placement-v4 runs 1 and 2)",
+  "seeds": [0],
+  "budget": {"wall_s": 700, "gpu_h": 0},
+  "used": {"wall_s": 120, "gpu_h": 0},
+  "outputs": ["runs/builder/led-open/summary.json", "runs/builder/led-open/table.tsv", "scripts/led_open_run.py", "scripts/led_open_classes.py", "scripts/led_open_import.py"],
+  "informational_metrics": {"A": 1, "B": 9, "C": 6, "U": 0, "word": "OTHER-ERROR", "type": "clearance"},
+  "status": "done"
+}
