@@ -17,6 +17,7 @@
 # Everything else stays in ~/.local/state/pcb/holdout/ (denied to agents); runs/jobs/<id>/ gets only pid and exit_code.
 # usage: tools/holdout plumbing <name> --need better|not-worse python3 eval/<script>.py [args...]
 #          the same on 3 small dev-pool boards (the hidden test isn't even visible), with the output shown. First.
+#          (--boards a,b,c right after the need: 1 to 6 dev-pool boards you name, for a script that filters)
 #        tools/holdout run <decision> --need better|not-worse python3 eval/<script>.py [args...]
 #          the hidden test: at most 4 runs a calendar month and one per decision (a run that errors doesn't count)
 #        tools/holdout --status [<id>]
@@ -78,9 +79,17 @@ if [[ "${1:-}" == "--status" ]]; then
 fi
 
 mode="${1:-}"; name="${2:-}"
-[[ "$mode" == run || "$mode" == plumbing ]] || { sed -n '18,23p' "${BASH_SOURCE[0]}" >&2; exit 64; }
+[[ "$mode" == run || "$mode" == plumbing ]] || { sed -n '18,24p' "${BASH_SOURCE[0]}" >&2; exit 64; }
 [[ "${3:-}" == "--need" && ( "${4:-}" == better || "${4:-}" == not-worse ) ]] || die "say --need better or --need not-worse"
 need="$4"; shift 4
+pick=""
+if [[ "${1:-}" == "--boards" ]]; then   # plumbing only: dev-pool boards by name, in place of the 3 smallest
+  [[ "$mode" == plumbing ]] || die "--boards is for plumbing; the hidden test always runs on all of its boards"
+  pick="${2:-}"
+  [[ "$pick" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*(,[A-Za-z0-9][A-Za-z0-9._-]*){0,5}$ ]] || die "--boards takes 1 to 6 dev-pool board names, comma-separated (each starts with a letter or digit)"
+  for b in ${pick//,/ }; do [[ -d "$HOME/pcb-data/pcbench/$b" ]] || die "no such dev-pool board: $b" 69; done
+  shift 2
+fi
 [[ -z "${PCB_ROLE:-}" || "$PCB_ROLE" == referee ]] || die "only the Referee runs the hidden test (program.md)"
 [[ "$name" =~ ^[a-z0-9][a-z0-9._-]{1,60}$ ]] || die "bad name: lowercase letters, digits, . _ - (e.g. promote-fr-keepout-v15)"
 if [[ "${1:-}" == uv && "${2:-}" == run && "${3:-}" == python ]]; then script="${4:-}"
@@ -130,9 +139,11 @@ mkdir -p "$dir/work/tmp"
 if [[ "$mode" == plumbing ]]; then
   boards="$dir/sample"
   mkdir -p "$boards"
-  for b in $(awk -F'\t' 'NR > 1 && $4 ~ /^[0-9]+$/ {print ($2 == "A" ? 0 : 1) "\t" $4 "\t" $1}' "$DATA/pcbench/index.tsv" \
-             | sort -k1,1n -k2,2n | head -n 3 | cut -f3); do   # the 3 smallest boards, tier A first
-    [[ "$b" =~ ^[A-Za-z0-9._-]+$ && -d "$DATA/pcbench/$b" ]] && cp -r "$DATA/pcbench/$b" "$boards/" && chmod -R u+w "$boards/$b"
+  if [[ -n "$pick" ]]; then names="${pick//,/ }"
+  else names="$(awk -F'\t' 'NR > 1 && $4 ~ /^[0-9]+$/ {print ($2 == "A" ? 0 : 1) "\t" $4 "\t" $1}' "$DATA/pcbench/index.tsv" \
+                | sort -k1,1n -k2,2n | head -n 3 | cut -f3)"; fi   # the 3 smallest boards, tier A first
+  for b in $names; do
+    [[ "$b" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ && -d "$DATA/pcbench/$b" ]] && cp -r "$DATA/pcbench/$b" "$boards/" && chmod -R u+w "$boards/$b"
   done
 fi
 expect="$(find "$boards" -mindepth 2 -maxdepth 2 -name unrouted.kicad_pcb 2> /dev/null | wc -l)"
@@ -173,7 +184,13 @@ except (IndexError, ValueError, KeyError, TypeError, AssertionError):
     done("error", "no valid verdict line: the last line of output must be the JSON that tools/holdout's usage shows, "
                   "with each mean_t2 between 0 and 1")
 (d / "verdict.json").write_text(json.dumps(v) + "\n")
-if n != expect:
+def filtered():   # a script that filters its boards says so in the line before the verdict line: it looked at
+    try:          # every board ("screened") and scored the ones its filters kept (eval/holdout_place.py)
+        f = json.loads(lines[-2])["filters"]
+        return int(f["screened"]) == expect and int(f["scored"]) == n and 1 <= n <= expect
+    except (IndexError, ValueError, KeyError, TypeError):
+        return False
+if n != expect and not filtered():
     done("error", f"it scored {n} of the {expect} boards", n)
 ok = k <= m and (x >= y + margin if need == "better" else x >= y - margin)
 done("yes" if ok else "no", boards=n)

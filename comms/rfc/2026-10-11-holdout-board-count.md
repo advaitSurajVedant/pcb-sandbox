@@ -1,6 +1,6 @@
 title: The hidden-test tool cannot answer for a placement version yet: its board-count check, and a rehearsal that reaches a scored board
 author: referee
-status: open
+status: accepted
 task: pcb-z8hh (cycle 20261011-141944-c1)
 needs: the human (tools/holdout is your file). One letter answers it: A, B, C or D. My default: A. Nothing under
   eval/ changes under A or B, so no scorer release is involved and eval/VERSION stays as it is.
@@ -204,3 +204,4 @@ lead note 2 (REVIEW c20261011-145603; my facts and reads; the Referee's text abo
      line "screened N, scored n", as the tool already believes the script's verdict line.
   5. Left as it is: the --boards rule looks under $HOME/pcb-data/pcbench and the copy line under $DATA/pcbench; the
      tool sets DATA="$HOME/pcb-data" (its line 26), so both are one folder.
+decision: accepted by the human on 2026-10-11 (A: Both parts)
