@@ -25,6 +25,8 @@ case "$(head -c 8192 "$0" 2> /dev/null | tr -dc '\r' | head -c 1)" in ?*) _t="${
 #   pcb dash [stop]     the live dashboard in your browser, in plain words: what the agents do and why; what needs
 #                       you, each item explained (its options, what each gains and costs, what happens if you don't
 #                       answer) with a button per choice; results, history, and a chat with the lead
+#   pcb github [push]   the repository on GitHub, kept up to date with a README of the latest results and the strategy
+#                       tree: pcb github setup <owner/repo> once (it prints a key to add on GitHub), then automatic
 #   pcb log             the full run log
 #   pcb heal [status]   the self-check a timer runs every 10 minutes: marks dead jobs ended, keeps the dashboard up,
 #                       restarts cycles that stopped on their own (crash, reboot); pcb heal off|on
@@ -43,7 +45,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="7.11"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="7.12"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -2707,6 +2709,11 @@ cmd_heal() {   # pcb heal [on|off|status]: what the pcb-heal timer runs every 10
       in_own_scope "$SELF" dash start > /dev/null 2>&1 && event heal action "restarted the dashboard" reason "Tailscale ($tip) came up after it"
     fi
   fi
+  if [[ -s "$GH_DIR/repo" && -s "$GH_DIR/id_ed25519" && ! -f "$GH_DIR/off" ]]; then   # GitHub: when something changed
+    local gt gok gap; gt="$(jq -r '.tried // 0' "$STATE/github.json" 2> /dev/null || echo 0)"; gok="$(jq -r '.ok // false' "$STATE/github.json" 2> /dev/null)"
+    gap="${PCB_GITHUB_GAP:-900}"; [[ "$gok" == true ]] || gap=$(( gap * 2 ))
+    (( $(date +%s) - ${gt%.*} >= gap )) && gh_push > /dev/null 2>&1
+  fi
   loop_alive && return 0
   busy && return 0                                                              # a cycle started outside the loop runs
   [[ -f "$ROOT/STOP" ]] && return 0                                             # you asked it to stop (pcb stop)
@@ -3247,13 +3254,129 @@ cmd_dash() {   # pcb dash [start|stop|url]
   dash_urls
 }
 
+# ------------------------------------------------------------------ GitHub (7.12): the repository, kept up to date
+# pcb github setup <owner/repo> makes a key that works for that one repository only (a "deploy key": add it on GitHub
+# with write access); after that the self-check pushes every 15 minutes or so when something changed: the agents'
+# history as it is, plus one commit on top with README.md and docs/strategy-tree.svg written from the dashboard's data
+# (the latest results). That top commit is rebuilt at every push (a force push): the repository itself never gets it.
+GH_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/pcb/github"
+GH_HOSTKEY="github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"   # GitHub's, published
+gh_repo() { cat "$GH_DIR/repo" 2> /dev/null; }
+gh_url() { [[ -n "${PCB_GITHUB_URL:-}" ]] && { printf '%s\n' "$PCB_GITHUB_URL"; return; }; printf 'git@github.com:%s.git\n' "$(gh_repo)"; }
+gh_ssh() { printf 'ssh -i %q -o IdentitiesOnly=yes -o UserKnownHostsFile=%q -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o BatchMode=yes -o ConnectTimeout=20' \
+             "$GH_DIR/id_ed25519" "$GH_DIR/known_hosts"; }
+gh_state() {   # gh_state key value ...: $STATE/github.json, which the dashboard shows
+  local f="$STATE/github.json"; local -a a=()
+  [[ -s "$f" ]] || echo '{}' > "$f"
+  while (( $# >= 2 )); do a+=(--arg "$1" "$2"); shift 2; done
+  jq "${a[@]}" '. + ($ARGS.named | with_entries(if .key == "ok" then .value |= (. == "true")
+    elif (.key | IN("pushed", "tried", "commits")) then .value |= (tonumber? // 0) else . end))' "$f" > "$f.new" 2> /dev/null && mv -f "$f.new" "$f"
+}
+gh_export() {   # gh_export <dir>: README.md and docs/strategy-tree.svg from the dashboard's data (no model is called);
+                # this pcb's own dashboard code, next to the dashboard's files (whatever version the running one is)
+  local dir="$STATE/dash"
+  mkdir -p "$dir"
+  if [[ ! -s "$dir/export.py" || "$SELF" -nt "$dir/export.py" ]]; then
+    embedded dash.py > "$dir/export.py.new" && mv -f "$dir/export.py.new" "$dir/export.py" || return 1
+  fi
+  PCB_REPO="$ROOT" PCB_STATE="$STATE" timeout 120 python3 "$dir/export.py" --export-readme "$1" > "$1.log" 2>&1
+}
+gh_commit() {   # gh_commit <tmpdir>: HEAD plus README.md and docs/strategy-tree.svg, as a commit; only objects are written
+  local t="$1" b1 b2 tree
+  gh_export "$t/out" || { tail -n 3 "$t/out.log" >&2; return 1; }
+  b1="$(g hash-object -w "$t/out/README.md")" && b2="$(g hash-object -w "$t/out/docs/strategy-tree.svg")" || return 1
+  GIT_INDEX_FILE="$t/index" g read-tree HEAD || return 1
+  GIT_INDEX_FILE="$t/index" g update-index --add --cacheinfo "100644,$b1,README.md" --cacheinfo "100644,$b2,docs/strategy-tree.svg" || return 1
+  tree="$(GIT_INDEX_FILE="$t/index" g write-tree)" || return 1
+  GIT_AUTHOR_NAME=pcb GIT_AUTHOR_EMAIL=pcb@localhost GIT_COMMITTER_NAME=pcb GIT_COMMITTER_EMAIL=pcb@localhost \
+    g commit-tree "$tree" -p HEAD -m "README: the latest results and the strategy tree (written by pcb for GitHub)"
+}
+gh_checks() {   # what GitHub would refuse, or what shouldn't leave the PC: files of 95 MB or more, keys and tokens
+  local big hits
+  big="$(g rev-list --objects --all 2> /dev/null | g cat-file --batch-check='%(objecttype) %(objectsize) %(rest)' 2> /dev/null \
+         | awk '$1 == "blob" && $2 >= 95000000 {print $3 " (" int($2 / 1000000) " MB)"}' | head -n 5)"
+  [[ -n "$big" ]] && { printf 'files too big for GitHub (100 MB at most) in the history: %s\n' "$(tr '\n' ';' <<< "$big")"; return 1; }
+  hits="$(g grep -I -l -E 'sk-ant-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN ([A-Z]+ )?PRIVATE KEY-----' HEAD -- 2> /dev/null | head -n 5)"
+  [[ -n "$hits" ]] && { printf 'what looks like a key or token, in: %s\n' "$(tr '\n' ' ' <<< "${hits//HEAD:/}")"; return 1; }
+  return 0
+}
+gh_push() {   # gh_push [force]: push if something changed (or force); 0 = pushed or nothing to do
+  [[ -s "$GH_DIR/repo" && -s "$GH_DIR/id_ed25519" && ! -f "$GH_DIR/off" ]] || return 0
+  [[ -d "$ROOT/.git" ]] || return 0
+  local head t c out why sum last
+  head="$(g rev-parse HEAD 2> /dev/null)" || return 1
+  t="$(mktemp -d)" || return 1
+  if ! c="$(gh_commit "$t" 2> "$t/err")"; then
+    gh_state ok false error "couldn't write the README: $(tail -n 2 "$t/err" "$t/out.log" 2> /dev/null | tr '\n' ' ' | cut -c1-200)" tried "$(date +%s)"
+    rm -rf "$t"; return 1
+  fi
+  sum="$(cat "$t/out/README.md" "$t/out/docs/strategy-tree.svg" | sed 's/^> Results as of .*$//' | sha1sum | cut -c1-16)"
+  last="$(jq -r '"\(.head // "")|\(.readme // "")|\(.ok // false)"' "$STATE/github.json" 2> /dev/null)"
+  if [[ "${1:-}" != force && "$last" == "$head|$sum|true" ]]; then rm -rf "$t"; return 0; fi   # nothing new
+  if ! why="$(gh_checks)"; then
+    gh_state ok false error "not pushed: $why" tried "$(date +%s)"; rm -rf "$t"; return 1
+  fi
+  if out="$(GIT_SSH_COMMAND="$(gh_ssh)" timeout 1800 git -C "$ROOT" push --force "$(gh_url)" "$c:refs/heads/main" 2>&1)"; then
+    gh_state ok true error "" pushed "$(date +%s)" tried "$(date +%s)" head "$head" readme "$sum" commits "$(g rev-list --count HEAD)"
+    rm -rf "$t"; return 0
+  fi
+  case "$out" in
+    *"Permission denied"*|*"denied to deploy key"*|*"ERROR: Repository not found"*)
+      why="GitHub refused the key: add it to the repository (with write access) first; pcb github shows it" ;;
+    *"Could not resolve"*|*"timed out"*|*"Network is unreachable"*) why="GitHub couldn't be reached (no network?)" ;;
+    *) why="$(tail -n 2 <<< "$out" | tr '\n' ' ' | cut -c1-220)" ;;
+  esac
+  gh_state ok false error "$why" tried "$(date +%s)"
+  rm -rf "$t"; return 1
+}
+cmd_github() {   # pcb github [setup <owner/repo> | push | off | on]
+  local sub="${1:-status}" repo
+  [[ $# -gt 0 ]] && shift
+  case "$sub" in
+    setup)
+      repo="${1:-}"
+      [[ "$repo" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || die "usage: pcb github setup <owner/repo> (make the empty repository on github.com first)"
+      have ssh-keygen || die "ssh-keygen is needed (sudo apt install openssh-client)"
+      mkdir -p "$GH_DIR" && chmod 700 "$GH_DIR"
+      [[ -s "$GH_DIR/id_ed25519" ]] || ssh-keygen -q -t ed25519 -N "" -C "pcb-sandbox on $(hostname) for $repo" -f "$GH_DIR/id_ed25519" \
+        || die "couldn't make the key"
+      printf '%s\n' "$GH_HOSTKEY" > "$GH_DIR/known_hosts"
+      printf '%s\n' "$repo" > "$GH_DIR/repo"
+      rm -f "$GH_DIR/off"
+      mkdir -p "$STATE"
+      gh_state repo "$repo" pub "$(cat "$GH_DIR/id_ed25519.pub")" ok false error "waiting for the key to be added on GitHub"
+      say "GitHub: $repo"
+      say "Add this key to the repository, with \"Allow write access\" ticked (it works for that repository only):"
+      say "  https://github.com/$repo/settings/keys/new"
+      say
+      say "  $(cat "$GH_DIR/id_ed25519.pub")"
+      say
+      say "Then pcb github push sends everything now; afterwards the self-check keeps it up to date."
+      event github action setup repo "$repo" ;;
+    push)
+      [[ -s "$GH_DIR/repo" ]] || die "Not set up: pcb github setup <owner/repo>"
+      rm -f "$GH_DIR/off"
+      say "Pushing to $(gh_repo) (the first time sends the whole history)..."
+      if gh_push force; then say "Pushed: https://github.com/$(gh_repo)"; event github action pushed repo "$(gh_repo)"
+      else die "Not pushed: $(jq -r '.error // "?"' "$STATE/github.json" 2> /dev/null)"; fi ;;
+    off) mkdir -p "$GH_DIR"; touch "$GH_DIR/off"; say "GitHub updates off (pcb github on turns them back on)." ;;
+    on) rm -f "$GH_DIR/off"; say "GitHub updates on." ;;
+    status|"")
+      if [[ ! -s "$GH_DIR/repo" ]]; then say "Not set up. pcb github setup <owner/repo> (make the empty repository on github.com first)."; return 0; fi
+      say "GitHub: $(gh_repo)$([[ -f "$GH_DIR/off" ]] && echo " (updates off)")"
+      jq -r '"last push: \(if .pushed then (.pushed | strftime("%Y-%m-%d %H:%M")) else "never" end)\(if .ok then "" else "; last try: " + (.error // "") end)"' "$STATE/github.json" 2> /dev/null
+      say "key: $(cat "$GH_DIR/id_ed25519.pub" 2> /dev/null)" ;;
+    *) die "usage: pcb github [setup <owner/repo> | push | off | on]" ;;
+  esac
+}
+
 # ------------------------------------------------------------------ main
 main() {
   local cmd="${1:-}"
   if [[ -z "$cmd" ]]; then [[ "$CALLED" == pcb ]] && cmd=status || cmd=setup-and-start; fi
   [[ $# -gt 0 ]] && shift
   case "$cmd" in
-    -h|--help|help) sed -n '4,41p' "$SELF"; return 0 ;;
+    -h|--help|help) sed -n '4,/^set -uo pipefail/p' "$SELF" | sed '$d'; return 0 ;;   # the comment block at the top
     --check) cmd_setup check ;;
     --no-start) cmd_setup apply; say; say "Set up. Start the cycles with: pcb start" ;;
     --update|update) cmd_update ;;
@@ -3269,6 +3392,7 @@ main() {
     chat) cmd_chat "$@" ;;
     report) cmd_report ;;
     dash) cmd_dash "$@" ;;
+    github) cmd_github "$@" ;;
     requests-json) cmd_requests_json ;;
     decide) cmd_decide "$@" ;;
     reply) cmd_reply "$@" ;;
@@ -9113,7 +9237,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "7.11"
+REV = "7.12"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -12111,14 +12235,16 @@ def commits():
 # doing, as plain actions, with the files it changes and what is in its way), the condensed results, and the chat
 # with the lead. A small Claude model rewrites titles into plain words (the Plainer); without it, everything still
 # shows, in the agents' own words.
-AREA_NAMES = {"fr-keepout": "Training the router", "placement": "Training placement",
-              "joint-search": "Placing and routing together", "predictor": "Learned predictor (GPU)",
-              "own-router": "Its own router"}
-AREA_ABOUT = {"fr-keepout": "The inner router: Freerouting, steered with keep-outs and fixes",
-              "placement": "A placer that decides where each part goes on the board",
-              "joint-search": "A search that places and routes in one go",
-              "predictor": "A model, trained on the GPU, that predicts which boards will route",
-              "own-router": "A router of its own, if Freerouting turns out to be the bottleneck"}
+# The research lines' names, the same everywhere (Now, Results, the strategy tree, GitHub): a short noun for what the
+# line builds ("Placer v4" is its 4th version), what it is in a few plain words, and the line it builds on.
+STRATEGIES = {"fr-keepout": ("Router", "Freerouting, steered with keep-out zones and fixes", ""),
+              "placement": ("Placer", "Decides where every part sits before routing", ""),
+              "joint-search": ("Joint search", "Places and routes in one search, game-AI style", "placement"),
+              "predictor": ("Predictor", "A GPU-trained model that guesses how well a board will route", "joint-search"),
+              "own-router": ("Own router", "A router written from scratch, if Freerouting turns out to be the limit",
+                             "fr-keepout")}
+AREA_NAMES = {k: v[0] for k, v in STRATEGIES.items()}
+AREA_ABOUT = {k: v[1] for k, v in STRATEGIES.items()}
 AREA_WORDS = {"fr-keepout": ("fr-keepout", "keepout", "keep-out", "inner router"),
               "placement": ("placement", "placer", "place-v\\d*", "sa-placer", "legaliz\\w*", "courtyard\\w*"),
               "joint-search": ("joint-search", "joint search", "rip-up", "ripup"),
@@ -12870,8 +12996,9 @@ PLAIN_KINDS = {
              "one sentence, at most 150 characters; else \"\")", {"title": 70, "why": 170, "area": 40, "result": 170}),
     "now": ("what an agent is doing right now", "\"sentence\" (one sentence, at most 130 characters, present tense, "
             "starting with \"The <Role> is\": what it is doing and, if the input says, why)", {"sentence": 150}),
-    "area": ("one research area and where it stands", "\"name\" (a plain name, at most 35 characters, like \"Training "
-             "placement\"), \"state\" (one sentence, at most 160 characters: where it stands now and what comes next)",
+    "area": ("one research area and where it stands", "\"name\" (a short noun for what the area builds, at most 20 "
+             "characters, like \"Placer\" or \"Joint search\"), \"state\" (one sentence, at most 160 characters: where it "
+             "stands now and what comes next)",
              {"name": 40, "state": 180}),
     "file": ("a file the agents changed", "\"role\" (what this file is, at most 80 characters, e.g. \"Tests that the test "
              "set stays exactly as frozen\")", {"role": 90}),
@@ -13466,7 +13593,7 @@ class Briefer:
         self.state = {"busy": False, "last_ok": None, "last_error": "", "error_ts": None, "fails": 0,
                       "backoff_until": 0.0, "model": os.environ.get("PCB_BRIEF_MODEL") or "sonnet"}
         self.cap = int(os.environ.get("PCB_BRIEF_DAY_CAP") or 80)   # the lead rewrites its notes often (7.10: 28 by 09:30)
-        self.ocap = int(os.environ.get("PCB_OVERVIEW_DAY_CAP") or 30)   # the overview's own budget
+        self.ocap = int(os.environ.get("PCB_OVERVIEW_DAY_CAP") or 48)   # the overview's and the strategy tree's own budget
         self.ocalls = {}
         self.wake = threading.Event()
         self.thread = None
@@ -13493,7 +13620,7 @@ class Briefer:
         if not claude_found():
             return False, "Claude Code isn't on the dashboard's PATH"
         day = datetime.now().strftime("%Y-%m-%d")
-        if kind == "overview":
+        if kind in ("overview", "tree"):
             if self.ocalls.get(day, 0) >= self.ocap:
                 return False, f"today's {self.ocap} progress summaries are written"
             return True, ""
@@ -13549,7 +13676,7 @@ class Briefer:
         return hit["ts"] if hit else None
 
     def _enqueue(self, key, job, prio):   # with the lock held
-        if not self.enabled("overview" if job.get("type") == "overview" else "brief")[0]:
+        if not self.enabled(job.get("type") if job.get("type") in ("overview", "tree") else "brief")[0]:
             return False
         f = self.failed.get(key)
         if f and f[1] > time.time():
@@ -13585,7 +13712,8 @@ class Briefer:
                 return None
             for k in [k for k, q in self.queue.items() if now - q["seen"] > 1800]:   # nobody asked for it lately
                 self.queue.pop(k, None)
-            ok = [k for k, q in self.queue.items() if self.enabled("overview" if q["job"].get("type") == "overview" else "brief")[0]]
+            ok = [k for k, q in self.queue.items()
+                  if self.enabled(q["job"].get("type") if q["job"].get("type") in ("overview", "tree") else "brief")[0]]
             if not ok:
                 return None
             k = min(ok, key=lambda k: (self.queue[k]["prio"], self.queue[k]["ts"]))
@@ -13609,10 +13737,12 @@ class Briefer:
         model = self.state["model"]
         reached, text = False, ""   # a call that never reached the model (logged out, no network) doesn't count against the cap
         try:
-            prompt = overview_prompt(job) if job["type"] == "overview" else brief_prompt(job)
-            text = claude_run(prompt, model, int(os.environ.get("PCB_BRIEF_TIMEOUT") or 240))
+            prompt = {"overview": overview_prompt, "tree": tree_prompt}.get(job["type"], brief_prompt)(job)
+            text = claude_run(prompt, model, int(os.environ.get("PCB_BRIEF_TIMEOUT") or (420 if job["type"] == "tree" else 240)))
             reached = True
-            v = overview_clean(parse_json_obj(text), job.get("lines")) if job["type"] == "overview" else brief_clean(parse_json_obj(text), job)
+            obj = parse_json_obj(text)
+            v = (overview_clean(obj, job.get("lines")) if job["type"] == "overview" else
+                 tree_clean(obj, job.get("lines")) if job["type"] == "tree" else brief_clean(obj, job))
         except Exception as e:  # noqa: BLE001 - the page shows the agents' own words meanwhile
             reached = reached or isinstance(e, ClaudeAnswerError)
             msg = short(str(e), 300)
@@ -13643,10 +13773,11 @@ class Briefer:
         with _cache_lock:   # the page gets it at its next poll
             _cache.pop(("chat",), None)
             _cache.pop(("overview",), None)
+            _cache.pop(("tree",), None)
 
     def count_call(self, kind=None):
         d = datetime.now().strftime("%Y-%m-%d")
-        book = self.ocalls if kind == "overview" else self.calls
+        book = self.ocalls if kind in ("overview", "tree") else self.calls
         book[d] = book.get(d, 0) + 1
         self.dirty = True
 
@@ -14057,6 +14188,680 @@ def overview_view():
         BRIEF.submit("overview", {"type": "overview", "text": inp["text"], "sig": inp["sig"], "rsig": inp["rsig"],
                                   "lines": inp["lines"], "seen": inp["seen"]}, prio=6)
     return dict(last["v"], ts=last["ts"], seen=last.get("seen") or {}, old=True, news=news) if last else None
+
+
+# ------------------------------------------------------------------ the strategy tree (7.12)
+# Every approach the agents tried (a research line) as a branch, and every version of it as a dot with its result:
+# which versions made it better, which didn't, which wait for a score. The agents' own records of this are long and
+# dense (the ledger, the Referee's reports), so Sonnet reads them and lists the versions with plain labels; until it
+# has (or with explanations off), the tree comes from the Referee's scored reports alone. Live state (a version being
+# tested now, one registered and waiting) is laid over at every poll.
+LINE_RX_CACHE = {}
+OUTCOMES = ("best", "kept", "dropped", "unclear", "testing", "waiting", "scored")
+OUTCOME_WORD = {"best": "best so far", "kept": "an improvement", "dropped": "no improvement", "unclear": "unclear",
+                "testing": "being tested now", "waiting": "waiting for its score", "scored": "scored"}
+STATUS_WORD = {"active": "main focus", "exploring": "side bet", "small": "fine-tuning", "parked": "done for now",
+               "done": "done", "queued": "not started", "retired": "dropped", "other": ""}
+TREE_NEWS_GAP = 20 * 60
+TREE_REUSE_S = 3 * 3600
+
+
+def version_rx(line):
+    """A line's version mentions: placement-v4, joint-search@v2, fr-keepout v19 (also inside gate3-joint-search-v2)."""
+    rx = LINE_RX_CACHE.get(line)
+    if rx is None:
+        rx = LINE_RX_CACHE[line] = re.compile(r"(?<![A-Za-z0-9])" + re.escape(line) + r"(?:-|@|\s+)v(\d{1,3})(?![0-9])", re.I)
+    return rx
+
+
+def versions_in(text, line):
+    return {int(m.group(1)) for m in version_rx(line).finditer(str(text or ""))}
+
+
+def line_of_entry(e, lines):
+    """The research line a scored report belongs to (its id is the line, or starts with it), or ""."""
+    rid = str(e.get("id") or "")
+    for ln in sorted(lines, key=len, reverse=True):
+        if rid == ln or rid.startswith(ln + "-") or rid.startswith(ln + "@"):
+            return ln
+    return ""
+
+
+def report_titles(limit=150):
+    """Every Referee report's title (its first line), newest first: the versions they name and what they compared."""
+    found = []
+    for d in ("scoreboard/reports", "scoreboard"):
+        base = ROOT / d
+        for p in base.glob("*.md") if base.is_dir() else []:
+            try:
+                found.append((p.stat().st_mtime, p))
+            except OSError:
+                continue
+    out = []
+    for mt, p in sorted(found, key=lambda x: x[0], reverse=True)[:limit]:
+        first = next((x.lstrip("# ").strip() for x in read(p, 2000).splitlines() if x.strip()), p.stem)
+        out.append({"file": str(p.relative_to(ROOT)), "mtime": mt, "title": short(first, 200)})
+    return out
+
+
+def ledger_history(limit=9000):
+    """The ledger's "## History" section (the lead's log of gains, verdicts and status changes), as written."""
+    text = read(ROOT / LEDGER, 400000)
+    m = re.search(r"^##\s+History[^\n]*\n((?:(?!##\s).*(?:\n|$))*)", text, re.M)
+    return short(m.group(1).strip(), limit) if m else ""
+
+
+def pending_candidates():
+    ev = set(x.strip() for x in read(ROOT / "scoreboard/evaluated.txt", 200000).splitlines() if x.strip())
+    return [x.strip() for x in read(ROOT / "registry/pending.txt", 200000).splitlines()
+            if x.strip() and not x.startswith("#") and x.strip() not in ev][-40:]
+
+
+def scored_versions(entries, lines):
+    """(line, version) -> the Referee's scored reports of it (JSON reports only: baselines are re-measurements)."""
+    out = {}
+    for e in entries:
+        if e.get("kind") != "report" or e.get("vnum") is None:
+            continue
+        ln = line_of_entry(e, lines)
+        if ln:
+            out.setdefault((ln, int(e["vnum"])), []).append(e)
+    return out
+
+
+def _real_t2(e):
+    r = e.get("real") or {}
+    return r.get("mean_t2") if r.get("n") else e.get("mean_t2")
+
+
+def tree_inputs():
+    """What the tree is written from, a fingerprint of it (what it says about versions and results, not the lead's
+    every-cycle notes), and the tree the scored reports alone give."""
+    try:
+        m = cached(("methods",), 10, methods)
+    except Exception:  # noqa: BLE001
+        m = {"rows": []}
+    rows = m.get("rows", [])
+    if not rows:
+        return None
+    lines = [r["line"] for r in rows]
+    pg = cached(("progress",), 15, progress)
+    entries = pg.get("entries") or []
+    titles = report_titles()
+    hist = ledger_history()
+    pend = pending_candidates()
+    facts = []
+    for e in sorted(entries, key=lambda e: e.get("mtime") or 0, reverse=True)[:160]:
+        rr = e.get("real") or {}
+        facts.append(f"- {datetime.fromtimestamp(e['mtime']):%Y-%m-%d %H:%M} {e.get('id')} {e.get('version')} on "
+                     f"{e.get('suite') or '?'} ({e.get('evaluator')})" + (" [baseline]" if e.get("kind") == "baseline" else "")
+                     + f": mean T2 {e.get('mean_t2')}"
+                     + (f", real boards {rr.get('n')}: mean T2 {rr.get('mean_t2')}"
+                        + (f", clean {rr.get('clean')}" if rr.get("clean_rate") is not None else "") if rr.get("n") else "")
+                     + (f", decision {e.get('decision')}" if e.get("decision") else "")
+                     + (f" ({short(e.get('reason'), 120)})" if e.get("reason") else ""))
+    try:
+        lv = cached(("live",), 1.0, live)
+        jobs = [f"- {a['job']['id']}: {short(a['job'].get('title') or a['job'].get('cmd'), 160)}"
+                for a in lv["activities"] if a["kind"] == "job" and a["job"]["running"]]
+    except Exception:  # noqa: BLE001
+        jobs = []
+    ledger = "\n".join(f"- {r['line']} ({AREA_NAMES.get(r['line']) or humanize(r['line'])}): STATUS {short(r.get('status'), 700)}"
+                       f"\n  BEST {short(r.get('best'), 3500)}\n  SINCE {short(r.get('since'), 300)}\n  NEXT {short(r.get('next'), 900)}"
+                       for r in rows[:10])
+    text = (f"RESEARCH LINES (the Lead's ledger, one per approach; ids as written):\n{ledger}"
+            + ("\n\nTHE LEDGER'S HISTORY (the Lead's log, newest first as written):\n" + hist if hist else "")
+            + ("\n\nTHE REFEREE'S REPORTS (titles, newest first):\n"
+               + "\n".join(f"- {datetime.fromtimestamp(t['mtime']):%Y-%m-%d %H:%M} {t['title']}" for t in titles) if titles else "")
+            + ("\n\nTHE REFEREE'S SCORED RESULTS (newest first; 'baseline' = a re-measurement or reference):\n" + "\n".join(facts)
+               if facts else "")
+            + ("\n\nREGISTERED, NOT SCORED YET:\n" + "\n".join("- " + p for p in pend) if pend else "")
+            + ("\n\nRUNNING NOW:\n" + "\n".join(jobs) if jobs else "")
+            + "\n\nTHE LEAD'S RUNNING NOTES (STATUS.md, shortened):\n" + status_digest(6000))
+    core = "\n".join(f"{r['line']}|{short(r.get('status'), 200)}|{short(r.get('best'), 400)}" for r in rows)
+    rsig_src = "\n".join(facts) + "\n".join(t["title"] for t in titles) + "\n".join(pend)
+    sig = hashlib.sha1((core + hist + rsig_src).encode("utf-8", "replace")).hexdigest()[:16]
+    rsig = hashlib.sha1(rsig_src.encode("utf-8", "replace")).hexdigest()[:16]
+    return {"text": text, "sig": sig, "rsig": rsig, "lines": lines, "rows": rows, "entries": entries, "titles": titles,
+            "pending": pend}
+
+
+TREE_PROMPT = """PCB-DASH-TREE
+You draw the "strategy tree" on the owner's dashboard for an autonomous AI research run: every approach ("research
+line") the agents tried is a branch, and every version of it is a dot with its result, so the owner sees at a glance
+what was tried, what made things better, what didn't, and how each approach is doing.
+
+The project: {project}
+
+The agents' words, explained:
+{glossary}
+
+From the records below, list every research line and every version of it that was built, registered or scored
+(versions are numbered: "v21", "placement-v4", "joint-search@v2"). Plain words, for a smart newcomer: no task ids,
+commit ids, file names, flags or rule codes; keep the numbers that matter, said plainly. Use only numbers that appear
+in the records, and leave a field "" or null when the records don't say.
+
+Answer with one JSON object and nothing else:
+{{"start": {{"name": "the starting point everything is compared with, at most 40 characters, like \\"Plain Freerouting 2.4.1\\"",
+   "result": "its number, at most 80 characters, like \\"88.9% of connections routed on the 56 real test boards\\""}},
+ "lines": [{{"line": "the line's id exactly as written under RESEARCH LINES",
+   "tag": "only for a line not named in the glossary: a short noun for what it builds, at most 20 characters",
+   "about": "what this approach is, at most 90 characters",
+   "parent": "the id of the line it builds on, or \\"\\"",
+   "from_version": "the parent's version number it started from, or null",
+   "metric": "what its numbers measure, at most 70 characters, like \\"connections routed on the 56 real test boards\\"",
+   "versions": [{{"v": 4, "what": "what this version changed or tried, at most 60 characters, like \\"Packs parts in rows, then swaps pins\\"",
+     "when": "the date of its result, or of its registration if unscored, as YYYY-MM-DD, or \\"\\"",
+     "result": "its main result in plain words, at most 50 characters, like \\"99.5% routed, 19 of 34 clean\\"",
+     "score": "the share of connections routed (T2) on the line's main test set, 0 to 1, or null",
+     "delta": "the change against the best version before it, like \\"+1.4 points\\", at most 20 characters, or \\"\\"",
+     "outcome": "one of: best (the line's best version now), kept (an improvement when it came, since overtaken), dropped (scored, no real improvement), unclear (scored, no clear verdict), testing (being scored or tested now), waiting (built or registered, no score yet)"}}]}}]}}
+Every line under RESEARCH LINES appears once, with "versions": [] if none was built. Versions oldest first, each
+number once, at most 40 per line; exactly one "best" per line that has a scored version. Leave out reference routers
+and baselines (plain Freerouting, grid packing): they are not versions of a line.
+
+The records:
+{context}
+"""
+
+
+def tree_prompt(job):
+    return TREE_PROMPT.format(project=PROJECT, glossary=GLOSSARY, context=job["text"])
+
+
+def tree_clean(obj, lines=None):
+    """The model's tree, checked: lines only under ids the ledger has, versions as numbers, fields within limits."""
+    out = {"start": {"name": "", "result": ""}, "lines": []}
+    st = obj.get("start") if isinstance(obj.get("start"), dict) else {}
+    out["start"] = {"name": clip(st.get("name"), 50), "result": clip(st.get("result"), 100)}
+    seen = set()
+    for a in obj.get("lines") if isinstance(obj.get("lines"), list) else []:
+        if not isinstance(a, dict):
+            continue
+        line = clip(a.get("line"), 40)
+        if not line or line in seen or (lines is not None and line not in lines):
+            continue
+        seen.add(line)
+        vs, vseen = [], set()
+        for v in a.get("versions") if isinstance(a.get("versions"), list) else []:
+            if not isinstance(v, dict):
+                continue
+            mv = re.search(r"(\d{1,3})", str(v.get("v") if v.get("v") is not None else ""))
+            if not mv or int(mv.group(1)) in vseen or len(vs) >= 40:
+                continue
+            n = int(mv.group(1))
+            vseen.add(n)
+            sc = v.get("score")
+            try:
+                sc = float(sc) if sc not in (None, "", True, False) else None
+            except (TypeError, ValueError):
+                sc = None
+            if sc is not None and sc > 1.0 and sc <= 100.0:
+                sc = sc / 100.0   # a percent
+            if sc is not None and not (0.0 <= sc <= 1.0):
+                sc = None
+            when = clip(v.get("when"), 10)
+            outc = str(v.get("outcome") or "").strip().lower()
+            vs.append({"v": n, "what": clip(v.get("what"), 70), "when": when if re.fullmatch(r"\d{4}-\d{2}-\d{2}", when) else "",
+                       "result": clip(v.get("result"), 60), "score": sc, "delta": clip(v.get("delta"), 24),
+                       "outcome": outc if outc in OUTCOMES else ("scored" if sc is not None else "waiting")})
+        vs.sort(key=lambda x: x["v"])
+        fv = a.get("from_version")
+        mf = re.search(r"(\d{1,3})", str(fv)) if fv not in (None, "", False) else None
+        out["lines"].append({"line": line, "tag": clip(a.get("tag"), 24), "about": clip(a.get("about"), 100),
+                             "parent": clip(a.get("parent"), 40), "from_version": int(mf.group(1)) if mf else None,
+                             "metric": clip(a.get("metric"), 80), "versions": vs})
+    if not out["lines"]:
+        raise ValueError("the tree listed no research line")
+    for ln in out["lines"]:   # one best per line at most: the newest the model marked
+        bests = [v for v in ln["versions"] if v["outcome"] == "best"]
+        for v in bests[:-1]:
+            v["outcome"] = "kept"
+    return out
+
+
+def tree_from_scores(inp):
+    """The tree the Referee's scored reports alone give (no model): each version's newest report on the line's most
+    used test set; promote = an improvement, reject = none, inconclusive = unclear."""
+    lines, rows = inp["lines"], inp["rows"]
+    by = scored_versions(inp["entries"], lines)
+    out = {"start": {"name": "", "result": ""}, "lines": []}
+    for r in rows:
+        ln = r["line"]
+        reps = {v: es for (l2, v), es in by.items() if l2 == ln}
+        suites, wins = {}, {}
+        for es in reps.values():
+            for e in es:
+                suites[e.get("suite")] = suites.get(e.get("suite"), 0) + 1
+                if e.get("decision") == "promote":
+                    wins[e.get("suite")] = wins.get(e.get("suite"), 0) + 1
+        # its main test set: where it was promoted most, else where it was scored most
+        main = max(wins, key=lambda s: wins[s]) if wins else max(suites, key=lambda s: suites[s]) if suites else ""
+        vs = []
+        for v in sorted(reps):
+            es = sorted(reps[v], key=lambda e: ((e.get("suite") == main), e["mtime"]))
+            e = es[-1]
+            dec = str(e.get("decision") or "")
+            outc = {"promote": "kept", "reject": "dropped", "inconclusive": "unclear"}.get(dec, "scored")
+            t2 = _real_t2(e)
+            rr = e.get("real") or {}
+            res = (f"{_pct(t2)}% routed" if t2 is not None else "") + (
+                f", {rr.get('clean')} of {rr.get('n')} clean" if rr.get("n") and rr.get("clean_rate") is not None else "")
+            vs.append({"v": v, "what": "", "when": datetime.fromtimestamp(e["mtime"]).strftime("%Y-%m-%d"),
+                       "result": res + (f" ({e.get('suite')})" if e.get("suite") != main and e.get("suite") else ""),
+                       "score": t2 if e.get("suite") == main else None, "delta": "", "outcome": outc, "_t": e["mtime"]})
+        kept = [x for x in vs if x["outcome"] == "kept"]
+        if kept:
+            max(kept, key=lambda x: x["_t"])["outcome"] = "best"
+        for x in vs:
+            x.pop("_t", None)
+        out["lines"].append({"line": ln, "tag": "", "about": "", "parent": "", "from_version": None,
+                             "metric": f"connections routed on {main}" if main else "", "versions": vs})
+    return out
+
+
+def tree_view():
+    """The strategy tree: lanes (one per research line) and rows (one per version, newest first), with live state."""
+    inp = tree_inputs()
+    with BRIEF.lock:
+        last = BRIEF.cache.get("tree")
+    if inp and (not last or last.get("inputs") != inp["sig"]):
+        news = not last or (last.get("rsig") or "") != inp["rsig"]
+        age = time.time() - last["ts"] if last else 1e9
+        if (news and age >= TREE_NEWS_GAP) or age >= TREE_REUSE_S:
+            BRIEF.submit("tree", {"type": "tree", "text": inp["text"], "sig": inp["sig"], "rsig": inp["rsig"],
+                                  "lines": inp["lines"]}, prio=7)
+    if not inp and not last:
+        return {"lanes": [], "rows": [], "start": None, "ts": None, "source": "none"}
+    base = last["v"] if last else tree_from_scores(inp)
+    src = "model" if last else "reports"
+    tv = tree_layout(base, inp)
+    tv.update(ts=last["ts"] if last else None, source=src,
+              old=bool(last and inp and last.get("inputs") != inp["sig"]),
+              news=bool(last and inp and (last.get("rsig") or "") != inp["rsig"]))
+    on, why = BRIEF.enabled("overview")
+    tv.update(on=on, why=why)
+    return tv
+
+
+def tree_layout(base, inp):
+    """Lanes in the order the lines started, rows newest first; names from STRATEGIES (the same everywhere); a
+    version being tested now and ones registered but not yet scored laid over from the live state."""
+    rows_l = (inp or {}).get("rows") or []
+    kind = {r["line"]: r["kind"] for r in rows_l}
+    lines = [r["line"] for r in rows_l] or [a["line"] for a in base.get("lines", [])]
+    got = {a["line"]: a for a in base.get("lines", []) if a.get("line") in lines}
+    running = []
+    try:
+        lv = cached(("live",), 1.0, live)
+        running = [a["job"]["id"] + " " + str(a["job"].get("cmd") or "") for a in lv["activities"]
+                   if a["kind"] == "job" and a["job"]["running"]]
+        running += [str(a["holdout"].get("decision") or "") for a in lv["activities"]
+                    if a["kind"] == "holdout" and a["holdout"].get("running")]
+    except Exception:  # noqa: BLE001
+        pass
+    pend = (inp or {}).get("pending") or []
+    titles = (inp or {}).get("titles") or []
+    seen_ts = {}   # (line, version) -> when the Referee's records first show it: orders a day's versions across lines
+    for (l2, v2), es in scored_versions((inp or {}).get("entries") or [], lines).items():
+        seen_ts[(l2, v2)] = min(e["mtime"] for e in es)
+    for t in titles:
+        for l2 in lines:
+            for v2 in versions_in(t["title"], l2):
+                seen_ts[(l2, v2)] = min(seen_ts.get((l2, v2), t["mtime"]), t["mtime"])
+    lanes, rows = [], []
+    for ln in lines:
+        a = got.get(ln) or {"line": ln, "versions": [], "about": "", "parent": "", "from_version": None, "metric": ""}
+        vs = [dict(v) for v in a.get("versions") or []]
+        have = {v["v"] for v in vs}
+        for p in pend:   # registered since the tree was written
+            for n in versions_in(p, ln) - have:
+                vs.append({"v": n, "what": "", "when": "", "result": "", "score": None, "delta": "", "outcome": "waiting"})
+                have.add(n)
+        live_v = set()
+        for j in running:
+            live_v |= versions_in(j, ln)
+        for v in vs:
+            if v["v"] in live_v and v["outcome"] in ("waiting", "scored", "unclear", "testing"):
+                v["outcome"] = "testing"
+            elif v["outcome"] == "testing" and v["v"] not in live_v:
+                v["outcome"] = "waiting" if v.get("score") is None and not v.get("result") else "scored"
+        for n in live_v - have:
+            vs.append({"v": n, "what": "", "when": "", "result": "", "score": None, "delta": "", "outcome": "testing"})
+        vs.sort(key=lambda x: x["v"])
+        st = STRATEGIES.get(ln)
+        tag = st[0] if st else (a.get("tag") or humanize(ln))
+        best = next((v for v in reversed(vs) if v["outcome"] == "best"), None)
+        first_sc = next((v for v in vs if v.get("score") is not None), None)
+        k = kind.get(ln, "other")
+        lane = {"line": ln, "tag": tag, "about": (st[1] if st else "") or a.get("about") or AREA_ABOUT.get(ln, ""),
+                "kind": k, "status": "starting" if k == "queued" and vs else STATUS_WORD.get(k, ""),
+                "parent": (st[2] if st else "") or (a.get("parent") if a.get("parent") in lines and a.get("parent") != ln else ""),
+                "from_v": a.get("from_version"), "metric": a.get("metric") or "",
+                "best_v": best["v"] if best else None, "best_txt": (best or {}).get("result") or "",
+                "best_score": (best or {}).get("score"), "first_score": (first_sc or {}).get("score"),
+                "count": len(vs), "kept": sum(1 for v in vs if v["outcome"] in ("best", "kept")),
+                "dropped": sum(1 for v in vs if v["outcome"] == "dropped"), "versions": [v["v"] for v in vs]}
+        if lane["parent"] and lane["parent"] not in lines:
+            lane["parent"] = ""
+        lanes.append(lane)
+        for v in vs:
+            reps = [t["file"] for t in titles if v["v"] in versions_in(t["title"], ln)][:4]
+            rows.append({"id": f"{ln}:{v['v']}", "line": ln, "v": v["v"], "label": f"{tag} v{v['v']}", "what": v.get("what") or "",
+                         "when": v.get("when") or "", "result": v.get("result") or "", "score": v.get("score"),
+                         "delta": v.get("delta") or "", "outcome": v["outcome"], "word": OUTCOME_WORD.get(v["outcome"], ""),
+                         "reports": reps, "_ts": seen_ts.get((ln, v["v"]))})
+    # lanes in the order their first version came (a line with none: after the others, in the ledger's order)
+    first = {}
+    for r in rows:
+        if r["when"]:
+            first[r["line"]] = min(first.get(r["line"], "9999"), r["when"])
+    order = {ln: i for i, ln in enumerate(lines)}
+    lanes.sort(key=lambda l: (not l["count"], first.get(l["line"], "9999"), order[l["line"]]))
+    for i, l in enumerate(lanes):
+        l["lane"] = i
+    lane_of = {l["line"]: l["lane"] for l in lanes}
+    for r in rows:
+        r["lane"] = lane_of[r["line"]]
+    def order_key(r):   # newest first: undated live ones on top, then by the day, then by when the records show it
+        if not r["when"]:
+            return (2 if r["outcome"] in ("testing", "waiting") else 0, "", 0.0, r["v"])
+        ts = r["_ts"] if r["_ts"] and datetime.fromtimestamp(r["_ts"]).strftime("%Y-%m-%d") == r["when"] else None
+        if ts is None:   # no record with a time: the middle of its day
+            ts = datetime.strptime(r["when"], "%Y-%m-%d").replace(hour=12).timestamp() + r["v"] / 1000
+        return (1, r["when"], ts, r["v"])
+    rows.sort(key=order_key, reverse=True)
+    for r in rows:
+        r.pop("_ts", None)
+    return {"lanes": lanes, "rows": rows, "start": base.get("start") or None}
+
+
+def safe_tree():
+    try:
+        return cached(("tree",), 20, tree_view)
+    except Exception as e:  # noqa: BLE001 - the rest of the page still works
+        return {"lanes": [], "rows": [], "start": None, "ts": None, "source": "error", "error": short(str(e), 200)}
+
+
+# ------------------------------------------------------------------ GitHub (7.12): the README and the tree picture
+# `pcb github push` puts the repository on GitHub with one extra commit on top: README.md and docs/strategy-tree.svg,
+# written here from the same data as the dashboard (the strategy tree, "Where things stand"), so GitHub shows the
+# latest results. It runs this file with --export-readme, which never calls a model (it uses what the dashboard wrote).
+SVG_LANE = {"light": ("#2F6FD0", "#B8740F", "#1E8A55", "#7A4FC8", "#B23D72", "#12806B"),
+            "dark": ("#6AA6F5", "#F0A740", "#4CC38A", "#C79BFF", "#E07AA8", "#3FBFA6")}
+ST_GOOD, ST_LIVE = ("best", "kept"), ("testing", "waiting")
+
+
+def _xml(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def _cut(s, n):
+    s = " ".join(str(s or "").split())
+    return s if len(s) <= n else s[:n - 1].rstrip() + "…"
+
+
+def tree_fold(rows, only=False):
+    """As the page: runs of 3 or more versions of one line in a row without an improvement become one row."""
+    rows = [r for r in rows if not only or r["outcome"] in ST_GOOD + ST_LIVE]
+    out, i = [], 0
+    while i < len(rows):
+        r = rows[i]
+        quiet = lambda x: x["line"] == r["line"] and x["outcome"] not in ST_GOOD + ST_LIVE  # noqa: E731
+        if quiet(r):
+            j = i
+            while j < len(rows) and quiet(rows[j]):
+                j += 1
+            if j - i >= 3:
+                out.append({"fold": True, "line": r["line"], "lane": r["lane"], "rows": rows[i:j]})
+                i = j
+                continue
+        out.append(r)
+        i += 1
+    return out
+
+
+def _day(d):
+    try:
+        return datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
+    except (TypeError, ValueError):
+        return ""
+
+
+def tree_svg(tv, limit=26):
+    """The strategy tree as one SVG picture (light and dark), newest at the top, like the dashboard's."""
+    lanes = {l["lane"]: l for l in tv.get("lanes") or []}
+    order = [l["lane"] for l in tv.get("lanes") or [] if l["count"]]
+    rows = tree_fold(tv.get("rows") or [])
+    shown, more = rows[:limit], max(0, len(rows) - limit)
+    RH, LW, W = 34, 18, 980
+    lx = lambda ln: 14 + (order.index(ln) if ln in order else 0) * LW  # noqa: E731
+    gw = 14 + max(1, len(order)) * LW + 8
+    has_start = bool((tv.get("start") or {}).get("name")) and not more
+    n = len(shown) + (1 if has_start or more else 0)
+    H = max(1, n) * RH + 6
+    y_of = lambda i: i * RH + RH / 2  # noqa: E731
+    paths, nodes, texts = [], [], []
+    for ln in order:
+        l, c = lanes[ln], order.index(ln) % 6
+        idx = [i for i, r in enumerate(shown) if r["lane"] == ln]
+        if not idx:
+            continue
+        top, bot, x = idx[0], idx[-1], lx(ln)
+        if l["kind"] in ("active", "exploring", "small") and top > 0:
+            paths.append(f'<path class="ln s{c} on" d="M{x} 2 V{y_of(top)}"/>')
+        if bot > top:
+            paths.append(f'<path class="ln s{c}" d="M{x} {y_of(top)} V{y_of(bot)}"/>')
+        parent = next((p for p in lanes.values() if l.get("parent") and p["line"] == l["parent"]), None)
+        tx = ty = None
+        if parent and parent["lane"] in order:
+            t = next((i for i, r in enumerate(shown) if i > bot and r["lane"] == parent["lane"] and not r.get("fold")
+                      and (l.get("from_v") is None or r["v"] <= l["from_v"])), None)
+            if t is None:
+                t = next((i for i, r in enumerate(shown) if i > bot and r["lane"] == parent["lane"]), None)
+            tx, ty = lx(parent["lane"]), (y_of(t) if t is not None else H)
+        elif has_start:
+            tx, ty = lx(order[0]), y_of(len(shown))
+        elif bot < len(shown) - 1 or more:
+            tx, ty = x, H
+        if tx is not None:
+            y1 = y_of(bot)
+            paths.append(f'<path class="ln s{c}" d="M{x} {y1} V{ty}"/>' if tx == x else
+                         f'<path class="ln s{c}" d="M{x} {y1} C{x} {y1 + RH * .8} {tx} {ty - RH * .8} {tx} {ty}"/>')
+    tl, tw, tr, td = gw + 6, gw + 150, W - 78, W - 8
+    for i, r in enumerate(shown):
+        y, x, c = y_of(i), lx(r["lane"]), (order.index(r["lane"]) % 6 if r["lane"] in order else 0)
+        if r.get("fold"):
+            for dy in (-6, 0, 6):
+                nodes.append(f'<circle class="f{c}" cx="{x}" cy="{y + dy}" r="2.2" opacity=".7"/>')
+            vs = [x2["v"] for x2 in r["rows"]]
+            texts.append(f'<text class="t2" x="{tl}" y="{y + 4.5}">{_xml(lanes[r["lane"]]["tag"])} v{min(vs)}–v{max(vs)}</text>'
+                         f'<text class="t3" x="{tw}" y="{y + 4.5}">{len(vs)} versions in a row without an improvement</text>'
+                         f'<text class="t3" x="{td}" y="{y + 4.5}" text-anchor="end">{_day(r["rows"][0]["when"])}</text>')
+            continue
+        o = r["outcome"]
+        if o == "best":
+            nodes.append(f'<circle class="bg s{c}" cx="{x}" cy="{y}" r="7.5" stroke-width="2.4"/><circle class="f{c}" cx="{x}" cy="{y}" r="4"/>')
+        elif o == "kept":
+            nodes.append(f'<circle class="f{c}" cx="{x}" cy="{y}" r="5.5"/>')
+        elif o in ST_LIVE:
+            nodes.append(f'<circle class="bg s{c}" cx="{x}" cy="{y}" r="5" stroke-width="1.8" stroke-dasharray="2.5 2"/>')
+        else:
+            nodes.append(f'<circle class="bg s{c}" cx="{x}" cy="{y}" r="4.5" stroke-width="2"/>')
+        label = r["label"] + (" ★" if o == "best" else "")
+        what = r.get("what") or ("waiting for the Referee's score" if o == "waiting" else "being scored now" if o == "testing" else "")
+        res = _cut(r.get("result") or "", 46)
+        delta = r.get("delta") if o in ST_GOOD else ""
+        texts.append(f'<text class="{"t1" if o in ST_GOOD + ST_LIVE else "t2"}" x="{tl}" y="{y + 4.5}">{_xml(_cut(label, 20))}</text>'
+                     f'<text class="t3" x="{tw}" y="{y + 4.5}">{_xml(_cut(what, 52))}</text>'
+                     f'<text class="t1" x="{tr}" y="{y + 4.5}" text-anchor="end">{_xml(res)}'
+                     + (f'<tspan class="tg"> {_xml(delta)}</tspan>' if delta else "") + '</text>'
+                     f'<text class="t3" x="{td}" y="{y + 4.5}" text-anchor="end">{_day(r.get("when"))}</text>')
+        texts.append(f'<line class="rule" x1="{gw}" x2="{W}" y1="{(i + 1) * RH}" y2="{(i + 1) * RH}"/>')
+    if has_start:
+        y = y_of(len(shown))
+        nodes.append(f'<circle class="fs" cx="{lx(order[0]) if order else 14}" cy="{y}" r="6.5"/>')
+        st = tv["start"]
+        texts.append(f'<text class="t2" x="{tl}" y="{y + 4.5}">Start</text><text class="t3" x="{tw}" y="{y + 4.5}">{_xml(_cut(st.get("name"), 52))}</text>'
+                     f'<text class="t1" x="{tr}" y="{y + 4.5}" text-anchor="end">{_xml(_cut(st.get("result"), 60))}</text>')
+    elif more:
+        y = y_of(len(shown))
+        texts.append(f'<text class="t3" x="{tl}" y="{y + 4.5}">… and {more} older rows, back to the start (on the dashboard)</text>')
+    css = []
+    for mode, (q0, q1) in (("light", ("", "")), ("dark", ("@media (prefers-color-scheme: dark) {", "}"))):
+        lane = SVG_LANE[mode]
+        ink = {"light": ("#1f2328", "#59636e", "#6e7781", "#1a7f37", "#d1d9e0", "#ffffff", "#8c959f"),
+               "dark": ("#e6edf3", "#9198a1", "#8b949e", "#3fb950", "#30363d", "#0d1117", "#6e7681")}[mode]
+        css.append(q0 + " ".join(f".s{i}{{stroke:{c}}} .f{i}{{fill:{c}}}" for i, c in enumerate(lane))
+                   + f" .t1{{fill:{ink[0]}}} .t2{{fill:{ink[1]}}} .t3{{fill:{ink[2]}}} .tg{{fill:{ink[3]}}} .rule{{stroke:{ink[4]}}}"
+                     f" .bg{{fill:{ink[5]}}} .fs{{fill:{ink[6]}}}" + q1)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
+            f'aria-label="Strategy tree: every approach the agents tried and each version\'s result">'
+            '<style>text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}'
+            '.t1{font-weight:600} .ln{fill:none;stroke-width:2.2;stroke-linecap:round} .ln.on{stroke-dasharray:2 4;opacity:.7}'
+            '.rule{stroke-width:1} ' + " ".join(css) + '</style>'
+            + "".join(paths) + "".join(texts) + "".join(nodes) + "</svg>\n")
+
+
+README_TOP = """# PCB sandbox
+
+AI agents (Claude Code) that build software to design printed circuit boards end to end: a schematic and an empty
+board outline go in, a board with every part placed and every connection routed comes out. They work around the clock
+in cycles on a Linux PC, and only an independent Referee's measurements on real boards in KiCad count.
+
+> {updated}
+"""
+
+README_HOW = """## How it works
+
+Four Claude Code agents take turns in **cycles** (plan, build, measure, review), each in its own role:
+
+| Role | What it does |
+|---|---|
+| **Lead** | Plans each cycle, reviews what it produced, and keeps the ledger of approaches (`comms/plans/methods.md`). |
+| **Builder** | Writes the code: the router, the placer, the search. |
+| **Referee** | Runs the official measurements. Only its numbers count. |
+| **Supervisor** | Steps in when a cycle has problems with the run itself. |
+
+The owner (a person) sets the goal and the rules in `program.md` and decides what only they may decide: new scoring
+rules, new tools or packages, changes to their own files. The agents ask through a dashboard that explains each
+request in plain words, with each option's gain and cost.
+
+### Scoring, and keeping it honest
+
+- **What is measured.** Each board is scored in tiers: T0 the board is intact, T1 no short circuits (never allowed),
+  T2 the share of connections routed legally, T3 KiCad's design-rule errors. A board is **clean** when every
+  connection is routed and the design-rule check finds no error.
+- **Test sets.** Fixed sets of real boards: `dev-v2` (56 real boards) decides router improvements, `dev-v1` guards
+  against getting worse, and `place-v1` and `place-v2` (34 and 35 boards whose parts must be placed) score placement.
+- **Frozen rules.** Scoring rules are released as frozen versions (e5, e6, e7, and p1 for placement). Scores compare
+  only within one release, and a new release needs the owner's approval.
+- **Noise.** The Referee measures the best version several times to learn how much a score moves by chance. Only a
+  change above that noise floor counts as a gain.
+- **A hidden test.** About 200 real boards no agent ever sees. It answers only "yes" or "no" (better, or not worse,
+  than the best so far), at most 4 times a month, and a version is only promoted with its yes.
+
+### The approaches
+
+Each approach is a "research line" with a budget and checkpoints. A line that stops improving gets a few small
+changes, then is parked. Its versions are numbered, so "Placer v4" is the placer's 4th version.
+
+{lines_table}
+
+## Repository map
+
+| Path | What is in it |
+|---|---|
+| `program.md` | The owner's goal and rules for the agents |
+| `CLAUDE.md` | How the agents work in this repository |
+| `STATUS.md` | The Lead's running notes |
+| `comms/` | The ledger of approaches (`plans/methods.md`), requests to the owner (`rfc/`), reviews and handoffs |
+| `router/` | The router and the other candidates the Builder writes |
+| `eval/` | The scorer, its test sets and its frozen releases |
+| `data/` | The boards and their manifests |
+| `scoreboard/` | The Referee's reports, baselines, noise floors and the best version per test set |
+| `registry/` | Run cards and the candidates waiting to be scored |
+| `tools/` | The cycle driver, the hidden-test tool and other helpers |
+| `docs/`, `kb/`, `playbooks/` | Strategy notes and what each role has learned |
+
+## Running it
+
+The whole setup is one installer script, `run.sh`, for a Linux PC (Ubuntu or Debian; an AMD or NVIDIA GPU is
+optional, for the learned predictor). It installs KiCad, Freerouting, the Python tools and Claude Code, writes this
+repository, and adds the `pcb` command:
+
+```
+bash run.sh            # install, or --update to update an existing install
+pcb start              # run the cycles in the background
+pcb status             # what is happening now
+pcb dash               # open the dashboard (a page on the PC; link with a private key)
+pcb tell "..."         # a message to the Lead, read before its next plan
+pcb stop               # stop after the current step
+pcb github push        # update this GitHub copy now (it also happens on its own)
+```
+
+---
+This README and `docs/strategy-tree.svg` are written by `pcb` from the dashboard's data each time the PC updates
+GitHub. The agents' own history is the commit below the top one.
+"""
+
+
+def readme_text(tv, ov):
+    """README.md for GitHub: what the project is, where it stands, the strategy tree, how it works."""
+    now = datetime.now().astimezone()
+    lanes = tv.get("lanes") or []
+    out = [README_TOP.format(updated=f"Results as of {now:%Y-%m-%d %H:%M %Z}, updated automatically from the PC.")]
+    if ov and (ov.get("headline") or ov.get("points")):
+        out.append("## Where things stand\n\n" + (f"**{ov.get('headline')}**\n\n" if ov.get("headline") else "")
+                   + "".join(f"- {p}\n" for p in ov.get("points") or []))
+    used = [l for l in lanes if l["count"]]
+    if used:
+        rows = ["| Approach | What it is | Best version | Its result | Versions tried | Made it better | Status |", "|---|---|---|---|---|---|---|"]
+        for l in used:
+            rows.append(f"| **{l['tag']}** | {l['about']} | {('v' + str(l['best_v'])) if l['best_v'] is not None else '–'} | "
+                        f"{l['best_txt'] or '–'} | {l['count']} | {l['kept']} | {l['status'] or '–'} |")
+        st = tv.get("start") or {}
+        out.append("## Results by approach\n\n" + "\n".join(r.replace("\n", " ") for r in rows) + "\n"
+                   + (f"\nThe starting point: {st.get('name')}, {st.get('result')}.\n" if st.get("name") else ""))
+        out.append("## Strategy tree\n\nEvery approach is a branch and every dot one version of it, newest at the top: "
+                   "a ringed dot is the approach's best version, a filled dot made it better, a hollow dot didn't, and a "
+                   "dashed one waits for its score. An approach that builds on another branches off it.\n\n"
+                   "![Strategy tree](docs/strategy-tree.svg)\n")
+    table = "| Approach | What it is | Builds on |\n|---|---|---|\n" + "\n".join(
+        f"| **{l['tag']}** | {l['about']} | {next((p['tag'] for p in lanes if p['line'] == l['parent']), '–')} |" for l in lanes
+        if l.get("kind") != "retired")
+    out.append(README_HOW.format(lines_table=table))
+    return "\n".join(out)
+
+
+def export_readme(out_dir):
+    """Write README.md and docs/strategy-tree.svg for GitHub into out_dir (no model calls: what the dashboard wrote)."""
+    os.environ["PCB_BRIEF"] = "0"   # this process only reads: nothing is queued for a model
+    os.environ["PCB_PLAIN"] = "0"
+    tv = tree_view()
+    with BRIEF.lock:
+        last = BRIEF.cache.get("overview")
+    ov = last["v"] if last else None
+    out = Path(out_dir)
+    (out / "docs").mkdir(parents=True, exist_ok=True)
+    (out / "README.md").write_text(readme_text(tv, ov))
+    (out / "docs/strategy-tree.svg").write_text(tree_svg(tv))
+    best = {l["tag"]: l["best_txt"] for l in tv.get("lanes") or [] if l["count"]}
+    print(json.dumps({"ok": True, "rows": len(tv.get("rows") or []), "best": best}))
+    return 0
+
+
+def github_status():
+    """What pcb github wrote: the repository, the last push, why the last try failed, the key to add."""
+    try:
+        g = json.loads(read(STATE / "github.json") or "{}")
+    except ValueError:
+        g = {}
+    if not isinstance(g, dict) or not g.get("repo"):
+        return None
+    return {"repo": sval(g.get("repo"), 120), "ok": g.get("ok") is True, "pushed": as_num(g.get("pushed")),
+            "tried": as_num(g.get("tried")), "error": short(g.get("error"), 240), "commits": as_num(g.get("commits")),
+            "key": sval(g.get("pub"), 400) if g.get("ok") is not True else ""}
 
 
 def task_key(t, outcome=True):
@@ -14679,7 +15484,7 @@ def results_view():
     return {"cards": cards[:5], "versions": versions, "decisions": decisions_today(m, entries),
             "current": current, "today": lv["today"], "steps_today": steps_today(),
             "story_ts": ov.get("ts"), "story_old": bool(ov.get("old")), "story_news": bool(ov.get("news")),
-            "story_on": son, "story_why": swhy}
+            "story_on": son, "story_why": swhy, "github": github_status()}
 
 
 def steps_today():
@@ -15236,6 +16041,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.jsend(cached(("act", aid, since), 1.0, lambda: activity(aid, since)))
             if url.path == "/api/progress":
                 return self.jsend(cached(("progress",), 15, progress))
+            if url.path == "/api/tree":
+                PAGE_SEEN[0] = time.time()
+                return self.jsend(safe_tree())
             if url.path == "/api/report":
                 return self.jsend(report_detail(arg("path")))
             if url.path == "/api/history":
@@ -15306,6 +16114,8 @@ def warm():
             fns.append(chat_sync)
         if n % 12 == 0:   # the plain explanations of what needs you get written even while no page is open
             fns.append(requests_view)
+        if n % 120 == 0 and (STATE / "github.json").exists():   # GitHub shows the tree: keep it written without a page
+            fns += [safe_tree, safe_overview]
         n += 1
         for fn in fns:
             try:
@@ -15319,7 +16129,10 @@ def main(argv=None):
     ap.add_argument("--bind", default="127.0.0.1", help="comma-separated addresses to listen on")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--selftest-board", help="parse a board file, print its stats and exit")
+    ap.add_argument("--export-readme", metavar="DIR", help="write README.md and docs/strategy-tree.svg for GitHub into DIR and exit")
     args = ap.parse_args(argv)
+    if args.export_readme:
+        return export_readme(args.export_readme)
     if args.selftest_board:
         t0 = time.time()
         b = parse_board(None, Path(args.selftest_board).read_text(errors="replace"))
@@ -15378,6 +16191,7 @@ if __name__ == "__main__":
   --sub: #0e231b; --sub-edge: #e6dfbd; --pad: #cdb36b; --via: #c3cbd0; --drill: #07100c;
   --l0: #e8673f; --l1: #d8b43a; --l2: #a07ce6; --l3: #3fbfa6; --l4: #e07aa8; --l5: #8bc34a; --lB: #3d9be0;
   --rats: rgba(244,244,236,.75);
+  --ln0: #6AA6F5; --ln1: #F0A740; --ln2: #4CC38A; --ln3: #C79BFF; --ln4: #E07AA8; --ln5: #3FBFA6;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -15395,6 +16209,7 @@ if __name__ == "__main__":
   --sub: #d6e2d9; --sub-edge: #2f3e45; --pad: #a4842c; --via: #66757d; --drill: #f7f9fa;
   --l0: #c4471e; --l1: #8f700a; --l2: #6b4bb8; --l3: #12806b; --l4: #b23d72; --l5: #4f7d17; --lB: #1d6fb0;
   --rats: rgba(20,32,40,.6);
+  --ln0: #2F6FD0; --ln1: #B8740F; --ln2: #1E8A55; --ln3: #7A4FC8; --ln4: #B23D72; --ln5: #12806B;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -15818,6 +16633,75 @@ label.lblx { font-size: 13px; color: var(--ink-2); }
 .rage.warn { color: var(--warn); }
 .rexact { font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
 .rstale { font-size: 13px; color: var(--warn); }
+.rgh { margin-top: 6px; font-size: 13px; color: var(--ink-2); display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
+.rgh a { color: var(--accent); }
+.rgh.bad { color: var(--warn); }
+.rgh code { font-size: 11.5px; overflow-wrap: anywhere; word-break: break-all; background: var(--raise); padding: 2px 6px; border-radius: 6px; }
+/* RESULTS: the strategy tree */
+.stree { gap: 12px; }
+.sthead { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.sthead > div:first-child { flex: 1 1 320px; min-width: 0; }
+.sthead .sub { margin-top: 4px; font-size: 13.5px; color: var(--ink-2); }
+.sttoggle { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-2); cursor: pointer; padding: 4px 0; }
+.stlegend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
+.stlegend span { display: inline-flex; gap: 5px; align-items: center; }
+.stlegend svg { overflow: visible; }
+.stlanes { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.stlane { border: 1px solid var(--hair-2); border-left: 3px solid var(--lc); border-radius: 10px; padding: 9px 12px; background: var(--raise); min-width: 0; }
+.stlh { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.stlh i { width: 9px; height: 9px; border-radius: 50%; background: var(--lc); flex: none; }
+.stlh b { font-size: 15px; }
+.stla { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; overflow-wrap: anywhere; }
+.stlb { font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; overflow-wrap: anywhere; }
+.stidle { grid-column: 1 / -1; font-size: 12.5px; color: var(--ink-3); }
+.stgraph { position: relative; min-width: 0; }
+.stsvg { position: absolute; left: 0; top: 0; overflow: visible; }
+.stsvg .ln { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.stsvg .ln.on { stroke-dasharray: 2 4; opacity: .7; }
+.stsvg .nd-best { stroke-width: 2.4; }
+.stsvg .nd-ring { fill: var(--panel); stroke-width: 2; }
+.stsvg .nd-wait { fill: var(--panel); stroke-width: 1.8; stroke-dasharray: 2.5 2; }
+.stsvg .pulse { fill: none; stroke-width: 2; animation: stpulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes stpulse { from { opacity: .9; transform: scale(.6); } to { opacity: 0; transform: scale(1.9); } }
+@media (prefers-reduced-motion: reduce) { .stsvg .pulse { animation: none; opacity: .5; } }
+.strows { padding-left: var(--gw); }
+.strow { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr) minmax(0, auto) 56px; gap: 12px; align-items: center; width: 100%;
+  height: var(--rh); text-align: left; background: none; border: 0; border-bottom: 1px solid var(--hair); padding: 0 6px; color: var(--ink); font: inherit; cursor: pointer; }
+.strow:hover { background: var(--raise); }
+.strow:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.strow > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strow .stl { font-weight: 600; }
+.strow .stw { color: var(--ink-2); font-size: 13.5px; }
+.strow .str { font-size: 13px; color: var(--ink-soft); display: flex; gap: 8px; align-items: baseline; justify-content: flex-end; }
+.strow .str b { font-weight: 600; color: var(--ink); }
+.strow .stdl { color: var(--good-2); }
+.strow .stwd { color: var(--ink-3); }
+.strow.o-best .stwd, .strow.o-kept .stwd { color: var(--good-2); }
+.strow.o-best .stl::after { content: " ★"; color: var(--accent); }
+.strow.o-dropped .stl, .strow.o-unclear .stl, .strow.o-scored .stl { font-weight: 500; color: var(--ink-2); }
+.strow.o-testing .stwd { color: var(--accent); }
+.strow .stdt { font-size: 12.5px; color: var(--ink-3); text-align: right; }
+.strow.fold { color: var(--ink-2); }
+.strow.fold .stl { font-weight: 500; }
+.strow.fold .stwd { color: var(--accent); }
+.strow.start { cursor: default; }
+.strow.start:hover { background: none; }
+.strow.start .stl { color: var(--ink-3); font-weight: 600; }
+.strow .str b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) {
+  .strow { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 1px 8px; align-content: center; }
+  .strow .stl { grid-column: 1; grid-row: 1; }
+  .strow .stdt { grid-column: 2; grid-row: 1; }
+  .strow .str { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; font-size: 12.5px; }
+  .strow .stw { display: none; }
+  .strow .str .stwd { display: none; }
+  .strow.fold .str .stwd { display: inline; }
+  .strow.start .stw { display: block; grid-column: 1 / -1; grid-row: 2; font-size: 12.5px; }
+  .strow.start .str { display: none; }
+}
+.stvd { display: flex; flex-direction: column; gap: 10px; }
+.stvd .big b { font-size: 24px; }
+
 .vhist { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
 .vhist li { display: flex; gap: 10px; flex-wrap: wrap; padding: 6px 0; border-top: 1px solid var(--hair); }
 .vhist .vv1 { font-weight: 600; min-width: 90px; }
@@ -16104,7 +16988,19 @@ tr.click:hover td { background: var(--raise); }
 
   <!-- RESULTS -->
   <section class="view" id="v-results" hidden>
-    <div class="rhead"><h1>Results</h1><div class="sub" id="rsub">How far each research area has got, in plain words. Open one for its versions.</div></div>
+    <div class="rhead"><h1>Results</h1><div class="sub" id="rsub">How far each research area has got, in plain words. Open one for its versions.</div>
+      <div class="rgh" id="rgh" hidden></div></div>
+    <section class="card stree" id="stree" aria-label="Strategy tree">
+      <div class="sthead">
+        <div><h2>Strategy tree</h2><div class="sub" id="stsub">Every approach the agents tried is a branch; every dot is one version of it, newest at the top. Click a version for its details.</div></div>
+        <label class="sttoggle"><input type="checkbox" id="stonly"> Only improvements</label>
+      </div>
+      <div class="stlegend" id="stlegend"></div>
+      <div class="stlanes" id="stlanes"></div>
+      <div class="stgraph" id="stgraph"><div class="empty">Loading…</div></div>
+      <button type="button" class="linkbtn" id="stmore" hidden></button>
+      <div class="note" id="stnote"></div>
+    </section>
     <div class="rcards" id="rcards"><div class="empty">Loading…</div></div>
     <section class="card" id="dcard">
       <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2>What changed in the last day</h2><span class="sub" id="dsum"></span></div>
@@ -16112,7 +17008,7 @@ tr.click:hover td { background: var(--raise); }
       <button type="button" class="linkbtn" id="dmore" hidden></button>
     </section>
     <details class="card oldprog" id="oldprog">
-      <summary>Raw data, for experts: every version's numbers, the lead's ledger, steps and usage per day</summary>
+      <summary>Raw data, for experts: every version's numbers, steps and usage per day</summary>
       <section class="card" id="vcard" hidden style="margin-top:12px">
         <div><h2 id="vtitle">Router versions</h2><div class="sub" id="vsub2"></div></div>
         <div id="vrows" class="sect" style="gap:10px"></div>
@@ -16126,11 +17022,7 @@ tr.click:hover td { background: var(--raise); }
             <div class="seg" id="metricseg"><button type="button" data-k="t2" aria-pressed="true">Completion</button><button type="button" data-k="clean" aria-pressed="false">Clean boards</button></div></div></header>
           <div class="body"><div class="legend" id="vlegend"></div><div id="vchart"></div><div class="tablewrap" id="vtable" style="margin-top:12px"></div></div>
         </div>
-        <div class="card ocard wide">
-          <header><div><h2>Research areas (the method ledger)</h2><div class="sub" id="msub"></div></div>
-            <div class="tools"><button class="ctl" id="ledgerbtn" type="button">Ledger</button><button class="ctl" id="rulesbtn" type="button">Rules</button></div></header>
-          <div class="body"><div class="tablewrap" id="mtable" style="max-height:none"></div><div id="mhist" class="note"></div></div>
-        </div>
+        <div hidden><span id="msub"></span><button id="ledgerbtn" type="button"></button><button id="rulesbtn" type="button"></button><div id="mtable"></div><div id="mhist"></div></div>
         <div class="card ocard">
           <header><div><h2>Steps per day</h2><div class="sub">Each cycle runs four steps (plan, build, score, review). How they ended.</div></div></header>
           <div class="body"><div class="legend" id="tlegend"></div><div id="tchart"></div></div>
@@ -17130,6 +18022,20 @@ async function loadResults() { R = await api("/api/results"); renderResults(); }
 function renderResults() {
   if (!R) return;
   $("rsub").textContent = "How far each research area has got, in plain words. Open one for what comes next and its versions." + (R.current ? ` Scoring rules in force: ${R.current}.` : "");
+  const gh = R.github, gb = $("rgh"), ghOpen = !!gb.querySelector("details[open]"); gb.hidden = !gh; gb.textContent = ""; gb.className = "rgh" + (gh && !gh.ok ? " bad" : "");
+  if (gh) {
+    const a = el("a", null, gh.repo); a.href = "https://github.com/" + gh.repo; a.target = "_blank"; a.rel = "noopener";
+    gb.append("On GitHub: ", a);
+    if (gh.ok) gb.append(` · updated ${ago(gh.pushed)}, with the README's latest results`);
+    else gb.append(` · not updated: ${gh.error || "not pushed yet"}`);
+    if (gh.key) {
+      const d = el("details", "fold"); d.dataset.k = "ghkey"; d.open = ghOpen;
+      d.append(el("summary", null, "The key to add on GitHub"));
+      const k = el("a", null, "Add it here, with write access ticked"); k.href = `https://github.com/${gh.repo}/settings/keys/new`; k.target = "_blank"; k.rel = "noopener";
+      d.append(el("code", null, gh.key), el("div", null, ""), k);
+      gb.append(d);
+    }
+  }
   const box = $("rcards");
   const keep = new Set([...box.querySelectorAll("details[open][data-k]")].map((d) => d.dataset.k));
   box.textContent = "";
@@ -17217,6 +18123,165 @@ function renderResults() {
     dr.append(row);
   }
 }
+/* ---------- RESULTS: the strategy tree ---------- */
+// Every research line is a branch (a lane), every version a dot on it, newest at the top; the start (plain
+// Freerouting) is the root at the bottom. A line that builds on another branches off it. Runs of 3 or more versions of
+// one line without an improvement fold into one row; "Only improvements" hides them. Fixed row heights keep the
+// drawing and the text in step at any width.
+let T = null, stAll = false;
+const stOpen = new Set();
+try { $("stonly").checked = localStorage.getItem("pcb-st-only") === "1"; } catch (e) {}
+$("stonly").onchange = () => { try { localStorage.setItem("pcb-st-only", $("stonly").checked ? "1" : "0"); } catch (e) {} renderStrategyTree(); };
+async function loadTree() { T = await api("/api/tree"); renderStrategyTree(); }
+const ST_GOOD = new Set(["best", "kept"]), ST_LIVE = new Set(["testing", "waiting"]);
+const ST_WORD = {best: "best so far", kept: "an improvement", dropped: "no improvement", unclear: "unclear", testing: "being tested now",
+                 waiting: "waiting for its score", scored: "scored"};
+const stSv = (tag, attrs, parent) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+const laneColor = (i) => `var(--ln${(i || 0) % 6})`;
+function dayLabel(d) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString([], {month: "short", day: "numeric"}) : "";
+}
+function stNode(g, outcome, x, y, color) {   // one version's dot: filled = better, ring = best, hollow = no gain, dashed = not scored yet
+  if (outcome === "best") { stSv("circle", {cx: x, cy: y, r: 7.5, class: "nd-ring nd-best", stroke: color}, g); stSv("circle", {cx: x, cy: y, r: 4, fill: color}, g); }
+  else if (outcome === "kept") stSv("circle", {cx: x, cy: y, r: 5.5, fill: color}, g);
+  else if (outcome === "testing") { stSv("circle", {cx: x, cy: y, r: 7, class: "pulse", stroke: color}, g); stSv("circle", {cx: x, cy: y, r: 5, class: "nd-wait", stroke: color}, g); }
+  else if (outcome === "waiting") stSv("circle", {cx: x, cy: y, r: 5, class: "nd-wait", stroke: color}, g);
+  else if (outcome === "fold") { for (const dy of [-6, 0, 6]) stSv("circle", {cx: x, cy: y + dy, r: 2.2, fill: color, opacity: .7}, g); }
+  else if (outcome === "start") { stSv("circle", {cx: x, cy: y, r: 6.5, fill: "var(--ink-3)"}, g); }
+  else { stSv("circle", {cx: x, cy: y, r: 4.5, class: "nd-ring", stroke: color}, g); if (outcome === "unclear") stSv("circle", {cx: x, cy: y, r: 1.6, fill: color}, g); }
+}
+function stRows() {
+  const only = $("stonly").checked;
+  const rows = T.rows.filter((r) => !only || ST_GOOD.has(r.outcome) || ST_LIVE.has(r.outcome));
+  const out = [];
+  for (let i = 0; i < rows.length;) {
+    const r = rows[i], quiet = (x) => x.line === r.line && !ST_GOOD.has(x.outcome) && !ST_LIVE.has(x.outcome);
+    if (quiet(r)) {
+      let j = i; while (j < rows.length && quiet(rows[j])) j++;
+      const key = `${r.line}:${rows[j - 1].v}-${r.v}`;
+      if (j - i >= 3 && !stOpen.has(key)) { out.push({fold: true, key, line: r.line, lane: r.lane, rows: rows.slice(i, j)}); i = j; continue; }
+    }
+    out.push(r); i++;
+  }
+  return out;
+}
+function renderStrategyTree() {
+  const box = $("stgraph"); if (!T || !box) return;
+  const lanesBox = $("stlanes"); lanesBox.textContent = "";
+  const used = T.lanes.filter((l) => l.count), idle = T.lanes.filter((l) => !l.count);
+  const lane = {}; for (const l of T.lanes) lane[l.lane] = l;
+  for (const l of used) {
+    const c = el("div", "stlane"); c.style.setProperty("--lc", laneColor(l.lane));
+    const h = el("div", "stlh"); h.append(el("i"), el("b", null, l.tag)); if (l.status) h.append(el("span", "pill c-" + l.kind, l.status)); c.append(h);
+    if (l.about) c.append(el("div", "stla", l.about));
+    const bits = [];
+    if (l.best_v != null) bits.push(`Best: v${l.best_v}${l.best_txt ? ", " + l.best_txt : ""}`);
+    bits.push(`${l.count} version${l.count === 1 ? "" : "s"} tried, ${l.kept} made it better`);
+    c.append(el("div", "stlb", bits.join(" · ")));
+    lanesBox.append(c);
+  }
+  const waiting = idle.filter((l) => l.kind !== "retired"), gone = idle.filter((l) => l.kind === "retired");
+  if (waiting.length) lanesBox.append(el("div", "stidle", "Not started yet: " + waiting.map((l) => l.tag).join(", ")));
+  if (gone.length) lanesBox.append(el("div", "stidle", "Dropped earlier: " + gone.map((l) => l.tag).join(", ")));
+  const lg = $("stlegend"); lg.textContent = "";
+  for (const [o, label] of [["best", "best version"], ["kept", "made it better"], ["dropped", "no improvement"], ["waiting", "not scored yet"]]) {
+    const s = el("span"), svg = stSv("svg", {width: 16, height: 16, viewBox: "-8 -8 16 16"}); stNode(svg, o, 0, 0, "var(--ink-2)"); s.append(svg, label); lg.append(s);
+  }
+  lg.hidden = !T.rows.length;
+  box.textContent = "";
+  const note = $("stnote");
+  note.textContent = T.source === "reports" ? (T.on === false ? `Plain labels are off (${T.why}): the tree shows the Referee's scored reports only.` : "From the Referee's scored reports for now; plain labels for every version are being written.")
+    : T.ts ? `Written ${ago(T.ts)} from the lead's ledger and the Referee's reports${T.news ? "; newer results came in since, so it is written again soon" : ""}.` : "";
+  if (!T.rows.length) { box.append(el("div", "empty", T.source === "error" ? "The tree couldn't be read: " + (T.error || "") : "No version has been built yet.")); $("stmore").hidden = true; return; }
+  const rows = stRows(), limit = stAll ? rows.length : 18, shown = rows.slice(0, limit);
+  const RH = window.innerWidth < 640 ? 54 : 46, LW = 18;
+  const order = used.map((l) => l.lane), lx = (ln) => 12 + Math.max(0, order.indexOf(ln)) * LW;
+  const gw = 12 + Math.max(1, order.length) * LW + 4;
+  const hasStart = !!(T.start && T.start.name) && shown.length === rows.length;
+  const H = (shown.length + (hasStart ? 1 : 0)) * RH, yOf = (i) => i * RH + RH / 2;
+  box.style.setProperty("--gw", gw + "px"); box.style.setProperty("--rh", RH + "px");
+  const svg = stSv("svg", {class: "stsvg", width: gw, height: H, viewBox: `0 0 ${gw} ${H}`, "aria-hidden": "true"});
+  const gl = stSv("g", {}, svg), gn = stSv("g", {}, svg);
+  const path = (d, color, cls) => stSv("path", {d, class: "ln" + (cls ? " " + cls : ""), stroke: color}, gl);
+  for (const ln of order) {
+    const l = lane[ln], color = laneColor(ln);
+    const idx = shown.map((r, i) => (r.lane === ln ? i : -1)).filter((i) => i >= 0);
+    if (!idx.length) continue;
+    const top = idx[0], bot = idx[idx.length - 1], x = lx(ln);
+    if (["active", "exploring", "small"].includes(l.kind) && top > 0) path(`M${x} 2 V${yOf(top)}`, color, "on");   // still growing
+    if (bot > top) path(`M${x} ${yOf(top)} V${yOf(bot)}`, color);
+    const parent = l.parent ? T.lanes.find((p) => p.line === l.parent) : null;
+    let tx = null, ty = null;
+    if (parent && order.includes(parent.lane)) {
+      let t = shown.findIndex((r, i) => i > bot && r.lane === parent.lane && !r.fold && (l.from_v == null || r.v <= l.from_v));
+      if (t < 0) t = shown.findIndex((r, i) => i > bot && r.lane === parent.lane);
+      tx = lx(parent.lane); ty = t >= 0 ? yOf(t) : H;
+    } else if (hasStart) { tx = lx(order[0]); ty = yOf(shown.length); }
+    else if (bot < shown.length - 1 || rows.length > shown.length) { tx = x; ty = H; }
+    if (tx != null) {
+      const y1 = yOf(bot);
+      path(tx === x ? `M${x} ${y1} V${ty}` : `M${x} ${y1} C${x} ${y1 + RH * 0.8} ${tx} ${ty - RH * 0.8} ${tx} ${ty}`, color);
+    }
+  }
+  const list = el("div", "strows");
+  shown.forEach((r, i) => {
+    const color = laneColor(r.lane), y = yOf(i);
+    if (r.fold) {
+      stNode(gn, "fold", lx(r.lane), y, color);
+      const vs = r.rows.map((x) => x.v), b = el("button", "strow fold"); b.type = "button";
+      const sr = el("span", "str"); sr.append(el("span", "stwd", "show them"));
+      b.append(el("span", "stl", `${lane[r.lane].tag} v${Math.min(...vs)}–v${Math.max(...vs)}`), el("span", "stw", `${r.rows.length} versions in a row without an improvement`),
+               sr, el("span", "stdt", dayLabel(r.rows[0].when)));
+      b.onclick = () => { stOpen.add(r.key); renderStrategyTree(); };
+      list.append(b);
+      return;
+    }
+    stNode(gn, r.outcome, lx(r.lane), y, color);
+    const b = el("button", "strow o-" + r.outcome); b.type = "button";
+    b.title = `${r.label}: ${ST_WORD[r.outcome] || ""}`;
+    b.append(el("span", "stl", r.label), el("span", "stw", r.what || (r.outcome === "waiting" ? "Built; waiting for the Referee's score" : r.outcome === "testing" ? "The Referee is scoring it now" : "")));
+    const res = el("span", "str");
+    if (r.result) res.append(el("b", null, r.result));
+    if (r.delta && ST_GOOD.has(r.outcome)) res.append(el("span", "stdl", r.delta));
+    res.append(el("span", "stwd", ST_WORD[r.outcome] || ""));
+    b.append(res, el("span", "stdt", dayLabel(r.when)));
+    b.onclick = () => openVersion(r);
+    list.append(b);
+  });
+  if (hasStart) {
+    stNode(gn, "start", lx(order[0]), yOf(shown.length), "");
+    const s = el("div", "strow start"); s.append(el("span", "stl", "Start"), el("span", "stw", T.start.name), el("span", "str", T.start.result || ""), el("span", "stdt", ""));
+    list.append(s);
+  }
+  box.append(svg, list);
+  const mb = $("stmore"); mb.hidden = rows.length <= 18;
+  mb.textContent = stAll ? "Show only the newest" : `Show all ${rows.length} rows, back to the start`;
+  mb.onclick = () => { stAll = !stAll; renderStrategyTree(); };
+}
+function openVersion(r) {
+  const l = T.lanes.find((x) => x.line === r.line) || {};
+  openDrawer(r.label);
+  const b = $("drbody"); b.textContent = "";
+  const d = el("div", "stvd");
+  d.append(el("div", "muted", `${l.tag || r.line}: ${l.about || ""}`));
+  if (r.what) d.append(el("p", null, r.what));
+  if (r.result) { const big = el("div", "big"); big.append(el("b", null, r.result)); d.append(big); }
+  const bits = [ST_WORD[r.outcome] || ""];
+  if (r.delta) bits.push(r.delta);
+  if (r.when) bits.push(dayLabel(r.when));
+  d.append(el("div", "ink2", bits.filter(Boolean).join(" · ")));
+  if (l.metric) d.append(el("div", "note", "Its numbers: " + l.metric + "."));
+  if ((r.reports || []).length) {
+    const w = el("div"); w.append(el("div", "lbl", "The Referee's reports on it"));
+    for (const f of r.reports) { const a = el("button", "linkbtn", f.split("/").pop()); a.type = "button"; a.onclick = () => openText(f, r.label); w.append(a); }
+    d.append(w);
+  }
+  d.append(el("div", "mono muted", `${r.line} v${r.v}`));
+  b.append(d);
+}
+window.addEventListener("resize", () => { if (T && tab === "results") renderStrategyTree(); });
+
 async function openReportBoards(file, label) {
   if (!file) return;
   if (!P) { try { P = await api("/api/progress"); } catch (e) { return; } }
@@ -18196,7 +19261,7 @@ const refreshFocus = poll(loadFocus, 2500, 20000);
 const refreshAct = poll(loadAct, 2500, 20000);
 const refreshRequests = poll(loadRequests, 15000, 60000);
 const refreshChat = poll(loadChat, 5000, 30000);
-const refreshResults = poll(async () => { if (tab === "results") await loadResults(); }, 20000, 120000);
+const refreshResults = poll(async () => { if (tab === "results") await Promise.all([loadResults(), loadTree()]); }, 20000, 120000);
 const refreshHistory = poll(async () => { if (tab === "history" || $("oldprog").open) await loadHistory(); }, 30000, 120000);
 const refreshProgress = poll(async () => { if ((tab === "results" && $("oldprog").open) || tab === "history") await loadProgress(); }, 30000, 180000);
 poll(async () => { if (tab === "history") await loadCommits(); }, 20000, 120000);
