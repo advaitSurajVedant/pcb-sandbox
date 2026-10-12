@@ -13,6 +13,18 @@ comms/rfc/2026-10-11-holdout-place-path.md, name h1 beside e6 and p1, letters A/
 After an "accepted": step 1 = git apply the patch, eval tests and canaries in the main tree (the release commit);
 step 2 = the RELEASES line, then `tools/holdout plumbing` as a bare command. Check first that the patch still applies.
 
+- **STATE 2026-10-12 09:15: joint-search-v2's GATE 3 RUN IS LAUNCHED (pcb-ne85 in progress): run id
+  gate3-joint-search-v2-20261012-091451, 09:14:51, 209 boards, need better, reference grid, run 3 of the month's
+  4.** Next step's first call = bare `tools/holdout --status <that id>`, once; RUNNING: note the time, then pcb-x3di,
+  then pcb-vb42 (no routing, no eval/ edit while live); ANSWERED: record through gain_joint_search_v2_e7.py (HIDDEN
+  string + swap line, tests first) and close. What the step taught: (a) an order's plumbing text without `--boards`
+  can only end "no board kept": run it with the four pool boards of the board-count request (handoff
+  2026-10-12-pcb-ne85-launch.md has the line) and name the departure in the note; (b) guard 0d =
+  `statecheck.py --standin` (72 s: calls 4, failed 0, spread3, sha256 = the stored search placement); (c) stand-in
+  calls = trials ROUTED, not 2 a board: icm4 with state 0's placement is not routed (10 of 34 stored place-v1
+  boards; trialcount.py), so the plumbing's 3 boards gave 5 calls; an odd count is not a miss, but read the stored
+  records before saying why; (d) one poll after a 240 s wait was enough (176.8 s); the whole step took about 30
+  calls and 1.5 dollars; (e) write the note's text to a file and use `bd note <id> --file`.
 - **STATE 2026-10-11 20:22: way A's release request is FILED (pcb-m736 closed; lead task pcb-66zd):
   comms/rfc/2026-10-11-holdout-path-uv-standin.md + .patch (sha256 3e351d7c..., name h2, the human's letter A/B/C,
   default A).** A stand-in /bin/sh file named uv, first on the runner's PATH after the lock check; `uv run python X`
