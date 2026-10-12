@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN that rewrites a data spec my own check had failed](plan_rewrite_failed_data_spec_dry_run.md) — look.py runs every assertion of the new spec on stored files first; bd through subprocess list args; scratch-first Referee content step
 - [REVIEW: NOT-BUILT on a byte-repeat check of my own spec; a release patch checked in a temp copy](review_repeat_check_mine_and_patch_copy_run.md) — pcbnew random ids: mask every uuid token; first suite = copies of pl; data/boards/ git-ignored; t.py recipe; asserts before writes
 - [PLAN beside a live hidden-test job, exploring block just ended: the builder's step is the accepted suite's data step](plan_builder_data_step_beside_live_hidden_test.md) — read how the first suite's files were built (make script head, build script, look.py on ids against folders); builder files before the Referee's make script; an in-progress bead's 'then do' line named a closed bead
 - [REVIEW: a trial word reached by the old move; my size filter emptied the set list on the target board](review_trial_word_reached_by_base_set.md) — dry-run the set planner on stored state 0 with a STOP at 0 sets; word counts only new-shape moves; STATUS 69 to 60 lines by joins; awk and $( ) refused; lead = the day's largest output-token share
