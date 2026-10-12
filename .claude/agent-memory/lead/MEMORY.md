@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN with nothing changed: builder routes, then the Referee launches, same cycle](plan_nothing_changed_builder_routes_before_launch.md) — run ended after my PLAN: notes only; spare budget = STATUS cut by rule
 - [PLAN: a default-off fix version of the pinned router beside a pending main-tree series](plan_fix_version_on_frozen_line_beside_pending_series.md) — no-worse rule sized by where the callee starts; pin the series
 - [REVIEW of a screen word whose parts close a board only together](review_screen_word_parts_close_only_together.md) — flag = the screened combination; room vs each gain rule; script via Write
 - [PLAN after a MIXED table with a dominant "other" class](plan_split_other_class_by_board_and_code_cause.md) — split per board by type; rg the callee; screen in a copy
@@ -56,7 +57,6 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [PLAN: gate 3 hidden test on the placement path beside a builder routing measure](plan_gate3_hidden_test_beside_builder_routing.md)
 - [REVIEW of a no-gain verdict for "the best's command + one flag"](review_no_gain_verdict_of_flag_version.md) — the flag moved 6 placements beyond its 2
 - [REVIEW of foreground runs in place of a job I ordered](review_foreground_runs_in_place_of_job.md) — no eval/jobs script starts eval.place_suite
-- [PLAN with nothing changed: builder routes, then the Referee launches, same cycle](plan_nothing_changed_builder_routes_before_launch.md)
 - [REVIEW of a request written from a builder's tables beside a guard-stopped step](review_request_from_tables_and_guard_stop.md) — recount from the tables
 - [PLAN of a suite request after a builder's pool reading](plan_suite_request_after_pool_reading.md) — read how the pool class was selected (a leaning rule)
 - [REVIEW of a bar from composed runs beside a two-sided pool reading](review_composed_bar_and_two_sided_reading.md) — recount from the sources

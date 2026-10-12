@@ -1,0 +1,8 @@
+{"run_id": "2026-10-12-builder-mh3e-01", "role": "builder", "task": "pcb-mh3e",
+ "hypothesis": "fr-keepout --grid-rules (ARC+HOLE+MASK in the fallback grid) closes mearm/rgb-strip and makes no board worse on the 51 replayed boards",
+ "commit": "uncommitted at run time (driver commits the step)", "config": {"router": "fr_keepout fallback grid, replay only, no Freerouting", "switch": "grid-rules"},
+ "dataset": "runs/builder/grid-v23/boards.json (28 dev-v2 under v22 e7 c1 + 23 place-v2 under placement-v4 r1)", "seeds": [0],
+ "budget": {"wall_s": 3600, "gpu_h": 0}, "used": {"wall_s": 1700, "gpu_h": 0},
+ "outputs": ["runs/builder/grid-v23/README.md", "runs/builder/grid-v23/r3.json"],
+ "informational_metrics": {"R1": "pass", "R2": "pass", "R3": "FAIL: 2 WORSE (pwm-2420-lus 5->7, kitspace_120-channel 127->129/130), part = HOLE", "R4": "not run", "better_boards": 9, "word": "NOT-REGISTERED"},
+ "status": "done"}

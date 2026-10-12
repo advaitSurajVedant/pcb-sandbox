@@ -155,6 +155,9 @@ if __name__ == "__main__":
     if "--mask-clearance" in a:
         a.remove("--mask-clearance")
         MASK_CLEARANCE = True
+    if "--grid-rules" in a:
+        a.remove("--grid-rules")
+        fallback.GRID_RULES = True
     if "--fanout" in a:
         a.remove("--fanout")
         NO_FANOUT = False

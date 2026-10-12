@@ -20,6 +20,7 @@ if pcbnew.Version().split("+")[0] != "9.0.8":  # same pin as eval/kicad_py.py
     sys.exit(2)
 
 MM = 1_000_000
+GRIDX = set()  # pcb-mh3e: {'ARC', 'HOLE', 'MASK'} when argument 10 is `grid-rules` (set in main); never from the environment
 VIA_COST = 25.0   # in grid steps
 
 
@@ -48,10 +49,32 @@ def _capsule(blk, x0, y0, x1, y1, ox, oy, pitch, reach):
         _stamp(blk, int(round((x0 + (x1 - x0) * t - ox) / pitch)), int(round((y0 + (y1 - y0) * t - oy) / pitch)), rc)
 
 
+def _arc_chords(d, sag=0.01 * MM):
+    """pcb-2cs8 ARC: chords of the arc start-mid-end with a sagitta of at most `sag` (at least 2 chords)."""
+    a, m, b = d.GetStart(), d.GetArcMid(), d.GetEnd()
+    ax, ay, mx, my, bx, by = a.x, a.y, m.x, m.y, b.x, b.y
+    det = 2 * (ax * (my - by) + mx * (by - ay) + bx * (ay - my))
+    if abs(det) < 1e-9:
+        return [(a, m), (m, b)]
+    ux = ((ax * ax + ay * ay) * (my - by) + (mx * mx + my * my) * (by - ay) + (bx * bx + by * by) * (ay - my)) / det
+    uy = ((ax * ax + ay * ay) * (bx - mx) + (mx * mx + my * my) * (ax - bx) + (bx * bx + by * by) * (mx - ax)) / det
+    r = math.hypot(ax - ux, ay - uy)
+    a0, am, a1 = (math.atan2(y - uy, x - ux) for x, y in ((ax, ay), (mx, my), (bx, by)))
+    two = 2 * math.pi
+    ccw = (a1 - a0) % two
+    sweep = ccw if (am - a0) % two < ccw else ccw - two
+    step = 2 * math.acos(max(-1.0, 1 - sag / r)) if r > sag else math.pi / 2
+    n = max(2, int(math.ceil(abs(sweep) / step)))
+    ring = [_V(ux + r * math.cos(a0 + sweep * k / n), uy + r * math.sin(a0 + sweep * k / n)) for k in range(n + 1)]
+    return list(zip(ring[:-1], ring[1:]))
+
+
 def main():
     t0 = time.monotonic()
     src, dst, netname, ua, ub = sys.argv[1:6]
     min_w, clr, edge, budget = (float(v) for v in sys.argv[6:10])
+    if len(sys.argv) > 10 and sys.argv[10] == "grid-rules":
+        GRIDX.update(("ARC", "HOLE", "MASK"))
     w, c, e = int(min_w * MM), int(clr * MM), int(edge * MM)
     c_in = c
     board = pcbnew.LoadBoard(src)
@@ -158,6 +181,80 @@ def main():
                         for xx in range(max(0, cx0), min(W, cx1 + 1)):
                             if not arr[yy, xx] and it.HitTest(_V(ox + xx * pitch, oy + yy * pitch), acc):
                                 arr[yy, xx] = True
+    if "HOLE" in GRIDX or "MASK" in GRIDX:  # pcb-2cs8: drilled-hole and mask-opening rules
+        hclr, h2h = int(ds.m_HoleClearance), int(ds.m_HoleToHoleMin)
+        pm = int(ds.m_SolderMaskExpansion)
+        holes = []   # (x, y, radius, netcode)
+        for pd in board.GetPads():
+            dz = pd.GetDrillSize()
+            if max(dz.x, dz.y) > 0:
+                holes.append((pd.GetPosition().x, pd.GetPosition().y, max(dz.x, dz.y) / 2, pd.GetNetCode()))
+        for tr in board.GetTracks():
+            if tr.Type() == pcbnew.PCB_VIA_T:
+                holes.append((tr.GetPosition().x, tr.GetPosition().y, tr.GetDrillValue() / 2, tr.GetNetCode()))
+        if "HOLE" in GRIDX:
+            for hx, hy, hr, hn in holes:
+                cx_, cy_ = cell(_V(hx, hy))
+                if hn != netcode:   # track of another net: edge to hole wall >= hole clearance
+                    for i in range(nl):
+                        _stamp(blk[i], cx_, cy_, (hr + hclr + w / 2 + slack) / pitch)
+                    # a new via's drill wall to the other net's copper is covered by via_d/2 + c below; its hole wall:
+                    _stamp(vblk, cx_, cy_, (hr + hclr + via_dr / 2 + slack) / pitch)
+                _stamp(vblk, cx_, cy_, (hr + h2h + via_dr / 2 + slack) / pitch)   # hole to hole, same net too
+            for it in items.values():   # new via drill vs other-net copper: wall to copper >= hole clearance
+                if it.GetNetCode() == netcode:
+                    continue
+                if isinstance(it, pcbnew.PCB_TRACK) and it.Type() != pcbnew.PCB_VIA_T:
+                    s, en = it.GetStart(), it.GetEnd()
+                    _capsule(vblk, s.x, s.y, en.x, en.y, ox, oy, pitch, it.GetWidth() / 2 + hclr + via_dr / 2 + slack)
+                elif not isinstance(it, pcbnew.PCB_TRACK):
+                    bx = it.GetBoundingBox()
+                    acc = int(hclr + via_dr / 2 + slack)
+                    cx0, cy0 = (bx.GetX() - acc - ox) // pitch, (bx.GetY() - acc - oy) // pitch
+                    cx1, cy1 = (bx.GetRight() + acc - ox) // pitch + 1, (bx.GetBottom() + acc - oy) // pitch + 1
+                    for yy in range(max(0, cy0), min(H, cy1 + 1)):
+                        for xx in range(max(0, cx0), min(W, cx1 + 1)):
+                            if not vblk[yy, xx] and it.HitTest(_V(ox + xx * pitch, oy + yy * pitch), acc):
+                                vblk[yy, xx] = True
+        if "MASK" in GRIDX:
+            mfront, mback = pcbnew.F_Mask, pcbnew.B_Mask
+            for it in items.values():
+                if it.GetNetCode() == netcode:
+                    continue
+                if isinstance(it, pcbnew.PCB_TRACK):
+                    if it.Type() != pcbnew.PCB_VIA_T:
+                        continue
+                    wd = it.GetWidth(layers[0])
+                    ok_l = []
+                    for i, l in enumerate(layers):
+                        ml = mfront if l == pcbnew.F_Cu else (mback if l == pcbnew.B_Cu else None)
+                        try:
+                            if ml is not None and not it.IsTented(ml):
+                                ok_l.append(i)
+                        except Exception:  # noqa: BLE001
+                            pass
+                    mg = pm + int(0.01 * MM)
+                    if mg > c and ok_l:
+                        for i in ok_l:
+                            _stamp(blk[i], *cell(it.GetPosition()), (wd / 2 + mg + w / 2 + slack) / pitch)
+                        _stamp(vblk, *cell(it.GetPosition()), (wd / 2 + mg + via_d / 2 + slack) / pitch)
+                    continue
+                for i, l in enumerate(layers):
+                    ml = mfront if l == pcbnew.F_Cu else (mback if l == pcbnew.B_Cu else None)
+                    if ml is None or not it.GetLayerSet().Contains(ml) or not it.GetLayerSet().Contains(l):
+                        continue
+                    mg = int(it.GetSolderMaskExpansion(l)) + int(0.01 * MM)
+                    if mg <= c:
+                        continue
+                    bx = it.GetBoundingBox()
+                    for arr, extra in ((blk[i], w / 2), (vblk, via_d / 2)):
+                        acc = int(mg + extra + slack)
+                        cx0, cy0 = (bx.GetX() - acc - ox) // pitch, (bx.GetY() - acc - oy) // pitch
+                        cx1, cy1 = (bx.GetRight() + acc - ox) // pitch + 1, (bx.GetBottom() + acc - oy) // pitch + 1
+                        for yy in range(max(0, cy0), min(H, cy1 + 1)):
+                            for xx in range(max(0, cx0), min(W, cx1 + 1)):
+                                if not arr[yy, xx] and it.HitTest(_V(ox + xx * pitch, oy + yy * pitch), acc):
+                                    arr[yy, xx] = True
     # edge keepout
     for d in board.GetDrawings():
         if d.GetLayer() != pcbnew.Edge_Cuts:
@@ -171,7 +268,10 @@ def main():
             q = [(a.x, a.y), (b2.x, a.y), (b2.x, b2.y), (a.x, b2.y), (a.x, a.y)]
             pts = [(_V(*q[k]), _V(*q[k + 1])) for k in range(4)]
         elif sh == pcbnew.SHAPE_T_ARC:
-            pts = [(d.GetStart(), d.GetArcMid()), (d.GetArcMid(), d.GetEnd())]
+            if "ARC" in GRIDX:
+                pts = _arc_chords(d)
+            else:
+                pts = [(d.GetStart(), d.GetArcMid()), (d.GetArcMid(), d.GetEnd())]
         elif sh == pcbnew.SHAPE_T_CIRCLE:
             r0 = d.GetRadius()
             ctr = d.GetCenter()
