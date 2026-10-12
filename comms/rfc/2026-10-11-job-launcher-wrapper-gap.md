@@ -1,6 +1,6 @@
 title: The job launcher's script rule does not hold for eval/jobs/cpu_wrap.py (a wrapper that runs any command)
 author: lead
-status: open
+status: accepted
 task: pcb-u85u (found by the Referee in pcb-tfe9 step 1, cycle 20261011-121239-c1)
 needs: the human (tools/ and eval/ are yours). One letter answers it: A, B or C. My default: A. No row, bar, floor
   or verdict depends on it, and no step waits for it.
@@ -42,3 +42,4 @@ verify: A: tools/gpu-run with that file as the script exits 64, and the next aa_
   eval/tests pass and an aa_runs job writes its cpu.json files as before.
 
 rollback: revert the one commit.
+decision: accepted by the human on 2026-10-11

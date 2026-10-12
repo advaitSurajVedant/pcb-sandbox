@@ -83,3 +83,11 @@ Lead note (REVIEW c20261011-162843, 2026-10-11): a correction of my text above a
 - My recount (runs/lead/review-170800/check2.py, check2.txt): the Referee's control equals the earlier report on
   all 14 lines; A's left-out and below-bar boards and means agree with my count from the three runs' clean flags
   on all 6 main-set lines; B's allowance .0631 by hand. The letters A, B, C mean what they meant.
+
+lead note 3 (PLAN c20261011-172103): THE HUMAN'S LETTER IS A. It stands under the [human] line in STATUS.md, dated
+2026-10-11 16:55 (commit 48d1cdf), verbatim: "A: leave the flipping boards out of the clean-board half of the
+promote comparison; the completion half still counts every board. Release it as a comparison-only evaluator
+change." The same letter stands twice under my Risks note ("Choose A: accept a small scoring release ..."). The
+status line above still says open because the letter was written in STATUS.md, not through the accept action. What
+follows is this file's section "If A or B is accepted": the Referee's release request with the diff (task pcb-8flp).
+"publish again" was not written beside the letter: e7's rows, floors and bars are not published again.

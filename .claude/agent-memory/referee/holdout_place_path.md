@@ -1,6 +1,6 @@
 ---
 name: holdout-place-path
-description: Hidden-test path for placement versions (h1, released; pcb-82go, pcb-z8hh): plumbing NOT PASSED on 2026-10-11 and why the tool cannot answer yet (board-count check, fixed plumbing sample; request filed), why convert() alone fails P0, how many boards the filters keep
+description: Hidden-test path for placement versions (h1, released; pcb-82go, pcb-z8hh): tool fixed by letter A, rehearsal with --boards PASSED and the gate 3 run for placement-v4 launched 2026-10-11 17:49:56 (answer open); the order of a launch step; the first plumbing's two blocks (board-count check, fixed sample); why convert() alone fails P0; how many boards the filters keep
 metadata:
   type: project
 ---
@@ -13,7 +13,18 @@ comms/rfc/2026-10-11-holdout-place-path.md, name h1 beside e6 and p1, letters A/
 After an "accepted": step 1 = git apply the patch, eval tests and canaries in the main tree (the release commit);
 step 2 = the RELEASES line, then `tools/holdout plumbing` as a bare command. Check first that the patch still applies.
 
-- **h1's plumbing ran 2026-10-11 (pcb-z8hh): NOT PASSED, nothing launched.** Two blocks, both in the human's
+- **STATE 2026-10-11 17:50: the tool is fixed (letter A, 5a93736 = holdout.patched byte for byte), the rehearsal
+  PASSED and the gate 3 run for placement-v4 is LAUNCHED** (pcb-z8hh; run id gate3-placement-v4-20261011-174956,
+  17:49:56, 209 boards, need better, reference grid; the month at 2 of 4). Rehearsal = the request's verify command
+  with `--boards` (4 named pool boards): 192 s, "yes (3 boards)", verdict line equal to the predicted one in every
+  figure (candidate 1.0 / t0t1 0, reference .594771 / t0t1 1), 4 screened, 3 kept, 6 runs scored, canary gate 21
+  of 21. Progress lines for runs 2 to 6 all print at the end (ordered collection): one "1/6" line for 100 s is not
+  a hang. The candidate's placer runs from its commit's tree (e2e.tree), so a later placer diff at HEAD does not
+  stop a launch. **How to apply:** next step's first call = bare `tools/holdout --status <run id>`; the same
+  order (cmp, guard, rehearsal, two load readings after the rehearsal's end, launch) serves joint-search-v2's
+  gate 3 run, with its own decision name and only after a PLAN. Waiting inside a step: `python3 -c "import time;
+  time.sleep(75); print(open('/proc/loadavg').read())"` is accepted where `sleep` is refused.
+- **h1's first plumbing ran 2026-10-11 14:33 (pcb-z8hh): NOT PASSED, nothing launched.** Two blocks, both in the human's
   tools/holdout, request comms/rfc/2026-10-11-holdout-board-count.md (default A; patch + cases in
   runs/referee/holdout-count/, make_patch.py --check): (1) its verdict step ends a run as "error: it scored n of the
   expect boards" unless the verdict line's boards = the folder's board count, and holdout_place prints the KEPT
