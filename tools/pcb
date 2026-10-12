@@ -43,7 +43,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="7.10"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="7.11"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -9113,7 +9113,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "7.10"
+REV = "7.11"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -10870,9 +10870,15 @@ def progress():
                                  "reference": sval(c.get("reference_baseline"), 80)}
     md = []
     for d in ("scoreboard/reports", "scoreboard"):
-        for p in sorted((ROOT / d).glob("*.md"), key=lambda p: p.stat().st_mtime, reverse=True)[:40] if (ROOT / d).is_dir() else []:
+        found = []
+        for p in (ROOT / d).glob("*.md") if (ROOT / d).is_dir() else []:
+            try:
+                found.append((p.stat().st_mtime, p))
+            except OSError:   # a broken link, or gone meanwhile
+                continue
+        for mt, p in sorted(found, key=lambda x: x[0], reverse=True)[:40]:
             first = next((line.lstrip("# ").strip() for line in read(p, 2000).splitlines() if line.strip()), p.stem)
-            md.append({"file": str(p.relative_to(ROOT)), "mtime": p.stat().st_mtime, "title": short(first, 140)})
+            md.append({"file": str(p.relative_to(ROOT)), "mtime": mt, "title": short(first, 140)})
     md.sort(key=lambda r: r["mtime"], reverse=True)
     return {"current": read(ROOT / "eval/VERSION").strip(), "entries": entries, "champions": suites,
             "champions_release": sval(champ.get("evaluator"), 20) if isinstance(champ, dict) else None,
@@ -11758,11 +11764,14 @@ def requests_view():
         y = dict(it)
         if it.get("human"):
             y["brief"], y["brief_approx"] = request_brief(it, queue=not it.get("pending"))
+            y["brief_pending"] = BRIEF.pending(request_brief_key(it))   # being written now, or waiting its turn
         items.append(y)
     notes = []
     raw = [n for n in r.get("notes") or [] if isinstance(n, dict)]
     for n, (b, approx, sendable) in zip(raw, note_briefs(raw)):
-        notes.append(dict(n, brief=b, brief_approx=approx, brief_sendable=sendable))
+        bk = note_brief_key(n["text"])
+        notes.append(dict(n, brief=b, brief_approx=approx, brief_sendable=sendable, brief_pending=BRIEF.pending(bk),
+                          brief_key=bk, brief_from=(BRIEF.borrowed.get(bk) or "") if approx else ""))
     out["items"], out["notes"] = items, notes
     out["done"] = [dict(d, plain=done_plain(d)) for d in r.get("done") or []]
     out["brief"] = BRIEF.status()
@@ -12904,28 +12913,46 @@ Items:
 
 
 class Plainer:
+    FALLBACK = "sonnet"   # when the small model's answers keep coming back unusable: the bigger one, for a while
+
     def __init__(self):
         self.lock = threading.Lock()
-        self.cache, self.queue, self.failed, self.calls = {}, {}, {}, {}
+        self.cache, self.queue, self.failed, self.calls, self.fcalls = {}, {}, {}, {}, {}
+        self.poison = {}   # items whose answer was unusable on their own (they go alone, never in a batch)
+        self.suspect = set()   # items of a batch whose answer was unusable: each goes alone until it is written
+        self.inflight = set()   # items in the call running now (the page asks for them again meanwhile)
+        self.strikes = []   # different items whose answer was unusable alone, in a row: 3 = the setup, not the items
         self.state = {"last_ok": None, "last_error": "", "error_ts": None, "model": os.environ.get("PCB_PLAIN_MODEL") or "haiku",
-                      "backoff_until": 0.0, "fails": 0, "busy": False}
+                      "backoff_until": 0.0, "fails": 0, "pfails": 0, "fallback_until": 0.0, "busy": False}
         self.wake = threading.Event()
         self.thread = None
         self.dirty = False
         self.areas = ""
         self.lines = {}   # a checklist's own line -> its plain version: kept when the list changes around it
         self.cap = int(os.environ.get("PCB_PLAIN_DAY_CAP") or 400)
+        self.fcap = int(os.environ.get("PCB_PLAIN_FALLBACK_CAP") or 60)
         try:
             v = json.loads(PLAIN_FILE.read_text())
             if isinstance(v, dict):
                 items = v.get("items") if isinstance(v.get("items"), dict) else {}
                 self.cache = {k: x for k, x in items.items() if isinstance(x, dict) and isinstance(x.get("v"), dict)}
-                calls = v.get("calls") if isinstance(v.get("calls"), dict) else {}
-                self.calls = {d: n for d, n in calls.items() if isinstance(n, int) and not isinstance(n, bool)}
+                for name in ("calls", "fcalls"):
+                    got = v.get(name) if isinstance(v.get(name), dict) else {}
+                    setattr(self, name, {d: n for d, n in got.items() if isinstance(n, int) and not isinstance(n, bool)})
                 lines = v.get("lines") if isinstance(v.get("lines"), dict) else {}
                 self.lines = {k: x for k, x in lines.items() if isinstance(k, str) and isinstance(x, str)}
         except (OSError, ValueError):
             pass
+
+    def model(self):   # with the lock held
+        day = datetime.now().strftime("%Y-%m-%d")
+        if self.state["fallback_until"] and time.time() >= self.state["fallback_until"]:
+            self.state["fallback_until"] = 0.0   # its 3 hours are over: the small model again, with a clean slate
+            self.strikes = []
+        if (not os.environ.get("PCB_PLAIN_MODEL") and self.state["model"] != self.FALLBACK
+                and time.time() < self.state["fallback_until"] and self.fcalls.get(day, 0) < self.fcap):
+            return self.FALLBACK
+        return self.state["model"]
 
     def enabled(self):
         if os.environ.get("PCB_PLAIN", "1") == "0":
@@ -12952,7 +12979,7 @@ class Plainer:
             hit = self.cache.get(key)
             if hit:
                 return hit["v"]
-            if not self.enabled()[0]:
+            if not self.enabled()[0] or key in self.inflight:
                 return None
             f = self.failed.get(key)
             if f and f[1] > time.time():
@@ -12961,7 +12988,8 @@ class Plainer:
             if q:
                 q["prio"], q["seen"] = min(prio, q["prio"]), time.time()
             elif len(self.queue) < 300:
-                self.queue[key] = {"kind": kind, "input": inp, "prio": prio, "ts": time.time(), "seen": time.time()}
+                self.queue[key] = {"kind": kind, "input": inp, "prio": prio, "ts": time.time(), "seen": time.time(),
+                                   "solo": key in self.poison or key in self.suspect}
             if self.thread is None:
                 self.thread = threading.Thread(target=self.run, daemon=True)
                 self.thread.start()
@@ -12971,10 +12999,11 @@ class Plainer:
     def status(self):
         on, why = self.enabled()
         with self.lock:
+            model = self.model()
             return {"on": on, "why": why, "pending": len(self.queue), "busy": self.state["busy"],
                     "calls_today": self.calls.get(datetime.now().strftime("%Y-%m-%d"), 0), "cap": self.cap,
                     "last_ok": self.state["last_ok"], "last_error": self.state["last_error"],
-                    "error_ts": self.state["error_ts"], "model": self.state["model"]}
+                    "error_ts": self.state["error_ts"], "model": model, "fallback": model != self.state["model"]}
 
     def save(self):
         with self.lock:
@@ -12983,6 +13012,7 @@ class Plainer:
             items = dict(sorted(self.cache.items(), key=lambda kv: kv[1].get("ts", 0))[-4000:])
             cutoff = datetime.fromtimestamp(time.time() - 8 * 86400).strftime("%Y-%m-%d")
             data = {"items": items, "calls": {d: n for d, n in self.calls.items() if d >= cutoff},
+                    "fcalls": {d: n for d, n in self.fcalls.items() if d >= cutoff},
                     "lines": dict(list(self.lines.items())[-3000:])}
             self.dirty = False
         try:
@@ -12997,16 +13027,23 @@ class Plainer:
         with self.lock:
             if now < self.state["backoff_until"] or not self.enabled()[0]:
                 return []
-            for k in [k for k, q in self.queue.items() if now - q["seen"] > 900]:   # nobody asked for it lately
+            for k in [k for k, q in self.queue.items() if now - q["seen"] > 900 or k in self.cache or k in self.inflight
+                      or (self.failed.get(k) or (0, 0))[1] > now]:   # nobody asked lately; written; waiting; running
                 self.queue.pop(k, None)
             keys = sorted(self.queue, key=lambda k: (self.queue[k]["prio"], self.queue[k]["ts"]))
             batch, size = [], 0
             for k in keys:
+                if self.queue[k].get("solo"):   # was in a batch that got no usable answer: alone, to find the one at fault
+                    if batch:
+                        continue
+                    batch = [(k, self.queue.pop(k))]
+                    break
                 n = len(json.dumps(self.queue[k]["input"]))
                 if batch and (len(batch) >= 8 or size + n > 14000):
                     break
                 batch.append((k, self.queue.pop(k)))
                 size += n
+            self.inflight.update(k for k, _q in batch)
             return batch
 
     def run(self):
@@ -13017,7 +13054,12 @@ class Plainer:
                 batch = self.take()
                 if not batch:
                     break
-                self.call(batch)
+                try:
+                    self.call(batch)
+                except Exception:  # noqa: BLE001 - never leave items marked as running
+                    with self.lock:
+                        self.state["busy"] = False
+                        self.inflight.difference_update(k for k, _q in batch)
                 self.save()
                 time.sleep(float(os.environ.get("PCB_PLAIN_GAP") or 2))
 
@@ -13040,16 +13082,32 @@ class Plainer:
     def call(self, batch):
         with self.lock:
             self.state["busy"] = True
-        model = self.state["model"]
-        reached = False
+            model = self.model()
+            if (len(batch) == 1 and batch[0][0] in self.poison and model == self.state["model"] != self.FALLBACK
+                    and not os.environ.get("PCB_PLAIN_MODEL")
+                    and self.fcalls.get(datetime.now().strftime("%Y-%m-%d"), 0) < self.fcap):
+                model = self.FALLBACK   # it failed alone with the small model before: the bigger one tries it
+        reached, text = False, ""
         try:
             text = claude_run(self.prompt(batch), model, int(os.environ.get("PCB_PLAIN_TIMEOUT") or 120))
             reached = True
             obj = parse_json_obj(text)
         except Exception as e:  # noqa: BLE001 - the page shows the agents' own words meanwhile
+            bad = reached or isinstance(e, ClaudeAnswerError)   # Claude answered, but not in the form asked for
             msg = short(str(e), 300)
+            said = " ".join(str(text).split())
+            if bad and said:
+                msg += f"; it wrote: “{short(said, 140)}”"
+            if bad:
+                self.note_bad(model, batch, text, str(e))
             with self.lock:
-                self.state.update(busy=False, last_error=msg, error_ts=time.time(), fails=self.state["fails"] + 1)
+                self.state.update(busy=False, last_error=msg, error_ts=time.time())
+                self.inflight.difference_update(k for k, _q in batch)
+                if bad:
+                    self.count_call(model)
+                    self.bad_answer(model, batch)
+                    return
+                self.state["fails"] += 1
                 if model == "haiku" and re.search(r"model", msg, re.I) and not os.environ.get("PCB_PLAIN_MODEL"):
                     self.state["model"] = "sonnet"   # this account or version has no haiku: one more try with sonnet
                     self.state["backoff_until"] = time.time() + 5
@@ -13058,20 +13116,23 @@ class Plainer:
                 for k, _q in batch:
                     tries = self.failed.get(k, (0, 0))[0] + 1
                     self.failed[k] = (tries, time.time() + min(3600, 120 * 2 ** tries))
-                if reached:
-                    self.count_call()
             return
         with self.lock:
             self.state.update(busy=False, last_ok=time.time(), fails=0, last_error="")
-            self.count_call()
+            self.inflight.difference_update(k for k, _q in batch)
+            self.strikes = []
+            self.count_call(model)
             lines = set(re.findall(r"([a-z0-9][a-z0-9_-]*):", self.areas))
             for i, (k, q) in enumerate(batch, 1):
                 v = obj.get(f"k{i}")
                 limits = PLAIN_KINDS[q["kind"]][2]
-                if not isinstance(v, dict):
+                if not isinstance(v, dict):   # left out of the answer: alone next time
                     tries = self.failed.get(k, (0, 0))[0] + 1
                     self.failed[k] = (tries, time.time() + min(3600, 120 * 2 ** tries))
+                    self.poison[k] = tries
                     continue
+                self.poison.pop(k, None)
+                self.suspect.discard(k)
                 out = {}
                 for f, n in limits.items():
                     if isinstance(n, list):   # a list of plain lines, one per input line
@@ -13093,10 +13154,64 @@ class Plainer:
                             self.lines[a] = b
             self.dirty = True
 
-    def count_call(self):
+    def count_call(self, model=None):   # with the lock held
         d = datetime.now().strftime("%Y-%m-%d")
         self.calls[d] = self.calls.get(d, 0) + 1
+        if model and model != self.state["model"]:
+            self.fcalls[d] = self.fcalls.get(d, 0) + 1
         self.dirty = True
+
+    def bad_answer(self, model, batch):   # with the lock held
+        """Claude answered, but not in the form asked for. A batch: each of its items again on its own, at once, so
+        one item can't hold up the rest (no strike: it isn't known yet whether the items or the setup are at fault).
+        One item alone: it waits, longer each time, and goes alone from then on; a strike. Three different items in a
+        row: the setup, not the items. Then the bigger model writes for 3 hours (within its own daily cap), and the
+        items that failed alone get their turn with it at once; when that fails too, everything waits, longer each
+        time."""
+        now = time.time()
+        if len(batch) > 1:
+            for k, q in batch:
+                self.suspect.add(k)
+                if k in self.queue:
+                    self.queue[k]["solo"] = True
+                else:
+                    q.update(solo=True, seen=now)
+                    self.queue[k] = q
+            self.state["backoff_until"] = now + 10
+            return
+        k = batch[0][0]
+        tries = self.failed.get(k, (0, 0))[0] + 1
+        self.failed[k] = (tries, now + min(6 * 3600, 600 * 2 ** tries))
+        self.poison[k] = tries
+        self.suspect.discard(k)
+        if k not in self.strikes:
+            self.strikes.append(k)
+        self.state["pfails"] = len(self.strikes)
+        wait = 10
+        if len(self.strikes) >= 3:
+            day = datetime.now().strftime("%Y-%m-%d")
+            if (model == self.state["model"] != self.FALLBACK and not os.environ.get("PCB_PLAIN_MODEL")
+                    and self.fcalls.get(day, 0) < self.fcap):
+                self.state["fallback_until"] = now + 3 * 3600
+                for p in self.poison:   # their answers failed with the small model: the bigger one tries them at once
+                    self.failed.pop(p, None)
+                self.strikes = []
+            else:
+                wait = min(1800, 60 * 2 ** min(5, len(self.strikes) - 3))
+        self.state["backoff_until"] = now + wait
+
+    def note_bad(self, model, batch, text, err):
+        """The last unusable answers, for whoever looks into why (dash/plain_errors.jsonl, the newest 20)."""
+        p = HERE / "plain_errors.jsonl"
+        try:
+            old = p.read_text().splitlines()[-19:] if p.is_file() else []
+            rec = {"ts": time.time(), "model": model, "error": short(err, 300), "items": [[k, q["kind"]] for k, q in batch],
+                   "answer": str(text)[:4000]}
+            tmp = p.with_name(p.name + ".new")
+            tmp.write_text("\n".join(old + [json.dumps(rec)]) + "\n")
+            tmp.replace(p)
+        except OSError:
+            pass
 
 
 _found = [0.0, False]
@@ -13114,11 +13229,53 @@ def claude_env():
     return env
 
 
+class ClaudeAnswerError(RuntimeError):
+    """Claude answered, but not with text we can use (it stopped to use a tool, or said nothing)."""
+
+
+_flags = {"key": None, "flags": [], "retry": 0.0}
+
+
+def claude_flags():
+    """Flags that keep these small calls plain, when this Claude Code has them: no tools at all, no MCP servers, and
+    none of the owner's own customizations (their CLAUDE.md, output style, hooks, skills), which can turn a label
+    writer into something else. Read from `claude --help` once per installed version (asked again in 10 minutes when
+    the help didn't come)."""
+    try:
+        path = CLAUDE_BIN if os.path.isabs(CLAUDE_BIN) else shutil.which(CLAUDE_BIN) or CLAUDE_BIN
+        key = (path, os.stat(path).st_mtime)
+    except OSError:
+        return []
+    if _flags["key"] == key:
+        return _flags["flags"]
+    if time.time() < _flags["retry"]:
+        return []
+    try:
+        hp = subprocess.run([CLAUDE_BIN, "--help"], cwd=CLAUDE_CWD if CLAUDE_CWD.is_dir() else None, env=claude_env(),
+                            capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL)
+        h = (hp.stdout or "") if hp.returncode == 0 else ""
+    except (OSError, subprocess.SubprocessError):
+        h = ""
+    if not h.strip():
+        _flags["retry"] = time.time() + 600
+        return []
+    flags = []
+    if re.search(r"^\s+--tools <", h, re.M):
+        flags += ["--tools", ""]
+    if re.search(r"^\s+--strict-mcp-config\b", h, re.M):
+        flags.append("--strict-mcp-config")
+    if re.search(r"^\s+--safe-mode\b", h, re.M):
+        flags.append("--safe-mode")
+    _flags.update(key=key, flags=flags, retry=0.0)
+    return flags
+
+
 def claude_run(prompt, model, timeout):
     """One headless Claude answer, no tools, from a folder outside the repository."""
     CLAUDE_CWD.mkdir(parents=True, exist_ok=True)
     args = [CLAUDE_BIN, "-p", prompt, "--output-format", "json", "--max-turns", "1", "--model", model,
-            "--disallowedTools", "Bash,Edit,Write,MultiEdit,NotebookEdit,Read,Glob,Grep,WebFetch,WebSearch,Task,Agent,TodoWrite"]
+            "--disallowedTools", "Bash,Edit,Write,MultiEdit,NotebookEdit,Read,Glob,Grep,WebFetch,WebSearch,Task,Agent,TodoWrite",
+            *claude_flags()]
     try:
         p = subprocess.run(args, cwd=CLAUDE_CWD, env=claude_env(), capture_output=True, text=True, timeout=timeout,
                            stdin=subprocess.DEVNULL)
@@ -13138,6 +13295,9 @@ def claude_run(prompt, model, timeout):
         j = {}
     if p.returncode != 0 or j.get("is_error") or not j:
         raise RuntimeError(short(str(j.get("result") or "") or p.stderr or out or f"exit code {p.returncode}", 300))
+    sub = str(j.get("subtype") or "success")
+    if sub != "success" or not str(j.get("result") or "").strip():
+        raise ClaudeAnswerError(f"Claude stopped without an answer ({sub})" if sub != "success" else "the answer was empty")
     return str(j.get("result") or "")
 
 
@@ -13176,6 +13336,12 @@ The agents' words, explained:
 {answer_rules}
 
 How to write:
+- It shows as a ticket. The owner first reads only the short fields (title, why_you, summary, each question, and each
+  option's label, gain and cost) on a small screen, and decides from them; the longer fields (details, each option's
+  "what", fyi, terms) are folded away for when they want more. So the short fields must stand alone: concrete, plain
+  and short. Never repeat the same point in two short fields.
+- why_you says what makes this the owner's call (only they may approve new scoring rules, or a new package; or the
+  agents offer a choice and nothing waits), not what the item is about.
 - Speak to the owner as "you" ("you approved", "your rule").
 - Start from the big picture: which part of the project this concerns, why it comes up now, and why it matters for
   the goal. Then the question, if there is one.
@@ -13186,7 +13352,8 @@ How to write:
 - Say which option the agents recommend, which one happens if nobody answers, and what not answering means.
 - Never invent facts, numbers or options that the item and its background don't support. Where the item is unclear,
   say what is unclear.
-- Brief: the whole explanation reads in about a minute.
+- Gain and cost: one concrete point each, the one that matters most for the decision ("about 30 minutes of
+  measuring", "3 test boards score right"), not a restatement of the option.
 
 Answer with one JSON object and nothing else, in this shape:
 {schema}
@@ -13194,37 +13361,41 @@ Answer with one JSON object and nothing else, in this shape:
 Background, for you to understand the item (the owner doesn't see it):
 {context}
 """
-NOTE_SCHEMA = """{"title": "what this is about, in plain words, at most 80 characters",
+NOTE_SCHEMA = """{"title": "what this is about, in plain words, at most 70 characters",
+ "why_you": "why this is the owner's call, one short sentence, at most 110 characters",
  "action": "needed" if the agents wait for the owner's answer, "optional" if the owner may change something but nothing waits, "none" if it only informs,
- "about": "2 to 4 sentences: the big picture, and why it comes up now",
- "decisions": [{"ask": "the question, one plain sentence",
-   "options": [{"id": "1", "label": "the choice in a few words, at most 50 characters",
-     "what": "what happens if they pick it, 1 or 2 sentences",
-     "good": "what it gains, one sentence",
-     "bad": "what it costs or risks, one sentence, or \\"\\"",
+ "summary": "the big picture in 1 or 2 short sentences, at most 220 characters",
+ "details": "more background for when they want it: 3 to 6 plain sentences, why it comes up now and how it fits the goal",
+ "decisions": [{"ask": "the question, one short plain sentence, at most 110 characters",
+   "options": [{"id": "1", "label": "the choice in a few words, at most 45 characters",
+     "gain": "what it gains, at most 90 characters",
+     "cost": "what it costs or risks, at most 90 characters, or \\"\\"",
+     "what": "what happens if they pick it, 1 or 2 sentences (folded)",
      "suggested": true if the agents recommend it, else false,
      "default": true if it is what happens without an answer, else false,
      "reply": "the words the dashboard sends the Lead for this choice: the phrase the item asks for when it gives one (like \\"E0 first\\"), else one short sentence the Lead understands on its own, naming the choice (like \\"Keep publishing the scores first, as planned\\")"}],
-   "if_nothing": "what happens if the owner doesn't answer, one sentence"}],
- "fyi": ["something else in the item the owner should know but needn't act on, one plain sentence"],
+   "if_nothing": "what happens if the owner doesn't answer, at most 120 characters"}],
+ "fyi": ["something else in the item the owner should know but needn't act on, one short plain sentence"],
  "terms": [{"term": "a word from the item that the owner will meet on the dashboard", "means": "what it means, one sentence"}]}
 One decision per separate question the item asks ("decisions": [] if it asks nothing); at most 4 decisions with 2 to 4
-options each; at most 5 fyi and 5 terms."""
-REQUEST_SCHEMA = """{"title": "what this request is about, in plain words, at most 80 characters",
+options each; at most 4 fyi and 5 terms."""
+REQUEST_SCHEMA = """{"title": "what this request is about, in plain words, at most 70 characters",
+ "why_you": "why this is the owner's call, one short sentence, at most 110 characters",
  "action": "needed",
- "about": "2 to 4 sentences: the big picture, and why it comes up now",
- "decisions": [{"ask": "the question, one plain sentence",
+ "summary": "the big picture in 1 or 2 short sentences, at most 220 characters",
+ "details": "more background for when they want it: 3 to 6 plain sentences, why it comes up now and how it fits the goal",
+ "decisions": [{"ask": "the question, one short plain sentence, at most 110 characters",
    "options": [{"id": "the option's id, as given above",
-     "label": "the choice in a few words, at most 50 characters",
-     "what": "what happens if they pick it, 1 or 2 sentences",
-     "good": "what it gains, one sentence",
-     "bad": "what it costs or risks, one sentence, or \\"\\"",
+     "label": "the choice in a few words, at most 45 characters",
+     "gain": "what it gains, at most 90 characters",
+     "cost": "what it costs or risks, at most 90 characters, or \\"\\"",
+     "what": "what happens if they pick it, 1 or 2 sentences (folded)",
      "suggested": true if the agents recommend it, else false,
      "default": true if it is what happens without an answer, else false{release_field}}],
-   "if_nothing": "what happens if the owner doesn't answer, one sentence"}],
- "fyi": ["something else in the request the owner should know, one plain sentence"],
+   "if_nothing": "what happens if the owner doesn't answer, at most 120 characters"}],
+ "fyi": ["something else in the request the owner should know, one short plain sentence"],
  "terms": [{"term": "a word from the request that the owner will meet on the dashboard", "means": "what it means, one sentence"}]}
-At most 5 fyi and 5 terms."""
+At most 4 fyi and 5 terms."""
 NOTE_RULES = """How the owner answers a note on the dashboard: for each question you list, they pick one option, and the
 dashboard sends that option's "reply" words to the Lead under the note (or they write their own words). The Lead reads
 them at its next plan."""
@@ -13249,9 +13420,23 @@ Write plain words from the owner's point of view, speaking to them as "you": no 
 version codes unless you say in the same breath what they are; keep the few numbers that matter, said plainly ("19 of 34 test boards come out
 perfect"); say only what the notes below support.
 
+It also feeds the Results page: one progress story per research area that has started, so the owner sees where each
+area got to, what its versions scored, and what happened since its last new result (say so plainly when nothing new
+was scored, and why: for example, the agents were re-measuring under new scoring rules).
+
 Answer with one JSON object and nothing else:
 {{"headline": "one sentence, at most 160 characters: where the project stands overall",
- "points": ["3 to 5 short sentences, each at most 200 characters: what works now, what the agents are trying, what comes next, and anything that waits for the owner"]}}
+ "points": ["3 to 5 short sentences, each at most 200 characters: what works now, what the agents are trying, what comes next, and anything that waits for the owner"],
+ "areas": [{{"line": "the area's id, exactly as listed under RESEARCH AREAS",
+   "headline": "its best result so far in plain words, at most 70 characters, like \"19 of 34 test boards come out perfect\"; \"\" if it has none",
+   "measure": "a second number or what the first means, at most 90 characters, like \"99.5% of all connections routed\"",
+   "best": "which version that is and when, at most 50 characters, like \"version 4, Oct 10\"",
+   "since": "what happened since its last new result, at most 200 characters",
+   "next": "what comes next for it, at most 140 characters",
+   "history": [{{"version": "a version with a Referee result, like \"version 4\"", "when": "like \"Oct 10\"", "result": "at most 70 characters, in plain words like the headline (no T2 or other codes)", "verdict": "what the Referee decided, at most 70 characters, or \"\""}}]}}]}}
+History: newest first, at most 6 versions per area, only versions the notes or reports give a result for. Use only
+numbers that appear below; leave a field "" when the notes don't say. Areas not started yet (queued) or dropped: leave
+them out.
 
 The agents' current notes:
 {context}
@@ -13280,7 +13465,9 @@ class Briefer:
         self.cache, self.calls, self.queue, self.failed = {}, {}, {}, {}
         self.state = {"busy": False, "last_ok": None, "last_error": "", "error_ts": None, "fails": 0,
                       "backoff_until": 0.0, "model": os.environ.get("PCB_BRIEF_MODEL") or "sonnet"}
-        self.cap = int(os.environ.get("PCB_BRIEF_DAY_CAP") or 40)
+        self.cap = int(os.environ.get("PCB_BRIEF_DAY_CAP") or 80)   # the lead rewrites its notes often (7.10: 28 by 09:30)
+        self.ocap = int(os.environ.get("PCB_OVERVIEW_DAY_CAP") or 30)   # the overview's own budget
+        self.ocalls = {}
         self.wake = threading.Event()
         self.thread = None
         self.dirty = False
@@ -13292,19 +13479,34 @@ class Briefer:
                               and isinstance(x.get("ts"), (int, float)) and not isinstance(x.get("ts"), bool)}
                 calls = v.get("calls") if isinstance(v.get("calls"), dict) else {}
                 self.calls = {d: n for d, n in calls.items() if isinstance(n, int) and not isinstance(n, bool)}
+                ocalls = v.get("ocalls") if isinstance(v.get("ocalls"), dict) else {}
+                self.ocalls = {d: n for d, n in ocalls.items() if isinstance(n, int) and not isinstance(n, bool)}
         except (OSError, ValueError):
             pass
         self.wsets = {}   # a note's words as a set, for the similarity of a rewritten note (not kept on disk)
         self.holds = {}   # item key -> whether the earlier explanation shown for it still holds
+        self.borrowed = {}   # item key -> the key of the earlier explanation shown for it (the page follows a reworded note)
 
-    def enabled(self):
+    def enabled(self, kind="brief"):
         if os.environ.get("PCB_BRIEF", os.environ.get("PCB_PLAIN", "1")) == "0":
             return False, "turned off (PCB_BRIEF=0)"
         if not claude_found():
             return False, "Claude Code isn't on the dashboard's PATH"
-        if self.calls.get(datetime.now().strftime("%Y-%m-%d"), 0) >= self.cap:
+        day = datetime.now().strftime("%Y-%m-%d")
+        if kind == "overview":
+            if self.ocalls.get(day, 0) >= self.ocap:
+                return False, f"today's {self.ocap} progress summaries are written"
+            return True, ""
+        if self.calls.get(day, 0) >= self.cap:
             return False, f"today's {self.cap} explanations are written; new ones come tomorrow"
         return True, ""
+
+    def submit(self, key, job, prio):
+        """Queue a job whatever the cache holds under its key (the overview: one entry, written again)."""
+        with self.lock:
+            go = self._enqueue(key, job, prio)
+        if go:
+            self.wake.set()
 
     def lookup(self, key, job, family=None, prio=5, queue=True, exclude=(), reusable=None):
         """(explanation, approx) of an item. approx: the explanation of an earlier version of it (a note the lead has
@@ -13321,7 +13523,7 @@ class Briefer:
             if family:
                 fkind, fwords, fitem = family
                 for k, x in self.cache.items():
-                    if x.get("kind") != fkind or now - x["ts"] > 3 * 86400 or k in exclude:
+                    if x.get("kind") != fkind or now - x["ts"] > 3 * 86400 or k in exclude or not k.startswith(BRIEF_VERSION):
                         continue
                     if fitem:
                         score = 1.0 if x.get("item") == fitem else 0.0
@@ -13331,9 +13533,10 @@ class Briefer:
                             ws = self.wsets[k] = frozenset(w for w in x.get("words") or [] if isinstance(w, str))
                         score = _jaccard(fwords, ws)
                     if score >= 0.7 and (best is None or (score, x["ts"]) > (best[0], best[1]["ts"])):
-                        best = (score, x)
+                        best = (score, x, k)
             holds = bool(best) and reusable is not None and bool(reusable(best[1]))
             self.holds[key] = holds
+            self.borrowed[key] = best[2] if best else None
             fresh = holds and now - best[1]["ts"] < self.REUSE_S
             go = queue and not fresh and self._enqueue(key, job, prio)
         if go:
@@ -13346,7 +13549,7 @@ class Briefer:
         return hit["ts"] if hit else None
 
     def _enqueue(self, key, job, prio):   # with the lock held
-        if not self.enabled()[0]:
+        if not self.enabled("overview" if job.get("type") == "overview" else "brief")[0]:
             return False
         f = self.failed.get(key)
         if f and f[1] > time.time():
@@ -13378,13 +13581,14 @@ class Briefer:
     def take(self):
         now = time.time()
         with self.lock:
-            if now < self.state["backoff_until"] or not self.enabled()[0]:
+            if now < self.state["backoff_until"]:
                 return None
             for k in [k for k, q in self.queue.items() if now - q["seen"] > 1800]:   # nobody asked for it lately
                 self.queue.pop(k, None)
-            if not self.queue:
+            ok = [k for k, q in self.queue.items() if self.enabled("overview" if q["job"].get("type") == "overview" else "brief")[0]]
+            if not ok:
                 return None
-            k = min(self.queue, key=lambda k: (self.queue[k]["prio"], self.queue[k]["ts"]))
+            k = min(ok, key=lambda k: (self.queue[k]["prio"], self.queue[k]["ts"]))
             q = self.queue.pop(k)
             self.state.update(busy=True, current=k)
             return k, q["job"]
@@ -13403,14 +13607,18 @@ class Briefer:
 
     def call(self, key, job):
         model = self.state["model"]
-        reached = False   # a call that never reached the model (logged out, no network) doesn't count against the cap
+        reached, text = False, ""   # a call that never reached the model (logged out, no network) doesn't count against the cap
         try:
             prompt = overview_prompt(job) if job["type"] == "overview" else brief_prompt(job)
             text = claude_run(prompt, model, int(os.environ.get("PCB_BRIEF_TIMEOUT") or 240))
             reached = True
-            v = overview_clean(parse_json_obj(text)) if job["type"] == "overview" else brief_clean(parse_json_obj(text), job)
+            v = overview_clean(parse_json_obj(text), job.get("lines")) if job["type"] == "overview" else brief_clean(parse_json_obj(text), job)
         except Exception as e:  # noqa: BLE001 - the page shows the agents' own words meanwhile
+            reached = reached or isinstance(e, ClaudeAnswerError)
             msg = short(str(e), 300)
+            said = " ".join(str(text).split())
+            if reached and said and "JSON" in msg:   # what came back instead, for whoever looks into it
+                msg += f"; it wrote: “{short(said, 140)}”"
             with self.lock:
                 self.state.update(busy=False, current="", last_error=msg, error_ts=time.time(), fails=self.state["fails"] + 1)
                 if model == "sonnet" and re.search(r"\bmodel\b", msg, re.I) and not os.environ.get("PCB_BRIEF_MODEL"):
@@ -13421,24 +13629,25 @@ class Briefer:
                 tries = self.failed.get(key, (0, 0))[0] + 1
                 self.failed[key] = (tries, time.time() + min(6 * 3600, 300 * 2 ** tries))
                 if reached:
-                    self.count_call()
+                    self.count_call(job.get("type"))
             return
         with self.lock:
             self.state.update(busy=False, current="", last_ok=time.time(), fails=0, last_error="")
-            self.count_call()
+            self.count_call(job.get("type"))
             self.cache[key] = {"v": v, "ts": time.time(), "kind": job["type"], "item": job.get("item"),
                                "words": sorted(_words(job.get("text")))[:400] if job["type"] == "note" else None,
                                "text": short(job.get("text"), 3000) if job["type"] == "note" else None,
-                               "inputs": job.get("sig")}
+                               "inputs": job.get("sig"), "rsig": job.get("rsig"), "seen": job.get("seen")}
             self.failed.pop(key, None)
             self.dirty = True
         with _cache_lock:   # the page gets it at its next poll
             _cache.pop(("chat",), None)
             _cache.pop(("overview",), None)
 
-    def count_call(self):
+    def count_call(self, kind=None):
         d = datetime.now().strftime("%Y-%m-%d")
-        self.calls[d] = self.calls.get(d, 0) + 1
+        book = self.ocalls if kind == "overview" else self.calls
+        book[d] = book.get(d, 0) + 1
         self.dirty = True
 
     def save(self):
@@ -13447,7 +13656,8 @@ class Briefer:
                 return
             items = dict(sorted(self.cache.items(), key=lambda kv: kv[1].get("ts", 0))[-300:])
             cutoff = datetime.fromtimestamp(time.time() - 8 * 86400).strftime("%Y-%m-%d")
-            data = {"items": items, "calls": {d: n for d, n in self.calls.items() if d >= cutoff}}
+            data = {"items": items, "calls": {d: n for d, n in self.calls.items() if d >= cutoff},
+                    "ocalls": {d: n for d, n in self.ocalls.items() if d >= cutoff}}
             self.cache = items
             self.wsets = {k: w for k, w in self.wsets.items() if k in items}
             self.dirty = False
@@ -13602,14 +13812,18 @@ def short_block(text, n):
 
 def brief_clean(obj, job):
     """A model's explanation, checked: every field its type and length; a request's options only with the ids the
-    dashboard can act on."""
+    dashboard can act on. Short fields (what the ticket shows) and folded ones (details, each option's "what")."""
     meta = job.get("meta") or {}
     req = job["type"] == "request"
     letters = [o["id"] for o in meta.get("options") or []]
     allowed = set(letters) if letters else {"approve", "reject"}
-    out = {"title": clip(obj.get("title"), 90) or clip(meta.get("title"), 90) or "A question from the agents",
+    about = clip(obj.get("about"), 900)   # 7.10's single field: the summary's first sentences, the rest as details
+    summary = clip(obj.get("summary"), 260) or clip(re.split(r"(?<=[.!?])\s+", about)[0] if about else "", 260)
+    out = {"title": clip(obj.get("title"), 80) or clip(meta.get("title"), 80) or "A question from the agents",
+           "why_you": clip(obj.get("why_you"), 130),
            "action": obj.get("action") if obj.get("action") in ("needed", "optional", "none") else ("needed" if req else "optional"),
-           "about": clip(obj.get("about"), 800), "decisions": [], "fyi": [], "terms": []}
+           "summary": summary, "details": clip(obj.get("details"), 1000) or (about if about != summary else ""),
+           "decisions": [], "fyi": [], "terms": []}
     if req:
         out["action"] = "needed"   # a request always waits for an answer
     for d in obj.get("decisions") if isinstance(obj.get("decisions"), list) else []:
@@ -13620,7 +13834,7 @@ def brief_clean(obj, job):
             if not isinstance(o, dict) or len(opts) >= (8 if req else 4):
                 continue
             oid = clip(o.get("id"), 12)
-            label = clip(o.get("label"), 70)
+            label = clip(o.get("label"), 55)
             if req:
                 oid = oid.upper() if oid.upper() in allowed else oid.lower()
                 if oid not in allowed or oid in ids:
@@ -13632,8 +13846,9 @@ def brief_clean(obj, job):
                 while oid in ids:
                     oid += "+"
             ids.add(oid)
-            opt = {"id": oid, "label": label or oid, "what": clip(o.get("what"), 360), "good": clip(o.get("good"), 240),
-                   "bad": clip(o.get("bad"), 240), "suggested": o.get("suggested") is True, "default": o.get("default") is True}
+            opt = {"id": oid, "label": label or oid, "gain": clip(o.get("gain") or o.get("good"), 110),
+                   "cost": clip(o.get("cost") or o.get("bad"), 110), "what": clip(o.get("what"), 360),
+                   "suggested": o.get("suggested") is True, "default": o.get("default") is True}
             if req and meta.get("kind") == "release" and letters:
                 src = next((x for x in meta.get("options") or [] if x.get("id") == oid), {})
                 own, gist = src.get("text") or "", src.get("label") or ""
@@ -13644,13 +13859,13 @@ def brief_clean(obj, job):
             if not req:
                 opt["reply"] = clip(o.get("reply"), 300) or label
             opts.append(opt)
-        explained = any(o["what"] or o["good"] or o["bad"] for o in opts)
+        explained = any(o["what"] or o["gain"] or o["cost"] for o in opts)
         if req:   # every option of the request gets a button, explained or not
             for oid in (letters or ["approve", "reject"]):
                 if oid not in ids:
                     src = next((o for o in meta.get("options") or [] if o["id"] == oid), {})
-                    opts.append({"id": oid, "label": clip(src.get("label"), 70) or {"approve": "Approve", "reject": "Reject"}.get(oid, oid),
-                                 "what": clip(src.get("text"), 360), "good": "", "bad": "", "suggested": False, "default": False})
+                    opts.append({"id": oid, "label": clip(src.get("label"), 55) or {"approve": "Approve", "reject": "Reject"}.get(oid, oid),
+                                 "gain": "", "cost": "", "what": clip(src.get("text"), 360), "suggested": False, "default": False})
                     if meta.get("kind") == "release" and letters:
                         opts[-1]["release"] = False
             if not explained:
@@ -13659,22 +13874,28 @@ def brief_clean(obj, job):
             opts.sort(key=lambda o: order.index(o["id"]) if o["id"] in order else 99)
         if len(opts) < (1 if req else 2):
             continue
-        out["decisions"].append({"ask": clip(d.get("ask"), 320), "options": opts, "if_nothing": clip(d.get("if_nothing"), 320)})
+        out["decisions"].append({"ask": clip(d.get("ask"), 140), "options": opts, "if_nothing": clip(d.get("if_nothing"), 160)})
     if req and not out["decisions"]:
         raise ValueError("the explanation had no options for the request")
     for x in obj.get("fyi") if isinstance(obj.get("fyi"), list) else []:
-        if clip(x, 300) and len(out["fyi"]) < 5:
-            out["fyi"].append(clip(x, 300))
+        if clip(x, 220) and len(out["fyi"]) < 4:
+            out["fyi"].append(clip(x, 220))
     for t in obj.get("terms") if isinstance(obj.get("terms"), list) else []:
         if isinstance(t, dict) and clip(t.get("term"), 50) and clip(t.get("means"), 240) and len(out["terms"]) < 6:
             out["terms"].append({"term": clip(t.get("term"), 50), "means": clip(t.get("means"), 240)})
-    if not out["about"] and not out["decisions"] and not out["fyi"]:
+    if not out["summary"] and not out["decisions"] and not out["fyi"]:
         raise ValueError("the explanation was empty")
+    if not out["why_you"]:
+        out["why_you"] = {"needed": "The agents wait for your answer.", "optional": "Nothing waits: you may change the agents' plan.",
+                          "none": "Nothing to decide: it's for your information."}[out["action"]]
     return out
 
 
+BRIEF_VERSION = "b2:"   # the explanations' shape (7.11: short ticket fields): a new one writes them all again
+
+
 def note_brief_key(text):
-    return "note:" + hashlib.sha1(str(text).encode("utf-8", "replace")).hexdigest()[:16]
+    return BRIEF_VERSION + "note:" + hashlib.sha1(str(text).encode("utf-8", "replace")).hexdigest()[:16]
 
 
 def decision_words(text):
@@ -13711,11 +13932,15 @@ def note_briefs(notes, queue=True):
     return [note_brief(n, queue=queue and not n.get("done"), others=texts) for n in notes]
 
 
+def request_brief_key(it):
+    sig = it.get("hash") or hashlib.sha1((str(it.get("title")) + str(it.get("kind")) + str(it.get("detail"))).encode()).hexdigest()[:12]
+    return BRIEF_VERSION + "req:" + str(it.get("key") or "") + ":" + sig
+
+
 def request_brief(it, prio=2, queue=True):
     """A request's explanation (RFC file or task): (brief, approx)."""
     k = str(it.get("key") or "")
-    sig = it.get("hash") or hashlib.sha1((str(it.get("title")) + str(it.get("kind")) + str(it.get("detail"))).encode()).hexdigest()[:12]
-    key = "req:" + k + ":" + sig
+    key = request_brief_key(it)
     letters = it.get("options") or [] if it.get("kind") in ("change", "decide", "release") else []
     job = {"type": "request", "item": k, "text": "", "meta": {"kind": it.get("kind"), "detail": it.get("detail"),
                                                             "title": it.get("title"), "options": letters}}
@@ -13732,20 +13957,33 @@ def overview_prompt(job):
     return OVERVIEW_PROMPT.format(project=PROJECT, glossary=GLOSSARY, context=job["text"])
 
 
-def overview_clean(obj):
+def overview_clean(obj, lines=None):
+    """The overview and the areas' progress stories, checked (an area only under an id the ledger has)."""
     pts = [clip(x, 220) for x in obj.get("points") if clip(x, 220)] if isinstance(obj.get("points"), list) else []
-    out = {"headline": clip(obj.get("headline"), 180), "points": pts[:5]}
+    out = {"headline": clip(obj.get("headline"), 180), "points": pts[:5], "areas": []}
+    seen = set()
+    for a in obj.get("areas") if isinstance(obj.get("areas"), list) else []:
+        if not isinstance(a, dict):
+            continue
+        line = clip(a.get("line"), 40)
+        if not line or line in seen or (lines is not None and line not in lines):
+            continue
+        seen.add(line)
+        hist = []
+        for h in a.get("history") if isinstance(a.get("history"), list) else []:
+            if isinstance(h, dict) and clip(h.get("version"), 40) and len(hist) < 6:
+                hist.append({k: clip(h.get(k), n) for k, n in (("version", 40), ("when", 30), ("result", 90), ("verdict", 90))})
+        out["areas"].append({"line": line, "headline": clip(a.get("headline"), 80), "measure": clip(a.get("measure"), 100),
+                             "best": clip(a.get("best"), 60), "since": clip(a.get("since"), 220), "next": clip(a.get("next"), 160),
+                             "history": hist})
     if not out["headline"] and not out["points"]:
         raise ValueError("the overview was empty")
     return out
 
 
-_overview = {"key": None}
-
-
-def overview_view():
-    """"Where things stand": the big picture in a few plain sentences, from the ledger and the lead's notes (Now,
-    Next, Risks). Written again when they change, at most every 2 hours; the last one shows meanwhile."""
+def overview_inputs():
+    """What the overview and the areas' progress stories are written from, and two fingerprints: of everything, and of
+    the Referee's reports alone (a new report is new progress: written again at once)."""
     try:
         rows = cached(("methods",), 10, methods).get("rows", [])
     except Exception:  # noqa: BLE001
@@ -13753,21 +13991,72 @@ def overview_view():
     st = status_digest(14000)
     if not rows and not st:
         return None
-    ledger = "\n".join(f"- {r['line']} ({area_name(r['line'])}): {short(r.get('status'), 120)}; best: "
-                       f"{short(r.get('best'), 200)}; next: {short(r.get('next'), 200)}" for r in rows[:10])
-    sig = hashlib.sha1((ledger + "\n" + st).encode("utf-8", "replace")).hexdigest()[:16]   # what the agents wrote
+    ledger = "\n".join(f"- {r['line']} ({area_name(r['line'])}): {short(r.get('status'), 120)}; since: {short(r.get('since'), 100)}; "
+                       f"best: {short(r.get('best'), 220)}; next: {short(r.get('next'), 200)}" for r in rows[:10])
+    pg = cached(("progress",), 15, progress)
+    facts, seen = [], {}
+    lines = [r["line"] for r in rows]
+    for e in sorted(pg.get("entries") or [], key=lambda e: e.get("mtime") or 0, reverse=True)[:30]:
+        if e.get("kind") not in ("report", "baseline"):
+            continue
+        for ln in lines:   # per area, the newest result this summary sees (the page tells a newer one apart)
+            if e.get("id") == ln or str(e.get("id") or "").startswith(ln + "-"):
+                seen[ln] = max(seen.get(ln) or 0, e.get("mtime") or 0)
+        rr = e.get("real") or {}
+        facts.append(f"- {datetime.fromtimestamp(e['mtime']):%Y-%m-%d %H:%M} {e.get('id')} {e.get('version')} on {e.get('suite')} "
+                     f"({e.get('evaluator')})" + (" [a baseline: the bar a new version must beat]" if e.get("kind") == "baseline" else "")
+                     + f": mean T2 {e.get('mean_t2')}"
+                     + (f", real boards {rr.get('n')}: mean T2 {rr.get('mean_t2')}"
+                        + (f", clean {rr.get('clean')}" if rr.get("clean_rate") is not None else "") if rr.get("n") else "")
+                     + (f", decision {e.get('decision')}" if e.get("decision") else ""))
+    reps = [f"- {datetime.fromtimestamp(r['mtime']):%Y-%m-%d %H:%M} {r['file']}: {r['title']}" for r in (pg.get("reports") or [])[:25]]
+    work = []
+    for t in sorted([t for t in task_rows() if t["status"] == "closed"], key=lambda t: -(t.get("closed") or 0))[:12]:
+        work.append(f"- closed {ago_text(time.time() - (t.get('closed') or time.time()))} ago ({t.get('role') or '?'}): {t['title']}"
+                    + (f": {t['reason']}" if t.get("reason") else ""))
     goal = goal_view()
     text = (f"The goal: {goal.get('goal')}. {goal.get('measure')}\n\nRESEARCH AREAS (the Lead's ledger):\n{ledger}"
-            "\n\nTHE LEAD'S RUNNING NOTES (STATUS.md):\n" + st)
+            + ("\n\nTHE REFEREE'S SCORED VERSIONS (newest first):\n" + "\n".join(facts) if facts else "")
+            + ("\n\nTHE REFEREE'S REPORTS (newest first):\n" + "\n".join(reps) if reps else "")
+            + ("\n\nWORK FINISHED IN THE LAST DAY:\n" + "\n".join(work) if work else "")
+            + "\n\nTHE LEAD'S RUNNING NOTES (STATUS.md):\n" + st)
+    sig = hashlib.sha1((ledger + "\n" + st + "\n".join(facts) + "\n".join(reps)).encode("utf-8", "replace")).hexdigest()[:16]
+    rsig = hashlib.sha1(("\n".join(facts) + "\n".join(r.split(":")[0] for r in reps)).encode("utf-8", "replace")).hexdigest()[:16]
+    return {"text": text, "sig": sig, "rsig": rsig, "lines": lines, "seen": seen}
+
+
+def safe_overview():
+    try:
+        return cached(("overview",), 30, overview_view)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+OVERVIEW_NEWS_GAP = 20 * 60   # after a new report: at most this often (the Referee may write several in a row)
+
+
+def overview_view():
+    """"Where things stand" and the areas' progress stories: the big picture in plain sentences, from the ledger, the
+    Referee's reports, recent work and the lead's notes. Written again when they change, at most every 2 hours, and
+    sooner (at most every 20 minutes) when the Referee reports something new; the last one shows meanwhile, marked
+    old, and "news" when new results came in since. One overview waits in the queue at a time, with the newest inputs."""
     with BRIEF.lock:
-        last = max((x for x in BRIEF.cache.values() if x.get("kind") == "overview"), key=lambda x: x["ts"], default=None)
-    key = "overview:" + sig
-    if last and last.get("inputs") == sig:
-        return dict(last["v"], ts=last["ts"])
-    recent = last and time.time() - last["ts"] < BRIEF.REUSE_S
-    if not recent:
-        BRIEF.lookup(key, {"type": "overview", "text": text, "sig": sig}, prio=6)
-    return dict(last["v"], ts=last["ts"], old=True) if last else None
+        last = BRIEF.cache.get("overview") or max((x for x in BRIEF.cache.values() if x.get("kind") == "overview"),
+                                                  key=lambda x: x["ts"], default=None)
+    try:
+        inp = overview_inputs()
+    except Exception:  # noqa: BLE001 - an odd file somewhere: the last overview still shows
+        inp = None
+    if not inp:
+        return dict(last["v"], ts=last["ts"], seen=last.get("seen") or {}, old=True) if last else None
+    if last and last.get("inputs") == inp["sig"]:
+        return dict(last["v"], ts=last["ts"], seen=last.get("seen") or {})
+    news = not last or (last.get("rsig") or "") != inp["rsig"]
+    age = time.time() - last["ts"] if last else 1e9
+    if (news and age >= OVERVIEW_NEWS_GAP) or age >= BRIEF.REUSE_S:
+        BRIEF.submit("overview", {"type": "overview", "text": inp["text"], "sig": inp["sig"], "rsig": inp["rsig"],
+                                  "lines": inp["lines"], "seen": inp["seen"]}, prio=6)
+    return dict(last["v"], ts=last["ts"], seen=last.get("seen") or {}, old=True, news=news) if last else None
 
 
 def task_key(t, outcome=True):
@@ -13871,9 +14160,17 @@ def area_state(r):
     return ". ".join(bits) or AREA_ABOUT.get(r["line"]) or humanize(r.get("status") or ""), pv
 
 
+def holdout_practice(h):
+    """A practice run of the hidden-test tool (tools/holdout plumbing): a few practice boards, never the hidden ones;
+    its yes or no is no verdict."""
+    return h.get("mode") == "plumbing" or str(h.get("id") or "").startswith("holdout-plumbing-")
+
+
 def holdout_title(h):
     """A hidden-test run's title in plain words ("fr-keepout-v19-promote" says little)."""
     d = str(h.get("decision") or "")
+    if holdout_practice(h):
+        return "Practice run of the hidden-test tool (practice boards, not the hidden test)"
     if not d:
         return "Hidden test"
     pv = PLAIN.get("holdout:" + d, "job", {"name": "a run of the hidden test, named " + d,
@@ -13933,7 +14230,7 @@ def tree(lv, m, agent, cl):
             h = a["holdout"]
             item = {"type": "holdout", "id": a["id"], "focus": a["id"], "role": "referee", "title": holdout_title(h),
                     "state": "running" if h["running"] else "done" if h.get("answer") else "failed",
-                    "answer": h.get("answer"), "t": h.get("mtime")}
+                    "answer": h.get("answer"), "t": h.get("mtime"), "practice": holdout_practice(h)}
             line = area_guess(h.get("decision") or "", "", lines)
             (areas.get(line) or other)["items"].append(item)
     rank = {"now": 0, "doing": 1, "running": 2, "blocked": 3, "todo": 4, "done": 5, "failed": 5}
@@ -14098,7 +14395,7 @@ def now_view():
         "loop": lv["loop"], "pipeline": pipe, "plan": lv["plan"], "focus": focus,
         "agent": {k2: agent.get(k2) for k2 in ("id", "role", "step", "start", "turns", "turn_cap", "last_event", "sid")} if agent else None,
         "areas": areas, "dropped": dropped, "goal": goal_view(), "coming": coming_view(),
-        "overview": cached(("overview",), 30, overview_view),
+        "overview": safe_overview(),
         "requests_open": lv["requests_open"], "requests_optional": lv.get("requests_optional"),
         "decisions_pending": lv["decisions_pending"], "torch": lv["torch"],
         "health": lv["health"], "procs": lv["procs"], "heartbeat": lv["heartbeat"],
@@ -14122,7 +14419,7 @@ def session_plain(ent, role, step, start, running, task=None, cycle="", rec=None
     if not title:
         title = f"{ROLE_TITLE.get(role, role.title())}: " + ("working" if running else "a finished step")
     if not why and task:
-        why = short(re.split(r"(?<=[.!?])\s", (task.get("description") or "").strip(), maxsplit=1)[0], 200)
+        why = desc_why(task.get("description"))
     res = (ent or {}).get("result") or {}
     summary = short((rec or {}).get("summary") or res.get("text") or "", 1500)
     summary_plain = ""
@@ -14224,6 +14521,16 @@ def focus_view(fid):
         h = next((x for x in holdout_rows(20) if x["id"] == key), None)
         if not h:
             return {"id": fid, "gone": True}
+        if holdout_practice(h):
+            return {"id": fid, "kind": "holdout", "title": holdout_title(h), "raw_title": h.get("decision") or "",
+                    "role": "referee", "running": h["running"], "answer": h.get("answer"), "need": h.get("need"),
+                    "start": ts_of(h.get("started")) or h.get("mtime"), "practice": True,
+                    "why": "Before a real hidden-test run, the Referee checks that the tool works with this version on a "
+                           "few practice boards it may see. Its yes or no is not a verdict and uses none of the month's runs.",
+                    "issues": [{"kind": "ok", "text": "Running on practice boards."} if h["running"] else
+                               {"kind": "ok", "text": "It ran through: the tool works with this version."} if h.get("answer") in ("yes", "no") else
+                               {"kind": "error", "text": "It stopped with an error: the tool doesn't work with this version yet."}
+                               if h.get("answer") == "error" else {"kind": "error", "text": "It stopped without an answer."}]}
         return {"id": fid, "kind": "holdout", "title": holdout_title(h), "raw_title": h.get("decision") or "",
                 "role": "referee", "running": h["running"], "answer": h.get("answer"), "need": h.get("need"),
                 "start": ts_of(h.get("started")) or h.get("mtime"),
@@ -14265,26 +14572,37 @@ def results_view():
             continue
         line = r["line"]
         mine = [e for e in entries if e.get("id") == line or str(e.get("id") or "").startswith(line + "-")]
-        champ = next(((s, c) for s, c in champs.items() if str(c.get("champion") or "").split("@")[0] == line), None)
-        best = None
-        if champ:
-            cid, _, ver = str(champ[1].get("champion") or "").partition("@")
+        champ, best, rank = None, None, None
+        for s, c in champs.items():   # where it is the champion: under the rules in force, a decision suite (dev-*,
+            cid, _, ver = str(c.get("champion") or "").partition("@")   # as in the versions chart), most real boards, newest
+            if cid != line:
+                continue
             vnum = int(re.sub(r"\D", "", ver)) if re.sub(r"\D", "", ver) else None
-            cand = [e for e in mine if e.get("suite") == champ[0] and e.get("vnum") == vnum and
-                    (not champ[1].get("evaluator") or e.get("evaluator") == champ[1].get("evaluator"))]
-            best = max(cand, key=lambda e: e["mtime"]) if cand else None
+            cand = [e for e in mine if e.get("suite") == s and e.get("vnum") == vnum and
+                    (not c.get("evaluator") or e.get("evaluator") == c.get("evaluator"))]
+            b = max(cand, key=lambda e: e["mtime"]) if cand else None
+            rk = (bool(current) and c.get("evaluator") == current, b is not None, s.startswith("dev"),
+                  ((b or {}).get("real") or {}).get("n") or 0, (b or {}).get("mtime") or 0)
+            if rank is None or rk > rank:
+                champ, best, rank = (s, c), b, rk
         newest = max((e for e in mine if e.get("kind") == "report" and (not champ or e.get("suite") == champ[0])),
                      key=lambda e: e["mtime"], default=None)
         e = best or newest
         state, pv = area_state(r)
         card = {"line": line, "name": area_name(line, pv), "chip": CHIP.get(r["kind"], r.get("status") or ""), "kind": r["kind"],
-                "big": None, "big_label": "", "sentence": state, "chips": []}
+                "big": None, "big_label": "", "sentence": state, "chips": [],
+                # its newest report on any suite: a plain story older than this may not know of it
+                "latest_ts": max((x["mtime"] for x in mine if x.get("kind") in ("report", "baseline") and x.get("mtime")),
+                                 default=None)}
         if e and val(e) is not None:
+            card["big_ts"] = e.get("mtime")
             card["big"] = f"{_pct(val(e))}%"
             card["big_label"] = "of connections routed" + (" (informational)" if "informational" in str(e.get("evaluator")) else "")
             rr = e.get("real") or {}
             if rr.get("n"):
-                card["detail"] = f"{e.get('version') or ''} on {rr['n']} real boards: {rr.get('clean', 0)} come out fully clean."
+                known = rr.get("clean_rate") is not None or rr.get("clean")   # a baseline file may not record it
+                card["detail"] = f"{e.get('version') or ''} on {rr['n']} real boards" + \
+                    (f": {rr.get('clean', 0)} come out fully clean." if known else ".")
             else:
                 card["detail"] = f"{e.get('version') or ''} on {e.get('n') or '?'} boards of {e.get('suite')}."
             card["detail"] = card["detail"].strip()
@@ -14310,7 +14628,9 @@ def results_view():
 
     # the main router's versions on its test set, with the reference routers
     versions = None
-    ch = next(((s, c) for s, c in champs.items() if s.startswith("dev")), None) or next(iter(champs.items()), None)
+    ch = max(champs.items(), default=None,   # as the cards rank: the rules in force, a dev-* suite, the most real boards
+             key=lambda sc: (bool(current) and sc[1].get("evaluator") == current, sc[0].startswith("dev"),
+                             max([(e.get("real") or {}).get("n") or 0 for e in entries if e.get("suite") == sc[0]] or [0])))
     if ch:
         cid = str(ch[1].get("champion") or "").split("@")[0]
         ev = ch[1].get("evaluator") or current
@@ -14349,8 +14669,17 @@ def results_view():
                         "real": any((e.get("real") or {}).get("n") for e in es),
                         "boards": max([(e.get("real") or {}).get("n") or 0 for e in es] or [0])}
 
-    return {"cards": cards[:4], "versions": versions, "decisions": decisions_today(m, entries),
-            "current": current, "today": lv["today"], "steps_today": steps_today()}
+    ov = safe_overview() or {}
+    stories = {a["line"]: a for a in ov.get("areas") or [] if isinstance(a, dict) and a.get("line")}
+    for c in cards:   # each area's progress in plain words, from the overview's writer
+        if c["line"] in stories:
+            c["story"] = stories[c["line"]]
+            c["story_seen"] = (ov.get("seen") or {}).get(c["line"])   # the newest result of the area it was written from
+    son, swhy = BRIEF.enabled("overview")
+    return {"cards": cards[:5], "versions": versions, "decisions": decisions_today(m, entries),
+            "current": current, "today": lv["today"], "steps_today": steps_today(),
+            "story_ts": ov.get("ts"), "story_old": bool(ov.get("old")), "story_news": bool(ov.get("news")),
+            "story_on": son, "story_why": swhy}
 
 
 def steps_today():
@@ -14400,7 +14729,7 @@ def decisions_today(m, entries):
               (f"; {e['reason']}" if e.get("reason") else "")
         out.append({"t": e["mtime"], "who": "Referee", "raw": raw})
     for h in holdout_rows(20):
-        if h.get("answer") and h.get("mtime", 0) >= since:
+        if h.get("answer") and h.get("mtime", 0) >= since and not holdout_practice(h):   # a practice run decides nothing
             out.append({"t": h["mtime"], "who": "Referee",
                         "raw": f"Hidden test for {h.get('decision') or 'a version'} (needs {h.get('need')}): answered {h['answer']}"})
     if (STATE / "done").is_dir():
@@ -14415,8 +14744,27 @@ def decisions_today(m, entries):
     for d in out[:14]:
         pv = PLAIN.get("decision:" + hashlib.sha1((d["who"] + d["raw"]).encode("utf-8", "replace")).hexdigest()[:12],
                        "decision", {"who": d["who"], "what they wrote": d["raw"]}, prio=6) or {}
-        d["text"] = pv.get("sentence") or short(d["raw"], 200)
+        d["text"] = pv.get("sentence") or rough_sentence(d["raw"])
     return out[:14]
+
+
+def rough_sentence(raw, n=170):
+    """Until a plain sentence is written: the agents' first sentence, without the step's code in front."""
+    t = re.sub(r"^[\s,;:-]+", "", str(raw or ""))
+    t = re.sub(r"^(PLAN|REVIEW)\s+c\d{8}-\d{6}\s*:\s*", lambda m: "The lead's plan: " if m.group(1) == "PLAN" else "The lead's review: ", t)
+    t = re.sub(r"comms/rfc/\d{4}-\d{2}-\d{2}-([A-Za-z0-9-]+)\.md", lambda m: "the request “" + m.group(1).replace("-", " ") + "”", t)
+    return short(re.split(r"(?<=[a-z0-9)\]][.!?])\s+(?=\S)", t, maxsplit=1)[0], n)
+
+
+def desc_why(text):
+    """A task's first real sentence: descriptions open with headings ("GOAL.", "ORDERED AT PLAN c...", "FOUND in ...")."""
+    for s in re.split(r"(?<=[.!?])\s+", str(text or "").strip())[:8]:
+        words = re.findall(r"[A-Za-z]+", s)
+        if len(words) < 4 or 2 * sum(w.isupper() and len(w) > 1 for w in words) > len(words) or \
+                re.match(r"(ORDERED|FOUND|This text replaces)\b", s):
+            continue
+        return short(s, 200)
+    return ""
 
 
 # ------------------------------------------------------------------ talk to the lead: messages, answers, questions
@@ -14647,7 +14995,8 @@ def ask_context(question_id):
                          (f", {j['progress']['done']} of {j['progress']['total']}" if j.get("progress") else ""))
         if a["kind"] == "holdout":
             h = a["holdout"]
-            parts.append(f"Hidden test {h.get('decision')}: " + ("running" if h["running"] else f"answered {h.get('answer') or 'nothing'}"))
+            parts.append(("Practice run of the hidden-test tool (practice boards; no verdict) " if holdout_practice(h) else "Hidden test ")
+                         + f"{h.get('decision')}: " + ("running" if h["running"] else f"answered {h.get('answer') or 'nothing'}"))
     try:
         m = cached(("methods",), 10, methods)
         for r in m.get("rows", []):
@@ -15140,6 +15489,19 @@ main { max-width: 1600px; margin: 0 auto; padding: 20px 24px 48px; }
 .pulse .warn b { color: var(--warn); }
 .pulse .bad b { color: var(--crit-2); }
 .ctlnote { font-size: 13px; color: var(--ink-2); background: var(--raise); border-radius: 8px; padding: 8px 12px; }
+.rnwarn { font-size: 13px; color: var(--warn); }
+#rnmore .pulse { margin-top: 4px; }
+.fsect > summary { font-size: 15px; font-weight: 600; color: var(--ink); }
+.fsect > summary .fsum2 { font-weight: 400; color: var(--ink-3); font-size: 13px; }
+.fsect[open] > summary { margin-bottom: 6px; }
+.anow { display: block; width: calc(100% - 24px); margin: 6px 0 0 24px; text-align: left; background: var(--accent-wash-2); border: 1px solid var(--accent-edge);
+  border-radius: 8px; padding: 6px 10px; color: var(--accent-2); cursor: pointer; font: inherit; font-size: 13px; overflow-wrap: anywhere; }
+.anow:hover { border-color: var(--accent); }
+.awarn { display: flex; gap: 6px; align-items: center; width: calc(100% - 24px); margin: 6px 0 0 24px; text-align: left; background: var(--warn-wash);
+  border: 1px solid transparent; border-radius: 8px; padding: 5px 10px; color: var(--warn); cursor: pointer; font: inherit; font-size: 13px; overflow-wrap: anywhere; }
+.awarn:hover { border-color: var(--warn); }
+.awarn span { min-width: 0; }
+.chatmore { align-self: center; }
 
 /* NOW: three columns */
 .cols { display: grid; gap: 18px; align-items: start; grid-template-columns: minmax(300px, 1fr) minmax(0, 2.1fr) minmax(300px, 1fr); grid-template-areas: "tree focus rail"; }
@@ -15359,6 +15721,62 @@ textarea { width: 100%; min-height: 72px; resize: vertical; background: var(--pa
 .overview ul { margin: 2px 0 0; padding-left: 18px; color: var(--ink-soft); font-size: 13.5px; }
 .overview li + li { margin-top: 3px; }
 
+/* Needs you: tickets, and the panel one opens in */
+.ticket { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; padding: 10px 12px; margin-top: 8px; border-radius: 10px;
+  border: 1px solid var(--hair-2); border-left-width: 3px; background: var(--raise); color: var(--ink); cursor: pointer; font: inherit; }
+.ticket:hover { border-color: var(--ink-3); }
+.ticket.open { border-color: var(--accent); }
+.ticket.s-needed, .ticket.s-writing { border-left-color: var(--accent); }
+.ticket.s-optional { border-left-color: var(--blue); }
+.ticket.s-answered, .ticket.s-handled, .ticket.s-done { opacity: .82; }
+#reqlist > .ticket:first-child { margin-top: 0; }
+.tk-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tk-src { font-size: 12px; color: var(--ink-3); }
+.tk-title { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.tk-why { font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.tk-sug { font-size: 12.5px; color: var(--good-2); overflow-wrap: anywhere; }
+details.fold { min-width: 0; }
+details.fold > summary { cursor: pointer; color: var(--accent); font-size: 13.5px; list-style: none; padding: 6px 0; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: "▸ "; color: var(--ink-3); }
+details.fold[open] > summary::before { content: "▾ "; }
+body.modal { overflow: hidden; }
+.tpanel { position: fixed; inset: 0; z-index: 70; background: rgba(5, 7, 10, .62); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.tpbox { width: min(920px, 100%); max-height: calc(100vh - 48px); background: var(--panel); border: 1px solid var(--hair-2); border-radius: 14px;
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, .45); }
+.tphead { display: flex; gap: 12px; align-items: flex-start; padding: 18px 22px 14px; border-bottom: 1px solid var(--hair); }
+.tphead > div { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.tp-title { font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; }
+.tp-why { color: var(--ink-soft); }
+.tp-why b { color: var(--accent-2); font-weight: 600; }
+.tpbody { padding: 16px 22px 22px; overflow: auto; display: flex; flex-direction: column; gap: 16px; }
+.tp-sum { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.tq { display: flex; flex-direction: column; gap: 10px; }
+.tq-ask { font-size: 16px; overflow-wrap: anywhere; }
+.topts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.topt { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--hair-3); background: var(--raise); cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+.topt:hover { border-color: var(--ink-3); }
+.topt.sel { border-color: var(--accent); background: var(--accent-wash-2); box-shadow: inset 0 0 0 1px var(--accent); }
+.topt.sel .bo-id { background: var(--accent); color: var(--accent-ink); }
+.topt.sent { border-color: var(--good); }
+.topt[aria-disabled="true"] { cursor: default; opacity: .75; }
+.to-h { display: flex; gap: 8px; align-items: flex-start; }
+.to-l { font-weight: 600; font-size: 15px; min-width: 0; padding-top: 1px; }
+.to-more { font-size: 13.5px; color: var(--ink-soft); }
+.to-mb { font-size: 12.5px; align-self: flex-start; }
+.tfolds { display: flex; flex-direction: column; border-top: 1px solid var(--hair); padding-top: 6px; }
+.tfolds textarea { margin-top: 6px; }
+.tfyi { margin: 6px 0 0; padding-left: 18px; color: var(--ink-soft); font-size: 13.5px; }
+.tfyi li + li { margin-top: 3px; }
+.tterms { margin: 6px 0 0; font-size: 13px; }
+.tterms dt { font-weight: 600; }
+.tterms dd { margin: 0 0 6px; color: var(--ink-2); }
+@media (max-width: 700px) {
+  .tpanel { padding: 0; }
+  .tpbox { max-height: 100vh; height: 100%; border-radius: 0; }
+  .tpbody, .tphead { padding-left: 16px; padding-right: 16px; }
+}
+
 /* the rail: talk to the lead */
 .thread { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; padding-right: 2px; }
 .bub { max-width: 92%; border-radius: 12px; padding: 9px 12px; overflow-wrap: anywhere; }
@@ -15390,6 +15808,22 @@ label.lblx { font-size: 13px; color: var(--ink-2); }
 .rhead .sub { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
 .rcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
 .rcard { gap: 8px; }
+.rhl { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rhl b { font-size: 34px; font-weight: 600; line-height: 1.1; }
+.rhl span { color: var(--ink-soft); font-size: 15px; }
+.rhl.long b { font-size: 20px; line-height: 1.3; }
+.rsince { color: var(--ink-soft); font-size: 13.5px; }
+.rsince b { color: var(--ink); font-weight: 600; }
+.rage { margin-left: auto; font-size: 12.5px; color: var(--ink-3); }
+.rage.warn { color: var(--warn); }
+.rexact { font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+.rstale { font-size: 13px; color: var(--warn); }
+.vhist { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+.vhist li { display: flex; gap: 10px; flex-wrap: wrap; padding: 6px 0; border-top: 1px solid var(--hair); }
+.vhist .vv1 { font-weight: 600; min-width: 90px; }
+.vhist .vw { color: var(--ink-3); min-width: 56px; }
+.vhist .vr { flex: 1 1 160px; min-width: 0; }
+.vhist .vd { color: var(--ink-3); flex: 1 1 100%; }
 .rcard .hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .big b { font-size: 40px; font-weight: 600; line-height: 1.1; }
@@ -15415,6 +15849,11 @@ label.lblx { font-size: 13px; color: var(--ink-2); }
 .drow .dw.you { color: var(--accent-2); font-weight: 600; }
 .drow .dx { flex: 1 1 340px; min-width: 0; }
 details.oldprog > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+details.hfold > summary { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; cursor: pointer; list-style: none; }
+details.hfold > summary::-webkit-details-marker { display: none; }
+details.hfold > summary h2::before { content: "▸ "; color: var(--ink-3); }
+details.hfold[open] > summary h2::before { content: "▾ "; }
+details.hfold[open] > summary { border-bottom: 1px solid var(--hair); }
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--hair-2); border-radius: 10px; background: var(--panel); margin-top: 12px; }
 .kpi { padding: 14px 16px; border-left: 1px solid var(--hair); min-width: 0; }
 .kpi:first-child { border-left: 0; }
@@ -15583,14 +16022,16 @@ tr.click:hover td { background: var(--raise); }
       <h1 id="rnsentence">Connecting to the PC…</h1>
       <div class="rnsub" id="rnsub"></div>
       <ol class="stepper" id="stepper" aria-label="This cycle"></ol>
-      <div class="pulse" id="pulse"></div>
+      <div class="rnwarn" id="rnwarn" hidden></div>
+      <details class="fold" id="rnmore"><summary>Details</summary><div class="pulse" id="pulse"></div></details>
       <div class="ctlnote" id="ctlnote" hidden></div>
     </section>
     <div class="cols">
       <section class="card tree" id="treecard" aria-label="What it's working toward">
         <h2>What it's working toward</h2>
         <div class="goal" id="goal"><div class="lbl">Goal</div><b id="goaltext">…</b><div class="sub" id="goalmeasure"></div></div>
-        <div class="overview" id="overview" hidden><div class="lbl">Where things stand</div><b id="ovhead"></b><ul id="ovpoints"></ul><div class="note" id="ovnote"></div></div>
+        <div class="overview" id="overview" hidden><div class="lbl">Where things stand</div><b id="ovhead"></b>
+          <details class="fold" id="ovmore"><summary>More</summary><ul id="ovpoints"></ul><div class="note" id="ovnote"></div></details></div>
         <div class="areas" id="areas"><div class="empty">Loading…</div></div>
         <div class="dropped" id="dropped" hidden></div>
         <div class="note" id="plainnote" hidden></div>
@@ -15601,21 +16042,21 @@ tr.click:hover td { background: var(--raise); }
         <button type="button" class="linkbtn" id="fback" hidden>← Back to what's happening now</button>
         <div><h2 id="ftitle">…</h2><div class="fraw mono" id="fraw"></div></div>
         <div class="why" id="fwhy" hidden><div class="lbl">Why</div><div id="fwhytext"></div></div>
-        <div class="sect" id="fplan" hidden><h3>Its plan for this step</h3><ul class="clist" id="fplanlist" style="margin-left:0"></ul></div>
+        <details class="fold fsect" id="fplan" hidden><summary id="fplansum">Its plan for this step</summary><ul class="clist" id="fplanlist" style="margin-left:0"></ul></details>
         <div class="sect" id="fjob" hidden></div>
-        <div class="sect" id="fdoing" hidden>
-          <h3 id="fdoingh">What it's doing</h3>
+        <details class="fold fsect" id="fdoing" hidden>
+          <summary id="fdoingh">What it's doing</summary>
           <button type="button" class="linkbtn" id="fearlier" hidden></button>
           <div id="fgroups"></div>
-        </div>
+        </details>
         <details class="more" id="frawd" hidden><summary>Show the raw commands</summary><div><div class="stream" id="stream"><div class="empty">Loading…</div></div></div></details>
-        <div class="sect" id="ffiles" hidden>
-          <h3>Files changed in this step</h3>
+        <details class="fold fsect" id="ffiles" hidden>
+          <summary id="ffilesum">Files it changed</summary>
           <div class="ftable"><table><thead><tr><th>File</th><th>What it is</th><th>Change</th></tr></thead><tbody id="ftbody"></tbody></table></div>
           <div class="note" id="ffnote"></div>
-        </div>
-        <div class="sect" id="fissues" hidden><h3>Issues</h3><div id="fissuelist" class="sect"></div></div>
-        <div class="sect" id="fsum" hidden><h3>What it reported when it finished</h3><div class="md" id="fsumtext"></div></div>
+        </details>
+        <div class="sect" id="fissues" hidden><div id="fissuelist" class="sect"></div></div>
+        <div class="sect" id="fsum" hidden><h3>What it reported</h3><div class="md" id="fsumtext"></div></div>
         <details class="more" id="fboardsd" hidden><summary id="fboardsum">Boards it wrote</summary>
           <div class="boardcard">
             <div class="bhead">
@@ -15663,19 +16104,20 @@ tr.click:hover td { background: var(--raise); }
 
   <!-- RESULTS -->
   <section class="view" id="v-results" hidden>
-    <div class="rhead"><h1>Results</h1><div class="sub" id="rsub">Where each research area stands now. Older numbers are in History and in the detailed view below.</div></div>
+    <div class="rhead"><h1>Results</h1><div class="sub" id="rsub">How far each research area has got, in plain words. Open one for its versions.</div></div>
     <div class="rcards" id="rcards"><div class="empty">Loading…</div></div>
-    <section class="card" id="vcard" hidden>
-      <div><h2 id="vtitle">Router versions</h2><div class="sub" id="vsub2"></div></div>
-      <div id="vrows" class="sect" style="gap:10px"></div>
-    </section>
     <section class="card" id="dcard">
-      <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2>Decisions in the last day</h2><span class="sub" id="dsum"></span></div>
+      <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2>What changed in the last day</h2><span class="sub" id="dsum"></span></div>
       <div id="drows"></div>
-      <button type="button" class="linkbtn" id="ledgerlink">The lead's full ledger, in its own words</button>
+      <button type="button" class="linkbtn" id="dmore" hidden></button>
     </section>
     <details class="card oldprog" id="oldprog">
-      <summary>All scores in detail: every version, the research areas' counters, steps and usage per day</summary>
+      <summary>Raw data, for experts: every version's numbers, the lead's ledger, steps and usage per day</summary>
+      <section class="card" id="vcard" hidden style="margin-top:12px">
+        <div><h2 id="vtitle">Router versions</h2><div class="sub" id="vsub2"></div></div>
+        <div id="vrows" class="sect" style="gap:10px"></div>
+      </section>
+      <button type="button" class="linkbtn" id="ledgerlink" style="margin-top:12px">The lead's full ledger, in its own words</button>
       <div class="kpis" id="kpis"></div>
       <div class="grid2">
         <div class="card ocard wide">
@@ -15706,13 +16148,19 @@ tr.click:hover td { background: var(--raise); }
     <div class="grid2" style="margin-top:0">
       <div class="card ocard wide"><header><div><h2>Cycles</h2><div class="sub" id="hsub2">Newest first. Open one to read what each step reported; "What it did" replays its session.</div></div></header>
         <div class="body" id="cycles"></div></div>
-      <div class="card ocard"><header><h2>Commits</h2></header><div class="body" id="commits"></div></div>
-      <div class="card ocard"><header><h2>Events</h2></header><div class="body" id="events"></div></div>
-      <div class="card ocard wide"><header><div><h2>Files</h2><div class="sub">The lead's status, your rules, the ledger, the logbook and the referee's reports.</div></div></header>
-        <div class="body"><div class="files" id="files"></div><h3 style="margin:18px 0 10px">Referee reports</h3><div class="files" id="reportfiles"></div></div></div>
+      <details class="card ocard hfold"><summary><h2>Commits</h2><span class="sub">every change the agents and you committed</span></summary><div class="body" id="commits"></div></details>
+      <details class="card ocard hfold"><summary><h2>Events</h2><span class="sub">what pcb did: starts, stops, fixes, your answers</span></summary><div class="body" id="events"></div></details>
+      <details class="card ocard wide hfold"><summary><h2>Files</h2><span class="sub">the lead's notes, your rules, the ledger, the logbook and the Referee's reports</span></summary>
+        <div class="body"><div class="files" id="files"></div><h3 style="margin:18px 0 10px">Referee reports</h3><div class="files" id="reportfiles"></div></div></details>
     </div>
   </section>
 </main>
+<div class="tpanel" id="tpanel" role="dialog" aria-modal="true" aria-label="A ticket" hidden>
+  <div class="tpbox">
+    <header class="tphead"><div id="tphead"></div><button class="iconbtn" id="tpclose" type="button">Close</button></header>
+    <div class="tpbody" id="tpbody"></div>
+  </div>
+</div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true">
   <header><h2 id="drtitle"></h2><button class="iconbtn" id="drclose">Close</button></header>
@@ -15957,9 +16405,11 @@ function renderStepper() {
 function renderPulse() {
   const box = $("pulse"); box.textContent = "";
   const add = (cls, label, value) => { const s = el("span", cls || ""); s.append(label + " ", value instanceof Node ? value : el("b", null, value)); box.append(s); return s; };
+  const warns = [];   // shown above the folded details: what you should know without opening anything
   if (N.agent && N.agent.last_event) {
     const age = nowS() - N.agent.last_event, b = agoSpan(N.agent.last_event); const w = el("b"); w.append(b);
     add(age > 600 ? "bad" : age > 180 ? "warn" : "", "last action", w);
+    if (age > 600) warns.push(`No new action for ${dur(age)}: it may be thinking through something long, or stuck.`);
   }
   if (N.agent && N.agent.turns != null) add("", "turns", N.agent.turn_cap ? `${N.agent.turns} of ${N.agent.turn_cap}` : String(N.agent.turns));
   const g = ((N.procs || {}).groups || []).filter((x) => !["agent session", "Claude Code", "cycle driver"].includes(x.label));
@@ -15969,7 +16419,14 @@ function renderPulse() {
   if (T && TORCH_ACTIVE.includes(T.state)) add("", "PyTorch:", T.state === "downloading" ? `${((T.bytes || 0) / 1e9).toFixed(1)} GB` : T.state);
   if (N.mode === "limit" && N.loop.limit_until) add("warn", "resumes at", hhmm(N.loop.limit_until));
   const H2 = N.health || {};
-  if (H2.last) { const m = Math.round((nowS() - H2.last) / 60); add(m > 30 ? "warn" : "", "self-check", m < 1 ? "just now" : `${m} min ago`).title = H2.fix ? `Last thing it fixed (${ago(H2.fix_ts)}): ${H2.fix}` : "Nothing needed fixing"; }
+  if (H2.last) {
+    const m = Math.round((nowS() - H2.last) / 60);
+    add(m > 30 ? "warn" : "", "self-check", m < 1 ? "just now" : `${m} min ago`).title = H2.fix ? `Last thing it fixed (${ago(H2.fix_ts)}): ${H2.fix}` : "Nothing needed fixing";
+    if (m > 30) warns.push(`The self-check last ran ${dur(nowS() - H2.last)} ago (it runs every 10 minutes): its timer may have stopped, so nothing repairs a stall.`);
+  }
+  const rw = $("rnwarn"); rw.textContent = "";
+  for (const w of warns) rw.append(el("div", null, w));
+  rw.hidden = !warns.length;
 }
 
 /* ---------- NOW: the tree ---------- */
@@ -15986,7 +16443,8 @@ function itemMeta(it) {
   const bits = [];
   if (it.role) bits.push(ROLE_NAME[it.role] || it.role);
   if (it.type === "job") bits.push(it.state === "running" ? "background job" : it.state === "failed" ? `job failed${it.exit ? " (exit " + it.exit + ")" : ""}` : "job finished");
-  if (it.type === "holdout") bits.push(it.state === "running" ? "running: answers only yes or no" : it.answer ? `answered ${it.answer}` : "stopped");
+  if (it.type === "holdout" && it.practice) bits.push(it.state === "running" ? "practice run, running" : it.answer === "error" ? "practice run: the tool failed" : it.answer ? "practice run: the tool works (no verdict)" : "practice run, stopped");
+  else if (it.type === "holdout") bits.push(it.state === "running" ? "running: answers only yes or no" : it.answer ? `answered ${it.answer}` : "stopped");
   const m = el("div", "im"); m.append(bits.join(" · "));
   if (it.state === "now" && it.start) { m.append(" · now · "); m.append(elapsedSpan(it.start)); }
   else if (it.state === "running" && it.start) { m.append(" · running "); m.append(elapsedSpan(it.start)); if (it.progress) m.append(` · ${it.progress.done} of ${it.progress.total}`); }
@@ -16021,7 +16479,7 @@ function renderTree() {
   if (!N.areas.length) box.append(el("div", "empty", "The lead fills in its research areas (the method ledger) at its next plan."));
   for (const a of N.areas) {
     const key = a.line || "other";
-    const open = key in userAreas ? userAreas[key] : (openAreas && openAreas.has(key)) || a.current || a.kind === "active";
+    const open = key in userAreas ? userAreas[key] : false;   // folded until you open it
     const d = el("div", "area k-" + a.kind + (open ? " open" : ""));
     const h = el("button", "ahead"); h.type = "button"; h.setAttribute("aria-expanded", String(open));
     h.append(icon(areaIcon(a)), el("b", null, a.name));
@@ -16032,6 +16490,21 @@ function renderTree() {
     d.append(h);
     if (a.state) d.append(el("div", "astate", a.state));
     else if (a.about) d.append(el("div", "astate", a.about));
+    const cur = a.items.find((it) => ["now", "running", "doing"].includes(it.state));
+    if (cur && !open) {
+      const nb = el("button", "anow", (cur.state === "running" ? "Running: " : "Now: ") + cur.title); nb.type = "button";
+      nb.onclick = () => { if (cur.focus) setFocus(cur.focus, true); else { userAreas[key] = true; renderTree(); } };
+      d.append(nb);
+    }
+    // folded: what went wrong still shows (a blocked task; a job or hidden-test run that failed in the last 6 hours)
+    const bad = open ? [] : a.items.filter((it) => it.state === "blocked" || (it.state === "failed" && (!it.t || nowS() - it.t < 6 * 3600)));
+    if (bad.length) {
+      const word = (it) => (it.state === "blocked" ? "Blocked" : it.type === "holdout" ? "Stopped without an answer" : "Failed") + (it.state === "failed" && it.t ? " " + ago(it.t) : "");
+      const wb = el("button", "awarn"); wb.type = "button";
+      wb.append(icon("warn", 12), el("span", null, bad.length === 1 ? `${word(bad[0])}: ${bad[0].title}` : `${bad.length} things failed or are blocked: open to see`));
+      wb.onclick = () => { userAreas[key] = true; renderTree(); };
+      d.append(wb);
+    }
     if (a.items.length) {
       const items = el("div", "aitems");
       for (const it of a.items) items.append(treeItem(it));
@@ -16052,7 +16525,6 @@ function treeItem(it) {
   const ic = {now: "now", doing: "now", running: "now", done: "done", failed: "warn", blocked: "warn", todo: "todo"}[st] || "todo";
   const h = el("div", "ih"); h.append(icon(ic, 14), el("span", "it", it.title)); d.append(h);
   d.append(itemMeta(it));
-  if (st === "now" && it.checklist && (it.checklist.items || []).length) d.append(checklistNode(it.checklist));
   if (it.focus && it.focus === focusId) d.classList.add("sel");
   if (it.focus) d.onclick = () => setFocus(it.focus, true);
   else if (it.type === "task") d.onclick = () => openTask(it);
@@ -16133,7 +16605,7 @@ function renderFocus() {
   const pills = $("fpills"); pills.textContent = "";
   if (f.role) { const p = el("span", "pill strong" + (f.running ? " amber" : "")); const i = el("i"); i.style.background = roleColor(f.role); p.append(i, ROLE_NAME[f.role] || f.role); pills.append(p); }
   if (f.kind === "job") pills.append(el("span", "pill", "background job"));
-  if (f.kind === "holdout") pills.append(el("span", "pill", "hidden test"));
+  if (f.kind === "holdout") pills.append(el("span", "pill", f.practice ? "practice run" : "hidden test"));
   if (f.kind === "session") pills.append(el("span", "pill", STEP_NAME[f.step] || f.step || "finished step"));
   const area = f.area && N ? N.areas.find((a) => a.line === f.area) : null;
   if (area) pills.append(el("span", "pill", area.name));
@@ -16149,16 +16621,28 @@ function renderFocus() {
     else if (f.end) meta.append(` · ended ${hhmm(f.end)}`);
   } else if (f.kind === "holdout" && f.start) meta.append(`started ${hhmm(f.start)}`);
   $("ftitle").textContent = f.title || "";
-  $("fraw").textContent = f.task_id ? `${f.task_id} · its title: “${f.raw_title}”` : f.kind === "job" ? `job ${f.raw_title}` : f.kind === "holdout" && f.raw_title ? `its name: ${f.raw_title}` : "";
+  $("ftitle").title = f.task_id ? `${f.task_id} · its own title: “${f.raw_title}”` : f.kind === "job" ? `job ${f.raw_title}` : f.kind === "holdout" && f.raw_title ? `its name: ${f.raw_title}` : "";
+  $("fraw").textContent = "";
   $("fwhy").hidden = !f.why; $("fwhytext").textContent = f.why || "";
   const cl = f.checklist;
   $("fplan").hidden = !(cl && cl.items && cl.items.length);
-  if (cl && cl.items) { const ul = $("fplanlist"); ul.textContent = ""; ul.append(...checklistNode(cl).childNodes); }
+  if (cl && cl.items) {
+    const ul = $("fplanlist"); ul.textContent = ""; ul.append(...checklistNode(cl).childNodes);
+    const nd = cl.items.filter((i) => i.state === "done").length, cur = cl.items.find((i) => i.state === "doing");
+    const sm = $("fplansum"); sm.textContent = "Its plan for this step ";
+    sm.append(el("span", "fsum2", `· ${nd} of ${cl.items.length} done${cur ? " · now: " + cur.text : ""}`));
+  }
   // what it's doing
   const session = f.kind === "agent" || f.kind === "apply" || f.kind === "session";
   $("fdoing").hidden = !session;
-  $("fdoingh").textContent = f.running ? "What it's doing" : "What it did";
-  if (session) renderGroups(f);
+  if (session) {
+    renderGroups(f);
+    const acts = (f.groups || []).flatMap((g) => g.actions || []);
+    const last = acts[acts.length - 1];
+    const h = $("fdoingh"); h.textContent = f.running ? "What it's doing " : "What it did ";
+    const lastText = last ? (last.text || ((last.verb || "") + " " + (last.file || "")).trim()) : "";
+    h.append(el("span", "fsum2", acts.length ? `· ${acts.length} action${acts.length === 1 ? "" : "s"}${lastText ? " · latest: " + lastText : ""}` : "· nothing yet"));
+  }
   // a job's facts and log
   const fj = $("fjob"); fj.hidden = f.kind !== "job"; fj.textContent = "";
   if (f.kind === "job") {
@@ -16173,18 +16657,20 @@ function renderFocus() {
     if (w.out_mtime) { const b = el("b"); b.append(agoSpan(w.out_mtime)); fact("last wrote a file", b); }
     fj.append(facts);
     if (f.running) { const bar = el("div", "bar2" + (f.progress ? "" : " ind")), fill = el("i"); fill.style.width = f.progress ? Math.round(100 * f.progress.done / Math.max(1, f.progress.total)) + "%" : "30%"; bar.append(fill); fj.append(bar); }
-    if (f.log && f.log.length) { fj.append(el("div", "note", "The end of its log:")); fj.append(el("div", "loglines", f.log.join("\n"))); }
+    if (f.log && f.log.length) { const d = el("details", "fold"); d.dataset.k = "joblog"; d.append(el("summary", null, "The end of its log"), el("div", "loglines", f.log.join("\n"))); fj.append(d); }
     else fj.append(el("div", "note", f.running ? "Its log is empty so far: many jobs write it only when they finish." : "It wrote no log."));
     if (f.cmd) { const d = el("details", "more"); d.append(el("summary", null, "Its command"), el("div", "loglines", f.cmd)); fj.append(d); }
   }
-  if (f.kind === "holdout") { fj.hidden = false; fj.append(el("div", "notice", f.running ? "Running on boards no agent has seen. When it ends, only yes or no shows here." : f.answer ? `It answered ${f.answer} (the question: is it ${f.need === "better" ? "better than" : "not worse than"} the bar).` : "It stopped without an answer (it doesn't count).")); }
+  if (f.kind === "holdout" && f.practice) { fj.hidden = false; fj.append(el("div", "notice", "A practice run on a few practice boards, before the real hidden test: it checks that the tool works with this version. " + (f.running ? "Its yes or no will be no verdict." : ["yes", "no"].includes(f.answer) ? "It ran through; its yes or no is no verdict." : "It didn't run through: see below."))); }
+  else if (f.kind === "holdout") { fj.hidden = false; fj.append(el("div", "notice", f.running ? "Running on boards no agent has seen. When it ends, only yes or no shows here." : f.answer ? `It answered ${f.answer} (the question: is it ${f.need === "better" ? "better than" : "not worse than"} the bar).` : "It stopped without an answer (it doesn't count).")); }
   // raw commands and boards
   $("frawd").hidden = !(session || f.kind === "job");
   $("frawd").querySelector("summary").textContent = f.kind === "job" ? "Show its whole log" : "Show the raw commands";
   $("fboardsd").hidden = !(session || f.kind === "job");
   // files
   const files = f.files || [];
-  $("ffiles").hidden = !session;
+  $("ffiles").hidden = !session || !files.length;
+  { const fs = $("ffilesum"); fs.textContent = "Files it changed "; fs.append(el("span", "fsum2", `· ${files.length}${f.files_more ? "+" + f.files_more : ""}`)); }
   if (session) {
     const tb = $("ftbody"); tb.textContent = "";
     if (!files.length) { const tr = el("tr"), td = el("td", null, f.running ? "No files changed yet." : "It changed no files."); td.colSpan = 3; td.className = "muted"; tr.append(td); tb.append(tr); }
@@ -16200,8 +16686,8 @@ function renderFocus() {
     }
     $("ffnote").textContent = (f.files_more ? `and ${f.files_more} more. ` : "") + (f.running ? "Changes so far, not committed yet: the driver commits them when the step ends. “Undone” means the driver reverted a change outside the role's area." : "From the step's commit. “Undone” means the driver reverted a change outside the role's area.");
   }
-  // issues
-  const iss = f.issues || [];
+  // issues: only what is in its way (no "nothing is in its way" line)
+  const iss = (f.issues || []).filter((i) => i.kind !== "ok");
   $("fissues").hidden = !iss.length;
   const il = $("fissuelist"); il.textContent = "";
   for (const i of iss) { const d = el("div", "issue"); d.append(icon({ok: "done", wait: "clock", turns: "clock"}[i.kind] || "warn"), el("span", null, i.text)); il.append(d); }
@@ -16639,22 +17125,65 @@ function scoreBits(e) {
 }
 
 /* ---------- RESULTS ---------- */
-let R = null;
+let R = null, decisionsAll = false;
 async function loadResults() { R = await api("/api/results"); renderResults(); }
 function renderResults() {
   if (!R) return;
-  $("rsub").textContent = `Where each research area stands now, scored by the Referee${R.current ? " (evaluator release " + R.current + " is in force)" : ""}. Older numbers are in the detailed view below and in History.`;
-  const box = $("rcards"); box.textContent = "";
+  $("rsub").textContent = "How far each research area has got, in plain words. Open one for what comes next and its versions." + (R.current ? ` Scoring rules in force: ${R.current}.` : "");
+  const box = $("rcards");
+  const keep = new Set([...box.querySelectorAll("details[open][data-k]")].map((d) => d.dataset.k));
+  box.textContent = "";
   if (!R.cards.length) box.append(el("div", "empty", "No research area has started yet."));
+  const paused = R.story_on === false ? `Plain summaries are paused: ${R.story_why || "not available"}.` : "";
   for (const c of R.cards) {
-    const d = el("section", "card rcard");
-    const h = el("div", "hd"); h.append(el("h2", null, c.name)); if (c.chip) h.append(el("span", "pill c-" + c.kind, c.chip)); d.append(h);
-    const big = el("div", "big" + (c.muted ? " muted" : "")); big.append(el("b", null, c.big || "–")); if (c.big_label) big.append(el("span", null, c.big_label)); d.append(big);
-    if (c.detail) d.append(el("div", "ink2", c.detail));
-    if (c.sentence) d.append(el("div", "muted", c.sentence));
-    if (c.chips && c.chips.length) { const ch = el("div", "chips"); for (const x of c.chips) ch.append(el("span", "pill", x)); d.append(ch); }
+    const d = el("section", "card rcard"), st = c.story && c.story.headline ? c.story : null;
+    // the plain story leads only while no result came in after it was written; then the Referee's exact figure does
+    const stale = !!(st && c.latest_ts && R.story_ts && (c.story_seen ? c.latest_ts > c.story_seen : c.latest_ts > R.story_ts + 60));
+    const exact = c.big && !c.muted ? `${c.big} ${c.big_label || ""}`.trim() + (c.detail ? ` · ${c.detail}` : "") : "";
+    const h = el("div", "hd"); h.append(el("h2", null, c.name)); if (c.chip) h.append(el("span", "pill c-" + c.kind, c.chip));
+    if (st && R.story_ts) { const a = el("span", "rage" + (stale ? " warn" : ""), "updated " + ago(R.story_ts)); a.title = `Its plain summary was written at ${hhmm(R.story_ts)}`; h.append(a); }
+    d.append(h);
+    const storyParts = (box2, asOf) => {
+      const m = st.headline.match(/^(\d[\d.,]*%?(?:\s+(?:of|out of)\s+\d[\d,]*)?)\s+(.+)$/);
+      if (asOf) { const x = el("div", "rsince"); x.append(el("b", null, `As of ${hhmm(R.story_ts)}: `), st.headline); box2.append(x); }
+      else {
+        const big = el("div", "rhl" + (m ? "" : " long"));
+        if (m) big.append(el("b", null, m[1]), el("span", null, m[2])); else big.append(el("b", null, st.headline));
+        box2.append(big);
+      }
+      if (st.measure) box2.append(el("div", "ink2", st.measure));
+      if (st.best) box2.append(el("div", "muted", "Best so far: " + st.best));
+      if (st.since) { const x = el("div", "rsince"); x.append(el("b", null, "Since then: "), st.since); box2.append(x); }
+    };
+    if (st && !stale) {
+      storyParts(d, false);
+      if (exact) { const x = el("div", "rexact", "Referee's figure: " + exact); if (c.big_ts) x.title = `From its report of ${hhmm(c.big_ts)}`; d.append(x); }
+    } else {
+      const big = el("div", "big" + (c.muted ? " muted" : "")); big.append(el("b", null, c.big || "–")); if (c.big_label) big.append(el("span", null, c.big_label)); d.append(big);
+      if (c.detail) d.append(el("div", "ink2", c.detail));
+      if (stale) d.append(el("div", "rstale", `Newer results than its plain summary (from ${hhmm(R.story_ts)}): ${paused || "a new summary is on its way."}`));
+      else if (c.sentence) d.append(el("div", "muted", c.sentence));
+    }
+    const nver = st ? (st.history || []).length : 0;
+    const more = el("details", "fold"); more.dataset.k = "area:" + c.line;
+    more.append(el("summary", null, stale ? "Its plain summary, from before these results" : nver ? `What comes next, and its ${nver} version${nver === 1 ? "" : "s"}` : "More"));
+    if (stale) storyParts(more, true);
+    if (st && st.next) { const x = el("div", "rsince"); x.append(el("b", null, "Next: "), st.next); more.append(x); }
+    if (nver) {
+      const ol = el("ol", "vhist");
+      for (const v of st.history) {
+        const li = el("li"); li.append(el("span", "vv1", v.version), el("span", "vw", v.when || ""), el("span", "vr", v.result || ""));
+        if (v.verdict) li.append(el("span", "vd", v.verdict));
+        ol.append(li);
+      }
+      more.append(ol);
+    }
+    if (c.chips && c.chips.length) { const ch = el("div", "chips"); for (const x of c.chips) ch.append(el("span", "pill", x)); more.append(ch); }
+    if (!st) more.append(el("div", "note", paused || "A plain summary of its progress is being written."));
+    d.append(more);
     box.append(d);
   }
+  for (const dd of box.querySelectorAll("details[data-k]")) if (keep.has(dd.dataset.k)) dd.open = true;
   const v = R.versions, vc = $("vcard");
   vc.hidden = !v;
   if (v) {
@@ -16678,7 +17207,10 @@ function renderResults() {
   $("dsum").textContent = st.steps ? `today: ${st.cycles} cycles, ${st.steps} steps${st.failed ? `, ${st.failed} failed` : ", none failed"}${st.limited ? `, ${st.limited} stopped by the usage limit` : ""}` : "";
   const dr = $("drows"); dr.textContent = "";
   if (!R.decisions.length) dr.append(el("div", "empty", "Nothing was decided in the last day."));
-  for (const x of R.decisions) {
+  const dm = $("dmore"), many = R.decisions.length > 4;
+  dm.hidden = !many; dm.textContent = decisionsAll ? "Show fewer" : `Show all ${R.decisions.length}`;
+  dm.onclick = () => { decisionsAll = !decisionsAll; renderResults(); };
+  for (const x of decisionsAll ? R.decisions : R.decisions.slice(0, 4)) {
     const row = el("div", "drow");
     row.append(el("span", "dt", hhmm(x.t)), el("span", "dw" + (x.who === "You" ? " you" : ""), x.who), el("span", "dx", x.text));
     row.title = x.raw || "";
@@ -16951,59 +17483,70 @@ async function openSession(sid, title) {
 }
 
 
-/* ---------- NEEDS YOU ---------- */
-/* Every request and every note of the lead's comes with a plain explanation (written on the PC by Claude, from the
-   item and its background): what it is about and why now, the question, each option with what it gains and costs,
-   what the agents suggest, what happens if you don't answer. You pick an option, see exactly what will be sent, and
-   send it. Until an explanation is written, the item shows as before, in the agents' own words. */
+/* ---------- NEEDS YOU: tickets ---------- */
+/* Each request and each note of the lead's is a ticket: one line in the side bar (what it's about, why it needs you,
+   what the agents suggest). Clicking one opens it in a large panel: the question, the options side by side with one
+   line of gain and one of cost each, and Send. The background, the words explained, the agents' own text and your own
+   answer are folded away below. The explanations are written on the PC by Claude from the item and its background;
+   until one is written, the ticket shows the agents' own words. */
 const KIND_LABEL = {release: "Evaluator release", uv: "Packages", change: "Changes files only you can change", decide: "Decision"};
-const ROLE_OF_REQ = (r) => r.key.startsWith("bd:") ? "a task the agents labelled for you" : "a request";
-let reqData = null;
+let reqData = null, openTicketKey = null, openTicketInfo = null;
+const drafts = {};   // a ticket -> what you typed in "Answer in your own words" (kept when the panel closes)
 const chosen = {};   // an explanation (item + its options) -> {question index: option id}: kept across refreshes until sent
+const optMore = {};   // an option whose "more" is open (by explanation + question + option)
 const origText = {};   // a request's own words, once loaded (per version of it; a task's for 2 minutes)
 const hashStr = (t) => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
-async function loadRequests() { reqData = await api("/api/requests"); renderRequests(); }
+const normTxt = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/[.!]+$/, "");
+async function loadRequests() { reqData = await api("/api/requests"); renderRequests(); renderTicketPanel(); }
+
+function ticketList(R) {   // every item that is yours, as a ticket: its key, kind, state and order
+  const out = [], writing = !!(R.brief && R.brief.on);
+  for (const r of R.items.filter((r) => r.human)) {
+    const state = r.pending ? "answered" : !r.brief && writing && r.brief_pending !== false ? "writing" : "needed";
+    out.push({key: "r:" + r.key, type: "request", x: r, b: r.brief, state, act: "needed"});
+  }
+  for (const n of (Array.isArray(R.notes) ? R.notes : []).filter((n) => n && typeof n === "object")) {
+    const act = n.brief ? (n.brief.action || "optional") : "needed";
+    const state = n.done ? "done" : n.handled ? "handled" : !n.brief && writing && n.brief_pending !== false ? "writing" : act;
+    out.push({key: "n:" + n.key, type: "note", x: n, b: n.brief, state, act});
+  }
+  const rank = {needed: 0, writing: 1, optional: 2, none: 3, answered: 4, handled: 5, done: 6};
+  return out.sort((a, b) => (rank[a.state] ?? 9) - (rank[b.state] ?? 9));
+}
 function renderRequests() {
   const R = reqData; if (!R) return;
-  const mine = R.items.filter((r) => r.human), lead = R.items.filter((r) => !r.human);
-  const notes = (Array.isArray(R.notes) ? R.notes : []).map((n) => typeof n === "string" ? {key: "", text: n, refs: [], done: false, handled: false} : n);
-  const needed = R.needed != null ? R.needed : mine.filter((r) => !r.pending).length + notes.filter((n) => !n.handled).length;
+  const tickets = ticketList(R);
+  const needed = R.needed != null ? R.needed : tickets.filter((t) => t.state === "needed" || t.state === "writing").length;
   const optional = R.optional || 0;
   setNeeds(needed, optional);
-  const answered = mine.filter((r) => r.pending).length;
   const bits = [];
-  if (needed) bits.push(`${needed} ${needed === 1 ? "needs" : "need"} your answer`);
+  if (needed) bits.push(`${needed} ${needed === 1 ? "waits" : "wait"} for your answer`);
   if (optional) bits.push(`${optional} optional`);
-  if (answered) bits.push(`${answered} answered (applied between cycles)`);
   $("reqcount").textContent = bits.join(" · ");
   const list = $("reqlist");
-  if ([...list.querySelectorAll(".req, .bcard")].some((r) => r.dataset.keep === "1")) return;   // don't wipe a form someone is typing in
   const keepOpen = new Set([...list.querySelectorAll("details[open][data-k]")].map((d) => d.dataset.k));
   list.textContent = "";
-  const BR = R.brief || {};
-  const open = mine.filter((r) => !r.pending), done = mine.filter((r) => r.pending);
-  const rank = (n) => n.done ? 9 : n.handled ? 5 : ({needed: 0, optional: 2, none: 4}[(n.brief || {}).action] ?? 1);
-  const shownN = notes.filter((n) => !n.done).sort((a, b) => rank(a) - rank(b));
-  const doneN = notes.filter((n) => n.done);
-  if (!open.length && !shownN.length && !done.length) list.append(el("div", "muted", "Nothing needs you right now."));
-  for (const r of open) list.append(r.brief ? briefCard(r, "request") : plainPending(reqRow(r), BR));
-  for (const n of shownN) list.append(n.brief ? briefCard(n, "note") : plainPending(noteBox(n), BR));
-  for (const r of done) list.append(r.brief ? briefCard(r, "request") : reqRow(r));
-  if (doneN.length) {
-    const d = el("details", "donenotes"); d.dataset.k = "donenotes";
-    d.append(el("summary", null, `${doneN.length} of the lead's notes you marked done`));
-    for (const n of doneN) d.append(n.brief ? briefCard(n, "note") : noteBox(n));
+  const live = tickets.filter((t) => ["needed", "writing", "optional", "none"].includes(t.state));
+  const past = tickets.filter((t) => !live.includes(t));
+  if (!live.length) list.append(el("div", "muted", "Nothing needs you right now."));
+  for (const t of live) list.append(ticketRow(t));
+  if (past.length) {
+    const d = el("details", "fold"); d.dataset.k = "past";
+    d.append(el("summary", null, `Answered or set aside (${past.length})`));
+    for (const t of past) d.append(ticketRow(t));
     list.append(d);
   }
   for (const q of Array.isArray(R.replies_other) ? R.replies_other : []) list.append(replyRow(q, "Your answer to a note the lead has changed since"));
-  if (BR.on === false && (open.length || shownN.length)) list.append(el("div", "note", `Plain explanations are off (${BR.why}): you see the agents' own words.`));
-  else if (BR.last_error && (open.length || shownN.length) && [...open, ...shownN].some((x) => !x.brief)) list.append(el("div", "note", `Plain explanations: the last try failed (${BR.last_error}); it tries again in a while.`));
+  const BR = R.brief || {};
+  if (BR.on === false && tickets.length) list.append(el("div", "note", `Plain explanations are off (${BR.why}): tickets show the agents' own words.`));
+  else if (BR.last_error && tickets.some((t) => t.state === "writing")) list.append(el("div", "note", `Plain explanations: the last try failed (${BR.last_error}); it tries again in a while.`));
   for (const d of list.querySelectorAll("details[data-k]")) if (keepOpen.has(d.dataset.k)) d.open = true;
   const lb = $("leadreq"); lb.textContent = "";
-  if (lead.length) { const d = el("details"); d.append(el("summary", null, `${lead.length} more for the lead (it handles them inside the cycles)`)); for (const r of lead) d.append(reqRow(r)); lb.append(d); }
+  const lead = R.items.filter((r) => !r.human);
+  if (lead.length) { const d = el("details", "fold"); d.append(el("summary", null, `${lead.length} more the lead handles itself`)); for (const r of lead) d.append(reqRow(r)); lb.append(d); }
   const db = $("donereq"); db.textContent = "";
   if (R.done.length) {
-    const d = el("details"); d.append(el("summary", null, "Recently answered"));
+    const d = el("details", "fold"); d.append(el("summary", null, "Your recent answers"));
     for (const x of R.done.slice(0, 10)) {
       const verb = {accepted: "Approved", rejected: "Rejected", answered: "Answered"}[x.decision] || x.decision;
       const row = el("div", "done-row", (x.plain || `${verb} ${x.key}${x.action ? " (" + x.action + ")" : ""}${x.text ? ": " + x.text : ""}`) + ` · ${ago(x.mtime)}`);
@@ -17013,116 +17556,277 @@ function renderRequests() {
     db.append(d);
   }
 }
-function plainPending(box, BR) {   // an item whose plain explanation isn't written yet
-  if (BR && BR.on) {
-    const w = el("div", "bwriting"); w.append(el("span", "thinking", "Writing a plain explanation of this (usually under a minute)"));
-    box.prepend(w);
-  }
-  return box;
+const BADGE = {needed: "Needs your answer", writing: "Needs your answer", optional: "Your choice", none: "For your information",
+               answered: "Answered", handled: "You answered", done: "Set aside"};
+function ticketRow(t) {   // one line in the side bar; click opens the ticket
+  const b = t.b || {}, x = t.x;
+  const row = el("button", "ticket s-" + t.state + (openTicketKey === t.key ? " open" : "")); row.type = "button";
+  const top = el("div", "tk-top");
+  top.append(el("span", "badge " + ({writing: "needed", handled: "answered", done: "answered"}[t.state] || t.state), BADGE[t.state] || ""));
+  top.append(el("span", "tk-src", t.type === "request" ? (x.kind === "release" ? "new scoring rules" : x.kind === "uv" ? "a new package" : "a request") : "from the lead"));
+  row.append(top);
+  row.append(el("div", "tk-title", b.title || (t.type === "request" ? x.title || x.key : firstSentence(x.text))));
+  let line = "";
+  if (t.state === "answered") line = `You answered${x.pending.text ? ": “" + x.pending.text + "”" : ""}. Applied between cycles.`;
+  else if ((x.replies || []).length) line = `Your answer “${x.replies[x.replies.length - 1].text}” goes to the lead before its next plan.`;
+  else if (t.state === "writing") line = "Writing a plain explanation…";
+  else if (b.why_you) line = b.why_you;
+  else if (!t.b) line = "Open it for the agents' own words.";
+  if (line) row.append(el("div", "tk-why", line));
+  const sug = (b.decisions || []).map((d) => (d.options || []).find((o) => o.suggested)).filter(Boolean);
+  if (sug.length && ["needed", "optional"].includes(t.state)) row.append(el("div", "tk-sug", "The agents suggest: " + sug.map((o) => o.label).join("; ")));
+  row.dataset.tkey = t.key;
+  row.onclick = () => openTicket(t.key);
+  return row;
 }
-function noteBox(n) {   // a note of the lead's in its own words, as 7.9 showed it
-  const wrap = el("div", "req leadnotes");
-  wrap.append(el("div", "t", "A note from the lead"));
-  wrap.append(noteRow(n));
-  return wrap;
-}
+function firstSentence(s) { const m = String(s || "").match(/^.{8,140}?[.!?](\s|$)/); return m ? m[0].trim() : String(s || "").slice(0, 120); }
 
-/* the explanation card */
-function briefCard(x, type) {
-  const b = x.brief, req = type === "request";
-  const key = req ? "r:" + x.key : "n:" + x.key;
-  const pend = req && x.pending;
-  const act = req ? "needed" : (b.action || "optional");
-  const handled = !req && (x.handled || x.done);
-  const box = el("div", "bcard " + (pend ? "answered" : handled ? "handled" : act));
-  box.dataset.key = req ? x.key : "";
-  box.dataset.bkey = key;
-  const head = el("div", "bchead");
-  head.append(el("span", "badge " + (pend ? "answered" : act), pend ? "Answered" : x.done ? "Marked done" : handled ? "You answered" :
-    {needed: "Needs your answer", optional: "Your choice (optional)", none: "Just so you know"}[act] || "Needs your answer"));
-  head.append(el("span", "bsrc", req ? (x.kind === "release" ? "a request: new scoring rules" : x.kind === "uv" ? "a request: a new package" : ROLE_OF_REQ(x)) : "a note from the lead"));
-  box.append(head);
-  box.append(el("h3", "btitle", b.title || (req ? x.title : "A note from the lead")));
-  if (b.about) box.append(el("p", "babout", b.about));
-  const sendable = !(req ? x.pending : x.done) && (req || x.brief_sendable !== false);
-  if (x.brief_approx) box.append(el("div", "note", sendable ? "This explains an earlier wording of it (the lead has reworded it since); the explanation of the new wording is being written." : "This explains an earlier wording of it; its buttons come back when the explanation of the new wording is written (usually a minute or two). Meanwhile you can answer in your own words."));
-  // what you already did about it
-  if (pend) {
+/* the ticket panel */
+const behind = () => [document.querySelector(".top"), document.querySelector("main"), $("errbanner")].filter(Boolean);
+function openTicket(key) {
+  openTicketKey = key; openTicketInfo = null;
+  const p = $("tpanel"); p.hidden = false; p.dataset.keep = ""; document.body.classList.add("modal");
+  for (const n of behind()) n.inert = true;   // the page behind can't be reached while a ticket is open
+  $("tpbody").dataset.sig = ""; $("tpbody").scrollTop = 0;
+  renderTicketPanel(true);
+  renderRequests();
+  setTimeout(() => $("tpclose").focus(), 0);
+}
+function closeTicket() {
+  const key = openTicketKey;
+  openTicketKey = null; openTicketInfo = null;
+  $("tpanel").hidden = true; document.body.classList.remove("modal");
+  for (const n of behind()) n.inert = false;
+  renderRequests();
+  const row = key && document.querySelector(`.ticket[data-tkey="${CSS.escape(key)}"]`);
+  if (row) row.focus();
+}
+$("tpclose").onclick = closeTicket;
+let downOnBackdrop = false;
+$("tpanel").addEventListener("mousedown", (e) => { downOnBackdrop = e.target === $("tpanel"); });
+$("tpanel").addEventListener("click", (e) => { if (e.target === $("tpanel") && downOnBackdrop) closeTicket(); downOnBackdrop = false; });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("tpanel").hidden) closeTicket(); });
+function renderTicketPanel(force) {
+  if (!openTicketKey || !reqData) return;
+  const p = $("tpanel");
+  if (!force && p.dataset.keep === "1") return;   // you're typing an answer: the panel waits
+  const all = ticketList(reqData);
+  let t = all.find((t) => t.key === openTicketKey), moved = false;
+  if (!t && openTicketInfo && openTicketInfo.type === "note" && openTicketInfo.bkeys.length) {
+    // the lead reworded the note: follow it only where the new wording shows this note's explanation, and only one does
+    const cand = all.filter((u) => u.type === "note" && u.x.brief_from && openTicketInfo.bkeys.includes(u.x.brief_from));
+    if (cand.length === 1) { t = cand[0]; openTicketKey = t.key; moved = true; }
+  }
+  const head = $("tphead"), body = $("tpbody");
+  const stable = (x) => { const y = Object.assign({}, x); delete y.torch; return y; };   // a download's progress changes every poll
+  const sig2 = t ? JSON.stringify([t.state, stable(t.x), (reqData.brief || {}).on]) : "gone";
+  if (!force && !moved && body.dataset.sig === sig2) return;   // nothing changed: leave it (and your focus) alone
+  body.dataset.sig = sig2;
+  const keepOpen = new Set([...body.querySelectorAll("details[open][data-k]")].map((d) => d.dataset.k));
+  const ae = document.activeElement && body.contains(document.activeElement) ? document.activeElement : null;
+  const fk = ae ? ae.dataset.fkey : null, caret = ae && "selectionStart" in ae ? [ae.selectionStart, ae.selectionEnd] : null;
+  const scroll = body.scrollTop;
+  head.textContent = ""; body.textContent = "";
+  if (!t) {
+    head.append(el("h2", null, "This one is gone"));
+    body.append(el("p", "babout", "It was answered, or the agents withdrew or rewrote it. The side bar shows what needs you now."));
+    return;
+  }
+  openTicketInfo = {type: t.type, bkeys: [t.x.brief_key, t.x.brief_from].filter(Boolean)};
+  if (moved) body.append(el("div", "note", "The note you opened is gone; the lead wrote this one in its place, and it reads much the same. Check it's what you meant to answer."));
+  if (t.b) ticketView(t, head, body); else fallbackView(t, head, body);
+  for (const d of body.querySelectorAll("details[data-k]")) if (keepOpen.has(d.dataset.k)) d.open = true;
+  body.scrollTop = scroll;
+  if (fk) {
+    const e2 = body.querySelector(`[data-fkey="${CSS.escape(fk)}"]`);
+    if (e2) { e2.focus(); if (caret && "setSelectionRange" in e2) try { e2.setSelectionRange(caret[0], caret[1]); } catch (e) { /* not a text field */ } }
+  }
+}
+function armBtn(label, armed, fn, cls) {   // a button that asks for a second click before it acts
+  const b = mkBtn(label, cls || "", null);
+  let t = 0;
+  b.onclick = () => {
+    const since = Date.now() - t;
+    if (since < 500) return;   // a double-click is one click: it never confirms itself
+    if (since < 5000) { t = 0; b.textContent = label; fn(b); return; }
+    t = Date.now(); b.textContent = armed;
+    setTimeout(() => { if (t && Date.now() - t >= 5000) { t = 0; b.textContent = label; } }, 5100);
+  };
+  return b;
+}
+function statusLines(t, body) {   // what you already did about it
+  const x = t.x, req = t.type === "request";
+  if (req && x.pending) {
     const q = el("div", "queued"), verb = {accepted: "You approved it", rejected: "You rejected it", answered: "You answered"}[x.pending.decision] || x.pending.decision;
     q.append(el("span", null, `${verb}${x.pending.text ? ": “" + x.pending.text + "”" : ""}. It's applied before the next cycle (now, if nothing is running).`));
-    const c = mkBtn("Take it back", "quiet", () => send(x, "cancel", "", "", c)); q.append(c); box.append(q);
+    const c = mkBtn("Take it back", "quiet", () => send(x, "cancel", "", "", c)); q.append(c); body.append(q);
   }
   if (!req) {
-    for (const a of x.answers || []) box.append(el("div", "nref", `You answered${a.when ? " (" + a.when + ")" : ""}: “${a.text}”. The lead reads it at its next plan.`));
-    for (const q of x.replies || []) box.append(replyRow(q, "Your answer"));
-    for (const r of x.refs || []) { const d = el("div", "nref"); d.append(el("b", null, "Named in it: " + r.id), ": " + r.state); box.append(d); }
-    if (x.torch) { const t = el("div", "torch"); t.dataset.torch = "1"; fillTorch(t, (L && L.torch) || x.torch); box.append(t); }
+    for (const a of x.answers || []) body.append(el("div", "nref", `You answered${a.when ? " (" + a.when + ")" : ""}: “${a.text}”. The lead reads it at its next plan.`));
+    for (const q of x.replies || []) body.append(replyRow(q, "Your answer"));
+    if (x.torch) { const tt = el("div", "torch"); tt.dataset.torch = "1"; fillTorch(tt, (L && L.torch) || x.torch); body.append(tt); }
   }
-  // the questions, each with its options
+}
+function ownWordsFold(t, b, body, forgetSel) {   // "Answer in your own words": your draft is kept per ticket
+  const x = t.x, req = t.type === "request", key = t.key;
+  const d = el("details", "fold"); d.dataset.k = key + ":own";
+  d.append(el("summary", null, "Answer in your own words"));
+  const ta = el("textarea"), acts = el("div", "racts");
+  ta.dataset.fkey = "own";
+  ta.placeholder = req ? "Your answer (the agents read it)" : "Your answer to the lead (it reads it at its next plan)";
+  ta.value = drafts[key] || "";
+  if (ta.value) d.open = true;
+  ta.addEventListener("input", () => { drafts[key] = ta.value; });   // kept per ticket: a re-render puts it back
+  const sent = () => { delete drafts[key]; if (forgetSel) forgetSel(); };
+  if (req) {
+    const act = approveAction(x);
+    const appr = mkBtn(x.kind === "release" ? `Approve release ${x.detail} with this answer` : x.kind === "change" ? "Approve and apply with this answer" : "Approve with this answer", "primary", () => { if (ta.value.trim()) send(x, "accepted", act, ta.value, appr, null, sent); });
+    const only = mkBtn("Only answer", "", () => { if (ta.value.trim()) send(x, "answered", "", ta.value, only, null, sent); });
+    const rej = mkBtn("Reject with this reason", "", () => send(x, "rejected", "", ta.value, rej, null, sent));
+    acts.append(appr, only, rej);
+  } else {
+    const s2 = mkBtn("Send to the lead", "primary", () => { if (ta.value.trim()) sendNote(x, b, ta.value, s2, sent); });
+    acts.append(s2);
+  }
+  d.append(ta, acts);
+  body.append(d);
+}
+function setAsideBtn(t, body) {
+  const x = t.x;
+  const r2 = el("div", "racts");
+  const dn = mkBtn(x.done ? "Show it again" : t.act === "none" && !x.handled ? "Got it" : "Set it aside", "quiet", async () => {
+    dn.disabled = true;
+    try { await post("/api/note", {key: x.key, done: !x.done}); setTimeout(refreshRequests, 300); if (!x.done) closeTicket(); }
+    catch (e) { dn.disabled = false; showCardErr(body, "Couldn't save that: " + e.message); }
+  });
+  dn.title = x.done ? "Show it among the others again" : "Hide it until the lead rewrites it";
+  r2.append(dn); body.append(r2);
+}
+function fallbackView(t, head, body) {   // no explanation (yet): the agents' own words, and nothing sent on one click
+  const x = t.x, req = t.type === "request", BR = (reqData && reqData.brief) || {};
+  const top = el("div", "tk-top");
+  top.append(el("span", "badge " + ({writing: "needed", handled: "answered", done: "answered"}[t.state] || t.state), BADGE[t.state] || ""));
+  head.append(top, el("h2", "tp-title", req ? x.title || x.key : firstSentence(x.text)));
+  body.append(el("div", "bwriting", BR.on && t.state === "writing" ? "A plain explanation of this is being written (usually under a minute). Meanwhile, the agents' own words:" :
+    BR.on ? "The agents' own words:" : `Plain explanations are off (${BR.why || "not available"}). The agents' own words:`));
+  statusLines(t, body);
+  const orig = el("div", "rdetail open"); body.append(orig);
+  if (!req) orig.textContent = x.text;
+  else {
+    const okey = x.key + "|" + (x.hash || "") + "|" + (x.title || ""), hit = origText[okey];
+    if (hit && Date.now() - hit.t < 120000) orig.textContent = hit.text;
+    else { orig.textContent = "Loading…"; api("/api/request?key=" + encodeURIComponent(x.key)).then((j) => { orig.textContent = j.text || "(empty)"; origText[okey] = {text: orig.textContent, t: Date.now()}; }).catch((e) => { orig.textContent = "Couldn't load it: " + e.message; }); }
+  }
+  if (req && !x.pending) {
+    const acts = el("div", "racts");
+    const opts = Array.isArray(x.options) && (x.kind === "change" || x.kind === "decide") ? x.options : [];
+    for (const o of opts) acts.append(armBtn(`${o.id}: ${o.label}`, `Click again to send ${o.id}`, (b2) => send(x, x.kind === "change" ? "accepted" : "answered", x.kind === "change" ? "claude" : "", `${o.id}: ${o.label}`, b2)));
+    if (!opts.length) acts.append(armBtn(x.kind === "release" ? `Approve release ${x.detail}` : x.kind === "uv" ? `Approve: add ${x.detail}` : x.kind === "change" ? "Approve and apply" : "Approve", "Click again to confirm", (b2) => send(x, "accepted", approveAction(x), "", b2), "primary"));
+    body.append(acts);
+  }
+  if (!(req && x.pending)) ownWordsFold(t, null, body, null);
+  if (!req && x.key) setAsideBtn(t, body);
+}
+function ticketView(t, head, body) {
+  const x = t.x, b = t.b, req = t.type === "request";
+  const top = el("div", "tk-top");
+  top.append(el("span", "badge " + ({writing: "needed", handled: "answered", done: "answered"}[t.state] || t.state), BADGE[t.state] || ""));
+  top.append(el("span", "tk-src", req ? (x.kind === "release" ? "a request: new scoring rules" : x.kind === "uv" ? "a request: a new package" : x.key.startsWith("bd:") ? "a task the agents labelled for you" : "a request") : "a note from the lead"));
+  head.append(top, el("h2", "tp-title", (b && b.title) || (req ? x.title || x.key : firstSentence(x.text))));
+  if (b && b.why_you) { const w = el("div", "tp-why"); w.append(el("b", null, "Why you: "), b.why_you); head.append(w); }
+  const key = t.key;
+  const pend = req && x.pending;
+  const sendable = !(req ? x.pending : x.done) && (req || x.brief_sendable !== false);
+  if (b.summary) body.append(el("p", "tp-sum", b.summary));
+  if (x.brief_approx) body.append(el("div", "note", sendable ? "This explains an earlier wording of it; the explanation of the new wording is being written." : "This explains an earlier wording of it; its buttons come back when the new explanation is written (a minute or two). Meanwhile you can answer in your own words, below."));
+  statusLines(t, body);
+  // the questions, each with its options side by side
   const sentNow = new Set([...(x.answers || []).map((a) => normTxt(a.text)), ...(x.replies || []).map((q) => normTxt(q.text))]);
   const decs = b.decisions || [];
   const ckey = key + "|" + hashStr(JSON.stringify(decs.map((d) => [d.ask, (d.options || []).map((o) => [o.id, o.label, o.reply || "", !!o.release])])));
   const sel = chosen[ckey] || (chosen[ckey] = {});
-  const bars = [];
+  const bars = [], grids = [];
   decs.forEach((d, i) => {
-    const dv = el("div", "bdec");
-    if (d.ask) dv.append(el("div", "bask", (decs.length > 1 ? `${i + 1}. ` : "") + d.ask));
-    const opts = el("div", "bopts");
+    const dv = el("section", "tq");
+    dv.append(el("h3", "tq-ask", (decs.length > 1 ? `${i + 1}. ` : "") + (d.ask || "Your answer")));
+    const grid = el("div", "topts"); grid.setAttribute("role", "radiogroup"); grid.setAttribute("aria-label", d.ask || "Options");
+    grids.push(grid);
     for (const o of d.options || []) {
       const sent = !req && o.reply && sentNow.has(normTxt(o.reply));
-      const ob = el("button", "bopt" + (sel[i] === o.id ? " sel" : "") + (sent ? " sent" : "")); ob.type = "button";
-      ob.setAttribute("aria-pressed", String(sel[i] === o.id));
-      const h = el("div", "bo-h");
+      const oc = el("div", "topt" + (sent ? " sent" : "") + (o.suggested ? " sug" : ""));
+      oc.setAttribute("role", "radio"); oc.tabIndex = sendable ? 0 : -1; oc.dataset.fkey = `o|${i}|${o.id}`;
+      if (!sendable) oc.setAttribute("aria-disabled", "true");
+      const h = el("div", "to-h");
       if (req && o.id.length <= 2) h.append(el("b", "bo-id", o.id));
-      h.append(el("span", "bo-l", o.label || o.id));
-      ob.append(h);
+      h.append(el("span", "to-l", o.label || o.id));
+      oc.append(h);
       const tags = el("div", "bo-tags");
       if (o.suggested) tags.append(el("span", "tagx sug", "The agents suggest this"));
       if (o.default) tags.append(el("span", "tagx def", "Happens if you don't answer"));
       if (o.release) tags.append(el("span", "tagx rel", "Approves the new scoring rules"));
       if (sent) tags.append(el("span", "tagx sentx", "You sent this"));
-      if (tags.childNodes.length) ob.append(tags);
-      if (o.what) ob.append(el("div", "bo-w", o.what));
-      if (o.good) { const g = el("div", "bo-g"); g.append(el("span", "pm", "+"), el("span", null, o.good)); ob.append(g); }
-      if (o.bad) { const g = el("div", "bo-b"); g.append(el("span", "pm", "−"), el("span", null, o.bad)); ob.append(g); }
-      if (!sendable) ob.disabled = true;
-      ob.onclick = () => { if (sel[i] === o.id) delete sel[i]; else sel[i] = o.id; refreshCard(); };
-      opts.append(ob);
+      if (tags.childNodes.length) oc.append(tags);
+      if (o.gain) { const g = el("div", "bo-g"); g.append(el("span", "pm", "+"), el("span", null, o.gain)); oc.append(g); }
+      if (o.cost) { const g = el("div", "bo-b"); g.append(el("span", "pm", "−"), el("span", null, o.cost)); oc.append(g); }
+      if (o.what) {
+        const mk = ckey + "|" + i + "|" + o.id;
+        const more = el("div", "to-more", o.what); more.hidden = !optMore[mk];
+        const mb = el("button", "linkbtn to-mb", optMore[mk] ? "Less" : "More about this"); mb.type = "button"; mb.dataset.fkey = `m|${i}|${o.id}`;
+        mb.onclick = (e) => { e.stopPropagation(); optMore[mk] = !optMore[mk]; more.hidden = !optMore[mk]; mb.textContent = optMore[mk] ? "Less" : "More about this"; };
+        oc.append(more, mb);
+      }
+      const pick = () => { if (!sendable) return; if (sel[i] === o.id) delete sel[i]; else sel[i] = o.id; refresh(); };
+      oc.onclick = pick;
+      oc.onkeydown = (e) => {   // Enter or Space picks it; the arrow keys move to the next or the previous option
+        if (e.target !== oc) return;
+        const step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key];
+        if (step) {
+          e.preventDefault();
+          const all2 = [...grid.children], j = (all2.indexOf(oc) + step + all2.length) % all2.length;
+          all2[j].focus();
+          return;
+        }
+        if (e.key !== " " && e.key !== "Enter") return;
+        e.preventDefault();
+        if (sendable && sel[i] !== o.id) { sel[i] = o.id; refresh(); }
+      };
+      grid.append(oc);
     }
-    dv.append(opts);
+    dv.append(grid);
     if (d.if_nothing) { const n = el("div", "bnothing"); n.append(el("b", null, "If you don't answer: "), d.if_nothing); dv.append(n); }
-    const bar = el("div", "bsend"); bars.push(bar); dv.append(bar);   // what you picked here, and Send, right below it
-    box.append(dv);
+    const bar = el("div", "bsend"); bars.push(bar); dv.append(bar);
+    body.append(dv);
   });
-  function refreshCard() {   // the selection and what will be sent
-    for (const [i, dv] of [...box.querySelectorAll(".bdec")].entries()) {
-      const d = decs[i];
-      [...dv.querySelectorAll(".bopt")].forEach((ob, j) => { const on = sel[i] === d.options[j].id; ob.classList.toggle("sel", on); ob.setAttribute("aria-pressed", String(on)); });
-      fillSendBar(bars[i], x, b, type, d, sendable ? d.options.find((o) => o.id === sel[i]) : null, () => { delete sel[i]; refreshCard(); },
-                  () => { delete chosen[ckey]; });
-    }
+  function refresh() {
+    decs.forEach((d, i) => {
+      [...grids[i].children].forEach((oc, j) => { const on = sel[i] === d.options[j].id; oc.classList.toggle("sel", on); oc.setAttribute("aria-checked", String(on)); });
+      fillSendBar(bars[i], x, b, t.type, d, sendable ? d.options.find((o) => o.id === sel[i]) : null, () => { delete sel[i]; refresh(); }, () => { delete chosen[ckey]; });
+    });
   }
-  refreshCard();
-  if (b.fyi && b.fyi.length) {
-    const f = el("div", "bfyi"); f.append(el("div", "lbl", decs.length ? "Also in it (nothing to do)" : "What it says"));
-    const ul = el("ul"); for (const t of b.fyi) ul.append(el("li", null, t)); f.append(ul); box.append(f);
-  }
-  if (b.terms && b.terms.length) {
-    const d = el("details", "bterms"); d.dataset.k = key + ":terms";
-    d.append(el("summary", null, "Words used here"));
-    const dl = el("dl"); for (const t of b.terms) dl.append(el("dt", null, t.term), el("dd", null, t.means)); d.append(dl); box.append(d);
-  }
-  // your own words, the original, done
-  const acts = el("div", "racts"), form = el("div", "form"), ta = el("textarea"), formActs = el("div", "racts");
-  form.append(ta, formActs);
+  refresh();
   const lettered = req && decs.some((d) => (d.options || []).some((o) => !["approve", "reject"].includes(o.id)));
   if (req && x.kind === "release" && lettered && sendable && !decs.some((d) => (d.options || []).some((o) => o.release))) {
     const ap = mkBtn(`Approve release ${x.detail}`, "primary", () => send(x, "accepted", "release:" + x.detail, "", ap, null, () => { delete chosen[ckey]; }));
-    ap.title = "None of the letters above says it makes the release: this approves the release itself";
-    acts.append(ap);
+    ap.title = "None of the letters says it makes the release: this approves the release itself";
+    const r2 = el("div", "racts"); r2.append(ap); body.append(r2);
   }
-  // the item in the agents' own words (stays open across refreshes)
-  const orig = el("details", "bterms borig"); orig.dataset.k = key + ":orig";
+  // folded: the background, the words, the agents' own text, your own answer
+  const folds = el("div", "tfolds");
+  if (b.details || (b.fyi || []).length) {
+    const d = el("details", "fold"); d.dataset.k = key + ":bg";
+    d.append(el("summary", null, "Background"));
+    if (b.details) d.append(el("p", "babout", b.details));
+    if ((b.fyi || []).length) { const ul = el("ul", "tfyi"); for (const f of b.fyi) ul.append(el("li", null, f)); d.append(ul); }
+    for (const r of (!req && x.refs) || []) { const n = el("div", "nref"); n.append(el("b", null, "Named in it: " + r.id), ": " + r.state); d.append(n); }
+    folds.append(d);
+  }
+  if ((b.terms || []).length) {
+    const d = el("details", "fold"); d.dataset.k = key + ":terms";
+    d.append(el("summary", null, "Words used here"));
+    const dl = el("dl", "tterms"); for (const tm of b.terms) dl.append(el("dt", null, tm.term), el("dd", null, tm.means)); d.append(dl);
+    folds.append(d);
+  }
+  const orig = el("details", "fold"); orig.dataset.k = key + ":orig";
   orig.append(el("summary", null, req ? "The request in the agents' own words" : "The note in the lead's own words"));
   const detail = el("div", "rdetail open"); orig.append(detail);
   const okey = x.key + "|" + (x.hash || "") + "|" + (x.title || "");
@@ -17135,36 +17839,16 @@ function briefCard(x, type) {
     try { const j = await api("/api/request?key=" + encodeURIComponent(x.key)); detail.textContent = j.text || "(empty)"; origText[okey] = {text: detail.textContent, t: Date.now()}; detail.dataset.loaded = "1"; }
     catch (e) { detail.textContent = "Couldn't load it: " + e.message; }
   });
-  if (!pend) acts.append(mkBtn("Answer in your own words", "", () => {
-    box.dataset.keep = "1"; form.classList.add("open"); formActs.textContent = "";
-    ta.placeholder = req ? "Your answer (the agents read it)" : "Your answer to the lead (it reads it at its next plan)";
-    if (req) {
-      const act = approveAction(x);
-      const forget = () => { delete chosen[ckey]; };
-      const appr = mkBtn(x.kind === "release" ? `Approve release ${x.detail} with this answer` : x.kind === "change" ? "Approve and apply with this answer" : "Approve with this answer", "primary", () => { if (ta.value.trim()) send(x, "accepted", act, ta.value, appr, null, forget); });
-      const only = mkBtn("Only answer", "", () => { if (ta.value.trim()) send(x, "answered", "", ta.value, only, null, forget); });
-      const rej = mkBtn("Reject with this reason", "", () => send(x, "rejected", "", ta.value, rej, null, forget));
-      formActs.append(appr, only, rej);
-    } else {
-      const s = mkBtn("Send to the lead", "primary", () => { if (ta.value.trim()) sendNote(x, b, ta.value, s, () => { delete chosen[ckey]; }); });
-      formActs.append(s);
-    }
-    formActs.append(mkBtn("Cancel", "quiet", () => { form.classList.remove("open"); box.dataset.keep = ""; }));
-    ta.focus();
-  }));
-  if (!req && x.key) {
-    const d = mkBtn(x.done ? "Show it again" : act === "none" && !handled ? "Got it" : "Done", "quiet", async () => {
-      d.disabled = true;
-      try { await post("/api/note", {key: x.key, done: !x.done}); setTimeout(refreshRequests, 300); }
-      catch (e) { d.disabled = false; showCardErr(box, "Couldn't save that: " + e.message); }
-    });
-    d.title = x.done ? "Show it among the others again" : "Hide it until the lead rewrites it";
-    acts.append(d);
-  }
-  box.append(orig, acts, form);
-  return box;
+  folds.append(orig);
+  if (!pend) ownWordsFold(t, b, folds, () => { delete chosen[ckey]; });
+  body.append(folds);
+  if (!req && x.key) setAsideBtn(t, body);
 }
-const normTxt = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/[.!]+$/, "");
+function noteBox(n) {   // a note of the lead's in its own words, as 7.9 showed it
+  const wrap = el("div", "req leadnotes");
+  wrap.append(noteRow(n));
+  return wrap;
+}
 function approveAction(r) {
   return r.kind === "release" ? "release:" + r.detail : r.kind === "uv" ? "uv:" + r.detail : r.kind === "change" ? "claude" : "";
 }
@@ -17207,9 +17891,9 @@ async function sendNote(n, b, text, btn, clear) {
   try {
     await post("/api/note", {key: n.key, start: n.start || "", reply: text, re: (b && b.title) || ""});
     if (clear) clear();
-    const box = btn && btn.closest(".bcard, .req"); if (box) box.dataset.keep = "";
+    $("tpanel").dataset.keep = "";
     setTimeout(refreshRequests, 1500); setTimeout(refreshRequests, 6000); refreshChat();
-  } catch (e) { if (btn) { btn.disabled = false; showCardErr(btn.closest(".bcard, .req") || $("reqlist"), "Couldn't send that: " + e.message); } }
+  } catch (e) { if (btn) { btn.disabled = false; showCardErr(btn.closest(".tq, .tpbody, .req") || $("reqlist"), "Couldn't send that: " + e.message); } }
 }
 
 /* 7.9's rows: an item before its explanation is written (or with explanations off) */
@@ -17226,6 +17910,7 @@ function noteRow(n) {
     const holder = () => box.closest(".req");
     const ans = mkBtn("Answer…", "", () => {
       const h = holder(); if (h) h.dataset.keep = "1";
+      $("tpanel").dataset.keep = "1";
       form.classList.add("open"); formActs.textContent = "";
       ta.placeholder = "Your answer to this note (the lead reads it at its next plan)";
       const s = mkBtn("Send to the lead", "primary", async () => {
@@ -17234,10 +17919,11 @@ function noteRow(n) {
         try {
           await post("/api/note", {key: n.key, start: n.start || "", reply: ta.value});
           const h2 = holder(); if (h2) h2.dataset.keep = "";
+          $("tpanel").dataset.keep = "";
           setTimeout(refreshRequests, 1500); setTimeout(refreshRequests, 6000); refreshChat();
         } catch (e) { showCardErr(box, "Couldn't send that: " + e.message); s.disabled = false; }
       });
-      formActs.append(s, mkBtn("Cancel", "quiet", () => { form.classList.remove("open"); const h2 = holder(); if (h2) h2.dataset.keep = ""; }));
+      formActs.append(s, mkBtn("Cancel", "quiet", () => { form.classList.remove("open"); const h2 = holder(); if (h2) h2.dataset.keep = ""; $("tpanel").dataset.keep = ""; }));
       ta.focus();
     });
     ans.title = "Write the lead an answer: it goes into STATUS.md under this line";
@@ -17336,7 +18022,7 @@ function reqRow(r) {
   if (r.kind === "change") box.append(el("div", "note", "Claude makes the change before the next cycle, then the self-tests run. If they fail, the change is set aside and the request stays open."));
   else if (r.kind === "decide" && opts.length < 2) box.append(el("div", "note", "Approve = the lead goes ahead with what it proposes (its defaults, where it asks questions). To choose otherwise, use Answer…"));
   function openForm(which) {
-    box.dataset.keep = "1"; form.classList.add("open"); formActs.textContent = "";
+    box.dataset.keep = "1"; $("tpanel").dataset.keep = "1"; form.classList.add("open"); formActs.textContent = "";
     ta.placeholder = which === "answer" ? "Your answer (the agents read it)" : "Why (the agents read it)";
     if (which === "answer") {
       const act = approveAction(r);
@@ -17344,7 +18030,7 @@ function reqRow(r) {
       const sendA = mkBtn("Only answer", "", () => { if (ta.value.trim()) send(r, "answered", "", ta.value, sendA); });
       formActs.append(appr, sendA);
     } else { const sendR = mkBtn("Reject request", "primary", () => send(r, "rejected", "", ta.value, sendR)); formActs.append(sendR); }
-    formActs.append(mkBtn("Cancel", "quiet", () => { form.classList.remove("open"); box.dataset.keep = ""; }));
+    formActs.append(mkBtn("Cancel", "quiet", () => { form.classList.remove("open"); box.dataset.keep = ""; $("tpanel").dataset.keep = ""; }));
     ta.focus();
   }
   box.append(form, detail);
@@ -17357,10 +18043,11 @@ async function send(r, decision, action, text, btn, clear, after) {
     if (clear) clear();
     if (after) after();
     const row = document.querySelector(`[data-key="${CSS.escape(r.key)}"]`); if (row) row.dataset.keep = "";
+    $("tpanel").dataset.keep = "";
     setTimeout(refreshRequests, 1500); setTimeout(refreshRequests, 6000);
   } catch (e) {
     if (btn) btn.disabled = false;
-    const row = document.querySelector(`[data-key="${CSS.escape(r.key)}"]`);
+    const row = (btn && btn.closest(".tq, .tpbody, .req")) || document.querySelector(`[data-key="${CSS.escape(r.key)}"]`);
     showCardErr(row || $("reqlist"), "Couldn't send that: " + e.message);
   }
 }
@@ -17390,15 +18077,22 @@ function bubbleMeta(x) {
   }
   return parts.filter(Boolean).join(" · ");
 }
+let chatAll = false;
 function renderChat() {
   if (!C) return;
   const box = $("thread");
   const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
-  const s = sig(C.items);
+  const s = sig(C.items) + (chatAll ? "|all" : "");
   if (box.dataset.sig === s) return;
   box.dataset.sig = s; box.textContent = "";
   if (!C.items.length) box.append(el("div", "muted", "No messages yet. Tell the lead what to focus on, or ask about the run."));
-  for (const x of C.items) {
+  const shown = chatAll ? C.items : C.items.slice(-4);   // the last few; the rest on request
+  if (shown.length < C.items.length) {
+    const mb = el("button", "linkbtn chatmore", `Show ${C.items.length - shown.length} earlier`); mb.type = "button";
+    mb.onclick = () => { chatAll = true; renderChat(); };
+    box.append(mb);
+  }
+  for (const x of shown) {
     const me = x.who === "you";
     const b = el("div", "bub " + (me ? "me" : x.who) + (x.mode === "ask" ? " ask" : "") + (x.err ? " err" : ""));
     b.append(el("div", null, x.text || ""));
