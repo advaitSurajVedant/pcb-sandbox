@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: a second gate 3 yes beside a stored-file word with an UNSETTLED branch](review_second_gate3_yes_and_unsettled_test.md) — can the unclassed boards reach the threshold
 - [PLAN beside a live hidden test, no builder task, one pending version](plan_wait_cycle_rule2_key_and_pending_version_ruling.md) — key by gain rule 2; scoring bead with a ruling as item 0
 - [REVIEW of a version registered in a step logged as an error; an R-rule with two readings](review_registered_version_after_error_step_and_rule_two_readings.md) — close the bead myself; total vs each type
 - [PLAN: a version from a fixed consequence beside a hidden-test launch](plan_version_from_consequence_beside_hidden_launch.md) — reach vs human_open; routes before the launch
