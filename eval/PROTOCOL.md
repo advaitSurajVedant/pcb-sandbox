@@ -261,6 +261,11 @@ last line and tools/holdout's answer are as above (`eval.holdout.verdict`). The 
 when the canary gate fails, when a scorer error or a grid-packing error is on one side of a board only, or
 when no board is kept. The pin and the placer run under the repository's .venv from trees built in the run's
 private folder; the run refuses to start when their uv.lock pins a package that HEAD's does not pin the same.
+What a candidate starts itself goes the same way (release h2): after the lock check a stand-in named uv is first
+on PATH for every process of the run; `uv run python <args>` runs <args> under the same .venv, and every other
+uv call is refused with a non-zero exit, so no package can enter this way. The summary line counts the
+stand-in's calls and those that did not end with exit 0. Before the run of a version that starts its own
+routings, a plumbing must show calls above failed (at least one of its own starts ended with exit 0).
 
 ## 11. Placement: scorer p1 and suite place-v1 (eval/placement.py, e2e.py, place_suite.py, grid_pack.py)
 Release. The human accepted the release request comms/rfc/2026-10-10-place-v1-release.md with every default (1A 2A
