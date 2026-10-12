@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a sum-over-boards word from stored router logs beside run 1 of 3 on a new suite](review_sum_word_from_stored_logs_and_run1_of_3.md) — boards whose removal flips the word + their raw pass series; router/ and eval/ diff against each bar run's tree; stop pattern before pass pattern
 - [PLAN with no next step for the active line, new suite just got its bar](plan_active_line_without_next_step_stage_clusters.md) — sum what the best leaves per router stage (BUDGET .048 untested); high-leaning screen; floor ruled by the rule's text
 - [REVIEW of a routed trial with a K-threshold word beside a floor and bar publish step](review_threshold_word_trial_and_floor_publish.md) — recount side columns too (kept_v4 was 0 on every row); open count at which K reaches x; spread = sample sd; print a table's header first
 - [PLAN that turns an UNSETTLED measure into a routed trial and orders a second suite's publish step](plan_trial_from_unsettled_measure_and_publish_by_first_suite_rules.md) — legal form by the pipeline's placer, two-word rule; inputs.py asserts; first suite's tool docstring before file names
