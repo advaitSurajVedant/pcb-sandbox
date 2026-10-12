@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN after a MIXED table with a dominant "other" class](plan_split_other_class_by_board_and_code_cause.md) — split per board by type; rg the callee; screen in a copy
 - [REVIEW of a verdict whose word hangs on a rule reading left for me to overrule, beside a class table whose largest class my words missed](review_guard_reading_to_overrule_and_word_outside_my_list.md) — rule it now, 4 places; OTHER-DOMINANT word
 - [PLAN with no ready builder task: a router stage's loss counted exactly from the record's before / last / after](plan_stage_loss_exact_from_record_before_after.md) — read the callee first; release between a series and its verdict
 - [REVIEW of run 3 of 3 with two Referee decisions to rule on, beside a class table that missed my expected word](review_run3_ruling_and_missed_cause_expectation.md) — equal counts are not a join; fallback gap from stored records
