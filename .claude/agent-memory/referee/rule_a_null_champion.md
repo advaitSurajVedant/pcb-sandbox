@@ -22,6 +22,17 @@ m = 2.5 x the noise files' se on the clean flag = .0631 = 3.5 boards). The same 
 left out (clean share) and c2 with one left out (T2). v22's rows: no failing condition on dev-v2 under A or B
 (informational, not a verdict).
 
+**Release request for letter A: FILED 2026-10-11** (pcb-8flp closed; comms/rfc/2026-10-11-promote-comparison-release.md,
+open, one yes or no; lead task pcb-fyr6). Name g1 beside e7, a RELEASES line, VERSION untouched. Material in
+runs/referee/compare-A/: make_patch.py --tests (scratch worktree tree/, edits as exact string replacements from
+`git show HEAD:<path>`, patch sha256 c8a6f506..., 4 files, a mutant with one line put back), run.py [--mutant] (the
+patched module loaded from the scratch copy by importlib, on stored rows: column A 18 of 18, nothing else changed 18
+of 18, one-run bar 12 of 12), build_request.py [--check] (request from a template with placeholders; the diff inside
+it must hash to the patch). With the patch v22's stored dev-v2 rows read promote (informational; a verdict is the
+lead's separate task). After a yes, only when no hidden-test job is live: step 1 = sha256, git apply, all eval tests,
+canary gate, scoreboard tests; step 2 = the g1 line, the null run published from the main tree, and the scoreboard
+tools' ALLOWED_EVAL_DIFF gets the four files by blob id.
+
 **How to apply:**
 - When a rule A verdict on dev-v2 reads inconclusive by condition 2's clean share, write beside it that the
   champion's own runs read the same (cite the report). It is a fact about the comparison, not about the candidate.
@@ -44,3 +55,10 @@ left out (clean share) and c2 with one left out (T2). v22's rows: no failing con
   path last in its sentence (it cost a wrapped line twice), append once by the script, and check with git diff
   that only lines were added.
 - JSON peeks in a bead that forbids inline python: `jq -c '<filter>' file` as one plain command.
+- Any eval/ code edit drags eval/tests/test_p1_release.py along: it pins every eval/ file outside the placement set by
+  git blob id, so the patch generator computes the new ids and writes them into that test (G1_FILES beside E7_FILES).
+- Before writing "runs keep their label" in a release beside the evaluator: eval/baselines/publish.status compares the
+  run's eval_commit tree with the release commit's. After such a release a run from the main tree reads
+  informational; runs that count come from the release tree (stored e7 runs carry fdd5eef). Say so in the request.
+- A request built from a template with placeholders (counts from the result files, fixed claims asserted) needs no
+  sentence-by-sentence recount; keep the checker's "no code words" regex off plain words (decide( not decide).
