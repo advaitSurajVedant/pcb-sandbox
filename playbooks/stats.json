@@ -1,4 +1,11 @@
 {
+ "apply-reviewed-eval-patch": {
+  "created": "2026-10-11",
+  "fail": 0,
+  "last_used": null,
+  "ok": 0,
+  "uses": 0
+ },
  "cut-evaluator-release": {
   "created": "2026-10-08",
   "fail": 0,
