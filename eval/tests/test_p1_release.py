@@ -26,8 +26,11 @@ DOCS = ("eval/PROTOCOL.md", "eval/README.md")
 # The hidden test's placement path (eval/PROTOCOL.md section 10): a runner and its test, added after p1.
 # It calls p1's and the hidden test's functions and holds no scoring code of its own.
 HIDDEN = ("eval/holdout_place.py", "eval/tests/test_holdout_place.py")
+# The second placement suite place-v2 (eval/PROTOCOL.md section 11): its rule, its suite file and their test, added
+# after p1. They are no part of scorer p1: PLACEMENT above is unchanged and stays pinned to p1's release commit.
+PLACE_V2 = ("eval/make_place_v2.py", "eval/suites/place-v2.json", "eval/tests/test_place_v2.py")
 P1_RELEASE = "c7abc45a1fc996faf9eb8cfd5c24bc9e874b158d"
-EXEMPT = set(PLACEMENT) | set(DOCS) | set(publish.BOOKKEEPING) | set(HIDDEN)
+EXEMPT = set(PLACEMENT) | set(DOCS) | set(publish.BOOKKEEPING) | set(HIDDEN) | set(PLACE_V2)
 # Evaluator e7 = e6 + the pad model with a drill offset. Its files outside the placement set, by the git
 # blob id of the release content (git hash-object); test_pad_offset.py is new, the others replace e6's.
 E7_FILES = {
