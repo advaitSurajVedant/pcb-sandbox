@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a version registered in a step logged as an error; an R-rule with two readings](review_registered_version_after_error_step_and_rule_two_readings.md) — close the bead myself; total vs each type
+- [PLAN: a version from a fixed consequence beside a hidden-test launch](plan_version_from_consequence_beside_hidden_launch.md) — reach vs human_open; routes before the launch
 - [REVIEW of a release record step beside a stored-file word that orders a version](review_record_step_and_stored_file_word_names_version.md) — rule tool on HEAD; reach beside the consequence
 - [PLAN after the human applied an eval/ patch during a run series](plan_human_applied_eval_patch_mid_series.md) — guard diff at the PLAN; record step first; look.py from the start
 - [REVIEW of an ON/OFF flag trial](review_flag_on_off_trial_and_sentence_to_waiting_question.md) — every stored OFF sample on the same placed board, worst pairing; clean recount fields
