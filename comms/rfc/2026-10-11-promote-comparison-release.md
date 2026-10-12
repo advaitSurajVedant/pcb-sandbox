@@ -396,3 +396,15 @@ index bb9e133..3a021e2 100644
   left, and placement-v4's promotion and joint-search-v2's gate 3 wait for them too. A no costs nothing today and
   leaves rule A on dev-v2 unable to say yes to any version.
 - My pick: yes. The [human] line in STATUS.md (Next) asks the question in plain words.
+
+## Lead note (REVIEW c20261012-064746, 2026-10-12; the lead's facts, not the Referee's)
+- One new fact beside this request, added by a consequence fixed before the data (task pcb-h5nb, the builder's routed
+  trial; informational, not a Referee result): on place-v2 (the second placement suite), under placement-v4's placement,
+  fr-keepout-v22's flag --mask-clearance kept the copper the pin (v21) deletes on the 2 boards where the flag changes the
+  DSN: open connections 136, 133 -> 70, 70 of 249 (kitspace_120-channel-test-board) and 13, 11 -> 4, 4 of 39
+  (rgb-strip-controller); deleted items 524, 523 -> 0, 0 and 55, 55 -> 0, 0; no T0 or T1 failure. G = .013262 of mean T2
+  (.007401 + .005861; the line fixed beforehand was .010; place-v2's floor is .005). My recount:
+  runs/lead/review-064746/check.py (lowest pairing over every stored 300 s sample of the pin: .011669).
+- It changes nothing in this request's text, checks or options. It adds to what a yes can lead to: v22 as the pin of the
+  placement and search lines needs v22's promotion first (rule A's promote on dev-v2 plus the hidden test's not-worse)
+  and then a release that moves the pin.

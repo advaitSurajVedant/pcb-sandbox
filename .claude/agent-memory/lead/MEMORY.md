@@ -1,97 +1,98 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [PLAN to issue a fixed routed trial whose first route was already stored](plan_fixed_consequence_trial_already_stored.md) — rg scripts/ docstrings + ledger notes before fixing a consequence; departure with "my miss"; router.log legalize.deleted under both placements
-- [REVIEW of a sum-over-boards word from stored router logs beside run 1 of 3 on a new suite](review_sum_word_from_stored_logs_and_run1_of_3.md) — boards whose removal flips the word + their raw pass series; router/ and eval/ diff against each bar run's tree; stop pattern before pass pattern
-- [PLAN with no next step for the active line, new suite just got its bar](plan_active_line_without_next_step_stage_clusters.md) — sum what the best leaves per router stage (BUDGET .048 untested); high-leaning screen; floor ruled by the rule's text
-- [REVIEW of a routed trial with a K-threshold word beside a floor and bar publish step](review_threshold_word_trial_and_floor_publish.md) — recount side columns too (kept_v4 was 0 on every row); open count at which K reaches x; spread = sample sd; print a table's header first
-- [PLAN that turns an UNSETTLED measure into a routed trial and orders a second suite's publish step](plan_trial_from_unsettled_measure_and_publish_by_first_suite_rules.md) — legal form by the pipeline's placer, two-word rule; inputs.py asserts; first suite's tool docstring before file names
-- [REVIEW of a class table whose word comes from per-board classes, beside a whole grid run](review_class_table_word_one_flip_and_remeasure.md) — list every one-board flip that changes the word and measure those boards again; eval diff allows RELEASES; rows.jsonl tiers.T2_legal_completion
-- [PLAN that ends a two-step block at step 1 and reads a yardstick's legality before making it a target](plan_end_block_at_step1_and_yardstick_legality.md) — bd search BEFORE counting; gap against the promotion candidate; load rule by load alone
-- [REVIEW of step 1 of a two-step trial whose block word was settled after step 1; a run stopped at a LOADED wave](review_two_step_block_word_settled_after_step1.md) — walk the word table per step 1 word at the PLAN; raw re-route vs prune in out.moves.jsonl; loop stops at 90 s left with sets untried; a load rule's cost per sample
-- [PLAN that issues a trial fixed before the data: count its condition on the pipeline's own placement](plan_issue_fixed_trial_count_condition_on_pipeline_placement.md) — reach .023 -> .005 with time left; the scorer routes with the pin, so the yes-word leads to a request; block = route a, then route b
-- [REVIEW of an overlay word table (consequence fixed at the PLAN) beside one more grid run](review_overlay_word_table_beside_grid_run.md) — recount from per-item files with the join asserted; the consequence's board set is not the table's; STATUS line 5 rewritten compact
-- [PLAN with no ready builder task: join the stored tables on the new suite's ids](plan_no_ready_builder_task_join_stored_tables.md) — a voided part of an older measure bead; inputs.py dry run; write a .py at the first refused Bash form
-- [REVIEW of a stopped-route screen beside a floor run](review_stopped_route_screen_and_burst_spacing.md) — log span past the stop = Java not killed; short logs = finished stages; lowest-count check; a step starts at the previous commit
-- [PLAN: a fixed consequence read as "build the version"; screen first](plan_screen_before_version_and_nontarget_reach.md) — read the trial list (SETTINGS had the axis, "no time"); count a mechanism's reach on stored search records
-- [REVIEW of a routed trial with two fixed words beside a section 6 reading from stored rows](review_trial_words_load_burst_and_section6_recount.md) — a load burst inside a wave (load.tsv against wave windows); a count lives in two ledger cells
-- [PLAN: a block I tied to a bar 3 Referee steps away, opened as a departure; early-reading dry run](plan_block_before_bar_and_early_reading_dry_run.md) — freerouting.log pass lines = time series; look.py checks defined, not the outcome
-- [REVIEW of an apply step of a checked patch beside a fresh-route confirm](review_apply_step_and_confirm_word.md) — patch-id + bytes in one check.py; a confirm word is not room for the next version; apply.py asserts STATUS bytes
-- [PLAN: a class from one route sample, fresh routes of both sides; spec fields checked before create; Risks cut by anchors](plan_fresh_route_confirm_and_risks_cut.md) — HOLDS chance 1 in 6
-- [REVIEW of a PATCH ONLY release step stopped by my own stop rule, rule text changed after a first measurement, a word that flips on my class sentence](review_patch_only_release_step_and_ambiguous_class_rule.md) — rg a test's asserts
-- [Full hooks of every entry as of 2026-10-11](index_hooks_full_2026-10-11.md) — rg there when a line below is too short to decide
-- [PLAN with no letter: two waiting patches and a release step edit the same files; a null I had predicted, reversed](plan_waiting_patches_and_reversed_null.md) — rg the hunk headers of every waiting patch against the step's edit list
-- [REVIEW of a Referee's patch request for the hidden-test path beside a time measure](review_path_patch_request_and_time_measure.md) — t.py: temp copy by git show + patch -p1 + cmp, pytest by sys.executable with cwd = the scratch tree
-- [PLAN that decides a stopped hidden test's way on and finds the builder a measure](plan_decide_hidden_way_and_router_bound_measure.md) — Best rule against a behavior-equal new version; the decide bead stays open as the request's tracker
-- [REVIEW of a hidden-test launch the Referee stopped: the candidate starts uv itself](review_hidden_test_not_launched_inner_uv.md) — my guard list missed what the candidate starts in the sandbox; git grep -c per tested commit as witness
-- [PLAN after a gate 3 pass: 2 hidden-test runs left for 3 uses](plan_hidden_run_order_after_gate3.md) — section 6 condition 4 from stored rows names the promotion candidate; spec@commit trap (code commit 4caa5f9 = spec v1, v2 at e1d8e17)
-- [REVIEW: a hidden-test yes passes gate 3 beside a data-copy step](review_gate3_hidden_yes_beside_data_copy.md) — W at gate 3 from the record (21 -> 15), since-gain counts no-version steps
-- [PLAN that rewrites a data spec my own check had failed](plan_rewrite_failed_data_spec_dry_run.md) — look.py runs every assertion of the new spec on stored files first; bd through subprocess list args; scratch-first Referee content step
-- [REVIEW: NOT-BUILT on a byte-repeat check of my own spec; a release patch checked in a temp copy](review_repeat_check_mine_and_patch_copy_run.md) — pcbnew random ids: mask every uuid token; first suite = copies of pl
-- [PLAN beside a live hidden-test job, exploring block just ended: the builder's step is the accepted suite's data step](plan_builder_data_step_beside_live_hidden_test.md) — read how the first suite's files were built (make script head
-- [REVIEW: a trial word reached by the old move; my size filter emptied the set list on the target board](review_trial_word_reached_by_base_set.md) — dry-run the set planner on stored state 0 with a STOP at 0 sets
-- [PLAN after the human answered every [human] line and applied tool patches](plan_after_human_answers_all_lines.md) — answers verbatim + reply lines (never "- [human]"); letter in STATUS = lead note in the request
-- [REVIEW: a K-vs-control search trial inside the pin's own range; a count in my request corrected by the Referee](review_trial_inside_pin_range_and_request_prediction.md) — state 0 differs per run (start settings from ONE stored state 0)
-- [PLAN that issues a rule's branch: time the pin leaves per board](plan_issue_branch_time_left_check.md) — reach .0228 fell to .0039 on boards with 135 s for a move; one-bead block spec; request + Referee option measure
-- [REVIEW: an overlay table reads a pre-fixed opening rule; the promote comparison fails the champion's own runs](review_opening_rule_read_and_null_measure.md) — branch recorded, opening left to the PLAN
-- [PLAN after a builder [measure] step cut by the 60-turn cap](plan_after_turn_cap_cut_measure.md) — call budget, not a clock rule; description rewritten by head + old lines + tail (--body-file)
-- [REVIEW of a gain without a promotion on the frozen line, beside an errored builder step](review_gain_without_promotion_frozen_line.md) — ledger takes the gain, pin and champion stay; check.py + apply.py (all edits, asserts, one run)
-- [PLAN: reopen question decided by an opening rule + a no-routing overlay measure](plan_reopen_decided_by_overlay_measure.md) — human path on the router's final board, FREE = own-router (residual), TAKEN = joint-search rip-up
-- [PLAN: rerun of a NOT MEASURED measure through the data folder's fetch; one Referee item per step](plan_documented_fetch_and_one_item_referee_step.md) — the lead's own network probe is refused (needs approval): the attempt is the
-- [REVIEW of a tool patch in a request beside a NOT MEASURED builder step](review_tool_patch_in_request_and_missing_input.md) — Read the patch, test ".", ".." on made-up folders (t.sh) before "I agree"
-- [PLAN after a run that ended before the Referee's launch; load burst; [human] lines v2](plan_referee_step_never_ran_and_load_burst.md) — launch bead kept + a note
-- [PLAN: gate 3 hidden test on the placement path beside a builder routing measure](plan_gate3_hidden_test_beside_builder_routing.md) — e2e score() routes nothing on a P0 failure (count ref_p0 reach first: 7 of 22)
-- [REVIEW of a no-gain verdict for "the best's command + one flag"](review_no_gain_verdict_of_flag_version.md) — the flag moved 6 placements beyond its 2 target boards and 2 lost a connection: at the PLAN count non-target changed boards
-- [REVIEW of foreground runs in place of a job I ordered](review_foreground_runs_in_place_of_job.md) — no eval/jobs script starts eval.place_suite: place-v1 runs are foreground waves (about 45 calls, one step)
-- [PLAN with nothing changed: builder routes, then the Referee launches, same cycle](plan_nothing_changed_builder_routes_before_launch.md) — short read path ($1.3); notes instead of beads
-- [REVIEW of a request written from a builder's tables beside a guard-stopped step](review_request_from_tables_and_guard_stop.md) — recount from the tables (check.py by Write; a heredoc with quotes and braces is refused)
-- [PLAN of a suite request after a builder's pool reading](plan_suite_request_after_pool_reading.md) — read how the pool class was selected (a leaning rule); material bead, then the request
-- [REVIEW of a bar from composed runs beside a two-sided pool reading](review_composed_bar_and_two_sided_reading.md) — recount from the sources, not the composed folders (check.py); say what the new floor is made of
-- [PLAN of a release's publishing step beside a two-sided pool measurement](plan_publish_step_and_two_sided_pool_measure.md) — read how the suite runner makes a baseline side before `bd create` (place_suite.grid_place copies the input's
-- [REVIEW of a scoring-again step under "no tier read" beside a ROOM reading](review_rescore_step_no_tier_read.md) — check.py on label fields, times and hashes only (a pair's `stored` key is the row dict, never print it)
-- [PLAN of a long foreground scoring-again step after a fresh-run job](plan_foreground_rescore_after_fresh_job.md) — bead points at the Referee's plan file and adds call order by suite, a minute-60 rule, "no tier read"
-- [PLAN of the release step that writes RELEASES and launches](plan_release_step_launch_and_releases_line.md) — read tools/gpu-run lines 77-87 before a spec says "job": script under eval/ or router/ only (exit 64), no uncommitted eval/
-- [REVIEW of a release content commit beside a default-off switch version](review_release_content_step_and_switch_version.md) — one call: diff --stat, apply --reverse --check, rev-parse against pinned blob ids
-- [REVIEW of a replay table whose class rule summed a stage counter](review_class_rule_on_stage_counter.md) — recount agreed, the word was still weak: my rule summed the fallback's added (pairs of kept batches)
-- [PLAN: is one board's defect a method target](plan_single_board_defect_reach.md) — count its DRC type over every stored p0_drc.json (rg -c -g) and join with the boards where the version has room (edge.py)
-- [REVIEW of a verdict from stored rows beside a NOT MEASURED table](review_stored_rows_verdict_and_unmeasured_reach.md) — check.py recounts 3 + 3 place-v1 rows files in one call; one board's replay stays "one board, one stage"
-- [PLAN: a reopen question to decide, no method step with a target](plan_gain_room_and_reopen_decision.md) — per Gain rule, the room left above the line's best (place-v1 above joint-search-v2: none)
-- [REVIEW of a "which stage differs" measurement beside a launch step](review_stage_differs_measurement.md) — recount the builder's classes by the scorer's rows (router final_open is not the scorer's count) and sum the per-board T2 range
-- [PLAN: one placement, several stored routes, different open counts](plan_same_placement_different_routes.md) — before a builder [measure] on "why Freerouting stops": placer.log sha per setting, placed.ps-work/<setting>/ routes, sha256
-- [REVIEW of a registered fix version (pending) and a published bar](review_registered_fix_version_and_bar.md) — expected gain against the rule's margin goes under Risks, never how a miss "should be read" (I drafted that and cut it)
+- [REVIEW of an ON/OFF flag trial](review_flag_on_off_trial_and_sentence_to_waiting_question.md) — every stored OFF sample on the same placed board, worst pairing; clean recount fields
+- [PLAN to issue a fixed routed trial whose first route was already stored](plan_fixed_consequence_trial_already_stored.md) — rg scripts/ docstrings + ledger
+- [REVIEW of a sum-over-boards word from stored router logs beside run 1 of 3 on a new suite](review_sum_word_from_stored_logs_and_run1_of_3.md)
+- [PLAN with no next step for the active line, new suite just got its bar](plan_active_line_without_next_step_stage_clusters.md) — sum what the best leaves
+- [REVIEW of a routed trial with a K-threshold word beside a floor and bar publish step](review_threshold_word_trial_and_floor_publish.md)
+- [PLAN that turns an UNSETTLED measure into a routed trial and orders a second suite's publish step](plan_trial_from_unsettled_measure_and_publish_by_first_suite_rules.md)
+- [REVIEW of a class table whose word comes from per-board classes, beside a whole grid run](review_class_table_word_one_flip_and_remeasure.md)
+- [PLAN that ends a two-step block at step 1 and reads a yardstick's legality before making it a target](plan_end_block_at_step1_and_yardstick_legality.md)
+- [REVIEW of step 1 of a two-step trial whose block word was settled after step 1; a run stopped at a LOADED wave](review_two_step_block_word_settled_after_step1.md)
+- [PLAN that issues a trial fixed before the data: count its condition on the pipeline's own placement](plan_issue_fixed_trial_count_condition_on_pipeline_placement.md)
+- [REVIEW of an overlay word table (consequence fixed at the PLAN) beside one more grid run](review_overlay_word_table_beside_grid_run.md)
+- [PLAN with no ready builder task: join the stored tables on the new suite's ids](plan_no_ready_builder_task_join_stored_tables.md)
+- [REVIEW of a stopped-route screen beside a floor run](review_stopped_route_screen_and_burst_spacing.md) — log span past the stop = Java not killed
+- [PLAN: a fixed consequence read as "build the version"; screen first](plan_screen_before_version_and_nontarget_reach.md) — read the trial list
+- [REVIEW of a routed trial with two fixed words beside a section 6 reading from stored rows](review_trial_words_load_burst_and_section6_recount.md)
+- [PLAN: a block I tied to a bar 3 Referee steps away, opened as a departure; early-reading dry run](plan_block_before_bar_and_early_reading_dry_run.md)
+- [REVIEW of an apply step of a checked patch beside a fresh-route confirm](review_apply_step_and_confirm_word.md) — patch-id + bytes in one check.py
+- [PLAN: a class from one route sample, fresh routes of both sides; spec fields checked before create; Risks cut by anchors](plan_fresh_route_confirm_and_risks_cut.md)
+- [REVIEW of a PATCH ONLY release step stopped by my own stop rule, rule text changed after a first measurement, a word that flips on my class sentence](review_patch_only_release_step_and_ambiguous_class_rule.md)
+- [Full hooks of every entry as of 2026-10-12](index_hooks_full_2026-10-12.md) — rg there when a line is too short; older: index_hooks_full_2026-10-11.md
+- [PLAN with no letter: two waiting patches and a release step edit the same files; a null I had predicted, reversed](plan_waiting_patches_and_reversed_null.md)
+- [REVIEW of a Referee's patch request for the hidden-test path beside a time measure](review_path_patch_request_and_time_measure.md)
+- [PLAN that decides a stopped hidden test's way on and finds the builder a measure](plan_decide_hidden_way_and_router_bound_measure.md)
+- [REVIEW of a hidden-test launch the Referee stopped: the candidate starts uv itself](review_hidden_test_not_launched_inner_uv.md)
+- [PLAN after a gate 3 pass: 2 hidden-test runs left for 3 uses](plan_hidden_run_order_after_gate3.md) — section 6 condition 4 from stored rows names the
+- [REVIEW: a hidden-test yes passes gate 3 beside a data-copy step](review_gate3_hidden_yes_beside_data_copy.md) — W at gate 3 from the record (21 -> 15)
+- [PLAN that rewrites a data spec my own check had failed](plan_rewrite_failed_data_spec_dry_run.md) — look.py runs every assertion of the new spec on stored
+- [REVIEW: NOT-BUILT on a byte-repeat check of my own spec; a release patch checked in a temp copy](review_repeat_check_mine_and_patch_copy_run.md)
+- [PLAN beside a live hidden-test job, exploring block just ended: the builder's step is the accepted suite's data step](plan_builder_data_step_beside_live_hidden_test.md)
+- [REVIEW: a trial word reached by the old move; my size filter emptied the set list on the target board](review_trial_word_reached_by_base_set.md)
+- [PLAN after the human answered every [human] line and applied tool patches](plan_after_human_answers_all_lines.md) — answers verbatim + reply lines
+- [REVIEW: a K-vs-control search trial inside the pin's own range; a count in my request corrected by the Referee](review_trial_inside_pin_range_and_request_prediction.md)
+- [PLAN that issues a rule's branch: time the pin leaves per board](plan_issue_branch_time_left_check.md) — reach .0228 fell to .0039 on boards with 135 s
+- [REVIEW: an overlay table reads a pre-fixed opening rule; the promote comparison fails the champion's own runs](review_opening_rule_read_and_null_measure.md)
+- [PLAN after a builder [measure] step cut by the 60-turn cap](plan_after_turn_cap_cut_measure.md) — call budget, not a clock rule
+- [REVIEW of a gain without a promotion on the frozen line, beside an errored builder step](review_gain_without_promotion_frozen_line.md)
+- [PLAN: reopen question decided by an opening rule + a no-routing overlay measure](plan_reopen_decided_by_overlay_measure.md) — human path on the router's
+- [PLAN: rerun of a NOT MEASURED measure through the data folder's fetch; one Referee item per step](plan_documented_fetch_and_one_item_referee_step.md)
+- [REVIEW of a tool patch in a request beside a NOT MEASURED builder step](review_tool_patch_in_request_and_missing_input.md) — Read the patch, test "."
+- [PLAN after a run that ended before the Referee's launch; load burst; [human] lines v2](plan_referee_step_never_ran_and_load_burst.md)
+- [PLAN: gate 3 hidden test on the placement path beside a builder routing measure](plan_gate3_hidden_test_beside_builder_routing.md)
+- [REVIEW of a no-gain verdict for "the best's command + one flag"](review_no_gain_verdict_of_flag_version.md) — the flag moved 6 placements beyond its 2
+- [REVIEW of foreground runs in place of a job I ordered](review_foreground_runs_in_place_of_job.md) — no eval/jobs script starts eval.place_suite
+- [PLAN with nothing changed: builder routes, then the Referee launches, same cycle](plan_nothing_changed_builder_routes_before_launch.md)
+- [REVIEW of a request written from a builder's tables beside a guard-stopped step](review_request_from_tables_and_guard_stop.md) — recount from the tables
+- [PLAN of a suite request after a builder's pool reading](plan_suite_request_after_pool_reading.md) — read how the pool class was selected (a leaning rule)
+- [REVIEW of a bar from composed runs beside a two-sided pool reading](review_composed_bar_and_two_sided_reading.md) — recount from the sources
+- [PLAN of a release's publishing step beside a two-sided pool measurement](plan_publish_step_and_two_sided_pool_measure.md) — read how the suite runner
+- [REVIEW of a scoring-again step under "no tier read" beside a ROOM reading](review_rescore_step_no_tier_read.md) — check.py on label fields
+- [PLAN of a long foreground scoring-again step after a fresh-run job](plan_foreground_rescore_after_fresh_job.md) — bead points at the Referee's plan file
+- [PLAN of the release step that writes RELEASES and launches](plan_release_step_launch_and_releases_line.md) — read tools/gpu-run lines 77-87 before a spec
+- [REVIEW of a release content commit beside a default-off switch version](review_release_content_step_and_switch_version.md) — one call: diff --stat
+- [REVIEW of a replay table whose class rule summed a stage counter](review_class_rule_on_stage_counter.md) — recount agreed, the word was still weak
+- [PLAN: is one board's defect a method target](plan_single_board_defect_reach.md) — count its DRC type over every stored p0_drc.json (rg -c -g) and join
+- [REVIEW of a verdict from stored rows beside a NOT MEASURED table](review_stored_rows_verdict_and_unmeasured_reach.md) — check.py recounts 3 + 3 place-v1
+- [PLAN: a reopen question to decide, no method step with a target](plan_gain_room_and_reopen_decision.md) — per Gain rule, the room left above the line's
+- [REVIEW of a "which stage differs" measurement beside a launch step](review_stage_differs_measurement.md) — recount the builder's classes by the scorer's
+- [PLAN: one placement, several stored routes, different open counts](plan_same_placement_different_routes.md) — before a builder [measure] on "why
+- [REVIEW of a registered fix version (pending) and a published bar](review_registered_fix_version_and_bar.md) — expected gain against the rule's margin goes
 - [PLAN: a trial rule that reads REPEAT and cannot settle](plan_repeat_branch_fix_version.md) — decide at the PLAN and write it as a departure after the data
-- [REVIEW of a routed trial with a reach count](review_routed_trial_and_reach_count.md) — recount the reach by the value the mechanism uses; a FIX / NO FIX / REPEAT rule must be able to settle; check.py recounts a trial.tsv
-- [PLAN: routed trial of a handoff reading](plan_routed_trial_for_handoff_reading.md) — rg the router for the function that already writes the value (keepout.clamp_dsn): wrapper from scripts/ = [measure] with no line
-- [PLAN: best near the suite's ceiling, leftover boards without a cause](plan_best_near_suite_ceiling.md) — router.log under the human placement beside the candidate's (equal delete counts = not the placer)
-- [PLAN: registration of a search candidate + its Referee run](plan_registration_of_search_candidate.md) — builder's whole-suite run at the Referee's jobs count (cap hit = P0 failure; a killed state 0 loses to an incomplete trial)
-- [REVIEW of a default-restoring fix, a search table and a scorer measurement](review_fix_step_and_scorer_measurement.md) — own repro run on every board; reach of a scorer flag by one rg over all runs
-- [PLAN: a stopped step whose cause is a default that no longer reproduces](plan_stopped_step_default_fix.md) — fix = item 0 of the same bead, bounded tries, test fails without it; Referee queue order; Bash forms that pass
-- [REVIEW: default-off flags on a registered component; a new floor](review_default_off_flags_and_new_floor.md) — "default off" is checked by me: git diff against the registered commit (regrouped float sums), the test's two sides (HEAD vs
-- [PLAN: name what the scorer deletes on a stored board](plan_scorer_deleted_item_kind.md) — python -m eval.metrics on a copy gives error_types (eval_ = scorer's own check); KiCad drc beside it; own.py template; pad definition by rg
-- [REVIEW of a failed registration rule](review_failed_registration_rule.md) — each losing board's router record against the row's scorer-side deleted count (pin believes done vs Freerouting stuck); better-of-both sum
-- [PLAN: method step from a diagnosis table, cause not named](plan_method_step_after_diagnosis.md) — bd search the board + ls scripts first (the best was already aimed at it)
-- [REVIEW of an open-connection table](review_open_connection_table.md) — read each class against the stored human-placement run (rows + router logs) before calling it a cause; threshold margins; class order hides budget-bound rows
-- [PLAN after a gate pass with no known cause](plan_after_gate_pass_no_cause.md) — jq reads of the stored run first; builder [measure] with log-backed columns and fixed cluster names; grid A/A ids (34 min per grid run)
-- [REVIEW of a gate run and a search table](review_gate_run_and_search_table.md) — the search's own value against the scorer column per changed board; place-v1 recount jq; a search candidate's own gate run: comparisons A and B
-- [PLAN: builder table and Referee run both route](plan_two_foreground_routing_steps.md) — both in the foreground of one cycle (steps are sequential); size calls from the script's sh() limits; step ends at 90 min
-- [REVIEW of a table run cut at the step's end](review_cut_background_table.md) — "foreground, each call under 10 min" must hold one board's worst case (sum the stages), else run_in_background dies with the session
-- [PLAN after a missing REVIEW; scorer interface](plan_after_missing_review_and_scorer_interface.md) — run ended before the REVIEW: PLAN reads both handoffs and answers "open for the lead" points by bd note
-- [PLAN: human commit unblocks a bead; tail rewrite](plan_unblock_and_tail_rewrite.md) — git show --stat the session-start HEAD; script + gpu-run launch = 2 steps (exit 75); time cut: rg the candidate's stop margin + a "5 longest" list
-- [REVIEW of a reading whose rule selected nothing](review_reading_with_empty_rule.md) — run the selecting jq at the PLAN (budget-bound = the router's stop at 275 s, not 300)
-- [Release accepted, VERSION bumped past the default](release_accept_version_bump.md) — dashboard writes the highest eN a request names: compare with the default, ask the letter
-- [REVIEW of a noise-floor step](review_noise_floor_step.md) — sort the noise file's per-board load1 by start time before accepting "no run dropped for load"; uptime + tail -4 load.tsv before writing STATUS
-- [REVIEW of a release request](review_release_request.md) — my facts in a marked lead note at the request's end; what each letter costs; load burst seen from the REVIEW; two models under one router commit
-- [Wait PLAN: builder measurement from the biggest filter](wait_plan_builder_measure.md) — split the manifest's largest filter from runs/builder/pl rows (jq -s group_by(.board) | map(add))
-- [REVIEW of a launch step](review_launch_step.md) — read a file's first data line before writing which run it covers (load.tsv began 13:06:53, not 13:01); one-board check on a complete board exercises state 0 only
-- [PLAN at a job's exit code](plan_at_job_exit.md) — next job's launch step first, no-routing steps beside it; keep one no-routing bead ready; manifest .filter_counts answers "replacements?"; load from runs/state/load.tsv
-- [REVIEW of two measurement steps](review_two_measurement_steps.md) — methods.md Notes anchor by rg -o, not Read (one note = 9k chars); an implementer's own reading goes to the human beside mine; equal counts are not equal sets
-- [Place run: errors before routing](place_run_input_errors.md) — p0_drc.json beside routed_drc.json answers "in the input?" with one jq; the manifest's input_errors filter is the pool screen, not the placed board
-- [REVIEW of a wrapper table and place rows](review_wrapper_and_place_rows.md) — 0-byte log mtime = run start; control failing at state 0: read both stored runs; place rows.jsonl field names; STATUS line swap without `{ }`
-- [REVIEW ledger surgery](review_ledger_surgery.md) — cut long STATUS / ledger rows by byte offset + head/tail + cp (Edits first); live A/A job as lead: heartbeat, worktree rows, no ps, no taskset
-- [Freeze and line opening](freeze_and_line_opening.md) — champions.json changes with the new release's bar, not at the answer step; a bead that launches a long job defers itself
-- [Wait-cycle tasks](wait_cycle_tasks.md) — open a deferred bead's notes before naming it; DRC-only work into the wait; driver blind to a run = [human] line; bare "accepted" on an options RFC changes nothing
-- [Hidden-test planning](hidden_test_planning.md) — sides = committed spec@commit; launch step 45 calls; the lead cannot poll; an answer read inside another bead is only a note: its index-line section
-- [Verdict REVIEW recipe](verdict_review_recipe.md) — rows are results.jsonl; jq forms that pass; DRC witness; title-claim read; W at a gain; pb used before promote
-- [Gap between verdict jobs](gap_between_verdict_jobs.md) — the PLAN that sees job 1's exit code can open one foreground routing step for the builder before the re-run launch
-- [Load beside a verdict job](load_beside_verdict_job.md) — two uptime readings bound the window; rule out job, hook, builder; report lines before rows are read
-- [Planning rules](planning_rules.md) — the long list of PLAN and spec rules (turn counts, gates, prereg beads, wait cycles, fix steps, registration rules, schema tests); read its last section before writing a spec
-- [Env facts for planning](env_facts_for_planning.md) — gpu-run, bd, jq, zsh and Bash limits, stored-row paths, cycle step order, what the guard blocks; read its last section before a command form I have not used this session
+- [REVIEW of a routed trial with a reach count](review_routed_trial_and_reach_count.md) — recount the reach by the value the mechanism uses
+- [PLAN: routed trial of a handoff reading](plan_routed_trial_for_handoff_reading.md) — rg the router for the function that already writes the value
+- [PLAN: best near the suite's ceiling, leftover boards without a cause](plan_best_near_suite_ceiling.md) — router.log under the human placement beside the
+- [PLAN: registration of a search candidate + its Referee run](plan_registration_of_search_candidate.md) — builder's whole-suite run at the Referee's jobs
+- [REVIEW of a default-restoring fix, a search table and a scorer measurement](review_fix_step_and_scorer_measurement.md) — own repro run on every board
+- [PLAN: a stopped step whose cause is a default that no longer reproduces](plan_stopped_step_default_fix.md) — fix = item 0 of the same bead, bounded tries
+- [REVIEW: default-off flags on a registered component; a new floor](review_default_off_flags_and_new_floor.md) — "default off" is checked by me
+- [PLAN: name what the scorer deletes on a stored board](plan_scorer_deleted_item_kind.md) — python -m eval.metrics on a copy gives error_types
+- [REVIEW of a failed registration rule](review_failed_registration_rule.md) — each losing board's router record against the row's scorer-side deleted count
+- [PLAN: method step from a diagnosis table, cause not named](plan_method_step_after_diagnosis.md) — bd search the board + ls scripts first
+- [REVIEW of an open-connection table](review_open_connection_table.md) — read each class against the stored human-placement run (rows + router logs) before
+- [PLAN after a gate pass with no known cause](plan_after_gate_pass_no_cause.md) — jq reads of the stored run first; builder [measure] with log-backed
+- [REVIEW of a gate run and a search table](review_gate_run_and_search_table.md) — the search's own value against the scorer column per changed board
+- [PLAN: builder table and Referee run both route](plan_two_foreground_routing_steps.md) — both in the foreground of one cycle (steps are sequential)
+- [REVIEW of a table run cut at the step's end](review_cut_background_table.md) — "foreground, each call under 10 min" must hold one board's worst case
+- [PLAN after a missing REVIEW; scorer interface](plan_after_missing_review_and_scorer_interface.md) — run ended before the REVIEW: PLAN reads both handoffs
+- [PLAN: human commit unblocks a bead; tail rewrite](plan_unblock_and_tail_rewrite.md) — git show --stat the session-start HEAD
+- [REVIEW of a reading whose rule selected nothing](review_reading_with_empty_rule.md) — run the selecting jq at the PLAN
+- [Release accepted, VERSION bumped past the default](release_accept_version_bump.md) — dashboard writes the highest eN a request names
+- [REVIEW of a noise-floor step](review_noise_floor_step.md) — sort the noise file's per-board load1 by start time before accepting "no run dropped for
+- [REVIEW of a release request](review_release_request.md) — my facts in a marked lead note at the request's end; what each letter costs
+- [Wait PLAN: builder measurement from the biggest filter](wait_plan_builder_measure.md) — split the manifest's largest filter from runs/builder/pl rows
+- [REVIEW of a launch step](review_launch_step.md) — read a file's first data line before writing which run it covers (load.tsv began 13:06:53, not 13:01)
+- [PLAN at a job's exit code](plan_at_job_exit.md) — next job's launch step first, no-routing steps beside it; keep one no-routing bead ready
+- [REVIEW of two measurement steps](review_two_measurement_steps.md) — methods.md Notes anchor by rg -o, not Read (one note = 9k chars)
+- [Place run: errors before routing](place_run_input_errors.md) — p0_drc.json beside routed_drc.json answers "in the input?" with one jq
+- [REVIEW of a wrapper table and place rows](review_wrapper_and_place_rows.md) — 0-byte log mtime = run start; control failing at state 0
+- [REVIEW ledger surgery](review_ledger_surgery.md) — cut long STATUS / ledger rows by byte offset + head/tail + cp (Edits first); live A/A job as lead
+- [Freeze and line opening](freeze_and_line_opening.md) — champions.json changes with the new release's bar, not at the answer step
+- [Wait-cycle tasks](wait_cycle_tasks.md) — open a deferred bead's notes before naming it; DRC-only work into the wait; driver blind to a run = [human] line
+- [Hidden-test planning](hidden_test_planning.md) — sides = committed spec@commit; launch step 45 calls; the lead cannot poll
+- [Verdict REVIEW recipe](verdict_review_recipe.md) — rows are results.jsonl; jq forms that pass; DRC witness; title-claim read; W at a gain
+- [Gap between verdict jobs](gap_between_verdict_jobs.md) — the PLAN that sees job 1's exit code can open one foreground routing step for the builder before
+- [Load beside a verdict job](load_beside_verdict_job.md) — two uptime readings bound the window; rule out job, hook, builder
+- [Planning rules](planning_rules.md) — the long list of PLAN and spec rules
+- [Env facts for planning](env_facts_for_planning.md) — gpu-run, bd, jq, zsh and Bash limits, stored-row paths, cycle step order, what the guard blocks
