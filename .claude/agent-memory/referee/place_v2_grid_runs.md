@@ -16,6 +16,17 @@ take one step each. Run 2 `...-aa2` has ONE wave (4 rows) and it is LOADED, so b
 the floor or the bar: the lead decides between finishing it as informational plus a 4th run, or a new id
 (`...-aa2b`, my pick). Read the PLAN and the bead's last notes before any wave; start neither on my own.
 
+**State after step 2 (2026-10-12 02:24):** the lead answered (b): aa2 stays at 4 rows (informational, in no floor
+and no bar) and run 2 = `grid-place-v2-e7-aa2b`, DONE: 35 rows, mean T2 .597604, clean 2 of 35, the same 10 no-fit
+boards and the same 5 cap boards as run 1, no LOADED or marked wave (loads under 3.2), 38.2 min. Report
+scoreboard/reports/2026-10-12-place-v2-grid-run2.json and .md; it names aa2 as set aside (tool: ASIDE, set_aside,
+with_aside, used for N >= 2 so run 1's report still equals its rebuild). Runs 1 and 2 side by side
+(runs/referee/place-v2-grid/diff_runs.py N M): T2 differs on 11 of 25 routed boards, largest .0321, 1 clean flip
+(bypass_crossmix). LEFT: run 3 = `grid-place-v2-e7-aa3` (step 3), which closes the bead with the ids aa1, aa2b, aa3.
+The lead's stop rules for runs 2 and 3: a LOADED wave stops the run at that wave (report "not entered", next id
+aa2c / aa3b); 3 recorder refusals (exit 3) in a row end the step; no sleep loops. A new run id must be added to
+rec.py's RUNS and to plan.json's runs (check compares them), and a set-aside run to the report tool's ASIDE.
+
 **The slip to avoid:** I started aa2's wave 1 although `pre` printed a 1-minute load of 45.69 (all 32 CPUs busy),
 because the recorder only marked waves above 6. A reading before a wave that is above the LOADED limit spoils the
 run before it starts. rec.py `pre` now exits 3 there (4th word `go` overrides): on exit 3 wait and read again in a
@@ -38,6 +49,9 @@ on it before the floor and the bar exist.
 
 Lessons:
 - `uv run python -c "..."` inside a compound call is refused ("requires approval"): put every check in a file.
+- A `bd update --append-notes ... &&` in front of the wave chain makes the whole call refused: the bead note goes in
+  its own call, the wave call is exactly pre && place_suite > file 2>&1 && post.
+- A whole run step took 25 calls and 41 min (02:24 from a 01:43 start): the report, note and handoff fit after it.
 - place_suite's stdout prints the wave's mean T2: send it to a file, so no tier is read before the run ended.
 - `tiers.flags` = the FAILED TIERS of the row (P0, T0, T1...), not a DRC cap flag; the cap is
   `tiers.detail.capped_types`. My first report named 32 "cap" rows from the wrong field; the true count was 5.

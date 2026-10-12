@@ -24,6 +24,37 @@ FIRST = ("ONE RUN, NO FLOOR AND NO BAR YET: grid packing on place-v2 (35 boards)
          "suite's noise floor and grid bar will be made from; no verdict, nothing published, nothing promoted.")
 
 
+# Runs of this bead that are set aside. From run 2's report on, each is named in the report with what the disk shows
+# of it (run 1's report was written before any run was set aside and keeps its fields).
+ASIDE = {"grid-place-v2-e7-aa2": "the lead's answer (b) on the bead, PLAN c20261012-012935: its wave 1 was LOADED, it "
+                                 "stays at its rows, and run 2 is grid-place-v2-e7-aa2b"}
+
+
+def set_aside(loads: list, root: Path) -> list:
+    """What the disk shows of each set-aside run (ASIDE): its row count and its load record. Reads no tier."""
+    out = []
+    for rid, why in ASIDE.items():
+        p = root / "runs/eval" / rid / SUITE / "rows.jsonl"
+        tm = times(loads, rid)
+        out.append({"run_id": rid, "status": "informational: in no floor and no bar", "why": why,
+                    "rows": len([x for x in p.read_text().splitlines() if x.strip()]) if p.exists() else 0,
+                    "waves": sorted(tm["wave_min"]), "loaded_above": tm["loaded_above"],
+                    "loaded_waves": tm["loaded_waves"], "pre_load1": tm["pre_load1"],
+                    "post_load1": tm["post_load1"], "tsv_samples": tm["tsv_samples"]})
+    return out
+
+
+def with_aside(rep: dict, aside: list) -> dict:
+    """The report plus the set-aside runs (before the rows) and two closing checks on them."""
+    checks = {**rep["checks"],
+              "this_run_is_not_set_aside": rep["run_id"] not in [a["run_id"] for a in aside],
+              "a_set_aside_run_shows_why_on_disk": all(a["loaded_waves"] or a["rows"] < rep["n"] for a in aside)}
+    out = {k: v for k, v in rep.items() if k != "rows"}
+    out.update({"set_aside_runs": aside, "checks": checks,
+                "checks_failed": [k for k, v in checks.items() if not v], "rows": rep["rows"]})
+    return out
+
+
 def finished(rows: list, summary: dict | None, ids: list) -> list:
     """Why the run is not finished ([] = finished). Reads no tier."""
     why = []
@@ -192,6 +223,9 @@ def markdown(rep: dict) -> str:
          f"- Closing checks failed: {rep['checks_failed'] or 'none'} ({len(rep['checks'])} checks)."]
     for k, v in rep["named_rows"].items():
         L.append(f"- {k}: {len(v)}" + (": " + ", ".join(v) if v else ""))
+    for a in rep.get("set_aside_runs") or []:
+        L.append(f"- Set aside: {a['run_id']} ({a['rows']} rows; LOADED waves {a['loaded_waves'] or 'none'}; load "
+                 f"before each wave {a['pre_load1']}): {a['status']}. Why: {a['why']}.")
     L += ["", "| board | wave | P0 | T0 | T1 | T2 | T3 | clean | seconds |", "|---|---|---|---|---|---|---|---|---|"]
     for r in rep["rows"]:
         L.append(f"| {r['board']} | {r['wave']} | {'ok' if r['P0'] else 'FAIL'} | {'ok' if r['T0'] else 'FAIL'} | "
@@ -216,7 +250,9 @@ def main(argv: list) -> int:
     rep = build(run_id, n, rows, summary, json.loads((run / "meta.json").read_text()),
                 json.loads((run / "tree_record.json").read_text()), loads, ids, hashlib.sha256(man).hexdigest(),
                 read_tsv(ROOT / "runs/state/load.tsv"))
-    base = ROOT / "scoreboard/reports" / f"{rep['wall']['last_post'][:10]}-place-v2-grid-run{n}"
+    if n >= 2:
+        rep = with_aside(rep, set_aside(loads, ROOT))
+    base =ROOT / "scoreboard/reports" / f"{rep['wall']['last_post'][:10]}-place-v2-grid-run{n}"
     text = json.dumps(rep, indent=1) + "\n"
     if check:
         same = base.with_suffix(".json").exists() and base.with_suffix(".json").read_text() == text
