@@ -45,7 +45,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="7.12"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="7.13"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -3257,8 +3257,9 @@ cmd_dash() {   # pcb dash [start|stop|url]
 # ------------------------------------------------------------------ GitHub (7.12): the repository, kept up to date
 # pcb github setup <owner/repo> makes a key that works for that one repository only (a "deploy key": add it on GitHub
 # with write access); after that the self-check pushes every 15 minutes or so when something changed: the agents'
-# history as it is, plus one commit on top with README.md and docs/strategy-tree.svg written from the dashboard's data
-# (the latest results). That top commit is rebuilt at every push (a force push): the repository itself never gets it.
+# history in two forms: main, one commit per finished cycle with what it did in plain words (the README with the
+# latest results and the strategy tree on top), and full-history, every commit as the agents made it; plus a tag for
+# each version that made its approach better. Those extra commits exist on GitHub only: the repository never gets them.
 GH_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/pcb/github"
 GH_HOSTKEY="github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"   # GitHub's, published
 gh_repo() { cat "$GH_DIR/repo" 2> /dev/null; }
@@ -3270,7 +3271,7 @@ gh_state() {   # gh_state key value ...: $STATE/github.json, which the dashboard
   [[ -s "$f" ]] || echo '{}' > "$f"
   while (( $# >= 2 )); do a+=(--arg "$1" "$2"); shift 2; done
   jq "${a[@]}" '. + ($ARGS.named | with_entries(if .key == "ok" then .value |= (. == "true")
-    elif (.key | IN("pushed", "tried", "commits")) then .value |= (tonumber? // 0) else . end))' "$f" > "$f.new" 2> /dev/null && mv -f "$f.new" "$f"
+    elif (.key | IN("pushed", "tried", "commits", "cycles")) then .value |= (tonumber? // 0) else . end))' "$f" > "$f.new" 2> /dev/null && mv -f "$f.new" "$f"
 }
 gh_export() {   # gh_export <dir>: README.md and docs/strategy-tree.svg from the dashboard's data (no model is called);
                 # this pcb's own dashboard code, next to the dashboard's files (whatever version the running one is)
@@ -3281,16 +3282,6 @@ gh_export() {   # gh_export <dir>: README.md and docs/strategy-tree.svg from the
   fi
   PCB_REPO="$ROOT" PCB_STATE="$STATE" timeout 120 python3 "$dir/export.py" --export-readme "$1" > "$1.log" 2>&1
 }
-gh_commit() {   # gh_commit <tmpdir>: HEAD plus README.md and docs/strategy-tree.svg, as a commit; only objects are written
-  local t="$1" b1 b2 tree
-  gh_export "$t/out" || { tail -n 3 "$t/out.log" >&2; return 1; }
-  b1="$(g hash-object -w "$t/out/README.md")" && b2="$(g hash-object -w "$t/out/docs/strategy-tree.svg")" || return 1
-  GIT_INDEX_FILE="$t/index" g read-tree HEAD || return 1
-  GIT_INDEX_FILE="$t/index" g update-index --add --cacheinfo "100644,$b1,README.md" --cacheinfo "100644,$b2,docs/strategy-tree.svg" || return 1
-  tree="$(GIT_INDEX_FILE="$t/index" g write-tree)" || return 1
-  GIT_AUTHOR_NAME=pcb GIT_AUTHOR_EMAIL=pcb@localhost GIT_COMMITTER_NAME=pcb GIT_COMMITTER_EMAIL=pcb@localhost \
-    g commit-tree "$tree" -p HEAD -m "README: the latest results and the strategy tree (written by pcb for GitHub)"
-}
 gh_checks() {   # what GitHub would refuse, or what shouldn't leave the PC: files of 95 MB or more, keys and tokens
   local big hits
   big="$(g rev-list --objects --all 2> /dev/null | g cat-file --batch-check='%(objecttype) %(objectsize) %(rest)' 2> /dev/null \
@@ -3300,24 +3291,31 @@ gh_checks() {   # what GitHub would refuse, or what shouldn't leave the PC: file
   [[ -n "$hits" ]] && { printf 'what looks like a key or token, in: %s\n' "$(tr '\n' ' ' <<< "${hits//HEAD:/}")"; return 1; }
   return 0
 }
-gh_push() {   # gh_push [force]: push if something changed (or force); 0 = pushed or nothing to do
+gh_push() {   # gh_push [force]: push if something changed (or force); 0 = pushed or nothing to do. GitHub gets main
+              # (one commit per finished cycle, in plain words, then the README), full-history (every commit as it is)
+              # and a tag for each version that made its approach better
   [[ -s "$GH_DIR/repo" && -s "$GH_DIR/id_ed25519" && ! -f "$GH_DIR/off" ]] || return 0
   [[ -d "$ROOT/.git" ]] || return 0
-  local head t c out why sum last
-  head="$(g rev-parse HEAD 2> /dev/null)" || return 1
+  local t out why sig last main hist name sha; local -a specs=()
   t="$(mktemp -d)" || return 1
-  if ! c="$(gh_commit "$t" 2> "$t/err")"; then
-    gh_state ok false error "couldn't write the README: $(tail -n 2 "$t/err" "$t/out.log" 2> /dev/null | tr '\n' ' ' | cut -c1-200)" tried "$(date +%s)"
+  if ! gh_export "$t/out" || [[ ! -s "$t/out/push.json" ]]; then
+    gh_state ok false error "couldn't write the README and the history: $(tail -n 2 "$t/out.log" 2> /dev/null | tr '\n' ' ' | cut -c1-200)" tried "$(date +%s)"
     rm -rf "$t"; return 1
   fi
-  sum="$(cat "$t/out/README.md" "$t/out/docs/strategy-tree.svg" | sed 's/^> Results as of .*$//' | sha1sum | cut -c1-16)"
+  main="$(jq -r '.main // ""' "$t/out/push.json")"; hist="$(jq -r '.history // ""' "$t/out/push.json")"; sig="$(jq -r '.sig // ""' "$t/out/push.json")"
+  [[ "$main" =~ ^[0-9a-f]{40}$ && "$hist" =~ ^[0-9a-f]{40}$ ]] || { gh_state ok false error "the export gave no commits" tried "$(date +%s)"; rm -rf "$t"; return 1; }
   last="$(jq -r '"\(.head // "")|\(.readme // "")|\(.ok // false)"' "$STATE/github.json" 2> /dev/null)"
-  if [[ "${1:-}" != force && "$last" == "$head|$sum|true" ]]; then rm -rf "$t"; return 0; fi   # nothing new
+  if [[ "${1:-}" != force && "$last" == "$hist|$sig|true" ]]; then rm -rf "$t"; return 0; fi   # nothing new
   if ! why="$(gh_checks)"; then
     gh_state ok false error "not pushed: $why" tried "$(date +%s)"; rm -rf "$t"; return 1
   fi
-  if out="$(GIT_SSH_COMMAND="$(gh_ssh)" timeout 1800 git -C "$ROOT" push --force "$(gh_url)" "$c:refs/heads/main" 2>&1)"; then
-    gh_state ok true error "" pushed "$(date +%s)" tried "$(date +%s)" head "$head" readme "$sum" commits "$(g rev-list --count HEAD)"
+  specs=("$main:refs/heads/main" "$hist:refs/heads/full-history")
+  while IFS=$'\t' read -r name sha; do
+    [[ "$name" =~ ^[a-z0-9][a-z0-9-]*$ && "$sha" =~ ^[0-9a-f]{40}$ ]] && specs+=("$sha:refs/tags/$name")
+  done < <(jq -r '.tags // {} | to_entries[] | "\(.key)\t\(.value)"' "$t/out/push.json")
+  if out="$(GIT_SSH_COMMAND="$(gh_ssh)" timeout 1800 git -C "$ROOT" push --force "$(gh_url)" "${specs[@]}" 2>&1)"; then
+    gh_state ok true error "" pushed "$(date +%s)" tried "$(date +%s)" head "$hist" readme "$sig" commits "$(g rev-list --count HEAD)" \
+      cycles "$(jq -r '.cycles // 0' "$t/out/push.json")"
     rm -rf "$t"; return 0
   fi
   case "$out" in
@@ -9237,7 +9235,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "7.12"
+REV = "7.13"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -11069,9 +11067,16 @@ def history():
     for i in incidents:
         inc_by_cycle[str(i.get("cycle"))] = inc_by_cycle.get(str(i.get("cycle")), 0) + 1
     recent = order[-40:]
+    steps_of = cycle_steps()
+    live_c = order[-1] if order else None
+    digests = {}
+    for c in recent:   # a cycle still running gets its summary once it ends
+        st = steps_of.get(c) or []
+        if c != live_c or any(s[0] == "lead:REVIEW" for s in st):
+            digests[c] = cycle_digest(c, st, prio=8)
     return {
-        "cycles": [{"cycle": c, "steps": cycles[c], "verdict": verdicts.get(c), "incidents": inc_by_cycle.get(c, 0)}
-                   for c in reversed(recent)],
+        "cycles": [{"cycle": c, "steps": cycles[c], "verdict": verdicts.get(c), "incidents": inc_by_cycle.get(c, 0),
+                    "digest": digests.get(c)} for c in reversed(recent)],
         "usage": [{"day": d, "roles": usage[d]} for d in sorted(usage)[-14:]],
         "per_day": per_day,
         "pc_utc_offset": pc_utc_offset(),
@@ -13016,6 +13021,11 @@ PLAIN_KINDS = {
               "most 110 characters)", {"title": 80, "why": 170, "items": [120]}),
     "summary": ("what an agent reported when it finished a step", "\"plain\" (2 to 4 short sentences, at most 450 "
                 "characters: what it did and found, and what it means for the project)", {"plain": 480}),
+    "cycle": ("one whole cycle of the agents' work: each step's own report, the Referee's reports written meanwhile, and "
+              "what the owner did", "\"title\" (the cycle's main outcome in plain words, at most 70 characters, like "
+              "\"Placer v4 beats grid packing on the new test set\" or \"Re-measured the router; nothing new scored\"), "
+              "\"bullets\" (2 to 5 short plain sentences, each at most 110 characters: what was built, what was measured "
+              "with its numbers, what was decided, and what the owner did, if anything)", {"title": 80, "bullets": [120]}),
 }
 PLAIN_INTRO = """PCB-DASH-PLAIN
 You write the plain-English labels of a dashboard that shows an autonomous AI research run to its owner. The owner
@@ -13262,10 +13272,13 @@ class Plainer:
                 self.suspect.discard(k)
                 out = {}
                 for f, n in limits.items():
-                    if isinstance(n, list):   # a list of plain lines, one per input line
-                        want = q["input"].get(f) if isinstance(q["input"].get(f), list) else []
+                    if isinstance(n, list):   # a list of plain lines: one per input line when the input has that list
+                        want = q["input"].get(f)
                         got = v.get(f) if isinstance(v.get(f), list) else []
-                        out[f] = [clip(x, n[0]) for x in got] if len(got) == len(want) else []
+                        if isinstance(want, list):
+                            out[f] = [clip(x, n[0]) for x in got] if len(got) == len(want) else []
+                        else:
+                            out[f] = [clip(x, n[0]) for x in got if clip(x, n[0])][:6]
                         continue
                     out[f] = clip(v.get(f), n)
                 if "area" in out and out["area"] not in lines:
@@ -14572,7 +14585,7 @@ def tree_layout(base, inp):
         return (1, r["when"], ts, r["v"])
     rows.sort(key=order_key, reverse=True)
     for r in rows:
-        r.pop("_ts", None)
+        r["ts"] = r.pop("_ts", None)
     return {"lanes": lanes, "rows": rows, "start": base.get("start") or None}
 
 
@@ -14800,9 +14813,22 @@ pcb stop               # stop after the current step
 pcb github push        # update this GitHub copy now (it also happens on its own)
 ```
 
+## Reading the history
+
+The agents commit every step of every cycle, dozens of commits a day. So that the history reads well, GitHub gets it in
+two forms:
+
+- **`main`**: one commit per finished cycle, titled with what the cycle achieved and with a few plain bullet points
+  (what was built, measured and decided, and what you did). Each commit holds the repository exactly as that cycle
+  left it.
+- **`full-history`**: every commit the agents made, as they made it. The Referee's reports and the ledger point at
+  these commits.
+- **Tags** mark each version that made its approach better (`router-v21`, `placer-v4`, ...), on the cycle that
+  scored it.
+
 ---
-This README and `docs/strategy-tree.svg` are written by `pcb` from the dashboard's data each time the PC updates
-GitHub. The agents' own history is the commit below the top one.
+This README, `docs/strategy-tree.svg` and `main`'s plain history are written by `pcb` from the dashboard's data each
+time the PC updates GitHub.
 """
 
 
@@ -14844,11 +14870,173 @@ def export_readme(out_dir):
     ov = last["v"] if last else None
     out = Path(out_dir)
     (out / "docs").mkdir(parents=True, exist_ok=True)
-    (out / "README.md").write_text(readme_text(tv, ov))
-    (out / "docs/strategy-tree.svg").write_text(tree_svg(tv))
-    best = {l["tag"]: l["best_txt"] for l in tv.get("lanes") or [] if l["count"]}
-    print(json.dumps({"ok": True, "rows": len(tv.get("rows") or []), "best": best}))
+    readme, svg = readme_text(tv, ov), tree_svg(tv)
+    (out / "README.md").write_text(readme)
+    (out / "docs/strategy-tree.svg").write_text(svg)
+    hist = github_history(tv, out)
+    main_sha = readme_commit(hist["tip"], out)
+    sig = hashlib.sha1((re.sub(r"(?m)^> Results as of .*$", "", readme) + svg + str(hist["tip"])
+                        + json.dumps(hist["tags"], sort_keys=True)).encode()).hexdigest()[:16]
+    plan = {"main": main_sha, "history": sh(["git", "rev-parse", "HEAD"]).strip(), "tags": hist["tags"], "cycles": hist["cycles"],
+            "digests": hist["digests"], "sig": sig}
+    (out / "push.json").write_text(json.dumps(plan))
+    print(json.dumps({"ok": True, "rows": len(tv.get("rows") or []), "cycles": hist["cycles"], "digests": hist["digests"],
+                      "tags": sorted(hist["tags"])}))
     return 0
+
+
+CYCLE_RX = re.compile(r"^\[(\d{8}-\d{6}(?:-c\d+)?)\]\[([^\]]+)\]")
+
+
+def cycle_steps():
+    """Every cycle's steps from registry/tokens.jsonl, in order: {cycle id: [(step, role, summary, end time)]}."""
+    out = {}
+    for r in jsonl(ROOT / "registry/tokens.jsonl"):
+        if r.get("dry_run"):
+            continue
+        c = str(r.get("cycle") or "")
+        if c:
+            out.setdefault(c, []).append((sval(r.get("step"), 40) or "?", sval(r.get("role"), 40) or "?",
+                                          short(r.get("summary"), 700), ts_of(r.get("ts")) or 0))
+    return out
+
+
+def cycle_digest(cycle, steps, owner=(), results=(), queue=True, prio=8):
+    """A cycle in plain words ({"title", "bullets"}) from its steps' own reports: the Plainer's (written once; a
+    finished cycle doesn't change), or None while it is being written."""
+    if not steps:
+        return None
+    body = "\n".join(f"{s[0]}: {s[2]}" for s in steps)
+    key = "cycle:" + cycle + ":" + hashlib.sha1(body.encode("utf-8", "replace")).hexdigest()[:10]
+    if not queue:
+        return PLAIN.peek(key)
+    inp = {"when": cycle_when(cycle),
+           "steps": [f"{STEP_NAME_PLAIN.get(s[0], s[0])}: {short(s[2], 600)}" for s in steps][:8],
+           "referee reports written meanwhile": list(results)[:8], "what the owner did": list(owner)[:6]}
+    return PLAIN.get(key, "cycle", inp, prio=prio)
+
+
+STEP_NAME_PLAIN = {"lead:PLAN": "The Lead planned", "builder": "The Builder worked", "referee": "The Referee measured",
+                   "lead:REVIEW": "The Lead reviewed", "supervisor": "The Supervisor stepped in", "logbook": "Logbook"}
+
+
+def cycle_when(cycle):
+    m = re.match(r"(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})", cycle or "")
+    return f"{m.group(1)}-{m.group(2)}-{m.group(3)} {m.group(4)}:{m.group(5)}" if m else (cycle or "")
+
+
+def digest_fallback(steps):
+    """Without the plain summary: the Lead's review (or the last step's report) as the title, each step's first sentence."""
+    rev = next((s for s in reversed(steps) if s[0] == "lead:REVIEW" and s[2]), None) or next((s for s in reversed(steps) if s[2]), None)
+    first = lambda t: re.split(r"(?<=[.;])\s", re.sub(r"^\s*(?:REVIEW|PLAN)\s+c?\d{8}-\d{6}\S*:?\s*", "", t or ""), 1)[0]  # noqa: E731
+    return {"title": clip(first(rev[2]) if rev else "A cycle", 72),
+            "bullets": [clip(f"{STEP_NAME_PLAIN.get(s[0], s[0])}: {first(s[2])}", 140) for s in steps if s[2] and s[0] != "logbook"][:5]}
+
+
+def github_history(tv, out):
+    """GitHub's readable history: one commit per finished cycle (its tree = the repository as that cycle left it; its
+    message = the cycle in plain words), on top of the setup; every commit the agents made stays on full-history.
+    The commits are deterministic (same tree, parent, message and time give the same commit), so a push only adds
+    the new cycles, and a summary written later replaces its cycle's message. Only objects are written."""
+    log = sh(["git", "log", "--reverse", "--first-parent", "--format=%H%x09%ct%x09%T%x09%s", "HEAD"], timeout=180)
+    groups, pending = [], []
+    for line in log.splitlines():
+        parts = line.split("\t", 3)
+        if len(parts) < 4:
+            continue
+        c = {"sha": parts[0], "ct": int(parts[1] or 0), "tree": parts[2], "subj": parts[3]}
+        m = CYCLE_RX.match(c["subj"])
+        if not m:
+            pending.append(c)
+            continue
+        c["step"] = m.group(2)
+        if groups and groups[-1]["cycle"] == m.group(1) and not pending:
+            groups[-1]["commits"].append(c)
+        elif groups and groups[-1]["cycle"] == m.group(1):
+            groups[-1]["commits"] += pending + [c]
+            pending = []
+        else:
+            if pending and not groups:
+                groups.append({"cycle": None, "commits": pending})
+                pending = []
+            groups.append({"cycle": m.group(1), "commits": pending + [c]})
+            pending = []
+    if not groups and pending:
+        groups.append({"cycle": None, "commits": pending})
+    done = [g for i, g in enumerate(groups) if i < len(groups) - 1 or any(c.get("step") == "logbook" for c in g["commits"])
+            or g["cycle"] is None]
+    steps_of = cycle_steps()
+    titles = report_titles(400)
+    cache_f = STATE / "github-history.json"
+    try:
+        cache = json.loads(read(cache_f) or "{}")
+    except ValueError:
+        cache = {}
+    cache = cache if isinstance(cache, dict) else {}
+    new_cache, parent, chain, n_digest = {}, None, [], 0
+    for g in done:
+        cs, last = g["commits"], g["commits"][-1]
+        if g["cycle"] is None:
+            title = "The sandbox is set up"
+            bullets = [clip(re.sub(r"^human:\s*", "You: ", c["subj"]), 140) for c in cs][-5:]
+        else:
+            steps = steps_of.get(g["cycle"]) or []
+            t0, t1 = cs[0]["ct"] - 60, last["ct"] + 60
+            owner = [clip(c["subj"][len("human: "):], 160) for c in cs if c["subj"].startswith("human:")]
+            res = [clip(t["title"], 200) for t in titles if t0 <= t["mtime"] <= t1]
+            d = cycle_digest(g["cycle"], steps, owner, res, queue=False) if steps else None
+            n_digest += bool(d)
+            d = d or digest_fallback(steps) or {}
+            title = d.get("title") or clip(re.sub(CYCLE_RX, "", last["subj"]).strip(), 72) or "A cycle"
+            bullets = list(d.get("bullets") or [])
+            if owner and not any("owner" in b.lower() or b.lower().startswith("you") for b in bullets):
+                bullets.append(clip("You: " + "; ".join(owner), 160))
+        when = cycle_when(g["cycle"]) if g["cycle"] else datetime.fromtimestamp(last["ct"]).strftime("%Y-%m-%d %H:%M")
+        msg = (clip(title, 72) + "\n\n" + "".join(f"- {b}\n" for b in bullets if b) + "\n"
+               + (f"Cycle {when}: " if g["cycle"] else "") + f"{len(cs)} commit{'' if len(cs) == 1 else 's'} on full-history, "
+               f"{cs[0]['sha'][:7]}..{last['sha'][:7]}\n")
+        key = hashlib.sha1(f"{parent}|{last['tree']}|{last['ct']}|{msg}".encode()).hexdigest()
+        sha = cache.get(key)
+        if not sha or not sh(["git", "cat-file", "-t", sha]).strip() == "commit":
+            env = dict(GIT_ENV, GIT_AUTHOR_NAME="pcb", GIT_AUTHOR_EMAIL="pcb@localhost", GIT_COMMITTER_NAME="pcb",
+                       GIT_COMMITTER_EMAIL="pcb@localhost", GIT_AUTHOR_DATE=f"@{last['ct']} +0000", GIT_COMMITTER_DATE=f"@{last['ct']} +0000")
+            args = ["git", "commit-tree", last["tree"]] + (["-p", parent] if parent else []) + ["-F", "-"]
+            p = subprocess.run(args, cwd=ROOT, input=msg, capture_output=True, text=True, timeout=30, env=env)
+            sha = p.stdout.strip()
+            if p.returncode or not re.fullmatch(r"[0-9a-f]{40}", sha):
+                raise RuntimeError(f"git commit-tree failed: {short(p.stderr, 200)}")
+        new_cache[key] = sha
+        parent = sha
+        chain.append({"sha": sha, "end": last["ct"], "cycle": g["cycle"]})
+    try:
+        cache_f.write_text(json.dumps(new_cache))
+    except OSError:
+        pass
+    tags = {}
+    for r in tv.get("rows") or []:   # each version that made its approach better: the cycle that scored it
+        if r["outcome"] in ("best", "kept") and r.get("ts"):
+            hit = next((c for c in chain if c["cycle"] and c["end"] >= r["ts"]), None)
+            if hit:
+                tags[re.sub(r"[^a-z0-9]+", "-", r["label"].lower()).strip("-")] = hit["sha"]
+    return {"tip": parent, "cycles": sum(1 for c in chain if c["cycle"]), "digests": n_digest, "tags": tags}
+
+
+def readme_commit(tip, out):
+    """The top commit of GitHub's main: the newest cycle's tree plus README.md and docs/strategy-tree.svg."""
+    def git(*args, inp=None, env=None):
+        p = subprocess.run(["git", *args], cwd=ROOT, input=inp, capture_output=True, text=True, timeout=60, env=env or GIT_ENV)
+        if p.returncode:
+            raise RuntimeError(f"git {args[0]} failed: {short(p.stderr, 200)}")
+        return p.stdout.strip()
+    b1 = git("hash-object", "-w", str(out / "README.md"))
+    b2 = git("hash-object", "-w", str(out / "docs/strategy-tree.svg"))
+    idx = dict(GIT_ENV, GIT_INDEX_FILE=str(out / "index"))
+    git("read-tree", tip or "HEAD", env=idx)
+    git("update-index", "--add", "--cacheinfo", f"100644,{b1},README.md", "--cacheinfo", f"100644,{b2},docs/strategy-tree.svg", env=idx)
+    tree = git("write-tree", env=idx)
+    env = dict(GIT_ENV, GIT_AUTHOR_NAME="pcb", GIT_AUTHOR_EMAIL="pcb@localhost", GIT_COMMITTER_NAME="pcb", GIT_COMMITTER_EMAIL="pcb@localhost")
+    return git("commit-tree", tree, *(["-p", tip] if tip else []), "-m",
+               "README: the latest results and the strategy tree (written by pcb for GitHub)", env=env)
 
 
 def github_status():
@@ -16100,6 +16288,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.jsend({"error": f"{type(e).__name__}: {e}"}, 500)
 
 
+def backfill_digests():
+    """Every finished cycle in plain words, for GitHub's history: the newest ones first, a few at a time."""
+    steps_of = cycle_steps()
+    order = list(steps_of)
+    for c in list(reversed(order[:-1]))[:24]:
+        cycle_digest(c, steps_of[c], prio=9)
+
+
 def warm():
     """Keep the tasks in progress and the requests fresh in the background, so a page never waits for beads; while a
     page is open, also every task of the tree. What the lead says to you is logged even with no page open (a reply
@@ -16115,7 +16311,7 @@ def warm():
         if n % 12 == 0:   # the plain explanations of what needs you get written even while no page is open
             fns.append(requests_view)
         if n % 120 == 0 and (STATE / "github.json").exists():   # GitHub shows the tree: keep it written without a page
-            fns += [safe_tree, safe_overview]
+            fns += [safe_tree, safe_overview, backfill_digests]
         n += 1
         for fn in fns:
             try:
@@ -16798,6 +16994,10 @@ tr.click:hover td { background: var(--raise); }
 .cyc > summary::-webkit-details-marker { display: none; }
 .cyc .when { font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 13.5px; }
 .cyc .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.cyc .cmid { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.cyc .ctitle { font-weight: 600; overflow-wrap: anywhere; }
+.cyc .cbul { margin: 6px 0 10px; padding-left: 18px; color: var(--ink-soft); font-size: 14px; }
+.cyc .cbul li + li { margin-top: 3px; }
 .schip { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; padding: 1px 8px; border-radius: 5px; border: 1px solid var(--hair-2); color: var(--ink-2); }
 .schip i { width: 8px; height: 8px; border-radius: 2px; }
 .schip.e { border-color: var(--crit); color: var(--ink); }
@@ -18501,9 +18701,11 @@ function renderHistory() {
     if (L && c.cycle === L.cycle) for (const p of L.pipeline.filter((x) => x.status === "running")) {
       const ch = el("span", "schip"); const sq = el("i"); sq.style.background = roleColor(p.role); ch.append(sq, stepLabel(p.step) + " · running now"); ch.style.borderColor = "var(--good)"; chips.append(ch);
     }
-    s.append(el("span", "when", cycleTime(c.cycle)), chips, el("span", "verdict", c.verdict ? "supervisor: " + c.verdict.action : c.incidents ? c.incidents + (c.incidents === 1 ? " incident" : " incidents") : ""));
+    const mid = el("div", "cmid"); if (c.digest && c.digest.title) mid.append(el("div", "ctitle", c.digest.title)); mid.append(chips);
+    s.append(el("span", "when", cycleTime(c.cycle)), mid, el("span", "verdict", c.verdict ? "supervisor: " + c.verdict.action : c.incidents ? c.incidents + (c.incidents === 1 ? " incident" : " incidents") : ""));
     d.append(s);
     const sd = el("div", "steps");
+    if (c.digest && (c.digest.bullets || []).length) { const ul = el("ul", "cbul"); for (const x of c.digest.bullets) ul.append(el("li", null, x)); sd.append(ul); }
     for (const st of c.steps) {
       const r = el("div", "cstep"), hd = el("div", "hd");
       hd.append(el("b", null, stepLabel(st.step)), el("span", "muted", `${hhmm(st.end)} · ${dur(st.end - st.start)} · ${st.turns ?? "–"} turns · ${st.files} files`));
