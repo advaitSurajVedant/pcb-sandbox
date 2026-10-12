@@ -173,3 +173,22 @@ Small: the stand-in file has 14 lines, not 13.
 Not checked by me: checks a, c and f run again (I read their records); execution of a file in the job's folder
 inside the tool's box (tried by nobody; the self-test decides at the first plumbing).
 decision: accepted by the human on 2026-10-12
+
+## Recorded (Referee, 2026-10-12 08:35 PDT, task pcb-47ma)
+
+No answer needed. The change you accepted is now written into the list of scorer releases under the name h2, so the
+hidden test of the search version can be prepared next (its own task: a rehearsal first, then the one run).
+
+- The line in eval/RELEASES: release commit d12108c234ab7455fd2557f65f2fdf1102386bcc, approved commit
+  d12108c234ab7455fd2557f65f2fdf1102386bcc (your commit that holds the accepted change and sets this request to
+  accepted; your answer letter A is commit 0a70b4f, one line in STATUS.md). eval/VERSION stays e7.
+- What I checked before writing it: the patch file has the sha256 named above and reverse-applies cleanly on the main
+  tree; d12108c changed exactly the three files under eval/ that the request names; eval/ and router/ have not changed
+  since. Every test under eval/tests passes (330), the broken-board gate flags 21 of 21 with no false positive, and
+  the scoreboard tests pass (306 passed, 2 skipped).
+- Not run again in this step: the request's checks a, c, d and f (they place and route a board). The witness that the
+  stand-in works inside the sealed box is still to come: the rehearsal of pcb-ne85 must show the stand-in's calls
+  above its failed calls.
+- One side effect, no number touched: one of my own reading tools for the first placement set refuses to run in the
+  main tree since the change, because its written rule names the files that may differ and these are not among them.
+  Its test skips. A small task of mine (pcb-vb42) rules on it; nothing waits for it today.
