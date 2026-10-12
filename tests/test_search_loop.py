@@ -44,3 +44,30 @@ def test_rip_k3_sets_per_item(monkeypatch):
     assert ["N1", "N2"] in sets and ["N1", "N2", "N4"] in sets
     assert all("N3" not in s for s in sets)  # outside the corridor
     assert [len(s) for s in sets] == sorted(len(s) for s in sets)
+
+
+def test_rule_one_skips_zone_nets_and_adds_one_net(monkeypatch):
+    val = _fixture(monkeypatch)
+    from eval import geom, metrics
+    monkeypatch.setattr(loop, "zone_nets", lambda tree, nets: {"N2"})
+    # 20 netless far items so that "a tenth of the board's copper items" is 2.4 (N2 holds 1, N4 1)
+    fill = {f"f{i}": ("", [(90, 90)]) for i in range(20)}
+    base = geom.copper(None)
+    cu = base + [dict(u=u) for u in fill]
+    pts = {c["u"]: ([(0, 0)] if c["u"] == "a" else [(1, 0), (1.5, 0)] if c["u"] == "b" else
+                    [(50, 50)] if c["u"] == "c" else [(0.5, 0.5)] if c["u"] == "d" else [(90, 90)]) for c in cu}
+    nets = {"a": "N1", "b": "N2", "c": "N3", "d": "N4", **{u: "" for u in fill}}
+    monkeypatch.setattr(geom, "copper", lambda tree: cu)
+    monkeypatch.setattr(geom, "copper_points", lambda c: pts[c["u"]])
+    monkeypatch.setattr(metrics, "item_nets", lambda tree: nets)
+    sets, left = loop.rule_one_sets(val)
+    assert ["N1", "N4"] in sets and all("N2" not in s for s in sets)
+    assert left[0]["left_out"] == {"N2": "zone"}
+    assert all("N3" not in s and len(s) <= 2 for s in sets)
+    assert sets[-1] == ["N1"]  # v1's base set last
+
+
+def test_rule_none_returns_only_empty_sets(monkeypatch):
+    val = _fixture(monkeypatch)
+    sets = loop.rip_sets(val, 1, "none")
+    assert sets and all(s == [] for s in sets)

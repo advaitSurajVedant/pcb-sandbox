@@ -171,3 +171,10 @@ lead note 4 (PLAN c20261011-141944, 2026-10-11 14:28; facts only, my default sta
   move T2 there (the 11 boards above) and joint-search's route moves would get a suite with room; a bar from grid
   packing does not show which of the two a gain comes from. Why the pin leaves these connections open is being
   measured from stored files (pcb-bouu, builder, nothing routed).
+
+lead note (PLAN c20261011-172103; the Referee's text above is unchanged): THE HUMAN'S LETTER IS B. It stands under
+the [human] line in STATUS.md, dated 2026-10-11 16:55 (commit 1bc91bb), verbatim: "B: build the second placement
+set of 36 boards beside the first; the headline stays on the first set". The status line above still says open
+because the letter was written in STATUS.md, not through the accept action. The build is ordered by a later PLAN:
+its first Referee step adds files under eval/, and no eval/ edit is made while a hidden-test job is live
+(pcb-z8hh may launch one in cycle 20261011-172103).

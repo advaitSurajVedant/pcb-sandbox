@@ -75,6 +75,7 @@ fi
 script="${script#./}"
 [[ -n "$script" && -f "$ROOT/$script" ]] || { echo "script not found (use a repo-relative path): $script" >&2; exit 64; }
 case "$script" in
+  eval/jobs/cpu_wrap.py) echo "not a job script: $script runs any command that follows it (it belongs inside a candidate's command)" >&2; exit 64 ;;
   router/*|eval/*) ;;
   *) echo "script must live under router/ or eval/: $script" >&2; exit 64 ;;
 esac

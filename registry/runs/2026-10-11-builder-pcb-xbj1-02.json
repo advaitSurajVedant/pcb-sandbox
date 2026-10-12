@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-11-builder-pcb-xbj1-02",
+  "role": "builder",
+  "task": "pcb-xbj1",
+  "hypothesis": "from the same state 0, a rip set of an open connection's own net plus ONE corridor net (no zone nets) closes connections that the route move alone does not",
+  "commit": "82cf04e + uncommitted working tree (router/search/loop.py --state0/--state0-s/--rip-rule)",
+  "config": {"router": "joint-search", "version": 1, "rip_rule": ["none", "one"], "state0": "runs/builder/js-v3/state0/<board>", "budget_s": 300, "place_moves": false},
+  "dataset": "4 dev-v2 boards: ServoPCB, deskbot_breakout, ThinkerShield, NunchukRF_V3",
+  "seeds": [0],
+  "budget": {"wall_s": 300, "gpu_h": 0},
+  "used": {"wall_s": 1130, "gpu_h": 0},
+  "outputs": ["runs/builder/js-v3/README.md", "runs/builder/js-v3/trial2.tsv", "runs/builder/js-v3/state0.tsv"],
+  "informational_metrics": {"word": "CLOSES-SMALL", "servo_open": "6 at state 0, 6 in n1 n2 o1 o2", "deskbot_open": "1 at state 0, 1 1 (n), 0 0 (o)", "thinker_open": "2 everywhere", "nunchuk_open": "5 everywhere"},
+  "status": "done"
+}
