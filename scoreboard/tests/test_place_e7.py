@@ -187,9 +187,30 @@ def test_the_placement_v4_report_records_the_hidden_tests_answer_and_only_the_an
     assert "hidden_test: not asked" not in md
 
 
-def test_the_hidden_test_note_holds_no_score():
+def test_the_joint_search_v2_report_records_the_hidden_tests_answer_and_only_the_answer():
+    """pcb-ne85: the record is the tool's three words; the count, run id, times and the answer's limits stand in the
+    note beside it."""
+    rep = json.loads((ROOT / (GJ.E7_STEM + ".json")).read_text())
+    ht = rep["hidden_test"]
+    assert ht == GJ.HIDDEN_TEST and set(ht) == {"decision", "need", "answer"}
+    assert ht == {"decision": "gate3-joint-search-v2", "need": "better", "answer": "yes"}
+    note = rep["hidden_test_note"]
+    assert note == GJ.HIDDEN_NOTE and rep["hidden_test_task"] == "pcb-ne85"
+    assert "gate3-joint-search-v2-20261012-091451" in note and "3 of 4" in note
+    # the limits the order asked for: the weak reference, the load, the human's sentence, the wait for place-v2
+    assert "8 of 34" in note and "says little about the search against the plain placer" in note
+    assert "above 2" in note and "7b180e6" in note and "waits for the search's runs on place-v2" in note
+    assert "not decided here" in rep["gate3"] and rep["champions_json"].startswith("unchanged")
+    assert rep["task"] == "pcb-cead" and rep["line_gain"]["verdict"] == "yes"   # the verdict is the first task's
+    md = (ROOT / (GJ.E7_STEM + ".md")).read_text()
+    assert md.count("hidden_test: " + json.dumps(ht) + "\n") == 1 and md.count(GJ.HIDDEN_NOTE) == 1
+    assert "Hidden test: not asked" not in md and md.count("- gate3: " + rep["gate3"]) == 1
+
+
+@pytest.mark.parametrize("mod", ["GP", "GJ"])
+def test_the_hidden_test_note_holds_no_score(mod):
     """Per-board results and means stay in the tool: the note may name counts, ids and times, never a T2 figure."""
     import re
-    note = GP.HIDDEN_NOTE
+    note = {"GP": GP, "GJ": GJ}[mod].HIDDEN_NOTE
     assert not re.search(r"\d?\.\d{3,}", note) and "mean T2 0" not in note and "mean_t2" not in note
     assert re.search(r"Boards in the verdict: \d+\.", note)
