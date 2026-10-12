@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-11-builder-uzgx-01",
+  "role": "builder",
+  "task": "pcb-uzgx",
+  "hypothesis": "(measure, no line) on the 7 BETTER pool boards the search's returned placement (side I) routes to fewer open connections than its state 0 placement (side S) in fresh routes: HOLDS on 4 or more boards",
+  "commit": "cf42285",
+  "config": {"router": "pinned (eval.e2e as scripts/pool_search.py confirm), budget_s 300, seed 0, 2 routes per side per board, 4 per wave, taskset 8-15,24-31"},
+  "dataset": "runs/builder/pool-search/table.tsv rows with set CORE and class BETTER (7 boards)",
+  "seeds": [0],
+  "budget": {"wall_s": 4500, "gpu_h": 0},
+  "used": {"wall_s": 1655, "gpu_h": 0},
+  "outputs": ["runs/builder/pool-confirm2/README.md", "runs/builder/pool-confirm2/table.tsv", "runs/builder/pool-confirm2/summary.json", "runs/builder/pool-confirm2/item0.json", "runs/builder/pool-confirm2/item0c.json", "scripts/pc2_confirm.py", "tests/test_pc2_confirm.py"],
+  "informational_metrics": {"word": "PLACEMENT-EFFECT", "n": 7, "holds": 6, "overlap": 1, "reversed": 0, "sum_dT2": 0.3563, "sum_dT2_over_35": 0.01018, "loaded_waves": 0},
+  "status": "done"
+}
