@@ -132,6 +132,49 @@ def test_set_aside_run_is_named_from_disk(tmp_path):
     assert g.set_aside(loads(), tmp_path / "none")[0]["rows"] == 0
 
 
+def test_a_run_set_aside_later_leaves_an_older_report_alone(tmp_path):
+    late = [r for r, n in g.ASIDE_FROM.items() if n > 2]
+    assert late and all(r in g.ASIDE for r in late)
+    two = [a["run_id"] for a in g.set_aside(loads(), tmp_path, 2)]
+    assert two == [a["run_id"] for a in g.set_aside(loads(), tmp_path)] and not set(late) & set(two)
+    assert [a["run_id"] for a in g.set_aside(loads(), tmp_path, 3)] == two + late
+
+
+def stopped_at_2(**kw):
+    """Two waves done, a load.tsv sample of 23.59 inside wave 2 (the recorder's line says loaded)."""
+    ls = [x for x in loads() if x["wave"] in ("1", "2")]
+    ls[3] = {**ls[3], "tsv_samples": [["2026-10-12T01:08:00", 23.59]], "loaded": True}
+    t = {"waves": {w: tree()["waves"][w] for w in ("1", "2")}}
+    a = {"rows": rows()[:8], "summary_n": 8, "tree": t, "loads": ls, "sha": SHA, **kw}
+    return g.stopped(RUN, 3, "grid-y", a["rows"], a["summary_n"], META, a["tree"], a["loads"], IDS, a["sha"])
+
+
+def test_stopped_run_is_reported_as_not_entered():
+    rep = stopped_at_2()
+    assert rep["first_line"].startswith("NOT ENTERED, INFORMATIONAL") and "grid-y" in rep["first_line"]
+    assert rep["checks_failed"] == [] and rep["mean_T2"] is None and "may_enter_floor_and_bar" not in rep
+    assert (rep["rows_on_disk"], rep["waves_done"], rep["stopped_at_wave"]) == (8, ["1", "2"], "2")
+    assert rep["load"]["loaded_waves"] == ["2"] and rep["load"]["loaded_boards"] == IDS[4:8]
+    assert [r["board"] for r in rep["rows"]] == IDS[:8] and rep["next_run_id"] == "grid-y"
+    md = g.markdown_stopped(rep)
+    assert md.startswith("NOT ENTERED") and md.count("\n| b") == 9 and "Mean T2" not in md
+    # each check can fail
+    assert stopped_at_2(loads=[x for x in loads() if x["wave"] in ("1", "2")])["checks_failed"] == \
+        ["a_wave_is_LOADED", "no_wave_was_routed_after_the_first_LOADED_one"]
+    three = stopped_at_2()["checks_failed"]
+    ls3 = [x for x in loads() if x["wave"] in ("1", "2", "3")]
+    ls3[3] = {**ls3[3], "loaded": True}
+    t3 = {"waves": {w: tree()["waves"][w] for w in ("1", "2", "3")}}
+    assert three == [] and stopped_at_2(loads=ls3, tree=t3, rows=rows()[:12])["checks_failed"] == \
+        ["no_wave_was_routed_after_the_first_LOADED_one"]
+    assert stopped_at_2(rows=rows()[:7])["checks_failed"] == ["rows_are_the_done_waves_boards"]
+    assert stopped_at_2(rows=rows()[:7] + rows()[9:10])["checks_failed"] == ["rows_are_the_done_waves_boards"]
+    assert stopped_at_2(summary_n=35)["checks_failed"] == ["run_was_not_closed (no whole-suite summary.json)"]
+    assert stopped_at_2(summary_n=None)["checks_failed"] == []
+    assert stopped_at_2(sha="0" * 64)["checks_failed"] == ["meta_suite_and_sha"]
+    assert stopped_at_2(tree=tree())["checks_failed"] == ["tree_record_is_the_done_waves"]
+
+
 def test_sample_between_waves_goes_to_the_wave_before():
     tsv = [["2026-10-12T01:03:00", 40.0],   # inside wave 1: the recorder's business, not a gap sample
            ["2026-10-12T01:11:30", 30.0],   # between wave 2's post (01:11) and wave 3's pre (01:12)

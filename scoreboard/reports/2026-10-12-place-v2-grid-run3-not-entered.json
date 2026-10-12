@@ -1,0 +1,421 @@
+{
+ "first_line": "NOT ENTERED, INFORMATIONAL: grid packing on place-v2, run 3 under the id grid-place-v2-e7-aa3 was STOPPED at wave 2 because that wave is LOADED (the lead's rule on the bead); 8 of 35 rows, no mean T2, in no floor and no bar, no verdict; run 3 is taken again under grid-place-v2-e7-aa3b.",
+ "bead": "pcb-t27j",
+ "run_id": "grid-place-v2-e7-aa3",
+ "run_number": 3,
+ "status": "not entered: informational, in no floor and no bar",
+ "next_run_id": "grid-place-v2-e7-aa3b",
+ "suite": "place-v2",
+ "suite_sha256": "de7d9abe620190cd286b9f4b40f2ee9d20c14a67a01a0c83e31b07f0448eb75b",
+ "suite_release_commit": "9bf28c5",
+ "evaluator": "e7",
+ "scorer": "p1",
+ "source": "grid",
+ "inner_router": {
+  "name": "fr-keepout v21",
+  "commit": "f5d8428",
+  "eval_commit": "cce1b7c",
+  "budget_s": 300.0,
+  "seed": 0,
+  "command": [
+   "uv",
+   "run",
+   "python",
+   "-m",
+   "router.fr_keepout",
+   "{input}",
+   "{output}",
+   "{budget_s}",
+   "{seed}"
+  ]
+ },
+ "tree": {
+  "commit": [
+   "edd0b0ae1aadc26abd3167ef9b05bae84f7d1fe6"
+  ],
+  "record": "runs/eval/grid-place-v2-e7-aa3/place-v2/tree_record.json"
+ },
+ "rows_on_disk": 8,
+ "of": 35,
+ "waves_done": [
+  "1",
+  "2"
+ ],
+ "stopped_at_wave": "2",
+ "mean_T2": null,
+ "mean_T2_note": "none: 8 of 35 boards are no suite number",
+ "wall": {
+  "first_pre": "2026-10-12 03:25:41",
+  "last_post": "2026-10-12 03:36:30",
+  "wall_min": 10.8,
+  "wave_min": {
+   "1": 4.48,
+   "2": 4.48
+  },
+  "wave_min_sum": 9.0,
+  "steps": [
+   3
+  ]
+ },
+ "load": {
+  "rule": "a wave is LOADED when a runs/state/load.tsv sample between its pre and post stamps or its post reading shows a 1-minute load above 21.4; a LOADED wave stops the run at that wave (the lead's rule 1, PLAN c20261012-012935)",
+  "loaded_waves": [
+   "2"
+  ],
+  "loaded_boards": [
+   "LiPoSensor_lipo_sensor",
+   "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+   "NRC2016_z80",
+   "NavigationThing_NavigationThing"
+  ],
+  "marked_waves": [],
+  "pre_load1": {
+   "1": 1.34,
+   "2": 4.77
+  },
+  "post_load1": {
+   "1": 6.26,
+   "2": 4.83
+  },
+  "tsv_samples": {
+   "2": [
+    [
+     "2026-10-12T03:33:53",
+     23.59
+    ]
+   ]
+  },
+  "tsv_samples_between_waves [time, load1, wave before]": []
+ },
+ "readings_outside_the_recorder": {
+  "what": "uptime readings of step 3 that the recorder did not take (times from date; 1-, 5-, 15-minute load)",
+  "wait_rule": "written on the bead at 03:12 before the readings after it (the Referee's own choice): read about every 4 min; a burst is SEEN at a 1-minute load above 21.4 or a 5-minute load above 8; wave 1 starts at the first reading after a seen burst with the 1-minute load under 6, or at 03:27 with none seen",
+  "before_the_rule": [
+   [
+    "03:07:47",
+    0.74,
+    1.63,
+    1.58
+   ],
+   [
+    "03:08:25",
+    0.41,
+    1.45,
+    1.52
+   ],
+   [
+    "03:09:17",
+    0.24,
+    1.23,
+    1.44
+   ],
+   [
+    "03:09:37",
+    0.39,
+    1.2,
+    1.42
+   ],
+   [
+    "03:10:06",
+    0.29,
+    1.1,
+    1.38
+   ],
+   [
+    "03:11:05",
+    0.15,
+    0.93,
+    1.3
+   ]
+  ],
+  "wait": [
+   [
+    "03:14:31",
+    0.12,
+    0.52,
+    1.06
+   ],
+   [
+    "03:18:19",
+    2.47,
+    2.57,
+    1.82
+   ],
+   [
+    "03:21:49",
+    23.05,
+    9.66,
+    4.48
+   ],
+   [
+    "03:25:30",
+    1.58,
+    5.73,
+    4.03
+   ]
+  ],
+  "between_waves_1_and_2": [
+   [
+    "03:30:17",
+    9.35,
+    5.01,
+    3.99
+   ],
+   [
+    "03:31:50",
+    5.36,
+    5.17,
+    4.16
+   ]
+  ],
+  "after_wave_2": [
+   [
+    "03:36:59",
+    3.04,
+    8.25,
+    6.37
+   ]
+  ],
+  "load_tsv": [
+   [
+    "03:12:34",
+    0.06
+   ],
+   [
+    "03:22:53",
+    10.53
+   ],
+   [
+    "03:33:53",
+    23.59
+   ]
+  ],
+  "summary": "a first burst was seen in the wait (1-minute load 23.05 at 03:21:49, gone at 03:25:30: 1.58) and wave 1 began after it at 03:25:41; 7 s after wave 1's post (6.26) a reading with nothing of the run running showed 9.35, so wave 2 was held until a reading under 6 (5.36 at 03:31:50); a second burst fell inside wave 2 (load.tsv 23.59 at 03:33:53; wave 2's post reading 4.83 with a 5-minute load of 9.09). Both were about half the size of the bursts of 21:02, 23:12 and 01:12 (1-minute loads 43 to 52)."
+ },
+ "checks": {
+  "a_wave_is_LOADED": true,
+  "no_wave_was_routed_after_the_first_LOADED_one": true,
+  "rows_are_the_done_waves_boards": true,
+  "run_was_not_closed (no whole-suite summary.json)": true,
+  "every_row_p1_e7": true,
+  "meta_suite_and_sha": true,
+  "tree_record_is_the_done_waves": true,
+  "tree_one_commit_clean_eval": true
+ },
+ "checks_failed": [],
+ "rows": [
+  {
+   "board": "DasBlinkinput_Das_Blinkinput",
+   "wave": "1",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (20 of 21 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.1,
+   "placer_status": "no fit: rows do not fit (20 of 21 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "ESP07-Breakout_ESP07-Breakout",
+   "wave": "1",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (21 of 23 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.2,
+   "placer_status": "no fit: rows do not fit (21 of 23 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "FlashProgrammer_flash_programmer",
+   "wave": "1",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.7730496453900709,
+   "T3": 2,
+   "clean": false,
+   "seconds": 265.3,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2",
+    "T3"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "LED_port-status_LED_port-status",
+   "wave": "1",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (14 of 18 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.1,
+   "placer_status": "no fit: rows do not fit (14 of 18 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "LiPoSensor_lipo_sensor",
+   "wave": "2",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (17 of 24 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.2,
+   "placer_status": "no fit: rows do not fit (17 of 24 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": true
+  },
+  {
+   "board": "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+   "wave": "2",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (15 of 17 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.3,
+   "placer_status": "no fit: rows do not fit (15 of 17 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": true
+  },
+  {
+   "board": "NRC2016_z80",
+   "wave": "2",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (25 of 28 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.3,
+   "placer_status": "no fit: rows do not fit (25 of 28 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": true
+  },
+  {
+   "board": "NavigationThing_NavigationThing",
+   "wave": "2",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 3,
+   "T2": 0.7777777777777778,
+   "T3": 32,
+   "clean": false,
+   "seconds": 263.9,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": true
+  }
+ ]
+}
