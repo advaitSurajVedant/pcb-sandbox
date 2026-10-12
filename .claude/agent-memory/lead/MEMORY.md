@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of step 1 of a two-step trial whose block word was settled after step 1; a run stopped at a LOADED wave](review_two_step_block_word_settled_after_step1.md) — walk the word table per step 1 word at the PLAN; raw re-route vs prune in out.moves.jsonl; loop stops at 90 s left with sets untried; a load rule's cost per sample
+- [PLAN that issues a trial fixed before the data: count its condition on the pipeline's own placement](plan_issue_fixed_trial_count_condition_on_pipeline_placement.md) — reach .023 -> .005 with time left; the scorer routes with the pin, so the yes-word leads to a request; block = route a, then route b
 - [REVIEW of an overlay word table (consequence fixed at the PLAN) beside one more grid run](review_overlay_word_table_beside_grid_run.md) — recount from per-item files with the join asserted; the consequence's board set is not the table's; STATUS line 5 rewritten compact
 - [PLAN with no ready builder task: join the stored tables on the new suite's ids](plan_no_ready_builder_task_join_stored_tables.md) — a voided part of an older measure bead; inputs.py dry run; write a .py at the first refused Bash form
 - [REVIEW of a stopped-route screen beside a floor run](review_stopped_route_screen_and_burst_spacing.md) — log span past the stop = Java not killed; short logs = finished stages; lowest-count check; a step starts at the previous commit
