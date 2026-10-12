@@ -29,5 +29,6 @@ just enough (do real work between them). The first real run: 209 boards, about 1
 the start from a running line. Bare `--status` ends with "this month: N of 4 runs"; plumbing runs are listed
 and not counted. Recording an answer (pcb-t4e): the report's hidden_test gets the three keys by a direct Edit of
 the .json and the .md verdict line (verdict_rerun.py writes null and no code reads the field); champions.json
-changes only with the new champion's bar.
+changes only with the new champion's bar. A report that a tool regenerates (the e7 placement reports) takes the
+answer in its generator instead, or the next regeneration drops it: see [[holdout-place-path]] (pcb-z8hh).
 Related: [[bash-permission-check]], [[sandbox-pid-namespaces]].
