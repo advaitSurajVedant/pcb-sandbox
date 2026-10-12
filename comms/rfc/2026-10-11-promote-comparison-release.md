@@ -408,3 +408,5 @@ index bb9e133..3a021e2 100644
 - It changes nothing in this request's text, checks or options. It adds to what a yes can lead to: v22 as the pin of the
   placement and search lines needs v22's promotion first (rule A's promote on dev-v2 plus the hidden test's not-worse)
   and then a release that moves the pin.
+
+[lead note, 2026-10-12, PLAN c20261012-080431] The human's answer, written under the lead's question in STATUS.md (commit a74bc93, 2026-10-12 06:49): "Yes: the Referee may release the comparison change as written (letter A), as a comparison-only evaluator release." The status line above is left as it was (the human's tool sets it). Order: the two Verify steps come after the hidden test of pcb-ne85 has ended (this request: only once no hidden-test job is running). `git apply --check` of the patch (sha256 c8a6f506...) exits 0 at d12108c, with the h2 content in the tree.

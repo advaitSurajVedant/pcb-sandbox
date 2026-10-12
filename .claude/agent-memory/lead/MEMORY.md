@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN after the human applied an eval/ patch during a run series](plan_human_applied_eval_patch_mid_series.md) — guard diff at the PLAN; record step first; look.py from the start
 - [REVIEW of an ON/OFF flag trial](review_flag_on_off_trial_and_sentence_to_waiting_question.md) — every stored OFF sample on the same placed board, worst pairing; clean recount fields
 - [PLAN to issue a fixed routed trial whose first route was already stored](plan_fixed_consequence_trial_already_stored.md) — rg scripts/ docstrings + ledger
 - [REVIEW of a sum-over-boards word from stored router logs beside run 1 of 3 on a new suite](review_sum_word_from_stored_logs_and_run1_of_3.md)
