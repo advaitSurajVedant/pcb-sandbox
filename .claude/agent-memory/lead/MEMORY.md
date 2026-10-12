@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN with no target on either line: the board with the same open count under every placement](plan_no_target_both_lines_router_record.md) — p0_drc types + router.log's one JSON line
 - [REVIEW: a second gate 3 yes beside a stored-file word with an UNSETTLED branch](review_second_gate3_yes_and_unsettled_test.md) — can the unclassed boards reach the threshold
 - [PLAN beside a live hidden test, no builder task, one pending version](plan_wait_cycle_rule2_key_and_pending_version_ruling.md) — key by gain rule 2; scoring bead with a ruling as item 0
 - [REVIEW of a version registered in a step logged as an error; an R-rule with two readings](review_registered_version_after_error_step_and_rule_two_readings.md) — close the bead myself; total vs each type
