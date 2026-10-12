@@ -113,8 +113,10 @@ def build(run_id: str, n: int, rows: list, summary: dict, meta: dict, tree: dict
         and str(key.get("commit", "")).startswith(cfg["commit"]),
         "tree_record_every_wave": sorted(waves, key=int) == names,
         "tree_one_commit_clean_eval": len(commits) == 1 and all(
-            v.get("status_porcelain_eval") == "" and v.get("same_eval_tree_as_release") is True
-            and v.get("post_tree_clean") is True for v in waves.values()),
+            v.get("status_porcelain_eval") == "" and v.get("post_tree_clean") is True
+            # since release h2 (pcb-47ma): a wave whose tree passes place_v2_tree_rule.RULE counts as well
+            and (v.get("same_eval_tree_as_release") is True or v.get("tree_rule_ok") is True)
+            for v in waves.values()),
         "load_record_every_wave": [w["wave"] for w in tab] == names,
         "every_wave_started_under_the_limit": bool(tab) and all(w["pre_load1"] < cfg["start_below"] for w in tab),
         "no_loaded_wave": not loaded,
@@ -131,6 +133,10 @@ def build(run_id: str, n: int, rows: list, summary: dict, meta: dict, tree: dict
         "inner_router": key.get("inner_router"),
         "tree": {"commit": commits, "eval_equals_release_commit": bool(waves) and all(
             v.get("same_eval_tree_as_release") is True for v in waves.values()),
+            # written only for a run recorded under the h2 tree rule, so earlier runs' reports regenerate unchanged
+            **({"counts_by_tree_rule": all(v.get("tree_rule_ok") is True for v in waves.values()),
+                "tree_rule": "scoreboard/tools/place_v2_tree_rule.py RULE (pcb-47ma)"}
+               if any("tree_rule_ok" in v for v in waves.values()) else {}),
             "record": f"runs/eval/{run_id}/{SUITE}/tree_record.json"},
         "n": len(out_rows), "P0_pass": sum(r["P0"] for r in out_rows), "P0_fails": sum(not r["P0"] for r in out_rows),
         "T0_fails": sum(not r["T0"] for r in out_rows), "T1_above_0": sum((r["T1"] or 0) > 0 for r in out_rows),

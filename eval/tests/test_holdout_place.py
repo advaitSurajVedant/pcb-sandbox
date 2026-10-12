@@ -4,6 +4,11 @@ has a run on dev-pool boards)."""
 from __future__ import annotations
 
 import json
+import os
+import signal
+import subprocess
+import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -161,6 +166,7 @@ def fake_run(tmp_path, monkeypatch):
         (hold / n / "unrouted.kicad_pcb").write_text("(kicad_pcb)\n")
     monkeypatch.setenv("PCB_HOLDOUT", str(hold))
     monkeypatch.setenv("PCB_HOLDOUT_OUT", str(out))
+    monkeypatch.setenv("PATH", os.environ["PATH"])  # main() puts the uv stand-in first on PATH: undone after
     monkeypatch.setattr(hp, "canary_gate", lambda o: (True, {"total": 12, "flagged": 12, "false_positives": 0}))
     monkeypatch.setattr(hp, "lock_conflicts", lambda commits: [])
     monkeypatch.setattr(hp, "prepare_code", lambda sides, pin, o: None)
@@ -191,6 +197,9 @@ def test_main_prints_the_line_tools_holdout_reads(fake_run, capsys):
     assert json.loads(lines[-1]) == {"boards": 2, "candidate": {"mean_t2": 0.75, "t0t1": 0},
                                      "reference": {"mean_t2": 0.5, "t0t1": 1}}
     f = json.loads(lines[-2])["filters"]
+    assert json.loads(lines[-2])["uv_standin"] == {"calls": 0, "failed": 0}  # the self-test is not counted
+    assert lines[-2].index('"failed"') < 100  # inside the 240 characters that a plumbing's status shows
+    assert os.environ["PATH"].split(os.pathsep)[0] == str(out / "bin") and os.access(out / "bin" / "uv", os.X_OK)
     assert f["dropped_by_screen"] == {"layers": 1} and f["keep_rule"] == {"scored": 3, "routed_twice": 1, "kept": 2,
                                                                          "one_of_two": 0} and f["scored"] == 2
     assert not any(n in cap.out or n in cap.err for n in names)  # no board name leaves the private folder
@@ -224,3 +233,128 @@ def test_main_refuses_grid_as_candidate_and_a_foreign_lock(fake_run, monkeypatch
     monkeypatch.setattr(hp, "lock_conflicts", lambda commits: ["abc1234: numpy 1.0"])
     assert hp.main(["--candidate", SPEC]) == 2
     assert capsys.readouterr().out == ""
+
+
+# ---------------------------------------------------------------- the uv stand-in (release h2)
+
+def _uv(tmp_path, monkeypatch, py=sys.executable):
+    """The stand-in installed under tmp_path/out. run(*args) calls `uv` as a child process of the run finds it."""
+    monkeypatch.setenv("PATH", os.environ["PATH"])  # install_uv_standin edits PATH: undone after the test
+    log = hp.install_uv_standin(tmp_path / "out", py)
+
+    def run(*args, **kw):
+        return subprocess.run(["uv", *args], env=e2e.child_env(), capture_output=True, text=True, timeout=60, **kw)
+
+    return run, log
+
+
+def _gone(pid: int) -> bool:
+    try:
+        return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0] == "Z"
+    except OSError:
+        return True
+
+
+def test_uv_standin_runs_python_under_the_given_interpreter_and_logs_each_call(tmp_path, monkeypatch):
+    run, log = _uv(tmp_path, monkeypatch)
+    assert os.environ["PATH"].split(os.pathsep)[0] == str(tmp_path / "out" / "bin")
+    assert hp.uv_totals(log) == {"calls": 0, "failed": 0}  # no call yet: no file
+    r = run("run", "python", "-c", "import sys; print(sys.executable); print(sys.argv[1:])", "a b", "c'd", "$HOME")
+    assert r.returncode == 0 and r.stdout.splitlines() == [sys.executable, str(["a b", "c'd", "$HOME"])]
+    r = run("run", "python", "-c", "import os; print(os.getcwd())", cwd=tmp_path)  # -m resolves in the caller's cwd
+    assert r.returncode == 0 and r.stdout.strip() == str(tmp_path)
+    assert run("run", "python", "-c", "raise SystemExit(7)").returncode == 7
+    assert log.read_text().split() == ["start", "ok", "start", "ok", "start", "7"]
+    assert hp.uv_totals(log) == {"calls": 3, "failed": 1}
+
+
+REFUSED = [("pip", "install", "x"), ("sync",), ("run", "--with", "x", "python", "-c", "pass"), ("run",), (),
+           ("add", "x"), ("run", "python3", "-c", "pass"), ("tool", "run", "x"), ("venv",), ("run", "pytho")]
+
+
+@pytest.mark.parametrize("args", REFUSED)
+def test_uv_standin_refuses_every_other_call_and_starts_nothing(tmp_path, monkeypatch, args):
+    marker, py = tmp_path / "ran", tmp_path / "py"
+    py.write_text(f"#!/bin/sh\ntouch {marker}\n")
+    os.chmod(py, 0o755)
+    run, log = _uv(tmp_path, monkeypatch, py=str(py))
+    assert run("run", "python").returncode == 0 and marker.exists()  # the marker works: a mapped call starts py
+    marker.unlink()
+    r = run(*args)
+    assert r.returncode == 2 and r.stderr.count("\n") == 1 and "uv stand-in" in r.stderr and not marker.exists()
+    assert log.read_text().split() == ["start", "ok", "start", "2"]
+    assert hp.uv_totals(log) == {"calls": 2, "failed": 1}
+
+
+def test_uv_totals_counts_a_call_without_an_end_as_failed(tmp_path):
+    log = tmp_path / "uv.log"
+    log.write_text("start\nstart\nok\nstart\n1\nstart\n")  # 4 calls: one ok, one exit 1, two without an end
+    assert hp.uv_totals(log) == {"calls": 4, "failed": 3}
+
+
+def test_uv_standin_killed_with_its_group_leaves_no_process_and_counts_as_failed(tmp_path, monkeypatch):
+    """As a candidate's own time limit does it (router/search/place_search.py _run: a new session, killpg)."""
+    run, log = _uv(tmp_path, monkeypatch)
+    pidfile = tmp_path / "pid"
+    code = f"import os, time; open({str(pidfile)!r}, 'w').write(str(os.getpid())); time.sleep(60)"
+    p = subprocess.Popen(["uv", "run", "python", "-c", code], env=e2e.child_env(), start_new_session=True)
+    t0 = time.monotonic()
+    while not (pidfile.is_file() and pidfile.read_text()) and time.monotonic() - t0 < 30:
+        time.sleep(0.05)
+    child = int(pidfile.read_text())
+    assert child != p.pid and not _gone(child)
+    os.killpg(p.pid, signal.SIGKILL)
+    p.wait()
+    t0 = time.monotonic()
+    while not _gone(child) and time.monotonic() - t0 < 10:
+        time.sleep(0.05)
+    assert _gone(child)
+    assert log.read_text().split() == ["start"] and hp.uv_totals(log) == {"calls": 1, "failed": 1}
+
+
+def test_a_candidates_own_start_reaches_the_stand_in_through_the_runners_command(tmp_path, monkeypatch):
+    """The runner starts the spec's command with eval.e2e.run_command; the command starts `uv run python` itself
+    with a copy of its environment in a new session, as joint-search-v2 starts its trial routings."""
+    run, log = _uv(tmp_path, monkeypatch)
+    inner = ("import os, subprocess, sys; env = {k: v for k, v in os.environ.items() if k != 'VIRTUAL_ENV'}; "
+             "r = [subprocess.run(['uv', 'run', 'python', '-c', f'raise SystemExit({c})'], env=env, "
+             "start_new_session=True).returncode for c in (0, 0, 3)]; print(r); sys.exit(0 if r == [0, 0, 3] else 1)")
+    status, _ = e2e.run_command(hp.placer_command(["uv", "run", "python", "-c", inner], 300, sys.executable),
+                                tmp_path, 60, tmp_path / "placer.log")
+    assert status == "ok", (tmp_path / "placer.log").read_text()
+    assert hp.uv_totals(log) == {"calls": 3, "failed": 1}  # the spec's own command is mapped, not counted
+
+
+def test_uv_standin_selftest_tells_the_stand_in_from_another_uv(tmp_path, monkeypatch):
+    run, log = _uv(tmp_path, monkeypatch)
+    assert hp.uv_standin_works(log) and not log.exists()  # its own call is not counted
+    assert hp.uv_totals(log) == {"calls": 0, "failed": 0}
+    other, standin = tmp_path / "other", tmp_path / "out" / "bin"
+    other.mkdir()
+    (other / "uv").write_text("#!/bin/sh\necho uv-standin-ok\n")  # answers the same, keeps no log
+    os.chmod(other / "uv", 0o755)
+    monkeypatch.setenv("PATH", f"{other}{os.pathsep}{standin}")  # another uv comes first
+    assert not hp.uv_standin_works(log)
+    monkeypatch.setenv("PATH", f"{standin}{os.pathsep}{other}")
+    assert hp.uv_standin_works(log)
+    os.chmod(standin / "uv", 0o644)  # as in a folder that forbids execution: the next uv on PATH runs
+    assert not hp.uv_standin_works(log)
+    monkeypatch.setenv("PATH", str(standin))  # and no uv at all
+    assert not hp.uv_standin_works(log)
+
+
+def test_main_stops_before_its_start_line_when_the_stand_in_is_not_the_uv_found(fake_run, monkeypatch, capsys):
+    monkeypatch.setattr(hp, "uv_standin_works", lambda log: False)
+    assert hp.main(["--candidate", SPEC]) == 2
+    assert capsys.readouterr().out == ""
+
+
+def test_the_lock_check_stays_in_front_of_the_stand_in(fake_run, monkeypatch):
+    state, out, names = fake_run
+    monkeypatch.setattr(hp, "lock_conflicts", lambda commits: ["abc1234: numpy 1.0"])
+    assert hp.main(["--candidate", SPEC]) == 2
+    assert not (out / "bin").exists() and str(out / "bin") not in os.environ["PATH"]
+
+
+def test_the_docstring_example_names_version_2s_spec():
+    assert "joint-search.json@e1d8e17" in hp.__doc__ and "4caa5f9" not in hp.__doc__

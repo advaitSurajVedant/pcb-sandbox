@@ -171,9 +171,15 @@ def no_fit(run: dict) -> list:
 def tree_state() -> dict:
     def git(*a):
         return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    # Since release h2 (pcb-47ma, 2026-10-12) the tree is read through place_v2_tree_rule.RULE: h2's three files at
+    # d12108c's blob ids count as well. RULES item c keeps the words it was published with (its sha256 is pinned).
+    s = importlib.util.spec_from_file_location("place_v2_tree_rule", Path(__file__).with_name("place_v2_tree_rule.py"))
+    rule = importlib.util.module_from_spec(s)
+    s.loader.exec_module(rule)
     return {"eval_diff_against_release": sorted(x for x in git("diff", "--name-only", SUITE_COMMIT, "--",
                                                                "eval").splitlines() if x.strip()),
-            "status_porcelain_eval": git("status", "--porcelain", "--", "eval").strip()}
+            "status_porcelain_eval": git("status", "--porcelain", "--", "eval").strip(),
+            "tree_rule_ok": rule.read()["ok"]}
 
 
 def r4(grid: list, ids: list, reports: list, tree: dict, suite_sha: str) -> dict:
@@ -213,7 +219,8 @@ def r4(grid: list, ids: list, reports: list, tree: dict, suite_sha: str) -> dict
                 and (r.get("tiers") or {}).get("T0_integrity_ok") is not True
                 for rs in rows for r in rs if not r.get("P0_ok")),
         "tree_eval_equals_9bf28c5_but_for_RELEASES":
-            set(tree.get("eval_diff_against_release", ["?"])) <= {"eval/RELEASES"}
+            (set(tree.get("eval_diff_against_release", ["?"])) <= {"eval/RELEASES"}
+             or tree.get("tree_rule_ok") is True)
             and tree.get("status_porcelain_eval") == "",
         "each_run_tree_record_9_waves_eval_as_released":
             all(sorted(w) == nine and all(v.get("same_eval_tree_as_release") is True
@@ -484,6 +491,16 @@ def main(argv: list) -> int:
     summary = {"check": check, "problems": problems[:12]}
     if res and not problems:
         noise, bar, rep = res
+        if check:
+            # The stored "tree" block is the tree at publication. Since release h2 (pcb-47ma) the main tree names
+            # h2's three files, so a check compares every other byte and says beside it whether the block moved;
+            # rule R4 above is still read on the present tree.
+            for d, rel in ((noise, NOISE), (rep, REPORT + ".json")):
+                p = ROOT / rel
+                stored = json.loads(p.read_text()) if p.exists() else {}
+                if "tree" in stored:
+                    summary.setdefault("tree_block_as_at_publication", {})[rel] = stored["tree"] == d["tree"]
+                    d["tree"] = stored["tree"]
         texts = {NOISE: json.dumps(noise, indent=1) + "\n", BAR: json.dumps(bar, indent=1) + "\n",
                  REPORT + ".json": json.dumps(rep, indent=1) + "\n", REPORT + ".md": markdown(rep)}
         for rel, text in texts.items():

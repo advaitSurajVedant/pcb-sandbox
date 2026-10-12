@@ -19,6 +19,10 @@ the verdict (step 4). Handoff comms/handoffs/referee/2026-10-12-pcb-jy5i-step2.m
 **The lead's extra guard (REVIEW c20261012-053748):** before wave 1 of each later run,
 `git diff --name-only a4ed702 HEAD -- router eval` must print nothing; write its output on the bead first; a file
 printed = do not start, leave a line for the lead.
+Since release h2 (2026-10-12, [[h2-record-tree-rule]]) that guard prints eval/PROTOCOL.md, eval/RELEASES,
+eval/holdout_place.py and eval/tests/test_holdout_place.py. I proposed on the bead: those four and nothing under
+router/ are as expected; run 3 starts only after the lead confirmed or replaced that reading. The recorder now reads
+the tree through scoreboard/tools/place_v2_tree_rule.py (tree_rule_ok); run it first.
 
 **Why:** place-v2 decides promotion of placement and search versions; by program.md's Best rule the line's best must
 have rows there before any later version can be compared.
