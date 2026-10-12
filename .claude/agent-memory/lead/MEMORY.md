@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of an apply step of a checked patch beside a fresh-route confirm](review_apply_step_and_confirm_word.md) — patch-id + bytes in one check.py; a confirm word is not room for the next version; apply.py asserts STATUS bytes
 - [PLAN: a class from one route sample, fresh routes of both sides; spec fields checked before create; Risks cut by anchors](plan_fresh_route_confirm_and_risks_cut.md) — HOLDS chance 1 in 6
 - [REVIEW of a PATCH ONLY release step stopped by my own stop rule, rule text changed after a first measurement, a word that flips on my class sentence](review_patch_only_release_step_and_ambiguous_class_rule.md) — rg a test's asserts
 - [Full hooks of every entry as of 2026-10-11](index_hooks_full_2026-10-11.md) — rg there when a line below is too short to decide
