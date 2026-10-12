@@ -1,0 +1,118 @@
+"""scoreboard/tools/place_v2_grid_run.py: the report of one place-v2 grid run (pcb-t27j). Made-up rows only."""
+import importlib.util
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("place_v2_grid_run", ROOT / "scoreboard/tools/place_v2_grid_run.py")
+g = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(g)
+
+IDS = [f"b{i:02d}" for i in range(35)]
+SHA = "ab" * 32
+RUN = "grid-x"
+
+
+def row(b, p0=True, t2=1.0, clean=True):
+    if not p0:
+        return {"board": b, "P0_ok": False, "P0_reasons": ["no fit"], "scorer": "p1", "evaluator": "e7",
+                "placer": {"status": "no fit: rows do not fit", "wall_s": 0.1}, "router": None,
+                "tiers": {"T0_integrity_ok": False, "T1_shorts": None, "T2_legal_completion": 0.0,
+                          "T3_drc_errors": None, "clean_pass": False, "flags": [], "detail": {}}}
+    return {"board": b, "P0_ok": True, "P0_reasons": [], "scorer": "p1", "evaluator": "e7",
+            "placer": {"status": "ok", "wall_s": 0.2}, "router": {"status": "ok", "wall_s": 30.0},
+            "tiers": {"T0_integrity_ok": True, "T1_shorts": 0, "T2_legal_completion": t2, "T3_drc_errors": 0 if clean
+                      else 2, "clean_pass": clean, "flags": [], "detail": {}}}
+
+
+def rows():
+    out = [row(b) for b in IDS]
+    for i in (0, 1, 5):
+        out[i] = row(IDS[i], p0=False)
+    out[10] = row(IDS[10], t2=0.5, clean=False)
+    return out
+
+
+def loads(post=None):
+    """9 waves of 5 min, one minute apart, starting 01:00; post = {wave: load1} overrides the post reading 3.0."""
+    out = []
+    for w in range(1, 10):
+        m = (w - 1) * 6
+        pre, after = f"2026-10-12 01:{m:02d}:00", f"2026-10-12 01:{m + 5:02d}:00"
+        out.append({"time": pre, "step": 1, "minute": m, "run": RUN, "wave": str(w), "label": "before",
+                    "loadavg": [1.0, 1.0, 1.0]})
+        l1 = (post or {}).get(str(w), 3.0)
+        out.append({"time": after, "step": 1, "minute": m + 5, "run": RUN, "wave": str(w), "label": "after",
+                    "loadavg": [l1, 1.0, 1.0], "pre_time": pre, "tsv_samples": [], "loaded_above": 21.4,
+                    "loaded": l1 > 21.4})
+    return out
+
+
+def tree():
+    return {"waves": {str(w): {"tree_commit": "c" * 40, "status_porcelain_eval": "",
+                                "same_eval_tree_as_release": True, "post_tree_clean": True} for w in range(1, 10)}}
+
+
+META = {"key": {"suite": "place-v2", "manifest_sha256": SHA, "source": "grid", "scorer": "p1",
+                "inner_router": {"name": "pin", "commit": "f5d8428", "budget_s": 300, "seed": 0}, "grid": {}}}
+MEAN = round((31 * 1.0 + 0.5) / 35, 6)
+SUMMARY = {"n": 35, "mean_T2": MEAN, "clean": 31, "P0_fails": 3}
+
+
+def test_refuses_an_unfinished_run():
+    assert g.finished(rows()[:34], SUMMARY, IDS)
+    assert g.finished(rows(), None, IDS) == ["no summary.json"]
+    assert g.finished(rows()[:34] + rows()[:1], SUMMARY, IDS)  # 35 rows, one board twice
+    assert g.finished(rows(), SUMMARY, IDS) == []
+
+
+def test_numbers_and_checks():
+    rep = g.build(RUN, 1, rows(), SUMMARY, META, tree(), loads(), IDS, SHA)
+    assert (rep["n"], rep["mean_T2"], rep["clean"], rep["P0_fails"], rep["T0_fails"]) == (35, MEAN, 31, 3, 3)
+    assert rep["checks_failed"] == [] and rep["may_enter_floor_and_bar"] is True
+    assert rep["wall"]["wall_min"] == 53.0 and rep["wall"]["wave_min"]["9"] == 5.0
+    assert rep["wall"]["wave_min_sum"] == 45.0 and rep["wall"]["steps"] == [1]
+    assert [r["board"] for r in rep["rows"]] == IDS and rep["rows"][10]["wave"] == "3"
+    assert rep["rows"][0]["T2"] == 0.0 and rep["rows"][0]["clean"] is False
+    assert rep["named_rows"]["no_grid_fit (placer status not ok; a result: P0 fails, T2 counts 0)"] == \
+        [IDS[0], IDS[1], IDS[5]]
+    assert g.markdown(rep).startswith("ONE RUN, NO FLOOR AND NO BAR YET")
+    assert g.markdown(rep).count("\n| b") == 36  # the header line "| board" and 35 rows
+    assert rep["rows"][10]["failed_tiers"] == [] and rep["rows"][10]["capped_types"] == []
+    capped = rows()
+    capped[20]["tiers"]["detail"] = {"capped_types": ["clearance"]}
+    capped[20]["tiers"]["flags"] = ["T3"]
+    rep2 = g.build(RUN, 1, capped, SUMMARY, META, tree(), loads(), IDS, SHA)
+    assert rep2["named_rows"]["drc_report_at_cap (a DRC type at kicad-cli's report cap)"] == [IDS[20]]
+    assert rep2["rows"][20]["failed_tiers"] == ["T3"]
+
+
+def test_checks_can_fail():
+    off = g.build(RUN, 1, rows(), {**SUMMARY, "mean_T2": MEAN + 0.01, "clean": 30}, META, tree(), loads(), IDS, SHA)
+    assert off["checks_failed"] == ["mean_T2_is_summary_json", "clean_is_summary_json"]
+    t = tree()
+    t["waves"]["4"]["status_porcelain_eval"] = " M eval/metrics.py"
+    assert g.build(RUN, 1, rows(), SUMMARY, META, t, loads(), IDS, SHA)["checks_failed"] == \
+        ["tree_one_commit_clean_eval"]
+    bad = rows()
+    bad[7]["scorer"] = "e6-draft"
+    assert "every_row_p1_e7" in g.build(RUN, 1, bad, SUMMARY, META, tree(), loads(), IDS, SHA)["checks_failed"]
+    assert "meta_suite_and_sha" in g.build(RUN, 1, rows(), SUMMARY, META, tree(), loads(), IDS, "0" * 64)[
+        "checks_failed"]
+
+
+def test_loaded_wave_keeps_the_run_out():
+    rep = g.build(RUN, 1, rows(), SUMMARY, META, tree(), loads({"6": 46.44}), IDS, SHA)
+    assert rep["load"]["loaded_waves"] == ["6"] and rep["may_enter_floor_and_bar"] is False
+    assert rep["load"]["loaded_boards"] == IDS[20:24] and rep["checks_failed"] == []
+    assert g.build(RUN, 1, rows(), SUMMARY, META, tree(), loads({"6": 21.4}), IDS, SHA)["load"]["loaded_waves"] == []
+
+
+def test_sample_between_waves_goes_to_the_wave_before():
+    tsv = [["2026-10-12T01:03:00", 40.0],   # inside wave 1: the recorder's business, not a gap sample
+           ["2026-10-12T01:11:30", 30.0],   # between wave 2's post (01:11) and wave 3's pre (01:12)
+           ["2026-10-12T01:17:30", 5.0],    # between wave 3 and 4, below the limit
+           ["2026-10-12T02:30:00", 50.0]]   # after the run
+    rep = g.build(RUN, 1, rows(), SUMMARY, META, tree(), loads(), IDS, SHA, tsv)
+    assert rep["load"]["tsv_samples_between_waves [time, load1, wave before]"] == \
+        [["2026-10-12T01:11:30", 30.0, "2"], ["2026-10-12T01:17:30", 5.0, "3"]]
+    assert rep["load"]["loaded_waves"] == ["2"] and rep["may_enter_floor_and_bar"] is False

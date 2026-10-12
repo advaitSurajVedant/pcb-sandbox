@@ -1,0 +1,1055 @@
+{
+ "first_line": "ONE RUN, NO FLOOR AND NO BAR YET: grid packing on place-v2 (35 boards), run 1 of the 3 that the suite's noise floor and grid bar will be made from; no verdict, nothing published, nothing promoted.",
+ "bead": "pcb-t27j",
+ "run_id": "grid-place-v2-e7-aa1",
+ "run_number": 1,
+ "suite": "place-v2",
+ "suite_sha256": "de7d9abe620190cd286b9f4b40f2ee9d20c14a67a01a0c83e31b07f0448eb75b",
+ "suite_release_commit": "9bf28c5",
+ "evaluator": "e7",
+ "scorer": "p1",
+ "source": "grid",
+ "grid": {
+  "gap_mm": 0.5,
+  "edge_mm": 0.5,
+  "pitch_mm": 0.5,
+  "order": "natural reference"
+ },
+ "inner_router": {
+  "name": "fr-keepout v21",
+  "commit": "f5d8428",
+  "eval_commit": "cce1b7c",
+  "budget_s": 300.0,
+  "seed": 0,
+  "command": [
+   "uv",
+   "run",
+   "python",
+   "-m",
+   "router.fr_keepout",
+   "{input}",
+   "{output}",
+   "{budget_s}",
+   "{seed}"
+  ]
+ },
+ "tree": {
+  "commit": [
+   "edbf02869e8745dc93c07f9de84647b701f737c8"
+  ],
+  "status_porcelain_eval": [
+   ""
+  ],
+  "eval_equals_release_commit": true,
+  "record": "runs/eval/grid-place-v2-e7-aa1/place-v2/tree_record.json"
+ },
+ "n": 35,
+ "mean_T2": 0.598157,
+ "clean": 3,
+ "P0_fails": 10,
+ "T0_fails": 10,
+ "T1_above_0": 3,
+ "mean_T2_note": "over all 35 boards; a board with no grid fit fails P0 and counts T2 0 (eval.place_suite's summarize)",
+ "wall": {
+  "first_pre": "2026-10-12 00:30:30",
+  "last_post": "2026-10-12 01:09:28",
+  "wall_min": 39.0,
+  "wave_min": {
+   "1": 4.42,
+   "2": 4.5,
+   "3": 4.35,
+   "4": 4.53,
+   "5": 4.42,
+   "6": 4.35,
+   "7": 4.52,
+   "8": 4.28,
+   "9": 2.15
+  },
+  "wave_min_sum": 37.5,
+  "longest_wave": "4",
+  "steps": [
+   1
+  ],
+  "note": "wall_min = first pre to last post; for a run split over steps read wave_min_sum"
+ },
+ "load": {
+  "rule": "a wave is LOADED when a runs/state/load.tsv sample between its pre and post stamps or its post reading shows a 1-minute load above 21.4 (the task's 20, raised to place-v1's largest stored grid post reading 16.4 plus 5); a 1-minute load above 6 before a wave marks it",
+  "loaded_waves": [],
+  "loaded_boards": [],
+  "marked_waves": [],
+  "pre_load1": {
+   "1": 0.37,
+   "2": 2.0,
+   "3": 1.17,
+   "4": 1.46,
+   "5": 1.67,
+   "6": 2.22,
+   "7": 1.33,
+   "8": 2.21,
+   "9": 4.71
+  },
+  "post_load1": {
+   "1": 2.48,
+   "2": 1.11,
+   "3": 1.73,
+   "4": 1.97,
+   "5": 2.42,
+   "6": 1.44,
+   "7": 2.4,
+   "8": 5.12,
+   "9": 2.25
+  },
+  "tsv_samples": {
+   "5": [
+    [
+     "2026-10-12T00:50:53",
+     2.78
+    ]
+   ],
+   "7": [
+    [
+     "2026-10-12T01:01:53",
+     3.34
+    ]
+   ]
+  },
+  "tsv_samples_between_waves [time, load1, wave before]": [
+   [
+    "2026-10-12T00:39:53",
+    1.02,
+    "2"
+   ]
+  ]
+ },
+ "may_enter_floor_and_bar": true,
+ "may_enter_note": "a run with a LOADED wave stays informational and does not enter the floor or the bar; whether this run enters is the publish step's reading, not this report's",
+ "named_rows": {
+  "no_grid_fit (placer status not ok; a result: P0 fails, T2 counts 0)": [
+   "DasBlinkinput_Das_Blinkinput",
+   "ESP07-Breakout_ESP07-Breakout",
+   "LED_port-status_LED_port-status",
+   "LiPoSensor_lipo_sensor",
+   "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+   "NRC2016_z80",
+   "WeatherSpot_Weather_station_unit",
+   "clock_cb2",
+   "filament_extruder_extruder",
+   "phone_rtty_interface_phone_rtty_rev_b"
+  ],
+  "router_status_not_ok": [],
+  "router_rc_not_0": [],
+  "censored (time cap)": [],
+  "scorer_error": [],
+  "evaluator_error": [],
+  "drc_report_at_cap (a DRC type at kicad-cli's report cap)": [
+   "OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "avr_frs_shield_avr_frs",
+   "bobc_matrix_clock",
+   "iCE40-IO_ICE40-IO_Rev_A",
+   "kitspace_120-channel-test-board"
+  ]
+ },
+ "checks": {
+  "rows_35_in_suite_order": true,
+  "mean_T2_is_summary_json": true,
+  "clean_is_summary_json": true,
+  "P0_fails_is_summary_json": true,
+  "every_row_p1_e7": true,
+  "meta_suite_and_sha": true,
+  "meta_source_grid": true,
+  "tree_record_9_waves": true,
+  "tree_one_commit_clean_eval": true,
+  "load_record_9_waves": true,
+  "a_P0_fail_row_has_T2_0": true
+ },
+ "checks_failed": [],
+ "rows": [
+  {
+   "board": "DasBlinkinput_Das_Blinkinput",
+   "wave": "1",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (20 of 21 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.1,
+   "placer_status": "no fit: rows do not fit (20 of 21 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "ESP07-Breakout_ESP07-Breakout",
+   "wave": "1",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (21 of 23 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.2,
+   "placer_status": "no fit: rows do not fit (21 of 23 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "FlashProgrammer_flash_programmer",
+   "wave": "1",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.7588652482269503,
+   "T3": 2,
+   "clean": false,
+   "seconds": 263.0,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2",
+    "T3"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "LED_port-status_LED_port-status",
+   "wave": "1",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (14 of 18 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.1,
+   "placer_status": "no fit: rows do not fit (14 of 18 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "LiPoSensor_lipo_sensor",
+   "wave": "2",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (17 of 24 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.1,
+   "placer_status": "no fit: rows do not fit (17 of 24 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+   "wave": "2",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (15 of 17 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.2,
+   "placer_status": "no fit: rows do not fit (15 of 17 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "NRC2016_z80",
+   "wave": "2",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (25 of 28 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.2,
+   "placer_status": "no fit: rows do not fit (25 of 28 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "NavigationThing_NavigationThing",
+   "wave": "2",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 3,
+   "T2": 0.7777777777777778,
+   "T3": 32,
+   "clean": false,
+   "seconds": 263.9,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "NiMH-Charger_NiMH_Charger",
+   "wave": "3",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9333333333333333,
+   "T3": 0,
+   "clean": false,
+   "seconds": 90.4,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "wave": "3",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.6178010471204188,
+   "T3": 3,
+   "clean": false,
+   "seconds": 255.5,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2",
+    "T3"
+   ],
+   "capped_types": [
+    "silk_overlap",
+    "text_height"
+   ],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "PCB_small_halogen_replacement",
+   "wave": "3",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9807692307692307,
+   "T3": 0,
+   "clean": false,
+   "seconds": 44.9,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "Photodiode_dethead",
+   "wave": "3",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 8,
+   "clean": false,
+   "seconds": 35.4,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T3"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "Prototyping_Workshop_Prototyping_PCB",
+   "wave": "4",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "seconds": 38.4,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "S4A-Mini-board_s4a-mini-board",
+   "wave": "4",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9807692307692307,
+   "T3": 0,
+   "clean": false,
+   "seconds": 38.2,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "TMC261-stepstick_TMC261-stepstick-v1.1",
+   "wave": "4",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.640495867768595,
+   "T3": 0,
+   "clean": false,
+   "seconds": 264.4,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "ThinkerShield_ThinkerShield",
+   "wave": "4",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.72,
+   "T3": 25,
+   "clean": false,
+   "seconds": 259.8,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2",
+    "T3"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "VariableGainAmplifier_AnalogFrontEnd",
+   "wave": "5",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 1,
+   "T2": 0.7027027027027026,
+   "T3": 4,
+   "clean": false,
+   "seconds": 262.7,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "WeatherSpot_Weather_station_unit",
+   "wave": "5",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (37 of 41 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.1,
+   "placer_status": "no fit: rows do not fit (37 of 41 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "avr_frs_shield_avr_frs",
+   "wave": "5",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 4,
+   "T2": 1.0,
+   "T3": 12,
+   "clean": false,
+   "seconds": 12.8,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T1",
+    "T3"
+   ],
+   "capped_types": [
+    "silk_over_copper"
+   ],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "bee-light-measurement-matrix_bee-light-measurement-matrix",
+   "wave": "5",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9454545454545454,
+   "T3": 0,
+   "clean": false,
+   "seconds": 258.5,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "bobc_matrix_clock",
+   "wave": "6",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.41081081081081083,
+   "T3": 0,
+   "clean": false,
+   "seconds": 259.4,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2"
+   ],
+   "capped_types": [
+    "silk_overlap"
+   ],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "bypass_crossmix_bypass_crossmix",
+   "wave": "6",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "seconds": 107.8,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "clock_cb2",
+   "wave": "6",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (7 of 34 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.1,
+   "placer_status": "no fit: rows do not fit (7 of 34 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "fan_controller_fan_controller",
+   "wave": "6",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.991304347826087,
+   "T3": 0,
+   "clean": false,
+   "seconds": 120.8,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "filament_extruder_extruder",
+   "wave": "7",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (5 of 16 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.1,
+   "placer_status": "no fit: rows do not fit (5 of 16 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "iCE40-IO_ICE40-IO_Rev_A",
+   "wave": "7",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9074074074074074,
+   "T3": 3,
+   "clean": false,
+   "seconds": 201.8,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2",
+    "T3"
+   ],
+   "capped_types": [
+    "silk_overlap"
+   ],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "kitspace_120-channel-test-board",
+   "wave": "7",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.4417670682730924,
+   "T3": 23,
+   "clean": false,
+   "seconds": 260.2,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2",
+    "T3"
+   ],
+   "capped_types": [
+    "lib_footprint_issues",
+    "silk_over_copper"
+   ],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "kitspace_Driverino-Shield",
+   "wave": "7",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9649122807017544,
+   "T3": 3,
+   "clean": false,
+   "seconds": 240.6,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2",
+    "T3"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "kitspace_Potentiometer_mount_16LED",
+   "wave": "8",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 1.0,
+   "T3": 0,
+   "clean": true,
+   "seconds": 10.4,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "kitspace_USB-C-Screen-Adapter-LDR6023SS",
+   "wave": "8",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.917910447761194,
+   "T3": 0,
+   "clean": false,
+   "seconds": 238.4,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "newer-motor-controllers_stm32f407riser",
+   "wave": "8",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.6594202898550725,
+   "T3": 0,
+   "clean": false,
+   "seconds": 255.3,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "phone_rtty_interface_phone_rtty_rev_b",
+   "wave": "8",
+   "P0": false,
+   "P0_reasons": [
+    "grid packing no fit: rows do not fit (26 of 29 free parts placed)"
+   ],
+   "T0": false,
+   "T1": null,
+   "T2": 0.0,
+   "T3": null,
+   "clean": false,
+   "seconds": 0.2,
+   "placer_status": "no fit: rows do not fit (26 of 29 free parts placed)",
+   "router_status": null,
+   "router_rc": null,
+   "failed_tiers": [
+    "P0",
+    "T0"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "rgb-strip-controller__autosave-rgb-strip",
+   "wave": "9",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.6666666666666667,
+   "T3": 0,
+   "clean": false,
+   "seconds": 64.4,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "shutter_Shutter_V4",
+   "wave": "9",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9310344827586207,
+   "T3": 0,
+   "clean": false,
+   "seconds": 57.3,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  },
+  {
+   "board": "wavegen_wavegen-alt",
+   "wave": "9",
+   "P0": true,
+   "P0_reasons": [],
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9863013698630136,
+   "T3": 0,
+   "clean": false,
+   "seconds": 126.7,
+   "placer_status": "ok",
+   "router_status": "ok",
+   "router_rc": null,
+   "failed_tiers": [
+    "T2"
+   ],
+   "capped_types": [],
+   "evaluator_error": null,
+   "scorer_error": null,
+   "scorer": "p1",
+   "evaluator": "e7",
+   "loaded_wave": false
+  }
+ ]
+}

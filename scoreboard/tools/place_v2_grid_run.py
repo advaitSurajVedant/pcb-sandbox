@@ -1,0 +1,239 @@
+"""Report of ONE grid-packing run of place-v2 under scorer p1 beside evaluator e7 (pcb-t27j): 35 rows, the run's
+mean T2 and clean count, the tree record, the load record. One run is no floor and no bar: this tool publishes
+neither and touches no champions.json or baselines file.
+
+usage: uv run python scoreboard/tools/place_v2_grid_run.py RUN_ID N [--check]
+  RUN_ID  runs/eval/<RUN_ID>/place-v2/ (rows.jsonl, summary.json, meta.json, tree_record.json)
+  N       the run's number (1..3); the report is scoreboard/reports/<date of the last wave>-place-v2-grid-run<N>
+  --check build again and compare with the stored JSON; writes nothing
+It refuses (exit 2, no tier read) while the run is not finished: 35 distinct rows and a whole-suite summary.json.
+Exit 1 = a closing check failed (the report is still written and names it).
+"""
+import hashlib
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SUITE, SUITE_FILE, REL = "place-v2", "eval/suites/place-v2.json", "9bf28c5"
+BEAD = "pcb-t27j"
+LOADS = "runs/referee/place-v2-grid/loads.jsonl"
+FMT = "%Y-%m-%d %H:%M:%S"
+FIRST = ("ONE RUN, NO FLOOR AND NO BAR YET: grid packing on place-v2 (35 boards), run {n} of the 3 that the "
+         "suite's noise floor and grid bar will be made from; no verdict, nothing published, nothing promoted.")
+
+
+def finished(rows: list, summary: dict | None, ids: list) -> list:
+    """Why the run is not finished ([] = finished). Reads no tier."""
+    why = []
+    got = [r["board"] for r in rows]
+    if sorted(got) != sorted(ids):
+        why.append(f"rows {len(got)} ({len(set(got))} distinct) of {len(ids)}")
+    if not summary:
+        why.append("no summary.json")
+    elif summary.get("n") != len(ids):
+        why.append(f"summary.json n = {summary.get('n')}")
+    return why
+
+
+def times(loads: list, run_id: str) -> dict:
+    ls = [x for x in loads if x["run"] == run_id and x["wave"] != "summary"]
+    t = lambda s: time.mktime(time.strptime(s, FMT))  # noqa: E731
+    per = {x["wave"]: round((t(x["time"]) - t(x["pre_time"])) / 60, 2)
+           for x in ls if x["label"] == "after" and x.get("pre_time")}
+    pres = [x["time"] for x in ls if x["label"] == "before"]
+    posts = [x["time"] for x in ls if x["label"] == "after"]
+    after = [x for x in ls if x["label"] == "after"]
+    return {"first_pre": min(pres) if pres else None, "last_post": max(posts) if posts else None,
+            "wall_min": round((t(max(posts)) - t(min(pres))) / 60, 1) if pres and posts else None,
+            "wave_min": per, "wave_min_sum": round(sum(per.values()), 1),
+            "longest_wave": max(per, key=lambda k: per[k]) if per else None,
+            "steps": sorted({x["step"] for x in ls}),
+            "loaded_above": after[0].get("loaded_above") if after else None,
+            "loaded_waves": sorted({x["wave"] for x in after if x.get("loaded")}),
+            "marked_waves": sorted({x["wave"] for x in ls if x.get("marked")}),
+            "pre_load1": {x["wave"]: x["loadavg"][0] for x in ls if x["label"] == "before"},
+            "post_load1": {x["wave"]: x["loadavg"][0] for x in after},
+            "tsv_samples": {x["wave"]: x.get("tsv_samples") for x in after if x.get("tsv_samples")}}
+
+
+def gap_samples(loads: list, run_id: str, tsv: list) -> list:
+    """[time, load1, wave before] of the load.tsv samples stamped between one wave's post and the next wave's pre.
+    The recorder files a sample only inside a wave; a sample seconds after a post is that wave's last minute, so
+    one above the limit makes the wave before it LOADED here."""
+    after = sorted((x["time"].replace(" ", "T"), x["wave"]) for x in loads
+                   if x["run"] == run_id and x["label"] == "after" and x["wave"] != "summary")
+    before = sorted(x["time"].replace(" ", "T") for x in loads
+                    if x["run"] == run_id and x["label"] == "before" and x["wave"] != "summary")
+    out = []
+    for stamp, load1 in tsv:
+        prev = [a for a in after if a[0] < stamp]
+        nxt = [b for b in before if b > stamp]
+        if prev and nxt and not any(prev[-1][0] < b < stamp for b in before):
+            out.append([stamp, load1, prev[-1][1]])
+    return out
+
+
+def read_tsv(path: Path) -> list:
+    out = []
+    for ln in path.read_text().splitlines() if path.exists() else []:
+        p = ln.split("\t")
+        if len(p) > 1 and not ln.startswith("#"):
+            out.append([p[0], float(p[1])])
+    return out
+
+
+def build(run_id: str, n: int, rows: list, summary: dict, meta: dict, tree: dict, loads: list, ids: list,
+          suite_sha: str, tsv: list | None = None) -> dict:
+    by = {r["board"]: r for r in rows}
+    wave_of = {b: str(i // 4 + 1) for i, b in enumerate(ids)}
+    tm = times(loads, run_id)
+    gaps = gap_samples(loads, run_id, tsv or [])
+    tm["gap_samples"] = gaps
+    if tm["loaded_above"] is not None:
+        tm["loaded_waves"] = sorted(set(tm["loaded_waves"]) | {w for _, v, w in gaps if v > tm["loaded_above"]})
+    out_rows = []
+    for b in ids:
+        r = by[b]
+        x = r.get("tiers") or {}
+        pl, ro = r.get("placer") or {}, r.get("router") or {}
+        out_rows.append({
+            "board": b, "wave": wave_of[b], "P0": bool(r.get("P0_ok")),
+            "P0_reasons": r.get("P0_reasons") or [], "T0": x.get("T0_integrity_ok") is True,
+            "T1": x.get("T1_shorts"), "T2": x.get("T2_legal_completion") or 0.0, "T3": x.get("T3_drc_errors"),
+            "clean": bool(r.get("P0_ok") and x.get("clean_pass")),
+            "seconds": round((pl.get("wall_s") or 0) + (ro.get("wall_s") or 0), 1),
+            "placer_status": pl.get("status"), "router_status": ro.get("status"), "router_rc": ro.get("rc"),
+            "failed_tiers": x.get("flags") or [], "capped_types": (x.get("detail") or {}).get("capped_types") or [],
+            "evaluator_error": (x.get("detail") or {}).get("error"),
+            "scorer_error": r.get("scorer_error"), "scorer": r.get("scorer"), "evaluator": r.get("evaluator"),
+            "loaded_wave": wave_of[b] in tm["loaded_waves"]})
+    mean = round(sum(r["T2"] for r in out_rows) / len(out_rows), 6)
+    clean = sum(r["clean"] for r in out_rows)
+    key = meta.get("key", {})
+    waves = {k: v for k, v in (tree.get("waves") or {}).items() if k != "summary"}
+    commits = sorted({v.get("tree_commit") for v in waves.values()})
+    named = {
+        "no_grid_fit (placer status not ok; a result: P0 fails, T2 counts 0)":
+            [r["board"] for r in out_rows if r["placer_status"] != "ok"],
+        "router_status_not_ok": [r["board"] for r in out_rows if r["P0"] and r["router_status"] != "ok"],
+        "router_rc_not_0": [r["board"] for r in out_rows if r["router_rc"] not in (None, 0)],
+        "censored (time cap)": [r["board"] for r in out_rows if r["router_status"] == "timeout"],
+        "scorer_error": [r["board"] for r in out_rows if r["scorer_error"]],
+        "evaluator_error": [r["board"] for r in out_rows if r["evaluator_error"]],
+        "drc_report_at_cap (a DRC type at kicad-cli's report cap)": [r["board"] for r in out_rows
+                                                                      if r["capped_types"]]}
+    checks = {
+        "rows_35_in_suite_order": [r["board"] for r in out_rows] == ids and len(ids) == 35,
+        "mean_T2_is_summary_json": mean == summary.get("mean_T2"),
+        "clean_is_summary_json": clean == summary.get("clean"),
+        "P0_fails_is_summary_json": sum(not r["P0"] for r in out_rows) == summary.get("P0_fails"),
+        "every_row_p1_e7": all(r["scorer"] == "p1" and r["evaluator"] == "e7" for r in out_rows),
+        "meta_suite_and_sha": key.get("suite") == SUITE and key.get("manifest_sha256") == suite_sha,
+        "meta_source_grid": key.get("source") == "grid" and key.get("scorer") == "p1",
+        "tree_record_9_waves": sorted(waves) == [str(i) for i in range(1, 10)],
+        "tree_one_commit_clean_eval": len(commits) == 1 and all(
+            v.get("status_porcelain_eval") == "" and v.get("same_eval_tree_as_release") is True
+            and v.get("post_tree_clean") is True for v in waves.values()),
+        "load_record_9_waves": sorted(tm["wave_min"]) == [str(i) for i in range(1, 10)],
+        "a_P0_fail_row_has_T2_0": all(r["T2"] == 0.0 and not r["clean"] for r in out_rows if not r["P0"]),
+    }
+    loaded = tm["loaded_waves"]
+    return {
+        "first_line": FIRST.format(n=n), "bead": BEAD, "run_id": run_id, "run_number": n, "suite": SUITE,
+        "suite_sha256": suite_sha, "suite_release_commit": REL, "evaluator": "e7", "scorer": "p1",
+        "source": "grid", "grid": key.get("grid"), "inner_router": key.get("inner_router"),
+        "tree": {"commit": commits, "status_porcelain_eval": sorted({v.get("status_porcelain_eval") for v in
+                                                                      waves.values()}, key=str),
+                 "eval_equals_release_commit": all(v.get("same_eval_tree_as_release") is True
+                                                   for v in waves.values()) and bool(waves),
+                 "record": f"runs/eval/{run_id}/{SUITE}/tree_record.json"},
+        "n": len(out_rows), "mean_T2": mean, "clean": clean,
+        "P0_fails": sum(not r["P0"] for r in out_rows), "T0_fails": sum(not r["T0"] for r in out_rows),
+        "T1_above_0": sum((r["T1"] or 0) > 0 for r in out_rows),
+        "mean_T2_note": "over all 35 boards; a board with no grid fit fails P0 and counts T2 0 (eval.place_suite's "
+                        "summarize)",
+        "wall": {**{k: tm[k] for k in ("first_pre", "last_post", "wall_min", "wave_min", "wave_min_sum",
+                                       "longest_wave", "steps")},
+                 "note": "wall_min = first pre to last post; for a run split over steps read wave_min_sum"},
+        "load": {"rule": f"a wave is LOADED when a runs/state/load.tsv sample between its pre and post stamps or "
+                         f"its post reading shows a 1-minute load above {tm['loaded_above']} (the task's 20, raised "
+                         "to place-v1's largest stored grid post reading 16.4 plus 5); a 1-minute load above 6 "
+                         "before a wave marks it",
+                 "loaded_waves": loaded, "loaded_boards": [r["board"] for r in out_rows if r["loaded_wave"]],
+                 "marked_waves": tm["marked_waves"], "pre_load1": tm["pre_load1"], "post_load1": tm["post_load1"],
+                 "tsv_samples": tm["tsv_samples"],
+                 "tsv_samples_between_waves [time, load1, wave before]": tm["gap_samples"]},
+        "may_enter_floor_and_bar": not loaded,
+        "may_enter_note": "a run with a LOADED wave stays informational and does not enter the floor or the bar; "
+                          "whether this run enters is the publish step's reading, not this report's",
+        "named_rows": named, "checks": checks, "checks_failed": [k for k, v in checks.items() if not v],
+        "rows": out_rows}
+
+
+def markdown(rep: dict) -> str:
+    L = [rep["first_line"], "",
+         f"# place-v2 grid run {rep['run_number']} ({rep['run_id']})", "",
+         f"- Evaluator {rep['evaluator']}, scorer {rep['scorer']}; suite {rep['suite']} "
+         f"(sha256 {rep['suite_sha256'][:8]}, release commit {rep['suite_release_commit']}); source grid packing.",
+         f"- Tree: commit {', '.join(c[:7] for c in rep['tree']['commit'])}; `git status --porcelain -- eval` "
+         f"empty: {rep['tree']['status_porcelain_eval'] == ['']}; eval/ equals the release commit's: "
+         f"{rep['tree']['eval_equals_release_commit']}.",
+         f"- Inner router pin: {rep['inner_router'].get('name')} at {rep['inner_router'].get('commit')} "
+         f"(budget {rep['inner_router'].get('budget_s')} s, seed {rep['inner_router'].get('seed')}).",
+         f"- Mean T2 {rep['mean_T2']} over {rep['n']} boards; clean {rep['clean']} of {rep['n']}; P0 fails "
+         f"{rep['P0_fails']}; T0 fails {rep['T0_fails']}; boards with shorts {rep['T1_above_0']}.",
+         f"- Wall: {rep['wall']['wall_min']} min from the first pre ({rep['wall']['first_pre']}) to the last post "
+         f"({rep['wall']['last_post']}); longest wave {rep['wall']['longest_wave']} "
+         f"({rep['wall']['wave_min'].get(rep['wall']['longest_wave'])} min).",
+         f"- LOADED waves: {rep['load']['loaded_waves'] or 'none'}; marked before the wave: "
+         f"{rep['load']['marked_waves'] or 'none'}. {rep['load']['rule']}.",
+         f"- Closing checks failed: {rep['checks_failed'] or 'none'} ({len(rep['checks'])} checks)."]
+    for k, v in rep["named_rows"].items():
+        L.append(f"- {k}: {len(v)}" + (": " + ", ".join(v) if v else ""))
+    L += ["", "| board | wave | P0 | T0 | T1 | T2 | T3 | clean | seconds |", "|---|---|---|---|---|---|---|---|---|"]
+    for r in rep["rows"]:
+        L.append(f"| {r['board']} | {r['wave']} | {'ok' if r['P0'] else 'FAIL'} | {'ok' if r['T0'] else 'FAIL'} | "
+                 f"{'-' if r['T1'] is None else r['T1']} | {r['T2']} | {'-' if r['T3'] is None else r['T3']} | "
+                 f"{'yes' if r['clean'] else 'no'} | {r['seconds']} |")
+    return "\n".join(L) + "\n"
+
+
+def main(argv: list) -> int:
+    run_id, n, check = argv[0], int(argv[1]), "--check" in argv
+    run = ROOT / "runs/eval" / run_id / SUITE
+    man = (ROOT / SUITE_FILE).read_bytes()
+    ids = json.loads(man)["ids"]
+    rows = [json.loads(x) for x in (run / "rows.jsonl").read_text().splitlines() if x.strip()]
+    sp = run / "summary.json"
+    summary = json.loads(sp.read_text()) if sp.exists() else None
+    why = finished(rows, summary, ids)
+    if why:
+        print(json.dumps({"refused": "run not finished", "why": why}))
+        return 2
+    loads = [json.loads(x) for x in (ROOT / LOADS).read_text().splitlines() if x.strip()]
+    rep = build(run_id, n, rows, summary, json.loads((run / "meta.json").read_text()),
+                json.loads((run / "tree_record.json").read_text()), loads, ids, hashlib.sha256(man).hexdigest(),
+                read_tsv(ROOT / "runs/state/load.tsv"))
+    base = ROOT / "scoreboard/reports" / f"{rep['wall']['last_post'][:10]}-place-v2-grid-run{n}"
+    text = json.dumps(rep, indent=1) + "\n"
+    if check:
+        same = base.with_suffix(".json").exists() and base.with_suffix(".json").read_text() == text
+    else:
+        base.with_suffix(".json").write_text(text)
+        base.with_suffix(".md").write_text(markdown(rep))
+        same = True
+    print(json.dumps({"report": str(base.relative_to(ROOT)) + ".json", "check_same": same, "n": rep["n"],
+                      "mean_T2": rep["mean_T2"], "clean": rep["clean"], "P0_fails": rep["P0_fails"],
+                      "T0_fails": rep["T0_fails"], "wall_min": rep["wall"]["wall_min"],
+                      "longest_wave": [rep["wall"]["longest_wave"],
+                                       rep["wall"]["wave_min"].get(rep["wall"]["longest_wave"])],
+                      "loaded_waves": rep["load"]["loaded_waves"], "marked_waves": rep["load"]["marked_waves"],
+                      "checks_failed": rep["checks_failed"],
+                      "named": {k.split(" ")[0]: len(v) for k, v in rep["named_rows"].items()}}))
+    return 0 if same and not rep["checks_failed"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
