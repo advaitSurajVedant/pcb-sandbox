@@ -1,0 +1,2171 @@
+{
+ "id": "rule-a-options-v21-e7",
+ "label": "measurement, no verdict",
+ "task": "pcb-n1bx",
+ "champion": "fr-keepout@v21",
+ "release": "e7",
+ "release_commit": "fdd5eef",
+ "request": "comms/rfc/2026-10-11-promote-comparison-flipping-boards.md",
+ "rules": {
+  "draft": "scoreboard/reports/2026-10-11-rule-a-options-v21-e7-draft.md",
+  "reading_sha256": "fcf4de8c4ee54394c873b9dac59c92666bb497061332c3d0681f2e9f9c66de4d",
+  "reading_in_draft": true,
+  "written": "2026-10-11T17:03:44-07:00",
+  "head": "856d144"
+ },
+ "params": {
+  "T2_TOL": 0.005,
+  "GATE_EPS": 0.005,
+  "N_BOOT": 10000,
+  "SEED": 0,
+  "CONF": 0.95
+ },
+ "control": {
+  "against": "scoreboard/reports/2026-10-11-rule-a-null-v21-e7.json",
+  "null_report_sha256": "86591850448778461eefa77bc404a016c32f92e4f06a5ce3a8ab6846ec0cc5ab",
+  "differences": {},
+  "reproduced": [
+   "dev-v2",
+   "dev-v1"
+  ]
+ },
+ "suites_measured": [
+  "dev-v2",
+  "dev-v1"
+ ],
+ "suites_not_measured": [],
+ "reading": {
+  "dev-v2": {
+   "released": {
+    "cond2_holds": 0,
+    "own_bar": 0,
+    "leave_one_out": 0,
+    "sentence": "under released, condition 2 holds in 0 of 6 null lines (own bar 0 of 3, leave one out 0 of 3) on dev-v2",
+    "failing": [
+     "c1 own bar: clean share",
+     "c2 own bar: clean share",
+     "c3 own bar: clean share",
+     "c1 leave one out: clean share",
+     "c2 leave one out: clean share and T2",
+     "c3 leave one out: clean share"
+    ],
+    "controls": {
+     "WORSE-1": {
+      "stopped_by": [
+       "2",
+       "3",
+       "4"
+      ],
+      "seen_by": [
+       "4"
+      ],
+      "cond2_failing_halves": [
+       "clean share"
+      ]
+     },
+     "WORSE-3": {
+      "stopped_by": [
+       "2",
+       "3",
+       "4"
+      ],
+      "seen_by": [
+       "4"
+      ],
+      "cond2_failing_halves": [
+       "clean share"
+      ]
+     }
+    },
+    "line_4": {
+     "label": "not a verdict",
+     "cond2_holds": false,
+     "failing_halves": [
+      "clean share"
+     ],
+     "failing_conditions": [
+      "2"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    }
+   },
+   "A": {
+    "cond2_holds": 4,
+    "own_bar": 3,
+    "leave_one_out": 1,
+    "sentence": "under A, condition 2 holds in 4 of 6 null lines (own bar 3 of 3, leave one out 1 of 3) on dev-v2",
+    "failing": [
+     "c1 leave one out: clean share",
+     "c2 leave one out: T2"
+    ],
+    "controls": {
+     "WORSE-1": {
+      "stopped_by": [
+       "2",
+       "3",
+       "4"
+      ],
+      "seen_by": [
+       "2",
+       "4"
+      ],
+      "cond2_failing_halves": [
+       "clean share"
+      ]
+     },
+     "WORSE-3": {
+      "stopped_by": [
+       "2",
+       "3",
+       "4"
+      ],
+      "seen_by": [
+       "2",
+       "4"
+      ],
+      "cond2_failing_halves": [
+       "clean share"
+      ]
+     }
+    },
+    "line_4": {
+     "label": "not a verdict",
+     "cond2_holds": true,
+     "failing_halves": [],
+     "failing_conditions": [],
+     "all_five_hold": true,
+     "promote_branch": true
+    }
+   },
+   "B": {
+    "cond2_holds": 4,
+    "own_bar": 3,
+    "leave_one_out": 1,
+    "sentence": "under B, condition 2 holds in 4 of 6 null lines (own bar 3 of 3, leave one out 1 of 3) on dev-v2",
+    "failing": [
+     "c1 leave one out: clean share",
+     "c2 leave one out: T2"
+    ],
+    "controls": {
+     "WORSE-1": {
+      "stopped_by": [
+       "2",
+       "3",
+       "4"
+      ],
+      "seen_by": [
+       "2",
+       "4"
+      ],
+      "cond2_failing_halves": [
+       "clean share"
+      ]
+     },
+     "WORSE-3": {
+      "stopped_by": [
+       "2",
+       "3",
+       "4"
+      ],
+      "seen_by": [
+       "2",
+       "4"
+      ],
+      "cond2_failing_halves": [
+       "clean share"
+      ]
+     }
+    },
+    "line_4": {
+     "label": "not a verdict",
+     "cond2_holds": true,
+     "failing_halves": [],
+     "failing_conditions": [],
+     "all_five_hold": true,
+     "promote_branch": true
+    }
+   }
+  },
+  "dev-v1": {
+   "released": {
+    "cond2_holds": 6,
+    "own_bar": 3,
+    "leave_one_out": 3,
+    "sentence": "under released, condition 2 holds in 6 of 6 null lines (own bar 3 of 3, leave one out 3 of 3) on dev-v1",
+    "failing": [],
+    "controls": {
+     "WORSE-1": {
+      "stopped_by": [
+       "2",
+       "3",
+       "4"
+      ],
+      "seen_by": [
+       "2",
+       "4"
+      ],
+      "cond2_failing_halves": [
+       "clean share"
+      ]
+     },
+     "WORSE-3": {
+      "stopped_by": [
+       "2",
+       "3",
+       "4"
+      ],
+      "seen_by": [
+       "2",
+       "4"
+      ],
+      "cond2_failing_halves": [
+       "clean share"
+      ]
+     }
+    },
+    "line_4": {
+     "label": "not a verdict",
+     "cond2_holds": true,
+     "failing_halves": [],
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    }
+   },
+   "A": {
+    "cond2_holds": 6,
+    "own_bar": 3,
+    "leave_one_out": 3,
+    "sentence": "under A, condition 2 holds in 6 of 6 null lines (own bar 3 of 3, leave one out 3 of 3) on dev-v1",
+    "failing": [],
+    "controls": {
+     "WORSE-1": {
+      "stopped_by": [
+       "2",
+       "3",
+       "4"
+      ],
+      "seen_by": [
+       "2",
+       "4"
+      ],
+      "cond2_failing_halves": [
+       "clean share"
+      ]
+     },
+     "WORSE-3": {
+      "stopped_by": [
+       "2",
+       "3",
+       "4"
+      ],
+      "seen_by": [
+       "2",
+       "4"
+      ],
+      "cond2_failing_halves": [
+       "clean share"
+      ]
+     }
+    },
+    "line_4": {
+     "label": "not a verdict",
+     "cond2_holds": true,
+     "failing_halves": [],
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    }
+   },
+   "B": {
+    "cond2_holds": 6,
+    "own_bar": 3,
+    "leave_one_out": 3,
+    "sentence": "under B, condition 2 holds in 6 of 6 null lines (own bar 3 of 3, leave one out 3 of 3) on dev-v1",
+    "failing": [],
+    "controls": {
+     "WORSE-1": {
+      "stopped_by": [
+       "2",
+       "3",
+       "4"
+      ],
+      "seen_by": [
+       "2",
+       "4"
+      ],
+      "cond2_failing_halves": [
+       "clean share"
+      ]
+     },
+     "WORSE-3": {
+      "stopped_by": [
+       "2",
+       "3",
+       "4"
+      ],
+      "seen_by": [
+       "2",
+       "4"
+      ],
+      "cond2_failing_halves": [
+       "clean share"
+      ]
+     }
+    },
+    "line_4": {
+     "label": "not a verdict",
+     "cond2_holds": true,
+     "failing_halves": [],
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    }
+   }
+  }
+ },
+ "lines": [
+  {
+   "kind": "v22",
+   "suite": "dev-v2",
+   "side": "v21's bar",
+   "run": "-",
+   "tag": "dev-v2 v22 rows (not a verdict)",
+   "a_rows": 62,
+   "b_rows": 168,
+   "role": "dev",
+   "decision": "inconclusive",
+   "reason": "failed 2_not_worse",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": true,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 56,
+    "mean": 0.013799,
+    "lo": 0.002363,
+    "hi": 0.028063
+   },
+   "won": 13,
+   "lost": 5,
+   "tied": 38,
+   "regressed_boards": [],
+   "a_clean": 16.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 56,
+      "mean": -0.02381,
+      "lo": -0.053571,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 53,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [],
+     "all_five_hold": true,
+     "promote_branch": true,
+     "steady_boards": 53,
+     "left_out": [
+      "pcbench__cat-trainer_teensy_base_pcb",
+      "pcbench__deskbot_breakout",
+      "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+     ],
+     "a_below_b_on_steady": []
+    },
+    "B": {
+     "clean_share": {
+      "n": 56,
+      "mean": -0.02381,
+      "lo": -0.053571,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.063135,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [],
+     "all_five_hold": true,
+     "promote_branch": true,
+     "margin": {
+      "rows_a_board": 3,
+      "sum_of_variances": 1.0,
+      "se": 0.025254,
+      "se_x_2_5": 0.063135,
+      "m": 0.063135,
+      "m_in_boards": 3.535534
+     }
+    }
+   }
+  },
+  {
+   "kind": "null",
+   "suite": "dev-v2",
+   "side": "own bar",
+   "run": 1,
+   "tag": "dev-v2 c1 own bar",
+   "a_rows": 56,
+   "b_rows": 168,
+   "role": "dev",
+   "decision": "inconclusive",
+   "reason": "failed 2_not_worse, 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 56,
+    "mean": 0.001405,
+    "lo": -0.000517,
+    "hi": 0.004147
+   },
+   "won": 9,
+   "lost": 6,
+   "tied": 41,
+   "regressed_boards": [],
+   "a_clean": 16.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 56,
+      "mean": -0.02381,
+      "lo": -0.053571,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 53,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 53,
+     "left_out": [
+      "pcbench__cat-trainer_teensy_base_pcb",
+      "pcbench__deskbot_breakout",
+      "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+     ],
+     "a_below_b_on_steady": []
+    },
+    "B": {
+     "clean_share": {
+      "n": 56,
+      "mean": -0.02381,
+      "lo": -0.053571,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.063135,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 3,
+      "sum_of_variances": 1.0,
+      "se": 0.025254,
+      "se_x_2_5": 0.063135,
+      "m": 0.063135,
+      "m_in_boards": 3.535534
+     }
+    }
+   }
+  },
+  {
+   "kind": "null",
+   "suite": "dev-v2",
+   "side": "own bar",
+   "run": 2,
+   "tag": "dev-v2 c2 own bar",
+   "a_rows": 56,
+   "b_rows": 168,
+   "role": "dev",
+   "decision": "inconclusive",
+   "reason": "failed 2_not_worse, 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 56,
+    "mean": -0.001308,
+    "lo": -0.004057,
+    "hi": 0.000939
+   },
+   "won": 5,
+   "lost": 12,
+   "tied": 39,
+   "regressed_boards": [],
+   "a_clean": 18.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 56,
+      "mean": 0.011905,
+      "lo": -0.011905,
+      "hi": 0.041667
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 53,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 53,
+     "left_out": [
+      "pcbench__cat-trainer_teensy_base_pcb",
+      "pcbench__deskbot_breakout",
+      "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+     ],
+     "a_below_b_on_steady": []
+    },
+    "B": {
+     "clean_share": {
+      "n": 56,
+      "mean": 0.011905,
+      "lo": -0.011905,
+      "hi": 0.041667
+     },
+     "clean_lower_end_tested_against": -0.063135,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 3,
+      "sum_of_variances": 1.0,
+      "se": 0.025254,
+      "se_x_2_5": 0.063135,
+      "m": 0.063135,
+      "m_in_boards": 3.535534
+     }
+    }
+   }
+  },
+  {
+   "kind": "null",
+   "suite": "dev-v2",
+   "side": "own bar",
+   "run": 3,
+   "tag": "dev-v2 c3 own bar",
+   "a_rows": 56,
+   "b_rows": 168,
+   "role": "dev",
+   "decision": "inconclusive",
+   "reason": "failed 2_not_worse, 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 56,
+    "mean": -9.8e-05,
+    "lo": -0.002157,
+    "hi": 0.001744
+   },
+   "won": 9,
+   "lost": 8,
+   "tied": 39,
+   "regressed_boards": [],
+   "a_clean": 18.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 56,
+      "mean": 0.011905,
+      "lo": -0.011905,
+      "hi": 0.041667
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 53,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 53,
+     "left_out": [
+      "pcbench__cat-trainer_teensy_base_pcb",
+      "pcbench__deskbot_breakout",
+      "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+     ],
+     "a_below_b_on_steady": []
+    },
+    "B": {
+     "clean_share": {
+      "n": 56,
+      "mean": 0.011905,
+      "lo": -0.011905,
+      "hi": 0.041667
+     },
+     "clean_lower_end_tested_against": -0.063135,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 3,
+      "sum_of_variances": 1.0,
+      "se": 0.025254,
+      "se_x_2_5": 0.063135,
+      "m": 0.063135,
+      "m_in_boards": 3.535534
+     }
+    }
+   }
+  },
+  {
+   "kind": "null",
+   "suite": "dev-v2",
+   "side": "leave one out",
+   "run": 1,
+   "tag": "dev-v2 c1 leave one out",
+   "a_rows": 56,
+   "b_rows": 112,
+   "role": "dev",
+   "decision": "reject",
+   "reason": "failed 4_no_regression",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": false,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 56,
+    "mean": 0.002108,
+    "lo": -0.000776,
+    "hi": 0.00622
+   },
+   "won": 13,
+   "lost": 6,
+   "tied": 37,
+   "regressed_boards": [
+    "pcbench__cat-trainer_teensy_base_pcb"
+   ],
+   "a_clean": 16.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 56,
+      "mean": -0.035714,
+      "lo": -0.080357,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 54,
+      "mean": -0.018519,
+      "lo": -0.055556,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 54,
+     "left_out": [
+      "pcbench__deskbot_breakout",
+      "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+     ],
+     "a_below_b_on_steady": [
+      "pcbench__cat-trainer_teensy_base_pcb"
+     ]
+    },
+    "B": {
+     "clean_share": {
+      "n": 56,
+      "mean": -0.035714,
+      "lo": -0.080357,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.063135,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 2,
+      "sum_of_variances": 1.0,
+      "se": 0.025254,
+      "se_x_2_5": 0.063135,
+      "m": 0.063135,
+      "m_in_boards": 3.535534
+     }
+    }
+   }
+  },
+  {
+   "kind": "null",
+   "suite": "dev-v2",
+   "side": "leave one out",
+   "run": 2,
+   "tag": "dev-v2 c2 leave one out",
+   "a_rows": 56,
+   "b_rows": 112,
+   "role": "dev",
+   "decision": "inconclusive",
+   "reason": "failed 2_not_worse, 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 56,
+    "mean": -0.001962,
+    "lo": -0.006085,
+    "hi": 0.001408
+   },
+   "won": 7,
+   "lost": 12,
+   "tied": 37,
+   "regressed_boards": [],
+   "a_clean": 18.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 56,
+      "mean": 0.017857,
+      "lo": -0.017857,
+      "hi": 0.0625
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share",
+      "T2"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 54,
+      "mean": 0.018519,
+      "lo": 0.0,
+      "hi": 0.055556
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "T2"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 54,
+     "left_out": [
+      "pcbench__cat-trainer_teensy_base_pcb",
+      "pcbench__deskbot_breakout"
+     ],
+     "a_below_b_on_steady": []
+    },
+    "B": {
+     "clean_share": {
+      "n": 56,
+      "mean": 0.017857,
+      "lo": -0.017857,
+      "hi": 0.0625
+     },
+     "clean_lower_end_tested_against": -0.063135,
+     "failing_halves": [
+      "T2"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 2,
+      "sum_of_variances": 1.0,
+      "se": 0.025254,
+      "se_x_2_5": 0.063135,
+      "m": 0.063135,
+      "m_in_boards": 3.535534
+     }
+    }
+   }
+  },
+  {
+   "kind": "null",
+   "suite": "dev-v2",
+   "side": "leave one out",
+   "run": 3,
+   "tag": "dev-v2 c3 leave one out",
+   "a_rows": 56,
+   "b_rows": 112,
+   "role": "dev",
+   "decision": "inconclusive",
+   "reason": "failed 2_not_worse, 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 56,
+    "mean": -0.000146,
+    "lo": -0.003236,
+    "hi": 0.002616
+   },
+   "won": 11,
+   "lost": 9,
+   "tied": 36,
+   "regressed_boards": [],
+   "a_clean": 18.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 56,
+      "mean": 0.017857,
+      "lo": -0.017857,
+      "hi": 0.0625
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 54,
+      "mean": 0.018519,
+      "lo": 0.0,
+      "hi": 0.055556
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 54,
+     "left_out": [
+      "pcbench__cat-trainer_teensy_base_pcb",
+      "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+     ],
+     "a_below_b_on_steady": []
+    },
+    "B": {
+     "clean_share": {
+      "n": 56,
+      "mean": 0.017857,
+      "lo": -0.017857,
+      "hi": 0.0625
+     },
+     "clean_lower_end_tested_against": -0.063135,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 2,
+      "sum_of_variances": 1.0,
+      "se": 0.025254,
+      "se_x_2_5": 0.063135,
+      "m": 0.063135,
+      "m_in_boards": 3.535534
+     }
+    }
+   }
+  },
+  {
+   "kind": "v22",
+   "suite": "dev-v1",
+   "side": "v21's bar",
+   "run": "-",
+   "tag": "dev-v1 v22 rows (not a verdict)",
+   "a_rows": 97,
+   "b_rows": 291,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "failed 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 0,
+   "lost": 0,
+   "tied": 97,
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 97,
+     "left_out": [],
+     "a_below_b_on_steady": []
+    },
+    "B": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 3,
+      "sum_of_variances": 0.0,
+      "se": 0.0,
+      "se_x_2_5": 0.0,
+      "m": 0.005,
+      "m_in_boards": 0.485
+     }
+    }
+   }
+  },
+  {
+   "kind": "null",
+   "suite": "dev-v1",
+   "side": "own bar",
+   "run": 1,
+   "tag": "dev-v1 c1 own bar",
+   "a_rows": 97,
+   "b_rows": 291,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "failed 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 0,
+   "lost": 0,
+   "tied": 97,
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 97,
+     "left_out": [],
+     "a_below_b_on_steady": []
+    },
+    "B": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 3,
+      "sum_of_variances": 0.0,
+      "se": 0.0,
+      "se_x_2_5": 0.0,
+      "m": 0.005,
+      "m_in_boards": 0.485
+     }
+    }
+   }
+  },
+  {
+   "kind": "null",
+   "suite": "dev-v1",
+   "side": "own bar",
+   "run": 2,
+   "tag": "dev-v1 c2 own bar",
+   "a_rows": 97,
+   "b_rows": 291,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "failed 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 0,
+   "lost": 0,
+   "tied": 97,
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 97,
+     "left_out": [],
+     "a_below_b_on_steady": []
+    },
+    "B": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 3,
+      "sum_of_variances": 0.0,
+      "se": 0.0,
+      "se_x_2_5": 0.0,
+      "m": 0.005,
+      "m_in_boards": 0.485
+     }
+    }
+   }
+  },
+  {
+   "kind": "null",
+   "suite": "dev-v1",
+   "side": "own bar",
+   "run": 3,
+   "tag": "dev-v1 c3 own bar",
+   "a_rows": 97,
+   "b_rows": 291,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "failed 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 0,
+   "lost": 0,
+   "tied": 97,
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 97,
+     "left_out": [],
+     "a_below_b_on_steady": []
+    },
+    "B": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 3,
+      "sum_of_variances": 0.0,
+      "se": 0.0,
+      "se_x_2_5": 0.0,
+      "m": 0.005,
+      "m_in_boards": 0.485
+     }
+    }
+   }
+  },
+  {
+   "kind": "null",
+   "suite": "dev-v1",
+   "side": "leave one out",
+   "run": 1,
+   "tag": "dev-v1 c1 leave one out",
+   "a_rows": 97,
+   "b_rows": 194,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "gate holds on guard; promotion needs the dev suite",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": true,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 2,
+   "lost": 0,
+   "tied": 95,
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [],
+     "all_five_hold": true,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [],
+     "all_five_hold": true,
+     "promote_branch": false,
+     "steady_boards": 97,
+     "left_out": [],
+     "a_below_b_on_steady": []
+    },
+    "B": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [],
+     "all_five_hold": true,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 2,
+      "sum_of_variances": 0.0,
+      "se": 0.0,
+      "se_x_2_5": 0.0,
+      "m": 0.005,
+      "m_in_boards": 0.485
+     }
+    }
+   }
+  },
+  {
+   "kind": "null",
+   "suite": "dev-v1",
+   "side": "leave one out",
+   "run": 2,
+   "tag": "dev-v1 c2 leave one out",
+   "a_rows": 97,
+   "b_rows": 194,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "failed 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 1,
+   "lost": 1,
+   "tied": 95,
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 97,
+     "left_out": [],
+     "a_below_b_on_steady": []
+    },
+    "B": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 2,
+      "sum_of_variances": 0.0,
+      "se": 0.0,
+      "se_x_2_5": 0.0,
+      "m": 0.005,
+      "m_in_boards": 0.485
+     }
+    }
+   }
+  },
+  {
+   "kind": "null",
+   "suite": "dev-v1",
+   "side": "leave one out",
+   "run": 3,
+   "tag": "dev-v1 c3 leave one out",
+   "a_rows": 97,
+   "b_rows": 194,
+   "role": "guard",
+   "decision": "inconclusive",
+   "reason": "failed 3_improves",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": true,
+    "3_improves": false,
+    "4_no_regression": true,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 0,
+   "lost": 3,
+   "tied": 94,
+   "regressed_boards": [],
+   "a_clean": 96.0,
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 97,
+     "left_out": [],
+     "a_below_b_on_steady": []
+    },
+    "B": {
+     "clean_share": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [],
+     "cond2_holds": true,
+     "failing_conditions": [
+      "3"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 2,
+      "sum_of_variances": 0.0,
+      "se": 0.0,
+      "se_x_2_5": 0.0,
+      "m": 0.005,
+      "m_in_boards": 0.485
+     }
+    }
+   }
+  },
+  {
+   "kind": "worse",
+   "suite": "dev-v2",
+   "side": "own bar",
+   "run": 1,
+   "tag": "dev-v2 WORSE-1",
+   "a_rows": 56,
+   "b_rows": 168,
+   "role": "dev",
+   "decision": "reject",
+   "reason": "failed 4_no_regression",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": false,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 56,
+    "mean": 0.001405,
+    "lo": -0.000517,
+    "hi": 0.004147
+   },
+   "won": 9,
+   "lost": 6,
+   "tied": 41,
+   "regressed_boards": [
+    "pcbench__AmpOne_dev-AmpOne"
+   ],
+   "a_clean": 15.0,
+   "boards_set_unclean": [
+    "pcbench__AmpOne_dev-AmpOne"
+   ],
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 56,
+      "mean": -0.041667,
+      "lo": -0.089286,
+      "hi": -0.005952
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 53,
+      "mean": -0.018868,
+      "lo": -0.056604,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 53,
+     "left_out": [
+      "pcbench__cat-trainer_teensy_base_pcb",
+      "pcbench__deskbot_breakout",
+      "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+     ],
+     "a_below_b_on_steady": [
+      "pcbench__AmpOne_dev-AmpOne"
+     ]
+    },
+    "B": {
+     "clean_share": {
+      "n": 56,
+      "mean": -0.041667,
+      "lo": -0.089286,
+      "hi": -0.005952
+     },
+     "clean_lower_end_tested_against": -0.063135,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 3,
+      "sum_of_variances": 1.0,
+      "se": 0.025254,
+      "se_x_2_5": 0.063135,
+      "m": 0.063135,
+      "m_in_boards": 3.535534
+     }
+    }
+   }
+  },
+  {
+   "kind": "worse",
+   "suite": "dev-v2",
+   "side": "own bar",
+   "run": 1,
+   "tag": "dev-v2 WORSE-3",
+   "a_rows": 56,
+   "b_rows": 168,
+   "role": "dev",
+   "decision": "reject",
+   "reason": "failed 4_no_regression",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": false,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 56,
+    "mean": 0.001405,
+    "lo": -0.000517,
+    "hi": 0.004147
+   },
+   "won": 9,
+   "lost": 6,
+   "tied": 41,
+   "regressed_boards": [
+    "pcbench__AmpOne_dev-AmpOne",
+    "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+    "pcbench__PCB_serie_led_strip"
+   ],
+   "a_clean": 13.0,
+   "boards_set_unclean": [
+    "pcbench__AmpOne_dev-AmpOne",
+    "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+    "pcbench__PCB_serie_led_strip"
+   ],
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 56,
+      "mean": -0.077381,
+      "lo": -0.14881,
+      "hi": -0.02381
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 53,
+      "mean": -0.056604,
+      "lo": -0.132075,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 53,
+     "left_out": [
+      "pcbench__cat-trainer_teensy_base_pcb",
+      "pcbench__deskbot_breakout",
+      "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+     ],
+     "a_below_b_on_steady": [
+      "pcbench__AmpOne_dev-AmpOne",
+      "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+      "pcbench__PCB_serie_led_strip"
+     ]
+    },
+    "B": {
+     "clean_share": {
+      "n": 56,
+      "mean": -0.077381,
+      "lo": -0.14881,
+      "hi": -0.02381
+     },
+     "clean_lower_end_tested_against": -0.063135,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 3,
+      "sum_of_variances": 1.0,
+      "se": 0.025254,
+      "se_x_2_5": 0.063135,
+      "m": 0.063135,
+      "m_in_boards": 3.535534
+     }
+    }
+   }
+  },
+  {
+   "kind": "worse",
+   "suite": "dev-v1",
+   "side": "own bar",
+   "run": 1,
+   "tag": "dev-v1 WORSE-1",
+   "a_rows": 97,
+   "b_rows": 291,
+   "role": "guard",
+   "decision": "reject",
+   "reason": "failed 4_no_regression",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": false,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 0,
+   "lost": 0,
+   "tied": 97,
+   "regressed_boards": [
+    "opulo-inc__lumenpnp__blade-ph-idc-adapter__33b689"
+   ],
+   "a_clean": 95.0,
+   "boards_set_unclean": [
+    "opulo-inc__lumenpnp__blade-ph-idc-adapter__33b689"
+   ],
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 97,
+      "mean": -0.010309,
+      "lo": -0.030928,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 97,
+      "mean": -0.010309,
+      "lo": -0.030928,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 97,
+     "left_out": [],
+     "a_below_b_on_steady": [
+      "opulo-inc__lumenpnp__blade-ph-idc-adapter__33b689"
+     ]
+    },
+    "B": {
+     "clean_share": {
+      "n": 97,
+      "mean": -0.010309,
+      "lo": -0.030928,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 3,
+      "sum_of_variances": 0.0,
+      "se": 0.0,
+      "se_x_2_5": 0.0,
+      "m": 0.005,
+      "m_in_boards": 0.485
+     }
+    }
+   }
+  },
+  {
+   "kind": "worse",
+   "suite": "dev-v1",
+   "side": "own bar",
+   "run": 1,
+   "tag": "dev-v1 WORSE-3",
+   "a_rows": 97,
+   "b_rows": 291,
+   "role": "guard",
+   "decision": "reject",
+   "reason": "failed 4_no_regression",
+   "conditions": {
+    "1_integrity_and_no_shorts": true,
+    "2_not_worse": false,
+    "3_improves": false,
+    "4_no_regression": false,
+    "5_same_conditions": true
+   },
+   "T2": {
+    "n": 97,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "won": 0,
+   "lost": 0,
+   "tied": 97,
+   "regressed_boards": [
+    "opulo-inc__lumenpnp__blade-ph-idc-adapter__33b689",
+    "opulo-inc__lumenpnp__pi-interface__548176",
+    "opulo-inc__lumenpnp__xy-limit__804daf"
+   ],
+   "a_clean": 93.0,
+   "boards_set_unclean": [
+    "opulo-inc__lumenpnp__blade-ph-idc-adapter__33b689",
+    "opulo-inc__lumenpnp__pi-interface__548176",
+    "opulo-inc__lumenpnp__xy-limit__804daf"
+   ],
+   "options": {
+    "released": {
+     "clean_share": {
+      "n": 97,
+      "mean": -0.030928,
+      "lo": -0.072165,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false
+    },
+    "A": {
+     "clean_share": {
+      "n": 97,
+      "mean": -0.030928,
+      "lo": -0.072165,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "steady_boards": 97,
+     "left_out": [],
+     "a_below_b_on_steady": [
+      "opulo-inc__lumenpnp__blade-ph-idc-adapter__33b689",
+      "opulo-inc__lumenpnp__pi-interface__548176",
+      "opulo-inc__lumenpnp__xy-limit__804daf"
+     ]
+    },
+    "B": {
+     "clean_share": {
+      "n": 97,
+      "mean": -0.030928,
+      "lo": -0.072165,
+      "hi": 0.0
+     },
+     "clean_lower_end_tested_against": -0.005,
+     "failing_halves": [
+      "clean share"
+     ],
+     "cond2_holds": false,
+     "failing_conditions": [
+      "2",
+      "3",
+      "4"
+     ],
+     "all_five_hold": false,
+     "promote_branch": false,
+     "margin": {
+      "rows_a_board": 3,
+      "sum_of_variances": 0.0,
+      "se": 0.0,
+      "se_x_2_5": 0.0,
+      "m": 0.005,
+      "m_in_boards": 0.485
+     }
+    }
+   }
+  }
+ ],
+ "sources": {
+  "dev-v2": {
+   "champion_runs": [
+    "runs/eval/fr-keepout@v21-e7-c1/dev-v2/summary.json",
+    "runs/eval/fr-keepout@v21-e7-c2/dev-v2/summary.json",
+    "runs/eval/fr-keepout@v21-e7-c3/dev-v2/summary.json"
+   ],
+   "champion_runs_sha256": [
+    "88c340151c3989628a7ce0af18ff90e17551bccafe262ceebfd8fac03b8e562e",
+    "cb83eeae4d5b49ad379d5b13f2a00044b71c1cd4bb483d368f9b3624ea9e8f61",
+    "9002d5dfa799cbc9a253995d118d85287369bf12fc04bf08f7d473b39eb4835b"
+   ],
+   "v22_first": {
+    "run": "runs/eval/fr-keepout@v22-e7-c1/dev-v2/summary.json",
+    "sha256": "52bbc8872003e4075c82dc522f5148e87047e1773ef194475f3e07f39585ab87",
+    "rows": 56
+   },
+   "v22_second": [
+    {
+     "run": "runs/eval/fr-keepout@v22-e7-rr/dev-v2/summary.json",
+     "sha256": "824df69bd6fd2f208ffa93b27597198c114ba13806e97a51e5e2587f2a0230c9",
+     "rows": 6,
+     "started": "2026-10-11T08:38:44",
+     "finished": "2026-10-11T08:51:44"
+    }
+   ]
+  },
+  "dev-v1": {
+   "champion_runs": [
+    "runs/eval/fr-keepout@v21-e7-c1/dev/summary.json",
+    "runs/eval/fr-keepout@v21-e7-c2/dev/summary.json",
+    "runs/eval/fr-keepout@v21-e7-c3/dev/summary.json"
+   ],
+   "champion_runs_sha256": [
+    "f6e5e859fbda2299316f4e41b84dea19a63dd89f39e54dfe0ca9e1c66e9d257d",
+    "51af1bf24ded6df6c63c73ec6852cf3def5f2bbbe7f1001a0119cc6dfc7d55b2",
+    "39075180c5168f1a05d83585e8dc5d9a013b84492c5653f30c62b0ae35716b1f"
+   ],
+   "v22_first": {
+    "run": "runs/eval/fr-keepout@v22-e7-c1/dev/summary.json",
+    "sha256": "717f1cd01d7b2b8d7ac4bcd7892342566fca655e7143bee2c48709fb7d511cc6",
+    "rows": 97
+   },
+   "v22_second": []
+  }
+ }
+}

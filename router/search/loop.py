@@ -76,9 +76,42 @@ def value(path: Path, inp: Path, work: Path, deadline: float) -> dict:
             "rounds": rounds, "report": r["report"], "tree": tree, "s": round(time.monotonic() - t0, 1)}
 
 
-def rip_sets(val: dict) -> list[list[str]]:
+def rip_sets_per_item(val: dict, k: int) -> list[list[str]]:
+    """--rip-k K > 1: one set per unconnected item: its own net(s) plus up to K other nets with the most copper
+    inside the item's corridor (the box of its two ends grown by CROSS_BOX_MM). Fewest nets first, then fewest
+    ripped copper items; each set once; nets with fixed copper are dropped later by rip()."""
+    tree, rep = val["tree"], val["report"]
+    nets = metrics.item_nets(tree)
+    per_net: dict[str, int] = {}
+    cu = [(c, nets.get(geom.uuid_of(c), "")) for c in geom.copper(tree)]
+    for _, n in cu:
+        if n:
+            per_net[n] = per_net.get(n, 0) + 1
+    seen: dict[tuple, int] = {}
+    for v in rep.get("unconnected_items") or []:
+        its = v.get("items") or []
+        own = sorted({nets.get(i.get("uuid"), "") for i in its} - {""})
+        pts = [(i["pos"]["x"], i["pos"]["y"]) for i in its if isinstance(i.get("pos"), dict)]
+        if not own or not pts:
+            continue
+        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+        b = (min(xs) - CROSS_BOX_MM, min(ys) - CROSS_BOX_MM, max(xs) + CROSS_BOX_MM, max(ys) + CROSS_BOX_MM)
+        count: dict[str, int] = {}
+        for c, n in cu:
+            if n and n not in own and any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for x, y in geom.copper_points(c)):
+                count[n] = count.get(n, 0) + 1
+        top = [n for n, _ in sorted(count.items(), key=lambda kv: (-kv[1], kv[0]))[:k]]
+        for m in range(len(top) + 1):  # own nets alone, then growing by the densest corridor net
+            ns = tuple(sorted(own + top[:m]))
+            seen.setdefault(ns, sum(per_net.get(n, 0) for n in ns))
+    return [list(ns) for ns, _ in sorted(seen.items(), key=lambda kv: (len(kv[0]), kv[1], kv[0]))]
+
+
+def rip_sets(val: dict, k: int = 1) -> list[list[str]]:
     """Net sets, tried once each: the nets of the unconnected items; then those plus one crossing net, most
-    copper inside the unconnected items' boxes first."""
+    copper inside the unconnected items' boxes first. k > 1: rip_sets_per_item (corridor sets)."""
+    if k > 1:
+        return rip_sets_per_item(val, k)
     tree, rep = val["tree"], val["report"]
     nets = metrics.item_nets(tree)
     unc, boxes = [], []
@@ -119,7 +152,7 @@ def rip(src: Path, dst: Path, netset: list[str], inp: Path) -> int:
     return before - len(tree)
 
 
-def search(inp, out, budget_s: float, seed: int = 0) -> dict:
+def search(inp, out, budget_s: float, seed: int = 0, rip_k: int = 1) -> dict:
     t0 = time.monotonic()
     inp, out = Path(inp).resolve(), Path(out).resolve()
     wd = out.parent / "js-work"
@@ -131,7 +164,7 @@ def search(inp, out, budget_s: float, seed: int = 0) -> dict:
     s0 = wd / "s0" / "out.kicad_pcb"
     p = subprocess.run([sys.executable, "-m", "router.fr_keepout", str(inp), str(s0), str(budget_s), str(seed)],
                        capture_output=True, text=True)
-    info: dict = {"router": "joint-search", "version": 1, "budget_s": budget_s, "seed": seed, "moves": []}
+    info: dict = {"router": "joint-search", "version": 1, "budget_s": budget_s, "seed": seed, "rip_k": rip_k, "moves": []}
     if p.returncode != 0 or not s0.exists():
         print(json.dumps({**info, "error": "state 0 failed", "stderr": p.stderr[-300:], "stdout": p.stdout[-300:]}))
         sys.exit(2)
@@ -151,7 +184,7 @@ def search(inp, out, budget_s: float, seed: int = 0) -> dict:
         best_val = value(s0, inp, vwork, end)
         info["state0_value"] = {k: best_val[k] for k in ("shorts", "unconnected", "errors", "deleted", "rounds", "s")}
         est = max(VALUE_EST_S, 1.5 * best_val["s"])
-        sets = rip_sets(best_val) if best_val["unconnected"] > 0 else []
+        sets = rip_sets(best_val, rip_k) if best_val["unconnected"] > 0 else []
         info["sets_planned"] = len(sets)
         for k, ns in enumerate(sets[:MAX_MOVES]):
             left = end - time.monotonic() - est
