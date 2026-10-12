@@ -121,6 +121,38 @@ def gap_samples(loads: list, run_id: str, tsv: list) -> list:
     return out
 
 
+START_RULE = {"grid-place-v2-e7-aa3b": (
+    "PLAN c20261012-034952 (the bead's note, fixed before this run's data; it replaces 'a LOADED wave stops the "
+    "run'): (1) a wave starts only at a 1-minute load under 6 with nothing of the run running (readings about every "
+    "2 min; 10 min without one is a refused start; 3 refused starts in a row end the step); (2) a LOADED wave does "
+    "not stop the run: its rows are set aside unread and the wave is routed again once after wave 9; (3) the run "
+    "is not whole if a repeat is LOADED again or more than 3 of the 9 waves were LOADED; LOADED keeps its "
+    "definition and its limit")}
+
+
+def wave_table(loads: list, run_id: str, tsv: list) -> list:
+    """Rule 4 of PLAN c20261012-034952: one entry per wave from the load records only (no row is read): its time
+    window, the readings before and after, the hold readings before its start, the load-file samples inside it
+    and in the gap after it, and LOADED yes or no by build()'s definition (the post reading, a sample inside, or a
+    sample in the gap after it above the limit)."""
+    ls = [x for x in loads if x["run"] == run_id and x["wave"] != "summary"]
+    gaps = gap_samples(loads, run_id, tsv)
+    pre = {(x["wave"], x["time"]): x["loadavg"][0] for x in ls if x["label"] == "before"}
+    out = []
+    for a in [x for x in ls if x["label"] == "after"]:
+        w, inside = a["wave"], a.get("tsv_samples") or []
+        gap = [[s, v] for s, v, gw in gaps if gw == w]
+        out.append({"wave": w, "pre_time": a["pre_time"], "post_time": a["time"],
+                    "pre_load1": pre[(w, a["pre_time"])],
+                    "post_load1": a["loadavg"][0],
+                    "holds_before": [[x["time"], x["loadavg"][0], x["label"]] for x in ls
+                                     if x["wave"] == w and x["label"] in ("hold", "refused")
+                                     and x["time"] <= a["pre_time"]],
+                    "tsv_inside": inside, "tsv_gap_after": gap,
+                    "loaded": max([v for _, v in inside + gap] + [a["loadavg"][0]]) > a["loaded_above"]})
+    return out
+
+
 def read_tsv(path: Path) -> list:
     out = []
     for ln in path.read_text().splitlines() if path.exists() else []:
@@ -294,6 +326,14 @@ def build(run_id: str, n: int, rows: list, summary: dict, meta: dict, tree: dict
         "a_P0_fail_row_has_T2_0": all(r["T2"] == 0.0 and not r["clean"] for r in out_rows if not r["P0"]),
     }
     loaded = tm["loaded_waves"]
+    extra = {}
+    if run_id in START_RULE:  # rule 4: every wave with its readings; this report is for a run with no LOADED wave
+        tab = wave_table(loads, run_id, tsv or [])
+        checks["wave_table_names_the_loaded_waves"] = sorted(w["wave"] for w in tab if w["loaded"]) == loaded
+        checks["nine_waves_each_started_under_6"] = len(tab) == 9 and all(w["pre_load1"] < 6 for w in tab)
+        checks["no_loaded_wave_so_no_repeat"] = not loaded
+        extra = {"start_rule": START_RULE[run_id], "waves": tab, "repeated_waves": [],
+                 "refused_starts": sum(x[2] == "refused" for w in tab for x in w["holds_before"])}
     return {
         "first_line": FIRST.format(n=n), "bead": BEAD, "run_id": run_id, "run_number": n, "suite": SUITE,
         "suite_sha256": suite_sha, "suite_release_commit": REL, "evaluator": "e7", "scorer": "p1",
@@ -318,7 +358,7 @@ def build(run_id: str, n: int, rows: list, summary: dict, meta: dict, tree: dict
                  "loaded_waves": loaded, "loaded_boards": [r["board"] for r in out_rows if r["loaded_wave"]],
                  "marked_waves": tm["marked_waves"], "pre_load1": tm["pre_load1"], "post_load1": tm["post_load1"],
                  "tsv_samples": tm["tsv_samples"],
-                 "tsv_samples_between_waves [time, load1, wave before]": tm["gap_samples"]},
+                 "tsv_samples_between_waves [time, load1, wave before]": tm["gap_samples"], **extra},
         "may_enter_floor_and_bar": not loaded,
         "may_enter_note": "a run with a LOADED wave stays informational and does not enter the floor or the bar; "
                           "whether this run enters is the publish step's reading, not this report's",
@@ -344,6 +384,15 @@ def markdown(rep: dict) -> str:
          f"- LOADED waves: {rep['load']['loaded_waves'] or 'none'}; marked before the wave: "
          f"{rep['load']['marked_waves'] or 'none'}. {rep['load']['rule']}.",
          f"- Closing checks failed: {rep['checks_failed'] or 'none'} ({len(rep['checks'])} checks)."]
+    if rep["load"].get("waves"):
+        L.append(f"- Start rule: {rep['load']['start_rule']}. Refused starts: {rep['load']['refused_starts']}; "
+                 f"repeated waves: {rep['load']['repeated_waves'] or 'none'}.")
+        L.append("- Each wave (start to end; 1-minute load before and after; hold readings before the start; "
+                 "load-file samples inside it and in the gap after it; LOADED): " + "; ".join(
+                     f"{w['wave']}: {w['pre_time'][11:]} to {w['post_time'][11:]}, {w['pre_load1']} and "
+                     f"{w['post_load1']}, holds {len(w['holds_before'])}, samples "
+                     f"{[v for _, v in w['tsv_inside'] + w['tsv_gap_after']] or 'none'}, "
+                     f"{'LOADED' if w['loaded'] else 'no'}" for w in rep["load"]["waves"]) + ".")
     for k, v in rep["named_rows"].items():
         L.append(f"- {k}: {len(v)}" + (": " + ", ".join(v) if v else ""))
     for a in rep.get("set_aside_runs") or []:
@@ -361,6 +410,24 @@ def main(argv: list) -> int:
     run_id, n, check = argv[0], int(argv[1]), "--check" in argv
     if "--stopped" in argv:
         return main_stopped(run_id, n, check)
+    if "--waves" in argv:  # load records only, no row read: which waves are LOADED (rule 2's choice)
+        tab = wave_table([json.loads(x) for x in (ROOT / LOADS).read_text().splitlines() if x.strip()], run_id,
+                         read_tsv(ROOT / "runs/state/load.tsv"))
+        print(json.dumps({"run": run_id, "waves_done": [w["wave"] for w in tab],
+                          "loaded": [w["wave"] for w in tab if w["loaded"]],
+                          "holds": {w["wave"]: len(w["holds_before"]) for w in tab if w["holds_before"]},
+                          "pre_load1_max": max([w["pre_load1"] for w in tab], default=None),
+                          "post_load1_max": max([w["post_load1"] for w in tab], default=None),
+                          "tsv_max": max([v for w in tab for _, v in w["tsv_inside"] + w["tsv_gap_after"]],
+                                         default=None)}))
+        return 0
+    if run_id in START_RULE:  # rule 2: a LOADED wave's rows stay unread; such a run needs its repeats composed
+        bad = [w["wave"] for w in wave_table([json.loads(x) for x in (ROOT / LOADS).read_text().splitlines()
+                                              if x.strip()], run_id, read_tsv(ROOT / "runs/state/load.tsv"))
+               if w["loaded"]]
+        if bad:
+            print(json.dumps({"refused": "LOADED waves: route them again and compose; no row read", "waves": bad}))
+            return 2
     run = ROOT / "runs/eval" / run_id / SUITE
     man = (ROOT / SUITE_FILE).read_bytes()
     ids = json.loads(man)["ids"]

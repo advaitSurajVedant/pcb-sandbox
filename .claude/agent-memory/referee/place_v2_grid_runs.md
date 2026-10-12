@@ -1,76 +1,61 @@
 ---
 name: place-v2-grid-runs
-description: place-v2's 3 grid runs for its floor and bar (pcb-t27j) — recorder, run ids, the wave command, run 1's numbers and minutes, the load rule, and the traps (tiers.flags is not the cap flag, load.tsv cadence, stdout to a file)
+description: place-v2's 3 grid runs for its floor and bar (pcb-t27j, CLOSED) — the run ids and numbers, the recorder and report tool, the load rules (start under 6, LOADED above 21.4, repeat a LOADED wave), and the traps
 metadata:
   type: project
 ---
 
-place-v2's floor and grid bar need 3 grid-packing runs, one per step (pcb-t27j, opened 2026-10-12). Follows
-[[place-v2-step1]]; the publish step afterwards is the lead's to order (copy [[place-v1-p1-run]]'s noise + bar tools).
+place-v2's floor and grid bar are made from 3 grid-packing runs (pcb-t27j, closed 2026-10-12 04:44). Follows
+[[place-v2-step1]]; the publish step (floor, bar, baselines, champions.json) is the lead's to order: copy
+[[place-v1-p1-run]]'s noise + bar tools (noise_place_p1.py, noise_place_e7.py) and write the rule before the first read.
 
-**State after step 1 (2026-10-12 01:17):** run 1 `grid-place-v2-e7-aa1` DONE: 35 rows, mean T2 .598157, clean 3 of 35,
-P0 fails 10 (no grid fit; a result), T0 fails 10, 3 boards with shorts, 5 boards with a DRC type at the report cap,
-no censored row, no LOADED wave; 39.0 min first pre to last post, each 4-board wave 4.3 to 4.5 min (one board per
-wave runs to about 260 s). Report scoreboard/reports/2026-10-12-place-v2-grid-run1.json and .md. Runs 2 and 3
-take one step each. Run 2 `...-aa2` has ONE wave (4 rows) and it is LOADED, so by the lead's rule aa2 cannot enter
-the floor or the bar: the lead decides between finishing it as informational plus a 4th run, or a new id
-(`...-aa2b`, my pick). Read the PLAN and the bead's last notes before any wave; start neither on my own.
+**The 3 complete runs** (e7, p1, pin f5d8428 300 s seed 0, suite sha de7d9abe, 35 boards, 10 with no grid fit that
+count T2 0, the same 10 in each; no LOADED wave in any):
+- `grid-place-v2-e7-aa1`: mean T2 .598157, clean 3 of 35, 39.0 min (tree edbf028)
+- `grid-place-v2-e7-aa2b`: .597604, clean 2, 38.2 min (tree 1e1089b)
+- `grid-place-v2-e7-aa3b`: .599623, clean 2, 39.7 min (tree 82a30c9)
+Set aside, in no number: aa2 (4 rows, wave 1 LOADED at 45.69 before it) and aa3 (8 rows, stopped at its LOADED
+wave 2; report ...-run3-not-entered). Reports scoreboard/reports/2026-10-12-place-v2-grid-run{1,2,3}.json and .md.
+Informational: T2 differs between runs on about 10 of 25 routed boards, largest about .03; 1 clean flip
+(bypass_crossmix); 3 boards with shorts and 5 at the DRC report cap in each run.
 
-**State after step 2 (2026-10-12 02:24):** the lead answered (b): aa2 stays at 4 rows (informational, in no floor
-and no bar) and run 2 = `grid-place-v2-e7-aa2b`, DONE: 35 rows, mean T2 .597604, clean 2 of 35, the same 10 no-fit
-boards and the same 5 cap boards as run 1, no LOADED or marked wave (loads under 3.2), 38.2 min. Report
-scoreboard/reports/2026-10-12-place-v2-grid-run2.json and .md; it names aa2 as set aside (tool: ASIDE, set_aside,
-with_aside, used for N >= 2 so run 1's report still equals its rebuild). Runs 1 and 2 side by side
-(runs/referee/place-v2-grid/diff_runs.py N M): T2 differs on 11 of 25 routed boards, largest .0321, 1 clean flip
-(bypass_crossmix). LEFT: run 3 = `grid-place-v2-e7-aa3` (step 3), which closes the bead with the ids aa1, aa2b, aa3.
-The lead's stop rules for runs 2 and 3: a LOADED wave stops the run at that wave (report "not entered", next id
-aa2c / aa3b); 3 recorder refusals (exit 3) in a row end the step; no sleep loops. A new run id must be added to
-rec.py's RUNS and to plan.json's runs (check compares them), and a set-aside run to the report tool's ASIDE.
+**Tools:** recorder runs/referee/place-v2-grid/rec.py (check, pre, post, times; RUNS + plan.json must name a new id);
+report scoreboard/tools/place_v2_grid_run.py RUN N [--check | --stopped | --waves], tests
+scoreboard/tests/test_place_v2_grid_run.py; diff_runs.py N M. A change to a report's shape goes behind a run-id
+condition (ASIDE_FROM, START_RULE) so older reports still equal their rebuild.
 
-**State after step 3 (2026-10-12 03:41):** run 3 is NOT done. `grid-place-v2-e7-aa3` was stopped at wave 2 by the
-lead's rule 1 (load.tsv sample 23.59 at 03:33:53 inside the wave; 8 rows, informational, in no floor and no bar).
-Report scoreboard/reports/2026-10-12-place-v2-grid-run3-not-entered.json and .md (tool mode
-`place_v2_grid_run.py RUN N --stopped`, the run must be in NEXT_ID). Prepared: rec.py RUNS and plan.json end with
-`grid-place-v2-e7-aa3b` (check ok), ASIDE names aa3 from report 3 on (ASIDE_FROM), so the next step is step 4 =
-aa3b's 9 waves, `place_v2_grid_run.py grid-place-v2-e7-aa3b 3`, close with aa1, aa2b, aa3b. Read the bead's last
-note and the PLAN first: I asked the lead whether to fix (a) a between-waves hold or (b) a run composed from
-not-LOADED waves before aa3b's data. Bursts that night: 03:21:49 (23.05) and 03:33:53 (23.59), 12 min apart, half
-the height of the 2-hourly ones (43 to 52); a wait rule I wrote on the bead before the readings avoided the first
-and not the second. A pre-wait is my own choice, not the lead's spec: write its rule on the bead BEFORE the
-readings, with a latest start time, and say it in the note. place_suite writes summary.json after every wave
-(n = rows so far): unfinished = n != 35, not a missing file.
-
-**The slip to avoid:** I started aa2's wave 1 although `pre` printed a 1-minute load of 45.69 (all 32 CPUs busy),
-because the recorder only marked waves above 6. A reading before a wave that is above the LOADED limit spoils the
-run before it starts. rec.py `pre` now exits 3 there (4th word `go` overrides): on exit 3 wait and read again in a
-later call, never `go` for a floor run. A burst near load 46 on all CPUs met a wave in two cycles running, each
-about 40 min into the Referee's step; its source is not visible from the sandbox.
+**Load rules as they ended (the lead's, PLAN c20261012-034952):** a wave starts only at a 1-minute load under 6 with
+nothing of the run running (rec.py pre exits 3 with a "hold" line, one more reading after 2 min; 10 min of holds = a
+refused start, exit 5; 3 refused in a row end the step); LOADED = the post reading, a load.tsv sample inside the
+wave, or a sample in the gap after it above 21.4; a LOADED wave's rows are set aside UNREAD and the wave is routed
+again once after the last wave (under `<id>-r`, composed in scoreboard/tools: NOT written yet, the report tool
+refuses instead); not whole if a repeat is LOADED again or more than 3 of 9 waves were. Before these rules one
+sample cost a whole 39 min run twice (aa2, aa3). Open for the lead: a gap sample after a long hold still counts for
+the wave before it.
 
 **Why:** place-v2 decides promotion of placement and search versions since its release; no version gets a verdict
 on it before the floor and the bar exist.
 
-**How to apply (next step, about 12 calls):**
-1. Write `runs/referee/place-v2-grid/step.json` = `{"step": N, "item0": "<date of the first call>"}`.
-2. `uv run python runs/referee/place-v2-grid/rec.py check RUN` (guards + the wave lists; plan.json must read the same).
-3. One wave per Bash call, foreground, timeout 600000 (wave boards = the line `check` printed):
-   `uv run python runs/referee/place-v2-grid/rec.py pre RUN N && uv run python -m eval.place_suite RUN --source grid
-   --jobs 4 --cpus 0-7,16-23 --manifest eval/suites/place-v2.json --boards A,B,C,D > runs/referee/place-v2-grid/<tag>.out
-   2>&1 && uv run python runs/referee/place-v2-grid/rec.py post RUN N`; after wave 9, in the same call, the
-   place_suite command with no --boards and `rec.py post RUN summary` (must show scored_now 0, rows 35).
-4. `uv run python scoreboard/tools/place_v2_grid_run.py RUN N` (report; refuses an unfinished run; `--check` after).
-5. bd note: run id, mean T2, clean, wall minutes, LOADED waves, what is left. The last step closes the bead.
+**How to apply (a suite run in foreground waves, about 12 calls, 43 min, under 2 dollars):**
+1. step.json = `{"step": N, "item0": "<date of the first call>"}`; `rec.py check RUN` (guards + the wave lists).
+2. One wave per Bash call, timeout 600000: `uv run python <rec> pre RUN N && uv run python -m eval.place_suite RUN
+   --source grid --jobs 4 --cpus 0-7,16-23 --manifest eval/suites/place-v2.json --boards A,B,C,D > <tag>.out 2>&1 &&
+   uv run python <rec> post RUN N`; wave 9's call also runs place_suite with no --boards and `post RUN summary`
+   (scored_now 0, rows 35).
+3. `place_v2_grid_run.py RUN N --waves` (LOADED from load records only), then the report and `--check`.
+4. bd note in its own call, close, handoff.
 
 Lessons:
-- `uv run python -c "..."` inside a compound call is refused ("requires approval"): put every check in a file.
-- A `bd update --append-notes ... &&` in front of the wave chain makes the whole call refused: the bead note goes in
-  its own call, the wave call is exactly pre && place_suite > file 2>&1 && post.
-- A whole run step took 25 calls and 41 min (02:24 from a 01:43 start): the report, note and handoff fit after it.
-- place_suite's stdout prints the wave's mean T2: send it to a file, so no tier is read before the run ended.
-- `tiers.flags` = the FAILED TIERS of the row (P0, T0, T1...), not a DRC cap flag; the cap is
-  `tiers.detail.capped_types`. My first report named 32 "cap" rows from the wrong field; the true count was 5.
-- LOADED limit is 21.4, not 20: place-v1's stored grid runs have a largest post reading of 16.4 (> 15), plus 5
-  (the lead's rule). runs/state/load.tsv has one line every 11 min, so most waves hold no sample; a sample that
-  falls between a post and the next pre is filed by the report tool under the wave before it.
-- A run split over two steps: wall = `wave_min_sum`, not first pre to last post.
-- 10 of 35 boards have no grid fit on place-v2 (8 of 34 on place-v1): the grid bar will be low; say the count
-  beside any mean T2 of the grid.
+- Send Edits and Reads in the same message as the wave call: the tool and test work gets done while the wave
+  routes. Keep pytest and anything CPU-heavy for after the last wave.
+- A rule about which rows count must be decidable from load records alone, by a tool mode that reads no row, and
+  fixed before the data (I fixed the gap-sample reading before any such sample existed and said so).
+- `uv run python -c "..."` inside a compound call is refused; a `bd update` chained before a wave makes the call
+  refused; place_suite's stdout prints the wave's mean T2, so send it to a file.
+- `tiers.flags` = the FAILED TIERS of a row, not a DRC cap flag; the cap is `tiers.detail.capped_types`.
+- LOADED limit 21.4 = place-v1's largest stored grid post reading 16.4 plus 5; load.tsv has one line every 11 min.
+- A pre reading above the LOADED limit spoils a run before it starts (aa2): never `go` for a floor run.
+- place_suite cannot score one wave again under the same id; it writes summary.json after every wave (unfinished =
+  n != 35). A run split over two steps: wall = `wave_min_sum`.
+- Bursts near load 46 on all CPUs came about every 2 hours on 2026-10-11/12 (source not visible from the sandbox);
+  ask the lead when the next is due and finish before it.
