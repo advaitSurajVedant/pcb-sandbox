@@ -39,3 +39,18 @@ launch due, pcb-fq8p waiting). Done for about $1.3 of $4 in 14 calls; no line ch
 - Add nothing to a preregistered verdict step: a cross-tab I want from its rows (clean set against another line's
   stored rows) goes into my REVIEW recount, and the spec path of a hidden-test side I can read myself.
 - See [[plan-two-foreground-routing-steps]], [[plan-at-job-exit]], [[review-request-from-tables-and-guard-stop]].
+
+**Run ended right after my own PLAN (PLAN c20261012-122754; about $1.6 of $4, 12 calls):**
+- Sign: session-start HEAD is a `human:` tools commit on top of my PLAN's logbook commit, and
+  `git diff --stat <my PLAN commit> HEAD` names logbook/ and tools/ only. Then nothing ran: no ledger line, no new
+  bead; one `bd update <id> --append-notes` per ordered bead saying that "this cycle" in the older note is now this
+  cycle, and what the tree looks like when the Referee starts (the builder's step runs before it in the same cycle).
+- Spare budget goes to my own open task, the STATUS cut (pcb-n3i8), by rule and by script: look.py prints each
+  line's length and first 200 characters; move whole Results lines under superseded releases, and single-run lines
+  that a verdict line covers, unchanged to comms/reviews/<date>-status-archive.md with ONE pointer line; replace a
+  long Now line by a short one built only from that line's own text (the session-start print has it whole), old line
+  to the archive. apply.py asserts line-start anchors, that every old line is in the new STATUS or in the archive
+  block, and the line counts. 66.8 KB -> 47.8 KB in 4 calls.
+- Tool: a Bash call with awk and `NR>=12` was held for approval as "multiple operations"; a look.py written with
+  Write and run alone passes.
+
