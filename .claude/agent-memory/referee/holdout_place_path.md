@@ -1,6 +1,6 @@
 ---
 name: holdout-place-path
-description: Hidden-test path for placement versions (h1, released; pcb-82go, pcb-z8hh closed): joint-search-v2's gate 3 run stopped at the guard (its own uv calls fail in the tool's sandbox and it silently returns placement-v4's placement; pcb-ne85 waits on pcb-s6zi) and the check to copy before any new kind of candidate; the gate 3 run for placement-v4 answered yes on 18 boards (2026-10-11); how an answer is recorded in a generated report; the order of a launch step; the first plumbing's two blocks (board-count check, fixed sample); why convert() alone fails P0; how many boards the filters keep
+description: Hidden-test path for placement versions (h1, released; pcb-82go, pcb-z8hh closed): the release request h2 for a uv stand-in is filed (pcb-m736; what to do after the human's letter, and how tools/holdout shows output); joint-search-v2's gate 3 run stopped at the guard (its own uv calls fail in the tool's sandbox and it silently returns placement-v4's placement; pcb-ne85 waits on pcb-s6zi) and the check to copy before any new kind of candidate; the gate 3 run for placement-v4 answered yes on 18 boards (2026-10-11); how an answer is recorded in a generated report; the order of a launch step; the first plumbing's two blocks (board-count check, fixed sample); why convert() alone fails P0; how many boards the filters keep
 metadata:
   type: project
 ---
@@ -13,8 +13,27 @@ comms/rfc/2026-10-11-holdout-place-path.md, name h1 beside e6 and p1, letters A/
 After an "accepted": step 1 = git apply the patch, eval tests and canaries in the main tree (the release commit);
 step 2 = the RELEASES line, then `tools/holdout plumbing` as a bare command. Check first that the patch still applies.
 
+- **STATE 2026-10-11 20:22: way A's release request is FILED (pcb-m736 closed; lead task pcb-66zd):
+  comms/rfc/2026-10-11-holdout-path-uv-standin.md + .patch (sha256 3e351d7c..., name h2, the human's letter A/B/C,
+  default A).** A stand-in /bin/sh file named uv, first on the runner's PATH after the lock check; `uv run python X`
+  runs X under the runner's interpreter, the rest exits 2; "start" then "ok"/exit code per call in the job's
+  folder; summary key "uv_standin": {calls, failed}. Checks outside the tool all PASSED (with it joint-search-v2 on
+  rgb-led returns spread3, sha256 = its stored placement; placement-v4 unchanged, 0 calls). Rebuild and re-check:
+  runs/referee/holdout-path-uv/ `make_patch.py --tests` → `check.py c d f` → `check.py a` (72 s) → `verify.py`.
+  After an A: (1) sha256sum the patch, git apply, tests + canaries (content commit); (2) RELEASES line h2; (3)
+  pcb-ne85, whose plumbing must show calls above failed. If that plumbing exits 2 with "does not find the uv
+  stand-in": report NEEDS-TOOL (exec in the job's folder), no workaround. **Why these shapes / how to apply next
+  time:** (a) tools/holdout shows a plumbing's last 15 lines cut to 240 characters and of a real run only the
+  answer and the board count: whatever a PASSED item must read goes at the START of a line, and the summary must
+  stay the line before the verdict (the tool reads lines[-2]["filters"]); (b) PATH lookup skips a file it may not
+  execute and runs the next uv, so a stand-in needs a self-test that reads its OWN log, not just an exit code; (c)
+  a kill of a call can write no end line, so count "start" lines and report calls − ok; (d) a patch that stays
+  inside holdout_place.py, its test and PROTOCOL.md needs no new pin in test_p1_release; (e) "no row moves" is
+  checked by who IMPORTS the file (git grep -E '^\s*(from|import)\s.*name'), not by who mentions it; (f) take a
+  note's time from `date` before writing it (I wrote 20:30 at 20:22 and had to add a correcting note).
 - **STATE 2026-10-11 19:15: joint-search-v2's gate 3 run NOT LAUNCHED (pcb-ne85, set back to open; it waits on the
-  lead's choice pcb-s6zi: A a release of the path, B a joint-search-v3, C the tool).** The search routes its trials
+  lead's choice pcb-s6zi: A a release of the path, B a joint-search-v3, C the tool; the lead chose A at PLAN
+  c20261011-192423, see the entry above).** The search routes its trials
   itself with `uv run python -m router.fr_keepout` (place_search.route_value). In the tool's sandbox (no network,
   UV_OFFLINE=1, a fresh tmpfs on ~/.cache, a fresh tree) uv cannot start, every trial has no value, and search()
   returns state 0 with exit 0 = placement-v4's placement: the run would have scored placement-v4 under the search's
