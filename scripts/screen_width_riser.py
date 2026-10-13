@@ -346,6 +346,10 @@ def main(argv):
         print(json.dumps(count(json.loads(Path(argv[2]).read_text()), run1)))
     elif cmd == "route":
         route()
+    elif cmd.startswith("dw-"):  # pcb-vbyw: designer's own width, see screen_width_riser_dw.py
+        import screen_width_riser_dw as dw
+        {"dw-prepare": lambda: dw.prepare(), "dw-control": lambda: dw.control(argv[2]),
+         "dw-route": lambda: dw.route(argv[2])}[cmd]()
     else:
         print(__doc__)
 

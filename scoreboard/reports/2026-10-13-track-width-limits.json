@@ -1,0 +1,557 @@
+{
+ "label": "informational",
+ "task": "pcb-bwt0",
+ "written": "2026-10-13 11:55",
+ "tool": "scoreboard/tools/track_width_limits.py",
+ "tol_mm": 0.001,
+ "sha256": {
+  "limits.tsv": "3300d1ae46318be8137ebf4d8b56a59bde467c0c4f2933c377b9a6eb4d91a72f",
+  "boards.tsv": "3c2bbb2ec11584ad46845921b5e133e9606aa9df850c2ec190a6c6c8d8f81318",
+  "tool": "3d1c00fdf07ab0ded2143b80d12736cb7785d0486e5f11bd1832985ec5a3e1f1",
+  "track_width_readings.py": "f56d9756f8ee4a0eb1001b2b8e8397401b567a2205c797c322f336a619236214"
+ },
+ "request_lines": [
+  "dev-v1: 4C with 1B changes the rule file of 5 of 97 boards (97 tabled)",
+  "dev-v2: 4C with 1B changes the rule file of 34 of 56 boards (56 tabled)",
+  "place-v1: 4C with 1B changes the rule file of 21 of 34 boards (34 tabled)",
+  "place-v2: 4C with 1B changes the rule file of 20 of 35 boards (35 tabled)"
+ ],
+ "suites": {
+  "dev-v1": {
+   "boards": 97,
+   "tabled": 97,
+   "not_tabled": {},
+   "reference_kind": {
+    "PLANTED": 90,
+    "SUITE-REFERENCE": 7
+   },
+   "reference_kind_names": {
+    "SUITE-REFERENCE": [
+     "LibreSolar__bms-c1__bms-c1__6e9938",
+     "opulo-inc__lumenpnp__blade-ph-idc-adapter__33b689",
+     "opulo-inc__lumenpnp__pi-interface__548176",
+     "opulo-inc__lumenpnp__xy-limit__804daf",
+     "scottbez1__smartknob__view_screen__b865c8",
+     "scottbez1__splitflap__chainlinkBuddyTDisplay__09c071",
+     "scottbez1__splitflap__sensor_smd__7b9970"
+    ]
+   },
+   "reference_without_pieces": [],
+   "project_file_unreadable": [],
+   "nets": 755,
+   "joined": 755,
+   "no_key_nets": 0,
+   "source": {
+    "NET": 721,
+    "BOARD": 34,
+    "NONE": 0
+   },
+   "direction": {
+    "RAISE": 59,
+    "LOWER": 43,
+    "SAME": 653,
+    "NO-LIMIT": 0,
+    "NO-GIVEN": 0
+   },
+   "raise_1a_nets": 25,
+   "under_min_nets": 0,
+   "under_min_boards": [],
+   "under_floor_nets": 0,
+   "under_floor_boards": [],
+   "changes": {
+    "BOTH": 1,
+    "RAISE-ONLY": 4,
+    "STAYS": 92
+   },
+   "changes_boards": 5,
+   "changes_fallback_only": [],
+   "stays": {
+    "scottbez1__smartknob__view_screen__b865c8": "all_same",
+    "scottbez1__splitflap__sensor_smd__7b9970": "all_same",
+    "synth-L0-1": "all_same",
+    "synth-L0-10": "all_same",
+    "synth-L0-11": "all_same",
+    "synth-L0-12": "all_same",
+    "synth-L0-13": "all_same",
+    "synth-L0-14": "all_same",
+    "synth-L0-15": "all_same",
+    "synth-L0-16": "all_same",
+    "synth-L0-17": "all_same",
+    "synth-L0-18": "all_same",
+    "synth-L0-19": "all_same",
+    "synth-L0-2": "all_same",
+    "synth-L0-20": "all_same",
+    "synth-L0-21": "all_same",
+    "synth-L0-22": "all_same",
+    "synth-L0-23": "all_same",
+    "synth-L0-24": "all_same",
+    "synth-L0-25": "all_same",
+    "synth-L0-26": "all_same",
+    "synth-L0-27": "all_same",
+    "synth-L0-28": "all_same",
+    "synth-L0-29": "all_same",
+    "synth-L0-3": "all_same",
+    "synth-L0-30": "all_same",
+    "synth-L0-4": "all_same",
+    "synth-L0-5": "all_same",
+    "synth-L0-6": "all_same",
+    "synth-L0-7": "all_same",
+    "synth-L0-8": "all_same",
+    "synth-L0-9": "all_same",
+    "synth-L1-1": "all_same",
+    "synth-L1-10": "all_same",
+    "synth-L1-11": "all_same",
+    "synth-L1-12": "all_same",
+    "synth-L1-13": "all_same",
+    "synth-L1-14": "all_same",
+    "synth-L1-15": "all_same",
+    "synth-L1-16": "all_same",
+    "synth-L1-17": "all_same",
+    "synth-L1-18": "all_same",
+    "synth-L1-19": "all_same",
+    "synth-L1-2": "all_same",
+    "synth-L1-20": "all_same",
+    "synth-L1-21": "all_same",
+    "synth-L1-22": "all_same",
+    "synth-L1-23": "all_same",
+    "synth-L1-24": "all_same",
+    "synth-L1-25": "all_same",
+    "synth-L1-26": "all_same",
+    "synth-L1-27": "all_same",
+    "synth-L1-28": "all_same",
+    "synth-L1-29": "all_same",
+    "synth-L1-3": "all_same",
+    "synth-L1-30": "all_same",
+    "synth-L1-4": "all_same",
+    "synth-L1-5": "all_same",
+    "synth-L1-6": "all_same",
+    "synth-L1-7": "all_same",
+    "synth-L1-8": "all_same",
+    "synth-L1-9": "all_same",
+    "synth-L2-1": "all_same",
+    "synth-L2-10": "all_same",
+    "synth-L2-11": "all_same",
+    "synth-L2-12": "all_same",
+    "synth-L2-13": "all_same",
+    "synth-L2-14": "all_same",
+    "synth-L2-15": "all_same",
+    "synth-L2-16": "all_same",
+    "synth-L2-17": "all_same",
+    "synth-L2-18": "all_same",
+    "synth-L2-19": "all_same",
+    "synth-L2-2": "all_same",
+    "synth-L2-20": "all_same",
+    "synth-L2-21": "all_same",
+    "synth-L2-22": "all_same",
+    "synth-L2-23": "all_same",
+    "synth-L2-24": "all_same",
+    "synth-L2-25": "all_same",
+    "synth-L2-26": "all_same",
+    "synth-L2-27": "all_same",
+    "synth-L2-28": "all_same",
+    "synth-L2-29": "all_same",
+    "synth-L2-3": "all_same",
+    "synth-L2-30": "all_same",
+    "synth-L2-4": "all_same",
+    "synth-L2-5": "all_same",
+    "synth-L2-6": "all_same",
+    "synth-L2-7": "all_same",
+    "synth-L2-8": "all_same",
+    "synth-L2-9": "all_same"
+   },
+   "changes_1a_boards": 2,
+   "by_kind": {
+    "PLANTED": {
+     "boards": 90,
+     "changes": 0,
+     "changes_1a": 0
+    },
+    "SUITE-REFERENCE": {
+     "boards": 7,
+     "changes": 5,
+     "changes_1a": 2
+    }
+   },
+   "control_b": {
+    "boards_with_reference": 97,
+    "reference_pieces": 4216,
+    "pieces_narrower_than_own_limit": 0,
+    "boards": []
+   },
+   "request_line": "dev-v1: 4C with 1B changes the rule file of 5 of 97 boards (97 tabled)"
+  },
+  "dev-v2": {
+   "boards": 56,
+   "tabled": 56,
+   "not_tabled": {},
+   "reference_kind": {
+    "DESIGNER": 56
+   },
+   "reference_kind_names": {},
+   "reference_without_pieces": [],
+   "project_file_unreadable": [],
+   "nets": 3627,
+   "joined": 3627,
+   "no_key_nets": 0,
+   "source": {
+    "NET": 2920,
+    "BOARD": 707,
+    "NONE": 0
+   },
+   "direction": {
+    "RAISE": 351,
+    "LOWER": 134,
+    "SAME": 3142,
+    "NO-LIMIT": 0,
+    "NO-GIVEN": 0
+   },
+   "raise_1a_nets": 131,
+   "under_min_nets": 0,
+   "under_min_boards": [],
+   "under_floor_nets": 0,
+   "under_floor_boards": [],
+   "changes": {
+    "BOTH": 9,
+    "LOWER-ONLY": 10,
+    "RAISE-ONLY": 15,
+    "STAYS": 22
+   },
+   "changes_boards": 34,
+   "changes_fallback_only": [
+    "pcbench__cat-trainer_teensy_base_pcb"
+   ],
+   "stays": {
+    "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog": "all_same",
+    "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4": "all_same",
+    "pcbench__NRC2016_usb_sio": "all_same",
+    "pcbench__Neptune-Hardware_DataAcquisitionBoard": "all_same",
+    "pcbench__NiMH-Charger_NiMH_Charger": "all_same",
+    "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": "all_same",
+    "pcbench__PCB_serie_led_strip": "all_same",
+    "pcbench__RASPMINI_RASPmini": "all_same",
+    "pcbench__SynthDrumTrigger_Synth_Drum_Trigger": "all_same",
+    "pcbench__USBtin_USBtin": "all_same",
+    "pcbench__esp-leipa_esp-12": "all_same",
+    "pcbench__f.60_keyboard": "all_same",
+    "pcbench__karabas-nano_karabas-nano-revB": "all_same",
+    "pcbench__kitspace_120-channel-test-board": "all_same",
+    "pcbench__kitspace_RPi_shield": "all_same",
+    "pcbench__kitspace_ss_relay": "all_same",
+    "pcbench__kitspace_tt_nano_HAT_b1": "all_same",
+    "pcbench__makerspace-emonth_load_box": "all_same",
+    "pcbench__mearm-base-pcb_ServoPCB": "all_same",
+    "pcbench__mechkeys_lfk78-jtag": "all_same",
+    "pcbench__nRF24breakoutBoard_nRF24-breakout": "all_same",
+    "pcbench__tiny-8088_Computer": "all_same"
+   },
+   "changes_1a_boards": 4,
+   "by_kind": {
+    "DESIGNER": {
+     "boards": 56,
+     "changes": 34,
+     "changes_1a": 4
+    }
+   },
+   "control_b": {
+    "boards_with_reference": 56,
+    "reference_pieces": 40406,
+    "pieces_narrower_than_own_limit": 0,
+    "boards": []
+   },
+   "request_line": "dev-v2: 4C with 1B changes the rule file of 34 of 56 boards (56 tabled)"
+  },
+  "place-v1": {
+   "boards": 34,
+   "tabled": 34,
+   "not_tabled": {},
+   "reference_kind": {
+    "DESIGNER": 34
+   },
+   "reference_kind_names": {},
+   "reference_without_pieces": [],
+   "project_file_unreadable": [],
+   "nets": 1395,
+   "joined": 1395,
+   "no_key_nets": 0,
+   "source": {
+    "NET": 1215,
+    "BOARD": 180,
+    "NONE": 0
+   },
+   "direction": {
+    "RAISE": 244,
+    "LOWER": 48,
+    "SAME": 1103,
+    "NO-LIMIT": 0,
+    "NO-GIVEN": 0
+   },
+   "raise_1a_nets": 63,
+   "under_min_nets": 0,
+   "under_min_boards": [],
+   "under_floor_nets": 0,
+   "under_floor_boards": [],
+   "changes": {
+    "BOTH": 3,
+    "LOWER-ONLY": 4,
+    "RAISE-ONLY": 14,
+    "STAYS": 13
+   },
+   "changes_boards": 21,
+   "changes_fallback_only": [
+    "cat-trainer_teensy_base_pcb"
+   ],
+   "stays": {
+    "1-Wire-Wing-pcb_1-Wire_Wing": "all_same",
+    "16x12-bits-I2C_I2C_Servo": "all_same",
+    "AVR-ISP_level-shifter_AVR-ISP_level-shifter": "all_same",
+    "Amiga-A1012-PCB_Amiga-A1012": "all_same",
+    "Open-Source-Power-Supply_PowerSupply_PCB": "all_same",
+    "SynthDrumTrigger_Synth_Drum_Trigger": "all_same",
+    "Teensy-3.5-Breakout-Boaard_Teensy_35_Breakout_v2": "all_same",
+    "WordClock_v2.0_WordClock_v2": "all_same",
+    "led_array_atmega8_led_array": "all_same",
+    "one-shift-register_one-shift-register": "all_same",
+    "ozinverter_ozinverterkicad": "all_same",
+    "rgb-led_rgb-led-v2": "all_same",
+    "two-daisy-chained-shift-registers_two-shift-registers": "all_same"
+   },
+   "changes_1a_boards": 3,
+   "by_kind": {
+    "DESIGNER": {
+     "boards": 34,
+     "changes": 21,
+     "changes_1a": 3
+    }
+   },
+   "control_b": {
+    "boards_with_reference": 34,
+    "reference_pieces": 12688,
+    "pieces_narrower_than_own_limit": 0,
+    "boards": []
+   },
+   "request_line": "place-v1: 4C with 1B changes the rule file of 21 of 34 boards (34 tabled)"
+  },
+  "place-v2": {
+   "boards": 35,
+   "tabled": 35,
+   "not_tabled": {},
+   "reference_kind": {
+    "DESIGNER": 35
+   },
+   "reference_kind_names": {},
+   "reference_without_pieces": [],
+   "project_file_unreadable": [],
+   "nets": 1678,
+   "joined": 1678,
+   "no_key_nets": 0,
+   "source": {
+    "NET": 1454,
+    "BOARD": 224,
+    "NONE": 0
+   },
+   "direction": {
+    "RAISE": 200,
+    "LOWER": 179,
+    "SAME": 1299,
+    "NO-LIMIT": 0,
+    "NO-GIVEN": 0
+   },
+   "raise_1a_nets": 96,
+   "under_min_nets": 0,
+   "under_min_boards": [],
+   "under_floor_nets": 0,
+   "under_floor_boards": [],
+   "changes": {
+    "BOTH": 2,
+    "LOWER-ONLY": 10,
+    "RAISE-ONLY": 8,
+    "STAYS": 15
+   },
+   "changes_boards": 20,
+   "changes_fallback_only": [
+    "ESP07-Breakout_ESP07-Breakout",
+    "S4A-Mini-board_s4a-mini-board",
+    "rgb-strip-controller__autosave-rgb-strip"
+   ],
+   "stays": {
+    "DasBlinkinput_Das_Blinkinput": "all_same",
+    "LED_port-status_LED_port-status": "all_same",
+    "LiPoSensor_lipo_sensor": "all_same",
+    "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M": "all_same",
+    "NiMH-Charger_NiMH_Charger": "all_same",
+    "PCB_small_halogen_replacement": "all_same",
+    "Photodiode_dethead": "all_same",
+    "Prototyping_Workshop_Prototyping_PCB": "all_same",
+    "bee-light-measurement-matrix_bee-light-measurement-matrix": "all_same",
+    "bobc_matrix_clock": "all_same",
+    "fan_controller_fan_controller": "all_same",
+    "filament_extruder_extruder": "all_same",
+    "kitspace_120-channel-test-board": "all_same",
+    "kitspace_Potentiometer_mount_16LED": "all_same",
+    "shutter_Shutter_V4": "all_same"
+   },
+   "changes_1a_boards": 2,
+   "by_kind": {
+    "DESIGNER": {
+     "boards": 35,
+     "changes": 20,
+     "changes_1a": 2
+    }
+   },
+   "control_b": {
+    "boards_with_reference": 35,
+    "reference_pieces": 15214,
+    "pieces_narrower_than_own_limit": 0,
+    "boards": []
+   },
+   "request_line": "place-v2: 4C with 1B changes the rule file of 20 of 35 boards (35 tabled)"
+  }
+ },
+ "controls": {
+  "a_pass": true,
+  "b_pass": true,
+  "c_pass": true,
+  "d": "scoreboard/tests/test_track_width_limits.py",
+  "a": {
+   "dev-v2 | fr-keepout@v21-e7-c1": {
+    "named": {
+     "GIVEN-NARROWER": 296,
+     "GIVEN-WIDER": 50
+    },
+    "agree": {
+     "GIVEN-NARROWER": 296,
+     "GIVEN-WIDER": 50
+    },
+    "miss": 0,
+    "not_named": 0,
+    "boards_counted_by_pcb-r4xs": 56,
+    "project_sha256_of_boards_with_a_miss": {},
+    "pass": true
+   },
+   "place-v2 | grid-place-v2-e7-aa1": {
+    "named": {
+     "GIVEN-NARROWER": 169,
+     "GIVEN-WIDER": 87
+    },
+    "agree": {
+     "GIVEN-NARROWER": 169,
+     "GIVEN-WIDER": 87
+    },
+    "miss": 0,
+    "not_named": 0,
+    "boards_counted_by_pcb-r4xs": 25,
+    "project_sha256_of_boards_with_a_miss": {},
+    "pass": true
+   },
+   "place-v2 | joint-search-v2-place-v2-e7-r1": {
+    "named": {
+     "GIVEN-NARROWER": 191,
+     "GIVEN-WIDER": 100
+    },
+    "agree": {
+     "GIVEN-NARROWER": 191,
+     "GIVEN-WIDER": 100
+    },
+    "miss": 0,
+    "not_named": 0,
+    "boards_counted_by_pcb-r4xs": 35,
+    "project_sha256_of_boards_with_a_miss": {},
+    "pass": true
+   },
+   "place-v2 | placement-v4-place-v2-e7-r1": {
+    "named": {
+     "GIVEN-NARROWER": 191,
+     "GIVEN-WIDER": 100
+    },
+    "agree": {
+     "GIVEN-NARROWER": 191,
+     "GIVEN-WIDER": 100
+    },
+    "miss": 0,
+    "not_named": 0,
+    "boards_counted_by_pcb-r4xs": 35,
+    "project_sha256_of_boards_with_a_miss": {},
+    "pass": true
+   }
+  },
+  "b": {
+   "dev-v1": {
+    "boards_with_reference": 97,
+    "reference_pieces": 4216,
+    "pieces_narrower_than_own_limit": 0,
+    "boards": []
+   },
+   "dev-v2": {
+    "boards_with_reference": 56,
+    "reference_pieces": 40406,
+    "pieces_narrower_than_own_limit": 0,
+    "boards": []
+   },
+   "place-v1": {
+    "boards_with_reference": 34,
+    "reference_pieces": 12688,
+    "pieces_narrower_than_own_limit": 0,
+    "boards": []
+   },
+   "place-v2": {
+    "boards_with_reference": 35,
+    "reference_pieces": 15214,
+    "pieces_narrower_than_own_limit": 0,
+    "boards": []
+   }
+  },
+  "c": {
+   "by_run": {
+    "grid-place-v2-e7-aa1": {
+     "nets": 56,
+     "read_LOWER": 56,
+     "limits_mm": {
+      "0.25": 9,
+      "0.275": 45,
+      "0.3": 2
+     },
+     "given_mm": {
+      "0.5": 56
+     }
+    },
+    "joint-search-v2-place-v2-e7-r1": {
+     "nets": 56,
+     "read_LOWER": 56,
+     "limits_mm": {
+      "0.25": 9,
+      "0.275": 45,
+      "0.3": 2
+     },
+     "given_mm": {
+      "0.5": 56
+     }
+    },
+    "placement-v4-place-v2-e7-r1": {
+     "nets": 56,
+     "read_LOWER": 56,
+     "limits_mm": {
+      "0.25": 9,
+      "0.275": 45,
+      "0.3": 2
+     },
+     "given_mm": {
+      "0.5": 56
+     }
+    }
+   },
+   "expected_limits_mm": {
+    "0.25": 9,
+    "0.275": 45,
+    "0.3": 2
+   },
+   "table_nets_on_the_riser": 89,
+   "table_directions_on_the_riser": {
+    "LOWER": 89
+   },
+   "table_sources_on_the_riser": {
+    "NET": 56,
+    "BOARD": 33
+   }
+  }
+ }
+}
