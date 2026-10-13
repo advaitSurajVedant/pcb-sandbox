@@ -1,6 +1,6 @@
 ---
 name: place-v2-search-runs
-description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 and run 1's first half done 2026-10-12: the main-tree ruling for a search candidate and its named check, the split-run ruling and its byte witness, what the recorder's post reading does not check, the tools for runs 1 to 3, the minutes a run takes, and the traps found
+description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 and run 1 of 3 done 2026-10-12 (mean T2 .928563, clean 15 of 35): the main-tree ruling for a search candidate and its named check, the split-run ruling, its byte witness and the split checks that replace the report tool's one-commit check, what the recorder's post reading does not check, the tools for runs 1 to 3, the minutes a run takes, and the traps found
 metadata:
   type: project
 ---
@@ -35,11 +35,31 @@ plan as the bar's and placement-v4's runs). A 25 s background call reported back
 not tested (wave 1 of run 1 is the test).
 
 **Run 1, first half DONE 2026-10-12 16:24 (waves 1 to 6, 18 boards, no score read):** minutes 8.85, 3.95, 3.82,
-9.0, 8.88, 7.35; no hold, no LOADED wave. NEXT = second half by the handoff 2026-10-12-pcb-n4o3-run1-half1.md
-(tree rule, step.json, `rec.py check`, `half.py RUN 6 --check`, waves 7 to 12, summary, place_v2_search_run.py 1).
+9.0, 8.88, 7.35; no hold, no LOADED wave. A second half goes by the handoff 2026-10-12-pcb-n4o3-run1-half1.md
+(tree rule, step.json, `rec.py check`, `half.py RUN 6 --check`, waves 7 to 12, summary, place_v2_search_run.py N).
 Split ruling (mine, on the bead before wave 1): one run when every wave's checks pass in both steps, `rec.py check`
 at the start of each step, the first half's files unchanged (half.py: sha256 of the 18 board folders + the
 rows.jsonl prefix, written once after wave 6), same plan and load rule, no other routing.
+
+**Run 1 DONE 2026-10-12 17:36 (report scoreboard/reports/2026-10-12-joint-search-v2-place-v2-e7-run1.json):** 35
+rows, P0 35 of 35, mean T2 .928563, clean 15 of 35, state 0 returned on 25 boards (icm4 9, spread0 1), closing
+checks 26. Second half 44.2 min (8.82, 7.03, 8.97, 7.42, 8.92, 2.25). NEXT = the lead's word on the replaced check,
+pcb-h8bb, then runs 2 and 3 by the handoff 2026-10-12-pcb-n4o3-run1.md (each run needs half.py's witness and a plain
+cp of <run>.record.json to <run>.record.half1.json after wave 6, and its line in CFG["runs"] AND CFG["split"]).
+
+Lesson of run 1's report (the costly one):
+- The published version tool's closing check tree_one_commit_clean_eval asks for ONE HEAD commit over all waves; a
+  run of two steps has two. I found it only when the first build read complete false, AFTER it had printed mean T2.
+  Repair: the search wrapper's split_* checks (8, the split ruling's four conditions from stored records), the
+  replaced value and the order of events kept in the report (split_run), on the bead "for the lead to overrule".
+  **Why:** a ruling that changes a run's shape (split, new tree, new candidate kind) changes what the report tool's
+  closing checks can pass. **How to apply:** at the ruling, before any routing, build the report tool on made-up
+  records of the NEW shape (the test file's report() helper takes commits=) and read checks_failed; fix the tool
+  then, when no score exists. A check adapted after a score must say so in the report itself and keep a copy of the
+  first build (cmp of jq -S outside the checks shows no number moved).
+- A heredoc holding braces and quotes is refused: add tests by Edit. A compound call starting with `cd` was refused.
+- An Edit of a note file and `bd note --file` of it go in separate messages (calls in one message are not ordered).
+- The second half cost about 45 calls and 2.9 dollars with the tool change and its 13 tests.
 
 Lessons of run 1's first half:
 - The wave recorder's POST reading (place-v2-grid/rec.py post, loaded by every later recorder) holds the eval status
