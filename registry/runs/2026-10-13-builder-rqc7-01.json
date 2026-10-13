@@ -1,0 +1,31 @@
+{
+ "run_id": "2026-10-13-builder-rqc7-01",
+ "role": "builder",
+ "task": "pcb-rqc7",
+ "hypothesis": "writing the designers' narrowest widths into the rule file (option 4C) does not lower legal completion of the pinned router on place-v2 (raise boards R) and helps where widths only go down (L)",
+ "commit": "878fd56",
+ "config": {
+  "measure": "21 foreground 300 s routes (1 harness control + 20), fr_keepout v21 command, seed 0, taskset 8-15,24-31, placement-v4 stored placement; no version, no line",
+  "folder": "runs/builder/pv2-4c-preview"
+ },
+ "dataset": "place-v2, 20 boards whose rule file changes",
+ "seeds": [0],
+ "budget": {"wall_s": 7200, "gpu_h": 0},
+ "used": {"wall_s": 2700, "gpu_h": 0},
+ "outputs": [
+  "runs/builder/pv2-4c-preview/README.md",
+  "runs/builder/pv2-4c-preview/result.json",
+  "runs/builder/pv2-4c-preview/control.json",
+  "scripts/preview_4c_place_v2.py",
+  "tests/test_preview_4c.py"
+ ],
+ "informational_metrics": {
+  "word_R": "FLAT",
+  "word_L": "BETWEEN",
+  "D_R": -0.0027,
+  "D_L": 0.00871,
+  "thin_after_nets": 47,
+  "harness_control": "PASS"
+ },
+ "status": "done"
+}
