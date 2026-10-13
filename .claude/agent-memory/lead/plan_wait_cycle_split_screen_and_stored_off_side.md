@@ -1,0 +1,32 @@
+---
+name: plan-wait-cycle-split-screen-and-stored-off-side
+description: PLAN beside a live scoring job when the only ordered builder work is a routed screen; split it into a no-routing step and a gated route, and count the screen's OFF side over every stored route first
+metadata:
+  type: feedback
+---
+
+When the ordered builder step needs routing and a scoring job is live, issue ONE bead with two steps: step 1 now (script
+with prepare / count / route sub-commands, the ON input copy, an input control against the stored router input, the count
+control on stored files), step 2 behind a gate written in the bead (the job's exit_code exists AND no runs/jobs folder has a
+pid without an exit_code). PLAN c20261012-201109, pcb-0cxr (riser width screen).
+
+**Why:** the route must fit the one gap between two Referee jobs; a script that fails there costs four Referee steps of
+waiting. And a made-up no-routing bead costs a builder step for nothing.
+
+**How to apply:**
+- Dry-run the gate at the PLAN: one Python line over runs/jobs/*/ (pid and no exit_code). Stale folders would block it
+  forever; on 2026-10-12 only the live job was listed (1 of 51).
+- Before fixing or issuing a "N of M closed" screen, count the OFF side myself over EVERY stored route of the board, other
+  placements included (glob runs/eval/*<suite>*/<suite>/<board>/routed_drc.json): 0 of 37 closed in 7 routes meant no fresh
+  OFF route and a threshold far from noise. See [[review-flag-on-off-trial-and-sentence-to-waiting-question]].
+- Define "closed" per net, not by pad text: unconnected items on a net = its parts minus 1, and end names change when stubs
+  appear. Strict count = sum of max(0, listed_n - open_n); print a loose count beside it. Add "board open count at most X"
+  so a pass cannot be hollow; say which conditions were added at the PLAN, before any data.
+- A width or class read from the router's input: open the project file's net_settings (classes AND netclass_patterns)
+  before calling it a design fact or an export defect (the riser: 89 patterns all to Default 0.5 mm, class "wide" unused).
+- A no-DRC upper bound that holds on nearly every board (52 of 56 dev-v2 inputs have a class above the minimum) decides
+  nothing: order the DRC pass only on the branch that needs it (a pass).
+- State what a full pass is worth against the gain rules in STATUS (+.0077 at 37 against the floor .005).
+- Tool facts: Bash refuses a heredoc holding Python ("Parser skipped input") and some `&&` chains with cut or awk: Write the
+  script, then run it. `bd create ... --body-file <file> --json` takes the spec from a file. In jq, `{label, ...}` fails
+  (label is a keyword): write `{label: .label}`.
