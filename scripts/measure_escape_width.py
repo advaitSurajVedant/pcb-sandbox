@@ -15,7 +15,21 @@ INPUTS = {
     "A2": "runs/eval/placement-v4-place-v2-e7-r1/place-v2",
 }
 PAD_RE = re.compile(r"Pad (\S+) \[(.*)\] of (\S+) on (\S+)")
+PTH_RE = re.compile(r"PTH pad (\S+) \[(.*)\] of (\S+)")
 EPS = 0.001
+
+
+def parse_end(desc, reading="L"):
+    """(num, net, ref) of a pad end, else None. Reading L: only "Pad .. on LAYER"
+    (a PTH end is OTHER-END). Reading P: a "PTH pad .." end is a pad end too."""
+    m = PAD_RE.match(desc)
+    if m:
+        return m.group(1), m.group(2), m.group(3)
+    if reading == "P":
+        m = PTH_RE.match(desc)
+        if m:
+            return m.group(1), m.group(2), m.group(3)
+    return None
 
 
 # ---- pure rules (tested in tests/test_escape_width.py) ----
@@ -152,14 +166,17 @@ def pad_end(fps, ref, num, c):
     return best
 
 
-def run_input(key, root, rows_by_board, table):
+def run_input(key, root, rows_by_board, table, reading="L", spec=None):
     per = {}
     for b in sorted(rows_by_board):
         d = os.path.join(root, b)
-        dsn = os.path.join(d, "fr-work", "board.dsn")
-        drc = os.path.join(d, "routed_drc.json")
-        pcb = os.path.join(d, "placed.kicad_pcb")
-        pro = os.path.join(d, "placed.kicad_pro")
+        if spec is None:
+            dsn = os.path.join(d, "fr-work", "board.dsn")
+            drc = os.path.join(d, "routed_drc.json")
+            pcb = os.path.join(d, "placed.kicad_pcb")
+            pro = os.path.join(d, "placed.kicad_pro")
+        else:
+            dsn, drc, pcb, pro = spec(b)
         try:
             net_class, cls_rule = dsn_classes(dsn)
             wmin, pro_cls = pro_info(pro)
@@ -184,12 +201,12 @@ def run_input(key, root, rows_by_board, table):
             parts = it["items"]
             ends, desc, ws, cs, nets = [], [], [], [], []
             for p in parts[:2]:
-                m = PAD_RE.match(p["description"])
+                m = parse_end(p["description"], reading)
                 if not m:
                     ends.append(None)
                     desc.append(p["description"][:40])
                     continue
-                num, net, ref, _ = m.groups()
+                num, net, ref = m
                 cname = net_class.get(net, "kicad_default")
                 w, c = cls_rule.get(cname, (None, None))
                 w = w if w is not None else min(wdef or [0.0])
@@ -257,5 +274,91 @@ def main():
                       "parsed": a["parsed"], "ge10": a["boards_ge10_escape"]}))
 
 
+# ---- pcb-7a12: both suites, reading flag, input B through one DRC call ----
+OUT7 = os.path.join(ROOT, "runs/builder/width-reach")
+B_ROOT = "runs/eval/fr-keepout@v23-e7/dev-v2"
+
+
+def drc_unconnected(board_dir, b, stats):
+    import time
+    sys.path.insert(0, ROOT)
+    from eval import drc, metrics
+    out = os.path.join(OUT7, "drc", b + ".json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if not os.path.exists(out):
+        t = time.time()
+        drc.run(os.path.join(board_dir, "routed.kicad_pcb"), rules_from=os.path.join(board_dir, "input.kicad_pcb"),
+                severity_overrides=metrics.POLICY, keep_json=out)
+        stats["runs"] += 1
+        stats["secs"] += time.time() - t
+    return out
+
+
+def word_of(R):
+    return "WIDTH-REACH" if R >= .010 else "WIDTH-SMALL" if R >= .005 else "NO-WIDTH-REACH"
+
+
+def _t2(row):
+    return row["tiers"]["T2_legal_completion"]
+
+
+def main7(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--reading", default="L", choices=["L", "P"])
+    ap.add_argument("--suite", default="both", choices=["A", "B", "both"])
+    ap.add_argument("--out", default=OUT7)
+    a = ap.parse_args(argv)
+    os.makedirs(a.out, exist_ok=True)
+    res = {}
+    table = ["input\tboard\tnet\tend1\tend2\tW_rule\tC_rule\tW_min\tgaps_at_W_rule\tgaps_at_W_min\tclass"]
+    if a.suite in ("A", "both"):
+        root = os.path.join(ROOT, INPUTS["A"])
+        rows = {}
+        for ln in open(os.path.join(root, "rows.jsonl")):
+            r = json.loads(ln)
+            rows[r["board"]] = r
+        per = run_input("A", root, rows, table, a.reading)
+        ok = {b: v for b, v in per.items() if "error" not in v}
+        res["A"] = {"boards": len(rows), "parsed": len(ok), "R": sum(v["reach"] for v in ok.values()) / len(rows),
+                    "ESCAPE_total": sum(v["ESCAPE"] for v in ok.values()), "per_board": per}
+    if a.suite in ("B", "both"):
+        root = os.path.join(ROOT, B_ROOT)
+        rows = {}
+        for ln in open(os.path.join(root, "results.jsonl")):
+            r = json.loads(ln)
+            rows[r["board"]] = r
+        stats = {"runs": 0, "secs": 0.0}
+        empty = os.path.join(a.out, "empty_drc.json")
+        json.dump({"unconnected_items": []}, open(empty, "w"))
+
+        def spec(b):
+            d = os.path.join(root, b, "s0")
+            t2 = _t2(rows[b])
+            dj = empty if (t2 is None or t2 >= 1) else drc_unconnected(d, b, stats)
+            return (os.path.join(d, "fr-work", "board.dsn"), dj,
+                    os.path.join(d, "input.kicad_pcb"), os.path.join(d, "input.kicad_pro"))
+        per = run_input("B", root, rows, table, a.reading, spec)
+        mism = []
+        for b, v in per.items():
+            t2 = _t2(rows[b])
+            if "error" in v or t2 is None or t2 >= 1:
+                continue
+            n = rows[b]["tiers"]["detail"].get("unconnected_legal")
+            if n is None or n != v["open"]:
+                mism.append([b, v["open"], n])
+        ok = {b: v for b, v in per.items() if "error" not in v}
+        res["B"] = {"boards": len(rows), "parsed": len(ok), "R": sum(v["reach"] for v in ok.values()) / len(rows),
+                    "ESCAPE_total": sum(v["ESCAPE"] for v in ok.values()), "drc_stats": stats,
+                    "drc_mismatch": mism, "per_board": per}
+    json.dump({"label": "informational", "reading": a.reading, "inputs": res},
+              open(os.path.join(a.out, f"raw_{a.reading}.json"), "w"), indent=1)
+    open(os.path.join(a.out, f"table2_{a.reading}.tsv"), "w").write("\n".join(table) + "\n")
+    print(json.dumps({k: {"R": round(v["R"], 5), "ESC": v["ESCAPE_total"], "parsed": v["parsed"]}
+                      for k, v in res.items()}))
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    if "--g8c6" in sys.argv:  # the pcb-g8c6 behaviour (writes runs/builder/escape-width)
+        sys.exit(main())
+    sys.exit(main7())
