@@ -37,3 +37,16 @@ PLAN c20261013-024959: nothing scored, no answer to the width question, builder 
    next.py in runs/lead/plan-035332/ adds {CARRYSUB:prefix|||old|||new} for a carried line that says "at this PLAN".
 
 Related: [[plan-human-question-after-screen-pass-board-level-size]], [[plan-nothing-changed-builder-routes-before-launch]]
+
+6. Third PLAN of the same wait (c20261013-045510, about $2.5 with one new spec): the option's "nobody has checked
+   whether the fixed router can do it" was answerable from the router's stored INPUT, not only its output. One script
+   (runs/lead/plan-045510/neck_on.py): (a) is the feature on at all = the same stored run's other boards (wires
+   narrower than the smallest `(width ..)` of their own .dsn: 2 of 35); (b) why it cannot fire on the target board =
+   padstack size, pin pitch, class width and clearance from its .dsn (pad-wide neck 2.2 um short of the clearance).
+   Only then the routed measure, and as ONE route with the input edited so the feature becomes legal (edit + restore
+   as a byte-exact round trip, scored against the real board), with an outcome word for "feature did not fire" and
+   one for "errors from the edit itself" beside FEASIBLE / PARTIAL / NO.
+   **Why:** a routed measure of "does a setting exist" has no hypothesis; the geometry gave one, and a new fact for
+   the human even if the route says nothing.
+   **How to apply:** keep facts I only remember from a tool's source (neck length) under NOT CHECKED. `$?` in a
+   chained Bash command is rejected like `$var`: subprocess in a script (check_patch.py for `git apply --check`).

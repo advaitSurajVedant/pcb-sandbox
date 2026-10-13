@@ -1,0 +1,8 @@
+{"run_id": "2026-10-13-builder-psb7-01", "role": "builder", "task": "pcb-psb7",
+ "hypothesis": "with the 64 pads of CRF1:lqfp64_pad_mod_hand read 0.29 mm wide in the router input only, the fixed router necks down by itself and closes part of the 37 target connections on the riser board",
+ "commit": "d411cdf", "config": {"script": "scripts/riser_neck_route.py prepare|control|route", "pad_width_mm": 0.29, "router": "router.fr_keepout 300 0", "routes": 1},
+ "dataset": "place-v2 board newer-motor-controllers_stm32f407riser, run-1 placed board", "seeds": [],
+ "budget": {"wall_s": 340, "gpu_h": 0}, "used": {"wall_s": 261, "gpu_h": 0},
+ "outputs": ["runs/builder/riser-neck-route/README.md", "runs/builder/riser-neck-route/control.json", "runs/builder/riser-neck-route/result.json"],
+ "informational_metrics": {"word": "NECK-ROUTE-FEASIBLE", "closed_strict": 31, "listed": 37, "open": 9, "T0": true, "T1": 0, "T2": 0.934783, "T3": 0, "new_types": 0},
+ "status": "done"}

@@ -22,6 +22,23 @@ m = 2.5 x the noise files' se on the clean flag = .0631 = 3.5 boards). The same 
 left out (clean share) and c2 with one left out (T2). v22's rows: no failing condition on dev-v2 under A or B
 (informational, not a verdict).
 
+**g1's content step (pcb-sy38 step 1) TRIED AND TAKEN BACK 2026-10-13 05:21, no release** (handoff
+comms/handoffs/referee/2026-10-13-pcb-sy38-step1.md; ruling runs/referee/pcb-sy38/ruling-step1.md). With the patch in
+the main tree: eval/tests 337 of 337, canary gate 21 of 21 flagged, but scoreboard tests 30 of 488 FAILED (baseline
+0): 28 in test_verdict_v23_e7.py (the tool's guard reads the REAL repo: "eval/ has uncommitted changes", true in any
+step that edits eval/ until the driver commits), 1 the R7 stop of the section-6 tool (on purpose), 1 in
+test_rule_a_null_v21_e7.py that pins e7's condition 2 on a flip board through the live eval.compare. Reverted with
+git apply -R; pcb-sy38 stays in progress for the lead's word (my pick: step 1 reads the failed set against the
+measured list of 30, step 2 ends with none failed and rules on three guards + that pin). Blob ids with the patch in:
+PROTOCOL.md b23c463, compare.py c6d013a, test_compare.py cc90e25, test_p1_release.py 42915d7 (two differ from the
+patch's index lines: the base moved; read them from git at the release commit).
+**Why it went wrong:** the request promised "the scoreboard tests pass" without ever running them with the patch in,
+and before the apply I ruled "exactly one test may fail" from memory of one test. **How to apply:** before a release
+request or a ruling names a test condition, search the tools (`rg -l "uncommitted changes|import compare"
+scoreboard/tools scoreboard/tests`) and say which tests read the live tree; a test that calls a tool's tree guard on
+made-up rows is not independent of the tree. A strict ruling written before the apply made the outcome mechanical
+(revert, 2 calls); keep that. A content step = about 14 calls when nothing is ruled; this one took 46 (cap 45).
+
 **Release request for letter A: FILED 2026-10-11** (pcb-8flp closed; comms/rfc/2026-10-11-promote-comparison-release.md,
 open, one yes or no; lead task pcb-fyr6). Name g1 beside e7, a RELEASES line, VERSION untouched. Material in
 runs/referee/compare-A/: make_patch.py --tests (scratch worktree tree/, edits as exact string replacements from
