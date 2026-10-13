@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a check replaced after a score print (ruling left for me) beside a patch for a human-owned file](review_check_replaced_after_score_print_and_patch_for_human_file.md) — criterion older than the score; stricter own recount; freeze the tool; rg removed ids
 - [REVIEW of a half run split over two steps beside a data page for the human](review_half_run_split_over_two_steps_and_page_for_human.md) — score-blind record script; rulings on the bead; recount by another route; run date
 - [PLAN on a human message that asks for a dashboard change](plan_human_dashboard_request_data_page_then_patch.md) — data + page now, patch request next; tools/pcb = bash kit with embedded dash files: dry-run the spec's tests
 - [REVIEW of a registered default-off fix beside a step-0 tree ruling; a run that does not fit the 90-min step](review_registered_fix_time_cause_and_run_minutes_vs_step_limit.md) — sum a run's minutes at the PLAN; "time" as a cause word; letter + stricter recount

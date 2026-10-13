@@ -164,3 +164,12 @@ harmless, left to keep the patch short.
    const t = el("table"), hr = el("tr");
 ```
 (Whole patch, as in runs/board-levels/pcb-dashboard.patch minus the two timestamp header lines.)
+
+## Lead note (REVIEW c20261012-163527, 2026-10-12)
+Checked by the lead on HEAD 70c4744 (runs/lead/review-163527/look3.py and direct calls):
+- The patch has 5 hunks, at lines 9301, 16210, 17217, 18522 and 18532 of tools/pcb: all inside the two embedded dashboard files (lines 9198 to 19476). `git apply --check` exits 0. tools/pcb and the patch hash as (a) and (e) say. 18 lines added, 29 removed.
+- Every use of the removed ids in tools/pcb (metricseg, vlegend, vchart: 2 each) lies inside removed lines, so no leftover script line reads a missing element. The variable `metric` stays declared and unused.
+- The new address /board-levels is reached only after the key check at the top of do_GET (line 16199), like every address.
+- The dashboard sets no X-Frame-Options and no Content-Security-Policy header (only nosniff and no-referrer, lines 16182 to 16183), so a frame on the same address is not refused by a header; the page has one inline script and loads nothing from outside.
+- Not checked by anyone: the card in a browser; T6 (served over a socket).
+My pick: Q1 yes, Q2 frame, Q3 yes (the request's own defaults). The question stands in STATUS.md under Risks.
