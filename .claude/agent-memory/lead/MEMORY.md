@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN that applies a runs rule fixed the cycle before and orders a routed preview of the option](plan_apply_runs_rule_and_option_preview_from_stored_placements.md)
 - [REVIEW of a no-routing table with controls beside a routed trial whose word failed on my clause](review_input_table_recount_and_trial_word_side_condition.md)
 - [PLAN, no answer yet, the Referee's next ru…](plan_no_answer_runs_superseded_by_likely_answer_no_regret_step_and_runs_rule.md)
 - [REVIEW of a release request (options and counts); 2nd use: the track-width rule put to the human](review_release_request.md)
