@@ -1,0 +1,32 @@
+{
+ "run_id": "2026-10-13-builder-vbyw-01",
+ "role": "builder",
+ "task": "pcb-vbyw",
+ "hypothesis": "the 37 listed riser connections close when each listed net is routed whole at the designer's own narrowest width on that net (0.25/0.275/0.3 mm)",
+ "commit": "c0c2716",
+ "config": {
+  "measure": "2 foreground 300 s routes of run 1's placed board, fr_keepout, 0 s extra; no version, no line",
+  "folders": ["runs/builder/riser-designer-width/on_net", "runs/builder/riser-designer-width/on_board"]
+ },
+ "dataset": "place-v2 newer-motor-controllers_stm32f407riser",
+ "seeds": [],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 485, "gpu_h": 0},
+ "outputs": [
+  "runs/builder/riser-designer-width/result.json",
+  "runs/builder/riser-designer-width/README.md",
+  "scripts/screen_width_riser_dw.py",
+  "tests/test_riser_designer_width.py"
+ ],
+ "informational_metrics": {
+  "route1_word": "DESIGNER-PART (only side condition failed: 6 nets carry no track, so no width)",
+  "route1_closed_strict": "31/37 (0.25: 6/6, 0.275: 25/30, 0.3: 0/1)",
+  "route1_open": "49->14",
+  "route1_T2": 0.8985507,
+  "route2_word": "BOARD-PASS",
+  "route2_closed_strict": "37/37 at 0.25 mm",
+  "route2_open": "49->7",
+  "route2_T2": 0.9492754
+ },
+ "status": "done"
+}
