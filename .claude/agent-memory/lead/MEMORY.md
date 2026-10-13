@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN beside a live scoring job, third wait cycle: the Referee's free step = the tool of the verdict AFTER next](plan_wait_cycle_tool_of_verdict_after_next_and_put_up_rule.md) — lift a riding tool bead; put-up rule before the runs; accepted request = sha of the human's file
 - [REVIEW of scoring tools frozen before any row, with a list of points left for me to overrule](review_frozen_tools_points_to_overrule.md) — own builder + main(); rows in the runner's real shapes; my default row = the reference's mean; lenient twin gets a label
 - [REVIEW of a ruling that carries stored rows on byte-identical boards](review_carried_rows_ruling_sibling_files.md) — read the callee's copy function: hash sibling files too
 - [PLAN beside a live scoring job when the ordered builder work is a routed screen](plan_wait_cycle_split_screen_and_stored_off_side.md) — one bead, no-routing step + gated route; OFF side over every stored route; job still live at the next PLAN: Referee's free step = the NEXT verdict's own tool first (ls scoreboard/tools), then a later verdict's; row-file line counts give the job's end
