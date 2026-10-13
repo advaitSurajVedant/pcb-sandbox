@@ -40,6 +40,10 @@ metadata:
   pgrep and bd, because chained commands with `;` and `$?` need approval.
 - `bd note <id> --file runs/supervisor/<name>.md` appends a note from a file (checked 10-12: earlier notes stay). Use
   it for long notes or notes with quotes; rm the file after.
+- The health file lists only a step's last record. When a record has `"retry": true`, read both records of that step
+  in registry/tokens.jsonl: `"limited": true` means the account's usage limit cut the first session, and the driver
+  waits and re-runs it by itself. A role's "running in background" claim is false when it used the Bash tool's
+  background flag (grep `run_in_background":true` in the transcript): that task ends with the step's session.
 - Process substitution `<(...)` is blocked. To find a job without an exit_code, compare `ls -la runs/jobs/` with
   `ls runs/jobs/*/exit_code` by eye.
 

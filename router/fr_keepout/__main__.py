@@ -158,6 +158,9 @@ if __name__ == "__main__":
     if "--grid-rules" in a:
         a.remove("--grid-rules")
         fallback.GRID_RULES = True
+    if "--grid-net-width" in a:
+        a.remove("--grid-net-width")
+        fallback.GRID_NET_WIDTH = True
     if "--fanout" in a:
         a.remove("--fanout")
         NO_FANOUT = False

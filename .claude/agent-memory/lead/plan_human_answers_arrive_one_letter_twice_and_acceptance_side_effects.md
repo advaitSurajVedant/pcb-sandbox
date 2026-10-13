@@ -35,5 +35,16 @@ A release built on the wrong letter can cost the routing bill twice (about 25 ho
   0.2. First `rg -n '^## |^- \[human\]|answer from' STATUS.md | cut -c1-200`, then only the lines needed.
 - Env: `for i in a b; do bd show $i` is refused ("Contains simple_expansion"): name each id. One apply.py (Next, a
   Now prefix on the REVIEW line, plan record with the old Next, ledger History line) = one call.
+- 2nd use (PLAN c20261013-143923): a THIRD value for the open letter arrived (again "As recommended: 1B", stamped
+  14:06) while my re-asked question was only committed at 14:11. Compare each answer's own stamp with the commit time
+  of my question (`git log --format='%h %ad' -S'<question text>' -- STATUS.md`) before reading it as a reply to the
+  re-ask. It was not one, but it was the newest word: I took it, withdrew the announced default (1A) openly in a
+  [human] statement line ("No answer needed, unless you meant the other choice", the way back, the cost of a late
+  switch), and did not ask a third time. An answer to an old note can also settle a side option I named only in a
+  REVIEW ("4C, full" against a raise-only form): get the note's text with
+  `git show <review commit>:STATUS.md | rg -o '<note prefix>.{0,2400}'`.
+- Env (same PLAN, 1.9 USD in all): zsh refuses `git show $c:STATUS.md` and `echo =====`; write the hash to a file and
+  use "$(cat file)". `bd create --body-file <spec>` takes the spec from a file. `git status` lists untracked dot files
+  in the repository root (.bashrc, .gitconfig, .claude/commands): not mine, leave them and say so in the handoff.
 
 Related: [[plan-human-answer-exposes-wrong-premise-in-my-question]], [[review-release-request]].
