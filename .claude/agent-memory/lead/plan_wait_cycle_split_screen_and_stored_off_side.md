@@ -27,6 +27,16 @@ waiting. And a made-up no-routing bead costs a builder step for nothing.
 - A no-DRC upper bound that holds on nearly every board (52 of 56 dev-v2 inputs have a class above the minimum) decides
   nothing: order the DRC pass only on the branch that needs it (a pass).
 - State what a full pass is worth against the gain rules in STATUS (+.0077 at 37 against the floor .005).
+- The PLAN after it, job still live (c20261012-203724; about $1.7 of $4, 17 calls, no bead created): the gate opens by
+  itself, so the builder's bead gets one note ("gate not met = at most 4 calls, no other task"). A gate that reads a
+  keyword from my newest note (WAIT; a note that starts ROUTES OPEN) must not find it in a note written for something
+  else: `rg -c` the note file for the keyword before bd update.
+- The Referee's free step beside the job goes to the part of a LATER verdict step that needs no placer and no route (its
+  two tools on made-up folders), before a report-correction bead: name the made-up cases with their expected words (my
+  ruling's conditions become cases), tool 1 before tool 2, freeze by sha256, "sides as arguments" folds the P2 tool bead in.
+- The STATUS cut is not a wait-PLAN filler: the probe (length map + marker regexp) showed the Results lines carry no cut
+  marker, so every cut needs the line read. The lead's cost is output tokens: a shorter Next and notes written once as
+  files (`bd update <id> --append-notes "$(cat file)"` takes any characters; check with rg -c on bd show).
 - Tool facts: Bash refuses a heredoc holding Python ("Parser skipped input") and some `&&` chains with cut or awk: Write the
   script, then run it. `bd create ... --body-file <file> --json` takes the spec from a file. In jq, `{label, ...}` fails
   (label is a keyword): write `{label: .label}`.
