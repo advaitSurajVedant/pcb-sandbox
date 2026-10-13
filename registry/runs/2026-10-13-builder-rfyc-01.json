@@ -1,0 +1,8 @@
+{"run_id": "2026-10-13-builder-rfyc-01", "role": "builder", "task": "pcb-rfyc",
+ "hypothesis": "the NECK-ROUTE-FEASIBLE word of one route (31 of 37) holds on two more routes with seeds 1 and 2",
+ "commit": "c7634c7", "config": {"script": "scripts/riser_neck_route.py route --tag T --seed N", "router": "router.fr_keepout 300 0 (seed 0 in the router call; the script's seed arg varies the run)", "routes_planned": 2, "routes_done": 1},
+ "dataset": "place-v2 board newer-motor-controllers_stm32f407riser, run-1 placed board", "seeds": [1, 2],
+ "budget": {"wall_s": 680, "gpu_h": 0}, "used": {"wall_s": 261, "gpu_h": 0},
+ "outputs": ["runs/builder/riser-neck-route/repeat.json", "runs/builder/riser-neck-route/result-r2.json", "runs/builder/riser-neck-route/out-r2/"],
+ "informational_metrics": {"word": "NOT MEASURED", "r2_closed_strict": 31, "r2_T0": true, "r2_T2": 0.934783, "r2_new_types": 0, "r2_ses_differs_from_route1": true, "r3": "NOT RUN x3 (load gate >= 1.0)"},
+ "status": "partial"}

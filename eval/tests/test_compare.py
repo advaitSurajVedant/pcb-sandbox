@@ -229,3 +229,60 @@ def test_aggregate():
     a = compare.aggregate(rows)
     assert a["n"] == 4 and a["clean_pass_rate"] == 0.75 and a["T0_failures"] == 1 and a["T1_unmeasured"] == 1
     assert a["mean_T2"] == 0.75 and a["mean_T3"] == 0.0 and a["T3_unmeasured"] == 1
+
+
+# --- comparison release g1: condition 2's clean half leaves out the boards that flip between B's rows ---
+
+def bar3(flip_clean=(True, True, False)):
+    """A bar of 3 runs on 56 boards (one row a run): 20 clean in every run, 35 unclean in every run (one DRC
+    error each) and the board `flip`, clean in some runs only."""
+    rows = [row(f"c{i}") for i in range(20) for _ in range(3)]
+    rows += [row(f"u{i}", T3=1) for i in range(35) for _ in range(3)]
+    return rows + [row("flip", T3=0 if c else 1) for c in flip_clean]
+
+
+def one_run(flip_clean=False, **over):
+    """One run on the same 56 boards, equal to the bar on its steady boards except where `over` names a board."""
+    rows = [row(f"c{i}") for i in range(20)] + [row(f"u{i}", T3=1) for i in range(35)]
+    rows.append(row("flip", T3=0 if flip_clean else 1))
+    return [row(r["board"], **over[r["board"]]) if r["board"] in over else r for r in rows]
+
+
+def test_g1_a_flipping_board_is_left_out_of_the_clean_half_only():
+    d = compare.decide(one_run(), bar3(), META, META, "dev")
+    b = d["bootstrap"]
+    assert d["clean_left_out"] == ["flip"] and d["params"]["GATE"] == "g1"
+    assert b["clean_pass"]["n"] == 56 and b["clean_pass"]["lo"] < -compare.GATE_EPS  # the test before g1 fails here
+    assert b["clean_pass_steady"] == {"n": 55, "mean": 0.0, "lo": 0.0, "hi": 0.0}
+    assert d["conditions"]["2_not_worse"] and d["conditions"]["4_no_regression"]
+    # the completion half still counts the left-out board: the same run with `flip` unrouted fails condition 2
+    d = compare.decide(one_run(flip={"T2": 0.0}), bar3(), META, META, "dev")
+    assert d["clean_left_out"] == ["flip"] and d["bootstrap"]["clean_pass_steady"]["lo"] == 0.0
+    assert d["bootstrap"]["T2"]["n"] == 56 and d["bootstrap"]["T2"]["lo"] < -compare.GATE_EPS
+    assert not d["conditions"]["2_not_worse"]
+
+
+def test_g1_a_board_clean_in_every_bar_run_and_unclean_for_the_candidate_still_rejects():
+    d = compare.decide(one_run(flip_clean=True, c0={"T3": 1}), bar3(), META, META, "dev")
+    assert d["clean_left_out"] == ["flip"] and d["regressed_boards"] == ["c0"]
+    assert d["bootstrap"]["clean_pass_steady"]["n"] == 55
+    assert d["bootstrap"]["clean_pass_steady"]["lo"] < -compare.GATE_EPS
+    assert not d["conditions"]["2_not_worse"] and not d["conditions"]["4_no_regression"]
+    assert d["decision"] == "reject"
+
+
+@pytest.mark.parametrize("over,holds", [({}, True), ({"c0": {"T3": 1}}, False), ({"u0": {}}, True),
+                                        ({"c0": {"T2": 0.5}, "u1": {}}, False)])
+def test_g1_with_one_row_a_board_in_the_bar_nothing_is_left_out(over, holds):
+    d = compare.decide(one_run(**over), one_run(), META, META, "dev")
+    b = d["bootstrap"]
+    assert d["clean_left_out"] == [] and b["clean_pass_steady"] == b["clean_pass"]
+    before_g1 = b["T2"]["lo"] >= -compare.GATE_EPS and b["clean_pass"]["lo"] >= -compare.GATE_EPS
+    assert d["conditions"]["2_not_worse"] == before_g1 == holds
+
+
+def test_g1_no_steady_board_fails_the_clean_half():
+    B = [row("a", T3=t) for t in (0, 1)] + [row("b", T3=t) for t in (1, 0)]
+    d = compare.decide([row("a"), row("b")], B, META, META, "dev")
+    assert d["clean_left_out"] == ["a", "b"] and d["bootstrap"]["clean_pass_steady"]["lo"] is None
+    assert not d["conditions"]["2_not_worse"] and d["decision"] == "inconclusive"

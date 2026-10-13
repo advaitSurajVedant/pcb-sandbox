@@ -156,12 +156,18 @@ difference > 0.005), T3 (fewer wins), T4 (when defined), then T5: wl_ratio, then
 relative difference), then runtime (needs > 10%). Results: win / loss / tie per board, with the deciding tier.
 Suite level, paired over boards: differences A - B in clean-pass, T2 and T3 (an unmeasured T2 counts as 0, an
 unmeasured T3 is left out), bootstrap 10,000 resamples over boards (`random.Random(0)`), 95% percentile
-intervals; plus win/loss/tie counts per tier. Both runs must cover the same boards.
+intervals; plus win/loss/tie counts per tier, and for condition 2 of §6 the clean-pass interval over the
+boards whose clean flag is the same in every row of B (`clean_pass_steady`). Both runs must cover the same
+boards.
 
 ## 6. Decision (one of promote / reject / inconclusive), §11.3
 Checked conditions (all reported):
 1. T0 true and T1 = 0 on every board for A;
-2. lower 95% bound of (A - B) in mean T2 >= -0.005 and in clean-pass rate >= -0.005;
+2. lower 95% bound of (A - B) in mean T2 >= -0.005 over every board, and in clean-pass rate >= -0.005 over
+   the boards whose clean flag is the same in every row of B (comparison release g1,
+   comms/rfc/2026-10-11-promote-comparison-release.md: a board clean in some of B's rows and
+   not in others is left out of this half only and listed as `clean_left_out`; with one row a board in B
+   none is left out and the test is the earlier one; with no board left the half fails);
 3. the interval for T2 or clean-pass lies above 0, or the interval for T3 lies below 0; or A and B tie on
    T0..T3 on every board and A wins more boards than it loses (on T4/T5); or A loses no board on T0..T3 and
    wins at least one board on T0..T3 (ADR-0006; reported as `dominates_t0_t3`);

@@ -11,6 +11,9 @@ Input: per-(board, seed) tier rows as written by eval/run_suite.py (results.json
    Paired differences A - B of: clean-pass rate (per board, over seeds), T2 (None = 0.0), T3 (boards where
    both are measured; n reported).
 4. decide(): promote / reject / inconclusive with the reason for every gate condition (PROTOCOL §6).
+   Comparison release g1: the clean-pass half of condition 2 reads the interval over B's steady boards only
+   (`clean_pass_steady`); a board whose clean flag differs between B's rows is left out of that half and
+   named in `clean_left_out`. T2, T3, conditions 1, 3, 4, 5 and the reject test still count every board.
 
 CLI: python3 -m eval.compare <A summary.json> <B summary.json>   (summary files from eval/run_suite.py)
 """
@@ -26,6 +29,7 @@ T2_TOL = 0.005
 T5_REL_TOL = 0.02
 RUNTIME_REL_TOL = 0.10
 GATE_EPS = 0.005
+GATE = "g1"  # comparison release (eval/RELEASES): condition 2's clean half over B's steady boards
 N_BOOT = 10_000
 SEED = 0
 CONF = 0.95
@@ -150,7 +154,12 @@ def decide(rows_a: list[dict], rows_b: list[dict], meta_a: dict, meta_b: dict, s
             tied_t0_t3 = False
         per_board.append({"board": k, "result": res, "tier": tier, "A_clean": va[k]["clean"],
                           "B_clean": vb[k]["clean"], "A_T2": va[k]["T2"], "B_T2": vb[k]["T2"]})
+    # g1: a board clean in some of B's rows and not in others (0 < share < 1) is left out of condition 2's
+    # clean half, and only there. With one row a board in B no board can flip, so none is left out.
+    flips = [k for k in boards if 0.0 < vb[k]["clean"] < 1.0]
     boot = {"clean_pass": bootstrap([va[k]["clean"] - vb[k]["clean"] for k in boards]),
+            "clean_pass_steady": bootstrap([va[k]["clean"] - vb[k]["clean"] for k in boards
+                                            if k not in flips]),
             "T2": bootstrap([(va[k]["T2"] or 0.0) - (vb[k]["T2"] or 0.0) for k in boards]),
             "T3": bootstrap([va[k]["T3"] - vb[k]["T3"] for k in boards
                              if va[k]["T3"] is not None and vb[k]["T3"] is not None])}
@@ -159,7 +168,7 @@ def decide(rows_a: list[dict], rows_b: list[dict], meta_a: dict, meta_b: dict, s
     regressed = sorted(k for k, c in reg.items() if c == 1.0 and k in va and va[k]["clean"] < 1.0)
     reg_missing = sorted(k for k, c in reg.items() if c == 1.0 and k not in va)
     mismatch = [f for f in _SAME if meta_a.get(f) != meta_b.get(f)]
-    bc, b2, b3 = boot["clean_pass"], boot["T2"], boot["T3"]
+    bc, b2, b3, bs = boot["clean_pass"], boot["T2"], boot["T3"], boot["clean_pass_steady"]
     better = bool((b2["lo"] is not None and b2["lo"] > 0) or (bc["lo"] is not None and bc["lo"] > 0)
                   or (b3["hi"] is not None and b3["hi"] < 0))
     # ADR-0006 (option A): A loses no board on T0..T3 and wins at least one board on T0..T3.
@@ -168,7 +177,7 @@ def decide(rows_a: list[dict], rows_b: list[dict], meta_a: dict, meta_b: dict, s
     cond = {
         "1_integrity_and_no_shorts": all(va[k]["T0"] and va[k]["T1"] == 0 for k in boards),
         "2_not_worse": bool(b2["lo"] is not None and b2["lo"] >= -GATE_EPS
-                            and bc["lo"] is not None and bc["lo"] >= -GATE_EPS),
+                            and bs["lo"] is not None and bs["lo"] >= -GATE_EPS),
         "3_improves": better or dominates or (tied_t0_t3 and wlt["win"] > wlt["loss"]),
         "4_no_regression": not regressed and not reg_missing,
         "5_same_conditions": not mismatch,
@@ -189,9 +198,10 @@ def decide(rows_a: list[dict], rows_b: list[dict], meta_a: dict, meta_b: dict, s
     return {"champion": meta_b.get("candidate"), "candidate": meta_a.get("candidate"), "suite_role": suite_role,
             "wins": wlt["win"], "losses": wlt["loss"], "ties": wlt["tie"], "per_tier": by_tier,
             "bootstrap": boot, "conditions": cond, "dominates_t0_t3": dominates, "regressed_boards": regressed + reg_missing,
-            "mismatch": mismatch, "decision": decision, "reason": reason, "per_board": per_board,
+            "mismatch": mismatch, "decision": decision, "reason": reason, "clean_left_out": flips,
+            "per_board": per_board,
             "params": {"T2_TOL": T2_TOL, "T5_REL_TOL": T5_REL_TOL, "RUNTIME_REL_TOL": RUNTIME_REL_TOL,
-                       "GATE_EPS": GATE_EPS, "N_BOOT": N_BOOT, "SEED": SEED, "CONF": CONF}}
+                       "GATE_EPS": GATE_EPS, "N_BOOT": N_BOOT, "SEED": SEED, "CONF": CONF, "GATE": GATE}}
 
 
 if __name__ == "__main__":

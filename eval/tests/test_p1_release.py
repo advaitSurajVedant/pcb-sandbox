@@ -3,8 +3,10 @@ placement scorer p1 is released beside evaluator e6 and changes nothing that sco
 eval/ outside the placement set, PROTOCOL.md, README.md, RELEASES and VERSION has the bytes it had at e6's release
 commit (compared by git blob id, the sha1 of the bytes), except the files evaluator e7 changed or added (E7_FILES;
 comms/rfc/2026-10-11-pad-model-drill-offset.md, option A): those have exactly the bytes of e7's content, pinned here
-by blob id, so the test still fails on any other edit under eval/. A later evaluator release changes this test in
-its own RFC; a later placement release may edit files of PLACEMENT only."""
+by blob id, so the test still fails on any other edit under eval/. The comparison release g1
+(comms/rfc/2026-10-11-promote-comparison-release.md) replaces two more files, pinned the same way
+(G1_FILES). A later evaluator release changes this test in its own RFC; a later placement release may edit files
+of PLACEMENT only."""
 from __future__ import annotations
 
 import hashlib
@@ -40,6 +42,12 @@ E7_FILES = {
     "eval/metrics.py": "911c8b63b24f7ad34e3903e3a1028387b8c546cc",
     "eval/tests/test_pad_offset.py": "26c7c064b149ddb59d4009bb2290c37e0617a2cc",
 }
+# Comparison release g1 = the promote comparison's clean-board half leaves out the boards that flip between the
+# champion's rows. Two files, both replace e6's; neither scores a board.
+G1_FILES = {
+    "eval/compare.py": "c6d013aa1b2e756aef860695929d7569eddcc813",
+    "eval/tests/test_compare.py": "cc90e253e5b21d980ccc17834ea0f2fd98f08b82",
+}
 
 
 def _git(*args: str) -> bytes:
@@ -66,11 +74,13 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     # e7's files are pinned to its content: each really differs from e6's bytes, and one is new
     assert not [p for p in E7_FILES if p in EXEMPT or then.get(p) == E7_FILES[p]]
     assert [p for p in E7_FILES if p not in then] == ["eval/tests/test_pad_offset.py"]
-    want = then | E7_FILES
+    # g1's two files replace e6's bytes: none is exempt, new or one of e7's
+    assert not [p for p in G1_FILES if p in EXEMPT or p in E7_FILES or then.get(p) in (None, G1_FILES[p])]
+    want = then | E7_FILES | G1_FILES
     changed = sorted(p for p in now if p not in EXEMPT and (
         p not in want or not (ROOT / p).is_file() or _blob_id((ROOT / p).read_bytes()) != want[p]))
     gone = sorted(p for p in want if p not in EXEMPT and p not in now)
-    assert not changed, f"not e6's bytes (cce1b7c) and not e7's pinned content: {changed[:10]}"
+    assert not changed, f"not e6's bytes (cce1b7c) and not e7's or g1's pinned content: {changed[:10]}"
     assert not gone, f"in e6's eval/ or in e7's list and no longer here: {gone[:10]}"
     assert len([p for p in now if p not in EXEMPT]) == len([p for p in want if p not in EXEMPT])
 
