@@ -83,8 +83,9 @@ def test_tree_guard_on_made_up_trees():
     d = D.tree_decide(SIX + ["eval/metrics.py"], H, H, L, L)
     assert not d["ok"] and d["outside_r7_and_amendment"] == ["eval/metrics.py"]
     moved = dict(L, **{"eval/compare.py": "d" * 40})
-    d = D.tree_decide(SIX + ["eval/compare.py"], H, H, moved, L)
-    assert not d["ok"] and d["outside_r7_and_amendment"] == ["eval/compare.py"]
+    d = D.tree_decide(SIX + ["eval/compare.py"], H, H, moved, L)  # since amendment 3 a g1 tree: read by blob id
+    assert not d["ok"] and d["outside_r7_and_amendment"] == []
+    assert d["g1_files_not_at_4507179"] == list(D.G1_EVAL_FILES)  # no id of g1's handed in: never a pass
     # the direct check stands on its own: a loaded file with other bytes stops the tool even when git names nothing
     d = D.tree_decide([], H, H, moved, L)
     assert not d["ok"] and d["loaded_eval_files_not_at_release"] == ["eval/compare.py"]
@@ -276,3 +277,101 @@ def test_the_tree_guard_passes_on_HEAD():
     why = {k: d[k] for k in ("outside_r7_and_amendment", "h2_files_not_at_d12108c", "loaded_eval_files_not_at_release",
                              "git_diff_failed") if d.get(k)}
     assert d["ok"], f"the tool stops at HEAD, rule on R7 for this release: {json.dumps(why)[:300]}"
+
+
+# R7 amendment 3 (pcb-sy38 step 2, 2026-10-13): release g1's four files by blob id. Made-up trees and fixed commits;
+# the one HEAD reading stays test_the_tree_guard_passes_on_HEAD above, which this amendment turns green.
+G4 = {n: "9" * 40 for n in D.G1_EVAL_FILES}                       # made-up blob ids "at 4507179"
+G1_TREE = SIX + list(H) + list(D.G1_NAMES)                        # what git names in a tree with release g1
+G1_L = dict(L, **{"eval/compare.py": G4["eval/compare.py"]})      # the tree's eval/compare.py is g1's
+OLD_TREE_KEYS = {"eval_differs_from_release_only_in", "ok", "outside_r7_and_amendment", "h2_files_named",
+                 "h2_files_not_at_d12108c", "loaded_eval_files_not_at_release", "loaded_eval_blobs"}
+
+
+def _old_tree_decide(names, at_tree, at_h2, loaded_tree, loaded_release):
+    """tree_decide as it stood before amendment 3 (commit dde3602), copied literally."""
+    names = sorted(set(names))
+    outside = [n for n in names if n not in D.ALLOWED_EVAL_DIFF and n not in D.H2_EVAL_DIFF]
+    named = [n for n in names if n in D.H2_EVAL_DIFF]
+    wrong = [n for n in named if not D.HEX.match(str(at_tree.get(n) or "")) or at_tree.get(n) != at_h2.get(n)]
+    moved = [n for n in D.LOADED_EVAL
+             if not D.HEX.match(str(loaded_tree.get(n) or "")) or loaded_tree.get(n) != loaded_release.get(n)]
+    return {"eval_differs_from_release_only_in": names, "ok": not outside and not wrong and not moved,
+            "outside_r7_and_amendment": outside, "h2_files_named": named, "h2_files_not_at_d12108c": wrong,
+            "loaded_eval_files_not_at_release": moved,
+            "loaded_eval_blobs": {n: loaded_tree.get(n) or None for n in D.LOADED_EVAL}}
+
+
+def test_amendment_3_reads_a_g1_tree_by_blob_id():
+    d = D.tree_decide(G1_TREE, H, H, G1_L, L, G4, G4)
+    assert d["ok"] and d["g1_files_not_at_4507179"] == [] and d["outside_r7_and_amendment"] == []
+    assert d["g1_files_named"] == sorted(D.G1_EVAL_FILES) and d["h2_files_named"] == sorted(H)
+    # the first amendment's in-tree check: information for eval/compare.py, still deciding for eval/__init__.py
+    assert d["loaded_eval_files_not_at_release"] == ["eval/compare.py"]
+    assert d["in_tree_check_decides_for"] == ["eval/__init__.py"]
+    x = D.tree_decide(G1_TREE, H, H, dict(G1_L, **{"eval/__init__.py": "d" * 40}), L, G4, G4)
+    assert not x["ok"] and x["g1_files_not_at_4507179"] == []
+    for n in D.G1_EVAL_FILES:                                     # one of the four at another id, or not given
+        for bad in ("b" * 40, ""):
+            x = D.tree_decide(G1_TREE, H, H, G1_L, L, dict(G4, **{n: bad}), G4)
+            assert not x["ok"] and x["g1_files_not_at_4507179"] == [n]
+    assert not D.tree_decide(G1_TREE, H, H, G1_L, L)["ok"]        # g1's ids not handed in: never a pass
+    assert not D.tree_decide(G1_TREE, H, H, G1_L, L, G4, {})["ok"]
+    x = D.tree_decide(G1_TREE + ["eval/metrics.py"], H, H, G1_L, L, G4, G4)
+    assert not x["ok"] and x["outside_r7_and_amendment"] == ["eval/metrics.py"]
+    x = D.tree_decide(G1_TREE, dict(H, **{D.H2_EVAL_DIFF[0]: "b" * 40}), H, G1_L, L, G4, G4)
+    assert not x["ok"] and x["h2_files_not_at_d12108c"] == [D.H2_EVAL_DIFF[0]]
+    # only eval/tests/test_compare.py named: a g1 tree all the same, and all four are asked for
+    x = D.tree_decide(SIX + ["eval/tests/test_compare.py"], H, H, L, L, {}, G4)
+    assert not x["ok"] and x["g1_files_not_at_4507179"] == list(D.G1_EVAL_FILES)
+
+
+def test_a_tree_that_names_neither_g1_file_reads_as_before_amendment_3():
+    moved = dict(L, **{"eval/compare.py": "d" * 40})
+    cases = [(SIX, {}, H, L, L), (SIX + list(H), H, H, L, L), (SIX + ["eval/metrics.py"], H, H, L, L),
+             ([], H, H, moved, L), ([], H, H, {}, L), (SIX + list(H), dict(H, **{D.H2_EVAL_DIFF[1]: ""}), H, L, L)]
+    for c in cases:
+        old = _old_tree_decide(*c)
+        assert D.tree_decide(*c) == old and D.tree_decide(*c, G4, G4) == old and set(old) == OLD_TREE_KEYS
+
+
+def test_tree_guard_on_release_g1s_commits():
+    for r in ("4507179", "fdd5eef", "a4ed702", "d12108c"):
+        if subprocess.run(["git", "rev-parse", "-q", "--verify", f"{r}^{{commit}}"], cwd=ROOT,
+                          capture_output=True).returncode:
+            pytest.skip(f"commit {r} is not in this repository")
+    g1 = D.tree_read(ROOT, "4507179")
+    assert g1["ok"] and g1["g1_files_named"] == sorted(D.G1_EVAL_FILES) and g1["g1_files_not_at_4507179"] == []
+    assert g1["loaded_eval_files_not_at_release"] == ["eval/compare.py"] and g1["h2_files_not_at_d12108c"] == []
+    assert g1["outside_r7_and_amendment"] == []
+    before = D.tree_read(ROOT, "4507179^")                        # the commit before g1: as before amendment 3
+    assert before["ok"] and set(before) == OLD_TREE_KEYS and before["loaded_eval_files_not_at_release"] == []
+    for r in ("fdd5eef", "a4ed702", "d12108c"):
+        d = D.tree_read(ROOT, r)
+        assert d["ok"] and set(d) == OLD_TREE_KEYS
+
+
+def test_amendment_3_must_be_fixed_where_it_carries_the_reading(tmp_path, monkeypatch):
+    assert D.R7_AMENDMENT_3 not in D.RULES and D.AMEND3_FILE not in (D.AMEND_FILE, D.AMEND2_FILE)
+    assert D.R7_AMENDMENT_3 not in (D.R7_AMENDMENT, D.R7_AMENDMENT_2)
+    assert all(x in D.R7_AMENDMENT_3 for x in ("fdd5eef", "4507179", "d12108c", *D.G1_EVAL_FILES, "pcb-sy38"))
+    assert D.amendment3_sha() == D.sha(D.R7_AMENDMENT_3.encode()) and set(D.G1_NAMES) < set(D.G1_EVAL_FILES)
+    monkeypatch.setattr(D, "tree_read", lambda root=None, rev=None: D.tree_decide(G1_TREE, H, H, G1_L, L, G4, G4))
+    first = tmp_path / D.AMEND_FILE
+    first.parent.mkdir(parents=True)
+    first.write_text(json.dumps({"sha256": D.amendment_sha(), "written": "t"}))  # h2's files are named there too
+    problems = []
+    D.tree_check(problems, tmp_path)
+    assert len(problems) == 1 and "amendment 3 is not fixed" in problems[0]
+    p = tmp_path / D.AMEND3_FILE
+    p.write_text(json.dumps({"sha256": "0" * 64, "written": "t"}))  # another text than the tool's
+    D.tree_check(problems, tmp_path)
+    assert len(problems) == 2
+    p.write_text(json.dumps({"sha256": D.amendment3_sha(), "written": "t"}))
+    problems = []
+    d = D.tree_check(problems, tmp_path)
+    assert problems == [] and d["ok"]
+    assert d["r7_amendment_3"] == {"sha256": D.amendment3_sha(), "written": "t", "file": D.AMEND3_FILE}
+    p.unlink()  # a tree as before g1 needs no amendment 3
+    monkeypatch.setattr(D, "tree_read", lambda root=None, rev=None: D.tree_decide(SIX + list(H), H, H, L, L))
+    assert "r7_amendment_3" not in D.tree_check(problems, tmp_path) and problems == []

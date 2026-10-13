@@ -2,8 +2,8 @@
  "report": "2026-10-13-g1-release",
  "kind": "measurement, no verdict",
  "task": "pcb-sy38",
- "state": "PARTIAL: points 1 to 3 of the record step are done; the tree guards are not amended yet",
- "written": "2026-10-13 07:02:49",
+ "state": "COMPLETE",
+ "written": "2026-10-13 07:44:00",
  "release": {
   "name": "g1",
   "what": "the corrected promote comparison (eval/compare.py decide(), condition 2)",
@@ -40,6 +40,10 @@
   "failed_tests": [
    "scoreboard/tests/test_decide_place_v1_e7.py::test_the_tree_guard_passes_on_HEAD"
   ],
+  "skipped_tests": [
+   "scoreboard/tests/test_champion_run.py::test_live_champion_results_rebuild[dev-v1]"
+  ],
+  "junit_written": "2026-10-13 06:53:32",
   "expected_red_list": [
    "scoreboard/tests/test_decide_place_v1_e7.py::test_the_tree_guard_passes_on_HEAD"
   ],
@@ -158,15 +162,823 @@
   ]
  },
  "table_markdown_file": "runs/referee/pcb-sy38/release-check/accept-table.md",
- "tree_rule_showing": null,
- "r7_amendment_3": null,
- "scope_b": null,
- "not_done_yet": [
-  "point 4: the place-v2 tree rule accepts g1's four files by blob id; its readings at HEAD and at the recorded heads of the stored place-v2 runs",
-  "point 5: R7 amendment 3 of the place-v1 section-6 tool (turns the red test green)",
-  "point 7: the scope paragraph, with the closed dev-suite tools that stay stopped in the main tree"
- ],
- "counts_meanwhile": "nothing: until the guards accept g1's four files no run or verdict on any suite counts (the tools that read the tree stop: the safe state)",
+ "tree_rule_showing": {
+  "when": "2026-10-13 07:37:48",
+  "tool": "scoreboard/tools/place_v2_tree_rule.py",
+  "tool_sha256": "3a022dcd87ea2dd3d3c3340688feadeb827a29c2557c8231b97012f1cc407e17",
+  "rule_g1": {
+   "text": "AMENDMENT FOR RELEASE g1 (pcb-sy38, 2026-10-13; the Referee's ruling runs/referee/pcb-sy38/ruling-step2.md, within the lead's rulings of PLAN c20261013-071927). The rule above stays as it is for every tree in which `git diff --name-only 9bf28c5 <tree> -- eval` names none of eval/compare.py, eval/tests/test_compare.py and eval/tests/test_p1_release.py: such a tree is read as before, with the same fields. A tree that names any of those three counts when (a) `git status --porcelain -- eval` is empty, (b) every path named is eval/RELEASES, one of those three or one of release h2's three files, (c) all four files of release g1 (those three and eval/PROTOCOL.md) have the blob ids they have at 4507179, g1's release commit, read from git, (d) each of h2's other two files (eval/holdout_place.py, eval/tests/test_holdout_place.py) that is named has the blob id it has at d12108c, and (e) the sha256 of this text is the one fixed in runs/referee/pcb-sy38/tree-rule-g1.json before any stored head was read with it. So eval/PROTOCOL.md with 4507179's blob id counts only in a tree with all four of g1's files at 4507179's ids; in any other tree it must be 9bf28c5's or d12108c's as before. Why: eval/compare.py IS one of the 23 files eval.place_suite can load (through eval/run_suite.py), so in a g1 tree the loadable bytes are no longer all 9bf28c5's: that one file is g1's. Release g1 changed its docstring, added GATE and changed decide(); the files eval.place_suite can load use compare.aggregate only, and aggregate() has the same source at 9bf28c5 and at 4507179 (runs/referee/pcb-sy38/discover.json). So a run's rows (P0 and T0 to T5 of each board) come from the same code; g1 changes the promote comparison, which reads rows after a run. g1's other three files are a document and two test files, which no run loads. Not covered, as before: dev-v2, dev-v1 and place-v1 runs.",
+   "sha256": "0a048a7effeaf981aca6768a9c4803e14152ffb536ef32d33d7f6e12d7117e08",
+   "hash_file": "runs/referee/pcb-sy38/tree-rule-g1.json",
+   "hash_file_written": "2026-10-13 07:35:59",
+   "fixed_before_any_stored_head_was_read": true
+  },
+  "rule_h2": {
+   "sha256": "7a18d06f7bed36796b67d002b9aa5a750b4a5dacac2301f079392712dc2ef9da",
+   "same_text_as_at_dde3602": true
+  },
+  "head": {
+   "commit": "035cee37900b1d92fc62744ffc3ee1c7006ce29e",
+   "ok": true,
+   "as_released": false,
+   "outside_rule": [],
+   "h2_files_named": [
+    "eval/PROTOCOL.md",
+    "eval/holdout_place.py",
+    "eval/tests/test_holdout_place.py"
+   ],
+   "h2_files_not_at_d12108c": [],
+   "status_porcelain_eval": "",
+   "diff_names": [
+    "eval/PROTOCOL.md",
+    "eval/RELEASES",
+    "eval/compare.py",
+    "eval/holdout_place.py",
+    "eval/tests/test_compare.py",
+    "eval/tests/test_holdout_place.py",
+    "eval/tests/test_p1_release.py"
+   ],
+   "g1_files_named": [
+    "eval/PROTOCOL.md",
+    "eval/compare.py",
+    "eval/tests/test_compare.py",
+    "eval/tests/test_p1_release.py"
+   ],
+   "g1_files_not_at_4507179": [],
+   "g1_rule": {
+    "sha256": "0a048a7effeaf981aca6768a9c4803e14152ffb536ef32d33d7f6e12d7117e08",
+    "fixed": true,
+    "file": "runs/referee/pcb-sy38/tree-rule-g1.json"
+   },
+   "g1_release": "4507179",
+   "rev": "HEAD",
+   "suite_release": "9bf28c5",
+   "h2_release": "d12108c"
+  },
+  "release_commit": {
+   "ok": true,
+   "as_released": false,
+   "outside_rule": [],
+   "h2_files_named": [
+    "eval/PROTOCOL.md",
+    "eval/holdout_place.py",
+    "eval/tests/test_holdout_place.py"
+   ],
+   "h2_files_not_at_d12108c": [],
+   "status_porcelain_eval": "",
+   "diff_names": [
+    "eval/PROTOCOL.md",
+    "eval/RELEASES",
+    "eval/compare.py",
+    "eval/holdout_place.py",
+    "eval/tests/test_compare.py",
+    "eval/tests/test_holdout_place.py",
+    "eval/tests/test_p1_release.py"
+   ],
+   "g1_files_named": [
+    "eval/PROTOCOL.md",
+    "eval/compare.py",
+    "eval/tests/test_compare.py",
+    "eval/tests/test_p1_release.py"
+   ],
+   "g1_files_not_at_4507179": [],
+   "g1_rule": {
+    "sha256": "0a048a7effeaf981aca6768a9c4803e14152ffb536ef32d33d7f6e12d7117e08",
+    "fixed": true,
+    "file": "runs/referee/pcb-sy38/tree-rule-g1.json"
+   },
+   "g1_release": "4507179",
+   "rev": "4507179",
+   "suite_release": "9bf28c5",
+   "h2_release": "d12108c"
+  },
+  "before_file": "runs/lead/review-071000/heads-before.json",
+  "before_sha256": "86ff98eaadf97d56619d197231776c372c0f26cb30c68134207be3720983d519",
+  "lead_pairs": 14,
+  "my_scan_pairs": 14,
+  "scan_equals_lead_list": true,
+  "distinct_heads_by_folder": {
+   "place-v2-grid": 4,
+   "placement-v4-place-v2": 3,
+   "joint-search-v2-place-v2": 7
+  },
+  "stored": [
+   {
+    "folder": "joint-search-v2-place-v2",
+    "head": "04a6bcd226f6af3e3de17f51d3e552abce5a446d",
+    "files": [
+     "joint-search-v2-place-v2-e7-r2.full.jsonl",
+     "joint-search-v2-place-v2-e7-r2.record.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": false,
+     "outside_rule": [],
+     "h2_files_named": [
+      "eval/PROTOCOL.md",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/PROTOCOL.md",
+      "eval/RELEASES",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ]
+    }
+   },
+   {
+    "folder": "joint-search-v2-place-v2",
+    "head": "4e90a05ab8d93bf9e87f3d94c42ee37d3c242318",
+    "files": [
+     "step0.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": false,
+     "outside_rule": [],
+     "h2_files_named": [
+      "eval/PROTOCOL.md",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/PROTOCOL.md",
+      "eval/RELEASES",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ]
+    }
+   },
+   {
+    "folder": "joint-search-v2-place-v2",
+    "head": "71f01c10e9875c88374d27ac3eb004e36279da1d",
+    "files": [
+     "joint-search-v2-place-v2-e7-r3.full.jsonl",
+     "joint-search-v2-place-v2-e7-r3.record.json",
+     "step.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": false,
+     "outside_rule": [],
+     "h2_files_named": [
+      "eval/PROTOCOL.md",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/PROTOCOL.md",
+      "eval/RELEASES",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ]
+    }
+   },
+   {
+    "folder": "joint-search-v2-place-v2",
+    "head": "88cd7b956727fcd037b91d1e6f47f4dd974965b7",
+    "files": [
+     "joint-search-v2-place-v2-e7-r1.full.jsonl",
+     "joint-search-v2-place-v2-e7-r1.record.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": false,
+     "outside_rule": [],
+     "h2_files_named": [
+      "eval/PROTOCOL.md",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/PROTOCOL.md",
+      "eval/RELEASES",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ]
+    }
+   },
+   {
+    "folder": "joint-search-v2-place-v2",
+    "head": "8c9e532141daa085845bda9630be5b3bf8eca9ea",
+    "files": [
+     "joint-search-v2-place-v2-e7-r3.full.jsonl",
+     "joint-search-v2-place-v2-e7-r3.record.half1.json",
+     "joint-search-v2-place-v2-e7-r3.record.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": false,
+     "outside_rule": [],
+     "h2_files_named": [
+      "eval/PROTOCOL.md",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/PROTOCOL.md",
+      "eval/RELEASES",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ]
+    }
+   },
+   {
+    "folder": "joint-search-v2-place-v2",
+    "head": "b2a65e52059b1d694106dd1e414b413020a568d0",
+    "files": [
+     "joint-search-v2-place-v2-e7-r2.full.jsonl",
+     "joint-search-v2-place-v2-e7-r2.record.half1.json",
+     "joint-search-v2-place-v2-e7-r2.record.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": false,
+     "outside_rule": [],
+     "h2_files_named": [
+      "eval/PROTOCOL.md",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/PROTOCOL.md",
+      "eval/RELEASES",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ]
+    }
+   },
+   {
+    "folder": "joint-search-v2-place-v2",
+    "head": "c3d929c6cb5fb6a49c0a60599a941af2b1d025fb",
+    "files": [
+     "joint-search-v2-place-v2-e7-r1.full.jsonl",
+     "joint-search-v2-place-v2-e7-r1.record.half1.json",
+     "joint-search-v2-place-v2-e7-r1.record.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": false,
+     "outside_rule": [],
+     "h2_files_named": [
+      "eval/PROTOCOL.md",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/PROTOCOL.md",
+      "eval/RELEASES",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ]
+    }
+   },
+   {
+    "folder": "place-v2-grid",
+    "head": "1e1089bfe9ece5e0d9406d84cf44ec7264639c08",
+    "files": [
+     "grid-place-v2-e7-aa2b.record.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": true,
+     "outside_rule": [],
+     "h2_files_named": [],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/RELEASES"
+     ]
+    }
+   },
+   {
+    "folder": "place-v2-grid",
+    "head": "82a30c9cd68f349f04b52954f495975280fb3881",
+    "files": [
+     "grid-place-v2-e7-aa3b.record.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": true,
+     "outside_rule": [],
+     "h2_files_named": [],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/RELEASES"
+     ]
+    }
+   },
+   {
+    "folder": "place-v2-grid",
+    "head": "edbf02869e8745dc93c07f9de84647b701f737c8",
+    "files": [
+     "grid-place-v2-e7-aa1.record.json",
+     "grid-place-v2-e7-aa2.record.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": true,
+     "outside_rule": [],
+     "h2_files_named": [],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/RELEASES"
+     ]
+    }
+   },
+   {
+    "folder": "place-v2-grid",
+    "head": "edd0b0ae1aadc26abd3167ef9b05bae84f7d1fe6",
+    "files": [
+     "grid-place-v2-e7-aa3.record.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": true,
+     "outside_rule": [],
+     "h2_files_named": [],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/RELEASES"
+     ]
+    }
+   },
+   {
+    "folder": "placement-v4-place-v2",
+    "head": "0cfccf2a6e6cf498adfb52e590dd2d523edb03c5",
+    "files": [
+     "placement-v4-place-v2-e7-r3.record.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": false,
+     "outside_rule": [],
+     "h2_files_named": [
+      "eval/PROTOCOL.md",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/PROTOCOL.md",
+      "eval/RELEASES",
+      "eval/holdout_place.py",
+      "eval/tests/test_holdout_place.py"
+     ]
+    }
+   },
+   {
+    "folder": "placement-v4-place-v2",
+    "head": "1d955821dab100fe5ce0418778e1670e86309760",
+    "files": [
+     "placement-v4-place-v2-e7-r2.record.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": true,
+     "outside_rule": [],
+     "h2_files_named": [],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/RELEASES"
+     ]
+    }
+   },
+   {
+    "folder": "placement-v4-place-v2",
+    "head": "a4ed70225d2a0514bc8686b8077138d0b001c5a0",
+    "files": [
+     "placement-v4-place-v2-e7-r1.record.json"
+    ],
+    "in_lead_list": true,
+    "in_my_scan": true,
+    "ok_before": true,
+    "ok_now": true,
+    "branch": "as before g1",
+    "keys_beyond_the_old_ones": [],
+    "fields_differing_from_before": [],
+    "fields": {
+     "as_released": true,
+     "outside_rule": [],
+     "h2_files_named": [],
+     "h2_files_not_at_d12108c": [],
+     "diff_names": [
+      "eval/RELEASES"
+     ]
+    }
+   }
+  ],
+  "summary": {
+   "head_ok": true,
+   "head": "035cee3",
+   "head_branch": "g1",
+   "release_commit_ok": true,
+   "stored_pairs": 14,
+   "distinct_heads": 14,
+   "ok_now": 14,
+   "same_fields_as_before": 14,
+   "not_in_lead_list": 0,
+   "not_in_my_scan": 0,
+   "g1_branch_heads": 0,
+   "not_as_expected": 0,
+   "by_folder": {
+    "place-v2-grid": 4,
+    "placement-v4-place-v2": 3,
+    "joint-search-v2-place-v2": 7
+   }
+  }
+ },
+ "r7_amendment_3": {
+  "when": "2026-10-13 07:38:53",
+  "tool": "scoreboard/tools/decide_place_v1_e7.py",
+  "tool_sha256": "a9b7355bd51663cc272977a98328a5ee661224f486b113c88ce154259ab7bd08",
+  "amendment_3": {
+   "text": "R7 AMENDMENT 3 (pcb-sy38 step 2, 2026-10-13; the Referee's rulings runs/referee/pcb-sy38/ruling-r7.md point 5 and ruling-step2.md sections 5 and 7, its content named before release g1's commit existed; made with no row read anew). Since release g1 (4507179, the corrected promote comparison) eval/ may differ from e7's release commit fdd5eef also in eval/compare.py and eval/tests/test_compare.py. A tree in which `git diff --name-only fdd5eef <tree> -- eval` names either of the two is read so: all four files of release g1 (those two, eval/PROTOCOL.md and eval/tests/test_p1_release.py) must have the blob ids they have at 4507179, read from git; every other path named must be in R7's list or be one of the first amendment's two files, those with d12108c's blob ids as before. In such a tree the first amendment's check that the loaded files have fdd5eef's blob ids IN THE TREE no longer decides for eval/compare.py, which is one of g1's four and is held to 4507179's id instead (the check's reading stays in the tree block as information); for eval/__init__.py it decides as before. Why that is safe: since amendment 2 the comparison's bytes come from fdd5eef through git and are checked by blob id, so the tree's copy of eval/compare.py says nothing about what was computed. A tree that names neither of the two is read exactly as before, that check included. A blob id git does not give counts as wrong. The comparison this tool computes with stays e7's (amendment 2): reading place-v1 under g1's comparison is a separate task with its own tool and report. R7's text, its hash, the first two amendments, R1 to R6 and every word and number of the reading are untouched: the report must come out the same but for its tree block.",
+   "sha256": "01eaef0b2d37be2d9127e8cda0de63ae30e126c8f13fc9fae9e8f8e7dfc82baf",
+   "hash_file": "runs/referee/place-v1-section6/amendment3-r7.json",
+   "hash_file_written": "2026-10-13 07:38:53",
+   "hash_file_holds_the_texts_hash": true
+  },
+  "r7_rules_sha256": "d8b3e4d0b214c19d9ddf5b4948f3f957d46694a1976e6b94d48b0344c5597001",
+  "first_amendment_sha256": "31e8763bfe596adc4110af6a742fd0fa729ed2d2e8d71e648de05b69d84285b1",
+  "amendment_2_sha256": "69f3e11e53affd712d25ef7aa40856f3e31e74a0951bcc3cab06a288a9c54c8e",
+  "tree_read_HEAD": {
+   "commit": "035cee37900b1d92fc62744ffc3ee1c7006ce29e",
+   "eval_differs_from_release_only_in": [
+    "eval/PROTOCOL.md",
+    "eval/RELEASES",
+    "eval/compare.py",
+    "eval/holdout_place.py",
+    "eval/make_place_v2.py",
+    "eval/suites/place-v2.json",
+    "eval/tests/test_compare.py",
+    "eval/tests/test_holdout_place.py",
+    "eval/tests/test_p1_release.py",
+    "eval/tests/test_place_v2.py"
+   ],
+   "ok": true,
+   "outside_r7_and_amendment": [],
+   "h2_files_named": [
+    "eval/holdout_place.py",
+    "eval/tests/test_holdout_place.py"
+   ],
+   "h2_files_not_at_d12108c": [],
+   "loaded_eval_files_not_at_release": [
+    "eval/compare.py"
+   ],
+   "loaded_eval_blobs": {
+    "eval/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "eval/compare.py": "c6d013aa1b2e756aef860695929d7569eddcc813"
+   },
+   "g1_files_named": [
+    "eval/PROTOCOL.md",
+    "eval/compare.py",
+    "eval/tests/test_compare.py",
+    "eval/tests/test_p1_release.py"
+   ],
+   "g1_files_not_at_4507179": [],
+   "in_tree_check_decides_for": [
+    "eval/__init__.py"
+   ]
+  },
+  "check": {
+   "command": "scoreboard/tools/decide_place_v1_e7.py --check",
+   "exit": 0,
+   "line": {
+    "path": "PATH-WITH-ADAPTER",
+    "written": false,
+    "published_exists": true,
+    "same_as_published_but_tree": true,
+    "tree_block_moved": true,
+    "placement-v4": {
+     "word": "REJECT",
+     "as_guard": "REJECT",
+     "conditions": {
+      "1_integrity_and_no_shorts": true,
+      "2_not_worse": true,
+      "3_improves": true,
+      "4_no_regression": false,
+      "5_same_conditions": true
+     },
+     "cond4_boards": [
+      "kitspace_aquarius"
+     ],
+     "first_run_alone": "REJECT"
+    },
+    "joint-search-v2": {
+     "word": "PROMOTE",
+     "as_guard": "INCONCLUSIVE",
+     "conditions": {
+      "1_integrity_and_no_shorts": true,
+      "2_not_worse": true,
+      "3_improves": true,
+      "4_no_regression": true,
+      "5_same_conditions": true
+     },
+     "cond4_boards": [],
+     "first_run_alone": "PROMOTE"
+    }
+   }
+  },
+  "same_as_published_but_tree": true,
+  "published_report": {
+   "stem": "scoreboard/reports/2026-10-11-place-v1-e7-section6",
+   "sha256_before_the_check": {
+    ".json": "1c6ca310682010477a0b5b1d0bf044e6c0d1bf268708dca102cbba67f76fe54c",
+    ".md": "3803bd394b612f8cf0f9863a99ddf1cc7c360ac17f77e2da5d820291dc601153"
+   },
+   "sha256_after_the_check": {
+    ".json": "1c6ca310682010477a0b5b1d0bf044e6c0d1bf268708dca102cbba67f76fe54c",
+    ".md": "3803bd394b612f8cf0f9863a99ddf1cc7c360ac17f77e2da5d820291dc601153"
+   },
+   "git_status": "",
+   "not_written_again": true
+  },
+  "ok": true
+ },
+ "scope_b": {
+  "when": "2026-10-13 07:38:53",
+  "how": "read from the text, not run (ruling R2): each tool's own ALLOWED_EVAL_DIFF as its file states it, against the names `git diff --name-only fdd5eef HEAD -- eval` gives; a tool with no set of its own takes the guard of the tool its lines name. No guard of a B tool was called.",
+  "head": "035cee37900b1d92fc62744ffc3ee1c7006ce29e",
+  "eval_names_HEAD_against_fdd5eef": [
+   "eval/PROTOCOL.md",
+   "eval/RELEASES",
+   "eval/compare.py",
+   "eval/holdout_place.py",
+   "eval/make_place_v2.py",
+   "eval/suites/place-v2.json",
+   "eval/tests/test_compare.py",
+   "eval/tests/test_holdout_place.py",
+   "eval/tests/test_p1_release.py",
+   "eval/tests/test_place_v2.py"
+  ],
+  "g1_names_among_them": [
+   "eval/compare.py",
+   "eval/tests/test_compare.py"
+  ],
+  "tools": [
+   {
+    "tool": "scoreboard/tools/compose_e7.py",
+    "scope": "B",
+    "own_allowed_set": [
+     "eval/RELEASES"
+    ],
+    "names_at_HEAD_outside_its_own_set": [
+     "eval/PROTOCOL.md",
+     "eval/compare.py",
+     "eval/holdout_place.py",
+     "eval/make_place_v2.py",
+     "eval/suites/place-v2.json",
+     "eval/tests/test_compare.py",
+     "eval/tests/test_holdout_place.py",
+     "eval/tests/test_p1_release.py",
+     "eval/tests/test_place_v2.py"
+    ],
+    "lines": [
+     "51: ALLOWED_EVAL_DIFF = {\"eval/RELEASES\"}  # the release's own line; the scorer's code is the release commit's",
+     "102: if names is None or set(names.split()) - ALLOWED_EVAL_DIFF:",
+     "103: problems.append(f\"{tag}: eval/ at the re-score differs from {RELEASE_COMMIT} outside {ALLOWED_EVAL_DIFF}\")"
+    ]
+   },
+   {
+    "tool": "scoreboard/tools/decide_place_v1_e7.py",
+    "scope": "A",
+    "own_allowed_set": [
+     "eval/PROTOCOL.md",
+     "eval/RELEASES",
+     "eval/make_place_v2.py",
+     "eval/suites/place-v2.json",
+     "eval/tests/test_p1_release.py",
+     "eval/tests/test_place_v2.py"
+    ],
+    "names_at_HEAD_outside_its_own_set": [
+     "eval/compare.py",
+     "eval/holdout_place.py",
+     "eval/tests/test_compare.py",
+     "eval/tests/test_holdout_place.py"
+    ],
+    "lines": [
+     "54: ALLOWED_EVAL_DIFF = {\"eval/RELEASES\", \"eval/PROTOCOL.md\", \"eval/make_place_v2.py\", \"eval/suites/place-v2.json\",",
+     "201: outside = [n for n in names if n not in ALLOWED_EVAL_DIFF and n not in H2_EVAL_DIFF"
+    ]
+   },
+   {
+    "tool": "scoreboard/tools/rows_e7.py",
+    "scope": "B",
+    "own_allowed_set": [
+     "eval/RELEASES"
+    ],
+    "names_at_HEAD_outside_its_own_set": [
+     "eval/PROTOCOL.md",
+     "eval/compare.py",
+     "eval/holdout_place.py",
+     "eval/make_place_v2.py",
+     "eval/suites/place-v2.json",
+     "eval/tests/test_compare.py",
+     "eval/tests/test_holdout_place.py",
+     "eval/tests/test_p1_release.py",
+     "eval/tests/test_place_v2.py"
+    ],
+    "lines": [
+     "67: ALLOWED_EVAL_DIFF = {\"eval/RELEASES\"}",
+     "151: if names is None or set(names.split()) - ALLOWED_EVAL_DIFF:",
+     "152: problems.append(f\"{tag}: eval/ at the re-score differs from {RELEASE_COMMIT} outside {ALLOWED_EVAL_DIFF}\")"
+    ]
+   },
+   {
+    "tool": "scoreboard/tools/rule_a_null_v21_e7.py",
+    "scope": "B",
+    "own_allowed_set": null,
+    "names_at_HEAD_outside_its_own_set": null,
+    "lines": [
+     "32: RELEASE, RELEASE_COMMIT, ALLOWED_EVAL_DIFF = \"e7\", \"fdd5eef\", {\"eval/RELEASES\"}",
+     "95: def release_compare(problems: list):",
+     "101: if diff is None or not set(diff.split()) <= ALLOWED_EVAL_DIFF:",
+     "102: problems.append(f\"eval/ differs from the release commit beyond {sorted(ALLOWED_EVAL_DIFF)}: {diff}\")",
+     "196: compare = release_compare(problems)"
+    ]
+   },
+   {
+    "tool": "scoreboard/tools/verdict_v22_e7.py",
+    "scope": "B",
+    "own_allowed_set": null,
+    "names_at_HEAD_outside_its_own_set": null,
+    "lines": [
+     "35: RELEASE, RELEASE_COMMIT, ALLOWED_EVAL_DIFF = \"e7\", \"fdd5eef\", {\"eval/RELEASES\"}",
+     "143: def release_compare(problems: list):",
+     "149: if diff is None or not set(diff.split()) <= ALLOWED_EVAL_DIFF:",
+     "150: problems.append(f\"eval/ differs from the release commit beyond {sorted(ALLOWED_EVAL_DIFF)}: {diff}\")",
+     "315: compare = release_compare(problems)"
+    ]
+   },
+   {
+    "tool": "scoreboard/tools/verdict_v23_e7.py",
+    "scope": "B",
+    "own_allowed_set": [
+     "eval/PROTOCOL.md",
+     "eval/RELEASES",
+     "eval/holdout_place.py",
+     "eval/make_place_v2.py",
+     "eval/suites/place-v2.json",
+     "eval/tests/test_holdout_place.py",
+     "eval/tests/test_p1_release.py",
+     "eval/tests/test_place_v2.py"
+    ],
+    "names_at_HEAD_outside_its_own_set": [
+     "eval/compare.py",
+     "eval/tests/test_compare.py"
+    ],
+    "lines": [
+     "42: ALLOWED_EVAL_DIFF = {\"eval/PROTOCOL.md\", \"eval/RELEASES\", \"eval/holdout_place.py\", \"eval/make_place_v2.py\",",
+     "168: def release_compare(problems: list):",
+     "174: if diff is None or not set(diff.split()) <= ALLOWED_EVAL_DIFF:",
+     "479: compare = release_compare(problems)"
+    ]
+   }
+  ],
+  "b_tools_with_a_set_that_g1_falls_outside": [
+   "scoreboard/tools/compose_e7.py",
+   "scoreboard/tools/rows_e7.py",
+   "scoreboard/tools/verdict_v23_e7.py"
+  ],
+  "b_tools_without_a_set_of_their_own": [
+   "scoreboard/tools/rule_a_null_v21_e7.py",
+   "scoreboard/tools/verdict_v22_e7.py"
+  ],
+  "b_tools_whose_set_holds_eval_compare": [],
+  "version_run_sentence": "scoreboard/tools/place_v2_version_run.py line 210 (a report sentence that says 'release h2's three files') is not edited in this step (the lead's ruling v); it is reworded, with a test, before the first place-v2 run from a tree with release g1."
+ },
+ "not_done_yet": [],
+ "failed_readings": [],
+ "closing_step": {
+  "start_rule": {
+   "junit": "runs/referee/pcb-sy38/sb-step2b-start.xml",
+   "tests": 497,
+   "failed": 1,
+   "errors": 0,
+   "skipped": 1,
+   "failed_tests": [
+    "scoreboard/tests/test_decide_place_v1_e7.py::test_the_tree_guard_passes_on_HEAD"
+   ],
+   "skipped_tests": [
+    "scoreboard/tests/test_champion_run.py::test_live_champion_results_rebuild[dev-v1]"
+   ],
+   "junit_written": "2026-10-13 07:29:11",
+   "failed_set_within_the_list": true
+  },
+  "tests_at_the_end": {
+   "scoreboard": {
+    "junit": "runs/referee/pcb-sy38/sb-step2-end.xml",
+    "tests": 509,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 1,
+    "failed_tests": [],
+    "skipped_tests": [
+     "scoreboard/tests/test_champion_run.py::test_live_champion_results_rebuild[dev-v1]"
+    ],
+    "junit_written": "2026-10-13 07:40:57"
+   },
+   "eval": {
+    "junit": "runs/referee/pcb-sy38/eval-step2.xml",
+    "tests": 337,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failed_tests": [],
+    "skipped_tests": [],
+    "junit_written": "2026-10-13 07:44:00"
+   }
+  },
+  "rulings": "runs/referee/pcb-sy38/ruling-step2.md section 7 (written before the guard edits)"
+ },
+ "counts_meanwhile": null,
+ "counts_from_here": "the two guards accept g1's four files by blob id; saying that runs and verdicts count again is the lead's at its review",
  "no": [
   "routing",
   "row scored again",
