@@ -40,3 +40,19 @@ waiting. And a made-up no-routing bead costs a builder step for nothing.
 - Tool facts: Bash refuses a heredoc holding Python ("Parser skipped input") and some `&&` chains with cut or awk: Write the
   script, then run it. `bd create ... --body-file <file> --json` takes the spec from a file. In jq, `{label, ...}` fails
   (label is a keyword): write `{label: .label}`.
+
+**A second wait PLAN on the same live job (c20261012-210825; about $1.9 of $4, 22 calls, no bead created):**
+- Before the Referee's free step goes to a later verdict's tools or to a report bead, check the NEXT verdict's own step
+  list (the "next" items of its launch handoff) against `ls scoreboard/tools | rg verdict`: the tool of the verdict the
+  live job feeds (build before any row is opened, test on made-up rows, rules step) was not built, and I had spent the
+  previous free step on the tools of a verdict six steps away. Critical path first.
+- The note = the launch handoff's items brought forward on the SAME bead: "no row, run folder or job record of the
+  candidate opened", cases = the Referee's own + the item 0 text's edge readings + one per clause of my ruling, freeze
+  by sha256, lettered points for me at this cycle's REVIEW. Read item 0 before writing an expected word: I had written
+  "missing second row = exit not 0" against item 0's "cannot count in its favour" and caught it only on that read.
+- The job's end from files, no row parsed: newline count and mtime of each results.jsonl of the run folders give the
+  pass order and each pass's minutes (pass 1 72 min, guard 17 min: end 22:15, not the launch note's 22:07).
+- The lead's own tally of a stored builder table (per board: class counts, end kinds) costs one script and belongs in
+  FOR THE NEXT PLAN as a pointer, not in a made-up builder bead.
+- Bash refuses a `for d in ...; do ... $d` loop ("simple_expansion") and `find -exec`: Write a look.py and run it alone.
+  The Next section is replaced by an apply.py that copies unchanged lines by prefix (placeholders in next.md).
