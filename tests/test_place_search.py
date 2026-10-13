@@ -1,5 +1,6 @@
 """joint-search v2 place mode: value order, tie rule, time rule, pair, pin copy. No routing (fakes)."""
 import time
+from pathlib import Path
 
 from eval import e2e
 from router.search import place_search as ps
@@ -147,3 +148,43 @@ def test_placer_limit_is_time_left(tmp_path):
     lims.clear()
     ps.search(inp, fx, tmp_path / "out2.kicad_pcb", 1000, tmp_path / "w2", rf, vf, pf, p0_fn=lambda p: True)
     assert max(lims) == 300.0
+
+
+def _commands(tmp_path, monkeypatch, copper_contact):
+    """Placer commands of all four states, through the real place_with (placer process faked)."""
+    seen = []
+
+    def fake_run(cmd, cwd, limit_s, log):
+        seen.append(list(cmd))
+        Path(cmd[5]).write_text("p%d" % len(seen))     # distinct bytes per state
+        return "ok", 0.1
+    monkeypatch.setattr(ps, "_run", fake_run)
+    inp = tmp_path / "in.kicad_pcb"
+    inp.write_text("in")
+    fx = tmp_path / "fixed.json"
+    fx.write_text("{}")
+
+    def rf(placed, routed, limit):
+        routed.write_text("r")
+        return "ok", 1.0
+    log = ps.search(inp, fx, tmp_path / "o" / "out.kicad_pcb", 900, tmp_path / "w", rf, lambda *a: (0, 3, 0),
+                    pair=True, p0_fn=lambda p: True, copper_contact=copper_contact)
+    return seen, log
+
+
+def test_switch_off_commands_equal_v2(tmp_path, monkeypatch):
+    seen, log = _commands(tmp_path, monkeypatch, False)
+    assert len(seen) == 4 and log["version"] == 2
+    exp = [("2", []), ("2", ["--ic-margin", "4"]), ("0", []), ("3", [])]
+    for cmd, (sp, extra) in zip(seen, exp):
+        assert cmd[1:3] == ["-m", "router.place.placer"]
+        assert cmd[6:] == ["--budget-s", "300", "--channel", "1", "--spread", sp] + extra
+
+
+def test_switch_on_every_state_carries_it(tmp_path, monkeypatch):
+    off, _ = _commands(tmp_path, monkeypatch, False)
+    (tmp_path / "b").mkdir()
+    on, log = _commands(tmp_path / "b", monkeypatch, True)
+    assert len(on) == 4 and log["version"] == 3 and log["copper_contact"] is True
+    for a, b in zip(off, on):
+        assert b[-1] == "--copper-contact" and b[:-1][6:] == a[6:]
