@@ -1,0 +1,2413 @@
+{
+ "rules": {
+  "draft": "scoreboard/reports/2026-10-12-fr-keepout-v23-e7-draft.md",
+  "item0_note": "runs/referee/fr-keepout-v23-e7/note-item0.md",
+  "item0_note_sha256": "7289bbb63bab71ad0b579c7c1acd832af020365763e2c581daa4153a82ce5182",
+  "item0_d_sha256": "1f84b6ff65188e93",
+  "lead_ruling_sha256": "78db0c6815440820",
+  "in_draft": true,
+  "hashed_at": "2026-10-12T21:31:34",
+  "job_exit_code_existed": false,
+  "note": "written before any row of the candidate was read"
+ },
+ "id": "fr-keepout@v23-e7",
+ "candidate": "fr-keepout@v23",
+ "line": "fr-keepout",
+ "task": "pcb-h8bb",
+ "release": "e7",
+ "release_commit": "fdd5eef",
+ "router_commit": "4e90a05",
+ "reference": "fr-keepout@v22",
+ "reference_router_commit": "5a50705",
+ "deciding_suite": "dev-v2",
+ "rerun_set": "all dev-v2 boards, once (pass 2), fixed before pass 1 was read",
+ "line_gain": {
+  "verdict": "yes",
+  "rule": "rule 1: real mean T2 +0.0099, needed +0.0087; rule 3: 1 real boards up by 0.10 or more in both rows, 0 falls; rule 2 as written reads yes only through the flip board(s) pcbench__cat-trainer_teensy_base_pcb: not settled (the strict reading, which decides, reads no)",
+  "vs": "fr-keepout@v22 (the line's best; its stored e7 rows: one a board, two on its six treated boards)"
+ },
+ "rule_A": {
+  "overall": "promote, pending hidden test",
+  "by_suite": {
+   "dev-v2": {
+    "champion": "fr-keepout@v21-e7-c1",
+    "candidate": "fr-keepout@v23-e7",
+    "suite_role": "dev",
+    "wins": 16,
+    "losses": 2,
+    "ties": 38,
+    "per_tier": {
+     "T2": {
+      "win": 8,
+      "loss": 0
+     },
+     "T3": {
+      "win": 3,
+      "loss": 0
+     },
+     "T5_runtime_s": {
+      "win": 4,
+      "loss": 0
+     },
+     "T5_vias": {
+      "win": 1,
+      "loss": 2
+     }
+    },
+    "bootstrap": {
+     "clean_pass": {
+      "n": 56,
+      "mean": 0.03869,
+      "lo": 0.005952,
+      "hi": 0.083333
+     },
+     "T2": {
+      "n": 56,
+      "mean": 0.023739,
+      "lo": 0.005968,
+      "hi": 0.046014
+     },
+     "T3": {
+      "n": 56,
+      "mean": -1.440476,
+      "lo": -2.946429,
+      "hi": -0.285714
+     }
+    },
+    "conditions": {
+     "1_integrity_and_no_shorts": true,
+     "2_not_worse": true,
+     "3_improves": true,
+     "4_no_regression": true,
+     "5_same_conditions": true
+    },
+    "dominates_t0_t3": true,
+    "regressed_boards": [],
+    "mismatch": [],
+    "decision": "promote",
+    "reason": "all gate conditions hold on the dev suite"
+   },
+   "dev-v1": {
+    "champion": "fr-keepout@v21-e7-c1",
+    "candidate": "fr-keepout@v23-e7",
+    "suite_role": "guard",
+    "wins": 2,
+    "losses": 1,
+    "ties": 94,
+    "per_tier": {
+     "T5_runtime_s": {
+      "win": 2,
+      "loss": 1
+     }
+    },
+    "bootstrap": {
+     "clean_pass": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "T2": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "T3": {
+      "n": 97,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     }
+    },
+    "conditions": {
+     "1_integrity_and_no_shorts": true,
+     "2_not_worse": true,
+     "3_improves": true,
+     "4_no_regression": true,
+     "5_same_conditions": true
+    },
+    "dominates_t0_t3": false,
+    "regressed_boards": [],
+    "mismatch": [],
+    "decision": "inconclusive",
+    "reason": "gate holds on guard; promotion needs the dev suite"
+   }
+  },
+  "note": "a comparison against fr-keepout@v21's bar, not a promotion"
+ },
+ "comparison_rule_in_force": "eval.compare.decide as released with e7",
+ "gain": {
+  "n": 56,
+  "ref_mean_T2": 0.965031,
+  "use_mean_T2": 0.97497,
+  "diff": 0.009939,
+  "needed": 0.008742,
+  "noise_floor": 0.005145,
+  "rules": {
+   "1_mean_T2": true,
+   "2_became_clean": false,
+   "3_rise_010": true
+  },
+  "rule2_strict": false,
+  "rule2_as_written": true,
+  "became_clean_strict": [
+   "pcbench__mearm-base-pcb_ServoPCB"
+  ],
+  "became_clean_flip_boards": [
+   "pcbench__cat-trainer_teensy_base_pcb"
+  ],
+  "se_diff": 0.001536,
+  "band_2se": 0.003072,
+  "within_band": true,
+  "rule1_only_decides": false,
+  "rule1_not_settled": false,
+  "one_row_boards": [],
+  "became_clean": [
+   "pcbench__cat-trainer_teensy_base_pcb",
+   "pcbench__mearm-base-pcb_ServoPCB"
+  ],
+  "became_unclean": [],
+  "mixed_clean": [
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "pcbench__deskbot_breakout",
+   "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+  ],
+  "rise_010": [
+   "pcbench__mearm-base-pcb_ServoPCB"
+  ],
+  "rise": [
+   "pcbench__kitspace_120-channel-test-board",
+   "pcbench__mearm-base-pcb_ServoPCB"
+  ],
+  "fall": [],
+  "pass_mean_T2": {
+   "p1": 0.974661,
+   "p2": 0.975279
+  }
+ },
+ "never_a_gain": {
+  "new_T0_failures": [],
+  "new_T1_failures": [],
+  "guard": {
+   "real": {
+    "n": 7,
+    "ref_mean_T2": 0.982871,
+    "use_mean_T2": 0.982871,
+    "diff": 0.0,
+    "bound": 0.005,
+    "fall": false
+   },
+   "synthetic": {
+    "n": 90,
+    "ref_mean_T2": 1.0,
+    "use_mean_T2": 1.0,
+    "diff": 0.0,
+    "bound": 0.005,
+    "fall": false
+   }
+  },
+  "guard_fall": []
+ },
+ "flip_boards": [
+  "pcbench__cat-trainer_teensy_base_pcb",
+  "pcbench__deskbot_breakout",
+  "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc"
+ ],
+ "clean_counts": {
+  "v22_clean_in_all_rows": 16,
+  "v23_clean_by_pass": {
+   "p1": 20,
+   "p2": 19
+  },
+  "v23_clean_in_both_rows": 18
+ },
+ "changed_boards": [
+  {
+   "board": "pcbench__4_digit_hex_display_4_digit_display",
+   "ref_T2": 0.976852,
+   "use_T2": 0.962963,
+   "delta": -0.013889,
+   "threshold": 0.032076,
+   "flip_board": false,
+   "counted": [],
+   "v22": [
+    {
+     "row": "v22-1",
+     "T2": 0.990741,
+     "clean": false,
+     "unconnected_legal": 1,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 85.867,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       4,
+       0
+      ],
+      "last_batch": {
+       "n": 4,
+       "accepted": 4,
+       "score": [
+        0,
+        1,
+        0
+       ],
+       "s": 6.9,
+       "nets": [
+        "/D11",
+        "/D2",
+        "/D5",
+        "/D8"
+       ]
+      },
+      "after": [
+       0,
+       1,
+       0
+      ],
+      "tried": 4,
+      "added": 4
+     }
+    },
+    {
+     "row": "v22-2",
+     "T2": 0.962963,
+     "clean": false,
+     "unconnected_legal": 4,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 76.758,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       7,
+       0
+      ],
+      "last_batch": {
+       "n": 7,
+       "accepted": 7,
+       "score": [
+        0,
+        1,
+        2
+       ],
+       "s": 10.6,
+       "nets": [
+        "//RST",
+        "/D11",
+        "/D2",
+        "/D5",
+        "/D8"
+       ]
+      },
+      "after": [
+       0,
+       4,
+       0
+      ],
+      "tried": 7,
+      "added": 7
+     }
+    }
+   ],
+   "v23": [
+    {
+     "row": "p1",
+     "T2": 0.962963,
+     "clean": false,
+     "unconnected_legal": 4,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 76.952,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       7,
+       0
+      ],
+      "last_batch": {
+       "n": 7,
+       "accepted": 7,
+       "score": [
+        0,
+        1,
+        1
+       ],
+       "s": 10.8,
+       "nets": [
+        "//RST",
+        "/D11",
+        "/D2",
+        "/D5",
+        "/D8"
+       ]
+      },
+      "after": [
+       0,
+       4,
+       0
+      ],
+      "tried": 7,
+      "added": 7
+     }
+    },
+    {
+     "row": "p2",
+     "T2": 0.962963,
+     "clean": false,
+     "unconnected_legal": 4,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 76.006,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       7,
+       0
+      ],
+      "last_batch": {
+       "n": 7,
+       "accepted": 7,
+       "score": [
+        0,
+        1,
+        1
+       ],
+       "s": 10.8,
+       "nets": [
+        "//RST",
+        "/D11",
+        "/D2",
+        "/D5",
+        "/D8"
+       ]
+      },
+      "after": [
+       0,
+       4,
+       0
+      ],
+      "tried": 7,
+      "added": 7
+     }
+    }
+   ]
+  },
+  {
+   "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+   "ref_T2": 0.944598,
+   "use_T2": 0.940443,
+   "delta": -0.004155,
+   "threshold": 0.03,
+   "flip_board": false,
+   "counted": [],
+   "v22": [
+    {
+     "row": "v22-1",
+     "T2": 0.944598,
+     "clean": false,
+     "unconnected_legal": 20,
+     "T3": 182.0,
+     "T1": 0.0,
+     "runtime_s": 256.889,
+     "prune_rounds": 9,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       20,
+       182
+      ],
+      "last_batch": {
+       "n": 8,
+       "accepted": 8,
+       "score": [
+        0,
+        15,
+        199
+       ],
+       "s": 24.6,
+       "nets": [
+        "//CS0",
+        "//WR",
+        "/DA0",
+        "/DA1",
+        "/PC0",
+        "/PC1"
+       ]
+      },
+      "after": [
+       0,
+       20,
+       182
+      ],
+      "tried": 8,
+      "added": 8
+     }
+    }
+   ],
+   "v23": [
+    {
+     "row": "p1",
+     "T2": 0.936288,
+     "clean": false,
+     "unconnected_legal": 23,
+     "T3": 183.0,
+     "T1": 0.0,
+     "runtime_s": 256.679,
+     "prune_rounds": 19,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       24,
+       183
+      ],
+      "last_batch": {
+       "n": 8,
+       "accepted": 8,
+       "score": [
+        0,
+        18,
+        205
+       ],
+       "s": 25.4,
+       "nets": [
+        "//CS0",
+        "//WR",
+        "/DA0",
+        "/DA1",
+        "/DA2",
+        "/PC0"
+       ]
+      },
+      "after": [
+       0,
+       23,
+       183
+      ],
+      "tried": 8,
+      "added": 8
+     }
+    },
+    {
+     "row": "p2",
+     "T2": 0.944598,
+     "clean": false,
+     "unconnected_legal": 20,
+     "T3": 179.0,
+     "T1": 0.0,
+     "runtime_s": 261.101,
+     "prune_rounds": 12,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       22,
+       180
+      ],
+      "last_batch": {
+       "n": 8,
+       "accepted": 8,
+       "score": [
+        0,
+        12,
+        214
+       ],
+       "s": 15.9,
+       "nets": [
+        "/PC0",
+        "/PC3",
+        "/PC5",
+        "/PC6",
+        "/PC7",
+        "GND"
+       ]
+      },
+      "after": [
+       0,
+       20,
+       179
+      ],
+      "tried": 16,
+      "added": 16
+     }
+    }
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+   "ref_T2": 0.977918,
+   "use_T2": 0.979495,
+   "delta": 0.001577,
+   "threshold": 0.03,
+   "flip_board": false,
+   "counted": [],
+   "v22": [
+    {
+     "row": "v22-1",
+     "T2": 0.977918,
+     "clean": false,
+     "unconnected_legal": 7,
+     "T3": 2.0,
+     "T1": 0.0,
+     "runtime_s": 260.173,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       7,
+       2
+      ],
+      "last_batch": {
+       "n": 7,
+       "accepted": 0,
+       "score": [
+        0,
+        7,
+        2
+       ],
+       "s": 32.3,
+       "nets": [
+        "GND",
+        "col5",
+        "col8",
+        "row2",
+        "row3"
+       ]
+      },
+      "after": [
+       0,
+       7,
+       2
+      ],
+      "tried": 7,
+      "added": 0
+     }
+    }
+   ],
+   "v23": [
+    {
+     "row": "p1",
+     "T2": 0.977918,
+     "clean": false,
+     "unconnected_legal": 7,
+     "T3": 2.0,
+     "T1": 0.0,
+     "runtime_s": 260.186,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       7,
+       2
+      ],
+      "last_batch": {
+       "n": 7,
+       "accepted": 0,
+       "score": [
+        0,
+        7,
+        2
+       ],
+       "s": 31.7,
+       "nets": [
+        "GND",
+        "col5",
+        "col8",
+        "row2",
+        "row3"
+       ]
+      },
+      "after": [
+       0,
+       7,
+       2
+      ],
+      "tried": 7,
+      "added": 0
+     }
+    },
+    {
+     "row": "p2",
+     "T2": 0.981073,
+     "clean": false,
+     "unconnected_legal": 6,
+     "T3": 2.0,
+     "T1": 0.0,
+     "runtime_s": 261.946,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       7,
+       2
+      ],
+      "last_batch": {
+       "n": 7,
+       "accepted": 3,
+       "score": [
+        0,
+        6,
+        2
+       ],
+       "s": 33.3,
+       "nets": [
+        "GND",
+        "col5",
+        "col8",
+        "row2",
+        "row3"
+       ]
+      },
+      "after": [
+       0,
+       6,
+       2
+      ],
+      "tried": 7,
+      "added": 3
+     }
+    }
+   ]
+  },
+  {
+   "board": "pcbench__karabas-nano_karabas-nano-revB",
+   "ref_T2": 0.892333,
+   "use_T2": 0.895595,
+   "delta": 0.003263,
+   "threshold": 0.03,
+   "flip_board": false,
+   "counted": [],
+   "v22": [
+    {
+     "row": "v22-1",
+     "T2": 0.892333,
+     "clean": false,
+     "unconnected_legal": 66,
+     "T3": 200.0,
+     "T1": 0.0,
+     "runtime_s": 261.079,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       67,
+       200
+      ],
+      "last_batch": {
+       "n": 8,
+       "accepted": 0,
+       "score": [
+        0,
+        66,
+        200
+       ],
+       "s": 4.2,
+       "nets": [
+        "/A10",
+        "/A11",
+        "/A12",
+        "/A13",
+        "/A7",
+        "/A8"
+       ]
+      },
+      "after": [
+       0,
+       66,
+       200
+      ],
+      "tried": 16,
+      "added": 8
+     }
+    }
+   ],
+   "v23": [
+    {
+     "row": "p1",
+     "T2": 0.895595,
+     "clean": false,
+     "unconnected_legal": 64,
+     "T3": 200.0,
+     "T1": 0.0,
+     "runtime_s": 261.082,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       65,
+       200
+      ],
+      "last_batch": {
+       "n": 8,
+       "accepted": 0,
+       "score": [
+        0,
+        64,
+        200
+       ],
+       "s": 4.2,
+       "nets": [
+        "/A10",
+        "/A11",
+        "/A12",
+        "/A13",
+        "/A7",
+        "/A8"
+       ]
+      },
+      "after": [
+       0,
+       64,
+       200
+      ],
+      "tried": 16,
+      "added": 8
+     }
+    },
+    {
+     "row": "p2",
+     "T2": 0.895595,
+     "clean": false,
+     "unconnected_legal": 64,
+     "T3": 200.0,
+     "T1": 0.0,
+     "runtime_s": 261.221,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       65,
+       200
+      ],
+      "last_batch": {
+       "n": 8,
+       "accepted": 0,
+       "score": [
+        0,
+        64,
+        200
+       ],
+       "s": 4.3,
+       "nets": [
+        "/A10",
+        "/A12",
+        "/A13",
+        "/A7",
+        "/A8"
+       ]
+      },
+      "after": [
+       0,
+       64,
+       200
+      ],
+      "tried": 16,
+      "added": 8
+     }
+    }
+   ]
+  },
+  {
+   "board": "pcbench__wavegen_waveform-generator",
+   "ref_T2": 0.890411,
+   "use_T2": 0.893836,
+   "delta": 0.003425,
+   "threshold": 0.094164,
+   "flip_board": false,
+   "counted": [],
+   "v22": [
+    {
+     "row": "v22-1",
+     "T2": 0.890411,
+     "clean": false,
+     "unconnected_legal": 16,
+     "T3": 10.0,
+     "T1": 0.0,
+     "runtime_s": 263.98,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       22,
+       10
+      ],
+      "last_batch": {
+       "n": 8,
+       "accepted": 8,
+       "score": [
+        0,
+        11,
+        40
+       ],
+       "s": 20.2,
+       "nets": [
+        "+3V3",
+        "EECS",
+        "GNDA",
+        "Net-(J4-Pad11)",
+        "Net-(J4-Pad12)",
+        "Net-(J4-Pad13)"
+       ]
+      },
+      "after": [
+       0,
+       16,
+       10
+      ],
+      "tried": 24,
+      "added": 24
+     }
+    }
+   ],
+   "v23": [
+    {
+     "row": "p1",
+     "T2": 0.883562,
+     "clean": false,
+     "unconnected_legal": 17,
+     "T3": 10.0,
+     "T1": 0.0,
+     "runtime_s": 248.119,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       21,
+       10
+      ],
+      "last_batch": {
+       "n": 6,
+       "accepted": 0,
+       "score": [
+        0,
+        14,
+        29
+       ],
+       "s": 66.0,
+       "nets": [
+        "/SCK",
+        "/~{FSYNC}",
+        "EECLK",
+        "EECS",
+        "Net-(J4-Pad16)",
+        "Net-(J4-Pad17)"
+       ]
+      },
+      "after": [
+       0,
+       17,
+       10
+      ],
+      "tried": 22,
+      "added": 16
+     }
+    },
+    {
+     "row": "p2",
+     "T2": 0.90411,
+     "clean": false,
+     "unconnected_legal": 14,
+     "T3": 10.0,
+     "T1": 0.0,
+     "runtime_s": 204.443,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       20,
+       10
+      ],
+      "last_batch": {
+       "n": 5,
+       "accepted": 5,
+       "score": [
+        0,
+        10,
+        35
+       ],
+       "s": 11.7,
+       "nets": [
+        "/SCK",
+        "/~{FSYNC}",
+        "Net-(J4-Pad15)",
+        "Net-(J4-Pad17)",
+        "Net-(J4-Pad18)"
+       ]
+      },
+      "after": [
+       0,
+       14,
+       10
+      ],
+      "tried": 21,
+      "added": 21
+     }
+    }
+   ]
+  },
+  {
+   "board": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "ref_T2": 0.992147,
+   "use_T2": 0.998691,
+   "delta": 0.006545,
+   "threshold": 0.03,
+   "flip_board": false,
+   "counted": [
+    "mixed_clean"
+   ],
+   "v22": [
+    {
+     "row": "v22-1",
+     "T2": 0.992147,
+     "clean": false,
+     "unconnected_legal": 3,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 255.3,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       3,
+       0
+      ],
+      "last_batch": {
+       "n": 3,
+       "accepted": 0,
+       "score": [
+        0,
+        3,
+        0
+       ],
+       "s": 28.0,
+       "nets": [
+        "/BIASOUT",
+        "/MASTER_ISO",
+        "AGND"
+       ]
+      },
+      "after": [
+       0,
+       3,
+       0
+      ],
+      "tried": 3,
+      "added": 0
+     }
+    }
+   ],
+   "v23": [
+    {
+     "row": "p1",
+     "T2": 1.0,
+     "clean": true,
+     "unconnected_legal": 0,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 234.976,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       1,
+       0
+      ],
+      "last_batch": {
+       "n": 1,
+       "accepted": 1,
+       "score": [
+        0,
+        0,
+        0
+       ],
+       "s": 2.8,
+       "nets": [
+        "AGND"
+       ]
+      },
+      "after": [
+       0,
+       0,
+       0
+      ],
+      "tried": 1,
+      "added": 1
+     }
+    },
+    {
+     "row": "p2",
+     "T2": 0.997382,
+     "clean": false,
+     "unconnected_legal": 1,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 248.999,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       2,
+       0
+      ],
+      "last_batch": {
+       "n": 2,
+       "accepted": 2,
+       "score": [
+        0,
+        1,
+        0
+       ],
+       "s": 20.6,
+       "nets": [
+        "/MASTER_ISO",
+        "AGND"
+       ]
+      },
+      "after": [
+       0,
+       1,
+       0
+      ],
+      "tried": 2,
+      "added": 2
+     }
+    }
+   ]
+  },
+  {
+   "board": "pcbench__ThinkerShield_ThinkerShield",
+   "ref_T2": 0.973333,
+   "use_T2": 0.98,
+   "delta": 0.006667,
+   "threshold": 0.03,
+   "flip_board": false,
+   "counted": [],
+   "v22": [
+    {
+     "row": "v22-1",
+     "T2": 0.973333,
+     "clean": false,
+     "unconnected_legal": 2,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 46.699,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       2,
+       0
+      ],
+      "last_batch": {
+       "n": 2,
+       "accepted": 2,
+       "score": [
+        0,
+        0,
+        6
+       ],
+       "s": 2.8,
+       "nets": [
+        "/D10",
+        "/D8"
+       ]
+      },
+      "after": [
+       0,
+       2,
+       0
+      ],
+      "tried": 2,
+      "added": 2
+     }
+    }
+   ],
+   "v23": [
+    {
+     "row": "p1",
+     "T2": 0.973333,
+     "clean": false,
+     "unconnected_legal": 2,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 47.152,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       2,
+       0
+      ],
+      "last_batch": {
+       "n": 2,
+       "accepted": 2,
+       "score": [
+        0,
+        0,
+        6
+       ],
+       "s": 2.9,
+       "nets": [
+        "/D10",
+        "/D8"
+       ]
+      },
+      "after": [
+       0,
+       2,
+       0
+      ],
+      "tried": 2,
+      "added": 2
+     }
+    },
+    {
+     "row": "p2",
+     "T2": 0.986667,
+     "clean": false,
+     "unconnected_legal": 1,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 56.922,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       1,
+       0
+      ],
+      "last_batch": {
+       "n": 1,
+       "accepted": 1,
+       "score": [
+        0,
+        0,
+        3
+       ],
+       "s": 1.8,
+       "nets": [
+        "/D8"
+       ]
+      },
+      "after": [
+       0,
+       1,
+       0
+      ],
+      "tried": 1,
+      "added": 1
+     }
+    }
+   ]
+  },
+  {
+   "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+   "ref_T2": 0.978723,
+   "use_T2": 0.989362,
+   "delta": 0.010638,
+   "threshold": 0.036852,
+   "flip_board": true,
+   "counted": [
+    "mixed_clean"
+   ],
+   "v22": [
+    {
+     "row": "v22-1",
+     "T2": 0.978723,
+     "clean": false,
+     "unconnected_legal": 1,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 16.642,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       2,
+       0
+      ],
+      "last_batch": {
+       "n": 2,
+       "accepted": 2,
+       "score": [
+        0,
+        1,
+        0
+       ],
+       "s": 1.4,
+       "nets": [
+        "GND",
+        "VCC"
+       ]
+      },
+      "after": [
+       0,
+       1,
+       0
+      ],
+      "tried": 2,
+      "added": 2
+     }
+    }
+   ],
+   "v23": [
+    {
+     "row": "p1",
+     "T2": 0.978723,
+     "clean": false,
+     "unconnected_legal": 1,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 16.745,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       2,
+       0
+      ],
+      "last_batch": {
+       "n": 2,
+       "accepted": 2,
+       "score": [
+        0,
+        1,
+        0
+       ],
+       "s": 1.4,
+       "nets": [
+        "GND",
+        "VCC"
+       ]
+      },
+      "after": [
+       0,
+       1,
+       0
+      ],
+      "tried": 2,
+      "added": 2
+     }
+    },
+    {
+     "row": "p2",
+     "T2": 1.0,
+     "clean": true,
+     "unconnected_legal": 0,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 22.406,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       1,
+       0
+      ],
+      "last_batch": {
+       "n": 1,
+       "accepted": 1,
+       "score": [
+        0,
+        0,
+        0
+       ],
+       "s": 1.0,
+       "nets": [
+        "VCC"
+       ]
+      },
+      "after": [
+       0,
+       0,
+       0
+      ],
+      "tried": 1,
+      "added": 1
+     }
+    }
+   ]
+  },
+  {
+   "board": "pcbench__deskbot_breakout",
+   "ref_T2": 0.970588,
+   "use_T2": 0.985294,
+   "delta": 0.014706,
+   "threshold": 0.050943,
+   "flip_board": true,
+   "counted": [
+    "mixed_clean"
+   ],
+   "v22": [
+    {
+     "row": "v22-1",
+     "T2": 0.970588,
+     "clean": false,
+     "unconnected_legal": 1,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 17.445,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       2,
+       0
+      ],
+      "last_batch": {
+       "n": 2,
+       "accepted": 2,
+       "score": [
+        0,
+        0,
+        2
+       ],
+       "s": 1.7,
+       "nets": [
+        "+3V3",
+        "VCC"
+       ]
+      },
+      "after": [
+       0,
+       1,
+       0
+      ],
+      "tried": 2,
+      "added": 2
+     }
+    }
+   ],
+   "v23": [
+    {
+     "row": "p1",
+     "T2": 1.0,
+     "clean": true,
+     "unconnected_legal": 0,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 22.604,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       1,
+       0
+      ],
+      "last_batch": {
+       "n": 1,
+       "accepted": 1,
+       "score": [
+        0,
+        0,
+        0
+       ],
+       "s": 1.2,
+       "nets": [
+        "+3V3"
+       ]
+      },
+      "after": [
+       0,
+       0,
+       0
+      ],
+      "tried": 1,
+      "added": 1
+     }
+    },
+    {
+     "row": "p2",
+     "T2": 0.970588,
+     "clean": false,
+     "unconnected_legal": 1,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 18.149,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       2,
+       0
+      ],
+      "last_batch": {
+       "n": 2,
+       "accepted": 2,
+       "score": [
+        0,
+        0,
+        1
+       ],
+       "s": 1.8,
+       "nets": [
+        "+3V3",
+        "VCC"
+       ]
+      },
+      "after": [
+       0,
+       1,
+       0
+      ],
+      "tried": 2,
+      "added": 2
+     }
+    }
+   ]
+  },
+  {
+   "board": "pcbench__cat-trainer_teensy_base_pcb",
+   "ref_T2": 0.985075,
+   "use_T2": 1.0,
+   "delta": 0.014925,
+   "threshold": 0.03,
+   "flip_board": true,
+   "counted": [
+    "became_clean"
+   ],
+   "v22": [
+    {
+     "row": "v22-1",
+     "T2": 0.985075,
+     "clean": false,
+     "unconnected_legal": 1,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 19.7,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       1,
+       0
+      ],
+      "last_batch": {
+       "n": 1,
+       "accepted": 1,
+       "score": [
+        0,
+        0,
+        2
+       ],
+       "s": 3.0,
+       "nets": [
+        "+5V"
+       ]
+      },
+      "after": [
+       0,
+       1,
+       0
+      ],
+      "tried": 1,
+      "added": 1
+     }
+    },
+    {
+     "row": "v22-2",
+     "T2": 0.985075,
+     "clean": false,
+     "unconnected_legal": 1,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 20.253,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       1,
+       0
+      ],
+      "last_batch": {
+       "n": 1,
+       "accepted": 1,
+       "score": [
+        0,
+        0,
+        2
+       ],
+       "s": 3.0,
+       "nets": [
+        "+5V"
+       ]
+      },
+      "after": [
+       0,
+       1,
+       0
+      ],
+      "tried": 1,
+      "added": 1
+     }
+    }
+   ],
+   "v23": [
+    {
+     "row": "p1",
+     "T2": 1.0,
+     "clean": true,
+     "unconnected_legal": 0,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 19.199,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       1,
+       0
+      ],
+      "last_batch": {
+       "n": 1,
+       "accepted": 1,
+       "score": [
+        0,
+        0,
+        0
+       ],
+       "s": 2.6,
+       "nets": [
+        "+5V"
+       ]
+      },
+      "after": [
+       0,
+       0,
+       0
+      ],
+      "tried": 1,
+      "added": 1
+     }
+    },
+    {
+     "row": "p2",
+     "T2": 1.0,
+     "clean": true,
+     "unconnected_legal": 0,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 19.849,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       1,
+       0
+      ],
+      "last_batch": {
+       "n": 1,
+       "accepted": 1,
+       "score": [
+        0,
+        0,
+        0
+       ],
+       "s": 3.1,
+       "nets": [
+        "+5V"
+       ]
+      },
+      "after": [
+       0,
+       0,
+       0
+      ],
+      "tried": 1,
+      "added": 1
+     }
+    }
+   ]
+  },
+  {
+   "board": "pcbench__NRC2016_usb_sio",
+   "ref_T2": 0.975904,
+   "use_T2": 1.0,
+   "delta": 0.024096,
+   "threshold": 0.157551,
+   "flip_board": false,
+   "counted": [],
+   "v22": [
+    {
+     "row": "v22-1",
+     "T2": 0.975904,
+     "clean": false,
+     "unconnected_legal": 2,
+     "T3": 7.0,
+     "T1": 0.0,
+     "runtime_s": 58.169,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       6,
+       7
+      ],
+      "last_batch": {
+       "n": 6,
+       "accepted": 6,
+       "score": [
+        0,
+        0,
+        11
+       ],
+       "s": 12.0,
+       "nets": [
+        "/D1",
+        "/GP0",
+        "/GP2",
+        "/TX",
+        "/~{IOSEL}",
+        "Net-(U1-Pad13)"
+       ]
+      },
+      "after": [
+       0,
+       2,
+       7
+      ],
+      "tried": 6,
+      "added": 6
+     }
+    },
+    {
+     "row": "v22-2",
+     "T2": 0.975904,
+     "clean": false,
+     "unconnected_legal": 2,
+     "T3": 7.0,
+     "T1": 0.0,
+     "runtime_s": 55.215,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       6,
+       7
+      ],
+      "last_batch": {
+       "n": 6,
+       "accepted": 6,
+       "score": [
+        0,
+        0,
+        11
+       ],
+       "s": 12.0,
+       "nets": [
+        "/D1",
+        "/GP0",
+        "/GP2",
+        "/TX",
+        "/~{IOSEL}",
+        "Net-(U1-Pad13)"
+       ]
+      },
+      "after": [
+       0,
+       2,
+       7
+      ],
+      "tried": 6,
+      "added": 6
+     }
+    }
+   ],
+   "v23": [
+    {
+     "row": "p1",
+     "T2": 1.0,
+     "clean": false,
+     "unconnected_legal": 0,
+     "T3": 7.0,
+     "T1": 0.0,
+     "runtime_s": 65.181,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       5,
+       7
+      ],
+      "last_batch": {
+       "n": 5,
+       "accepted": 5,
+       "score": [
+        0,
+        0,
+        7
+       ],
+       "s": 11.6,
+       "nets": [
+        "/D1",
+        "/GP0",
+        "/GP2",
+        "/TX",
+        "Net-(U1-Pad13)"
+       ]
+      },
+      "after": [
+       0,
+       0,
+       7
+      ],
+      "tried": 5,
+      "added": 5
+     }
+    },
+    {
+     "row": "p2",
+     "T2": 1.0,
+     "clean": false,
+     "unconnected_legal": 0,
+     "T3": 7.0,
+     "T1": 0.0,
+     "runtime_s": 54.917,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       6,
+       7
+      ],
+      "last_batch": {
+       "n": 6,
+       "accepted": 6,
+       "score": [
+        0,
+        0,
+        7
+       ],
+       "s": 12.8,
+       "nets": [
+        "/D1",
+        "/GP0",
+        "/GP2",
+        "/TX",
+        "/~{IOSEL}",
+        "Net-(U1-Pad13)"
+       ]
+      },
+      "after": [
+       0,
+       0,
+       7
+      ],
+      "tried": 6,
+      "added": 6
+     }
+    }
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_120-channel-test-board",
+   "ref_T2": 0.710843,
+   "use_T2": 0.771084,
+   "delta": 0.060241,
+   "threshold": 0.03,
+   "flip_board": false,
+   "counted": [
+    "rise"
+   ],
+   "v22": [
+    {
+     "row": "v22-1",
+     "T2": 0.710843,
+     "clean": false,
+     "unconnected_legal": 72,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 263.341,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       83,
+       0
+      ],
+      "last_batch": {
+       "n": 8,
+       "accepted": 8,
+       "score": [
+        0,
+        52,
+        42
+       ],
+       "s": 12.9,
+       "nets": [
+        "Net-(C35-Pad1)",
+        "Net-(C36-Pad1)",
+        "Net-(C38-Pad1)",
+        "Net-(C39-Pad1)",
+        "Net-(C40-Pad1)",
+        "Net-(C42-Pad1)"
+       ]
+      },
+      "after": [
+       0,
+       72,
+       0
+      ],
+      "tried": 32,
+      "added": 32
+     }
+    },
+    {
+     "row": "v22-2",
+     "T2": 0.710843,
+     "clean": false,
+     "unconnected_legal": 72,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 263.451,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       83,
+       0
+      ],
+      "last_batch": {
+       "n": 8,
+       "accepted": 8,
+       "score": [
+        0,
+        52,
+        42
+       ],
+       "s": 13.1,
+       "nets": [
+        "Net-(C35-Pad1)",
+        "Net-(C36-Pad1)",
+        "Net-(C38-Pad1)",
+        "Net-(C39-Pad1)",
+        "Net-(C40-Pad1)",
+        "Net-(C42-Pad1)"
+       ]
+      },
+      "after": [
+       0,
+       72,
+       0
+      ],
+      "tried": 32,
+      "added": 32
+     }
+    }
+   ],
+   "v23": [
+    {
+     "row": "p1",
+     "T2": 0.771084,
+     "clean": false,
+     "unconnected_legal": 57,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 262.611,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       83,
+       0
+      ],
+      "last_batch": {
+       "n": 8,
+       "accepted": 8,
+       "score": [
+        0,
+        57,
+        0
+       ],
+       "s": 7.0,
+       "nets": [
+        "Net-(C35-Pad1)",
+        "Net-(C36-Pad1)",
+        "Net-(C38-Pad1)",
+        "Net-(C39-Pad1)",
+        "Net-(C40-Pad1)",
+        "Net-(C42-Pad1)"
+       ]
+      },
+      "after": [
+       0,
+       57,
+       0
+      ],
+      "tried": 32,
+      "added": 32
+     }
+    },
+    {
+     "row": "p2",
+     "T2": 0.771084,
+     "clean": false,
+     "unconnected_legal": 57,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 262.804,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       83,
+       0
+      ],
+      "last_batch": {
+       "n": 8,
+       "accepted": 8,
+       "score": [
+        0,
+        57,
+        0
+       ],
+       "s": 7.1,
+       "nets": [
+        "Net-(C35-Pad1)",
+        "Net-(C36-Pad1)",
+        "Net-(C38-Pad1)",
+        "Net-(C39-Pad1)",
+        "Net-(C40-Pad1)",
+        "Net-(C42-Pad1)"
+       ]
+      },
+      "after": [
+       0,
+       57,
+       0
+      ],
+      "tried": 32,
+      "added": 32
+     }
+    }
+   ]
+  },
+  {
+   "board": "pcbench__mearm-base-pcb_ServoPCB",
+   "ref_T2": 0.571429,
+   "use_T2": 1.0,
+   "delta": 0.428571,
+   "threshold": 0.03,
+   "flip_board": false,
+   "counted": [
+    "rise",
+    "rise_010",
+    "became_clean"
+   ],
+   "v22": [
+    {
+     "row": "v22-1",
+     "T2": 0.571429,
+     "clean": false,
+     "unconnected_legal": 6,
+     "T3": 2.0,
+     "T1": 0.0,
+     "runtime_s": 26.854,
+     "prune_rounds": 2,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       7,
+       2
+      ],
+      "last_batch": {
+       "n": 7,
+       "accepted": 7,
+       "score": [
+        0,
+        0,
+        14
+       ],
+       "s": 5.9,
+       "nets": [
+        "GND",
+        "Net-(P1-Pad3)",
+        "Net-(P1-Pad4)",
+        "Net-(P1-Pad5)",
+        "Net-(P1-Pad6)"
+       ]
+      },
+      "after": [
+       0,
+       6,
+       2
+      ],
+      "tried": 7,
+      "added": 7
+     }
+    }
+   ],
+   "v23": [
+    {
+     "row": "p1",
+     "T2": 1.0,
+     "clean": true,
+     "unconnected_legal": 0,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 25.608,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       7,
+       2
+      ],
+      "last_batch": {
+       "n": 7,
+       "accepted": 7,
+       "score": [
+        0,
+        0,
+        0
+       ],
+       "s": 5.9,
+       "nets": [
+        "GND",
+        "Net-(P1-Pad3)",
+        "Net-(P1-Pad4)",
+        "Net-(P1-Pad5)",
+        "Net-(P1-Pad6)"
+       ]
+      },
+      "after": [
+       0,
+       0,
+       0
+      ],
+      "tried": 7,
+      "added": 7
+     }
+    },
+    {
+     "row": "p2",
+     "T2": 1.0,
+     "clean": true,
+     "unconnected_legal": 0,
+     "T3": 0.0,
+     "T1": 0.0,
+     "runtime_s": 24.404,
+     "prune_rounds": 0,
+     "error": null,
+     "fallback": {
+      "before": [
+       0,
+       7,
+       2
+      ],
+      "last_batch": {
+       "n": 7,
+       "accepted": 7,
+       "score": [
+        0,
+        0,
+        0
+       ],
+       "s": 6.1,
+       "nets": [
+        "GND",
+        "Net-(P1-Pad3)",
+        "Net-(P1-Pad4)",
+        "Net-(P1-Pad5)",
+        "Net-(P1-Pad6)"
+       ]
+      },
+      "after": [
+       0,
+       0,
+       0
+      ],
+      "tried": 7,
+      "added": 7
+     }
+    }
+   ]
+  }
+ ],
+ "error_rows": [],
+ "prune_rounds_max": 19,
+ "witness": {
+  "p1": {
+   "boards": 56,
+   "cpu_files": 56,
+   "command_misses": 0,
+   "cpu_status_started": []
+  },
+  "p2": {
+   "boards": 56,
+   "cpu_files": 56,
+   "command_misses": 0,
+   "cpu_status_started": []
+  },
+  "dev-v1": {
+   "boards": 97,
+   "cpu_files": 97,
+   "command_misses": 0,
+   "cpu_status_started": []
+  }
+ },
+ "job": {
+  "file": "runs/referee/fr-keepout-v23-e7/job1-record.json",
+  "pinned_cpus": true,
+  "affinity": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "runs": [
+   {
+    "id": "fr-keepout@v23-e7",
+    "suite": "dev-v2",
+    "status": "done",
+    "rows": 56,
+    "censored": [],
+    "started": "2026-10-12T19:33:09",
+    "finished": "2026-10-12T20:44:55",
+    "load_start": [
+     0.42,
+     0.32,
+     0.32
+    ],
+    "load_end": [
+     1.29,
+     1.37,
+     1.5
+    ],
+    "wall_s": 4306.0,
+    "cpu_s": 5942.3
+   },
+   {
+    "id": "fr-keepout@v23-e7",
+    "suite": "dev",
+    "status": "done",
+    "rows": 97,
+    "censored": [],
+    "started": "2026-10-12T20:44:55",
+    "finished": "2026-10-12T21:01:50",
+    "load_start": [
+     1.29,
+     1.37,
+     1.5
+    ],
+    "load_end": [
+     1.41,
+     1.35,
+     1.42
+    ],
+    "wall_s": 1014.8,
+    "cpu_s": 1075.9
+   },
+   {
+    "id": "fr-keepout@v23-e7-rr",
+    "suite": "dev-v2",
+    "status": "done",
+    "rows": 56,
+    "censored": [],
+    "started": "2026-10-12T21:01:50",
+    "finished": "2026-10-12T22:14:56",
+    "load_start": [
+     1.41,
+     1.35,
+     1.42
+    ],
+    "load_end": [
+     4.54,
+     4.15,
+     2.67
+    ],
+    "wall_s": 4385.8,
+    "cpu_s": 6071.0
+   }
+  ]
+ },
+ "published_v22": {
+  "file": "scoreboard/reports/2026-10-11-fr-keepout-v22-e7.json",
+  "sha256": "20662a61885d77d22ea7a4f492edaa48d5ab3bca15aa7e5abec55c98375625a7",
+  "means": {
+   "dev-v2 real": {
+    "composed": 0.965031,
+    "published": 0.965031,
+    "n": 56
+   },
+   "dev-v1 real": {
+    "composed": 0.982871,
+    "published": 0.982871,
+    "n": 7
+   },
+   "dev-v1 synthetic": {
+    "composed": 1.0,
+    "published": 1.0,
+    "n": 90
+   }
+  }
+ },
+ "rows": {
+  "v22_first": {
+   "dev-v2": {
+    "path": "runs/eval/fr-keepout@v22-e7-c1/dev-v2/summary.json",
+    "sha256": "52bbc8872003e4075c82dc522f5148e87047e1773ef194475f3e07f39585ab87",
+    "censored": [],
+    "missing": [],
+    "started": "2026-10-11T06:04:04",
+    "finished": "2026-10-11T07:17:19"
+   },
+   "dev-v1": {
+    "path": "runs/eval/fr-keepout@v22-e7-c1/dev/summary.json",
+    "sha256": "717f1cd01d7b2b8d7ac4bcd7892342566fca655e7143bee2c48709fb7d511cc6",
+    "censored": [],
+    "missing": [],
+    "started": "2026-10-11T07:17:19",
+    "finished": "2026-10-11T07:34:05"
+   }
+  },
+  "v22_second": {
+   "path": "runs/eval/fr-keepout@v22-e7-rr/dev-v2/summary.json",
+   "sha256": "824df69bd6fd2f208ffa93b27597198c114ba13806e97a51e5e2587f2a0230c9",
+   "censored": [],
+   "missing": [],
+   "started": "2026-10-11T08:38:44",
+   "finished": "2026-10-11T08:51:44"
+  },
+  "v23": {
+   "p1": {
+    "path": "runs/eval/fr-keepout@v23-e7/dev-v2/summary.json",
+    "sha256": "d65c9f7bb870610ac94abc8e70855226a17e9fbadf0f22e5844d654e0a223225",
+    "censored": [],
+    "missing": [],
+    "started": "2026-10-12T19:33:09",
+    "finished": "2026-10-12T20:44:55"
+   },
+   "p2": {
+    "path": "runs/eval/fr-keepout@v23-e7-rr/dev-v2/summary.json",
+    "sha256": "748b27721c5fa30eea70cbc17d7469e0519f701ff5f78ab3ad4f0179a20358c8",
+    "censored": [],
+    "missing": [],
+    "started": "2026-10-12T21:01:50",
+    "finished": "2026-10-12T22:14:56"
+   },
+   "dev-v1": {
+    "path": "runs/eval/fr-keepout@v23-e7/dev/summary.json",
+    "sha256": "bcfdf25ba72b14a6608ae44cce544dd1a6837c5340fe570cf1bcd48194202665",
+    "censored": [],
+    "missing": [],
+    "started": "2026-10-12T20:44:55",
+    "finished": "2026-10-12T21:01:50"
+   }
+  },
+  "noise": {
+   "dev-v2": "scoreboard/noise/e7-dev-v2.json",
+   "dev-v1": "scoreboard/noise/e7-dev-v1.json"
+  },
+  "floors": {
+   "dev-v2": {
+    "real": 0.005145
+   },
+   "dev-v1": {
+    "real": 0.005,
+    "synthetic": 0.005
+   }
+  }
+ },
+ "status": "Referee result",
+ "date": "2026-10-12",
+ "cycle": "20261012-221715-c1",
+ "generated_by": "scoreboard/tools/verdict_v23_e7.py",
+ "tool_sha256": "fe3dea53ccb84ced997d4fc54f91c2c755079b18051b61ebe36ac1198823e812",
+ "reading": [
+  "There is no one-row board and no censored row: every one of dev-v2's 56 boards has two scored v23 rows (pass 1 and pass 2), no row of pass 1 (56), pass 2 (56) or dev-v1 (97) hit the time cap, every row's status is ok and there is no evaluator error row.",
+  "line_gain reads YES for fr-keepout-v23 against the line's best fr-keepout-v22. Rule 1: mean T2 over dev-v2's 56 real boards .965031 to .974970 (pass 1 alone .974661, pass 2 alone .975279), a rise of +.009939 against the needed +.008742. Rule 3: one board is up by .10 or more in both rows (mearm-base-pcb_ServoPCB, .571429 to 1.0 and 1.0) and no board falls below its threshold in both rows.",
+  "Rule 2 does not hold in the strict reading, which decides: one board became clean outside the flip boards (mearm-base-pcb_ServoPCB), two are needed. As written it would hold only through the flip board cat-trainer_teensy_base_pcb (clean in both v23 rows). No board became unclean.",
+  "Never-a-gain checks: no new T0 failure, no new T1 failure; the dev-v1 guard does not fall (real boards .982871 against .982871, synthetic boards 1.0 against 1.0).",
+  "Label only: the rise is above rule 1's margin by .001197, which is within 2 SE of the margin (SE of the difference .001536, 2 SE .003072). The label 'rule 1 not settled' is not printed because rule 1 is not the only rule that decides (rule 3 holds too). The lead's recount of rule 1 with censored rows at T2 0 has no case: there is no censored row.",
+  "Both rules that hold rest on ONE board. mearm-base-pcb_ServoPCB (+.428571) carries .007653 of the .009939 rise. A recount on the stored per-board table without that board (55 boards; a reading, no rule of program.md asks for it): v22 .972187, v23 .974515, +.002328 against a needed +.006953, so rule 1 would not hold, and no other board is up by .10, so rule 3 would not hold. The second largest rise is kitspace_120-channel-test-board, .710843 to .771084 in both rows (open connections 72 to 57).",
+  "What the stored fallback record says on that board: under v22 the fallback's last batch of 7 tracks scored 14 DRC errors and the board ended with 6 open connections and 2 errors (one stored v22 row); under v23 the same batch on the same 5 nets scored 0 and the board ended with 0 open connections and 0 errors, in both rows. The board's threshold is .03.",
+  "13 of the 56 boards differ from v22 in T2, clean status or a counted item. Two read lower in the mean of their two rows, both inside their thresholds: 4_digit_hex_display_4_digit_display (-.013889 against .032076; v22's two rows had 1 and 4 open connections, v23's have 4 and 4) and P8000_WDC_Emulator_P8000_WDC_Emulator (-.004155 against .03). Three boards are clean in exactly one v23 row and neither count nor block (OpenHardwareExG_Shield, deskbot_breakout, hm-mod-rpi-rtc; the last two are flip boards). Clean boards: v22 16 in all its rows; v23 20 in pass 1, 19 in pass 2, 18 in both.",
+  "Rule A (eval.compare.decide as released with e7; a comparison against fr-keepout-v21's bar, not a promotion): on dev-v2 all five conditions hold (wins 16, losses 2, ties 38), which reads 'promote, pending hidden test'; on dev-v1 the gate holds and reads inconclusive by the suite's guard role. No hidden-test call was made (the task orders none), scoreboard/champions.json is unchanged, and no promotion is read from this report.",
+  "The word is 'v23 against v22'. It is not a measure of the switch --grid-rules alone: v23 with the switch off was not checked byte for byte against v22."
+ ],
+ "load": [
+  "Job record (the three numbers are the 1, 5 and 15 minute load): the job was pinned (pinned true) to 16 of the machine's 32 logical CPUs (affinity 0 to 7 and 16 to 23) and routed one board at a time. Pass 1 (dev-v2, 19:33:09 to 20:44:55): load_start 0.42, 0.32, 0.32; load_end 1.29, 1.37, 1.5; wall 4306 s, CPU 5942.3 s. dev-v1 (20:44:55 to 21:01:50): load_start 1.29, 1.37, 1.5; load_end 1.41, 1.35, 1.42; wall 1014.8 s, CPU 1075.9 s. Pass 2 (dev-v2, 21:01:50 to 22:14:56): load_start 1.41, 1.35, 1.42; load_end 4.54, 4.15, 2.67; wall 4385.8 s, CPU 6071 s.",
+  "Pass 2 against pass 1 over the same 56 boards: +1.9 % wall time, +2.2 % CPU time; mean T2 .975279 against .974661.",
+  "Other readings of the machine: the lead read a 1 minute load of 10.13 at 22:13:43 (cause not found); `uptime` at 22:30:52, 16 minutes after the job's end and just after the verdict was computed, read 4.17, 9.63, 7.23. Pinning binds the job to its CPUs; it does not keep other processes off them. While pass 2 ran, other steps of this project ran on the same machine: two Referee steps (tool building and tests on made-up rows, about 21:08 to 21:35 and 21:43 to 22:05) and the lead's review step of 22:08:05 to 22:16:49 (by its own note); whether a builder step ran in that time was not checked.",
+  "Which pass-2 rows were written at or after 22:08:00: the rows carry no time field, so this is read from file times (a board's start = its input file, the row written = the next board's start, the run's end for the last row; row order equals file order on 56 of 56). Five boards, the last five of the run; none of them is counted in any rule item:",
+  "pwm-2420-lus_pwm-2420-lus (started 22:04:19, row written 22:08:41): T2 .980989 in pass 1 and .980989 in pass 2 (v22 .980989); route time 260.3 s and 260.6 s.",
+  "rotorcontrol_nanomount (22:08:41 to 22:08:48): T2 1.0 and 1.0 (v22 1.0); 6.8 s and 6.8 s.",
+  "srambo_1_srambo_1 (22:08:48 to 22:10:28): T2 1.0 and 1.0 (v22 1.0 in both its rows); 98.2 s and 98.2 s.",
+  "tiny-8088_Computer (22:10:28 to 22:11:30): T2 1.0 and 1.0 (v22 1.0); 55.8 s and 60.6 s.",
+  "wavegen_waveform-generator (22:11:30 to 22:14:56; the lead's 10.13 reading falls inside this window): T2 .883562 in pass 1 and .904110 in pass 2 (v22 .890411; threshold .094164); open connections 17 and 14; route time 248.1 s and 204.4 s. The row written under the higher load is the higher of the two. With pass 1's row in the place of pass 2's on this board the rise would read +.009756, still above the needed +.008742 (a label; no row is dropped or replaced for load, by item 0).",
+  "The looser witness, row order with the running sum of route times from the run's start (a lower bound: scoring time is not in it, 4178.4 s of 4386 s), names the last two of the five (tiny-8088_Computer, wavegen_waveform-generator). The list and the times are in runs/referee/fr-keepout-v23-e7/load-labels.json (made by load_labels.py in that folder)."
+ ],
+ "not_checked": [
+  "What caused the load of 10.13 at 22:13:43 and the load after the job's end: no process list was read (a Referee command cannot see other sessions' processes).",
+  "The switch alone: no run of v23 with --grid-rules off was compared with v22.",
+  "v22's side is its stored rows of 2026-10-11 (one row a board, two on its six treated boards); v22 was not routed again beside v23, so the two versions' runs are not interleaved.",
+  "No board was routed a third time and no row was dropped or replaced for load (item 0's rule, fixed before the launch).",
+  "The file times are the run's own files' times (lstat); they were not checked against a second clock.",
+  "E0: the three runs kept each board's routed board and its tier vector but no KiCad DRC JSON (no e0 folder); the gap under e7 is the deferred task pcb-37dp.",
+  "The hidden test was not run (no call in this task).",
+  "The scoreboard tests run once after this report is written; their result is on the task's close note, not in this report."
+ ],
+ "hidden_test": null,
+ "hidden_test_note": "not run: the task orders no hidden-test call; champions.json unchanged",
+ "champions_json": "unchanged"
+}
