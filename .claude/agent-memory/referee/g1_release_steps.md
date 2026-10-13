@@ -10,9 +10,14 @@ accepted). Three Referee steps, 45 calls each. See [[rule-a-null-champion]] for 
 
 - STEP 0 DONE 2026-10-13 05:59 (handoff 2026-10-13-pcb-sy38-step0.md): scoreboard tests 488 -> 497, 0 failed in the
   main tree; in the scratch tree with the patch uncommitted only the artefact test fails; each of the 30 passes.
-- STEP 1 NEXT: patch sha256, git apply --check, git apply in the MAIN tree, eval tests (184 s), canary gate (58 s),
-  all 497 scoreboard tests, none failed. A failure = git apply -R. About 14 calls. The driver's commit = the release.
-- STEP 2: start rule = failed set is a subset of runs/referee/pcb-sy38/expected-red-after-commit.txt (one test:
+- STEP 1 DONE 2026-10-13 06:28 (handoff 2026-10-13-pcb-sy38-step1b.md; 22 calls): patch applied in the main tree on
+  HEAD 5340b0f; eval tests 337 / 0 failed (183 s), canary gate 21 of 21, controls 7, no false positive (57 s),
+  scoreboard tests 497 / 0 failed / 1 skip; both bead notes written (STARTED before the apply, TESTS PASSED after).
+  The driver's commit of that step = the release commit (find it: git log -1 --format=%h -- eval/compare.py).
+  Blob ids with the patch in: PROTOCOL.md b23c463, compare.py c6d013a, test_compare.py cc90e25,
+  test_p1_release.py 42915d7. Commands: `uv run pytest -q eval/tests --junitxml=...`,
+  `tools/q uv run python -m eval.run_canaries <out dir>`, `uv run pytest -q scoreboard/tests -rs --junitxml=...`.
+- STEP 2 NEXT: start rule = failed set is a subset of runs/referee/pcb-sy38/expected-red-after-commit.txt (one test:
   test_decide_place_v1_e7.py::test_the_tree_guard_passes_on_HEAD); RELEASES line; null run from the released
   module; R7 amendment 3 as runs/referee/pcb-sy38/ruling-r7.md point 5 names it; the dev guards and
   place_v2_tree_rule.py accept g1's four files at the release commit's blob ids.
