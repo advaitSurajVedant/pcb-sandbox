@@ -1,6 +1,6 @@
 ---
 name: place-section6-gate
-description: How to read PROTOCOL section 6 (promote / reject / inconclusive) for a placement or search version from stored place-suite rows with the released decide(), and the 2026-10-11 result on place-v1 (placement-v4 REJECT, joint-search-v2 passes all five)
+description: How to read PROTOCOL section 6 (promote / reject / inconclusive) for a placement or search version from stored place-suite rows with the released decide(), the 2026-10-11 result on place-v1 (placement-v4 REJECT, joint-search-v2 passes all five), and its tree guard R7 with the 2026-10-12 amendment (which eval/ trees the tool accepts, what stops it at the next eval/ release)
 metadata:
   type: project
 ---
@@ -21,6 +21,18 @@ scoreboard/reports/2026-10-11-place-v1-e7-section6.{json,md}), then `runs/refere
 - **Result on place-v1 under e7, against grid packing:** placement-v4 REJECT (condition 4: kitspace_aquarius, clean for
   grid in all 3 runs, copper_edge_clearance 1 in each of v4's 3; conditions 1, 2, 3, 5 hold). joint-search-v2: all five
   hold (PROMOTE by the conditions; INCONCLUSIVE as a guard). Not a promote decision; champions.json untouched.
+
+- **Tree guard (R7) since pcb-vb42, closed 2026-10-12:** the tool runs in the main tree again. R7's text and the rules
+  hash are untouched; `R7_AMENDMENT` stands beside it with its own hash file (step `amend`, once): eval/ may differ
+  from fdd5eef also in h2's eval/holdout_place.py and eval/tests/test_holdout_place.py at their d12108c blob ids, and
+  the two eval files the tool loads (eval/__init__.py, eval/compare.py) must have fdd5eef's blob ids (checked directly).
+  `--check` prints same_as_published_but_tree; the published report is not rewritten (its tree block is the record of
+  the tree it was built in). Can-it-fail script: runs/referee/pcb-vb42/verify.py.
+- **Release g1 (pcb-sy38) edits eval/compare.py:** the tool stops and its test FAILS in the main tree from then on, on
+  purpose (the test skipped on a stop before, which hid the stop for a day). Rule on R7 in g1's record step.
+- **Amending a pinned rule:** ruling file and bead note first (file time older than the edit), the old text byte for
+  byte with its hash pinned in a test, the amendment as its own constant + hash file, the new facts inside the report's
+  tree block only, so "the report comes out the same but for the tree block" is a one-line check.
 
 **Why:** a hidden-test run is scarce (4 a month), and a version that condition 4 already stops should not get one.
 **How to apply:** run this reading before any promote-<id> hidden-test call of a placement or search version. Say

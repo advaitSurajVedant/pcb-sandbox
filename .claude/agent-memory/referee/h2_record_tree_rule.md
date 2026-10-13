@@ -26,8 +26,8 @@ of the three and are 9bf28c5's byte for byte. A worktree for every place-v2 run 
   three files. Records keep same_eval_tree_as_release with its true value (false since h2).
 - The next release that touches eval/ needs the rule widened in that ONE module (with its blob condition and a test
   on fixed commits, never HEAD).
-- Open: pcb-vb42 — decide_place_v1_e7.py (section-6 reading on place-v1 rows) stops in the main tree since d12108c
-  (rule R7's allowed list); until ruled, from a worktree at a4ed702. The lead's pcb-jy5i guard
+- pcb-vb42 CLOSED 2026-10-12: decide_place_v1_e7.py (section-6 reading on place-v1 rows) runs in the main tree again
+  under an amendment of its rule R7 (see [[place-section6-gate]]). The lead's pcb-jy5i guard
   (`git diff --name-only a4ed702 HEAD -- router eval` prints nothing) now prints the three files + RELEASES: run 3
   waits for the lead's word on my proposed reading.
 
