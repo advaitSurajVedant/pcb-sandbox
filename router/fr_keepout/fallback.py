@@ -21,7 +21,13 @@ from pathlib import Path
 from eval import drc, geom, kicad_py, metrics, sexpr
 from router.fr_keepout import keepout, reroute
 
+def grid_extra_args() -> list:
+    """Arguments after the 9 positional ones of gridroute.py: `grid-rules` first (v23), then `grid-net-width` (v24)."""
+    return (["grid-rules"] if GRID_RULES else []) + (["grid-net-width"] if GRID_NET_WIDTH else [])
+
+
 GRIDROUTE = Path(__file__).with_name("gridroute.py")
+GRID_NET_WIDTH = False  # v24 (pcb-rk3p): `--grid-net-width` draws each net at its own class width (extra argument)
 GRID_RULES = False  # v23 (pcb-mh3e): `--grid-rules` adds ARC, HOLE and MASK rules to the grid (one extra argument)
 MIN_S = 8.0         # skip when less than this remains (a batch needs one A* ~3 s + refill/DRC ~5 s)
 PER_CONN_S = 40.0   # A* cap per connection
@@ -203,7 +209,7 @@ def fallback(out, input_board, deadline: float) -> dict:
             p = subprocess.run(["/usr/bin/python3", str(GRIDROUTE), str(src), str(dst), net, ua, ub,
                                 str(minima["min_track_width"]), str(minima["min_clearance"]),
                                 str(minima.get("min_copper_edge_clearance", 0.3)), str(cap)]
-                               + (["grid-rules"] if GRID_RULES else []),
+                               + grid_extra_args(),
                                capture_output=True, text=True, timeout=cap + 15)
             return json.loads([ln for ln in p.stdout.splitlines() if ln.startswith("{")][-1])
         except Exception as e:  # noqa: BLE001 - optional pass

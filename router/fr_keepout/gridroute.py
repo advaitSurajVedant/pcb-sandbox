@@ -73,8 +73,9 @@ def main():
     t0 = time.monotonic()
     src, dst, netname, ua, ub = sys.argv[1:6]
     min_w, clr, edge, budget = (float(v) for v in sys.argv[6:10])
-    if len(sys.argv) > 10 and sys.argv[10] == "grid-rules":
+    if "grid-rules" in sys.argv[10:]:
         GRIDX.update(("ARC", "HOLE", "MASK"))
+    net_width = "grid-net-width" in sys.argv[10:]  # v24 (pcb-rk3p): the net's own class width, resolved by name
     w, c, e = int(min_w * MM), int(clr * MM), int(edge * MM)
     c_in = c
     board = pcbnew.LoadBoard(src)
@@ -107,6 +108,11 @@ def main():
         return max(v, floor)
 
     w = _nc("GetTrackWidth", max(w, int(0.1 * MM)))
+    if net_width:  # GetNetClass() is an opaque object in KiCad 9 (Default would be taken): resolve the class by name
+        try:
+            w = max(w, int(ds.m_NetSettings.GetEffectiveNetClass(netname).GetTrackWidth() or 0))
+        except Exception:  # noqa: BLE001 - API differences: keep the Default-class width
+            pass
     via_d = _nc("GetViaDiameter", via_d)
     via_dr = min(_nc("GetViaDrill", via_dr), via_d - int(0.2 * MM))
     layers = [l for l in board.GetEnabledLayers().CuStack()]
