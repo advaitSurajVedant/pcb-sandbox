@@ -26,6 +26,18 @@ open until rows exist becomes a change "after a row"; three of ten points could 
   that candidate out by name in the ruling (the older reading stands for it); no tool change needed.
 - A reading that is easier than the full-run reading (rule 2 on changed boards only): keep it if it follows from
   the accepted ruling, but order that a yes resting on it alone says so in the report's first lines.
+- Second use (REVIEW c20261012-210825, pcb-h8bb, verdict_v23_e7.py, 16 points, none overruled, about $2.2 of 4):
+  - Build my rows in the RUNNER's real shapes, not the test file's: read eval/run_suite.py's error_row first (a time-cap
+    row = status "timeout" + error tiers = censored; a crash = "exit N" + error tiers = scored, T2 0, new T0).
+  - When several "expected yes" cases fail together, read the failing case's printed means before blaming the tool:
+    my candidate default on a two-row reference board must be the reference's MEAN (.88/.92 -> .9), not its first row.
+  - "No number on a stop" holds for stops after a candidate row is opened; a stop at the reference stage may print the
+    reference's published means.
+  - A stricter reading on one side (one-row board counts against) has a lenient twin (a censored row drops out of
+    the mean): fix a label and my own recount for the twin before rows, with no tool change (the reading side file).
+  - A point that comes from a loose sentence of my own PLAN note: say so, and let the earlier accepted text decide.
+  - With a `--cfg` mode offered by the Referee, a subprocess-free importlib call of main twice (rules, verdict) per
+    case runs 24 cases in seconds beside a live job.
 - Bash here refuses: `cd X; cat relative`, a heredoc inside a compound command, `$VAR` expansion, `head; awk`
   chains. Use Read / Write, absolute paths, and `rg -n -o "^.{0,200}" FILE | sed -n 'A,Bp'` for long-line files.
 - A find filter that excludes the live job by name must match the eval folder's `@` form (fr-keepout@v23-e7).
