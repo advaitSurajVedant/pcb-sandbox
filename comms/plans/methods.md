@@ -1071,6 +1071,14 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   adds place moves after placement gate 1. Kit 7's ripup-search, search (order probe) and controllers live here.
 - Gate 2 milestone: written when it opens.
 
+- REVIEW c20261013-093115 (2026-10-13): nothing scored, no count changes (12 counted steps, 1 gain, window 0 of 15 on
+  place-v2; joint-search-v3 PENDING, step 13 only with its Referee result). Scoring of joint-search-v3 (pcb-3gda): the
+  Referee's ruling of 10:38 (no stored joint-search-v2 row stands; 3 full runs on place-v2, then its own place-v1
+  reading) NOT OVERRULED: the trees differ beyond the switch (git diff --stat 4caa5f9 e609f38 -- router: 13 files,
+  673 added, 42 removed; value() imports eval.geom, which differs by e7's pad model). The frozen tool writes
+  comparison_gain against joint-search-v2's runs; ruled before any row: I read that word as the line's line_gain.
+  Early count of failing rows after each run allowed; no run is stopped on it; the put-up rule is unchanged.
+
 ### predictor
 - REVIEW c20261010-174734: GPU CHECK DONE, the line stays queued, no step counted on it (a measurement with no line). pcb-h0g closed in the builder's step (0e491d7; job gpu-check-20261010-173452; run card registry/runs/2026-10-10-gpu-check.json, my jq; informational): available true, device 0 gfx1100, GPU over CPU 15.6 (matmul) and 61.5 (conv), largest absolute difference GPU against CPU .001 and 6.5e-05, errors {}. By the handoff 4 "(null)" lines stand before the script's only print (out.log not read by me). The hypothesis line's "needs the GPU check" is met.
 - Hypothesis: a RouteNet-style network ranks placements by routed result (mean Kendall tau-b on the Referee's
