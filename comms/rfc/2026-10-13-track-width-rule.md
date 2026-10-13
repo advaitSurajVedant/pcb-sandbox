@@ -197,3 +197,39 @@ lead note (REVIEW c20261013-104924, 2026-10-13; informational; added at the end,
    needs its own hidden-test run on the new inputs (October: 1 run left). Ruled at the PLAN after the human's answer.
 6. My pick equals the Referee's: 1B, 2A, 3C, 4C. The question is put to the human as two [human] lines in STATUS.md
    at this REVIEW (the four choices; the hidden boards' originals).
+
+## Limits table
+
+Added 2026-10-13 11:55 by the Referee (task pcb-bwt0; informational, nothing routed, nothing above this heading changed).
+The designer's narrowest width on every net of every suite board, from the suites' input side. In brackets:
+boards where a width rises; boards that change only by a lower width; boards that change only through the fall-back.
+- dev-v1: 4C with 1B changes the rule file of 5 of 97 boards (97 tabled) [5; 0; 0; by reference kind, boards changing: PLANTED 0 of 90, SUITE-REFERENCE 5 of 7]
+- dev-v2: 4C with 1B changes the rule file of 34 of 56 boards (56 tabled) [24; 10; 1]
+- place-v1: 4C with 1B changes the rule file of 21 of 34 boards (34 tabled) [17; 4; 1]
+- place-v2: 4C with 1B changes the rule file of 20 of 35 boards (35 tabled) [10; 10; 3]
+Controls: a (the earlier count's GIVEN-NARROWER and GIVEN-WIDER nets, both ways) pass; b (no reference track under its own limit) pass; c (the riser's 56 nets) pass; d tests on made-up boards.
+Report: scoreboard/reports/2026-10-13-track-width-limits.md (boards that stay are named there).
+
+lead note 2 (REVIEW c20261013-112236, 2026-10-13; informational; added at the end, nothing above is changed):
+1. The limits table, my recount with another parser (runs/lead/review-120100/check.py, check.json) from the input
+   side of place-v1 and place-v2: nets 1395 and 1678; RAISE, LOWER, SAME 244, 48, 1103 and 200, 179, 1299; fall-back
+   nets 180 and 224; boards that change 21 of 34 and 20 of 35 (with a raise 17 and 10; only lower 4 and 10; only
+   through the fall-back 1 and 3); under 1A 3 and 2. Board by board (nets, RAISE, LOWER, SAME, RAISE-1A) 0 of the 69
+   boards differ from boards.tsv. dev-v1 and dev-v2 are NOT recounted by me.
+2. For letter 1 (1A against 1B), one board, ONE ROUTE A SIDE (builder, pcb-vbyw, runs/builder/riser-designer-width/;
+   my read of the two routed boards: runs/lead/review-120100/check2.json): newer-motor-controllers_stm32f407riser
+   from run 1's stored placement, the pinned router, 300 s. The 33 listed nets each at the designer's narrowest on
+   that net (0.25 mm on 6, 0.275 on 26, 0.3 on 1; every other net as stored, 0.5 mm): 31 of the 37 listed
+   connections closed (0.25: 6 of 6; 0.275: 25 of 30; 0.3: 0 of 1), the board's open count 49 to 14, T0 true, T1 0,
+   no new violation type; no net thinner than the designer's on that net, no net with two widths; the 6 unclosed
+   entries are 6 nets left without any track. The same 33 nets at 0.25 mm (the board's narrowest): 37 of 37, open
+   7; 27 nets are then thinner than the designer's on that net. Words fixed before the routes: DESIGNER-PART (failed
+   side condition: the 6 trackless nets have no width), BOARD-PASS. NOT a preview of 4C: the other 56 nets stayed at
+   0.5 mm; under 4C with 1B all 89 nets of this board read LOWER (control c).
+3. On 4C's cost ("everything measured so far is routed again"): by the table 142 of the 222 boards keep their rule
+   file (dev-v1 92 of 97, dev-v2 22 of 56, place-v1 13 of 34, place-v2 15 of 35). Whether a stored route of such a
+   board may be scored again under the new release instead of being routed again is a ruling for the Referee (asked
+   at the next PLAN); until then the 25 hours are an upper bound.
+4. On "raise only": the human's sentence asks for a minimum, which needs the 56 boards with a RAISE; the 24
+   LOWER-ONLY boards change because 4C also lets a router go down to the designer's width (point 2 is what that is
+   worth on one board). My pick stays 4C as written (up and down) with 1B.
