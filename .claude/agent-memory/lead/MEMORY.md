@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN beside a live scoring job when the ordered builder work is a routed screen](plan_wait_cycle_split_screen_and_stored_off_side.md) — one bead, no-routing step + gated route; OFF side over every stored route; closed per net
 - [REVIEW of a class table whose word failed on a parse miss my spec caused](review_spec_quoted_text_form_became_the_parser.md) — quoted text form = the regex; end-kind tally first; fix the set before the screen
 - [PLAN beside a live scoring job, no builder task: the router's input rule against the board minimum](plan_wait_cycle_rule_width_key_from_router_input.md) — DSN width vs min_track_width; REF tally of open ends
 - [REVIEW of a reading clause (left for me) that excludes the expected-gain boards, beside a routed measure that nulled a stored-log estimate](review_clause_on_expected_boards_and_null_time_measure.md) — clean_flips vs expectation list; file times over note text; no pgrep in specs
