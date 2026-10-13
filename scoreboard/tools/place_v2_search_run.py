@@ -44,9 +44,10 @@ CFG = {"version": "joint-search-v2", "commit": "4caa5f9", "bead": "pcb-n4o3",
        "gap_s": 60, "state0": "v4-spread2", "state0_ref": "placement-v4-place-v2-e7-r1",
        # run number -> (run id, date of the report); a run step adds its line
        "runs": {1: ("joint-search-v2-place-v2-e7-r1", "2026-10-12"),
-                2: ("joint-search-v2-place-v2-e7-r2", "2026-10-13")},
+                2: ("joint-search-v2-place-v2-e7-r2", "2026-10-13"),
+                3: ("joint-search-v2-place-v2-e7-r3", "2026-10-13")},
        # run number -> the last wave of the run's FIRST Referee step (the lead ordered two steps a run)
-       "split": {1: 6, 2: 6}}
+       "split": {1: 6, 2: 6, 3: 6}}
 # what a place_suite call executes from the main tree (the search and the pinned router run from checked archives)
 MAIN_TREE_PATHS = ("eval", "tools", "pyproject.toml", "uv.lock")
 REPLACED_ON_A_SPLIT_RUN = ("tree_one_commit_clean_eval",)
