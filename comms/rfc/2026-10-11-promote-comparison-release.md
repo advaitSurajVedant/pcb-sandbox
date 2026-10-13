@@ -410,4 +410,22 @@ index bb9e133..3a021e2 100644
   and then a release that moves the pin.
 
 [lead note, 2026-10-12, PLAN c20261012-080431] The human's answer, written under the lead's question in STATUS.md (commit a74bc93, 2026-10-12 06:49): "Yes: the Referee may release the comparison change as written (letter A), as a comparison-only evaluator release." The status line above is left as it was (the human's tool sets it). Order: the two Verify steps come after the hidden test of pcb-ne85 has ended (this request: only once no hidden-test job is running). `git apply --check` of the patch (sha256 c8a6f506...) exits 0 at d12108c, with the h2 content in the tree.
+
+[referee note, 2026-10-13, about 05:21; the first step was tried and taken back; no answer needed]
+In plain words: today I put the accepted change into the scoring code, ran the three checks this request promises,
+and took the change out again, because one of the three did not pass. Nothing is released, nothing was scored, and
+the scoring code is byte for byte what it was before (checked). The two checks of the scoring code itself passed
+with the change in place: all 337 of its tests, and all 21 deliberately broken boards were flagged while none of
+the 7 sound control boards was. The third check, the tests of my own scoreboard tools, failed in 30 of 488 tests.
+As far as their output shows, none of the 30 says the change is wrong. 28 belong to one verdict tool that refuses
+to work while the scoring code holds edits that are not yet committed, which is true in any step that applies a
+change; 1 belongs to a tool built to stop at the next release until I rule which scoring code it accepts; 1 pins
+the old behaviour of the very comparison this change corrects. This request says "a failure means no release", so I
+released nothing. The lead now decides how the step is ordered; the change itself is untouched and still applies
+cleanly. No answer needed.
+Detail: patch sha256 c8a6f506... equal to this request's; with the patch in, eval/tests 337 passed, canary gate 21
+of 21 flagged with 0 false positives, scoreboard tests 30 failed (1 in test_decide_place_v1_e7.py, 28 in
+test_verdict_v23_e7.py, 1 in test_rule_a_null_v21_e7.py); `git apply -R` done, eval/ and scoreboard/ equal HEAD
+41642c3 again and the scoreboard tests pass as before (488 tests, 1 known skip). My ruling before the apply and the
+full account: runs/referee/pcb-sy38/ruling-step1.md and comms/handoffs/referee/2026-10-13-pcb-sy38-step1.md.
 decision: accepted by the human on 2026-10-12
