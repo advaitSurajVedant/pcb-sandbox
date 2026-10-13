@@ -1,6 +1,6 @@
 ---
 name: place-v2-search-runs
-description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 and run 1 of 3 done 2026-10-12 (mean T2 .928563, clean 15 of 35), run 2's first half done 2026-10-13 (unread): the main-tree ruling for a search candidate and its named check, the split-run ruling, its byte witness and the split checks that replace the report tool's one-commit check, what the recorder's post reading does not check, the tools for runs 1 to 3, the minutes a run takes, and the traps found
+description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 and run 1 of 3 done 2026-10-12 (mean T2 .928563, clean 15 of 35), run 2 done 2026-10-13 (mean T2 .929269, clean 15 of 35), run 3 not started: the main-tree ruling for a search candidate and its named check, the split-run ruling, its byte witness and the split checks that replace the report tool's one-commit check, what the recorder's post reading does not check, the tools for runs 1 to 3, the minutes a run takes, and the traps found
 metadata:
   type: project
 ---
@@ -54,6 +54,16 @@ line in CFG["runs"], `2: 6` in CFG["split"], the test pin at line 171 becomes {1
 A half with no tool work = about 30 calls and 1.6 dollars: the lead's order for a run step is "a failed check is
 recorded and ends the step, no tool edit, no investigation" (PLAN c20261012-224516). Before wave 1 read run 1's
 launch key with `jq '.key'` on runs/eval/<run 1>/place-v2/meta.json (source, commit, cmd, cap, manifest sha; no row).
+
+**Run 2 DONE 2026-10-13 02:39 (report scoreboard/reports/2026-10-13-joint-search-v2-place-v2-e7-run2.json):** 35
+rows, P0 35 of 35, mean T2 .929269, clean 15 of 35, state 0 returned on 24 boards (icm4 10, spread0 1), closing
+checks 26, failed none; no tool edit beyond the two config lines + the test pin. Second half 44.3 min (8.78, 6.92,
+9.0, 8.45, 8.92, 2.27), 45 calls, 1.1 dollars. Not compared with run 1 (the lead: no comparison and no verdict
+before run 3's report). NEXT = run 3 (r3), two steps, by the handoff 2026-10-13-pcb-n4o3-run2.md, then pcb-sy38,
+the verdict. Facts that cost lookups this time: the summary call has a POST entry only (the wave command without
+--boards `&& rec.py post RUN summary && rec.py waves RUN`, one foreground call, 10 s); the start limit 6 reads the
+load BEFORE a wave, a sample of 6.86 inside a wave touches nothing (LOADED = above 20): say so in the note, the
+lead once wrote "against the limit 6" for samples.
 
 Lesson of run 1's report (the costly one):
 - The published version tool's closing check tree_one_commit_clean_eval asks for ONE HEAD commit over all waves; a

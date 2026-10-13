@@ -1,3 +1,4 @@
-from pathlib import Path
-d = [p.name for p in Path("runs/jobs").iterdir() if p.is_dir() and not (p / "exit_code").exists()]
-print(len(list(Path("runs/jobs").iterdir())), "folders; live:", d)
+import os, sys
+root = "runs/jobs"
+live = [d for d in sorted(os.listdir(root)) if os.path.isdir(os.path.join(root, d)) and not os.path.exists(os.path.join(root, d, "exit_code"))]
+print("live:", live)
