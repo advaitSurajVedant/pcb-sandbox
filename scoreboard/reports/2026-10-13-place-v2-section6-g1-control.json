@@ -1,0 +1,1092 @@
+{
+ "task": "pcb-r7bm",
+ "date": "2026-10-13",
+ "kind": "section 6 under comparison release g1, read from stored rows (no run, no promote decision, no hidden-test call)",
+ "mode": "control",
+ "suite": "place-v2",
+ "suite_sha256": "de7d9abe620190cd286b9f4b40f2ee9d20c14a67a01a0c83e31b07f0448eb75b",
+ "role": "dev",
+ "can_promote": false,
+ "evaluator": "e7",
+ "scorer": "p1",
+ "comparison": {
+  "release": "g1",
+  "commit": "4507179",
+  "path": "eval/compare.py",
+  "blob": "c6d013aa1b2e756aef860695929d7569eddcc813",
+  "gate": "g1",
+  "read_by": "scoreboard/tools/decide_place_suite_g1.py",
+  "loaded_as": "_g1_compare_at_4507179"
+ },
+ "generated_by": "scoreboard/tools/decide_place_suite_g1.py",
+ "rules": {
+  "file": "scoreboard/reports/2026-10-13-place-v2-section6-g1-control.rules.json",
+  "time": "2026-10-13 09:15:12",
+  "sha256": "c86006bdfd38b20df0bd196e1d5acfb1edb02f8ea2a17242d8b5518f31991731",
+  "cfg_sha256": "6dbb4d95c6880adb68fad2e5f23ff28dde0b52b59fe794b8cb22a05185f28e76",
+  "tool_sha256": "5c5fd0b8f56d4002ec25017a2c9a75cda66f53bead2c6e913507f2ba757ee0ff"
+ },
+ "rules_text": [
+  "F1 THE COMPARISON is release g1's: the bytes of eval/compare.py at commit 4507179, read from git, their blob id checked against c6d013aa1b2e756aef860695929d7569eddcc813, loaded from a file by path under their own module name; the module's GATE must read \"g1\". A blob git does not give, another blob id or another GATE stops the tool. The words and every condition are decide()'s own.",
+  "R1 SIDES: changed, because the place-v1 tool's text names place-v1's run ids and two fixed candidates, and the sides are arguments here. Champion B = grid packing: every row of the runs named in the bar file scoreboard/baselines/grid-e7-place-v2.json, as that many seeds a board; each rows file must be the bar file's by id and sha256. A = B: the champion's rows on both sides (the control, rule C1); no candidate row is read. Carried: decide() takes per-(board, seed) rows and averages a board's seeds before anything else; condition 4 reads 'clean on every seed' for B, and A's clean share below 1 as 'not clean'.",
+  "R2 SECOND READING: changed, because a first-run reading of the control would not be A = B: none is computed.",
+  "R3 ROLE: changed, because place-v2 exists now and is the suite that decides (the accepted request comms/rfc/2026-10-11-second-placement-suite.md part (iii), letter B: place-v2 decides promotion, place-v1 guards). The role is the cfg's: place-v2 is read with the role \"dev\", and this reading's word is decide() under that role. Beside it the report gives decide() under the other role, labelled as not the suite's word. Only a suite read with the role dev can read promote; a guard's best word is INCONCLUSIVE (carried).",
+  "R4 P0 FIRST: carried. A void row (P0_ok false) must carry T0 false, T2 = 0, clean false and the flag P0, so that decide() reads it as a T0 failure with T2 0; a row that breaks this, or the flag P0 on a row whose P0 passed, stops the tool.",
+  "R5 CONDITION 5 through the adapter: carried (place_suite's meta.json has none of decide()'s six names). evaluator = the rows' evaluator; suite and suite_sha256 = the meta key's suite and manifest_sha256; budget = the pin (name, commit, eval_commit, budget_s, seed) and placer_cap_s; kicad_version = the versions in the routed rows' detail; hardware = the number of pinned CPUs and the jobs of the run (the runner stores no machine name: a gap). Runs of one side that differ among themselves in these fields stop the tool; every row must say scorer p1 and carry the pin. Added, because the sides are arguments: the evaluator must be e7, the key's suite the cfg's suite, its manifest sha256 the suite file's and the bar file's, the pin's commit the cfg's pin.",
+  "R6 REGRESSION LIST: carried in substance, changed in its words because the old text names place-v1. Neither placement suite has an earlier champion (grid packing is the first on both), so no regression list exists: decide() is called without one and condition 4 reads this suite only.",
+  "R7 WHAT COUNTS: changed, because of release g1 and because place-v2's rows are runs of their own, not composed files. The comparison is F1's, so no file of eval/ in the tree the tool runs in enters the computation but the suite file eval/suites/place-v2.json, which must have the sha256 the bar file names: the place-v1 tool's tree guard and its three amendments have no object here. The champion's runs count by the bar file's rows sha256; no candidate run is read. This is a reading, not a promote decision: scoreboard/champions.json, scoreboard/evaluated.txt, the noise files, the bars and every published report of e7's readings are not written; no hidden-test call.",
+  "C1 THE CONTROL (F6): decide() for the champion's runs against the same runs. It must show: conditions 2, 4 and 5 hold; condition 3 does not; every paired difference is 0 and no board is won or lost; the word is INCONCLUSIVE when condition 1 holds on the champion's own rows and REJECT with the reason 'failed 1_integrity_and_no_shorts' when it does not (a board that fails P0 counts as a T0 failure). Anything else: the control's report says so, the tool exits 3, and no candidate row is read. A candidate on a suite read with the role dev is read only when the cfg names a control of the same suite, bar file (by sha256) and tool (by sha256) that passed.",
+  "C2 CONDITION 1 IS READ AS IT IS (F8): the report names every board behind a failed condition 1 with each row's run, P0, T0 and T1, and gives conditions 2 to 5 with their numbers all the same. No rule is bent: a reject is the reading.",
+  "C3 g1's CONDITION 2: its clean half reads the interval over B's steady boards only. The report lists the boards left out (clean_left_out: clean in some of B's rows and not in others) and gives the interval over all boards beside it, labelled as not read by g1."
+ ],
+ "knew": [
+  "The grid's three runs on place-v2 are published (the bar file, pcb-o1sv): mean T2 .598462, clean on 3, 2 and 2 of 35 boards, and 10 boards with no grid fit in each run. A board with no fit is a P0 failure and so a T0 failure, so I expect condition 1 to fail on the champion's own rows and the control's word to be REJECT through condition 1 alone (F6 as the lead corrected it).",
+  "The clean counts differ between the grid's runs (3, 2, 2), so I expect at least one board in clean_left_out.",
+  "While building the tool I printed, from the three grid runs of place-v2, the key names of each meta.json with its pin, placer cap, number of pinned CPUs, jobs and source, and the key names of the first row of grid-place-v2-e7-aa1 (no tier value).",
+  "No candidate row was opened in this step. From earlier tasks I know the published results of placement-v4 and joint-search-v2 on place-v2 (pcb-jy5i, pcb-n4o3) and the lead's note that NavigationThing_NavigationThing reads T1 1 in each candidate run; none of it enters a control.",
+  "Before this rules step the tool read grid rows of place-v1 once, in a dry control written under runs/referee/pcb-r7bm/dry/ (not published): to see that the bar and meta checks pass on place-v1's stored files before the tool's hash is recorded."
+ ],
+ "champion": {
+  "name": "grid packing",
+  "runs": [
+   "grid-place-v2-e7-aa1",
+   "grid-place-v2-e7-aa2b",
+   "grid-place-v2-e7-aa3b"
+  ],
+  "rows": 105,
+  "bar": {
+   "file": "scoreboard/baselines/grid-e7-place-v2.json",
+   "sha256": "6d6b187ad4b1857c4f7b1d92c8ba5cdf1b0fcdb51e0fa85d2e05592d43cbe2d9"
+  },
+  "condition_5_fields": {
+   "evaluator": "e7",
+   "suite": "place-v2",
+   "suite_sha256": "de7d9abe620190cd286b9f4b40f2ee9d20c14a67a01a0c83e31b07f0448eb75b",
+   "budget": {
+    "inner_router": {
+     "name": "fr-keepout v21",
+     "commit": "f5d8428",
+     "eval_commit": "cce1b7c",
+     "budget_s": 300.0,
+     "seed": 0
+    },
+    "placer_cap_s": 300.0
+   },
+   "hardware": {
+    "pinned_cpus": 16,
+    "jobs": 4
+   },
+   "kicad_version": []
+  }
+ },
+ "candidate": null,
+ "word": "REJECT",
+ "reason": "failed 1_integrity_and_no_shorts",
+ "words_by_role": {
+  "dev": {
+   "word": "REJECT",
+   "reason": "failed 1_integrity_and_no_shorts"
+  },
+  "guard": {
+   "word": "REJECT",
+   "reason": "failed 1_integrity_and_no_shorts"
+  }
+ },
+ "conditions": {
+  "1_integrity_and_no_shorts": false,
+  "2_not_worse": true,
+  "3_improves": false,
+  "4_no_regression": true,
+  "5_same_conditions": true
+ },
+ "clean_left_out": [
+  "bypass_crossmix_bypass_crossmix"
+ ],
+ "condition_1_boards": [
+  {
+   "board": "DasBlinkinput_Das_Blinkinput",
+   "rows": 3,
+   "P0_fails_in": 3,
+   "T0_fails_in": 3,
+   "T1_above_0_in": 0,
+   "A_rows": [
+    {
+     "run": "grid-place-v2-e7-aa1",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa2b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa3b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    }
+   ]
+  },
+  {
+   "board": "ESP07-Breakout_ESP07-Breakout",
+   "rows": 3,
+   "P0_fails_in": 3,
+   "T0_fails_in": 3,
+   "T1_above_0_in": 0,
+   "A_rows": [
+    {
+     "run": "grid-place-v2-e7-aa1",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa2b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa3b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    }
+   ]
+  },
+  {
+   "board": "LED_port-status_LED_port-status",
+   "rows": 3,
+   "P0_fails_in": 3,
+   "T0_fails_in": 3,
+   "T1_above_0_in": 0,
+   "A_rows": [
+    {
+     "run": "grid-place-v2-e7-aa1",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa2b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa3b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    }
+   ]
+  },
+  {
+   "board": "LiPoSensor_lipo_sensor",
+   "rows": 3,
+   "P0_fails_in": 3,
+   "T0_fails_in": 3,
+   "T1_above_0_in": 0,
+   "A_rows": [
+    {
+     "run": "grid-place-v2-e7-aa1",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa2b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa3b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    }
+   ]
+  },
+  {
+   "board": "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+   "rows": 3,
+   "P0_fails_in": 3,
+   "T0_fails_in": 3,
+   "T1_above_0_in": 0,
+   "A_rows": [
+    {
+     "run": "grid-place-v2-e7-aa1",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa2b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa3b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    }
+   ]
+  },
+  {
+   "board": "NRC2016_z80",
+   "rows": 3,
+   "P0_fails_in": 3,
+   "T0_fails_in": 3,
+   "T1_above_0_in": 0,
+   "A_rows": [
+    {
+     "run": "grid-place-v2-e7-aa1",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa2b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa3b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    }
+   ]
+  },
+  {
+   "board": "NavigationThing_NavigationThing",
+   "rows": 3,
+   "P0_fails_in": 0,
+   "T0_fails_in": 0,
+   "T1_above_0_in": 3,
+   "A_rows": [
+    {
+     "run": "grid-place-v2-e7-aa1",
+     "P0_ok": true,
+     "T0": true,
+     "T1": 3,
+     "flags": [
+      "T1",
+      "T2",
+      "T3"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa2b",
+     "P0_ok": true,
+     "T0": true,
+     "T1": 3,
+     "flags": [
+      "T1",
+      "T2",
+      "T3"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa3b",
+     "P0_ok": true,
+     "T0": true,
+     "T1": 3,
+     "flags": [
+      "T1",
+      "T2",
+      "T3"
+     ]
+    }
+   ]
+  },
+  {
+   "board": "VariableGainAmplifier_AnalogFrontEnd",
+   "rows": 3,
+   "P0_fails_in": 0,
+   "T0_fails_in": 0,
+   "T1_above_0_in": 3,
+   "A_rows": [
+    {
+     "run": "grid-place-v2-e7-aa1",
+     "P0_ok": true,
+     "T0": true,
+     "T1": 1,
+     "flags": [
+      "T1",
+      "T2",
+      "T3"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa2b",
+     "P0_ok": true,
+     "T0": true,
+     "T1": 1,
+     "flags": [
+      "T1",
+      "T2",
+      "T3"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa3b",
+     "P0_ok": true,
+     "T0": true,
+     "T1": 1,
+     "flags": [
+      "T1",
+      "T2",
+      "T3"
+     ]
+    }
+   ]
+  },
+  {
+   "board": "WeatherSpot_Weather_station_unit",
+   "rows": 3,
+   "P0_fails_in": 3,
+   "T0_fails_in": 3,
+   "T1_above_0_in": 0,
+   "A_rows": [
+    {
+     "run": "grid-place-v2-e7-aa1",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa2b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa3b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    }
+   ]
+  },
+  {
+   "board": "avr_frs_shield_avr_frs",
+   "rows": 3,
+   "P0_fails_in": 0,
+   "T0_fails_in": 0,
+   "T1_above_0_in": 3,
+   "A_rows": [
+    {
+     "run": "grid-place-v2-e7-aa1",
+     "P0_ok": true,
+     "T0": true,
+     "T1": 4,
+     "flags": [
+      "T1",
+      "T3"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa2b",
+     "P0_ok": true,
+     "T0": true,
+     "T1": 4,
+     "flags": [
+      "T1",
+      "T3"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa3b",
+     "P0_ok": true,
+     "T0": true,
+     "T1": 4,
+     "flags": [
+      "T1",
+      "T3"
+     ]
+    }
+   ]
+  },
+  {
+   "board": "clock_cb2",
+   "rows": 3,
+   "P0_fails_in": 3,
+   "T0_fails_in": 3,
+   "T1_above_0_in": 0,
+   "A_rows": [
+    {
+     "run": "grid-place-v2-e7-aa1",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa2b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa3b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    }
+   ]
+  },
+  {
+   "board": "filament_extruder_extruder",
+   "rows": 3,
+   "P0_fails_in": 3,
+   "T0_fails_in": 3,
+   "T1_above_0_in": 0,
+   "A_rows": [
+    {
+     "run": "grid-place-v2-e7-aa1",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa2b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa3b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    }
+   ]
+  },
+  {
+   "board": "phone_rtty_interface_phone_rtty_rev_b",
+   "rows": 3,
+   "P0_fails_in": 3,
+   "T0_fails_in": 3,
+   "T1_above_0_in": 0,
+   "A_rows": [
+    {
+     "run": "grid-place-v2-e7-aa1",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa2b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    },
+    {
+     "run": "grid-place-v2-e7-aa3b",
+     "P0_ok": false,
+     "T0": false,
+     "T1": null,
+     "flags": [
+      "P0",
+      "T0"
+     ]
+    }
+   ]
+  }
+ ],
+ "condition_4_boards": [],
+ "reading": {
+  "role": "dev",
+  "word": "REJECT",
+  "reason": "failed 1_integrity_and_no_shorts",
+  "words_by_role": {
+   "dev": {
+    "word": "REJECT",
+    "reason": "failed 1_integrity_and_no_shorts"
+   },
+   "guard": {
+    "word": "REJECT",
+    "reason": "failed 1_integrity_and_no_shorts"
+   }
+  },
+  "conditions": {
+   "1_integrity_and_no_shorts": false,
+   "2_not_worse": true,
+   "3_improves": false,
+   "4_no_regression": true,
+   "5_same_conditions": true
+  },
+  "clean_left_out": [
+   "bypass_crossmix_bypass_crossmix"
+  ],
+  "gate": "g1",
+  "numbers": {
+   "1": {
+    "A_boards_with_T0_false_or_T1_not_0": [
+     "DasBlinkinput_Das_Blinkinput",
+     "ESP07-Breakout_ESP07-Breakout",
+     "LED_port-status_LED_port-status",
+     "LiPoSensor_lipo_sensor",
+     "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+     "NRC2016_z80",
+     "NavigationThing_NavigationThing",
+     "VariableGainAmplifier_AnalogFrontEnd",
+     "WeatherSpot_Weather_station_unit",
+     "avr_frs_shield_avr_frs",
+     "clock_cb2",
+     "filament_extruder_extruder",
+     "phone_rtty_interface_phone_rtty_rev_b"
+    ]
+   },
+   "2": {
+    "T2_lower_bound": 0.0,
+    "clean_steady_lower_bound": 0.0,
+    "clean_steady_boards": 34,
+    "clean_left_out": [
+     "bypass_crossmix_bypass_crossmix"
+    ],
+    "clean_all_boards_lower_bound_not_read_by_g1": 0.0,
+    "needs_at_least": -0.005
+   },
+   "3": {
+    "T2": {
+     "n": 35,
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "clean_pass": {
+     "n": 35,
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "clean_pass_steady": {
+     "n": 34,
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "T3": {
+     "n": 25,
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "dominates_t0_t3": false,
+    "wins": 0,
+    "losses": 0,
+    "ties": 35,
+    "per_tier": {}
+   },
+   "4": {
+    "B_clean_on_every_seed": [
+     "Prototyping_Workshop_Prototyping_PCB",
+     "kitspace_Potentiometer_mount_16LED"
+    ],
+    "rows_of_A_on_them": {
+     "Prototyping_Workshop_Prototyping_PCB": 3,
+     "kitspace_Potentiometer_mount_16LED": 3
+    },
+    "of_them_not_clean_for_A": []
+   },
+   "5": {
+    "mismatch": []
+   }
+  },
+  "seeds_of_A_per_board": [
+   3
+  ],
+  "seeds_of_B_per_board": [
+   3
+  ],
+  "aggregate_A": {
+   "n": 35,
+   "clean_pass_rate": 0.066667,
+   "mean_T2": 0.598462,
+   "total_T1": 8.0,
+   "T1_unmeasured": 10,
+   "T0_failures": 10,
+   "mean_T3": 4.226667,
+   "T3_unmeasured": 10,
+   "median_wl_ratio": 1.011469,
+   "total_vias": 1197.0
+  },
+  "aggregate_B": {
+   "n": 35,
+   "clean_pass_rate": 0.066667,
+   "mean_T2": 0.598462,
+   "total_T1": 8.0,
+   "T1_unmeasured": 10,
+   "T0_failures": 10,
+   "mean_T3": 4.226667,
+   "T3_unmeasured": 10,
+   "median_wl_ratio": 1.011469,
+   "total_vias": 1197.0
+  },
+  "params": {
+   "T2_TOL": 0.005,
+   "T5_REL_TOL": 0.02,
+   "RUNTIME_REL_TOL": 0.1,
+   "GATE_EPS": 0.005,
+   "N_BOOT": 10000,
+   "SEED": 0,
+   "CONF": 0.95,
+   "GATE": "g1"
+  },
+  "per_board": [
+   {
+    "board": "DasBlinkinput_Das_Blinkinput",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.0,
+    "B_T2": 0.0
+   },
+   {
+    "board": "ESP07-Breakout_ESP07-Breakout",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.0,
+    "B_T2": 0.0
+   },
+   {
+    "board": "FlashProgrammer_flash_programmer",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.768322,
+    "B_T2": 0.768322
+   },
+   {
+    "board": "LED_port-status_LED_port-status",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.0,
+    "B_T2": 0.0
+   },
+   {
+    "board": "LiPoSensor_lipo_sensor",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.0,
+    "B_T2": 0.0
+   },
+   {
+    "board": "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.0,
+    "B_T2": 0.0
+   },
+   {
+    "board": "NRC2016_z80",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.0,
+    "B_T2": 0.0
+   },
+   {
+    "board": "NavigationThing_NavigationThing",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.792593,
+    "B_T2": 0.792593
+   },
+   {
+    "board": "NiMH-Charger_NiMH_Charger",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.918519,
+    "B_T2": 0.918519
+   },
+   {
+    "board": "OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.614311,
+    "B_T2": 0.614311
+   },
+   {
+    "board": "PCB_small_halogen_replacement",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.980769,
+    "B_T2": 0.980769
+   },
+   {
+    "board": "Photodiode_dethead",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 1.0,
+    "B_T2": 1.0
+   },
+   {
+    "board": "Prototyping_Workshop_Prototyping_PCB",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 1.0,
+    "B_clean": 1.0,
+    "A_T2": 1.0,
+    "B_T2": 1.0
+   },
+   {
+    "board": "S4A-Mini-board_s4a-mini-board",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.980769,
+    "B_T2": 0.980769
+   },
+   {
+    "board": "TMC261-stepstick_TMC261-stepstick-v1.1",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.644628,
+    "B_T2": 0.644628
+   },
+   {
+    "board": "ThinkerShield_ThinkerShield",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.742222,
+    "B_T2": 0.742222
+   },
+   {
+    "board": "VariableGainAmplifier_AnalogFrontEnd",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.693694,
+    "B_T2": 0.693694
+   },
+   {
+    "board": "WeatherSpot_Weather_station_unit",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.0,
+    "B_T2": 0.0
+   },
+   {
+    "board": "avr_frs_shield_avr_frs",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 1.0,
+    "B_T2": 1.0
+   },
+   {
+    "board": "bee-light-measurement-matrix_bee-light-measurement-matrix",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.945455,
+    "B_T2": 0.945455
+   },
+   {
+    "board": "bobc_matrix_clock",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.410811,
+    "B_T2": 0.410811
+   },
+   {
+    "board": "bypass_crossmix_bypass_crossmix",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.333333,
+    "B_clean": 0.333333,
+    "A_T2": 0.994536,
+    "B_T2": 0.994536
+   },
+   {
+    "board": "clock_cb2",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.0,
+    "B_T2": 0.0
+   },
+   {
+    "board": "fan_controller_fan_controller",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.991304,
+    "B_T2": 0.991304
+   },
+   {
+    "board": "filament_extruder_extruder",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.0,
+    "B_T2": 0.0
+   },
+   {
+    "board": "iCE40-IO_ICE40-IO_Rev_A",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.907407,
+    "B_T2": 0.907407
+   },
+   {
+    "board": "kitspace_120-channel-test-board",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.427041,
+    "B_T2": 0.427041
+   },
+   {
+    "board": "kitspace_Driverino-Shield",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.959064,
+    "B_T2": 0.959064
+   },
+   {
+    "board": "kitspace_Potentiometer_mount_16LED",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 1.0,
+    "B_clean": 1.0,
+    "A_T2": 1.0,
+    "B_T2": 1.0
+   },
+   {
+    "board": "kitspace_USB-C-Screen-Adapter-LDR6023SS",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.91791,
+    "B_T2": 0.91791
+   },
+   {
+    "board": "newer-motor-controllers_stm32f407riser",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.664251,
+    "B_T2": 0.664251
+   },
+   {
+    "board": "phone_rtty_interface_phone_rtty_rev_b",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.0,
+    "B_T2": 0.0
+   },
+   {
+    "board": "rgb-strip-controller__autosave-rgb-strip",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.675214,
+    "B_T2": 0.675214
+   },
+   {
+    "board": "shutter_Shutter_V4",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.931034,
+    "B_T2": 0.931034
+   },
+   {
+    "board": "wavegen_wavegen-alt",
+    "result": "tie",
+    "tier": null,
+    "A_clean": 0.0,
+    "B_clean": 0.0,
+    "A_T2": 0.986301,
+    "B_T2": 0.986301
+   }
+  ]
+ },
+ "control": {
+  "ok": true,
+  "condition_1_holds_on_the_champion's_own_rows": false,
+  "expected_word": "REJECT",
+  "through_condition_1_alone": true,
+  "why_not": []
+ },
+ "limits": [
+  "The rows are stored rows; nothing was routed or placed for this reading.",
+  "Hardware in condition 5 is the pinned CPU count and the jobs only; load at run time is not compared.",
+  "Seeds a board: A [3], B [3]; condition 4 holds A to 'clean in every row it has' on the champion's always-clean boards.",
+  "decide() sees a P0 failure only as the void row's T0 failure (P0 is no column of its own)."
+ ],
+ "not_written": "scoreboard/champions.json, scoreboard/evaluated.txt, the noise files, the bars and every published report of e7's readings are not written; no hidden-test call"
+}
