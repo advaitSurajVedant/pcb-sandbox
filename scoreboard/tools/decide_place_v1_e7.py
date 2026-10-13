@@ -9,6 +9,9 @@ names a placement suite's role: both come from the adapter below (rules R3 and R
 RULES (below) were fixed before any row was read for a decision: `rules` writes their hash, and the tool reads no row
 until that file exists with the same hash.
 
+Since pcb-sy38 step 0 (2026-10-13) the comparison is e7's own, read from git at fdd5eef and never from the eval/ of
+the tree the tool runs in: R7_AMENDMENT_2 below, with its own hash file (step `amend2`; the ruling is
+runs/referee/pcb-sy38/ruling-r7.md). The tree guard is as it was.
 Rule R7 (which tree counts) has an amendment since release h2 (pcb-vb42, 2026-10-12): R7_AMENDMENT below, with its
 own hash file; R7's text and the rules hash are unchanged. The published report is the record of the tree it was
 built in: `--check` says whether a fresh build equals it but for the tree block.
@@ -65,6 +68,23 @@ R7_AMENDMENT = (
     "a check R7 only inferred from the names: both loaded files must have fdd5eef's blob ids in the tree the tool "
     "runs in. A blob id git does not give counts as wrong. R7's text, R1 to R6 and every word and number of the "
     "reading are untouched: the report must come out the same but for its tree block.")
+# Second amendment of rule R7 (pcb-sy38 step 0, 2026-10-13; ruling runs/referee/pcb-sy38/ruling-r7.md, older than this
+# edit). R7's text, its hash and the first amendment stay byte for byte; this one has its own hash in AMEND2_FILE.
+AMEND2_FILE = "runs/referee/place-v1-section6/amendment2-r7.json"
+R7_AMENDMENT_2 = (
+    "R7 AMENDMENT 2 (pcb-sy38 step 0, 2026-10-13; the Referee's ruling runs/referee/pcb-sy38/ruling-r7.md, its "
+    "content pre-ruled by the lead at PLAN c20261013-053427; made with no row read anew). The published place-v1 "
+    "section-6 reading is the record of e7's comparison and is not read again under a later release of "
+    "eval/compare.py (the accepted request comms/rfc/2026-10-11-promote-comparison-release.md, Verify 3: nothing "
+    "scored or published again). So this tool no longer imports eval.compare from the tree it runs in: it reads "
+    "eval/compare.py at e7's release commit fdd5eef from git (git show), checks that the bytes have the blob id "
+    "862a345975ba8ca01c37fc1f9381cca435272440, and loads them from a file by path (scoreboard/tools/e7_compare.py; "
+    "the file imports the standard library only). A blob git does not give, or bytes with another blob id, stop the "
+    "tool. Reading place-v1 under a later comparison is a separate task the lead orders, with its own tool and "
+    "report. R7's text, its hash, the first amendment, R1 to R6 and every word and number of the reading are "
+    "untouched: the report must come out the same but for its tree block, which now also names the comparison's "
+    "source. The tree guard (R7's list and the first amendment's checks) is not changed by this amendment: the "
+    "record step of a release that edits eval/ still has to amend it before the tool runs in that tree.")
 HEX = re.compile(r"^[0-9a-f]{40}$")
 PIN_KEYS = ("name", "commit", "eval_commit", "budget_s", "seed")
 RULES = [
@@ -191,6 +211,30 @@ def tree_check(problems: list, root: Path = ROOT) -> dict:
     return d
 
 
+def amendment2_sha() -> str:
+    return sha(R7_AMENDMENT_2.encode())
+
+
+def comparison(problems: list, root: Path = ROOT):
+    """R7 amendment 2: e7's comparison from fdd5eef's blob, read from git, whatever the tree's eval/ holds. The
+    amendment carries every reading, so its text must be the fixed one (root = where its hash file lies)."""
+    af = root / AMEND2_FILE
+    fixed = json.loads(af.read_text()) if af.exists() else {}
+    if fixed.get("sha256") != amendment2_sha():
+        problems.append(f"the R7 amendment 2 is not fixed: run `{ME} amend2` first")
+    src = tool("e7_compare")
+    if src.BLOB not in R7_AMENDMENT_2 or src.RELEASE_COMMIT != RELEASE_COMMIT:
+        problems.append("scoreboard/tools/e7_compare.py does not pin the blob the R7 amendment 2 names")
+        return None, {}
+    try:
+        mod = src.load(ROOT)
+    except RuntimeError as e:
+        problems.append(f"e7's comparison cannot be taken from {RELEASE_COMMIT}: {e}")
+        return None, {}
+    return mod, {"from": f"{src.RELEASE_COMMIT}:{src.PATH}", "blob": src.BLOB, "read_by": "scoreboard/tools/e7_compare.py",
+                 "r7_amendment_2": {"sha256": amendment2_sha(), "written": fixed.get("written"), "file": AMEND2_FILE}}
+
+
 def load_run(run: str, root: Path = ROOT):
     d = root / "runs/eval" / run / SUITE
     raw = (d / "rows.jsonl").read_bytes()
@@ -291,9 +335,9 @@ def build(root: Path = ROOT):
     if fixed.get("sha256") != rules_sha():
         return None, [f"the rules are not fixed: run `{ME} rules` first (no row is read before that)"]
     tree = tree_check(problems, root)
-    if str(root) not in sys.path:
-        sys.path.insert(0, str(root))
-    from eval import compare
+    compare, tree["comparison"] = comparison(problems, root)  # R7 amendment 2: e7's from git, never the tree's
+    if compare is None:
+        return None, problems
 
     every = CHAMPION["runs"] + [r for c in CANDIDATES.values() for r in c["runs"]]
     try:
@@ -419,6 +463,17 @@ def main(argv: list) -> int:
         p.write_text(json.dumps({"sha256": rules_sha(), "written": time.strftime("%Y-%m-%d %H:%M:%S"),
                                  "rules": RULES}, indent=1) + "\n")
         print(json.dumps({"rules": "written", "sha256": rules_sha()[:16], "file": RULES_FILE}))
+        return 0
+    if argv[:1] == ["amend2"]:  # the hash of the R7 amendment 2 (pcb-sy38), written once; reads no row
+        p = ROOT / AMEND2_FILE
+        if p.exists():
+            same = json.loads(p.read_text()).get("sha256") == amendment2_sha()
+            print(json.dumps({"amendment_2": "already written", "same_text": same}))
+            return 0 if same else 2
+        p.write_text(json.dumps({"sha256": amendment2_sha(), "written": time.strftime("%Y-%m-%d %H:%M:%S"),
+                                 "amends": "R7", "rules_sha256": rules_sha(), "first_amendment_sha256": amendment_sha(),
+                                 "text": R7_AMENDMENT_2}, indent=1) + "\n")
+        print(json.dumps({"amendment_2": "written", "sha256": amendment2_sha()[:16], "file": AMEND2_FILE}))
         return 0
     if argv[:1] == ["amend"]:  # the R7 amendment's hash, written once; reads no row
         p = ROOT / AMEND_FILE
