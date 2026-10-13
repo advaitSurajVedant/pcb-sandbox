@@ -38,11 +38,14 @@ E7 = {
     "dev-v2": {
         "fr-keepout v21": [("baseline", "scoreboard/baselines/fr-keepout-v21-e7-dev-v2.json")],
         "fr-keepout v22": [("summary", "runs/eval/fr-keepout@v22-e7-c1/dev-v2/summary.json")],
+        "fr-keepout v23": [("summary", "runs/eval/fr-keepout@v23-e7/dev-v2/summary.json"),
+                           ("summary", "runs/eval/fr-keepout@v23-e7-rr/dev-v2/summary.json")],
         "freerouting 2.4.1": [("baseline", "scoreboard/baselines/freerouting-2.4.1-e7-dev-v2.json")],
     },
     "dev-v1": {
         "fr-keepout v21": [("baseline", "scoreboard/baselines/fr-keepout-v21-e7-dev-v1.json")],
         "fr-keepout v22": [("summary", "runs/eval/fr-keepout@v22-e7-c1/dev/summary.json")],
+        "fr-keepout v23": [("summary", "runs/eval/fr-keepout@v23-e7/dev/summary.json")],
         "freerouting 2.4.1": [("baseline", "scoreboard/baselines/freerouting-2.4.1-e7-dev-v1.json")],
     },
     "place-v1": {
@@ -56,6 +59,7 @@ E7 = {
         "grid packing": [("place", f"runs/eval/{r}/place-v2/") for r in
                          ("grid-place-v2-e7-aa1", "grid-place-v2-e7-aa2b", "grid-place-v2-e7-aa3b")],
         "placement-v4": [("place", f"runs/eval/placement-v4-place-v2-e7-r{i}/place-v2/") for i in (1, 2, 3)],
+        "joint-search-v2 (run 1, one run, no verdict)": [("place", "runs/eval/joint-search-v2-place-v2-e7-r1/place-v2/")],
     },
 }
 # extra stated figures (Referee reports) per run folder: file, field names
