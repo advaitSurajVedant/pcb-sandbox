@@ -28,5 +28,12 @@ PLAN c20261013-024959: nothing scored, no answer to the width question, builder 
    ("Contains simple_expansion"): write a script with Write, run it with python3. Budget of a $4 PLAN: about $2.2
    with one new spec; never read STATUS.md whole (66 KB), use st.py for line lengths and next.py for the rewrite
    (both in runs/lead/plan-024959/, reusable: change the header assert and new_next.txt).
+5. The PLAN minutes after that REVIEW, still nothing changed (c20261013-035332, about $1.3, no new spec): the whole
+   check of a carried builder step that lies between the halves of a scored run = rerun dry.py + compare the spec's
+   DONE WHEN writes (tests/, registry/runs/ run card) with `git show --stat` of the builder step that last lay between
+   two halves and passed (pcb-7a12, 04a6bcd), not with my memory of the Referee's check. Raise it to P0 with a note
+   that says "the description stands". A release step ordered before a verdict: reread its WHEN on the bead before
+   carrying the order; the Referee's task stays in progress, so only a lead note sends it to another bead.
+   next.py in runs/lead/plan-035332/ adds {CARRYSUB:prefix|||old|||new} for a carried line that says "at this PLAN".
 
 Related: [[plan-human-question-after-screen-pass-board-level-size]], [[plan-nothing-changed-builder-routes-before-launch]]

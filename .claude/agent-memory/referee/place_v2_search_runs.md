@@ -1,6 +1,6 @@
 ---
 name: place-v2-search-runs
-description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 and run 1 of 3 done 2026-10-12 (mean T2 .928563, clean 15 of 35), run 2 done 2026-10-13 (mean T2 .929269, clean 15 of 35), run 3's first half done 2026-10-13 03:43 (no score read): the main-tree ruling for a search candidate and its named check, the split-run ruling, its byte witness and the split checks that replace the report tool's one-commit check, what the recorder's post reading does not check, the tools for runs 1 to 3, the minutes a run takes, and the traps found
+description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 and run 1 of 3 done 2026-10-12 (mean T2 .928563, clean 15 of 35), run 2 done 2026-10-13 (mean T2 .929269, clean 15 of 35), run 3 done 2026-10-13 04:46 (mean T2 .928213, clean 16 of 35; the three runs exist, not compared; pcb-sy38 comes before the verdict): the main-tree ruling for a search candidate and its named check, the split-run ruling, its byte witness and the split checks that replace the report tool's one-commit check, what the recorder's post reading does not check, the tools for runs 1 to 3, the minutes a run takes, and the traps found
 metadata:
   type: project
 ---
@@ -73,6 +73,19 @@ the record's field names for jq, so no lookup is needed), then pcb-sy38 and the 
 jq call reads all 7 before-wave readings as `unique` over the named fields (2 distinct = the check's start_below
 is null), one the 6 post readings, one `jq -s` the full.jsonl: copy that from this step instead of reading keys
 first. A `cd <repo> && ...` call moves the session's working directory (use absolute paths after it).
+
+**Run 3 DONE 2026-10-13 04:46 (report scoreboard/reports/2026-10-13-joint-search-v2-place-v2-e7-run3.json):** 35
+rows, P0 35 of 35, mean T2 .928213, clean 16 of 35, state 0 returned on 25 boards (icm4 10), closing checks 26,
+failed none; no tool edit beyond the two config lines + the test pin. Second half 43.5 min (8.8, 6.93, 9.03, 7.57,
+8.9, 2.25), 36 calls, 1.4 dollars. THE THREE RUNS EXIST, not compared. NEXT = pcb-sy38 (release g1, TWO steps:
+content, then record with the tree rules amended) BEFORE the verdict step, then the verdict with the frozen tool
+(gain_place_suite_e7.py: cfg, rules, run --check, run), by the handoff 2026-10-13-pcb-n4o3-run3.md. pcb-n4o3 stays
+my in-progress task, so the start-of-step query returns it first: claim pcb-sy38 instead (see [[bd-claim-vs-plan]]).
+The record checks that worked in three jq calls (copy them from this step's transcript shape): pre readings
+`[.checks | to_entries[] | select(.key | startswith("pre-")) | .value | {named fields}] | unique` (2 distinct = the
+two steps' heads); post readings as one `any` over the named bad conditions + rows_total/rows_distinct per key;
+`jq -s` over full.jsonl with `unique` (labels in .label). The report's facts for the note come from one jq on
+`del(.rows)` (wall, load, search, split_run without checks).
 
 Lesson of run 1's report (the costly one):
 - The published version tool's closing check tree_one_commit_clean_eval asks for ONE HEAD commit over all waves; a
