@@ -38,6 +38,18 @@ open until rows exist becomes a change "after a row"; three of ten points could 
   - A point that comes from a loose sentence of my own PLAN note: say so, and let the earlier accepted text decide.
   - With a `--cfg` mode offered by the Referee, a subprocess-free importlib call of main twice (rules, verdict) per
     case runs 24 cases in seconds beside a live job.
+- Third use (REVIEW c20261012-214333, pcb-9hh6, gain_place_suite_e7.py, 21 points, none overruled, about $1.9 of 4):
+  - A tool with `--root` and `--out`: make each case's root by COPYING real published run folders (rows, meta, tree
+    record) and run reports, mutate rows by a small function, and rebuild the report's lines and 3 scalars with my
+    own code. Real shapes for free; 19 cases in one script (runs/lead/review-220838/look.py is the template).
+  - Give every case two expectations: a hand-written word AND an independent recount function of program.md's rules.
+    Where they differ, read the recount's reason before blaming the tool: with a REAL side, the side's own clean-flip
+    boards count as "lost" on an identical copy, so rule 2 cannot hold unless the candidate is clean 3 of 3 on them.
+    That miss of mine became the witness for the one point that could flip a word.
+  - A stop case has no recount word: mark it so in the harness, or it shows as a false mismatch.
+  - Rule "not decided" and every label against the PLAN's put-up rule now (acts as no; label only), so no choice is
+    left for after the rows.
+  - Run `date` before writing a time into STATUS: I was 9 minutes ahead of the clock by feel.
 - Bash here refuses: `cd X; cat relative`, a heredoc inside a compound command, `$VAR` expansion, `head; awk`
   chains. Use Read / Write, absolute paths, and `rg -n -o "^.{0,200}" FILE | sed -n 'A,Bp'` for long-line files.
 - A find filter that excludes the live job by name must match the eval folder's `@` form (fr-keepout@v23-e7).

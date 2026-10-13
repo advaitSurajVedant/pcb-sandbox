@@ -1,6 +1,6 @@
 title: Board-level graphs in the dashboard's results card, in place of the router versions chart (ready patch)
 author: builder
-status: open
+status: accepted
 task: pcb-5mdl (cycle 20261012-163527-c1)
 needs: the human (apply a patch to the dashboard file, which only you can edit). Answer Q1, Q2, Q3.
 
@@ -173,3 +173,4 @@ Checked by the lead on HEAD 70c4744 (runs/lead/review-163527/look3.py and direct
 - The dashboard sets no X-Frame-Options and no Content-Security-Policy header (only nosniff and no-referrer, lines 16182 to 16183), so a frame on the same address is not refused by a header; the page has one inline script and loads nothing from outside.
 - Not checked by anyone: the card in a browser; T6 (served over a socket).
 My pick: Q1 yes, Q2 frame, Q3 yes (the request's own defaults). The question stands in STATUS.md under Risks.
+decision: accepted by the human on 2026-10-12
