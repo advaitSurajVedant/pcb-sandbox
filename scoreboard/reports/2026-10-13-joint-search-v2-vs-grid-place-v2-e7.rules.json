@@ -1,0 +1,11 @@
+{
+ "task": "pcb-n4o3",
+ "tool": "scoreboard/tools/gain_place_suite_e7.py",
+ "tool_sha256": "6d139b0432475941d9fd587532812b32b29b11bee53906e60f2b98f9fa65d23e",
+ "cfg": "scoreboard/reports/2026-10-13-joint-search-v2-vs-grid-place-v2-e7.cfg.json",
+ "cfg_sha256": "2d4576057d185b71dad73895bc4a27941668c4b2ed9efb6aff9c0e6951867373",
+ "file": "scoreboard/reports/2026-10-13-joint-search-v2-vs-grid-place-v2-e7.md",
+ "what": "the head of the .md up to and including the marker line",
+ "time": "2026-10-13 08:18:20",
+ "sha256": "51fe3ecdf09b83b5006a5d32a760dc3c1a4b790ddcef98cbc109480e98ae1184"
+}

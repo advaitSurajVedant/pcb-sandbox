@@ -1,0 +1,31 @@
+{
+ "run_id": "2026-10-13-builder-uqzd-01",
+ "role": "builder",
+ "task": "pcb-uqzd",
+ "hypothesis": "the T1 board of the search runs on place-v2 is placement-v4's pad-on-netless-copper contact, and one default-off switch outside router/place/ passes --copper-contact to the search",
+ "commit": "0d241d0",
+ "config": {
+  "measure": "stored files only, no routing, no DRC"
+ },
+ "dataset": "place-v2 reports and stored boards (runs/eval/*)",
+ "seeds": [],
+ "budget": {
+  "wall_s": 0,
+  "gpu_h": 0
+ },
+ "used": {
+  "wall_s": 60,
+  "gpu_h": 0
+ },
+ "outputs": [
+  "runs/builder/pcb-uqzd/table.json",
+  "scripts/uqzd_f.py",
+  "scripts/uqzd_g.py"
+ ],
+ "informational_metrics": {
+  "word": "INHERITED-ONE-SWITCH",
+  "T1_board": "NavigationThing_NavigationThing",
+  "placement_differ_footprints": 0
+ },
+ "status": "done"
+}
