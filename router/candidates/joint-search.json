@@ -10,15 +10,16 @@
   "{fixed}",
   "{output}",
   "--budget-s",
-  "{budget_s}"
+  "{budget_s}",
+  "--copper-contact"
  ],
  "seeds": [
   0
  ],
  "cwd": ".",
- "deterministic": "v2: state 0 is the pinned router's result (deterministic when Freerouting finishes before its job_timeout); the pick depends on routers finishing inside 275 s. v1: no: state 0 is the frozen fr-keepout v21 (deterministic when Freerouting finishes before its job_timeout); moves are time-capped",
- "note": "v2 (pcb-bq5): place search by routed value. Per board: the registered placer at placement-v4's setting (state 0) and + --ic-margin 4 (icm4) are routed at the same time by the pin (fr-keepout v21, f5d8428, 300 s, seed 0); state 0 is returned unless another value (shorts, unconnected, DRC) is strictly better; spread0 and spread3 are tried only if neither is complete; routers stop at 275 s. Registered code: C = 4caa5f9 (router/search, router/place). Builder informational, 34 boards of place-v1 at 4 boards at a time (jobs 4), load 2-14: G1 yes (P0 34/34, no track or via); G2 yes (longest 263.4 s motor, 230.2 74Logic, 212.1 Biscay, 186.3 cat-trainer, 179.6 1-Wire; no router killed); G3 yes (no returned value worse than state 0); G4 yes (7 boards changed: E202VAR spread0, RX5808 icm4, a123 icm4, cat-trainer spread0, kitspace_aquarius icm4, motor icm4, rgb-led spread3; scorer T0 true, T1 0, T2 1.0 on all 7, none below v4's lowest); G5 changed 7, T2 above v4 mean on 5, clean new on 4 (a123, cat-trainer, kitspace_aquarius, rgb-led), clean lost 0; G6 yes (scorer form run builder-js2-form: both placer ok, P0 ok, walls 108.6 s and 32.9 s, PWRmeter sha256 = placement-v4's). Table runs/builder/joint-search-v2-reg/table.tsv. The Referee scores it on place-v1 under p1. v1 (kept; command_v1): v1 (pcb-aji): state 0 = frozen fr-keepout v21 (f5d8428) in a subprocess; rip-up sets (unconnected nets, then those plus one crossing net) + route move = fr_keepout.reroute.reroute(rounds=1); value (shorts, unconnected after prune replay, DRC errors); a state is kept only if better, shorts 0 and integrity ok; returns the best kept state; no place moves. Registered on the rule of pcb-aji: 9 boards at budget 300 s, informational table runs/builder/joint-search-v1/table.tsv.",
- "version": 2,
+ "deterministic": "v3 as v2 (the placer with the switch is deterministic; pick depends on routers finishing inside 275 s). v2: state 0 is the pinned router's result (deterministic when Freerouting finishes before its job_timeout); the pick depends on routers finishing inside 275 s. v1: no: state 0 is the frozen fr-keepout v21 (deterministic when Freerouting finishes before its job_timeout); moves are time-capped",
+ "note": "v3 (pcb-omt0): v2's command plus --copper-contact (default off in router/search/place_search.py): the switch of placement-v6 goes onto the placer command of EVERY state (state 0, icm4, spread0, spread3); nothing else changes (trials, order, 275 s stop, pick rule); command_v2 kept. Builder informational. T1 placement table, no routing, 69 boards x 4 states, placer at the search's settings with and without the switch: P0 ok on every switched board (276 of 276), no placer failure; CHANGED-BOARDS place-v2 = 4 (NavigationThing_NavigationThing: all 4 states; VariableGainAmplifier_AnalogFrontEnd: spread3; avr_frs_shield_avr_frs: icm4, spread3; clock_cb2: v4-spread2, spread0), place-v1 = none. T2 routed control (search by command, budget 300 s, then eval.e2e): NavigationThing returned icm4, P0 ok, T0 true, T1 0 (v2: 1 in 3 of 3), T2 .9889 (v2 .9556), T3 0 (v2 6); VariableGainAmplifier icm4, T1 0, T2 .9550 (v2 .9550/.9459/.9369; load1 12.5, LOADED); avr_frs_shield state 0, T2 1.0, clean (as v2); clock_cb2 state 0, T1 0, T2 1.0 clean (v2 .9912, T3 15). Word REGISTERED. One run per board: not a score. Not measured: any board outside the 4 changed ones is not routed (their placements are byte-identical in every state, so the search's choices there equal v2's, apart from timing); no hidden test; no Referee result. Tables: runs/builder/joint-search-v3-reg/. v2 (pcb-bq5): place search by routed value. Per board: the registered placer at placement-v4's setting (state 0) and + --ic-margin 4 (icm4) are routed at the same time by the pin (fr-keepout v21, f5d8428, 300 s, seed 0); state 0 is returned unless another value (shorts, unconnected, DRC) is strictly better; spread0 and spread3 are tried only if neither is complete; routers stop at 275 s. Registered code: C = 4caa5f9 (router/search, router/place). Builder informational, 34 boards of place-v1 at 4 boards at a time (jobs 4), load 2-14: G1 yes (P0 34/34, no track or via); G2 yes (longest 263.4 s motor, 230.2 74Logic, 212.1 Biscay, 186.3 cat-trainer, 179.6 1-Wire; no router killed); G3 yes (no returned value worse than state 0); G4 yes (7 boards changed: E202VAR spread0, RX5808 icm4, a123 icm4, cat-trainer spread0, kitspace_aquarius icm4, motor icm4, rgb-led spread3; scorer T0 true, T1 0, T2 1.0 on all 7, none below v4's lowest); G5 changed 7, T2 above v4 mean on 5, clean new on 4 (a123, cat-trainer, kitspace_aquarius, rgb-led), clean lost 0; G6 yes (scorer form run builder-js2-form: both placer ok, P0 ok, walls 108.6 s and 32.9 s, PWRmeter sha256 = placement-v4's). Table runs/builder/joint-search-v2-reg/table.tsv. The Referee scores it on place-v1 under p1. v1 (kept; command_v1): v1 (pcb-aji): state 0 = frozen fr-keepout v21 (f5d8428) in a subprocess; rip-up sets (unconnected nets, then those plus one crossing net) + route move = fr_keepout.reroute.reroute(rounds=1); value (shorts, unconnected after prune replay, DRC errors); a state is kept only if better, shorts 0 and integrity ok; returns the best kept state; no place moves. Registered on the rule of pcb-aji: 9 boards at budget 300 s, informational table runs/builder/joint-search-v1/table.tsv.",
+ "version": 3,
  "command_v1": [
   "uv",
   "run",
@@ -29,5 +30,17 @@
   "{output}",
   "{budget_s}",
   "{seed}"
+ ],
+ "command_v2": [
+  "uv",
+  "run",
+  "python",
+  "-m",
+  "router.search.place_search",
+  "{input}",
+  "{fixed}",
+  "{output}",
+  "--budget-s",
+  "{budget_s}"
  ]
 }

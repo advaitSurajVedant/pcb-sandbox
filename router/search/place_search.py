@@ -128,7 +128,7 @@ def _complete(v) -> bool:
 
 
 def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn=None, place_fn=None,
-           pair: bool = True, p0_fn=None) -> dict:
+           pair: bool = True, p0_fn=None, copper_contact: bool = False) -> dict:
     """State 0 and trial icm4: placed first, then (pair) routed at the same time, each killed at the time left.
     State 0 complete -> state 0 is returned and nothing else starts. Else the better value wins, a tie returns state 0,
     a killed or failed routing has no value. If neither is complete and time is left, spread0 and spread3 follow one
@@ -142,17 +142,18 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
     end = t0 + budget_s - MARGIN_S
     place = place_fn or place_with
     p0 = p0_fn or (lambda p: p0_ok(inp, p, fixed))
+    cc = ("--copper-contact",) if copper_contact else ()   # v3: the placer switch, on every state's command
 
     def limit() -> float:   # kill limit of a placer call: min(300, seconds left until end), at least 1 s
         return max(1.0, min(PLACER_BUDGET_S, end - time.monotonic()))
 
     def rel() -> float:
         return round(time.monotonic() - t0, 1)
-    log = {"router": "joint-search", "version": 2, "mode": "place", "pair": bool(pair), "budget_s": budget_s,
-           "trials": []}
+    log = {"router": "joint-search", "version": 3 if copper_contact else 2, "mode": "place", "pair": bool(pair),
+           "copper_contact": bool(copper_contact), "budget_s": budget_s, "trials": []}
     s0 = wd / "s0" / "placed.kicad_pcb"
     s0.parent.mkdir()
-    if not place(inp, fixed, s0, STATE0[1], wd / "s0" / "placer.log", limit(), ()):
+    if not place(inp, fixed, s0, STATE0[1], wd / "s0" / "placer.log", limit(), cc):
         log["error"] = "state 0 failed"
         print(json.dumps(log))
         sys.exit(3)
@@ -172,7 +173,7 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
         if time.monotonic() > end:
             e["status"] = "no time to place"
             return False
-        if not place(inp, fixed, p, sp, d / "placer.log", limit(), extra):
+        if not place(inp, fixed, p, sp, d / "placer.log", limit(), (*extra, *cc)):
             e["status"] = "placer failed"
             return False
         h = sha(p)
@@ -263,9 +264,11 @@ def main(argv=None) -> int:
     ap.add_argument("out")
     ap.add_argument("--budget-s", type=float, default=300.0)
     ap.add_argument("--work", default=None)
+    ap.add_argument("--copper-contact", action="store_true",
+                    help="v3: every state's placer command carries --copper-contact (default off = v2)")
     ap.add_argument("--pair", type=int, default=1, help="1: state 0 and icm4 routed at the same time; 0: one by one")
     a = ap.parse_args(argv)
-    log = search(a.input, a.fixed, a.out, a.budget_s, a.work, pair=bool(a.pair))
+    log = search(a.input, a.fixed, a.out, a.budget_s, a.work, pair=bool(a.pair), copper_contact=a.copper_contact)
     print(json.dumps(log))
     return 0
 

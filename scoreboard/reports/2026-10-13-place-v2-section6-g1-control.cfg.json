@@ -1,0 +1,20 @@
+{
+ "task": "pcb-r7bm",
+ "date": "2026-10-13",
+ "mode": "control",
+ "suite": "place-v2",
+ "suite_sha256": "de7d9abe620190cd286b9f4b40f2ee9d20c14a67a01a0c83e31b07f0448eb75b",
+ "role": "dev",
+ "champion": "grid packing",
+ "bar": "scoreboard/baselines/grid-e7-place-v2.json",
+ "pin": "f5d8428",
+ "stem": "scoreboard/reports/2026-10-13-place-v2-section6-g1-control",
+ "rules_file": "scoreboard/reports/2026-10-13-place-v2-section6-g1-control.rules.json",
+ "knew": [
+  "The grid's three runs on place-v2 are published (the bar file, pcb-o1sv): mean T2 .598462, clean on 3, 2 and 2 of 35 boards, and 10 boards with no grid fit in each run. A board with no fit is a P0 failure and so a T0 failure, so I expect condition 1 to fail on the champion's own rows and the control's word to be REJECT through condition 1 alone (F6 as the lead corrected it).",
+  "The clean counts differ between the grid's runs (3, 2, 2), so I expect at least one board in clean_left_out.",
+  "While building the tool I printed, from the three grid runs of place-v2, the key names of each meta.json with its pin, placer cap, number of pinned CPUs, jobs and source, and the key names of the first row of grid-place-v2-e7-aa1 (no tier value).",
+  "No candidate row was opened in this step. From earlier tasks I know the published results of placement-v4 and joint-search-v2 on place-v2 (pcb-jy5i, pcb-n4o3) and the lead's note that NavigationThing_NavigationThing reads T1 1 in each candidate run; none of it enters a control.",
+  "Before this rules step the tool read grid rows of place-v1 once, in a dry control written under runs/referee/pcb-r7bm/dry/ (not published): to see that the bar and meta checks pass on place-v1's stored files before the tool's hash is recorded."
+ ]
+}

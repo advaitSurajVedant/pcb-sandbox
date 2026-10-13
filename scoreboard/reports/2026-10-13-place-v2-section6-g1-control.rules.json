@@ -1,0 +1,11 @@
+{
+ "task": "pcb-r7bm",
+ "tool": "scoreboard/tools/decide_place_suite_g1.py",
+ "tool_sha256": "5c5fd0b8f56d4002ec25017a2c9a75cda66f53bead2c6e913507f2ba757ee0ff",
+ "cfg": "scoreboard/reports/2026-10-13-place-v2-section6-g1-control.cfg.json",
+ "cfg_sha256": "6dbb4d95c6880adb68fad2e5f23ff28dde0b52b59fe794b8cb22a05185f28e76",
+ "file": "scoreboard/reports/2026-10-13-place-v2-section6-g1-control.md",
+ "what": "the head of the .md up to and including the marker line",
+ "time": "2026-10-13 09:15:12",
+ "sha256": "c86006bdfd38b20df0bd196e1d5acfb1edb02f8ea2a17242d8b5518f31991731"
+}
