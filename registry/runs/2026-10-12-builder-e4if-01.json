@@ -1,0 +1,8 @@
+{"run_id": "2026-10-12-builder-e4if-01", "role": "builder", "task": "pcb-e4if",
+ "hypothesis": "routing the returned board for 540 s instead of 300 s raises mean T2 on place-v2 by >= .010 through the 6 time-bound boards",
+ "commit": "uncommitted at run time (driver commits the step)", "config": {"router": "fr_keepout v21 pin command, seed 0, no flag, budget 540 (control 300)"},
+ "dataset": "6 place-v2 boards from runs/eval/joint-search-v2-place-v2-e7-r1", "seeds": [0],
+ "budget": {"wall_s": 2400, "gpu_h": 0}, "used": {"wall_s": 1800, "gpu_h": 0},
+ "outputs": ["runs/builder/pv2-split-600/README.md", "runs/builder/pv2-split-600/table.tsv", "runs/builder/pv2-split-600/word.json", "scripts/pv2_split_600.py"],
+ "informational_metrics": {"P540": 0.001633, "boards_valued": 6, "boards_above_threshold": 1, "control": "OK", "word": "NO-TIME-ROOM"},
+ "status": "done"}
