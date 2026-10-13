@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-13-builder-dffb-01",
+ "role": "builder",
+ "task": "pcb-dffb",
+ "hypothesis": "the pinned router's too-thin pieces on place-v2 include a target (neck of ours or whole net under the board minimum) drawn by one stage",
+ "commit": "0114544",
+ "config": {"measure": "no routing; sorts stored and preview routes", "folder": "runs/builder/thin-pieces"},
+ "dataset": "place-v2: P = 20 preview routes, S = placement-v4 r1..r3 of 35 boards",
+ "seeds": [],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 60, "gpu_h": 0},
+ "outputs": ["scripts/thin_pieces_place_v2.py", "tests/test_thin_pieces.py", "runs/builder/thin-pieces/table.tsv", "runs/builder/thin-pieces/pieces.tsv", "runs/builder/thin-pieces/summary.json"],
+ "informational_metrics": {"P_thin_nets": 47, "P_classes": {"NECK-DESIGNER": 8, "NECK-OURS": 15, "WHOLE-UNDER-BOARD": 12, "WHOLE-UNDER-NET": 12}, "target_word": "TARGET-EITHER", "stage_word": "ONE-STAGE (grid fallback 671 of 710 target pieces)", "S_thin_nets_per_run": 27, "S_word": "TARGET-EITHER, MIXED"},
+ "status": "done"
+}
