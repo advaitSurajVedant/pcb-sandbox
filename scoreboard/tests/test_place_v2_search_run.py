@@ -168,7 +168,7 @@ def test_split_run_with_every_condition_holds_eight_checks_and_names_its_steps()
     assert len(sb["checks"]) == 8 and all(v is True for v in sb["checks"].values())
     assert [s["commit"] for s in sb["steps"]] == [["aaa"], ["bbb"]] and sb["between_the_steps_min"] == 61.0
     assert [s["waves"] for s in sb["steps"]] == ["1 to 6", "7 to 12"] and sb["first_half"]["counted_files"] == 54
-    assert S.CFG["split"] == {1: 6, 2: 6} and S.REPLACED_ON_A_SPLIT_RUN == ("tree_one_commit_clean_eval",)
+    assert S.CFG["split"] == {1: 6, 2: 6, 3: 6} and S.REPLACED_ON_A_SPLIT_RUN == ("tree_one_commit_clean_eval",)
 
 
 def test_split_run_a_second_commit_inside_a_step_fails():

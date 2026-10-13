@@ -1,0 +1,8 @@
+{"run_id": "2026-10-13-builder-6snn-01", "role": "builder", "task": "pcb-6snn",
+ "hypothesis": "on the stored 0.2 mm riser route, segments farther than X mm from their own net's pads can go back to 0.5 mm without new rule-check errors on >=25 of 33 nets at X=2",
+ "commit": "cc290c6", "config": {"script": "scripts/riser_neck.py control|sweep", "X": [1, 2, 3, 5], "rounds": 3, "routing": "none"},
+ "dataset": "place-v2 board newer-motor-controllers_stm32f407riser, stored on2 route", "seeds": [],
+ "budget": {"wall_s": 600, "gpu_h": 0}, "used": {"wall_s": 30, "gpu_h": 0},
+ "outputs": ["runs/builder/riser-neck/README.md", "runs/builder/riser-neck/control.json", "runs/builder/riser-neck/sweep.json"],
+ "informational_metrics": {"word": "NECK-NO", "neck_nets_x2_after_rounds": 0, "new_errors_left": 0, "unconnected": 7, "controls": "pass"},
+ "status": "done"}
