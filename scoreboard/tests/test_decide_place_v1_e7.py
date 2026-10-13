@@ -1,6 +1,7 @@
 """scoreboard/tools/decide_place_v1_e7.py: the adapter between stored place-v1 rows and eval.compare.decide()."""
 import importlib.util
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -46,6 +47,81 @@ def test_rules_are_hashed_and_named():
     assert D.CHAMPION["runs"] == [f"grid-place-v1-p1-aa{i}-e7" for i in (1, 2, 3)]
     assert all(c["first"] == c["runs"][0] for c in D.CANDIDATES.values())
     assert "eval/compare.py" not in D.ALLOWED_EVAL_DIFF and "eval/metrics.py" not in D.ALLOWED_EVAL_DIFF
+
+
+SIX = sorted(D.ALLOWED_EVAL_DIFF)
+H = {n: "a" * 40 for n in D.H2_EVAL_DIFF}
+L = {"eval/__init__.py": "e" * 40, "eval/compare.py": "c" * 40}
+
+
+def test_r7_keeps_its_text_and_the_amendment_stands_beside_it():
+    # the hash written on 2026-10-11 (runs/referee/place-v1-section6/rules.json): R1 to R7 are byte for byte the same
+    assert D.rules_sha() == "d8b3e4d0b214c19d9ddf5b4948f3f957d46694a1976e6b94d48b0344c5597001"
+    assert not set(D.H2_EVAL_DIFF) & D.ALLOWED_EVAL_DIFF and D.R7_AMENDMENT not in D.RULES
+    assert all(x in D.R7_AMENDMENT for x in ("fdd5eef", "d12108c", *D.H2_EVAL_DIFF, *D.LOADED_EVAL))
+    assert "eval/compare.py" in D.LOADED_EVAL and D.amendment_sha() == D.sha(D.R7_AMENDMENT.encode())
+
+
+def test_tree_guard_on_made_up_trees():
+    before_h2 = D.tree_decide(SIX, {}, H, L, L)
+    assert before_h2["ok"] and before_h2["h2_files_named"] == []
+    h2 = D.tree_decide(SIX + list(H), H, H, L, L)
+    assert h2["ok"] and h2["h2_files_named"] == sorted(H) and h2["loaded_eval_blobs"] == L
+    for n in H:
+        d = D.tree_decide(SIX + list(H), dict(H, **{n: "b" * 40}), H, L, L)  # an h2 file edited after h2
+        assert not d["ok"] and d["h2_files_not_at_d12108c"] == [n]
+        d = D.tree_decide(SIX + list(H), dict(H, **{n: ""}), dict(H, **{n: ""}), L, L)  # git gave no blob id
+        assert not d["ok"] and d["h2_files_not_at_d12108c"] == [n]
+    d = D.tree_decide(SIX + ["eval/metrics.py"], H, H, L, L)
+    assert not d["ok"] and d["outside_r7_and_amendment"] == ["eval/metrics.py"]
+    moved = dict(L, **{"eval/compare.py": "d" * 40})
+    d = D.tree_decide(SIX + ["eval/compare.py"], H, H, moved, L)
+    assert not d["ok"] and d["outside_r7_and_amendment"] == ["eval/compare.py"]
+    # the direct check stands on its own: a loaded file with other bytes stops the tool even when git names nothing
+    d = D.tree_decide([], H, H, moved, L)
+    assert not d["ok"] and d["loaded_eval_files_not_at_release"] == ["eval/compare.py"]
+    d = D.tree_decide([], H, H, {}, L)
+    assert not d["ok"] and d["loaded_eval_files_not_at_release"] == list(D.LOADED_EVAL)
+
+
+def test_tree_guard_on_fixed_commits():
+    revs = ("fdd5eef", "a4ed702", "d12108c", "c7abc45")  # e7's release, where the report was built, h2, e6's tree
+    for r in revs:
+        if subprocess.run(["git", "rev-parse", "-q", "--verify", f"{r}^{{commit}}"], cwd=ROOT,
+                          capture_output=True).returncode:
+            pytest.skip(f"commit {r} is not in this repository")
+    rel, built, h2, e6 = (D.tree_read(ROOT, r) for r in revs)
+    assert rel["ok"] and rel["eval_differs_from_release_only_in"] == []
+    assert built["ok"] and built["h2_files_named"] == []
+    assert set(built["eval_differs_from_release_only_in"]) <= D.ALLOWED_EVAL_DIFF
+    assert h2["ok"] and h2["h2_files_named"] == sorted(D.H2_EVAL_DIFF) and h2["h2_files_not_at_d12108c"] == []
+    assert h2["loaded_eval_blobs"] == rel["loaded_eval_blobs"]
+    assert not e6["ok"] and e6["outside_r7_and_amendment"]
+
+
+def test_a_git_failure_never_reads_as_a_pass(tmp_path):
+    problems = []
+    d = D.tree_check(problems, tmp_path)  # no repository there
+    assert not d["ok"] and len(problems) == 1 and "outside the allowed files" in problems[0]
+
+
+def test_the_amendment_must_be_fixed_where_it_carries_the_reading(tmp_path, monkeypatch):
+    monkeypatch.setattr(D, "tree_read", lambda root=None, rev=None: D.tree_decide(SIX + list(H), H, H, L, L))
+    problems = []
+    D.tree_check(problems, tmp_path)
+    assert len(problems) == 1 and "amendment is not fixed" in problems[0]
+    p = tmp_path / D.AMEND_FILE
+    p.parent.mkdir(parents=True)
+    p.write_text(json.dumps({"sha256": "0" * 64, "written": "t"}))  # another text than the tool's
+    D.tree_check(problems, tmp_path)
+    assert len(problems) == 2
+    p.write_text(json.dumps({"sha256": D.amendment_sha(), "written": "t"}))
+    problems = []
+    d = D.tree_check(problems, tmp_path)
+    assert problems == [] and d["r7_amendment"] == {"sha256": D.amendment_sha(), "written": "t", "file": D.AMEND_FILE}
+    p.unlink()  # a tree as before h2 needs no amendment
+    monkeypatch.setattr(D, "tree_read", lambda root=None, rev=None: D.tree_decide(SIX, {}, H, L, L))
+    assert "r7_amendment" not in D.tree_check(problems, tmp_path) and problems == []
 
 
 def test_void_row_is_checked_both_ways():
@@ -132,8 +208,9 @@ def test_published_report_is_what_the_tool_builds():
     if not stored.exists() or not (ROOT / "runs/eval" / D.CHAMPION["runs"][0]).exists():
         pytest.skip("the report or the stored runs are not on this machine")
     rep, problems = D.build()
-    if problems:
-        pytest.skip(f"the tool stops in this tree: {problems[0][:120]}")
+    # a stop FAILS here (it skipped until pcb-vb42, which hid that the tool had stopped in the main tree since h2):
+    # the next release that edits eval/ must rule on R7 before this passes again
+    assert not problems, f"the tool stops in this tree, rule on R7 first: {problems[0][:200]}"
     old = json.loads(stored.read_text())
     for k in ("tree",):
         rep.pop(k), old.pop(k)
