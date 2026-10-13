@@ -1,8 +1,10 @@
-import json,glob,collections
-c=collections.Counter();ex={}
-for f in glob.glob("runs/eval/joint-search-v2-place-v2-e7-r1/place-v2/*/routed_drc.json"):
-    for it in json.load(open(f))["unconnected_items"]:
-        for p in it["items"][:2]:
-            k=p["description"].split(" [")[0].rsplit(" ",1)[0][:14]
-            c[k]+=1; ex.setdefault(k,p["description"])
-print(c.most_common(8)); print(list(ex.values())[:6])
+import json
+import sys
+
+r = json.loads(open(sys.argv[1]).readline())
+t = r["tiers"]
+print(list(t)[:20])
+d = t.get("detail", {})
+print({k: v for k, v in d.items() if not isinstance(v, (list, dict))})
+print({k: t[k] for k in t if k.startswith("T")})
+print(r.get("board"), (r.get("router") or {}).get("routed"), r.get("routed"))
