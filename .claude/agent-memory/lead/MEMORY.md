@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a class table whose word failed on a parse miss my spec caused](review_spec_quoted_text_form_became_the_parser.md) — quoted text form = the regex; end-kind tally first; fix the set before the screen
+- [PLAN beside a live scoring job, no builder task: the router's input rule against the board minimum](plan_wait_cycle_rule_width_key_from_router_input.md) — DSN width vs min_track_width; REF tally of open ends
 - [REVIEW of a reading clause (left for me) that excludes the expected-gain boards, beside a routed measure that nulled a stored-log estimate](review_clause_on_expected_boards_and_null_time_measure.md) — clean_flips vs expectation list; file times over note text; no pgrep in specs
 - [PLAN that reads a search's first run for a block target](plan_read_search_record_for_block_target_and_unused_budget_rule.md) — placer.log trial table; rg the ledger for the old null first; unused 600 s rule = measure
 - [REVIEW of a check replaced after a score print (ruling left for me) beside a patch for a human-owned file](review_check_replaced_after_score_print_and_patch_for_human_file.md) — criterion older than the score; stricter own recount; freeze the tool; rg removed ids

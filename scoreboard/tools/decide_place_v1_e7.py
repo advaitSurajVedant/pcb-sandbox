@@ -9,7 +9,12 @@ names a placement suite's role: both come from the adapter below (rules R3 and R
 RULES (below) were fixed before any row was read for a decision: `rules` writes their hash, and the tool reads no row
 until that file exists with the same hash.
 
+Rule R7 (which tree counts) has an amendment since release h2 (pcb-vb42, 2026-10-12): R7_AMENDMENT below, with its
+own hash file; R7's text and the rules hash are unchanged. The published report is the record of the tree it was
+built in: `--check` says whether a fresh build equals it but for the tree block.
+
 usage: uv run python scoreboard/tools/decide_place_v1_e7.py rules      (writes the rules hash; reads no row)
+       uv run python scoreboard/tools/decide_place_v1_e7.py amend      (writes the R7 amendment's hash; reads no row)
        uv run python scoreboard/tools/decide_place_v1_e7.py [--check]  (--check: one JSON summary, writes nothing)
 exit 2 = a stop condition (nothing written).
 """
@@ -18,6 +23,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import time
@@ -44,6 +50,22 @@ CANDIDATES = {
 # files of the place-v2 release (9bf28c5). eval.compare imports the standard library only and is none of them.
 ALLOWED_EVAL_DIFF = {"eval/RELEASES", "eval/PROTOCOL.md", "eval/make_place_v2.py", "eval/suites/place-v2.json",
                      "eval/tests/test_p1_release.py", "eval/tests/test_place_v2.py"}
+# Amendment of rule R7 (pcb-vb42, 2026-10-12; ruling runs/referee/pcb-vb42/ruling.md, older than this edit). R7's own
+# text in RULES stays byte for byte (its hash is in RULES_FILE); the amendment has its own hash in AMEND_FILE.
+H2_COMMIT = "d12108c"
+H2_EVAL_DIFF = ("eval/holdout_place.py", "eval/tests/test_holdout_place.py")
+LOADED_EVAL = ("eval/__init__.py", "eval/compare.py")  # every file of eval/ this tool loads
+AMEND_FILE = "runs/referee/place-v1-section6/amendment-r7.json"
+R7_AMENDMENT = (
+    "R7 AMENDMENT (pcb-vb42, 2026-10-12; the Referee's ruling, made with no row read anew). Since release h2 "
+    "(d12108c, the hidden-test path's stand-in for uv) eval/ may differ from e7's release commit fdd5eef also in "
+    "eval/holdout_place.py and eval/tests/test_holdout_place.py, each only with the blob id it has at d12108c "
+    "(h2's third file, eval/PROTOCOL.md, is in R7's list already). Why: this tool loads two files of eval/ and no "
+    "more, eval/__init__.py and eval/compare.py (standard library only), and neither is an h2 file. Added with it, "
+    "a check R7 only inferred from the names: both loaded files must have fdd5eef's blob ids in the tree the tool "
+    "runs in. A blob id git does not give counts as wrong. R7's text, R1 to R6 and every word and number of the "
+    "reading are untouched: the report must come out the same but for its tree block.")
+HEX = re.compile(r"^[0-9a-f]{40}$")
 PIN_KEYS = ("name", "commit", "eval_commit", "budget_s", "seed")
 RULES = [
     "R1 SIDES. Champion B = grid packing: the rows of its 3 A/A runs under e7 (grid-place-v1-p1-aa1-e7, -aa2-e7, "
@@ -115,15 +137,58 @@ def tool(name: str):
     return mod
 
 
+def amendment_sha() -> str:
+    return sha(R7_AMENDMENT.encode())
+
+
+def tree_decide(names, at_tree: dict, at_h2: dict, loaded_tree: dict, loaded_release: dict) -> dict:
+    """R7 with its amendment, on read or made-up inputs. names = eval/ paths git names as different from fdd5eef;
+    at_tree / at_h2 = blob id of each h2 file in the tree and at d12108c; loaded_tree / loaded_release = blob id of
+    each LOADED_EVAL file in the tree and at fdd5eef. A blob id git did not give counts as wrong."""
+    names = sorted(set(names))
+    outside = [n for n in names if n not in ALLOWED_EVAL_DIFF and n not in H2_EVAL_DIFF]
+    named = [n for n in names if n in H2_EVAL_DIFF]
+    wrong = [n for n in named if not HEX.match(str(at_tree.get(n) or "")) or at_tree.get(n) != at_h2.get(n)]
+    moved = [n for n in LOADED_EVAL
+             if not HEX.match(str(loaded_tree.get(n) or "")) or loaded_tree.get(n) != loaded_release.get(n)]
+    return {"eval_differs_from_release_only_in": names, "ok": not outside and not wrong and not moved,
+            "outside_r7_and_amendment": outside, "h2_files_named": named, "h2_files_not_at_d12108c": wrong,
+            "loaded_eval_files_not_at_release": moved,
+            "loaded_eval_blobs": {n: loaded_tree.get(n) or None for n in LOADED_EVAL}}
+
+
+def tree_read(root: Path = ROOT, rev: str | None = None) -> dict:
+    """tree_decide on root's working files (rev None: the bytes python imports) or on a commit of this repository.
+    A git failure on the diff never reads as a pass."""
+    def git(*a):
+        r = subprocess.run(["git", *a], cwd=root, capture_output=True, text=True)
+        return r.returncode, r.stdout.strip()
+
+    def blob(path: str, at: str | None) -> str:
+        rc, out = git("hash-object", path) if at is None else git("rev-parse", f"{at}:{path}")
+        return out if rc == 0 else ""
+    rc, out = git("diff", "--name-only", RELEASE_COMMIT, *([rev] if rev else []), "--", "eval")
+    d = tree_decide(out.split(), {n: blob(n, rev) for n in H2_EVAL_DIFF}, {n: blob(n, H2_COMMIT) for n in H2_EVAL_DIFF},
+                    {n: blob(n, rev) for n in LOADED_EVAL}, {n: blob(n, RELEASE_COMMIT) for n in LOADED_EVAL})
+    if rc != 0:
+        d.update({"ok": False, "git_diff_failed": True})
+    return d
+
+
 def tree_check(problems: list, root: Path = ROOT) -> dict:
-    """eval/ against e7's release commit: only ALLOWED_EVAL_DIFF may differ (so eval/compare.py is the release's)."""
-    d = subprocess.run(["git", "diff", "--name-only", RELEASE_COMMIT, "--", "eval"], cwd=root, capture_output=True,
-                       text=True)
-    names = set(d.stdout.split())
-    extra = sorted(names - ALLOWED_EVAL_DIFF)
-    if d.returncode != 0 or extra:
-        problems.append(f"eval/ differs from {RELEASE_COMMIT} outside the allowed files: {extra or d.stderr[:80]}")
-    return {"eval_differs_from_release_only_in": sorted(names)}
+    """eval/ against e7's release commit by R7 and its amendment (so the loaded eval files are the release's)."""
+    d = tree_read(root)
+    if not d["ok"]:
+        why = {k: d[k] for k in ("outside_r7_and_amendment", "h2_files_not_at_d12108c",
+                                 "loaded_eval_files_not_at_release", "git_diff_failed") if d.get(k)}
+        problems.append(f"eval/ differs from {RELEASE_COMMIT} outside the allowed files: {json.dumps(why)[:200]}")
+    if d["h2_files_named"]:  # the amendment carries this reading: its text must be the fixed one
+        af = root / AMEND_FILE
+        fixed = json.loads(af.read_text()) if af.exists() else {}
+        if fixed.get("sha256") != amendment_sha():
+            problems.append(f"the R7 amendment is not fixed: run `{ME} amend` first")
+        d["r7_amendment"] = {"sha256": amendment_sha(), "written": fixed.get("written"), "file": AMEND_FILE}
+    return d
 
 
 def load_run(run: str, root: Path = ROOT):
@@ -355,14 +420,30 @@ def main(argv: list) -> int:
                                  "rules": RULES}, indent=1) + "\n")
         print(json.dumps({"rules": "written", "sha256": rules_sha()[:16], "file": RULES_FILE}))
         return 0
+    if argv[:1] == ["amend"]:  # the R7 amendment's hash, written once; reads no row
+        p = ROOT / AMEND_FILE
+        if p.exists():
+            same = json.loads(p.read_text()).get("sha256") == amendment_sha()
+            print(json.dumps({"amendment": "already written", "same_text": same}))
+            return 0 if same else 2
+        p.write_text(json.dumps({"sha256": amendment_sha(), "written": time.strftime("%Y-%m-%d %H:%M:%S"),
+                                 "amends": "R7", "rules_sha256": rules_sha(), "text": R7_AMENDMENT}, indent=1) + "\n")
+        print(json.dumps({"amendment": "written", "sha256": amendment_sha()[:16], "file": AMEND_FILE}))
+        return 0
     rep, problems = build()
     if problems:
         print(json.dumps({"stop": problems[:8]}))
         return 2
+    pub, new = ROOT / f"{STEM}.json", json.loads(json.dumps(rep))
+    old = json.loads(pub.read_text()) if pub.exists() else None
+    against = {"published_exists": old is not None,
+               "same_as_published_but_tree": old is not None and {k: v for k, v in new.items() if k != "tree"}
+               == {k: v for k, v in old.items() if k != "tree"},
+               "tree_block_moved": old is not None and new["tree"] != old.get("tree")}
     if "--check" not in argv:
         (ROOT / f"{STEM}.json").write_text(json.dumps(rep, indent=1) + "\n")
         (ROOT / f"{STEM}.md").write_text(render(rep))
-    print(json.dumps({"path": rep["path"]["word"], "written": "--check" not in argv, **{
+    print(json.dumps({"path": rep["path"]["word"], "written": "--check" not in argv, **against, **{
         n: {"word": c["word"], "as_guard": c["word_as_guard"], "conditions": c["all_runs_as_seeds"]["conditions"],
             "cond4_boards": c["all_runs_as_seeds"]["numbers"]["4"]["of_them_not_clean_for_A"],
             "first_run_alone": c["first_run_alone"]["word"]} for n, c in rep["candidates"].items()}}))
