@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of run 2 of 3 (one run, no verdict) beside a zero count behind an open human question](review_whole_run_2_of_3_and_zero_count_behind_human_question.md) — reuse review-014100/look.py; rule from the script, then recount; upper readings vs threshold; 2 sentences of the [human] line
 - [PLAN that puts a goal question to the human after a screen's PASS and orders the reach count](plan_human_question_after_screen_pass_board_level_size.md) — full list before any "only N"; count before the promised task; facts line to comms/plans
 - [REVIEW of a screen's PASS that leads to a question for the human, beside half a scored run](review_screen_pass_checks_with_control_and_half_run_witness.md) — scorer calls on the unedited input + a control that must fire; witness hash; plain line in STATUS, detail in comms/reviews
 - [PLAN: the month's last hidden-test run wanted by two promotions, one behind a pending verdict](plan_last_hidden_run_two_uses_rule_keyed_to_pending_verdict.md) — rule keyed to the verdict; the human's answer verbatim; fix's worth from r3.json
