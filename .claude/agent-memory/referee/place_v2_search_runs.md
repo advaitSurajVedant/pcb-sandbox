@@ -1,9 +1,21 @@
 ---
 name: place-v2-search-runs
-description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 and run 1 of 3 done 2026-10-12 (mean T2 .928563, clean 15 of 35), run 2 done 2026-10-13 (mean T2 .929269, clean 15 of 35), run 3 done 2026-10-13 04:46 (mean T2 .928213, clean 16 of 35; the three runs exist, not compared; pcb-sy38 comes before the verdict): the main-tree ruling for a search candidate and its named check, the split-run ruling, its byte witness and the split checks that replace the report tool's one-commit check, what the recorder's post reading does not check, the tools for runs 1 to 3, the minutes a run takes, and the traps found
+description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 and run 1 of 3 done 2026-10-12 (mean T2 .928563, clean 15 of 35), run 2 done 2026-10-13 (mean T2 .929269, clean 15 of 35), run 3 done 2026-10-13 04:46 (mean T2 .928213, clean 16 of 35; the three runs exist, not compared; pcb-sy38 comes before the verdict): the main-tree ruling for a search candidate and its named check, the split-run ruling, its byte witness and the split checks that replace the report tool's one-commit check, what the recorder's post reading does not check, the tools for runs 1 to 3, the minutes a run takes, and the traps found; STEP 4 DONE 2026-10-13 08:18 and the bead CLOSED (line_gain yes against the grid bar, comparison_gain yes against placement-v4, thin)
 metadata:
   type: project
 ---
+
+**STEP 4 DONE 2026-10-13 08:18, pcb-n4o3 CLOSED:** line_gain YES against the grid bar (rules 1, 2, 3: mean T2
+.598462 → .928682, +.330220 against .010000; 12 newly clean, 0 lost; 18 boards up by .10; guard holds, 3 not-new T1
+rows = NavigationThing). comparison_gain YES against placement-v4's 3 runs, a comparison only (rules 1 and 3:
+.917992 → .928682, +.010690 against .010000; rule 2 fails: 1 newly clean, 2 lost by the asymmetric reading). MY
+RECOUNT (no rule, on the bead): the comparison rests on ONE board, bobc_matrix_clock; without it +.006726; the margin
+.000690 is under the SE of a difference (.002008 / .001814). Nothing promoted; noise file line_best stays
+placement-v4's. Reports scoreboard/reports/2026-10-13-joint-search-v2-vs-grid-place-v2-e7 and
+...-vs-placement-v4-place-v2-e7 (each .md, .json, .cfg.json, .rules.json: the lead ruled that cfg and rules files
+live under scoreboard/, not runs/). Handoff 2026-10-13-pcb-n4o3-step4.md. NEXT is the lead's: which version is put
+up, the g1 promote-comparison reading (its own task), a new line_best block (its own step). The step: 34 calls to the
+closed bead, see [[place-suite-verdict-tool]] and the playbook draft place-suite-verdict-from-stored-rows.
 
 pcb-n4o3 scores joint-search-v2 (4caa5f9, registered at e1d8e17, version 2) on place-v2 under e7 / p1: step 0 (no
 routing) DONE 2026-10-12, then runs 1, 2, 3 one per step, then the verdict (after release g1 is recorded, pcb-sy38).
