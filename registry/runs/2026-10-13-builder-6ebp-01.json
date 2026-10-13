@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-13-builder-6ebp-01",
+ "role": "builder",
+ "task": "pcb-6ebp",
+ "hypothesis": "the NECK-ROUTE-FEASIBLE word (31 of 37) holds on a third route, seed 2",
+ "config": {
+  "script": "scripts/riser_neck_route.py route --tag r3 --seed 2",
+  "router": "router.fr_keepout 300 0"
+ },
+ "dataset": "place-v2 board newer-motor-controllers_stm32f407riser, run-1 placed board",
+ "seeds": [
+  2
+ ],
+ "budget": {
+  "wall_s": 300,
+  "gpu_h": 0
+ },
+ "used": {
+  "wall_s": 261,
+  "gpu_h": 0
+ },
+ "outputs": [
+  "runs/builder/riser-neck-route/repeat.json",
+  "runs/builder/riser-neck-route/result-r3.json",
+  "runs/builder/riser-neck-route/out-r3/"
+ ],
+ "informational_metrics": {
+  "word": "FEASIBLE-HOLDS",
+  "counts": [
+   31,
+   31,
+   31
+  ],
+  "r3_T0": true,
+  "r3_T2": 0.9347826086956522,
+  "r3_new_types": 0
+ },
+ "status": "done"
+}
