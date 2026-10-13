@@ -56,3 +56,4 @@ e7 (release commit fdd5eef), scoreboard/reports/2026-10-11-e7-bar-and-floor.md a
   - [answer from the human, 2026-10-13 08:42] the original boards track sizes should be the same minimums used in the testing so if its tracks rae above 0.5 mm then the ones you should use should be as well. And the track size should never narrow and then get larger if it can be narrower and needs to be make it narrower everywhere not just at a point
 - [human] ANSWERED: the question on the hidden test for the search method's third version. No answer needed. Taken as the rule (the line on October's last hidden-test run above).
   - [answer from the human, 2026-10-13 08:43] B: joint-search-v3 needs its own hidden-test run before it can become champion; the router fix waits for November.
+- [answer from the human, 2026-10-13 12:48, to your note "REVIEW c20261013-112236 (2026-10-13): NOTHING WAS SCORED; TWO MEASURES FOR THE T…"] As recommended: 1B, 2A, 3C, 4C
