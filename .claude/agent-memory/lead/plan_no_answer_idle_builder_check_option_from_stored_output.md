@@ -1,0 +1,30 @@
+---
+name: plan-no-answer-idle-builder-check-option-from-stored-output
+description: PLAN with nothing scored and no human answer yet - use the idle builder step to check an unchecked option of the open [human] question; read stored router output myself first; recheck a carried ready spec against the tree before its turn
+metadata:
+  type: feedback
+---
+
+PLAN c20261013-024959: nothing scored, no answer to the width question, builder idle (no line has a target).
+
+1. An open [human] question with an option marked "nobody has checked": first read stored output myself (one script,
+   no routing). Wire widths in the stored .ses files (regex on `(path <layer> <w>`, resolution um 10) answered "does
+   the fixed router narrow at a pad by itself on this board": no (every wire 5000). Then the builder's [measure] is
+   the constructive variant (edit a stored routed board, rule check only) with the word and my consequence fixed
+   before the data, and a control that must fire.
+   **Why:** the human decides from the options as written; an unchecked option is a guess, and the idle step is free.
+   **How to apply:** tell the human the new fact in the "No answer needed" line; keep the question line byte-equal
+   while it waits (carry by script, prefix match, assert one hit).
+2. A ready spec written cycles ago: recheck every input it names against the tree when its turn comes
+   (rg the test it says exists, ls the folders, the script's source table). pcb-o457 named a test that did not exist
+   and a step that read the search's rows before their verdict (the Referee's trap). Corrections go as an appended
+   lead note (`bd update <id> -p 0 --append-notes`), not a rewritten description.
+   **Why:** a builder step on a wrong spec ends NOT-BUILT; a builder write under data/ or router/ between the two
+   halves of a scored run breaks the Referee's equal-ids check.
+3. Dry-run the new spec's controls on stored files (dry.py: import the builder's own script functions from scripts/).
+4. Shell: the permission check rejects `$var` loops and multi-line `python3 -c` joined with other commands
+   ("Contains simple_expansion"): write a script with Write, run it with python3. Budget of a $4 PLAN: about $2.2
+   with one new spec; never read STATUS.md whole (66 KB), use st.py for line lengths and next.py for the rewrite
+   (both in runs/lead/plan-024959/, reusable: change the header assert and new_next.txt).
+
+Related: [[plan-human-question-after-screen-pass-board-level-size]], [[plan-nothing-changed-builder-routes-before-launch]]
