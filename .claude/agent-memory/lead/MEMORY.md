@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN after the scoring job ended; the human answers "Apply the patch" for a human-only file](plan_job_ended_human_says_apply_patch_and_load_fact.md) — no attempt, dry-run check + their command + options; load fact on the bead before any row
 - [PLAN beside a live scoring job, third wait cycle: the Referee's free step = the tool of the verdict AFTER next](plan_wait_cycle_tool_of_verdict_after_next_and_put_up_rule.md) — lift a riding tool bead; put-up rule before the runs; accepted request = sha of the human's file
 - [REVIEW of scoring tools frozen before any row, with a list of points left for me to overrule](review_frozen_tools_points_to_overrule.md) — own builder + main(); rows in the runner's real shapes; my default row = the reference's mean; lenient twin gets a label
 - [REVIEW of a ruling that carries stored rows on byte-identical boards](review_carried_rows_ruling_sibling_files.md) — read the callee's copy function: hash sibling files too
