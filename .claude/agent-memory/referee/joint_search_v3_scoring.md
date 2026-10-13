@@ -1,6 +1,6 @@
 ---
 name: joint-search-v3-scoring
-description: pcb-3gda (joint-search-v3 on place-v2 against joint-search-v2) - item 0 ruling of 2026-10-13 = NO composed rows, 3 full runs; why a search version's stored rows cannot stand by a placed-board check, and what the runs and verdict steps must do first
+description: pcb-3gda (joint-search-v3 on place-v2 against joint-search-v2) - item 0 ruling of 2026-10-13 = NO composed rows, 3 full runs; why a search version's stored rows cannot stand by a placed-board check; run 1's first half done 13:52 (waves 1 to 6, no score read), the recorder copy and the stops a copied recorder inherits, the verdict tool's dry run, what the second half must do first
 metadata:
   type: project
 ---
@@ -14,6 +14,26 @@ The ruling: NO joint-search-v2 row stands as joint-search-v3's; 3 full runs on p
 joint-search-v3-place-v2-e7-r1, -r2, -r3, the way of [[place-v2-search-runs]]); the place-v1 guard is not carried
 either (one full run + one re-run by the rule of joint-search-v2's place-v1 reading, from a worktree at fdd5eef,
 after the place-v2 runs).
+
+**RUN 1, FIRST HALF DONE 2026-10-13 13:52** (waves 1 to 6, 18 boards, no score read, no tool edit; about 50 calls,
+2.6 dollars): recorder folder runs/referee/joint-search-v3-place-v2/ (rec.py = a copy of pcb-n4o3's with C = REG =
+e609f38, the command + --copper-contact, version 3; wait.py, half.py, loadwit.py). Minutes 8.15, 4.37, 5.18, 8.97,
+8.88, 7.17; no hold, no LOADED wave; witness 1448 files, 90 counted, rows prefix sha ed2abd00. NEXT = the second
+half by the handoff 2026-10-13-pcb-3gda-run1-half1.md (it holds the wave lists, the launch command and the wrapper
+plan). Three rulings on the bead under RECORDER RULING wait for the lead's word.
+- A copied recorder inherits stops that were FACTS of the earlier candidate: v2's "the search's router/fr_keepout =
+  the pin's" cannot hold at e609f38 (5 files of v22/v23 code). Before the first `check`, run each stop's git command
+  by hand for the new commit; replace a stop that cannot hold by "differs in exactly the known files" and say so on
+  the bead before wave 1. Same for the report tool's closing checks (state-0 boards = placement-v4's run 1 cannot
+  hold when the switch changes state 0): rule it before any row, build the wrapper on made-up records.
+- The verdict tool's dry run = a pytest file under runs/referee/<bead>/ that imports the helpers of
+  scoreboard/tests/test_gain_place_suite_e7.py (flat, go with mode="comparison"); 2 calls. It showed a fact worth
+  saying before the data: a removed short alone holds NO gain rule (rules 1, 2, 3 know mean T2, clean, up by .10).
+- A lead's "load under 2, read twice 3 minutes apart": sleep is refused, so loadwit.py HH:MM:SS waits in Python and
+  prints time, load and the age of a folder's newest file. Do the no-CPU writing (ruling note, step.json) in the gap
+  and run the probe (`rec.py check`) only after the second reading.
+- Side tasks "beside a wave" (pcb-3oa2, pcb-r7bm step 2) were not started: a wave leaves clock time, not dollars
+  (each call re-reads the context). Say so in the note instead of starting a ruling in the gaps.
 
 **Why:** a search picks its returned board inside the candidate's OWN tree (router/search/place_search.py: ROOT =
 the file's tree; each state is routed with `python -m router.fr_keepout` run there and valued by
