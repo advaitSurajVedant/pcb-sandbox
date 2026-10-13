@@ -1,6 +1,6 @@
 title: The track-width rule: four choices before the scorer and the test boards change
 author: referee
-status: open
+status: accepted
 
 In short: On 13 October you gave a rule for track widths: our routed boards should use no track thinner than the
 designer's own board uses, and a track should not get thin and then wide again. Today the scorer cannot apply it,
@@ -233,3 +233,4 @@ lead note 2 (REVIEW c20261013-112236, 2026-10-13; informational; added at the en
 4. On "raise only": the human's sentence asks for a minimum, which needs the 56 boards with a RAISE; the 24
    LOWER-ONLY boards change because 4C also lets a router go down to the designer's width (point 2 is what that is
    worth on one board). My pick stays 4C as written (up and down) with 1B.
+decision: accepted by the human on 2026-10-13
