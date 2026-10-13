@@ -1,0 +1,178 @@
+{
+ "report": "2026-10-13-g1-release",
+ "kind": "measurement, no verdict",
+ "task": "pcb-sy38",
+ "state": "PARTIAL: points 1 to 3 of the record step are done; the tree guards are not amended yet",
+ "written": "2026-10-13 07:02:49",
+ "release": {
+  "name": "g1",
+  "what": "the corrected promote comparison (eval/compare.py decide(), condition 2)",
+  "request": "comms/rfc/2026-10-11-promote-comparison-release.md",
+  "accepted_by_commit": "650972225a3dbd87ae39317f3a193bd1c556add1",
+  "release_commit": "4507179149f0fdb694b1ce31372bb46d7f0e6e22",
+  "releases_line": "g1 4507179149f0fdb694b1ce31372bb46d7f0e6e22 650972225a3dbd87ae39317f3a193bd1c556add1 comms/rfc/2026-10-11-promote-comparison-release.md",
+  "releases_line_written": "2026-10-13 07:01:06",
+  "releases_last_line_now": "g1 4507179149f0fdb694b1ce31372bb46d7f0e6e22 650972225a3dbd87ae39317f3a193bd1c556add1 comms/rfc/2026-10-11-promote-comparison-release.md",
+  "eval_VERSION": "e7",
+  "files_at_release_commit": {
+   "eval/PROTOCOL.md": "b23c4639e1f91db0f0ffa788520450220d047099",
+   "eval/compare.py": "c6d013aa1b2e756aef860695929d7569eddcc813",
+   "eval/tests/test_compare.py": "cc90e253e5b21d980ccc17834ea0f2fd98f08b82",
+   "eval/tests/test_p1_release.py": "42915d75f02d394f5602f3247c90e5a46af52d51"
+  },
+  "record_checks": {
+   "release_commit_is_the_last_change_of_eval_compare": true,
+   "yes_commit_exists": true,
+   "yes_commit_changed_the_request_only": true,
+   "no_g1_line_yet": true,
+   "last_line_is_h2s_with_the_new_lines_shape": true,
+   "book_ends_with_newline": true,
+   "version_is_e7": true,
+   "eval_and_scoreboard_clean_before": true
+  }
+ },
+ "start_rule": {
+  "junit": "runs/referee/pcb-sy38/sb-step2-start.xml",
+  "tests": 497,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 1,
+  "failed_tests": [
+   "scoreboard/tests/test_decide_place_v1_e7.py::test_the_tree_guard_passes_on_HEAD"
+  ],
+  "expected_red_list": [
+   "scoreboard/tests/test_decide_place_v1_e7.py::test_the_tree_guard_passes_on_HEAD"
+  ],
+  "failed_set_within_the_list": true
+ },
+ "release_check": {
+  "task": "pcb-sy38",
+  "what": "release check of g1 from the released module (the request's Verify 2)",
+  "when": "2026-10-13 07:01:14",
+  "pass": true,
+  "run_py_main_rc": 0,
+  "g1_side": {
+   "path": "eval/compare.py",
+   "tree": "main tree",
+   "release_commit": "4507179149f0fdb694b1ce31372bb46d7f0e6e22",
+   "blob_ids": {
+    "working_file": "c6d013aa1b2e756aef860695929d7569eddcc813",
+    "at_release_commit": "c6d013aa1b2e756aef860695929d7569eddcc813",
+    "at_HEAD": "c6d013aa1b2e756aef860695929d7569eddcc813"
+   },
+   "built_from_the_hashed_bytes": true,
+   "gate_constant": "g1"
+  },
+  "e7_side": {
+   "release": "e7",
+   "commit": "fdd5eef",
+   "path": "eval/compare.py",
+   "blob": "862a345975ba8ca01c37fc1f9381cca435272440"
+  },
+  "live_eval_compare_imported": false,
+  "checks_code": {
+   "file": "runs/referee/compare-A/run.py",
+   "sha256": "902c6aaceffaf6a5fe3814659b292aae6a4c129a175d2362b2b0d7b7bd9990d0"
+  },
+  "against": {
+   "accept_json": "runs/referee/compare-A/accept.json",
+   "accept_json_keys_differing": [],
+   "accept_json_keys_compared": [
+    "c1_lines_differing_from_column_A",
+    "c2_lines_changed_beside_condition_2",
+    "c3_one_run_bar",
+    "c4_extra_controls_cond2_holds",
+    "decision_changed",
+    "extra",
+    "gate",
+    "lines",
+    "null_cond2_holds",
+    "one_run_bar",
+    "options_report_sha256",
+    "patch_sha256",
+    "patched_compare_blob",
+    "table"
+   ],
+   "accept_json_same_bytes": true,
+   "accept_table_same_bytes": true,
+   "sha256_request": {
+    "accept.json": "8a272baa4bafe0cd89eb02eee75a54d0a4683f982a6716483242df116003caca",
+    "accept-table.md": "c224820dadf0d1c6115c2d9181e613d9f94f564731ec53750a2376a9eb2a3091"
+   },
+   "sha256_here": {
+    "accept.json": "8a272baa4bafe0cd89eb02eee75a54d0a4683f982a6716483242df116003caca",
+    "accept-table.md": "c224820dadf0d1c6115c2d9181e613d9f94f564731ec53750a2376a9eb2a3091"
+   }
+  },
+  "figures": {
+   "lines": 18,
+   "c1_lines_differing_from_column_A": 0,
+   "c2_lines_changed_beside_condition_2": 0,
+   "c3_one_run_pairs": 12,
+   "c3_one_run_pairs_differing": 0,
+   "c4_extra_controls": 4,
+   "c4_extra_controls_where_condition_2_holds": 0,
+   "decision_changed": 1
+  },
+  "figures_expected": {
+   "lines": 18,
+   "c1_lines_differing_from_column_A": 0,
+   "c2_lines_changed_beside_condition_2": 0,
+   "c3_one_run_pairs": 12,
+   "c3_one_run_pairs_differing": 0,
+   "c4_extra_controls": 4,
+   "c4_extra_controls_where_condition_2_holds": 0,
+   "decision_changed": 1
+  },
+  "null_cond2_holds": {
+   "dev-v2": {
+    "own bar": 3,
+    "leave one out": 1
+   },
+   "dev-v1": {
+    "own bar": 3,
+    "leave one out": 3
+   }
+  },
+  "decision_changed": [
+   {
+    "line": "dev-v2 v22's rows (line 4, not a verdict)",
+    "released": "inconclusive (failed 2_not_worse)",
+    "g1": "promote (all gate conditions hold on the dev suite)"
+   }
+  ],
+  "wall_s": 7.6,
+  "cpu_s": 7.6,
+  "load_1m": 0.35
+ },
+ "release_check_control": {
+  "when": "2026-10-13 07:01:21",
+  "what": "g1's released bytes with condition 2 reading the all-board interval again",
+  "caught": true,
+  "lines_differing_from_column_A": [
+   "v22's rows (line 4, not a verdict)",
+   "c1, own bar",
+   "c2, own bar",
+   "c3, own bar",
+   "c3, leave one out"
+  ]
+ },
+ "table_markdown_file": "runs/referee/pcb-sy38/release-check/accept-table.md",
+ "tree_rule_showing": null,
+ "r7_amendment_3": null,
+ "scope_b": null,
+ "not_done_yet": [
+  "point 4: the place-v2 tree rule accepts g1's four files by blob id; its readings at HEAD and at the recorded heads of the stored place-v2 runs",
+  "point 5: R7 amendment 3 of the place-v1 section-6 tool (turns the red test green)",
+  "point 7: the scope paragraph, with the closed dev-suite tools that stay stopped in the main tree"
+ ],
+ "counts_meanwhile": "nothing: until the guards accept g1's four files no run or verdict on any suite counts (the tools that read the tree stop: the safe state)",
+ "no": [
+  "routing",
+  "row scored again",
+  "verdict",
+  "hidden-test call",
+  "edit of champions.json or eval/VERSION",
+  "read of a rows.jsonl of the pcb-n4o3 series"
+ ]
+}
