@@ -38,6 +38,8 @@ metadata:
   cut with the handoff written but the bead open, look at the last 10 transcript lines for that blocked call.
 - `bd update <id> --notes` REPLACES the notes. To add a note, use `--append-notes`. Use separate Bash calls for
   pgrep and bd, because chained commands with `;` and `$?` need approval.
+- `bd note <id> --file runs/supervisor/<name>.md` appends a note from a file (checked 10-12: earlier notes stay). Use
+  it for long notes or notes with quotes; rm the file after.
 - Process substitution `<(...)` is blocked. To find a job without an exit_code, compare `ls -la runs/jobs/` with
   `ls runs/jobs/*/exit_code` by eye.
 
