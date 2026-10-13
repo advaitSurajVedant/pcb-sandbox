@@ -53,5 +53,19 @@ open until rows exist becomes a change "after a row"; three of ten points could 
 - Bash here refuses: `cd X; cat relative`, a heredoc inside a compound command, `$VAR` expansion, `head; awk`
   chains. Use Read / Write, absolute paths, and `rg -n -o "^.{0,200}" FILE | sed -n 'A,Bp'` for long-line files.
 - A find filter that excludes the live job by name must match the eval folder's `@` form (fr-keepout@v23-e7).
+- Fourth use (REVIEW c20261013-083201, pcb-r7bm step 1, decide_place_suite_g1.py with an A = B control, 6 points, none
+  overruled, beside a registered fix version; about $2.9 of 4; runs/lead/review-092000/check.py + apply.py are the template):
+  - Write rulings.md in the same message as check.py, BEFORE the first case runs, so no case can shape a ruling.
+  - Never run the next step's candidate through the tool. Take the OTHER candidate's real run folders (put(): rows, meta,
+    tree record, run report rebuilt with the tool's own G.r6 / G.mean / G.t2 / G.clean) and mutate: the case 'only the
+    known short set to 0' reads the conditions I had not verified (2, 3, 5) for free. One root and one out folder for all
+    cases (case-prefixed run ids and stems); my own control runs first there and the candidate cfgs name it.
+  - A recorded tool hash that covers one file while helpers come from closed tools: no tool edit; order the report to
+    state `git diff --name-only <control's commit> -- scoreboard/tools` and `git status --porcelain` (only added files).
+  - A control that is optional on the guard suite: order it with the frozen tool before the guard's candidate rules step.
+  - 'Best + one switch' registered beside it: compare the candidates file with the commit BEFORE the builder's step, not
+    with the old version's code commit (it held the version before: false alarm). `uv run pytest tests/x.py` stops at
+    collection (No module named 'eval'): use `uv run python -m pytest tests/...`; never mix tests/ and scoreboard/tests.
+  - zsh refuses `echo ======`; use `echo "#####"`. Budget: read both handoffs + specs first ($1), check ($0.6), apply ($1).
 
 Related: [[review-guard-reading-to-overrule-and-word-outside-my-list]], [[verdict-review-recipe]].
