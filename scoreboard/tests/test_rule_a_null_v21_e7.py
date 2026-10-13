@@ -21,7 +21,11 @@ def _load():
 
 
 M = _load()
-import eval.compare as compare  # noqa: E402
+# pcb-sy38 step 0: these tests stay a pin of e7's comparison, so it comes from fdd5eef's blob in git and not from the
+# live eval/ tree (scoreboard/tools/e7_compare.py). g1's own pin comes with the null run of the release's record step.
+import e7_compare  # noqa: E402  (scoreboard/tools is on sys.path since _load)
+
+compare = e7_compare.load()
 
 META = {"suite": "made-up", "suite_role": "dev", "evaluator": "e7", "suite_sha256": "s", "budget": {"wall": 1},
         "hardware": "h", "kicad_version": "k"}

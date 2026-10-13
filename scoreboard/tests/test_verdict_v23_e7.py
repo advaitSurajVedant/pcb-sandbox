@@ -13,6 +13,25 @@ _spec = importlib.util.spec_from_file_location("verdict_v23_e7", ROOT / "scorebo
 T = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(T)
 
+
+def _e7_compare():
+    spec = importlib.util.spec_from_file_location("e7_compare", ROOT / "scoreboard/tools/e7_compare.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.load()
+
+
+E7_COMPARE, TOOLS_OWN_GUARD = _e7_compare(), T.release_compare
+
+
+@pytest.fixture(autouse=True)
+def guard_reading_handed_in(monkeypatch):
+    """pcb-sy38 step 0: no test of this file reads the live eval/ tree. What the tool's guard (release_compare) hands
+    on, no problem and e7's comparison, is handed in, the comparison from fdd5eef's blob in git: a step that edits
+    eval/ and a later release of the comparison cannot move these tests. The guard itself is not edited and has its
+    own tests on made-up tree states at the end of this file."""
+    monkeypatch.setattr(T, "release_compare", lambda problems: E7_COMPARE)
+
 B2 = [f"b{i:02d}" for i in range(1, 13)]           # the made-up deciding suite: 12 real boards
 SIX2, FLIP2 = ["b01", "b02"], ["b03", "b04", "b05"]  # two v22 rows; clean-flip boards of the noise file
 G1 = {"g01": "real", "g02": "real", "s01": "synthetic", "s02": "synthetic", "s03": "synthetic", "s04": "synthetic"}
@@ -419,3 +438,33 @@ def test_real_reference_side_and_rule_A_with_v22s_own_rows_standing_in(tmp_path,
     assert s["line_gain"]["verdict"] == "no" and s["line_gain"]["rule"].startswith(NONE)
     assert s["never_a_gain"]["new_T0_failures"] == [] and s["never_a_gain"]["guard_fall"] == []
     assert set(s["rule_A"]["by_suite"]) == {"dev-v2", "dev-v1"} and s["rule_A"]["overall"]
+
+
+# ------------------------------------------------ the tool's own guard, unedited, on made-up tree states (pcb-sy38)
+def _guard(monkeypatch, status, diff):
+    asked = []
+
+    def git(*args):
+        asked.append(args)
+        return status if args[0] == "status" else diff
+    monkeypatch.setattr(T, "git", git)
+    problems = []
+    TOOLS_OWN_GUARD(problems)
+    return [p for p in problems if p.startswith("eval/ ")], asked  # the two tree sentences, not what eval/ holds
+
+
+def test_the_guard_passes_a_clean_tree_that_differs_in_its_own_files_only(monkeypatch):
+    assert "eval/RELEASES" in T.ALLOWED_EVAL_DIFF and "eval/compare.py" not in T.ALLOWED_EVAL_DIFF
+    said, asked = _guard(monkeypatch, "", "\n".join(sorted(T.ALLOWED_EVAL_DIFF)))
+    assert said == []
+    assert asked == [("status", "--porcelain", "--", "eval"),
+                     ("diff", "--name-only", T.RELEASE_COMMIT, "HEAD", "--", "eval")]
+    assert _guard(monkeypatch, "", "")[0] == []
+
+
+def test_the_guard_stops_on_an_uncommitted_edit_a_file_outside_its_list_and_a_git_failure(monkeypatch):
+    assert _guard(monkeypatch, " M eval/compare.py", "eval/RELEASES")[0] == ["eval/ has uncommitted changes"]
+    said = _guard(monkeypatch, "", "eval/RELEASES\neval/compare.py")[0]
+    assert len(said) == 1 and "beyond the 8 files" in said[0] and "eval/compare.py" in said[0]
+    said = _guard(monkeypatch, "", None)[0]  # git gave nothing for the diff
+    assert len(said) == 1 and "beyond the 8 files" in said[0]

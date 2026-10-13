@@ -8,12 +8,20 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-from eval import compare  # noqa: E402
 
-_spec = importlib.util.spec_from_file_location("decide_place_v1_e7", ROOT / "scoreboard/tools/decide_place_v1_e7.py")
-D = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(D)
+
+def _by_path(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / f"scoreboard/tools/{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# pcb-sy38 step 0: no test of this file imports the live eval/ tree. The comparison is e7's, from fdd5eef's blob in
+# git (R7 amendment 2), the one the tool itself takes.
+E7 = _by_path("e7_compare")
+compare = E7.load()
+D = _by_path("decide_place_v1_e7")
 
 PIN = {"name": "fr-keepout v21", "commit": "f5d8428", "eval_commit": "cce1b7c", "budget_s": 300.0, "seed": 0}
 META = {"key": {"suite": "place-v1", "manifest_sha256": "ab", "placer_cap_s": 300.0, "inner_router": dict(PIN)},
@@ -203,16 +211,68 @@ def test_no_row_is_read_before_the_rules_file(tmp_path):
     assert rep is None and len(problems) == 1 and "rules are not fixed" in problems[0]
 
 
-def test_published_report_is_what_the_tool_builds():
+def test_published_report_is_what_the_tool_builds(monkeypatch):
     stored = ROOT / f"{D.STEM}.json"
     if not stored.exists() or not (ROOT / "runs/eval" / D.CHAMPION["runs"][0]).exists():
         pytest.skip("the report or the stored runs are not on this machine")
+    # pcb-sy38 step 0: the guard's reading is handed in (a made-up tree as since h2) and the comparison is e7's from
+    # git (R7 amendment 2), so this rebuilds the published record whatever the live eval/ tree holds. Whether the tool
+    # runs in the committed tree is the question of test_the_tree_guard_passes_on_HEAD below. A stop still FAILS here.
+    monkeypatch.setattr(D, "tree_read", lambda root=None, rev=None: D.tree_decide(SIX + list(H), H, H, L, L))
     rep, problems = D.build()
-    # a stop FAILS here (it skipped until pcb-vb42, which hid that the tool had stopped in the main tree since h2):
-    # the next release that edits eval/ must rule on R7 before this passes again
-    assert not problems, f"the tool stops in this tree, rule on R7 first: {problems[0][:200]}"
+    assert not problems, f"the tool stops on a handed-in tree: {problems[0][:200]}"
+    assert rep["tree"]["comparison"]["blob"] == E7.BLOB and rep["tree"]["comparison"]["from"] == "fdd5eef:eval/compare.py"
     old = json.loads(stored.read_text())
     for k in ("tree",):
         rep.pop(k), old.pop(k)
     assert json.loads(json.dumps(rep)) == old
     assert (ROOT / f"{D.STEM}.md").read_text() == D.render(json.loads(stored.read_text()))
+
+
+def test_amendment_2_stands_beside_r7_and_carries_every_reading(tmp_path):
+    assert D.R7_AMENDMENT_2 not in D.RULES and D.R7_AMENDMENT_2 != D.R7_AMENDMENT and D.AMEND2_FILE != D.AMEND_FILE
+    assert all(x in D.R7_AMENDMENT_2 for x in ("fdd5eef", "git show", E7.BLOB, "pcb-sy38"))
+    problems = []
+    mod, block = D.comparison(problems, tmp_path)  # no hash file under this root
+    assert mod is compare and len(problems) == 1 and "amendment 2 is not fixed" in problems[0]
+    p = tmp_path / D.AMEND2_FILE
+    p.parent.mkdir(parents=True)
+    p.write_text(json.dumps({"sha256": "0" * 64, "written": "t"}))  # another text than the tool's
+    D.comparison(problems, tmp_path)
+    assert len(problems) == 2
+    p.write_text(json.dumps({"sha256": D.amendment2_sha(), "written": "t"}))
+    problems = []
+    mod, block = D.comparison(problems, tmp_path)
+    assert problems == [] and mod is compare and mod is not sys.modules.get("eval.compare")
+    assert block == {"from": "fdd5eef:eval/compare.py", "blob": E7.BLOB, "read_by": "scoreboard/tools/e7_compare.py",
+                     "r7_amendment_2": {"sha256": D.amendment2_sha(), "written": "t", "file": D.AMEND2_FILE}}
+
+
+def test_a_comparison_git_does_not_give_or_another_pin_stops_the_tool(tmp_path, monkeypatch):
+    class Src:
+        RELEASE_COMMIT, PATH, BLOB = "fdd5eef", "eval/compare.py", E7.BLOB
+
+        @staticmethod
+        def load(root):
+            raise RuntimeError("no such blob")
+    monkeypatch.setattr(D, "tool", lambda name: Src)
+    problems = []
+    mod, block = D.comparison(problems, tmp_path)
+    assert mod is None and block == {} and len(problems) == 2
+    assert "cannot be taken from fdd5eef: no such blob" in problems[1]
+    Src.BLOB, problems = "0" * 40, []
+    mod, block = D.comparison(problems, tmp_path)
+    assert mod is None and block == {} and "does not pin the blob" in problems[1]
+    rep, problems = D.build() if (ROOT / D.RULES_FILE).exists() else (None, ["no rules file on this machine"])
+    assert rep is None and problems  # and the whole tool gives no report
+
+
+def test_the_tree_guard_passes_on_HEAD():
+    """ON PURPOSE the one test of this file that reads the repository's HEAD (never the working files): runs count
+    from committed trees, so a release that edits eval/ turns this red at its commit, until its record step amends
+    R7. A change that is applied and not committed leaves it green. Listed for release g1 in
+    runs/referee/pcb-sy38/expected-red-after-commit.txt; at h2 the tool had stopped in the main tree unseen."""
+    d = D.tree_read(ROOT, "HEAD")
+    why = {k: d[k] for k in ("outside_r7_and_amendment", "h2_files_not_at_d12108c", "loaded_eval_files_not_at_release",
+                             "git_diff_failed") if d.get(k)}
+    assert d["ok"], f"the tool stops at HEAD, rule on R7 for this release: {json.dumps(why)[:300]}"

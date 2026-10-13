@@ -1,5 +1,6 @@
 """pcb-psb7 [measure]: does the fixed router neck down by itself once the 64 pads of the lqfp part read 0.29 mm wide?
-Informational. No version, no line. usage: riser_neck_route.py prepare | control | route
+Informational. No version, no line. usage: riser_neck_route.py prepare | control | route [--tag T] [--seed N]
+pcb-rfyc: a tagged route writes in-<T>/, out-<T>/, result-<T>.json; no tag = the files of route 1.
 Output folder runs/builder/riser-neck-route/ (in/, out/, control.json, result.json).
 """
 from __future__ import annotations
@@ -158,45 +159,69 @@ def gate():
     return None
 
 
-def route():
+def seg_lengths(board: Path, widths=(0.2898, 0.5)) -> dict:
+    """total length (mm) of segments of each width on the whole board (informational)."""
+    txt = board.read_text()
+    tot = {str(w): 0.0 for w in widths}
+    pat = r"\(segment\s+\(start ([-\d.]+) ([-\d.]+)\)\s+\(end ([-\d.]+) ([-\d.]+)\)\s+\(width ([\d.]+)\)"
+    for m in re.finditer(pat, txt):
+        x0, y0, x1, y1, w = map(float, m.groups())
+        for k in widths:
+            if abs(w - k) < 1e-6:
+                tot[str(k)] += ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
+    return {k: round(v, 3) for k, v in tot.items()}
+
+
+def ses_sha(d: Path) -> dict:
+    return {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted((d / "fr-work").glob("*.ses"))}
+
+
+def route(tag: str | None = None, seed: int = 0):
     ctl = json.loads((OUT / "control.json").read_text())
     if not ctl["PASS"]:
         print(json.dumps({"word": "NOT MEASURED", "why": "control failed"}))
         return
     g = gate()
+    if tag and not g and float(Path("/proc/loadavg").read_text().split()[0]) >= 1.0:
+        g = "1-minute load >= 1.0"
     if g:
         print(json.dumps({"word": "NOT RUN", "gate": g}))
         return
-    placed, routed = IN / "placed.kicad_pcb", IN / "routed.kicad_pcb"
-    log = open(IN / "router.log", "w")
+    IND, OUTD = (IN, OUTB) if not tag else (OUT / f"in-{tag}", OUT / f"out-{tag}")
+    if tag:
+        IND.mkdir(exist_ok=True)
+        for n in ("placed.kicad_pcb", "placed.kicad_pro"):
+            shutil.copyfile(IN / n, IND / n)
+    placed, routed = IND / "placed.kicad_pcb", IND / "routed.kicad_pcb"
+    log = open(IND / "router.log", "w")
     up0 = Path("/proc/loadavg").read_text().strip()
     t0 = time.monotonic()
-    p = subprocess.Popen(["uv", "run", "python", "-m", "router.fr_keepout", str(placed), str(routed), "300", "0"],
+    p = subprocess.Popen(["uv", "run", "python", "-m", "router.fr_keepout", str(placed), str(routed), "300", str(seed)],
                          stdout=log, stderr=subprocess.STDOUT)
     try:
         p.wait(timeout=340)
     except subprocess.TimeoutExpired:
         p.kill()
-    res = {"wall_s": round(time.monotonic() - t0, 1), "rc": p.returncode, "loadavg_before": up0,
+    res = {"tag": tag or "1", "seed": seed, "wall_s": round(time.monotonic() - t0, 1), "rc": p.returncode, "loadavg_before": up0,
            "loadavg_after": Path("/proc/loadavg").read_text().strip()}
-    RES = OUT / "result.json"
+    RES = OUT / ("result.json" if not tag else f"result-{tag}.json")
     if not routed.exists() or p.returncode != 0:
         res["word"] = "NOT MEASURED"
         res["why"] = "route did not finish"
         RES.write_text(json.dumps(res, indent=1))
         print(json.dumps(res))
         return
-    OUTB.mkdir(exist_ok=True)
+    OUTD.mkdir(exist_ok=True)
     rest = restore(routed.read_text())
-    out = OUTB / "routed.kicad_pcb"
+    out = OUTD / "routed.kicad_pcb"
     out.write_text(rest)
-    shutil.copyfile(sw.RUN1 / "placed.kicad_pro", OUTB / "routed.kicad_pro")
+    shutil.copyfile(sw.RUN1 / "placed.kicad_pro", OUTD / "routed.kicad_pro")
     real = sw.RUN1 / "placed.kicad_pcb"
     from eval import drc, metrics
     t = metrics.tiers(str(real), str(out))
     res.update(T0=t["T0_integrity_ok"], T1=t["T1_shorts"], T2=t["T2_legal_completion"], T3=t["T3_drc_errors"],
                open=t["detail"].get("unconnected_legal"))
-    dest = OUTB / "routed_drc.json"
+    dest = OUTD / "routed_drc.json"
     drc.run(out, rules_from=real, severity_overrides=metrics.POLICY, keep_json=dest)
     d = json.loads(dest.read_text())
     run1 = json.loads((sw.RUN1 / "routed_drc.json").read_text())
@@ -204,7 +229,7 @@ def route():
     res["count"] = c
     # wires by width in every ses
     wires = {}
-    for f in sorted((IN / "fr-work").glob("*.ses")):
+    for f in sorted((IND / "fr-work").glob("*.ses")):
         txt = f.read_text()
         r = re.search(r"\(resolution\s+(\w+)\s+(\d+)\)", txt)
         div = float(r.group(2)) if r else 1.0
@@ -215,6 +240,9 @@ def route():
             cnt[um] = cnt.get(um, 0) + 1
         wires[f.name] = cnt
     res["ses_wires_by_width"] = wires
+    res["ses_sha256"] = ses_sha(IND)
+    res["len_mm"] = seg_lengths(out)
+    res["nets_nothing_open"] = sum(1 for n in {e["net"] for e in sw.listed()} if sw.open_by_net(d).get(n, 0) == 0)
     res["resolution_note"] = "units per resolution line, see ses"
     res["neck_wires"] = sum(n for cnt in wires.values() for w, n in cnt.items() if w < 500)
     res["widths"] = sw.widths(out, {e["net"] for e in sw.listed()})
@@ -249,5 +277,22 @@ def route():
                       "new_types": by, "wall_s": res["wall_s"]}))
 
 
+def _args(argv):
+    tag, seed, i = None, 0, 0
+    while i < len(argv):
+        if argv[i] == "--tag":
+            tag, i = argv[i + 1], i + 2
+        elif argv[i] == "--seed":
+            seed, i = int(argv[i + 1]), i + 2
+        else:
+            raise SystemExit(f"unknown argument {argv[i]}")
+    return tag, seed
+
+
 if __name__ == "__main__":
-    {"prepare": prepare, "control": control, "route": route}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: print(__doc__))()
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "route":
+        t, sd = _args(sys.argv[2:])
+        route(t, sd)
+    else:
+        {"prepare": prepare, "control": control}.get(cmd, lambda: print(__doc__))()
