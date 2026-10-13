@@ -12,6 +12,15 @@ def test_gap_rule_one_pair():
     assert not blocked(0.5, 0.3, 0.2, 0.15)     # gap 0.25 >= 0.15
 
 
+def test_pth_end_reading():
+    from measure_escape_width import parse_end
+    d = "PTH pad 3 [Net-(C1-Pad2)] of IC1"
+    assert parse_end(d, "L") is None                       # reading L: OTHER-END
+    assert parse_end(d, "P") == ("3", "Net-(C1-Pad2)", "IC1")
+    assert parse_end("Pad 1 [GND] of R12 on F.Cu", "L") == ("1", "GND", "R12")
+    assert parse_end("Track [GND] on B.Cu, length 0.6 mm", "P") is None
+
+
 def test_classify():
     e = {"d": 0.5, "m_nb": 0.3, "c": 0.2}
     free = {"d": None, "m_nb": 0.0, "c": 0.2}

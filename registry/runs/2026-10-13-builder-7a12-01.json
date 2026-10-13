@@ -1,0 +1,19 @@
+{
+  "run_id": "2026-10-13-builder-7a12-01",
+  "role": "builder",
+  "task": "pcb-7a12",
+  "hypothesis": "narrowing to the board minimum track width reaches at least .010 mean T2 on dev-v2 (stored boards, DRC only; measure, no version)",
+  "commit": "41205c1",
+  "config": {"script": "scripts/measure_escape_width.py --suite both --reading L|P; scripts/width_reach_report.py",
+             "input_A": "runs/eval/joint-search-v2-place-v2-e7-r1/place-v2",
+             "input_B": "runs/eval/fr-keepout@v23-e7/dev-v2"},
+  "dataset": "place-v2 (35), dev-v2 (56)",
+  "seeds": [],
+  "budget": {"wall_s": 4200, "gpu_h": 0},
+  "used": {"wall_s": 600, "gpu_h": 0},
+  "outputs": ["runs/builder/width-reach/summary.json", "runs/builder/width-reach/table1.tsv",
+              "runs/builder/width-reach/table2.tsv"],
+  "informational_metrics": {"word": "NO-WIDTH-REACH", "R_B_P": 0.0, "R_A_P": 0.00788, "R_A_L": 0.00333,
+                            "drc_runs": 15},
+  "status": "done"
+}
