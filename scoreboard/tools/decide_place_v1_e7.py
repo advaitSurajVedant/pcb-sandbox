@@ -85,6 +85,30 @@ R7_AMENDMENT_2 = (
     "untouched: the report must come out the same but for its tree block, which now also names the comparison's "
     "source. The tree guard (R7's list and the first amendment's checks) is not changed by this amendment: the "
     "record step of a release that edits eval/ still has to amend it before the tool runs in that tree.")
+# Third amendment of rule R7 (pcb-sy38 step 2, 2026-10-13; rulings runs/referee/pcb-sy38/ruling-r7.md point 5 and
+# ruling-step2.md sections 5 and 7, older than this edit). R7's text, its hash and the first two amendments stay byte
+# for byte; this one has its own hash in AMEND3_FILE (step `amend3`, written once).
+G1_COMMIT = "4507179"
+G1_EVAL_FILES = ("eval/compare.py", "eval/tests/test_compare.py", "eval/PROTOCOL.md", "eval/tests/test_p1_release.py")
+G1_NAMES = ("eval/compare.py", "eval/tests/test_compare.py")  # a tree that names one of them is read by amendment 3
+AMEND3_FILE = "runs/referee/place-v1-section6/amendment3-r7.json"
+R7_AMENDMENT_3 = (
+    "R7 AMENDMENT 3 (pcb-sy38 step 2, 2026-10-13; the Referee's rulings runs/referee/pcb-sy38/ruling-r7.md point 5 "
+    "and ruling-step2.md sections 5 and 7, its content named before release g1's commit existed; made with no row "
+    "read anew). Since release g1 (4507179, the corrected promote comparison) eval/ may differ from e7's release "
+    "commit fdd5eef also in eval/compare.py and eval/tests/test_compare.py. A tree in which `git diff --name-only "
+    "fdd5eef <tree> -- eval` names either of the two is read so: all four files of release g1 (those two, "
+    "eval/PROTOCOL.md and eval/tests/test_p1_release.py) must have the blob ids they have at 4507179, read from "
+    "git; every other path named must be in R7's list or be one of the first amendment's two files, those with "
+    "d12108c's blob ids as before. In such a tree the first amendment's check that the loaded files have fdd5eef's "
+    "blob ids IN THE TREE no longer decides for eval/compare.py, which is one of g1's four and is held to 4507179's "
+    "id instead (the check's reading stays in the tree block as information); for eval/__init__.py it decides as "
+    "before. Why that is safe: since amendment 2 the comparison's bytes come from fdd5eef through git and are "
+    "checked by blob id, so the tree's copy of eval/compare.py says nothing about what was computed. A tree that "
+    "names neither of the two is read exactly as before, that check included. A blob id git does not give counts as "
+    "wrong. The comparison this tool computes with stays e7's (amendment 2): reading place-v1 under g1's comparison "
+    "is a separate task with its own tool and report. R7's text, its hash, the first two amendments, R1 to R6 and "
+    "every word and number of the reading are untouched: the report must come out the same but for its tree block.")
 HEX = re.compile(r"^[0-9a-f]{40}$")
 PIN_KEYS = ("name", "commit", "eval_commit", "budget_s", "seed")
 RULES = [
@@ -161,20 +185,38 @@ def amendment_sha() -> str:
     return sha(R7_AMENDMENT.encode())
 
 
-def tree_decide(names, at_tree: dict, at_h2: dict, loaded_tree: dict, loaded_release: dict) -> dict:
-    """R7 with its amendment, on read or made-up inputs. names = eval/ paths git names as different from fdd5eef;
+def amendment3_sha() -> str:
+    return sha(R7_AMENDMENT_3.encode())
+
+
+def tree_decide(names, at_tree: dict, at_h2: dict, loaded_tree: dict, loaded_release: dict,
+                g1_tree: dict | None = None, g1_release: dict | None = None) -> dict:
+    """R7 with its amendments, on read or made-up inputs. names = eval/ paths git names as different from fdd5eef;
     at_tree / at_h2 = blob id of each h2 file in the tree and at d12108c; loaded_tree / loaded_release = blob id of
-    each LOADED_EVAL file in the tree and at fdd5eef. A blob id git did not give counts as wrong."""
+    each LOADED_EVAL file in the tree and at fdd5eef; g1_tree / g1_release = blob id of each G1_EVAL_FILES file in the
+    tree and at 4507179 (amendment 3: read only when names holds one of G1_NAMES). A blob id git did not give counts
+    as wrong. A tree that names none of G1_NAMES gets the keys and values it got before amendment 3."""
     names = sorted(set(names))
-    outside = [n for n in names if n not in ALLOWED_EVAL_DIFF and n not in H2_EVAL_DIFF]
+    g1 = any(n in G1_NAMES for n in names)
+    outside = [n for n in names if n not in ALLOWED_EVAL_DIFF and n not in H2_EVAL_DIFF
+               and not (g1 and n in G1_NAMES)]
     named = [n for n in names if n in H2_EVAL_DIFF]
     wrong = [n for n in named if not HEX.match(str(at_tree.get(n) or "")) or at_tree.get(n) != at_h2.get(n)]
     moved = [n for n in LOADED_EVAL
              if not HEX.match(str(loaded_tree.get(n) or "")) or loaded_tree.get(n) != loaded_release.get(n)]
-    return {"eval_differs_from_release_only_in": names, "ok": not outside and not wrong and not moved,
-            "outside_r7_and_amendment": outside, "h2_files_named": named, "h2_files_not_at_d12108c": wrong,
-            "loaded_eval_files_not_at_release": moved,
-            "loaded_eval_blobs": {n: loaded_tree.get(n) or None for n in LOADED_EVAL}}
+    d = {"eval_differs_from_release_only_in": names, "ok": not outside and not wrong and not moved,
+         "outside_r7_and_amendment": outside, "h2_files_named": named, "h2_files_not_at_d12108c": wrong,
+         "loaded_eval_files_not_at_release": moved,
+         "loaded_eval_blobs": {n: loaded_tree.get(n) or None for n in LOADED_EVAL}}
+    if g1:  # amendment 3: g1's four files by blob id; eval/compare.py's in-tree check is information there
+        g1_tree, g1_release = g1_tree or {}, g1_release or {}
+        g1_wrong = [n for n in G1_EVAL_FILES
+                    if not HEX.match(str(g1_tree.get(n) or "")) or g1_tree.get(n) != g1_release.get(n)]
+        decides = [n for n in LOADED_EVAL if n not in G1_EVAL_FILES]
+        d.update({"ok": not outside and not wrong and not g1_wrong and not [n for n in moved if n in decides],
+                  "g1_files_named": [n for n in names if n in G1_EVAL_FILES], "g1_files_not_at_4507179": g1_wrong,
+                  "in_tree_check_decides_for": decides})
+    return d
 
 
 def tree_read(root: Path = ROOT, rev: str | None = None) -> dict:
@@ -189,7 +231,8 @@ def tree_read(root: Path = ROOT, rev: str | None = None) -> dict:
         return out if rc == 0 else ""
     rc, out = git("diff", "--name-only", RELEASE_COMMIT, *([rev] if rev else []), "--", "eval")
     d = tree_decide(out.split(), {n: blob(n, rev) for n in H2_EVAL_DIFF}, {n: blob(n, H2_COMMIT) for n in H2_EVAL_DIFF},
-                    {n: blob(n, rev) for n in LOADED_EVAL}, {n: blob(n, RELEASE_COMMIT) for n in LOADED_EVAL})
+                    {n: blob(n, rev) for n in LOADED_EVAL}, {n: blob(n, RELEASE_COMMIT) for n in LOADED_EVAL},
+                    {n: blob(n, rev) for n in G1_EVAL_FILES}, {n: blob(n, G1_COMMIT) for n in G1_EVAL_FILES})
     if rc != 0:
         d.update({"ok": False, "git_diff_failed": True})
     return d
@@ -200,7 +243,8 @@ def tree_check(problems: list, root: Path = ROOT) -> dict:
     d = tree_read(root)
     if not d["ok"]:
         why = {k: d[k] for k in ("outside_r7_and_amendment", "h2_files_not_at_d12108c",
-                                 "loaded_eval_files_not_at_release", "git_diff_failed") if d.get(k)}
+                                 "loaded_eval_files_not_at_release", "g1_files_not_at_4507179", "git_diff_failed")
+               if d.get(k)}
         problems.append(f"eval/ differs from {RELEASE_COMMIT} outside the allowed files: {json.dumps(why)[:200]}")
     if d["h2_files_named"]:  # the amendment carries this reading: its text must be the fixed one
         af = root / AMEND_FILE
@@ -208,6 +252,12 @@ def tree_check(problems: list, root: Path = ROOT) -> dict:
         if fixed.get("sha256") != amendment_sha():
             problems.append(f"the R7 amendment is not fixed: run `{ME} amend` first")
         d["r7_amendment"] = {"sha256": amendment_sha(), "written": fixed.get("written"), "file": AMEND_FILE}
+    if d.get("g1_files_named"):  # amendment 3 carries this reading: its text must be the fixed one
+        af = root / AMEND3_FILE
+        fixed = json.loads(af.read_text()) if af.exists() else {}
+        if fixed.get("sha256") != amendment3_sha():
+            problems.append(f"the R7 amendment 3 is not fixed: run `{ME} amend3` first")
+        d["r7_amendment_3"] = {"sha256": amendment3_sha(), "written": fixed.get("written"), "file": AMEND3_FILE}
     return d
 
 
@@ -463,6 +513,17 @@ def main(argv: list) -> int:
         p.write_text(json.dumps({"sha256": rules_sha(), "written": time.strftime("%Y-%m-%d %H:%M:%S"),
                                  "rules": RULES}, indent=1) + "\n")
         print(json.dumps({"rules": "written", "sha256": rules_sha()[:16], "file": RULES_FILE}))
+        return 0
+    if argv[:1] == ["amend3"]:  # the hash of the R7 amendment 3 (pcb-sy38 step 2), written once; reads no row
+        p = ROOT / AMEND3_FILE
+        if p.exists():
+            same = json.loads(p.read_text()).get("sha256") == amendment3_sha()
+            print(json.dumps({"amendment_3": "already written", "same_text": same}))
+            return 0 if same else 2
+        p.write_text(json.dumps({"sha256": amendment3_sha(), "written": time.strftime("%Y-%m-%d %H:%M:%S"),
+                                 "amends": "R7", "rules_sha256": rules_sha(), "first_amendment_sha256": amendment_sha(),
+                                 "amendment_2_sha256": amendment2_sha(), "text": R7_AMENDMENT_3}, indent=1) + "\n")
+        print(json.dumps({"amendment_3": "written", "sha256": amendment3_sha()[:16], "file": AMEND3_FILE}))
         return 0
     if argv[:1] == ["amend2"]:  # the hash of the R7 amendment 2 (pcb-sy38), written once; reads no row
         p = ROOT / AMEND2_FILE
