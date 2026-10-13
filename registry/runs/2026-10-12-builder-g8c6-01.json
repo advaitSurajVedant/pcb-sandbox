@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-12-builder-g8c6-01",
+  "role": "builder",
+  "task": "pcb-g8c6",
+  "hypothesis": "open connections whose pad is blocked at the netclass track width but free at the board minimum make R >= .005 mean T2 on place-v2",
+  "commit": "53cb743",
+  "config": {"script": "scripts/measure_escape_width.py", "measure": true, "routing": false},
+  "dataset": "runs/eval/joint-search-v2-place-v2-e7-r1/place-v2 (stored rows, 35 boards)",
+  "seeds": [],
+  "budget": {"wall_s": 300, "gpu_h": 0},
+  "used": {"wall_s": 10, "gpu_h": 0},
+  "outputs": ["runs/builder/escape-width/summary.json", "runs/builder/escape-width/table.tsv"],
+  "informational_metrics": {"word": "NO-WIDTH-REACH", "R_A": 0.00333, "R_A2": 0.00354, "escape_riser": 15, "input_B": "NOT MEASURED"},
+  "status": "done"
+}
