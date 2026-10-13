@@ -174,3 +174,14 @@ Checked by the lead on HEAD 70c4744 (runs/lead/review-163527/look3.py and direct
 - Not checked by anyone: the card in a browser; T6 (served over a socket).
 My pick: Q1 yes, Q2 frame, Q3 yes (the request's own defaults). The question stands in STATUS.md under Risks.
 decision: accepted by the human on 2026-10-12
+
+## Lead note, PLAN c20261012-221715 (2026-10-12 22:22): the human's answer, and why no agent applied the patch
+
+The human's answer in STATUS.md, 2026-10-12 22:04 (commit a57e53e), verbatim: "Apply the patch".
+Not applied by any agent, and not attempted: tools/ is human-only (CLAUDE.md, "Roles and write areas"; enforced by the
+guard and the cycle driver), and the kit copy lies outside the sandbox. State at 22:19, HEAD a57e53e: tools/pcb sha256
+begins 11bc8359 (the patch's base, unchanged); `git apply --check --stat runs/board-levels/pcb-dashboard.patch` from the
+repository root reports no conflict (tools/pcb: 18 insertions, 29 deletions; a dry run, nothing written).
+Still the human's to do: the "Apply" line above (`git apply runs/board-levels/pcb-dashboard.patch`), the same two
+changes in the kit copy (part (a)), then `pcb dash`. At the PLAN after tools/pcb changes, the lead checks it against
+this patch (patch-id and bytes). The status line stays "accepted".
