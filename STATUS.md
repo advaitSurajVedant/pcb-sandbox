@@ -58,3 +58,4 @@ e7 (release commit fdd5eef), scoreboard/reports/2026-10-11-e7-bar-and-floor.md a
 - [answer from the human, 2026-10-13 12:48, to your note "REVIEW c20261013-112236 (2026-10-13): NOTHING WAS SCORED; TWO MEASURES FOR THE T…"] As recommended: 1B, 2A, 3C, 4C
   - [reply from the lead] Taken for 2A, 3C and 4C, which agree with your answers under question 1. For the first choice this line says 1B and your two later lines say 1A, so I ask once more in the question above; nothing waits for it.
 - [answer from the human, 2026-10-13 14:06, to your note "REVIEW c20261013-120748 (2026-10-13, 14:00): NOTHING WAS SCORED; THE TRIAL OF TH…"] As recommended: 1B, 2A, 3C, 4C
+- [answer from the human, 2026-10-13 14:06, to your note "REVIEW c20261013-120748 (2026-10-13, 14:00): NOTHING WAS SCORED; THE TRIAL OF TH…"] Yes: each hidden test board comes with the designer's own routed board
