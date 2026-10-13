@@ -1,0 +1,8 @@
+{"run_id": "2026-10-12-builder-0cxr-02", "role": "builder", "task": "pcb-0cxr",
+ "hypothesis": "0.2 mm track width on the 33 listed nets closes >=19 of 37 open U1 connections on stm32f407riser",
+ "commit": "7c0716d", "config": {"router": "fr_keepout v21 command, 300 s, class escape02 width 0.2"},
+ "dataset": "place-v2 board newer-motor-controllers_stm32f407riser", "seeds": [0],
+ "budget": {"wall_s": 340, "gpu_h": 0}, "used": {"wall_s": 264, "gpu_h": 0},
+ "outputs": ["runs/builder/riser-width-screen/result.json", "runs/builder/riser-width-screen/README.md"],
+ "informational_metrics": {"word": "SCREEN-NULL (T0 only)", "closed_strict": 37, "open": 8, "T2": 0.942, "T0": false},
+ "status": "done"}
