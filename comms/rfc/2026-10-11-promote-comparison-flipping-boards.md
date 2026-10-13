@@ -1,6 +1,6 @@
 # Request: the promote comparison's "not worse" test fails the champion's own runs
 
-From: lead, PLAN c20261011-162843 (2026-10-11). Needs: the human (an evaluator release). Status: open.
+From: lead, PLAN c20261011-162843 (2026-10-11). Needs: the human (an evaluator release). Status: answered (the human's letter was written in STATUS.md, see the end of this file; what followed is the release request comms/rfc/2026-10-11-promote-comparison-release.md, status accepted, the human's yes is commit 6509722). Not open: header corrected by the lead at REVIEW c20261013-053427.
 
 In short: before a new router version may replace the one in use, the Referee runs a strict comparison, and one
 of its conditions is "not worse". Today the Referee tried that comparison on the router in use itself: each of its
