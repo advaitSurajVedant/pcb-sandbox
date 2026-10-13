@@ -1,0 +1,38 @@
+{
+ "task": "pcb-n4o3",
+ "line": "joint-search",
+ "mode": "verdict",
+ "date": "2026-10-13",
+ "suite": "place-v2",
+ "suite_sha256": "de7d9abe620190cd286b9f4b40f2ee9d20c14a67a01a0c83e31b07f0448eb75b",
+ "bar": "scoreboard/baselines/grid-e7-place-v2.json",
+ "noise": "scoreboard/noise/e7-place-v2.json",
+ "pin": "f5d8428",
+ "stem": "scoreboard/reports/2026-10-13-joint-search-v2-vs-grid-place-v2-e7",
+ "rules_file": "scoreboard/reports/2026-10-13-joint-search-v2-vs-grid-place-v2-e7.rules.json",
+ "knew": [
+  "Run 1 of joint-search-v2 on place-v2 (published run scalars): P0 35 of 35, mean T2 .928563, clean 15 of 35; the search returned placement-v4's own placement (state 0) on 25 boards.",
+  "Run 2 (published run scalars): P0 35 of 35, mean T2 .929269, clean 15 of 35; state 0 returned on 24 boards.",
+  "Run 3 (published run scalars): P0 35 of 35, mean T2 .928213, clean 16 of 35; state 0 returned on 25 boards.",
+  "From those three scalars the 3-run mean T2 of the search is about .928682: about +.330220 above the grid bar's .598462 and about +.010690 above placement-v4's published 3-run mean .917992. So before the rules were fixed I knew that the mean rises far above the grid bar and by about twice the floor .005 above placement-v4.",
+  "The grid bar on place-v2 (published): mean T2 .598462, clean 3, 2 and 2 of 35 in its three runs, 10 boards the grid does not fit; floor .005 (SE .001753), 12 of 35 boards noisy.",
+  "placement-v4 on place-v2 (published; I wrote its verdict and saw its per-board rows): P0 35 of 35 in each of 3 runs, 3-run mean T2 .917992, clean in 3 of 3 runs on 14 of 35, line_gain yes against the grid bar by rules 1, 2 and 3; in this tool's null test it reads as losing its own 2 clean-flip boards against itself.",
+  "STATUS.md's sentence that run 1 alone reads .928563 against placement-v4's .917992 (+.010571).",
+  "The informational measure pcb-e4if: the search's returned boards routed for 540 s instead of 300 s on the 6 time-bound place-v2 boards read +.001633 mean T2.",
+  "On place-v1 (published): joint-search-v2 mean T2 .997957, clean 22 of 34, line_gain yes against the grid bar; the hidden test answered yes to better on 18 boards.",
+  "Not seen: no per-board score row of the search's three runs on place-v2 (no rows.jsonl of them, no rows key of their run reports, nothing under runs/board-levels/). Per board I saw only which state the search returned, the sha256 of its placed and scored boards (the run checks) and the wave minutes."
+ ],
+ "side": {"kind": "bar"},
+ "candidate": {
+  "id": "joint-search-v2",
+  "version": "joint-search@v2",
+  "commit": "4caa5f9",
+  "source": "placer",
+  "runs": ["joint-search-v2-place-v2-e7-r1", "joint-search-v2-place-v2-e7-r2", "joint-search-v2-place-v2-e7-r3"],
+  "run_reports": [
+   "scoreboard/reports/2026-10-12-joint-search-v2-place-v2-e7-run1.json",
+   "scoreboard/reports/2026-10-13-joint-search-v2-place-v2-e7-run2.json",
+   "scoreboard/reports/2026-10-13-joint-search-v2-place-v2-e7-run3.json"
+  ]
+ }
+}

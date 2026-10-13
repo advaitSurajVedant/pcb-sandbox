@@ -1,0 +1,11 @@
+{
+ "task": "pcb-n4o3",
+ "tool": "scoreboard/tools/gain_place_suite_e7.py",
+ "tool_sha256": "6d139b0432475941d9fd587532812b32b29b11bee53906e60f2b98f9fa65d23e",
+ "cfg": "scoreboard/reports/2026-10-13-joint-search-v2-vs-placement-v4-place-v2-e7.cfg.json",
+ "cfg_sha256": "c892e9336054394d91b224110488103a51d39e587077a34cded84e01c6eca4b1",
+ "file": "scoreboard/reports/2026-10-13-joint-search-v2-vs-placement-v4-place-v2-e7.md",
+ "what": "the head of the .md up to and including the marker line",
+ "time": "2026-10-13 08:18:20",
+ "sha256": "87e0f4d638a337b60600255586b768b149363901bf1d32f227029051b91cd548"
+}
