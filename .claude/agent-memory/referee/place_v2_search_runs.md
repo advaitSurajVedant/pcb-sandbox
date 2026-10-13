@@ -1,6 +1,6 @@
 ---
 name: place-v2-search-runs
-description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 and run 1 of 3 done 2026-10-12 (mean T2 .928563, clean 15 of 35): the main-tree ruling for a search candidate and its named check, the split-run ruling, its byte witness and the split checks that replace the report tool's one-commit check, what the recorder's post reading does not check, the tools for runs 1 to 3, the minutes a run takes, and the traps found
+description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 and run 1 of 3 done 2026-10-12 (mean T2 .928563, clean 15 of 35), run 2's first half done 2026-10-13 (unread): the main-tree ruling for a search candidate and its named check, the split-run ruling, its byte witness and the split checks that replace the report tool's one-commit check, what the recorder's post reading does not check, the tools for runs 1 to 3, the minutes a run takes, and the traps found
 metadata:
   type: project
 ---
@@ -46,6 +46,14 @@ rows, P0 35 of 35, mean T2 .928563, clean 15 of 35, state 0 returned on 25 board
 checks 26. Second half 44.2 min (8.82, 7.03, 8.97, 7.42, 8.92, 2.25). NEXT = the lead's word on the replaced check,
 pcb-h8bb, then runs 2 and 3 by the handoff 2026-10-12-pcb-n4o3-run1.md (each run needs half.py's witness and a plain
 cp of <run>.record.json to <run>.record.half1.json after wave 6, and its line in CFG["runs"] AND CFG["split"]).
+
+**Run 2, first half DONE 2026-10-13 01:30 (waves 1 to 6, 18 boards, no score read, no tool edit):** minutes 8.88,
+4.05, 3.65, 8.98, 8.9, 7.48 (41.9, as run 1's); HEAD b2a65e5; witness + record copy written after wave 6's
+background notice. NEXT = its second half by the handoff 2026-10-13-pcb-n4o3-run2-half1.md (step 6 there: the run's
+line in CFG["runs"], `2: 6` in CFG["split"], the test pin at line 171 becomes {1: 6, 2: 6}); then run 3, two steps.
+A half with no tool work = about 30 calls and 1.6 dollars: the lead's order for a run step is "a failed check is
+recorded and ends the step, no tool edit, no investigation" (PLAN c20261012-224516). Before wave 1 read run 1's
+launch key with `jq '.key'` on runs/eval/<run 1>/place-v2/meta.json (source, commit, cmd, cap, manifest sha; no row).
 
 Lesson of run 1's report (the costly one):
 - The published version tool's closing check tree_one_commit_clean_eval asks for ONE HEAD commit over all waves; a
