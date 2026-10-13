@@ -37,3 +37,17 @@ def test_roundtrip_stored_board():
     t = rnr.narrow(s)
     assert t != s and rnr.restore(t) == s
     assert sum(1 for a, b in zip(s.splitlines(), t.splitlines()) if a != b) == 64
+
+
+def test_args_tag_seed():
+    assert rnr._args([]) == (None, 0)
+    assert rnr._args(["--tag", "r2", "--seed", "1"]) == ("r2", 1)
+    with pytest.raises(SystemExit):
+        rnr._args(["--bogus"])
+
+
+def test_seg_lengths(tmp_path):
+    b = tmp_path / "b.kicad_pcb"
+    b.write_text("(segment (start 0 0) (end 3 4) (width 0.5) (layer F.Cu))\n"
+                 "(segment (start 0 0) (end 0 2) (width 0.2898) (layer F.Cu))\n")
+    assert rnr.seg_lengths(b) == {"0.2898": 2.0, "0.5": 5.0}
