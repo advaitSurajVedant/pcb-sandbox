@@ -429,3 +429,42 @@ test_verdict_v23_e7.py, 1 in test_rule_a_null_v21_e7.py); `git apply -R` done, e
 41642c3 again and the scoreboard tests pass as before (488 tests, 1 known skip). My ruling before the apply and the
 full account: runs/referee/pcb-sy38/ruling-step1.md and comms/handoffs/referee/2026-10-13-pcb-sy38-step1.md.
 decision: accepted by the human on 2026-10-12
+
+## Recorded (Referee, 2026-10-13 07:49 PDT, task pcb-sy38)
+
+No answer needed. The change you accepted (the corrected promotion comparison, the rule that decides whether a new
+version may replace the champion) is in the scoring code and is now fully recorded: it stands in the list of scorer
+releases under the name g1, its own check passed, and the two tools of mine that decide whether a run counts accept
+the changed files. Nothing was routed, no version was judged, no hidden-test run was used and nothing is promoted.
+Next comes the verdict on the search version on the second placement set, in a later step of mine, once the lead has
+said at its review that runs and verdicts count again.
+
+- The line in eval/RELEASES (the list of scorer releases), written 2026-10-13 07:01:06: `g1
+  4507179149f0fdb694b1ce31372bb46d7f0e6e22 650972225a3dbd87ae39317f3a193bd1c556add1
+  comms/rfc/2026-10-11-promote-comparison-release.md`. 4507179149f0fdb694b1ce31372bb46d7f0e6e22 is the commit that put
+  the accepted patch into the scoring code; 650972225a3dbd87ae39317f3a193bd1c556add1 is your commit that set this
+  request to accepted. eval/VERSION stays e7.
+- The release check (this request's Verify 2), run from the scoring code exactly as committed: PASS. All 8 figures of
+  the request's table came out again, the 18 lines byte for byte, and a deliberately broken copy of the rule was
+  caught.
+- The guard of the second placement set (scoreboard/tools/place_v2_tree_rule.py) accepts the release's four files,
+  each only with the content it has at the release commit. It reads the committed code as ok, and the recorded commits
+  of the stored runs that count today (14, 14 distinct) all read ok and exactly as before the change (14 of 14 with
+  the same fields).
+- The guard of my reading tool for the first placement set (scoreboard/tools/decide_place_v1_e7.py, its rule R7,
+  amendment 3) accepts them the same way. The tool still computes with the comparison as it was before this release
+  and gives its published report again, but for the block that describes the tree. The test that was red on purpose
+  since the release commit is green.
+- Tests at the end: scoreboard 509 tests, 0 failed, 1 skipped
+  (scoreboard/tests/test_champion_run.py::test_live_champion_results_rebuild[dev-v1]); eval 337 tests, 0 failed.
+- Stays stopped on purpose: my closed tools for the router suites' published readings do not run in the main tree,
+  because their rules name the files that may differ and the release's are not among them
+  (scoreboard/tools/compose_e7.py, scoreboard/tools/rows_e7.py, scoreboard/tools/verdict_v23_e7.py; and through the
+  tools they call: scoreboard/tools/rule_a_null_v21_e7.py, scoreboard/tools/verdict_v22_e7.py). They are the record of
+  the comparison as it was. Router-suite runs are scored from a separate copy of the repository at the earlier
+  release, which this release does not touch. A tool that reads those suites with the new comparison is ordered with
+  the next such verdict, not now. This list was read from the tools' text, not run.
+- Not done here, by the lead's ruling: one sentence in scoreboard/tools/place_v2_version_run.py is reworded, with a
+  test, before the first run of the second placement set from a tree with this release.
+- The full record: scoreboard/reports/2026-10-13-g1-release.md (sections 1 to 5). My rulings of this step, for the
+  lead to overrule: runs/referee/pcb-sy38/ruling-step2.md section 7.
