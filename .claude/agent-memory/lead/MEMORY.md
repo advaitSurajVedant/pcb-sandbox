@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a screen's PASS that leads to a question for the human, beside half a scored run](review_screen_pass_checks_with_control_and_half_run_witness.md) — scorer calls on the unedited input + a control that must fire; witness hash; plain line in STATUS, detail in comms/reviews
 - [PLAN: the month's last hidden-test run wanted by two promotions, one behind a pending verdict](plan_last_hidden_run_two_uses_rule_keyed_to_pending_verdict.md) — rule keyed to the verdict; the human's answer verbatim; fix's worth from r3.json
 - [REVIEW of a yes that rests on one board, beside a screen null caused by my spec's class-list order (T0)](review_one_board_gain_and_screen_null_from_class_order.md) — print tier keys first (vacuous checks); word stands, confirm fixed before data, load gate
 - [PLAN after the scoring job ended; the human answers "Apply the patch" for a human-only file](plan_job_ended_human_says_apply_patch_and_load_fact.md) — no attempt, dry-run check + their command + options; load fact on the bead before any row
