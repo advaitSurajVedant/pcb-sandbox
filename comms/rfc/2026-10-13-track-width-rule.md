@@ -197,3 +197,15 @@ lead note (REVIEW c20261013-104924, 2026-10-13; informational; added at the end,
    needs its own hidden-test run on the new inputs (October: 1 run left). Ruled at the PLAN after the human's answer.
 6. My pick equals the Referee's: 1B, 2A, 3C, 4C. The question is put to the human as two [human] lines in STATUS.md
    at this REVIEW (the four choices; the hidden boards' originals).
+
+## Limits table
+
+Added 2026-10-13 11:55 by the Referee (task pcb-bwt0; informational, nothing routed, nothing above this heading changed).
+The designer's narrowest width on every net of every suite board, from the suites' input side. In brackets:
+boards where a width rises; boards that change only by a lower width; boards that change only through the fall-back.
+- dev-v1: 4C with 1B changes the rule file of 5 of 97 boards (97 tabled) [5; 0; 0; by reference kind, boards changing: PLANTED 0 of 90, SUITE-REFERENCE 5 of 7]
+- dev-v2: 4C with 1B changes the rule file of 34 of 56 boards (56 tabled) [24; 10; 1]
+- place-v1: 4C with 1B changes the rule file of 21 of 34 boards (34 tabled) [17; 4; 1]
+- place-v2: 4C with 1B changes the rule file of 20 of 35 boards (35 tabled) [10; 10; 3]
+Controls: a (the earlier count's GIVEN-NARROWER and GIVEN-WIDER nets, both ways) pass; b (no reference track under its own limit) pass; c (the riser's 56 nets) pass; d tests on made-up boards.
+Report: scoreboard/reports/2026-10-13-track-width-limits.md (boards that stay are named there).
