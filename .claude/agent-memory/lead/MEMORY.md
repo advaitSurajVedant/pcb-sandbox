@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN where the human's answer exposed a wrong premise in my question (a stored table held the fact)](plan_human_answer_exposes_wrong_premise_in_my_question.md) — search stored tables before "we cannot see"; reading as numbered rules + table; repeated human-only request; Referee order flip
 - [PLAN that orders the fix version after a verdict: walk the promotion conditions on the GUARD suite too](plan_fix_version_after_verdict_walk_guard_suite_too.md) — guard reject kills a branch of the hidden-run rule; builder bead (state table, changed boards) + blocked scoring bead; cond.py + apply.py in 13 calls
 - [REVIEW of a verdict on the deciding suite beside a comparison yes on one board by .0007 and an inherited-short word](review_verdict_second_suite_narrow_comparison_and_inherited_defect_word.md) — check.py + apply.py in 14 calls; put-up rule followed; Best rule on every line; no $var loops
 - [PLAN that sends a verdict and orders the promotion-reading tool before it: walk section 6's conditions against published facts first](plan_send_verdict_and_walk_promotion_conditions.md) — condition 1 (T1 = 0) fails on a known short = the builder's target + hidden-run guard; A = B control's word from every condition; blocked-by dep; check.py without a row
