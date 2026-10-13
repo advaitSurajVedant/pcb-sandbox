@@ -1,6 +1,6 @@
 ---
 name: place-v2-search-runs
-description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 and run 1 of 3 done 2026-10-12 (mean T2 .928563, clean 15 of 35), run 2 done 2026-10-13 (mean T2 .929269, clean 15 of 35), run 3 not started: the main-tree ruling for a search candidate and its named check, the split-run ruling, its byte witness and the split checks that replace the report tool's one-commit check, what the recorder's post reading does not check, the tools for runs 1 to 3, the minutes a run takes, and the traps found
+description: pcb-n4o3 (joint-search-v2 on place-v2 under e7) — step 0 and run 1 of 3 done 2026-10-12 (mean T2 .928563, clean 15 of 35), run 2 done 2026-10-13 (mean T2 .929269, clean 15 of 35), run 3's first half done 2026-10-13 03:43 (no score read): the main-tree ruling for a search candidate and its named check, the split-run ruling, its byte witness and the split checks that replace the report tool's one-commit check, what the recorder's post reading does not check, the tools for runs 1 to 3, the minutes a run takes, and the traps found
 metadata:
   type: project
 ---
@@ -64,6 +64,15 @@ the verdict. Facts that cost lookups this time: the summary call has a POST entr
 --boards `&& rec.py post RUN summary && rec.py waves RUN`, one foreground call, 10 s); the start limit 6 reads the
 load BEFORE a wave, a sample of 6.86 inside a wave touches nothing (LOADED = above 20): say so in the note, the
 lead once wrote "against the limit 6" for samples.
+
+**Run 3, first half DONE 2026-10-13 03:43 (waves 1 to 6, 18 boards, no score read, no tool edit):** minutes 8.8,
+3.6, 3.37, 8.98, 8.92, 7.45 (41.1); HEAD 8c9e532; no hold, no LOADED wave; witness (1348 files, 90 counted) +
+record copy written after wave 6's notice. About 30 calls, 1.1 dollars. NEXT = its second half by the handoff
+2026-10-13-pcb-n4o3-run3-half1.md (it holds the wave lists 7 to 12, the summary call, the three config lines and
+the record's field names for jq, so no lookup is needed), then pcb-sy38 and the verdict, each its own step. One
+jq call reads all 7 before-wave readings as `unique` over the named fields (2 distinct = the check's start_below
+is null), one the 6 post readings, one `jq -s` the full.jsonl: copy that from this step instead of reading keys
+first. A `cd <repo> && ...` call moves the session's working directory (use absolute paths after it).
 
 Lesson of run 1's report (the costly one):
 - The published version tool's closing check tree_one_commit_clean_eval asks for ONE HEAD commit over all waves; a
