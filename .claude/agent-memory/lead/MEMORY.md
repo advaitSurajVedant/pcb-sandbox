@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a release request (options and counts); 2nd use: the track-width rule put to the human](review_release_request.md) — own-parser recount, base of a count, DSN class blocks, pin rule vs "cheaper", 2 [human] lines
 - [PLAN: the Referee's one step goes to a release request before a long run series; my pad join before a screen at reference widths](plan_referee_step_request_before_runs_and_pad_join_check.md) — LEAD ORDER note; control on the reference itself; "joined" column read before quoting; Write + run instead of heredocs
 - [REVIEW of a NO to carried rows for a search version (its tree is router and judge) beside a table whose upper-bound word undercounts where the name join failed](review_full_runs_ruling_for_search_version_and_upper_bound_word_with_failed_join.md) — git diff --stat + value()'s imports; the frozen tool's key ruled before any row; tier keys T0_integrity_ok / T1_shorts; tally the given column
 - [PLAN where the human's answer exposed a wrong premise in my question (a stored table held the fact)](plan_human_answer_exposes_wrong_premise_in_my_question.md) — search stored tables before "we cannot see"; reading as numbered rules + table; repeated human-only request; Referee order flip
@@ -122,7 +123,6 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [REVIEW of a reading whose rule selected nothing](review_reading_with_empty_rule.md)
 - [Release accepted, VERSION bumped past the default](release_accept_version_bump.md)
 - [REVIEW of a noise-floor step](review_noise_floor_step.md)
-- [REVIEW of a release request](review_release_request.md)
 - [Wait PLAN: builder measurement from the biggest filter](wait_plan_builder_measure.md)
 - [REVIEW of a launch step](review_launch_step.md)
 - [PLAN at a job's exit code](plan_at_job_exit.md)

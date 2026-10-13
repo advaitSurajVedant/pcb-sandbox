@@ -172,3 +172,28 @@ keeps its tiers; under 4C the generator's widths equal this step's per-net minim
 rollback:
 Nothing to undo now (no eval/ file changed). After a release: the earlier evaluator and suites stay in git; rows
 keep their release label, so a withdrawn release leaves e7's rows as they are.
+
+lead note (REVIEW c20261013-104924, 2026-10-13; informational; added at the end, nothing above is changed):
+1. Own recount with another parser (runs/lead/review-111500/check.py, check.json) on place-v2, joint-search-v2 run 1:
+   35 boards; 1280 of 1280 of our nets with a track join a designer net by pad, none split; R1-NET 13 boards / 202
+   nets; R1-BOARD 2 / 84; of the 202 nets 184 have a class width in the project file below the designer's narrowest
+   and 18 (4 boards) are the router's own narrowing; 15 nets without a reference width; control R2-NET on the
+   designers' boards 17 / 143. All equal the request. GIVEN-WIDER reads 68 nets on 9 boards in my count against 100
+   on 9: my base is the nets on which we have a track (the riser has open nets), the request's is every joined net.
+   NOT recounted by me: dev-v2, the neck readings (R2-NECK, -REL), the upper bounds, the other two stored runs.
+2. Point c of the Referee's handoff, settled for run 1: the riser's router input (fr-work/board.dsn) has ONE class,
+   kicad_default, 80 nets, width 500 um; the project file beside the routed board puts all 89 nets with a pad in
+   Default (0.5 mm), and its class "wide" (0.3 mm) holds no net. The builder's "0.3 on 28 nets" is not in this run's
+   input (where it came from: not traced). The request's sentence on the riser stands.
+3. On "no router has to change" (4C): the 18 | 14 nets on 4 | 6 boards that the router narrows by itself, and the
+   9 | 10 neck nets under 3C, still break the rule under 4C; with 2A their connections are lost until the router is
+   changed. 4C removes the given-width cause (184 of 202 | 287 of 301 nets), not all of it.
+4. On 4B as the cheaper pick: every placement and search row, the grid bar's too, is routed by the pinned inner
+   router (row field inner_router: fr-keepout v21, f5d8428), and program.md says the pin changes only through a new
+   release. A router that reads the table is a new pin, so both placement suites need new routes under 4B as well
+   once a width-legal result is wanted. What 4B keeps is the old rows as lower readings, at once.
+5. Not asked above: the two gate-3 passes (the hidden test's yes for placement-v4 and for joint-search-v2) were
+   measured on today's inputs. My leaning, not a ruling: passed gates stay passed, and a promotion under the new rule
+   needs its own hidden-test run on the new inputs (October: 1 run left). Ruled at the PLAN after the human's answer.
+6. My pick equals the Referee's: 1B, 2A, 3C, 4C. The question is put to the human as two [human] lines in STATUS.md
+   at this REVIEW (the four choices; the hidden boards' originals).
