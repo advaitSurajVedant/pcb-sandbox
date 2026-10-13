@@ -11,16 +11,52 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
-**STATE 2026-10-13 14:40 (pcb-n0h7 step 1 done, bead in progress):** plan
-scoreboard/reports/2026-10-13-track-width-release-plan.md (S2 patch only, S3 lead check + request, S4 apply +
-RELEASES, S5 the four suites, S6 tree-rule successors, S7 hidden-test part, S8 floors and bars, S9 lines' bests, S10
-the deferred beads pcb-3gda, pcb-c1ii, pcb-r7bm); RULING note on the bead (runs/referee/pcb-n0h7/note-ruling.md);
-handoff 2026-10-13-pcb-n0h7-step1.md holds step 2's four checks. Names proposed: e8, <suite>-w1, h3. NEXT = step 2
-(the PATCH ONLY) after the PLAN's word on points P1 to P8.
+**STATE 2026-10-13 15:58 (step 2 = PATCH ONLY done with every control; bead in progress, S3 is the lead's):** patch
+runs/referee/pcb-n0h7/s2/e8-track-width.patch (sha256 4a4aa07a, 47570 bytes, base c44c0a9; 7 files under eval/,
+new eval/widths.py; the first patch 353aed7e failed the save control and is replaced), made by s2/make_patch.py
+(--check; --letter-1A builds the 1A tree without writing a patch, its diff sha ead24310). Controls, all in s2/:
+controls.py --dsn (7455 of 7455 nets, 120 change / 102 stay, designers' boards 0), absent_nets.py (the 2 nets with
+a quote in the name read by hand: 7455 of 7455 in KiCad's export), resave_check.py (120 of 120 equal),
+run_tests.py (336 passed + 14 skipped under each letter; canaries 25/25 under 1B, 24/24 under 1A),
+run_place_tests.py --both (the 14 skipped ones: 27 passed). Handoff 2026-10-13-pcb-n0h7-step2.md. Step 1: plan
+scoreboard/reports/2026-10-13-track-width-release-plan.md (S2 to S10), RULING note on the bead, names e8,
+<suite>-w1, h3. NEXT = the lead's S3, then S4 (apply + RELEASES) only after the human's yes; S6 = the tree guards'
+e8 successors (scoreboard tests were not run on the patch tree).
 
 **Why:** the scorer under e7 knows only max(input min_track_width, 0.1 mm) (eval/metrics.py width_floor :224-231,
 own_checks :234); the designer's widths are read nowhere in eval/. Most of the too-thin copper is the class width in
 the project file being below what the designer drew, so the width has to reach the router's input.
+
+**Facts of step 2 (do not derive again):**
+- KiCad 9.0.8 reads a net's width from its classes by `priority` ascending with Default's OWN stored value (-1 in
+  205 suite project files, 2147483647 in 238), a named class before Default at a tie. A class added at priority
+  >= 0 is IGNORED where Default is -1. Width classes go in at (lowest priority in the file) - 1.
+- The control of any rule-file writer is KiCad's own DSN export (eval.kicad_py.run("export-dsn", pcb, dsn)), read
+  by regex (eval.sexpr cannot parse a DSN; widths in um). It caught both errors above; the JSON alone looked right.
+- ground_truth.json of a pool folder holds counts and the DRC breakdown only: no per-net width. The hidden boards'
+  limits need the designer's routed board itself (the human names the file): default A cannot work.
+- A scoreboard tool imported from a detached worktree resolves git-ignored boards and fixtures INSIDE the worktree
+  (0 boards): set M.FIXTURES and each suite's root to the main tree's folders.
+- Tests on a worktree: run the MAIN tree's .venv/bin/python -m pytest from a script with subprocess cwd = the
+  worktree, NEVER by `cd` in Bash: the cd moves the session into the worktree, and after it Edit and Write on the
+  memory folder are refused as a sensitive file. bd still finds the main DB; use absolute paths and `git -C`.
+- A rule-file writer needs TWO KiCad controls before the patch is made: the DSN export (does the router see it)
+  and a pcbnew save (does the file survive it; T0 compares net_settings), s2/resave_check.py. The first patch
+  (sha 353aed7e) failed the second on 29 of 120 changed boards: a save rewrites the ORDER of the classes list.
+- pcbnew saves the classes list as Default first, then the others by name in code-point order (120 of 120 saved
+  files, 222 of 222 originals; s2/order_rule.py); eval/integrity.py:356-359 compares lists position by position.
+- eval tests on a detached worktree SKIP 14 (test_place_v1 9, test_place_v2 5) and the quiet log shows no count:
+  run with -rs, then run the skipped files with the main tree's folders linked in (s2/run_place_tests.py: FIVE
+  links, the second reference run "-rr" too; without it one test fails for a reason that is the linking's).
+- A restart after a usage limit is the same step: first check which outputs of the cut-off run exist (the test log
+  did not), apply the pending memory, then finish; waiting on a 15 min test run = a script that blocks on the
+  result file (s2/wait_for.py), since sleep is refused and polls return in seconds.
+- An edit anchor that "looks equal" and matches 0 times: shorten it to the part rg confirms, do not debug bytes.
+- Canaries: a case with "letter" is a canary only under that value of the constant and a must-stay-clean case
+  under the other; every case gets generated rule + necks files from its own source.
+- A patch-only step: new files under <task>/s2/new/, edits as exact-string substitutions on `git show HEAD:<path>`
+  asserted to match once, pins computed by the script, `git add -N` + `git diff --binary HEAD -- eval` in the
+  detached worktree; controls import eval from the worktree and assert the module's path.
 
 **Rulings and facts of step 1 (do not derive again):**
 - 102 boards stay, NOT 142: my limit table counted class widths only. The input's min_track_width is below the

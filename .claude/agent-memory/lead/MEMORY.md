@@ -1,7 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
 - [REVIEW of a release plan (corrected count, points P1..P8) beside a class table whose trial input differs from the release's](review_release_plan_count_correction_and_trial_input_differs_from_release.md)
-- [PLAN when the human answers arrive with one letter twice (1B, then 1A) and the acceptance closed beads](plan_human_answers_arrive_one_letter_twice_and_acceptance_side_effects.md)
+- [PLAN when the human answers arrive with one letter twice (1B, then 1A) and the acceptance closed beads](plan_human_answers_arrive_one_letter_twice_and_acceptance_side_effects.md) — 2nd use: a third value stamped before my re-ask; newest word taken, default withdrawn openly
 - [REVIEW of an option trial scored by today's scorer, beside "default off, not checked" rulings](review_option_trial_scored_by_todays_scorer_and_default_off_diff_read.md)
 - [PLAN that applies a runs rule fixed the cycle before and orders a routed preview of the option](plan_apply_runs_rule_and_option_preview_from_stored_placements.md)
 - [REVIEW of a no-routing table with controls beside a routed trial whose word failed on my clause](review_input_table_recount_and_trial_word_side_condition.md)
@@ -68,7 +68,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [PLAN: a block I tied to a bar 3 Referee steps away, opened as a departu…](plan_block_before_bar_and_early_reading_dry_run.md)
 - [REVIEW of an apply step of a checked patch beside a fresh-route confirm](review_apply_step_and_confirm_word.md)
 - [PLAN: a class from one route sample, fresh routes of both sides; spec fields che…](plan_fresh_route_confirm_and_risks_cut.md)
-- [REVIEW of a PATCH ONLY release step stopped by my own stop rule…](review_patch_only_release_step_and_ambiguous_class_rule.md)
+- [REVIEW of a PATCH ONLY release step; 2nd use: my check of a patch (S3) + the request to the human in the same REVIEW](review_patch_only_release_step_and_ambiguous_class_rule.md) — trial routes that never ran; trial input vs release files via pcbnew
 - [Full titles and hooks of every entry as of 2026-10-13 12:00](index_hooks_full_2026-10-13.md) — rg there when a line is too short; older: index_hooks_full_2026-10-12b.md
 - [PLAN with no letter: two waiting patches and a release step edit the same files;…](plan_waiting_patches_and_reversed_null.md)
 - [REVIEW of a Referee's patch request for the hidden-test path beside a time m…](review_path_patch_request_and_time_measure.md)

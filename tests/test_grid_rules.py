@@ -20,7 +20,7 @@ def test_switch_default_off_and_no_env():
 
 def test_command_line_switch_absent_is_nine_arguments():
     src = FB.read_text()
-    assert '+ (["grid-rules"] if GRID_RULES else [])' in src
+    assert '(["grid-rules"] if GRID_RULES else [])' in src and "+ grid_extra_args()" in src
     # the 9 base arguments: script + src dst net ua ub min_w clr edge cap
     i = src.index("subprocess.run([")
     assert src[i:i + 400].count("str(") >= 5
