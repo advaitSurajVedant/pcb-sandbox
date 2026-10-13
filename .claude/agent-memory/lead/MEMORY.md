@@ -68,7 +68,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [PLAN: a block I tied to a bar 3 Referee steps away, opened as a departu…](plan_block_before_bar_and_early_reading_dry_run.md)
 - [REVIEW of an apply step of a checked patch beside a fresh-route confirm](review_apply_step_and_confirm_word.md)
 - [PLAN: a class from one route sample, fresh routes of both sides; spec fields che…](plan_fresh_route_confirm_and_risks_cut.md)
-- [REVIEW of a PATCH ONLY release step stopped by my own stop rule…](review_patch_only_release_step_and_ambiguous_class_rule.md)
+- [REVIEW of a PATCH ONLY release step; 2nd use: my check of a patch (S3) + the request to the human in the same REVIEW](review_patch_only_release_step_and_ambiguous_class_rule.md) — trial routes that never ran; trial input vs release files via pcbnew
 - [Full titles and hooks of every entry as of 2026-10-13 12:00](index_hooks_full_2026-10-13.md) — rg there when a line is too short; older: index_hooks_full_2026-10-12b.md
 - [PLAN with no letter: two waiting patches and a release step edit the same files;…](plan_waiting_patches_and_reversed_null.md)
 - [REVIEW of a Referee's patch request for the hidden-test path beside a time m…](review_path_patch_request_and_time_measure.md)
