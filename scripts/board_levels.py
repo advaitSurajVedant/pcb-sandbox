@@ -59,7 +59,7 @@ E7 = {
         "grid packing": [("place", f"runs/eval/{r}/place-v2/") for r in
                          ("grid-place-v2-e7-aa1", "grid-place-v2-e7-aa2b", "grid-place-v2-e7-aa3b")],
         "placement-v4": [("place", f"runs/eval/placement-v4-place-v2-e7-r{i}/place-v2/") for i in (1, 2, 3)],
-        "joint-search-v2 (run 1, one run, no verdict)": [("place", "runs/eval/joint-search-v2-place-v2-e7-r1/place-v2/")],
+        "joint-search-v2 (3 runs, line_gain yes vs grid)": [("place", f"runs/eval/joint-search-v2-place-v2-e7-r{i}/place-v2/") for i in (1, 2, 3)],
     },
 }
 # extra stated figures (Referee reports) per run folder: file, field names
@@ -70,6 +70,9 @@ REPORT_STATED = {
     "runs/eval/placement-v4-place-v2-e7-r1/place-v2/": "scoreboard/reports/2026-10-12-placement-v4-place-v2-e7-run1.json",
     "runs/eval/placement-v4-place-v2-e7-r2/place-v2/": "scoreboard/reports/2026-10-12-placement-v4-place-v2-e7-run2.json",
     "runs/eval/placement-v4-place-v2-e7-r3/place-v2/": "scoreboard/reports/2026-10-12-placement-v4-place-v2-e7-run3.json",
+    "runs/eval/joint-search-v2-place-v2-e7-r1/place-v2/": "scoreboard/reports/2026-10-12-joint-search-v2-place-v2-e7-run1.json",
+    "runs/eval/joint-search-v2-place-v2-e7-r2/place-v2/": "scoreboard/reports/2026-10-13-joint-search-v2-place-v2-e7-run2.json",
+    "runs/eval/joint-search-v2-place-v2-e7-r3/place-v2/": "scoreboard/reports/2026-10-13-joint-search-v2-place-v2-e7-run3.json",
 }
 BASELINE_STATED = {  # place-v1 grid runs: baseline file lists runs[i].mean_T2 / clean
     "runs/eval/grid-place-v1-p1-aa1-e7/place-v1/": ("scoreboard/baselines/grid-e7-place-v1.json", 0),

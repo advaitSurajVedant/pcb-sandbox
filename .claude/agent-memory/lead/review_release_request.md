@@ -45,3 +45,18 @@ file alone, so a count with two readings and the cost of each letter belong ther
 
 ## Index line as of 2026-10-11 11:55 (moved here whole to keep MEMORY.md small)
 - [REVIEW of a release request](review_release_request.md) — my facts go in a marked lead note at the request's end; an option the Referee added: read the lines its default rests on, write what each letter costs; a "pass if only X fail" count with two readings gets both; load burst seen from the REVIEW: 3 uptime readings + find -newermt window, name no cause; a request that edits an eval/ module the router imports: aa_runs worktree gives the frozen router the NEW eval, the place-v1 pin keeps its own eval commit (two models under one router commit); a 3-minute measurement step: work-file times + count as witness
+
+**Second use, REVIEW c20261013-104924 (the track-width rule: an options request with counts, no patch), 14 calls:**
+- One script recounts the request's main numbers with my own parser on one suite (runs/lead/review-111500/check.py:
+  pad join, per-net narrowest, class width from the .kicad_pro, control on the designers' boards). Equal board counts
+  with a different net count (68 vs 100 nets) = a different BASE (nets on which we have a track vs every joined net):
+  name the base in the lead note instead of calling it a difference.
+- A point the Referee left "not resolved" between a builder table and a project file is settled from the router's real
+  input: regex over fr-work/board.dsn's "(class " blocks (name, net count, width) inside the same script.
+- Read each "cheaper option" against the pin rule (program.md: the inner router changes only through a release): a side
+  table the router must read = a new pin = new runs on both placement suites, so the saving is smaller than written.
+  Read "no version has to change" against the request's own residual counts (the router's own narrowing stays flagged).
+- To the human: the choices as ONE [human] line (letters, recommended set, "as recommended" is a full answer), and a
+  fact only the human can check (the hidden boards) as a SECOND line with its own no-answer default.
+- Env: an awk program with braces and quotes asks for approval; runs/lead/review-111500/st.py prints STATUS line heads
+  (ranges with a cut). apply.py there = RFC note + ledger line + STATUS lines + review record in one run, idempotent.

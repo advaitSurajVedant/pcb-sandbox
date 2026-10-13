@@ -1078,6 +1078,12 @@ window), the small changes tried, and for a parked line its post-mortem and reop
   673 added, 42 removed; value() imports eval.geom, which differs by e7's pad model). The frozen tool writes
   comparison_gain against joint-search-v2's runs; ruled before any row: I read that word as the line's line_gain.
   Early count of failing rows after each run allowed; no run is stopped on it; the put-up rule is unchanged.
+- REVIEW c20261013-104924 (2026-10-13): nothing scored, no count changes on any line (placement: 12 counted steps,
+  1 gain, window 0 of 15; joint-search: 12, 1, 0 of 15 on place-v2; placement-v6 and joint-search-v3 PENDING). The
+  track-width request (comms/rfc/2026-10-13-track-width-rule.md; Referee, pcb-r4xs; my recount
+  runs/lead/review-111500/check.json equals it on place-v2) is with the human. Under its recommended set (4C: the
+  designer's widths written into the suites' rule files) every bar and every line's best is routed again on released
+  suites, and each line's best is then read again under that release; no status changes before the answer.
 
 ### predictor
 - REVIEW c20261010-174734: GPU CHECK DONE, the line stays queued, no step counted on it (a measurement with no line). pcb-h0g closed in the builder's step (0e491d7; job gpu-check-20261010-173452; run card registry/runs/2026-10-10-gpu-check.json, my jq; informational): available true, device 0 gfx1100, GPU over CPU 15.6 (matmul) and 61.5 (conv), largest absolute difference GPU against CPU .001 and 6.5e-05, errors {}. By the handoff 4 "(null)" lines stand before the script's only print (out.log not read by me). The hypothesis line's "needs the GPU check" is met.
