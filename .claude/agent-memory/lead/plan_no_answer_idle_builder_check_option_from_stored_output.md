@@ -19,6 +19,8 @@ PLAN c20261013-024959: nothing scored, no answer to the width question, builder 
    (rg the test it says exists, ls the folders, the script's source table). pcb-o457 named a test that did not exist
    and a step that read the search's rows before their verdict (the Referee's trap). Corrections go as an appended
    lead note (`bd update <id> -p 0 --append-notes`), not a rewritten description.
+   CORRECTED 2026-10-13: a correction that withdraws a step must also strike it in the description; the note alone was
+   not followed ([[review-withdrawn-step-done-anyway-and-half-run-3]]).
    **Why:** a builder step on a wrong spec ends NOT-BUILT; a builder write under data/ or router/ between the two
    halves of a scored run breaks the Referee's equal-ids check.
 3. Dry-run the new spec's controls on stored files (dry.py: import the builder's own script functions from scripts/).

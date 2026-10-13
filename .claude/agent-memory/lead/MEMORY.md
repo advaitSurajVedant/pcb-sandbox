@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a step done although my note had withdrawn it, beside the first half of a scored run](review_withdrawn_step_done_anyway_and_half_run_3.md) — strike the step in the task text; rule by the path to a result; a check's 'stated' source; review-034500/look.py
 - [PLAN with nothing scored and no human answer: the idle builder step checks an unchecked option of the open question](plan_no_answer_idle_builder_check_option_from_stored_output.md) — .ses wire widths myself first; recheck a carried spec; st.py + next.py
 - [REVIEW of run 2 of 3 (one run, no verdict) beside a zero count behind an open human question](review_whole_run_2_of_3_and_zero_count_behind_human_question.md) — reuse review-014100/look.py; rule from the script, then recount; upper readings vs threshold; 2 sentences of the [human] line
 - [PLAN that puts a goal question to the human after a screen's PASS and orders the reach count](plan_human_question_after_screen_pass_board_level_size.md) — full list before any "only N"; count before the promised task; facts line to comms/plans
