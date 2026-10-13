@@ -26,7 +26,9 @@ sys.path.insert(0, os.getcwd())
 BOARD = "newer-motor-controllers_stm32f407riser"
 RUN1 = Path("runs/eval/joint-search-v2-place-v2-e7-r1/place-v2") / BOARD
 OUT = Path("runs/builder/riser-width-screen")
-ON = OUT / "on"
+STEP3 = os.environ.get("SWS_STEP3") == "1"
+ON = OUT / ("on2" if STEP3 else "on")
+RESULT = OUT / ("result2.json" if STEP3 else "result.json")
 RECOUNT = Path("runs/lead/review-194433/recount_g8c6.json")
 JOB = Path("runs/jobs/fr-keepout-v23-e7-job1-20261012-193309")
 SHA_PREFIX = "fade0683aa34"
@@ -91,6 +93,8 @@ def edit_pro(pro: dict, nets: set[str]) -> dict:
     new = copy.deepcopy(base)
     new["name"], new["track_width"] = CLASS, 0.2
     ns["classes"].append(new)
+    if STEP3:  # Default first, the others in name order
+        ns["classes"].sort(key=lambda c: (c["name"] != "Default", c["name"]))
     pats, seen = ns.get("netclass_patterns") or [], set()
     for q in pats:
         if q["pattern"] in nets:
@@ -266,6 +270,9 @@ def route():
         return
     placed, routed = ON / "placed.kicad_pcb", ON / "routed.kicad_pcb"
     log = open(ON / "router.log", "w")
+    if STEP3 and float(Path("/proc/loadavg").read_text().split()[0]) >= 8:
+        print(json.dumps({"word": "NOT RUN", "why": "load >= 8"}))
+        return
     up0 = Path("/proc/loadavg").read_text().strip()
     t0 = time.monotonic()
     p = subprocess.Popen(["uv", "run", "python", "-m", "router.fr_keepout", str(placed), str(routed), "300", "0"],
@@ -279,7 +286,7 @@ def route():
     if not routed.exists() or p.returncode != 0:
         res["word"] = "NOT MEASURED"
         res["why"] = "the route did not finish"
-        (OUT / "result.json").write_text(json.dumps(res, indent=1))
+        RESULT.write_text(json.dumps(res, indent=1))
         print(json.dumps(res))
         return
     from eval import drc, metrics
@@ -304,7 +311,7 @@ def route():
     ok = (c["closed_strict"] >= 19 and not new_types and res["T0"] and res["T1"] <= base["T1_shorts"]
           and res["T3"] <= base["T3_drc_errors"] and c["open"] <= 39)
     res["word"] = "SCREEN-PASS" if ok else "SCREEN-NULL"
-    (OUT / "result.json").write_text(json.dumps(res, indent=1))
+    RESULT.write_text(json.dumps(res, indent=1))
     print(json.dumps({k: res[k] for k in ("word", "T2", "open", "T0", "T1", "T3", "new_types", "wall_s")}
                      | {"closed_strict": c["closed_strict"], "closed_loose": c["closed_loose"]}))
 
