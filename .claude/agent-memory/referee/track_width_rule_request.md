@@ -11,6 +11,15 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
+**STATE 2026-10-14 15:17 (S6b DONE; S7a NOT STARTED; note s6c/note-s6c.md, handoff 2026-10-14-pcb-n0h7-s6c.md):**
+s6c/controls.py (wraps metrics.tiers to keep full detail; route_fn / `cp` command stubs = no routing) PASS: canary
+sources 0 unquoted, controls 0 width/neck, 25/25; 6 reader calls on 4 w1 suites ok (sha = manifest, 1B, neck on).
+Tests at HEAD: eval 362/0/0, scoreboard 553/0/1 (e8 guard on HEAD green after 05dd142). NEXT = S7a whole (PLAN
+c20261014-145507 part 2) WITH FINDING A: placement.check compares rule files BEFORE e2e.score's input_rules
+(e2e.py:239 vs :253), so the hidden placement path must swap rule files before P0; FINDING B: run_suite/e2e
+DETAIL_KEYS drop neck_check + track_width_limit (question to lead). LESSON: a call-number gate counts every tool
+call incl. orientation Reads; at 28 I was still mapping APIs: map reader APIs in ONE rg call, then write the script.
+
 **STATE 2026-10-14 14:50 (S6b PARTIAL; note s6b/note-s6b.md on the bead):** (1) R16 done: e2e.input_rules (input's
 .kicad_pro/.kicad_dru over a placer's; called in e2e.score only when the input has a neck file = w1 board, and in
 place_suite.one_board when cfg w1), 4 tests + mutant control s6b/mutant.py, pins in E8_READER_FILES. (2) successor
