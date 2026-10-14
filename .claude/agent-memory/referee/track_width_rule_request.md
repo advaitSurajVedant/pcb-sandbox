@@ -11,7 +11,15 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
-**STATE 2026-10-14 16:25 (RECORD STEP PARTIAL, NOTHING LANDED; note rec/note-rec.md on the bead):** cap 40,
+**STATE 2026-10-14 16:45 (pcb-n0h7 CLOSED; dev record DONE, S8 dev launch WRITTEN; note rec/note-c162257.md):**
+RELEASES has dev-v1-w1 + dev-v2-w1 at 36bcfe22 (chain GREEN 556/0/1 + 375/0/0, 35 calls). Wave tool
+scoreboard/tools/e8_dev_waves.py (make|check|run --wave K|gate), cfg runs/referee/pcb-n0h7/s8/cfg.json, launch
+s8/launch.md (one gpu-run per wave, ~3.35 h wall each). NEXT: `check` must read ok at the driver's commit (false
+before only for the untracked wrapper: the status part is meant to refuse that), then wave 1..3, gate, noise + bar.
+F1: aa_runs.suite_boards is blind to w1 suites (boards subsets refused) -> v25's confirmation re-run needs a ruling.
+LESSON: order file + one background chain + draft part 2 in runs/ while it runs = both parts by call 35.
+
+**STATE 2026-10-14 16:25 (superseded; RECORD STEP PARTIAL, NOTHING LANDED; note rec/note-rec.md on the bead):** cap 40,
 part 1 green by call 25 or take back; I reached 29 with no edit (7 calls finding the order in the 158 KB notes
 field; Bash refused `$(...)` and `{ ...; }` in the gated chain). NEXT = ONE background call
 `python3 runs/referee/pcb-n0h7/rec/apply.py chain` (before 553/0/1 + 375/0/0, apply RELEASES dev-v1-w1/dev-v2-w1 at

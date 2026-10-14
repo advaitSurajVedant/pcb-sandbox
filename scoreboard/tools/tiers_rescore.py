@@ -11,6 +11,8 @@ and after). The detail is cut to run_suite.DETAIL_KEYS as a stored row's is; the
   uv run python scoreboard/tools/tiers_rescore.py --run <run id> [--suite dev-v2] [--boards a,b] --out <dir>
   uv run python scoreboard/tools/tiers_rescore.py --pairs pairs.json --out <dir>
 pairs.json: [{"name", "input", "routed", "reference"?, "runtime_s"?, "stored"?: <the stored row's tiers dict>}]
+A pair whose input or routed board declares a net with an unquoted name is refused before tiers() and
+reads not_scored (R23 (i), REVIEW c20261014-145507).
 --expect-evaluator / --expect-cap: stop before the first case if metrics.EVALUATOR / MAX_PRUNE_ROUNDS differ.
 One process per pair, at most 4 at a time, each on 4 of the CPUs 8-15,24-31 (os.sched_setaffinity).
 Output: <out>/table.json, <out>/summary.md (at most 15 lines), <out>/<name>/{pair,tiers-full}.json, child.log.
@@ -71,6 +73,27 @@ def other_diffs(new: dict | None, old: dict | None):
     return out + ["detail." + k for k in sorted(set(nd) | set(od)) if k not in SKIP and nd.get(k) != od.get(k)]
 
 
+def unquoted_nets(path) -> list[str]:
+    """Net declarations whose name is not quoted: eval.widths.netmap (quoted and unquoted names) minus
+    eval.geom.netmap (quoted names only), by net number. geom reads such a net as "<netcode N>", so the width
+    checks would read Default's width for it (R23 (i), REVIEW c20261014-145507; the 658 of S5)."""
+    from eval import geom, sexpr, widths
+    tree = sexpr.parse_file(path)
+    quoted = geom.netmap(tree)
+    return sorted(name for num, name in widths.netmap(tree).items() if num not in quoted)
+
+
+def refuse_unquoted(p: dict) -> str | None:
+    """The reason a pair is not scored, or None: R23 (i) refuses, before tiers(), an input or routed board whose
+    net declarations include an unquoted name."""
+    for side in ("input", "routed"):
+        bad = unquoted_nets(p[side])
+        if bad:
+            return (f"refused before tiers() (R23 (i)): the {side} board {p[side]} declares {len(bad)} net(s) with "
+                    f"an unquoted name ({', '.join(bad[:5])}); a scored board must quote every net name")
+    return None
+
+
 def load(tag: str) -> dict:
     return {"tag": tag, "time": time.strftime("%Y-%m-%d %H:%M:%S"),
             "uptime": subprocess.run(["uptime"], capture_output=True, text=True).stdout.strip(),
@@ -85,7 +108,10 @@ def child(pair_file: str, cores: str) -> None:
     inp, rtd, ref = Path(p["input"]), Path(p["routed"]), p.get("reference")
     out = {"name": p["name"], "evaluator": metrics.EVALUATOR, "cap": metrics.MAX_PRUNE_ROUNDS, "cores": cores,
            "input_sha256": sha(inp), "routed_sha256": sha(rtd)}
-    if ref is not None and not Path(ref).exists():
+    why = refuse_unquoted(p)
+    if why:
+        out["not_scored"] = why
+    elif ref is not None and not Path(ref).exists():
         out["not_scored"] = f"reference missing: {ref}"
     else:
         cp = wd / "routed.kicad_pcb"
