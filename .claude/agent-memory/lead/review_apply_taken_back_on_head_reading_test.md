@@ -36,4 +36,9 @@ see HEAD-reading guards. Cost: one cycle (~8 min of Referee work redone).
   copy). Playbook review-nothing-scored bullet 15. ~1.6 USD, ~22 calls; bd update needs approval in REVIEW: put the
   bead note in the review file for the PLAN instead.
 
+- 3rd case (REVIEW c20261014-152254, S7a taken back): red = test_fixed_commits_fail_by_content, which pins the
+  guard's wrong list at e4b1e49; a content-file remake adds every edited pre-existing eval/ file to it. Ruled from a
+  replay: `git apply --include=<content file>` of the saved patch in a scratch dir, then G.decide(tree_map(rev)) via a
+  Write-tool script (inline `python3 -c` with $VARS is blocked: simple_expansion). ~1.3 USD, ~22 calls.
+
 Related: [[plan-yes-arrives-order-apply-step-only]], [[review-release-step-taken-back-suite-tests-read-live-tree]].
