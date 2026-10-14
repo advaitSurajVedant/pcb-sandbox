@@ -1,6 +1,6 @@
 """pcb-rk3p item 2 [measure, informational]: fr-keepout-v24's switch --grid-net-width, OFF against ON, one route a side.
   v24_trial.py prepare            rule files (preview's class widths + the designer's board minimum), folders off/ on/
-  v24_trial.py route              route every missing side (resumable; 300 s budget, seed 0; run under tools/gpu-run)
+  v24_trial.py route              route every missing side (resumable; 300 s budget, seed 0; foreground only, no new route starts 200 s after the call began)
   v24_trial.py report             runs/builder/v24-trial/{table.tsv,summary.json}
 Words (fixed before the data): FIXED / FIXED-COSTS / NOT-FIXED, read on the ON side over the 9 boards (task text).
 """
@@ -57,10 +57,14 @@ def prepare():
 
 
 def route():
+    start = time.monotonic()
+    n = 0
     for b in BOARDS:
         for side, extra in SIDES.items():
             d = OUT / b / side
             if (d / "routed.kicad_pcb").exists() or not (d / "placed.kicad_pcb").exists():
+                continue
+            if time.monotonic() - start > 200:
                 continue
             log = open(d / "router.log", "w")
             log.write(f"loadavg before route: {Path('/proc/loadavg').read_text().strip()}\n")
@@ -75,7 +79,10 @@ def route():
                 p.kill()
                 p.wait()
             (d / "route.json").write_text(json.dumps({"wall_s": round(time.monotonic() - t0, 1), "rc": p.returncode}))
+            n += 1
             print(b, side, p.returncode, flush=True)
+    left = sum(1 for b in BOARDS for sd in SIDES if not (OUT / b / sd / "routed.kicad_pcb").exists())
+    print(json.dumps({"routed_now": n, "left": left}))
 
 
 def closed(placed: Path, routed: Path, th: dict, work: Path) -> tuple[int, int, int]:
@@ -86,7 +93,8 @@ def closed(placed: Path, routed: Path, th: dict, work: Path) -> tuple[int, int, 
     tj.write_text(json.dumps(th))
     p = subprocess.run(["/usr/bin/python3", str(HERE / "v24_prune.py"), str(routed), str(pr), str(tj)],
                        capture_output=True, text=True)
-    removed = json.loads([ln for ln in p.stdout.splitlines() if ln.startswith("{")][-1])["removed"]
+    rf = Path(str(pr) + ".removed.json")
+    removed = json.loads(rf.read_text())["removed"]  # the result goes to a file: pcbnew's leak messages garble stdout
     t = metrics.tiers(str(placed), str(pr))
     req, opn = t["detail"].get("required"), t["detail"].get("unconnected_legal")
     return req - opn, req, removed

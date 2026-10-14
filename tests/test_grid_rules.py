@@ -70,7 +70,9 @@ def test_h4_drill_vs_track_skipped_only_when_covered():
 def test_v23_command_is_v22_plus_grid_rules_and_pin_untouched():
     import json
     cand = json.loads((ROOT / "router/candidates/fr-keepout.json").read_text())
-    assert cand["version"] == 23
-    assert cand["command"][-2:] == ["--mask-clearance", "--grid-rules"]
+    # v24 (pcb-rk3p) replaced v23's registration: the pin's command + --grid-net-width, not v23's flags
+    assert cand["version"] == 24
+    assert cand["command"][-1:] == ["--grid-net-width"]
+    assert "--grid-rules" not in cand["command"]
     out = subprocess.run(["git", "diff", "--stat", "--", "router/search", "eval"], cwd=ROOT, capture_output=True, text=True).stdout
     assert out.strip() == ""
