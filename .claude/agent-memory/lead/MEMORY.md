@@ -1,7 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
 - [REVIEW of a second fix version (two attempts) beside a cross-check that corrects my one-sided sentence to the human](review_fix_trial_handoff_numbers_from_first_attempt_and_fallback_rule_two_sided.md) — handoff rows from attempt 1; split a gain by the switch's own counter; cost clause when a fix edits finished copper
-- [PLAN, no answer (2nd cycle): pin ruled by a pre-fixed rule on Referee numbers; Referee reads the builder's stored boards with the patched scorer](plan_no_answer_pin_rule_on_referee_numbers_and_scorer_crosscheck_of_builder_table.md) — builder target = C_raw - C_1B
+- [PLAN, no answer (2nd cycle): pin ruled by a pre-fixed rule on Referee numbers; Referee reads the builder's stored boards with the patched scorer](plan_no_answer_pin_rule_on_referee_numbers_and_scorer_crosscheck_of_builder_table.md) — builder target = C_raw - C_1B; 3rd cycle: both steps test the candidate (boards outside the trial set, cost word with control)
 - [REVIEW of a dry run of an apply that reverses what my request told the human; a sum word read per board](review_dry_run_reverses_order_told_to_human_and_sum_word_per_board.md) — the approval tool writes the version file itself
 - [PLAN, no answer: a trial's background routes died with the step; Referee step while a patch waits for the yes](plan_no_answer_dead_background_routes_and_dry_run_of_apply.md) — foreground by stored seconds + stop rule; dry run of the apply, never a conditional apply
 - [REVIEW of a release plan (corrected count, points P1..P8) beside a class table whose trial input differs from the release's](review_release_plan_count_correction_and_trial_input_differs_from_release.md)
