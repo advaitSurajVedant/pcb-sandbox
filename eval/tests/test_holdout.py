@@ -94,3 +94,66 @@ def test_failed_canary_gate_gives_no_verdict(tmp_path, monkeypatch, capsys):
     rc = holdout.main(["--candidate", "eval/baselines/null.json", "--reference", "eval/baselines/null.json"])
     assert rc == 4 and '"canary gate failed"' in capsys.readouterr().out.splitlines()[-1]
     assert not (tmp_path / "out" / "boards").exists()
+
+
+# e8, width form C (pcb-n0h7 S7a; REVIEW c20261014-145507 R19, R22): the form line and its two stops
+
+def _wrow(board, neck=False, limit="1B"):
+    r = row(board)
+    r["tiers"]["detail"] = {"neck_check": neck, "track_width_limit": limit}
+    return r
+
+
+def test_width_form_counts_scored_rows_and_is_ok_only_for_form_c():
+    void = row("v", status="timeout")  # tiers() never ran: not a scored row
+    rows = {"candidate": [_wrow("a"), void], "reference": [_wrow("a"), _wrow("v")]}
+    assert holdout.width_form(rows) == {"form": "C", "rows": 4, "scored": 3, "neck_check_false": 3, "limit_1B": 3,
+                                        "neck_files": 0, "ok": True}
+    assert not holdout.width_form({"candidate": [_wrow("a", limit="1A")], "reference": []})["ok"]
+    assert not holdout.width_form({"candidate": [_wrow("a", neck=True)], "reference": []})["ok"]
+    assert not holdout.width_form(rows, neck_files=1)["ok"]
+
+
+def _fake_main(tmp_path, monkeypatch, neck: bool, rows_of):
+    hold, out = tmp_path / "hold", tmp_path / "out"
+    for n in ("a", "b"):
+        (hold / n).mkdir(parents=True)
+        (hold / n / "unrouted.kicad_pcb").write_text("(kicad_pcb)\n")
+    monkeypatch.setenv("PCB_HOLDOUT", str(hold))
+    monkeypatch.setenv("PCB_HOLDOUT_OUT", str(out))
+    monkeypatch.setattr(run_canaries, "run", lambda d: {"total": 19, "flagged": 19, "false_positives": 0})
+    calls = []
+
+    def prepare(src, d):
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "input.kicad_pcb").write_text("(kicad_pcb)\n")
+        if neck and src.name == "b":
+            (d / "input.necks.json").write_text('{"neck_nets": []}\n')
+        return d / "input.kicad_pcb", None
+
+    monkeypatch.setattr(holdout, "prepare", prepare)
+    monkeypatch.setattr(holdout, "run_task", lambda spec, case, seed, budget, root: calls.append(case["id"]) or
+                        rows_of(case["id"]))
+    rc = holdout.main(["--candidate", "eval/baselines/null.json", "--reference", "eval/baselines/null.json"])
+    return rc, calls  # the printed lines: the caller reads them from capsys
+
+
+def test_main_summary_carries_width_form_c(tmp_path, monkeypatch, capsys):
+    rc, calls = _fake_main(tmp_path, monkeypatch, False, _wrow)
+    lines = [json.loads(ln) for ln in capsys.readouterr().out.splitlines() if ln.strip()]
+    assert rc == 0 and len(calls) == 4 and lines[-1]["boards"] == 2
+    assert lines[-2]["width_form"] == {"form": "C", "rows": 4, "scored": 4, "neck_check_false": 4, "limit_1B": 4,
+                                       "neck_files": 0, "ok": True}
+
+
+def test_main_a_row_with_limit_1a_ends_without_a_verdict(tmp_path, monkeypatch, capsys):
+    rc, _ = _fake_main(tmp_path, monkeypatch, False, lambda b: _wrow(b, limit="1A" if b == "b" else "1B"))
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert rc == holdout.WIDTH_FORM_EXIT and last["holdout"] == "summary" and last["width_form"]["ok"] is False
+
+
+def test_main_stops_before_routing_on_a_prepared_board_with_a_neck_file(tmp_path, monkeypatch, capsys):
+    rc, calls = _fake_main(tmp_path, monkeypatch, True, _wrow)
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert rc == holdout.WIDTH_FORM_EXIT and last == {"holdout": "width form C broken", "neck_files": 1}
+    assert not calls

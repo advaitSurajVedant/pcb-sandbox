@@ -49,7 +49,7 @@ INNER_ROUTER = {
 }
 PIN_KEYS = ("name", "commit", "eval_commit", "budget_s", "seed", "command")
 DETAIL_KEYS = ("required", "unconnected_legal", "error_types", "shorts", "deleted_copper", "stripped_zone_fills",
-               "capped_types", "wirelength_mm", "hpwl_mm", "integrity", "error")
+               "capped_types", "wirelength_mm", "hpwl_mm", "integrity", "error", "neck_check", "track_width_limit")
 _WARM_LOCK = threading.Lock()
 
 

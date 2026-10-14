@@ -28,6 +28,11 @@ Usage, from the repo root, as plain commands (plumbing first; never a redirect, 
    t0t1 = boards whose compare.board_value has T0 false (integrity failure, error or copy) or T1 > 0.
    An exception in the harness itself on one side of a board aborts the run (exit 3; tools/holdout then answers
    error, which doesn't count); on both sides of a board it scores as an error for both.
+5. Width form C (evaluator e8; the human's answer C, REVIEW c20261014-145507 R19, R22): a hidden board is held to
+   its own rule file's widths (track_width_limit "1B") with the neck check off (no neck file). The summary line
+   carries width_form (width_form()): rows, rows scored, rows with neck_check false, rows with limit "1B". A
+   prepared board with a neck file, or a scored row with the neck check on or a limit other than "1B", ends the run
+   with exit 6 before the verdict line (tools/holdout answers error), never a silent pass.
 Per-board rows stay in PCB_HOLDOUT_OUT (rows-candidate.jsonl, rows-reference.jsonl, summary.json); stdout has a
 start line, a summary line of aggregates and the verdict line. Progress goes to stderr without board names.
 """
@@ -55,6 +60,8 @@ VENV = ROOT / ".venv"
 REFEREE_CPUS = frozenset(range(0, 8)) | frozenset(range(16, 24))
 PREP_TIMEOUT_S = 300.0
 SIDES = ("candidate", "reference")
+WIDTH_FORM = "C"  # e8: a hidden board's own rule file's widths, the neck check off (module text, section 5)
+WIDTH_FORM_EXIT = 6
 
 
 def _reexec_in_venv() -> None:
@@ -181,6 +188,26 @@ def verdict(rows: dict[str, list[dict]]) -> dict:
     return {"boards": n, **{s: side_stats(rows[s]) for s in SIDES}}
 
 
+def neck_boards(dirs) -> int:
+    """How many of the scored board folders hold a neck file (eval.widths.NECKS_SUFFIX). Under form C: none."""
+    from eval.widths import NECKS_SUFFIX
+
+    return sum(1 for d in dirs if any(Path(d).glob("*" + NECKS_SUFFIX)))
+
+
+def width_form(rows: dict[str, list[dict]], neck_files: int = 0) -> dict:
+    """Section 5 of the module text on both sides' rows: a row is scored when tiers() reached the width checks
+    (its detail keeps track_width_limit or neck_check); ok only when every scored row reads neck_check false and
+    limit "1B" and no board folder held a neck file."""
+    det = [((r.get("tiers") or {}).get("detail") or {}) for s in SIDES for r in rows.get(s, [])]
+    scored = [d for d in det if "track_width_limit" in d or "neck_check" in d]
+    f = {"form": WIDTH_FORM, "rows": len(det), "scored": len(scored),
+         "neck_check_false": sum(1 for d in scored if d.get("neck_check") is False),
+         "limit_1B": sum(1 for d in scored if d.get("track_width_limit") == "1B"), "neck_files": neck_files}
+    f["ok"] = neck_files == 0 and f["neck_check_false"] == f["limit_1B"] == len(scored)
+    return f
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="The hidden test's runner for tools/holdout (eval/PROTOCOL.md §10)")
     ap.add_argument("--candidate", required=True, help="<spec path>@<commit>")
@@ -229,6 +256,10 @@ def main(argv: list[str] | None = None) -> int:
         preps = list(ex.map(lambda b: prepare(b, out / "boards" / b.name), boards))
     prep_failed = sum(1 for inp, _ in preps if inp is None)
     print(f"[holdout] prepared {len(boards) - prep_failed}/{len(boards)} boards", file=sys.stderr, flush=True)
+    necks = neck_boards(out / "boards" / b.name for b, (inp, _) in zip(boards, preps) if inp is not None)
+    if necks:  # form C: a hidden board has no neck file; stop before anything is routed
+        print(json.dumps({"holdout": "width form C broken", "neck_files": necks}), flush=True)
+        return WIDTH_FORM_EXIT
 
     from eval import run_suite
 
@@ -260,12 +291,18 @@ def main(argv: list[str] | None = None) -> int:
 
     exc = {s: {r["board"] for r in rows[s] if r.get("status") == "harness-exception"} for s in SIDES}
     one_sided = exc["candidate"] ^ exc["reference"]
-    summary = {"holdout": "summary", "wall_s": round(time.monotonic() - t_start, 1), "prep_failed": prep_failed,
-               "harness_exceptions": {s: len(exc[s]) for s in SIDES},
+    form = width_form(rows, neck_boards(out / "boards" / b.name for b, (inp, _) in zip(boards, preps)
+                                        if inp is not None))
+    summary = {"holdout": "summary", "width_form": form, "wall_s": round(time.monotonic() - t_start, 1),
+               "prep_failed": prep_failed, "harness_exceptions": {s: len(exc[s]) for s in SIDES},
                **{s: side_summary(rows[s]) for s in SIDES}}
     (out / "summary.json").write_text(json.dumps({"meta": meta, "summary": summary, "verdict": verdict(rows)},
                                                  indent=1))
     print(json.dumps(summary), flush=True)
+    if not form["ok"]:
+        print("[holdout] width form C broken (a neck file, the neck check on, or a limit other than 1B): no verdict",
+              file=sys.stderr, flush=True)
+        return WIDTH_FORM_EXIT
     if one_sided:
         print(f"[holdout] harness exceptions on one side only ({len(one_sided)} boards): no verdict",
               file=sys.stderr, flush=True)

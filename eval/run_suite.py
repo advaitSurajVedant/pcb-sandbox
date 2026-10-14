@@ -41,7 +41,7 @@ PROJECT_EXTS = (".kicad_pro", ".kicad_dru")
 SUITE_ROLES = {"dev": "guard"}
 DETAIL_KEYS = ("required", "unconnected_legal", "error_types", "shorts", "deleted_copper", "stripped_zone_fills",
                "prune_rounds", "capped_types", "copy_similarity", "integrity", "error", "kicad_version",
-               "wirelength_mm", "hpwl_mm", "own_checks")
+               "wirelength_mm", "hpwl_mm", "own_checks", "neck_check", "track_width_limit")
 
 
 def hardware() -> str:

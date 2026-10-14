@@ -45,8 +45,13 @@ copy (eval.place_v1_make_input.convert) and the keep rule is eval.make_place_v1.
    one p1 row per side. A P0 failure (also: a placer that fails, hits its cap or writes no board; a grid that does
    not fit) is T2 = 0 and a T0 failure. A board's two runs are queued back to back, A/B and B/A alternately, J at a
    time, each worker on its own physical cores of the referee cores.
+   Every placed board (a placer's, the grid's, the human placement in the keep rule) gets the INPUT's .kicad_pro
+   (and .kicad_dru when the input has one) beside it over any file a placer wrote, before P0 (hidden_score), as
+   eval.place_suite.one_board does on e8's w1 suites: a placer never sets its own width limit.
 5. Verdict: eval.holdout.verdict on the two sides' rows. A scorer error on one side of a board, or a grid packing
    that ends in an error (not "no fit"), ends the run without a verdict (exit 3); no board kept: exit 5, no verdict.
+   Width form C, as eval/holdout.py's section 5: the summary line carries width_form; a converted board with a neck
+   file, or a scored row with the neck check on or a limit other than "1B", ends the run with exit 6, no verdict.
 Private files in PCB_HOLDOUT_OUT: screen.jsonl, rows-filter.jsonl, rows-candidate.jsonl, rows-reference.jsonl,
 summary.json. stdout has a start line, a summary line of counts and the verdict line; stderr has progress lines.
 None of them names a board. The stand-in's two files are private too: bin/uv and uv-standin.log.
@@ -207,7 +212,23 @@ def prepare_code(sides: dict, pin: dict, out: Path):
         if s["source"] == "placer":
             s["tree"] = str(e2e.tree(s["commit"], root=trees))
             s["cmd"] = placer_command(s["spec"]["command"], place_suite.PLACER_CAP_S, sys.executable)
-    return functools.partial(e2e.score, route_fn=make_route(trees, sys.executable))
+    return hidden_score(functools.partial(e2e.score, route_fn=make_route(trees, sys.executable)))
+
+
+def hidden_score(score_fn):
+    """e8 (REVIEW c20261014-145507 R19, R24): score_fn with the INPUT's rule files beside the placed board first.
+    eval.placement.check compares the rule files, so they must be the input's BEFORE P0 (eval.e2e.score's own
+    input_rules call comes after it and only on boards with a neck file): a placer that writes a thinner .kicad_pro
+    passes P0 and is scored with the input's file here, as on the w1 suites. Keyed on the hidden run, not on a neck
+    file (a hidden board has none, form C)."""
+    from eval import e2e
+
+    def score(input_board, fixed, placed_board, workdir, **kw):
+        if placed_board and Path(placed_board).is_file():
+            e2e.input_rules(input_board, Path(placed_board))
+        return score_fn(input_board, fixed, placed_board, workdir, **kw)
+
+    return score
 
 
 def canary_gate(out: Path) -> tuple[bool, dict]:
@@ -426,6 +447,10 @@ def main(argv: list[str] | None = None) -> int:
     static = [r for r in recs if r["ok"]]
     progress(f"converted and screened {len(recs)} boards, {len(static)} reach the keep rule, "
              f"{time.monotonic() - t_start:.0f} s")
+    necks = H.neck_boards(out / "boards" / r["board"] for r in static)
+    if necks:  # form C: a hidden board has no neck file; stop before anything is routed
+        print(json.dumps({"holdout": "width form C broken", "neck_files": necks}), flush=True)
+        return H.WIDTH_FORM_EXIT
 
     # filter d: the keep rule (P0 of the human placement, then the pin on it, at most twice)
     def filt(rec: dict):
@@ -468,12 +493,16 @@ def main(argv: list[str] | None = None) -> int:
     exc = {s: {r["board"] for r in rows[s] if r.get("harness_exception")} for s in SIDES}
     one_sided = exc["candidate"] ^ exc["reference"]
     # the stand-in's totals come second: tools/holdout shows the first 240 characters of a plumbing's lines
-    summary = {"holdout": "summary", "uv_standin": uv_totals(uv_log), "wall_s": round(time.monotonic() - t_start, 1),
-               "filters": filters, "harness_exceptions": {s: len(exc[s]) for s in SIDES},
-               **{s: side_counts(rows[s]) for s in SIDES}}
+    form = H.width_form(rows, H.neck_boards(out / "boards" / b for b in ids))
+    summary = {"holdout": "summary", "uv_standin": uv_totals(uv_log), "width_form": form,
+               "wall_s": round(time.monotonic() - t_start, 1), "filters": filters,
+               "harness_exceptions": {s: len(exc[s]) for s in SIDES}, **{s: side_counts(rows[s]) for s in SIDES}}
     (out / "summary.json").write_text(json.dumps({"meta": meta, "summary": summary, "verdict": H.verdict(rows)},
                                                  indent=1))
     print(json.dumps(summary), flush=True)
+    if not form["ok"]:
+        progress("width form C broken (a neck file, the neck check on, or a limit other than 1B): no verdict")
+        return H.WIDTH_FORM_EXIT
     if one_sided:
         progress(f"harness exceptions on one side only ({len(one_sided)} boards): no verdict")
         return 3
