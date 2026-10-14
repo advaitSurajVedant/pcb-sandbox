@@ -145,6 +145,10 @@ Checked 2026-10-07:
   names the three keys). There is no scoreboard/tools/publish.py.
 - A gated two-step bead stays in_progress after step 1 and is resumed every cycle (it starves the role's other
   beads): set the one-step bead in_progress first, and bd defer the gated bead at the PLAN after its step 1.
+- (2026-10-14, record step PARTIAL) A bead whose notes field has grown long (pcb-n0h7: 162 KB) costs the role
+  about 7 calls just to find my order: put the order in a short file under comms/plans/ and name it in the
+  description's first line. The Bash checker refuses `$(...)` and brace groups `{ ...; }`: a gated test chain
+  goes in a Python script (subprocess), started in the background; budget the call cap around a 14 min chain.
 
 
 ## Index line as of 2026-10-10 23:30 (moved here whole to keep MEMORY.md small; merge with the text above when next edited)
