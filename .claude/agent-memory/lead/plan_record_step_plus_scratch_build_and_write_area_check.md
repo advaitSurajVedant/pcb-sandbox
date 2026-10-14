@@ -22,4 +22,8 @@ which the Referee may not write. I found it only by reading the suite json's `so
 - One Write-tool script: pre-check, slice clause sections by header (list.index), bd update via subprocess, swap
   only Next's PLAN and REFEREE lines, keep the replaced lines in comms/plans/<date>-plan-<cycle>.md.
 
+- 2nd use (PLAN c20261014-130957): the gated part 2 was not reached (S4b ended ~call 31). Re-ordered it as a whole
+  step BY REFERENCE to the earlier note's item (no re-copy), listing only the changes: gate removed, end witness
+  tightened (eval/ now fully clean), expected-red test named, a partial stop at call 40 with a PARTIAL note. ~$0.9.
+
 Related: [[plan-yes-arrives-order-apply-step-only]], [[review-apply-taken-back-on-head-reading-test]].
