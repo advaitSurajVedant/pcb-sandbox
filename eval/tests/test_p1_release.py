@@ -65,6 +65,18 @@ E8_FILES = {
 # e8's four suites with the designer's widths (rule 4C): eval/suites/w1/<suite>/<suite>.json by blob id; the files
 # beside it, <suite>/<board id>/input.necks.json (every board) and input.kicad_pro (rule_file "changed"), by the
 # sha256 the manifest lists. 4 manifests + 222 neck files + 120 rule files = 346 files.
+# e8's reader plumbing (pcb-n0h7 S6a; REVIEW c20261014-135129 R12 (a), covered by the human's yes of
+# 2026-10-14 12:16): each w1 board's rule file and neck file reach the input tiers() scores. What tiers()
+# computes is not changed: no scoring file of e8 is here. Two files are new, three replace earlier bytes
+# (e2e.py and place_suite.py are of the placement set: pinned here instead of p1's bytes).
+E8_READER_FILES = {
+    "eval/e2e.py": "756fa632ef69f47a0693c64b8e5d40479a1c3dd1",
+    "eval/place_suite.py": "9dffb151c3dc7c3dc96ce47651cd74c10bf2e69d",
+    "eval/run_suite.py": "9956c98406f9ab31792fc0c723721d2edc12be1c",
+    "eval/tests/test_w1_cases.py": "8252da9ab8460e6c7e85c21266828eec9b0488c2",
+    "eval/w1_cases.py": "e22dbdf7a4c1afaee5ae5b86539af3cfe5a236c7",
+}
+
 W1_DIR = "eval/suites/w1"
 W1_MANIFESTS = {
     "dev-v1-w1": "d1becae5b8e179ac593b7415397d608ad1b0de17",
@@ -132,7 +144,11 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     assert sorted(p for p in E8_FILES if p not in then) == ["eval/tests/test_widths.py", "eval/widths.py"]
     assert sorted(p for p in E8_FILES if p in E7_FILES and E8_FILES[p] != E7_FILES[p]) == [
         "eval/canaries/expected.json", "eval/canaries/make.py", "eval/metrics.py"]
-    want = then | E7_FILES | G1_FILES | E8_FILES
+    frozen = {"eval/metrics.py", "eval/widths.py", "eval/drc.py", "eval/geom.py", "eval/PROTOCOL.md"}
+    assert not [p for p in E8_READER_FILES if p in frozen or p.startswith("eval/canaries/") or p in E8_FILES
+                or p in G1_FILES or p in E7_FILES]
+    assert sorted(p for p in E8_READER_FILES if p not in then) == ["eval/tests/test_w1_cases.py", "eval/w1_cases.py"]
+    want = then | E7_FILES | G1_FILES | E8_FILES | {p: b for p, b in E8_READER_FILES.items() if p not in EXEMPT}
     # eval/suites/w1/ is new since e6 and none of e7's, g1's or e8's code: it is left out below only by its own pin
     assert not [p for p in set(want) | EXEMPT if p.startswith(W1_DIR + "/")]
     w1 = {p for p in now if p.startswith(W1_DIR + "/")}
@@ -158,6 +174,7 @@ def test_the_hidden_test_path_leaves_p1_as_released():
             head, path = entry.split(b"\t", 1)
             then[path.decode()] = head.split()[2].decode()
     changed = sorted(p for p in PLACEMENT if p != "eval/tests/test_p1_release.py"
-                     and _blob_id((ROOT / p).read_bytes()) != then.get(p))
-    assert not changed, f"not p1's bytes (c7abc45): {changed}"
+                     and _blob_id((ROOT / p).read_bytes()) != E8_READER_FILES.get(p, then.get(p)))
+    assert sorted(p for p in PLACEMENT if p in E8_READER_FILES) == ["eval/e2e.py", "eval/place_suite.py"]
+    assert not changed, f"not p1's bytes (c7abc45) and not e8's reader plumbing: {changed}"
     assert all((ROOT / p).is_file() for p in HIDDEN) and not set(HIDDEN) & set(then)
