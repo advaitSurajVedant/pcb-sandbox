@@ -21,4 +21,7 @@ see HEAD-reading guards. Cost: one cycle (~8 min of Referee work redone).
 - In a PLAN that orders an apply with an "any red test" stop rule: measure the scoreboard tests (~10 s) at the
   post-acceptance HEAD first, or write the expected-red clause into the order.
 
+- The PLAN after (c20261014-123700, ~0.65 USD, 8 calls): one apply.py that slices the review's clause sections by
+  their headers (list.index) into `bd update --title ... --append-notes` and swaps only Next's PLAN + Referee lines.
+
 Related: [[plan-yes-arrives-order-apply-step-only]], [[review-release-step-taken-back-suite-tests-read-live-tree]].
