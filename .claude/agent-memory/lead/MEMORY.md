@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN launching a multi-step wave series: safe side work and a runner gap](plan_long_wave_launch_side_work_and_runner_gap.md) — read post conditions; wrapper over eval/ edit
 - [REVIEW of a step done from a short order file; closing on green leaves the launch untasked](review_order_file_worked_and_closed_task_leaves_launch_untasked.md) — tell PLAN to create it
 - [PLAN of a long-carried step: re-check standing rules first](plan_recheck_standing_rules_before_carrying_next_line.md) — PIN RULE dropped by my Next line; verify counts
 - [REVIEW of a re-applied saved patch](review_reapply_saved_patch_reverse_check.md) — reverse --check at HEAD + HEAD guard alone
