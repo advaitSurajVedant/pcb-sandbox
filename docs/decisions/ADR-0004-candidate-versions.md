@@ -13,3 +13,20 @@ eval/), so this is a convention between roles. Nothing human-owned changes.
   fr-keepout@v4 in pending.
 - Follow-ups: registry/SCHEMA.md (builder) and the score_release.py output (pcb-o7f) adopt this now. The
   eval/PROTOCOL.md §8 sentence ("the id is appended") is updated in the next evaluator release RFC after e2.
+
+## Amendment 2026-10-13 (lead decision, PLAN c20261013-210153; closes the [decide] of STATUS Risks point (h))
+Problem: the two lists stopped following the work when the placement and search lines began (2026-10-10).
+pending.txt kept placement@v1, placement@v2, placement@v3, and the place-suite scoring tools leave evaluated.txt
+alone on purpose, so 'pending minus evaluated' named three replaced versions as the work left; the Referee's
+standing brief takes that difference up when it has no task. No tool under eval/ or scoreboard/tools, no test
+and not the release runbook reads pending.txt (searched at this PLAN); no number depends on either list.
+- Scope: both lists record ROUTER candidates only (an id with a spec under router/candidates/, written
+  `<id>@v<N>`) and their dev-suite scoring. Placement and search versions (placement-v<N>, joint-search-v<N>)
+  get no line in either list; each is scored by a scoring task, and their record is comms/plans/methods.md and
+  scoreboard/reports/.
+- Clean-up: placement@v1, placement@v2, placement@v3 leave pending.txt (builder, pcb-idhp). evaluated.txt is not
+  edited: it holds only versions the Referee scored on a dev suite.
+- A router candidate that may be scored under a later evaluator release only (today fr-keepout@v24 and
+  fr-keepout@v25: release e8, pcb-6ewk) is appended to pending.txt in the step of the PLAN that opens its
+  scoring task, not at registration, so that the brief's fallback cannot score it under the wrong release.
+Nothing human-owned changes.
