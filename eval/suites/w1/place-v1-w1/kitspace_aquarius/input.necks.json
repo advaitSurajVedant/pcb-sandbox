@@ -1,0 +1,7 @@
+{
+ "neck_nets": [
+  "+3V3",
+  "/Inputs/LED_PWR",
+  "GNDA"
+ ]
+}

@@ -11,6 +11,14 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
+**STATE 2026-10-14 14:10 (S5 MOVE DONE by R7-R9; note s5m/note-s5m-redo.md on the bead; S6 inventory
+s6/inventory.md):** test_p1_release now pins eval/suites/w1/ (W1_MANIFESTS blob ids, w1_problems(root), 346 files);
+negcheck.py on scratch (built by move.move() with DEST re-pointed) PASS; move+check = S5's counts; eval 350/0,
+scoreboard 548+1F+1s (guard: VERSION + 5 e8 files + compare.py). FINDING: publish.status (:48-67) ignores only
+VERSION/RELEASES, so runs at the w1 commit read informational vs e4b1e49; no reader copies the necks file (neck
+check OFF in every suite run): S6's eval/ edits are a release question. Quiet pytest logs have no summary line:
+count progress characters (s5m/tests_read.py). NEXT = the lead's S6 order.
+
 **STATE 2026-10-14 13:45 (S5 COMPLETE, MOVE TAKEN BACK; note s5m/note-s5m.md, handoff 2026-10-14-pcb-n0h7-s5m.md):**
 s5c/rename.py: renamed call 0 width / 0 neck on 222 (10 s). The 658 = the scorer's reading of designer files with
 UNQUOTED net names (geom.netmap quoted only -> "<netcode N>" -> Default's width); not the rule files. s5m/move.py

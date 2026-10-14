@@ -1,0 +1,1091 @@
+{
+ "suite": "place-v2-w1",
+ "draft": "pcb-n0h7 S5 BUILD; not a release; the layout is a proposal",
+ "successor_of": {
+  "suite": "place-v2",
+  "manifest": "eval/suites/place-v2.json",
+  "sha256": "de7d9abe620190cd286b9f4b40f2ee9d20c14a67a01a0c83e31b07f0448eb75b"
+ },
+ "evaluator": "e8",
+ "release_commit": "e4b1e49590ac4b7b12387439ea64fef6b54d0b33",
+ "generator": {
+  "path": "eval/widths.py",
+  "blob": "0dc04bfb303b96b8953bdb0fd5a28b8ff12684b6"
+ },
+ "boards_root_draft": "runs/referee/pcb-n0h7/s5/suites/place-v2-w1",
+ "rule": "every old file byte for byte; input.kicad_pro rewritten by eval.widths.generate; input.necks.json added",
+ "boards": [
+  {
+   "id": "DasBlinkinput_Das_Blinkinput",
+   "sha256": {
+    "fixed.json": "1312c76c42863b39ce803dd3d421f3fcf50d128ce163bb465dc4ae7b7a92e0a4",
+    "input.kicad_pcb": "086495422318c0709c373573eeb596801d6256cce279f668e1185c15cc8cc945",
+    "input.kicad_pro": "81cc04d87fb398378ea44a868cdf3f0fdeb54fe708dbfbfedc7fbd301e909f91",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "79fef49e2044bfd3e641d0838cfa33853709ca1d1175eef6de13a0160fff4499",
+    "reference.kicad_pro": "fc86e233be419feeee5e0a5dc0d70d0776934c605523b600f4770cf51ff5fa4c"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "fc86e233be419feeee5e0a5dc0d70d0776934c605523b600f4770cf51ff5fa4c",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/DasBlinkinput_Das_Blinkinput/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.254,
+    "nets": 21,
+    "source": {
+     "NET": 19,
+     "BOARD": 2
+    },
+    "neck_nets": 0,
+    "designer_pieces": 238,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "ESP07-Breakout_ESP07-Breakout",
+   "sha256": {
+    "fixed.json": "b7ab1383d22127118cece305cec9319917eebed2234fa1483256f80e31a0a354",
+    "input.kicad_pcb": "3ccf098509edbb482e383adc41c84f0ab8052a6b79631567384bb35c9087adac",
+    "input.kicad_pro": "5f203289171bad1548feb9cf009426f19d2c8e2e4ce86210ed8c65a0743e98fd",
+    "input.necks.json": "3d5818caa1d7ae48d59a6f6ede1447615cefa71d3df8e1f4b918ae4aa92a3064",
+    "reference.kicad_pcb": "b2706e38b0d691cf49c6197fdf5f339aa48f52bcc5251c2fb13dd6affb03080a",
+    "reference.kicad_pro": "6222e3402b3eff2ee09895b49c93ed42c5f952cc3cc7f58c922b0e2a92a80515"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "6222e3402b3eff2ee09895b49c93ed42c5f952cc3cc7f58c922b0e2a92a80515",
+   "neck_nets": [
+    "GND"
+   ],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/ESP07-Breakout_ESP07-Breakout/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.2,
+    "nets": 23,
+    "source": {
+     "NET": 22,
+     "BOARD": 1
+    },
+    "neck_nets": 1,
+    "designer_pieces": 294,
+    "nets_written": 1,
+    "classes_added": 1,
+    "min_changed": false
+   }
+  },
+  {
+   "id": "FlashProgrammer_flash_programmer",
+   "sha256": {
+    "fixed.json": "1d808158c80085ba0d917de152f3075a2a01071cf531ec46b19458ca63c31782",
+    "input.kicad_pcb": "6614c8fe6781967533e4126fb731f9997c603707dbb5a0af2ed5df455d761dc8",
+    "input.kicad_pro": "d6476cb3b4c3d6b9f3af28665f4bfcd2aec28e28535a18bc7fa4f1f2fb5083f0",
+    "input.necks.json": "0223e43498f31705fcf68cc9919a68b698ccc562c88cde31859c6c97a1174028",
+    "reference.kicad_pcb": "ad965c6d0025f45767333671d209af6b291abb964873c2fbc94444fe04c49d32",
+    "reference.kicad_pro": "da295163a0d1d65f3e3671797995f2ed109a2201025188a6f5b0cad5cb958a48"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "da295163a0d1d65f3e3671797995f2ed109a2201025188a6f5b0cad5cb958a48",
+   "neck_nets": [
+    "VCC"
+   ],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/FlashProgrammer_flash_programmer/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.254,
+    "nets": 72,
+    "source": {
+     "NET": 66,
+     "BOARD": 6
+    },
+    "neck_nets": 1,
+    "designer_pieces": 627,
+    "nets_written": 72,
+    "classes_added": 4,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "LED_port-status_LED_port-status",
+   "sha256": {
+    "fixed.json": "3a1f45cf4f710b0ae46cde869c4a115499fc67e6980cc0ea498a71a451a1388b",
+    "input.kicad_pcb": "e65472ff1fecc7bf85ff375028ceff39b62a24f47b00d8cc412959fdce17cdd1",
+    "input.kicad_pro": "04ad661c74772561f7373b47ca7537bd5866d17fb53e660a19f35787e904cffb",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "4685cc8a615d5eb3053de32625a8c674475dc78ed87c9653d9bdccfbd588fc46",
+    "reference.kicad_pro": "89167541f529abafdc11071a51c3e926c3a8aa6c45edd116c271a660565c8e15"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "89167541f529abafdc11071a51c3e926c3a8aa6c45edd116c271a660565c8e15",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/LED_port-status_LED_port-status/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.3,
+    "nets": 17,
+    "source": {
+     "NET": 17
+    },
+    "neck_nets": 0,
+    "designer_pieces": 131,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "LiPoSensor_lipo_sensor",
+   "sha256": {
+    "fixed.json": "c7e13f78c7caee6f56c007acfdc9241e08170a7c334121c324d943089e2deec0",
+    "input.kicad_pcb": "a0a9aa6b2c8c3ed7d9da001299caf8d1a84c8b41811ff51b9ab94b1f83b65553",
+    "input.kicad_pro": "437842486c01a26b2dde20de60fc28d3675dea5d418734ad54d8a0361f50c676",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "eda6c2db285834a15f71ea594391af6a7ead1a436e6fa42cdafd40739b9f943e",
+    "reference.kicad_pro": "c1cc3e10cfba5ac0f35cf5fc1b5ae854500de5a3daab439ffed70599fef79dbf"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "c1cc3e10cfba5ac0f35cf5fc1b5ae854500de5a3daab439ffed70599fef79dbf",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/LiPoSensor_lipo_sensor/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.25,
+    "nets": 31,
+    "source": {
+     "NET": 31
+    },
+    "neck_nets": 0,
+    "designer_pieces": 275,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+   "sha256": {
+    "fixed.json": "78e3dc15a77c180fbb6ad65a36ba61ce7d7649a089251296e9cba76c0d4555ef",
+    "input.kicad_pcb": "15c7b5a0f1598147fa5d5bcb9c32c37c495eb96a572b1fe8078f876ed5e5a7f9",
+    "input.kicad_pro": "79a31382a5d8cbe81e00d431ffe0ac5e6f84f2f43d8e0429fba16662461ca397",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "91108d91e665d966c2a390083081ffe620d0ac630b5c1ba73b2d8f2da0453518",
+    "reference.kicad_pro": "79a31382a5d8cbe81e00d431ffe0ac5e6f84f2f43d8e0429fba16662461ca397"
+   },
+   "rule_file": "equal",
+   "old_input_kicad_pro_sha256": "79a31382a5d8cbe81e00d431ffe0ac5e6f84f2f43d8e0429fba16662461ca397",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M/raw.kicad_pcb",
+   "generate": {
+    "changed": false,
+    "limit_board": 0.254,
+    "nets": 36,
+    "source": {
+     "NET": 33,
+     "BOARD": 3
+    },
+    "neck_nets": 0,
+    "designer_pieces": 322,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": false
+   }
+  },
+  {
+   "id": "NRC2016_z80",
+   "sha256": {
+    "fixed.json": "11cb09a6599bce93cfdfeebc31715384b40008c9f1946504f566a54d8006a9a3",
+    "input.kicad_pcb": "392c5c4061872e5555822f2a4e5de6391da317aa7c30f0a455c6249e6e6469f9",
+    "input.kicad_pro": "155dec72f7f1f6c24b2d003a20eaf79d4127dd8d70db5556f33627bca52fcf49",
+    "input.necks.json": "d0cd72d69ec529491bbc93515cad2eb4fa0df57c540d1a3c3e6dc4394281be1e",
+    "reference.kicad_pcb": "72ac247bd23a19ba2b439656229d6c54c8d46a85df086369678222d0620cc555",
+    "reference.kicad_pro": "b1d4d9a1103eefc0a8f1ea78efa8c49258d778710e23fdf59158467f89e34e0d"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "b1d4d9a1103eefc0a8f1ea78efa8c49258d778710e23fdf59158467f89e34e0d",
+   "neck_nets": [
+    "GND",
+    "VCC"
+   ],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/NRC2016_z80/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.3048,
+    "nets": 57,
+    "source": {
+     "NET": 57
+    },
+    "neck_nets": 2,
+    "designer_pieces": 860,
+    "nets_written": 1,
+    "classes_added": 1,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "NavigationThing_NavigationThing",
+   "sha256": {
+    "fixed.json": "481e68048103878878ac9ec973fcb350909cf172a5c0d68e6a8bcee874e41d08",
+    "input.kicad_pcb": "502bbe14777999d9fd3dd68400a48d286becadbe0e1701447d79e1d1d1a3652b",
+    "input.kicad_pro": "32f92133a6d7469ffeadac2810e58b3c85347a3d266faca385da0018b2f0a32d",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "8349a70028bcaf40f5597e95c349d5e0f5aeee7f7ce42c441d196317ad9e3d2a",
+    "reference.kicad_pro": "9fabaf187545789976e986a647bc2437d99eac927a5c74a50f37542beef3752d"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "9fabaf187545789976e986a647bc2437d99eac927a5c74a50f37542beef3752d",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/NavigationThing_NavigationThing/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.3,
+    "nets": 27,
+    "source": {
+     "NET": 27
+    },
+    "neck_nets": 0,
+    "designer_pieces": 240,
+    "nets_written": 16,
+    "classes_added": 2,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "NiMH-Charger_NiMH_Charger",
+   "sha256": {
+    "fixed.json": "4b232a9f85459b5437cf6ca4c8617de665388b96d8a093301789cfbca15c4730",
+    "input.kicad_pcb": "49ffef9eab744eee585983ba0c5cd8f34ec17a37164b3bca919f4f2c2637c66e",
+    "input.kicad_pro": "5e4227f4cf546c38da9cf22611b01de159afba517afbd26bcaa556c1cc5cd8b7",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "614f81a572204c11d2fc615853d536875026386cbdc8e3f06fcc1f27af62dbc2",
+    "reference.kicad_pro": "5e4227f4cf546c38da9cf22611b01de159afba517afbd26bcaa556c1cc5cd8b7"
+   },
+   "rule_file": "equal",
+   "old_input_kicad_pro_sha256": "5e4227f4cf546c38da9cf22611b01de159afba517afbd26bcaa556c1cc5cd8b7",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/NiMH-Charger_NiMH_Charger/raw.kicad_pcb",
+   "generate": {
+    "changed": false,
+    "limit_board": 0.4,
+    "nets": 20,
+    "source": {
+     "NET": 20
+    },
+    "neck_nets": 0,
+    "designer_pieces": 143,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": false
+   }
+  },
+  {
+   "id": "OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "sha256": {
+    "fixed.json": "3b217cbf05d19ab7c14ba1e707734fd6b42e07f5a133bdc1a6d4ecda4c2b4916",
+    "input.kicad_pcb": "1a91a01406b7cfbb4ae99728b7899150168da2fe4f2e7a06d761d7916c266fd2",
+    "input.kicad_pro": "a229dce25cd330d998fde0ca99bf5845c73dbf6f5ba9db04af4bd740fe1cc720",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "cbc014ed15d0802c3d407f9ea8b7b5da8cf14fe33194c5a88f15f67de801033a",
+    "reference.kicad_pro": "3a62031fab0e98b277dad7895d455a97091ffe7e8a5fbc9c9566288241c9d429"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "3a62031fab0e98b277dad7895d455a97091ffe7e8a5fbc9c9566288241c9d429",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/OpenHardwareExG_Shield_OpenHardwareExG_Shield/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.254,
+    "nets": 140,
+    "source": {
+     "NET": 104,
+     "BOARD": 36
+    },
+    "neck_nets": 0,
+    "designer_pieces": 1050,
+    "nets_written": 8,
+    "classes_added": 2,
+    "min_changed": false
+   }
+  },
+  {
+   "id": "PCB_small_halogen_replacement",
+   "sha256": {
+    "fixed.json": "90dca89e821d99482718f825065352635e1c1ec05486a980e39e020362a566ab",
+    "input.kicad_pcb": "ce055cf39ea2c960204a83e0a78d5da4ea2628bf6ee1e6306d2dc1d5bafd0012",
+    "input.kicad_pro": "006684d81c2e0656cf65422d45b713a7455614b42a82e833b725a1bcaeef00c5",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "5be51e6a6f43e448ffe1e826ffd34b8778c0e8924ecd3b7712106723c98d953c",
+    "reference.kicad_pro": "227fcb6187290ac6f97adcc625e9e94873ef0b342a33f25f86f130c5afdce9e7"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "227fcb6187290ac6f97adcc625e9e94873ef0b342a33f25f86f130c5afdce9e7",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/PCB_small_halogen_replacement/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 1.0,
+    "nets": 36,
+    "source": {
+     "NET": 36
+    },
+    "neck_nets": 0,
+    "designer_pieces": 126,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "Photodiode_dethead",
+   "sha256": {
+    "fixed.json": "9ca42586b99449a390a8eb9a1597f597aa16ad5cd880ad1209b327403b88f81f",
+    "input.kicad_pcb": "e02122f57afd5027b5abd1a38fd58fcc5f1fd254d8c80fafab1419c3e112ddbe",
+    "input.kicad_pro": "7460a279dd0e9cdb1af899f3de6d66296cd5961598e101b8bdadc8d07242817d",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "cfc581e1dd106d1cedee5dd0a39210741f8c7c0fa42684fd6c1381188c68aa5a",
+    "reference.kicad_pro": "7460a279dd0e9cdb1af899f3de6d66296cd5961598e101b8bdadc8d07242817d"
+   },
+   "rule_file": "equal",
+   "old_input_kicad_pro_sha256": "7460a279dd0e9cdb1af899f3de6d66296cd5961598e101b8bdadc8d07242817d",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/Photodiode_dethead/raw.kicad_pcb",
+   "generate": {
+    "changed": false,
+    "limit_board": 0.254,
+    "nets": 14,
+    "source": {
+     "NET": 14
+    },
+    "neck_nets": 0,
+    "designer_pieces": 103,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": false
+   }
+  },
+  {
+   "id": "Prototyping_Workshop_Prototyping_PCB",
+   "sha256": {
+    "fixed.json": "92f21af5b2d799e7ebcb6ccd074874ee2bdb5ffa8a72e27d3e59ad20d23c1898",
+    "input.kicad_pcb": "abcadd694cf88ce03e317c320d851c726e701439edeb5349858a9231ab0b7169",
+    "input.kicad_pro": "1892800b90a0d075bd678c7ea394f22dc2bf90b5923511630e9aed9e6278be43",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "ef7a42baac7037e9beb372e423be922a2ad88bd94823b86ba02f50525f506082",
+    "reference.kicad_pro": "fdfd6f9808659cc750ca40abed331fa7cfd65cbc1c8f7795c77eaf40c0d4bbef"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "fdfd6f9808659cc750ca40abed331fa7cfd65cbc1c8f7795c77eaf40c0d4bbef",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/Prototyping_Workshop_Prototyping_PCB/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.25,
+    "nets": 41,
+    "source": {
+     "NET": 40,
+     "BOARD": 1
+    },
+    "neck_nets": 0,
+    "designer_pieces": 259,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "S4A-Mini-board_s4a-mini-board",
+   "sha256": {
+    "fixed.json": "7dbe83fd347aaba995c38485f1ef8e868935020ade54f31c98a85ef813f1597b",
+    "input.kicad_pcb": "f5d0a8efc47f317984bca44ae5f3c01f810e17d52d9a765a8db795933985b333",
+    "input.kicad_pro": "c406bccf8ea5c81ab8c29a705d40ada054b403bfa9fa67885a68347dd5d23603",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "7a07db53386cbc3365b3426cacb829eeee8cb953a6d741aaa4f5f2660f9bb917",
+    "reference.kicad_pro": "04236c3eaff3ba911a49a75a807ed69955583e7cfbc585f8173dee1b252d9158"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "04236c3eaff3ba911a49a75a807ed69955583e7cfbc585f8173dee1b252d9158",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/S4A-Mini-board_s4a-mini-board/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.381,
+    "nets": 29,
+    "source": {
+     "NET": 22,
+     "BOARD": 7
+    },
+    "neck_nets": 0,
+    "designer_pieces": 177,
+    "nets_written": 1,
+    "classes_added": 1,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "TMC261-stepstick_TMC261-stepstick-v1.1",
+   "sha256": {
+    "fixed.json": "ea0a040efd6bff558da441fe7fb716eae31afe112ad6202dcd3be5e740cb07ff",
+    "input.kicad_pcb": "55324e9dd8350b43a917b4a899272762419c92cf75017761f90d4355f140cd20",
+    "input.kicad_pro": "978a221d9691f40c20d68fba39933cb93bf816ebd8855596a3cae808faf7df57",
+    "input.necks.json": "3d5818caa1d7ae48d59a6f6ede1447615cefa71d3df8e1f4b918ae4aa92a3064",
+    "reference.kicad_pcb": "e06b3a22b2a80a7b5a32e6064270222a9428f9a1979741417c9a629961dcfa87",
+    "reference.kicad_pro": "73888b4600b463e0239be18b7421e8cd9609199a62b1a1f30e8c39b98f76ef15"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "73888b4600b463e0239be18b7421e8cd9609199a62b1a1f30e8c39b98f76ef15",
+   "neck_nets": [
+    "GND"
+   ],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/TMC261-stepstick_TMC261-stepstick-v1.1/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.2032,
+    "nets": 87,
+    "source": {
+     "NET": 71,
+     "BOARD": 16
+    },
+    "neck_nets": 1,
+    "designer_pieces": 1098,
+    "nets_written": 27,
+    "classes_added": 1,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "ThinkerShield_ThinkerShield",
+   "sha256": {
+    "fixed.json": "d5d400a7faab84e27759e132c1a121fed18663fe5e4b2a2017c2b2c51d1ca97c",
+    "input.kicad_pcb": "7dd15048ca9da777cc259b038aa9fbc26f6988683ea7c51c3dcd52f1e1e96c9c",
+    "input.kicad_pro": "668945fa1c47becfa42fd749ecae5530f52566d9615cec083a766150d3c6858b",
+    "input.necks.json": "af7c047307a5279d1f2bc1b8019a7b31b3d70bd8ea9e99c7f7857b96bc6af741",
+    "reference.kicad_pcb": "dd3a69f350e69054a954bc87d3439ba5276894c0894e3716805b7f8c8a0ff9ef",
+    "reference.kicad_pro": "2391e6e53444260e830d435f0f161a3d3192098237f1210d1ccf49db10ba2e8d"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "2391e6e53444260e830d435f0f161a3d3192098237f1210d1ccf49db10ba2e8d",
+   "neck_nets": [
+    "IORef"
+   ],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/ThinkerShield_ThinkerShield/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.2,
+    "nets": 29,
+    "source": {
+     "NET": 29
+    },
+    "neck_nets": 1,
+    "designer_pieces": 307,
+    "nets_written": 2,
+    "classes_added": 1,
+    "min_changed": false
+   }
+  },
+  {
+   "id": "VariableGainAmplifier_AnalogFrontEnd",
+   "sha256": {
+    "fixed.json": "45ab1cb1621592bb958495f8e7e6d4b97bebb73856c9451377475d1ceb1156ff",
+    "input.kicad_pcb": "5ce3fe998beee87ada7d0cfe2b27a737b7402a1be0ff8cb5dd97f657b68b0f4e",
+    "input.kicad_pro": "c8d7aec1180e9104eb81ea34e50577079a62598b7e70525ecbea91a1363cab81",
+    "input.necks.json": "3d5818caa1d7ae48d59a6f6ede1447615cefa71d3df8e1f4b918ae4aa92a3064",
+    "reference.kicad_pcb": "bcaf9ded0679f27bb9a00e1bad98d35cbfbe917815a983cd97ed99c4190e9cd9",
+    "reference.kicad_pro": "b829d4121e7b12bb87aec3b459ebe5479f23ab2d7ae74906888d101bbc67bcf4"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "b829d4121e7b12bb87aec3b459ebe5479f23ab2d7ae74906888d101bbc67bcf4",
+   "neck_nets": [
+    "GND"
+   ],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/VariableGainAmplifier_AnalogFrontEnd/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.254,
+    "nets": 36,
+    "source": {
+     "NET": 36
+    },
+    "neck_nets": 1,
+    "designer_pieces": 476,
+    "nets_written": 2,
+    "classes_added": 2,
+    "min_changed": false
+   }
+  },
+  {
+   "id": "WeatherSpot_Weather_station_unit",
+   "sha256": {
+    "fixed.json": "f4cc842a37a76231b63518a96f96712007068ab481a090bcb3057fa1b8674d9d",
+    "input.kicad_pcb": "7f2f8d0383e8637a953df55f60b6545ab36ae396df5a3d29218de6c2d3fb6753",
+    "input.kicad_pro": "547d209ccd3ad71fe27520c7c9e0aa6882325378fad18849af371d856a1e5820",
+    "input.necks.json": "0d171b5feaeb81f6ce77af60605940d6b21a0c4398a3251eb571a26707a1f7cc",
+    "reference.kicad_pcb": "a85b0d150ef31150bf45a5e29f96ad663ebda67859306b8216d8f072878819c9",
+    "reference.kicad_pro": "fe0d08d2ab3f5d34a51e9efc8fbd5004d8a977f1254d0266ca8fecac73643785"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "fe0d08d2ab3f5d34a51e9efc8fbd5004d8a977f1254d0266ca8fecac73643785",
+   "neck_nets": [
+    "/TXS",
+    "3V3"
+   ],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/WeatherSpot_Weather_station_unit/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.2032,
+    "nets": 50,
+    "source": {
+     "NET": 35,
+     "BOARD": 15
+    },
+    "neck_nets": 2,
+    "designer_pieces": 363,
+    "nets_written": 27,
+    "classes_added": 1,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "avr_frs_shield_avr_frs",
+   "sha256": {
+    "fixed.json": "d672474f64a718ffd816c769c74741c34ac06dc403287842a16e3491e044b988",
+    "input.kicad_pcb": "20b0a75b62e48cdc2b554aedc9ed43cb39f58860298db245ff008f8d93ecc1f0",
+    "input.kicad_pro": "d4d0f4dbbcb9bf74b7c627fc3869d1f563b6f3e835f2053f7f2d299d73ab70bf",
+    "input.necks.json": "95a3c1305a01f8ca3c8014424ddfdaec84715cfd19d8c8b325abb52084fd69ce",
+    "reference.kicad_pcb": "17b36ad68684cf7bd488f4f263945f97f45062b3a75982e0621480ce3fe5fe4a",
+    "reference.kicad_pro": "73199a06d5ca42fe774ec6f98ed59685f72b793429be84579fc929819ebe36b8"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "73199a06d5ca42fe774ec6f98ed59685f72b793429be84579fc929819ebe36b8",
+   "neck_nets": [
+    "GNDREF",
+    "Net-(IC1-Pad11)",
+    "Net-(IC1-Pad25)"
+   ],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/avr_frs_shield_avr_frs/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.25,
+    "nets": 44,
+    "source": {
+     "NET": 44
+    },
+    "neck_nets": 3,
+    "designer_pieces": 216,
+    "nets_written": 43,
+    "classes_added": 3,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "bee-light-measurement-matrix_bee-light-measurement-matrix",
+   "sha256": {
+    "fixed.json": "6163fbd59bdc56626e300a0e785ff906b48e3e66abde21740a3f45d9a9ec9e33",
+    "input.kicad_pcb": "8eb4d68ffe740978cc1ba0f88bce0b1c564fe3bfdc2c52d0ef8bc96609a96e94",
+    "input.kicad_pro": "e0e4812cd233c6785e40aa15ea14cb15682a39839002d5213df3fd72e90f48eb",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "6329bdaaf493bdad759f4de5b9431ff2e552656fc913ece3fba28cabd18be49a",
+    "reference.kicad_pro": "0485eabd4526875b239595de2daeeb52207b53392c9e516c4ba5edc7a7d62405"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "0485eabd4526875b239595de2daeeb52207b53392c9e516c4ba5edc7a7d62405",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/bee-light-measurement-matrix_bee-light-measurement-matrix/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.25,
+    "nets": 61,
+    "source": {
+     "NET": 46,
+     "BOARD": 15
+    },
+    "neck_nets": 0,
+    "designer_pieces": 723,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "bobc_matrix_clock",
+   "sha256": {
+    "fixed.json": "76c87c6c3f9b75d78fcb700667ddd9badd8dfe6d67180b2ab5a1ffab9d71823a",
+    "input.kicad_pcb": "9ac6e6f1f0f642dc1232db7e6357eadbe0a9e67f281a5996e5a0c53a680deab3",
+    "input.kicad_pro": "37561f64cd525c8722b4d0581aab00b4f93dc5d4433f9f4f7ddcf90bfed8d016",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "d5bb5041ef0764ad9ea011b51ff3c7aca11d6985c1f018ed5f1ef9e7ed81f2a1",
+    "reference.kicad_pro": "37561f64cd525c8722b4d0581aab00b4f93dc5d4433f9f4f7ddcf90bfed8d016"
+   },
+   "rule_file": "equal",
+   "old_input_kicad_pro_sha256": "37561f64cd525c8722b4d0581aab00b4f93dc5d4433f9f4f7ddcf90bfed8d016",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/bobc_matrix_clock/raw.kicad_pcb",
+   "generate": {
+    "changed": false,
+    "limit_board": 0.254,
+    "nets": 95,
+    "source": {
+     "NET": 95
+    },
+    "neck_nets": 0,
+    "designer_pieces": 868,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": false
+   }
+  },
+  {
+   "id": "bypass_crossmix_bypass_crossmix",
+   "sha256": {
+    "fixed.json": "98a77f323bfa2f36bc69a016ab354cdd8484de36e8bbfacb6d4d1c462f55e893",
+    "input.kicad_pcb": "ecdd86d56bfec6e27138ac5ad443abcf604b290b891d336b7e5ffc50055a9ef1",
+    "input.kicad_pro": "51778cf1ac1c8265d0656f1b6058fc4e997238785f363aa44f3ae7235854a26d",
+    "input.necks.json": "0de8abd5e17dccc219ac2db7e0eeeb614eef7b899bb479d4f187437011b00b79",
+    "reference.kicad_pcb": "a2376256867ea04efee5573d2b2f128cc9684d0bb3d1467caa0c9e477043172f",
+    "reference.kicad_pro": "50b57d244a35f17adc5f7106b0821245dafd991e19b83f079ae091116d0c2022"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "50b57d244a35f17adc5f7106b0821245dafd991e19b83f079ae091116d0c2022",
+   "neck_nets": [
+    "-5V",
+    "GND"
+   ],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/bypass_crossmix_bypass_crossmix/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.25,
+    "nets": 44,
+    "source": {
+     "NET": 44
+    },
+    "neck_nets": 2,
+    "designer_pieces": 641,
+    "nets_written": 4,
+    "classes_added": 1,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "clock_cb2",
+   "sha256": {
+    "fixed.json": "44a4a0031b3e7f957cd29d88334ab3d964bd02c97981127117e5c7b9acf6258d",
+    "input.kicad_pcb": "7f156d5dcbeb65cac156d6b1dff4ea384f36dbace85c8d962ac0b426394b526a",
+    "input.kicad_pro": "fea52d510998df824462647f7b32c0b3e2cdbbb7326e439ee5cc5661e69f0376",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "48c10ea33026f4e23921cbf57ac841c13d392eb9cf7cdc6dde806a4407b6646f",
+    "reference.kicad_pro": "8b64807bc511a2408b487c601ac92b3b03b6f99e2f73cf1dc5703b86875a3220"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "8b64807bc511a2408b487c601ac92b3b03b6f99e2f73cf1dc5703b86875a3220",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/clock_cb2/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.25,
+    "nets": 50,
+    "source": {
+     "NET": 47,
+     "BOARD": 3
+    },
+    "neck_nets": 0,
+    "designer_pieces": 498,
+    "nets_written": 1,
+    "classes_added": 1,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "fan_controller_fan_controller",
+   "sha256": {
+    "fixed.json": "d4991ab1409ccf75602106108661ce1d43e88b1ca4f5ea1e9074b6010867249a",
+    "input.kicad_pcb": "1a0d7087e52f73ef4034c6422c15de5d1d378536dbcfc7fe1cfd310a65c5a7fc",
+    "input.kicad_pro": "344e25c926943f150d0d80f4b9a0052a5ac1a8b081cd760ce13eb803afeb6732",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "b28749dc20097d5b8a95b931609695bb819d01ee6fcfa60f6904df859d0577c1",
+    "reference.kicad_pro": "8dfeb6df18f3f72fcdfeabbfe7d9a085fc295b080b221d457bb4f94d2ad5f0a4"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "8dfeb6df18f3f72fcdfeabbfe7d9a085fc295b080b221d457bb4f94d2ad5f0a4",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/fan_controller_fan_controller/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.25,
+    "nets": 43,
+    "source": {
+     "NET": 37,
+     "BOARD": 6
+    },
+    "neck_nets": 0,
+    "designer_pieces": 288,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "filament_extruder_extruder",
+   "sha256": {
+    "fixed.json": "44b7ce37a9c47903ed54971f8890fe7dcd06913e0df84b5c80673f6343ebb48d",
+    "input.kicad_pcb": "35f8437bd8a8f1afff78c8e197838e0834e910d9ab3e519f7bf32bb7e13e0f1b",
+    "input.kicad_pro": "593a668ddbfbfd5df830a93e2a62c9fc64f1ff1464053fff1c6b0ee5ba7b1255",
+    "input.necks.json": "0223e43498f31705fcf68cc9919a68b698ccc562c88cde31859c6c97a1174028",
+    "reference.kicad_pcb": "43db184d383ed3e673934b236b7c5d2faad2e4a9dbc3fd159e8e8bbb4f8b9153",
+    "reference.kicad_pro": "2d6aa9b515865644129930165efd5e07383c1547e81a751e2dfe44fa8645216f"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "2d6aa9b515865644129930165efd5e07383c1547e81a751e2dfe44fa8645216f",
+   "neck_nets": [
+    "VCC"
+   ],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/filament_extruder_extruder/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.4,
+    "nets": 30,
+    "source": {
+     "NET": 30
+    },
+    "neck_nets": 1,
+    "designer_pieces": 303,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "iCE40-IO_ICE40-IO_Rev_A",
+   "sha256": {
+    "fixed.json": "f822b8dfb5c41cd871f2e6b5f30bc4788f39ecae6e32770f6481e197b676ecac",
+    "input.kicad_pcb": "0a66eefca2ac6e39b92e2b600a32e545794b3e50efd08f8a38b2ea3065ed882d",
+    "input.kicad_pro": "5642573daa1ae5f67100a4a72a53805ef3fe1e5dc9d9a0497612634128b6e59b",
+    "input.necks.json": "845c28c8a226a0d3f0f1e983f75ebf5fc49c7988269d8d8132e22ee5cbc1c7f0",
+    "reference.kicad_pcb": "348a683ccd958728c1b835d1cc7c12bd41b07c232322bd68eec6dd547e05c572",
+    "reference.kicad_pro": "18560458cc6b32013536a02f2d42b79fab431464d3287c1e34fe682b5ab757b5"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "18560458cc6b32013536a02f2d42b79fab431464d3287c1e34fe682b5ab757b5",
+   "neck_nets": [
+    "+3V3",
+    "+5V",
+    "/EXTCLK",
+    "/GPIO_Pin<11>",
+    "/GPIO_Pin<13>",
+    "/GPIO_Pin<15>",
+    "/GPIO_Pin<17>",
+    "/GPIO_Pin<19>",
+    "/GPIO_Pin<21>",
+    "/GPIO_Pin<23>",
+    "/GPIO_Pin<25>",
+    "/GPIO_Pin<31>",
+    "/GPIO_Pin<5>",
+    "/GPIO_Pin<7>",
+    "/GPIO_Pin<9>",
+    "/IrDA_Rx",
+    "/IrDA_SC",
+    "/IrDA_Tx",
+    "/PS2_CLK",
+    "/PS2_DATA",
+    "/VGA_BLUE1",
+    "/VGA_BLUE2",
+    "/VGA_BLUE3",
+    "/VGA_GREEN1",
+    "/VGA_GREEN2",
+    "/VGA_GREEN3",
+    "/VGA_HSYNC",
+    "/VGA_RED1",
+    "/VGA_RED2",
+    "/VGA_RED3",
+    "/VGA_VSYNC",
+    "GND",
+    "Net-(R12-Pad2)",
+    "Net-(R13-Pad2)",
+    "Net-(R17-Pad2)"
+   ],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/iCE40-IO_ICE40-IO_Rev_A/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.2032,
+    "nets": 52,
+    "source": {
+     "NET": 43,
+     "BOARD": 9
+    },
+    "neck_nets": 35,
+    "designer_pieces": 751,
+    "nets_written": 11,
+    "classes_added": 2,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "kitspace_120-channel-test-board",
+   "sha256": {
+    "fixed.json": "5614e4076763471cefacef1d1d0f3a38bd588cae274a468c5ec89989785f2853",
+    "input.kicad_pcb": "7dc9690365a8d5ce7c1febae4a9ba64e2d88355ae275123b5b4fc8c23e66e760",
+    "input.kicad_pro": "7d27729845256da2309641e0a7a3962b054d89657fdc47ce965b010f7a779344",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "224016d3ca36f2514630a6516541b1ecc668a5812e72f3911679c2ad40d99a02",
+    "reference.kicad_pro": "7d27729845256da2309641e0a7a3962b054d89657fdc47ce965b010f7a779344"
+   },
+   "rule_file": "equal",
+   "old_input_kicad_pro_sha256": "7d27729845256da2309641e0a7a3962b054d89657fdc47ce965b010f7a779344",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/kitspace_120-channel-test-board/raw.kicad_pcb",
+   "generate": {
+    "changed": false,
+    "limit_board": 0.1778,
+    "nets": 129,
+    "source": {
+     "NET": 125,
+     "BOARD": 4
+    },
+    "neck_nets": 0,
+    "designer_pieces": 1125,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": false
+   }
+  },
+  {
+   "id": "kitspace_Driverino-Shield",
+   "sha256": {
+    "fixed.json": "d0152afd480adf04980bbaf09073aa312fa9b1e5278f582fec992b9d74a3c2d9",
+    "input.kicad_pcb": "0452f9a845df29a744121fbc3825d9bebb557144a842559025c54c245707d036",
+    "input.kicad_pro": "95c130c7cd0b99418908d62da59c70c037e53f31ba7a9149d2e9b17979a53376",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "4690125f849dd1c1fc2d9ee8457eaf08d6dffa552a4ad4d81869d7824f876a2b",
+    "reference.kicad_pro": "9f3feae13b32c5f3536a4516ea30c3f879db2d546beabceec425cdf996e7b7e6"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "9f3feae13b32c5f3536a4516ea30c3f879db2d546beabceec425cdf996e7b7e6",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/kitspace_Driverino-Shield/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.25,
+    "nets": 47,
+    "source": {
+     "NET": 39,
+     "BOARD": 8
+    },
+    "neck_nets": 0,
+    "designer_pieces": 229,
+    "nets_written": 2,
+    "classes_added": 1,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "kitspace_Potentiometer_mount_16LED",
+   "sha256": {
+    "fixed.json": "c29ec65ac1ff637d6b3813b261256937f4aaac0d34b1344b79d2ee81920ad58b",
+    "input.kicad_pcb": "da5659cd671be1aa9948f5b1fe81e506da4c0fd62d2ee79b4f2d8d7a71e1d843",
+    "input.kicad_pro": "8c5e4c35863a132bd36e388bb592c64422b5559af9e0d112af2cbb316b385cce",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "8330e05db49b80d0e40a4e170eb13246f6f63ffa2b3a672fb83a04873646589d",
+    "reference.kicad_pro": "167e076d4500a4cf11e2603cd8f6aa8e47cf2b8000dcebaecdeda970e0582fc7"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "167e076d4500a4cf11e2603cd8f6aa8e47cf2b8000dcebaecdeda970e0582fc7",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/kitspace_Potentiometer_mount_16LED/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.25,
+    "nets": 48,
+    "source": {
+     "NET": 32,
+     "BOARD": 16
+    },
+    "neck_nets": 0,
+    "designer_pieces": 172,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "kitspace_USB-C-Screen-Adapter-LDR6023SS",
+   "sha256": {
+    "fixed.json": "abc92ce1289e1b53f459ce6ba09c3f9f96ba84b0fb2c347cb8ef8e9d64fe140c",
+    "input.kicad_pcb": "d7038193bf68a0e13ea5102c99320105e5408e93ac4a1d4c77e0da0f6708732f",
+    "input.kicad_pro": "e810f1388a640e829572f0713c9f344e3cb0ea21a05ccff28476f76366212bf9",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "9de401b4c306c76557be77749f4a469ad74113b401e2c4f0cca7e071cd18cbe7",
+    "reference.kicad_pro": "b06aed5db9f2339b0bb36042961a287c04cf746d471c67ee8608585aa1fcd720"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "b06aed5db9f2339b0bb36042961a287c04cf746d471c67ee8608585aa1fcd720",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/kitspace_USB-C-Screen-Adapter-LDR6023SS/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.154,
+    "nets": 48,
+    "source": {
+     "NET": 34,
+     "BOARD": 14
+    },
+    "neck_nets": 0,
+    "designer_pieces": 686,
+    "nets_written": 29,
+    "classes_added": 1,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "newer-motor-controllers_stm32f407riser",
+   "sha256": {
+    "fixed.json": "64da25473c28de38c6c5db6b5f1adc85ded4f9737784fa4b4957e71387289a65",
+    "input.kicad_pcb": "128746d0454b4a5dcaccf05e2b034da8ee7021ffa43559b5b07eb4d9683e1136",
+    "input.kicad_pro": "8dff79ab2dfc8af2cad8c97975c187d6c4ce142710921f72454d0d22031c3c13",
+    "input.necks.json": "b4f46f9e740737bcfc6478f658e8fedd9b741eab1e7620c925f4ff8049c0bb26",
+    "reference.kicad_pcb": "d9840f88aee09ffbdd20372df4ec7b94eb81850a32cd1b790f964242bcac857b",
+    "reference.kicad_pro": "dacda6e8319ade7e0ba90faeee400cb53b565902a3cbb0a54fd3569a8a8b10e8"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "dacda6e8319ade7e0ba90faeee400cb53b565902a3cbb0a54fd3569a8a8b10e8",
+   "neck_nets": [
+    "+3V3",
+    "+5V",
+    "/Power MOSFETS/PC1",
+    "/Power MOSFETS/PC9",
+    "/Power MOSFETS/SERVO",
+    "Net-(R10-Pad2)"
+   ],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/newer-motor-controllers_stm32f407riser/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.25,
+    "nets": 89,
+    "source": {
+     "NET": 56,
+     "BOARD": 33
+    },
+    "neck_nets": 6,
+    "designer_pieces": 732,
+    "nets_written": 89,
+    "classes_added": 3,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "phone_rtty_interface_phone_rtty_rev_b",
+   "sha256": {
+    "fixed.json": "25fa4697673aeaa0af1359c942280fbadaeb567a525b4107732890024a814819",
+    "input.kicad_pcb": "4445d3769f3ad17bcc6ae27fb268c6879d2cbe7ccf620485bab7a7449ffc8993",
+    "input.kicad_pro": "f8a254cb1b0d8eeba5b0b3160d32639de6ca63c9e7c2a53bc4aaac81e4675cac",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "f1b07a3e1d02f8dd382ef3475dd30fe6357f294518cdc3775e43c3d586a991ee",
+    "reference.kicad_pro": "4fbea5db095955cc617543f38ece86fcc1a5cdf369aff1dbb6dc2d10ef6f11c0"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "4fbea5db095955cc617543f38ece86fcc1a5cdf369aff1dbb6dc2d10ef6f11c0",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/phone_rtty_interface_phone_rtty_rev_b/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.5,
+    "nets": 24,
+    "source": {
+     "NET": 21,
+     "BOARD": 3
+    },
+    "neck_nets": 0,
+    "designer_pieces": 121,
+    "nets_written": 24,
+    "classes_added": 1,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "rgb-strip-controller__autosave-rgb-strip",
+   "sha256": {
+    "fixed.json": "69a8578108163f6e1e3da99e48def26b84aee9d2b583ee75ef8cdcaa86cc4522",
+    "input.kicad_pcb": "9e8f28574ae2708507cb81e995e800bc614453d24eccfdb8c36224aefe6b4bc5",
+    "input.kicad_pro": "ede57ee687b432583a105ebd3c3c018339a5f5e79484bd01c042436e00e746bf",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "f12b502b96d923b8221e751671d44cf6b6c6feebdadaa09455a87797228f34e3",
+    "reference.kicad_pro": "9456ef035eb904e3b8376be1efb1b44eb82645bf6f6950b4950c2bf093ba74d6"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "9456ef035eb904e3b8376be1efb1b44eb82645bf6f6950b4950c2bf093ba74d6",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/rgb-strip-controller__autosave-rgb-strip/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.508,
+    "nets": 16,
+    "source": {
+     "NET": 12,
+     "BOARD": 4
+    },
+    "neck_nets": 0,
+    "designer_pieces": 108,
+    "nets_written": 1,
+    "classes_added": 1,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "shutter_Shutter_V4",
+   "sha256": {
+    "fixed.json": "96ca0f538a4964331b9c17b8f2ea5da1bfa2d916784865e3fa8c0d9dfb240e41",
+    "input.kicad_pcb": "7d75e62efbbc99553901715aa32f2cb9f3c28e036aa18982504ad466ade239fb",
+    "input.kicad_pro": "8922314d0f62c7f7c6a5fc8e3e30b33d8d3bba8c36aad1aec8d2a187977515ab",
+    "input.necks.json": "06a35e5113bedf5e1f1e31b99a2b198a58ac12f49ec221d4e381684dd11f5689",
+    "reference.kicad_pcb": "6b2baa17ef3194bcc1fbc177e410e0638e91cc0cd03fe0726c6d1141e3872816",
+    "reference.kicad_pro": "140f6ae8bb12c11c28f1896262efe7169fee98f695b1b145bc09ee37d01060ed"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "140f6ae8bb12c11c28f1896262efe7169fee98f695b1b145bc09ee37d01060ed",
+   "neck_nets": [],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/shutter_Shutter_V4/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.5,
+    "nets": 32,
+    "source": {
+     "NET": 24,
+     "BOARD": 8
+    },
+    "neck_nets": 0,
+    "designer_pieces": 218,
+    "nets_written": 0,
+    "classes_added": 0,
+    "min_changed": true
+   }
+  },
+  {
+   "id": "wavegen_wavegen-alt",
+   "sha256": {
+    "fixed.json": "a78290215f8b9d857f51e6589a06d35b2fcaeda42f525ebb15119123b861c419",
+    "input.kicad_pcb": "af36849ab182afdfb9c23a9cb5ea1851f71c3f0b2b4ec67f24b3e4f26a92c417",
+    "input.kicad_pro": "e5921bf39c7ba570ac748984284efdd1d1773d563f9cfd8a5f6b8371dcbff8de",
+    "input.necks.json": "b79302ad746bfd14069bf04c3680dba181f7ef5a9a3bf8999c2f21f582af9630",
+    "reference.kicad_pcb": "6420f75fb3f44ce4b34ee7e3727df4585383eabc3620e4f3ef2e382ebd67ece4",
+    "reference.kicad_pro": "639db68d2b748711d2737621ccf7600f9adc1c0f5f46228d857bbf5e94260ef0"
+   },
+   "rule_file": "changed",
+   "old_input_kicad_pro_sha256": "639db68d2b748711d2737621ccf7600f9adc1c0f5f46228d857bbf5e94260ef0",
+   "neck_nets": [
+    "Net-(C3-Pad1)"
+   ],
+   "designer_board": "/home/advait/pcb-sandbox/runs/fixtures/wavegen_wavegen-alt/raw.kicad_pcb",
+   "generate": {
+    "changed": true,
+    "limit_board": 0.1905,
+    "nets": 60,
+    "source": {
+     "NET": 46,
+     "BOARD": 14
+    },
+    "neck_nets": 1,
+    "designer_pieces": 446,
+    "nets_written": 18,
+    "classes_added": 1,
+    "min_changed": true
+   }
+  }
+ ]
+}
