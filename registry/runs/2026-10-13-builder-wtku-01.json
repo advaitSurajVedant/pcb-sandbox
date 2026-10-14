@@ -1,0 +1,18 @@
+{
+  "run_id": "2026-10-13-builder-wtku-01",
+  "role": "builder",
+  "task": "pcb-wtku",
+  "hypothesis": "fr-keepout-v25's in-place widening of session wires breaks no copper rule (clearance, shorting_items, tracks_crossing, hole_clearance, copper_edge_clearance) on the 14 dev-v2 boards of pcb-jnhd",
+  "commit": "5f49298",
+  "config": {"router": "none (scoring of 28 stored routes, no routing)", "script": "scripts/v25_dev_types.py"},
+  "dataset": "runs/builder/v25-dev-check (14 dev-v2 boards, sides off and on2)",
+  "seeds": [],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 100, "gpu_h": 0},
+  "outputs": ["runs/builder/v25-dev-types/table.tsv", "runs/builder/v25-dev-types/items.tsv",
+              "runs/builder/v25-dev-types/summary.json", "scripts/v25_dev_types.py",
+              "tests/test_net_width_switch_off.py"],
+  "informational_metrics": {"word": "NO-COST", "K_all_boards_both_sides": 0, "WN": 0, "control_boards_max_d": 0,
+                            "method_control": "K 0 -> 7 with one piece at 2 mm, items name the net"},
+  "status": "done"
+}
