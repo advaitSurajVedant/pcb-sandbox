@@ -268,12 +268,12 @@ def test_a_comparison_git_does_not_give_or_another_pin_stops_the_tool(tmp_path, 
     assert rep is None and problems  # and the whole tool gives no report
 
 
-def test_the_tree_guard_passes_on_HEAD():
-    """ON PURPOSE the one test of this file that reads the repository's HEAD (never the working files): runs count
-    from committed trees, so a release that edits eval/ turns this red at its commit, until its record step amends
-    R7. A change that is applied and not committed leaves it green. Listed for release g1 in
-    runs/referee/pcb-sy38/expected-red-after-commit.txt; at h2 the tool had stopped in the main tree unseen."""
-    d = D.tree_read(ROOT, "HEAD")
+def test_the_tree_guard_passes_on_the_last_e7_commit():
+    """Was test_the_tree_guard_passes_on_HEAD (runs count from committed trees). RETARGETED in pcb-n0h7 S6b
+    (PLAN c20261014-143736): e8 superseded e7, so the main tree's HEAD is no longer an e7 tree; e7 rows are read
+    from 44e5961, the last main-tree commit with eval/VERSION e7 (3410aa7, the human's e8 approval, is its child).
+    e8 runs count under scoreboard/tools/e8_tree_rule.py (its HEAD test: test_e8_tree_rule.py)."""
+    d = D.tree_read(ROOT, "44e5961")
     why = {k: d[k] for k in ("outside_r7_and_amendment", "h2_files_not_at_d12108c", "loaded_eval_files_not_at_release",
                              "git_diff_failed") if d.get(k)}
     assert d["ok"], f"the tool stops at HEAD, rule on R7 for this release: {json.dumps(why)[:300]}"

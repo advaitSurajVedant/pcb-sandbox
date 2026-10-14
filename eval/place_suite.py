@@ -147,6 +147,8 @@ def one_board(bid: str, cfg: dict, score_fn=None, place_fn=None) -> dict:
         tree_dir = Path(cfg["placer_tree"]) if cfg["placer_tree"] else None
         pl = (place_fn or (grid_place if grid else place))(src, work, tree_dir, cfg["cmd"], cfg["placer_cap_s"])
         placed = pl["placed"]
+        if cfg.get("w1") and placed:  # e8, w1 suites only: the designer's rule files win over a placer's (R16)
+            e2e.input_rules(src / "input.kicad_pcb", Path(placed))
         row["placer"] = {"status": pl["status"], "wall_s": pl["wall_s"]}
         void = None if placed else f"{'grid packing' if grid else 'placer'} {pl['status']}"
     try:
