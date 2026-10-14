@@ -1,0 +1,12 @@
+{
+ "neck_nets": [
+  "+5V",
+  "AVdd",
+  "GND",
+  "Net-(CON1-Pad1)",
+  "PVS1",
+  "PVS2",
+  "PVS3",
+  "V-"
+ ]
+}

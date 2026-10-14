@@ -1,0 +1,7 @@
+{
+ "neck_nets": [
+  "GNDD",
+  "Net-(L305-Pad1)",
+  "Net-(L308-Pad1)"
+ ]
+}

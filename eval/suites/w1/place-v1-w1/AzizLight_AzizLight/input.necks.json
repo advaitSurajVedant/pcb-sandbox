@@ -1,0 +1,7 @@
+{
+ "neck_nets": [
+  "Net-(C11-Pad1)",
+  "Net-(C2-Pad2)",
+  "Net-(C3-Pad2)"
+ ]
+}

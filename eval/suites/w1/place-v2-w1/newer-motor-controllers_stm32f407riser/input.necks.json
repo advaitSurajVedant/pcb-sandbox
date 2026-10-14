@@ -1,0 +1,10 @@
+{
+ "neck_nets": [
+  "+3V3",
+  "+5V",
+  "/Power MOSFETS/PC1",
+  "/Power MOSFETS/PC9",
+  "/Power MOSFETS/SERVO",
+  "Net-(R10-Pad2)"
+ ]
+}

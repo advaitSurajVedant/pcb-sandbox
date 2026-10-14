@@ -1,0 +1,20 @@
+{
+ "neck_nets": [
+  "+5V",
+  "/RC1M1B",
+  "/RC1M2A",
+  "/RC1M2B",
+  "/RC2M1B",
+  "/RC2M2B",
+  "/RC3M1A",
+  "/RC3M1B",
+  "/RC3M2A",
+  "/RC3M2B",
+  "/RC4M1A",
+  "/RC4M1B",
+  "/RC4M2A",
+  "/RC5M2A",
+  "Net-(D1-Pad1)",
+  "Net-(D1-Pad2)"
+ ]
+}
