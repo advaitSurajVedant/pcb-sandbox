@@ -164,3 +164,70 @@ def test_e2e_puts_the_neck_file_beside_the_placed_board_it_scores(place, tmp_pat
     placed, routed = seen[0]
     assert placed.with_suffix(".necks.json").is_file() and routed.with_suffix(".necks.json").is_file()
     assert (tmp_path / "work" / "placed.necks.json").is_file()  # copy_board carries it to the router's input
+
+
+# R16 of REVIEW c20261014-141430 (pcb-n0h7 S6b): a placer that writes its own, thinner rule file (and a .kicad_dru)
+THIN = [sys.executable, "-c", "import shutil, sys; from pathlib import Path; o = Path(sys.argv[2]); "
+        "shutil.copyfile(sys.argv[1], o); o.with_suffix('.kicad_pro').write_text('{\"rules\": \"thin\"}\\n'); "
+        "o.with_suffix('.kicad_dru').write_text('(rules thin)\\n')", "INPUT.kicad_pcb", "OUT.kicad_pcb"]
+THIN_PRO = '{"rules": "thin"}\n'
+
+
+def _placer_run(root: Path, tmp: Path, w1: bool) -> dict:
+    """one_board with the THIN placer; the score function records the rule files beside the board it scores."""
+    seen: dict = {}
+
+    def score(inp, fixed, placed, work, pin=None, void_reason=None):
+        p = Path(placed)
+        seen.update(pro=build.sha256(p.with_suffix(".kicad_pro")), dru=p.with_suffix(".kicad_dru").is_file())
+        return {"P0_ok": True, "P0_reasons": [], "router": None, "tiers": e2e.void_tiers([], 1.0)}
+
+    cfg = {"boards_root": str(root), "out": str(tmp / "out"), "w1": w1, "source": "placer", "placer_tree": None,
+           "cmd": THIN, "placer_cap_s": 30.0, "pin": None}
+    place_suite.one_board("b1", cfg, score_fn=score,
+                          place_fn=lambda src, work, _t, cmd, cap: place_suite.place(src, work, tmp, cmd, cap))
+    return seen
+
+
+def test_on_a_w1_suite_the_input_rule_file_wins_over_a_placer_s(place, tmp_path):
+    _, root = w1_cases.place_view(place["w1"], place["old_root"], place["dest"])
+    want = json.loads(place["w1"].read_text())["boards"][0]["sha256"]["input.kicad_pro"]
+    seen = _placer_run(root, tmp_path, w1=True)
+    assert seen["pro"] == want and not seen["dru"]  # the w1 file; the placer's .kicad_dru is gone (input has none)
+
+
+def test_on_an_old_suite_a_placer_s_rule_file_stays_as_p1_left_it(place, tmp_path):
+    seen = _placer_run(place["old_root"], tmp_path, w1=False)
+    assert seen["pro"] == build.sha256(_thin(tmp_path / "x.kicad_pro")) and seen["dru"]
+
+
+def _thin(p: Path) -> Path:
+    p.write_text(THIN_PRO)
+    return p
+
+
+def _e2e_run(src: Path, tmp: Path, monkeypatch) -> tuple[str, bool]:
+    """e2e.score alone on a board the THIN placer wrote; the rule files beside the board tiers() scores."""
+    pl = place_suite.place(src, tmp / "w", tmp, THIN, 30.0)
+    seen = []
+    monkeypatch.setattr(e2e.placement, "check", lambda *a, **k: {"P0_ok": True, "reasons": []})
+    monkeypatch.setattr(e2e, "placed_kinds", lambda *a, **k: None)
+    monkeypatch.setattr(e2e.metrics, "tiers", lambda placed, routed, **k: seen.append(Path(placed)) or {"detail": {}})
+
+    def route(placed, work, pin):
+        out = work / "routed.kicad_pcb"
+        out.write_bytes(Path(placed).read_bytes())
+        return {"status": "ok", "wall_s": 0.1, "routed": out}
+
+    e2e.score(src / "input.kicad_pcb", src / "fixed.json", pl["placed"], tmp / "work", route_fn=route)
+    return build.sha256(seen[0].with_suffix(".kicad_pro")), seen[0].with_suffix(".kicad_dru").is_file()
+
+
+def test_e2e_scores_a_w1_board_with_the_input_rule_file(place, tmp_path, monkeypatch):
+    _, root = w1_cases.place_view(place["w1"], place["old_root"], place["dest"])
+    want = json.loads(place["w1"].read_text())["boards"][0]["sha256"]["input.kicad_pro"]
+    assert _e2e_run(root / "b1", tmp_path, monkeypatch) == (want, False)
+
+
+def test_e2e_on_an_old_suite_keeps_a_placer_s_rule_file(place, tmp_path, monkeypatch):
+    assert _e2e_run(place["old_root"] / "b1", tmp_path, monkeypatch) == (build.sha256(_thin(tmp_path / "x.pro")), True)

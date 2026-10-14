@@ -11,6 +11,15 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
+**STATE 2026-10-14 14:50 (S6b PARTIAL; note s6b/note-s6b.md on the bead):** (1) R16 done: e2e.input_rules (input's
+.kicad_pro/.kicad_dru over a placer's; called in e2e.score only when the input has a neck file = w1 board, and in
+place_suite.one_board when cfg w1), 4 tests + mutant control s6b/mutant.py, pins in E8_READER_FILES. (2) successor
+guard scoreboard/tools/e8_tree_rule.py BY CONTENT (e8_tree_content.json, 440 files, CONTENT_SHA 9d96f687; `fix`
+rebuilds from e4b1e49 + pins and refuses unless = working tree); old R7 HEAD test retargeted to 44e5961 (last e7
+commit). Expected red: test_the_e8_tree_guard_passes_on_HEAD until commit. ANY later eval/ edit = new content file.
+NEXT = S6.7, S6.8 (+R16 sha on place boards), canary count. LESSON: the lead's call cap counts single tool calls;
+I reached 38 at the end of item 2, so (3) was out by the PARTIAL rule: do the cheap items with fewer Reads.
+
 **STATE 2026-10-14 14:10 (S5 MOVE DONE by R7-R9; note s5m/note-s5m-redo.md on the bead; S6 inventory
 s6/inventory.md):** test_p1_release now pins eval/suites/w1/ (W1_MANIFESTS blob ids, w1_problems(root), 346 files);
 negcheck.py on scratch (built by move.move() with DEST re-pointed) PASS; move+check = S5's counts; eval 350/0,
