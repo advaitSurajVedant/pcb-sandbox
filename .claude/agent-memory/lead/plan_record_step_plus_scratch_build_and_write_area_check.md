@@ -1,0 +1,25 @@
+---
+name: plan-record-step-plus-scratch-build-and-write-area-check
+description: PLAN that orders a short release-record step (S4b) and fills the rest of the Referee's step with the next step's build in a scratch folder; check the write area of every file a step creates
+metadata:
+  type: feedback
+---
+
+PLAN c20261014-125101 (~1.1 USD, 14 calls). S4b (one RELEASES line, ~10 min) alone would cost a whole cycle. I
+merged it with S5 as a BUILD ONLY in runs/referee/<bead>/s5/, gated: only if S4b passed, and only if done by call
+20; no eval/ file but RELEASES may change (witness: git status --short eval/). The move into eval/ is the next step.
+
+**Why:** an eval/ edit in the same step as a record step would break the record step's expected-red clause (new
+eval/ names outside the allowed set) and make every eval/ file a new release; a scratch build keeps both clean.
+The Referee's plan said "new boards roots" without a place: the boards lie in data/boards/ (the builder's area),
+which the Referee may not write. I found it only by reading the suite json's `source`/`boards_root` keys.
+
+**How to apply:**
+- Before ordering a step that creates files, read where the inputs live (suite json: `source`, `boards_root`) and
+  compare with the role's write area in CLAUDE.md; rule the layout in the spec, ask for file:line of the readers.
+- Name accepted open points (here P4, the suite names) in the order itself.
+- A release record that needs a later commit's hash (suite lines) rides with the following step (S6).
+- One Write-tool script: pre-check, slice clause sections by header (list.index), bd update via subprocess, swap
+  only Next's PLAN and REFEREE lines, keep the replaced lines in comms/plans/<date>-plan-<cycle>.md.
+
+Related: [[plan-yes-arrives-order-apply-step-only]], [[review-apply-taken-back-on-head-reading-test]].

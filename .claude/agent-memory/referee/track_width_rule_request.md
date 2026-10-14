@@ -11,6 +11,13 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
+**STATE 2026-10-14 13:05 (S4b = RECORDED; e8 line = eval/RELEASES:17, C e4b1e49):** scoreboard before/after 548+1F+1s
+same failed set, eval 350/0 (376 s), fresh row "e8" (s4b/clause.py junit|status). S5 NOT BUILT (PLAN's call-20 limit).
+NEXT = S5 BUILD (PLAN c20261014-125101 item 2) as a whole step. LESSONS: the guard test cuts its why at 300 chars,
+call tree_read(ROOT,"HEAD") for the full lists; zsh `$C:eval` applies the :e modifier, write `${C}` or the literal;
+`git worktree remove --force` leaves .git/worktrees/<name> stubs (sandbox mount on config.worktree), harmless;
+heredocs refused: Write the note file, then `bd note <id> --file <path>`.
+
 **STATE 2026-10-14 12:47 (S4a attempt 2 = IN TREE at cedb203; the driver's commit = C):** control before apply
 548+1F+1s, patched the same failed set + message (s4a2/junit.py compares junit files under the clause), eval 350/0
 skipped (374 s), canaries 25/25 e8 (s4a2/canaries.py, 80 s). Whole step = 8 min wall. NEXT = S4b (runbook 60-71 +
