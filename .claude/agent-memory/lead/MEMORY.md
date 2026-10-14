@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a dry run of an apply that reverses what my request told the human; a sum word read per board](review_dry_run_reverses_order_told_to_human_and_sum_word_per_board.md) — the approval tool writes the version file itself
 - [PLAN, no answer: a trial's background routes died with the step; Referee step while a patch waits for the yes](plan_no_answer_dead_background_routes_and_dry_run_of_apply.md) — foreground by stored seconds + stop rule; dry run of the apply, never a conditional apply
 - [REVIEW of a release plan (corrected count, points P1..P8) beside a class table whose trial input differs from the release's](review_release_plan_count_correction_and_trial_input_differs_from_release.md)
 - [PLAN when the human answers arrive with one letter twice (1B, then 1A) and the acceptance closed beads](plan_human_answers_arrive_one_letter_twice_and_acceptance_side_effects.md) — 2nd use: a third value stamped before my re-ask; newest word taken, default withdrawn openly
