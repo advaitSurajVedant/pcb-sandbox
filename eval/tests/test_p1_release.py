@@ -48,6 +48,15 @@ G1_FILES = {
     "eval/compare.py": "c6d013aa1b2e756aef860695929d7569eddcc813",
     "eval/tests/test_compare.py": "cc90e253e5b21d980ccc17834ea0f2fd98f08b82",
 }
+# Evaluator e8 = e7 + the track-width limit from the designer's board and the neck check (eval/PROTOCOL.md
+# section 12). Its files outside the placement set, by blob id: three replace e7's, two are new.
+E8_FILES = {
+    "eval/canaries/expected.json": "2752a7815431df86425ea141209e7d257d3d7de9",
+    "eval/canaries/make.py": "5d2b3c72ab1366566d588ea77f4bf6baaeca3231",
+    "eval/metrics.py": "e74ac5ddfd412f6bd91600de67883dea954656fe",
+    "eval/tests/test_widths.py": "a3bfa4ec9ee978183e5da6e4f5ec415afbf7d739",
+    "eval/widths.py": "0dc04bfb303b96b8953bdb0fd5a28b8ff12684b6",
+}
 
 
 def _git(*args: str) -> bytes:
@@ -76,7 +85,12 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     assert [p for p in E7_FILES if p not in then] == ["eval/tests/test_pad_offset.py"]
     # g1's two files replace e6's bytes: none is exempt, new or one of e7's
     assert not [p for p in G1_FILES if p in EXEMPT or p in E7_FILES or then.get(p) in (None, G1_FILES[p])]
-    want = then | E7_FILES | G1_FILES
+    # e8's five files: none is exempt or one of g1's; three replace e7's content, two are new
+    assert not [p for p in E8_FILES if p in EXEMPT or p in G1_FILES or then.get(p) == E8_FILES[p]]
+    assert sorted(p for p in E8_FILES if p not in then) == ["eval/tests/test_widths.py", "eval/widths.py"]
+    assert sorted(p for p in E8_FILES if p in E7_FILES and E8_FILES[p] != E7_FILES[p]) == [
+        "eval/canaries/expected.json", "eval/canaries/make.py", "eval/metrics.py"]
+    want = then | E7_FILES | G1_FILES | E8_FILES
     changed = sorted(p for p in now if p not in EXEMPT and (
         p not in want or not (ROOT / p).is_file() or _blob_id((ROOT / p).read_bytes()) != want[p]))
     gone = sorted(p for p in want if p not in EXEMPT and p not in now)
