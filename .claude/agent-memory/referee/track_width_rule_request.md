@@ -11,6 +11,14 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
+**STATE 2026-10-14 16:25 (RECORD STEP PARTIAL, NOTHING LANDED; note rec/note-rec.md on the bead):** cap 40,
+part 1 green by call 25 or take back; I reached 29 with no edit (7 calls finding the order in the 158 KB notes
+field; Bash refused `$(...)` and `{ ...; }` in the gated chain). NEXT = ONE background call
+`python3 runs/referee/pcb-n0h7/rec/apply.py chain` (before 553/0/1 + 375/0/0, apply RELEASES dev-v1-w1/dev-v2-w1 at
+36bcfe2 + R23 (i) + test k=3, after 556/0/1 + 375/0/0, self take-back on red); then (5) a/b; then part 2 = a wave
+wrapper around eval/jobs/aa_runs.py (version-generic) with pre/post tree readings: no e8 recorder exists yet.
+LESSON: read the newest lead note by its PLAN id in ONE python call; gated chains go in a Python script.
+
 **STATE 2026-10-14 15:17 (S6b DONE; S7a NOT STARTED; note s6c/note-s6c.md, handoff 2026-10-14-pcb-n0h7-s6c.md):**
 s6c/controls.py (wraps metrics.tiers to keep full detail; route_fn / `cp` command stubs = no routing) PASS: canary
 sources 0 unquoted, controls 0 width/neck, 25/25; 6 reader calls on 4 w1 suites ok (sha = manifest, 1B, neck on).

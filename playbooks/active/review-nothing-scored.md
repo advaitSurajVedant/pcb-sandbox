@@ -13,7 +13,7 @@ verified_by: [c20261010-025421]
   under Results; read only the aggregate block of the published file, the row recompute is the verdict REVIEW's.
 
 ## Steps
-- [review-nothing-scored-2] (+26/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
+- [review-nothing-scored-2] (+27/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
   scoreboard/reports (head -4 each), `wc -l registry/incidents.jsonl`, `git log -8 --format='%h %ci %s'`. Call 2:
   `bd list -s closed -n 10` and `bd list -s in_progress`. Read only the handoffs newer than the last REVIEW commit.
 - [review-nothing-scored-3] (+9/-0) Job: one bare `tools/gpu-run --status <id>`. Open no row under runs/eval/.
@@ -32,7 +32,7 @@ verified_by: [c20261010-025421]
   what the decision waits for. A version the builder registered by a rule fixed in its spec has no Referee
   result either (pending): recompute the rule's clauses from its table with one `jq -R -s` (split on newline and
   tab, tonumber; write `(a == b) | not`, a filter with `!=` asked for approval) and from the stored rows with `jq -s`.
-- [review-nothing-scored-6] (+19/-0) STATUS.md: edit Now, one Risks line, the two Next lines; then `wc -l STATUS.md`.
+- [review-nothing-scored-6] (+20/-0) STATUS.md: edit Now, one Risks line, the two Next lines; then `wc -l STATUS.md`.
 
 ## Verify
 - [review-nothing-scored-7] (+0/-0) `wc -l STATUS.md` is 60 or less; the ledger rows and STATUS give the same counts;
@@ -63,6 +63,11 @@ verified_by: [c20261010-025421]
   replay the test on the saved patch's content hunk in a scratch dir (`git apply --include=<content file>`).
   Its re-apply step: `git apply --reverse --check <patch>` at HEAD proves the commit holds the patch whole; then run
   the HEAD-guard test file alone (`tools/q uv run python -m pytest <file> -q`): green once the driver has committed.
+- [review-nothing-scored-16] (+0/-0) A PARTIAL step that says "nothing landed" and leaves a one-call script for the
+  next step: `git diff --stat HEAD -- eval scoreboard` empty proves the first half; then Read the script (one call)
+  and check its before/after counts, its exact lines and its take-back against my order. On 2026-10-14 (record step)
+  the cap was spent finding the order in a 158 KB bead notes field (7 calls) and on shell groups and `$(...)` the
+  Bash checker refused: the next PLAN puts the order in a short file named first in the bead.
 - [review-nothing-scored-13] (+0/-0) An origin table with a class "not separable" (after_pass2) while the handoff
   says "fallback 0, the claim holds": that class is not 0 for the claim. For its board: `jq -c '{fallback, stub,
   stitch}' <stored s0>/candidate.log` (added counts, the fallback batch's nets, cleanup own and deleted), the
