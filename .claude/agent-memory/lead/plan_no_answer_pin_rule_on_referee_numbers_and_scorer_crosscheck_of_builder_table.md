@@ -31,4 +31,6 @@ PLAN c20261013-174018 (pcb-qckl new, pcb-6ewk new and deferred, pcb-n0h7 step 4 
   **Why:** a fallback list in a human-owned brief is an order nobody wrote; a wrong or early line there is scored the first time the Referee has no task.
   **How to apply:** 'order nothing' in a waiting cycle yields to a step the answer cannot make moot and no tool depends on; say the departure in the PLAN line. All asserts before bd create, then one apply.py (runs/lead/plan-210153/); cost about $1.5.
 
+- 8th no-answer PLAN (c20261013-211234, nothing ordered): the whole PLAN in 5 calls, about $0.9: look.py, Read of the Now line and the Next lines by sed, ONE apply.py (state asserts, token assert of the cut line with the new cycle id allowed, archive before STATUS, [human] lines asserted byte-equal, record, handoff, append-only bead note found from --help, checklist, memory). Next's BUILDER line naming a closed bead is the REVIEW's flag to rewrite it to 'no task'.
+
 Related: [[plan-no-answer-dead-background-routes-and-dry-run-of-apply]], [[plan-fix-version-on-frozen-line-beside-pending-series]].
