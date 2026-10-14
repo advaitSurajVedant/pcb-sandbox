@@ -11,6 +11,16 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
+**STATE 2026-10-14 13:20 (S5 PARTIAL; note on pcb-n0h7 = s5/note-s5.md, handoff 2026-10-14-pcb-n0h7-s5.md):**
+s5/build.py (build | kicad | summary) built 222 folders in s5/suites/<w1>/ in 4 s, KiCad step 6 s (12 workers): (a)
+7455/7455, (b) DSN 0 bad, (d) 735/735, (e) 120/102 all clean; (c) pad-join 0 on 222, scorer call 0 on 105 strict
+boards. The scorer call on ALL 222 designer boards gives 658 width faults on 13 boards (329 on input-named nets,
+s5/attrib.py) -> PARTIAL, not mended. NEXT = the lead's order: rename designer nets into the input's names by the pad
+join, then own_checks on all 222 (0 wanted); then S5 MOVE. LESSONS: decide a control's board set BEFORE the first run;
+a check widened after a run that reads non-zero is a stop under "do not mend" even if the fixed rule passed. The
+necks file is new on all 222 boards, so "copy only the changed 120" does not work. drc.run resolves links but the
+width checks don't (drc.py:131,134 vs metrics.py:234), so the rule file goes beside a REAL copy.
+
 **STATE 2026-10-14 13:05 (S4b = RECORDED; e8 line = eval/RELEASES:17, C e4b1e49):** scoreboard before/after 548+1F+1s
 same failed set, eval 350/0 (376 s), fresh row "e8" (s4b/clause.py junit|status). S5 NOT BUILT (PLAN's call-20 limit).
 NEXT = S5 BUILD (PLAN c20261014-125101 item 2) as a whole step. LESSONS: the guard test cuts its why at 300 chars,
