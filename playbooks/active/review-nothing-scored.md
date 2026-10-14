@@ -13,7 +13,7 @@ verified_by: [c20261010-025421]
   under Results; read only the aggregate block of the published file, the row recompute is the verdict REVIEW's.
 
 ## Steps
-- [review-nothing-scored-2] (+18/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
+- [review-nothing-scored-2] (+19/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
   scoreboard/reports (head -4 each), `wc -l registry/incidents.jsonl`, `git log -8 --format='%h %ci %s'`. Call 2:
   `bd list -s closed -n 10` and `bd list -s in_progress`. Read only the handoffs newer than the last REVIEW commit.
 - [review-nothing-scored-3] (+9/-0) Job: one bare `tools/gpu-run --status <id>`. Open no row under runs/eval/.
