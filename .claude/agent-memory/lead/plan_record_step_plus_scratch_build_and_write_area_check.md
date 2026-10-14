@@ -26,4 +26,9 @@ which the Referee may not write. I found it only by reading the suite json's `so
   step BY REFERENCE to the earlier note's item (no re-copy), listing only the changes: gate removed, end witness
   tightened (eval/ now fully clean), expected-red test named, a partial stop at call 40 with a PARTIAL note. ~$0.9.
 
+- 3rd use (PLAN c20261014-132608, S5 complete + MOVE, ~$1.1): a test that reads git HEAD (never the work tree) does not
+  see files a step adds to eval/; the widening of its expected-red clause takes effect only in the steps after. Say so
+  in the order, and pair "any other red test" with "take the move back" so a stop leaves eval/ clean. Check first
+  with `rg -n HEAD scoreboard/tests eval/tests` which tests read HEAD (here only one).
+
 Related: [[plan-yes-arrives-order-apply-step-only]], [[review-apply-taken-back-on-head-reading-test]].
