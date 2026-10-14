@@ -18,9 +18,10 @@ from collections import defaultdict
 from pathlib import Path
 
 from eval import drc, geom, integrity, sexpr
+from eval import widths  # noqa: E402,I001  (e8)
 from eval.sexpr import Q
 
-EVALUATOR = "e7"
+EVALUATOR = "e8"
 # Types the evaluator always treats as errors, whatever the input project says. Floating copper
 # (track_dangling, via_dangling) is illegal copper here; unconnected_items must never be ignored or the
 # completion count would read 0.
@@ -38,6 +39,12 @@ UNCONNECTED_CAP = 499
 PARTITION_LOAD = 300  # max sum(pads - 1) per net group when partitioning
 MIN_TRACK_MM = 0.1  # e4: new tracks narrower than max(board min_track_width, this) are eval_track_width errors
 MAX_PRUNE_ROUNDS = 200
+# e8, letter 1 of comms/rfc/2026-10-13-track-width-rule.md: the width a new track must have.
+#   "1A"  the board limit only: width_floor(input) = max(min_track_width of the input project, MIN_TRACK_MM)
+#   "1B"  per net: the larger of that and the effective class width of the track's net in the INPUT project file
+# Read in tiers() only. The suites' rule files are the same under both values (eval/widths.py).
+WIDTH_LIMIT = "1B"
+assert WIDTH_LIMIT in ("1A", "1B")
 _NS = uuidlib.UUID("6f1d3c52-5e0a-4f61-9a43-2b7c1e0d9a10")
 NET_KINDS = ("segment", "arc", "via", "zone", "pad")  # items that carry a net; any other copper is netless
 _ACTUAL = re.compile(r"actual (-?[0-9]+(?:\.[0-9]+)?) mm")
@@ -231,10 +238,14 @@ def width_floor(input_board) -> float:
     return max(board_min, MIN_TRACK_MM)
 
 
-def own_checks(tree, floor: float | None = None, input_tracks: frozenset = frozenset()) -> list[dict]:
+def own_checks(tree, floor: float | None = None, input_tracks: frozenset = frozenset(), net_floor=None,
+               neck_exempt=None) -> list[dict]:
     """Evaluator checks KiCad DRC does not make: copper outside the outline box, track ends on another net's pad,
     and (when `floor` is given) new tracks narrower than `floor` mm (tracks whose key is in `input_tracks` came
-    with the input board and are never flagged). Blind/buried/micro vias count on the layers they span."""
+    with the input board and are never flagged). Blind/buried/micro vias count on the layers they span.
+    e8: with `net_floor` (net -> mm or None) a track's limit is the larger of `floor` and its net's value; with
+    `neck_exempt` (a set of net names; None = check off) every new track of a neck (eval.widths.necks) on a net
+    outside that set is an eval_track_neck error, unless it is already named for its width."""
     nm = geom.netmap(tree)
     out = []
     box = geom.outline_box(tree)
@@ -286,10 +297,26 @@ def own_checks(tree, floor: float | None = None, input_tracks: frozenset = froze
                 width = float(w[1]) if w is not None and len(w) > 1 else 0.0
             except ValueError:
                 width = 0.0
-            if width < floor - geom.EPS:
+            limit = floor
+            if net_floor is not None:
+                limit = max(floor, net_floor(geom.net_of(c, nm)) or 0.0)
+            if width < limit - geom.EPS:
                 pts = geom.copper_points(c)
                 out.append({"type": "eval_track_width", "uuid": geom.uuid_of(c), "at": list(pts[0]) if pts else None,
-                            "width": width, "min": floor})
+                            "width": width, "min": limit})
+    if neck_exempt is not None:
+        b = widths.board_of(tree)  # the reader the rule files were generated with
+        given = {geom.uuid_of(c) for c in geom.copper(tree)
+                 if sexpr.head(c) in ("segment", "arc") and _track_key(c) in input_tracks}
+        thin = {o["uuid"] for o in out if o["type"] == "eval_track_width"}
+        for net, groups in sorted(widths.necks(b.pieces, b.via_at).items()):
+            if net in neck_exempt:
+                continue
+            for i in sorted({i for g in groups for i in g}):
+                p = b.pieces[i]
+                if p.uuid not in given and p.uuid not in thin:
+                    out.append({"type": "eval_track_neck", "uuid": p.uuid, "at": list(p.ends[0]) if p.ends else None,
+                                "net": net, "width": p.width})
     return out
 
 
@@ -343,8 +370,12 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
             work = rtd if det["uuids_assigned"] == 0 else _write(tree, td / "routed.kicad_pcb")
             r = drc.run(work, rules_from=inp, severity_overrides=POLICY, return_report=True)
             floor, old_tracks = width_floor(inp), track_keys(sexpr.parse_file(inp))
+            net_floor = widths.net_floor(inp) if WIDTH_LIMIT == "1B" else None
+            exempt = widths.neck_exempt(inp)
             det["track_width_floor_mm"] = floor
-            own = own_checks(tree, floor, old_tracks)
+            det["track_width_limit"] = "1B" if net_floor is not None else "1A"
+            det["neck_check"] = exempt is not None
+            own = own_checks(tree, floor, old_tracks, net_floor, exempt)
             n_err, err_types = _error_count(r)
             for o in own:
                 err_types[o["type"]] = err_types.get(o["type"], 0) + 1
@@ -380,8 +411,8 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
                 deleted, stripped = deleted + len(bad_cu), stripped + len(bad_zones)
                 rr = drc.run(_write(legal, td / f"legal{rounds}.kicad_pcb"), rules_from=inp,
                              severity_overrides=POLICY, return_report=True)
-                bad = _bad_uuids(rr["report"]) | {o["uuid"] for o in own_checks(legal, floor, old_tracks)
-                                                  if o["uuid"]}
+                again = own_checks(legal, floor, old_tracks, net_floor, exempt)
+                bad = _bad_uuids(rr["report"]) | {o["uuid"] for o in again if o["uuid"]}
             det.update({"deleted_copper": deleted, "stripped_zone_fills": stripped, "prune_rounds": rounds})
             if rounds == 0 and r["unconnected"] < UNCONNECTED_CAP:
                 after = r["unconnected"]

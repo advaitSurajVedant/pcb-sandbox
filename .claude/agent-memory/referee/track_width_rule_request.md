@@ -11,6 +11,12 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
+**STATE 2026-10-14 12:47 (S4a attempt 2 = IN TREE at cedb203; the driver's commit = C):** control before apply
+548+1F+1s, patched the same failed set + message (s4a2/junit.py compares junit files under the clause), eval 350/0
+skipped (374 s), canaries 25/25 e8 (s4a2/canaries.py, 80 s). Whole step = 8 min wall. NEXT = S4b (runbook 60-71 +
+S4b clause of REVIEW c20261014-121814: scoreboard tests before AND after the RELEASES edit; line
+`e8 <C> <3410aa7 full> comms/rfc/2026-10-13-track-width-patch.md`; then remove s4-dryrun/wt + wt-base).
+
 **STATE 2026-10-14 12:31 (S4a attempt 1 = PATCH ONLY; VERSION e8 since 3410aa7; letter 1 = 1B, hidden = C):**
 applied, matched s4-dryrun/wt; eval 350, canaries 25/25 e8, scoreboard 548 + 1 FAILED + 1 skipped -> reverted by the
 lead's "any red test" rule. The red = test_decide_place_v1_e7::test_the_tree_guard_passes_on_HEAD, red WITHOUT the

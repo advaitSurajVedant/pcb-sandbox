@@ -362,3 +362,34 @@ records it, and no place-v1 result counts before that line exists.
   any board is scored when a file differs. The measure file behind the suite file
   (runs/referee/place-v2-release/measure.json, its sha256 in the suite file) keeps KiCad's DRC JSON of every board
   beside it; runs/ is not in git, so the rebuild test skips where those files are missing.
+
+## 12. Track-width limit and neck check (e8; eval/widths.py)
+
+Source: comms/rfc/2026-10-13-track-width-rule.md, accepted 2026-10-13 with 2A, 3C, 4C and letter 1 as a switch.
+
+- **Rule file (4C).** Each suite board's input.kicad_pro is written once by `eval.widths.generate` from the designer's
+  routed board, which no candidate and no scorer call reads: for every net with a pad key, the designer's narrowest
+  track on the net joined by pad (no designer track on it, or no join: the board's narrowest), as a class
+  `eval-width-<mm>` named by one pattern per net; `rules.min_track_width` = the designer's narrowest track on the
+  board. Raising and lowering. A net whose effective width already equals its limit gets nothing; a board with
+  nothing to write keeps its file byte for byte. "Effective width" is KiCad 9.0.8's reading, checked against the DSN
+  it exports (the router's real input): classes ordered by `priority`, lower first, Default with its own stored
+  priority, a named class before Default at a tie; the first with a track_width. A file that gets a class has its
+  classes list in the order a pcbnew save gives (Default first, the others by name), checked by saving every
+  changed suite board with pcbnew: T0 compares that list position by position.
+- **Width limit (2A, letter 1).** A new track narrower than its limit is `eval_track_width`: a T3 error and illegal
+  copper, deleted before connections are counted. `metrics.WIDTH_LIMIT` picks the limit: `"1A"` = the board limit,
+  `max(input min_track_width, 0.1 mm)`; `"1B"` = the larger of that and the effective class width of the track's
+  net in the INPUT project file. The value is read in `tiers()` only; a row's `detail.track_width_limit` names it.
+  The limit never comes from a file beside a candidate's output; a candidate that edits its copy fails T0.
+- **Neck (3C).** A group of new tracks of one width on one net, joined through shared end points, that meets wider
+  tracks of the net at two or more different end points is `eval_track_neck` (T3, illegal copper as above), except
+  on the nets listed in `<input stem>.necks.json` (`{"neck_nets": [...]}`): the input's nets whose designer net has
+  a neck on the designer's board. Without that file the check is off for the board and `detail.neck_check` is
+  false; a suite of this release carries the file for every board and hashes it in its manifest. Not seen: a track
+  that ends in the middle of another; tracks that meet only through a pad; a blind via counts as a through via.
+  Tracks that came with the input are never flagged.
+- **Canaries.** Every case's rule file and necks file are generated from its source the same way. New: under the
+  board limit, under the net limit (a canary under 1B, a must-stay-clean case under 1A), a neck, a rule file the
+  candidate edited; controls: a net the designer drew thinner, a neck the designer has. `eval/tests/test_widths.py`
+  runs the whole set under both letters.
