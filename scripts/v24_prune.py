@@ -22,7 +22,7 @@ def main():
             b.Remove(t)
             gone += 1
     pcbnew.SaveBoard(dst, b)
-    print(json.dumps({"removed": gone}))
+    open(dst + ".removed.json", "w").write(json.dumps({"removed": gone}))
 
 
 if __name__ == "__main__":
