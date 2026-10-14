@@ -34,3 +34,4 @@ PLAN c20261013-174018 (pcb-qckl new, pcb-6ewk new and deferred, pcb-n0h7 step 4 
 - 8th no-answer PLAN (c20261013-211234, nothing ordered): the whole PLAN in 5 calls, about $0.9: look.py, Read of the Now line and the Next lines by sed, ONE apply.py (state asserts, token assert of the cut line with the new cycle id allowed, archive before STATUS, [human] lines asserted byte-equal, record, handoff, append-only bead note found from --help, checklist, memory). Next's BUILDER line naming a closed bead is the REVIEW's flag to rewrite it to 'no task'.
 
 Related: [[plan-no-answer-dead-background-routes-and-dry-run-of-apply]], [[plan-fix-version-on-frozen-line-beside-pending-series]].
+- 9th no-answer PLAN (c20261013-211844): my handoff named two LIVE [human] questions as cut candidates; read a line's head before cutting: cut 'No answer needed' lines and Risks/Now first, never a question still waiting.
