@@ -1,0 +1,10 @@
+{"run_id": "2026-10-13-builder-jnhd-01", "role": "builder", "task": "pcb-jnhd",
+ "hypothesis": "the v25 width fix (--grid-net-width + --reroute-net-width) holds on dev-v2 boards outside its place-v2 trial set: no thin pieces under 1B, no lost connections, no new T0/T1 failure",
+ "commit": "working tree (driver commits the step)",
+ "config": {"router": "fr_keepout", "on2": "v25 command", "off": "pin (v21) command", "budget_s": 300, "seed": 0, "routes_per_side": 1, "boards": 14, "prepare": "scripts/v25_dev_check.py (copy-adapted from the trial scripts; edit_project of preview_4c_place_v2 with dev-v2 limits)"},
+ "dataset": "14 dev-v2 boards fixed by the lead's sample rule (runs/lead/plan-185907/sample.json)",
+ "seeds": [0],
+ "budget": {"wall_s": 3600, "gpu_h": 0}, "used": {"wall_s": 2700, "gpu_h": 0},
+ "outputs": ["runs/builder/v25-dev-check/table.tsv", "runs/builder/v25-dev-check/summary.json", "runs/builder/v25-dev-check/rows.json", "scripts/v25_dev_check.py"],
+ "informational_metrics": {"word": "HOLDS", "T_on2": 0, "T_off": 53, "dC_1B": 15, "C_1B_on2": 1331, "C_1B_off": 1316, "C_raw_on2": 1331, "C_raw_off": 1330, "S": 0},
+ "label": "informational"}
