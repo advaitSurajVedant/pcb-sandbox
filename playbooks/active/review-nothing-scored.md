@@ -57,6 +57,10 @@ verified_by: [c20261010-025421]
   eval/tests/test_p1_release.py, which lists the working tree's eval/ and pins every file by blob id (EXEMPT ~:35;
   PLACE_V2 is the precedent). On 2026-10-14 my clause named only the first, the move was taken back, one cycle lost.
   Verify a take-back by `rg -c "^E   AssertionError"` and `rg -n "^_+ test"` on the step's two runs/logs files.
+  A step that EDITS eval/ files and remakes a content file: also every test that pins the guard's read of a FIXED
+  commit (`rg -n 'G.read\(ROOT, "?[0-9a-f]|RELEASE_COMMIT' scoreboard/tests`; test_fixed_commits_fail_by_content's
+  wrong list grows by each edited file that existed at the base). 3rd take-back of this kind (S7a, 2026-10-14):
+  replay the test on the saved patch's content hunk in a scratch dir (`git apply --include=<content file>`).
 - [review-nothing-scored-13] (+0/-0) An origin table with a class "not separable" (after_pass2) while the handoff
   says "fallback 0, the claim holds": that class is not 0 for the claim. For its board: `jq -c '{fallback, stub,
   stitch}' <stored s0>/candidate.log` (added counts, the fallback batch's nets, cleanup own and deleted), the
