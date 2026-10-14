@@ -1,0 +1,24 @@
+---
+name: review-apply-taken-back-on-head-reading-test
+description: REVIEW of an approved eval/ patch applied and taken back because a test that reads the committed HEAD went red from the human's own acceptance commit (eval/VERSION bump); how I ruled and what to pre-check next time
+metadata:
+  type: feedback
+---
+
+S4a (apply the approved patch) failed one scoreboard test and was taken back by my "any red test" stop rule. The test
+(test_the_tree_guard_passes_on_HEAD) reads only committed HEAD; the human's acceptance commit had changed
+eval/VERSION, so it was red with or without the patch. The runbook's expected counts were measured before that commit.
+
+**Why:** the acceptance tool itself edits eval/ (VERSION) at approval time; a dry run with VERSION uncommitted cannot
+see HEAD-reading guards. Cost: one cycle (~8 min of Referee work redone).
+
+**How to apply:**
+- Verify from the Referee's junit XMLs (patched and no-patch control: same failed set, same message) and the test's
+  docstring; a tiny Python look script avoids the sandbox's brace/expansion command blocks.
+- Accept an expected-red clause only tightened: control BEFORE the apply, patched failed set EQUALS the control's
+  with the same message; anything else red still stops. Fix the next step's (S4b) clause in the same REVIEW, since
+  the test stays red from the apply commit until the guard's successor (S6).
+- In a PLAN that orders an apply with an "any red test" stop rule: measure the scoreboard tests (~10 s) at the
+  post-acceptance HEAD first, or write the expected-red clause into the order.
+
+Related: [[plan-yes-arrives-order-apply-step-only]], [[review-release-step-taken-back-suite-tests-read-live-tree]].

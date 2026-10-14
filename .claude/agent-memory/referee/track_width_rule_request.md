@@ -11,6 +11,14 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
+**STATE 2026-10-14 12:31 (S4a attempt 1 = PATCH ONLY; VERSION e8 since 3410aa7; letter 1 = 1B, hidden = C):**
+applied, matched s4-dryrun/wt; eval 350, canaries 25/25 e8, scoreboard 548 + 1 FAILED + 1 skipped -> reverted by the
+lead's "any red test" rule. The red = test_decide_place_v1_e7::test_the_tree_guard_passes_on_HEAD, red WITHOUT the
+patch too (control): it reads committed HEAD, and the approval commit put eval/VERSION outside R7. Proposal
+s4a/expected-red-at-head.txt (subset rule + no-patch control). NEXT: S4a again only when a PLAN accepts it.
+LESSON: before applying any release patch, run scoreboard tests ONCE on the unpatched tree (5 s) as the baseline; a
+dry run with an uncommitted VERSION cannot see HEAD readers.
+
 **STATE 2026-10-13 19:51 (step 5 done, informational; bead in progress, eval/VERSION still e7):** the patched scorer
 on fr-keepout-v25's 9 stored trial boards (runs/builder/v25-trial, side on2) beside step 4's records of side on.
 Report scoreboard/reports/2026-10-13-track-width-v25-stored-boards.md; tool runs/referee/pcb-n0h7/step5/stored5.py

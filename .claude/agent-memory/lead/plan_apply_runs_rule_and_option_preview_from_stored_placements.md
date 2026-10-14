@@ -35,3 +35,6 @@ recommended option the human does not have, and it costs no Referee step and no 
 
 Related: [[plan-no-answer-runs-superseded-by-likely-answer-no-regret-step-and-runs-rule]],
 [[plan-nothing-changed-builder-routes-before-launch]], [[review-input-table-recount-and-trial-word-side-condition]].
+
+## Index line as it stood until 2026-10-14 (moved from MEMORY.md)
+- [PLAN that applies a runs rule fixed the cycle before and orders a routed preview of the option](plan_apply_runs_rule_and_option_preview_from_stored_placements.md)

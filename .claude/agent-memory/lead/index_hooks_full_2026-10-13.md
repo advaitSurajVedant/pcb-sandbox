@@ -146,3 +146,6 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Load beside a verdict job](load_beside_verdict_job.md)
 - [Planning rules](planning_rules.md)
 - [Env facts for planning](env_facts_for_planning.md)
+
+## Index line as it stood until 2026-10-14 (moved from MEMORY.md)
+- [Full titles and hooks of every entry as of 2026-10-13 12:00](index_hooks_full_2026-10-13.md) — rg there when a line is too short; older: index_hooks_full_2026-10-12b.md
