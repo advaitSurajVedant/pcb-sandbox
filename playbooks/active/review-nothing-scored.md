@@ -13,7 +13,7 @@ verified_by: [c20261010-025421]
   under Results; read only the aggregate block of the published file, the row recompute is the verdict REVIEW's.
 
 ## Steps
-- [review-nothing-scored-2] (+20/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
+- [review-nothing-scored-2] (+21/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
   scoreboard/reports (head -4 each), `wc -l registry/incidents.jsonl`, `git log -8 --format='%h %ci %s'`. Call 2:
   `bd list -s closed -n 10` and `bd list -s in_progress`. Read only the handoffs newer than the last REVIEW commit.
 - [review-nothing-scored-3] (+9/-0) Job: one bare `tools/gpu-run --status <id>`. Open no row under runs/eval/.
@@ -25,7 +25,7 @@ verified_by: [c20261010-025421]
   call each: `diff -rq <old dir> <new dir> | rg -c "placed.kicad_pcb differ"` (drc.json always differs, so count the
   board file only); `jq -s` counts over p0, eval_p0 and pad_check jsonl; routing beside the job = `find <dirs> -name
   '*.ses' -o -name '*.dsn' -o -name 'candidate.log'` gives 0. Table rows: `rg "^(motor|74Logic)" <table>.tsv | cut -f1,4,7`.
-- [review-nothing-scored-5] (+15/-0) Ledger: Read comms/plans/methods.md limit 70, `rg -n '^### '` for the sections,
+- [review-nothing-scored-5] (+16/-0) Ledger: Read comms/plans/methods.md limit 70, `rg -n '^### '` for the sections,
   Edit substrings of the two rows (since gain, builder steps, next), one REVIEW note per line above the newest note.
   A builder step whose version is not registered is pending and adds 1 to builder steps. No History line,
   unless that step is the line's last before a gate: then one History line "gate due, not decided" that says
@@ -48,6 +48,10 @@ verified_by: [c20261010-025421]
   (`has("role")`, `.family == "placement"`, `group_by(.license)`); a suite's ids are `.boards[].id` in
   data/manifests/<suite>.json (a placement line's manifest id is `placement__<that id>` and names no folder under
   data/boards). `tools/q uv run python -m pytest tests -q` prints the exit code (27 s).
+- [review-nothing-scored-14] (+0/-0) A note that names the "most" boards of a count: sum its list against the total
+  from the per-board jsonl (one python3 -c over the rows). On 2026-10-14 a [:5] cut in file order dropped the largest
+  board (198 of 329). A scratch build that would put board files under eval/: `git check-ignore -v` the target and
+  `du -sh .git`; boards stay in ignored folders, pinned by sha256 in a tracked manifest.
 - [review-nothing-scored-13] (+0/-0) An origin table with a class "not separable" (after_pass2) while the handoff
   says "fallback 0, the claim holds": that class is not 0 for the claim. For its board: `jq -c '{fallback, stub,
   stitch}' <stored s0>/candidate.log` (added counts, the fallback batch's nets, cleanup own and deleted), the
