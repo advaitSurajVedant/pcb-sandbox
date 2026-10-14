@@ -241,6 +241,51 @@ def clamp_ses(text: str, min_track_width_mm: float) -> tuple[str, int]:
     return re.sub(r"(\(path\s+(?:\"[^\"]*\"|\S+)\s+)([\d.]+)", fix, text), n
 
 
+def dsn_class_widths(dsn_text: str) -> dict:
+    """{net name: class width in mm} from the DSN's (class NAME net... (circuit ..) (rule (width W) ..)) blocks.
+    DSN unit 'resolution um 10': widths are written in um."""
+    res = re.search(r"\(resolution\s+um\s+(\d+)\)", dsn_text)
+    if not res:
+        return {}
+    out = {}
+    tok = r"\"[^\"]*\"|[^\s()]+"
+    for m in re.finditer(r"\(class\s+(?:" + tok + r")((?:\s+(?:" + tok + r"))*)\s*(\(.*?\)\s*\)\s*)\)", dsn_text, re.S):
+        w = re.search(r"\(rule\s*\(width\s+([\d.]+)", m.group(2))
+        if not w:
+            continue
+        for n in re.findall(tok, m.group(1)):
+            out[n.strip('"')] = float(w.group(1)) / 1000.0
+    return out
+
+
+def widen_ses_to_class(ses_text: str, dsn_text: str) -> tuple[str, int]:
+    """v25 (pcb-qckl): Freerouting writes some wires a few um narrower than the net's class width (0.2498 for 0.254,
+    its own output; the DSN names the right width). Widen every wire of a net to the DSN class width of that net.
+    Returns (text, wires widened). Clearance fallout is left to the legalize pass."""
+    cw = dsn_class_widths(dsn_text)
+    m = re.search(r"\(resolution\s+um\s+(\d+)\)", ses_text)
+    if not cw or not m:
+        return ses_text, 0
+    unit = int(m.group(1)) * 1000
+    n = 0
+    parts = re.split(r"(?=\(net\s)", ses_text)
+    for i, p in enumerate(parts):
+        h = re.match(r"\(net\s+(\"[^\"]*\"|[^\s()]+)", p)
+        if not h or h.group(1).strip('"') not in cw:
+            continue
+        lo = cw[h.group(1).strip('"')] * unit
+
+        def fix(q, lo=lo):
+            nonlocal n
+            if float(q.group(2)) < lo - 1e-6:
+                n += 1
+                return f"{q.group(1)}{lo:g}"
+            return q.group(0)
+
+        parts[i] = re.sub(r"(\(path\s+(?:\"[^\"]*\"|\S+)\s+)([\d.]+)", fix, p)
+    return "".join(parts), n
+
+
 def patch_dsn(text: str, items) -> str:
     """Insert keepouts into the (structure ...) block, before its first '(rule'. No items: text unchanged."""
     if not items:
