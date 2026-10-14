@@ -10,9 +10,6 @@ fr-keepout@v12
 fr-keepout@v15
 fr-keepout@v19
 fr-keepout@v20
-placement@v1
-placement@v2
-placement@v3
 fr-keepout@v21
 fr-keepout@v22
 fr-keepout@v23
