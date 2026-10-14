@@ -9,8 +9,13 @@ measures) has now written that change as one patch and checked it without applyi
 change of the scorer goes in only with your yes, so this asks for it. THE QUESTION: may the Referee apply this
 patch? YES: the scorer applies your rule; 120 of the 222 test boards get a new rule file and 102 keep theirs byte
 for byte; every published number is then measured again by whole fresh runs (about 25 hours of routing, the
-Referee's figure from stored run times) and nothing can be promoted until that is done; your own part is one word in
-the version file (e7 becomes e8) when the Referee reports the patch applied. NO: today's scorer stays and tracks
+Referee's figure from stored run times) and nothing can be promoted until that is done; you have nothing to edit by hand: approving this request in your review tool itself changes the
+scorer's version name from e7 to e8 at that moment, and the Referee applies the patch at its next step after that
+(CORRECTED 2026-10-13 17:38 by the lead: I had written that you change the name after the patch is applied; the
+Referee's rehearsal shows it is the other way round). From your approval until the Referee has recorded the release,
+two of its steps, no number counts, even though the dashboard will already say that the new release's scores count.
+If you say yes by a message instead of the tool's approval, the version name stays e7 and the Referee's step waits
+until it reads e8. NO: today's scorer stays and tracks
 thinner than the designer's keep counting as routed. I WOULD SAY YES: the patch does what you chose and its checks
 hold (below). IF YOU DO NOT ANSWER: nothing is applied, today's scorer and numbers stay in force, the release waits;
 the builder's fix of the router's too-thin tracks goes on meanwhile. One thing this patch does NOT settle: the hidden
@@ -27,7 +32,9 @@ tests/test_widths.py; changed: metrics.py, canaries/make.py, canaries/expected.j
 PROTOCOL.md section 12). It sets metrics.EVALUATOR = "e8" and metrics.WIDTH_LIMIT = "1B". If you want 1A instead,
 write "1A": only that constant changes (the 1A patch has sha256 ead24310..., built and tested by the Referee, not
 stored as a file; it would be stored and checked the same way first). The Referee applies it (S4); eval/VERSION
-(yours) goes from e7 to e8.
+(yours) goes from e7 to e8 AT YOUR APPROVAL, before the apply (corrected 2026-10-13 17:38: the approval tool writes
+it, tools/pcb; the Referee's runbook applies the patch only when the file reads e8, since a release commit must hold
+its own name there: scoreboard/reports/2026-10-13-track-width-s4-dryrun.md).
 
 expected effect: on tiers: a new track under its limit is eval_track_width, a neck the designer does not have is
 eval_track_neck; both are T3 errors and illegal copper, deleted before connections are counted. On stored results
