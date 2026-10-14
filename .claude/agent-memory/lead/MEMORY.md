@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: last eval/ edit before the record step; read the scorer before speccing an answer](plan_eval_edit_before_record_step_and_read_scorer_for_answer.md) — suite lines name final tree
 - [REVIEW of reader plumbing: does a candidate-written rule file win?](review_reader_plumbing_candidate_writable_rule_file.md) — e2e inp = placed board; w1-keyed fix misses hidden path
 - [REVIEW: approved release needs reader code beyond the patch](review_release_needs_reader_code_beyond_approved_patch.md) — split ruling + veto line
 - [REVIEW of a scratch suite build: layout vs git size; "most X" list cut at [:N]](review_scratch_build_layout_git_size_and_top_n_cut.md) — check-ignore + du .git
