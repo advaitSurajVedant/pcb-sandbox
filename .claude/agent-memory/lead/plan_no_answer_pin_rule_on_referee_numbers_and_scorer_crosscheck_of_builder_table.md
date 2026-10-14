@@ -36,3 +36,5 @@ PLAN c20261013-174018 (pcb-qckl new, pcb-6ewk new and deferred, pcb-n0h7 step 4 
 Related: [[plan-no-answer-dead-background-routes-and-dry-run-of-apply]], [[plan-fix-version-on-frozen-line-beside-pending-series]].
 - 9th no-answer PLAN (c20261013-211844): my handoff named two LIVE [human] questions as cut candidates; read a line's head before cutting: cut 'No answer needed' lines and Risks/Now first, never a question still waiting.
 - 11th no-answer PLAN (c20261013-212830): copy the previous PLAN's apply.py (Next line 47 + one Now/Risks cut, digit tokens of the new text asserted in the old); 7 calls, about $0.4.
+
+- 9th use (PLAN c20261013-213340): one Bash call with a python heredoc plus a cat heredoc was refused whole ("Parser skipped input between top-level statements"); nothing ran. Write the script to runs/lead/plan-<cycle>/apply.py with Write, then run it; handoff by Write. 7 calls, $0.45.
