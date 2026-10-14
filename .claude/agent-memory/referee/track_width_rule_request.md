@@ -11,7 +11,37 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
-**STATE 2026-10-13 15:58 (step 2 = PATCH ONLY done with every control; bead in progress, S3 is the lead's):** patch
+**STATE 2026-10-13 17:30 (step 3 = the dry run of S4 done; bead in progress, waits for the human's yes):** two
+detached worktrees KEPT under runs/referee/pcb-n0h7/s4-dryrun/ (`wt` = patch + eval/VERSION e8, the tree S4a must
+equal; `wt-base` = VERSION e8 only; `git worktree remove --force` after S4a). Tests: eval 350 passed with the patch
+(337 without), scoreboard 548 + 1 skipped + 1 failed in EVERY state (the failure is the side copy's: 549 passed in
+the main tree); 0 of 900 tests change status in any mix of version file and constant: failures.tsv PIN 0, WINDOW 0,
+REAL 0 (the lead expected PIN and WINDOW rows). Report scoreboard/reports/2026-10-13-track-width-s4-dryrun.md;
+s4-dryrun/runbook.md = the real S4 (S4a apply, S4b the RELEASES line, its text is there); readers.tsv; tools dry.py
+(links | state | run | table) and extra.py (guards | reverse). Handoff 2026-10-13-pcb-n0h7-step3.md.
+NEXT = S4a by the runbook ONLY when eval/VERSION reads e8, S4b the step after, then S6.
+
+**Facts of step 3 (do not derive again):**
+- The human's approval in tools/pcb WRITES eval/VERSION itself (tools/pcb:2169; release_in :2231 takes a request
+  whose text names eval/VERSION and an eN above the one in force). e7 went that way (7195ef5 before fdd5eef). The
+  gap that occurs is version file NEW, scorer code OLD: plan for that one.
+- A release commit must hold its own name in eval/VERSION: eval/jobs/aa_runs.py:184 and
+  scoreboard/tools/score_release.py:148 label a run record from the version file AT the release commit, and
+  publish.status compares the worktree's version file with the rows' label. Apply a release patch only when the
+  version file already reads the new name; the apply playbook's guard "diff since the base is empty" must then
+  allow eval/VERSION.
+- No test compares eval/VERSION with metrics.EVALUATOR. What stops on a disagreement: place_v2_tree_rule and R7
+  (both refuse on eval/VERSION alone), the 3 closed verdict tools; publish.status only labels informational;
+  g1_load does not stop.
+- A side copy with data: `git worktree add --detach`, then REAL folders runs/ and data/ in it holding child links
+  to the main tree's (a link NAMED runs shows as untracked, .gitignore's /runs/ matches directories only, and
+  trips status-clean guards). With the links the 14 eval tests skipped at step 2 run.
+- A test-status table needs an unpatched control copy (1 scoreboard test fails in any side copy and passes in the
+  main tree) and a class for tests that exist on one side only (the patch's new file).
+- After a context compaction, Edit and Write on files read before it need a new Read: count those in a call cap.
+  Clock times in a report only from `date`; a file's birth time is its last rewrite, not the step's start.
+
+**State after step 2 (15:58; its NEXT is superseded by the paragraph above):** patch
 runs/referee/pcb-n0h7/s2/e8-track-width.patch (sha256 4a4aa07a, 47570 bytes, base c44c0a9; 7 files under eval/,
 new eval/widths.py; the first patch 353aed7e failed the save control and is replaced), made by s2/make_patch.py
 (--check; --letter-1A builds the 1A tree without writing a patch, its diff sha ead24310). Controls, all in s2/:
