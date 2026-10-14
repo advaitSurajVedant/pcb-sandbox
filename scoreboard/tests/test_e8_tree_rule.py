@@ -35,6 +35,7 @@ def test_the_content_file_is_the_pinned_one(tmp_path):
     blobs = G.content(ROOT)
     assert len(blobs) == 440 and sum(p.startswith(G.W1_DIR) for p in blobs) == 346 and "eval/RELEASES" not in blobs
     assert all(blobs[p] == b for p, b in P.E8_READER_FILES.items())
+    assert all(blobs[p] == b for p, b in P.E8_HIDDEN_FILES.items())  # S7a's hidden-test plumbing
     assert all(blobs[f"{P.W1_DIR}/{s}/{s}.json"] == b for s, b in P.W1_MANIFESTS.items())
     assert all(blobs[p] == b for p, b in P.E8_FILES.items())
     e8 = subprocess.run(["git", "hash-object", "--stdin"], input="e8\n", capture_output=True, text=True).stdout.strip()
@@ -47,7 +48,9 @@ def test_the_content_file_is_the_pinned_one(tmp_path):
 def test_fixed_commits_fail_by_content():
     rel = G.read(ROOT, G.RELEASE_COMMIT)  # e8's release commit: before the w1 files and the readers
     assert not rel["ok"] and rel["n_missing"] == 348 and rel["n_extra"] == 0
-    assert rel["wrong"] == ["eval/e2e.py", "eval/place_suite.py", "eval/run_suite.py", "eval/tests/test_p1_release.py"]
+    assert rel["wrong"] == ["eval/e2e.py", "eval/holdout.py", "eval/holdout_place.py", "eval/place_suite.py",
+                            "eval/run_suite.py", "eval/tests/test_holdout.py", "eval/tests/test_holdout_place.py",
+                            "eval/tests/test_p1_release.py"]
     e7 = G.read(ROOT, "44e5961")  # the last main-tree commit under e7
     assert not e7["ok"] and "eval/VERSION" in e7["wrong"] and "eval/metrics.py" in e7["wrong"]
 

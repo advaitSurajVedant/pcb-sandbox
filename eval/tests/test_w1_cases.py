@@ -231,3 +231,52 @@ def test_e2e_scores_a_w1_board_with_the_input_rule_file(place, tmp_path, monkeyp
 
 def test_e2e_on_an_old_suite_keeps_a_placer_s_rule_file(place, tmp_path, monkeypatch):
     assert _e2e_run(place["old_root"] / "b1", tmp_path, monkeypatch) == (build.sha256(_thin(tmp_path / "x.pro")), True)
+
+
+# R22 of REVIEW c20261014-145507 (pcb-n0h7 S7a): every stored row keeps its width form, from the real tiers()
+FORM_KEYS = ("neck_check", "track_width_limit")
+
+
+def _real_w1_input(d: Path) -> Path:
+    """The KiCad 9 demo board with its project file and an empty neck file: a w1 input as the readers see one."""
+    import shutil
+
+    from eval.tests.conftest import BOARD
+
+    d.mkdir(parents=True)
+    shutil.copyfile(BOARD, d / "input.kicad_pcb")
+    shutil.copyfile(BOARD.with_suffix(".kicad_pro"), d / "input.kicad_pro")
+    (d / "input.necks.json").write_text('{"neck_nets": []}\n')
+    return d / "input.kicad_pcb"
+
+
+def test_both_readers_keep_the_two_form_keys_last_and_nothing_else_new():
+    assert run_suite.DETAIL_KEYS[-2:] == FORM_KEYS and e2e.DETAIL_KEYS[-2:] == FORM_KEYS
+    assert len(set(run_suite.DETAIL_KEYS)) == len(run_suite.DETAIL_KEYS) == 17
+    assert len(set(e2e.DETAIL_KEYS)) == len(e2e.DETAIL_KEYS) == 13
+
+
+def test_a_fresh_w1_row_from_run_suite_carries_neck_check_true_and_limit_1b(tmp_path):
+    inp = _real_w1_input(tmp_path / "b1")
+    case = {"id": "b1", "input": str(inp), "reference": None, "w1": True}
+    row = run_suite.run_one({"id": "t", "command": COPY + ["{input}", "{output}"]}, case, 0, 60.0, tmp_path / "out")
+    d = row["tiers"]["detail"]
+    assert row["status"] == "ok" and d["neck_check"] is True and d["track_width_limit"] == "1B"
+
+
+def test_a_fresh_w1_row_from_e2e_carries_neck_check_true_and_limit_1b(tmp_path, monkeypatch):
+    inp = _real_w1_input(tmp_path / "b1")
+    placed = tmp_path / "placed" / "placed.kicad_pcb"
+    e2e.copy_board(inp, placed).with_suffix(".necks.json").unlink()  # e2e.score puts the input's neck file back
+    monkeypatch.setattr(e2e.placement, "check", lambda *a, **k: {"P0_ok": True, "reasons": []})
+    monkeypatch.setattr(e2e, "placed_kinds", lambda *a, **k: None)
+    monkeypatch.setattr(e2e, "keep_routed_drc", lambda *a, **k: None)
+
+    def route(p, work, pin):
+        out = work / "routed.kicad_pcb"
+        out.write_bytes(Path(p).read_bytes())
+        return {"status": "ok", "wall_s": 0.1, "routed": out}
+
+    row = e2e.score(inp, tmp_path / "fixed.json", placed, tmp_path / "work", route_fn=route)
+    d = row["tiers"]["detail"]
+    assert row["P0_ok"] and d["neck_check"] is True and d["track_width_limit"] == "1B"

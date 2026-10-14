@@ -3,6 +3,7 @@ board work replaced by fakes. Nothing here converts, places or routes a board (r
 has a run on dev-pool boards)."""
 from __future__ import annotations
 
+import functools
 import json
 import os
 import signal
@@ -358,3 +359,117 @@ def test_the_lock_check_stays_in_front_of_the_stand_in(fake_run, monkeypatch):
 
 def test_the_docstring_example_names_version_2s_spec():
     assert "joint-search.json@e1d8e17" in hp.__doc__ and "4caa5f9" not in hp.__doc__
+
+
+# ---------------------------------------------------------------- e8, width form C (pcb-n0h7 S7a; REVIEW
+# c20261014-145507 R19, R22, R24): the input's rule files before P0, the form line, a neck file stops the run
+
+@pytest.fixture(scope="module")
+def p0fx(tmp_path_factory):
+    from eval.tests import p0_fixtures
+
+    return p0_fixtures.build(tmp_path_factory.mktemp("p0hidden"))
+
+
+def _thin_placer_case(fx: dict, tmp: Path, make, monkeypatch) -> tuple[dict, dict]:
+    """The human placement as a placer's board with a thinner .kicad_pro (every class width halved) and a
+    .kicad_dru of its own, scored by make(e2e.score) with a copying router and the real P0 and tiers()."""
+    import hashlib
+    import shutil
+
+    inp = Path(fx["cases"]["input"])
+    placed = tmp / "placer" / "placed.kicad_pcb"
+    placed.parent.mkdir(parents=True)
+    shutil.copyfile(fx["cases"]["reference"], placed)
+    pro = json.loads(inp.with_suffix(".kicad_pro").read_text())
+    for c in pro["net_settings"]["classes"]:
+        c["track_width"] = round(float(c.get("track_width") or 0.25) / 2, 4)
+    placed.with_suffix(".kicad_pro").write_text(json.dumps(pro, indent=2))
+    placed.with_suffix(".kicad_dru").write_text("(version 1)\n")
+    seen: dict = {}
+    real = e2e.metrics.tiers
+
+    def tiers(p, routed, **k):
+        seen.update(pro=hashlib.sha256(Path(p).with_suffix(".kicad_pro").read_bytes()).hexdigest(),
+                    dru=Path(p).with_suffix(".kicad_dru").is_file())
+        return real(p, routed, **k)
+
+    def route(p, work, pin):
+        out = work / "routed.kicad_pcb"
+        shutil.copyfile(p, out)
+        return {"status": "ok", "wall_s": 1.0, "routed": out}
+
+    monkeypatch.setattr(e2e.metrics, "tiers", tiers)
+    monkeypatch.setattr(e2e, "keep_routed_drc", lambda *a, **k: None)
+    score = make(functools.partial(e2e.score, route_fn=route))
+    row = score(inp, fx["fixed"], placed, tmp / "work", pin=None, void_reason=None)
+    return row, {**seen, "want_pro": hashlib.sha256(inp.with_suffix(".kicad_pro").read_bytes()).hexdigest(),
+                 "want_dru": inp.with_suffix(".kicad_dru").is_file()}
+
+
+def test_a_placer_with_a_thinner_rule_file_passes_p0_on_the_hidden_path_and_is_scored_with_the_input_s(
+        p0fx, tmp_path, monkeypatch):
+    row, seen = _thin_placer_case(p0fx, tmp_path, hp.hidden_score, monkeypatch)
+    assert row["P0_ok"] is True, row["P0_reasons"]
+    assert seen["pro"] == seen["want_pro"] and seen["dru"] == seen["want_dru"]  # the input's files, not the placer's
+    d = row["tiers"]["detail"]
+    assert d["track_width_limit"] == "1B" and d["neck_check"] is False  # form C: own widths, no neck file
+
+
+def test_without_the_hidden_call_the_same_placer_fails_p0(p0fx, tmp_path, monkeypatch):
+    """The other way (REVIEW c20261014-141430 FINDING A): e2e.score alone compares the placer's rule file in P0."""
+    row, seen = _thin_placer_case(p0fx, tmp_path, lambda f: f, monkeypatch)
+    assert row["P0_ok"] is False and any(".kicad_pro" in r for r in row["P0_reasons"]) and "pro" not in seen
+
+
+def _with_detail(monkeypatch, detail_of):
+    plain = hp.board_row
+
+    def board_row(bid, cfg, score_fn):
+        r = plain(bid, cfg, score_fn)
+        r["tiers"] = {**r["tiers"], "detail": detail_of(cfg["source"], bid)}
+        return r
+
+    monkeypatch.setattr(hp, "board_row", board_row)
+
+
+def test_main_summary_carries_width_form_c_with_its_counts(fake_run, monkeypatch, capsys):
+    _with_detail(monkeypatch, lambda source, bid: {"neck_check": False, "track_width_limit": "1B"})
+    assert hp.main(["--candidate", SPEC]) == 0
+    lines = capsys.readouterr().out.strip().splitlines()
+    v, summary = json.loads(lines[-1]), json.loads(lines[-2])
+    n = 2 * v["boards"]
+    assert summary["width_form"] == {"form": "C", "rows": n, "scored": n, "neck_check_false": n, "limit_1B": n,
+                                     "neck_files": 0, "ok": True}
+    assert '"ok": true' in lines[-2][:240] and "filters" in summary  # tools/holdout's 240 characters, its filters
+
+
+def test_main_a_row_with_limit_1a_ends_without_a_verdict(fake_run, monkeypatch, capsys):
+    _with_detail(monkeypatch, lambda source, bid: {"neck_check": False,
+                                                   "track_width_limit": "1A" if bid == "secret-b" else "1B"})
+    assert hp.main(["--candidate", SPEC]) == holdout.WIDTH_FORM_EXIT
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert last["holdout"] == "summary" and last["width_form"]["ok"] is False and "candidate" in last
+
+
+def test_main_the_neck_check_on_in_a_row_ends_without_a_verdict(fake_run, monkeypatch, capsys):
+    _with_detail(monkeypatch, lambda source, bid: {"neck_check": source == "placer", "track_width_limit": "1B"})
+    assert hp.main(["--candidate", SPEC]) == holdout.WIDTH_FORM_EXIT
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert last["holdout"] == "summary" and last["width_form"]["ok"] is False
+
+
+def test_main_stops_before_routing_on_a_hidden_board_with_a_neck_file(fake_run, monkeypatch, capsys):
+    state, out, names = fake_run
+    plain = hp.screen
+
+    def screen(src, d):
+        if src.name == "secret-b":
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "input.necks.json").write_text('{"neck_nets": []}\n')
+        return plain(src, d)
+
+    monkeypatch.setattr(hp, "screen", screen)
+    assert hp.main(["--candidate", SPEC]) == holdout.WIDTH_FORM_EXIT
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert last == {"holdout": "width form C broken", "neck_files": 1} and not state["calls"]

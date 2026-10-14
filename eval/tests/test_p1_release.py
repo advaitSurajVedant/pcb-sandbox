@@ -71,11 +71,22 @@ E8_FILES = {
 # (e2e.py and place_suite.py are of the placement set: pinned here instead of p1's bytes). S6b (REVIEW
 # c20261014-141430 R16): on w1 boards the input's rule files win over a placer's (e2e.input_rules).
 E8_READER_FILES = {
-    "eval/e2e.py": "2e3337adf41e86fa8e349ee0f6465a6ef64b4971",
+    "eval/e2e.py": "bc85948a7cb33fb370984a69282efd8a107540d0",
     "eval/place_suite.py": "f61510e5cf113ac96aeb258fd8a9cd72edad5930",
-    "eval/run_suite.py": "9956c98406f9ab31792fc0c723721d2edc12be1c",
-    "eval/tests/test_w1_cases.py": "ff366bc9acebd0e8b3ba38964ea7df9e5771dea9",
+    "eval/run_suite.py": "85900ae0e1d9c63b4a505816fa6bd86b9e6373d5",
+    "eval/tests/test_w1_cases.py": "dd1cf7eb4f85627ae20a8364bbdec4cc88214a0d",
     "eval/w1_cases.py": "e22dbdf7a4c1afaee5ae5b86539af3cfe5a236c7",
+}
+# S7a (pcb-n0h7; REVIEW c20261014-145507 R22): e2e.py and run_suite.py keep the two labels neck_check and
+# track_width_limit in each stored row (DETAIL_KEYS, nothing else changed); their bytes above are S7a's.
+# e8's hidden-test plumbing (S7a; R19, R24): width form C in every hidden summary, a neck file or a 1A row stops
+# before the verdict, and on the hidden placement path the input's rule files sit beside the placed board before
+# P0. holdout_place.py and its test are exempt above (HIDDEN): pinned here and by the e8 tree guard.
+E8_HIDDEN_FILES = {
+    "eval/holdout.py": "5b424bd75808fdda451801713221b295bd2eee48",
+    "eval/holdout_place.py": "c801e050407a514807f5514d5cd0d102b6524cb1",
+    "eval/tests/test_holdout.py": "55cde582552f2fe14319a91de881b1a541c1335d",
+    "eval/tests/test_holdout_place.py": "a31ec19396af186735e46493ae91c3841f0213a4",
 }
 
 W1_DIR = "eval/suites/w1"
@@ -149,7 +160,10 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     assert not [p for p in E8_READER_FILES if p in frozen or p.startswith("eval/canaries/") or p in E8_FILES
                 or p in G1_FILES or p in E7_FILES]
     assert sorted(p for p in E8_READER_FILES if p not in then) == ["eval/tests/test_w1_cases.py", "eval/w1_cases.py"]
+    assert not [p for p in E8_HIDDEN_FILES if p in frozen or p.startswith("eval/canaries/") or p in E8_FILES
+                or p in E8_READER_FILES]
     want = then | E7_FILES | G1_FILES | E8_FILES | {p: b for p, b in E8_READER_FILES.items() if p not in EXEMPT}
+    want |= {p: b for p, b in E8_HIDDEN_FILES.items() if p not in EXEMPT}
     # eval/suites/w1/ is new since e6 and none of e7's, g1's or e8's code: it is left out below only by its own pin
     assert not [p for p in set(want) | EXEMPT if p.startswith(W1_DIR + "/")]
     w1 = {p for p in now if p.startswith(W1_DIR + "/")}

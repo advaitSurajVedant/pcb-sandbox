@@ -11,7 +11,8 @@ worktree at any commit, or the main tree's working files, passes exactly when it
 THE CONTENT (`fix`, once, in this step): git ls-tree of e8's release commit e4b1e49 under eval/ (93 files, the
 release's bytes) with these replaced or added, each by the blob id the working tree holds and pinned elsewhere:
 the 346 w1 files (eval/suites/w1/, S5; pinned by test_p1_release.W1_MANIFESTS and the manifests' sha256), the 5
-reader files of S6a and S6b (test_p1_release.E8_READER_FILES), and eval/tests/test_p1_release.py itself. `fix`
+reader files of S6a and S6b (test_p1_release.E8_READER_FILES, two of them remade by S7a), the 4 hidden-test files
+of S7a (test_p1_release.E8_HIDDEN_FILES), and eval/tests/test_p1_release.py itself. `fix`
 refuses unless that map equals the working tree's map, i.e. eval/ differs from e4b1e49 only in those files.
 CONTENT_SHA pins the written file; a new evaluator content is a new guard (or a new content file by RFC).
 
@@ -32,7 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 GUARD = "scoreboard/tools/e8_tree_rule.py"
 CONTENT_FILE = "scoreboard/tools/e8_tree_content.json"
-CONTENT_SHA = "9d96f6877462a58d4d8ab03c54bbe1cb2dd6957873fa9f9b1888be22a186c5da"  # `fix` of 2026-10-14 (S6b)
+CONTENT_SHA = "899ae1b911b6905fe8a0de7480dedb643d877a472d192e905ed2bacea99ebc47"  # `fix` of 2026-10-14 (S7a)
 RELEASE, RELEASE_COMMIT = "e8", "e4b1e49590ac4b7b12387439ea64fef6b54d0b33"
 RELEASES_LINE = "e8 e4b1e49590ac4b7b12387439ea64fef6b54d0b33 3410aa708a19605d8a5b7889e0eb729b44c349f4 "
 EXEMPT = ("eval/RELEASES",)
@@ -99,13 +100,15 @@ def fix(root: Path = ROOT) -> dict:
     want = {p: b for p, b in base.items() if p not in EXEMPT}
     want.update({p: b for p, b in work.items() if p.startswith(W1_DIR)})
     want.update(P.E8_READER_FILES)
+    want.update(P.E8_HIDDEN_FILES)  # S7a (REVIEW c20261014-145507 R19, R22, R24): the hidden-test plumbing
     want["eval/tests/test_p1_release.py"] = work["eval/tests/test_p1_release.py"]
     diff = sorted(p for p in set(want) | set(work) if p not in EXEMPT and want.get(p) != work.get(p))
     assert not diff, f"eval/ differs from e4b1e49 + the pins in {diff[:10]}"
     n_w1 = sum(p.startswith(W1_DIR) for p in want)
     assert n_w1 == 346, n_w1
     text = json.dumps({"release": RELEASE, "base": RELEASE_COMMIT, "w1_files": n_w1,
-                       "reader_files": sorted(P.E8_READER_FILES), "blobs": dict(sorted(want.items()))}, indent=1)
+                       "reader_files": sorted(P.E8_READER_FILES), "hidden_files": sorted(P.E8_HIDDEN_FILES),
+                       "blobs": dict(sorted(want.items()))}, indent=1)
     (root / CONTENT_FILE).write_text(text + "\n")
     return {"written": CONTENT_FILE, "sha256": hashlib.sha256((text + "\n").encode()).hexdigest(),
             "files": len(want), "w1_files": n_w1}

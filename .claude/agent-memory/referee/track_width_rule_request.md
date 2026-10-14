@@ -235,7 +235,20 @@ the project file being below what the designer drew, so the width has to reach t
   generator with --check; a count added later goes into the summary only. Whole counts take seconds, no job needed.
 - Test counts: `tools/q uv run python -m pytest -rs <path> | head -4` and `rg -n passed` on the newest runs/logs file.
 
-## STATE 2026-10-14 S7a NOT LANDED (cycle c20261014-152254-c1)
+## STATE 2026-10-14 16:01 S7a DONE (cycle 20261014-155015-c1; note s7r/note-s7r.md, handoff ...-pcb-n0h7-s7r.md)
+- Saved patch applied unchanged + line 51-53 list (8 names); scoreboard 552/1F/1s (F = HEAD guard, wrong = the 8
+  patch files), eval 375/0/0, working guard ok 440 files content 899ae1b9; frozen diff vs e4b1e49 empty. 13 calls.
+- NEXT = the record step (4 w1 RELEASES lines + h3 naming S7a's commit; R23 (i); human request for
+  holdout-form.patch b9acd4ed); FIRST check the HEAD guard test is green after the driver's commit; then S8.
+- Lesson: a re-apply step = sha + apply --check + apply + the one edit + 5 s suite + long suite in parallel with
+  writing ONE read-only check script (progress-char counts, guard both ways, frozen diff) -> green by call 13.
+
+Moved from the index line (10-14): S6a = eval/w1_cases.py + necks copy in run_suite/place_suite/e2e, pinned as
+E8_READER_FILES; e2e and place_suite are PLACEMENT files, so test 2 of test_p1_release needs the pin too;
+test_p1_release pins every eval/ file, even untracked; human: Keep 1B, hidden = C; a release commit must hold its own
+name in eval/VERSION; never `cd` into a worktree in Bash; `rg ... $(ls -t runs/logs/*.log | head -1)` works.
+
+## STATE 2026-10-14 S7a NOT LANDED (cycle c20261014-152254-c1; superseded by the paragraph above)
 - S7a was built whole and eval was green (375 passed), but the scoreboard suite had a second red,
   test_e8_tree_rule.py::test_fixed_commits_fail_by_content (line 51 pins the guard's "wrong" list at a fixed commit
   to S6's 4 files; remaking the content file adds S7a's 4 hidden files), and the step was past call 55: taken back
