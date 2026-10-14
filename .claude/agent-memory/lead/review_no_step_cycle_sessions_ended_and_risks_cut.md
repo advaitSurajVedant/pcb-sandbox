@@ -25,6 +25,9 @@ the Referee in 12 turns / 47 s. STATUS.md (93 KB) is printed at every session st
 - Command forms the sandbox refused here: `cd X; cat rel` / `ls rel` in one compound command, a redirect to `$VAR/path`,
   a heredoc after `cd` + mkdir; zsh drops the rest of a line at `echo =====` (quote it). Use absolute paths, `git -C`,
   the Write tool for files.
+- 2nd use (c20261013-204742, the sixth waiting cycle; $4 REVIEW, about $1.5 spent): the Referee's 'no step' handoff carried a 'seen, not acted on (for the lead)' note (registry/pending.txt lists three superseded versions that scoreboard/evaluated.txt lacks; the waiting versions are in neither). Handling that held: cat both files, one rg for who reads them (only the Referee's fallback brief in tools/cycle.py), record it as a lettered item INSIDE an existing Risks line (STATUS stands at the 60-line cap, a new line does not fit) with a [decide] for the PLAN, name it in the Now paragraph in plain words, order nothing.
+  **Why:** a note left to the lead is lost at the next 'no step' handoff unless STATUS carries it; a REVIEW orders no task.
+  **How to apply:** `git status --short` WITHOUT paths lists 18 dotfiles (.bashrc, .gitconfig, .mcp.json, .vscode, .claude/loop.md ...) as untracked: character devices 1,3 owned by nobody, the command sandbox's placeholders; keep the path-limited form and do not chase them. runs/lead/review-204742/apply.py is the form for 'cut one line + new paragraph + insert an item before a line's archive pointer'.
 
 Related: [[plan-no-answer-pin-rule-on-referee-numbers-and-scorer-crosscheck-of-builder-table]],
 [[review-two-clean-prechecks-split-gain-by-raw-count-and-rulefile-check-with-control]]
