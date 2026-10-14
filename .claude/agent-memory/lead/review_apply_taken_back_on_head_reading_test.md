@@ -24,4 +24,10 @@ see HEAD-reading guards. Cost: one cycle (~8 min of Referee work redone).
 - The PLAN after (c20261014-123700, ~0.65 USD, 8 calls): one apply.py that slices the review's clause sections by
   their headers (list.index) into `bd update --title ... --append-notes` and swaps only Next's PLAN + Referee lines.
 
+- The REVIEW of the retry (c20261014-123700, ~0.95 USD, ~20 calls; ACCEPTED): one Write-tool script over the junit
+  XMLs (counts, failed (id, message) sets, equality) + file mtimes (control's mtime before eval/<new file>'s = control
+  ran first); patch's `+++ b/` names diffed against `git diff --name-only C~1 C -- eval/`; `git apply -R --check P` at
+  HEAD; write the exact RELEASES line (name, C full, approval full, request; g1's format) into the review file for S4b.
+  token_report was already run by the morning REVIEW: check the day's earlier review before running it again.
+
 Related: [[plan-yes-arrives-order-apply-step-only]], [[review-release-step-taken-back-suite-tests-read-live-tree]].
