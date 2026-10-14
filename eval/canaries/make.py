@@ -17,7 +17,7 @@ import shutil
 import uuid as uuidlib
 from pathlib import Path
 
-from eval import geom, sexpr
+from eval import geom, metrics, sexpr, widths
 from eval.sexpr import Q
 
 HERE = Path(__file__).resolve().parent
@@ -385,6 +385,87 @@ def d_offset_pad_foreign_track(tree, pro, name):
                      cx + ux * (half - 0.1), cy + uy * (half - 0.1), other, "F.Cu", 0.25))
 
 
+# ---------------------------------------------------------------- e8: track-width limit and neck (eval/widths.py)
+NARROW = 0.8  # p_narrowed_net and p_necked_net narrow a track to this share of its width
+
+
+def _set_width(s, width: float) -> None:
+    sexpr.find(s, "width")[1] = f"{width:.6f}"
+
+
+def _one_width_nets(tree) -> dict:
+    """signal net -> its segment rows, for the nets drawn in one width and without arcs (signal-net order)."""
+    nm = geom.netmap(tree)
+    arcs = {geom.net_of(a, nm) for a in sexpr.children(tree, "arc")}
+    by: dict = {}
+    for row in _segments(tree):
+        by.setdefault(row[1], []).append(row)
+    return {n: by[n] for n in _signal_nets(tree)
+            if n in by and n not in arcs and len({round(float(r[5]), 4) for r in by[n]}) == 1}
+
+
+def _neck_net(tree):
+    """(net, its segment rows, the middle row): the first one-width signal net with a segment whose two ends each
+    meet another segment of the net on the same layer."""
+    for net, rows in _one_width_nets(tree).items():
+        for r in rows:
+            def met(p, r=r, rows=rows):
+                return any(o is not r and o[2] == r[2] and any(math.dist(p, q) < 1e-4 for q in (o[3], o[4]))
+                           for o in rows)
+            if math.dist(r[3], r[4]) > 1e-4 and met(r[3]) and met(r[4]):
+                return net, rows, r
+    raise CanaryError("no one-width signal net with a middle segment")
+
+
+def _other_net(tree, not_net: str):
+    """(segment rows of the first one-width signal net other than `not_net` that is more than 0.01 mm wider than
+    the board's narrowest segment, that narrowest width)."""
+    low = min(float(r[5]) for r in _segments(tree))
+    for net, rows in _one_width_nets(tree).items():
+        if net != not_net and float(rows[0][5]) > low + 0.01:
+            return rows, low
+    raise CanaryError("no second one-width signal net above the board's narrowest track")
+
+
+def p_narrowed_net(tree) -> None:
+    """The 'designer' drew one whole net thinner: its limit and the board's limit are that width."""
+    for r in _neck_net(tree)[1]:
+        _set_width(r[0], NARROW * float(r[5]))
+
+
+def p_necked_net(tree) -> None:
+    """The 'designer' drew a neck: only the middle segment of that net is thinner."""
+    mid = _neck_net(tree)[2]
+    _set_width(mid[0], NARROW * float(mid[5]))
+
+
+def d_under_board_limit(tree, pro, name):
+    rows, low = _other_net(tree, _neck_net(tree)[0])
+    for r in rows:
+        _set_width(r[0], 0.5 * low)
+
+
+def d_under_net_limit(tree, pro, name):
+    rows, low = _other_net(tree, _neck_net(tree)[0])
+    for r in rows:
+        _set_width(r[0], low)
+
+
+def d_neck(tree, pro, name):
+    _, rows, mid = _neck_net(tree)
+    for r in rows:
+        if r is not mid:
+            _set_width(r[0], float(r[5]) / NARROW)
+
+
+def d_edited_width_rule(tree, pro, name):
+    d_under_board_limit(tree, pro, name)
+    for c in pro["net_settings"]["classes"]:
+        if "track_width" in c:
+            c["track_width"] = 0.01
+    pro["board"]["design_settings"]["rules"]["min_track_width"] = 0.0
+
+
 DEFECTS = {k[2:]: v for k, v in globals().items() if k.startswith("d_")}
 PREPS = {k[2:]: v for k, v in globals().items() if k.startswith("p_")}
 CONTROL_EDITS = {k[2:]: v for k, v in globals().items() if k.startswith("r_")}
@@ -406,7 +487,10 @@ def build(out_dir) -> list[dict]:
     if out.exists():
         shutil.rmtree(out)
     cases = []
-    jobs = [(n, "canary", c) for n, c in spec["canaries"].items()] + [(n, "control", c) for n, c in spec["controls"].items()]
+    # e8: a canary that names a "letter" is a canary only under that value of metrics.WIDTH_LIMIT; under the
+    # other value it is built the same way and must raise no flag (it counts as a control)
+    jobs = [(n, "canary" if c.get("letter") in (None, metrics.WIDTH_LIMIT) else "control", c)
+            for n, c in spec["canaries"].items()] + [(n, "control", c) for n, c in spec["controls"].items()]
     parsed = {k: sexpr.parse_file(p) for k, p in SOURCES.items()}
     for name, kind, c in jobs:
         src = SOURCES[c["source"]]
@@ -422,13 +506,17 @@ def build(out_dir) -> list[dict]:
         inp.write_text(sexpr.dump(t) + "\n")
         routed = d / "routed.kicad_pcb"
         pro = json.loads(src.with_suffix(".kicad_pro").read_text())
+        # e8: every case gets its rule file the way a suite board does: the limits of the designer's board (here
+        # the source after its prep) written by eval.widths, and the designer's neck nets beside the input
+        own = widths.board_of(base)
+        lim = widths.limits(own, own)
+        widths.write_limits(pro, lim)
+        inp.with_suffix(widths.NECKS_SUFFIX).write_text(json.dumps({"neck_nets": lim["neck_nets"]}))
         if c.get("rules"):  # board rules of input and routed project (e.g. min_track_width 0, like opulo pi-interface)
             pro["board"]["design_settings"]["rules"].update(c["rules"])
-            inp.with_suffix(".kicad_pro").write_text(json.dumps(pro, indent=2))
-        else:
-            shutil.copyfile(src.with_suffix(".kicad_pro"), inp.with_suffix(".kicad_pro"))
+        inp.with_suffix(".kicad_pro").write_text(json.dumps(pro, indent=2))
         reference = None
-        if kind == "control":
+        if name in spec["controls"]:
             if c.get("edit"):
                 tree = copy.deepcopy(base)
                 CONTROL_EDITS[c["edit"]](tree)
