@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW of a scratch suite build: layout vs git size; "most X" list cut at [:N]](review_scratch_build_layout_git_size_and_top_n_cut.md) — check-ignore + du .git
 - [PLAN: record step + next step's scratch build; check write areas](plan_record_step_plus_scratch_build_and_write_area_check.md) — boards in data/ = builder's
 - [REVIEW of an approved apply taken back on a HEAD-reading test the acceptance turned red](review_apply_taken_back_on_head_reading_test.md) — accept tightened expected-red clause; fix next step's too
 - [PLAN when the long-awaited yes arrives (acceptance bumped eval/VERSION)](plan_yes_arrives_order_apply_step_only.md) — order only the apply step (the record needs its commit hash)
