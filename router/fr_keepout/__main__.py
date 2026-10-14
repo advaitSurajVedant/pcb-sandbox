@@ -88,6 +88,9 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                                 "violations": int(scores[-1][2])}
     if ses.exists() and ses.stat().st_size > 0:
         txt, info["ses_widened"] = keepout.clamp_ses(ses.read_text(), minima["min_track_width"])
+        if reroute.NET_WIDTH:  # v25 (pcb-qckl): the first pass's wires too, at the DSN class width
+            txt, info["ses_class_widened"] = keepout.widen_ses_to_class(txt, dsn.read_text())
+            info["ses_widened"] += info["ses_class_widened"]
         if info["ses_widened"]:
             ses.write_text(txt)
         res = kicad_py.run("import-ses", board, ses, out)
@@ -161,6 +164,9 @@ if __name__ == "__main__":
     if "--grid-net-width" in a:
         a.remove("--grid-net-width")
         fallback.GRID_NET_WIDTH = True
+    if "--reroute-net-width" in a:
+        a.remove("--reroute-net-width")
+        reroute.NET_WIDTH = True
     if "--fanout" in a:
         a.remove("--fanout")
         NO_FANOUT = False
