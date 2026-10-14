@@ -11,7 +11,28 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
-**STATE 2026-10-13 18:49 (step 4 done, informational; bead in progress, eval/VERSION still e7):** the patched scorer
+**STATE 2026-10-13 19:51 (step 5 done, informational; bead in progress, eval/VERSION still e7):** the patched scorer
+on fr-keepout-v25's 9 stored trial boards (runs/builder/v25-trial, side on2) beside step 4's records of side on.
+Report scoreboard/reports/2026-10-13-track-width-v25-stored-boards.md; tool runs/referee/pcb-n0h7/step5/stored5.py
+(prepare | run | table | keep | report) + cfg.json + verify.py (31 checks); handoff 2026-10-13-pcb-n0h7-step5.md.
+WORD 1 = AGREE (0 refused, 965 of 1063 closed = the builder's, under 1B and under 1A). WORD 2 = NO-COST (copper
+errors 15 a side, d = 0 on 9 of 9; none of on2's 15 names a routed track or via). Condition-4 sums: on2 W 0, closed
+965; pin's side W 419, closed 928. NEXT unchanged: S4a only when eval/VERSION reads e8 AND a PLAN orders it.
+
+**Facts of step 5 (do not derive again):**
+- A next stored trial = a new cfg for step5/stored5.py (trial, side, base side, report), never a copy of the tool.
+  It imports step4/stored.py and re-points its module globals (HERE, TRIAL, SIDES, GEN, FORMS, OUT); workers by fork.
+- tiers() calls eval.drc.run FIRST for required_connections (the stripped input, no report). A wrapper that keeps
+  the scored board's report must take the first result that HAS "report", not the first call. Check that the kept
+  files exist (a count in the run's summary) before reading the table: I found 0 only afterwards and had to repeat
+  9 calls as a labelled control.
+- On stored trial boards T0 in form i is false on every row (the rule file's form): a word with a T0 clause is read
+  in form t (the trial's own file), and the rule says so before the calls.
+- 36 tiers() calls on these 9 boards = 13 s wall with 12 workers, in the foreground. No job, no wait script.
+- A "cost of a fix" reading: counts by type both sides, plus the ITEMS of the candidate side's errors (routed copper
+  or placed-board item, via geom.copper uuids): "none names a routed track" is stronger than equal counts.
+
+**State 18:49 (step 4 done, informational):** the patched scorer
 on the builder's 18 stored trial boards (runs/builder/v24-trial). Report
 scoreboard/reports/2026-10-13-track-width-stored-boards.md; tool runs/referee/pcb-n0h7/step4/stored.py (prepare |
 run | table | report) + verify.py; handoff 2026-10-13-pcb-n0h7-step4.md. WORD 1 = AGREE (form i, 1B: scorer = the
