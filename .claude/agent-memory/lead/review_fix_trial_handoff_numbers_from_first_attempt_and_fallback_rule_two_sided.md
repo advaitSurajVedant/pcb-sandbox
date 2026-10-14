@@ -37,3 +37,6 @@ scorer on the builder's 18 stored boards (Word 1 AGREE, Word 2 C-DIFFERS). Nothi
    by the command parser here: write a small script file instead. Untracked `.bashrc`, `.gitconfig`, `.claude/*`
    entries in git status are the sandbox's device stubs, not files of mine. Do not `cd` into the memory folder:
    the working directory moves there and the next memory Write is refused as a sensitive file.
+
+## Index line as it stood until 2026-10-14 (moved from MEMORY.md)
+- [REVIEW of a second fix version (two attempts) beside a cross-check that corrects my one-sided sentence to the human](review_fix_trial_handoff_numbers_from_first_attempt_and_fallback_rule_two_sided.md) — handoff rows from attempt 1; split a gain by the switch's own counter; cost clause when a fix edits finished copper

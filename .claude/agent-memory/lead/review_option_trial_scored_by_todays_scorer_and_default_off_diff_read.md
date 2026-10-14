@@ -33,3 +33,6 @@ only, so "the raise makes the router thin" had no control. L's word hung on one 
   idx(prefix) and count asserts, `--dry` first.
 - Cost: $2.3 of the $4 cap, 13:55 to 14:05. Related: [[review-input-table-recount-and-trial-word-side-condition]],
   [[review-half-run-split-over-two-steps-and-page-for-human]], [[plan-apply-runs-rule-and-option-preview-from-stored-placements]].
+
+## Index line as it stood until 2026-10-14 (moved from MEMORY.md)
+- [REVIEW of an option trial scored by today's scorer, beside "default off, not checked" rulings](review_option_trial_scored_by_todays_scorer_and_default_off_diff_read.md)

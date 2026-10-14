@@ -35,3 +35,6 @@ the Referee in 12 turns / 47 s. STATUS.md (93 KB) is printed at every session st
 
 Related: [[plan-no-answer-pin-rule-on-referee-numbers-and-scorer-crosscheck-of-builder-table]],
 [[review-two-clean-prechecks-split-gain-by-raw-count-and-rulefile-check-with-control]]
+
+## Index line as it stood until 2026-10-14 (moved from MEMORY.md)
+- [REVIEW of a no-step cycle (waiting for the human's yes)](review_no_step_cycle_sessions_ended_and_risks_cut.md) — WAITING REVIEW: do NOT read the playbook or this file; first call = `ls -td runs/lead/review-* | head -1` (no $(...): refused), then cat its copy_look.py + copy_apply.py, Write both for this cycle (~7 calls; copy_apply's MO = the source's MEM_OLD ordinal, one below its MEM_NEW; first REVIEW after midnight: new date in headers/file names/para token check, run token_report once, its line in the Record; ops report name keeps its date)

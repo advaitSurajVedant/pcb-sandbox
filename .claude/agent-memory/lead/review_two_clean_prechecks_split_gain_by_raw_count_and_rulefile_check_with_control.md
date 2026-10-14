@@ -47,3 +47,6 @@ cost about $2 of $4 with the points below; the three refused commands at the sta
    file.py`; rg with an absolute path and no cd. STATUS and ledger edits: one apply.py with idx(prefix) asserts
    (exactly one line starts so), sub(old, new) asserts (occurs once), a 60-line assert, and the replaced lines
    appended verbatim to the review file by the same script.
+
+## Index line as it stood until 2026-10-14 (moved from MEMORY.md)
+- [REVIEW of two clean pre-checks of a fix version (Referee words + builder measure on other boards)](review_two_clean_prechecks_split_gain_by_raw_count_and_rulefile_check_with_control.md) — split a gain by as-routed count; rule-file check with a control; refused command forms; 2nd use: a log counter pair I double-counted in an order, widened pieces by geometry, every error type diffed

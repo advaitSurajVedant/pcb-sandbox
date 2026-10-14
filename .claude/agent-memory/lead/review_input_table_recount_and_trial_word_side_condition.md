@@ -33,3 +33,6 @@ re-read would have said, and the human gets both routes' counts anyway.
 - Cost: about $2 in 16 calls.
 
 Related: [[review-release-request]], [[plan-no-answer-runs-superseded-by-likely-answer-no-regret-step-and-runs-rule]].
+
+## Index line as it stood until 2026-10-14 (moved from MEMORY.md)
+- [REVIEW of a no-routing table with controls beside a routed trial whose word failed on my clause](review_input_table_recount_and_trial_word_side_condition.md)
