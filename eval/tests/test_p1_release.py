@@ -6,10 +6,15 @@ comms/rfc/2026-10-11-pad-model-drill-offset.md, option A): those have exactly th
 by blob id, so the test still fails on any other edit under eval/. The comparison release g1
 (comms/rfc/2026-10-11-promote-comparison-release.md) replaces two more files, pinned the same way
 (G1_FILES). A later evaluator release changes this test in its own RFC; a later placement release may edit files
-of PLACEMENT only."""
+of PLACEMENT only. The four track-width suites of e8's rule 4C (eval/suites/w1/: per suite its manifest, each
+board's neck file and, on the boards whose rule file the designer's widths change, that rule file; REVIEW
+c20261014-132608 R7) are left out of the e6/e7 comparison only through their own pin: the manifests by blob id
+(W1_MANIFESTS), every other file by the sha256 its manifest lists; w1_problems names a file not listed, a listed
+file missing and a changed byte."""
 from __future__ import annotations
 
 import hashlib
+import json
 import subprocess
 from pathlib import Path
 
@@ -57,6 +62,17 @@ E8_FILES = {
     "eval/tests/test_widths.py": "a3bfa4ec9ee978183e5da6e4f5ec415afbf7d739",
     "eval/widths.py": "0dc04bfb303b96b8953bdb0fd5a28b8ff12684b6",
 }
+# e8's four suites with the designer's widths (rule 4C): eval/suites/w1/<suite>/<suite>.json by blob id; the files
+# beside it, <suite>/<board id>/input.necks.json (every board) and input.kicad_pro (rule_file "changed"), by the
+# sha256 the manifest lists. 4 manifests + 222 neck files + 120 rule files = 346 files.
+W1_DIR = "eval/suites/w1"
+W1_MANIFESTS = {
+    "dev-v1-w1": "d1becae5b8e179ac593b7415397d608ad1b0de17",
+    "dev-v2-w1": "a635bc4b88a0f1c25b53dedf98746f6c68e62cc5",
+    "place-v1-w1": "c44581cb2fb1f582cb582db646d25e41c329438c",
+    "place-v2-w1": "4d8bb74529eebcde3ac7ca85256afb0f4a614f7e",
+}
+W1_FILES = 346
 
 
 def _git(*args: str) -> bytes:
@@ -65,6 +81,32 @@ def _git(*args: str) -> bytes:
 
 def _blob_id(data: bytes) -> str:
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def w1_problems(root: Path) -> list[str]:
+    """Every file under root (eval/suites/w1/ or a copy of it) against the pins: each manifest by its blob id, each
+    other file by the sha256 its manifest lists. Returns the problems, [] when there are none."""
+    problems: list[str] = []
+    want: dict[str, str] = {}  # path under root -> sha256 its manifest lists
+    for suite, blob in W1_MANIFESTS.items():
+        rel = f"{suite}/{suite}.json"
+        data = (root / rel).read_bytes() if (root / rel).is_file() else None
+        if data is None or _blob_id(data) != blob:
+            problems.append(f"manifest missing or not its pinned content: {rel}")
+            continue
+        for b in json.loads(data)["boards"]:
+            for n in ["input.necks.json"] + (["input.kicad_pro"] if b["rule_file"] == "changed" else []):
+                want[f"{suite}/{b['id']}/{n}"] = b["sha256"][n]
+    found = {p.relative_to(root).as_posix(): p for p in root.rglob("*") if p.is_file() or p.is_symlink()}
+    manifests = {f"{s}/{s}.json" for s in W1_MANIFESTS}
+    problems += [f"not listed: {rel}" for rel in sorted(set(found) - set(want) - manifests)]
+    for rel, digest in sorted(want.items()):
+        p = found.get(rel)
+        if p is None:
+            problems.append(f"listed and missing: {rel}")
+        elif p.is_symlink() or hashlib.sha256(p.read_bytes()).hexdigest() != digest:
+            problems.append(f"not the sha256 its manifest lists: {rel}")
+    return problems
 
 
 def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
@@ -91,6 +133,13 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     assert sorted(p for p in E8_FILES if p in E7_FILES and E8_FILES[p] != E7_FILES[p]) == [
         "eval/canaries/expected.json", "eval/canaries/make.py", "eval/metrics.py"]
     want = then | E7_FILES | G1_FILES | E8_FILES
+    # eval/suites/w1/ is new since e6 and none of e7's, g1's or e8's code: it is left out below only by its own pin
+    assert not [p for p in set(want) | EXEMPT if p.startswith(W1_DIR + "/")]
+    w1 = {p for p in now if p.startswith(W1_DIR + "/")}
+    problems = w1_problems(ROOT / W1_DIR)
+    assert not problems, f"eval/suites/w1/ is not its pinned content: {problems[:10]}"
+    assert len(w1) == W1_FILES, f"eval/suites/w1/ holds {len(w1)} files git sees, not {W1_FILES}"
+    now = [p for p in now if p not in w1]
     changed = sorted(p for p in now if p not in EXEMPT and (
         p not in want or not (ROOT / p).is_file() or _blob_id((ROOT / p).read_bytes()) != want[p]))
     gone = sorted(p for p in want if p not in EXEMPT and p not in now)

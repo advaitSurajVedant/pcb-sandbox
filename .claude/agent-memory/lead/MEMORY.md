@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: approved release needs reader code beyond the patch](review_release_needs_reader_code_beyond_approved_patch.md) — split ruling + veto line
 - [REVIEW of a scratch suite build: layout vs git size; "most X" list cut at [:N]](review_scratch_build_layout_git_size_and_top_n_cut.md) — check-ignore + du .git
 - [PLAN: record step + next step's scratch build; check write areas](plan_record_step_plus_scratch_build_and_write_area_check.md) — boards in data/ = builder's
 - [REVIEW of an approved apply taken back on a HEAD-reading test the acceptance turned red](review_apply_taken_back_on_head_reading_test.md) — accept tightened expected-red clause; fix next step's too

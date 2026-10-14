@@ -1,0 +1,8 @@
+{
+ "neck_nets": [
+  "+3V3",
+  "/ConectoresPoncho/TXD_EDUCIAA",
+  "/gpios/OUT0",
+  "/gpios/OUT1"
+ ]
+}

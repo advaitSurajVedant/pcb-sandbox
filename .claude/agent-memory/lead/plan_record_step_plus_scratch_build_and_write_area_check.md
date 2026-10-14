@@ -31,4 +31,8 @@ which the Referee may not write. I found it only by reading the suite json's `so
   in the order, and pair "any other red test" with "take the move back" so a stop leaves eval/ clean. Check first
   with `rg -n HEAD scoreboard/tests eval/tests` which tests read HEAD (here only one).
 
+- 4th use (PLAN c20261014-135129, move redo + gated read-only inventory of the next step, ~$0.8): before ordering an
+  edit of a test that pins files, check it does not pin itself (test_p1_release exempts itself at :111); ask that a new
+  pin be a function of a root folder, so its negative check runs on a scratch copy, not on tracked files.
+
 Related: [[plan-yes-arrives-order-apply-step-only]], [[review-apply-taken-back-on-head-reading-test]].
