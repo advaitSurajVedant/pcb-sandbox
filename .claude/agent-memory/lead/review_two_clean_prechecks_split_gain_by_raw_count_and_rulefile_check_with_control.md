@@ -1,6 +1,6 @@
 ---
 name: review-two-clean-prechecks-split-gain-by-raw-count-and-rulefile-check-with-control
-description: REVIEW where both pre-checks of a fix version come back clean (Referee stored-board words AGREE / NO-COST, builder measure HOLDS on boards outside the trial set); what to recount, what to check myself, and the command forms the sandbox parser refuses
+description: REVIEW where both pre-checks of a fix version come back clean (Referee stored-board words AGREE / NO-COST, builder measure HOLDS on boards outside the trial set); what to recount, what to check myself, and the command forms the sandbox parser refuses; 2nd use: a NO-COST word on stored routes where my own order double-counted a log counter pair and named a control board as treated
 metadata:
   type: feedback
 ---
@@ -25,6 +25,23 @@ cost about $2 of $4 with the points below; the three refused commands at the sta
    label what rests on them "a description, no part of the word".
 5. Read the time column of a pre-check too: new rule files cost 9 to 17 percent route time on 14 boards (one board
    3.6 times on both sides, so the rule file and not the switch). Carry it into the wave estimate.
+7. 2nd use, REVIEW c20261013-200045 (a NO-COST word on the same stored routes, about $2.1 of $4):
+   - A count I took from a log pair "A+B" was a double count: the code adds B into A
+     (`info["ses_widened"] += info["ses_class_widened"]`), and A's remainder was the pin's own clamp, logged on the
+     OTHER side too. I had ordered "67 widenings on 4 boards"; right was 32 on 3, and the builder copied my list of
+     4 into its script unchecked. **Why:** a wrong treated/control split in my order becomes the measure's design.
+     **How to apply:** before a log counter goes into an order, rg the key in router/ (two lines) and read the same
+     key on the control side; in REVIEW redo the split from the logs, not from my PLAN.
+   - Byte-equal score files on both sides of 13 of 14 boards looked like one board scored twice. Check in this
+     order: read the scoring call (which folder per side), sha256 of the routed boards per side, then an independent
+     list of what the switch changed: pieces with the same ends, layer and net in both routes whose width is larger
+     (regex over the board text, no pcbnew). That list beat the builder's proxy (it missed a net).
+   - When every count is 0, say what the word rests on (the zeros + the method control), not on the net list; and
+     diff EVERY error type per board, since the builder's table lumped the non-copper types into "other".
+   - A Referee rule paragraph for a future release: read each stop condition against the stored record shape of a
+     MIDDLE wave (one rows file per run made "post stamped before the rows file's last write" true for every wave
+     but the last). Not struck, sent back as "make exact before any row".
+   - A cut task whose spec names text markers: count the markers first (0 hits here), before promising it "at REVIEW".
 6. Mechanics that were refused here: a heredoc (cat > f <<'EOF') whose body has braces and quotes; `python3 -c`
    with a multi-line program; `cd X; rg ... relative/path`. What works: Write the script file, then `python3
    file.py`; rg with an absolute path and no cd. STATUS and ledger edits: one apply.py with idx(prefix) asserts
