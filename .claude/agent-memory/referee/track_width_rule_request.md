@@ -11,7 +11,32 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
-**STATE 2026-10-13 17:30 (step 3 = the dry run of S4 done; bead in progress, waits for the human's yes):** two
+**STATE 2026-10-13 18:49 (step 4 done, informational; bead in progress, eval/VERSION still e7):** the patched scorer
+on the builder's 18 stored trial boards (runs/builder/v24-trial). Report
+scoreboard/reports/2026-10-13-track-width-stored-boards.md; tool runs/referee/pcb-n0h7/step4/stored.py (prepare |
+run | table | report) + verify.py; handoff 2026-10-13-pcb-n0h7-step4.md. WORD 1 = AGREE (form i, 1B: scorer = the
+builder's thin_pieces_1B and C_1B on 18 of 18 rows; off 419 pieces / 928 closed, on 58 / 947, of 1063). WORD 2 =
+C-DIFFERS on WeatherSpot and wavegen (1B only). NEXT unchanged: S4a only when eval/VERSION reads e8 AND a PLAN
+orders it. For fr-keepout-v25's trial: the same tool with TRIAL pointed at its folder (make it a cfg argument).
+
+**Facts of step 4 (do not derive again):**
+- eval.drc resolves `rules_from` (Path.resolve): a LINK to a board takes the project file of the link's target
+  folder. To score a board under another rule file, COPY the board and put the file beside the copy.
+- A board's own rule file can name class widths ABOVE what the designer drew (the generator lowers 27 nets on
+  WeatherSpot, 18 on wavegen): "without the designer's widths" (hidden boards under default C) is stricter there
+  under 1B, laxer on boards the generator only raises. Under 1A the two forms refuse the same pieces.
+- Under 1B the neck check added 0 refusals (a thin piece is already named for its width); under 1A it refused 24
+  and 26 pieces the builder's tool has no rule for, 7 connections a side. A builder count under 1A needs that check.
+- A stored board routed from a rule file of another FORM (same widths, other class names) reads T0 false under
+  the release's file: such boards can be read for counts, never stand as rows.
+- eval/holdout.py prepare() makes a hidden board's project file by two pcbnew saves; neither hidden-test script
+  prints detail.track_width_limit or detail.neck_check (S7 must add it under default C).
+- 108 tiers() calls on 9 small place-v2 boards = 427 s summed, about 3 min with 12 workers: run in the background
+  of one turn, no job; block on the result files with a small wait script (step4/wait.py).
+- Reading a stored trial = rules in the docstring first, a chain of control forms (builder -> trial's file ->
+  generator's file -> + necks) so every difference has a named link, a verify.py of the report's sentences.
+
+**State 17:30 (step 3 = the dry run of S4 done; bead in progress, waits for the human's yes):** two
 detached worktrees KEPT under runs/referee/pcb-n0h7/s4-dryrun/ (`wt` = patch + eval/VERSION e8, the tree S4a must
 equal; `wt-base` = VERSION e8 only; `git worktree remove --force` after S4a). Tests: eval 350 passed with the patch
 (337 without), scoreboard 548 + 1 skipped + 1 failed in EVERY state (the failure is the side copy's: 549 passed in
