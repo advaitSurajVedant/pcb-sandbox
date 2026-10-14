@@ -1,0 +1,9 @@
+{"run_id": "2026-10-13-builder-qckl-01", "role": "builder", "task": "pcb-qckl",
+ "hypothesis": "the thin pieces the reroute stage leaves under the track-width rule come from Freerouting's own session (wires a few um narrower than the DSN class width), so widening the session wires to the DSN class width (--reroute-net-width) removes them without losing connections",
+ "commit": "working tree (driver commits the step)", "config": {"router": "fr_keepout", "switch": "reroute-net-width", "on2": "v24 command + --reroute-net-width", "budget_s": 300, "seed": 0, "routes_per_side": 1, "cause_class": "FREEROUTING"},
+ "dataset": "the 9 place-v2 preview boards of the v24 trial (same placed inputs and rule files); sides off and on read from runs/builder/v24-trial/",
+ "seeds": [0],
+ "budget": {"wall_s": 5400, "gpu_h": 0}, "used": {"wall_s": 3000, "gpu_h": 0},
+ "outputs": ["runs/builder/v25-trial/cause.tsv", "runs/builder/v25-trial/table.tsv", "runs/builder/v25-trial/summary.json", "router/candidates/fr-keepout.json"],
+ "informational_metrics": {"word": "FIXED", "cause": "FREEROUTING", "thin_pieces_1B_on": 58, "thin_pieces_1B_on2": 0, "C_1B_on": 947, "C_1B_on2": 965, "attempt1_reroute_session_only_T": 39, "attempt1_C_1B": 952, "registered": "fr-keepout-v25"},
+ "status": "done"}

@@ -20,7 +20,8 @@ RESERVE_S = 60.0   # kept for import-ses + legalize + clear_starved after Freero
 MAX_ROUNDS = 3
 PROTECT = True  # existing wires become (type protect): Freerouting may only add routes
 MAX_FR_S = 120.0   # cap on the second Freerouting run
-KEEPOUT_SCALE = 1.0  #  starved-pad keepout half-size = scale * the radius used to delete copper there
+NET_WIDTH = False  # v25 (pcb-qckl): `--reroute-net-width` widens the second pass's wires to their class width
+KEEPOUT_SCALE = 1.0 #  starved-pad keepout half-size = scale * the radius used to delete copper there
 
 
 def _score(path, input_board, work: Path | None = None) -> tuple:
@@ -107,6 +108,8 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
             rd["skipped"] = "no session"
             break
         txt, _ = keepout.clamp_ses(ses.read_text(), minima["min_track_width"])
+        if NET_WIDTH:  # v25 (pcb-qckl): wires at the DSN class width, never the few um narrower Freerouting wrote
+            txt, rd["ses_class_widened"] = keepout.widen_ses_to_class(txt, dsn.read_text())
         ses.write_text(txt)
         cand = work / f"p2-out-{n}.kicad_pcb"
         kicad_py.run("import-ses", base_board, ses, cand)
