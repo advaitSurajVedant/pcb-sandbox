@@ -186,6 +186,19 @@ def copy_board(src: Path, dst: Path) -> Path:
     return dst
 
 
+def input_rules(input_board, placed: Path) -> None:
+    """e8, w1 boards only (R16 of REVIEW c20261014-141430): the INPUT's rule files beside the placed board, over
+    any a placer wrote, so a placer never sets its own width limit; a placed .kicad_dru goes when the input has none."""
+    inp, placed = Path(input_board).resolve(), Path(placed)
+    for ext in PROJECT_EXTS:
+        src, dst = inp.with_suffix(ext), placed.with_suffix(ext)
+        if src.is_file():
+            if src != dst.resolve():
+                shutil.copyfile(src, dst)
+        else:
+            dst.unlink(missing_ok=True)
+
+
 def route(placed: Path, work: Path, pin: dict) -> dict:
     """The pinned inner router on a copy of the placed board, from its pinned tree.
     {"status", "wall_s", "routed": Path or None, "tree"}; a run that hits the budget is "timeout"."""
@@ -236,9 +249,11 @@ def score(input_board, fixed, placed_board, workdir, pin: dict | None = None, ro
         return row
     assert placed is not None
     necks, beside = Path(input_board).with_suffix(NECKS_SUFFIX).resolve(), placed.with_suffix(NECKS_SUFFIX)
-    if necks.is_file() and necks != beside.resolve():  # e8: the input's neck file beside the board tiers()
-        shutil.copyfile(necks, beside)                   # scores, over any a placer wrote
-    elif not necks.is_file():
+    if necks.is_file():  # e8, a w1 board: the input's neck file and rule files beside the board tiers() scores,
+        input_rules(input_board, placed)  # over any a placer wrote
+        if necks != beside.resolve():
+            shutil.copyfile(necks, beside)
+    else:
         beside.unlink(missing_ok=True)  # a suite without neck files: never a placer's own
     r = (route_fn or route)(placed, work, pin)
     routed = r.get("routed")

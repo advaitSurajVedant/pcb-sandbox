@@ -35,4 +35,10 @@ which the Referee may not write. I found it only by reading the suite json's `so
   edit of a test that pins files, check it does not pin itself (test_p1_release exempts itself at :111); ask that a new
   pin be a function of a root folder, so its negative check runs on a scratch copy, not on tracked files.
 
+- 5th use (PLAN c20261014-143736, S6b, ~$1.0, 12 calls): a step that both edits eval/ and writes the successor of a
+  HEAD-reading tree guard: ask for the guard BY CONTENT (blob ids, core takes rev or working files), not by a commit
+  hash, so it lands in the same step; its own HEAD test is the one allowed red (message names only this step's eval/
+  files) plus a green working-files run; the next step reruns at the new HEAD. Inline python -c with braces and
+  awk are blocked by the sandbox: write a script file with the Write tool.
+
 Related: [[plan-yes-arrives-order-apply-step-only]], [[review-apply-taken-back-on-head-reading-test]].

@@ -15,4 +15,7 @@ to set its own rules; the Referee flagged it only as "not checked".
 
 **How to apply:** rule the fix as reader plumbing scoped to the new suites only (old suites byte-for-byte unchanged),
 with a made-up test both ways; check today's placers by code read (router/search/*: they copy the input's file) to
-say whether anything pending is touched. Related: [[review-release-needs-reader-code-beyond-approved-patch]].
+say whether anything pending is touched. 2nd use (S6b, c20261014-143736): the fix was KEYED on a w1 marker (neck file,
+cfg w1), so rg every caller of e2e.score (eval/holdout_place.py: hidden boards have no neck file) -> R19, S7 closes it.
+When a step adds a guard BY CONTENT of eval/, rule that any later eval/ step (S7) lands with its new content file
+BEFORE the first counted run launches (one content sha per release's rows). Related: [[review-release-needs-reader-code-beyond-approved-patch]].

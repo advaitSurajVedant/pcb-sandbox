@@ -68,12 +68,13 @@ E8_FILES = {
 # e8's reader plumbing (pcb-n0h7 S6a; REVIEW c20261014-135129 R12 (a), covered by the human's yes of
 # 2026-10-14 12:16): each w1 board's rule file and neck file reach the input tiers() scores. What tiers()
 # computes is not changed: no scoring file of e8 is here. Two files are new, three replace earlier bytes
-# (e2e.py and place_suite.py are of the placement set: pinned here instead of p1's bytes).
+# (e2e.py and place_suite.py are of the placement set: pinned here instead of p1's bytes). S6b (REVIEW
+# c20261014-141430 R16): on w1 boards the input's rule files win over a placer's (e2e.input_rules).
 E8_READER_FILES = {
-    "eval/e2e.py": "756fa632ef69f47a0693c64b8e5d40479a1c3dd1",
-    "eval/place_suite.py": "9dffb151c3dc7c3dc96ce47651cd74c10bf2e69d",
+    "eval/e2e.py": "2e3337adf41e86fa8e349ee0f6465a6ef64b4971",
+    "eval/place_suite.py": "f61510e5cf113ac96aeb258fd8a9cd72edad5930",
     "eval/run_suite.py": "9956c98406f9ab31792fc0c723721d2edc12be1c",
-    "eval/tests/test_w1_cases.py": "8252da9ab8460e6c7e85c21266828eec9b0488c2",
+    "eval/tests/test_w1_cases.py": "ff366bc9acebd0e8b3ba38964ea7df9e5771dea9",
     "eval/w1_cases.py": "e22dbdf7a4c1afaee5ae5b86539af3cfe5a236c7",
 }
 
