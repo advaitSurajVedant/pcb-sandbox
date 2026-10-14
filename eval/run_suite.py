@@ -31,6 +31,7 @@ if not __package__ and sys.path and Path(sys.path[0] or ".").resolve() == Path(_
 
 from eval import compare, metrics  # noqa: E402
 from eval.suites import build  # noqa: E402
+from eval.widths import NECKS_SUFFIX
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "runs" / "eval"
@@ -94,9 +95,13 @@ def run_one(spec: dict, case: dict, seed: int, budget_s: float, root: Path) -> d
         shutil.rmtree(d)
     d.mkdir(parents=True)
     src = Path(case["input"])
+    if case.get("w1") and not src.with_suffix(NECKS_SUFFIX).is_file():
+        from eval import w1_cases
+
+        raise w1_cases.W1Error(f"{case['id']}: a w1 board without its neck file (never scored with the neck check off)")
     inp = d / "input.kicad_pcb"
     shutil.copyfile(src, inp)
-    for ext in PROJECT_EXTS:
+    for ext in (*PROJECT_EXTS, NECKS_SUFFIX):  # e8: the neck file travels with the board
         if src.with_suffix(ext).exists():
             shutil.copyfile(src.with_suffix(ext), inp.with_suffix(ext))
     out = d / "routed.kicad_pcb"
@@ -112,7 +117,7 @@ def run_one(spec: dict, case: dict, seed: int, budget_s: float, root: Path) -> d
     elif not out.exists():
         t = error_row("no output board", round(wall, 3))
     else:
-        for ext in PROJECT_EXTS:
+        for ext in (*PROJECT_EXTS, NECKS_SUFFIX):
             if src.with_suffix(ext).exists() and not out.with_suffix(ext).exists():
                 shutil.copyfile(src.with_suffix(ext), out.with_suffix(ext))
         t = metrics.tiers(src, out, runtime_s=round(wall, 3), reference=case.get("reference"))
@@ -122,7 +127,13 @@ def run_one(spec: dict, case: dict, seed: int, budget_s: float, root: Path) -> d
 
 
 def run(spec: dict, suite: str, boards=None, skip_gate: bool = False, out_root=None, suite_root=None) -> dict:
+    from eval import w1_cases
+
+    suite = w1_cases.resolve(suite)
     manifest = build.load(suite)
+    w1 = w1_cases.is_w1(manifest)
+    if w1:  # a w1 suite (e8, rule 4C): the budget is the old manifest's, whose sha256 w1_cases.load checks
+        manifest = {**manifest, "budget": w1_cases.load(build.manifest_path(suite))[1]["budget"]}
     meta = {"candidate": spec["id"], "spec": spec, "suite": manifest["suite"], "suite_version": manifest.get("version"),
             "suite_role": SUITE_ROLES.get(manifest["suite"], manifest.get("role", manifest["suite"])),
             "suite_sha256": build.sha256(build.manifest_path(suite)),
@@ -137,7 +148,8 @@ def run(spec: dict, suite: str, boards=None, skip_gate: bool = False, out_root=N
             raise RuntimeError(f"canary gate failed: {meta['canary_gate']}")
     else:
         meta["canary_gate"] = "skipped (not a countable result)"
-    cases = build.materialize(suite, suite_root)
+    cases = (w1_cases.cases(build.manifest_path(suite), suite_root) if w1  # old case + w1 files, under runs/
+             else build.materialize(suite, suite_root))
     if boards:
         cases = [c for c in cases if c["id"] in boards]
         meta["subset"] = sorted(boards)

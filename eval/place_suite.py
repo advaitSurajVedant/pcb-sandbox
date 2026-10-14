@@ -92,7 +92,7 @@ def place(src: Path, work: Path, tree_dir: Path, template: list[str], cap_s: flo
     if status == "ok" and not out.is_file():
         status = "no board"
     if status == "ok":
-        for ext in e2e.PROJECT_EXTS:  # a placer writes the board; the rules stay the input's
+        for ext in e2e.CARRY_EXTS:  # a placer writes the board; the rules (and e8's neck file) stay the input's
             if paths["input"].with_suffix(ext).exists() and not out.with_suffix(ext).exists():
                 shutil.copyfile(paths["input"].with_suffix(ext), out.with_suffix(ext))
     return {"status": status, "wall_s": round(wall, 3), "placed": out if status == "ok" else None}
@@ -111,7 +111,7 @@ def grid_place(src: Path, work: Path, tree_dir=None, template=None, cap_s: float
     (pdir / "grid_pack.json").write_text(json.dumps({k: (str(v) if isinstance(v, Path) else v) for k, v in r.items()}))
     status, det = r["status"], r["detail"]
     if status == "ok":
-        for ext in e2e.PROJECT_EXTS:
+        for ext in e2e.CARRY_EXTS:
             if inp.with_suffix(ext).exists():
                 shutil.copyfile(inp.with_suffix(ext), r["placed"].with_suffix(ext))
     elif status == "no fit":
@@ -136,6 +136,8 @@ def changed_files(man: dict, boards_root, ids) -> list[str]:
 def one_board(bid: str, cfg: dict, score_fn=None, place_fn=None) -> dict:
     src, work = Path(cfg["boards_root"]) / bid, Path(cfg["out"]) / bid
     work.mkdir(parents=True, exist_ok=True)
+    if cfg.get("w1") and not (src / "input.necks.json").is_file():  # never scored with the neck check off
+        raise ValueError(f"{bid}: a w1 board without its neck file")
     row: dict = {"board": bid, "source": cfg["source"], "placer": None}
     void = None
     if cfg["source"] == "reference":
@@ -180,8 +182,12 @@ def read_rows(path: Path) -> list[dict]:
 
 def run(run_id: str, source: str, manifest=MANIFEST, boards_root=BOARDS, commit: str | None = None,
         cmd: list[str] | None = None, placer_cap_s: float = PLACER_CAP_S, pin: dict | None = None, boards=None,
-        jobs: int = 1, cpus: list[int] | None = None, out_root=None, score_fn=None, place_fn=None) -> dict:
+        jobs: int = 1, cpus: list[int] | None = None, out_root=None, score_fn=None, place_fn=None, w1_root=None) -> dict:
     man = json.loads(Path(manifest).read_text())
+    if "successor_of" in man:  # a w1 suite (e8, rule 4C): old boards + w1 rule and neck files, built under runs/
+        from . import w1_cases
+
+        man, boards_root = w1_cases.place_view(manifest, boards_root, w1_root)
     suite = man.get("name") or Path(manifest).stem
     free = {b["id"]: b.get("free") for b in man.get("boards", [])}
     ids = [b for b in man["ids"] if boards is None or b in boards]
@@ -216,7 +222,7 @@ def run(run_id: str, source: str, manifest=MANIFEST, boards_root=BOARDS, commit:
     done = {r["board"] for r in read_rows(rows_p)}
     todo = [b for b in ids if b not in done]
     cfg = {"source": source, "boards_root": str(boards_root), "out": str(out), "pin": pin, "cmd": cmd,
-           "placer_cap_s": placer_cap_s, "placer_tree": None}
+           "placer_cap_s": placer_cap_s, "placer_tree": None, "w1": bool(man.get("w1"))}
     if cpus:
         os.sched_setaffinity(0, set(cpus) & os.sched_getaffinity(0) or os.sched_getaffinity(0))
     if todo and source == "placer" and place_fn is None:

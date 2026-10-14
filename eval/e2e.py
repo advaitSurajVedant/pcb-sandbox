@@ -31,11 +31,13 @@ import time
 from pathlib import Path
 
 from . import drc, e2e_kinds, metrics, placement
+from .widths import NECKS_SUFFIX
 
 ROOT = Path(__file__).resolve().parent.parent
 TREES = ROOT / "runs" / "eval" / "_trees"
 SCORER = "p1"
 PROJECT_EXTS = (".kicad_pro", ".kicad_dru")
+CARRY_EXTS = PROJECT_EXTS + (NECKS_SUFFIX,)  # e8: the neck file (eval.widths.neck_exempt) travels with the board
 BASE_PATHS = ("eval", "tools", "pyproject.toml", "uv.lock")
 # The pinned inner router: its default is here and nowhere else. fr-keepout v21 (f5d8428) is the line's frozen
 # version and the pin of eval/suites/place-v1.json (eval/tests/test_place_v1.py keeps the two equal). eval_commit is
@@ -178,7 +180,7 @@ def copy_board(src: Path, dst: Path) -> Path:
     """The board and the project files next to it."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src, dst)
-    for ext in PROJECT_EXTS:
+    for ext in CARRY_EXTS:
         if src.with_suffix(ext).exists():
             shutil.copyfile(src.with_suffix(ext), dst.with_suffix(ext))
     return dst
@@ -233,6 +235,11 @@ def score(input_board, fixed, placed_board, workdir, pin: dict | None = None, ro
         row["tiers"] = void_tiers(["P0", "T0"], 0.0)
         return row
     assert placed is not None
+    necks, beside = Path(input_board).with_suffix(NECKS_SUFFIX).resolve(), placed.with_suffix(NECKS_SUFFIX)
+    if necks.is_file() and necks != beside.resolve():  # e8: the input's neck file beside the board tiers()
+        shutil.copyfile(necks, beside)                   # scores, over any a placer wrote
+    elif not necks.is_file():
+        beside.unlink(missing_ok=True)  # a suite without neck files: never a placer's own
     r = (route_fn or route)(placed, work, pin)
     routed = r.get("routed")
     row["router"] = {k: (str(v) if isinstance(v, Path) else v) for k, v in r.items()}
@@ -241,7 +248,7 @@ def score(input_board, fixed, placed_board, workdir, pin: dict | None = None, ro
         row["tiers"] = void_tiers(["error", "T0"], None, r.get("wall_s"), why)
         return row
     routed = Path(routed)
-    for ext in PROJECT_EXTS:
+    for ext in CARRY_EXTS:
         if placed.with_suffix(ext).exists() and not routed.with_suffix(ext).exists():
             shutil.copyfile(placed.with_suffix(ext), routed.with_suffix(ext))
     t = metrics.tiers(placed, routed, runtime_s=r.get("wall_s"))
