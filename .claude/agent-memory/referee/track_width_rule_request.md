@@ -11,6 +11,15 @@ comms/rfc/2026-10-13-track-width-rule.md (pcb-r4xs) and ACCEPTED the same day (c
 suite board's rule file; hidden boards: yes, each comes with the designer's board. LETTER 1 came twice (1B, then 1A):
 the lead takes 1A without an answer. Evaluator e7 and today's suites stay in force until the release is recorded.
 
+**STATE 2026-10-14 13:45 (S5 COMPLETE, MOVE TAKEN BACK; note s5m/note-s5m.md, handoff 2026-10-14-pcb-n0h7-s5m.md):**
+s5c/rename.py: renamed call 0 width / 0 neck on 222 (10 s). The 658 = the scorer's reading of designer files with
+UNQUOTED net names (geom.netmap quoted only -> "<netcode N>" -> Default's width); not the rule files. s5m/move.py
+move|check: 346 files 1,972,363 B, controls = S5's (17 s); then eval/tests/test_p1_release.py (pins EVERY working-tree
+eval/ file by blob id, EXEMPT :35) went red -> rm -r eval/suites/w1. NEXT = the lead's ruling on admitting w1 in that
+test, then move + check again (move s5m/suites aside first). LESSON: any new file under eval/ (even untracked) trips
+test_p1_release; check its EXEMPT sets before a move. `cd` inside a compound command trips rg's deny-rule check: use
+absolute paths; `for f in ...; $f` is refused (simple_expansion).
+
 **STATE 2026-10-14 13:20 (S5 PARTIAL; note on pcb-n0h7 = s5/note-s5.md, handoff 2026-10-14-pcb-n0h7-s5.md):**
 s5/build.py (build | kicad | summary) built 222 folders in s5/suites/<w1>/ in 4 s, KiCad step 6 s (12 workers): (a)
 7455/7455, (b) DSN 0 bad, (d) 735/735, (e) 120/102 all clean; (c) pad-join 0 on 222, scorer call 0 on 105 strict
