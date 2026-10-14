@@ -48,3 +48,6 @@ A release built on the wrong letter can cost the routing bill twice (about 25 ho
   in the repository root (.bashrc, .gitconfig, .claude/commands): not mine, leave them and say so in the handoff.
 
 Related: [[plan-human-answer-exposes-wrong-premise-in-my-question]], [[review-release-request]].
+
+## Index line as it stood until 2026-10-14 (moved from MEMORY.md)
+- [PLAN when the human answers arrive with one letter twice (1B, then 1A) and the acceptance closed beads](plan_human_answers_arrive_one_letter_twice_and_acceptance_side_effects.md) — 2nd use: a third value stamped before my re-ask; newest word taken, default withdrawn openly

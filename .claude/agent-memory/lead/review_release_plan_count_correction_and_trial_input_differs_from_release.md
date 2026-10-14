@@ -32,3 +32,6 @@ fall under its threshold (.945 to .887). The fix's trial would otherwise have be
   first N chars; or chosen lines in full) + one apply.py with startswith asserts did STATUS, ledger and record in one
   run; superseded Risks lines go verbatim into the record to stay under 60 lines. About $2.4 of 4.
 - Related: [[review-frozen-tools-points-to-overrule]], [[review-release-request]].
+
+## Index line as it stood until 2026-10-14 (moved from MEMORY.md)
+- [REVIEW of a release plan (corrected count, points P1..P8) beside a class table whose trial input differs from the release's](review_release_plan_count_correction_and_trial_input_differs_from_release.md)

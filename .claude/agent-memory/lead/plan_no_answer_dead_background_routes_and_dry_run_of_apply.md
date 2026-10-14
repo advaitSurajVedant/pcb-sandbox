@@ -16,3 +16,6 @@ PLAN c20261013-161258 (pcb-rk3p step 2, pcb-n0h7 step 3). Nothing scored, no ans
 - A reply of mine under a human answer went stale when the question changed (it still named the withdrawn default): correct the reply in place with "CORRECTED <time>" and archive the old line verbatim.
 - Write before the data how each word reads for the next ruling (FIXED-COSTS = the pin with thin pieces deleted closes more than the fix version: speaks for the pin).
 - Bash refuses a compound with `git apply --check X; echo rc=$?`; run `git apply --check X && echo APPLIES` as its own call.
+
+## Index line as it stood until 2026-10-14 (moved from MEMORY.md)
+- [PLAN, no answer: a trial's background routes died with the step; Referee step while a patch waits for the yes](plan_no_answer_dead_background_routes_and_dry_run_of_apply.md) — foreground by stored seconds + stop rule; dry run of the apply, never a conditional apply

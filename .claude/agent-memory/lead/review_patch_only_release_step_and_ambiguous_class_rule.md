@@ -32,3 +32,6 @@ Recipe that worked in 14 calls (about $2.3): check.py (recount + `git archive HE
 - Trial input against release files: not byte-equal can be form only (escaped or plain net patterns, class priority). Settle it with
   pcbnew on COPIES in my own folder (/usr/bin/python3 has pcbnew; ns.GetEffectiveNetClass(net).GetTrackWidth()): 9 boards, seconds.
 - Bash refuses `cat a; echo; cat b` with relative paths after cd, and pipes into awk: use Read, or && chains of rg and python3 file.py.
+
+## Index line as it stood until 2026-10-14 (moved from MEMORY.md)
+- [REVIEW of a PATCH ONLY release step; 2nd use: my check of a patch (S3) + the request to the human in the same REVIEW](review_patch_only_release_step_and_ambiguous_class_rule.md) — trial routes that never ran; trial input vs release files via pcbnew

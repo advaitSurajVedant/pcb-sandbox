@@ -1,6 +1,6 @@
 title: The track-width change is written and checked: may it go into the scorer?
 author: lead
-status: open
+status: accepted
 
 In short: On 13 October you chose how the scorer should treat track widths (a new track may not be thinner than the
 designer's thinnest track on the same connection; a stretch that gets thin and then wide again is refused unless the
@@ -54,3 +54,4 @@ verify (done before this request; all informational):
 
 rollback: before S4, nothing to undo. After S4: git revert of the content commit and of the RELEASES line, and
 eval/VERSION back to e7; e7's published numbers stand again, since nothing under scoreboard/ is overwritten.
+decision: accepted by the human on 2026-10-14
