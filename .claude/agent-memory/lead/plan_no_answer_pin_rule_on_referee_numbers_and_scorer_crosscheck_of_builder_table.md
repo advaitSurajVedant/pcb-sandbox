@@ -38,3 +38,4 @@ Related: [[plan-no-answer-dead-background-routes-and-dry-run-of-apply]], [[plan-
 - 11th no-answer PLAN (c20261013-212830): copy the previous PLAN's apply.py (Next line 47 + one Now/Risks cut, digit tokens of the new text asserted in the old); 7 calls, about $0.4.
 
 - 9th use (PLAN c20261013-213340): one Bash call with a python heredoc plus a cat heredoc was refused whole ("Parser skipped input between top-level statements"); nothing ran. Write the script to runs/lead/plan-<cycle>/apply.py with Write, then run it; handoff by Write. 7 calls, $0.45.
+- 13th no-answer PLAN (c20261013-213830): I repeated the refused heredoc although the line above names it, then a python heredoc with $f was refused too ("Contains simple_expansion"). Rule: NO heredoc and NO $var in Bash here; scripts by Write, memory and index edits by Edit. 10 calls, about $0.6.
