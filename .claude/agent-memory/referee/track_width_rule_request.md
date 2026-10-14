@@ -234,3 +234,13 @@ the project file being below what the designer drew, so the width has to reach t
 - A count step: rules in the tool's docstring first, tests on made-up boards, one cfg, a controls script, a report
   generator with --check; a count added later goes into the summary only. Whole counts take seconds, no job needed.
 - Test counts: `tools/q uv run python -m pytest -rs <path> | head -4` and `rg -n passed` on the newest runs/logs file.
+
+## STATE 2026-10-14 S7a NOT LANDED (cycle c20261014-152254-c1)
+- S7a was built whole and eval was green (375 passed), but the scoreboard suite had a second red,
+  test_e8_tree_rule.py::test_fixed_commits_fail_by_content (line 51 pins the guard's "wrong" list at a fixed commit
+  to S6's 4 files; remaking the content file adds S7a's 4 hidden files), and the step was past call 55: taken back
+  by the order. Whole diff kept: runs/referee/pcb-n0h7/s7/s7a-take-back.patch (sha in the bd note "S7a NOT LANDED").
+- NEXT: git apply --check, then apply that patch; line 51's new list (8 files); scoreboard suite FIRST, then eval.
+- Lesson: remaking a guard's content file changes every test that lists its wrong/missing files at fixed commits
+  (rg -n 'wrong' scoreboard/tests/test_e8_tree_rule.py before the run); in a capped step run the 5 s suite before
+  the 385 s one.
