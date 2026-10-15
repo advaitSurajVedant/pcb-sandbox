@@ -12,4 +12,7 @@ park condition plus reopen condition for the new window.
 **Why:** program.md allows note-or-park; parking a fresh human-approved line before its first version wastes it,
 but an open-ended window would never end.
 **How to apply:** table cell "PLATEAU at 6 of 6 ... new window 0 of 6 from the next step"; History line; note ≤ 5 lines.
+2nd use (placement side line, REVIEW c20261015-040054): same note-not-park; the targets had been picked "nearly
+clean" from one-off routes and one 300 s route flips by one open, so the note makes the next block read targets from
+the Referee's newest rows or route them twice a side first; the share (2 in 8) lets the active line's window go first.
 Related: [[plan_rescope_method_to_routable_form_and_routes_outlast_steps]].
