@@ -252,7 +252,8 @@ def _real_w1_input(d: Path) -> Path:
 
 # e9 (pcb-mrxc step 2a): the rule-set keys follow the two form keys in both readers
 E9_KEYS = ("rule_set", "counted_types", "left_out", "designer_capped", "teardrops", "required_joins", "layout",
-           "zone_refill")  # 2b-0a: the zone refill record
+           "zone_refill",  # 2b-0a: the zone refill record
+           "cap_rerun", "cap_unknown", "cap_counted")  # R9-R11: a type at KiCad's report limit
 
 
 def test_both_readers_keep_the_two_form_keys_then_the_e9_keys_and_nothing_else_new():

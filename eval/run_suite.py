@@ -43,7 +43,8 @@ DETAIL_KEYS = ("required", "unconnected_legal", "error_types", "shorts", "delete
                "prune_rounds", "capped_types", "copy_similarity", "integrity", "error", "kicad_version",
                "wirelength_mm", "hpwl_mm", "own_checks", "neck_check", "track_width_limit",
                "rule_set", "counted_types", "left_out", "designer_capped", "teardrops",
-               "required_joins", "layout", "zone_refill")  # e9
+               "required_joins", "layout", "zone_refill",
+               "cap_rerun", "cap_unknown", "cap_counted")  # e9 (R9-R11: KiCad report limits)
 
 
 def hardware() -> str:
