@@ -1,0 +1,23 @@
+{
+  "run_id": "2026-10-15-builder-placement-v10-step1",
+  "role": "builder",
+  "task": "pcb-mufj",
+  "hypothesis": "placement-v4's three stored place-v2 routes, re-scored under e9, show one failure class that is the largest non-clean class",
+  "commit": "working tree on a58b2a72 (scripts/pv4_rescore.py, scripts/pv4_table.py)",
+  "config": {"scorer": "e9 committed", "stored": "runs/eval/placement-v4-place-v2-e7-r1..r3", "boards": 35, "runs": 3, "cpus": "0-7,16-23"},
+  "dataset": "place-v2-rs (35 boards x 3 runs)",
+  "seeds": [],
+  "budget": {"wall_s": 540, "gpu_h": 0},
+  "used": {"wall_s": 540, "gpu_h": 0},
+  "outputs": ["runs/builder/placement-v10/step1/rows.jsonl", "runs/builder/placement-v10/step1/table.json"],
+  "informational_metrics": {
+    "rows": "105 of 105; P0 ok in all; 18 rows clean of 105",
+    "CLEAN-3": "small 4, medium 1, large 1",
+    "MIXED": "small 8, medium 13, large 3 (cluster, 24 boards)",
+    "OPEN-ONLY": "small 0, medium 4, large 1",
+    "targets": "none (no board at <=3 opens/errors in the cluster class)",
+    "clean_set": "kitspace_Potentiometer_mount_16LED, S4A-Mini-board, ESP07-Breakout, phone_rtty_interface, Prototyping_Workshop"
+  },
+  "status": "done",
+  "note": "Informational. Largest non-clean class is MIXED; it needs a sub-split by error type before a placement change can be aimed."
+}
