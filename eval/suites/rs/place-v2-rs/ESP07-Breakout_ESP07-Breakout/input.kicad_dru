@@ -1,0 +1,3 @@
+(version 1)
+# e9 rule set (eval/rulesets.py): class widths, then part exceptions (a later rule wins)
+(rule "e9 width 0.3mm (Default)" (condition "A.NetName == '+3V3' || A.NetName == '+5V' || A.NetName == '/ADC' || A.NetName == '/AIN' || A.NetName == '/CH_PD' || A.NetName == '/DTR' || A.NetName == '/GPIO0' || A.NetName == '/GPIO15' || A.NetName == '/GPIO2' || A.NetName == '/GPIO5' || A.NetName == '/RST' || A.NetName == '/RX' || A.NetName == '/RXF' || A.NetName == '/TX' || A.NetName == '/TXF' || A.NetName == 'Net-(D4-Pad2)' || A.NetName == 'Net-(P1-Pad6)' || A.NetName == 'Net-(P1-Pad7)' || A.NetName == 'Net-(P1-Pad8)' || A.NetName == 'Net-(P1-Pad9)' || A.NetName == 'Net-(U3-Pad2)'") (constraint track_width (min 0.3mm)))

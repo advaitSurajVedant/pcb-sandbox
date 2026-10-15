@@ -138,6 +138,8 @@ def one_board(bid: str, cfg: dict, score_fn=None, place_fn=None) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     if cfg.get("w1") and not (src / "input.necks.json").is_file():  # never scored with the neck check off
         raise ValueError(f"{bid}: a w1 board without its neck file")
+    if cfg.get("rs") and not (src / "input.designer.json").is_file():  # e9: never scored without its designer list
+        raise ValueError(f"{bid}: a rule-set board without its designer list")
     row: dict = {"board": bid, "source": cfg["source"], "placer": None}
     void = None
     if cfg["source"] == "reference":
@@ -147,7 +149,7 @@ def one_board(bid: str, cfg: dict, score_fn=None, place_fn=None) -> dict:
         tree_dir = Path(cfg["placer_tree"]) if cfg["placer_tree"] else None
         pl = (place_fn or (grid_place if grid else place))(src, work, tree_dir, cfg["cmd"], cfg["placer_cap_s"])
         placed = pl["placed"]
-        if cfg.get("w1") and placed:  # e8, w1 suites only: the designer's rule files win over a placer's (R16)
+        if (cfg.get("w1") or cfg.get("rs")) and placed:  # e8 w1 and e9 rs suites: the input's rule files win (R16)
             e2e.input_rules(src / "input.kicad_pcb", Path(placed))
         row["placer"] = {"status": pl["status"], "wall_s": pl["wall_s"]}
         void = None if placed else f"{'grid packing' if grid else 'placer'} {pl['status']}"
@@ -186,7 +188,11 @@ def run(run_id: str, source: str, manifest=MANIFEST, boards_root=BOARDS, commit:
         cmd: list[str] | None = None, placer_cap_s: float = PLACER_CAP_S, pin: dict | None = None, boards=None,
         jobs: int = 1, cpus: list[int] | None = None, out_root=None, score_fn=None, place_fn=None, w1_root=None) -> dict:
     man = json.loads(Path(manifest).read_text())
-    if "successor_of" in man:  # a w1 suite (e8, rule 4C): old boards + w1 rule and neck files, built under runs/
+    if man.get("form") == "rs":  # e9: old boards + each board's rule set and designer list, built under runs/
+        from . import rs_cases
+
+        man, boards_root = rs_cases.place_view(manifest, boards_root, w1_root)
+    elif "successor_of" in man:  # a w1 suite (e8, rule 4C): old boards + w1 rule and neck files, built under runs/
         from . import w1_cases
 
         man, boards_root = w1_cases.place_view(manifest, boards_root, w1_root)
@@ -224,7 +230,7 @@ def run(run_id: str, source: str, manifest=MANIFEST, boards_root=BOARDS, commit:
     done = {r["board"] for r in read_rows(rows_p)}
     todo = [b for b in ids if b not in done]
     cfg = {"source": source, "boards_root": str(boards_root), "out": str(out), "pin": pin, "cmd": cmd,
-           "placer_cap_s": placer_cap_s, "placer_tree": None, "w1": bool(man.get("w1"))}
+           "placer_cap_s": placer_cap_s, "placer_tree": None, "w1": bool(man.get("w1")), "rs": bool(man.get("rs"))}
     if cpus:
         os.sched_setaffinity(0, set(cpus) & os.sched_getaffinity(0) or os.sched_getaffinity(0))
     if todo and source == "placer" and place_fn is None:

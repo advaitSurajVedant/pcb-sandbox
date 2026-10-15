@@ -1,0 +1,3 @@
+(version 1)
+# e9 rule set (eval/rulesets.py): class widths, then part exceptions (a later rule wins)
+(rule "e9 width 0.25mm (Default)" (condition "A.NetName == 'Earth' || A.NetName == 'Net-(C1-Pad1)' || A.NetName == 'Net-(C1-Pad2)' || A.NetName == 'Net-(C2-Pad2)' || A.NetName == 'Net-(C3-Pad1)' || A.NetName == 'Net-(C3-Pad2)' || A.NetName == 'Net-(Q1-Pad3)' || A.NetName == 'Net-(Q2-Pad2)' || A.NetName == 'Net-(R1-Pad2)'") (constraint track_width (min 0.25mm)))

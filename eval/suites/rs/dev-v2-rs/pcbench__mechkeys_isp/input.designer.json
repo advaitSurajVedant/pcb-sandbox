@@ -1,0 +1,163 @@
+{
+ "kicad_version": "9.0.8",
+ "errors": [
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000585ad799",
+    "00000000-0000-0000-0000-0000585ad79f"
+   ],
+   "desc": [
+    "Footprint R2",
+    "Footprint R3"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "01bcc5fc-473e-423d-bed4-d51e6bb84b22"
+   ],
+   "desc": [
+    "PTH pad GND [GND] of REF**_4"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "030a66fb-25bc-4b9f-b803-77d73a04b198"
+   ],
+   "desc": [
+    "PTH pad GND [GND] of REF**"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "66c3c63f-8e40-4e93-bc2d-9f568c00309d"
+   ],
+   "desc": [
+    "PTH pad GND [GND] of REF**_3"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "682fc7ca-8473-40d1-880d-4f26b1438759"
+   ],
+   "desc": [
+    "PTH pad GND [GND] of REF**_2"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "91379300-1c7c-4c9a-8109-eafd8c1fa63c"
+   ],
+   "desc": [
+    "PTH pad GND [GND] of REF**_6"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "a0daf46d-196b-49c9-a080-f69453bb5a31"
+   ],
+   "desc": [
+    "PTH pad GND [GND] of REF**_5"
+   ]
+  }
+ ],
+ "by_type": {
+  "courtyards_overlap": 1,
+  "drill_out_of_range": 6
+ },
+ "capped_types": [],
+ "owner": {
+  "00000000-0000-0000-0000-0000585ad799": "00000000-0000-0000-0000-0000585ad799",
+  "00000000-0000-0000-0000-0000585ad79f": "00000000-0000-0000-0000-0000585ad79f",
+  "01bcc5fc-473e-423d-bed4-d51e6bb84b22": "00000000-0000-0000-0000-0000585adee5",
+  "030a66fb-25bc-4b9f-b803-77d73a04b198": "00000000-0000-0000-0000-0000585aded9",
+  "66c3c63f-8e40-4e93-bc2d-9f568c00309d": "00000000-0000-0000-0000-0000585adee1",
+  "682fc7ca-8473-40d1-880d-4f26b1438759": "00000000-0000-0000-0000-0000585aded8",
+  "91379300-1c7c-4c9a-8109-eafd8c1fa63c": "00000000-0000-0000-0000-0000586d9c9c",
+  "a0daf46d-196b-49c9-a080-f69453bb5a31": "00000000-0000-0000-0000-0000586d9c7c"
+ },
+ "at": {
+  "00000000-0000-0000-0000-0000585ad799": [
+   [
+    86.755,
+    51.21,
+    180.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000585ad79f": [
+   [
+    86.755,
+    49.71,
+    180.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000585aded8": [
+   [
+    74.295,
+    43.18,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000585aded9": [
+   [
+    74.295,
+    58.42,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000585adee1": [
+   [
+    107.315,
+    43.18,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000585adee5": [
+   [
+    85.725,
+    58.42,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000586d9c7c": [
+   [
+    85.725,
+    43.18,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000586d9c9c": [
+   [
+    96.52,
+    52.705,
+    0.0,
+    "F.Cu"
+   ]
+  ]
+ },
+ "reference_sha256": "d6cc887bea8ca6fecdd2e6b6221ececccb4ab2be75bb7a4730d56596510efed4",
+ "rules_files": {
+  ".kicad_pro": "6fdb356b56f38f485a08119b3f0c185c827d18adf0e83a8987de8d9b77ebbec4",
+  ".kicad_dru": "fdb99f5b3e9c09a5f60ce10f67051610eb0dc2c55f46e7803d96b0b8395367e6"
+ }
+}

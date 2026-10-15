@@ -41,7 +41,8 @@ PROJECT_EXTS = (".kicad_pro", ".kicad_dru")
 SUITE_ROLES = {"dev": "guard"}
 DETAIL_KEYS = ("required", "unconnected_legal", "error_types", "shorts", "deleted_copper", "stripped_zone_fills",
                "prune_rounds", "capped_types", "copy_similarity", "integrity", "error", "kicad_version",
-               "wirelength_mm", "hpwl_mm", "own_checks", "neck_check", "track_width_limit")
+               "wirelength_mm", "hpwl_mm", "own_checks", "neck_check", "track_width_limit",
+               "rule_set", "counted_types", "left_out", "designer_capped", "teardrops")  # e9
 
 
 def hardware() -> str:
@@ -69,7 +70,7 @@ def eval_commit() -> str:
 
 def error_row(reason: str, runtime_s=None) -> dict:
     return {"evaluator": metrics.EVALUATOR, "T0_integrity_ok": False, "T1_shorts": None,
-            "T2_legal_completion": None, "T3_drc_errors": None, "T4_constraint_violations": None,
+            "T2_legal_completion": None, "T3_drc_errors": None, "T3_all": None, "T4_constraint_violations": None,
             "T5_wl_ratio": None, "T5_vias": None, "T5_runtime_s": runtime_s, "clean_pass": False,
             "flags": ["error"], "detail": {"error": reason}}
 
@@ -99,6 +100,8 @@ def run_one(spec: dict, case: dict, seed: int, budget_s: float, root: Path) -> d
         from eval import w1_cases
 
         raise w1_cases.W1Error(f"{case['id']}: a w1 board without its neck file (never scored with the neck check off)")
+    if case.get("rs") and not src.with_suffix(metrics.DESIGNER_SUFFIX).is_file():  # e9: tiers() reads it beside src
+        raise RuntimeError(f"{case['id']}: a rule-set board without its designer list")
     inp = d / "input.kicad_pcb"
     shutil.copyfile(src, inp)
     for ext in (*PROJECT_EXTS, NECKS_SUFFIX):  # e8: the neck file travels with the board
@@ -127,13 +130,14 @@ def run_one(spec: dict, case: dict, seed: int, budget_s: float, root: Path) -> d
 
 
 def run(spec: dict, suite: str, boards=None, skip_gate: bool = False, out_root=None, suite_root=None) -> dict:
-    from eval import w1_cases
+    from eval import rs_cases, w1_cases
 
-    suite = w1_cases.resolve(suite)
+    suite = rs_cases.resolve(w1_cases.resolve(suite))
     manifest = build.load(suite)
-    w1 = w1_cases.is_w1(manifest)
-    if w1:  # a w1 suite (e8, rule 4C): the budget is the old manifest's, whose sha256 w1_cases.load checks
-        manifest = {**manifest, "budget": w1_cases.load(build.manifest_path(suite))[1]["budget"]}
+    rs = rs_cases.is_rs(manifest)  # e9: a rule-set suite (old case + rule set + designer list)
+    w1 = w1_cases.is_w1(manifest) and not rs
+    if rs or w1:  # the budget is the old manifest's, whose sha256 load() checks
+        manifest = {**manifest, "budget": (rs_cases if rs else w1_cases).load(build.manifest_path(suite))[1]["budget"]}
     meta = {"candidate": spec["id"], "spec": spec, "suite": manifest["suite"], "suite_version": manifest.get("version"),
             "suite_role": SUITE_ROLES.get(manifest["suite"], manifest.get("role", manifest["suite"])),
             "suite_sha256": build.sha256(build.manifest_path(suite)),
@@ -148,7 +152,8 @@ def run(spec: dict, suite: str, boards=None, skip_gate: bool = False, out_root=N
             raise RuntimeError(f"canary gate failed: {meta['canary_gate']}")
     else:
         meta["canary_gate"] = "skipped (not a countable result)"
-    cases = (w1_cases.cases(build.manifest_path(suite), suite_root) if w1  # old case + w1 files, under runs/
+    cases = (rs_cases.cases(build.manifest_path(suite), suite_root) if rs  # old case + rule set, under runs/
+             else w1_cases.cases(build.manifest_path(suite), suite_root) if w1  # old case + w1 files, under runs/
              else build.materialize(suite, suite_root))
     if boards:
         cases = [c for c in cases if c["id"] in boards]

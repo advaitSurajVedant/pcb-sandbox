@@ -37,7 +37,8 @@ ROOT = Path(__file__).resolve().parent.parent
 TREES = ROOT / "runs" / "eval" / "_trees"
 SCORER = "p1"
 PROJECT_EXTS = (".kicad_pro", ".kicad_dru")
-CARRY_EXTS = PROJECT_EXTS + (NECKS_SUFFIX,)  # e8: the neck file (eval.widths.neck_exempt) travels with the board
+# e8: the neck file (eval.widths.neck_exempt) travels with the board; e9: so does the designer list
+CARRY_EXTS = PROJECT_EXTS + (NECKS_SUFFIX, metrics.DESIGNER_SUFFIX)
 BASE_PATHS = ("eval", "tools", "pyproject.toml", "uv.lock")
 # The pinned inner router: its default is here and nowhere else. fr-keepout v21 (f5d8428) is the line's frozen
 # version and the pin of eval/suites/place-v1.json (eval/tests/test_place_v1.py keeps the two equal). eval_commit is
@@ -49,7 +50,8 @@ INNER_ROUTER = {
 }
 PIN_KEYS = ("name", "commit", "eval_commit", "budget_s", "seed", "command")
 DETAIL_KEYS = ("required", "unconnected_legal", "error_types", "shorts", "deleted_copper", "stripped_zone_fills",
-               "capped_types", "wirelength_mm", "hpwl_mm", "integrity", "error", "neck_check", "track_width_limit")
+               "capped_types", "wirelength_mm", "hpwl_mm", "integrity", "error", "neck_check", "track_width_limit",
+               "rule_set", "counted_types", "left_out", "designer_capped", "teardrops")  # e9
 _WARM_LOCK = threading.Lock()
 
 
@@ -187,8 +189,9 @@ def copy_board(src: Path, dst: Path) -> Path:
 
 
 def input_rules(input_board, placed: Path) -> None:
-    """e8, w1 boards only (R16 of REVIEW c20261014-141430): the INPUT's rule files beside the placed board, over
-    any a placer wrote, so a placer never sets its own width limit; a placed .kicad_dru goes when the input has none."""
+    """e8, w1 boards only (R16 of REVIEW c20261014-141430), and e9 rule-set boards: the INPUT's rule files beside the
+    placed board, over any a placer wrote, so a placer never sets its own width limit or rule set; a placed
+    .kicad_dru goes when the input has none."""
     inp, placed = Path(input_board).resolve(), Path(placed)
     for ext in PROJECT_EXTS:
         src, dst = inp.with_suffix(ext), placed.with_suffix(ext)
@@ -217,7 +220,8 @@ def route(placed: Path, work: Path, pin: dict) -> dict:
 
 def void_tiers(flags: list[str], t2: float | None, runtime_s=None, error: str | None = None) -> dict:
     return {"evaluator": metrics.EVALUATOR, "T0_integrity_ok": False, "T1_shorts": None, "T2_legal_completion": t2,
-            "T3_drc_errors": None, "T4_constraint_violations": None, "T5_length_mm": None, "T5_wl_ratio": None,
+            "T3_drc_errors": None, "T3_all": None, "T4_constraint_violations": None, "T5_length_mm": None,
+            "T5_wl_ratio": None,
             "T5_vias": None, "T5_runtime_s": runtime_s, "clean_pass": False, "flags": flags,
             "detail": {"error": error} if error else {}}
 
@@ -248,13 +252,16 @@ def score(input_board, fixed, placed_board, workdir, pin: dict | None = None, ro
         row["tiers"] = void_tiers(["P0", "T0"], 0.0)
         return row
     assert placed is not None
-    necks, beside = Path(input_board).with_suffix(NECKS_SUFFIX).resolve(), placed.with_suffix(NECKS_SUFFIX)
-    if necks.is_file():  # e8, a w1 board: the input's neck file and rule files beside the board tiers() scores,
-        input_rules(input_board, placed)  # over any a placer wrote
-        if necks != beside.resolve():
-            shutil.copyfile(necks, beside)
-    else:
-        beside.unlink(missing_ok=True)  # a suite without neck files: never a placer's own
+    for suffix in (NECKS_SUFFIX, metrics.DESIGNER_SUFFIX):
+        # e8, a w1 board: the input's neck file and rule files beside the board tiers() scores, over any a placer
+        # wrote; e9, a rule-set board: the same with its rule set and designer list
+        own, beside = Path(input_board).with_suffix(suffix).resolve(), placed.with_suffix(suffix)
+        if own.is_file():
+            input_rules(input_board, placed)
+            if own != beside.resolve():
+                shutil.copyfile(own, beside)
+        else:
+            beside.unlink(missing_ok=True)  # a suite without these files: never a placer's own
     r = (route_fn or route)(placed, work, pin)
     routed = r.get("routed")
     row["router"] = {k: (str(v) if isinstance(v, Path) else v) for k, v in r.items()}
@@ -323,6 +330,7 @@ def brief(row: dict) -> dict:
     return {"P0_ok": row["P0_ok"], "P0_reasons": row["P0_reasons"][:5], "router": (row["router"] or {}).get("status"),
             "pad_conflicts": row.get("pad_conflicts"), "t1_kinds": row.get("t1_kinds"), "t3_kinds": row.get("t3_kinds"),
             "T0": t["T0_integrity_ok"], "T1": t["T1_shorts"], "T2": t["T2_legal_completion"], "T3": t["T3_drc_errors"],
+            "T3_all": t.get("T3_all"),
             "T4": t["T4_constraint_violations"], "T5_length_mm": t["T5_length_mm"], "T5_vias": t["T5_vias"],
             "T5_runtime_s": t["T5_runtime_s"], "clean": bool(row["P0_ok"] and t["clean_pass"]), "flags": t["flags"]}
 
