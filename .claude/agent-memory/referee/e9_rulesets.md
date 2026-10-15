@@ -74,8 +74,13 @@ unchanged; refrozen via s2bi/freeze_r6.py (backup s2bi/bak/rs; 25 boards' dru/ru
 rerun = s2bi/control4.py. Clean per band unchanged (10/0/0). LESSON: a part rule `A.intersectsCourtyard(ref)` matches
 ZONES and long tracks crossing the courtyard → the loosened clearance spreads board-wide (zone fill at 0.10: mask
 bridges +140 on 3 zoned boards, clearance errors move elsewhere). Diff counted types per board after ANY rule edit.
-NEXT: keep zones out of the part rules (A.Type != 'Zone' ...), KiCad check on the 5 moved boards, refreeze, rerun;
-stm32f407riser's one 2-net required group; capped lists; then 2b-ii (pins, tests, name request).
+2b-i R8 DONE 10-15 (c20261015-005223, ~58 calls; handoff 2026-10-15-pcb-mrxc-step2bi-r8.md): part clearance =
+rulesets.part_clearance_condition (pads of the part, never a zone; KiCad 9 reads 'Zone'); probe s2bi/r8_probe.py;
+refreeze s2bi/freeze_r8.py (bak8); control5.py + r6_r8.py + r8_accept.py: all R8 checks met. stm32 "2-net group" =
+lookup ignoring pad position (repeated pad numbers); 0 on 91 by connectivity.matcher. KiCad 9 can't test "spot inside
+a courtyard", only "item touches it" -> inside-courtyard track-to-track loosening can't be written without the leak.
+Bash: sed with -e chains and `for` loops get refused here; use cp + Edit, rg -c over explicit paths.
+NEXT: the 3 capped lists (lead: complete or accept detail.designer_capped flag), then 2b-ii (pins, tests, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
 table), h325 step 2 (T2 over them, 4 layout numbers, DETAIL_KEYS), then 2b: capped lists or flagged rows,
 canaries (designer-only overlap clean; track near pad not clean; placed-part overlap fails P0; designer-open
