@@ -20,7 +20,9 @@ verified_by: [c20261010-025421]
   Where it is, for the expected exit time (names and times only): `find "<run dir>/<suite>" -mindepth 1 -maxdepth 1
   -type d -printf '%T+ %f\n' | sort | tail -3`. dev-v2 runs first (about 73 min), then dev: its 90 synthetic boards
   (about 6.5 s each), then its 7 real boards (minutes each). While the job runs, the run dir is in its worktree,
-  runs/wt/<job name>/runs/eval/<run id>/<suite> (runs/eval/ gets the copy only at the job's end).
+  runs/wt/<job name>/runs/eval/<run id>/<suite> (runs/eval/ gets the copy only at the job's end). e9 place jobs
+  (eval/jobs/place_release.py) use no worktree: they write runs/eval/<run id>/<suite>/rows.jsonl live, so
+  `wc -l` that file (place-v2 done = 35); the run id is the first argument in `tools/gpu-run --status`'s cmd line.
 - [review-nothing-scored-4] (+5/-0) Builder step: `git show --stat <its commit>`, then its claims from the files, one
   call each: `diff -rq <old dir> <new dir> | rg -c "placed.kicad_pcb differ"` (drc.json always differs, so count the
   board file only); `jq -s` counts over p0, eval_p0 and pad_check jsonl; routing beside the job = `find <dirs> -name

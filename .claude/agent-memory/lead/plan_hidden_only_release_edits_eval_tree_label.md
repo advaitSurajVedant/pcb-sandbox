@@ -19,3 +19,6 @@ committed tree), (2) acceptance: a suite run from a post-release commit still pu
 report. Also fix the promotion rule before the run when the human's tool decides on a different measure than
 program.md (here: tool yes AND hidden clean count not below the champion's). See [[plan-preapproved-release-still-needs-version-bump]]
 (h-releases don't bump eval/VERSION; e-releases do).
+REVIEW c20261015-162940: eval/tests/test_p1_release.py pins every eval/ file's blob, so an h-release also changes its
+pins for the edited files; ruled acceptable if that file's diff is exactly those pin lines and the hidden-only list
+names it too (ruling in the bead, not only the review).
