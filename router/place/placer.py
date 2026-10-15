@@ -94,10 +94,26 @@ def _cells(box, ox, oy, g, H, W):
     return max(i0, 0), max(j0, 0), min(i1, W), min(j1, H)
 
 
+SHARE_MIN = 3  # pcb-0lqp: part pairs sharing this many required connections count as strongly tied
+
+
+def share_from_required(path) -> dict:
+    """{uuid: {uuid: n}} from an input.required.json: n = number of groups with pads of both parts."""
+    out = defaultdict(lambda: defaultdict(int))
+    for g in json.load(open(path))["groups"]:
+        us = sorted({k.split("|")[0] for k in g})
+        for a in us:
+            for b in us:
+                if a != b:
+                    out[a][b] += 1
+    return out
+
+
 class Problem:
     def __init__(self, dump: dict, channel: float = 0.0, ic_extra: float = 0.0, edge_band: float = 0.0,
-                 pair_w: float = 1.0, anchor_w: float = 1e-3, edge_clr: float = 0.0):
-        """channel: 0 = v2 margins (0.05 mm); 1 = full routing channels; between = scaled (the retry ladder in place())."""
+                 pair_w: float = 1.0, anchor_w: float = 1e-3, edge_clr: float = 0.0, share=None, share_w: float = 1.0):
+        """share ({uuid: {uuid: n}}, pcb-0lqp): required connections two parts share; share_w != 1 weights the nets of
+        part pairs sharing >= SHARE_MIN. channel: 0 = v2 margins (0.05 mm); 1 = full routing channels; between = scaled (the retry ladder in place())."""
         if not dump["area"]:
             raise NoRoom("no board area (outline not closed)")
         self.dump = dump
@@ -143,6 +159,17 @@ class Problem:
                 self.wt.append({n: pair_w for n, _, _ in p["var"][0]["pads"] if n in ic_nets})
             else:
                 self.wt.append(None)
+        if share and share_w != 1.0:
+            pads_of = {p["uuid"]: set(n for n, _, _ in (p["var"][0]["pads"] if p["free"] else p["pads"])) for p in self.parts}
+            for q, p in enumerate(self.free):
+                add = {}
+                for u2, c in share.get(p["uuid"], {}).items():
+                    if c >= SHARE_MIN and u2 in pads_of:
+                        for n in pads_of[p["uuid"]] & pads_of[u2]:
+                            if 2 <= self.net_size[n] <= BIG_NET:
+                                add[n] = share_w
+                if add:
+                    self.wt[q] = {**(self.wt[q] or {}), **add}
         self.pn = []
         for q, p in enumerate(self.free):
             m = self.mg[q]
@@ -618,36 +645,37 @@ def result_hpwl(prob: Problem, pos, pl: Placer) -> float:
 def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0, channel: float = 0.0,
           spread: float = 0.0, ic_margin: float = 0.0, edge_band: float = 0.0, pair_w: float = 1.0,
           anchor_w: float = 1e-3, sweeps_max: int = 8, copper_edge: bool = False,
-          copper_contact: bool = False) -> dict:
+          copper_contact: bool = False, required: str | None = None, share_w: float = 1.0) -> dict:
     """copper_edge (v5): free parts' pads keep the board's copper-to-edge clearance from the outline; a part with no
     such cell is placed as v4 would and counted (summary edge_fallback). Off = placement-v4's code path exactly."""
     t0 = time.time()
     if copper_edge:
         try:
             s = _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w,
-                       anchor_w, sweeps_max, True, copper_contact)
+                       anchor_w, sweeps_max, True, copper_contact, required, share_w)
             return s
         except NoRoom:  # no legal placement with the clearance on any rung: v4's behaviour
             left = budget_s - (time.time() - t0)
             if left < 5:
                 raise
             s = _place(input_pcb, fixed_json, out_pcb, left, channel, spread, ic_margin, edge_band, pair_w,
-                       anchor_w, sweeps_max, False, copper_contact)
+                       anchor_w, sweeps_max, False, copper_contact, required, share_w)
             s["edge_clr"] = 0.0
             s["edge_fallback"] = "all"
             return s
     return _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w,
-                  anchor_w, sweeps_max, False, copper_contact)
+                  anchor_w, sweeps_max, False, copper_contact, required, share_w)
 
 
 def _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w, anchor_w,
-           sweeps_max, copper_edge, copper_contact=False) -> dict:
+           sweeps_max, copper_edge, copper_contact=False, required=None, share_w=1.0) -> dict:
     t0 = time.time()
     deadline = t0 + budget_s
     summary = {"ok": False, "input": str(input_pcb)}
     dump = pcb_ops.dump(input_pcb, fixed_json, netless=copper_contact)
     ecl = float(dump.get("edge_clr", 0.0)) if copper_edge else 0.0
-    prob = Problem(dump, 0.0, 0.0, edge_band, pair_w, anchor_w, ecl)
+    share = share_from_required(required) if required and share_w != 1.0 else None
+    prob = Problem(dump, 0.0, 0.0, edge_band, pair_w, anchor_w, ecl, share, share_w)
     summary["free"] = len(prob.free)
     if not prob.free:
         # pcb-yf8: nothing to place; the output is the input, unchanged
@@ -670,7 +698,7 @@ def _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin,
     up = [channel * s for s in (spread, (1 + spread) / 2)] if spread > 1 and channel > 0 else []
     for ch in up + [c for c in (channel, channel / 2) if c > 0] + [0.0]:
         # pcb-bsz T2: the extra box margin of big parts scales with the rung (none on the rung without channels)
-        prob = Problem(dump, ch, ic_margin * min(1.0, ch / channel) if channel > 0 else 0.0, edge_band, pair_w, anchor_w, ecl)
+        prob = Problem(dump, ch, ic_margin * min(1.0, ch / channel) if channel > 0 else 0.0, edge_band, pair_w, anchor_w, ecl, share, share_w)
         for mode in range(8):
             try:
                 pl = Placer(prob, g0, deadline)
@@ -734,10 +762,12 @@ def main(argv=None) -> int:
     ap.add_argument("--sweeps", type=int, default=8, help="pcb-bsz: refinement sweep cap (0 = constructive placement only)")
     ap.add_argument("--copper-edge", action="store_true", help="v5: free parts' pads keep the board's copper-to-edge clearance from the outline (a part with no such cell is placed as v4 and counted); off = v4")
     ap.add_argument("--copper-contact", action="store_true", help="v6: free parts' pads keep off netless copper-layer items (other parts', board text/graphics) and their own netless items keep off other parts' pads; a part with no such cell is placed as v4 and counted (contact_fallback); off = v4")
+    ap.add_argument("--required", default=None, help="pcb-0lqp: input.required.json (read-only); with --share-w != 1 weights nets of part pairs sharing >= 3 required connections")
+    ap.add_argument("--share-w", type=float, default=1.0, help="pcb-0lqp: net weight for tied part pairs; 1 = off")
     a = ap.parse_args(argv)
     try:
         s = place(a.input, a.fixed, a.out, a.budget_s, a.channel, a.spread, a.ic_margin, a.edge_band, a.pair_w,
-                  a.anchor_w, a.sweeps, a.copper_edge, a.copper_contact)
+                  a.anchor_w, a.sweeps, a.copper_edge, a.copper_contact, a.required, a.share_w)
     except NoRoom as e:
         msg = str(e)
         try:
