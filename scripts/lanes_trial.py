@@ -56,8 +56,10 @@ def plan_lanes(src):
     grid.add_board(d, layers)
     r = corridors.place_corridors(gs, grid, {"pitch": pitch}, d["conns"])
     by_id = {c["id"]: c for c in d["conns"]}
-    pads = [(rect, ly) for rect, ly in d["obstacles"]]
-    lanes, dropped = [], 0
+    from router.fr_keepout import lanes as L
+    lanes, st = L.draw_lanes(d, gs, grid, r["placed"], by_id, side_mid)
+    st["groups_found"] = len(gs)
+    return lanes, st
     for p in r["placed"]:
         g = gs[p["group"]]
         pts = [side_mid(grid, k) for k in reversed(p["sides"])]  # sides were collected t -> s

@@ -80,7 +80,9 @@ def load(path, required=None):
             p = pd.GetPosition()
             bb = pd.GetBoundingBox()
             smd = pd.GetAttribute() in (pcbnew.PAD_ATTRIB_SMD, pcbnew.PAD_ATTRIB_CONN)
-            layers = [b.GetLayerName(pd.GetLayer())] if smd else None
+            layers = [b.GetLayerName(l) for l in pd.GetLayerSet().Seq() if pcbnew.IsCopperLayer(l)] if smd else None
+            if smd and not layers:
+                layers = [b.GetLayerName(pd.GetLayer())]
             obst.append(((bb.GetLeft() / NM, bb.GetTop() / NM, bb.GetRight() / NM, bb.GetBottom() / NM), layers))
             n = pd.GetNetname()
             if n:
@@ -119,5 +121,9 @@ def load(path, required=None):
     nc = ds.m_NetSettings.GetDefaultNetclass()
     w = nc.GetTrackWidth() / NM or 0.2
     c = nc.GetClearance() / NM or 0.2
-    return {"conns": conns, "bbox": box, "width": w, "clearance": c, "obstacles": obst,
+    netcls = {}
+    for n in {c["net"] for c in conns}:
+        k = ds.m_NetSettings.GetEffectiveNetClass(n)
+        netcls[n] = (k.GetTrackWidth() / NM or w, k.GetClearance() / NM or c)
+    return {"netcls": netcls, "conns": conns, "bbox": box, "width": w, "clearance": c, "obstacles": obst,
             "segments": segs, "edges": edges, "keepouts": keep}

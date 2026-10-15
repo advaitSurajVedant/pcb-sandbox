@@ -5,7 +5,10 @@ metadata:
   type: project
 ---
 Verified 2026-10-07 on kicad-cli 9.0.8 (details in eval/README.md "Known behaviour"):
-- Report caps: at most 199 violations per type, 499 unconnected items. Raw counts under-report on big boards
+- Report caps (re-verified 10-15, pcb-mrxc R10 probe): 199 per type, 499 for clearance AND unconnected; SOFT
+  (threads overshoot: clearance 530 of 1500 real, a 199 type at 200) and the reported subset at the cap changes from
+  run to run (74Logic: 518/517/516, 443 common) -> anything read from a capped list is not reproducible.
+- Older note: at most 199 violations per type, 499 unconnected items. Raw counts under-report on big boards
   (video: 499 reported, 1458 real). metrics.unconnected() partitions nets; legal pruning iterates.
   Router-side gates on raw counts are blind above the cap (v9 reroute on video: [0,499,0] both sides; pcb-3mq).
   When a candidate_info score sits at 499 or 199, read it as capped.
