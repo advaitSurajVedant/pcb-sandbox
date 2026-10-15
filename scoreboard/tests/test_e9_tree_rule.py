@@ -1,0 +1,66 @@
+"""e9's tree rule (scoreboard/tools/e9_tree_rule.py; pcb-mrxc step 3): made-up trees, the frozen content file, fixed
+commits, and ON PURPOSE one reading of the repository's working files (test_the_e9_tree_guard_passes_now)."""
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+
+from eval.tests import test_p1_release as P
+from scoreboard.tools import e9_tree_rule as G
+
+ROOT = Path(__file__).resolve().parents[2]
+C = {"eval/metrics.py": "1" * 40, "eval/VERSION": "2" * 40, "eval/suites/rs/x/x.json": "3" * 40}
+REL = "e8 abc\n" + G.RELEASES_LINE + "comms/rfc/x.md\n"
+
+
+def test_made_up_trees():
+    assert G.decide(dict(C), REL, C)["ok"]
+    assert G.decide({**C, "eval/RELEASES": "9" * 40}, REL + "rs line\n", C)["ok"]  # RELEASES may grow
+    d = G.decide({**C, "eval/metrics.py": "4" * 40}, REL, C)
+    assert not d["ok"] and d["wrong"] == ["eval/metrics.py"]
+    d = G.decide({**C, "eval/new.py": "5" * 40}, REL, C)
+    assert not d["ok"] and d["extra"] == ["eval/new.py"]
+    d = G.decide({k: v for k, v in C.items() if k != "eval/VERSION"}, REL, C)
+    assert not d["ok"] and d["missing"] == ["eval/VERSION"]
+    assert not G.decide(dict(C), "e8 abc\n", C)["ok"]  # no e9 record line
+    assert not G.decide(dict(C), "e9 " + "0" * 40 + "\n", C)["ok"]  # an e9 line naming another commit
+    assert not G.decide(dict(C), REL, C, git_ok=False)["ok"]  # a git failure never reads as a pass
+    assert not G.decide({}, REL, {})["ok"]  # an unreadable content file never reads as a pass
+
+
+def test_the_content_file_is_the_pinned_one(tmp_path):
+    f = ROOT / G.CONTENT_FILE
+    assert hashlib.sha256(f.read_bytes()).hexdigest() == G.CONTENT_SHA
+    blobs = G.content(ROOT)
+    assert len(blobs) == 1001 and "eval/RELEASES" not in blobs
+    assert all(blobs[p] == b for p, b in P.E9_FILES.items())
+    assert all(blobs[p] == b for p, b in P.E9_READER_FILES.items())
+    assert not P.rs_problems(ROOT / "eval" / "suites" / "rs")  # the rs suites (manifests by blob id, overlay files by sha256) as pinned
+    e9 = subprocess.run(["git", "hash-object", "--stdin"], input="e9\n", capture_output=True, text=True).stdout.strip()
+    assert blobs["eval/VERSION"] == e9
+    base, _, ok = G.tree_map(ROOT, G.RELEASE_COMMIT)
+    assert ok and {p: b for p, b in base.items() if p != "eval/RELEASES"} == blobs  # exactly the release commit
+    (tmp_path / "scoreboard" / "tools").mkdir(parents=True)  # a changed content file gives no content
+    (tmp_path / G.CONTENT_FILE).write_text(f.read_text().replace(G.RELEASE_COMMIT, "0" * 40))
+    assert G.content(tmp_path) == {}
+
+
+def test_fixed_commits_fail():
+    rel = G.read(ROOT, G.RELEASE_COMMIT)  # e9's release commit: right bytes, but its RELEASES has no e9 line yet
+    assert not rel["ok"] and not rel["releases_has_e9_line"]
+    assert rel["n_missing"] == rel["n_extra"] == rel["n_wrong"] == 0
+    last = G.read(ROOT, "c6588b2")  # the referee's last eval/ commit: e8 in eval/VERSION
+    assert not last["ok"] and last["wrong"] == ["eval/VERSION"]
+    e8 = G.read(ROOT, "36bcfe2")  # e8's w1 commit
+    assert not e8["ok"] and "eval/metrics.py" in e8["wrong"] and e8["n_missing"] > 0
+
+
+def test_the_e9_tree_guard_passes_now():
+    """ON PURPOSE the one test of this file that reads the repository's working files: an e9 run counts from a tree
+    whose eval/ is e9's content and whose RELEASES holds e9's line. Any eval/ edit turns this red; a later eval/
+    content needs a new content file by RFC."""
+    d = G.read(ROOT, None)
+    why = {k: d[k] for k in ("missing", "extra", "wrong", "releases_has_e9_line", "git_ok") if d.get(k) is not None}
+    assert d["ok"], f"e9's tree guard stops: {json.dumps(why)[:400]}"

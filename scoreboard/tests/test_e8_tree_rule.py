@@ -58,7 +58,14 @@ def test_fixed_commits_fail_by_content():
 def test_the_e8_tree_guard_passes_on_HEAD():
     """ON PURPOSE the one test of this file that reads the repository's HEAD (never the working files): an e8 run
     counts from a committed tree whose eval/ is e8's content. A step that edits eval/ turns this red until the driver
-    commits it, naming only the files the step edits; any later eval/ edit needs a new content file by RFC."""
+    commits it, naming only the files the step edits; any later eval/ edit needs a new content file by RFC.
+    Since e9 is recorded (eval/RELEASES, pcb-mrxc step 3, 2026-10-15) HEAD holds e9's content: this reading applies
+    only while e8 is the newest evaluator line (e9's own guard test reads the tree now)."""
+    rel = subprocess.run(["git", "show", "HEAD:eval/RELEASES"], cwd=ROOT, capture_output=True, text=True).stdout
+    newest = [ln.split()[0] for ln in rel.splitlines() if ln[:1] == "e" and ln.split()[0][1:].isdigit()]
+    if newest and max(newest, key=lambda e: int(e[1:])) != "e8":
+        import pytest
+        pytest.skip(f"e8 superseded at HEAD (newest {max(newest, key=lambda e: int(e[1:]))})")
     d = G.read(ROOT, "HEAD")
     why = {k: d[k] for k in ("missing", "extra", "wrong", "releases_has_e8_line", "git_ok") if d.get(k) is not None}
     assert d["ok"], f"e8's tree guard stops at HEAD: {json.dumps(why)[:400]}"
