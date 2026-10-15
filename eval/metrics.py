@@ -23,6 +23,7 @@ import hashlib
 import json
 import math
 import re
+import subprocess
 import tempfile
 import uuid as uuidlib
 from collections import Counter, defaultdict
@@ -30,6 +31,7 @@ from pathlib import Path
 
 from eval import drc, geom, integrity, sexpr
 from eval import widths  # noqa: E402,I001  (e8)
+from eval import connectivity  # noqa: E402,I001  (e9, pcb-h325)
 from eval.sexpr import Q
 
 EVALUATOR = "e9"
@@ -513,6 +515,9 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
         det["uuids_assigned"] = _normalize_uuids(tree)
         designer = designer_of(inp)
         req = required_connections(inp)
+        req_list = connectivity.required_of(inp)  # e9: the designer's required joins; None without a list
+        if designer is not None and req_list is None:
+            raise ValueError(f"{inp.name}: a rule-set board without its required list ({connectivity.REQUIRED_SUFFIX})")
         det.update(req)
         with tempfile.TemporaryDirectory(prefix="evalmet-") as tds:
             td = Path(tds)
@@ -586,9 +591,21 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
                 u = unconnected(legal, inp, td, "legal-final")
                 after = u["unconnected"]
                 det["unconnected_partitioned"] = u["partitioned"]
-        det["unconnected_legal"] = after
-        need = req["required"]
-        res["T2_legal_completion"] = (1.0 if after == 0 else 0.0) if need == 0 else max(0.0, 1.0 - after / need)
+            det["unconnected_legal"] = after
+            if req_list is not None:  # e9: T2 over the designer's required joins (eval/connectivity.py)
+                legal_p = work if rounds == 0 else td / f"legal{rounds}.kicad_pcb"
+                rc = connectivity.clusters(legal_p)
+                sc = connectivity.score(req_list, rc)
+                det["required_joins"] = {"made": sc["made"], "suite_nets": sc["required_suite_nets"],
+                                         "all": sc["required_all"], "designer_open": sc["designer_open"],
+                                         "pads_not_found": sc["pads_not_found"], "kicad_check": rc["ok"]}
+                if not rc["ok"]:
+                    res["flags"].append("conn_check")
+        if req_list is not None:
+            res["T2_legal_completion"] = sc["T2"]
+        else:
+            need = req["required"]
+            res["T2_legal_completion"] = (1.0 if after == 0 else 0.0) if need == 0 else max(0.0, 1.0 - after / need)
         wl = sum(geom.length(c) for c in geom.copper(tree))
         hp = _hpwl(tree)
         res["T5_wl_ratio"] = round(wl / hp, 6) if hp > 0 else None
@@ -596,7 +613,8 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
         det["wirelength_mm"], det["hpwl_mm"] = round(wl, 4), round(hp, 4)
         if reference is not None:
             det["copy_similarity"] = round(copy_similarity(tree, reference), 4)
-    except (drc.DRCError, OSError, ValueError, KeyError, IndexError, TypeError) as e:
+    except (drc.DRCError, connectivity.ConnError, subprocess.TimeoutExpired, OSError, ValueError, KeyError, IndexError,
+            TypeError) as e:
         res["flags"].append("error")
         det["error"] = f"{type(e).__name__}: {e}"[:500]
         for k in ("T1_shorts", "T2_legal_completion", "T3_drc_errors", "T3_all", "T5_wl_ratio", "T5_vias"):

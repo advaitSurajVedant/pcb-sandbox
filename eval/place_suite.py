@@ -140,6 +140,8 @@ def one_board(bid: str, cfg: dict, score_fn=None, place_fn=None) -> dict:
         raise ValueError(f"{bid}: a w1 board without its neck file")
     if cfg.get("rs") and not (src / "input.designer.json").is_file():  # e9: never scored without its designer list
         raise ValueError(f"{bid}: a rule-set board without its designer list")
+    if cfg.get("rs") and not (src / "input.required.json").is_file():  # e9 (pcb-h325): nor without its required list
+        raise ValueError(f"{bid}: a rule-set board without its required list")
     row: dict = {"board": bid, "source": cfg["source"], "placer": None}
     void = None
     if cfg["source"] == "reference":

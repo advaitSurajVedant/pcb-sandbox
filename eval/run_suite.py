@@ -42,7 +42,8 @@ SUITE_ROLES = {"dev": "guard"}
 DETAIL_KEYS = ("required", "unconnected_legal", "error_types", "shorts", "deleted_copper", "stripped_zone_fills",
                "prune_rounds", "capped_types", "copy_similarity", "integrity", "error", "kicad_version",
                "wirelength_mm", "hpwl_mm", "own_checks", "neck_check", "track_width_limit",
-               "rule_set", "counted_types", "left_out", "designer_capped", "teardrops")  # e9
+               "rule_set", "counted_types", "left_out", "designer_capped", "teardrops",
+               "required_joins")  # e9
 
 
 def hardware() -> str:
@@ -102,6 +103,8 @@ def run_one(spec: dict, case: dict, seed: int, budget_s: float, root: Path) -> d
         raise w1_cases.W1Error(f"{case['id']}: a w1 board without its neck file (never scored with the neck check off)")
     if case.get("rs") and not src.with_suffix(metrics.DESIGNER_SUFFIX).is_file():  # e9: tiers() reads it beside src
         raise RuntimeError(f"{case['id']}: a rule-set board without its designer list")
+    if case.get("rs") and not src.with_suffix(metrics.connectivity.REQUIRED_SUFFIX).is_file():  # e9 (pcb-h325)
+        raise RuntimeError(f"{case['id']}: a rule-set board without its required list")
     inp = d / "input.kicad_pcb"
     shutil.copyfile(src, inp)
     for ext in (*PROJECT_EXTS, NECKS_SUFFIX):  # e8: the neck file travels with the board

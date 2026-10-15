@@ -461,23 +461,36 @@ def freeze(suite: str, jobs: int = 4, replace: bool = False) -> dict:
         shutil.rmtree(d)
     d.mkdir(parents=True)
     cases = suite_cases(suite)
+    from eval import connectivity
+
     with ThreadPoolExecutor(jobs) as ex:
         recs = list(ex.map(lambda c: build_one(*c, d), cases))
+        # e9 (pcb-h325): the designer's required connections, keyed by the suite board's own pads
+        reqs = list(ex.map(lambda c: connectivity.write_list(c[0], c[1], d), cases))
     boards, kv = [], set()
-    for (bid, inp, _ref), rec in zip(cases, recs):
+    for (bid, inp, _ref), rec, rq in zip(cases, recs, reqs):
         files = {f.name: build.sha256(f) for f in inp.parent.iterdir() if f.is_file()}
         files.update({n: build.sha256(d / bid / n) for n in rs_cases.OVERLAY})
         kv.add(json.loads((d / bid / DES).read_text())["kicad_version"])
-        boards.append({"id": bid, "pads": rec["pads"], "band": rec["band"], "sha256": dict(sorted(files.items()))})
+        boards.append({"id": bid, "pads": rec["pads"], "band": rec["band"], "sha256": dict(sorted(files.items())),
+                       "required": {k: rq[k] for k in ("required_suite_nets", "required_all", "designer_open", "designer_pads_ambiguous",
+                                                       "pads_minus_1")}})
     man = {"suite": name, "form": "rs", "version": 1, "evaluator": "e9",
            "successor_of": {"suite": suite, "manifest": OLD[suite], "sha256": build.sha256(ROOT / OLD[suite])},
            "generator": {"path": "eval/rulesets.py", "sha256": build.sha256(Path(__file__))},
+           "required_generator": {"path": "eval/connectivity.py",
+                                  "sha256": build.sha256(Path(connectivity.__file__))},
            "kicad_version": sorted(kv), "bands": {b: sum(x["band"] == b for x in boards) for _t, b in BANDS},
            "rule": "every old file byte for byte, except input.kicad_pro (the rule set); input.kicad_dru, "
-                   "input.rules.json and input.designer.json added (eval/rulesets.py)",
+                   "input.rules.json and input.designer.json added (eval/rulesets.py); input.required.json added "
+                   "(the designer's required connections on the suite's own nets, eval/connectivity.py)",
+           "required": {k: sum(b["required"][k] for b in boards)
+                        for k in ("required_suite_nets", "required_all", "designer_open", "pads_minus_1",
+                                  "designer_pads_ambiguous")},
            "boards": boards}
     man_p.write_text(json.dumps(man, indent=1) + "\n")
     return {"suite": name, "boards": len(boards), "bands": man["bands"], "kicad_version": man["kicad_version"],
+            "required": man["required"], "zones_filled": [r["id"] for r in reqs if r["filled"]],
             "with_designer_errors": sum(1 for r in recs if r["designer_by_type"]),
             "designer_capped": {r["id"]: r["designer_capped"] for r in recs if r["designer_capped"]}}
 
