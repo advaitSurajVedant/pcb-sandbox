@@ -10,7 +10,7 @@
  },
  "generator": {
   "path": "eval/rulesets.py",
-  "sha256": "d99c9c30028e9d6e5d5966e5cc514a535e80e56f9c5d2c47a0664c51cfa7edc7"
+  "sha256": "afd92676c9e6e7fbcb34a65407df5539000edbe24d771fd49e3c485f8e927766"
  },
  "required_generator": {
   "path": "eval/connectivity.py",

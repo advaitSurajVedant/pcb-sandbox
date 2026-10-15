@@ -460,31 +460,146 @@ def designer_list(reference_pcb, rules_dir) -> dict:
             work = Path(tds) / "reference.kicad_pcb"
             work.write_text(sexpr.dump(ref_tree) + "\n")
         r = drc.run(work, rules_from=rules_from, severity_overrides=metrics.POLICY, return_report=True)
+        errs = _counted(r)
+        # a type counts as capped only if it holds counted errors (warning-only types never reach T3)
+        capped = sorted(t for t, sev in r["by_type"].items()
+                        if any(e["type"] == t for e in errs) and sum(sev.values()) >= metrics.VIOLATION_CAP)
+        completed = {}
+        if capped:  # R9: KiCad stopped at 199 of a type; finish it on tiles of the same (refilled) board
+            comp = complete_capped(ref_tree, rules_from, capped, Path(tds) / "tiles")
+            errs = [e for e in errs if e["type"] not in capped] + comp["errors"]
+            completed, capped = comp["record"], []
     refill.check_version(fill, r["kicad_version"])
-    errs = []
-    for v in r["report"].get("violations") or []:
-        if v.get("type") in metrics.ENV_TYPES:
-            continue
-        if v.get("severity") in ("error", "exclusion") or v.get("excluded"):
-            errs.append({"type": v.get("type"), "severity": v.get("severity"),
-                         "items": sorted(it.get("uuid") or "" for it in v.get("items") or []),
-                         "desc": [it.get("description", "")[:80] for it in v.get("items") or []]})
     errs.sort(key=lambda e: (e["type"], e["items"]))
     by = {}
     for e in errs:
         by[e["type"]] = by.get(e["type"], 0) + 1
-    # a type counts as capped only if it holds counted errors (warning-only types never reach T3)
-    capped = sorted(t for t, sev in r["by_type"].items()
-                    if t in by and sum(sev.values()) >= metrics.VIOLATION_CAP)
     # where each named footprint stood (itself or through a pad): metrics.split_errors leaves an error out only when
     # its footprints stand there on the scored board
     owner, at = metrics.placement_of(sexpr.parse(Path(reference_pcb).read_text()))
     d_owner = {u: owner[u] for e in errs for u in e["items"] if u in owner}
-    return {"kicad_version": r["kicad_version"], "errors": errs, "by_type": by, "capped_types": capped,
-            "owner": dict(sorted(d_owner.items())), "at": {f: at[f] for f in sorted(set(d_owner.values()))},
-            "reference_sha256": drc._sha256(Path(reference_pcb)),
-            "rules_files": {k: v["sha256"] for k, v in r["rules_files"].items()},
-            "zone_refill": {k: fill[k] for k in ("zones", "refilled", "pcbnew")}}
+    out = {"kicad_version": r["kicad_version"], "errors": errs, "by_type": by, "capped_types": capped,
+           "owner": dict(sorted(d_owner.items())), "at": {f: at[f] for f in sorted(set(d_owner.values()))},
+           "reference_sha256": drc._sha256(Path(reference_pcb)),
+           "rules_files": {k: v["sha256"] for k, v in r["rules_files"].items()},
+           "zone_refill": {k: fill[k] for k in ("zones", "refilled", "pcbnew")}}
+    if completed:  # only boards whose list was capped carry the key (the other 88 files keep their bytes)
+        out["completed_types"] = completed
+    return out
+
+
+def _counted(r, raw: bool = False) -> list:
+    """The violations of a drc.run report that a designer list keeps (errors and exclusions, no ENV_TYPES);
+    raw: (entry, KiCad's violation) pairs."""
+    errs = []
+    for v in r["report"].get("violations") or []:
+        if v.get("type") in _metrics().ENV_TYPES:
+            continue
+        if v.get("severity") in ("error", "exclusion") or v.get("excluded"):
+            e = {"type": v.get("type"), "severity": v.get("severity"),
+                 "items": sorted(it.get("uuid") or "" for it in v.get("items") or []),
+                 "desc": [it.get("description", "")[:80] for it in v.get("items") or []]}
+            errs.append((e, v) if raw else e)
+    return errs
+
+
+def _metrics():
+    from eval import metrics  # late: metrics imports this module's readers in e9
+
+    return metrics
+
+
+# ---------------------------------------------------------------- capped designer lists (R9)
+
+TILE_MARGIN = 1.0  # mm between pad edges, past any mask expansion + web: a tile keeps every footprint this close
+TILE_START = 2  # the first split is TILE_START x TILE_START cells; a cell that reports >= the cap splits in 4
+TILE_MAX_DEPTH = 6
+
+
+def pad_spots(tree):
+    """({pad or footprint uuid: (x, y)}, [(footprint node, [(x, y, half diagonal)])]): absolute pad centres."""
+    spots, fps = {}, []
+    for fp in sexpr.children(tree, "footprint"):
+        at = sexpr.find(fp, "at")
+        fx, fy = float(at[1]), float(at[2])
+        fa = float(at[3]) if len(at) > 3 and not isinstance(at[3], list) else 0.0
+        mine = []
+        for p in sexpr.children(fp, "pad"):
+            pat, size = sexpr.find(p, "at"), sexpr.find(p, "size")
+            x, y = geom.transform(fx, fy, fa, float(pat[1]), float(pat[2]))
+            mine.append((x, y, math.hypot(float(size[1]), float(size[2])) / 2 if size is not None else 0.0))
+            if geom.uuid_of(p):
+                spots[geom.uuid_of(p)] = (x, y)
+        if geom.uuid_of(fp):
+            spots.setdefault(geom.uuid_of(fp), (fx, fy))
+        fps.append((fp, mine or [(fx, fy, 0.0)]))
+    return spots, fps
+
+
+def split_cell(cell, n: int) -> list:
+    x0, y0, x1, y1 = cell
+    w, h = (x1 - x0) / n, (y1 - y0) / n
+    return [(x0 + i * w, y0 + j * h, x0 + (i + 1) * w, y0 + (j + 1) * h) for i in range(n) for j in range(n)]
+
+
+def in_cell(cell, x, y) -> bool:  # half-open, so every spot of the board falls in exactly one cell
+    return cell[0] <= x < cell[2] and cell[1] <= y < cell[3]
+
+
+def complete_capped(tree, rules_from, types, workdir, start: int = TILE_START) -> dict:
+    """R9 (comms/reviews/2026-10-15-review-c1-005223.md): every error of each capped type, by KiCad's own check on
+    tiles of `tree` (already refilled; no new geometry). A tile is the board with only the footprints that have a
+    pad within TILE_MARGIN of its cell (every other item kept whole); an error belongs to the cell holding its first
+    item (sorted uuids), so each error is taken from exactly one tile, where every item near it is present. A tile
+    that reports a type at the cap splits in 4. Raises if an error's first item is not a pad or footprint."""
+    m = _metrics()
+    workdir = Path(workdir)
+    workdir.mkdir(parents=True, exist_ok=True)
+    spots, fps = pad_spots(tree)
+    xs, ys = [s[0] for s in spots.values()], [s[1] for s in spots.values()]
+    board = (min(xs) - 1.0, min(ys) - 1.0, max(xs) + 1.0, max(ys) + 1.0)
+    queue = [(c, 0) for c in split_cell(board, start)]
+    got, raw, loose, tiles, splits = [], [], {}, [], 0
+    while queue:
+        cell, depth = queue.pop(0)
+        if not any(in_cell(cell, *s) for s in spots.values()):
+            continue
+        # a cell's pad reaches its half diagonal past the cell; a neighbour counts if its edge comes within the margin
+        ext = TILE_MARGIN + max((r for _fp, ps in fps for x, y, r in ps if in_cell(cell, x, y)), default=0.0)
+        keep = {id(fp) for fp, ps in fps
+                if any(cell[0] - ext - r <= x <= cell[2] + ext + r
+                       and cell[1] - ext - r <= y <= cell[3] + ext + r for x, y, r in ps)}
+        sub = [c for c in tree if not (isinstance(c, list) and sexpr.head(c) == "footprint" and id(c) not in keep)]
+        p = workdir / f"tile{len(tiles) + splits}.kicad_pcb"
+        p.write_text(sexpr.dump(sub) + "\n")
+        r = drc.run(p, rules_from=rules_from, severity_overrides=m.POLICY, return_report=True)
+        rep = {t: sum(r["by_type"].get(t, {}).values()) for t in types}
+        if any(n >= m.VIOLATION_CAP for n in rep.values()):
+            if depth >= TILE_MAX_DEPTH:
+                raise RuntimeError(f"tile {cell} still reports {rep} at depth {depth}")
+            splits += 1
+            queue += [(c, depth + 1) for c in split_cell(cell, 2)]
+            continue
+        mine = 0
+        for e, v in _counted(r, raw=True):
+            if e["type"] not in types:
+                continue
+            placed = [u for u in e["items"] if u in spots]
+            if not placed:  # no pad or footprint (track, via, zone): every tile keeps those whole; take it once
+                k = (e["type"], tuple(e["items"]))
+                if k not in loose:
+                    loose[k] = (e, v)
+            elif in_cell(cell, *spots[placed[0]]):
+                got.append(e)
+                raw.append(v)
+                mine += 1
+        tiles.append({"cell": [round(v, 4) for v in cell], "footprints": len(keep), "reported": rep, "kept": mine})
+    got += [e for e, _v in loose.values()]
+    raw += [v for _e, v in loose.values()]
+    rec = {t: {"method": "tiles", "start": start, "margin_mm": TILE_MARGIN, "tiles": len(tiles), "splits": splits,
+               "errors": sum(1 for e in got if e["type"] == t),
+               "max_tile_report": max((x["reported"][t] for x in tiles), default=0)} for t in types}
+    return {"errors": got, "violations": raw, "record": rec, "tiles": tiles}
 
 
 # ---------------------------------------------------------------- suites

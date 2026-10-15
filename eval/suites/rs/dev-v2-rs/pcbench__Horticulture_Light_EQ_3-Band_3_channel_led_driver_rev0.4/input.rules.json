@@ -129,12 +129,10 @@
  "skipped": [],
  "pads_without_uuid": 0,
  "designer_by_type": {
-  "annular_width": 199,
+  "annular_width": 201,
   "drill_out_of_range": 3,
   "malformed_courtyard": 3,
   "solder_mask_bridge": 24
  },
- "designer_capped": [
-  "annular_width"
- ]
+ "designer_capped": []
 }
