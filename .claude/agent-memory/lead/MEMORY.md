@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: side block's cluster from stored routes re-scored, no routing](plan_cluster_from_stored_routes_rescored.md) — e2e.score route_fn; gpu-run 1/role
 - [PLAN: check an ordered launch's script path; submit rule = program.md's "fixes"](plan_check_launch_path_and_submit_rule_matches_program.md) — scripts/ exits 64; add closest boards
 - [REVIEW: A vs B open counts must come from the same result field](review_compare_counts_from_same_stage_field.md) — fr 22 vs end 45; name fallback.after[1]
 - [REVIEW: undefer = undefer + in_progress, or claim skips it; hold a request filed before green](review_undefer_needs_in_progress_and_held_request.md) — status: held
