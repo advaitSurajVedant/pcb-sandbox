@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: Referee froze files a builder spec reads from staging](review_staged_files_frozen_repoint_builder_spec.md) — repoint bead + use scorer's rule fn
 - [PLAN: 2nd plan change puts a new task first; scorer work folded into an open release](plan_second_plan_change_defer_inprogress_and_fold_measure_into_open_release.md) — defer in_progress
 - [PLAN: a pre-approved release still needs the human's eval/VERSION bump](plan_preapproved_release_still_needs_version_bump.md) — release step ends with a bump request
 - [REVIEW: builder's "near" set looser than the spec; eval/ pin red mid-release](review_target_list_looser_than_spec_and_red_pin_mid_release.md) — recount by spec; Risk + bead note
