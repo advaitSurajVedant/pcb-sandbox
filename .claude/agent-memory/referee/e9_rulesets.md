@@ -135,6 +135,10 @@ need ::<job commit>) + scoreboard/tests/test_e9_tables.py. v21 tally 20/6/6 = le
 STEP 4a 10-15 (c20261015-095502, ~15 calls): dev job exit 0; DEV TABLE PUBLISHED scoreboard/reports/e9-table-dev-v2
 (v21 32 20/6/6, v23 35 21/8/6, v25 37 23/8/6). Place run 1 grid = job e9-place-1-20261015-100449, commit 56de720
 (guard ok). NEXT = handoff 2026-10-15-pcb-mrxc-step4a-dev-table.md "Next" (runs 2, 3 one at a time; place table).
+STEP 4b LAUNCH 10-15 (c20261015-144836, ~30 calls): run 2 exit 0; run 3 (joint-search-v2) job e9-place-3-20261015-161438,
+commit 48deb73c (guard ok). Best word tool scoreboard/tools/e9_place_best.py (paired layout over boards clean in BOTH;
+direction: side_by_side up, the other 3 down; default placement-v4). pcb-u99l plan runs/referee/pcb-u99l/screen.json.
+NEXT = handoff 2026-10-15-pcb-mrxc-place-run3-launch.md "Next". joint-search-v2 run ~1 h (35 boards, 275 s stop, 4 jobs).
 NEXT (was): the lead's ruling on the 74Logic draw, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, tests for
 type_cap + add-only rerun + complete_capped, pins, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
