@@ -1,0 +1,21 @@
+{
+  "run_id": "2026-10-15-builder-fpxu-lanes-02",
+  "role": "builder",
+  "task": "pcb-fpxu",
+  "hypothesis": "lanes made legal (clipped to outline/keepouts, per-class width and clearance, pad layers from the pad's layer set, lane-to-lane gaps, collinear merge) and fixed into Freerouting leave unrouted joins at or below v25 alone with 0 violations on 4_digit_hex_display",
+  "commit": "working tree on c812bac4 (router/fr_keepout/lanes.py, plan_input.py, scripts/lanes_trial.py)",
+  "config": {"router": "fr-keepout v25 + fixed lanes (type fix)", "board": "4_digit_hex_display_4_digit_display", "stripped": true,
+             "groups_found": 18, "placed": 10, "lanes_drawn": 9, "lanes_dropped_clearance": 16, "overlaps_python": 0},
+  "dataset": "runs/fixtures/4_digit_hex_display_4_digit_display (tracks removed)",
+  "seeds": [0],
+  "budget": {"wall_s": 400, "gpu_h": 0},
+  "used": {"wall_s": 330, "gpu_h": 0},
+  "outputs": ["runs/builder/pcb-fpxu/step5b/4_digit_hex_display_4_digit_display/result_A.json", "runs/builder/pcb-fpxu/step5b/4_digit_hex_display_4_digit_display/result_B.json"],
+  "informational_metrics": {
+    "A_v25_fr_unrouted": 22, "A_fr_violations": 0,
+    "B_lanes_fr_unrouted": 43, "B_fr_violations": 0,
+    "lanes_added_kicad_drc_new_violations": 0
+  },
+  "status": "done",
+  "note": "Lanes are now legal (KiCad DRC on the lanes-only board: 0 new violations vs bare; Freerouting 0 violations, was 222). Three lane faults fixed: netclass Power 0.2286 clearance/width ignored; SMD pad layers taken from GetLayer (wrong on flipped parts) instead of the layer set; no lane-to-lane check. But FAIL on the goal: unrouted 43 vs 22 for v25 alone, and only 9 of 25 lanes survive the checks. The fixed lanes end mid-board at cell sides and block space; Freerouting must still join their ends."
+}
