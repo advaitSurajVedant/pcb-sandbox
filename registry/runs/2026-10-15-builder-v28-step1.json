@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-10-15-builder-v28-step1",
+  "role": "builder",
+  "task": "pcb-ykr5",
+  "hypothesis": "ripping up the <=3 least-copper other nets inside the box of a missing connection and re-routing with the grid A* turns at least one of v25's 6 open-only targets clean",
+  "commit": "75998a7f + working tree (router/fr_keepout/ripup.py, repair.RIPUP default off)",
+  "config": {"base": "fr-keepout v25 stored routes (runs/eval/fr-keepout@v25-e9-r1/dev-v2-rs, s0)", "cap_s_per_board": 150,
+             "rule_sets": "e9 rule sets via eval.rs_cases (dev-v2-rs), scored with metrics.tiers(case input, board)"},
+  "dataset": "dev-v2-rs: hm-mod-rpi-rtc, kitspace_RPi_shield, kitspace_flypi, mppt-2420-hc, ThinkerShield, pwm-2420-lus",
+  "seeds": [0],
+  "budget": {"wall_s": 900, "gpu_h": 0},
+  "used": {"wall_s": 470, "gpu_h": 0},
+  "outputs": ["runs/builder/pcb-ykr5/step1/table.json", "scripts/v28_step1.py", "tests/test_fr_keepout_ripup.py"],
+  "informational_metrics": {"control_matches_referee_r1": "6 of 6 (shorts, open, counted errors)", "targets_made_clean": 0,
+                            "boards_worse": 0,
+                            "open_before_after": "1->1, 1->1, 1->1, 9->9, 2->2, 5->5",
+                            "best_try": "hm-mod-rpi-rtc: ripping /SDA left open 1 (tie, not strictly better)",
+                            "stopped_by": "re-route of ripped nets failed (A* added 0-3 wires, open rose to 2-12); time on mppt and pwm"},
+  "status": "done"
+}
