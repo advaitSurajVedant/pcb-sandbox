@@ -655,3 +655,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-13 23:35 | lead:REVIEW | ok | 13 | 24/7.1k (409.3k) | 5 | 0 | ca729f2a | Nothing was scored or ordered this cycle. It is the 40th cycle in a row spent waiting for… |
 | | logbook | | | | | | 560b35ac | run history and failures updated |
 
+near-cap lead:REVIEW 75
