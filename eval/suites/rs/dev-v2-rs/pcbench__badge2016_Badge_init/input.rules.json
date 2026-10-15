@@ -92,9 +92,7 @@
  "skipped": [],
  "pads_without_uuid": 0,
  "designer_by_type": {
-  "solder_mask_bridge": 199
+  "solder_mask_bridge": 1894
  },
- "designer_capped": [
-  "solder_mask_bridge"
- ]
+ "designer_capped": []
 }

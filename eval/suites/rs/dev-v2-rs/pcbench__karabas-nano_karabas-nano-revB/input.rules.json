@@ -103,9 +103,7 @@
  "pads_without_uuid": 0,
  "designer_by_type": {
   "courtyards_overlap": 1,
-  "solder_mask_bridge": 199
+  "solder_mask_bridge": 265
  },
- "designer_capped": [
-  "solder_mask_bridge"
- ]
+ "designer_capped": []
 }

@@ -161,6 +161,30 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "06c40472-4c71-41b1-a7f0-db19c3ec27d3",
+    "4dae47e5-0e3e-418e-9d8a-1ea5d223ea65"
+   ],
+   "desc": [
+    "Pad 20 [<no net>] of U4 on B.Cu",
+    "Pad 21 [<no net>] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "06c40472-4c71-41b1-a7f0-db19c3ec27d3",
+    "ac0aaff9-684a-4f23-bae3-3aaa01fa081f"
+   ],
+   "desc": [
+    "Pad 21 [<no net>] of U4 on B.Cu",
+    "Pad 22 [<no net>] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "0805ae55-1fbe-4cde-9865-ec8c66337a08",
     "7ac62128-0330-4ce5-940c-aafe373e97e5"
    ],
@@ -221,6 +245,30 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "0c2cd950-48df-4edd-a182-6eba26dca120",
+    "1b5a8638-bc68-4186-80cb-0ba7693d7499"
+   ],
+   "desc": [
+    "Pad 12 [<no net>] of U3 on F.Cu",
+    "Pad 13 [/MD2] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "0c2cd950-48df-4edd-a182-6eba26dca120",
+    "2b2f601d-a1d7-436f-a3d3-597bf97de7bb"
+   ],
+   "desc": [
+    "Pad 13 [/MD2] of U3 on F.Cu",
+    "Pad 14 [/MD3] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "0c6e0f12-c6d8-4e71-b64a-932fbb68d344",
     "129867a3-adf3-434a-93cc-47f097542f2f"
    ],
@@ -239,6 +287,42 @@
    "desc": [
     "Pad 42 [/MA4] of U6 on F.Cu",
     "Pad 43 [/MD3] of U6 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "0d442bcb-564b-44e8-abba-5ffadefddbbc",
+    "2518e6b4-9561-4d24-bc69-57ee57e3c570"
+   ],
+   "desc": [
+    "Pad 12 [<no net>] of U4 on B.Cu",
+    "Pad 13 [/AY_OUT_L] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "0d442bcb-564b-44e8-abba-5ffadefddbbc",
+    "facb1305-bd5e-4a90-b730-fd01ecc9d1a8"
+   ],
+   "desc": [
+    "Pad 11 [/D7] of U4 on B.Cu",
+    "Pad 12 [<no net>] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "0f6a00a4-8912-40aa-b093-776ffd6836ea",
+    "7a41064b-d7eb-4c32-ad47-4a1fc81a731b"
+   ],
+   "desc": [
+    "Pad 1 [/AY_BDIR] of U4 on B.Cu",
+    "Pad 2 [<no net>] of U4 on B.Cu"
    ]
   },
   {
@@ -485,12 +569,48 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "1b5a8638-bc68-4186-80cb-0ba7693d7499",
+    "3ff2b8d4-95a3-4e7d-b731-8bf6cb1186c2"
+   ],
+   "desc": [
+    "Pad 11 [<no net>] of U3 on F.Cu",
+    "Pad 12 [<no net>] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "1c7abdb4-2f2e-427a-8a48-85dae0b707a9",
+    "8a859882-764a-4c62-8557-a51e73e1925d"
+   ],
+   "desc": [
+    "Pad 23 [/D0] of U4 on B.Cu",
+    "Pad 24 [/D1] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "1caa1761-e3f7-455f-bb49-ff89c0dfe4a2",
     "ca217aaf-7711-40b8-a731-983e21a70299"
    ],
    "desc": [
     "Pad 4 [/MA1] of U3 on F.Cu",
     "Pad 5 [/MA0] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "1caa1761-e3f7-455f-bb49-ff89c0dfe4a2",
+    "f8442687-72f6-4b2f-b274-751b689fe693"
+   ],
+   "desc": [
+    "Pad 5 [/MA0] of U3 on F.Cu",
+    "Pad 6 [GND] of U3 on F.Cu"
    ]
   },
   {
@@ -641,6 +761,18 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "2518e6b4-9561-4d24-bc69-57ee57e3c570",
+    "34950946-d3fb-49f5-b6c6-d4a217ee82c2"
+   ],
+   "desc": [
+    "Pad 13 [/AY_OUT_L] of U4 on B.Cu",
+    "Pad 14 [/AY_OUT_R] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "2851293f-5285-4c24-8454-a34a1ccfeeaf",
     "b96c31c1-4318-414e-ad88-b0ab50a289f9"
    ],
@@ -689,12 +821,36 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "29291b28-fff6-4502-a716-7994f1eae9d8",
+    "851252b5-a7d7-4473-a326-d1107bb197a3"
+   ],
+   "desc": [
+    "Pad 21 [/MA16] of U3 on F.Cu",
+    "Pad 22 [/MA15] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "292bca6e-fbaa-4569-8d7c-81f1f41ac86e",
     "35832611-65b1-4d41-8cbb-0b2f5be1ccf8"
    ],
    "desc": [
     "Pad 45 [/MA18] of U6 on F.Cu",
     "Pad 46 [/MA17] of U6 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "2b2f601d-a1d7-436f-a3d3-597bf97de7bb",
+    "7214d89c-da4d-4ead-8d49-229f3f863371"
+   ],
+   "desc": [
+    "Pad 14 [/MD3] of U3 on F.Cu",
+    "Pad 15 [<no net>] of U3 on F.Cu"
    ]
   },
   {
@@ -767,6 +923,18 @@
    "desc": [
     "Pad 19 [/KB1] of U6 on F.Cu",
     "Pad 20 [/TMS] of U6 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "2fbcc05b-4ef3-45ee-b303-6c26d3fec64f",
+    "70af77e4-be56-45c3-bf37-17be240cab7d"
+   ],
+   "desc": [
+    "Pad 25 [/D2] of U4 on B.Cu",
+    "Pad 26 [/D3] of U4 on B.Cu"
    ]
   },
   {
@@ -905,6 +1073,42 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "345c0eea-3bc0-4be1-8eb6-2e07ee62ae37",
+    "a760a29a-d802-4ce8-ad84-61a98c012091"
+   ],
+   "desc": [
+    "Pad 30 [<no net>] of U4 on B.Cu",
+    "Pad 31 [/BEEPER] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "345c0eea-3bc0-4be1-8eb6-2e07ee62ae37",
+    "d92575e2-44fd-4b2b-8501-7c2ae12a8c91"
+   ],
+   "desc": [
+    "Pad 29 [~{RESET}] of U4 on B.Cu",
+    "Pad 30 [<no net>] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "34950946-d3fb-49f5-b6c6-d4a217ee82c2",
+    "8de22cc3-87ea-4bfd-930a-03c39a3526e0"
+   ],
+   "desc": [
+    "Pad 14 [/AY_OUT_R] of U4 on B.Cu",
+    "Pad 15 [<no net>] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "3520bc40-696a-4678-b3d5-0168c32b128b",
     "5d845a78-60ff-4656-a24c-ddba1e7cd52f"
    ],
@@ -977,6 +1181,42 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "380b9c42-81fc-4294-91ec-aedf8dbf4e00",
+    "4c9fd7e5-bbc2-4fe1-b400-e9a983ffa8e9"
+   ],
+   "desc": [
+    "Pad 16 [/MA20] of U3 on F.Cu",
+    "Pad 17 [/~{MWR}] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "380b9c42-81fc-4294-91ec-aedf8dbf4e00",
+    "7214d89c-da4d-4ead-8d49-229f3f863371"
+   ],
+   "desc": [
+    "Pad 15 [<no net>] of U3 on F.Cu",
+    "Pad 16 [/MA20] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "3993125f-8b1c-4a2b-94a7-a3176bda8f5f",
+    "989e2d96-f372-458a-80bb-88476cbf23f6"
+   ],
+   "desc": [
+    "Pad 7 [Net-(U4-Pad7)] of U4 on B.Cu",
+    "Pad 8 [Net-(U4-Pad8)] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "3b4b4db2-d668-45bd-beb5-c8279677d9d8",
     "d351eede-829b-4e80-96fc-7ffc7e1c063c"
    ],
@@ -1007,6 +1247,30 @@
    "desc": [
     "Pad 136 [/~{BUS_ROMCS}] of U6 on F.Cu",
     "Pad 137 [/IO10] of U6 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "3d1b4f88-5bcf-4c6f-aafe-f4cfae8a4a6a",
+    "f3a3440e-944c-4fab-b65d-382919f38cc5"
+   ],
+   "desc": [
+    "Pad 7 [<no net>] of U3 on F.Cu",
+    "Pad 8 [<no net>] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "3d1b4f88-5bcf-4c6f-aafe-f4cfae8a4a6a",
+    "f8442687-72f6-4b2f-b274-751b689fe693"
+   ],
+   "desc": [
+    "Pad 6 [GND] of U3 on F.Cu",
+    "Pad 7 [<no net>] of U3 on F.Cu"
    ]
   },
   {
@@ -1103,6 +1367,18 @@
    "desc": [
     "Pad 37 [/A9] of U1 on F.Cu",
     "Pad 38 [/A10] of U1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "3ff2b8d4-95a3-4e7d-b731-8bf6cb1186c2",
+    "48bf3134-e6b0-4acf-8e36-cf2728c5c37e"
+   ],
+   "desc": [
+    "Pad 10 [/MD1] of U3 on F.Cu",
+    "Pad 11 [<no net>] of U3 on F.Cu"
    ]
   },
   {
@@ -1241,6 +1517,30 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "44091556-6949-4d03-b4e7-9565ffb4d495",
+    "7fb14865-2d10-4f0f-91ae-16fd9311645f"
+   ],
+   "desc": [
+    "Pad 39 [/MA8] of U3 on F.Cu",
+    "Pad 40 [VCC] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "44091556-6949-4d03-b4e7-9565ffb4d495",
+    "ce717ac9-8b72-4132-8960-271a36192c08"
+   ],
+   "desc": [
+    "Pad 38 [<no net>] of U3 on F.Cu",
+    "Pad 39 [/MA8] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "4421ac63-44bf-477a-a643-c1bf895d9a2b",
     "9a977417-3647-4bdf-a208-421f7b9b2678"
    ],
@@ -1271,6 +1571,30 @@
    "desc": [
     "Pad 7 [/D2] of U1 on F.Cu",
     "Pad 8 [/D7] of U1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "44c0942f-e57b-48fd-8b2c-81a1ea5256a0",
+    "4dae47e5-0e3e-418e-9d8a-1ea5d223ea65"
+   ],
+   "desc": [
+    "Pad 19 [<no net>] of U4 on B.Cu",
+    "Pad 20 [<no net>] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "44c0942f-e57b-48fd-8b2c-81a1ea5256a0",
+    "84d71d38-fe5a-4cb0-8b5a-a98a716daf3c"
+   ],
+   "desc": [
+    "Pad 18 [VCC] of U4 on B.Cu",
+    "Pad 19 [<no net>] of U4 on B.Cu"
    ]
   },
   {
@@ -1325,6 +1649,114 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "45d2aece-7ea3-4435-a199-7a7835e8a444",
+    "6332daf9-ecb2-4134-82b9-12d1654c4424"
+   ],
+   "desc": [
+    "Pad 42 [/MA7] of U3 on F.Cu",
+    "Pad 43 [/MA6] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "45d2aece-7ea3-4435-a199-7a7835e8a444",
+    "7630df65-e620-4b1c-8e61-ed2d7e20e4a1"
+   ],
+   "desc": [
+    "Pad 43 [/MA6] of U3 on F.Cu",
+    "Pad 44 [/MA5] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "48a172d5-e69d-4867-9a88-c31caee19382",
+    "7a41064b-d7eb-4c32-ad47-4a1fc81a731b"
+   ],
+   "desc": [
+    "Pad 2 [<no net>] of U4 on B.Cu",
+    "Pad 3 [GND] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "48a172d5-e69d-4867-9a88-c31caee19382",
+    "bfd6e106-9b1b-4a22-94a5-9e0fbb8ab055"
+   ],
+   "desc": [
+    "Pad 3 [GND] of U4 on B.Cu",
+    "Pad 4 [VCC] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "48bf3134-e6b0-4acf-8e36-cf2728c5c37e",
+    "c1d01ea7-0423-4e16-98e8-a146905da2f7"
+   ],
+   "desc": [
+    "Pad 9 [/MD0] of U3 on F.Cu",
+    "Pad 10 [/MD1] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "4b13cf48-91f9-4f83-9bfb-ed564d326f5e",
+    "73b68202-a710-4869-93ab-606dc19e4600"
+   ],
+   "desc": [
+    "Pad 30 [<no net>] of U3 on F.Cu",
+    "Pad 31 [/MD4] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "4b13cf48-91f9-4f83-9bfb-ed564d326f5e",
+    "d41f04b0-2092-4013-9630-18a2520354f0"
+   ],
+   "desc": [
+    "Pad 29 [<no net>] of U3 on F.Cu",
+    "Pad 30 [<no net>] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "4b21e270-b4be-45a2-90e4-ed5e22768376",
+    "bfd6e106-9b1b-4a22-94a5-9e0fbb8ab055"
+   ],
+   "desc": [
+    "Pad 4 [VCC] of U4 on B.Cu",
+    "Pad 5 [GND] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "4b21e270-b4be-45a2-90e4-ed5e22768376",
+    "ff667bfe-23d6-411f-8de8-3288ec82710d"
+   ],
+   "desc": [
+    "Pad 5 [GND] of U4 on B.Cu",
+    "Pad 6 [VCC] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "4c4f918b-2fda-452b-9a78-8f2b27e86244",
     "a9bfb871-b1b8-46cf-94b2-a85f4a21c964"
    ],
@@ -1349,12 +1781,60 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "4c9fd7e5-bbc2-4fe1-b400-e9a983ffa8e9",
+    "e858004b-9c90-45e5-a9c4-03789d800993"
+   ],
+   "desc": [
+    "Pad 17 [/~{MWR}] of U3 on F.Cu",
+    "Pad 18 [/MA19] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "4e90462c-8cbe-44bf-8682-668be1b84f60",
     "eabcb46d-67ae-41da-b9cc-5ec8f27c3c5f"
    ],
    "desc": [
     "Pad 115 [+3V3] of U6 on F.Cu",
     "Pad 116 [/A8] of U6 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "4f99f679-460e-4642-b26c-baac2ccdff40",
+    "8de22cc3-87ea-4bfd-930a-03c39a3526e0"
+   ],
+   "desc": [
+    "Pad 15 [<no net>] of U4 on B.Cu",
+    "Pad 16 [<no net>] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "4fef6f7d-08fa-42b7-b5d0-b23c20ca910e",
+    "657eb431-69e6-44fe-8998-41e7fb4dbeec"
+   ],
+   "desc": [
+    "Pad 23 [/MA14] of U3 on F.Cu",
+    "Pad 24 [/MA13] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "4fef6f7d-08fa-42b7-b5d0-b23c20ca910e",
+    "fb295809-7173-4a17-9671-ddf8044d785e"
+   ],
+   "desc": [
+    "Pad 24 [/MA13] of U3 on F.Cu",
+    "Pad 25 [/MA12] of U3 on F.Cu"
    ]
   },
   {
@@ -1409,6 +1889,30 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "548f4309-c18e-44ea-a014-d62771c18c54",
+    "affc236c-22af-4e81-b6cd-dcc6947c4691"
+   ],
+   "desc": [
+    "Pad 27 [/MA10] of U3 on F.Cu",
+    "Pad 28 [/MA9] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "548f4309-c18e-44ea-a014-d62771c18c54",
+    "d41f04b0-2092-4013-9630-18a2520354f0"
+   ],
+   "desc": [
+    "Pad 28 [/MA9] of U3 on F.Cu",
+    "Pad 29 [<no net>] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "55644ad7-9e34-4512-a89e-271ec832d1a6",
     "5fb91feb-2bab-46e6-bd0a-c926d80adf27"
    ],
@@ -1439,6 +1943,54 @@
    "desc": [
     "Pad 42 [/A13] of U1 on F.Cu",
     "Pad 43 [/A14] of U1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "5660e356-fa0c-47bb-bcb2-960b181697a2",
+    "ce717ac9-8b72-4132-8960-271a36192c08"
+   ],
+   "desc": [
+    "Pad 37 [<no net>] of U3 on F.Cu",
+    "Pad 38 [<no net>] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "5660e356-fa0c-47bb-bcb2-960b181697a2",
+    "fbd9eb02-5579-4e1e-8d56-d71036978250"
+   ],
+   "desc": [
+    "Pad 36 [/MD7] of U3 on F.Cu",
+    "Pad 37 [<no net>] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "568aff87-55aa-46a6-8441-c027a59bda64",
+    "70861bc7-5ea4-41b6-b77c-f54609c632e7"
+   ],
+   "desc": [
+    "Pad 27 [/D4] of U4 on B.Cu",
+    "Pad 28 [/D5] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "568aff87-55aa-46a6-8441-c027a59bda64",
+    "d92575e2-44fd-4b2b-8501-7c2ae12a8c91"
+   ],
+   "desc": [
+    "Pad 28 [/D5] of U4 on B.Cu",
+    "Pad 29 [~{RESET}] of U4 on B.Cu"
    ]
   },
   {
@@ -1673,6 +2225,18 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "6332daf9-ecb2-4134-82b9-12d1654c4424",
+    "a2f35e1e-4d7d-4f5d-a03e-f771bee5fdb6"
+   ],
+   "desc": [
+    "Pad 41 [/~{MRD}] of U3 on F.Cu",
+    "Pad 42 [/MA7] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "64178749-166d-4e1e-88bd-6c63dff992d0",
     "b8064167-8de6-432d-b2ae-7054ebe6eefd"
    ],
@@ -1769,6 +2333,30 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "6b3c9b36-8bbd-40c1-9703-704133342b6a",
+    "b4d49979-0445-4f35-bd44-44a2a4593e27"
+   ],
+   "desc": [
+    "Pad 9 [<no net>] of U4 on B.Cu",
+    "Pad 10 [/D6] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "6b3c9b36-8bbd-40c1-9703-704133342b6a",
+    "facb1305-bd5e-4a90-b730-fd01ecc9d1a8"
+   ],
+   "desc": [
+    "Pad 10 [/D6] of U4 on B.Cu",
+    "Pad 11 [/D7] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "6dc04445-78a1-44a5-a30a-0f229e1cddf1",
     "710164d5-d426-4c61-b897-ed24a96d0ac9"
    ],
@@ -1799,6 +2387,42 @@
    "desc": [
     "Pad 39 [/MA1] of U6 on F.Cu",
     "Pad 40 [/MA2] of U6 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "70861bc7-5ea4-41b6-b77c-f54609c632e7",
+    "70af77e4-be56-45c3-bf37-17be240cab7d"
+   ],
+   "desc": [
+    "Pad 26 [/D3] of U4 on B.Cu",
+    "Pad 27 [/D4] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "70ae4bbf-2a3d-48c4-897d-34ae951dc2f7",
+    "82b76493-ec19-4b8e-b351-599fa686c1d9"
+   ],
+   "desc": [
+    "Pad 34 [GND] of U3 on F.Cu",
+    "Pad 35 [/MD6] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "70ae4bbf-2a3d-48c4-897d-34ae951dc2f7",
+    "fbd9eb02-5579-4e1e-8d56-d71036978250"
+   ],
+   "desc": [
+    "Pad 35 [/MD6] of U3 on F.Cu",
+    "Pad 36 [/MD7] of U3 on F.Cu"
    ]
   },
   {
@@ -1883,6 +2507,42 @@
    "desc": [
     "Pad 6 [/MAGIC] of U6 on F.Cu",
     "Pad 7 [/SPECIAL] of U6 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "739129ef-2bfb-46c7-8d33-6a18dddebebe",
+    "7db43788-3885-4312-beda-d6441bc0cbba"
+   ],
+   "desc": [
+    "Pad 19 [/MA18] of U3 on F.Cu",
+    "Pad 20 [/MA17] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "739129ef-2bfb-46c7-8d33-6a18dddebebe",
+    "851252b5-a7d7-4473-a326-d1107bb197a3"
+   ],
+   "desc": [
+    "Pad 20 [/MA17] of U3 on F.Cu",
+    "Pad 21 [/MA16] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "73b68202-a710-4869-93ab-606dc19e4600",
+    "f60c3aa0-18c8-41fb-9668-2b618e7b1dcc"
+   ],
+   "desc": [
+    "Pad 31 [/MD4] of U3 on F.Cu",
+    "Pad 32 [/MD5] of U3 on F.Cu"
    ]
   },
   {
@@ -1985,12 +2645,36 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "7db43788-3885-4312-beda-d6441bc0cbba",
+    "e858004b-9c90-45e5-a9c4-03789d800993"
+   ],
+   "desc": [
+    "Pad 18 [/MA19] of U3 on F.Cu",
+    "Pad 19 [/MA18] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "7f430bd6-cc1b-41a0-aaee-fb43b5da7048",
     "a519f2d1-70db-4a76-bcf2-f245031014db"
    ],
    "desc": [
     "Pad 52 [GND] of U6 on F.Cu",
     "Pad 53 [/MA13] of U6 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "7fb14865-2d10-4f0f-91ae-16fd9311645f",
+    "a2f35e1e-4d7d-4f5d-a03e-f771bee5fdb6"
+   ],
+   "desc": [
+    "Pad 40 [VCC] of U3 on F.Cu",
+    "Pad 41 [/~{MRD}] of U3 on F.Cu"
    ]
   },
   {
@@ -2009,12 +2693,60 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "82b76493-ec19-4b8e-b351-599fa686c1d9",
+    "e1e93dfe-47cf-4e8f-ad8c-ca2c638c20fc"
+   ],
+   "desc": [
+    "Pad 33 [VCC] of U3 on F.Cu",
+    "Pad 34 [GND] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "84d71d38-fe5a-4cb0-8b5a-a98a716daf3c",
+    "c382642e-6c0f-4b0d-899f-1abc6c593e32"
+   ],
+   "desc": [
+    "Pad 17 [<no net>] of U4 on B.Cu",
+    "Pad 18 [VCC] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "85d24c7d-d249-408d-b9b0-f3ced6132017",
     "d5996c8b-b29b-4c87-b019-5210ae45267d"
    ],
    "desc": [
     "Pad 3 [/D5] of RN2 on F.Cu",
     "Pad 4 [/D4] of RN2 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "85d8921b-64e9-4b80-9aaf-6ec9dcb026d0",
+    "affc236c-22af-4e81-b6cd-dcc6947c4691"
+   ],
+   "desc": [
+    "Pad 26 [/MA11] of U3 on F.Cu",
+    "Pad 27 [/MA10] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "85d8921b-64e9-4b80-9aaf-6ec9dcb026d0",
+    "fb295809-7173-4a17-9671-ddf8044d785e"
+   ],
+   "desc": [
+    "Pad 25 [/MA12] of U3 on F.Cu",
+    "Pad 26 [/MA11] of U3 on F.Cu"
    ]
   },
   {
@@ -2039,6 +2771,18 @@
    "desc": [
     "Pad 73 [+3V3] of U6 on F.Cu",
     "Pad 74 [/~{RD}] of U6 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "8a859882-764a-4c62-8557-a51e73e1925d",
+    "ac0aaff9-684a-4f23-bae3-3aaa01fa081f"
+   ],
+   "desc": [
+    "Pad 22 [<no net>] of U4 on B.Cu",
+    "Pad 23 [/D0] of U4 on B.Cu"
    ]
   },
   {
@@ -2105,6 +2849,18 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "989e2d96-f372-458a-80bb-88476cbf23f6",
+    "ff667bfe-23d6-411f-8de8-3288ec82710d"
+   ],
+   "desc": [
+    "Pad 6 [VCC] of U4 on B.Cu",
+    "Pad 7 [Net-(U4-Pad7)] of U4 on B.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "9a977417-3647-4bdf-a208-421f7b9b2678",
     "9b4af97b-3d1c-4f7b-b08f-b5f50b4d750d"
    ],
@@ -2135,6 +2891,18 @@
    "desc": [
     "Pad 26 [<no net>] of U1 on F.Cu",
     "Pad 27 [/A0] of U1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "9d92daf2-8498-4b4b-af82-e7c8acefc014",
+    "a760a29a-d802-4ce8-ad84-61a98c012091"
+   ],
+   "desc": [
+    "Pad 31 [/BEEPER] of U4 on B.Cu",
+    "Pad 32 [/AY_BC1] of U4 on B.Cu"
    ]
   },
   {
@@ -2309,6 +3077,18 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "c1d01ea7-0423-4e16-98e8-a146905da2f7",
+    "f3a3440e-944c-4fab-b65d-382919f38cc5"
+   ],
+   "desc": [
+    "Pad 8 [<no net>] of U3 on F.Cu",
+    "Pad 9 [/MD0] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "ca66ee71-b3f4-44ef-95c2-31cf3c9388f6",
     "eabcb46d-67ae-41da-b9cc-5ec8f27c3c5f"
    ],
@@ -2369,6 +3149,18 @@
    "type": "solder_mask_bridge",
    "severity": "error",
    "items": [
+    "e1e93dfe-47cf-4e8f-ad8c-ca2c638c20fc",
+    "f60c3aa0-18c8-41fb-9668-2b618e7b1dcc"
+   ],
+   "desc": [
+    "Pad 32 [/MD5] of U3 on F.Cu",
+    "Pad 33 [VCC] of U3 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
     "e68a0e15-b78d-42c9-ad08-c41d0bc210c7",
     "e9a4b45b-55f5-4159-92e2-c6c0ff9b3bd8"
    ],
@@ -2404,11 +3196,9 @@
  ],
  "by_type": {
   "courtyards_overlap": 1,
-  "solder_mask_bridge": 199
+  "solder_mask_bridge": 265
  },
- "capped_types": [
-  "solder_mask_bridge"
- ],
+ "capped_types": [],
  "owner": {
   "00000000-0000-0000-0000-00005d35ad65": "00000000-0000-0000-0000-00005d35ad65",
   "00000000-0000-0000-0000-00005d35eabe": "00000000-0000-0000-0000-00005d35eabe",
@@ -2418,10 +3208,14 @@
   "04e6ec46-349f-49dc-a3c9-813f39050b19": "00000000-0000-0000-0000-00005d1f4edf",
   "0509056f-3014-499b-afe3-e39a29504274": "00000000-0000-0000-0000-00005d1f4edf",
   "0541f38e-2569-427a-bfe1-cc8d1b246bfb": "00000000-0000-0000-0000-00005d1f4edf",
+  "06c40472-4c71-41b1-a7f0-db19c3ec27d3": "00000000-0000-0000-0000-00005d3a7de5",
   "0805ae55-1fbe-4cde-9865-ec8c66337a08": "00000000-0000-0000-0000-00005d1f4edf",
   "087d1668-ab94-48b8-8dc3-5ed6f79a9f06": "00000000-0000-0000-0000-00005d1f444a",
   "0af12d75-4e23-4d3c-ba5e-451ae6727b30": "00000000-0000-0000-0000-00005d2522ca",
+  "0c2cd950-48df-4edd-a182-6eba26dca120": "00000000-0000-0000-0000-00005d38dfc0",
   "0c6e0f12-c6d8-4e71-b64a-932fbb68d344": "00000000-0000-0000-0000-00005d1f4edf",
+  "0d442bcb-564b-44e8-abba-5ffadefddbbc": "00000000-0000-0000-0000-00005d3a7de5",
+  "0f6a00a4-8912-40aa-b093-776ffd6836ea": "00000000-0000-0000-0000-00005d3a7de5",
   "129867a3-adf3-434a-93cc-47f097542f2f": "00000000-0000-0000-0000-00005d1f4edf",
   "12a3f55b-63ff-47e2-ad00-b01fadfbecd7": "00000000-0000-0000-0000-00005d1f4edf",
   "12b707ed-a8cf-4664-946d-07837d5b6792": "00000000-0000-0000-0000-00005d1f444a",
@@ -2435,6 +3229,8 @@
   "1a67274b-754b-49cd-963f-acf6e7451703": "00000000-0000-0000-0000-00005d1f4edf",
   "1a6e5157-c6ff-44f4-9839-8f12a2ebc63c": "00000000-0000-0000-0000-00005d1f444a",
   "1ad074a1-b352-47d8-a637-aded8b622366": "00000000-0000-0000-0000-00005d1f4edf",
+  "1b5a8638-bc68-4186-80cb-0ba7693d7499": "00000000-0000-0000-0000-00005d38dfc0",
+  "1c7abdb4-2f2e-427a-8a48-85dae0b707a9": "00000000-0000-0000-0000-00005d3a7de5",
   "1caa1761-e3f7-455f-bb49-ff89c0dfe4a2": "00000000-0000-0000-0000-00005d38dfc0",
   "1cc117b9-1ca3-4d46-ac9c-16d2d7e8ba63": "00000000-0000-0000-0000-00005d1f4edf",
   "1d0758e8-422e-4d35-89a2-e8f5a5f33b98": "00000000-0000-0000-0000-00005d1f4edf",
@@ -2444,14 +3240,18 @@
   "23435496-511b-46cc-9b51-b13c6c468f74": "00000000-0000-0000-0000-00005d1f4edf",
   "23a0023b-fd00-401b-8c64-6c050bd0cb64": "00000000-0000-0000-0000-00005d2522ca",
   "2457e9ac-93d6-46cb-8e06-9163f705cea5": "00000000-0000-0000-0000-00005d1f4edf",
+  "2518e6b4-9561-4d24-bc69-57ee57e3c570": "00000000-0000-0000-0000-00005d3a7de5",
   "25c07ca2-eaf4-455d-9306-021cccb001b8": "00000000-0000-0000-0000-00005d1f4edf",
   "2851293f-5285-4c24-8454-a34a1ccfeeaf": "00000000-0000-0000-0000-00005d1f4edf",
   "2910a075-2023-48fc-ad89-782dd7144d88": "00000000-0000-0000-0000-00005d1f4edf",
+  "29291b28-fff6-4502-a716-7994f1eae9d8": "00000000-0000-0000-0000-00005d38dfc0",
   "292bca6e-fbaa-4569-8d7c-81f1f41ac86e": "00000000-0000-0000-0000-00005d1f4edf",
+  "2b2f601d-a1d7-436f-a3d3-597bf97de7bb": "00000000-0000-0000-0000-00005d38dfc0",
   "2c404b14-bb3a-4b5a-b450-f3305ca22dee": "00000000-0000-0000-0000-00005d1f4edf",
   "2cb0f6b0-05af-420e-974d-147b2a32e225": "00000000-0000-0000-0000-00005d1f4edf",
   "2f79dabb-c373-4244-8365-f50b7a6cc475": "00000000-0000-0000-0000-00005d1f4edf",
   "2fa870f3-015d-444e-a89f-81601b656b5f": "00000000-0000-0000-0000-00005d1f4edf",
+  "2fbcc05b-4ef3-45ee-b303-6c26d3fec64f": "00000000-0000-0000-0000-00005d3a7de5",
   "30fcf727-5039-491c-bf91-b919fb7ec72b": "00000000-0000-0000-0000-00005d1f4edf",
   "31960afd-a79f-46c2-8c60-d9eaf3cba9a3": "00000000-0000-0000-0000-00005d1f4edf",
   "31b85787-0d1c-4ac1-8a09-18e8a4f05e79": "00000000-0000-0000-0000-00005d1f444a",
@@ -2459,20 +3259,26 @@
   "32c224cf-60a6-4a78-9f52-7f8fda9e18ed": "00000000-0000-0000-0000-00005d1f4edf",
   "32d29772-8cfc-49f8-9ae5-55a04caa1690": "00000000-0000-0000-0000-00005d1f444a",
   "336015b8-a79a-4d34-baae-96f59cd71cb4": "00000000-0000-0000-0000-00005d1f4edf",
+  "345c0eea-3bc0-4be1-8eb6-2e07ee62ae37": "00000000-0000-0000-0000-00005d3a7de5",
+  "34950946-d3fb-49f5-b6c6-d4a217ee82c2": "00000000-0000-0000-0000-00005d3a7de5",
   "3520bc40-696a-4678-b3d5-0168c32b128b": "00000000-0000-0000-0000-00005d1f444a",
   "35327de0-1616-4867-b9ea-cb5cd58ffd25": "00000000-0000-0000-0000-00005d1f444a",
   "35832611-65b1-4d41-8cbb-0b2f5be1ccf8": "00000000-0000-0000-0000-00005d1f4edf",
   "3760e541-66c1-4084-92cd-6bf0447ccfbf": "00000000-0000-0000-0000-00005d1f4edf",
   "37628493-2dda-4c46-b7e4-1d3c681ae07f": "00000000-0000-0000-0000-00005d1f444a",
   "37dbd179-9eaa-4932-9eb3-5edac3203f1f": "00000000-0000-0000-0000-00005d1f4edf",
+  "380b9c42-81fc-4294-91ec-aedf8dbf4e00": "00000000-0000-0000-0000-00005d38dfc0",
+  "3993125f-8b1c-4a2b-94a7-a3176bda8f5f": "00000000-0000-0000-0000-00005d3a7de5",
   "3b4b4db2-d668-45bd-beb5-c8279677d9d8": "00000000-0000-0000-0000-00005d1f444a",
   "3bdae01d-f828-4101-8bab-0a89bbf5810f": "00000000-0000-0000-0000-00005d1f4edf",
+  "3d1b4f88-5bcf-4c6f-aafe-f4cfae8a4a6a": "00000000-0000-0000-0000-00005d38dfc0",
   "3d41d9bb-db15-49b5-a3ee-78e41e45b988": "00000000-0000-0000-0000-00005d2cbeff",
   "3d4884a3-6b8c-47c3-a750-749df91da4cc": "00000000-0000-0000-0000-00005d1f4edf",
   "3e491197-9120-408c-aa9f-151f8661bbc9": "00000000-0000-0000-0000-00005d1f4edf",
   "3ea2cad5-005a-4f68-9bf9-2c6c72612f88": "00000000-0000-0000-0000-00005d1f4edf",
   "3ee9259b-3cbb-4d63-b858-457d11b4884e": "00000000-0000-0000-0000-00005d1f4edf",
   "3fdff8fe-bdaf-4df8-a515-3ba8bcc4e93e": "00000000-0000-0000-0000-00005d1f444a",
+  "3ff2b8d4-95a3-4e7d-b731-8bf6cb1186c2": "00000000-0000-0000-0000-00005d38dfc0",
   "424c27a6-87e2-4f3a-8bb1-e39b8fbc3fd6": "00000000-0000-0000-0000-00005d1f4edf",
   "426df01b-8864-43bc-b7f8-04bca2a9a7bd": "00000000-0000-0000-0000-00005d1f4edf",
   "428f80ad-835a-453b-889b-4551cfdcab64": "00000000-0000-0000-0000-00005d1f4edf",
@@ -2480,18 +3286,32 @@
   "432d2319-8ff7-435e-9325-e5697c4e3a2c": "00000000-0000-0000-0000-00005d1f444a",
   "43fb1d30-623d-4191-a8c1-a81b7d4776f1": "00000000-0000-0000-0000-00005d1f4edf",
   "43fd533d-bde5-4cea-b7ff-124be081ce6d": "00000000-0000-0000-0000-00005d1f4edf",
+  "44091556-6949-4d03-b4e7-9565ffb4d495": "00000000-0000-0000-0000-00005d38dfc0",
   "4421ac63-44bf-477a-a643-c1bf895d9a2b": "00000000-0000-0000-0000-00005d1f4edf",
   "4458d9b8-8ee0-4b48-9163-8f236292de43": "00000000-0000-0000-0000-00005d1f444a",
+  "44c0942f-e57b-48fd-8b2c-81a1ea5256a0": "00000000-0000-0000-0000-00005d3a7de5",
   "4597c302-26eb-485e-8aeb-fed42aba9f57": "00000000-0000-0000-0000-00005d1f4edf",
   "45a80e7c-bbd6-45e6-81eb-baf105c09bb9": "00000000-0000-0000-0000-00005d230a38",
+  "45d2aece-7ea3-4435-a199-7a7835e8a444": "00000000-0000-0000-0000-00005d38dfc0",
+  "48a172d5-e69d-4867-9a88-c31caee19382": "00000000-0000-0000-0000-00005d3a7de5",
+  "48bf3134-e6b0-4acf-8e36-cf2728c5c37e": "00000000-0000-0000-0000-00005d38dfc0",
+  "4b13cf48-91f9-4f83-9bfb-ed564d326f5e": "00000000-0000-0000-0000-00005d38dfc0",
+  "4b21e270-b4be-45a2-90e4-ed5e22768376": "00000000-0000-0000-0000-00005d3a7de5",
   "4c4f918b-2fda-452b-9a78-8f2b27e86244": "00000000-0000-0000-0000-00005d1f444a",
+  "4c9fd7e5-bbc2-4fe1-b400-e9a983ffa8e9": "00000000-0000-0000-0000-00005d38dfc0",
+  "4dae47e5-0e3e-418e-9d8a-1ea5d223ea65": "00000000-0000-0000-0000-00005d3a7de5",
   "4e90462c-8cbe-44bf-8682-668be1b84f60": "00000000-0000-0000-0000-00005d1f4edf",
+  "4f99f679-460e-4642-b26c-baac2ccdff40": "00000000-0000-0000-0000-00005d3a7de5",
+  "4fef6f7d-08fa-42b7-b5d0-b23c20ca910e": "00000000-0000-0000-0000-00005d38dfc0",
   "5151ee0e-22af-4ef2-ac75-f9ddca467578": "00000000-0000-0000-0000-00005d1f4edf",
   "53121a91-0fa4-42e3-be94-967a6530e62e": "00000000-0000-0000-0000-00005d1f4edf",
   "53bc55b6-f675-4a12-94f5-d2a1214c55ef": "00000000-0000-0000-0000-00005d1f4edf",
+  "548f4309-c18e-44ea-a014-d62771c18c54": "00000000-0000-0000-0000-00005d38dfc0",
   "548f93d0-04e8-484c-bc27-66c5c8dc8daa": "00000000-0000-0000-0000-00005d1f444a",
   "55644ad7-9e34-4512-a89e-271ec832d1a6": "00000000-0000-0000-0000-00005d1f4edf",
   "560eee00-e6e5-46ea-a704-1d8327f09d72": "00000000-0000-0000-0000-00005d1f444a",
+  "5660e356-fa0c-47bb-bcb2-960b181697a2": "00000000-0000-0000-0000-00005d38dfc0",
+  "568aff87-55aa-46a6-8441-c027a59bda64": "00000000-0000-0000-0000-00005d3a7de5",
   "58437f42-858a-41b3-808d-121a4e353468": "00000000-0000-0000-0000-00005d1f4edf",
   "58c45fa7-b90f-43b1-9614-5cbc816e4e5f": "00000000-0000-0000-0000-00005d1f6875",
   "59474ab6-77dd-46c9-bb31-ce3b2d3214d9": "00000000-0000-0000-0000-00005d1f4edf",
@@ -2507,38 +3327,57 @@
   "5fc35d2a-948e-4189-8fc4-183338fb5d76": "00000000-0000-0000-0000-00005d1f4edf",
   "60017a37-f883-478b-bd9f-9f43c794deb5": "00000000-0000-0000-0000-00005d1f6875",
   "619ef951-dc15-48f3-874d-31b3adaa341f": "00000000-0000-0000-0000-00005d1f4edf",
+  "6332daf9-ecb2-4134-82b9-12d1654c4424": "00000000-0000-0000-0000-00005d38dfc0",
   "63d15283-863d-4217-8321-352169b148fc": "00000000-0000-0000-0000-00005d1f4edf",
   "6415377d-e159-479d-85c7-25a446813009": "00000000-0000-0000-0000-00005d1f4edf",
   "64178749-166d-4e1e-88bd-6c63dff992d0": "00000000-0000-0000-0000-00005d1f4edf",
+  "657eb431-69e6-44fe-8998-41e7fb4dbeec": "00000000-0000-0000-0000-00005d38dfc0",
   "66176cd5-c756-48ae-82b9-54b80ec2e118": "00000000-0000-0000-0000-00005d1f4edf",
   "67023b32-d345-4063-aa38-308c20af5f54": "00000000-0000-0000-0000-00005d1f444a",
   "697d46ce-ef9e-4b91-80f9-64c1714b3855": "00000000-0000-0000-0000-00005d1f4edf",
   "6a07ea4d-237e-4d0b-9f7b-15d93fca8072": "00000000-0000-0000-0000-00005d1f4edf",
   "6ae8856e-e4e1-4f37-92c7-0906f9554726": "00000000-0000-0000-0000-00005d1f4edf",
   "6b2364bb-c7d7-414c-b810-62347eb44ea9": "00000000-0000-0000-0000-00005d1f4edf",
+  "6b3c9b36-8bbd-40c1-9703-704133342b6a": "00000000-0000-0000-0000-00005d3a7de5",
   "6dc04445-78a1-44a5-a30a-0f229e1cddf1": "00000000-0000-0000-0000-00005d2522e1",
   "6f7c9fa8-8bbd-4102-9b4d-5efa7648e5d0": "00000000-0000-0000-0000-00005d1f4edf",
+  "70861bc7-5ea4-41b6-b77c-f54609c632e7": "00000000-0000-0000-0000-00005d3a7de5",
+  "70ae4bbf-2a3d-48c4-897d-34ae951dc2f7": "00000000-0000-0000-0000-00005d38dfc0",
+  "70af77e4-be56-45c3-bf37-17be240cab7d": "00000000-0000-0000-0000-00005d3a7de5",
   "70ccad50-4c9e-4cb5-b81c-f634494853e3": "00000000-0000-0000-0000-00005d1f4edf",
   "710164d5-d426-4c61-b897-ed24a96d0ac9": "00000000-0000-0000-0000-00005d2522e1",
   "7181032d-6321-4b09-975c-47f3df648abd": "00000000-0000-0000-0000-00005d1f444a",
+  "7214d89c-da4d-4ead-8d49-229f3f863371": "00000000-0000-0000-0000-00005d38dfc0",
   "722966d7-643b-4be0-b9ed-c949bd5e01e5": "00000000-0000-0000-0000-00005d1f4edf",
   "72b24f9b-b73c-4d7b-8f6a-1c9b3bf60b29": "00000000-0000-0000-0000-00005d1f4edf",
+  "739129ef-2bfb-46c7-8d33-6a18dddebebe": "00000000-0000-0000-0000-00005d38dfc0",
+  "73b68202-a710-4869-93ab-606dc19e4600": "00000000-0000-0000-0000-00005d38dfc0",
   "75b04d63-e431-4834-b067-8350f34b0832": "00000000-0000-0000-0000-00005d2522e1",
+  "7630df65-e620-4b1c-8e61-ed2d7e20e4a1": "00000000-0000-0000-0000-00005d38dfc0",
   "778ccc0e-91f5-4af4-8b85-33af7771f2ab": "00000000-0000-0000-0000-00005d1f444a",
   "77c3757b-cab8-420a-8a93-6c74c74b3ec3": "00000000-0000-0000-0000-00005d230a38",
+  "7a41064b-d7eb-4c32-ad47-4a1fc81a731b": "00000000-0000-0000-0000-00005d3a7de5",
   "7ac62128-0330-4ce5-940c-aafe373e97e5": "00000000-0000-0000-0000-00005d1f4edf",
   "7b758e59-b04a-4600-9ab8-32abe052c146": "00000000-0000-0000-0000-00005d1f6875",
   "7c2af1d5-989f-4982-9199-8af92690d52f": "00000000-0000-0000-0000-00005d38dfc0",
   "7cd1718c-7ae9-4f6b-a38b-6d78235d35ad": "00000000-0000-0000-0000-00005d1f444a",
+  "7db43788-3885-4312-beda-d6441bc0cbba": "00000000-0000-0000-0000-00005d38dfc0",
   "7f430bd6-cc1b-41a0-aaee-fb43b5da7048": "00000000-0000-0000-0000-00005d1f4edf",
   "7fac6920-f0f3-402a-b697-4dbf9f20b467": "00000000-0000-0000-0000-00005d1f4edf",
+  "7fb14865-2d10-4f0f-91ae-16fd9311645f": "00000000-0000-0000-0000-00005d38dfc0",
   "827d93c4-6158-4348-9d16-0d916759c3db": "00000000-0000-0000-0000-00005d1f444a",
+  "82b76493-ec19-4b8e-b351-599fa686c1d9": "00000000-0000-0000-0000-00005d38dfc0",
   "8304d758-a05b-4f36-a919-6e7699780dbb": "00000000-0000-0000-0000-00005d230a38",
   "8319690c-a856-40df-8524-bc3663e9ad9d": "00000000-0000-0000-0000-00005d1f444a",
+  "84d71d38-fe5a-4cb0-8b5a-a98a716daf3c": "00000000-0000-0000-0000-00005d3a7de5",
+  "851252b5-a7d7-4473-a326-d1107bb197a3": "00000000-0000-0000-0000-00005d38dfc0",
   "85d24c7d-d249-408d-b9b0-f3ced6132017": "00000000-0000-0000-0000-00005d30baf1",
+  "85d8921b-64e9-4b80-9aaf-6ec9dcb026d0": "00000000-0000-0000-0000-00005d38dfc0",
   "8670f30b-990b-4c69-8cc0-47dc20cae816": "00000000-0000-0000-0000-00005d1f4edf",
   "86873c0d-f721-4997-ae0c-4befdc7f0352": "00000000-0000-0000-0000-00005d1f4edf",
+  "8a859882-764a-4c62-8557-a51e73e1925d": "00000000-0000-0000-0000-00005d3a7de5",
   "8a8ea0f8-427f-4f6d-88a3-4f6c2d3ebe3f": "00000000-0000-0000-0000-00005d1f4edf",
+  "8de22cc3-87ea-4bfd-930a-03c39a3526e0": "00000000-0000-0000-0000-00005d3a7de5",
   "8e1d8a77-77aa-4393-abd0-dad9f8f48bb6": "00000000-0000-0000-0000-00005d1f4edf",
   "8e8c1819-3e6e-4106-b761-65d3725f1f44": "00000000-0000-0000-0000-00005d1f4edf",
   "9079cbf7-d2ef-446c-8868-09494b3a6a4e": "00000000-0000-0000-0000-00005d1f444a",
@@ -2546,6 +3385,7 @@
   "91c00c9a-9596-43ba-ac42-4d05c52e1dfa": "00000000-0000-0000-0000-00005d1f444a",
   "92626b94-c75c-4d4d-b8b5-e00296a660c7": "00000000-0000-0000-0000-00005d1f4edf",
   "95fcf6c8-6041-4207-9790-8b882d973999": "00000000-0000-0000-0000-00005d1f4edf",
+  "989e2d96-f372-458a-80bb-88476cbf23f6": "00000000-0000-0000-0000-00005d3a7de5",
   "999f5d40-72bf-4760-869d-f71cc7e76d66": "00000000-0000-0000-0000-00005d1f4edf",
   "99fd3d08-f640-4803-acac-9934cdc8f4a7": "00000000-0000-0000-0000-00005d1f444a",
   "9a977417-3647-4bdf-a208-421f7b9b2678": "00000000-0000-0000-0000-00005d1f4edf",
@@ -2553,10 +3393,12 @@
   "9bda418a-b1d5-4d03-80b0-c7d04f926337": "00000000-0000-0000-0000-00005d1f4edf",
   "9c22e02b-1528-4e3a-ae9e-e288adc0735b": "00000000-0000-0000-0000-00005d1f444a",
   "9d05fc40-c9cd-44b5-8e62-39dc95c13d9b": "00000000-0000-0000-0000-00005d1f4edf",
+  "9d92daf2-8498-4b4b-af82-e7c8acefc014": "00000000-0000-0000-0000-00005d3a7de5",
   "9f3cdc46-c950-4d09-b14a-ec1bd71edcab": "00000000-0000-0000-0000-00005d1f4edf",
   "a00693c3-a93a-4ff5-8c8e-0ce1c8f5415a": "00000000-0000-0000-0000-00005d1f4edf",
   "a12214af-3561-4d46-ae69-ec5137e29d0b": "00000000-0000-0000-0000-00005d1f4edf",
   "a1561830-d055-4b93-b325-184a2a59edba": "00000000-0000-0000-0000-00005d1f4edf",
+  "a2f35e1e-4d7d-4f5d-a03e-f771bee5fdb6": "00000000-0000-0000-0000-00005d38dfc0",
   "a3898c7a-9c04-4b7e-8666-ca1f72bd7843": "00000000-0000-0000-0000-00005d1f4edf",
   "a3d7d056-c8bc-41dc-bdbf-5261a97d95fc": "00000000-0000-0000-0000-00005d1f4edf",
   "a4663909-acce-434c-b022-4fc9766e3e3b": "00000000-0000-0000-0000-00005d1f6875",
@@ -2564,18 +3406,22 @@
   "a4aa5148-0747-4b70-b932-adc6262ac0d8": "00000000-0000-0000-0000-00005d1f444a",
   "a519f2d1-70db-4a76-bcf2-f245031014db": "00000000-0000-0000-0000-00005d1f4edf",
   "a70fbb07-8365-4339-b0c4-c8e7f75e9cd0": "00000000-0000-0000-0000-00005d1f444a",
+  "a760a29a-d802-4ce8-ad84-61a98c012091": "00000000-0000-0000-0000-00005d3a7de5",
   "a7c4b81c-2d59-4898-9a41-0a0b91c2713a": "00000000-0000-0000-0000-00005d230a38",
   "a7ff0003-8b5f-41f1-953d-e33630923364": "00000000-0000-0000-0000-00005d1f4edf",
   "a8fa7031-fb81-4aba-b41a-24171b7bf9af": "00000000-0000-0000-0000-00005d1f4edf",
   "a9bfb871-b1b8-46cf-94b2-a85f4a21c964": "00000000-0000-0000-0000-00005d1f444a",
   "a9f2f3d3-d192-4192-a61c-f9f5648818d6": "00000000-0000-0000-0000-00005d1f444a",
+  "ac0aaff9-684a-4f23-bae3-3aaa01fa081f": "00000000-0000-0000-0000-00005d3a7de5",
   "ac2e5a74-b479-43a3-a21c-3cb6fc988ad7": "00000000-0000-0000-0000-00005d2cbeff",
   "ac911d03-61d9-4c4b-944c-77a3ceac2ea7": "00000000-0000-0000-0000-00005d38dfc0",
   "ad90dab0-4b47-4279-a9e8-da9afb623181": "00000000-0000-0000-0000-00005d1f4edf",
   "af73bf0f-2e79-40b2-bb77-a8964ee44361": "00000000-0000-0000-0000-00005d1f4edf",
   "afa453e8-07f2-4eb0-abb1-3a4baa713290": "00000000-0000-0000-0000-00005d1f4edf",
+  "affc236c-22af-4e81-b6cd-dcc6947c4691": "00000000-0000-0000-0000-00005d38dfc0",
   "b2ef58fb-8da0-4736-b870-520ad9434029": "00000000-0000-0000-0000-00005d1f4edf",
   "b3c88666-6202-47e2-b24f-50285f150e0d": "00000000-0000-0000-0000-00005d1f4edf",
+  "b4d49979-0445-4f35-bd44-44a2a4593e27": "00000000-0000-0000-0000-00005d3a7de5",
   "b80036e7-f9bf-4ed1-bc3e-583f8d2dba13": "00000000-0000-0000-0000-00005d1f4edf",
   "b8064167-8de6-432d-b2ae-7054ebe6eefd": "00000000-0000-0000-0000-00005d1f4edf",
   "b8067d15-a67c-4234-bd26-0b1d67432d90": "00000000-0000-0000-0000-00005d1f4edf",
@@ -2588,30 +3434,38 @@
   "bdf8285b-7ee6-4ebf-ab42-dce71b4d121b": "00000000-0000-0000-0000-00005d1f4edf",
   "bf230d8b-6b84-42dd-8800-0b18c437a7dd": "00000000-0000-0000-0000-00005d1f4edf",
   "bfa4e101-d87b-4143-a34f-d4a560f140a8": "00000000-0000-0000-0000-00005d1f444a",
+  "bfd6e106-9b1b-4a22-94a5-9e0fbb8ab055": "00000000-0000-0000-0000-00005d3a7de5",
   "c04a2234-5677-40fe-bc04-03af1e445bc9": "00000000-0000-0000-0000-00005d1f4edf",
   "c1664448-dbfb-4e9b-aefe-d2969ca50285": "00000000-0000-0000-0000-00005d1f4edf",
   "c1912412-ff38-4161-ad3d-03733ec7ea35": "00000000-0000-0000-0000-00005d1f4edf",
+  "c1d01ea7-0423-4e16-98e8-a146905da2f7": "00000000-0000-0000-0000-00005d38dfc0",
   "c2392b90-6d12-419a-ac4b-2a21258c1117": "00000000-0000-0000-0000-00005d1f444a",
+  "c382642e-6c0f-4b0d-899f-1abc6c593e32": "00000000-0000-0000-0000-00005d3a7de5",
   "c9ed7ff3-0f41-4f4d-902b-74a6a7ff514d": "00000000-0000-0000-0000-00005d1f444a",
   "ca217aaf-7711-40b8-a731-983e21a70299": "00000000-0000-0000-0000-00005d38dfc0",
   "ca66ee71-b3f4-44ef-95c2-31cf3c9388f6": "00000000-0000-0000-0000-00005d1f4edf",
   "ca77c0a2-876b-4312-bd33-6d06047dda36": "00000000-0000-0000-0000-00005d1f4edf",
   "cc59ff63-ebaf-4569-93dc-55ea88c1a5dc": "00000000-0000-0000-0000-00005d1f4edf",
   "cc5af976-be5a-4d32-a48d-26923b4a30b3": "00000000-0000-0000-0000-00005d1f444a",
+  "ce717ac9-8b72-4132-8960-271a36192c08": "00000000-0000-0000-0000-00005d38dfc0",
   "cee7a272-bf9d-463d-a378-d192323ed4bf": "00000000-0000-0000-0000-00005d1f4edf",
   "cf974c0d-2edb-4edf-b9be-3670615c9fa4": "00000000-0000-0000-0000-00005d1f444a",
   "d351eede-829b-4e80-96fc-7ffc7e1c063c": "00000000-0000-0000-0000-00005d1f444a",
+  "d41f04b0-2092-4013-9630-18a2520354f0": "00000000-0000-0000-0000-00005d38dfc0",
   "d5996c8b-b29b-4c87-b019-5210ae45267d": "00000000-0000-0000-0000-00005d30baf1",
   "d60ac903-785d-4fd6-95c6-e15720a10d4c": "00000000-0000-0000-0000-00005d1f4edf",
   "d827051c-8c23-477a-9341-affe51290f9a": "00000000-0000-0000-0000-00005d1f4edf",
   "d8c4fac7-3c4f-4649-b030-628ba127e846": "00000000-0000-0000-0000-00005d1f4edf",
   "d91d9c43-b0a0-4352-9632-4dc1d41c74f4": "00000000-0000-0000-0000-00005d1f4edf",
+  "d92575e2-44fd-4b2b-8501-7c2ae12a8c91": "00000000-0000-0000-0000-00005d3a7de5",
   "db795e63-a24c-43a9-b852-220d83b4eaed": "00000000-0000-0000-0000-00005d2522ca",
   "dfd2c581-8ecd-4e56-b5fe-ecb087b21705": "00000000-0000-0000-0000-00005d1f4edf",
   "e07a1a37-d917-4a58-8b17-e6b6ba52f0cf": "00000000-0000-0000-0000-00005d1f4edf",
+  "e1e93dfe-47cf-4e8f-ad8c-ca2c638c20fc": "00000000-0000-0000-0000-00005d38dfc0",
   "e49ef6e2-14c3-4e31-bb97-5569128f7a5d": "00000000-0000-0000-0000-00005d2522ca",
   "e54060c8-ac17-4fbf-bbf6-b5148c2693d9": "00000000-0000-0000-0000-00005d1f444a",
   "e68a0e15-b78d-42c9-ad08-c41d0bc210c7": "00000000-0000-0000-0000-00005d1f4edf",
+  "e858004b-9c90-45e5-a9c4-03789d800993": "00000000-0000-0000-0000-00005d38dfc0",
   "e9a4b45b-55f5-4159-92e2-c6c0ff9b3bd8": "00000000-0000-0000-0000-00005d1f4edf",
   "e9e887fe-fa80-4f54-9caa-a28fbdf166de": "00000000-0000-0000-0000-00005d1f4edf",
   "ea317257-b679-4d90-bfb5-ce3f9051d7d7": "00000000-0000-0000-0000-00005d1f4edf",
@@ -2623,10 +3477,17 @@
   "f0c8dc84-22fe-4b23-8825-f71061bac413": "00000000-0000-0000-0000-00005d1f444a",
   "f12d7eae-2441-4fe3-a9c3-2e2b37e17799": "00000000-0000-0000-0000-00005d1f4edf",
   "f30a1684-0c0c-4540-aa2c-063ded9ad464": "00000000-0000-0000-0000-00005d38dfc0",
+  "f3a3440e-944c-4fab-b65d-382919f38cc5": "00000000-0000-0000-0000-00005d38dfc0",
+  "f60c3aa0-18c8-41fb-9668-2b618e7b1dcc": "00000000-0000-0000-0000-00005d38dfc0",
   "f645751d-a1be-45b1-9224-47664c9db13c": "00000000-0000-0000-0000-00005d1f4edf",
+  "f8442687-72f6-4b2f-b274-751b689fe693": "00000000-0000-0000-0000-00005d38dfc0",
+  "facb1305-bd5e-4a90-b730-fd01ecc9d1a8": "00000000-0000-0000-0000-00005d3a7de5",
+  "fb295809-7173-4a17-9671-ddf8044d785e": "00000000-0000-0000-0000-00005d38dfc0",
+  "fbd9eb02-5579-4e1e-8d56-d71036978250": "00000000-0000-0000-0000-00005d38dfc0",
   "fd1a92fa-448c-4ba6-a280-eefbcad0d0c0": "00000000-0000-0000-0000-00005d1f4edf",
   "fe224ebf-2fc8-4df4-8504-4d7a687ec737": "00000000-0000-0000-0000-00005d1f4edf",
-  "fe972f76-11c3-425c-be50-29ea88722196": "00000000-0000-0000-0000-00005d1f4edf"
+  "fe972f76-11c3-425c-be50-29ea88722196": "00000000-0000-0000-0000-00005d1f4edf",
+  "ff667bfe-23d6-411f-8de8-3288ec82710d": "00000000-0000-0000-0000-00005d3a7de5"
  },
  "at": {
   "00000000-0000-0000-0000-00005d1f444a": [
@@ -2716,6 +3577,14 @@
     0.0,
     "F.Cu"
    ]
+  ],
+  "00000000-0000-0000-0000-00005d3a7de5": [
+   [
+    172.085,
+    99.695,
+    180.0,
+    "B.Cu"
+   ]
   ]
  },
  "reference_sha256": "6033e916766803a28a32052255f5290dbf24f3ebbd0df16f3904c81a4f85cb39",
@@ -2727,5 +3596,16 @@
   "zones": 0,
   "refilled": 0,
   "pcbnew": null
+ },
+ "completed_types": {
+  "solder_mask_bridge": {
+   "method": "tiles",
+   "start": 2,
+   "margin_mm": 1.0,
+   "tiles": 10,
+   "splits": 2,
+   "errors": 265,
+   "max_tile_report": 182
+  }
  }
 }

@@ -569,6 +569,25 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
                                              for v in left[:LEFT_OUT_KEEP]]}
                 det["designer_capped"] = sorted(set(designer.get("capped_types") or []) & set(err_types))
                 det["teardrops"] = teardrops(tree)
+                # R9 (2) (comms/reviews/2026-10-15-review-c1-005223.md): a type at KiCad's cap whose reported errors
+                # are all excused may hide a router error past the cap: finish it on tiles of this board
+                # (eval.rulesets.complete_capped) and count what the designer list does not hold; if that fails, the
+                # row reads clean unknown (detail.cap_unknown), never clean
+                hidden = [t for t in capped if t in err_types and det["counted_types"].get(t, 0) == 0]
+                if hidden:
+                    from eval import rulesets  # late: rulesets reads this module's policy
+
+                    try:
+                        comp = rulesets.complete_capped(tree, inp, hidden, td / "cap-tiles")
+                        c2, l2 = split_errors({"violations": comp["violations"]}, designer, tree)
+                        res["T3_all"] += len(comp["violations"]) - sum(err_types[t] for t in hidden)
+                        res["T3_drc_errors"] += len(c2)
+                        counted = counted + c2
+                        det["cap_rerun"] = {"types": hidden, "errors": len(comp["violations"]), "counted": len(c2),
+                                            "left_out": len(l2), "record": comp["record"]}
+                    except (RuntimeError, drc.DRCError) as e:
+                        det["cap_unknown"] = hidden
+                        det["cap_rerun"] = {"types": hidden, "error": f"{type(e).__name__}: {e}"[:300]}
             # legal completion: delete copper named in any counted error and strip fills of zones named in one,
             # repeated until no copper is named (the 199-per-type cap can hide items in the first report)
             legal = copy.deepcopy(tree)
@@ -644,8 +663,11 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
         res["flags"].append("T3")
     if det.get("copy_similarity", 0.0) >= COPY_THRESHOLD:
         res["flags"].append("copy")
+    if det.get("cap_unknown"):
+        res["flags"].append("cap")
     res["clean_pass"] = (res["T0_integrity_ok"] is True and res["T1_shorts"] == 0
-                         and res["T2_legal_completion"] == 1.0 and res["T3_drc_errors"] == 0)
+                         and res["T2_legal_completion"] == 1.0 and res["T3_drc_errors"] == 0
+                         and not det.get("cap_unknown"))
     return res
 
 
