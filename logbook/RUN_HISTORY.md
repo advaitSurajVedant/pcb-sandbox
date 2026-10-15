@@ -653,3 +653,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-13 23:04 | lead:REVIEW | ok | 17 | 24/9.2k (474.3k) | 5 | 0 | 0312d178 | The review for cycle 20261013-230111-c1 is done: nothing was scored and nothing was order… |
 | | logbook | | | | | | b3d994e6 | run history and failures updated |
 
+near-cap referee 105
