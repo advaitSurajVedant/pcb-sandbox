@@ -1,0 +1,141 @@
+{
+ "suite": "dev-v2-rs",
+ "tool": "scoreboard/tools/e9_tables.py",
+ "runs": [
+  {
+   "run": "fr-keepout@v21-e9-r1",
+   "dir": "runs/eval/fr-keepout@v21-e9-r1/dev-v2-rs",
+   "kind": "dev",
+   "rows_sha256": "ec1c669ffda32f5f5d21157921af08c844e3450c01e9a57039f9862e8dd324ae",
+   "tree": "147094a556c5f9c14895154bba4ed71008e4a6f5",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 56,
+    "bands": {
+     "small": {
+      "n": 26,
+      "clean": 20,
+      "mean_T2": 0.973582
+     },
+     "medium": {
+      "n": 13,
+      "clean": 6,
+      "mean_T2": 0.95869
+     },
+     "large": {
+      "n": 17,
+      "clean": 6,
+      "mean_T2": 0.909782
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 32,
+    "mean_T2": 0.950757,
+    "mean_T2_uncensored": 0.950757,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 106,
+    "T3_unmeasured": [],
+    "T3_all": 3567,
+    "cap_flagged": [],
+    "layout_clean": {
+     "n": 32,
+     "side_by_side": 0.046873,
+     "wasted_mm2": 20.602733,
+     "via_spots": 10.3125,
+     "area_per_join_mm2": 11.02199
+    }
+   }
+  },
+  {
+   "run": "fr-keepout@v23-e9-r1",
+   "dir": "runs/eval/fr-keepout@v23-e9-r1/dev-v2-rs",
+   "kind": "dev",
+   "rows_sha256": "dcb38815dab66f8b554786a820410250cb6b86804695484666510f6516f12966",
+   "tree": "147094a556c5f9c14895154bba4ed71008e4a6f5",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 56,
+    "bands": {
+     "small": {
+      "n": 26,
+      "clean": 21,
+      "mean_T2": 0.988757
+     },
+     "medium": {
+      "n": 13,
+      "clean": 8,
+      "mean_T2": 0.983123
+     },
+     "large": {
+      "n": 17,
+      "clean": 6,
+      "mean_T2": 0.930725
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 35,
+    "mean_T2": 0.969832,
+    "mean_T2_uncensored": 0.969832,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 63,
+    "T3_unmeasured": [],
+    "T3_all": 3524,
+    "cap_flagged": [],
+    "layout_clean": {
+     "n": 35,
+     "side_by_side": 0.048818,
+     "wasted_mm2": 23.610279,
+     "via_spots": 11.485714,
+     "area_per_join_mm2": 11.394927
+    }
+   }
+  },
+  {
+   "run": "fr-keepout@v25-e9-r1",
+   "dir": "runs/eval/fr-keepout@v25-e9-r1/dev-v2-rs",
+   "kind": "dev",
+   "rows_sha256": "46cd73480d915224aad171e15604461e696d97f73b2472fcd50054609821fdf8",
+   "tree": "147094a556c5f9c14895154bba4ed71008e4a6f5",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 56,
+    "bands": {
+     "small": {
+      "n": 26,
+      "clean": 23,
+      "mean_T2": 0.983697
+     },
+     "medium": {
+      "n": 13,
+      "clean": 8,
+      "mean_T2": 0.967779
+     },
+     "large": {
+      "n": 17,
+      "clean": 6,
+      "mean_T2": 0.91022
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 37,
+    "mean_T2": 0.957696,
+    "mean_T2_uncensored": 0.957696,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 65,
+    "T3_unmeasured": [],
+    "T3_all": 3526,
+    "cap_flagged": [],
+    "layout_clean": {
+     "n": 37,
+     "side_by_side": 0.043871,
+     "wasted_mm2": 19.715055,
+     "via_spots": 10.567568,
+     "area_per_join_mm2": 10.453323
+    }
+   }
+  }
+ ]
+}
