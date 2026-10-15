@@ -10,7 +10,10 @@ of PLACEMENT only. The four track-width suites of e8's rule 4C (eval/suites/w1/:
 board's neck file and, on the boards whose rule file the designer's widths change, that rule file; REVIEW
 c20261014-132608 R7) are left out of the e6/e7 comparison only through their own pin: the manifests by blob id
 (W1_MANIFESTS), every other file by the sha256 its manifest lists; w1_problems names a file not listed, a listed
-file missing and a changed byte."""
+file missing and a changed byte. Evaluator e9 (eval/PROTOCOL.md section 13; program.md Goal contract, approved
+2026-10-14) pins its scoring files (E9_FILES), its reader plumbing (E9_READER_FILES) and its two rule-set suites
+(eval/suites/rs/: each manifest by blob id, each board's six overlay files by the sha256 its manifest lists) the
+same way."""
 from __future__ import annotations
 
 import hashlib
@@ -97,6 +100,44 @@ W1_MANIFESTS = {
     "place-v2-w1": "4d8bb74529eebcde3ac7ca85256afb0f4a614f7e",
 }
 W1_FILES = 346
+# Evaluator e9 = e8 with one rule set a board in place of e8's per-net width rule (eval/PROTOCOL.md section 13):
+# the designer list left out of T3, zones refilled before DRC, KiCad's report limit completed on tiles, T2 over the
+# designer's required joins, the four layout numbers. Its scoring files by blob id: metrics.py replaces e8's, the
+# others are new.
+E9_FILES = {
+    "eval/connectivity.py": "dcf980fceed3f506a6588e76c9ad37acc0a11a75",
+    "eval/layout.py": "553a7987f07f541c4e6629a5211f8716a8ca6d04",
+    "eval/metrics.py": "a151d8cca1426670d844ecbfacbb63096e4d3967",
+    "eval/refill.py": "60e5239a360fe8c1f669a4211877eddff3c72c97",
+    "eval/refill_pcbnew.py": "00d1007c4e3f822e118b1e5378e28e90ef5d8ea0",
+    "eval/rulesets.py": "07c5d3a1e3241a86a2ad93370869fb8622bd01ea",
+    "eval/tests/test_caps_e9.py": "7f2c8e0217ded7ce16cf37295eebe0668ba1916e",
+    "eval/tests/test_connectivity.py": "e747d27f31ec59fb47ab249f9816681b97d0c8d1",
+    "eval/tests/test_layout.py": "740edf6d8b3df291420f19f106baaba68f405c56",
+    "eval/tests/test_refill.py": "9cae27d6ba3aae3af389eed53db40c2c8211a709",
+    "eval/tests/test_rs_e9.py": "1551056d08ed4cc0ed2437422373da859a7d6664",
+    "eval/tests/test_rulesets.py": "80668d88ecdf1d520f94361a64532b015878ceba",
+}
+# e9's reader plumbing: the rs suites reach the input tiers() scores (rs_cases.py), rows keep the e9 detail keys
+# (run_suite.py, e2e.py), a placed board carries the rule set, designer list, required joins and layout file
+# (e2e.CARRY_EXTS), and the placement job entry of REVIEW c20261015-040054 R14 (jobs/place_release.py: it stays
+# as committed). e2e.py and place_suite.py are of the placement set: checked by the hidden-path test below.
+E9_READER_FILES = {
+    "eval/e2e.py": "96d27d73bfcb03a0bf51cea10d56ce59fe06d794",
+    "eval/jobs/place_release.py": "e28b8c5e21875574e6608101f903c616f0c2ad25",
+    "eval/place_suite.py": "80f042415427b5b7b9705e99932eb7e036460606",
+    "eval/rs_cases.py": "3ae88327459669a48b370e94f76f59cd5b616390",
+    "eval/run_suite.py": "b90ae86b18a53567663e4866b04c1a50559e97e6",
+    "eval/tests/test_w1_cases.py": "8a03ab637f7d50488a1b8e0737c14c8b78527c0c",
+}
+RS_DIR = "eval/suites/rs"
+RS_MANIFESTS = {
+    "dev-v2-rs": "b7adf8d7e2cf5b9192ca82979f66da7f6ff36a76",
+    "place-v2-rs": "873b1e5c2783a08067318fe0aa892b7310f8ee4e",
+}
+RS_OVERLAY = ("input.kicad_pro", "input.kicad_dru", "input.rules.json", "input.designer.json", "input.required.json",
+              "input.layout.json")
+RS_FILES = 548  # 2 manifests + 91 boards x 6 overlay files
 
 
 def _git(*args: str) -> bytes:
@@ -123,6 +164,32 @@ def w1_problems(root: Path) -> list[str]:
                 want[f"{suite}/{b['id']}/{n}"] = b["sha256"][n]
     found = {p.relative_to(root).as_posix(): p for p in root.rglob("*") if p.is_file() or p.is_symlink()}
     manifests = {f"{s}/{s}.json" for s in W1_MANIFESTS}
+    problems += [f"not listed: {rel}" for rel in sorted(set(found) - set(want) - manifests)]
+    for rel, digest in sorted(want.items()):
+        p = found.get(rel)
+        if p is None:
+            problems.append(f"listed and missing: {rel}")
+        elif p.is_symlink() or hashlib.sha256(p.read_bytes()).hexdigest() != digest:
+            problems.append(f"not the sha256 its manifest lists: {rel}")
+    return problems
+
+
+def rs_problems(root: Path) -> list[str]:
+    """Every file under root (eval/suites/rs/ or a copy of it) against e9's pins: each manifest by its blob id, each
+    board's six overlay files by the sha256 its manifest lists. Returns the problems, [] when there are none."""
+    problems: list[str] = []
+    want: dict[str, str] = {}
+    for suite, blob in RS_MANIFESTS.items():
+        rel = f"{suite}/{suite}.json"
+        data = (root / rel).read_bytes() if (root / rel).is_file() else None
+        if data is None or _blob_id(data) != blob:
+            problems.append(f"manifest missing or not its pinned content: {rel}")
+            continue
+        for b in json.loads(data)["boards"]:
+            for n in RS_OVERLAY:
+                want[f"{suite}/{b['id']}/{n}"] = b["sha256"][n]
+    found = {p.relative_to(root).as_posix(): p for p in root.rglob("*") if p.is_file() or p.is_symlink()}
+    manifests = {f"{s}/{s}.json" for s in RS_MANIFESTS}
     problems += [f"not listed: {rel}" for rel in sorted(set(found) - set(want) - manifests)]
     for rel, digest in sorted(want.items()):
         p = found.get(rel)
@@ -162,8 +229,19 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     assert sorted(p for p in E8_READER_FILES if p not in then) == ["eval/tests/test_w1_cases.py", "eval/w1_cases.py"]
     assert not [p for p in E8_HIDDEN_FILES if p in frozen or p.startswith("eval/canaries/") or p in E8_FILES
                 or p in E8_READER_FILES]
+    # e9's files: none is exempt or of the hidden-test plumbing; metrics.py replaces e8's bytes, the rest are new
+    assert not [p for p in E9_FILES if p in EXEMPT or p in E8_HIDDEN_FILES or p in E8_READER_FILES or p in G1_FILES]
+    assert sorted(p for p in E9_FILES if p in then or p in E8_FILES) == ["eval/metrics.py"]
+    assert E9_FILES["eval/metrics.py"] not in (E8_FILES["eval/metrics.py"], then["eval/metrics.py"])
+    # e9's readers: no scoring file; run_suite.py and test_w1_cases.py replace e8's reader bytes
+    assert not [p for p in E9_READER_FILES if p in frozen or p.startswith("eval/canaries/") or p in E9_FILES
+                or p in E8_HIDDEN_FILES]
+    assert sorted(p for p in E9_READER_FILES if p not in then) == [
+        "eval/jobs/place_release.py", "eval/rs_cases.py", "eval/tests/test_w1_cases.py"]
+    assert not [p for p in E9_READER_FILES if p in E8_READER_FILES and E9_READER_FILES[p] == E8_READER_FILES[p]]
     want = then | E7_FILES | G1_FILES | E8_FILES | {p: b for p, b in E8_READER_FILES.items() if p not in EXEMPT}
     want |= {p: b for p, b in E8_HIDDEN_FILES.items() if p not in EXEMPT}
+    want |= E9_FILES | {p: b for p, b in E9_READER_FILES.items() if p not in EXEMPT}
     # eval/suites/w1/ is new since e6 and none of e7's, g1's or e8's code: it is left out below only by its own pin
     assert not [p for p in set(want) | EXEMPT if p.startswith(W1_DIR + "/")]
     w1 = {p for p in now if p.startswith(W1_DIR + "/")}
@@ -171,6 +249,13 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     assert not problems, f"eval/suites/w1/ is not its pinned content: {problems[:10]}"
     assert len(w1) == W1_FILES, f"eval/suites/w1/ holds {len(w1)} files git sees, not {W1_FILES}"
     now = [p for p in now if p not in w1]
+    # eval/suites/rs/ (e9's two rule-set suites) likewise: left out below only by its own pin
+    assert not [p for p in set(want) | EXEMPT if p.startswith(RS_DIR + "/")]
+    rs = {p for p in now if p.startswith(RS_DIR + "/")}
+    problems = rs_problems(ROOT / RS_DIR)
+    assert not problems, f"eval/suites/rs/ is not its pinned content: {problems[:10]}"
+    assert len(rs) == RS_FILES, f"eval/suites/rs/ holds {len(rs)} files git sees, not {RS_FILES}"
+    now = [p for p in now if p not in rs]
     changed = sorted(p for p in now if p not in EXEMPT and (
         p not in want or not (ROOT / p).is_file() or _blob_id((ROOT / p).read_bytes()) != want[p]))
     gone = sorted(p for p in want if p not in EXEMPT and p not in now)
@@ -189,7 +274,9 @@ def test_the_hidden_test_path_leaves_p1_as_released():
             head, path = entry.split(b"\t", 1)
             then[path.decode()] = head.split()[2].decode()
     changed = sorted(p for p in PLACEMENT if p != "eval/tests/test_p1_release.py"
-                     and _blob_id((ROOT / p).read_bytes()) != E8_READER_FILES.get(p, then.get(p)))
+                     and _blob_id((ROOT / p).read_bytes())
+                     != E9_READER_FILES.get(p, E8_READER_FILES.get(p, then.get(p))))
     assert sorted(p for p in PLACEMENT if p in E8_READER_FILES) == ["eval/e2e.py", "eval/place_suite.py"]
-    assert not changed, f"not p1's bytes (c7abc45) and not e8's reader plumbing: {changed}"
+    assert sorted(p for p in PLACEMENT if p in E9_READER_FILES) == ["eval/e2e.py", "eval/place_suite.py"]
+    assert not changed, f"not p1's bytes (c7abc45) and not e9's reader plumbing: {changed}"
     assert all((ROOT / p).is_file() for p in HIDDEN) and not set(HIDDEN) & set(then)

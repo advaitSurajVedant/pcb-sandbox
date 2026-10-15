@@ -81,6 +81,9 @@ def test_designer_of(tmp_path):
     inp.with_suffix(metrics.DESIGNER_SUFFIX).write_text(json.dumps({"errors": [], "owner": {}, "at": {}}))
     assert metrics.designer_of(inp)["errors"] == []
     assert metrics.DESIGNER_SUFFIX in e2e.CARRY_EXTS
+    # placement rows need the frozen required connections and the layout file too (2b-ii: rows lacked layout)
+    assert metrics.connectivity.REQUIRED_SUFFIX in e2e.CARRY_EXTS
+    assert metrics.layout.LAYOUT_SUFFIX in e2e.CARRY_EXTS
 
 
 def test_teardrop_count():
