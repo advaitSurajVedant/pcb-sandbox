@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: undefer = undefer + in_progress, or claim skips it; hold a request filed before green](review_undefer_needs_in_progress_and_held_request.md) — status: held
 - [REVIEW: a role's wrapper that makes gpu-run run uncommitted scripts — rule it out](review_wrapper_around_human_tool_guard.md) — rg the tool's guard; R13
 - [REVIEW: checks that ran before the step's last code edit don't accept](review_acceptance_ran_before_last_code_edit.md) — mtimes; rerun via gpu-run first; R12
 - [REVIEW: an exact-value acceptance needs repeat runs of that board first](review_exact_value_acceptance_needs_repeat_runs.md) — capped KiCad report is a draw; R11
