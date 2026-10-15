@@ -32,8 +32,9 @@ case "$(head -c 8192 "$0" 2> /dev/null | tr -dc '\r' | head -c 1)" in ?*) _t="${
 #                       restarts cycles that stopped on their own (crash, reboot); pcb heal off|on
 #   pcb torch [status]  PyTorch for the agents' GPU jobs: pcb torch start downloads it in the background (the cycles go
 #                       on) and it's added to the project between two cycles; pcb torch cancel
-#   pcb approach        the clean-boards plan you approved on 2026-10-14: it goes into program.md before the next
-#                       cycle, with its first tasks and a message to the lead; pcb approach apply puts it in now
+#   pcb approach        your plans for the agents (the clean boards of 2026-10-14, the group routing of 2026-10-15):
+#                       each goes into program.md once before the next cycle, with its first tasks and a message to
+#                       the lead; pcb approach apply puts them in now
 #
 # A cycle: lead plans, builder works, referee checks, lead reviews (tools/cycle.py). Every step is committed;
 # anything a role wasn't allowed to touch is undone. After a cycle with problems the supervisor role diagnoses
@@ -47,7 +48,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="7.14"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="7.15"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -2916,7 +2917,7 @@ cmd_loop() {   # runs inside the tmux session that pcb start creates
     while busy && [[ ! -f STOP ]]; do setstate "another run is active (the systemd timer?); checking again in 5 min"; nap 300; done
     [[ -f STOP ]] && continue
     wait_lock                       # a chat or inbox session that is open finishes first
-    approach_apply                  # the clean-boards plan you approved, once (pcb approach)
+    approach_apply                  # the plans you approved, each once (pcb approach)
     apply_decisions
     torch_apply                     # PyTorch, once it's downloaded and checked (pcb torch)
     stash_leftovers "before cycle $((done_n + 1))" || { drop_lock; setstate "paused: couldn't set aside uncommitted changes (git stash failed)"; break; }
@@ -3371,17 +3372,20 @@ cmd_github() {   # pcb github [setup <owner/repo> | push | off | on]
   esac
 }
 
-# ------------------------------------------------------------------ the clean-boards plan (approved 2026-10-14)
-# Your new plan goes into the repository once, between two cycles: program.md's goal, milestone, method direction and
-# plateau rules (the old program.md is kept in docs/), its background in docs/PCB_CLEAN_BOARDS_PLAN.md, the first two
-# tasks (label clean-boards) and a message to the lead. pcb approach shows it, or applies it now while no cycle runs.
-APPROACH_ID="2026-10-14"
-APPROACH_MARK="(the clean-boards plan"
-approach_done() { [[ -f "$STATE/approach-$APPROACH_ID.done" ]]; }
-approach_py() {   # approach_py <plan file> <repo> <out dir>: patches program.md, writes the doc; tasks and message to <out>
+# ------------------------------------------------------------------ your plans for the agents (2026-10-14 and later)
+# Each plan you approved goes into the repository once, in order, between two cycles: its sections of program.md (the
+# file as it was before is kept in docs/), its background doc, its first tasks and a message to the lead. pcb approach
+# shows where they stand, or puts them in now while no cycle runs.
+PLANS=("2026-10-14|clean_plan.md|clean-boards|the clean-boards plan|docs/PCB_CLEAN_BOARDS_PLAN.md"
+       "2026-10-15|group_plan.md|group-routing|the group-routing plan|docs/PCB_GROUP_ROUTING_PLAN.md")
+plan_field() { local -a f; IFS='|' read -r -a f <<< "$1"; printf '%s' "${f[$2]}"; }
+plan_done() { [[ -f "$STATE/approach-$1.done" ]]; }
+approach_done() { local p; for p in "${PLANS[@]}"; do plan_done "$(plan_field "$p" 0)" || return 1; done; return 0; }
+approach_py() {   # approach_py <plan file> <repo> <out dir> <mark> <plan id>: patches program.md (once: its mark is in it
+                  # afterwards), writes the doc; the plan's tasks and its message go to <out dir>
   python3 - "$@" <<'PY'
 import os, re, sys
-plan, root, out = sys.argv[1], sys.argv[2], sys.argv[3]
+plan, root, out, mark, pid = sys.argv[1:6]
 parts, cur = [], None
 for line in open(plan, encoding="utf-8").read().split("\n"):
     if line.startswith("@@@ "):
@@ -3392,21 +3396,25 @@ for line in open(plan, encoding="utf-8").read().split("\n"):
 parts = [(h, "\n".join(b).strip("\n")) for h, b in parts]
 prog_p = os.path.join(root, "program.md")
 prog = open(prog_p, encoding="utf-8").read()
-mark = "(the clean-boards plan"
 changed = []
+
+
+def span(t, name, last=False):
+    ms = list(re.finditer(r"^#{1,4}\s*" + re.escape(name) + r".*\n", t, re.M | re.I))
+    if not ms:
+        return None
+    m = ms[-1] if last else ms[0]
+    n = re.search(r"^#{1,6}\s", t[m.end():], re.M)
+    return m.start(), (m.end() + n.start() if n else len(t))
+
+
 if mark not in prog:
-    keep = os.path.join(root, "docs", "program-before-2026-10-14.md")
+    keep = os.path.join(root, "docs", f"program-before-{pid}.md")
     os.makedirs(os.path.dirname(keep), exist_ok=True)
     if not os.path.exists(keep):
         open(keep, "w", encoding="utf-8").write(
-            "# program.md as it was before the clean-boards plan (2026-10-14)\n\nKept for reference; program.md is the one "
+            f"# program.md as it was before {mark.lstrip('(')} ({pid})\n\nKept for reference; program.md is the one "
             "that counts.\n\n" + prog)
-    def span(t, name):
-        m = re.search(r"^#{1,4}\s*" + re.escape(name) + r".*\n", t, re.M | re.I)
-        if not m:
-            return None
-        n = re.search(r"^#{1,6}\s", t[m.end():], re.M)
-        return m.start(), (m.end() + n.start() if n else len(t))
     for h, body in parts:
         if not h.startswith("program: "):
             continue
@@ -3415,7 +3423,7 @@ if mark not in prog:
         if name.startswith("Approved by you ("):
             if sp:
                 continue
-            prev = span(prog, "Approved by you")
+            prev = span(prog, "Approved by you", last=True)   # after the newest approval section
             at = prev[1] if prev else len(prog)
             head, tail = prog[:at].rstrip("\n"), prog[at:].lstrip("\n")
             prog = head + "\n\n" + body + "\n" + ("\n" + tail if tail else "")
@@ -3445,48 +3453,57 @@ for h, body in parts:
 print(", ".join(changed))
 PY
 }
-seed_tasks_clean() {   # seed_tasks_clean <dir from approach_py>: the plan's first tasks, once per repository
+seed_tasks_plan() {   # seed_tasks_plan <dir from approach_py> <label> <plan name>: its first tasks, once per repository
   [[ -d "$ROOT/.beads" ]] || return 0
   local n ids=() id f
-  n="$(cd "$ROOT" && bd list --all -l clean-boards -n 1 --json 2> /dev/null | jq 'length' 2> /dev/null)"
+  n="$(cd "$ROOT" && bd list --all -l "$2" -n 1 --json 2> /dev/null | jq 'length' 2> /dev/null)"
   [[ "${n:-0}" == 0 ]] || return 0
   for f in "$1"/task-*.role; do
     [[ -e "$f" ]] || continue
-    id="$(seed_one "$(cat "$f")" "$(cat "${f%.role}.prio")" "$(cat "${f%.role}.title")" clean-boards < "${f%.role}.desc")"
+    id="$(seed_one "$(cat "$f")" "$(cat "${f%.role}.prio")" "$(cat "${f%.role}.title")" "$2" < "${f%.role}.desc")"
     [[ -n "$id" ]] && ids+=("$id")
   done
-  (( ${#ids[@]} )) || { warn "  couldn't create the plan's first tasks (beads); the lead creates them from program.md"; return 0; }
-  good "the clean-boards plan's first ${#ids[@]} tasks are ready for the agents (bd list -l clean-boards)"
-  commit_beads "the clean-boards plan's first tasks"
-  event approach part tasks ids "${ids[*]}"
+  (( ${#ids[@]} )) || { warn "  couldn't create the first tasks of $3 (beads); the lead creates them from program.md"; return 0; }
+  good "$3: ${#ids[@]} first tasks are ready for the agents (bd list -l $2)"
+  commit_beads "the first tasks of $3"
+  event approach part tasks plan "$3" ids "${ids[*]}"
 }
-approach_apply() {   # once, between two cycles; the caller holds the pcb lock (or nothing runs)
+approach_apply() {   # each plan not in yet, in order, between two cycles; the caller holds the pcb lock (or nothing runs)
   [[ -f "$ROOT/program.md" ]] || return 0
-  approach_done && return 0
   busy && return 0
-  local tmp changed
-  tmp="$(mktemp -d)" || return 0
-  embedded clean_plan.md > "$tmp/plan.md"
-  if [[ ! -s "$tmp/plan.md" ]] || ! changed="$(approach_py "$tmp/plan.md" "$ROOT" "$tmp" 2>> "$tmp/err")"; then
-    warn "  couldn't put the clean-boards plan into program.md ($(tail -n 1 "$tmp/err" 2> /dev/null)); the next cycle tries again"
-    rm -rf "$tmp"; return 0
-  fi
-  local f files=()
-  for f in program.md docs/PCB_CLEAN_BOARDS_PLAN.md docs/program-before-2026-10-14.md; do [[ -e "$ROOT/$f" ]] && files+=("$f"); done
-  g add -- "${files[@]}" && { g diff --cached --quiet -- "${files[@]}" \
-    || g commit -q -m "human: the clean-boards plan (approved $APPROACH_ID): program.md's goal, milestone, method direction and rules; docs/PCB_CLEAN_BOARDS_PLAN.md" -- "${files[@]}"; }
-  seed_tasks_clean "$tmp"
-  [[ -s "$tmp/message.txt" && ! -f "$STATE/approach-$APPROACH_ID.message" ]] && { record_message "$(cat "$tmp/message.txt")"; touch "$STATE/approach-$APPROACH_ID.message"; }
-  touch "$STATE/approach-$APPROACH_ID.done"
-  event approach applied plan "clean boards ($APPROACH_ID)" changed "$changed"
-  say "  the clean-boards plan is in the repository${changed:+ ($changed)}; the lead reads it at its next plan"
-  rm -rf "$tmp"
+  local p id file label name doc tmp changed f
+  local -a files
+  for p in "${PLANS[@]}"; do
+    id="$(plan_field "$p" 0)"; file="$(plan_field "$p" 1)"; label="$(plan_field "$p" 2)"; name="$(plan_field "$p" 3)"; doc="$(plan_field "$p" 4)"
+    plan_done "$id" && continue
+    tmp="$(mktemp -d)" || return 0
+    embedded "$file" > "$tmp/plan.md"
+    if [[ ! -s "$tmp/plan.md" ]] || ! changed="$(approach_py "$tmp/plan.md" "$ROOT" "$tmp" "($name" "$id" 2>> "$tmp/err")"; then
+      warn "  couldn't put $name into program.md ($(tail -n 1 "$tmp/err" 2> /dev/null)); the next cycle tries again"
+      rm -rf "$tmp"; return 0
+    fi
+    files=()
+    for f in program.md "$doc" "docs/program-before-$id.md"; do [[ -e "$ROOT/$f" ]] && files+=("$f"); done
+    g add -- "${files[@]}" && { g diff --cached --quiet -- "${files[@]}" \
+      || g commit -q -m "human: $name (approved $id): program.md's goal, method direction and rules; $doc" -- "${files[@]}"; }
+    seed_tasks_plan "$tmp" "$label" "$name"
+    [[ -s "$tmp/message.txt" && ! -f "$STATE/approach-$id.message" ]] && { record_message "$(cat "$tmp/message.txt")"; touch "$STATE/approach-$id.message"; }
+    touch "$STATE/approach-$id.done"
+    event approach applied plan "$name ($id)" changed "$changed"
+    say "  $name is in the repository${changed:+ ($changed)}; the lead reads it at its next plan"
+    rm -rf "$tmp"
+  done
 }
-cmd_approach() {   # pcb approach [apply]: the clean-boards plan's state; apply puts it in now if no cycle runs
+cmd_approach() {   # pcb approach [apply]: where your plans stand; apply puts the ones not in yet in now, if no cycle runs
   [[ -f "$ROOT/CLAUDE.md" ]] || die "No sandbox at $ROOT."
-  if approach_done; then say "The clean-boards plan ($APPROACH_ID) is in the repository (program.md, docs/PCB_CLEAN_BOARDS_PLAN.md)."; return 0; fi
-  if [[ "${1:-}" != apply ]]; then say "The clean-boards plan ($APPROACH_ID) goes in before the next cycle; pcb approach apply puts it in now."; return 0; fi
-  if busy || ! take_lock; then say "A cycle is running: the plan goes in before the next one."; return 0; fi
+  local p
+  for p in "${PLANS[@]}"; do
+    if plan_done "$(plan_field "$p" 0)"; then say "$(plan_field "$p" 3) ($(plan_field "$p" 0)) is in the repository (program.md, $(plan_field "$p" 4))."
+    else say "$(plan_field "$p" 3) ($(plan_field "$p" 0)) goes in before the next cycle; pcb approach apply puts it in now."; fi
+  done
+  approach_done && return 0
+  [[ "${1:-}" == apply ]] || return 0
+  if busy || ! take_lock; then say "A cycle is running: the plans go in before the next one."; return 0; fi
   approach_apply; apply_decisions
   drop_lock
 }
@@ -9403,7 +9420,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "7.14"
+REV = "7.15"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -11541,7 +11558,7 @@ def parse_board(path, text=None):
         elif k == "zone":
             n = net_of(node)
             for fp in children(node, "filled_polygon"):
-                L = child(fp, "layer")
+                L = child(fp, "layer") or child(node, "layer")   # a KiCad 5 fill names no layer: its zone's
                 if not L or str(L[1]) not in li:
                     continue
                 pts = []
@@ -16309,9 +16326,11 @@ SUITE_ABOUT = {
     "place-v1": "the first placement test set, real boards",
     "dev-v1": "the older router set: a few real boards and many made-up ones",
     "smoke-v1": "small boards for a quick check",
+    "dev": "the older router set (dev-v1): a few real boards and many made-up ones",
+    "smoke": "small boards for a quick check (smoke-v1)",
 }
 SUITE_ORDER = ["dev-v2-w1", "dev-v2", "place-v2-w1", "place-v2", "place-v1-w1", "place-v1", "dev-v1-w1", "dev-v1",
-               "smoke-v1"]
+               "dev", "smoke-v1", "smoke"]
 ERROR_WORDS = {
     "unconnected_items": "missing connection", "track_width": "wire too thin",
     "eval_track_width": "wire thinner than the designer's", "clearance": "copper too close together",
@@ -16615,9 +16634,11 @@ def explorer_suites():
         about = SUITE_ABOUT.get(base, "")
         if s["id"] != base:
             about = (about + "; " if about else "") + "scored with the newer width rule"
+        nv = len({run_version(i)[1] for i in s["ids"]})
         out.append({"id": s["id"], "about": about, "boards": len(boards), "runs": s["runs"], "newest": s["newest"],
-                    "kind": "place" if "place" in s["kinds"] else "route",
-                    "versions": len({run_version(i)[1] for i in s["ids"]})})
+                    "kind": "place" if "place" in s["kinds"] else "route", "versions": nv,
+                    # a test set of its own, or one-off runs (a set named after a commit, a stale or unscored run)
+                    "main": s["id"] in SUITE_ORDER or base in SUITE_ABOUT or nv >= 2})
     rank = {k: i for i, k in enumerate(SUITE_ORDER)}
     out.sort(key=lambda s: (rank.get(s["id"], 99), -s["newest"]))
     return out
@@ -16742,6 +16763,125 @@ def explorer_cell(suite, key, board):
         "band": band_of(size.get("pads")), "input": str(inp.relative_to(ROOT)) if inp else "",
         "reference": str(ref.relative_to(ROOT)) if ref else "", "designer": str(des.relative_to(ROOT)) if des else ""},
         "runs": out}
+
+
+def board_clearance(p):
+    """The board's smallest copper gap in mm: its project file's net classes and minimum, else (an older board) the net
+    classes written in the board itself, else 0.2."""
+    vals = []
+    for cand in (p.with_suffix(".kicad_pro"), p.parent / "input.kicad_pro"):
+        try:
+            if cand.is_file():
+                j = json.loads(read(cand))
+                for c in ((j.get("net_settings") or {}).get("classes") or []):
+                    v = c.get("clearance") if isinstance(c, dict) else None
+                    if isinstance(v, (int, float)) and v > 0:
+                        vals.append(float(v))
+                v = (((j.get("board") or {}).get("design_settings") or {}).get("rules") or {}).get("min_clearance")
+                if isinstance(v, (int, float)) and v > 0:
+                    vals.append(float(v))
+                if vals:
+                    break
+        except (ValueError, AttributeError):
+            vals = []
+    if not vals:
+        head = read(p, 600000)
+        cut = min([i for i in (head.find("(module "), head.find("(footprint ")) if i > 0] or [len(head)])
+        vals = [float(x) for x in re.findall(r"\(net_class\b[^()]*(?:\([^()]*\)[^()]*)*?\(clearance\s+([\d.]+)\)", head[:cut])]
+    vals = [v for v in vals if 0.02 <= v <= 2.0]
+    return round(min(vals), 4) if vals else 0.2
+
+
+def layout_metrics(path, c=None):
+    """Four numbers on how a board's copper is laid out (7.14's group-routing note): the share of wire length running
+    beside another net's wire at the minimum gap ("bundled"), the gap area wider than the minimum but too narrow for
+    another wire ("wasted"), its vias and the separate spots they sit in, and the routing area (length times width
+    plus gap). c is the minimum gap in mm; give the same c to compare two boards."""
+    p = inside(str(path or ""), "runs", "data", "eval")
+    if not p or p.suffix != ".kicad_pcb" or not p.is_file() or p.is_symlink():
+        raise ValueError("not a board in the repository")
+    try:
+        c = float(c) if c not in (None, "") else board_clearance(p)
+    except (TypeError, ValueError):
+        raise ValueError("c must be a gap in mm") from None
+    if not 0.02 <= c <= 2.0:
+        raise ValueError("c must be between 0.02 and 2 mm")
+    st = p.stat()
+
+    def build():
+        b = board(str(p.relative_to(ROOT)))
+        segs = []
+        for t in b["tracks"]:
+            segs.append((t[0], t[1], t[2], t[3], t[4], t[5], t[6]))
+        for a in b["arcs"]:
+            pts = a[3]
+            for j in range(0, len(pts) - 2, 2):
+                segs.append((pts[j], pts[j + 1], pts[j + 2], pts[j + 3], a[1], a[0], a[2]))
+        rows = []
+        for (x1, y1, x2, y2, w, layer, net) in segs:
+            ln = math.hypot(x2 - x1, y2 - y1)
+            if ln > 1e-4:
+                rows.append((x1, y1, x2, y2, w, layer, net, ln, (x2 - x1) / ln, (y2 - y1) / ln))
+        cell, grid = 1.0, {}
+        for i, r in enumerate(rows):
+            n = max(1, int(r[7] / (cell / 2)))
+            keys = {(r[5], int(math.floor((r[0] + (r[2] - r[0]) * k / n) / cell)),
+                     int(math.floor((r[1] + (r[3] - r[1]) * k / n) / cell))) for k in range(n + 1)}
+            for key in keys:
+                grid.setdefault(key, []).append(i)
+        near = {}
+        for (layer, gx, gy), idx in grid.items():
+            around = [j for dx in (-1, 0, 1) for dy in (-1, 0, 1) for j in grid.get((layer, gx + dx, gy + dy), ())]
+            for i in idx:
+                near.setdefault(i, set()).update(around)
+        bundled, wasted = [0.0] * len(rows), 0.0
+        for i, js in near.items():
+            s = rows[i]
+            for j in js:
+                if j <= i:
+                    continue
+                t = rows[j]
+                if s[6] == t[6] or abs(s[8] * t[9] - s[9] * t[8]) > 0.05:   # same net, or not parallel (about 3 degrees)
+                    continue
+                mx, my = (t[0] + t[2]) / 2, (t[1] + t[3]) / 2
+                d = abs((mx - s[0]) * s[9] - (my - s[1]) * s[8])
+                a1 = (t[0] - s[0]) * s[8] + (t[1] - s[1]) * s[9]
+                a2 = (t[2] - s[0]) * s[8] + (t[3] - s[1]) * s[9]
+                ov = min(s[7], max(a1, a2)) - max(0.0, min(a1, a2))
+                if ov <= 0.05:
+                    continue
+                gap = d - (s[4] + t[4]) / 2
+                if gap < -1e-3:
+                    continue
+                if gap <= 1.25 * c + 0.01:
+                    bundled[i] += ov
+                    bundled[j] += ov
+                elif gap < max(s[4], t[4]) + 2 * c:
+                    wasted += (gap - c) * ov
+        total = sum(r[7] for r in rows)
+        vias = b["vias"]
+        parent = list(range(len(vias)))
+
+        def find(a):
+            while parent[a] != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+        vg = {}
+        for i, v in enumerate(vias):
+            vg.setdefault((int(v[0] // 2), int(v[1] // 2)), []).append(i)
+        for i, v in enumerate(vias):
+            reach = max(1.5, 3 * v[2])
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    for j in vg.get((int(v[0] // 2) + dx, int(v[1] // 2) + dy), ()):
+                        if j > i and math.hypot(vias[j][0] - v[0], vias[j][1] - v[1]) <= reach:
+                            parent[find(i)] = find(j)
+        return {"path": str(p.relative_to(ROOT)), "c": c, "tracks_mm": round(total, 1),
+                "bundled": round(sum(min(bd, r[7]) for bd, r in zip(bundled, rows)) / total, 4) if total else None,
+                "wasted_mm2": round(wasted, 2), "vias": len(vias), "via_spots": len({find(i) for i in range(len(vias))}),
+                "area_mm2": round(sum(r[7] * (r[4] + c) for r in rows), 1)}
+    return cached(("layout", str(p), st.st_mtime, st.st_size, c), 3600, build)
 
 
 def kicad_cli():
@@ -16947,6 +17087,8 @@ class Handler(BaseHTTPRequestHandler):
                                          (lambda: {"suites": explorer_suites(), "words": ERROR_WORDS})))
             if url.path == "/api/explorer/cell":
                 return self.jsend(explorer_cell(arg("suite"), arg("col"), arg("board")))
+            if url.path == "/api/explorer/layout":
+                return self.jsend(layout_metrics(arg("path"), arg("c")))
             if url.path == "/api/requests":
                 # beads is a small embedded database the agents write to: ask it rarely while a cycle runs
                 PAGE_SEEN[0] = time.time()
@@ -19341,10 +19483,12 @@ $("oldprog").addEventListener("toggle", () => { if ($("oldprog").open) { refresh
 const BX_SET = {"dev-v2": "Router test", "dev-v2-w1": "Router test, new width rule", "place-v2": "Placement test",
                 "place-v2-w1": "Placement test, new width rule", "place-v1": "First placement test",
                 "place-v1-w1": "First placement test, new width rule", "dev-v1": "Older router set",
-                "dev-v1-w1": "Older router set, new width rule", "smoke-v1": "Quick check"};
+                "dev-v1-w1": "Older router set, new width rule", "smoke-v1": "Quick check", "dev": "Older router set",
+                "smoke": "Quick check"};
 const BX_STATE_WORD = {clean: "clean in every run", some: "clean in some runs", close: "almost: 97% or more routed, at most 5 errors",
                        fail: "not clean", bad: "failed: no legal board", none: "not scored"};
-let BX = null, BXS = null, BXW = {}, bxSuite = "", bxSort = "size", bxSel = null, bxL = null, bxR = null;
+let BX = null, BXS = null, BXW = {}, bxSuite = "", bxSort = "size", bxSel = null, bxL = null, bxR = null, bxMore = false;
+const BXM = {};   // layout numbers by board file and gap, as the PC measured them
 try {
   bxSuite = localStorage.getItem("pcb-bx-suite") || "";
   bxSort = localStorage.getItem("pcb-bx-sort") || "size";
@@ -19370,7 +19514,9 @@ async function loadBoards() {
 }
 function renderBxSets() {
   const box = $("bxsets"); box.textContent = "";
+  const extra = BXS.filter((s) => !s.main && s.id !== bxSuite);   // one-off runs (a set named after a commit, a stale run)
   for (const s of BXS) {
+    if (extra.includes(s) && !bxMore) continue;
     const b = el("button", "bxset"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(s.id === bxSuite));
     b.append(el("b", null, bxSetName(s.id)), el("span", null, `${s.boards} boards · ${s.versions} version${s.versions === 1 ? "" : "s"} · ${s.id}`));
     b.title = s.about || s.id;
@@ -19382,6 +19528,12 @@ function renderBxSets() {
       refreshBoards();
     };
     box.append(b);
+  }
+  if (extra.length) {
+    const m = el("button", "linkbtn", bxMore ? "Fewer test sets" : `${extra.length} more: one-off runs`); m.type = "button";
+    m.title = "Runs that made a test set of their own (named after a commit, unscored or stale runs)";
+    m.onclick = () => { bxMore = !bxMore; renderBxSets(); };
+    box.append(m);
   }
   const cur = (BXS || []).find((x) => x.id === bxSuite);
   $("bxabout").textContent = cur && cur.about ? cur.about[0].toUpperCase() + cur.about.slice(1) + "." : "";
@@ -19491,6 +19643,7 @@ async function openBx(c, b) {
   try {
     const d = await api(`/api/explorer/cell?suite=${encodeURIComponent(bxSuite)}&col=${encodeURIComponent(c.key)}&board=${encodeURIComponent(b.id)}`);
     renderBxDetail(d, c, 0);
+    det.scrollIntoView({behavior: "auto", block: "start"});
   } catch (e) { det.textContent = ""; det.append(el("div", "empty", "Couldn't read it: " + e.message)); }
 }
 function bxFigure() {
@@ -19527,6 +19680,7 @@ function renderBxDetail(d, col, ri) {
   pics.append(L.fig, R.fig); det.append(pics);
   for (const p of [bxL, bxR]) if (p && p.ro) p.ro.disconnect();
   bxL = new BoardPic(L, "left"); bxR = new BoardPic(R, "right");
+  bxL.designerPath = B.designer || "";
   bxL.peer = bxR; bxR.peer = bxL;
   const ctl = el("div", "bxctl");
   const markR = mkBtn("Mark the errors on its board", "", () => bxMark(bxR, markR));
@@ -19572,9 +19726,33 @@ function bxNumbers(tbl, d, r) {
   if (r.kind === "place") row("Placement legal", r.p0 ? "yes" : el("span", null, "no: " + (r.p0_why || []).join("; ")), null);
   row("Vias", r.vias != null ? fmtInt(r.vias) : rb ? fmtInt(rb.stats.vias) : "–", lb ? fmtInt(lb.stats.vias) : null);
   row("Copper length", r.wl != null ? `${fmtInt(r.wl)} mm` : rb ? `${fmtInt(rb.stats.length_mm)} mm` : "–", lb ? `${fmtInt(lb.stats.length_mm)} mm` : null);
+  const mR = rb && BXM[bxR.path], gap = mR && !mR.error ? mR.c : null, mL = lb && gap != null && BXM[bxL.path + "|" + gap];
+  const num = (m, f) => !m ? "measuring…" : m.error ? "couldn't measure" : f(m);
+  if (rb) {
+    row("Wires side by side", num(mR, (m) => m.bundled == null ? "no wires" : `${pct(m.bundled, 0)} of the copper`), lb ? num(mL, (m) => m.bundled == null ? "no wires" : `${pct(m.bundled, 0)} of the copper`) : null);
+    row("Wasted gaps", num(mR, (m) => `${m.wasted_mm2.toFixed(1)} mm²`), lb ? num(mL, (m) => `${m.wasted_mm2.toFixed(1)} mm²`) : null);
+    row("Via spots", num(mR, (m) => `${fmtInt(m.via_spots)} spots for ${fmtInt(m.vias)} vias`), lb ? num(mL, (m) => `${fmtInt(m.via_spots)} spots for ${fmtInt(m.vias)} vias`) : null);
+    const per = (m) => r.required ? `${(m.area_mm2 / r.required).toFixed(2)} mm²` : `${fmtInt(m.area_mm2)} mm² in all`;
+    row("Area per connection", num(mR, per), lb ? num(mL, per) : null);
+    if (mR && !mR.error) { const n = el("tr"), td = el("td", "note"); td.colSpan = 3; td.textContent = `Side by side: next to another net's wire at up to 1.25 times the minimum gap (${gap} mm here). Wasted: gaps wider than that minimum but too narrow for another wire. Via spots: vias within 1.5 mm of each other count as one spot. Area: wire length times (width + gap), per required connection.`; n.append(td); tbl.append(n); }
+    bxMeasure();
+  }
   row("Time it took", r.runtime != null ? dur(r.runtime) : "–", null);
   if (r.error) row("Error", r.error, null);
   row("Scored", `${ago(r.when)} · ${r.run}, seed ${r.seed}`, null);
+}
+async function bxMeasure() {   // the layout numbers of both pictures (the left one measured with the right one's gap)
+  const ask = async (key, url) => {
+    if (key in BXM) return false;
+    BXM[key] = null;   // asked for; filled in below (an error is kept too, so it isn't asked again and again)
+    try { BXM[key] = await api(url); } catch (e) { BXM[key] = {error: e.message}; }
+    return true;
+  };
+  let changed = false;
+  if (bxR && bxR.b) changed = await ask(bxR.path, "/api/explorer/layout?path=" + encodeURIComponent(bxR.path)) || changed;
+  const mR = bxR && BXM[bxR.path];
+  if (mR && !mR.error && bxL && bxL.b) changed = await ask(bxL.path + "|" + mR.c, `/api/explorer/layout?path=${encodeURIComponent(bxL.path)}&c=${mR.c}`) || changed;
+  if (changed && bxR && bxR.onchange) bxR.onchange();
 }
 function bxIdea(d, r) {
   const box = el("div", "bxidea");
@@ -19653,6 +19831,7 @@ class BoardPic {
   }
   empty(text) { this.b = null; this.path = ""; this.msg.hidden = false; this.msg.textContent = text; this.cap.textContent = ""; this.draw(); }
   async load(path) {
+    this.designer = !!path && path === this.designerPath;
     this.path = path; this.b = null; this.marks = null; this.msg.hidden = false; this.msg.textContent = "Loading the board…"; this.cap.textContent = ""; this.draw();
     try {
       const b = await api("/api/board?path=" + encodeURIComponent(path));
@@ -19667,7 +19846,8 @@ class BoardPic {
     const b = this.b, c = this.cap; c.textContent = ""; if (!b) return;
     const bits = [`${fmtInt(b.stats.tracks)} wire pieces`, `${fmtInt(b.stats.vias)} vias`, `${fmtInt(b.stats.length_mm)} mm of copper`];
     const unc = this.marks && this.marks.unconnected ? this.marks.unconnected.length : (b.ratsnest || []).length;
-    bits.push(unc ? `${fmtInt(unc)} connections not routed${this.marks && this.marks.unconnected ? "" : " (estimated)"}` : "everything connected");
+    if (this.designer) bits.push(this.marks ? (unc ? `${fmtInt(unc)} connections the designer left open (not required)` : "everything connected") : "the designer's own connections");
+    else bits.push(unc ? `${fmtInt(unc)} connections not routed${this.marks && this.marks.unconnected ? "" : " (estimated)"}` : "everything connected");
     if (this.marks) {
       const v = this.marks.violations || [], e = v.filter((x) => x[3] === "error").length, w = v.length - e;
       bits.push(`${fmtInt(e)} error${e === 1 ? "" : "s"} marked` + (w ? `, ${fmtInt(w)} warning${w === 1 ? "" : "s"} ${this.showWarn ? "shown" : "hidden"}` : ""));
@@ -19724,7 +19904,7 @@ class BoardPic {
     for (const v of b.vias) { ctx.fillStyle = this.c.via; ctx.beginPath(); ctx.arc(v[0], v[1], v[2] / 2, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = this.c.drill; ctx.beginPath(); ctx.arc(v[0], v[1], Math.max(v[3] / 2, px * 0.6), 0, Math.PI * 2); ctx.fill(); }
     ctx.strokeStyle = this.c.edge; ctx.lineWidth = Math.max(0.15, 1.4 * px);
     for (const e of b.edges) { ctx.beginPath(); ctx.moveTo(e[0], e[1]); for (let i = 2; i < e.length; i += 2) ctx.lineTo(e[i], e[i + 1]); ctx.stroke(); }
-    const unc = this.marks && this.marks.unconnected && this.marks.unconnected.length ? this.marks.unconnected : b.ratsnest || [];
+    const unc = this.marks && this.marks.unconnected && this.marks.unconnected.length ? this.marks.unconnected : this.designer ? [] : b.ratsnest || [];
     if (unc.length) {
       ctx.strokeStyle = this.c.rats; ctx.lineWidth = 1.3 * px; ctx.setLineDash([5 * px, 4 * px]); ctx.beginPath();
       for (const l of unc) { if (l[0] == null || l[2] == null) continue; ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); }
@@ -21098,4 +21278,192 @@ Goal: the clean rule and the rule sets of program.md's Goal contract (changed 20
 @@@ task: builder 0 [finisher] Router v26: finish until clean (DRC repair loop)
 Goal: the finisher line (program.md, Method direction 1; docs/PCB_CLEAN_BOARDS_PLAN.md, "The finisher"). Start from fr-keepout v25. Route to the board's rule set (the Referee's e9 writes them; until then the board's own rules): net-class widths and gaps in the DSN, one width per net (necks only where the rule set allows). After its passes, add a loop inside the 300 s budget: run the scorer's own DRC on the routed board (eval/drc.py with the input's rules and the scorer's severities; the designer-error list once e9 exists); stop when it is clean; else repair: delete dangling vias and wire ends; widen any thin wire to its net's width; for each clearance, hole-clearance, short or crossing error, delete the copper of the connections involved near it (the whole connection when it is short) and route those connections again with everything else kept (Freerouting on the DSN with the kept session, then the grid fallback); route the connections still missing; check again. Keep the best board seen (fewest counted errors, then most connections) and never return a worse board than the loop started from; log what each round fixed; add teardrops on pad and via joints at the end with KiCad's teardrop settings, if this KiCad can make them headless (else say so in the run card). Try it first, in your own runs, on the dev-v2 boards that are closest to clean (fully routed with 1 to 5 errors, or 97% or more routed with no error, in the newest scores) plus 5 boards that are clean now; submit it as candidate fr-keepout-v26 (skill: submit-candidate) once it makes at least 2 of the close boards clean and breaks none. Budget: 4 builder steps.
 #==> END clean_plan.md
+#==> BEGIN group_plan.md
+@@@ program: Goal contract
+## Goal contract
+The end goal (you set it on 2026-10-08): end to end, a schematic in, a placed and routed board out
+(docs/PCB_END_TO_END.md). Its headline changed on 2026-10-14 (the clean-boards plan): it counts clean boards; and its
+required connections on 2026-10-15 (the group-routing plan): they are the designer's.
+- Input, as in Quilter: the schematic with footprints assigned, and a starter board (.kicad_pcb) with the board
+  outline, stackup, design rules and netlist. Parts you fix stay where you put them (connectors, mounting holes,
+  anything sensitive or locked); every part outside the outline is the system's to place.
+- Clean: every required connection made (T2 = 1), no short (T1 = 0), the board intact (T0), P0 passed on placement
+  suites, and no error against the board's rule set (below) beyond the designer's own. An error counts unless the
+  designer's board (its placement, the suite's reference board, checked once by the scorer with the same rule set and
+  severities) has an error of the same type on the same items. Errors that come with the parts or the designer's
+  layout (overlapping or broken courtyards, a solder-mask sliver inside a footprint) are not the system's to fix; any
+  error on a track or via the system drew always counts, and so does an overlap that involves a part the system placed.
+- Required connections: exactly the designer's. A connection is required when the designer's routed board (the dev
+  pool's original, runs/fixtures/<board>/raw.kicad_pcb) makes it with copper: tracks, vias or a filled zone, by KiCad's
+  own connectivity. One the designer left open is not required and counts neither for nor against a version; one the
+  designer made through a zone counts as made on a routed board when that zone, filled, makes it there too. T2 is the
+  share of the required connections a board makes legally.
+- Rule sets: every board gets one set of design rules, written once by the Referee and frozen with its suite, the way
+  a designer sets them for a fab: the standard limits of a common fab process for its layer count (for example
+  0.15 mm minimum track and gap, 0.3 mm minimum drill with a 0.6 mm via pad, 0.13 mm annular ring, 0.3 mm copper to
+  the board edge), tightened where the board's own rules are stricter, and loosened to the fab's advanced limits only
+  where its parts need it (fine-pitch pins, as the designer's board shows); net classes from the designer's board
+  (power and ground keep their wider widths). Each net is routed at its class width, narrowed only for a short neck
+  between fine-pitch pins and never below the minimum: no width changes along a wire otherwise. Pad and via joints
+  get teardrops. The router routes to the rule set and the scorer checks against it (KiCad DRC with the board's rule
+  set); it replaces e8's per-net designer-width rule. Until the router adds teardrops on every board, joints without
+  one are reported next to the clean count instead of counted as errors.
+- Headline: the number of clean boards, per suite and per size band (small: up to 120 pads; medium: 121 to 250;
+  large: over 250), on the router suite (dev-v2) and the placement suite (place-v2), at 300 s per board for routing
+  and 600 s for placing and routing. Mean T2, the error count and the layout numbers (Plateau and pivot rules) are
+  reported next to it, never instead of it.
+- Tiers, compared lexicographically as before: P0 placement, then T0..T5 of docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md
+  §1.1 on the routed board. Only DRC-legal copper counts as a completed connection. Changes to this section need you.
+@@@ program: Method direction
+## Method direction
+Changed on 2026-10-14 (the clean-boards plan) and on 2026-10-15 (the group-routing plan); why:
+docs/PCB_CLEAN_BOARDS_PLAN.md and docs/PCB_GROUP_ROUTING_PLAN.md. The lead runs each line in comms/plans/methods.md.
+It may reorder lines that haven't started, or add new ones, with one line of reasoning in the ledger. Edit this list
+to steer it.
+1. group routing (the router line, fr-keepout; active, the main builder budget): plan the routing before drawing it,
+   the way a designer does, then finish every board until it is clean.
+   a. Groups: find the connections that travel together: their pins start close together and end close together (one
+      part to another, a bus, a connector to a chip), or their straight lines cross the same stretch of board side by
+      side.
+   b. Corridors: route each group as one wide wire (its wires side by side at the rule set's minimum pitch) on a
+      coarse grid that knows how much room each passage has. Where two corridors cross, one of them changes layer
+      there, with all its vias together in one staggered block.
+   c. Order: the hardest first: the widest groups and the groups through the tightest passages, then the escapes from
+      fine-pitch parts, then single wires. Inside a group, pin order sets lane order; when the order flips between the
+      two ends, the via block is where the wires swap.
+   d. Lanes: each wire follows its corridor's center line shifted by its lane, so corners stay concentric and the
+      spacing stays at the minimum; the wires fan in from the pins in order and split up at the far end.
+   e. Freerouting routes the rest with the groups fixed; a pull-tight pass then closes the gaps left over without
+      changing which side of anything a wire passes; then the finisher's repair loop (the scorer's own DRC, repair,
+      check again, keep the best board seen) and teardrops last.
+   Every net at its rule-set width and gaps (no width changes along a wire except the necks the rule set allows).
+   Work on the closest boards first (fully routed with 1 to 5 errors, or 97% or more routed with no error), then by
+   size, small to large. The placement suite keeps its pinned inner router until a router version under this plan is
+   promoted; then the pin moves to it.
+2. placement (Placer and Joint search, one side line; at least 1 builder step in 4, in blocks of 2 or more): placements
+   that make the groups easy (parts that share many connections close together and lined up), scored on place-v2.
+3. grouping model (queued; the GPU budget): learn from the designers' routed boards which connections they group,
+   where their vias cluster and in what order they route; it starts once the planner's first version is scored, and it
+   counts only by raising clean boards or the layout numbers.
+Not now: an own router from scratch (the planner and its lanes are the part of one that pays), new suites, scorer
+features beyond the rules in this file.
+@@@ program: Plateau and pivot rules
+## Plateau and pivot rules
+Simplified on 2026-10-14 (the clean-boards plan; the layout numbers came with the group-routing plan, 2026-10-15);
+this replaces the longer rules that were here.
+- One number decides: clean boards under the Goal contract. A version is a gain when, against its line's best on the
+  same suite, it makes at least 2 more boards clean in every run (or 1 more large board), makes no board that was
+  clean in every run unclean, adds no T0 or T1 failure, and its mean T2 falls by at most 0.005.
+- Layout numbers, reported for every scored board, the version's beside the designer's: wires side by side (the share
+  of wire length running next to another net's wire at up to 1.25 times the minimum gap), wasted gaps (gap area wider
+  than the minimum but too narrow for another wire), via spots (vias within 1.5 mm of each other count as one spot)
+  and area per required connection (wire length times width plus gap). At equal clean boards, a version that is
+  better on at least two of them and worse on none is a gain too.
+- Fast loop: the builder tries each change first on the boards it targets plus 5 boards that are clean now (its own
+  runs with the scorer, informational: minutes, not hours) and submits a candidate only when it fixes at least one
+  target board and breaks none. The Referee screens a candidate with one run of the whole suite, and runs it 3 times
+  only to confirm a gain before a promotion.
+- Promotion: a confirmed gain, then the hidden test's "not worse" (no fewer clean boards than the champion, no more
+  T0 or T1 failures; at most 4 hidden-test runs a calendar month, one per decision; a no keeps the champion).
+- Plateau: 6 builder steps in a row on a line without a gain. Then the lead writes in the ledger, in at most 5 lines,
+  which failure cluster the next steps attack (the largest group of failing boards by error type in the newest
+  scores), or parks the line with the condition that would reopen it.
+- Measuring is capped: at most 1 step in 5 (Referee steps, and builder steps on eval/, scoreboard/ or reports) goes to
+  measuring, re-measuring or scorer work; the rest goes to making boards clean. The lead keeps the share of the last
+  20 steps in STATUS.md (Now) and cuts measuring tasks while it is above that.
+- The scorer is frozen: after the releases approved in this file (e9, and e10 if needed) no evaluator release, suite
+  change, re-measuring campaign or report-format change, unless you ask for one or a scorer bug makes a board count
+  wrongly (then one fix and one release request, decided in pcb inbox). Scores compare within a release; nothing is
+  measured again only to compare across releases.
+- No waiting cycles: when the next useful step needs your answer, the lead asks once (a request, or a "[human]" note),
+  gives the builder and the Referee work that doesn't depend on it, and if there is none, writes a line starting with
+  "WAITING FOR OWNER:" (and the question) at the top of STATUS.md's Now section. pcb then pauses the cycles until you
+  answer. The lead removes that line once the answer is in.
+- None of this needs your approval beyond "Needs your approval". The lead notes gains, plateaus and parks in STATUS.md.
+@@@ program: Approved by you (2026-10-15)
+## Approved by you (2026-10-15)
+The group-routing plan; these need no request:
+- The required connections in the Goal contract and the four layout numbers in the scorer's rows and reports: inside
+  e9 if e9 isn't released yet, else in one release of their own (e10) with nothing else in it, and one scoring run each
+  of the champion and the newest versions under it.
+- The group planner (groups, corridors, via blocks, order, lanes and the pull-tight pass) in the router line, inside
+  the router's 300 s.
+- Reading the designers' routed boards (runs/fixtures/, fetching the missing ones with ~/pcb-data/fetch-more.sh) to
+  find their connections and to label groups, via clusters and routing order. Never for the hidden test's boards.
+@@@ doc: docs/PCB_GROUP_ROUTING_PLAN.md
+# The group-routing plan (approved by the owner on 2026-10-15)
+
+What the owner saw on the Boards page, why it happens, and how the router line should plan its routing. program.md
+holds the rules; this is the method.
+
+## What the owner saw
+
+- Where wires run in parallel, change direction and run in parallel again, ours leave gaps between them; over a board
+  the gaps add up to wasted space and boards that are harder to finish clean.
+- Our vias sit all over the board. A designer changes layer for a whole group at once, in one block of vias.
+- A designer bundles wires: a group that has to cross a section of the board crosses it together, in parallel, at the
+  minimum spacing, then splits up and goes wherever each wire goes.
+- The designer's board showed "connections not routed": that was the dashboard's own estimate (it missed copper pours
+  in older KiCad files). The router's job is exactly the connections the designer made, no more and no less.
+
+## Why ours looks like that
+
+- Freerouting routes one connection at a time, in its own order, and never knows that five wires go the same way.
+- Its pull-tight optimizer shortens each wire on its own; nothing pulls neighbours together.
+- Each wire picks its own corners. Parallel wires turning together need concentric corners: with 45-degree corners,
+  each lane outward needs a corner about 0.83 times the pitch longer (2 x pitch x tan 22.5 degrees), or the spacing
+  changes around the turn.
+- Some router options raise the gaps above the rule set's minimum (the mask-clearance option of v22 and later, edge
+  keep-outs), and the grid fallback snaps wires to its own grid, which leaves gaps that aren't a whole lane wide.
+
+## The planner, step by step
+
+1. Connections: the designer's required connections (program.md, Goal contract), as pin pairs.
+2. Groups: two connections belong together when their start pins are close (within a few pitches) and their end pins
+   are close, or when their straight lines run side by side (within a few pitches, directions within about 20
+   degrees) along most of the shorter one. Join them transitively; split a group whose pin order can't be kept on one
+   layer into ordered sub-groups.
+3. Corridors: a coarse grid (cells of about 4 lane pitches) with a capacity per cell side and layer (free width
+   divided by the lane pitch). Route each group as one wide wire, n lanes wide, with A*: cost = length + vias +
+   congestion; between groups, rip up and route again with growing costs on the overused cells (negotiated
+   congestion, as in PathFinder).
+4. Via blocks: where a corridor changes layer, place its n vias in one staggered block across the corridor, rows at
+   the via pitch (via diameter plus gap), in 2 or 3 columns, so the block is no wider than the corridor.
+5. Order: by the corridor's tightest passage (least spare room first), then group size (largest first), then length.
+6. Lanes: lane k of n is the corridor's center line shifted by (k - (n - 1) / 2) x pitch. Corners stay concentric;
+   fan in from the pins in pin order and fan out at the far end. When the order flips between the ends, swap the lanes
+   at a via block.
+7. The rest: the lanes go to Freerouting as fixed wires in its session, and it routes the remaining connections.
+8. Pull-tight: on each layer, wires of different nets that run in parallel with a gap wider than the minimum but
+   narrower than another wire get pushed toward their inner neighbour, keeping which side of everything each wire
+   passes; then the scorer's own DRC.
+9. The finisher's repair loop and teardrops (docs/PCB_CLEAN_BOARDS_PLAN.md).
+
+## The layout numbers (definitions)
+
+- c = the board's minimum copper gap (its rule set).
+- Wires side by side: the share of wire length that runs next to another net's wire on the same layer, parallel
+  within about 3 degrees, with a gap of at most 1.25 x c.
+- Wasted gaps: for such parallel neighbours with a gap between 1.25 x c and (width + 2 x c), the sum of
+  (gap - c) x the length they run side by side, in mm².
+- Via spots: vias within 1.5 mm (or 3 via diameters) of each other count as one spot.
+- Area per connection: the sum of length x (width + c) over all wire pieces, divided by the required connections.
+- The Boards page shows all four for both pictures; the designer's board is measured with the version's c.
+
+## The grouping model (later)
+
+- Data: the designers' routed boards. Labels, found automatically: two connections are grouped when the designer's
+  wires for them run side by side (gap up to 1.25 x c) for 3 mm or more; via clusters as above; order inside a group
+  by nesting (the inner wire first).
+- Use: predict groups and their order for a new board; the planner draws them. It counts only if clean boards or the
+  layout numbers improve.
+@@@ message
+Second update, approved by me on 2026-10-15: program.md changed again (Goal contract: the required connections are exactly the designer's; Method direction: the router line plans groups before it routes; Plateau and pivot rules: four layout numbers; and "Approved by you (2026-10-15)"); the method is in docs/PCB_GROUP_ROUTING_PLAN.md. Why: on the Boards page our boards leave gaps where parallel wires turn and scatter vias everywhere, where a designer routes a group of wires side by side across a section, changes layer in one block of vias and splits the wires up at the far end. At this plan: put the group planner first in the router line (it builds on the finisher if v26 is in), and start the new tasks labelled group-routing: the Referee's required connections and layout numbers (inside e9 if it isn't released yet), the builder's group planner (Router v27), and the labels from the designers' boards.
+@@@ task: referee 0 [measure] Required connections are the designer's; four layout numbers (approved 2026-10-15)
+Goal: program.md's Goal contract (required connections) and its Plateau and pivot rules (layout numbers), approved on 2026-10-15 (see "Approved by you (2026-10-15)"; definitions in docs/PCB_GROUP_ROUTING_PLAN.md). 1. For every board of dev-v2 and place-v2, read the designer's routed board (runs/fixtures/<board>/raw.kicad_pcb; fetch the missing ones with ~/pcb-data/fetch-more.sh) and list the connections it makes with copper (tracks, vias, filled zones), by KiCad's own connectivity; keep the list per board under runs/ and one short table: required connections before and after, and the ones the designer left open. 2. In the scorer: T2 is the share of those required connections made legally; a connection the designer left open counts neither way; a zone connection counts when the routed board's zone, filled, makes it. 3. Add the four layout numbers to every row's detail and to the reports, the version's beside the designer's (the designer's board measured with the same minimum gap). 4. If e9 isn't released yet, this goes into e9; else release it alone as e10 (approved); then score the champion and the newest versions once under it, one table per suite with clean boards per size band and the four numbers. Budget: 3 referee steps.
+@@@ task: builder 0 [router] Router v27: plan groups before routing (groups, corridors, via blocks, lanes)
+Goal: the group planner of program.md's Method direction 1 (step by step in docs/PCB_GROUP_ROUTING_PLAN.md), on top of the finisher (v26 if it is in, else v25). In router/fr_keepout/ (or a module it calls before Freerouting): find the groups, plan their corridors on a coarse grid with capacities, put via blocks where corridors cross, order them hardest first, draw the lanes at the rule set's pitch with concentric corners and ordered fan-in and fan-out, give them to Freerouting as fixed wires, let it route the rest, then the pull-tight pass and the repair loop. Leave the gaps at the rule set's minimum (no raised clearances); if the grid fallback stays, its grid pitch is the lane pitch. Try it first, in your own runs, on 6 dev-v2 boards with long parallel runs (buses, connectors to chips; compare with the designer's board) plus 5 boards that are clean now; submit it as fr-keepout-v27 (skill: submit-candidate) once, on those boards, it raises the share of wires side by side and lowers wasted gaps and via spots without making a clean board unclean. Budget: 6 builder steps.
+@@@ task: builder 2 [learn] Label the designers' boards: groups, via clusters, order
+Goal: the data for the grouping model (program.md, Method direction 3; docs/PCB_GROUP_ROUTING_PLAN.md, "The grouping model"). From the designers' routed boards (runs/fixtures/*/raw.kicad_pcb, and the dev pool's others through ~/pcb-data/fetch-more.sh; never the hidden test's), write one record per board: its connections; the pairs the designer routed side by side (gap up to 1.25 times the minimum, for 3 mm or more); its via clusters (vias within 1.5 mm of each other); and the nesting order inside each group (the inner wire first). The script goes in router/learn/, the records under runs/ (git-ignored), and a short summary with counts in docs/. No GPU yet. Budget: 2 builder steps.
+#==> END group_plan.md
 __PCB_EMBEDDED_DATA__
