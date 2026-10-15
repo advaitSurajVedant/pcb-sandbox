@@ -200,7 +200,9 @@ metadata:
   holds the only slot for hours.
   A referee step that hits the turn cap leaves no note: in REVIEW, rebuild its state from `git show --stat` and
   runs/logs tails and append that to the bead.
-  gpu-run has one job slot (PCB_MAX_GPU_JOBS=1), so detached runs from all roles queue behind each other. Plan
+  gpu-run had one job slot (PCB_MAX_GPU_JOBS=1); by 2026-10-15 it is ONE JOB PER ROLE, 2 in total (tools/gpu-run
+  MAX_JOBS default 2; refusal "one per role"), so a builder batch and a Referee job can overlap: decide at the PLAN
+  whether they may (CPU split 0-7,16-23 vs 8-15,24-31), and chain a role's runs in one job. Older text: plan
   them in priority order, one launch per cycle. The upside is that time-bounded runs don't compete for CPU.
   Only router/ and eval/ are checked: specs and run lists under runs/ can be written and launched in one step.
   When a launch may hit a busy slot, give the spec a fallback deliverable done under the same claim, so the bead
