@@ -479,7 +479,7 @@ class Placer:
             bad = self._contacts()
         return n0, len(bad)
 
-    def _best(self, k, nb, band, edge=False, nl=False, only=None):
+    def _best(self, k, nb, band, edge=False, nl=False, only=None, near=None, topn=0):
         """Best feasible (cost, rot, i, j) for part k given the current occupancy; None if no feasible cell."""
         side = self.p.free[k]["side"]
         blk = (self.occ[side] > 0) | self.static[side]
@@ -497,6 +497,7 @@ class Placer:
                 np.cumsum(np.cumsum(self.nlst[s_] | (self.iocc[s_] > 0), axis=0, dtype=np.int32), axis=1, out=bn[s_][1:, 1:])
                 np.cumsum(np.cumsum(self.fpad[s_] | (self.pocc[s_] > 0), axis=0, dtype=np.int32), axis=1, out=bn[2 + s_][1:, 1:])
         res = None
+        allc = []
         ax, ay = self.p.anchor
         for r in (range(4) if only is None else (only,)):
             w, h = self.hw[k][r]
@@ -550,12 +551,25 @@ class Placer:
                 wn = wt.get(n, 1.0)
                 cx = cx + wn * (np.maximum(b[1], X + xb) - np.minimum(b[0], X + xa) - (b[1] - b[0]))
                 cy = cy + wn * (np.maximum(b[3], Y + yb) - np.minimum(b[2], Y + ya) - (b[3] - b[2]))
+            if near is not None:  # pcb-80j5: corner positions inside near = (x0, y0, x1, y1) only
+                feas = feas & ((X >= near[0]) & (X <= near[2]))[None, :] & ((Y >= near[1]) & (Y <= near[3]))[:, None]
+                if not feas.any():
+                    continue
             tot = np.where(feas, cy[:, None] + cx[None, :], np.inf)
+            if topn:
+                flat = tot.ravel()
+                m = min(topn, int(np.isfinite(flat).sum()))
+                for idx in np.argpartition(flat, m - 1)[:m]:
+                    j, i = divmod(int(idx), ni)
+                    allc.append((float(flat[idx]), r, i, j))
+                continue
             idx = int(np.argmin(tot))
             j, i = divmod(idx, ni)
             c = float(tot[j, i])
             if res is None or c < res[0] - 1e-12:
                 res = (c, r, i, j)
+        if topn:
+            return sorted(allc)[:topn]
         return res
 
     def construct(self, mode=0):
@@ -870,34 +884,36 @@ def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0
           spread: float = 0.0, ic_margin: float = 0.0, edge_band: float = 0.0, pair_w: float = 1.0,
           anchor_w: float = 1e-3, sweeps_max: int = 8, copper_edge: bool = False,
           copper_contact: bool = False, required: str | None = None, share_w: float = 1.0,
-          slot_swap: bool = False) -> dict:
+          slot_swap: bool = False, corridor_room: bool = False, corridor_stats: bool = False) -> dict:
     """copper_edge (v5): free parts' pads keep the board's copper-to-edge clearance from the outline; a part with no
     such cell is placed as v4 would and counted (summary edge_fallback). Off = placement-v4's code path exactly."""
     t0 = time.time()
     if copper_edge:
         try:
             s = _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w,
-                       anchor_w, sweeps_max, True, copper_contact, required, share_w, slot_swap)
+                       anchor_w, sweeps_max, True, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats)
             return s
         except NoRoom:  # no legal placement with the clearance on any rung: v4's behaviour
             left = budget_s - (time.time() - t0)
             if left < 5:
                 raise
             s = _place(input_pcb, fixed_json, out_pcb, left, channel, spread, ic_margin, edge_band, pair_w,
-                       anchor_w, sweeps_max, False, copper_contact, required, share_w, slot_swap)
+                       anchor_w, sweeps_max, False, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats)
             s["edge_clr"] = 0.0
             s["edge_fallback"] = "all"
             return s
     return _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w,
-                  anchor_w, sweeps_max, False, copper_contact, required, share_w, slot_swap)
+                  anchor_w, sweeps_max, False, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats)
 
 
 def _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w, anchor_w,
-           sweeps_max, copper_edge, copper_contact=False, required=None, share_w=1.0, slot_swap=False) -> dict:
+           sweeps_max, copper_edge, copper_contact=False, required=None, share_w=1.0, slot_swap=False,
+           corridor_room=False, corridor_stats=False) -> dict:
     t0 = time.time()
     deadline = t0 + budget_s
     summary = {"ok": False, "input": str(input_pcb)}
-    dump = pcb_ops.dump(input_pcb, fixed_json, netless=copper_contact)
+    want_cr = bool((corridor_room or corridor_stats) and required)
+    dump = pcb_ops.dump(input_pcb, fixed_json, netless=copper_contact, pad_keys=want_cr)
     ecl = float(dump.get("edge_clr", 0.0)) if copper_edge else 0.0
     share = share_from_required(required) if required and share_w != 1.0 else None
     prob = Problem(dump, 0.0, 0.0, edge_band, pair_w, anchor_w, ecl, share, share_w)
@@ -962,6 +978,16 @@ def _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin,
     if slot_swap:  # pcb-ffau (placement-v8); off = v4..v7 output
         summary["swaps"] = pl.slot_swap()
     contact = pl.repair() if copper_contact and pl.nl_on else None  # v6: only parts in contact move
+    if want_cr:  # pcb-80j5: stats only (no move) unless corridor_room
+        from router.place import corridor_room as cr
+        if cr.setup(pl, required):
+            if corridor_room:
+                summary["corridor"] = cr.room(pl, min(deadline, time.time() + max(5.0, (deadline - time.time()) * 0.8)))
+            else:
+                ng, npl, ln, _l = cr.score(pl)
+                summary["corridor"] = {"groups": ng, "placed_after": npl, "len_after": round(ln, 1)}
+        else:
+            summary["corridor"] = {"error": "no pad keys or no required connections"}
     plan = pl.plan()
     Path(out_pcb).parent.mkdir(parents=True, exist_ok=True)
     pcb_ops.write(input_pcb, out_pcb, plan)
@@ -994,11 +1020,12 @@ def main(argv=None) -> int:
     ap.add_argument("--copper-contact", action="store_true", help="v6: free parts' pads keep off netless copper-layer items (other parts', board text/graphics) and their own netless items keep off other parts' pads; a part with no such cell is placed as v4 and counted (contact_fallback); off = v4")
     ap.add_argument("--required", default=None, help="pcb-0lqp: input.required.json (read-only); with --share-w != 1 weights nets of part pairs sharing >= 3 required connections")
     ap.add_argument("--share-w", type=float, default=1.0, help="pcb-0lqp: net weight for tied part pairs; 1 = off")
+    ap.add_argument("--corridor-room", action="store_true", help="pcb-80j5 (v9): needs --required; parts at the ends of groups with no corridor try nearby legal cells and turns, kept when corridors placed rise and required length rises <= 2%%; off = v4..v8")
     ap.add_argument("--slot-swap", action="store_true", help="pcb-ffau (v8): swap same-footprint free parts between their spots when that cuts crossings of net lines without lengthening them; off = v4..v7")
     a = ap.parse_args(argv)
     try:
         s = place(a.input, a.fixed, a.out, a.budget_s, a.channel, a.spread, a.ic_margin, a.edge_band, a.pair_w,
-                  a.anchor_w, a.sweeps, a.copper_edge, a.copper_contact, a.required, a.share_w, a.slot_swap)
+                  a.anchor_w, a.sweeps, a.copper_edge, a.copper_contact, a.required, a.share_w, a.slot_swap, a.corridor_room)
     except NoRoom as e:
         msg = str(e)
         try:

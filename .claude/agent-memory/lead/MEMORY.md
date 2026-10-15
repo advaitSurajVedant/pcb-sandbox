@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: a role's wrapper that makes gpu-run run uncommitted scripts — rule it out](review_wrapper_around_human_tool_guard.md) — rg the tool's guard; R13
 - [REVIEW: checks that ran before the step's last code edit don't accept](review_acceptance_ran_before_last_code_edit.md) — mtimes; rerun via gpu-run first; R12
 - [REVIEW: an exact-value acceptance needs repeat runs of that board first](review_exact_value_acceptance_needs_repeat_runs.md) — capped KiCad report is a draw; R11
 - [PLAN: trim 4 KB ledger cells with an archiving script; edit cells, don't append](plan_trim_ledger_cells_by_archiving_script.md) — every briefing reads the table
