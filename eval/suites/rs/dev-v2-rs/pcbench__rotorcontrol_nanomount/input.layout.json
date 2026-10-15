@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__rotorcontrol_nanomount",
+ "source": "runs/fixtures/rotorcontrol_nanomount/raw.kicad_pcb",
+ "source_sha256": "9cd33c78c5165ad81961ccadeecfe604257d90ad019a4687cf6d49308a301008",
+ "c_mm": 0.5,
+ "required": 16,
+ "designer": {
+  "c_mm": 0.5,
+  "wire_mm": 471.9157,
+  "side_by_side": 0.438704,
+  "side_by_side_mm": 207.0315,
+  "wasted_mm2": 20.077977,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 16,
+  "area_per_join_mm2": 29.486928
+ }
+}

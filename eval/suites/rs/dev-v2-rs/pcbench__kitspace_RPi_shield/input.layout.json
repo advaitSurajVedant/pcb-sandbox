@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__kitspace_RPi_shield",
+ "source": "runs/fixtures/kitspace_RPi_shield/raw.kicad_pcb",
+ "source_sha256": "b76643cfdfea57060c13c902e3369c1b4a88ef5e916f289f73a0a29ca3323b46",
+ "c_mm": 0.2,
+ "required": 22,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 200.3837,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 0.0,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 22,
+  "area_per_join_mm2": 4.098757
+ }
+}

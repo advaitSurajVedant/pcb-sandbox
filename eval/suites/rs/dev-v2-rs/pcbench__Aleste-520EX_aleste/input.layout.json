@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__Aleste-520EX_aleste",
+ "source": "runs/fixtures/Aleste-520EX_aleste/raw.kicad_pcb",
+ "source_sha256": "0d4e8cc9e52d2d2d06378280baf71da467a412b1424608919d758335348cb85a",
+ "c_mm": 0.2,
+ "required": 1648,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 57005.5538,
+  "side_by_side": 0.000675,
+  "side_by_side_mm": 38.4733,
+  "wasted_mm2": 791.732016,
+  "vias": 1041,
+  "via_spots": 1037,
+  "required": 1648,
+  "area_per_join_mm2": 26.971839
+ }
+}

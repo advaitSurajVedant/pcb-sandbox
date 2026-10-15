@@ -48,3 +48,13 @@ def test_grid_capacity_and_block():
     assert g.capacity("v", "F", 0, 0) == 4
     assert g.capacity("h", "F", g.nx - 1, 0) == 0
     assert len(g.neighbours(0, 0)) == 2 and len(g.neighbours(3, 3)) == 4
+
+
+def test_track_through_cell():
+    g = CoarseGrid((0, 0, 10, 10), 1.6, 0.4, ["F", "B"])
+    g.add_segment(0.0, 0.4, 4.0, 0.4, 0.4, ["F"])  # horizontal track through cells (0..2, 0)
+    assert g.capacity("h", "F", 0, 0) == 3 and g.capacity("h", "B", 0, 0) == 4
+    assert g.capacity("h", "F", 0, 2) == 4
+    g.add_board({"clearance": 0.2, "obstacles": [], "keepouts": [((4.6, 5.0, 5.0, 8.0), ["B"])],
+                 "edges": [], "segments": []}, ["F", "B"])
+    assert g.capacity("h", "B", 2, 3) < 4 and g.capacity("h", "F", 2, 3) == 4

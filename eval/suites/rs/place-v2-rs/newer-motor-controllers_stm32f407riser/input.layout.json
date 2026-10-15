@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "newer-motor-controllers_stm32f407riser",
+ "source": "runs/fixtures/newer-motor-controllers_stm32f407riser/raw.kicad_pcb",
+ "source_sha256": "b7604eca64a5cae68a3a675f45e036bfd15a50eaa8ba5b355d6ee209303f4e2d",
+ "c_mm": 0.2,
+ "required": 134,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 1497.5262,
+  "side_by_side": 0.19648,
+  "side_by_side_mm": 294.2343,
+  "wasted_mm2": 34.844767,
+  "vias": 79,
+  "via_spots": 63,
+  "required": 134,
+  "area_per_join_mm2": 5.520096
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+ "source": "runs/fixtures/OpenHardwareExG_Shield_OpenHardwareExG_Shield/raw.kicad_pcb",
+ "source_sha256": "f3d65332b9ef39542ca2469e2f7d56db2aad740724057fe93249abc4c2236c1e",
+ "c_mm": 0.2032,
+ "required": 382,
+ "designer": {
+  "c_mm": 0.2032,
+  "wire_mm": 2280.3099,
+  "side_by_side": 0.090098,
+  "side_by_side_mm": 205.4514,
+  "wasted_mm2": 50.294148,
+  "vias": 147,
+  "via_spots": 145,
+  "required": 382,
+  "area_per_join_mm2": 3.06272
+ }
+}

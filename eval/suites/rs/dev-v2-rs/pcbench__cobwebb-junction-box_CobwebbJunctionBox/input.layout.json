@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+ "source": "runs/fixtures/cobwebb-junction-box_CobwebbJunctionBox/raw.kicad_pcb",
+ "source_sha256": "43ed5a071cf734c95f77faf0e70bb91d04e600e7e43b9bb77069fc77d5a9dd45",
+ "c_mm": 0.3,
+ "required": 17,
+ "designer": {
+  "c_mm": 0.3,
+  "wire_mm": 480.2153,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 66.0,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 17,
+  "area_per_join_mm2": 70.443433
+ }
+}

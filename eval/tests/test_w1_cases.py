@@ -251,7 +251,7 @@ def _real_w1_input(d: Path) -> Path:
 
 
 # e9 (pcb-mrxc step 2a): the rule-set keys follow the two form keys in both readers
-E9_KEYS = ("rule_set", "counted_types", "left_out", "designer_capped", "teardrops", "required_joins")
+E9_KEYS = ("rule_set", "counted_types", "left_out", "designer_capped", "teardrops", "required_joins", "layout")
 
 
 def test_both_readers_keep_the_two_form_keys_then_the_e9_keys_and_nothing_else_new():

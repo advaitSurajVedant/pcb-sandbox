@@ -32,6 +32,7 @@ from pathlib import Path
 from eval import drc, geom, integrity, sexpr
 from eval import widths  # noqa: E402,I001  (e8)
 from eval import connectivity  # noqa: E402,I001  (e9, pcb-h325)
+from eval import layout  # noqa: E402,I001  (e9, pcb-h325 step 2-ii)
 from eval.sexpr import Q
 
 EVALUATOR = "e9"
@@ -601,6 +602,10 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
                                          "pads_not_found": sc["pads_not_found"], "kicad_check": rc["ok"]}
                 if not rc["ok"]:
                     res["flags"].append("conn_check")
+            lay = layout.layout_of(inp)  # e9 (pcb-h325 2-ii): the four layout numbers on the legal copper
+            if lay is not None:
+                det["layout"] = {"version": layout.numbers(legal, lay["c_mm"], lay["required"]),
+                                 "designer": lay["designer"]}
         if req_list is not None:
             res["T2_legal_completion"] = sc["T2"]
         else:

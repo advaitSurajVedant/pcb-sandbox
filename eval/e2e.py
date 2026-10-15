@@ -52,7 +52,7 @@ PIN_KEYS = ("name", "commit", "eval_commit", "budget_s", "seed", "command")
 DETAIL_KEYS = ("required", "unconnected_legal", "error_types", "shorts", "deleted_copper", "stripped_zone_fills",
                "capped_types", "wirelength_mm", "hpwl_mm", "integrity", "error", "neck_check", "track_width_limit",
                "rule_set", "counted_types", "left_out", "designer_capped", "teardrops",
-               "required_joins")  # e9
+               "required_joins", "layout")  # e9
 _WARM_LOCK = threading.Lock()
 
 

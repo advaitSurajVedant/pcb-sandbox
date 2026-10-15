@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__74Logic_SA_ADC_SA-ADC",
+ "source": "runs/fixtures/74Logic_SA_ADC_SA-ADC/raw.kicad_pcb",
+ "source_sha256": "56cb2cd5bb23b0dd75948d87409b874300db73e09c1f236b0fed06e0a6c69d4e",
+ "c_mm": 0.15,
+ "required": 448,
+ "designer": {
+  "c_mm": 0.15,
+  "wire_mm": 5047.7705,
+  "side_by_side": 0.127868,
+  "side_by_side_mm": 645.4498,
+  "wasted_mm2": 198.05989,
+  "vias": 304,
+  "via_spots": 222,
+  "required": 448,
+  "area_per_join_mm2": 5.005113
+ }
+}

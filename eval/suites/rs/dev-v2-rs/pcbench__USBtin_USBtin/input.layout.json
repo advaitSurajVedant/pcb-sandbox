@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__USBtin_USBtin",
+ "source": "runs/fixtures/USBtin_USBtin/raw.kicad_pcb",
+ "source_sha256": "21eb19f16728044f406341a70ced2b17d580306ecc1d858ccbc8e0379c1f56f3",
+ "c_mm": 0.2,
+ "required": 54,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 440.7097,
+  "side_by_side": 0.036477,
+  "side_by_side_mm": 16.0758,
+  "wasted_mm2": 27.704685,
+  "vias": 4,
+  "via_spots": 4,
+  "required": 54,
+  "area_per_join_mm2": 5.712904
+ }
+}

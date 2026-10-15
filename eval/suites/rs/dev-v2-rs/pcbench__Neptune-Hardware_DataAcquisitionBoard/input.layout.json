@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+ "source": "runs/fixtures/Neptune-Hardware_DataAcquisitionBoard/raw.kicad_pcb",
+ "source_sha256": "9ecde9d82df647842f59b079958de9ad91f5a2c67a6db07b7da9debfe3632bb9",
+ "c_mm": 0.2,
+ "required": 43,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 674.1,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 0.0,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 43,
+  "area_per_join_mm2": 16.122685
+ }
+}

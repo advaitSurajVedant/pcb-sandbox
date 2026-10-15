@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__kitspace_flypi",
+ "source": "runs/fixtures/kitspace_flypi/raw.kicad_pcb",
+ "source_sha256": "36c4f6c1916f35eb85f9f7af80835bc79492a3a0512517ec72921919c5a76dc6",
+ "c_mm": 0.2,
+ "required": 134,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 2226.6541,
+  "side_by_side": 0.001929,
+  "side_by_side_mm": 4.2943,
+  "wasted_mm2": 132.915029,
+  "vias": 76,
+  "via_spots": 70,
+  "required": 134,
+  "area_per_join_mm2": 15.0965
+ }
+}

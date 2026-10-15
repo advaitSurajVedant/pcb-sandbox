@@ -29,7 +29,8 @@ ROOT = build.ROOT
 SUITES = (ROOT / "eval" / "suites").resolve()
 RS = SUITES / "rs"
 OVERLAY = ("input.kicad_pro", "input.kicad_dru", "input.rules.json", "input.designer.json",
-           "input.required.json")  # e9 (pcb-h325): the designer's required connections (eval/connectivity.py)
+           "input.required.json",  # e9 (pcb-h325): the designer's required connections (eval/connectivity.py)
+           "input.layout.json")  # e9 (pcb-h325 2-ii): the designer's four layout numbers (eval/layout.py)
 
 
 class RSError(RuntimeError):
