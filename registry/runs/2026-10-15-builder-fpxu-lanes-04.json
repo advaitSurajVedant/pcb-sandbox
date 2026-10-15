@@ -1,0 +1,22 @@
+{
+  "run_id": "2026-10-15-builder-fpxu-lanes-04",
+  "role": "builder",
+  "task": "pcb-fpxu",
+  "hypothesis": "the fixed-wire path (wire-type fix patch + legalize) does not lose joins by itself: C (0 lanes) ends with open joins equal to A (v25 alone)",
+  "commit": "working tree on 4751fa71 (scripts/lanes_trial.py modes C and D, scripts/fpxu_batch.py)",
+  "config": {"router": "fr-keepout v25", "board": "4_digit_hex_display_4_digit_display", "stripped": true,
+             "A": "v25 alone", "B": "2 fixed pad-to-pad lanes", "C": "fix patch, 0 lanes", "D": "same 2 lanes as ordinary ripup-able wires"},
+  "dataset": "runs/fixtures/4_digit_hex_display_4_digit_display (tracks removed)",
+  "seeds": [0],
+  "budget": {"wall_s": 200, "gpu_h": 0},
+  "used": {"wall_s": 325, "gpu_h": 0},
+  "outputs": ["runs/builder/pcb-fpxu/step5b/4_digit_hex_display_4_digit_display/result_C.json", "runs/builder/pcb-fpxu/step5b/4_digit_hex_display_4_digit_display/result_D.json"],
+  "informational_metrics": {
+    "fr_unrouted_A": 22, "fr_unrouted_C": 22,
+    "final_open_after_fallback": {"A": 45, "B": 41, "C": 45, "D": 46},
+    "legalize_deleted": {"A": 206, "B": 164, "C": 206, "D": 167},
+    "lanes_kept": {"B": 2, "C": 0, "D": 2}
+  },
+  "status": "done",
+  "note": "PASS. The earlier 22 vs 49 compared Freerouting's own unrouted count (A) with the open count after legalize (B). On the same final count (after fallback) A=45, C=45 (path innocent, identical), B=41 (2 fixed lanes: 4 fewer open), D=46 (lanes as ordinary wires: no gain). So step 6 and 7 FAILs were a metric mix-up; lanes as fixed wires help slightly. Violation counts: B reroute score [0,41,15] vs A [0,45,15] (triple = shorts, open, errors by my reading of the reroute score). Run python with .venv/bin/python for route mode (system python3 lacks shapely)."
+}
