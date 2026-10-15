@@ -31,3 +31,13 @@ def test_rip_plan_picks_least_copper_other_nets_in_box():
     box, plan = ripup.rip_plan(tree, "A", "pa", "pb")
     assert [p[0] for p in plan] == ["C", "B"]          # least copper first, own net and far copper excluded
     assert plan[0][1] == ["s2"]
+
+
+def test_fr_ripup_flag_off_and_no_time_identical(tmp_path):
+    assert repair.FR_RIPUP is False
+    out = tmp_path / "b.kicad_pcb"
+    out.write_text("x")
+    info = ripup.ripup_fr(out, out, tmp_path, time.monotonic() + 1, lambda _p: (0, 1, 0))
+    assert out.read_text() == "x" and info["after"] == (0, 1, 0) and info["kept"] == 0
+    from router.fr_keepout import reroute
+    assert reroute.MIN_S == 60.0

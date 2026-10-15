@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: hidden-only release edits eval/ tree → launch suite jobs first; post-release runs must label e9](plan_hidden_only_release_edits_eval_tree_label.md) — fix promo rule
 - [REVIEW: cell-swap note = `git show <HEAD>:methods.md`; bound a field deviation, don't redo](review_cell_swap_note_points_to_git_show.md) — ledger 420 KB
 - [PLAN: after blind side changes failed, block step 1 = owner test on stored routes](plan_owner_test_after_blind_side_changes.md) — A* w/ and w/o tracks; bd dep orders router after; place run 19 min
 - [PLAN: name the scorer path of the suite's kind; side share 1 in 4 = due within 6 steps](plan_name_suite_kind_scorer_path_and_side_share_window.md) — run_suite→metrics.tiers

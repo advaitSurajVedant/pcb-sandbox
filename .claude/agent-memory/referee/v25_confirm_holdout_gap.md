@@ -16,6 +16,12 @@ tools/holdout (human-owned) answers on mean_t2 ±0.005 and t0t1 only — never c
 promotion rule says "no fewer clean boards". connectivity.write_list needs the designer's ROUTED board (not in
 hidden folders, never fetchable) → hidden required list must come from the board's own nets (11/91 suite boards
 differ). designer_sets(unrouted) == designer_sets(raw) on 91/91 dev-pool boards.
-**Why:** v25's hidden test (October's last run) waits on the human's answer to comms/rfc/2026-10-15-holdout-clean-rule.md.
+h3 (human answered A 15:20): part 1 STAGED 10-15 (c20261015-162940) in runs/referee/pcb-981x/h3/ (holdout.py 8ffa7a07,
+test_holdout.py f1ecea08; wt_test.py = scratch worktree test, 54 pass; devpool_rs.py 56/56 same rule sets). NEXT =
+handoff 2026-10-15-pcb-981x-h3-part1-staged.md "Next". Traps: eval/holdout_place.py reuses holdout.width_form (keep
+its default form C); test_p1_release pins holdout.py + test_holdout.py blobs; e9_tree_rule fails any h3 tree until it
+gets an h3 list; KiCad 5 pads get fresh uuids at every load (compare designer errors by type+desc, not uuid);
+heredocs with braces+quotes get refused -> write a patch script file; place run 3 not done = no eval/ edit yet.
+**Why:** v25's hidden test (October's last run) waits on h3 being moved into eval/ and recorded.
 **How to apply:** never run v25's hidden test before the answer; a hidden-only fix is named hN (h3), and a request
 must not write "eval/VERSION" with an eN (tools/pcb reads the highest eN as a release).
