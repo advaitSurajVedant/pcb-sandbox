@@ -109,9 +109,17 @@ def share_from_required(path) -> dict:
     return out
 
 
+def fine_pitch(pads, pitch: float = 1.0, min_pads: int = 3) -> bool:
+    """v10: a part with >= min_pads pads whose closest two pad centres are <= pitch mm apart (QFN, TSSOP, SOT-23)."""
+    if len(pads) < min_pads:
+        return False
+    best = min(math.hypot(a[1] - b[1], a[2] - b[2]) for i, a in enumerate(pads) for b in pads[i + 1:])
+    return best <= pitch + 1e-9
+
+
 class Problem:
     def __init__(self, dump: dict, channel: float = 0.0, ic_extra: float = 0.0, edge_band: float = 0.0,
-                 pair_w: float = 1.0, anchor_w: float = 1e-3, edge_clr: float = 0.0, share=None, share_w: float = 1.0):
+                 pair_w: float = 1.0, anchor_w: float = 1e-3, edge_clr: float = 0.0, share=None, share_w: float = 1.0, halo: float = 0.0):
         """share ({uuid: {uuid: n}}, pcb-0lqp): required connections two parts share; share_w != 1 weights the nets of
         part pairs sharing >= SHARE_MIN. channel: 0 = v2 margins (0.05 mm); 1 = full routing channels; between = scaled (the retry ladder in place())."""
         if not dump["area"]:
@@ -145,7 +153,10 @@ class Problem:
             npin = sum(1 for n, _, _ in p["var"][0]["pads"] if 2 <= self.net_size[n] <= BIG_NET)
             npins.append(npin)
             self.big.append(npin > 8)
-            self.mg.append(MARGIN_MM + channel * min(CH_MAX, CH_PER_PIN * npin) + (ic_extra if npin > 8 else 0.0))
+            hx = 0.0
+            if halo > 0 and fine_pitch(p["var"][0]["pads"]):  # pcb-6ixe (v10): escape halo for fine-pitch parts
+                hx = halo * (min(1.0, channel) if channel > 0 else 0.0)
+            self.mg.append(MARGIN_MM + channel * min(CH_MAX, CH_PER_PIN * npin) + (ic_extra if npin > 8 else 0.0) + hx)
         ic_nets = set()
         if pair_w != 1.0:
             for p in self.fixed:
@@ -884,31 +895,31 @@ def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0
           spread: float = 0.0, ic_margin: float = 0.0, edge_band: float = 0.0, pair_w: float = 1.0,
           anchor_w: float = 1e-3, sweeps_max: int = 8, copper_edge: bool = False,
           copper_contact: bool = False, required: str | None = None, share_w: float = 1.0,
-          slot_swap: bool = False, corridor_room: bool = False, corridor_stats: bool = False) -> dict:
+          slot_swap: bool = False, corridor_room: bool = False, corridor_stats: bool = False, halo: float = 0.0) -> dict:
     """copper_edge (v5): free parts' pads keep the board's copper-to-edge clearance from the outline; a part with no
     such cell is placed as v4 would and counted (summary edge_fallback). Off = placement-v4's code path exactly."""
     t0 = time.time()
     if copper_edge:
         try:
             s = _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w,
-                       anchor_w, sweeps_max, True, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats)
+                       anchor_w, sweeps_max, True, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats, halo)
             return s
         except NoRoom:  # no legal placement with the clearance on any rung: v4's behaviour
             left = budget_s - (time.time() - t0)
             if left < 5:
                 raise
             s = _place(input_pcb, fixed_json, out_pcb, left, channel, spread, ic_margin, edge_band, pair_w,
-                       anchor_w, sweeps_max, False, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats)
+                       anchor_w, sweeps_max, False, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats, halo)
             s["edge_clr"] = 0.0
             s["edge_fallback"] = "all"
             return s
     return _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w,
-                  anchor_w, sweeps_max, False, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats)
+                  anchor_w, sweeps_max, False, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats, halo)
 
 
 def _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w, anchor_w,
            sweeps_max, copper_edge, copper_contact=False, required=None, share_w=1.0, slot_swap=False,
-           corridor_room=False, corridor_stats=False) -> dict:
+           corridor_room=False, corridor_stats=False, halo=0.0) -> dict:
     t0 = time.time()
     deadline = t0 + budget_s
     summary = {"ok": False, "input": str(input_pcb)}
@@ -939,7 +950,7 @@ def _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin,
     up = [channel * s for s in (spread, (1 + spread) / 2)] if spread > 1 and channel > 0 else []
     for ch in up + [c for c in (channel, channel / 2) if c > 0] + [0.0]:
         # pcb-bsz T2: the extra box margin of big parts scales with the rung (none on the rung without channels)
-        prob = Problem(dump, ch, ic_margin * min(1.0, ch / channel) if channel > 0 else 0.0, edge_band, pair_w, anchor_w, ecl, share, share_w)
+        prob = Problem(dump, ch, ic_margin * min(1.0, ch / channel) if channel > 0 else 0.0, edge_band, pair_w, anchor_w, ecl, share, share_w, halo)
         for mode in range(8):
             try:
                 pl = Placer(prob, g0, deadline)
@@ -1021,11 +1032,12 @@ def main(argv=None) -> int:
     ap.add_argument("--required", default=None, help="pcb-0lqp: input.required.json (read-only); with --share-w != 1 weights nets of part pairs sharing >= 3 required connections")
     ap.add_argument("--share-w", type=float, default=1.0, help="pcb-0lqp: net weight for tied part pairs; 1 = off")
     ap.add_argument("--corridor-room", action="store_true", help="pcb-80j5 (v9): needs --required; parts at the ends of groups with no corridor try nearby legal cells and turns, kept when corridors placed rise and required length rises <= 2%%; off = v4..v8")
+    ap.add_argument("--halo", type=float, default=0.0, help="pcb-6ixe (v10): extra box margin (mm) per side for parts with pad pitch <= 1 mm (QFN, SOT-23, TSSOP), scaled by rung/channel; 0 = off = v4..v9")
     ap.add_argument("--slot-swap", action="store_true", help="pcb-ffau (v8): swap same-footprint free parts between their spots when that cuts crossings of net lines without lengthening them; off = v4..v7")
     a = ap.parse_args(argv)
     try:
         s = place(a.input, a.fixed, a.out, a.budget_s, a.channel, a.spread, a.ic_margin, a.edge_band, a.pair_w,
-                  a.anchor_w, a.sweeps, a.copper_edge, a.copper_contact, a.required, a.share_w, a.slot_swap, a.corridor_room)
+                  a.anchor_w, a.sweeps, a.copper_edge, a.copper_contact, a.required, a.share_w, a.slot_swap, a.corridor_room, halo=a.halo)
     except NoRoom as e:
         msg = str(e)
         try:
