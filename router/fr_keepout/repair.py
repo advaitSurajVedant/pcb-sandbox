@@ -15,6 +15,7 @@ from pathlib import Path
 from router.fr_keepout import fallback, reroute
 
 ENABLED = False
+RIPUP = False  # v28 (pcb-ykr5): rip-up stage after the grid stage (router/fr_keepout/ripup.py)
 MIN_S = 45.0
 
 
@@ -59,6 +60,14 @@ def repair(out, input_board, work, deadline: float, score_fn=None, no_fanout: bo
             best = sc
             st["accepted"] = True
         info["stages"].append(st)
+    if RIPUP and best[1] > 0 and deadline - time.monotonic() > 25:
+        from router.fr_keepout import ripup
+        try:
+            ri = ripup.ripup(out, input_board, work, deadline, score_fn)
+            info["ripup"] = ri
+            best = ri["after"]
+        except Exception as e:  # noqa: BLE001 - optional pass
+            info["ripup_error"] = f"{type(e).__name__}: {str(e)[:150]}"
     cand.unlink(missing_ok=True)
     for ext in (".kicad_pro", ".kicad_dru", ".kicad_prl"):
         cand.with_suffix(ext).unlink(missing_ok=True)
