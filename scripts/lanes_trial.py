@@ -192,8 +192,27 @@ def mode_route(bid, budget):
         res["B"] = route(wd / "lanes.kicad_pcb", wd / "B/out.kicad_pcb", budget)
         res["B_s"] = round(time.monotonic() - t)
         keepout.patch_dsn = orig
+    if "C" in which:
+        from router.fr_keepout import keepout as _k
+        orig = _k.patch_dsn
+        _k.patch_dsn = lambda text, items: orig(text.replace("(type route)", "(type fix)"), items)
+        nb = wd / "nolanes.kicad_pcb"
+        for ext in ("", ".kicad_pro", ".kicad_dru"):
+            sp = wd / ("bare.kicad_pcb" if not ext else "bare" + ext)
+            if sp.exists():
+                shutil.copyfile(sp, wd / ("nolanes.kicad_pcb" if not ext else "nolanes" + ext))
+        (wd / "C").mkdir(exist_ok=True)
+        t = time.monotonic()
+        res["C"] = route(nb, wd / "C/out.kicad_pcb", budget)
+        res["C_s"] = round(time.monotonic() - t)
+        _k.patch_dsn = orig
+    if "D" in which:
+        (wd / "D").mkdir(exist_ok=True)
+        t = time.monotonic()
+        res["D"] = route(wd / "lanes.kicad_pcb", wd / "D/out.kicad_pcb", budget)
+        res["D_s"] = round(time.monotonic() - t)
     (wd / ("result_%s.json" % which)).write_text(json.dumps(res, default=str, indent=1))
-    print(json.dumps({k: (v if k in ("board", "plan", "A_s", "B_s") else
+    print(json.dumps({k: (v if k in ("board", "plan", "A_s", "B_s", "C_s", "D_s") else
                           {x: v.get(x) for x in ("fr_final", "output", "freerouting_exit") if x in v})
                       for k, v in res.items()}, default=str)[:900])
 

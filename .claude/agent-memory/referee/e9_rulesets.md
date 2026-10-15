@@ -114,6 +114,10 @@ LESSON: the pin list + a 1-board run of both paths cost ~30 calls; start the bac
 test_p1_release (blob ids from s2bii/pins.py), full run q log 20261015-042707-uv-5, request comms/rfc/2026-10-15-e9-release.md
 (tools/pcb release_in = HIGHEST \be[0-9]+\b in a text naming eval/VERSION: never write a higher eN in a request).
 NEXT = handoff 2026-10-15-pcb-mrxc-step2bii-part2.md "Next" (record, guard, six runs, tables) once VERSION reads e9.
+(c) GREEN 10-15 (c20261015-043326, ~20 calls): 425/425 in 2 foreground q calls split by file (113 in 121 s +
+312 in 271 s; logs 20261015-045018-uv-5, 045223-uv-4); request set open. LESSON: agent tooling left an untracked
+empty `.claude/.cc-writes` in an rs board folder → test_rs_e9 red; `find eval -name .claude` before any full run.
+addopts has -q: an extra -q hides the summary line.
 NEXT (was): the lead's ruling on the 74Logic draw, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, tests for
 type_cap + add-only rerun + complete_capped, pins, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
