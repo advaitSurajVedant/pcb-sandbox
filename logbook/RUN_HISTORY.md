@@ -655,3 +655,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-13 23:55 | lead:REVIEW | ok | 12 | 22/9.3k (406.8k) | 6 | 0 | d2744a9b | This review is done. Nothing was scored and nothing was ordered, so the method ledger sta… |
 | | logbook | | | | | | 09576207 | run history and failures updated |
 
+near-cap lead:PLAN 68
