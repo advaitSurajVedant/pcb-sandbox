@@ -105,6 +105,11 @@ added eval/jobs/run_script.py (launcher for runs/referee/ scripts; uncommitted a
 R12 RESULT: all items 2a-2d MET (r12/accept.json): 72 uncapped boards = R10, 19 capped never down, karabas completes
 (T3_all 292, 146 s), clean 10/0/0, max board 402 s. Awaiting the lead's acceptance. NEXT: 2b-ii (see handoff
 comms/handoffs/referee/2026-10-15-pcb-mrxc-r12.md, "Next").
+2b-ii PART 1 10-15 (c20261015-040054, ~68 calls, over the 60 stop -> no request): run_script.py deleted (R13);
+cap_* keys in both DETAIL_KEYS; eval/tests/test_caps_e9.py; NEW eval/jobs/place_release.py (gpu-run entry for
+eval.place_suite: score_release.py is router-only); e2e.CARRY_EXTS + LAYOUT_SUFFIX (placement rows had no layout).
+NEXT = handoff 2026-10-15-pcb-mrxc-step2bii.md "Next" a-d (test line, pins via s2bii/pins.py, full run, request).
+LESSON: the pin list + a 1-board run of both paths cost ~30 calls; start the background check at call 1-2.
 NEXT (was): the lead's ruling on the 74Logic draw, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, tests for
 type_cap + add-only rerun + complete_capped, pins, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
