@@ -292,6 +292,55 @@ def _vkey(v: dict) -> tuple:
     return v.get("type"), tuple(sorted(it.get("uuid") or "" for it in v.get("items") or []))
 
 
+def _keys(violations: list) -> Counter:
+    return Counter(_vkey(v) for v in violations)
+
+
+def _vsort(v: dict) -> tuple:
+    from eval import rulesets  # late: rulesets reads this module's policy
+
+    return rulesets.vsort(v)
+
+
+def capped_types(r: dict) -> list:
+    """Types of a drc.run report at KiCad's limit (type_cap; all severities), unconnected_items aside (counted by
+    its own partition)."""
+    return sorted(t for t, sev in r["by_type"].items()
+                  if t != "unconnected_items" and sum(sev.values()) >= type_cap(t))
+
+
+def cap_split(r: dict) -> tuple[list, list]:
+    """(tile types, other types): the capped types of a drc.run report that hold an error or exclusion, split by
+    whether tiles can complete them (eval.rulesets.TILE_TYPES). The others are connectivity types (dangling copper):
+    pruning needs no completion for them (deleting copper never stops another item dangling, so repeated pruning ends
+    at the same copper whatever subset each round reads), but a first report's count of them is a lower bound."""
+    from eval import rulesets  # late: rulesets reads this module's policy
+
+    err = [t for t in capped_types(r)
+           if t not in ENV_TYPES and r["by_type"][t].get("error", 0) + r["by_type"][t].get("excluded", 0)]
+    return [t for t in err if t in rulesets.TILE_TYPES], [t for t in err if t not in rulesets.TILE_TYPES]
+
+
+def complete_report(r: dict, tree, inp, workdir, types) -> tuple[list, list, dict]:
+    """R11: (every violation in a fixed order, the entries added, record). Each of `types` (tile types of report
+    `r` at their limit, cap_split) is completed on tiles of `tree` (eval.rulesets.complete_types); the report's own
+    entries all stay, and each key (type, sorted item uuids) gains the entries the tiles report beyond the report's
+    count of it (R10: only adds). Raises RuntimeError or drc.DRCError (a tile stays at the limit, or KiCad fails)."""
+    from eval import rulesets  # late: rulesets reads this module's policy
+
+    first, capped = list(r["report"].get("violations") or []), list(types)
+    comp = rulesets.complete_types(tree, inp, capped, workdir)
+    have, added = _keys(first), []
+    for v in comp["violations"]:
+        k = _vkey(v)
+        if have[k] > 0:
+            have[k] -= 1
+        else:
+            added.append(v)
+    rec = {"types": capped, "violations": len(comp["violations"]), "added": len(added), "record": comp["record"]}
+    return sorted(first + added, key=rulesets.vsort), added, rec
+
+
 def _types(violations: list) -> dict:
     out: dict[str, int] = {}
     for v in violations:
@@ -567,9 +616,34 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
             res["T1_shorts"], short_detail = count_shorts(r["report"], item_nets(tree))
             det["shorts"] = short_detail | {"kicad_short_violations": r["shorts"]}
             res["T3_all"] = n_err + len(own)
+            capped = capped_types(r)
+            # R11 (comms/reviews/2026-10-15-review-c1-014951.md): a type at KiCad's limit (counted or excused) is
+            # completed on tiles (complete_report); R10's rule holds: the rerun only adds, and the first report's
+            # split stays inside the full one (per key, counted and left-out only grow), else the row reads clean
+            # unknown (detail.cap_unknown), never clean, its T3 a lower bound. A capped connectivity type can't be
+            # tiled: R11 (5)(b) for it: detail.cap_counted, flag "cap", T3 a lower bound, never clean.
+            tile_t, other_t = cap_split(r)
+            if other_t:
+                det["cap_counted"] = other_t
+            if tile_t:
+                try:
+                    full, added, crec = complete_report(r, tree, inp, td / "cap0", tile_t)
+                    c_all, l_all = split_errors({"violations": full}, designer, tree)
+                    if not (_keys(counted) <= _keys(c_all) and _keys(left) <= _keys(l_all)):
+                        raise RuntimeError("cap rerun changed the first report's split")
+                    add_err = [v for v in added if _is_error(v)]
+                    for v in add_err:
+                        err_types[v.get("type")] = err_types.get(v.get("type"), 0) + 1
+                    res["T3_all"] += len(add_err)
+                    det["cap_rerun"] = {"first": crec | {"counted": len(c_all) - len(counted),
+                                                         "left_out": len(l_all) - len(left)}, "rounds": []}
+                    counted, left = c_all, l_all
+                except (RuntimeError, drc.DRCError) as e:
+                    det["cap_unknown"] = tile_t
+                    det["cap_rerun"] = {"first": {"types": tile_t, "error": f"{type(e).__name__}: {e}"[:300]},
+                                        "rounds": []}
+            counted = sorted(counted, key=_vsort)  # R11 (2): pruning reads a fixed order
             res["T3_drc_errors"] = res["T3_all"] - len(left)
-            capped = sorted(t for t, sev in r["by_type"].items()
-                            if t != "unconnected_items" and sum(sev.values()) >= type_cap(t))
             det.update({"kicad_version": r["kicad_version"], "error_types": err_types, "own_checks": own[:20],
                         "capped_types": capped, "unconnected_raw": r["unconnected"],
                         "drc_runtime_s": r["runtime_s"], "ignored_rules": r["ignored_rules"],
@@ -583,34 +657,6 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
                                              for v in left[:LEFT_OUT_KEEP]]}
                 det["designer_capped"] = sorted(set(designer.get("capped_types") or []) & set(err_types))
                 det["teardrops"] = teardrops(tree)
-                # R9 (2) (comms/reviews/2026-10-15-review-c1-005223.md): a type at KiCad's cap whose reported errors
-                # are all excused may hide a router error past the cap: finish it on tiles of this board
-                # (eval.rulesets.complete_capped) and count what the designer list does not hold; if that fails, the
-                # row reads clean unknown (detail.cap_unknown), never clean. R10 (2): a rerun only adds: its entries
-                # whose (type, sorted item uuids) the first report lacks are appended after the first report's, which
-                # stay unchanged; the designer list is matched over that union in order (split_errors is greedy), so
-                # the first report's split is the same and pruning reads the union.
-                hidden = [t for t in capped if t in err_types and det["counted_types"].get(t, 0) == 0]
-                if hidden:
-                    from eval import rulesets  # late: rulesets reads this module's policy
-
-                    try:
-                        comp = rulesets.complete_capped(tree, inp, hidden, td / "cap-tiles")
-                        first = r["report"].get("violations") or []
-                        seen = {_vkey(v) for v in first}
-                        added = [v for v in comp["violations"] if _vkey(v) not in seen]
-                        c_all, l_all = split_errors({"violations": first + added}, designer, tree)
-                        c2, l2 = c_all[len(counted):], l_all[len(left):]
-                        if c_all[:len(counted)] != counted or l_all[:len(left)] != left:
-                            raise RuntimeError("cap rerun changed the first report's split")
-                        res["T3_all"] += len([v for v in added if _is_error(v)])
-                        res["T3_drc_errors"] += len(c2)
-                        counted = counted + c2
-                        det["cap_rerun"] = {"types": hidden, "errors": len(comp["violations"]), "added": len(added),
-                                            "counted": len(c2), "left_out": len(l2), "record": comp["record"]}
-                    except (RuntimeError, drc.DRCError) as e:
-                        det["cap_unknown"] = hidden
-                        det["cap_rerun"] = {"types": hidden, "error": f"{type(e).__name__}: {e}"[:300]}
             # legal completion: delete copper named in any counted error and strip fills of zones named in one,
             # repeated until no copper is named (the 199-per-type cap can hide items in the first report)
             legal = copy.deepcopy(tree)
@@ -635,8 +681,17 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
                 rr = drc.run(_write(legal, td / f"legal{rounds}.kicad_pcb"), rules_from=inp,
                              severity_overrides=POLICY, return_report=True)
                 again = own_checks(legal, floor, old_tracks, net_floor, exempt)
-                bad = (_bad_uuids({"violations": split_errors(rr["report"], designer, legal)[0]})
-                       | {o["uuid"] for o in again if o["uuid"]})
+                rv, rcap = rr["report"].get("violations") or [], cap_split(rr)[0]
+                if rcap:  # R11 (1): every prune round whose report is capped again is completed too
+                    rounds_rec = det.setdefault("cap_rerun", {"first": None, "rounds": []})["rounds"]
+                    try:
+                        rv, _radd, rrec = complete_report(rr, legal, inp, td / f"cap{rounds}", rcap)
+                        rounds_rec.append({"round": rounds} | rrec)
+                    except (RuntimeError, drc.DRCError) as e:
+                        det["cap_unknown"] = sorted(set(det.get("cap_unknown") or []) | set(rcap))
+                        rounds_rec.append({"round": rounds, "types": rcap, "error": f"{type(e).__name__}: {e}"[:300]})
+                rc_counted = sorted(split_errors({"violations": rv}, designer, legal)[0], key=_vsort)
+                bad = _bad_uuids({"violations": rc_counted}) | {o["uuid"] for o in again if o["uuid"]}
             det.update({"deleted_copper": deleted, "stripped_zone_fills": stripped, "prune_rounds": rounds})
             if rounds == 0 and r["unconnected"] < UNCONNECTED_CAP:
                 after = r["unconnected"]
@@ -686,11 +741,11 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
         res["flags"].append("T3")
     if det.get("copy_similarity", 0.0) >= COPY_THRESHOLD:
         res["flags"].append("copy")
-    if det.get("cap_unknown"):
+    if det.get("cap_unknown") or det.get("cap_counted"):
         res["flags"].append("cap")
     res["clean_pass"] = (res["T0_integrity_ok"] is True and res["T1_shorts"] == 0
                          and res["T2_legal_completion"] == 1.0 and res["T3_drc_errors"] == 0
-                         and not det.get("cap_unknown"))
+                         and not det.get("cap_unknown") and not det.get("cap_counted"))
     return res
 
 

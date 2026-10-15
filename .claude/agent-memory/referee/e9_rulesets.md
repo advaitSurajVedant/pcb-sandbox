@@ -92,7 +92,13 @@ rerun never fires there (clearance counted); KiCad returns a thread-dependent su
 runs 518/517/516, 443 common) -> T2 .535714 or .544643 under identical code. Proposed (a) tile-complete every capped
 type incl. counted, each capped prune round; (b) flag cap_counted. LESSON: before blaming a code change for a moved
 number, rerun the same code twice on that board.
-NEXT: the lead's ruling on the 74Logic draw, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, tests for
+R11 10-15 (c20261015-022318-c1): rulesets.complete_types (copper tiles: tracks/vias by box within 1 mm, footprints by
+pads+courtyard box or touching kept copper; max-multiplicity merge per key) + TILE_TYPES allowlist; metrics.cap_split /
+complete_report / capped_types; first report + capped prune rounds; counted sorted (vsort). 74Logic 3 runs identical
+(T2 .535714, T3 828, T3_all 924, deleted 1745); 814 clearance ⊇ 588 union; 81 extras re-checked whole-board after a cut
+= exact. LESSON: tiles that cut wires make FALSE track_dangling (541 on prune rounds) -> connectivity types never tiled
+(cap_counted, flag cap); pruning needs no completion for them (monotone badness -> same fixed point). Scripts r11/.
+NEXT (was): the lead's ruling on the 74Logic draw, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, tests for
 type_cap + add-only rerun + complete_capped, pins, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
 table), h325 step 2 (T2 over them, 4 layout numbers, DETAIL_KEYS), then 2b: capped lists or flagged rows,
