@@ -1,0 +1,22 @@
+{
+  "run_id": "2026-10-15-builder-v9-step2",
+  "role": "builder",
+  "task": "pcb-80j5",
+  "hypothesis": "with --corridor-room on, at least one near-clean target (DasBlinkinput, bee-light, fan_controller, shutter) routes clean (0 open, 0 errors) with v21 where it does not with the flag off",
+  "commit": "working tree on 76e8f99e (scripts/v9_route.py, scripts/v9_table.py)",
+  "config": {"flag": "--corridor-room", "placer_budget_s": 60, "router": "v21 f5d8428", "route_budget_s": 300, "seed": 0, "boards": 5},
+  "dataset": "place-v2 subset: 4 changed targets + NRC2016",
+  "seeds": [0],
+  "budget": {"wall_s": 300, "gpu_h": 0},
+  "used": {"wall_s": 1500, "gpu_h": 0},
+  "outputs": ["runs/builder/placement-v9/step2.json"],
+  "informational_metrics": {
+    "fan_controller": "clean off and on",
+    "bee-light": "off 0 open/2 err; on 0.994 completion (open), 0 err: not clean either side",
+    "shutter": "off .914 compl/44 err; on .966/38: not clean",
+    "DasBlinkinput": "off .79/14; on .82-.89/18-22: not clean",
+    "NRC2016 (clean set)": "off .9966 (open) 0 err; on 1.0, 0 err (clean on only)"
+  },
+  "status": "done",
+  "note": "SUBMIT RULE NOT MET: no target clean with flag on and not off (fan_controller clean both). No board clean off became unclean on. Closed NEGATIVE, no placement-v9 candidate. Stray duplicate runs wrote extra rows; the table keeps the last good row per board/side."
+}
