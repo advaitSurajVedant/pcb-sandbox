@@ -85,7 +85,15 @@ R9 10-15 (c20261015-011624, ~60 calls; handoff 2026-10-15-pcb-mrxc-r9.md): cappe
 identical; refreeze r9/freeze_r9.py (designer.json + rules.json summary keys of 3 boards only); control r9/control6.py
 = R8 summary, 10/0/0. Scorer cap rerun in metrics.tiers (cap_unknown + flag "cap"); OPEN: 74Logic T2 lost one join,
 suspect capped threshold 199 used for clearance (KiCad's is 499). Exclusions can't lift the cap (limit counts them).
-NEXT: fix threshold + rerun control, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, pins, name request).
+R10 10-15 (c20261015-014951, ~53 calls; handoff 2026-10-15-pcb-mrxc-r10.md): metrics.TYPE_CAPS/type_cap (clearance
+499 from r10/limits.py + probe_board.py; limits are SOFT, overshoot 530/524/200); rerun only adds (_vkey union, first
+split asserted unchanged). Control r10/control7.py: = R8 but T3_all badge/karabas; 74Logic .544643 BY CHANCE: the
+rerun never fires there (clearance counted); KiCad returns a thread-dependent subset at the limit (r10/repeat.py: 3
+runs 518/517/516, 443 common) -> T2 .535714 or .544643 under identical code. Proposed (a) tile-complete every capped
+type incl. counted, each capped prune round; (b) flag cap_counted. LESSON: before blaming a code change for a moved
+number, rerun the same code twice on that board.
+NEXT: the lead's ruling on the 74Logic draw, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, tests for
+type_cap + add-only rerun + complete_capped, pins, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
 table), h325 step 2 (T2 over them, 4 layout numbers, DETAIL_KEYS), then 2b: capped lists or flagged rows,
 canaries (designer-only overlap clean; track near pad not clean; placed-part overlap fails P0; designer-open
