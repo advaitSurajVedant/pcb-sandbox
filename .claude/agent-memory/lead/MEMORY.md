@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: a pre-approved release still needs the human's eval/VERSION bump](plan_preapproved_release_still_needs_version_bump.md) — release step ends with a bump request
 - [REVIEW: builder's "near" set looser than the spec; eval/ pin red mid-release](review_target_list_looser_than_spec_and_red_pin_mid_release.md) — recount by spec; Risk + bead note
 - [PLAN when the human replaces program.md (clean-boards plan)](plan_human_replaces_program_archive_close_and_restart_counts.md) — archive, close old tasks, counts to 0
 - [PLAN launching a multi-step wave series: safe side work and a runner gap](plan_long_wave_launch_side_work_and_runner_gap.md) — read post conditions; wrapper over eval/ edit
