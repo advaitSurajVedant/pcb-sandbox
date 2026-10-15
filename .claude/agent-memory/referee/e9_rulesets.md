@@ -110,6 +110,10 @@ cap_* keys in both DETAIL_KEYS; eval/tests/test_caps_e9.py; NEW eval/jobs/place_
 eval.place_suite: score_release.py is router-only); e2e.CARRY_EXTS + LAYOUT_SUFFIX (placement rows had no layout).
 NEXT = handoff 2026-10-15-pcb-mrxc-step2bii.md "Next" a-d (test line, pins via s2bii/pins.py, full run, request).
 LESSON: the pin list + a 1-board run of both paths cost ~30 calls; start the background check at call 1-2.
+2b-ii PART 2 10-15 (c20261015-042205): test line, PROTOCOL section 13, E9_FILES/E9_READER_FILES/rs_problems in
+test_p1_release (blob ids from s2bii/pins.py), full run q log 20261015-042707-uv-5, request comms/rfc/2026-10-15-e9-release.md
+(tools/pcb release_in = HIGHEST \be[0-9]+\b in a text naming eval/VERSION: never write a higher eN in a request).
+NEXT = handoff 2026-10-15-pcb-mrxc-step2bii-part2.md "Next" (record, guard, six runs, tables) once VERSION reads e9.
 NEXT (was): the lead's ruling on the 74Logic draw, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, tests for
 type_cap + add-only rerun + complete_capped, pins, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after

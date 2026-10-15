@@ -393,3 +393,51 @@ Source: comms/rfc/2026-10-13-track-width-rule.md, accepted 2026-10-13 with 2A, 3
   board limit, under the net limit (a canary under 1B, a must-stay-clean case under 1A), a neck, a rule file the
   candidate edited; controls: a net the designer drew thinner, a neck the designer has. `eval/tests/test_widths.py`
   runs the whole set under both letters.
+
+## 13. Clean beyond the designer's own board: one rule set a board (e9; eval/rulesets.py)
+
+Source: program.md, Goal contract "Clean" and "Rule sets" (approved by the human 2026-10-14; task pcb-mrxc); the
+lead's rulings R1 to R14 (comms/reviews/2026-10-14-review-c1-223635.md to 2026-10-15-review-c1-040054.md). e9
+replaces e8's per-net width rule; no e8 number is published.
+
+- **Suites.** The rs form of dev-v2 and place-v2 (`eval/suites/rs/<suite>-rs/`, read by `eval/rs_cases.py`, checked
+  before w1): the old case plus six files a board, each hashed (sha256) in the rs manifest: input.kicad_pro and
+  input.kicad_dru (the rule set), input.rules.json (each value with its reason), input.designer.json (the
+  designer's own errors), input.required.json (required joins), input.layout.json (the designer's layout numbers).
+  Written once by `python -m eval.rulesets freeze <suite>`; 2 manifests + 546 files, pinned in
+  eval/tests/test_p1_release.py. Rule table and fab limits with sources: scoreboard/reports/e9-rulesets.md.
+- **Rule set.** eval/rulesets.py's docstring holds every rule: fab standard (track and gap 0.15, via 0.3/0.6, ring
+  0.13, edge 0.3 mm) or the board's own stricter value (only what the designer's file sets, R1); the designer's net
+  classes raised to those minimums; one width rule per class width, keyed on net names; part rules at a part's own
+  pads only (R8), never below the advanced 0.10 mm, and the advanced gap at every pin of a part with pitch at most
+  0.65 mm (R6).
+- **Designer list and T3.** The scorer's own DRC of the suite's reference board under its rule set and the routed
+  board's severities, its zones refilled; types at KiCad's report limit completed on tiles (R9). An error of a scored
+  board is left out of T3 only when the list has one of the same type on the same item uuids (each entry used once),
+  none of its items is copper the router drew (track, arc, via, teardrop) and every footprint it names stands where
+  it stood on the reference board. T3_all keeps every error; detail["left_out"] holds the left-out ones; clean_pass
+  reads T3. A routed track too close to a pad is always counted; a placed part's courtyard overlap still fails P0.
+- **Zones.** Before every DRC a rule-set board's zones are refilled under its rule set on the scorer's copy
+  (eval/refill.py through pcbnew 9.0.8, the same build as kicad-cli; only fills move, by zone uuid);
+  detail["zone_refill"] records it.
+- **Report limit (R10, R11).** KiCad stops a type at a soft limit (199; clearance 499: metrics.TYPE_CAPS) and returns a
+  thread-dependent subset there. A type at its limit is completed on copper tiles and merged (rulesets.complete_types;
+  the list only grows, sorted); connectivity types are never tiled: a counted one at its limit sets cap_counted and
+  flag "cap". Row fields: cap_rerun, cap_unknown, cap_counted.
+- **T2 (eval/connectivity.py).** Legal completion over the designer's required joins (input.required.json, frozen:
+  13099 joins on 91 boards); a pad the designer left open counts neither way.
+- **Layout numbers (eval/layout.py).** Wires side by side, wasted gaps, via spots and area per join, on the legal copper,
+  in detail["layout"] beside the designer's frozen numbers. Reported only: no tier and no comparison rule reads them
+  under e9 (eval/compare.py stays g1's).
+- **Teardrops.** Joints without a teardrop are counted in detail["teardrops"], never in T3.
+- **Placement path.** eval.e2e carries the rule set, the designer list, the required joins and the layout file to the
+  placed board (CARRY_EXTS); P0 is unchanged. Detached runs start through eval/jobs/place_release.py (R14: --cmd is
+  the candidate's registered command inside its commit's tree, never a shell or an outside path; grid takes none).
+- **Checks.** Designer-copper control: the designers' own wiring through the full scorer, every failure on 7 boards
+  explained, none in the copy or the scorer (R7); designers' own boards clean with added zones excused: 10 of 91, all
+  small. Tests: eval/tests/test_rulesets.py, test_rs_e9.py (the designer's own board scores clean of its own errors;
+  a moved part's or a drawn item's error counts), test_connectivity.py, test_layout.py, test_refill.py,
+  test_caps_e9.py; P0 overlap cases stay in test_placement.py.
+- **Known limits.** KiCad 9 can test "item touches a courtyard", not "spot inside it": tracks between fine-pitch pins
+  keep the board's gap from each other. The designer list is the reference board's (no designer copper in either
+  suite), so a board with designer copper is not a same-rules control.
