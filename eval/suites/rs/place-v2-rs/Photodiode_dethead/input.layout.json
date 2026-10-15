@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "Photodiode_dethead",
+ "source": "runs/fixtures/Photodiode_dethead/raw.kicad_pcb",
+ "source_sha256": "2d1d2e1000bf3562280af2fcc370c31ce9bb58d5703218db464404bf16212ae8",
+ "c_mm": 0.254,
+ "required": 40,
+ "designer": {
+  "c_mm": 0.254,
+  "wire_mm": 187.0745,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 0.499224,
+  "vias": 4,
+  "via_spots": 4,
+  "required": 40,
+  "area_per_join_mm2": 2.375846
+ }
+}

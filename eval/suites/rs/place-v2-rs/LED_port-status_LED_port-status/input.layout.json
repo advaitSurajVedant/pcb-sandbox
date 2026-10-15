@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "LED_port-status_LED_port-status",
+ "source": "runs/fixtures/LED_port-status_LED_port-status/raw.kicad_pcb",
+ "source_sha256": "97ee7dd1c3027dcc70d706d3a9c310acfd5f02359fb11622afb1ab6ced70e341",
+ "c_mm": 0.3,
+ "required": 136,
+ "designer": {
+  "c_mm": 0.3,
+  "wire_mm": 199.793,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 6.670442,
+  "vias": 18,
+  "via_spots": 18,
+  "required": 136,
+  "area_per_join_mm2": 0.88144
+ }
+}

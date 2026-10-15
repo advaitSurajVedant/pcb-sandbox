@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "kitspace_Potentiometer_mount_16LED",
+ "source": "runs/fixtures/kitspace_Potentiometer_mount_16LED/raw.kicad_pcb",
+ "source_sha256": "98a338f751de6f49a444bb67ce29d4945250d1f2eb8a15133529755d5e72dd6b",
+ "c_mm": 0.2,
+ "required": 32,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 1549.2582,
+  "side_by_side": 0.129511,
+  "side_by_side_mm": 200.6466,
+  "wasted_mm2": 39.084585,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 32,
+  "area_per_join_mm2": 21.786443
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__PCB_serie_led_strip",
+ "source": "runs/fixtures/PCB_serie_led_strip/raw.kicad_pcb",
+ "source_sha256": "9e779865e630a0412a0aa9abf93a109cb7e946ffda1924a7cf29ccbf23379143",
+ "c_mm": 0.2,
+ "required": 9,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 42.66,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 0.0,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 9,
+  "area_per_join_mm2": 5.688
+ }
+}

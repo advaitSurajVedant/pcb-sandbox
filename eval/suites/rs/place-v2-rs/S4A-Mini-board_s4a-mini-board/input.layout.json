@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "S4A-Mini-board_s4a-mini-board",
+ "source": "runs/fixtures/S4A-Mini-board_s4a-mini-board/raw.kicad_pcb",
+ "source_sha256": "95438f4fef9ab72e4e24f7d591a19fa0227ba16b8b4d56d4498277ad5005f812",
+ "c_mm": 0.254,
+ "required": 52,
+ "designer": {
+  "c_mm": 0.254,
+  "wire_mm": 979.4723,
+  "side_by_side": 0.294877,
+  "side_by_side_mm": 288.8242,
+  "wasted_mm2": 13.145543,
+  "vias": 1,
+  "via_spots": 1,
+  "required": 52,
+  "area_per_join_mm2": 14.296201
+ }
+}

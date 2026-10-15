@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "bobc_matrix_clock",
+ "source": "runs/fixtures/bobc_matrix_clock/raw.kicad_pcb",
+ "source_sha256": "6bfb6bdeeccb02e7c366bac528e6e27410cd353ecf7cb8227ce45a0fca2c1d67",
+ "c_mm": 0.254,
+ "required": 185,
+ "designer": {
+  "c_mm": 0.254,
+  "wire_mm": 5606.7555,
+  "side_by_side": 0.276812,
+  "side_by_side_mm": 1552.0189,
+  "wasted_mm2": 207.644171,
+  "vias": 60,
+  "via_spots": 57,
+  "required": 185,
+  "area_per_join_mm2": 15.94218
+ }
+}

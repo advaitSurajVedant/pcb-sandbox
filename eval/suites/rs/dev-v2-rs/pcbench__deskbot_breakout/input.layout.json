@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__deskbot_breakout",
+ "source": "runs/fixtures/deskbot_breakout/raw.kicad_pcb",
+ "source_sha256": "614f6d619e213550fb083c82411ff7078e9868073d0411ec6cf0e73df50768ff",
+ "c_mm": 0.254,
+ "required": 34,
+ "designer": {
+  "c_mm": 0.254,
+  "wire_mm": 335.4718,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 9.425674,
+  "vias": 4,
+  "via_spots": 4,
+  "required": 34,
+  "area_per_join_mm2": 9.500318
+ }
+}

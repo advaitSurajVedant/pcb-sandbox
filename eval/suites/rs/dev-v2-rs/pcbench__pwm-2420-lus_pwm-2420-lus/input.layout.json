@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+ "source": "runs/fixtures/pwm-2420-lus_pwm-2420-lus/raw.kicad_pcb",
+ "source_sha256": "3c7d8a4c8519aeea578c96cb8b1ae577fb5e328d90e91e93dc2a755100f2e7e0",
+ "c_mm": 0.2,
+ "required": 314,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 2606.6541,
+  "side_by_side": 0.276089,
+  "side_by_side_mm": 719.6695,
+  "wasted_mm2": 93.802918,
+  "vias": 303,
+  "via_spots": 271,
+  "required": 314,
+  "area_per_join_mm2": 4.051613
+ }
+}

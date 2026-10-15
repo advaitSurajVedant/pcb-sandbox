@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "avr_frs_shield_avr_frs",
+ "source": "runs/fixtures/avr_frs_shield_avr_frs/raw.kicad_pcb",
+ "source_sha256": "28d72e7f25f5d50714952989bfcb234845f6bdde26cfc45e1cf3be261846c790",
+ "c_mm": 0.2,
+ "required": 62,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 800.2742,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 49.104998,
+  "vias": 6,
+  "via_spots": 6,
+  "required": 62,
+  "area_per_join_mm2": 13.583474
+ }
+}

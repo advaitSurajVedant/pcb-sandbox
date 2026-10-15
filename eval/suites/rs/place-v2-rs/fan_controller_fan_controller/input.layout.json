@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "fan_controller_fan_controller",
+ "source": "runs/fixtures/fan_controller_fan_controller/raw.kicad_pcb",
+ "source_sha256": "39450c48bdfa861692edffd064018b825d80cd34e1ce052d28cfe064bd38734d",
+ "c_mm": 0.2,
+ "required": 115,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 534.0008,
+  "side_by_side": 0.028619,
+  "side_by_side_mm": 15.2825,
+  "wasted_mm2": 25.868047,
+  "vias": 23,
+  "via_spots": 22,
+  "required": 115,
+  "area_per_join_mm2": 2.089568
+ }
+}

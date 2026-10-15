@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+ "source": "runs/fixtures/nunchuk_rf_hw_NunchukRF_V3/raw.kicad_pcb",
+ "source_sha256": "a8b9694113b7731c42f67db6eb97b61b1a69c2c0b9fadfa4fb1b962b033ebe3f",
+ "c_mm": 0.1524,
+ "required": 105,
+ "designer": {
+  "c_mm": 0.1524,
+  "wire_mm": 1177.2195,
+  "side_by_side": 0.068835,
+  "side_by_side_mm": 81.0337,
+  "wasted_mm2": 46.559565,
+  "vias": 53,
+  "via_spots": 42,
+  "required": 105,
+  "area_per_join_mm2": 4.448573
+ }
+}

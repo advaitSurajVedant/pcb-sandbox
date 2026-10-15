@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "kitspace_Driverino-Shield",
+ "source": "runs/fixtures/kitspace_Driverino-Shield/raw.kicad_pcb",
+ "source_sha256": "fece76ea7725a0e20d722b813d9e660a430530889cb94dbe1cd4c43ecd2c28ef",
+ "c_mm": 0.2,
+ "required": 127,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 1022.6359,
+  "side_by_side": 0.089669,
+  "side_by_side_mm": 91.6983,
+  "wasted_mm2": 70.168562,
+  "vias": 45,
+  "via_spots": 36,
+  "required": 127,
+  "area_per_join_mm2": 4.074262
+ }
+}

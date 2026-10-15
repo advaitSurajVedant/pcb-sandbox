@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__Thremal-Printer_thermal_printer",
+ "source": "runs/fixtures/Thremal-Printer_thermal_printer/raw.kicad_pcb",
+ "source_sha256": "b9149602e2076b49c4eaf06228926ce12d6d84aa82fd0799969cc4dcf20b1014",
+ "c_mm": 0.2,
+ "required": 74,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 1118.2819,
+  "side_by_side": 0.117542,
+  "side_by_side_mm": 131.445,
+  "wasted_mm2": 36.379174,
+  "vias": 35,
+  "via_spots": 31,
+  "required": 74,
+  "area_per_join_mm2": 10.364135
+ }
+}

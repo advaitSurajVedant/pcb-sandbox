@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "wavegen_wavegen-alt",
+ "source": "runs/fixtures/wavegen_wavegen-alt/raw.kicad_pcb",
+ "source_sha256": "770a52826ed2f85d680b47d8a6580f9c18bcede5b96f358ffc601b2dcd689977",
+ "c_mm": 0.1778,
+ "required": 146,
+ "designer": {
+  "c_mm": 0.1778,
+  "wire_mm": 998.0536,
+  "side_by_side": 0.25677,
+  "side_by_side_mm": 256.27,
+  "wasted_mm2": 19.445614,
+  "vias": 55,
+  "via_spots": 42,
+  "required": 146,
+  "area_per_join_mm2": 3.741741
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__mechkeys_isp",
+ "source": "runs/fixtures/mechkeys_isp/raw.kicad_pcb",
+ "source_sha256": "57337b6284d11afff20ad99193c5cd9bc129c5f44905e4be4bcbdbca6b1c272b",
+ "c_mm": 0.1778,
+ "required": 31,
+ "designer": {
+  "c_mm": 0.1778,
+  "wire_mm": 122.615,
+  "side_by_side": 0.120483,
+  "side_by_side_mm": 14.7731,
+  "wasted_mm2": 0.285975,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 31,
+  "area_per_join_mm2": 1.938733
+ }
+}

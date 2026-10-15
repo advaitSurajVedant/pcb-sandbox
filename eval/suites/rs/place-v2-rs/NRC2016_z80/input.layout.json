@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "NRC2016_z80",
+ "source": "runs/fixtures/NRC2016_z80/raw.kicad_pcb",
+ "source_sha256": "c50e7d4766bab75fc596b6ae74f665ccc428e91ef3d74f49461bb806af8b9aed",
+ "c_mm": 0.1778,
+ "required": 290,
+ "designer": {
+  "c_mm": 0.1778,
+  "wire_mm": 4980.1497,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 105.518864,
+  "vias": 36,
+  "via_spots": 28,
+  "required": 290,
+  "area_per_join_mm2": 8.443746
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "FlashProgrammer_flash_programmer",
+ "source": "runs/fixtures/FlashProgrammer_flash_programmer/raw.kicad_pcb",
+ "source_sha256": "51cdb43e420dad7d5656a8965662c2a78db14302c77e9f8397693f578a4f1910",
+ "c_mm": 0.2032,
+ "required": 141,
+ "designer": {
+  "c_mm": 0.2032,
+  "wire_mm": 1335.2761,
+  "side_by_side": 0.042126,
+  "side_by_side_mm": 56.2499,
+  "wasted_mm2": 50.876003,
+  "vias": 89,
+  "via_spots": 67,
+  "required": 141,
+  "area_per_join_mm2": 5.072972
+ }
+}
