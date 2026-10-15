@@ -235,7 +235,7 @@
  "reference_sha256": "c91d7c5f85a3e280bd3b5f8b8bd28e1fcc81829410417d8f3579a987485b5b76",
  "rules_files": {
   ".kicad_pro": "319acec4dacafb50972e96558058a9add6724e70a2c18fd57ca7ceb1f7b0382b",
-  ".kicad_dru": "32935149fe13d4962db16313c6ceef6d88b099f2b79b83242eba324accc92870"
+  ".kicad_dru": "5b15c9d13c2caee6c5ef9ca5b077745f4dc84358a71e8a049b65588f24470a01"
  },
  "zone_refill": {
   "zones": 0,

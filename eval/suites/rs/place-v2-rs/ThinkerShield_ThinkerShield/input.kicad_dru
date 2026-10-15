@@ -1,5 +1,5 @@
 (version 1)
 # e9 rule set (eval/rulesets.py): class widths, then part exceptions (a later rule wins)
 (rule "e9 width 0.4mm (Power)" (condition "A.NetName == 'GND' || A.NetName == 'IORef'") (constraint track_width (min 0.4mm)))
-(rule "e9 fine pitch TV1" (condition "A.memberOfFootprint('TV1') || B.memberOfFootprint('TV1')") (constraint clearance (min 0.1mm)))
-(rule "e9 fine pitch TV2" (condition "A.memberOfFootprint('TV2') || B.memberOfFootprint('TV2')") (constraint clearance (min 0.1mm)))
+(rule "e9 fine pitch TV1" (condition "(A.memberOfFootprint('TV1') || B.memberOfFootprint('TV1')) && A.Type != 'Zone' && B.Type != 'Zone'") (constraint clearance (min 0.1mm)))
+(rule "e9 fine pitch TV2" (condition "(A.memberOfFootprint('TV2') || B.memberOfFootprint('TV2')) && A.Type != 'Zone' && B.Type != 'Zone'") (constraint clearance (min 0.1mm)))

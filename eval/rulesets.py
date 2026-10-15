@@ -37,9 +37,10 @@ place-v2: both suites' reference boards are the designers' placed boards without
             class width (necks are worked out without R6's loosening), entering a pad along the pad's
             long side, would come closer than that clearance to a neighbouring pad, a track_width rule (the neck)
             at the board's min track, or at the pad's narrow side (never below the advanced track) when the pad is
-            narrower. Condition: intersectsCourtyard(ref). A footprint without a courtyard (listed under
-            "no_courtyard" when it needs a neck): the clearance rule by memberOfFootprint(ref) or both items on the
-            part's tight nets, the neck by the nets that need it (along their whole wires).
+            narrower. Clearance condition (R8, part_clearance_condition): one item is the part's (its pads) and
+            neither is a zone, so zone fill and a track's far end keep the board's gaps. Neck condition:
+            intersectsCourtyard(ref) (per track segment); a footprint without a courtyard (listed under
+            "no_courtyard" when it needs a neck): the neck by the nets that need it (along their whole wires).
   gap       pad shapes as polygons (circle and oval 16 points, others their rectangle), rotated by the pad's angle;
             the gap is the smallest distance between the two outlines, negative when they overlap.
   designer  the reference board, its zones refilled under the rule set (eval/refill.py, as the scorer refills a
@@ -303,6 +304,14 @@ def _class_param(pro: dict, net: str, key: str) -> float | None:
     return None
 
 
+def part_clearance_condition(ref: str) -> str:
+    """A part's loosened clearance applies between the part's own items (its pads) and any other item that is not a
+    zone (R8 of REVIEW c20261015-001936): zone fill keeps the board's gaps, and a track crossing the courtyard keeps
+    them away from the part's pads. KiCad 9.0.8 reads 'Zone' as the copper zone type (s2bi/r8_probe.py)."""
+    return (f"(A.memberOfFootprint('{ref}') || B.memberOfFootprint('{ref}')) "
+            f"&& A.Type != 'Zone' && B.Type != 'Zone'")
+
+
 def make(input_pcb, input_pro, own_keys=None) -> tuple[dict, str, dict]:
     """(rule-set project dict, .kicad_dru text, record with every value and its reason). own_keys: board_rules."""
     tree = sexpr.parse(Path(input_pcb).read_text())
@@ -401,14 +410,7 @@ def make(input_pcb, input_pro, own_keys=None) -> tuple[dict, str, dict]:
             continue
         if c_fp is not None or c_r6 is not None:
             c_out = c_r6 if c_r6 is not None else c_fp
-            if crt:
-                cond = f"A.intersectsCourtyard('{ref}') || B.intersectsCourtyard('{ref}')"
-            elif clear_nets:  # no courtyard: the part's pads, and tracks of the part's tight nets against each other
-                ina = " || ".join(f"A.NetName == '{n}'" for n in clear_nets)
-                cond = f"A.memberOfFootprint('{ref}') || (({ina}) && ({ina.replace('A.', 'B.')}))"
-                rec["clearance_nets"] = clear_nets
-            else:  # no courtyard and no tight pads: the part's pads
-                cond = f"A.memberOfFootprint('{ref}') || B.memberOfFootprint('{ref}')"
+            cond = part_clearance_condition(ref)
             dru.append(f"(rule \"e9 fine pitch {ref}\" (condition \"{cond}\") (constraint clearance (min {mm(c_out)})))")
             rec["clearance"] = c_out
             low = min(t[2] for t in tight) if tight else None

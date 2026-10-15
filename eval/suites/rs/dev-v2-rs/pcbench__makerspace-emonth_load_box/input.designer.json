@@ -880,7 +880,7 @@
  "reference_sha256": "d1c742d84547a6eadf1fcb2a50451005fb9c14990f1ff9acf4268b96ab2a7325",
  "rules_files": {
   ".kicad_pro": "abe7a841e0ffa197cdec627dd3bcb55ac0725c80763838649ed9a00e3236418f",
-  ".kicad_dru": "69f6f80281cae3b68a4780d0d2d5e20d93e6e8f1135a0cd65bd8f58d12ac328b"
+  ".kicad_dru": "c77986d0c349c65613b2a89c55f613157164002099617b7d18425c236938ddd8"
  },
  "zone_refill": {
   "zones": 0,
