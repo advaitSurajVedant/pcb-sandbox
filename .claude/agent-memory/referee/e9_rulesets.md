@@ -67,7 +67,15 @@ the 2 shorts are the designer's own (raw track net != raw pad net). Other fails:
 Stopped for the lead (PLAN: any short/net error/non-split open → stop) with proposal (a) designer shorts = facts,
 (b) drawings = S-k9, (c) R3-drop opens like split opens → PASS. Lessons: SWIG proxies get a new id() per fetch → key
 pcbnew items by m_Uuid; check a cause in the designer's file before blaming the copy.
-NEXT: lead's ruling on (a)-(c), then 2b-i with R6 (fine-pitch loosening split) first, pins, tests, the name request.
+R7 (10-15) accepted (a)-(c) → R3 PASS.
+2b-i PART RUN 10-15 (c20261015-001936, ~58 calls): R6 split s2bi/r6.py (--tag=s2b0c|s2bi) + r6_read.py: fault real
+but small (74Logic 0.65 mm TSSOPs). FIX in rulesets.make: pitch(), FINE_PITCH 0.65 → advanced gap at the pins, necks
+unchanged; refrozen via s2bi/freeze_r6.py (backup s2bi/bak/rs; 25 boards' dru/rules/designer moved only). Control
+rerun = s2bi/control4.py. Clean per band unchanged (10/0/0). LESSON: a part rule `A.intersectsCourtyard(ref)` matches
+ZONES and long tracks crossing the courtyard → the loosened clearance spreads board-wide (zone fill at 0.10: mask
+bridges +140 on 3 zoned boards, clearance errors move elsewhere). Diff counted types per board after ANY rule edit.
+NEXT: keep zones out of the part rules (A.Type != 'Zone' ...), KiCad check on the 5 moved boards, refreeze, rerun;
+stm32f407riser's one 2-net required group; capped lists; then 2b-ii (pins, tests, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
 table), h325 step 2 (T2 over them, 4 layout numbers, DETAIL_KEYS), then 2b: capped lists or flagged rows,
 canaries (designer-only overlap clean; track near pad not clean; placed-part overlap fails P0; designer-open

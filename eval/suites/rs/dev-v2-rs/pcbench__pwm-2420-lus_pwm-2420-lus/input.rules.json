@@ -116,6 +116,9 @@
    "uuid": "00000000-0000-0000-0000-00005c50c255",
    "courtyard": true,
    "min_pad_gap": 0.2,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins",
    "neck": 0.25,
    "neck_reason": "neck: class width does not fit between the pads"
   }

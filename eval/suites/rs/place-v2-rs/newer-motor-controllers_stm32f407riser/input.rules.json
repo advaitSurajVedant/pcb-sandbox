@@ -116,6 +116,7 @@
    "uuid": "00000000-0000-0000-0000-000057cbf6a0",
    "courtyard": false,
    "min_pad_gap": 0.1978,
+   "pitch": 0.4978,
    "clearance_nets": [
     "+3V3",
     "/Power MOSFETS/DC_CAL",
@@ -136,8 +137,8 @@
     "Net-(U1-Pad50)",
     "Net-(U1-Pad56)"
    ],
-   "clearance": 0.197,
-   "clearance_reason": "fine pitch: pad gap below the class clearance",
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.4978mm <= 0.65mm, fab advanced gap at its pins",
    "neck_nets": [
     "+3V3",
     "/Power MOSFETS/CAN_RX",
