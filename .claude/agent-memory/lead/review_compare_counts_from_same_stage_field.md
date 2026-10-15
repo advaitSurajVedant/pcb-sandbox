@@ -15,4 +15,8 @@ a fault that wasn't there, and a pass rule ("C <= 24") was written on the wrong 
 stitch.after, fallback.after[1]); handoffs quote whichever is at hand.
 
 **How to apply:** in any PLAN pass rule on open connections, name the field (default: fallback.after[1], the end
-count); at REVIEW, Read result_A/result_B and compare that field. Related: [[review-exact-value-acceptance-needs-repeat-runs]].
+count); at REVIEW, Read result_A/result_B and compare that field.
+2nd use (REVIEW c20261015-082506, v27 window 5): no fallback object when Freerouting finished with 0 unrouted (AmpOne)
+-> compare fr_final.unrouted; a board that drew 0 lanes has only result_A; files come in two layouts (one result_AB
+with A/B, or per side with A/A_s). Builder's "worse" counted its internal score where opens tied: recount by field.
+Script: runs/lead/fpxu_w5_read2.py. Related: [[review-exact-value-acceptance-needs-repeat-runs]].
