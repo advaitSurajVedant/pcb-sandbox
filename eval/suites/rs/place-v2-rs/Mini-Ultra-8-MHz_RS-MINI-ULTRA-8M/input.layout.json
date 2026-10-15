@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+ "source": "runs/fixtures/Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M/raw.kicad_pcb",
+ "source_sha256": "6b88f330c7d22034a61885dc462045c2b6d5bbd54a7331d98833868e24a12dfa",
+ "c_mm": 0.253,
+ "required": 74,
+ "designer": {
+  "c_mm": 0.253,
+  "wire_mm": 507.245,
+  "side_by_side": 0.348848,
+  "side_by_side_mm": 176.9514,
+  "wasted_mm2": 13.805802,
+  "vias": 45,
+  "via_spots": 25,
+  "required": 74,
+  "area_per_join_mm2": 3.65242
+ }
+}

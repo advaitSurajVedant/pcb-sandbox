@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__RASPMINI_RASPmini",
+ "source": "runs/fixtures/RASPMINI_RASPmini/raw.kicad_pcb",
+ "source_sha256": "8b84a461bf24bb0af8a853359d6581c88871e04ff16950fd8d1891942577d2c4",
+ "c_mm": 0.254,
+ "required": 46,
+ "designer": {
+  "c_mm": 0.254,
+  "wire_mm": 713.8834,
+  "side_by_side": 0.009741,
+  "side_by_side_mm": 6.9538,
+  "wasted_mm2": 7.452659,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 46,
+  "area_per_join_mm2": 9.165233
+ }
+}

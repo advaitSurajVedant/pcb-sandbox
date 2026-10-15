@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "TMC261-stepstick_TMC261-stepstick-v1.1",
+ "source": "runs/fixtures/TMC261-stepstick_TMC261-stepstick-v1.1/raw.kicad_pcb",
+ "source_sha256": "c663fe72ec816bbc544b8a464003d73050a5a66d9da67b6b63f3784b9d47112e",
+ "c_mm": 0.2032,
+ "required": 242,
+ "designer": {
+  "c_mm": 0.2032,
+  "wire_mm": 3050.0637,
+  "side_by_side": 0.068953,
+  "side_by_side_mm": 210.3101,
+  "wasted_mm2": 191.315416,
+  "vias": 107,
+  "via_spots": 66,
+  "required": 242,
+  "area_per_join_mm2": 10.697472
+ }
+}

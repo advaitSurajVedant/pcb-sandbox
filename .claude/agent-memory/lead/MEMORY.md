@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: designer copper through the FULL scorer is the release canary, not connectivity alone](review_designer_copper_control_through_full_scorer.md) — failed → measure first
+- [PLAN: cut a big method to its smallest routable form; routed fast loops outlast a step](plan_rescope_method_to_routable_form_and_routes_outlast_steps.md) — gpu-run on prior commit
 - [REVIEW: builder steps are short (Sonnet, 15-26 turns); 1-2 parts per step](review_builder_steps_short_one_part_per_step.md) — 5-part spec got 1
 - [REVIEW: turn counts from tokens.jsonl; split the next step up front](review_turn_cap_from_tokens_and_split_up_front.md) — referee cap 80
 - [REVIEW: Referee froze files a builder spec reads from staging](review_staged_files_frozen_repoint_builder_spec.md) — repoint bead + use scorer's rule fn

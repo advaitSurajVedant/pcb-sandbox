@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "NavigationThing_NavigationThing",
+ "source": "runs/fixtures/NavigationThing_NavigationThing/raw.kicad_pcb",
+ "source_sha256": "dd82463da8afca38932117010c451d8cbb8af4be204a65d0283d0b314a1e3601",
+ "c_mm": 0.2,
+ "required": 90,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 642.7271,
+  "side_by_side": 0.058015,
+  "side_by_side_mm": 37.2881,
+  "wasted_mm2": 27.80582,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 90,
+  "area_per_join_mm2": 6.943832
+ }
+}

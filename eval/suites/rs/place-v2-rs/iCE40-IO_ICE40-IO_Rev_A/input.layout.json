@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "iCE40-IO_ICE40-IO_Rev_A",
+ "source": "runs/fixtures/iCE40-IO_ICE40-IO_Rev_A/raw.kicad_pcb",
+ "source_sha256": "c924ca00d107fc74d9af095677776e7d13434704e5ed94a51aee3e250e562322",
+ "c_mm": 0.2032,
+ "required": 108,
+ "designer": {
+  "c_mm": 0.2032,
+  "wire_mm": 2174.1326,
+  "side_by_side": 0.295914,
+  "side_by_side_mm": 643.3572,
+  "wasted_mm2": 84.240275,
+  "vias": 146,
+  "via_spots": 102,
+  "required": 108,
+  "area_per_join_mm2": 14.642495
+ }
+}

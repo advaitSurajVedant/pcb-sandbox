@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "ThinkerShield_ThinkerShield",
+ "source": "runs/fixtures/ThinkerShield_ThinkerShield/raw.kicad_pcb",
+ "source_sha256": "e63e045fc9558dbbda81627509fa87741b9e87db3967ab1a472e8b8053ccc05b",
+ "c_mm": 0.2,
+ "required": 87,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 876.1274,
+  "side_by_side": 0.240521,
+  "side_by_side_mm": 210.7268,
+  "wasted_mm2": 8.747557,
+  "vias": 34,
+  "via_spots": 25,
+  "required": 87,
+  "area_per_join_mm2": 4.627049
+ }
+}

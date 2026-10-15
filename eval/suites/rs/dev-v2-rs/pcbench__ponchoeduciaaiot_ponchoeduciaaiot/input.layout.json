@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+ "source": "runs/fixtures/ponchoeduciaaiot_ponchoeduciaaiot/raw.kicad_pcb",
+ "source_sha256": "c18987901682ea5e84912c467cc0fa7a8315a3e68d7f2f516ef6f4d5e78233dc",
+ "c_mm": 0.2,
+ "required": 115,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 1897.6228,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 298.060319,
+  "vias": 24,
+  "via_spots": 24,
+  "required": 115,
+  "area_per_join_mm2": 16.682522
+ }
+}

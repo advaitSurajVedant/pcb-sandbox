@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__AmpOne_dev-AmpOne",
+ "source": "runs/fixtures/AmpOne_dev-AmpOne/raw.kicad_pcb",
+ "source_sha256": "de72a9dc8751e26a1ed6e55eae86db40c9f6b315d7abb8f5446927f0508bcd3a",
+ "c_mm": 0.15,
+ "required": 321,
+ "designer": {
+  "c_mm": 0.15,
+  "wire_mm": 3179.0025,
+  "side_by_side": 0.004427,
+  "side_by_side_mm": 14.0726,
+  "wasted_mm2": 174.95365,
+  "vias": 258,
+  "via_spots": 212,
+  "required": 321,
+  "area_per_join_mm2": 12.942448
+ }
+}

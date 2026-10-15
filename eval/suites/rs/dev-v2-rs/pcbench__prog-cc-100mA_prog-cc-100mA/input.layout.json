@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+ "source": "runs/fixtures/prog-cc-100mA_prog-cc-100mA/raw.kicad_pcb",
+ "source_sha256": "23f3d29f875c1da5a1e3201d4859f2e6fdd8eefdc84a4ab6960485765a5c2331",
+ "c_mm": 0.2,
+ "required": 66,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 516.8881,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 31.287971,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 66,
+  "area_per_join_mm2": 6.196237
+ }
+}

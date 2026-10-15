@@ -39,7 +39,12 @@ pcb-h325 2-i DONE 10-14: eval/connectivity.py + input.required.json (5th rs file
 rebuilds everything, back up the manifests first and diff shas). Lessons: old KiCad files repeat item uuids ACROSS
 NETS → never key union-find on uuid alone (uuid|net|kind|pos); suite build renames repeated refs (CB1 → CB1_25) →
 match by fp uuid before ref; place-v2 control must use reference.kicad_pcb (input has free parts moved).
-NEXT 2-ii: layout numbers, canaries (designer-open, zone), table from the manifests; then 2b.
+pcb-h325 2-ii DONE 10-14 (c20261014-221729): eval/layout.py + input.layout.json (6th rs file; detail "layout"
+{version on LEGAL copper, designer frozen}). Re-freeze recipe that proves old bytes: runs/referee/pcb-h325/s2ii_freeze.py
+(backs up manifests, freeze --replace, diffs per-board sha256). Control boards: tmp/control/<full suite id>.kicad_pcb.
+FINDING pcb-nxfh: designer copper on rs case AmpOne = T3 385, T2 0.28 under e9 (designer lists come from the
+UNROUTED reference) — ask the lead before recording e9.
+NEXT: pcb-mrxc 2b-i (capped lists, canaries incl. designer-open + zone, h325 table from manifests), then 2b-ii.
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
 table), h325 step 2 (T2 over them, 4 layout numbers, DETAIL_KEYS), then 2b: capped lists or flagged rows,
 canaries (designer-only overlap clean; track near pad not clean; placed-part overlap fails P0; designer-open

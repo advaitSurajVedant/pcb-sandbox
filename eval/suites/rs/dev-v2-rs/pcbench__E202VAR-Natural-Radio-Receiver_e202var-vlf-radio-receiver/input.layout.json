@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+ "source": "runs/fixtures/E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver/raw.kicad_pcb",
+ "source_sha256": "768717a6f8cd6bbc2c63a20c5ed5f185fd299df47673f02e0f8de0347901a4fc",
+ "c_mm": 0.254,
+ "required": 92,
+ "designer": {
+  "c_mm": 0.254,
+  "wire_mm": 680.3855,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 4.370646,
+  "vias": 9,
+  "via_spots": 9,
+  "required": 92,
+  "area_per_join_mm2": 5.685743
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "shutter_Shutter_V4",
+ "source": "runs/fixtures/shutter_Shutter_V4/raw.kicad_pcb",
+ "source_sha256": "7ebb946f993b692130ae602d6bbb320753194579a4dcb81aca6b175fa1c840c4",
+ "c_mm": 0.2,
+ "required": 58,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 688.2041,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 17.59383,
+  "vias": 9,
+  "via_spots": 9,
+  "required": 58,
+  "area_per_join_mm2": 11.081897
+ }
+}

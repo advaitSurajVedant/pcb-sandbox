@@ -53,6 +53,28 @@ class CoarseGrid:
                 for l in layers:
                     self._blk.setdefault(("v", l, ix, iy), []).append((xa, xb))
 
+    def add_segment(self, x1, y1, x2, y2, width, layers, inflate=0.0):
+        """A track (or board-edge line) as small boxes along it, so diagonals do not block their whole bbox."""
+        n = max(1, int(math.hypot(x2 - x1, y2 - y1) / (self.cell / 4)) + 1)
+        h = width / 2
+        for k in range(n + 1):
+            t = k / n
+            x, y = x1 + (x2 - x1) * t, y1 + (y2 - y1) * t
+            self.add_obstacle((x - h, y - h, x + h, y + h), layers, inflate)
+
+    def add_board(self, d, layers, inflate=None):
+        """Load every obstacle class of plan_input.load() output: pads, tracks, keepouts, board edge."""
+        inf = d["clearance"] if inflate is None else inflate
+        for rect, ly in d["obstacles"]:
+            self.add_obstacle(rect, ly or layers, inf)
+        for x1, y1, x2, y2, w, ly in d.get("segments", ()):
+            if ly in layers:
+                self.add_segment(x1, y1, x2, y2, w, [ly], inf)
+        for rect, ly in d.get("keepouts", ()):
+            self.add_obstacle(rect, [l for l in ly if l in layers] or layers, 0.0)
+        for x1, y1, x2, y2 in d.get("edges", ()):
+            self.add_segment(x1, y1, x2, y2, 0.1, layers, inf)
+
     def capacity(self, kind, layer, ix, iy):
         """Lanes that fit through the side; 0 outside the grid."""
         if kind == "h":

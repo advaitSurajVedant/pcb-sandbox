@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__kitspace_Control_20Board",
+ "source": "runs/fixtures/kitspace_Control_20Board/raw.kicad_pcb",
+ "source_sha256": "35aa8fea646b85e0070311fffd371fed884201ac143ffb9f372800d94d715d58",
+ "c_mm": 0.2,
+ "required": 235,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 6870.7541,
+  "side_by_side": 0.061622,
+  "side_by_side_mm": 423.3916,
+  "wasted_mm2": 630.041928,
+  "vias": 148,
+  "via_spots": 99,
+  "required": 235,
+  "area_per_join_mm2": 20.321745
+ }
+}

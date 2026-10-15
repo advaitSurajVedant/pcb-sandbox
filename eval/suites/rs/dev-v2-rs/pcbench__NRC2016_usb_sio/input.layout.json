@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__NRC2016_usb_sio",
+ "source": "runs/fixtures/NRC2016_usb_sio/raw.kicad_pcb",
+ "source_sha256": "8615677f72f28308c1aa5916b6ac005d87d7ddb295db9459915b4a9914fc53a0",
+ "c_mm": 0.1524,
+ "required": 83,
+ "designer": {
+  "c_mm": 0.1524,
+  "wire_mm": 1637.9302,
+  "side_by_side": 0.042064,
+  "side_by_side_mm": 68.8976,
+  "wasted_mm2": 105.906856,
+  "vias": 24,
+  "via_spots": 19,
+  "required": 83,
+  "area_per_join_mm2": 8.019938
+ }
+}

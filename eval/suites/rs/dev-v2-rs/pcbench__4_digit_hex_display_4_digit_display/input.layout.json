@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__4_digit_hex_display_4_digit_display",
+ "source": "runs/fixtures/4_digit_hex_display_4_digit_display/raw.kicad_pcb",
+ "source_sha256": "2a3b23c41773049907f3acccb3db5e62909cc229cf7cbbadcd25149b96875f05",
+ "c_mm": 0.1778,
+ "required": 108,
+ "designer": {
+  "c_mm": 0.1778,
+  "wire_mm": 1543.0087,
+  "side_by_side": 0.288472,
+  "side_by_side_mm": 445.1141,
+  "wasted_mm2": 26.950157,
+  "vias": 60,
+  "via_spots": 48,
+  "required": 108,
+  "area_per_join_mm2": 5.203638
+ }
+}

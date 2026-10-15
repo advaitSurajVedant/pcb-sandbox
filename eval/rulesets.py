@@ -461,12 +461,14 @@ def freeze(suite: str, jobs: int = 4, replace: bool = False) -> dict:
         shutil.rmtree(d)
     d.mkdir(parents=True)
     cases = suite_cases(suite)
-    from eval import connectivity
+    from eval import connectivity, layout
 
     with ThreadPoolExecutor(jobs) as ex:
         recs = list(ex.map(lambda c: build_one(*c, d), cases))
         # e9 (pcb-h325): the designer's required connections, keyed by the suite board's own pads
         reqs = list(ex.map(lambda c: connectivity.write_list(c[0], c[1], d), cases))
+        # e9 (pcb-h325 2-ii): the designer's four layout numbers with the board's c and required count
+        lays = list(ex.map(lambda c: layout.write_designer(c[0], d), cases))
     boards, kv = [], set()
     for (bid, inp, _ref), rec, rq in zip(cases, recs, reqs):
         files = {f.name: build.sha256(f) for f in inp.parent.iterdir() if f.is_file()}
@@ -480,6 +482,9 @@ def freeze(suite: str, jobs: int = 4, replace: bool = False) -> dict:
            "generator": {"path": "eval/rulesets.py", "sha256": build.sha256(Path(__file__))},
            "required_generator": {"path": "eval/connectivity.py",
                                   "sha256": build.sha256(Path(connectivity.__file__))},
+           "layout_generator": {"path": "eval/layout.py", "sha256": build.sha256(Path(layout.__file__))},
+           "layout_designer": {k: round(sum(x[k] for x in lays), 4)
+                               for k in ("wire_mm", "side_by_side_mm", "wasted_mm2", "vias", "via_spots")},
            "kicad_version": sorted(kv), "bands": {b: sum(x["band"] == b for x in boards) for _t, b in BANDS},
            "rule": "every old file byte for byte, except input.kicad_pro (the rule set); input.kicad_dru, "
                    "input.rules.json and input.designer.json added (eval/rulesets.py); input.required.json added "
