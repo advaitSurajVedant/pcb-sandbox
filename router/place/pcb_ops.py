@@ -95,7 +95,17 @@ def cupads(fp):
 def pads(fp):
     return [[p.GetNetname(), p.GetPosition().x / MM, p.GetPosition().y / MM] for p in fp.Pads() if p.GetNetname()]
 
+def pks(fp):
+    """'ref|num|x|y' (footprint frame, um) of the pads that pads(fp) lists, same order (pcb-80j5)."""
+    out = []
+    for p in fp.Pads():
+        if p.GetNetname():
+            r = p.GetFPRelativePosition()
+            out.append("%s|%s|%d|%d" % (fp.GetReference(), p.GetNumber(), int(round(r.x / 1e3)), int(round(r.y / 1e3))))
+    return out
+
 NL = len(args) > 2 and args[2] == "nl" and op == "dump"
+PK = "pk" in args and op == "dump"
 CU = (pcbnew.F_Cu, pcbnew.B_Cu)
 
 def _grow(r, g):
@@ -210,6 +220,8 @@ if op == "dump":
                     v["cu2"] = [[t[0] - px_, t[1] - py_, t[2] - px_, t[3] - py_, t[4]] for t in cu2(fp)]
                 d["var"].append(v)
             fp.SetOrientationDegrees(orig)
+        if PK:
+            d["pk"] = pks(fp)
         parts.append(d)
     res = {"ok": bool(ok), "area": rings(area), "keepouts": keeps, "parts": parts, "clr": CLR,
            "edge_clr": _d.m_CopperEdgeClearance / MM}
@@ -246,10 +258,10 @@ def _run(op: str, *args, timeout: float = 300.0) -> dict:
     return res
 
 
-def dump(board: str | Path, fixed_json: str | Path, netless: bool = False) -> dict:
+def dump(board: str | Path, fixed_json: str | Path, netless: bool = False, pad_keys: bool = False) -> dict:
     """netless=True (placement-v6): parts also carry nlc (netless copper-layer items [side, x0, y0, x1, y1]) and cu2
     (pad copper [x0, y0, x1, y1, layer mask]), grown by half the clearance; dump["nlb"] = the board's own items."""
-    res = _run("dump", board, fixed_json, *(["nl"] if netless else []))
+    res = _run("dump", board, fixed_json, *(["nl"] if netless else []), *(["pk"] if pad_keys else []))
     res["area_ok"] = res.pop("ok")
     return res
 
