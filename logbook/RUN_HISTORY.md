@@ -654,3 +654,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-13 22:33 | lead:REVIEW | ok | 9 | 14/9.1k (260.7k) | 5 | 0 | ceec62a | I've finished this cycle's review. Nothing was scored and nothing was ordered: this is th… |
 | | logbook | | | | | | 0854ccf | run history and failures updated |
 
+job-wait e8-s8-dev-w1-20261014-165240 180
