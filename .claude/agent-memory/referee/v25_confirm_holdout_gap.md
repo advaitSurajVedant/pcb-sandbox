@@ -6,7 +6,8 @@ metadata:
 ---
 pcb-981x step A 10-15 (c20261015-110817): job e9-v25-confirm-20261015-112605, commit 2d0751d1, release 147094a,
 plan runs/referee/pcb-981x/confirm.json (make_confirm.py plan|gate). NEXT: Step B table, handoff
-2026-10-15-pcb-981x-stepA-launch.md "Next".
+2026-10-15-pcb-981x-poll-1.md "Next". Poll 1 at 11:44: running; aa_runs.py rows sit in the WORKTREE
+(runs/wt/<name>/runs/eval/<id>/) until each run ends, so an empty runs/eval/<id> is not a failure.
 
 Hidden-test gap (Step C pre-check, confirmed by code): eval/holdout.py prepare() builds no e9 rule set →
 metrics takes the e8 branch on hidden boards. width_form() demands limit "1B" (a rule-set fix must change it).

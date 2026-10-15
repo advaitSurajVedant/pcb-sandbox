@@ -20,3 +20,6 @@ count); at REVIEW, Read result_A/result_B and compare that field.
 -> compare fr_final.unrouted; a board that drew 0 lanes has only result_A; files come in two layouts (one result_AB
 with A/B, or per side with A/A_s). Builder's "worse" counted its internal score where opens tied: recount by field.
 Script: runs/lead/fpxu_w5_read2.py. Related: [[review-exact-value-acceptance-needs-repeat-runs]].
+3rd (REVIEW c20261015-113416, v26 repair loop): scorer rows have two open counts too. clean_pass reads T2 =
+made of required_joins.suite_nets (eval/metrics.py ~746); `all - made` counts more joins (mppt-2420-hc: 1 vs 9).
+A spec's "open" for clean = suite_nets - made; a builder key on `all` is fine for A-vs-B if both sides use it.

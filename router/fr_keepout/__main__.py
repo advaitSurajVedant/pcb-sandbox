@@ -17,7 +17,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import fallback, keepout, legalize, reroute, stitch, stub
+from router.fr_keepout import fallback, keepout, legalize, repair, reroute, stitch, stub
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -132,6 +132,12 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                     info["fallback"] = fallback.fallback(out, work / "input.kicad_pcb", t0 + budget_s - FALLBACK_MARGIN_S)
                 except Exception as e:  # optional pass: never lose the routed board to it
                     info["fallback"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+            if repair.ENABLED:  # v26 (pcb-4mam), default off
+                try:
+                    info["repair"] = repair.repair(out, work / "input.kicad_pcb", work,
+                                                   t0 + budget_s - FALLBACK_MARGIN_S, no_fanout=NO_FANOUT)
+                except Exception as e:  # optional pass: never lose the routed board to it
+                    info["repair"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
         else:
             info["legalize"] = "skipped (time)"
     else:
@@ -167,6 +173,9 @@ if __name__ == "__main__":
     if "--reroute-net-width" in a:
         a.remove("--reroute-net-width")
         reroute.NET_WIDTH = True
+    if "--repair" in a:
+        a.remove("--repair")
+        repair.ENABLED = True
     if "--fanout" in a:
         a.remove("--fanout")
         NO_FANOUT = False

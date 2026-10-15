@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: name the scorer path of the suite's kind; side share 1 in 4 = due within 6 steps](plan_name_suite_kind_scorer_path_and_side_share_window.md) — run_suite→metrics.tiers
 - [REVIEW: first release table w/o verdict or launch: judge per board, Best rule restarts count](review_first_release_scores_restart_count_and_missed_launch.md) — re-order in bead
 - [PLAN: a screen gain is confirmed by the candidate's 2 more runs only; check hidden scorer](plan_screen_gain_confirm_without_champion_reruns.md) — champion's 1 run = every run; set the order in_progress + pause note; hidden check at launch
 - [PLAN: a finished run inside a live job gives the cluster + a Referee table task](plan_finished_run_inside_live_job_gives_cluster_and_referee_table.md) — summary.json per run; band in input.rules.json
