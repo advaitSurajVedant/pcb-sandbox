@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: split a broad MIXED placement cluster by owning stage](review_split_cluster_by_owner_stage.md) — annular = inner router, opens = placer
 - [REVIEW: read a running batch's first rows; A+B in one call loses both](review_read_batch_first_rows_per_side_results.md) — export-dsn 3/6; taskset refused
 - [PLAN: side block's cluster from stored routes re-scored, no routing](plan_cluster_from_stored_routes_rescored.md) — e2e.score route_fn; gpu-run 1/role
 - [PLAN: check an ordered launch's script path; submit rule = program.md's "fixes"](plan_check_launch_path_and_submit_rule_matches_program.md) — scripts/ exits 64; add closest boards
