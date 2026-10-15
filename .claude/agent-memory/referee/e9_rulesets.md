@@ -80,7 +80,12 @@ refreeze s2bi/freeze_r8.py (bak8); control5.py + r6_r8.py + r8_accept.py: all R8
 lookup ignoring pad position (repeated pad numbers); 0 on 91 by connectivity.matcher. KiCad 9 can't test "spot inside
 a courtyard", only "item touches it" -> inside-courtyard track-to-track loosening can't be written without the leak.
 Bash: sed with -e chains and `for` loops get refused here; use cp + Edit, rg -c over explicit paths.
-NEXT: the 3 capped lists (lead: complete or accept detail.designer_capped flag), then 2b-ii (pins, tests, name request).
+R9 10-15 (c20261015-011624, ~60 calls; handoff 2026-10-15-pcb-mrxc-r9.md): capped lists COMPLETED by tiles
+(rulesets.complete_capped; margin 1 mm + pad sizes, 5 mm failed on badge's stacked pads): 1894/201/265; second split
+identical; refreeze r9/freeze_r9.py (designer.json + rules.json summary keys of 3 boards only); control r9/control6.py
+= R8 summary, 10/0/0. Scorer cap rerun in metrics.tiers (cap_unknown + flag "cap"); OPEN: 74Logic T2 lost one join,
+suspect capped threshold 199 used for clearance (KiCad's is 499). Exclusions can't lift the cap (limit counts them).
+NEXT: fix threshold + rerun control, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, pins, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
 table), h325 step 2 (T2 over them, 4 layout numbers, DETAIL_KEYS), then 2b: capped lists or flagged rows,
 canaries (designer-only overlap clean; track near pad not clean; placed-part overlap fails P0; designer-open
