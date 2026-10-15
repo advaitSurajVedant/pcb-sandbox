@@ -35,7 +35,12 @@ Step 2a DONE 10-14 (cycle 20261014-204009-c1; handoff comms/handoffs/referee/202
 - Lesson: new DETAIL_KEYS go AFTER the form keys and test_w1_cases pins the order and count — update it there.
 - Caveat: place_view default dest runs/suites/place-v2-rs is shared → concurrent place runs pass their own dest.
 - test_p1_release red until 2b pins rulesets.py, rs_cases.py, eval/suites/rs/**, changed readers, test_rs_e9.py.
-NEXT: pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
+pcb-h325 2-i DONE 10-14: eval/connectivity.py + input.required.json (5th rs file, via freeze --replace; the freeze
+rebuilds everything, back up the manifests first and diff shas). Lessons: old KiCad files repeat item uuids ACROSS
+NETS → never key union-find on uuid alone (uuid|net|kind|pos); suite build renames repeated refs (CB1 → CB1_25) →
+match by fp uuid before ref; place-v2 control must use reference.kicad_pcb (input has free parts moved).
+NEXT 2-ii: layout numbers, canaries (designer-open, zone), table from the manifests; then 2b.
+OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
 table), h325 step 2 (T2 over them, 4 layout numbers, DETAIL_KEYS), then 2b: capped lists or flagged rows,
 canaries (designer-only overlap clean; track near pad not clean; placed-part overlap fails P0; designer-open
 connection; zone connection), pins, ONE rfc for eval/VERSION e9. Step 3: RELEASES line + 6-run gpu-run job
