@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: pre-rule a new scorer rule's side effects on frozen lists; launch next task](plan_preRule_control_side_effects_and_launch_in_next_task.md) — Z-refill; gpu-run base commit
 - [REVIEW: designer copper through the FULL scorer is the release canary, not connectivity alone](review_designer_copper_control_through_full_scorer.md) — failed → measure first; 2nd: copy faults vs stricter rules, rule by contract
 - [PLAN: cut a big method to its smallest routable form; routed fast loops outlast a step](plan_rescope_method_to_routable_form_and_routes_outlast_steps.md) — gpu-run on prior commit
 - [REVIEW: builder steps are short (Sonnet, 15-26 turns); 1-2 parts per step](review_builder_steps_short_one_part_per_step.md) — 5-part spec got 1
