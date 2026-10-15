@@ -57,6 +57,15 @@ COPY_THRESHOLD = 0.5  # share of the reference's copper items reproduced exactly
 # kicad-cli 9.0.8 report caps (verified): at most 199 violations per type, 499 unconnected items.
 VIOLATION_CAP = 199
 UNCONNECTED_CAP = 499
+# e9 (R10, comms/reviews/2026-10-15-review-c1-011624.md): the per-type limit is soft (threads overshoot: 200 seen for
+# a 199 type) and clearance's is 499: a 1500-error probe reports 530 (runs/referee/pcb-mrxc/r10/probe_board.py).
+# A type is capped when its reported count (all severities) reaches its limit.
+TYPE_CAPS = {"clearance": 499, "unconnected_items": UNCONNECTED_CAP}
+
+
+def type_cap(t: str) -> int:
+    """kicad-cli 9.0.8's report limit for violation type t."""
+    return TYPE_CAPS.get(t, VIOLATION_CAP)
 PARTITION_LOAD = 300  # max sum(pads - 1) per net group when partitioning
 MIN_TRACK_MM = 0.1  # e4: new tracks narrower than max(board min_track_width, this) are eval_track_width errors
 MAX_PRUNE_ROUNDS = 200
@@ -276,6 +285,11 @@ def split_errors(report: dict, designer: dict | None, tree) -> tuple[list, list]
         else:
             counted.append(v)
     return counted, left
+
+
+def _vkey(v: dict) -> tuple:
+    """A violation's identity across reports: (type, sorted item uuids)."""
+    return v.get("type"), tuple(sorted(it.get("uuid") or "" for it in v.get("items") or []))
 
 
 def _types(violations: list) -> dict:
@@ -555,7 +569,7 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
             res["T3_all"] = n_err + len(own)
             res["T3_drc_errors"] = res["T3_all"] - len(left)
             capped = sorted(t for t, sev in r["by_type"].items()
-                            if t != "unconnected_items" and sum(sev.values()) >= VIOLATION_CAP)
+                            if t != "unconnected_items" and sum(sev.values()) >= type_cap(t))
             det.update({"kicad_version": r["kicad_version"], "error_types": err_types, "own_checks": own[:20],
                         "capped_types": capped, "unconnected_raw": r["unconnected"],
                         "drc_runtime_s": r["runtime_s"], "ignored_rules": r["ignored_rules"],
@@ -572,19 +586,28 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
                 # R9 (2) (comms/reviews/2026-10-15-review-c1-005223.md): a type at KiCad's cap whose reported errors
                 # are all excused may hide a router error past the cap: finish it on tiles of this board
                 # (eval.rulesets.complete_capped) and count what the designer list does not hold; if that fails, the
-                # row reads clean unknown (detail.cap_unknown), never clean
+                # row reads clean unknown (detail.cap_unknown), never clean. R10 (2): a rerun only adds: its entries
+                # whose (type, sorted item uuids) the first report lacks are appended after the first report's, which
+                # stay unchanged; the designer list is matched over that union in order (split_errors is greedy), so
+                # the first report's split is the same and pruning reads the union.
                 hidden = [t for t in capped if t in err_types and det["counted_types"].get(t, 0) == 0]
                 if hidden:
                     from eval import rulesets  # late: rulesets reads this module's policy
 
                     try:
                         comp = rulesets.complete_capped(tree, inp, hidden, td / "cap-tiles")
-                        c2, l2 = split_errors({"violations": comp["violations"]}, designer, tree)
-                        res["T3_all"] += len(comp["violations"]) - sum(err_types[t] for t in hidden)
+                        first = r["report"].get("violations") or []
+                        seen = {_vkey(v) for v in first}
+                        added = [v for v in comp["violations"] if _vkey(v) not in seen]
+                        c_all, l_all = split_errors({"violations": first + added}, designer, tree)
+                        c2, l2 = c_all[len(counted):], l_all[len(left):]
+                        if c_all[:len(counted)] != counted or l_all[:len(left)] != left:
+                            raise RuntimeError("cap rerun changed the first report's split")
+                        res["T3_all"] += len([v for v in added if _is_error(v)])
                         res["T3_drc_errors"] += len(c2)
                         counted = counted + c2
-                        det["cap_rerun"] = {"types": hidden, "errors": len(comp["violations"]), "counted": len(c2),
-                                            "left_out": len(l2), "record": comp["record"]}
+                        det["cap_rerun"] = {"types": hidden, "errors": len(comp["violations"]), "added": len(added),
+                                            "counted": len(c2), "left_out": len(l2), "record": comp["record"]}
                     except (RuntimeError, drc.DRCError) as e:
                         det["cap_unknown"] = hidden
                         det["cap_rerun"] = {"types": hidden, "error": f"{type(e).__name__}: {e}"[:300]}
