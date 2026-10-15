@@ -7,42 +7,50 @@
   "min_track_width": {
    "value": 0.5,
    "own": 0.5,
-   "reason": "board's own stricter rule"
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
   },
   "min_clearance": {
    "value": 0.15,
    "own": 0.0,
-   "reason": "fab standard"
+   "reason": "fab standard",
+   "designer_file_sets": false
   },
   "min_via_diameter": {
    "value": 1.5,
    "own": 1.5,
-   "reason": "board's own stricter rule"
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
   },
   "min_through_hole_diameter": {
    "value": 0.8,
    "own": 0.8,
-   "reason": "board's own stricter rule"
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
   },
   "min_via_annular_width": {
    "value": 0.13,
    "own": 0.1,
-   "reason": "fab standard"
+   "reason": "fab standard",
+   "designer_file_sets": false
   },
   "min_copper_edge_clearance": {
-   "value": 0.5,
+   "value": 0.3,
    "own": 0.5,
-   "reason": "board's own stricter rule"
+   "reason": "fab standard",
+   "designer_file_sets": false
   },
   "min_hole_clearance": {
    "value": 0.25,
    "own": 0.25,
-   "reason": "fab standard"
+   "reason": "fab standard",
+   "designer_file_sets": false
   },
   "min_hole_to_hole": {
    "value": 0.25,
    "own": 0.25,
-   "reason": "fab standard"
+   "reason": "fab standard",
+   "designer_file_sets": false
   }
  },
  "classes": [

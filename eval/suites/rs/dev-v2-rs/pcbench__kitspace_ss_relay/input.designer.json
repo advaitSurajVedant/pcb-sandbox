@@ -7,7 +7,12 @@
  "at": {},
  "reference_sha256": "4218f6c33923e7ab0d61a8740495d94e99fcf1c421cef88bb4f24a9054fd1475",
  "rules_files": {
-  ".kicad_pro": "e0375687eb0b2685106cda7531dfdddb35bf6a53369fbf9714a2a38af5085b96",
+  ".kicad_pro": "cfec1fcf57469220c591623bac0514f160045bbb6367894b2b169ec8f2c67c3b",
   ".kicad_dru": "86aa4f21a0525a31e33d53289051e31f4a4e01c9177a0ebfc1f7e0c071a27672"
+ },
+ "zone_refill": {
+  "zones": 0,
+  "refilled": 0,
+  "pcbnew": null
  }
 }

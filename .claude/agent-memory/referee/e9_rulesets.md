@@ -49,7 +49,13 @@ stored zone fills (refill fixes), 3 = designer track on a suite-netless pad; 126
 defaults misread as designer "own" edge 0.5/hole 0.25 122, KiCad 9 checks 188, class width as min 34). Lessons:
 DRC of a KiCad 4/5 file ignores the rule set's .kicad_pro (no same-rules control); old files key parts as "module"
 and name F.Cu Front/Top; fp uuids differ raw vs suite → match by ref. Waiting on the lead's ruling before 2b-i.
-NEXT: pcb-mrxc 2b-i (capped lists, canaries incl. designer-open + zone, h325 table from manifests), then 2b-ii.
+2b-0a (c20261014-225952, R1+R2 of comms/reviews/2026-10-14-review-c1-223635.md): rulesets.designer_sets(raw) +
+board_rules(pro, own_keys) (all 91 raws KiCad 4/5, none sets edge/hole → edge 0.5→0.3 everywhere); eval/refill.py +
+refill_pcbnew.py (system /usr/bin/python3 = pcbnew 9.0.8, same as kicad-cli; transplant ONLY fills by zone uuid);
+tiers + designer_list refill rule-set boards; record runs/referee/pcb-mrxc/s2b0a.json, backup s2b0a/before/.
+Lessons: kicad-cli 9 drc has no refill flag; pass ABSOLUTE paths to a pcbnew subprocess (LoadBoard → None);
+a new track over a stored fill did NOT err in a test, a fill shifted 2 mm did (40+ zone clearance errors).
+NEXT: 2b-0b (R3 control, 91 boards, Z-refill opens pre-ruled), then 2b-i, 2b-ii (pin refill.py + refill_pcbnew.py).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
 table), h325 step 2 (T2 over them, 4 layout numbers, DETAIL_KEYS), then 2b: capped lists or flagged rows,
 canaries (designer-only overlap clean; track near pad not clean; placed-part overlap fails P0; designer-open

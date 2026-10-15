@@ -43,7 +43,7 @@ DETAIL_KEYS = ("required", "unconnected_legal", "error_types", "shorts", "delete
                "prune_rounds", "capped_types", "copy_similarity", "integrity", "error", "kicad_version",
                "wirelength_mm", "hpwl_mm", "own_checks", "neck_check", "track_width_limit",
                "rule_set", "counted_types", "left_out", "designer_capped", "teardrops",
-               "required_joins", "layout")  # e9
+               "required_joins", "layout", "zone_refill")  # e9
 
 
 def hardware() -> str:
