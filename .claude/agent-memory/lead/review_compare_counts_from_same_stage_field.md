@@ -23,3 +23,6 @@ Script: runs/lead/fpxu_w5_read2.py. Related: [[review-exact-value-acceptance-nee
 3rd (REVIEW c20261015-113416, v26 repair loop): scorer rows have two open counts too. clean_pass reads T2 =
 made of required_joins.suite_nets (eval/metrics.py ~746); `all - made` counts more joins (mppt-2420-hc: 1 vs 9).
 A spec's "open" for clean = suite_nets - made; a builder key on `all` is fine for A-vs-B if both sides use it.
+4th (REVIEW c20261015-141229, v28 rip-up): the field note sat in the ledger and my handoff only; pcb-ykr5's bead
+didn't name it, so the builder keyed on `all` again (mppt 9 vs Referee 1) and may have ripped for joins outside the required list.
+Put the field (`required_joins.suite_nets - made`) IN THE BEAD SPEC; the ledger is not read by the builder.
