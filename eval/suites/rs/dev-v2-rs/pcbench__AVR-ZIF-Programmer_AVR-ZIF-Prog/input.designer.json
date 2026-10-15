@@ -1,0 +1,66 @@
+{
+ "kicad_version": "9.0.8",
+ "errors": [
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "6e8173b7-84fd-4f23-a9dc-d3c6a654c376",
+    "b8648f6c-e180-491a-8c02-5f56a82bb405"
+   ],
+   "desc": [
+    "Pad 3 [Net-(D1-Pad1)] of P1 on F.Cu",
+    "Pad 4 [GND] of P1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "6e8173b7-84fd-4f23-a9dc-d3c6a654c376",
+    "e815c359-74fb-49c9-8eee-d093000794d3"
+   ],
+   "desc": [
+    "Pad 2 [Net-(D2-Pad1)] of P1 on F.Cu",
+    "Pad 3 [Net-(D1-Pad1)] of P1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "be7c9acd-0820-48c1-945a-89dfc5f32beb",
+    "e815c359-74fb-49c9-8eee-d093000794d3"
+   ],
+   "desc": [
+    "Pad 1 [Net-(F1-Pad2)] of P1 on F.Cu",
+    "Pad 2 [Net-(D2-Pad1)] of P1 on F.Cu"
+   ]
+  }
+ ],
+ "by_type": {
+  "solder_mask_bridge": 3
+ },
+ "capped_types": [],
+ "owner": {
+  "6e8173b7-84fd-4f23-a9dc-d3c6a654c376": "00000000-0000-0000-0000-000056b3a9c0",
+  "b8648f6c-e180-491a-8c02-5f56a82bb405": "00000000-0000-0000-0000-000056b3a9c0",
+  "be7c9acd-0820-48c1-945a-89dfc5f32beb": "00000000-0000-0000-0000-000056b3a9c0",
+  "e815c359-74fb-49c9-8eee-d093000794d3": "00000000-0000-0000-0000-000056b3a9c0"
+ },
+ "at": {
+  "00000000-0000-0000-0000-000056b3a9c0": [
+   [
+    111.76,
+    71.12,
+    0.0,
+    "F.Cu"
+   ]
+  ]
+ },
+ "reference_sha256": "c518bd930704c28658e90c986acf43d62979930b9c922d2aec6a8c56364732e6",
+ "rules_files": {
+  ".kicad_pro": "ffd81f258ababcfedd81245a5b11e1501f3c5568283fb7f865c123407b8abb25",
+  ".kicad_dru": "90fe0ff334ac131cd5c0eda484bbdd31b295e16a8fc4de371d81c5d3c7a8e25d"
+ }
+}

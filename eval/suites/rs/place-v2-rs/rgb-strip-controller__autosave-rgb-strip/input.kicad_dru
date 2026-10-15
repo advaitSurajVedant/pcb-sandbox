@@ -1,0 +1,5 @@
+(version 1)
+# e9 rule set (eval/rulesets.py): class widths, then part exceptions (a later rule wins)
+(rule "e9 width 0.508mm (Default)" (condition "A.NetName == 'BRX' || A.NetName == 'BTX' || A.NetName == 'LDR' || A.NetName == 'MISO' || A.NetName == 'MOSI' || A.NetName == 'Net-(C1-Pad2)' || A.NetName == 'Net-(C2-Pad2)' || A.NetName == 'Net-(IC1-Pad12)' || A.NetName == 'Net-(IC1-Pad13)' || A.NetName == 'Net-(P1-Pad1)' || A.NetName == 'PixelPin' || A.NetName == 'SCK'") (constraint track_width (min 0.508mm)))
+(rule "e9 width 0.762mm (RST)" (condition "A.NetName == 'RST'") (constraint track_width (min 0.762mm)))
+(rule "e9 width 1.016mm (PWR)" (condition "A.NetName == 'GND' || A.NetName == 'Net-(C3-Pad2)' || A.NetName == 'VCC'") (constraint track_width (min 1.016mm)))

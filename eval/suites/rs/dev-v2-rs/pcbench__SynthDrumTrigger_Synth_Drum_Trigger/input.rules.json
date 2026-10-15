@@ -1,0 +1,88 @@
+{
+ "id": "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+ "layers": 2,
+ "pads": 73,
+ "band": "small",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.254,
+   "own": 0.254,
+   "reason": "board's own stricter rule"
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard"
+  },
+  "min_via_diameter": {
+   "value": 0.889,
+   "own": 0.889,
+   "reason": "board's own stricter rule"
+  },
+  "min_through_hole_diameter": {
+   "value": 0.508,
+   "own": 0.508,
+   "reason": "board's own stricter rule"
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard"
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.5,
+   "own": 0.5,
+   "reason": "board's own stricter rule"
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard"
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard"
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.5,
+    "own": 0.5,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.635,
+    "own": 0.635,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.9,
+    "own": 0.889,
+    "reason": "raised to max(min via pad, drill + 2 x ring)"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.5,
+   "classes": [
+    "Default"
+   ],
+   "nets": 18
+  }
+ ],
+ "parts": [],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {},
+ "designer_capped": []
+}

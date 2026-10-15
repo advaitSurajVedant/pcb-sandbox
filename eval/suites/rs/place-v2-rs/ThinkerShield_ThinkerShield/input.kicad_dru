@@ -1,0 +1,3 @@
+(version 1)
+# e9 rule set (eval/rulesets.py): class widths, then part exceptions (a later rule wins)
+(rule "e9 width 0.4mm (Power)" (condition "A.NetName == 'GND' || A.NetName == 'IORef'") (constraint track_width (min 0.4mm)))

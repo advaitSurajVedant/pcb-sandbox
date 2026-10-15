@@ -1,0 +1,9 @@
+# Method ledger table before the group-routing plan (archived word for word, PLAN c20261014-204009)
+
+| line | status | since gain | builder steps | best (release, suite) | next |
+|---|---|---|---|---|---|
+| finisher (the router line, fr-keepout) | active (since 2026-10-14, PLAN c20261014-200509; the clean-boards plan; main builder budget) | 1 of 6 steps | 1 under the new rules (pcb-4mam step 1 of 4, target list, no version; before: 8 counted, 3 gains; History) | none under e9 yet; pcb-mrxc's one e9 run of v21, v23 and v25 on dev-v2 sets it (the most clean boards). By e7: fr-keepout-v23 (4e90a05); champion and pin v21 (f5d8428) | pcb-4mam: candidate fr-keepout-v26 (the repair loop on top of v25, 61c105b), fast loop on the close dev-v2 boards, then a one-run Referee screen on dev-v2 under e9. fr-keepout-v24 (5db98ac) is not scored: v25 contains it |
+| placement (Placer and Joint search, one side line) | side line (since 2026-10-14; at least 1 builder step in 4, in blocks of 2 or more) | 0 of 6 steps | 0 under the new rules (before: placement 12 counted, 1 gain; joint-search the same gates; History) | none under e9 yet; pcb-mrxc's one e9 run of grid packing, placement-v4 (c28ee7c) and joint-search-v2 (4caa5f9) on place-v2 sets it. By e7 on place-v2: joint-search-v2 mean T2 .928682 | first block (2 steps) after pcb-4mam's 4 steps, specced from pcb-mrxc's place-v2 table: placement-v6 (38c2535) and joint-search-v3 (e609f38) wait for the builder's fast loop and a one-run e9 screen |
+| predictor | not now (program.md 2026-10-14) | - | 0 | none | GPU check done (pcb-h0g); reopens only if program.md lists it again |
+| own-router | not now (program.md 2026-10-14) | - | 0 | none | pcb-73y stays deferred |
+| ripup-search, search, controllers | retired | - | 0 | none | folded into joint-search (kit 7.1), now part of the placement line |

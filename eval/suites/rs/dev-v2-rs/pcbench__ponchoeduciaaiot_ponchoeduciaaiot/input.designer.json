@@ -1,0 +1,540 @@
+{
+ "kicad_version": "9.0.8",
+ "errors": [
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000058279739",
+    "00000000-0000-0000-0000-0000582799a4"
+   ],
+   "desc": [
+    "Footprint R8",
+    "Footprint Q1"
+   ]
+  },
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-00005827973f",
+    "00000000-0000-0000-0000-0000582799aa"
+   ],
+   "desc": [
+    "Footprint R9",
+    "Footprint Q2"
+   ]
+  },
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-00005827974b",
+    "00000000-0000-0000-0000-0000582799a4"
+   ],
+   "desc": [
+    "Footprint R11",
+    "Footprint Q1"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "08d3045c-b985-490c-a642-c987a8771c0d",
+    "5992c938-d604-42a2-88de-5e2711615ac7"
+   ],
+   "desc": [
+    "Pad 17 [Net-(U6-Pad17)] of U6 on BOTTOM",
+    "Pad 18 [Net-(U6-Pad18)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "08d3045c-b985-490c-a642-c987a8771c0d",
+    "fb49ad05-96c8-48dc-ba88-01ef2a115983"
+   ],
+   "desc": [
+    "Pad 16 [GND] of U6 on BOTTOM",
+    "Pad 17 [Net-(U6-Pad17)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "0e382c6a-32f6-41e9-b83b-9790506d4d77",
+    "539d4354-6602-46f3-a28a-f332f408c9ea"
+   ],
+   "desc": [
+    "Pad 35 [+3V3] of U6 on BOTTOM",
+    "Pad 36 [GND] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "226ae3da-60e1-4a7e-963f-b3320dd60a0a",
+    "6e62218b-a036-4c52-a6c3-afa93e559877"
+   ],
+   "desc": [
+    "Pad 1 [GND] of U6 on BOTTOM",
+    "Pad 2 [Net-(U6-Pad2)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "226ae3da-60e1-4a7e-963f-b3320dd60a0a",
+    "8dfab735-7744-4a7d-9e2c-35d358f7259c"
+   ],
+   "desc": [
+    "Pad 2 [Net-(U6-Pad2)] of U6 on BOTTOM",
+    "Pad 3 [GND] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "3ab87664-ffaa-4353-9dac-5253005b45ff",
+    "8dfab735-7744-4a7d-9e2c-35d358f7259c"
+   ],
+   "desc": [
+    "Pad 3 [GND] of U6 on BOTTOM",
+    "Pad 4 [+3V3] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "3ab87664-ffaa-4353-9dac-5253005b45ff",
+    "ec481a9f-c7fc-4f2a-bb9e-2be7637b7157"
+   ],
+   "desc": [
+    "Pad 4 [+3V3] of U6 on BOTTOM",
+    "Pad 5 [Net-(U6-Pad5)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "43617f9a-b98b-4ddb-a0c7-7c3b40436229",
+    "9aa80011-f0ba-4baa-b1e6-0b2159eb59a2"
+   ],
+   "desc": [
+    "Pad 21 [/ConectoresPoncho/TXD_EDUCIAA] of U6 on BOTTOM",
+    "Pad 22 [Net-(U6-Pad22)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "43617f9a-b98b-4ddb-a0c7-7c3b40436229",
+    "e6990403-3332-4fd7-8953-c4f468a894a0"
+   ],
+   "desc": [
+    "Pad 20 [/comm/CMD_CTRL] of U6 on BOTTOM",
+    "Pad 21 [/ConectoresPoncho/TXD_EDUCIAA] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "44f0d96e-decc-4998-838e-e8435ad7bd42",
+    "748605af-a8fd-4666-89dc-a63787727962"
+   ],
+   "desc": [
+    "Pad 10 [Net-(U6-Pad10)] of U6 on BOTTOM",
+    "Pad 11 [Net-(U6-Pad11)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "44f0d96e-decc-4998-838e-e8435ad7bd42",
+    "7881cc9a-2a83-43a2-ac72-c85122601ef9"
+   ],
+   "desc": [
+    "Pad 11 [Net-(U6-Pad11)] of U6 on BOTTOM",
+    "Pad 12 [Net-(U6-Pad12)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "4e5a8844-c6bb-4f2b-b278-394c252896f6",
+    "9aa80011-f0ba-4baa-b1e6-0b2159eb59a2"
+   ],
+   "desc": [
+    "Pad 22 [Net-(U6-Pad22)] of U6 on BOTTOM",
+    "Pad 23 [GND] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "537d86e4-c2a1-4fb4-9792-9d7616bce3ed",
+    "69f5b474-f38b-4469-a39c-10dbdb1d21c8"
+   ],
+   "desc": [
+    "Pad 8 [Net-(R15-Pad2)] of U6 on BOTTOM",
+    "Pad 9 [Net-(U6-Pad9)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "537d86e4-c2a1-4fb4-9792-9d7616bce3ed",
+    "748605af-a8fd-4666-89dc-a63787727962"
+   ],
+   "desc": [
+    "Pad 9 [Net-(U6-Pad9)] of U6 on BOTTOM",
+    "Pad 10 [Net-(U6-Pad10)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "539d4354-6602-46f3-a28a-f332f408c9ea",
+    "ca3515b3-cff7-449f-9e73-e5443c9bfcd7"
+   ],
+   "desc": [
+    "Pad 34 [GND] of U6 on BOTTOM",
+    "Pad 35 [+3V3] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "5992c938-d604-42a2-88de-5e2711615ac7",
+    "798daf14-d9ec-4c6c-ad9c-7201adc91fc8"
+   ],
+   "desc": [
+    "Pad 18 [Net-(U6-Pad18)] of U6 on BOTTOM",
+    "Pad 19 [/ConectoresPoncho/MODULE_RESET] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "5c434c30-14dd-4407-90d9-758370106bfb",
+    "8c923d18-57f3-48ba-b3fb-44eb1de90a27"
+   ],
+   "desc": [
+    "Pad 32 [Net-(U6-Pad32)] of U6 on BOTTOM",
+    "Pad 33 [Net-(U6-Pad33)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "5c434c30-14dd-4407-90d9-758370106bfb",
+    "ca3515b3-cff7-449f-9e73-e5443c9bfcd7"
+   ],
+   "desc": [
+    "Pad 33 [Net-(U6-Pad33)] of U6 on BOTTOM",
+    "Pad 34 [GND] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "69f5b474-f38b-4469-a39c-10dbdb1d21c8",
+    "f158a304-a9e0-457f-925f-76e8c657e101"
+   ],
+   "desc": [
+    "Pad 7 [/ConectoresPoncho/RXD_EDUCIAA] of U6 on BOTTOM",
+    "Pad 8 [Net-(R15-Pad2)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "7881cc9a-2a83-43a2-ac72-c85122601ef9",
+    "f2d89475-c191-42f3-bd57-fb5cf2d66003"
+   ],
+   "desc": [
+    "Pad 12 [Net-(U6-Pad12)] of U6 on BOTTOM",
+    "Pad 13 [Net-(U6-Pad13)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "798daf14-d9ec-4c6c-ad9c-7201adc91fc8",
+    "e6990403-3332-4fd7-8953-c4f468a894a0"
+   ],
+   "desc": [
+    "Pad 19 [/ConectoresPoncho/MODULE_RESET] of U6 on BOTTOM",
+    "Pad 20 [/comm/CMD_CTRL] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "8c923d18-57f3-48ba-b3fb-44eb1de90a27",
+    "df6cacd7-c131-4f84-8116-fbd0cd5564a0"
+   ],
+   "desc": [
+    "Pad 31 [Net-(U6-Pad31)] of U6 on BOTTOM",
+    "Pad 32 [Net-(U6-Pad32)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "aa1c4dfe-4394-42f3-a039-69c4e679f840",
+    "b161d697-163c-4bd5-b8d4-cafe96b9c211"
+   ],
+   "desc": [
+    "Pad 26 [Net-(U6-Pad26)] of U6 on BOTTOM",
+    "Pad 27 [GND] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "aa1c4dfe-4394-42f3-a039-69c4e679f840",
+    "c620d24e-1a89-4d17-8b37-24fec020144a"
+   ],
+   "desc": [
+    "Pad 27 [GND] of U6 on BOTTOM",
+    "Pad 28 [Net-(U6-Pad28)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "b161d697-163c-4bd5-b8d4-cafe96b9c211",
+    "ed27841d-ef49-43c7-9663-7b741f44584d"
+   ],
+   "desc": [
+    "Pad 25 [Net-(R14-Pad2)] of U6 on BOTTOM",
+    "Pad 26 [Net-(U6-Pad26)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "c4d15d42-8c90-44cf-8005-06370bf52e89",
+    "df6cacd7-c131-4f84-8116-fbd0cd5564a0"
+   ],
+   "desc": [
+    "Pad 30 [Net-(U6-Pad30)] of U6 on BOTTOM",
+    "Pad 31 [Net-(U6-Pad31)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "c4d15d42-8c90-44cf-8005-06370bf52e89",
+    "f8e9436d-0908-438e-8ad9-da20162d20cb"
+   ],
+   "desc": [
+    "Pad 29 [Net-(U6-Pad29)] of U6 on BOTTOM",
+    "Pad 30 [Net-(U6-Pad30)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "c620d24e-1a89-4d17-8b37-24fec020144a",
+    "f8e9436d-0908-438e-8ad9-da20162d20cb"
+   ],
+   "desc": [
+    "Pad 28 [Net-(U6-Pad28)] of U6 on BOTTOM",
+    "Pad 29 [Net-(U6-Pad29)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "d08ffceb-b65d-43a6-8a39-d287c92be43f",
+    "ed27841d-ef49-43c7-9663-7b741f44584d"
+   ],
+   "desc": [
+    "Pad 24 [GND] of U6 on BOTTOM",
+    "Pad 25 [Net-(R14-Pad2)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "d7e6368f-eccb-4f13-8803-2af8d08e4dc2",
+    "f2d89475-c191-42f3-bd57-fb5cf2d66003"
+   ],
+   "desc": [
+    "Pad 13 [Net-(U6-Pad13)] of U6 on BOTTOM",
+    "Pad 14 [Net-(U6-Pad14)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "ec481a9f-c7fc-4f2a-bb9e-2be7637b7157",
+    "fd292506-94b4-4c5b-96be-3eea5c9d534a"
+   ],
+   "desc": [
+    "Pad 5 [Net-(U6-Pad5)] of U6 on BOTTOM",
+    "Pad 6 [Net-(U6-Pad6)] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "f158a304-a9e0-457f-925f-76e8c657e101",
+    "fd292506-94b4-4c5b-96be-3eea5c9d534a"
+   ],
+   "desc": [
+    "Pad 6 [Net-(U6-Pad6)] of U6 on BOTTOM",
+    "Pad 7 [/ConectoresPoncho/RXD_EDUCIAA] of U6 on BOTTOM"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "fb49ad05-96c8-48dc-ba88-01ef2a115983",
+    "fb598fdc-9011-482c-857a-92a513411c1c"
+   ],
+   "desc": [
+    "Pad 15 [+3V3] of U6 on BOTTOM",
+    "Pad 16 [GND] of U6 on BOTTOM"
+   ]
+  }
+ ],
+ "by_type": {
+  "courtyards_overlap": 3,
+  "solder_mask_bridge": 33
+ },
+ "capped_types": [],
+ "owner": {
+  "00000000-0000-0000-0000-000058279739": "00000000-0000-0000-0000-000058279739",
+  "00000000-0000-0000-0000-00005827973f": "00000000-0000-0000-0000-00005827973f",
+  "00000000-0000-0000-0000-00005827974b": "00000000-0000-0000-0000-00005827974b",
+  "00000000-0000-0000-0000-0000582799a4": "00000000-0000-0000-0000-0000582799a4",
+  "00000000-0000-0000-0000-0000582799aa": "00000000-0000-0000-0000-0000582799aa",
+  "08d3045c-b985-490c-a642-c987a8771c0d": "00000000-0000-0000-0000-0000582797b9",
+  "0e382c6a-32f6-41e9-b83b-9790506d4d77": "00000000-0000-0000-0000-0000582797b9",
+  "226ae3da-60e1-4a7e-963f-b3320dd60a0a": "00000000-0000-0000-0000-0000582797b9",
+  "3ab87664-ffaa-4353-9dac-5253005b45ff": "00000000-0000-0000-0000-0000582797b9",
+  "43617f9a-b98b-4ddb-a0c7-7c3b40436229": "00000000-0000-0000-0000-0000582797b9",
+  "44f0d96e-decc-4998-838e-e8435ad7bd42": "00000000-0000-0000-0000-0000582797b9",
+  "4e5a8844-c6bb-4f2b-b278-394c252896f6": "00000000-0000-0000-0000-0000582797b9",
+  "537d86e4-c2a1-4fb4-9792-9d7616bce3ed": "00000000-0000-0000-0000-0000582797b9",
+  "539d4354-6602-46f3-a28a-f332f408c9ea": "00000000-0000-0000-0000-0000582797b9",
+  "5992c938-d604-42a2-88de-5e2711615ac7": "00000000-0000-0000-0000-0000582797b9",
+  "5c434c30-14dd-4407-90d9-758370106bfb": "00000000-0000-0000-0000-0000582797b9",
+  "69f5b474-f38b-4469-a39c-10dbdb1d21c8": "00000000-0000-0000-0000-0000582797b9",
+  "6e62218b-a036-4c52-a6c3-afa93e559877": "00000000-0000-0000-0000-0000582797b9",
+  "748605af-a8fd-4666-89dc-a63787727962": "00000000-0000-0000-0000-0000582797b9",
+  "7881cc9a-2a83-43a2-ac72-c85122601ef9": "00000000-0000-0000-0000-0000582797b9",
+  "798daf14-d9ec-4c6c-ad9c-7201adc91fc8": "00000000-0000-0000-0000-0000582797b9",
+  "8c923d18-57f3-48ba-b3fb-44eb1de90a27": "00000000-0000-0000-0000-0000582797b9",
+  "8dfab735-7744-4a7d-9e2c-35d358f7259c": "00000000-0000-0000-0000-0000582797b9",
+  "9aa80011-f0ba-4baa-b1e6-0b2159eb59a2": "00000000-0000-0000-0000-0000582797b9",
+  "aa1c4dfe-4394-42f3-a039-69c4e679f840": "00000000-0000-0000-0000-0000582797b9",
+  "b161d697-163c-4bd5-b8d4-cafe96b9c211": "00000000-0000-0000-0000-0000582797b9",
+  "c4d15d42-8c90-44cf-8005-06370bf52e89": "00000000-0000-0000-0000-0000582797b9",
+  "c620d24e-1a89-4d17-8b37-24fec020144a": "00000000-0000-0000-0000-0000582797b9",
+  "ca3515b3-cff7-449f-9e73-e5443c9bfcd7": "00000000-0000-0000-0000-0000582797b9",
+  "d08ffceb-b65d-43a6-8a39-d287c92be43f": "00000000-0000-0000-0000-0000582797b9",
+  "d7e6368f-eccb-4f13-8803-2af8d08e4dc2": "00000000-0000-0000-0000-0000582797b9",
+  "df6cacd7-c131-4f84-8116-fbd0cd5564a0": "00000000-0000-0000-0000-0000582797b9",
+  "e6990403-3332-4fd7-8953-c4f468a894a0": "00000000-0000-0000-0000-0000582797b9",
+  "ec481a9f-c7fc-4f2a-bb9e-2be7637b7157": "00000000-0000-0000-0000-0000582797b9",
+  "ed27841d-ef49-43c7-9663-7b741f44584d": "00000000-0000-0000-0000-0000582797b9",
+  "f158a304-a9e0-457f-925f-76e8c657e101": "00000000-0000-0000-0000-0000582797b9",
+  "f2d89475-c191-42f3-bd57-fb5cf2d66003": "00000000-0000-0000-0000-0000582797b9",
+  "f8e9436d-0908-438e-8ad9-da20162d20cb": "00000000-0000-0000-0000-0000582797b9",
+  "fb49ad05-96c8-48dc-ba88-01ef2a115983": "00000000-0000-0000-0000-0000582797b9",
+  "fb598fdc-9011-482c-857a-92a513411c1c": "00000000-0000-0000-0000-0000582797b9",
+  "fd292506-94b4-4c5b-96be-3eea5c9d534a": "00000000-0000-0000-0000-0000582797b9"
+ },
+ "at": {
+  "00000000-0000-0000-0000-000058279739": [
+   [
+    132.25,
+    110.25,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005827973f": [
+   [
+    154.12,
+    107.25,
+    180.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005827974b": [
+   [
+    143.75,
+    113.25,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000582797b9": [
+   [
+    141.1,
+    93.9,
+    180.0,
+    "B.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000582799a4": [
+   [
+    135.46,
+    113.04,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000582799aa": [
+   [
+    151.75,
+    113.04,
+    0.0,
+    "F.Cu"
+   ]
+  ]
+ },
+ "reference_sha256": "d5399bc9411c04df64894b4bf08c67a79dfc3b742b9f0315f25f9aa528532758",
+ "rules_files": {
+  ".kicad_pro": "739f03b3de5241b9dbb73a0c0b30af0aff17dcbc185302cc55daa07bf9b4f0ae",
+  ".kicad_dru": "a8ce0a72549223f275c269f2720eef28d757d3495bbb48c3ab2b219b12c24949"
+ }
+}
