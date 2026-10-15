@@ -602,6 +602,135 @@ def complete_capped(tree, rules_from, types, workdir, start: int = TILE_START) -
     return {"errors": got, "violations": raw, "record": rec, "tiles": tiles}
 
 
+# ---------------------------------------------------------------- types at KiCad's limit on routed boards (R11)
+
+FP_GRAPHICS = ("fp_line", "fp_rect", "fp_arc", "fp_poly", "fp_circle")
+# Types a tile reports exactly where its items are all kept: each error names items near one spot and depends on
+# nothing else. Connectivity types (track_dangling, via_dangling, unconnected_items, starved thermals, isolated
+# copper) are left out: a tile cuts wires, so a kept wire can dangle there and not on the board (seen on 74Logic's
+# prune rounds: 541 false track_dangling entries).
+TILE_TYPES = frozenset({"clearance", "hole_clearance", "copper_edge_clearance", "shorting_items", "tracks_crossing",
+                        "track_width", "via_diameter", "annular_width", "drill_out_of_range",
+                        "microvia_drill_out_of_range", "hole_to_hole", "items_not_allowed",
+                        "item_on_disabled_layer", "zones_intersect", "solder_mask_bridge", "courtyards_overlap"})
+TILE_MAX_RUNS = 256  # KiCad checks of one completion (a failure ends in minutes, not the 432 s seen at depth 6)
+
+
+def _box(pts, r=0.0):
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return min(xs) - r, min(ys) - r, max(xs) + r, max(ys) + r
+
+
+def _near(a, b, ext=0.0) -> bool:  # boxes (x0, y0, x1, y1) within ext of each other
+    return a[0] <= b[2] + ext and b[0] <= a[2] + ext and a[1] <= b[3] + ext and b[1] <= a[3] + ext
+
+
+def copper_box(item):
+    """Box of a segment, arc (its whole circle: an arc can bulge past its 3 points) or via, widened by half its
+    width or size."""
+    pts, h = geom.copper_points(item), sexpr.head(item)
+    if h == "arc" and len(pts) == 3 and (c := geom._circle(*pts)) is not None:
+        pts = pts + [(c[0] - c[2], c[1] - c[2]), (c[0] + c[2], c[1] + c[2])]
+    w = sexpr.find(item, "size" if h == "via" else "width")
+    return _box(pts, float(w[1]) / 2 if w is not None and len(w) > 1 else 0.0)
+
+
+def footprint_box(fp, pads):
+    """Box of a footprint's pads (centre +- half diagonal) and of its own drawings (courtyard included)."""
+    at = sexpr.find(fp, "at")
+    fx, fy = float(at[1]), float(at[2])
+    fa = float(at[3]) if len(at) > 3 and not isinstance(at[3], list) else 0.0
+    pts = [(x - r, y - r) for x, y, r in pads] + [(x + r, y + r) for x, y, r in pads]
+    for g in fp:
+        if not (isinstance(g, list) and sexpr.head(g) in FP_GRAPHICS):
+            continue
+        local = [geom.xy(g, k) for k in ("start", "mid", "end", "center")]
+        pp = sexpr.find(g, "pts")
+        local += [(float(p[1]), float(p[2])) for p in (pp or [])[1:] if isinstance(p, list) and sexpr.head(p) == "xy"]
+        local = [p for p in local if p is not None]
+        if sexpr.head(g) == "fp_circle" and geom.xy(g, "center") and geom.xy(g, "end"):
+            (cx, cy), (ex, ey) = geom.xy(g, "center"), geom.xy(g, "end")
+            rad = math.hypot(ex - cx, ey - cy)
+            local += [(cx - rad, cy - rad), (cx + rad, cy + rad)]
+        pts += [geom.transform(fx, fy, fa, x, y) for x, y in local]
+    return _box(pts)
+
+
+def complete_types(tree, rules_from, types, workdir, start: int = TILE_START) -> dict:
+    """R11 (comms/reviews/2026-10-15-review-c1-014951.md): every violation of each type in `types` (any severity) on
+    a routed board `tree` (as checked: refilled or pruned), by KiCad's own check on tiles, counted or excused alike.
+    A tile is the board with only the tracks, arcs and vias whose box comes within TILE_MARGIN of its cell and the
+    footprints whose box (pads and drawings, so its courtyard) comes that close; when track_width is completed, also
+    every footprint whose box touches a kept copper item's box (a width rule's intersectsCourtyard then reads as on
+    the whole board; not otherwise: a long wire would pull a fine-pitch part's own errors into every tile, seen on
+    karabas-nano). Zones, drawings and the rest stay whole. Only TILE_TYPES (raises on another type); raises past
+    TILE_MAX_RUNS KiCad runs. An error lies at a spot of one of its items, so the cell holding that spot keeps every
+    item of the error (each comes within its clearance, under the margin). Tiles overlap, so a violation's key
+    (type, sorted item uuids) is taken as many times as the tile reporting it most often reports it (the full
+    board's count when the tile is complete). A tile reporting a type at VIOLATION_CAP splits in 4; deeper than
+    TILE_MAX_DEPTH raises. Returns {"violations": sorted by (key, description), "record", "tiles"}."""
+    m = _metrics()
+    if set(types) - TILE_TYPES:
+        raise RuntimeError(f"not tile types: {sorted(set(types) - TILE_TYPES)}")
+    workdir = Path(workdir)
+    workdir.mkdir(parents=True, exist_ok=True)
+    _spots, fps = pad_spots(tree)
+    cu = [(c, copper_box(c)) for c in tree if isinstance(c, list) and sexpr.head(c) in geom.COPPER_KINDS]
+    fpb = [(fp, footprint_box(fp, ps)) for fp, ps in fps]
+    boxes = [b for _c, b in cu] + [fb for _fp, fb in fpb]
+    if not boxes:
+        raise RuntimeError("no copper or pads to tile")
+    x0, y0, x1, y1 = _box([(b[0], b[1]) for b in boxes] + [(b[2], b[3]) for b in boxes], 1.0)
+    queue = [(c, 0) for c in split_cell((x0, y0, x1, y1), start)]
+    best: dict = {}  # key -> list of KiCad violations from the tile reporting the key most often
+    tiles, splits = [], 0
+    while queue:
+        cell, depth = queue.pop(0)
+        if not any(_near(b, cell) for b in boxes):
+            continue
+        kc = [c for c, b in cu if _near(b, cell, TILE_MARGIN)]
+        kboxes = [b for c, b in cu if _near(b, cell, TILE_MARGIN)]
+        keep = {id(fp) for fp, fb in fpb if _near(fb, cell, TILE_MARGIN)
+                or ("track_width" in types and any(_near(fb, b, TILE_MARGIN) for b in kboxes))}
+        if len(tiles) + splits >= TILE_MAX_RUNS:
+            raise RuntimeError(f"more than {TILE_MAX_RUNS} tile checks")
+        kept_cu = {id(c) for c in kc}
+        sub = [c for c in tree if not (isinstance(c, list) and (
+            (sexpr.head(c) == "footprint" and id(c) not in keep)
+            or (sexpr.head(c) in geom.COPPER_KINDS and id(c) not in kept_cu)))]
+        p = workdir / f"tile{len(tiles) + splits}.kicad_pcb"
+        p.write_text(sexpr.dump(sub) + "\n")
+        r = drc.run(p, rules_from=rules_from, severity_overrides=m.POLICY, return_report=True)
+        rep = {t: sum(r["by_type"].get(t, {}).values()) for t in types}
+        if any(n >= m.VIOLATION_CAP for n in rep.values()):
+            if depth >= TILE_MAX_DEPTH:
+                raise RuntimeError(f"tile {cell} still reports {rep} at depth {depth}")
+            splits += 1
+            queue += [(c, depth + 1) for c in split_cell(cell, 2)]
+            continue
+        mine: dict = {}
+        for v in r["report"].get("violations") or []:
+            if v.get("type") in types:
+                mine.setdefault(m._vkey(v), []).append(v)
+        for k, vs in mine.items():
+            if len(vs) > len(best.get(k, [])):
+                best[k] = vs
+        tiles.append({"cell": [round(v, 4) for v in cell], "footprints": len(keep), "copper": len(kc),
+                      "reported": rep})
+    out = sorted((v for vs in best.values() for v in vs), key=vsort)
+    rec = {t: {"method": "tiles-copper", "start": start, "margin_mm": TILE_MARGIN, "tiles": len(tiles),
+               "splits": splits, "violations": sum(1 for v in out if v.get("type") == t),
+               "max_tile_report": max((x["reported"][t] for x in tiles), default=0)} for t in types}
+    return {"violations": out, "record": rec, "tiles": tiles}
+
+
+def vsort(v: dict) -> tuple:
+    """A fixed order for violations: type, sorted item uuids, then KiCad's own text (R11 (2))."""
+    return (v.get("type") or "", tuple(sorted(it.get("uuid") or "" for it in v.get("items") or [])),
+            v.get("severity") or "", v.get("description") or "",
+            tuple(it.get("description") or "" for it in v.get("items") or []))
+
+
 # ---------------------------------------------------------------- suites
 
 
