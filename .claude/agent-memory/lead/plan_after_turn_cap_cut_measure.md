@@ -32,3 +32,8 @@ The cut step wrote no table, so it does not count against the bead's steps.
   out, after a control that must reproduce the published verdict, reading fixed as "condition 2 fails in n of 3".
   Label the arithmetic "mine, not a result"; a change of the comparison is an evaluator release (the human's).
 - Cost: about $1.5, 22 calls; no ledger edit when no version was scored since the REVIEW (say so in Next).
+
+2nd use (PLAN c20261014-211516, supervisor's split task after a Referee task's second cap at 82/80 and 101/80,
+not cut): split the named next step (2b -> 2b-i, 2b-ii) AND put "checkpoint note at ~50 calls, stop by ~65, carry
+the rest" in every remaining step of the series (other task's big step too, with its natural cut named), then
+recount the series budget and fix every human-facing "in about N steps" line in STATUS in the same edit.
