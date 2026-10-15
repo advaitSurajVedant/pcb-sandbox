@@ -132,6 +132,9 @@ STEP 4 PREP 10-15 (c20261015-082506, ~25 calls): dev job v21 07:19 + v23 08:30 d
 scoreboard/tools/e9_tables.py (rules in docstring; spec RUN_DIR[::TREE_REV], "::" since run ids hold "@"; place runs
 need ::<job commit>) + scoreboard/tests/test_e9_tables.py. v21 tally 20/6/6 = lead's read. NEXT = handoff
 2026-10-15-pcb-mrxc-step4-tool.md "Next". Guard on a worktree's working files = run the worktree's own copy.
+STEP 4a 10-15 (c20261015-095502, ~15 calls): dev job exit 0; DEV TABLE PUBLISHED scoreboard/reports/e9-table-dev-v2
+(v21 32 20/6/6, v23 35 21/8/6, v25 37 23/8/6). Place run 1 grid = job e9-place-1-20261015-100449, commit 56de720
+(guard ok). NEXT = handoff 2026-10-15-pcb-mrxc-step4a-dev-table.md "Next" (runs 2, 3 one at a time; place table).
 NEXT (was): the lead's ruling on the 74Logic draw, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, tests for
 type_cap + add-only rerun + complete_capped, pins, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
