@@ -1,6 +1,6 @@
 title: Score the hidden test by the clean rule (each hidden board gets its own rule set, as the suites do)
 author: referee (task pcb-981x, Step C pre-check; asked by the lead, PLAN c20261015-110817)
-status: open
+status: accepted: A (the human's answer in STATUS.md, 2026-10-15 15:20, commit 6606c15c; no A2; lead, PLAN c20261015-162940)
 
 In short: this is about the hidden test, the boards no agent sees, which decide whether a router version may
 replace the champion. Since 2026-10-15 every board we measure on is scored by the clean rule you approved: each

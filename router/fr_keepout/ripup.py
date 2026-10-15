@@ -122,3 +122,67 @@ def ripup(out, input_board, work, deadline: float, score_fn, max_targets: int = 
         cand.with_suffix(ext).unlink(missing_ok=True)
     info["after"] = best
     return info
+
+
+FR_MIN_S = 30.0  # v29: skip a Freerouting re-route with less time than this left
+FR_TRY_S = 120.0
+
+
+def ripup_fr(out, input_board, work, deadline: float, score_fn, no_fanout: bool = True, max_targets: int = 6) -> dict:
+    """v29 (pcb-gq13): like ripup(), but the re-route of the deleted region is Freerouting's second pass
+    (reroute.reroute, surviving wires protected), not the grid A*. Kept only if score_fn is strictly better."""
+    from router.fr_keepout import reroute
+    out, input_board, work = Path(out), Path(input_board), Path(work)
+    info: dict = {"attempts": [], "kept": 0}
+    best = score_fn(out)
+    info["before"] = best
+    cand = work / "rip-cand.kicad_pcb"
+    for ext in (".kicad_pro", ".kicad_dru"):
+        if out.with_suffix(ext).exists():
+            shutil.copyfile(out.with_suffix(ext), cand.with_suffix(ext))
+    seen: set = set()
+    old_min = reroute.MIN_S
+    reroute.MIN_S = FR_MIN_S
+    try:
+        while best[1] > 0 and len(seen) < max_targets and deadline - time.monotonic() > FR_MIN_S:
+            r = drc.run(out, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
+            todo = [t for t in fallback.connections(r["report"]) if (t[1], t[2]) not in seen]
+            if not todo:
+                break
+            net, ua, ub = todo[0]
+            seen.add((ua, ub))
+            box, plan = rip_plan(sexpr.parse_file(out), net, ua, ub)
+            att: dict = {"net": net, "box": box and [round(v, 2) for v in box],
+                         "plan": [(n, len(u), mm) for n, u, mm in plan]}
+            info["attempts"].append(att)
+            if not plan:
+                att["result"] = "nothing_to_rip"
+                continue
+            left = deadline - time.monotonic()
+            if left < FR_MIN_S:
+                att["result"] = "time"
+                break
+            shutil.copyfile(out, cand)
+            ripped = {u for _n, us, _mm in plan for u in us}
+            delete_items(cand, ripped)
+            t0 = time.monotonic()
+            try:
+                ri = reroute.reroute(cand, input_board, input_board, input_board, work, [],
+                                     min(left, FR_TRY_S), no_fanout, rounds=1)
+            except Exception as e:  # noqa: BLE001
+                ri = {"error": f"{type(e).__name__}: {str(e)[:120]}"}
+            sc = score_fn(cand)
+            att.update({"ripped": len(ripped),
+                        "fr": {k: ri.get(k) for k in ("before", "after", "rounds", "error", "skipped")},
+                        "score": sc, "s": round(time.monotonic() - t0, 1)})
+            if sc < best:
+                shutil.copyfile(cand, out)
+                best = sc
+                info["kept"] += 1
+                att["kept"] = True
+    finally:
+        reroute.MIN_S = old_min
+        for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru", ".kicad_prl"):
+            cand.with_suffix(ext).unlink(missing_ok=True)
+    info["after"] = best
+    return info

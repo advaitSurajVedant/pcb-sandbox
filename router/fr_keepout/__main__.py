@@ -138,6 +138,20 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                                                    t0 + budget_s - FALLBACK_MARGIN_S, no_fanout=NO_FANOUT)
                 except Exception as e:  # optional pass: never lose the routed board to it
                     info["repair"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+            if repair.FR_RIPUP:  # v29 (pcb-gq13), default off
+                try:
+                    from eval import metrics as _m
+                    from router.fr_keepout import ripup as _rip
+
+                    def _key(p):
+                        t = _m.tiers(inp, p)
+                        rj = t["detail"].get("required_joins") or {}
+                        return (t["T1_shorts"] or 0, (rj.get("suite_nets") or 0) - (rj.get("made") or 0),
+                                t["T3_drc_errors"] or 0)
+                    info["fr_ripup"] = _rip.ripup_fr(out, work / "input.kicad_pcb", work,
+                                                     t0 + budget_s - FALLBACK_MARGIN_S, _key, NO_FANOUT)
+                except Exception as e:  # optional pass: never lose the routed board to it
+                    info["fr_ripup"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
         else:
             info["legalize"] = "skipped (time)"
     else:
@@ -176,6 +190,9 @@ if __name__ == "__main__":
     if "--repair" in a:
         a.remove("--repair")
         repair.ENABLED = True
+    if "--fr-ripup" in a:
+        a.remove("--fr-ripup")
+        repair.FR_RIPUP = True
     if "--fanout" in a:
         a.remove("--fanout")
         NO_FANOUT = False
