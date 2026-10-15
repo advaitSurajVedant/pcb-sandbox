@@ -92,8 +92,18 @@ def test_pads_closer_than_the_standard_gap_get_the_advanced_gap(tmp_path):
     _out, dru, rec = _make(tmp_path, _board(pitch=0.35), _pro())  # gap 0.10 < 0.15
     part = rec["parts"][0]
     assert part["clearance"] == 0.1 and "advanced" in part["clearance_reason"]
-    assert ("A.intersectsCourtyard('U1') || B.intersectsCourtyard('U1')" in dru
-            and "(constraint clearance (min 0.1mm))" in dru)
+    assert (f"(condition \"{PAD_FORM}\") (constraint clearance (min 0.1mm))" in dru)
+
+
+PAD_FORM = "(A.memberOfFootprint('U1') || B.memberOfFootprint('U1')) && A.Type != 'Zone' && B.Type != 'Zone'"
+
+
+def test_part_clearance_never_reaches_zones_or_a_crossing_track(tmp_path):  # R8
+    for board in (_board(pitch=0.35), _board(pitch=0.65, pad_w=0.4), _board(pitch=0.4, courtyard=False)):
+        _out, dru, _rec = _make(tmp_path, board, _pro())
+        rules = [ln for ln in dru.splitlines() if "constraint clearance" in ln and "e9 fine pitch" in ln]
+        assert rules and all(f"(condition \"{PAD_FORM}\")" in ln for ln in rules)
+        assert not any("intersectsCourtyard" in ln or "NetName" in ln for ln in rules)
 
 
 def test_part_without_courtyard_falls_back_to_its_nets(tmp_path):
@@ -101,7 +111,7 @@ def test_part_without_courtyard_falls_back_to_its_nets(tmp_path):
     _out, dru, rec = _make(tmp_path, _board(pitch=0.4, courtyard=False), pro)  # gap 0.15 < 0.2
     part = rec["parts"][0]
     assert part["courtyard"] is False and part["clearance"] == 0.1 and part["neck"] == 0.15  # R6: pitch 0.4
-    assert "A.memberOfFootprint('U1') || ((A.NetName == 'A'" in dru and "B.NetName == 'C'" in dru
+    assert f"(condition \"{PAD_FORM}\")" in dru and "clearance_nets" not in part  # R8: the clearance by its pads
     assert "(rule \"e9 neck U1\" (condition \"A.NetName == 'A' || A.NetName == 'B' || A.NetName == 'C'\")" in dru
     assert rec["no_courtyard"] == ["U1"]
 
@@ -118,12 +128,11 @@ def test_fine_pitch_part_gets_the_advanced_gap_at_its_pins(tmp_path):  # R6
     _out, dru, rec = _make(tmp_path, _board(pitch=0.65, pad_w=0.4), _pro())  # gap 0.25 >= 0.2, pitch 0.65
     part = rec["parts"][0]
     assert part["clearance"] == 0.1 and part["pitch"] == 0.65 and "neck" not in part
-    assert ("A.intersectsCourtyard('U1') || B.intersectsCourtyard('U1')" in dru
-            and "(constraint clearance (min 0.1mm))" in dru)
+    assert f"(condition \"{PAD_FORM}\") (constraint clearance (min 0.1mm))" in dru
     _out, dru, rec = _make(tmp_path, _board(pitch=0.8, pad_w=0.4), _pro())  # 0.8 mm is not fine pitch
     assert rec["parts"] == [] and "fine pitch" not in dru
     _out, dru, rec = _make(tmp_path, _board(pitch=0.65, pad_w=0.4, courtyard=False), _pro())
-    assert "(condition \"A.memberOfFootprint('U1') || B.memberOfFootprint('U1')\")" in dru
+    assert f"(condition \"{PAD_FORM}\")" in dru
 
 
 def test_pitch_skips_copies_of_one_pad():
