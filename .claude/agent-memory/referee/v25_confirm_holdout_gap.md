@@ -1,13 +1,14 @@
 ---
 name: v25-confirm-holdout-gap
-description: pcb-981x — v25 e9 confirm job (r2, r3) launched 10-15; hidden-test runner scores e8 terms, not the clean rule (request pcb-4x89)
+description: pcb-981x — v25 e9 confirm DONE 10-15 (line_gain YES, 35 vs 32); hidden-test runner scores e8 terms, not the clean rule (request pcb-4x89); place run 2 launched
 metadata:
   type: project
 ---
-pcb-981x step A 10-15 (c20261015-110817): job e9-v25-confirm-20261015-112605, commit 2d0751d1, release 147094a,
-plan runs/referee/pcb-981x/confirm.json (make_confirm.py plan|gate). NEXT: Step B table, handoff
-2026-10-15-pcb-981x-poll-1.md "Next". Poll 1 at 11:44: running; aa_runs.py rows sit in the WORKTREE
-(runs/wt/<name>/runs/eval/<id>/) until each run ends, so an empty runs/eval/<id> is not a failure.
+pcb-981x Step B DONE 10-15 (c20261015-141229): v25 line_gain YES vs v21 (every-run clean 35 vs 32, lost 0, T2 +.0059);
+report scoreboard/reports/e9-dev-v25-confirm.md/.json; verdict tool runs/referee/pcb-981x/verdict_b.py (reusable shape:
+A = clean in every candidate run, B = champion's single run, lost = B - A strict). Flips: cat-trainer, deskbot.
+Place run 2 job e9-place-2-20261015-142911 @7b1df7f2. NEXT: handoff 2026-10-15-pcb-981x-stepB.md "Next".
+Lesson: aa_runs.py rows sit in the WORKTREE until each run ends (empty runs/eval/<id> is not a failure).
 
 Hidden-test gap (Step C pre-check, confirmed by code): eval/holdout.py prepare() builds no e9 rule set →
 metrics takes the e8 branch on hidden boards. width_form() demands limit "1B" (a rule-set fix must change it).

@@ -1,0 +1,378 @@
+{
+ "task": "pcb-981x",
+ "step": "B",
+ "suite": "dev-v2-rs",
+ "release": "e9",
+ "candidate": "fr-keepout@v25",
+ "runs": [
+  "fr-keepout@v25-e9-r1",
+  "fr-keepout@v25-e9-r2",
+  "fr-keepout@v25-e9-r3"
+ ],
+ "vs_runs": [
+  "fr-keepout@v21-e9-r1"
+ ],
+ "table": "scoreboard/reports/e9-dev-v25-confirm-table.json",
+ "rows_sha256": {
+  "fr-keepout@v21-e9-r1": "ec1c669ffda32f5f5d21157921af08c844e3450c01e9a57039f9862e8dd324ae",
+  "fr-keepout@v25-e9-r1": "46cd73480d915224aad171e15604461e696d97f73b2472fcd50054609821fdf8",
+  "fr-keepout@v25-e9-r2": "30f099b37f754f43d8b841a7c95f46d30843a859afb950fbb43a31603fdc77e8",
+  "fr-keepout@v25-e9-r3": "cffd52129cb4d8a5d62aa5325145fe9ffdc48ad0c6f24a0ef6576060e6093b17"
+ },
+ "line_gain": {
+  "verdict": "yes",
+  "rule": "program.md gain rule (lines 100-102): conds 1-4 all hold; clean in every v25 run 35 vs v21 32 (+3), lost 0, added T0/T1 0, mean T2 +0.005889",
+  "vs": "fr-keepout@v21 (champion; e9 dev-v2-rs r1)"
+ },
+ "conds": {
+  "1_more_clean": true,
+  "2_none_lost": true,
+  "3_no_added_T0_T1": true,
+  "4_mean_T2": true
+ },
+ "clean_every_run": {
+  "v25": 35,
+  "v21": 32
+ },
+ "clean_per_run": {
+  "fr-keepout@v21-e9-r1": 32,
+  "fr-keepout@v25-e9-r1": 37,
+  "fr-keepout@v25-e9-r2": 36,
+  "fr-keepout@v25-e9-r3": 35
+ },
+ "new": [
+  "pcbench__bypass_crossmix_bypass_crossmix",
+  "pcbench__prog-cc-100mA_prog-cc-100mA",
+  "pcbench__wavegen_waveform-generator"
+ ],
+ "lost": [],
+ "added_T0_T1": [],
+ "mean_T2": {
+  "v21": 0.950757,
+  "fr-keepout@v25-e9-r1": 0.957696,
+  "fr-keepout@v25-e9-r2": 0.955058,
+  "fr-keepout@v25-e9-r3": 0.957184,
+  "v25_mean_of_3": 0.956646,
+  "delta": 0.005889
+ },
+ "bands": {
+  "small": {
+   "v21_clean": 20,
+   "v25_clean_every_run": 21,
+   "new": [
+    "pcbench__prog-cc-100mA_prog-cc-100mA"
+   ],
+   "lost": [],
+   "v25_clean_some_run_not_all": [
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__deskbot_breakout"
+   ]
+  },
+  "medium": {
+   "v21_clean": 6,
+   "v25_clean_every_run": 8,
+   "new": [
+    "pcbench__bypass_crossmix_bypass_crossmix",
+    "pcbench__wavegen_waveform-generator"
+   ],
+   "lost": [],
+   "v25_clean_some_run_not_all": []
+  },
+  "large": {
+   "v21_clean": 6,
+   "v25_clean_every_run": 6,
+   "new": [],
+   "lost": [],
+   "v25_clean_some_run_not_all": []
+  }
+ },
+ "flips": {
+  "pcbench__cat-trainer_teensy_base_pcb": {
+   "fr-keepout@v25-e9-r1": {
+    "clean": true,
+    "open": 0,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r2": {
+    "clean": false,
+    "open": 0,
+    "shorts": 0,
+    "errors": 1,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r3": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "band": "small",
+   "v21": {
+    "clean": false,
+    "open": 2,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   }
+  },
+  "pcbench__deskbot_breakout": {
+   "fr-keepout@v25-e9-r1": {
+    "clean": true,
+    "open": 0,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r2": {
+    "clean": true,
+    "open": 0,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r3": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "band": "small",
+   "v21": {
+    "clean": false,
+    "open": 3,
+    "shorts": 0,
+    "errors": 1,
+    "status": "ok",
+    "T0": true
+   }
+  }
+ },
+ "targets": {
+  "pcbench__mppt-2420-hc_mppt-2420-hc": {
+   "fr-keepout@v21-e9-r1": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r1": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r2": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r3": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   }
+  },
+  "pcbench__pwm-2420-lus_pwm-2420-lus": {
+   "fr-keepout@v21-e9-r1": {
+    "clean": false,
+    "open": 10,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r1": {
+    "clean": false,
+    "open": 5,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r2": {
+    "clean": false,
+    "open": 5,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r3": {
+    "clean": false,
+    "open": 7,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   }
+  },
+  "pcbench__kitspace_flypi": {
+   "fr-keepout@v21-e9-r1": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r1": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r2": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r3": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   }
+  },
+  "pcbench__ThinkerShield_ThinkerShield": {
+   "fr-keepout@v21-e9-r1": {
+    "clean": false,
+    "open": 2,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r1": {
+    "clean": false,
+    "open": 2,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r2": {
+    "clean": false,
+    "open": 3,
+    "shorts": 0,
+    "errors": 1,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r3": {
+    "clean": false,
+    "open": 2,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   }
+  },
+  "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc": {
+   "fr-keepout@v21-e9-r1": {
+    "clean": false,
+    "open": 2,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r1": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r2": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r3": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   }
+  },
+  "pcbench__kitspace_RPi_shield": {
+   "fr-keepout@v21-e9-r1": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r1": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r2": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   },
+   "fr-keepout@v25-e9-r3": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok",
+    "T0": true
+   }
+  }
+ },
+ "censored": {
+  "fr-keepout@v21-e9-r1": [],
+  "fr-keepout@v25-e9-r1": [],
+  "fr-keepout@v25-e9-r2": [],
+  "fr-keepout@v25-e9-r3": []
+ },
+ "hidden_test": {
+  "decision": "promote-fr-keepout@v25",
+  "status": "not run: waits on the human's answer to comms/rfc/2026-10-15-holdout-clean-rule.md (pcb-4x89)"
+ },
+ "rules": "(written 2026-10-15, cycle 20261015-141229-c1, before any r2/r3 row was tallied per board; program.md lines\n100-102, the bead pcb-981x's Step B):\n  inputs     the 4 run folders below, already read ok by scoreboard/tools/e9_tables.py (table stem\n             scoreboard/reports/e9-dev-v25-confirm-table, guard on each run's tree); this script re-hashes each\n             results.jsonl and stops if a sha256 differs from that table's.\n  clean      tiers.clean_pass is True. A = boards clean in EVERY v25 run (r1, r2, r3). B = boards clean in v21 r1;\n             a board clean there counts as clean in every v21 run (stricter for v25, on purpose; no new v21 runs).\n  cond 1     more clean: |A| - |B| >= 2, or (large boards of A) - (large boards of B) >= 1.\n  cond 2     none lost: B - A is empty (a v21-clean board unclean in ANY v25 run counts as lost).\n  cond 3     no added T0 or T1 failure: no board with T0_integrity_ok not True or T1_shorts > 0 (None counts as a\n             failure) in any v25 run unless v21 r1 has a failure on the same board.\n  cond 4     mean T2 (evaluator's rule: None as 0, all 56 boards): mean of v25's 3 run means minus v21 r1's mean\n             >= -0.005; each run's mean listed beside.\n  verdict    yes when conds 1-4 all hold; rule = the conditions that decided. Per size band: |A|, |B|, new (A-B),\n             lost (B-A), each band's reading descriptive only (the rule is on the total, large boards as written).\n  flips      every board whose clean flag differs among v25's 3 runs, with each run's open / shorts / counted errors.\n  targets    the builder's 6 open-only boards (pcb-ykr5): each run's open (suite_nets - made), T1_shorts,\n             T3_drc_errors, clean, status.\n  censored   status \"timeout\" rows listed; never clean (e9_tables rule); none expected (records: censored [])."
+}
