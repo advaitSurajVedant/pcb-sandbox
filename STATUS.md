@@ -8,7 +8,7 @@
 - Method lines (comms/plans/methods.md): finisher (the router line) ACTIVE, 1 of 6 steps (Router v26 task, step 1 of 4: a target list of 12 close dev-v2 boards by the spec's rule, no code yet), best set by e9 (v21, v23 or v25); placement (Placer and Joint search) SIDE LINE, at least 1 builder step in 4, 0 of 6, best set by e9; predictor and own router NOT NOW. Registered, unscored: placement-v6, joint-search-v3; to build: fr-keepout-v26.
 - Measuring share, last 20 builder and Referee steps (to 20:30 today, idle steps included): 10 of 20, all Referee scorer work (9 builder steps had no task, 1 was finisher work); cap 4 of 20. Above it: no measuring task besides the human's own e9 order; every builder step goes to the finisher.
 - Hidden-test runs in October: 3 of 4 used.
-- e9 step 1 of 3 done (Referee): one rule set for each of the 91 suite boards, the designers' own errors listed (31 of 56 dev-v2 boards, 17 of 35 place-v2 boards have some); the scorer itself is unchanged, nothing scored. The last e8 wave ended (exit 0); its rows stay as written and no verdict reads them.
+- e9 step 1 of 5 done (Referee; budget raised from 3 at PLAN c20261014-203509, step 2 split): one rule set for each of the 91 suite boards, the designers' own errors listed (31 of 56 dev-v2 boards, 17 of 35 place-v2 boards have some); the scorer itself is unchanged, nothing scored. The last e8 wave ended (exit 0); its rows stay as written and no verdict reads them.
 
 ## Results (referee)
 - Under e9: none yet.
@@ -17,16 +17,16 @@
 - Every earlier Results line, word for word: comms/reviews/2026-10-14-status-archive.md and the older archives.
 
 ## Risks
-- e9 has many parts (rule sets for 91 boards and their w1 forms, the designer-error lists, the scorer change, canaries, six scoring runs) in a 3-step budget; a dev-v2 run took about 88 minutes per version under e8. If it overruns, the finisher's screen waits; the builder's own fast loop does not.
+- e9 has many parts (rule sets for 91 boards and their w1 forms, the designer-error lists, the scorer change, canaries, six scoring runs) in a 5-step budget, and the release needs your name bump of the evaluator file; a dev-v2 run took about 88 minutes per version under e8. If it overruns, the finisher's screen waits; the builder's own fast loop does not.
 - Until e9 lands the builder checks against each board's own rules, not the e9 rule set: a repair tuned to the old rules may count differently under e9.
 - Teardrops: whether this KiCad can add them headless is unknown; if not, the builder says so and I ask the human once.
 - The builder's fast-loop numbers are informational; only the Referee's screen counts.
 - The evaluator's release-pin test is red while e9 is built (its new files are not pinned yet): expected; the e9 release step must pin them and its record must show the evaluator tests green. Three boards' designer-error lists are cut at 199 entries; they must be completed or flagged before any e9 count.
 - Older risks (track widths, g1's hash files, joint-search-v3's router copy, load): archived word for word; most no longer matter once the scorer is frozen.
 
-## Next (PLAN c20261014-200509; REVIEW c20261014-200509: both tasks at step 1, notes added)
-- Referee: pcb-mrxc (P0, the human's e9 task, 3 steps): rule sets, designer-error lists, scorer change and canaries, release e9, then one run each of v21, v23, v25 on dev-v2 and grid packing, Placer v4, Joint search v2 on place-v2; two tables of clean boards per size band. Scoring starts only after the e8 wave-1 job has ended.
-- Builder: pcb-4mam (P0, the human's finisher task, 4 steps): Router v26 = v25 plus the check-and-repair loop and teardrops; fast loop on the close dev-v2 boards plus 5 clean ones; submits fr-keepout-v26 once it makes 2 close boards clean and breaks none.
-- Then: the Referee screens fr-keepout-v26 with one dev-v2 run under e9 (the next measuring task; ordered at the PLAN after the submit, by the measuring share then); the placement side line's first 2-step block after the finisher's 4 steps, specced from the place-v2 table (placement-v6 and joint-search-v3 first through the fast loop).
-- Closed as old-rule work, a one-line reason in each: pcb-2kal, pcb-6ewk, pcb-3gda, pcb-c1ii, pcb-r7bm, pcb-9fk, pcb-gx06, pcb-37dp, pcb-n03, pcb-h9a (folded into pcb-4mam). Still deferred: pcb-73y (own router, not now), pcb-dp5 and pcb-qnx (finisher ideas).
-- [human] No answer needed: your plan is in place and both of your tasks are running; I will write the first clean counts per size band here when the Referee's e9 tables exist.
+## Next (PLAN c20261014-203509; nothing scored or stepped since the last review)
+- Referee: pcb-mrxc (P0, the human's e9 task), step 2 split in two as the supervisor proposed; budget 5 steps (was 3). 2a: rule sets into the suites, the scorer change and its tests, no release. 2b: the 3 capped designer lists, the canaries, the pins with tests green, then a short request asking you to set the evaluator name to e9. 3: the release record after the bump, then the scoring job (v21, v23, v25 on dev-v2; grid packing, Placer v4, Joint search v2 on place-v2). Last: two tables of clean boards per size band.
+- Builder: pcb-4mam (P0, the human's finisher task), step 2 of 4: the repair loop code, tried on the 12 close dev-v2 boards plus 5 clean ones, checked now against the Referee's staged e9 rule sets and designer-error lists (not the boards' old rules); submits fr-keepout-v26 once 2 close boards turn clean and none breaks.
+- Then: the Referee screens fr-keepout-v26 with one dev-v2 run under e9 (ordered at the PLAN after the submit); the placement side line's first 2-step block after the finisher's 4 steps (placement-v6 and joint-search-v3 through the fast loop first, specced from the place-v2 table if it exists by then).
+- Still deferred: pcb-73y (own router, not now), pcb-dp5 and pcb-qnx (finisher ideas).
+- [human] Soon, one click from you: the new scorer (approved by you on 2026-10-14) can only take its name "e9" when you set it, because that file is yours. In one or two steps the Referee will put up a short request that asks only for this; accepting it in pcb inbox starts the release record and the first clean counts. If you don't, the router work goes on, but no clean count can be published. No answer needed now.
