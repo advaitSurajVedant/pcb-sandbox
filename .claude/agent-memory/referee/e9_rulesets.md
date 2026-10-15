@@ -118,6 +118,13 @@ NEXT = handoff 2026-10-15-pcb-mrxc-step2bii-part2.md "Next" (record, guard, six 
 312 in 271 s; logs 20261015-045018-uv-5, 045223-uv-4); request set open. LESSON: agent tooling left an untracked
 empty `.claude/.cc-writes` in an rs board folder → test_rs_e9 red; `find eval -name .claude` before any full run.
 addopts has -q: an extra -q hides the summary line.
+STEP 3 RECORD 10-15 (c20261015-051844, ~45 calls): RELEASES e9/dev-v2-rs/place-v2-rs = ab2f80c ab2f80c (release commit
+must hold VERSION e9: aa_runs checks meta evaluator = release commit's VERSION; c6588b2 reads e8). Guard
+scoreboard/tools/e9_tree_rule.py (content = ls-tree ab2f80c, 1001 files). Plans runs/referee/pcb-mrxc/s3/make_plan.py
+(specs | dev REV [name] | place | gate REV). NOT launched (builder job running). NEXT = handoff
+2026-10-15-pcb-mrxc-step3-record.md "Next". LESSONS: scoreboard tests need `uv run python -m pytest` (plain pytest
+can't import eval alone); joint-search-v2's command is "command" at e1d8e17 (registration), "command_v2" at HEAD;
+the dev plan must name the commit WITH the e9 line, so it is written at launch (dev HEAD), never in the record step.
 NEXT (was): the lead's ruling on the 74Logic draw, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, tests for
 type_cap + add-only rerun + complete_capped, pins, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after

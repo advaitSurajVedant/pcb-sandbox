@@ -71,8 +71,10 @@ Checked 2026-10-07:
 - gpu-run slots: ONE JOB PER ROLE, two in total, since 2026-10-09 (RFC accepted, 9f1f41b; PCB_MAX_GPU_JOBS
   default 2, role from runs/jobs/<id>/role). A second job of the same role EXITS 75; nothing queues. So a builder
   job no longer blocks a referee launch, but one role's jobs still go one after another (order a launch after
-  the previous job's exit_code). Roles pin CPUs: referee 0-7,16-23, builder 8-15,24-31; a referee's foreground
-  work during its own A/A job goes on the builder's CPUs (taskset), since steps in a cycle run one at a time.
+  the previous job's exit_code). gpu-run itself pins NO CPUs (rg 2026-10-15); pinning is per plan. e9 runs
+  (pcb-mrxc s3 plans, cpu_wrap) take 8-15,24-31, so builder work beside them goes on 0-7,16-23. The Bash
+  filter REFUSES taskset (builder, c20261015-051844): order the pin inside the script (os.sched_setaffinity at
+  its top; children inherit). Older convention (referee 0-7,16-23, builder 8-15,24-31) no longer holds.
   My note c202419 said the reverse (referee check on 0-7,16-23 while job j2 was pinned there); the referee
   measured the load and used 8-15,24-31. Never name a CPU group in a note without checking which job is on it.
 - Job sizes (e5): fr-keepout v16 on dev-v2 (56 real boards, 300 s cap) 73.5 min wall per run; dev-v1 16 min.
