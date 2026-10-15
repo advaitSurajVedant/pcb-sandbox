@@ -44,6 +44,11 @@ pcb-h325 2-ii DONE 10-14 (c20261014-221729): eval/layout.py + input.layout.json 
 (backs up manifests, freeze --replace, diffs per-board sha256). Control boards: tmp/control/<full suite id>.kicad_pcb.
 FINDING pcb-nxfh: designer copper on rs case AmpOne = T3 385, T2 0.28 under e9 (designer lists come from the
 UNROUTED reference) — ask the lead before recording e9.
+pcb-nxfh CLOSED 10-14 (scoreboard/reports/nxfh-designer-copper.md): 11 boards, no frame offset; 1928/3200 = stale
+stored zone fills (refill fixes), 3 = designer track on a suite-netless pad; 1266 stricter rules (fab 922, KiCad
+defaults misread as designer "own" edge 0.5/hole 0.25 122, KiCad 9 checks 188, class width as min 34). Lessons:
+DRC of a KiCad 4/5 file ignores the rule set's .kicad_pro (no same-rules control); old files key parts as "module"
+and name F.Cu Front/Top; fp uuids differ raw vs suite → match by ref. Waiting on the lead's ruling before 2b-i.
 NEXT: pcb-mrxc 2b-i (capped lists, canaries incl. designer-open + zone, h325 table from manifests), then 2b-ii.
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
 table), h325 step 2 (T2 over them, 4 layout numbers, DETAIL_KEYS), then 2b: capped lists or flagged rows,

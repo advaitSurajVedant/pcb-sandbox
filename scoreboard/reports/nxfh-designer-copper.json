@@ -1,0 +1,787 @@
+{
+ "task": "pcb-nxfh",
+ "informational": true,
+ "boards": [
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__AmpOne_dev-AmpOne",
+   "band": "large",
+   "pads": 403,
+   "frame": {
+    "parts": 164,
+    "same_xy_angle": 164
+   },
+   "stored_counted": 385,
+   "stored_capped": [
+    "clearance"
+   ],
+   "refilled_counted": 12,
+   "refilled_capped": [],
+   "added_by_refill": {},
+   "classes": {
+    "S-class": 8,
+    "S-k9": 4,
+    "T-fill": 373
+   },
+   "rows": [
+    {
+     "type": "track_width",
+     "rule": "board setup constraints min width",
+     "n": 8,
+     "value": 0.3,
+     "min_actual": 0.2,
+     "kinds": {
+      "footprint+track": 8
+     },
+     "cls": "S-class"
+    },
+    {
+     "type": "track_dangling",
+     "rule": "Track has unconnected end",
+     "n": 2,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "footprint+track": 2
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "starved_thermal",
+     "rule": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2",
+     "n": 2,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pth+zone": 2
+     },
+     "cls": "S-k9"
+    }
+   ],
+   "raw_file_version": "4"
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__4_digit_hex_display_4_digit_display",
+   "band": "medium",
+   "pads": 188,
+   "frame": {
+    "parts": 46,
+    "same_xy_angle": 46
+   },
+   "stored_counted": 255,
+   "stored_capped": [],
+   "refilled_counted": 149,
+   "refilled_capped": [],
+   "added_by_refill": {},
+   "classes": {
+    "S-fab": 60,
+    "S-k9": 71,
+    "D-own": 15,
+    "S-dflt": 3,
+    "T-fill": 106
+   },
+   "rows": [
+    {
+     "type": "annular_width",
+     "rule": "board setup constraints min annular width",
+     "n": 60,
+     "value": 0.13,
+     "min_actual": 0.1,
+     "kinds": {
+      "via": 60
+     },
+     "cls": "S-fab"
+    },
+    {
+     "type": "solder_mask_bridge",
+     "rule": "Rear solder mask aperture bridges items with different nets",
+     "n": 41,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pth+track": 24,
+      "pad+track": 17
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "solder_mask_bridge",
+     "rule": "Front solder mask aperture bridges items with different nets",
+     "n": 30,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pad+track": 17,
+      "pth+track": 10,
+      "pad+via": 3
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "clearance",
+     "rule": "clearance",
+     "n": 15,
+     "value": 0.2286,
+     "min_actual": 0.1773,
+     "kinds": {
+      "pth+track": 13,
+      "track+via": 1,
+      "pad+track": 1
+     },
+     "cls": "D-own"
+    },
+    {
+     "type": "copper_edge_clearance",
+     "rule": "board setup constraints edge clearance",
+     "n": 3,
+     "value": 0.5,
+     "min_actual": 0.4699,
+     "kinds": {
+      "segment+track": 3
+     },
+     "cls": "S-dflt"
+    }
+   ],
+   "raw_file_version": "4"
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__74Logic_SA_ADC_SA-ADC",
+   "band": "large",
+   "pads": 604,
+   "frame": {
+    "parts": 191,
+    "same_xy_angle": 191
+   },
+   "stored_counted": 549,
+   "stored_capped": [
+    "clearance"
+   ],
+   "refilled_counted": 549,
+   "refilled_capped": [
+    "clearance"
+   ],
+   "added_by_refill": {
+    "starved_thermal": 1
+   },
+   "classes": {
+    "S-fab": 523,
+    "S-dflt": 11,
+    "S-k9": 13,
+    "T-net": 2,
+    "T-fill": 1
+   },
+   "rows": [
+    {
+     "type": "clearance",
+     "rule": "clearance",
+     "n": 523,
+     "value": 0.15,
+     "min_actual": 0.1,
+     "kinds": {
+      "track+track": 223,
+      "track+via": 211,
+      "pad+track": 73,
+      "via+via": 10,
+      "pad+via": 4,
+      "pth+track": 2
+     },
+     "cls": "S-fab"
+    },
+    {
+     "type": "copper_edge_clearance",
+     "rule": "board setup constraints edge clearance",
+     "n": 11,
+     "value": 0.5,
+     "min_actual": 0.235,
+     "kinds": {
+      "segment+track": 7,
+      "segment+via": 4
+     },
+     "cls": "S-dflt"
+    },
+    {
+     "type": "track_dangling",
+     "rule": "Track has unconnected end",
+     "n": 7,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "footprint+track": 7
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "via_dangling",
+     "rule": "Via is not connected or connected on only one layer",
+     "n": 3,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "footprint+via": 3
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "shorting_items",
+     "rule": "Items shorting two nets (nets GND and )",
+     "n": 2,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pad+track": 2
+     },
+     "cls": "T-net"
+    },
+    {
+     "type": "solder_mask_bridge",
+     "rule": "Front solder mask aperture bridges items with different nets",
+     "n": 2,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pad+track": 2
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "starved_thermal",
+     "rule": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2",
+     "n": 1,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pad+zone": 1
+     },
+     "cls": "S-k9"
+    }
+   ],
+   "raw_file_version": "20171130"
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+   "band": "medium",
+   "pads": 141,
+   "frame": {
+    "parts": 35,
+    "same_xy_angle": 34
+   },
+   "stored_counted": 309,
+   "stored_capped": [
+    "clearance",
+    "silk_over_copper"
+   ],
+   "refilled_counted": 2,
+   "refilled_capped": [
+    "silk_over_copper"
+   ],
+   "added_by_refill": {},
+   "classes": {
+    "S-k9": 2,
+    "T-fill": 307
+   },
+   "rows": [
+    {
+     "type": "track_dangling",
+     "rule": "Track has unconnected end",
+     "n": 2,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "track": 2
+     },
+     "cls": "S-k9"
+    }
+   ],
+   "raw_file_version": "4"
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__Aleste-520EX_aleste",
+   "band": "large",
+   "pads": 2210,
+   "frame": {
+    "parts": 313,
+    "same_xy_angle": 313
+   },
+   "stored_counted": 156,
+   "stored_capped": [
+    "lib_footprint_issues",
+    "silk_over_copper",
+    "silk_overlap"
+   ],
+   "refilled_counted": 156,
+   "refilled_capped": [
+    "lib_footprint_issues",
+    "silk_over_copper",
+    "silk_overlap"
+   ],
+   "added_by_refill": {},
+   "classes": {
+    "S-dflt": 89,
+    "S-k9": 67,
+    "T-fill": 0
+   },
+   "rows": [
+    {
+     "type": "copper_edge_clearance",
+     "rule": "board setup constraints edge clearance",
+     "n": 89,
+     "value": 0.5,
+     "min_actual": 0.02,
+     "kinds": {
+      "segment+track": 89
+     },
+     "cls": "S-dflt"
+    },
+    {
+     "type": "track_dangling",
+     "rule": "Track has unconnected end",
+     "n": 47,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "track": 47
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "via_dangling",
+     "rule": "Via is not connected or connected on only one layer",
+     "n": 20,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "via": 20
+     },
+     "cls": "S-k9"
+    }
+   ],
+   "raw_file_version": "20171130"
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__ESPLux_Board",
+   "band": "small",
+   "pads": 87,
+   "frame": {
+    "parts": 33,
+    "same_xy_angle": 33
+   },
+   "stored_counted": 159,
+   "stored_capped": [],
+   "refilled_counted": 41,
+   "refilled_capped": [],
+   "added_by_refill": {},
+   "classes": {
+    "S-class": 22,
+    "S-fab": 14,
+    "S-k9": 4,
+    "S-dflt": 1,
+    "T-fill": 118
+   },
+   "rows": [
+    {
+     "type": "track_width",
+     "rule": "board setup constraints min width",
+     "n": 22,
+     "value": 1.25,
+     "min_actual": 0.25,
+     "kinds": {
+      "track": 22
+     },
+     "cls": "S-class"
+    },
+    {
+     "type": "annular_width",
+     "rule": "board setup constraints min annular width",
+     "n": 14,
+     "value": 0.13,
+     "min_actual": -0.2,
+     "kinds": {
+      "via": 14
+     },
+     "cls": "S-fab"
+    },
+    {
+     "type": "starved_thermal",
+     "rule": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2",
+     "n": 2,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pth+zone": 1,
+      "pad+zone": 1
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "track_dangling",
+     "rule": "Track has unconnected end",
+     "n": 1,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "track": 1
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "hole_clearance",
+     "rule": "board setup constraints hole clearance",
+     "n": 1,
+     "value": 0.25,
+     "min_actual": 0.175,
+     "kinds": {
+      "track+via": 1
+     },
+     "cls": "S-dflt"
+    },
+    {
+     "type": "starved_thermal",
+     "rule": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2",
+     "n": 1,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pth+zone": 1
+     },
+     "cls": "S-k9"
+    }
+   ],
+   "raw_file_version": "4"
+  },
+  {
+   "suite": "place-v2",
+   "id": "DasBlinkinput_Das_Blinkinput",
+   "band": "small",
+   "pads": 93,
+   "frame": {
+    "parts": 36,
+    "same_xy_angle": 36
+   },
+   "stored_counted": 19,
+   "stored_capped": [],
+   "refilled_counted": 5,
+   "refilled_capped": [],
+   "added_by_refill": {},
+   "classes": {
+    "S-dflt": 3,
+    "S-k9": 2,
+    "T-fill": 14
+   },
+   "rows": [
+    {
+     "type": "copper_edge_clearance",
+     "rule": "board setup constraints edge clearance",
+     "n": 3,
+     "value": 0.5,
+     "min_actual": 0.3175,
+     "kinds": {
+      "segment+track": 2,
+      "segment+via": 1
+     },
+     "cls": "S-dflt"
+    },
+    {
+     "type": "track_dangling",
+     "rule": "Track has unconnected end",
+     "n": 1,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "track": 1
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "via_dangling",
+     "rule": "Via is not connected or connected on only one layer",
+     "n": 1,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "via": 1
+     },
+     "cls": "S-k9"
+    }
+   ],
+   "raw_file_version": "20171130"
+  },
+  {
+   "suite": "place-v2",
+   "id": "FlashProgrammer_flash_programmer",
+   "band": "medium",
+   "pads": 215,
+   "frame": {
+    "parts": 49,
+    "same_xy_angle": 49
+   },
+   "stored_counted": 442,
+   "stored_capped": [
+    "clearance"
+   ],
+   "refilled_counted": 180,
+   "refilled_capped": [],
+   "added_by_refill": {},
+   "classes": {
+    "S-fab": 178,
+    "S-k9": 2,
+    "T-fill": 262
+   },
+   "rows": [
+    {
+     "type": "annular_width",
+     "rule": "board setup constraints min annular width",
+     "n": 89,
+     "value": 0.13,
+     "min_actual": 0.0889,
+     "kinds": {
+      "via": 89
+     },
+     "cls": "S-fab"
+    },
+    {
+     "type": "via_diameter",
+     "rule": "board setup constraints min diameter",
+     "n": 89,
+     "value": 0.6,
+     "min_actual": 0.508,
+     "kinds": {
+      "via": 89
+     },
+     "cls": "S-fab"
+    },
+    {
+     "type": "track_dangling",
+     "rule": "Track has unconnected end",
+     "n": 1,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "track": 1
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "starved_thermal",
+     "rule": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2",
+     "n": 1,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pth+zone": 1
+     },
+     "cls": "S-k9"
+    }
+   ],
+   "raw_file_version": "4"
+  },
+  {
+   "suite": "place-v2",
+   "id": "LED_port-status_LED_port-status",
+   "band": "medium",
+   "pads": 153,
+   "frame": {
+    "parts": 21,
+    "same_xy_angle": 21
+   },
+   "stored_counted": 15,
+   "stored_capped": [],
+   "refilled_counted": 23,
+   "refilled_capped": [],
+   "added_by_refill": {
+    "starved_thermal": 8
+   },
+   "classes": {
+    "S-dflt": 15,
+    "S-k9": 8,
+    "T-fill": 0
+   },
+   "rows": [
+    {
+     "type": "copper_edge_clearance",
+     "rule": "board setup constraints edge clearance",
+     "n": 15,
+     "value": 0.5,
+     "min_actual": 0.4542,
+     "kinds": {
+      "segment+track": 15
+     },
+     "cls": "S-dflt"
+    },
+    {
+     "type": "starved_thermal",
+     "rule": "Thermal relief connection to zone incomplete (layer Front; zone min spoke count ",
+     "n": 8,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pad+zone": 8
+     },
+     "cls": "S-k9"
+    }
+   ],
+   "raw_file_version": "4"
+  },
+  {
+   "suite": "place-v2",
+   "id": "NRC2016_z80",
+   "band": "large",
+   "pads": 350,
+   "frame": {
+    "parts": 37,
+    "same_xy_angle": 37
+   },
+   "stored_counted": 422,
+   "stored_capped": [
+    "clearance",
+    "silk_over_copper"
+   ],
+   "refilled_counted": 8,
+   "refilled_capped": [
+    "silk_over_copper"
+   ],
+   "added_by_refill": {
+    "starved_thermal": 3
+   },
+   "classes": {
+    "S-class": 4,
+    "S-k9": 4,
+    "T-fill": 417
+   },
+   "rows": [
+    {
+     "type": "track_width",
+     "rule": "board setup constraints min width",
+     "n": 4,
+     "value": 0.45,
+     "min_actual": 0.4,
+     "kinds": {
+      "track": 4
+     },
+     "cls": "S-class"
+    },
+    {
+     "type": "starved_thermal",
+     "rule": "Thermal relief connection to zone incomplete (layer Bottom; zone min spoke count",
+     "n": 3,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pth+zone": 3
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "track_dangling",
+     "rule": "Track has unconnected end",
+     "n": 1,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "track": 1
+     },
+     "cls": "S-k9"
+    }
+   ],
+   "raw_file_version": "4"
+  },
+  {
+   "suite": "place-v2",
+   "id": "OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "band": "large",
+   "pads": 540,
+   "frame": {
+    "parts": 204,
+    "same_xy_angle": 204
+   },
+   "stored_counted": 489,
+   "stored_capped": [
+    "clearance",
+    "text_height"
+   ],
+   "refilled_counted": 159,
+   "refilled_capped": [
+    "text_height"
+   ],
+   "added_by_refill": {},
+   "classes": {
+    "S-fab": 147,
+    "S-k9": 11,
+    "T-net": 1,
+    "T-fill": 330
+   },
+   "rows": [
+    {
+     "type": "annular_width",
+     "rule": "board setup constraints min annular width",
+     "n": 147,
+     "value": 0.13,
+     "min_actual": 0.127,
+     "kinds": {
+      "via": 147
+     },
+     "cls": "S-fab"
+    },
+    {
+     "type": "track_dangling",
+     "rule": "Track has unconnected end",
+     "n": 9,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "track": 9
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "shorting_items",
+     "rule": "Items shorting two nets (nets  and AGND)",
+     "n": 1,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pad+track": 1
+     },
+     "cls": "T-net"
+    },
+    {
+     "type": "starved_thermal",
+     "rule": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2",
+     "n": 1,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pad+zone": 1
+     },
+     "cls": "S-k9"
+    },
+    {
+     "type": "solder_mask_bridge",
+     "rule": "Front solder mask aperture bridges items with different nets",
+     "n": 1,
+     "value": null,
+     "min_actual": null,
+     "kinds": {
+      "pad+track": 1
+     },
+     "cls": "S-k9"
+    }
+   ],
+   "raw_file_version": "20171130"
+  }
+ ],
+ "class_totals": {
+  "S-class": 34,
+  "S-k9": 188,
+  "T-fill": 1928,
+  "S-fab": 922,
+  "D-own": 15,
+  "S-dflt": 122,
+  "T-net": 3
+ },
+ "note": "rows = the refilled transplant's counted errors; T-fill = stored minus refilled per type; counts of a type at kicad-cli's cap are lower bounds (stored_capped, refilled_capped)"
+}

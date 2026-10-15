@@ -6,7 +6,9 @@ metadata:
 ---
 The builder and Referee always resume their in_progress task first, so a human "put X first" needs the old
 in-progress task moved out of in_progress: `bd update <id> -s deferred` plus a note on when it resumes (not closed:
-its method stayed in the new plan). To run a P2 data task's step 1 ahead of a P0 task (its output picks the P0
+its method stayed in the new plan). Same for MY OWN "X first" rulings and side-line blocks: a bead note or P0
+alone does nothing while another task of that role is in_progress (c20261014-223635: deferred mrxc+h325 for nxfh,
+fpxu for the 0lqp block; reopen them at the PLAN after). To run a P2 data task's step 1 ahead of a P0 task (its output picks the P0
 task's targets), I set P0/P1 for one cycle, told the builder to set the data task back to open at step end, and put
 "reset priorities at the next PLAN" in my handoff. New scorer work the human puts "inside the unreleased release":
 write one step order across both Referee beads (which task id each step is), one shared budget, and close the new
