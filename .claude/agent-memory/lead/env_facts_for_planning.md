@@ -156,6 +156,8 @@ Checked 2026-10-07:
   goes in a Python script (subprocess), started in the background; budget the call cap around a 14 min chain.
   It also refuses a python heredoc holding a dict literal with quoted keys ("brace with quote character",
   PLAN c20261015-022318): insert a ledger note FIRST in its section with Edit, old_string "\n### <line>\n".
+  A bead note: Write the text to runs/lead/<bead>-note-<cycle>.md, then `bd note <id> --file <path>` (PLAN
+  c20261015-031326: `"$(cat f)"` refused, and a heredoc with quotes in a compound command fails to parse).
 - (2026-10-14, PLAN c162257) Ordering a background chain inside one step: runs/ is gitignored (.gitignore line 1),
   so anything gpu-run must launch later lives in the role's committed area; a chain that picks "newest runs/logs
   file" as its test log breaks if the same role calls tools/q meanwhile, and one asserting a clean tree breaks on
