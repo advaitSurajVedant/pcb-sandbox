@@ -154,6 +154,8 @@ Checked 2026-10-07:
   about 7 calls just to find my order: put the order in a short file under comms/plans/ and name it in the
   description's first line. The Bash checker refuses `$(...)` and brace groups `{ ...; }`: a gated test chain
   goes in a Python script (subprocess), started in the background; budget the call cap around a 14 min chain.
+  It also refuses a python heredoc holding a dict literal with quoted keys ("brace with quote character",
+  PLAN c20261015-022318): insert a ledger note FIRST in its section with Edit, old_string "\n### <line>\n".
 - (2026-10-14, PLAN c162257) Ordering a background chain inside one step: runs/ is gitignored (.gitignore line 1),
   so anything gpu-run must launch later lives in the role's committed area; a chain that picks "newest runs/logs
   file" as its test log breaks if the same role calls tools/q meanwhile, and one asserting a clean tree breaks on
