@@ -1,0 +1,455 @@
+"""Per-board rule sets and the designer's own errors (e9; program.md Goal contract "Clean" and "Rule sets", approved
+by the human 2026-10-14; task pcb-mrxc). Generator half: runs once per suite board, at suite-build time.
+
+FAB LIMITS (written once; every value below is in mm)
+  standard  track 0.15, gap 0.15, via drill 0.3 with a 0.6 via pad, annular ring 0.13, copper to board edge 0.3:
+            program.md, Goal contract "Rule sets" (the human's example of a common fab's standard process); the same
+            numbers for 2 and 4 copper layers. Hole to copper and hole to hole 0.25: program.md names none; this is
+            the KiCad board-setup default every suite board already carries.
+  advanced  track 0.10, gap 0.10: JLCPCB's published minimum trace/space for 1-2 layer boards
+            (jlcpcb.com/capabilities/pcb-capabilities; quoted from the Referee's knowledge, not fetched: no network
+            source was added). Used only inside the courtyard of a part whose own pads need it.
+
+RULES (one rule set a board, from the input's project file and pads; no designer copper exists in dev-v2 or
+place-v2: both suites' reference boards are the designers' placed boards without tracks)
+  board     design_settings.rules: min_track_width, min_clearance, min_via_diameter, min_through_hole_diameter,
+            min_via_annular_width, min_copper_edge_clearance, min_hole_clearance, min_hole_to_hole =
+            max(standard, the board's own value): "fab standard" or "board's own stricter rule".
+  classes   the designer's net classes, names and net patterns unchanged; per class track_width >= board min track,
+            clearance >= board min clearance, via_drill >= min drill, via_diameter >= max(min via pad,
+            drill + 2 x annular ring), rounded up to 0.01. Power and ground keep their wider widths.
+  width     .kicad_dru: every net whose effective class width (eval.widths.classes_of order, as KiCad 9.0.8 reads
+            the project file) is above the board's min track gets track_width min = that width, one rule per width
+            naming its nets (A.NetName), not its class: a class name can differ from the class that gives the width
+            when Default outranks it. KiCad 9.0.8 checks no class width by itself (verified,
+            runs/referee/pcb-mrxc/exp.py). A net is routed at its class width.
+  parts     .kicad_dru, after the width rules (a later rule wins in KiCad 9.0.8, verified): for a footprint whose
+            copper pads (one with a net, the other of another net or netless, on a shared copper layer) are closer
+            than their class clearance, a clearance rule at its smallest pad gap, never below the advanced gap
+            ("fine pitch"); for a footprint where a track of its net's class width, entering a pad along the pad's
+            long side, would come closer than that clearance to a neighbouring pad, a track_width rule (the neck)
+            at the board's min track, or at the pad's narrow side (never below the advanced track) when the pad is
+            narrower. Condition: intersectsCourtyard(ref). A footprint without a courtyard (listed under
+            "no_courtyard" when it needs a neck): the clearance rule by memberOfFootprint(ref) or both items on the
+            part's tight nets, the neck by the nets that need it (along their whole wires).
+  gap       pad shapes as polygons (circle and oval 16 points, others their rectangle), rotated by the pad's angle;
+            the gap is the smallest distance between the two outlines, negative when they overlap.
+  designer  the reference board, checked once with the rule set by eval.drc.run with metrics.POLICY: every
+            error-level or excluded violation except metrics.ENV_TYPES, as {type, items (uuids), severity, desc};
+            unconnected items are not listed. eval.metrics leaves out a routed board's error whose type and item
+            uuid set equal one of these.
+
+    uv run python -m eval.rulesets build <dev-v2|place-v2> <out_dir>   rule sets + designer lists, one JSON line
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import math
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from eval import drc, geom, sexpr, widths
+
+ROOT = Path(__file__).resolve().parent.parent
+STD = {"min_track_width": 0.15, "min_clearance": 0.15, "min_via_diameter": 0.6, "min_through_hole_diameter": 0.3,
+       "min_via_annular_width": 0.13, "min_copper_edge_clearance": 0.3, "min_hole_clearance": 0.25,
+       "min_hole_to_hole": 0.25}
+ADV_TRACK, ADV_GAP = 0.10, 0.10
+EPS = 1e-4
+PRO, DRU, REC, DES = "input.kicad_pro", "input.kicad_dru", "input.rules.json", "input.designer.json"
+COPPER_TYPES = ("smd", "thru_hole", "connect")
+BANDS = ((120, "small"), (250, "medium"), (10 ** 9, "large"))
+
+
+def band(pads: int) -> str:
+    return next(name for top, name in BANDS if pads <= top)
+
+
+def floor3(v: float) -> float:
+    return math.floor(v * 1000 + 1e-6) / 1000
+
+
+def ceil2(v: float) -> float:
+    return math.ceil(v * 100 - 1e-6) / 100
+
+
+def mm(v: float) -> str:
+    return f"{v:.4f}".rstrip("0").rstrip(".") + "mm"
+
+
+# ---------------------------------------------------------------- pads
+
+
+class P:
+    __slots__ = ("ref", "fp_uuid", "number", "net", "poly", "cx", "cy", "r", "minor", "cu")
+
+    def __init__(self, **kw):
+        for k, v in kw.items():
+            setattr(self, k, v)
+
+
+def _outline(shape, w, h, cx, cy, ang):
+    a = math.radians(ang)
+    c, s = math.cos(a), math.sin(a)
+    if shape == "circle":
+        pts = [(w / 2 * math.cos(2 * math.pi * i / 16), w / 2 * math.sin(2 * math.pi * i / 16)) for i in range(16)]
+    elif shape == "oval":
+        r = min(w, h) / 2
+        if w >= h:  # two half circles: left one from 90 to 270 degrees, right one from -90 to 90
+            arcs = (((-(w / 2 - r), 0.0), math.pi / 2), ((w / 2 - r, 0.0), -math.pi / 2))
+        else:  # top one (y < 0) from 180 to 360, bottom one from 0 to 180
+            arcs = (((0.0, -(h / 2 - r)), math.pi), ((0.0, h / 2 - r), 0.0))
+        pts = [(ox + r * math.cos(t0 + math.pi * i / 8), oy + r * math.sin(t0 + math.pi * i / 8))
+               for (ox, oy), t0 in arcs for i in range(9)]
+    else:
+        pts = [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]
+    return [(cx + c * x + s * y, cy - s * x + c * y) for x, y in pts]
+
+
+def _seg_dist(p, a, b):
+    ax, ay = a
+    bx, by = b
+    dx, dy = bx - ax, by - ay
+    L = dx * dx + dy * dy
+    t = 0.0 if L == 0 else max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - ay) * dy) / L))
+    return math.hypot(p[0] - ax - t * dx, p[1] - ay - t * dy)
+
+
+def _inside(p, poly):
+    x, y = p
+    n, ins = len(poly), False
+    for i in range(n):
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % n]
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            ins = not ins
+    return ins
+
+
+def gap(a: P, b: P) -> float:
+    if any(_inside(q, b.poly) for q in a.poly) or any(_inside(q, a.poly) for q in b.poly):
+        return -1.0
+    na, nb = len(a.poly), len(b.poly)
+    d = min(_seg_dist(q, b.poly[i], b.poly[(i + 1) % nb]) for q in a.poly for i in range(nb))
+    return min(d, min(_seg_dist(q, a.poly[i], a.poly[(i + 1) % na]) for q in b.poly for i in range(na)))
+
+
+def _cu_set(layers, n_inner: int) -> frozenset:
+    allcu = {"F.Cu", "B.Cu"} | {f"In{i}.Cu" for i in range(1, n_inner + 1)}
+    out = set()
+    for s in layers:
+        if s in ("*.Cu", "F&B.Cu"):
+            out |= allcu if s == "*.Cu" else {"F.Cu", "B.Cu"}
+        elif s.endswith(".Cu"):
+            out.add(s)
+    return frozenset(out)
+
+
+def copper_layers(tree) -> int:
+    lay = sexpr.find(tree, "layers")
+    return sum(1 for L in lay[1:] if isinstance(L, list) and len(L) > 1 and str(L[1]).endswith(".Cu"))
+
+
+def read_pads(tree):
+    """(pads with copper, footprints {ref: {uuid, courtyard}}, pads without uuid)."""
+    nm = geom.netmap(tree)
+    n_inner = max(0, copper_layers(tree) - 2)
+    pads, fps, no_uuid = [], {}, 0
+    for fp in sexpr.children(tree, "footprint"):
+        at = sexpr.find(fp, "at")
+        fx, fy = float(at[1]), float(at[2])
+        fa = float(at[3]) if len(at) > 3 and not isinstance(at[3], list) else 0.0
+        ref = geom.ref_of(fp)
+        crt = any(sexpr.head(g) in ("fp_line", "fp_rect", "fp_poly", "fp_circle", "fp_arc")
+                  and str((sexpr.find(g, "layer") or [None, ""])[1]) in ("F.CrtYd", "B.CrtYd") for g in fp)
+        fps.setdefault(ref, {"uuid": geom.uuid_of(fp), "courtyard": crt, "count": 0})
+        fps[ref]["count"] += 1
+        for p in sexpr.children(fp, "pad"):
+            if len(p) < 4 or str(p[2]) not in COPPER_TYPES:
+                continue
+            if geom.uuid_of(p) is None:
+                no_uuid += 1
+            pat = sexpr.find(p, "at")
+            px, py = float(pat[1]), float(pat[2])
+            pa = float(pat[3]) if len(pat) > 3 and not isinstance(pat[3], list) else 0.0
+            size = sexpr.find(p, "size")
+            if size is None:
+                continue
+            w, h = float(size[1]), float(size[2])
+            lay = sexpr.find(p, "layers")
+            cu = _cu_set([str(a) for a in lay[1:]] if lay is not None else [], n_inner)
+            if not cu or w <= 0 or h <= 0:
+                continue
+            x, y = geom.transform(fx, fy, fa, px, py)
+            drill = sexpr.find(p, "drill")
+            off = sexpr.find(drill, "offset") if drill is not None else None
+            if off is not None and len(off) > 2:
+                x, y = geom.transform(x, y, pa, float(off[1]), float(off[2]))
+            pads.append(P(ref=ref, fp_uuid=fps[ref]["uuid"], number=str(p[1]), net=geom.net_of(p, nm),
+                          poly=_outline(str(p[3]), w, h, x, y, pa), cx=x, cy=y, r=math.hypot(w, h) / 2,
+                          minor=min(w, h), cu=cu))
+    return pads, fps, no_uuid
+
+
+# ---------------------------------------------------------------- rule values
+
+
+def _num(v):
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def board_rules(pro: dict) -> dict:
+    rules = pro["board"]["design_settings"]["rules"]
+    out = {}
+    for k, std in STD.items():
+        own = _num(rules.get(k)) or 0.0
+        if own > std + EPS:
+            out[k] = {"value": round(own, 4), "own": own, "reason": "board's own stricter rule"}
+        else:
+            out[k] = {"value": std, "own": own, "reason": "fab standard"}
+    return out
+
+
+def class_values(c: dict, br: dict) -> dict:
+    W0, C0 = br["min_track_width"]["value"], br["min_clearance"]["value"]
+    D0, V0, A0 = (br["min_through_hole_diameter"]["value"], br["min_via_diameter"]["value"],
+                  br["min_via_annular_width"]["value"])
+    out = {}
+    for key, floor, what in (("track_width", W0, "board min track"), ("clearance", C0, "board min clearance"),
+                             ("via_drill", D0, "min drill")):
+        own = _num(c.get(key))
+        if own is None or own < floor - EPS:
+            out[key] = {"value": floor, "own": own, "reason": f"raised to the {what}"}
+        else:
+            out[key] = {"value": round(own, 4), "own": own, "reason": "designer's class"}
+    drill = out["via_drill"]["value"]
+    need = ceil2(max(V0, drill + 2 * A0))
+    own = _num(c.get("via_diameter"))
+    if own is None or own < need - EPS:
+        out["via_diameter"] = {"value": need, "own": own, "reason": "raised to max(min via pad, drill + 2 x ring)"}
+    else:
+        out["via_diameter"] = {"value": round(own, 4), "own": own, "reason": "designer's class"}
+    return out
+
+
+def _class_param(pro: dict, net: str, key: str) -> float | None:
+    for c in widths.classes_of(pro, net or "\0no-net"):
+        v = _num(c.get(key))
+        if v is not None:
+            return v
+    return None
+
+
+def make(input_pcb, input_pro) -> tuple[dict, str, dict]:
+    """(rule-set project dict, .kicad_dru text, record with every value and its reason)."""
+    tree = sexpr.parse(Path(input_pcb).read_text())
+    pro = json.loads(Path(input_pro).read_text())
+    out = copy.deepcopy(pro)
+    br = board_rules(pro)
+    rules = out["board"]["design_settings"]["rules"]
+    for k, v in br.items():
+        rules[k] = v["value"]
+    classes = []
+    for c in out.get("net_settings", {}).get("classes", []):
+        if not isinstance(c, dict):
+            continue
+        cv = class_values(c, br)
+        for k, v in cv.items():
+            c[k] = v["value"]
+        classes.append({"name": c.get("name"), **cv})
+    W0 = br["min_track_width"]["value"]
+    dru = ["(version 1)", "# e9 rule set (eval/rulesets.py): class widths, then part exceptions (a later rule wins)"]
+    width_rules, skipped = [], []
+    groups: dict[float, list] = {}
+    for net in sorted(set(geom.netmap(tree).values())):
+        if not net:
+            continue
+        w = _class_param(out, net, "track_width") or W0
+        if w > W0 + EPS:
+            if "'" in net or '"' in net:
+                skipped.append({"net": net, "why": "quote in the net name"})
+                continue
+            groups.setdefault(round(w, 4), []).append(net)
+    for w, nets in sorted(groups.items()):
+        frm = sorted({next((str(c.get("name")) for c in widths.classes_of(out, n)
+                            if _num(c.get("track_width")) is not None), "?") for n in nets})
+        cond = " || ".join(f"A.NetName == '{n}'" for n in nets)
+        dru.append(f"(rule \"e9 width {mm(w)} ({', '.join(frm)})\" (condition \"{cond}\") "
+                   f"(constraint track_width (min {mm(w)})))")
+        width_rules.append({"min": w, "classes": frm, "nets": len(nets)})
+    pads, fps, no_uuid = read_pads(tree)
+    by_fp: dict[str, list] = {}
+    for p in pads:
+        by_fp.setdefault(p.ref, []).append(p)
+    cache_c, cache_w = {}, {}
+
+    def cl(net):
+        if net not in cache_c:
+            cache_c[net] = _class_param(out, net, "clearance") or br["min_clearance"]["value"]
+        return cache_c[net]
+
+    def wd(net):
+        if net not in cache_w:
+            cache_w[net] = _class_param(out, net, "track_width") or W0
+        return cache_w[net]
+
+    parts, no_crt = [], []
+    for ref, ps in sorted(by_fp.items()):
+        if ref in ("", "?", "REF**") or fps[ref]["count"] > 1 or "'" in ref or '"' in ref:
+            continue
+        pairs = []
+        for i in range(len(ps)):
+            for j in range(i + 1, len(ps)):
+                a, b = ps[i], ps[j]
+                if not (a.cu & b.cu) or (a.net == b.net) or (not a.net and not b.net):
+                    continue
+                if math.hypot(a.cx - b.cx, a.cy - b.cy) - a.r - b.r > 1.5:
+                    continue
+                pairs.append((a, b, gap(a, b), max(cl(a.net), cl(b.net))))
+        if not pairs:
+            continue
+        tight = [(a, b, g) for a, b, g, c in pairs if g < c - EPS]
+        c_fp = None
+        if tight:
+            c_fp = max(ADV_GAP, floor3(max(min(t[2] for t in tight), 0.0)))
+        neck, neck_nets = None, set()
+        for a, b, g, c in pairs:
+            c_eff = min(c, c_fp) if c_fp is not None else c
+            for p, q in ((a, b), (b, a)):
+                if not p.net:
+                    continue
+                o = max(0.0, (wd(p.net) - p.minor) / 2)
+                if o > 0 and g - o < c_eff - EPS:
+                    v = W0 if p.minor >= W0 - EPS else max(ADV_TRACK, floor3(p.minor))
+                    neck = v if neck is None else min(neck, v)
+                    neck_nets.add(p.net)
+        if c_fp is None and neck is None:
+            continue
+        crt = fps[ref]["courtyard"]
+        rec = {"ref": ref, "uuid": fps[ref]["uuid"], "courtyard": crt, "min_pad_gap": round(min(t[2] for t in pairs), 4)}
+        clear_nets = sorted({p.net for a, b, _g in tight for p in (a, b) if p.net})
+        if any("'" in n or '"' in n for n in clear_nets) or any("'" in n or '"' in n for n in neck_nets):
+            skipped.append({"part": ref, "why": "quote in a net name"})
+            continue
+        if c_fp is not None:
+            if crt:
+                cond = f"A.intersectsCourtyard('{ref}') || B.intersectsCourtyard('{ref}')"
+            else:  # no courtyard: the part's pads, and tracks of the part's tight nets against each other
+                ina = " || ".join(f"A.NetName == '{n}'" for n in clear_nets)
+                cond = f"A.memberOfFootprint('{ref}') || (({ina}) && ({ina.replace('A.', 'B.')}))"
+                rec["clearance_nets"] = clear_nets
+            dru.append(f"(rule \"e9 fine pitch {ref}\" (condition \"{cond}\") (constraint clearance (min {mm(c_fp)})))")
+            rec["clearance"] = c_fp
+            low = min(t[2] for t in tight)
+            rec["clearance_reason"] = (("fine pitch: pad gap below the standard gap, fab advanced limit"
+                                        if c_fp < STD["min_clearance"] - EPS else
+                                        "fine pitch: pad gap below the class clearance")
+                                       + ("; pads closer than the advanced gap stay the designer's errors"
+                                          if low < ADV_GAP - EPS else ""))
+        if neck is not None:
+            if crt:
+                cond = f"A.intersectsCourtyard('{ref}')"
+            else:  # no courtyard: the nets that need the neck, along their whole wires
+                cond = " || ".join(f"A.NetName == '{n}'" for n in sorted(neck_nets))
+                rec["neck_nets"] = sorted(neck_nets)
+                no_crt.append(ref)
+            dru.append(f"(rule \"e9 neck {ref}\" (condition \"{cond}\") (constraint track_width (min {mm(neck)})))")
+            rec["neck"] = neck
+            rec["neck_reason"] = ("neck: class width does not fit between the pads"
+                                  + ("" if neck >= W0 - EPS else "; pad narrower than the min track")
+                                  + ("" if crt else "; no courtyard, so by net"))
+        parts.append(rec)
+    n_pads = sum(1 for _ in pads)
+    record = {"layers": copper_layers(tree), "pads": n_pads, "band": band(n_pads), "board_rules": br,
+              "classes": classes, "class_width_rules": width_rules, "parts": parts, "no_courtyard": no_crt,
+              "skipped": skipped, "pads_without_uuid": no_uuid}
+    return out, "\n".join(dru) + "\n", record
+
+
+# ---------------------------------------------------------------- designer list
+
+
+def designer_list(reference_pcb, rules_dir) -> dict:
+    from eval import metrics  # late: metrics imports this module's readers in e9
+
+    r = drc.run(reference_pcb, rules_from=Path(rules_dir) / "input.kicad_pcb", severity_overrides=metrics.POLICY,
+                return_report=True)
+    errs = []
+    for v in r["report"].get("violations") or []:
+        if v.get("type") in metrics.ENV_TYPES:
+            continue
+        if v.get("severity") in ("error", "exclusion") or v.get("excluded"):
+            errs.append({"type": v.get("type"), "severity": v.get("severity"),
+                         "items": sorted(it.get("uuid") or "" for it in v.get("items") or []),
+                         "desc": [it.get("description", "")[:80] for it in v.get("items") or []]})
+    errs.sort(key=lambda e: (e["type"], e["items"]))
+    by = {}
+    for e in errs:
+        by[e["type"]] = by.get(e["type"], 0) + 1
+    # a type counts as capped only if it holds counted errors (warning-only types never reach T3)
+    capped = sorted(t for t, sev in r["by_type"].items()
+                    if t in by and sum(sev.values()) >= metrics.VIOLATION_CAP)
+    return {"kicad_version": r["kicad_version"], "errors": errs, "by_type": by, "capped_types": capped,
+            "reference_sha256": r["board_sha256"], "rules_files": {k: v["sha256"] for k, v in r["rules_files"].items()}}
+
+
+# ---------------------------------------------------------------- suites
+
+
+def suite_cases(suite: str) -> list[tuple[str, Path, Path]]:
+    """(id, input.kicad_pcb, reference.kicad_pcb) of every board, hash-checked."""
+    from eval.suites import build
+
+    if suite == "dev-v2":
+        return [(c["id"], Path(c["input"]), Path(c["input"]).parent / "reference.kicad_pcb")
+                for c in build.materialize("dev-v2")]
+    if suite == "place-v2":
+        man = json.loads((ROOT / "eval/suites/place-v2.json").read_text())
+        root = ROOT / man.get("boards_root", "data/boards/placement")
+        out = []
+        for b in man["boards"]:
+            d = root / b["id"]
+            for f in ("input.kicad_pcb", "input.kicad_pro", "reference.kicad_pcb"):
+                if build.sha256(d / f) != b["sha256"][f]:
+                    raise RuntimeError(f"{b['id']}/{f}: not the place-v2 sha256")
+            out.append((b["id"], d / "input.kicad_pcb", d / "reference.kicad_pcb"))
+        return out
+    raise ValueError(f"no rule sets for suite {suite}")
+
+
+def build_one(bid, inp, ref, out_dir):
+    d = Path(out_dir) / bid
+    d.mkdir(parents=True, exist_ok=True)
+    pro, dru, rec = make(inp, inp.with_suffix(".kicad_pro"))
+    (d / PRO).write_text(json.dumps(pro, indent=2) + "\n")
+    (d / DRU).write_text(dru)
+    des = designer_list(ref, d)
+    rec = {"id": bid, **rec, "designer_by_type": des["by_type"], "designer_capped": des["capped_types"]}
+    (d / REC).write_text(json.dumps(rec, indent=1) + "\n")
+    (d / DES).write_text(json.dumps(des, indent=1) + "\n")
+    return rec
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["build"])
+    ap.add_argument("suite")
+    ap.add_argument("out_dir")
+    ap.add_argument("--jobs", type=int, default=4)
+    a = ap.parse_args(argv)
+    cases = suite_cases(a.suite)
+    with ThreadPoolExecutor(a.jobs) as ex:
+        recs = list(ex.map(lambda c: build_one(*c, a.out_dir), cases))
+    print(json.dumps({"suite": a.suite, "boards": len(recs),
+                      "with_designer_errors": sum(1 for r in recs if r["designer_by_type"]),
+                      "parts_with_exceptions": sum(len(r["parts"]) for r in recs),
+                      "no_courtyard": sum(len(r["no_courtyard"]) for r in recs),
+                      "pads_without_uuid": sum(r["pads_without_uuid"] for r in recs)}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

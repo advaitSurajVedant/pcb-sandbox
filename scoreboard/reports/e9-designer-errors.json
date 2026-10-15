@@ -1,0 +1,261 @@
+{
+ "source": "runs/referee/pcb-mrxc/rs/<suite>/<id>/input.designer.json",
+ "rules": "eval/rulesets.py",
+ "dev-v2": {
+  "boards": 56,
+  "bands": {
+   "medium": 13,
+   "large": 17,
+   "small": 26
+  },
+  "boards_with_designer_errors": 31,
+  "boards_by_type": {
+   "annular_width": 3,
+   "courtyards_overlap": 22,
+   "drill_out_of_range": 3,
+   "malformed_courtyard": 5,
+   "solder_mask_bridge": 14
+  },
+  "errors_by_type": {
+   "annular_width": 492,
+   "courtyards_overlap": 117,
+   "drill_out_of_range": 172,
+   "malformed_courtyard": 55,
+   "solder_mask_bridge": 862
+  },
+  "per_board": {
+   "pcbench__4_digit_hex_display_4_digit_display": {},
+   "pcbench__74Logic_SA_ADC_SA-ADC": {
+    "solder_mask_bridge": 96
+   },
+   "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog": {
+    "solder_mask_bridge": 3
+   },
+   "pcbench__Aleste-520EX_aleste": {
+    "courtyards_overlap": 20
+   },
+   "pcbench__AmpOne_dev-AmpOne": {},
+   "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver": {
+    "malformed_courtyard": 16
+   },
+   "pcbench__ESPLux_Board": {
+    "malformed_courtyard": 2
+   },
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4": {
+    "annular_width": 199,
+    "drill_out_of_range": 3,
+    "malformed_courtyard": 3,
+    "solder_mask_bridge": 24
+   },
+   "pcbench__NRC2016_usb_sio": {
+    "courtyards_overlap": 7
+   },
+   "pcbench__Neptune-Hardware_DataAcquisitionBoard": {},
+   "pcbench__NiMH-Charger_NiMH_Charger": {
+    "courtyards_overlap": 2
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {},
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "annular_width": 163,
+    "courtyards_overlap": 7,
+    "drill_out_of_range": 163,
+    "solder_mask_bridge": 2
+   },
+   "pcbench__PCB_serie_led_strip": {},
+   "pcbench__RASPMINI_RASPmini": {
+    "courtyards_overlap": 3,
+    "malformed_courtyard": 32
+   },
+   "pcbench__SynthDrumTrigger_Synth_Drum_Trigger": {},
+   "pcbench__ThinkerShield_ThinkerShield": {},
+   "pcbench__Thremal-Printer_thermal_printer": {},
+   "pcbench__USBtin_USBtin": {
+    "solder_mask_bridge": 4
+   },
+   "pcbench__badge2016_Badge_init": {
+    "solder_mask_bridge": 199
+   },
+   "pcbench__beast-phat_beast-phat": {},
+   "pcbench__bypass_crossmix_bypass_crossmix": {
+    "courtyards_overlap": 3
+   },
+   "pcbench__cat-trainer_teensy_base_pcb": {},
+   "pcbench__cobwebb-junction-box_CobwebbJunctionBox": {},
+   "pcbench__deskbot_breakout": {},
+   "pcbench__esp-leipa_esp-12": {
+    "malformed_courtyard": 2
+   },
+   "pcbench__f.60_keyboard": {},
+   "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc": {},
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "courtyards_overlap": 1,
+    "solder_mask_bridge": 199
+   },
+   "pcbench__kitspace_120-channel-test-board": {},
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "courtyards_overlap": 2
+   },
+   "pcbench__kitspace_Control_20Board": {
+    "courtyards_overlap": 4,
+    "solder_mask_bridge": 4
+   },
+   "pcbench__kitspace_PIS": {
+    "courtyards_overlap": 9,
+    "solder_mask_bridge": 75
+   },
+   "pcbench__kitspace_PSLab": {
+    "courtyards_overlap": 8
+   },
+   "pcbench__kitspace_RPi_shield": {
+    "courtyards_overlap": 5
+   },
+   "pcbench__kitspace_dropbot-front-panel": {
+    "annular_width": 130,
+    "courtyards_overlap": 2,
+    "solder_mask_bridge": 22
+   },
+   "pcbench__kitspace_flypi": {},
+   "pcbench__kitspace_led_driver": {},
+   "pcbench__kitspace_ss_relay": {},
+   "pcbench__kitspace_trans_switch_volt_amp": {},
+   "pcbench__kitspace_tt_nano_HAT_b1": {
+    "courtyards_overlap": 12
+   },
+   "pcbench__makerspace-emonth_load_box": {
+    "courtyards_overlap": 2,
+    "solder_mask_bridge": 61
+   },
+   "pcbench__mearm-base-pcb_ServoPCB": {},
+   "pcbench__mechkeys_isp": {
+    "courtyards_overlap": 1,
+    "drill_out_of_range": 6
+   },
+   "pcbench__mechkeys_lfk78-jtag": {},
+   "pcbench__mini-whip_mini-whip": {},
+   "pcbench__mppt-2420-hc_mppt-2420-hc": {
+    "courtyards_overlap": 8
+   },
+   "pcbench__nRF24breakoutBoard_nRF24-breakout": {
+    "courtyards_overlap": 1
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "courtyards_overlap": 4
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "courtyards_overlap": 3,
+    "solder_mask_bridge": 33
+   },
+   "pcbench__prog-cc-100mA_prog-cc-100mA": {},
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "courtyards_overlap": 3,
+    "solder_mask_bridge": 44
+   },
+   "pcbench__rotorcontrol_nanomount": {},
+   "pcbench__srambo_1_srambo_1": {
+    "solder_mask_bridge": 96
+   },
+   "pcbench__tiny-8088_Computer": {},
+   "pcbench__wavegen_waveform-generator": {
+    "courtyards_overlap": 10
+   }
+  },
+  "capped": {
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4": [
+    "annular_width"
+   ],
+   "pcbench__badge2016_Badge_init": [
+    "solder_mask_bridge"
+   ],
+   "pcbench__karabas-nano_karabas-nano-revB": [
+    "solder_mask_bridge"
+   ]
+  }
+ },
+ "place-v2": {
+  "boards": 35,
+  "bands": {
+   "small": 12,
+   "medium": 18,
+   "large": 5
+  },
+  "boards_with_designer_errors": 17,
+  "boards_by_type": {
+   "courtyards_overlap": 17
+  },
+  "errors_by_type": {
+   "courtyards_overlap": 112
+  },
+  "per_board": {
+   "DasBlinkinput_Das_Blinkinput": {},
+   "ESP07-Breakout_ESP07-Breakout": {},
+   "FlashProgrammer_flash_programmer": {
+    "courtyards_overlap": 5
+   },
+   "LED_port-status_LED_port-status": {},
+   "LiPoSensor_lipo_sensor": {
+    "courtyards_overlap": 1
+   },
+   "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M": {
+    "courtyards_overlap": 8
+   },
+   "NRC2016_z80": {
+    "courtyards_overlap": 15
+   },
+   "NavigationThing_NavigationThing": {
+    "courtyards_overlap": 1
+   },
+   "NiMH-Charger_NiMH_Charger": {
+    "courtyards_overlap": 2
+   },
+   "OpenHardwareExG_Shield_OpenHardwareExG_Shield": {},
+   "PCB_small_halogen_replacement": {
+    "courtyards_overlap": 8
+   },
+   "Photodiode_dethead": {},
+   "Prototyping_Workshop_Prototyping_PCB": {
+    "courtyards_overlap": 3
+   },
+   "S4A-Mini-board_s4a-mini-board": {
+    "courtyards_overlap": 4
+   },
+   "TMC261-stepstick_TMC261-stepstick-v1.1": {},
+   "ThinkerShield_ThinkerShield": {},
+   "VariableGainAmplifier_AnalogFrontEnd": {
+    "courtyards_overlap": 1
+   },
+   "WeatherSpot_Weather_station_unit": {
+    "courtyards_overlap": 1
+   },
+   "avr_frs_shield_avr_frs": {
+    "courtyards_overlap": 8
+   },
+   "bee-light-measurement-matrix_bee-light-measurement-matrix": {},
+   "bobc_matrix_clock": {},
+   "bypass_crossmix_bypass_crossmix": {
+    "courtyards_overlap": 3
+   },
+   "clock_cb2": {},
+   "fan_controller_fan_controller": {},
+   "filament_extruder_extruder": {},
+   "iCE40-IO_ICE40-IO_Rev_A": {},
+   "kitspace_120-channel-test-board": {},
+   "kitspace_Driverino-Shield": {},
+   "kitspace_Potentiometer_mount_16LED": {},
+   "kitspace_USB-C-Screen-Adapter-LDR6023SS": {
+    "courtyards_overlap": 24
+   },
+   "newer-motor-controllers_stm32f407riser": {
+    "courtyards_overlap": 2
+   },
+   "phone_rtty_interface_phone_rtty_rev_b": {
+    "courtyards_overlap": 18
+   },
+   "rgb-strip-controller__autosave-rgb-strip": {},
+   "shutter_Shutter_V4": {},
+   "wavegen_wavegen-alt": {
+    "courtyards_overlap": 8
+   }
+  },
+  "capped": {}
+ }
+}

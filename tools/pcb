@@ -32,12 +32,14 @@ case "$(head -c 8192 "$0" 2> /dev/null | tr -dc '\r' | head -c 1)" in ?*) _t="${
 #                       restarts cycles that stopped on their own (crash, reboot); pcb heal off|on
 #   pcb torch [status]  PyTorch for the agents' GPU jobs: pcb torch start downloads it in the background (the cycles go
 #                       on) and it's added to the project between two cycles; pcb torch cancel
+#   pcb approach        the clean-boards plan you approved on 2026-10-14: it goes into program.md before the next
+#                       cycle, with its first tasks and a message to the lead; pcb approach apply puts it in now
 #
 # A cycle: lead plans, builder works, referee checks, lead reviews (tools/cycle.py). Every step is committed;
 # anything a role wasn't allowed to touch is undone. After a cycle with problems the supervisor role diagnoses
 # and fixes what it may, then continues, retries a step or pauses. logbook/ records every step, commit and failure.
 # A cycle that shows no sign of life for 30 minutes (PCB_STALL_MIN) is stopped and the next one starts; three in a
-# row pause the run.
+# row pause the run. When the lead waits for your answer and has nothing else to do, the cycles pause until you answer.
 # Full documentation: START_HERE.md (written into the repo; §2.1 and §7.0 describe this file).
 # Options: REPO=<path> (default ~/pcb-sandbox), DL=<folder with the two reference docs> (default: this file's
 # folder, then ~/Downloads), ASSUME_YES=1. Logs: ~/pcb-setup.log, <repo>/runs/logs/pcb-run.log, <repo>/logbook/.
@@ -45,7 +47,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="7.13"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="7.14"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -2914,6 +2916,7 @@ cmd_loop() {   # runs inside the tmux session that pcb start creates
     while busy && [[ ! -f STOP ]]; do setstate "another run is active (the systemd timer?); checking again in 5 min"; nap 300; done
     [[ -f STOP ]] && continue
     wait_lock                       # a chat or inbox session that is open finishes first
+    approach_apply                  # the clean-boards plan you approved, once (pcb approach)
     apply_decisions
     torch_apply                     # PyTorch, once it's downloaded and checked (pcb torch)
     stash_leftovers "before cycle $((done_n + 1))" || { drop_lock; setstate "paused: couldn't set aside uncommitted changes (git stash failed)"; break; }
@@ -2926,7 +2929,7 @@ cmd_loop() {   # runs inside the tmux session that pcb start creates
     drop_lock
     done_n=$((done_n + 1))
     case "$rc" in
-      0) crashes=0; stalls=0 ;;
+      0) crashes=0; stalls=0; owner_wait ;;   # no empty cycles while the lead waits for you
       3) crashes=0; stalls=0; setstate "plan usage limit still on after waiting; trying again in 60 min"; nap 3600 ;;
       4) setstate "paused by the supervisor: $(last_supervisor)"; event paused by supervisor reason "$(last_supervisor)"; break ;;
       124)
@@ -3368,6 +3371,170 @@ cmd_github() {   # pcb github [setup <owner/repo> | push | off | on]
   esac
 }
 
+# ------------------------------------------------------------------ the clean-boards plan (approved 2026-10-14)
+# Your new plan goes into the repository once, between two cycles: program.md's goal, milestone, method direction and
+# plateau rules (the old program.md is kept in docs/), its background in docs/PCB_CLEAN_BOARDS_PLAN.md, the first two
+# tasks (label clean-boards) and a message to the lead. pcb approach shows it, or applies it now while no cycle runs.
+APPROACH_ID="2026-10-14"
+APPROACH_MARK="(the clean-boards plan"
+approach_done() { [[ -f "$STATE/approach-$APPROACH_ID.done" ]]; }
+approach_py() {   # approach_py <plan file> <repo> <out dir>: patches program.md, writes the doc; tasks and message to <out>
+  python3 - "$@" <<'PY'
+import os, re, sys
+plan, root, out = sys.argv[1], sys.argv[2], sys.argv[3]
+parts, cur = [], None
+for line in open(plan, encoding="utf-8").read().split("\n"):
+    if line.startswith("@@@ "):
+        cur = [line[4:].strip(), []]
+        parts.append(cur)
+    elif cur is not None:
+        cur[1].append(line)
+parts = [(h, "\n".join(b).strip("\n")) for h, b in parts]
+prog_p = os.path.join(root, "program.md")
+prog = open(prog_p, encoding="utf-8").read()
+mark = "(the clean-boards plan"
+changed = []
+if mark not in prog:
+    keep = os.path.join(root, "docs", "program-before-2026-10-14.md")
+    os.makedirs(os.path.dirname(keep), exist_ok=True)
+    if not os.path.exists(keep):
+        open(keep, "w", encoding="utf-8").write(
+            "# program.md as it was before the clean-boards plan (2026-10-14)\n\nKept for reference; program.md is the one "
+            "that counts.\n\n" + prog)
+    def span(t, name):
+        m = re.search(r"^#{1,4}\s*" + re.escape(name) + r".*\n", t, re.M | re.I)
+        if not m:
+            return None
+        n = re.search(r"^#{1,6}\s", t[m.end():], re.M)
+        return m.start(), (m.end() + n.start() if n else len(t))
+    for h, body in parts:
+        if not h.startswith("program: "):
+            continue
+        name = h[len("program: "):]
+        sp = span(prog, name)
+        if name.startswith("Approved by you ("):
+            if sp:
+                continue
+            prev = span(prog, "Approved by you")
+            at = prev[1] if prev else len(prog)
+            head, tail = prog[:at].rstrip("\n"), prog[at:].lstrip("\n")
+            prog = head + "\n\n" + body + "\n" + ("\n" + tail if tail else "")
+        elif sp:
+            rest = prog[sp[1]:].lstrip("\n")
+            prog = prog[:sp[0]] + body + "\n" + ("\n" + rest if rest else "")
+        else:
+            prog = prog.rstrip("\n") + "\n\n" + body + "\n"
+        changed.append(name)
+    open(prog_p + ".new", "w", encoding="utf-8").write(prog)
+    os.replace(prog_p + ".new", prog_p)
+n = 0
+for h, body in parts:
+    if h.startswith("doc: "):
+        p = os.path.join(root, h[5:].strip())
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        if not os.path.exists(p):
+            open(p, "w", encoding="utf-8").write(body + "\n")
+            changed.append(h[5:].strip())
+    elif h == "message":
+        open(os.path.join(out, "message.txt"), "w", encoding="utf-8").write(" ".join(body.split()))
+    elif h.startswith("task: "):
+        role, prio, title = h[6:].split(" ", 2)
+        n += 1
+        for k, v in (("role", role), ("prio", prio), ("title", title), ("desc", body)):
+            open(os.path.join(out, f"task-{n}.{k}"), "w", encoding="utf-8").write(v + ("\n" if k == "desc" else ""))
+print(", ".join(changed))
+PY
+}
+seed_tasks_clean() {   # seed_tasks_clean <dir from approach_py>: the plan's first tasks, once per repository
+  [[ -d "$ROOT/.beads" ]] || return 0
+  local n ids=() id f
+  n="$(cd "$ROOT" && bd list --all -l clean-boards -n 1 --json 2> /dev/null | jq 'length' 2> /dev/null)"
+  [[ "${n:-0}" == 0 ]] || return 0
+  for f in "$1"/task-*.role; do
+    [[ -e "$f" ]] || continue
+    id="$(seed_one "$(cat "$f")" "$(cat "${f%.role}.prio")" "$(cat "${f%.role}.title")" clean-boards < "${f%.role}.desc")"
+    [[ -n "$id" ]] && ids+=("$id")
+  done
+  (( ${#ids[@]} )) || { warn "  couldn't create the plan's first tasks (beads); the lead creates them from program.md"; return 0; }
+  good "the clean-boards plan's first ${#ids[@]} tasks are ready for the agents (bd list -l clean-boards)"
+  commit_beads "the clean-boards plan's first tasks"
+  event approach part tasks ids "${ids[*]}"
+}
+approach_apply() {   # once, between two cycles; the caller holds the pcb lock (or nothing runs)
+  [[ -f "$ROOT/program.md" ]] || return 0
+  approach_done && return 0
+  busy && return 0
+  local tmp changed
+  tmp="$(mktemp -d)" || return 0
+  embedded clean_plan.md > "$tmp/plan.md"
+  if [[ ! -s "$tmp/plan.md" ]] || ! changed="$(approach_py "$tmp/plan.md" "$ROOT" "$tmp" 2>> "$tmp/err")"; then
+    warn "  couldn't put the clean-boards plan into program.md ($(tail -n 1 "$tmp/err" 2> /dev/null)); the next cycle tries again"
+    rm -rf "$tmp"; return 0
+  fi
+  local f files=()
+  for f in program.md docs/PCB_CLEAN_BOARDS_PLAN.md docs/program-before-2026-10-14.md; do [[ -e "$ROOT/$f" ]] && files+=("$f"); done
+  g add -- "${files[@]}" && { g diff --cached --quiet -- "${files[@]}" \
+    || g commit -q -m "human: the clean-boards plan (approved $APPROACH_ID): program.md's goal, milestone, method direction and rules; docs/PCB_CLEAN_BOARDS_PLAN.md" -- "${files[@]}"; }
+  seed_tasks_clean "$tmp"
+  [[ -s "$tmp/message.txt" && ! -f "$STATE/approach-$APPROACH_ID.message" ]] && { record_message "$(cat "$tmp/message.txt")"; touch "$STATE/approach-$APPROACH_ID.message"; }
+  touch "$STATE/approach-$APPROACH_ID.done"
+  event approach applied plan "clean boards ($APPROACH_ID)" changed "$changed"
+  say "  the clean-boards plan is in the repository${changed:+ ($changed)}; the lead reads it at its next plan"
+  rm -rf "$tmp"
+}
+cmd_approach() {   # pcb approach [apply]: the clean-boards plan's state; apply puts it in now if no cycle runs
+  [[ -f "$ROOT/CLAUDE.md" ]] || die "No sandbox at $ROOT."
+  if approach_done; then say "The clean-boards plan ($APPROACH_ID) is in the repository (program.md, docs/PCB_CLEAN_BOARDS_PLAN.md)."; return 0; fi
+  if [[ "${1:-}" != apply ]]; then say "The clean-boards plan ($APPROACH_ID) goes in before the next cycle; pcb approach apply puts it in now."; return 0; fi
+  if busy || ! take_lock; then say "A cycle is running: the plan goes in before the next one."; return 0; fi
+  approach_apply; apply_decisions
+  drop_lock
+}
+
+# ------------------------------------------------------------------ no waiting cycles (2026-10-14)
+# When the lead writes "WAITING FOR OWNER: ..." at the top of STATUS.md's Now (program.md asks it to, when nothing can go
+# on without you), or 3 cycles in a row did no builder or Referee work while something waits for your answer, the loop
+# sleeps instead of running empty cycles. It goes on as soon as you answer (a message, a reply to a note, a decision in
+# pcb inbox or the dashboard: waiting to go in, or already committed), when the line or the open requests change, or
+# after 12 hours to look again.
+IDLE_RUN=0
+waiting_owner() {
+  grep -m1 -iE '^[[:space:]>*_-]*WAITING FOR OWNER:' "$ROOT/STATUS.md" 2> /dev/null \
+    | sed -E 's/^[[:space:]>*_-]*WAITING FOR OWNER:[*_[:space:]]*//I' | cut -c1-300
+}
+human_input_pending() {
+  compgen -G "$MESSAGES/*.env" > /dev/null || compgen -G "$REPLIES/*.env" > /dev/null || compgen -G "$STATE/decisions/*.env" > /dev/null
+}
+idle_cycle() {   # idle_cycle <cycle id>: neither the builder nor the Referee changed more than a handoff note in it
+  jq -rs --arg c "$1" '[.[] | select((.cycle // "") == $c and ((.role // "") == "builder" or (.role // "") == "referee"))
+                        | (.files_changed // 0)] | (length == 0 or max <= 1)' "$ROOT/registry/tokens.jsonl" 2> /dev/null | grep -qx true
+}
+owner_question_open() {
+  [[ -n "$(human_lines)" ]] && return 0
+  local i; collect_requests
+  for i in "${!REQ_KEY[@]}"; do [[ "${REQ_HUMAN[$i]}" == 1 ]] && return 0; done
+  return 1
+}
+owner_sig() { { g rev-parse -q HEAD; waiting_owner; open_requests; } 2> /dev/null | sha256sum | cut -c1-16; }   # your answers commit
+owner_wait() {   # after a cycle that ended normally; returns at once unless the run should wait for you
+  local why last sig0 since
+  why="$(waiting_owner)"
+  last="$(jq -rs 'map(select(.cycle != null)) | last | .cycle // empty' "$ROOT/registry/tokens.jsonl" 2> /dev/null)"
+  if [[ -n "$last" ]] && idle_cycle "$last" && [[ -z "$(live_jobs)" ]]; then IDLE_RUN=$((IDLE_RUN + 1)); else IDLE_RUN=0; fi
+  if [[ -z "$why" ]] && (( IDLE_RUN >= 3 )) && owner_question_open; then
+    why="the last 3 cycles did no work while a question waits for your answer"
+  fi
+  [[ -n "$why" ]] || return 0
+  sig0="$(owner_sig)"; since="$(date +%s)"
+  setstate "waiting for you: $why"
+  event waiting_for_owner reason "$why"
+  until [[ -f STOP ]] || human_input_pending || [[ "$(owner_sig)" != "$sig0" ]] || (( $(date +%s) - since > ${PCB_OWNER_WAIT_MAX:-43200} )); do
+    sleep "${PCB_OWNER_POLL:-60}"
+  done
+  IDLE_RUN=0
+  [[ -f STOP ]] || { setstate "going on: $(human_input_pending && echo "your answer came in" || echo "looking again")"; event waiting_for_owner_end reason "$why"; }
+}
+
 # ------------------------------------------------------------------ main
 main() {
   local cmd="${1:-}"
@@ -3396,6 +3563,7 @@ main() {
     reply) cmd_reply "$@" ;;
     note-reply) cmd_note_reply "$@" ;;
     tell) cmd_tell "$@" ;;
+    approach) cmd_approach "$@" ;;
     log) less +G "$LOG" ;;
     _loop) cmd_loop "$@" ;;
     *) die "unknown command: $cmd (pcb help lists them)" ;;
@@ -9235,7 +9403,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "7.13"
+REV = "7.14"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -10539,7 +10707,11 @@ def live():
                 sub = f"{short(last_rec.get('step'), 40)} finished; the next step starts in a moment"
     elif loop_on:
         low = text.lower()
-        if low.startswith("waiting"):
+        if low.startswith("waiting for you"):   # pcb pauses the cycles while the lead waits for your answer (7.14)
+            mode, headline = "needs", "Waiting for your answer"
+            why = text.split(":", 1)[1].strip() if ":" in text else ""
+            sub = (why + "; " if why else "") + "the cycles go on as soon as you answer (Needs you, or Talk to the lead)"
+        elif low.startswith("waiting"):
             mode, headline = "waiting", "Done for today: the daily number of cycles is reached"
             sub = text
         elif low.startswith("paused") or "paused" in low[:20]:
@@ -11605,7 +11777,22 @@ def _drc_overlay(board_path):
     if not best:
         return None
     p, data = best
+    return drc_overlay_data(data, str(p.relative_to(ROOT)))
 
+
+def named_like(v, inp):
+    """A plain label with each version under the name its source text gives it (fix_names)."""
+    if not isinstance(v, dict) or not isinstance(inp, dict):
+        return v
+    src = " ".join(" ".join(map(str, x)) if isinstance(x, list) else str(x) for x in inp.values() if x)
+    if not NAMED_V.search(" ".join(str(x) for x in v.values())):
+        return v
+    return {k: ([fix_names(y, src) for y in x] if isinstance(x, list) else fix_names(x, src)) for k, x in v.items()}
+
+
+def drc_overlay_data(data, file):
+    """A KiCad DRC report (JSON) as the board picture's markers: violations [x, y, type, severity, text] and
+    unconnected pairs [x1, y1, x2, y2]."""
     def pos(item):
         q = item.get("pos") if isinstance(item, dict) else None
         return q if isinstance(q, dict) else {}
@@ -11623,7 +11810,7 @@ def _drc_overlay(board_path):
         if len(items) >= 2:
             qa, qb = pos(items[0]), pos(items[1])
             unc.append([f(qa.get("x")), f(qa.get("y")), f(qb.get("x")), f(qb.get("y"))])
-    return {"file": str(p.relative_to(ROOT)), "violations": viol[:3000], "unconnected": unc[:5000]}
+    return {"file": file, "violations": viol[:3000], "unconnected": unc[:5000]}
 
 
 def board(path):
@@ -13115,7 +13302,7 @@ class Plainer:
         with self.lock:
             hit = self.cache.get(key)
             if hit:
-                return hit["v"]
+                return named_like(hit["v"], inp)
             if not self.enabled()[0] or key in self.inflight:
                 return None
             f = self.failed.get(key)
@@ -13210,9 +13397,9 @@ class Plainer:
                     continue
                 if isinstance(val, list):   # one numbered line each, so an answer can keep their order
                     rows.append(f"  {name}:")
-                    rows += [f"    {j}. {short(x, 300)}" for j, x in enumerate(val, 1)]
+                    rows += [f"    {j}. {canon_names(short(x, 300))}" for j, x in enumerate(val, 1)]
                 else:
-                    rows.append(f"  {name}: {short(val, 2400)}")
+                    rows.append(f"  {name}: {canon_names(short(val, 2400))}")
             parts.append(f"k{i} ({q['kind']}: {what}). Fields: {fields}.\n" + "\n".join(rows) + "\n")
         return PLAIN_INTRO.format(project=PROJECT, glossary=GLOSSARY, areas=self.areas or "(none yet)") + "\n".join(parts)
 
@@ -16103,6 +16290,519 @@ def chat_post(body):
     raise ValueError("mode must be tell, ask or cancel")
 
 
+# ------------------------------------------------------------------ the boards explorer (7.14)
+# Every board of a test set against every version that was scored on it, so you can see where a version wins and
+# where it fails, board by board. The numbers come from the scorer's own files under runs/eval/ (results.jsonl of a
+# router run, rows.jsonl of a placement run); versions carry the same names as everywhere else ("Router v21"); the
+# designer's own board sits beside a version's result. KiCad's check can be run on a board from here to mark where its
+# errors are: its report goes into the dashboard's own folder, never into the repository. The hidden test's boards
+# never show here (they answer only yes or no, by design).
+EVAL_DIR = ROOT / "runs/eval"
+SUITES_DIR = ROOT / "runs/suites"
+PLACE_DIR = ROOT / "data/boards/placement"
+EXPLORER = STATE / "explorer"
+BANDS = [(120, "small", "Small boards", "up to 120 pads"), (250, "medium", "Medium boards", "121 to 250 pads"),
+         (10 ** 9, "large", "Large boards", "over 250 pads")]
+SUITE_ABOUT = {
+    "dev-v2": "real boards with their parts already placed by the designer: the router's test set",
+    "place-v2": "real boards whose parts must be placed, then routed: the placement test set",
+    "place-v1": "the first placement test set, real boards",
+    "dev-v1": "the older router set: a few real boards and many made-up ones",
+    "smoke-v1": "small boards for a quick check",
+}
+SUITE_ORDER = ["dev-v2-w1", "dev-v2", "place-v2-w1", "place-v2", "place-v1-w1", "place-v1", "dev-v1-w1", "dev-v1",
+               "smoke-v1"]
+ERROR_WORDS = {
+    "unconnected_items": "missing connection", "track_width": "wire too thin",
+    "eval_track_width": "wire thinner than the designer's", "clearance": "copper too close together",
+    "hole_clearance": "copper too close to a hole", "copper_edge_clearance": "copper too close to the board edge",
+    "shorting_items": "short circuit: two nets touch", "tracks_crossing": "wires cross",
+    "via_dangling": "via connected to nothing", "track_dangling": "wire end connected to nothing",
+    "solder_mask_bridge": "solder-mask sliver between pads", "courtyards_overlap": "parts' outlines overlap",
+    "malformed_courtyard": "a part's outline is broken", "drill_out_of_range": "hole size outside the rules",
+    "via_diameter": "via too small", "annular_width": "via ring too thin", "hole_to_hole": "holes too close",
+    "items_not_allowed": "copper in a keep-out area", "isolated_copper": "copper island connected to nothing",
+    "starved_thermal": "zone connection too thin", "zones_intersect": "copper zones overlap",
+    "invalid_outline": "board outline is broken", "eval_net_mismatch": "copper on the wrong net",
+    "eval_copper_outside_board": "copper outside the board", "silk_over_copper": "label printed over copper",
+    "silk_overlap": "labels overlap", "text_height": "label text too small", "lib_footprint_issues":
+    "part differs from its library", "lib_footprint_mismatch": "part differs from its library",
+    "npth_inside_courtyard": "mounting hole inside a part's outline", "pth_inside_courtyard":
+    "plated hole inside a part's outline", "connection_width": "connection too narrow",
+    "footprint_type_mismatch": "part type doesn't match", "text_thickness": "label lines too thin",
+    "length_out_of_range": "wire length outside the rules", "skew_out_of_range": "pair length mismatch",
+    "diff_pair_gap_out_of_range": "pair spacing outside the rules", "too_many_vias": "too many vias",
+    "padstack": "pad shape not allowed", "microvia_drill_out_of_range": "microvia hole size outside the rules",
+}
+_xp_rows = {}        # (file, mtime, size) -> compact rows of one run file
+_xp_sizes = {}       # (path, mtime, size) -> a board's size
+_xp_lock = threading.Lock()
+DRC_LOCK = threading.Lock()
+
+
+def error_word(t):
+    t = str(t or "")
+    return ERROR_WORDS.get(t, t.replace("_", " "))
+
+
+def run_version(run_id):
+    """(line, display name, version number or None, sort key) of a scorer run id such as fr-keepout@v21-e7-c1,
+    placement-v4-place-v2-e7-r1, freerouting-2.4.1-e5-aa1, grid-place-v2-e7-aa1 or human-place-v1."""
+    rid = str(run_id).lower()
+    m = re.match(r"freerouting[-_@]?v?(\d+(?:\.\d+)+)", rid)
+    if m:
+        return "freerouting", f"Freerouting {m.group(1)}, plain", None, (0, 0, m.group(1))
+    if rid.startswith("null"):
+        return "null", "Nothing routed", None, (0, 1, "")
+    if rid.startswith("grid"):
+        return "grid", "Grid packing (simple baseline)", None, (0, 2, "")
+    if rid.startswith(("human", "designer", "reference")):
+        return "designer", "Designer's placement, our router", None, (0, 3, "")
+    m = re.match(r"([a-z][a-z0-9]*(?:-[a-z][a-z0-9]*)*?)(?:@|[-_])v(\d+)(?![\d.])", rid)
+    if m:
+        line, v = m.group(1), int(m.group(2))
+        name = STRATEGIES[line][0] if line in STRATEGIES else line.replace("-", " ").replace("_", " ").capitalize()
+        order = list(STRATEGIES).index(line) if line in STRATEGIES else 50
+        return line, f"{name} v{v}", v, (1, order, f"{v:06d}")
+    return rid, str(run_id), None, (2, 0, rid)
+
+
+CANON_RX = [(re.compile(r"\bfr[-_]keep[-_]?out(?:@|[-_ ]?)v(\d+)\b", re.I), "Router v\\1"),
+            (re.compile(r"\bplacement(?:@|[-_ ]?)v(\d+)\b", re.I), "Placer v\\1"),
+            (re.compile(r"\bjoint[-_ ]search(?:@|[-_ ]?)v(\d+)\b", re.I), "Joint search v\\1"),
+            (re.compile(r"\bpredictor(?:@|[-_ ]?)v(\d+)\b", re.I), "Predictor v\\1"),
+            (re.compile(r"\bown[-_ ]router(?:@|[-_ ]?)v(\d+)\b", re.I), "Own router v\\1")]
+NAMED_V = re.compile(r"\b(Router|Placer|Joint search|Predictor|Own router)\s+v(\d+)\b", re.I)
+
+
+def canon_names(text):
+    """The agents' ids for versions (fr-keepout@v21, placement-v4) in the names the page uses (Router v21, Placer v4)."""
+    if not isinstance(text, str) or not text:
+        return text
+    for rx, rep in CANON_RX:
+        text = rx.sub(rep, text)
+    return text
+
+
+def fix_names(out, src):
+    """A plain rewrite that put a version number under another line's name ("Placer v21" where the agents wrote
+    fr-keepout@v21) gets the name back from its source text."""
+    if not isinstance(out, str) or not out or not isinstance(src, str):
+        return out
+    have = {}
+    for m in NAMED_V.finditer(canon_names(src)):
+        have.setdefault(m.group(2), set()).add(m.group(1).lower())
+
+    def one(m):
+        names = have.get(m.group(2))
+        if not names or m.group(1).lower() in names or len(names) != 1:
+            return m.group(0)
+        right = next(iter(names))
+        right = next((v[0] for v in STRATEGIES.values() if v[0].lower() == right), right)
+        if m.group(1)[:1].islower():
+            right = right[:1].lower() + right[1:]
+        return f"{right} v{m.group(2)}"
+    return NAMED_V.sub(one, out)
+
+
+def _num(v):
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) else None
+
+
+def _compact_row(r, kind):
+    t = r.get("tiers") if isinstance(r.get("tiers"), dict) else {}
+    det = t.get("detail") if isinstance(t.get("detail"), dict) else {}
+    et = det.get("error_types") if isinstance(det.get("error_types"), dict) else {}
+    errors = {str(k)[:60]: int(v) for k, v in et.items() if isinstance(v, (int, float)) and v}
+    status = str(r.get("status") or "ok")
+    p0 = None
+    if kind == "place":
+        p0 = bool(r.get("P0_ok"))
+        pl = r.get("placer") if isinstance(r.get("placer"), dict) else {}
+        status = str(pl.get("status") or "ok") if pl else "ok"
+        rt = r.get("router") if isinstance(r.get("router"), dict) else {}
+        if status == "ok" and rt.get("status") not in (None, "ok"):
+            status = "router " + str(rt.get("status"))
+    clean = bool(t.get("clean_pass")) and (p0 is not False)
+    req = _num(det.get("required"))
+    return {"board": str(r.get("board") or "")[:200], "seed": r.get("seed") if isinstance(r.get("seed"), int) else 0,
+            "status": status[:80], "clean": clean, "p0": p0,
+            "p0_why": [short(x, 160) for x in (r.get("P0_reasons") or [])[:3]] if kind == "place" else [],
+            "t0": t.get("T0_integrity_ok"), "t1": _num(t.get("T1_shorts")), "t2": _num(t.get("T2_legal_completion")),
+            "t3": _num(t.get("T3_drc_errors")), "required": req, "errors": errors,
+            "capped": [str(x)[:40] for x in (det.get("capped_types") or [])][:10] if isinstance(det.get("capped_types"), list) else [],
+            "vias": _num(t.get("T5_vias")), "wl": _num(det.get("wirelength_mm")), "wl_ratio": _num(t.get("T5_wl_ratio")),
+            "runtime": _num(r.get("runtime_s")) or _num(t.get("T5_runtime_s")), "evaluator": str(t.get("evaluator") or "")[:20],
+            "error": short(det.get("error"), 200) if det.get("error") else ""}
+
+
+def _run_file_rows(f, kind):
+    try:
+        st = f.stat()
+    except OSError:
+        return []
+    key = (str(f), st.st_mtime, st.st_size)
+    with _xp_lock:
+        hit = _xp_rows.get(key)
+    if hit is not None:
+        return hit
+    rows = []
+    for line in read(f).splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(r, dict) and r.get("board"):
+            rows.append(_compact_row(r, kind))
+    with _xp_lock:
+        if len(_xp_rows) > 3000:
+            _xp_rows.clear()
+        _xp_rows[key] = rows
+    return rows
+
+
+def explorer_runs():
+    """Every scorer run on disk: {id, suite, kind, file, dir, mtime}. A run named after the hidden test is skipped."""
+    out = []
+    if not EVAL_DIR.is_dir():
+        return out
+    t_end = time.time() + 6.0
+    try:
+        ids = sorted(EVAL_DIR.iterdir())
+    except OSError:
+        return out
+    for rd in ids:
+        if time.time() > t_end:
+            break
+        if rd.is_symlink() or not rd.is_dir() or re.search(r"holdout|hidden", rd.name, re.I):
+            continue
+        try:
+            subs = sorted(rd.iterdir())
+        except OSError:
+            continue
+        for sd in subs:
+            if sd.is_symlink() or not sd.is_dir() or re.search(r"holdout|hidden", sd.name, re.I):
+                continue
+            for fn, kind in (("results.jsonl", "route"), ("rows.jsonl", "place")):
+                f = sd / fn
+                try:
+                    if f.is_file() and not f.is_symlink():
+                        out.append({"id": rd.name, "suite": sd.name, "kind": kind, "file": f, "dir": sd,
+                                    "mtime": f.stat().st_mtime})
+                except OSError:
+                    pass
+    return out
+
+
+def _base_suite(s):
+    return re.sub(r"-w\d+$", "", s)
+
+
+def _first(paths):
+    for p in paths:
+        try:
+            if p and p.is_file() and not p.is_symlink():
+                return p
+        except OSError:
+            pass
+    return None
+
+
+def board_files_for(suite, board, runs):
+    """(input, designer's board) for one board of a test set: the frozen suite copy, the placement board folder, or
+    the copy the scorer made next to a run's result."""
+    names = [board] + ([board.split("__", 1)[1]] if "__" in board else [])
+    sd = [SUITES_DIR / suite, SUITES_DIR / _base_suite(suite)]
+    inp = _first([d / b / "input.kicad_pcb" for d in sd for b in names] + [PLACE_DIR / b / "input.kicad_pcb" for b in names])
+    if inp is None:
+        for r in runs:
+            inp = _first([r["dir"] / board / "s0" / "input.kicad_pcb", r["dir"] / board / "place" / "input.kicad_pcb",
+                          r["dir"] / board / "input.kicad_pcb"])
+            if inp:
+                break
+    ref = _first([d / b / "reference.kicad_pcb" for d in sd for b in names] +
+                 [PLACE_DIR / b / "reference.kicad_pcb" for b in names])
+    if ref is None and SUITES_DIR.is_dir():
+        try:
+            ref = _first(sorted(SUITES_DIR.glob(f"*/{glob_escape(board)}/reference.kicad_pcb"))[:3])
+        except (OSError, ValueError):
+            ref = None
+    return inp, ref
+
+
+def designer_board(board):
+    """The designer's own routed board (the dev pool's original, fetched into runs/fixtures/<board>/raw.kicad_pcb)."""
+    names = ([board.split("__", 1)[1]] if "__" in board else []) + [board]
+    return _first([ROOT / "runs/fixtures" / n / "raw.kicad_pcb" for n in names if n and "/" not in n and n not in (".", "..")])
+
+
+def glob_escape(s):
+    return re.sub(r"([*?\[\]])", r"[\1]", s)
+
+
+SIZES_FILE = EXPLORER / "sizes.json"
+_xp_sizes_loaded = [False]
+
+
+def board_size(p):
+    """pads, parts, nets and copper layers of a board, counted in its text (fast; no full parse)."""
+    if p is None:
+        return {}
+    try:
+        st = p.stat()
+    except OSError:
+        return {}
+    key = f"{p}|{st.st_mtime}|{st.st_size}"
+    with _xp_lock:
+        if not _xp_sizes_loaded[0]:
+            _xp_sizes_loaded[0] = True
+            try:
+                saved = json.loads(read(SIZES_FILE))
+                if isinstance(saved, dict):
+                    _xp_sizes.update(saved)
+            except ValueError:
+                pass
+        hit = _xp_sizes.get(key)
+    if hit is not None:
+        return hit
+    t = read(p)
+    lay = set(re.findall(r'\(\d+\s+"?([A-Za-z0-9.]+\.Cu)"?\s+(?:signal|power|mixed|jumper)\b', t))
+    nets = set(n for n in re.findall(r'\(net\s+(?:\d+\s+)?"((?:[^"\\]|\\.)*)"\s*\)', t) if n)
+    out = {"pads": len(re.findall(r"\(pad\s", t)), "parts": len(re.findall(r"\((?:footprint|module)\s", t)),
+           "nets": len(nets), "layers": len(lay) or 2}
+    with _xp_lock:
+        _xp_sizes[key] = out
+        try:
+            EXPLORER.mkdir(parents=True, exist_ok=True)
+            tmp = SIZES_FILE.with_suffix(".tmp")
+            tmp.write_text(json.dumps(_xp_sizes))
+            tmp.replace(SIZES_FILE)
+        except OSError:
+            pass
+    return out
+
+
+def band_of(pads):
+    for top, key, _name, _about in BANDS:
+        if (pads or 0) <= top:
+            return key
+    return "large"
+
+
+def _col_key(line, v, ev):
+    return f"{line}|{'' if v is None else v}|{ev}"
+
+
+def explorer_suites():
+    runs = explorer_runs()
+    by = {}
+    for r in runs:
+        s = by.setdefault(r["suite"], {"id": r["suite"], "runs": 0, "newest": 0, "kinds": set(), "ids": set()})
+        s["runs"] += 1
+        s["newest"] = max(s["newest"], r["mtime"])
+        s["kinds"].add(r["kind"])
+        s["ids"].add(r["id"])
+    out = []
+    for s in by.values():
+        boards = set()
+        for r in runs:
+            if r["suite"] == s["id"]:
+                boards.update(x["board"] for x in _run_file_rows(r["file"], r["kind"]))
+        base = _base_suite(s["id"])
+        about = SUITE_ABOUT.get(base, "")
+        if s["id"] != base:
+            about = (about + "; " if about else "") + "scored with the newer width rule"
+        out.append({"id": s["id"], "about": about, "boards": len(boards), "runs": s["runs"], "newest": s["newest"],
+                    "kind": "place" if "place" in s["kinds"] else "route",
+                    "versions": len({run_version(i)[1] for i in s["ids"]})})
+    rank = {k: i for i, k in enumerate(SUITE_ORDER)}
+    out.sort(key=lambda s: (rank.get(s["id"], 99), -s["newest"]))
+    return out
+
+
+def explorer_view(suite):
+    """One test set: its boards (smallest first), its versions (columns) and one compact cell per board and version."""
+    runs = [r for r in explorer_runs() if r["suite"] == suite]
+    if not runs:
+        raise ValueError("no scored runs for that test set")
+    cols, cells, boards = {}, {}, {}
+    for r in runs:
+        rows = _run_file_rows(r["file"], r["kind"])
+        if not rows:
+            continue
+        evs = [x["evaluator"] for x in rows if x["evaluator"]]
+        ev = max(set(evs), key=evs.count) if evs else (re.search(r"-(e\d+|p\d+)\b", r["id"]) or [None, ""])[1]
+        line, name, v, order = run_version(r["id"])
+        key = _col_key(line, v, ev)
+        c = cols.setdefault(key, {"key": key, "line": line, "name": name, "v": v, "evaluator": ev, "order": order,
+                                  "runs": [], "kind": r["kind"], "newest": 0, "oldest": 0})
+        c["runs"].append(r["id"])
+        c["newest"] = max(c["newest"], r["mtime"])
+        c["oldest"] = min(c["oldest"] or r["mtime"], r["mtime"])
+        for x in rows:
+            boards.setdefault(x["board"], [])
+            if r not in boards[x["board"]]:
+                boards[x["board"]].append(r)
+            cells.setdefault(key, {}).setdefault(x["board"], []).append(x)
+    binfo = []
+    for b, brs in boards.items():
+        inp, ref = board_files_for(suite, b, brs)
+        size = board_size(inp)
+        name = b.split("__", 1)[1] if b.startswith("pcbench__") else b
+        des = designer_board(b)
+        binfo.append({"id": b, "name": name, **size, "band": band_of(size.get("pads")),
+                      "input": str(inp.relative_to(ROOT)) if inp else "", "reference": str(ref.relative_to(ROOT)) if ref else "",
+                      "designer": str(des.relative_to(ROOT)) if des else ""})
+    binfo.sort(key=lambda x: (x.get("pads") is None, x.get("pads") or 0, x["name"].lower()))
+    evs = sorted({c["evaluator"] for c in cols.values() if c["evaluator"]}, key=lambda e: (e[:1], int(e[1:]) if e[1:].isdigit() else 0))
+    newest_ev = evs[-1] if evs else ""
+    out_cells = {}
+    band_of_board = {b["id"]: b["band"] for b in binfo}
+    for key, per in cells.items():
+        c = cols[key]
+        tot = {"scored": 0, "clean_all": 0, "clean_some": 0, "t2": [], "bands": {k: [0, 0] for _t, k, _n, _a in BANDS},
+               "errors": 0, "failed": 0}
+        oc = {}
+        for b, rs in per.items():
+            n = len(rs)
+            k = sum(1 for x in rs if x["clean"])
+            t2s = [x["t2"] for x in rs if x["t2"] is not None]
+            t3s = [x["t3"] for x in rs if x["t3"] is not None]
+            errs = {}
+            for x in rs:
+                for t, m in x["errors"].items():
+                    errs[t] = max(errs.get(t, 0), m)
+            bad = sum(1 for x in rs if x["status"] != "ok" or x["p0"] is False)
+            top = sorted(errs.items(), key=lambda kv: -kv[1])[:3]
+            oc[b] = {"n": n, "clean": k, "t2": round(sum(t2s) / len(t2s), 4) if t2s else None,
+                     "t3": max(t3s) if t3s else None, "top": [[t, m] for t, m in top], "bad": bad,
+                     "p0": None if all(x["p0"] is None for x in rs) else all(x["p0"] for x in rs)}
+            tot["scored"] += 1
+            tot["clean_all"] += k == n
+            tot["clean_some"] += 0 < k < n
+            if t2s:
+                tot["t2"].append(sum(t2s) / len(t2s))
+            band = band_of_board.get(b, "large")
+            tot["bands"][band][0] += k == n
+            tot["bands"][band][1] += 1
+            tot["errors"] += max(t3s) if t3s else 0
+            tot["failed"] += bad == n
+        tot["t2"] = round(sum(tot["t2"]) / len(tot["t2"]), 4) if tot["t2"] else None
+        c["totals"] = tot
+        c["n_runs"] = max((len(rs) for rs in per.values()), default=0)
+        c["partial"] = tot["scored"] < len(binfo)
+        c["older_rules"] = bool(newest_ev) and c["evaluator"] != newest_ev
+        out_cells[key] = oc
+    columns = sorted(cols.values(), key=lambda c: (c["older_rules"], c["order"], c["evaluator"]))
+    for c in columns:
+        c.pop("order", None)
+        c["runs"] = sorted(set(c["runs"]))
+    base = _base_suite(suite)
+    about = SUITE_ABOUT.get(base, "") + ("; scored with the newer width rule" if suite != base else "")
+    return {"suite": suite, "about": about, "w1": suite != base, "boards": binfo,
+            "columns": columns, "cells": out_cells, "evaluators": evs, "newest_evaluator": newest_ev,
+            "bands": [{"key": k, "name": n, "about": a} for _t, k, n, a in BANDS],
+            "words": {t: error_word(t) for c in out_cells.values() for x in c.values() for t, _m in x["top"]}}
+
+
+def explorer_cell(suite, key, board):
+    """One board under one version: every run of it, with its numbers and board files, plus the designer's board."""
+    runs = [r for r in explorer_runs() if r["suite"] == suite]
+    out, brs = [], []
+    for r in runs:
+        line, _name, v, _o = run_version(r["id"])
+        rows = [x for x in _run_file_rows(r["file"], r["kind"]) if x["board"] == board]
+        if rows:
+            brs.append(r)
+        for x in rows:
+            ev = x["evaluator"] or ((re.search(r"-(e\d+|p\d+)\b", r["id"]) or [None, ""])[1])
+            if _col_key(line, v, ev) != key:
+                continue
+            bd = r["dir"] / board
+            if r["kind"] == "route":
+                sdir = bd / f"s{x['seed']}"
+                routed, placed = _first([sdir / "routed.kicad_pcb"]), None
+            else:
+                routed, placed = _first([bd / "routed.kicad_pcb"]), _first([bd / "place" / "placed.kicad_pcb"])
+            rel = lambda p: str(p.relative_to(ROOT)) if p else ""   # noqa: E731
+            out.append({**x, "run": r["id"], "kind": r["kind"], "routed": rel(routed), "placed": rel(placed),
+                        "when": r["mtime"], "words": {t: error_word(t) for t in x["errors"]}})
+    if not out:
+        raise ValueError("no run of that version on that board")
+    out.sort(key=lambda x: (x["when"], x["run"], x["seed"]))
+    inp, ref = board_files_for(suite, board, brs)
+    des = designer_board(board)
+    size = board_size(inp)
+    line, name, v, _o = run_version(out[0]["run"])
+    return {"suite": suite, "key": key, "name": name, "line": line, "board": {
+        "id": board, "name": board.split("__", 1)[1] if board.startswith("pcbench__") else board, **size,
+        "band": band_of(size.get("pads")), "input": str(inp.relative_to(ROOT)) if inp else "",
+        "reference": str(ref.relative_to(ROOT)) if ref else "", "designer": str(des.relative_to(ROOT)) if des else ""},
+        "runs": out}
+
+
+def kicad_cli():
+    w = ROOT / "tools/kicad-cli"
+    if w.is_file() and os.access(w, os.X_OK):
+        return str(w)
+    return shutil.which("kicad-cli")
+
+
+def explorer_drc(path):
+    """Where KiCad's check finds problems on one board of the repository: a report the scorer kept next to it, else
+    KiCad's check run now (niced, one at a time) with the board's own rules, its report kept in the dashboard's folder."""
+    p = inside(str(path or ""), "runs", "data", "eval")
+    if not p or p.suffix != ".kicad_pcb" or not p.is_file() or p.is_symlink():
+        raise ValueError("not a board in the repository")
+    st = p.stat()
+    key = hashlib.sha1(f"{p}|{st.st_mtime}|{st.st_size}".encode()).hexdigest()[:24]
+    out = EXPLORER / "drc" / f"{key}.json"
+    if out.is_file():
+        try:
+            return {"drc": drc_overlay_data(json.loads(read(out)), "KiCad's check, run from the page"), "source": "page"}
+        except ValueError:
+            out.unlink(missing_ok=True)
+    kept = drc_overlay(p)
+    if kept:
+        return {"drc": kept, "source": "kept"}
+    cli = kicad_cli()
+    if not cli:
+        raise ValueError("KiCad's command-line tool isn't available to the dashboard")
+    if not DRC_LOCK.acquire(timeout=0.5):
+        raise ValueError("another board is being checked; try again in a few seconds")
+    t0 = time.time()
+    try:
+        (EXPLORER / "drc").mkdir(parents=True, exist_ok=True)
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix="drc-", dir=str(EXPLORER)) as td:
+            b = Path(td) / "board.kicad_pcb"
+            shutil.copyfile(p, b)
+            for ext in (".kicad_pro", ".kicad_dru"):   # its own rules, or the input's next to it
+                src = _first([p.with_suffix(ext), p.parent / ("input" + ext), p.parent.parent / ("input" + ext)])
+                if src:
+                    shutil.copyfile(src, b.with_suffix(ext))
+            rep = Path(td) / "drc.json"
+            cmd = ([shutil.which("nice"), "-n", "19"] if shutil.which("nice") else []) + [
+                cli, "pcb", "drc", "--format", "json", "--severity-all", "--units", "mm", "-o", str(rep), str(b)]
+            try:
+                subprocess.run(cmd, cwd=td, capture_output=True, text=True, timeout=240)
+            except subprocess.TimeoutExpired:
+                raise ValueError("KiCad's check took over 4 minutes; try again later") from None
+            if not rep.is_file():
+                raise ValueError("KiCad's check wrote no report")
+            data = json.loads(rep.read_text(errors="replace"))
+        tmp = out.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data))
+        tmp.replace(out)
+    finally:
+        DRC_LOCK.release()
+    return {"drc": drc_overlay_data(data, "KiCad's check, run from the page"), "source": "page",
+            "seconds": round(time.time() - t0, 1)}
+
+
 # ------------------------------------------------------------------ pause and start (pcb stop / pcb start)
 CONTROL = {"action": "", "ts": 0, "proc": None}
 
@@ -16241,6 +16941,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.jsend({"outputs": bf["outputs"][:60], "inputs": bf["inputs"]})
             if url.path == "/api/board":
                 return self.jsend(board(arg("path")))
+            if url.path == "/api/explorer":
+                s = arg("suite")
+                return self.jsend(cached(("xp", s), 15, (lambda: explorer_view(s)) if s else
+                                         (lambda: {"suites": explorer_suites(), "words": ERROR_WORDS})))
+            if url.path == "/api/explorer/cell":
+                return self.jsend(explorer_cell(arg("suite"), arg("col"), arg("board")))
             if url.path == "/api/requests":
                 # beads is a small embedded database the agents write to: ask it rarely while a cycle runs
                 PAGE_SEEN[0] = time.time()
@@ -16281,6 +16987,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.jsend(chat_post(body))
             if url.path == "/api/control":
                 return self.jsend(control(body))
+            if url.path == "/api/explorer/drc":
+                return self.jsend(explorer_drc(body.get("path")))
             return self.jsend({"error": "not found"}, 404)
         except ValueError as e:
             return self.jsend({"error": str(e)}, 400)
@@ -16312,6 +17020,8 @@ def warm():
             fns.append(requests_view)
         if n % 120 == 0 and (STATE / "github.json").exists():   # GitHub shows the tree: keep it written without a page
             fns += [safe_tree, safe_overview, backfill_digests]
+        if n % 60 == 1:   # the boards explorer reads every scorer run once; after that only what changed (7.14)
+            fns.append(explorer_suites)
         n += 1
         for fn in fns:
             try:
@@ -16434,6 +17144,7 @@ svg.i { flex: none; display: block; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-4); flex: none; display: inline-block; }
 .dot.running { background: var(--good); animation: breathe 2s ease-in-out infinite; }
 .dot.waiting, .dot.limit, .dot.between { background: var(--warn); }
+.dot.needs { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash); }
 .dot.paused, .dot.stalled { background: var(--crit); }
 .dot.off { background: transparent; border: 1.5px solid var(--ink-3); }
 @keyframes breathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(76,195,138,.45); } 50% { box-shadow: 0 0 0 6px rgba(76,195,138,0); } }
@@ -17075,6 +17786,103 @@ tr.click:hover td { background: var(--raise); }
   .list-row > :nth-child(3) { grid-column: 1 / -1; }
   .drow .dx { flex-basis: 100%; }
 }
+/* boards explorer (7.14) */
+.bxsets { display: flex; flex-wrap: wrap; gap: 8px; }
+.bxset { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--hair-2);
+  background: var(--panel); color: var(--ink-2); cursor: pointer; text-align: left; min-width: 0; }
+.bxset b { color: var(--ink); font-weight: 600; font-size: 14px; }
+.bxset span { font-size: 12px; color: var(--ink-3); }
+.bxset[aria-selected="true"] { border-color: var(--accent); background: var(--accent-wash-2); }
+.bxset[aria-selected="true"] b { color: var(--accent-2); }
+.bxcard { gap: 10px; }
+.bxtools { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.bxlegend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--ink-3); }
+.bxlegend span { display: inline-flex; gap: 6px; align-items: center; }
+.bxlegend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid transparent; }
+.bxwrap { overflow: auto; max-height: min(78vh, 1400px); border: 1px solid var(--hair); border-radius: 10px; }
+table.bx { border-collapse: separate; border-spacing: 0; font-size: 13px; width: max-content; }
+table.bx th, table.bx td { padding: 0; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: middle; background: var(--panel); }
+table.bx thead th { position: sticky; top: 0; z-index: 3; background: var(--raise); vertical-align: bottom; }
+table.bx .bxbn { position: sticky; left: 0; z-index: 2; border-right: 1px solid var(--hair-2); }
+table.bx thead .bxbn { z-index: 4; }
+.bxbn > div { padding: 6px 10px; width: 230px; max-width: 46vw; }
+.bxbn .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bxbn .sz { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.bxch { padding: 8px 8px 6px; width: 112px; min-width: 112px; }
+.bxch b { display: block; font-size: 13px; line-height: 1.25; }
+.bxch .ev { font-size: 11.5px; color: var(--ink-3); }
+.bxch .tt { font-size: 12px; color: var(--ink-2); margin-top: 3px; }
+.bxch .tt em { font-style: normal; color: var(--good-2); font-weight: 600; }
+.bxch.base b { color: var(--ink-2); }
+.bxch.old { opacity: .7; }
+tr.bxband td { background: var(--page); }
+tr.bxband .bxbn > div { padding: 10px 10px 4px; }
+tr.bxband .bxbn b { font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+tr.bxband .bxbn span { display: block; font-size: 12px; color: var(--ink-3); }
+tr.bxband td.bxbt { padding: 10px 8px 4px; font-size: 12px; color: var(--ink-3); vertical-align: bottom; }
+tr.bxband td.bxbt em { font-style: normal; color: var(--ink); font-weight: 600; }
+.bxc { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 40px; padding: 5px 8px; border: 0; background: none; color: var(--ink); cursor: pointer; text-align: left; }
+.bxc:hover { background: var(--raise); }
+.bxc.sel { outline: 2px solid var(--accent); outline-offset: -2px; }
+.bxc i { width: 16px; height: 16px; border-radius: 4px; flex: none; border: 1.5px solid transparent; }
+.bxc .v { font-variant-numeric: tabular-nums; font-weight: 600; line-height: 1.15; }
+.bxc .v small { display: block; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+.bxc.s-clean i { background: var(--good); }
+.bxc.s-some i { background: linear-gradient(135deg, var(--good) 50%, transparent 50%); border-color: var(--good); }
+.bxc.s-close i { background: var(--warn-wash); border-color: var(--warn); }
+.bxc.s-fail i { background: var(--crit-wash); border-color: var(--crit); }
+.bxc.s-bad i { background: repeating-linear-gradient(45deg, var(--crit) 0 2px, transparent 2px 5px); border-color: var(--crit); }
+.bxc.s-none { cursor: default; color: var(--ink-4); }
+.bxc.s-none:hover { background: none; }
+.bxc.s-none i { border: 1.5px dashed var(--hair-3); }
+.bxdet { gap: 12px; scroll-margin-top: 70px; }
+.bxdh { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.bxdh h2 { font-size: 18px; }
+.bxdh .sub { color: var(--ink-2); font-size: 13.5px; }
+.bxruns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bxpics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bxpic { margin: 0; border: 1px solid var(--hair-2); border-radius: 10px; overflow: hidden; background: var(--page); display: flex; flex-direction: column; min-width: 0; }
+.bxpic > header { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--hair); background: var(--panel); min-width: 0; }
+.bxpic > header b { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bxpic > header select { max-width: 100%; }
+.bxcv { position: relative; height: min(56vh, 520px); }
+.bxcv canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.bxcv canvas.drag { cursor: grabbing; }
+.bxcv .msg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-3); padding: 20px; text-align: center; }
+.bxcap { padding: 7px 10px; font-size: 12.5px; color: var(--ink-2); border-top: 1px solid var(--hair); background: var(--panel); min-height: 32px; }
+.bxctl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.bxnums { width: 100%; border-collapse: collapse; font-size: 13px; }
+.bxnums th, .bxnums td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+.bxnums th { color: var(--ink-3); font-weight: 500; width: 26%; }
+.bxnums td.d { color: var(--ink-2); }
+.bxerr { display: flex; flex-direction: column; gap: 2px; }
+.bxerr span b { font-variant-numeric: tabular-nums; }
+.bxidea { display: flex; flex-direction: column; gap: 6px; }
+.bxidea .sendrow { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.bxtip { position: absolute; pointer-events: none; background: var(--raise-2); border: 1px solid var(--hair-3); border-radius: 6px; padding: 5px 8px; font-size: 12px; max-width: 260px; display: none; z-index: 2; }
+@media (max-width: 820px) {
+  .bxpics { grid-template-columns: 1fr; }
+  .bxcv { height: 46vh; }
+  .bxbn > div { width: 150px; }
+  .bxbn .sz { white-space: normal; }
+  .bxch { width: 92px; min-width: 92px; }
+  .bxnums th { width: 38%; }
+}
+/* the strategy tree in the Now page's narrow column (7.14): one line of name and date, one of result */
+.nst { display: flex; flex-direction: column; gap: 8px; }
+.stlanes.compact { grid-template-columns: 1fr; gap: 6px; }
+.stlanes.compact .stlane { padding: 6px 10px; }
+.stlanes.compact .stla { display: none; }
+.stlanes.compact .stidle { font-size: 12px; }
+.stgraph.compact .strow { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 1px 8px; align-content: center; }
+.stgraph.compact .strow .stl { grid-column: 1; grid-row: 1; }
+.stgraph.compact .strow .stdt { grid-column: 2; grid-row: 1; }
+.stgraph.compact .strow .str { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; font-size: 12.5px; }
+.stgraph.compact .strow .stw { display: none; }
+.stgraph.compact .strow .str .stwd { display: none; }
+.stgraph.compact .strow.fold .str .stwd { display: inline; }
+.stgraph.compact .strow.start .stw { display: block; grid-column: 1 / -1; grid-row: 2; font-size: 12.5px; }
+.stgraph.compact .strow.start .str { display: none; }
 </style>
 </head>
 <body>
@@ -17088,6 +17896,7 @@ tr.click:hover td { background: var(--raise); }
     <nav class="tabs" role="tablist" aria-label="Views">
       <button class="tab" role="tab" data-v="now" aria-selected="true">Now</button>
       <button class="tab" role="tab" data-v="results" aria-selected="false">Results</button>
+      <button class="tab" role="tab" data-v="boards" aria-selected="false">Boards</button>
       <button class="tab" role="tab" data-v="history" aria-selected="false">History</button>
     </nav>
     <span class="grow"></span>
@@ -17116,7 +17925,13 @@ tr.click:hover td { background: var(--raise); }
         <div class="goal" id="goal"><div class="lbl">Goal</div><b id="goaltext">…</b><div class="sub" id="goalmeasure"></div></div>
         <div class="overview" id="overview" hidden><div class="lbl">Where things stand</div><b id="ovhead"></b>
           <details class="fold" id="ovmore"><summary>More</summary><ul id="ovpoints"></ul><div class="note" id="ovnote"></div></details></div>
-        <div class="areas" id="areas"><div class="empty">Loading…</div></div>
+        <div class="nst" id="nst">
+          <div class="lbl">What it has tried</div>
+          <div class="stlanes compact" id="nstlanes"></div>
+          <div class="stgraph compact" id="nstgraph"><div class="empty">Loading…</div></div>
+          <div class="bxctl"><button type="button" class="linkbtn" id="nstmore">The whole tree, with every version</button><button type="button" class="linkbtn" id="nstboards">Every board, every version</button></div>
+        </div>
+        <div class="areas" id="areas" hidden></div>
         <div class="dropped" id="dropped" hidden></div>
         <div class="note" id="plainnote" hidden></div>
       </section>
@@ -17233,6 +18048,25 @@ tr.click:hover td { background: var(--raise); }
         </div>
       </div>
     </details>
+  </section>
+
+  <!-- BOARDS -->
+  <section class="view" id="v-boards" hidden>
+    <div class="rhead"><h1>Boards</h1>
+      <div class="sub">Every board of a test set against every version the Referee scored on it, smallest board first. Click a square to see the designer's board next to what that version made.</div></div>
+    <div class="bxsets" id="bxsets" role="tablist" aria-label="Test set"></div>
+    <div class="note" id="bxabout"></div>
+    <section class="card bxcard" aria-label="Boards and versions">
+      <div class="bxtools">
+        <div class="bxlegend" id="bxlegend"></div>
+        <span class="grow"></span>
+        <label class="sttoggle"><input type="checkbox" id="bxold"> Older scoring rules too</label>
+        <div class="seg" id="bxsort" role="group" aria-label="Order of the boards"><button type="button" data-k="size" aria-pressed="true">By size</button><button type="button" data-k="hard" aria-pressed="false">Hardest first</button><button type="button" data-k="name" aria-pressed="false">By name</button></div>
+      </div>
+      <div class="bxwrap" id="bxwrap"><div class="empty">Loading…</div></div>
+      <div class="note">These are the boards the agents work on. The hidden test (about 200 boards no agent ever sees) only answers yes or no, by design, so its boards never show here.</div>
+    </section>
+    <section class="card bxdet" id="bxdet" hidden aria-label="One board under one version"></section>
   </section>
 
   <!-- HISTORY -->
@@ -17403,6 +18237,7 @@ function showTab(v) {
   for (const s of document.querySelectorAll(".view")) s.hidden = s.id !== "v-" + v;
   if (v === "results") { refreshResults(); if ($("oldprog").open) { refreshProgress(); refreshHistory(); } }
   if (v === "history") { refreshHistory(); loadCommits().catch(() => {}); loadFiles(); }
+  if (v === "boards") refreshBoards();
   if (v === "now") { view.fit(); view.draw(); }
   try { history.replaceState(null, "", "#" + v); } catch (e) {}
 }
@@ -17411,7 +18246,7 @@ $("needsbtn").onclick = () => { showTab("now"); $("needscard").scrollIntoView({b
 
 /* ---------- NOW: the top bar, right now, the stepper ---------- */
 let N = null, L = null;
-const MODE_WORD = {running: "Working", between: "Between steps", stalled: "No sign of life", limit: "Waiting: usage limit", waiting: "Done for today", paused: "Paused", off: "Off"};
+const MODE_WORD = {running: "Working", between: "Between steps", stalled: "No sign of life", limit: "Waiting: usage limit", waiting: "Done for today", paused: "Paused", needs: "Waiting for you", off: "Off"};
 async function loadNow() {
   const j = await api("/api/now");
   N = j; L = j;
@@ -17605,7 +18440,7 @@ function renderTree() {
     if (a.hidden) d.append(el("div", "amore", `and ${a.hidden} more (older or later)`));
     box.append(d);
   }
-  const dr = $("dropped"); dr.hidden = !N.dropped.length; dr.textContent = N.dropped.length ? `Dropped: ${N.dropped.join(", ")}` : "";
+  $("dropped").hidden = true;   // the tree above names what was dropped
   const pn = $("plainnote"), pl = N.plain || {};
   pn.hidden = pl.on && !pl.last_error;
   pn.textContent = !pl.on ? `Plain titles are off (${pl.why}); you see the agents' own titles.` : pl.last_error ? `Plain titles: the last try failed (${pl.last_error}); retrying later.` : "";
@@ -18328,11 +19163,13 @@ function renderResults() {
 // Freerouting) is the root at the bottom. A line that builds on another branches off it. Runs of 3 or more versions of
 // one line without an improvement fold into one row; "Only improvements" hides them. Fixed row heights keep the
 // drawing and the text in step at any width.
-let T = null, stAll = false;
+let T = null;
+const ST_CTX = {results: {graph: "stgraph", lanes: "stlanes", legend: "stlegend", note: "stnote", more: "stmore", only: "stonly", limit: 18, compact: false, all: false},
+                now: {graph: "nstgraph", lanes: "nstlanes", legend: null, note: null, more: null, only: null, limit: 8, compact: true, all: false}};
 const stOpen = new Set();
 try { $("stonly").checked = localStorage.getItem("pcb-st-only") === "1"; } catch (e) {}
-$("stonly").onchange = () => { try { localStorage.setItem("pcb-st-only", $("stonly").checked ? "1" : "0"); } catch (e) {} renderStrategyTree(); };
-async function loadTree() { T = await api("/api/tree"); renderStrategyTree(); }
+$("stonly").onchange = () => { try { localStorage.setItem("pcb-st-only", $("stonly").checked ? "1" : "0"); } catch (e) {} renderStrategyTree("results"); };
+async function loadTree() { T = await api("/api/tree"); renderStrategyTree("results"); renderStrategyTree("now"); }
 const ST_GOOD = new Set(["best", "kept"]), ST_LIVE = new Set(["testing", "waiting"]);
 const ST_WORD = {best: "best so far", kept: "an improvement", dropped: "no improvement", unclear: "unclear", testing: "being tested now",
                  waiting: "waiting for its score", scored: "scored"};
@@ -18351,8 +19188,8 @@ function stNode(g, outcome, x, y, color) {   // one version's dot: filled = bett
   else if (outcome === "start") { stSv("circle", {cx: x, cy: y, r: 6.5, fill: "var(--ink-3)"}, g); }
   else { stSv("circle", {cx: x, cy: y, r: 4.5, class: "nd-ring", stroke: color}, g); if (outcome === "unclear") stSv("circle", {cx: x, cy: y, r: 1.6, fill: color}, g); }
 }
-function stRows() {
-  const only = $("stonly").checked;
+function stRows(X) {
+  const only = X.only ? $(X.only).checked : false;
   const rows = T.rows.filter((r) => !only || ST_GOOD.has(r.outcome) || ST_LIVE.has(r.outcome));
   const out = [];
   for (let i = 0; i < rows.length;) {
@@ -18366,9 +19203,9 @@ function stRows() {
   }
   return out;
 }
-function renderStrategyTree() {
-  const box = $("stgraph"); if (!T || !box) return;
-  const lanesBox = $("stlanes"); lanesBox.textContent = "";
+function renderStrategyTree(which) {
+  const X = ST_CTX[which || "results"], box = $(X.graph); if (!T || !box) return;
+  const lanesBox = $(X.lanes); lanesBox.textContent = "";
   const used = T.lanes.filter((l) => l.count), idle = T.lanes.filter((l) => !l.count);
   const lane = {}; for (const l of T.lanes) lane[l.lane] = l;
   for (const l of used) {
@@ -18377,25 +19214,27 @@ function renderStrategyTree() {
     if (l.about) c.append(el("div", "stla", l.about));
     const bits = [];
     if (l.best_v != null) bits.push(`Best: v${l.best_v}${l.best_txt ? ", " + l.best_txt : ""}`);
-    bits.push(`${l.count} version${l.count === 1 ? "" : "s"} tried, ${l.kept} made it better`);
+    if (!X.compact) bits.push(`${l.count} version${l.count === 1 ? "" : "s"} tried, ${l.kept} made it better`);
     c.append(el("div", "stlb", bits.join(" · ")));
     lanesBox.append(c);
   }
   const waiting = idle.filter((l) => l.kind !== "retired"), gone = idle.filter((l) => l.kind === "retired");
   if (waiting.length) lanesBox.append(el("div", "stidle", "Not started yet: " + waiting.map((l) => l.tag).join(", ")));
   if (gone.length) lanesBox.append(el("div", "stidle", "Dropped earlier: " + gone.map((l) => l.tag).join(", ")));
-  const lg = $("stlegend"); lg.textContent = "";
-  for (const [o, label] of [["best", "best version"], ["kept", "made it better"], ["dropped", "no improvement"], ["waiting", "not scored yet"]]) {
-    const s = el("span"), svg = stSv("svg", {width: 16, height: 16, viewBox: "-8 -8 16 16"}); stNode(svg, o, 0, 0, "var(--ink-2)"); s.append(svg, label); lg.append(s);
+  if (X.legend) {
+    const lg = $(X.legend); lg.textContent = "";
+    for (const [o, label] of [["best", "best version"], ["kept", "made it better"], ["dropped", "no improvement"], ["waiting", "not scored yet"]]) {
+      const s = el("span"), svg = stSv("svg", {width: 16, height: 16, viewBox: "-8 -8 16 16"}); stNode(svg, o, 0, 0, "var(--ink-2)"); s.append(svg, label); lg.append(s);
+    }
+    lg.hidden = !T.rows.length;
   }
-  lg.hidden = !T.rows.length;
   box.textContent = "";
-  const note = $("stnote");
+  const note = X.note ? $(X.note) : el("div");
   note.textContent = T.source === "reports" ? (T.on === false ? `Plain labels are off (${T.why}): the tree shows the Referee's scored reports only.` : "From the Referee's scored reports for now; plain labels for every version are being written.")
     : T.ts ? `Written ${ago(T.ts)} from the lead's ledger and the Referee's reports${T.news ? "; newer results came in since, so it is written again soon" : ""}.` : "";
-  if (!T.rows.length) { box.append(el("div", "empty", T.source === "error" ? "The tree couldn't be read: " + (T.error || "") : "No version has been built yet.")); $("stmore").hidden = true; return; }
-  const rows = stRows(), limit = stAll ? rows.length : 18, shown = rows.slice(0, limit);
-  const RH = window.innerWidth < 640 ? 54 : 46, LW = 18;
+  if (!T.rows.length) { box.append(el("div", "empty", T.source === "error" ? "The tree couldn't be read: " + (T.error || "") : "No version has been built yet.")); if (X.more) $(X.more).hidden = true; return; }
+  const rows = stRows(X), limit = X.all ? rows.length : X.limit, shown = rows.slice(0, limit);
+  const RH = X.compact || window.innerWidth < 640 ? 54 : 46, LW = X.compact ? 14 : 18;
   const order = used.map((l) => l.lane), lx = (ln) => 12 + Math.max(0, order.indexOf(ln)) * LW;
   const gw = 12 + Math.max(1, order.length) * LW + 4;
   const hasStart = !!(T.start && T.start.name) && shown.length === rows.length;
@@ -18433,7 +19272,7 @@ function renderStrategyTree() {
       const sr = el("span", "str"); sr.append(el("span", "stwd", "show them"));
       b.append(el("span", "stl", `${lane[r.lane].tag} v${Math.min(...vs)}–v${Math.max(...vs)}`), el("span", "stw", `${r.rows.length} versions in a row without an improvement`),
                sr, el("span", "stdt", dayLabel(r.rows[0].when)));
-      b.onclick = () => { stOpen.add(r.key); renderStrategyTree(); };
+      b.onclick = () => { stOpen.add(r.key); renderStrategyTree("results"); renderStrategyTree("now"); };
       list.append(b);
       return;
     }
@@ -18455,9 +19294,10 @@ function renderStrategyTree() {
     list.append(s);
   }
   box.append(svg, list);
-  const mb = $("stmore"); mb.hidden = rows.length <= 18;
-  mb.textContent = stAll ? "Show only the newest" : `Show all ${rows.length} rows, back to the start`;
-  mb.onclick = () => { stAll = !stAll; renderStrategyTree(); };
+  if (!X.more) return;
+  const mb = $(X.more); mb.hidden = rows.length <= X.limit;
+  mb.textContent = X.all ? "Show only the newest" : `Show all ${rows.length} rows, back to the start`;
+  mb.onclick = () => { X.all = !X.all; renderStrategyTree(which); };
 }
 function openVersion(r) {
   const l = T.lanes.find((x) => x.line === r.line) || {};
@@ -18480,7 +19320,9 @@ function openVersion(r) {
   d.append(el("div", "mono muted", `${r.line} v${r.v}`));
   b.append(d);
 }
-window.addEventListener("resize", () => { if (T && tab === "results") renderStrategyTree(); });
+window.addEventListener("resize", () => { if (T && tab === "results") renderStrategyTree("results"); });
+$("nstmore").onclick = () => { showTab("results"); $("stree").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"}); };
+$("nstboards").onclick = () => showTab("boards");
 
 async function openReportBoards(file, label) {
   if (!file) return;
@@ -18491,6 +19333,449 @@ async function openReportBoards(file, label) {
 }
 $("ledgerlink").onclick = () => openText("comms/plans/methods.md", "Research areas: the lead's ledger");
 $("oldprog").addEventListener("toggle", () => { if ($("oldprog").open) { refreshProgress(); refreshHistory(); } });
+
+/* ---------- BOARDS: every board of a test set against every version ---------- */
+// The Referee's own rows (runs/eval on the PC) per board and version, smallest board first, in size bands. A square
+// opens that board under that version: the designer's board beside the version's result (two pictures that move
+// together), KiCad's errors marked on them, the numbers side by side, and a box to send the lead your idea.
+const BX_SET = {"dev-v2": "Router test", "dev-v2-w1": "Router test, new width rule", "place-v2": "Placement test",
+                "place-v2-w1": "Placement test, new width rule", "place-v1": "First placement test",
+                "place-v1-w1": "First placement test, new width rule", "dev-v1": "Older router set",
+                "dev-v1-w1": "Older router set, new width rule", "smoke-v1": "Quick check"};
+const BX_STATE_WORD = {clean: "clean in every run", some: "clean in some runs", close: "almost: 97% or more routed, at most 5 errors",
+                       fail: "not clean", bad: "failed: no legal board", none: "not scored"};
+let BX = null, BXS = null, BXW = {}, bxSuite = "", bxSort = "size", bxSel = null, bxL = null, bxR = null;
+try {
+  bxSuite = localStorage.getItem("pcb-bx-suite") || "";
+  bxSort = localStorage.getItem("pcb-bx-sort") || "size";
+  $("bxold").checked = localStorage.getItem("pcb-bx-old") === "1";
+} catch (e) {}
+const bxSetName = (id) => BX_SET[id] || id;
+const bxWord = (t) => BXW[t] || String(t || "").replace(/_/g, " ");
+
+async function loadBoards() {
+  const s = await api("/api/explorer");
+  BXS = s.suites || []; BXW = s.words || BXW;
+  if (BXS.length && !BXS.some((x) => x.id === bxSuite)) bxSuite = BXS[0].id;
+  renderBxSets();
+  if (!BXS.length) {
+    BX = null; const w = $("bxwrap"); w.textContent = "";
+    w.append(el("div", "empty", "No scored runs on the PC yet: the Referee's runs land in runs/eval/, and they show here."));
+    return;
+  }
+  const j = await api("/api/explorer?suite=" + encodeURIComponent(bxSuite));
+  if (j.suite !== bxSuite) return;   // you picked another set meanwhile
+  if (BX && sig(BX) === sig(j)) return;
+  BX = j; renderBxTable();
+}
+function renderBxSets() {
+  const box = $("bxsets"); box.textContent = "";
+  for (const s of BXS) {
+    const b = el("button", "bxset"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(s.id === bxSuite));
+    b.append(el("b", null, bxSetName(s.id)), el("span", null, `${s.boards} boards · ${s.versions} version${s.versions === 1 ? "" : "s"} · ${s.id}`));
+    b.title = s.about || s.id;
+    b.onclick = () => {
+      if (bxSuite === s.id) return;
+      bxSuite = s.id; bxSel = null; BX = null; $("bxdet").hidden = true;
+      try { localStorage.setItem("pcb-bx-suite", s.id); } catch (e) {}
+      renderBxSets(); const w = $("bxwrap"); w.textContent = ""; w.append(el("div", "empty", "Loading…"));
+      refreshBoards();
+    };
+    box.append(b);
+  }
+  const cur = (BXS || []).find((x) => x.id === bxSuite);
+  $("bxabout").textContent = cur && cur.about ? cur.about[0].toUpperCase() + cur.about.slice(1) + "." : "";
+}
+function bxState(x) {
+  if (!x) return "none";
+  if (x.p0 === false || x.bad === x.n) return "bad";
+  if (x.clean === x.n) return "clean";
+  if (x.clean > 0) return "some";
+  if ((x.t2 == null ? 0 : x.t2) >= 0.97 && (x.t3 || 0) <= 5) return "close";
+  return "fail";
+}
+const bxCols = () => BX.columns.filter((c) => $("bxold").checked || !c.older_rules);
+function bxRows() {
+  const rows = BX.boards.slice();
+  if (bxSort === "name") rows.sort((a, b) => a.name.localeCompare(b.name));
+  else if (bxSort === "hard") {
+    const cols = bxCols();
+    const score = (b) => cols.reduce((n, c) => { const x = (BX.cells[c.key] || {})[b.id]; return n + (!x ? 0 : x.clean === x.n ? 2 : x.clean ? 1 : 0); }, 0);
+    rows.sort((a, b) => score(a) - score(b) || (b.pads || 0) - (a.pads || 0));
+  }
+  return rows;
+}
+function renderBxLegend() {
+  const lg = $("bxlegend"); lg.textContent = "";
+  for (const st of ["clean", "some", "close", "fail", "bad"]) { const s = el("span"); s.append(bxSwatch(st), BX_STATE_WORD[st]); lg.append(s); }
+}
+function bxSwatch(st) { const b = el("span", "bxc s-" + st); b.style.cssText = "display:inline-flex;width:auto;min-height:0;padding:0;background:none"; b.append(el("i")); return b; }
+function renderBxTable() {
+  const wrap = $("bxwrap"), keepX = wrap.scrollLeft, keepY = wrap.scrollTop;
+  wrap.textContent = "";
+  for (const b of $("bxsort").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.k === bxSort));
+  renderBxLegend();
+  const cols = bxCols();
+  if (!cols.length) { wrap.append(el("div", "empty", "No version was scored under the newest rules on this set yet: tick “Older scoring rules too”.")); return; }
+  const t = el("table", "bx"), thead = el("thead"), hr = el("tr");
+  const corner = el("th", "bxbn"), cd = el("div");
+  cd.append(el("div", "nm", `${BX.boards.length} boards`), el("div", "sz", "pads · nets · copper layers"));
+  corner.append(cd); hr.append(corner);
+  for (const c of cols) {
+    const h = el("th", "bxch" + (c.v == null ? " base" : "") + (c.older_rules ? " old" : ""));
+    h.append(el("b", null, c.name), el("div", "ev", `rules ${c.evaluator || "?"} · ${c.n_runs} run${c.n_runs === 1 ? "" : "s"}${c.partial ? " · some boards" : ""}`));
+    const tt = el("div", "tt"); tt.append(el("em", null, `${c.totals.clean_all} clean`), ` of ${c.totals.scored}`);
+    if (c.totals.t2 != null) tt.append(el("br"), `${pct(c.totals.t2, 1)} routed`);
+    h.append(tt);
+    h.title = `${c.name}, scored with rules ${c.evaluator}: ${c.totals.clean_all} of ${c.totals.scored} boards clean in every run` +
+      (c.totals.clean_some ? `, ${c.totals.clean_some} more in some runs` : "") + `. Its runs: ${c.runs.join(", ")}`;
+    hr.append(h);
+  }
+  thead.append(hr); t.append(thead);
+  const tb = el("tbody");
+  let band = null;
+  for (const b of bxRows()) {
+    if (bxSort === "size" && b.band !== band) {
+      band = b.band;
+      const bi = BX.bands.find((x) => x.key === band) || {name: band, about: ""}, n = BX.boards.filter((x) => x.band === band).length;
+      const tr = el("tr", "bxband"), td = el("td", "bxbn"), dv = el("div");
+      dv.append(el("b", null, bi.name), el("span", null, `${bi.about} · ${n} board${n === 1 ? "" : "s"}`)); td.append(dv); tr.append(td);
+      for (const c of cols) {
+        const v = c.totals.bands[band] || [0, 0], cell = el("td", "bxbt");
+        if (v[1]) cell.append(el("em", null, String(v[0])), ` of ${v[1]} clean`);
+        tr.append(cell);
+      }
+      tb.append(tr);
+    }
+    const tr = el("tr"), nm = el("td", "bxbn"), dv = el("div");
+    dv.append(el("div", "nm", b.name), el("div", "sz", b.pads != null ? `${b.pads} pads · ${b.nets} nets · ${b.layers} layers` : "size unknown"));
+    dv.title = b.id; nm.append(dv); tr.append(nm);
+    for (const c of cols) { const td = el("td"); td.append(bxCellBtn(c, b, (BX.cells[c.key] || {})[b.id])); tr.append(td); }
+    tb.append(tr);
+  }
+  t.append(tb); wrap.append(t);
+  wrap.scrollLeft = keepX; wrap.scrollTop = keepY;
+}
+function bxCellBtn(c, b, x) {
+  const st = bxState(x), btn = el("button", "bxc s-" + st); btn.type = "button";
+  const v = el("span", "v");
+  if (!x) v.append("–");
+  else if (st === "clean") { v.append("clean"); if (x.n > 1) v.append(el("small", null, `all ${x.n} runs`)); }
+  else if (st === "bad") v.append(x.p0 === false ? "illegal" : "failed");
+  else {
+    v.append(x.t2 != null ? pct(x.t2, 0) : "–");
+    const sub = [x.n > 1 ? `${x.clean}/${x.n} clean` : "", x.t3 ? `${x.t3} err` : ""].filter(Boolean).join(" · ");
+    if (sub) v.append(el("small", null, sub));
+  }
+  btn.append(el("i"), v);
+  btn.dataset.col = c.key; btn.dataset.board = b.id;
+  if (!x) { btn.title = `${c.name} wasn't scored on ${b.name}`; btn.disabled = true; return btn; }
+  const bits = [`${c.name} on ${b.name}: ${BX_STATE_WORD[st]}`];
+  if (x.n > 1) bits.push(`clean in ${x.clean} of ${x.n} runs`);
+  if (x.t2 != null) bits.push(`${pct(x.t2, 1)} of connections routed`);
+  if (x.t3) bits.push(`${x.t3} rule errors in its worst run` + (x.top.length ? ": " + x.top.map(([t, n]) => `${n} ${bxWord(t)}`).join(", ") : ""));
+  btn.title = bits.join("; ");
+  btn.onclick = () => openBx(c, b);
+  if (bxSel && bxSel.col === c.key && bxSel.board === b.id) btn.classList.add("sel");
+  return btn;
+}
+$("bxold").onchange = () => { try { localStorage.setItem("pcb-bx-old", $("bxold").checked ? "1" : "0"); } catch (e) {} if (BX) renderBxTable(); };
+for (const b of $("bxsort").querySelectorAll("button")) b.onclick = () => { bxSort = b.dataset.k; try { localStorage.setItem("pcb-bx-sort", bxSort); } catch (e) {} if (BX) renderBxTable(); };
+
+async function openBx(c, b) {
+  bxSel = {col: c.key, board: b.id};
+  for (const x of document.querySelectorAll(".bxc.sel")) x.classList.remove("sel");
+  for (const x of document.querySelectorAll(".bxc")) if (x.dataset.col === c.key && x.dataset.board === b.id) x.classList.add("sel");
+  const det = $("bxdet"); det.hidden = false; det.textContent = ""; det.append(el("div", "empty", "Loading…"));
+  det.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"});
+  try {
+    const d = await api(`/api/explorer/cell?suite=${encodeURIComponent(bxSuite)}&col=${encodeURIComponent(c.key)}&board=${encodeURIComponent(b.id)}`);
+    renderBxDetail(d, c, 0);
+  } catch (e) { det.textContent = ""; det.append(el("div", "empty", "Couldn't read it: " + e.message)); }
+}
+function bxFigure() {
+  const fig = el("figure", "bxpic"), head = el("header"), box = el("div", "bxcv"), cv = el("canvas"), tip = el("div", "bxtip"), msg = el("div", "msg", "Loading the board…"), cap = el("div", "bxcap");
+  box.append(cv, tip, msg); fig.append(head, box, cap);
+  return {fig, head, cv, tip, msg, cap};
+}
+function renderBxDetail(d, col, ri) {
+  const det = $("bxdet"); det.textContent = "";
+  const r = d.runs[ri], B = d.board;
+  const hd = el("div", "bxdh");
+  hd.append(el("h2", null, B.name), el("span", "sub", [B.pads != null ? `${B.pads} pads, ${B.nets} nets, ${B.layers} copper layers` : "", `${bxSetName(d.suite)} (${d.suite})`].filter(Boolean).join(" · ")),
+            el("span", "grow"), mkBtn("Close", "quiet", () => { det.hidden = true; bxSel = null; for (const x of document.querySelectorAll(".bxc.sel")) x.classList.remove("sel"); }));
+  det.append(hd);
+  const rr = el("div", "bxruns");
+  rr.append(el("b", null, d.name), el("span", "muted", `rules ${r.evaluator || col.evaluator || "?"}`));
+  if (d.runs.length > 1) d.runs.forEach((x, i) => {
+    const word = x.clean ? "clean" : x.p0 === false ? "illegal placement" : x.t2 != null ? pct(x.t2, 0) + (x.t3 ? `, ${x.t3} err` : "") : x.status;
+    const ch = el("button", "chip", `Run ${i + 1}: ${word}`); ch.type = "button"; ch.setAttribute("aria-pressed", String(i === ri));
+    ch.title = `${x.run}, seed ${x.seed}`; ch.onclick = () => renderBxDetail(d, col, i); rr.append(ch);
+  });
+  else rr.append(el("span", "muted mono", r.run));
+  det.append(rr);
+  const pics = el("div", "bxpics"), L = bxFigure(), R = bxFigure();
+  const sel = el("select", "ctl"); sel.setAttribute("aria-label", "What the left picture shows");
+  const opts = [];
+  if (B.designer) opts.push(["The designer's board (what a person made)", B.designer]);
+  if (r.kind === "place" && B.reference) opts.push(["The designer's placement, before routing", B.reference]);
+  if (r.placed) opts.push([`${d.name}'s placement, before routing`, r.placed]);
+  if (B.input) opts.push([`The input, before ${r.kind === "place" ? "placing and " : ""}routing`, B.input]);
+  for (const [label, path] of opts) { const o = el("option", null, label); o.value = path; sel.append(o); }
+  L.head.append(sel);
+  R.head.append(el("b", null, `What ${d.name} made` + (d.runs.length > 1 ? `, run ${ri + 1}` : "")));
+  pics.append(L.fig, R.fig); det.append(pics);
+  for (const p of [bxL, bxR]) if (p && p.ro) p.ro.disconnect();
+  bxL = new BoardPic(L, "left"); bxR = new BoardPic(R, "right");
+  bxL.peer = bxR; bxR.peer = bxL;
+  const ctl = el("div", "bxctl");
+  const markR = mkBtn("Mark the errors on its board", "", () => bxMark(bxR, markR));
+  const markL = mkBtn("Mark the errors on the left board", "quiet", () => bxMark(bxL, markL));
+  const syncL = el("label", "sttoggle"), sync = el("input"); sync.type = "checkbox"; sync.checked = true; syncL.append(sync, " Move both together");
+  sync.onchange = () => { BoardPic.together = sync.checked; if (sync.checked) bxL.copyFrom(bxR); };
+  BoardPic.together = true;
+  const warnL = el("label", "sttoggle"), warn = el("input"); warn.type = "checkbox"; warnL.append(warn, " Warnings too");
+  warn.onchange = () => { for (const p of [bxL, bxR]) { p.showWarn = warn.checked; p.draw(); p.caption(); } };
+  ctl.append(markR, markL, syncL, warnL, mkBtn("Fit", "quiet", () => BoardPic.fitBoth()));
+  det.append(ctl, el("div", "note", "Drag to move, Ctrl+scroll or pinch to zoom, double-click to fit. Red circles: problems the score counts; dashed lines: connections left unrouted."));
+  const nums = el("table", "bxnums"); det.append(nums);
+  bxR.onchange = bxL.onchange = () => bxNumbers(nums, d, r);
+  bxNumbers(nums, d, r);
+  det.append(bxIdea(d, r));
+  sel.onchange = () => bxL.load(sel.value);
+  if (sel.value) bxL.load(sel.value); else bxL.empty("No other picture of this board is on the PC.");
+  if (!B.designer) det.insertBefore(el("div", "note", "The designer's routed board for this one isn't on the PC (the agents fetch them into runs/fixtures/ when they need them)."), pics);
+  if (r.routed) bxR.load(r.routed);
+  else bxR.empty(r.p0 === false ? "The placement wasn't legal, so nothing was routed." : "This run left no board (" + r.status + ").");
+  markL.hidden = !sel.value;
+}
+function bxErrList(errors) {
+  const box = el("div", "bxerr"), es = Object.entries(errors || {}).sort((a, b) => b[1] - a[1]);
+  if (!es.length) { box.append(el("span", null, "none")); return box; }
+  for (const [t, n] of es) { const s = el("span"); s.append(el("b", null, String(n)), " " + bxWord(t)); s.title = t; box.append(s); }
+  return box;
+}
+function bxNumbers(tbl, d, r) {
+  tbl.textContent = "";
+  const lb = bxL && bxL.b, rb = bxR && bxR.b, isDes = !!(bxL && d.board.designer && bxL.path === d.board.designer);
+  const leftName = isDes ? "The designer's board" : "Left picture";
+  const row = (label, mine, theirs) => { const tr = el("tr"), th = el("th", null, label), a = el("td"), b = el("td", "d"); a.append(mine); b.append(theirs == null ? "" : theirs); tr.append(th, a, b); tbl.append(tr); };
+  const head = el("tr"); head.append(el("th"), el("th", null, d.name), el("th", null, leftName)); tbl.append(head);
+  row("Clean", r.clean ? "yes" : "no", lb ? "" : null);
+  row("Connections routed", r.t2 != null ? pct(r.t2, 1) + (r.required ? ` of ${fmtInt(r.required)}` : "") : "–", lb && isDes ? "all of them" : null);
+  const errCell = el("div"); errCell.append(r.t3 != null ? `${fmtInt(r.t3)} counted` : "–", bxErrList(r.errors));
+  const cmp = BoardPic.compare();
+  if (cmp) errCell.append(el("div", "note", `${cmp.same} of the ${cmp.total} errors marked on its board are also on the left board, in the same spot.`));
+  if ((r.capped || []).length) errCell.append(el("div", "note", "KiCad's report hit its limit for: " + r.capped.map(bxWord).join(", ") + " (there are more)."));
+  row("Rule errors", errCell, lb && bxL.marks ? `${bxL.countErr()} marked` : lb ? "press “Mark the errors on the left board”" : null);
+  if (r.t1) row("Short circuits", fmtInt(r.t1), null);
+  if (r.kind === "place") row("Placement legal", r.p0 ? "yes" : el("span", null, "no: " + (r.p0_why || []).join("; ")), null);
+  row("Vias", r.vias != null ? fmtInt(r.vias) : rb ? fmtInt(rb.stats.vias) : "–", lb ? fmtInt(lb.stats.vias) : null);
+  row("Copper length", r.wl != null ? `${fmtInt(r.wl)} mm` : rb ? `${fmtInt(rb.stats.length_mm)} mm` : "–", lb ? `${fmtInt(lb.stats.length_mm)} mm` : null);
+  row("Time it took", r.runtime != null ? dur(r.runtime) : "–", null);
+  if (r.error) row("Error", r.error, null);
+  row("Scored", `${ago(r.when)} · ${r.run}, seed ${r.seed}`, null);
+}
+function bxIdea(d, r) {
+  const box = el("div", "bxidea");
+  box.append(el("div", "lbl", "Your idea for this board"));
+  const ta = el("textarea"); ta.placeholder = "What should the agents try on this board? For example: route the power nets first, keep the wires away from the pin rows, or start from the designer's via spots.";
+  const key = `pcb-bx-idea:${d.suite}:${d.board.id}`;
+  try { ta.value = localStorage.getItem(key) || ""; } catch (e) {}
+  ta.oninput = () => { try { localStorage.setItem(key, ta.value); } catch (e) {} };
+  const row = el("div", "sendrow"), hint = el("span", "note", "It goes to the lead with this board's name and numbers; the lead reads it first thing at its next plan.");
+  const err = el("div", "senderr"); err.hidden = true;
+  const send = mkBtn("Send to the lead", "primary", async () => {
+    const text = ta.value.trim(); if (!text) { ta.focus(); return; }
+    const errs = Object.entries(r.errors || {}).map(([t, n]) => `${n} ${t}`).join(", ");
+    const state = r.clean ? "clean" : r.p0 === false ? "placement not legal" : `${r.t2 != null ? pct(r.t2, 1) : "?"} routed, ${r.t3 == null ? "?" : r.t3} rule errors${errs ? " (" + errs + ")" : ""}`;
+    const msg = `[Idea from the board explorer] Board ${d.board.id} in ${d.suite}, ${d.name} (run ${r.run}, seed ${r.seed}): ${state}. My idea: ${text}`;
+    send.disabled = true; err.hidden = true;
+    try {
+      await post("/api/chat", {mode: "tell", text: msg.slice(0, 1990)});
+      ta.value = ""; try { localStorage.removeItem(key); } catch (e) {}
+      hint.textContent = "Sent. It's in Talk to the lead on the Now page; the lead reads it before its next plan.";
+      refreshChat();
+    } catch (e) { err.hidden = false; err.textContent = "Couldn't send it: " + e.message; }
+    finally { send.disabled = false; }
+  });
+  row.append(hint, send); box.append(ta, row, err);
+  return box;
+}
+async function bxMark(pic, btn) {
+  if (!pic.path) return;
+  const old = btn.textContent; btn.disabled = true; btn.textContent = "Checking with KiCad…";
+  try {
+    let j = null;
+    for (let i = 0; i < 4 && !j; i++) {
+      try { j = await postLong("/api/explorer/drc", {path: pic.path}, 300000); }
+      catch (e) { if (!/another board is being checked/.test(e.message) || i === 3) throw e; await new Promise((ok) => setTimeout(ok, 5000)); }
+    }
+    pic.marks = j.drc; pic.draw(); pic.caption(); if (pic.onchange) pic.onchange();
+    btn.textContent = j.source === "kept" ? "Marked (from the scorer's report)" : "Marked";
+  } catch (e) { btn.textContent = old; showErr("KiCad's check: " + e.message); }
+  finally { btn.disabled = false; }
+}
+async function postLong(path, body, ms) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms);
+  try {
+    const r = await fetch(path, {method: "POST", credentials: "same-origin", cache: "no-store", signal: ctl.signal,
+                                 headers: {"Content-Type": "application/json", "X-PCB": "1"}, body: JSON.stringify(body)});
+    const j = await r.json().catch(() => null);
+    if (!j) throw new Error("bad response from the PC");
+    if (!r.ok) throw new Error(j.error || r.statusText);
+    return j;
+  } finally { clearTimeout(timer); }
+}
+
+/* A board picture for the explorer: the same drawing as the board viewer above, for any canvas; two of them move
+   together. Markers: KiCad's errors (circles; warnings only when asked) and the connections left unrouted. */
+class BoardPic {
+  constructor(f, side) {
+    Object.assign(this, {cv: f.cv, tip: f.tip, msg: f.msg, cap: f.cap, side, b: null, path: "", scale: 1, tx: 0, ty: 0, dpr: 1,
+                         marks: null, showWarn: false, peer: null, onchange: null});
+    this.bind();
+  }
+  static fitBoth() {
+    const ps = [bxL, bxR].filter((p) => p && p.b);
+    if (!ps.length) return;
+    if (!BoardPic.together || ps.length < 2) { for (const p of ps) { p.fit(); p.draw(); } return; }
+    const bb = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const p of ps) { const q = p.b.bbox; bb[0] = Math.min(bb[0], q[0]); bb[1] = Math.min(bb[1], q[1]); bb[2] = Math.max(bb[2], q[2]); bb[3] = Math.max(bb[3], q[3]); }
+    for (const p of ps) { p.fit(bb); p.draw(); }
+  }
+  static compare() {   // errors marked on the right board that the left one has too (same kind, same spot)
+    if (!bxL || !bxR || !bxL.marks || !bxR.marks) return null;
+    const lv = (bxL.marks.violations || []).filter((v) => v[3] === "error" && v[0] != null);
+    const rv = (bxR.marks.violations || []).filter((v) => v[3] === "error" && v[0] != null);
+    const same = rv.filter((v) => lv.some((w) => w[2] === v[2] && Math.hypot(w[0] - v[0], w[1] - v[1]) < 0.25)).length;
+    return {same, total: rv.length};
+  }
+  empty(text) { this.b = null; this.path = ""; this.msg.hidden = false; this.msg.textContent = text; this.cap.textContent = ""; this.draw(); }
+  async load(path) {
+    this.path = path; this.b = null; this.marks = null; this.msg.hidden = false; this.msg.textContent = "Loading the board…"; this.cap.textContent = ""; this.draw();
+    try {
+      const b = await api("/api/board?path=" + encodeURIComponent(path));
+      if (this.path !== path) return;
+      this.b = b; this.marks = b.drc || null; this.colors(); this.msg.hidden = true;
+      BoardPic.fitBoth(); this.caption();
+      if (this.onchange) this.onchange();
+    } catch (e) { if (this.path === path) this.msg.textContent = "Couldn't read this board: " + e.message; }
+  }
+  countErr() { return ((this.marks && this.marks.violations) || []).filter((v) => v[3] === "error").length; }
+  caption() {
+    const b = this.b, c = this.cap; c.textContent = ""; if (!b) return;
+    const bits = [`${fmtInt(b.stats.tracks)} wire pieces`, `${fmtInt(b.stats.vias)} vias`, `${fmtInt(b.stats.length_mm)} mm of copper`];
+    const unc = this.marks && this.marks.unconnected ? this.marks.unconnected.length : (b.ratsnest || []).length;
+    bits.push(unc ? `${fmtInt(unc)} connections not routed${this.marks && this.marks.unconnected ? "" : " (estimated)"}` : "everything connected");
+    if (this.marks) {
+      const v = this.marks.violations || [], e = v.filter((x) => x[3] === "error").length, w = v.length - e;
+      bits.push(`${fmtInt(e)} error${e === 1 ? "" : "s"} marked` + (w ? `, ${fmtInt(w)} warning${w === 1 ? "" : "s"} ${this.showWarn ? "shown" : "hidden"}` : ""));
+    } else bits.push("errors not marked yet");
+    c.textContent = bits.join(" · ");
+  }
+  colors() {
+    const ln = this.b ? this.b.layers : [];
+    this.lc = ln.map((name, i) => name === "B.Cu" ? cssv("--lB") : name === "F.Cu" ? cssv("--l0") : cssv("--l" + Math.min(i, 5)));
+    this.c = {sub: cssv("--sub"), edge: cssv("--sub-edge"), pad: cssv("--pad"), via: cssv("--via"), drill: cssv("--drill"),
+              rats: cssv("--rats"), crit: cssv("--crit"), ink3: cssv("--ink-3")};
+  }
+  fit(bb) {
+    const cv = this.cv, r = cv.getBoundingClientRect();
+    this.dpr = window.devicePixelRatio || 1;
+    cv.width = Math.max(1, Math.round(r.width * this.dpr)); cv.height = Math.max(1, Math.round(r.height * this.dpr));
+    if (!this.b || r.width < 40 || r.height < 40) return;
+    const [x0, y0, x1, y1] = bb || this.b.bbox, w = Math.max(1, x1 - x0), h = Math.max(1, y1 - y0), pad = Math.min(16, r.width * 0.04);
+    this.scale = Math.max(0.01, Math.min((r.width - 2 * pad) / w, (r.height - 2 * pad) / h));
+    this.tx = (r.width - w * this.scale) / 2 - x0 * this.scale;
+    this.ty = (r.height - h * this.scale) / 2 - y0 * this.scale;
+  }
+  copyFrom(o) { if (!o || !this.b) return; this.scale = o.scale; this.tx = o.tx; this.ty = o.ty; this.draw(); }
+  moved() { if (BoardPic.together && this.peer && this.peer.b) this.peer.copyFrom(this); }
+  draw() {
+    const cv = this.cv, ctx = cv.getContext("2d"), b = this.b;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    if (!b || !(this.scale > 0)) return;
+    const s = this.scale * this.dpr, px = 1 / s;
+    ctx.setTransform(s, 0, 0, s, this.tx * this.dpr, this.ty * this.dpr);
+    ctx.fillStyle = this.c.sub; ctx.beginPath();
+    let closed = false;
+    for (const e of b.edges) if (e.length >= 6 && Math.hypot(e[0] - e[e.length - 2], e[1] - e[e.length - 1]) < 1e-3) { ctx.moveTo(e[0], e[1]); for (let i = 2; i < e.length; i += 2) ctx.lineTo(e[i], e[i + 1]); ctx.closePath(); closed = true; }
+    if (!closed) { const [x0, y0, x1, y1] = b.bbox; ctx.rect(x0, y0, x1 - x0, y1 - y0); }
+    ctx.fill("evenodd");
+    ctx.globalAlpha = 0.2;
+    for (const z of b.zones) { ctx.fillStyle = this.lc[z[0]]; ctx.beginPath(); const p = z[2]; ctx.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]); ctx.closePath(); ctx.fill(); }
+    ctx.globalAlpha = 1; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (const Lr of b.layers.map((_, i) => i).reverse()) {
+      ctx.strokeStyle = this.lc[Lr];
+      for (const t of b.tracks) { if (t[5] !== Lr) continue; ctx.lineWidth = Math.max(t[4], px); ctx.beginPath(); ctx.moveTo(t[0], t[1]); ctx.lineTo(t[2], t[3]); ctx.stroke(); }
+      for (const a of b.arcs) { if (a[0] !== Lr) continue; ctx.lineWidth = Math.max(a[1], px); const p = a[3]; ctx.beginPath(); ctx.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]); ctx.stroke(); }
+    }
+    for (const p of b.pads) {
+      ctx.fillStyle = this.c.pad; ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(-p[4] * Math.PI / 180);
+      const w = p[2], h = p[3]; ctx.beginPath();
+      if (p[5] === 1) ctx.arc(0, 0, Math.max(w, h) / 2, 0, Math.PI * 2);
+      else if ((p[5] === 2 || p[5] === 3) && ctx.roundRect) ctx.roundRect(-w / 2, -h / 2, w, h, Math.min(w, h) * (p[5] === 2 ? 0.5 : 0.25));
+      else ctx.rect(-w / 2, -h / 2, w, h);
+      ctx.fill();
+      if (p[8] > 0) { ctx.fillStyle = this.c.drill; ctx.beginPath(); ctx.arc(0, 0, p[8] / 2, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    }
+    for (const v of b.vias) { ctx.fillStyle = this.c.via; ctx.beginPath(); ctx.arc(v[0], v[1], v[2] / 2, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = this.c.drill; ctx.beginPath(); ctx.arc(v[0], v[1], Math.max(v[3] / 2, px * 0.6), 0, Math.PI * 2); ctx.fill(); }
+    ctx.strokeStyle = this.c.edge; ctx.lineWidth = Math.max(0.15, 1.4 * px);
+    for (const e of b.edges) { ctx.beginPath(); ctx.moveTo(e[0], e[1]); for (let i = 2; i < e.length; i += 2) ctx.lineTo(e[i], e[i + 1]); ctx.stroke(); }
+    const unc = this.marks && this.marks.unconnected && this.marks.unconnected.length ? this.marks.unconnected : b.ratsnest || [];
+    if (unc.length) {
+      ctx.strokeStyle = this.c.rats; ctx.lineWidth = 1.3 * px; ctx.setLineDash([5 * px, 4 * px]); ctx.beginPath();
+      for (const l of unc) { if (l[0] == null || l[2] == null) continue; ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    for (const v of (this.marks && this.marks.violations) || []) {
+      if (v[0] == null) continue;
+      const err = v[3] === "error"; if (!err && !this.showWarn) continue;
+      ctx.strokeStyle = err ? this.c.crit : this.c.ink3; ctx.lineWidth = 2 * px; ctx.beginPath(); ctx.arc(v[0], v[1], (err ? 8 : 6) * px, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+  toWorld(cx, cy) { return [(cx - this.tx) / this.scale, (cy - this.ty) / this.scale]; }
+  markAt(cx, cy) {
+    if (!this.marks) return null;
+    let best = null, bd = 10;
+    for (const v of this.marks.violations || []) {
+      if (v[0] == null || (v[3] !== "error" && !this.showWarn)) continue;
+      const d = Math.hypot(v[0] * this.scale + this.tx - cx, v[1] * this.scale + this.ty - cy);
+      if (d < bd) { bd = d; best = v; }
+    }
+    return best;
+  }
+  bind() {
+    const cv = this.cv, tip = this.tip;
+    let drag = null, pinch = null;
+    const rect = () => cv.getBoundingClientRect();
+    const zoomAt = (cx, cy, f) => { const [wx, wy] = this.toWorld(cx, cy); this.scale = Math.max(0.05, Math.min(600, this.scale * f)); this.tx = cx - wx * this.scale; this.ty = cy - wy * this.scale; this.draw(); this.moved(); };
+    cv.tabIndex = 0;
+    cv.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey && !cv.matches(":focus")) return; e.preventDefault(); const r = rect(); zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015)); }, {passive: false});
+    cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); drag = {x: e.clientX, y: e.clientY, tx: this.tx, ty: this.ty, id: e.pointerId}; cv.classList.add("drag"); });
+    cv.addEventListener("pointermove", (e) => {
+      const r = rect();
+      if (drag && drag.id === e.pointerId && !pinch) { this.tx = drag.tx + e.clientX - drag.x; this.ty = drag.ty + e.clientY - drag.y; this.draw(); this.moved(); tip.style.display = "none"; return; }
+      const v = this.markAt(e.clientX - r.left, e.clientY - r.top);
+      if (!v) { tip.style.display = "none"; return; }
+      tip.textContent = ""; tip.append(el("b", null, bxWord(v[2])), el("div", null, v[4] || ""));
+      tip.style.display = "block";
+      tip.style.left = Math.min(e.clientX - r.left + 14, r.width - 220) + "px"; tip.style.top = Math.min(e.clientY - r.top + 14, r.height - 60) + "px";
+    });
+    const end = () => { drag = null; cv.classList.remove("drag"); };
+    cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+    cv.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+    cv.addEventListener("dblclick", () => BoardPic.fitBoth());
+    cv.addEventListener("touchstart", (e) => { if (e.touches.length === 2) { const [a, b] = e.touches; pinch = {d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)}; } }, {passive: true});
+    cv.addEventListener("touchmove", (e) => { if (e.touches.length === 2 && pinch) { e.preventDefault(); const [a, b] = e.touches, d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), r = rect(); zoomAt((a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top, d / pinch.d); pinch.d = d; } }, {passive: false});
+    cv.addEventListener("touchend", () => { pinch = null; });
+    this.ro = new ResizeObserver(() => { if (this.b) BoardPic.fitBoth(); else this.fit(); });
+    this.ro.observe(cv.parentElement);
+  }
+}
+BoardPic.together = true;
 
 /* ---------- PROGRESS ---------- */
 let P = null, MT = null, H = null, relSel = "", suiteSel = "", metric = "t2";
@@ -19464,11 +20749,13 @@ const refreshAct = poll(loadAct, 2500, 20000);
 const refreshRequests = poll(loadRequests, 15000, 60000);
 const refreshChat = poll(loadChat, 5000, 30000);
 const refreshResults = poll(async () => { if (tab === "results") await Promise.all([loadResults(), loadTree()]); }, 20000, 120000);
+const refreshBoards = poll(async () => { if (tab === "boards") await loadBoards(); }, 60000, 300000);
+poll(async () => { if (tab === "now") await loadTree(); }, 60000, 300000);
 const refreshHistory = poll(async () => { if (tab === "history" || $("oldprog").open) await loadHistory(); }, 30000, 120000);
 const refreshProgress = poll(async () => { if ((tab === "results" && $("oldprog").open) || tab === "history") await loadProgress(); }, 30000, 180000);
 poll(async () => { if (tab === "history") await loadCommits(); }, 20000, 120000);
 const startTab = (location.hash || "#now").slice(1);
-if (["now", "results", "history"].includes(startTab)) showTab(startTab);
+if (["now", "results", "boards", "history"].includes(startTab)) showTab(startTab);
 else if (startTab === "progress") showTab("results");
 </script>
 </body>
@@ -19658,4 +20945,157 @@ test's boards:
 """)
 print(json.dumps({"dev": n_dev, "holdout": n_hold}))
 #==> END boards_split.py
+#==> BEGIN clean_plan.md
+@@@ program: Goal contract
+## Goal contract
+The end goal (you set it on 2026-10-08): end to end, a schematic in, a placed and routed board out
+(docs/PCB_END_TO_END.md). Its headline changed on 2026-10-14 (the clean-boards plan): it counts clean boards.
+- Input, as in Quilter: the schematic with footprints assigned, and a starter board (.kicad_pcb) with the board
+  outline, stackup, design rules and netlist. Parts you fix stay where you put them (connectors, mounting holes,
+  anything sensitive or locked); every part outside the outline is the system's to place.
+- Clean: every connection routed (T2 = 1), no short (T1 = 0), the board intact (T0), P0 passed on placement suites,
+  and no error against the board's rule set (below) beyond the designer's own. An error counts unless the designer's
+  finished board (the suite's reference board, checked once by the scorer with the same rule set and severities) has
+  an error of the same type on the same items. Errors that come with the parts or the designer's layout (overlapping
+  or broken courtyards, a solder-mask sliver inside a footprint) are not the system's to fix; any error on a track or
+  via the system drew always counts, and so does an overlap that involves a part the system placed.
+- Rule sets: every board gets one set of design rules, written once by the Referee and frozen with its suite, the way
+  a designer sets them for a fab: the standard limits of a common fab process for its layer count (for example
+  0.15 mm minimum track and gap, 0.3 mm minimum drill with a 0.6 mm via pad, 0.13 mm annular ring, 0.3 mm copper to
+  the board edge), tightened where the board's own rules are stricter, and loosened to the fab's advanced limits only
+  where its parts need it (fine-pitch pins, as the designer's board shows); net classes from the designer's board
+  (power and ground keep their wider widths). Each net is routed at its class width, narrowed only for a short neck
+  between fine-pitch pins and never below the minimum: no width changes along a wire otherwise. Pad and via joints
+  get teardrops. The router routes to the rule set and the scorer checks against it (KiCad DRC with the board's rule
+  set); it replaces e8's per-net designer-width rule. Until the finisher adds teardrops on every board, joints without
+  one are reported next to the clean count instead of counted as errors.
+- Headline: the number of clean boards, per suite and per size band (small: up to 120 pads; medium: 121 to 250;
+  large: over 250), on the router suite (dev-v2) and the placement suite (place-v2), at 300 s per board for routing
+  and 600 s for placing and routing. Mean T2 and the error count are reported next to it, never instead of it.
+- Tiers, compared lexicographically as before: P0 placement, then T0..T5 of docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md
+  §1.1 on the routed board. Only DRC-legal copper counts as a completed connection. Changes to this section need you.
+@@@ program: Current milestone
+## Current milestone
+M2 (from 2026-10-14, the clean-boards plan): more clean boards. Every promotion must add clean boards on dev-v2 or
+place-v2 under the clean rule; after each one the lead writes the clean count per size band in STATUS.md (Now).
+@@@ program: Method direction
+## Method direction
+Changed on 2026-10-14 (the clean-boards plan; why: docs/PCB_CLEAN_BOARDS_PLAN.md). The lead runs each line in
+comms/plans/methods.md. It may reorder lines that haven't started, or add new ones, with one line of reasoning in the
+ledger. Edit this list to steer it.
+1. finisher (the router line, fr-keepout; active, the main builder budget): finish every board until it is clean.
+   Route every net at its rule-set width and gaps (no width changes along a wire except the necks the rule set
+   allows). After Freerouting and the existing passes, run the scorer's own DRC on the routed board (the same rule
+   set, severities and designer-error list as the scorer) and repair what it finds: widen thin wires to their net's
+   width (v25 does this), delete dangling vias and wire ends, rip up the copper of each clearance, hole, short or crossing
+   error and re-route only those connections with everything else kept (Freerouting on the DSN plus the kept session,
+   then the grid fallback), re-route the connections still missing; check again; repeat while time remains; keep the
+   best board seen (fewest counted errors, then most connections); add teardrops at the end. Work on the closest
+   boards first (fully routed
+   with 1 to 5 errors, or 97% or more routed with no error), then the rest by size, small to large. The placement
+   suite keeps its pinned inner router until a finisher version is promoted; then the pin moves to it.
+2. placement (Placer and Joint search, one side line; at least 1 builder step in 4, in blocks of 2 or more): placements
+   that the finisher can make clean, scored on place-v2.
+Not now: predictor, own router, new suites, scorer features beyond the clean rule, GPU work.
+@@@ program: Plateau and pivot rules
+## Plateau and pivot rules
+Simplified on 2026-10-14 (the clean-boards plan); this replaces the longer rules that were here.
+- One number decides: clean boards under the Goal contract. A version is a gain when, against its line's best on the
+  same suite, it makes at least 2 more boards clean in every run (or 1 more large board), makes no board that was
+  clean in every run unclean, adds no T0 or T1 failure, and its mean T2 falls by at most 0.005.
+- Fast loop: the builder tries each change first on the boards it targets plus 5 boards that are clean now (its own
+  runs with the scorer, informational: minutes, not hours) and submits a candidate only when it fixes at least one
+  target board and breaks none. The Referee screens a candidate with one run of the whole suite, and runs it 3 times
+  only to confirm a gain before a promotion.
+- Promotion: a confirmed gain, then the hidden test's "not worse" (no fewer clean boards than the champion, no more
+  T0 or T1 failures; at most 4 hidden-test runs a calendar month, one per decision; a no keeps the champion).
+- Plateau: 6 builder steps in a row on a line without a gain. Then the lead writes in the ledger, in at most 5 lines,
+  which failure cluster the next steps attack (the largest group of failing boards by error type in the newest
+  scores), or parks the line with the condition that would reopen it.
+- Measuring is capped: at most 1 step in 5 (Referee steps, and builder steps on eval/, scoreboard/ or reports) goes to
+  measuring, re-measuring or scorer work; the rest goes to making boards clean. The lead keeps the share of the last
+  20 steps in STATUS.md (Now) and cuts measuring tasks while it is above that.
+- The scorer is frozen: after the clean-rule release (e9, approved below) no evaluator release, suite change,
+  re-measuring campaign or report-format change, unless you ask for one or a scorer bug makes a board count wrongly
+  (then one fix and one release request, decided in pcb inbox). Scores compare within a release; nothing is measured
+  again only to compare across releases.
+- No waiting cycles: when the next useful step needs your answer, the lead asks once (a request, or a "[human]" note),
+  gives the builder and the Referee work that doesn't depend on it, and if there is none, writes a line starting with
+  "WAITING FOR OWNER:" (and the question) at the top of STATUS.md's Now section. pcb then pauses the cycles until you
+  answer. The lead removes that line once the answer is in.
+- None of this needs your approval beyond "Needs your approval". The lead notes gains, plateaus and parks in STATUS.md.
+@@@ program: Approved by you (2026-10-14)
+## Approved by you (2026-10-14)
+The clean-boards plan; these need no request:
+- The clean rule and the per-board rule sets in the Goal contract, and the one evaluator release that implements them
+  (e9): the rule sets written and frozen, the designer's boards checked once against them, the designer's own errors
+  left out of the count, its tests and canaries, and one scoring run each of the champion and the newest versions
+  under it. Nothing else goes into that release.
+- The finisher line with its repair loop inside the router's 300 s, the fast loop, the measuring cap, the scorer
+  freeze and the pause when the lead waits for you (program.md above).
+- Stopping the remaining e8 re-measuring waves; the e8 scores already written stay as they are.
+@@@ doc: docs/PCB_CLEAN_BOARDS_PLAN.md
+# The clean-boards plan (approved by the owner on 2026-10-14)
+
+Why the plan changed, what it changes, and how the finisher should work. program.md holds the rules; this is the
+background.
+
+## What the numbers showed (the owner's review, 2026-10-14)
+
+- Router (dev-v2, 56 real boards placed by their designers): plain Freerouting 2.4.1 made 10 boards clean, Router v21
+  16 in every run (19 in some), Router v23 18. 37 boards were never clean. About 95% of connections get routed on
+  average, but one missing wire or one error fails a board. The router's last new score came on Oct 12.
+- Placement (place-v2, 35 boards): grid packing 2 clean, Placer v4 14, Joint search v2 15. Small boards win: of the
+  12 smallest (up to 116 pads) 7 came out clean, of the 9 largest (211 to 546 pads) only 2.
+- 26 of the 56 dev-v2 boards carry courtyard errors (overlapping or broken part outlines) from the designer's own
+  layout. The router can't move parts, so under the old rule those boards could never be clean, and none ever was.
+  Of the other 30, Router v21 made 16 to 19 clean.
+- Width: plain Freerouting left 726 track_width errors on 20 of the 56 boards (wires a hair under the rule, 0.2498 mm
+  for 0.254 mm, and necks between pins). Router v25 widens them: 0 width errors and no new errors on its 9 trial
+  boards.
+- Many failing boards are close: fully routed with 3 or 4 errors, or 97 to 99% routed with no error. Nothing re-checked
+  the finished board and repaired it again; versions were judged by mean T2 (+1 point to win), not by clean boards.
+- Time: 67 cycles in a row on Oct 13-14 only waited for the owner's answer about the width rule, and the next ~14 went
+  into releasing it. The last days went to measuring and scoring rules, not to routing.
+
+## What changes
+
+1. Clean means: fully connected, no short, the board intact, and no error against the board's rule set beyond the
+   designer's own board (same type on the same items). Every board can be won. The headline is clean boards per
+   size band.
+2. Every board gets a rule set like a designer would write for a fab (the owner's note, 2026-10-14): a common fab's
+   standard limits for its layer count, the board's own stricter rules, the fab's advanced limits only where its
+   parts need them, net classes from the designer's board, one width per net class (necks only between fine-pitch
+   pins), minimum gaps, and teardrops. The router follows it; the scorer checks it. It replaces e8's rule (no wire
+   narrower than the designer's narrowest on its net), which judged wires by one board's habits, not by what a fab
+   can make.
+3. The router comes back as the main line, as a finisher (below). Placement is the side line.
+4. Gains are counted in clean boards; mean T2 only guards against getting worse.
+5. A fast loop: try changes on the boards they target first; a full scoring only for a promising version.
+6. The scorer is frozen after the clean-rule release (e9); measuring is capped at 1 step in 5.
+7. No waiting cycles: "WAITING FOR OWNER:" at the top of STATUS.md's Now pauses the cycles until the owner answers.
+
+## The finisher, in more detail
+
+- Start from fr-keepout v25. Keep its passes; add the loop after them, inside the same 300 s. Give Freerouting the
+  board's rule set (net-class widths and gaps in the DSN), so it draws each net at one width from the start.
+- Check with the scorer's own DRC (eval/drc.py, the input's rules, the scorer's severities and, once e9 exists, the
+  designer-error list), so the router and the score never disagree about what is wrong.
+- Repairs, cheapest first: delete dangling vias and wire ends; widen thin wires to their net's width; for each
+  clearance, hole-clearance, short or crossing error, delete the copper of the connections involved near it (the whole
+  connection when it is short) and route those connections again with everything else fixed (Freerouting with the
+  kept session, then the grid fallback); route the connections still missing; check again.
+- Keep the best board seen (fewest counted errors, then most connections); never return a worse board than the one
+  the loop started from. Log what each round fixed, so the Referee's report can say which repairs pay off.
+- Last: teardrops on pad and via joints with KiCad's own teardrop settings (through its Python API, if this KiCad
+  version can make them headless; if it can't, say so in the run card, and the lead asks the owner).
+- Order of work: the dev-v2 boards that are closest to clean, then the rest by size. Every repair type that makes a
+  board clean on the close boards gets tried on the large ones next.
+@@@ message
+New plan, approved by me on 2026-10-14: program.md changed (Goal contract, Current milestone, Method direction, Plateau and pivot rules, and "Approved by you (2026-10-14)"); the background and numbers are in docs/PCB_CLEAN_BOARDS_PLAN.md. In short: clean boards are the only headline (fully connected, no DRC error beyond the designer's own board), counted per size band; the router comes back as the main line, as a finisher that repairs every board until it is clean; every board gets a standard rule set for its fab process (widths per net class, minimum gaps, drills, teardrops) that the router follows and the scorer checks, in place of e8's per-net width rule; placement is the side line; the scoring is frozen after the e9 clean-rule release (approved, no request needed); measuring is capped at 1 step in 5; and when you need me, ask once and write "WAITING FOR OWNER:" at the top of STATUS.md's Now instead of running empty cycles. At this plan: rewrite the ledger for the new lines (old plateau counts to its history), close the open tasks that only served the old rules (the e8 re-measuring waves after the one that is running, noise and report-format work, pin rulings) with a one-line reason each, and start the two new tasks labelled clean-boards: the Referee's e9 and the builder's finisher (Router v26).
+@@@ task: referee 0 [measure] e9: clean beyond the designer's own board (approved 2026-10-14)
+Goal: the clean rule and the rule sets of program.md's Goal contract (changed 2026-10-14; approved, no request needed: see "Approved by you (2026-10-14)"; background in docs/PCB_CLEAN_BOARDS_PLAN.md). 0. Write the rule set of every board of dev-v2 and place-v2 as the Goal contract says: a .kicad_dru per board plus its net classes for the .kicad_pro, each value with a one-line reason (the fab standard, the board's own stricter rule, or a fine-pitch exception naming the parts that need it), and one short table; write down once which fab limits you use, with their source. 1. For every board of dev-v2 and place-v2 (and their w1 forms), run the scorer's own DRC once on the designer's board (the suite's reference board) with that rule set and the severities the scorer uses for routed boards; keep each list (type and items, by uuid) under runs/, and a summary in scoreboard/ (boards with designer errors, by type). 2. In the scorer: routed boards are checked with their board's rule set (in place of e8's per-net width rule; joints without a teardrop are counted in the detail, not in T3, for now), and a DRC error counts toward T3 only if the designer's list has no error of the same type on the same items (pads and footprints keep their uuids from the reference to the input and the routed board); keep both numbers in each row (T3 and T3_all) and the left-out errors in the detail; clean_pass uses the new T3. Canaries: a board whose only error is a designer courtyard overlap is clean; a routed track too close to a pad is not; an overlap made by a placed part still fails P0. 3. Release it as e9 (eval/VERSION) with its tests; nothing else goes into this release. 4. Score, one run each, Router v21 (the champion), v23 and v25 on dev-v2, and grid packing, Placer v4 and Joint search v2 on place-v2; write one short table per suite: clean boards per size band (small up to 120 pads, medium 121 to 250, large over 250), mean T2, counted errors. Don't start more e8 re-measuring waves; their scores stay as written. Done when: e9 is released and both tables exist. Budget: 3 referee steps.
+@@@ task: builder 0 [finisher] Router v26: finish until clean (DRC repair loop)
+Goal: the finisher line (program.md, Method direction 1; docs/PCB_CLEAN_BOARDS_PLAN.md, "The finisher"). Start from fr-keepout v25. Route to the board's rule set (the Referee's e9 writes them; until then the board's own rules): net-class widths and gaps in the DSN, one width per net (necks only where the rule set allows). After its passes, add a loop inside the 300 s budget: run the scorer's own DRC on the routed board (eval/drc.py with the input's rules and the scorer's severities; the designer-error list once e9 exists); stop when it is clean; else repair: delete dangling vias and wire ends; widen any thin wire to its net's width; for each clearance, hole-clearance, short or crossing error, delete the copper of the connections involved near it (the whole connection when it is short) and route those connections again with everything else kept (Freerouting on the DSN with the kept session, then the grid fallback); route the connections still missing; check again. Keep the best board seen (fewest counted errors, then most connections) and never return a worse board than the loop started from; log what each round fixed; add teardrops on pad and via joints at the end with KiCad's teardrop settings, if this KiCad can make them headless (else say so in the run card). Try it first, in your own runs, on the dev-v2 boards that are closest to clean (fully routed with 1 to 5 errors, or 97% or more routed with no error, in the newest scores) plus 5 boards that are clean now; submit it as candidate fr-keepout-v26 (skill: submit-candidate) once it makes at least 2 of the close boards clean and breaks none. Budget: 4 builder steps.
+#==> END clean_plan.md
 __PCB_EMBEDDED_DATA__

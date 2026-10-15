@@ -1,6 +1,6 @@
 title: Show the width form in your hidden-test tool's summary (a 12-line display change, patch sha256 b9acd4ed)
 author: lead (patch written by the Referee, task pcb-n0h7, step S7a)
-status: open
+status: accepted
 
 In short: this is about the script you run for the hidden test (the boards we never see). On 2026-10-14 you
 answered "C": until the designer's routed boards are added, a hidden board is held only to the track widths in its
@@ -40,3 +40,4 @@ the usage head) shows the two new comment lines; the next plumbing job's `show <
 "[holdout] width form C: ..." line. The Referee confirms it in the next hidden-test report.
 
 rollback: `git apply -R runs/referee/pcb-n0h7/s7/holdout-form.patch`.
+decision: accepted by the human on 2026-10-14
