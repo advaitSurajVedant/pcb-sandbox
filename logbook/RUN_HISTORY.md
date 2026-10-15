@@ -656,3 +656,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-13 23:59 | lead:REVIEW | ok | 11 | 16/8.9k (253.5k) | 5 | 0 | a75d9395 | I've finished the review for cycle 20261013-235525. Nothing was scored and nothing was or… |
 | | logbook | | | | | | fb76e19a | run history and failures updated |
 
+job-wait fpxu-fast-20261015-052728 7
