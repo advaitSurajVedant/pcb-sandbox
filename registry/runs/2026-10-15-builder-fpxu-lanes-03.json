@@ -1,0 +1,17 @@
+{
+  "run_id": "2026-10-15-builder-fpxu-lanes-03",
+  "role": "builder",
+  "task": "pcb-fpxu",
+  "hypothesis": "lanes that run pad to pad (stub at both ends from the connection's pads, kept only if the whole path is legal) leave unrouted joins at or below v25 alone with 0 new violations on 4_digit_hex_display",
+  "commit": "working tree on 4e78524b (router/fr_keepout/lanes.py, scripts/lanes_trial.py, scripts/lanes_diag*.py)",
+  "config": {"router": "fr-keepout v25 + fixed pad-to-pad lanes (type fix)", "board": "4_digit_hex_display_4_digit_display", "stripped": true,
+             "groups_found": 18, "placed": 10, "lanes_kept": 2, "dropped_stub": 20, "dropped_clear": 3, "layer_swapped": 8, "overlaps_python": 0, "free_end_kept_lanes": 0},
+  "dataset": "runs/fixtures/4_digit_hex_display_4_digit_display (tracks removed)",
+  "seeds": [0],
+  "budget": {"wall_s": 400, "gpu_h": 0},
+  "used": {"wall_s": 323, "gpu_h": 0},
+  "outputs": ["runs/builder/pcb-fpxu/step5b/4_digit_hex_display_4_digit_display/result_A.json", "runs/builder/pcb-fpxu/step5b/4_digit_hex_display_4_digit_display/result_B.json"],
+  "informational_metrics": {"A_v25_fr_unrouted": 22, "A_fr_violations": 0, "B_reroute_score_after": [0, 49, 17], "B_legalize_deleted": 164},
+  "status": "done",
+  "note": "FAIL. Part (a) passes: 2 lanes kept, each whole pad to pad, 0 overlaps. Two bugs found and fixed: corridor layer ignored pad layers (21 of 25 ends failed; THT pads are listed once per layer, so 'all rects' must be 'any rect'); lanes now swap to the layer both pads are on (8). Still only 2 of 25 survive stub checks. B is worse than A (about 49 vs 22 open; the legalizer deleted 164 pieces) even with just 2 fixed lanes, so lane blocking alone does not explain it. No LAUNCH note. Next: control B with type-fix patch and 0 lanes, to see whether the fix patch or legalizer causes the loss."
+}

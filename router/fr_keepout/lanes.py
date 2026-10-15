@@ -95,7 +95,7 @@ class Checker:
         self.gap = edge_gap if edge_gap is not None else max(self.c, 0.3) + self.w / 2
         self.kept = {}  # layer -> [(a, b, net)]
 
-    def violations(self, poly, layer, net):
+    def violations(self, poly, layer, net, exempt=()):
         """count of rule overlaps for a candidate polyline."""
         n = 0
         x0, y0, x1, y1 = self.bbox
@@ -107,6 +107,8 @@ class Checker:
         for a, b in segs:
             for rect, ly in self.pads:
                 if ly and layer not in ly:
+                    continue
+                if any(rect[0] - 1e-3 <= e[0] <= rect[2] + 1e-3 and rect[1] - 1e-3 <= e[1] <= rect[3] + 1e-3 for e in exempt):
                     continue
                 if seg_rect(a, b, rect) < r:
                     n += 1
@@ -126,7 +128,7 @@ class Checker:
         self.kept.setdefault(layer, []).extend((a, b, net) for a, b in zip(poly, poly[1:]))
 
 
-def draw_lanes(d, gs, grid, placed, by_id, side_mid, trim=1):
+def draw_lanes(d, gs, grid, placed, by_id, side_mid, trim=1, stubs=True):
     """placed: corridors.place_corridors()['placed']. Returns (lanes, stats). `trim`: points dropped at each end
     of the corridor so the last stretch (pad fan-out) is left to Freerouting."""
     ck = Checker(d)
@@ -156,16 +158,73 @@ def draw_lanes(d, gs, grid, placed, by_id, side_mid, trim=1):
                 st["short"] += 1
                 continue
             net = by_id[cid]["net"]
-            v = ck.violations(poly, p["layer"], net)
+            ex = ()
+            layer = p["layer"]
+            if stubs:
+                a_, b_ = by_id[cid]["a"], by_id[cid]["b"]
+                if not (_pad_on_layer(ck, a_, layer) and _pad_on_layer(ck, b_, layer)):
+                    alt = "B.Cu" if layer == "F.Cu" else "F.Cu"
+                    if _pad_on_layer(ck, a_, alt) and _pad_on_layer(ck, b_, alt):
+                        layer = alt
+                        st["layer_swapped"] = st.get("layer_swapped", 0) + 1
+                full = _pad_to_pad(ck, poly, layer, net, a_, b_)
+                if full is None:
+                    st["dropped_stub"] = st.get("dropped_stub", 0) + 1
+                    continue
+                poly = full
+                ex = (poly[0], poly[-1])
+            v = ck.violations(poly, layer, net, exempt=ex)
             if v:
                 st["dropped_clear"] += 1
                 continue
-            ck.keep_lane(poly, p["layer"], net)
-            lanes.append({"net": net, "layer": p["layer"], "poly": poly, "width": d.get("netcls", {}).get(net, (d["width"],))[0], "conn": cid})
+            ck.keep_lane(poly, layer, net)
+            lanes.append({"net": net, "layer": layer, "poly": poly, "width": d.get("netcls", {}).get(net, (d["width"],))[0], "conn": cid})
             st["drawn"] += 1
     # independent recount: every kept lane against every other kept lane and static obstacles
     st["overlaps"] = recount(d, lanes)
     return lanes, st
+
+
+def _pad_on_layer(ck, pt, layer):
+    hit = [ly for rect, ly in ck.pads if rect[0] - 1e-3 <= pt[0] <= rect[2] + 1e-3 and rect[1] - 1e-3 <= pt[1] <= rect[3] + 1e-3]
+    return bool(hit) and any((not ly) or layer in ly for ly in hit)
+
+
+def _stub_options(P, Q):
+    dx, dy = Q[0] - P[0], Q[1] - P[1]
+    opts = [[P, Q]]
+    m = min(abs(dx), abs(dy))
+    if m > 1e-6:
+        sx, sy = (1 if dx > 0 else -1), (1 if dy > 0 else -1)
+        opts.append([P, (P[0] + sx * m, P[1] + sy * m), Q])
+        opts.append([P, (Q[0] - sx * m, Q[1] - sy * m), Q])
+    return opts
+
+
+def _pad_to_pad(ck, poly, layer, net, a, b):
+    """extend the lane at both ends to its connection's pads; None unless a legal full path exists."""
+    if not (_pad_on_layer(ck, a, layer) and _pad_on_layer(ck, b, layer)):
+        return None
+
+    def dist(p, q):
+        return (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2
+    if dist(a, poly[0]) + dist(b, poly[-1]) > dist(b, poly[0]) + dist(a, poly[-1]):
+        a, b = b, a
+    ex = (a, b)
+    h = t = None
+    for o in _stub_options(a, poly[0]):
+        if ck.violations(o, layer, net, exempt=ex) == 0:
+            h = o
+            break
+    if h is None:
+        return None
+    for o in _stub_options(poly[-1], b):
+        if ck.violations(o, layer, net, exempt=ex) == 0:
+            t = o
+            break
+    if t is None:
+        return None
+    return merge_collinear(h[:-1] + list(poly) + t[1:])
 
 
 def recount(d, lanes):
@@ -173,6 +232,6 @@ def recount(d, lanes):
     ck = Checker(d)
     n = 0
     for ln in lanes:
-        n += ck.violations(ln["poly"], ln["layer"], ln["net"])
+        n += ck.violations(ln["poly"], ln["layer"], ln["net"], exempt=(ln["poly"][0], ln["poly"][-1]))
         ck.keep_lane(ln["poly"], ln["layer"], ln["net"])
     return n
