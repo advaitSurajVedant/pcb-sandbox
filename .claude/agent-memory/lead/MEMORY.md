@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: first release table w/o verdict or launch: judge per board, Best rule restarts count](review_first_release_scores_restart_count_and_missed_launch.md) — re-order in bead
+- [PLAN: a screen gain is confirmed by the candidate's 2 more runs only; check hidden scorer](plan_screen_gain_confirm_without_champion_reruns.md) — champion's 1 run = every run
 - [PLAN: a finished run inside a live job gives the cluster + a Referee table task](plan_finished_run_inside_live_job_gives_cluster_and_referee_table.md) — summary.json per run; band in input.rules.json
 - [REVIEW: split a broad MIXED placement cluster by owning stage](review_split_cluster_by_owner_stage.md) — annular = inner router, opens = placer
 - [REVIEW: read a running batch's first rows; A+B in one call loses both](review_read_batch_first_rows_per_side_results.md) — export-dsn 3/6; taskset refused
