@@ -1,0 +1,13 @@
+{
+ "kicad_version": "9.0.8",
+ "errors": [],
+ "by_type": {},
+ "capped_types": [],
+ "owner": {},
+ "at": {},
+ "reference_sha256": "978544c24a618d42b272a483d23723a38830337b368b209bfa7b326bf2bf386c",
+ "rules_files": {
+  ".kicad_pro": "ff9490a64de72cd716bfc4516ab52577116fb46e23e14f676bc79b55ffc893d0",
+  ".kicad_dru": "5d452d25a2cad1d427c8cb61a9d1e71708ec6e1cee78fea0df14bd943042f70c"
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "id": "S4A-Mini-board_s4a-mini-board",
+ "layers": 2,
+ "pads": 81,
+ "band": "small",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.254,
+   "own": 0.254,
+   "reason": "board's own stricter rule"
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard"
+  },
+  "min_via_diameter": {
+   "value": 0.889,
+   "own": 0.889,
+   "reason": "board's own stricter rule"
+  },
+  "min_through_hole_diameter": {
+   "value": 0.508,
+   "own": 0.508,
+   "reason": "board's own stricter rule"
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard"
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.5,
+   "own": 0.5,
+   "reason": "board's own stricter rule"
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard"
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard"
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.381,
+    "own": 0.381,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.254,
+    "own": 0.254,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.762,
+    "own": 0.762,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 1.524,
+    "own": 1.524,
+    "reason": "designer's class"
+   }
+  },
+  {
+   "name": "power",
+   "track_width": {
+    "value": 1.016,
+    "own": 1.016,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.254,
+    "own": 0.254,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 1.016,
+    "own": 1.016,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 2.032,
+    "own": 2.032,
+    "reason": "designer's class"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.381,
+   "classes": [
+    "Default"
+   ],
+   "nets": 27
+  },
+  {
+   "min": 1.016,
+   "classes": [
+    "power"
+   ],
+   "nets": 2
+  }
+ ],
+ "parts": [],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {
+  "courtyards_overlap": 4
+ },
+ "designer_capped": []
+}

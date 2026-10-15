@@ -1,0 +1,141 @@
+{
+ "id": "pcbench__kitspace_led_driver",
+ "layers": 2,
+ "pads": 67,
+ "band": "small",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.2,
+   "own": 0.2,
+   "reason": "board's own stricter rule"
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard"
+  },
+  "min_via_diameter": {
+   "value": 0.6,
+   "own": 0.4,
+   "reason": "fab standard"
+  },
+  "min_through_hole_diameter": {
+   "value": 0.3,
+   "own": 0.3,
+   "reason": "fab standard"
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard"
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.5,
+   "own": 0.5,
+   "reason": "board's own stricter rule"
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard"
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard"
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.25,
+    "own": 0.25,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.2,
+    "own": 0.2,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   }
+  },
+  {
+   "name": "power_line",
+   "track_width": {
+    "value": 1.0,
+    "own": 1.0,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.3,
+    "own": 0.3,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   }
+  },
+  {
+   "name": "thick",
+   "track_width": {
+    "value": 0.75,
+    "own": 0.75,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.3,
+    "own": 0.3,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.75,
+   "classes": [
+    "thick"
+   ],
+   "nets": 8
+  },
+  {
+   "min": 1.0,
+   "classes": [
+    "power_line"
+   ],
+   "nets": 6
+  }
+ ],
+ "parts": [],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {},
+ "designer_capped": []
+}

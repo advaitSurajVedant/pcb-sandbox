@@ -5,23 +5,37 @@ tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict with
     T5_wl_ratio, T5_vias, T5_runtime_s, clean_pass, flags, detail.
 Every DRC run uses the input's project rules (drc.run rules_from=input) plus the evaluator severity POLICY.
 Fails closed: if anything cannot be evaluated, flags holds "error" and the tiers are None (= worst).
+
+e9 (program.md Goal contract "Clean" and "Rule sets", approved 2026-10-14; task pcb-mrxc): a board with a rule set
+(eval/rulesets.py, frozen in the rs form of its suite, eval/rs_cases.py) has its designer list beside the input
+(input.designer.json). Its DRC runs with that rule set (the input's .kicad_pro and .kicad_dru are the rule set), e8's
+per-net width and neck checks are off (the rule set's width rules replace them; the own width floor is MIN_TRACK_MM),
+and an error-level violation is left out of T3 only when the designer list has one of the same type on the same item
+uuids, none of its items is copper the board's router drew (track, arc, via, teardrop) and every footprint it names
+(itself or through a pad) stands where it stood on the designer's board. T3_all keeps every error; the left-out ones
+are in detail["left_out"]; legal completion prunes only copper named in a counted error. Joints without a teardrop are
+counted in detail["teardrops"], never in T3. A board without a designer list is scored as under e8.
 """
 from __future__ import annotations
 
 import copy
 import hashlib
 import json
+import math
 import re
 import tempfile
 import uuid as uuidlib
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from eval import drc, geom, integrity, sexpr
 from eval import widths  # noqa: E402,I001  (e8)
 from eval.sexpr import Q
 
-EVALUATOR = "e8"
+EVALUATOR = "e9"
+DESIGNER_SUFFIX = ".designer.json"  # e9: the designer list beside a rule-set board's input (eval/rulesets.py)
+E9_DRU_MARK = "# e9 rule set"  # first comment of every e9 rule set's .kicad_dru (eval/rulesets.make)
+LEFT_OUT_KEEP = 50  # left-out errors kept in a row's detail (all are counted)
 # Types the evaluator always treats as errors, whatever the input project says. Floating copper
 # (track_dangling, via_dangling) is illegal copper here; unconnected_items must never be ignored or the
 # completion count would read 0.
@@ -161,6 +175,140 @@ def _bad_uuids(report: dict) -> set[str]:
         if v.get("severity") in ("error", "exclusion") or v.get("excluded"):
             out |= {it["uuid"] for it in v.get("items") or [] if it.get("uuid")}
     return out
+
+
+def _is_error(v: dict) -> bool:
+    """An error-level or excluded violation outside ENV_TYPES: what _error_count counts and _bad_uuids names."""
+    return v.get("type") not in ENV_TYPES and (v.get("severity") == "error" or drc._is_excluded(v))
+
+
+def designer_of(input_board) -> dict | None:
+    """e9: the designer list beside the input (<stem>.designer.json), None for a board without a rule set. A list
+    without its keys, or an e9 rule set (.kicad_dru) without its list, raises: never scored without it."""
+    inp = Path(input_board)
+    p = inp.with_suffix(DESIGNER_SUFFIX)
+    if p.is_file():
+        d = json.loads(p.read_text())
+        if not (isinstance(d, dict) and isinstance(d.get("errors"), list) and isinstance(d.get("owner"), dict)
+                and isinstance(d.get("at"), dict)):
+            raise ValueError(f"{p.name}: not a designer list (errors, owner, at)")
+        return d
+    dru = inp.with_suffix(".kicad_dru")
+    if dru.is_file() and E9_DRU_MARK in dru.read_text(errors="replace"):
+        raise ValueError(f"{inp.name}: an e9 rule set without its designer list ({p.name})")
+    return None
+
+
+def placement_of(tree) -> tuple[dict, dict]:
+    """(item uuid -> footprint uuid for every footprint and its pads, footprint uuid -> sorted [[x, y, angle, layer]]
+    of the footprints with that uuid). eval.rulesets.designer_list stores the same for the designer's board."""
+    owner: dict[str, str] = {}
+    at: dict[str, list] = defaultdict(list)
+    for fp in sexpr.children(tree, "footprint"):
+        u = geom.uuid_of(fp) or ""
+        a = sexpr.find(fp, "at")
+        lay = sexpr.find(fp, "layer")
+        ang = float(a[3]) if len(a) > 3 and not isinstance(a[3], list) else 0.0
+        at[u].append([round(float(a[1]), 4), round(float(a[2]), 4), round(ang % 360.0, 3),
+                      str(lay[1]) if lay is not None and len(lay) > 1 else ""])
+        owner[u] = u
+        for p in sexpr.children(fp, "pad"):
+            pu = geom.uuid_of(p)
+            if pu:
+                owner[pu] = u
+    return owner, {k: sorted(v) for k, v in at.items()}
+
+
+def _same_at(a, b) -> bool:
+    if not a or not b or len(a) != len(b):
+        return False
+    for p, q in zip(sorted(a), sorted(b)):
+        da = abs(float(p[2]) - float(q[2])) % 360.0
+        if abs(p[0] - q[0]) > 1e-3 or abs(p[1] - q[1]) > 1e-3 or min(da, 360.0 - da) > 1e-2 or p[3] != q[3]:
+            return False
+    return True
+
+
+def _is_teardrop(z) -> bool:
+    a = sexpr.find(z, "attr")
+    return a is not None and sexpr.find(a, "teardrop") is not None
+
+
+def drawn_uuids(tree) -> set[str]:
+    """uuids of copper a router draws: tracks, arcs, vias and teardrop zones. An error naming one always counts."""
+    out = {geom.uuid_of(c) or "" for c in geom.copper(tree)}
+    out |= {geom.uuid_of(z) or "" for z in sexpr.children(tree, "zone") if _is_teardrop(z)}
+    return out - {""}
+
+
+def split_errors(report: dict, designer: dict | None, tree) -> tuple[list, list]:
+    """(counted, left_out) of the report's errors (_is_error). Without a designer list nothing is left out. With
+    one, a violation is left out when the list holds one of the same type on the same sorted item uuids (each
+    designer error leaves out at most one), no item is drawn copper (drawn_uuids) or lacks a uuid, and every item
+    belongs to the same footprint as on the designer's board, standing where it stood there (or to none on both)."""
+    errs = [v for v in report.get("violations") or [] if _is_error(v)]
+    if designer is None:
+        return errs, []
+    want = Counter((e.get("type"), tuple(sorted(e.get("items") or []))) for e in designer["errors"])
+    d_owner, d_at = designer["owner"], designer["at"]
+    owner, at = placement_of(tree)
+    drawn = drawn_uuids(tree)
+    counted, left = [], []
+    for v in errs:
+        items = sorted(it.get("uuid") or "" for it in v.get("items") or [])
+        key = (v.get("type"), tuple(items))
+        ok = want[key] > 0 and bool(items) and all(u and u not in drawn for u in items)
+        for u in items if ok else []:
+            fu = owner.get(u)
+            if fu != d_owner.get(u) or (fu is not None and not _same_at(at.get(fu), d_at.get(fu))):
+                ok = False
+                break
+        if ok:
+            want[key] -= 1
+            left.append(v)
+        else:
+            counted.append(v)
+    return counted, left
+
+
+def _types(violations: list) -> dict:
+    out: dict[str, int] = {}
+    for v in violations:
+        out[v.get("type")] = out.get(v.get("type"), 0) + 1
+    return out
+
+
+def teardrops(tree) -> dict:
+    """Joints (a track or arc end on a via or a pad of its own net, on the track's layer) and teardrop zones, per
+    (net, layer); without_teardrop = the sum over (net, layer) of max(0, joints - teardrop zones). A count for the
+    report (e9: joints without a teardrop are reported, not counted in T3), not a geometric match."""
+    nm = geom.netmap(tree)
+    vias = defaultdict(list)
+    for c in sexpr.children(tree, "via"):
+        at, size = sexpr.find(c, "at"), sexpr.find(c, "size")
+        r = float(size[1]) / 2 if size is not None and len(size) > 1 else 0.0
+        vias[geom.net_of(c, nm)].append((float(at[1]), float(at[2]), r, geom.layers_of(c)))
+    pads = defaultdict(list)
+    for p in geom.pads(tree, nm):
+        if p.net:
+            pads[p.net].append(p)
+    joints: Counter = Counter()
+    for c in geom.copper(tree):
+        if sexpr.head(c) not in ("segment", "arc"):
+            continue
+        net, lay = geom.net_of(c, nm), (geom.layers_of(c) or [""])[0]
+        for x, y in geom.end_points(c):
+            on_via = any(math.hypot(x - vx, y - vy) <= vr + geom.EPS and (lays == ["*.Cu"] or lay in lays)
+                         for vx, vy, vr, lays in vias.get(net, ()))
+            if on_via or any(p.on_layer(lay) and p.contains(x, y) for p in pads.get(net, ())):
+                joints[(net, lay)] += 1
+    drops: Counter = Counter()
+    for z in sexpr.children(tree, "zone"):
+        if _is_teardrop(z):
+            lay = sexpr.find(z, "layer")
+            drops[(geom.net_of(z, nm), str(lay[1]) if lay is not None and len(lay) > 1 else "")] += 1
+    return {"joints": sum(joints.values()), "teardrop_zones": sum(drops.values()),
+            "without_teardrop": sum(max(0, n - drops[k]) for k, n in joints.items())}
 
 
 def item_nets(tree) -> dict[str, str]:
@@ -354,7 +502,7 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
     inp, rtd = Path(input_board), Path(routed_board)
     res: dict = {"evaluator": EVALUATOR, "input": str(inp), "routed": str(rtd),
                  "T0_integrity_ok": None, "T1_shorts": None, "T2_legal_completion": None, "T3_drc_errors": None,
-                 "T4_constraint_violations": None, "T5_wl_ratio": None, "T5_vias": None,
+                 "T3_all": None, "T4_constraint_violations": None, "T5_wl_ratio": None, "T5_vias": None,
                  "T5_runtime_s": runtime_s, "clean_pass": False, "flags": [], "detail": {}}
     det = res["detail"]
     integ = integrity.compare(inp, rtd)
@@ -363,35 +511,52 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
     try:
         tree = sexpr.parse_file(rtd)
         det["uuids_assigned"] = _normalize_uuids(tree)
+        designer = designer_of(inp)
         req = required_connections(inp)
         det.update(req)
         with tempfile.TemporaryDirectory(prefix="evalmet-") as tds:
             td = Path(tds)
             work = rtd if det["uuids_assigned"] == 0 else _write(tree, td / "routed.kicad_pcb")
             r = drc.run(work, rules_from=inp, severity_overrides=POLICY, return_report=True)
-            floor, old_tracks = width_floor(inp), track_keys(sexpr.parse_file(inp))
-            net_floor = widths.net_floor(inp) if WIDTH_LIMIT == "1B" else None
-            exempt = widths.neck_exempt(inp)
+            old_tracks = track_keys(sexpr.parse_file(inp))
+            if designer is None:  # e8's limits, from the input's project file
+                floor = width_floor(inp)
+                net_floor = widths.net_floor(inp) if WIDTH_LIMIT == "1B" else None
+                exempt = widths.neck_exempt(inp)
+                det["track_width_limit"] = "1B" if net_floor is not None else "1A"
+            else:  # e9: the rule set's width rules are in its .kicad_dru; the own floor only catches 0 mm tracks
+                floor, net_floor, exempt = MIN_TRACK_MM, None, None
+                det["track_width_limit"] = "rule set"
             det["track_width_floor_mm"] = floor
-            det["track_width_limit"] = "1B" if net_floor is not None else "1A"
             det["neck_check"] = exempt is not None
             own = own_checks(tree, floor, old_tracks, net_floor, exempt)
             n_err, err_types = _error_count(r)
             for o in own:
                 err_types[o["type"]] = err_types.get(o["type"], 0) + 1
+            counted, left = split_errors(r["report"], designer, tree)
             res["T1_shorts"], short_detail = count_shorts(r["report"], item_nets(tree))
             det["shorts"] = short_detail | {"kicad_short_violations": r["shorts"]}
-            res["T3_drc_errors"] = n_err + len(own)
+            res["T3_all"] = n_err + len(own)
+            res["T3_drc_errors"] = res["T3_all"] - len(left)
             capped = sorted(t for t, sev in r["by_type"].items()
                             if t != "unconnected_items" and sum(sev.values()) >= VIOLATION_CAP)
             det.update({"kicad_version": r["kicad_version"], "error_types": err_types, "own_checks": own[:20],
                         "capped_types": capped, "unconnected_raw": r["unconnected"],
                         "drc_runtime_s": r["runtime_s"], "ignored_rules": r["ignored_rules"],
-                        "excluded": r["excluded"]})
-            # legal completion: delete copper named in any error and strip fills of zones named in any error,
+                        "excluded": r["excluded"], "rule_set": designer is not None})
+            if designer is not None:
+                lt = _types(left)
+                det["counted_types"] = {t: n - lt.get(t, 0) for t, n in err_types.items() if n - lt.get(t, 0)}
+                det["left_out"] = {"n": len(left), "types": lt,
+                                   "first": [{"type": v.get("type"),
+                                              "items": sorted(it.get("uuid") or "" for it in v.get("items") or [])}
+                                             for v in left[:LEFT_OUT_KEEP]]}
+                det["designer_capped"] = sorted(set(designer.get("capped_types") or []) & set(err_types))
+                det["teardrops"] = teardrops(tree)
+            # legal completion: delete copper named in any counted error and strip fills of zones named in one,
             # repeated until no copper is named (the 199-per-type cap can hide items in the first report)
             legal = copy.deepcopy(tree)
-            bad = _bad_uuids(r["report"]) | {o["uuid"] for o in own if o["uuid"]}
+            bad = _bad_uuids({"violations": counted}) | {o["uuid"] for o in own if o["uuid"]}
             deleted, stripped, rounds = 0, 0, 0
             while True:
                 cu = {geom.uuid_of(c) for c in geom.copper(legal)}
@@ -412,7 +577,8 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
                 rr = drc.run(_write(legal, td / f"legal{rounds}.kicad_pcb"), rules_from=inp,
                              severity_overrides=POLICY, return_report=True)
                 again = own_checks(legal, floor, old_tracks, net_floor, exempt)
-                bad = _bad_uuids(rr["report"]) | {o["uuid"] for o in again if o["uuid"]}
+                bad = (_bad_uuids({"violations": split_errors(rr["report"], designer, legal)[0]})
+                       | {o["uuid"] for o in again if o["uuid"]})
             det.update({"deleted_copper": deleted, "stripped_zone_fills": stripped, "prune_rounds": rounds})
             if rounds == 0 and r["unconnected"] < UNCONNECTED_CAP:
                 after = r["unconnected"]
@@ -433,7 +599,7 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
     except (drc.DRCError, OSError, ValueError, KeyError, IndexError, TypeError) as e:
         res["flags"].append("error")
         det["error"] = f"{type(e).__name__}: {e}"[:500]
-        for k in ("T1_shorts", "T2_legal_completion", "T3_drc_errors", "T5_wl_ratio", "T5_vias"):
+        for k in ("T1_shorts", "T2_legal_completion", "T3_drc_errors", "T3_all", "T5_wl_ratio", "T5_vias"):
             res[k] = None
     if not res["T0_integrity_ok"]:
         res["flags"].append("T0")

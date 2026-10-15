@@ -1,0 +1,216 @@
+{
+ "id": "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+ "layers": 2,
+ "pads": 213,
+ "band": "medium",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.5,
+   "own": 0.5,
+   "reason": "board's own stricter rule"
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard"
+  },
+  "min_via_diameter": {
+   "value": 1.5,
+   "own": 1.5,
+   "reason": "board's own stricter rule"
+  },
+  "min_through_hole_diameter": {
+   "value": 0.8,
+   "own": 0.8,
+   "reason": "board's own stricter rule"
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard"
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.5,
+   "own": 0.5,
+   "reason": "board's own stricter rule"
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard"
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard"
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.7,
+    "own": 0.7,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 1.5,
+    "own": 1.5,
+    "reason": "designer's class"
+   }
+  },
+  {
+   "name": "INS_BUS",
+   "track_width": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.5,
+    "own": 0.5,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 1.5,
+    "own": 1.5,
+    "reason": "designer's class"
+   }
+  },
+  {
+   "name": "LEDS",
+   "track_width": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 1.5,
+    "own": 1.5,
+    "reason": "designer's class"
+   }
+  },
+  {
+   "name": "MODULE NETS",
+   "track_width": {
+    "value": 0.5,
+    "own": 0.5,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.2,
+    "own": 0.2,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 1.5,
+    "own": 1.5,
+    "reason": "designer's class"
+   }
+  },
+  {
+   "name": "OUTS BUS",
+   "track_width": {
+    "value": 0.7,
+    "own": 0.7,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.5,
+    "own": 0.5,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 1.5,
+    "own": 1.5,
+    "reason": "designer's class"
+   }
+  },
+  {
+   "name": "PONCHO_CONNECTORS",
+   "track_width": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 1.5,
+    "own": 1.5,
+    "reason": "designer's class"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.7,
+   "classes": [
+    "OUTS BUS"
+   ],
+   "nets": 2
+  },
+  {
+   "min": 0.8,
+   "classes": [
+    "Default",
+    "INS_BUS",
+    "LEDS",
+    "PONCHO_CONNECTORS"
+   ],
+   "nets": 67
+  }
+ ],
+ "parts": [],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {
+  "courtyards_overlap": 3,
+  "solder_mask_bridge": 33
+ },
+ "designer_capped": []
+}

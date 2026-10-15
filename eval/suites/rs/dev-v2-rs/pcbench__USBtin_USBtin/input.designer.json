@@ -1,0 +1,78 @@
+{
+ "kicad_version": "9.0.8",
+ "errors": [
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "6266e905-d0e3-4ecf-b7b7-6cfe50a9b0d8",
+    "aae9f859-c8a4-45fc-be22-3ad183f1823c"
+   ],
+   "desc": [
+    "PTH pad 1 [+5V] of J1",
+    "PTH pad 4 [GND] of J1"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "6266e905-d0e3-4ecf-b7b7-6cfe50a9b0d8",
+    "aae9f859-c8a4-45fc-be22-3ad183f1823c"
+   ],
+   "desc": [
+    "PTH pad 1 [+5V] of J1",
+    "PTH pad 4 [GND] of J1"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "79147c29-fe73-420c-901a-cc80a3549aaa",
+    "98152c2d-2df6-4a71-b383-bbda1784c32d"
+   ],
+   "desc": [
+    "PTH pad 2 [/D-] of J1",
+    "PTH pad 3 [/D+] of J1"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "79147c29-fe73-420c-901a-cc80a3549aaa",
+    "98152c2d-2df6-4a71-b383-bbda1784c32d"
+   ],
+   "desc": [
+    "PTH pad 2 [/D-] of J1",
+    "PTH pad 3 [/D+] of J1"
+   ]
+  }
+ ],
+ "by_type": {
+  "solder_mask_bridge": 4
+ },
+ "capped_types": [],
+ "owner": {
+  "6266e905-d0e3-4ecf-b7b7-6cfe50a9b0d8": "00000000-0000-0000-0000-00005dacdfbb",
+  "79147c29-fe73-420c-901a-cc80a3549aaa": "00000000-0000-0000-0000-00005dacdfbb",
+  "98152c2d-2df6-4a71-b383-bbda1784c32d": "00000000-0000-0000-0000-00005dacdfbb",
+  "aae9f859-c8a4-45fc-be22-3ad183f1823c": "00000000-0000-0000-0000-00005dacdfbb"
+ },
+ "at": {
+  "00000000-0000-0000-0000-00005dacdfbb": [
+   [
+    118.113,
+    157.32,
+    270.0,
+    "F.Cu"
+   ]
+  ]
+ },
+ "reference_sha256": "3f9c0bfd9395419278fd99b9f1597cd1d416c869aa7659256dfc2ed0b170e612",
+ "rules_files": {
+  ".kicad_pro": "5501d9b4027769095ca3612e7f2b206a5dcbede5b967663d0c094f4c85cb3ac2",
+  ".kicad_dru": "13a697b734458bbcd7c039225ae1880f790b7c81abffda3fa0768192098f4b74"
+ }
+}

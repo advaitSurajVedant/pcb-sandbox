@@ -26,9 +26,17 @@ Numbers: dev-v2 56 boards (26/13/17 small/medium/large), 31 with designer errors
 designer errors (courtyards_overlap only). Capped designer lists (3, dev-v2): Horticulture annular_width,
 badge2016 solder_mask_bridge, karabas-nano solder_mask_bridge.
 
-NEXT (step 2): move rule sets into eval/suites with sha256 manifest + overlay (like eval/w1_cases.py); metrics:
-rule-set DRC, exempt by (type, sorted item uuids) vs designer list, T3 + T3_all, left-out errors and teardrop
-count in detail, drop e8 width/neck own-checks; complete capped lists (footprint-group partition) or flag rows;
-canaries (designer-only courtyard overlap clean; track near pad not clean; placed-part overlap fails P0);
-EVALUATOR="e9", re-pin test_p1_release, release record with the tree rule. Step 3: score v21/v23/v25 dev-v2 and
-grid/placement-v4/joint-search-v2 place-v2 (e8 job ENDED exit 0 at 20:28; read nothing from it; no waves 2-3).
+Step 2a DONE 10-14 (cycle 20261014-204009-c1; handoff comms/handoffs/referee/2026-10-14-pcb-mrxc-step2a.md):
+- Suite form "rs": eval/suites/rs/<suite>-rs/ (old case + 4 overlay files, sha256 each, successor_of old manifest
+  sha); `python -m eval.rulesets freeze <suite> [--replace]`; reader eval/rs_cases.py (checked BEFORE w1).
+- Designer list now has owner (item uuid → fp uuid) + at (fp uuid → [[x,y,angle,layer]]); left out only if same
+  type + sorted uuids, entry used once, no drawn copper/teardrop zone, every owner fp at the same spot.
+- Rows: T3_all + T3_drc_errors (= T3_all − left out, clean_pass reads it); boards with no designer list = e8 rules.
+- Lesson: new DETAIL_KEYS go AFTER the form keys and test_w1_cases pins the order and count — update it there.
+- Caveat: place_view default dest runs/suites/place-v2-rs is shared → concurrent place runs pass their own dest.
+- test_p1_release red until 2b pins rulesets.py, rs_cases.py, eval/suites/rs/**, changed readers, test_rs_e9.py.
+NEXT: pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
+table), h325 step 2 (T2 over them, 4 layout numbers, DETAIL_KEYS), then 2b: capped lists or flagged rows,
+canaries (designer-only overlap clean; track near pad not clean; placed-part overlap fails P0; designer-open
+connection; zone connection), pins, ONE rfc for eval/VERSION e9. Step 3: RELEASES line + 6-run gpu-run job
+(v21/v23/v25 dev-v2; grid/placement-v4/joint-search-v2 place-v2). Step 4: tables, clean per size band first.

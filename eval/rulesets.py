@@ -36,10 +36,13 @@ place-v2: both suites' reference boards are the designers' placed boards without
             the gap is the smallest distance between the two outlines, negative when they overlap.
   designer  the reference board, checked once with the rule set by eval.drc.run with metrics.POLICY: every
             error-level or excluded violation except metrics.ENV_TYPES, as {type, items (uuids), severity, desc};
-            unconnected items are not listed. eval.metrics leaves out a routed board's error whose type and item
-            uuid set equal one of these.
+            unconnected items are not listed; with each named item's footprint (owner) and where that footprint
+            stood (at). eval.metrics.split_errors leaves out a routed board's error whose type and item uuid set
+            equal one of these, on no drawn copper, its footprints where they stood.
 
     uv run python -m eval.rulesets build <dev-v2|place-v2> <out_dir>   rule sets + designer lists, one JSON line
+    uv run python -m eval.rulesets freeze <dev-v2|place-v2>            the rs suite eval/suites/rs/<suite>-rs/
+                                                                       (eval/rs_cases.py), one JSON line
 """
 from __future__ import annotations
 
@@ -47,6 +50,7 @@ import argparse
 import copy
 import json
 import math
+import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -392,7 +396,12 @@ def designer_list(reference_pcb, rules_dir) -> dict:
     # a type counts as capped only if it holds counted errors (warning-only types never reach T3)
     capped = sorted(t for t, sev in r["by_type"].items()
                     if t in by and sum(sev.values()) >= metrics.VIOLATION_CAP)
+    # where each named footprint stood (itself or through a pad): metrics.split_errors leaves an error out only when
+    # its footprints stand there on the scored board
+    owner, at = metrics.placement_of(sexpr.parse(Path(reference_pcb).read_text()))
+    d_owner = {u: owner[u] for e in errs for u in e["items"] if u in owner}
     return {"kicad_version": r["kicad_version"], "errors": errs, "by_type": by, "capped_types": capped,
+            "owner": dict(sorted(d_owner.items())), "at": {f: at[f] for f in sorted(set(d_owner.values()))},
             "reference_sha256": r["board_sha256"], "rules_files": {k: v["sha256"] for k, v in r["rules_files"].items()}}
 
 
@@ -433,13 +442,59 @@ def build_one(bid, inp, ref, out_dir):
     return rec
 
 
+OLD = {"dev-v2": "eval/suites/dev-v2.json", "place-v2": "eval/suites/place-v2.json"}
+
+
+def freeze(suite: str, jobs: int = 4, replace: bool = False) -> dict:
+    """Write the rs suite <suite>-rs (eval/rs_cases.py): every board's rule set and designer list under
+    eval/suites/rs/<suite>-rs/<id>/ and the manifest listing every file of each case by sha256. An existing manifest
+    is kept unless replace (only before the rs suite's release)."""
+    from eval import rs_cases
+    from eval.suites import build
+
+    name = f"{suite}-rs"
+    d = rs_cases.RS / name
+    man_p = d / f"{name}.json"
+    if man_p.exists() and not replace:
+        raise SystemExit(f"{man_p} exists: an rs suite is frozen (--replace only before its release)")
+    if d.exists():
+        shutil.rmtree(d)
+    d.mkdir(parents=True)
+    cases = suite_cases(suite)
+    with ThreadPoolExecutor(jobs) as ex:
+        recs = list(ex.map(lambda c: build_one(*c, d), cases))
+    boards, kv = [], set()
+    for (bid, inp, _ref), rec in zip(cases, recs):
+        files = {f.name: build.sha256(f) for f in inp.parent.iterdir() if f.is_file()}
+        files.update({n: build.sha256(d / bid / n) for n in rs_cases.OVERLAY})
+        kv.add(json.loads((d / bid / DES).read_text())["kicad_version"])
+        boards.append({"id": bid, "pads": rec["pads"], "band": rec["band"], "sha256": dict(sorted(files.items()))})
+    man = {"suite": name, "form": "rs", "version": 1, "evaluator": "e9",
+           "successor_of": {"suite": suite, "manifest": OLD[suite], "sha256": build.sha256(ROOT / OLD[suite])},
+           "generator": {"path": "eval/rulesets.py", "sha256": build.sha256(Path(__file__))},
+           "kicad_version": sorted(kv), "bands": {b: sum(x["band"] == b for x in boards) for _t, b in BANDS},
+           "rule": "every old file byte for byte, except input.kicad_pro (the rule set); input.kicad_dru, "
+                   "input.rules.json and input.designer.json added (eval/rulesets.py)",
+           "boards": boards}
+    man_p.write_text(json.dumps(man, indent=1) + "\n")
+    return {"suite": name, "boards": len(boards), "bands": man["bands"], "kicad_version": man["kicad_version"],
+            "with_designer_errors": sum(1 for r in recs if r["designer_by_type"]),
+            "designer_capped": {r["id"]: r["designer_capped"] for r in recs if r["designer_capped"]}}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["build"])
+    ap.add_argument("cmd", choices=["build", "freeze"])
     ap.add_argument("suite")
-    ap.add_argument("out_dir")
+    ap.add_argument("out_dir", nargs="?")
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--replace", action="store_true")
     a = ap.parse_args(argv)
+    if a.cmd == "freeze":
+        print(json.dumps(freeze(a.suite, a.jobs, a.replace)))
+        return 0
+    if not a.out_dir:
+        ap.error("build needs an out_dir")
     cases = suite_cases(a.suite)
     with ThreadPoolExecutor(a.jobs) as ex:
         recs = list(ex.map(lambda c: build_one(*c, a.out_dir), cases))
