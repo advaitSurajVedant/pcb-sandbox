@@ -87,7 +87,17 @@
    "nets": 156
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "ref": "U6",
+   "uuid": "00000000-0000-0000-0000-00005d1f4edf",
+   "courtyard": true,
+   "min_pad_gap": 0.2,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins"
+  }
+ ],
  "no_courtyard": [],
  "skipped": [],
  "pads_without_uuid": 0,

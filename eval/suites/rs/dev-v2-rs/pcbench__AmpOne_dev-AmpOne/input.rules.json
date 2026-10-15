@@ -110,7 +110,26 @@
    "nets": 79
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "ref": "U301",
+   "uuid": "00000000-0000-0000-0000-0000589cb9a2",
+   "courtyard": false,
+   "min_pad_gap": 0.16,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U302",
+   "uuid": "00000000-0000-0000-0000-0000589cb9d0",
+   "courtyard": false,
+   "min_pad_gap": 0.16,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins"
+  }
+ ],
  "no_courtyard": [],
  "skipped": [],
  "pads_without_uuid": 0,

@@ -1,0 +1,21 @@
+{
+  "run_id": "2026-10-15-builder-fpxu-lanes-01",
+  "role": "builder",
+  "task": "pcb-fpxu",
+  "hypothesis": "lanes drawn at pitch inside the planned corridors and fixed into Freerouting reduce its unrouted joins on 4_digit_hex_display vs v25 alone",
+  "commit": "working tree on 8218a98b (scripts/lanes_trial.py)",
+  "config": {"router": "fr-keepout v25 + fixed lanes (type fix)", "board": "4_digit_hex_display_4_digit_display", "stripped": true,
+             "groups": 18, "placed": 12, "lanes_drawn": 17, "lanes_dropped_pad_hit": 14},
+  "dataset": "runs/fixtures/4_digit_hex_display_4_digit_display (tracks removed)",
+  "seeds": [0],
+  "budget": {"wall_s": 400, "gpu_h": 0},
+  "used": {"wall_s": 324, "gpu_h": 0},
+  "outputs": ["runs/builder/pcb-fpxu/step5b/4_digit_hex_display_4_digit_display/result_AB.json"],
+  "informational_metrics": {
+    "A_v25_fr_unrouted": 22, "A_fr_violations": 0, "A_after_unconnected": 45,
+    "B_lanes_fr_unrouted": 33, "B_fr_violations": 222, "B_after_unconnected": 58,
+    "lane_segments_in_board": 367, "lane_segments_surviving_import_and_legalize": 63
+  },
+  "status": "done",
+  "note": "Negative as built. Freerouting kept the fixed wires (type fix accepted, no refusal), but my lanes break rules: the log warns wire corners outside board bounds, 222 violations, legalize deletes 304 of 367 segments. Cause is lane geometry (side-midpoint vertices every cell, miter offsets, no clearance check against other lanes/edge/keepouts), not Freerouting."
+}

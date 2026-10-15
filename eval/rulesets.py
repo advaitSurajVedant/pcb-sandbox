@@ -30,7 +30,11 @@ place-v2: both suites' reference boards are the designers' placed boards without
   parts     .kicad_dru, after the width rules (a later rule wins in KiCad 9.0.8, verified): for a footprint whose
             copper pads (one with a net, the other of another net or netless, on a shared copper layer) are closer
             than their class clearance, a clearance rule at its smallest pad gap, never below the advanced gap
-            ("fine pitch"); for a footprint where a track of its net's class width, entering a pad along the pad's
+            ("fine pitch"); for a fine-pitch footprint (pin pitch, see pitch(), at most FINE_PITCH 0.65 mm: the
+            0.65 mm TSSOP/SSOP boundary; IPC's fine-pitch technology starts near 0.635 mm, 25 mil, quoted from the
+            Referee's knowledge) the advanced gap at its pins whatever its pad gaps (R6 of REVIEW c20261014-232323:
+            the designer's boards route at 0.10 mm next to 0.65 mm pins); for a footprint where a track of its net's
+            class width (necks are worked out without R6's loosening), entering a pad along the pad's
             long side, would come closer than that clearance to a neighbouring pad, a track_width rule (the neck)
             at the board's min track, or at the pad's narrow side (never below the advanced track) when the pad is
             narrower. Condition: intersectsCourtyard(ref). A footprint without a courtyard (listed under
@@ -67,6 +71,7 @@ STD = {"min_track_width": 0.15, "min_clearance": 0.15, "min_via_diameter": 0.6, 
        "min_via_annular_width": 0.13, "min_copper_edge_clearance": 0.3, "min_hole_clearance": 0.25,
        "min_hole_to_hole": 0.25}
 ADV_TRACK, ADV_GAP = 0.10, 0.10
+FINE_PITCH = 0.65  # R6: a part whose pin pitch is at most this is fine pitch (the 0.65 mm TSSOP/SSOP boundary)
 EPS = 1e-4
 PRO, DRU, REC, DES = "input.kicad_pro", "input.kicad_dru", "input.rules.json", "input.designer.json"
 COPPER_TYPES = ("smd", "thru_hole", "connect")
@@ -144,6 +149,20 @@ def gap(a: P, b: P) -> float:
     na, nb = len(a.poly), len(b.poly)
     d = min(_seg_dist(q, b.poly[i], b.poly[(i + 1) % nb]) for q in a.poly for i in range(nb))
     return min(d, min(_seg_dist(q, a.poly[i], a.poly[(i + 1) % na]) for q in b.poly for i in range(na)))
+
+
+def pitch(ps) -> float | None:
+    """A part's pin pitch: the smallest centre distance of two of its copper pads with different pad numbers on a
+    shared copper layer (copies of one pad, e.g. an exposed pad's vias, do not count)."""
+    best = None
+    for i in range(len(ps)):
+        for j in range(i + 1, len(ps)):
+            a, b = ps[i], ps[j]
+            if a.cu & b.cu and a.number and b.number and a.number != b.number:
+                d = math.hypot(a.cx - b.cx, a.cy - b.cy)
+                if d > EPS and (best is None or d < best):
+                    best = d
+    return best
 
 
 def _cu_set(layers, n_inner: int) -> frozenset:
@@ -367,29 +386,39 @@ def make(input_pcb, input_pro, own_keys=None) -> tuple[dict, str, dict]:
                     v = W0 if p.minor >= W0 - EPS else max(ADV_TRACK, floor3(p.minor))
                     neck = v if neck is None else min(neck, v)
                     neck_nets.add(p.net)
-        if c_fp is None and neck is None:
+        p_fp = pitch(ps)  # R6: a fine-pitch part's pins get the fab's advanced gap (the neck above is unchanged)
+        c_r6 = ADV_GAP if (p_fp is not None and p_fp <= FINE_PITCH + EPS
+                           and (c_fp is None or c_fp > ADV_GAP + EPS)) else None
+        if c_fp is None and neck is None and c_r6 is None:
             continue
         crt = fps[ref]["courtyard"]
         rec = {"ref": ref, "uuid": fps[ref]["uuid"], "courtyard": crt, "min_pad_gap": round(min(t[2] for t in pairs), 4)}
+        if p_fp is not None and p_fp <= FINE_PITCH + EPS:
+            rec["pitch"] = round(p_fp, 4)
         clear_nets = sorted({p.net for a, b, _g in tight for p in (a, b) if p.net})
         if any("'" in n or '"' in n for n in clear_nets) or any("'" in n or '"' in n for n in neck_nets):
             skipped.append({"part": ref, "why": "quote in a net name"})
             continue
-        if c_fp is not None:
+        if c_fp is not None or c_r6 is not None:
+            c_out = c_r6 if c_r6 is not None else c_fp
             if crt:
                 cond = f"A.intersectsCourtyard('{ref}') || B.intersectsCourtyard('{ref}')"
-            else:  # no courtyard: the part's pads, and tracks of the part's tight nets against each other
+            elif clear_nets:  # no courtyard: the part's pads, and tracks of the part's tight nets against each other
                 ina = " || ".join(f"A.NetName == '{n}'" for n in clear_nets)
                 cond = f"A.memberOfFootprint('{ref}') || (({ina}) && ({ina.replace('A.', 'B.')}))"
                 rec["clearance_nets"] = clear_nets
-            dru.append(f"(rule \"e9 fine pitch {ref}\" (condition \"{cond}\") (constraint clearance (min {mm(c_fp)})))")
-            rec["clearance"] = c_fp
-            low = min(t[2] for t in tight)
-            rec["clearance_reason"] = (("fine pitch: pad gap below the standard gap, fab advanced limit"
+            else:  # no courtyard and no tight pads: the part's pads
+                cond = f"A.memberOfFootprint('{ref}') || B.memberOfFootprint('{ref}')"
+            dru.append(f"(rule \"e9 fine pitch {ref}\" (condition \"{cond}\") (constraint clearance (min {mm(c_out)})))")
+            rec["clearance"] = c_out
+            low = min(t[2] for t in tight) if tight else None
+            rec["clearance_reason"] = ((f"fine pitch: pin pitch {mm(p_fp)} <= {mm(FINE_PITCH)}, fab advanced gap at "
+                                        "its pins" if c_r6 is not None else
+                                        "fine pitch: pad gap below the standard gap, fab advanced limit"
                                         if c_fp < STD["min_clearance"] - EPS else
                                         "fine pitch: pad gap below the class clearance")
                                        + ("; pads closer than the advanced gap stay the designer's errors"
-                                          if low < ADV_GAP - EPS else ""))
+                                          if low is not None and low < ADV_GAP - EPS else ""))
         if neck is not None:
             if crt:
                 cond = f"A.intersectsCourtyard('{ref}')"

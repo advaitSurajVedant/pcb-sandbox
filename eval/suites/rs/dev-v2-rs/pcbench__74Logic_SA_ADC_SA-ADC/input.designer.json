@@ -1551,7 +1551,7 @@
  "reference_sha256": "34332725ef13415e89cbe7a2d7823c4ebec5765c7004fd4094ed7a3c414f5bee",
  "rules_files": {
   ".kicad_pro": "779714dd152723044f1905840742170f0b0371bcae359282c98704edb4e11751",
-  ".kicad_dru": "248d206eca7357ea5aa072f2b43cc1a246879eb50e9ad39aa70eb75e01a3b01b"
+  ".kicad_dru": "5e53dbb07ad1e846421c0021d75107e8dd0ab88560f34a265f31b95f30564011"
  },
  "zone_refill": {
   "zones": 0,

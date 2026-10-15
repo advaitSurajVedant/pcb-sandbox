@@ -116,6 +116,9 @@
    "uuid": "00000000-0000-0000-0000-0000548c604c",
    "courtyard": false,
    "min_pad_gap": 0.2438,
+   "pitch": 0.4928,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.4928mm <= 0.65mm, fab advanced gap at its pins",
    "neck_nets": [
     "+3.3VADC",
     "/3.3V_ISO",

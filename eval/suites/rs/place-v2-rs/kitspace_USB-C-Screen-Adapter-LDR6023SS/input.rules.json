@@ -87,7 +87,35 @@
    "nets": 48
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "ref": "J1",
+   "uuid": "00000000-0000-0000-0000-00005df74d08",
+   "courtyard": false,
+   "min_pad_gap": 0.2,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U2",
+   "uuid": "00000000-0000-0000-0000-00005df74e1f",
+   "courtyard": false,
+   "min_pad_gap": 0.3,
+   "pitch": 0.6,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.6mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U3",
+   "uuid": "00000000-0000-0000-0000-00005df74e3f",
+   "courtyard": true,
+   "min_pad_gap": 0.2,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  }
+ ],
  "no_courtyard": [],
  "skipped": [],
  "pads_without_uuid": 0,
