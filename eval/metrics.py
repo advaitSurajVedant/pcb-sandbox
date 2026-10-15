@@ -15,6 +15,9 @@ uuids, none of its items is copper the board's router drew (track, arc, via, tea
 (itself or through a pad) stands where it stood on the designer's board. T3_all keeps every error; the left-out ones
 are in detail["left_out"]; legal completion prunes only copper named in a counted error. Joints without a teardrop are
 counted in detail["teardrops"], never in T3. A board without a designer list is scored as under e8.
+Before its DRC, a rule-set board's zones are refilled under its rule set on the scorer's working copy (eval/refill.py,
+record in detail["zone_refill"]); the legal-completion rounds keep that fill minus the pruned copper and the stripped
+fills (no second refill). The integrity check reads the files as written.
 """
 from __future__ import annotations
 
@@ -33,6 +36,7 @@ from eval import drc, geom, integrity, sexpr
 from eval import widths  # noqa: E402,I001  (e8)
 from eval import connectivity  # noqa: E402,I001  (e9, pcb-h325)
 from eval import layout  # noqa: E402,I001  (e9, pcb-h325 step 2-ii)
+from eval import refill  # noqa: E402,I001  (e9, pcb-mrxc 2b-0a: zones refilled before DRC and connectivity)
 from eval.sexpr import Q
 
 EVALUATOR = "e9"
@@ -522,8 +526,14 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
         det.update(req)
         with tempfile.TemporaryDirectory(prefix="evalmet-") as tds:
             td = Path(tds)
-            work = rtd if det["uuids_assigned"] == 0 else _write(tree, td / "routed.kicad_pcb")
+            fill = None
+            if designer is not None:  # e9 (R2): zones refilled under the rule set before DRC and connectivity
+                fill = det["zone_refill"] = refill.refill_tree(tree, inp, td)
+            fresh = det["uuids_assigned"] == 0 and not (fill and fill["zones"])
+            work = rtd if fresh else _write(tree, td / "routed.kicad_pcb")
             r = drc.run(work, rules_from=inp, severity_overrides=POLICY, return_report=True)
+            if fill is not None:
+                refill.check_version(fill, r["kicad_version"])
             old_tracks = track_keys(sexpr.parse_file(inp))
             if designer is None:  # e8's limits, from the input's project file
                 floor = width_floor(inp)

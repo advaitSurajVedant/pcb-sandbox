@@ -14,7 +14,11 @@ RULES (one rule set a board, from the input's project file and pads; no designer
 place-v2: both suites' reference boards are the designers' placed boards without tracks)
   board     design_settings.rules: min_track_width, min_clearance, min_via_diameter, min_through_hole_diameter,
             min_via_annular_width, min_copper_edge_clearance, min_hole_clearance, min_hole_to_hole =
-            max(standard, the board's own value): "fab standard" or "board's own stricter rule".
+            max(standard, the board's own value): "fab standard" or "board's own stricter rule". A value counts as
+            the board's own only if the designer's own file sets it (designer_sets: a KiCad 4/5 file's setup holds
+            trace_min, via_min_size, via_min_drill, hole_to_hole_min; from KiCad 6 on, its .kicad_pro); else the
+            fab standard (2b-0a, lead ruling R1: the conversion's KiCad defaults, e.g. edge 0.5, are not the
+            designer's).
   classes   the designer's net classes, names and net patterns unchanged; per class track_width >= board min track,
             clearance >= board min clearance, via_drill >= min drill, via_diameter >= max(min via pad,
             drill + 2 x annular ring), rounded up to 0.01. Power and ground keep their wider widths.
@@ -34,7 +38,8 @@ place-v2: both suites' reference boards are the designers' placed boards without
             part's tight nets, the neck by the nets that need it (along their whole wires).
   gap       pad shapes as polygons (circle and oval 16 points, others their rectangle), rotated by the pad's angle;
             the gap is the smallest distance between the two outlines, negative when they overlap.
-  designer  the reference board, checked once with the rule set by eval.drc.run with metrics.POLICY: every
+  designer  the reference board, its zones refilled under the rule set (eval/refill.py, as the scorer refills a
+            routed board's), checked once with the rule set by eval.drc.run with metrics.POLICY: every
             error-level or excluded violation except metrics.ENV_TYPES, as {type, items (uuids), severity, desc};
             unconnected items are not listed; with each named item's footprint (owner) and where that footprint
             stood (at). eval.metrics.split_errors leaves out a routed board's error whose type and item uuid set
@@ -205,15 +210,47 @@ def _num(v):
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
-def board_rules(pro: dict) -> dict:
+# 2b-0a (lead ruling R1, REVIEW c20261014-223635): a value the designer's own file does not set is not "the board's
+# own stricter rule" (the conversion to KiCad 9 writes KiCad's defaults, e.g. copper to edge 0.5, for settings a
+# KiCad 4/5 file cannot hold). The board-rule settings a KiCad 4/5 file's (setup) can hold, by their KiCad 9 names:
+OLD_SETUP = {"trace_min": "min_track_width", "via_min_size": "min_via_diameter",
+             "via_min_drill": "min_through_hole_diameter", "hole_to_hole_min": "min_hole_to_hole"}
+KICAD6_FORMAT = 20200000  # board file versions from KiCad 6 on are dates from 2020 on (KiCad 4/5: 3, 4, 2016-2017)
+
+
+def designer_sets(raw_pcb) -> frozenset:
+    """The STD keys the designer's own board file (and, from KiCad 6 on, its project file) sets."""
+    raw = Path(raw_pcb)
+    tree = sexpr.parse(raw.read_text(errors="replace"))
+    ver = sexpr.find(tree, "version")
+    if ver is None or len(ver) < 2:
+        raise ValueError(f"{raw}: no file version")
+    if int(str(ver[1])) >= KICAD6_FORMAT:
+        pros = sorted(raw.parent.glob("*.kicad_pro"))
+        if not pros:
+            return frozenset()
+        rules = json.loads(pros[0].read_text())["board"]["design_settings"].get("rules", {})
+        return frozenset(k for k in STD if k in rules)
+    setup = sexpr.find(tree, "setup") or []
+    return frozenset(OLD_SETUP[sexpr.head(c)] for c in setup[1:]
+                     if isinstance(c, list) and sexpr.head(c) in OLD_SETUP)
+
+
+def board_rules(pro: dict, own_keys=None) -> dict:
+    """max(fab standard, the board's own value) per STD key. own_keys: the keys the designer's own file sets
+    (designer_sets); a key outside it is the fab standard whatever the input project says. None: every key of the
+    project counts as the designer's (boards made here, tests)."""
     rules = pro["board"]["design_settings"]["rules"]
     out = {}
     for k, std in STD.items():
         own = _num(rules.get(k)) or 0.0
-        if own > std + EPS:
+        theirs = own_keys is None or k in own_keys
+        if theirs and own > std + EPS:
             out[k] = {"value": round(own, 4), "own": own, "reason": "board's own stricter rule"}
         else:
             out[k] = {"value": std, "own": own, "reason": "fab standard"}
+        if own_keys is not None:
+            out[k]["designer_file_sets"] = k in own_keys
     return out
 
 
@@ -247,12 +284,12 @@ def _class_param(pro: dict, net: str, key: str) -> float | None:
     return None
 
 
-def make(input_pcb, input_pro) -> tuple[dict, str, dict]:
-    """(rule-set project dict, .kicad_dru text, record with every value and its reason)."""
+def make(input_pcb, input_pro, own_keys=None) -> tuple[dict, str, dict]:
+    """(rule-set project dict, .kicad_dru text, record with every value and its reason). own_keys: board_rules."""
     tree = sexpr.parse(Path(input_pcb).read_text())
     pro = json.loads(Path(input_pro).read_text())
     out = copy.deepcopy(pro)
-    br = board_rules(pro)
+    br = board_rules(pro, own_keys)
     rules = out["board"]["design_settings"]["rules"]
     for k, v in br.items():
         rules[k] = v["value"]
@@ -377,10 +414,22 @@ def make(input_pcb, input_pro) -> tuple[dict, str, dict]:
 
 
 def designer_list(reference_pcb, rules_dir) -> dict:
-    from eval import metrics  # late: metrics imports this module's readers in e9
+    """2b-0a (R2): the reference's zones are refilled under the rule set on a working copy first (eval/refill.py),
+    as the scorer refills a routed board's, so a spoke or fill error the refill brings is the designer's own."""
+    import tempfile
 
-    r = drc.run(reference_pcb, rules_from=Path(rules_dir) / "input.kicad_pcb", severity_overrides=metrics.POLICY,
-                return_report=True)
+    from eval import metrics, refill  # late: metrics imports this module's readers in e9
+
+    rules_from = Path(rules_dir) / "input.kicad_pcb"
+    ref_tree = sexpr.parse(Path(reference_pcb).read_text())
+    with tempfile.TemporaryDirectory(prefix="rsdes-") as tds:
+        fill = refill.refill_tree(ref_tree, rules_from, tds)
+        work = Path(reference_pcb)
+        if fill["zones"]:
+            work = Path(tds) / "reference.kicad_pcb"
+            work.write_text(sexpr.dump(ref_tree) + "\n")
+        r = drc.run(work, rules_from=rules_from, severity_overrides=metrics.POLICY, return_report=True)
+    refill.check_version(fill, r["kicad_version"])
     errs = []
     for v in r["report"].get("violations") or []:
         if v.get("type") in metrics.ENV_TYPES:
@@ -402,7 +451,9 @@ def designer_list(reference_pcb, rules_dir) -> dict:
     d_owner = {u: owner[u] for e in errs for u in e["items"] if u in owner}
     return {"kicad_version": r["kicad_version"], "errors": errs, "by_type": by, "capped_types": capped,
             "owner": dict(sorted(d_owner.items())), "at": {f: at[f] for f in sorted(set(d_owner.values()))},
-            "reference_sha256": r["board_sha256"], "rules_files": {k: v["sha256"] for k, v in r["rules_files"].items()}}
+            "reference_sha256": drc._sha256(Path(reference_pcb)),
+            "rules_files": {k: v["sha256"] for k, v in r["rules_files"].items()},
+            "zone_refill": {k: fill[k] for k in ("zones", "refilled", "pcbnew")}}
 
 
 # ---------------------------------------------------------------- suites
@@ -432,7 +483,12 @@ def suite_cases(suite: str) -> list[tuple[str, Path, Path]]:
 def build_one(bid, inp, ref, out_dir):
     d = Path(out_dir) / bid
     d.mkdir(parents=True, exist_ok=True)
-    pro, dru, rec = make(inp, inp.with_suffix(".kicad_pro"))
+    from eval import connectivity  # the designer's own file (R1: only what it sets is the board's own rule)
+
+    raw = connectivity.raw_board(bid)
+    if not raw.is_file():
+        raise FileNotFoundError(f"{bid}: the designer's board {raw} is missing")
+    pro, dru, rec = make(inp, inp.with_suffix(".kicad_pro"), designer_sets(raw))
     (d / PRO).write_text(json.dumps(pro, indent=2) + "\n")
     (d / DRU).write_text(dru)
     des = designer_list(ref, d)

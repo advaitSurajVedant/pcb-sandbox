@@ -216,7 +216,12 @@
  },
  "reference_sha256": "c0c5eac7b1735fe7baf50538385e5261aa16d2436d5aed955f178eb10b8de6c5",
  "rules_files": {
-  ".kicad_pro": "6964dc329ba134587850d23555ebc023407b4cf7b9a53640fe7ef0f291d50cc6",
+  ".kicad_pro": "3510b5c162d5502d59b65e75a5daa293a2d0da72de692d1a2cddb00e0a56d961",
   ".kicad_dru": "8ed2f0f264184c6a9cbc231a0df1ab31e79ee47831a19fd5c3ea733c45aebde7"
+ },
+ "zone_refill": {
+  "zones": 0,
+  "refilled": 0,
+  "pcbnew": null
  }
 }
