@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-10-15-builder-placement-v10-step2",
+  "role": "builder",
+  "task": "pcb-6ixe",
+  "hypothesis": "an escape halo (+0.5 mm box margin per side for parts whose closest pad centres are <= 1 mm apart) makes at least one open-only target clean in both routes and breaks none",
+  "commit": "working tree on a40f26e0 (router/place/placer.py --halo, scripts/pv10_run.py, scripts/pv10_table.py)",
+  "config": {"placer": "placement-v4 flags + --halo 0.5", "router": "fr-keepout v21 (f5d8428) 300 s", "boards": 4, "routes": 2, "cpus": "0-7,16-23"},
+  "dataset": "place-v2-rs, 4 open-only targets",
+  "seeds": [0],
+  "budget": {"wall_s": 1100, "gpu_h": 0},
+  "used": {"wall_s": 1100, "gpu_h": 0},
+  "outputs": ["runs/builder/placement-v10/step2/table.json", "runs/builder/placement-v10/step2/on/rows.jsonl"],
+  "informational_metrics": {
+    "open_OFF_vs_ON": "ThinkerShield 3/3/1 vs 1/1; FlashProgrammer 6/8/8 vs 13/10; USB-C-Adapter 7/7/7 vs 5/5; VariableGain 14/8/12 vs 7/14",
+    "clean_ON": "0 of 8 routes",
+    "clean_set_checked": false
+  },
+  "status": "done",
+  "note": "Informational. Negative: no target clean in any ON route; mixed open counts (2 better, 1 worse, 1 mixed). Not submitted; flag stays off by default."
+}
