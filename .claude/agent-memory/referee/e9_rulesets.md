@@ -128,6 +128,10 @@ the dev plan must name the commit WITH the e9 line, so it is written at launch (
 STEP 3b LAUNCHED 10-15 05:59 (c20261015-054856, 8 calls): job e9-dev-20261015-055912 (dev.json release_commit 147094a,
 gate ok, dry run 0 problems). NEXT = handoff 2026-10-15-pcb-mrxc-step3b-launch.md "Next" (status; then place jobs one
 at a time; then step 4 tables).
+STEP 4 PREP 10-15 (c20261015-082506, ~25 calls): dev job v21 07:19 + v23 08:30 done, v25 running. Table tool
+scoreboard/tools/e9_tables.py (rules in docstring; spec RUN_DIR[::TREE_REV], "::" since run ids hold "@"; place runs
+need ::<job commit>) + scoreboard/tests/test_e9_tables.py. v21 tally 20/6/6 = lead's read. NEXT = handoff
+2026-10-15-pcb-mrxc-step4-tool.md "Next". Guard on a worktree's working files = run the worktree's own copy.
 NEXT (was): the lead's ruling on the 74Logic draw, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, tests for
 type_cap + add-only rerun + complete_capped, pins, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
