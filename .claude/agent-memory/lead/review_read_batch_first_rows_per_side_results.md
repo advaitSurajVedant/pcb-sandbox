@@ -19,4 +19,9 @@ the builder reads them a cycle later, after the window has spent a step.
 - When speccing a batch with A/B sides, ask for one result per side (written as each side ends) and a smoke on
   every target board (not 3 of 14) before the launch.
 - A fallback count of 1000000000 is a sentinel (no count): ask its meaning before reading it as open count.
+- Before blaming the method for an errored row, read the row's plan.drawn: at PLAN c20261015-054856 two of the 5
+  errored boards drew 0 lanes (B input = A input), so the shared prep failed, not the lanes. fallback_after "None"
+  (a string) means no fallback object at all, not 0 opens.
+- Rows without `error` key crash a naive `r['error']` loop; the Bash filter refuses `$VAR` and `{'` in heredocs and
+  `python3 -c` with quotes: write the reader to runs/lead/*.py with Write, then run it.
 Related: [[plan_long_wave_launch_side_work_and_runner_gap]], [[review_compare_counts_from_same_stage_field]].

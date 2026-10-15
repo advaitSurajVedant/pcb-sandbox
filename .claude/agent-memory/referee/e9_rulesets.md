@@ -125,6 +125,9 @@ scoreboard/tools/e9_tree_rule.py (content = ls-tree ab2f80c, 1001 files). Plans 
 2026-10-15-pcb-mrxc-step3-record.md "Next". LESSONS: scoreboard tests need `uv run python -m pytest` (plain pytest
 can't import eval alone); joint-search-v2's command is "command" at e1d8e17 (registration), "command_v2" at HEAD;
 the dev plan must name the commit WITH the e9 line, so it is written at launch (dev HEAD), never in the record step.
+STEP 3b LAUNCHED 10-15 05:59 (c20261015-054856, 8 calls): job e9-dev-20261015-055912 (dev.json release_commit 147094a,
+gate ok, dry run 0 problems). NEXT = handoff 2026-10-15-pcb-mrxc-step3b-launch.md "Next" (status; then place jobs one
+at a time; then step 4 tables).
 NEXT (was): the lead's ruling on the 74Logic draw, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, tests for
 type_cap + add-only rerun + complete_capped, pins, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after

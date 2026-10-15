@@ -3,6 +3,7 @@ usage: pv4_rescore.py [--runs r1,r2,r3] [--boards a,b] [--workers 6] [--out DIR]
 import argparse
 import functools
 import json
+import os
 import shutil
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -12,6 +13,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from eval import e2e, place_suite, rs_cases  # noqa: E402
 
+os.sched_setaffinity(0, set(range(0, 8)) | set(range(16, 24)))
 ROOT = Path(__file__).resolve().parents[1]
 MAN = ROOT / "eval/suites/rs/place-v2-rs/place-v2-rs.json"
 STORE = ROOT / "runs/eval/placement-v4-place-v2-e7-{r}/place-v2"
