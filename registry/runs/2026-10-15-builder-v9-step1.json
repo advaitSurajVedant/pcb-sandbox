@@ -1,0 +1,16 @@
+{
+  "run_id": "2026-10-15-builder-v9-step1",
+  "role": "builder",
+  "task": "pcb-80j5",
+  "hypothesis": "a corridor-room pass (smaller part at a group's ends tries nearby legal cells/turns, kept if corridors placed rise and required length rises <= 2%) places more corridors on near-clean place-v2 targets without hurting the clean set",
+  "commit": "working tree on aacb24f5 (router/place/corridor_room.py, placer.py --corridor-room, pcb_ops.py pad keys, scripts/corridor_room_table.py, tests/test_placer_corridor.py)",
+  "config": {"flag": "--corridor-room (default off)", "budget_s": 60, "passes": 2, "topn": 6, "radius_mm": 2.0, "track_width_assumed_mm": 0.2, "boards": 35},
+  "dataset": "place-v2 (35 boards, data/boards/placement)",
+  "seeds": [0],
+  "budget": {"wall_s": 60, "gpu_h": 0},
+  "used": {"wall_s": 1200, "gpu_h": 0},
+  "outputs": ["runs/builder/placement-v9/step1.json"],
+  "informational_metrics": {"corridors_off": 431, "corridors_on": 456, "targets_more_corridors": 4, "targets": 7, "clean_fewer": 0, "outside_worse": 0, "boards_changed": 13},
+  "status": "done",
+  "note": "ROUTE RULE MET: 4 of 7 targets (DasBlinkinput, bee-light, fan_controller, shutter) place more corridors with length <= +2%; no clean-set board fewer. Flag off byte-identical (test). Next: step 2 routed fast loop on changed targets + clean set."
+}
