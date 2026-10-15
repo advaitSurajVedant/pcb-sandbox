@@ -1,2 +1,4 @@
 (version 1)
 # e9 rule set (eval/rulesets.py): class widths, then part exceptions (a later rule wins)
+(rule "e9 fine pitch U1" (condition "A.memberOfFootprint('U1') || B.memberOfFootprint('U1')") (constraint clearance (min 0.1mm)))
+(rule "e9 fine pitch U5" (condition "A.intersectsCourtyard('U5') || B.intersectsCourtyard('U5')") (constraint clearance (min 0.1mm)))

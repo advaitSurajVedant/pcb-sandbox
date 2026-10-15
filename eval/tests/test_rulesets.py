@@ -82,7 +82,8 @@ def test_wide_class_gets_a_width_rule_and_a_neck_at_the_part(tmp_path):
     assert rec["class_width_rules"] == [{"min": 0.25, "classes": ["Default"], "nets": 2},
                                         {"min": 0.5, "classes": ["Power"], "nets": 1}]
     part = rec["parts"][0]
-    assert part["ref"] == "U1" and part["neck"] == 0.15 and "clearance" not in part  # gap 0.25 >= 0.2
+    assert part["ref"] == "U1" and part["neck"] == 0.15  # gap 0.25 >= 0.2: the neck is worked out without R6
+    assert part["clearance"] == 0.1 and part["pitch"] == 0.5 and "pin pitch" in part["clearance_reason"]  # R6
     assert out["board"]["design_settings"]["rules"]["min_clearance"] == 0.15
     assert rec["band"] == "small" and rec["pads"] == 3 and rec["pads_without_uuid"] == 0
 
@@ -99,7 +100,7 @@ def test_part_without_courtyard_falls_back_to_its_nets(tmp_path):
     pro = _pro(classes=[{"name": "Default", "priority": -1, "track_width": 0.5, "clearance": 0.2}])
     _out, dru, rec = _make(tmp_path, _board(pitch=0.4, courtyard=False), pro)  # gap 0.15 < 0.2
     part = rec["parts"][0]
-    assert part["courtyard"] is False and part["clearance"] == 0.15 and part["neck"] == 0.15
+    assert part["courtyard"] is False and part["clearance"] == 0.1 and part["neck"] == 0.15  # R6: pitch 0.4
     assert "A.memberOfFootprint('U1') || ((A.NetName == 'A'" in dru and "B.NetName == 'C'" in dru
     assert "(rule \"e9 neck U1\" (condition \"A.NetName == 'A' || A.NetName == 'B' || A.NetName == 'C'\")" in dru
     assert rec["no_courtyard"] == ["U1"]
@@ -111,6 +112,25 @@ def test_default_outranking_a_named_class_gives_the_width(tmp_path):
                patterns=[{"netclass": "Power", "pattern": "A"}])
     _out, dru, rec = _make(tmp_path, _board(), pro)
     assert rec["class_width_rules"] == [{"min": 0.25, "classes": ["Default"], "nets": 3}] and "0.5mm" not in dru
+
+
+def test_fine_pitch_part_gets_the_advanced_gap_at_its_pins(tmp_path):  # R6
+    _out, dru, rec = _make(tmp_path, _board(pitch=0.65, pad_w=0.4), _pro())  # gap 0.25 >= 0.2, pitch 0.65
+    part = rec["parts"][0]
+    assert part["clearance"] == 0.1 and part["pitch"] == 0.65 and "neck" not in part
+    assert ("A.intersectsCourtyard('U1') || B.intersectsCourtyard('U1')" in dru
+            and "(constraint clearance (min 0.1mm))" in dru)
+    _out, dru, rec = _make(tmp_path, _board(pitch=0.8, pad_w=0.4), _pro())  # 0.8 mm is not fine pitch
+    assert rec["parts"] == [] and "fine pitch" not in dru
+    _out, dru, rec = _make(tmp_path, _board(pitch=0.65, pad_w=0.4, courtyard=False), _pro())
+    assert "(condition \"A.memberOfFootprint('U1') || B.memberOfFootprint('U1')\")" in dru
+
+
+def test_pitch_skips_copies_of_one_pad():
+    def p(n, x):
+        return rulesets.P(number=n, cx=x, cy=0.0, cu=frozenset({"F.Cu"}))
+    assert rulesets.pitch([p("1", 0), p("2", 1.27), p("9", 3), p("9", 3.3)]) == pytest.approx(1.27)
+    assert rulesets.pitch([p("1", 0)]) is None
 
 
 def test_no_exception_when_the_class_fits(tmp_path):

@@ -87,7 +87,287 @@
    "nets": 127
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "ref": "U1",
+   "uuid": "00000000-0000-0000-0000-00005ed7210c",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U10",
+   "uuid": "00000000-0000-0000-0000-00005ed721df",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U11",
+   "uuid": "00000000-0000-0000-0000-00005ed721f4",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U12",
+   "uuid": "00000000-0000-0000-0000-00005ed72209",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U13",
+   "uuid": "00000000-0000-0000-0000-00005ed9a070",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U14",
+   "uuid": "00000000-0000-0000-0000-00005ed72233",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U15",
+   "uuid": "00000000-0000-0000-0000-00005ed72248",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U16",
+   "uuid": "00000000-0000-0000-0000-00005ed7225d",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U17",
+   "uuid": "00000000-0000-0000-0000-00005ed72273",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U18",
+   "uuid": "00000000-0000-0000-0000-00005ed99d14",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U19",
+   "uuid": "00000000-0000-0000-0000-00005ed7229f",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U2",
+   "uuid": "00000000-0000-0000-0000-00005ed72121",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U20",
+   "uuid": "00000000-0000-0000-0000-00005ed9a0e9",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U21",
+   "uuid": "00000000-0000-0000-0000-00005ed722cb",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U22",
+   "uuid": "00000000-0000-0000-0000-00005ed99580",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U23",
+   "uuid": "00000000-0000-0000-0000-00005ed722f7",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U25",
+   "uuid": "00000000-0000-0000-0000-00005ed9056e",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U27",
+   "uuid": "00000000-0000-0000-0000-00005ed72377",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U29",
+   "uuid": "00000000-0000-0000-0000-00005ed723af",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U3",
+   "uuid": "00000000-0000-0000-0000-00005ed99cd7",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U34",
+   "uuid": "00000000-0000-0000-0000-00005ed95d2b",
+   "courtyard": true,
+   "min_pad_gap": 0.15,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U35",
+   "uuid": "00000000-0000-0000-0000-00005f4731fc",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U4",
+   "uuid": "00000000-0000-0000-0000-00005ed72161",
+   "courtyard": true,
+   "min_pad_gap": 0.15,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U45",
+   "uuid": "00000000-0000-0000-0000-00005f4732cf",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U47",
+   "uuid": "00000000-0000-0000-0000-00005e39aa5e",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U48",
+   "uuid": "00000000-0000-0000-0000-00005f468fbf",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U5",
+   "uuid": "00000000-0000-0000-0000-00005ed72176",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U6",
+   "uuid": "00000000-0000-0000-0000-00005ed99c9b",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U7",
+   "uuid": "00000000-0000-0000-0000-00005ed721a0",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U8",
+   "uuid": "00000000-0000-0000-0000-00005ed9a0ac",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U9",
+   "uuid": "00000000-0000-0000-0000-00005ed721ca",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  }
+ ],
  "no_courtyard": [],
  "skipped": [],
  "pads_without_uuid": 0,

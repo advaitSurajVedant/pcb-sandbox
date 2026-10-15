@@ -87,7 +87,17 @@
    "nets": 72
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "ref": "U201",
+   "uuid": "00000000-0000-0000-0000-000058c4d049",
+   "courtyard": false,
+   "min_pad_gap": 0.3302,
+   "pitch": 0.635,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.635mm <= 0.65mm, fab advanced gap at its pins"
+  }
+ ],
  "no_courtyard": [],
  "skipped": [],
  "pads_without_uuid": 0,

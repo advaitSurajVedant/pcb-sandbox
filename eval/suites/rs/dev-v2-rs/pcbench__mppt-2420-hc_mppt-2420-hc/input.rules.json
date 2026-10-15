@@ -123,8 +123,29 @@
    "uuid": "00000000-0000-0000-0000-00005ee2710c",
    "courtyard": true,
    "min_pad_gap": 0.2,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins",
    "neck": 0.2,
    "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "U3",
+   "uuid": "00000000-0000-0000-0000-00005ee1b2d3",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U5",
+   "uuid": "00000000-0000-0000-0000-00005ed3f71f",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
   }
  ],
  "no_courtyard": [],
