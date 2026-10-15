@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: a check script's red can be stricter than the ruling; a scorer rerun only adds](review_check_script_red_vs_ruling_and_rerun_adds_only.md) — diff keys yourself; R10
 - [PLAN: a review ruling needs a pointer in the bead; route only changed boards](plan_ruling_in_review_file_needs_bead_pointer.md) — R9 was only in comms/reviews
 - [PLAN: write a fixed rule's legality clause relative to flag off](plan_rule_clause_relative_to_flag_off.md) — baseline failed "all parts inside"
 - [REVIEW: plateau before any version is scored — note, not park](review_plateau_before_first_score.md) — older-release cluster + check table + park cond.
