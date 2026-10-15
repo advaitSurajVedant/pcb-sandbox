@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: an exact-value acceptance needs repeat runs of that board first](review_exact_value_acceptance_needs_repeat_runs.md) — capped KiCad report is a draw; R11
 - [PLAN: trim 4 KB ledger cells with an archiving script; edit cells, don't append](plan_trim_ledger_cells_by_archiving_script.md) — every briefing reads the table
 - [REVIEW: a check script's red can be stricter than the ruling; a scorer rerun only adds](review_check_script_red_vs_ruling_and_rerun_adds_only.md) — diff keys yourself; R10
 - [PLAN: a review ruling needs a pointer in the bead; route only changed boards](plan_ruling_in_review_file_needs_bead_pointer.md) — R9 was only in comms/reviews
