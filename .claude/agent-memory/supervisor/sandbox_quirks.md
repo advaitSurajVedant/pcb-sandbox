@@ -21,6 +21,10 @@ metadata:
   cut the step. So count both each time and say which one matches; do not assume. A cut step is cut by messages.
   Roles count messages, so a handoff's "about N turns" can be about half the recorded turns. To
   count the messages: grep '"type":"tool_use"' <f> | grep -o '"id":"msg_[^"]*"' | sort -u | wc -l. My own cap is 30.
+- To count specific calls without duplicates: grep -o -E '"id":"toolu_[^"]*","name":"Bash","input":\{"command":"(ls req|...)'
+  <f> | sort -u | wc -l. Polling a background job (`ls | wc -l`, wait scripts) is a common hidden turn sink.
+- 10-14: one referee Write to .claude/agent-memory/referee/ was refused as a "sensitive file" while its shell cwd was
+  under runs/. The lead wrote a new memory file fine in the same cycle. A one-off so far, so no RFC.
 - pgrep here sees only the sandbox's own processes. For a job, read the heartbeat: `tools/gpu-run --status <id>`.
 - Bash blocks `f=~/...` (tilde in an assignment). Use the absolute path /home/advait/.claude/projects/... instead.
   The transcript lists every command twice. To list each command once: `grep -o '"command":"[^"]\{0,130\}' <f> | uniq | nl`
