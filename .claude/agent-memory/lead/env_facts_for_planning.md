@@ -87,6 +87,9 @@ Checked 2026-10-07:
   leave those fields out. Also no `$TMPDIR` in commands: write scratch files to runs/lead/.
   A bead "parked" only in prose still shows in bd ready and gets claimed: park it with `bd defer <id>` + a note
   (pcb-a69, c46). Re-check handoff "next" lines against gpu-run limits (scripts/ can't run there).
+  gpu-run starts ONLY scripts under router/ or eval/ (exit 64 otherwise): scoreboard/tools/ and scripts/ wrappers
+  can't be the job. Before ordering a launch, check the command's script path; a Referee wrapper runs pre/post
+  readings in the foreground around a bare eval/jobs/ job (pcb-2kal, REVIEW c20261014-164658).
 - Rewriting a multi-step bead so its NEXT step is on top, without retyping it (2026-10-09, pcb-n03, pcb-g6o):
   `bd show <id> --json | jq -r '.[0].description' > runs/lead/<id>-desc.txt`, edit the file, then
   `bd update <id> --body-file runs/lead/<id>-desc.txt`. Do it when notes have begun to contradict the description
