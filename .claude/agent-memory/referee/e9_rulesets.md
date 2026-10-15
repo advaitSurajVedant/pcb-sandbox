@@ -55,7 +55,13 @@ refill_pcbnew.py (system /usr/bin/python3 = pcbnew 9.0.8, same as kicad-cli; tra
 tiers + designer_list refill rule-set boards; record runs/referee/pcb-mrxc/s2b0a.json, backup s2b0a/before/.
 Lessons: kicad-cli 9 drc has no refill flag; pass ABSOLUTE paths to a pcbnew subprocess (LoadBoard → None);
 a new track over a stored fill did NOT err in a test, a fill shifted 2 mm did (40+ zone clearance errors).
-NEXT: 2b-0b (R3 control, 91 boards, Z-refill opens pre-ruled), then 2b-i, 2b-ii (pin refill.py + refill_pcbnew.py).
+2b-0b RUN 10-14 (c20261014-232323): runs/referee/pcb-mrxc/s2b0b/control.py + transplant2.py, 91 boards 5 min;
+R3 FAIL on CONTROL plumbing only: designer nets copied by name (auto-named nets differ raw vs suite) or by a per-net
+pad vote (wrong when a raw net spans several suite nets) → T1 on 2, T-net on 5, 3 opens. Clean 2 (T0 computed) /
+10 zone-excused. Lessons: pcbnew subprocess prints SWIG leak notes AFTER the JSON line (take the last "{" line);
+designer stale fills trip integrity "fill outside outline" on added zones.
+NEXT: per-cluster net mapping in transplant2.py (runs/ only), rerun control.py; PASS → 2b-i, 2b-ii (pin refill.py +
+refill_pcbnew.py).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
 table), h325 step 2 (T2 over them, 4 layout numbers, DETAIL_KEYS), then 2b: capped lists or flagged rows,
 canaries (designer-only overlap clean; track near pad not clean; placed-part overlap fails P0; designer-open
