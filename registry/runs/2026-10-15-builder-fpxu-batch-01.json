@@ -1,0 +1,23 @@
+{
+  "run_id": "2026-10-15-builder-fpxu-batch-01",
+  "role": "builder",
+  "task": "pcb-fpxu",
+  "hypothesis": "the fast-loop batch (router/fr_keepout/fpxu_batch.py, A = v25 alone vs B = v25 + fixed lanes) runs end to end under router/ with workers and --boards options, so step 10 can launch it through tools/gpu-run",
+  "commit": "working tree on d0d0cb25 (router/fr_keepout/lanes_trial.py, router/fr_keepout/fpxu_batch.py moved from scripts/)",
+  "config": {"router": "fr-keepout v25", "smoke_seconds": 90, "workers": 2,
+             "boards": ["deskbot_breakout", "hm-mod-rpi-rtc_hm-mod-rpi-rtc", "ThinkerShield_ThinkerShield"]},
+  "dataset": "runs/fixtures (stripped); near boards from runs/suites/dev-v2 input.kicad_pcb",
+  "seeds": [0],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 300, "gpu_h": 0},
+  "outputs": ["runs/builder/pcb-fpxu/fast/smoke.jsonl", "runs/builder/pcb-fpxu/fast/smoke2.jsonl"],
+  "informational_metrics": {
+    "fallback_after_[x,open,errors]": {
+      "deskbot_breakout": {"A": [0, 1, 0], "B": [0, 1, 0]},
+      "hm-mod-rpi-rtc": {"A": [0, 1, 0], "B": [0, 1, 0]},
+      "ThinkerShield": {"A": [0, 3, 1], "B": [0, 2, 4]}
+    }
+  },
+  "status": "done",
+  "note": "Smoke only, 90 s a side (30 s is below the router's fixed overhead: job timeout negative). Findings: the raw fixtures of the 3 near boards fail KiCad's DSN export (also the stripped copy); the suite input of the same board exports, so mode_strip takes the suite input for those 3. Not a result: one route a side, 90 s."
+}

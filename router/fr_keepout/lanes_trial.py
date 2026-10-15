@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 try:
     import pcbnew  # noqa: E402
@@ -143,6 +143,10 @@ def _wd(bid):
 def mode_strip(bid):
     from router.learn.label_boards import fixture_path
     src = fixture_path(bid)
+    # near boards: the raw fixture fails KiCad's DSN export; the suite input (same board, normalised) works
+    suite_in = ROOT / "runs/suites/dev-v2" / ("pcbench__" + bid) / "input.kicad_pcb"
+    if bid.startswith(("OpenHardwareExG_Shield", "hm-mod-rpi-rtc", "ThinkerShield")) and suite_in.exists():
+        src = suite_in
     wd = _wd(bid)
     if wd.exists():
         shutil.rmtree(wd)
