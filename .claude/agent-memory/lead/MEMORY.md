@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: trim 4 KB ledger cells with an archiving script; edit cells, don't append](plan_trim_ledger_cells_by_archiving_script.md) — every briefing reads the table
 - [REVIEW: a check script's red can be stricter than the ruling; a scorer rerun only adds](review_check_script_red_vs_ruling_and_rerun_adds_only.md) — diff keys yourself; R10
 - [PLAN: a review ruling needs a pointer in the bead; route only changed boards](plan_ruling_in_review_file_needs_bead_pointer.md) — R9 was only in comms/reviews
 - [PLAN: write a fixed rule's legality clause relative to flag off](plan_rule_clause_relative_to_flag_off.md) — baseline failed "all parts inside"
