@@ -98,6 +98,13 @@ complete_report / capped_types; first report + capped prune rounds; counted sort
 (T2 .535714, T3 828, T3_all 924, deleted 1745); 814 clearance ⊇ 588 union; 81 extras re-checked whole-board after a cut
 = exact. LESSON: tiles that cut wires make FALSE track_dangling (541 on prune rounds) -> connectivity types never tiled
 (cap_counted, flag cap); pruning needs no completion for them (monotone badness -> same fixed point). Scripts r11/.
+R12 10-15 (c20261015-031326-c1; scripts r12/): 74Logic 3 runs identical to R11 (same bad_hash e6da51d19b613261);
+10-run KiCad union 630 held by the 814 list (union_more.py). gpu-run runs ONLY committed code and needs eval/ clean:
+added eval/jobs/run_script.py (launcher for runs/referee/ scripts; uncommitted at launch -> control ran in-session;
+2b-ii must exempt or pin it). LESSON: a copied control writes to rows/ -> mkdir it (lost one 455 s run).
+R12 RESULT: all items 2a-2d MET (r12/accept.json): 72 uncapped boards = R10, 19 capped never down, karabas completes
+(T3_all 292, 146 s), clean 10/0/0, max board 402 s. Awaiting the lead's acceptance. NEXT: 2b-ii (see handoff
+comms/handoffs/referee/2026-10-15-pcb-mrxc-r12.md, "Next").
 NEXT (was): the lead's ruling on the 74Logic draw, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, tests for
 type_cap + add-only rerun + complete_capped, pins, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
