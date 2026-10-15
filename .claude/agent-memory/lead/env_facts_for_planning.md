@@ -106,6 +106,8 @@ Checked 2026-10-07:
   needs approval (never cd, absolute paths only); `a | jq; b | jq` with shell variables needs approval (one plain
   command per call, redirect to runs/lead/, then one jq). bd has no notes-from-file option: --append-notes is
   inline (no inner double quotes, $ or backticks); descriptions take --body-file on create and update.
+  `bd update --notes` REPLACES all notes (wiped 2 beads at PLAN c20261015-005223); always --append-notes. Undo:
+  `python3 runs/lead/restore_notes.py <ids>` (old notes from `bd history --json` + the new note appended).
 - eval.placement's CLI prints only P0_ok, free and reasons, no per-part side. A footprint's side from a board file:
   `rg -U -o` on the footprint header, its `(layer "F.Cu"|"B.Cu")` line and the Reference property, then
   `rg -o ... | paste - - -`. `rg -U -c '\(footprint "[^"]*"\n\t\t\(layer "B\.Cu"\)'` counts back-side parts.
