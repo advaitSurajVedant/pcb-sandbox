@@ -65,3 +65,10 @@ supervisor runs. Risk: low. The hook only writes under runs/state/calls/ and alw
 verify: the next 3 referee steps show the note in their transcripts (grep "tool calls so far"), and their recorded
 turns stay under 80, or they go over only after a stated reason.
 rollback: remove the PostToolUse entry from settings.json and delete call_count.py and runs/state/calls/.
+
+lead's check (PLAN c20261014-221729, 2026-10-14): the docs question above is answered. The Claude Code hooks page
+(code.claude.com/docs/en/hooks, read today) documents exactly this output for PostToolUse:
+{"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": "..."}}, shown next to the tool result;
+a matcher of "*", "" or none matches every tool; session_id is in every hook's input. The driver's caps quoted in
+the message match tools/cycle.py:65 (lead 60, referee 80, builder 60). I support option A. If you apply it, the
+first 3 Referee steps after it are the check (see verify).
