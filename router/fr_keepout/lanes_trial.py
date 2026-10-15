@@ -145,7 +145,9 @@ def mode_strip(bid):
     src = fixture_path(bid)
     # near boards: the raw fixture fails KiCad's DSN export; the suite input (same board, normalised) works
     suite_in = ROOT / "runs/suites/dev-v2" / ("pcbench__" + bid) / "input.kicad_pcb"
-    if bid.startswith(("OpenHardwareExG_Shield", "hm-mod-rpi-rtc", "ThinkerShield")) and suite_in.exists():
+    # cause of export-dsn False (pcb-fpxu window 5): raw fixtures are old-format files; the suite input is the
+    # same board resaved by KiCad 9, which exports. Use it whenever it exists.
+    if suite_in.exists():
         src = suite_in
     wd = _wd(bid)
     if wd.exists():
