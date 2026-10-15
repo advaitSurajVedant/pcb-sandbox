@@ -27,7 +27,8 @@ def main():
         d = plan_input.load(p)
         pitch = d["width"] + d["clearance"]
         reach = float(sys.argv[sys.argv.index("--reach") + 1]) if "--reach" in sys.argv else 4.0
-        gs = groups.find_groups(d["conns"], pitch, reach_pitches=reach)
+        gs = groups.find_groups(d["conns"], pitch, reach_pitches=reach,
+                               strict="--strict" in sys.argv)
         ours = set()
         for g in gs:
             for a, b in combinations(g["nets"], 2):

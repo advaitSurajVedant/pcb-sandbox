@@ -71,7 +71,7 @@ def _cells(c, cell):
     return out
 
 
-def find_groups(conns, pitch, reach_pitches=4.0, max_lanes=24):
+def find_groups(conns, pitch, reach_pitches=4.0, max_lanes=24, strict=False):
     """Return groups sorted by size: {"conns": [ids], "nets": [...], "dir": (ux, uy), "kind": [...]}."""
     R = reach_pitches * pitch
     n = len(conns)
@@ -80,8 +80,9 @@ def find_groups(conns, pitch, reach_pitches=4.0, max_lanes=24):
     for i, c in enumerate(conns):
         for key in _cells(c, cell):
             buckets[key].add(i)
-    uf = _UF(n)
-    done = set()
+    # seed clustering (no chaining): longest first; a group is the seed plus unassigned connections
+    # related to the seed (and, if strict, to every member already taken).
+    nb = defaultdict(set)
     for i, c in enumerate(conns):
         cand = set()
         for (gx, gy) in _cells(c, cell):
@@ -89,16 +90,26 @@ def find_groups(conns, pitch, reach_pitches=4.0, max_lanes=24):
                 for ay in (gy - 1, gy, gy + 1):
                     cand |= buckets.get((ax, ay), set())
         for j in cand:
-            if j <= i:
+            if j != i and conns[i]["net"] != conns[j]["net"] and j not in nb[i]:
+                if related(c, conns[j], R):
+                    nb[i].add(j)
+                    nb[j].add(i)
+    order = sorted(range(n), key=lambda i: -_d(conns[i]["a"], conns[i]["b"]))
+    taken = set()
+    comp = {}
+    for s_ in order:
+        if s_ in taken:
+            continue
+        mem = [s_]
+        taken.add(s_)
+        for j in sorted(nb[s_], key=lambda j: -_d(conns[j]["a"], conns[j]["b"])):
+            if j in taken:
                 continue
-            if (i, j) in done or conns[i]["net"] == conns[j]["net"]:
+            if strict and not all(m in nb[j] or conns[m]["net"] == conns[j]["net"] for m in mem):
                 continue
-            done.add((i, j))
-            if related(c, conns[j], R):
-                uf.u(i, j)
-    comp = defaultdict(list)
-    for i in range(n):
-        comp[uf.f(i)].append(i)
+            mem.append(j)
+            taken.add(j)
+        comp[s_] = mem
     out = []
     for members in comp.values():
         if len(members) < 2 or len({conns[i]["net"] for i in members}) < 2:
