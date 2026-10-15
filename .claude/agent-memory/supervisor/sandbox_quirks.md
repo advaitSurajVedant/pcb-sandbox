@@ -48,6 +48,8 @@ metadata:
   in registry/tokens.jsonl: `"limited": true` means the account's usage limit cut the first session, and the driver
   waits and re-runs it by itself. A role's "running in background" claim is false when it used the Bash tool's
   background flag (grep `run_in_background":true` in the transcript): that task ends with the step's session.
+- ctx7 (`npx ctx7@latest`) fails: registry.npmjs.org is denied (10-14). For a hooks-format question, say in the RFC
+  that the human must check the format against the docs. Don't spend turns retrying.
 - Process substitution `<(...)` is blocked. To find a job without an exit_code, compare `ls -la runs/jobs/` with
   `ls runs/jobs/*/exit_code` by eye.
 

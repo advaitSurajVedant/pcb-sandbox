@@ -38,7 +38,7 @@ TREES = ROOT / "runs" / "eval" / "_trees"
 SCORER = "p1"
 PROJECT_EXTS = (".kicad_pro", ".kicad_dru")
 # e8: the neck file (eval.widths.neck_exempt) travels with the board; e9: so does the designer list
-CARRY_EXTS = PROJECT_EXTS + (NECKS_SUFFIX, metrics.DESIGNER_SUFFIX)
+CARRY_EXTS = PROJECT_EXTS + (NECKS_SUFFIX, metrics.DESIGNER_SUFFIX, metrics.connectivity.REQUIRED_SUFFIX)
 BASE_PATHS = ("eval", "tools", "pyproject.toml", "uv.lock")
 # The pinned inner router: its default is here and nowhere else. fr-keepout v21 (f5d8428) is the line's frozen
 # version and the pin of eval/suites/place-v1.json (eval/tests/test_place_v1.py keeps the two equal). eval_commit is
@@ -51,7 +51,8 @@ INNER_ROUTER = {
 PIN_KEYS = ("name", "commit", "eval_commit", "budget_s", "seed", "command")
 DETAIL_KEYS = ("required", "unconnected_legal", "error_types", "shorts", "deleted_copper", "stripped_zone_fills",
                "capped_types", "wirelength_mm", "hpwl_mm", "integrity", "error", "neck_check", "track_width_limit",
-               "rule_set", "counted_types", "left_out", "designer_capped", "teardrops")  # e9
+               "rule_set", "counted_types", "left_out", "designer_capped", "teardrops",
+               "required_joins")  # e9
 _WARM_LOCK = threading.Lock()
 
 
@@ -252,7 +253,7 @@ def score(input_board, fixed, placed_board, workdir, pin: dict | None = None, ro
         row["tiers"] = void_tiers(["P0", "T0"], 0.0)
         return row
     assert placed is not None
-    for suffix in (NECKS_SUFFIX, metrics.DESIGNER_SUFFIX):
+    for suffix in (NECKS_SUFFIX, metrics.DESIGNER_SUFFIX, metrics.connectivity.REQUIRED_SUFFIX):
         # e8, a w1 board: the input's neck file and rule files beside the board tiers() scores, over any a placer
         # wrote; e9, a rule-set board: the same with its rule set and designer list
         own, beside = Path(input_board).with_suffix(suffix).resolve(), placed.with_suffix(suffix)
