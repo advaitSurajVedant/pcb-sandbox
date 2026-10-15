@@ -21,6 +21,7 @@ def one(bid):
     if p is None:
         return {"board": bid, "error": "no fixture"}
     d = plan_input.load(p, req)
+    d["segments"] = []  # raw.kicad_pcb is the designer's routed board: its copper is not an obstacle to plan around
     pitch = d["width"] + d["clearance"]
     gs = groups.find_groups(d["conns"], pitch, reach_pitches=4.0, strict=True)
     layers = ["F.Cu", "B.Cu"]
@@ -36,7 +37,7 @@ def one(bid):
 
 def main():
     rows = [dict(one(b), role="target") for b in TARGETS] + [dict(one(b), role="clean") for b in CLEAN]
-    out = ROOT / "runs/builder/pcb-fpxu/step4"
+    out = ROOT / "runs/builder/pcb-fpxu/step5"
     out.mkdir(parents=True, exist_ok=True)
     (out / "corridors.json").write_text(json.dumps(rows, indent=1))
     for role in ("target", "clean"):

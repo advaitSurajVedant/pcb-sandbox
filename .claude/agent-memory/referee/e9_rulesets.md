@@ -60,8 +60,14 @@ R3 FAIL on CONTROL plumbing only: designer nets copied by name (auto-named nets 
 pad vote (wrong when a raw net spans several suite nets) → T1 on 2, T-net on 5, 3 opens. Clean 2 (T0 computed) /
 10 zone-excused. Lessons: pcbnew subprocess prints SWIG leak notes AFTER the JSON line (take the last "{" line);
 designer stale fills trip integrity "fill outside outline" on added zones.
-NEXT: per-cluster net mapping in transplant2.py (runs/ only), rerun control.py; PASS → 2b-i, 2b-ii (pin refill.py +
-refill_pcbnew.py).
+2b-0c RUN 10-15 (c20261014-235305, ~47 calls): s2b0c/transplant3.py (net per raw KiCad cluster, zone = one node,
+contact audit, --no-r3) + control3.py; 91 boards 5m15s. Drops 0, renamed 0 → 2b-0b's "copied by name" cause was WRONG:
+the 2 shorts are the designer's own (raw track net != raw pad net). Other fails: netless footprint copper drawings
+(S-k9, misfiled T-net) 2 boards; R3 netless-drop opens 3 (1 join each). Clean 2 / 10 zone-excused, all small.
+Stopped for the lead (PLAN: any short/net error/non-split open → stop) with proposal (a) designer shorts = facts,
+(b) drawings = S-k9, (c) R3-drop opens like split opens → PASS. Lessons: SWIG proxies get a new id() per fetch → key
+pcbnew items by m_Uuid; check a cause in the designer's file before blaming the copy.
+NEXT: lead's ruling on (a)-(c), then 2b-i with R6 (fine-pitch loosening split) first, pins, tests, the name request.
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
 table), h325 step 2 (T2 over them, 4 layout numbers, DETAIL_KEYS), then 2b: capped lists or flagged rows,
 canaries (designer-only overlap clean; track near pad not clean; placed-part overlap fails P0; designer-open

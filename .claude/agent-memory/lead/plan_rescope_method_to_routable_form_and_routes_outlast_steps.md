@@ -13,7 +13,10 @@ and a number; I wrote the remaining step map (3..6) into the bead note and the l
 and background processes die with the step.
 **How to apply:**
 - A routed fast loop in a spec: launch with tools/gpu-run on code the previous step committed, read when done;
-  allow one extra step only to read the batch.
+  allow one extra step only to read the batch. Better (PLAN c20261014-235305): the launch step ends at the launch and
+  the side-line block runs while the batch does; the next router step reads it. A step may run 90 min
+  (tools/cycle.py --timeout-min), so 1-2 single-board 300 s routes fit in the foreground (one per call, Bash
+  timeout 600000); only background jobs die with the step.
 - When I create a side-line block task ahead of time, keep it P1 and write "PLAN sets it P0 after step N; the
   in-progress task waits" in both beads, because the builder always resumes its in-progress task first.
 - Claude Code docs: WebFetch https://code.claude.com/docs/en/hooks works from the lead (the supervisor's docs tool
