@@ -657,3 +657,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | | logbook | | | | | | bdce4517 | run history and failures updated |
 
 job-wait e9-dev-20261015-055912 142
+near-cap lead:REVIEW 64
