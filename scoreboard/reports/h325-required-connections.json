@@ -1,0 +1,2861 @@
+{
+ "totals": {
+  "dev-v2": {
+   "pads_minus_1": 9150,
+   "required": 9077,
+   "designer_open": 73,
+   "boards_with_open": 6,
+   "zone_dependent": 1400,
+   "boards_zone_dependent": 40,
+   "fill_changed": 0,
+   "boards_no_stored_fill": 0,
+   "refill_all_changed": 7,
+   "refill_all_not_run": 1,
+   "check_ok": 56,
+   "pad_match_ok": 50,
+   "required_on_suite_nets": 9053,
+   "boards_suite_nets_differ": 6,
+   "boards": 56
+  },
+  "place-v2": {
+   "pads_minus_1": 4134,
+   "required": 4118,
+   "designer_open": 16,
+   "boards_with_open": 4,
+   "zone_dependent": 624,
+   "boards_zone_dependent": 23,
+   "fill_changed": 1,
+   "boards_no_stored_fill": 1,
+   "refill_all_changed": 3,
+   "refill_all_not_run": 3,
+   "check_ok": 34,
+   "pad_match_ok": 33,
+   "required_on_suite_nets": 4106,
+   "boards_suite_nets_differ": 2,
+   "boards": 35
+  }
+ },
+ "boards": [
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__4_digit_hex_display_4_digit_display",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 108,
+    "required": 108,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": true,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "2a3b23c41773049907f3acccb3db5e62909cc229cf7cbbadcd25149b96875f05",
+   "suite_board": "data/boards/pcbench__4_digit_hex_display_4_digit_display/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 188,
+    "suite_net_pads": 188,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 108
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__74Logic_SA_ADC_SA-ADC",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 449,
+    "required": 449,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": true,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "56cb2cd5bb23b0dd75948d87409b874300db73e09c1f236b0fed06e0a6c69d4e",
+   "suite_board": "data/boards/pcbench__74Logic_SA_ADC_SA-ADC/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 576,
+    "suite_net_pads": 575,
+    "raw_only": 1,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 1,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 448
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 87,
+    "required": 87,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "a901fd6ea12d3bc5039d19d3299eff3ff140d1a0c6a72e7559c592682a7b5a08",
+   "suite_board": "runs/suites/dev-v2/pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 137,
+    "suite_net_pads": 137,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 87
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__Aleste-520EX_aleste",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 1652,
+    "required": 1652,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 0,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "0d4e8cc9e52d2d2d06378280baf71da467a412b1424608919d758335348cb85a",
+   "suite_board": "data/boards/pcbench__Aleste-520EX_aleste/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 2103,
+    "suite_net_pads": 2105,
+    "raw_only": 4,
+    "suite_only": 6,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 4,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 1646
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__AmpOne_dev-AmpOne",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 321,
+    "required": 321,
+    "designer_open": 0
+   },
+   "zone_dependent": 88,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "de72a9dc8751e26a1ed6e55eae86db40c9f6b315d7abb8f5446927f0508bcd3a",
+   "suite_board": "data/boards/pcbench__AmpOne_dev-AmpOne/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 400,
+    "suite_net_pads": 400,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 321
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 92,
+    "required": 92,
+    "designer_open": 0
+   },
+   "zone_dependent": 31,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "768717a6f8cd6bbc2c63a20c5ed5f185fd299df47673f02e0f8de0347901a4fc",
+   "suite_board": "data/boards/pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 122,
+    "suite_net_pads": 122,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 92
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__ESPLux_Board",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 54,
+    "required": 54,
+    "designer_open": 0
+   },
+   "zone_dependent": 15,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "99e9e833d35c06dbaab5a87bb07f72a455013ba1aa1d7388ee0833e65f60efb1",
+   "suite_board": "runs/suites/dev-v2/pcbench__ESPLux_Board/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 81,
+    "suite_net_pads": 81,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 54
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 389,
+    "required": 389,
+    "designer_open": 0
+   },
+   "zone_dependent": 251,
+   "fill_changed": false,
+   "refill_all_changed": "not run (time cap)",
+   "zones": {
+    "copper": 30,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "a3a1c6a7777f944a5147a822938c85e40da7cd464d8571659b132fa5940e72b1",
+   "suite_board": "data/boards/pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 435,
+    "suite_net_pads": 435,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 389
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__NRC2016_usb_sio",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 83,
+    "required": 83,
+    "designer_open": 0
+   },
+   "zone_dependent": 15,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "8615677f72f28308c1aa5916b6ac005d87d7ddb295db9459915b4a9914fc53a0",
+   "suite_board": "runs/suites/dev-v2/pcbench__NRC2016_usb_sio/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 134,
+    "suite_net_pads": 134,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 83
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 43,
+    "required": 43,
+    "designer_open": 0
+   },
+   "zone_dependent": 5,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "9ecde9d82df647842f59b079958de9ad91f5a2c67a6db07b7da9debfe3632bb9",
+   "suite_board": "data/boards/pcbench__Neptune-Hardware_DataAcquisitionBoard/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 58,
+    "suite_net_pads": 58,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 43
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__NiMH-Charger_NiMH_Charger",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 45,
+    "required": 45,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "d9a97c9ff2d94f7b33b2850aae2c84110ec3d7f9978309fd200ceb9f2838f743",
+   "suite_board": "data/boards/pcbench__NiMH-Charger_NiMH_Charger/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 65,
+    "suite_net_pads": 65,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 45
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 383,
+    "required": 383,
+    "designer_open": 0
+   },
+   "zone_dependent": 97,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 10,
+    "no_stored_fill": 0,
+    "multi_island_layers": 3
+   },
+   "raw_sha256": "f3d65332b9ef39542ca2469e2f7d56db2aad740724057fe93249abc4c2236c1e",
+   "suite_board": "runs/suites/dev-v2/pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 523,
+    "suite_net_pads": 522,
+    "raw_only": 1,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 1,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 382
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 363,
+    "required": 363,
+    "designer_open": 0
+   },
+   "zone_dependent": 155,
+   "fill_changed": false,
+   "refill_all_changed": true,
+   "zones": {
+    "copper": 4,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "3423191f528953305c2b281ea06fe7822749ac364f467066e72d842f449a1c30",
+   "suite_board": "data/boards/pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 479,
+    "suite_net_pads": 477,
+    "raw_only": 2,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 2,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 361
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__PCB_serie_led_strip",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 19,
+    "required": 19,
+    "designer_open": 0
+   },
+   "zone_dependent": 10,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 11,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "9e779865e630a0412a0aa9abf93a109cb7e946ffda1924a7cf29ccbf23379143",
+   "suite_board": "data/boards/pcbench__PCB_serie_led_strip/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 20,
+    "suite_net_pads": 20,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 19
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__RASPMINI_RASPmini",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 55,
+    "required": 46,
+    "designer_open": 9
+   },
+   "zone_dependent": 13,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "8b84a461bf24bb0af8a853359d6581c88871e04ff16950fd8d1891942577d2c4",
+   "suite_board": "runs/suites/dev-v2/pcbench__RASPMINI_RASPmini/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 92,
+    "suite_net_pads": 92,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 46
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 51,
+    "required": 51,
+    "designer_open": 0
+   },
+   "zone_dependent": 16,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "12b39797a43ece38ac5c500c8845ba821da716d7ae922cb5436cbb7ce6e5995a",
+   "suite_board": "data/boards/pcbench__SynthDrumTrigger_Synth_Drum_Trigger/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 69,
+    "suite_net_pads": 69,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 51
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__ThinkerShield_ThinkerShield",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 87,
+    "required": 87,
+    "designer_open": 0
+   },
+   "zone_dependent": 19,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "e63e045fc9558dbbda81627509fa87741b9e87db3967ab1a472e8b8053ccc05b",
+   "suite_board": "runs/suites/dev-v2/pcbench__ThinkerShield_ThinkerShield/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 116,
+    "suite_net_pads": 116,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 87
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__Thremal-Printer_thermal_printer",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 74,
+    "required": 74,
+    "designer_open": 0
+   },
+   "zone_dependent": 3,
+   "fill_changed": false,
+   "refill_all_changed": true,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "b9149602e2076b49c4eaf06228926ce12d6d84aa82fd0799969cc4dcf20b1014",
+   "suite_board": "data/boards/pcbench__Thremal-Printer_thermal_printer/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 117,
+    "suite_net_pads": 117,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 74
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__USBtin_USBtin",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 54,
+    "required": 54,
+    "designer_open": 0
+   },
+   "zone_dependent": 15,
+   "fill_changed": false,
+   "refill_all_changed": true,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "21eb19f16728044f406341a70ced2b17d580306ecc1d858ccbc8e0379c1f56f3",
+   "suite_board": "runs/suites/dev-v2/pcbench__USBtin_USBtin/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 87,
+    "suite_net_pads": 87,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 54
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__badge2016_Badge_init",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 84,
+    "required": 84,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 0,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "47c9ade8b9706c13e971166f35051c0d619ac369aaae85fd2f559e36aa8a5d11",
+   "suite_board": "runs/suites/dev-v2/pcbench__badge2016_Badge_init/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 90,
+    "suite_net_pads": 90,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 84
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__beast-phat_beast-phat",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 42,
+    "required": 42,
+    "designer_open": 0
+   },
+   "zone_dependent": 10,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "ffa8b1a95e48683a422566671e00a6f8cec26f998051582bfb898ee335bd1303",
+   "suite_board": "runs/suites/dev-v2/pcbench__beast-phat_beast-phat/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 84,
+    "suite_net_pads": 84,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 42
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__bypass_crossmix_bypass_crossmix",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 122,
+    "required": 122,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "a693f82c9bacf5b5700231273f52ff0a411864574ee9cbcea13d954ff37d989a",
+   "suite_board": "runs/suites/dev-v2/pcbench__bypass_crossmix_bypass_crossmix/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 166,
+    "suite_net_pads": 166,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 122
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__cat-trainer_teensy_base_pcb",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 67,
+    "required": 62,
+    "designer_open": 5
+   },
+   "zone_dependent": 18,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "419b295f439e13550882b1680c37934710077e00c6f28d22e1f01f2158c596ae",
+   "suite_board": "runs/suites/dev-v2/pcbench__cat-trainer_teensy_base_pcb/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 94,
+    "suite_net_pads": 94,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 62
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 20,
+    "required": 17,
+    "designer_open": 3
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 0,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "43ed5a071cf734c95f77faf0e70bb91d04e600e7e43b9bb77069fc77d5a9dd45",
+   "suite_board": "data/boards/pcbench__cobwebb-junction-box_CobwebbJunctionBox/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 29,
+    "suite_net_pads": 29,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 17
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__deskbot_breakout",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 34,
+    "required": 34,
+    "designer_open": 0
+   },
+   "zone_dependent": 9,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "614f6d619e213550fb083c82411ff7078e9868073d0411ec6cf0e73df50768ff",
+   "suite_board": "data/boards/pcbench__deskbot_breakout/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 77,
+    "suite_net_pads": 77,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 34
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__esp-leipa_esp-12",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 23,
+    "required": 23,
+    "designer_open": 0
+   },
+   "zone_dependent": 7,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "b689e322fb1a221d7b3be055d8bcdf58e75baf13ca4c89b4b079b0c04d8c5a1c",
+   "suite_board": "data/boards/pcbench__esp-leipa_esp-12/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 45,
+    "suite_net_pads": 45,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 23
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__f.60_keyboard",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 186,
+    "required": 186,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 0,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "8f3f419c404415de102a0c09703ae95df4f3f855a43699768fb2977a65701713",
+   "suite_board": "data/boards/pcbench__f.60_keyboard/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 267,
+    "suite_net_pads": 267,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 186
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 47,
+    "required": 47,
+    "designer_open": 0
+   },
+   "zone_dependent": 16,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "f414a2bcb77bc03627f403c766c1098e5e3c7f9d4dc268d2e9d847490c20b8ee",
+   "suite_board": "data/boards/pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 65,
+    "suite_net_pads": 65,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 47
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__karabas-nano_karabas-nano-revB",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 619,
+    "required": 619,
+    "designer_open": 0
+   },
+   "zone_dependent": 59,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "def07a18599dc8c9cfe4d2af6a36a1ca4889fa81a97c3f349873bfc076e778cc",
+   "suite_board": "runs/suites/dev-v2/pcbench__karabas-nano_karabas-nano-revB/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 775,
+    "suite_net_pads": 769,
+    "raw_only": 6,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 6,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 613
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__kitspace_120-channel-test-board",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 249,
+    "required": 249,
+    "designer_open": 0
+   },
+   "zone_dependent": 12,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "01b0be899519ec9a5e8d28419a1ad35317304e5e20b13acf7af7d446930024ee",
+   "suite_board": "data/boards/pcbench__kitspace_120-channel-test-board/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 378,
+    "suite_net_pads": 378,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 249
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 319,
+    "required": 319,
+    "designer_open": 0
+   },
+   "zone_dependent": 32,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "09d25a8c35cb996b396f26d22df42a0e3ed2f0a4dfc6d44e64d04cd01d6d3ecc",
+   "suite_board": "runs/suites/dev-v2/pcbench__kitspace_BalthazarKeyboard3-keycaps/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 436,
+    "suite_net_pads": 436,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 319
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__kitspace_Control_20Board",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 235,
+    "required": 235,
+    "designer_open": 0
+   },
+   "zone_dependent": 66,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "35aa8fea646b85e0070311fffd371fed884201ac143ffb9f372800d94d715d58",
+   "suite_board": "runs/suites/dev-v2/pcbench__kitspace_Control_20Board/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 428,
+    "suite_net_pads": 428,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 235
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__kitspace_PIS",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 51,
+    "required": 51,
+    "designer_open": 0
+   },
+   "zone_dependent": 22,
+   "fill_changed": false,
+   "refill_all_changed": true,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "30d190f8d2154999c85a91aff18ffd813fbe6564374c3237868107f10e5fd73d",
+   "suite_board": "runs/suites/dev-v2/pcbench__kitspace_PIS/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 70,
+    "suite_net_pads": 70,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 51
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__kitspace_PSLab",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 339,
+    "required": 339,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "e4c7e40f495a8c7139583e7b13b2698cb95d526e4e34dc77aea6b45dabb14ede",
+   "suite_board": "data/boards/pcbench__kitspace_PSLab/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 453,
+    "suite_net_pads": 453,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 339
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__kitspace_RPi_shield",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 22,
+    "required": 22,
+    "designer_open": 0
+   },
+   "zone_dependent": 12,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "b76643cfdfea57060c13c902e3369c1b4a88ef5e916f289f73a0a29ca3323b46",
+   "suite_board": "runs/suites/dev-v2/pcbench__kitspace_RPi_shield/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 54,
+    "suite_net_pads": 54,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 22
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__kitspace_dropbot-front-panel",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 205,
+    "required": 205,
+    "designer_open": 0
+   },
+   "zone_dependent": 21,
+   "fill_changed": false,
+   "refill_all_changed": true,
+   "zones": {
+    "copper": 8,
+    "no_stored_fill": 0,
+    "multi_island_layers": 4
+   },
+   "raw_sha256": "495611b808b2c2ff59cb046beba98c5ef29931dcdbd9d8077d3af182aa7e7751",
+   "suite_board": "data/boards/pcbench__kitspace_dropbot-front-panel/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 348,
+    "suite_net_pads": 348,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 205
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__kitspace_flypi",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 134,
+    "required": 134,
+    "designer_open": 0
+   },
+   "zone_dependent": 40,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "36c4f6c1916f35eb85f9f7af80835bc79492a3a0512517ec72921919c5a76dc6",
+   "suite_board": "runs/suites/dev-v2/pcbench__kitspace_flypi/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 194,
+    "suite_net_pads": 194,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 134
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__kitspace_led_driver",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 52,
+    "required": 52,
+    "designer_open": 0
+   },
+   "zone_dependent": 15,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "87cdd33fcbdc7d027a4d5352ce4f9ce9766f94247e2eedbe32f0c53c11c9d931",
+   "suite_board": "runs/suites/dev-v2/pcbench__kitspace_led_driver/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 66,
+    "suite_net_pads": 66,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 52
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__kitspace_ss_relay",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 81,
+    "required": 81,
+    "designer_open": 0
+   },
+   "zone_dependent": 4,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "e06c0fdf9ea22a6c9761ab8e83b270ca129ef97912eccc86b4d963366a7f4581",
+   "suite_board": "runs/suites/dev-v2/pcbench__kitspace_ss_relay/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 104,
+    "suite_net_pads": 104,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 81
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__kitspace_trans_switch_volt_amp",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 36,
+    "required": 36,
+    "designer_open": 0
+   },
+   "zone_dependent": 14,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "86d32e91e6e46b366fa8f735f38856dabbcd1595d3b5adb2379629a1d8426a08",
+   "suite_board": "runs/suites/dev-v2/pcbench__kitspace_trans_switch_volt_amp/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 145,
+    "suite_net_pads": 145,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 36
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__kitspace_tt_nano_HAT_b1",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 48,
+    "required": 48,
+    "designer_open": 0
+   },
+   "zone_dependent": 15,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "a994193879500d65a9e2dd9f2df8f6a88bac704670425d247731c7034625022d",
+   "suite_board": "data/boards/pcbench__kitspace_tt_nano_HAT_b1/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 72,
+    "suite_net_pads": 72,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 48
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__makerspace-emonth_load_box",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 130,
+    "required": 77,
+    "designer_open": 53
+   },
+   "zone_dependent": 5,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 3,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "e7e01b1206745d39b4c48419ff1b6de63639a6939f8ef52ca2d0c744e96c4c38",
+   "suite_board": "data/boards/pcbench__makerspace-emonth_load_box/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 171,
+    "suite_net_pads": 171,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 77
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__mearm-base-pcb_ServoPCB",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 14,
+    "required": 14,
+    "designer_open": 0
+   },
+   "zone_dependent": 5,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "af6f3071e511e87f0c0b937e2876de18fa7645d439c57f524eb9f71ea851607d",
+   "suite_board": "runs/suites/dev-v2/pcbench__mearm-base-pcb_ServoPCB/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 20,
+    "suite_net_pads": 20,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 14
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__mechkeys_isp",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 31,
+    "required": 31,
+    "designer_open": 0
+   },
+   "zone_dependent": 14,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "57337b6284d11afff20ad99193c5cd9bc129c5f44905e4be4bcbdbca6b1c272b",
+   "suite_board": "runs/suites/dev-v2/pcbench__mechkeys_isp/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 43,
+    "suite_net_pads": 43,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 31
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__mechkeys_lfk78-jtag",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 10,
+    "required": 10,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 0,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "2347ceba3b3a966b622d75e465a77dad46f381eb11df7d4f643b36fa82ce81f7",
+   "suite_board": "runs/suites/dev-v2/pcbench__mechkeys_lfk78-jtag/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 20,
+    "suite_net_pads": 20,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 10
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__mini-whip_mini-whip",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 28,
+    "required": 27,
+    "designer_open": 1
+   },
+   "zone_dependent": 8,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "277ffe8f4da9727c15cd0630b108a36aad51e6c6fb7beee160eb36843a3218a2",
+   "suite_board": "runs/suites/dev-v2/pcbench__mini-whip_mini-whip/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 37,
+    "suite_net_pads": 37,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 27
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__mppt-2420-hc_mppt-2420-hc",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 323,
+    "required": 323,
+    "designer_open": 0
+   },
+   "zone_dependent": 98,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 37,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "9cc787c4bf72e3a620f9054a10706196fd90bd5cfd4e7b544694c52b9341b28b",
+   "suite_board": "runs/suites/dev-v2/pcbench__mppt-2420-hc_mppt-2420-hc/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 422,
+    "suite_net_pads": 414,
+    "raw_only": 8,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 8,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 315
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__nRF24breakoutBoard_nRF24-breakout",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 10,
+    "required": 10,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "75dc5ef54a3c1f7e837544fd220b00f885fd8340cd6a3b850ea6470478fc4da5",
+   "suite_board": "data/boards/pcbench__nRF24breakoutBoard_nRF24-breakout/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 18,
+    "suite_net_pads": 18,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 10
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 105,
+    "required": 105,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "a8b9694113b7731c42f67db6eb97b61b1a69c2c0b9fadfa4fb1b962b033ebe3f",
+   "suite_board": "data/boards/pcbench__nunchuk_rf_hw_NunchukRF_V3/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 145,
+    "suite_net_pads": 145,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 105
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 115,
+    "required": 115,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "c18987901682ea5e84912c467cc0fa7a8315a3e68d7f2f516ef6f4d5e78233dc",
+   "suite_board": "runs/suites/dev-v2/pcbench__ponchoeduciaaiot_ponchoeduciaaiot/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 211,
+    "suite_net_pads": 211,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 115
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__prog-cc-100mA_prog-cc-100mA",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 66,
+    "required": 66,
+    "designer_open": 0
+   },
+   "zone_dependent": 19,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "23f3d29f875c1da5a1e3201d4859f2e6fdd8eefdc84a4ab6960485765a5c2331",
+   "suite_board": "runs/suites/dev-v2/pcbench__prog-cc-100mA_prog-cc-100mA/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 90,
+    "suite_net_pads": 90,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 66
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__pwm-2420-lus_pwm-2420-lus",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 314,
+    "required": 314,
+    "designer_open": 0
+   },
+   "zone_dependent": 74,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 20,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "3c7d8a4c8519aeea578c96cb8b1ae577fb5e328d90e91e93dc2a755100f2e7e0",
+   "suite_board": "runs/suites/dev-v2/pcbench__pwm-2420-lus_pwm-2420-lus/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 401,
+    "suite_net_pads": 401,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 314
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__rotorcontrol_nanomount",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 18,
+    "required": 16,
+    "designer_open": 2
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 0,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "9cd33c78c5165ad81961ccadeecfe604257d90ad019a4687cf6d49308a301008",
+   "suite_board": "runs/suites/dev-v2/pcbench__rotorcontrol_nanomount/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 56,
+    "suite_net_pads": 56,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 16
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__srambo_1_srambo_1",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 132,
+    "required": 132,
+    "designer_open": 0
+   },
+   "zone_dependent": 28,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "77b5db044a38de1bd76e17a7aec15eeb8853b039ec2e066fde4cafd97d33a2c8",
+   "suite_board": "runs/suites/dev-v2/pcbench__srambo_1_srambo_1/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 226,
+    "suite_net_pads": 226,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 132
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__tiny-8088_Computer",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 284,
+    "required": 284,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 0,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "9cb349645809f81862d2802712f1403de734a8f19019096f7cb8589042e748aa",
+   "suite_board": "data/boards/pcbench__tiny-8088_Computer/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 446,
+    "suite_net_pads": 446,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 284
+   },
+   "ok": true
+  },
+  {
+   "suite": "dev-v2",
+   "id": "pcbench__wavegen_waveform-generator",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 146,
+    "required": 146,
+    "designer_open": 0
+   },
+   "zone_dependent": 44,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "4e09578bdebfd99fd90fec0b0d3140823b302f1580da3dd268c5602ec8bdbb78",
+   "suite_board": "runs/suites/dev-v2/pcbench__wavegen_waveform-generator/input.kicad_pcb",
+   "match": {
+    "raw_net_pads": 206,
+    "suite_net_pads": 206,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 146
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "DasBlinkinput_Das_Blinkinput",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 72,
+    "required": 72,
+    "designer_open": 0
+   },
+   "zone_dependent": 21,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 3,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "9f238a1fdb29c295bdfd8834d496e510f44c321054f168999aa2e6919439d0cb",
+   "suite_board": "data/boards/placement/DasBlinkinput_Das_Blinkinput/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 93,
+    "suite_net_pads": 93,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 72
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "ESP07-Breakout_ESP07-Breakout",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 65,
+    "required": 65,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "4147e3d4245e4722cd28ded703383b3ce6a6718bd9f69cf72cb059ea44e34e3c",
+   "suite_board": "data/boards/placement/ESP07-Breakout_ESP07-Breakout/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 88,
+    "suite_net_pads": 88,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 65
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "FlashProgrammer_flash_programmer",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 141,
+    "required": 141,
+    "designer_open": 0
+   },
+   "zone_dependent": 26,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "51cdb43e420dad7d5656a8965662c2a78db14302c77e9f8397693f578a4f1910",
+   "suite_board": "data/boards/placement/FlashProgrammer_flash_programmer/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 213,
+    "suite_net_pads": 213,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 141
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "LED_port-status_LED_port-status",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 136,
+    "required": 136,
+    "designer_open": 0
+   },
+   "zone_dependent": 1,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "97ee7dd1c3027dcc70d706d3a9c310acfd5f02359fb11622afb1ab6ced70e341",
+   "suite_board": "data/boards/placement/LED_port-status_LED_port-status/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 153,
+    "suite_net_pads": 153,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 136
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "LiPoSensor_lipo_sensor",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 72,
+    "required": 66,
+    "designer_open": 6
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": true,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "deef5ffa5f8086d71aba9fc3f0696f747ee3ccaa030bf8a78410cdb91229756b",
+   "suite_board": "data/boards/placement/LiPoSensor_lipo_sensor/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 103,
+    "suite_net_pads": 103,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 66
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 76,
+    "required": 76,
+    "designer_open": 0
+   },
+   "zone_dependent": 15,
+   "fill_changed": false,
+   "refill_all_changed": "not run (time cap)",
+   "zones": {
+    "copper": 4,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "6b88f330c7d22034a61885dc462045c2b6d5bbd54a7331d98833868e24a12dfa",
+   "suite_board": "data/boards/placement/Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 110,
+    "suite_net_pads": 110,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 76
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "NRC2016_z80",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 290,
+    "required": 290,
+    "designer_open": 0
+   },
+   "zone_dependent": 23,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "c50e7d4766bab75fc596b6ae74f665ccc428e91ef3d74f49461bb806af8b9aed",
+   "suite_board": "data/boards/placement/NRC2016_z80/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 347,
+    "suite_net_pads": 347,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 290
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "NavigationThing_NavigationThing",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 90,
+    "required": 90,
+    "designer_open": 0
+   },
+   "zone_dependent": 24,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "dd82463da8afca38932117010c451d8cbb8af4be204a65d0283d0b314a1e3601",
+   "suite_board": "data/boards/placement/NavigationThing_NavigationThing/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 117,
+    "suite_net_pads": 117,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 90
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "NiMH-Charger_NiMH_Charger",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 45,
+    "required": 45,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "d9a97c9ff2d94f7b33b2850aae2c84110ec3d7f9978309fd200ceb9f2838f743",
+   "suite_board": "data/boards/placement/NiMH-Charger_NiMH_Charger/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 65,
+    "suite_net_pads": 65,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 45
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 383,
+    "required": 383,
+    "designer_open": 0
+   },
+   "zone_dependent": 97,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 10,
+    "no_stored_fill": 0,
+    "multi_island_layers": 3
+   },
+   "raw_sha256": "f3d65332b9ef39542ca2469e2f7d56db2aad740724057fe93249abc4c2236c1e",
+   "suite_board": "data/boards/placement/OpenHardwareExG_Shield_OpenHardwareExG_Shield/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 523,
+    "suite_net_pads": 522,
+    "raw_only": 1,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 1,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 382
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "PCB_small_halogen_replacement",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 52,
+    "required": 52,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 0,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "9a681fe98483efdb27091f765ecc191df31d1f179313bca83eba92c078919dd8",
+   "suite_board": "data/boards/placement/PCB_small_halogen_replacement/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 88,
+    "suite_net_pads": 88,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 52
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "Photodiode_dethead",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 40,
+    "required": 40,
+    "designer_open": 0
+   },
+   "zone_dependent": 6,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "2d1d2e1000bf3562280af2fcc370c31ce9bb58d5703218db464404bf16212ae8",
+   "suite_board": "data/boards/placement/Photodiode_dethead/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 54,
+    "suite_net_pads": 54,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 40
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "Prototyping_Workshop_Prototyping_PCB",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 80,
+    "required": 80,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 0,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "437ae7e3181e6a346204ee6d54622a6bdd532caf595fba6c90494ec4afa5c183",
+   "suite_board": "data/boards/placement/Prototyping_Workshop_Prototyping_PCB/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 121,
+    "suite_net_pads": 121,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 80
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "S4A-Mini-board_s4a-mini-board",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 52,
+    "required": 52,
+    "designer_open": 0
+   },
+   "zone_dependent": 15,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "95438f4fef9ab72e4e24f7d591a19fa0227ba16b8b4d56d4498277ad5005f812",
+   "suite_board": "data/boards/placement/S4A-Mini-board_s4a-mini-board/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 81,
+    "suite_net_pads": 81,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 52
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "TMC261-stepstick_TMC261-stepstick-v1.1",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 242,
+    "required": 242,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": true,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 30,
+    "no_stored_fill": 8,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "c663fe72ec816bbc544b8a464003d73050a5a66d9da67b6b63f3784b9d47112e",
+   "suite_board": "data/boards/placement/TMC261-stepstick_TMC261-stepstick-v1.1/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 329,
+    "suite_net_pads": 329,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 242
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "ThinkerShield_ThinkerShield",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 87,
+    "required": 87,
+    "designer_open": 0
+   },
+   "zone_dependent": 19,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "e63e045fc9558dbbda81627509fa87741b9e87db3967ab1a472e8b8053ccc05b",
+   "suite_board": "data/boards/placement/ThinkerShield_ThinkerShield/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 116,
+    "suite_net_pads": 116,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 87
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "VariableGainAmplifier_AnalogFrontEnd",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 111,
+    "required": 111,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "30f03b4509b325b9fc95464fea3709d8a7eb310d0440586d0e41e2019298c376",
+   "suite_board": "data/boards/placement/VariableGainAmplifier_AnalogFrontEnd/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 147,
+    "suite_net_pads": 147,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 111
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "WeatherSpot_Weather_station_unit",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 94,
+    "required": 91,
+    "designer_open": 3
+   },
+   "zone_dependent": 18,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "8881f351c8b6ac545996c07b7aba701be7e7283dfe462a8d4c9d2d14063c547c",
+   "suite_board": "data/boards/placement/WeatherSpot_Weather_station_unit/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 144,
+    "suite_net_pads": 144,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 91
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "avr_frs_shield_avr_frs",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 62,
+    "required": 62,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 0,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "28d72e7f25f5d50714952989bfcb234845f6bdde26cfc45e1cf3be261846c790",
+   "suite_board": "data/boards/placement/avr_frs_shield_avr_frs/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 106,
+    "suite_net_pads": 106,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 62
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "bee-light-measurement-matrix_bee-light-measurement-matrix",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 165,
+    "required": 165,
+    "designer_open": 0
+   },
+   "zone_dependent": 28,
+   "fill_changed": false,
+   "refill_all_changed": true,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "b9a99c259575c99778e63b04da7e8081d4ca2aa6a6fbf935e2e22101ce39644e",
+   "suite_board": "data/boards/placement/bee-light-measurement-matrix_bee-light-measurement-matrix/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 226,
+    "suite_net_pads": 226,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 165
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "bobc_matrix_clock",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 185,
+    "required": 185,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 0,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "6bfb6bdeeccb02e7c366bac528e6e27410cd353ecf7cb8227ce45a0fca2c1d67",
+   "suite_board": "data/boards/placement/bobc_matrix_clock/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 280,
+    "suite_net_pads": 280,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 185
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "bypass_crossmix_bypass_crossmix",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 122,
+    "required": 122,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "a693f82c9bacf5b5700231273f52ff0a411864574ee9cbcea13d954ff37d989a",
+   "suite_board": "data/boards/placement/bypass_crossmix_bypass_crossmix/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 166,
+    "suite_net_pads": 166,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 122
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "clock_cb2",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 113,
+    "required": 113,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "af9b16d39ec612608264e15d9dcab1d24297c41ee6a8641303b4e4c37474eaf3",
+   "suite_board": "data/boards/placement/clock_cb2/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 163,
+    "suite_net_pads": 163,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 113
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "fan_controller_fan_controller",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 115,
+    "required": 115,
+    "designer_open": 0
+   },
+   "zone_dependent": 54,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 7,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "39450c48bdfa861692edffd064018b825d80cd34e1ce052d28cfe064bd38734d",
+   "suite_board": "data/boards/placement/fan_controller_fan_controller/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 158,
+    "suite_net_pads": 158,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 115
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "filament_extruder_extruder",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 99,
+    "required": 99,
+    "designer_open": 0
+   },
+   "zone_dependent": 10,
+   "fill_changed": false,
+   "refill_all_changed": "not run (time cap)",
+   "zones": {
+    "copper": 12,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "d215555488f695a43cb27c9aaebe61d67cfe2453385baf472bfbb8a9463203d4",
+   "suite_board": "data/boards/placement/filament_extruder_extruder/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 121,
+    "suite_net_pads": 121,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 99
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "iCE40-IO_ICE40-IO_Rev_A",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 109,
+    "required": 109,
+    "designer_open": 0
+   },
+   "zone_dependent": 9,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "c924ca00d107fc74d9af095677776e7d13434704e5ed94a51aee3e250e562322",
+   "suite_board": "data/boards/placement/iCE40-IO_ICE40-IO_Rev_A/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 160,
+    "suite_net_pads": 160,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 109
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "kitspace_120-channel-test-board",
+   "band": "large",
+   "counts": {
+    "pads_minus_1": 249,
+    "required": 249,
+    "designer_open": 0
+   },
+   "zone_dependent": 12,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "01b0be899519ec9a5e8d28419a1ad35317304e5e20b13acf7af7d446930024ee",
+   "suite_board": "data/boards/placement/kitspace_120-channel-test-board/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 378,
+    "suite_net_pads": 378,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 249
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "kitspace_Driverino-Shield",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 159,
+    "required": 157,
+    "designer_open": 2
+   },
+   "zone_dependent": 71,
+   "fill_changed": false,
+   "refill_all_changed": "not run (time cap)",
+   "zones": {
+    "copper": 102,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "fece76ea7725a0e20d722b813d9e660a430530889cb94dbe1cd4c43ecd2c28ef",
+   "suite_board": "data/boards/placement/kitspace_Driverino-Shield/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 177,
+    "suite_net_pads": 177,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 157
+   },
+   "ok": false
+  },
+  {
+   "suite": "place-v2",
+   "id": "kitspace_Potentiometer_mount_16LED",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 32,
+    "required": 32,
+    "designer_open": 0
+   },
+   "zone_dependent": 0,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 0,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "98a338f751de6f49a444bb67ce29d4945250d1f2eb8a15133529755d5e72dd6b",
+   "suite_board": "data/boards/placement/kitspace_Potentiometer_mount_16LED/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 80,
+    "suite_net_pads": 80,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 32
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "kitspace_USB-C-Screen-Adapter-LDR6023SS",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 136,
+    "required": 136,
+    "designer_open": 0
+   },
+   "zone_dependent": 69,
+   "fill_changed": false,
+   "refill_all_changed": true,
+   "zones": {
+    "copper": 14,
+    "no_stored_fill": 0,
+    "multi_island_layers": 3
+   },
+   "raw_sha256": "3a584554acef7b48467ba46823d629877477a39f9df04b1ef68d1fb5ad1a94fc",
+   "suite_board": "data/boards/placement/kitspace_USB-C-Screen-Adapter-LDR6023SS/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 184,
+    "suite_net_pads": 184,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 136
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "newer-motor-controllers_stm32f407riser",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 150,
+    "required": 145,
+    "designer_open": 5
+   },
+   "zone_dependent": 30,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 4,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "b7604eca64a5cae68a3a675f45e036bfd15a50eaa8ba5b355d6ee209303f4e2d",
+   "suite_board": "data/boards/placement/newer-motor-controllers_stm32f407riser/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 239,
+    "suite_net_pads": 227,
+    "raw_only": 12,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 12,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 134
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "phone_rtty_interface_phone_rtty_rev_b",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 67,
+    "required": 67,
+    "designer_open": 0
+   },
+   "zone_dependent": 18,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 1,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "50a261dd5c56ffe7e5072d036da0837ffbb25d68a503f307d2b031696409b207",
+   "suite_board": "data/boards/placement/phone_rtty_interface_phone_rtty_rev_b/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 91,
+    "suite_net_pads": 91,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 67
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "rgb-strip-controller__autosave-rgb-strip",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 39,
+    "required": 39,
+    "designer_open": 0
+   },
+   "zone_dependent": 13,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 1
+   },
+   "raw_sha256": "5efcbda83a51fd0abce9c1a628a0f6c5a6295f41a80ba8125008f39cf3cbc266",
+   "suite_board": "data/boards/placement/rgb-strip-controller__autosave-rgb-strip/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 55,
+    "suite_net_pads": 55,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 39
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "shutter_Shutter_V4",
+   "band": "small",
+   "counts": {
+    "pads_minus_1": 58,
+    "required": 58,
+    "designer_open": 0
+   },
+   "zone_dependent": 3,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 2,
+    "no_stored_fill": 0,
+    "multi_island_layers": 2
+   },
+   "raw_sha256": "7ebb946f993b692130ae602d6bbb320753194579a4dcb81aca6b175fa1c840c4",
+   "suite_board": "data/boards/placement/shutter_Shutter_V4/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 90,
+    "suite_net_pads": 90,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 58
+   },
+   "ok": true
+  },
+  {
+   "suite": "place-v2",
+   "id": "wavegen_wavegen-alt",
+   "band": "medium",
+   "counts": {
+    "pads_minus_1": 146,
+    "required": 146,
+    "designer_open": 0
+   },
+   "zone_dependent": 42,
+   "fill_changed": false,
+   "refill_all_changed": false,
+   "zones": {
+    "copper": 3,
+    "no_stored_fill": 0,
+    "multi_island_layers": 0
+   },
+   "raw_sha256": "770a52826ed2f85d680b47d8a6580f9c18bcede5b96f358ffc601b2dcd689977",
+   "suite_board": "data/boards/placement/wavegen_wavegen-alt/reference.kicad_pcb",
+   "match": {
+    "raw_net_pads": 206,
+    "suite_net_pads": 206,
+    "raw_only": 0,
+    "suite_only": 0,
+    "net_name_differs": 0,
+    "required_pads_missing_on_suite": 0,
+    "pad_uuid_same": 0,
+    "required_on_suite_nets": 146
+   },
+   "ok": true
+  }
+ ]
+}
