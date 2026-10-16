@@ -184,6 +184,9 @@ if __name__ == "__main__":
     if "--grid-net-width" in a:
         a.remove("--grid-net-width")
         fallback.GRID_NET_WIDTH = True
+    if "--grid-legal" in a:
+        a.remove("--grid-legal")
+        fallback.GRID_LEGAL = True
     if "--reroute-net-width" in a:
         a.remove("--reroute-net-width")
         reroute.NET_WIDTH = True

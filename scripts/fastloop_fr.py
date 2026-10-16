@@ -19,6 +19,10 @@ minus = None
 if args and args[0] == "--minus":
     args.pop(0)
     minus = args.pop(0)
+plus = []
+while args and args[0] == "--plus":
+    args.pop(0)
+    plus.append(args.pop(0))
 reg = json.load(open("router/candidates/fr-keepout.json"))
 cases = Path("runs/builder/pcb-ykr5/step1/cases")
 root = Path("runs/builder/fr-keepout-v29/fixed")
@@ -38,6 +42,7 @@ def one(job):
     out = d / "routed.kicad_pcb"
     fill = {"{input}": str(src), "{output}": str(out), "{budget_s}": "300", "{seed}": "0"}
     argv = [fill.get(x, x) for x in reg["command"]]
+    argv += plus
     if minus:
         argv = [x for x in argv if x != minus]
     t0 = time.time()

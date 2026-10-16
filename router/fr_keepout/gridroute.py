@@ -75,6 +75,7 @@ def main():
     min_w, clr, edge, budget = (float(v) for v in sys.argv[6:10])
     if "grid-rules" in sys.argv[10:]:
         GRIDX.update(("ARC", "HOLE", "MASK"))
+    legal = "grid-legal" in sys.argv[10:]  # v30 (pcb-8ynd): mask graphics, via clearance at start cells, PCB_TARGET
     net_width = "grid-net-width" in sys.argv[10:]  # v24 (pcb-rk3p): the net's own class width, resolved by name
     w, c, e = int(min_w * MM), int(clr * MM), int(edge * MM)
     c_in = c
@@ -269,6 +270,8 @@ def main():
     for d in board.GetDrawings():
         if d.GetLayer() != pcbnew.Edge_Cuts:
             continue
+        if legal and d.GetClass() == "PCB_TARGET":  # no GetStart: a crash before v30 (kitspace_flypi)
+            continue
         pts = []
         sh = d.GetShape()
         if sh == pcbnew.SHAPE_T_SEGMENT:
@@ -293,6 +296,26 @@ def main():
                 reach = e + extra + slack
                 for i in range(nl) if arr is None else [None]:
                     _capsule(blk[i] if arr is None else arr, s.x, s.y, en.x, en.y, ox, oy, pitch, reach)
+    if legal:  # v30: graphics and text on the mask layers are mask openings next to copper: keep clear (DRC solder_mask_bridge)
+        mg = max(c, int(ds.m_SolderMaskExpansion) + int(0.05 * MM))
+        gfx = list(board.GetDrawings())
+        for fp in board.GetFootprints():
+            gfx += list(fp.GraphicalItems())
+        for d in gfx:
+            for i, l in enumerate(layers):
+                ml = pcbnew.F_Mask if l == pcbnew.F_Cu else (pcbnew.B_Mask if l == pcbnew.B_Cu else None)
+                if ml is None or d.GetLayer() != ml or d.GetClass() == "PCB_TARGET":
+                    continue
+                for arr, extra in ((blk[i], w / 2), (vblk, via_d / 2)):
+                    reach = mg + extra + slack
+                    if d.GetClass() in ("PCB_SHAPE", "FP_SHAPE") and d.GetShape() == pcbnew.SHAPE_T_SEGMENT:
+                        s0, e0 = d.GetStart(), d.GetEnd()
+                        _capsule(arr, s0.x, s0.y, e0.x, e0.y, ox, oy, pitch, d.GetWidth() / 2 + reach)
+                    else:
+                        bx = d.GetBoundingBox()
+                        cx0, cy0 = int((bx.GetX() - reach - ox) // pitch), int((bx.GetY() - reach - oy) // pitch)
+                        cx1, cy1 = int((bx.GetRight() + reach - ox) // pitch) + 1, int((bx.GetBottom() + reach - oy) // pitch) + 1
+                        arr[max(0, cy0):min(H, cy1 + 1), max(0, cx0):min(W, cx1 + 1)] = True
     # start / goal
     def paint(target, comp_items):
         for it in comp_items.values():
@@ -312,7 +335,8 @@ def main():
     paint(goal, ca)
     for i in range(nl):  # a start/goal cell is always usable
         blk[i][start[i] | goal[i]] = False
-    vblk[np.any(start, axis=0)] = False
+    if not legal:  # v30: with grid-legal a via at a start cell still keeps the other nets' clearance
+        vblk[np.any(start, axis=0)] = False
     # A*
     cap = W * H
     blk_l = [b.ravel().tolist() for b in blk]
