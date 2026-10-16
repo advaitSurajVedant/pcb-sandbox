@@ -22,6 +22,9 @@ handoff 2026-10-15-pcb-981x-h3-part1-staged.md "Next". Traps: eval/holdout_place
 its default form C); test_p1_release pins holdout.py + test_holdout.py blobs; e9_tree_rule fails any h3 tree until it
 gets an h3 list; KiCad 5 pads get fresh uuids at every load (compare designer errors by type+desc, not uuid);
 heredocs with braces+quotes get refused -> write a patch script file; place run 3 not done = no eval/ edit yet.
+h3 part 2 10-15 (c20261015-173220): plumbing PASSED (yes 3 boards, form e9 6/6), RELEASES h3 line 643ddba0/6606c15c
+added; launch REFUSED (exit 65: uncommitted RELEASES) -> NEXT = handoff 2026-10-15-pcb-981x-h3-part2.md "Next" (lead's
+ruling on unreadable clean counts, then bare launch, then pcb-u99l v6 screen table with a new screen tool).
 **Why:** v25's hidden test (October's last run) waits on h3 being moved into eval/ and recorded.
 **How to apply:** never run v25's hidden test before the answer; a hidden-only fix is named hN (h3), and a request
 must not write "eval/VERSION" with an eN (tools/pcb reads the highest eN as a release).

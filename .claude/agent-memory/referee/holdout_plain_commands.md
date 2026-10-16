@@ -31,4 +31,11 @@ and not counted. Recording an answer (pcb-t4e): the report's hidden_test gets th
 the .json and the .md verdict line (verdict_rerun.py writes null and no code reads the field); champions.json
 changes only with the new champion's bar. A report that a tool regenerates (the e7 placement reports) takes the
 answer in its generator instead, or the next regeneration drops it: see [[holdout-place-path]] (pcb-z8hh).
+2026-10-15 (h3 part 2) three tool facts: (1) plumbing WITHOUT --boards can die at once with exit 141 (its default
+sample `awk|sort|head -n 3` under pipefail takes SIGPIPE; job "stopped without an answer", not counted): always pass
+`--boards 4N35-TTL-Serial-Optoisolator_4N35-TTL-Serial-Optoisolator,6N137-TTL-Serial-Optoisolator_6N137-TTL-Serial-Optoisolator,ATmega32_ExploreUltraAvrDevKit_40pin_AVRMCU`
+(= the default's picks). (2) `run` refuses (exit 65, no job) when router/ or eval/ has ANY uncommitted change,
+RELEASES included: a RELEASES line goes in the step BEFORE the launch step (or after the run ends). (3) a real run's
+--status shows only yes/no + board count + a width-form line ("not stated" for h3: verdict.py reads e8's
+limit_1B); summary/clean counts stay in the private out.log, and plumbing cuts lines at 240 chars before them.
 Related: [[bash-permission-check]], [[sandbox-pid-namespaces]].
