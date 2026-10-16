@@ -187,3 +187,7 @@ down); count lines only while running. NEXT = handoff 2026-10-16-js4-confirm-r2-
 POLL 10-16 10:08 (c20261016-100242-c1): r2 20/35. High load (38) from a builder job: check its pinning first (builder
 fast loops pin 0-7,16-23 = cores 0-7; ours 8-15,24-31; siblings i/i+16). NEXT = handoff 2026-10-16-js4-confirm-r2-poll2.md.
 POLL 10-16 10:16 (c20261016-101116-c1): r2 27/35 (~7 boards in 8 min). NEXT = handoff 2026-10-16-js4-confirm-r2-poll3.md.
+STEP 10-16 10:30 (c20261016-101902-c1): r2 exit 0; r3 job e9-js4-confirm-r3-20261016-102837 (commit 7d5ff9be) beside a
+builder job on disjoint CPUs. NEXT = handoff 2026-10-16-js4-confirm-r3-launch.md. LESSON: a job ending within ~10 min →
+foreground `python3 runs/referee/wait_job.py <id> 560` (timeout 600000) lets the next launch happen in the same step;
+a log tail prints the run summary (clean, T1) → read it as data, the frozen tool still decides.
