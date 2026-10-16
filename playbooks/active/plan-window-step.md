@@ -1,6 +1,6 @@
 ---
 name: plan-window-step
-description: Lead PLAN when nothing was scored since the last REVIEW and the next builder steps are a side-line block and/or the active line's next window step: confirm the order, spec the next step as a bead, in about 25 tool calls and no raw-row analysis
+description: Lead PLAN with nothing scored since the last REVIEW and the next builder step a side-line block or window step: confirm order, spec one bead, ~25 tool calls, no raw-row analysis
 roles: [lead]
 created: 2026-10-16
 verified_by: [PLAN c20261016-014019 (placement block kept first, router window step 6 pcb-i5ps specced behind it), about 22 tool calls]
