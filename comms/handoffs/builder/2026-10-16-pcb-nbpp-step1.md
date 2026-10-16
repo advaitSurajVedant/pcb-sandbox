@@ -1,0 +1,6 @@
+# Handoff builder, pcb-nbpp step 1 (still open), cycle 20261016-093253-c1
+
+Part 1 done: runs/builder/fr-keepout-v36/cluster.md (+ all.json). 11 of 17 large boards unclean in v34; largest group = opens only (6 boards); closest: mppt-2420-hc (1 open), kitspace_dropbot-front-panel (3), pwm-2420-lus (5). Owner: grid fallback (gridroute.py): "no path" at 0.1 mm pitch with 17-127 s unused.
+Change (default off): `--grid-fine`. A "no path" connection is retried at 0.05 mm pitch in a window (items bbox + 12 mm, 1.5M cell cap). Files: router/fr_keepout/{gridroute,fallback,__main__}.py, tests/test_grid_fine.py (passes). tests/test_grid_legal and test_grid_rules command tests were already stale (v30/v23 argv), test_fallback.py has an import path error; neither is from this change.
+Scripts: scripts/nbpp_{cluster,show,stages,sizes,patch}.py.
+Next (step 2): fast loop. Targets mppt, dropbot, pwm; 5 controls clean in all 3 v34 runs (2 large, e.g. AmpOne, badge2016); argv = v34 + --grid-fine; 2 routes x 300 s, CPUs 0-7,16-23, foreground < 8 min each. FIRST check a fine retry actually runs (candidate_info fallback fine_tried/fine_ok, not just import). Submit rule in the task; else close NEGATIVE with table.md. Task status set to open.
