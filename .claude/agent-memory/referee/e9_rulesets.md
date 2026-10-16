@@ -165,3 +165,7 @@ confirm job e9-v30-confirm-20261016-013204 launched (ends ~04:05). v34 screen pr
 make_plan.py plan|gate; cfgs _v25 and _v30 with best_mean_T2 null until v30's 3-run mean is published). NEXT = handoff
 2026-10-16-v31-word-v30-confirm-launched.md. Dev rows: results.jsonl at runs/eval/<run>/dev-v2-rs/ (tiers.T2_legal_completion,
 tiers.detail.required); s0/ holds boards only.
+STEP 10-16 04:24 (c20261016-041406-c1, ~25 calls): pcb-w7nj CLOSED v30 line_gain YES (37 vs 35 every-run, rests on
+exactly 2 boards; mean of 3 .961033 = v30's bar, filled into pcb-p9r8 screen_cfg_v30.json). v29 -> evaluated.txt with its
+REGISTRATION commit (git log -S id -- registry/pending.txt) + reports/fr-keepout-v29-superseded.md. v34 screen job
+e9-v34-screen-20261016-042338 (ends ~05:45). NEXT = handoff 2026-10-16-v30-verdict-v34-launch.md.
