@@ -1,0 +1,98 @@
+{
+ "suite": "place-v2-rs",
+ "tool": "scoreboard/tools/e9_tables.py",
+ "runs": [
+  {
+   "run": "placement-v4-place-v2-rs-e9-r1",
+   "dir": "runs/eval/placement-v4-place-v2-rs-e9-r1/place-v2-rs",
+   "kind": "place",
+   "rows_sha256": "753ecaf5e05c7951ac24581852a6374b6d646c4bd935dde16381c86518f9e9ff",
+   "tree": "7b1df7f2",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 35,
+    "bands": {
+     "small": {
+      "n": 12,
+      "clean": 9,
+      "mean_T2": 0.970733
+     },
+     "medium": {
+      "n": 18,
+      "clean": 3,
+      "mean_T2": 0.935195
+     },
+     "large": {
+      "n": 5,
+      "clean": 1,
+      "mean_T2": 0.736865
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 13,
+    "mean_T2": 0.919047,
+    "mean_T2_uncensored": 0.919047,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 126,
+    "T3_unmeasured": [],
+    "T3_all": 126,
+    "cap_flagged": [],
+    "P0_fails": [],
+    "layout_clean": {
+     "n": 13,
+     "side_by_side": 0.056239,
+     "wasted_mm2": 16.180845,
+     "via_spots": 6.461538,
+     "area_per_join_mm2": 8.445137
+    }
+   }
+  },
+  {
+   "run": "placement-v6-place-v2-rs-e9-r1",
+   "dir": "runs/eval/placement-v6-place-v2-rs-e9-r1/place-v2-rs",
+   "kind": "place",
+   "rows_sha256": "5bd876f7c1399700cb07301182289d7c660f139e4f255eb63c50972f489c3bb5",
+   "tree": "126ebb4d",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 35,
+    "bands": {
+     "small": {
+      "n": 12,
+      "clean": 9,
+      "mean_T2": 0.971712
+     },
+     "medium": {
+      "n": 18,
+      "clean": 3,
+      "mean_T2": 0.935151
+     },
+     "large": {
+      "n": 5,
+      "clean": 1,
+      "mean_T2": 0.74494
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 13,
+    "mean_T2": 0.920513,
+    "mean_T2_uncensored": 0.920513,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 70,
+    "T3_unmeasured": [],
+    "T3_all": 70,
+    "cap_flagged": [],
+    "P0_fails": [],
+    "layout_clean": {
+     "n": 13,
+     "side_by_side": 0.05624,
+     "wasted_mm2": 15.779555,
+     "via_spots": 6.615385,
+     "area_per_join_mm2": 8.440185
+    }
+   }
+  }
+ ]
+}

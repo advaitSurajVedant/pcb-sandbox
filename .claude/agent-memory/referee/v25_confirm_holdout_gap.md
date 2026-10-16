@@ -1,6 +1,6 @@
 ---
 name: v25-confirm-holdout-gap
-description: pcb-981x — v25 e9 confirm DONE 10-15 (line_gain YES, 35 vs 32); hidden-test runner scores e8 terms, not the clean rule (request pcb-4x89); place run 2 launched
+description: pcb-981x — v25 e9 confirm DONE (line_gain YES, 35 vs 32); h3 recorded; hidden run launched 10-15 18:26, answer pending; clean counts need the human (RFC pcb-qbfk)
 metadata:
   type: project
 ---
@@ -25,6 +25,10 @@ heredocs with braces+quotes get refused -> write a patch script file; place run 
 h3 part 2 10-15 (c20261015-173220): plumbing PASSED (yes 3 boards, form e9 6/6), RELEASES h3 line 643ddba0/6606c15c
 added; launch REFUSED (exit 65: uncommitted RELEASES) -> NEXT = handoff 2026-10-15-pcb-981x-h3-part2.md "Next" (lead's
 ruling on unreadable clean counts, then bare launch, then pcb-u99l v6 screen table with a new screen tool).
+10-15 c20261015-180457: hidden run LAUNCHED 18:26 = promote-fr-keepout-v25-20261015-182655 (209 boards, HEAD 0c23b5ed).
+Lead's rule: promote only on tools/holdout yes AND v25 hidden clean >= v21's (human reads out.log; RFC pcb-qbfk asks
+tools/holdout to print it). NEXT = handoff 2026-10-15-pcb-981x-holdout-launched.md "next" (poll bare, record half).
+Trap: `tools/holdout --status` inside a pipe reads "this month 0 of 4" (sandbox can't read the state) — bare only.
 **Why:** v25's hidden test (October's last run) waits on h3 being moved into eval/ and recorded.
 **How to apply:** never run v25's hidden test before the answer; a hidden-only fix is named hN (h3), and a request
 must not write "eval/VERSION" with an eN (tools/pcb reads the highest eN as a release).
