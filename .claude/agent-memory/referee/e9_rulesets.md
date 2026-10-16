@@ -152,3 +152,7 @@ table), h325 step 2 (T2 over them, 4 layout numbers, DETAIL_KEYS), then 2b: capp
 canaries (designer-only overlap clean; track near pad not clean; placed-part overlap fails P0; designer-open
 connection; zone connection), pins, ONE rfc for eval/VERSION e9. Step 3: RELEASES line + 6-run gpu-run job
 (v21/v23/v25 dev-v2; grid/placement-v4/joint-search-v2 place-v2). Step 4: tables, clean per size band first.
+STEP 10-15 23:59 (c20261015-233055-c1): pcb-3pzo v30 SCREEN PASS (40 vs 35 every-run, +5, lost 0, +.004315); dev screen tool
+scoreboard/tools/e9_dev_screen.py CFG (control cfg runs/referee/pcb-3pzo/control_cfg.json reproduces v25 r1 37/35). v31 job
+e9-v31-screen-20261015-235817 launched with outside load ~9 (unpinned work drifts onto job CPUs; record keeps load_start).
+NEXT = handoff 2026-10-15-pcb-3pzo-v30-word-v31-launch.md. LESSON: python -c refused; jq for JSON peeks.
