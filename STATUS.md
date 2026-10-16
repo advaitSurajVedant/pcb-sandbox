@@ -40,8 +40,9 @@
 - Since R8 the fine-pitch gap covers the part's pads only: tracks between fine-pitch pins must keep the board's gap from each other (KiCad 9 can't test "inside the courtyard"). A router that fans out at the pin gap there gets errors; the builder's fast loop should watch for it on fine-pitch boards.
 - Older risks (track widths, g1's hash files, joint-search-v3's router copy, load): archived word for word; most no longer matter once the scorer is frozen.
 
-## Next (REVIEW c20261015-214944)
-- Builder, the next two steps (3-4 of the share window) = the placement block: spec at the next PLAN; it must change what the placer hands the router at the open ends (via spots broke both ties with placement-v4), or the line stops for a park note at 6 of 6.
+## Next (PLAN c20261015-221552)
+- Builder, the next two steps (3-4 of the share window) = the placement block pcb-vxz9 (top priority): placement-v13, one placer switch that lines up the parts of each connection group (the router line's group finder) so the group's wires don't cross; step 1 no routing (stop as NO MOVE if it moves nothing on 3 of the 6 near targets), step 2 the fast loop with the pinned router from its frozen tree and a T0 control first. Then the router line again.
+- Lead ruling (my check of the stored e9 rows, informational): on all 13 clean place-v2 boards, joint-search-v3's and placement-v6's placed boards are byte-identical to placement-v4's; their via-spot "loss" was the router's spread on one board (shutter, 1 vs 3 vias). From now on a placement screen's layout tie-break reads only clean boards whose placements differ.
 - Referee: pcb-3pzo (v30's screen job e9-v30-screen-20261015-220856, launched 22:08): poll; on exit 0, the dev-v2 table and v30's word by the bead's bar against v25's 3 runs, with a dev screen tool whose rules are written before any v30 row is read; then pcb-gfqc launches v31's screen (v31's own commit).
 - Promotion of v25 (fixed rule): tools/holdout said yes; v25 is promoted only if its hidden clean count >= v21's, read by you (below). Then the Referee sets the champion and runs the champion's noise check. Until then v21 stays; the hidden-test task is set aside (deferred) with that order in it.
 - Deferred: pcb-981x (until your counts), pcb-73y, pcb-dp5, pcb-qnx, pcb-h325, pcb-eun4.
