@@ -173,3 +173,6 @@ STEP 10-16 06:16 (c20261016-053629-c1, ~30 calls): v34 SCREEN PASS vs v30 (44 vs
 e9-v34-confirm-20261016-060843 (ends ~08:50; gain_cfg.json written before launch; make_confirm.py = w7nj's copy).
 pcb-0frl (joint-search@v4, f51787f3) plan prepared, not launched. NEXT = handoff 2026-10-16-v34-screen-pass-confirm-launch.md.
 LESSON: a screen "gained" count mixes boards the best NEVER made clean with its flip boards; split them in the In short.
+STEP 10-16 08:51 (c20261016-083549-c1, ~25 calls): pcb-p9r8 CLOSED v34 line_gain YES vs v30 (43 vs 37 every run, +6, lost 0,
+mean T2 .980091). pcb-0frl LAUNCHED: job e9-js4-screen-20261016-084954 (job commit 0bf541e6, ~1 h). NEXT = handoff
+2026-10-16-v34-gain-js4-launch.md. Bash: a `for` loop is refused (simple_expansion) → pass several files to one jq.

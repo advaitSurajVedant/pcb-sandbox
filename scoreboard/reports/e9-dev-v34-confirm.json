@@ -1,0 +1,1016 @@
+{
+ "tool": "scoreboard/tools/e9_dev_gain.py",
+ "cfg": "runs/referee/pcb-p9r8/gain_cfg.json",
+ "suite": "dev-v2-rs",
+ "release": "e9",
+ "cand": [
+  "fr-keepout@v34-e9-r1",
+  "fr-keepout@v34-e9-r2",
+  "fr-keepout@v34-e9-r3"
+ ],
+ "cand_name": "fr-keepout@v34",
+ "best": [
+  "fr-keepout@v30-e9-r1",
+  "fr-keepout@v30-e9-r2",
+  "fr-keepout@v30-e9-r3"
+ ],
+ "best_name": "fr-keepout@v30",
+ "table": "scoreboard/reports/e9-dev-v34-confirm-table.json",
+ "screen": "scoreboard/reports/e9-dev-v34-screen-vs-v30.json",
+ "rows_sha256": {
+  "fr-keepout@v34-e9-r1": "15edc8480ad5fc5fa38060de5c19757ea6356549387e33d3c4f8d0ad36cf8247",
+  "fr-keepout@v34-e9-r2": "6a5187f5279a22297c09597e14eb881ff44e8f9ae79f00df47cba77c5f742966",
+  "fr-keepout@v34-e9-r3": "dad0a7d005362c22f0b415523e6be1f661f4b00517938f7a17ded640e9daa2f5",
+  "fr-keepout@v30-e9-r1": "a8ddeb209e501857544c89d69e130d2172711a51f60a3dd0262f7d4212d16d7e",
+  "fr-keepout@v30-e9-r2": "ce5bfb577e03de5189b389028425d5ea90006fef8cfa91fe839c48459b782b6d",
+  "fr-keepout@v30-e9-r3": "51fd2ce604ed51d5ab1a1a8047e6dd66a9e90a6530185ab3e784d180e96cf5ed"
+ },
+ "line_gain": {
+  "verdict": "yes",
+  "rule": "program.md gain rule (Plateau and pivot rules), 3 runs against 3: way (a) more clean boards with guards G; clean in every run 43 vs 37 (+6), lost 0, T0/T1 added 0, mean T2 +0.019058",
+  "vs": "fr-keepout@v30 (line's best; e9 dev-v2-rs, 3 runs)"
+ },
+ "guards": {
+  "none_lost": true,
+  "no_T0_T1_added": true,
+  "mean_T2": true
+ },
+ "way_a": true,
+ "way_b": false,
+ "clean_change": 6,
+ "large_change": 0,
+ "layout_better": {
+  "best": [
+   "side_by_side",
+   "area_per_join_mm2"
+  ],
+  "cand": [
+   "wasted_mm2",
+   "via_spots"
+  ]
+ },
+ "clean": {
+  "best_every_run": 37,
+  "cand_every_run": 43,
+  "best_per_run": [
+   40,
+   39,
+   39
+  ],
+  "cand_per_run": [
+   44,
+   44,
+   43
+  ]
+ },
+ "gained": [
+  "pcbench__4_digit_hex_display_4_digit_display",
+  "pcbench__NRC2016_usb_sio",
+  "pcbench__ThinkerShield_ThinkerShield",
+  "pcbench__cat-trainer_teensy_base_pcb",
+  "pcbench__deskbot_breakout",
+  "pcbench__srambo_1_srambo_1"
+ ],
+ "lost": [],
+ "added_T0_T1": [],
+ "bands": {
+  "small": {
+   "best_clean_every_run": 22,
+   "cand_clean_every_run": 24,
+   "gained": [
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__deskbot_breakout"
+   ],
+   "lost": []
+  },
+  "medium": {
+   "best_clean_every_run": 9,
+   "cand_clean_every_run": 13,
+   "gained": [
+    "pcbench__4_digit_hex_display_4_digit_display",
+    "pcbench__NRC2016_usb_sio",
+    "pcbench__ThinkerShield_ThinkerShield",
+    "pcbench__srambo_1_srambo_1"
+   ],
+   "lost": []
+  },
+  "large": {
+   "best_clean_every_run": 6,
+   "cand_clean_every_run": 6,
+   "gained": [],
+   "lost": []
+  }
+ },
+ "mean_T2": {
+  "best_runs": [
+   0.960961,
+   0.960904,
+   0.961234
+  ],
+  "best_mean_of_3": 0.961033,
+  "cand_runs": [
+   0.980408,
+   0.98074,
+   0.979124
+  ],
+  "cand_mean_of_3": 0.980091,
+  "change": 0.019058
+ },
+ "layout": {
+  "boards": [
+   "pcbench__74Logic_SA_ADC_SA-ADC",
+   "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+   "pcbench__AmpOne_dev-AmpOne",
+   "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+   "pcbench__ESPLux_Board",
+   "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+   "pcbench__NiMH-Charger_NiMH_Charger",
+   "pcbench__PCB_serie_led_strip",
+   "pcbench__RASPMINI_RASPmini",
+   "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+   "pcbench__Thremal-Printer_thermal_printer",
+   "pcbench__USBtin_USBtin",
+   "pcbench__badge2016_Badge_init",
+   "pcbench__beast-phat_beast-phat",
+   "pcbench__bypass_crossmix_bypass_crossmix",
+   "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+   "pcbench__esp-leipa_esp-12",
+   "pcbench__f.60_keyboard",
+   "pcbench__kitspace_Control_20Board",
+   "pcbench__kitspace_PIS",
+   "pcbench__kitspace_RPi_shield",
+   "pcbench__kitspace_flypi",
+   "pcbench__kitspace_led_driver",
+   "pcbench__kitspace_ss_relay",
+   "pcbench__kitspace_trans_switch_volt_amp",
+   "pcbench__kitspace_tt_nano_HAT_b1",
+   "pcbench__makerspace-emonth_load_box",
+   "pcbench__mechkeys_isp",
+   "pcbench__mechkeys_lfk78-jtag",
+   "pcbench__mini-whip_mini-whip",
+   "pcbench__nRF24breakoutBoard_nRF24-breakout",
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+   "pcbench__prog-cc-100mA_prog-cc-100mA",
+   "pcbench__rotorcontrol_nanomount",
+   "pcbench__tiny-8088_Computer",
+   "pcbench__wavegen_waveform-generator"
+  ],
+  "side_by_side": {
+   "n": 37,
+   "best": 0.050412,
+   "cand": 0.050309
+  },
+  "wasted_mm2": {
+   "n": 37,
+   "best": 19.93553,
+   "cand": 19.912974
+  },
+  "via_spots": {
+   "n": 37,
+   "best": 11.351351,
+   "cand": 11.297297
+  },
+  "area_per_join_mm2": {
+   "n": 37,
+   "best": 10.373337,
+   "cand": 10.376405
+  }
+ },
+ "cand_flips": {
+  "pcbench__mearm-base-pcb_ServoPCB": {
+   "band": "small",
+   "cand": [
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": false,
+     "open": 0,
+     "shorts": 0,
+     "errors": 1,
+     "status": "ok"
+    }
+   ],
+   "best_clean": [
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "best_flips": {
+  "pcbench__ThinkerShield_ThinkerShield": {
+   "band": "medium",
+   "best_clean": [
+    true,
+    true,
+    false
+   ],
+   "cand_clean": [
+    true,
+    true,
+    true
+   ]
+  },
+  "pcbench__cat-trainer_teensy_base_pcb": {
+   "band": "small",
+   "best_clean": [
+    true,
+    false,
+    true
+   ],
+   "cand_clean": [
+    true,
+    true,
+    true
+   ]
+  },
+  "pcbench__deskbot_breakout": {
+   "band": "small",
+   "best_clean": [
+    true,
+    false,
+    true
+   ],
+   "cand_clean": [
+    true,
+    true,
+    true
+   ]
+  },
+  "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc": {
+   "band": "small",
+   "best_clean": [
+    false,
+    true,
+    false
+   ],
+   "cand_clean": [
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "screen_gained": {
+  "pcbench__4_digit_hex_display_4_digit_display": {
+   "band": "medium",
+   "cand": [
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    }
+   ]
+  },
+  "pcbench__NRC2016_usb_sio": {
+   "band": "medium",
+   "cand": [
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    }
+   ]
+  },
+  "pcbench__ThinkerShield_ThinkerShield": {
+   "band": "medium",
+   "cand": [
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    }
+   ]
+  },
+  "pcbench__cat-trainer_teensy_base_pcb": {
+   "band": "small",
+   "cand": [
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    }
+   ]
+  },
+  "pcbench__deskbot_breakout": {
+   "band": "small",
+   "cand": [
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    }
+   ]
+  },
+  "pcbench__mearm-base-pcb_ServoPCB": {
+   "band": "small",
+   "cand": [
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": false,
+     "open": 0,
+     "shorts": 0,
+     "errors": 1,
+     "status": "ok"
+    }
+   ]
+  },
+  "pcbench__srambo_1_srambo_1": {
+   "band": "medium",
+   "cand": [
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    }
+   ]
+  }
+ },
+ "watch": {
+  "v34's builder targets (pcb-2gkm: open on v30 r1, clean on v31 r1)": {
+   "pcbench__4_digit_hex_display_4_digit_display": {
+    "cand": [
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     false,
+     false,
+     false
+    ]
+   },
+   "pcbench__NRC2016_usb_sio": {
+    "cand": [
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     false,
+     false,
+     false
+    ]
+   },
+   "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc": {
+    "cand": [
+     {
+      "clean": false,
+      "open": 1,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": false,
+      "open": 1,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": false,
+      "open": 1,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     false,
+     true,
+     false
+    ]
+   },
+   "pcbench__mearm-base-pcb_ServoPCB": {
+    "cand": [
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": false,
+      "open": 0,
+      "shorts": 0,
+      "errors": 1,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     false,
+     false,
+     false
+    ]
+   },
+   "pcbench__srambo_1_srambo_1": {
+    "cand": [
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  "v34's must-not-break (pcb-2gkm: clean on v30 r1)": {
+   "pcbench__ThinkerShield_ThinkerShield": {
+    "cand": [
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     true,
+     true,
+     false
+    ]
+   },
+   "pcbench__kitspace_RPi_shield": {
+    "cand": [
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     true,
+     true,
+     true
+    ]
+   },
+   "pcbench__kitspace_flypi": {
+    "cand": [
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     true,
+     true,
+     true
+    ]
+   },
+   "pcbench__wavegen_waveform-generator": {
+    "cand": [
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     true,
+     true,
+     true
+    ]
+   },
+   "pcbench__bypass_crossmix_bypass_crossmix": {
+    "cand": [
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     true,
+     true,
+     true
+    ]
+   },
+   "pcbench__prog-cc-100mA_prog-cc-100mA": {
+    "cand": [
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "v30's flip boards (clean in some v30 runs, not all)": {
+   "pcbench__ThinkerShield_ThinkerShield": {
+    "cand": [
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     true,
+     true,
+     false
+    ]
+   },
+   "pcbench__cat-trainer_teensy_base_pcb": {
+    "cand": [
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     true,
+     false,
+     true
+    ]
+   },
+   "pcbench__deskbot_breakout": {
+    "cand": [
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": true,
+      "open": 0,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     true,
+     false,
+     true
+    ]
+   },
+   "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc": {
+    "cand": [
+     {
+      "clean": false,
+      "open": 1,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": false,
+      "open": 1,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     },
+     {
+      "clean": false,
+      "open": 1,
+      "shorts": 0,
+      "errors": 0,
+      "status": "ok"
+     }
+    ],
+    "best_clean": [
+     false,
+     true,
+     false
+    ]
+   }
+  }
+ },
+ "censored": {
+  "fr-keepout@v34-e9-r1": [],
+  "fr-keepout@v34-e9-r2": [],
+  "fr-keepout@v34-e9-r3": [],
+  "fr-keepout@v30-e9-r1": [],
+  "fr-keepout@v30-e9-r2": [],
+  "fr-keepout@v30-e9-r3": []
+ },
+ "cap_flagged": {
+  "fr-keepout@v34-e9-r1": [],
+  "fr-keepout@v34-e9-r2": [],
+  "fr-keepout@v34-e9-r3": []
+ },
+ "re_run": "none: r2 and r3 are the confirmation",
+ "record": {
+  "fr-keepout@v34-e9-r1": {
+   "wall_s": 4363.8,
+   "cpu_s": 5899.8,
+   "load_start": [
+    1.15,
+    3.07,
+    5.67
+   ],
+   "load_end": [
+    2.36,
+    2.26,
+    1.97
+   ],
+   "censored": [],
+   "rc": 0
+  },
+  "runs/referee/pcb-p9r8/screen-record.json": {
+   "pinned": true,
+   "affinity": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  "fr-keepout@v34-e9-r2": {
+   "wall_s": 4395.0,
+   "cpu_s": 5989.1,
+   "load_start": [
+    9.48,
+    15.94,
+    13.36
+   ],
+   "load_end": [
+    1.17,
+    1.74,
+    1.84
+   ],
+   "censored": [],
+   "rc": 0
+  },
+  "fr-keepout@v34-e9-r3": {
+   "wall_s": 4390.8,
+   "cpu_s": 5913.6,
+   "load_start": [
+    1.17,
+    1.74,
+    1.84
+   ],
+   "load_end": [
+    1.77,
+    3.17,
+    6.37
+   ],
+   "censored": [],
+   "rc": 0
+  },
+  "runs/referee/pcb-p9r8/confirm-record.json": {
+   "pinned": true,
+   "affinity": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  }
+ },
+ "rules": "(written 2026-10-16 00:30, cycle 20261016-000437-c1, before any run beyond CAND's screened r1 existed: the\nconfirm job for r2 and r3 was not launched. Rule source: program.md \"Plateau and pivot rules\" (lines 100-107), the\nbead pcb-w7nj, and the screen tool scoreboard/tools/e9_dev_screen.py, whose definitions this tool keeps word for word\nwhere they apply. A change is a new tool, never an edit; a next verdict is a new CFG file):\n  input      CFG (JSON): table (an e9_tables.py JSON holding every CAND and BEST run), out (stem), cand (3 run ids, the\n             screened run first), cand_name, best (3 run ids), best_name, best_mean_T2 (the published 3-run mean,\n             checked), screen (the screen report JSON of CAND's first run), watch ({label: [board ids]}), records\n             (job records, optional: wall and CPU copied beside). Each run's results.jsonl is read again; its sha256\n             must equal the table's, the board set must equal the suite file's; BEST's mean of 3 run means rounded to\n             6 places must equal best_mean_T2; the screen report's cand must be cand[0] with the same rows sha256.\n             Any miss = a problem and no verdict. A row with status \"timeout\" that reads clean is a problem too.\n  clean      tiers.clean_pass is True (e9_tables.is_clean, kind dev). A = boards clean in EVERY BEST run; C = boards\n             clean in EVERY CAND run. Size band per board from the suite file (small <= 120 pads, medium 121-250,\n             large > 250).\n  gained     C - A; lost = A - C (a board clean in every BEST run and unclean in ANY CAND run is lost); both per band.\n  T0/T1      a board fails when tiers.T0_integrity_ok is not True, or tiers.T1_shorts is None or > 0. Added = boards\n             that fail in ANY CAND run and do not fail in all 3 BEST runs.\n  mean T2    the evaluator's rule (eval/compare.aggregate: T2 with None as 0, over all rows); change = CAND's mean of 3\n             run means minus BEST's mean of 3 run means.\n  layout     the four layout numbers of the version (tiers.detail.layout.version) over the boards in C and A that have\n             the number in all 6 runs; each side's value on a board = the mean of its 3 runs; each side's mean over\n             those boards, rounded to 6 places. Better = higher side_by_side, lower wasted_mm2, via_spots,\n             area_per_join_mm2 (e9_place_best.HIGHER_BETTER). Equal = no side.\n  guards     G = no board lost, no T0/T1 failure added, mean T2 change >= -0.005 (both ways).\n  verdict    line_gain yes when G holds and either\n             (a) |C| - |A| >= 2, or (large boards in C) - (large boards in A) >= 1; or\n             (b) |C| == |A| and the layout is better on at least 2 numbers and worse on none.\n             Else no, each failed condition named. rule = \"way (a)\" / \"way (b)\" with guards, or the failures.\n  re-run     none: r2 and r3 are the confirmation (program.md: 3 runs confirm a gain; the brief's \"at most one\n             confirmation re-run of the boards that changed\" is spent by them). No board is run a 4th time.\n  beside     CAND per-run clean counts; CAND flips (clean in some CAND runs, not all: each run's open = suite nets -\n             made, shorts, counted errors, status) and BEST flips; the screen's gained boards and their state in each\n             CAND run; watch boards; censored per run (status \"timeout\"; listed); cap-flagged boards per CAND run.\n  scope      the verdict only. A yes makes CAND the line's best on this release and suite (the lead records it); it\n             promotes nothing: promotion needs the hidden test's \"not worse\" (program.md), run by the Referee only\n             for a promote decision."
+}
