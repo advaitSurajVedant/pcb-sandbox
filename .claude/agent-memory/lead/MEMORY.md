@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: a human message redirecting the method → start the queued line early, park the active as dev line](plan_human_redirect_start_queued_line_park_active.md) — NN 10-16
 - [PLAN: 2-route fast loop via gpu-run = 2 concurrent jobs at half --jobs if the script writes per run](plan_two_route_fast_loop_as_two_concurrent_jobs.md) — stagger past warm-up
 - [PLAN: driver job-wait idled in_progress builder beads (FIXED 10-16 by human); base a fix on the likely best](plan_driver_wait_idles_inprogress_builder_and_base_on_pending_verdict.md) — B over; applied-change commit can undefer
 - [REVIEW: count a credited stage's attempts in stored rows; bg loop = newest mtime vs commit](review_check_credited_stage_ran_and_bg_loop_mtime.md) — v30 rip-up 0 of 224
