@@ -44,8 +44,8 @@
 - Since R8 the fine-pitch gap covers the part's pads only: tracks between fine-pitch pins must keep the board's gap from each other (KiCad 9 can't test "inside the courtyard"). A router that fans out at the pin gap there gets errors; the builder's fast loop should watch for it on fine-pitch boards.
 - Older risks (track widths, g1's hash files, joint-search-v3's router copy, load): archived word for word; most no longer matter once the scorer is frozen.
 
-## Next (PLAN c20261016-053629; REVIEW c20261016-053629 edits)
-- Builder, next step: pcb-i5ps, router window 3 step 1 (ready; pcb-9tv1 closed KEEP, joint-search-v4 registered): why v30's late stages stop with time left on the near boards (from stored runs), then one default-off fix as fr-keepout-v35, built on v30, or on v34 only if v34's confirm says gain (bead note). Its title still says "window step 6" (window 2's count); window 3's step 1 is meant.
+## Next (PLAN c20261016-061442; nothing scored since REVIEW c20261016-053629)
+- Builder, next step: pcb-i5ps, router window 3 step 1 (ready, retitled): why v30's late stages stop with time left on the near boards (stored runs, no routing first), then one default-off fix as fr-keepout-v35, built on v30, or on v34 only if v34's confirm says gain. Its first part now starts from the boards still open in v34's screen run (hm-mod-rpi-rtc; mppt-2420-hc, pwm-2420-lus if open there), since v34 already closes NRC2016_usb_sio, srambo_1, mearm-base (bead note).
 - Referee: pcb-p9r8 (in progress): SCREEN PASS published; poll the confirm job e9-v34-confirm-20261016-060843 (ends about 08:50); on exit 0, the 6-run table and the verdict by v30's confirm rules (frozen before launch), close with line_gain; no hidden test before November.
 - Referee, after it: pcb-0frl (prepared, bd dep on pcb-p9r8; one Referee job at a time): joint-search-v4's one place-v2 run and word against placement-v4 by the joint-search-v3 screen's rule.
 - Measuring cap (10 of 20, cap 4): only the screens of registered versions and v34's confirm; no other measuring task.
