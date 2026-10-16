@@ -16,6 +16,12 @@ CONTENT_SHA pins the written file; a new evaluator content is a new guard (or a 
 The core takes a rev OR the working files: read(root, rev) with rev None = the bytes Python imports (tracked and
 untracked, ignored files excluded, as test_p1_release counts them).
 
+H3 (pcb-981x; the lead's ruling, REVIEW c20261015-162940): the hidden-test-only release h3 (the human's answer A to
+comms/rfc/2026-10-15-holdout-clean-rule.md) changes exactly the four files of H3, none of which a suite run imports
+(eval/holdout.py is read only by the hidden runners and tests). A tree also passes when its eval/ is e9's content
+with EXACTLY those four files at their h3 blobs ("content": "e9+h3"); a tree with only some of them at h3, or any
+other file changed, fails. CONTENT_FILE stays e9's record, unchanged.
+
 Usage: e9_tree_rule.py [REV]  (prints one JSON verdict; exit 1 when the tree does not pass)
        e9_tree_rule.py fix    (writes CONTENT_FILE from ab2f80c; prints its sha256)
 """
@@ -35,6 +41,12 @@ RELEASE, RELEASE_COMMIT = "e9", "ab2f80ca521905b32d5b0fe56da89702b8b6cd35"
 RELEASES_LINE = "e9 ab2f80ca521905b32d5b0fe56da89702b8b6cd35 ab2f80ca521905b32d5b0fe56da89702b8b6cd35 "
 EXEMPT = ("eval/RELEASES",)
 SHOW = 12  # list lengths in a verdict
+H3 = {  # release h3's files at their h3 blobs (pcb-981x); their e9 blobs are CONTENT_FILE's
+    "eval/PROTOCOL.md": "653e3ef22071aefbbb8f59d931c09213e7b80361",
+    "eval/holdout.py": "8ffa7a0764bca240435c91725a7acf6d6b972650",
+    "eval/tests/test_holdout.py": "f1ecea082b5870643f6780c20a1b745fafd19102",
+    "eval/tests/test_p1_release.py": "190e76be2210030749dc875bc1a8f9dc9d20c547",
+}
 
 
 def _git(root: Path, *a: str, stdin: str | None = None) -> tuple[int, str]:
@@ -58,18 +70,32 @@ def tree_map(root: Path = ROOT, rev: str | None = None) -> tuple[dict[str, str],
     return dict(zip(paths, ids_l)) if ok else {}, rel, ok
 
 
-def decide(tree: dict[str, str], releases: str, content: dict[str, str], git_ok: bool = True) -> dict:
-    """The verdict on made-up or read inputs. content = {path: blob id} of e9 (RELEASES not in it)."""
+def _diff(t: dict[str, str], want: dict[str, str]) -> tuple[list[str], list[str], list[str]]:
+    missing = sorted(p for p in want if p not in t)
+    extra = sorted(p for p in t if p not in want)
+    wrong = sorted(p for p in want if p in t and t[p] != want[p])
+    return missing, extra, wrong
+
+
+def decide(tree: dict[str, str], releases: str, content: dict[str, str], git_ok: bool = True,
+           h3: dict[str, str] | None = None) -> dict:
+    """The verdict on made-up or read inputs. content = {path: blob id} of e9 (RELEASES not in it); h3 = H3 unless
+    given. The tree passes as "e9" (content exactly) or as "e9+h3" (content with every h3 path at its h3 blob); the
+    h3 form exists only when every h3 path is in content. A failing tree is reported against e9's content."""
+    h3 = H3 if h3 is None else h3
     t = {p: b for p, b in tree.items() if p not in EXEMPT}
-    missing = sorted(p for p in content if p not in t)
-    extra = sorted(p for p in t if p not in content)
-    wrong = sorted(p for p in content if p in t and t[p] != content[p])
+    forms = [("e9", content)]
+    if content and h3 and all(p in content for p in h3):
+        forms.append(("e9+h3", {**content, **h3}))
+    diffs = [(name, _diff(t, want)) for name, want in forms]
+    hit = [(name, d) for name, d in diffs if not any(d)]
+    name, (missing, extra, wrong) = hit[0] if hit else diffs[0]
     rel_ok = any(ln.startswith(RELEASES_LINE) for ln in releases.splitlines())
-    ok = git_ok and bool(content) and not missing and not extra and not wrong and rel_ok
+    ok = git_ok and bool(content) and bool(hit) and rel_ok
     return {"guard": GUARD, "release": RELEASE, "content_file": CONTENT_FILE, "content_sha256": CONTENT_SHA,
-            "ok": ok, "files": len(t), "content_files": len(content), "n_missing": len(missing),
-            "n_extra": len(extra), "n_wrong": len(wrong), "missing": missing[:SHOW], "extra": extra[:SHOW],
-            "wrong": wrong[:SHOW], "releases_has_e9_line": rel_ok, "git_ok": git_ok}
+            "ok": ok, "content": name if hit else None, "files": len(t), "content_files": len(content),
+            "n_missing": len(missing), "n_extra": len(extra), "n_wrong": len(wrong), "missing": missing[:SHOW],
+            "extra": extra[:SHOW], "wrong": wrong[:SHOW], "releases_has_e9_line": rel_ok, "git_ok": git_ok}
 
 
 def content(root: Path = ROOT) -> dict[str, str]:

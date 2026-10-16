@@ -9,6 +9,7 @@ from pathlib import Path
 
 from eval.tests import test_p1_release as P
 from scoreboard.tools import e8_tree_rule as G
+from scoreboard.tools import e9_tree_rule as E9
 
 ROOT = Path(__file__).resolve().parents[2]
 C = {"eval/metrics.py": "1" * 40, "eval/VERSION": "2" * 40, "eval/suites/w1/x/x.json": "3" * 40}
@@ -35,7 +36,10 @@ def test_the_content_file_is_the_pinned_one(tmp_path):
     blobs = G.content(ROOT)
     assert len(blobs) == 440 and sum(p.startswith(G.W1_DIR) for p in blobs) == 346 and "eval/RELEASES" not in blobs
     assert all(blobs[p] == b for p, b in P.E8_READER_FILES.items())
-    assert all(blobs[p] == b for p, b in P.E8_HIDDEN_FILES.items())  # S7a's hidden-test plumbing
+    # S7a's hidden-test plumbing; since h3 (pcb-981x) the live pins of h3's files are h3's, so those two are held to
+    # e9's record of them (the pre-h3 bytes, unchanged from e8)
+    e9 = E9.content(ROOT)
+    assert all(blobs[p] == (e9[p] if p in E9.H3 else b) for p, b in P.E8_HIDDEN_FILES.items())
     assert all(blobs[f"{P.W1_DIR}/{s}/{s}.json"] == b for s, b in P.W1_MANIFESTS.items())
     assert all(blobs[p] == b for p, b in P.E8_FILES.items())
     e8 = subprocess.run(["git", "hash-object", "--stdin"], input="e8\n", capture_output=True, text=True).stdout.strip()

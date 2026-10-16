@@ -30,6 +30,36 @@ def test_made_up_trees():
     assert not G.decide({}, REL, {})["ok"]  # an unreadable content file never reads as a pass
 
 
+def test_h3_made_up_trees():
+    """h3: e9's content with EXACTLY the h3 files at their h3 blobs passes; a partial h3 set, or h3 plus any other
+    change, fails; an h3 path missing from the content gives no h3 form."""
+    c = {**C, "eval/holdout.py": "a" * 40, "eval/PROTOCOL.md": "b" * 40}
+    h3 = {"eval/holdout.py": "c" * 40, "eval/PROTOCOL.md": "d" * 40}
+    d = G.decide(dict(c), REL, c, h3=h3)
+    assert d["ok"] and d["content"] == "e9"  # e9's own bytes still pass
+    d = G.decide({**c, **h3}, REL, c, h3=h3)
+    assert d["ok"] and d["content"] == "e9+h3"
+    d = G.decide({**c, "eval/holdout.py": "c" * 40}, REL, c, h3=h3)  # only one of the two h3 files
+    assert not d["ok"] and d["content"] is None and d["wrong"] == ["eval/holdout.py"]
+    d = G.decide({**c, **h3, "eval/metrics.py": "4" * 40}, REL, c, h3=h3)  # h3 + a scorer change
+    assert not d["ok"] and "eval/metrics.py" in d["wrong"]
+    d = G.decide({**c, **h3, "eval/new.py": "5" * 40}, REL, c, h3=h3)  # h3 + an added file
+    assert not d["ok"] and d["extra"] == ["eval/new.py"]
+    assert not G.decide({**c, **h3}, "e8 abc\n", c, h3=h3)["ok"]  # h3 still needs e9's record line
+    assert not G.decide({**C, **h3}, REL, C, h3=h3)["ok"]  # h3 paths not in the content: no h3 form
+
+
+def test_h3_list_is_the_ruled_one():
+    """H3 names exactly the four files of the lead's ruling, each at a blob other than e9's; the two runner pins
+    equal test_p1_release's (which changes by those two pins only)."""
+    blobs = G.content(ROOT)
+    assert sorted(G.H3) == ["eval/PROTOCOL.md", "eval/holdout.py", "eval/tests/test_holdout.py",
+                            "eval/tests/test_p1_release.py"]
+    assert all(p in blobs and blobs[p] != b for p, b in G.H3.items())
+    assert all(G.H3[p] == P.E8_HIDDEN_FILES[p] for p in ("eval/holdout.py", "eval/tests/test_holdout.py"))
+    assert not [p for p in G.H3 if p in P.E9_FILES or p in P.E9_READER_FILES]
+
+
 def test_the_content_file_is_the_pinned_one(tmp_path):
     f = ROOT / G.CONTENT_FILE
     assert hashlib.sha256(f.read_bytes()).hexdigest() == G.CONTENT_SHA
@@ -59,8 +89,8 @@ def test_fixed_commits_fail():
 
 def test_the_e9_tree_guard_passes_now():
     """ON PURPOSE the one test of this file that reads the repository's working files: an e9 run counts from a tree
-    whose eval/ is e9's content and whose RELEASES holds e9's line. Any eval/ edit turns this red; a later eval/
-    content needs a new content file by RFC."""
+    whose eval/ is e9's content (or e9's with h3's four files, H3) and whose RELEASES holds e9's line. Any other
+    eval/ edit turns this red; a later eval/ content needs a new content file by RFC."""
     d = G.read(ROOT, None)
     why = {k: d[k] for k in ("missing", "extra", "wrong", "releases_has_e9_line", "git_ok") if d.get(k) is not None}
     assert d["ok"], f"e9's tree guard stops: {json.dumps(why)[:400]}"

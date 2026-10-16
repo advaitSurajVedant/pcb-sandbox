@@ -3,7 +3,9 @@ import json
 import subprocess
 from pathlib import Path
 
-from eval import holdout, run_canaries, run_suite, sexpr
+import pytest
+
+from eval import connectivity, holdout, metrics, run_canaries, run_suite, sexpr
 from eval.tests.conftest import BOARD, strip_tracks
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -81,6 +83,15 @@ def test_end_to_end_null_vs_null_with_a_broken_board(tmp_path, monkeypatch, caps
     assert v == {"boards": 2, "candidate": {"mean_t2": round(t2 / 2, 6), "t0t1": 1},
                  "reference": {"mean_t2": round(t2 / 2, 6), "t0t1": 1}}
     assert (out / "boards" / "a-demo" / "input.kicad_pro").exists()
+    # h3: the good board got its e9 rule set, designer list and own-nets required list, and was scored by them
+    b = out / "boards" / "a-demo"
+    assert metrics.E9_DRU_MARK in (b / "input.kicad_dru").read_text()
+    assert metrics.designer_of(b / "input.kicad_pcb") is not None
+    req = connectivity.required_of(b / "input.kicad_pcb")
+    assert req["source"] == "the board's own nets (h3)" and req["counts"]["designer_open"] == 0
+    assert rows[0]["tiers"]["detail"]["track_width_limit"] == holdout.WIDTH_FORMS["e9"]
+    assert summary["width_form"]["ok"] and summary["width_form"]["form"] == "e9"
+    assert summary["candidate"]["clean"] == summary["reference"]["clean"] == 0
     trees = list((out / "trees").iterdir())
     assert len(trees) == 1 and (trees[0] / "router").is_dir() and (trees[0] / "eval" / "metrics.py").exists()
 
@@ -96,22 +107,31 @@ def test_failed_canary_gate_gives_no_verdict(tmp_path, monkeypatch, capsys):
     assert not (tmp_path / "out" / "boards").exists()
 
 
-# e8, width form C (pcb-n0h7 S7a; REVIEW c20261014-145507 R19, R22): the form line and its two stops
+# h3, width form e9 (form C of e8 before it): the form line and its two stops
 
-def _wrow(board, neck=False, limit="1B"):
+def _wrow(board, neck=False, limit="rule set"):
     r = row(board)
     r["tiers"]["detail"] = {"neck_check": neck, "track_width_limit": limit}
     return r
 
 
-def test_width_form_counts_scored_rows_and_is_ok_only_for_form_c():
+def test_width_form_counts_scored_rows_and_is_ok_only_for_form_e9():
     void = row("v", status="timeout")  # tiers() never ran: not a scored row
     rows = {"candidate": [_wrow("a"), void], "reference": [_wrow("a"), _wrow("v")]}
-    assert holdout.width_form(rows) == {"form": "C", "rows": 4, "scored": 3, "neck_check_false": 3, "limit_1B": 3,
+    assert holdout.width_form(rows, form="e9") == {"form": "e9", "rows": 4, "scored": 3, "neck_check_false": 3,
+                                                   "limit_rule_set": 3, "neck_files": 0, "ok": True}
+    for old in ("1B", "1A"):  # e8's limits: a board scored without its rule set
+        assert not holdout.width_form({"candidate": [_wrow("a", limit=old)], "reference": []}, form="e9")["ok"]
+    assert not holdout.width_form({"candidate": [_wrow("a", neck=True)], "reference": []}, form="e9")["ok"]
+    assert not holdout.width_form(rows, neck_files=1, form="e9")["ok"]
+
+
+def test_width_form_default_stays_form_c_for_the_placement_runner():
+    """eval/holdout_place.py (h2) calls width_form(rows, necks): its boards get no rule set, so form C still holds."""
+    rows = {"candidate": [_wrow("a", limit="1B")], "reference": [_wrow("a", limit="1B")]}
+    assert holdout.width_form(rows) == {"form": "C", "rows": 2, "scored": 2, "neck_check_false": 2, "limit_1B": 2,
                                         "neck_files": 0, "ok": True}
-    assert not holdout.width_form({"candidate": [_wrow("a", limit="1A")], "reference": []})["ok"]
-    assert not holdout.width_form({"candidate": [_wrow("a", neck=True)], "reference": []})["ok"]
-    assert not holdout.width_form(rows, neck_files=1)["ok"]
+    assert not holdout.width_form({"candidate": [_wrow("a")], "reference": []})["ok"]
 
 
 def _fake_main(tmp_path, monkeypatch, neck: bool, rows_of):
@@ -138,16 +158,18 @@ def _fake_main(tmp_path, monkeypatch, neck: bool, rows_of):
     return rc, calls  # the printed lines: the caller reads them from capsys
 
 
-def test_main_summary_carries_width_form_c(tmp_path, monkeypatch, capsys):
+def test_main_summary_carries_width_form_e9_and_clean_counts(tmp_path, monkeypatch, capsys):
     rc, calls = _fake_main(tmp_path, monkeypatch, False, _wrow)
     lines = [json.loads(ln) for ln in capsys.readouterr().out.splitlines() if ln.strip()]
     assert rc == 0 and len(calls) == 4 and lines[-1]["boards"] == 2
-    assert lines[-2]["width_form"] == {"form": "C", "rows": 4, "scored": 4, "neck_check_false": 4, "limit_1B": 4,
-                                       "neck_files": 0, "ok": True}
+    assert lines[-2]["width_form"] == {"form": "e9", "rows": 4, "scored": 4, "neck_check_false": 4,
+                                       "limit_rule_set": 4, "neck_files": 0, "ok": True}
+    assert lines[-2]["candidate"]["clean"] == lines[-2]["reference"]["clean"] == 2
+    assert set(lines[-1]) == {"boards", "candidate", "reference"}  # the verdict line keeps tools/holdout's shape
 
 
-def test_main_a_row_with_limit_1a_ends_without_a_verdict(tmp_path, monkeypatch, capsys):
-    rc, _ = _fake_main(tmp_path, monkeypatch, False, lambda b: _wrow(b, limit="1A" if b == "b" else "1B"))
+def test_main_a_row_with_an_e8_limit_ends_without_a_verdict(tmp_path, monkeypatch, capsys):
+    rc, _ = _fake_main(tmp_path, monkeypatch, False, lambda b: _wrow(b, limit="1B" if b == "b" else "rule set"))
     last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
     assert rc == holdout.WIDTH_FORM_EXIT and last["holdout"] == "summary" and last["width_form"]["ok"] is False
 
@@ -155,5 +177,33 @@ def test_main_a_row_with_limit_1a_ends_without_a_verdict(tmp_path, monkeypatch, 
 def test_main_stops_before_routing_on_a_prepared_board_with_a_neck_file(tmp_path, monkeypatch, capsys):
     rc, calls = _fake_main(tmp_path, monkeypatch, True, _wrow)
     last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
-    assert rc == holdout.WIDTH_FORM_EXIT and last == {"holdout": "width form C broken", "neck_files": 1}
+    assert rc == holdout.WIDTH_FORM_EXIT and last == {"holdout": "width form e9 broken", "neck_files": 1}
     assert not calls
+
+
+# h3 (3) and (5): the own-nets required list and the clean count
+
+def _clusters(pads):
+    return {"kicad": "9.0.8", "check": {"filled": 0}, "nets": {},
+            "pads": [{"key": k, "ref": k.split("|")[1], "num": k.split("|")[2], "net": n} for k, n in pads]}
+
+
+def test_own_nets_list_groups_every_pad_of_a_net(monkeypatch):
+    k = lambda r, n, x: f"u{r}|{r}|{n}|{x},0"  # noqa: E731
+    pads = [(k("R1", "1", 0), "A"), (k("R1", "2", 100), "B"), (k("C1", "1", 0), "A"), (k("C1", "1", 0), "A"),
+            (k("U1", "3", 0), "A"), (k("U1", "4", 0), "B"), (k("U1", "5", 0), ""), (k("J1", "1", 0), "C")]
+    monkeypatch.setattr(connectivity, "clusters", lambda b: _clusters(pads))
+    req = holdout.own_nets_list(Path("board/input.kicad_pcb"))
+    assert req["groups"] == [sorted([k("R1", "1", 0), k("C1", "1", 0), k("U1", "3", 0)]),
+                             sorted([k("R1", "2", 100), k("U1", "4", 0)])]  # C has one pad, "" is netless
+    assert req["counts"] == {"pads_minus_1": 3, "required_all": 3, "designer_open": 0, "required_suite_nets": 3,
+                             "designer_pads_ambiguous": 0}
+    assert connectivity.score(req, {"nets": {}, "pads": []})["required_suite_nets"] == 3  # the scorer reads it
+    monkeypatch.setattr(connectivity, "clusters", lambda b: _clusters(pads + [(k("R1", "1", 0), "B")]))
+    with pytest.raises(connectivity.ConnError):
+        holdout.own_nets_list(Path("board/input.kicad_pcb"))
+
+
+def test_clean_count_needs_every_row_of_a_board_clean():
+    rows = [row("a"), row("b", t2=0.5), row("c"), row("c", status="timeout"), row("d", t1=1)]
+    assert holdout.clean_count(rows) == 1
