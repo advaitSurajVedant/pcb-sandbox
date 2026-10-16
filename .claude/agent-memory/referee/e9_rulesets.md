@@ -182,3 +182,5 @@ Place verdict tool scoreboard/tools/e9_place_gain.py (1-run bar, placed-bytes la
 runs/referee/pcb-2mk2/freeze.json. NEXT = handoff 2026-10-16-js4-screen-pass-confirm-r2.md. LESSONS: place_release
 writes rows.jsonl into the MAIN tree as boards finish (born ~2 min after launch) → freeze a verdict tool BEFORE the
 launch, not during the run; a control cfg's "out" stem must differ from the cfg's own name (it overwrote it).
+POLL 10-16 09:58 (c20261016-095139-c1): r2 14/35 boards; place rows = runs/eval/<run>/place-v2-rs/rows.jsonl (one level
+down); count lines only while running. NEXT = handoff 2026-10-16-js4-confirm-r2-poll.md.
