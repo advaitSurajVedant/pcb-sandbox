@@ -4,7 +4,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [bd notes append](bd_notes_append.md) — `bd update --notes` REPLACES the lead's notes; always --append-notes
 - [pending vs evaluated](pending_vs_evaluated.md) — evaluated.txt lines are "<id> <sha>": compare by `cut -d' ' -f1`, or every id reads missing
 - [wave post reading](wave_post_reading.md) — pcb-kjca CLOSED 10-13: e7 post = status of eval/ + row fields only (no archive or tree-rule check); NEXT at S6: post = pre's tree_checks() for every wave, generators stop without it, tests fail on the e7 shape (plan paragraph); tabulate what a recorder checked from the STORED records
-- [v25 confirm + hidden-test gap](v25_confirm_holdout_gap.md) — pcb-981x: line_gain YES (35 vs 32); human chose A; h3 part 1 IN eval/ 10-15 (tests green, guard form e9+h3); NEXT plumbing, RELEASES h3, promote run
+- [v25 confirm + hidden-test gap](v25_confirm_holdout_gap.md) — pcb-981x: h3 plumbing PASSED + RELEASES h3 line 10-15; launch refused (uncommitted eval/); NEXT bare launch (lead rules on unreadable clean counts)
 - [e9 rule sets](e9_rulesets.md) — pcb-mrxc CLOSED 10-15: dev + place tables, best placement-v4; pcb-u99l job 1 running; h3 part 1 in eval/; NEXT handoff place-table-h3-part1 "Next"; run all scoreboard/tests after a pin edit
 - [e8 dev waves launch](e8_dev_waves_launch.md) — pcb-2kal: e8 wave 1 ENDED 10-14 exit 0, rows never read (lead: e9 replaces e8, no waves 2-3); gpu-run refuses scoreboard/ scripts → eval/jobs/aa_runs.py
 - [track-width rule request](track_width_rule_request.md) — pcb-n0h7 CLOSED 10-14: dev w1 lines recorded; S8 dev waves = scoreboard/tools/e8_dev_waves.py + s8/launch.md, NOT started; NEXT check ok at the commit, then wave 1; gated chains = Python scripts, never $(...) or { } in Bash
@@ -46,7 +46,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [place e2e scorer](place_e2e_scorer.md) — git-archive tree; v21+e6 references: 34/35 pass (anima_MotorDrive dropped), clean 22/35 measured; grid fits 25/35 strict; p6wn_report.py, place_report.py
 - [place P0 calibration](place_p0_calibration.md) — 139 refs; own-frame pad box 59 pass not 61 (round pads at 45°); rerun whole suite before predicting; p0cal.py --tag, pin.py
 - [pcbench input errors](pcbench_input_errors.md) — 31/64 dev-v2 boards have fixed courtyard/mask errors (kept, never clean); matters for P0
-- [holdout plain commands](holdout_plain_commands.md) — every tools/holdout call bare; decision name has no "@"; pgrep is blind; 209 boards ~139 min; finished line has no times; answer = direct Edit of the report
+- [holdout plain commands](holdout_plain_commands.md) — every tools/holdout call bare; plumbing always --boards (exit 141); run refuses any uncommitted eval/ change; real run shows no clean counts
 - [audit scope](audit_scope_discipline.md) — audits: report from on-disk JSONs first, only named runs; e1-e3 via *.Cu bias fixed in e4
 - [width + wlt checks](width_and_wlt_checks.md) — e3 misses 0 mm tracks (e4 eval_track_width fixes); compare_reports --width; wlt = [W, L, T]
 - [few-board bootstrap floor](few_board_bootstrap_floor.md) — <=3 improved boards of 97 → cond 3 fails under e2; k=4 barely passes (v16, xu1): do a leave-one-out
