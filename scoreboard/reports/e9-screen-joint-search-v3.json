@@ -1,0 +1,167 @@
+{
+ "tool": "scoreboard/tools/e9_screen.py",
+ "table": "scoreboard/reports/e9-screen-joint-search-v3-table.json",
+ "suite": "place-v2-rs",
+ "best": "placement-v4-place-v2-rs-e9-r1",
+ "cand": "joint-search-v3-place-v2-rs-e9-r1",
+ "ok": true,
+ "problems": [],
+ "runs": {
+  "placement-v4-place-v2-rs-e9-r1": {
+   "rows_sha256": "753ecaf5e05c7951ac24581852a6374b6d646c4bd935dde16381c86518f9e9ff",
+   "tree": "7b1df7f2"
+  },
+  "joint-search-v3-place-v2-rs-e9-r1": {
+   "rows_sha256": "96a28f60d2b00680c44cd644a131b28ee28c5acc6b022ae1b22600ba33095aed",
+   "tree": "1a94b35a"
+  }
+ },
+ "compare": {
+  "n": 35,
+  "clean": {
+   "best": 13,
+   "cand": 13
+  },
+  "clean_bands": {
+   "small": {
+    "best": 9,
+    "cand": 9
+   },
+   "medium": {
+    "best": 3,
+    "cand": 3
+   },
+   "large": {
+    "best": 1,
+    "cand": 1
+   }
+  },
+  "gained": [],
+  "lost": [],
+  "gained_bands": {
+   "small": 0,
+   "medium": 0,
+   "large": 0
+  },
+  "lost_bands": {
+   "small": 0,
+   "medium": 0,
+   "large": 0
+  },
+  "t0t1_fail": {
+   "best": [
+    "NavigationThing_NavigationThing"
+   ],
+   "cand": []
+  },
+  "t0t1_added": [],
+  "mean_T2": {
+   "best": 0.919047,
+   "cand": 0.922423,
+   "change": 0.003376
+  },
+  "paired": {
+   "boards": [
+    "ESP07-Breakout_ESP07-Breakout",
+    "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+    "NRC2016_z80",
+    "NiMH-Charger_NiMH_Charger",
+    "PCB_small_halogen_replacement",
+    "Photodiode_dethead",
+    "Prototyping_Workshop_Prototyping_PCB",
+    "S4A-Mini-board_s4a-mini-board",
+    "avr_frs_shield_avr_frs",
+    "filament_extruder_extruder",
+    "kitspace_Potentiometer_mount_16LED",
+    "phone_rtty_interface_phone_rtty_rev_b",
+    "shutter_Shutter_V4"
+   ],
+   "side_by_side": {
+    "n": 13,
+    "A": 0.056239,
+    "B": 0.056239
+   },
+   "wasted_mm2": {
+    "n": 13,
+    "A": 16.180845,
+    "B": 15.779509
+   },
+   "via_spots": {
+    "n": 13,
+    "A": 6.461538,
+    "B": 6.615385
+   },
+   "area_per_join_mm2": {
+    "n": 13,
+    "A": 8.445137,
+    "B": 8.440266
+   }
+  }
+ },
+ "word": {
+  "guards": true,
+  "clean_change": 0,
+  "large_change": 0,
+  "way_a": false,
+  "way_b": false,
+  "layout_better": {
+   "best": [
+    "via_spots"
+   ],
+   "cand": [
+    "wasted_mm2",
+    "area_per_join_mm2"
+   ]
+  },
+  "boards_clean_in_both": 13,
+  "way_b_without_lost_guard": false,
+  "word": "SCREEN FAIL",
+  "rule": "clean change +0 (needs +2) and large change +0 (needs +1); layout way not met: cand better on ['wasted_mm2', 'area_per_join_mm2'], best better on ['via_spots']"
+ },
+ "beside": {
+  "placement-v4-place-v2-rs-e9-r1": {
+   "side_by_side": {
+    "n": 13,
+    "version": 0.056239,
+    "designer": 0.07419
+   },
+   "wasted_mm2": {
+    "n": 13,
+    "version": 16.180845,
+    "designer": 29.572502
+   },
+   "via_spots": {
+    "n": 13,
+    "version": 6.461538,
+    "designer": 6.0
+   },
+   "area_per_join_mm2": {
+    "n": 13,
+    "version": 8.445137,
+    "designer": 10.034836
+   }
+  },
+  "joint-search-v3-place-v2-rs-e9-r1": {
+   "side_by_side": {
+    "n": 13,
+    "version": 0.056239,
+    "designer": 0.07419
+   },
+   "wasted_mm2": {
+    "n": 13,
+    "version": 15.779509,
+    "designer": 29.572502
+   },
+   "via_spots": {
+    "n": 13,
+    "version": 6.615385,
+    "designer": 6.0
+   },
+   "area_per_join_mm2": {
+    "n": 13,
+    "version": 8.440266,
+    "designer": 10.034836
+   }
+  }
+ }
+}
