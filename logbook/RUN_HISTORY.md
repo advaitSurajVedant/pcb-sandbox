@@ -658,3 +658,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-14 00:50 | lead:REVIEW | ok | 13 | 22/10.5k (390.5k) | 5 | 0 | 995018e8 | I've finished the REVIEW for cycle 20261014-004653. Nothing was scored or ordered: this w… |
 | | logbook | | | | | | 60ffad24 | run history and failures updated |
 
+job-wait promote-fr-keepout-v25-20261015-182655 137
