@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: stay under ~40 turns; raw-row questions go into the next bead's PART 1](plan_turn_budget_raw_rows_go_to_beads.md) — playbook plan-window-step; no $(...) in Bash
 - [REVIEW: a merge version's screen behind a parent's confirm — rule the bar before any row](review_rule_merge_version_bar_before_rows.md) — best at word time; bead notes
 - [PLAN: check a lever's number on the BASE version's stored runs before speccing](plan_check_lever_evidence_on_base_version_runs.md) — v33 from v25 runs; branch set-diff -> merge; same bytes = same opens
 - [PLAN: bd --notes replaces (use --append-notes); Referee rows beat a builder's old cluster table](plan_bd_append_notes_and_referee_rows_over_builder_table.md) — annular 0 under e9
