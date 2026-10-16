@@ -5,8 +5,10 @@ runs under the clean rule (evaluator e9). 35 boards are clean in all three v25 r
 boards in its one run. v25 keeps every board v21 leaves clean, adds no integrity failure or short, and its average
 completion is slightly higher (+0.0059). By the program's gain rule that is a confirmed gain (3 more clean boards:
 1 small, 2 medium, no large). Two boards that v25's first run made clean do not hold in every run. Nothing is promoted
-yet: promotion also needs the hidden test, which waits on the human's answer about how the hidden test scores clean
-boards. No answer needed on this report.
+yet. Update 2026-10-15 21:17: the hidden test (209 boards nobody tunes on) answered yes: v25 is not worse than v21
+there in average completion and has no more broken boards. That is half of the promotion rule; the other half (v25 has
+at least as many clean hidden boards as v21) is in the run's private log, which only the human can read. No answer
+needed on this report (the lead asks the human for those two counts).
 
 line_gain: yes, rule: program.md gain rule (lines 100-102): conds 1-4 all hold; clean in every v25 run 35 vs v21 32
 (+3), lost 0, added T0/T1 0, mean T2 +0.005889; vs: fr-keepout@v21 (champion; e9 dev-v2-rs r1)
@@ -60,8 +62,15 @@ Per size band (descriptive; the rule is on the total):
 | hm-mod-rpi-rtc | 2/0/0 | 1/0/0 | 1/0/0 | 1/0/0 |
 | kitspace_RPi_shield | 1/0/0 | 1/0/0 | 1/0/0 | 1/0/0 |
 
+## Hidden test
+hidden_test: {"decision": "promote-fr-keepout-v25", "need": "not-worse", "answer": "yes"}
+- Job promote-fr-keepout-v25-20261015-182655 (launched 18:26, HEAD 0c23b5ed, tree e9+h3 = the clean rule with one
+  rule set per hidden board, 209 boards; v25 @61c105b against v21 @f5d8428); answer read bare at 21:17. October: 4 of 4
+  runs used.
+- The yes covers what tools/holdout answers on: mean T2 not worse and no more T0/T1 failures. The clean-count half of
+  program.md's promotion rule (v25 hidden clean >= v21's) is display-only in the run's out.log, which the Referee cannot
+  read (lead's ruling REVIEW c20261015-173220; request comms/rfc/2026-10-15-holdout-status-clean-counts.md).
+
 ## Not done here
-- Hidden test (decision promote-fr-keepout@v25): not run. It waits on the human's answer to
-  comms/rfc/2026-10-15-holdout-clean-rule.md (the hidden-test scorer does not yet score the clean rule).
-- champions.json unchanged (no promote decision).
+- champions.json unchanged: no promote decision until the lead rules with both halves (the human's clean counts).
 - Noise under e9: the champion has one e9 run on this suite, so no A/A spread is published for e9 dev-v2-rs yet.
