@@ -86,9 +86,9 @@ E8_READER_FILES = {
 # before the verdict, and on the hidden placement path the input's rule files sit beside the placed board before
 # P0. holdout_place.py and its test are exempt above (HIDDEN): pinned here and by the e8 tree guard.
 E8_HIDDEN_FILES = {
-    "eval/holdout.py": "5b424bd75808fdda451801713221b295bd2eee48",
+    "eval/holdout.py": "8ffa7a0764bca240435c91725a7acf6d6b972650",
     "eval/holdout_place.py": "c801e050407a514807f5514d5cd0d102b6524cb1",
-    "eval/tests/test_holdout.py": "55cde582552f2fe14319a91de881b1a541c1335d",
+    "eval/tests/test_holdout.py": "f1ecea082b5870643f6780c20a1b745fafd19102",
     "eval/tests/test_holdout_place.py": "a31ec19396af186735e46493ae91c3841f0213a4",
 }
 

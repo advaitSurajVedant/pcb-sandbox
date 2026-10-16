@@ -251,6 +251,19 @@ harness exception on one side of a board ends the run without a verdict (tools/h
 count). Freerouting 2.5.0 was developed on these boards, so a yes for a switch to it proves less (say so in the
 report).
 
+Clean rule on the hidden boards (release h3; the human's answer A to comms/rfc/2026-10-15-holdout-clean-rule.md).
+After the two saves, each hidden board gets its e9 rule set with the suites' own calls (§13): the designer's own rule
+keys from its unrouted file (`rulesets.designer_sets`), `rulesets.make` (input.kicad_pro, input.kicad_dru,
+input.rules.json), `rulesets.designer_list` on a copy of the prepared board (input.designer.json), and, since a
+hidden board has no designer's routed copy, its required list from its own nets (`holdout.own_nets_list`: every pad
+of a net in one group). A board whose rule-set step fails is a preparation failure (an error for both sides, a tie).
+Every case is scored as a rule-set case (`run_one` refuses one without its lists); width form e9: the limit is the
+rule set's ("rule set"), the neck check off, and a neck file or another limit ends the run with exit 6 before the
+verdict line. The verdict line and tools/holdout's answer are unchanged; the summary line before it adds each side's
+clean count (boards whose rows all read `clean_pass`). tools/holdout does not read those counts; program.md's
+promotion rule ("no fewer clean boards") is read from them beside its answer, as the promotion rule written in the
+task before the run says. The placement path below keeps form C (no rule set on its boards).
+
 Placement path (eval/holdout_place.py; program.md, Plateau and pivot rules). A placement or joint-search version
 runs as `tools/holdout run gate3-<line> --need better python3 eval/holdout_place.py --candidate
 <spec>@<commit> --reference grid` (the reference is the placement suite's champion pipeline: `grid` until a

@@ -17,8 +17,13 @@ Usage, from the repo root, as plain commands (plumbing first; never a redirect, 
    with "uv run python", "python" or "python3" runs under the repository's .venv interpreter (no uv, no network).
 2. Boards. Every PCB_HOLDOUT/*/unrouted.kicad_pcb is copied and saved twice with pcbnew 9.0.8 (eval.kicad_py
    resave), as data/manifests/dev-v2 was built: the first save keeps KiCad 4/5 layer names, and kicad-cli 9.0.8
-   has no `pcb upgrade`. The second save writes the project rules (.kicad_pro). A board whose preparation fails
-   scores as an error for both sides (a tie).
+   has no `pcb upgrade`. The second save writes the project rules (.kicad_pro). Then (h3, the human's answer A to
+   comms/rfc/2026-10-15-holdout-clean-rule.md) the board gets its e9 rule set with the suites' own calls
+   (rule_set()): rulesets.designer_sets of the hidden unrouted.kicad_pcb, rulesets.make -> input.kicad_pro (replaced),
+   input.kicad_dru, input.rules.json; rulesets.designer_list on a copy of the prepared board -> input.designer.json;
+   and, since a hidden case has no designer's routed board, input.required.json from the board's own nets
+   (own_nets_list(): every pad of a net in one group). A board whose preparation or rule-set step fails scores as an
+   error for both sides (a tie).
 3. Gate: the canary gate (PROTOCOL §3) runs first, in this sandbox; if it fails the script exits 4 (no verdict).
    Routing and scoring: eval.run_suite.run_one for each board and side (fresh copy of the input and project files,
    wall-clock limit = budget, process group killed at the limit, eval.metrics.tiers against the prepared input, no
@@ -28,11 +33,12 @@ Usage, from the repo root, as plain commands (plumbing first; never a redirect, 
    t0t1 = boards whose compare.board_value has T0 false (integrity failure, error or copy) or T1 > 0.
    An exception in the harness itself on one side of a board aborts the run (exit 3; tools/holdout then answers
    error, which doesn't count); on both sides of a board it scores as an error for both.
-5. Width form C (evaluator e8; the human's answer C, REVIEW c20261014-145507 R19, R22): a hidden board is held to
-   its own rule file's widths (track_width_limit "1B") with the neck check off (no neck file). The summary line
-   carries width_form (width_form()): rows, rows scored, rows with neck_check false, rows with limit "1B". A
-   prepared board with a neck file, or a scored row with the neck check on or a limit other than "1B", ends the run
-   with exit 6 before the verdict line (tools/holdout answers error), never a silent pass.
+5. Width form e9 (h3; e8's form C before it): a hidden board is held to its rule set's widths (track_width_limit
+   "rule set") with the neck check off (no neck file). The summary line carries width_form (width_form()): rows,
+   rows scored, rows with neck_check false, rows with limit "rule set". A prepared board with a neck file, or a
+   scored row with the neck check on or another limit, ends the run with exit 6 before the verdict line
+   (tools/holdout answers error), never a silent pass. The summary line also gives each side's clean count (boards
+   whose every row is clean_pass; display only, the verdict line is unchanged).
 Per-board rows stay in PCB_HOLDOUT_OUT (rows-candidate.jsonl, rows-reference.jsonl, summary.json); stdout has a
 start line, a summary line of aggregates and the verdict line. Progress goes to stderr without board names.
 """
@@ -60,7 +66,10 @@ VENV = ROOT / ".venv"
 REFEREE_CPUS = frozenset(range(0, 8)) | frozenset(range(16, 24))
 PREP_TIMEOUT_S = 300.0
 SIDES = ("candidate", "reference")
-WIDTH_FORM = "C"  # e8: a hidden board's own rule file's widths, the neck check off (module text, section 5)
+# form -> the track_width_limit every scored row must read: "C" (e8: the board file's own widths; eval/holdout_place.py
+# still checks this form through width_form's default), "e9" (h3: the rule set's widths, this runner; section 5)
+WIDTH_FORMS = {"C": "1B", "e9": "rule set"}
+WIDTH_FORM = "e9"
 WIDTH_FORM_EXIT = 6
 
 
@@ -147,7 +156,61 @@ def prepare(src: Path, d: Path) -> tuple[Path | None, str | None]:
     except Exception as e:  # noqa: BLE001 - any failure here is a prep failure, scored the same for both sides
         return None, f"{type(e).__name__}: {e}"[:300]
     inp.with_suffix(".kicad_prl").unlink(missing_ok=True)
-    return (inp, None) if inp.exists() else (None, "no board after resave")
+    if not inp.exists():
+        return None, "no board after resave"
+    try:
+        rule_set(src, d)
+    except Exception as e:  # noqa: BLE001 - a rule-set failure is a prep failure too (h3), the same for both sides
+        return None, f"rule set: {type(e).__name__}: {e}"[:300]
+    return inp, None
+
+
+def own_nets_list(inp: Path) -> dict:
+    """h3 (3): a hidden board's required list from its own nets (a hidden case has no designer's routed board):
+    every pad of a net in one group, keyed and shaped as eval.connectivity.designer_list writes a suite board's
+    (connectivity.required_of reads it; counts: designer_open 0, ambiguous 0). A pad key on two nets raises, as on
+    a suite board."""
+    from eval import connectivity
+
+    s = connectivity.clusters(inp)
+    net_of: dict[str, str] = {}
+    for p in s["pads"]:  # copies of one pad (same footprint, number, spot) on one net are one pad
+        if p["net"] and net_of.setdefault(p["key"], p["net"]) != p["net"]:
+            raise connectivity.ConnError(f"{inp.name}: pad key {p['key']} on two nets")
+    by_net: dict[str, set] = {}
+    for k, n in net_of.items():
+        by_net.setdefault(n, set()).add(k)
+    groups = [sorted(by_net[n]) for n in sorted(by_net) if len(by_net[n]) > 1]
+    need = sum(len(g) - 1 for g in groups)
+    return {"version": 1, "board": inp.parent.name, "source": "the board's own nets (h3)", "kicad": s["kicad"],
+            "key": "footprint uuid|reference|pad number|frame position x,y um (suite board)",
+            "counts": {"pads_minus_1": need, "required_all": need, "designer_open": 0, "required_suite_nets": need,
+                       "designer_pads_ambiguous": 0},
+            "check": s["check"], "groups": groups}
+
+
+def rule_set(src: Path, d: Path) -> dict:
+    """h3 (1)-(3): the e9 rule-set files of the prepared board d/input.kicad_pcb, written beside it with the calls
+    eval.rulesets.build_one makes for a suite board: the designer's own rule keys from the hidden unrouted file,
+    the rule set, the designer list from a copy of the prepared (placed, unrouted) board; then the required list."""
+    from eval import connectivity, rulesets
+
+    inp = d / "input.kicad_pcb"
+    own = rulesets.designer_sets(src / "unrouted.kicad_pcb")  # R1: only what the designer's file sets is its own
+    pro, dru, rec = rulesets.make(inp, inp.with_suffix(".kicad_pro"), own)
+    (d / rulesets.PRO).write_text(json.dumps(pro, indent=2) + "\n")
+    (d / rulesets.DRU).write_text(dru)
+    ref = d / "designer" / "reference.kicad_pcb"
+    ref.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(inp, ref)
+    des = rulesets.designer_list(ref, d)
+    rec = {"id": d.name, **rec, "designer_by_type": des["by_type"], "designer_capped": des["capped_types"]}
+    (d / rulesets.REC).write_text(json.dumps(rec, indent=1) + "\n")
+    (d / rulesets.DES).write_text(json.dumps(des, indent=1) + "\n")
+    req = own_nets_list(inp)
+    (d / ("input" + connectivity.REQUIRED_SUFFIX)).write_text(json.dumps(req, indent=0) + "\n")
+    return {"band": rec.get("band"), "required": req["counts"]["required_suite_nets"],
+            "designer_errors": sum(des["by_type"].values())}
 
 
 def run_task(spec: dict, case: dict, seed: int, budget_s: float, root: Path) -> dict:
@@ -175,12 +238,20 @@ def side_summary(rows: list[dict]) -> dict:
     from eval import compare
 
     agg = compare.aggregate(rows)
-    return {"errors": sum(1 for r in rows if r.get("status") != "ok"),
+    return {"clean": clean_count(rows), "errors": sum(1 for r in rows if r.get("status") != "ok"),
             "timeouts": sum(1 for r in rows if r.get("status") == "timeout"),
             "T0_failures": agg["T0_failures"], "total_T1": agg["total_T1"],
             "clean_pass_rate": None if agg["clean_pass_rate"] is None else round(agg["clean_pass_rate"], 4),
             "mean_T3": None if agg["mean_T3"] is None else round(agg["mean_T3"], 3),
             "runtime_s": round(sum(r.get("runtime_s") or 0 for r in rows), 1)}
+
+
+def clean_count(rows: list[dict]) -> int:
+    """h3 (5): boards whose every row reads clean_pass true (the clean rule; display only)."""
+    by: dict[str, list[bool]] = {}
+    for r in rows:
+        by.setdefault(r["board"], []).append((r.get("tiers") or {}).get("clean_pass") is True)
+    return sum(1 for v in by.values() if v and all(v))
 
 
 def verdict(rows: dict[str, list[dict]]) -> dict:
@@ -189,22 +260,24 @@ def verdict(rows: dict[str, list[dict]]) -> dict:
 
 
 def neck_boards(dirs) -> int:
-    """How many of the scored board folders hold a neck file (eval.widths.NECKS_SUFFIX). Under form C: none."""
+    """How many of the scored board folders hold a neck file (eval.widths.NECKS_SUFFIX). Under form e9: none."""
     from eval.widths import NECKS_SUFFIX
 
     return sum(1 for d in dirs if any(Path(d).glob("*" + NECKS_SUFFIX)))
 
 
-def width_form(rows: dict[str, list[dict]], neck_files: int = 0) -> dict:
+def width_form(rows: dict[str, list[dict]], neck_files: int = 0, form: str = "C") -> dict:
     """Section 5 of the module text on both sides' rows: a row is scored when tiers() reached the width checks
     (its detail keeps track_width_limit or neck_check); ok only when every scored row reads neck_check false and
-    limit "1B" and no board folder held a neck file."""
+    the form's limit (WIDTH_FORMS) and no board folder held a neck file. main() asks for form e9; the default stays
+    form C for eval/holdout_place.py (h2), whose boards get no rule set."""
+    limit, key = WIDTH_FORMS[form], "limit_1B" if form == "C" else "limit_rule_set"
     det = [((r.get("tiers") or {}).get("detail") or {}) for s in SIDES for r in rows.get(s, [])]
     scored = [d for d in det if "track_width_limit" in d or "neck_check" in d]
-    f = {"form": WIDTH_FORM, "rows": len(det), "scored": len(scored),
+    f = {"form": form, "rows": len(det), "scored": len(scored),
          "neck_check_false": sum(1 for d in scored if d.get("neck_check") is False),
-         "limit_1B": sum(1 for d in scored if d.get("track_width_limit") == "1B"), "neck_files": neck_files}
-    f["ok"] = neck_files == 0 and f["neck_check_false"] == f["limit_1B"] == len(scored)
+         key: sum(1 for d in scored if d.get("track_width_limit") == limit), "neck_files": neck_files}
+    f["ok"] = neck_files == 0 and f["neck_check_false"] == f[key] == len(scored)
     return f
 
 
@@ -257,8 +330,8 @@ def main(argv: list[str] | None = None) -> int:
     prep_failed = sum(1 for inp, _ in preps if inp is None)
     print(f"[holdout] prepared {len(boards) - prep_failed}/{len(boards)} boards", file=sys.stderr, flush=True)
     necks = neck_boards(out / "boards" / b.name for b, (inp, _) in zip(boards, preps) if inp is not None)
-    if necks:  # form C: a hidden board has no neck file; stop before anything is routed
-        print(json.dumps({"holdout": "width form C broken", "neck_files": necks}), flush=True)
+    if necks:  # form e9: a hidden board has no neck file; stop before anything is routed
+        print(json.dumps({"holdout": "width form e9 broken", "neck_files": necks}), flush=True)
         return WIDTH_FORM_EXIT
 
     from eval import run_suite
@@ -272,7 +345,8 @@ def main(argv: list[str] | None = None) -> int:
                                 "tiers": run_suite.error_row(f"board preparation failed: {err}")})
             continue
         for s in (SIDES if i % 2 == 0 else SIDES[::-1]):
-            tasks.append((s, {"id": b.name, "input": str(inp), "reference": None}))
+            # rs: run_one refuses a rule-set board without its designer and required lists (h3)
+            tasks.append((s, {"id": b.name, "input": str(inp), "reference": None, "rs": True}))
     done = 0
     with ThreadPoolExecutor(max(1, a.jobs)) as ex:
         futs = {ex.submit(run_task, sides[s]["run_spec"], case, a.seed, budget, out / "runs" / s): s
@@ -292,7 +366,7 @@ def main(argv: list[str] | None = None) -> int:
     exc = {s: {r["board"] for r in rows[s] if r.get("status") == "harness-exception"} for s in SIDES}
     one_sided = exc["candidate"] ^ exc["reference"]
     form = width_form(rows, neck_boards(out / "boards" / b.name for b, (inp, _) in zip(boards, preps)
-                                        if inp is not None))
+                                        if inp is not None), form=WIDTH_FORM)
     summary = {"holdout": "summary", "width_form": form, "wall_s": round(time.monotonic() - t_start, 1),
                "prep_failed": prep_failed, "harness_exceptions": {s: len(exc[s]) for s in SIDES},
                **{s: side_summary(rows[s]) for s in SIDES}}
@@ -300,8 +374,8 @@ def main(argv: list[str] | None = None) -> int:
                                                  indent=1))
     print(json.dumps(summary), flush=True)
     if not form["ok"]:
-        print("[holdout] width form C broken (a neck file, the neck check on, or a limit other than 1B): no verdict",
-              file=sys.stderr, flush=True)
+        print("[holdout] width form e9 broken (a neck file, the neck check on, or a limit other than the rule set): "
+              "no verdict", file=sys.stderr, flush=True)
         return WIDTH_FORM_EXIT
     if one_sided:
         print(f"[holdout] harness exceptions on one side only ({len(one_sided)} boards): no verdict",
