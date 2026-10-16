@@ -13,6 +13,9 @@ Referee job (131 min on 2026-10-16 with pcb-i5ps step 2 pending; 947 min of job-
 the builder ends an unfinished step with `bd update <id> --status open`. Check at REVIEW that it did; drop B once the
 human answers. 2026-10-16 c095139: the builder did NOT (pcb-k29a left in_progress, B lived only in STATUS Next);
 I reopened it at REVIEW and put the B line into the bead's notes: a multi-step bead must carry B itself.
+B's cost: c101116 the driver started a builder step on the open bead while its own job ran; it read only its
+handoff, polled in 3 turns and skipped the side work my PLAN note (bead notes tail) asked for. The step still counts
+toward the line's window. Put a waiting step's side work in the handoff-visible place (bead DESCRIPTION top line).
 
 Base rule when the base version's verdict comes AFTER the builder's step in the same cycle (builder runs before the
 Referee): base the fix on the likely best (screen PASS, lost 0, confirm runs stored) with its stored Referee runs as
