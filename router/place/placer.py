@@ -895,35 +895,36 @@ def place(input_pcb: str, fixed_json: str, out_pcb: str, budget_s: float = 300.0
           spread: float = 0.0, ic_margin: float = 0.0, edge_band: float = 0.0, pair_w: float = 1.0,
           anchor_w: float = 1e-3, sweeps_max: int = 8, copper_edge: bool = False,
           copper_contact: bool = False, required: str | None = None, share_w: float = 1.0,
-          slot_swap: bool = False, corridor_room: bool = False, corridor_stats: bool = False, halo: float = 0.0) -> dict:
+          slot_swap: bool = False, corridor_room: bool = False, corridor_stats: bool = False, halo: float = 0.0,
+          group_lineup: bool = False) -> dict:
     """copper_edge (v5): free parts' pads keep the board's copper-to-edge clearance from the outline; a part with no
     such cell is placed as v4 would and counted (summary edge_fallback). Off = placement-v4's code path exactly."""
     t0 = time.time()
     if copper_edge:
         try:
             s = _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w,
-                       anchor_w, sweeps_max, True, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats, halo)
+                       anchor_w, sweeps_max, True, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats, halo, group_lineup)
             return s
         except NoRoom:  # no legal placement with the clearance on any rung: v4's behaviour
             left = budget_s - (time.time() - t0)
             if left < 5:
                 raise
             s = _place(input_pcb, fixed_json, out_pcb, left, channel, spread, ic_margin, edge_band, pair_w,
-                       anchor_w, sweeps_max, False, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats, halo)
+                       anchor_w, sweeps_max, False, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats, halo, group_lineup)
             s["edge_clr"] = 0.0
             s["edge_fallback"] = "all"
             return s
     return _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w,
-                  anchor_w, sweeps_max, False, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats, halo)
+                  anchor_w, sweeps_max, False, copper_contact, required, share_w, slot_swap, corridor_room, corridor_stats, halo, group_lineup)
 
 
 def _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin, edge_band, pair_w, anchor_w,
            sweeps_max, copper_edge, copper_contact=False, required=None, share_w=1.0, slot_swap=False,
-           corridor_room=False, corridor_stats=False, halo=0.0) -> dict:
+           corridor_room=False, corridor_stats=False, halo=0.0, group_lineup=False) -> dict:
     t0 = time.time()
     deadline = t0 + budget_s
     summary = {"ok": False, "input": str(input_pcb)}
-    want_cr = bool((corridor_room or corridor_stats) and required)
+    want_cr = bool((corridor_room or corridor_stats or group_lineup) and required)
     dump = pcb_ops.dump(input_pcb, fixed_json, netless=copper_contact, pad_keys=want_cr)
     ecl = float(dump.get("edge_clr", 0.0)) if copper_edge else 0.0
     share = share_from_required(required) if required and share_w != 1.0 else None
@@ -999,6 +1000,12 @@ def _place(input_pcb, fixed_json, out_pcb, budget_s, channel, spread, ic_margin,
                 summary["corridor"] = {"groups": ng, "placed_after": npl, "len_after": round(ln, 1)}
         else:
             summary["corridor"] = {"error": "no pad keys or no required connections"}
+    if group_lineup and want_cr:  # pcb-vxz9 (placement-v13); off = v4..v12 output
+        from router.place import group_lineup as gl
+        if gl.cr.setup(pl, required) if not hasattr(pl, "cr_eps") else bool(pl.cr_eps):
+            summary["lineup"] = gl.lineup(pl, min(deadline, time.time() + max(5.0, (deadline - time.time()) * 0.8)))
+        else:
+            summary["lineup"] = {"error": "no pad keys or no required connections"}
     plan = pl.plan()
     Path(out_pcb).parent.mkdir(parents=True, exist_ok=True)
     pcb_ops.write(input_pcb, out_pcb, plan)
@@ -1034,10 +1041,11 @@ def main(argv=None) -> int:
     ap.add_argument("--corridor-room", action="store_true", help="pcb-80j5 (v9): needs --required; parts at the ends of groups with no corridor try nearby legal cells and turns, kept when corridors placed rise and required length rises <= 2%%; off = v4..v8")
     ap.add_argument("--halo", type=float, default=0.0, help="pcb-6ixe (v10): extra box margin (mm) per side for parts with pad pitch <= 1 mm (QFN, SOT-23, TSSOP), scaled by rung/channel; 0 = off = v4..v9")
     ap.add_argument("--slot-swap", action="store_true", help="pcb-ffau (v8): swap same-footprint free parts between their spots when that cuts crossings of net lines without lengthening them; off = v4..v7")
+    ap.add_argument("--group-lineup", action="store_true", help="pcb-vxz9 (v13): needs --required; the smaller part of each connection group tries 4 turns and slides to cut crossings of the group's straight lines; off = v4..v12")
     a = ap.parse_args(argv)
     try:
         s = place(a.input, a.fixed, a.out, a.budget_s, a.channel, a.spread, a.ic_margin, a.edge_band, a.pair_w,
-                  a.anchor_w, a.sweeps, a.copper_edge, a.copper_contact, a.required, a.share_w, a.slot_swap, a.corridor_room, halo=a.halo)
+                  a.anchor_w, a.sweeps, a.copper_edge, a.copper_contact, a.required, a.share_w, a.slot_swap, a.corridor_room, halo=a.halo, group_lineup=a.group_lineup)
     except NoRoom as e:
         msg = str(e)
         try:
