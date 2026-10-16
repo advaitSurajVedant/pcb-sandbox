@@ -188,6 +188,9 @@ if __name__ == "__main__":
     if "--grid-net-width" in a:
         a.remove("--grid-net-width")
         fallback.GRID_NET_WIDTH = True
+    if "--grid-fine" in a:  # v36 (pcb-nbpp)
+        a.remove("--grid-fine")
+        fallback.GRID_FINE = True
     if "--grid-legal" in a:
         a.remove("--grid-legal")
         fallback.GRID_LEGAL = True

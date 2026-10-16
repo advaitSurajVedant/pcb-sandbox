@@ -69,6 +69,10 @@ def _arc_chords(d, sag=0.01 * MM):
     return list(zip(ring[:-1], ring[1:]))
 
 
+FINE_MARGIN_MM = 12.0
+FINE_CELLS = 1_500_000
+
+
 def main():
     t0 = time.monotonic()
     src, dst, netname, ua, ub = sys.argv[1:6]
@@ -120,6 +124,22 @@ def main():
     nl = len(layers)
     bb = board.GetBoardEdgesBoundingBox()
     pitch = int(0.1 * MM)
+    if "grid-fine" in sys.argv[10:]:  # v36 (pcb-nbpp): 0.05 mm pitch inside a window around the two items
+        items0 = {}
+        for it in list(board.GetTracks()) + list(board.GetPads()):
+            items0[it.m_Uuid.AsString()] = it
+        if ua not in items0 or ub not in items0:
+            print(json.dumps({"ok": False, "error": "items not found"}))
+            return
+        pa, pb = items0[ua].GetPosition(), items0[ub].GetPosition()
+        mg = int(FINE_MARGIN_MM * MM)
+        x0, x1 = max(bb.GetX(), min(pa.x, pb.x) - mg), min(bb.GetRight(), max(pa.x, pb.x) + mg)
+        y0, y1 = max(bb.GetY(), min(pa.y, pb.y) - mg), min(bb.GetBottom(), max(pa.y, pb.y) + mg)
+        pitch = int(0.05 * MM)
+        if ((x1 - x0) // pitch + 1) * ((y1 - y0) // pitch + 1) > FINE_CELLS:
+            print(json.dumps({"ok": False, "error": "window too big"}))
+            return
+        bb = pcbnew.BOX2I(_V(x0, y0), _V(x1 - x0, y1 - y0))
     while ((bb.GetWidth() // pitch) + 1) * ((bb.GetHeight() // pitch) + 1) > 1_500_000:
         pitch = int(pitch * 1.25)
     ox, oy = bb.GetX(), bb.GetY()
