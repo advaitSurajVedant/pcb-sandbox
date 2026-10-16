@@ -1,0 +1,431 @@
+{
+ "tool": "scoreboard/tools/e9_dev_screen.py",
+ "cfg": "runs/referee/pcb-p9r8/screen_cfg_v30.json",
+ "suite": "dev-v2-rs",
+ "release": "e9",
+ "cand": "fr-keepout@v34-e9-r1",
+ "cand_name": "fr-keepout@v34",
+ "best": [
+  "fr-keepout@v30-e9-r1",
+  "fr-keepout@v30-e9-r2",
+  "fr-keepout@v30-e9-r3"
+ ],
+ "best_name": "fr-keepout@v30",
+ "table": "scoreboard/reports/e9-dev-v34-screen-table.json",
+ "rows_sha256": {
+  "fr-keepout@v34-e9-r1": "15edc8480ad5fc5fa38060de5c19757ea6356549387e33d3c4f8d0ad36cf8247",
+  "fr-keepout@v30-e9-r1": "a8ddeb209e501857544c89d69e130d2172711a51f60a3dd0262f7d4212d16d7e",
+  "fr-keepout@v30-e9-r2": "ce5bfb577e03de5189b389028425d5ea90006fef8cfa91fe839c48459b782b6d",
+  "fr-keepout@v30-e9-r3": "51fd2ce604ed51d5ab1a1a8047e6dd66a9e90a6530185ab3e784d180e96cf5ed"
+ },
+ "word": {
+  "word": "SCREEN PASS",
+  "rule": "way (a) with guards G",
+  "guards": {
+   "none_lost": true,
+   "no_T0_T1_added": true,
+   "mean_T2": true
+  },
+  "way_a": true,
+  "way_b": false,
+  "clean_change": 7,
+  "large_change": 0,
+  "layout_better": {
+   "best": [
+    "side_by_side",
+    "wasted_mm2",
+    "area_per_join_mm2"
+   ],
+   "cand": [
+    "via_spots"
+   ]
+  }
+ },
+ "line_gain": {
+  "verdict": "pending",
+  "rule": "screen pass: line_gain after 3 runs",
+  "vs": "fr-keepout@v30"
+ },
+ "clean": {
+  "best_every_run": 37,
+  "cand": 44,
+  "best_per_run": [
+   40,
+   39,
+   39
+  ]
+ },
+ "gained": [
+  "pcbench__4_digit_hex_display_4_digit_display",
+  "pcbench__NRC2016_usb_sio",
+  "pcbench__ThinkerShield_ThinkerShield",
+  "pcbench__cat-trainer_teensy_base_pcb",
+  "pcbench__deskbot_breakout",
+  "pcbench__mearm-base-pcb_ServoPCB",
+  "pcbench__srambo_1_srambo_1"
+ ],
+ "lost": [],
+ "added_T0_T1": [],
+ "bands": {
+  "small": {
+   "best_clean_every_run": 22,
+   "cand_clean": 25,
+   "gained": [
+    "pcbench__cat-trainer_teensy_base_pcb",
+    "pcbench__deskbot_breakout",
+    "pcbench__mearm-base-pcb_ServoPCB"
+   ],
+   "lost": []
+  },
+  "medium": {
+   "best_clean_every_run": 9,
+   "cand_clean": 13,
+   "gained": [
+    "pcbench__4_digit_hex_display_4_digit_display",
+    "pcbench__NRC2016_usb_sio",
+    "pcbench__ThinkerShield_ThinkerShield",
+    "pcbench__srambo_1_srambo_1"
+   ],
+   "lost": []
+  },
+  "large": {
+   "best_clean_every_run": 6,
+   "cand_clean": 6,
+   "gained": [],
+   "lost": []
+  }
+ },
+ "mean_T2": {
+  "best_runs": [
+   0.960961,
+   0.960904,
+   0.961234
+  ],
+  "best_mean_of_3": 0.961033,
+  "cand": 0.980408,
+  "change": 0.019375
+ },
+ "layout": {
+  "boards": [
+   "pcbench__74Logic_SA_ADC_SA-ADC",
+   "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+   "pcbench__AmpOne_dev-AmpOne",
+   "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+   "pcbench__ESPLux_Board",
+   "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+   "pcbench__NiMH-Charger_NiMH_Charger",
+   "pcbench__PCB_serie_led_strip",
+   "pcbench__RASPMINI_RASPmini",
+   "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+   "pcbench__Thremal-Printer_thermal_printer",
+   "pcbench__USBtin_USBtin",
+   "pcbench__badge2016_Badge_init",
+   "pcbench__beast-phat_beast-phat",
+   "pcbench__bypass_crossmix_bypass_crossmix",
+   "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+   "pcbench__esp-leipa_esp-12",
+   "pcbench__f.60_keyboard",
+   "pcbench__kitspace_Control_20Board",
+   "pcbench__kitspace_PIS",
+   "pcbench__kitspace_RPi_shield",
+   "pcbench__kitspace_flypi",
+   "pcbench__kitspace_led_driver",
+   "pcbench__kitspace_ss_relay",
+   "pcbench__kitspace_trans_switch_volt_amp",
+   "pcbench__kitspace_tt_nano_HAT_b1",
+   "pcbench__makerspace-emonth_load_box",
+   "pcbench__mechkeys_isp",
+   "pcbench__mechkeys_lfk78-jtag",
+   "pcbench__mini-whip_mini-whip",
+   "pcbench__nRF24breakoutBoard_nRF24-breakout",
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+   "pcbench__prog-cc-100mA_prog-cc-100mA",
+   "pcbench__rotorcontrol_nanomount",
+   "pcbench__tiny-8088_Computer",
+   "pcbench__wavegen_waveform-generator"
+  ],
+  "side_by_side": {
+   "n": 37,
+   "best": 0.050412,
+   "cand": 0.050166
+  },
+  "wasted_mm2": {
+   "n": 37,
+   "best": 19.93553,
+   "cand": 20.026673
+  },
+  "via_spots": {
+   "n": 37,
+   "best": 11.351351,
+   "cand": 11.27027
+  },
+  "area_per_join_mm2": {
+   "n": 37,
+   "best": 10.373337,
+   "cand": 10.379905
+  }
+ },
+ "flips": {
+  "pcbench__ThinkerShield_ThinkerShield": {
+   "band": "medium",
+   "best_clean": [
+    true,
+    true,
+    false
+   ],
+   "cand": {
+    "clean": true,
+    "open": 0,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok"
+   }
+  },
+  "pcbench__cat-trainer_teensy_base_pcb": {
+   "band": "small",
+   "best_clean": [
+    true,
+    false,
+    true
+   ],
+   "cand": {
+    "clean": true,
+    "open": 0,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok"
+   }
+  },
+  "pcbench__deskbot_breakout": {
+   "band": "small",
+   "best_clean": [
+    true,
+    false,
+    true
+   ],
+   "cand": {
+    "clean": true,
+    "open": 0,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok"
+   }
+  },
+  "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc": {
+   "band": "small",
+   "best_clean": [
+    false,
+    true,
+    false
+   ],
+   "cand": {
+    "clean": false,
+    "open": 1,
+    "shorts": 0,
+    "errors": 0,
+    "status": "ok"
+   }
+  }
+ },
+ "watch": {
+  "v34's builder targets (pcb-2gkm: open on v30 r1, clean on v31 r1; fast loop, informational: 4 clean 2/2, hm-mod-rpi-rtc 1/2)": {
+   "pcbench__4_digit_hex_display_4_digit_display": {
+    "cand": {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    "best_clean": [
+     false,
+     false,
+     false
+    ]
+   },
+   "pcbench__NRC2016_usb_sio": {
+    "cand": {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    "best_clean": [
+     false,
+     false,
+     false
+    ]
+   },
+   "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc": {
+    "cand": {
+     "clean": false,
+     "open": 1,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    "best_clean": [
+     false,
+     true,
+     false
+    ]
+   },
+   "pcbench__mearm-base-pcb_ServoPCB": {
+    "cand": {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    "best_clean": [
+     false,
+     false,
+     false
+    ]
+   },
+   "pcbench__srambo_1_srambo_1": {
+    "cand": {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    "best_clean": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  "v34's must-not-break (pcb-2gkm: clean on v30 r1; fast loop, informational: all clean 2/2)": {
+   "pcbench__ThinkerShield_ThinkerShield": {
+    "cand": {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    "best_clean": [
+     true,
+     true,
+     false
+    ]
+   },
+   "pcbench__kitspace_RPi_shield": {
+    "cand": {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    "best_clean": [
+     true,
+     true,
+     true
+    ]
+   },
+   "pcbench__kitspace_flypi": {
+    "cand": {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    "best_clean": [
+     true,
+     true,
+     true
+    ]
+   },
+   "pcbench__wavegen_waveform-generator": {
+    "cand": {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    "best_clean": [
+     true,
+     true,
+     true
+    ]
+   },
+   "pcbench__bypass_crossmix_bypass_crossmix": {
+    "cand": {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    "best_clean": [
+     true,
+     true,
+     true
+    ]
+   },
+   "pcbench__prog-cc-100mA_prog-cc-100mA": {
+    "cand": {
+     "clean": true,
+     "open": 0,
+     "shorts": 0,
+     "errors": 0,
+     "status": "ok"
+    },
+    "best_clean": [
+     true,
+     true,
+     true
+    ]
+   }
+  }
+ },
+ "censored": [],
+ "cap_flagged": [],
+ "record": {
+  "fr-keepout@v34-e9-r1": {
+   "wall_s": 4363.8,
+   "cpu_s": 5899.8,
+   "load_start": [
+    1.15,
+    3.07,
+    5.67
+   ],
+   "load_end": [
+    2.36,
+    2.26,
+    1.97
+   ],
+   "censored": [],
+   "rc": 0
+  },
+  "pinned": true,
+  "affinity": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31
+  ]
+ },
+ "rules": "(written 2026-10-15 23:58, cycle 20261015-233055-c1, before this tool or the Referee read any row of the screened\nrun fr-keepout@v30-e9-r1; the job record's rows 56 and censored [] had been seen, no clean count. The bar is the\nbeads' (pcb-3pzo, pcb-gfqc) on program.md's Plateau and pivot rules. A change is a new tool, never an edit; a next\nscreen is a new CFG file):\n  input      CFG (JSON): table (an e9_tables.py JSON holding CAND and every BEST run), out (stem), cand (run id),\n             best (3 run ids), best_name, cand_name, best_mean_T2 (the published 3-run mean, checked), watch\n             ({label: [board ids]}), record (the job record, optional: wall and CPU copied beside). Each run's\n             results.jsonl is read again; its sha256 must equal the table's, the board set must equal the suite file's,\n             and BEST's mean of 3 run means rounded to 6 places must equal best_mean_T2, else a problem and no word.\n  clean      tiers.clean_pass is True (e9_tables.is_clean, kind dev). A = boards clean in EVERY BEST run; C = boards\n             clean in CAND's one run. Size band per board from the suite file (small <= 120 pads, medium 121-250,\n             large > 250).\n  gained     C - A; lost = A - C; both per band.\n  T0/T1      a board fails when tiers.T0_integrity_ok is not True, or tiers.T1_shorts is None or > 0. Added = boards\n             that fail in CAND and do not fail in all 3 BEST runs.\n  mean T2    the evaluator's rule (eval/compare.aggregate: T2 with None as 0, over all rows); change = CAND's run mean\n             minus BEST's mean of 3 run means.\n  layout     the four layout numbers of the version (tiers.detail.layout.version) over the boards in C and A (clean in\n             CAND and in every BEST run) that have the number in CAND and in all 3 BEST runs; BEST's value on a board =\n             the mean of its 3 runs. Each side's mean over those boards, rounded to 6 places. Better = higher\n             side_by_side, lower wasted_mm2, via_spots, area_per_join_mm2 (e9_place_best.HIGHER_BETTER). Equal = no side.\n  guards     G = no board lost, no T0/T1 failure added, mean T2 change >= -0.005. G applies to both ways (as\n             e9_screen.py): the layout sentence replaces only the clean-count part of program.md's gain rule.\n  word       SCREEN PASS when G holds and either\n             (a) |C| - |A| >= 2, or (large boards in C) - (large boards in A) >= 1; or\n             (b) |C| == |A| and the layout is better on at least 2 numbers and worse on none.\n             Else SCREEN FAIL, each failed condition named.\n  beside     flips (boards clean in some BEST runs, not all: CAND's state), watch boards (CAND's clean, open = suite\n             nets - made, shorts, counted errors, status; each BEST run's clean), censored (status \"timeout\"; never\n             clean, listed), cap-flagged boards in CAND.\n  scope      one CAND run: a screen. PASS = 2 more CAND runs, then a line_gain verdict on 3 (a later tool). FAIL = no\n             more runs; the line_gain field reads \"no\" with rule \"screen\" (one run, the bar not met). No promotion."
+}

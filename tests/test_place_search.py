@@ -188,3 +188,12 @@ def test_switch_on_every_state_carries_it(tmp_path, monkeypatch):
     assert len(on) == 4 and log["version"] == 3 and log["copper_contact"] is True
     for a, b in zip(off, on):
         assert b[-1] == "--copper-contact" and b[:-1][6:] == a[6:]
+
+
+def test_v4_order_spread3_first_and_stop_when_complete(tmp_path):
+    vals = {S0: (0, 1, 0), ICM: (0, 1, 0), SP0: (0, 0, 0), SP3: (0, 0, 0)}
+    inp, fx, pf, rf, vf = _fake(tmp_path, vals)
+    out = tmp_path / "o4" / "out.kicad_pcb"
+    log = ps.search(inp, fx, out, 400, tmp_path / "w4", rf, vf, pf, p0_fn=lambda p: True, v4=True)
+    assert log["version"] == 4 and log["returned"] == "spread3" and out.read_text() == SP3
+    assert [t["setting"] for t in log["trials"]] == [ps.STATE0[0], "spread3"]   # complete at once: spread0, icm4 not tried
