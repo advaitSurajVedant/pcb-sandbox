@@ -45,6 +45,10 @@ Checked 2026-10-09 (PLAN c232139):
 Checked 2026-10-09 (REVIEW c193814):
 - Bash refuses a `for b in ...; do ... $b` loop ("simple_expansion") and a `cd <subdir> && jq ...` chain (needs
   approval). To read several JSON files: one jq call with absolute paths and `input_filename` in the output.
+- 2026-10-15: also refused: `x=$(bd create ...)` then `$x` (simple_expansion: run bd dep add in a 2nd call) and a
+  python heredoc with `{k:v ...}` plus quotes ("brace with quote"): put the script in runs/lead/*.py and run it.
+  Place-v2 Referee rows: runs/eval/<cand>-place-v2-rs-e9-r1/place-v2-rs/rows.jsonl (tiers.clean_pass,
+  tiers.detail.required_joins suite_nets - made = open, detail.counted_types); runs/lead/place_rows.py <cand>.
 - Also refused (PLAN c20261015-180457): `> "$TMPDIR/x"` redirects. Works: `bd show A B C --json | python3 -c '...'`
   (single-quoted program, no $ inside), several ids in one bd show call.
   The per-board DRC of a builder placement run is runs/builder/<run>/<board>/drc.json (violations[].type,
