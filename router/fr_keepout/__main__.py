@@ -146,6 +146,8 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                     from router.fr_keepout import ripup as _rip
 
                     def _key(p):
+                        if repair.FR_RIPUP_DRC:  # v35 (pcb-i5ps): the candidate has no required list, tiers() errors -> (0,0,0)
+                            return reroute._score(p, work / "input.kicad_pcb", work)
                         t = _m.tiers(inp, p)
                         rj = t["detail"].get("required_joins") or {}
                         return (t["T1_shorts"] or 0, (rj.get("suite_nets") or 0) - (rj.get("made") or 0),
@@ -201,6 +203,9 @@ if __name__ == "__main__":
     if "--fr-ripup" in a:
         a.remove("--fr-ripup")
         repair.FR_RIPUP = True
+    if "--fr-ripup-drc" in a:  # v35 (pcb-i5ps): rip-up scored by the DRC score (shorts, unconnected, errors)
+        a.remove("--fr-ripup-drc")
+        repair.FR_RIPUP_DRC = True
     if "--fanout" in a:
         a.remove("--fanout")
         NO_FANOUT = False

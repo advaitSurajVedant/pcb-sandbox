@@ -21,3 +21,7 @@ a no-routing precheck as step 1 anyway. Related: [[plan-cluster-from-stored-rout
   the pin repeated the same open count on the same bytes in 4 runs, so only new placed bytes can move a count.
   Script pattern: runs/lead/plan-011333/{cmp,place_spread}.py (the Bash filter blocks inline python with f-strings
   and `$d` loops: write a file).
+
+3rd use (PLAN c20261016-061442): a sibling version passed its screen while its confirm ran (v34 = v30 + v31's
+switches). The waiting step's targets were from v30's runs; 3 of 6 were already clean in v34 r1. Re-order the step's
+PART 1 targets by the likely-next-best's stored run (bead note), keep the base rule ("on v34 only if confirmed").

@@ -16,6 +16,7 @@ from router.fr_keepout import fallback, reroute
 
 ENABLED = False
 RIPUP = False  # v28 (pcb-ykr5): rip-up stage after the grid stage (router/fr_keepout/ripup.py)
+FR_RIPUP_DRC = False  # v35 (pcb-i5ps): `--fr-ripup-drc`, score the rip-up with the DRC score
 FR_RIPUP = False  # v29 (pcb-gq13): rip-up, then Freerouting re-routes the region (`--fr-ripup`)
 MIN_S = 45.0
 
