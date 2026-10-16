@@ -1,6 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [PLAN: check a lever's number on the BASE version's stored runs before speccing](plan_check_lever_evidence_on_base_version_runs.md) — v33 premise from v25 runs; jq remaining_s
+- [PLAN: check a lever's number on the BASE version's stored runs before speccing](plan_check_lever_evidence_on_base_version_runs.md) — v33 from v25 runs; branch set-diff -> merge; same bytes = same opens
 - [PLAN: bd --notes replaces (use --append-notes); Referee rows beat a builder's old cluster table](plan_bd_append_notes_and_referee_rows_over_builder_table.md) — annular 0 under e9
 - [PLAN: a placement tie-break may be router spread — compare placed bytes; check the cluster type is counted](plan_placement_tie_break_check_placed_bytes.md) — v6/js3 = v4 bytes
 - [REVIEW: a stage time-split change needs v25-clean boards past the trigger in its fast loop](review_time_split_change_needs_clean_boards_in_fast_loop.md) — check candidate.log stopped/total_s
