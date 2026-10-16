@@ -1,7 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
 - [PLAN: 2-route fast loop via gpu-run = 2 concurrent jobs at half --jobs if the script writes per run](plan_two_route_fast_loop_as_two_concurrent_jobs.md) — stagger past warm-up
-- [PLAN: driver job-wait idles an in_progress builder bead; base a fix on the likely best when its verdict comes later](plan_driver_wait_idles_inprogress_builder_and_base_on_pending_verdict.md) — RFC pcb-rqwm, interim reopen
+- [PLAN: driver job-wait idled in_progress builder beads (FIXED 10-16 by human); base a fix on the likely best](plan_driver_wait_idles_inprogress_builder_and_base_on_pending_verdict.md) — B over; applied-change commit can undefer
 - [REVIEW: count a credited stage's attempts in stored rows; bg loop = newest mtime vs commit](review_check_credited_stage_ran_and_bg_loop_mtime.md) — v30 rip-up 0 of 224
 - [PLAN: pre-create a maybe-registered version's screen task; rule its confirm before the word](plan_conditional_screen_task_for_maybe_registered_version.md) — deps on build + live job
 - [REVIEW: confirm yes -> re-point the next window task's OFF side to all 3 runs + flipper rule](review_confirm_yes_repoint_next_window_task_off_side.md) — +1 step for a dead-run block

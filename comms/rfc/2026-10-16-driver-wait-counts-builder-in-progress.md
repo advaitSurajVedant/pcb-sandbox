@@ -1,6 +1,6 @@
 title: The cycle driver should not wait while the builder has an unfinished task
 author: lead
-status: open
+status: accepted
 
 In short: while a scoring job runs, the cycle driver pauses all agents until the job ends, unless a builder or
 scorer task is "ready". A builder task the builder has already started counts as not ready, so the builder sits idle
@@ -29,3 +29,4 @@ expected effect: builder steps continue during referee jobs; no change when the 
   the cycles the driver used to skip, about 4 agent runs per 15 min of job time while a builder task is open.
 verify: the next referee job with a builder bead in_progress shows no "job-wait" logbook line and a builder commit.
 rollback: remove the two lines.
+decision: accepted by the human on 2026-10-16
