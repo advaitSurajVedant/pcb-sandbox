@@ -51,7 +51,7 @@ def one(job):
     for ext in (".kicad_pro", ".kicad_dru"):
         if not out.with_suffix(ext).exists() and src.with_suffix(ext).exists():
             out.with_suffix(ext).write_bytes(src.with_suffix(ext).read_bytes())
-    row = {"board": b, "route": k, "minus": minus, "rc": p.returncode, "wall": round(time.time() - t0)}
+    row = {"board": b, "route": k, "argv": [x for x in argv if x.startswith("--")], "minus": minus, "rc": p.returncode, "wall": round(time.time() - t0)}
     try:
         t = metrics.tiers(src, out, reference=None)
         rj = t["detail"].get("required_joins") or {}

@@ -30,9 +30,9 @@
  "review-screen-scored": {
   "created": "2026-10-16",
   "fail": 0,
-  "last_used": null,
-  "ok": 0,
-  "uses": 0
+  "last_used": "2026-10-16",
+  "ok": 1,
+  "uses": 1
  },
  "run-hidden-test": {
   "created": "2026-10-08",

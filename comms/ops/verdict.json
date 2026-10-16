@@ -1,1 +1,1 @@
-{"cycle": "20261015-214944-c1", "action": "continue", "retry_step": "", "reason": "lead:PLAN cut at 61/60 after ~30 calls of in-step log analysis, but STATUS, methods and beads landed and builder, referee and REVIEW all followed it; only the plan handoff is missing", "human": ""}
+{"cycle": "20261016-011333-c1", "action": "continue", "retry_step": "", "reason": "lead:PLAN cut at 61/60 by in-step raw-row analysis, but plan, beads and handoff landed and all later steps followed it; repeat filed as pcb-1cua for the lead", "human": ""}
