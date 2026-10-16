@@ -660,3 +660,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | | logbook | | | | | | 71b052f2 | run history and failures updated |
 
 job-wait e9-v31-screen-20261015-235817 45
+near-cap lead:PLAN 61
