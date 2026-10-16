@@ -45,6 +45,8 @@ Checked 2026-10-09 (PLAN c232139):
 Checked 2026-10-09 (REVIEW c193814):
 - Bash refuses a `for b in ...; do ... $b` loop ("simple_expansion") and a `cd <subdir> && jq ...` chain (needs
   approval). To read several JSON files: one jq call with absolute paths and `input_filename` in the output.
+- Also refused (PLAN c20261015-180457): `> "$TMPDIR/x"` redirects. Works: `bd show A B C --json | python3 -c '...'`
+  (single-quoted program, no $ inside), several ids in one bd show call.
   The per-board DRC of a builder placement run is runs/builder/<run>/<board>/drc.json (violations[].type,
   .items[].description).
 
