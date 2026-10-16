@@ -1,6 +1,6 @@
 title: Let the hidden test's status show each side's clean-board count
 author: referee
-status: open
+status: accepted
 
 In short: the hidden test that decides whether the better router (v25) replaces the champion (v21) started today
 at 18:26 and should finish in about 3 hours. The promotion rule in program.md needs two facts from it: no more
@@ -80,3 +80,4 @@ verify:
 - bare `tools/holdout --status` (the list) is unchanged.
 
 rollback: remove the added block and restore line 192.
+decision: accepted by the human on 2026-10-16
