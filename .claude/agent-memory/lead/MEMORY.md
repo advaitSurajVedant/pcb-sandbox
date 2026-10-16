@@ -2,7 +2,7 @@
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
 - [REVIEW: a rule's number must be readable for that run kind (hidden counts = human-only)](review_check_rule_number_visible_for_run_kind.md) — launch, human reads
 - [PLAN: builder OFF control unclean where Referee is clean → check argv vs registered command](plan_fast_loop_must_run_registered_command.md) — v29 lacked v25 switches
-- [REVIEW: submit by intent when the stage kept nothing on the "lost" boards; check best case vs bar](review_submit_by_intent_when_stage_kept_nothing.md) — +1 small never gains
+- [REVIEW: submit by intent when the stage kept nothing on the "lost" boards; check best case vs bar](review_submit_by_intent_when_stage_kept_nothing.md) — +1 small never gains; fallback.before = upstream
 - [PLAN: hidden-only release edits eval/ tree → launch suite jobs first; post-release runs must label e9](plan_hidden_only_release_edits_eval_tree_label.md) — fix promo rule
 - [REVIEW: cell-swap note = `git show <HEAD>:methods.md`; bound a field deviation, don't redo](review_cell_swap_note_points_to_git_show.md) — ledger 420 KB
 - [PLAN: after blind side changes failed, block step 1 = owner test on stored routes](plan_owner_test_after_blind_side_changes.md) — A* w/ and w/o tracks; bd dep orders router after; place run 19 min

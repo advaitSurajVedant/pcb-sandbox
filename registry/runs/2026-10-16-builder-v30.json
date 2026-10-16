@@ -1,0 +1,19 @@
+{
+ "run_id": "2026-10-16-builder-v30",
+ "role": "builder",
+ "task": "pcb-8ynd",
+ "hypothesis": "the grid fallback's paths are dropped by cleanup because of 3 model gaps (via clearance at start cells, mask graphics, PCB_TARGET crash); closing them under --grid-legal turns v29's FREE open connections into kept, legal copper",
+ "commit": "3ee7c34a",
+ "config": {"candidate": "fr-keepout@v30", "command": "router/candidates/fr-keepout.json", "switch": "--grid-legal"},
+ "dataset": "runs/builder/pcb-ykr5/step1/cases (4 targets + 8 clean-set boards)",
+ "seeds": [0],
+ "budget": {"wall_s": 300, "gpu_h": 0},
+ "used": {"wall_s": 1800, "gpu_h": 0},
+ "outputs": ["runs/builder/fr-keepout-v29/fixed/owner/", "runs/builder/fr-keepout-v29/fixed/v30t.jsonl", "runs/builder/fr-keepout-v29/fixed/v30c.jsonl", "runs/builder/fr-keepout-v29/fixed/v30c2.jsonl", "runs/builder/fr-keepout-v29/fixed/v30base.jsonl"],
+ "informational_metrics": {
+  "owner_groups_v29_on": {"FREE": 5, "PINS": 2, "WIRES": 1},
+  "targets_clean": "flypi 2/2, ThinkerShield 1/2, hm-mod-rpi-rtc 1/2, mppt 0/2 (open 1 both)",
+  "clean_set": "RPi_shield 2/2, Control_20Board 2/2, tiny-8088 2/2, bypass 2/2, AmpOne 2/2, cat-trainer 3/6, deskbot 2/4, wavegen 1/2; v29 command alone in the same load: deskbot 0/2, cat 1/2, wavegen 2/2"
+ },
+ "status": "done"
+}

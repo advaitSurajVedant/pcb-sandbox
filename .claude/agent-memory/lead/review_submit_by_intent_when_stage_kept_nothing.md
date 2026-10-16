@@ -15,4 +15,8 @@ the Referee's screen catches any real loss anyway.
 **How to apply:** read kept/before/after per row before ruling; order a cases-vs-suite check as the builder's
 next first item. Also check a candidate's best case against program.md's bar before ordering it: v29 aimed at
 +1 small board, which by itself can never be a gain (+2 clean or +1 large), so its screen costs measuring share.
+2nd use (REVIEW c20261015-180457, v30 wavegen open on 1 of 2 routes): the row's fallback.before[1] (Freerouting's
+open count before the new stage) was 2 vs 1 in every other route, cleanup deleted 0, so the loss sat upstream of the
+switch. Rows sit in runs/builder/<line>-vN/fixed/*.jsonl, field ripup_lines (JSON strings); my reader:
+runs/lead/wavegen_stage.py <board>. Bash refuses inline python with `{'` or a for loop: write a script file first.
 Related: [[review-compare-counts-from-same-stage-field]], [[plan-screen-gain-confirm-without-champion-reruns]].

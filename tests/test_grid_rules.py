@@ -72,8 +72,8 @@ def test_v23_command_is_v22_plus_grid_rules_and_pin_untouched():
     cand = json.loads((ROOT / "router/candidates/fr-keepout.json").read_text())
     # v24 (pcb-rk3p) replaced v23's registration: the pin's command + --grid-net-width, not v23's flags
     # v25 (pcb-qckl) adds --reroute-net-width after it
-    assert cand["version"] == 25
-    assert cand["command"][-2:] == ["--grid-net-width", "--reroute-net-width"]
+    assert cand["version"] >= 25
+    assert {"--grid-net-width", "--reroute-net-width"} <= set(cand["command"])
     assert "--grid-rules" not in cand["command"]
     out = subprocess.run(["git", "diff", "--stat", "--", "router/search", "eval"], cwd=ROOT, capture_output=True, text=True).stdout
     assert out.strip() == ""
