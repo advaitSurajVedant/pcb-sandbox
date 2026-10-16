@@ -38,9 +38,9 @@
 - Since R8 the fine-pitch gap covers the part's pads only: tracks between fine-pitch pins must keep the board's gap from each other (KiCad 9 can't test "inside the courtyard"). A router that fans out at the pin gap there gets errors; the builder's fast loop should watch for it on fine-pitch boards.
 - Older risks (track widths, g1's hash files, joint-search-v3's router copy, load): archived word for word; most no longer matter once the scorer is frozen.
 
-## Next (REVIEW c20261015-205937; the PLAN rewrites it)
-- Builder pcb-xm8p (P1, ready): router line, new window step 1: owner test of the 10 mid boards (4-35 open) on v25's stored routes, no routing; its word names fr-keepout-v31's one change. The next placement block (2 steps) is due by the 4th builder step from now.
-- Referee: pcb-u99l job 2 (joint-search-v3, running since 21:18) -> its word with the screen tool against placement-v4; then pcb-3pzo screens v30 (one dev-v2 run against v25; no longer waits on the hidden run).
+## Next (PLAN c20261015-212514)
+- Builder pcb-xm8p (P1, ready): router line, new window step 1: owner test of the 10 mid boards (4-35 open) on v25's stored routes, no routing; its word names fr-keepout-v31's one change. The next placement block (2 steps) is due by the 4th builder step from now (this step is the 1st); its spec waits for joint-search-v3's word.
+- Referee (pcb-u99l in progress, then pcb-3pzo): when joint-search-v3's screen job (started 21:18) has ended, launch v30's dev-v2 screen first (plan ready, dry run clean), then write joint-search-v3's word against placement-v4. v30's word is pcb-3pzo's 2nd step. If the job still runs, nothing is launched.
 - Promotion of v25 (fixed rule): tools/holdout said yes; v25 is promoted only if its hidden clean count >= v21's, read by you (below). Then the Referee sets the champion and runs the champion's noise check. Until then v21 stays; the hidden-test task is set aside (deferred) with that order in it.
 - Deferred: pcb-981x (until your counts), pcb-73y, pcb-dp5, pcb-qnx, pcb-h325, pcb-eun4.
 - [human] A reminder, one action for you: the tool-call counter you approved at 05:15 is still not installed; the agents can't add it (the hook folder and settings file are yours), and its request in pcb inbox holds the two pieces ready to copy. If you leave it, nothing breaks; the scorer agent's steps may keep running past their limit. No answer needed.
