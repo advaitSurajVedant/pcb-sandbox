@@ -160,3 +160,8 @@ STEP 10-16 00:25 (c20261016-000437-c1): v31 job running (poll only). pcb-w7nj pr
 (gate also waits on the busy job's exit_code), verdict tool scoreboard/tools/e9_dev_gain.py (3 vs 3, A/A control 35/35
 no). gpu-run dev rows land in runs/wt/<worktree>/runs/eval/... while running, copied to runs/eval/ at the end.
 LESSON: jq --slurpfile refused and a refused part kills the whole Bash line → tiny checker scripts under runs/referee/.
+STEP 10-16 01:35 (c20261016-011333-c1): v31 SCREEN FAIL (41 clean, +7, lost wavegen → G fails; pcb-gfqc closed). v30
+confirm job e9-v30-confirm-20261016-013204 launched (ends ~04:05). v34 screen prepared (runs/referee/pcb-p9r8/
+make_plan.py plan|gate; cfgs _v25 and _v30 with best_mean_T2 null until v30's 3-run mean is published). NEXT = handoff
+2026-10-16-v31-word-v30-confirm-launched.md. Dev rows: results.jsonl at runs/eval/<run>/dev-v2-rs/ (tiers.T2_legal_completion,
+tiers.detail.required); s0/ holds boards only.

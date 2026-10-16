@@ -13,3 +13,11 @@ negative after 1 step (cheap only because the spec had a precheck).
 **How to apply:** at PLAN, one jq over the base version's Referee results.jsonl for the lever's field (time:
 `candidate_info.reroute.remaining_s`, `candidate_info.total_s`) on the target boards before writing the spec; keep
 a no-routing precheck as step 1 anyway. Related: [[plan-cluster-from-stored-routes-rescored]].
+
+2nd use (PLAN c20261016-011333), two stored-run checks that set the plan in minutes:
+- Two branch versions screened (v30, v31): set differences of their clean boards (v31 not v30 = 5, v30 not v31 = 4,
+  union 45) made the merge the next version. Read both raw results.jsonl when the 2nd job exits, before the word.
+- A "re-route / retry" lever: group the stored rows by `sha256.placed` across runs (place-v2 rows.jsonl). Under e9
+  the pin repeated the same open count on the same bytes in 4 runs, so only new placed bytes can move a count.
+  Script pattern: runs/lead/plan-011333/{cmp,place_spread}.py (the Bash filter blocks inline python with f-strings
+  and `$d` loops: write a file).

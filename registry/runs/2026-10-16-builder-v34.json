@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-16-builder-v34",
+ "role": "builder",
+ "task": "pcb-2gkm",
+ "hypothesis": "v30's --fr-ripup --grid-legal and v31's --mask-clearance --grid-rules fix different boards; together they keep the union",
+ "commit": "HEAD",
+ "config": {
+  "candidate": "fr-keepout@v34",
+  "command": "router/candidates/fr-keepout.json",
+  "switches": [
+   "--grid-net-width",
+   "--reroute-net-width",
+   "--mask-clearance",
+   "--grid-rules",
+   "--fr-ripup",
+   "--grid-legal"
+  ]
+ },
+ "dataset": "runs/builder/pcb-ykr5/step1/cases (11 boards)",
+ "seeds": [
+  0
+ ],
+ "budget": {
+  "wall_s": 300,
+  "gpu_h": 0
+ },
+ "used": {
+  "wall_s": 1700,
+  "gpu_h": 0
+ },
+ "outputs": [
+  "runs/builder/fr-keepout-v34/table.json"
+ ],
+ "informational_metrics": {
+  "clean_routes": "21 of 22",
+  "only_unclean": "hm-mod-rpi-rtc route 1, 1 open"
+ },
+ "status": "done"
+}

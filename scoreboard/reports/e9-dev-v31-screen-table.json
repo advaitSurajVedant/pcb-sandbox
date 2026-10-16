@@ -1,0 +1,186 @@
+{
+ "suite": "dev-v2-rs",
+ "tool": "scoreboard/tools/e9_tables.py",
+ "runs": [
+  {
+   "run": "fr-keepout@v31-e9-r1",
+   "dir": "runs/eval/fr-keepout@v31-e9-r1/dev-v2-rs",
+   "kind": "dev",
+   "rows_sha256": "0e6ef756e31244921cc81809b1c28097d686cb54b4493e3c47ff480230db23ce",
+   "tree": "147094a556c5f9c14895154bba4ed71008e4a6f5",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 56,
+    "bands": {
+     "small": {
+      "n": 26,
+      "clean": 25,
+      "mean_T2": 0.998252
+     },
+     "medium": {
+      "n": 13,
+      "clean": 10,
+      "mean_T2": 0.997131
+     },
+     "large": {
+      "n": 17,
+      "clean": 6,
+      "mean_T2": 0.930863
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 41,
+    "mean_T2": 0.977534,
+    "mean_T2_uncensored": 0.977534,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 30,
+    "T3_unmeasured": [],
+    "T3_all": 3491,
+    "cap_flagged": [],
+    "layout_clean": {
+     "n": 41,
+     "side_by_side": 0.04439,
+     "wasted_mm2": 22.119894,
+     "via_spots": 12.04878,
+     "area_per_join_mm2": 10.66701
+    }
+   }
+  },
+  {
+   "run": "fr-keepout@v25-e9-r1",
+   "dir": "runs/eval/fr-keepout@v25-e9-r1/dev-v2-rs",
+   "kind": "dev",
+   "rows_sha256": "46cd73480d915224aad171e15604461e696d97f73b2472fcd50054609821fdf8",
+   "tree": "147094a556c5f9c14895154bba4ed71008e4a6f5",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 56,
+    "bands": {
+     "small": {
+      "n": 26,
+      "clean": 23,
+      "mean_T2": 0.983697
+     },
+     "medium": {
+      "n": 13,
+      "clean": 8,
+      "mean_T2": 0.967779
+     },
+     "large": {
+      "n": 17,
+      "clean": 6,
+      "mean_T2": 0.91022
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 37,
+    "mean_T2": 0.957696,
+    "mean_T2_uncensored": 0.957696,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 65,
+    "T3_unmeasured": [],
+    "T3_all": 3526,
+    "cap_flagged": [],
+    "layout_clean": {
+     "n": 37,
+     "side_by_side": 0.043871,
+     "wasted_mm2": 19.715055,
+     "via_spots": 10.567568,
+     "area_per_join_mm2": 10.453323
+    }
+   }
+  },
+  {
+   "run": "fr-keepout@v25-e9-r2",
+   "dir": "runs/eval/fr-keepout@v25-e9-r2/dev-v2-rs",
+   "kind": "dev",
+   "rows_sha256": "30f099b37f754f43d8b841a7c95f46d30843a859afb950fbb43a31603fdc77e8",
+   "tree": "147094a556c5f9c14895154bba4ed71008e4a6f5",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 56,
+    "bands": {
+     "small": {
+      "n": 26,
+      "clean": 22,
+      "mean_T2": 0.983697
+     },
+     "medium": {
+      "n": 13,
+      "clean": 8,
+      "mean_T2": 0.958874
+     },
+     "large": {
+      "n": 17,
+      "clean": 6,
+      "mean_T2": 0.908339
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 36,
+    "mean_T2": 0.955058,
+    "mean_T2_uncensored": 0.955058,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 81,
+    "T3_unmeasured": [],
+    "T3_all": 3542,
+    "cap_flagged": [],
+    "layout_clean": {
+     "n": 36,
+     "side_by_side": 0.045116,
+     "wasted_mm2": 20.332801,
+     "via_spots": 10.916667,
+     "area_per_join_mm2": 10.483843
+    }
+   }
+  },
+  {
+   "run": "fr-keepout@v25-e9-r3",
+   "dir": "runs/eval/fr-keepout@v25-e9-r3/dev-v2-rs",
+   "kind": "dev",
+   "rows_sha256": "cffd52129cb4d8a5d62aa5325145fe9ffdc48ad0c6f24a0ef6576060e6093b17",
+   "tree": "147094a556c5f9c14895154bba4ed71008e4a6f5",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 56,
+    "bands": {
+     "small": {
+      "n": 26,
+      "clean": 21,
+      "mean_T2": 0.981946
+     },
+     "medium": {
+      "n": 13,
+      "clean": 8,
+      "mean_T2": 0.970972
+     },
+     "large": {
+      "n": 17,
+      "clean": 6,
+      "mean_T2": 0.90877
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 35,
+    "mean_T2": 0.957184,
+    "mean_T2_uncensored": 0.957184,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 76,
+    "T3_unmeasured": [],
+    "T3_all": 3537,
+    "cap_flagged": [],
+    "layout_clean": {
+     "n": 35,
+     "side_by_side": 0.046239,
+     "wasted_mm2": 20.263185,
+     "via_spots": 11.028571,
+     "area_per_join_mm2": 10.539594
+    }
+   }
+  }
+ ]
+}
