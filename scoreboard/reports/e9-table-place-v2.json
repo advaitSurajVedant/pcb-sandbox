@@ -1,0 +1,166 @@
+{
+ "suite": "place-v2-rs",
+ "tool": "scoreboard/tools/e9_tables.py",
+ "runs": [
+  {
+   "run": "grid-place-v2-rs-e9-r1",
+   "dir": "runs/eval/grid-place-v2-rs-e9-r1/place-v2-rs",
+   "kind": "place",
+   "rows_sha256": "482c16f7adb368b8731e2862fe41c2f7d124c565aab002532a1882e5de4a747e",
+   "tree": "56de720",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 35,
+    "bands": {
+     "small": {
+      "n": 12,
+      "clean": 1,
+      "mean_T2": 0.529863
+     },
+     "medium": {
+      "n": 18,
+      "clean": 1,
+      "mean_T2": 0.680541
+     },
+     "large": {
+      "n": 5,
+      "clean": 0,
+      "mean_T2": 0.422559
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 2,
+    "mean_T2": 0.592025,
+    "mean_T2_uncensored": 0.592025,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 145,
+    "T3_unmeasured": [
+     "DasBlinkinput_Das_Blinkinput",
+     "ESP07-Breakout_ESP07-Breakout",
+     "LED_port-status_LED_port-status",
+     "LiPoSensor_lipo_sensor",
+     "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+     "NRC2016_z80",
+     "WeatherSpot_Weather_station_unit",
+     "clock_cb2",
+     "filament_extruder_extruder",
+     "phone_rtty_interface_phone_rtty_rev_b"
+    ],
+    "T3_all": 145,
+    "cap_flagged": [],
+    "P0_fails": [
+     "DasBlinkinput_Das_Blinkinput",
+     "ESP07-Breakout_ESP07-Breakout",
+     "LED_port-status_LED_port-status",
+     "LiPoSensor_lipo_sensor",
+     "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+     "NRC2016_z80",
+     "WeatherSpot_Weather_station_unit",
+     "clock_cb2",
+     "filament_extruder_extruder",
+     "phone_rtty_interface_phone_rtty_rev_b"
+    ],
+    "layout_clean": {
+     "n": 2,
+     "side_by_side": 0.255092,
+     "wasted_mm2": 52.489165,
+     "via_spots": 10.5,
+     "area_per_join_mm2": 17.75674
+    }
+   }
+  },
+  {
+   "run": "placement-v4-place-v2-rs-e9-r1",
+   "dir": "runs/eval/placement-v4-place-v2-rs-e9-r1/place-v2-rs",
+   "kind": "place",
+   "rows_sha256": "753ecaf5e05c7951ac24581852a6374b6d646c4bd935dde16381c86518f9e9ff",
+   "tree": "7b1df7f2",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 35,
+    "bands": {
+     "small": {
+      "n": 12,
+      "clean": 9,
+      "mean_T2": 0.970733
+     },
+     "medium": {
+      "n": 18,
+      "clean": 3,
+      "mean_T2": 0.935195
+     },
+     "large": {
+      "n": 5,
+      "clean": 1,
+      "mean_T2": 0.736865
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 13,
+    "mean_T2": 0.919047,
+    "mean_T2_uncensored": 0.919047,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 126,
+    "T3_unmeasured": [],
+    "T3_all": 126,
+    "cap_flagged": [],
+    "P0_fails": [],
+    "layout_clean": {
+     "n": 13,
+     "side_by_side": 0.056239,
+     "wasted_mm2": 16.180845,
+     "via_spots": 6.461538,
+     "area_per_join_mm2": 8.445137
+    }
+   }
+  },
+  {
+   "run": "joint-search-v2-place-v2-rs-e9-r1",
+   "dir": "runs/eval/joint-search-v2-place-v2-rs-e9-r1/place-v2-rs",
+   "kind": "place",
+   "rows_sha256": "9105e477ad2e292047e952ce01a96285e9b4bd614b595d86ee5183f571c9a2af",
+   "tree": "48deb73c",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 35,
+    "bands": {
+     "small": {
+      "n": 12,
+      "clean": 9,
+      "mean_T2": 0.971712
+     },
+     "medium": {
+      "n": 18,
+      "clean": 3,
+      "mean_T2": 0.93426
+     },
+     "large": {
+      "n": 5,
+      "clean": 1,
+      "mean_T2": 0.750591
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 13,
+    "mean_T2": 0.920863,
+    "mean_T2_uncensored": 0.920863,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 91,
+    "T3_unmeasured": [],
+    "T3_all": 91,
+    "cap_flagged": [],
+    "P0_fails": [],
+    "layout_clean": {
+     "n": 13,
+     "side_by_side": 0.05624,
+     "wasted_mm2": 15.779555,
+     "via_spots": 6.615385,
+     "area_per_join_mm2": 8.440185
+    }
+   }
+  }
+ ]
+}

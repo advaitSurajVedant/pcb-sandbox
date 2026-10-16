@@ -139,6 +139,12 @@ STEP 4b LAUNCH 10-15 (c20261015-144836, ~30 calls): run 2 exit 0; run 3 (joint-s
 commit 48deb73c (guard ok). Best word tool scoreboard/tools/e9_place_best.py (paired layout over boards clean in BOTH;
 direction: side_by_side up, the other 3 down; default placement-v4). pcb-u99l plan runs/referee/pcb-u99l/screen.json.
 NEXT = handoff 2026-10-15-pcb-mrxc-place-run3-launch.md "Next". joint-search-v2 run ~1 h (35 boards, 275 s stop, 4 jobs).
+STEP 4c 10-15 (c20261015-165408, ~50 calls): PLACE TABLE + BEST PUBLISHED (e9-table-place-v2, e9-place-v2-best): grid 2,
+placement-v4 13 = joint-search-v2 13 (same boards) -> best placement-v4 (rule 3; js-v2 worse on via spots). pcb-mrxc
+CLOSED. pcb-u99l job 1 e9-u99l-pv6-20261015-171330 (commit 126ebb4d). h3 part 1 in eval/ (+ PROTOCOL §10 paragraph);
+e9_tree_rule H3 list (4 paths, form "e9+h3"). LESSONS: a test whose cwd is eval/tests breaks `python -m eval.*`
+subprocess tests -> run pytest from the root with paths; moving a live pin also breaks OLD guards' tests that compare
+their frozen content to live pins (test_e8_tree_rule) -> run all scoreboard/tests after any pin edit.
 NEXT (was): the lead's ruling on the 74Logic draw, then 2b-ii (DETAIL_KEYS cap_rerun/cap_unknown + test_w1_cases, tests for
 type_cap + add-only rerun + complete_capped, pins, name request).
 OLD NEXT (done): pcb-h325 step 1 (required connections for 91 boards from runs/fixtures/<id>/raw.kicad_pcb + before/after
