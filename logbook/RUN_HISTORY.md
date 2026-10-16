@@ -658,3 +658,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-14 00:46 | lead:REVIEW | ok | 8 | 14/10.0k (224.4k) | 5 | 0 | fb8c748f | I've reviewed the cycle. Nothing was scored and nothing changed. The scorer change (a tra… |
 | | logbook | | | | | | fa4473f4 | run history and failures updated |
 
+near-cap lead:REVIEW 66
