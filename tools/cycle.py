@@ -274,8 +274,8 @@ def live_job():
 
 
 def nothing_ready():
-    """True when bd lists no ready builder or referee task (claimed in_progress beads don't count).
-    Any bd failure counts as work ready, so the cycle runs."""
+    """True when bd lists no ready builder or referee task and no builder task in_progress (referee in_progress
+    beads don't count). Any bd failure counts as work ready, so the cycle runs."""
     for role in ("builder", "referee"):
         try:
             p = subprocess.run(["bd", "ready", "-l", f"role:{role}", "--json"], cwd=ROOT, capture_output=True,
@@ -284,6 +284,8 @@ def nothing_ready():
                 return False
         except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError):
             return False
+    if in_progress_beads("builder"):
+        return False
     return True
 
 
