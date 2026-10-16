@@ -1,0 +1,35 @@
+{
+ "run_id": "2026-10-16-builder-js4",
+ "role": "builder",
+ "task": "pcb-9tv1",
+ "hypothesis": "the search's 'complete' test used the old value, so it stopped on boards e9 counts open; with a value over the required joins and variants spread3/spread0/icm4 it finds clean placements on near boards",
+ "commit": "HEAD",
+ "config": {
+  "candidate": "joint-search@v4",
+  "command": "router/candidates/joint-search.json",
+  "switches": [
+   "--v4"
+  ]
+ },
+ "dataset": "place-v2-rs: 6 near boards x 2 runs, 5 clean-in-placement-v4 controls x 2 runs",
+ "seeds": [
+  0
+ ],
+ "budget": {
+  "wall_s": 300,
+  "gpu_h": 0
+ },
+ "used": {
+  "wall_s": 5000,
+  "gpu_h": 0
+ },
+ "outputs": [
+  "runs/builder/joint-search-v4/table_step2.md"
+ ],
+ "informational_metrics": {
+  "targets_clean_both_runs": "3 of 6 (bee-light, fan_controller, ThinkerShield)",
+  "iCE40-IO": "clean run 1, open 2 run 2 (12 routers at once: no time for spread0)",
+  "controls": "5 of 5 clean, v4 bytes kept, both runs"
+ },
+ "status": "done"
+}

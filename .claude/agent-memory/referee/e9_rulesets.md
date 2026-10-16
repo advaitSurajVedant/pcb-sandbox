@@ -169,3 +169,7 @@ STEP 10-16 04:24 (c20261016-041406-c1, ~25 calls): pcb-w7nj CLOSED v30 line_gain
 exactly 2 boards; mean of 3 .961033 = v30's bar, filled into pcb-p9r8 screen_cfg_v30.json). v29 -> evaluated.txt with its
 REGISTRATION commit (git log -S id -- registry/pending.txt) + reports/fr-keepout-v29-superseded.md. v34 screen job
 e9-v34-screen-20261016-042338 (ends ~05:45). NEXT = handoff 2026-10-16-v30-verdict-v34-launch.md.
+STEP 10-16 06:16 (c20261016-053629-c1, ~30 calls): v34 SCREEN PASS vs v30 (44 vs 37, +7, lost 0, +.019375); confirm job
+e9-v34-confirm-20261016-060843 (ends ~08:50; gain_cfg.json written before launch; make_confirm.py = w7nj's copy).
+pcb-0frl (joint-search@v4, f51787f3) plan prepared, not launched. NEXT = handoff 2026-10-16-v34-screen-pass-confirm-launch.md.
+LESSON: a screen "gained" count mixes boards the best NEVER made clean with its flip boards; split them in the In short.
