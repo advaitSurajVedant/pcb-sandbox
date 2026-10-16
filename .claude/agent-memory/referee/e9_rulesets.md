@@ -156,3 +156,7 @@ STEP 10-15 23:59 (c20261015-233055-c1): pcb-3pzo v30 SCREEN PASS (40 vs 35 every
 scoreboard/tools/e9_dev_screen.py CFG (control cfg runs/referee/pcb-3pzo/control_cfg.json reproduces v25 r1 37/35). v31 job
 e9-v31-screen-20261015-235817 launched with outside load ~9 (unpinned work drifts onto job CPUs; record keeps load_start).
 NEXT = handoff 2026-10-15-pcb-3pzo-v30-word-v31-launch.md. LESSON: python -c refused; jq for JSON peeks.
+STEP 10-16 00:25 (c20261016-000437-c1): v31 job running (poll only). pcb-w7nj prepared: make_confirm.py plan/gate
+(gate also waits on the busy job's exit_code), verdict tool scoreboard/tools/e9_dev_gain.py (3 vs 3, A/A control 35/35
+no). gpu-run dev rows land in runs/wt/<worktree>/runs/eval/... while running, copied to runs/eval/ at the end.
+LESSON: jq --slurpfile refused and a refused part kills the whole Bash line → tiny checker scripts under runs/referee/.
