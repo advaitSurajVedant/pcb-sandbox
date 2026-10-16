@@ -13,6 +13,13 @@
   "ok": 3,
   "uses": 3
  },
+ "plan-window-step": {
+  "created": null,
+  "fail": 0,
+  "last_used": "2026-10-16",
+  "ok": 1,
+  "uses": 1
+ },
  "publish-noise-floor-and-bar": {
   "created": "2026-10-10",
   "fail": 0,
