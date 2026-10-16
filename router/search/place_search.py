@@ -123,12 +123,30 @@ def p0_ok(inp: Path, placed: Path, fixed: Path) -> bool:
         return False
 
 
+def required_value(inp: Path):
+    """v4: value_fn over the designer's required joins (e9): (shorts, required joins open, counted errors) of the
+    legal copper. None if the input has no required list (then the v2 value is used)."""
+    from eval import connectivity
+    req = connectivity.required_of(inp)
+    if req is None:
+        return None
+
+    def fn(routed: Path, placed: Path, deadline: float):
+        from router.search import loop
+        wd = Path(routed).parent / "val4"
+        wd.mkdir(exist_ok=True)
+        v = loop.value(Path(routed), Path(placed), wd, deadline)
+        sc = connectivity.score(req, connectivity.clusters(Path(v["legal_path"])))
+        return (v["shorts"], sc["required_suite_nets"] - sc["made"], v["errors"])
+    return fn
+
+
 def _complete(v) -> bool:
     return v is not None and tuple(v) == (0, 0, 0)
 
 
 def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn=None, place_fn=None,
-           pair: bool = True, p0_fn=None, copper_contact: bool = False) -> dict:
+           pair: bool = True, p0_fn=None, copper_contact: bool = False, v4: bool = False) -> dict:
     """State 0 and trial icm4: placed first, then (pair) routed at the same time, each killed at the time left.
     State 0 complete -> state 0 is returned and nothing else starts. Else the better value wins, a tie returns state 0,
     a killed or failed routing has no value. If neither is complete and time is left, spread0 and spread3 follow one
@@ -142,6 +160,9 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
     end = t0 + budget_s - MARGIN_S
     place = place_fn or place_with
     p0 = p0_fn or (lambda p: p0_ok(inp, p, fixed))
+    if v4:   # joint-search-v4: value over the required joins; variants best first (spread3, spread0, icm4)
+        value_fn = value_fn or required_value(inp)
+    settings = [("spread3", 3.0, ()), ("spread0", 0.0, ()), ICM4] if v4 else SETTINGS
     cc = ("--copper-contact",) if copper_contact else ()   # v3: the placer switch, on every state's command
 
     def limit() -> float:   # kill limit of a placer call: min(300, seconds left until end), at least 1 s
@@ -149,7 +170,7 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
 
     def rel() -> float:
         return round(time.monotonic() - t0, 1)
-    log = {"router": "joint-search", "version": 3 if copper_contact else 2, "mode": "place", "pair": bool(pair),
+    log = {"router": "joint-search", "version": 4 if v4 else (3 if copper_contact else 2), "mode": "place", "pair": bool(pair),
            "copper_contact": bool(copper_contact), "budget_s": budget_s, "trials": []}
     s0 = wd / "s0" / "placed.kicad_pcb"
     s0.parent.mkdir()
@@ -176,6 +197,9 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
         if not place(inp, fixed, p, sp, d / "placer.log", limit(), (*extra, *cc)):
             e["status"] = "placer failed"
             return False
+        for ext in (".kicad_dru", ".kicad_pro"):   # v4: the input's rules go with the placement (P0 and the router)
+            if inp.with_suffix(ext).exists() and not p.with_suffix(ext).exists():
+                shutil.copyfile(inp.with_suffix(ext), p.with_suffix(ext))
         h = sha(p)
         e["sha256"] = h
         if h in seen:
@@ -211,7 +235,7 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
             best_name, best_val = name, val
             _copy(byname[name], out)
 
-    rest = list(SETTINGS)
+    rest = list(settings)
     first = [STATE0[0]]
     if pair:
         n, sp, ex = rest.pop(0)
@@ -267,8 +291,10 @@ def main(argv=None) -> int:
     ap.add_argument("--copper-contact", action="store_true",
                     help="v3: every state's placer command carries --copper-contact (default off = v2)")
     ap.add_argument("--pair", type=int, default=1, help="1: state 0 and icm4 routed at the same time; 0: one by one")
+    ap.add_argument("--v4", action="store_true", help="v4: value over required joins; variants spread3, spread0, icm4")
     a = ap.parse_args(argv)
-    log = search(a.input, a.fixed, a.out, a.budget_s, a.work, pair=bool(a.pair), copper_contact=a.copper_contact)
+    log = search(a.input, a.fixed, a.out, a.budget_s, a.work, pair=bool(a.pair), copper_contact=a.copper_contact,
+                 v4=a.v4)
     print(json.dumps(log))
     return 0
 

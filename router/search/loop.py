@@ -65,6 +65,7 @@ def value(path: Path, inp: Path, work: Path, deadline: float) -> dict:
                 z[:] = [c for c in z if sexpr.head(c) not in geom.FILL_KINDS]
         deleted += len(bad_cu)
         p = metrics._write(legal, work / f"v{rounds}.kicad_pcb")
+        cur = p
         for ext in (".kicad_pro", ".kicad_dru"):
             if inp.with_suffix(ext).exists():
                 shutil.copyfile(inp.with_suffix(ext), p.with_suffix(ext))
@@ -74,7 +75,7 @@ def value(path: Path, inp: Path, work: Path, deadline: float) -> dict:
     else:
         u = metrics.unconnected(legal, inp, work, "val")["unconnected"]
     return {"v": (shorts, u, first), "shorts": shorts, "unconnected": u, "errors": first, "deleted": deleted,
-            "rounds": rounds, "report": r["report"], "tree": tree, "s": round(time.monotonic() - t0, 1)}
+            "rounds": rounds, "report": r["report"], "tree": tree, "legal_path": str(cur), "s": round(time.monotonic() - t0, 1)}
 
 
 def rip_sets_per_item(val: dict, k: int) -> list[list[str]]:
