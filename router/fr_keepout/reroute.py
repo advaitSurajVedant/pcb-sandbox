@@ -19,6 +19,9 @@ MIN_S = 60.0       # skip the pass when less budget than this remains
 RESERVE_S = 60.0   # kept for import-ses + legalize + clear_starved after Freerouting
 MAX_ROUNDS = 3
 PROTECT = True  # existing wires become (type protect): Freerouting may only add routes
+EARLY_AT_S = 0.0   # v32 (pcb-vfti): `--reroute-early`: >0 = elapsed second (of the route) by which the stage ends when over EARLY_OPEN open
+EARLY_OPEN = 8
+EARLY_T0 = None    # monotonic start of the route, set by __main__
 MAX_FR_S = 120.0   # cap on the second Freerouting run
 NET_WIDTH = False  # v25 (pcb-qckl): `--reroute-net-width` widens the second pass's wires to their class width
 KEEPOUT_SCALE = 1.0 #  starved-pad keepout half-size = scale * the radius used to delete copper there
@@ -67,6 +70,13 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
     out, work = Path(out), Path(work)
     best = _score(out, input_board, work)
     info["before"] = best
+    if EARLY_AT_S and EARLY_T0 is not None:
+        cap = EARLY_T0 + EARLY_AT_S - time.monotonic()
+        info["early"] = {"open": best[1], "cap_s": round(cap, 1), "fired": False}
+        if best[1] > EARLY_OPEN and MIN_S <= cap < remaining_s:
+            remaining_s = cap
+            info["remaining_s"] = round(remaining_s, 1)
+            info["early"]["fired"] = True
     tree = sexpr.parse_file(inp)
     minima = keepout.board_minima(Path(inp).with_suffix(".kicad_pro"))
     if clr_floor:  # v22: same raised clearance as the first pass

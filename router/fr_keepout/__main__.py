@@ -116,6 +116,7 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 # v18: bms-c1 v17: 0 spots, 3 s Freerouting job, 21 s spent, score unchanged
                 info["reroute"] = {"skipped": "no spots, little time"}
             elif REROUTE:
+                reroute.EARLY_T0 = t0
                 info["reroute"] = reroute.reroute(out, board, work / "input.kicad_pcb", inp, work, spots,
                                                   budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S, NO_FANOUT,
                                                   clr_floor=clr_floor)
@@ -128,6 +129,7 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 except Exception as e:  # the stitch pass is optional: never lose the routed board to it
                     info["stitch"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
             if FALLBACK and budget_s - (time.monotonic() - t0) >= fallback.MIN_S + FALLBACK_MARGIN_S:
+                info["fallback_start_s"] = round(time.monotonic() - t0, 1)
                 try:
                     info["fallback"] = fallback.fallback(out, work / "input.kicad_pcb", t0 + budget_s - FALLBACK_MARGIN_S)
                 except Exception as e:  # optional pass: never lose the routed board to it
@@ -190,6 +192,9 @@ if __name__ == "__main__":
     if "--reroute-net-width" in a:
         a.remove("--reroute-net-width")
         reroute.NET_WIDTH = True
+    if "--reroute-early" in a:  # v32 (pcb-vfti): reroute stage ends by 55% of the budget when over 8 are open
+        a.remove("--reroute-early")
+        reroute.EARLY_AT_S = 0.55 * float(a[2]) if len(a) > 2 else 165.0
     if "--repair" in a:
         a.remove("--repair")
         repair.ENABLED = True
