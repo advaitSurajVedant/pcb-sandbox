@@ -146,7 +146,7 @@ def _complete(v) -> bool:
 
 
 def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn=None, place_fn=None,
-           pair: bool = True, p0_fn=None, copper_contact: bool = False, v4: bool = False) -> dict:
+           pair: bool = True, p0_fn=None, copper_contact: bool = False, v4: bool = False, wide: bool = False) -> dict:
     """State 0 and trial icm4: placed first, then (pair) routed at the same time, each killed at the time left.
     State 0 complete -> state 0 is returned and nothing else starts. Else the better value wins, a tie returns state 0,
     a killed or failed routing has no value. If neither is complete and time is left, spread0 and spread3 follow one
@@ -238,14 +238,16 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
     rest = list(settings)
     first = [STATE0[0]]
     if pair:
-        n, sp, ex = rest.pop(0)
-        if make(n, sp, ex):
-            first.append(n)
+        take = len(rest) if wide else 1   # wide: every variant is placed now and routed with state 0 at the same time
+        for _ in range(take):
+            n, sp, ex = rest.pop(0)
+            if make(n, sp, ex):
+                first.append(n)
         results = {}
         if len(first) == 1:
             results[STATE0[0]] = go(STATE0[0])
         else:
-            with ThreadPoolExecutor(2) as pool:
+            with ThreadPoolExecutor(len(first)) as pool:
                 futs = {nm: pool.submit(go, nm) for nm in first}
                 results = {nm: f.result() for nm, f in futs.items()}
         for nm in first:
@@ -254,6 +256,8 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
         best_val = v0
         for nm in first[1:]:
             consider(nm, results[nm]["value"])
+        if wide:
+            rest = []
         # a tie returns state 0: consider() keeps a trial only if strictly better than the best so far
         if _complete(v0):
             rest = []
@@ -291,10 +295,11 @@ def main(argv=None) -> int:
     ap.add_argument("--copper-contact", action="store_true",
                     help="v3: every state's placer command carries --copper-contact (default off = v2)")
     ap.add_argument("--pair", type=int, default=1, help="1: state 0 and icm4 routed at the same time; 0: one by one")
+    ap.add_argument("--wide", action="store_true", help="v5: all variants routed at the same time as state 0 (default off)")
     ap.add_argument("--v4", action="store_true", help="v4: value over required joins; variants spread3, spread0, icm4")
     a = ap.parse_args(argv)
     log = search(a.input, a.fixed, a.out, a.budget_s, a.work, pair=bool(a.pair), copper_contact=a.copper_contact,
-                 v4=a.v4)
+                 v4=a.v4, wide=a.wide)
     print(json.dumps(log))
     return 0
 

@@ -27,7 +27,7 @@ verified_by: [c20261010-025421]
   call each: `diff -rq <old dir> <new dir> | rg -c "placed.kicad_pcb differ"` (drc.json always differs, so count the
   board file only); `jq -s` counts over p0, eval_p0 and pad_check jsonl; routing beside the job = `find <dirs> -name
   '*.ses' -o -name '*.dsn' -o -name 'candidate.log'` gives 0. Table rows: `rg "^(motor|74Logic)" <table>.tsv | cut -f1,4,7`.
-- [review-nothing-scored-5] (+27/-0) Ledger: Read comms/plans/methods.md limit 70, `rg -n '^### '` for the sections,
+- [review-nothing-scored-5] (+28/-0) Ledger: Read comms/plans/methods.md limit 70, `rg -n '^### '` for the sections,
   Edit substrings of the two rows (since gain, builder steps, next), one REVIEW note per line above the newest note.
   A builder step whose version is not registered is pending and adds 1 to builder steps. No History line,
   unless that step is the line's last before a gate: then one History line "gate due, not decided" that says
