@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: count a credited stage's attempts in stored rows; bg loop = newest mtime vs commit](review_check_credited_stage_ran_and_bg_loop_mtime.md) — v30 rip-up 0 of 224
 - [PLAN: pre-create a maybe-registered version's screen task; rule its confirm before the word](plan_conditional_screen_task_for_maybe_registered_version.md) — deps on build + live job
 - [REVIEW: confirm yes -> re-point the next window task's OFF side to all 3 runs + flipper rule](review_confirm_yes_repoint_next_window_task_off_side.md) — +1 step for a dead-run block
 - [PLAN: stay under ~40 turns; raw-row questions go into the next bead's PART 1](plan_turn_budget_raw_rows_go_to_beads.md) — playbook plan-window-step; no $(...) in Bash

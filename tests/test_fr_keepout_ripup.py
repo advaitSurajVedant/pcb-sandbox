@@ -41,3 +41,7 @@ def test_fr_ripup_flag_off_and_no_time_identical(tmp_path):
     assert out.read_text() == "x" and info["after"] == (0, 1, 0) and info["kept"] == 0
     from router.fr_keepout import reroute
     assert reroute.MIN_S == 60.0
+
+
+def test_fr_ripup_drc_flag_default_off():
+    assert repair.FR_RIPUP_DRC is False

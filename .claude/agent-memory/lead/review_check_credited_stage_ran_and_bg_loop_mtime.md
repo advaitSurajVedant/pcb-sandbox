@@ -1,0 +1,18 @@
+---
+name: review-check-credited-stage-ran-and-bg-loop-mtime
+description: REVIEW - before crediting a gain to a stage, count its attempts in the stored rows; a builder "fast loop running" claim = newest file mtime vs step commit
+metadata:
+  type: feedback
+---
+Before a ledger/STATUS line says which stage a gain came from, count that stage's attempts in the Referee's stored
+rows (one jq over runs/eval/<ver>-e9-r*/<suite>/results.jsonl, `.candidate_info.<stage>` grouped by tostring).
+On 2026-10-16 v30 was credited for "rip-up + grid fallback" for 3 cycles (and to the human); fr_ripup had
+attempts [] in all 224 rows: the gain was the fallback's alone. Correct STATUS, the [human] line and the best cell.
+
+A builder handoff that says "fast loop running in the background": `find <dir> -type f -printf '%T+ %p\n' | sort
+| tail` against the step's commit time. Same second = it died with the step (3rd time 2026-10-16). Append a
+bead note: rerun in foreground calls under 9 min, pinned to CPUs 0-7,16-23 while a Referee job runs.
+
+**Why:** a wrong attribution steers the next window step at the wrong stage; a dead loop costs a builder step.
+**How to apply:** every REVIEW that writes a version's description or reads an in-progress builder step.
+Related: [[review-read-batch-first-rows-per-side-results]], [[plan-long-wave-launch-side-work-and-runner-gap]].
