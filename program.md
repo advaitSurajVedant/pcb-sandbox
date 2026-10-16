@@ -96,7 +96,7 @@ features beyond the rules in this file.
 
 ## Plateau and pivot rules
 Simplified on 2026-10-14 (the clean-boards plan; the layout numbers came with the group-routing plan, 2026-10-15);
-this replaces the longer rules that were here.
+promotion changed on 2026-10-16 (the provisional-champion plan); this replaces the longer rules that were here.
 - One number decides: clean boards under the Goal contract. A version is a gain when, against its line's best on the
   same suite, it makes at least 2 more boards clean in every run (or 1 more large board), makes no board that was
   clean in every run unclean, adds no T0 or T1 failure, and its mean T2 falls by at most 0.005.
@@ -109,8 +109,13 @@ this replaces the longer rules that were here.
   runs with the scorer, informational: minutes, not hours) and submits a candidate only when it fixes at least one
   target board and breaks none. The Referee screens a candidate with one run of the whole suite, and runs it 3 times
   only to confirm a gain before a promotion.
-- Promotion: a confirmed gain, then the hidden test's "not worse" (no fewer clean boards than the champion, no more
-  T0 or T1 failures; at most 4 hidden-test runs a calendar month, one per decision; a no keeps the champion).
+- Promotion (provisional champions, 2026-10-16): a confirmed gain makes the version its line's champion at once,
+  marked provisional in scoreboard/champions.json (status "provisional", with the last champion the hidden test
+  confirmed beside it); the pin of the placement suites' inner router moves to a new router champion the same way.
+  Nothing waits for the hidden test. It checks the newest provisional champion against the last confirmed one at the
+  next run available (at most 4 hidden-test runs a calendar month, one per decision; one run covers the provisional
+  champions before it): "not worse" (no fewer clean boards, no more T0 or T1 failures) confirms it; a no rolls the line
+  back to the last confirmed champion, the pin with it, and the versions promoted since are screened again against it.
 - Plateau: 6 builder steps in a row on a line without a gain. Then the lead writes in the ledger, in at most 5 lines,
   which failure cluster the next steps attack (the largest group of failing boards by error type in the newest
   scores), or parks the line with the condition that would reopen it.
@@ -164,3 +169,11 @@ The group-routing plan; these need no request:
   the router's 300 s.
 - Reading the designers' routed boards (runs/fixtures/, fetching the missing ones with ~/pcb-data/fetch-more.sh) to
   find their connections and to label groups, via clusters and routing order. Never for the hidden test's boards.
+
+## Approved by you (2026-10-16)
+The provisional-champion plan; these need no request:
+- Promotions no longer wait for the hidden test (Plateau and pivot rules, Promotion). Router v34, whose gain over
+  Router v30 the Referee confirmed on the router test set under e9, becomes the provisional champion now, and the
+  placement suites' inner router moves from v21 to v34; placement's own champions follow the same rule.
+- The first hidden-test run of November checks the provisional router champion against Router v21, the last one it
+  confirmed.
