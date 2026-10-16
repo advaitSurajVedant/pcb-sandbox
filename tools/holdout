@@ -48,6 +48,18 @@ show() {   # show <job id> [full]
     echo "[holdout] $1 ($what): stopped without an answer (killed or crashed); it doesn't count"
   fi
   [[ -f "$d/width_form" ]] && echo "[holdout] width form $(own "$d/width_form" || true)"
+  if [[ "${2:-}" == full && ( "$a" == yes || "$a" == no ) ]]; then   # program.md Promotion: both sides' clean counts
+    own "$d/out.log" 2> /dev/null | python3 -c '
+import json, sys
+ls = [x for x in sys.stdin.read().splitlines() if x.strip()]
+try:
+    s, v = json.loads(ls[-2]), json.loads(ls[-1])
+    c, r = s["candidate"], s["reference"]
+    print("[holdout] clean boards: candidate %d, reference %d; T0/T1 failures: candidate %d, reference %d" % (
+        c["clean"], r["clean"], v["candidate"]["t0t1"], v["reference"]["t0t1"]))
+except (IndexError, ValueError, KeyError, TypeError):
+    print("[holdout] clean boards: not stated")' || true
+  fi
   if [[ "$mode" == plumbing && "${2:-}" == full ]]; then   # dev boards only: the script never saw the hidden test
     [[ -f "$d/verdict.json" ]] && echo "[holdout] verdict line: $(own "$d/verdict.json" || true)"
     echo "[holdout] last 15 lines of its output, then of its errors:"
@@ -189,7 +201,8 @@ except (IndexError, ValueError, KeyError, TypeError, AssertionError):
 (d / "verdict.json").write_text(json.dumps(v) + "\n")
 try:   # e8, form C: the line before the verdict line states the width form (eval/holdout.py section 5)
     w = json.loads(lines[-2])["width_form"]
-    form = (f"{w['form']}: {w['limit_1B']} of {w['scored']} scored rows held to the board's own widths, "
+    held = w["limit_1B"] if "limit_1B" in w else w["limit_rule_set"]
+    form = (f"{w['form']}: {held} of {w['scored']} scored rows held to the form's width limit, "
             f"neck check off on {w['neck_check_false']}")
 except (IndexError, ValueError, KeyError, TypeError):
     form = "not stated"
