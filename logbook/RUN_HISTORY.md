@@ -659,3 +659,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-14 01:12 | lead:REVIEW | ok | 11 | 16/10.5k (267.0k) | 5 | 0 | 3fd9e877 | Nothing happened this cycle, so I left the method ledger, the Results section and the Nex… |
 | | logbook | | | | | | 97a8ca3b | run history and failures updated |
 
+near-cap lead:PLAN 62
