@@ -48,7 +48,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="7.15"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="7.16"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -163,11 +163,19 @@ human_lines() {   # the lead's "[human]" bullets in STATUS.md, one per line (wra
        END { if (cur != "") print cur }' "$ROOT/STATUS.md" 2> /dev/null \
     | sed -E 's/^[[:space:]]*([-*+][[:space:]]*)?\[human\][[:space:]]*:?[[:space:]]*//'
 }
+set_aside() {   # set_aside <rfc file or bd:<id>>: you approved it, pcb couldn't apply it, and it hasn't changed since
+  local e="$STATE/failed/$(basename "$1").env" sha
+  [[ -f "$e" ]] || return 1
+  [[ "$1" == bd:* ]] && return 0
+  sha="$(dget "$e" sha)"
+  [[ -z "$sha" || "$(req_sha "$1")" == "$sha" ]]
+}
 collect_requests() {   # REQ_KEY[i] = a comms/rfc file or bd:<id>; REQ_TITLE[i]; REQ_HUMAN[i] = 1 if it needs you
   REQ_KEY=(); REQ_TITLE=(); REQ_HUMAN=()
   local f id title desc why names=""
   while IFS= read -r f; do
     [[ -n "$f" ]] || continue
+    set_aside "$f" && continue   # approved already: it waits in "Approved, not applied yet" (7.16), not for you
     REQ_KEY+=("$f"); REQ_TITLE+=("$(grep -m1 -iE '^[[:space:]*_#-]*title' "$f" | sed -E 's/^[^:]*:[[:space:]*_]*//' | cut -c1-90)")
     if needs_human "$f"; then REQ_HUMAN+=(1); else REQ_HUMAN+=(0); fi
     names+=" $(basename "$f")"
@@ -177,6 +185,7 @@ collect_requests() {   # REQ_KEY[i] = a comms/rfc file or bd:<id>; REQ_TITLE[i];
     local dup=0 n
     for n in $names; do [[ "$desc $title" == *"$n"* ]] && dup=1; done
     (( dup )) && continue
+    set_aside "bd:$id" && continue
     REQ_KEY+=("bd:$id"); REQ_TITLE+=("$title")
     # labelled for you or named on a [human] line: yours; an RFC task: yours if it's about human-owned things
     if [[ "$why" != rfc ]] || needs_human <(printf '%s\n%s\n' "$title" "$desc"); then REQ_HUMAN+=(1); else REQ_HUMAN+=(0); fi
@@ -2135,6 +2144,7 @@ apply_decisions() {   # carry out answered requests and commit them; only while 
   local d f decision action reason msg ids id note k known sha
   local -a keys=()
   busy || ensure_dashboard_rules
+  busy || counter_apply   # the tool-call counter you approved (7.16), before any answer is applied
   apply_replies
   apply_messages
   for d in "$STATE"/decisions/*.env; do
@@ -2175,19 +2185,19 @@ apply_decisions() {   # carry out answered requests and commit them; only while 
           if [[ ${#pk[@]} == 1 && "${pk[0]}" =~ ^torch([<>=!~].*)?$ ]]; then   # just torch: downloaded in the background
             if torch_start "${pk[0]}" > /dev/null 2>&1; then note="PyTorch downloads in the background and goes into the project between cycles (pcb torch)"
             else
-              warn "PyTorch's download couldn't start ($(torch_get detail)), so $f stays open."
-              event request key "$f" result "PyTorch's download couldn't start: $(torch_get detail)"; rm -f "$d"; continue
+              warn "PyTorch's download couldn't start ($(torch_get detail)); your approval is kept (Try again on the dashboard)."
+              apply_failed "$d" "$f" "PyTorch's download couldn't start: $(torch_get detail)"; continue
             fi
           elif wants_torch "${pk[@]}" && amd_gpu; then enable_rocm_index "$ROOT/pyproject.toml" "${pk[@]}"; fi
           if [[ -n "$note" ]]; then :
           elif (cd "$ROOT" && uv add "${pk[@]}"); then note="uv add ${pk[*]}"
           else
-            warn "uv add ${pk[*]} failed, so $f stays open; answer it again in pcb inbox or the dashboard."
-            g checkout -q -- pyproject.toml uv.lock 2> /dev/null; event request key "$f" result "uv add failed"; rm -f "$d"; continue
+            warn "uv add ${pk[*]} failed; your approval is kept (Try again on the dashboard, or pcb decide ${f#"$ROOT"/} retry)."
+            g checkout -q -- pyproject.toml uv.lock 2> /dev/null; apply_failed "$d" "$f" "uv add ${pk[*]} failed"; continue
           fi ;;
         claude)
           if apply_headless "$( [[ "$f" == bd:* ]] && printf '%s' "$f" || printf '%s' "$ROOT/$f")" "$reason"; then note="${APPLY_NOTE:-change applied by Claude}"
-          else rm -f "$d"; continue; fi ;;
+          else apply_failed "$d" "$f" "${APPLY_WHY:-Claude could not make the change}"; continue; fi ;;
         applied) note="change applied" ;;
       esac
     fi
@@ -2202,21 +2212,40 @@ apply_decisions() {   # carry out answered requests and commit them; only while 
       (cd "$ROOT" && bd close "$id" -r "$msg" > /dev/null 2>&1) || warn "couldn't close $id in beads"
       commit_human "request $id: $msg"
       event request id "$id" decision "$decision" result "$msg"
+      rm -f "$STATE/failed/$(basename "$d")"
       mv "$d" "$STATE/done/"; say "  $id: $msg"; continue
     fi
     msg="$decision"
     [[ "$decision" == answered ]] && msg="answered: $reason"
     [[ -n "$note" ]] && msg+=" ($note)"
-    sed -i -E "s/^[[:space:]*_>#-]*status[*_]*[[:space:]]*:[[:space:]*_]*(open|proposed|pending|awaiting|new)\b.*/status: $decision/I" "$ROOT/$f"
+    sed -i -E "s/^[[:space:]*_>#-]*status[*_]*[[:space:]]*:[[:space:]*_]*(open|proposed|pending|awaiting|new|approved, not applied yet)\b.*/status: $decision/I" "$ROOT/$f"
     printf 'decision: %s by the human on %s%s\n' "$decision" "$(date +%F)" "${reason:+ ($reason)}" >> "$ROOT/$f"
     ids="$(bd_open | jq -r --arg f "$(basename "$f")" \
            '.[] | select(((.description // "") + (.title // "")) | contains($f)) | .id' 2> /dev/null)"
     for id in $ids; do (cd "$ROOT" && bd close "$id" -r "$msg" > /dev/null 2>&1); done
     commit_human "request $msg: $f"
     event request file "$f" decision "$decision" result "$msg"
+    rm -f "$STATE/failed/$(basename "$d")"
     mv "$d" "$STATE/done/"
     say "  $f: $msg"
   done
+}
+apply_failed() {   # apply_failed <decision file> <request> <why>: your approval stays, set aside; it's never asked again
+                   # (7.16): the dashboard shows it under "Approved, not applied yet" with Try again (pcb decide <it> retry)
+  local d="$1" f="$2" why="${3//$'\n'/ }" base tries
+  base="$(basename "$d")"
+  mkdir -p "$STATE/failed"
+  tries="$(dget "$d" tries)"; [[ "$tries" =~ ^[0-9]+$ ]] || tries="$(dget "$STATE/failed/$base" tries 2> /dev/null)"
+  [[ "$tries" =~ ^[0-9]+$ ]] || tries=0
+  { grep -vE '^(why|tries|failed_at)=' "$d"; printf 'why=%s\ntries=%s\nfailed_at=%s\n' "$why" "$((tries + 1))" "$(date +%s)"; } \
+    > "$STATE/failed/$base.new" && mv -f "$STATE/failed/$base.new" "$STATE/failed/$base"
+  rm -f "$d"
+  if [[ "$f" != bd:* && -f "$ROOT/$f" ]]; then   # the lead sees it: approved, not in yet, and why
+    sed -i -E "s/^[[:space:]*_>#-]*status[*_]*[[:space:]]*:[[:space:]*_]*(open|proposed|pending|awaiting|new)\b.*/status: approved, not applied yet/I" "$ROOT/$f"
+    printf 'decision: approved by the human on %s; pcb could not apply it yet (%s). It waits on the dashboard, where the human can try again; if this way cannot work, propose another.\n' "$(date +%F)" "$why" >> "$ROOT/$f"
+    commit_human "request approved, not applied yet: $f"
+  fi
+  event request key "$f" result "approved; couldn't apply it: $why" tries "$((tries + 1))"
 }
 apply_if_idle() {
   if busy || ! take_lock; then say "A cycle is running: your answers are saved and get applied before the next one."; return 0; fi
@@ -2274,28 +2303,70 @@ req_kind() {   # req_kind <rfc file or bd:<id>>: "release eN", "uv <packages>", 
   if grep -qiE 'program\.md|CLAUDE\.md|START_HERE|pyproject|\.claude/|tools/|ops/|allowedDomains|git (update-ref|config)' <<< "$prop"
   then echo change; else echo decide; fi
 }
+usage_log() {   # usage_log <purpose> <Claude's JSON answer> [key]: a line in $STATE/usage.jsonl (the dashboard counts it)
+  jq -c --arg ts "$(date '+%Y-%m-%dT%H:%M:%S')" --arg purpose "$1" --arg key "${3:-}" \
+    '{ts: $ts, who: "pcb", purpose: $purpose, key: $key, cost_usd: (.total_cost_usd // 0),
+      tokens: {input_tokens: (.usage.input_tokens // 0), output_tokens: (.usage.output_tokens // 0),
+               cache_creation_input_tokens: (.usage.cache_creation_input_tokens // 0),
+               cache_read_input_tokens: (.usage.cache_read_input_tokens // 0)}, error: (.is_error // false)}' \
+    <<< "$2" >> "$STATE/usage.jsonl" 2> /dev/null || true
+}
+stage_install() {   # the .claude/ files an apply session wrote to runs/apply-stage/dot-claude/, checked, put in place
+  local st="$ROOT/runs/apply-stage/dot-claude" f rel dest
+  STAGE_WHY=""
+  [[ -d "$st" ]] || return 0
+  while IFS= read -r -d '' f; do
+    rel="${f#"$st"/}"
+    if [[ "$rel" == *..* || ! "$rel" =~ ^(settings\.json|(hooks|agents|rules|skills)/[A-Za-z0-9._/-]+)$ ]]; then
+      STAGE_WHY="$rel isn't a file under .claude/ it may change"; return 1
+    fi
+    if [[ "$rel" == *.json ]] && ! python3 -m json.tool "$f" > /dev/null 2>&1; then STAGE_WHY="$rel isn't valid JSON"; return 1; fi
+    if [[ "$rel" == *.py ]] && ! python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' "$f" > /dev/null 2>&1; then
+      STAGE_WHY="$rel isn't valid Python"; return 1
+    fi
+  done < <(find "$st" -type f -print0)
+  while IFS= read -r -d '' f; do
+    rel="${f#"$st"/}"; dest="$ROOT/.claude/$rel"
+    mkdir -p "$(dirname "$dest")"
+    if [[ -e "$dest" ]]; then cat "$f" > "$dest"; else install -m "$( [[ "$rel" == *.sh || "$rel" == hooks/*.py ]] && echo 755 || echo 644)" "$f" "$dest"; fi
+  done < <(find "$st" -type f -print0)
+  rm -rf "$ROOT/runs/apply-stage"
+}
 apply_headless() {   # apply_headless <rfc file or bd:<id>> [answer]: a headless Claude session makes an approved change
   local f="$1" answer="${2:-}" key where out res
-  key="${f#"$ROOT"/}"
+  key="${f#"$ROOT"/}"; APPLY_NOTE=""; APPLY_WHY=""
   if [[ "$f" == bd:* ]]; then where="in beads task ${f#bd:} (bd show ${f#bd:} prints it)"; else where="in $key"; fi
-  if [[ -n "$(g status --porcelain)" ]]; then stash_leftovers "before applying $key" || return 1; fi
+  if [[ -n "$(g status --porcelain)" ]]; then stash_leftovers "before applying $key" || { APPLY_WHY="uncommitted changes couldn't be set aside first"; return 1; }; fi
+  rm -rf "$ROOT/runs/apply-stage"
   say "  Claude is making the change you approved ($key)..."
+  # Claude Code never lets a session edit .claude/ without a person clicking yes, and a headless one has nobody to
+  # click: such files are written to runs/apply-stage/dot-claude/ and pcb checks them and puts them in place (7.16)
   out="$(cd "$ROOT" && timeout 1800 env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u PCB_ROLE "$CLAUDE" -p \
-    "The human approved the request $where${answer:+, with this answer: $answer}. Make exactly the change it proposes${answer:+, as the answer says}, in the files it names, and nothing else. If it offers options (A, B, ...) and no answer picks one, change nothing and end with INCOMPLETE: it needs the human's choice. If the chosen option changes nothing, change nothing and end with NOCHANGE. Don't commit, push or use the network. Then run: make test. End your reply with the word APPLIED if you made the whole change, or INCOMPLETE and the reason if you couldn't." \
+    "The human approved the request $where${answer:+, with this answer: $answer}. Make exactly the change it proposes${answer:+, as the answer says}, in the files it names, and nothing else. This session can't edit anything under .claude/ (settings, hooks, agents, rules, skills): for each file there that the change needs, write its complete new content to runs/apply-stage/dot-claude/<its path under .claude/> instead (for example runs/apply-stage/dot-claude/settings.json or runs/apply-stage/dot-claude/hooks/x.py), new files too, and leave .claude/ itself alone; pcb checks those files and puts them in place after you. If it offers options (A, B, ...) and no answer picks one, change nothing and end with INCOMPLETE: it needs the human's choice. If the chosen option changes nothing, change nothing and end with NOCHANGE. Don't commit, push or use the network. Then run: make test (a failure that only the staged .claude/ files would fix is fine). End your reply with the word APPLIED if you made the whole change, or INCOMPLETE and the reason if you couldn't." \
     --output-format json --permission-mode acceptEdits --max-turns 40 < /dev/null 2>&1)"
-  res="$(jq -r '.result // ""' <<< "$out" 2> /dev/null | tail -c 400)"
-  APPLY_NOTE=""
+  usage_log apply "$(printf '%s\n' "$out" | tail -n 1)" "$key"
+  res="$(printf '%s\n' "$out" | tail -n 1 | jq -r '.result // ""' 2> /dev/null | tail -c 400)"
+  if ! stage_install; then
+    g stash push -u -q -m "pcb: change for $key with a staged .claude/ file that didn't check out" || true
+    rm -rf "$ROOT/runs/apply-stage"
+    APPLY_WHY="a .claude/ file Claude wrote didn't check out: $STAGE_WHY"
+    warn "  $APPLY_WHY; its edits were set aside (git stash list) and your approval is kept."
+    event request key "$key" result "not applied: $APPLY_WHY"
+    return 1
+  fi
   if [[ -z "$(g status --porcelain)" && -n "$answer" && "$res" == *NOCHANGE* && "$res" != *INCOMPLETE* ]]; then
     APPLY_NOTE="the option you chose changes nothing"; return 0
   fi
   if [[ -z "$(g status --porcelain)" ]]; then
-    warn "  Claude made no change for $key, so it stays open (pcb inbox applies it with you watching)."
+    APPLY_WHY="Claude changed nothing$( [[ -n "$res" ]] && printf ': %s' "$(tr '\n' ' ' <<< "$res" | cut -c1-180)")"
+    warn "  Claude made no change for $key; your approval is kept (Try again on the dashboard, or pcb inbox with you watching)."
     event request key "$key" result "not applied: Claude changed nothing" detail "${res:-$(printf '%s' "$out" | tail -c 300)}"
     return 1
   fi
   if [[ "$res" != *APPLIED* || "$res" == *INCOMPLETE* ]]; then
     g stash push -u -q -m "pcb: partial change for $key (Claude couldn't finish it)" || true
-    warn "  Claude couldn't make the whole change for $key, so its edits were set aside (git stash list); it stays open."
+    APPLY_WHY="Claude couldn't finish it: $(tr '\n' ' ' <<< "$res" | cut -c1-180)"
+    warn "  Claude couldn't make the whole change for $key, so its edits were set aside (git stash list); your approval is kept."
     event request key "$key" result "not applied: incomplete; set aside in git stash" detail "$res"
     return 1
   fi
@@ -2304,7 +2375,8 @@ apply_headless() {   # apply_headless <rfc file or bd:<id>> [answer]: a headless
     return 0
   fi
   g stash push -u -q -m "pcb: approved change for $key that failed make test" || true
-  warn "  The change made the self-tests fail, so it was set aside (git stash list); $key stays open."
+  APPLY_WHY="the change made the self-tests fail (set aside in git stash)"
+  warn "  The change made the self-tests fail, so it was set aside (git stash list); your approval is kept."
   event request key "$key" result "not applied: make test failed; set aside in git stash"
   return 1
 }
@@ -3167,7 +3239,19 @@ cmd_requests_json() {   # the open requests as JSON, for the dashboard
 cmd_decide() {   # pcb decide <key> <accepted|rejected|answered|cancel> [action] [text]: what the dashboard sends
   cd "$ROOT" || exit 1
   local key="${1:-}" decision="${2:-}" action="${3:-}" text="${4:-}" k f="" tok
-  [[ "$decision" =~ ^(accepted|rejected|answered|cancel)$ ]] || die "usage: pcb decide <request> <accepted|rejected|answered|cancel> [action] [text]"
+  [[ "$decision" =~ ^(accepted|rejected|answered|cancel|retry)$ ]] || die "usage: pcb decide <request> <accepted|rejected|answered|cancel|retry> [action] [text]"
+  if [[ "$decision" == retry ]]; then   # an approval pcb couldn't apply: queued again as it was (7.16)
+    local e="$STATE/failed/$(basename "$key").env"
+    [[ -n "$key" && -f "$e" ]] || die "$key isn't an approval waiting to be applied"
+    mkdir -p "$STATE/decisions"
+    grep -vE '^(why|failed_at)=' "$e" > "$STATE/decisions/$(basename "$key").env.new" \
+      && mv -f "$STATE/decisions/$(basename "$key").env.new" "$STATE/decisions/$(basename "$key").env"
+    rm -f "$e"
+    event request_queued key "$key" decision retry via dashboard
+    say "queued again: $key"
+    apply_if_idle
+    return 0
+  fi
   if [[ "$decision" == cancel && -n "$key" && -e "$STATE/decisions/$(basename "$key").env" ]]; then   # even if no longer open
     rm -f "$STATE/decisions/$(basename "$key").env" && say "cancelled: $key"; return 0
   fi
@@ -3377,7 +3461,8 @@ cmd_github() {   # pcb github [setup <owner/repo> | push | off | on]
 # file as it was before is kept in docs/), its background doc, its first tasks and a message to the lead. pcb approach
 # shows where they stand, or puts them in now while no cycle runs.
 PLANS=("2026-10-14|clean_plan.md|clean-boards|the clean-boards plan|docs/PCB_CLEAN_BOARDS_PLAN.md"
-       "2026-10-15|group_plan.md|group-routing|the group-routing plan|docs/PCB_GROUP_ROUTING_PLAN.md")
+       "2026-10-15|group_plan.md|group-routing|the group-routing plan|docs/PCB_GROUP_ROUTING_PLAN.md"
+       "2026-10-16|promotion_plan.md|provisional-champion|the provisional-champion plan|docs/PCB_PROVISIONAL_CHAMPION.md")
 plan_field() { local -a f; IFS='|' read -r -a f <<< "$1"; printf '%s' "${f[$2]}"; }
 plan_done() { [[ -f "$STATE/approach-$1.done" ]]; }
 approach_done() { local p; for p in "${PLANS[@]}"; do plan_done "$(plan_field "$p" 0)" || return 1; done; return 0; }
@@ -3506,6 +3591,47 @@ cmd_approach() {   # pcb approach [apply]: where your plans stand; apply puts th
   if busy || ! take_lock; then say "A cycle is running: the plans go in before the next one."; return 0; fi
   approach_apply; apply_decisions
   drop_lock
+}
+
+# ------------------------------------------------------------------ the tool-call counter you approved (7.16)
+# The agents' request comms/rfc/2026-10-14-tool-call-counter-hook.md: a hook that tells each step its tool-call count at
+# 40, 55 and 70 calls and at its limit. Claude Code doesn't let a headless session edit .claude/, so each time you
+# approved it, applying it failed and it came back to you. pcb puts it in itself, once, between two cycles, and closes
+# the request.
+COUNTER_RFC="comms/rfc/2026-10-14-tool-call-counter-hook.md"
+counter_apply() {   # the caller holds the pcb lock, or no cycle runs
+  [[ -f "$STATE/counter-716.done" ]] && return 0
+  [[ -f "$ROOT/.claude/settings.json" && -d "$ROOT/.claude/hooks" ]] || return 0
+  busy && return 0
+  local hook="$ROOT/.claude/hooks/call_count.py" s="$ROOT/.claude/settings.json" f="$ROOT/$COUNTER_RFC" x ids id
+  if ! cmp -s <(embedded call_count.py) "$hook"; then
+    embedded call_count.py > "$hook.new" && chmod 755 "$hook.new" && mv -f "$hook.new" "$hook" || { warn "  couldn't write $hook"; return 0; }
+  fi
+  if ! grep -q 'call_count\.py' "$s"; then
+    python3 - "$s" <<'PY' || { warn "  couldn't add the counter to .claude/settings.json (is it plain JSON?); pcb tries again before the next cycle"; return 0; }
+import json, os, sys
+p = sys.argv[1]
+cfg = json.load(open(p, encoding="utf-8"))
+post = cfg.setdefault("hooks", {}).setdefault("PostToolUse", [])
+post.append({"matcher": "*", "hooks": [{"type": "command", "command": 'python3 "$CLAUDE_PROJECT_DIR"/.claude/hooks/call_count.py'}]})
+open(p + ".new", "w", encoding="utf-8").write(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n")
+os.replace(p + ".new", p)
+PY
+  fi
+  if [[ -f "$f" ]] && ! grep -qiE '^[[:space:]*_>#-]*status[*_]*[[:space:]]*:[[:space:]*_]*accepted' "$f"; then
+    sed -i -E "s/^[[:space:]*_>#-]*status[*_]*[[:space:]]*:.*/status: accepted/I" "$f"
+    printf 'decision: accepted by the human; installed by pcb %s on %s (.claude/hooks/call_count.py and a PostToolUse entry in .claude/settings.json)\n' "$RUNSH_REV" "$(date +%F)" >> "$f"
+    ids="$(bd_open | jq -r --arg f "$(basename "$f")" '.[] | select(((.description // "") + (.title // "")) | contains($f)) | .id' 2> /dev/null)"
+    for id in $ids; do (cd "$ROOT" && bd close "$id" -r "installed by pcb $RUNSH_REV (the human's approval)" > /dev/null 2>&1); done
+  fi
+  for x in .claude/hooks/call_count.py .claude/settings.json "$COUNTER_RFC"; do [[ -e "$ROOT/$x" ]] && g add -- "$x"; done
+  g diff --cached --quiet || g commit -q -m "human: the tool-call counter you approved, put in by pcb $RUNSH_REV (.claude/hooks/call_count.py, .claude/settings.json; $COUNTER_RFC closed)"
+  x="$STATE/decisions/$(basename "$COUNTER_RFC").env"
+  if [[ -e "$x" ]]; then mkdir -p "$STATE/done"; { cat "$x"; printf 'action=applied\nreason=put in by pcb %s\n' "$RUNSH_REV"; } > "$STATE/done/$(basename "$x")"; rm -f "$x"; fi
+  rm -f "$STATE/failed/$(basename "$COUNTER_RFC").env"
+  touch "$STATE/counter-716.done"
+  event counter installed hook ".claude/hooks/call_count.py" request "$COUNTER_RFC"
+  say "  the tool-call counter you approved is in (.claude/hooks/call_count.py); its request is closed"
 }
 
 # ------------------------------------------------------------------ no waiting cycles (2026-10-14)
@@ -9420,7 +9546,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "7.15"
+REV = "7.16"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -10348,6 +10474,84 @@ def job_progress(lines):
     return None
 
 
+def manifest_boards(cmd):
+    """How many boards the manifest a job's command names (--manifest <file>) lists, else 0."""
+    m = re.search(r"--manifest[=\s]+(\S+)", str(cmd or ""))
+    if not m:
+        return 0
+    p = inside(m.group(1).strip("'\""), "eval", "data", "runs")
+    if not p or not p.is_file():
+        return 0
+    try:
+        j = json.loads(read(p, 4 << 20))
+    except ValueError:
+        return 0
+    for k in ("boards", "cases", "items", "entries"):
+        v = j.get(k) if isinstance(j, dict) else None
+        if isinstance(v, (list, dict)):
+            return len(v)
+    return len(j) if isinstance(j, list) else 0
+
+
+def job_scored(cmd, start):
+    """A scoring job's progress from the per-board rows it has written so far (7.16): the run folders its command names
+    (runs/eval/<run id>), the boards done of all it scores, how many came out clean, and the newest row's time. Many
+    jobs write their log only at the end; their rows come in board by board."""
+    if not EVAL_DIR.is_dir():
+        return None
+    ids = []
+    for tok in re.split(r"[\s'\"=,]+", str(cmd or "").replace(str(ROOT) + "/", "")):
+        mm = re.match(r"(?:\./)?runs/eval/([^/\s]+)", tok)
+        cand = mm.group(1) if mm else tok
+        if (cand and cand not in ids and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._@+-]{2,160}", cand)
+                and not re.search(r"holdout|hidden", cand, re.I)):
+            d = EVAL_DIR / cand
+            try:
+                if d.is_dir() and not d.is_symlink():
+                    ids.append(cand)
+            except OSError:
+                pass
+    if not ids:
+        return None
+    per, mt, newest, suites = {}, 0.0, "", set()
+    for rid in ids[:4]:
+        try:
+            subs = sorted((EVAL_DIR / rid).iterdir())
+        except OSError:
+            continue
+        for sd in subs:
+            for fn, kind in (("results.jsonl", "route"), ("rows.jsonl", "place")):
+                f = sd / fn
+                try:
+                    if not f.is_file() or f.is_symlink():
+                        continue
+                    fm = f.stat().st_mtime
+                except OSError:
+                    continue
+                if start and fm < start - 60:   # written before this job started: another job's
+                    continue
+                if fm > mt:
+                    mt, newest = fm, str(f.relative_to(ROOT))
+                suites.add(sd.name)
+                for x in _run_file_rows(f, kind):
+                    per.setdefault((rid, x["board"]), []).append(x)
+    if not per:
+        return None
+    runs_n = len({rid for rid, _b in per}) or 1
+    size = manifest_boards(cmd)
+    if not size:
+        try:
+            sizes = {s["id"]: s["boards"] for s in cached(("xpsuites",), 60, explorer_suites)}
+        except Exception:  # noqa: BLE001
+            sizes = {}
+        size = max([sizes.get(s, 0) for s in suites] or [0])
+    done = len(per)
+    total = max(size * runs_n, done)
+    clean = sum(1 for xs in per.values() if xs and all(x["clean"] for x in xs))
+    return {"done": done, "total": total, "clean": clean, "unit": "boards" if runs_n == 1 else "board runs",
+            "mtime": mt, "file": newest, "suite": sorted(suites)[0] if suites else ""}
+
+
 def job_rows(limit=12):
     return cached(("jobs", limit), 1.0, lambda: _job_rows(limit))
 
@@ -10466,11 +10670,19 @@ def _job_rows(limit):
             work = job_work(d.name, cmd, procs()) if running else None
         except Exception:  # noqa: BLE001 - what an agent's job files say mustn't take the live view down
             work = None
+        prog = job_progress(lines) if running or code else None
+        if prog is None and (running or code):
+            try:
+                prog = job_scored(cmd, start)
+            except Exception:  # noqa: BLE001
+                prog = None
+            if prog and work is not None and prog.get("mtime") and prog["mtime"] > (work.get("out_mtime") or 0):
+                work["out_mtime"], work["out_path"] = prog["mtime"], prog.get("file") or work.get("out_path")
         out.append({"id": d.name, "cmd": cmd, "title": title, "owner": owner, "script": script, "running": running,
                     "work": work,
                     "exit": code, "start": start, "end": end, "log_mtime": mtime, "log_size": size,
                     "lost": bool(pid) and not code and not running,
-                    "progress": job_progress(lines) if running or code else None,
+                    "progress": prog,
                     "last": short(next((x for x in reversed(lines) if x.strip()), ""), 240)})
     return out
 
@@ -11165,7 +11377,7 @@ def progress():
         base = ROOT / d
         if base.is_dir():
             files += [p for p in base.glob("*.json")]
-    entries = [e for e in (report_cached(p) for p in files) if e]
+    entries = [e for e in (report_cached(p) for p in files) if e] + scorer_entries()
     entries.sort(key=lambda e: e["mtime"])
     champ = {}
     try:
@@ -11178,7 +11390,8 @@ def progress():
         if isinstance(c, dict):
             suites[str(name)] = {"champion": sval(c.get("champion"), 80), "since": sval(c.get("since"), 40),
                                  "evaluator": sval(c.get("champion_evaluator"), 20), "results": sval(c.get("champion_results")),
-                                 "reference": sval(c.get("reference_baseline"), 80)}
+                                 "reference": sval(c.get("reference_baseline"), 80),
+                                 "provisional": c.get("provisional") is True or "provisional" in str(c.get("status") or "").lower()}
     md = []
     for d in ("scoreboard/reports", "scoreboard"):
         found = []
@@ -11194,6 +11407,134 @@ def progress():
     return {"current": read(ROOT / "eval/VERSION").strip(), "entries": entries, "champions": suites,
             "champions_release": sval(champ.get("evaluator"), 20) if isinstance(champ, dict) else None,
             "noise": noise_files(), "reports": md[:40]}
+
+
+SUITE_NAME = {"dev-v2": "the router test set", "dev-v1": "the older router set", "dev": "the older router set",
+              "place-v2": "the placement test set", "place-v1": "the first placement test set", "smoke-v1": "the quick check",
+              "smoke": "the quick check"}
+
+
+def suite_word(s):
+    return SUITE_NAME.get(s) or SUITE_NAME.get(_base_suite(s)) or f"test set {s}"
+
+
+def scorer_entries():
+    return cached(("scorer",), 15, _scorer_entries)
+
+
+def _scorer_entries():
+    """Every version's numbers on every main test set, straight from the scorer's per-board rows (7.16): one entry per
+    line, version, rules and test set, shaped like a report's (kind "scorer"), so Results and the tree follow the
+    scores as they come in, whatever the Referee's reports look like. Clean = clean in every run of it."""
+    out = []
+    try:
+        main = {s["id"] for s in explorer_suites() if s.get("main")}
+    except Exception:  # noqa: BLE001 - the reports still show
+        return out
+    cols = {}
+    for r in explorer_runs():
+        if r["suite"] not in main:
+            continue
+        rows = _run_file_rows(r["file"], r["kind"])
+        if not rows:
+            continue
+        evs = [x["evaluator"] for x in rows if x["evaluator"]]
+        ev = max(set(evs), key=evs.count) if evs else (re.search(r"-(e\d+|p\d+)\b", r["id"]) or [None, ""])[1]
+        line, name, v, _o = run_version(r["id"])
+        c = cols.setdefault((r["suite"], line, v, ev), {"name": name, "per": {}, "newest": 0.0, "file": r["file"]})
+        if r["mtime"] >= c["newest"]:
+            c["newest"], c["file"] = r["mtime"], r["file"]
+        for x in rows:
+            c["per"].setdefault(x["board"], []).append(x)
+    for (suite, line, v, ev), c in cols.items():
+        per = c["per"]
+        n = len(per)
+        clean = sum(1 for rs in per.values() if rs and all(x["clean"] for x in rs))
+        t2s = []
+        for rs in per.values():
+            vals = [x["t2"] for x in rs if x["t2"] is not None]
+            if vals:
+                t2s.append(sum(vals) / len(vals))
+        t2 = round(sum(t2s) / len(t2s), 4) if t2s else None
+        try:
+            rel = str(c["file"].relative_to(ROOT))
+        except ValueError:
+            rel = ""
+        st = {"n": n, "mean_t2": t2, "clean": clean, "clean_rate": clean / n if n else None}
+        out.append({"file": rel, "mtime": c["newest"], "kind": "scorer", "id": line, "vnum": v,
+                    "version": f"v{v}" if v is not None else "", "name": c["name"], "evaluator": ev, "suite": suite,
+                    "n": n, "mean_t2": t2, "clean_rate": st["clean_rate"], "real": st, "synth": {"n": 0},
+                    "runs": max((len(rs) for rs in per.values()), default=0), "decision": "", "reason": "",
+                    "col": _col_key(line, v, ev)})
+    out.sort(key=lambda e: e["mtime"])
+    return out
+
+
+def settled(e, gap=900):
+    """A scorer entry no run has added to for a while (the plain summaries are written from these, not every board)."""
+    return e.get("kind") != "scorer" or time.time() - (e.get("mtime") or 0) > gap
+
+
+def area_scores(ids, sc, current, champs):
+    """An area's numbers (7.16): its active test set (the rules in force first, then the most boards, then the newest),
+    its versions there, the best of them (most boards clean in every run, then the share routed, then the newest),
+    the champion and its numbers there, and the reference routers' or placers' numbers."""
+    mine = [e for e in sc if e.get("id") in ids and e.get("vnum") is not None]
+    if not mine:
+        return None
+    sets = {}
+    for e in mine:
+        sets.setdefault((e["suite"], e["evaluator"]), []).append(e)
+    key = max(sets, key=lambda k: (bool(current) and k[1] == current, max(e["n"] for e in sets[k]),
+                                   max(e["mtime"] for e in sets[k])))
+    es = sorted(sets[key], key=lambda e: (e["id"], e["vnum"]))
+    best = max(es, key=lambda e: (e["real"]["clean"], e["mean_t2"] or 0, e["mtime"]))
+    champ = None
+    base = _base_suite(key[0])
+    for s, c in sorted((champs or {}).items(), key=lambda kv: (kv[0] != key[0], kv[0] != base)):
+        cid, _, ver = str(c.get("champion") or "").partition("@")
+        if cid not in ids:
+            continue
+        dig = re.sub(r"\D", "", ver)
+        vn = int(dig) if dig else None
+        champ = {"line": cid, "v": vn, "name": f"{AREA_NAMES.get(cid) or humanize(cid)} v{vn}" if vn is not None else cid,
+                 "entry": next((e for e in es if e["id"] == cid and e["vnum"] == vn), None),
+                 "provisional": bool(c.get("provisional")), "since": c.get("since") or "", "suite": s}
+        break
+    refs = [e for e in sc if e["suite"] == key[0] and e["evaluator"] == key[1] and e.get("vnum") is None
+            and e.get("id") in ("freerouting", "grid", "designer")]
+    return {"suite": key[0], "evaluator": key[1], "versions": es, "best": best,
+            "newest": max(es, key=lambda e: e["mtime"]), "champion": champ, "refs": refs,
+            "boards": max(e["n"] for e in es)}
+
+
+def results_digest():
+    """Each area's numbers in a few plain lines, from the scorer's rows under the rules in force (Ask, the overview)."""
+    try:
+        pg = cached(("progress",), 15, progress)
+        m = cached(("methods",), 10, methods)
+    except Exception:  # noqa: BLE001
+        return []
+    sc = [e for e in pg.get("entries") or [] if e.get("kind") == "scorer"]
+    out = []
+    rows = [r for r in m.get("rows", []) if r["kind"] not in ("retired",)] or [{"line": "fr-keepout", "also": []}]
+    for r in rows:
+        a = area_scores([r["line"]] + list(r.get("also") or []), sc, pg.get("current") or "", pg.get("champions") or {})
+        if not a:
+            continue
+        b, rr = a["best"], a["best"]["real"]
+        s = (f"{area_title(r)}: best {b['name']}, {rr['clean']} of {rr['n']} boards clean in every run on "
+             f"{suite_word(a['suite'])} ({a['suite']}, rules {a['evaluator']}, {b['runs']} run{'s' if b['runs'] != 1 else ''})")
+        ch = a.get("champion")
+        if ch:
+            ce = ch.get("entry")
+            s += (f"; champion {ch['name']}" + (" (provisional)" if ch["provisional"] else "")
+                  + (f": {ce['real']['clean']} of {ce['real']['n']}" if ce else ""))
+        nw = a["newest"]
+        if nw is not b:
+            s += f"; newest scored: {nw['name']}, {nw['real']['clean']} of {nw['real']['n']}"
+        out.append(s)
+    return out
 
 
 def report_detail(path):
@@ -11246,6 +11587,12 @@ def history():
             d["error"] += 1
         else:
             d["ok"] += 1
+    for u in jsonl(USAGE_FILE, last=20000):   # Claude calls outside the agents' steps (7.16)
+        day = str(u.get("ts") or "")[:10]
+        if len(day) == 10:
+            who = "dashboard" if u.get("who") == "dashboard" else "claude"
+            usage.setdefault(day, {}).setdefault(who, 0.0)
+            usage[day][who] += as_num(u.get("cost_usd")) or 0
     per_day = [{**v, "cycles": len(v["cycles"])} for k, v in sorted(days.items())][-14:]
     events = jsonl(STATE / "events.jsonl", last=400)
     verdicts = {str(e.get("cycle")): {"action": short(e.get("action"), 40), "reason": short(e.get("reason"), 300),
@@ -12082,9 +12429,19 @@ def requests_list():
             it["options"] = request_options(text)
             body = "\n".join(x for x in text.splitlines() if not re.match(r"^[\s*_>#-]*(status|decision)[*_]*\s*:", x, re.I))
             it["hash"] = hashlib.sha1((body + str(it.get("kind")) + str(it.get("detail"))).encode("utf-8", "replace")).hexdigest()[:12]
+    failed = []   # approved, but pcb couldn't apply them: set aside until you try again (7.16)
+    if (STATE / "failed").is_dir():
+        for p in sorted((STATE / "failed").glob("*.env"), key=lambda p: p.stat().st_mtime, reverse=True)[:20]:
+            e = env_file(p)
+            tries = str(e.get("tries") or "1")
+            failed.append({"key": e.get("file", ""), "decision": e.get("decision", ""), "action": e.get("action", ""),
+                           "text": short(e.get("reason", ""), 200), "why": short(e.get("why", ""), 300),
+                           "tries": int(tries) if tries.isdigit() else 1, "mtime": p.stat().st_mtime,
+                           "title": request_title(e.get("file", "")) if e.get("file", "").startswith("comms/rfc/") else ""})
     log = [line[:240] for line in tail_lines(HERE / "actions.log", 12)]
     notes = notes_list(items, pending, done_keys)
-    return {"items": items, "done": done, "log": log, "notes": notes, "replies_other": replies_elsewhere(notes)}
+    return {"items": items, "done": done, "failed": failed, "log": log, "notes": notes,
+            "replies_other": replies_elsewhere(notes)}
 
 
 def requests_view():
@@ -12290,8 +12647,8 @@ def decide(body):
     decision = str(body.get("decision", ""))
     action = str(body.get("action", ""))
     text = " ".join(str(body.get("text", "")).split())[:2000]
-    if decision not in ("accepted", "rejected", "answered", "cancel"):
-        raise ValueError("decision must be accepted, rejected, answered or cancel")
+    if decision not in ("accepted", "rejected", "answered", "cancel", "retry"):
+        raise ValueError("decision must be accepted, rejected, answered, cancel or retry")
     if not re.match(r"^(|claude|release:e\d+|uv:[A-Za-z0-9 ._=<>!~,\[\]*+-]+)$", action):
         raise ValueError("bad action")
     if not (key.startswith("bd:") or key.startswith("comms/rfc/")):
@@ -12307,8 +12664,10 @@ def decide(body):
 
 # ------------------------------------------------------------------ method lines: the lead's ledger + program.md rules
 LEDGER = "comms/plans/methods.md"
-KINDS = (("small", "small"), ("explor", "exploring"), ("park", "parked"), ("activ", "active"), ("queue", "queued"),
-         ("retir", "retired"), ("done", "done"))
+KINDS = (("not now", "paused"), ("paused", "paused"), ("small", "small"), ("explor", "exploring"), ("side line", "exploring"),
+         ("side-line", "exploring"), ("park", "parked"),
+         ("activ", "active"), ("queue", "queued"), ("retir", "retired"), ("done", "done"))
+PIN_RX = re.compile(r"\bpin(?:ned)?\b")   # "pinned by you"; not the "pin" inside "grouping" (7.16)
 
 
 def md_table(text, need=("line", "status")):
@@ -12366,14 +12725,19 @@ def methods():
                 if h == n or h.startswith(n):
                     return r[i] if i < len(r) else ""
         return ""
-    out = []
+    out, seen_ids = [], set()
     for r in rows:
-        line = cell(r, "line")
-        if not line:
+        label = cell(r, "line")
+        if not label:
             continue
+        line, also = canon_line(label)   # the ledger may name a line in words; the page keys on its fixed id (7.16)
+        if line in seen_ids:
+            continue
+        seen_ids.add(line)
         status = cell(r, "status")
         low = status.lower()
-        kind = next((k for key, k in KINDS if key in low), "active" if "pin" in low else "other")
+        pinned = bool(PIN_RX.search(low))
+        kind = next((k for key, k in KINDS if key in low), "active" if pinned else "other")
         small = re.search(r"(\d+)\s*(?:/|of)\s*(\d+)", status) if kind == "small" else None
         since = cell(r, "since")
         v = re.search(r"(\d+)\s*(?:scored\s+)?versions?", since, re.I)
@@ -12386,7 +12750,7 @@ def methods():
             window = None
         elif startup:
             window = None
-        row = {"line": line, "status": status, "kind": kind, "pinned": "pin" in low,
+        row = {"line": line, "label": label, "also": also, "status": status, "kind": kind, "pinned": pinned,
                "small": [int(small.group(1)), int(small.group(2))] if small else None, "since": since,
                "startup": [int(startup.group(1)), int(startup.group(2))] if startup else None,
                "gate": [int(gate.group(1)), int(gate.group(2)), int(gate.group(3))] if gate else None,
@@ -12412,6 +12776,9 @@ def methods():
                                                                or (row["since_steps"] or 0) >= rules["plateau_steps"]):
             row["due"] = "plateau"         # kit-6 rules: small changes now; the lead acts at its next PLAN
         out.append(row)
+    have = {r["line"] for r in out}
+    for r in out:
+        r["also"] = [a for a in r["also"] if a not in have]
     hist = []
     m = re.search(r"^##\s+History[^\n]*\n((?:(?!##\s).*(?:\n|$))*)", text, re.M)
     if m:
@@ -12460,8 +12827,9 @@ AREA_WORDS = {"fr-keepout": ("fr-keepout", "keepout", "keep-out", "inner router"
               "predictor": ("predictor", "router/learn", "routability"),
               "own-router": ("own-router", "own router")}
 CHIP = {"active": "Main focus", "exploring": "Side bet", "small": "Fine-tuning", "parked": "Done for now",
-        "queued": "Up next", "retired": "Dropped", "done": "Done"}
-KIND_ORDER = {"active": 0, "small": 1, "exploring": 2, "parked": 3, "done": 4, "queued": 5, "other": 6, "retired": 7}
+        "queued": "Up next", "retired": "Dropped", "done": "Done", "paused": "Paused"}
+KIND_ORDER = {"active": 0, "small": 1, "exploring": 2, "parked": 3, "done": 4, "queued": 5, "paused": 6, "other": 6,
+              "retired": 7}
 ROLE_TITLE = {"lead": "Lead", "builder": "Builder", "referee": "Referee", "supervisor": "Supervisor", "claude": "Claude"}
 STEP_PLAIN = {"lead:PLAN": ("Plan this cycle's work", "The plan decides what the Builder and the Referee do in this cycle."),
               "lead:REVIEW": ("Review what this cycle produced",
@@ -12475,6 +12843,40 @@ PAGE_SEEN = [0.0]
 def humanize(line):
     s = re.sub(r"[-_]+", " ", str(line or "")).strip()
     return s[:1].upper() + s[1:] if s else ""
+
+
+# A research line's fixed id (7.16). The lead's ledger may name a line in words ("group routing (the router line,
+# fr-keepout)"); Results, the tree, the Boards tab and the scorer's runs all key on the id, and the words are a label.
+LINE_WORDS = (("fr-keepout", ("fr-keepout", "fr keepout", "fr_keepout", "group routing", "group-routing", "the router line")),
+              ("joint-search", ("joint-search", "joint search")),
+              ("placement", ("placement", "placer")),
+              ("grouping-model", ("grouping model", "grouping-model")),
+              ("predictor", ("predictor",)),
+              ("own-router", ("own-router", "own router")))
+AREA_NAMES.setdefault("grouping-model", "Grouping model")
+
+
+def _has_word(text, w):
+    return re.search(r"(?<![a-z0-9-])" + re.escape(w) + r"(?![a-z0-9-])", text) is not None
+
+
+def canon_line(text):
+    """(fixed id, the other ids its row covers) of a research line as the ledger writes it."""
+    t = " ".join(str(text or "").lower().replace("`", "").split())
+    head = t.split("(", 1)[0].strip(" -:*")
+    lid = next((l for l, words in LINE_WORDS if head == l or head in words or head.replace(" ", "-") == l), None)
+    if not lid:   # named inside the words: "(the router line, fr-keepout)"
+        lid = next((l for l, words in LINE_WORDS if any(_has_word(t, w) for w in words)), None)
+    if not lid:
+        lid = re.sub(r"[^a-z0-9]+", "-", head).strip("-")[:40] or "line"
+    also = [l for l, words in LINE_WORDS if l != lid and any(_has_word(t, w) for w in words)]
+    return lid, also
+
+
+def area_title(r, plain=None):
+    """A card's name: the line's, with the lines its row also covers ("Placer and Joint search")."""
+    names = [area_name(r["line"], plain)] + [AREA_NAMES.get(a) or humanize(a) for a in r.get("also") or []]
+    return " and ".join(names)
 
 
 def area_name(line, plain=None):
@@ -13614,6 +14016,25 @@ def claude_flags():
     return flags
 
 
+USAGE_FILE = STATE / "usage.jsonl"
+
+
+def log_usage(purpose, model, j):
+    """One line per Claude call that isn't an agent's step (7.16): the dashboard's own writers here, pcb's apply
+    sessions from run.sh. The History tab's usage chart counts them."""
+    try:
+        u = j.get("usage") if isinstance(j.get("usage"), dict) else {}
+        rec = {"ts": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "who": "dashboard", "purpose": purpose, "model": model,
+               "cost_usd": as_num(j.get("total_cost_usd")) or 0,
+               "tokens": {k: as_num(u.get(k)) or 0 for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens",
+                                                             "cache_read_input_tokens")},
+               "error": bool(j.get("is_error"))}
+        with open(USAGE_FILE, "a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+    except (OSError, TypeError, ValueError):
+        pass
+
+
 def claude_run(prompt, model, timeout):
     """One headless Claude answer, no tools, from a folder outside the repository."""
     CLAUDE_CWD.mkdir(parents=True, exist_ok=True)
@@ -13637,6 +14058,9 @@ def claude_run(prompt, model, timeout):
             continue
     if not isinstance(j, dict):
         j = {}
+    if j:
+        mk = re.match(r"PCB-DASH-([A-Z]+)", prompt or "")
+        log_usage(mk.group(1).lower() if mk else "other", model, j)
     if p.returncode != 0 or j.get("is_error") or not j:
         raise RuntimeError(short(str(j.get("result") or "") or p.stderr or out or f"exit code {p.returncode}", 300))
     sub = str(j.get("subtype") or "success")
@@ -14344,8 +14768,11 @@ def overview_inputs():
     pg = cached(("progress",), 15, progress)
     facts, seen = [], {}
     lines = [r["line"] for r in rows]
-    for e in sorted(pg.get("entries") or [], key=lambda e: e.get("mtime") or 0, reverse=True)[:30]:
-        if e.get("kind") not in ("report", "baseline"):
+    cur_ev = pg.get("current") or ""
+    for e in sorted(pg.get("entries") or [], key=lambda e: e.get("mtime") or 0, reverse=True)[:60]:
+        if e.get("kind") not in ("report", "baseline", "scorer"):
+            continue
+        if e.get("kind") == "scorer" and (e.get("evaluator") != cur_ev or not settled(e) or e.get("vnum") is None):
             continue
         for ln in lines:   # per area, the newest result this summary sees (the page tells a newer one apart)
             if e.get("id") == ln or str(e.get("id") or "").startswith(ln + "-"):
@@ -14353,6 +14780,7 @@ def overview_inputs():
         rr = e.get("real") or {}
         facts.append(f"- {datetime.fromtimestamp(e['mtime']):%Y-%m-%d %H:%M} {e.get('id')} {e.get('version')} on {e.get('suite')} "
                      f"({e.get('evaluator')})" + (" [a baseline: the bar a new version must beat]" if e.get("kind") == "baseline" else "")
+                     + (f" [the scorer's rows: clean = clean in all {e.get('runs')} runs]" if e.get("kind") == "scorer" else "")
                      + f": mean T2 {e.get('mean_t2')}"
                      + (f", real boards {rr.get('n')}: mean T2 {rr.get('mean_t2')}"
                         + (f", clean {rr.get('clean')}" if rr.get("clean_rate") is not None else "") if rr.get("n") else "")
@@ -14418,7 +14846,7 @@ OUTCOMES = ("best", "kept", "dropped", "unclear", "testing", "waiting", "scored"
 OUTCOME_WORD = {"best": "best so far", "kept": "an improvement", "dropped": "no improvement", "unclear": "unclear",
                 "testing": "being tested now", "waiting": "waiting for its score", "scored": "scored"}
 STATUS_WORD = {"active": "main focus", "exploring": "side bet", "small": "fine-tuning", "parked": "done for now",
-               "done": "done", "queued": "not started", "retired": "dropped", "other": ""}
+               "done": "done", "queued": "not started", "retired": "dropped", "paused": "paused", "other": ""}
 TREE_NEWS_GAP = 20 * 60
 TREE_REUSE_S = 3 * 3600
 
@@ -14475,10 +14903,11 @@ def pending_candidates():
 
 
 def scored_versions(entries, lines):
-    """(line, version) -> the Referee's scored reports of it (JSON reports only: baselines are re-measurements)."""
+    """(line, version) -> the Referee's scored reports of it and the scorer's rows of it (baselines are
+    re-measurements)."""
     out = {}
     for e in entries:
-        if e.get("kind") != "report" or e.get("vnum") is None:
+        if e.get("kind") not in ("report", "scorer") or e.get("vnum") is None:
             continue
         ln = line_of_entry(e, lines)
         if ln:
@@ -14501,9 +14930,10 @@ def tree_inputs():
     rows = m.get("rows", [])
     if not rows:
         return None
+    rows = rows + [dict(r, line=x, label=x, also=[]) for r in rows for x in r.get("also") or []]   # their own lanes
     lines = [r["line"] for r in rows]
     pg = cached(("progress",), 15, progress)
-    entries = pg.get("entries") or []
+    entries = [e for e in pg.get("entries") or [] if settled(e)]
     titles = report_titles()
     hist = ledger_history()
     pend = pending_candidates()
@@ -14512,6 +14942,7 @@ def tree_inputs():
         rr = e.get("real") or {}
         facts.append(f"- {datetime.fromtimestamp(e['mtime']):%Y-%m-%d %H:%M} {e.get('id')} {e.get('version')} on "
                      f"{e.get('suite') or '?'} ({e.get('evaluator')})" + (" [baseline]" if e.get("kind") == "baseline" else "")
+                     + (f" [the scorer's rows, {e.get('runs')} run(s)]" if e.get("kind") == "scorer" else "")
                      + f": mean T2 {e.get('mean_t2')}"
                      + (f", real boards {rr.get('n')}: mean T2 {rr.get('mean_t2')}"
                         + (f", clean {rr.get('clean')}" if rr.get("clean_rate") is not None else "") if rr.get("n") else "")
@@ -14569,8 +15000,8 @@ Answer with one JSON object and nothing else:
    "metric": "what its numbers measure, at most 70 characters, like \\"connections routed on the 56 real test boards\\"",
    "versions": [{{"v": 4, "what": "what this version changed or tried, at most 60 characters, like \\"Packs parts in rows, then swaps pins\\"",
      "when": "the date of its result, or of its registration if unscored, as YYYY-MM-DD, or \\"\\"",
-     "result": "its main result in plain words, at most 50 characters, like \\"99.5% routed, 19 of 34 clean\\"",
-     "score": "the share of connections routed (T2) on the line's main test set, 0 to 1, or null",
+     "result": "its main result in plain words, at most 50 characters, like \\"43 of 56 boards clean\\"",
+     "score": "the share of the line's main test-set boards that come out clean in every run under the newest rules (0 to 1), or null",
      "delta": "the change against the best version before it, like \\"+1.4 points\\", at most 20 characters, or \\"\\"",
      "outcome": "one of: best (the line's best version now), kept (an improvement when it came, since overtaken), dropped (scored, no real improvement), unclear (scored, no clear verdict), testing (being scored or tested now), waiting (built or registered, no score yet)"}}]}}]}}
 Every line under RESEARCH LINES appears once, with "versions": [] if none was built. Versions oldest first, each
@@ -14652,8 +15083,10 @@ def tree_from_scores(inp):
                 suites[e.get("suite")] = suites.get(e.get("suite"), 0) + 1
                 if e.get("decision") == "promote":
                     wins[e.get("suite")] = wins.get(e.get("suite"), 0) + 1
-        # its main test set: where it was promoted most, else where it was scored most
-        main = max(wins, key=lambda s: wins[s]) if wins else max(suites, key=lambda s: suites[s]) if suites else ""
+        # its main test set: the active one of its scorer rows (7.16), else where it was promoted most, else scored most
+        sa = area_scores([ln], [e for es_ in reps.values() for e in es_ if e.get("kind") == "scorer"],
+                         read(ROOT / "eval/VERSION").strip(), {})
+        main = sa["suite"] if sa else max(wins, key=lambda s: wins[s]) if wins else max(suites, key=lambda s: suites[s]) if suites else ""
         vs = []
         for v in sorted(reps):
             es = sorted(reps[v], key=lambda e: ((e.get("suite") == main), e["mtime"]))
@@ -14662,18 +15095,25 @@ def tree_from_scores(inp):
             outc = {"promote": "kept", "reject": "dropped", "inconclusive": "unclear"}.get(dec, "scored")
             t2 = _real_t2(e)
             rr = e.get("real") or {}
+            if e.get("kind") == "scorer":   # the clean share is the score now
+                vs.append({"v": v, "what": "", "when": datetime.fromtimestamp(e["mtime"]).strftime("%Y-%m-%d"),
+                           "result": f"{rr.get('clean')} of {rr.get('n')} clean" + (f" ({e.get('suite')})" if e.get("suite") != main else ""),
+                           "score": rr.get("clean_rate") if e.get("suite") == main else None, "delta": "",
+                           "outcome": "best" if sa and e is sa["best"] else "scored", "_t": e["mtime"]})
+                continue
             res = (f"{_pct(t2)}% routed" if t2 is not None else "") + (
                 f", {rr.get('clean')} of {rr.get('n')} clean" if rr.get("n") and rr.get("clean_rate") is not None else "")
             vs.append({"v": v, "what": "", "when": datetime.fromtimestamp(e["mtime"]).strftime("%Y-%m-%d"),
                        "result": res + (f" ({e.get('suite')})" if e.get("suite") != main and e.get("suite") else ""),
                        "score": t2 if e.get("suite") == main else None, "delta": "", "outcome": outc, "_t": e["mtime"]})
         kept = [x for x in vs if x["outcome"] == "kept"]
-        if kept:
+        if kept and not any(x["outcome"] == "best" for x in vs):
             max(kept, key=lambda x: x["_t"])["outcome"] = "best"
         for x in vs:
             x.pop("_t", None)
         out["lines"].append({"line": ln, "tag": "", "about": "", "parent": "", "from_version": None,
-                             "metric": f"connections routed on {main}" if main else "", "versions": vs})
+                             "metric": (f"boards clean on {main}" if sa else f"connections routed on {main}") if main else "",
+                             "versions": vs})
     return out
 
 
@@ -14719,6 +15159,12 @@ def tree_layout(base, inp):
         pass
     pend = (inp or {}).get("pending") or []
     titles = (inp or {}).get("titles") or []
+    try:
+        pg = cached(("progress",), 15, progress)
+        sc = [e for e in pg.get("entries") or [] if e.get("kind") == "scorer"]
+        scores_for = {ln: area_scores([ln], sc, pg.get("current") or "", pg.get("champions") or {}) for ln in lines}
+    except Exception:  # noqa: BLE001
+        scores_for = {}
     seen_ts = {}   # (line, version) -> when the Referee's records first show it: orders a day's versions across lines
     for (l2, v2), es in scored_versions((inp or {}).get("entries") or [], lines).items():
         seen_ts[(l2, v2)] = min(e["mtime"] for e in es)
@@ -14745,6 +15191,28 @@ def tree_layout(base, inp):
                 v["outcome"] = "waiting" if v.get("score") is None and not v.get("result") else "scored"
         for n in live_v - have:
             vs.append({"v": n, "what": "", "when": "", "result": "", "score": None, "delta": "", "outcome": "testing"})
+        sa = scores_for.get(ln)
+        if sa:   # the scorer's rows (7.16): every scored version, with its clean boards on the line's active set
+            for e in sa["versions"]:
+                if e["id"] != ln:
+                    continue
+                res = f"{e['real']['clean']} of {e['real']['n']} clean"
+                x = next((v for v in vs if v["v"] == e["vnum"]), None)
+                if x is None:
+                    vs.append({"v": e["vnum"], "what": "", "when": datetime.fromtimestamp(e["mtime"]).strftime("%Y-%m-%d"),
+                               "result": res, "score": e["real"]["clean_rate"], "delta": "",
+                               "outcome": "testing" if e["vnum"] in live_v else "scored"})
+                else:
+                    x["result"] = x.get("result") or res
+                    if x.get("score") is None:
+                        x["score"] = e["real"]["clean_rate"]
+                    if x["outcome"] == "waiting":
+                        x["outcome"] = "scored"
+            if not any(v["outcome"] == "best" for v in vs) and sa["best"]["id"] == ln:
+                bx = next((v for v in vs if v["v"] == sa["best"]["vnum"]), None)
+                if bx and bx["outcome"] not in ("testing", "dropped"):
+                    bx["outcome"] = "best"
+            a = dict(a, metric=a.get("metric") or f"boards clean on {sa['suite']}")
         vs.sort(key=lambda x: x["v"])
         st = STRATEGIES.get(ln)
         tag = st[0] if st else (a.get("tag") or humanize(ln))
@@ -15763,59 +16231,59 @@ def results_view():
         r = e.get("real") or {}
         return r.get("mean_t2") if r.get("n") else e.get("mean_t2")
 
+    sc = [e for e in entries if e.get("kind") == "scorer"]
     cards = []
     for r in sorted(rows, key=lambda r: (KIND_ORDER.get(r["kind"], 6), lines.index(r["line"]))):
-        if r["kind"] in ("queued", "retired"):
+        if r["kind"] in ("queued", "retired", "paused"):
             continue
         line = r["line"]
-        mine = [e for e in entries if e.get("id") == line or str(e.get("id") or "").startswith(line + "-")]
-        champ, best, rank = None, None, None
-        for s, c in champs.items():   # where it is the champion: under the rules in force, a decision suite (dev-*,
-            cid, _, ver = str(c.get("champion") or "").partition("@")   # as in the versions chart), most real boards, newest
-            if cid != line:
-                continue
-            vnum = int(re.sub(r"\D", "", ver)) if re.sub(r"\D", "", ver) else None
-            cand = [e for e in mine if e.get("suite") == s and e.get("vnum") == vnum and
-                    (not c.get("evaluator") or e.get("evaluator") == c.get("evaluator"))]
-            b = max(cand, key=lambda e: e["mtime"]) if cand else None
-            rk = (bool(current) and c.get("evaluator") == current, b is not None, s.startswith("dev"),
-                  ((b or {}).get("real") or {}).get("n") or 0, (b or {}).get("mtime") or 0)
-            if rank is None or rk > rank:
-                champ, best, rank = (s, c), b, rk
-        newest = max((e for e in mine if e.get("kind") == "report" and (not champ or e.get("suite") == champ[0])),
-                     key=lambda e: e["mtime"], default=None)
-        e = best or newest
+        ids = [line] + list(r.get("also") or [])
+        mine = [e for e in entries if e.get("kind") in ("report", "baseline") and line_of_entry(e, ids)]
+        a = area_scores(ids, sc, current, champs)
         state, pv = area_state(r)
-        card = {"line": line, "name": area_name(line, pv), "chip": CHIP.get(r["kind"], r.get("status") or ""), "kind": r["kind"],
+        newest_rep = max((e for e in mine if e.get("kind") == "report"), key=lambda e: e["mtime"], default=None)
+        card = {"line": line, "name": area_title(r, pv), "chip": CHIP.get(r["kind"], r.get("status") or ""), "kind": r["kind"],
                 "big": None, "big_label": "", "sentence": state, "chips": [],
-                # its newest report on any suite: a plain story older than this may not know of it
-                "latest_ts": max((x["mtime"] for x in mine if x.get("kind") in ("report", "baseline") and x.get("mtime")),
+                # its newest result: a plain story older than this may not know of it
+                "latest_ts": max([x["mtime"] for x in mine if x.get("mtime")] + ([a["newest"]["mtime"]] if a else []),
                                  default=None)}
-        if e and val(e) is not None:
-            card["big_ts"] = e.get("mtime")
-            card["big"] = f"{_pct(val(e))}%"
-            card["big_label"] = "of connections routed" + (" (informational)" if "informational" in str(e.get("evaluator")) else "")
-            rr = e.get("real") or {}
-            if rr.get("n"):
-                known = rr.get("clean_rate") is not None or rr.get("clean")   # a baseline file may not record it
-                card["detail"] = f"{e.get('version') or ''} on {rr['n']} real boards" + \
-                    (f": {rr.get('clean', 0)} come out fully clean." if known else ".")
-            else:
-                card["detail"] = f"{e.get('version') or ''} on {e.get('n') or '?'} boards of {e.get('suite')}."
-            card["detail"] = card["detail"].strip()
-            card["chips"].append(f"{e.get('suite')} · {e.get('evaluator')}")
-            if best:
-                card["chips"].append("best so far")
+        job = next((j for j in running_jobs
+                    if any(area_guess(j["id"] + " " + (j.get("title") or ""), j.get("cmd") or "", [i]) == i for i in ids)), None)
+        if a:
+            b, rr = a["best"], a["best"]["real"]
+            card["big_ts"] = b["mtime"]
+            card["big"] = f"{rr['clean']} of {rr['n']}"
+            card["big_label"] = "boards clean"
+            card["detail"] = (f"{b['name']}, the best on {suite_word(a['suite'])} under the rules in force ({a['evaluator']}), "
+                              f"clean in all {b['runs']} runs" if b["runs"] > 1 else
+                              f"{b['name']}, the best on {suite_word(a['suite'])} under the rules in force ({a['evaluator']})")
+            ch = a.get("champion")
+            if ch:
+                ce = ch.get("entry")
+                card["champion"] = {"name": ch["name"], "provisional": ch["provisional"],
+                                    "clean": ce["real"]["clean"] if ce else None, "n": ce["real"]["n"] if ce else None}
+                if ce is b:
+                    card["chips"].append("the champion" + (" (provisional)" if ch["provisional"] else ""))
+                else:
+                    card["chips"].append(f"champion: {ch['name']}" + (" (provisional)" if ch["provisional"] else "")
+                                         + (f", {ce['real']['clean']} of {ce['real']['n']}" if ce else ""))
+            nw = a["newest"]
+            if nw is not b:
+                card["chips"].append(f"newest: {nw['name']}, {nw['real']['clean']} of {nw['real']['n']}")
+            card["chips"].append(f"{a['suite']} · rules {a['evaluator']}")
+            card["boards_at"] = {"suite": a["suite"], "col": b["col"]}
+        elif job:
+            card["big"], card["muted"] = "Running", True
+            card["detail"] = f"{job_plain(job, lines)['title']}: running for {ago_text(time.time() - job['start'])}."
         else:
-            job = next((j for j in running_jobs if area_guess(j["id"] + " " + (j.get("title") or ""), j.get("cmd") or "", lines) == line), None)
-            card["big"] = "Running" if job else "No score yet"
-            card["muted"] = True
-            if job:
-                card["detail"] = f"{job_plain(job, lines)['title']}: running for {ago_text(time.time() - job['start'])}."
-        if newest and newest is not best and newest.get("decision"):
-            card["chips"].append(f"newest: {newest.get('version')} {newest.get('decision')}")
-        if (newest or {}).get("hidden") and (newest["hidden"] or {}).get("answer"):
-            card["chips"].append(f"hidden test: {newest['hidden']['answer']}")
+            card["big"], card["muted"] = "No score yet", True
+        if job:
+            pr = job.get("progress") or {}
+            card["chips"].insert(0, "scoring now" + (f": {pr['done']} of {pr['total']}" if pr.get("total") else ""))
+        if newest_rep and newest_rep.get("decision"):
+            card["chips"].append(f"newest verdict: {newest_rep.get('version')} {newest_rep.get('decision')}")
+        if (newest_rep or {}).get("hidden") and (newest_rep["hidden"] or {}).get("answer"):
+            card["chips"].append(f"hidden test: {newest_rep['hidden']['answer']}")
         if r.get("due"):
             card["chips"].append({"gate": "checkpoint due", "plateau": "plateau: small changes next",
                                   "pivot": "small changes used up"}.get(r["due"], r["due"]))
@@ -15823,7 +16291,53 @@ def results_view():
             card["chips"].append("pinned by you")
         cards.append(card)
 
-    # the main router's versions on its test set, with the reference routers
+    # the router's versions on its active test set: boards clean in every run, with the reference routers
+    versions = None
+    a = area_scores(["fr-keepout"], sc, current, champs)
+    if a:
+        es = [e for e in a["versions"] if e["id"] == "fr-keepout"]
+        ch_v = (a.get("champion") or {}).get("v")
+        vrows = []
+        for e in sorted(es, key=lambda e: e["vnum"])[-8:][::-1]:
+            rr = e["real"]
+            note = "best so far" if e is a["best"] else ""
+            if e["vnum"] == ch_v:
+                note = (note + ", " if note else "") + "champion" + (" (provisional)" if a["champion"]["provisional"] else "")
+            vrows.append({"label": e["version"], "note": note, "value": rr["clean_rate"], "clean": rr["clean"], "n": rr["n"],
+                          "runs": e["runs"], "kind": "best" if e is a["best"] else "version", "suite": a["suite"], "col": e["col"],
+                          "file": ""})
+        for e in sorted(a["refs"], key=lambda e: e["name"]):
+            rr = e["real"]
+            vrows.append({"label": e["name"], "note": "reference", "value": rr["clean_rate"], "clean": rr["clean"], "n": rr["n"],
+                          "runs": e["runs"], "kind": "ref", "suite": a["suite"], "col": e["col"], "file": ""})
+        versions = {"line": "fr-keepout", "name": area_name("fr-keepout"), "suite": a["suite"], "suite_name": suite_word(a["suite"]),
+                    "evaluator": a["evaluator"], "rows": vrows, "lo": 0.0, "real": True, "boards": a["boards"], "metric": "clean"}
+    else:
+        versions = _versions_from_reports(entries, champs, current)
+
+    ov = safe_overview() or {}
+    stories = {a["line"]: a for a in ov.get("areas") or [] if isinstance(a, dict) and a.get("line")}
+    for c in cards:   # each area's progress in plain words, from the overview's writer
+        if c["line"] in stories:
+            c["story"] = stories[c["line"]]
+            c["story_seen"] = (ov.get("seen") or {}).get(c["line"])   # the newest result of the area it was written from
+    son, swhy = BRIEF.enabled("overview")
+    return {"cards": cards[:5], "versions": versions, "decisions": decisions_today(m, entries),
+            "current": current, "today": lv["today"], "steps_today": steps_today(),
+            "story_ts": ov.get("ts"), "story_old": bool(ov.get("old")), "story_news": bool(ov.get("news")),
+            "story_on": son, "story_why": swhy, "github": github_status()}
+
+
+def _versions_from_reports(entries, champs, current):
+    """The main router's versions from the Referee's JSON reports (share of connections routed): before 7.16's
+    results from the scorer's rows, and for a sandbox that has no scorer rows."""
+    entries = [e for e in entries if e.get("kind") in ("report", "baseline")]
+
+    def val(e):
+        if not e:
+            return None
+        r = e.get("real") or {}
+        return r.get("mean_t2") if r.get("n") else e.get("mean_t2")
     versions = None
     ch = max(champs.items(), default=None,   # as the cards rank: the rules in force, a dev-* suite, the most real boards
              key=lambda sc: (bool(current) and sc[1].get("evaluator") == current, sc[0].startswith("dev"),
@@ -15865,18 +16379,7 @@ def results_view():
             versions = {"line": cid, "name": area_name(cid), "suite": suite, "evaluator": ev, "rows": vrows, "lo": lo,
                         "real": any((e.get("real") or {}).get("n") for e in es),
                         "boards": max([(e.get("real") or {}).get("n") or 0 for e in es] or [0])}
-
-    ov = safe_overview() or {}
-    stories = {a["line"]: a for a in ov.get("areas") or [] if isinstance(a, dict) and a.get("line")}
-    for c in cards:   # each area's progress in plain words, from the overview's writer
-        if c["line"] in stories:
-            c["story"] = stories[c["line"]]
-            c["story_seen"] = (ov.get("seen") or {}).get(c["line"])   # the newest result of the area it was written from
-    son, swhy = BRIEF.enabled("overview")
-    return {"cards": cards[:5], "versions": versions, "decisions": decisions_today(m, entries),
-            "current": current, "today": lv["today"], "steps_today": steps_today(),
-            "story_ts": ov.get("ts"), "story_old": bool(ov.get("old")), "story_news": bool(ov.get("news")),
-            "story_on": son, "story_why": swhy, "github": github_status()}
+    return versions
 
 
 def steps_today():
@@ -16203,6 +16706,14 @@ def ask_context(question_id):
             parts.append("Ledger history: " + " | ".join(m["history"][:6]))
     except Exception:  # noqa: BLE001
         pass
+    dg = results_digest()
+    if dg:
+        parts.append("Results under the rules in force, from the scorer's per-board rows (exact):\n" + "\n".join("- " + x for x in dg))
+    parts.append("Where things are on the dashboard: Results (each area's best version and its clean boards, the router's "
+                 "versions chart, the strategy tree); Boards (every board of a test set against every version: the chips at "
+                 "the top pick the test set, the sets scored under the rules in force come first; click a square to see the "
+                 "designer's board next to that version's); History (cycles, commits, events, usage per day); Now (what "
+                 "runs, with a progress bar for scoring jobs; what needs you).")
     parts.append("STATUS.md:\n" + read(ROOT / "STATUS.md", 6000))
     for r in [r for r in jsonl(ROOT / "registry/tokens.jsonl", last=14) if not r.get("dry_run")][-10:]:
         parts.append(f"Step {r.get('step')} ended {str(r.get('ts'))[5:16]}" + (" (error)" if r.get("is_error") else "") +
@@ -16517,7 +17028,17 @@ def explorer_runs():
 
 
 def _base_suite(s):
-    return re.sub(r"-w\d+$", "", s)
+    return re.sub(r"-(?:w\d+|rs)$", "", s)
+
+
+def suite_about(sid):
+    base = _base_suite(sid)
+    about = SUITE_ABOUT.get(base, "")
+    if sid.endswith("-rs"):
+        about = (about + "; " if about else "") + "scored with each board's own fab rules (rules e9 and later)"
+    elif sid != base:
+        about = (about + "; " if about else "") + "scored with the newer width rule"
+    return about
 
 
 def _first(paths):
@@ -16617,30 +17138,30 @@ def _col_key(line, v, ev):
 
 def explorer_suites():
     runs = explorer_runs()
+    cur = read(ROOT / "eval/VERSION").strip()
     by = {}
     for r in runs:
-        s = by.setdefault(r["suite"], {"id": r["suite"], "runs": 0, "newest": 0, "kinds": set(), "ids": set()})
+        s = by.setdefault(r["suite"], {"id": r["suite"], "runs": 0, "newest": 0, "kinds": set(), "ids": set(),
+                                        "boards": set(), "evs": set()})
         s["runs"] += 1
         s["newest"] = max(s["newest"], r["mtime"])
         s["kinds"].add(r["kind"])
         s["ids"].add(r["id"])
+        for x in _run_file_rows(r["file"], r["kind"]):
+            s["boards"].add(x["board"])
+            if x["evaluator"]:
+                s["evs"].add(x["evaluator"])
     out = []
     for s in by.values():
-        boards = set()
-        for r in runs:
-            if r["suite"] == s["id"]:
-                boards.update(x["board"] for x in _run_file_rows(r["file"], r["kind"]))
         base = _base_suite(s["id"])
-        about = SUITE_ABOUT.get(base, "")
-        if s["id"] != base:
-            about = (about + "; " if about else "") + "scored with the newer width rule"
         nv = len({run_version(i)[1] for i in s["ids"]})
-        out.append({"id": s["id"], "about": about, "boards": len(boards), "runs": s["runs"], "newest": s["newest"],
-                    "kind": "place" if "place" in s["kinds"] else "route", "versions": nv,
-                    # a test set of its own, or one-off runs (a set named after a commit, a stale or unscored run)
-                    "main": s["id"] in SUITE_ORDER or base in SUITE_ABOUT or nv >= 2})
+        main = s["id"] in SUITE_ORDER or base in SUITE_ABOUT or nv >= 2   # else one-off runs (a set named after a commit)
+        out.append({"id": s["id"], "about": suite_about(s["id"]), "boards": len(s["boards"]), "runs": s["runs"],
+                    "newest": s["newest"], "kind": "place" if "place" in s["kinds"] else "route", "versions": nv,
+                    "main": main, "active": main and bool(cur) and cur in s["evs"], "rules": sorted(s["evs"])})
     rank = {k: i for i, k in enumerate(SUITE_ORDER)}
-    out.sort(key=lambda s: (rank.get(s["id"], 99), -s["newest"]))
+    # the sets scored under the rules in force first, the most recently scored first (7.16); then the usual order
+    out.sort(key=lambda s: (not s["active"], -s["newest"] if s["active"] else 0, rank.get(s["id"], 99), -s["newest"]))
     return out
 
 
@@ -16721,9 +17242,13 @@ def explorer_view(suite):
     for c in columns:
         c.pop("order", None)
         c["runs"] = sorted(set(c["runs"]))
-    base = _base_suite(suite)
-    about = SUITE_ABOUT.get(base, "") + ("; scored with the newer width rule" if suite != base else "")
-    return {"suite": suite, "about": about, "w1": suite != base, "boards": binfo,
+    try:   # a column a running job writes now: it grows board by board
+        live_cmds = " ".join(f"{j['id']} {j.get('cmd') or ''}" for j in job_rows(12) if j.get("running"))
+    except Exception:  # noqa: BLE001
+        live_cmds = ""
+    for c in columns:
+        c["live"] = any(rid in live_cmds for rid in c["runs"])
+    return {"suite": suite, "about": suite_about(suite), "w1": bool(re.search(r"-w\d+$", suite)), "boards": binfo,
             "columns": columns, "cells": out_cells, "evaluators": evs, "newest_evaluator": newest_ev,
             "bands": [{"key": k, "name": n, "about": a} for _t, k, n, a in BANDS],
             "words": {t: error_word(t) for c in out_cells.values() for x in c.values() for t, _m in x["top"]}}
@@ -17234,7 +17759,7 @@ if __name__ == "__main__":
   --blue: #6AA6F5; --blue-2: #9CC5FF; --blue-wash: #182A44;
   --warn: #F0A740; --warn-wash: rgba(240,167,64,.13);
   --serious: #F2784B; --crit: #F2784B; --crit-2: #F7A784; --crit-wash: rgba(242,120,75,.14);
-  --r-lead: #6AA6F5; --r-builder: #F0A740; --r-referee: #4CC38A; --r-supervisor: #C79BFF; --r-claude: #9a7fe0;
+  --r-lead: #6AA6F5; --r-builder: #F0A740; --r-referee: #4CC38A; --r-supervisor: #C79BFF; --r-claude: #9a7fe0; --r-dashboard: #8B95A1;
   --series: #6AA6F5; --series-2: #F0A740; --ref: #8B95A1;
   --sub: #0e231b; --sub-edge: #e6dfbd; --pad: #cdb36b; --via: #c3cbd0; --drill: #07100c;
   --l0: #e8673f; --l1: #d8b43a; --l2: #a07ce6; --l3: #3fbfa6; --l4: #e07aa8; --l5: #8bc34a; --lB: #3d9be0;
@@ -17252,7 +17777,7 @@ if __name__ == "__main__":
   --blue: #2F6FD0; --blue-2: #2559A8; --blue-wash: #E2ECFB;
   --warn: #A86F00; --warn-wash: rgba(168,111,0,.10);
   --serious: #C8502A; --crit: #C8502A; --crit-2: #A9401E; --crit-wash: rgba(200,80,42,.10);
-  --r-lead: #2F6FD0; --r-builder: #C47A10; --r-referee: #1E8A55; --r-supervisor: #7A4FC8; --r-claude: #7a5cc8;
+  --r-lead: #2F6FD0; --r-builder: #C47A10; --r-referee: #1E8A55; --r-supervisor: #7A4FC8; --r-claude: #7a5cc8; --r-dashboard: #75858f;
   --series: #2F6FD0; --series-2: #B8740F; --ref: #75858f;
   --sub: #d6e2d9; --sub-edge: #2f3e45; --pad: #a4842c; --via: #66757d; --drill: #f7f9fa;
   --l0: #c4471e; --l1: #8f700a; --l2: #6b4bb8; --l3: #12806b; --l4: #b23d72; --l5: #4f7d17; --lB: #1d6fb0;
@@ -17957,6 +18482,12 @@ table.bx thead .bxbn { z-index: 4; }
 .bxch .tt em { font-style: normal; color: var(--good-2); font-weight: 600; }
 .bxch.base b { color: var(--ink-2); }
 .bxch.old { opacity: .7; }
+.bxch.focus { box-shadow: inset 0 -3px 0 var(--accent); }
+.bxch b { white-space: normal; overflow-wrap: anywhere; }
+.bxnew, .bxlive { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 600; vertical-align: 1px; }
+.bxnew { background: var(--accent-wash-2); color: var(--accent-2); }
+.bxlive { background: var(--good-wash, rgba(76,195,138,.14)); color: var(--good-2); }
+.bxset.older { opacity: .75; }
 tr.bxband td { background: var(--page); }
 tr.bxband .bxbn > div { padding: 10px 10px 4px; }
 tr.bxband .bxbn b { font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
@@ -18159,6 +18690,10 @@ tr.bxband td.bxbt em { font-style: normal; color: var(--ink); font-weight: 600; 
       <div class="note" id="stnote"></div>
     </section>
     <div class="rcards" id="rcards"><div class="empty">Loading…</div></div>
+    <section class="card" id="vcard" hidden>
+      <div><h2 id="vtitle">Router versions</h2><div class="sub" id="vsub2"></div></div>
+      <div id="vrows" class="sect" style="gap:10px"></div>
+    </section>
     <section class="card" id="dcard">
       <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2>What changed in the last day</h2><span class="sub" id="dsum"></span></div>
       <div id="drows"></div>
@@ -18166,10 +18701,6 @@ tr.bxband td.bxbt em { font-style: normal; color: var(--ink); font-weight: 600; 
     </section>
     <details class="card oldprog" id="oldprog">
       <summary>Raw data, for experts: every version's numbers, steps and usage per day</summary>
-      <section class="card" id="vcard" hidden style="margin-top:12px">
-        <div><h2 id="vtitle">Router versions</h2><div class="sub" id="vsub2"></div></div>
-        <div id="vrows" class="sect" style="gap:10px"></div>
-      </section>
       <button type="button" class="linkbtn" id="ledgerlink" style="margin-top:12px">The lead's full ledger, in its own words</button>
       <div class="kpis" id="kpis"></div>
       <div class="grid2">
@@ -18185,7 +18716,7 @@ tr.bxband td.bxbt em { font-style: normal; color: var(--ink); font-weight: 600; 
           <div class="body"><div class="legend" id="tlegend"></div><div id="tchart"></div></div>
         </div>
         <div class="card ocard">
-          <header><div><h2>Claude usage per day</h2><div class="sub">List-price estimate of each role's sessions (your plan isn't billed per token).</div></div></header>
+          <header><div><h2>Claude usage per day</h2><div class="sub">List-price estimate of each role's sessions, of pcb's sessions that apply your approvals (Claude) and of the dashboard's own writers (your plan isn't billed per token).</div></div></header>
           <div class="body"><div class="legend" id="ulegend"></div><div id="uchart"></div></div>
         </div>
       </div>
@@ -18244,10 +18775,11 @@ const fmt3 = (n) => n == null || isNaN(n) ? "–" : n.toFixed(3);
 const pct = (n, d = 1) => n == null || isNaN(n) ? "–" : (n * 100).toFixed(d) + "%";
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ROLES = ["lead", "builder", "referee", "supervisor"];
-const ROLE_NAME = {lead: "Lead", builder: "Builder", referee: "Referee", supervisor: "Supervisor", claude: "Claude"};
+const ROLE_NAME = {lead: "Lead", builder: "Builder", referee: "Referee", supervisor: "Supervisor", claude: "Claude",
+                   dashboard: "Dashboard writers"};
 const STEP_NAME = {"lead:PLAN": "Lead plans", "builder": "Builder works", "referee": "Referee checks", "lead:REVIEW": "Lead reviews", "supervisor": "Supervisor checks"};
 function cssv(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-const roleColor = (r) => cssv("--r-" + (ROLES.includes(r) || r === "claude" ? r : "lead"));
+const roleColor = (r) => cssv("--r-" + (ROLES.includes(r) || r === "claude" || r === "dashboard" ? r : "lead"));
 const nowS = () => Date.now() / 1000;
 function ago(ts) {
   if (!ts) return "";
@@ -18439,7 +18971,7 @@ function renderControl() {
     b.disabled = false;
   };
   const n = $("ctlnote"), last = c.last;
-  if (c.stop_requested) { n.hidden = false; n.textContent = "Pause requested: the run stops when the current step ends. Keep going cancels it."; }
+  if (c.stop_requested && c.can_keep_going) { n.hidden = false; n.textContent = "Pause requested: the run stops when the current step ends. Keep going cancels it."; }
   else if (last && (last.running || nowS() - last.ts < 120)) {
     n.hidden = false;
     const what = {pause: "Pausing", resume: "Starting the cycles", keep_going: "Cancelling the pause"}[last.action] || last.action;
@@ -18719,7 +19251,8 @@ function renderFocus() {
     const facts = el("div", "jobfacts");
     const fact = (k, v) => { const s = el("span"); s.append(k + " ", v instanceof Node ? v : el("b", null, v)); facts.append(s); };
     fact("status", f.running ? "running" : f.lost ? "stopped without an exit code" : f.exit === "0" ? "finished" : f.exit ? "failed, exit " + f.exit : "–");
-    if (f.progress) fact("progress", `${f.progress.done} of ${f.progress.total}`);
+    if (f.progress) fact("progress", `${f.progress.done} of ${f.progress.total}${f.progress.unit ? " " + f.progress.unit : ""}`);
+    if (f.progress && f.progress.clean != null) fact("clean so far", String(f.progress.clean));
     if (f.eta) fact("about", dur(f.eta) + " left");
     const w = f.work || {};
     if (f.running && w.procs) fact("working", `${w.procs} process${w.procs > 1 ? "es" : ""}${w.top ? ", busiest " + w.top : ""}${w.cpu != null ? ", " + Math.round(w.cpu) + "% CPU" : ""}`);
@@ -18727,7 +19260,7 @@ function renderFocus() {
     fj.append(facts);
     if (f.running) { const bar = el("div", "bar2" + (f.progress ? "" : " ind")), fill = el("i"); fill.style.width = f.progress ? Math.round(100 * f.progress.done / Math.max(1, f.progress.total)) + "%" : "30%"; bar.append(fill); fj.append(bar); }
     if (f.log && f.log.length) { const d = el("details", "fold"); d.dataset.k = "joblog"; d.append(el("summary", null, "The end of its log"), el("div", "loglines", f.log.join("\n"))); fj.append(d); }
-    else fj.append(el("div", "note", f.running ? "Its log is empty so far: many jobs write it only when they finish." : "It wrote no log."));
+    else fj.append(el("div", "note", f.running ? (f.progress && f.progress.file ? "Its log is empty so far; its scores come in board by board (the progress above)." : "Its log is empty so far: many jobs write it only when they finish.") : "It wrote no log."));
     if (f.cmd) { const d = el("details", "more"); d.append(el("summary", null, "Its command"), el("div", "loglines", f.cmd)); fj.append(d); }
   }
   if (f.kind === "holdout" && f.practice) { fj.hidden = false; fj.append(el("div", "notice", "A practice run on a few practice boards, before the real hidden test: it checks that the tool works with this version. " + (f.running ? "Its yes or no will be no verdict." : ["yes", "no"].includes(f.answer) ? "It ran through; its yes or no is no verdict." : "It didn't run through: see below."))); }
@@ -19203,7 +19736,7 @@ function renderResults() {
   if (gh) {
     const a = el("a", null, gh.repo); a.href = "https://github.com/" + gh.repo; a.target = "_blank"; a.rel = "noopener";
     gb.append("On GitHub: ", a);
-    if (gh.ok) gb.append(` · updated ${ago(gh.pushed)}, with the README's latest results`);
+    if (gh.ok) gb.append(gh.pushed ? ` · updated ${ago(gh.pushed)}, with the README's latest results` : " · set up, not pushed yet (pcb github push sends it now)");
     else gb.append(` · not updated: ${gh.error || "not pushed yet"}`);
     if (gh.key) {
       const d = el("details", "fold"); d.dataset.k = "ghkey"; d.open = ghOpen;
@@ -19240,13 +19773,14 @@ function renderResults() {
     };
     if (st && !stale) {
       storyParts(d, false);
-      if (exact) { const x = el("div", "rexact", "Referee's figure: " + exact); if (c.big_ts) x.title = `From its report of ${hhmm(c.big_ts)}`; d.append(x); }
+      if (exact) { const x = el("div", "rexact", "Exact figure: " + exact); if (c.big_ts) x.title = `From the scorer's rows, newest at ${hhmm(c.big_ts)}`; d.append(x); }
     } else {
       const big = el("div", "big" + (c.muted ? " muted" : "")); big.append(el("b", null, c.big || "–")); if (c.big_label) big.append(el("span", null, c.big_label)); d.append(big);
       if (c.detail) d.append(el("div", "ink2", c.detail));
       if (stale) d.append(el("div", "rstale", `Newer results than its plain summary (from ${hhmm(R.story_ts)}): ${paused || "a new summary is on its way."}`));
       else if (c.sentence) d.append(el("div", "muted", c.sentence));
     }
+    if (c.boards_at) { const a = el("button", "linkbtn", "See its boards"); a.type = "button"; a.onclick = () => openBoardsAt(c.boards_at.suite, c.boards_at.col); d.append(a); }
     const nver = st ? (st.history || []).length : 0;
     const more = el("details", "fold"); more.dataset.k = "area:" + c.line;
     more.append(el("summary", null, stale ? "Its plain summary, from before these results" : nver ? `What comes next, and its ${nver} version${nver === 1 ? "" : "s"}` : "More"));
@@ -19270,20 +19804,22 @@ function renderResults() {
   const v = R.versions, vc = $("vcard");
   vc.hidden = !v;
   if (v) {
-    $("vtitle").textContent = `${v.name}: connections routed, version by version`;
-    $("vsub2").textContent = `On ${v.suite}${v.boards ? ` (${v.boards} real boards)` : ""}, evaluator ${v.evaluator}. Newest first, with the reference routers below. Click a bar for its boards.`;
+    const clean = v.metric === "clean";
+    $("vtitle").textContent = clean ? `${v.name}: boards clean, version by version` : `${v.name}: connections routed, version by version`;
+    $("vsub2").textContent = clean ? `On ${v.suite_name || v.suite} (${v.suite}, ${v.boards} boards), rules ${v.evaluator}: boards clean in every run of the version. Newest first, with the reference routers below. Click a bar for its boards.`
+      : `On ${v.suite}${v.boards ? ` (${v.boards} real boards)` : ""}, evaluator ${v.evaluator}. Newest first, with the reference routers below. Click a bar for its boards.`;
     const rows = $("vrows"); rows.textContent = "";
     const span = Math.max(0.001, 1 - v.lo);
     for (const r of v.rows) {
       const d = el("div", "vrow" + (r.kind === "best" ? " best" : r.kind === "ref" ? " ref" : ""));
       const l = el("span", "vl"); l.append(r.label); if (r.note) l.append(el("span", r.kind === "best" ? "" : "muted", " · " + r.note)); if (r.kind === "best") l.lastChild.style.color = "var(--good-2)";
       const b = el("div", "vb"), fill = el("i"); fill.style.width = r.value == null ? "0" : Math.max(0, Math.min(100, 100 * (r.value - v.lo) / span)) + "%"; b.append(fill);
-      b.title = "Show its boards"; b.onclick = () => openReportBoards(r.file, r.label);
-      d.append(l, b, el("span", "vv", r.value == null ? "–" : (100 * r.value).toFixed(1) + "%"));
+      b.title = "Show its boards"; b.onclick = () => clean ? openBoardsAt(r.suite, r.col) : openReportBoards(r.file, r.label);
+      d.append(l, b, el("span", "vv", r.value == null ? "–" : clean ? `${r.clean} of ${r.n}` : (100 * r.value).toFixed(1) + "%"));
       rows.append(d);
     }
     const ax = el("div", "vaxis"), mid = el("div", "vb");
-    for (const t of [v.lo, (v.lo + 1) / 2, 1]) mid.append(el("span", null, Math.round(100 * t) + "%"));
+    for (const t of [v.lo, (v.lo + 1) / 2, 1]) mid.append(el("span", null, clean ? String(Math.round(t * (v.boards || 0))) : Math.round(100 * t) + "%"));
     ax.append(el("span", "vl"), mid, el("span", "vv")); rows.append(ax);
   }
   const st = R.steps_today || {};
@@ -19372,7 +19908,7 @@ function renderStrategyTree(which) {
   }
   box.textContent = "";
   const note = X.note ? $(X.note) : el("div");
-  note.textContent = T.source === "reports" ? (T.on === false ? `Plain labels are off (${T.why}): the tree shows the Referee's scored reports only.` : "From the Referee's scored reports for now; plain labels for every version are being written.")
+  note.textContent = T.source === "reports" ? (T.on === false ? `Plain labels are off (${T.why}): the tree shows each version's score only.` : "Each version's score for now; plain labels for every version are being written.")
     : T.ts ? `Written ${ago(T.ts)} from the lead's ledger and the Referee's reports${T.news ? "; newer results came in since, so it is written again soon" : ""}.` : "";
   if (!T.rows.length) { box.append(el("div", "empty", T.source === "error" ? "The tree couldn't be read: " + (T.error || "") : "No version has been built yet.")); if (X.more) $(X.more).hidden = true; return; }
   const rows = stRows(X), limit = X.all ? rows.length : X.limit, shown = rows.slice(0, limit);
@@ -19470,7 +20006,8 @@ async function openReportBoards(file, label) {
   if (!file) return;
   if (!P) { try { P = await api("/api/progress"); } catch (e) { return; } }
   const e = (P.entries || []).find((x) => x.file === file);
-  if (e) openBoards(e, P.entries.filter((x) => x.suite === e.suite && x.evaluator === e.evaluator));
+  if (e && e.kind === "scorer") { openBoardsAt(e.suite, e.col); return; }   // the scorer's own rows: the Boards tab (7.16)
+  if (e) openBoards(e, P.entries.filter((x) => x.suite === e.suite && x.evaluator === e.evaluator && x.kind !== "scorer"));
   else openText(file.replace(/\.json$/, ".md"), label, file);
 }
 $("ledgerlink").onclick = () => openText("comms/plans/methods.md", "Research areas: the lead's ledger");
@@ -19481,20 +20018,24 @@ $("oldprog").addEventListener("toggle", () => { if ($("oldprog").open) { refresh
 // opens that board under that version: the designer's board beside the version's result (two pictures that move
 // together), KiCad's errors marked on them, the numbers side by side, and a box to send the lead your idea.
 const BX_SET = {"dev-v2": "Router test", "dev-v2-w1": "Router test, new width rule", "place-v2": "Placement test",
+                "dev-v2-rs": "Router test, each board's own rules", "place-v2-rs": "Placement test, each board's own rules",
                 "place-v2-w1": "Placement test, new width rule", "place-v1": "First placement test",
                 "place-v1-w1": "First placement test, new width rule", "dev-v1": "Older router set",
                 "dev-v1-w1": "Older router set, new width rule", "smoke-v1": "Quick check", "dev": "Older router set",
                 "smoke": "Quick check"};
 const BX_STATE_WORD = {clean: "clean in every run", some: "clean in some runs", close: "almost: 97% or more routed, at most 5 errors",
                        fail: "not clean", bad: "failed: no legal board", none: "not scored"};
-let BX = null, BXS = null, BXW = {}, bxSuite = "", bxSort = "size", bxSel = null, bxL = null, bxR = null, bxMore = false;
+let BX = null, BXS = null, BXW = {}, bxSuite = "", bxSort = "size", bxSel = null, bxL = null, bxR = null, bxMore = false, bxFocus = "";
+let BX_SEEN = 0;   // when you last looked at the Boards tab: what came after is marked new (7.16)
+try { BX_SEEN = +localStorage.getItem("pcb-bx-seen") || 0; } catch (e) {}
 const BXM = {};   // layout numbers by board file and gap, as the PC measured them
 try {
-  bxSuite = localStorage.getItem("pcb-bx-suite") || "";
+  bxSuite = sessionStorage.getItem("pcb-bx-suite") || "";   // a new visit opens on the newest set under the rules in force
   bxSort = localStorage.getItem("pcb-bx-sort") || "size";
   $("bxold").checked = localStorage.getItem("pcb-bx-old") === "1";
 } catch (e) {}
-const bxSetName = (id) => BX_SET[id] || id;
+const bxSetName = (id) => BX_SET[id] || (/-rs$/.test(id) && BX_SET[id.replace(/-rs$/, "")] ? BX_SET[id.replace(/-rs$/, "")] + ", each board's own rules" : id);
+const bxNew = (ts) => !!(BX_SEEN && ts && ts > BX_SEEN);
 const bxWord = (t) => BXW[t] || String(t || "").replace(/_/g, " ");
 
 async function loadBoards() {
@@ -19509,8 +20050,15 @@ async function loadBoards() {
   }
   const j = await api("/api/explorer?suite=" + encodeURIComponent(bxSuite));
   if (j.suite !== bxSuite) return;   // you picked another set meanwhile
-  if (BX && sig(BX) === sig(j)) return;
+  try { localStorage.setItem("pcb-bx-seen", String(Math.floor(Date.now() / 1000))); } catch (e) {}
+  if (BX && sig(BX) === sig(j) && !bxFocus) return;
   BX = j; renderBxTable();
+}
+function openBoardsAt(suite, col) {   // from Results: that test set, scrolled to that version's column
+  bxSuite = suite; bxSel = null; BX = null; bxFocus = col || "";
+  try { sessionStorage.setItem("pcb-bx-suite", suite); } catch (e) {}
+  $("bxdet").hidden = true;
+  showTab("boards"); refreshBoards();
 }
 function renderBxSets() {
   const box = $("bxsets"); box.textContent = "";
@@ -19519,11 +20067,13 @@ function renderBxSets() {
     if (extra.includes(s) && !bxMore) continue;
     const b = el("button", "bxset"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(s.id === bxSuite));
     b.append(el("b", null, bxSetName(s.id)), el("span", null, `${s.boards} boards · ${s.versions} version${s.versions === 1 ? "" : "s"} · ${s.id}`));
-    b.title = s.about || s.id;
+    if (bxNew(s.newest)) b.querySelector("b").append(el("span", "bxnew", "new"));
+    if (s.main && !s.active && (BXS || []).some((x) => x.active)) b.classList.add("older");
+    b.title = (s.about || s.id) + (s.rules && s.rules.length ? ` (scored with rules ${s.rules.join(", ")})` : "");
     b.onclick = () => {
       if (bxSuite === s.id) return;
       bxSuite = s.id; bxSel = null; BX = null; $("bxdet").hidden = true;
-      try { localStorage.setItem("pcb-bx-suite", s.id); } catch (e) {}
+      try { sessionStorage.setItem("pcb-bx-suite", s.id); } catch (e) {}
       renderBxSets(); const w = $("bxwrap"); w.textContent = ""; w.append(el("div", "empty", "Loading…"));
       refreshBoards();
     };
@@ -19574,8 +20124,12 @@ function renderBxTable() {
   cd.append(el("div", "nm", `${BX.boards.length} boards`), el("div", "sz", "pads · nets · copper layers"));
   corner.append(cd); hr.append(corner);
   for (const c of cols) {
-    const h = el("th", "bxch" + (c.v == null ? " base" : "") + (c.older_rules ? " old" : ""));
-    h.append(el("b", null, c.name), el("div", "ev", `rules ${c.evaluator || "?"} · ${c.n_runs} run${c.n_runs === 1 ? "" : "s"}${c.partial ? " · some boards" : ""}`));
+    const h = el("th", "bxch" + (c.v == null ? " base" : "") + (c.older_rules ? " old" : "") + (bxFocus === c.key ? " focus" : ""));
+    h.dataset.col = c.key;
+    const nm = el("b", null, c.name);
+    if (c.live) nm.append(el("span", "bxlive", "scoring now"));
+    else if (bxNew(c.newest)) nm.append(el("span", "bxnew", "new"));
+    h.append(nm, el("div", "ev", `rules ${c.evaluator || "?"} · ${c.n_runs} run${c.n_runs === 1 ? "" : "s"}${c.partial ? " · some boards" : ""}`));
     const tt = el("div", "tt"); tt.append(el("em", null, `${c.totals.clean_all} clean`), ` of ${c.totals.scored}`);
     if (c.totals.t2 != null) tt.append(el("br"), `${pct(c.totals.t2, 1)} routed`);
     h.append(tt);
@@ -19607,6 +20161,11 @@ function renderBxTable() {
   }
   t.append(tb); wrap.append(t);
   wrap.scrollLeft = keepX; wrap.scrollTop = keepY;
+  if (bxFocus) {   // came from Results: show that version's column
+    const th = wrap.querySelector(`th.bxch[data-col="${CSS.escape(bxFocus)}"]`);
+    bxFocus = "";
+    if (th) wrap.scrollLeft = Math.max(0, th.offsetLeft - wrap.clientWidth / 2 + th.offsetWidth / 2);
+  }
 }
 function bxCellBtn(c, b, x) {
   const st = bxState(x), btn = el("button", "bxc s-" + st); btn.type = "button";
@@ -20140,7 +20699,7 @@ function renderThroughput() {
   legend($("tlegend"), ser.map((s) => ({name: s.name, color: s.color, sq: true})));
   barChart($("tchart"), {title: "steps per day", labels, series: ser, tipTitle: (i) => `${pd[i].day}: ${pd[i].cycles} cycles, ${dur(pd[i].wall_s)} of agent time`});
   const us = H.usage || [];
-  const roles = ROLES.filter((r) => us.some((u) => u.roles[r]));
+  const roles = [...ROLES, "claude", "dashboard"].filter((r) => us.some((u) => u.roles[r]));
   const user = roles.map((r) => ({name: ROLE_NAME[r], color: roleColor(r), values: us.map((u) => u.roles[r] || 0)}));
   legend($("ulegend"), user.map((s) => ({name: s.name, color: s.color, sq: true})));
   barChart($("uchart"), {title: "usage per day", labels: us.map((u) => u.day.slice(5)), series: user, fmt: (v) => "$" + v.toFixed(2), fmtTick: (v) => "$" + v});
@@ -20266,6 +20825,19 @@ function renderRequests() {
     const d = el("details", "fold"); d.dataset.k = "past";
     d.append(el("summary", null, `Answered or set aside (${past.length})`));
     for (const t of past) d.append(ticketRow(t));
+    list.append(d);
+  }
+  const failed = Array.isArray(R.failed) ? R.failed : [];
+  if (failed.length) {   // approved, but pcb couldn't apply it: never asked again, until you try again (7.16)
+    const d = el("details", "fold"); d.dataset.k = "failed";
+    d.append(el("summary", null, `Approved, not applied yet (${failed.length})`));
+    for (const x of failed) {
+      const row = el("div", "done-row");
+      row.append(`${x.title || x.key}: couldn't apply it (${x.why || "no reason given"})${x.tries > 1 ? `, ${x.tries} tries` : ""} · ${ago(x.mtime)} `);
+      const b = el("button", "linkbtn", "Try again"); b.type = "button";
+      b.onclick = async () => { b.disabled = true; try { await post("/api/decide", {key: x.key, decision: "retry"}); b.textContent = "Queued"; setTimeout(refreshRequests, 600); } catch (e) { b.textContent = "Couldn't: " + e.message; } };
+      row.append(b); d.append(row);
+    }
     list.append(d);
   }
   for (const q of Array.isArray(R.replies_other) ? R.replies_other : []) list.append(replyRow(q, "Your answer to a note the lead has changed since"));
@@ -21466,4 +22038,153 @@ Goal: the group planner of program.md's Method direction 1 (step by step in docs
 @@@ task: builder 2 [learn] Label the designers' boards: groups, via clusters, order
 Goal: the data for the grouping model (program.md, Method direction 3; docs/PCB_GROUP_ROUTING_PLAN.md, "The grouping model"). From the designers' routed boards (runs/fixtures/*/raw.kicad_pcb, and the dev pool's others through ~/pcb-data/fetch-more.sh; never the hidden test's), write one record per board: its connections; the pairs the designer routed side by side (gap up to 1.25 times the minimum, for 3 mm or more); its via clusters (vias within 1.5 mm of each other); and the nesting order inside each group (the inner wire first). The script goes in router/learn/, the records under runs/ (git-ignored), and a short summary with counts in docs/. No GPU yet. Budget: 2 builder steps.
 #==> END group_plan.md
+#==> BEGIN promotion_plan.md
+@@@ program: Plateau and pivot rules
+## Plateau and pivot rules
+Simplified on 2026-10-14 (the clean-boards plan; the layout numbers came with the group-routing plan, 2026-10-15);
+promotion changed on 2026-10-16 (the provisional-champion plan); this replaces the longer rules that were here.
+- One number decides: clean boards under the Goal contract. A version is a gain when, against its line's best on the
+  same suite, it makes at least 2 more boards clean in every run (or 1 more large board), makes no board that was
+  clean in every run unclean, adds no T0 or T1 failure, and its mean T2 falls by at most 0.005.
+- Layout numbers, reported for every scored board, the version's beside the designer's: wires side by side (the share
+  of wire length running next to another net's wire at up to 1.25 times the minimum gap), wasted gaps (gap area wider
+  than the minimum but too narrow for another wire), via spots (vias within 1.5 mm of each other count as one spot)
+  and area per required connection (wire length times width plus gap). At equal clean boards, a version that is
+  better on at least two of them and worse on none is a gain too.
+- Fast loop: the builder tries each change first on the boards it targets plus 5 boards that are clean now (its own
+  runs with the scorer, informational: minutes, not hours) and submits a candidate only when it fixes at least one
+  target board and breaks none. The Referee screens a candidate with one run of the whole suite, and runs it 3 times
+  only to confirm a gain before a promotion.
+- Promotion (provisional champions, 2026-10-16): a confirmed gain makes the version its line's champion at once,
+  marked provisional in scoreboard/champions.json (status "provisional", with the last champion the hidden test
+  confirmed beside it); the pin of the placement suites' inner router moves to a new router champion the same way.
+  Nothing waits for the hidden test. It checks the newest provisional champion against the last confirmed one at the
+  next run available (at most 4 hidden-test runs a calendar month, one per decision; one run covers the provisional
+  champions before it): "not worse" (no fewer clean boards, no more T0 or T1 failures) confirms it; a no rolls the line
+  back to the last confirmed champion, the pin with it, and the versions promoted since are screened again against it.
+- Plateau: 6 builder steps in a row on a line without a gain. Then the lead writes in the ledger, in at most 5 lines,
+  which failure cluster the next steps attack (the largest group of failing boards by error type in the newest
+  scores), or parks the line with the condition that would reopen it.
+- Measuring is capped: at most 1 step in 5 (Referee steps, and builder steps on eval/, scoreboard/ or reports) goes to
+  measuring, re-measuring or scorer work; the rest goes to making boards clean. The lead keeps the share of the last
+  20 steps in STATUS.md (Now) and cuts measuring tasks while it is above that.
+- The scorer is frozen: after the releases approved in this file (e9, and e10 if needed) no evaluator release, suite
+  change, re-measuring campaign or report-format change, unless you ask for one or a scorer bug makes a board count
+  wrongly (then one fix and one release request, decided in pcb inbox). Scores compare within a release; nothing is
+  measured again only to compare across releases.
+- No waiting cycles: when the next useful step needs your answer, the lead asks once (a request, or a "[human]" note),
+  gives the builder and the Referee work that doesn't depend on it, and if there is none, writes a line starting with
+  "WAITING FOR OWNER:" (and the question) at the top of STATUS.md's Now section. pcb then pauses the cycles until you
+  answer. The lead removes that line once the answer is in.
+- None of this needs your approval beyond "Needs your approval". The lead notes gains, plateaus and parks in STATUS.md.
+@@@ program: Approved by you (2026-10-16)
+## Approved by you (2026-10-16)
+The provisional-champion plan; these need no request:
+- Promotions no longer wait for the hidden test (Plateau and pivot rules, Promotion). Router v34, whose gain over
+  Router v30 the Referee confirmed on the router test set under e9, becomes the provisional champion now, and the
+  placement suites' inner router moves from v21 to v34; placement's own champions follow the same rule.
+- The first hidden-test run of November checks the provisional router champion against Router v21, the last one it
+  confirmed.
+@@@ doc: docs/PCB_PROVISIONAL_CHAMPION.md
+# Provisional champions (approved 2026-10-16)
+
+## Why
+A promotion needed the hidden test's "not worse", and the hidden test runs at most 4 times a calendar month. October's
+runs were used up by mid-month, so from 2026-10-11 nothing could be promoted: Router v34 makes 43 of the router test
+set's 56 boards clean (clean in all 3 runs, rules e9) while the champion, Router v21, makes 32; and the placement suites
+kept routing every placement with v21, so placement was judged with a router 11 boards worse than the best one.
+
+## The rule now
+1. A confirmed gain (program.md, Plateau and pivot rules) promotes at once. scoreboard/champions.json marks the new
+   champion "provisional" and keeps the last champion the hidden test confirmed beside it.
+2. The placement suites' pinned inner router moves to a new router champion the same way: placement is always measured
+   with the best router we have.
+3. The hidden test still runs at most 4 times a calendar month, one run per decision. Each run checks the newest
+   provisional champion against the last confirmed one; one run covers the provisional champions before it.
+4. "Not worse" (no fewer clean boards, no more T0 or T1 failures) confirms it. A no rolls the line back to the last
+   confirmed champion, the pin with it, and the versions promoted since are screened again against that one.
+
+## What changes on the dashboard
+Results and the Boards tab show the champion with "provisional" beside it until the hidden test confirms it.
+@@@ message
+Third update, approved by me on 2026-10-16: provisional champions. Promotions no longer wait for the hidden test (program.md, Plateau and pivot rules, Promotion; "Approved by you (2026-10-16)"; docs/PCB_PROVISIONAL_CHAMPION.md). Why: October's hidden-test runs are used up, so the champion stayed Router v21 (32 of 56 clean) while Router v34 makes 43, and placement was measured with v21. At this plan: the Referee makes Router v34 the provisional champion and moves the placement suites' inner router to v34 (task labelled provisional-champion), and the first hidden run of November checks v34 against v21. Placement and joint-search promotions follow the same rule from now on.
+@@@ task: referee 0 [promote] Router v34 becomes the provisional champion; placement's inner router moves to v34 (approved 2026-10-16)
+Goal: program.md's Promotion rule as approved on 2026-10-16 (docs/PCB_PROVISIONAL_CHAMPION.md). 1. In scoreboard/champions.json, for the router suites (dev-v2 and its e9 set dev-v2-rs, dev-v1 if it has one): champion fr-keepout@v34, status "provisional", since 2026-10-16, confirmed_champion fr-keepout@v21, with the e9 results it was confirmed on. 2. Move the placement suites' pinned inner router from v21 to v34 the way program.md's Method direction says the pin moves, and re-score the placement champion (grid packing) and the newest placement versions once under it (one run each, informational until confirmed). 3. Note in STATUS.md (Now) that v34 is the provisional champion and that the first hidden-test run of November checks it against v21. No hidden-test run now. Budget: 2 referee steps.
+#==> END promotion_plan.md
+#==> BEGIN call_count.py
+#!/usr/bin/env python3
+"""PostToolUse hook, installed by pcb 7.16 for the request comms/rfc/2026-10-14-tool-call-counter-hook.md (approved by
+the human): counts the tool calls of this session's step and tells the agent its count at 40, 55 and 70 calls and at
+its role's limit (the cycle driver flags 60 for the lead and the builder, 80 for the Referee), then every 10 calls past
+it. Counts live in runs/state/calls/<session>.n, one byte per call, so parallel calls each count. It never blocks a
+call and always exits 0."""
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+CAPS = {"lead": 60, "builder": 60, "referee": 80, "supervisor": 30}
+
+
+def main():
+    try:
+        data = json.load(sys.stdin)
+    except (ValueError, OSError):
+        return
+    sid = str(data.get("session_id") or "")
+    if not sid or len(sid) > 120 or not all(c.isalnum() or c in "-_" for c in sid):
+        return
+    root = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[2])
+    d = root / "runs/state/calls"
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+        f = d / f"{sid}.n"
+        fd = os.open(f, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+        try:
+            os.write(fd, b".")
+        finally:
+            os.close(fd)
+        n = f.stat().st_size
+    except OSError:
+        return
+    if n == 1:   # a new step: forget the counts of steps older than two days
+        cut = time.time() - 2 * 86400
+        for old in d.iterdir():
+            try:
+                if old.stat().st_mtime < cut:
+                    old.unlink()
+            except OSError:
+                pass
+    role = os.environ.get("PCB_ROLE") or ""
+    try:
+        cap = int(os.environ.get("PCB_CALL_CAP") or CAPS.get(role, 60))
+    except ValueError:
+        cap = 60
+    marks = sorted({40, 55, 70, cap} | {cap + 10 * k for k in range(1, 30)})
+    due = [m for m in marks if m <= n]
+    if not due:
+        return
+    m = due[-1]
+    try:   # each mark once, even when parallel calls pass it together
+        os.close(os.open(d / f"{sid}.m{m}", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644))
+    except OSError:
+        return
+    who = f"the {role}" if role else "this session"
+    if n >= cap:
+        msg = (f"{n} tool calls so far in this step (each parallel call counts): at or past the limit of {cap} for "
+               f"{who}. Finish the item you are on, write your handoff and end the step.")
+    else:
+        msg = (f"{n} tool calls so far in this step (each parallel call counts; the driver flags {cap} for {who}). "
+               "Keep to your plan's checkpoint and stop point.")
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": msg}}))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:  # noqa: BLE001 - a counter must never get in the way
+        pass
+    sys.exit(0)
+#==> END call_count.py
 __PCB_EMBEDDED_DATA__
