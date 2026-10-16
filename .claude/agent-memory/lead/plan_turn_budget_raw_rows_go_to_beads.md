@@ -1,0 +1,11 @@
+---
+name: plan-turn-budget-raw-rows-go-to-beads
+description: PLAN stays under ~40 turns: questions needing raw eval rows, logs or code go into the next bead's PART 1, not into PLAN; playbook plan-window-step
+metadata:
+  type: feedback
+---
+PLAN hit the 60-turn cap in 3 of 5 cycles (Oct 15-16; supervisor pcb-1cua): about half the calls were my own reading of raw eval rows, candidate JSONs and code, which the Referee often re-ran anyway.
+
+**Why:** a cut PLAN loses its last item (memory) and costs ~1.6 USD; the analysis belongs to the role that owns the files.
+
+**How to apply:** in PLAN, read only STATUS, handoffs, ops report, bd, ledger cells (cut -c). Any "why does X stop / which boards flip" question becomes PART 1 of the builder or Referee bead (table from stored files, run folder named). Follow playbooks/_inbox/plan-window-step.md (PLAN c20261016-014019 took ~22 calls). Avoid `$(...)`, loops, quoted braces in Bash (guard refuses); use a script file. Memory update last.
