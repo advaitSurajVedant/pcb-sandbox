@@ -15,3 +15,4 @@ fr-keepout@v22
 fr-keepout@v23
 fr-keepout@v29
 fr-keepout@v30
+fr-keepout@v31
