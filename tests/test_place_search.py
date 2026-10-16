@@ -197,3 +197,23 @@ def test_v4_order_spread3_first_and_stop_when_complete(tmp_path):
     log = ps.search(inp, fx, out, 400, tmp_path / "w4", rf, vf, pf, p0_fn=lambda p: True, v4=True)
     assert log["version"] == 4 and log["returned"] == "spread3" and out.read_text() == SP3
     assert [t["setting"] for t in log["trials"]] == [ps.STATE0[0], "spread3"]   # complete at once: spread0, icm4 not tried
+
+
+def test_wide_routes_all_variants_together_and_picks_best(tmp_path):
+    vals = {S0: (0, 3, 0), SP3: (0, 2, 0), SP0: (0, 1, 0), ICM: (0, 2, 0)}
+    inp, fx, pf, rf, vf = _fake(tmp_path, vals, sleep=0.3)
+    out = tmp_path / "o" / "out.kicad_pcb"
+    t0 = time.monotonic()
+    log = ps.search(inp, fx, out, 400, tmp_path / "w", rf, vf, pf, pair=True, p0_fn=lambda p: True, v4=True, wide=True)
+    assert log["returned"] == "spread0"
+    assert [t["setting"] for t in log["trials"]] == ["v4-spread2", "spread3", "spread0", "icm4"]
+    assert time.monotonic() - t0 < 1.0   # 4 routes of 0.3 s overlapped
+    assert all(t["status"] == "ok" for t in log["trials"])
+
+
+def test_wide_off_is_pair_only(tmp_path):
+    vals = {S0: (0, 3, 0), SP3: (0, 2, 0), SP0: (0, 1, 0), ICM: (0, 2, 0)}
+    inp, fx, pf, rf, vf = _fake(tmp_path, vals)
+    out = tmp_path / "o" / "out.kicad_pcb"
+    log = ps.search(inp, fx, out, 30, tmp_path / "w", rf, vf, pf, pair=True, p0_fn=lambda p: True, v4=True)
+    assert log["returned"] == "spread3"   # budget too small for a third route: pair only

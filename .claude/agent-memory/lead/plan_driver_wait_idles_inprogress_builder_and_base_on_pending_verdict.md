@@ -11,7 +11,8 @@ Referee job (131 min on 2026-10-16 with pcb-i5ps step 2 pending; 947 min of job-
 **How to apply:** at PLAN, `git log --format=%s | rg job-wait` for waits; RFC filed 2026-10-16
 (driver-wait-counts-builder-in-progress, task pcb-rqwm, option A = 2 lines). Interim B, disclosed to the human:
 the builder ends an unfinished step with `bd update <id> --status open`. Check at REVIEW that it did; drop B once the
-human answers.
+human answers. 2026-10-16 c095139: the builder did NOT (pcb-k29a left in_progress, B lived only in STATUS Next);
+I reopened it at REVIEW and put the B line into the bead's notes: a multi-step bead must carry B itself.
 
 Base rule when the base version's verdict comes AFTER the builder's step in the same cycle (builder runs before the
 Referee): base the fix on the likely best (screen PASS, lost 0, confirm runs stored) with its stored Referee runs as
