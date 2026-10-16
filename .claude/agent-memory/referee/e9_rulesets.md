@@ -176,3 +176,9 @@ LESSON: a screen "gained" count mixes boards the best NEVER made clean with its 
 STEP 10-16 08:51 (c20261016-083549-c1, ~25 calls): pcb-p9r8 CLOSED v34 line_gain YES vs v30 (43 vs 37 every run, +6, lost 0,
 mean T2 .980091). pcb-0frl LAUNCHED: job e9-js4-screen-20261016-084954 (job commit 0bf541e6, ~1 h). NEXT = handoff
 2026-10-16-v34-gain-js4-launch.md. Bash: a `for` loop is refused (simple_expansion) → pass several files to one jq.
+STEP 10-16 09:48 (c20261016-093253-c1): pcb-0frl SCREEN PASS (js-v4 16 vs placement-v4 13, +3 medium, lost 0). pcb-2mk2
+r2 job e9-js4-confirm-r2-20261016-094412; r3 after it (aa_runs.py is router-only: place confirms = jobs back to back).
+Place verdict tool scoreboard/tools/e9_place_gain.py (1-run bar, placed-bytes layout filter), freeze record
+runs/referee/pcb-2mk2/freeze.json. NEXT = handoff 2026-10-16-js4-screen-pass-confirm-r2.md. LESSONS: place_release
+writes rows.jsonl into the MAIN tree as boards finish (born ~2 min after launch) → freeze a verdict tool BEFORE the
+launch, not during the run; a control cfg's "out" stem must differ from the cfg's own name (it overwrote it).

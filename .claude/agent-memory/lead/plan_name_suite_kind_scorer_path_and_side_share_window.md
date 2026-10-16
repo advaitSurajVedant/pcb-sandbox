@@ -12,3 +12,6 @@ routing spec and had to append a correction note.
 **How to apply:** `rg -n "^def " eval/run_suite.py eval/place_suite.py` before writing the control line. Side-line share
 "at least 1 in 4, blocks of 2+": after a 2-step side block the active line may take up to 6 steps; write that deadline
 in the ledger cell ([[plan-share-deadline-in-ledger-beats-bead-addendum]]).
+Read the rolling share in one call: `git log --format=%s | grep -E '\]\[(builder|referee)\]' | head -20` (REVIEW
+c20261016-093253: last 4 builder subjects = 1 placement + 3 router -> the next builder step must be placement); the
+same list gives the measuring share of the last 20.

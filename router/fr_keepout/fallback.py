@@ -29,6 +29,7 @@ def grid_extra_args() -> list:
 GRIDROUTE = Path(__file__).with_name("gridroute.py")
 GRID_NET_WIDTH = False  # v24 (pcb-rk3p): `--grid-net-width` draws each net at its own class width (extra argument)
 GRID_LEGAL = False  # v30 (pcb-8ynd): `--grid-legal` mask graphics + via clearance at start cells + PCB_TARGET (extra argument)
+GRID_FINE = False   # v36 (pcb-nbpp): a connection with "no path" is tried again at 0.05 mm pitch in a window around it
 GRID_RULES = False  # v23 (pcb-mh3e): `--grid-rules` adds ARC, HOLE and MASK rules to the grid (one extra argument)
 MIN_S = 8.0         # skip when less than this remains (a batch needs one A* ~3 s + refill/DRC ~5 s)
 PER_CONN_S = 40.0   # A* cap per connection
@@ -205,16 +206,22 @@ def fallback(out, input_board, deadline: float) -> dict:
     info["reserve_s"] = round(deadline - end, 1)
     state: dict = {"stop": False}
 
-    def route_pair(src: Path, dst: Path, net, ua, ub, cap) -> dict:
+    def route_pair(src: Path, dst: Path, net, ua, ub, cap, fine=False) -> dict:
         try:
             p = subprocess.run(["/usr/bin/python3", str(GRIDROUTE), str(src), str(dst), net, ua, ub,
                                 str(minima["min_track_width"]), str(minima["min_clearance"]),
                                 str(minima.get("min_copper_edge_clearance", 0.3)), str(cap)]
-                               + grid_extra_args(),
+                               + grid_extra_args() + (["grid-fine"] if fine else []),
                                capture_output=True, text=True, timeout=cap + 15)
-            return json.loads([ln for ln in p.stdout.splitlines() if ln.startswith("{")][-1])
+            res = json.loads([ln for ln in p.stdout.splitlines() if ln.startswith("{")][-1])
         except Exception as e:  # noqa: BLE001 - optional pass
             return {"ok": False, "error": f"{type(e).__name__}: {str(e)[:100]}"}
+        if not res.get("ok") and res.get("error") == "no path" and GRID_FINE and not fine:
+            info["fine_tried"] = info.get("fine_tried", 0) + 1
+            res = route_pair(src, dst, net, ua, ub, cap, fine=True)
+            if res.get("ok"):
+                info["fine_ok"] = info.get("fine_ok", 0) + 1
+        return res
 
     def evaluate(sub: list) -> tuple | None:
         """Chain the A* over `sub` starting from `out` into cand; refill; score."""
