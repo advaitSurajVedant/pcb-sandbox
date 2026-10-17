@@ -1,6 +1,6 @@
 ---
 name: provisional-champions
-description: pcb-it1r CLOSED 10-16; js-v4 pin-v34 row 19/35 = bar; pcb-3wlk js-v5 SCREEN PASS 21 vs 19 (19:19), r2 job pin34-js5-r2-20261016-192022 running, verdict cfg written; NEXT r3 then e9_place_gain
+description: pcb-it1r CLOSED 10-16; js-v4 pin-v34 row 19/35 = bar; pcb-3wlk js-v5 SCREEN PASS 21 vs 19; r2 exit 0; r3 job pin34-js5-r3-20261016-202122 running (commit fef3ba26), cfg has r3; NEXT e9_tables + e9_place_gain
 metadata:
   type: project
 ---
@@ -22,4 +22,9 @@ runs); use --source grid on a board where grid passed P0.
 --pin-spec; do NOT bridge a running job with wait_job.py (CLAUDE.md: never wait on a job inside a turn): poll,
 note, stop; write the verdict cfg right after a confirm launch, before its rows.jsonl is born (~2 min).
 Rows live in runs/eval/<run id>/place-v2-rs/rows.jsonl (count with wc -l only). r2: 19/35 rows at 19:47, 27/35 at 19:59.
+r2 ENDED exit 0 (~20:10). r3 = pin34-js5-r3-20261016-202122 (launched 20:21, job commit fef3ba26, same_cmd true);
+gain_cfg.json records + note already hold r3 (written before its rows). On r3 exit 0: e9_tables.py cmd from the cfg note,
+then e9_place_gain.py gain_cfg.json. Launch form that worked: tools/gpu-run pin34-js5-r3 uv run python
+eval/jobs/place_release.py <run id> ... --cpus 8-15,24-31 --cmd "<quoted place_search cmd>" --pin-spec <pin file>.
+pcb-gxqw is CLOSED (no grouping-model screen pending).
 After pcb-3wlk: pcb-gxqw (grouping-model-v1 dev-v2 screen) waits on builder pcb-foii registering grouping-model@v1.
