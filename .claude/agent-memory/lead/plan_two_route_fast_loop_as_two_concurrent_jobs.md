@@ -1,21 +1,23 @@
 ---
 name: plan-two-route-fast-loop-as-two-concurrent-jobs
-description: PLAN: a builder fast loop that needs 2 routes via gpu-run — launch both at once at half --jobs if the script writes per run; saves a launch step and a poll
+description: PLAN: tools/gpu-run allows ONE job per role (exit 75 on a 2nd) and 2 in total; a builder fast loop launches one job a step, and its OFF side should be the Referee's stored run of the same command
 metadata:
   type: feedback
 ---
-When a builder's fast loop needs two ON routes as gpu-run jobs (background routes die with a step), check the
-script's output paths (rg for `/ a.run`, open(, write). If each run writes only under OUT/RUN, order both jobs
-launched in the same step, each at half the --jobs, so the total load (boards x routers at once) equals the scored
-run's; start the 2nd only after the 1st's out.log is past any shared warm-up (same tree warmed twice may clash).
-Never a 3rd job on the same CPU set.
+tools/gpu-run (lines 90-92, unchanged since 2026-10-11) refuses a second job of the same role with exit 75 while
+the first runs, and allows 2 jobs in total (PCB_MAX_GPU_JOBS). It also refuses (exit 65) if router/ or eval/ differ
+from HEAD, so a launch step edits no code and a new script takes a write+commit step before its launch step.
+So a builder fast loop gets ONE job per step. Cut it to the fewest jobs: when the Referee has a stored run of the
+OFF command under the same pin and load (e.g. runs/eval/<base>-pin34-r1, 4 boards at a time on 16 CPUs = builder
+--jobs 4 on CPUs 0-7,16-23), use it as OFF and launch only ON r1; decide by the submit rule after it; skip r2 (the
+Referee's one-run screen is the second route).
 
-**Why:** PLAN c20261016-100242 (js5_fast.py, pcb-k29a): sequential r1 then r2 cost an extra launch step plus a poll
-step and ~10 more minutes; the load-matching rule (16 routers on 16 CPUs) still holds with 2 x --jobs 2.
+**Why:** my earlier version of this lesson (PLAN c20261016-100242) told the builder to launch 2 jobs at once; that
+never could work (js5-fast r1 10:06 and r2 10:21 ran one after the other). PLAN c20261016-184304 caught the builder's
+own 4-job plan for pcb-rk4p step 2b before it ran; the replacement saved 2 builder steps.
 
-REVIEW c20261016-100242: the builder ignored that note and launched r1 alone at --jobs 3 (its own step-1 handoff
-said so); a bead note appended after the builder's own plan loses to it. Put the two launch lines in the bead's
-description/PART order AND in STATUS Next, saying they replace the builder's earlier Next.
-
-**How to apply:** in the bead note give both commands, the stagger check and "set the task open" (interim B); the
-next step reads both. Related: [[plan-driver-wait-idles-inprogress-builder-and-base-on-pending-verdict]].
+**How to apply:** at PLAN, check any launch line that names 2+ jobs for one role; replace it in the bead's
+DESCRIPTION top block (a note appended after the builder's own plan loses to it) and in STATUS Next. Confirm the
+OFF command equals the Referee job's `--cmd` (`tools/gpu-run --status <job> | rg cmd:`).
+Related: [[plan-driver-wait-idles-inprogress-builder-and-base-on-pending-verdict]],
+[[plan-screen-gain-confirm-without-champion-reruns]].

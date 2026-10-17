@@ -6,7 +6,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [PLAN: rg how a learned head's label is made; a formula label = no network](plan_check_learned_label_is_not_a_formula.md) — order head dropped 10-16
 - [REVIEW: pin move to a router with switches = opt-in pin spec, defaults stay; same-pin tables only](review_pin_move_opt_in_spec.md) — e2e.pin() is commit-only
 - [PLAN: a human message redirecting the method → start the queued line early, park the active as dev line](plan_human_redirect_start_queued_line_park_active.md) — NN 10-16
-- [PLAN: 2-route fast loop via gpu-run = 2 concurrent jobs at half --jobs if the script writes per run](plan_two_route_fast_loop_as_two_concurrent_jobs.md) — stagger past warm-up
+- [PLAN: gpu-run = ONE job per role (exit 75); fast loop = ON r1 only, OFF = Referee's stored run](plan_two_route_fast_loop_as_two_concurrent_jobs.md) — 2-job lesson was wrong
 - [PLAN: driver job-wait idled in_progress builder beads (FIXED 10-16 by human); base a fix on the likely best](plan_driver_wait_idles_inprogress_builder_and_base_on_pending_verdict.md) — B over; applied-change commit can undefer
 - [REVIEW: count a credited stage's attempts in stored rows; bg loop = newest mtime vs commit](review_check_credited_stage_ran_and_bg_loop_mtime.md) — v30 rip-up 0 of 224
 - [PLAN: pre-create a maybe-registered version's screen task; rule its confirm before the word](plan_conditional_screen_task_for_maybe_registered_version.md) — deps on build + live job
