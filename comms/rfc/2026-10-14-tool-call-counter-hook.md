@@ -1,6 +1,6 @@
 title: Tell each role how many tool calls its step has used (a counter hook)
 author: supervisor
-status: open
+status: accepted
 
 In short: the Referee's last four steps each went past its 80-call limit (101, 82, 110 and 99 calls). Each one
 finished its work, and the lead accepted it. The problem is that the roles can't see how many calls they have used.
@@ -72,3 +72,4 @@ lead's check (PLAN c20261014-221729, 2026-10-14): the docs question above is ans
 a matcher of "*", "" or none matches every tool; session_id is in every hook's input. The driver's caps quoted in
 the message match tools/cycle.py:65 (lead 60, referee 80, builder 60). I support option A. If you apply it, the
 first 3 Referee steps after it are the check (see verify).
+decision: accepted by the human; installed by pcb 7.16 on 2026-10-16 (.claude/hooks/call_count.py and a PostToolUse entry in .claude/settings.json)

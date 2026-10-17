@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-16-builder-grouping-model-step1",
+  "role": "builder",
+  "task": "pcb-ytr6",
+  "hypothesis": "an MLP on connection-pair geometry predicts designer side-by-side grouping better than the geometric rule in groups.py",
+  "commit": "HEAD",
+  "config": {"model": "MLP 17-64-64-1", "features": "router/learn/label_pairs.py FEATURES", "candidate_filter": "ends within 5 mm or parallel<=10deg offset<=3 overlap>=3"},
+  "dataset": "runs/builder/grouping-model/train/dataset.npz (848 non-suite boards, 191997 pairs, 4541 positives)",
+  "seeds": [0],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "used": {"wall_s": 120, "gpu_h": 0},
+  "outputs": ["runs/builder/grouping-model/step1.json"],
+  "informational_metrics": {"dev_v2_all_F1_model": 0.377, "dev_v2_all_F1_groups_py": 0.150, "dev_v2_large_F1_model": 0.426, "dev_v2_large_F1_groups_py": 0.161},
+  "status": "done"
+}

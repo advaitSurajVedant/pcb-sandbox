@@ -195,7 +195,11 @@ def test_published_verdict_record():
         assert any(x.startswith("FOR THE LEAD TO OVERRULE") for x in rep["for_the_lead"])
     for x in rep["for_the_lead"]:
         assert x in md
-    assert "place-v2" not in (ROOT / "scoreboard/champions.json").read_text()
+    # the e7 block (live until pcb-it1r's e9 block of 2026-10-16 moved it under "previous") names no place-v2 champion
+    ch = json.loads((ROOT / "scoreboard/champions.json").read_text())
+    while ch.get("evaluator") != "e7":
+        ch = ch["previous"]
+    assert "place-v2" not in json.dumps(ch)
 
 
 def test_published_numbers_recompute_from_the_reports_own_tables():

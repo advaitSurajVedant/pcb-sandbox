@@ -30,16 +30,34 @@
     "autoAllowBashIfSandboxed": true,
     "allowUnsandboxedCommands": false,
     "failIfUnavailable": true,
-    "excludedCommands": ["tools/gpu-run *", "tools/holdout *"],
+    "excludedCommands": [
+      "tools/gpu-run *",
+      "tools/holdout *"
+    ],
     "filesystem": {
-      "denyRead": ["~/pcb-data/holdout", "~/.local/state/pcb/holdout"],
-      "allowWrite": ["~/.cache/uv", "~/.cache/pip", "~/.cache/kicad", "~/.config/kicad",
-                     "~/.local/share/kicad", "~/.cache/torch", "~/.cache/graphify-rebuild.log",
-                     "~/.java"]
+      "denyRead": [
+        "~/pcb-data/holdout",
+        "~/.local/state/pcb/holdout"
+      ],
+      "allowWrite": [
+        "~/.cache/uv",
+        "~/.cache/pip",
+        "~/.cache/kicad",
+        "~/.config/kicad",
+        "~/.local/share/kicad",
+        "~/.cache/torch",
+        "~/.cache/graphify-rebuild.log",
+        "~/.java"
+      ]
     },
     "network": {
-      "allowedDomains": ["pypi.org", "files.pythonhosted.org", "download.pytorch.org",
-                         "github.com", "*.githubusercontent.com"]
+      "allowedDomains": [
+        "pypi.org",
+        "files.pythonhosted.org",
+        "download.pytorch.org",
+        "github.com",
+        "*.githubusercontent.com"
+      ]
     }
   },
   "statusLine": {
@@ -49,19 +67,65 @@
   },
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session_start.py" } ] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session_start.py"
+          }
+        ]
+      }
     ],
     "PreToolUse": [
-      { "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit",
-        "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard.py" } ] },
-      { "matcher": "Bash",
-        "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/quiet_bash.py" } ] }
+      {
+        "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/quiet_bash.py"
+          }
+        ]
+      }
     ],
     "Stop": [
-      { "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop_check.py" } ] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop_check.py"
+          }
+        ]
+      }
     ],
     "SubagentStop": [
-      { "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop_check.py" } ] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop_check.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/call_count.py"
+          }
+        ]
+      }
     ]
   }
 }

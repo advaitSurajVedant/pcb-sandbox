@@ -1,0 +1,190 @@
+{
+ "suite": "place-v2-rs",
+ "tool": "scoreboard/tools/e9_tables.py",
+ "runs": [
+  {
+   "run": "joint-search-v4-place-v2-rs-e9-r1",
+   "dir": "runs/eval/joint-search-v4-place-v2-rs-e9-r1/place-v2-rs",
+   "kind": "place",
+   "rows_sha256": "eb75dcebb49ed1046f15532987f483d18c40d4ca1a486c2a3537b6c7812e0500",
+   "tree": "0bf541e6",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 35,
+    "bands": {
+     "small": {
+      "n": 12,
+      "clean": 9,
+      "mean_T2": 0.973849
+     },
+     "medium": {
+      "n": 18,
+      "clean": 6,
+      "mean_T2": 0.943332
+     },
+     "large": {
+      "n": 5,
+      "clean": 1,
+      "mean_T2": 0.772439
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 16,
+    "mean_T2": 0.929382,
+    "mean_T2_uncensored": 0.929382,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 94,
+    "T3_unmeasured": [],
+    "T3_all": 94,
+    "cap_flagged": [],
+    "P0_fails": [],
+    "layout_clean": {
+     "n": 16,
+     "side_by_side": 0.05375,
+     "wasted_mm2": 15.68317,
+     "via_spots": 7.875,
+     "area_per_join_mm2": 7.806641
+    }
+   }
+  },
+  {
+   "run": "joint-search-v4-place-v2-rs-e9-r2",
+   "dir": "runs/eval/joint-search-v4-place-v2-rs-e9-r2/place-v2-rs",
+   "kind": "place",
+   "rows_sha256": "1df7d2e1dfdf7d461f6f9659e9f282249bd2ce35c6a982f53a91e4fa9c3210c1",
+   "tree": "e70ae52b",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 35,
+    "bands": {
+     "small": {
+      "n": 12,
+      "clean": 9,
+      "mean_T2": 0.973849
+     },
+     "medium": {
+      "n": 18,
+      "clean": 6,
+      "mean_T2": 0.941946
+     },
+     "large": {
+      "n": 5,
+      "clean": 1,
+      "mean_T2": 0.750056
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 16,
+    "mean_T2": 0.925471,
+    "mean_T2_uncensored": 0.925471,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 90,
+    "T3_unmeasured": [],
+    "T3_all": 90,
+    "cap_flagged": [],
+    "P0_fails": [],
+    "layout_clean": {
+     "n": 16,
+     "side_by_side": 0.053749,
+     "wasted_mm2": 15.683234,
+     "via_spots": 7.875,
+     "area_per_join_mm2": 7.806737
+    }
+   }
+  },
+  {
+   "run": "joint-search-v4-place-v2-rs-e9-r3",
+   "dir": "runs/eval/joint-search-v4-place-v2-rs-e9-r3/place-v2-rs",
+   "kind": "place",
+   "rows_sha256": "8f70fc374716639893acbd7ab353c32bcc39f59dd1124e0739925e133ff09938",
+   "tree": "7d5ff9be",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 35,
+    "bands": {
+     "small": {
+      "n": 12,
+      "clean": 9,
+      "mean_T2": 0.975986
+     },
+     "medium": {
+      "n": 18,
+      "clean": 6,
+      "mean_T2": 0.943373
+     },
+     "large": {
+      "n": 5,
+      "clean": 1,
+      "mean_T2": 0.777445
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 16,
+    "mean_T2": 0.93085,
+    "mean_T2_uncensored": 0.93085,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 88,
+    "T3_unmeasured": [],
+    "T3_all": 88,
+    "cap_flagged": [],
+    "P0_fails": [],
+    "layout_clean": {
+     "n": 16,
+     "side_by_side": 0.05375,
+     "wasted_mm2": 15.68317,
+     "via_spots": 7.875,
+     "area_per_join_mm2": 7.80664
+    }
+   }
+  },
+  {
+   "run": "placement-v4-place-v2-rs-e9-r1",
+   "dir": "runs/eval/placement-v4-place-v2-rs-e9-r1/place-v2-rs",
+   "kind": "place",
+   "rows_sha256": "753ecaf5e05c7951ac24581852a6374b6d646c4bd935dde16381c86518f9e9ff",
+   "tree": "7b1df7f2",
+   "guard": "scoreboard/tools/e9_tree_rule.py",
+   "table": {
+    "n": 35,
+    "bands": {
+     "small": {
+      "n": 12,
+      "clean": 9,
+      "mean_T2": 0.970733
+     },
+     "medium": {
+      "n": 18,
+      "clean": 3,
+      "mean_T2": 0.935195
+     },
+     "large": {
+      "n": 5,
+      "clean": 1,
+      "mean_T2": 0.736865
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 13,
+    "mean_T2": 0.919047,
+    "mean_T2_uncensored": 0.919047,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 126,
+    "T3_unmeasured": [],
+    "T3_all": 126,
+    "cap_flagged": [],
+    "P0_fails": [],
+    "layout_clean": {
+     "n": 13,
+     "side_by_side": 0.056239,
+     "wasted_mm2": 16.180845,
+     "via_spots": 6.461538,
+     "area_per_join_mm2": 8.445137
+    }
+   }
+  }
+ ]
+}
