@@ -1,0 +1,179 @@
+{
+ "tool": "scoreboard/tools/e9_screen.py",
+ "table": "scoreboard/reports/e9-screen-joint-search-v5-table.json",
+ "suite": "place-v2-rs",
+ "best": "joint-search-v4-place-v2-rs-e9-pin34-r1",
+ "cand": "joint-search-v5-place-v2-rs-e9-pin34-r1",
+ "ok": true,
+ "problems": [],
+ "runs": {
+  "joint-search-v4-place-v2-rs-e9-pin34-r1": {
+   "rows_sha256": "76a68017ed5f5ec1e4f2d9f1fb52edb3ed6856c368224eb489c2f2119794ba36",
+   "tree": "3667dd58"
+  },
+  "joint-search-v5-place-v2-rs-e9-pin34-r1": {
+   "rows_sha256": "549d5b891b82cd23d65bde15db561cd4464f0892f25885df894322b170eab0a7",
+   "tree": "42a42d7f"
+  }
+ },
+ "compare": {
+  "n": 35,
+  "clean": {
+   "best": 19,
+   "cand": 21
+  },
+  "clean_bands": {
+   "small": {
+    "best": 11,
+    "cand": 11
+   },
+   "medium": {
+    "best": 7,
+    "cand": 9
+   },
+   "large": {
+    "best": 1,
+    "cand": 1
+   }
+  },
+  "gained": [
+   "WeatherSpot_Weather_station_unit",
+   "iCE40-IO_ICE40-IO_Rev_A"
+  ],
+  "lost": [],
+  "gained_bands": {
+   "small": 0,
+   "medium": 2,
+   "large": 0
+  },
+  "lost_bands": {
+   "small": 0,
+   "medium": 0,
+   "large": 0
+  },
+  "t0t1_fail": {
+   "best": [
+    "NavigationThing_NavigationThing"
+   ],
+   "cand": [
+    "NavigationThing_NavigationThing"
+   ]
+  },
+  "t0t1_added": [],
+  "mean_T2": {
+   "best": 0.951851,
+   "cand": 0.952707,
+   "change": 0.000856
+  },
+  "paired": {
+   "boards": [
+    "DasBlinkinput_Das_Blinkinput",
+    "ESP07-Breakout_ESP07-Breakout",
+    "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+    "NRC2016_z80",
+    "NiMH-Charger_NiMH_Charger",
+    "PCB_small_halogen_replacement",
+    "Photodiode_dethead",
+    "Prototyping_Workshop_Prototyping_PCB",
+    "S4A-Mini-board_s4a-mini-board",
+    "ThinkerShield_ThinkerShield",
+    "avr_frs_shield_avr_frs",
+    "bee-light-measurement-matrix_bee-light-measurement-matrix",
+    "fan_controller_fan_controller",
+    "filament_extruder_extruder",
+    "kitspace_Potentiometer_mount_16LED",
+    "phone_rtty_interface_phone_rtty_rev_b",
+    "rgb-strip-controller__autosave-rgb-strip",
+    "shutter_Shutter_V4",
+    "wavegen_wavegen-alt"
+   ],
+   "side_by_side": {
+    "n": 19,
+    "A": 0.050141,
+    "B": 0.050135
+   },
+   "wasted_mm2": {
+    "n": 19,
+    "A": 15.099374,
+    "B": 15.423087
+   },
+   "via_spots": {
+    "n": 19,
+    "A": 10.105263,
+    "B": 10.052632
+   },
+   "area_per_join_mm2": {
+    "n": 19,
+    "A": 7.562431,
+    "B": 7.68068
+   }
+  }
+ },
+ "word": {
+  "guards": true,
+  "clean_change": 2,
+  "large_change": 0,
+  "way_a": true,
+  "way_b": false,
+  "layout_better": {
+   "best": [
+    "side_by_side",
+    "wasted_mm2",
+    "area_per_join_mm2"
+   ],
+   "cand": [
+    "via_spots"
+   ]
+  },
+  "boards_clean_in_both": 19,
+  "way_b_without_lost_guard": false,
+  "word": "SCREEN PASS",
+  "rule": "a (clean boards)"
+ },
+ "beside": {
+  "joint-search-v4-place-v2-rs-e9-pin34-r1": {
+   "side_by_side": {
+    "n": 19,
+    "version": 0.050141,
+    "designer": 0.088009
+   },
+   "wasted_mm2": {
+    "n": 19,
+    "version": 15.099374,
+    "designer": 25.991938
+   },
+   "via_spots": {
+    "n": 19,
+    "version": 10.105263,
+    "designer": 11.842105
+   },
+   "area_per_join_mm2": {
+    "n": 19,
+    "version": 7.562431,
+    "designer": 8.382317
+   }
+  },
+  "joint-search-v5-place-v2-rs-e9-pin34-r1": {
+   "side_by_side": {
+    "n": 21,
+    "version": 0.0562,
+    "designer": 0.095606
+   },
+   "wasted_mm2": {
+    "n": 21,
+    "version": 15.965718,
+    "designer": 28.025192
+   },
+   "via_spots": {
+    "n": 21,
+    "version": 11.047619,
+    "designer": 17.428571
+   },
+   "area_per_join_mm2": {
+    "n": 21,
+    "version": 7.463149,
+    "designer": 8.397436
+   }
+  }
+ }
+}
