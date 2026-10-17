@@ -24,9 +24,13 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from router.search import open_moves as om_mod  # noqa: E402
 MARGIN_S = 25.0          # kept at the end (copy, bookkeeping)
 VALUE_EST_S = 20.0       # value() of a state, until measured
 PLACER_BUDGET_S = 300.0
+OPEN_FIT = 0.5           # v7: open-move variants start if the time left covers this share of the base's route
+OPEN_MAX = om_mod.MAX_VARIANTS
 # placer settings, fixed before the table: (name, --spread). State 0 is the registered one (channel 1, spread 2).
 STATE0 = ("v4-spread2", 2.0)
 # trials after state 0: (name, --spread, extra placer flags). "icm4" is the first place move (pcb-bq5 step 1d): routed
@@ -148,7 +152,9 @@ def required_value(inp: Path):
         wd.mkdir(exist_ok=True)
         v = loop.value(Path(routed), Path(placed), wd, deadline)
         sc = connectivity.score(req, connectivity.clusters(Path(v["legal_path"])))
+        fn.legal[str(routed)] = v["legal_path"]   # joint-search-v7: the open-moves step reads the legal copper
         return (v["shorts"], sc["required_suite_nets"] - sc["made"], v["errors"])
+    fn.legal = {}
     return fn
 
 
@@ -158,7 +164,7 @@ def _complete(v) -> bool:
 
 def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn=None, place_fn=None,
            pair: bool = True, p0_fn=None, copper_contact: bool = False, v4: bool = False, wide: bool = False,
-           trial_router: str = "v21") -> dict:
+           trial_router: str = "v21", open_moves: bool = False, open_fn=None) -> dict:
     """State 0 and trial icm4: placed first, then (pair) routed at the same time, each killed at the time left.
     State 0 complete -> state 0 is returned and nothing else starts. Else the better value wins, a tie returns state 0,
     a killed or failed routing has no value. If neither is complete and time is left, spread0 and spread3 follow one
@@ -248,6 +254,35 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
             best_name, best_val = name, val
             _copy(byname[name], out)
 
+    def open_prepare(base, r0) -> list[str]:   # v7: variants that move parts off the pads of the open connections
+        left = end - time.monotonic()
+        est = r0["route_s"]
+        if left < OPEN_FIT * est + vlongest:   # a variant is routed like its base: needs about as long
+            log["open_moves"] = {"status": "no time", "left_s": round(left, 1), "route_s": est}
+            return []
+        rp = str(wd / base / "routed.kicad_pcb")
+        legal = getattr(value_fn, "legal", {}).get(rp, rp)
+        mk = open_fn or om_mod.make_variants
+        try:
+            vs = mk(inp, byname[base], fixed, legal, wd, p0)
+        except Exception as ex:   # a failed helper never costs the answer already chosen
+            log["open_moves"] = {"status": "error", "error": repr(ex)[:200]}
+            return []
+        log["open_moves"] = {"status": "ok", "base": base, "left_s": round(left, 1),
+                             "variants": [n for n, _ in vs]}
+        names = []
+        for n, pth in vs:
+            e = {"setting": n, "sha256": sha(pth)}
+            entries[n] = e
+            order.append(n)
+            if e["sha256"] in seen:
+                e["status"] = "same placement as " + seen[e["sha256"]]
+                continue
+            seen[e["sha256"]] = n
+            byname[n] = pth
+            names.append(n)
+        return names
+
     rest = list(settings)
     first = [STATE0[0]]
     if pair:
@@ -257,17 +292,23 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
             if make(n, sp, ex):
                 first.append(n)
         results = {}
-        if len(first) == 1:
+        extra: list[str] = []
+        if len(first) == 1 and not open_moves:
             results[STATE0[0]] = go(STATE0[0])
         else:
-            with ThreadPoolExecutor(len(first)) as pool:
+            with ThreadPoolExecutor(len(first) + (OPEN_MAX if open_moves else 0)) as pool:
                 futs = {nm: pool.submit(go, nm) for nm in first}
+                if open_moves:   # variants start as soon as state 0 is routed, beside the other trials
+                    r0 = futs[STATE0[0]].result()
+                    if r0["value"] is not None and not _complete(r0["value"]):
+                        extra = open_prepare(STATE0[0], r0)
+                        futs.update({nm: pool.submit(go, nm) for nm in extra})
                 results = {nm: f.result() for nm, f in futs.items()}
-        for nm in first:
+        for nm in first + extra:
             record(nm, results[nm])
         v0 = results[STATE0[0]]["value"]
         best_val = v0
-        for nm in first[1:]:
+        for nm in first[1:] + extra:
             consider(nm, results[nm]["value"])
         if wide:
             rest = []
@@ -311,10 +352,12 @@ def main(argv=None) -> int:
     ap.add_argument("--wide", action="store_true", help="v5: all variants routed at the same time as state 0 (default off)")
     ap.add_argument("--trial-router", choices=sorted(TRIAL_ROUTERS), default="v21",
                     help="v6: router for the trial routes (default v21 = the old pin)")
+    ap.add_argument("--open-moves", action="store_true",
+                    help="v7: after the first full route, variants that move parts off the open pads (default off)")
     ap.add_argument("--v4", action="store_true", help="v4: value over required joins; variants spread3, spread0, icm4")
     a = ap.parse_args(argv)
     log = search(a.input, a.fixed, a.out, a.budget_s, a.work, pair=bool(a.pair), copper_contact=a.copper_contact,
-                 v4=a.v4, wide=a.wide, trial_router=a.trial_router)
+                 v4=a.v4, wide=a.wide, trial_router=a.trial_router, open_moves=a.open_moves)
     print(json.dumps(log))
     return 0
 
