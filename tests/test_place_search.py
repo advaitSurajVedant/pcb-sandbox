@@ -217,3 +217,24 @@ def test_wide_off_is_pair_only(tmp_path):
     out = tmp_path / "o" / "out.kicad_pcb"
     log = ps.search(inp, fx, out, 30, tmp_path / "w", rf, vf, pf, pair=True, p0_fn=lambda p: True, v4=True)
     assert log["returned"] == "spread3"   # budget too small for a third route: pair only
+
+
+def test_trial_router_v34_switch():
+    import json
+    from pathlib import Path as P
+    v34 = json.loads((P(__file__).parents[1] / "registry/runs/2026-10-16-builder-v34.json").read_text())
+    assert ps.TRIAL_ROUTERS["v21"] is ps.INNER_ROUTER   # default unchanged
+    cmd = ps.INNER_ROUTER_V34["command"]
+    assert cmd[:len(ps.INNER_ROUTER["command"])] == ps.INNER_ROUTER["command"]
+    assert cmd[len(ps.INNER_ROUTER["command"]):] == v34["config"]["switches"]
+    assert ps.INNER_ROUTER_V34["commit"] == "3d4a87c3"
+
+
+def test_route_value_uses_inner(tmp_path, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(ps, "_run", lambda cmd, cwd, lim, log: (seen.setdefault("c", cmd), ("fail", 0.1))[1])
+    ps.route_value(tmp_path / "a.kicad_pcb", tmp_path / "w", 10, 0, inner=ps.INNER_ROUTER_V34)
+    assert "--fr-ripup" in seen["c"]
+    seen.clear()
+    ps.route_value(tmp_path / "a.kicad_pcb", tmp_path / "w", 10, 0)
+    assert "--fr-ripup" not in seen["c"]
