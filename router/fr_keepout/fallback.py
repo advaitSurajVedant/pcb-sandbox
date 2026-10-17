@@ -29,7 +29,8 @@ def grid_extra_args() -> list:
 GRIDROUTE = Path(__file__).with_name("gridroute.py")
 GRID_NET_WIDTH = False  # v24 (pcb-rk3p): `--grid-net-width` draws each net at its own class width (extra argument)
 GRID_LEGAL = False  # v30 (pcb-8ynd): `--grid-legal` mask graphics + via clearance at start cells + PCB_TARGET (extra argument)
-GRID_FINE = False   # v36 (pcb-nbpp): a connection with "no path" is tried again at 0.05 mm pitch in a window around it
+BUNDLE_ORDER = False  # pcb-ksyd: `--bundle-order` routes the open connections bundle by bundle (predicted bundles)
+GRID_FINE = False  # v36 (pcb-nbpp): a connection with "no path" is tried again at 0.05 mm pitch in a window around it
 GRID_RULES = False  # v23 (pcb-mh3e): `--grid-rules` adds ARC, HOLE and MASK rules to the grid (one extra argument)
 MIN_S = 8.0         # skip when less than this remains (a batch needs one A* ~3 s + refill/DRC ~5 s)
 PER_CONN_S = 40.0   # A* cap per connection
@@ -48,6 +49,20 @@ def connections(report: dict) -> list[tuple[str, str, str]]:
         nets = [m.group(1) for m in (_BRACKET.search(i.get("description") or "") for i in its) if m]
         if nets and nets[0]:
             out.append((nets[0], its[0]["uuid"], its[1]["uuid"]))
+    return out
+
+
+def connections_pos(report: dict) -> list[tuple]:
+    """Like connections(), with the two item positions: (net, uuidA, uuidB, (x, y), (x, y)); positions in mm."""
+    out = []
+    for v in report.get("unconnected_items") or []:
+        its = v.get("items") or []
+        if len(its) != 2 or not all(i.get("uuid") for i in its):
+            continue
+        nets = [m.group(1) for m in (_BRACKET.search(i.get("description") or "") for i in its) if m]
+        if nets and nets[0]:
+            ps = [(float((i.get("pos") or {}).get("x", 0.0)), float((i.get("pos") or {}).get("y", 0.0))) for i in its]
+            out.append((nets[0], its[0]["uuid"], its[1]["uuid"], ps[0], ps[1]))
     return out
 
 
@@ -193,6 +208,18 @@ def fallback(out, input_board, deadline: float) -> dict:
     info["drc0_s"] = round(time.monotonic() - t_start, 1)
     todo = connections(r["report"])
     info["unconnected"] = len(todo)
+    bdata = None
+    if BUNDLE_ORDER and todo:
+        from router.fr_keepout import bundles
+        tb = time.monotonic()
+        bdata = bundles.compute_sub(input_board)
+        if bdata:
+            ordered, n_in = bundles.order_open(connections_pos(r["report"]), bdata)
+            todo = [t[:3] for t in ordered]
+            info["bundle_order"] = {"bundles": len(bdata["bundles"]), "in_bundle": n_in,
+                                    "s": round(time.monotonic() - tb, 1)}
+        else:
+            info["bundle_order"] = {"error": "no bundles"}
     seen: set = set()
     cand = work / (out.stem + "-gridfb.kicad_pcb")
     tmp = work / (out.stem + "-gridfb-step.kicad_pcb")
@@ -253,6 +280,12 @@ def fallback(out, input_board, deadline: float) -> dict:
     def commit():
         cand.replace(out)
 
+    def _ordered(report):
+        if not bdata:
+            return connections(report)
+        from router.fr_keepout import bundles
+        return [t[:3] for t in bundles.order_open(connections_pos(report), bdata)[0]]
+
     while todo and info["tried"] < MAX_TRIES and not state["stop"]:
         if end - time.monotonic() < MIN_S:
             info["stopped"] = "time"
@@ -271,7 +304,7 @@ def fallback(out, input_board, deadline: float) -> dict:
                                 "s": round(time.monotonic() - t1, 1), "nets": sorted({b[0] for b in batch})[:6]})
         if acc:
             info["added"] += len(acc)
-            todo = [t for t in connections(state["report"]) if (t[1], t[2]) not in seen]
+            todo = [t for t in _ordered(state["report"]) if (t[1], t[2]) not in seen]
         else:
             todo = [t for t in todo if (t[1], t[2]) not in seen]
     if state["stop"]:

@@ -1,0 +1,28 @@
+{
+ "id": "grouping-model",
+ "command": [
+  "uv",
+  "run",
+  "python",
+  "-m",
+  "router.fr_keepout",
+  "{input}",
+  "{output}",
+  "{budget_s}",
+  "{seed}",
+  "--grid-net-width",
+  "--reroute-net-width",
+  "--mask-clearance",
+  "--grid-rules",
+  "--fr-ripup",
+  "--grid-legal",
+  "--bundle-order"
+ ],
+ "seeds": [
+  0
+ ],
+ "cwd": ".",
+ "deterministic": "when Freerouting finishes before its job_timeout",
+ "note": "grouping-model-v1 (pcb-ksyd): v34 command + --bundle-order (open connections routed bundle by bundle, predicted bundles from router/learn/predict_groups computed from the input board). NOT registered: PART 1 found 0 open connections inside a predicted bundle on every target (runs/builder/grouping-model/step3/part1.md).",
+ "version": 1
+}
