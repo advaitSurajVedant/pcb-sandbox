@@ -26,6 +26,6 @@ r2 ENDED exit 0 (~20:10). r3 = pin34-js5-r3-20261016-202122 (launched 20:21, job
 gain_cfg.json records + note already hold r3 (written before its rows). On r3 exit 0: e9_tables.py cmd from the cfg note,
 then e9_place_gain.py gain_cfg.json. Launch form that worked: tools/gpu-run pin34-js5-r3 uv run python
 eval/jobs/place_release.py <run id> ... --cpus 8-15,24-31 --cmd "<quoted place_search cmd>" --pin-spec <pin file>.
-r3 poll 20:38: 13/35 rows at 17 min (r3 cmd's --commit 3361f630 = candidate commit, not the job commit).
+r3 polls: 13/35 rows at 17 min (20:38), 20/35 at 27 min (20:48, load 31/32) (r3 cmd's --commit 3361f630 = candidate commit, not the job commit).
 pcb-gxqw is CLOSED (no grouping-model screen pending).
 After pcb-3wlk: pcb-gxqw (grouping-model-v1 dev-v2 screen) waits on builder pcb-foii registering grouping-model@v1.
