@@ -33,6 +33,7 @@ REROUTE_MARGIN_S = 20.0
 REROUTE_NOSPOT_MIN_S = 90.0  # v18: with no starved spots the pass needs this much time to be worth its fixed ~20 s
 FALLBACK = True  # v17 (pcb-bi3): grid A* for connections still unconnected at the end; `--no-fallback` = v16
 MASK_CLEARANCE = False  # v22: `--mask-clearance` raises DSN clearances to mask margin + 0.01 mm on strict boards only
+STAGED = False  # pcb-foii: `--fr-staged` routes the nets of predicted bundles alone first (a third of the time), fixed for the rest
 BUNDLE_FIRST = False  # pcb-foii: `--fr-bundle-first` puts the nets of predicted bundles first in the DSN
 STITCH = True  # v16 (pcb-kpn): same-net zone fills joined by through vias; `--no-stitch` = v15
 
@@ -72,6 +73,33 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
         info["bundle_first"] = {"bundles": len((data or {}).get("bundles", []))}
         if data:
             text, info["bundle_first"]["nets_moved"] = netorder.reorder(text, data["bundles"])
+    ses1_text = ""
+    if STAGED:
+        from router.fr_keepout import bundles, staged
+        data = bundles.compute_sub(inp)
+        keep = staged.bundle_nets((data or {}).get("bundles", []))
+        info["staged"] = {"bundle_nets": len(keep)}
+        left1, jt1 = base.plan(budget_s, time.monotonic() - t0)
+        if keep and jt1 >= 15:
+            dsn1, ses1 = work / "stage1.dsn", work / "stage1.ses"
+            dsn1.write_text(staged.only_nets(text, keep))
+            cmd1 = [str(base.FREEROUTING), "-de", str(dsn1), "-do", str(ses1), "-mt", str(base.THREADS),
+                    f"--router.job_timeout={base._hms(int(jt1 / 3))}"]
+            if NO_FANOUT:
+                cmd1.append("--router.fanout.enabled=false")
+            with open(work / "freerouting-stage1.log", "w") as log:
+                try:
+                    subprocess.run(cmd1, stdout=log, stderr=subprocess.STDOUT, timeout=left1 / 3, cwd=work)
+                except subprocess.TimeoutExpired:
+                    info["staged"]["stage1_killed"] = True
+            sc1 = base._SCORE.findall((work / "freerouting-stage1.log").read_text(errors="replace"))
+            if sc1:
+                info["staged"]["stage1_unrouted"] = int(sc1[-1][1])
+            if ses1.exists() and ses1.stat().st_size > 0:
+                ses1_text = ses1.read_text()
+                wiring = staged.fixed_wiring(ses1_text)
+                info["staged"]["fixed_items"] = len(wiring.splitlines())
+                text = staged.with_wiring(text, wiring)
     dsn.write_text(text)
     info["minima"] = minima
     info["keepouts"] = len(items)
@@ -89,6 +117,9 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 info["freerouting_exit"] = "ok"
             except subprocess.TimeoutExpired:
                 info["freerouting_exit"] = "killed"
+        if ses1_text and ses.exists() and ses.stat().st_size > 0:
+            from router.fr_keepout import staged
+            ses.write_text(staged.merge_ses(ses.read_text(), ses1_text))
         scores = base._SCORE.findall((work / "freerouting.log").read_text(errors="replace"))
         if scores:
             info["fr_final"] = {"score": float(scores[-1][0]), "unrouted": int(scores[-1][1]),
@@ -201,6 +232,9 @@ if __name__ == "__main__":
     if "--bundle-order" in a:
         a.remove("--bundle-order")
         fallback.BUNDLE_ORDER = True
+    if "--fr-staged" in a:
+        a.remove("--fr-staged")
+        STAGED = True
     if "--fr-bundle-first" in a:
         a.remove("--fr-bundle-first")
         BUNDLE_FIRST = True
