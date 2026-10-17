@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: lever on an outside tool's input → PART 2 = 2-board OFF/ON inertness test + named fallback form](plan_test_lever_inertness_before_building.md) — foii
 - [PLAN: re-scores I specced (not program.md) are measuring → keep the deciding rows only when above cap](plan_cut_self_specced_rescores_when_measuring_above_cap.md) — --body-file specs
 - [PLAN: one job per role → order re-score jobs so a pending screen's rows come first](plan_order_multi_job_rescore_by_deciding_rows.md) — table.json has no per-board rows
 - [PLAN: rg how a learned head's label is made; a formula label = no network](plan_check_learned_label_is_not_a_formula.md) — order head dropped 10-16
