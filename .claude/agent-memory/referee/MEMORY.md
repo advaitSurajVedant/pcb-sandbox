@@ -4,7 +4,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [bd notes append](bd_notes_append.md) — `bd update --notes` REPLACES the lead's notes; always --append-notes
 - [pending vs evaluated](pending_vs_evaluated.md) — evaluated.txt lines are "<id> <sha>": compare by `cut -d' ' -f1`, or every id reads missing
 - [wave post reading](wave_post_reading.md) — pcb-kjca CLOSED 10-13: e7 post = status of eval/ + row fields only (no archive or tree-rule check); NEXT at S6: post = pre's tree_checks() for every wave, generators stop without it, tests fail on the e7 shape (plan paragraph); tabulate what a recorder checked from the STORED records
-- [provisional champions](provisional_champions.md) — js-v4 pin-v34 row 19/35 = bar; pcb-3wlk js-v5 SCREEN PASS 21 vs 19; r3 job pin34-js5-r3-20261016-202122 running (cfg has r3); NEXT e9_tables → e9_place_gain gain_cfg.json
+- [provisional champions](provisional_champions.md) — pcb-3wlk CLOSED: js-v5 line_gain YES 21 vs 19 (pin v34); NEXT pcb-vy4g champion step; gain tool writes no "In short", add it by hand
 - [v25 confirm + hidden-test gap](v25_confirm_holdout_gap.md) — pcb-981x CLOSED 10-16: hidden clean 120 vs 115, T0/T1 6 vs 6, recorded only (provisional plan supersedes)
 - [e9 rule sets](e9_rulesets.md) — pcb-2mk2 CLOSED 10-16: js-v4 line_gain YES 16 vs 13; freeze tools BEFORE a place launch (rows land live)
 - [e8 dev waves launch](e8_dev_waves_launch.md) — pcb-2kal: e8 wave 1 ENDED 10-14 exit 0, rows never read (lead: e9 replaces e8, no waves 2-3); gpu-run refuses scoreboard/ scripts → eval/jobs/aa_runs.py

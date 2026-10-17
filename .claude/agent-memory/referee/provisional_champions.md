@@ -1,6 +1,6 @@
 ---
 name: provisional-champions
-description: pcb-it1r CLOSED 10-16; js-v4 pin-v34 row 19/35 = bar; pcb-3wlk js-v5 SCREEN PASS 21 vs 19; r2 exit 0; r3 job pin34-js5-r3-20261016-202122 running (commit fef3ba26), cfg has r3; NEXT e9_tables + e9_place_gain
+description: pcb-it1r CLOSED 10-16; pcb-3wlk CLOSED 21:15 js-v5 line_gain YES 21/21/21 vs js-v4 pin-v34 19 (+WeatherSpot, +iCE40-IO, lost 0); NEXT pcb-vy4g champion step (write_champion_js5.py)
 metadata:
   type: project
 ---
@@ -27,5 +27,8 @@ gain_cfg.json records + note already hold r3 (written before its rows). On r3 ex
 then e9_place_gain.py gain_cfg.json. Launch form that worked: tools/gpu-run pin34-js5-r3 uv run python
 eval/jobs/place_release.py <run id> ... --cpus 8-15,24-31 --cmd "<quoted place_search cmd>" --pin-spec <pin file>.
 r3 polls: 13/35 rows at 17 min (20:38), 20/35 at 27 min (20:48, load 31/32), 27/35 at 37 min (20:58; tool sha rechecked) (r3 cmd's --commit 3361f630 = candidate commit, not the job commit).
+r3 ENDED exit 0 (21:14); table + e9_place_gain.py gave line_gain YES (reports e9-place-js5-confirm*); "In short" +
+Inputs added to the .md by hand (the tool does not write them). Row fields: tiers.T1_shorts (not "T1").
+NEXT pcb-vy4g: write_champion_js5.py modelled on runs/referee/pcb-it1r/write_champions.py, place-v2-rs entry only.
 pcb-gxqw is CLOSED (no grouping-model screen pending).
 After pcb-3wlk: pcb-gxqw (grouping-model-v1 dev-v2 screen) waits on builder pcb-foii registering grouping-model@v1.
