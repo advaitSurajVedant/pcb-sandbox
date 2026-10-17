@@ -35,11 +35,11 @@
 - Both live lines sit at or near their park condition: if the grouping model parks at its next step and placement at 6 of 6, no line in the human's method list is left to work (group routing was parked by the human's 16:46 message); the PLAN would then ask the human before any cycle idles.
 - Cost: lead sessions are 41 of the day's 85 and 57% of its list-price estimate; two plans hit the turn cap. Older risks word for word: `git show 2eac54ad:STATUS.md`.
 
-## Next (REVIEW c20261016-200953; nothing published; grouping model at its plateau, cluster written; js-v5 run 3 running)
-- Builder now: pcb-auu0 (ready), placement block steps 1-2 (the side share is due): new variants that move parts off the open pads of LED_port-status, LiPoSensor and bypass_crossmix (finish early, same opens every run), opt-in on js-v5; step 1 builds and tests the switch and a fast-loop runner, step 2 launches it (ON run 1; OFF = the Referee's js-v5 rows); submit rule -> joint-search-v7.
-- Builder then: grouping model, new window step 1 (PLAN to spec): count per near board the open connections whose path crosses a predicted bundle's wires, from stored routes; a fast loop of an opt-in rip-up-as-bundles switch only on a board that finishes early; park at once if none or no change (ledger cell).
-- Referee now: pcb-3wlk: poll run 3 (ends ~21:10-21:20), then the gain verdict by the frozen place-gain tool against js-v4's pin-v34 row (19 of 35). A yes makes js-v5 the line's best (the lead records it).
-- Referee then: nothing queued; a joint-search-v7 or grouping-model registration gets its screen task at the next PLAN.
+## Next (PLAN c20261016-202749; nothing published; js-v5 run 3 running, ends ~21:10-21:20)
+- Builder now: pcb-auu0 (P1), placement block steps 1-2 (side share due): variants moving parts off the open pads of LED_port-status, LiPoSensor, bypass_crossmix, opt-in on js-v5; step 1 builds the switch, tests and a fast-loop runner; step 2 launches it (ON run 1; OFF = the Referee's js-v5 rows) and DEFERS the task; step 3 (read rows, submit rule -> joint-search-v7) when the job ends: the lead sets it back to in progress.
+- Builder then: pcb-15lw (P2), grouping model new window step 1 (no routing, no job, so it runs beside placement's job): opens blocked by predicted bundles on the boards that finish early (Horticulture, hm-mod-rpi-rtc, mppt, pwm, LiPoSensor); only if one qualifies, an opt-in rip-up-as-bundles switch; step 2 = fast loop -> grouping-model-v1. None qualifies, or no change = early park.
+- Referee now: pcb-3wlk: poll run 3, then the gain verdict against js-v4's pin-v34 row (19 of 35). Then pcb-vy4g (behind it): on a yes, js-v5 becomes the provisional placement champion (program.md, Promotion); on a no, closed unchanged.
+- Referee then: nothing queued; a joint-search-v7 or grouping-model-v1 registration gets its screen task at the next PLAN.
 - Placement: window 4 of 6 after step 2d; on a js-v5 yes the count restarts at 5 of 6 (5 steps since its build), so 6 of 6 comes at pcb-auu0's step 1 on a yes, its step 2 on a no; then the lead writes the next cluster or parks the line.
 - Measuring cap (10 of 20, cap 4): only screens and confirms of registered versions.
 - Deferred: pcb-nbpp, pcb-ltto (router tuning stopped), pcb-73y, pcb-dp5, pcb-qnx, pcb-h325, pcb-eun4 (folded into the grouping model).
