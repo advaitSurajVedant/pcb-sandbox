@@ -34,8 +34,8 @@
 - js-v5's run card says 12 routers at once (3 boards x 4 per fast-loop route), its candidate note says up to 16; the screen runs 4 boards at a time on 16 CPUs, so its load is above the fast loop's. Fast-loop numbers are informational.
 - Cost: lead sessions are 41 of the day's 85 and 57% of its list-price estimate; two plans hit the turn cap. Older risks word for word: `git show 2eac54ad:STATUS.md`.
 
-## Next (PLAN c20261016-192703, updated at REVIEW c20261016-192703)
-- Builder now: pcb-foii (grouping model steps 4-5 of 6, P1, claimed; 2 steps): Freerouting gets the predicted bundles first (DSN net order; staged bundle-first routing if order is inert), opt-in switch; part 1 = where large boards are lost (Freerouting killed or done with opens) from v34's stored runs; may submit grouping-model-v1.
+## Next (PLAN c20261016-193620)
+- Builder now: pcb-foii (grouping model steps 4-5 of 6, P1, claimed; 2 steps): Freerouting gets the predicted bundles first (DSN net order; staged bundle-first routing if order is inert), opt-in switch; part 1 = where large boards are lost (Freerouting killed or done with opens) from v34's stored runs; may submit grouping-model-v1. Fast loop (note PLAN c20261016-193620): OFF = the Referee's 3 stored v34 runs, ON = one route in the foreground (no job, no launch step); both forms inert = close at step 4.
 - Builder then: pcb-rk4p closed (js-v6 NEGATIVE); the next placement block follows the grouping model's steps 4-6 (Placement line below).
 - Referee now: pcb-3wlk: poll js-v5's confirm run 2 (pin34-js5-r2-20261016-192022, ends about 20:10), launch run 3 the same way, then the gain verdict by the frozen place-gain tool against js-v4's pin-v34 row (19 of 35). A yes makes js-v5 the line's best (the lead records it).
 - Referee then: pcb-gxqw (grouping-model-v1's screen on dev-v2, one run against v34's 3 runs, 43 of 56, no lost board; confirm runs in the same task on PASS; only if pcb-foii registers it). pcb-ez6j CLOSED not needed (js-v6 not registered).
