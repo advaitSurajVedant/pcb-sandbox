@@ -13,6 +13,10 @@ A builder handoff that says "fast loop running in the background": `find <dir> -
 | tail` against the step's commit time. Same second = it died with the step (3rd time 2026-10-16). Append a
 bead note: rerun in foreground calls under 9 min, pinned to CPUs 0-7,16-23 while a Referee job runs.
 
+Same check before a "park if none clean" read: a lever's own status per row (js7 rows: `.open_moves.status`).
+On 2026-10-16 the near-5 read's first rows said "no time" (placer 268 s + route ~250 s of 600): the lever never
+ran, so "none clean" would not test it. Rule the count as "ok rows only" in ledger + STATUS before the read lands.
+
 **Why:** a wrong attribution steers the next window step at the wrong stage; a dead loop costs a builder step.
 **How to apply:** every REVIEW that writes a version's description or reads an in-progress builder step.
 Related: [[review-read-batch-first-rows-per-side-results]], [[plan-long-wave-launch-side-work-and-runner-gap]].
