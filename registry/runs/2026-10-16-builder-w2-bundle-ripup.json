@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-16-builder-w2-bundle-ripup",
+ "role": "builder",
+ "task": "pcb-15lw",
+ "hypothesis": "ripping up the predicted bundles that block an open connection, routing the open, then re-routing the bundle together cleans at least one near target without breaking a clean control",
+ "commit": "HEAD",
+ "config": {"command": "router/fr_keepout/bundle_ripup_fast.py run", "switches": ["pin v34 switches", "--bundle-ripup"]},
+ "dataset": "2 targets (dev-v2 pwm-2420-lus, place-v2 LiPoSensor) + 3 dev-v2 controls (only 3 had a predicted bundle and finished under 200 s)",
+ "seeds": [0],
+ "budget": {"wall_s": 300, "gpu_h": 0},
+ "used": {"wall_s": 300, "gpu_h": 0},
+ "outputs": ["runs/builder/grouping-model/w2/part1.md", "runs/builder/grouping-model/w2/fast.md"],
+ "informational_metrics": {"targets_clean": "0 of 2 (LiPoSensor 5 opens as stored, 3 rip-up attempts rejected: 6, 6, 6 opens; pwm-2420-lus untestable, v34 leaves it only 15 s after fallback)", "controls_clean": "3 of 3 (untouched, stage never ran)"},
+ "status": "failed"
+}

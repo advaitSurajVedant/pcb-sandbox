@@ -17,7 +17,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import fallback, keepout, legalize, repair, reroute, stitch, stub
+from router.fr_keepout import bundle_ripup, fallback, keepout, legalize, repair, reroute, stitch, stub
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -194,6 +194,14 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                                                      t0 + budget_s - FALLBACK_MARGIN_S, _key, NO_FANOUT)
                 except Exception as e:  # optional pass: never lose the routed board to it
                     info["fr_ripup"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+            if bundle_ripup.ENABLED:  # pcb-15lw (grouping-model-v1), default off
+                try:
+                    from router.fr_keepout import bundles as _b
+                    info["bundle_ripup"] = bundle_ripup.bundle_ripup(
+                        out, work / "input.kicad_pcb", work, t0 + budget_s - FALLBACK_MARGIN_S,
+                        _b.compute_sub(inp) if budget_s - (time.monotonic() - t0) > bundle_ripup.MIN_S + 25 else None)
+                except Exception as e:  # optional pass: never lose the routed board to it
+                    info["bundle_ripup"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
         else:
             info["legalize"] = "skipped (time)"
     else:
@@ -232,6 +240,9 @@ if __name__ == "__main__":
     if "--bundle-order" in a:
         a.remove("--bundle-order")
         fallback.BUNDLE_ORDER = True
+    if "--bundle-ripup" in a:  # pcb-15lw
+        a.remove("--bundle-ripup")
+        bundle_ripup.ENABLED = True
     if "--fr-staged" in a:
         a.remove("--fr-staged")
         STAGED = True
