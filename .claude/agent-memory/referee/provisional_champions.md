@@ -1,6 +1,6 @@
 ---
 name: provisional-champions
-description: pcb-it1r CLOSED 10-16 18:31 — e9 champions block (v34 + joint-search@v4 provisional), pin34 line, js-v4 pin-v34 row 19/35 = bar for js-v5/v6; js-v5 screen job launched (pcb-3wlk)
+description: pcb-it1r CLOSED 10-16; js-v4 pin-v34 row 19/35 = bar; pcb-3wlk js-v5 SCREEN PASS 21 vs 19 (19:19), r2 job pin34-js5-r2-20261016-192022 running, verdict cfg written; NEXT r3 then e9_place_gain
 metadata:
   type: project
 ---
@@ -9,11 +9,14 @@ Step A (078a9164): champions.json e9 block; place-v2-rs inner_router = v34 pin {
 runs/referee/pcb-it1r/pin_v34.json (sha 68900293; make_pin_spec.py --check).
 Step B: RELEASES `pin34 078a9164 078a9164 docs/PCB_PROVISIONAL_CHAMPION.md`.
 Row 1 (job pin34-js4-20261016-174220, job commit 3667dd58, 46 min for 35 boards): js-v4 under pin v34 19 of 35
-(11/7/1), mean T2 .9519; +3 vs pin v21 (DasBlinkinput, rgb-strip, wavegen), lost 0. Report e9-pin34-js4-row1.md.
+(11/7/1), mean T2 .951851; +3 vs pin v21 (DasBlinkinput, rgb-strip, wavegen), lost 0. Report e9-pin34-js4-row1.md.
 This run = the BAR for js-v5 and js-v6 (run id joint-search-v4-place-v2-rs-e9-pin34-r1); pin-v21 rows never compared.
-Job 2 = pcb-3wlk: pin34-js5-screen-20261016-182903 (job commit 42a42d7f, js-v5 commit 3361f630); plan + gate in
-runs/referee/pcb-3wlk/. At 18:38 only 4 rows of 35 had landed after 9 min, so expect it to take 50-75 min, not js-v4's 46. Re-scores of placement-v4 and grid DROPPED (lead).
+pcb-3wlk (10-16): js-v5 screen job pin34-js5-screen-20261016-182903 (job commit 42a42d7f) took 50 min; SCREEN PASS
+rule (a) 21 vs 19 (11/9/1), +WeatherSpot, +iCE40-IO, lost 0. r2 = pin34-js5-r2-20261016-192022 (commit 8b43b07c).
+Confirm tools: runs/referee/pcb-3wlk/gate_r23.py r2|r3 (blocks on open referee jobs or CPU overlap only),
+same_cmd.py <job> r2|r3, gain_cfg.json (frozen e9_place_gain.py; add r3 job id + commit at r3 launch).
 **Why:** the reference source is NO pin check on rs boards (P0 fails on the .kicad_pro rule diff, the router never
 runs); use --source grid on a board where grid passed P0.
 **How to apply:** launch recipe = copy the cmd from `tools/gpu-run --status <old id>`, swap run id/commit/cmd, keep
---pin-spec; a job ending within ~20 min can be bridged with wait_job.py 570 (x2) so the next launch lands in the step.
+--pin-spec; a job ending within ~20 min can be bridged with wait_job.py 570 (x2-3) so the next launch lands in the
+step; write the verdict cfg right after a confirm launch, before its rows.jsonl is born (~2 min).
