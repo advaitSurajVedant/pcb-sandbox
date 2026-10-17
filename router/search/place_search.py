@@ -40,6 +40,15 @@ INNER_ROUTER = {
     "command": ["uv", "run", "python", "-m", "router.fr_keepout", "{input}", "{output}", "{budget_s}", "{seed}"],
 }
 
+# v6 (pcb-rk4p): opt-in `--trial-router v34`: trial routes use Router v34 (the pin since pcb-it1r); default stays v21
+SWITCHES_V34 = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--fr-ripup",
+                "--grid-legal"]
+INNER_ROUTER_V34 = {
+    "name": "fr-keepout v34", "commit": "3d4a87c3", "eval_commit": "ab2f80c", "budget_s": 300.0, "seed": 0,
+    "command": [*INNER_ROUTER["command"], *SWITCHES_V34],
+}
+TRIAL_ROUTERS = {"v21": INNER_ROUTER, "v34": INNER_ROUTER_V34}
+
 
 def better(a, b) -> bool:
     """a strictly better than b (tuples (shorts, unconnected, errors); None = no value)."""
@@ -78,16 +87,18 @@ def place_with(inp: Path, fixed: Path, out: Path, spread: float, log: Path, limi
     return st == "ok" and out.is_file()
 
 
-def route_value(placed: Path, work: Path, limit_s: float, deadline: float, router_fn=None, value_fn=None) -> dict:
+def route_value(placed: Path, work: Path, limit_s: float, deadline: float, router_fn=None, value_fn=None,
+                inner=None) -> dict:
     """Route `placed` with the pinned router (killed at limit_s), then value(). {"status","route_s","value","value_s"}."""
     work.mkdir(parents=True, exist_ok=True)
     routed = work / "routed.kicad_pcb"
     routed.unlink(missing_ok=True)
     if router_fn is None:
-        fill = {"input": str(placed), "output": str(routed), "budget_s": f"{INNER_ROUTER['budget_s']:g}",
-                "seed": str(INNER_ROUTER["seed"])}
-        cmd = [str(a).format(**fill) for a in INNER_ROUTER["command"]]
-        st, s = _run(cmd, ROOT, min(limit_s, INNER_ROUTER["budget_s"]), work / "router.log")
+        inner = inner or INNER_ROUTER
+        fill = {"input": str(placed), "output": str(routed), "budget_s": f"{inner['budget_s']:g}",
+                "seed": str(inner["seed"])}
+        cmd = [str(a).format(**fill) for a in inner["command"]]
+        st, s = _run(cmd, ROOT, min(limit_s, inner["budget_s"]), work / "router.log")
     else:
         st, s = router_fn(placed, routed, limit_s)
     r = {"status": st, "route_s": round(s, 1), "value": None, "value_s": 0.0}
@@ -146,7 +157,8 @@ def _complete(v) -> bool:
 
 
 def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn=None, place_fn=None,
-           pair: bool = True, p0_fn=None, copper_contact: bool = False, v4: bool = False, wide: bool = False) -> dict:
+           pair: bool = True, p0_fn=None, copper_contact: bool = False, v4: bool = False, wide: bool = False,
+           trial_router: str = "v21") -> dict:
     """State 0 and trial icm4: placed first, then (pair) routed at the same time, each killed at the time left.
     State 0 complete -> state 0 is returned and nothing else starts. Else the better value wins, a tie returns state 0,
     a killed or failed routing has no value. If neither is complete and time is left, spread0 and spread3 follow one
@@ -217,7 +229,8 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
 
     def go(name) -> dict:   # route + value one placement (any thread)
         start = rel()
-        r = route_value(byname[name], wd / name, max(1.0, end - time.monotonic()), end, router_fn, value_fn)
+        r = route_value(byname[name], wd / name, max(1.0, end - time.monotonic()), end, router_fn, value_fn,
+                        TRIAL_ROUTERS[trial_router])
         r.update(start_s=start, end_s=rel(), killed=(r["status"] == "timeout"))
         return r
 
@@ -296,10 +309,12 @@ def main(argv=None) -> int:
                     help="v3: every state's placer command carries --copper-contact (default off = v2)")
     ap.add_argument("--pair", type=int, default=1, help="1: state 0 and icm4 routed at the same time; 0: one by one")
     ap.add_argument("--wide", action="store_true", help="v5: all variants routed at the same time as state 0 (default off)")
+    ap.add_argument("--trial-router", choices=sorted(TRIAL_ROUTERS), default="v21",
+                    help="v6: router for the trial routes (default v21 = the old pin)")
     ap.add_argument("--v4", action="store_true", help="v4: value over required joins; variants spread3, spread0, icm4")
     a = ap.parse_args(argv)
     log = search(a.input, a.fixed, a.out, a.budget_s, a.work, pair=bool(a.pair), copper_contact=a.copper_contact,
-                 v4=a.v4, wide=a.wide)
+                 v4=a.v4, wide=a.wide, trial_router=a.trial_router)
     print(json.dumps(log))
     return 0
 
