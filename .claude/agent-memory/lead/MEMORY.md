@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: human says "reopen with a new approach" → NEW line, step 1 = stored-log lever check + park clause](plan_human_reopen_new_approach_as_new_line.md) — fr-regions 10-17
 - [PLAN: switch void for "no time" → stage-time arithmetic first; no fit = park + WAITING (pauses after the cycle)](plan_time_share_arithmetic_then_park_and_wait.md) — 215539
 - [PLAN: gate failed + human question open → rerun the built switch on never-targeted near boards (--boards), park at its read](plan_gate_fail_rerun_built_switch_on_new_cluster.md) — iww0
 - [REVIEW: last open line's gate predictable → ask the [human] now with default (b) in program.md's list](review_last_line_parks_ask_human_with_default.md) — 210220

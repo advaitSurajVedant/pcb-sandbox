@@ -61,6 +61,12 @@ if [[ "${1:-}" == "--status" ]]; then
   exit 0
 fi
 
+if [[ "$(cat /proc/1/comm 2>/dev/null)" != "systemd" && "$$" -lt 1000 ]]; then
+  echo "[gpu-run] refused: this call runs inside the command sandbox (chained or prefixed?)." >&2
+  echo "[gpu-run] run tools/gpu-run alone, as the first word of its own Bash call." >&2
+  exit 70
+fi
+
 [[ $# -ge 3 ]] || { echo "usage: tools/gpu-run <name> uv run python <script.py> [args...]" >&2; exit 64; }
 name="$1"; shift
 [[ "$name" =~ ^[a-z0-9][a-z0-9._-]{1,40}$ ]] || { echo "bad job name: use lowercase letters, digits, . _ -" >&2; exit 64; }

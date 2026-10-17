@@ -1,6 +1,6 @@
 title: Let `uv run pytest` find the repository's own packages (one line in pyproject.toml)
 author: supervisor
-status: open
+status: accepted
 
 In short: this is about a small setup gap that costs the builder a step's turn now and then. The documented way to
 run a test file (`tools/q uv run pytest tests/<file>`) fails before any test runs, with "No module named 'router'",
@@ -26,3 +26,4 @@ expected effect: tiers none (no code or evaluator change); tokens: saves about o
 verify: `tools/q uv run pytest -q tests/test_open_moves.py` passes, and the full `tools/q uv run python -m pytest -q`
   gives the same pass count as before the change.
 rollback: delete the line.
+decision: accepted by the human on 2026-10-17
