@@ -1,0 +1,27 @@
+{
+ "run_id": "2026-10-16-builder-gm-step2",
+ "role": "builder",
+ "task": "pcb-3mqp",
+ "hypothesis": "board-context features (distance over median length, pair rank, connection count) raise the bundle model's recall on dev-v2 without losing precision, and the model can be called on bare router connections",
+ "commit": "HEAD",
+ "config": {
+  "train": "router/learn/train_pairs2.py",
+  "predict": "router/learn/predict_groups.py",
+  "model": "runs/builder/grouping-model/model_v2.pt (+ .npz)",
+  "threshold_rule": "highest precision with recall >= .6 on the 15% validation boards"
+ },
+ "dataset": "848 non-suite designer boards (train), 55 dev-v2 boards (eval only)",
+ "seeds": [0],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 30, "gpu_h": 0},
+ "outputs": [
+  "runs/builder/grouping-model/step2.json",
+  "runs/builder/grouping-model/pred/"
+ ],
+ "informational_metrics": {
+  "dev_v2_all_f1": "rule .150, v1 .377, v2 geometry-only .362 (P .66 R .25), v2 all-17+ctx .385 (P .48 R .32)",
+  "dev_v2_large_f1": "rule .161, v1 .426, v2 .407, v2 all-17+ctx .422",
+  "validation_recall_floor": "met (>= .6) on validation for all, but dev-v2 recall stays about .3"
+ },
+ "status": "done"
+}
