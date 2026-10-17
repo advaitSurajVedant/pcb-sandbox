@@ -656,3 +656,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-14 23:52 | lead:REVIEW | ok | 38 | 62/28.7k (1.8M) | 7 | 0 | 47f25f70 | Review of cycle 232323 is done. Nothing was scored this cycle, and no method line changed… |
 | | logbook | | | | | | c4ce7cbd | run history and failures updated |
 
+job-wait js7-near5-on-r1-20261016-213130 9
