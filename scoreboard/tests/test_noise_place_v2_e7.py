@@ -257,7 +257,11 @@ def test_published_report_is_a_measurement_and_touches_no_champion():
     assert md.splitlines()[0] == M.FIRST == rep["first_line"] and md == M.markdown(rep)
     assert "line_gain" not in rep and "hidden_test" not in rep and "no promotion" in rep["kind"]
     assert rep["rules"] == M.RULES == noise["rules"] and rep["rules_fixed"]["sha256"] == M.rules_sha()
-    assert "place-v2" not in (ROOT / "scoreboard/champions.json").read_text()
+    # the e7 block (live until pcb-it1r's e9 block of 2026-10-16 moved it under "previous") names no place-v2 champion
+    ch = json.loads((ROOT / "scoreboard/champions.json").read_text())
+    while ch.get("evaluator") != "e7":
+        ch = ch["previous"]
+    assert "place-v2" not in json.dumps(ch)
     assert rep["champions_and_evaluated"] == M.UNTOUCHED
     assert sorted(rep["load"]["by_run"]) == sorted(M.GRID_RUNS)
     for m in rep["load"]["by_run"].values():

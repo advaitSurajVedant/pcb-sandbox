@@ -137,6 +137,8 @@ def test_e6_to_e7_section_names_only_boards_of_the_request():
 
 def test_champions_json_points_at_the_e7_rows():
     ch = load("scoreboard/champions.json")
+    while ch.get("evaluator") != "e7":   # e9 block (pcb-it1r, 2026-10-16) on top: the e7 block is under "previous"
+        ch = ch["previous"]
     assert ch["evaluator"] == "e7" and ch["release_commit"].startswith(rows_e7.RELEASE_COMMIT)
     assert ch["previous"]["evaluator"] == "e6" and ch["previous"]["previous"]["evaluator"] == "e5"
     assert ch["suites"]["smoke-v1"]["champion_evaluator"] == "e3" and "smoke-v1 is not touched" in ch["note"]

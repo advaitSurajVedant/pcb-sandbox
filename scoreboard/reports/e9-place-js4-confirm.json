@@ -1,0 +1,318 @@
+{
+ "tool": "scoreboard/tools/e9_place_gain.py",
+ "cfg": "runs/referee/pcb-2mk2/gain_cfg.json",
+ "suite": "place-v2-rs",
+ "release": "e9",
+ "cand": [
+  "joint-search-v4-place-v2-rs-e9-r1",
+  "joint-search-v4-place-v2-rs-e9-r2",
+  "joint-search-v4-place-v2-rs-e9-r3"
+ ],
+ "cand_name": "joint-search@v4",
+ "best": [
+  "placement-v4-place-v2-rs-e9-r1"
+ ],
+ "best_name": "placement-v4",
+ "table": "scoreboard/reports/e9-place-js4-confirm-table.json",
+ "screen": "scoreboard/reports/e9-screen-joint-search-v4.json",
+ "rows_sha256": {
+  "joint-search-v4-place-v2-rs-e9-r1": "eb75dcebb49ed1046f15532987f483d18c40d4ca1a486c2a3537b6c7812e0500",
+  "joint-search-v4-place-v2-rs-e9-r2": "1df7d2e1dfdf7d461f6f9659e9f282249bd2ce35c6a982f53a91e4fa9c3210c1",
+  "joint-search-v4-place-v2-rs-e9-r3": "8f70fc374716639893acbd7ab353c32bcc39f59dd1124e0739925e133ff09938",
+  "placement-v4-place-v2-rs-e9-r1": "753ecaf5e05c7951ac24581852a6374b6d646c4bd935dde16381c86518f9e9ff"
+ },
+ "trees": {
+  "joint-search-v4-place-v2-rs-e9-r1": "0bf541e6",
+  "joint-search-v4-place-v2-rs-e9-r2": "e70ae52b",
+  "joint-search-v4-place-v2-rs-e9-r3": "7d5ff9be",
+  "placement-v4-place-v2-rs-e9-r1": "7b1df7f2"
+ },
+ "line_gain": {
+  "verdict": "yes",
+  "rule": "program.md gain rule (Plateau and pivot rules), 3 runs against 1: way (a) more clean boards with guards G; clean in every run 16 vs 13 (+3), lost 0, T0/T1 added 0, mean T2 +0.009521",
+  "vs": "placement-v4 (line's best; e9 place-v2-rs, 1 run)"
+ },
+ "guards": {
+  "none_lost": true,
+  "no_T0_T1_added": true,
+  "mean_T2": true
+ },
+ "way_a": true,
+ "way_b": false,
+ "clean_change": 3,
+ "large_change": 0,
+ "layout_better": {
+  "best": [],
+  "cand": []
+ },
+ "clean": {
+  "best_every_run": 13,
+  "cand_every_run": 16,
+  "best_per_run": [
+   13
+  ],
+  "cand_per_run": [
+   16,
+   16,
+   16
+  ]
+ },
+ "gained": [
+  "ThinkerShield_ThinkerShield",
+  "bee-light-measurement-matrix_bee-light-measurement-matrix",
+  "fan_controller_fan_controller"
+ ],
+ "lost": [],
+ "added_T0_T1": [],
+ "bands": {
+  "small": {
+   "best_clean_every_run": 9,
+   "cand_clean_every_run": 9,
+   "cand_clean_per_run": [
+    9,
+    9,
+    9
+   ],
+   "gained": [],
+   "lost": []
+  },
+  "medium": {
+   "best_clean_every_run": 3,
+   "cand_clean_every_run": 6,
+   "cand_clean_per_run": [
+    6,
+    6,
+    6
+   ],
+   "gained": [
+    "ThinkerShield_ThinkerShield",
+    "bee-light-measurement-matrix_bee-light-measurement-matrix",
+    "fan_controller_fan_controller"
+   ],
+   "lost": []
+  },
+  "large": {
+   "best_clean_every_run": 1,
+   "cand_clean_every_run": 1,
+   "cand_clean_per_run": [
+    1,
+    1,
+    1
+   ],
+   "gained": [],
+   "lost": []
+  }
+ },
+ "mean_T2": {
+  "best_runs": [
+   0.919047
+  ],
+  "best_mean": 0.919047,
+  "cand_runs": [
+   0.929382,
+   0.925471,
+   0.93085
+  ],
+  "cand_mean_of_3": 0.928568,
+  "change": 0.009521
+ },
+ "layout": {
+  "boards": [],
+  "side_by_side": {
+   "n": 0,
+   "best": null,
+   "cand": null
+  },
+  "wasted_mm2": {
+   "n": 0,
+   "best": null,
+   "cand": null
+  },
+  "via_spots": {
+   "n": 0,
+   "best": null,
+   "cand": null
+  },
+  "area_per_join_mm2": {
+   "n": 0,
+   "best": null,
+   "cand": null
+  }
+ },
+ "layout_beside": {
+  "placed_differs_any_run": {
+   "boards": [],
+   "side_by_side": {
+    "n": 0,
+    "best": null,
+    "cand": null
+   },
+   "wasted_mm2": {
+    "n": 0,
+    "best": null,
+    "cand": null
+   },
+   "via_spots": {
+    "n": 0,
+    "best": null,
+    "cand": null
+   },
+   "area_per_join_mm2": {
+    "n": 0,
+    "best": null,
+    "cand": null
+   }
+  },
+  "all_clean_in_both": {
+   "boards": [
+    "ESP07-Breakout_ESP07-Breakout",
+    "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+    "NRC2016_z80",
+    "NiMH-Charger_NiMH_Charger",
+    "PCB_small_halogen_replacement",
+    "Photodiode_dethead",
+    "Prototyping_Workshop_Prototyping_PCB",
+    "S4A-Mini-board_s4a-mini-board",
+    "avr_frs_shield_avr_frs",
+    "filament_extruder_extruder",
+    "kitspace_Potentiometer_mount_16LED",
+    "phone_rtty_interface_phone_rtty_rev_b",
+    "shutter_Shutter_V4"
+   ],
+   "side_by_side": {
+    "n": 13,
+    "best": 0.056239,
+    "cand": 0.05624
+   },
+   "wasted_mm2": {
+    "n": 13,
+    "best": 16.180845,
+    "cand": 15.779581
+   },
+   "via_spots": {
+    "n": 13,
+    "best": 6.461538,
+    "cand": 6.615385
+   },
+   "area_per_join_mm2": {
+    "n": 13,
+    "best": 8.445137,
+    "cand": 8.440224
+   }
+  }
+ },
+ "placed_bytes": {
+  "clean_in_both": 13,
+  "differ_every_run": 0,
+  "differ_any_run": 0
+ },
+ "cand_flips": {},
+ "screen_gained": {
+  "ThinkerShield_ThinkerShield": {
+   "band": "medium",
+   "cand": [
+    {
+     "clean": true,
+     "P0_ok": true,
+     "censored": false,
+     "T2": 1.0,
+     "placed_eq_best": false
+    },
+    {
+     "clean": true,
+     "P0_ok": true,
+     "censored": false,
+     "T2": 1.0,
+     "placed_eq_best": false
+    },
+    {
+     "clean": true,
+     "P0_ok": true,
+     "censored": false,
+     "T2": 1.0,
+     "placed_eq_best": false
+    }
+   ]
+  },
+  "bee-light-measurement-matrix_bee-light-measurement-matrix": {
+   "band": "medium",
+   "cand": [
+    {
+     "clean": true,
+     "P0_ok": true,
+     "censored": false,
+     "T2": 1.0,
+     "placed_eq_best": false
+    },
+    {
+     "clean": true,
+     "P0_ok": true,
+     "censored": false,
+     "T2": 1.0,
+     "placed_eq_best": false
+    },
+    {
+     "clean": true,
+     "P0_ok": true,
+     "censored": false,
+     "T2": 1.0,
+     "placed_eq_best": false
+    }
+   ]
+  },
+  "fan_controller_fan_controller": {
+   "band": "medium",
+   "cand": [
+    {
+     "clean": true,
+     "P0_ok": true,
+     "censored": false,
+     "T2": 1.0,
+     "placed_eq_best": false
+    },
+    {
+     "clean": true,
+     "P0_ok": true,
+     "censored": false,
+     "T2": 1.0,
+     "placed_eq_best": false
+    },
+    {
+     "clean": true,
+     "P0_ok": true,
+     "censored": false,
+     "T2": 1.0,
+     "placed_eq_best": false
+    }
+   ]
+  }
+ },
+ "censored": {
+  "joint-search-v4-place-v2-rs-e9-r1": [],
+  "joint-search-v4-place-v2-rs-e9-r2": [],
+  "joint-search-v4-place-v2-rs-e9-r3": [],
+  "placement-v4-place-v2-rs-e9-r1": []
+ },
+ "P0_fails": {
+  "joint-search-v4-place-v2-rs-e9-r1": [],
+  "joint-search-v4-place-v2-rs-e9-r2": [],
+  "joint-search-v4-place-v2-rs-e9-r3": [],
+  "placement-v4-place-v2-rs-e9-r1": []
+ },
+ "re_run": "none: runs 2 and 3 are the confirmation",
+ "records": {
+  "e9-js4-screen-20261016-084954": {
+   "exit_code": "0",
+   "commit": "0bf541e682af8375c9e23a95cfdd9cef69461964"
+  },
+  "e9-js4-confirm-r2-20261016-094412": {
+   "exit_code": "0",
+   "commit": "e70ae52b3ae8a7db73ae943e794ddf92cc604509"
+  },
+  "e9-js4-confirm-r3-20261016-102837": {
+   "exit_code": "0",
+   "commit": "7d5ff9beacdc63fef6d3748c1998fd569b18b57b"
+  }
+ },
+ "rules": "(written 2026-10-16 09:45, cycle 20261016-093253-c1, while CAND's run 2 was running (job\ne9-js4-confirm-r2-20261016-094412; its folder held board folders and meta.json, no rows.jsonl) and before any row of\nCAND's runs 2 or 3 existed; CAND's run 1 is the screened run, read by e9_screen.py. Rule source: program.md \"Plateau and\npivot rules\", the bead pcb-2mk2, the lead's ruling PLAN c20261015-221552 (a placement layout tie-break reads only\nclean boards whose placed bytes differ), and scoreboard/tools/e9_screen.py / e9_dev_gain.py, whose definitions this\ntool keeps where they apply. A change is a new tool, never an edit; a next verdict is a new CFG file):\n  input      CFG (JSON): table (an e9_tables.py place JSON holding every CAND and BEST run), out (stem), cand (3 run\n             ids, the screened run first, distinct), cand_name, best (1 or 3 run ids), best_name, best_mean_T2 (the\n             published mean, checked), screen (the screen report JSON of cand[0]), records (gpu-run job ids, optional:\n             start and end copied beside). Each run's rows.jsonl is read again: its sha256 must equal the table's, its\n             clean total the table's, its board set the suite file's (one row a board); the screen report's cand must\n             be cand[0] with the same rows sha256; BEST's mean of its run means rounded to 6 places must equal\n             best_mean_T2. A censored row (router or placer status \"timeout\") that reads clean is a problem. Any\n             problem = no verdict. \"control\": true (a test cfg only) allows repeated cand ids.\n  clean      P0_ok and tiers.clean_pass (e9_tables.is_clean, kind place). A = boards clean in EVERY BEST run (one BEST\n             run counts as every run: the bead); C = boards clean in EVERY CAND run. Bands from the suite file.\n  gained     C - A; lost = A - C (clean in every BEST run and unclean in ANY CAND run); both per band.\n  T0/T1      a board fails when tiers.T0_integrity_ok is not True or tiers.T1_shorts > 0 (e9_screen.fails_t0t1).\n             Added = boards that fail in ANY CAND run and do not fail in every BEST run.\n  mean T2    each run's mean by the evaluator's rule (e9_screen.mean_t2: T2 with None as 0, every row); change =\n             CAND's mean of its run means minus BEST's mean of its run means.\n  layout     the four numbers (tiers.detail.layout.version) over the boards in C and A whose placed bytes\n             (row sha256.placed) differ from every BEST run's in EVERY CAND run (the lead's ruling; \"every\" so that a\n             board counts only when each CAND run placed it differently). Per board each side's value = the mean of its\n             runs; a None in any run drops the board from that number; each side's mean rounded to 6 places. Better =\n             higher side_by_side, lower wasted_mm2, via_spots, area_per_join_mm2. Equal = no side. Beside: the same\n             numbers over C and A whose placed bytes differ in ANY CAND run, and over all of C and A (not deciding).\n  guards     G = no board lost, no T0/T1 failure added, mean T2 change >= -0.005.\n  verdict    line_gain yes when G holds and either\n             (a) |C| - |A| >= 2, or (large boards in C) - (large boards in A) >= 1; or\n             (b) |C| == |A|, at least one board in the deciding layout set, and the layout better on at least 2\n                 numbers and worse on none.\n             Else no, each failed condition named.\n  re-run     none: runs 2 and 3 are the confirmation; no board is run a 4th time.\n  beside     CAND per-run clean counts per band; CAND flips (clean in some CAND runs, not all); the screen's gained\n             boards in each CAND run; censored and P0 failures per run; placed-bytes-equal counts.\n  scope      the verdict only. A yes makes CAND the line's best on this release and suite (the lead records it); it\n             promotes nothing (promotion needs the hidden test's not-worse, run by the Referee for a promote decision)."
+}
