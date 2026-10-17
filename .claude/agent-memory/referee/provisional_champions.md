@@ -12,7 +12,8 @@ Row 1 (job pin34-js4-20261016-174220, job commit 3667dd58, 46 min for 35 boards)
 (11/7/1), mean T2 .951851; +3 vs pin v21 (DasBlinkinput, rgb-strip, wavegen), lost 0. Report e9-pin34-js4-row1.md.
 This run = the BAR for js-v5 and js-v6 (run id joint-search-v4-place-v2-rs-e9-pin34-r1); pin-v21 rows never compared.
 pcb-3wlk (10-16): js-v5 screen job pin34-js5-screen-20261016-182903 (job commit 42a42d7f) took 50 min; SCREEN PASS
-rule (a) 21 vs 19 (11/9/1), +WeatherSpot, +iCE40-IO, lost 0. r2 = pin34-js5-r2-20261016-192022 (commit 8b43b07c).
+rule (a) 21 vs 19 (11/9/1), +WeatherSpot, +iCE40-IO, lost 0. r2 = pin34-js5-r2-20261016-192022 (commit 8b43b07c);
+19:32 poll: 8/35 rows at 12 min, load 18/32 CPUs (rows land unevenly; a 38-min wait is not bridged, poll + stop).
 Confirm tools: runs/referee/pcb-3wlk/gate_r23.py r2|r3 (blocks on open referee jobs or CPU overlap only),
 same_cmd.py <job> r2|r3, gain_cfg.json (frozen e9_place_gain.py; add r3 job id + commit at r3 launch).
 **Why:** the reference source is NO pin check on rs boards (P0 fails on the .kicad_pro rule diff, the router never
