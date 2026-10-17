@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: pin move to a router with switches = opt-in pin spec, defaults stay; same-pin tables only](review_pin_move_opt_in_spec.md) — e2e.pin() is commit-only
 - [PLAN: a human message redirecting the method → start the queued line early, park the active as dev line](plan_human_redirect_start_queued_line_park_active.md) — NN 10-16
 - [PLAN: 2-route fast loop via gpu-run = 2 concurrent jobs at half --jobs if the script writes per run](plan_two_route_fast_loop_as_two_concurrent_jobs.md) — stagger past warm-up
 - [PLAN: driver job-wait idled in_progress builder beads (FIXED 10-16 by human); base a fix on the likely best](plan_driver_wait_idles_inprogress_builder_and_base_on_pending_verdict.md) — B over; applied-change commit can undefer
