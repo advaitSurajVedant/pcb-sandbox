@@ -1,0 +1,24 @@
+{
+ "run_id": "2026-10-16-builder-js7-open-moves-near5",
+ "role": "builder",
+ "task": "pcb-iww0",
+ "hypothesis": "moving parts off their open pads (--open-moves) on joint-search-v5 cleans at least one of 5 never-targeted near-clean boards without breaking a control",
+ "commit": "HEAD",
+ "config": {"job": "js7-near5-on-r1-20261016-213130", "command": "router/search/js7_fast.py runs/builder/joint-search-v7-near5 r1 --side on --boards FlashProgrammer_flash_programmer,VariableGainAmplifier_AnalogFrontEnd,clock_cb2,kitspace_Driverino-Shield,kitspace_USB-C-Screen-Adapter-LDR6023SS", "switches": ["joint-search-v5", "pin v34", "--open-moves"]},
+ "dataset": "place-v2 near boards: FlashProgrammer_flash_programmer, VariableGainAmplifier_AnalogFrontEnd, clock_cb2, kitspace_Driverino-Shield, kitspace_USB-C-Screen-Adapter-LDR6023SS",
+ "seeds": [0],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 600, "gpu_h": 0},
+ "outputs": ["runs/builder/joint-search-v7-near5/on/r1/rows.jsonl"],
+ "informational_metrics": {
+  "clean": "0 of 5",
+  "opens_on_vs_jsv5_r1_r2_r3": {
+   "FlashProgrammer_flash_programmer": "1 vs 7/7/6",
+   "VariableGainAmplifier_AnalogFrontEnd": "1 vs 3/1/3",
+   "clock_cb2": "2 vs 3/2/1",
+   "kitspace_Driverino-Shield": "3 vs 3/3/3",
+   "kitspace_USB-C-Screen-Adapter-LDR6023SS": "5 vs 5/5/5"},
+  "open_moves_ran": "0 of 5 (status 'no time': placer ~268 s + first route 222-259 s leave ~7 s of 600)",
+  "verdict": "no version; switch untested on these boards; joint-search-v7 not registered"},
+ "status": "done"
+}
