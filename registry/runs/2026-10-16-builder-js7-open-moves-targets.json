@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-16-builder-js7-open-moves-targets",
+ "role": "builder",
+ "task": "pcb-auu0",
+ "hypothesis": "moving parts off their open pads (--open-moves) on joint-search-v5 cleans at least one of 3 early-finishing near boards without breaking a clean control",
+ "commit": "HEAD",
+ "config": {"command": "router/search/js7_fast.py runs/builder/joint-search-v7 r1 --side on", "switches": ["joint-search-v5", "pin v34", "--open-moves"]},
+ "dataset": "place-v2 targets LED_port-status, LiPoSensor, bypass_crossmix + 5 clean controls",
+ "seeds": [0],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 600, "gpu_h": 0},
+ "outputs": ["runs/builder/joint-search-v7/on/r1/rows.jsonl"],
+ "informational_metrics": {"targets_clean": "0 of 3 (opens ON: LiPoSensor 4, LED_port-status 9, bypass_crossmix 7)", "controls_clean": "5 of 5", "open_moves_ran": "variants ran on all 3 targets (LiPoSensor 6, LED_port-status 2, bypass_crossmix 4); bee-light control had none"},
+ "status": "failed"
+}

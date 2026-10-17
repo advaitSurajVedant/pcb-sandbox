@@ -226,33 +226,33 @@
       "suite_manifest": "eval/suites/rs/place-v2-rs/place-v2-rs.json",
       "suite_sha256": "44b1e86d55dfc74de661cff4dfc865ea405ac4b873d64af2966ffe28e3db6ae6",
       "suite_role": "dev (placement)",
-      "champion": "joint-search@v4",
+      "champion": "joint-search@v5",
       "status": "provisional",
       "provisional": true,
       "since": "2026-10-16",
-      "champion_spec": "joint-search@v4, placer commit f51787f3 (registry/runs/2026-10-16-builder-js4.json)",
-      "champion_placer_commit": "f51787f3",
+      "champion_spec": "joint-search@v5, router/candidates/joint-search.json at 3361f630 (spec version 5; registry/runs/2026-10-16-builder-js5.json), command uv run python -m router.search.place_search {input} {fixed} {output} --budget-s {budget_s} --v4 --wide",
+      "champion_placer_commit": "3361f630",
       "champion_evaluator": "e9",
-      "champion_results": "scoreboard/reports/e9-place-js4-confirm.json",
-      "champion_results_sha256": "b09d0224e5606384e6e1871a391bdfa0b69fa05c87e08d93adf3156bbac08062",
+      "champion_results": "scoreboard/reports/e9-place-js5-confirm.json",
+      "champion_results_sha256": "ab62cacf31b32d84fe8e7ae1fe81560c743bbf9415a13fcbd8d74d6a02816c26",
       "champion_runs": [
-        "runs/eval/joint-search-v4-place-v2-rs-e9-r1/place-v2-rs",
-        "runs/eval/joint-search-v4-place-v2-rs-e9-r2/place-v2-rs",
-        "runs/eval/joint-search-v4-place-v2-rs-e9-r3/place-v2-rs"
+        "runs/eval/joint-search-v5-place-v2-rs-e9-pin34-r1/place-v2-rs",
+        "runs/eval/joint-search-v5-place-v2-rs-e9-pin34-r2/place-v2-rs",
+        "runs/eval/joint-search-v5-place-v2-rs-e9-pin34-r3/place-v2-rs"
       ],
-      "champion_mean_T2": 0.928568,
+      "champion_mean_T2": 0.952882,
       "champion_runs_mean_T2": [
-        0.929382,
-        0.925471,
-        0.93085
+        0.952707,
+        0.95387,
+        0.952069
       ],
-      "champion_clean_every_run": 16,
+      "champion_clean_every_run": 21,
       "champion_clean_per_run": [
-        16,
-        16,
-        16
+        21,
+        21,
+        21
       ],
-      "decided_by": "the provisional-champion plan (program.md, Promotion, approved by the human 2026-10-16; docs/PCB_PROVISIONAL_CHAMPION.md): a confirmed gain promotes at once, marked provisional, with the last champion the hidden test confirmed beside it. joint-search@v4's confirmed gain: line_gain yes against placement-v4, the placement line's best (scoreboard/reports/e9-place-js4-confirm.md, pcb-2mk2; 16 vs 13 clean in every run, lost 0). Ordered by the lead in pcb-it1r (PLAN c20261016-164638).",
+      "decided_by": "the provisional-champion plan (program.md, Promotion, approved by the human 2026-10-16; docs/PCB_PROVISIONAL_CHAMPION.md): a confirmed gain promotes at once, marked provisional, with the last champion the hidden test confirmed beside it. joint-search@v5's confirmed gain (pcb-3wlk): line_gain yes against joint-search@v4 (pin v34) (line's best; e9 place-v2-rs, 1 run); rule: program.md gain rule (Plateau and pivot rules), 3 runs against 1: way (a) more clean boards with guards G; clean in every run 21 vs 19 (+2), lost 0, T0/T1 added 0, mean T2 +0.001031 (scoreboard/reports/e9-place-js5-confirm.md). Champion step pcb-vy4g (lead PLAN c20261016-212342).",
       "confirmed_champion": {
         "name": "grid packing",
         "e9_run": "runs/eval/grid-place-v2-rs-e9-r1/place-v2-rs",
@@ -293,8 +293,48 @@
         "seed": 0,
         "source": "eval/e2e.py INNER_ROUTER (every e9 place-v2-rs row before pin34 was routed by it, the champion and confirmed-champion rows above included)"
       },
-      "pin_move": "done in mechanism (pcb-it1r step A; the lead's ruling option b, REVIEW c20261016-164638): the pin is inner_router above. The champion and confirmed-champion numbers above are under the v21 pin; grid packing, placement-v4 and joint-search@v4 are re-scored once under the v34 pin (step B, informational until confirmed). A gain or comparison reads rows under one pin only. Rollback: inner_router back to previous_inner_router, --pin-spec left out.",
-      "hidden_test_due": "the hidden test's placement path checks joint-search@v4 against grid packing at its next run"
+      "pin_move": "done (pcb-it1r step A; the lead's ruling option b, REVIEW c20261016-164638): the pin is inner_router above. The champion numbers above (joint-search@v5) are under the v34 pin; the confirmed-champion numbers (grid packing) and replaced_provisional's are under the v21 pin. A gain or comparison reads rows under one pin only. Rollback: inner_router back to previous_inner_router, --pin-spec left out.",
+      "hidden_test_due": "the hidden test's placement path checks joint-search@v5 against grid packing at its next run",
+      "champion_command": "the job argv of all three runs (run id aside; tools/gpu-run jobs pin34-js5-screen-20261016-182903, pin34-js5-r2-20261016-192022, pin34-js5-r3-20261016-202122): uv run python eval/jobs/place_release.py joint-search-v5-place-v2-rs-e9-pin34-r<N> --source placer --manifest eval/suites/rs/place-v2-rs/place-v2-rs.json --jobs 4 --cpus 8-15\\,24-31 --commit 3361f630 --cmd uv\\ run\\ python\\ -m\\ router.search.place_search\\ INPUT.kicad_pcb\\ FIXED.json\\ OUT.kicad_pcb\\ --budget-s\\ 300\\ --v4\\ --wide --pin-spec runs/referee/pcb-it1r/pin_v34.json",
+      "champion_job_commits": {
+        "pin34-js5-screen-20261016-182903": "42a42d7f",
+        "pin34-js5-r2-20261016-192022": "8b43b07c",
+        "pin34-js5-r3-20261016-202122": "fef3ba26"
+      },
+      "champion_inner_router": "the v34 pin above (inner_router; runs/referee/pcb-it1r/pin_v34.json sha256 689002934741f9bdece6c523ee97807a901c657e9e8f9c7d08b9c6d69de80586)",
+      "replaced_provisional": {
+        "champion": "joint-search@v4",
+        "status": "provisional",
+        "provisional": true,
+        "since": "2026-10-16",
+        "champion_spec": "joint-search@v4, placer commit f51787f3 (registry/runs/2026-10-16-builder-js4.json)",
+        "champion_placer_commit": "f51787f3",
+        "champion_evaluator": "e9",
+        "champion_results": "scoreboard/reports/e9-place-js4-confirm.json",
+        "champion_results_sha256": "b09d0224e5606384e6e1871a391bdfa0b69fa05c87e08d93adf3156bbac08062",
+        "champion_runs": [
+          "runs/eval/joint-search-v4-place-v2-rs-e9-r1/place-v2-rs",
+          "runs/eval/joint-search-v4-place-v2-rs-e9-r2/place-v2-rs",
+          "runs/eval/joint-search-v4-place-v2-rs-e9-r3/place-v2-rs"
+        ],
+        "champion_mean_T2": 0.928568,
+        "champion_runs_mean_T2": [
+          0.929382,
+          0.925471,
+          0.93085
+        ],
+        "champion_clean_every_run": 16,
+        "champion_clean_per_run": [
+          16,
+          16,
+          16
+        ],
+        "decided_by": "the provisional-champion plan (program.md, Promotion, approved by the human 2026-10-16; docs/PCB_PROVISIONAL_CHAMPION.md): a confirmed gain promotes at once, marked provisional, with the last champion the hidden test confirmed beside it. joint-search@v4's confirmed gain: line_gain yes against placement-v4, the placement line's best (scoreboard/reports/e9-place-js4-confirm.md, pcb-2mk2; 16 vs 13 clean in every run, lost 0). Ordered by the lead in pcb-it1r (PLAN c20261016-164638).",
+        "inner_router_of_these_numbers": "fr-keepout v21 (previous_inner_router): its three e9 runs are pin-v21",
+        "pin34_row": "runs/eval/joint-search-v4-place-v2-rs-e9-pin34-r1/place-v2-rs (one run, job commit 3667dd58): clean 19 of 35 (11/7/1), mean T2 0.951851 (scoreboard/reports/e9-pin34-js4-row1.md); the bar joint-search@v5 beat",
+        "replaced": "2026-10-16 by joint-search@v5 (pcb-vy4g)"
+      },
+      "entry_written_by": "runs/referee/pcb-vy4g/write_champion_js5.py at HEAD 714dabed (pcb-vy4g)"
     }
   },
   "previous": {

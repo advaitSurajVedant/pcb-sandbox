@@ -29,6 +29,8 @@ eval/jobs/place_release.py <run id> ... --cpus 8-15,24-31 --cmd "<quoted place_s
 r3 polls: 13/35 rows at 17 min (20:38), 20/35 at 27 min (20:48, load 31/32), 27/35 at 37 min (20:58; tool sha rechecked) (r3 cmd's --commit 3361f630 = candidate commit, not the job commit).
 r3 ENDED exit 0 (21:14); table + e9_place_gain.py gave line_gain YES (reports e9-place-js5-confirm*); "In short" +
 Inputs added to the .md by hand (the tool does not write them). Row fields: tiers.T1_shorts (not "T1").
-NEXT pcb-vy4g: write_champion_js5.py modelled on runs/referee/pcb-it1r/write_champions.py, place-v2-rs entry only.
-pcb-gxqw is CLOSED (no grouping-model screen pending).
-After pcb-3wlk: pcb-gxqw (grouping-model-v1 dev-v2 screen) waits on builder pcb-foii registering grouping-model@v1.
+pcb-vy4g CLOSED 10-16 21:36: runs/referee/pcb-vy4g/write_champion_js5.py made js-v5 the place-v2-rs champion
+(old fields under replaced_provisional; checked equal at JSON level against `git show HEAD:` copy, not by the
+script alone). Tests that pass after a champion edit: scoreboard/ (619 + 2 skip) and eval test_place_pin_spec,
+test_p1_release, test_rs_e9 (31). No test reads the live place-v2-rs champion. NEXT: pcb-r0a6 (js-v7 screen vs js-v5's
+3 runs) only if joint-search@v7 registered. pcb-gxqw CLOSED.
