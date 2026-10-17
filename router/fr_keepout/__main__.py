@@ -33,6 +33,7 @@ REROUTE_MARGIN_S = 20.0
 REROUTE_NOSPOT_MIN_S = 90.0  # v18: with no starved spots the pass needs this much time to be worth its fixed ~20 s
 FALLBACK = True  # v17 (pcb-bi3): grid A* for connections still unconnected at the end; `--no-fallback` = v16
 MASK_CLEARANCE = False  # v22: `--mask-clearance` raises DSN clearances to mask margin + 0.01 mm on strict boards only
+BUNDLE_FIRST = False  # pcb-foii: `--fr-bundle-first` puts the nets of predicted bundles first in the DSN
 STITCH = True  # v16 (pcb-kpn): same-net zone fills joined by through vias; `--no-stitch` = v15
 
 
@@ -65,6 +66,12 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
         if clr_floor:
             text = keepout.clamp_dsn(text, {**minima, "min_clearance": max(minima.get("min_clearance", 0), clr_floor)})
     text, info["edge_keepouts_grown"] = keepout.inflate_edge_keepouts(text, minima.get("min_copper_edge_clearance", 0))
+    if BUNDLE_FIRST:  # pcb-foii: nets of predicted bundles first in the DSN network section
+        from router.fr_keepout import bundles, netorder
+        data = bundles.compute_sub(inp)
+        info["bundle_first"] = {"bundles": len((data or {}).get("bundles", []))}
+        if data:
+            text, info["bundle_first"]["nets_moved"] = netorder.reorder(text, data["bundles"])
     dsn.write_text(text)
     info["minima"] = minima
     info["keepouts"] = len(items)
@@ -194,6 +201,9 @@ if __name__ == "__main__":
     if "--bundle-order" in a:
         a.remove("--bundle-order")
         fallback.BUNDLE_ORDER = True
+    if "--fr-bundle-first" in a:
+        a.remove("--fr-bundle-first")
+        BUNDLE_FIRST = True
     if "--grid-legal" in a:
         a.remove("--grid-legal")
         fallback.GRID_LEGAL = True
