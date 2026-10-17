@@ -1,0 +1,1 @@
+# Handoff pcb-rk4p step 2a, task stays IN PROGRESS. Wrote router/search/js6_fast.py (not yet committed so gpu-run refused, exit 65). Next step: launch js6 on/off r1,r2 via tools/gpu-run (see bd notes), poll, write table.md, decide KEEP/NEGATIVE.
