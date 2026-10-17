@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: last open line's gate predictable → ask the [human] now with default (b) in program.md's list](review_last_line_parks_ask_human_with_default.md) — 210220
 - [REVIEW: a chained gpu-run runs sandboxed and dies (pid < 1000, exit 137); undefer, bare relaunch, grant the step](review_chained_gpu_run_dies_sandboxed.md) — js7 c204358
 - [PLAN: a launching task defers itself after launch; the other line's step runs NEXT step](plan_defer_launching_task_so_no_job_step_runs_beside.md) — 2 tasks in 1 step FAILED
 - [REVIEW: a poll-only builder step on a line's task counts; a gain restarts at steps since its build](review_poll_only_builder_step_counts_on_line.md) — rk4p 2c
