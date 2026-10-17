@@ -420,11 +420,25 @@ def test_a_made_up_tree_may_not_name_the_real_v23_rows_or_write_into_scoreboard(
     assert real["six"] == T.SIX and real["flip"] == T.FLIP and real["rows"] == {"dev-v2": 56, "dev-v1": 97}
 
 
-def test_real_reference_side_and_rule_A_with_v22s_own_rows_standing_in(tmp_path, capsys):
+def _e7_champions_block(monkeypatch, tmp_path):
+    """The frozen tool reads the LIVE champions.json and wants its e7 block on top. Once a newer block is live (e9,
+    pcb-it1r), hand the tool a temp file holding the e7 block found by walking "previous"; the tool stays unedited."""
+    live = ROOT / "scoreboard/champions.json"
+    blk = json.loads(live.read_text())
+    while blk.get("evaluator") != T.RELEASE:
+        blk = blk["previous"]
+    e7 = tmp_path / "champions_e7.json"
+    e7.write_text(json.dumps(blk))
+    real_load = T.BP.load
+    monkeypatch.setattr(T.BP, "load", lambda p: real_load(e7 if Path(p).resolve() == live.resolve() else p))
+
+
+def test_real_reference_side_and_rule_A_with_v22s_own_rows_standing_in(tmp_path, capsys, monkeypatch):
     """Published rows only: v22's stored first rows stand in for both v23 passes and for the guard run."""
     real = T.default_cfg()
     if not (ROOT / real["ref_first"]["dev-v2"]).exists():
         pytest.skip("the stored v22 rows are not on this machine")
+    _e7_champions_block(monkeypatch, tmp_path)
     cfg = {"out": str(tmp_path / "out"), "rule_a": True, "six": T.SIX, "flip": T.FLIP, "rows": real["rows"],
            "cand": {"p1": str(ROOT / real["ref_first"]["dev-v2"]), "p2": str(ROOT / real["ref_first"]["dev-v2"]),
                     "dev-v1": str(ROOT / real["ref_first"]["dev-v1"])}}

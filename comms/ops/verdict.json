@@ -1,1 +1,1 @@
-{"cycle": "20261016-011333-c1", "action": "continue", "retry_step": "", "reason": "lead:PLAN cut at 61/60 by in-step raw-row analysis, but plan, beads and handoff landed and all later steps followed it; repeat filed as pcb-1cua for the lead", "human": ""}
+{"cycle": "20261016-170920-c1", "action": "continue", "retry_step": "", "reason": "referee step A of pcb-it1r succeeded at 81/80 (80 calls, not cut) and was committed; turn_cap fired only because the multi-step bead stays in_progress by plan", "human": ""}

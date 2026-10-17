@@ -125,7 +125,7 @@ E9_FILES = {
 E9_READER_FILES = {
     "eval/e2e.py": "96d27d73bfcb03a0bf51cea10d56ce59fe06d794",
     "eval/jobs/place_release.py": "e28b8c5e21875574e6608101f903c616f0c2ad25",
-    "eval/place_suite.py": "80f042415427b5b7b9705e99932eb7e036460606",
+    "eval/place_suite.py": "5b5589cddf000cf36ad902baa0ab23cbed12553e",  # pin34: + --pin-spec (was 80f04241)
     "eval/rs_cases.py": "3ae88327459669a48b370e94f76f59cd5b616390",
     "eval/run_suite.py": "b90ae86b18a53567663e4866b04c1a50559e97e6",
     "eval/tests/test_w1_cases.py": "8a03ab637f7d50488a1b8e0737c14c8b78527c0c",
@@ -138,6 +138,11 @@ RS_MANIFESTS = {
 RS_OVERLAY = ("input.kicad_pro", "input.kicad_dru", "input.rules.json", "input.designer.json", "input.required.json",
               "input.layout.json")
 RS_FILES = 548  # 2 manifests + 91 boards x 6 overlay files
+# Pin release pin34 (eval/PROTOCOL.md section 11 "Pin move"; the lead's ruling option b, REVIEW c20261016-164638):
+# eval/place_suite.py gains --pin-spec (its E9_READER_FILES blob above is the new one) and this test of it is new.
+PIN34_FILES = {
+    "eval/tests/test_place_pin_spec.py": "a97515427967f08edf2948e2394acd15db914e31",
+}
 
 
 def _git(*args: str) -> bytes:
@@ -242,6 +247,8 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     want = then | E7_FILES | G1_FILES | E8_FILES | {p: b for p, b in E8_READER_FILES.items() if p not in EXEMPT}
     want |= {p: b for p, b in E8_HIDDEN_FILES.items() if p not in EXEMPT}
     want |= E9_FILES | {p: b for p, b in E9_READER_FILES.items() if p not in EXEMPT}
+    assert not [p for p in PIN34_FILES if p in want or p in EXEMPT]  # pin34 adds a file, replaces none here
+    want |= PIN34_FILES
     # eval/suites/w1/ is new since e6 and none of e7's, g1's or e8's code: it is left out below only by its own pin
     assert not [p for p in set(want) | EXEMPT if p.startswith(W1_DIR + "/")]
     w1 = {p for p in now if p.startswith(W1_DIR + "/")}

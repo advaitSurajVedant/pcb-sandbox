@@ -16,6 +16,9 @@ whose sha256 is not the suite file's stops the run before any board is scored. A
 skipped and listed. Placer source: INPUT.kicad_pcb, FIXED.json and OUT.kicad_pcb in --cmd are replaced by copies in
 the board's work directory; the command runs in the tree of --commit (eval.e2e.tree) under a wall cap; a placer
 that exits non-zero, hits the cap or writes no board is a P0 failure.
+Another inner-router pin (pin release pin34, eval/PROTOCOL.md section 11 "Pin move"): --pin-spec FILE, a JSON
+object with exactly e2e.PIN_KEYS, replaces the whole default pin (e.g. v34's command with its switches); the
+default (e2e.INNER_ROUTER) stays v21 and the four pin switches below may not be combined with it.
 Rows: runs/eval/<run id>/<suite>/rows.jsonl, one line per board; a board that has a row is skipped, so a rerun
 resumes (meta.json must match: same source, commit, command and inner-router pin). Work files, the routed board and
 the KiCad DRC JSONs: runs/eval/<run id>/<suite>/<board>/. Prints one JSON summary line.
@@ -268,6 +271,31 @@ def run(run_id: str, source: str, manifest=MANIFEST, boards_root=BOARDS, commit:
     return summary
 
 
+_HEX = set("0123456789abcdef")
+
+
+def load_pin_spec(path) -> dict:
+    """An opt-in inner-router pin read whole from a JSON file (pin release pin34; the lead's ruling option b, REVIEW
+    c20261016-164638): exactly e2e.PIN_KEYS; commit and eval_commit hex ids of 7 to 40 digits; budget_s > 0; seed an
+    int; command a list of strings naming {input} and {output}. ValueError on anything else."""
+    p = json.loads(Path(path).read_text())
+    if not isinstance(p, dict) or set(p) != set(e2e.PIN_KEYS):
+        raise ValueError(f"pin spec {path}: keys must be exactly {list(e2e.PIN_KEYS)}")
+    for k in ("commit", "eval_commit"):
+        if not (isinstance(p[k], str) and 7 <= len(p[k]) <= 40 and set(p[k]) <= _HEX):
+            raise ValueError(f"pin spec {path}: {k} is not a commit id")
+    cmd = p["command"]
+    if not (isinstance(cmd, list) and cmd and all(isinstance(x, str) for x in cmd)
+            and "{input}" in cmd and "{output}" in cmd):
+        raise ValueError(f"pin spec {path}: command must be a list of strings with {{input}} and {{output}}")
+    if not isinstance(p["name"], str) or not p["name"] or isinstance(p["seed"], bool) or not isinstance(p["seed"], int):
+        raise ValueError(f"pin spec {path}: name must be a string and seed an int")
+    if isinstance(p["budget_s"], bool) or not isinstance(p["budget_s"], (int, float)) or p["budget_s"] <= 0:
+        raise ValueError(f"pin spec {path}: budget_s must be a positive number")
+    return {"name": p["name"], "commit": p["commit"], "eval_commit": p["eval_commit"],
+            "budget_s": float(p["budget_s"]), "seed": p["seed"], "command": list(cmd)}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="End-to-end score over a placement suite (e6 draft, informational).")
     ap.add_argument("run_id", help="runs/eval/<run_id>/<suite>/")
@@ -284,8 +312,20 @@ def main(argv=None) -> int:
     ap.add_argument("--boards", help="comma-separated board ids (default: the whole manifest)")
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--cpus", help="e.g. 8-15,24-31")
+    ap.add_argument("--pin-spec", help="JSON file with the whole inner-router pin (exactly e2e.PIN_KEYS); replaces "
+                                       "the default pin; not with --router-commit, --eval-commit, --budget-s, --seed")
     a = ap.parse_args(argv)
-    pin = e2e.pin(a.router_commit, a.eval_commit, a.budget_s, a.seed)
+    if a.pin_spec:
+        defaults = (e2e.INNER_ROUTER["commit"], e2e.INNER_ROUTER["eval_commit"], e2e.INNER_ROUTER["budget_s"],
+                    e2e.INNER_ROUTER["seed"])
+        if (a.router_commit, a.eval_commit, a.budget_s, a.seed) != defaults:
+            ap.error("--pin-spec replaces the whole pin: leave --router-commit, --eval-commit, --budget-s, --seed out")
+        try:
+            pin = load_pin_spec(a.pin_spec)
+        except (OSError, ValueError) as e:
+            ap.error(str(e))
+    else:
+        pin = e2e.pin(a.router_commit, a.eval_commit, a.budget_s, a.seed)
     s = run(a.run_id, a.source, a.manifest, a.boards_root, a.commit, shlex.split(a.cmd) if a.cmd else None,
             a.placer_cap_s, pin, a.boards.split(",") if a.boards else None, a.jobs, parse_cpus(a.cpus) or None)
     print(json.dumps(s))

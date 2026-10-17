@@ -60,13 +60,48 @@ def test_h3_list_is_the_ruled_one():
     assert not [p for p in G.H3 if p in P.E9_FILES or p in P.E9_READER_FILES]
 
 
+def test_pin34_made_up_trees():
+    """pin34 (pcb-it1r): the h3 form with EXACTLY the pin34 files at their pin34 blobs passes; pin34 without h3, a
+    partial pin34 set, or pin34 plus another change fails; earlier forms still pass."""
+    c = {**C, "eval/holdout.py": "a" * 40, "eval/PROTOCOL.md": "b" * 40, "eval/place_suite.py": "e" * 40}
+    h3 = {"eval/holdout.py": "c" * 40, "eval/PROTOCOL.md": "d" * 40}
+    pin = {"eval/PROTOCOL.md": "6" * 40, "eval/place_suite.py": "7" * 40, "eval/tests/test_new.py": "8" * 40}
+    assert G.decide(dict(c), REL, c, h3=h3, pin34=pin)["content"] == "e9"
+    assert G.decide({**c, **h3}, REL, c, h3=h3, pin34=pin)["content"] == "e9+h3"
+    d = G.decide({**c, **h3, **pin}, REL, c, h3=h3, pin34=pin)
+    assert d["ok"] and d["content"] == "e9+h3+pin34"
+    d = G.decide({**c, **pin}, REL, c, h3=h3, pin34=pin)  # pin34 without h3's holdout.py
+    assert not d["ok"] and d["content"] is None
+    d = G.decide({**c, **h3, **{k: v for k, v in pin.items() if k != "eval/tests/test_new.py"}}, REL, c, h3=h3,
+                 pin34=pin)  # a partial pin34 set
+    assert not d["ok"]
+    d = G.decide({**c, **h3, **pin, "eval/metrics.py": "4" * 40}, REL, c, h3=h3, pin34=pin)
+    assert not d["ok"] and "eval/metrics.py" in d["wrong"]
+    assert not G.decide({**c, **h3, **pin}, "e8 abc\n", c, h3=h3, pin34=pin)["ok"]  # still needs e9's line
+
+
+def test_pin34_list_is_the_ruled_one():
+    """PIN34 names the four files of the pin move; place_suite.py and the new test equal test_p1_release's pins;
+    no scorer file of e9 is among them."""
+    blobs = G.content(ROOT)
+    assert sorted(G.PIN34) == ["eval/PROTOCOL.md", "eval/place_suite.py", "eval/tests/test_p1_release.py",
+                               "eval/tests/test_place_pin_spec.py"]
+    assert G.PIN34["eval/place_suite.py"] == P.E9_READER_FILES["eval/place_suite.py"] != blobs["eval/place_suite.py"]
+    assert G.PIN34["eval/tests/test_place_pin_spec.py"] == P.PIN34_FILES["eval/tests/test_place_pin_spec.py"]
+    assert "eval/tests/test_place_pin_spec.py" not in blobs
+    assert all(G.PIN34[p] not in (blobs[p], G.H3[p]) for p in ("eval/PROTOCOL.md", "eval/tests/test_p1_release.py"))
+    assert not [p for p in G.PIN34 if p in P.E9_FILES]
+
+
 def test_the_content_file_is_the_pinned_one(tmp_path):
     f = ROOT / G.CONTENT_FILE
     assert hashlib.sha256(f.read_bytes()).hexdigest() == G.CONTENT_SHA
     blobs = G.content(ROOT)
     assert len(blobs) == 1001 and "eval/RELEASES" not in blobs
     assert all(blobs[p] == b for p, b in P.E9_FILES.items())
-    assert all(blobs[p] == b for p, b in P.E9_READER_FILES.items())
+    # place_suite.py's reader pin moved with pin34 (pcb-it1r): that one path is checked against PIN34 instead
+    assert all(blobs[p] == b for p, b in P.E9_READER_FILES.items() if p not in G.PIN34)
+    assert all(G.PIN34[p] == b for p, b in P.E9_READER_FILES.items() if p in G.PIN34)
     assert not P.rs_problems(ROOT / "eval" / "suites" / "rs")  # the rs suites (manifests by blob id, overlay files by sha256) as pinned
     e9 = subprocess.run(["git", "hash-object", "--stdin"], input="e9\n", capture_output=True, text=True).stdout.strip()
     assert blobs["eval/VERSION"] == e9

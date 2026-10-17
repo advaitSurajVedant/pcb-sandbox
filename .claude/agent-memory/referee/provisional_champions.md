@@ -1,17 +1,19 @@
 ---
 name: provisional-champions
-description: pcb-it1r — writing provisional champions into champions.json (e9 block) and why the placement pin move to v34 needs an eval/ edit; state and NEXT as of 2026-10-16 17:03
+description: pcb-it1r — e9 champions block APPLIED (v34 + joint-search@v4 provisional, place-v2-rs pin = v34) and pin release pin34 (--pin-spec); state and NEXT as of 2026-10-16 17:28
 metadata:
   type: project
 ---
-Script runs/referee/pcb-it1r/write_champions.py writes the e9 block (dev-v2-rs v34 provisional + confirmed v21;
-place-v2-rs joint-search@v4 provisional + confirmed grid packing; dev-v2 e7 / dev-v1 / smoke-v1 carried unchanged;
-old block under "previous"). Not applied: frozen e7 tools read the LIVE champions.json (verdict_v22_e7 reads
-suites.dev-v2's champion_runs_sha256; verdict_v23_e7:433-441 wants the top block e7) → test_verdict_v23_e7 red.
-Fix in the test, never the frozen tool. Dashboard (tools/pcb ~11384) reads suites.<name>.champion/since/
-champion_evaluator/status ("provisional").
-Pin move: e2e.pin() overrides commit only, not command; v34 = router.fr_keepout + 6 switches → default INNER_ROUTER
-edit breaks test_p1_release, test_e2e, test_place_v1/v2 (sha-pinned manifests' inner_router), test_holdout_place,
-builder tests/test_place_search, e9 tree guard. Lead must choose the mechanism (pcb-it1r notes 17:02).
-**Why:** a new champions block always breaks old tests that pinned the then-live state.
-**How to apply:** before writing champions.json, run scoreboard/tests on a copy first; budget ~10 calls for test fixes.
+Step A DONE (c20261016-170920): champions.json e9 block live (write_champions.py; backups champions.before*.json).
+place-v2-rs inner_router = v34 pin {3d4a87c3, eval_commit ab2f80c, 300 s, seed 0, 6 switches}; ab2f80c chosen
+because v34's dev-v2-rs runs imported 147094a's eval/ and the two differ only in eval/RELEASES.
+Mechanism (lead's option b): eval/place_suite.py --pin-spec FILE (whole pin, exactly e2e.PIN_KEYS); defaults v21.
+Tree rule: scoreboard/tools/e9_tree_rule.py PIN34 (4 files) → form "e9+h3+pin34"; test_p1_release re-pinned in place
+(E9_READER_FILES place_suite.py + PIN34_FILES for the new test). Pin file runs/referee/pcb-it1r/pin_v34.json
+(make_pin_spec.py --check). runs/ is gitignored: scripts live only on disk.
+NEXT step B: RELEASES pin34 line naming step A's commit; one board first; re-score jobs grid / placement-v4 /
+js-v4 / js-v5 (pcb-3wlk screen) with --pin-spec. Step C publish, informational, same-pin comparisons only.
+**Why:** a new champions block breaks old tests that read the live file (frozen e7 tools); fix tests by
+monkeypatching the tool's loader to an e7-block temp file, never the tool.
+**How to apply:** any eval/ edit after a release = re-pin test_p1_release in place + a named form in the tree rule;
+scoreboard tests need `uv run python -m pytest` (plain pytest can't import eval).
