@@ -70,7 +70,14 @@ hidden_test: {"decision": "promote-fr-keepout-v25", "need": "not-worse", "answer
 - The yes covers what tools/holdout answers on: mean T2 not worse and no more T0/T1 failures. The clean-count half of
   program.md's promotion rule (v25 hidden clean >= v21's) is display-only in the run's out.log, which the Referee cannot
   read (lead's ruling REVIEW c20261015-173220; request comms/rfc/2026-10-15-holdout-status-clean-counts.md).
+- Clean counts (added 2026-10-16, cycle 20261016-164638-c1, bare `tools/holdout --status` after the tool change
+  6d76688b), copied word for word:
+  `[holdout] clean boards: candidate 120, reference 115; T0/T1 failures: candidate 6, reference 6`
+  v25 is clean on 120 of the 209 hidden boards, v21 on 115; both fail T0 or T1 on 6.
+- Recorded only. Both halves of the old promotion rule hold, but the provisional-champion plan approved on 2026-10-16
+  supersedes v25's promotion (lead, PLAN c20261016-164638): no champion change from these counts; v21 stays the last
+  confirmed champion.
 
 ## Not done here
-- champions.json unchanged: no promote decision until the lead rules with both halves (the human's clean counts).
+- champions.json unchanged by this report (see Hidden test above).
 - Noise under e9: the champion has one e9 run on this suite, so no A/A spread is published for e9 dev-v2-rs yet.
