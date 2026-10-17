@@ -657,3 +657,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-14 20:39 | builder | ok | 25 | 44/7.6k (795.8k) | 3 | 0 | 30bf2ff5 | Handoff written to `comms/handoffs/builder/20261014-203509-c1.md`. pcb-4mam stays in prog… |
 | | logbook | | | | | | 64fac437 | run history and failures updated |
 
+job-wait pin34-js5-r2-20261016-192022 6
