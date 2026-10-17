@@ -25,3 +25,7 @@ a no-routing precheck as step 1 anyway. Related: [[plan-cluster-from-stored-rout
 3rd use (PLAN c20261016-061442): a sibling version passed its screen while its confirm ran (v34 = v30 + v31's
 switches). The waiting step's targets were from v30's runs; 3 of 6 were already clean in v34 r1. Re-order the step's
 PART 1 targets by the likely-next-best's stored run (bead note), keep the base rule ("on v34 only if confirmed").
+
+4th (REVIEW c20261016-174558): a learned head's output must OVERLAP the failures it is to fix. pcb-ksyd's PART 1
+(opens inside predicted bundles, stored v34 runs) gave 0 on all 3 large targets, so the builder closed without a
+fast loop. For a model-driven step, spec PART 1 as "count target failures the model's output touches; 0 = close".
