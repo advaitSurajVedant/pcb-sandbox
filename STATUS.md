@@ -33,12 +33,12 @@
 - js-v5's run card says 12 routers at once (3 boards x 4 per fast-loop route), its candidate note says up to 16; the screen runs 4 boards at a time on 16 CPUs, so its load is above the fast loop's. Fast-loop numbers are informational.
 - Cost: lead sessions are 41 of the day's 85 and 57% of its list-price estimate; two plans hit the turn cap. Older risks word for word: `git show 2eac54ad:STATUS.md`.
 
-## Next (PLAN c20261016-174558; REVIEW c20261016-174558 edits)
+## Next (PLAN c20261016-175957)
 - Builder now: pcb-rk4p (placement side block, P0, ready, 2 steps, window step 6 of 6): joint search's trial routes use Router v34 (opt-in switch) instead of its own v21 copy; candidate joint-search-v6.
-- Grouping model step 4 of 6: PLAN to spec. Not fallback ordering again (step 3: no target open inside a bundle); act where large boards are lost (Freerouting's input or pass order, time limit), or a board set with opens inside bundles.
-- Referee: pcb-it1r step C: poll job 1 (js-v4 under pin v34, pin34-js4-20261016-174220); at exit 0 publish its row (informational), launch job 2 = js-v5's screen (pcb-3wlk, bar = js-v4's pin-v34 row; on PASS its 2 confirm runs in the same task), then close. placement-v4 and grid packing re-scores DROPPED (measuring above cap, no decision needs them).
-- pcb-x5g5 closed not run (no grouping-model-v1). Launch order: the oldest waiting screen or confirm of a registered version first, one job at a time.
-- Placement: a plateau if neither js-v5 nor js-v6 gains (the lead then writes the failure cluster in the ledger).
+- Builder then: pcb-foii (grouping model step 4 of 6, P1, after pcb-rk4p, 2 steps): Freerouting gets the predicted bundles first (DSN net order; staged bundle-first routing if order is inert), opt-in switch; part 1 = where large boards are lost (Freerouting killed or done with opens) from v34's stored runs; may submit grouping-model-v1.
+- Referee: pcb-it1r step C: poll job 1 (js-v4 under pin v34, pin34-js4-20261016-174220); at exit 0 publish its row (informational), launch job 2 = js-v5's screen (pcb-3wlk, bar = js-v4's pin-v34 row; on PASS its 2 confirm runs in the same task), then close it.
+- Referee then: pcb-ez6j (js-v6's screen under pin v34, only if pcb-rk4p registers it; after pcb-3wlk's runs; confirm on PASS in the same task). grouping-model-v1's screen task: specced at the PLAN after it registers.
+- Placement: a plateau if neither js-v5 nor js-v6 gains (the lead then writes the failure cluster in the ledger). Grouping model: at step 6 without a gain, the lead writes its cluster or parks it.
 - Measuring cap (10 of 20, cap 4): only screens and confirms of registered versions.
 - Deferred: pcb-nbpp, pcb-ltto (router tuning stopped), pcb-73y, pcb-dp5, pcb-qnx, pcb-h325, pcb-eun4 (folded into the grouping model).
 - [human] About the placement tests' router: the router you approved as champion needs six settings that the placement tests cannot pass to their router today. I chose to add an optional setting that names the champion's full command rather than change the built-in default: the scoring rules and frozen tests stay as they are, every result records which router routed it, and a November rollback only means switching back. It costs one or two extra scorer steps before the re-scores; the setting is now in place and its tests pass. No answer needed.
