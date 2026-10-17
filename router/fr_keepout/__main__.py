@@ -191,6 +191,9 @@ if __name__ == "__main__":
     if "--grid-fine" in a:  # v36 (pcb-nbpp)
         a.remove("--grid-fine")
         fallback.GRID_FINE = True
+    if "--bundle-order" in a:
+        a.remove("--bundle-order")
+        fallback.BUNDLE_ORDER = True
     if "--grid-legal" in a:
         a.remove("--grid-legal")
         fallback.GRID_LEGAL = True

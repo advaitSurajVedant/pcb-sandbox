@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-16-builder-grouping-model-v1",
+ "role": "builder",
+ "task": "pcb-ksyd",
+ "hypothesis": "ordering the grid fallback's open connections by predicted bundle (widest first) closes opens on large boards",
+ "commit": "HEAD",
+ "config": {"candidate": "grouping-model@v1", "command": "router/candidates/grouping-model.json", "switches": ["--bundle-order"]},
+ "dataset": "stored v34 e9 runs r1-r3 of the 17 large dev-v2 boards (no routing)",
+ "seeds": [0],
+ "budget": {"wall_s": 0, "gpu_h": 0},
+ "used": {"wall_s": 600, "gpu_h": 0},
+ "outputs": ["runs/builder/grouping-model/step3/reading.md", "runs/builder/grouping-model/step3/part1.json"],
+ "informational_metrics": {"opens_in_predicted_bundle_on_targets": 0, "karabas_nano": "10 of 64"},
+ "status": "refuted-by-part1; not registered, fast loop not run"
+}
