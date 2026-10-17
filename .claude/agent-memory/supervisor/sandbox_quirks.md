@@ -51,6 +51,8 @@ metadata:
   A match can also be a long tools/q call the harness moved to the background; check that its runs/logs file is complete.
 - ctx7 (`npx ctx7@latest`) fails: registry.npmjs.org is denied (10-14). For a hooks-format question, say in the RFC
   that the human must check the format against the docs. Don't spend turns retrying.
+- Command substitution with a quoted arg (`L=$(ls -t ... | head -1); tail "$L"`) is blocked as "cannot be statically
+  analyzed". List with `ls -lt <dir> | head` and name the file in the next call.
 - Process substitution `<(...)` is blocked. To find a job without an exit_code, compare `ls -la runs/jobs/` with
   `ls runs/jobs/*/exit_code` by eye.
 
