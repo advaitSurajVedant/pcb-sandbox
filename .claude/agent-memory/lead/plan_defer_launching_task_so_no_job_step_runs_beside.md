@@ -1,6 +1,6 @@
 ---
 name: plan-defer-launching-task-so-no-job-step-runs-beside
-description: PLAN pattern (first tried c20261016-202749, not yet verified) — a builder task whose step launches a job defers itself after the launch so another line's no-routing step runs beside the job; claim order set by priority
+description: PLAN pattern (defer verified c20261016-205456; same-step second task FAILED) — a builder task whose step launches a job defers itself after the launch so another line's no-routing step runs beside the job; claim order set by priority
 metadata:
   type: feedback
 ---
@@ -17,6 +17,7 @@ Also: a "provisional champion on a yes" step is a Referee task created behind th
 toward the line's plateau ([[review-poll-only-builder-step-counts-on-line]]).
 **How to apply:** first used for pcb-auu0 (placement launch) + pcb-15lw (grouping model). At the next REVIEW,
 check the builder claimed pcb-15lw only after auu0's launch; if the claim order went wrong, drop this pattern.
-Variant (PLAN c20261016-205456, unverified): a launch-only step is ~4 turns, so a bead note puts the other line's
-no-job PART 1 in the SAME builder step (claim it after the defer; stop by 45 turns). Ledger: the launch step is
-granted (not counted) and the step counts once, for the other line. At REVIEW check both parts landed under 60 turns.
+Variant FAILED (PLAN c20261016-205456 -> REVIEW same cycle): a bead note put the other line's no-job PART 1 in the
+SAME builder step after the launch+defer; the builder launched, deferred and STOPPED (6 turns, 13 s), never claimed
+the second bead. Don't plan two tasks in one builder step; a launch step is a whole step. The defer itself worked:
+the other bead became the only ready one, so the NEXT step claims it. Ledger: launch-only step granted, other line 0.
