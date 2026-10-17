@@ -191,8 +191,16 @@ def _keep(board: Path, dst: Path):
         pass
 
 
-def fallback(out, input_board, deadline: float) -> dict:
-    """Edit `out` in place. `deadline` is a time.monotonic() limit. Returns info."""
+def _by_order(todo: list, net_order) -> list:
+    """pcb-15lw: connections of the nets in `net_order` first, in that net order (stable); None = unchanged."""
+    if not net_order:
+        return todo
+    rank = {n: i for i, n in enumerate(net_order)}
+    return sorted(todo, key=lambda t: rank.get(t[0], len(rank)))
+
+
+def fallback(out, input_board, deadline: float, net_order=None) -> dict:
+    """Edit `out` in place. `deadline` is a time.monotonic() limit. Returns info. net_order (pcb-15lw): nets routed first."""
     t_start = time.monotonic()
     out, input_board = Path(out).resolve(), Path(input_board).resolve()
     work = out.parent
@@ -220,6 +228,7 @@ def fallback(out, input_board, deadline: float) -> dict:
                                     "s": round(time.monotonic() - tb, 1)}
         else:
             info["bundle_order"] = {"error": "no bundles"}
+    todo = _by_order(todo, net_order)
     seen: set = set()
     cand = work / (out.stem + "-gridfb.kicad_pcb")
     tmp = work / (out.stem + "-gridfb-step.kicad_pcb")
@@ -281,6 +290,8 @@ def fallback(out, input_board, deadline: float) -> dict:
         cand.replace(out)
 
     def _ordered(report):
+        if net_order:
+            return _by_order(connections(report), net_order)
         if not bdata:
             return connections(report)
         from router.fr_keepout import bundles
