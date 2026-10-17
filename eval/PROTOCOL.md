@@ -321,6 +321,15 @@ records it, and no place-v1 result counts before that line exists.
   the main tree: `e2e.tree` extracts router/ at f5d8428 and eval/, tools/, pyproject.toml, uv.lock at cce1b7c with
   git archive and checks every file against the commits' blobs. A row whose `inner_router` is not the pin is not a
   p1 result.
+- Pin move (pin release pin34; program.md, Promotion, approved by the human 2026-10-16; the lead's ruling, option b,
+  REVIEW c20261016-164638): the pin of a placement suite is the `inner_router` of that suite's entry in
+  scoreboard/champions.json; where the entry has none, the default above. `--pin-spec FILE` of eval.place_suite
+  replaces the whole default pin (name, commit, evaluator commit, budget, seed and the full command, switches
+  included) with the file's; `e2e.INNER_ROUTER`, the suite files and every earlier row stay as they are. From the
+  e9 champions block, place-v2-rs's pin is fr-keepout v34: router commit 3d4a87c3, evaluator commit ab2f80c (e9's
+  release commit, the eval/ its dev-v2-rs runs imported), 300 s a board, seed 0, its registered command with its six
+  switches. Rows carry the pin they ran with (`inner_router`); a gain or comparison reads rows under one pin only.
+  Rollback: the champions entry back to the default pin, the flag left out.
 - Suite place-v1 = eval/suites/place-v1.json (sha256
   90f48f358a24ecad2a85ca57a930c784f872306c770949bcb34755c32402b678): 34 boards, five files a board under
   data/boards/placement, their sha256 in the suite file; `place_suite.run` stops before any board is scored when a

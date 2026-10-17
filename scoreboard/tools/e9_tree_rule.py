@@ -22,6 +22,12 @@ comms/rfc/2026-10-15-holdout-clean-rule.md) changes exactly the four files of H3
 with EXACTLY those four files at their h3 blobs ("content": "e9+h3"); a tree with only some of them at h3, or any
 other file changed, fails. CONTENT_FILE stays e9's record, unchanged.
 
+PIN34 (pcb-it1r; the lead's ruling option b, REVIEW c20261016-164638; program.md Promotion, approved 2026-10-16): the
+pin release pin34 adds eval.place_suite --pin-spec (an opt-in inner-router pin; the default stays v21). On top of the
+h3 form it changes exactly the four files of PIN34 (PROTOCOL.md and test_p1_release.py again, place_suite.py, and the
+new test eval/tests/test_place_pin_spec.py). A tree also passes as "e9+h3+pin34" when its eval/ is the h3 form with
+EXACTLY those four files at their pin34 blobs; a partial set, or any other change, fails. Scorer files are untouched.
+
 Usage: e9_tree_rule.py [REV]  (prints one JSON verdict; exit 1 when the tree does not pass)
        e9_tree_rule.py fix    (writes CONTENT_FILE from ab2f80c; prints its sha256)
 """
@@ -46,6 +52,12 @@ H3 = {  # release h3's files at their h3 blobs (pcb-981x); their e9 blobs are CO
     "eval/holdout.py": "8ffa7a0764bca240435c91725a7acf6d6b972650",
     "eval/tests/test_holdout.py": "f1ecea082b5870643f6780c20a1b745fafd19102",
     "eval/tests/test_p1_release.py": "190e76be2210030749dc875bc1a8f9dc9d20c547",
+}
+PIN34 = {  # pin release pin34's files at their pin34 blobs (pcb-it1r); applied on top of H3
+    "eval/PROTOCOL.md": "770cc402a47e5d6a4ec1c8efc13fc31ae3fe6d14",
+    "eval/place_suite.py": "5b5589cddf000cf36ad902baa0ab23cbed12553e",
+    "eval/tests/test_p1_release.py": "0b66da6ce4dbef36368cb76c7efd54e04dc1e7d7",
+    "eval/tests/test_place_pin_spec.py": "a97515427967f08edf2948e2394acd15db914e31",
 }
 
 
@@ -78,15 +90,19 @@ def _diff(t: dict[str, str], want: dict[str, str]) -> tuple[list[str], list[str]
 
 
 def decide(tree: dict[str, str], releases: str, content: dict[str, str], git_ok: bool = True,
-           h3: dict[str, str] | None = None) -> dict:
+           h3: dict[str, str] | None = None, pin34: dict[str, str] | None = None) -> dict:
     """The verdict on made-up or read inputs. content = {path: blob id} of e9 (RELEASES not in it); h3 = H3 unless
-    given. The tree passes as "e9" (content exactly) or as "e9+h3" (content with every h3 path at its h3 blob); the
-    h3 form exists only when every h3 path is in content. A failing tree is reported against e9's content."""
+    given, pin34 = PIN34 unless given. The tree passes as "e9" (content exactly), as "e9+h3" (content with every h3
+    path at its h3 blob) or as "e9+h3+pin34" (the h3 form with every pin34 path at its pin34 blob); the h3 and pin34
+    forms exist only when every h3 path is in content. A failing tree is reported against e9's content."""
     h3 = H3 if h3 is None else h3
+    pin34 = PIN34 if pin34 is None else pin34
     t = {p: b for p, b in tree.items() if p not in EXEMPT}
     forms = [("e9", content)]
     if content and h3 and all(p in content for p in h3):
         forms.append(("e9+h3", {**content, **h3}))
+        if pin34:  # pin34 exists only on top of the h3 form
+            forms.append(("e9+h3+pin34", {**content, **h3, **pin34}))
     diffs = [(name, _diff(t, want)) for name, want in forms]
     hit = [(name, d) for name, d in diffs if not any(d)]
     name, (missing, extra, wrong) = hit[0] if hit else diffs[0]
