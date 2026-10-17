@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-16-builder-js6-fast",
+ "role": "builder",
+ "task": "pcb-rk4p",
+ "hypothesis": "joint search routing its trials with Router v34 (--trial-router v34) cleans at least one of the 3 near targets without losing a clean control",
+ "commit": "HEAD",
+ "config": {"command": "router/search/js6_fast.py --side on --jobs 4", "switches": ["--trial-router v34"]},
+ "dataset": "8 place-v2 boards (3 targets, 5 controls)",
+ "seeds": [0],
+ "budget": {"wall_s": 3600, "gpu_h": 0},
+ "used": {"wall_s": 3000, "gpu_h": 0},
+ "outputs": ["runs/builder/joint-search-v6/table.md"],
+ "informational_metrics": {"targets_clean": "0 of 3 (VGA opens 2 to 8)", "controls_clean": "5 of 5"},
+ "status": "failed"
+}
