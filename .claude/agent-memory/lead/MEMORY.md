@@ -41,7 +41,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [REVIEW: a check script's red can be stricter than the ruling; a scorer rerun only adds](review_check_script_red_vs_ruling_and_rerun_adds_only.md) — diff keys yourself; R10
 - [PLAN: a review ruling needs a pointer in the bead; route only changed boards](plan_ruling_in_review_file_needs_bead_pointer.md) — R9 was only in comms/reviews
 - [PLAN: write a fixed rule's legality clause relative to flag off](plan_rule_clause_relative_to_flag_off.md) — baseline failed "all parts inside"
-- [REVIEW: plateau before any version is scored — note, not park](review_plateau_before_first_score.md) — older-release cluster + check table + park cond.; full window w/ pending screen = cluster now
+- [REVIEW: plateau before any version is scored — note, not park](review_plateau_before_first_score.md) — cluster + park cond.; pending screen = cluster now; inert lever = park at new window's step 1
 - [PLAN: side-line share deadline in the ledger beats a bead addendum's order](plan_share_deadline_in_ledger_beats_bead_addendum.md) — LAUNCH note rides side block's 1st call
 - [PLAN: pre-rule a new scorer rule's side effects on frozen lists; launch next task](plan_preRule_control_side_effects_and_launch_in_next_task.md) — Z-refill; gpu-run base commit
 - [REVIEW: designer copper through the FULL scorer is the release canary, not connectivity alone](review_designer_copper_control_through_full_scorer.md) — failed → measure first; 2nd: copy faults vs stricter rules; 3rd: transplant fails T0 by design; 4th: nets per cluster, stop triggers per band
