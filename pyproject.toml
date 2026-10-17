@@ -17,6 +17,7 @@ dev = ["pytest>=8"]
 [tool.pytest.ini_options]
 addopts = "-q --tb=short"
 testpaths = ["tests", "eval/tests"]
+pythonpath = ["."]
 
 # PyTorch is added at the learning milestone. Quick check first: `uv pip install torch --torch-backend=auto`
 # (uv detects AMD and NVIDIA GPUs). To pin it in this project, use the index that matches your GPU, e.g. AMD:
