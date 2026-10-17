@@ -11,4 +11,6 @@ fast loop only in the next step.
 **Why:** grouping step 3 (pcb-ksyd, 2026-10-16) built a switch whose effect was zero by construction; step 4
 (pcb-foii) puts the inertness check first so a dead lever costs part of one step, not two.
 **How to apply:** with [[plan-check-lever-evidence-on-base-version-runs]]: stored-run table first (PART 1),
-inertness test (PART 2), fast loop (step 2).
+inertness test (PART 2), fast loop (step 2). Name the 2 boards by the lever's own count (e.g. >= 1 predicted
+bundle each): pcb-foii (REVIEW c20261016-193620) picked dropbot with 0 bundles, so its DSN was unchanged and the
+test rested on mppt alone. Freerouting's .ses differ run to run on the same DSN: compare opens/DRC, not bytes.

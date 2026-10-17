@@ -19,5 +19,7 @@ own 4-job plan for pcb-rk4p step 2b before it ran; the replacement saved 2 build
 **How to apply:** at PLAN, check any launch line that names 2+ jobs for one role; replace it in the bead's
 DESCRIPTION top block (a note appended after the builder's own plan loses to it) and in STATUS Next. Confirm the
 OFF command equals the Referee job's `--cmd` (`tools/gpu-run --status <job> | rg cmd:`).
+If ON r1 of 8 boards fits 2 foreground calls of at most 8 min each (4 boards a call), spec it in the foreground: no
+job, no write-then-launch step, no poll step (PLAN c20261016-193620, pcb-foii note).
 Related: [[plan-driver-wait-idles-inprogress-builder-and-base-on-pending-verdict]],
 [[plan-screen-gain-confirm-without-champion-reruns]].

@@ -1,13 +1,13 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
 - [REVIEW: a poll-only builder step on a line's task counts; a gain restarts at steps since its build](review_poll_only_builder_step_counts_on_line.md) — rk4p 2c
-- [PLAN: lever on an outside tool's input → PART 2 = 2-board OFF/ON inertness test + named fallback form](plan_test_lever_inertness_before_building.md) — foii
+- [PLAN: lever on an outside tool's input → PART 2 = 2-board OFF/ON inertness test + named fallback form](plan_test_lever_inertness_before_building.md) — foii; both boards need the lever (≥1 bundle)
 - [PLAN: re-scores I specced (not program.md) are measuring → keep the deciding rows only when above cap](plan_cut_self_specced_rescores_when_measuring_above_cap.md) — --body-file specs
 - [PLAN: one job per role → order re-score jobs so a pending screen's rows come first](plan_order_multi_job_rescore_by_deciding_rows.md) — table.json has no per-board rows
 - [PLAN: rg how a learned head's label is made; a formula label = no network](plan_check_learned_label_is_not_a_formula.md) — order head dropped 10-16
 - [REVIEW: pin move to a router with switches = opt-in pin spec, defaults stay; same-pin tables only](review_pin_move_opt_in_spec.md) — e2e.pin() is commit-only
 - [PLAN: a human message redirecting the method → start the queued line early, park the active as dev line](plan_human_redirect_start_queued_line_park_active.md) — NN 10-16
-- [PLAN: gpu-run = ONE job per role (exit 75); fast loop = ON r1 only, OFF = Referee's stored run](plan_two_route_fast_loop_as_two_concurrent_jobs.md) — 2-job lesson was wrong
+- [PLAN: gpu-run = ONE job per role (exit 75); fast loop = ON r1 only, OFF = Referee's stored run](plan_two_route_fast_loop_as_two_concurrent_jobs.md) — 2-job lesson was wrong; ≤8-min calls = no job
 - [PLAN: driver job-wait idled in_progress builder beads (FIXED 10-16 by human); base a fix on the likely best](plan_driver_wait_idles_inprogress_builder_and_base_on_pending_verdict.md) — B over; applied-change commit can undefer
 - [REVIEW: count a credited stage's attempts in stored rows; bg loop = newest mtime vs commit](review_check_credited_stage_ran_and_bg_loop_mtime.md) — v30 rip-up 0 of 224
 - [PLAN: pre-create a maybe-registered version's screen task; rule its confirm before the word](plan_conditional_screen_task_for_maybe_registered_version.md) — deps on build + live job
