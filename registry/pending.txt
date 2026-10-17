@@ -18,3 +18,4 @@ fr-keepout@v30
 fr-keepout@v31
 fr-keepout@v34
 joint-search@v4
+joint-search@v5
