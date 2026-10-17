@@ -17,3 +17,6 @@ Also: a "provisional champion on a yes" step is a Referee task created behind th
 toward the line's plateau ([[review-poll-only-builder-step-counts-on-line]]).
 **How to apply:** first used for pcb-auu0 (placement launch) + pcb-15lw (grouping model). At the next REVIEW,
 check the builder claimed pcb-15lw only after auu0's launch; if the claim order went wrong, drop this pattern.
+Variant (PLAN c20261016-205456, unverified): a launch-only step is ~4 turns, so a bead note puts the other line's
+no-job PART 1 in the SAME builder step (claim it after the defer; stop by 45 turns). Ledger: the launch step is
+granted (not counted) and the step counts once, for the other line. At REVIEW check both parts landed under 60 turns.
