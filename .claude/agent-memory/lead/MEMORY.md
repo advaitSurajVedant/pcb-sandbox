@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: a chained gpu-run runs sandboxed and dies (pid < 1000, exit 137); undefer, bare relaunch, grant the step](review_chained_gpu_run_dies_sandboxed.md) — js7 c204358
 - [PLAN: a launching task defers itself after launch; the other line's no-job step (lower priority) runs beside](plan_defer_launching_task_so_no_job_step_runs_beside.md) — unverified, auu0+15lw
 - [REVIEW: a poll-only builder step on a line's task counts; a gain restarts at steps since its build](review_poll_only_builder_step_counts_on_line.md) — rk4p 2c
 - [PLAN: lever on an outside tool's input → PART 2 = 2-board OFF/ON inertness test + named fallback form](plan_test_lever_inertness_before_building.md) — foii; both boards need the lever (≥1 bundle)
