@@ -33,11 +33,12 @@
 - js-v5's run card says 12 routers at once (3 boards x 4 per fast-loop route), its candidate note says up to 16; the screen runs 4 boards at a time on 16 CPUs, so its load is above the fast loop's. Fast-loop numbers are informational: beside the Referee's job, pcb-foii's dropbot route left 28 opens vs 3 in the stored runs, and Freerouting's output differs run to run on an unchanged input, so a one-route OFF = ON on one board is weak evidence.
 - Cost: lead sessions are 41 of the day's 85 and 57% of its list-price estimate; two plans hit the turn cap. Older risks word for word: `git show 2eac54ad:STATUS.md`.
 
-## Next (PLAN c20261016-212342: js7-on-r1 ENDED, 0 of 3 targets clean; placement goes on by option (b))
-- Done this cycle: pcb-vy4g (js-v5 provisional place-v2 champion; scoreboard 619 tests green, no eval/ edit); pcb-iww0 step 1 (pcb-auu0 closed with run card, js7-near5-on-r1 launched bare, bead deferred).
+## Next (PLAN c20261016-213739: js7-near5-on-r1 still running, 0 of 5 rows at 21:37, ends about 22:00; order unchanged)
+- Done last cycle: pcb-vy4g (js-v5 provisional place-v2 champion); pcb-iww0 step 1 (js7-near5-on-r1 launched, bead deferred). No ledger change this PLAN.
 - Referee: nothing until pcb-iww0 registers joint-search-v7; then pcb-r0a6: one-run screen vs js-v5's 3 (bar 23 clean, or 22 with the extra board large; none lost), on pass its 2 confirm runs. No A/A runs for js-v5 (3 runs, 0 flips).
-- Builder now: pcb-hy3q (data, no routing): do the open connections lie inside the designers' own bundles? Under a third -> the grouping model reopens only if the human asks; over half -> raise the bundle finder's recall next.
+- Builder now: pcb-hy3q (data, no routing): do the open connections lie inside the designers' own bundles? Under a third -> the grouping model reopens only if the human asks; over half -> raise the bundle finder's recall next; in between, per band, the lead rules.
 - When js7-near5-on-r1 ENDS, the PLAN sets pcb-iww0 in progress (step 2: read, register joint-search-v7 or close). Placement PARKS at that read if none of the 5 is clean (reopen: a new router champion pinned, or the human's answer).
+- If placement parks, the human is silent and pcb-hy3q reads under a third: no work is left inside the method list, so the PLAN writes "WAITING FOR OWNER:" with the large-board question at the top of Now (program.md, No waiting cycles).
 - If the human answers (a) below: the router line reopens for the large boards only (a new approach, not settings), placement drops to its 1-in-4 share.
 - Measuring cap (10 of 20, cap 4): only screens, confirms and champion steps program.md requires.
 - Deferred: pcb-nbpp, pcb-ltto (router tuning stopped), pcb-73y, pcb-dp5, pcb-qnx, pcb-h325, pcb-eun4; pcb-auu0 (closed by pcb-iww0).
