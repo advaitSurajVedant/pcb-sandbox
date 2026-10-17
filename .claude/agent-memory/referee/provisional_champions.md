@@ -21,5 +21,5 @@ runs); use --source grid on a board where grid passed P0.
 **How to apply:** launch recipe = copy the cmd from `tools/gpu-run --status <old id>`, swap run id/commit/cmd, keep
 --pin-spec; do NOT bridge a running job with wait_job.py (CLAUDE.md: never wait on a job inside a turn): poll,
 note, stop; write the verdict cfg right after a confirm launch, before its rows.jsonl is born (~2 min).
-Rows live in runs/eval/<run id>/place-v2-rs/rows.jsonl (count with wc -l only). r2 at 19:47: 19/35 rows, load 30.7.
+Rows live in runs/eval/<run id>/place-v2-rs/rows.jsonl (count with wc -l only). r2: 19/35 rows at 19:47, 27/35 at 19:59.
 After pcb-3wlk: pcb-gxqw (grouping-model-v1 dev-v2 screen) waits on builder pcb-foii registering grouping-model@v1.
