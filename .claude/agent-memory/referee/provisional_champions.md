@@ -12,7 +12,7 @@ Row 1 (job pin34-js4-20261016-174220, job commit 3667dd58, 46 min for 35 boards)
 (11/7/1), mean T2 .9519; +3 vs pin v21 (DasBlinkinput, rgb-strip, wavegen), lost 0. Report e9-pin34-js4-row1.md.
 This run = the BAR for js-v5 and js-v6 (run id joint-search-v4-place-v2-rs-e9-pin34-r1); pin-v21 rows never compared.
 Job 2 = pcb-3wlk: pin34-js5-screen-20261016-182903 (job commit 42a42d7f, js-v5 commit 3361f630); plan + gate in
-runs/referee/pcb-3wlk/. Re-scores of placement-v4 and grid DROPPED (lead).
+runs/referee/pcb-3wlk/. At 18:38 only 4 rows of 35 had landed after 9 min, so expect it to take 50-75 min, not js-v4's 46. Re-scores of placement-v4 and grid DROPPED (lead).
 **Why:** the reference source is NO pin check on rs boards (P0 fails on the .kicad_pro rule diff, the router never
 runs); use --source grid on a board where grid passed P0.
 **How to apply:** launch recipe = copy the cmd from `tools/gpu-run --status <old id>`, swap run id/commit/cmd, keep
