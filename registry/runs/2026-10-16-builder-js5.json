@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-16-builder-js5",
+ "role": "builder",
+ "task": "pcb-k29a",
+ "hypothesis": "routing all placement variants at once with state 0 (--wide) lets boards that run out of time in js-v4's one-at-a-time order finish clean",
+ "commit": "HEAD",
+ "config": {
+  "candidate": "joint-search@v5",
+  "command": "router/candidates/joint-search.json",
+  "switches": [
+   "--v4",
+   "--wide"
+  ]
+ },
+ "dataset": "6 boards (3 targets, 3 controls), place-v2 budget",
+ "seeds": [
+  0
+ ],
+ "budget": {
+  "wall_s": 600,
+  "gpu_h": 0
+ },
+ "used": {
+  "wall_s": 0,
+  "gpu_h": 0
+ },
+ "outputs": [
+  "runs/builder/joint-search-v5/table.md",
+  "runs/builder/joint-search-v5/cluster.md"
+ ],
+ "informational_metrics": {
+  "jobs": "js5-fast-r1-20261016-100648, js5-fast-r2-20261016-102140",
+  "most routers at once": 12,
+  "targets_clean_both_routes": "iCE40-IO",
+  "controls_clean_both_routes": "3 of 3",
+  "decision": "PASS"
+ },
+ "status": "done"
+}
