@@ -15,4 +15,8 @@ but an open-ended window would never end.
 2nd use (placement side line, REVIEW c20261015-040054): same note-not-park; the targets had been picked "nearly
 clean" from one-off routes and one 300 s route flips by one open, so the note makes the next block read targets from
 the Referee's newest rows or route them twice a side first; the share (2 in 8) lets the active line's window go first.
+3rd use (placement, PLAN c20261016-183423): window full while a version's screen was pending; REVIEW had written
+"gate due, not decided, waits for the screen", which would have let a 7th step run with no cluster. The rule counts
+steps, so write the cluster at once (from the Referee's newest row + the builder's stored per-board table, labelled),
+not parked, "a confirmed gain restarts the window", new window from the next step, park condition + reopen condition.
 Related: [[plan_rescope_method_to_routable_form_and_routes_outlast_steps]].
