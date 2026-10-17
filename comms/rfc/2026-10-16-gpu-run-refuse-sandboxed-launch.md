@@ -1,6 +1,6 @@
 title: Make the job launcher refuse to start a job from inside the command sandbox (instead of starting one that dies)
 author: lead
-status: open
+status: accepted
 
 In short: this is about the tool that starts long background jobs (tools/gpu-run). It only escapes the per-command
 sandbox when it is the first word of the command; if an agent chains it after another command (for example
@@ -32,3 +32,4 @@ expected effect: no tier change; saves a builder or Referee step each time the s
 verify: `tools/gpu-run t1 python3 router/<any tiny script>` alone starts as before (host pid in runs/jobs/<id>/pid);
   `true; tools/gpu-run t2 python3 router/<same>` exits 70 with the message and creates no job dir.
 rollback: remove the 5 lines.
+decision: accepted by the human on 2026-10-17
