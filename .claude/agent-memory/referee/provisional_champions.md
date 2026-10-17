@@ -10,8 +10,9 @@ Step A DONE (c20261016-170920, commit 078a9164): champions.json e9 block live; p
 Step B DONE (c20261016-173116): RELEASES `pin34 078a9164 078a9164 docs/PCB_PROVISIONAL_CHAMPION.md`; one board ok
 (runs/eval/referee-pin34-check2, grid source). Job 1 = gpu-run pin34-js4-20261016-174220, run id
 joint-search-v4-place-v2-rs-e9-pin34-r1.
-NEXT (lead's order, ONE gpu-run job per role per step): poll → publish row → launch next: (2) js-v5 =
-pcb-3wlk screen, bar = row 1; (3) placement-v4; (4) grid packing; close after row 4.
+NEXT (lead's order, ONE gpu-run job per role per step): poll → publish row 1 → launch (2) js-v5 =
+pcb-3wlk screen, bar = row 1 → close pcb-it1r. Jobs 3-4 (placement-v4, grid) DROPPED (plan c20261016-174558).
+Job 1 pace: 13 of 35 boards in 15 min (17:57). pcb-x5g5 closed NOT RUN (grouping-model-v1 never registered).
 Launch recipe: copy the cmd line from `tools/gpu-run --status <old job id>` and add --pin-spec; launch BEFORE an
 eval/RELEASES edit.
 **Why:** the reference source is NO pin check on rs boards (P0 fails on the .kicad_pro rule diff, the router never
