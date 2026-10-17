@@ -19,5 +19,7 @@ same_cmd.py <job> r2|r3, gain_cfg.json (frozen e9_place_gain.py; add r3 job id +
 **Why:** the reference source is NO pin check on rs boards (P0 fails on the .kicad_pro rule diff, the router never
 runs); use --source grid on a board where grid passed P0.
 **How to apply:** launch recipe = copy the cmd from `tools/gpu-run --status <old id>`, swap run id/commit/cmd, keep
---pin-spec; a job ending within ~20 min can be bridged with wait_job.py 570 (x2-3) so the next launch lands in the
-step; write the verdict cfg right after a confirm launch, before its rows.jsonl is born (~2 min).
+--pin-spec; do NOT bridge a running job with wait_job.py (CLAUDE.md: never wait on a job inside a turn): poll,
+note, stop; write the verdict cfg right after a confirm launch, before its rows.jsonl is born (~2 min).
+Rows live in runs/eval/<run id>/place-v2-rs/rows.jsonl (count with wc -l only). r2 at 19:47: 19/35 rows, load 30.7.
+After pcb-3wlk: pcb-gxqw (grouping-model-v1 dev-v2 screen) waits on builder pcb-foii registering grouping-model@v1.
