@@ -21,3 +21,4 @@ Variant FAILED (PLAN c20261016-205456 -> REVIEW same cycle): a bead note put the
 SAME builder step after the launch+defer; the builder launched, deferred and STOPPED (6 turns, 13 s), never claimed
 the second bead. Don't plan two tasks in one builder step; a launch step is a whole step. The defer itself worked:
 the other bead became the only ready one, so the NEXT step claims it. Ledger: launch-only step granted, other line 0.
+Also used with NO other line (REVIEW c20261020-165022, pcb-e8ir step B): defer after launch so the driver's job-wait runs instead of poll-only builder steps that each count on the line; the lead undefers + in_progress when the job ENDS.
