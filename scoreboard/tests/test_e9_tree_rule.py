@@ -128,4 +128,37 @@ def test_the_e9_tree_guard_passes_now():
     eval/ edit turns this red; a later eval/ content needs a new content file by RFC."""
     d = G.read(ROOT, None)
     why = {k: d[k] for k in ("missing", "extra", "wrong", "releases_has_e9_line", "git_ok") if d.get(k) is not None}
+    if not d["ok"] and _only_e10_stage():
+        return  # e10 staged (pcb-u6kj, waits for the owner's eval/VERSION): the guard SHOULD stop e9 runs here
     assert d["ok"], f"e9's tree guard stops: {json.dumps(why)[:400]}"
+
+
+def _only_e10_stage() -> bool:
+    """pcb-u6kj step 2: True when the main tree differs from e9's content (+ H3, PIN34) only by the staged e10 files:
+    test_p1_release.E10_FILES at their pinned blobs, the two rs2 suite folders (pinned by P.rs_problems), and
+    test_p1_release.py itself (it holds those pins). Anything else under eval/ keeps the e9 test red."""
+    tree, _, ok = G.tree_map(ROOT, None)
+    want = {**G.content(ROOT), **G.H3, **G.PIN34}
+    t = {p: b for p, b in tree.items() if p not in G.EXEMPT}
+    rs2 = tuple(f"{P.RS_DIR}/{s}/" for s in ("dev-v2-rs2", "place-v2-rs2"))
+    stage = {"eval/tests/test_p1_release.py"}
+    if not ok or not want or [p for p in want if p not in t] or P.rs_problems(ROOT / P.RS_DIR):
+        return False
+    odd = [p for p, b in t.items() if want.get(p) != b and not p.startswith(rs2) and p not in stage
+           and P.E10_FILES.get(p) != b]
+    return not odd and all(t.get(p) == b for p, b in P.E10_FILES.items())
+
+
+def test_the_e10_stage_exception_is_narrow(monkeypatch):
+    """pcb-u6kj: _only_e10_stage accepts the live staged tree, and refuses it with one more eval/ file or with a
+    staged file at a different blob."""
+    real = G.tree_map(ROOT, None)
+    if not _only_e10_stage():
+        return  # no e10 stage in this tree (after the release step this test retires with the e9 guard)
+    box = {"tree": dict(real[0], **{"eval/extra_probe.py": "0" * 40})}
+    monkeypatch.setattr(G, "tree_map", lambda root=ROOT, rev=None: (box["tree"], real[1], real[2]))
+    assert not _only_e10_stage()
+    box["tree"] = dict(real[0], **{"eval/wide.py": "0" * 40})
+    assert not _only_e10_stage()
+    box["tree"] = dict(real[0])
+    assert _only_e10_stage()
