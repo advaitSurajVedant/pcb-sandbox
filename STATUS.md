@@ -40,9 +40,10 @@
 - The open-pad switch stays untested on boards that use the full 600 s (it ran on 0 of the 5 near boards); their opens moved run to run with it idle (FlashProgrammer 1 vs 7/7/6 in js-v5's runs), so a one-run fast loop on them is weak evidence either way.
 - Cost (token report, REVIEW c20261020-152723-c1, last day): lead 20 of 39 sessions, $17.33 of $29.71 list price; the two e10 Referee steps are the top runs (85 and 76 turns, cap 80), so its step 3 must recheck only the boards whose frozen files change. Older risks word for word: `git show 2eac54ad:STATUS.md`.
 
-## Next (REVIEW c20261020-160759-c1; no line change: fr-time600 active at 2 of 6, no exploring line, the rest parked)
-- Builder pcb-n67j step 3 NOW (open, ready; its job has ended): per-board table 300 s vs 600 s, errors split by type, cluster (time/space/error/width-bound), ONE change for fr-time600-v1 in its notes. Line step 3 of 6; fr-time600-v1's build is step 4.
-- Referee pcb-u6kj stays in_progress until the owner sets eval/VERSION = e10; then the same task: RELEASES lines, e10 tree guard, ONE job v34 dev-v2-rs2 run 1 (the bar), js-v5 place-v2-rs2 after it. No other Referee work is ready.
+## Next (PLAN c20261020-163355-c1; no line change: fr-time600 active at 2 of 6, no exploring line, the rest parked)
+- Builder pcb-n67j step 3 NOW (open, ready; its job has ended): per-board table 300 s vs 600 s, errors split by type, cluster (time/space/error/width-bound), ONE change for fr-time600-v1 in its notes, aimed at 1 more large board (the gain bar; all 9 still unclean are large). Line step 3 of 6.
+- Builder pcb-e8ir next (blocked by pcb-n67j; line steps 4-6): build that change as an opt-in switch, fast loop at 600 s (ON vs pcb-n67j's 600 s rows as OFF) on the targets + 5 clean large, register fr-time600-v1 only if it fixes a target and breaks none. Spec: runs/lead/20261020-163355-c/fr-time600-v1-build.md.
+- Referee pcb-u6kj stays in_progress until the owner sets eval/VERSION = e10 (note: a step that finds e9 ends in 3 turns); then the same task: RELEASES lines, e10 tree guard, ONE job v34 dev-v2-rs2 run 1 (the bar), js-v5 place-v2-rs2 after it. No other Referee work is ready. fr-time600-v1's screen task comes once it is registered and the bar run is in.
 - Open-space number: nothing until the owner answers; on (b), a Referee [measure] task after e10's bar run (fix the outline fallback, rule on empty corners, then a release request).
 - After e10 is in force: v34's e10 row is the line's bar; a fr-time600 version's screen (one run) needs v34's 2 more e10 runs only to confirm. Plateau at 6 fr-time600 steps.
 - Deferred: pcb-662x, pcb-342p, pcb-nbpp, pcb-ltto, pcb-73y, pcb-dp5, pcb-qnx, pcb-h325, pcb-eun4.
