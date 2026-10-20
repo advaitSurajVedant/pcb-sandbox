@@ -36,6 +36,9 @@ MASK_CLEARANCE = False  # v22: `--mask-clearance` raises DSN clearances to mask 
 STAGED = False  # pcb-foii: `--fr-staged` routes the nets of predicted bundles alone first (a third of the time), fixed for the rest
 REGIONS = False  # pcb-nq02: `--fr-regions` routes 4 regions in parallel Freerouting processes first (boards over 250 pads only)
 BUNDLE_FIRST = False  # pcb-foii: `--fr-bundle-first` puts the nets of predicted bundles first in the DSN
+GRID_RIPUP = False  # pcb-e8ir: `--grid-ripup` runs v28's grid rip-up (ripup.ripup) before the --fr-ripup stage
+GRID_RIPUP_S = 120.0  # at most this long for the grid rip-up
+RIPUP_RESERVE_S = 0.0  # `--ripup-reserve S`: Freerouting's first job ends S seconds earlier, S is kept for the rip-up stages
 STITCH = True  # v16 (pcb-kpn): same-net zone fills joined by through vias; `--no-stitch` = v15
 
 
@@ -117,7 +120,7 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     dsn.write_text(text)
     info["minima"] = minima
     info["keepouts"] = len(items)
-    left, job_timeout = base.plan(budget_s, time.monotonic() - t0)
+    left, job_timeout = base.plan(budget_s - RIPUP_RESERVE_S, time.monotonic() - t0)
     info["freerouting_cap_s"], info["job_timeout_s"] = round(left, 1), job_timeout
     if job_timeout >= 5:
         cmd = [str(base.FREEROUTING), "-de", str(dsn), "-do", str(ses), "-mt", str(base.THREADS),
@@ -192,7 +195,7 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                                                    t0 + budget_s - FALLBACK_MARGIN_S, no_fanout=NO_FANOUT)
                 except Exception as e:  # optional pass: never lose the routed board to it
                     info["repair"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
-            if repair.FR_RIPUP:  # v29 (pcb-gq13), default off
+            if repair.FR_RIPUP or GRID_RIPUP:  # v29 (pcb-gq13), default off; GRID_RIPUP pcb-e8ir
                 try:
                     from eval import metrics as _m
                     from router.fr_keepout import ripup as _rip
@@ -204,8 +207,14 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                         rj = t["detail"].get("required_joins") or {}
                         return (t["T1_shorts"] or 0, (rj.get("suite_nets") or 0) - (rj.get("made") or 0),
                                 t["T3_drc_errors"] or 0)
-                    info["fr_ripup"] = _rip.ripup_fr(out, work / "input.kicad_pcb", work,
-                                                     t0 + budget_s - FALLBACK_MARGIN_S, _key, NO_FANOUT)
+                    if GRID_RIPUP:
+                        gdl = min(t0 + budget_s - FALLBACK_MARGIN_S, time.monotonic() + GRID_RIPUP_S)
+                        info["grid_ripup"] = _rip.ripup(out, work / "input.kicad_pcb", work, gdl, _key)
+                        print("grid_ripup: attempts=%d kept=%d" % (len(info["grid_ripup"]["attempts"]),
+                              info["grid_ripup"]["kept"]), file=sys.stderr, flush=True)
+                    if repair.FR_RIPUP:
+                        info["fr_ripup"] = _rip.ripup_fr(out, work / "input.kicad_pcb", work,
+                                                         t0 + budget_s - FALLBACK_MARGIN_S, _key, NO_FANOUT)
                 except Exception as e:  # optional pass: never lose the routed board to it
                     info["fr_ripup"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
             if bundle_ripup.ENABLED:  # pcb-15lw (grouping-model-v1), default off
@@ -284,6 +293,13 @@ if __name__ == "__main__":
     if "--fr-ripup-drc" in a:  # v35 (pcb-i5ps): rip-up scored by the DRC score (shorts, unconnected, errors)
         a.remove("--fr-ripup-drc")
         repair.FR_RIPUP_DRC = True
+    if "--grid-ripup" in a:  # pcb-e8ir
+        a.remove("--grid-ripup")
+        GRID_RIPUP = True
+    if "--ripup-reserve" in a:  # pcb-e8ir
+        i = a.index("--ripup-reserve")
+        RIPUP_RESERVE_S = float(a[i + 1])
+        del a[i:i + 2]
     if "--fanout" in a:
         a.remove("--fanout")
         NO_FANOUT = False
