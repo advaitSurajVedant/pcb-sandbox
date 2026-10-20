@@ -35,9 +35,9 @@
 - The open-pad switch stays untested on boards that use the full 600 s (it ran on 0 of the 5 near boards); their opens moved run to run with it idle (FlashProgrammer 1 vs 7/7/6 in js-v5's runs), so a one-run fast loop on them is weak evidence either way.
 - Cost (token report, REVIEW c20261020-081238): lead sessions are 7 of the day's 11 and 73% of its list-price estimate ($3.53 of $4.84), two PLANs at about 30 turns each; the ledger is now trimmed, so PLANs should read only the two open lines' rows and notes. Older risks word for word: `git show 2eac54ad:STATUS.md`.
 
-## Next (REVIEW c20261020-081238; nothing scored; pcb-nq02 closed, 662x's launch gate failed)
-- PLAN: spec fr-regions step 4 of 6 (P0): write each fixed wire's net exactly as the board file's net list does (179 of 241 lack the quotes), re-run the karabas-nano smoke in the foreground; pcb-662x launches the step after only if the main pass starts below 613 and pass 1 ends at or below 202 (v34 r1); early park at that read if not.
-- pin-rows' first block of 2 (1 step in 4, due by the step after step 4): pcb-3i4h (P1, stored data only, park clause in the bead), then step 2 specced from its numbers; it can run beside 662x's job. Then pcb-5hdy (P2, data, no line: the designers' wide wires per net).
+## Next (PLAN c20261020-083039; nothing scored; no line changed status)
+- Builder now: pcb-ynoo (P0, fr-regions step 4 of 6): write each region wire's net exactly as the board's net list does (check script: 0 unmatched), re-run the karabas-nano trial in the foreground. Gate: the main pass starts below 613 AND pass 1 ends at or below 202 (v34 r1). Met: it writes the 17-board launch line (LAUNCH.txt, not run). Missed: early park of fr-regions at REVIEW, pin-rows becomes active.
+- Builder next: pin-rows' block of 2 (due: 3 fr-regions steps since it opened): pcb-3i4h (stored data only, park clause in the bead), its first call launching the large-board job from LAUNCH.txt if the gate was met; then pin-rows step 2 (P0, specced from 3i4h's numbers). pcb-662x (now behind 3i4h) = fr-regions step 5, the read and the submit decision. Then pcb-5hdy (P2, data, no line).
 - Referee: no work; pcb-342p (P1, after 662x) screens fr-regions-v1 only if registered, gain cfg written before the run.
 - Lead, after pcb-5hdy: one [human] question with its numbers: should the tests require the designers' hand-drawn wide widths (a scoring change)?
 - Measuring cap (10 of 20, cap 4): only screens, confirms and champion steps program.md requires; pcb-5hdy is the human's ask.
