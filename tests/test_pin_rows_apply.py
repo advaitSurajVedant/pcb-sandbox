@@ -16,6 +16,7 @@ sys.path.insert(0, sys.argv[1])
 import pcbnew
 from router.place import pin_rows as pr
 src, strip, out, fixed = sys.argv[2:6]
+fixed = None if fixed == "None" else fixed
 if strip == "strip":   # keep only the chips and the parts of the groups: a free board to test the geometry
     b = pcbnew.LoadBoard(src)
     keep = set()
@@ -48,8 +49,14 @@ def _run(tmp_path, strip):
     return json.loads(lines[-1]), out
 
 
-def test_rows_on_free_board(tmp_path):   # nothing in the way: groups are rowed, in pin order, quickly
-    res, _ = _run(tmp_path, True)
+def test_rows_on_free_board(tmp_path):   # ThinkerShield's own layout has room: groups are rowed, in pin order, quickly
+    out = tmp_path / "o.kicad_pcb"
+    shutil.copyfile(DATA / "thinker_ref.kicad_pro", out.with_suffix(".kicad_pro"))
+    p = subprocess.run(["/usr/bin/python3", "-c", HELPER, str(ROOT), str(DATA / "thinker_ref.kicad_pcb"),
+                        "keep", str(out), "None"], capture_output=True, text=True, timeout=120)
+    lines = [x for x in p.stdout.splitlines() if x.startswith("{")]
+    assert lines, p.stderr[-600:]
+    res = json.loads(lines[-1])
     assert res["groups"] >= 1 and res["rowed"] >= 1
     assert res["rowed"] + res["skipped"] == res["groups"]
     assert res["after"] > res["before"] and res["seconds"] < 10
