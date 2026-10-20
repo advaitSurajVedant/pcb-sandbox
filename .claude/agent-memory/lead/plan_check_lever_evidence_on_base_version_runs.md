@@ -29,3 +29,9 @@ PART 1 targets by the likely-next-best's stored run (bead note), keep the base r
 4th (REVIEW c20261016-174558): a learned head's output must OVERLAP the failures it is to fix. pcb-ksyd's PART 1
 (opens inside predicted bundles, stored v34 runs) gave 0 on all 3 large targets, so the builder closed without a
 fast loop. For a model-driven step, spec PART 1 as "count target failures the model's output touches; 0 = close".
+
+5th (REVIEW c20261020-164026): a builder's NAMED change can duplicate a parked stage. pcb-n67j named "--fb-ripup"
+(grid rip-up per open) = v28's router/fr_keepout/ripup.py (flag repair.RIPUP, negative). Before the build: rg the
+router for the lever's kind (RIPUP, *_ripup), then read the OFF run's candidate.log stage dicts ("fr_ripup":
+attempts, kept, "stopped": "time") on the targets: v34's own rip-up kept 0 on 2, never ran on 2 (no time). Bead
+note = reuse the module, name a time reserve, park clause "0 kept on all targets".
