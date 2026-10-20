@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: smoke misses a lever gate (start count above baseline) → rg the work files for the cause](review_lever_gate_failed_read_work_files_for_cause.md) — unquoted ~{ } nets 179/241
 - [REVIEW: a builder smoke killed at session end — its partial logs still show if the lever reached the main pass](review_killed_smoke_partial_logs_lever_check.md) — fr-regions 613
 - [PLAN: human asks a scoring-only feature (wide traces) → data task + below-class check, then 1 [human] question](plan_human_asks_scoring_feature_data_first.md) — pin-rows 10-20
 - [PLAN: human says "reopen with a new approach" → NEW line, step 1 = stored-log lever check + park clause](plan_human_reopen_new_approach_as_new_line.md) — fr-regions 10-17
