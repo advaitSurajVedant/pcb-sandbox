@@ -1,5 +1,9 @@
 # STATUS (lead-owned, at most 60 lines)
 
+## From the human
+<!-- pcb: the human's messages from the dashboard (pcb tell), oldest first. Lead: read them first when you plan. Reply under each with an indented "- [reply from the lead] ..." line; pcb moves answered ones out before the next cycle. -->
+- [from the human, 2026-10-20 15:04] One suggestion to actual score the group finding thing is to score boards based on how many chunks of open space there are where if you route stuff properly there should be less number of separate open chunks of space on the board where as bad non grouped routing would have lots of smaller spaces since there be small unusable amounts of space between routes so thats one way to score routing is to have some math formulas that encourage routing closesly in parallel with min distances to minmiize number of seperate spacing chunks exist or come up with some similar formula
+
 ## Now
 - ANSWERED (the pause is lifted, PLAN c20261020-150241-c1): which way the next six builder steps go, and wide wires. Details in the two [human] lines below.
   - [answer from the human, 2026-10-20 15:02] Wide wires option (c): yes, write the designers' wide widths into the boards' rules; I approve the suite change request
