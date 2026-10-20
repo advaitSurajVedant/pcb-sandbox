@@ -34,6 +34,7 @@ REROUTE_NOSPOT_MIN_S = 90.0  # v18: with no starved spots the pass needs this mu
 FALLBACK = True  # v17 (pcb-bi3): grid A* for connections still unconnected at the end; `--no-fallback` = v16
 MASK_CLEARANCE = False  # v22: `--mask-clearance` raises DSN clearances to mask margin + 0.01 mm on strict boards only
 STAGED = False  # pcb-foii: `--fr-staged` routes the nets of predicted bundles alone first (a third of the time), fixed for the rest
+REGIONS = False  # pcb-nq02: `--fr-regions` routes 4 regions in parallel Freerouting processes first (boards over 250 pads only)
 BUNDLE_FIRST = False  # pcb-foii: `--fr-bundle-first` puts the nets of predicted bundles first in the DSN
 STITCH = True  # v16 (pcb-kpn): same-net zone fills joined by through vias; `--no-stitch` = v15
 
@@ -99,6 +100,19 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 ses1_text = ses1.read_text()
                 wiring = staged.fixed_wiring(ses1_text)
                 info["staged"]["fixed_items"] = len(wiring.splitlines())
+                text = staged.with_wiring(text, wiring)
+    if REGIONS and not ses1_text:
+        from router.fr_keepout import regions, staged
+        pd = regions.pad_dump(inp)
+        if pd["pads"] <= regions.MIN_PADS:
+            info["regions"] = {"skipped": "pads<=250"}
+        else:
+            sp = regions.split(pd["nets"])
+            ses1_text, info["regions"] = regions.run(
+                text, sp, work, regions.CAP_FRACTION * budget_s - (time.monotonic() - t0), NO_FANOUT)
+            if ses1_text:
+                wiring = staged.fixed_wiring(ses1_text)
+                info["regions"]["fixed_items"] = len(wiring.splitlines())
                 text = staged.with_wiring(text, wiring)
     dsn.write_text(text)
     info["minima"] = minima
@@ -246,6 +260,9 @@ if __name__ == "__main__":
     if "--fr-staged" in a:
         a.remove("--fr-staged")
         STAGED = True
+    if "--fr-regions" in a:
+        a.remove("--fr-regions")
+        REGIONS = True
     if "--fr-bundle-first" in a:
         a.remove("--fr-bundle-first")
         BUNDLE_FIRST = True
