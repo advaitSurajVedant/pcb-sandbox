@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-20-builder-n67j-time600",
+  "role": "builder",
+  "task": "pcb-n67j",
+  "label": "informational",
+  "hypothesis": "Router v34 given 600 s a board instead of 300 s turns more of the 13 unclean dev-v2 boards clean, and the boards still unclean are time-bound (Freerouting's open count still falling at its end)",
+  "commit": "HEAD at step start",
+  "config": {"command": "v34 registered command, no --fr-regions", "budget_s": 600, "boards": 18, "script": "router/fr_keepout/budget_fast.py", "table": "scripts/n67j_table.py"},
+  "dataset": "dev-v2 (e10 rule files), 13 boards unclean at 300 s plus 5 clean large",
+  "seeds": [0],
+  "budget": {"wall_s": 2400, "gpu_h": 0},
+  "used": {"wall_s": 2400, "gpu_h": 0},
+  "outputs": ["runs/builder/pcb-n67j/table.md", "runs/builder/pcb-n67j/table.json", "runs/builder/pcb-n67j/out600.jsonl"],
+  "result": "informational: 9 of 18 clean at 600 s; 9 large still unclean. Time-bound (count still falling): karabas-nano, 120-channel, PSLab. Space-bound (flat last passes): mppt-2420 (1 open), pwm-2420 (5), BalthazarKeyboard3 (9 + 2 courtyard/1 dangling via), OpenHardwareExG (14 + 3 dangling). Error-bound: none fully connected. Aleste: 680 opens, 13 errors (9 track_width). P8000: 17 opens, 163 annular_width/drill errors. Proposed change for fr-time600-v1: opt-in fallback rip-up of one blocking net per remaining open."
+}
