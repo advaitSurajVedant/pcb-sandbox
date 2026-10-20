@@ -12,6 +12,9 @@ A move into router/ costs one builder step (the launch can only come a step late
 **How to apply:** rg the launch line for its script path; if not router/ or eval/, spec move + foreground smoke
 (short seconds, rows to a separate file) and the launch for the next step; also say what must not be edited while
 the job runs (modules imported per board).
+Also the form: gpu-run takes `uv run python <path.py>` only, never `-m pkg.mod` (a module's usage line often shows
+-m; PLAN c20261020-083039, regions_fast.py, and pcb-662x's spec said "router/ or scripts/" — corrected in its notes).
+When the main line's step can't launch (share due), have it write the bare line to a LAUNCH.txt the side step runs.
 
 A submit rule must use program.md's words: the fast loop submits when a change "fixes" (closes) a target. Targets far
 from clean (45 open) can't be fixed by a small change, so add the closest boards (v25 rows: over 97% joined with 0
