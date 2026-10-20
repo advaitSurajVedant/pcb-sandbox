@@ -144,24 +144,6 @@
     "pieces_in_necks": 0
    },
    {
-    "net": "/Periphery/DSR*",
-    "width": 1.5,
-    "class_width": 0.4,
-    "designer_net": "/Periphery/DSR*",
-    "designer_min_all": 1.5,
-    "pieces": 8,
-    "pieces_in_necks": 0
-   },
-   {
-    "net": "/Periphery/DTR*",
-    "width": 1.5,
-    "class_width": 0.4,
-    "designer_net": "/Periphery/DTR*",
-    "designer_min_all": 1.5,
-    "pieces": 2,
-    "pieces_in_necks": 0
-   },
-   {
     "net": "Net-(C26-Pad1)",
     "width": 1.5,
     "class_width": 0.4,
@@ -225,7 +207,34 @@
     "pieces_in_necks": 0
    }
   ],
-  "skipped": [],
+  "skipped": [
+   {
+    "net": "/Periphery/DSR*",
+    "width": 1.5,
+    "class_width": 0.4,
+    "designer_net": "/Periphery/DSR*",
+    "designer_min_all": 1.5,
+    "pieces": 8,
+    "pieces_in_necks": 0,
+    "why": "its rule would also catch another net (KiCad ==: * and ? wildcards, case-insensitive)",
+    "also_matches": [
+     "/Periphery/DSR"
+    ]
+   },
+   {
+    "net": "/Periphery/DTR*",
+    "width": 1.5,
+    "class_width": 0.4,
+    "designer_net": "/Periphery/DTR*",
+    "designer_min_all": 1.5,
+    "pieces": 2,
+    "pieces_in_necks": 0,
+    "why": "its rule would also catch another net (KiCad ==: * and ? wildcards, case-insensitive)",
+    "also_matches": [
+     "/Periphery/DTR"
+    ]
+   }
+  ],
   "frame": {
    "offset_mm": 0.0,
    "necked_parts": 0,
