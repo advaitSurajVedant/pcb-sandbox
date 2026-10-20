@@ -138,3 +138,181 @@ def mean_pin_length(group, board):
             tot += min(ds)
             n += 1
     return tot / n if n else None
+
+
+# ---------------------------------------------------------------- the row pass (pcb-qfkv, opt-in)
+GAP = 0.3        # mm between the chip's box and the row
+SEP = 0.2        # mm between neighbouring row parts
+SLIDES = (0.0, -1.5, 1.5, -3.0, 3.0)   # mm along the side tried for each offset
+OFFSETS = (0.0, 0.7, 1.5, 2.5, 4.0)   # extra mm out from the chip tried in turn when the nearest row is taken
+
+
+def _load(b):
+    out = {}
+    for fp in b.GetFootprints():
+        pads = [(p.GetNumber(), p.GetNetname(), p.GetPosition().x / 1e6, p.GetPosition().y / 1e6) for p in fp.Pads()]
+        bb = fp.GetBoundingBox(False)
+        c = fp.GetPosition()
+        out[fp.GetReference()] = {"pads": pads, "x": c.x / 1e6, "y": c.y / 1e6, "rot": fp.GetOrientationDegrees(),
+                                  "size": max(bb.GetWidth(), bb.GetHeight()) / 1e6}
+    return out
+
+
+def _bb(fp):
+    """Courtyard box of the part (pads' box if it has none), mm."""
+    import pcbnew
+    try:
+        cy = fp.GetCourtyard(fp.GetLayer())
+        if cy.OutlineCount() > 0:
+            r = cy.BBox()
+            return (r.GetX() / 1e6, r.GetY() / 1e6, (r.GetX() + r.GetWidth()) / 1e6, (r.GetY() + r.GetHeight()) / 1e6)
+    except Exception:
+        pass
+    r = pcbnew.BOX2I()
+    for p in fp.Pads():
+        r.Merge(p.GetBoundingBox())
+    if r.GetWidth() == 0:
+        r = fp.GetBoundingBox(False)
+    return (r.GetX() / 1e6, r.GetY() / 1e6, (r.GetX() + r.GetWidth()) / 1e6, (r.GetY() + r.GetHeight()) / 1e6)
+
+
+def _hit(a, b):
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def apply_rows(placed_path, out_path, fixed=None) -> dict:
+    """Move each group's parts into a row parallel to the chip side, in pin order, at the pins' positions along the
+    side, one offset out from the chip's box, pad on the chip-pin net facing the chip. A group is skipped (left as
+    placed) if a part would leave the outline, overlap another part, or is fixed (fixed = fixed.json path/dict/uuids)."""
+    import time
+    import pcbnew
+    t0 = time.monotonic()
+    fx = set()
+    if fixed is not None:
+        from eval.placement import load_fixed
+        fx = load_fixed(fixed)
+    b = pcbnew.LoadBoard(str(placed_path))
+    fps = {fp.GetReference(): fp for fp in b.GetFootprints()}
+    edge = b.GetBoardEdgesBoundingBox()
+    outline = (edge.GetX() / 1e6, edge.GetY() / 1e6, (edge.GetX() + edge.GetWidth()) / 1e6,
+               (edge.GetY() + edge.GetHeight()) / 1e6) if edge.GetWidth() > 0 else None
+    groups = find_groups(_load(b))
+    n_row = n_skip = 0
+    moved = set()
+    why = []
+    for g in groups:
+        board = _load(b)
+        chip = board[g["chip"]]
+        parts = g["parts"]
+        if any(r in moved or fps[r].m_Uuid.AsString() in fx for r in parts):
+            n_skip += 1
+            continue
+        ax, nv = _unit(g, board)
+        pin_xy = {q[0]: (q[2], q[3]) for q in chip["pads"]}
+        pin_net = {q[0]: q[1] for q in chip["pads"]}
+        gnets = {pin_net[n] for n in g["pins"] if pin_net[n]}
+        cb = _bb(fps[g["chip"]])
+        corners = [(cb[0], cb[1]), (cb[2], cb[1]), (cb[0], cb[3]), (cb[2], cb[3])]
+        face = max(c[0] * nv[0] + c[1] * nv[1] for c in corners) + GAP
+        saved = {r: (fps[r].GetPosition(), fps[r].GetOrientationDegrees()) for r in parts}
+        want, ok = [], True
+        for r in parts:
+            tp = [n for n in g["pins"] if pin_net[n] and any(q[1] == pin_net[n] for q in board[r]["pads"])]
+            if not tp:
+                ok = False
+                break
+            want.append(sum(pin_xy[n][0] * ax[0] + pin_xy[n][1] * ax[1] for n in tp) / len(tp))
+        if not ok:
+            n_skip += 1
+            continue
+        # turn each part so its pad on a group net lies on the chip side of the part centre
+        for r in parts:
+            fp = fps[r]
+            cp = next(p for p in fp.Pads() if p.GetNetname() in gnets)
+            vx = (cp.GetPosition().x - fp.GetPosition().x) / 1e6
+            vy = (cp.GetPosition().y - fp.GetPosition().y) / 1e6
+            if math.hypot(vx, vy) > 0.05:
+                delta = math.degrees(math.atan2(-nv[1], -nv[0]) - math.atan2(vy, vx))
+                if abs(delta / 90.0 - round(delta / 90.0)) < 0.1:
+                    delta = round(delta / 90.0) * 90.0
+                # y grows downward: KiCad angles are counter-clockwise on screen, so the sign flips
+                fp.SetOrientationDegrees((fp.GetOrientationDegrees() - delta) % 360.0)
+        info = []
+        for r in parts:
+            bx = _bb(fps[r])
+            xs = [(bx[0], bx[1]), (bx[2], bx[1]), (bx[0], bx[3]), (bx[2], bx[3])]
+            c = fps[r].GetPosition()
+            c = (c.x / 1e6, c.y / 1e6)
+            al = [(p[0] - c[0]) * ax[0] + (p[1] - c[1]) * ax[1] for p in xs]
+            nl = [(p[0] - c[0]) * nv[0] + (p[1] - c[1]) * nv[1] for p in xs]
+            info.append((min(al), max(al), min(nl), max(nl)))
+        pos = []
+        for i, (a0, a1, n0, n1) in enumerate(info):
+            x = want[i]
+            if pos:
+                x = max(x, pos[-1] + info[i - 1][1] - a0 + SEP)
+            pos.append(x)
+        shift = sum(w - x for w, x in zip(want, pos)) / len(pos)
+        pos = [x + shift for x in pos]
+        bad = True
+        others = {r2: _bb(f2) for r2, f2 in fps.items() if r2 not in parts}
+        for extra in OFFSETS:   # nearest row that is free
+            for sh in SLIDES:   # then slid along the side
+                for r, x, (a0, a1, n0, _n1) in zip(parts, pos, info):
+                    ca = x + sh - (a0 + a1) / 2.0
+                    cn = face + extra - n0
+                    fps[r].SetPosition(pcbnew.VECTOR2I(int(round((ca * ax[0] + cn * nv[0]) * 1e6)),
+                                                       int(round((ca * ax[1] + cn * nv[1]) * 1e6))))
+                boxes = {r: _bb(fps[r]) for r in parts}
+                bad = False
+                for r, bx in boxes.items():
+                    if outline and not (bx[0] >= outline[0] and bx[1] >= outline[1] and bx[2] <= outline[2]
+                                        and bx[3] <= outline[3]):
+                        bad = "outline " + r
+                        break
+                    for r2, bx2 in others.items():
+                        if _hit(bx, bx2):
+                            bad = "%s x %s" % (r, r2)
+                            break
+                    if bad:
+                        break
+                    if any(_hit(bx, boxes[q]) for q in boxes if q < r):
+                        bad = "%s x row" % r
+                        break
+                if not bad:
+                    break
+            if not bad:
+                break
+        if bad:
+            why.append([g["chip"], g["side"], bad])
+            for r, (p, a) in saved.items():
+                fps[r].SetPosition(p)
+                fps[r].SetOrientationDegrees(a)
+            n_skip += 1
+        else:
+            n_row += 1
+            moved.update(parts)
+    b.Save(str(out_path))
+    return {"groups": len(groups), "rowed": n_row, "skipped": n_skip, "seconds": round(time.monotonic() - t0, 2),
+            "why": why[:6]}
+
+
+def apply_rows_sub(placed_path, out_path, fixed=None, timeout=60.0) -> dict:
+    """apply_rows in the KiCad python (the search runs without pcbnew). On any failure out_path is not written."""
+    import json
+    import subprocess
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    cmd = ["/usr/bin/python3", "-m", "router.place.pin_rows", str(placed_path), str(out_path)] + ([str(fixed)] if fixed else [])
+    try:
+        p = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=timeout)
+        lines = [x for x in p.stdout.splitlines() if x.startswith("{")]
+        return json.loads(lines[-1]) if lines else {"error": (p.stderr or "no output")[-200:]}
+    except Exception as ex:
+        return {"error": repr(ex)[:200]}
+
+
+if __name__ == "__main__":
+    import json
+    import sys
+    print(json.dumps(apply_rows(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)))
