@@ -52,3 +52,14 @@ def test_fixed_wiring_scales_ses_to_dsn_units():
     assert "(path F.Cu 250 120980 -69982 120980 -68960)" in w or "(path F.Cu 250 120980 -69982 120980 -68959)" in w
     assert "(via V 130810 -56515" in w
     assert "1209800" in staged.fixed_wiring(ses)
+
+
+def test_fixed_wiring_uses_network_token_for_tilde_brace_names():
+    from router.fr_keepout import staged
+    dsn = '(pcb x (network\n (net "/~{CS}"\n (pins U1-1))\n (net /A13\n (pins U1-2))\n))'
+    tok = staged.net_tokens(dsn)
+    assert tok == {"/~{CS}": '"/~{CS}"', "/A13": "/A13"}
+    ses = ("(session x (routes (resolution um 10)\n (network_out\n  (net /~{CS}\n"
+           "   (wire (path F.Cu 2500 100 200 300 200) )\n  )\n )))")
+    assert '(net "/~{CS}")' in staged.fixed_wiring(ses, to_dsn=True, tokens=tok)
+    assert "(net /~{CS})" in staged.fixed_wiring(ses, to_dsn=True)

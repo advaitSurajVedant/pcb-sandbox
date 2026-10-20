@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-20-builder-fr-regions-smoke3",
+ "role": "builder",
+ "task": "pcb-ynoo",
+ "hypothesis": "writing each region wire's net exactly as the DSN network section does (quoted ~{ } names) lets the region wires join their pads, so the main pass starts below 613 and pass 1 ends at or below 202",
+ "commit": "HEAD",
+ "config": {"command": "router/fr_keepout/regions_fast.py", "switches": ["v34 command", "--fr-regions", "staged.net_tokens"]},
+ "dataset": "dev-v2 karabas-nano (832 pads), one route",
+ "seeds": [0],
+ "budget": {"wall_s": 300, "gpu_h": 0},
+ "used": {"wall_s": 268, "gpu_h": 0},
+ "outputs": ["runs/builder/fr-regions-v1/smoke3.jsonl"],
+ "informational_metrics": {"netcheck_smoke2_board_dsn": "241 fixed, 226 matched, 15 unmatched (not 179)", "netcheck_smoke3_board_dsn": "241 fixed, 241 matched, 0 unmatched", "main_pass_start_unrouted": 622, "pass1_end_unrouted": 251, "final_pass4_unrouted": 151, "final_opens": 185, "clean": false, "v34_r1": "start 613, pass 1 end 202, final opens 65", "gate": "missed"},
+ "status": "done"
+}
