@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: job done but a measure goes first → open + bd dep on it, not in_progress; fix-vs-split = smallest fix + hard split](review_block_deferred_task_on_next_measure_with_dep.md) — n67j/rrra
 - [REVIEW: staged release rewrites rule files → overlay them in the builder's fast loop before its launch](review_fast_loop_use_staged_release_inputs.md) — e10 wide: 8 of 18
 - [PLAN: owner approves 2 suite changes at once → 1 release, 1 re-score, split rule in the bead](plan_two_owner_suite_changes_one_release.md) — e10 = 600 s + widths
 - [REVIEW: PLAN's pause condition met (last side task closed, nothing ready) → write WAITING FOR OWNER now](review_write_waiting_for_owner_when_condition_met.md) — saves an empty cycle
