@@ -36,8 +36,8 @@
 - The open-pad switch stays untested on boards that use the full 600 s (it ran on 0 of the 5 near boards); their opens moved run to run with it idle (FlashProgrammer 1 vs 7/7/6 in js-v5's runs), so a one-run fast loop on them is weak evidence either way.
 - Cost (token report, REVIEW c20261020-081238): lead sessions are 7 of the day's 11 and 73% of its list-price estimate ($3.53 of $4.84), two PLANs at about 30 turns each; the ledger is now trimmed, so PLANs should read only the two open lines' rows and notes. Older risks word for word: `git show 2eac54ad:STATUS.md`.
 
-## Next (PLAN c20261020-090832, updated REVIEW c20261020-090832; no human answer yet; no method line open)
-- Builder: pcb-m2jk CLOSED green (REVIEW c20261020-090832). Next step: pcb-5hdy (P2, data, no line; exact stored-board paths in its notes: runs/eval/fr-keepout@v34-e9-r1/dev-v2-rs/<board>/s0/ and runs/eval/joint-search-v5-place-v2-rs-e9-pin34-r3/place-v2-rs/<board>/).
+## Next (PLAN c20261020-091402; no human answer yet; no method line open; ledger unchanged)
+- Builder: pcb-5hdy now (P2, data, no line; 1 step; paths re-checked present; scikit-learn not in pyproject.toml, so its predictor is the hand rule only; notes say so).
 - Referee: no task (measuring cap; nothing registered). pcb-662x, pcb-342p DEFERRED with fr-regions.
 - PLAN: if the human answered the [human] question, open the line it names (a: a budget change in program.md first, the human's edit; b: a new line, step 1 a data check); else once pcb-5hdy is closed, WAITING FOR OWNER at the top of Now (not before: it pauses the cycles).
 - Lead, after pcb-5hdy: one [human] question with its numbers: should the tests require the designers' hand-drawn wide widths (a scoring change)?
