@@ -1,0 +1,84 @@
+{
+ "board": "pcbench__beast-phat_beast-phat",
+ "band": "small",
+ "nets": [
+  {
+   "net": "Net-(C1-Pad2)",
+   "d_len": 70.58,
+   "d_w": 1.0,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 5,
+   "area": 5.4
+  },
+  {
+   "net": "GND",
+   "d_len": 38.1,
+   "d_w": 0.7,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": true,
+   "pads": 20,
+   "area": 8.25
+  },
+  {
+   "net": "Net-(C3-Pad1)",
+   "d_len": 21.24,
+   "d_w": 1.0,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 4,
+   "area": 16.2
+  },
+  {
+   "net": "/5V",
+   "d_len": 62.78,
+   "d_w": 1.0,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": true,
+   "pads": 6,
+   "area": 16.2
+  },
+  {
+   "net": "Net-(C4-Pad1)",
+   "d_len": 8.96,
+   "d_w": 0.7,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 4,
+   "area": 1.25
+  },
+  {
+   "net": "Net-(D1-Pad2)",
+   "d_len": 109.61,
+   "d_w": 3.6,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 4,
+   "area": 6.48
+  }
+ ]
+}

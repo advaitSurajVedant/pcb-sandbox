@@ -1,0 +1,123 @@
+{
+ "board": "pcbench__mini-whip_mini-whip",
+ "band": "small",
+ "nets": [
+  {
+   "net": "Net-(C1-Pad1)",
+   "d_len": 24.86,
+   "d_w": 0.9,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 4,
+   "area": 1.875
+  },
+  {
+   "net": "Net-(C1-Pad2)",
+   "d_len": 27.25,
+   "d_w": 0.9,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 3,
+   "area": 1.875
+  },
+  {
+   "net": "Earth",
+   "d_len": 169.13,
+   "d_w": 0.25,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": null,
+   "below": false,
+   "pred_B": false,
+   "pads": 9,
+   "area": 6.698
+  },
+  {
+   "net": "Net-(C2-Pad2)",
+   "d_len": 49.28,
+   "d_w": 1.86,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 6,
+   "area": 3.996
+  },
+  {
+   "net": "Net-(C3-Pad1)",
+   "d_len": 15.49,
+   "d_w": 1.86,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 4,
+   "area": 5.91
+  },
+  {
+   "net": "Net-(C3-Pad2)",
+   "d_len": 19.24,
+   "d_w": 1.86,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 3,
+   "area": 2.323
+  },
+  {
+   "net": "Net-(Q1-Pad3)",
+   "d_len": 40.6,
+   "d_w": 1.86,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 3,
+   "area": 1350.0
+  },
+  {
+   "net": "Net-(Q2-Pad2)",
+   "d_len": 6.98,
+   "d_w": 1.86,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 2,
+   "area": 2.323
+  },
+  {
+   "net": "Net-(R1-Pad2)",
+   "d_len": 17.63,
+   "d_w": 0.9,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 3,
+   "area": 1.08
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "board": "pcbench__PCB_serie_led_strip",
+ "band": "small",
+ "nets": [
+  {
+   "net": "Net-(D5-Pad1)",
+   "d_len": 5.07,
+   "d_w": 1.0,
+   "class": "Default",
+   "class_w": 1.0,
+   "o_w": 1.0,
+   "flag": null,
+   "below": false,
+   "pred_B": false,
+   "pads": 2,
+   "area": 5.25
+  }
+ ]
+}

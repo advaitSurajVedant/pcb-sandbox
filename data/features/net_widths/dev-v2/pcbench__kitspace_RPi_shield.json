@@ -1,0 +1,71 @@
+{
+ "board": "pcbench__kitspace_RPi_shield",
+ "band": "small",
+ "nets": [
+  {
+   "net": "jack3",
+   "d_len": 50.5,
+   "d_w": 0.25,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": null,
+   "below": false,
+   "pred_B": false,
+   "pads": 3,
+   "area": 5.04
+  },
+  {
+   "net": "jack2",
+   "d_len": 44.45,
+   "d_w": 0.25,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": null,
+   "below": false,
+   "pred_B": false,
+   "pads": 3,
+   "area": 5.04
+  },
+  {
+   "net": "jack1",
+   "d_len": 51.41,
+   "d_w": 0.25,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": null,
+   "below": false,
+   "pred_B": false,
+   "pads": 3,
+   "area": 5.04
+  },
+  {
+   "net": "jack4",
+   "d_len": 44.1,
+   "d_w": 0.25,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": null,
+   "below": false,
+   "pred_B": false,
+   "pads": 3,
+   "area": 5.04
+  },
+  {
+   "net": "+5V",
+   "d_len": 9.93,
+   "d_w": 0.25,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": null,
+   "below": false,
+   "pred_B": true,
+   "pads": 3,
+   "area": 2.89
+  }
+ ]
+}
