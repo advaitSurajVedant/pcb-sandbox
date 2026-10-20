@@ -27,7 +27,7 @@
 
 ## Risks
 - The hidden test scores by the clean rule (h3) and asks for every connection of every net, so it reads stricter than the suites. A November no rolls the router line back to v21 and the placement pin with it, and the versions promoted since are screened again.
-- No method line is open (pin-rows parked REVIEW c20261020-085330); after pcb-m2jk (test fix) and pcb-5hdy (data) the next PLAN writes WAITING FOR OWNER unless the human has answered. tests/test_pin_rows_apply.py is red (1 test) until pcb-m2jk; a red tests/ run in another step's acceptance is this test, not that step. Large boards stay at 6 of 17 with fr-regions parked; Freerouting's own thread option speeds only its optimizer, so it is no fallback.
+- No method line is open (pin-rows parked REVIEW c20261020-085330); after pcb-m2jk (test fix) and pcb-5hdy (data) the next PLAN writes WAITING FOR OWNER unless the human has answered. tests/test_pin_rows_apply.py is green again (pcb-m2jk, 4 passed, re-run at REVIEW c20261020-090832). Large boards stay at 6 of 17 with fr-regions parked; Freerouting's own thread option speeds only its optimizer, so it is no fallback.
 - Under pin v34, joint search still picks its placements by routing them with its own copy of v21 (only the final route is v34's), so the re-score measures js-v4 as registered; trials by v34 (js-v6) left no time and closed negative. Placement gain tables must compare rows under the same pin.
 - dev-v2's large band has stayed at 6 of 17 clean since v21 and all medium boards are clean, so the next router-side gain must come from large boards or the last 2 small; two time levers are spent and the rip-up stage, once made to run, kept nothing.
 - The rule sets are stricter than many designers built to: their own copper reads clean on 10 of 91 suite boards, all small. Required connections use the designers' stored zone fills; 4 ambiguous pads on Aleste are left out.
@@ -36,8 +36,8 @@
 - The open-pad switch stays untested on boards that use the full 600 s (it ran on 0 of the 5 near boards); their opens moved run to run with it idle (FlashProgrammer 1 vs 7/7/6 in js-v5's runs), so a one-run fast loop on them is weak evidence either way.
 - Cost (token report, REVIEW c20261020-081238): lead sessions are 7 of the day's 11 and 73% of its list-price estimate ($3.53 of $4.84), two PLANs at about 30 turns each; the ledger is now trimmed, so PLANs should read only the two open lines' rows and notes. Older risks word for word: `git show 2eac54ad:STATUS.md`.
 
-## Next (PLAN c20261020-090832; no human answer yet; no method line open, ledger unchanged)
-- Builder, this step: pcb-m2jk (P1, no line, 1 short step): make tests/test_pin_rows_apply.py green (fixture from ThinkerShield's designer board, where the pass rows 2 of 2). Next step: pcb-5hdy (P2, data, no line; exact stored-board paths in its notes: runs/eval/fr-keepout@v34-e9-r1/dev-v2-rs/<board>/s0/ and runs/eval/joint-search-v5-place-v2-rs-e9-pin34-r3/place-v2-rs/<board>/).
+## Next (PLAN c20261020-090832, updated REVIEW c20261020-090832; no human answer yet; no method line open)
+- Builder: pcb-m2jk CLOSED green (REVIEW c20261020-090832). Next step: pcb-5hdy (P2, data, no line; exact stored-board paths in its notes: runs/eval/fr-keepout@v34-e9-r1/dev-v2-rs/<board>/s0/ and runs/eval/joint-search-v5-place-v2-rs-e9-pin34-r3/place-v2-rs/<board>/).
 - Referee: no task (measuring cap; nothing registered). pcb-662x, pcb-342p DEFERRED with fr-regions.
 - PLAN: if the human answered the [human] question, open the line it names (a: a budget change in program.md first, the human's edit; b: a new line, step 1 a data check); else once pcb-5hdy is closed, WAITING FOR OWNER at the top of Now (not before: it pauses the cycles).
 - Lead, after pcb-5hdy: one [human] question with its numbers: should the tests require the designers' hand-drawn wide widths (a scoring change)?
