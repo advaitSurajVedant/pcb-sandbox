@@ -36,9 +36,10 @@
 - The open-pad switch stays untested on boards that use the full 600 s (it ran on 0 of the 5 near boards); their opens moved run to run with it idle (FlashProgrammer 1 vs 7/7/6 in js-v5's runs), so a one-run fast loop on them is weak evidence either way.
 - Cost (token report, REVIEW c20261020-081238): lead sessions are 7 of the day's 11 and 73% of its list-price estimate ($3.53 of $4.84), two PLANs at about 30 turns each; the ledger is now trimmed, so PLANs should read only the two open lines' rows and notes. Older risks word for word: `git show 2eac54ad:STATUS.md`.
 
-## Next (REVIEW c20261020-084515; nothing scored; pcb-3i4h closed, park rule not met)
-- PLAN: spec pin-rows step 2 (P0, 2 of 6): an opt-in row pre-pass in joint search on router/place/pin_rows.py's group finder, off by default, seconds of cost; targets Driverino-Shield, VariableGainAmplifier, LiPoSensor (ExG, stm32f407riser only as counts); must not break Potentiometer_mount_16LED, bee-light-measurement-matrix, ThinkerShield, WeatherSpot, avr_frs_shield, wavegen-alt; write LAUNCH.txt, the fast-loop job runs the step after (committed code only). Then pcb-5hdy (P2, data, no line).
-- Referee: no work. pcb-662x (fr-regions fast loop) and pcb-342p (its screen) DEFERRED with the line.
+## Next (PLAN c20261020-085330; nothing scored)
+- Builder: pcb-qfkv (P0, pin-rows steps 2-4 of 6): A = build an opt-in row pass in joint search (off by default, kept only where the placement stays legal) + its fast-loop script + LAUNCH.txt; B = launch job pinrows-on-r1 alone, then defer the bead; C = read vs js-v5's 3 stored runs, submit pin-rows-v1 if 1 of 3 targets (Driverino-Shield, VariableGainAmplifier, LiPoSensor) turns clean and none of 5 controls is lost. Early park at C (0 targets clean and group-net opens not lower, or 0 groups rowed on 2+ targets).
+- Builder, while the job runs: pcb-5hdy (P2, data, no line). Lead REVIEW: undefer pcb-qfkv (+ in_progress) once pinrows-on-r1 ENDED.
+- Referee: pcb-oyjb (P1, blocked by pcb-qfkv): screen pin-rows-v1 if registered, else close "not registered". pcb-662x, pcb-342p DEFERRED with fr-regions.
 - Lead, after pcb-5hdy: one [human] question with its numbers: should the tests require the designers' hand-drawn wide widths (a scoring change)?
 - Measuring cap (10 of 20, cap 4): only screens, confirms and champion steps program.md requires; pcb-5hdy is the human's ask.
 - Ledger trimmed (REVIEW c20261020-081238): 468 KB -> 63 KB; the parked lines' old notes and History before 10-15 moved word for word to comms/plans/methods-archive-2026-10.md (0 lines lost, runs/lead/archive_ledger_081238.py).

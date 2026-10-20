@@ -14,3 +14,5 @@ folders exist, r1 was the screen job, and nothing under runs/jobs/ has boards. C
 4 calls (find runs -name '*js5*'; cat cmd.txt; ls runs/eval/<id>).
 
 **How to apply:** before a bead names stored runs, `ls -d runs/eval/<line>*` and put the exact paths in the spec.
+Fastest lookup: rg the RUNS constant in the last step's script (scripts/pin_rows_check.py line 15). STATUS.md still
+names js-v5's runs by job id, so I nearly repeated this at PLAN c20261020-085330 (caught by one ls).
