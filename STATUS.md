@@ -36,10 +36,10 @@
 - The open-pad switch stays untested on boards that use the full 600 s (it ran on 0 of the 5 near boards); their opens moved run to run with it idle (FlashProgrammer 1 vs 7/7/6 in js-v5's runs), so a one-run fast loop on them is weak evidence either way.
 - Cost (token report, REVIEW c20261020-081238): lead sessions are 7 of the day's 11 and 73% of its list-price estimate ($3.53 of $4.84), two PLANs at about 30 turns each; the ledger is now trimmed, so PLANs should read only the two open lines' rows and notes. Older risks word for word: `git show 2eac54ad:STATUS.md`.
 
-## Next (REVIEW c20261020-085330; nothing scored; pin-rows parked)
-- Builder: pcb-m2jk (P1, no line, 1 short step): make tests/test_pin_rows_apply.py green (fixture from ThinkerShield's designer board, where the pass rows 2 of 2). Then pcb-5hdy (P2, data, no line).
-- Referee: no task (pcb-qfkv and pcb-oyjb CLOSED, not registered). pcb-662x, pcb-342p DEFERRED with fr-regions.
-- PLAN: if the human answered the [human] question, open the line it names (a: a budget change in program.md first, the human's edit; b: a new line, step 1 a data check); else after pcb-5hdy, WAITING FOR OWNER at the top of Now.
+## Next (PLAN c20261020-090832; no human answer yet; no method line open, ledger unchanged)
+- Builder, this step: pcb-m2jk (P1, no line, 1 short step): make tests/test_pin_rows_apply.py green (fixture from ThinkerShield's designer board, where the pass rows 2 of 2). Next step: pcb-5hdy (P2, data, no line; exact stored-board paths in its notes: runs/eval/fr-keepout@v34-e9-r1/dev-v2-rs/<board>/s0/ and runs/eval/joint-search-v5-place-v2-rs-e9-pin34-r3/place-v2-rs/<board>/).
+- Referee: no task (measuring cap; nothing registered). pcb-662x, pcb-342p DEFERRED with fr-regions.
+- PLAN: if the human answered the [human] question, open the line it names (a: a budget change in program.md first, the human's edit; b: a new line, step 1 a data check); else once pcb-5hdy is closed, WAITING FOR OWNER at the top of Now (not before: it pauses the cycles).
 - Lead, after pcb-5hdy: one [human] question with its numbers: should the tests require the designers' hand-drawn wide widths (a scoring change)?
 - Measuring cap (10 of 20, cap 4): only screens, confirms and champion steps program.md requires; pcb-5hdy is the human's ask.
 - Ledger trimmed (REVIEW c20261020-081238): 468 KB -> 63 KB; the parked lines' old notes and History before 10-15 moved word for word to comms/plans/methods-archive-2026-10.md (0 lines lost, runs/lead/archive_ledger_081238.py).
