@@ -50,12 +50,12 @@
  },
  "wide_generator": {
   "path": "eval/wide.py",
-  "sha256": "a4a7f953f4d24e6cd1f852111797a0aa99aa2896eaeafc4ae4f1e6da97b0f0d5",
+  "sha256": "35470a6b4c51f86063f39cbc37a33bc618fbeb78ea8e548df478550caf28efa7",
   "rule": "narrowest designer piece of the joined net outside the rule set's necks, floor 0.01 mm; written when >= 1.5 x the e9 width and >= 0.3 mm"
  },
  "wide": {
   "boards": 21,
-  "nets": 194
+  "nets": 192
  },
  "budget": {
   "wall_s_per_board": 600.0,
@@ -142,12 +142,12 @@
    "band": "large",
    "sha256": {
     "input.designer.json": "6cb7b2e99e46806fedca7e30b257506331b5ee3a46666f3326abcc006624216d",
-    "input.kicad_dru": "085ef0369b8e39ad627a2dbeae5f9eb1f6254fa529e87c45018a4ecc3877991b",
+    "input.kicad_dru": "e44fd821b3e9ea1e3ed8645eff7d556ebdf09abda4cb8e9ced49626eee268bbb",
     "input.kicad_pcb": "1b00243a2c57e05b30731f12ba7c9c9e246f4e8a6252c541426a8f092e33b2e6",
-    "input.kicad_pro": "dd5f0c2c11b45ec77c747f81c0b614df9dd206e6530c616acb0f1d91ff77f2a7",
+    "input.kicad_pro": "e266d85434e9e5407063d28534eae90b525cdc445a347a23cc520e55c7a7de92",
     "input.layout.json": "fcd72e2fa5101d292b4d9efd76b7127f975ab4a3a4cdd42d8d0eed0ddf8faf53",
     "input.required.json": "8d1464d399bc3487b0a955e47d803c439526b7f4331eb6649a8fbc70da7e81c0",
-    "input.rules.json": "07facb1e368259f574510ec0536259e14a852eb04b31ee02767ebb3f75150220",
+    "input.rules.json": "e5e2ab56826dd639fc6a1f1efbe71aadecb82ae4f04704a8befea5e65d71557c",
     "reference.kicad_pcb": "1b00243a2c57e05b30731f12ba7c9c9e246f4e8a6252c541426a8f092e33b2e6",
     "reference.kicad_pro": "82571d0768b5dce9f10a47ad099003560bd2ff42e256366e6ab1b6048f3ea653"
    },
@@ -158,7 +158,7 @@
     "designer_pads_ambiguous": 4,
     "pads_minus_1": 1652
    },
-   "wide_nets": 13
+   "wide_nets": 11
   },
   {
    "id": "pcbench__AmpOne_dev-AmpOne",

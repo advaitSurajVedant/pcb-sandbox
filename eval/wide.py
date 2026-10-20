@@ -18,6 +18,10 @@ RULES (every value in mm)
             (floor2). Written only when it is at least RATIO x the net's width in the e9 rule set (the effective class
             width of its input.kicad_pro, else the board's min track) and at least MIN_MM. So the designer's own
             copper meets it by construction. Clearance and via sizes stay the class's.
+  skipped   a net with a quote in its name; a net whose neck runs along its whole wire; a net whose rule
+            `A.NetName == '<name>'` would also catch another net name of the board under KiCad's compare (kicad_eq:
+            * and ? in the literal are wildcards, case-insensitive), e.g. a designer's net "/Periphery/DSR*" beside
+            "/Periphery/DSR". A skipped net gets no width in any of the three files; input.rules.json lists it.
   written   input.kicad_dru: the e9 text with, after its class width rules and before its part rules, one rule a width
             "e10 wide <w>" naming its nets (A.NetName); a later rule wins in KiCad 9.0.8, so a part's neck still
             applies inside its courtyard. input.kicad_pro: eval.widths.write_limits (e8's class form: a class
@@ -40,6 +44,7 @@ import argparse
 import copy
 import json
 import math
+import re
 import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -58,6 +63,19 @@ REWRITTEN = (rulesets.PRO, rulesets.DRU, rulesets.REC)
 
 def floor2(v: float) -> float:
     return math.floor(v * 100 + 1e-6) / 100
+
+
+def kicad_eq(literal: str, name: str) -> bool:
+    """KiCad 9.0.8's `A.NetName == '<literal>'` in a DRC rule (libeval VALUE::EqualTo): a literal holding * or ? is a
+    wildcard pattern (WildCompareString, * any run, ? one character, no escape), compared case-insensitively; any other
+    literal is a case-insensitive equality. Only the literal is a pattern, never the net's own name."""
+    rx = "".join(".*" if c == "*" else "." if c == "?" else re.escape(c) for c in literal)
+    return re.fullmatch(rx, name, re.IGNORECASE | re.DOTALL) is not None
+
+
+def spill(net: str, names) -> list[str]:
+    """The other net names of the board that the rule `A.NetName == '<net>'` would also catch, sorted."""
+    return sorted(n for n in names if n != net and kicad_eq(net, n))
 
 
 def _fp_spots(tree) -> dict:
@@ -141,7 +159,9 @@ def measure(case_dir, reference_pcb, raw_pcb) -> dict:
     pro = json.loads((case / rulesets.PRO).read_text())
     rec = json.loads((case / rulesets.REC).read_text())
     W0 = rec["board_rules"]["min_track_width"]["value"]
-    ours = widths.read_board(case / "input.kicad_pcb")
+    tree = sexpr.parse_file(case / "input.kicad_pcb")
+    ours = widths.board_of(tree)
+    names = set(widths.netmap(tree).values()) | {n for n in ours.key_net.values() if n}
     ref_tree = sexpr.parse_file(reference_pcb)
     raw_tree = sexpr.parse_file(raw_pcb)
     des = widths.board_of(raw_tree)
@@ -178,6 +198,9 @@ def measure(case_dir, reference_pcb, raw_pcb) -> dict:
             skipped.append({**row, "why": "neck along the whole wire (part without courtyard)"})
         elif "'" in net or '"' in net:
             skipped.append({**row, "why": "quote in the net name"})
+        elif hits := spill(net, names):
+            skipped.append({**row, "why": "its rule would also catch another net (KiCad ==: * and ? wildcards, "
+                                          "case-insensitive)", "also_matches": hits[:10]})
         else:
             nets.append(row)
     return {"rule": RULE, "nets": nets, "skipped": skipped,

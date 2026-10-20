@@ -303,14 +303,6 @@
       },
       {
         "netclass": "eval-width-1.500",
-        "pattern": "/Periphery/DSR\\*"
-      },
-      {
-        "netclass": "eval-width-1.500",
-        "pattern": "/Periphery/DTR\\*"
-      },
-      {
-        "netclass": "eval-width-1.500",
         "pattern": "Net-\\(C26-Pad1\\)"
       },
       {
