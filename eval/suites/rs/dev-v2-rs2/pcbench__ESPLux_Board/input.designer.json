@@ -1,0 +1,52 @@
+{
+ "kicad_version": "9.0.8",
+ "errors": [
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000555c7707"
+   ],
+   "desc": [
+    "Footprint U2"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000555c7707"
+   ],
+   "desc": [
+    "Footprint U2"
+   ]
+  }
+ ],
+ "by_type": {
+  "malformed_courtyard": 2
+ },
+ "capped_types": [],
+ "owner": {
+  "00000000-0000-0000-0000-0000555c7707": "00000000-0000-0000-0000-0000555c7707"
+ },
+ "at": {
+  "00000000-0000-0000-0000-0000555c7707": [
+   [
+    123.5,
+    85.0,
+    270.0,
+    "F.Cu"
+   ]
+  ]
+ },
+ "reference_sha256": "cfa831f5e3de9187d489c04c59d01b5deb840d1fac309eb9e45aa977621bb34f",
+ "rules_files": {
+  ".kicad_pro": "5719901b56063b05f6fd0c1dde9e0ce4001c036f9220c30d02c47779f3062e50",
+  ".kicad_dru": "ae1964ea9b217cb7c7130377afc598ccec499ebe847df5d4ddb3fa426c8bff9c"
+ },
+ "zone_refill": {
+  "zones": 0,
+  "refilled": 0,
+  "pcbnew": null
+ }
+}

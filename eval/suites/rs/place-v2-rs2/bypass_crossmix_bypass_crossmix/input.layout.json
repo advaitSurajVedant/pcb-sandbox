@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "bypass_crossmix_bypass_crossmix",
+ "source": "runs/fixtures/bypass_crossmix_bypass_crossmix/raw.kicad_pcb",
+ "source_sha256": "a693f82c9bacf5b5700231273f52ff0a411864574ee9cbcea13d954ff37d989a",
+ "c_mm": 0.2,
+ "required": 122,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 1531.3339,
+  "side_by_side": 0.115819,
+  "side_by_side_mm": 177.3583,
+  "wasted_mm2": 28.032505,
+  "vias": 86,
+  "via_spots": 73,
+  "required": 122,
+  "area_per_join_mm2": 6.457226
+ }
+}

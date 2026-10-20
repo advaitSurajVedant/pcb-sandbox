@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+ "source": "runs/fixtures/P8000_WDC_Emulator_P8000_WDC_Emulator/raw.kicad_pcb",
+ "source_sha256": "3423191f528953305c2b281ea06fe7822749ac364f467066e72d842f449a1c30",
+ "c_mm": 0.254,
+ "required": 361,
+ "designer": {
+  "c_mm": 0.254,
+  "wire_mm": 9162.2468,
+  "side_by_side": 0.611433,
+  "side_by_side_mm": 5602.1028,
+  "wasted_mm2": 76.832326,
+  "vias": 27,
+  "via_spots": 25,
+  "required": 361,
+  "area_per_join_mm2": 14.456135
+ }
+}

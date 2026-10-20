@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__esp-leipa_esp-12",
+ "source": "runs/fixtures/esp-leipa_esp-12/raw.kicad_pcb",
+ "source_sha256": "b689e322fb1a221d7b3be055d8bcdf58e75baf13ca4c89b4b079b0c04d8c5a1c",
+ "c_mm": 0.1524,
+ "required": 23,
+ "designer": {
+  "c_mm": 0.1524,
+  "wire_mm": 415.8523,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 11.169577,
+  "vias": 18,
+  "via_spots": 15,
+  "required": 23,
+  "area_per_join_mm2": 5.510948
+ }
+}

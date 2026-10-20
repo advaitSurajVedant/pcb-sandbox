@@ -1,0 +1,350 @@
+{
+ "id": "TMC261-stepstick_TMC261-stepstick-v1.1",
+ "layers": 2,
+ "pads": 331,
+ "band": "large",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.2,
+   "own": 0.2,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_via_diameter": {
+   "value": 0.6,
+   "own": 0.4,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_through_hole_diameter": {
+   "value": 0.3,
+   "own": 0.3,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.3,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.2032,
+    "own": 0.2032,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.2032,
+    "own": 0.2032,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.3302,
+    "own": 0.3302,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.7366,
+    "own": 0.7366,
+    "reason": "designer's class"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.2032,
+   "classes": [
+    "Default"
+   ],
+   "nets": 87
+  }
+ ],
+ "parts": [],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {},
+ "designer_capped": [],
+ "wide": {
+  "rule": "narrowest designer piece of the joined net outside the rule set's necks, floor 0.01 mm; written when >= 1.5 x the e9 width and >= 0.3 mm",
+  "nets": [
+   {
+    "net": "GND",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "GND",
+    "designer_min_all": 0.5588,
+    "pieces": 169,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M1_A1",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M1_A1",
+    "designer_min_all": 0.5588,
+    "pieces": 15,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M1_B1",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M1_B1",
+    "designer_min_all": 0.5588,
+    "pieces": 16,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M1_B2",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M1_B2",
+    "designer_min_all": 0.5588,
+    "pieces": 14,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M2_A1",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M2_A1",
+    "designer_min_all": 0.5588,
+    "pieces": 15,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M2_B1",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M2_B1",
+    "designer_min_all": 0.5588,
+    "pieces": 16,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M2_B2",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M2_B2",
+    "designer_min_all": 0.5588,
+    "pieces": 14,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M3_A1",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M3_A1",
+    "designer_min_all": 0.5588,
+    "pieces": 15,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M3_B1",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M3_B1",
+    "designer_min_all": 0.5588,
+    "pieces": 16,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M3_B2",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M3_B2",
+    "designer_min_all": 0.5588,
+    "pieces": 14,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M4_A1",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M4_A1",
+    "designer_min_all": 0.5588,
+    "pieces": 15,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M4_B1",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M4_B1",
+    "designer_min_all": 0.5588,
+    "pieces": 16,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M4_B2",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M4_B2",
+    "designer_min_all": 0.5588,
+    "pieces": 14,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M5_A1",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M5_A1",
+    "designer_min_all": 0.5588,
+    "pieces": 15,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M5_B1",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M5_B1",
+    "designer_min_all": 0.5588,
+    "pieces": 16,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "M5_B2",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "M5_B2",
+    "designer_min_all": 0.5588,
+    "pieces": 14,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C1-Pad2)",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C1-Pad2)",
+    "designer_min_all": 0.5588,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C11-Pad2)",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C11-Pad2)",
+    "designer_min_all": 0.5588,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C12-Pad1)",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C12-Pad1)",
+    "designer_min_all": 0.5588,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C14-Pad2)",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C14-Pad2)",
+    "designer_min_all": 0.5588,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C15-Pad1)",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C15-Pad1)",
+    "designer_min_all": 0.5588,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C3-Pad1)",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C3-Pad1)",
+    "designer_min_all": 0.5588,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C5-Pad2)",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C5-Pad2)",
+    "designer_min_all": 0.5588,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C6-Pad1)",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C6-Pad1)",
+    "designer_min_all": 0.5588,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C8-Pad2)",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C8-Pad2)",
+    "designer_min_all": 0.5588,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C9-Pad1)",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C9-Pad1)",
+    "designer_min_all": 0.5588,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "VPP",
+    "width": 0.55,
+    "class_width": 0.2032,
+    "designer_net": "VPP",
+    "designer_min_all": 0.5588,
+    "pieces": 79,
+    "pieces_in_necks": 0
+   }
+  ],
+  "skipped": [],
+  "frame": {
+   "offset_mm": 0.0004,
+   "necked_parts": 0,
+   "courtyards": 0
+  }
+ }
+}

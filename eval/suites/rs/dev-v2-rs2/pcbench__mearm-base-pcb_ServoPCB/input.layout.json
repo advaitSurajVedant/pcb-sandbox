@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__mearm-base-pcb_ServoPCB",
+ "source": "runs/fixtures/mearm-base-pcb_ServoPCB/raw.kicad_pcb",
+ "source_sha256": "af6f3071e511e87f0c0b937e2876de18fa7645d439c57f524eb9f71ea851607d",
+ "c_mm": 0.2,
+ "required": 14,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 319.0662,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 0.0,
+  "vias": 2,
+  "via_spots": 2,
+  "required": 14,
+  "area_per_join_mm2": 21.333446
+ }
+}

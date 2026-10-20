@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+ "source": "runs/fixtures/kitspace_BalthazarKeyboard3-keycaps/raw.kicad_pcb",
+ "source_sha256": "09d25a8c35cb996b396f26d22df42a0e3ed2f0a4dfc6d44e64d04cd01d6d3ecc",
+ "c_mm": 0.2,
+ "required": 319,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 7296.7552,
+  "side_by_side": 0.016619,
+  "side_by_side_mm": 121.2615,
+  "wasted_mm2": 223.109941,
+  "vias": 723,
+  "via_spots": 719,
+  "required": 319,
+  "area_per_join_mm2": 16.008686
+ }
+}

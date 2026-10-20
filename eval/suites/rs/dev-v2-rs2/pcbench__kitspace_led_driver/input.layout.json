@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__kitspace_led_driver",
+ "source": "runs/fixtures/kitspace_led_driver/raw.kicad_pcb",
+ "source_sha256": "87cdd33fcbdc7d027a4d5352ce4f9ce9766f94247e2eedbe32f0c53c11c9d931",
+ "c_mm": 0.2,
+ "required": 52,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 501.8181,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 5.39044,
+  "vias": 6,
+  "via_spots": 6,
+  "required": 52,
+  "area_per_join_mm2": 10.282576
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "id": "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+ "layers": 2,
+ "pads": 110,
+ "band": "small",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.254,
+   "own": 0.254,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_via_diameter": {
+   "value": 0.6,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_through_hole_diameter": {
+   "value": 0.3,
+   "own": 0.3,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.3,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.254,
+    "own": 0.254,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.253,
+    "own": 0.253,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.3,
+    "own": 0.3,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.6,
+    "own": 0.5,
+    "reason": "raised to max(min via pad, drill + 2 x ring)"
+   }
+  }
+ ],
+ "class_width_rules": [],
+ "parts": [],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {
+  "courtyards_overlap": 8
+ },
+ "designer_capped": []
+}

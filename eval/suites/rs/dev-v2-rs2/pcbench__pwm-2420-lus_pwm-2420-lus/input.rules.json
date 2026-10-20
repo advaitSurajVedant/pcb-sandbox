@@ -1,0 +1,181 @@
+{
+ "id": "pcbench__pwm-2420-lus_pwm-2420-lus",
+ "layers": 2,
+ "pads": 407,
+ "band": "large",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_via_diameter": {
+   "value": 0.7,
+   "own": 0.7,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_through_hole_diameter": {
+   "value": 0.4,
+   "own": 0.4,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.3,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.25,
+    "own": 0.25,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.2,
+    "own": 0.2,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   }
+  },
+  {
+   "name": "Power",
+   "track_width": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.2,
+    "own": 0.2,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.4,
+   "classes": [
+    "Power"
+   ],
+   "nets": 3
+  }
+ ],
+ "parts": [
+  {
+   "ref": "U1",
+   "uuid": "00000000-0000-0000-0000-00005c50c255",
+   "courtyard": true,
+   "min_pad_gap": 0.2,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.25,
+   "neck_reason": "neck: class width does not fit between the pads"
+  }
+ ],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {
+  "courtyards_overlap": 3,
+  "solder_mask_bridge": 44
+ },
+ "designer_capped": [],
+ "wide": {
+  "rule": "narrowest designer piece of the joined net outside the rule set's necks, floor 0.01 mm; written when >= 1.5 x the e9 width and >= 0.3 mm",
+  "nets": [
+   {
+    "net": "/Power Supply/BAT_INPUT",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "/Power Supply/BAT_INPUT",
+    "designer_min_all": 0.5,
+    "pieces": 13,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C10-Pad1)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(C10-Pad1)",
+    "designer_min_all": 0.5,
+    "pieces": 17,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C14-Pad1)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(C14-Pad1)",
+    "designer_min_all": 0.5,
+    "pieces": 4,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(R16-Pad1)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(R16-Pad1)",
+    "designer_min_all": 0.5,
+    "pieces": 4,
+    "pieces_in_necks": 0
+   }
+  ],
+  "skipped": [],
+  "frame": {
+   "offset_mm": 0.0004,
+   "necked_parts": 1,
+   "courtyards": 1
+  }
+ }
+}

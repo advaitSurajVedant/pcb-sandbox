@@ -1,0 +1,244 @@
+{
+ "id": "NavigationThing_NavigationThing",
+ "layers": 2,
+ "pads": 132,
+ "band": "medium",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.2,
+   "own": 0.2,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_via_diameter": {
+   "value": 0.6,
+   "own": 0.4,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_through_hole_diameter": {
+   "value": 0.3,
+   "own": 0.3,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.3,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.3,
+    "own": 0.3,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.2,
+    "own": 0.2,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.66,
+    "own": 0.6,
+    "reason": "raised to max(min via pad, drill + 2 x ring)"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.3,
+   "classes": [
+    "Default"
+   ],
+   "nets": 27
+  }
+ ],
+ "parts": [],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {
+  "courtyards_overlap": 1
+ },
+ "designer_capped": [],
+ "wide": {
+  "rule": "narrowest designer piece of the joined net outside the rule set's necks, floor 0.01 mm; written when >= 1.5 x the e9 width and >= 0.3 mm",
+  "nets": [
+   {
+    "net": "+5V",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "+5V",
+    "designer_min_all": 1.0,
+    "pieces": 99,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "GND",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "GND",
+    "designer_min_all": 1.0,
+    "pieces": 31,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "LED_DATA",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "LED_DATA",
+    "designer_min_all": 1.0,
+    "pieces": 5,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(D1-Pad2)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(D1-Pad2)",
+    "designer_min_all": 1.0,
+    "pieces": 1,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(LED1-Pad2)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(LED1-Pad2)",
+    "designer_min_all": 1.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(LED10-Pad2)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(LED10-Pad2)",
+    "designer_min_all": 1.0,
+    "pieces": 3,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(LED10-Pad4)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(LED10-Pad4)",
+    "designer_min_all": 1.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(LED11-Pad2)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(LED11-Pad2)",
+    "designer_min_all": 1.0,
+    "pieces": 5,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(LED2-Pad2)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(LED2-Pad2)",
+    "designer_min_all": 1.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(LED3-Pad2)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(LED3-Pad2)",
+    "designer_min_all": 1.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(LED4-Pad2)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(LED4-Pad2)",
+    "designer_min_all": 1.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(LED5-Pad2)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(LED5-Pad2)",
+    "designer_min_all": 1.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(LED6-Pad2)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(LED6-Pad2)",
+    "designer_min_all": 1.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(LED7-Pad2)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(LED7-Pad2)",
+    "designer_min_all": 1.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(LED8-Pad2)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(LED8-Pad2)",
+    "designer_min_all": 1.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   }
+  ],
+  "skipped": [],
+  "frame": {
+   "offset_mm": 0.0005,
+   "necked_parts": 0,
+   "courtyards": 0
+  }
+ }
+}

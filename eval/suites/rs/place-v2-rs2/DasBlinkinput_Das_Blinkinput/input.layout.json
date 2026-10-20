@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "DasBlinkinput_Das_Blinkinput",
+ "source": "runs/fixtures/DasBlinkinput_Das_Blinkinput/raw.kicad_pcb",
+ "source_sha256": "9f238a1fdb29c295bdfd8834d496e510f44c321054f168999aa2e6919439d0cb",
+ "c_mm": 0.254,
+ "required": 72,
+ "designer": {
+  "c_mm": 0.254,
+  "wire_mm": 465.9766,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 8.266883,
+  "vias": 38,
+  "via_spots": 34,
+  "required": 72,
+  "area_per_join_mm2": 3.746319
+ }
+}

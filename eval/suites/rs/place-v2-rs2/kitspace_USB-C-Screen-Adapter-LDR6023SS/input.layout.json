@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "kitspace_USB-C-Screen-Adapter-LDR6023SS",
+ "source": "runs/fixtures/kitspace_USB-C-Screen-Adapter-LDR6023SS/raw.kicad_pcb",
+ "source_sha256": "3a584554acef7b48467ba46823d629877477a39f9df04b1ef68d1fb5ad1a94fc",
+ "c_mm": 0.157,
+ "required": 136,
+ "designer": {
+  "c_mm": 0.157,
+  "wire_mm": 640.339,
+  "side_by_side": 0.071541,
+  "side_by_side_mm": 45.8102,
+  "wasted_mm2": 16.574952,
+  "vias": 154,
+  "via_spots": 56,
+  "required": 136,
+  "area_per_join_mm2": 1.835662
+ }
+}

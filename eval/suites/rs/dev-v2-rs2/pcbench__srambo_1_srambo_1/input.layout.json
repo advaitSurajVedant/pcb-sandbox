@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__srambo_1_srambo_1",
+ "source": "runs/fixtures/srambo_1_srambo_1/raw.kicad_pcb",
+ "source_sha256": "77b5db044a38de1bd76e17a7aec15eeb8853b039ec2e066fde4cafd97d33a2c8",
+ "c_mm": 0.19,
+ "required": 132,
+ "designer": {
+  "c_mm": 0.19,
+  "wire_mm": 3481.1571,
+  "side_by_side": 0.015959,
+  "side_by_side_mm": 55.5549,
+  "wasted_mm2": 398.44614,
+  "vias": 39,
+  "via_spots": 32,
+  "required": 132,
+  "area_per_join_mm2": 12.468257
+ }
+}

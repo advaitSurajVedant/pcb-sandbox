@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+ "source": "runs/fixtures/hm-mod-rpi-rtc_hm-mod-rpi-rtc/raw.kicad_pcb",
+ "source_sha256": "f414a2bcb77bc03627f403c766c1098e5e3c7f9d4dc268d2e9d847490c20b8ee",
+ "c_mm": 0.2,
+ "required": 47,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 270.6517,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 4.827201,
+  "vias": 12,
+  "via_spots": 11,
+  "required": 47,
+  "area_per_join_mm2": 2.699833
+ }
+}

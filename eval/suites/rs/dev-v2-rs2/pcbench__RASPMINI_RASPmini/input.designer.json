@@ -1,0 +1,434 @@
+{
+ "kicad_version": "9.0.8",
+ "errors": [
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057ede0a5",
+    "00000000-0000-0000-0000-000057ede0b7"
+   ],
+   "desc": [
+    "Footprint P5",
+    "Footprint P6"
+   ]
+  },
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057ee3f1d",
+    "00000000-0000-0000-0000-000057ee3f2e"
+   ],
+   "desc": [
+    "Footprint D1",
+    "Footprint D2"
+   ]
+  },
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057ee3f2e",
+    "00000000-0000-0000-0000-000057ee3f3f"
+   ],
+   "desc": [
+    "Footprint D2",
+    "Footprint D3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000057fc618a"
+   ],
+   "desc": [
+    "Footprint P3"
+   ]
+  }
+ ],
+ "by_type": {
+  "courtyards_overlap": 3,
+  "malformed_courtyard": 32
+ },
+ "capped_types": [],
+ "owner": {
+  "00000000-0000-0000-0000-000057ede0a5": "00000000-0000-0000-0000-000057ede0a5",
+  "00000000-0000-0000-0000-000057ede0b7": "00000000-0000-0000-0000-000057ede0b7",
+  "00000000-0000-0000-0000-000057ee3f1d": "00000000-0000-0000-0000-000057ee3f1d",
+  "00000000-0000-0000-0000-000057ee3f2e": "00000000-0000-0000-0000-000057ee3f2e",
+  "00000000-0000-0000-0000-000057ee3f3f": "00000000-0000-0000-0000-000057ee3f3f",
+  "00000000-0000-0000-0000-000057fc618a": "00000000-0000-0000-0000-000057fc618a"
+ },
+ "at": {
+  "00000000-0000-0000-0000-000057ede0a5": [
+   [
+    114.3,
+    52.705,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-000057ede0b7": [
+   [
+    114.3,
+    55.88,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-000057ee3f1d": [
+   [
+    139.065,
+    86.995,
+    270.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-000057ee3f2e": [
+   [
+    143.51,
+    86.995,
+    270.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-000057ee3f3f": [
+   [
+    147.955,
+    86.995,
+    270.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-000057fc618a": [
+   [
+    114.3,
+    60.96,
+    0.0,
+    "F.Cu"
+   ]
+  ]
+ },
+ "reference_sha256": "7e6133a0cee2438de7fb397feac6e0d35c23ef876c09c04b332ee5507b376d0a",
+ "rules_files": {
+  ".kicad_pro": "d643d6cc3d81cb21e0a31da91803779dab4ecc18158cd295eccb4beae2fd7b66",
+  ".kicad_dru": "085cc5728cc363f402edc4d04def73f7584960fd226f9a70b61ff2ade4abd49d"
+ },
+ "zone_refill": {
+  "zones": 0,
+  "refilled": 0,
+  "pcbnew": null
+ }
+}

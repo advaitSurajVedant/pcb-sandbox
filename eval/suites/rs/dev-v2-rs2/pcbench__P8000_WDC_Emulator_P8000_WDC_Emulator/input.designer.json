@@ -1,0 +1,4980 @@
+{
+ "kicad_version": "9.0.8",
+ "errors": [
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "00a8c5f1-6417-4996-9b65-86002615d8eb"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_14"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "04f2432d-cdec-42cc-b775-c36cad5a5abb"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_113"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "068a4c5b-8bdc-4e63-b6db-449694ff6a87"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_21"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "070185e1-40d7-4bae-8a70-e3162f47e8a6"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_61"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "099880b1-74c7-4c95-adf4-409c63e27f7a"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_154"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "09f1c0b2-6336-48e8-8637-cd5af2560afd"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_107"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "0b82a48e-3e74-4b05-845c-547785762f3d"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_38"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "0bbb42b7-f602-4776-bf95-5eb94225c64f"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_75"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "0e3fd3ef-38ae-470c-9709-8b4e01745cd8"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_158"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "0e443acf-8e75-4189-8f78-83c0323be977"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_109"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "0e902e5e-61b1-42c7-904c-22a6b0559fbe"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_54"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "0ff2e595-3fe1-46a5-8e29-f5ff092c01f2"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_146"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "121a8034-6b18-4b80-ac9a-0954038a8bc3"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_153"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "126abe73-e13a-444c-8e6b-882bc76d0da4"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_41"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "13d41042-50fa-447c-b731-4308feb41179"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_106"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "13f5cf31-0a50-4969-81c1-ecb3603cef41"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_9"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "16450dbf-57e0-4ab7-acb1-13380bbbc760"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_131"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "180b3522-24a8-4a1d-9cc1-8e0ab4133b33"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_53"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "1d67e0d5-262d-4ba0-846b-a6a1ac75d764"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_112"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "1d86e0e0-417a-4d2b-9dae-fef0e3ad1381"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_156"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "1e2d32d7-f322-4488-b1bb-f73a0edea192"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_81"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "21fd2bb2-547f-4eca-b21b-0e09e4f01c23"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_34"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "26bebab2-9f9a-4c7f-b07c-3bfadb1ccff7"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_134"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "27c4507a-e7db-4a6e-b4b9-8cf0c77800ee"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_102"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "281ac9ec-89ea-4100-bfd7-03e9625f45e9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_97"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "2828ccc5-75a1-445e-8dc7-3a2da7e9029a"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_84"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "2ae70031-9ee9-423d-909b-f7f6ff5cfcc0"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_57"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "2c5652e8-ce5a-4022-afb9-3481c62615c1"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_59"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "302e599e-ff14-4add-8c28-c7c7f0d0b19f"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_159"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "321a1a79-dec3-4573-aa19-fb94cd427158"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_94"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "33e05b25-841a-42fc-ade1-980922fc0c93"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_124"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "33fb8154-7a6e-417d-841f-bdf27e352f6e"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_87"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "3827a1b4-73fb-47f4-9d3f-58f52313df3a"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_74"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "39e8e9a6-dfb0-49c6-a971-7dab9373b175"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "3a6f6bbf-2dba-47b4-9efd-5b6e289bb644"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_2"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "3ad9bb8a-2b13-4db7-91d1-af4a23d3171b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_50"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "3ae3df75-b40b-456d-9ea7-49e0b5623cf9"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_128"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "3b42b2f7-5a97-4469-b85e-04b3df7fca56"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_67"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "3db7cbc4-fdee-46da-ba3c-d9bd384a66a6"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_101"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "415f7d98-34f4-4548-a0ab-ade0010d4748"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_35"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "41c2e660-0cbb-4619-a5df-cc938dac08d8"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_45"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "4238a9d3-90d6-4305-a987-fa5e3905c6a7"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_121"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "423a5fc9-4c21-43bc-ab45-fbf824b3e71b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_138"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "42a2130c-3df6-45c2-93a3-e3370832ccc2"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_151"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "432b0119-adcf-4e98-aa1d-a2573a8ffe98"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_160"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "43a5951b-1596-482d-b4a7-530e2d33aa45"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_18"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "467a0e79-0396-406f-bd8a-42b611424b09"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_72"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "49232788-b92d-4e46-ad30-2a3bfbab74b9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_58"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "4928f489-659f-4819-9fff-6377d47a4483"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_68"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "4a06e373-8245-4809-9f86-b9eead4658d9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_95"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "4e94b3fa-b364-4b43-a561-e9f8030fdc01"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_92"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "4eabf37e-67a2-4b16-bbfe-d6b0e18a0d4a"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_79"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "508b8eff-675c-4f4f-856c-2d56a33ea115"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_77"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "5095909c-f38d-4eb4-9536-b9bcac7f4b82"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_20"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "5145a3ed-7c6b-45ee-a0e1-9a15b11317fd"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_88"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "54e8521a-a920-4cf1-b48c-ce08429d3d8c"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_26"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "58bf6b0e-5506-4a76-8338-a2b5341cb31b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_136"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "5baab1c5-638a-4cca-aa69-4630b9d000a8"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_111"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "5d9ac537-6647-4de0-843a-dfaa5725dea0"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_49"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "5e217ec9-6547-4ee5-b2c1-15475dd0a1ce"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_86"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "5ed472a1-8f2a-42ef-a315-e75a5b5f9575"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_55"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "5fd77eda-087b-4d8f-8786-2d1932c6d5ee"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_52"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6318d099-acf4-461f-8649-715c41d1df9b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_93"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "63f0db1e-9625-4a12-9320-a0b9d7e041ca"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_150"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "645c6274-bfbe-4cb0-9b4f-35c8bcc24a5b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_15"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "64d4d270-1160-4074-8637-1ff18eb6cf90"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_126"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "64ed911b-89b6-4efd-b4df-f17d01c35ad2"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_37"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "65282d48-42a9-474f-82fb-805000e707d9"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_117"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "654e1597-1d6c-4b83-9f6f-782e76026bf0"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_120"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "67da5812-f4cf-415d-b3c3-af2c7a3cdb81"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_63"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "68faa5b1-43a6-4a3b-8f4a-8d6aad604a7f"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_17"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6aaade17-fce4-400a-ab3d-6103e12091ff"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_98"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6bc7f791-4359-4abb-852c-fa6b57ea495c"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_145"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6c57ab92-8b3e-47bd-aa25-fdbf01d15739"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_28"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6cce2c78-80a3-40ca-b00c-de90bdee4023"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_42"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6cde043a-7efb-471a-8636-acc7de28a172"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_162"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6e7ec7ee-abdd-4b89-ab55-88a2976cf023"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_66"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6ecb52ff-cbe3-4811-847f-d81c35b193dc"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_25"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6efe0128-8229-46fc-b14a-33d2307ef513"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_140"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6f794d5d-16ac-468f-b740-f6cfc7677baf"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "70934f11-78fb-4370-879f-a8b03c86d5a2"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_43"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "70ee16e4-2755-4d56-9b11-76aedb45ce35"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_96"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "71a845d2-dabb-49d2-8acc-4eb7715ffc96"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_69"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "732c998f-9730-4235-bcce-779eeb320248"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_70"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "737aaa71-3c23-48e5-bc6f-aa8a6b2cc174"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_118"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "767ce575-1ae4-4ccc-9c6e-ef975d821e67"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_148"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "78c448a5-790d-4f57-b5ce-9b853b0468d2"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_104"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "79f0841a-ae12-4d52-a103-9de79fefbae6"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_19"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "7a645489-92a8-4da1-8994-33bd1b935cc9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_73"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "7b5ac07e-388a-463a-b092-c974e2629a23"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_12"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "7e6d1403-1405-4c6a-9fd5-1ae09af30b0c"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_33"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "8295b809-cdcd-4be6-bf93-99c3f5d9750a"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_123"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "86374d64-aff3-4014-8c37-bc43626677e9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_48"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "875e63ca-7e21-4017-9b90-3dfb6521c318"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_119"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "87c8d3d3-79d4-47d9-8472-234991c76920"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_155"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "88c4556c-1b29-4ebe-b119-40919d2d5ac5"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_157"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "899a8fa0-1d2b-4f7b-9b8a-7b5b8812b8f8"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_10"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "8b1eeab3-b357-4fed-ae4e-ae2175f34c5d"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_71"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "8ff79880-2637-42ef-8311-0c82004f5600"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_6"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "9096e078-d24e-4523-bc00-c4fbb6a48ddb"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_46"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "929695a3-bb2c-45e1-96b2-e9eae7d17342"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_133"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "9324e7a6-d0bb-4e94-bac8-41e2aa60eb0a"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_44"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "939a4ab1-9170-4932-8050-36dee2339d50"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_90"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "942d07b0-1830-4323-abcf-1d388fe58b4f"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_8"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "96044759-add8-4ffa-9423-d4c0c8ff3afb"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_82"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "962298e4-73f9-454a-8977-69cab839cf06"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_23"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "9ae57f48-cb8e-4615-8d27-31eb3236f501"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_30"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "9de7e95f-e18b-401d-9f51-dc377282dc66"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_103"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "9eb5902f-502c-430a-8121-7750fa5fb83d"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_39"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "a1954e57-62dd-4247-b7a2-6c6fa2da6a55"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_129"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "a2553652-7e23-4f8c-af48-4ed7613dfd98"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_114"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "a3437d16-209c-4d51-a348-aad936c628e7"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_135"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "a352b753-c3d9-482c-8163-e143abbab006"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_64"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "a3be4dc3-e9c9-43b5-a11d-d06b1ee49a02"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_22"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "a68099ba-8fa4-4126-9342-56f7dcc1c7f1"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_80"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "a843b1ee-291d-49c7-a6a3-6dbd4d9775bb"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_116"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "a8e03136-fda2-459e-9e20-3e307435ce1b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_147"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "a91ab487-d331-4370-8410-ccc848b6073b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_163"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "acd16baa-631c-420e-8a58-ff22fa404c74"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_141"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "b0ec4a3b-ec42-4be8-9bcd-b0c1cc6a4caf"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_36"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "b20cd519-3cbf-4b3d-a11d-c53a9dc739a9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_100"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "b65d0cc3-e19e-4253-87f1-6f7c38ada289"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_105"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "b781fee6-26f0-4fb4-b1ef-87b75685adb0"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_152"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "b87848c3-bcd3-468d-ae02-9512944808b2"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_132"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "b8f8fc6c-bafc-4d68-8980-5b5c2c179f33"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_149"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "b901cb9c-7aee-42be-af7c-7c4df45507ef"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_85"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "b96c0fe7-ba60-477c-85b1-fc694c6ff57d"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_78"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "bb99bfce-1c7e-4e04-9688-f7e02e115d67"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_4"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "bde90c36-e2e3-46ef-8fb1-636e7583a5c7"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_76"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "c39c499c-eb02-4a36-9589-757ce66ff42b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_27"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "c46da006-1f37-44bb-9278-100f1b3dc743"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_127"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "c5d43d84-7670-440e-940d-b1c7c9b88f65"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "c685269f-3828-48a2-b67c-ea25deaed136"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_24"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "c87818e6-4197-4f5a-998d-22d7ef5e3a69"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_161"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "cbf488d9-9c58-477e-8e93-55e9e088c21f"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_47"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "cc3501bb-172e-4989-8eed-5fa89eee0478"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_31"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "cee38b1e-4d85-4e08-91f7-c9bca46ecc53"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_62"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "d01818da-4865-440e-9528-9de4caef483e"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_125"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "d0752832-93eb-4478-87fd-dd85a2fcd9c9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "d3a5584d-cfb7-4b2d-8031-4db1ca2c74f5"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_130"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "d6ccccb7-68a0-4c9b-b00d-06299e443887"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_40"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "d720b32e-a5a2-4c5a-9658-ec47207a93fd"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_110"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "d7aa3f42-c15d-4ee3-a95e-dc4c3abb457a"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_122"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "d88e24da-bb7f-4670-87c9-26a8536b02b5"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_13"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "dbdda5d9-e943-4582-ac98-09c089a26fa1"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_60"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e03406c6-37b9-4032-b95e-60b4038a0300"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_99"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e1809331-cd6a-4c10-ad1f-6b113425f529"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_65"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e2318c93-6d1f-443c-9e7b-f76014e8589e"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_32"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e52d7f34-2ba4-4df9-b0d1-097e34ffeafd"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_139"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e67d9b5f-4490-49a5-b35d-b22471ba37ea"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_137"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e722a8be-dcca-405a-bfbf-17bd443bf4e3"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_83"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e7c1e374-ea5f-4f49-820f-cd3492585db9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_91"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e8b45cfc-d8e2-4ff2-8eae-1e4f982446af"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_142"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e9385d90-46c7-4228-b1de-5d83d5aaf973"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_143"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "ebd29c7b-11a9-474a-8ba2-c1244a35d520"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_56"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "ed07c208-b76d-4a10-8779-0fb3f51d710b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_108"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "efd02599-5467-4857-b1b6-97277b081f2d"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_11"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "f52d7b17-0ea7-4bfc-92ed-0f08ec003a86"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_51"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "f7535a67-ead7-4d70-aaa1-0003f378181d"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_144"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "fa08d131-aa09-402f-ac86-1c098ef44d1a"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_89"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "fa473940-d429-4025-9dbc-c5ec1a0c89c0"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_29"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "fc002a4e-dac5-4c7d-b153-2e94e470c36f"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_16"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "fe34d48c-9bac-4c25-ae4d-3bbbe00a3380"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_115"
+   ]
+  },
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-00004fe326a1",
+    "00000000-0000-0000-0000-0000570c03e7"
+   ],
+   "desc": [
+    "Footprint 4C1",
+    "Footprint D5"
+   ]
+  },
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-00004fe326a3",
+    "00000000-0000-0000-0000-0000570c0411"
+   ],
+   "desc": [
+    "Footprint 5C1",
+    "Footprint D7"
+   ]
+  },
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000517aa412",
+    "00000000-0000-0000-0000-00005678850a"
+   ],
+   "desc": [
+    "Footprint 6C1",
+    "Footprint D4"
+   ]
+  },
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000570c03a5",
+    "00000000-0000-0000-0000-0000570c03b7"
+   ],
+   "desc": [
+    "Footprint 1C4",
+    "Footprint 3C4"
+   ]
+  },
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000570c03b1",
+    "00000000-0000-0000-0000-0000570c03b7"
+   ],
+   "desc": [
+    "Footprint 2C4",
+    "Footprint 3C4"
+   ]
+  },
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000570c03b1",
+    "00000000-0000-0000-0000-0000570c03bd"
+   ],
+   "desc": [
+    "Footprint 2C4",
+    "Footprint 4C4"
+   ]
+  },
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000570c03c3",
+    "00000000-0000-0000-0000-0000570c03f9"
+   ],
+   "desc": [
+    "Footprint 7C1",
+    "Footprint D6"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "00a8c5f1-6417-4996-9b65-86002615d8eb"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_14"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "04f2432d-cdec-42cc-b775-c36cad5a5abb"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_113"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "068a4c5b-8bdc-4e63-b6db-449694ff6a87"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_21"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "070185e1-40d7-4bae-8a70-e3162f47e8a6"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_61"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "099880b1-74c7-4c95-adf4-409c63e27f7a"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_154"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "09f1c0b2-6336-48e8-8637-cd5af2560afd"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_107"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "0b82a48e-3e74-4b05-845c-547785762f3d"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_38"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "0bbb42b7-f602-4776-bf95-5eb94225c64f"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_75"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "0e3fd3ef-38ae-470c-9709-8b4e01745cd8"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_158"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "0e443acf-8e75-4189-8f78-83c0323be977"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_109"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "0e902e5e-61b1-42c7-904c-22a6b0559fbe"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_54"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "0ff2e595-3fe1-46a5-8e29-f5ff092c01f2"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_146"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "121a8034-6b18-4b80-ac9a-0954038a8bc3"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_153"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "126abe73-e13a-444c-8e6b-882bc76d0da4"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_41"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "13d41042-50fa-447c-b731-4308feb41179"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_106"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "13f5cf31-0a50-4969-81c1-ecb3603cef41"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_9"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "16450dbf-57e0-4ab7-acb1-13380bbbc760"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_131"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "180b3522-24a8-4a1d-9cc1-8e0ab4133b33"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_53"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "1d67e0d5-262d-4ba0-846b-a6a1ac75d764"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_112"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "1d86e0e0-417a-4d2b-9dae-fef0e3ad1381"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_156"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "1e2d32d7-f322-4488-b1bb-f73a0edea192"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_81"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "21fd2bb2-547f-4eca-b21b-0e09e4f01c23"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_34"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "26bebab2-9f9a-4c7f-b07c-3bfadb1ccff7"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_134"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "27c4507a-e7db-4a6e-b4b9-8cf0c77800ee"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_102"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "281ac9ec-89ea-4100-bfd7-03e9625f45e9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_97"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "2828ccc5-75a1-445e-8dc7-3a2da7e9029a"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_84"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "2ae70031-9ee9-423d-909b-f7f6ff5cfcc0"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_57"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "2c5652e8-ce5a-4022-afb9-3481c62615c1"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_59"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "302e599e-ff14-4add-8c28-c7c7f0d0b19f"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_159"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "321a1a79-dec3-4573-aa19-fb94cd427158"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_94"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "33e05b25-841a-42fc-ade1-980922fc0c93"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_124"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "33fb8154-7a6e-417d-841f-bdf27e352f6e"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_87"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "3827a1b4-73fb-47f4-9d3f-58f52313df3a"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_74"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "39e8e9a6-dfb0-49c6-a971-7dab9373b175"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_3"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "3a6f6bbf-2dba-47b4-9efd-5b6e289bb644"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_2"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "3ad9bb8a-2b13-4db7-91d1-af4a23d3171b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_50"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "3ae3df75-b40b-456d-9ea7-49e0b5623cf9"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_128"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "3b42b2f7-5a97-4469-b85e-04b3df7fca56"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_67"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "3db7cbc4-fdee-46da-ba3c-d9bd384a66a6"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_101"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "415f7d98-34f4-4548-a0ab-ade0010d4748"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_35"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "41c2e660-0cbb-4619-a5df-cc938dac08d8"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_45"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "4238a9d3-90d6-4305-a987-fa5e3905c6a7"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_121"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "423a5fc9-4c21-43bc-ab45-fbf824b3e71b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_138"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "42a2130c-3df6-45c2-93a3-e3370832ccc2"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_151"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "432b0119-adcf-4e98-aa1d-a2573a8ffe98"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_160"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "43a5951b-1596-482d-b4a7-530e2d33aa45"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_18"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "467a0e79-0396-406f-bd8a-42b611424b09"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_72"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "49232788-b92d-4e46-ad30-2a3bfbab74b9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_58"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "4928f489-659f-4819-9fff-6377d47a4483"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_68"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "4a06e373-8245-4809-9f86-b9eead4658d9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_95"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "4e94b3fa-b364-4b43-a561-e9f8030fdc01"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_92"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "4eabf37e-67a2-4b16-bbfe-d6b0e18a0d4a"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_79"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "508b8eff-675c-4f4f-856c-2d56a33ea115"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_77"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "5095909c-f38d-4eb4-9536-b9bcac7f4b82"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_20"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "5145a3ed-7c6b-45ee-a0e1-9a15b11317fd"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_88"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "54e8521a-a920-4cf1-b48c-ce08429d3d8c"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_26"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "58bf6b0e-5506-4a76-8338-a2b5341cb31b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_136"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "5baab1c5-638a-4cca-aa69-4630b9d000a8"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_111"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "5d9ac537-6647-4de0-843a-dfaa5725dea0"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_49"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "5e217ec9-6547-4ee5-b2c1-15475dd0a1ce"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_86"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "5ed472a1-8f2a-42ef-a315-e75a5b5f9575"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_55"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "5fd77eda-087b-4d8f-8786-2d1932c6d5ee"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_52"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "6318d099-acf4-461f-8649-715c41d1df9b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_93"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "63f0db1e-9625-4a12-9320-a0b9d7e041ca"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_150"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "645c6274-bfbe-4cb0-9b4f-35c8bcc24a5b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_15"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "64d4d270-1160-4074-8637-1ff18eb6cf90"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_126"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "64ed911b-89b6-4efd-b4df-f17d01c35ad2"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_37"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "65282d48-42a9-474f-82fb-805000e707d9"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_117"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "654e1597-1d6c-4b83-9f6f-782e76026bf0"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_120"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "67da5812-f4cf-415d-b3c3-af2c7a3cdb81"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_63"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "68faa5b1-43a6-4a3b-8f4a-8d6aad604a7f"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_17"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "6aaade17-fce4-400a-ab3d-6103e12091ff"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_98"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "6bc7f791-4359-4abb-852c-fa6b57ea495c"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_145"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "6c57ab92-8b3e-47bd-aa25-fdbf01d15739"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_28"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "6cce2c78-80a3-40ca-b00c-de90bdee4023"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_42"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "6cde043a-7efb-471a-8636-acc7de28a172"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_162"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "6e7ec7ee-abdd-4b89-ab55-88a2976cf023"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_66"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "6ecb52ff-cbe3-4811-847f-d81c35b193dc"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_25"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "6efe0128-8229-46fc-b14a-33d2307ef513"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_140"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "6f794d5d-16ac-468f-b740-f6cfc7677baf"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_7"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "70934f11-78fb-4370-879f-a8b03c86d5a2"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_43"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "70ee16e4-2755-4d56-9b11-76aedb45ce35"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_96"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "71a845d2-dabb-49d2-8acc-4eb7715ffc96"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_69"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "732c998f-9730-4235-bcce-779eeb320248"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_70"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "737aaa71-3c23-48e5-bc6f-aa8a6b2cc174"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_118"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "767ce575-1ae4-4ccc-9c6e-ef975d821e67"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_148"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "78c448a5-790d-4f57-b5ce-9b853b0468d2"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_104"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "79f0841a-ae12-4d52-a103-9de79fefbae6"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_19"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "7a645489-92a8-4da1-8994-33bd1b935cc9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_73"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "7b5ac07e-388a-463a-b092-c974e2629a23"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_12"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "7e6d1403-1405-4c6a-9fd5-1ae09af30b0c"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_33"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "8295b809-cdcd-4be6-bf93-99c3f5d9750a"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_123"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "86374d64-aff3-4014-8c37-bc43626677e9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_48"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "875e63ca-7e21-4017-9b90-3dfb6521c318"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_119"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "87c8d3d3-79d4-47d9-8472-234991c76920"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_155"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "88c4556c-1b29-4ebe-b119-40919d2d5ac5"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_157"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "899a8fa0-1d2b-4f7b-9b8a-7b5b8812b8f8"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_10"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "8b1eeab3-b357-4fed-ae4e-ae2175f34c5d"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_71"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "8ff79880-2637-42ef-8311-0c82004f5600"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_6"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "9096e078-d24e-4523-bc00-c4fbb6a48ddb"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_46"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "929695a3-bb2c-45e1-96b2-e9eae7d17342"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_133"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "9324e7a6-d0bb-4e94-bac8-41e2aa60eb0a"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_44"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "939a4ab1-9170-4932-8050-36dee2339d50"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_90"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "942d07b0-1830-4323-abcf-1d388fe58b4f"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_8"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "96044759-add8-4ffa-9423-d4c0c8ff3afb"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_82"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "962298e4-73f9-454a-8977-69cab839cf06"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_23"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "9ae57f48-cb8e-4615-8d27-31eb3236f501"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_30"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "9de7e95f-e18b-401d-9f51-dc377282dc66"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_103"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "9eb5902f-502c-430a-8121-7750fa5fb83d"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_39"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "a1954e57-62dd-4247-b7a2-6c6fa2da6a55"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_129"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "a2553652-7e23-4f8c-af48-4ed7613dfd98"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_114"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "a3437d16-209c-4d51-a348-aad936c628e7"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_135"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "a352b753-c3d9-482c-8163-e143abbab006"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_64"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "a3be4dc3-e9c9-43b5-a11d-d06b1ee49a02"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_22"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "a68099ba-8fa4-4126-9342-56f7dcc1c7f1"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_80"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "a843b1ee-291d-49c7-a6a3-6dbd4d9775bb"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_116"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "a8e03136-fda2-459e-9e20-3e307435ce1b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_147"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "a91ab487-d331-4370-8410-ccc848b6073b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_163"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "acd16baa-631c-420e-8a58-ff22fa404c74"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_141"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "b0ec4a3b-ec42-4be8-9bcd-b0c1cc6a4caf"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_36"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "b20cd519-3cbf-4b3d-a11d-c53a9dc739a9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_100"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "b65d0cc3-e19e-4253-87f1-6f7c38ada289"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_105"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "b781fee6-26f0-4fb4-b1ef-87b75685adb0"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_152"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "b87848c3-bcd3-468d-ae02-9512944808b2"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_132"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "b8f8fc6c-bafc-4d68-8980-5b5c2c179f33"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_149"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "b901cb9c-7aee-42be-af7c-7c4df45507ef"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_85"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "b96c0fe7-ba60-477c-85b1-fc694c6ff57d"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_78"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "bb99bfce-1c7e-4e04-9688-f7e02e115d67"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_4"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "bde90c36-e2e3-46ef-8fb1-636e7583a5c7"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_76"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "c39c499c-eb02-4a36-9589-757ce66ff42b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_27"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "c46da006-1f37-44bb-9278-100f1b3dc743"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_127"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "c5d43d84-7670-440e-940d-b1c7c9b88f65"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_5"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "c685269f-3828-48a2-b67c-ea25deaed136"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_24"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "c87818e6-4197-4f5a-998d-22d7ef5e3a69"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_161"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "cbf488d9-9c58-477e-8e93-55e9e088c21f"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_47"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "cc3501bb-172e-4989-8eed-5fa89eee0478"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_31"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "cee38b1e-4d85-4e08-91f7-c9bca46ecc53"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_62"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "d01818da-4865-440e-9528-9de4caef483e"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_125"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "d0752832-93eb-4478-87fd-dd85a2fcd9c9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "d3a5584d-cfb7-4b2d-8031-4db1ca2c74f5"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_130"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "d6ccccb7-68a0-4c9b-b00d-06299e443887"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_40"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "d720b32e-a5a2-4c5a-9658-ec47207a93fd"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_110"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "d7aa3f42-c15d-4ee3-a95e-dc4c3abb457a"
+   ],
+   "desc": [
+    "PTH pad 1 [+3V3] of VIA-0.6mm_122"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "d88e24da-bb7f-4670-87c9-26a8536b02b5"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_13"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "dbdda5d9-e943-4582-ac98-09c089a26fa1"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_60"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "e03406c6-37b9-4032-b95e-60b4038a0300"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_99"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "e1809331-cd6a-4c10-ad1f-6b113425f529"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_65"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "e2318c93-6d1f-443c-9e7b-f76014e8589e"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_32"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "e52d7f34-2ba4-4df9-b0d1-097e34ffeafd"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_139"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "e67d9b5f-4490-49a5-b35d-b22471ba37ea"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_137"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "e722a8be-dcca-405a-bfbf-17bd443bf4e3"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_83"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "e7c1e374-ea5f-4f49-820f-cd3492585db9"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_91"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "e8b45cfc-d8e2-4ff2-8eae-1e4f982446af"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_142"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "e9385d90-46c7-4228-b1de-5d83d5aaf973"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_143"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "ebd29c7b-11a9-474a-8ba2-c1244a35d520"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_56"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "ed07c208-b76d-4a10-8779-0fb3f51d710b"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_108"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "efd02599-5467-4857-b1b6-97277b081f2d"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_11"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "f52d7b17-0ea7-4bfc-92ed-0f08ec003a86"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_51"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "f7535a67-ead7-4d70-aaa1-0003f378181d"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_144"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "fa08d131-aa09-402f-ac86-1c098ef44d1a"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_89"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "fa473940-d429-4025-9dbc-c5ec1a0c89c0"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_29"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "fc002a4e-dac5-4c7d-b153-2e94e470c36f"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_16"
+   ]
+  },
+  {
+   "type": "drill_out_of_range",
+   "severity": "error",
+   "items": [
+    "fe34d48c-9bac-4c25-ae4d-3bbbe00a3380"
+   ],
+   "desc": [
+    "PTH pad 1 [GND] of VIA-0.6mm_115"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "92fda563-0cdd-4003-9a06-b507fbbf4807",
+    "9e80195c-4fe4-4565-8aca-9ac9c43b7b79"
+   ],
+   "desc": [
+    "Pad COM [<no net>] of X3 on Front",
+    "Pad WP1 [<no net>] of X3 on Front"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "9af51ffe-5278-4d4a-9af5-d4c01cb559b9",
+    "9e80195c-4fe4-4565-8aca-9ac9c43b7b79"
+   ],
+   "desc": [
+    "Pad WP1 [<no net>] of X3 on Front",
+    "Pad WP2 [<no net>] of X3 on Front"
+   ]
+  }
+ ],
+ "by_type": {
+  "annular_width": 163,
+  "courtyards_overlap": 7,
+  "drill_out_of_range": 163,
+  "solder_mask_bridge": 2
+ },
+ "capped_types": [],
+ "owner": {
+  "00000000-0000-0000-0000-00004fe326a1": "00000000-0000-0000-0000-00004fe326a1",
+  "00000000-0000-0000-0000-00004fe326a3": "00000000-0000-0000-0000-00004fe326a3",
+  "00000000-0000-0000-0000-0000517aa412": "00000000-0000-0000-0000-0000517aa412",
+  "00000000-0000-0000-0000-00005678850a": "00000000-0000-0000-0000-00005678850a",
+  "00000000-0000-0000-0000-0000570c03a5": "00000000-0000-0000-0000-0000570c03a5",
+  "00000000-0000-0000-0000-0000570c03b1": "00000000-0000-0000-0000-0000570c03b1",
+  "00000000-0000-0000-0000-0000570c03b7": "00000000-0000-0000-0000-0000570c03b7",
+  "00000000-0000-0000-0000-0000570c03bd": "00000000-0000-0000-0000-0000570c03bd",
+  "00000000-0000-0000-0000-0000570c03c3": "00000000-0000-0000-0000-0000570c03c3",
+  "00000000-0000-0000-0000-0000570c03e7": "00000000-0000-0000-0000-0000570c03e7",
+  "00000000-0000-0000-0000-0000570c03f9": "00000000-0000-0000-0000-0000570c03f9",
+  "00000000-0000-0000-0000-0000570c0411": "00000000-0000-0000-0000-0000570c0411",
+  "00a8c5f1-6417-4996-9b65-86002615d8eb": "00000000-0000-0000-0000-0000571d01db",
+  "04f2432d-cdec-42cc-b775-c36cad5a5abb": "00000000-0000-0000-0000-0000571d06ef",
+  "068a4c5b-8bdc-4e63-b6db-449694ff6a87": "00000000-0000-0000-0000-0000571d01af",
+  "070185e1-40d7-4bae-8a70-e3162f47e8a6": "00000000-0000-0000-0000-0000571d010f",
+  "099880b1-74c7-4c95-adf4-409c63e27f7a": "00000000-0000-0000-0000-00005724fbd6",
+  "09f1c0b2-6336-48e8-8637-cd5af2560afd": "00000000-0000-0000-0000-0000571cffc4",
+  "0b82a48e-3e74-4b05-845c-547785762f3d": "00000000-0000-0000-0000-0000571d016b",
+  "0bbb42b7-f602-4776-bf95-5eb94225c64f": "00000000-0000-0000-0000-0000571d00d7",
+  "0e3fd3ef-38ae-470c-9709-8b4e01745cd8": "00000000-0000-0000-0000-00005724fbe6",
+  "0e443acf-8e75-4189-8f78-83c0323be977": "00000000-0000-0000-0000-0000571cffb2",
+  "0e902e5e-61b1-42c7-904c-22a6b0559fbe": "00000000-0000-0000-0000-0000571d012b",
+  "0ff2e595-3fe1-46a5-8e29-f5ff092c01f2": "00000000-0000-0000-0000-00005724fbb6",
+  "121a8034-6b18-4b80-ac9a-0954038a8bc3": "00000000-0000-0000-0000-00005724fbd2",
+  "126abe73-e13a-444c-8e6b-882bc76d0da4": "00000000-0000-0000-0000-0000571d015f",
+  "13d41042-50fa-447c-b731-4308feb41179": "00000000-0000-0000-0000-0000571cffcb",
+  "13f5cf31-0a50-4969-81c1-ecb3603cef41": "00000000-0000-0000-0000-0000571d01ef",
+  "16450dbf-57e0-4ab7-acb1-13380bbbc760": "00000000-0000-0000-0000-00005724fb7a",
+  "180b3522-24a8-4a1d-9cc1-8e0ab4133b33": "00000000-0000-0000-0000-0000571d012f",
+  "1d67e0d5-262d-4ba0-846b-a6a1ac75d764": "00000000-0000-0000-0000-0000571d06eb",
+  "1d86e0e0-417a-4d2b-9dae-fef0e3ad1381": "00000000-0000-0000-0000-00005724fbde",
+  "1e2d32d7-f322-4488-b1bb-f73a0edea192": "00000000-0000-0000-0000-0000571d00bf",
+  "21fd2bb2-547f-4eca-b21b-0e09e4f01c23": "00000000-0000-0000-0000-0000571d017b",
+  "26bebab2-9f9a-4c7f-b07c-3bfadb1ccff7": "00000000-0000-0000-0000-00005724fb86",
+  "27c4507a-e7db-4a6e-b4b9-8cf0c77800ee": "00000000-0000-0000-0000-0000571d0057",
+  "281ac9ec-89ea-4100-bfd7-03e9625f45e9": "00000000-0000-0000-0000-0000571d0077",
+  "2828ccc5-75a1-445e-8dc7-3a2da7e9029a": "00000000-0000-0000-0000-0000571d00b3",
+  "2ae70031-9ee9-423d-909b-f7f6ff5cfcc0": "00000000-0000-0000-0000-0000571d011f",
+  "2c5652e8-ce5a-4022-afb9-3481c62615c1": "00000000-0000-0000-0000-0000571d0117",
+  "302e599e-ff14-4add-8c28-c7c7f0d0b19f": "00000000-0000-0000-0000-00005724fbea",
+  "321a1a79-dec3-4573-aa19-fb94cd427158": "00000000-0000-0000-0000-0000571d008b",
+  "33e05b25-841a-42fc-ade1-980922fc0c93": "00000000-0000-0000-0000-0000571d03e0",
+  "33fb8154-7a6e-417d-841f-bdf27e352f6e": "00000000-0000-0000-0000-0000571d00a7",
+  "3827a1b4-73fb-47f4-9d3f-58f52313df3a": "00000000-0000-0000-0000-0000571d00db",
+  "39e8e9a6-dfb0-49c6-a971-7dab9373b175": "00000000-0000-0000-0000-0000571d021f",
+  "3a6f6bbf-2dba-47b4-9efd-5b6e289bb644": "00000000-0000-0000-0000-0000571d0223",
+  "3ad9bb8a-2b13-4db7-91d1-af4a23d3171b": "00000000-0000-0000-0000-0000571d013b",
+  "3ae3df75-b40b-456d-9ea7-49e0b5623cf9": "00000000-0000-0000-0000-0000571d0664",
+  "3b42b2f7-5a97-4469-b85e-04b3df7fca56": "00000000-0000-0000-0000-0000571d00f7",
+  "3db7cbc4-fdee-46da-ba3c-d9bd384a66a6": "00000000-0000-0000-0000-0000571d005b",
+  "415f7d98-34f4-4548-a0ab-ade0010d4748": "00000000-0000-0000-0000-0000571d0177",
+  "41c2e660-0cbb-4619-a5df-cc938dac08d8": "00000000-0000-0000-0000-0000571d014f",
+  "4238a9d3-90d6-4305-a987-fa5e3905c6a7": "00000000-0000-0000-0000-0000571d03c8",
+  "423a5fc9-4c21-43bc-ab45-fbf824b3e71b": "00000000-0000-0000-0000-00005724fb96",
+  "42a2130c-3df6-45c2-93a3-e3370832ccc2": "00000000-0000-0000-0000-00005724fbca",
+  "432b0119-adcf-4e98-aa1d-a2573a8ffe98": "00000000-0000-0000-0000-00005724fbee",
+  "43a5951b-1596-482d-b4a7-530e2d33aa45": "00000000-0000-0000-0000-0000571d01bb",
+  "467a0e79-0396-406f-bd8a-42b611424b09": "00000000-0000-0000-0000-0000571d00e3",
+  "49232788-b92d-4e46-ad30-2a3bfbab74b9": "00000000-0000-0000-0000-0000571d011b",
+  "4928f489-659f-4819-9fff-6377d47a4483": "00000000-0000-0000-0000-0000571d00f3",
+  "4a06e373-8245-4809-9f86-b9eead4658d9": "00000000-0000-0000-0000-0000571d007f",
+  "4e94b3fa-b364-4b43-a561-e9f8030fdc01": "00000000-0000-0000-0000-0000571d0093",
+  "4eabf37e-67a2-4b16-bbfe-d6b0e18a0d4a": "00000000-0000-0000-0000-0000571d00c7",
+  "508b8eff-675c-4f4f-856c-2d56a33ea115": "00000000-0000-0000-0000-0000571d00cf",
+  "5095909c-f38d-4eb4-9536-b9bcac7f4b82": "00000000-0000-0000-0000-0000571d01b3",
+  "5145a3ed-7c6b-45ee-a0e1-9a15b11317fd": "00000000-0000-0000-0000-0000571d00a3",
+  "54e8521a-a920-4cf1-b48c-ce08429d3d8c": "00000000-0000-0000-0000-0000571d019b",
+  "58bf6b0e-5506-4a76-8338-a2b5341cb31b": "00000000-0000-0000-0000-00005724fb8e",
+  "5baab1c5-638a-4cca-aa69-4630b9d000a8": "00000000-0000-0000-0000-0000571d06a1",
+  "5d9ac537-6647-4de0-843a-dfaa5725dea0": "00000000-0000-0000-0000-0000571d013f",
+  "5e217ec9-6547-4ee5-b2c1-15475dd0a1ce": "00000000-0000-0000-0000-0000571d00ab",
+  "5ed472a1-8f2a-42ef-a315-e75a5b5f9575": "00000000-0000-0000-0000-0000571d0127",
+  "5fd77eda-087b-4d8f-8786-2d1932c6d5ee": "00000000-0000-0000-0000-0000571d0133",
+  "6318d099-acf4-461f-8649-715c41d1df9b": "00000000-0000-0000-0000-0000571d008f",
+  "63f0db1e-9625-4a12-9320-a0b9d7e041ca": "00000000-0000-0000-0000-00005724fbc6",
+  "645c6274-bfbe-4cb0-9b4f-35c8bcc24a5b": "00000000-0000-0000-0000-0000571d01d7",
+  "64d4d270-1160-4074-8637-1ff18eb6cf90": "00000000-0000-0000-0000-0000571d03f2",
+  "64ed911b-89b6-4efd-b4df-f17d01c35ad2": "00000000-0000-0000-0000-0000571d016f",
+  "65282d48-42a9-474f-82fb-805000e707d9": "00000000-0000-0000-0000-0000571ce997",
+  "654e1597-1d6c-4b83-9f6f-782e76026bf0": "00000000-0000-0000-0000-0000571d03c4",
+  "67da5812-f4cf-415d-b3c3-af2c7a3cdb81": "00000000-0000-0000-0000-0000571d0107",
+  "68faa5b1-43a6-4a3b-8f4a-8d6aad604a7f": "00000000-0000-0000-0000-0000571d01bf",
+  "6aaade17-fce4-400a-ab3d-6103e12091ff": "00000000-0000-0000-0000-0000571d0073",
+  "6bc7f791-4359-4abb-852c-fa6b57ea495c": "00000000-0000-0000-0000-00005724fbb2",
+  "6c57ab92-8b3e-47bd-aa25-fdbf01d15739": "00000000-0000-0000-0000-0000571d0193",
+  "6cce2c78-80a3-40ca-b00c-de90bdee4023": "00000000-0000-0000-0000-0000571d015b",
+  "6cde043a-7efb-471a-8636-acc7de28a172": "00000000-0000-0000-0000-00005724fc1b",
+  "6e7ec7ee-abdd-4b89-ab55-88a2976cf023": "00000000-0000-0000-0000-0000571d00fb",
+  "6ecb52ff-cbe3-4811-847f-d81c35b193dc": "00000000-0000-0000-0000-0000571d019f",
+  "6efe0128-8229-46fc-b14a-33d2307ef513": "00000000-0000-0000-0000-00005724fb9e",
+  "6f794d5d-16ac-468f-b740-f6cfc7677baf": "00000000-0000-0000-0000-0000571d01f7",
+  "70934f11-78fb-4370-879f-a8b03c86d5a2": "00000000-0000-0000-0000-0000571d0157",
+  "70ee16e4-2755-4d56-9b11-76aedb45ce35": "00000000-0000-0000-0000-0000571d007b",
+  "71a845d2-dabb-49d2-8acc-4eb7715ffc96": "00000000-0000-0000-0000-0000571d00ef",
+  "732c998f-9730-4235-bcce-779eeb320248": "00000000-0000-0000-0000-0000571d00eb",
+  "737aaa71-3c23-48e5-bc6f-aa8a6b2cc174": "00000000-0000-0000-0000-0000571cfc2b",
+  "767ce575-1ae4-4ccc-9c6e-ef975d821e67": "00000000-0000-0000-0000-00005724fbbe",
+  "78c448a5-790d-4f57-b5ce-9b853b0468d2": "00000000-0000-0000-0000-0000571d004f",
+  "79f0841a-ae12-4d52-a103-9de79fefbae6": "00000000-0000-0000-0000-0000571d01b7",
+  "7a645489-92a8-4da1-8994-33bd1b935cc9": "00000000-0000-0000-0000-0000571d00df",
+  "7b5ac07e-388a-463a-b092-c974e2629a23": "00000000-0000-0000-0000-0000571d01e3",
+  "7e6d1403-1405-4c6a-9fd5-1ae09af30b0c": "00000000-0000-0000-0000-0000571d017f",
+  "8295b809-cdcd-4be6-bf93-99c3f5d9750a": "00000000-0000-0000-0000-0000571d03dc",
+  "86374d64-aff3-4014-8c37-bc43626677e9": "00000000-0000-0000-0000-0000571d0143",
+  "875e63ca-7e21-4017-9b90-3dfb6521c318": "00000000-0000-0000-0000-0000571cfc33",
+  "87c8d3d3-79d4-47d9-8472-234991c76920": "00000000-0000-0000-0000-00005724fbda",
+  "88c4556c-1b29-4ebe-b119-40919d2d5ac5": "00000000-0000-0000-0000-00005724fbe2",
+  "899a8fa0-1d2b-4f7b-9b8a-7b5b8812b8f8": "00000000-0000-0000-0000-0000571d01eb",
+  "8b1eeab3-b357-4fed-ae4e-ae2175f34c5d": "00000000-0000-0000-0000-0000571d00e7",
+  "8ff79880-2637-42ef-8311-0c82004f5600": "00000000-0000-0000-0000-0000571d01fb",
+  "9096e078-d24e-4523-bc00-c4fbb6a48ddb": "00000000-0000-0000-0000-0000571d014b",
+  "929695a3-bb2c-45e1-96b2-e9eae7d17342": "00000000-0000-0000-0000-00005724fb82",
+  "92fda563-0cdd-4003-9a06-b507fbbf4807": "00000000-0000-0000-0000-00004fe32a91",
+  "9324e7a6-d0bb-4e94-bac8-41e2aa60eb0a": "00000000-0000-0000-0000-0000571d0153",
+  "939a4ab1-9170-4932-8050-36dee2339d50": "00000000-0000-0000-0000-0000571d009b",
+  "942d07b0-1830-4323-abcf-1d388fe58b4f": "00000000-0000-0000-0000-0000571d01f3",
+  "96044759-add8-4ffa-9423-d4c0c8ff3afb": "00000000-0000-0000-0000-0000571d00bb",
+  "962298e4-73f9-454a-8977-69cab839cf06": "00000000-0000-0000-0000-0000571d01a7",
+  "9ae57f48-cb8e-4615-8d27-31eb3236f501": "00000000-0000-0000-0000-0000571d018b",
+  "9af51ffe-5278-4d4a-9af5-d4c01cb559b9": "00000000-0000-0000-0000-00004fe32a91",
+  "9de7e95f-e18b-401d-9f51-dc377282dc66": "00000000-0000-0000-0000-0000571d0053",
+  "9e80195c-4fe4-4565-8aca-9ac9c43b7b79": "00000000-0000-0000-0000-00004fe32a91",
+  "9eb5902f-502c-430a-8121-7750fa5fb83d": "00000000-0000-0000-0000-0000571d0167",
+  "a1954e57-62dd-4247-b7a2-6c6fa2da6a55": "00000000-0000-0000-0000-0000571d03e8",
+  "a2553652-7e23-4f8c-af48-4ed7613dfd98": "00000000-0000-0000-0000-0000571d06fb",
+  "a3437d16-209c-4d51-a348-aad936c628e7": "00000000-0000-0000-0000-00005724fb8a",
+  "a352b753-c3d9-482c-8163-e143abbab006": "00000000-0000-0000-0000-0000571d0103",
+  "a3be4dc3-e9c9-43b5-a11d-d06b1ee49a02": "00000000-0000-0000-0000-0000571d01ab",
+  "a68099ba-8fa4-4126-9342-56f7dcc1c7f1": "00000000-0000-0000-0000-0000571d00c3",
+  "a843b1ee-291d-49c7-a6a3-6dbd4d9775bb": "00000000-0000-0000-0000-0000571d0706",
+  "a8e03136-fda2-459e-9e20-3e307435ce1b": "00000000-0000-0000-0000-00005724fbba",
+  "a91ab487-d331-4370-8410-ccc848b6073b": "00000000-0000-0000-0000-00005724fc1f",
+  "acd16baa-631c-420e-8a58-ff22fa404c74": "00000000-0000-0000-0000-00005724fba2",
+  "b0ec4a3b-ec42-4be8-9bcd-b0c1cc6a4caf": "00000000-0000-0000-0000-0000571d0173",
+  "b20cd519-3cbf-4b3d-a11d-c53a9dc739a9": "00000000-0000-0000-0000-0000571d005f",
+  "b65d0cc3-e19e-4253-87f1-6f7c38ada289": "00000000-0000-0000-0000-0000571cffd5",
+  "b781fee6-26f0-4fb4-b1ef-87b75685adb0": "00000000-0000-0000-0000-00005724fbce",
+  "b87848c3-bcd3-468d-ae02-9512944808b2": "00000000-0000-0000-0000-00005724fb7e",
+  "b8f8fc6c-bafc-4d68-8980-5b5c2c179f33": "00000000-0000-0000-0000-00005724fbc2",
+  "b901cb9c-7aee-42be-af7c-7c4df45507ef": "00000000-0000-0000-0000-0000571d00af",
+  "b96c0fe7-ba60-477c-85b1-fc694c6ff57d": "00000000-0000-0000-0000-0000571d00cb",
+  "bb99bfce-1c7e-4e04-9688-f7e02e115d67": "00000000-0000-0000-0000-0000571d021b",
+  "bde90c36-e2e3-46ef-8fb1-636e7583a5c7": "00000000-0000-0000-0000-0000571d00d3",
+  "c39c499c-eb02-4a36-9589-757ce66ff42b": "00000000-0000-0000-0000-0000571d0197",
+  "c46da006-1f37-44bb-9278-100f1b3dc743": "00000000-0000-0000-0000-0000571d03ec",
+  "c5d43d84-7670-440e-940d-b1c7c9b88f65": "00000000-0000-0000-0000-0000571d0217",
+  "c685269f-3828-48a2-b67c-ea25deaed136": "00000000-0000-0000-0000-0000571d01a3",
+  "c87818e6-4197-4f5a-998d-22d7ef5e3a69": "00000000-0000-0000-0000-00005724fc17",
+  "cbf488d9-9c58-477e-8e93-55e9e088c21f": "00000000-0000-0000-0000-0000571d0147",
+  "cc3501bb-172e-4989-8eed-5fa89eee0478": "00000000-0000-0000-0000-0000571d0187",
+  "cee38b1e-4d85-4e08-91f7-c9bca46ecc53": "00000000-0000-0000-0000-0000571d010b",
+  "d01818da-4865-440e-9528-9de4caef483e": "00000000-0000-0000-0000-0000571d03e4",
+  "d0752832-93eb-4478-87fd-dd85a2fcd9c9": "00000000-0000-0000-0000-0000571d069d",
+  "d3a5584d-cfb7-4b2d-8031-4db1ca2c74f5": "00000000-0000-0000-0000-0000571d03f7",
+  "d6ccccb7-68a0-4c9b-b00d-06299e443887": "00000000-0000-0000-0000-0000571d0163",
+  "d720b32e-a5a2-4c5a-9658-ec47207a93fd": "00000000-0000-0000-0000-0000571cfd0e",
+  "d7aa3f42-c15d-4ee3-a95e-dc4c3abb457a": "00000000-0000-0000-0000-0000571d03cc",
+  "d88e24da-bb7f-4670-87c9-26a8536b02b5": "00000000-0000-0000-0000-0000571d01df",
+  "dbdda5d9-e943-4582-ac98-09c089a26fa1": "00000000-0000-0000-0000-0000571d0113",
+  "e03406c6-37b9-4032-b95e-60b4038a0300": "00000000-0000-0000-0000-0000571d0063",
+  "e1809331-cd6a-4c10-ad1f-6b113425f529": "00000000-0000-0000-0000-0000571d00ff",
+  "e2318c93-6d1f-443c-9e7b-f76014e8589e": "00000000-0000-0000-0000-0000571d0183",
+  "e52d7f34-2ba4-4df9-b0d1-097e34ffeafd": "00000000-0000-0000-0000-00005724fb9a",
+  "e67d9b5f-4490-49a5-b35d-b22471ba37ea": "00000000-0000-0000-0000-00005724fb92",
+  "e722a8be-dcca-405a-bfbf-17bd443bf4e3": "00000000-0000-0000-0000-0000571d00b7",
+  "e7c1e374-ea5f-4f49-820f-cd3492585db9": "00000000-0000-0000-0000-0000571d0097",
+  "e8b45cfc-d8e2-4ff2-8eae-1e4f982446af": "00000000-0000-0000-0000-00005724fba6",
+  "e9385d90-46c7-4228-b1de-5d83d5aaf973": "00000000-0000-0000-0000-00005724fbaa",
+  "ebd29c7b-11a9-474a-8ba2-c1244a35d520": "00000000-0000-0000-0000-0000571d0123",
+  "ed07c208-b76d-4a10-8779-0fb3f51d710b": "00000000-0000-0000-0000-0000571cffbd",
+  "efd02599-5467-4857-b1b6-97277b081f2d": "00000000-0000-0000-0000-0000571d01e7",
+  "f52d7b17-0ea7-4bfc-92ed-0f08ec003a86": "00000000-0000-0000-0000-0000571d0137",
+  "f7535a67-ead7-4d70-aaa1-0003f378181d": "00000000-0000-0000-0000-00005724fbae",
+  "fa08d131-aa09-402f-ac86-1c098ef44d1a": "00000000-0000-0000-0000-0000571d009f",
+  "fa473940-d429-4025-9dbc-c5ec1a0c89c0": "00000000-0000-0000-0000-0000571d018f",
+  "fc002a4e-dac5-4c7d-b153-2e94e470c36f": "00000000-0000-0000-0000-0000571d01d3",
+  "fe34d48c-9bac-4c25-ae4d-3bbbe00a3380": "00000000-0000-0000-0000-0000571d06ff"
+ },
+ "at": {
+  "00000000-0000-0000-0000-00004fe326a1": [
+   [
+    73.7,
+    28.71,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00004fe326a3": [
+   [
+    73.66,
+    40.64,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00004fe32a91": [
+   [
+    159.82,
+    53.37,
+    180.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000517aa412": [
+   [
+    147.32,
+    62.23,
+    180.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005678850a": [
+   [
+    142.24,
+    66.04,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000570c03a5": [
+   [
+    25.88,
+    49.63,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000570c03b1": [
+   [
+    25.85,
+    58.01,
+    270.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000570c03b7": [
+   [
+    25.87,
+    52.43,
+    270.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000570c03bd": [
+   [
+    25.89,
+    63.6,
+    270.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000570c03c3": [
+   [
+    158.75,
+    62.23,
+    180.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000570c03e7": [
+   [
+    69.85,
+    24.13,
+    270.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000570c03f9": [
+   [
+    153.67,
+    66.04,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000570c0411": [
+   [
+    69.85,
+    35.56,
+    270.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571ce997": [
+   [
+    137.16,
+    29.845,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571cfc2b": [
+   [
+    133.985,
+    29.845,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571cfc33": [
+   [
+    130.81,
+    29.845,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571cfd0e": [
+   [
+    142.875,
+    26.67,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571cffb2": [
+   [
+    142.875,
+    28.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571cffbd": [
+   [
+    142.875,
+    24.765,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571cffc4": [
+   [
+    150.495,
+    24.765,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571cffcb": [
+   [
+    151.765,
+    26.67,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571cffd5": [
+   [
+    153.035,
+    28.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d004f": [
+   [
+    155.575,
+    45.085,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0053": [
+   [
+    152.4,
+    45.085,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0057": [
+   [
+    149.225,
+    45.085,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d005b": [
+   [
+    135.255,
+    58.42,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d005f": [
+   [
+    132.08,
+    58.42,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0063": [
+   [
+    128.905,
+    58.42,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0073": [
+   [
+    22.225,
+    41.275,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0077": [
+   [
+    34.925,
+    40.005,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d007b": [
+   [
+    38.1,
+    40.005,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d007f": [
+   [
+    22.225,
+    44.45,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d008b": [
+   [
+    95.885,
+    106.68,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d008f": [
+   [
+    99.06,
+    106.68,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0093": [
+   [
+    102.235,
+    106.68,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0097": [
+   [
+    111.76,
+    106.68,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d009b": [
+   [
+    108.585,
+    106.68,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d009f": [
+   [
+    105.41,
+    106.68,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00a3": [
+   [
+    86.36,
+    106.68,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00a7": [
+   [
+    89.535,
+    106.68,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00ab": [
+   [
+    92.71,
+    106.68,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00af": [
+   [
+    83.185,
+    106.68,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00b3": [
+   [
+    80.01,
+    106.68,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00b7": [
+   [
+    76.835,
+    106.68,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00bb": [
+   [
+    95.885,
+    114.3,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00bf": [
+   [
+    99.06,
+    114.3,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00c3": [
+   [
+    102.235,
+    114.3,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00c7": [
+   [
+    111.76,
+    114.3,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00cb": [
+   [
+    108.585,
+    114.3,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00cf": [
+   [
+    105.41,
+    114.3,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00d3": [
+   [
+    86.36,
+    114.3,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00d7": [
+   [
+    89.535,
+    114.3,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00db": [
+   [
+    92.71,
+    114.3,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00df": [
+   [
+    83.185,
+    114.3,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00e3": [
+   [
+    80.01,
+    114.3,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00e7": [
+   [
+    76.835,
+    114.3,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00eb": [
+   [
+    95.885,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00ef": [
+   [
+    99.06,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00f3": [
+   [
+    102.235,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00f7": [
+   [
+    111.76,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00fb": [
+   [
+    108.585,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d00ff": [
+   [
+    105.41,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0103": [
+   [
+    86.36,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0107": [
+   [
+    89.535,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d010b": [
+   [
+    92.71,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d010f": [
+   [
+    83.185,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0113": [
+   [
+    80.01,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0117": [
+   [
+    76.835,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d011b": [
+   [
+    95.885,
+    147.955,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d011f": [
+   [
+    99.06,
+    147.955,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0123": [
+   [
+    102.235,
+    147.955,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0127": [
+   [
+    111.76,
+    147.955,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d012b": [
+   [
+    108.585,
+    147.955,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d012f": [
+   [
+    105.41,
+    147.955,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0133": [
+   [
+    86.36,
+    147.955,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0137": [
+   [
+    89.535,
+    147.955,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d013b": [
+   [
+    92.71,
+    147.955,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d013f": [
+   [
+    83.185,
+    147.955,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0143": [
+   [
+    80.01,
+    147.955,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0147": [
+   [
+    76.835,
+    147.955,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d014b": [
+   [
+    95.885,
+    155.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d014f": [
+   [
+    99.06,
+    155.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0153": [
+   [
+    102.235,
+    155.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0157": [
+   [
+    111.76,
+    155.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d015b": [
+   [
+    108.585,
+    155.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d015f": [
+   [
+    105.41,
+    155.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0163": [
+   [
+    86.36,
+    155.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0167": [
+   [
+    89.535,
+    155.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d016b": [
+   [
+    92.71,
+    155.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d016f": [
+   [
+    83.185,
+    155.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0173": [
+   [
+    80.01,
+    155.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0177": [
+   [
+    76.835,
+    155.575,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d017b": [
+   [
+    96.52,
+    174.625,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d017f": [
+   [
+    99.695,
+    174.625,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0183": [
+   [
+    102.87,
+    174.625,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0187": [
+   [
+    112.395,
+    174.625,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d018b": [
+   [
+    109.22,
+    174.625,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d018f": [
+   [
+    106.045,
+    174.625,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0193": [
+   [
+    86.995,
+    174.625,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0197": [
+   [
+    90.17,
+    174.625,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d019b": [
+   [
+    93.345,
+    174.625,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d019f": [
+   [
+    83.82,
+    174.625,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01a3": [
+   [
+    80.645,
+    174.625,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01a7": [
+   [
+    77.47,
+    174.625,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01ab": [
+   [
+    157.48,
+    156.21,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01af": [
+   [
+    154.305,
+    156.21,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01b3": [
+   [
+    151.13,
+    156.21,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01b7": [
+   [
+    158.75,
+    163.195,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01bb": [
+   [
+    155.575,
+    163.195,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01bf": [
+   [
+    23.495,
+    104.14,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01d3": [
+   [
+    42.545,
+    99.06,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01d7": [
+   [
+    52.07,
+    99.06,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01db": [
+   [
+    48.895,
+    99.06,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01df": [
+   [
+    45.72,
+    99.06,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01e3": [
+   [
+    46.355,
+    80.01,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01e7": [
+   [
+    43.18,
+    80.01,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01eb": [
+   [
+    40.005,
+    80.01,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01ef": [
+   [
+    44.45,
+    53.34,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01f3": [
+   [
+    41.275,
+    53.34,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01f7": [
+   [
+    44.45,
+    59.055,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d01fb": [
+   [
+    41.275,
+    59.055,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0217": [
+   [
+    32.7025,
+    60.6425,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d021b": [
+   [
+    32.7025,
+    63.8175,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d021f": [
+   [
+    34.6075,
+    51.1175,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0223": [
+   [
+    34.6075,
+    54.2925,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d03c4": [
+   [
+    130.81,
+    24.765,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d03c8": [
+   [
+    133.985,
+    24.765,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d03cc": [
+   [
+    137.16,
+    24.765,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d03dc": [
+   [
+    137.16,
+    27.305,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d03e0": [
+   [
+    133.985,
+    27.305,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d03e4": [
+   [
+    130.81,
+    27.305,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d03e8": [
+   [
+    121.285,
+    27.305,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d03ec": [
+   [
+    127.635,
+    27.305,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d03f2": [
+   [
+    127.635,
+    24.765,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d03f7": [
+   [
+    121.285,
+    24.765,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0664": [
+   [
+    124.587,
+    27.305,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d069d": [
+   [
+    74.041,
+    35.433,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d06a1": [
+   [
+    75.819,
+    38.227,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d06eb": [
+   [
+    129.54,
+    114.554,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d06ef": [
+   [
+    129.54,
+    106.934,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d06fb": [
+   [
+    134.239,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d06ff": [
+   [
+    137.414,
+    128.27,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000571d0706": [
+   [
+    139.446,
+    137.541,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fb7a": [
+   [
+    95.885,
+    84.455,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fb7e": [
+   [
+    99.06,
+    84.455,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fb82": [
+   [
+    102.235,
+    84.455,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fb86": [
+   [
+    111.76,
+    84.455,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fb8a": [
+   [
+    108.585,
+    84.455,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fb8e": [
+   [
+    105.41,
+    84.455,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fb92": [
+   [
+    86.36,
+    84.455,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fb96": [
+   [
+    89.535,
+    84.455,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fb9a": [
+   [
+    92.71,
+    84.455,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fb9e": [
+   [
+    83.185,
+    84.455,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fba2": [
+   [
+    80.01,
+    84.455,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fba6": [
+   [
+    76.835,
+    84.455,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbaa": [
+   [
+    95.885,
+    92.075,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbae": [
+   [
+    99.06,
+    92.075,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbb2": [
+   [
+    102.235,
+    92.075,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbb6": [
+   [
+    111.76,
+    92.075,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbba": [
+   [
+    108.585,
+    92.075,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbbe": [
+   [
+    105.41,
+    92.075,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbc2": [
+   [
+    86.36,
+    92.075,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbc6": [
+   [
+    89.535,
+    92.075,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbca": [
+   [
+    92.71,
+    92.075,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbce": [
+   [
+    83.185,
+    92.075,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbd2": [
+   [
+    80.01,
+    92.075,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbd6": [
+   [
+    76.835,
+    92.075,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbda": [
+   [
+    89.535,
+    64.77,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbde": [
+   [
+    92.71,
+    64.77,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbe2": [
+   [
+    95.885,
+    64.77,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbe6": [
+   [
+    86.36,
+    64.77,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbea": [
+   [
+    83.185,
+    64.77,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fbee": [
+   [
+    80.01,
+    64.77,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fc17": [
+   [
+    103.085,
+    61.76,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fc1b": [
+   [
+    157.835,
+    103.295,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005724fc1f": [
+   [
+    161.01,
+    103.295,
+    0.0,
+    "F.Cu"
+   ]
+  ]
+ },
+ "reference_sha256": "2e7eaee67eb8fac48e22091a2a47674b32a7cfd76437058972b8ad4672144f67",
+ "rules_files": {
+  ".kicad_pro": "f454c4537c8cd4c140c85df1ad16166983716d66c74550eff80893afb93865e9",
+  ".kicad_dru": "1b99f2aba1c2a8676cbb9f3e65199214945eda93e3bdd2fe38d4189064b921a7"
+ },
+ "zone_refill": {
+  "zones": 0,
+  "refilled": 0,
+  "pcbnew": null
+ }
+}

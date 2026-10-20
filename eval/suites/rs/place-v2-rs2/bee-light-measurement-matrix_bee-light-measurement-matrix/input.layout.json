@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "bee-light-measurement-matrix_bee-light-measurement-matrix",
+ "source": "runs/fixtures/bee-light-measurement-matrix_bee-light-measurement-matrix/raw.kicad_pcb",
+ "source_sha256": "b9a99c259575c99778e63b04da7e8081d4ca2aa6a6fbf935e2e22101ce39644e",
+ "c_mm": 0.2,
+ "required": 165,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 2496.183,
+  "side_by_side": 0.181783,
+  "side_by_side_mm": 453.7644,
+  "wasted_mm2": 43.832988,
+  "vias": 17,
+  "via_spots": 17,
+  "required": 165,
+  "area_per_join_mm2": 6.807772
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__kitspace_120-channel-test-board",
+ "source": "runs/fixtures/kitspace_120-channel-test-board/raw.kicad_pcb",
+ "source_sha256": "01b0be899519ec9a5e8d28419a1ad35317304e5e20b13acf7af7d446930024ee",
+ "c_mm": 0.1778,
+ "required": 249,
+ "designer": {
+  "c_mm": 0.1778,
+  "wire_mm": 2806.616,
+  "side_by_side": 0.343652,
+  "side_by_side_mm": 964.5,
+  "wasted_mm2": 93.098406,
+  "vias": 285,
+  "via_spots": 240,
+  "required": 249,
+  "area_per_join_mm2": 4.008163
+ }
+}

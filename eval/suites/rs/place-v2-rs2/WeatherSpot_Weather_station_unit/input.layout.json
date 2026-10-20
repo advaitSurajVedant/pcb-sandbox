@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "WeatherSpot_Weather_station_unit",
+ "source": "runs/fixtures/WeatherSpot_Weather_station_unit/raw.kicad_pcb",
+ "source_sha256": "8881f351c8b6ac545996c07b7aba701be7e7283dfe462a8d4c9d2d14063c547c",
+ "c_mm": 0.1524,
+ "required": 91,
+ "designer": {
+  "c_mm": 0.1524,
+  "wire_mm": 508.7666,
+  "side_by_side": 0.039647,
+  "side_by_side_mm": 20.1709,
+  "wasted_mm2": 10.441928,
+  "vias": 54,
+  "via_spots": 39,
+  "required": 91,
+  "area_per_join_mm2": 2.439642
+ }
+}

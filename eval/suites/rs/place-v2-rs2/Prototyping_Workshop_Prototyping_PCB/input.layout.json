@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "Prototyping_Workshop_Prototyping_PCB",
+ "source": "runs/fixtures/Prototyping_Workshop_Prototyping_PCB/raw.kicad_pcb",
+ "source_sha256": "437ae7e3181e6a346204ee6d54622a6bdd532caf595fba6c90494ec4afa5c183",
+ "c_mm": 0.2,
+ "required": 80,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 699.0815,
+  "side_by_side": 0.047578,
+  "side_by_side_mm": 33.2607,
+  "wasted_mm2": 3.646552,
+  "vias": 1,
+  "via_spots": 1,
+  "required": 80,
+  "area_per_join_mm2": 3.932333
+ }
+}

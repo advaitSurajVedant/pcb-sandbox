@@ -1,0 +1,178 @@
+{
+ "id": "OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+ "layers": 4,
+ "pads": 540,
+ "band": "large",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.254,
+   "own": 0.254,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_via_diameter": {
+   "value": 0.889,
+   "own": 0.889,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_through_hole_diameter": {
+   "value": 0.508,
+   "own": 0.508,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.3,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.254,
+    "own": 0.254,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.2032,
+    "own": 0.2032,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.635,
+    "own": 0.635,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.9,
+    "own": 0.889,
+    "reason": "raised to max(min via pad, drill + 2 x ring)"
+   }
+  },
+  {
+   "name": "Power",
+   "track_width": {
+    "value": 0.508,
+    "own": 0.508,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.2032,
+    "own": 0.2032,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.635,
+    "own": 0.635,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.9,
+    "own": 0.889,
+    "reason": "raised to max(min via pad, drill + 2 x ring)"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.508,
+   "classes": [
+    "Power"
+   ],
+   "nets": 11
+  }
+ ],
+ "parts": [
+  {
+   "ref": "U1",
+   "uuid": "00000000-0000-0000-0000-0000548c604c",
+   "courtyard": false,
+   "min_pad_gap": 0.2438,
+   "pitch": 0.4928,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.4928mm <= 0.65mm, fab advanced gap at its pins",
+   "neck_nets": [
+    "+3.3VADC",
+    "/3.3V_ISO",
+    "/AVDD",
+    "/AVDD1",
+    "AGND"
+   ],
+   "neck": 0.248,
+   "neck_reason": "neck: class width does not fit between the pads; pad narrower than the min track; no courtyard, so by net"
+  }
+ ],
+ "no_courtyard": [
+  "U1"
+ ],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {},
+ "designer_capped": [],
+ "wide": {
+  "rule": "narrowest designer piece of the joined net outside the rule set's necks, floor 0.01 mm; written when >= 1.5 x the e9 width and >= 0.3 mm",
+  "nets": [
+   {
+    "net": "Net-(C57-Pad1)",
+    "width": 0.5,
+    "class_width": 0.254,
+    "designer_net": "Net-(C57-Pad1)",
+    "designer_min_all": 0.508,
+    "pieces": 16,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C63-Pad1)",
+    "width": 0.5,
+    "class_width": 0.254,
+    "designer_net": "Net-(C63-Pad1)",
+    "designer_min_all": 0.508,
+    "pieces": 11,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C65-Pad1)",
+    "width": 0.5,
+    "class_width": 0.254,
+    "designer_net": "Net-(C65-Pad1)",
+    "designer_min_all": 0.508,
+    "pieces": 19,
+    "pieces_in_necks": 0
+   }
+  ],
+  "skipped": [],
+  "frame": {
+   "offset_mm": 0.0,
+   "necked_parts": 0,
+   "courtyards": 0
+  }
+ }
+}

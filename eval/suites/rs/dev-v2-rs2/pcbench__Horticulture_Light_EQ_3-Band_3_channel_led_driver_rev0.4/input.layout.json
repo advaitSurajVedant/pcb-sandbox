@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+ "source": "runs/fixtures/Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4/raw.kicad_pcb",
+ "source_sha256": "a3a1c6a7777f944a5147a822938c85e40da7cd464d8571659b132fa5940e72b1",
+ "c_mm": 0.2,
+ "required": 382,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 1074.8785,
+  "side_by_side": 0.261521,
+  "side_by_side_mm": 281.1028,
+  "wasted_mm2": 11.662568,
+  "vias": 23,
+  "via_spots": 22,
+  "required": 382,
+  "area_per_join_mm2": 2.031433
+ }
+}

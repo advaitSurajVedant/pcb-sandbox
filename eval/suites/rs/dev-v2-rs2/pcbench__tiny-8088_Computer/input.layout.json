@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__tiny-8088_Computer",
+ "source": "runs/fixtures/tiny-8088_Computer/raw.kicad_pcb",
+ "source_sha256": "9cb349645809f81862d2802712f1403de734a8f19019096f7cb8589042e748aa",
+ "c_mm": 0.2,
+ "required": 284,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 7386.2424,
+  "side_by_side": 0.165154,
+  "side_by_side_mm": 1219.869,
+  "wasted_mm2": 114.983441,
+  "vias": 47,
+  "via_spots": 46,
+  "required": 284,
+  "area_per_join_mm2": 11.703553
+ }
+}
