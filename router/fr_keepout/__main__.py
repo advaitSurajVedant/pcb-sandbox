@@ -111,7 +111,7 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
             ses1_text, info["regions"] = regions.run(
                 text, sp, work, regions.CAP_FRACTION * budget_s - (time.monotonic() - t0), NO_FANOUT)
             if ses1_text:
-                wiring = staged.fixed_wiring(ses1_text)
+                wiring = staged.fixed_wiring(ses1_text, to_dsn=True)
                 info["regions"]["fixed_items"] = len(wiring.splitlines())
                 text = staged.with_wiring(text, wiring)
     dsn.write_text(text)

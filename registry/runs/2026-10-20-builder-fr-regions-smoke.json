@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-20-builder-fr-regions-smoke",
+ "role": "builder",
+ "task": "pcb-nq02",
+ "hypothesis": "routing 4 regions in parallel Freerouting processes and fixing their wires before v34's main pass lowers the main pass's starting unrouted count and the final opens on karabas-nano",
+ "commit": "HEAD",
+ "config": {"command": "router/fr_keepout/regions_fast.py", "switches": ["v34 command", "--fr-regions"]},
+ "dataset": "dev-v2 karabas-nano (832 pads), one route",
+ "seeds": [0],
+ "budget": {"wall_s": 300, "gpu_h": 0},
+ "used": {"wall_s": 265, "gpu_h": 0},
+ "outputs": ["runs/builder/fr-regions-v1/smoke2.jsonl", "runs/builder/fr-regions-v1/share.json"],
+ "informational_metrics": {"outside_bounds_warnings": "0 (was 186: SES 0.1um units written into um DSN; fixed by dividing by the SES resolution)", "region_stage": "4 regions, 68 of 156 nets, 241 fixed items, 6.6 s, 0 unrouted per region", "main_pass_start_unrouted": 622, "final_opens": 189, "clean": false, "v34_r1_end_unrouted": 65},
+ "status": "done"
+}
