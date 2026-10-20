@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "rgb-strip-controller__autosave-rgb-strip",
+ "source": "runs/fixtures/rgb-strip-controller__autosave-rgb-strip/raw.kicad_pcb",
+ "source_sha256": "5efcbda83a51fd0abce9c1a628a0f6c5a6295f41a80ba8125008f39cf3cbc266",
+ "c_mm": 0.15,
+ "required": 39,
+ "designer": {
+  "c_mm": 0.15,
+  "wire_mm": 337.7561,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 3.243214,
+  "vias": 8,
+  "via_spots": 7,
+  "required": 39,
+  "area_per_join_mm2": 7.798693
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "PCB_small_halogen_replacement",
+ "source": "runs/fixtures/PCB_small_halogen_replacement/raw.kicad_pcb",
+ "source_sha256": "9a681fe98483efdb27091f765ecc191df31d1f179313bca83eba92c078919dd8",
+ "c_mm": 0.2,
+ "required": 52,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 327.6863,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 19.003989,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 52,
+  "area_per_join_mm2": 7.561992
+ }
+}

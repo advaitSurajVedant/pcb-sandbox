@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+ "source": "runs/fixtures/AVR-ZIF-Programmer_AVR-ZIF-Prog/raw.kicad_pcb",
+ "source_sha256": "a901fd6ea12d3bc5039d19d3299eff3ff140d1a0c6a72e7559c592682a7b5a08",
+ "c_mm": 0.25,
+ "required": 87,
+ "designer": {
+  "c_mm": 0.25,
+  "wire_mm": 1463.9574,
+  "side_by_side": 0.06618,
+  "side_by_side_mm": 96.8852,
+  "wasted_mm2": 1.832555,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 87,
+  "area_per_join_mm2": 9.254903
+ }
+}

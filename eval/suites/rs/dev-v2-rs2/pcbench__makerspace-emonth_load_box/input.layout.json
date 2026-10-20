@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__makerspace-emonth_load_box",
+ "source": "runs/fixtures/makerspace-emonth_load_box/raw.kicad_pcb",
+ "source_sha256": "e7e01b1206745d39b4c48419ff1b6de63639a6939f8ef52ca2d0c744e96c4c38",
+ "c_mm": 0.2,
+ "required": 77,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 720.8163,
+  "side_by_side": 0.015747,
+  "side_by_side_mm": 11.3505,
+  "wasted_mm2": 0.811907,
+  "vias": 17,
+  "via_spots": 16,
+  "required": 77,
+  "area_per_join_mm2": 4.212563
+ }
+}

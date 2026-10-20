@@ -1,0 +1,4 @@
+(version 1)
+# e9 rule set (eval/rulesets.py): class widths, then part exceptions (a later rule wins)
+# e10 wide widths (eval/wide.py): the designer's narrowest width outside the necks, before the part rules
+(rule "e10 wide 0.5mm" (condition "A.NetName == '+5V' || A.NetName == 'Net-(F1-Pad2)'") (constraint track_width (min 0.5mm)))

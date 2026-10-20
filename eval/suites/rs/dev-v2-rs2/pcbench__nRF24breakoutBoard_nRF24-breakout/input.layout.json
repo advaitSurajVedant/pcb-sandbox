@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__nRF24breakoutBoard_nRF24-breakout",
+ "source": "runs/fixtures/nRF24breakoutBoard_nRF24-breakout/raw.kicad_pcb",
+ "source_sha256": "75dc5ef54a3c1f7e837544fd220b00f885fd8340cd6a3b850ea6470478fc4da5",
+ "c_mm": 0.2,
+ "required": 10,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 132.0542,
+  "side_by_side": 0.014509,
+  "side_by_side_mm": 1.916,
+  "wasted_mm2": 3.133012,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 10,
+  "area_per_join_mm2": 6.167672
+ }
+}

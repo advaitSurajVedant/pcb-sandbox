@@ -1,0 +1,449 @@
+{
+ "id": "pcbench__kitspace_flypi",
+ "layers": 2,
+ "pads": 194,
+ "band": "medium",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.2,
+   "own": 0.2,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_via_diameter": {
+   "value": 0.6,
+   "own": 0.4,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_through_hole_diameter": {
+   "value": 0.3,
+   "own": 0.3,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.3,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.25,
+    "own": 0.25,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.2,
+    "own": 0.2,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.66,
+    "own": 0.6,
+    "reason": "raised to max(min via pad, drill + 2 x ring)"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.25,
+   "classes": [
+    "Default"
+   ],
+   "nets": 60
+  }
+ ],
+ "parts": [],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {},
+ "designer_capped": [],
+ "wide": {
+  "rule": "narrowest designer piece of the joined net outside the rule set's necks, floor 0.01 mm; written when >= 1.5 x the e9 width and >= 0.3 mm",
+  "nets": [
+   {
+    "net": "GND",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "GND",
+    "designer_min_all": 0.5,
+    "pieces": 36,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad10)",
+    "width": 0.75,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad10)",
+    "designer_min_all": 0.75,
+    "pieces": 4,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad11)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad11)",
+    "designer_min_all": 0.5,
+    "pieces": 8,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad12)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad12)",
+    "designer_min_all": 0.5,
+    "pieces": 11,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad13)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad13)",
+    "designer_min_all": 0.5,
+    "pieces": 9,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad14)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad14)",
+    "designer_min_all": 0.5,
+    "pieces": 19,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad16)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad16)",
+    "designer_min_all": 0.5,
+    "pieces": 15,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad23)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad23)",
+    "designer_min_all": 0.5,
+    "pieces": 12,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad24)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad24)",
+    "designer_min_all": 0.5,
+    "pieces": 10,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad26)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad26)",
+    "designer_min_all": 0.5,
+    "pieces": 11,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad27)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad27)",
+    "designer_min_all": 0.5,
+    "pieces": 26,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad30)",
+    "width": 0.75,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad30)",
+    "designer_min_all": 0.75,
+    "pieces": 56,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad5)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad5)",
+    "designer_min_all": 0.5,
+    "pieces": 14,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad6)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad6)",
+    "designer_min_all": 0.5,
+    "pieces": 20,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad7)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad7)",
+    "designer_min_all": 0.5,
+    "pieces": 7,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad8)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad8)",
+    "designer_min_all": 0.5,
+    "pieces": 7,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(A1-Pad9)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(A1-Pad9)",
+    "designer_min_all": 0.5,
+    "pieces": 5,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C4-Pad1)",
+    "width": 1.0,
+    "class_width": 0.25,
+    "designer_net": "Net-(C4-Pad1)",
+    "designer_min_all": 1.0,
+    "pieces": 48,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C5-Pad1)",
+    "width": 0.75,
+    "class_width": 0.25,
+    "designer_net": "Net-(C5-Pad1)",
+    "designer_min_all": 0.75,
+    "pieces": 21,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C6-Pad1)",
+    "width": 1.0,
+    "class_width": 0.25,
+    "designer_net": "Net-(C6-Pad1)",
+    "designer_min_all": 1.0,
+    "pieces": 19,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(D1-Pad1)",
+    "width": 1.0,
+    "class_width": 0.25,
+    "designer_net": "Net-(D1-Pad1)",
+    "designer_min_all": 1.0,
+    "pieces": 8,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(D2-Pad1)",
+    "width": 1.0,
+    "class_width": 0.25,
+    "designer_net": "Net-(D2-Pad1)",
+    "designer_min_all": 1.0,
+    "pieces": 13,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(D3-Pad1)",
+    "width": 0.75,
+    "class_width": 0.25,
+    "designer_net": "Net-(D3-Pad1)",
+    "designer_min_all": 0.75,
+    "pieces": 10,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(L298H1-Pad2)",
+    "width": 0.75,
+    "class_width": 0.25,
+    "designer_net": "Net-(L298H1-Pad2)",
+    "designer_min_all": 0.75,
+    "pieces": 27,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(L298H1-Pad4)",
+    "width": 1.0,
+    "class_width": 0.25,
+    "designer_net": "Net-(L298H1-Pad4)",
+    "designer_min_all": 1.0,
+    "pieces": 7,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(L298H1-Pad5)",
+    "width": 1.0,
+    "class_width": 0.25,
+    "designer_net": "Net-(L298H1-Pad5)",
+    "designer_min_all": 1.0,
+    "pieces": 8,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(P10-Pad1)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(P10-Pad1)",
+    "designer_min_all": 0.5,
+    "pieces": 8,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(P10-Pad3)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(P10-Pad3)",
+    "designer_min_all": 0.5,
+    "pieces": 9,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(P10-Pad4)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(P10-Pad4)",
+    "designer_min_all": 0.5,
+    "pieces": 5,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(P3-Pad1)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(P3-Pad1)",
+    "designer_min_all": 0.5,
+    "pieces": 6,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(P4-Pad2)",
+    "width": 1.0,
+    "class_width": 0.25,
+    "designer_net": "Net-(P4-Pad2)",
+    "designer_min_all": 1.0,
+    "pieces": 4,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(P5-Pad1)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(P5-Pad1)",
+    "designer_min_all": 0.5,
+    "pieces": 6,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(P6-Pad1)",
+    "width": 0.75,
+    "class_width": 0.25,
+    "designer_net": "Net-(P6-Pad1)",
+    "designer_min_all": 0.75,
+    "pieces": 6,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(P7-Pad1)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(P7-Pad1)",
+    "designer_min_all": 0.5,
+    "pieces": 7,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(Q1-Pad1)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(Q1-Pad1)",
+    "designer_min_all": 0.5,
+    "pieces": 10,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(Q2-Pad1)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(Q2-Pad1)",
+    "designer_min_all": 0.5,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(Q3-Pad1)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(Q3-Pad1)",
+    "designer_min_all": 0.5,
+    "pieces": 5,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(Q4-Pad1)",
+    "width": 0.5,
+    "class_width": 0.25,
+    "designer_net": "Net-(Q4-Pad1)",
+    "designer_min_all": 0.5,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   }
+  ],
+  "skipped": [],
+  "frame": {
+   "offset_mm": 0.0,
+   "necked_parts": 0,
+   "courtyards": 0
+  }
+ }
+}

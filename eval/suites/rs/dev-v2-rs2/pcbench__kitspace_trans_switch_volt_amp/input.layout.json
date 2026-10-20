@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__kitspace_trans_switch_volt_amp",
+ "source": "runs/fixtures/kitspace_trans_switch_volt_amp/raw.kicad_pcb",
+ "source_sha256": "86d32e91e6e46b366fa8f735f38856dabbcd1595d3b5adb2379629a1d8426a08",
+ "c_mm": 0.2,
+ "required": 36,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 596.1749,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 0.0,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 36,
+  "area_per_join_mm2": 11.318603
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "id": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+ "layers": 2,
+ "pads": 437,
+ "band": "large",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.2,
+   "own": 0.2,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_via_diameter": {
+   "value": 0.6,
+   "own": 0.4,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_through_hole_diameter": {
+   "value": 0.3,
+   "own": 0.3,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.3,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.25,
+    "own": 0.25,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.2,
+    "own": 0.2,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.66,
+    "own": 0.6,
+    "reason": "raised to max(min via pad, drill + 2 x ring)"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.25,
+   "classes": [
+    "Default"
+   ],
+   "nets": 53
+  }
+ ],
+ "parts": [
+  {
+   "ref": "U201",
+   "uuid": "00000000-0000-0000-0000-00005864b06e",
+   "courtyard": false,
+   "min_pad_gap": 0.25,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U301",
+   "uuid": "00000000-0000-0000-0000-00007fffffff",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U401",
+   "uuid": "00000000-0000-0000-0000-00005864be96",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U501",
+   "uuid": "00000000-0000-0000-0000-00005864c7f4",
+   "courtyard": true,
+   "min_pad_gap": 0.25,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins"
+  }
+ ],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {
+  "annular_width": 201,
+  "drill_out_of_range": 3,
+  "malformed_courtyard": 3,
+  "solder_mask_bridge": 24
+ },
+ "designer_capped": []
+}

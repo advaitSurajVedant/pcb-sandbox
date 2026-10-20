@@ -133,6 +133,20 @@ def run_one(spec: dict, case: dict, seed: int, budget_s: float, root: Path) -> d
     return row
 
 
+def budget_of(suite: str, manifest: dict) -> dict:
+    """The suite's budget: an rs suite's own (e10: dev-v2-rs2, 600 s a board, eval/wide.py), else for an rs or w1
+    suite the old manifest's, whose sha256 load() checks, else the manifest's."""
+    from eval import rs_cases, w1_cases
+
+    rs = rs_cases.is_rs(manifest)
+    if rs:
+        old = rs_cases.load(build.manifest_path(suite))[1]  # the old manifest is sha256-checked either way
+        return manifest["budget"] if isinstance(manifest.get("budget"), dict) else old["budget"]
+    if w1_cases.is_w1(manifest):
+        return w1_cases.load(build.manifest_path(suite))[1]["budget"]
+    return manifest["budget"]
+
+
 def run(spec: dict, suite: str, boards=None, skip_gate: bool = False, out_root=None, suite_root=None) -> dict:
     from eval import rs_cases, w1_cases
 
@@ -140,8 +154,7 @@ def run(spec: dict, suite: str, boards=None, skip_gate: bool = False, out_root=N
     manifest = build.load(suite)
     rs = rs_cases.is_rs(manifest)  # e9: a rule-set suite (old case + rule set + designer list)
     w1 = w1_cases.is_w1(manifest) and not rs
-    if rs or w1:  # the budget is the old manifest's, whose sha256 load() checks
-        manifest = {**manifest, "budget": (rs_cases if rs else w1_cases).load(build.manifest_path(suite))[1]["budget"]}
+    manifest = {**manifest, "budget": budget_of(suite, manifest)}
     meta = {"candidate": spec["id"], "spec": spec, "suite": manifest["suite"], "suite_version": manifest.get("version"),
             "suite_role": SUITE_ROLES.get(manifest["suite"], manifest.get("role", manifest["suite"])),
             "suite_sha256": build.sha256(build.manifest_path(suite)),

@@ -1,0 +1,126 @@
+{
+ "id": "kitspace_USB-C-Screen-Adapter-LDR6023SS",
+ "layers": 2,
+ "pads": 193,
+ "band": "medium",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.15,
+   "own": 0.15,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_via_diameter": {
+   "value": 0.6,
+   "own": 0.4,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_through_hole_diameter": {
+   "value": 0.3,
+   "own": 0.3,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.3,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.2,
+    "own": 0.2,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.157,
+    "own": 0.157,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.3,
+    "own": 0.3,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.6,
+    "own": 0.6,
+    "reason": "designer's class"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.2,
+   "classes": [
+    "Default"
+   ],
+   "nets": 48
+  }
+ ],
+ "parts": [
+  {
+   "ref": "J1",
+   "uuid": "00000000-0000-0000-0000-00005df74d08",
+   "courtyard": false,
+   "min_pad_gap": 0.2,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U2",
+   "uuid": "00000000-0000-0000-0000-00005df74e1f",
+   "courtyard": false,
+   "min_pad_gap": 0.3,
+   "pitch": 0.6,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.6mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U3",
+   "uuid": "00000000-0000-0000-0000-00005df74e3f",
+   "courtyard": true,
+   "min_pad_gap": 0.2,
+   "pitch": 0.65,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.65mm <= 0.65mm, fab advanced gap at its pins"
+  }
+ ],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {
+  "courtyards_overlap": 24
+ },
+ "designer_capped": []
+}

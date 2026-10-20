@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "clock_cb2",
+ "source": "runs/fixtures/clock_cb2/raw.kicad_pcb",
+ "source_sha256": "af9b16d39ec612608264e15d9dcab1d24297c41ee6a8641303b4e4c37474eaf3",
+ "c_mm": 0.2,
+ "required": 113,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 1832.2639,
+  "side_by_side": 0.131128,
+  "side_by_side_mm": 240.2619,
+  "wasted_mm2": 17.020918,
+  "vias": 5,
+  "via_spots": 5,
+  "required": 113,
+  "area_per_join_mm2": 9.012223
+ }
+}

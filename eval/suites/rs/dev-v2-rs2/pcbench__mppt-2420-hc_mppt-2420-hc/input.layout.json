@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__mppt-2420-hc_mppt-2420-hc",
+ "source": "runs/fixtures/mppt-2420-hc_mppt-2420-hc/raw.kicad_pcb",
+ "source_sha256": "9cc787c4bf72e3a620f9054a10706196fd90bd5cfd4e7b544694c52b9341b28b",
+ "c_mm": 0.2,
+ "required": 315,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 2539.703,
+  "side_by_side": 0.211896,
+  "side_by_side_mm": 538.1532,
+  "wasted_mm2": 86.57176,
+  "vias": 282,
+  "via_spots": 182,
+  "required": 315,
+  "area_per_join_mm2": 4.047468
+ }
+}

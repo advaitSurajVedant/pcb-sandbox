@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__f.60_keyboard",
+ "source": "runs/fixtures/f.60_keyboard/raw.kicad_pcb",
+ "source_sha256": "8f3f419c404415de102a0c09703ae95df4f3f855a43699768fb2977a65701713",
+ "c_mm": 0.2,
+ "required": 186,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 4212.4097,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 0.0,
+  "vias": 18,
+  "via_spots": 18,
+  "required": 186,
+  "area_per_join_mm2": 10.191314
+ }
+}

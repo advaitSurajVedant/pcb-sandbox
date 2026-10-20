@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__NiMH-Charger_NiMH_Charger",
+ "source": "runs/fixtures/NiMH-Charger_NiMH_Charger/raw.kicad_pcb",
+ "source_sha256": "d9a97c9ff2d94f7b33b2850aae2c84110ec3d7f9978309fd200ceb9f2838f743",
+ "c_mm": 0.15,
+ "required": 45,
+ "designer": {
+  "c_mm": 0.15,
+  "wire_mm": 1012.2205,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 65.785621,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 45,
+  "area_per_join_mm2": 24.315339
+ }
+}

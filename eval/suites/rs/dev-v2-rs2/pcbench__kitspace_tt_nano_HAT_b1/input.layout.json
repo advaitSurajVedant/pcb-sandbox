@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__kitspace_tt_nano_HAT_b1",
+ "source": "runs/fixtures/kitspace_tt_nano_HAT_b1/raw.kicad_pcb",
+ "source_sha256": "a994193879500d65a9e2dd9f2df8f6a88bac704670425d247731c7034625022d",
+ "c_mm": 0.2,
+ "required": 48,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 379.8252,
+  "side_by_side": 0.061657,
+  "side_by_side_mm": 23.419,
+  "wasted_mm2": 0.208944,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 48,
+  "area_per_join_mm2": 3.560861
+ }
+}

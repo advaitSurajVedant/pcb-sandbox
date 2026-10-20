@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "ESP07-Breakout_ESP07-Breakout",
+ "source": "runs/fixtures/ESP07-Breakout_ESP07-Breakout/raw.kicad_pcb",
+ "source_sha256": "4147e3d4245e4722cd28ded703383b3ce6a6718bd9f69cf72cb059ea44e34e3c",
+ "c_mm": 0.35,
+ "required": 65,
+ "designer": {
+  "c_mm": 0.35,
+  "wire_mm": 821.5689,
+  "side_by_side": 0.109637,
+  "side_by_side_mm": 90.074,
+  "wasted_mm2": 14.882876,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 65,
+  "area_per_join_mm2": 8.155562
+ }
+}

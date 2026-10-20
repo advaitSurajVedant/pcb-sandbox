@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "VariableGainAmplifier_AnalogFrontEnd",
+ "source": "runs/fixtures/VariableGainAmplifier_AnalogFrontEnd/raw.kicad_pcb",
+ "source_sha256": "30f03b4509b325b9fc95464fea3709d8a7eb310d0440586d0e41e2019298c376",
+ "c_mm": 0.2032,
+ "required": 111,
+ "designer": {
+  "c_mm": 0.2032,
+  "wire_mm": 1114.1541,
+  "side_by_side": 0.005805,
+  "side_by_side_mm": 6.4671,
+  "wasted_mm2": 20.216325,
+  "vias": 57,
+  "via_spots": 57,
+  "required": 111,
+  "area_per_join_mm2": 6.929288
+ }
+}

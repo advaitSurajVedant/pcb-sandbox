@@ -1,0 +1,273 @@
+{
+ "id": "LED_port-status_LED_port-status",
+ "layers": 2,
+ "pads": 153,
+ "band": "medium",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.254,
+   "own": 0.254,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_via_diameter": {
+   "value": 0.635,
+   "own": 0.635,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_through_hole_diameter": {
+   "value": 0.3302,
+   "own": 0.3302,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.3,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.3,
+    "own": 0.3,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.3,
+    "own": 0.3,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.3302,
+    "own": 0.3302,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.64,
+    "own": 0.635,
+    "reason": "raised to max(min via pad, drill + 2 x ring)"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.3,
+   "classes": [
+    "Default"
+   ],
+   "nets": 17
+  }
+ ],
+ "parts": [
+  {
+   "ref": "D1",
+   "uuid": "00000000-0000-0000-0000-000050c63839",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D10",
+   "uuid": "00000000-0000-0000-0000-000050c62a10",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D11",
+   "uuid": "00000000-0000-0000-0000-000050c62a2c",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D12",
+   "uuid": "00000000-0000-0000-0000-000050c62a48",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D13",
+   "uuid": "00000000-0000-0000-0000-000050c62a64",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D14",
+   "uuid": "00000000-0000-0000-0000-000050c62a80",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D15",
+   "uuid": "00000000-0000-0000-0000-000050c62914",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D16",
+   "uuid": "00000000-0000-0000-0000-000050c62a9c",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D2",
+   "uuid": "00000000-0000-0000-0000-000050c63801",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D3",
+   "uuid": "00000000-0000-0000-0000-000050c637e5",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D4",
+   "uuid": "00000000-0000-0000-0000-000050c637c9",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D5",
+   "uuid": "00000000-0000-0000-0000-000050c637ad",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D6",
+   "uuid": "00000000-0000-0000-0000-000050c63791",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D7",
+   "uuid": "00000000-0000-0000-0000-000050c6381d",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D8",
+   "uuid": "00000000-0000-0000-0000-000050c63775",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  },
+  {
+   "ref": "D9",
+   "uuid": "00000000-0000-0000-0000-000050ca96df",
+   "courtyard": true,
+   "min_pad_gap": 0.23,
+   "pitch": 0.51,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.51mm <= 0.65mm, fab advanced gap at its pins",
+   "neck": 0.254,
+   "neck_reason": "neck: class width does not fit between the pads"
+  }
+ ],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {},
+ "designer_capped": []
+}

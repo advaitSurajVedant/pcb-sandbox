@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__ESPLux_Board",
+ "source": "runs/fixtures/ESPLux_Board/raw.kicad_pcb",
+ "source_sha256": "99e9e833d35c06dbaab5a87bb07f72a455013ba1aa1d7388ee0833e65f60efb1",
+ "c_mm": 0.2,
+ "required": 54,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 715.9055,
+  "side_by_side": 0.137487,
+  "side_by_side_mm": 98.4278,
+  "wasted_mm2": 19.261421,
+  "vias": 14,
+  "via_spots": 13,
+  "required": 54,
+  "area_per_join_mm2": 8.614466
+ }
+}

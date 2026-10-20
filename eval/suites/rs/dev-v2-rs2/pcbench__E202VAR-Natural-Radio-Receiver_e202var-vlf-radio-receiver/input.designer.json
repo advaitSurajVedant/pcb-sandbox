@@ -1,0 +1,219 @@
+{
+ "kicad_version": "9.0.8",
+ "errors": [
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b3fa1"
+   ],
+   "desc": [
+    "Footprint BNC1"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b3fa1"
+   ],
+   "desc": [
+    "Footprint BNC1"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b3fa1"
+   ],
+   "desc": [
+    "Footprint BNC1"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b3fa9"
+   ],
+   "desc": [
+    "Footprint BNC2"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b3fa9"
+   ],
+   "desc": [
+    "Footprint BNC2"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b3fa9"
+   ],
+   "desc": [
+    "Footprint BNC2"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b3fb1"
+   ],
+   "desc": [
+    "Footprint BNC3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b3fb1"
+   ],
+   "desc": [
+    "Footprint BNC3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b3fb1"
+   ],
+   "desc": [
+    "Footprint BNC3"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b4090"
+   ],
+   "desc": [
+    "Footprint R10"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b4090"
+   ],
+   "desc": [
+    "Footprint R10"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b4090"
+   ],
+   "desc": [
+    "Footprint R10"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b4090"
+   ],
+   "desc": [
+    "Footprint R10"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b4090"
+   ],
+   "desc": [
+    "Footprint R10"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b4090"
+   ],
+   "desc": [
+    "Footprint R10"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000584b4090"
+   ],
+   "desc": [
+    "Footprint R10"
+   ]
+  }
+ ],
+ "by_type": {
+  "malformed_courtyard": 16
+ },
+ "capped_types": [],
+ "owner": {
+  "00000000-0000-0000-0000-0000584b3fa1": "00000000-0000-0000-0000-0000584b3fa1",
+  "00000000-0000-0000-0000-0000584b3fa9": "00000000-0000-0000-0000-0000584b3fa9",
+  "00000000-0000-0000-0000-0000584b3fb1": "00000000-0000-0000-0000-0000584b3fb1",
+  "00000000-0000-0000-0000-0000584b4090": "00000000-0000-0000-0000-0000584b4090"
+ },
+ "at": {
+  "00000000-0000-0000-0000-0000584b3fa1": [
+   [
+    116.891,
+    116.571,
+    270.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000584b3fa9": [
+   [
+    116.865,
+    51.8185,
+    270.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000584b3fb1": [
+   [
+    116.891,
+    99.5528,
+    270.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-0000584b4090": [
+   [
+    121.971,
+    77.9628,
+    0.0,
+    "F.Cu"
+   ]
+  ]
+ },
+ "reference_sha256": "27211d6e83cdd618a80452570d780806ad4d798e750c213abaaa64389187e38f",
+ "rules_files": {
+  ".kicad_pro": "2778a4368d7b272d1369092888c25b727b9aeb82b4f07daaea2bc197e4a318a5",
+  ".kicad_dru": "f73ece914bbe0bd8deae10a7968149b0d834b43a231bc2ba11fa8a3611de4511"
+ },
+ "zone_refill": {
+  "zones": 0,
+  "refilled": 0,
+  "pcbnew": null
+ }
+}

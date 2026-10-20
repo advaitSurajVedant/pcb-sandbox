@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__kitspace_ss_relay",
+ "source": "runs/fixtures/kitspace_ss_relay/raw.kicad_pcb",
+ "source_sha256": "e06c0fdf9ea22a6c9761ab8e83b270ca129ef97912eccc86b4d963366a7f4581",
+ "c_mm": 0.3,
+ "required": 81,
+ "designer": {
+  "c_mm": 0.3,
+  "wire_mm": 1201.8721,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 45.55,
+  "vias": 9,
+  "via_spots": 9,
+  "required": 81,
+  "area_per_join_mm2": 13.624834
+ }
+}

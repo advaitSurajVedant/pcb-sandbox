@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__kitspace_PSLab",
+ "source": "runs/fixtures/kitspace_PSLab/raw.kicad_pcb",
+ "source_sha256": "e4c7e40f495a8c7139583e7b13b2698cb95d526e4e34dc77aea6b45dabb14ede",
+ "c_mm": 0.156,
+ "required": 339,
+ "designer": {
+  "c_mm": 0.156,
+  "wire_mm": 3399.3906,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 66.550435,
+  "vias": 174,
+  "via_spots": 150,
+  "required": 339,
+  "area_per_join_mm2": 4.627814
+ }
+}

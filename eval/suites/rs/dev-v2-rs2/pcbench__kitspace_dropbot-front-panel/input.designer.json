@@ -1,0 +1,1866 @@
+{
+ "kicad_version": "9.0.8",
+ "errors": [
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "00dc7798-03a6-41a8-bb96-1fc83a5ef999"
+   ],
+   "desc": [
+    "PTH pad 37 [HVOUT53] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "02a898bc-c8a0-47c4-b502-44b36b2b22e3"
+   ],
+   "desc": [
+    "PTH pad 5 [GND] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "04da6d25-b212-4d8b-958b-a0dc8eff0c3d"
+   ],
+   "desc": [
+    "PTH pad 17 [HVOUT23] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "08dc619b-3904-42cc-83ad-4032f9f9d795"
+   ],
+   "desc": [
+    "PTH pad 17 [HVOUT103] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "0a7108cb-a22f-43eb-93c9-38db64c8df2e"
+   ],
+   "desc": [
+    "PTH pad 16 [HVOUT74] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "0c6b4f13-33b5-45db-bdc1-228610c3ab4f"
+   ],
+   "desc": [
+    "PTH pad 30 [HVOUT60] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "0dd4fb72-2025-4bb5-99fe-3b74de703e87"
+   ],
+   "desc": [
+    "PTH pad 5 [HVOUT115] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "0e8141d3-ae9a-4183-875f-50a29d15bc9a"
+   ],
+   "desc": [
+    "PTH pad 6 [HVOUT114] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "0ec2b73d-6633-45a4-8057-9642ccad789d"
+   ],
+   "desc": [
+    "PTH pad 21 [HVOUT99] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "10f3f746-bacf-412a-b3ef-a60387aadcab"
+   ],
+   "desc": [
+    "PTH pad 15 [HVOUT75] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "10fd024c-292c-47ed-b0e2-0870502af404"
+   ],
+   "desc": [
+    "PTH pad 33 [HVOUT7] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "14970953-115f-461b-a7ac-d7df40a41ca5"
+   ],
+   "desc": [
+    "PTH pad 15 [HVOUT105] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "1751d3d2-7292-43b6-9f0a-40efe85cfc93"
+   ],
+   "desc": [
+    "PTH pad 14 [HVOUT106] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "1ac0f001-ac5a-487b-8edb-9d4eadb709b0"
+   ],
+   "desc": [
+    "PTH pad 24 [HVOUT96] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "1ad5e269-6fb1-4604-91c1-c3e9caa22a52"
+   ],
+   "desc": [
+    "PTH pad 6 [SCL] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "1b50fc04-f986-46dd-bb4c-6ea015d77bd9"
+   ],
+   "desc": [
+    "PTH pad 21 [HVOUT69] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "1cf1413a-999e-48e1-ad4d-8ae60579c0e7"
+   ],
+   "desc": [
+    "PTH pad 34 [HVOUT6] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "1f1e9faf-3ccb-4115-a541-d16d160e96eb"
+   ],
+   "desc": [
+    "PTH pad 31 [HVOUT59] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "1f815339-d7df-4f0c-b763-523eab136cb0"
+   ],
+   "desc": [
+    "PTH pad 33 [HVOUT57] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "216441f7-fccb-416c-8d56-681d150148d8"
+   ],
+   "desc": [
+    "PTH pad 32 [HVOUT58] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "23d112a9-1fbd-47ac-ac9b-fe7f5654fdb5"
+   ],
+   "desc": [
+    "PTH pad 23 [HVOUT67] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "26db51a9-7049-473f-ab23-31445a5d0db6"
+   ],
+   "desc": [
+    "PTH pad 29 [HVOUT61] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "2c46852c-0cec-43f7-9449-a52952d5491d"
+   ],
+   "desc": [
+    "PTH pad 4 [HVOUT36] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "2d054788-17e0-4fef-bb9a-283cc34f3e2b"
+   ],
+   "desc": [
+    "PTH pad 32 [HVOUT88] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "2d957b52-6172-4d2d-bc88-3bdf338b7e7c"
+   ],
+   "desc": [
+    "PTH pad 33 [HVOUT87] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "2f4afb02-60e1-4d82-bc02-854aa2094c81"
+   ],
+   "desc": [
+    "PTH pad 43 [HVOUT47] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "2f54fd08-1d44-475f-81af-954cd0582531"
+   ],
+   "desc": [
+    "PTH pad 47 [HVOUT43] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "2f57a886-8bd8-4c24-8785-a2f29da2dd29"
+   ],
+   "desc": [
+    "PTH pad 16 [HVOUT24] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "3214edba-1751-461b-87fa-56691272bee4"
+   ],
+   "desc": [
+    "PTH pad 39 [HVOUT1] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "326ee497-d312-43cf-8bf0-015f9b9afbc9"
+   ],
+   "desc": [
+    "PTH pad 28 [HVOUT12] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "3a0ebffe-2237-4c60-895f-f9f1fde33ace"
+   ],
+   "desc": [
+    "PTH pad 26 [HVOUT94] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "3c8a7e9b-448e-4f0d-9101-da95ae5f3503"
+   ],
+   "desc": [
+    "PTH pad 30 [HVOUT10] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "3f4f6d60-acc7-4e64-ac38-fb0e3ed55e7f"
+   ],
+   "desc": [
+    "PTH pad 13 [HVOUT77] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "41320aa1-4126-4ade-8fdb-6cabfd1d4bc2"
+   ],
+   "desc": [
+    "PTH pad 17 [HVOUT73] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "42a1cae6-fe64-4c50-9dd2-cb32b88990fc"
+   ],
+   "desc": [
+    "PTH pad 28 [HVOUT92] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "4362afef-4b60-41ba-9a12-cdbaa54800ef"
+   ],
+   "desc": [
+    "PTH pad 10 [HVOUT110] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "45244845-585f-4e29-9b38-97d2b4ea9e1d"
+   ],
+   "desc": [
+    "PTH pad 7 [SDA] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "458375dd-cf8b-4efd-b609-b7023b99abca"
+   ],
+   "desc": [
+    "PTH pad 36 [HVOUT84] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "48a401a8-d8b7-4378-b5f9-05aa4b68209c"
+   ],
+   "desc": [
+    "PTH pad 19 [HVOUT71] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "4ad5ec1e-354c-4d3b-bb3d-36eccf8aacc8"
+   ],
+   "desc": [
+    "PTH pad 5 [HVOUT35] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "4f5568d3-3b74-461e-b3f8-4cb97d297015"
+   ],
+   "desc": [
+    "PTH pad 7 [HVOUT33] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "4f6327e8-dc39-44cb-ae90-b7ee9acb6a07"
+   ],
+   "desc": [
+    "PTH pad 37 [HVOUT3] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "512333f1-49f3-4ad2-9875-c01cfb05fd6c"
+   ],
+   "desc": [
+    "PTH pad 40 [HVOUT80] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "5216aab7-cc3e-490a-b4b7-6ffbe75b782c"
+   ],
+   "desc": [
+    "PTH pad 18 [HVOUT102] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "541f5671-12f0-4192-846b-08c66bd8ba05"
+   ],
+   "desc": [
+    "PTH pad 9 [GND] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "58904aca-04b6-425c-80a8-28d80c028b78"
+   ],
+   "desc": [
+    "PTH pad 3 [HVOUT117] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "5893cdbb-a038-43de-b866-885b76f46315"
+   ],
+   "desc": [
+    "PTH pad 20 [HVOUT70] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "5b24b545-1315-474c-a2ed-543765a41432"
+   ],
+   "desc": [
+    "PTH pad 10 [+12V] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "5d0d0fe9-7f20-4fd1-b311-a13b4b4b47d2"
+   ],
+   "desc": [
+    "PTH pad 29 [HVOUT91] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "5d8957ec-9226-48b2-9e2f-12f64365b23f"
+   ],
+   "desc": [
+    "PTH pad 22 [HVOUT68] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "5fdcad1c-cd07-42b0-8ed5-314d5af624e7"
+   ],
+   "desc": [
+    "PTH pad 35 [HVOUT55] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "60f68b15-6faf-4666-ae51-33aa52cf1f0a"
+   ],
+   "desc": [
+    "PTH pad 19 [HVOUT101] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "62532fdf-2dfe-4d6f-8068-d46a5c8a3ea8"
+   ],
+   "desc": [
+    "PTH pad 38 [HVOUT2] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "62c236ae-33f2-40e9-91b2-79b8e74a4ae9"
+   ],
+   "desc": [
+    "PTH pad 28 [HVOUT62] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "64d0a2bf-ead3-48dc-8369-1014c69e5df8"
+   ],
+   "desc": [
+    "PTH pad 24 [HVOUT66] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "64ebf9fe-6569-410e-ba80-bf057f5f7aba"
+   ],
+   "desc": [
+    "PTH pad 45 [HVOUT45] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6799fc43-03c3-4ea7-9759-96d881c16b30"
+   ],
+   "desc": [
+    "PTH pad 11 [HVOUT79] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "69a26892-f655-46fd-9d1f-f5e79058848a"
+   ],
+   "desc": [
+    "PTH pad 2 [/CH-X1] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6a28af62-d77b-43e7-aa80-9ea7573b5136"
+   ],
+   "desc": [
+    "PTH pad 39 [HVOUT81] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6a75c45e-c487-48d8-92fb-424fe8a3c47e"
+   ],
+   "desc": [
+    "PTH pad 26 [HVOUT64] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "6e4dfc5b-e4ab-4979-8b3d-85f484a8be9e"
+   ],
+   "desc": [
+    "PTH pad 21 [HVOUT19] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "73b75d1f-e310-4af4-9859-26ee18b659c3"
+   ],
+   "desc": [
+    "PTH pad 40 [HVOUT50] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "7465396b-3bf4-493c-afc4-bc83cb6d9c02"
+   ],
+   "desc": [
+    "PTH pad 36 [HVOUT54] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "76298807-1eb8-4394-8a38-c3d3c35b9ac3"
+   ],
+   "desc": [
+    "PTH pad 14 [HVOUT76] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "812bd20e-ecf3-4956-961f-f73b402f5ba4"
+   ],
+   "desc": [
+    "PTH pad 27 [HVOUT13] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "82d5f6f3-bd4e-4665-9f13-155bb8281241"
+   ],
+   "desc": [
+    "PTH pad 20 [HVOUT20] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "82f569c5-872a-424a-90d6-f472ce21e890"
+   ],
+   "desc": [
+    "PTH pad 14 [HVOUT26] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "85bfa70b-4042-42b5-b98f-8fee67f146b9"
+   ],
+   "desc": [
+    "PTH pad 9 [HVOUT111] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "86de45e8-69f1-4729-bc3e-1d9c06d2954d"
+   ],
+   "desc": [
+    "PTH pad 48 [HVOUT42] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "89c74112-1c23-4648-a450-47b99339b559"
+   ],
+   "desc": [
+    "PTH pad 8 [HVOUT112] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "8a5ec284-710d-42f1-8fb2-407ba7f9649f"
+   ],
+   "desc": [
+    "PTH pad 27 [HVOUT63] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "8a68d18a-1e6d-4cb3-a919-a612c2af2269"
+   ],
+   "desc": [
+    "PTH pad 25 [HVOUT65] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "8b008484-de88-45d8-bd3b-b791779d14cc"
+   ],
+   "desc": [
+    "PTH pad 15 [HVOUT25] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "8cd9d87c-58cc-416a-a59b-a7c3645af5c2"
+   ],
+   "desc": [
+    "PTH pad 27 [HVOUT93] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "8e18b610-18ab-4ba5-b4d3-197efcc1a4e1"
+   ],
+   "desc": [
+    "PTH pad 44 [HVOUT46] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "90a8f394-986e-4465-8c50-2ba9e7a72b19"
+   ],
+   "desc": [
+    "PTH pad 6 [HVOUT34] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "912419e3-513a-4cbd-961c-2dc0b3579f0c"
+   ],
+   "desc": [
+    "PTH pad 23 [HVOUT97] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "92ddb4dc-10a0-402b-aa6f-c0425b2deaf9"
+   ],
+   "desc": [
+    "PTH pad 2 [HVOUT38] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "948a5140-def5-4ed5-b1fa-f4ff714cc7cc"
+   ],
+   "desc": [
+    "PTH pad 34 [HVOUT56] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "94a8dd29-b183-4872-9290-7f7df289f80b"
+   ],
+   "desc": [
+    "PTH pad 49 [HVOUT41] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "9502a102-ec14-425e-81a5-7b93df71c5d1"
+   ],
+   "desc": [
+    "PTH pad 10 [HVOUT30] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "9785bd32-7850-41cc-aa86-3005caad249f"
+   ],
+   "desc": [
+    "PTH pad 3 [CUR_SENSE] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "983f36ce-9040-44f8-9890-d819b5882d82"
+   ],
+   "desc": [
+    "PTH pad 13 [HVOUT27] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "98ac102f-f74f-4c4c-bc04-aa57dbd86b4c"
+   ],
+   "desc": [
+    "PTH pad 31 [HVOUT89] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "9b2b7dc0-9943-480b-9a69-ac5edd3f3114"
+   ],
+   "desc": [
+    "PTH pad 34 [HVOUT86] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "9fa23c3a-65af-4cf9-8a4c-25394a670ea8"
+   ],
+   "desc": [
+    "PTH pad 38 [HVOUT52] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "a225388d-090d-4c40-bc12-2b093bdd963c"
+   ],
+   "desc": [
+    "PTH pad 39 [HVOUT51] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "a4c75891-79c8-4b08-9f06-bb3b18884025"
+   ],
+   "desc": [
+    "PTH pad 8 [+3.3V] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "a5bc40e9-59c1-4d6e-9317-f077d8c2f85c"
+   ],
+   "desc": [
+    "PTH pad 32 [HVOUT8] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "a5fb0e5b-f1f8-4cae-80c9-5b83192cd63c"
+   ],
+   "desc": [
+    "PTH pad 4 [HV_OE] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "ab4ed1d2-7d54-4a61-a4a0-52869f03c58c"
+   ],
+   "desc": [
+    "PTH pad 12 [HVOUT108] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "ac87a06d-70a1-41ef-adf5-446c41186e9d"
+   ],
+   "desc": [
+    "PTH pad 25 [HVOUT95] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "b3be1765-3218-48af-b55c-b3e313df6254"
+   ],
+   "desc": [
+    "PTH pad 12 [HVOUT28] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "b5aa8ce7-7fd9-4ec2-91d0-a42be9b8fbe9"
+   ],
+   "desc": [
+    "PTH pad 8 [HVOUT32] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "b89f9e52-27bd-4dbb-a90d-900f0378c4ae"
+   ],
+   "desc": [
+    "PTH pad 22 [HVOUT98] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "b8a70b46-a25a-42a6-95d3-f594ab0d067e"
+   ],
+   "desc": [
+    "PTH pad 35 [HVOUT85] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "ba7488f2-5abf-4bd7-b420-b681fc28918b"
+   ],
+   "desc": [
+    "PTH pad 2 [HVOUT118] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "cb264304-39db-447a-9770-18faefd63c61"
+   ],
+   "desc": [
+    "PTH pad 35 [HVOUT5] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "cc462108-bf11-42b9-9ab1-6277d7570048"
+   ],
+   "desc": [
+    "PTH pad 31 [HVOUT9] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "d034017a-a8b3-4a87-a398-80d10c974412"
+   ],
+   "desc": [
+    "PTH pad 11 [HVOUT29] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "d2d5dd93-8184-4953-9800-778ff8e16db9"
+   ],
+   "desc": [
+    "PTH pad 42 [HVOUT48] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "d308861b-1e24-411a-8268-eb4d44966f19"
+   ],
+   "desc": [
+    "PTH pad 46 [HVOUT44] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "d3349758-49de-44f8-a046-91025525f68c"
+   ],
+   "desc": [
+    "PTH pad 19 [HVOUT21] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "d51a8e65-641f-4202-9fde-18495554cc66"
+   ],
+   "desc": [
+    "PTH pad 16 [HVOUT104] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "d5edbd8b-c58e-4073-a936-faf0584d79cb"
+   ],
+   "desc": [
+    "PTH pad 9 [HVOUT31] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "de1e1e16-e5ed-418f-bc6f-50d32ce85e9b"
+   ],
+   "desc": [
+    "PTH pad 37 [HVOUT83] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "dfd0abd1-bf81-4567-a7bc-69e871e92fd9"
+   ],
+   "desc": [
+    "PTH pad 38 [HVOUT82] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e1397915-86b5-4d76-a560-9879176ee8cf"
+   ],
+   "desc": [
+    "PTH pad 29 [HVOUT11] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e212be13-e06e-4568-af79-a4f6b30b541c"
+   ],
+   "desc": [
+    "PTH pad 40 [HVOUT0] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e37439a6-691e-4226-9975-5b13be1acf23"
+   ],
+   "desc": [
+    "PTH pad 24 [HVOUT16] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e3fc283a-bb86-4bbc-80ad-e18feba05b6b"
+   ],
+   "desc": [
+    "PTH pad 22 [HVOUT18] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e40b92f8-1658-4688-9db2-8f595c2332b8"
+   ],
+   "desc": [
+    "PTH pad 30 [HVOUT90] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e4153acf-552a-4d58-86b7-15490f427c3a"
+   ],
+   "desc": [
+    "PTH pad 25 [HVOUT15] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e46f363a-7f42-4dd0-85fe-e4a2721ec311"
+   ],
+   "desc": [
+    "PTH pad 18 [HVOUT22] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e53b9c35-f766-4f73-a5d1-29bb28a47c18"
+   ],
+   "desc": [
+    "PTH pad 23 [HVOUT17] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e5be7ded-c12a-4772-961e-3615c398ca51"
+   ],
+   "desc": [
+    "PTH pad 1 [HVOUT39] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e70e2288-8f7d-47c1-b42d-15a127905c51"
+   ],
+   "desc": [
+    "PTH pad 36 [HVOUT4] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "e8b0aef6-58bd-4236-aa32-090b3dbaeecc"
+   ],
+   "desc": [
+    "PTH pad 4 [HVOUT116] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "ec1fae1d-d69a-41de-a787-f1c494ac22d7"
+   ],
+   "desc": [
+    "PTH pad 1 [/CH-X2] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "ece8055c-03c6-4695-9559-7e4c366c554a"
+   ],
+   "desc": [
+    "PTH pad 26 [HVOUT14] of P7"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "ee1cf39a-7a84-40d4-a4c4-7d60c4ead3f1"
+   ],
+   "desc": [
+    "PTH pad 20 [HVOUT100] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "ee84ea44-d4b5-4809-8fdc-e679174266ed"
+   ],
+   "desc": [
+    "PTH pad 7 [HVOUT113] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "eff33843-ec81-49f7-9173-db84e0fab7f5"
+   ],
+   "desc": [
+    "PTH pad 18 [HVOUT72] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "f5659098-3c18-48a3-b726-e9e4a58720fc"
+   ],
+   "desc": [
+    "PTH pad 41 [HVOUT49] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "f8a08629-10a5-4be2-9775-b555f8ac3933"
+   ],
+   "desc": [
+    "PTH pad 11 [HVOUT109] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "f9394b55-bdeb-4b48-8450-528da516c981"
+   ],
+   "desc": [
+    "PTH pad 1 [HVOUT119] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "f95f6690-2d70-4bf1-b785-e89d1bb4aa8f"
+   ],
+   "desc": [
+    "PTH pad 12 [HVOUT78] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "fd8e7f49-eff3-477b-84a1-55d60162de97"
+   ],
+   "desc": [
+    "PTH pad 50 [HVOUT40] of P5"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "fe91f7bd-78f2-4a7c-b761-1ca2dc5f34bc"
+   ],
+   "desc": [
+    "PTH pad 13 [HVOUT107] of P3"
+   ]
+  },
+  {
+   "type": "annular_width",
+   "severity": "error",
+   "items": [
+    "fee279d8-8626-4137-92b9-f847b1fdb9ef"
+   ],
+   "desc": [
+    "PTH pad 3 [HVOUT37] of P7"
+   ]
+  },
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000059c01071",
+    "00000000-0000-0000-0000-000059c01077"
+   ],
+   "desc": [
+    "Footprint JP3",
+    "Footprint JP4"
+   ]
+  },
+  {
+   "type": "courtyards_overlap",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-000059c01077",
+    "00000000-0000-0000-0000-000059c0107d"
+   ],
+   "desc": [
+    "Footprint JP4",
+    "Footprint JP5"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "0eff903f-ec09-4156-a6fd-646133271b1a",
+    "49b8f1f3-94b4-42ab-b4ff-199a79c20347"
+   ],
+   "desc": [
+    "Pad 5 [SDA] of U1 on F.Cu",
+    "Pad 6 [SCL] of U1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "0eff903f-ec09-4156-a6fd-646133271b1a",
+    "84be697f-ae08-4683-8e8e-96bb1755fda8"
+   ],
+   "desc": [
+    "Pad 6 [SCL] of U1 on F.Cu",
+    "Pad 7 [Net-(R7-Pad2)] of U1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "1b3da462-82df-4501-9db3-beae09b3a89c",
+    "3cfea3e6-948b-433f-af9d-c53ced450a8f"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P1",
+    "Pad 2 [GND] of P1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "1b3da462-82df-4501-9db3-beae09b3a89c",
+    "9d6c0b1e-c2d4-4b88-a9c1-27604de924e5"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P1",
+    "Pad 1 [SDA] of P1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "1e0cdab3-4ee0-402f-adeb-60518bdba586",
+    "20b15318-5062-4c97-ba2a-aee7cb8af684"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P4",
+    "Pad 2 [+3.3V] of P4 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "1e0cdab3-4ee0-402f-adeb-60518bdba586",
+    "4b60c6e3-e10d-4ac4-a392-554dd5774443"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P4",
+    "Pad 1 [SDA] of P4 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "2a5fb1f3-9457-4022-bc16-5c171400b974",
+    "463ca6e8-bb5b-4f76-9115-2b0d63b1a317"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P1",
+    "Pad 10 [+12V] of P1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "320f1601-82a9-4516-9967-49cbd1f4ba27",
+    "84be697f-ae08-4683-8e8e-96bb1755fda8"
+   ],
+   "desc": [
+    "Pad 7 [Net-(R7-Pad2)] of U1 on F.Cu",
+    "Pad 8 [+3.3V] of U1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "463ca6e8-bb5b-4f76-9115-2b0d63b1a317",
+    "fede094d-44c0-48d5-b68e-f18fb1b94044"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P1",
+    "Pad 9 [HVAC] of P1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "497d0ac0-1ac5-47a3-ad04-8d969445e5e8",
+    "fa0217fc-7916-4f58-b58c-6894dcc7f541"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P4",
+    "Pad 50 [HVOUT40] of P4 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "665c4cc9-ab2f-4dea-b489-d12e047adadc",
+    "e7a52125-a446-4b4f-8286-e93e382d12c2"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P6",
+    "Pad 50 [HVOUT0] of P6 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "665c4cc9-ab2f-4dea-b489-d12e047adadc",
+    "fa31cfb5-1b32-4d2e-aba3-02ad537ed745"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P6",
+    "Pad 49 [HVOUT1] of P6 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "68f1e825-d712-423c-b957-503fb28f77fa",
+    "b8f0abb2-3a8c-4b58-90cf-873b23f6a213"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P2",
+    "Pad 50 [HVOUT80] of P2 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "772e3655-0126-491b-9501-785260544292",
+    "fa0217fc-7916-4f58-b58c-6894dcc7f541"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P4",
+    "Pad 49 [HVOUT41] of P4 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "77539fac-4613-426d-9c73-5741007a5762",
+    "7fc6cfcd-ac28-4d26-805a-6c1a431be722"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P2",
+    "Pad 1 [SDA] of P2 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "7fc6cfcd-ac28-4d26-805a-6c1a431be722",
+    "d77547ea-112d-4de9-942e-4a372db58578"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P2",
+    "Pad 2 [+3.3V] of P2 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "9a60e8ca-e281-487b-a0c3-6566ae9ebb3e",
+    "b8f0abb2-3a8c-4b58-90cf-873b23f6a213"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P2",
+    "Pad 49 [HVOUT81] of P2 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "aa92d20b-baa2-4504-940a-b2b611d18076",
+    "da510e5f-f803-4eee-b096-f4527a18f818"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P6",
+    "Pad 2 [+3.3V] of P6 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "adf6ad23-8e45-45ee-94d5-974797702702",
+    "da510e5f-f803-4eee-b096-f4527a18f818"
+   ],
+   "desc": [
+    "PTH pad [<no net>] of P6",
+    "Pad 1 [SDA] of P6 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "cd8f0ad3-e1dc-46dd-ac57-8a5d03c1ed46",
+    "ce10d57e-ce7e-4517-b379-2af5afbf177d"
+   ],
+   "desc": [
+    "Pad 2 [Net-(JP4-Pad2)] of U1 on F.Cu",
+    "Pad 3 [Net-(JP5-Pad2)] of U1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "cd8f0ad3-e1dc-46dd-ac57-8a5d03c1ed46",
+    "e0097ce5-6338-4408-bb01-c1269ae9bfb2"
+   ],
+   "desc": [
+    "Pad 3 [Net-(JP5-Pad2)] of U1 on F.Cu",
+    "Pad 4 [GND] of U1 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "severity": "error",
+   "items": [
+    "ce10d57e-ce7e-4517-b379-2af5afbf177d",
+    "e4492904-4381-4bb0-820b-f8e7e6803225"
+   ],
+   "desc": [
+    "Pad 1 [+3.3V] of U1 on F.Cu",
+    "Pad 2 [Net-(JP4-Pad2)] of U1 on F.Cu"
+   ]
+  }
+ ],
+ "by_type": {
+  "annular_width": 130,
+  "courtyards_overlap": 2,
+  "solder_mask_bridge": 22
+ },
+ "capped_types": [],
+ "owner": {
+  "00000000-0000-0000-0000-000059c01071": "00000000-0000-0000-0000-000059c01071",
+  "00000000-0000-0000-0000-000059c01077": "00000000-0000-0000-0000-000059c01077",
+  "00000000-0000-0000-0000-000059c0107d": "00000000-0000-0000-0000-000059c0107d",
+  "00dc7798-03a6-41a8-bb96-1fc83a5ef999": "00000000-0000-0000-0000-00005af54bfb",
+  "02a898bc-c8a0-47c4-b502-44b36b2b22e3": "00000000-0000-0000-0000-00005af54bfb",
+  "04da6d25-b212-4d8b-958b-a0dc8eff0c3d": "00000000-0000-0000-0000-00005af54c35",
+  "08dc619b-3904-42cc-83ad-4032f9f9d795": "00000000-0000-0000-0000-00005af54bcb",
+  "0a7108cb-a22f-43eb-93c9-38db64c8df2e": "00000000-0000-0000-0000-00005af54bfb",
+  "0c6b4f13-33b5-45db-bdc1-228610c3ab4f": "00000000-0000-0000-0000-00005af54bfb",
+  "0dd4fb72-2025-4bb5-99fe-3b74de703e87": "00000000-0000-0000-0000-00005af54bcb",
+  "0e8141d3-ae9a-4183-875f-50a29d15bc9a": "00000000-0000-0000-0000-00005af54bcb",
+  "0ec2b73d-6633-45a4-8057-9642ccad789d": "00000000-0000-0000-0000-00005af54bcb",
+  "0eff903f-ec09-4156-a6fd-646133271b1a": "00000000-0000-0000-0000-000059c009c4",
+  "10f3f746-bacf-412a-b3ef-a60387aadcab": "00000000-0000-0000-0000-00005af54bfb",
+  "10fd024c-292c-47ed-b0e2-0870502af404": "00000000-0000-0000-0000-00005af54c35",
+  "14970953-115f-461b-a7ac-d7df40a41ca5": "00000000-0000-0000-0000-00005af54bcb",
+  "1751d3d2-7292-43b6-9f0a-40efe85cfc93": "00000000-0000-0000-0000-00005af54bcb",
+  "1ac0f001-ac5a-487b-8edb-9d4eadb709b0": "00000000-0000-0000-0000-00005af54bcb",
+  "1ad5e269-6fb1-4604-91c1-c3e9caa22a52": "00000000-0000-0000-0000-00005af54bfb",
+  "1b3da462-82df-4501-9db3-beae09b3a89c": "00000000-0000-0000-0000-000059c0107e",
+  "1b50fc04-f986-46dd-bb4c-6ea015d77bd9": "00000000-0000-0000-0000-00005af54bfb",
+  "1cf1413a-999e-48e1-ad4d-8ae60579c0e7": "00000000-0000-0000-0000-00005af54c35",
+  "1e0cdab3-4ee0-402f-adeb-60518bdba586": "00000000-0000-0000-0000-000058d1abf3",
+  "1f1e9faf-3ccb-4115-a541-d16d160e96eb": "00000000-0000-0000-0000-00005af54bfb",
+  "1f815339-d7df-4f0c-b763-523eab136cb0": "00000000-0000-0000-0000-00005af54bfb",
+  "20b15318-5062-4c97-ba2a-aee7cb8af684": "00000000-0000-0000-0000-000058d1abf3",
+  "216441f7-fccb-416c-8d56-681d150148d8": "00000000-0000-0000-0000-00005af54bfb",
+  "23d112a9-1fbd-47ac-ac9b-fe7f5654fdb5": "00000000-0000-0000-0000-00005af54bfb",
+  "26db51a9-7049-473f-ab23-31445a5d0db6": "00000000-0000-0000-0000-00005af54bfb",
+  "2a5fb1f3-9457-4022-bc16-5c171400b974": "00000000-0000-0000-0000-000059c0107e",
+  "2c46852c-0cec-43f7-9449-a52952d5491d": "00000000-0000-0000-0000-00005af54c35",
+  "2d054788-17e0-4fef-bb9a-283cc34f3e2b": "00000000-0000-0000-0000-00005af54bcb",
+  "2d957b52-6172-4d2d-bc88-3bdf338b7e7c": "00000000-0000-0000-0000-00005af54bcb",
+  "2f4afb02-60e1-4d82-bc02-854aa2094c81": "00000000-0000-0000-0000-00005af54bfb",
+  "2f54fd08-1d44-475f-81af-954cd0582531": "00000000-0000-0000-0000-00005af54bfb",
+  "2f57a886-8bd8-4c24-8785-a2f29da2dd29": "00000000-0000-0000-0000-00005af54c35",
+  "320f1601-82a9-4516-9967-49cbd1f4ba27": "00000000-0000-0000-0000-000059c009c4",
+  "3214edba-1751-461b-87fa-56691272bee4": "00000000-0000-0000-0000-00005af54c35",
+  "326ee497-d312-43cf-8bf0-015f9b9afbc9": "00000000-0000-0000-0000-00005af54c35",
+  "3a0ebffe-2237-4c60-895f-f9f1fde33ace": "00000000-0000-0000-0000-00005af54bcb",
+  "3c8a7e9b-448e-4f0d-9101-da95ae5f3503": "00000000-0000-0000-0000-00005af54c35",
+  "3cfea3e6-948b-433f-af9d-c53ced450a8f": "00000000-0000-0000-0000-000059c0107e",
+  "3f4f6d60-acc7-4e64-ac38-fb0e3ed55e7f": "00000000-0000-0000-0000-00005af54bfb",
+  "41320aa1-4126-4ade-8fdb-6cabfd1d4bc2": "00000000-0000-0000-0000-00005af54bfb",
+  "42a1cae6-fe64-4c50-9dd2-cb32b88990fc": "00000000-0000-0000-0000-00005af54bcb",
+  "4362afef-4b60-41ba-9a12-cdbaa54800ef": "00000000-0000-0000-0000-00005af54bcb",
+  "45244845-585f-4e29-9b38-97d2b4ea9e1d": "00000000-0000-0000-0000-00005af54bfb",
+  "458375dd-cf8b-4efd-b609-b7023b99abca": "00000000-0000-0000-0000-00005af54bcb",
+  "463ca6e8-bb5b-4f76-9115-2b0d63b1a317": "00000000-0000-0000-0000-000059c0107e",
+  "48a401a8-d8b7-4378-b5f9-05aa4b68209c": "00000000-0000-0000-0000-00005af54bfb",
+  "497d0ac0-1ac5-47a3-ad04-8d969445e5e8": "00000000-0000-0000-0000-000058d1abf3",
+  "49b8f1f3-94b4-42ab-b4ff-199a79c20347": "00000000-0000-0000-0000-000059c009c4",
+  "4ad5ec1e-354c-4d3b-bb3d-36eccf8aacc8": "00000000-0000-0000-0000-00005af54c35",
+  "4b60c6e3-e10d-4ac4-a392-554dd5774443": "00000000-0000-0000-0000-000058d1abf3",
+  "4f5568d3-3b74-461e-b3f8-4cb97d297015": "00000000-0000-0000-0000-00005af54c35",
+  "4f6327e8-dc39-44cb-ae90-b7ee9acb6a07": "00000000-0000-0000-0000-00005af54c35",
+  "512333f1-49f3-4ad2-9875-c01cfb05fd6c": "00000000-0000-0000-0000-00005af54bcb",
+  "5216aab7-cc3e-490a-b4b7-6ffbe75b782c": "00000000-0000-0000-0000-00005af54bcb",
+  "541f5671-12f0-4192-846b-08c66bd8ba05": "00000000-0000-0000-0000-00005af54bfb",
+  "58904aca-04b6-425c-80a8-28d80c028b78": "00000000-0000-0000-0000-00005af54bcb",
+  "5893cdbb-a038-43de-b866-885b76f46315": "00000000-0000-0000-0000-00005af54bfb",
+  "5b24b545-1315-474c-a2ed-543765a41432": "00000000-0000-0000-0000-00005af54bfb",
+  "5d0d0fe9-7f20-4fd1-b311-a13b4b4b47d2": "00000000-0000-0000-0000-00005af54bcb",
+  "5d8957ec-9226-48b2-9e2f-12f64365b23f": "00000000-0000-0000-0000-00005af54bfb",
+  "5fdcad1c-cd07-42b0-8ed5-314d5af624e7": "00000000-0000-0000-0000-00005af54bfb",
+  "60f68b15-6faf-4666-ae51-33aa52cf1f0a": "00000000-0000-0000-0000-00005af54bcb",
+  "62532fdf-2dfe-4d6f-8068-d46a5c8a3ea8": "00000000-0000-0000-0000-00005af54c35",
+  "62c236ae-33f2-40e9-91b2-79b8e74a4ae9": "00000000-0000-0000-0000-00005af54bfb",
+  "64d0a2bf-ead3-48dc-8369-1014c69e5df8": "00000000-0000-0000-0000-00005af54bfb",
+  "64ebf9fe-6569-410e-ba80-bf057f5f7aba": "00000000-0000-0000-0000-00005af54bfb",
+  "665c4cc9-ab2f-4dea-b489-d12e047adadc": "00000000-0000-0000-0000-000058d1ac50",
+  "6799fc43-03c3-4ea7-9759-96d881c16b30": "00000000-0000-0000-0000-00005af54bfb",
+  "68f1e825-d712-423c-b957-503fb28f77fa": "00000000-0000-0000-0000-00005aa57af0",
+  "69a26892-f655-46fd-9d1f-f5e79058848a": "00000000-0000-0000-0000-00005af54bfb",
+  "6a28af62-d77b-43e7-aa80-9ea7573b5136": "00000000-0000-0000-0000-00005af54bcb",
+  "6a75c45e-c487-48d8-92fb-424fe8a3c47e": "00000000-0000-0000-0000-00005af54bfb",
+  "6e4dfc5b-e4ab-4979-8b3d-85f484a8be9e": "00000000-0000-0000-0000-00005af54c35",
+  "73b75d1f-e310-4af4-9859-26ee18b659c3": "00000000-0000-0000-0000-00005af54bfb",
+  "7465396b-3bf4-493c-afc4-bc83cb6d9c02": "00000000-0000-0000-0000-00005af54bfb",
+  "76298807-1eb8-4394-8a38-c3d3c35b9ac3": "00000000-0000-0000-0000-00005af54bfb",
+  "772e3655-0126-491b-9501-785260544292": "00000000-0000-0000-0000-000058d1abf3",
+  "77539fac-4613-426d-9c73-5741007a5762": "00000000-0000-0000-0000-00005aa57af0",
+  "7fc6cfcd-ac28-4d26-805a-6c1a431be722": "00000000-0000-0000-0000-00005aa57af0",
+  "812bd20e-ecf3-4956-961f-f73b402f5ba4": "00000000-0000-0000-0000-00005af54c35",
+  "82d5f6f3-bd4e-4665-9f13-155bb8281241": "00000000-0000-0000-0000-00005af54c35",
+  "82f569c5-872a-424a-90d6-f472ce21e890": "00000000-0000-0000-0000-00005af54c35",
+  "84be697f-ae08-4683-8e8e-96bb1755fda8": "00000000-0000-0000-0000-000059c009c4",
+  "85bfa70b-4042-42b5-b98f-8fee67f146b9": "00000000-0000-0000-0000-00005af54bcb",
+  "86de45e8-69f1-4729-bc3e-1d9c06d2954d": "00000000-0000-0000-0000-00005af54bfb",
+  "89c74112-1c23-4648-a450-47b99339b559": "00000000-0000-0000-0000-00005af54bcb",
+  "8a5ec284-710d-42f1-8fb2-407ba7f9649f": "00000000-0000-0000-0000-00005af54bfb",
+  "8a68d18a-1e6d-4cb3-a919-a612c2af2269": "00000000-0000-0000-0000-00005af54bfb",
+  "8b008484-de88-45d8-bd3b-b791779d14cc": "00000000-0000-0000-0000-00005af54c35",
+  "8cd9d87c-58cc-416a-a59b-a7c3645af5c2": "00000000-0000-0000-0000-00005af54bcb",
+  "8e18b610-18ab-4ba5-b4d3-197efcc1a4e1": "00000000-0000-0000-0000-00005af54bfb",
+  "90a8f394-986e-4465-8c50-2ba9e7a72b19": "00000000-0000-0000-0000-00005af54c35",
+  "912419e3-513a-4cbd-961c-2dc0b3579f0c": "00000000-0000-0000-0000-00005af54bcb",
+  "92ddb4dc-10a0-402b-aa6f-c0425b2deaf9": "00000000-0000-0000-0000-00005af54c35",
+  "948a5140-def5-4ed5-b1fa-f4ff714cc7cc": "00000000-0000-0000-0000-00005af54bfb",
+  "94a8dd29-b183-4872-9290-7f7df289f80b": "00000000-0000-0000-0000-00005af54bfb",
+  "9502a102-ec14-425e-81a5-7b93df71c5d1": "00000000-0000-0000-0000-00005af54c35",
+  "9785bd32-7850-41cc-aa86-3005caad249f": "00000000-0000-0000-0000-00005af54bfb",
+  "983f36ce-9040-44f8-9890-d819b5882d82": "00000000-0000-0000-0000-00005af54c35",
+  "98ac102f-f74f-4c4c-bc04-aa57dbd86b4c": "00000000-0000-0000-0000-00005af54bcb",
+  "9a60e8ca-e281-487b-a0c3-6566ae9ebb3e": "00000000-0000-0000-0000-00005aa57af0",
+  "9b2b7dc0-9943-480b-9a69-ac5edd3f3114": "00000000-0000-0000-0000-00005af54bcb",
+  "9d6c0b1e-c2d4-4b88-a9c1-27604de924e5": "00000000-0000-0000-0000-000059c0107e",
+  "9fa23c3a-65af-4cf9-8a4c-25394a670ea8": "00000000-0000-0000-0000-00005af54bfb",
+  "a225388d-090d-4c40-bc12-2b093bdd963c": "00000000-0000-0000-0000-00005af54bfb",
+  "a4c75891-79c8-4b08-9f06-bb3b18884025": "00000000-0000-0000-0000-00005af54bfb",
+  "a5bc40e9-59c1-4d6e-9317-f077d8c2f85c": "00000000-0000-0000-0000-00005af54c35",
+  "a5fb0e5b-f1f8-4cae-80c9-5b83192cd63c": "00000000-0000-0000-0000-00005af54bfb",
+  "aa92d20b-baa2-4504-940a-b2b611d18076": "00000000-0000-0000-0000-000058d1ac50",
+  "ab4ed1d2-7d54-4a61-a4a0-52869f03c58c": "00000000-0000-0000-0000-00005af54bcb",
+  "ac87a06d-70a1-41ef-adf5-446c41186e9d": "00000000-0000-0000-0000-00005af54bcb",
+  "adf6ad23-8e45-45ee-94d5-974797702702": "00000000-0000-0000-0000-000058d1ac50",
+  "b3be1765-3218-48af-b55c-b3e313df6254": "00000000-0000-0000-0000-00005af54c35",
+  "b5aa8ce7-7fd9-4ec2-91d0-a42be9b8fbe9": "00000000-0000-0000-0000-00005af54c35",
+  "b89f9e52-27bd-4dbb-a90d-900f0378c4ae": "00000000-0000-0000-0000-00005af54bcb",
+  "b8a70b46-a25a-42a6-95d3-f594ab0d067e": "00000000-0000-0000-0000-00005af54bcb",
+  "b8f0abb2-3a8c-4b58-90cf-873b23f6a213": "00000000-0000-0000-0000-00005aa57af0",
+  "ba7488f2-5abf-4bd7-b420-b681fc28918b": "00000000-0000-0000-0000-00005af54bcb",
+  "cb264304-39db-447a-9770-18faefd63c61": "00000000-0000-0000-0000-00005af54c35",
+  "cc462108-bf11-42b9-9ab1-6277d7570048": "00000000-0000-0000-0000-00005af54c35",
+  "cd8f0ad3-e1dc-46dd-ac57-8a5d03c1ed46": "00000000-0000-0000-0000-000059c009c4",
+  "ce10d57e-ce7e-4517-b379-2af5afbf177d": "00000000-0000-0000-0000-000059c009c4",
+  "d034017a-a8b3-4a87-a398-80d10c974412": "00000000-0000-0000-0000-00005af54c35",
+  "d2d5dd93-8184-4953-9800-778ff8e16db9": "00000000-0000-0000-0000-00005af54bfb",
+  "d308861b-1e24-411a-8268-eb4d44966f19": "00000000-0000-0000-0000-00005af54bfb",
+  "d3349758-49de-44f8-a046-91025525f68c": "00000000-0000-0000-0000-00005af54c35",
+  "d51a8e65-641f-4202-9fde-18495554cc66": "00000000-0000-0000-0000-00005af54bcb",
+  "d5edbd8b-c58e-4073-a936-faf0584d79cb": "00000000-0000-0000-0000-00005af54c35",
+  "d77547ea-112d-4de9-942e-4a372db58578": "00000000-0000-0000-0000-00005aa57af0",
+  "da510e5f-f803-4eee-b096-f4527a18f818": "00000000-0000-0000-0000-000058d1ac50",
+  "de1e1e16-e5ed-418f-bc6f-50d32ce85e9b": "00000000-0000-0000-0000-00005af54bcb",
+  "dfd0abd1-bf81-4567-a7bc-69e871e92fd9": "00000000-0000-0000-0000-00005af54bcb",
+  "e0097ce5-6338-4408-bb01-c1269ae9bfb2": "00000000-0000-0000-0000-000059c009c4",
+  "e1397915-86b5-4d76-a560-9879176ee8cf": "00000000-0000-0000-0000-00005af54c35",
+  "e212be13-e06e-4568-af79-a4f6b30b541c": "00000000-0000-0000-0000-00005af54c35",
+  "e37439a6-691e-4226-9975-5b13be1acf23": "00000000-0000-0000-0000-00005af54c35",
+  "e3fc283a-bb86-4bbc-80ad-e18feba05b6b": "00000000-0000-0000-0000-00005af54c35",
+  "e40b92f8-1658-4688-9db2-8f595c2332b8": "00000000-0000-0000-0000-00005af54bcb",
+  "e4153acf-552a-4d58-86b7-15490f427c3a": "00000000-0000-0000-0000-00005af54c35",
+  "e4492904-4381-4bb0-820b-f8e7e6803225": "00000000-0000-0000-0000-000059c009c4",
+  "e46f363a-7f42-4dd0-85fe-e4a2721ec311": "00000000-0000-0000-0000-00005af54c35",
+  "e53b9c35-f766-4f73-a5d1-29bb28a47c18": "00000000-0000-0000-0000-00005af54c35",
+  "e5be7ded-c12a-4772-961e-3615c398ca51": "00000000-0000-0000-0000-00005af54c35",
+  "e70e2288-8f7d-47c1-b42d-15a127905c51": "00000000-0000-0000-0000-00005af54c35",
+  "e7a52125-a446-4b4f-8286-e93e382d12c2": "00000000-0000-0000-0000-000058d1ac50",
+  "e8b0aef6-58bd-4236-aa32-090b3dbaeecc": "00000000-0000-0000-0000-00005af54bcb",
+  "ec1fae1d-d69a-41de-a787-f1c494ac22d7": "00000000-0000-0000-0000-00005af54bfb",
+  "ece8055c-03c6-4695-9559-7e4c366c554a": "00000000-0000-0000-0000-00005af54c35",
+  "ee1cf39a-7a84-40d4-a4c4-7d60c4ead3f1": "00000000-0000-0000-0000-00005af54bcb",
+  "ee84ea44-d4b5-4809-8fdc-e679174266ed": "00000000-0000-0000-0000-00005af54bcb",
+  "eff33843-ec81-49f7-9173-db84e0fab7f5": "00000000-0000-0000-0000-00005af54bfb",
+  "f5659098-3c18-48a3-b726-e9e4a58720fc": "00000000-0000-0000-0000-00005af54bfb",
+  "f8a08629-10a5-4be2-9775-b555f8ac3933": "00000000-0000-0000-0000-00005af54bcb",
+  "f9394b55-bdeb-4b48-8450-528da516c981": "00000000-0000-0000-0000-00005af54bcb",
+  "f95f6690-2d70-4bf1-b785-e89d1bb4aa8f": "00000000-0000-0000-0000-00005af54bfb",
+  "fa0217fc-7916-4f58-b58c-6894dcc7f541": "00000000-0000-0000-0000-000058d1abf3",
+  "fa31cfb5-1b32-4d2e-aba3-02ad537ed745": "00000000-0000-0000-0000-000058d1ac50",
+  "fd8e7f49-eff3-477b-84a1-55d60162de97": "00000000-0000-0000-0000-00005af54bfb",
+  "fe91f7bd-78f2-4a7c-b761-1ca2dc5f34bc": "00000000-0000-0000-0000-00005af54bcb",
+  "fede094d-44c0-48d5-b68e-f18fb1b94044": "00000000-0000-0000-0000-000059c0107e",
+  "fee279d8-8626-4137-92b9-f847b1fdb9ef": "00000000-0000-0000-0000-00005af54c35"
+ },
+ "at": {
+  "00000000-0000-0000-0000-000058d1abf3": [
+   [
+    122.738,
+    76.049,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-000058d1ac50": [
+   [
+    122.738,
+    89.649,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-000059c009c4": [
+   [
+    151.4,
+    71.5,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-000059c01071": [
+   [
+    150.1,
+    77.0,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-000059c01077": [
+   [
+    151.4,
+    77.0,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-000059c0107d": [
+   [
+    152.7,
+    77.0,
+    90.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-000059c0107e": [
+   [
+    132.738,
+    48.8495,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005aa57af0": [
+   [
+    122.738,
+    62.449,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005af54bcb": [
+   [
+    136.728,
+    31.7638,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005af54bfb": [
+   [
+    100.0,
+    31.7638,
+    0.0,
+    "F.Cu"
+   ]
+  ],
+  "00000000-0000-0000-0000-00005af54c35": [
+   [
+    63.2716,
+    31.7638,
+    0.0,
+    "F.Cu"
+   ]
+  ]
+ },
+ "reference_sha256": "60cce08d76aa0919582c1be5eb86b7728d3cc13521ee988f414ef279755181e2",
+ "rules_files": {
+  ".kicad_pro": "4b7f88e995628b65b3d0a47527a2bb0b26a7f4a1664fea8c51c30a2c8318d55b",
+  ".kicad_dru": "8f792c1d7fc1ef48f336f2edbdac0b4f5d12f73fddda741fca3fcdfdba64df39"
+ },
+ "zone_refill": {
+  "zones": 0,
+  "refilled": 0,
+  "pcbnew": null
+ }
+}

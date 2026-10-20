@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__kitspace_dropbot-front-panel",
+ "source": "runs/fixtures/kitspace_dropbot-front-panel/raw.kicad_pcb",
+ "source_sha256": "495611b808b2c2ff59cb046beba98c5ef29931dcdbd9d8077d3af182aa7e7751",
+ "c_mm": 0.15,
+ "required": 205,
+ "designer": {
+  "c_mm": 0.15,
+  "wire_mm": 8225.7402,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 629.558385,
+  "vias": 227,
+  "via_spots": 59,
+  "required": 205,
+  "area_per_join_mm2": 12.582445
+ }
+}

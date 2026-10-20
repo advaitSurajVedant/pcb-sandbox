@@ -1,0 +1,52 @@
+{
+ "kicad_version": "9.0.8",
+ "errors": [
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000577ff28a"
+   ],
+   "desc": [
+    "Footprint ESP-12"
+   ]
+  },
+  {
+   "type": "malformed_courtyard",
+   "severity": "error",
+   "items": [
+    "00000000-0000-0000-0000-0000577ff28a"
+   ],
+   "desc": [
+    "Footprint ESP-12"
+   ]
+  }
+ ],
+ "by_type": {
+  "malformed_courtyard": 2
+ },
+ "capped_types": [],
+ "owner": {
+  "00000000-0000-0000-0000-0000577ff28a": "00000000-0000-0000-0000-0000577ff28a"
+ },
+ "at": {
+  "00000000-0000-0000-0000-0000577ff28a": [
+   [
+    148.501,
+    105.004,
+    0.0,
+    "F.Cu"
+   ]
+  ]
+ },
+ "reference_sha256": "8796578104aa3134a662d96fda111430c266860b990a12c87042a159f4ac3097",
+ "rules_files": {
+  ".kicad_pro": "ed5eb0ca2a056f17c3d1eb34a88c2cc2f5198444f9920821c26561b77370fcdc",
+  ".kicad_dru": "fdb99f5b3e9c09a5f60ce10f67051610eb0dc2c55f46e7803d96b0b8395367e6"
+ },
+ "zone_refill": {
+  "zones": 0,
+  "refilled": 0,
+  "pcbnew": null
+ }
+}

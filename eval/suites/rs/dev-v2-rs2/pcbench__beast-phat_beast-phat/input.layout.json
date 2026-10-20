@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__beast-phat_beast-phat",
+ "source": "runs/fixtures/beast-phat_beast-phat/raw.kicad_pcb",
+ "source_sha256": "ffa8b1a95e48683a422566671e00a6f8cec26f998051582bfb898ee335bd1303",
+ "c_mm": 0.2,
+ "required": 42,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 323.7945,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 4.5801,
+  "vias": 7,
+  "via_spots": 3,
+  "required": 42,
+  "area_per_join_mm2": 15.575688
+ }
+}
