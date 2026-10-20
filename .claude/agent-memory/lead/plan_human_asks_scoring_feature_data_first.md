@@ -13,6 +13,10 @@ ONE [human] question with its numbers (scoring change = their approval).
 The same message's other asks: a concrete example in it ("5 parts on adjacent IC pins → place side by side") becomes
 a NEW exploring line with a stored-data step 1 + park clause; a vague big build ("move-by-move neural model") gets a
 plain reply: grow it from the pieces once one pays, "tell me if you want it now".
+2nd case (c20261020-152723, "score by number of open-space chunks"): a new tie-break formula while a release is
+staged → keep it OUT of the staged release (bead note to the Referee), one-step builder [measure] task on stored
+routes (designer vs champion's 3 runs, clean boards only; formula fixed in the spec; answers separation, noise,
+overlap with the closest existing layout number, seconds a board); the launching line task defers itself so it runs next.
 **Why:** c20261020-031346; cycles 10-17..10-20 all hit the usage limit, so splitting scarce steps needs cheap step-1s.
 **How to apply:** a step cut by the usage limit that left files still counts as 1 builder step on its line; append-notes
 the cut state (what exists, unwired) to the in_progress bead. See [[plan-human-redirect-start-queued-line-park-active]],
