@@ -41,3 +41,14 @@ def test_small_board_skipped(monkeypatch, tmp_path):
     assert regions.MIN_PADS == 250
     pd = regions.pad_dump(tmp_path)
     assert pd["pads"] <= regions.MIN_PADS and not called
+
+
+def test_fixed_wiring_scales_ses_to_dsn_units():
+    from router.fr_keepout import staged
+    ses = ("(session x (routes (resolution um 10)\n (network_out\n  (net A\n"
+           "   (wire (path F.Cu 2500 1209800 -699825 1209800 -689599) )\n"
+           "   (via V 1308100 -565150)\n  )\n )))")
+    w = staged.fixed_wiring(ses, to_dsn=True)
+    assert "(path F.Cu 250 120980 -69982 120980 -68960)" in w or "(path F.Cu 250 120980 -69982 120980 -68959)" in w
+    assert "(via V 130810 -56515" in w
+    assert "1209800" in staged.fixed_wiring(ses)
