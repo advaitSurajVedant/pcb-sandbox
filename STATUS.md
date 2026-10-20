@@ -36,8 +36,8 @@
 - The open-pad switch stays untested on boards that use the full 600 s (it ran on 0 of the 5 near boards); their opens moved run to run with it idle (FlashProgrammer 1 vs 7/7/6 in js-v5's runs), so a one-run fast loop on them is weak evidence either way.
 - Cost (token report, REVIEW c20261020-081238): lead sessions are 7 of the day's 11 and 73% of its list-price estimate ($3.53 of $4.84), two PLANs at about 30 turns each; the ledger is now trimmed, so PLANs should read only the two open lines' rows and notes. Older risks word for word: `git show 2eac54ad:STATUS.md`.
 
-## Next (REVIEW c20261020-083039; nothing scored; fr-regions PARKED, pin-rows ACTIVE)
-- Builder now: pcb-3i4h (P0, pin-rows step 1 of 6, stored placements only; park clause in the bead; bead note: no fr-regions launch). Then pin-rows step 2 (the PLAN specs it from 3i4h's numbers: an opt-in row pre-pass in joint search, off by default). Then pcb-5hdy (P2, data, no line).
+## Next (PLAN c20261020-084515; nothing scored since; order confirmed)
+- Builder now: pcb-3i4h (P0, pin-rows step 1 of 6, stored placements only; park clause in the bead; bead notes: no fr-regions launch, the checked paths of js-v5's 3 stored runs, parts 1-3 first if short). Then pin-rows step 2 (the next PLAN specs it from 3i4h's numbers: an opt-in row pre-pass in joint search, off by default; its fast loop is a job launched the step after, since the job tool runs committed code only). Then pcb-5hdy (P2, data, no line).
 - Referee: no work. pcb-662x (fr-regions fast loop) and pcb-342p (its screen) DEFERRED with the line.
 - Lead, after pcb-5hdy: one [human] question with its numbers: should the tests require the designers' hand-drawn wide widths (a scoring change)?
 - Measuring cap (10 of 20, cap 4): only screens, confirms and champion steps program.md requires; pcb-5hdy is the human's ask.

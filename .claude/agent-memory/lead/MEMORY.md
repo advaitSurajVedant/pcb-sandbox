@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: a bead reading stored runs names runs/eval/<run id> (cmd.txt's 1st arg), not job ids](plan_name_eval_run_folders_not_job_ids.md) — 3i4h's paths were wrong
 - [REVIEW: smoke misses a lever gate → check a suspected format cause byte-exact before speccing](review_lever_gate_failed_read_work_files_for_cause.md) — my rg 179 was 15; parked
 - [REVIEW: a builder smoke killed at session end — its partial logs still show if the lever reached the main pass](review_killed_smoke_partial_logs_lever_check.md) — fr-regions 613
 - [PLAN: human asks a scoring-only feature (wide traces) → data task + below-class check, then 1 [human] question](plan_human_asks_scoring_feature_data_first.md) — pin-rows 10-20
