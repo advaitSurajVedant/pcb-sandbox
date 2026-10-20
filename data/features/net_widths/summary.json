@@ -1,0 +1,130 @@
+{
+ "dev-v2/small": {
+  "boards_measured": 26,
+  "boards_flagged": 8,
+  "A": 1,
+  "B": 33,
+  "below_class": 0,
+  "below_boards": []
+ },
+ "dev-v2/medium": {
+  "boards_measured": 13,
+  "boards_flagged": 6,
+  "A": 0,
+  "B": 92,
+  "below_class": 0,
+  "below_boards": []
+ },
+ "dev-v2/large": {
+  "boards_measured": 17,
+  "boards_flagged": 11,
+  "A": 0,
+  "B": 90,
+  "below_class": 0,
+  "below_boards": []
+ },
+ "place-v2/small": {
+  "boards_measured": 12,
+  "boards_flagged": 3,
+  "A": 0,
+  "B": 20,
+  "below_class": 0,
+  "below_boards": []
+ },
+ "place-v2/medium": {
+  "boards_measured": 18,
+  "boards_flagged": 11,
+  "A": 0,
+  "B": 86,
+  "below_class": 0,
+  "below_boards": []
+ },
+ "place-v2/large": {
+  "boards_measured": 5,
+  "boards_flagged": 2,
+  "A": 0,
+  "B": 35,
+  "below_class": 0,
+  "below_boards": []
+ },
+ "top_flagged_names": [
+  [
+   "GND",
+   11
+  ],
+  [
+   "VCC",
+   8
+  ],
+  [
+   "Net-(C3-Pad1)",
+   6
+  ],
+  [
+   "Net-(D1-Pad2)",
+   6
+  ],
+  [
+   "+5V",
+   5
+  ],
+  [
+   "+3V3",
+   5
+  ],
+  [
+   "Net-(C4-Pad1)",
+   4
+  ],
+  [
+   "Net-(C1-Pad2)",
+   4
+  ],
+  [
+   "Net-(C1-Pad1)",
+   4
+  ],
+  [
+   "Net-(C2-Pad2)",
+   3
+  ],
+  [
+   "Net-(C4-Pad2)",
+   3
+  ],
+  [
+   "Net-(C6-Pad1)",
+   3
+  ],
+  [
+   "Net-(C10-Pad1)",
+   3
+  ],
+  [
+   "Net-(D2-Pad1)",
+   3
+  ],
+  [
+   "Net-(R7-Pad1)",
+   3
+  ]
+ ],
+ "predictor": {
+  "rule": "power-like name token + connector/fuse/inductor/MOSFET pad + >=3 pads",
+  "test_boards": 45,
+  "B_in_test": 186,
+  "tp": 21,
+  "fp": 109,
+  "fn": 165,
+  "precision": 0.162,
+  "recall": 0.113
+ },
+ "nets_total": 3880,
+ "boards_unmeasured": [
+  "dev-v2/results.jsonl",
+  "dev-v2/summary.json",
+  "place-v2/meta.json",
+  "place-v2/rows.jsonl",
+  "place-v2/summary.json"
+ ]
+}

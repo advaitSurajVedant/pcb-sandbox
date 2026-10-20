@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-20-builder-net-widths",
+  "role": "builder",
+  "task": "pcb-5hdy",
+  "hypothesis": "designer wide copper is mostly drawn by hand with no net class (B), so only new per-net constraints could tell the router",
+  "commit": "17c78b52",
+  "config": {"script": "scripts/net_width_table.py", "flag": ">=1.5x class width and >=0.3mm, nets >=5mm"},
+  "dataset": "dev-v2 (v34 e9-r1 routed) and place-v2 (js-v5 pin34-r3 routed)",
+  "seeds": [],
+  "budget": {"wall_s": 0, "gpu_h": 0},
+  "used": {"wall_s": 60, "gpu_h": 0},
+  "outputs": ["data/features/net_widths/summary.json"],
+  "informational_metrics": {"dev_A": 1, "dev_B": 215, "place_A": 0, "place_B": 141, "router_below_class": 0, "predictor_precision": 0.162, "predictor_recall": 0.113},
+  "status": "done"
+}
