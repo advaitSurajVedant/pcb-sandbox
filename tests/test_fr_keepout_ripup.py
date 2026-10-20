@@ -10,6 +10,14 @@ def test_flag_off_by_default():
     assert repair.RIPUP is False
 
 
+def test_grid_ripup_switch_off_by_default_and_registered_command_unchanged():
+    import json
+    from router.fr_keepout import __main__ as m
+    assert m.GRID_RIPUP is False and m.RIPUP_RESERVE_S == 0.0
+    cmd = json.load(open("router/candidates/fr-keepout.json"))["command"]
+    assert "--grid-ripup" not in cmd and "--ripup-reserve" not in cmd
+
+
 def test_no_time_leaves_board_byte_identical(tmp_path):
     out = tmp_path / "b.kicad_pcb"
     out.write_text("x")
