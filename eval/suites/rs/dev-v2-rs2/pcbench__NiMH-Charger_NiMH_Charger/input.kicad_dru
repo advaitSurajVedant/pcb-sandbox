@@ -1,0 +1,3 @@
+(version 1)
+# e9 rule set (eval/rulesets.py): class widths, then part exceptions (a later rule wins)
+(rule "e9 width 1mm (Power)" (condition "A.NetName == '/GND' || A.NetName == '/VIN' || A.NetName == 'Net-(BT2-Pad1)' || A.NetName == 'Net-(BT2-Pad2)' || A.NetName == 'Net-(BT3-Pad1)' || A.NetName == 'Net-(BT3-Pad2)' || A.NetName == 'Net-(BT4-Pad1)' || A.NetName == 'Net-(BT4-Pad2)' || A.NetName == 'Net-(BT5-Pad1)' || A.NetName == 'Net-(BT5-Pad2)' || A.NetName == 'Net-(JP1-Pad1)' || A.NetName == 'Net-(JP2-Pad2)'") (constraint track_width (min 1mm)))

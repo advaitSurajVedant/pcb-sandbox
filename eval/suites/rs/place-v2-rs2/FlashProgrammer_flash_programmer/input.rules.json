@@ -1,0 +1,209 @@
+{
+ "id": "FlashProgrammer_flash_programmer",
+ "layers": 2,
+ "pads": 215,
+ "band": "medium",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.2,
+   "own": 0.2,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_via_diameter": {
+   "value": 0.6,
+   "own": 0.4,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_through_hole_diameter": {
+   "value": 0.3,
+   "own": 0.3,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.3,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.2032,
+    "own": 0.2032,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.2032,
+    "own": 0.2032,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.3302,
+    "own": 0.3302,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.6,
+    "own": 0.508,
+    "reason": "raised to max(min via pad, drill + 2 x ring)"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.2032,
+   "classes": [
+    "Default"
+   ],
+   "nets": 72
+  }
+ ],
+ "parts": [
+  {
+   "ref": "U201",
+   "uuid": "00000000-0000-0000-0000-000058c4d049",
+   "courtyard": false,
+   "min_pad_gap": 0.3302,
+   "pitch": 0.635,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.635mm <= 0.65mm, fab advanced gap at its pins"
+  }
+ ],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {
+  "courtyards_overlap": 5
+ },
+ "designer_capped": [],
+ "wide": {
+  "rule": "narrowest designer piece of the joined net outside the rule set's necks, floor 0.01 mm; written when >= 1.5 x the e9 width and >= 0.3 mm",
+  "nets": [
+   {
+    "net": "/FTDI USB Serial Interface/D+",
+    "width": 0.38,
+    "class_width": 0.2032,
+    "designer_net": "/FTDI USB Serial Interface/D+",
+    "designer_min_all": 0.381,
+    "pieces": 9,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "/FTDI USB Serial Interface/D-",
+    "width": 0.38,
+    "class_width": 0.2032,
+    "designer_net": "/FTDI USB Serial Interface/D-",
+    "designer_min_all": 0.381,
+    "pieces": 13,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "/FTDI USB Serial Interface/VBUS",
+    "width": 0.76,
+    "class_width": 0.2032,
+    "designer_net": "/FTDI USB Serial Interface/VBUS",
+    "designer_min_all": 0.762,
+    "pieces": 4,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C403-Pad1)",
+    "width": 0.5,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C403-Pad1)",
+    "designer_min_all": 0.508,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C403-Pad2)",
+    "width": 0.5,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C403-Pad2)",
+    "designer_min_all": 0.508,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C404-Pad1)",
+    "width": 0.5,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C404-Pad1)",
+    "designer_min_all": 0.508,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C404-Pad2)",
+    "width": 0.5,
+    "class_width": 0.2032,
+    "designer_net": "Net-(C404-Pad2)",
+    "designer_min_all": 0.508,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(D701-Pad2)",
+    "width": 0.5,
+    "class_width": 0.2032,
+    "designer_net": "Net-(D701-Pad2)",
+    "designer_min_all": 0.508,
+    "pieces": 1,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(D702-Pad2)",
+    "width": 0.5,
+    "class_width": 0.2032,
+    "designer_net": "Net-(D702-Pad2)",
+    "designer_min_all": 0.508,
+    "pieces": 1,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(D703-Pad2)",
+    "width": 0.5,
+    "class_width": 0.2032,
+    "designer_net": "Net-(D703-Pad2)",
+    "designer_min_all": 0.508,
+    "pieces": 1,
+    "pieces_in_necks": 0
+   }
+  ],
+  "skipped": [],
+  "frame": {
+   "offset_mm": 0.0,
+   "necked_parts": 0,
+   "courtyards": 0
+  }
+ }
+}

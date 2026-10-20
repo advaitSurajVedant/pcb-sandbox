@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__mini-whip_mini-whip",
+ "source": "runs/fixtures/mini-whip_mini-whip/raw.kicad_pcb",
+ "source_sha256": "277ffe8f4da9727c15cd0630b108a36aad51e6c6fb7beee160eb36843a3218a2",
+ "c_mm": 0.2,
+ "required": 27,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 370.4664,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 0.0,
+  "vias": 34,
+  "via_spots": 33,
+  "required": 27,
+  "area_per_join_mm2": 14.774662
+ }
+}

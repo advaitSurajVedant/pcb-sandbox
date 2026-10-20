@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+ "source": "runs/fixtures/SynthDrumTrigger_Synth_Drum_Trigger/raw.kicad_pcb",
+ "source_sha256": "12b39797a43ece38ac5c500c8845ba821da716d7ae922cb5436cbb7ce6e5995a",
+ "c_mm": 0.4,
+ "required": 51,
+ "designer": {
+  "c_mm": 0.4,
+  "wire_mm": 311.2881,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 1.956945,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 51,
+  "area_per_join_mm2": 5.493319
+ }
+}

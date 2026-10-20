@@ -1,0 +1,18 @@
+{
+ "kicad_version": "9.0.8",
+ "errors": [],
+ "by_type": {},
+ "capped_types": [],
+ "owner": {},
+ "at": {},
+ "reference_sha256": "43db184d383ed3e673934b236b7c5d2faad2e4a9dbc3fd159e8e8bbb4f8b9153",
+ "rules_files": {
+  ".kicad_pro": "b7635d427cd977723f66f254ac761b1d7e5557c05274ce918522d14d9d30125f",
+  ".kicad_dru": "a6162634d957218cb3eca259744c2f244a844805d46e78f7f46eabe25b97da24"
+ },
+ "zone_refill": {
+  "zones": 0,
+  "refilled": 0,
+  "pcbnew": null
+ }
+}

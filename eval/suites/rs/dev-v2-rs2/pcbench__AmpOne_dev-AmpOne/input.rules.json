@@ -1,0 +1,338 @@
+{
+ "id": "pcbench__AmpOne_dev-AmpOne",
+ "layers": 2,
+ "pads": 403,
+ "band": "large",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.15,
+   "own": 0.127,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_via_diameter": {
+   "value": 0.6,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_through_hole_diameter": {
+   "value": 0.3,
+   "own": 0.3,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.3,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.3,
+    "own": 0.3,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.15,
+    "own": 0.15,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.5,
+    "own": 0.5,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.8,
+    "own": 0.8,
+    "reason": "designer's class"
+   }
+  },
+  {
+   "name": "89Ohm",
+   "track_width": {
+    "value": 0.3,
+    "own": 0.3,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.5,
+    "own": 0.5,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.3,
+    "own": 0.3,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.6,
+    "own": 0.6,
+    "reason": "designer's class"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.3,
+   "classes": [
+    "Default"
+   ],
+   "nets": 79
+  }
+ ],
+ "parts": [
+  {
+   "ref": "U301",
+   "uuid": "00000000-0000-0000-0000-0000589cb9a2",
+   "courtyard": false,
+   "min_pad_gap": 0.16,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins"
+  },
+  {
+   "ref": "U302",
+   "uuid": "00000000-0000-0000-0000-0000589cb9d0",
+   "courtyard": false,
+   "min_pad_gap": 0.16,
+   "pitch": 0.5,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.5mm <= 0.65mm, fab advanced gap at its pins"
+  }
+ ],
+ "no_courtyard": [],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {},
+ "designer_capped": [],
+ "wide": {
+  "rule": "narrowest designer piece of the joined net outside the rule set's necks, floor 0.01 mm; written when >= 1.5 x the e9 width and >= 0.3 mm",
+  "nets": [
+   {
+    "net": "/TDA7498/3v3",
+    "width": 0.5,
+    "class_width": 0.3,
+    "designer_net": "/TDA7498/3v3",
+    "designer_min_all": 0.5,
+    "pieces": 37,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C304-Pad1)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C304-Pad1)",
+    "designer_min_all": 2.0,
+    "pieces": 18,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C304-Pad2)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C304-Pad2)",
+    "designer_min_all": 2.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C307-Pad2)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C307-Pad2)",
+    "designer_min_all": 2.0,
+    "pieces": 13,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C311-Pad1)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C311-Pad1)",
+    "designer_min_all": 1.0,
+    "pieces": 1,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C312-Pad2)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C312-Pad2)",
+    "designer_min_all": 2.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C315-Pad1)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C315-Pad1)",
+    "designer_min_all": 1.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C316-Pad1)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C316-Pad1)",
+    "designer_min_all": 2.0,
+    "pieces": 11,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C316-Pad2)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C316-Pad2)",
+    "designer_min_all": 2.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C317-Pad2)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C317-Pad2)",
+    "designer_min_all": 2.0,
+    "pieces": 15,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C329-Pad2)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C329-Pad2)",
+    "designer_min_all": 2.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C334-Pad1)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C334-Pad1)",
+    "designer_min_all": 2.0,
+    "pieces": 15,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C334-Pad2)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C334-Pad2)",
+    "designer_min_all": 2.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C340-Pad2)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C340-Pad2)",
+    "designer_min_all": 2.0,
+    "pieces": 12,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C344-Pad1)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C344-Pad1)",
+    "designer_min_all": 1.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C345-Pad2)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C345-Pad2)",
+    "designer_min_all": 2.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C348-Pad1)",
+    "width": 1.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C348-Pad1)",
+    "designer_min_all": 1.0,
+    "pieces": 1,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C349-Pad1)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C349-Pad1)",
+    "designer_min_all": 2.0,
+    "pieces": 11,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C349-Pad2)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C349-Pad2)",
+    "designer_min_all": 2.0,
+    "pieces": 2,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C350-Pad2)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C350-Pad2)",
+    "designer_min_all": 2.0,
+    "pieces": 15,
+    "pieces_in_necks": 0
+   },
+   {
+    "net": "Net-(C361-Pad2)",
+    "width": 2.0,
+    "class_width": 0.3,
+    "designer_net": "Net-(C361-Pad2)",
+    "designer_min_all": 2.0,
+    "pieces": 1,
+    "pieces_in_necks": 0
+   }
+  ],
+  "skipped": [],
+  "frame": {
+   "offset_mm": 0.0003,
+   "necked_parts": 0,
+   "courtyards": 0
+  }
+ }
+}

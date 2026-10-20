@@ -1,0 +1,186 @@
+{
+ "id": "newer-motor-controllers_stm32f407riser",
+ "layers": 4,
+ "pads": 241,
+ "band": "medium",
+ "board_rules": {
+  "min_track_width": {
+   "value": 0.2,
+   "own": 0.2,
+   "reason": "board's own stricter rule",
+   "designer_file_sets": true
+  },
+  "min_clearance": {
+   "value": 0.15,
+   "own": 0.0,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_via_diameter": {
+   "value": 0.6,
+   "own": 0.4,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_through_hole_diameter": {
+   "value": 0.3,
+   "own": 0.3,
+   "reason": "fab standard",
+   "designer_file_sets": true
+  },
+  "min_via_annular_width": {
+   "value": 0.13,
+   "own": 0.1,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_copper_edge_clearance": {
+   "value": 0.3,
+   "own": 0.5,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_clearance": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  },
+  "min_hole_to_hole": {
+   "value": 0.25,
+   "own": 0.25,
+   "reason": "fab standard",
+   "designer_file_sets": false
+  }
+ },
+ "classes": [
+  {
+   "name": "Default",
+   "track_width": {
+    "value": 0.5,
+    "own": 0.5,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.2,
+    "own": 0.2,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.66,
+    "own": 0.6,
+    "reason": "raised to max(min via pad, drill + 2 x ring)"
+   }
+  },
+  {
+   "name": "wide",
+   "track_width": {
+    "value": 0.3,
+    "own": 0.3,
+    "reason": "designer's class"
+   },
+   "clearance": {
+    "value": 0.2,
+    "own": 0.2,
+    "reason": "designer's class"
+   },
+   "via_drill": {
+    "value": 0.4,
+    "own": 0.4,
+    "reason": "designer's class"
+   },
+   "via_diameter": {
+    "value": 0.66,
+    "own": 0.6,
+    "reason": "raised to max(min via pad, drill + 2 x ring)"
+   }
+  }
+ ],
+ "class_width_rules": [
+  {
+   "min": 0.5,
+   "classes": [
+    "Default"
+   ],
+   "nets": 89
+  }
+ ],
+ "parts": [
+  {
+   "ref": "U1",
+   "uuid": "00000000-0000-0000-0000-000057cbf6a0",
+   "courtyard": false,
+   "min_pad_gap": 0.1978,
+   "pitch": 0.4978,
+   "clearance": 0.1,
+   "clearance_reason": "fine pitch: pin pitch 0.4978mm <= 0.65mm, fab advanced gap at its pins",
+   "neck_nets": [
+    "+3V3",
+    "/Power MOSFETS/CAN_RX",
+    "/Power MOSFETS/CAN_TX",
+    "/Power MOSFETS/CurrentA",
+    "/Power MOSFETS/CurrentC",
+    "/Power MOSFETS/DC_CAL",
+    "/Power MOSFETS/EN_GATE",
+    "/Power MOSFETS/FAULT",
+    "/Power MOSFETS/H1",
+    "/Power MOSFETS/H2",
+    "/Power MOSFETS/H3",
+    "/Power MOSFETS/HALL_1",
+    "/Power MOSFETS/HALL_2",
+    "/Power MOSFETS/HALL_3",
+    "/Power MOSFETS/L1",
+    "/Power MOSFETS/L2",
+    "/Power MOSFETS/L3",
+    "/Power MOSFETS/LED_GREEN",
+    "/Power MOSFETS/LED_RED",
+    "/Power MOSFETS/MISO_ADC_EXT",
+    "/Power MOSFETS/PC1",
+    "/Power MOSFETS/PC3",
+    "/Power MOSFETS/PC8",
+    "/Power MOSFETS/PC9",
+    "/Power MOSFETS/RX_SCL_MOSI",
+    "/Power MOSFETS/SCK_ADC_EX",
+    "/Power MOSFETS/SERVO",
+    "/Power MOSFETS/TEMP_MOTOR",
+    "/Power MOSFETS/TX_SDA_NSS",
+    "/Power MOSFETS/USB_DM",
+    "/Power MOSFETS/VBUS_SENSE",
+    "/Power MOSFETS/V_SENSE1",
+    "/Power MOSFETS/V_SENSE2",
+    "/Power MOSFETS/V_SENSE3",
+    "Net-(C1-Pad2)",
+    "Net-(C11-Pad2)",
+    "Net-(C2-Pad2)",
+    "Net-(C3-Pad2)",
+    "Net-(C4-Pad2)",
+    "Net-(P1-Pad2)",
+    "Net-(P1-Pad4)",
+    "Net-(U1-Pad2)",
+    "Net-(U1-Pad28)",
+    "Net-(U1-Pad3)",
+    "Net-(U1-Pad4)",
+    "Net-(U1-Pad50)",
+    "Net-(U1-Pad54)",
+    "Net-(U1-Pad55)",
+    "Net-(U1-Pad56)"
+   ],
+   "neck": 0.2,
+   "neck_reason": "neck: class width does not fit between the pads; no courtyard, so by net"
+  }
+ ],
+ "no_courtyard": [
+  "U1"
+ ],
+ "skipped": [],
+ "pads_without_uuid": 0,
+ "designer_by_type": {
+  "courtyards_overlap": 2
+ },
+ "designer_capped": []
+}

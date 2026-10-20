@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__badge2016_Badge_init",
+ "source": "runs/fixtures/badge2016_Badge_init/raw.kicad_pcb",
+ "source_sha256": "47c9ade8b9706c13e971166f35051c0d619ac369aaae85fd2f559e36aa8a5d11",
+ "c_mm": 0.2,
+ "required": 80,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 458.4314,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 2.361372,
+  "vias": 1,
+  "via_spots": 1,
+  "required": 80,
+  "area_per_join_mm2": 3.724755
+ }
+}

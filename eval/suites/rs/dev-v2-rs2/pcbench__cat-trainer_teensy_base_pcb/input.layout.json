@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__cat-trainer_teensy_base_pcb",
+ "source": "runs/fixtures/cat-trainer_teensy_base_pcb/raw.kicad_pcb",
+ "source_sha256": "419b295f439e13550882b1680c37934710077e00c6f28d22e1f01f2158c596ae",
+ "c_mm": 0.1524,
+ "required": 62,
+ "designer": {
+  "c_mm": 0.1524,
+  "wire_mm": 778.6965,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 25.924706,
+  "vias": 3,
+  "via_spots": 2,
+  "required": 62,
+  "area_per_join_mm2": 6.738861
+ }
+}

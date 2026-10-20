@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__wavegen_waveform-generator",
+ "source": "runs/fixtures/wavegen_waveform-generator/raw.kicad_pcb",
+ "source_sha256": "4e09578bdebfd99fd90fec0b0d3140823b302f1580da3dd268c5602ec8bdbb78",
+ "c_mm": 0.1778,
+ "required": 146,
+ "designer": {
+  "c_mm": 0.1778,
+  "wire_mm": 1006.7383,
+  "side_by_side": 0.230342,
+  "side_by_side_mm": 231.894,
+  "wasted_mm2": 29.147432,
+  "vias": 55,
+  "via_spots": 39,
+  "required": 146,
+  "area_per_join_mm2": 3.387534
+ }
+}

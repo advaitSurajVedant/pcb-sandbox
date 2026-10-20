@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__karabas-nano_karabas-nano-revB",
+ "source": "runs/fixtures/karabas-nano_karabas-nano-revB/raw.kicad_pcb",
+ "source_sha256": "def07a18599dc8c9cfe4d2af6a36a1ca4889fa81a97c3f349873bfc076e778cc",
+ "c_mm": 0.2,
+ "required": 613,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 9921.6393,
+  "side_by_side": 0.452779,
+  "side_by_side_mm": 4492.308,
+  "wasted_mm2": 315.990896,
+  "vias": 555,
+  "via_spots": 351,
+  "required": 613,
+  "area_per_join_mm2": 7.466865
+ }
+}

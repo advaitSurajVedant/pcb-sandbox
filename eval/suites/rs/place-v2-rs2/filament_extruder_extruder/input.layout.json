@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "filament_extruder_extruder",
+ "source": "runs/fixtures/filament_extruder_extruder/raw.kicad_pcb",
+ "source_sha256": "d215555488f695a43cb27c9aaebe61d67cfe2453385baf472bfbb8a9463203d4",
+ "c_mm": 0.2,
+ "required": 91,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 983.4813,
+  "side_by_side": 0.034024,
+  "side_by_side_mm": 33.4622,
+  "wasted_mm2": 40.627468,
+  "vias": 4,
+  "via_spots": 4,
+  "required": 91,
+  "area_per_join_mm2": 7.497841
+ }
+}

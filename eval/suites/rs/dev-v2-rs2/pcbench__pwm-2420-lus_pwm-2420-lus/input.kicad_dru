@@ -1,0 +1,7 @@
+(version 1)
+# e9 rule set (eval/rulesets.py): class widths, then part exceptions (a later rule wins)
+(rule "e9 width 0.4mm (Power)" (condition "A.NetName == '+3V3' || A.NetName == '+5V' || A.NetName == 'GND'") (constraint track_width (min 0.4mm)))
+# e10 wide widths (eval/wide.py): the designer's narrowest width outside the necks, before the part rules
+(rule "e10 wide 0.5mm" (condition "A.NetName == '/Power Supply/BAT_INPUT' || A.NetName == 'Net-(C10-Pad1)' || A.NetName == 'Net-(C14-Pad1)' || A.NetName == 'Net-(R16-Pad1)'") (constraint track_width (min 0.5mm)))
+(rule "e9 fine pitch U1" (condition "(A.memberOfFootprint('U1') || B.memberOfFootprint('U1')) && A.Type != 'Zone' && B.Type != 'Zone'") (constraint clearance (min 0.1mm)))
+(rule "e9 neck U1" (condition "A.intersectsCourtyard('U1')") (constraint track_width (min 0.25mm)))

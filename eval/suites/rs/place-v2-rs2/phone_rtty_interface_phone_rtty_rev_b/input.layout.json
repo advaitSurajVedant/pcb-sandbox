@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "phone_rtty_interface_phone_rtty_rev_b",
+ "source": "runs/fixtures/phone_rtty_interface_phone_rtty_rev_b/raw.kicad_pcb",
+ "source_sha256": "50a261dd5c56ffe7e5072d036da0837ffbb25d68a503f307d2b031696409b207",
+ "c_mm": 0.2,
+ "required": 67,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 360.8218,
+  "side_by_side": 0.0,
+  "side_by_side_mm": 0,
+  "wasted_mm2": 1.743171,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 67,
+  "area_per_join_mm2": 3.76978
+ }
+}

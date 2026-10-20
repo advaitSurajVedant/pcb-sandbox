@@ -1,0 +1,937 @@
+{
+ "suite": "place-v2-rs2",
+ "form": "rs",
+ "version": 1,
+ "evaluator": "e10",
+ "successor_of": {
+  "suite": "place-v2",
+  "manifest": "eval/suites/place-v2.json",
+  "sha256": "de7d9abe620190cd286b9f4b40f2ee9d20c14a67a01a0c83e31b07f0448eb75b"
+ },
+ "generator": {
+  "path": "eval/rulesets.py",
+  "sha256": "afd92676c9e6e7fbcb34a65407df5539000edbe24d771fd49e3c485f8e927766"
+ },
+ "required_generator": {
+  "path": "eval/connectivity.py",
+  "sha256": "342088897d03d87cc94a5220a5838a61b582fce1a0b449d4d96598c130ca8b71"
+ },
+ "layout_generator": {
+  "path": "eval/layout.py",
+  "sha256": "63bfb3a81079a1bd2bde37fbdb633f06aea05b4f368d14902c7504c55ec43871"
+ },
+ "layout_designer": {
+  "wire_mm": 46307.624,
+  "side_by_side_mm": 6329.5332,
+  "wasted_mm2": 1417.7726,
+  "vias": 1625,
+  "via_spots": 1259
+ },
+ "kicad_version": [
+  "9.0.8"
+ ],
+ "bands": {
+  "small": 12,
+  "medium": 18,
+  "large": 5
+ },
+ "rule": "every old file byte for byte, except input.kicad_pro (the rule set); input.kicad_dru, input.rules.json and input.designer.json added (eval/rulesets.py); input.required.json added (the designer's required connections on the suite's own nets, eval/connectivity.py); e10: input.kicad_pro, input.kicad_dru and input.rules.json carry the designers' wide widths (eval/wide.py) on boards that have a wide net, the other files are the e9 rs suite's",
+ "required": {
+  "required_suite_nets": 4065,
+  "required_all": 4078,
+  "designer_open": 17,
+  "pads_minus_1": 4095,
+  "designer_pads_ambiguous": 0
+ },
+ "base": {
+  "suite": "place-v2-rs",
+  "manifest": "eval/suites/rs/place-v2-rs/place-v2-rs.json",
+  "sha256": "44b1e86d55dfc74de661cff4dfc865ea405ac4b873d64af2966ffe28e3db6ae6"
+ },
+ "wide_generator": {
+  "path": "eval/wide.py",
+  "sha256": "a4a7f953f4d24e6cd1f852111797a0aa99aa2896eaeafc4ae4f1e6da97b0f0d5",
+  "rule": "narrowest designer piece of the joined net outside the rule set's necks, floor 0.01 mm; written when >= 1.5 x the e9 width and >= 0.3 mm"
+ },
+ "wide": {
+  "boards": 10,
+  "nets": 134
+ },
+ "boards": [
+  {
+   "id": "DasBlinkinput_Das_Blinkinput",
+   "pads": 93,
+   "band": "small",
+   "sha256": {
+    "fixed.json": "1312c76c42863b39ce803dd3d421f3fcf50d128ce163bb465dc4ae7b7a92e0a4",
+    "input.designer.json": "b58036c65466498c0773ae4e584fbfe0cb04dd8f23318ca815f40963e99bb94f",
+    "input.kicad_dru": "9037627e7af0159dd5a740f057f5aec727789f6ddcc776ef615788e68e81c223",
+    "input.kicad_pcb": "086495422318c0709c373573eeb596801d6256cce279f668e1185c15cc8cc945",
+    "input.kicad_pro": "ac78fac470995be16d082cbc0194744699460f4d3a254145633bdf3843383900",
+    "input.layout.json": "dec38da602d7b773a109d6f2e7510c1f27808f94a50eb6d39952ee51f3c90eb1",
+    "input.required.json": "4df8f401ed2529cbdea0f9a0f7fcd68f1dfc05ba6edcf410de8d7c085c1197c9",
+    "input.rules.json": "d862b7969d87ca7d3df159b9c06487f071f05dd2208cb528f2f95787d578a13d",
+    "reference.kicad_pcb": "79fef49e2044bfd3e641d0838cfa33853709ca1d1175eef6de13a0160fff4499",
+    "reference.kicad_pro": "fc86e233be419feeee5e0a5dc0d70d0776934c605523b600f4770cf51ff5fa4c"
+   },
+   "required": {
+    "required_suite_nets": 72,
+    "required_all": 72,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 72
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "ESP07-Breakout_ESP07-Breakout",
+   "pads": 89,
+   "band": "small",
+   "sha256": {
+    "fixed.json": "b7ab1383d22127118cece305cec9319917eebed2234fa1483256f80e31a0a354",
+    "input.designer.json": "8ddc7c78190d61033c35aae650cf740f7414cc48f438361061622f20391f556e",
+    "input.kicad_dru": "c6e1318cea50ed9be0790741b18dadaf1561435b4db9dd10cbae798e58875dc7",
+    "input.kicad_pcb": "3ccf098509edbb482e383adc41c84f0ab8052a6b79631567384bb35c9087adac",
+    "input.kicad_pro": "47981292f18bbdae66b0b1d86bbf23c3144a8ae5a6732847818641ddff50dc98",
+    "input.layout.json": "dad1600ce7ab3d3f9e194582fa76b0aefc3f704b7efe4dfe3050747bb3c2f77b",
+    "input.required.json": "8e68e78d89df4fc05ca05a399996c8085a5d8396ae812a2aa50d7fb7c7dfdf14",
+    "input.rules.json": "ec1d6177774526673e068f906084d43a7d69332cc53980611620089413617b78",
+    "reference.kicad_pcb": "b2706e38b0d691cf49c6197fdf5f339aa48f52bcc5251c2fb13dd6affb03080a",
+    "reference.kicad_pro": "6222e3402b3eff2ee09895b49c93ed42c5f952cc3cc7f58c922b0e2a92a80515"
+   },
+   "required": {
+    "required_suite_nets": 65,
+    "required_all": 65,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 65
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "FlashProgrammer_flash_programmer",
+   "pads": 215,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "1d808158c80085ba0d917de152f3075a2a01071cf531ec46b19458ca63c31782",
+    "input.designer.json": "8bf81f2aef3215f5be6656571ea32e80ee767146e1e9e91a948582ae63c18b1f",
+    "input.kicad_dru": "3a35c29d6462874797cff41f1da5d66a10774be416491b60159373b6849aef57",
+    "input.kicad_pcb": "6614c8fe6781967533e4126fb731f9997c603707dbb5a0af2ed5df455d761dc8",
+    "input.kicad_pro": "6b0086e4bf0fde5663df59cb5f5cc4c253b78b40d84c1661caca077ec7fe4716",
+    "input.layout.json": "9a26f4f682d7d476c73510ec3c945b2a7b4dc2a5651e97df77f2294af51ac29f",
+    "input.required.json": "5850ea305abcecd2663753d17963fb5ef5e6d3e3cd7ad17ed009743f3102e964",
+    "input.rules.json": "4639cf6f9a0170199ab11190ba71ff4888636b612a4d306b5278523b8b76f802",
+    "reference.kicad_pcb": "ad965c6d0025f45767333671d209af6b291abb964873c2fbc94444fe04c49d32",
+    "reference.kicad_pro": "da295163a0d1d65f3e3671797995f2ed109a2201025188a6f5b0cad5cb958a48"
+   },
+   "required": {
+    "required_suite_nets": 141,
+    "required_all": 141,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 141
+   },
+   "wide_nets": 10
+  },
+  {
+   "id": "LED_port-status_LED_port-status",
+   "pads": 153,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "3a1f45cf4f710b0ae46cde869c4a115499fc67e6980cc0ea498a71a451a1388b",
+    "input.designer.json": "d99370ac18db2bae2c5f18cb18dc021f3d5599c8cc39af8756220fe127c10720",
+    "input.kicad_dru": "5fb61ce534f456fb7b9a1b5457969a9370be47e84d1be08b0bbd52eb9fa63fa9",
+    "input.kicad_pcb": "e65472ff1fecc7bf85ff375028ceff39b62a24f47b00d8cc412959fdce17cdd1",
+    "input.kicad_pro": "70553d1fd56a06fd7a21f429bb72a29e0a5b6589a6f79e65959c9722df714c86",
+    "input.layout.json": "248e8e10a3cc4ca3e70c784bade251bcb3e9c213fc554bc9ca307015bc3190a6",
+    "input.required.json": "4025ec193e9afdabbcece84aa2140ad2973d8eedceee503dec0b390e3cf85f1e",
+    "input.rules.json": "cbcca7a0d77a9c6267f70139711c86a5de5174bb508874192ec823d398e22d74",
+    "reference.kicad_pcb": "4685cc8a615d5eb3053de32625a8c674475dc78ed87c9653d9bdccfbd588fc46",
+    "reference.kicad_pro": "89167541f529abafdc11071a51c3e926c3a8aa6c45edd116c271a660565c8e15"
+   },
+   "required": {
+    "required_suite_nets": 136,
+    "required_all": 136,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 136
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "LiPoSensor_lipo_sensor",
+   "pads": 116,
+   "band": "small",
+   "sha256": {
+    "fixed.json": "c7e13f78c7caee6f56c007acfdc9241e08170a7c334121c324d943089e2deec0",
+    "input.designer.json": "14700f7610574f88a1362b12955730a48e38797e45144d214b11271c796771e2",
+    "input.kicad_dru": "26504a682fc005a78027031ab4e5693e43b00ae10a7b12c76ab9610d1b3e7cfc",
+    "input.kicad_pcb": "a0a9aa6b2c8c3ed7d9da001299caf8d1a84c8b41811ff51b9ab94b1f83b65553",
+    "input.kicad_pro": "c5fb7a158d9a3490b19df328d7ff7c5ae627b562e8956d265712680c1ac6f688",
+    "input.layout.json": "1e0729cb3983309953999d1d76556f6f9e4c1f605e20aec44b37bebeeeeb60b2",
+    "input.required.json": "d648efc8c6088be605362ecd3fd7d76a4122e1d1b503a5c811789f17fd48b1f2",
+    "input.rules.json": "14c80510024cb5f7b0c6365f5f6c109302dfb3940e5d4ef7ebbd5e29a198140b",
+    "reference.kicad_pcb": "eda6c2db285834a15f71ea594391af6a7ead1a436e6fa42cdafd40739b9f943e",
+    "reference.kicad_pro": "c1cc3e10cfba5ac0f35cf5fc1b5ae854500de5a3daab439ffed70599fef79dbf"
+   },
+   "required": {
+    "required_suite_nets": 66,
+    "required_all": 66,
+    "designer_open": 6,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 72
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M",
+   "pads": 110,
+   "band": "small",
+   "sha256": {
+    "fixed.json": "78e3dc15a77c180fbb6ad65a36ba61ce7d7649a089251296e9cba76c0d4555ef",
+    "input.designer.json": "d137f42d50c7bfafd20427c3a32d11cb4406ac31eb8c98a59b9eb0c3aa0e44a9",
+    "input.kicad_dru": "fdb99f5b3e9c09a5f60ce10f67051610eb0dc2c55f46e7803d96b0b8395367e6",
+    "input.kicad_pcb": "15c7b5a0f1598147fa5d5bcb9c32c37c495eb96a572b1fe8078f876ed5e5a7f9",
+    "input.kicad_pro": "b30c6a5868268dcdc33b9d5cf26bf98714d30d78d50a538cd26e4fcfc33ff1e4",
+    "input.layout.json": "4aa57902adae368826ef2d8bb02d37cdf046f93c869c79aa6dcabf3e76d1d436",
+    "input.required.json": "90f881b967f2a638e849c5b0ec35f2ebb58c74cb06fe0865a60894c160093466",
+    "input.rules.json": "a7678ac32fbc902569dc53d97658d3e23e3c5359661fbe63a04c92cd03f5304c",
+    "reference.kicad_pcb": "91108d91e665d966c2a390083081ffe620d0ac630b5c1ba73b2d8f2da0453518",
+    "reference.kicad_pro": "79a31382a5d8cbe81e00d431ffe0ac5e6f84f2f43d8e0429fba16662461ca397"
+   },
+   "required": {
+    "required_suite_nets": 74,
+    "required_all": 74,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 74
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "NRC2016_z80",
+   "pads": 350,
+   "band": "large",
+   "sha256": {
+    "fixed.json": "11cb09a6599bce93cfdfeebc31715384b40008c9f1946504f566a54d8006a9a3",
+    "input.designer.json": "a2f940c1d6a3929e1612b04b9957fe05022fe079ecb659abfdd51c72808b7239",
+    "input.kicad_dru": "e0322838e1b9a4a2bf7e268776f83cd04dab41140c31b7d1209741b51a3dd7ba",
+    "input.kicad_pcb": "392c5c4061872e5555822f2a4e5de6391da317aa7c30f0a455c6249e6e6469f9",
+    "input.kicad_pro": "c473268103e96a9ef76f582a859e061b1bdb7b61bd3a1d7314b215574b00857e",
+    "input.layout.json": "f40c0e4661c8e4f55370e32221bf1fd34c625bd4a4eb3994e0e322051680d2da",
+    "input.required.json": "4ba0e742113174fc4b0732bd8bc6e7730461c8b2b0510ffddaec657fc0b3ebd7",
+    "input.rules.json": "ce8ed256db0a8ddee87eac7c3db555c4b1367e84f0146df9cf4f7666226eeae9",
+    "reference.kicad_pcb": "72ac247bd23a19ba2b439656229d6c54c8d46a85df086369678222d0620cc555",
+    "reference.kicad_pro": "b1d4d9a1103eefc0a8f1ea78efa8c49258d778710e23fdf59158467f89e34e0d"
+   },
+   "required": {
+    "required_suite_nets": 290,
+    "required_all": 290,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 290
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "NavigationThing_NavigationThing",
+   "pads": 132,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "481e68048103878878ac9ec973fcb350909cf172a5c0d68e6a8bcee874e41d08",
+    "input.designer.json": "83b989742fe5bf1cba6281a72f4b6ec50c6d941e619ef8726b9359911d491eae",
+    "input.kicad_dru": "56b91a685859a8ee9b23abaf0d67227b12daafa03192cc3ffc5cb8e4b97242bb",
+    "input.kicad_pcb": "502bbe14777999d9fd3dd68400a48d286becadbe0e1701447d79e1d1d1a3652b",
+    "input.kicad_pro": "719f881586ab50eeb9a1353ae40aa9a698eee361ee6293b2d92fd503641ef685",
+    "input.layout.json": "a75586a8d99ecc0c85172602ee0cf0c231de3ba89389fa415cb9dc5967a59513",
+    "input.required.json": "038536879a8378cc8c4a284a0a936e3594476c663e0daa2b94fbde79953711ae",
+    "input.rules.json": "deaef899fc1de87920772897eae291f26945506ae711fd00c86e905d400b0625",
+    "reference.kicad_pcb": "8349a70028bcaf40f5597e95c349d5e0f5aeee7f7ce42c441d196317ad9e3d2a",
+    "reference.kicad_pro": "9fabaf187545789976e986a647bc2437d99eac927a5c74a50f37542beef3752d"
+   },
+   "required": {
+    "required_suite_nets": 90,
+    "required_all": 90,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 90
+   },
+   "wide_nets": 15
+  },
+  {
+   "id": "NiMH-Charger_NiMH_Charger",
+   "pads": 80,
+   "band": "small",
+   "sha256": {
+    "fixed.json": "4b232a9f85459b5437cf6ca4c8617de665388b96d8a093301789cfbca15c4730",
+    "input.designer.json": "cb952bd9a99a8744327da1c3cb0374a7210f0fc8823344b3473ba3ef4ac0f007",
+    "input.kicad_dru": "03790d1918c384b3d96014ce1c7d2089faf23b56cb38189b1255d94b09e9b5fb",
+    "input.kicad_pcb": "49ffef9eab744eee585983ba0c5cd8f34ec17a37164b3bca919f4f2c2637c66e",
+    "input.kicad_pro": "585433ddb6f7beb62fcca24730dec5ef6c88d15715bbcdcd140f16ca4956794f",
+    "input.layout.json": "047726efab977ae734c1163741c537258eeeee9f2402c96e6271cb238cf5d732",
+    "input.required.json": "24459757c58d09060338b4f069d1f65c528609de16b2a4fd68e546554d3dc971",
+    "input.rules.json": "982451e4d671a8500534a3edef12dd738d5e1014837fd8645df369cf8e254593",
+    "reference.kicad_pcb": "614f81a572204c11d2fc615853d536875026386cbdc8e3f06fcc1f27af62dbc2",
+    "reference.kicad_pro": "5e4227f4cf546c38da9cf22611b01de159afba517afbd26bcaa556c1cc5cd8b7"
+   },
+   "required": {
+    "required_suite_nets": 45,
+    "required_all": 45,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 45
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "pads": 540,
+   "band": "large",
+   "sha256": {
+    "fixed.json": "3b217cbf05d19ab7c14ba1e707734fd6b42e07f5a133bdc1a6d4ecda4c2b4916",
+    "input.designer.json": "6f282e94d736bf3c1a9fcc4ff2138c02c76b90631257890a557b0c6dfcc79b3f",
+    "input.kicad_dru": "a92dd57661914f89b6f98ab1c2832e9492a2cc7634f08568abc73be9621786f7",
+    "input.kicad_pcb": "1a91a01406b7cfbb4ae99728b7899150168da2fe4f2e7a06d761d7916c266fd2",
+    "input.kicad_pro": "3a1c25647c3db694d44991ac9f108b7ac82f2e4df2795aa67970422f4472b33e",
+    "input.layout.json": "776009ae401b62dc283d72dfa816c0a6794fec9360f0a613a7ebcac2dd8d6493",
+    "input.required.json": "82fa0f7ac1dbd58f809ef1c9b834d24de817939a8d3d9760aef832a97de7e51a",
+    "input.rules.json": "273f3c2db7d5fbd1340be64e5f82b3b8ccc6cc9e5d41499db2b9916fb3e2dab0",
+    "reference.kicad_pcb": "cbc014ed15d0802c3d407f9ea8b7b5da8cf14fe33194c5a88f15f67de801033a",
+    "reference.kicad_pro": "3a62031fab0e98b277dad7895d455a97091ffe7e8a5fbc9c9566288241c9d429"
+   },
+   "required": {
+    "required_suite_nets": 382,
+    "required_all": 383,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 383
+   },
+   "wide_nets": 3
+  },
+  {
+   "id": "PCB_small_halogen_replacement",
+   "pads": 89,
+   "band": "small",
+   "sha256": {
+    "fixed.json": "90dca89e821d99482718f825065352635e1c1ec05486a980e39e020362a566ab",
+    "input.designer.json": "646ad9bcb7d65b8059d6837bf30bf4e171f27781a4ff1adcb751d5ef0d61c863",
+    "input.kicad_dru": "5379b4a540e54886b07a03c11c099a3991545b440bd7c2e2fc417d1bdbd98b90",
+    "input.kicad_pcb": "ce055cf39ea2c960204a83e0a78d5da4ea2628bf6ee1e6306d2dc1d5bafd0012",
+    "input.kicad_pro": "092f0c8c71d991be8ff4042b8483d27b94c5b55fe55870beaf355d1c18b9275d",
+    "input.layout.json": "3f9a3285da548aea85fc862b8dad27504c22f75affc91877287beebf958d23c5",
+    "input.required.json": "5e41c72c0a2e32755197251ec59116b28c17e10c97fa5bd461a03c904e867837",
+    "input.rules.json": "32f80fb7563f814acd8805d6b3fac8c30b788882dd2d426cfdc2f5d3bb2a3ee4",
+    "reference.kicad_pcb": "5be51e6a6f43e448ffe1e826ffd34b8778c0e8924ecd3b7712106723c98d953c",
+    "reference.kicad_pro": "227fcb6187290ac6f97adcc625e9e94873ef0b342a33f25f86f130c5afdce9e7"
+   },
+   "required": {
+    "required_suite_nets": 52,
+    "required_all": 52,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 52
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "Photodiode_dethead",
+   "pads": 54,
+   "band": "small",
+   "sha256": {
+    "fixed.json": "9ca42586b99449a390a8eb9a1597f597aa16ad5cd880ad1209b327403b88f81f",
+    "input.designer.json": "a8145eacac69321380edd915e3002022ad7fd51eb01d5491e3abd991710e7ef9",
+    "input.kicad_dru": "fdb99f5b3e9c09a5f60ce10f67051610eb0dc2c55f46e7803d96b0b8395367e6",
+    "input.kicad_pcb": "e02122f57afd5027b5abd1a38fd58fcc5f1fd254d8c80fafab1419c3e112ddbe",
+    "input.kicad_pro": "879d30c6e06b464ebab12a8f333fdff517e6f2ce6d95b7dcfff8a179e6c97a1c",
+    "input.layout.json": "e696c1582dec03779c39bd4c13d9fd46e9b89714eac74d0630cd6cc06ee4e226",
+    "input.required.json": "33b4d5671fd819bc2e2c7a41786a6fe243a03f90ca1d62512ffa98541a623d26",
+    "input.rules.json": "8138ca67175d4f5431bad0d59c0dab6166d30dce1f9fb473a49c6bcf0d0cc5c0",
+    "reference.kicad_pcb": "cfc581e1dd106d1cedee5dd0a39210741f8c7c0fa42684fd6c1381188c68aa5a",
+    "reference.kicad_pro": "7460a279dd0e9cdb1af899f3de6d66296cd5961598e101b8bdadc8d07242817d"
+   },
+   "required": {
+    "required_suite_nets": 40,
+    "required_all": 40,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 40
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "Prototyping_Workshop_Prototyping_PCB",
+   "pads": 135,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "92f21af5b2d799e7ebcb6ccd074874ee2bdb5ffa8a72e27d3e59ad20d23c1898",
+    "input.designer.json": "2408b16b0535b95d50593714729cf06141e9dfbbd74c83fb0b7da1de1c75ee4b",
+    "input.kicad_dru": "8daf80e3d943ffaf94583c2f0f585d61407b54f7b9c9f3e94587b015048be9d0",
+    "input.kicad_pcb": "abcadd694cf88ce03e317c320d851c726e701439edeb5349858a9231ab0b7169",
+    "input.kicad_pro": "a7d5520864b0e08b7d47c2afa546293fe3f61d64454fcdc34df6cc40c5e0fe40",
+    "input.layout.json": "52e4e3d084b0815d6b726751b968ce9653de419454b6ef89e77217977580a42d",
+    "input.required.json": "0225f479e191beb7a8908be450c40e1039b46689c960b0048998915374ea1ac1",
+    "input.rules.json": "f56e082427a47e67cbe956ef51931df5da94195a359ffc09722f8828fd232a90",
+    "reference.kicad_pcb": "ef7a42baac7037e9beb372e423be922a2ad88bd94823b86ba02f50525f506082",
+    "reference.kicad_pro": "fdfd6f9808659cc750ca40abed331fa7cfd65cbc1c8f7795c77eaf40c0d4bbef"
+   },
+   "required": {
+    "required_suite_nets": 80,
+    "required_all": 80,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 80
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "S4A-Mini-board_s4a-mini-board",
+   "pads": 81,
+   "band": "small",
+   "sha256": {
+    "fixed.json": "7dbe83fd347aaba995c38485f1ef8e868935020ade54f31c98a85ef813f1597b",
+    "input.designer.json": "880ec699ec6ed86218c95d99cb8754c7a448eff4c8ad28dd69c6316ebfa5255a",
+    "input.kicad_dru": "1e31cc16c05985dcab8f1d37b89cf06fa658bf56ba941fad0c6a9f4b09f49114",
+    "input.kicad_pcb": "f5d0a8efc47f317984bca44ae5f3c01f810e17d52d9a765a8db795933985b333",
+    "input.kicad_pro": "a50288b42c6bf66c153aff7c820387563f6e3dafc11309b9222d095fc4a3e805",
+    "input.layout.json": "4ebb58f5144e247946c52c0483fbe77f7f7a73bd978fe1b582cc1d1f2fa28e3e",
+    "input.required.json": "48dba60ec0b0486705d0d0f3832d5e2f1ffe11e7fd3c09cc5b290af2aeaa1add",
+    "input.rules.json": "942fc4c9ca827d9b42caffdcbdf637086a8cad882f5a109c5725d5c32a7d4f74",
+    "reference.kicad_pcb": "7a07db53386cbc3365b3426cacb829eeee8cb953a6d741aaa4f5f2660f9bb917",
+    "reference.kicad_pro": "04236c3eaff3ba911a49a75a807ed69955583e7cfbc585f8173dee1b252d9158"
+   },
+   "required": {
+    "required_suite_nets": 52,
+    "required_all": 52,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 52
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "TMC261-stepstick_TMC261-stepstick-v1.1",
+   "pads": 331,
+   "band": "large",
+   "sha256": {
+    "fixed.json": "ea0a040efd6bff558da441fe7fb716eae31afe112ad6202dcd3be5e740cb07ff",
+    "input.designer.json": "b039017efdaef886ea9c6975fcaa62c76019679c9fafcfa3cc87676cf8f4bf54",
+    "input.kicad_dru": "da2294b77ef5128c3d2968c065ac303dea309e39d8304b6038eaf8502764b35e",
+    "input.kicad_pcb": "55324e9dd8350b43a917b4a899272762419c92cf75017761f90d4355f140cd20",
+    "input.kicad_pro": "44cf63caaab1a4e27671aad1ed924b9aaf65b7576206fdaab4f5c0e3e83ce310",
+    "input.layout.json": "f022a55b70077b34cb0696ca756594fd9acca62caa444607c54a516956fb58a0",
+    "input.required.json": "c9d22d259b2426b56b023d088ccadaac4ddbfef74f14dfc294284c4937c4da0f",
+    "input.rules.json": "54debdc8d7074d28313b4109a0abfd31e9d3ba1200e1b81674ccee41238d368d",
+    "reference.kicad_pcb": "e06b3a22b2a80a7b5a32e6064270222a9428f9a1979741417c9a629961dcfa87",
+    "reference.kicad_pro": "73888b4600b463e0239be18b7421e8cd9609199a62b1a1f30e8c39b98f76ef15"
+   },
+   "required": {
+    "required_suite_nets": 242,
+    "required_all": 242,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 242
+   },
+   "wide_nets": 27
+  },
+  {
+   "id": "ThinkerShield_ThinkerShield",
+   "pads": 130,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "d5d400a7faab84e27759e132c1a121fed18663fe5e4b2a2017c2b2c51d1ca97c",
+    "input.designer.json": "4429ab45c7d4554f628a0f02825505d3e1fff028e738887bea1db69e2a47f14a",
+    "input.kicad_dru": "7de8a44ee36ada76042695629705a1dec278948e89f62b1d6e97fca2ba58654b",
+    "input.kicad_pcb": "7dd15048ca9da777cc259b038aa9fbc26f6988683ea7c51c3dcd52f1e1e96c9c",
+    "input.kicad_pro": "35572b3acf002c2a3f39617af72a787fc15a02add6a5bfeb871673dca96d5571",
+    "input.layout.json": "b6c9d6b26da361bee03fa25ff8b17808052a34db8e3401cbd4183056e1d48ea1",
+    "input.required.json": "f59eaf9e7733662f73405f6a07816c6cc2596f2f26a48db9791077a4c0e1ec81",
+    "input.rules.json": "8f6c075a88dafae0b9d7bb9cc4e36cf61e9e0dcc3025fdb6bcb9fa395dd4b81a",
+    "reference.kicad_pcb": "dd3a69f350e69054a954bc87d3439ba5276894c0894e3716805b7f8c8a0ff9ef",
+    "reference.kicad_pro": "2391e6e53444260e830d435f0f161a3d3192098237f1210d1ccf49db10ba2e8d"
+   },
+   "required": {
+    "required_suite_nets": 87,
+    "required_all": 87,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 87
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "VariableGainAmplifier_AnalogFrontEnd",
+   "pads": 161,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "45ab1cb1621592bb958495f8e7e6d4b97bebb73856c9451377475d1ceb1156ff",
+    "input.designer.json": "ec666cf129be83777902f954acff1c2bb3537aea22515c78b509c831b3dc9a1a",
+    "input.kicad_dru": "67958b340a9f1cb07887aff1c87b80bab48072ba2799d98572904f4b97b1eae3",
+    "input.kicad_pcb": "5ce3fe998beee87ada7d0cfe2b27a737b7402a1be0ff8cb5dd97f657b68b0f4e",
+    "input.kicad_pro": "faf945a46688fdaabaf7e42b901ad0bad7fe872b94c4a5ba03c38e87d4988dee",
+    "input.layout.json": "89018ce8d68de642cf560baa9df66869cee9118d396d1945bdb76228382538a1",
+    "input.required.json": "5b72ec91ded314b30a3edd4bb3022ad34909da5a2209edf7eee617dbd068230d",
+    "input.rules.json": "a2beae09990b75d2fbb49b0a8372c77c889f20e9d494dc8ba76223c595c2f28e",
+    "reference.kicad_pcb": "bcaf9ded0679f27bb9a00e1bad98d35cbfbe917815a983cd97ed99c4190e9cd9",
+    "reference.kicad_pro": "b829d4121e7b12bb87aec3b459ebe5479f23ab2d7ae74906888d101bbc67bcf4"
+   },
+   "required": {
+    "required_suite_nets": 111,
+    "required_all": 111,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 111
+   },
+   "wide_nets": 1
+  },
+  {
+   "id": "WeatherSpot_Weather_station_unit",
+   "pads": 144,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "f4cc842a37a76231b63518a96f96712007068ab481a090bcb3057fa1b8674d9d",
+    "input.designer.json": "edf63e981b0238e395709335d94fb69e7dd35e10895b38797d3879f48d9d01e5",
+    "input.kicad_dru": "d85fd9c68aa0330eccf68d760e3c9ba4c6237a53938f53b7a64e8f6f533af50c",
+    "input.kicad_pcb": "7f2f8d0383e8637a953df55f60b6545ab36ae396df5a3d29218de6c2d3fb6753",
+    "input.kicad_pro": "3bf9098ef31abbff05651861e15b146a8fbca3f17d7948cffae28785d61dcb1d",
+    "input.layout.json": "7f6273f173dfaff763bcb19b191a6cdd51369e73e38c956da275c145d8cb4c30",
+    "input.required.json": "302e5f8c9bf46986c395270a9e74086b14887c14e491874ef92ea7b6cb95524a",
+    "input.rules.json": "057128e6471378e9af23b7371abb2d643e41eab74159d8005b1e0379580056a0",
+    "reference.kicad_pcb": "a85b0d150ef31150bf45a5e29f96ad663ebda67859306b8216d8f072878819c9",
+    "reference.kicad_pro": "fe0d08d2ab3f5d34a51e9efc8fbd5004d8a977f1254d0266ca8fecac73643785"
+   },
+   "required": {
+    "required_suite_nets": 91,
+    "required_all": 91,
+    "designer_open": 3,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 94
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "avr_frs_shield_avr_frs",
+   "pads": 122,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "d672474f64a718ffd816c769c74741c34ac06dc403287842a16e3491e044b988",
+    "input.designer.json": "727da03b4250ed5aee51067396490e76b63b4f0550fc2d770cd74a3a52abc027",
+    "input.kicad_dru": "26bc6d6d38faae3ff1a3ece1bf6d93d54873340b8b425113a9a7736da82d2590",
+    "input.kicad_pcb": "20b0a75b62e48cdc2b554aedc9ed43cb39f58860298db245ff008f8d93ecc1f0",
+    "input.kicad_pro": "f35f8534fb4fabfaa64cdecb2b9b103eba15e6f079c9e6496ceb21320e76ba9d",
+    "input.layout.json": "aa15cdb13d9e05ee7b3121e3f5b3ff5e919becbe363f52ad457f73f3635f1240",
+    "input.required.json": "d90aec8a1d0c543ce80ef0104b4d055e8d0134121e4aa60343147679c29777b4",
+    "input.rules.json": "f634155fcb162ce94e71e3b1f7e62c8312bdd4ededa75bf512de7a0743eb1e21",
+    "reference.kicad_pcb": "17b36ad68684cf7bd488f4f263945f97f45062b3a75982e0621480ce3fe5fe4a",
+    "reference.kicad_pro": "73199a06d5ca42fe774ec6f98ed59685f72b793429be84579fc929819ebe36b8"
+   },
+   "required": {
+    "required_suite_nets": 62,
+    "required_all": 62,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 62
+   },
+   "wide_nets": 43
+  },
+  {
+   "id": "bee-light-measurement-matrix_bee-light-measurement-matrix",
+   "pads": 226,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "6163fbd59bdc56626e300a0e785ff906b48e3e66abde21740a3f45d9a9ec9e33",
+    "input.designer.json": "8e3bfd9ca26d849ded24578d97c84635816541b3a6b756aed84d77865f3058b0",
+    "input.kicad_dru": "9371c080222317b9e8c09ecff79dd0f1fcd4da882fce57429b83a85fccdfdce4",
+    "input.kicad_pcb": "8eb4d68ffe740978cc1ba0f88bce0b1c564fe3bfdc2c52d0ef8bc96609a96e94",
+    "input.kicad_pro": "f218ad5e597012d19b170a5a334cd0a2a128633479bcf46453db1fcc0e80836a",
+    "input.layout.json": "be6aaafbbf42b1840b4702e71ad1a7a9ad4dd202f9fa10b2b966e53eba18f3ce",
+    "input.required.json": "38c6a7e315615b9ff42680a7885d90fdcbf54c64e5c08418746792a9c9e4a74d",
+    "input.rules.json": "5009a52b88922847f0cda67105809fa5b7a3e69d02722590779c3141b9c5bffa",
+    "reference.kicad_pcb": "6329bdaaf493bdad759f4de5b9431ff2e552656fc913ece3fba28cabd18be49a",
+    "reference.kicad_pro": "0485eabd4526875b239595de2daeeb52207b53392c9e516c4ba5edc7a7d62405"
+   },
+   "required": {
+    "required_suite_nets": 165,
+    "required_all": 165,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 165
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "bobc_matrix_clock",
+   "pads": 284,
+   "band": "large",
+   "sha256": {
+    "fixed.json": "76c87c6c3f9b75d78fcb700667ddd9badd8dfe6d67180b2ab5a1ffab9d71823a",
+    "input.designer.json": "2e649b43fec064519c1e841bbb97b5edbf12f43ad325623c2ee3fee853f8fa0e",
+    "input.kicad_dru": "0736f119788c994463440ff4f19b025e9175cc5ca70ab456ab0d8076beae2881",
+    "input.kicad_pcb": "9ac6e6f1f0f642dc1232db7e6357eadbe0a9e67f281a5996e5a0c53a680deab3",
+    "input.kicad_pro": "55966bac6c71fd52cca5eece44b5af498151947fd53616e8ff5f525343cf21a7",
+    "input.layout.json": "62bffaa022b9bda7a865aa80e062e98a264a2a378d4aaf6ecb5fa54218fc2558",
+    "input.required.json": "e94e1afa679ea26fa202d62ca41f3a5478edf0eb06323807765cd1f7b350e4e4",
+    "input.rules.json": "2b6b075078e53e360e591b4479a6fd6245cf24af3c3cf67ab8f2daf35d9a0819",
+    "reference.kicad_pcb": "d5bb5041ef0764ad9ea011b51ff3c7aca11d6985c1f018ed5f1ef9e7ed81f2a1",
+    "reference.kicad_pro": "37561f64cd525c8722b4d0581aab00b4f93dc5d4433f9f4f7ddcf90bfed8d016"
+   },
+   "required": {
+    "required_suite_nets": 185,
+    "required_all": 185,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 185
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "bypass_crossmix_bypass_crossmix",
+   "pads": 166,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "98a77f323bfa2f36bc69a016ab354cdd8484de36e8bbfacb6d4d1c462f55e893",
+    "input.designer.json": "f536ce0526dc9774688bf0d46fc2095a93b46b1c8189c9d749d04e4a145db5ca",
+    "input.kicad_dru": "b203fff03c84251786a1314a71fb7d079e57d957b788084f31818d2a159cb56b",
+    "input.kicad_pcb": "ecdd86d56bfec6e27138ac5ad443abcf604b290b891d336b7e5ffc50055a9ef1",
+    "input.kicad_pro": "ccf361d5c0ee1729b66ba91f3ae34ccf68b5d0feff6855511abf0fed86eae35b",
+    "input.layout.json": "eafd4f727c87dd561d296f890b27bd034254dbf1f6f7cca8fe8d1cc8ac421261",
+    "input.required.json": "e4de6753f8fc999da916aa286c9c40429b71846eb8ce92b05b3e5a5b49c8f11a",
+    "input.rules.json": "7ee006b4f03b8e5441e5f62f874ccd4e6868dfbf1d8cd922ed173dbebc3650a4",
+    "reference.kicad_pcb": "a2376256867ea04efee5573d2b2f128cc9684d0bb3d1467caa0c9e477043172f",
+    "reference.kicad_pro": "50b57d244a35f17adc5f7106b0821245dafd991e19b83f079ae091116d0c2022"
+   },
+   "required": {
+    "required_suite_nets": 122,
+    "required_all": 122,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 122
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "clock_cb2",
+   "pads": 165,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "44a4a0031b3e7f957cd29d88334ab3d964bd02c97981127117e5c7b9acf6258d",
+    "input.designer.json": "5319bbc6c643ccf5ee9b092d84a10c7292e2952ad5897ab65421a36aabf02422",
+    "input.kicad_dru": "d13fec08af50759fb65a517fe7ebb0a5fe865ee1ef2572028b1247e33c453ff9",
+    "input.kicad_pcb": "7f156d5dcbeb65cac156d6b1dff4ea384f36dbace85c8d962ac0b426394b526a",
+    "input.kicad_pro": "0007c8116902208b181e06f069d2373422cd6d0f3ef29bfd1a2c8c661b3e9d3c",
+    "input.layout.json": "12bcd20be06879ea3b32588576997e1d2572a0545f13365a70dc6bcd69835ac6",
+    "input.required.json": "6acb9ecbb97c000135de3e87c09d6c4e482fbe71cb17edc367d37f510adc492b",
+    "input.rules.json": "af358a41eb4146f38139cf1d31445b037bf7cabd4cfd86f07ef18173da5ffebf",
+    "reference.kicad_pcb": "48c10ea33026f4e23921cbf57ac841c13d392eb9cf7cdc6dde806a4407b6646f",
+    "reference.kicad_pro": "8b64807bc511a2408b487c601ac92b3b03b6f99e2f73cf1dc5703b86875a3220"
+   },
+   "required": {
+    "required_suite_nets": 113,
+    "required_all": 113,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 113
+   },
+   "wide_nets": 1
+  },
+  {
+   "id": "fan_controller_fan_controller",
+   "pads": 158,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "d4991ab1409ccf75602106108661ce1d43e88b1ca4f5ea1e9074b6010867249a",
+    "input.designer.json": "65b5b75c059301303e307f25188984fbd066c346586d82361f9eb0766ab4ca0f",
+    "input.kicad_dru": "690a10753411eeb9e3636c8e09d7a7c5323926d6ff5785203ed781cec21b0eaf",
+    "input.kicad_pcb": "1a0d7087e52f73ef4034c6422c15de5d1d378536dbcfc7fe1cfd310a65c5a7fc",
+    "input.kicad_pro": "12ea300ad06a26ec1edbd7d7b9c430157d65737cfa6c7df6e401198fa8d84346",
+    "input.layout.json": "1a4ce97f46bdb0a718e5822c9d4fd19dbf0a858313f0e70f61fd12240cb3173e",
+    "input.required.json": "b4988686a415d0e7156d03c3513fe9a0effdff682186050f1cf1ed2707a78652",
+    "input.rules.json": "ba58485b8ee2e92ee014e6420e93df9633573748d47dec9ba27cec9fec32aae3",
+    "reference.kicad_pcb": "b28749dc20097d5b8a95b931609695bb819d01ee6fcfa60f6904df859d0577c1",
+    "reference.kicad_pro": "8dfeb6df18f3f72fcdfeabbfe7d9a085fc295b080b221d457bb4f94d2ad5f0a4"
+   },
+   "required": {
+    "required_suite_nets": 115,
+    "required_all": 115,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 115
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "filament_extruder_extruder",
+   "pads": 130,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "44b7ce37a9c47903ed54971f8890fe7dcd06913e0df84b5c80673f6343ebb48d",
+    "input.designer.json": "0b0b05d505b8534a2545cab486900223ff62baad97390894aa0d70edb2ff188d",
+    "input.kicad_dru": "a6162634d957218cb3eca259744c2f244a844805d46e78f7f46eabe25b97da24",
+    "input.kicad_pcb": "35f8437bd8a8f1afff78c8e197838e0834e910d9ab3e519f7bf32bb7e13e0f1b",
+    "input.kicad_pro": "b7635d427cd977723f66f254ac761b1d7e5557c05274ce918522d14d9d30125f",
+    "input.layout.json": "a489b5275bdb8f0bf9f2b8ca714cfc333c2c8653184e1aad4c84f1f1c4459904",
+    "input.required.json": "df3bd7e8782ee9ca3800d0693145acd2a23fbe1f53b4dc6851f119d490541c8e",
+    "input.rules.json": "1a270fd5ede485fb4fd1fd82c522a34fc626cf5703dfb5b3d020158a18dd7be4",
+    "reference.kicad_pcb": "43db184d383ed3e673934b236b7c5d2faad2e4a9dbc3fd159e8e8bbb4f8b9153",
+    "reference.kicad_pro": "2d6aa9b515865644129930165efd5e07383c1547e81a751e2dfe44fa8645216f"
+   },
+   "required": {
+    "required_suite_nets": 91,
+    "required_all": 91,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 91
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "iCE40-IO_ICE40-IO_Rev_A",
+   "pads": 164,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "f822b8dfb5c41cd871f2e6b5f30bc4788f39ecae6e32770f6481e197b676ecac",
+    "input.designer.json": "300b159733bb8c52d6f0fa46989c51e071623d582bda3ad224ade84408c64a1c",
+    "input.kicad_dru": "c049e3d3b3c128d64debc1caee69ca8eb091c188061ef8091943390e7636b5de",
+    "input.kicad_pcb": "0a66eefca2ac6e39b92e2b600a32e545794b3e50efd08f8a38b2ea3065ed882d",
+    "input.kicad_pro": "bcb4090936e64c9c87ecfd7bf349a63cc1cb67a65c27935f4c80be12718af962",
+    "input.layout.json": "2b2b1ab8fd5329c3eb9d4657e509665c9b2a4a9294223c0f284279f7bf5fa5f0",
+    "input.required.json": "437dc1a7ba8653e25bfde882baae2aa9aec28487f6374426260359c2304f6842",
+    "input.rules.json": "8906cf2b57dd2c3858f86ff8e88db145787a5834a4e2135f5dd35e5533d68f92",
+    "reference.kicad_pcb": "348a683ccd958728c1b835d1cc7c12bd41b07c232322bd68eec6dd547e05c572",
+    "reference.kicad_pro": "18560458cc6b32013536a02f2d42b79fab431464d3287c1e34fe682b5ab757b5"
+   },
+   "required": {
+    "required_suite_nets": 108,
+    "required_all": 109,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 109
+   },
+   "wide_nets": 11
+  },
+  {
+   "id": "kitspace_120-channel-test-board",
+   "pads": 378,
+   "band": "large",
+   "sha256": {
+    "fixed.json": "5614e4076763471cefacef1d1d0f3a38bd588cae274a468c5ec89989785f2853",
+    "input.designer.json": "d54ff92e4aa179491e64765373402b710c6b28b93cedb5c5a0e93095483b92ba",
+    "input.kicad_dru": "fdb99f5b3e9c09a5f60ce10f67051610eb0dc2c55f46e7803d96b0b8395367e6",
+    "input.kicad_pcb": "7dc9690365a8d5ce7c1febae4a9ba64e2d88355ae275123b5b4fc8c23e66e760",
+    "input.kicad_pro": "251f5d992adde771d2adc4fd2c8f30830fd81d86736dd32857d37b89475a6d85",
+    "input.layout.json": "91b89367f8f0ef094e2da6722a2bcfdc947b8b342a62e72b4ab3bae6c60787b0",
+    "input.required.json": "cbb78b7168422f73b668043ff4f6303e47edf90652bbbec47f139d91278d833c",
+    "input.rules.json": "62f948a81efba79aa9824a2cac0bb5b310efdde11108dba32172d2d3f6181309",
+    "reference.kicad_pcb": "224016d3ca36f2514630a6516541b1ecc668a5812e72f3911679c2ad40d99a02",
+    "reference.kicad_pro": "7d27729845256da2309641e0a7a3962b054d89657fdc47ce965b010f7a779344"
+   },
+   "required": {
+    "required_suite_nets": 249,
+    "required_all": 249,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 249
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "kitspace_Driverino-Shield",
+   "pads": 191,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "d0152afd480adf04980bbaf09073aa312fa9b1e5278f582fec992b9d74a3c2d9",
+    "input.designer.json": "47b02b2de9ab29bf71d719579aa1e72d173b0c87b2127e4b19365bb4d84f579a",
+    "input.kicad_dru": "defb68d317c053d50cbc30e5df7b24a5f6079f9823396eea2e8562133167dc19",
+    "input.kicad_pcb": "0452f9a845df29a744121fbc3825d9bebb557144a842559025c54c245707d036",
+    "input.kicad_pro": "189de1dba3d5000993bbd022eb61bc3db2706f3110c1bfc6b353c7aba0e68fc4",
+    "input.layout.json": "eccf009caaaa88dce538850cdaf1a6cd44d163e6c100800e5c38557a372ab016",
+    "input.required.json": "cbf11fef1350a12fb064fc1969ff15695e548b120ca3f796a35654688c70f8dd",
+    "input.rules.json": "a2f6a6a79d9a58295b202304ecd10e34fe4ccb12e4331814a8f9441468034abd",
+    "reference.kicad_pcb": "4690125f849dd1c1fc2d9ee8457eaf08d6dffa552a4ad4d81869d7824f876a2b",
+    "reference.kicad_pro": "9f3feae13b32c5f3536a4516ea30c3f879db2d546beabceec425cdf996e7b7e6"
+   },
+   "required": {
+    "required_suite_nets": 127,
+    "required_all": 127,
+    "designer_open": 3,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 130
+   },
+   "wide_nets": 2
+  },
+  {
+   "id": "kitspace_Potentiometer_mount_16LED",
+   "pads": 80,
+   "band": "small",
+   "sha256": {
+    "fixed.json": "c29ec65ac1ff637d6b3813b261256937f4aaac0d34b1344b79d2ee81920ad58b",
+    "input.designer.json": "6449b262a2f2aec272fed322edcb47e8bf7826f48225dbcc990b521689105f2d",
+    "input.kicad_dru": "721e077f1a9c931f3f3f6bca917a10d18e8fe8251133e2740ffd14a9407522b2",
+    "input.kicad_pcb": "da5659cd671be1aa9948f5b1fe81e506da4c0fd62d2ee79b4f2d8d7a71e1d843",
+    "input.kicad_pro": "238a26d0660eb078133d3531c77719ec78fc3b0a74ad249810bc651c4cd54d5c",
+    "input.layout.json": "c2b3b6dfb4617afe6a9aa399e77ca58ad1063259909cf03f1ec8f2780b85b253",
+    "input.required.json": "db5bd47b3c07e88d284e5fa4160e2e224d2601969b8e1fcacc489463ab827993",
+    "input.rules.json": "3b16d68f95335e07b9db6ebcfd615138280835d52029ae0e9efdef0bda5c9ee1",
+    "reference.kicad_pcb": "8330e05db49b80d0e40a4e170eb13246f6f63ffa2b3a672fb83a04873646589d",
+    "reference.kicad_pro": "167e076d4500a4cf11e2603cd8f6aa8e47cf2b8000dcebaecdeda970e0582fc7"
+   },
+   "required": {
+    "required_suite_nets": 32,
+    "required_all": 32,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 32
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "kitspace_USB-C-Screen-Adapter-LDR6023SS",
+   "pads": 193,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "abc92ce1289e1b53f459ce6ba09c3f9f96ba84b0fb2c347cb8ef8e9d64fe140c",
+    "input.designer.json": "769bab814a9f67b52faeda260a46e12f65cfcce77f9a16b6f279109f54157a2b",
+    "input.kicad_dru": "31bfb967c39646d59ffc9164a834013ec19ee0f70616508a6a0448ee03ea21e1",
+    "input.kicad_pcb": "d7038193bf68a0e13ea5102c99320105e5408e93ac4a1d4c77e0da0f6708732f",
+    "input.kicad_pro": "a61baf7fc177d4c32581fe38478e303084c9519aa6471497fbea5b1e1f343cd2",
+    "input.layout.json": "1c12891361ff859b52e40b2549a7df35f1025710b1c5ecee96fa2aa0f5e99f16",
+    "input.required.json": "30f9b06e3642140455821338b402751729cad941b56c33ee4e3696c4b97b06ea",
+    "input.rules.json": "8c8f46cde1a0d8616df72c955854f3facf08cf11de1757d32869933b12a8f58b",
+    "reference.kicad_pcb": "9de401b4c306c76557be77749f4a469ad74113b401e2c4f0cca7e071cd18cbe7",
+    "reference.kicad_pro": "b06aed5db9f2339b0bb36042961a287c04cf746d471c67ee8608585aa1fcd720"
+   },
+   "required": {
+    "required_suite_nets": 136,
+    "required_all": 136,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 136
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "newer-motor-controllers_stm32f407riser",
+   "pads": 241,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "64da25473c28de38c6c5db6b5f1adc85ded4f9737784fa4b4957e71387289a65",
+    "input.designer.json": "c572d1598aa172376bb41306a4eb846133008f5ed8151f6021f4c93a332b306d",
+    "input.kicad_dru": "7d7ae7918a7b83e831fc96dc7aa5f17578ece8661e231de1d309477f97a9f850",
+    "input.kicad_pcb": "128746d0454b4a5dcaccf05e2b034da8ee7021ffa43559b5b07eb4d9683e1136",
+    "input.kicad_pro": "3bbf94418aee6062fd7415f8c6edf093ca3ce0c75d440b48fdf8bed45ad83deb",
+    "input.layout.json": "1e434228056e10ded7264eb22780fa601dc0a7c8f9213dc86f752172adced9f0",
+    "input.required.json": "ebf5d962ff6978c4b89591e17fd8fe65ed542c8525b47b66f33fc3948c67ece1",
+    "input.rules.json": "02064e8d64209914c7512d6e9077f3e9d48568d07cc6ba5f82c2e1a13c519afa",
+    "reference.kicad_pcb": "d9840f88aee09ffbdd20372df4ec7b94eb81850a32cd1b790f964242bcac857b",
+    "reference.kicad_pro": "dacda6e8319ade7e0ba90faeee400cb53b565902a3cbb0a54fd3569a8a8b10e8"
+   },
+   "required": {
+    "required_suite_nets": 134,
+    "required_all": 145,
+    "designer_open": 5,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 150
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "phone_rtty_interface_phone_rtty_rev_b",
+   "pads": 91,
+   "band": "small",
+   "sha256": {
+    "fixed.json": "25fa4697673aeaa0af1359c942280fbadaeb567a525b4107732890024a814819",
+    "input.designer.json": "bdacb1d4652352d5945e14afc3fbc4703d540d87ae711797af3743ab250b2d72",
+    "input.kicad_dru": "23bc26111188124325dd0789d68f736d921b53072dbfd2904703fbc9e9cac7d7",
+    "input.kicad_pcb": "4445d3769f3ad17bcc6ae27fb268c6879d2cbe7ccf620485bab7a7449ffc8993",
+    "input.kicad_pro": "2e21ef96dc4d95b31020827f6a16c3e8b6bbcf57b221b6a4dd792fe1d753059e",
+    "input.layout.json": "9cf006b7fd5ebb8f38a58016886369879a9dc3e8fec049ce5b01b07238828e18",
+    "input.required.json": "5e685d41146e9895010ec66ce584c644a62fe11a3dc20241f8b91f74c1aeff94",
+    "input.rules.json": "20b7848f8251043c7da82d252851508464929845a47f39d849d81627a53c0ff8",
+    "reference.kicad_pcb": "f1b07a3e1d02f8dd382ef3475dd30fe6357f294518cdc3775e43c3d586a991ee",
+    "reference.kicad_pro": "4fbea5db095955cc617543f38ece86fcc1a5cdf369aff1dbb6dc2d10ef6f11c0"
+   },
+   "required": {
+    "required_suite_nets": 67,
+    "required_all": 67,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 67
+   },
+   "wide_nets": 21
+  },
+  {
+   "id": "rgb-strip-controller__autosave-rgb-strip",
+   "pads": 55,
+   "band": "small",
+   "sha256": {
+    "fixed.json": "69a8578108163f6e1e3da99e48def26b84aee9d2b583ee75ef8cdcaa86cc4522",
+    "input.designer.json": "0b73313b90c2a6ff303a11b8cdacda56344e9ae30c67315612929dae5d247ad7",
+    "input.kicad_dru": "548b35b964aa9839058f18001533de7ad7fa0f703839a5fe1c1fe61f5aa9aa40",
+    "input.kicad_pcb": "9e8f28574ae2708507cb81e995e800bc614453d24eccfdb8c36224aefe6b4bc5",
+    "input.kicad_pro": "66725a8ea97df8d8e85d510799e2cbdafc9eebb0c095a50426d29a4d57c3991a",
+    "input.layout.json": "a8c642ece6f86e52efdaaaef799a9c1d647baa4a9fb3adfe2322113ca0325e9b",
+    "input.required.json": "bca2bffa57c12374dc8f510b0b30b41a810ad5072bba2d7aabeb1aee259f3d2b",
+    "input.rules.json": "ab3082ed9cdf90d99d3a17407db218a1e87404f8062d931d3f42e9f192243b4c",
+    "reference.kicad_pcb": "f12b502b96d923b8221e751671d44cf6b6c6feebdadaa09455a87797228f34e3",
+    "reference.kicad_pro": "9456ef035eb904e3b8376be1efb1b44eb82645bf6f6950b4950c2bf093ba74d6"
+   },
+   "required": {
+    "required_suite_nets": 39,
+    "required_all": 39,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 39
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "shutter_Shutter_V4",
+   "pads": 92,
+   "band": "small",
+   "sha256": {
+    "fixed.json": "96ca0f538a4964331b9c17b8f2ea5da1bfa2d916784865e3fa8c0d9dfb240e41",
+    "input.designer.json": "49451a5f7f8c09fdf680854cd33df266fe4aa85593969c859904e7fe1019fe4a",
+    "input.kicad_dru": "c2db23d1a4b2f64e6de95ec92ddb2a324836eaa5ee043f9d327729206aac6e37",
+    "input.kicad_pcb": "7d75e62efbbc99553901715aa32f2cb9f3c28e036aa18982504ad466ade239fb",
+    "input.kicad_pro": "e8b7286d188f45947638ea5b0282bf833b7f24701e52288b10ab74960f651686",
+    "input.layout.json": "3b2ecf69179cd7a4dcf3ca894a7313e596b6d2a4a67216683b3343723a36fcc6",
+    "input.required.json": "0cf0c54ab435b7ce9f6e7e733eca9df5d7247ddd5753adee8aab009e74d6c4ee",
+    "input.rules.json": "b351c4e85c4206366469ce21f9d72217f788d1d900344737fcd85cce6fa3b60a",
+    "reference.kicad_pcb": "6b2baa17ef3194bcc1fbc177e410e0638e91cc0cd03fe0726c6d1141e3872816",
+    "reference.kicad_pro": "140f6ae8bb12c11c28f1896262efe7169fee98f695b1b145bc09ee37d01060ed"
+   },
+   "required": {
+    "required_suite_nets": 58,
+    "required_all": 58,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 58
+   },
+   "wide_nets": 0
+  },
+  {
+   "id": "wavegen_wavegen-alt",
+   "pads": 211,
+   "band": "medium",
+   "sha256": {
+    "fixed.json": "a78290215f8b9d857f51e6589a06d35b2fcaeda42f525ebb15119123b861c419",
+    "input.designer.json": "65d606ecfb1b63e64ad22d1d6a58a1565c9a5ea8e6aa0c6dbd15d041c2c78335",
+    "input.kicad_dru": "6023d909bbe87d465edbc9f0a935306b3b5fc68cd40dacca8476ffb35ea34a3b",
+    "input.kicad_pcb": "af36849ab182afdfb9c23a9cb5ea1851f71c3f0b2b4ec67f24b3e4f26a92c417",
+    "input.kicad_pro": "78cee11506788ad6d3aecf9f2f298149bba34482d8926b0c591cdbde8c686851",
+    "input.layout.json": "ea548063f98ed58d105e4e940d807adee6a294ba98b1bea4512f9f721c02a624",
+    "input.required.json": "f2f07bebfdd0bffd1c0edf8c3d5deb5ad7dece727e50706044062952ac2bbc9b",
+    "input.rules.json": "11fdc993455f7d043b1a43539b1945f7864501242ee5232617333f6a0caab406",
+    "reference.kicad_pcb": "6420f75fb3f44ce4b34ee7e3727df4585383eabc3620e4f3ef2e382ebd67ece4",
+    "reference.kicad_pro": "639db68d2b748711d2737621ccf7600f9adc1c0f5f46228d857bbf5e94260ef0"
+   },
+   "required": {
+    "required_suite_nets": 146,
+    "required_all": 146,
+    "designer_open": 0,
+    "designer_pads_ambiguous": 0,
+    "pads_minus_1": 146
+   },
+   "wide_nets": 0
+  }
+ ]
+}

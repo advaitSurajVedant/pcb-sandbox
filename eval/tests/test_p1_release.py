@@ -134,14 +134,25 @@ RS_DIR = "eval/suites/rs"
 RS_MANIFESTS = {
     "dev-v2-rs": "b7adf8d7e2cf5b9192ca82979f66da7f6ff36a76",
     "place-v2-rs": "873b1e5c2783a08067318fe0aa892b7310f8ee4e",
+    # e10 (pcb-u6kj): the e9 rs suites with the designers' wide widths (eval/wide.py); dev-v2-rs2 has 600 s a board
+    "dev-v2-rs2": "3f699e5e038e8bd241923ac2c5afad547ecc7092",
+    "place-v2-rs2": "9600a444dba0e1acf07e149328c49d1eeb049a75",
 }
 RS_OVERLAY = ("input.kicad_pro", "input.kicad_dru", "input.rules.json", "input.designer.json", "input.required.json",
               "input.layout.json")
-RS_FILES = 548  # 2 manifests + 91 boards x 6 overlay files
+RS_FILES = 1096  # e9: 2 manifests + 91 boards x 6 overlay files; e10 the same again (rs2)
 # Pin release pin34 (eval/PROTOCOL.md section 11 "Pin move"; the lead's ruling option b, REVIEW c20261016-164638):
 # eval/place_suite.py gains --pin-spec (its E9_READER_FILES blob above is the new one) and this test of it is new.
 PIN34_FILES = {
     "eval/tests/test_place_pin_spec.py": "a97515427967f08edf2948e2394acd15db914e31",
+}
+# Evaluator e10 (pcb-u6kj; the owner's answers (a) and (c) of 2026-10-20): the rs2 suites' generator and its test are
+# new; metrics.py changes its EVALUATOR name only, run_suite.py reads an rs suite's own budget (budget_of).
+E10_FILES = {
+    "eval/metrics.py": "c27ca549ccdce71dd35f8652dfe7f7590615869b",
+    "eval/run_suite.py": "cc0cfc5c6b1d42682388f509819034c69ee54feb",
+    "eval/tests/test_wide.py": "7def564698ee28d95442b16203223c03d899a5c2",
+    "eval/wide.py": "1b51e7f33409c4a5ae2f22f774d9fc3fabc5feaf",
 }
 
 
@@ -249,6 +260,11 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     want |= E9_FILES | {p: b for p, b in E9_READER_FILES.items() if p not in EXEMPT}
     assert not [p for p in PIN34_FILES if p in want or p in EXEMPT]  # pin34 adds a file, replaces none here
     want |= PIN34_FILES
+    # e10: two new files; metrics.py and run_suite.py replace e9's bytes; none exempt or of the placement set
+    assert not [p for p in E10_FILES if p in EXEMPT]
+    assert sorted(p for p in E10_FILES if p not in want) == ["eval/tests/test_wide.py", "eval/wide.py"]
+    assert not [p for p in E10_FILES if want.get(p) == E10_FILES[p]]
+    want |= E10_FILES
     # eval/suites/w1/ is new since e6 and none of e7's, g1's or e8's code: it is left out below only by its own pin
     assert not [p for p in set(want) | EXEMPT if p.startswith(W1_DIR + "/")]
     w1 = {p for p in now if p.startswith(W1_DIR + "/")}

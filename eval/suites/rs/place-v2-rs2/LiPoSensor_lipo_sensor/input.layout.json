@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "LiPoSensor_lipo_sensor",
+ "source": "runs/fixtures/LiPoSensor_lipo_sensor/raw.kicad_pcb",
+ "source_sha256": "deef5ffa5f8086d71aba9fc3f0696f747ee3ccaa030bf8a78410cdb91229756b",
+ "c_mm": 0.2,
+ "required": 66,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 460.2947,
+  "side_by_side": 0.054517,
+  "side_by_side_mm": 25.0938,
+  "wasted_mm2": 14.681113,
+  "vias": 12,
+  "via_spots": 10,
+  "required": 66,
+  "area_per_join_mm2": 3.138373
+ }
+}

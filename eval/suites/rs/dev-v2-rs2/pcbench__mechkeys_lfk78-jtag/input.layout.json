@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "board": "pcbench__mechkeys_lfk78-jtag",
+ "source": "runs/fixtures/mechkeys_lfk78-jtag/raw.kicad_pcb",
+ "source_sha256": "2347ceba3b3a966b622d75e465a77dad46f381eb11df7d4f643b36fa82ce81f7",
+ "c_mm": 0.2,
+ "required": 10,
+ "designer": {
+  "c_mm": 0.2,
+  "wire_mm": 129.867,
+  "side_by_side": 0.051208,
+  "side_by_side_mm": 6.6502,
+  "wasted_mm2": 4.416243,
+  "vias": 0,
+  "via_spots": 0,
+  "required": 10,
+  "area_per_join_mm2": 5.844017
+ }
+}
