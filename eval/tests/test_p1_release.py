@@ -135,8 +135,8 @@ RS_MANIFESTS = {
     "dev-v2-rs": "b7adf8d7e2cf5b9192ca82979f66da7f6ff36a76",
     "place-v2-rs": "873b1e5c2783a08067318fe0aa892b7310f8ee4e",
     # e10 (pcb-u6kj): the e9 rs suites with the designers' wide widths (eval/wide.py); dev-v2-rs2 has 600 s a board
-    "dev-v2-rs2": "3f699e5e038e8bd241923ac2c5afad547ecc7092",
-    "place-v2-rs2": "9600a444dba0e1acf07e149328c49d1eeb049a75",
+    "dev-v2-rs2": "c439207fcc31d561d96e033cc9c41b6d0b247048",
+    "place-v2-rs2": "5e4a95aea6ede7fb4901ddd23261b9e37907dcc2",
 }
 RS_OVERLAY = ("input.kicad_pro", "input.kicad_dru", "input.rules.json", "input.designer.json", "input.required.json",
               "input.layout.json")
@@ -151,8 +151,8 @@ PIN34_FILES = {
 E10_FILES = {
     "eval/metrics.py": "c27ca549ccdce71dd35f8652dfe7f7590615869b",
     "eval/run_suite.py": "cc0cfc5c6b1d42682388f509819034c69ee54feb",
-    "eval/tests/test_wide.py": "7def564698ee28d95442b16203223c03d899a5c2",
-    "eval/wide.py": "1b51e7f33409c4a5ae2f22f774d9fc3fabc5feaf",
+    "eval/tests/test_wide.py": "02be6cbdccf63bc23c41cc833427550d88913201",
+    "eval/wide.py": "ec465a7319e6084c97091ae72fafd8bb2cab1ee8",
 }
 
 

@@ -1,0 +1,26 @@
+{
+  "run_id": "2026-10-20-builder-rrra-free-space",
+  "role": "builder",
+  "task": "pcb-rrra",
+  "label": "informational",
+  "hypothesis": "the count of separate open-space regions (and sliver share) separates the designers' routed boards from Router v34's, beyond run noise and beyond the wasted-gaps number",
+  "commit": "stored data only (HEAD at step start)",
+  "config": {"free": "outline shrunk by c minus all copper grown by c, per layer with a wire; usable = free opened by w/2; zones excluded", "boards": "43 clean in all 3 runs of fr-keepout@v34-e9-r1..3 on dev-v2-rs"},
+  "dataset": "dev-v2-rs, runs fr-keepout@v34-e9-r1/r2/r3",
+  "seeds": [],
+  "budget": {"wall_s": 0, "gpu_h": 0},
+  "used": {"wall_s": 15, "gpu_h": 0},
+  "outputs": ["runs/builder/pcb-rrra/free_space.json", "scripts/free_space_regions.py", "scripts/free_space_stats.py", "tests/test_free_space_regions.py"],
+  "informational_metrics": {
+    "boards": 43,
+    "regions_ours_more": "40 of 43, median ratio 5.0",
+    "usable_regions_ours_more": "39 of 43, median ratio 4.0",
+    "sliver_share_ours_more": "32 of 43, median ratio 3.1",
+    "spread_gt_gap": 0,
+    "spearman_regions_vs_wasted": -0.337,
+    "opposite_sign_boards": 28,
+    "seconds_per_board": {"max": 1.4, "median": 0.2},
+    "designer_outline_box_fallbacks": 10
+  },
+  "status": "done"
+}

@@ -33,6 +33,22 @@ def test_floor2_rounds_down_to_a_hundredth():
     assert [wide.floor2(v) for v in (0.254, 0.6096, 1.0, 0.5, 0.29999)] == [0.25, 0.6, 1.0, 0.5, 0.29]
 
 
+def test_kicad_eq_reads_a_literal_with_star_or_question_mark_as_a_case_insensitive_pattern():
+    assert wide.kicad_eq("/Periphery/DSR*", "/Periphery/DSR") and wide.kicad_eq("/Periphery/DSR*", "/periphery/dsrx")
+    assert wide.kicad_eq("A?", "AB") and not wide.kicad_eq("A?", "A") and not wide.kicad_eq("A?", "ABC")
+    assert wide.kicad_eq("GND", "gnd") and not wide.kicad_eq("GND", "GND1")
+    assert wide.kicad_eq("/3(**)", "/3(**)") and not wide.kicad_eq("/3(**)", "/3")  # no escape; brackets are plain
+    assert wide.kicad_eq("[ab]", "[AB]") and not wide.kicad_eq("[ab]", "a")
+
+
+def test_spill_names_the_other_nets_a_wide_rule_would_catch():
+    names = {"/Periphery/DSR*", "/Periphery/DSR", "/Periphery/DTR*", "/3(**)", "GND", "gnd", "VCC"}
+    assert wide.spill("/Periphery/DSR*", names) == ["/Periphery/DSR"]
+    assert wide.spill("/Periphery/DTR*", names) == []
+    assert wide.spill("/3(**)", names) == []
+    assert wide.spill("GND", names) == ["gnd"] and wide.spill("VCC", names) == []
+
+
 def test_write_puts_the_wide_rules_between_class_widths_and_part_rules(tmp_path):
     d = _case(tmp_path)
     w = {"rule": wide.RULE, "nets": [{"net": "GND", "width": 0.5}, {"net": "VCC", "width": 1.0},
