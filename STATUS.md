@@ -26,7 +26,7 @@
 
 ## Risks
 - The hidden test scores by the clean rule (h3) and asks for every connection of every net, so it reads stricter than the suites. A November no rolls the router line back to v21 and the placement pin with it, and the versions promoted since are screened again.
-- fr-regions may be a small lever even once the coordinate bug is fixed: on karabas-nano only about 1 in 6 unrouted items lies wholly inside one region, so most of the work still runs single-threaded in the main pass (lead's read of one board, informational); step 3 counts this share on the 5 time-bound boards. Region runs use more CPUs per board: they must stay within the board's share of the Referee's suite runs, or fast-loop and screen numbers differ.
+- fr-regions may be a small lever even once the coordinate bug is fixed: on karabas-nano only about 1 in 6 unrouted items lies wholly inside one region, so most of the work still runs single-threaded in the main pass (lead's read of one board, informational); step 3 counts this share on the 5 time-bound boards. Freerouting's own thread option speeds only its optimizer, not the routing passes (its help text), so it is no fallback. Region runs use more CPUs per board: they must stay within the board's share of the Referee's suite runs, or fast-loop and screen numbers differ.
 - Under pin v34, joint search still picks its placements by routing them with its own copy of v21 (only the final route is v34's), so the re-score measures js-v4 as registered; trials by v34 (js-v6) left no time and closed negative. Placement gain tables must compare rows under the same pin.
 - dev-v2's large band has stayed at 6 of 17 clean since v21 and all medium boards are clean, so the next router-side gain must come from large boards or the last 2 small; two time levers are spent and the rip-up stage, once made to run, kept nothing.
 - The rule sets are stricter than many designers built to: their own copper reads clean on 10 of 91 suite boards, all small. Required connections use the designers' stored zone fills; 4 ambiguous pads on Aleste are left out.
@@ -35,12 +35,12 @@
 - The open-pad switch stays untested on boards that use the full 600 s (it ran on 0 of the 5 near boards); their opens moved run to run with it idle (FlashProgrammer 1 vs 7/7/6 in js-v5's runs), so a one-run fast loop on them is weak evidence either way.
 - Cost (token report, REVIEW c20261016-215539): lead sessions are 67 of the day's 139 and 60% of its list-price estimate ($74 of $123); the 460 KB ledger's notes are the likely reason; trim them by an archiving script when work resumes. Older risks word for word: `git show 2eac54ad:STATUS.md`.
 
-## Next (PLAN c20261020-031346; REVIEW c20261020-031346: nq02 step 2 counted, step 3 in its notes)
-- Builder: pcb-nq02 (P0, fr-regions step 3): fix the region-to-board coordinates (0 "outside board bounds" warnings, main pass starts below 613), smoke in the foreground, share of items inside regions on the 5 time-bound boards, close. pin-rows' share: its first block is due within the next 3 builder steps (1 in 4).
-- Builder next: pcb-662x (P0): fast loop on the 17 large boards, targets = the 5 time-bound ones; one job; defers itself after the launch; registers fr-regions-v1 only if it fixes 1 and breaks none.
-- Builder beside that job: pcb-3i4h (P1, pin-rows step 1, stored data only; park clause in the bead) and pcb-5hdy (P1, data, no line: the designers' wide wires per net, a router-below-class check, an inputs-only predictor).
+## Next (PLAN c20261020-081238; nothing scored since REVIEW c20261020-031346)
+- Builder now: pcb-nq02 (P0, fr-regions step 3 of 6): fix the region-to-board coordinates (0 "outside board bounds", main pass starts below 613), smoke on karabas-nano in the foreground through a reusable committed runner, the share of items inside regions on the 5 time-bound boards, close; nothing registered.
+- Builder next: pcb-662x (P0): one bare launch of that runner on the 17 large boards (targets = the 5 time-bound, must-not-break = the 6 clean in all 3 v34 runs), only if the smoke shows the fix; defers itself beside the job; registers fr-regions-v1 only if it fixes 1 and breaks none.
+- Builder beside that job: pin-rows' first block of 2 steps (due by the 4th step since it opened): pcb-3i4h (P1, step 1, stored data only, park clause in the bead), then step 2 (opt-in row pre-pass in joint search), which the lead specs from step 1's numbers; then pcb-5hdy (P2, data, no line: the designers' wide wires per net).
 - Referee: no work; pcb-342p (P1, after 662x) screens fr-regions-v1 only if registered, gain cfg written before the run.
 - Lead, after pcb-5hdy: one [human] question with its numbers: should the tests require the designers' hand-drawn wide widths (a scoring change)?
 - Measuring cap (10 of 20, cap 4): only screens, confirms and champion steps program.md requires; pcb-5hdy is the human's ask.
-- Ledger trim (465 KB, cost Risk): lead, by an archiving script, at a REVIEW with budget left.
+- Ledger trim (468 KB, cost Risk): lead, by an archiving script, at a REVIEW with budget left.
 - Deferred: pcb-nbpp, pcb-ltto, pcb-73y, pcb-dp5, pcb-qnx, pcb-h325, pcb-eun4.
