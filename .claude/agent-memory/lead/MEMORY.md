@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: PLAN's pause condition met (last side task closed, nothing ready) → write WAITING FOR OWNER now](review_write_waiting_for_owner_when_condition_met.md) — saves an empty cycle
 - [REVIEW: a pass acted on 0 items + its "works" test red → run it read-only on designer boards before parking](review_lever_zero_check_designer_layout_before_park.md) — pin-rows 5 of 21
 - [PLAN: a park clause counts boards where the lever's nets hold MOST opens, vs the gain bar](plan_park_clause_count_boards_where_lever_holds_most_opens.md) — pin-rows 5 vs 3
 - [PLAN: a bead reading stored runs names runs/eval/<run id> (cmd.txt's 1st arg), not job ids](plan_name_eval_run_folders_not_job_ids.md) — 3i4h's paths were wrong

@@ -1,0 +1,71 @@
+{
+ "board": "pcbench__mearm-base-pcb_ServoPCB",
+ "band": "small",
+ "nets": [
+  {
+   "net": "VCC",
+   "d_len": 144.66,
+   "d_w": 1.0,
+   "class": "POWER",
+   "class_w": 1.0,
+   "o_w": 1.0,
+   "flag": null,
+   "below": false,
+   "pred_B": true,
+   "pads": 6,
+   "area": 3.51
+  },
+  {
+   "net": "Net-(P1-Pad3)",
+   "d_len": 29.7,
+   "d_w": 0.5,
+   "class": "Default",
+   "class_w": 0.5,
+   "o_w": 0.5,
+   "flag": null,
+   "below": false,
+   "pred_B": false,
+   "pads": 2,
+   "area": 3.51
+  },
+  {
+   "net": "Net-(P1-Pad4)",
+   "d_len": 41.74,
+   "d_w": 0.5,
+   "class": "Default",
+   "class_w": 0.5,
+   "o_w": 0.5,
+   "flag": null,
+   "below": false,
+   "pred_B": false,
+   "pads": 2,
+   "area": 3.51
+  },
+  {
+   "net": "Net-(P1-Pad5)",
+   "d_len": 30.54,
+   "d_w": 0.5,
+   "class": "Default",
+   "class_w": 0.5,
+   "o_w": 0.5,
+   "flag": null,
+   "below": false,
+   "pred_B": false,
+   "pads": 2,
+   "area": 3.51
+  },
+  {
+   "net": "Net-(P1-Pad6)",
+   "d_len": 72.44,
+   "d_w": 0.5,
+   "class": "Default",
+   "class_w": 0.5,
+   "o_w": 0.5,
+   "flag": null,
+   "below": false,
+   "pred_B": false,
+   "pads": 2,
+   "area": 3.51
+  }
+ ]
+}

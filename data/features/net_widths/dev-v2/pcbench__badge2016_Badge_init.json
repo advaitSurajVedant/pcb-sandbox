@@ -1,0 +1,123 @@
+{
+ "board": "pcbench__badge2016_Badge_init",
+ "band": "large",
+ "nets": [
+  {
+   "net": "Net-(BT1-Pad1)",
+   "d_len": 16.9,
+   "d_w": 0.45,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 3,
+   "area": 6.25
+  },
+  {
+   "net": "GND",
+   "d_len": 128.46,
+   "d_w": 0.45,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": true,
+   "pads": 35,
+   "area": 27.67
+  },
+  {
+   "net": "Net-(D1-Pad2)",
+   "d_len": 48.21,
+   "d_w": 0.45,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 3,
+   "area": 3.61
+  },
+  {
+   "net": "Net-(Q1-Pad2)",
+   "d_len": 9.95,
+   "d_w": 0.45,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 2,
+   "area": 3.996
+  },
+  {
+   "net": "Net-(R1-Pad1)",
+   "d_len": 32.28,
+   "d_w": 0.45,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 2,
+   "area": 3.996
+  },
+  {
+   "net": "VCC",
+   "d_len": 157.96,
+   "d_w": 0.45,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 34,
+   "area": 27.67
+  },
+  {
+   "net": "Net-(P1-Pad1)",
+   "d_len": 8.89,
+   "d_w": 0.45,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 5,
+   "area": 27.67
+  },
+  {
+   "net": "Net-(P2-Pad1)",
+   "d_len": 8.89,
+   "d_w": 0.45,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 5,
+   "area": 27.67
+  },
+  {
+   "net": "+BATT",
+   "d_len": 46.89,
+   "d_w": 0.45,
+   "class": "Default",
+   "class_w": 0.25,
+   "o_w": 0.25,
+   "flag": "B",
+   "below": false,
+   "pred_B": false,
+   "pads": 4,
+   "area": 3.51
+  }
+ ]
+}
