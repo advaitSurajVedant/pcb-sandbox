@@ -27,6 +27,7 @@ def parse_cpus(s):
 def main(argv):
     out_jsonl = Path(argv[0])
     boards, workers, budget, cpus, src_root = [], 1, 300, "0-7,16-23", SRC
+    extra = []
     a = list(argv[1:])
     while a:
         k = a.pop(0)
@@ -40,6 +41,8 @@ def main(argv):
             cpus = a.pop(0)
         elif k == "--src-root":
             src_root = a.pop(0)
+        elif k == "--extra":  # pcb-e8ir: extra router arguments, space separated, e.g. "--grid-ripup --ripup-reserve 90"
+            extra = a.pop(0).split()
     if cpus:
         try:
             os.sched_setaffinity(0, parse_cpus(cpus))  # children inherit
@@ -57,7 +60,7 @@ def main(argv):
         d.mkdir(parents=True, exist_ok=True)
         out = d / "routed.kicad_pcb"
         fill = {"{input}": str(src), "{output}": str(out), "{budget_s}": str(budget), "{seed}": "0"}
-        cmd = [fill.get(x, x) for x in reg["command"]]
+        cmd = [fill.get(x, x) for x in reg["command"]] + extra
         t0 = time.time()
         p = subprocess.run(cmd, capture_output=True, text=True)
         (d / "candidate.log").write_text((p.stdout or "") + "\n" + (p.stderr or ""))
