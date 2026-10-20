@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: owner approves 2 suite changes at once → 1 release, 1 re-score, split rule in the bead](plan_two_owner_suite_changes_one_release.md) — e10 = 600 s + widths
 - [REVIEW: PLAN's pause condition met (last side task closed, nothing ready) → write WAITING FOR OWNER now](review_write_waiting_for_owner_when_condition_met.md) — saves an empty cycle
 - [REVIEW: a pass acted on 0 items + its "works" test red → run it read-only on designer boards before parking](review_lever_zero_check_designer_layout_before_park.md) — pin-rows 5 of 21
 - [PLAN: a park clause counts boards where the lever's nets hold MOST opens, vs the gain bar](plan_park_clause_count_boards_where_lever_holds_most_opens.md) — pin-rows 5 vs 3
