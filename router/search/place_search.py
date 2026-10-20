@@ -164,7 +164,8 @@ def _complete(v) -> bool:
 
 def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn=None, place_fn=None,
            pair: bool = True, p0_fn=None, copper_contact: bool = False, v4: bool = False, wide: bool = False,
-           trial_router: str = "v21", open_moves: bool = False, open_fn=None) -> dict:
+           trial_router: str = "v21", open_moves: bool = False, open_fn=None,
+           pin_rows: bool = False) -> dict:
     """State 0 and trial icm4: placed first, then (pair) routed at the same time, each killed at the time left.
     State 0 complete -> state 0 is returned and nothing else starts. Else the better value wins, a tie returns state 0,
     a killed or failed routing has no value. If neither is complete and time is left, spread0 and spread3 follow one
@@ -190,12 +191,34 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
         return round(time.monotonic() - t0, 1)
     log = {"router": "joint-search", "version": 4 if v4 else (3 if copper_contact else 2), "mode": "place", "pair": bool(pair),
            "copper_contact": bool(copper_contact), "budget_s": budget_s, "trials": []}
+    if pin_rows:
+        log["pin_rows"] = {}
+
+    def rows(p: Path, name: str) -> None:   # pin-rows-v1: rowed copy replaces the placement only if P0 still passes
+        if not pin_rows:
+            return
+        from router.place import pin_rows as pr_mod
+        tmp = p.with_name("rowed.kicad_pcb")
+        res = pr_mod.apply_rows_sub(p, tmp, fixed)
+        if res.get("rowed") and tmp.exists():
+            for ext in (".kicad_dru", ".kicad_pro"):
+                for src in (p.with_suffix(ext), inp.with_suffix(ext)):
+                    if src.exists():
+                        shutil.copyfile(src, tmp.with_suffix(ext))
+                        break
+            if p0(tmp):
+                shutil.copyfile(tmp, p)
+            else:
+                res["kept"] = "unrowed: P0 failed"
+        log["pin_rows"][name] = res
+
     s0 = wd / "s0" / "placed.kicad_pcb"
     s0.parent.mkdir()
     if not place(inp, fixed, s0, STATE0[1], wd / "s0" / "placer.log", limit(), cc):
         log["error"] = "state 0 failed"
         print(json.dumps(log))
         sys.exit(3)
+    rows(s0, STATE0[0])
     _copy(s0, out)           # a legal answer exists from now on
     seen = {sha(s0): STATE0[0]}
     byname = {STATE0[0]: s0}
@@ -218,6 +241,7 @@ def search(inp, fixed, out, budget_s: float, work=None, router_fn=None, value_fn
         for ext in (".kicad_dru", ".kicad_pro"):   # v4: the input's rules go with the placement (P0 and the router)
             if inp.with_suffix(ext).exists() and not p.with_suffix(ext).exists():
                 shutil.copyfile(inp.with_suffix(ext), p.with_suffix(ext))
+        rows(p, name)
         h = sha(p)
         e["sha256"] = h
         if h in seen:
@@ -354,10 +378,13 @@ def main(argv=None) -> int:
                     help="v6: router for the trial routes (default v21 = the old pin)")
     ap.add_argument("--open-moves", action="store_true",
                     help="v7: after the first full route, variants that move parts off the open pads (default off)")
+    ap.add_argument("--pin-rows", action="store_true",
+                    help="pin-rows-v1: parts on neighbouring chip pins moved into a row after every placement (default off)")
     ap.add_argument("--v4", action="store_true", help="v4: value over required joins; variants spread3, spread0, icm4")
     a = ap.parse_args(argv)
     log = search(a.input, a.fixed, a.out, a.budget_s, a.work, pair=bool(a.pair), copper_contact=a.copper_contact,
-                 v4=a.v4, wide=a.wide, trial_router=a.trial_router, open_moves=a.open_moves)
+                 v4=a.v4, wide=a.wide, trial_router=a.trial_router, open_moves=a.open_moves,
+                 pin_rows=a.pin_rows)
     print(json.dumps(log))
     return 0
 
