@@ -1,0 +1,25 @@
+{
+  "run_id": "2026-10-20-builder-pin-rows-step1",
+  "role": "builder",
+  "task": "pcb-3i4h",
+  "label": "informational",
+  "hypothesis": "parts tied to neighbouring chip pins sit in a row in the designers' boards but not in joint-search-v5's, and opens on those nets explain losses",
+  "commit": "stored data only (HEAD at step start)",
+  "config": {"chip_pads_min": 14, "signal_net_max_pads": 4, "pitch_max_mm": 2.54, "min_pins": 3, "min_parts": 3, "row_test": "centres within 1 part width of a line parallel to the side, pin order monotone (0.25 mm), same rotation mod 180"},
+  "dataset": "place-v2-rs, runs pin34-js5-r1/r2/r3",
+  "seeds": [],
+  "budget": {"wall_s": 0, "gpu_h": 0},
+  "used": {"wall_s": 60, "gpu_h": 0},
+  "outputs": ["runs/builder/pin-rows-v1/step1.json", "scripts/pin_rows_check.py", "router/place/pin_rows.py", "tests/test_pin_rows.py"],
+  "informational_metrics": {
+    "boards": 35, "boards_with_groups": 19, "groups": 41,
+    "designer_in_row": "8 of 41 (19.5%) on 4 boards",
+    "js5_in_row": "0 of 41 in r1, r2 and r3",
+    "mean_pin_to_pad_mm": {"designer": 14.80, "js5": 13.79},
+    "not_clean_every_run": 14,
+    "boards_with_open_on_group_net_r3": 5,
+    "boards_all_opens_on_group_nets_r3": 1,
+    "park_clause": "not met (5 of 14 >= 3; 0% < 80%)"
+  },
+  "status": "done"
+}
