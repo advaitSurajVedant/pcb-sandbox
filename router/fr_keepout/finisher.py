@@ -21,11 +21,38 @@ def finish_line(info: dict, secs: float) -> str:
     """One log line from fallback.fallback's info ('before'/'after' = (shorts, opens, errors))."""
     before, after = info.get("before") or (0, 0, 0), info.get("after") or (0, 0, 0)
     paths = sum(b.get("n", 0) for b in info.get("batches", [])) - info.get("routed_fail", 0)
-    return (f"finisher: opens_in={before[1]} paths={max(paths, 0)} added={info.get('added', 0)} "
+    mid = ""
+    if "bundle_kept" in info or "wire_kept" in info:
+        mid = f" bundle_kept={info.get('bundle_kept', 0)} wire_kept={info.get('wire_kept', 0)}"
+    return (f"finisher: opens_in={before[1]} paths={max(paths, 0)}{mid} added={info.get('added', 0)} "
             f"errors_out={after[2]} s={secs:.0f}")
 
 
-def finish(in_dir: Path, out_dir: Path, budget_s: float = 240.0) -> dict:
+def bundle_moves(out: Path, deadline: float, info: dict) -> None:
+    """After the path pass, for the opens still left: bundle_ripup (rip a whole blocking bundle, route the open
+    first, re-route the bundle in its order), then ripup.ripup (single wires). Each attempt is kept only if shorts
+    and errors do not rise and opens fall, else `out` stays byte-identical. Fills info['bundle_kept'|'wire_kept']
+    and info['bundle_ripup'|'wire_ripup'] (attempt details); info['after'] is refreshed."""
+    from router.fr_keepout import bundle_ripup, bundles, reroute, ripup
+    out = Path(out)
+    work = out.parent / "fin-work"
+    work.mkdir(exist_ok=True)
+    score = lambda p: reroute._score(p, out, work)  # noqa: E731
+    try:
+        bd = bundles.compute_sub(out)
+        r = bundle_ripup.bundle_ripup(out, out, work, deadline, bd)
+        info["bundle_ripup"] = r
+        info["bundle_kept"] = r.get("kept", 0)
+        r = ripup.ripup(out, out, work, deadline, score)
+        info["wire_ripup"] = r
+        info["wire_kept"] = r.get("kept", 0)
+        sc = score(out)
+        info["after"] = tuple(sc)
+    except Exception as e:  # noqa: BLE001 - optional pass; the board stays as the last kept state
+        info["bundle_error"] = f"{type(e).__name__}: {str(e)[:150]}"
+
+
+def finish(in_dir: Path, out_dir: Path, budget_s: float = 240.0, moves: bool = False) -> dict:
     from router.fr_keepout import fallback
     in_dir, out_dir = Path(in_dir), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -37,6 +64,9 @@ def finish(in_dir: Path, out_dir: Path, budget_s: float = 240.0) -> dict:
     fallback.MAX_TRIES = 200
     t0 = time.monotonic()
     info = fallback.fallback(out, out, t0 + budget_s)
+    if moves:
+        info["before_moves"] = info.get("after")
+        bundle_moves(out, t0 + 2 * budget_s, info)
     secs = time.monotonic() - t0
     info["line"] = finish_line(info, secs)
     info["s"] = round(secs, 1)
@@ -61,8 +91,9 @@ def main(argv=None) -> int:
     ap.add_argument("in_dir")
     ap.add_argument("out_dir")
     ap.add_argument("--budget-s", type=float, default=240.0)
+    ap.add_argument("--moves", action="store_true", help="after the path pass: bundle moves, then wire rip-up")
     a = ap.parse_args(argv)
-    info = finish(Path(a.in_dir), Path(a.out_dir), a.budget_s)
+    info = finish(Path(a.in_dir), Path(a.out_dir), a.budget_s, a.moves)
     (Path(a.out_dir) / "finisher.json").write_text(json.dumps(info, default=str))
     with open(Path(a.out_dir) / "candidate.log", "a") as f:
         f.write(info["line"] + "\n")
