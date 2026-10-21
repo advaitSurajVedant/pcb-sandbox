@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: builder did a 2-step block in 1 step → count 1, next builder step stays on that line](review_compressed_block_keeps_next_step_on_line.md) — ldt0 10-21
+- [Job progress = wc -l of results.jsonl in the job's worktree runs/wt/<plan name>/runs/eval/...](plan_job_progress_in_worktree_results_jsonl.md) — out.log empty
 - [REVIEW: "errors are the designer's own" → Referee row .tiers.T3_drc_errors vs T3_all; builder rescoring may fail T0](review_designer_own_errors_from_referee_tiers.md) — bcw0 s3
 - [PLAN: opens-fixing step → PART A = target's errors beyond designer's own? + prior task's close reason](plan_opens_target_check_errors_beyond_designer.md) — pwm 47 errs; 15lw "no time"
 - [REVIEW: measuring share = recount last 20 builder/Referee commits; idle waits don't count](review_recount_measuring_share_from_commits.md) — "5+1" was 3; above cap → defer the in_progress Referee measure

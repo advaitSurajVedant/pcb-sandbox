@@ -1,0 +1,1 @@
+{"board": "pcbench__beast-phat_beast-phat", "suite": "dev-v2", "w": 0.2, "c": 0.15, "rules_src": "ruleset", "pads": 84, "nets": 42, "vias": 7, "bundles": [], "via_spots": [{"n": 5, "nets": ["GND"], "at": [120.0, 89.61]}, {"n": 1, "nets": ["Net-(C3-Pad1)"], "at": [124.3, 84.1]}, {"n": 1, "nets": ["Net-(C3-Pad1)"], "at": [118.2, 84.1]}], "nets_in_bundle": 0, "pairs_tight": 0}

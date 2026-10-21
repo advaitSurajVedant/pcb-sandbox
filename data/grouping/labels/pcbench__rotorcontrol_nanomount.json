@@ -1,0 +1,1 @@
+{"board": "pcbench__rotorcontrol_nanomount", "suite": "dev-v2", "w": 0.1524, "c": 0.15, "rules_src": "ruleset", "pads": 56, "nets": 38, "vias": 0, "bundles": [], "via_spots": [], "nets_in_bundle": 0, "pairs_tight": 0}
