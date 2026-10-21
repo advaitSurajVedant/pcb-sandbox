@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: new plan re-lists parked lines → git diff program.md per line; same text = park stands](plan_new_plan_diff_program_lines_before_reopening.md) — placement 10-21; notes via python bd call
 - [PLAN: deferred job ENDED + mechanical park clause → read it at PLAN (out.log + rg switch line), park, next line steps](plan_job_ended_read_park_clause_at_plan.md) — fr-time600 step 8; fr-v250 (banner rg; last line → WAITING)
 - [REVIEW: an env-var-only lever can't reach a gpu-run job → router/ option committed a step before launch](review_env_only_lever_needs_router_option_before_job.md) — fr-v250 2.5.0
 - [PLAN: plateau cluster: "time-bound" must drop with the bigger budget; "room" → DSN vs class clearance first](plan_plateau_cluster_check_budget_delta_and_dsn_clearance.md) — fr-time600: neither
