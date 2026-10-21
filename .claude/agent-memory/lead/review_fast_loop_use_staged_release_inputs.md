@@ -15,3 +15,5 @@ boards get wide nets in e10, so its cluster would miss width errors.
 fast-loop boards with the boards the release changes (e.g. rg the frozen rs suite's input.rules.json for the new key),
 and append a bead addendum before the launch step: copy cases, overwrite only the files the release rewrites, add the
 new failure kind as its own cluster. Related: [[plan-check-lever-evidence-on-base-version-runs]].
+
+PLAN c20261020-165802-c1 (pcb-e8ir step B): when speccing the ON launch, copy the OFF job's runs/jobs/<id>/cmd.txt (same --src-root overlay, --workers, budget) into the bead word for word, adding only the switches; my earlier step-B note had left out --src-root.
