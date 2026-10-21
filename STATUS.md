@@ -1,5 +1,9 @@
 # STATUS (lead-owned, at most 60 lines)
 
+## From the human
+<!-- pcb: the human's messages from the dashboard (pcb tell), oldest first. Lead: read them first when you plan. Reply under each with an indented "- [reply from the lead] ..." line; pcb moves answered ones out before the next cycle. -->
+- [from the human, 2026-10-21 14:53] Fourth update, approved by me on 2026-10-21: the structure-first plan (program.md: Method direction, Plateau and pivot rules, "Approved by you (2026-10-21)"; docs/PCB_STRUCTURE_FIRST_PLAN.md). Route the way a designer does: wires that travel together go as one bundle at the minimum gap with their vias in one block, and when anything has to make room, move whole bundles before single wires. Score layouts that way (open spaces per layer as a count of regions, wires side by side, wasted gaps, via spots, bundle breaks, each against the designer's board), for unfinished boards too. My answer of 2026-10-20 stands: build our own finishing step, with bundle moves. Restart the grouping model with a protected budget. When every line is parked, take up my newest idea instead of waiting. Start the tasks labelled structure-first.
+
 ## Now
 - WAITING FOR OWNER: every line of work in your program file is now parked, so what should the builder do next: (a) a small finishing router of our own for the 4 nearly finished large boards (needs your yes: the program file says 'not now' to an own router), (b) back to placement, or (c) pause until the scorer release waiting for your yes is out? Details in the first [human] line below; two more [human] lines ask about the scorer release and the open-space number. REVIEW c20261020-181053-c1: no step ran (builder and Referee found no work; no job, no incident, nothing scored); ledger unchanged.
   - [answer from the human, 2026-10-20 18:46] Yes to (a): build the small finishing router of our own for the close large boards
