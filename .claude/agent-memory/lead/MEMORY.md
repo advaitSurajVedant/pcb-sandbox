@@ -50,7 +50,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [REVIEW: split a broad MIXED placement cluster by owning stage](review_split_cluster_by_owner_stage.md) — annular = inner router, opens = placer
 - [REVIEW: read a running batch's first rows; A+B in one call loses both](review_read_batch_first_rows_per_side_results.md) — export-dsn 3/6; taskset refused
 - [PLAN: side block's cluster from stored routes re-scored, no routing](plan_cluster_from_stored_routes_rescored.md) — e2e.score route_fn; gpu-run 1/role
-- [PLAN: check an ordered launch's script path; submit rule = program.md's "fixes"](plan_check_launch_path_and_submit_rule_matches_program.md) — scripts/ exits 64; add closest boards
+- [PLAN: check an ordered launch's script path; submit rule = program.md's "fixes"](plan_check_launch_path_and_submit_rule_matches_program.md) — scripts/ exits 64; `-m` refused (2x: rg LAUNCH.txt); add closest boards
 - [REVIEW: A vs B open counts must come from the same result field](review_compare_counts_from_same_stage_field.md) — fr 22 vs end 45; open = suite_nets - made, IN the bead
 - [REVIEW: undefer = undefer + in_progress, or claim skips it; hold a request filed before green](review_undefer_needs_in_progress_and_held_request.md) — status: held
 - [REVIEW: a role's wrapper that makes gpu-run run uncommitted scripts — rule it out](review_wrapper_around_human_tool_guard.md) — rg the tool's guard; R13
