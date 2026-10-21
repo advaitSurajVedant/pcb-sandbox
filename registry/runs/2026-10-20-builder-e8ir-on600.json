@@ -1,0 +1,16 @@
+{
+  "run_id": "2026-10-20-builder-e8ir-on600",
+  "role": "builder",
+  "task": "pcb-e8ir",
+  "label": "informational",
+  "hypothesis": "re-using v28's grid rip-up after Freerouting, with Freerouting stopped 90 s early, cleans room-bound large boards v34 leaves unclean at 600 s",
+  "commit": "HEAD at step start",
+  "config": {"base": "Router v34 command", "switches": "--grid-ripup --ripup-reserve 90 (opt-in, off by default)", "budget_s": 600, "cases": "runs/builder/pcb-n67j/cases_e10"},
+  "dataset": "dev-v2 subset: 4 room-bound unclean + 5 clean large",
+  "seeds": [0],
+  "budget": {"wall_s": 600, "gpu_h": 0},
+  "outputs": ["runs/builder/pcb-e8ir/on600.jsonl", "runs/builder/pcb-e8ir/table.md", "scripts/e8ir_table.py"],
+  "informational_metrics": {"targets_clean_on": "0 of 4 (opens ON vs OFF: mppt 1/1, pwm 5/5, Balthazar 9/9, ExG 15/14)", "clean_large_stay_clean": "5 of 5", "rip_up_kept": "0 on all", "freerouting_passes": "1 ON, 1 OFF"},
+  "result": "inert: fast-loop rule fails; nothing registered",
+  "status": "done"
+}
