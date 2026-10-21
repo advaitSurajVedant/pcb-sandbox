@@ -13,7 +13,7 @@ verified_by: [c20261010-025421]
   under Results; read only the aggregate block of the published file, the row recompute is the verdict REVIEW's.
 
 ## Steps
-- [review-nothing-scored-2] (+48/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
+- [review-nothing-scored-2] (+49/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
   scoreboard/reports (head -4 each), `wc -l registry/incidents.jsonl`, `git log -8 --format='%h %ci %s'`. Call 2:
   `bd list -s closed -n 10` and `bd list -s in_progress`. Read only the handoffs newer than the last REVIEW commit.
 - [review-nothing-scored-3] (+10/-0) Job: one bare `tools/gpu-run --status <id>`. Open no row under runs/eval/.
@@ -34,7 +34,7 @@ verified_by: [c20261010-025421]
   what the decision waits for. A version the builder registered by a rule fixed in its spec has no Referee
   result either (pending): recompute the rule's clauses from its table with one `jq -R -s` (split on newline and
   tab, tonumber; write `(a == b) | not`, a filter with `!=` asked for approval) and from the stored rows with `jq -s`.
-- [review-nothing-scored-6] (+45/-0) STATUS.md: edit Now, one Risks line, the two Next lines; then `wc -l STATUS.md`.
+- [review-nothing-scored-6] (+46/-0) STATUS.md: edit Now, one Risks line, the two Next lines; then `wc -l STATUS.md`.
 
 ## Verify
 - [review-nothing-scored-7] (+0/-0) `wc -l STATUS.md` is 60 or less; the ledger rows and STATUS give the same counts;
