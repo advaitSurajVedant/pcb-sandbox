@@ -1,0 +1,21 @@
+{
+  "run_id": "2026-10-21-builder-bcw0-step3-bundle-moves",
+  "role": "builder",
+  "task": "pcb-bcw0",
+  "hypothesis": "after the path pass, ripping up and re-routing a whole blocking bundle (bundle_ripup) then single wires (ripup) cuts the opens the path pass could not, on the stored v34 600 s routes of the 4 targets, with no new error",
+  "commit": "working tree (router/fr_keepout/finisher.py bundle_moves, --moves; tests/test_finisher_moves.py; scripts/bcw0_step3a.py, bcw0_step3b.py)",
+  "config": {"budget_s": "150 s path pass + up to 150 s moves, 4 boards parallel, CPUs 0-7,16-23", "switch": "finisher.py --moves (opt-in; v34 unchanged)"},
+  "dataset": "mppt-2420, pwm-2420, BalthazarKeyboard3, OpenHardwareExG stored v34 600 s routes (runs/builder/pcb-n67j/out600_work)",
+  "seeds": [0],
+  "budget": {"wall_s": 1200, "gpu_h": 0},
+  "used": {"wall_s": 700, "gpu_h": 0},
+  "outputs": ["runs/builder/pcb-bcw0/step3.json", "runs/builder/pcb-bcw0/step3a.json", "runs/builder/pcb-bcw0/step3/"],
+  "informational_metrics": {
+    "opens_before_paths_after_moves": {"mppt": "1/1/1", "pwm": "5/5/5", "Balthazar": "9/6/6", "ExG": "14/12/12"},
+    "bundle_kept": 0, "wire_kept": 0,
+    "part_a": "mppt: the 1 open has no bundle in the way; pwm: 1 of 5 opens (GND) has a bundle in the way (2 items); stored errors mppt 8 and pwm 47 are all the designer's own (Referee e9: T3 counted 0), so only the opens block a clean board",
+    "bundle_attempts": "pwm GND score 0,7,47 vs 5 opens: rejected (opens rose); Balthazar col5 twice 52 and 54 opens vs 6: rejected (bundle re-route fails); ExG: no bundles predicted",
+    "open_spaces": "not measured: no move was kept, boards equal the path-pass result"
+  },
+  "status": "done"
+}
