@@ -673,3 +673,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-16 10:02 | lead:REVIEW | ok | 34 | 50/15.8k (1.3M) | 6 | 0 | cafe5f02 | The review for cycle 20261016-095139 is done. No new version was scored this cycle, and I… |
 | | logbook | | | | | | c6c09994 | run history and failures updated |
 
+job-wait fr-v250-on600-20261020-175205 15
