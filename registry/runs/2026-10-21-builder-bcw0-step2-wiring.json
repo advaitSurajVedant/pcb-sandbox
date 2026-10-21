@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-21-builder-bcw0-step2-wiring",
+  "role": "builder",
+  "task": "pcb-bcw0",
+  "hypothesis": "v34's entry with an opt-in --finisher S switch (pipeline in budget-S, finisher in the reserve S) runs end to end and logs the finisher line",
+  "commit": "working tree (router/fr_keepout/__main__.py, finisher.py finish_inplace)",
+  "config": {"switch": "--finisher 170 (slowest target 138 s + 30 s)", "smoke": "mppt-2420, 300 s, v34 command + --finisher 100"},
+  "dataset": "1 board smoke",
+  "seeds": [0],
+  "budget": {"wall_s": 480, "gpu_h": 0},
+  "used": {"wall_s": 160, "gpu_h": 0},
+  "outputs": ["runs/builder/pcb-bcw0/smoke/"],
+  "informational_metrics": {"smoke": "rc 0, finisher line printed: opens_in=1 paths=0 added=0 errors_out=8 s=4", "bundle_moves": "not started (PART 2 left)"},
+  "status": "done"
+}

@@ -43,6 +43,19 @@ def finish(in_dir: Path, out_dir: Path, budget_s: float = 240.0) -> dict:
     return info
 
 
+def finish_inplace(out: Path, budget_s: float) -> dict:
+    """Finish the routed board at `out` in place (its .kicad_pro/.kicad_dru beside it)."""
+    from router.fr_keepout import fallback
+    fallback.GRID_RULES = fallback.GRID_NET_WIDTH = fallback.GRID_LEGAL = fallback.GRID_FINE = True
+    fallback.MAX_TRIES = 200
+    t0 = time.monotonic()
+    info = fallback.fallback(Path(out), Path(out), t0 + budget_s)
+    secs = time.monotonic() - t0
+    info["line"] = finish_line(info, secs)
+    info["s"] = round(secs, 1)
+    return info
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("in_dir")
