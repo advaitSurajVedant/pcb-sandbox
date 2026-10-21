@@ -15,4 +15,7 @@ the builder's handoff did not mention, and turned step 3 into a fix + share coun
 
 **How to apply:** put the finding in the bead by --append-notes with a pass check (0 warnings, start below base),
 and tell the next step to run the ≤7-min smoke in the foreground (Bash timeout 420000), not with `&`.
+Same check on a RUNNING job (REVIEW c20261020-172400-c1): the first finished row's candidate.log shows whether a switch
+is wired (its own key, e.g. grid_ripup, and Freerouting's cap = 0.85 x (budget - reserve): 433 vs 510 s) — put it in
+the ledger so step 8 only has to read the targets.
 Related: [[plan-test-lever-inertness-before-building]].
