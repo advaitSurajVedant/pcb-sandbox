@@ -18,10 +18,20 @@ RULES (fixed before the first number was read)
                 designer's board and the version's lose them alike.
   open_spaces   per layer: free = (board area shrunk by c) minus (copper grown by c); usable = free shrunk by w/2 and
                 grown back by w/2 (what can still hold a wire of width w at gap c). open_spaces = the number of separate
-                parts of usable (area over AREA_EPS), summed over the layers. Fewer is better. Two wires side by side
-                across a board leave 2; the same two with a gap of w + 2c or more between them leave 3.
+                parts of usable (area over AREA_EPS), summed over the layers, then per connection drawn. Fewer is
+                better. Two wires side by side across a board leave 2; the same two with a gap of w + 2c or more
+                between them leave 3.
   side_by_side, wasted_mm2, via_spots   eval.layout's e9 numbers (SIDE_X 1.25, VIA_R 1.5 mm, wasted = the stretches
-                with 1.25 c < gap < width + 2 c), as each scored row stores them in detail.layout (version, designer).
+                with 1.25 c < gap < width + 2 c), as each scored row stores them in detail.layout (version, designer);
+                wasted_mm2 and via_spots then per connection drawn.
+  drawn         connections drawn: per net (name not empty) of the board, its pads minus the separate pieces those pads
+                form through that net's own copper (pads, wires and vias that touch on a shared copper layer; the copper
+                above, so no zones), summed. Each board's own count, the version's and the designer's alike.
+  per connection   open_spaces, wasted_mm2 and via_spots are count / drawn, on the version's board and the designer's
+                alike; None when drawn is 0 (undefined, left out of S like a number whose designer value is 0). The raw
+                counts are kept in detail.raw. (VERSION 2 compared raw counts; the e9 stored-runs check said no, and
+                at the stage raw counts favour a sparse unfinished first pass, so the owner chose answer (a) of
+                comms/rfc/2026-10-21-structure-score-weights.md, 2026-10-21.)
   groups        from the input board's pads only, so they are the same for the designer and every version, and no
                 version or model chooses its own: a member is a net with exactly two copper pads, on two different
                 footprints (footprint = reference + uuid); two members are linked when they join the same two footprints
@@ -44,14 +54,17 @@ RULES (fixed before the first number was read)
                 with a designer value > 0, q = version / designer (designer / version for side_by_side; version 0 there
                 = q CLIP), clipped to [1/CLIP, CLIP]; S = the mean of log2(q) over those numbers, equal weights; None
                 when no number has a designer value > 0. Lower = better structure, 0 = like the designer. Shown in every
-                row, decides nothing (lead, REVIEW c20261021-153651-c1) until the owner picks weights.
+                row, decides nothing until the check (runs/referee/pcb-nc4l/check_stage.py, rules unchanged) repeated
+                on v34's e10 stored runs says yes (owner, answer (a) of 2026-10-21); a second no goes back to the owner.
   record        (for the release after e10) <stem>.structure.json beside a rule-set input, frozen once like e9's
-                .layout.json: c, w, KiCad's board polygon points, the groups, and the designer's open_spaces and
-                bundle_breaks (detail kept). The designer's other three numbers stay those of .layout.json, read from
-                the row's detail.layout. At scoring no KiCad call is made: the area is rebuilt from the frozen points.
+                .layout.json: c, w, KiCad's board polygon points, the groups, and the designer's open_spaces (per
+                connection), bundle_breaks and drawn (detail kept). The designer's other three numbers come from
+                .layout.json, read from the row's detail.layout (wasted_mm2 and via_spots divided by the record's
+                drawn). At scoring no KiCad call is made: the area is rebuilt from the frozen points.
   row block     block(legal tree, record, detail.layout): the version's five numbers on the legal copper (the board
-                T2 and detail.layout read), the designer's, ratio, S, "counts": False. Any failure inside it is written
-                as {"error": ...} in the block and never changes the row (no flag, no tier): the score counts for nothing.
+                T2 and detail.layout read), the designer's, ratio, S, both drawn, "counts": False. Any failure inside
+                it is written as {"error": ...} in the block and never changes the row (no flag, no tier): the score
+                counts for nothing.
 
     uv run python scoreboard/tools/structure_score.py --run-dir runs/eval/<run>/<suite> --rules-dir eval/suites/rs/<suite>
         --out runs/referee/pcb-nc4l/<name>.json [--only SUBSTR] [--cpus 0-7,16-23]
@@ -81,8 +94,9 @@ SPLIT_SHARE = 0.5
 POINT_GRID = 0.01
 AREA_EPS = 1e-6
 QUAD = 4
-VERSION = 2
+VERSION = 3
 NUMBERS = ("open_spaces", "side_by_side", "wasted_mm2", "via_spots", "bundle_breaks")
+PER_CONNECTION = ("open_spaces", "wasted_mm2", "via_spots")
 LOWER_BETTER = {"open_spaces": True, "side_by_side": False, "wasted_mm2": True, "via_spots": True, "bundle_breaks": True}
 KICAD_PYTHON = "/usr/bin/python3"
 KICAD_VERSION = "9.0.8"
@@ -165,8 +179,8 @@ def stack(tree) -> list[str]:
 
 
 def vias_of(tree, layers) -> list[tuple]:
-    """[(x, y, diameter, frozenset(layers))]."""
-    out = []
+    """[(x, y, diameter, frozenset(layers), net)]."""
+    nm, out = geom.netmap(tree), []
     for c in geom.copper(tree):
         if sexpr.head(c) != "via":
             continue
@@ -176,7 +190,7 @@ def vias_of(tree, layers) -> list[tuple]:
         lay = [str(a) for a in (sexpr.find(c, "layers") or [None])[1:] if not isinstance(a, list)]
         idx = sorted(layers.index(a) for a in lay if a in layers)
         span = frozenset(layers if len(idx) < 2 else layers[idx[0]:idx[-1] + 1])
-        out.append((p[0], p[1], float(s[1]), span))
+        out.append((p[0], p[1], float(s[1]), span, geom.net_of(c, nm)))
     return out
 
 
@@ -210,7 +224,7 @@ def _parts(g) -> int:
 
 
 def open_spaces(area, layers, wires, vias, pads, c: float, w: float) -> dict:
-    """{"total": n, "per_layer": {layer: n}}; wires (x1, y1, x2, y2, width, layer, net), vias (x, y, d, layers),
+    """{"total": n, "per_layer": {layer: n}}; wires (x1, y1, x2, y2, width, layer, net), vias (x, y, d, layers[, net]),
     pads (poly points, layers)."""
     inner = area.buffer(-c, quad_segs=QUAD)
     per = {}
@@ -218,12 +232,60 @@ def open_spaces(area, layers, wires, vias, pads, c: float, w: float) -> dict:
         items = [LineString([(a[0], a[1]), (a[2], a[3])]).buffer(a[4] / 2 + c, quad_segs=QUAD)
                  if (a[0], a[1]) != (a[2], a[3]) else Point(a[0], a[1]).buffer(a[4] / 2 + c, quad_segs=QUAD)
                  for a in wires if a[5] == L]
-        items += [Point(x, y).buffer(d / 2 + c, quad_segs=QUAD) for x, y, d, span in vias if L in span]
+        items += [Point(x, y).buffer(d / 2 + c, quad_segs=QUAD) for x, y, d, span, *_ in vias if L in span]
         items += [Polygon(poly).buffer(c, quad_segs=QUAD) for poly, cu in pads if L in cu]
         free = inner.difference(unary_union(items)) if items else inner
         usable = free.buffer(-w / 2, quad_segs=QUAD).buffer(w / 2, quad_segs=QUAD) if not free.is_empty else free
         per[L] = _parts(usable)
     return {"total": sum(per.values()), "per_layer": per}
+
+
+# ------------------------------------------------------------------ connections drawn
+
+
+def connections_drawn(board: dict) -> int:
+    """Per net: its pads minus the separate pieces they form through the net's own pads, wires and vias (touching on a
+    shared copper layer), summed over the nets with a name. A read board (read_board)."""
+    from shapely import STRtree
+
+    items = []  # (shape, layers, net, is pad)
+    for p in board["pad_list"]:
+        if p.net:
+            g = Polygon(p.poly) if len(p.poly) >= 3 else Point(p.cx, p.cy)
+            items.append((g, frozenset(p.cu), p.net, True))
+    for x1, y1, x2, y2, wd, lay, net in board["wires"]:
+        if net:
+            g = LineString([(x1, y1), (x2, y2)]) if (x1, y1) != (x2, y2) else Point(x1, y1)
+            items.append((g.buffer(wd / 2, quad_segs=QUAD), frozenset([lay]), net, False))
+    for x, y, d, span, net in board["vias"]:
+        if net:
+            items.append((Point(x, y).buffer(d / 2, quad_segs=QUAD), span, net, False))
+    parent = list(range(len(items)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    if items:
+        shapes = [it[0] for it in items]
+        a, b = STRtree(shapes).query(shapes, predicate="intersects")
+        for i, j in zip(a.tolist(), b.tolist()):
+            if i < j and items[i][2] == items[j][2] and items[i][1] & items[j][1]:
+                parent[find(i)] = find(j)
+    pads, pieces = defaultdict(int), defaultdict(set)
+    for i, (_, _, net, is_pad) in enumerate(items):
+        if is_pad:
+            pads[net] += 1
+            pieces[net].add(find(i))
+    return sum(pads[n] - len(pieces[n]) for n in pads)
+
+
+def per_connection(raw: dict, drawn: int) -> dict:
+    """raw with its open_spaces, wasted_mm2 and via_spots (those present) divided by drawn; None when drawn is 0."""
+    return raw | {k: (round(raw[k] / drawn, 6) if drawn and isinstance(raw[k], (int, float)) else None)
+                  for k in PER_CONNECTION if k in raw}
 
 
 # ------------------------------------------------------------------ groups and bundle breaks
@@ -350,13 +412,17 @@ def ratios(version: dict, designer: dict) -> dict:
 
 
 def structure(board: dict, area, groups, c: float, w: float, stored_layout: dict | None) -> dict:
-    """The five numbers of one read board (read_board); stored_layout = a row's detail.layout side (or None)."""
+    """The five numbers of one read board (read_board), open_spaces, wasted_mm2 and via_spots per connection drawn, and
+    drawn; stored_layout = a row's detail.layout side (raw counts, or None)."""
     os_ = open_spaces(area, board["layers"], board["wires"], board["vias"], board["pads"], c, w)
     bb = bundle_breaks(groups, board["wires"], c, w)
-    rec = {"open_spaces": os_["total"], "bundle_breaks": bb["total"]}
+    raw = {"open_spaces": os_["total"], "bundle_breaks": bb["total"]}
     if stored_layout is not None:
-        rec |= {k: stored_layout[k] for k in ("side_by_side", "wasted_mm2", "via_spots")}
-    rec["detail"] = {"open_spaces_per_layer": os_["per_layer"], "bundle": bb}
+        raw |= {k: stored_layout[k] for k in ("side_by_side", "wasted_mm2", "via_spots")}
+    n = connections_drawn(board)
+    rec = per_connection(raw, n) | {"drawn": n}
+    rec["detail"] = {"raw": {k: raw[k] for k in PER_CONNECTION if k in raw},
+                     "open_spaces_per_layer": os_["per_layer"], "bundle": bb}
     return rec
 
 
@@ -394,7 +460,8 @@ def freeze_record(bid: str, input_board, rules: dict, designer_board, outline: d
     des = structure(read_board(designer_board), area_of(outline["polys"]), groups, c, w, None)
     return {"version": VERSION, "board": bid, "c_mm": c, "w_mm": w,
             "outline": "closed" if outline["closed"] else "fallback", "polys": outline["polys"], "groups": groups,
-            "designer": {k: des[k] for k in ("open_spaces", "bundle_breaks")}, "designer_detail": des["detail"],
+            "designer": {k: des[k] for k in ("open_spaces", "bundle_breaks", "drawn")},
+            "designer_detail": des["detail"],
             "designer_source_sha256": hashlib.sha256(Path(designer_board).read_bytes()).hexdigest(),
             "rules": {"LINK_MM": LINK_MM, "SPLIT_SHARE": SPLIT_SHARE, "POINT_GRID": POINT_GRID, "AREA_EPS": AREA_EPS,
                       "QUAD": QUAD, "CLIP": CLIP, "KICAD": KICAD_VERSION}}
@@ -416,15 +483,18 @@ def block(legal_tree, rec: dict, lay: dict | None) -> dict:
     try:
         if not lay or not isinstance(lay.get("version"), dict) or not isinstance(lay.get("designer"), dict):
             raise ValueError("no detail.layout on the row (the three e9 numbers come from it)")
+        nd = rec["designer"].get("drawn")
+        if not isinstance(nd, int) or isinstance(nd, bool):
+            raise ValueError("the record has no designer drawn (frozen before VERSION 3: freeze it again)")
         c, w = float(rec["c_mm"]), float(rec["w_mm"])
         ver = structure(read_tree(legal_tree), area_of(rec["polys"]), rec["groups"], c, w, lay["version"])
         v = {k: ver[k] for k in NUMBERS}
-        d = dict(rec["designer"]) | {k: lay["designer"][k] for k in LAYOUT_KEYS}
+        d = dict(rec["designer"]) | per_connection({k: lay["designer"][k] for k in LAYOUT_KEYS}, nd)
         d = {k: d[k] for k in NUMBERS}
         sc = score(v, d)
         return {"tool_version": VERSION, "counts": False, "version": v, "designer": d, "ratio": ratios(v, d),
-                "S": sc["S"], "logq": sc["per"], "n_used": sc["n_used"], "outline": rec.get("outline"),
-                "detail": ver["detail"]}
+                "S": sc["S"], "logq": sc["per"], "n_used": sc["n_used"], "drawn": {"version": ver["drawn"],
+                "designer": nd}, "outline": rec.get("outline"), "detail": ver["detail"]}
     except Exception as e:  # noqa: BLE001 - recorded in the block, never raised into tiers()
         return {"tool_version": VERSION, "counts": False, "error": f"{type(e).__name__}: {e}"[:300]}
 
@@ -467,7 +537,7 @@ def main(argv=None) -> int:
     resave_all([(connectivity.raw_board(b), cache / f"{b}.kicad_pcb") for b in ids])
     res = {"version": VERSION, "run_dir": a.run_dir, "rules_dir": a.rules_dir, "shape": a.shape,
            "rules": {"LINK_MM": LINK_MM, "SPLIT_SHARE": SPLIT_SHARE, "SPLIT_GAP": "under w + 2c", "POINT_GRID": POINT_GRID, "AREA_EPS": AREA_EPS,
-                     "QUAD": QUAD, "SIDE_X": layout.SIDE_X, "VIA_R": layout.VIA_R},
+                     "QUAD": QUAD, "SIDE_X": layout.SIDE_X, "VIA_R": layout.VIA_R, "PER_CONNECTION": PER_CONNECTION},
            "outline_s": round(time.time() - t0, 1), "boards": {}}
     outp = ROOT / a.out
     outp.parent.mkdir(parents=True, exist_ok=True)
