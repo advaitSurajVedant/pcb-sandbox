@@ -1,0 +1,398 @@
+"""The structure score of a board (pcb-nc4l; program.md "Plateau and pivot rules" and "Approved by you (2026-10-21)";
+docs/PCB_STRUCTURE_FIRST_PLAN.md). Informational Referee numbers until the release after e10 moves this file into
+eval/ (it lives under scoreboard/ until then so the e10 tree guard keeps passing).
+
+RULES (fixed before the first number was read)
+  board area    KiCad's own board polygon (pcbnew GetBoardPolygonOutlines, the call P0 makes in eval/placement.py), read
+                from the suite's input board and used for the designer's board and every version's board of that board
+                (T0 and P0 keep the outline fixed). Its holes (cutouts) are not board area. When KiCad says the outline
+                does not close, KiCad's own fallback polygon is used and the record says outline "fallback".
+  c, w          c = eval.layout.c_of(the board's rule set), w = the rule set's min_track_width (mm).
+  designer      the designer's routed board (eval.connectivity.raw_board) as KiCad 9.0.8 resaves it (pcbnew LoadBoard +
+                SaveBoard, once, into a cache folder): the raw files are older KiCad formats whose parts ("module")
+                the pad reader does not see, and the resave moves no copper. A board read with parts but no pads is
+                refused, never scored as padless.
+  copper        per copper layer of the board's stack: pads with copper on that layer, vias on the layers they span
+                (a via listing F.Cu and B.Cu spans all), wires on that layer (segments; an arc as its two chords,
+                eval.layout.wires_and_vias). Zones and zone fills are not copper here: a pour is no wire, and the
+                designer's board and the version's lose them alike.
+  open_spaces   per layer: free = (board area shrunk by c) minus (copper grown by c); usable = free shrunk by w/2 and
+                grown back by w/2 (what can still hold a wire of width w at gap c). open_spaces = the number of separate
+                parts of usable (area over AREA_EPS), summed over the layers. Fewer is better. Two wires side by side
+                across a board leave 2; the same two with a gap of w + 2c or more between them leave 3.
+  side_by_side, wasted_mm2, via_spots   eval.layout's e9 numbers (SIDE_X 1.25, VIA_R 1.5 mm, wasted = the stretches
+                with 1.25 c < gap < width + 2 c), as each scored row stores them in detail.layout (version, designer).
+  groups        from the input board's pads only, so they are the same for the designer and every version, and no
+                version or model chooses its own: a member is a net with exactly two copper pads, on two different
+                footprints (footprint = reference + uuid); two members are linked when they join the same two footprints
+                and their pads are at most LINK_MM apart (centre to centre) on each of the two; a group is a connected
+                set of linked members, 2 or more ("pins that start close together and end close together").
+  bundle_breaks per group, on the board's wires: crossings + splits.
+                crossing: a point where a wire of one member crosses or touches a wire of another member in plan view
+                (any two layers; on one layer it is a short as well), counted once per member pair and point on a
+                POINT_GRID mm grid. Swapping lanes needs a crossing, so swaps are counted here.
+                split: a member with wire whose share of wire length beside a wire of another member of its group
+                (same layer, eval.layout's pairing: directions within 3 deg, gap at most SIDE_X x c) is below
+                SPLIT_SHARE. A member with no wire is no split (its open joins are T2's), and neither is a member
+                none of whose group mates has wire (there is nothing to stay beside).
+  ratio         version / designer per number; None when the designer's number is 0 (both raw numbers are kept). Better
+                is lower for open_spaces, wasted_mm2, via_spots and bundle_breaks, higher for side_by_side.
+
+    uv run python scoreboard/tools/structure_score.py --run-dir runs/eval/<run>/<suite> --rules-dir eval/suites/rs/<suite>
+        --out runs/referee/pcb-nc4l/<name>.json [--only SUBSTR] [--cpus 0-7,16-23]
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from shapely.geometry import LineString, Point, Polygon  # noqa: E402
+from shapely.ops import unary_union  # noqa: E402
+
+from eval import geom, layout, rulesets, sexpr  # noqa: E402
+
+LINK_MM = 2.6
+SPLIT_SHARE = 0.5
+POINT_GRID = 0.01
+AREA_EPS = 1e-6
+QUAD = 4
+VERSION = 1
+NUMBERS = ("open_spaces", "side_by_side", "wasted_mm2", "via_spots", "bundle_breaks")
+LOWER_BETTER = {"open_spaces": True, "side_by_side": False, "wasted_mm2": True, "via_spots": True, "bundle_breaks": True}
+KICAD_PYTHON = "/usr/bin/python3"
+KICAD_VERSION = "9.0.8"
+
+_OUTLINE = r'''
+import json, sys
+import pcbnew
+if pcbnew.Version().split("+")[0] != sys.argv[1]:
+    print(json.dumps({"ok": False, "error": "pcbnew version " + pcbnew.Version()})); sys.exit(2)
+def pts(ch):
+    return [[ch.CPoint(j).x / 1e6, ch.CPoint(j).y / 1e6] for j in range(ch.PointCount())]
+for path in sys.argv[2:]:
+    b = pcbnew.LoadBoard(path)
+    ps = pcbnew.SHAPE_POLY_SET()
+    closed = bool(b.GetBoardPolygonOutlines(ps))
+    polys = [{"outer": pts(ps.Outline(i)), "holes": [pts(ps.Hole(i, h)) for h in range(ps.HoleCount(i))]}
+             for i in range(ps.OutlineCount())]
+    print(json.dumps({"ok": True, "path": path, "closed": closed, "polys": polys}))
+'''
+
+_RESAVE = r'''
+import json, sys
+import pcbnew
+if pcbnew.Version().split("+")[0] != sys.argv[1]:
+    print(json.dumps({"ok": False, "error": "pcbnew version " + pcbnew.Version()})); sys.exit(2)
+args = sys.argv[2:]
+for src, dst in zip(args[0::2], args[1::2]):
+    b = pcbnew.LoadBoard(src)
+    print(json.dumps({"ok": bool(pcbnew.SaveBoard(dst, b)), "src": src, "dst": dst}))
+'''
+
+
+# ------------------------------------------------------------------ reading a board
+
+
+def outlines(paths, timeout: float = 600.0) -> dict:
+    """{path: {"closed": bool, "area": shapely geometry}} from KiCad's board polygon, one KiCad process for all."""
+    if not paths:
+        return {}
+    p = subprocess.run([KICAD_PYTHON, "-c", _OUTLINE, KICAD_VERSION, *map(str, paths)],
+                       capture_output=True, text=True, timeout=timeout)
+    out = {}
+    for ln in p.stdout.splitlines():
+        if not ln.startswith("{"):
+            continue
+        r = json.loads(ln)
+        if not r.get("ok"):
+            raise RuntimeError(f"outline: {r.get('error')}")
+        polys = [Polygon(q["outer"], q["holes"]).buffer(0) for q in r["polys"] if len(q["outer"]) >= 3]
+        out[r["path"]] = {"closed": r["closed"], "area": unary_union(polys) if polys else Polygon()}
+    missing = [str(x) for x in paths if str(x) not in out]
+    if missing:
+        raise RuntimeError(f"outline: no answer for {missing[:3]} (exit {p.returncode}: {p.stderr[-300:]})")
+    return out
+
+
+def resave_all(pairs, timeout: float = 1200.0) -> None:
+    """KiCad 9.0.8 load + save of each (src, dst) pair whose dst does not exist yet, one KiCad process for all."""
+    todo = [(s, d) for s, d in pairs if not Path(d).is_file()]
+    if not todo:
+        return
+    for _, d in todo:
+        Path(d).parent.mkdir(parents=True, exist_ok=True)
+    p = subprocess.run([KICAD_PYTHON, "-c", _RESAVE, KICAD_VERSION, *[str(x) for sd in todo for x in sd]],
+                       capture_output=True, text=True, timeout=timeout)
+    done = {json.loads(ln)["dst"] for ln in p.stdout.splitlines() if ln.startswith("{") and json.loads(ln).get("ok")}
+    bad = [str(d) for _, d in todo if str(d) not in done or not Path(d).is_file()]
+    if bad:
+        raise RuntimeError(f"resave failed for {bad[:3]} (exit {p.returncode}: {p.stderr[-300:]})")
+
+
+def stack(tree) -> list[str]:
+    n = rulesets.copper_layers(tree)
+    return ["F.Cu"] + [f"In{i}.Cu" for i in range(1, max(0, n - 2) + 1)] + (["B.Cu"] if n >= 2 else [])
+
+
+def vias_of(tree, layers) -> list[tuple]:
+    """[(x, y, diameter, frozenset(layers))]."""
+    out = []
+    for c in geom.copper(tree):
+        if sexpr.head(c) != "via":
+            continue
+        p, s = geom.xy(c, "at"), sexpr.find(c, "size")
+        if p is None or s is None:
+            continue
+        lay = [str(a) for a in (sexpr.find(c, "layers") or [None])[1:] if not isinstance(a, list)]
+        idx = sorted(layers.index(a) for a in lay if a in layers)
+        span = frozenset(layers if len(idx) < 2 else layers[idx[0]:idx[-1] + 1])
+        out.append((p[0], p[1], float(s[1]), span))
+    return out
+
+
+def read_board(path) -> dict:
+    tree = sexpr.parse_file(path)
+    layers = stack(tree)
+    wires = layout.wires_and_vias(tree)[0]
+    pads = rulesets.read_pads(tree)[0]
+    parts = sexpr.children(tree, "footprint") + sexpr.children(tree, "module")
+    if parts and not pads:
+        raise ValueError(f"{Path(path).name}: {len(parts)} parts but no pad read (old format? resave it with KiCad)")
+    return {"layers": layers, "wires": wires, "vias": vias_of(tree, layers),
+            "pads": [(tuple(map(tuple, p.poly)), frozenset(p.cu)) for p in pads if len(p.poly) >= 3],
+            "pad_list": pads}
+
+
+# ------------------------------------------------------------------ open spaces
+
+
+def _parts(g) -> int:
+    if g.is_empty:
+        return 0
+    return sum(1 for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" and q.area > AREA_EPS)
+
+
+def open_spaces(area, layers, wires, vias, pads, c: float, w: float) -> dict:
+    """{"total": n, "per_layer": {layer: n}}; wires (x1, y1, x2, y2, width, layer, net), vias (x, y, d, layers),
+    pads (poly points, layers)."""
+    inner = area.buffer(-c, quad_segs=QUAD)
+    per = {}
+    for L in layers:
+        items = [LineString([(a[0], a[1]), (a[2], a[3])]).buffer(a[4] / 2 + c, quad_segs=QUAD)
+                 if (a[0], a[1]) != (a[2], a[3]) else Point(a[0], a[1]).buffer(a[4] / 2 + c, quad_segs=QUAD)
+                 for a in wires if a[5] == L]
+        items += [Point(x, y).buffer(d / 2 + c, quad_segs=QUAD) for x, y, d, span in vias if L in span]
+        items += [Polygon(poly).buffer(c, quad_segs=QUAD) for poly, cu in pads if L in cu]
+        free = inner.difference(unary_union(items)) if items else inner
+        usable = free.buffer(-w / 2, quad_segs=QUAD).buffer(w / 2, quad_segs=QUAD) if not free.is_empty else free
+        per[L] = _parts(usable)
+    return {"total": sum(per.values()), "per_layer": per}
+
+
+# ------------------------------------------------------------------ groups and bundle breaks
+
+
+def groups_of(pads, link_mm: float = LINK_MM) -> list[list[str]]:
+    """Groups of member nets (sorted), from pad records with ref, fp_uuid, net, cx, cy."""
+    by_net = defaultdict(list)
+    for p in pads:
+        if p.net:
+            by_net[p.net].append(p)
+    pairs = defaultdict(list)  # (fp a, fp b) -> [(net, (xa, ya), (xb, yb))]
+    for net, ps in by_net.items():
+        if len(ps) != 2:
+            continue
+        ka, kb = ((p.ref, p.fp_uuid) for p in ps)
+        if ka == kb:
+            continue
+        a, b = sorted(ps, key=lambda p: (p.ref, str(p.fp_uuid)))
+        pairs[((a.ref, a.fp_uuid), (b.ref, b.fp_uuid))].append((net, (a.cx, a.cy), (b.cx, b.cy)))
+    out = []
+    for mem in pairs.values():
+        parent = list(range(len(mem)))
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        for i in range(len(mem)):
+            for j in range(i + 1, len(mem)):
+                if math.dist(mem[i][1], mem[j][1]) <= link_mm + 1e-9 and math.dist(mem[i][2], mem[j][2]) <= link_mm + 1e-9:
+                    parent[find(i)] = find(j)
+        comp = defaultdict(list)
+        for i, m in enumerate(mem):
+            comp[find(i)].append(m[0])
+        out += [sorted(v) for v in comp.values() if len(v) >= 2]
+    return sorted(out)
+
+
+def _cross_points(a, b):
+    """Plan-view points where segments a and b meet (the middle of a shared stretch for collinear ones)."""
+    (x1, y1, x2, y2), (x3, y3, x4, y4) = a[:4], b[:4]
+    if max(x1, x2) < min(x3, x4) or max(x3, x4) < min(x1, x2) or max(y1, y2) < min(y3, y4) or max(y3, y4) < min(y1, y2):
+        return []
+    dx1, dy1, dx2, dy2 = x2 - x1, y2 - y1, x4 - x3, y4 - y3
+    den = dx1 * dy2 - dy1 * dx2
+    tol = 1e-12
+    if abs(den) > tol:
+        t = ((x3 - x1) * dy2 - (y3 - y1) * dx2) / den
+        u = ((x3 - x1) * dy1 - (y3 - y1) * dx1) / den
+        if -1e-9 <= t <= 1 + 1e-9 and -1e-9 <= u <= 1 + 1e-9:
+            return [(x1 + t * dx1, y1 + t * dy1)]
+        return []
+    if abs((x3 - x1) * dy1 - (y3 - y1) * dx1) > 1e-9 * max(1.0, math.hypot(dx1, dy1)):
+        return []  # parallel, apart
+    la = dx1 * dx1 + dy1 * dy1
+    if la < tol:
+        return []
+    t3 = ((x3 - x1) * dx1 + (y3 - y1) * dy1) / la
+    t4 = ((x4 - x1) * dx1 + (y4 - y1) * dy1) / la
+    lo, hi = max(0.0, min(t3, t4)), min(1.0, max(t3, t4))
+    if hi < lo - 1e-9:
+        return []
+    t = (lo + hi) / 2
+    return [(x1 + t * dx1, y1 + t * dy1)]
+
+
+def bundle_breaks(groups, wires, c: float) -> dict:
+    """{"total", "crossings", "splits", "groups", "members", "members_with_wire"} over the groups."""
+    by_net = defaultdict(list)
+    for w in wires:
+        if (w[0], w[1]) != (w[2], w[3]):
+            by_net[w[6]].append(w)
+    crossings = splits = with_wire = 0
+    for g in groups:
+        for i, ni in enumerate(g):
+            for nj in g[i + 1:]:
+                pts = set()
+                for a in by_net[ni]:
+                    for b in by_net[nj]:
+                        pts |= {(round(x / POINT_GRID), round(y / POINT_GRID)) for x, y in _cross_points(a, b)}
+                crossings += len(pts)
+        for n in g:
+            segs = by_net[n]
+            if not segs:
+                continue
+            with_wire += 1
+            mates = [w for m in g if m != n for w in by_net[m]]
+            if not mates:
+                continue
+            total = beside = 0.0
+            for a in segs:
+                ln = math.hypot(a[2] - a[0], a[3] - a[1])
+                total += ln
+                iv = []
+                for b in mates:
+                    if b[5] != a[5]:
+                        continue
+                    ov = layout._overlap(a, b)
+                    s = layout._cut(ov, -math.inf, layout.SIDE_X * c) if ov is not None else None
+                    if s is not None:
+                        iv.append(s[:2])
+                beside += layout._union(iv)
+            if total > 0 and beside / total < SPLIT_SHARE:
+                splits += 1
+    return {"total": crossings + splits, "crossings": crossings, "splits": splits, "groups": len(groups),
+            "members": sum(len(g) for g in groups), "members_with_wire": with_wire}
+
+
+# ------------------------------------------------------------------ one board
+
+
+def ratios(version: dict, designer: dict) -> dict:
+    out = {}
+    for k in NUMBERS:
+        v, d = version.get(k), designer.get(k)
+        out[k] = round(v / d, 6) if isinstance(v, (int, float)) and isinstance(d, (int, float)) and d else None
+    return out
+
+
+def structure(board: dict, area, groups, c: float, w: float, stored_layout: dict | None) -> dict:
+    """The five numbers of one read board (read_board); stored_layout = a row's detail.layout side (or None)."""
+    os_ = open_spaces(area, board["layers"], board["wires"], board["vias"], board["pads"], c, w)
+    bb = bundle_breaks(groups, board["wires"], c)
+    rec = {"open_spaces": os_["total"], "bundle_breaks": bb["total"]}
+    if stored_layout is not None:
+        rec |= {k: stored_layout[k] for k in ("side_by_side", "wasted_mm2", "via_spots")}
+    rec["detail"] = {"open_spaces_per_layer": os_["per_layer"], "bundle": bb}
+    return rec
+
+
+def _cpus(spec: str) -> set[int]:
+    out = set()
+    for part in spec.split(","):
+        a, _, b = part.partition("-")
+        out |= set(range(int(a), int(b or a) + 1))
+    return out
+
+
+def main(argv=None) -> int:
+    import argparse
+
+    from eval import connectivity
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run-dir", required=True)
+    ap.add_argument("--rules-dir", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--only", default="")
+    ap.add_argument("--cpus", default="0-7,16-23")
+    ap.add_argument("--cache-dir", default="runs/referee/pcb-nc4l/designer_k9")
+    a = ap.parse_args(argv)
+    if a.cpus:
+        os.sched_setaffinity(0, _cpus(a.cpus))
+    run = ROOT / a.run_dir
+    rows = {r["board"]: r for r in map(json.loads, (run / "results.jsonl").read_text().splitlines())}
+    ids = sorted(b for b in rows if a.only in b)
+    t0 = time.time()
+    ol = outlines([run / b / "s0/input.kicad_pcb" for b in ids])
+    cache = ROOT / a.cache_dir
+    resave_all([(connectivity.raw_board(b), cache / f"{b}.kicad_pcb") for b in ids])
+    res = {"version": VERSION, "run_dir": a.run_dir, "rules_dir": a.rules_dir,
+           "rules": {"LINK_MM": LINK_MM, "SPLIT_SHARE": SPLIT_SHARE, "POINT_GRID": POINT_GRID, "AREA_EPS": AREA_EPS,
+                     "QUAD": QUAD, "SIDE_X": layout.SIDE_X, "VIA_R": layout.VIA_R},
+           "outline_s": round(time.time() - t0, 1), "boards": {}}
+    outp = ROOT / a.out
+    outp.parent.mkdir(parents=True, exist_ok=True)
+    for b in ids:
+        tb = time.time()
+        r = rows[b]
+        t = r.get("tiers") or {}
+        det = t.get("detail") or {}
+        rules = json.loads((ROOT / a.rules_dir / b / "input.rules.json").read_text())
+        c, w = layout.c_of(rules), float(rules["board_rules"]["min_track_width"]["value"])
+        inp = read_board(run / b / "s0/input.kicad_pcb")
+        groups = groups_of(inp["pad_list"])
+        o = ol[str(run / b / "s0/input.kicad_pcb")]
+        lay = det.get("layout") or {}
+        des = structure(read_board(cache / f"{b}.kicad_pcb"), o["area"], groups, c, w, lay.get("designer"))
+        rp = run / b / "s0/routed.kicad_pcb"
+        ver = structure(read_board(rp), o["area"], groups, c, w, lay.get("version")) if rp.is_file() else None
+        res["boards"][b] = {
+            "c": c, "w": w, "outline": "closed" if o["closed"] else "fallback", "board_mm2": round(o["area"].area, 3),
+            "layers": len(inp["layers"]), "pads": len(inp["pad_list"]),
+            "row": {"status": r.get("status"), "clean_pass": t.get("clean_pass"), "T0": t.get("T0_integrity_ok"),
+                    "T1": t.get("T1_shorts"), "T2": t.get("T2_legal_completion"), "T3": t.get("T3_drc_errors"),
+                    "deleted_copper": det.get("deleted_copper"), "stripped_zone_fills": det.get("stripped_zone_fills")},
+            "copper": "stored routed board" + (" (holds copper the scorer deleted)" if det.get("deleted_copper") else ""),
+            "designer": des, "version": ver, "ratio": ratios(ver, des) if ver else None,
+            "seconds": round(time.time() - tb, 2)}
+        outp.write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps({"boards": len(res["boards"]), "out": str(outp), "s": round(time.time() - t0, 1)}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
