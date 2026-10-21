@@ -1,7 +1,7 @@
 """Fast loop at a chosen budget: v34's registered command alone (no --fr-regions), each output scored by the e9
 scorer into one row of OUT.jsonl. Informational only.
 usage: uv run python -m router.fr_keepout.budget_fast OUT.jsonl --boards a,b [--budget-s 300] [--workers N]
-       [--cpus 0-7,16-23] [--src-root runs/builder/pcb-ykr5/step1/cases]
+       [--cpus 0-7,16-23] [--src-root runs/builder/pcb-ykr5/step1/cases] [--extra "..."] [--fr-version 2.4.1|2.5.0]
 boards: substrings of the folder names under --src-root (each holds input.kicad_pcb and its sidecar files)."""
 import json
 import os
@@ -24,25 +24,29 @@ def parse_cpus(s):
     return out
 
 
+def parse_args(argv):
+    """Strict: an unknown argument is an error (exit 2), never dropped (pcb-e8ir's void run)."""
+    import argparse
+    ap = argparse.ArgumentParser(prog="budget_fast")
+    ap.add_argument("out")
+    ap.add_argument("--boards", default="")
+    ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--budget-s", type=int, default=300)
+    ap.add_argument("--cpus", default="0-7,16-23")
+    ap.add_argument("--src-root", default=SRC)
+    ap.add_argument("--extra", default="")  # pcb-e8ir: extra router arguments, space separated
+    ap.add_argument("--fr-version", choices=["2.4.1", "2.5.0"], default=None)  # pcb-aac2: opt-in
+    return ap.parse_args(argv)
+
+
 def main(argv):
-    out_jsonl = Path(argv[0])
-    boards, workers, budget, cpus, src_root = [], 1, 300, "0-7,16-23", SRC
-    extra = []
-    a = list(argv[1:])
-    while a:
-        k = a.pop(0)
-        if k == "--boards":
-            boards = a.pop(0).split(",")
-        elif k == "--workers":
-            workers = int(a.pop(0))
-        elif k == "--budget-s":
-            budget = int(a.pop(0))
-        elif k == "--cpus":
-            cpus = a.pop(0)
-        elif k == "--src-root":
-            src_root = a.pop(0)
-        elif k == "--extra":  # pcb-e8ir: extra router arguments, space separated, e.g. "--grid-ripup --ripup-reserve 90"
-            extra = a.pop(0).split()
+    args = parse_args(argv)
+    out_jsonl = Path(args.out)
+    boards = [b for b in args.boards.split(",") if b]
+    workers, budget, cpus, src_root = args.workers, args.budget_s, args.cpus, args.src_root
+    extra = args.extra.split()
+    if args.fr_version:
+        os.environ["PCB_FREEROUTING_VERSION"] = args.fr_version  # children inherit
     if cpus:
         try:
             os.sched_setaffinity(0, parse_cpus(cpus))  # children inherit
