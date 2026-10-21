@@ -1,7 +1,7 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending. One short line an entry: status, NEXT, the one lesson; detail goes in the topic file.
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
-- [e10 release](e10_release.md) — pcb-u6kj step 3 10-20: wildcard skip in wide.py, checks green, request FILED (pcb-9k9l); waits for VERSION e10; KiCad `==` literal with * or ? = wildcard, case-insensitive
+- [e10 release](e10_release.md) — pcb-u6kj RECORDED 10-21: RELEASES at 6be720d5, e10_tree_rule.py guard; v34 dev-v2-rs2 r1 job (bar); NEXT read it, then js-v5 place-v2-rs2
 - [bd notes append](bd_notes_append.md) — `bd update --notes` REPLACES the lead's notes; always --append-notes
 - [pending vs evaluated](pending_vs_evaluated.md) — evaluated.txt lines are "<id> <sha>": compare by `cut -d' ' -f1`, or every id reads missing
 - [wave post reading](wave_post_reading.md) — pcb-kjca CLOSED 10-13: e7 post = status of eval/ + row fields only (no archive or tree-rule check); NEXT at S6: post = pre's tree_checks() for every wave, generators stop without it, tests fail on the e7 shape (plan paragraph); tabulate what a recorder checked from the STORED records

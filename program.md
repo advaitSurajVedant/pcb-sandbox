@@ -62,53 +62,56 @@ M2 (from 2026-10-14, the clean-boards plan): more clean boards. Every promotion 
 place-v2 under the clean rule; after each one the lead writes the clean count per size band in STATUS.md (Now).
 
 ## Method direction
-Changed on 2026-10-14 (the clean-boards plan) and on 2026-10-15 (the group-routing plan); why:
-docs/PCB_CLEAN_BOARDS_PLAN.md and docs/PCB_GROUP_ROUTING_PLAN.md. The lead runs each line in comms/plans/methods.md.
-It may reorder lines that haven't started, or add new ones, with one line of reasoning in the ledger. Edit this list
-to steer it.
-1. group routing (the router line, fr-keepout; active, the main builder budget): plan the routing before drawing it,
-   the way a designer does, then finish every board until it is clean.
-   a. Groups: find the connections that travel together: their pins start close together and end close together (one
-      part to another, a bus, a connector to a chip), or their straight lines cross the same stretch of board side by
-      side.
-   b. Corridors: route each group as one wide wire (its wires side by side at the rule set's minimum pitch) on a
-      coarse grid that knows how much room each passage has. Where two corridors cross, one of them changes layer
-      there, with all its vias together in one staggered block.
-   c. Order: the hardest first: the widest groups and the groups through the tightest passages, then the escapes from
-      fine-pitch parts, then single wires. Inside a group, pin order sets lane order; when the order flips between the
-      two ends, the via block is where the wires swap.
-   d. Lanes: each wire follows its corridor's center line shifted by its lane, so corners stay concentric and the
-      spacing stays at the minimum; the wires fan in from the pins in order and split up at the far end.
-   e. Freerouting routes the rest with the groups fixed; a pull-tight pass then closes the gaps left over without
-      changing which side of anything a wire passes; then the finisher's repair loop (the scorer's own DRC, repair,
-      check again, keep the best board seen) and teardrops last.
-   Every net at its rule-set width and gaps (no width changes along a wire except the necks the rule set allows).
-   Work on the closest boards first (fully routed with 1 to 5 errors, or 97% or more routed with no error), then by
-   size, small to large. The placement suite keeps its pinned inner router until a router version under this plan is
-   promoted; then the pin moves to it.
-2. placement (Placer and Joint search, one side line; at least 1 builder step in 4, in blocks of 2 or more): placements
-   that make the groups easy (parts that share many connections close together and lined up), scored on place-v2.
-3. grouping model (queued; the GPU budget): learn from the designers' routed boards which connections they group,
-   where their vias cluster and in what order they route; it starts once the planner's first version is scored, and it
-   counts only by raising clean boards or the layout numbers.
-Not now: an own router from scratch (the planner and its lanes are the part of one that pays), new suites, scorer
-features beyond the rules in this file.
+Changed on 2026-10-14 (the clean-boards plan), on 2026-10-15 (the group-routing plan) and on 2026-10-21 (the
+structure-first plan); why: docs/PCB_STRUCTURE_FIRST_PLAN.md. The lead runs each line in comms/plans/methods.md. It may
+reorder lines that haven't started, or add new ones, with one line of reasoning in the ledger. Edit this list to steer it.
+The idea behind all of it: route the way a designer does. Wires that travel together go as one bundle, side by side at
+the minimum gap, with their vias in one block; that leaves few, large open spaces, and a bundle can be moved as one
+piece. Boards laid out like that are easier to finish and to repair than boards whose wires each found their own path.
+1. bundle routing (the router line, fr-keepout; active, the main builder budget):
+   a. Groups: the connections that travel together (pins that start close together and end close together, a bus, a
+      connector to a chip, or straight lines that cross the same stretch side by side), from the grouping model once it
+      is scored, until then from these rules.
+   b. Corridors and order: each group is routed as one wide wire on a coarse grid that knows each passage's room; the
+      hardest first (the widest groups, the tightest passages, fine-pitch escapes), single wires last. Where corridors
+      cross, one changes layer there with all its vias in one staggered block.
+   c. Lanes: each wire follows its corridor's center line shifted by its lane, corners concentric, spacing at the
+      minimum; wires fan in from the pins in order and split up at the far end.
+   d. Making room moves bundles too: when a new wire or group needs room (rip-up, push, repair), the router first
+      tries to move a whole bundle that is in the way, keeping its lanes and order, and only then single wires. A move
+      is kept when the board ends with no more open spaces and no broken bundle; one bundle moved beats five wires
+      moved one by one.
+   e. Finishing: our own finishing step (you approved it on 2026-10-20) for the boards that are nearly done; it works
+      with the same bundle moves, then Freerouting routes what is left with the bundles fixed, a pull-tight pass closes
+      leftover gaps, the repair loop runs the scorer's own check, and teardrops come last.
+   Every net at its rule-set width and gaps. Work on the closest boards first, then by size, small to large.
+2. grouping model (the GPU budget; restarted 2026-10-21 with a protected budget): learn from the designers' routed
+   boards which connections they bundle, where their vias cluster and in what order they route; its groups feed 1a. It
+   is judged by the structure score of the boards the router makes with its groups (that needs no finished board), and
+   then by clean boards.
+3. placement (Placer and Joint search, one side line; at least 1 builder step in 4, in blocks of 2 or more): placements
+   that make bundles easy (parts that share many connections close together and lined up), scored on place-v2.
+Not now: a whole new router from scratch, new suites, scorer features beyond the rules in this file.
 
 ## Plateau and pivot rules
 Simplified on 2026-10-14 (the clean-boards plan; the layout numbers came with the group-routing plan, 2026-10-15);
-promotion changed on 2026-10-16 (the provisional-champion plan); this replaces the longer rules that were here.
-- One number decides: clean boards under the Goal contract. A version is a gain when, against its line's best on the
-  same suite, it makes at least 2 more boards clean in every run (or 1 more large board), makes no board that was
-  clean in every run unclean, adds no T0 or T1 failure, and its mean T2 falls by at most 0.005.
-- Layout numbers, reported for every scored board, the version's beside the designer's: wires side by side (the share
-  of wire length running next to another net's wire at up to 1.25 times the minimum gap), wasted gaps (gap area wider
-  than the minimum but too narrow for another wire), via spots (vias within 1.5 mm of each other count as one spot)
-  and area per required connection (wire length times width plus gap). At equal clean boards, a version that is
-  better on at least two of them and worse on none is a gain too.
+promotion changed on 2026-10-16 (the provisional-champion plan); the structure score and the protected budgets came on
+2026-10-21 (the structure-first plan); this replaces the longer rules that were here.
+- First, clean boards under the Goal contract. A version is a gain when, against its line's best on the same suite, it
+  makes at least 2 more boards clean in every run (or 1 more large board), makes no board that was clean in every run
+  unclean, adds no T0 or T1 failure, and its mean T2 falls by at most 0.005.
+- Then the structure score, for every scored board, clean or not: how the board is laid out, each number as a ratio to
+  the designer's own board (1.0 = as tidy as the designer): open spaces (the separate usable regions left per copper
+  layer; fewer is better: two wires side by side leave 2, the same two with a gap between them leave 3), wires side by
+  side (the share of wire length next to another net's wire at up to 1.25 times the minimum gap), wasted gaps (slivers
+  too narrow for another wire), via spots (vias within 1.5 mm of each other count as one spot) and bundle breaks (wires
+  of one group that split, cross or swap lanes before their far end). At equal clean boards, a version whose structure
+  score is better on at least two numbers and worse on none is a gain; a version that is better on structure on the
+  boards it doesn't finish counts as a step forward on its line (no plateau step), even with no new clean board.
 - Fast loop: the builder tries each change first on the boards it targets plus 5 boards that are clean now (its own
-  runs with the scorer, informational: minutes, not hours) and submits a candidate only when it fixes at least one
-  target board and breaks none. The Referee screens a candidate with one run of the whole suite, and runs it 3 times
-  only to confirm a gain before a promotion.
+  runs with the scorer, informational: minutes, not hours), and looks at the structure numbers as well as clean
+  boards; it submits a candidate when it fixes a target board, or improves the structure there, and breaks none. The
+  Referee screens a candidate with one run of the whole suite, and runs it 3 times only to confirm a gain.
 - Promotion (provisional champions, 2026-10-16): a confirmed gain makes the version its line's champion at once,
   marked provisional in scoreboard/champions.json (status "provisional", with the last champion the hidden test
   confirmed beside it); the pin of the placement suites' inner router moves to a new router champion the same way.
@@ -116,20 +119,24 @@ promotion changed on 2026-10-16 (the provisional-champion plan); this replaces t
   next run available (at most 4 hidden-test runs a calendar month, one per decision; one run covers the provisional
   champions before it): "not worse" (no fewer clean boards, no more T0 or T1 failures) confirms it; a no rolls the line
   back to the last confirmed champion, the pin with it, and the versions promoted since are screened again against it.
-- Plateau: 6 builder steps in a row on a line without a gain. Then the lead writes in the ledger, in at most 5 lines,
-  which failure cluster the next steps attack (the largest group of failing boards by error type in the newest
-  scores), or parks the line with the condition that would reopen it.
+- Protected budgets: a line started on your ask, or restarted by a plan of yours, gets at least 6 builder steps before
+  any park clause applies (the grouping model: 8, its first 2 for data). Early-park clauses never fire in the first
+  window.
+- Plateau: 6 builder steps in a row on a line without a gain or a structure step forward. Then the lead writes in the
+  ledger, in at most 5 lines, which failure cluster the next steps attack, or parks the line with the condition that
+  would reopen it.
+- Never idle: when every line is parked, the lead doesn't wait: it takes up the newest idea you sent that hasn't had its
+  protected budget yet (your messages and answers in STATUS.md and the ledger's history), or reopens the parked line
+  closest to a gain, and says which in STATUS.md. It asks you only when no idea of yours is left.
 - Measuring is capped: at most 1 step in 5 (Referee steps, and builder steps on eval/, scoreboard/ or reports) goes to
-  measuring, re-measuring or scorer work; the rest goes to making boards clean. The lead keeps the share of the last
-  20 steps in STATUS.md (Now) and cuts measuring tasks while it is above that.
-- The scorer is frozen: after the releases approved in this file (e9, and e10 if needed) no evaluator release, suite
-  change, re-measuring campaign or report-format change, unless you ask for one or a scorer bug makes a board count
-  wrongly (then one fix and one release request, decided in pcb inbox). Scores compare within a release; nothing is
-  measured again only to compare across releases.
-- No waiting cycles: when the next useful step needs your answer, the lead asks once (a request, or a "[human]" note),
-  gives the builder and the Referee work that doesn't depend on it, and if there is none, writes a line starting with
-  "WAITING FOR OWNER:" (and the question) at the top of STATUS.md's Now section. pcb then pauses the cycles until you
-  answer. The lead removes that line once the answer is in.
+  measuring, re-measuring or scorer work; the rest goes to making boards clean and tidy. The lead keeps the share of the
+  last 20 steps in STATUS.md (Now) and cuts measuring tasks while it is above that.
+- The scorer is frozen: after the releases approved in this file (e9; e10 once you say yes; the structure score in the
+  release after it) no evaluator release, suite change, re-measuring campaign or report-format change, unless you ask
+  for one or a scorer bug makes a board count wrongly. Scores compare within a release.
+- No waiting cycles: when the next useful step needs your answer and nothing else is left (see "Never idle"), the lead
+  asks once and writes a line starting with "WAITING FOR OWNER:" at the top of STATUS.md's Now section. pcb then pauses
+  the cycles until you answer. The lead removes that line once the answer is in.
 - None of this needs your approval beyond "Needs your approval". The lead notes gains, plateaus and parks in STATUS.md.
 
 ## Approved by you (2026-10-08)
@@ -177,3 +184,14 @@ The provisional-champion plan; these need no request:
   placement suites' inner router moves from v21 to v34; placement's own champions follow the same rule.
 - The first hidden-test run of November checks the provisional router champion against Router v21, the last one it
   confirmed.
+
+## Approved by you (2026-10-21)
+The structure-first plan; these need no request:
+- The structure score (open spaces, wires side by side, wasted gaps, via spots, bundle breaks, each against the
+  designer's board) in the scoring release after e10, computed on the stored runs too (no new routing), and shown for
+  every board.
+- Bundle moves in the router's rip-up, push and repair steps, and our own finishing step for nearly done boards.
+- The grouping model restarted with a protected budget of 8 builder steps and the GPU.
+- Before the structure score counts, one check on stored runs (no new routing): do boards with a better structure
+  score end up clean more often after the finishing pass? The Referee reports it in STATUS.md either way; if the answer
+  is no, the lead proposes new weights to you instead of dropping the score.

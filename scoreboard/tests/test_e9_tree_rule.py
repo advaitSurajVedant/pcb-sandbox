@@ -125,7 +125,15 @@ def test_fixed_commits_fail():
 def test_the_e9_tree_guard_passes_now():
     """ON PURPOSE the one test of this file that reads the repository's working files: an e9 run counts from a tree
     whose eval/ is e9's content (or e9's with h3's four files, H3) and whose RELEASES holds e9's line. Any other
-    eval/ edit turns this red; a later eval/ content needs a new content file by RFC."""
+    eval/ edit turns this red; a later eval/ content needs a new content file by RFC.
+    Since e10 is recorded (eval/RELEASES, pcb-u6kj, 2026-10-21) the tree holds e10's content and e9 runs from it are
+    refused, as they should be: this reading applies only while e9 is the newest evaluator line (e10's own guard
+    test, scoreboard/tests/test_e10_tree_rule.py, reads the tree now)."""
+    rel = (ROOT / "eval" / "RELEASES").read_text()
+    newest = [ln.split()[0] for ln in rel.splitlines() if ln[:1] == "e" and ln.split()[0][1:].isdigit()]
+    if newest and max(newest, key=lambda e: int(e[1:])) != "e9":
+        import pytest
+        pytest.skip(f"e9 superseded in eval/RELEASES (newest {max(newest, key=lambda e: int(e[1:]))})")
     d = G.read(ROOT, None)
     why = {k: d[k] for k in ("missing", "extra", "wrong", "releases_has_e9_line", "git_ok") if d.get(k) is not None}
     if not d["ok"] and _only_e10_stage():
