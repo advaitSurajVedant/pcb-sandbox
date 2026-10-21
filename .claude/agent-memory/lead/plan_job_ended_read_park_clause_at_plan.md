@@ -15,4 +15,6 @@ build step that edits the same file.
 builder step to fr-v250 at once. See [[review-check-credited-stage-ran-and-bg-loop-mtime]].
 
 **How to apply:** only when the clause is mechanical; if any target cleaned, leave the read (table + fast-loop
-rule) to the builder.
+rule) to the builder. 2nd use: fr-v250 (PLAN c20261020-181053-c1): a version-swap lever has no log "line" of
+its own; check the tool's banner instead (`rg -l "Freerouting 2.5.0" -g freerouting_0.log` = 13 of 13). If it
+was the last open line and the human question is already asked: park + WAITING FOR OWNER, no new task.
