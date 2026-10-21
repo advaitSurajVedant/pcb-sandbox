@@ -28,13 +28,13 @@
 - The rule sets are stricter than many designers built to (their own copper reads clean on 10 of 91 suite boards, all small).
 - Cost (REVIEW c20261021-145342-c1, last day): $41.10 list price over 55 sessions; lead 26 sessions $24.70, Referee 14 $12.36 (the e10 release took 3 Referee steps, $8.58), builder 13 $3.02.
 
-## Next (PLAN c20261021-145342-c1)
-- Builder step 1: DONE (finisher core; open spaces still to measure on its outputs, in step 2).
-- Builder step 2: pcb-bcw0 bundle moves on the same routes, and the finisher wired into v34 as an opt-in switch (committed).
+## Next (PLAN c20261021-151440-c1)
+- Builder step 2 (now): pcb-bcw0 bundle moves where step 1 found no path (mppt, pwm), open spaces measured, and the finisher wired into v34 as an opt-in switch (committed; PART 3 first if only one part fits).
 - Builder step 3: pcb-bcw0 launches ONE job (4 targets + 5 clean large, 600 s, e10 rule files) and defers itself.
 - Builder steps 4-5: pcb-ldt0 block 1, data from the designers' copper (bundles, via spots, lane order; split; baselines).
 - Builder step 6: pcb-bcw0's read; fr-keepout-v37 registered if it fixes a target or improves the structure there and breaks none of the 5 clean; then the lead's plateau read (no park before step 6).
-- Referee: pcb-u6kj (e10 RELEASES lines, tree guard, ONE job v34 dev-v2 = the bar, then js-v5 place-v2), then pcb-nc4l steps 1-2 beside that job (no job; its code stays outside eval/ until its release, or the e10 tree guard blocks the js-v5 launch), step 3 = the structure-score release request.
+- Referee (now): pcb-nc4l steps 1-2 while the e10 job runs (pcb-u6kj deferred this PLAN so the steps aren't spent polling); its code under scoreboard/, not eval/, until its release (step 3), or the e10 tree guard blocks the js-v5 launch.
+- REVIEW: when the e10 job ends, undefer pcb-u6kj (in_progress): tests rerun, e10 v34 rows + bar published, then js-v5. If pcb-nc4l is mid-step, its current step finishes first.
 - REVIEW: when e10 rows land, Results per band and the bar in the ledger; pcb-bcw0's OFF side becomes the Referee's v34 e10 rows.
 - When pcb-bcw0 defers itself, the lead checks pcb-ldt0 got claimed; after its block, undefer pcb-bcw0 with in_progress.
 - A version of fr-keepout gets a Referee screen task (one dev-v2 run under e10 vs v34's) the PLAN after it is registered.
