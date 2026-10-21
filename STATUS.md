@@ -42,8 +42,8 @@
 - The open-pad switch stays untested on boards that use the full 600 s (it ran on 0 of the 5 near boards); their opens moved run to run with it idle (FlashProgrammer 1 vs 7/7/6 in js-v5's runs), so a one-run fast loop on them is weak evidence either way.
 - Cost (token report, REVIEW c20261020-171043-c1, last day): lead 32 of 63 sessions, $27.92 of $44.81 list price; the top runs are the e10 Referee steps (85, 76, 61 turns). 9 of 15 Referee sessions changed nothing (waiting for the owner's e10; cheap): no script task. Older risks word for word: `git show 2eac54ad:STATUS.md`.
 
-## Next (REVIEW c20261020-174018-c1; fr-v250 active at 2 of 6, every other line parked)
-- Builder step N = pcb-aac2 step 3: if `tools/gpu-run --status` shows no builder job, ONE bare call from LAUNCH.txt (13 boards, 600 s, 6 workers), job id in the notes, task deferred. Nothing else is ready for the builder while it runs (~25 min).
+## Next (PLAN c20261020-175009-c1; fr-v250 active at 2 of 6, every other line parked; nothing new since REVIEW)
+- Builder step N (this cycle) = pcb-aac2 step 3: if `tools/gpu-run --status` shows no builder job, ONE bare call from LAUNCH.txt (13 boards, 600 s, 6 workers), job id in the notes, task deferred. Nothing else is ready for the builder while it runs (~25 min); no side task (no exploring line; a finisher check waits for the owner's answer).
 - Job ENDED: the lead sets pcb-aac2 in_progress for step 4 (table vs both plain v34 600 s runs; early park 0 of 8 clean; register fr-v250-v1 only by the fast-loop rule; 'mixed' = the lead decides on a keep-the-cleaner step).
 - fr-v250 parks: answer (a) = a new line, a finisher on the close 4 (rewrite deferred pcb-73y's spec; step 1 = a check on stored routes that a legal path exists); (b) = reopen placement; (c) or no answer = WAITING FOR OWNER at the top of Now.
 - fr-v250-v1 registered: a Referee screen task after e10's bar run (dev-v2 at 600 s, one run vs v34's e10 run).
