@@ -101,30 +101,36 @@ def test_groups_need_two_different_footprints():
 
 
 def test_bundle_side_by_side_has_no_break():
-    r = ss.bundle_breaks([["A", "B"]], [wire(0, 0, 10, 0), wire(0, 0.4, 10, 0.4, net="B")], C)
+    r = ss.bundle_breaks([["A", "B"]], [wire(0, 0, 10, 0), wire(0, 0.4, 10, 0.4, net="B")], C, W)
     assert (r["total"], r["crossings"], r["splits"], r["members_with_wire"]) == (0, 0, 0, 2)
 
 
 def test_bundle_crossing_on_another_layer_counts_once():
     ws = [wire(0, 0, 10, 0), wire(0, 0.4, 10, 0.4, net="B"), wire(5, 0.4, 5, -1, net="B", layer="B.Cu")]
-    r = ss.bundle_breaks([["A", "B"]], ws, C)
+    r = ss.bundle_breaks([["A", "B"]], ws, C, W)
     assert (r["crossings"], r["splits"]) == (1, 0)
 
 
 def test_bundle_split_when_a_member_leaves_its_mates():
     ws = [wire(0, 0, 10, 0), wire(0, 0.4, 2, 0.4, net="B"), wire(2, 0.4, 2, 8, net="B"), wire(2, 8, 10, 8, net="B")]
-    r = ss.bundle_breaks([["A", "B"]], ws, C)
+    r = ss.bundle_breaks([["A", "B"]], ws, C, W)
     assert r["splits"] == 2 and r["crossings"] == 0  # A is beside B on 2 of 10 mm, B on 2 of 18 mm
 
 
 def test_bundle_unrouted_member_and_its_lone_mate_are_no_split():
-    r = ss.bundle_breaks([["A", "B"]], [wire(0, 0, 10, 0)], C)
+    r = ss.bundle_breaks([["A", "B"]], [wire(0, 0, 10, 0)], C, W)
     assert (r["total"], r["members_with_wire"]) == (0, 1)
 
 
 def test_bundle_wide_gap_is_not_side_by_side():
-    r = ss.bundle_breaks([["A", "B"]], [wire(0, 0, 10, 0), wire(0, 1.0, 10, 1.0, net="B")], C)
-    assert r["splits"] == 2  # gap 0.8 > 1.25 c
+    r = ss.bundle_breaks([["A", "B"]], [wire(0, 0, 10, 0), wire(0, 1.0, 10, 1.0, net="B")], C, W)
+    assert r["splits"] == 2  # gap 0.8 >= w + 2c = 0.6
+
+
+def test_bundle_beside_means_no_wire_fits_between():
+    ws = [wire(0, 0, 10, 0), wire(0, 0.6, 10, 0.6, net="B")]  # gap 0.4: over 1.25 c, under w + 2c
+    assert ss.bundle_breaks([["A", "B"]], ws, C, W)["splits"] == 0
+    assert ss.bundle_breaks([["A", "B"]], ws, C, W, beside_gap=1.25 * C)["splits"] == 2  # VERSION 1's test
 
 
 def test_cross_points_touch_and_collinear():

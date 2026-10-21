@@ -32,9 +32,12 @@ RULES (fixed before the first number was read)
                 (any two layers; on one layer it is a short as well), counted once per member pair and point on a
                 POINT_GRID mm grid. Swapping lanes needs a crossing, so swaps are counted here.
                 split: a member with wire whose share of wire length beside a wire of another member of its group
-                (same layer, eval.layout's pairing: directions within 3 deg, gap at most SIDE_X x c) is below
-                SPLIT_SHARE. A member with no wire is no split (its open joins are T2's), and neither is a member
-                none of whose group mates has wire (there is nothing to stay beside).
+                (same layer, eval.layout's pairing: directions within 3 deg, gap under w + 2c, i.e. no wire of width
+                w fits between them at gap c, the open-space test) is below SPLIT_SHARE. A member with no wire is no
+                split (its open joins are T2's), and neither is a member none of whose group mates has wire (there
+                is nothing to stay beside). (VERSION 1 used gap at most SIDE_X x c here; the lead's ruling of
+                REVIEW c20261021-151440-c1 replaced it before any check number was read: designers keep grouped
+                wires wider apart than 1.25 c, so 419 of 481 designer group nets were splits.)
   ratio         version / designer per number; None when the designer's number is 0 (both raw numbers are kept). Better
                 is lower for open_spaces, wasted_mm2, via_spots and bundle_breaks, higher for side_by_side.
 
@@ -66,7 +69,7 @@ SPLIT_SHARE = 0.5
 POINT_GRID = 0.01
 AREA_EPS = 1e-6
 QUAD = 4
-VERSION = 1
+VERSION = 2
 NUMBERS = ("open_spaces", "side_by_side", "wasted_mm2", "via_spots", "bundle_breaks")
 LOWER_BETTER = {"open_spaces": True, "side_by_side": False, "wasted_mm2": True, "via_spots": True, "bundle_breaks": True}
 KICAD_PYTHON = "/usr/bin/python3"
@@ -266,12 +269,15 @@ def _cross_points(a, b):
     return [(x1 + t * dx1, y1 + t * dy1)]
 
 
-def bundle_breaks(groups, wires, c: float) -> dict:
-    """{"total", "crossings", "splits", "groups", "members", "members_with_wire"} over the groups."""
+def bundle_breaks(groups, wires, c: float, w: float, beside_gap: float | None = None) -> dict:
+    """{"total", "crossings", "splits", "groups", "members", "members_with_wire"} over the groups.
+    beside_gap: the largest gap that counts as beside (default the rule, w + 2c; VERSION 1's SIDE_X x c only for the
+    note that compares the two)."""
+    gmax = w + 2 * c if beside_gap is None else beside_gap
     by_net = defaultdict(list)
-    for w in wires:
-        if (w[0], w[1]) != (w[2], w[3]):
-            by_net[w[6]].append(w)
+    for wr in wires:
+        if (wr[0], wr[1]) != (wr[2], wr[3]):
+            by_net[wr[6]].append(wr)
     crossings = splits = with_wire = 0
     for g in groups:
         for i, ni in enumerate(g):
@@ -298,7 +304,7 @@ def bundle_breaks(groups, wires, c: float) -> dict:
                     if b[5] != a[5]:
                         continue
                     ov = layout._overlap(a, b)
-                    s = layout._cut(ov, -math.inf, layout.SIDE_X * c) if ov is not None else None
+                    s = layout._cut(ov, -math.inf, gmax) if ov is not None else None
                     if s is not None:
                         iv.append(s[:2])
                 beside += layout._union(iv)
@@ -322,7 +328,7 @@ def ratios(version: dict, designer: dict) -> dict:
 def structure(board: dict, area, groups, c: float, w: float, stored_layout: dict | None) -> dict:
     """The five numbers of one read board (read_board); stored_layout = a row's detail.layout side (or None)."""
     os_ = open_spaces(area, board["layers"], board["wires"], board["vias"], board["pads"], c, w)
-    bb = bundle_breaks(groups, board["wires"], c)
+    bb = bundle_breaks(groups, board["wires"], c, w)
     rec = {"open_spaces": os_["total"], "bundle_breaks": bb["total"]}
     if stored_layout is not None:
         rec |= {k: stored_layout[k] for k in ("side_by_side", "wasted_mm2", "via_spots")}
@@ -350,18 +356,24 @@ def main(argv=None) -> int:
     ap.add_argument("--only", default="")
     ap.add_argument("--cpus", default="0-7,16-23")
     ap.add_argument("--cache-dir", default="runs/referee/pcb-nc4l/designer_k9")
+    ap.add_argument("--shape", choices=("route", "place"), default="route",
+                    help="route: results.jsonl, <b>/s0/{input,routed}; place: rows.jsonl, <b>/place/input + <b>/routed")
     a = ap.parse_args(argv)
     if a.cpus:
         os.sched_setaffinity(0, _cpus(a.cpus))
     run = ROOT / a.run_dir
-    rows = {r["board"]: r for r in map(json.loads, (run / "results.jsonl").read_text().splitlines())}
+    rows_file, inp_of, routed_of = (
+        ("results.jsonl", lambda b: run / b / "s0/input.kicad_pcb", lambda b: run / b / "s0/routed.kicad_pcb")
+        if a.shape == "route" else
+        ("rows.jsonl", lambda b: run / b / "place/input.kicad_pcb", lambda b: run / b / "routed.kicad_pcb"))
+    rows = {r["board"]: r for r in map(json.loads, (run / rows_file).read_text().splitlines())}
     ids = sorted(b for b in rows if a.only in b)
     t0 = time.time()
-    ol = outlines([run / b / "s0/input.kicad_pcb" for b in ids])
+    ol = outlines([inp_of(b) for b in ids])
     cache = ROOT / a.cache_dir
     resave_all([(connectivity.raw_board(b), cache / f"{b}.kicad_pcb") for b in ids])
-    res = {"version": VERSION, "run_dir": a.run_dir, "rules_dir": a.rules_dir,
-           "rules": {"LINK_MM": LINK_MM, "SPLIT_SHARE": SPLIT_SHARE, "POINT_GRID": POINT_GRID, "AREA_EPS": AREA_EPS,
+    res = {"version": VERSION, "run_dir": a.run_dir, "rules_dir": a.rules_dir, "shape": a.shape,
+           "rules": {"LINK_MM": LINK_MM, "SPLIT_SHARE": SPLIT_SHARE, "SPLIT_GAP": "under w + 2c", "POINT_GRID": POINT_GRID, "AREA_EPS": AREA_EPS,
                      "QUAD": QUAD, "SIDE_X": layout.SIDE_X, "VIA_R": layout.VIA_R},
            "outline_s": round(time.time() - t0, 1), "boards": {}}
     outp = ROOT / a.out
@@ -373,17 +385,17 @@ def main(argv=None) -> int:
         det = t.get("detail") or {}
         rules = json.loads((ROOT / a.rules_dir / b / "input.rules.json").read_text())
         c, w = layout.c_of(rules), float(rules["board_rules"]["min_track_width"]["value"])
-        inp = read_board(run / b / "s0/input.kicad_pcb")
+        inp = read_board(inp_of(b))
         groups = groups_of(inp["pad_list"])
-        o = ol[str(run / b / "s0/input.kicad_pcb")]
+        o = ol[str(inp_of(b))]
         lay = det.get("layout") or {}
         des = structure(read_board(cache / f"{b}.kicad_pcb"), o["area"], groups, c, w, lay.get("designer"))
-        rp = run / b / "s0/routed.kicad_pcb"
+        rp = routed_of(b)
         ver = structure(read_board(rp), o["area"], groups, c, w, lay.get("version")) if rp.is_file() else None
         res["boards"][b] = {
             "c": c, "w": w, "outline": "closed" if o["closed"] else "fallback", "board_mm2": round(o["area"].area, 3),
             "layers": len(inp["layers"]), "pads": len(inp["pad_list"]),
-            "row": {"status": r.get("status"), "clean_pass": t.get("clean_pass"), "T0": t.get("T0_integrity_ok"),
+            "row": {"status": r.get("status"), "P0": r.get("P0_ok"), "clean_pass": t.get("clean_pass"), "T0": t.get("T0_integrity_ok"),
                     "T1": t.get("T1_shorts"), "T2": t.get("T2_legal_completion"), "T3": t.get("T3_drc_errors"),
                     "deleted_copper": det.get("deleted_copper"), "stripped_zone_fills": det.get("stripped_zone_fills")},
             "copper": "stored routed board" + (" (holds copper the scorer deleted)" if det.get("deleted_copper") else ""),
