@@ -1,0 +1,14 @@
+---
+name: review-recount-measuring-share-from-commits
+description: STATUS measuring-share line drifts when carried as "N of 20 plus 1"; recount from the last 20 builder/Referee commits, idle waits are not measuring
+metadata:
+  type: feedback
+---
+Recount the measuring share (program.md cap: 1 step in 5 of the last 20 builder + Referee steps) from git, not by
+adding to the last STATUS number: `git log --format='%h %cs %s' | rg '\]\[(builder|referee)\]' | head -20`, count
+only steps that did measuring or scorer work; idle Referee waits ("I did nothing") are not measuring.
+
+**Why:** REVIEW c20261021-151440-c1: STATUS carried "5 of 20 plus 1" (above the cap of 4, which would have forced
+cutting measuring tasks); the recount was 3 of 20, because old measuring steps had slid out of the window.
+
+**How to apply:** every REVIEW that touches the Now measuring line; one call, read the 20 subjects.
