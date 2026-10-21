@@ -1,0 +1,16 @@
+{
+  "run_id": "2026-10-20-builder-pcb-b90l-smoke",
+  "role": "builder",
+  "task": "pcb-b90l",
+  "label": "informational",
+  "hypothesis": "PCB_FREEROUTING_VERSION=2.5.0 in the environment reaches Freerouting under Router v34's fast-loop script",
+  "commit": "HEAD at step start",
+  "config": {"script": "scripts/smoke_fr250.py", "board": "mppt-2420", "budget_s": 120, "env": "PCB_FREEROUTING_VERSION=2.5.0"},
+  "dataset": "runs/builder/pcb-n67j/cases_e10",
+  "seeds": [],
+  "budget": {"wall_s": 480, "gpu_h": 0},
+  "used": {"wall_s": 89, "gpu_h": 0},
+  "outputs": ["runs/builder/pcb-b90l/smoke.jsonl", "scripts/smoke_fr250.py"],
+  "informational_metrics": {"rc": 0, "opens": 10, "errors": 6, "clean": false, "version_seen": "2.5.0"},
+  "status": "done"
+}
