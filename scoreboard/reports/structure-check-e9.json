@@ -1,0 +1,117 @@
+{
+ "rules": "check_stage.py docstring",
+ "boards": 91,
+ "no_session_board_runs": 0,
+ "main": {
+  "D": -0.025,
+  "p": 0.5937,
+  "strata": {
+   "dev-v2/medium": {
+    "n": 13,
+    "better_n": 6,
+    "better_clean": 1.0,
+    "worse_n": 7,
+    "worse_clean": 1.0,
+    "diff": 0.0
+   },
+   "dev-v2/large": {
+    "n": 17,
+    "better_n": 8,
+    "better_clean": 0.5,
+    "worse_n": 9,
+    "worse_clean": 0.2222,
+    "diff": 0.2778
+   },
+   "dev-v2/small": {
+    "n": 26,
+    "better_n": 13,
+    "better_clean": 0.9231,
+    "worse_n": 13,
+    "worse_clean": 0.9744,
+    "diff": -0.0513
+   },
+   "place-v2/small": {
+    "n": 12,
+    "better_n": 6,
+    "better_clean": 1.0,
+    "worse_n": 6,
+    "worse_clean": 0.8333,
+    "diff": 0.1667
+   },
+   "place-v2/medium": {
+    "n": 18,
+    "better_n": 9,
+    "better_clean": 0.3333,
+    "worse_n": 9,
+    "worse_clean": 0.6667,
+    "diff": -0.3333
+   },
+   "place-v2/large": {
+    "n": 5,
+    "better_n": 2,
+    "better_clean": 0.0,
+    "worse_n": 3,
+    "worse_clean": 0.3333,
+    "diff": -0.3333
+   }
+  },
+  "answer": "NO"
+ },
+ "per_number": {
+  "open_spaces": {
+   "D": -0.0273,
+   "p": 0.6072,
+   "boards": 91
+  },
+  "side_by_side": {
+   "D": 0.038,
+   "p": 0.4166,
+   "boards": 57
+  },
+  "wasted_mm2": {
+   "D": -0.0687,
+   "p": 0.8708,
+   "boards": 84
+  },
+  "via_spots": {
+   "D": 0.0026,
+   "p": 0.4828,
+   "boards": 64
+  },
+  "bundle_breaks": {
+   "D": -0.0037,
+   "p": 0.4702,
+   "boards": 50
+  }
+ },
+ "not_always_clean": {
+  "boards": 27,
+  "D": 0.0,
+  "strata": {
+   "dev-v2/large": {
+    "n": 11,
+    "better_n": 5,
+    "better_clean": 0.0,
+    "worse_n": 6,
+    "worse_clean": 0.0,
+    "diff": 0.0
+   },
+   "place-v2/medium": {
+    "n": 9,
+    "better_n": 4,
+    "better_clean": 0.0,
+    "worse_n": 5,
+    "worse_clean": 0.0,
+    "diff": 0.0
+   },
+   "place-v2/large": {
+    "n": 4,
+    "better_n": 2,
+    "better_clean": 0.0,
+    "worse_n": 2,
+    "worse_clean": 0.0,
+    "diff": 0.0
+   }
+  }
+ }
+}
