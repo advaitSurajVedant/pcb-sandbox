@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: deferred job ENDED + mechanical park clause → read it at PLAN (out.log + rg switch line), park, next line steps](plan_job_ended_read_park_clause_at_plan.md) — fr-time600 step 8
 - [REVIEW: an env-var-only lever can't reach a gpu-run job → router/ option committed a step before launch](review_env_only_lever_needs_router_option_before_job.md) — fr-v250 2.5.0
 - [PLAN: plateau cluster: "time-bound" must drop with the bigger budget; "room" → DSN vs class clearance first](plan_plateau_cluster_check_budget_delta_and_dsn_clearance.md) — fr-time600: neither
 - [REVIEW: job done but a measure goes first → open + bd dep on it, not in_progress; fix-vs-split = smallest fix + hard split](review_block_deferred_task_on_next_measure_with_dep.md) — n67j/rrra; freed later → set in_progress (claim skips open+owner)
