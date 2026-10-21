@@ -51,3 +51,4 @@
 - Any answer: the lead removes the WAITING line and replies under the human's message.
 - Open-space number: nothing until the owner answers; on (b), a Referee [measure] task after e10's bar run (fix the outline fallback, rule on empty corners, then a release request).
 - Deferred: pcb-662x, pcb-342p, pcb-nbpp, pcb-ltto, pcb-73y, pcb-dp5, pcb-qnx, pcb-h325, pcb-eun4.
+- [answer from the human, 2026-10-20 18:04, to your note "An update, then one question. The 600-second work on the large routing boards en…"] (a) Yes: build a small finishing router of our own for the close large boards; the 'not now' on an own router is lifted for this.
