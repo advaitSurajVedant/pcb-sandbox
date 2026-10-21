@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: opens-fixing step → PART A = target's errors beyond designer's own? + prior task's close reason](plan_opens_target_check_errors_beyond_designer.md) — pwm 47 errs; 15lw "no time"
 - [REVIEW: measuring share = recount last 20 builder/Referee commits; idle waits don't count](review_recount_measuring_share_from_commits.md) — "5+1" was 3
 - [PLAN: new plan re-lists parked lines → git diff program.md per line; same text = park stands](plan_new_plan_diff_program_lines_before_reopening.md) — placement 10-21; notes via python bd call
 - [PLAN: deferred job ENDED + mechanical park clause → read it at PLAN (out.log + rg switch line), park, next line steps](plan_job_ended_read_park_clause_at_plan.md) — fr-time600 step 8; fr-v250 (banner rg; last line → WAITING)

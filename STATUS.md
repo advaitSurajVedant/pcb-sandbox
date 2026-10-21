@@ -29,8 +29,8 @@
 - The rule sets are stricter than many designers built to (their own copper reads clean on 10 of 91 suite boards, all small).
 - Cost (REVIEW c20261021-145342-c1, last day): $41.10 list price over 55 sessions; lead 26 sessions $24.70, Referee 14 $12.36 (the e10 release took 3 Referee steps, $8.58), builder 13 $3.02.
 
-## Next (PLAN c20261021-151440-c1; builder steps renumbered by REVIEW c20261021-151440-c1)
-- Builder step 3 (REVIEW c20261021-151440-c1 advises; PLAN decides): pcb-bcw0 PART 2, bundle moves where step 1 found no path (mppt, pwm), on the stored 600 s routes, no job; open spaces measured. A finisher-only launch would clean 0 of 4 targets by step 1's numbers.
+## Next (PLAN c20261021-153651-c1)
+- Builder step 3 (now, PLAN c20261021-153651-c1, spec in pcb-bcw0's notes): bundle moves on the stored 600 s routes, no job, by reusing the existing bundle rip-up (whole blocking bundle out, the open routed first, the bundle re-routed in order; single wires last). PART A first: which bundles block the opens on mppt-2420 and pwm-2420, and whether their stored rule errors (8 and 47, builder numbers) go beyond the designer's own; if they do, opens alone cannot clean them. Line step 3 of 6.
 - Builder step 4: pcb-bcw0 launches ONE job (switch + bundle moves; 4 targets + 5 clean large, 600 s, e10 rule files) and defers itself.
 - Builder steps 5-6: pcb-ldt0 block 1, data from the designers' copper (bundles, via spots, lane order; split; baselines).
 - Builder step 7: pcb-bcw0's read; fr-keepout-v37 registered if it fixes a target or improves the structure there and breaks none of the 5 clean; then the lead's plateau read (no park before step 6).
