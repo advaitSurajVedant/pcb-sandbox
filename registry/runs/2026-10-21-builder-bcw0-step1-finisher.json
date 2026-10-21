@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10-21-builder-bcw0-step1-finisher",
+  "role": "builder",
+  "task": "pcb-bcw0",
+  "hypothesis": "a finishing step on a stored v34 600 s route (grid A* at 0.05/0.1 mm with rules, net widths, legal, fine; DRC-checked batches) removes opens on the nearly done large boards without new DRC errors",
+  "commit": "working tree (router/fr_keepout/finisher.py, scripts/finisher_targets.py)",
+  "config": {"finisher_budget_s": 200, "inputs": "runs/builder/pcb-n67j/out600_work/<board>/routed.kicad_pcb"},
+  "dataset": "4 targets: mppt-2420, pwm-2420, BalthazarKeyboard3, OpenHardwareExG",
+  "seeds": [0],
+  "budget": {"wall_s": 480, "gpu_h": 0},
+  "used": {"wall_s": 190, "gpu_h": 0},
+  "outputs": ["runs/builder/pcb-bcw0/step1.json"],
+  "informational_metrics": {"opens_before_after": {"mppt": [1, 1], "pwm": [5, 5], "Balthazar": [9, 6], "ExG": [14, 10]}, "errors_before_after": {"mppt": [8, 8], "pwm": [47, 47], "Balthazar": [3, 3], "ExG": [3, 2]}, "open_space_count": "not measured in step 1"},
+  "status": "done"
+}
