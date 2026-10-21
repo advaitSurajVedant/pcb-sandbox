@@ -15,6 +15,8 @@ the job runs (modules imported per board).
 Also the form: gpu-run takes `uv run python <path.py>` only, never `-m pkg.mod` (a module's usage line often shows
 -m; PLAN c20261020-083039, regions_fast.py, and pcb-662x's spec said "router/ or scripts/" — corrected in its notes).
 When the main line's step can't launch (share due), have it write the bare line to a LAUNCH.txt the side step runs.
+Repeat (REVIEW c20261020-174018 accepted pcb-aac2's LAUNCH.txt with `-m router.fr_keepout.budget_fast`; gpu-run refused,
+the builder relaunched with the path): at the REVIEW that accepts a LAUNCH.txt, rg it for ` -m ` and fix it in the notes.
 
 A submit rule must use program.md's words: the fast loop submits when a change "fixes" (closes) a target. Targets far
 from clean (45 open) can't be fixed by a small change, so add the closest boards (v25 rows: over 97% joined with 0
