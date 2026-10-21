@@ -1,6 +1,6 @@
 title: New weights for the structure score after the stored-runs check said no
 author: lead
-status: open
+status: accepted
 
 In short: the structure score is the planned tidiness score (open spaces, wires side by side, wasted gaps, via spots,
 bundle breaks, each compared with the designer's own board). You asked for one check on old runs before it counts:
@@ -42,3 +42,4 @@ verify: the e10 re-check's D > 0 at the check's own p bar; the self-check (store
 252 of 273 or better.
 
 rollback: structure_score.py VERSION back to 2 (equal weights, raw counts); the score stays shown, not counting.
+decision: accepted by the human on 2026-10-21

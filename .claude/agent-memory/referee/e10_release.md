@@ -22,5 +22,7 @@ KEY LESSON: KiCad DRC expressions: a string LITERAL holding * or ? is a WILDCARD
 case-insensitive (libeval VALUE::EqualTo; only the literal is a pattern). wide.kicad_eq / wide.spill model it.
 e9's frozen class-width rules use the same == form (latent, out of e10 scope).
 
+Progress check: board folders under runs/wt/e10-v34-r1/runs/eval/fr-keepout@v34-e10-r1/dev-v2-rs2/ (out.log stays
+empty; runs/suites/ there holds inputs only). 10-21 16:40: 35 of 56 started.
 NEXT: read v34 r1 (record runs/referee/pcb-u6kj/e10_v34/record.json) -> publish + bar rows; then js-v5 on
 place-v2-rs2 (one Referee job at a time); v34 runs 2-3 only when a router version screens.

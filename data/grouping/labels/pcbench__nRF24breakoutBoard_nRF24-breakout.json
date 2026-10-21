@@ -1,0 +1,1 @@
+{"board": "pcbench__nRF24breakoutBoard_nRF24-breakout", "suite": "dev-v2", "w": 0.2, "c": 0.15, "rules_src": "ruleset", "pads": 18, "nets": 8, "vias": 0, "bundles": [{"layer": "F.Cu", "nets": ["Net-(P1-Pad6)", "Net-(P1-Pad5)", "Net-(P1-Pad7)", "Net-(P1-Pad8)"], "stretch_mm": 22.42, "stretch_1p25c_mm": 0.0}], "via_spots": [], "nets_in_bundle": 4, "pairs_tight": 0}

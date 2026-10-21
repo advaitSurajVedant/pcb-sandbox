@@ -1,0 +1,1 @@
+{"board": "pcbench__badge2016_Badge_init", "suite": "dev-v2", "w": 0.2, "c": 0.15, "rules_src": "ruleset", "pads": 94, "nets": 10, "vias": 1, "bundles": [], "via_spots": [{"n": 1, "nets": ["VCC"], "at": [53.51, 107.85]}], "nets_in_bundle": 0, "pairs_tight": 0}

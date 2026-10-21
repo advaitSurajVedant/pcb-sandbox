@@ -1,0 +1,1 @@
+{"board": "pcbench__kitspace_tt_nano_HAT_b1", "suite": "dev-v2", "w": 0.2, "c": 0.15, "rules_src": "ruleset", "pads": 72, "nets": 24, "vias": 0, "bundles": [{"layer": "B.Cu", "nets": ["Net-(J2-Pad5)", "Net-(J2-Pad3)"], "stretch_mm": 6.65, "stretch_1p25c_mm": 0.0}], "via_spots": [], "nets_in_bundle": 2, "pairs_tight": 0}

@@ -1,0 +1,1 @@
+{"board": "pcbench__RASPMINI_RASPmini", "suite": "dev-v2", "w": 0.2, "c": 0.15, "rules_src": "ruleset", "pads": 92, "nets": 37, "vias": 0, "bundles": [{"layer": "F.Cu", "nets": ["/SDA", "/SCL"], "stretch_mm": 17.89, "stretch_1p25c_mm": 0.0}], "via_spots": [], "nets_in_bundle": 2, "pairs_tight": 0}

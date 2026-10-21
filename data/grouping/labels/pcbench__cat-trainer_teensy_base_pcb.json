@@ -1,0 +1,1 @@
+{"board": "pcbench__cat-trainer_teensy_base_pcb", "suite": "dev-v2", "w": 0.1524, "c": 0.15, "rules_src": "ruleset", "pads": 94, "nets": 27, "vias": 3, "bundles": [], "via_spots": [{"n": 1, "nets": ["+3.3V"], "at": [128.27, 114.3]}, {"n": 2, "nets": ["Net-(U3-Pad20)", "Net-(U3-Pad21)"], "at": [114.3, 92.07]}], "nets_in_bundle": 0, "pairs_tight": 0}
