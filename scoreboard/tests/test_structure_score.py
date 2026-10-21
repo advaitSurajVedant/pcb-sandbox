@@ -1,0 +1,176 @@
+"""scoreboard/tools/structure_score.py: the five structure numbers on made-up geometry (c = 0.2 mm, w = 0.2 mm)."""
+import importlib.util
+import sys
+from pathlib import Path
+
+import pytest
+from shapely.geometry import box
+
+MAIN = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(MAIN))
+from eval import rulesets, sexpr  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("structure_score", MAIN / "scoreboard/tools/structure_score.py")
+ss = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(ss)
+
+C = W = 0.2
+AREA = box(0, 0, 20, 10)
+
+
+def wire(x1, y1, x2, y2, net="A", layer="F.Cu", w=0.2):
+    return (x1, y1, x2, y2, w, layer, net)
+
+
+def spaces(*wires, vias=(), pads=(), layers=("F.Cu",)):
+    return ss.open_spaces(AREA, list(layers), list(wires), list(vias), list(pads), C, W)
+
+
+# ---------------------------------------------------------------- open spaces
+
+
+def test_empty_layer_is_one_space():
+    assert spaces()["total"] == 1
+
+
+def test_plan_example_side_by_side_leaves_two():
+    # gap 0.2 = c: the grown wires touch, nothing between them
+    assert spaces(wire(0, 5, 20, 5), wire(0, 5.4, 20, 5.4, net="B"))["total"] == 2
+
+
+def test_plan_example_usable_gap_leaves_three():
+    # gap 1.0 >= w + 2c = 0.6: a wire still fits between them
+    assert spaces(wire(0, 5, 20, 5), wire(0, 6.2, 20, 6.2, net="B"))["total"] == 3
+
+
+def test_sliver_too_narrow_for_a_wire_is_no_space():
+    # gap 0.5: wider than 2c (some free copper-free strip) but under w + 2c, so it cannot hold a wire
+    assert spaces(wire(0, 5, 20, 5), wire(0, 5.7, 20, 5.7, net="B"))["total"] == 2
+
+
+def test_spaces_are_summed_over_layers_and_wires_count_on_their_own_layer():
+    r = spaces(wire(0, 5, 20, 5), layers=("F.Cu", "B.Cu"))
+    assert r["per_layer"] == {"F.Cu": 2, "B.Cu": 1} and r["total"] == 3
+
+
+def test_vias_count_on_the_layers_they_span():
+    # a row of vias 0.8 apart across the board, d 0.6: grown by c they touch, so they cut the layer in two
+    vias = [(x * 0.8, 5.0, 0.6, frozenset({"F.Cu"})) for x in range(0, 26)]
+    r = spaces(vias=vias, layers=("F.Cu", "B.Cu"))
+    assert r["per_layer"] == {"F.Cu": 2, "B.Cu": 1}
+
+
+def test_pads_are_copper_and_a_board_hole_is_no_space():
+    pad = (((9, 4), (11, 4), (11, 6), (9, 6)), frozenset({"F.Cu"}))
+    assert spaces(pads=[pad])["total"] == 1  # an island of copper inside one region: still one region
+    ring = AREA.difference(box(5, -1, 6, 11))  # a slot across the whole board: two pieces of board
+    assert ss.open_spaces(ring, ["F.Cu"], [], [], [], C, W)["total"] == 2
+
+
+# ---------------------------------------------------------------- groups
+
+
+def pad(ref, net, x, y, uuid=None):
+    return rulesets.P(ref=ref, fp_uuid=uuid or ref, number="1", net=net, poly=[], cx=x, cy=y, r=0.5, minor=1.0,
+                      cu=frozenset({"F.Cu"}))
+
+
+def test_groups_two_pad_nets_between_two_footprints_close_on_both_ends():
+    pads = [pad("U1", "A", 0, 0), pad("J1", "A", 10, 0),
+            pad("U1", "B", 0, 1), pad("J1", "B", 10, 1),
+            pad("U1", "C", 0, 10), pad("J1", "C", 10, 10),            # far from A and B on both ends
+            pad("U1", "D", 0, 2), pad("J1", "D", 10, 2), pad("R1", "D", 5, 5),  # three pads: no member
+            pad("U1", "E", 0, 3), pad("U1", "E", 0, 4)]               # one footprint: no member
+    assert ss.groups_of(pads) == [["A", "B"]]
+
+
+def test_groups_link_in_a_chain_and_need_both_ends_close():
+    pads = [pad("U1", n, 0, 2 * i) for i, n in enumerate("ABC")]
+    pads += [pad("J1", n, 10, 2 * i) for i, n in enumerate("ABC")]
+    pads += [pad("U1", "F", 0, 7), pad("J1", "F", 10, 40)]  # close at U1 only
+    assert ss.groups_of(pads) == [["A", "B", "C"]]
+
+
+def test_groups_need_two_different_footprints():
+    pads = [pad("U1", "A", 0, 0, "u"), pad("J1", "A", 10, 0, "j"), pad("U1", "B", 0, 1, "u"), pad("J1", "B", 10, 1, "j")]
+    assert ss.groups_of(pads) == [["A", "B"]]
+    assert ss.groups_of(pads, link_mm=0.5) == []
+
+
+# ---------------------------------------------------------------- bundle breaks
+
+
+def test_bundle_side_by_side_has_no_break():
+    r = ss.bundle_breaks([["A", "B"]], [wire(0, 0, 10, 0), wire(0, 0.4, 10, 0.4, net="B")], C)
+    assert (r["total"], r["crossings"], r["splits"], r["members_with_wire"]) == (0, 0, 0, 2)
+
+
+def test_bundle_crossing_on_another_layer_counts_once():
+    ws = [wire(0, 0, 10, 0), wire(0, 0.4, 10, 0.4, net="B"), wire(5, 0.4, 5, -1, net="B", layer="B.Cu")]
+    r = ss.bundle_breaks([["A", "B"]], ws, C)
+    assert (r["crossings"], r["splits"]) == (1, 0)
+
+
+def test_bundle_split_when_a_member_leaves_its_mates():
+    ws = [wire(0, 0, 10, 0), wire(0, 0.4, 2, 0.4, net="B"), wire(2, 0.4, 2, 8, net="B"), wire(2, 8, 10, 8, net="B")]
+    r = ss.bundle_breaks([["A", "B"]], ws, C)
+    assert r["splits"] == 2 and r["crossings"] == 0  # A is beside B on 2 of 10 mm, B on 2 of 18 mm
+
+
+def test_bundle_unrouted_member_and_its_lone_mate_are_no_split():
+    r = ss.bundle_breaks([["A", "B"]], [wire(0, 0, 10, 0)], C)
+    assert (r["total"], r["members_with_wire"]) == (0, 1)
+
+
+def test_bundle_wide_gap_is_not_side_by_side():
+    r = ss.bundle_breaks([["A", "B"]], [wire(0, 0, 10, 0), wire(0, 1.0, 10, 1.0, net="B")], C)
+    assert r["splits"] == 2  # gap 0.8 > 1.25 c
+
+
+def test_cross_points_touch_and_collinear():
+    assert ss._cross_points(wire(0, 0, 2, 0), wire(2, 0, 2, 2)) == [(2.0, 0.0)]
+    assert ss._cross_points(wire(0, 0, 4, 0), wire(2, 0, 6, 0)) == [(3.0, 0.0)]
+    assert ss._cross_points(wire(0, 0, 4, 0), wire(0, 1, 4, 1)) == []
+    assert ss._cross_points(wire(0, 0, 4, 0), wire(5, -1, 5, 1)) == []
+
+
+# ---------------------------------------------------------------- ratios and reading
+
+
+def test_ratios_version_over_designer_none_on_zero():
+    r = ss.ratios({"open_spaces": 30, "bundle_breaks": 2, "side_by_side": 0.1, "wasted_mm2": 1.0, "via_spots": 4},
+                  {"open_spaces": 20, "bundle_breaks": 0, "side_by_side": 0.2, "wasted_mm2": 2.0, "via_spots": 4})
+    assert r == {"open_spaces": 1.5, "bundle_breaks": None, "side_by_side": 0.5, "wasted_mm2": 0.5, "via_spots": 1.0}
+    assert set(ss.LOWER_BETTER) == set(ss.NUMBERS) and ss.LOWER_BETTER["side_by_side"] is False
+
+
+HEAD = ('(kicad_pcb (version 20240108) (generator "pcbnew") (layers (0 "F.Cu" signal) (4 "In1.Cu" signal) '
+        '(6 "In2.Cu" signal) (2 "B.Cu" signal) (25 "Edge.Cuts" user)) (net 0 "") (net 1 "A")\n')
+
+
+def test_read_board_stack_and_via_spans():
+    t = sexpr.parse(HEAD + '(via (at 1 1) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net 1) (uuid "v1"))'
+                    '(via blind (at 2 2) (size 0.4) (drill 0.2) (layers "F.Cu" "In1.Cu") (net 1) (uuid "v2")))')
+    L = ss.stack(t)
+    assert L == ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
+    v = ss.vias_of(t, L)
+    assert v[0][3] == frozenset(L) and v[1][3] == frozenset({"F.Cu", "In1.Cu"}) and v[1][2] == 0.4
+
+
+def test_read_board_refuses_old_format_parts_without_pads(tmp_path):
+    p = tmp_path / "old.kicad_pcb"
+    p.write_text(HEAD + '(module R_0603 (layer F.Cu) (at 5 5) (pad 1 smd rect (at 0 0) (size 1 1) (layers F.Cu))))')
+    with pytest.raises(ValueError, match="no pad read"):
+        ss.read_board(p)
+
+
+def test_kicad_outline_of_a_fixture_board():
+    raws = sorted((MAIN / "runs/fixtures").glob("*/raw.kicad_pcb"))[:1]
+    if not raws or not Path(ss.KICAD_PYTHON).exists():
+        pytest.skip("no fixture board or no KiCad python here")
+    o = ss.outlines(raws)[str(raws[0])]
+    from eval import geom
+    bx = geom.outline_box(sexpr.parse_file(raws[0]))
+    assert o["area"].area > 0
+    if o["closed"] and bx is not None:
+        assert o["area"].bounds == pytest.approx(bx, abs=0.05)

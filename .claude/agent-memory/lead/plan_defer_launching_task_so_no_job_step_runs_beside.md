@@ -24,4 +24,7 @@ the other bead became the only ready one, so the NEXT step claims it. Ledger: la
 Split variant (PLAN c20261020-172400-c1): when the other line's task is "smoke + its own job", split the no-job smoke
 into its own bead (P1 vs the launcher's P0, `--deps blocks:<job bead>`), so it fills the step beside the job; the job
 bead stays blocked by the launcher too. Check at REVIEW that pcb-b90l ran the step after pcb-utbh's launch.
+Referee variant (PLAN c20261021-151440-c1): the Referee launched its e10 bar job but left pcb-u6kj in_progress, so its
+next steps would only poll; the lead deferred it and set the ready measure bead (pcb-nc4l) in_progress. Also check that
+the measure bead's code lands outside eval/ while a release tree guard (eN_tree_rule) gates the next launch. Check at REVIEW.
 Also used with NO other line (REVIEW c20261020-165022, pcb-e8ir step B): defer after launch so the driver's job-wait runs instead of poll-only builder steps that each count on the line; the lead undefers + in_progress when the job ENDS.

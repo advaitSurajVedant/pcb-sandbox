@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: measuring share = recount last 20 builder/Referee commits; idle waits don't count](review_recount_measuring_share_from_commits.md) — "5+1" was 3
 - [PLAN: new plan re-lists parked lines → git diff program.md per line; same text = park stands](plan_new_plan_diff_program_lines_before_reopening.md) — placement 10-21; notes via python bd call
 - [PLAN: deferred job ENDED + mechanical park clause → read it at PLAN (out.log + rg switch line), park, next line steps](plan_job_ended_read_park_clause_at_plan.md) — fr-time600 step 8; fr-v250 (banner rg; last line → WAITING)
 - [REVIEW: an env-var-only lever can't reach a gpu-run job → router/ option committed a step before launch](review_env_only_lever_needs_router_option_before_job.md) — fr-v250 2.5.0
@@ -19,7 +20,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [PLAN: gate failed + human question open → rerun the built switch on never-targeted near boards (--boards), park at its read](plan_gate_fail_rerun_built_switch_on_new_cluster.md) — iww0
 - [REVIEW: last open line's gate predictable → ask the [human] now with default (b) in program.md's list](review_last_line_parks_ask_human_with_default.md) — 210220
 - [REVIEW: a chained gpu-run runs sandboxed and dies (pid < 1000, exit 137); undefer, bare relaunch, grant the step](review_chained_gpu_run_dies_sandboxed.md) — js7 c204358
-- [PLAN: a launching task defers itself after launch; the other line's step runs NEXT step](plan_defer_launching_task_so_no_job_step_runs_beside.md) — 2 tasks in 1 step FAILED
+- [PLAN: a launching task defers itself after launch; the other line's step runs NEXT step](plan_defer_launching_task_so_no_job_step_runs_beside.md) — 2 tasks in 1 step FAILED; Referee too (u6kj→nc4l, code off eval/)
 - [REVIEW: a poll-only builder step on a line's task counts; a gain restarts at steps since its build](review_poll_only_builder_step_counts_on_line.md) — rk4p 2c
 - [PLAN: lever on an outside tool's input → PART 2 = 2-board OFF/ON inertness test + named fallback form](plan_test_lever_inertness_before_building.md) — foii; both boards need the lever (≥1 bundle)
 - [PLAN: re-scores I specced (not program.md) are measuring → keep the deciding rows only when above cap](plan_cut_self_specced_rescores_when_measuring_above_cap.md) — --body-file specs

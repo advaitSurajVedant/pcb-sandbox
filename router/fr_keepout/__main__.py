@@ -42,7 +42,28 @@ RIPUP_RESERVE_S = 0.0  # `--ripup-reserve S`: Freerouting's first job ends S sec
 STITCH = True  # v16 (pcb-kpn): same-net zone fills joined by through vias; `--no-stitch` = v15
 
 
+FINISH_S = 0.0  # pcb-bcw0 (v37): `--finisher S` keeps S seconds after v34's pipeline for finisher.finish_inplace
+
+
 def route(inp, out, budget_s: float, seed: int = 0) -> dict:
+    """v34's pipeline in budget_s - FINISH_S, then (opt-in) our own finishing step in the reserve."""
+    if FINISH_S <= 0 or budget_s <= FINISH_S + 60:
+        return _route(inp, out, budget_s, seed)
+    t0 = time.monotonic()
+    info = _route(inp, out, budget_s - FINISH_S, seed)
+    left = budget_s - (time.monotonic() - t0) - 5.0
+    try:
+        from router.fr_keepout import finisher
+        if left >= 30 and Path(out).exists():
+            info["finisher"] = finisher.finish_inplace(Path(out), left)
+            print(info["finisher"]["line"], file=sys.stderr, flush=True)
+    except Exception as e:  # optional pass: never lose the routed board to it
+        info["finisher"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+    info["total_s"] = round(time.monotonic() - t0, 2)
+    return info
+
+
+def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
     t0 = time.monotonic()
     inp, out = Path(inp).resolve(), Path(out).resolve()
     work = out.parent / "fr-work"
@@ -299,6 +320,10 @@ if __name__ == "__main__":
     if "--ripup-reserve" in a:  # pcb-e8ir
         i = a.index("--ripup-reserve")
         RIPUP_RESERVE_S = float(a[i + 1])
+        del a[i:i + 2]
+    if "--finisher" in a:  # pcb-bcw0
+        i = a.index("--finisher")
+        FINISH_S = float(a[i + 1])
         del a[i:i + 2]
     if "--fanout" in a:
         a.remove("--fanout")
