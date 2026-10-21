@@ -16,5 +16,8 @@ KEY LESSONS:
   is the input copy, NOT a routed stage. place rows: <b>/fr-work, rows.jsonl, <b>/place/input.kicad_pcb (--shape place).
 - eval.layout.numbers(tree, c, 1) reproduces stored detail.layout exactly except on boards with scorer-deleted copper.
 - Clean status almost never flips between runs (1 of 27), so 3 runs add little to a clean-rate check.
-NEXT: step 3 = the release after e10 (score only + e10 PROTOCOL section + request); waits for e10 recorded
-([[e10-release]]). Weights: lead proposes to the owner; do not fit them on the 91 check boards.
+Step 3 PREP done 10-21 c160345 (scoreboard only): score/freeze_record/record_of/block in the tool, 26 tests,
+selfcheck 56/56 + 35/35 exact; plan + PROTOCOL drafts in runs/referee/pcb-nc4l/s3/ (runs/ is git-ignored).
+- rs_cases.OVERLAY is REQUIRED per board: a new beside-file needs new suites (rs3 = rs2 + input.structure.json),
+  never an edit of rs2; also e2e.CARRY_EXTS. The row block must never raise (an exception in tiers() = error row).
+NEXT: step 3 proper per s3/PLAN.md once e10 is recorded ([[e10-release]]). Weights: owner's answer first (pcb-02v7).

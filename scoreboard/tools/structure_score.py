@@ -40,6 +40,18 @@ RULES (fixed before the first number was read)
                 wires wider apart than 1.25 c, so 419 of 481 designer group nets were splits.)
   ratio         version / designer per number; None when the designer's number is 0 (both raw numbers are kept). Better
                 is lower for open_spaces, wasted_mm2, via_spots and bundle_breaks, higher for side_by_side.
+  score S       the check's score (runs/referee/pcb-nc4l/check_stage.py, fixed before its numbers were read): per number
+                with a designer value > 0, q = version / designer (designer / version for side_by_side; version 0 there
+                = q CLIP), clipped to [1/CLIP, CLIP]; S = the mean of log2(q) over those numbers, equal weights; None
+                when no number has a designer value > 0. Lower = better structure, 0 = like the designer. Shown in every
+                row, decides nothing (lead, REVIEW c20261021-153651-c1) until the owner picks weights.
+  record        (for the release after e10) <stem>.structure.json beside a rule-set input, frozen once like e9's
+                .layout.json: c, w, KiCad's board polygon points, the groups, and the designer's open_spaces and
+                bundle_breaks (detail kept). The designer's other three numbers stay those of .layout.json, read from
+                the row's detail.layout. At scoring no KiCad call is made: the area is rebuilt from the frozen points.
+  row block     block(legal tree, record, detail.layout): the version's five numbers on the legal copper (the board
+                T2 and detail.layout read), the designer's, ratio, S, "counts": False. Any failure inside it is written
+                as {"error": ...} in the block and never changes the row (no flag, no tier): the score counts for nothing.
 
     uv run python scoreboard/tools/structure_score.py --run-dir runs/eval/<run>/<suite> --rules-dir eval/suites/rs/<suite>
         --out runs/referee/pcb-nc4l/<name>.json [--only SUBSTR] [--cpus 0-7,16-23]
@@ -119,12 +131,17 @@ def outlines(paths, timeout: float = 600.0) -> dict:
         r = json.loads(ln)
         if not r.get("ok"):
             raise RuntimeError(f"outline: {r.get('error')}")
-        polys = [Polygon(q["outer"], q["holes"]).buffer(0) for q in r["polys"] if len(q["outer"]) >= 3]
-        out[r["path"]] = {"closed": r["closed"], "area": unary_union(polys) if polys else Polygon()}
+        out[r["path"]] = {"closed": r["closed"], "area": area_of(r["polys"]), "polys": r["polys"]}
     missing = [str(x) for x in paths if str(x) not in out]
     if missing:
         raise RuntimeError(f"outline: no answer for {missing[:3]} (exit {p.returncode}: {p.stderr[-300:]})")
     return out
+
+
+def area_of(polys) -> object:
+    """Shapely board area from KiCad polygon points [{"outer": [[x, y]...], "holes": [[[x, y]...]...]}]."""
+    ps = [Polygon(q["outer"], q["holes"]).buffer(0) for q in polys if len(q["outer"]) >= 3]
+    return unary_union(ps) if ps else Polygon()
 
 
 def resave_all(pairs, timeout: float = 1200.0) -> None:
@@ -165,12 +182,19 @@ def vias_of(tree, layers) -> list[tuple]:
 
 def read_board(path) -> dict:
     tree = sexpr.parse_file(path)
+    try:
+        return read_tree(tree)
+    except ValueError as e:
+        raise ValueError(f"{Path(path).name}: {e}") from None
+
+
+def read_tree(tree) -> dict:
     layers = stack(tree)
     wires = layout.wires_and_vias(tree)[0]
     pads = rulesets.read_pads(tree)[0]
     parts = sexpr.children(tree, "footprint") + sexpr.children(tree, "module")
     if parts and not pads:
-        raise ValueError(f"{Path(path).name}: {len(parts)} parts but no pad read (old format? resave it with KiCad)")
+        raise ValueError(f"{len(parts)} parts but no pad read (old format? resave it with KiCad)")
     return {"layers": layers, "wires": wires, "vias": vias_of(tree, layers),
             "pads": [(tuple(map(tuple, p.poly)), frozenset(p.cu)) for p in pads if len(p.poly) >= 3],
             "pad_list": pads}
@@ -334,6 +358,75 @@ def structure(board: dict, area, groups, c: float, w: float, stored_layout: dict
         rec |= {k: stored_layout[k] for k in ("side_by_side", "wasted_mm2", "via_spots")}
     rec["detail"] = {"open_spaces_per_layer": os_["per_layer"], "bundle": bb}
     return rec
+
+
+# ------------------------------------------------------------------ the score, the frozen record, the row block
+
+CLIP = 8.0
+SUFFIX = ".structure.json"
+LAYOUT_KEYS = ("side_by_side", "wasted_mm2", "via_spots")
+
+
+def logq(k: str, v, d) -> float | None:
+    """log2 of the clipped quality ratio of number k (version v, designer d); None when d is not a number > 0."""
+    if not isinstance(d, (int, float)) or isinstance(d, bool) or not d > 0 or not isinstance(v, (int, float)):
+        return None
+    q = (CLIP if not v else d / v) if not LOWER_BETTER[k] else v / d
+    return math.log2(min(CLIP, max(1 / CLIP, q)))
+
+
+def score(version: dict, designer: dict) -> dict:
+    """{"S": mean log2 q over the numbers with a designer value > 0 (None if none), "per": {k: log2 q or None}}."""
+    per = {k: logq(k, version.get(k), designer.get(k)) for k in NUMBERS}
+    used = [x for x in per.values() if x is not None]
+    return {"S": round(sum(used) / len(used), 6) if used else None,
+            "per": {k: (round(x, 6) if x is not None else None) for k, x in per.items()}, "n_used": len(used)}
+
+
+def freeze_record(bid: str, input_board, rules: dict, designer_board, outline: dict) -> dict:
+    """The frozen record of one rule-set board: outline = outlines()[input] (closed, polys); designer_board = the
+    KiCad 9.0.8 resave of the designer's routed board."""
+    import hashlib
+
+    c, w = layout.c_of(rules), float(rules["board_rules"]["min_track_width"]["value"])
+    inp = read_board(input_board)
+    groups = groups_of(inp["pad_list"])
+    des = structure(read_board(designer_board), area_of(outline["polys"]), groups, c, w, None)
+    return {"version": VERSION, "board": bid, "c_mm": c, "w_mm": w,
+            "outline": "closed" if outline["closed"] else "fallback", "polys": outline["polys"], "groups": groups,
+            "designer": {k: des[k] for k in ("open_spaces", "bundle_breaks")}, "designer_detail": des["detail"],
+            "designer_source_sha256": hashlib.sha256(Path(designer_board).read_bytes()).hexdigest(),
+            "rules": {"LINK_MM": LINK_MM, "SPLIT_SHARE": SPLIT_SHARE, "POINT_GRID": POINT_GRID, "AREA_EPS": AREA_EPS,
+                      "QUAD": QUAD, "CLIP": CLIP, "KICAD": KICAD_VERSION}}
+
+
+def record_of(input_board) -> dict | None:
+    """The frozen record beside an input (<stem>.structure.json), None if there is none."""
+    p = Path(input_board).with_suffix(SUFFIX)
+    if not p.is_file():
+        return None
+    d = json.loads(p.read_text())
+    if not (isinstance(d, dict) and {"c_mm", "w_mm", "polys", "groups", "designer"} <= set(d)):
+        raise ValueError(f"{p.name}: not a structure record (c_mm, w_mm, polys, groups, designer)")
+    return d
+
+
+def block(legal_tree, rec: dict, lay: dict | None) -> dict:
+    """detail.structure of a row: never raises (the score counts for nothing, so it can't change a row)."""
+    try:
+        if not lay or not isinstance(lay.get("version"), dict) or not isinstance(lay.get("designer"), dict):
+            raise ValueError("no detail.layout on the row (the three e9 numbers come from it)")
+        c, w = float(rec["c_mm"]), float(rec["w_mm"])
+        ver = structure(read_tree(legal_tree), area_of(rec["polys"]), rec["groups"], c, w, lay["version"])
+        v = {k: ver[k] for k in NUMBERS}
+        d = dict(rec["designer"]) | {k: lay["designer"][k] for k in LAYOUT_KEYS}
+        d = {k: d[k] for k in NUMBERS}
+        sc = score(v, d)
+        return {"tool_version": VERSION, "counts": False, "version": v, "designer": d, "ratio": ratios(v, d),
+                "S": sc["S"], "logq": sc["per"], "n_used": sc["n_used"], "outline": rec.get("outline"),
+                "detail": ver["detail"]}
+    except Exception as e:  # noqa: BLE001 - recorded in the block, never raised into tiers()
+        return {"tool_version": VERSION, "counts": False, "error": f"{type(e).__name__}: {e}"[:300]}
 
 
 def _cpus(spec: str) -> set[int]:

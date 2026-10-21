@@ -12,3 +12,6 @@ only steps that did measuring or scorer work; idle Referee waits ("I did nothing
 cutting measuring tasks); the recount was 3 of 20, because old measuring steps had slid out of the window.
 
 **How to apply:** every REVIEW that touches the Now measuring line; one call, read the 20 subjects.
+Above the cap with a Referee measuring task in_progress (it would keep working each step): defer it with a bead note
+naming the undefer condition (share 4 of 20 or less) and what goes first (the owner-set release bar); idle waits then
+let the share fall. REVIEW c20261021-160345-c1: 5 of 20, pcb-nc4l deferred, pcb-u6kj first.
