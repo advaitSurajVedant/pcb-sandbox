@@ -22,3 +22,6 @@ dev-v2-rs ab2f80ca521905b32d5b0fe56da89702b8b6cd35 ab2f80ca521905b32d5b0fe56da89
 place-v2-rs ab2f80ca521905b32d5b0fe56da89702b8b6cd35 ab2f80ca521905b32d5b0fe56da89702b8b6cd35 comms/rfc/2026-10-15-e9-release.md
 h3 643ddba0ac3bb4910580eea9185f401b744f8a98 6606c15c17a46fe7cde9b45a6dc18ccbcb732500 comms/rfc/2026-10-15-holdout-clean-rule.md
 pin34 078a9164d4b28b178177e8794fecae193e317477 078a9164d4b28b178177e8794fecae193e317477 docs/PCB_PROVISIONAL_CHAMPION.md
+e10 6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23 6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23 comms/rfc/2026-10-20-e10-release.md
+dev-v2-rs2 6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23 6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23 comms/rfc/2026-10-20-e10-release.md
+place-v2-rs2 6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23 6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23 comms/rfc/2026-10-20-e10-release.md
