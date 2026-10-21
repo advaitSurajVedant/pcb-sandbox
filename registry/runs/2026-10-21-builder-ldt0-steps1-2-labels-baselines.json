@@ -1,0 +1,20 @@
+{
+ "run_id": "2026-10-21-builder-ldt0-steps1-2-labels-baselines",
+ "role": "builder",
+ "task": "pcb-ldt0",
+ "hypothesis": "bundles (edge gap < w+2c) and via spots can be labelled from the designers' copper, and the rule baseline and old numpy model give a val baseline the GPU model must beat",
+ "commit": "working tree (scripts/grouping_labels.py, scripts/grouping_step2.py)",
+ "config": {"label_rule": "gap < w+2c, parallel 3 deg, >=3 mm per net pair and layer", "split": "every 4th sorted board id = val (22), 69 train", "cpus": "0-7,16-23"},
+ "dataset": "91 suite designer boards (runs/fixtures raw.kicad_pcb), no hidden-test data",
+ "seeds": [0],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 120, "gpu_h": 0},
+ "outputs": ["data/grouping/labels/", "data/grouping/summary.json", "data/grouping/split.json", "data/grouping/features/", "data/grouping/step2_baselines.json"],
+ "informational_metrics": {
+  "boards_labelled": 91, "bundles": 449, "boards_0_bundles_lane_rule": 23, "boards_0_bundles_1p25c_rule": 79,
+  "share_nets_in_bundle": 0.343, "via_spots": 5589, "via_spots_shared_2plus": 542,
+  "val_pair_prf_rule_find_groups": [0.538, 0.034, 0.064], "val_pair_prf_old_mlp": [0.985, 0.025, 0.049],
+  "val_positive_pairs": 5148, "val_net_pairs": 28275, "positives_sharing_a_part": "8669 of 11059"
+ },
+ "status": "done"
+}

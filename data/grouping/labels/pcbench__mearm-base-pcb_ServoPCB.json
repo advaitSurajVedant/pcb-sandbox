@@ -1,0 +1,1 @@
+{"board": "pcbench__mearm-base-pcb_ServoPCB", "suite": "dev-v2", "w": 0.2, "c": 0.15, "rules_src": "ruleset", "pads": 20, "nets": 6, "vias": 2, "bundles": [], "via_spots": [{"n": 1, "nets": ["Net-(P1-Pad3)"], "at": [179.68, 125.63]}, {"n": 1, "nets": ["Net-(P1-Pad4)"], "at": [144.7, 115.0]}], "nets_in_bundle": 0, "pairs_tight": 0}

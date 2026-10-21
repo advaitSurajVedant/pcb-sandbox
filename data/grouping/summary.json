@@ -1,0 +1,17 @@
+{
+ "boards": 91,
+ "missing": 0,
+ "miss_head": [],
+ "bundles": 449,
+ "boards_0_bundles_lane_rule": 23,
+ "boards_0_bundles_1p25c_rule": 79,
+ "mean_nets_per_bundle": 4.72,
+ "share_nets_in_bundle": 0.343,
+ "via_spots": 5589,
+ "via_spots_shared": 542,
+ "by_suite": {
+  "dev-v2": 56,
+  "place-v2": 35
+ },
+ "rules_fallback": 0
+}
