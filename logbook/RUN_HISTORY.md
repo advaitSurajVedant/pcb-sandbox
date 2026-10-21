@@ -674,3 +674,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-16 10:41 | lead:PLAN | ok | 39 | 58/27.0k (1.6M) | 5 | 0 | 02dbfa83 | The plan for cycle 20261016-103544 is written. Your three answers changed it. **Your answ… |
 | | logbook | | | | | | 6d656c99 | run history and failures updated |
 
+near-cap builder 66
