@@ -673,3 +673,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-16 04:29 | lead:REVIEW | ok | 40 | 52/32.1k (1.6M) | 7 | 0 | 689b2c3e | I've finished the review for cycle 20261016-041406. The router line has a new best: Route… |
 | | logbook | | | | | | 620f435a | run history and failures updated |
 
+job-wait e8ir-on600-20261020-170038 7
