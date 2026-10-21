@@ -71,8 +71,10 @@ def delete_items(board: Path, uuids: set) -> int:
     return k - len(tree)
 
 
-def ripup(out, input_board, work, deadline: float, score_fn, max_targets: int = 6) -> dict:
-    """Edit `out` in place; never returns a worse board (a rejected attempt leaves it byte-identical)."""
+def ripup(out, input_board, work, deadline: float, score_fn, max_targets: int = 6, open_first: bool = False) -> dict:
+    """Edit `out` in place; never returns a worse board (a rejected attempt leaves it byte-identical).
+    open_first (pcb-bcw0 step 4, opt-in): the open's own net is re-routed before the ripped wires (net_order), and a
+    try rips at most 2 nets: each of the 2 least-copper nets alone, then both."""
     out, input_board, work = Path(out), Path(input_board), Path(work)
     info: dict = {"attempts": [], "kept": 0}
     best = score_fn(out)
@@ -96,7 +98,11 @@ def ripup(out, input_board, work, deadline: float, score_fn, max_targets: int = 
         if not plan:
             att["result"] = "nothing_to_rip"
             continue
-        for var in [plan] + ([[p] for p in plan] if len(plan) > 1 else []):
+        variants = [plan] + ([[p] for p in plan] if len(plan) > 1 else [])
+        if open_first:
+            two = plan[:2]
+            variants = [[p] for p in two] + ([two] if len(two) > 1 else [])
+        for var in variants:
             if deadline - time.monotonic() < RIP_MIN_S:
                 att["tries"].append("time")
                 break
@@ -105,7 +111,8 @@ def ripup(out, input_board, work, deadline: float, score_fn, max_targets: int = 
             delete_items(cand, ripped)
             t0 = time.monotonic()
             try:
-                fb = fallback.fallback(cand, input_board, min(deadline - 5, time.monotonic() + TRY_S))
+                fb = fallback.fallback(cand, input_board, min(deadline - 5, time.monotonic() + TRY_S),
+                                       net_order=[net] if open_first else None)
             except Exception as e:  # noqa: BLE001
                 fb = {"error": f"{type(e).__name__}: {str(e)[:120]}"}
             sc = score_fn(cand)

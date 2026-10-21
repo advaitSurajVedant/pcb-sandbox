@@ -1,0 +1,40 @@
+{
+ "run_id": "2026-10-21-builder-bcw0-step4-power-net-opens",
+ "role": "builder",
+ "task": "pcb-bcw0",
+ "hypothesis": "the 6 power-net opens on mppt-2420/pwm-2420 are blocked by single wires that a rip-up routing the open first (at most 2 nets ripped) can clear",
+ "commit": "working tree (ripup.py open_first, finisher.py --open-first; tests/test_finisher_moves.py; scripts/bcw0_step4*.py)",
+ "config": {
+  "budget_s": "150+150 s, 4 boards parallel, CPUs 0-7,16-23",
+  "switch": "finisher.py --moves --open-first (opt-in; off = v34 byte-identical)"
+ },
+ "dataset": "mppt-2420, pwm-2420, BalthazarKeyboard3, OpenHardwareExG stored v34 600 s routes (runs/builder/pcb-n67j/out600_work)",
+ "seeds": [
+  0
+ ],
+ "budget": {
+  "wall_s": 1200,
+  "gpu_h": 0
+ },
+ "used": {
+  "wall_s": 900,
+  "gpu_h": 0
+ },
+ "outputs": [
+  "runs/builder/pcb-bcw0/step4.json",
+  "runs/builder/pcb-bcw0/step4_run.json",
+  "runs/builder/pcb-bcw0/step4/"
+ ],
+ "informational_metrics": {
+  "opens_after": {
+   "mppt": 1,
+   "pwm": 5,
+   "Balthazar": 6,
+   "ExG": 10
+  },
+  "wire_kept": 0,
+  "cause": "5 of 6 opens were poured by the designer (zone absent from the starter board); path blocked by pads and wires of a QFP pin field",
+  "verdict": "finisher cannot clean mppt-2420 or pwm-2420; no v37"
+ },
+ "status": "done"
+}

@@ -19,3 +19,17 @@ def test_bundle_moves_rejected_leaves_board_identical(tmp_path, monkeypatch):
     finisher.bundle_moves(b, 1e18, info)
     assert b.read_bytes() == b"(kicad_pcb)"
     assert info["bundle_kept"] == 0 and info["wire_kept"] == 0 and info["after"] == (0, 2, 8)
+
+
+def test_open_first_passed_to_ripup_only_when_asked(tmp_path, monkeypatch):
+    from router.fr_keepout import bundle_ripup, bundles, finisher, reroute, ripup
+    b = tmp_path / "routed.kicad_pcb"
+    b.write_bytes(b"(kicad_pcb)")
+    seen = []
+    monkeypatch.setattr(bundles, "compute_sub", lambda p: dict(bundles=[]))
+    monkeypatch.setattr(bundle_ripup, "bundle_ripup", lambda *a, **k: dict(kept=0))
+    monkeypatch.setattr(ripup, "ripup", lambda *a, **k: seen.append(k.get("open_first")) or dict(kept=0))
+    monkeypatch.setattr(reroute, "_score", lambda *a, **k: (0, 2, 8))
+    finisher.bundle_moves(b, 1e18, {})
+    finisher.bundle_moves(b, 1e18, {}, open_first=True)
+    assert seen == [False, True]

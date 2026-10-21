@@ -1,5 +1,6 @@
 """scoreboard/tools/structure_score.py: the five structure numbers on made-up geometry (c = 0.2 mm, w = 0.2 mm)."""
 import importlib.util
+import math
 import sys
 from pathlib import Path
 
@@ -180,3 +181,60 @@ def test_kicad_outline_of_a_fixture_board():
     assert o["area"].area > 0
     if o["closed"] and bx is not None:
         assert o["area"].bounds == pytest.approx(bx, abs=0.05)
+
+
+# ---------------------------------------------------------------- score, record, row block (release after e10)
+
+
+def test_score_is_the_checks_mean_log2_with_side_by_side_inverted_and_clips():
+    des = {"open_spaces": 10, "side_by_side": 0.5, "wasted_mm2": 4.0, "via_spots": 0, "bundle_breaks": 2}
+    ver = {"open_spaces": 20, "side_by_side": 0.25, "wasted_mm2": 1.0, "via_spots": 7, "bundle_breaks": 100}
+    s = ss.score(ver, des)
+    # open 2x worse (+1), side half (+1), wasted 4x better (-2), via skipped (designer 0), breaks 50x clipped to 8 (+3)
+    assert s["per"] == {"open_spaces": 1.0, "side_by_side": 1.0, "wasted_mm2": -2.0, "via_spots": None,
+                        "bundle_breaks": 3.0}
+    assert s["n_used"] == 4 and s["S"] == pytest.approx(0.75)
+    assert ss.logq("side_by_side", 0.0, 0.4) == 3.0 and ss.logq("open_spaces", 0, 5) == -3.0
+    assert ss.score(ver, {k: 0 for k in ss.NUMBERS})["S"] is None
+
+
+def test_record_of_reads_beside_the_input_and_refuses_a_partial_record(tmp_path):
+    inp = tmp_path / "input.kicad_pcb"
+    assert ss.record_of(inp) is None
+    inp.with_suffix(ss.SUFFIX).write_text('{"c_mm": 0.2}')
+    with pytest.raises(ValueError, match="not a structure record"):
+        ss.record_of(inp)
+
+
+def _rec(**kw):
+    polys = [{"outer": [[0, 0], [20, 0], [20, 10], [0, 10]], "holes": []}]
+    return {"c_mm": C, "w_mm": W, "polys": polys, "groups": [], "outline": "closed",
+            "designer": {"open_spaces": 2, "bundle_breaks": 0}} | kw
+
+
+LAY = {"version": {"side_by_side": 0.0, "wasted_mm2": 0.0, "via_spots": 0},
+       "designer": {"side_by_side": 0.5, "wasted_mm2": 1.0, "via_spots": 0}}
+
+
+def test_block_scores_the_legal_tree_against_the_frozen_record():
+    t = sexpr.parse(HEAD + '(segment (start 0 5) (end 20 5) (width 0.2) (layer "F.Cu") (net 1) (uuid "s1")))')
+    b = ss.block(t, _rec(), LAY)
+    assert "error" not in b and b["counts"] is False
+    assert b["version"]["open_spaces"] == 2 + 1 + 1 + 1  # F.Cu cut in two; In1, In2, B.Cu whole
+    assert b["designer"] == {"open_spaces": 2, "side_by_side": 0.5, "wasted_mm2": 1.0, "via_spots": 0,
+                             "bundle_breaks": 0}
+    # used: open 5/2, side (version 0 -> 8), wasted (version 0 -> 1/8); via and breaks have designer 0
+    assert b["ratio"]["open_spaces"] == 2.5 and b["S"] == pytest.approx((math.log2(2.5) + 3 - 3) / 3)
+
+
+def test_block_never_raises():
+    t = sexpr.parse(HEAD + ")")
+    assert "error" in ss.block(t, _rec(polys="bad"), LAY)
+    assert "no detail.layout" in ss.block(t, _rec(), None)["error"]
+    assert "error" in ss.block(None, _rec(), LAY)
+
+
+def test_area_of_rebuilds_the_outline_with_holes():
+    a = ss.area_of([{"outer": [[0, 0], [10, 0], [10, 10], [0, 10]], "holes": [[[2, 2], [4, 2], [4, 4], [2, 4]]]}])
+    assert a.area == pytest.approx(96.0)
+    assert ss.area_of([]).is_empty
