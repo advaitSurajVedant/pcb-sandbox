@@ -1,6 +1,7 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending. One short line an entry: status, NEXT, the one lesson; detail goes in the topic file.
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
+- [structure score step 1](structure_score_step1.md) — pcb-nc4l: tool under scoreboard/ until the release; raw designer boards = old format → read KiCad's resave; NEXT r2-r3 + js-v5, then check
 - [e10 release](e10_release.md) — pcb-u6kj RECORDED 10-21: RELEASES at 6be720d5, e10_tree_rule.py guard; v34 dev-v2-rs2 r1 job (bar); NEXT read it, then js-v5 place-v2-rs2
 - [bd notes append](bd_notes_append.md) — `bd update --notes` REPLACES the lead's notes; always --append-notes
 - [pending vs evaluated](pending_vs_evaluated.md) — evaluated.txt lines are "<id> <sha>": compare by `cut -d' ' -f1`, or every id reads missing
