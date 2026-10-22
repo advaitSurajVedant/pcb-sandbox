@@ -463,3 +463,91 @@ replaces e8's per-net width rule; no e8 number is published.
 - **Known limits.** KiCad 9 can test "item touches a courtyard", not "spot inside it": tracks between fine-pitch pins
   keep the board's gap from each other. The designer list is the reference board's (no designer copper in either
   suite), so a board with designer copper is not a same-rules control.
+
+## 14. 600 s on the routing boards and the designers' wide wires (e10; eval/wide.py)
+
+Source: the owner's answers (a) and (c) of 2026-10-20; request comms/rfc/2026-10-20-e10-release.md (accepted
+2026-10-20); release commit 6be720d5 (eval/VERSION = e10; its RELEASES lines name e10, dev-v2-rs2 and place-v2-rs2).
+e9's rules (section 13) hold except the changes below. Written here with e11 (pcb-mxj1): e10's release changed no
+section of this file.
+
+- **Budget.** dev-v2-rs2's manifest carries `budget.wall_s_per_board` 600; eval/run_suite.py `budget_of` reads a
+  rule-set suite's own budget first. place-v2-rs2's manifest sets none: the placement path's budget is e9's. The hidden
+  test is unchanged: 300 s a board, no wide widths (rule h3; its record carries the label e10).
+- **Wide widths (eval/wide.py, RULES in its docstring).** Per suite net: the narrowest piece of the designer's copper on
+  that net (eval.widths on the raw board), leaving out pieces at parts that already have an e9 neck rule (fine-pitch
+  pins), rounded down to 0.01 mm; written when it is at least 1.5 x the e9 class width and at least 0.3 mm. Clearance
+  stays the class's. Written into the board's .kicad_dru (rules "e10 wide <w>", after e9's width rules and before the
+  part rules, so neck rules still win at the pins; the scorer reads these), its .kicad_pro (a net class of that width:
+  what reaches a router through the DSN export) and input.rules.json "wide". A wire narrower than its net's width is a
+  counted track-width error (T3).
+- **Skipped nets.** KiCad 9.0.8 reads * and ? in a string literal as wildcards and compares names ignoring case
+  (wide.kicad_eq), so a net whose rule `A.NetName == '<name>'` would also catch another net of its board gets no width
+  (listed in input.rules.json "wide.skipped"): 2 nets, both on dev-v2 Aleste-520EX (`/Periphery/DSR*`,
+  `/Periphery/DTR*`).
+- **Suites.** eval/suites/rs/dev-v2-rs2 and place-v2-rs2: e9's rule-set files, rewritten only on boards with a wide net
+  (dev-v2: 192 nets on 21 of 56 boards; place-v2: 134 nets on 10 of 35; widths 0.38 to 2.0 mm); pinned in
+  eval/tests/test_p1_release.py (E10_FILES, the rs2 manifests by blob id, 1096 rule-set files).
+- **Checks.** The designers' own wiring through the full scorer on the 31 changed boards, e9 against e10 rule set: no
+  counted error type rises on any board (31 of 31). Router v34's stored 300 s output reads width errors only on wide
+  nets. Tests: eval/tests/test_wide.py.
+- **Known limits.** e9's class-width rules use the same `==` form: on a board whose class net names hold * or ?, a class
+  rule may also land on a like-named net (harmless where both nets share the class width; not checked net by net).
+
+## 15. The structure score: shown in every row, counting for nothing (e11; eval/structure.py)
+
+Source: program.md "Plateau and pivot rules" (structure score); docs/PCB_STRUCTURE_FIRST_PLAN.md; task pcb-nc4l; the
+two stored-runs checks scoreboard/reports/structure-check-e9.md and structure-check-e10.md (both NO); the owner's
+answer (a) of 2026-10-21 20:18 to comms/rfc/2026-10-21-structure-score-second-no.md: the score stays shown for every
+board and decides nothing; clean boards decide everything. Staging report: scoreboard/reports/e11-stage-structure.md.
+
+- **Five numbers** per board, RULES in eval/structure.py's docstring (VERSION 3, fixed before the first number was
+  read): open spaces (separate regions that can still hold a wire of the rule set's minimum width w at its gap c,
+  summed over copper layers), wires side by side, wasted gaps and via spots (eval/layout.py's e9 numbers), bundle
+  breaks (crossings + splits inside groups of two-pad nets that join the same two parts with pads close together at
+  both ends; a member stays beside its group when no wire fits between, gap under w + 2c). Open spaces, wasted gaps
+  and via spots are divided by the connections drawn on that board (the designer's and the version's alike).
+  Zones and fills are not copper here.
+- **Designer side.** Frozen once per suite board by `python -m eval.structure freeze <rs suite>` into
+  eval/structure_records/<suite>.json (dev-v2-rs2: 56 boards; place-v2-rs2: 35) from the suite's input board and
+  KiCad 9.0.8's resave of the designer's board: c, w, KiCad's board polygon, the groups, the designer's open spaces,
+  bundle breaks and connections drawn. The other three designer numbers are input.layout.json's. A record's key is the
+  sha256 of the board's input.layout.json, which already sits beside every board tiers() scores (placed boards too):
+  no new suite, no new file beside a board (91 boards, 91 keys).
+- **Score S.** Per number with a designer value above 0: the version's value over the designer's (designer over version
+  for side by side), clipped to [1/8, 8]; S = the mean of log2 of those, equal weights; 0 = like the designer, lower =
+  tidier.
+- **Row.** detail["structure"]: the version's five numbers on the legal copper (the board T2 reads), the designer's,
+  the ratios, S, both connection counts and "counts": false. No key on a board without a layout file or record (smoke
+  boards, hidden-test boards). A failure inside it is written there as "error" and changes nothing else.
+- **Counts for nothing.** No tier, clean_pass, flag, comparison rule or plateau step reads detail["structure"]. A
+  change to that needs the owner and a new release.
+- **Checks.** Stored e10 rows re-scored without routing (router v34 dev-v2-rs2 r1, joint-search-v5 place-v2-rs2 r1):
+  91 of 91 rows equal in every tier and every stored detail key; the designer numbers equal the step-2 tool's on 91 of
+  91. Tests: eval/tests/test_structure.py.
+
+## 16. Pours the router adds (e11; eval/pours.py)
+
+Source: comms/rfc/2026-10-21-pour-zone-integrity.md, the owner's answer (A) of 2026-10-21 20:18; staging report
+scoreboard/reports/e11-stage-structure.md, "Part 4".
+
+- **Rule.** A zone in the routed board that the input lacks (an added zone) passes T0 only if (a) its net is a net of
+  the input board and not the empty net; (b) it is plain copper: every layer it names is a copper layer of the board,
+  it is no keep-out or rule area, it has a uuid the input does not use and a straight-sided outline; (c) its outline
+  lies inside the board outline (KiCad's board polygon, the call P0 makes; the outline must close) and clear of every
+  keep-out / rule area of the input board (board-level and inside footprints) on any layer the zone is on. Slack: 1e-4
+  mm2 (AREA_TOL). Geometry from KiCad 9.0.8's pcbnew, areas by shapely; if that process fails, every added zone fails.
+  eval/integrity.py `compare()` calls `pours.check()` and turns every failure into one T0 diff with its reason. Any
+  other added zone voids the board as before.
+- **Fill.** The scorer drops the candidate's own fill of every added zone and fills it itself before connectivity and
+  DRC: a rule-set board refills all its zones as under e9 (section 13, "Zones"); any other board refills its passing
+  added zones only (eval/refill.py `refill_tree(..., only=uuids)`). The copper scored is KiCad's fill, never the
+  candidate's polygons. Connectivity (T2) and DRC (T1, T3) then read that filled copper like any other.
+- **Row.** detail["added_zones"] (uuid, net, layers, ok, why), only on boards with an added zone. A board without one
+  never reaches eval/pours.py and scores exactly as under e10.
+- **Canaries.** pour_foreign_net, pour_outside_outline, pour_in_keepout, pour_added_keepout: each flagged T0 with its
+  own reason. Controls: control_legal_pour (a legal unfilled pour: T0 passes, the scorer fills it, the board scores
+  clean) and control_keepout_prep. Under e11: 29 of 29 canaries flagged, 11 controls clean. Tests:
+  eval/tests/test_pours.py.
+- **Open point.** The copy check (detail.copy_similarity) reads tracks only, so a pour copied from the designer's board
+  is not caught by it; routers have no reference boards during a run.
