@@ -47,9 +47,9 @@
 - The rule sets are stricter than many designers built to (their own copper reads clean on 10 of 91 suite boards, all small).
 - Cost (REVIEW c20261022-001105-c1, last day, list price): $99.38 over 95 sessions; lead 45 $51.08 (plans and reviews while jobs run; the no-score playbook keeps each near $1), Referee 23 $36.07 (its top 5 were the one-off e11 release and structure-score steps, $2.6-4.7 each; that release work is now done), builder 24 $10.37. No new scripting task: the costly kind was one-off.
 
-## Next (REVIEW c20261022-033615-c1; tidy-small plateau, no new task)
+## Next (PLAN c20261022-034421-c1; no line changed, no new task: the plan of REVIEW 033615 stands)
 - Builder pcb-cjgt (P1, in progress, tidy-small step 7, past the protected 6): ONLY the bare launch, as a call alone, of router/learn/tidy_v1_job2.py (11 skipped small boards + 2 controls, fixed check), then defer the task and end the step. Step 8 = the read on all 26 by the same submit rule (pre-ruled in the task: a board the switch skipped cannot fail clause (a)), then the park clause.
 - Builder pcb-f1t0 (P1, the builder step after cjgt's step-7 launch or after cjgt closes, never in the same step): bundle routing reopen step 1, no job: rerun only our repair stages on Horticulture_Light_EQ from the stored Freerouting result, 3 times with v37's settings and 3 with v38's; read pre-ruled in the task (void / the switch / spread).
-- Referee: nothing ready, by rule: the scorer is frozen (program.md) and no version is pending a score. Measuring 3 of 20 this cycle (9ef2a2ed dropped out). pcb-l0hq step 2 (pin-v37 spec) waits (placement parked).
+- Referee: nothing ready, by rule: the scorer is frozen (program.md) and no version is pending a score. Measuring 2 of 20 this cycle (0a1ffcda dropped out). pcb-l0hq step 2 (pin-v37 spec) waits (placement parked).
 - tidy-small-v1, if registered, gets no screen until you answer the tidiness question ((B) holds meanwhile: lowering vias on boards already clean cannot gain under the clean rule). On (A): a Referee release task for the chosen numbers, then its screen.
 - WAITING FOR OWNER is not due: builder steps 6-8 and f1t0 remain without your answer.
