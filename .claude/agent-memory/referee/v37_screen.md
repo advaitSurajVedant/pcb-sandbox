@@ -5,6 +5,10 @@ metadata:
   type: project
 ---
 pcb-9f4t (lead's P0). LAUNCHED 10-21 18:31 PDT: job e10-v37-r1-20261021-183151; expect the end near 20:25 (v34 took 6721 s).
+19:52: 33 of 56. CONFIRM PLANS READY (not launched): make_plan_rep.py -> plan_r2.json, plan_r3.json (dry-run clean). On GAIN:
+`make_plan_rep.py gate r2` then bare `tools/gpu-run e10-v37-r2 uv run python eval/jobs/aa_runs.py runs/referee/pcb-9f4t/plan_r2.json`.
+Lesson: r1's make_plan.py gate fails now (builder edited router/ after cf3c429b), but aa_runs pins router/ to the plan's
+commit byte for byte, so a repeat run's gate checks "same router commit as r1", and lists later edits as info only.
 19:42: 30 of 56; builder ldt0-step8 (19:41) on CPUs 0-7,16-23, disjoint, load 8.6. 19:35: 29 of 56 rows (large boards left; lead now says end near 20:40). 19:23: 28 of 56 rows. 19:02: 11 of 56 rows (end still near 20:25). 18:52: 3 of 56 rows; builder's ldt0-step6 job (18:51) pins CPUs 0-7,16-23, ours 8-15,24-31 (disjoint). Check a builder
 job's pinning whenever load rises during a scored run; name it beside the table if a board hits the cap.
 Files: runs/referee/pcb-9f4t/{make_plan.py, plan.json, specs/, screen_v37.json, test_screen.py, selftest/}.
