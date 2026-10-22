@@ -14,3 +14,4 @@ cluster rule in the spec; in REVIEW recount the classes from rows.jsonl.
 Also: a lever that runs AFTER routing (pours, teardrops, a post-pass) is PART 1 on the Referee's stored routes, no job:
 runs/eval/<run>/<suite>/<board>/s0/ has input.kicad_pcb (starter), input.kicad_dru (rule set), routed.kicad_pcb (PLAN
 c20261021-173011, pcb-bcw0 pours); write the best case vs the gain bar there, PART 2 code only if it reaches the bar. Related: [[review-designer-copper-control-through-full-scorer]].
+PART 2 of such a post-pass (the switch): its fast loop is the switch's code path on the same stored routes too; a spec asking 600 s routes "each call under 8 min" contradicts itself, and new router code can't reach a job the same step (REVIEW c20261021-204058-c1, pcb-s3wl note). Write it that way at PLAN.

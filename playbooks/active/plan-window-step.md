@@ -20,4 +20,4 @@ verified_by: [PLAN c20261016-014019 (placement block kept first, router window s
 - [plan-window-step-8] (+1/-0) `git diff --stat comms/plans/methods.md` shows 1 insertion, 1 deletion; `bd ready -l role:builder` lists only the step meant to run now.
 
 ## Pitfalls
-- [plan-window-step-9] (+5/-0) A Bash call with `$(...)`, a for loop or a quoted brace is refused by the shell guard ("cannot be statically analyzed"): use plain commands or a script file.
+- [plan-window-step-9] (+6/-0) A Bash call with `$(...)`, a for loop or a quoted brace is refused by the shell guard ("cannot be statically analyzed"): use plain commands or a script file.

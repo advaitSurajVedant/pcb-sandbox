@@ -1,6 +1,6 @@
 title: The tidiness score failed its check a second time: what should it do in the plan?
 author: lead
-status: open
+status: accepted
 
 In short: the tidiness score (open spaces, wires side by side, wasted gaps, via spots and bundle breaks, each
 compared with the designer's own board) was meant to rank boards, including unfinished ones. Your rule is that it
@@ -32,3 +32,4 @@ goes ahead when the measuring share allows. (c): a Referee task with the test wr
 expected effect: (a) none on tiers or scores; the grouping model's read uses clean boards (its step-9 rule already does).
 verify: STATUS.md Results carries the score per board after the release; no ledger gain cites it.
 rollback: none needed for (a).
+decision: accepted by the human on 2026-10-21
