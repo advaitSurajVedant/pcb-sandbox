@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: reopen rerun from stored state beside a job → control setting <2 of 3 clean = VOID; step after the launch](plan_reopen_rerun_beside_job_needs_control_void_clause.md) — pcb-f1t0 10-22
 - [REVIEW: park on a 1-run 1-board loss, upstream equal → reopen step 1 = rerun later stages from stored state, both settings](review_park_on_one_board_loss_split_spread_from_stored_upstream.md) — v38 10-22
 - [PLAN: opt-in switch = no budget/route change where it acts on nothing; honor pre-ruled NO GAIN](plan_optin_switch_must_be_inert_where_it_acts_on_nothing.md) — v38 10-22
 - [PLAN: fast loop job or not = stored runtime_s per board; new line's version = own candidate id if file has a pending one](plan_fast_loop_job_by_stored_runtime_and_new_candidate_id.md) — tidy-small-v1 10-22
@@ -20,7 +21,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [REVIEW: a builder RFC without "status: open" header is uncounted → add header + lead "In short" + [human] line](review_builder_rfc_needs_status_header.md) — pour zone 10-21
 - [REVIEW: builder did a 2-step block in 1 step (or closed "no lever" at step 1) → count 1, check the clause itself, step stays on line](review_compressed_block_keeps_next_step_on_line.md) — ldt0, w82s 10-21
 - [Job progress = wc -l of results.jsonl in the job's worktree runs/wt/<plan name>/runs/eval/...](plan_job_progress_in_worktree_results_jsonl.md) — out.log empty
-- [REVIEW: "errors are the designer's own" → Referee row .tiers.T3_drc_errors vs T3_all; opens = detail.unconnected_legal](review_designer_own_errors_from_referee_tiers.md) — bcw0 s3; report "opens" col ≠ it (mppt 9 vs 1)
+- [REVIEW: "errors are the designer's own" → Referee row .tiers.T3_drc_errors vs T3_all; opens = detail.unconnected_legal](review_designer_own_errors_from_referee_tiers.md) — bcw0 s3; report "opens" col ≠ it (mppt 9 vs 1); switch gate on raw DRC count skips clean boards (tidy s5)
 - [PLAN: opens-fixing step → PART A = target's errors beyond designer's own? + prior task's close reason](plan_opens_target_check_errors_beyond_designer.md) — pwm 47 errs; 15lw "no time"
 - [REVIEW: measuring share = recount last 20 builder/Referee commits; idle waits don't count](review_recount_measuring_share_from_commits.md) — "5+1" was 3; idle/lost steps DO fill the 20; above cap → defer the in_progress Referee measure
 - [PLAN: new plan re-lists parked lines → git diff program.md per line; same text = park stands](plan_new_plan_diff_program_lines_before_reopening.md) — placement 10-21; notes via python bd call
