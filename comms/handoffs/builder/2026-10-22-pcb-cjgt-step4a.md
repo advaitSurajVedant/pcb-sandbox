@@ -1,0 +1,5 @@
+# Handoff: pcb-cjgt (tidy-small-v1), step 4a — still in progress
+Done: opt-in `--via-price-second N` (off by default) in router/fr_keepout/__main__.py (`_via2`): after v37's pipeline, on boards <=120 pads whose own DRC score is (0,0,0) and with >=150 s left, a second full pass with Freerouting via cost N in <out dir>/via2/; kept only if (0,0,0) and fewer vias; else one "skipped" line in stderr. tests/test_via2.py passes. Smoke (informational): rotorcontrol_nanomount 2 -> 0 vias, clean, kept second (7 s).
+Not done: PART 2 loop. gpu-run refuses uncommitted code, so it could not start this step.
+Next step: run bare `tools/gpu-run tidy-v1-on python3 router/learn/tidy_v1_job.py` (30 boards in boards.txt + Horticulture + AVR-ZIF-Programmer controls, 560 s, N=1000, output runs/builder/tidy-small-v1/step4/on). Then poll, score with scripts/tidy_small_score.py, grep "via-price-second:" in run.log files, apply the SUBMIT RULE, write step4/table.md and the two svg renders; register tidy-small-v1 only if all four clauses hold.
+Note: boards.txt holds 30 names (some >120 pads, e.g. ThinkerShield, NRC2016: they should log "skipped").
