@@ -17,3 +17,6 @@ Same trap, other input (REVIEW c20261021-182505-c1): pcb-ldt0's step 5 said "fee
 --fr-bundle-first", but those switches build groups only from predict_groups on the input board (bundles.py docstring;
 nothing reads data/grouping/pred/). Before speccing "feed X to switch Y", rg where Y gets its input; a missing source =
 a code step before the job's launch step.
+3rd case (REVIEW c20261021-193102-c1): I specced ldt0 step 8 as "build the --group-source switch AND launch its job" in
+one step; gpu-run refused (exit 65: runs code committed at the step's start), so the launch took a whole extra protected
+step (8 of 8). Any new router/ code a job needs = its own step; the launch is the NEXT step (a bare call, then defer).
