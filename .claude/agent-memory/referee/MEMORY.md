@@ -2,7 +2,7 @@
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending. One short line an entry: status, NEXT, the one lesson; detail goes in the topic file.
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
 - [v37 screen](v37_screen.md) — pcb-9f4t CLOSED 10-22: v37 line_gain YES (43 vs 42, +Horticulture); gain_e10.py = e10 confirm tool; champion written (pcb-l0hq step 1)
-- [e11 record + v38 screen](e11_record_v38_prep.md) — v38 e11 screen LAUNCHED 10-22 00:54, screen_e11.py frozen before launch; NEXT verify shas + run it; pcb-l0hq step 2 waits for lead
+- [e11 record + v38 screen](e11_record_v38_prep.md) — pcb-zbd6 CLOSED 10-22: v38 NO GAIN (Horticulture lost), line_gain no; verdict fields added by a script after the frozen tool
 - [structure score steps 1-4](structure_score_step1.md) — e11 is live (88a24b80, 10-21); a PROTOCOL.md edit = its blob in E11_FILES
 - [e10 release](e10_release.md) — pcb-u6kj CLOSED 10-21: bars dev-v2 v34 42/56 (.983057), place-v2 js-v5 19/35 (.94898); dev keeps no DRC JSON (pcb-9v24); eval/PROTOCOL.md is guard-pinned: edit only inside a release
 - [bd notes append](bd_notes_append.md) — `bd update --notes` REPLACES the lead's notes; always --append-notes
