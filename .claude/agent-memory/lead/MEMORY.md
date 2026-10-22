@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: exploring line's last 2 protected steps, no gain → ceiling test with designer labels, pre-ruled park](review_exploring_line_end_spend_on_ceiling_test.md) — ldt0 s8 10-21; 2nd check NO → new RFC, defer measure
+- [PLAN: e9-clean boards lost under a 2-change release + deterministic early finish → 2x2 inputs x budgets first](plan_release_two_changes_lost_clean_2x2.md) — pcb-qehh 10-21
 - [REVIEW: builder job self-score "0 clean" with 0 opens/errors → check detail.integrity (missing routed .kicad_dru)](review_builder_job_self_score_missing_rule_file.md) — ldt0 s6 10-21
 - [REVIEW: a print-only builder check gates the next step → rerun it with /usr/bin/python3 (pcbnew); gpu-run = main repo](review_print_only_check_rerun_with_system_python.md) — ldt0 s5 10-21
 - [PLAN: exploring block before a window step → close the done active task, exploring in_progress, window task open, no dep](plan_exploring_block_inprogress_window_open_no_dep.md) — ldt0/b68j 10-21
