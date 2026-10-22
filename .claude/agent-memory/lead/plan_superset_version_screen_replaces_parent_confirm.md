@@ -14,5 +14,9 @@ defer parent`. Child word: carriers = both levers' target boards; a loss excused
 A "retry in the time left" lever also lets unclean boards run to their whole budget: add a submit-rule runtime guard
 (call over budget + 30 s fails; the suite caps a board at 600 s and a capped board is lost).
 
+Shortcut (PLAN c20261022-073724-c1): when the parent's job has ENDED and BOTH parent words launch the child's screen,
+launch the child first (dep removed, child in_progress P0) and put the parent's word one step later (open P1, no dep):
+the CPUs don't idle a step for a read that changes nothing about the launch. Check at REVIEW that it worked.
+
 **How to apply:** check `bd ready -l role:referee` is empty after creating (the deps hold it). Related:
 [[plan-conditional-screen-task-for-maybe-registered-version]], [[plan-flipper-boards-early-finish-retry-lever]].
