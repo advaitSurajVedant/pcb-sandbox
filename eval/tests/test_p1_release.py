@@ -161,7 +161,10 @@ E10_FILES = {
 # zones judged by the pour rule), refill.py (only=), metrics.py (detail.added_zones, the added zones' refill),
 # run_suite.py (the row keeps detail.added_zones), the canaries (4 pour canaries, 2 controls) and test_w1_cases.py (the
 # reader-key pin) replace their bytes. A board without an added zone scores as before.
+# The request (pcb-mxj1): eval/PROTOCOL.md gains sections 14 (e10), 15 (structure) and 16 (pours). It is one of DOCS
+# (exempt above); its pin here is what e10_tree_rule.only_e11_stage reads, and the test below checks its bytes.
 E11_FILES = {
+    "eval/PROTOCOL.md": "c85c1631722e99d8af9544823127828c7631ce68",
     "eval/canaries/expected.json": "84cda1d22463121a6685a9b521a68c5d7e495e3e",
     "eval/canaries/make.py": "b7bec790722ddfeaccb83a7c5bdd2a1231b7fa31",
     "eval/integrity.py": "06a5845a9d4b047657098a9407e3ff24ec569e21",
@@ -292,7 +295,8 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     assert not [p for p in E10_FILES if want.get(p) == E10_FILES[p]]
     want |= E10_FILES
     # e11: the structure code, its two record files and its test are new; metrics.py and run_suite.py replace e10's
-    assert not [p for p in E11_FILES if p in EXEMPT]
+    assert [p for p in E11_FILES if p in EXEMPT] == ["eval/PROTOCOL.md"]  # the one doc, pinned for the stage guard
+    assert _blob_id((ROOT / "eval/PROTOCOL.md").read_bytes()) == E11_FILES["eval/PROTOCOL.md"]
     assert sorted(p for p in E11_FILES if p not in want) == [
         "eval/pours.py", "eval/structure.py", "eval/structure_records/dev-v2-rs2.json",
         "eval/structure_records/place-v2-rs2.json", "eval/tests/test_pours.py", "eval/tests/test_structure.py"]

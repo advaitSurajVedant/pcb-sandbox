@@ -36,5 +36,8 @@ shapely); refill_tree(only=) for boards without a rule set; 4 pour canaries + 2 
 same (s4/rescore_e11_base.py); full eval+scoreboard tests green, pinned via runs/referee/h2-record/pin.py (424 s).
 Lessons: any eval/ edit under the stage = new blob pins in test_p1_release E11_FILES (+ its new-file list); a
 canary needs a free F.Cu spot (B.Cu is under ecc83-pp's GND zone); jq/sed with > is refused: edit JSON by script.
-NEXT: v37 r1 re-score (drop the structure cross-check in s4/rescore_e11_v37.py); then the bump RFC (PROTOCOL 14 e10,
-15 structure + pours); ask the owner to bump only after the v37 confirm runs end.
+10-21 c212905 pcb-mxj1 CLOSED: bump request comms/rfc/2026-10-21-e11-release.md OPEN (bump after v37 r3, ~01:00 10-22);
+PROTOCOL 14 (e10) / 15 (structure) / 16 (pours) written. PROTOCOL.md is in DOCS (EXEMPT) but must sit in E11_FILES
+for only_e11_stage: test asserts the one exempt doc there + its bytes. Hidden test scores via run_suite.run_one ->
+metrics.tiers, so the pour rule reaches it too (say so in any release text). v37 re-score under e11 = pcb-zbd6 (only on
+line_gain YES). NEXT after r3 ends: one line on the request; after the bump: RELEASES e11 line, e11 guard, bar re-score.
