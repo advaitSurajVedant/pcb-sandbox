@@ -56,7 +56,10 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
         _via2(info, inp, out, t0, budget_s - pour.RESERVE_S, seed)
         return _pour(info, inp, out, t0, budget_s)
     info = _route_main(inp, out, budget_s, seed, t0)
+    dur1 = time.monotonic() - t0
     _via2(info, inp, out, t0, budget_s, seed)
+    if RETRY_LEFT:  # pcb-n5fn (v40): whole-route retries in the time left while attempt 1 ends with opens/shorts
+        _retry(info, inp, out, t0, budget_s, seed, dur1)
     if POUR_AFTER:  # pcb-axzf (v39): v37's pipeline with its full budget, the pour only in the time left
         left = budget_s - (time.monotonic() - t0)
         if left < pour.MIN_S + 10.0:
@@ -65,6 +68,69 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
             return info
         return _pour(info, inp, out, t0, budget_s)
     return info
+
+
+RETRY_LEFT = False  # pcb-n5fn (v40): `--retry-left` = rerun the whole route in the time left while it ends with opens
+RETRY_FACTOR = 1.5
+RETRY_SLACK_S = 20.0
+
+
+def _better(a, b) -> bool:
+    """Score a = (shorts, opens, errors) is lexicographically better than b."""
+    return tuple(a) < tuple(b)
+
+
+def _retry(info: dict, inp, out, t0: float, budget_s: float, seed: int, dur1: float) -> None:
+    """Attempt 1 is in `out`. While its score has shorts or opens and the time left is at least RETRY_FACTOR x the
+    attempt's duration + RETRY_SLACK_S (and leaves the pour its minimum + reserve when --power-pour-after is on),
+    route again from scratch into a temp folder; keep that result only if its score is strictly better."""
+    log: list = []
+    info["retry"] = log
+    out = Path(out)
+    try:
+        if not out.exists():
+            return
+        work = out.resolve().parent / "fr-work"
+        best = reroute._score(out, work / "input.kicad_pcb", work)
+        k = 0
+        dur = dur1
+        reserve = (pour.MIN_S + 10.0 + pour.RESERVE_S) if POUR_AFTER else 5.0
+        while best[0] > 0 or best[1] > 0:
+            left = budget_s - (time.monotonic() - t0) - reserve
+            need = RETRY_FACTOR * dur + RETRY_SLACK_S
+            if left < need:
+                log.append({"k": k + 1, "skipped": "time", "left_s": round(left, 1), "need_s": round(need, 1)})
+                break
+            k += 1
+            t1 = time.monotonic()
+            d = out.resolve().parent / f"retry{k}"
+            if d.exists():
+                shutil.rmtree(d)
+            d.mkdir(parents=True)
+            o2 = d / out.name
+            rec: dict = {"k": k}
+            try:
+                _route_main(inp, o2, left, seed, t1)
+            except SystemExit:
+                rec["note"] = "no session"
+            rec["kept"] = False
+            if o2.exists():
+                sc = reroute._score(o2, d / "fr-work" / "input.kicad_pcb", d / "fr-work")
+                rec["score"] = list(sc)
+                if _better(sc, best):
+                    out.write_text(o2.read_text())
+                    best = sc
+                    rec["kept"] = True
+            dur = time.monotonic() - t1
+            rec["s"] = round(dur, 1)
+            log.append(rec)
+            print("retry %d: score %s, %.0f s, kept %s" % (k, rec.get("score"), dur, "yes" if rec["kept"] else "no"),
+                  file=sys.stderr, flush=True)
+            shutil.rmtree(d, ignore_errors=True)
+        info["retry_final"] = list(best)
+    except Exception as e:  # optional pass: never lose the routed board to it
+        log.append({"error": f"{type(e).__name__}: {str(e)[:150]}"})
+    info["total_s"] = round(time.monotonic() - t0, 2)
 
 
 POUR_AFTER = False  # pcb-axzf (v39): `--power-pour-after` = v37's full pipeline, then the pour in the time left
@@ -453,6 +519,9 @@ if __name__ == "__main__":
     if "--widest-first" in a:  # pcb-qehh (v39)
         a.remove("--widest-first")
         widthfirst.ENABLED = True
+    if "--retry-left" in a:  # pcb-n5fn (v40)
+        a.remove("--retry-left")
+        globals()["RETRY_LEFT"] = True
     if "--power-pour-after" in a:  # pcb-axzf (v39)
         a.remove("--power-pour-after")
         globals()["POUR_AFTER"] = True

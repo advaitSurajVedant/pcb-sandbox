@@ -1,6 +1,6 @@
 ---
 name: pin37-move
-description: pcb-l0hq step 2b LAUNCHED 10-22 04:47 (job e11-js5-pin37-r1-20261022-044720), task deferred; NEXT step 3 bar report vs pin34 r1 once the job ends
+description: pcb-l0hq step 2b job e11-js5-pin37-r1-20261022-044720 ENDED exit 0 (10-22 ~05:40); l0hq in_progress again; NEXT step 3 bar report vs pin34 r1
 metadata:
   type: project
 ---
