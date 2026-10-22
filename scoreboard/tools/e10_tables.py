@@ -54,9 +54,25 @@ def check_identity(kind: str, meta: dict, suite: str, tree: str | None) -> tuple
     v = e10_tree_rule.read(ROOT, tree)
     if v.get("content") != RELEASE or v.get("n_missing") or v.get("n_extra") or v.get("n_wrong"):
         probs.append(f"tree {tree} does not hold e10's content")
-    if not e10_tree_rule.read(ROOT, None).get("ok") and not e10_tree_rule.only_e11_stage(ROOT):  # e11 staged
+    if not e10_tree_rule.read(ROOT, None).get("ok") and not e10_tree_rule.only_e11_stage(ROOT) \
+            and not _e11_live():
         probs.append("main tree's working files fail the e10 guard (no e10 record line?)")
     return tree, probs
+
+
+def _e11_live() -> bool:
+    """Amendment of 2026-10-22 00:25 (pcb-zbd6 step 1 prep; written while v37's e10 r3 ran, before any r3 row was
+    read). The owner's bump to e11 (88a24b80) and its record line make the main tree e11's, so the clause above (main
+    tree = e10's content + e10's record line) can no longer hold. It is met as well when the main tree passes e11's own
+    guard (scoreboard/tools/e11_tree_rule.py, content pinned by sha256) AND eval/RELEASES there still holds e10's
+    record line. e11 changes no tier (stored e10 rows re-scored under e11: 91 of 91 identical, pcb-nc4l) and no table
+    code; each run's own tree must still hold e10's content (the check above), so this never makes an e11 run an e10
+    one."""
+    import e10_tree_rule
+    import e11_tree_rule
+
+    return bool(e11_tree_rule.read(ROOT, None).get("ok")) and \
+        bool(e10_tree_rule.read(ROOT, None).get("releases_has_e10_line"))
 
 
 def t0_t1(rows: list[dict]) -> dict:
