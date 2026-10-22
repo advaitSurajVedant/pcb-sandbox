@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-22-builder-axzf-v39-fast",
+ "role": "builder",
+ "task": "pcb-axzf",
+ "hypothesis": "Running v37's whole pipeline with the full budget and the power pour only in the time left keeps the mppt-2420-hc gain and leaves boards where the pour keeps nothing as v37 leaves them",
+ "commit": "working tree on 2d563252 (router/fr_keepout/__main__.py --power-pour-after, tests/test_pour.py, scripts/v39_fast.py, v39_rescore.py)",
+ "config": {"budget_s": 530, "switch": "--power-pour-after (v39)", "cpus": "0-7,16-23"},
+ "dataset": "dev-v2 boards mppt-2420-hc (large), Horticulture_Light_EQ (large), one run each",
+ "seeds": [0],
+ "budget": {"wall_s": 1200, "gpu_h": 0},
+ "used": {"wall_s": 585, "gpu_h": 0},
+ "outputs": ["runs/builder/fr-keepout-v39/"],
+ "informational_metrics": {"mppt-2420-hc": "clean, +3V3 pour kept, 267.7 s", "Horticulture": "pour kept nothing; 1 open, 1 error, 315.5 s (v37 spread)", "candidate": "fr-keepout-v39"},
+ "status": "done"
+}
