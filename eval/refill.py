@@ -60,13 +60,17 @@ def _set_filled(zone) -> None:
         f.insert(1, "yes")
 
 
-def refill_tree(tree, rules_from, workdir) -> dict:
+def refill_tree(tree, rules_from, workdir, only=None) -> dict:
     """In place: replace the fills of every fillable zone of `tree` by KiCad's fill under rules_from's project
-    files (a board path or its stem: rules_from.with_suffix(.kicad_pro/.kicad_dru)). Returns a record."""
+    files (a board path or its stem: rules_from.with_suffix(.kicad_pro/.kicad_dru)). Returns a record.
+    e11 (the pour rule, eval/pours.py): `only` = a set of zone uuids; KiCad fills every zone as always, but only
+    those zones get KiCad's fill (a board without a rule set: its added zones only; the designer's keep theirs)."""
     zones = fillable(tree)
     if not zones:
         return {"zones": 0, "refilled": 0, "pcbnew": None, "runtime_s": 0.0}
     mine = _by_uuid(zones)
+    if only is not None and not set(only) <= set(mine):
+        raise RefillError(f"zone refill: zones {sorted(set(only) - set(mine))[:3]} are not fillable zones")
     wd = Path(workdir).resolve()
     src, out = wd / "refill-in.kicad_pcb", wd / "refill-out.kicad_pcb"
     src.write_text(sexpr.dump(tree) + "\n")
@@ -90,6 +94,8 @@ def refill_tree(tree, rules_from, workdir) -> dict:
     if set(theirs) != set(mine) or rec.get("zones") != len(mine):
         raise RefillError(f"zone refill: {len(mine)} zones in, {len(theirs)} out ({rec.get('zones')} filled)")
     refilled = 0
+    if only is not None:
+        mine = {u: z for u, z in mine.items() if u in only}
     for u, z in mine.items():
         fills = [c for c in theirs[u] if sexpr.head(c) in geom.FILL_KINDS]
         z[:] = [c for c in z if sexpr.head(c) not in geom.FILL_KINDS] + fills

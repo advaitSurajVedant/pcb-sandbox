@@ -31,5 +31,10 @@ Self-check 252/273 e9, 84/91 e10 (the 7 = deleted-copper boards). Whole step too
 NO rs3 suite, OVERLAY/CARRY_EXTS untouched. Rescore 91/91 stored e10 rows identical (s3/rescore_e11.py); report
 scoreboard/reports/e11-stage-structure.md. Staging e11 makes the main tree FAIL the e10 guard: stored-row readers and
 the v37 confirm gate need e10_tree_rule.only_e11_stage (narrow; a PROTOCOL.md edit needs its blob added to the pins).
-NEXT: the RFC for the bump (PROTOCOL sections 14 e10 + 15 structure; s3/protocol_draft.md's rs3 lines are stale);
-ask the owner to bump only after the v37 confirm runs end.
+10-21 c205737 PART 4: pour rule staged in e11 = eval/pours.py check() via integrity.compare (pcbnew geometry +
+shapely); refill_tree(only=) for boards without a rule set; 4 pour canaries + 2 controls (29/29, 11 clean); 91/91 rows
+same (s4/rescore_e11_base.py); full eval+scoreboard tests green, pinned via runs/referee/h2-record/pin.py (424 s).
+Lessons: any eval/ edit under the stage = new blob pins in test_p1_release E11_FILES (+ its new-file list); a
+canary needs a free F.Cu spot (B.Cu is under ecc83-pp's GND zone); jq/sed with > is refused: edit JSON by script.
+NEXT: v37 r1 re-score (drop the structure cross-check in s4/rescore_e11_v37.py); then the bump RFC (PROTOCOL 14 e10,
+15 structure + pours); ask the owner to bump only after the v37 confirm runs end.

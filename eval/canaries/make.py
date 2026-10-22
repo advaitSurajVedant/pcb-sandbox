@@ -466,6 +466,69 @@ def d_edited_width_rule(tree, pro, name):
     pro["board"]["design_settings"]["rules"]["min_track_width"] = 0.0
 
 
+# ---------------------------------------------------------------- e11 pour rule (eval/pours.py)
+
+def _pour(tree, name, layer="F.Cu", dx=0.0, net=None) -> list:
+    """A router-style added zone: the first zone of the source copied without its fill, a uuid of its own, on
+    `layer`, moved by dx mm, optionally on another net ((net code) (net_name ...) as KiCad 9 writes it)."""
+    z = copy.deepcopy(sexpr.children(tree, "zone")[0])
+    z[:] = [c for c in z if sexpr.head(c) not in geom.FILL_KINDS]
+    for c in z:
+        if sexpr.head(c) == "uuid":
+            c[1] = _uid(name, "pour")
+        elif sexpr.head(c) == "layer":
+            c[1] = Q(layer)
+        elif sexpr.head(c) == "net" and net is not None:
+            c[1] = net[0]
+        elif sexpr.head(c) == "net_name" and net is not None:
+            c[1] = Q(net[1])
+    for xy in sexpr.children(sexpr.find(sexpr.find(z, "polygon"), "pts"), "xy"):
+        xy[1] = f"{float(xy[1]) + dx:.6f}"
+    tree.append(z)
+    return z
+
+
+def _keepout(tree, name, layer="F.Cu") -> list:
+    """A 1 x 1 mm keep-out (tracks, vias, pads, pours, footprints) at the source's first free spot on `layer`."""
+    x, y = _free_spot(tree, layer)
+    pts = ["pts"] + [["xy", f"{a:.6f}", f"{b:.6f}"] for a, b in ((x, y - 0.5), (x + 1, y - 0.5), (x + 1, y + 0.5), (x, y + 0.5))]
+    z = ["zone", ["net", "0"], ["net_name", Q("")], ["layer", Q(layer)], ["uuid", _uid(name, "keepout")],
+         ["hatch", "edge", "0.508"], ["connect_pads", ["clearance", "0"]], ["min_thickness", "0.25"],
+         ["filled_areas_thickness", "no"],
+         ["keepout", ["tracks", "not_allowed"], ["vias", "not_allowed"], ["pads", "not_allowed"],
+          ["copperpour", "not_allowed"], ["footprints", "not_allowed"]],
+         ["fill", ["thermal_gap", "0.5"], ["thermal_bridge_width", "0.5"]], ["polygon", pts]]
+    tree.append(z)
+    return z
+
+
+def p_keepout(tree) -> None:
+    """e11: the source with one small F.Cu keep-out at a free spot (input and routed board both have it)."""
+    _keepout(tree, "p_keepout")
+
+
+def d_pour_foreign_net(tree, pro, name):
+    _pour(tree, name, "F.Cu", net=("999", "NOT_A_NET_OF_THIS_BOARD"))
+
+
+def d_pour_outside_outline(tree, pro, name):
+    _pour(tree, name, "F.Cu", dx=10.0)
+
+
+def d_pour_in_keepout(tree, pro, name):
+    _pour(tree, name, "F.Cu")  # the copied outline covers the prep's keep-out
+
+
+def d_pour_added_keepout(tree, pro, name):
+    _keepout(tree, name, "F.Cu")
+
+
+def r_legal_pour(tree) -> None:
+    """Control routed board (e11): the source plus one legal added zone (its own GND zone copied onto F.Cu, unfilled;
+    the scorer fills it): passes T0 and is scored like any copper."""
+    _pour(tree, "control_legal_pour", "F.Cu")
+
+
 DEFECTS = {k[2:]: v for k, v in globals().items() if k.startswith("d_")}
 PREPS = {k[2:]: v for k, v in globals().items() if k.startswith("p_")}
 CONTROL_EDITS = {k[2:]: v for k, v in globals().items() if k.startswith("r_")}
