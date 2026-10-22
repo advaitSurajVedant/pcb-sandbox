@@ -20,7 +20,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Job progress = wc -l of results.jsonl in the job's worktree runs/wt/<plan name>/runs/eval/...](plan_job_progress_in_worktree_results_jsonl.md) — out.log empty
 - [REVIEW: "errors are the designer's own" → Referee row .tiers.T3_drc_errors vs T3_all; opens = detail.unconnected_legal](review_designer_own_errors_from_referee_tiers.md) — bcw0 s3; report "opens" col ≠ it (mppt 9 vs 1)
 - [PLAN: opens-fixing step → PART A = target's errors beyond designer's own? + prior task's close reason](plan_opens_target_check_errors_beyond_designer.md) — pwm 47 errs; 15lw "no time"
-- [REVIEW: measuring share = recount last 20 builder/Referee commits; idle waits don't count](review_recount_measuring_share_from_commits.md) — "5+1" was 3; above cap → defer the in_progress Referee measure
+- [REVIEW: measuring share = recount last 20 builder/Referee commits; idle waits don't count](review_recount_measuring_share_from_commits.md) — "5+1" was 3; idle/lost steps DO fill the 20; above cap → defer the in_progress Referee measure
 - [PLAN: new plan re-lists parked lines → git diff program.md per line; same text = park stands](plan_new_plan_diff_program_lines_before_reopening.md) — placement 10-21; notes via python bd call
 - [PLAN: deferred job ENDED + mechanical park clause → read it at PLAN (out.log + rg switch line), park, next line steps](plan_job_ended_read_park_clause_at_plan.md) — fr-time600 step 8; fr-v250 (banner rg; last line → WAITING)
 - [REVIEW: new router/ code (or env-var lever) can't reach a gpu-run job that step → code step, THEN launch step](review_env_only_lever_needs_router_option_before_job.md) — fr-v250; ldt0 s8 lost a step; rg the switch's input
@@ -51,7 +51,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [PLAN: gpu-run = ONE job per role (exit 75); fast loop = ON r1 only, OFF = Referee's stored run](plan_two_route_fast_loop_as_two_concurrent_jobs.md) — 2-job lesson was wrong; ≤8-min calls = no job
 - [PLAN: driver job-wait idled in_progress builder beads (FIXED 10-16 by human); base a fix on the likely best](plan_driver_wait_idles_inprogress_builder_and_base_on_pending_verdict.md) — B over; applied-change commit can undefer
 - [REVIEW: count a credited stage's attempts in stored rows; an 'inert' close = rg ON logs for the switch's line](review_check_credited_stage_ran_and_bg_loop_mtime.md) — e8ir `--extra=` dropped; v30 rip-up 0 of 224
-- [PLAN: pre-create a maybe-registered version's screen task; rule its confirm before the word](plan_conditional_screen_task_for_maybe_registered_version.md) — deps on build + live job
+- [PLAN: pre-create a maybe-registered version's screen task; rule its confirm before the word](plan_conditional_screen_task_for_maybe_registered_version.md) — deps on build + live job; tidy1 pcb-odoc: full-clean band carries no gain, pre-rule it
 - [REVIEW: confirm yes -> re-point the next window task's OFF side to all 3 runs + flipper rule](review_confirm_yes_repoint_next_window_task_off_side.md) — +1 step for a dead-run block
 - [PLAN: stay under ~40 turns; raw-row questions go into the next bead's PART 1](plan_turn_budget_raw_rows_go_to_beads.md) — playbook plan-window-step; no $(...) in Bash
 - [REVIEW: a merge version's screen behind a parent's confirm — rule the bar before any row](review_rule_merge_version_bar_before_rows.md) — best at word time; bead notes
