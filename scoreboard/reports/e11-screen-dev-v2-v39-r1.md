@@ -2,6 +2,8 @@
 
 **Screen word: NO GAIN** (failed: no_lost)
 
+line_gain: verdict no; rule: screen word (scoreboard/tools/screen_e11.py RULES, sha 72bcd9fc, pre-ruled at REVIEW c20261022-002729-c1): GAIN needs none of v37's 43 boards clean in every bar run lost; Horticulture_Light_EQ (large) is lost in v39's only run (3 opens, T2 .9974), so NO GAIN although mppt-2420 (large) is newly clean with 1 kept pour (clean 44 vs 43). The 'GAIN except the flipper' reading excused Horticulture only pending confirm runs; those were dropped by the lead (PLAN c20261022-104849-c1) after v40, which replaced them, lost Horticulture in 3 of 3 runs, and program.md excuses no lost board (REVIEW c20261022-102712-c1); vs fr-keepout@v37 (e10, runs 1-3).
+
 Clean: 44 of 56 (small/medium/large 25/11/8) vs the bar's 43 clean in every run (25/10/8; per run 44/44/44). Mean T2 0.9830 vs 0.9822 (drop -0.000835, limit 0.005). Counted errors 1 vs 0/0/1.
 
 Key boards clean: pcbench__mppt-2420-hc_mppt-2420-hc; not clean: none. Gained (clean in no bar run, clean here): pcbench__mppt-2420-hc_mppt-2420-hc. Flippers (count neither way): pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc, pcbench__wavegen_waveform-generator; clean here: pcbench__wavegen_waveform-generator.
@@ -87,3 +89,5 @@ Rules: scoreboard/tools/screen_e11.py docstring; inputs and row sha256: the .jso
 - pour log pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4: {"pour": {"before": 1, "kept": [], "tried": 2, "nets": ["/White_1.5A_Set/Analog_Control"], "after": 1}, "total_s": 210.4}
 
 **Next, by the lead's plan:** v39's confirm runs r2/r3 are not launched: the lead's plan (PLAN c20261022-073724-c1) replaces them with v40's screen and confirm (pcb-16b5, job e11-v40-r1-20261022-075056); v39's confirm runs only if v40's word is NO GAIN by a kept retry (PLAN c20261022-051641-c1). No line_gain for v39 yet; not in evaluated.txt.
+
+**Closed by the lead:** pcb-50m7 closed by the lead 2026-10-22 17:50Z: 'Not needed: v39 repeat runs dropped; v40 screen stood for them and bundle routing (fr-keepout) parked at REVIEW c20261022-102712-c1. Lead PLAN c20261022-104849-c1.' v39 has 1 run only; its line_gain is recorded on that run and the screen word.

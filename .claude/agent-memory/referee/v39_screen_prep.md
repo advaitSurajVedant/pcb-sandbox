@@ -1,17 +1,16 @@
 ---
 name: v39-screen-prep
-description: pcb-50m7 WORD DONE 10-22 08:14: "GAIN except the flipper" (mppt gained, Horticulture excused); no r2/r3 (v40 replaces them); task DEFERRED; reopens only if v40 is NO GAIN by a kept retry
+description: fr-keepout@v39 CLOSED 10-22 (cycle 144738): line_gain no on its 1 screen run (Horticulture lost), evaluated.txt line written after the lead closed pcb-50m7 "Not needed"; close_v39.py
 metadata:
   type: project
 ---
-Cycle 20261022-075719-c1: frozen 7 OK; screen_e11.py tool word NO GAIN (failed no_lost only), clean 44 vs bar 43
-every run; gained mppt-2420-hc (kept +3V3 pour), lost Horticulture (pour kept [], 0 added zones -> excused);
-word_v39.py reading "GAIN except the flipper". The lead's override (no confirm runs, v40's screen replaces them) is
-recorded by runs/referee/pcb-50m7/next_by_lead.py as key next_by_lead in the report .json/.md. v39 NOT in
-evaluated.txt, no line_gain yet.
+Cycle 20261022-075719-c1: screen_e11.py tool word NO GAIN (failed no_lost), clean 44 vs bar 43; gained
+mppt-2420-hc, lost Horticulture; informal reading "GAIN except the flipper". Lead dropped r2/r3 (v40 replaced them),
+recorded as next_by_lead. Cycle 20261022-144738-c1: lead had closed pcb-50m7 "Not needed"; I added line_gain no +
+closed_by_lead with runs/referee/pcb-50m7/close_v39.py and appended "fr-keepout@v39 9c8c9a4" to evaluated.txt.
 
-**Why:** a frozen word script's "Next" can be overridden by a later lead plan; record the override with its own
-small idempotent script beside the frozen one, never by editing the frozen file.
-**How to apply:** if pcb-16b5's word is NO GAIN by a kept retry, pcb-50m7 reopens for v39's r2/r3 (same plan);
-if v40 gains, v39 is likely closed by the lead (ask before writing its evaluated line).
-Related: [[v40-screen]], [[pin37-move]].
+**Why:** a pending id with a stored screen but no evaluated line stays "pending" forever; once the lead closes the
+task, the screen word itself is the verdict (a reading that excuses a lost board needs confirm runs to stand).
+**How to apply:** for any pending id whose task the lead closed unconfirmed, record line_gain from the tool's word
+with a small idempotent script beside the frozen one (pattern: pcb-zbd6/apply_word.py, pcb-50m7/close_v39.py).
+Related: [[v40-screen]], [[e11-record-v38-prep]].

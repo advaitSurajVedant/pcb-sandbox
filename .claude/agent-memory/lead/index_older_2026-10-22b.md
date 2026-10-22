@@ -1,0 +1,24 @@
+# Older lead index entries (moved 2026-10-22, PLAN c20261022-144738-c1)
+
+- [PLAN: after blind side changes failed, block step 1 = owner test on stored routes](plan_owner_test_after_blind_side_changes.md) — A* w/ and w/o tracks; bd dep orders router after; place run 19 min
+- [PLAN: name the scorer path of the suite's kind; side share 1 in 4 = due within 6 steps](plan_name_suite_kind_scorer_path_and_side_share_window.md) — run_suite→metrics.tiers
+- [REVIEW: first release table w/o verdict or launch: judge per board, Best rule restarts count](review_first_release_scores_restart_count_and_missed_launch.md) — re-order in bead
+- [PLAN: a screen gain is confirmed by the candidate's 2 more runs only; check hidden scorer](plan_screen_gain_confirm_without_champion_reruns.md) — champion's 1 run = every run; set the order in_progress + pause note; hidden check at launch
+- [PLAN: a finished run inside a live job gives the cluster + a Referee table task](plan_finished_run_inside_live_job_gives_cluster_and_referee_table.md) — summary.json per run; band in input.rules.json
+- [REVIEW: split a broad MIXED placement cluster by owning stage](review_split_cluster_by_owner_stage.md) — annular = inner router, opens = placer
+- [REVIEW: read a running batch's first rows; A+B in one call loses both](review_read_batch_first_rows_per_side_results.md) — export-dsn 3/6; taskset refused
+- [PLAN: side block's cluster from stored routes re-scored, no routing](plan_cluster_from_stored_routes_rescored.md) — e2e.score route_fn; post-pass lever = stored s0/ files, no job
+- [PLAN: check an ordered launch's script path; submit rule = program.md's "fixes"](plan_check_launch_path_and_submit_rule_matches_program.md) — scripts/ exits 64; `-m` refused (2x: rg LAUNCH.txt); add closest boards
+- [REVIEW: A vs B open counts must come from the same result field](review_compare_counts_from_same_stage_field.md) — fr 22 vs end 45; open = suite_nets - made, IN the bead
+- [REVIEW: undefer = undefer + in_progress, or claim skips it; hold a request filed before green](review_undefer_needs_in_progress_and_held_request.md) — status: held
+- [REVIEW: a role's wrapper that makes gpu-run run uncommitted scripts — rule it out](review_wrapper_around_human_tool_guard.md) — rg the tool's guard; R13
+- [REVIEW: checks that ran before the step's last code edit don't accept](review_acceptance_ran_before_last_code_edit.md) — mtimes; rerun via gpu-run first; R12
+- [REVIEW: an exact-value acceptance needs repeat runs of that board first](review_exact_value_acceptance_needs_repeat_runs.md) — capped KiCad report is a draw; R11
+- [PLAN: trim 4 KB ledger cells with an archiving script; edit cells, don't append](plan_trim_ledger_cells_by_archiving_script.md) — every briefing reads the table
+- [REVIEW: a check script's red can be stricter than the ruling; a scorer rerun only adds](review_check_script_red_vs_ruling_and_rerun_adds_only.md) — diff keys yourself; R10
+- [PLAN: a review ruling needs a pointer in the bead; route only changed boards](plan_ruling_in_review_file_needs_bead_pointer.md) — R9 was only in comms/reviews
+- [PLAN: write a fixed rule's legality clause relative to flag off](plan_rule_clause_relative_to_flag_off.md) — baseline failed "all parts inside"
+- [PLAN: builder OFF control unclean where Referee is clean → check argv vs registered command](plan_fast_loop_must_run_registered_command.md) — v29 lacked v25 switches
+- [REVIEW: submit by intent when the stage kept nothing on the "lost" boards; check best case vs bar](review_submit_by_intent_when_stage_kept_nothing.md) — +1 small never gains; fallback.before = upstream
+- [PLAN: hidden-only release edits eval/ tree → launch suite jobs first; post-release runs must label e9](plan_hidden_only_release_edits_eval_tree_label.md) — fix promo rule
+- [REVIEW: cell-swap note = `git show <HEAD>:methods.md`; bound a field deviation, don't redo](review_cell_swap_note_points_to_git_show.md) — ledger 420 KB
