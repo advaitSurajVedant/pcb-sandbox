@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: confirm's run 2 ended → peek its clean set (runs/lead/*.py, e9_tables) before ordering run 3's launch](plan_peek_mid_confirm_run_before_last_launch.md) — v37 r2 10-21
 - [REVIEW: window 6/6 spent, earlier versions unscored → GATE DUE, pre-rule outcomes, builder to Never idle](review_window_spent_gate_waits_on_scores_never_idle.md) — v37/v38 10-21
 - [PLAN: owner yes on a scorer rule mid-release → fold into staged release, launch step alone, lever on stored routes first](plan_owner_yes_scorer_rule_fold_and_stored_route_lever.md) — pours 10-21
 - [REVIEW: screen GAIN → undefer confirm + pre-rule the carrying board (spread boards carry nothing) + plateau landing](review_screen_gain_preRule_carrying_board.md) — v37 10-21
