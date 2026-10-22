@@ -1,0 +1,59 @@
+{
+ "seeds": [
+  {
+   "seed": 0,
+   "F1": 0.525,
+   "P": 0.712,
+   "R": 0.415,
+   "thr": 0.8,
+   "hold_F1": 0.63
+  },
+  {
+   "seed": 1,
+   "F1": 0.532,
+   "P": 0.776,
+   "R": 0.405,
+   "thr": 0.85,
+   "hold_F1": 0.622
+  },
+  {
+   "seed": 2,
+   "F1": 0.607,
+   "P": 0.698,
+   "R": 0.537,
+   "thr": 0.75,
+   "hold_F1": 0.628
+  }
+ ],
+ "mean_F1": 0.555,
+ "sd_F1": 0.045,
+ "baselines": {
+  "rule": {
+   "P": 0.538,
+   "R": 0.034,
+   "F1": 0.064
+  },
+  "old_mlp": {
+   "P": 0.985,
+   "R": 0.025,
+   "F1": 0.049
+  },
+  "same_part": {
+   "P": 0.358,
+   "R": 0.888,
+   "F1": 0.511
+  },
+  "same_part_near": {
+   "P": 0.355,
+   "R": 0.368,
+   "F1": 0.361
+  }
+ },
+ "lead_over_same_part": {
+  "mean": 0.044,
+  "sd": 0.045,
+  "holds": false
+ },
+ "part_B": "not run: features/ hold no pin index; adding it needs a feature re-extract",
+ "leak_check": "pads/parts/net names only; no tracks, vias or zones; labels = step 1 rule"
+}

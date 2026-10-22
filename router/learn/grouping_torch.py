@@ -114,6 +114,8 @@ def main():
     ap.add_argument("--epochs", type=int, default=60)
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--out", default="step3_model.json")
+    ap.add_argument("--no-save", action="store_true", help="skip writing models/ and pred/")
     a = ap.parse_args()
     if hasattr(os, "sched_setaffinity") and a.device == "cpu":
         os.sched_setaffinity(0, set(range(0, 8)) | set(range(16, 24)))
@@ -176,14 +178,16 @@ def main():
     sv = score(Xv)
     model = prf(sv >= thr, yv)
     (D / "models").mkdir(exist_ok=True)
-    torch.save({"state": net.state_dict(), "mu": mu, "sd": sd, "thr": float(thr), "feats": FEATS},
-               D / "models/pair_mlp.pt")
+    if not a.no_save:
+        torch.save({"state": net.state_dict(), "mu": mu, "sd": sd, "thr": float(thr), "feats": FEATS},
+                   D / "models/pair_mlp.pt")
     (D / "pred").mkdir(exist_ok=True)
     o = 0
     for i, P in zip(val_ids, valP):
         m = sv[o:o + len(P)] >= thr
         o += len(P)
-        (D / "pred" / f"{i}.json").write_text(json.dumps({"groups": components([p for p, k in zip(P, m) if k])}))
+        if not a.no_save:
+            (D / "pred" / f"{i}.json").write_text(json.dumps({"groups": components([p for p, k in zip(P, m) if k])}))
     bar = max(v[2] for v in base.values())
     out = {"baselines": {k: {"P": v[0], "R": v[1], "F1": v[2]} for k, v in base.items()},
            "same_part_near_cutoff_mm": cut, "bar_F1": bar,
@@ -192,7 +196,7 @@ def main():
            "beats_bar": model[2] > bar, "margin_F1": round(model[2] - bar, 3),
            "val_pairs": int(len(yv)), "val_pos": int(yv.sum()),
            "leak_check": "features read pads/parts/net names only; no tracks, vias or zones; label = step 1 lane rule"}
-    (D / "step3_model.json").write_text(json.dumps(out, indent=1))
+    (D / a.out).write_text(json.dumps(out, indent=1))
     print(json.dumps({k: out[k] for k in ("baselines", "bar_F1", "beats_bar", "margin_F1")}))
     print(json.dumps(out["model"]["F1"]), out["model"]["P"], out["model"]["R"])
 

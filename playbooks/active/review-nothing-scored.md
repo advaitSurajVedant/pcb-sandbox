@@ -13,7 +13,7 @@ verified_by: [c20261010-025421]
   under Results; read only the aggregate block of the published file, the row recompute is the verdict REVIEW's.
 
 ## Steps
-- [review-nothing-scored-2] (+49/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
+- [review-nothing-scored-2] (+50/-0) Call 1: `ls -t` of comms/handoffs/builder, /referee, comms/ops and
   scoreboard/reports (head -4 each), `wc -l registry/incidents.jsonl`, `git log -8 --format='%h %ci %s'`. Call 2:
   `bd list -s closed -n 10` and `bd list -s in_progress`. Read only the handoffs newer than the last REVIEW commit.
 - [review-nothing-scored-3] (+10/-0) Job: one bare `tools/gpu-run --status <id>`. Open no row under runs/eval/.
@@ -27,7 +27,7 @@ verified_by: [c20261010-025421]
   call each: `diff -rq <old dir> <new dir> | rg -c "placed.kicad_pcb differ"` (drc.json always differs, so count the
   board file only); `jq -s` counts over p0, eval_p0 and pad_check jsonl; routing beside the job = `find <dirs> -name
   '*.ses' -o -name '*.dsn' -o -name 'candidate.log'` gives 0. Table rows: `rg "^(motor|74Logic)" <table>.tsv | cut -f1,4,7`.
-- [review-nothing-scored-5] (+42/-0) Ledger: Read comms/plans/methods.md limit 70, `rg -n '^### '` for the sections,
+- [review-nothing-scored-5] (+43/-0) Ledger: Read comms/plans/methods.md limit 70, `rg -n '^### '` for the sections,
   Edit substrings of the two rows (since gain, builder steps, next), one REVIEW note per line above the newest note.
   A builder step whose version is not registered is pending and adds 1 to builder steps. No History line,
   unless that step is the line's last before a gate: then one History line "gate due, not decided" that says
