@@ -50,10 +50,11 @@
 - The rule sets are stricter than many designers built to (their own copper reads clean on 10 of 91 suite boards, all small).
 - Cost (REVIEW c20261022-045207-c1, last day, list price, not a bill): $141.13 over 139 sessions; lead 67 $75.71 (plans and reviews while jobs run, about $1.1 each on the no-score playbook), Referee 34 $48.61 (top 5 = the one-off e11 release and structure-score steps, $2.7-4.7 each), builder 35 $14.95. No new scripting task: the costly Referee kind was one-off; the lead keeps ledger cells short (the router row trimmed from about 4 KB to 2 KB).
 
-## Next (REVIEW c20261022-100351-c1; v40's repeat runs until ~14:45; v42's test runs first)
-- Builder, now: pcb-7ji9 (P0, bundle routing, builder step 40): its fast loop died at the step's end; rerun it in the FOREGROUND (`bash scripts/v42_launch.sh r3`, one call, timeout 600000, not in the background), then register fr-keepout@v42 = v40's command + --dangling-keep-connected, or close "no lever".
+## Next (PLAN c20261022-102712-c1; no new scores since the last review; v40's repeat runs until ~14:45)
+- Builder, now: pcb-7ji9 (P0, bundle routing, builder step 40): rerun its fast loop in the FOREGROUND (`bash scripts/v42_launch.sh r3`, one call, timeout 600000, not in the background; if it times out, Horticulture's 3 runs in one call and the 5 controls in another), then register fr-keepout@v42 = v40's command + --dangling-keep-connected, or close "no lever".
 - Builder, next: pcb-mi9j (P1, tidy-small step 4 of 6): own straightening post-pass on every small board; median read on v37 e10 r1's stored routes first; register tidy-small-v2 only if more than 12 of 25 move closer on 2 of m5/m3/m6, further on none, lost 0.
-- Referee: job r23 runs to ~14:45. At its end (pcb-16b5, ORDER (3) in its notes): v42's screen first if registered, then v40's line_gain by the frozen tool (expected NO). Bundle routing re-parks on v40's NO if v42 is not registered or v42's word is NO GAIN.
-- Referee, later: pcb-932l (e12 release, step 2) DEFERRED at the measuring cap (4 of 20); undefer at <=3 of 20 (d354e01e leaves after 4 more builder/Referee steps; beside r23 only if it needs no job); pcb-l0hq step 4 after it. pcb-02pr only for a registered tidy-small-v2.
+- Referee, this step: pcb-16b5 poll only (r23 runs to ~14:45); no measure (cap 4 of 20; one now would be the 5th). The idle step drains the cap.
+- Referee, at r23's end (pcb-16b5, ORDER (3)): v42's screen first if registered, then v40's line_gain by the frozen tool (expected NO). Bundle routing re-parks on v40's NO if v42 is not registered or v42's word is NO GAIN.
+- Lead, next PLAN: after this cycle's 2 steps, d354e01e is 19th; next cycle's Referee step may be the measure (4 of 20 after it): if r23 still runs, undefer pcb-932l (e12 release step 2) + in_progress and defer pcb-16b5 to r23's end, only if step 2 needs no job. pcb-l0hq step 4 after it; pcb-02pr only for a registered tidy-small-v2.
 - Lead: the human's word on a job stop option (default (B): no change, jobs run to their end).
 - WAITING FOR OWNER is not due (tidy-small 3 of 6 window steps left; bundle routing waits on v42).
