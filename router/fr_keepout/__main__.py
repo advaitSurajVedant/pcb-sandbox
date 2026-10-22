@@ -69,6 +69,17 @@ def _count_vias(path) -> int:
     return len(re.findall(r"\(via\b", Path(path).read_text(errors="replace")))
 
 
+def _via2_ok(sc) -> bool:
+    """First pass qualifies: no open connection, no short (first two numbers 0), whatever the error count (the
+    designers' own rule errors are in it; the scorer does not count them)."""
+    return len(sc) >= 2 and sc[0] == 0 and sc[1] == 0
+
+
+def _via2_keep(base, sc2) -> bool:
+    """Second pass is kept only if its first two numbers are 0 and its errors are at most the first pass's."""
+    return _via2_ok(sc2) and sc2[2] <= base[2]
+
+
 def _via2(info: dict, inp, out, t0: float, budget_s: float, seed: int) -> None:
     """Small boards v37 already ends clean (the router's own DRC score (0,0,0)): rerun with a via price, keep the
     new route only if it is also clean and has fewer vias. Any other board: one 'skipped' line, nothing else."""
@@ -90,7 +101,7 @@ def _via2(info: dict, inp, out, t0: float, budget_s: float, seed: int) -> None:
             base_sc = reroute._score(out, rules, work)
             v["first"] = list(base_sc)
             left = budget_s - (time.monotonic() - t0) - 5.0
-            if base_sc != (0, 0, 0):
+            if not _via2_ok(base_sc):
                 v["skipped"] = "first pass not clean"
             elif left < VIA2_MIN_S:
                 v["skipped"] = "time"
@@ -108,7 +119,7 @@ def _via2(info: dict, inp, out, t0: float, budget_s: float, seed: int) -> None:
                     sc2 = reroute._score(o2, v2 / "fr-work" / "input.kicad_pcb", v2 / "fr-work")
                     n1, n2 = _count_vias(out), _count_vias(o2)
                     v.update(second=list(sc2), vias_first=n1, vias_second=n2)
-                    if sc2 == (0, 0, 0) and n2 < n1:
+                    if _via2_keep(base_sc, sc2) and n2 < n1:
                         out.write_text(o2.read_text())
                         v["kept"] = "second"
                     else:
