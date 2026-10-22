@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-21-builder-ldt0-step5-group-source",
+ "role": "builder",
+ "task": "pcb-ldt0",
+ "hypothesis": "grouping connections by shared part (same_part) gives bundles the router can use where the model gives none, so --bundle-order changes the open-connection order; judged later by the 14-board job (step 6)",
+ "commit": "working tree (router/fr_keepout/bundles.py GROUP_SOURCE, predict_groups net_parts, --group-source switch)",
+ "config": {"switch": "--group-source same_part (default off, v34 path unchanged)", "boards_checked": ["deskbot_breakout", "kitspace_PIS"]},
+ "seeds": [0],
+ "budget": {"wall_s": 480, "gpu_h": 0},
+ "used": {"wall_s": 30, "gpu_h": 0},
+ "outputs": ["tests/test_group_source.py", "scripts/ldt0_step5_check.py", "router/ldt0_step6_job.py"],
+ "informational_metrics": {"deskbot_breakout": {"conns": 34, "bundles_off": 0, "bundles_on": 9, "order_differs": true},
+                           "kitspace_PIS": {"conns": 51, "bundles_off": 0, "bundles_on": 8, "order_differs": true}},
+ "note": "OFF has 0 bundles on both boards (model finds none), so ON is the only source of grouping there. Job script for 14 boards committed-ready; launch is step 6."
+}
