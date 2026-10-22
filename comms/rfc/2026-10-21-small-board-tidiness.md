@@ -1,6 +1,6 @@
 title: Tidier routing on small boards: may the new tidiness numbers decide which router version is kept?
 author: lead
-status: open
+status: approved, not applied yet
 
 In short: you asked tonight (21 October, 22:21) for routing that looks like the designers' on the small boards first:
 wires in neat side-by-side runs that use the free space, fewer vias, wires bundled as much as possible, and you said
@@ -42,3 +42,4 @@ No other answer is needed.
   for boards clean in every run; the measuring cap (1 step in 5) still applies.
 - Under (A) or (B), the program.md line that lets the old five-number score decide at equal clean boards stays void
   (your answer (a) of 20:18).
+decision: approved by the human on 2026-10-22; pcb could not apply it yet (Claude changed nothing: and the lead's methods file (comms/plans/methods.md), but asks for no change to either. - **Past cases:** the copper-pour RFC was a yes-answer that also needed a scorer release. Wh). It waits on the dashboard, where the human can try again; if this way cannot work, propose another.

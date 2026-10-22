@@ -1,19 +1,17 @@
 ---
 name: v39-screen-prep
-description: pcb-50m7 LAUNCHED 10-22 05:42 (job e11-v39-r1-20261022-054211, ends ~07:35), task deferred; NEXT report = frozen check, screen_e11.py cfg, word_v39.py, then the pcb-16b5 branch
+description: pcb-50m7 WORD DONE 10-22 08:14: "GAIN except the flipper" (mppt gained, Horticulture excused); no r2/r3 (v40 replaces them); task DEFERRED; reopens only if v40 is NO GAIN by a kept retry
 metadata:
   type: project
 ---
-Cycle 20261022-045207: prepared before any v39 row: make_plan.py plan|gate (gate refuses while any runs/jobs/*/ with
-role referee lacks exit_code), screen_v39.json for screen_e11.py (72bcd9fc), word_v39.py = the lead's pre-rules
-applied AFTER the tool's word (Horticulture excused only if pour log nothing kept + 0 added zones; 4_digit excused).
-Cycle 20261022-051641: placement job ended exit 0; frozen 7 OK; gate ok; bare launch 05:42; pcb-l0hq queued
-(undefer + in_progress), its read NOT started in the launch step (lead's rule).
+Cycle 20261022-075719-c1: frozen 7 OK; screen_e11.py tool word NO GAIN (failed no_lost only), clean 44 vs bar 43
+every run; gained mppt-2420-hc (kept +3V3 pour), lost Horticulture (pour kept [], 0 added zones -> excused);
+word_v39.py reading "GAIN except the flipper". The lead's override (no confirm runs, v40's screen replaces them) is
+recorded by runs/referee/pcb-50m7/next_by_lead.py as key next_by_lead in the report .json/.md. v39 NOT in
+evaluated.txt, no line_gain yet.
 
-**Why:** a step with a running job can still freeze the next launch's plan and the report's rules, so the launch
-step is one gate + one bare launch, and the rules provably precede the rows. aa_runs swaps router/ to the plan's
-router commit, so builder edits after the pin (v40) never reach the run.
-**How to apply:** report step: `sha256sum -c runs/referee/pcb-50m7/frozen.sha256` FROM THE REPO ROOT (paths are
-repo-relative), screen_e11.py cfg, word_v39.py. GAIN + v40 registered -> pcb-16b5 runs instead of confirms
-(bd dep remove pcb-16b5 pcb-50m7; 16b5 in_progress; defer 50m7); NO GAIN -> close 50m7 (unblocks 16b5).
-Related: [[pin37-move]], [[e11-record-v38-prep]].
+**Why:** a frozen word script's "Next" can be overridden by a later lead plan; record the override with its own
+small idempotent script beside the frozen one, never by editing the frozen file.
+**How to apply:** if pcb-16b5's word is NO GAIN by a kept retry, pcb-50m7 reopens for v39's r2/r3 (same plan);
+if v40 gains, v39 is likely closed by the lead (ask before writing its evaluated line).
+Related: [[v40-screen]], [[pin37-move]].

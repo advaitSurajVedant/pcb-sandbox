@@ -136,11 +136,18 @@ def _retry(info: dict, inp, out, t0: float, budget_s: float, seed: int, dur1: fl
 POUR_AFTER = False  # pcb-axzf (v39): `--power-pour-after` = v37's full pipeline, then the pour in the time left
 VIA2_COST = 0  # pcb-cjgt (tidy-small-v1): `--via-price-second N` = a second full pass with Freerouting's via cost N, small boards only
 VIA2_MAX_PADS = 120
+OPT2_THR = None  # pcb-n9um (tidy-small-r1): `--opt-threshold-second X` = Freerouting optimizer improvement threshold X in the second pass; kept if fewer bends and no more vias
 VIA2_MIN_S = 150.0  # the second pass needs at least this much of the budget left, else it is skipped
 
 
 def _count_vias(path) -> int:
     return len(re.findall(r"\(via\b", Path(path).read_text(errors="replace")))
+
+
+def _bends(path) -> float:
+    from eval import structure
+    from router.tidy.metrics import metrics as tm
+    return tm(structure.read_board(path), 0.2)["m3_bends_per_10mm"]
 
 
 def _via2_ok(sc) -> bool:
@@ -185,6 +192,8 @@ def _via2(info: dict, inp, out, t0: float, budget_s: float, seed: int) -> None:
                 v2.mkdir(exist_ok=True)
                 o2 = v2 / out.name
                 reroute.EXTRA_FR_ARGS.append(f"--router.scoring.via_costs={int(VIA2_COST)}")
+                if OPT2_THR is not None:
+                    reroute.EXTRA_FR_ARGS.append(f"--router.optimizer.improvement_threshold={OPT2_THR}")
                 try:
                     _route_main(inp, o2, left, seed, t1)
                 except SystemExit:
@@ -193,7 +202,12 @@ def _via2(info: dict, inp, out, t0: float, budget_s: float, seed: int) -> None:
                     sc2 = reroute._score(o2, v2 / "fr-work" / "input.kicad_pcb", v2 / "fr-work")
                     n1, n2 = _count_vias(out), _count_vias(o2)
                     v.update(second=list(sc2), vias_first=n1, vias_second=n2)
-                    if _via2_keep(base_sc, sc2) and n2 < n1:
+                    if OPT2_THR is not None:
+                        keep = _via2_keep(base_sc, sc2) and n2 <= n1 and _bends(o2) < _bends(out)
+                        v["bends"] = [_bends(out), _bends(o2)]
+                    else:
+                        keep = _via2_keep(base_sc, sc2) and n2 < n1
+                    if keep:
                         out.write_text(o2.read_text())
                         v["kept"] = "second"
                     else:
@@ -538,6 +552,10 @@ if __name__ == "__main__":
     if "--via-price-second" in a:  # pcb-cjgt (tidy-small-v1)
         i = a.index("--via-price-second")
         globals()["VIA2_COST"] = int(a[i + 1])
+        del a[i:i + 2]
+    if "--opt-threshold-second" in a:  # pcb-n9um
+        i = a.index("--opt-threshold-second")
+        globals()["OPT2_THR"] = float(a[i + 1])
         del a[i:i + 2]
     if "--fr-via-cost" in a:  # tidy-small (pcb-7rus): Freerouting's via cost for every run; default off
         i = a.index("--fr-via-cost")
