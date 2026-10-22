@@ -43,6 +43,7 @@ RIPUP_RESERVE_S = 0.0  # `--ripup-reserve S`: Freerouting's first job ends S sec
 STITCH = True  # v16 (pcb-kpn): same-net zone fills joined by through vias; `--no-stitch` = v15
 
 
+DANGLING_KEEP = False  # pcb-7ji9 (v42): `--dangling-keep-connected` undoes a stub-deletion round that raises the open count
 DANGLING_CLEAN = False  # pcb-bcw0 step 6: `--dangling-clean` deletes the routed stubs the scorer's DRC names (dangling.py)
 DANGLING_RESERVE_S = 40.0  # kept from the pipeline for the stub cleaner when it runs without the finisher
 FINISH_S = 0.0  # pcb-bcw0 (v37): `--finisher S` keeps S seconds after v34's pipeline for finisher.finish_inplace
@@ -256,10 +257,16 @@ def _dangling(info: dict, inp, out, t0: float, budget_s: float) -> dict:
         try:
             from router.fr_keepout import dangling
             rules = Path(out).resolve().parent / "fr-work" / "input.kicad_pcb"
-            info["dangling"] = dangling.clean(out, rules if rules.exists() else inp, inp, t0 + budget_s - 3.0)
+            info["dangling"] = dangling.clean(out, rules if rules.exists() else inp, inp, t0 + budget_s - 3.0,
+                                             keep_connected=DANGLING_KEEP)
             d = info["dangling"]
             print("dangling-clean: rounds=%d deleted=%d left=%s" % (d["rounds"], d["deleted"], d["left"]),
                   file=sys.stderr, flush=True)
+            if d.get("guard"):
+                g = d["guard"]
+                print("dangling-guard: rounds=%d deleted=%d undone=%d opens before/after=%s/%s" % (
+                    g["rounds"], d["deleted"], g["undone"], g["opens_before"], g["opens_after"]),
+                    file=sys.stderr, flush=True)
         except Exception as e:  # optional pass: never lose the routed board to it
             info["dangling"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
     info["total_s"] = round(time.monotonic() - t0, 2)
@@ -536,6 +543,9 @@ if __name__ == "__main__":
     if "--widest-first" in a:  # pcb-qehh (v39)
         a.remove("--widest-first")
         widthfirst.ENABLED = True
+    if "--dangling-keep-connected" in a:  # pcb-7ji9 (v42)
+        a.remove("--dangling-keep-connected")
+        globals()["DANGLING_KEEP"] = True
     if "--retry-left" in a:  # pcb-n5fn (v40)
         a.remove("--retry-left")
         globals()["RETRY_LEFT"] = True
