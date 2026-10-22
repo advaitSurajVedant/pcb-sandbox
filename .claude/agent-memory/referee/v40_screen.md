@@ -1,18 +1,21 @@
 ---
 name: v40-screen
-description: pcb-16b5 LAUNCHED 10-22 07:50 (job e11-v40-r1-20261022-075056, ~2 h+), task deferred; NEXT report = frozen check, screen_e11.py screen_v40.json, word_v40.py
+description: pcb-16b5 word GAIN 10-22 10:20 (last-line reader wrapper); r2+r3 job e11-v40-r23-20261022-101621 (~14:45); NEXT gain_e11.py gain_v40.json — line_gain will be NO (Horticulture lost in r1, no excusal)
 metadata:
   type: project
 ---
-Cycle 20261022-073724-c1: v40 (da9944fc = v39 cmd + --retry-left) prepared and launched in ONE step, before v39's
-word (the lead: both v39 words lead to v40's screen). Prep in runs/referee/pcb-16b5/ copied from pcb-50m7 (only the
-router commit, NEW switch, ids, PREV_JOB changed). word_v40.py's carrying rule = the lead's A (wavegen AND hm-mod
-clean) or B (mppt clean + accepted added pour) plus the frozen tool's C (gained >= 2); excusal reads the summary
-line's "retry" list: first entry with "k" = attempt 1 entered the loop (unclean by the router's own score).
+Cycle 20261022-100351-c1: screen word GAIN (carrying A + B; Horticulture lost but excused; 45 vs 43). The frozen
+word_v40.py crashed: its read_log json.loads'd EVERY '{"router"' line and ponchoeduciaaiot had 30 glued lines
+(JSON + "retry N: ..." on one line). Its RULES use only the last line, so word_v40_lastline.py monkeypatches read_log
+(frozen file untouched) and adds a "Reader:" note to the report. v42 was not pending -> launched v40 r2+r3 in ONE plan
+(make_plan_conf.py loads make_plan.py via importlib under its own name: a plain `import make_plan` collides with
+pcb-9f4t's make_plan_rep import -> circular import).
+Confirm tool = scoreboard/tools/gain_e11.py (3 e11 runs vs 3 e10 bar runs; gained = C & N, flippers count nothing,
+lost = E - C, no excusal). Frozen with cfg/test/control in runs/referee/pcb-16b5/frozen_conf.sha256 (root paths).
 
-**Why:** v40's _retry logs attempt 1's score nowhere; only the loop's entries show it was unclean, so the rule had
-to be written from the router code (git show da9944fc:router/fr_keepout/__main__.py, _retry) before rows existed.
-**How to apply:** report step from repo root: `sha256sum -c runs/referee/pcb-16b5/frozen.sha256`, then
-`uv run python scoreboard/tools/screen_e11.py runs/referee/pcb-16b5/screen_v40.json`, then word_v40.py (--dry first).
-GAIN -> one plan r2+r3 in this task; NO GAIN -> line_gain no + evaluated line written by the script.
-pcb-50m7 (v39's word) comes first; if v39 GAIN, v40's run replaces v39's confirms. Related: [[v39-screen-prep]].
+**Why:** a parser that reads more than its rule names can crash on lines the rule never uses; a cfg's "out" stem
+must not equal the cfg's own name (with_suffix(".json") overwrote control_r1x3.json).
+**How to apply:** next step: `sha256sum -c runs/referee/pcb-16b5/frozen_conf.sha256`, then
+`uv run python scoreboard/tools/gain_e11.py runs/referee/pcb-16b5/gain_v40.json`; NO -> append `fr-keepout@v40 da9944f`
+to evaluated.txt (by a small script) and report; v42 screen = copy this prep (lead's pre-rule on the bead).
+Related: [[v39-screen-prep]].
