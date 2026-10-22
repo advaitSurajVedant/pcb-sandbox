@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-22-builder-03uu-tidy-small-step6",
+ "role": "builder",
+ "task": "pcb-03uu",
+ "hypothesis": "Straightening on medium boards (121-250 pads) under step 5's pack upper bound moves the median board closer to the designers on at least 2 of m5, m3, m6 in one band and further on none",
+ "commit": "working tree on d10b3e1b (scripts/tidy_step6_part1.py)",
+ "config": {"part": "1 only, stored v37 e10 r1-r3 routes, no routing", "pass": "straighten (medium only, DRC keep rule) then pack upper bound (small+medium)"},
+ "dataset": "dev-v2 small (25) and medium (10) boards clean in all 3 v37 e10 runs",
+ "seeds": [],
+ "budget": {"wall_s": 3600, "gpu_h": 0},
+ "used": {"wall_s": 15, "gpu_h": 0},
+ "outputs": ["runs/builder/tidy-small-step6/part1.md"],
+ "informational_metrics": {"small": "m5 closer (M .005), m3 even, m6 even, none worse", "medium": "m5 closer (M .021 vs floor .0042), m3 even (M .0085 vs floor .0683), m6 even (M -.0125), none worse", "medium_straighten_only": "all three even (m5 M 0, m3 M 0, m6 M 0)", "registered": "no: only 1 chosen number closer in any band; PART 2 not built"},
+ "status": "done"
+}
