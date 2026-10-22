@@ -1,0 +1,175 @@
+{
+ "what": "pcb-nc4l repeat check of the structure score on e10 stored runs (owner's answer (a), VERSION 3)",
+ "runs": {
+  "v34-e10-r1-dev-v2": "runs/eval/fr-keepout@v34-e10-r1/dev-v2-rs2",
+  "js-v5-e10-r1-place-v2": "runs/eval/joint-search-v5-place-v2-rs2-e10-pin34-r1/place-v2-rs2"
+ },
+ "rules_sha256": {
+  "runs/referee/pcb-nc4l/check_e10.py": "f9c2ca1013d4062bd3c043d5286eecdd9b0a8b45b7514076cf949c4881ca87f9",
+  "runs/referee/pcb-nc4l/check_stage.py": "e6b306f006acaad59cb0c5a0993558de72cebbc72445127a015aed356d67ab0d",
+  "scoreboard/tools/structure_score.py": "3dcdbfacbd0787f906803781541863b7b1124d0c10844d1eab0321096129fbd8"
+ },
+ "check": {
+  "rules": "check_stage.py docstring",
+  "boards": 91,
+  "no_session_board_runs": 0,
+  "main": {
+   "D": -0.0345,
+   "p": 0.58865,
+   "strata": {
+    "dev-v2/medium": {
+     "n": 13,
+     "better_n": 6,
+     "better_clean": 0.6667,
+     "worse_n": 7,
+     "worse_clean": 0.8571,
+     "diff": -0.1905
+    },
+    "dev-v2/large": {
+     "n": 17,
+     "better_n": 8,
+     "better_clean": 0.5,
+     "worse_n": 9,
+     "worse_clean": 0.3333,
+     "diff": 0.1667
+    },
+    "dev-v2/small": {
+     "n": 26,
+     "better_n": 13,
+     "better_clean": 0.9231,
+     "worse_n": 13,
+     "worse_clean": 1.0,
+     "diff": -0.0769
+    },
+    "place-v2/small": {
+     "n": 12,
+     "better_n": 6,
+     "better_clean": 1.0,
+     "worse_n": 6,
+     "worse_clean": 0.8333,
+     "diff": 0.1667
+    },
+    "place-v2/medium": {
+     "n": 18,
+     "better_n": 9,
+     "better_clean": 0.2222,
+     "worse_n": 9,
+     "worse_clean": 0.5556,
+     "diff": -0.3333
+    },
+    "place-v2/large": {
+     "n": 5,
+     "better_n": 2,
+     "better_clean": 0.5,
+     "worse_n": 3,
+     "worse_clean": 0.0,
+     "diff": 0.5
+    }
+   },
+   "answer": "NO"
+  },
+  "per_number": {
+   "open_spaces": {
+    "D": -0.169,
+    "p": 0.9898,
+    "boards": 91
+   },
+   "side_by_side": {
+    "D": 0.0731,
+    "p": 0.3102,
+    "boards": 57
+   },
+   "wasted_mm2": {
+    "D": -0.0687,
+    "p": 0.8474,
+    "boards": 84
+   },
+   "via_spots": {
+    "D": 0.0194,
+    "p": 0.361,
+    "boards": 69
+   },
+   "bundle_breaks": {
+    "D": -0.092,
+    "p": 0.7434,
+    "boards": 50
+   }
+  },
+  "not_always_clean": {
+   "boards": 30,
+   "D": 0.0,
+   "strata": {
+    "dev-v2/large": {
+     "n": 10,
+     "better_n": 5,
+     "better_clean": 0.0,
+     "worse_n": 5,
+     "worse_clean": 0.0,
+     "diff": 0.0
+    },
+    "place-v2/medium": {
+     "n": 11,
+     "better_n": 5,
+     "better_clean": 0.0,
+     "worse_n": 6,
+     "worse_clean": 0.0,
+     "diff": 0.0
+    },
+    "place-v2/large": {
+     "n": 4,
+     "better_n": 2,
+     "better_clean": 0.0,
+     "worse_n": 2,
+     "worse_clean": 0.0,
+     "diff": 0.0
+    }
+   }
+  }
+ },
+ "selfcheck": {
+  "e9": {
+   "board_runs": 273,
+   "reproduced": 252,
+   "differ": [
+    "js-v5-e9-r1-place-v2/LiPoSensor_lipo_sensor",
+    "js-v5-e9-r1-place-v2/OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "js-v5-e9-r2-place-v2/LiPoSensor_lipo_sensor",
+    "js-v5-e9-r2-place-v2/clock_cb2",
+    "js-v5-e9-r3-place-v2/OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "js-v5-e9-r3-place-v2/clock_cb2",
+    "v34-e9-r1-dev-v2/pcbench__Aleste-520EX_aleste",
+    "v34-e9-r1-dev-v2/pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+    "v34-e9-r1-dev-v2/pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "v34-e9-r1-dev-v2/pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "v34-e9-r1-dev-v2/pcbench__kitspace_BalthazarKeyboard3-keycaps",
+    "v34-e9-r2-dev-v2/pcbench__Aleste-520EX_aleste",
+    "v34-e9-r2-dev-v2/pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+    "v34-e9-r2-dev-v2/pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "v34-e9-r2-dev-v2/pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "v34-e9-r2-dev-v2/pcbench__kitspace_BalthazarKeyboard3-keycaps",
+    "v34-e9-r3-dev-v2/pcbench__Aleste-520EX_aleste",
+    "v34-e9-r3-dev-v2/pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+    "v34-e9-r3-dev-v2/pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "v34-e9-r3-dev-v2/pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "v34-e9-r3-dev-v2/pcbench__kitspace_BalthazarKeyboard3-keycaps"
+   ],
+   "max_diff": 16.721814
+  },
+  "e10": {
+   "board_runs": 91,
+   "reproduced": 84,
+   "differ": [
+    "v34-e10-r1-dev-v2/pcbench__Aleste-520EX_aleste",
+    "v34-e10-r1-dev-v2/pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+    "v34-e10-r1-dev-v2/pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "v34-e10-r1-dev-v2/pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "js-v5-e10-r1-place-v2/LiPoSensor_lipo_sensor",
+    "js-v5-e10-r1-place-v2/OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "js-v5-e10-r1-place-v2/clock_cb2"
+   ],
+   "max_diff": 36.133187
+  }
+ },
+ "answer": "NO",
+ "counts": false
+}
