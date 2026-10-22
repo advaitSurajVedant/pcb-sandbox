@@ -20,3 +20,7 @@ e11 bump request wait for an old step to drop out at 4 of 20, which would have c
 Window = EVERY builder/Referee commit in the last 20, idle, no-score and outage-error ones included (they push old
 measuring steps out; only measuring steps are counted as measuring). REVIEW c20261022-010044-c1: I first skipped idle
 steps and got 80502bc7 16th (5 more steps); the right count was 20th (drops out next step).
+"Leaves after N more steps" counts THIS cycle's builder step: the cycle order is PLAN, builder, Referee, REVIEW, so the
+Referee step that is the Nth step can itself be the measure (the old one leaves as it joins). PLAN c20261022-082316-c1:
+the REVIEW's "after 2 more steps" let pcb-932l STEP 1 run that same cycle instead of the next (set it in_progress, P1,
+note the arithmetic, so claim does not pick an older same-priority task first).
