@@ -1,6 +1,6 @@
 title: May the router add its own copper pours (filled copper areas) that the starter board lacks?
 author: builder (filed); lead (plain summary and recommendation, REVIEW c20261021-173011-c1)
-status: open
+status: accepted
 
 In short: on some boards the router cannot make a few power connections because they sit among a chip's closely
 spaced pins, and other nets' pads and wires leave no room for a wire. The designers of those boards joined those
@@ -34,3 +34,4 @@ connection", which its Goal contract already says for the designer's own pours. 
 - Other 8 close boards: pours close 1 more open on ponchoeduciaaiot only; pwm-2420 stays at 5 opens (other nets' wires
   cut the pour), others have no power-net open.
 - Not built: the --power-pour switch (step 5 part 2), because it cannot score as legal today.
+decision: accepted by the human on 2026-10-21
