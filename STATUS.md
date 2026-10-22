@@ -36,10 +36,10 @@
 - The rule sets are stricter than many designers built to (their own copper reads clean on 10 of 91 suite boards, all small).
 - Cost (REVIEW c20261021-175352-c1, last day): $37.70 list price over 31 sessions; lead 15 $16.98, Referee 8 $15.76 (the structure-score and e10 steps cost $2.2-3.3 each, one-off release work), builder 8 $4.96.
 
-## Next (REVIEW c20261021-175352-c1; PLAN rewrites)
-- Referee (next, top): screen fr-keepout-v37: one dev-v2 run under e10 by tools/gpu-run, against v34's e10 run 1 (42 of 56). Gain = Horticulture clean (1 more large) or 2 more clean, no board clean in v34's run lost, no new T0/T1, mean T2 down at most .005; a gain gets the candidate's 2 more runs to confirm. v37 is not in registry/pending.txt (builder's file): the task names fr-keepout@v37 itself.
-- Builder steps 9-10: pcb-ldt0 block 2 (its steps 4-5; PLAN undefers it); step 4 first checks the model's lead over "share a part" over 3+ seeds.
-- Builder step 11 on: bundle routing's plateau window (6 steps): pcb-bcw0 closes with v37; a new [fr-keepout] task runs the finisher on v34's stored e10 routes of wavegen, NunchukRF, ponchoeduciaaiot, hm-mod-rpi-rtc (+5 clean), candidate fr-keepout-v38 (from v37 if it gains). Park at the 6th step with no gain.
+## Next (PLAN c20261021-182505-c1)
+- Referee (top, pcb-9f4t): screen fr-keepout@v37, one dev-v2 run under e10 by tools/gpu-run, against v34's e10 run 1 (42 of 56). Gain = Horticulture clean (1 more large) or 2 more clean, no board clean in v34's run lost, no new T0/T1, mean T2 down at most .005; a gain gets the candidate's 2 more runs (r2, r3) to confirm.
+- Builder steps 9-10: pcb-ldt0 block 2 (in_progress). Step 4 (CPU): 3+ seeds and one richer feature set; the model's lead over "share a part" must exceed 2 sd and .02, else step 5 uses "share a part" groups. Step 5: feed the groups to the router on dev-v2 val boards, judged by the structure score and clean boards; then deferred.
+- Builder step 11: bundle routing's plateau window step 1, pcb-b68j (pcb-bcw0 closed with v37): the finisher on v34's stored e10 routes of wavegen, NunchukRF, ponchoeduciaaiot, hm-mod-rpi-rtc; closes 1+ with 0 errors -> fr-keepout-v38 into registry/pending.txt. Park at the window's 6th step with no gain.
 - If the owner says (A) on pours: a Referee release task (added zones legal on the board's own nets, inside the outline, out of keep-outs, refilled by the scorer), ending with the owner's version bump; then the opt-in pour switch (1-2 builder steps) and its screen.
-- Referee: pcb-nc4l DEFERRED until the measuring share is 4 of 20 or less; then the (a) code verify + the repeat check on v34's e10 run; yes = the score counts, no = back to the owner. PROTOCOL e10 section rides that task.
+- Referee: pcb-nc4l DEFERRED until the measuring share is 4 of 20 or less (a21b4ed3 leaves in about 3 cycles); then the (a) code verify + the repeat check on v34's e10 run; yes = the score counts, no = back to the owner. PROTOCOL e10 section rides that task.
 - Placement stays parked; never idle: if every line parks, take up the owner's newest unbudgeted idea.
