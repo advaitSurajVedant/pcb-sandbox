@@ -1,0 +1,27 @@
+{
+ "run_id": "2026-10-21-builder-bcw0-step5-pour-lever",
+ "role": "builder",
+ "task": "pcb-bcw0",
+ "hypothesis": "one copper pour per open power net closes the power-net opens on the 9 e10 close boards with no new counted error",
+ "commit": "working tree (runs/builder/pcb-bcw0/step5_pour.py, step5_pcbnew.py; scripts/bcw0_s5_*.py)",
+ "config": {
+  "budget_s": "no routing; pour + e10 scorer per try, 3 boards parallel, CPUs 0-7,16-23",
+  "switch": "none (part 1 only; no router code)"
+ },
+ "dataset": "Referee's stored v34 e10 run runs/eval/fr-keepout@v34-e10-r1/dev-v2-rs2, 9 close boards",
+ "seeds": [0],
+ "budget": {"wall_s": 480, "gpu_h": 0},
+ "used": {"wall_s": 700, "gpu_h": 0},
+ "outputs": [
+  "runs/builder/pcb-bcw0/step5.json",
+  "runs/builder/pcb-bcw0/step5_sum.json",
+  "runs/builder/pcb-bcw0/step5/"
+ ],
+ "informational_metrics": {
+  "opens_closed_by_pour": {"mppt-2420 (large)": "1 -> 0 (Top)", "ponchoeduciaaiot": "2 -> 1"},
+  "no_effect": ["pwm-2420", "hm-mod-rpi-rtc", "wavegen", "NunchukRF_V3", "BalthazarKeyboard3", "OpenHardwareExG", "Horticulture"],
+  "blocker": "eval/integrity: an added zone is 'added in routed', T0 false; best case 1 large board only if the scorer accepts the zone",
+  "verdict": "bar reached on paper (1 large board), not under the current integrity check; no router code"
+ },
+ "status": "done"
+}

@@ -10,4 +10,7 @@ placed.kicad_pcb and routed.kicad_pcb per board; eval.place_suite.one_board(bid,
 route_fn=stored), place_fn=stored) scores them with the committed scorer, no routing (pcb-mufj).
 **Why:** 3 stored routes give the noise picture for free, and no routing means no load beside a background batch.
 **How to apply:** pick the routes of the version the block changes (not the champion's); fix the classes and the
-cluster rule in the spec; in REVIEW recount the classes from rows.jsonl. Related: [[review-designer-copper-control-through-full-scorer]].
+cluster rule in the spec; in REVIEW recount the classes from rows.jsonl.
+Also: a lever that runs AFTER routing (pours, teardrops, a post-pass) is PART 1 on the Referee's stored routes, no job:
+runs/eval/<run>/<suite>/<board>/s0/ has input.kicad_pcb (starter), input.kicad_dru (rule set), routed.kicad_pcb (PLAN
+c20261021-173011, pcb-bcw0 pours); write the best case vs the gain bar there, PART 2 code only if it reaches the bar. Related: [[review-designer-copper-control-through-full-scorer]].
