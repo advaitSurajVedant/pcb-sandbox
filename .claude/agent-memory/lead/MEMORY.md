@@ -57,7 +57,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [REVIEW: a merge version's screen behind a parent's confirm — rule the bar before any row](review_rule_merge_version_bar_before_rows.md) — best at word time; bead notes
 - [PLAN: check a lever's number on the BASE version's stored runs before speccing](plan_check_lever_evidence_on_base_version_runs.md) — v33 from v25 runs; set-diff -> merge; named lever = parked stage? rg + OFF log
 - [PLAN: bd --notes replaces (use --append-notes); Referee rows beat a builder's old cluster table](plan_bd_append_notes_and_referee_rows_over_builder_table.md) — annular 0 under e9
-- [PLAN: a placement tie-break may be router spread — compare placed bytes; check the cluster type is counted](plan_placement_tie_break_check_placed_bytes.md) — v6/js3 = v4 bytes
+- [PLAN: a placement tie-break may be router spread — compare placed bytes; check the cluster type is counted](plan_placement_tie_break_check_placed_bytes.md) — v6/js3 = v4 bytes; h3nd: e9=e10 placed = widths lost it (router side)
 - [REVIEW: a stage time-split change needs v25-clean boards past the trigger in its fast loop](review_time_split_change_needs_clean_boards_in_fast_loop.md) — check candidate.log stopped/total_s
 - [REVIEW: a rule's number must be readable for that run kind (hidden counts = human-only)](review_check_rule_number_visible_for_run_kind.md) — launch, human reads; on yes: defer bead, drop CPU dep
 - [PLAN: builder OFF control unclean where Referee is clean → check argv vs registered command](plan_fast_loop_must_run_registered_command.md) — v29 lacked v25 switches
