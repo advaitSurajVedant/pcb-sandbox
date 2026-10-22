@@ -1,0 +1,20 @@
+{
+  "id": "fr-keepout@v41",
+  "router_commit": "e9ff2bd",
+  "method_line": "tidy-small (tidy-small-v1 = fr-keepout@v40's command + --via-price-second 1000)",
+  "release_live": "e11",
+  "suite": "dev-v2-rs2",
+  "status": "not screened",
+  "reason": "via pass alone M=0 by the tidy rule (builder pcb-g1np PART 0)",
+  "ruled_by": "lead, PLAN c20261022-085016-c1, note on pcb-02pr (before any Referee row)",
+  "evidence_informational": [
+    "lead peek runs/lead/20261022-085016-c1/median_m.py: second pass kept on 10 of 25 small clean boards; closer|further m5 10|0, m3 7|5, m6 5|4; median change per band M = 0 on m5, m3, m6 (small floors m5 0.0, m3 0.0012, m6 0.0)",
+    "builder pcb-g1np PART 0 (runs/builder/tidy-small-r3/part0.md): via pass as run acts on 10/25 (m5 9|1, m3 7|4, m6 4|3), lost 0; no gate registered"
+  ],
+  "rule": "pcb-932l gain rule as ruled by the lead (per size band, chosen m5 side by side, m3 bends, m6 bundles; m1 and m4 one-sided): closer on >= 2 chosen numbers in a band needs the band's median change above its floor",
+  "referee_numbers": "none: no run, no row, nothing scored; the evidence above is builder and lead numbers, informational",
+  "line_gain": null,
+  "line_gain_note": "no verdict recorded: the version was not run under the Gain rules",
+  "hidden_test": null,
+  "champion_change": false
+}
