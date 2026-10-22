@@ -36,7 +36,7 @@
 - The rule sets are stricter than many designers built to (their own copper reads clean on 10 of 91 suite boards, all small).
 - Cost (REVIEW c20261021-182505-c1, last day): $41.26 list price over 35 sessions; lead 17 $19.23, Referee 9 $16.76 (the structure-score and e10 steps cost $2.2-3.3 each, one-off release work), builder 9 $5.28.
 
-## Next (PLAN c20261021-183642-c1; REVIEW c20261021-183642-c1)
+## Next (PLAN c20261021-184930-c1: order confirmed, nothing scored, no owner answer on pours; job 3 of 56 rows at 18:49)
 - Referee (top, pcb-9f4t): poll the v37 screen (job e10-v37-r1-20261021-183151, end near 20:25); on exit 0 run scoreboard/tools/screen_e10.py with runs/referee/pcb-9f4t/screen_v37.json (one dev-v2 e10 run against v34's e10 run 1, 42 of 56). Gain = Horticulture clean (1 more large) or 2 more clean, no board clean in v34's run lost, no new T0/T1, mean T2 down at most .005; on GAIN launch r2 (then r3) in the same task to confirm.
 - Builder step 11 (next): pcb-ldt0 step 6 = one bare `tools/gpu-run ldt0-step6 uv run python router/ldt0_step6_job.py` (the order moved on both check boards, so the launch stands), job id in the task notes, then pcb-ldt0 deferred (grouping at 5 of 8).
 - Builder step 12: bundle routing's plateau window step 1, pcb-b68j: the finisher on v34's stored e10 routes of wavegen, NunchukRF, ponchoeduciaaiot, hm-mod-rpi-rtc; closes 1+ with 0 errors -> fr-keepout-v38 into registry/pending.txt. Park at the window's 6th step with no gain. Grouping's block 3 (read the job: clean + five structure numbers vs v34's e10 run, informational) follows once the job ends.
