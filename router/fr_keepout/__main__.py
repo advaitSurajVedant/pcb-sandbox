@@ -299,6 +299,11 @@ if __name__ == "__main__":
     if "--grid-fine" in a:  # v36 (pcb-nbpp)
         a.remove("--grid-fine")
         fallback.GRID_FINE = True
+    if "--group-source" in a:  # pcb-ldt0 step 5: opt-in group source for --bundle-order / --fr-bundle-first
+        k = a.index("--group-source")
+        from router.fr_keepout import bundles as _bg
+        _bg.GROUP_SOURCE = a[k + 1]
+        del a[k:k + 2]
     if "--bundle-order" in a:
         a.remove("--bundle-order")
         fallback.BUNDLE_ORDER = True

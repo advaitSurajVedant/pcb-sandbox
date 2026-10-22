@@ -97,9 +97,16 @@ def pair_probs(conns, model=None):
     return [(c[0], c[1], float(q)) for c, q in zip(cs, p)], m
 
 
-def predict_groups(conns, pitch=None, model=None, threshold=None, max_lanes=24, with_prob=False):
-    pp, m = pair_probs(conns, model)
-    thr = m["thr"] if threshold is None else threshold
+def predict_groups(conns, pitch=None, model=None, threshold=None, max_lanes=24, with_prob=False, net_parts=None):
+    """net_parts (opt-in, pcb-ldt0 step 5): {net: set(part refs)}; then no model: a candidate pair is joined when its two
+    nets share a part ("same_part" baseline of router/learn/grouping_torch.py)."""
+    if net_parts is None:
+        pp, m = pair_probs(conns, model)
+        thr = m["thr"] if threshold is None else threshold
+    else:
+        pp = [(i, j, 1.0) for i, j, _ in candidates(conns)
+              if net_parts.get(conns[i]["net"], set()) & net_parts.get(conns[j]["net"], set())]
+        thr = 0.5
     n = len(conns)
     par = list(range(n))
 
