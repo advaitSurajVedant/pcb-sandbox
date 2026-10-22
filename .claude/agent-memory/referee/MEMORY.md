@@ -1,7 +1,7 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending. One short line an entry: status, NEXT, the one lesson; detail goes in the topic file.
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
-- [v37 screen](v37_screen.md) — pcb-9f4t: job e10-v37-r1-20261021-183151 (29/56 at 19:35, end ~20:40); NEXT run screen_e10.py on screen_v37.json (tool tested); launch recipe
+- [v37 screen](v37_screen.md) — pcb-9f4t: job e10-v37-r1-20261021-183151 (30/56 at 19:42, end ~20:40); NEXT run screen_e10.py on screen_v37.json (tool tested); launch recipe
 - [structure score steps 1-3](structure_score_step1.md) — pcb-nc4l: e9 check NO, e10 repeat (V3 per connection) NO too; step 3 = release with score shown only, after the lead's recount; jq select() is true on []
 - [e10 release](e10_release.md) — pcb-u6kj CLOSED 10-21: bars dev-v2 v34 42/56 (.983057), place-v2 js-v5 19/35 (.94898); dev keeps no DRC JSON (pcb-9v24); eval/PROTOCOL.md is guard-pinned: edit only inside a release
 - [bd notes append](bd_notes_append.md) — `bd update --notes` REPLACES the lead's notes; always --append-notes
