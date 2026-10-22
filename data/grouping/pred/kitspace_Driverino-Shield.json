@@ -1,0 +1,1 @@
+{"groups": [["+3.3V", "/11(**/MOSI)", "/12(MISO)", "/13(SCK)", "/A1", "/A4(SDA)", "/A5(SCL)", "/BRAKE", "/CS", "/DRVOFF", "/FAULT", "/FB", "/FGOUT", "/HAN", "/HAP", "/HBN", "/HBP", "/HCN", "/HCP", "/ILIM", "/PWM", "/SLEEP", "GND", "GNDPWR", "VCC"], ["Net-(C6-Pad1)", "Net-(C6-Pad2)"]]}

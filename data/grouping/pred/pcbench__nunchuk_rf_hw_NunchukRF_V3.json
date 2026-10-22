@@ -1,0 +1,1 @@
+{"groups": [["+BATT", "BATT_MEASURE", "BATT_MEASURE_ON", "CHUK_P1_C", "CHUK_P2_C", "CHUK_P_GND", "GND", "VCC", "V_IN"], ["CHUK_BT_C", "CHUK_BT_Z"], ["NRF_CE", "NRF_CSN", "NRF_IRQ", "NRF_MISO", "NRF_MOSI", "NRF_SCK"]]}

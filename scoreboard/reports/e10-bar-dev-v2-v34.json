@@ -1,0 +1,45 @@
+{
+ "what": "Router v34's e10 bar on dev-v2-rs2: ONE run (lead plan: runs 2-3 only when a router version screens). Not a noise file: one run has no spread.",
+ "release": "e10",
+ "release_commit": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
+ "suite": "dev-v2-rs2",
+ "suite_manifest": "eval/suites/rs/dev-v2-rs2/dev-v2-rs2.json",
+ "champion": "fr-keepout@v34",
+ "champion_status": "provisional (scoreboard/champions.json unchanged: no promote decision)",
+ "router_commit": "3d4a87c3",
+ "run": "fr-keepout@v34-e10-r1",
+ "run_dir": "runs/eval/fr-keepout@v34-e10-r1/dev-v2-rs2",
+ "rows_sha256": "48b5a601e6a694f69d8fd5a27e85f59c2147e734090baa8ee22d53ed4d44ea2b",
+ "job": "e10-v34-r1-20261021-151059",
+ "job_record": "runs/referee/pcb-u6kj/e10_v34/record.json",
+ "wall_s": 6720.9,
+ "cpu_s": 8715.0,
+ "cpus": "8-15,24-31 (pinned)",
+ "censored": [],
+ "bar": {
+  "clean": 42,
+  "boards": 56,
+  "clean_per_band": {"small": "25 of 26", "medium": "10 of 13", "large": "7 of 17"},
+  "mean_T2": 0.983057,
+  "mean_T2_per_band": {"small": 0.999182, "medium": 0.99667, "large": 0.947986},
+  "T0_fails": 0,
+  "T1_boards": 0,
+  "counted_errors": 29
+ },
+ "vs_e9": {
+  "e9_clean_every_run": 43,
+  "lost": {
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": "2 opens (BOOT0, NRF_MOSI), neither a wide net; the board has 2 wide nets; no width error",
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": "2 opens (GND; Net-(R14-Pad2), a wide net at 0.8 mm); no width error",
+   "pcbench__wavegen_waveform-generator": "1 open (Net-(J4-Pad6)); the board has NO wide net, so the change is the 600 s budget or run-to-run spread (one run cannot tell)"
+  },
+  "gained": ["pcbench__kitspace_dropbot-front-panel", "pcbench__mearm-base-pcb_ServoPCB"],
+  "open_nets_source": "runs/referee/pcb-u6kj/e10_v34/open_nets.py (first DRC after refill, informational; equals the rows' opens 2, 2, 1)"
+ },
+ "table": "scoreboard/reports/e10-table-dev-v2-v34-r1.json",
+ "tool": "scoreboard/tools/e10_tables.py",
+ "tool_sha256": "2b34f3e4369e2e45f176602d47ca70a0001264a5d91151782df886be6f03301f",
+ "guard": "scoreboard/tools/e10_tree_rule.py (run tree 6be720d5 holds e10's content; main tree's RELEASES holds the e10 line)",
+ "E0": "tier vectors kept (results.jsonl, routed boards under run_dir); the runner keeps no KiCad DRC JSON, as for every e9 run; the three lost boards' first-DRC JSON is in runs/referee/pcb-u6kj/e10_v34/lost/",
+ "date": "2026-10-21"
+}
