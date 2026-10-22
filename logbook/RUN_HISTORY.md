@@ -678,3 +678,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | | logbook | | | | | | 7afc64bf | run history and failures updated |
 
 job-wait e10-v34-r1-20261021-151059 19
+near-cap referee 81
