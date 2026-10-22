@@ -15,5 +15,8 @@ cost without the pour.
 **How to apply:** name the base version's command by `git show <commit>:<candidate file>`, not by the current file.
 A no-job loop's spec must say FOREGROUND (Bash timeout 600000, "don't end the step before the rows exist"):
 pcb-axzf step 1 (10-22) ran "no job, each call under 10 min" as 2 background runs, ended its step, and both died at
-04:46 with no rows; that cost a builder step.
+04:46 with no rows; that cost a builder step. Again pcb-7ji9 (10-22 10:13): "foreground" stood only in STATUS
+Next, not in the bead; the builder's script ran 8 runs with `&` + `wait` via run_in_background and all died 26 s in.
+Put the exact call in the BEAD: "`bash <script>` in ONE Bash call, timeout 600000, NOT run_in_background". At REVIEW,
+check the loop's newest file mtime vs the step's commit time before trusting "results in <dir>" in a handoff.
 Related: [[plan-two-route-fast-loop-as-two-concurrent-jobs]].
