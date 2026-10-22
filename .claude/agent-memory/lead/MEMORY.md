@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: a print-only builder check gates the next step → rerun it with /usr/bin/python3 (pcbnew); gpu-run = main repo](review_print_only_check_rerun_with_system_python.md) — ldt0 s5 10-21
 - [PLAN: exploring block before a window step → close the done active task, exploring in_progress, window task open, no dep](plan_exploring_block_inprogress_window_open_no_dep.md) — ldt0/b68j 10-21
 - [REVIEW: plateau + new version → bar run's rows give best case + cluster (0 errs, 1-2 opens, untargeted); tail pending.txt](review_plateau_cluster_from_rows_and_pending_gap.md) — v37 10-21
 - [PLAN: owner question open at a line's last protected step → no-answer lever from the bar rows (0 opens + counted errors)](plan_unanswered_owner_question_pick_no_answer_lever.md) — Horticulture 10-21
