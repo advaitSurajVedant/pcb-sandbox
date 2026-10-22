@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: measure-then-lever task → check PART 2's "live" number has a gap ON its test boards; re-point by note](review_repoint_live_metric_to_measured_gap.md) — tidy-small m4/m5 10-22
 - [PLAN: human asks tidier routing on a full-clean band → NEW line, data step + renders, RFC "may numbers decide" (default guide)](plan_human_tidiness_on_saturated_band_new_line_and_decide_rfc.md) — tidy-small 10-21
 - [PLAN: confirm's run 2 ended → peek its clean set (runs/lead/*.py, e9_tables) before ordering run 3's launch](plan_peek_mid_confirm_run_before_last_launch.md) — v37 r2 10-21
 - [REVIEW: window 6/6 spent, earlier versions unscored → GATE DUE, pre-rule outcomes, builder to Never idle](review_window_spent_gate_waits_on_scores_never_idle.md) — v37/v38 10-21
@@ -80,31 +81,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [REVIEW: a check script's red can be stricter than the ruling; a scorer rerun only adds](review_check_script_red_vs_ruling_and_rerun_adds_only.md) — diff keys yourself; R10
 - [PLAN: a review ruling needs a pointer in the bead; route only changed boards](plan_ruling_in_review_file_needs_bead_pointer.md) — R9 was only in comms/reviews
 - [PLAN: write a fixed rule's legality clause relative to flag off](plan_rule_clause_relative_to_flag_off.md) — baseline failed "all parts inside"
-- [REVIEW: plateau before any version is scored — note, not park](review_plateau_before_first_score.md) — cluster + park cond.; pending screen = cluster now; inert lever = park at new window's step 1
-- [PLAN: side-line share deadline in the ledger beats a bead addendum's order](plan_share_deadline_in_ledger_beats_bead_addendum.md) — LAUNCH note rides side block's 1st call
-- [PLAN: pre-rule a new scorer rule's side effects on frozen lists; launch next task](plan_preRule_control_side_effects_and_launch_in_next_task.md) — Z-refill; gpu-run base commit
-- [REVIEW: designer copper through the FULL scorer is the release canary, not connectivity alone](review_designer_copper_control_through_full_scorer.md) — failed → measure first; 2nd: copy faults vs stricter rules; 3rd: transplant fails T0 by design; 4th: nets per cluster, stop triggers per band
-- [PLAN: cut a big method to its smallest routable form; routed fast loops outlast a step](plan_rescope_method_to_routable_form_and_routes_outlast_steps.md) — gpu-run on prior commit
-- [REVIEW: builder steps are short (Sonnet, 15-26 turns); 1-2 parts per step](review_builder_steps_short_one_part_per_step.md) — 5-part spec got 1
-- [REVIEW: turn counts from tokens.jsonl; split the next step up front](review_turn_cap_from_tokens_and_split_up_front.md) — referee cap 80
-- [REVIEW: Referee froze files a builder spec reads from staging](review_staged_files_frozen_repoint_builder_spec.md) — repoint bead + use scorer's rule fn
-- [PLAN: 2nd plan change puts a new task first; scorer work folded into an open release](plan_second_plan_change_defer_inprogress_and_fold_measure_into_open_release.md) — defer in_progress
-- [PLAN: a pre-approved release still needs the human's eval/VERSION bump](plan_preapproved_release_still_needs_version_bump.md) — release step ends with a bump request
-- [REVIEW: builder's "near" set looser than the spec; eval/ pin red mid-release](review_target_list_looser_than_spec_and_red_pin_mid_release.md) — recount by spec; Risk + bead note
-- [PLAN when the human replaces program.md (clean-boards plan)](plan_human_replaces_program_archive_close_and_restart_counts.md) — archive, close old tasks, counts to 0
-- [PLAN launching a multi-step wave series: safe side work and a runner gap](plan_long_wave_launch_side_work_and_runner_gap.md) — read post conditions; wrapper over eval/ edit
-- [REVIEW of a step done from a short order file; closing on green leaves the launch untasked](review_order_file_worked_and_closed_task_leaves_launch_untasked.md) — tell PLAN to create it
-- [PLAN of a long-carried step: re-check standing rules first](plan_recheck_standing_rules_before_carrying_next_line.md) — PIN RULE dropped by my Next line; verify counts
-- [REVIEW of a re-applied saved patch](review_reapply_saved_patch_reverse_check.md) — reverse --check at HEAD + HEAD guard alone
-- [A "row counts only if detail.X" rule needs X in the readers' DETAIL_KEYS](review_count_condition_needs_stored_detail_key.md) — rg DETAIL_KEYS before runs
-- [PLAN: last eval/ edit before the record step; read the scorer before speccing an answer](plan_eval_edit_before_record_step_and_read_scorer_for_answer.md) — suite lines name final tree
-- [REVIEW of reader plumbing: does a candidate-written rule file win?](review_reader_plumbing_candidate_writable_rule_file.md) — e2e inp = placed board; w1-keyed fix misses hidden path
-- [REVIEW: approved release needs reader code beyond the patch](review_release_needs_reader_code_beyond_approved_patch.md) — split ruling + veto line
-- [REVIEW of a scratch suite build: layout vs git size; "most X" list cut at [:N]](review_scratch_build_layout_git_size_and_top_n_cut.md) — check-ignore + du .git
-- [PLAN: record step + next step's scratch build; check write areas](plan_record_step_plus_scratch_build_and_write_area_check.md) — boards in data/ = builder's
-- [REVIEW of an approved apply taken back on a HEAD-reading test the acceptance turned red](review_apply_taken_back_on_head_reading_test.md) — accept tightened expected-red clause; fix next step's too
-- [PLAN when the long-awaited yes arrives (acceptance bumped eval/VERSION)](plan_yes_arrives_order_apply_step_only.md) — order only the apply step (the record needs its commit hash)
-- [REVIEW of a no-step cycle (waiting for the human's yes)](review_no_step_cycle_sessions_ended_and_risks_cut.md) — the waiting-cycle recipe (scripts to copy)
+- [Older entries (25, moved 2026-10-22, from 'REVIEW: plateau before any version is' on)](index_older_2026-10-22.md) — rg there first
 - [Older entries (68, moved 2026-10-16, from 'two clean pre-checks' on)](index_older_2026-10-16.md) — rg there for older cases
 - [Full titles and hooks of every entry as of 2026-10-13 12:00](index_hooks_full_2026-10-13.md) — rg there when a line is too short; olde…
 - [Older entries (77, from 'PLAN: a version from a fixed consequence' on)](index_older_2026-10-14.md) — rg there first for older cases
