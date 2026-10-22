@@ -57,9 +57,17 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
         return _pour(info, inp, out, t0, budget_s)
     info = _route_main(inp, out, budget_s, seed, t0)
     _via2(info, inp, out, t0, budget_s, seed)
+    if POUR_AFTER:  # pcb-axzf (v39): v37's pipeline with its full budget, the pour only in the time left
+        left = budget_s - (time.monotonic() - t0)
+        if left < pour.MIN_S + 10.0:
+            print("power-pour skipped: %.0f s left" % left, file=sys.stderr, flush=True)
+            info["pour"] = {"skipped": "time", "left_s": round(left, 1)}
+            return info
+        return _pour(info, inp, out, t0, budget_s)
     return info
 
 
+POUR_AFTER = False  # pcb-axzf (v39): `--power-pour-after` = v37's full pipeline, then the pour in the time left
 VIA2_COST = 0  # pcb-cjgt (tidy-small-v1): `--via-price-second N` = a second full pass with Freerouting's via cost N, small boards only
 VIA2_MAX_PADS = 120
 VIA2_MIN_S = 150.0  # the second pass needs at least this much of the budget left, else it is skipped
@@ -445,6 +453,9 @@ if __name__ == "__main__":
     if "--widest-first" in a:  # pcb-qehh (v39)
         a.remove("--widest-first")
         widthfirst.ENABLED = True
+    if "--power-pour-after" in a:  # pcb-axzf (v39)
+        a.remove("--power-pour-after")
+        globals()["POUR_AFTER"] = True
     if "--power-pour" in a:  # pcb-s3wl (v38)
         a.remove("--power-pour")
         pour.ENABLED = True
