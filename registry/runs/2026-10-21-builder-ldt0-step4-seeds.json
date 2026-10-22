@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-21-builder-ldt0-step4-seeds",
+ "role": "builder",
+ "task": "pcb-ldt0",
+ "hypothesis": "the step 3 pair MLP's lead over same_part (.525 vs .511) holds across 3 seeds (lead > 2 sd and > .02)",
+ "commit": "working tree (router/learn/grouping_torch.py --seed/--out/--no-save)",
+ "config": {"model": "MLP 18-64-64-1 as step 3", "epochs_run": 40, "device": "cpu"},
+ "dataset": "data/grouping split (69 train / 22 val), pads only, no hidden-test data",
+ "seeds": [0, 1, 2],
+ "budget": {"wall_s": 480, "gpu_h": 0},
+ "used": {"wall_s": 20, "gpu_h": 0},
+ "outputs": ["data/grouping/step4_seeds.json", "data/grouping/step4_seed{0,1,2}.json", "scripts/grouping_step4_summary.py"],
+ "informational_metrics": {"val_F1_per_seed": [0.525, 0.532, 0.607], "mean_F1": 0.555, "sd_F1": 0.045, "same_part_F1": 0.511, "lead_mean": 0.044, "holds": false},
+ "note": "Part B (pin-index feature) not run: features hold no pin index. Gate fails: step 5 feeds same_part groups."
+}

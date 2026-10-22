@@ -13,3 +13,7 @@ needed one more builder step (an opt-in --fr-version option in router/fr_keepout
 **How to apply:** when a spec's job depends on an env var or a scripts/ wrapper, put "add an opt-in option to the
 router/ script + foreground check" in the step BEFORE the launch, and say whether the edit is safe while another job
 imports that file (else a new router/ file). Related: [[plan-check-launch-path-and-submit-rule-matches-program]].
+Same trap, other input (REVIEW c20261021-182505-c1): pcb-ldt0's step 5 said "feed same_part groups to --bundle-order /
+--fr-bundle-first", but those switches build groups only from predict_groups on the input board (bundles.py docstring;
+nothing reads data/grouping/pred/). Before speccing "feed X to switch Y", rg where Y gets its input; a missing source =
+a code step before the job's launch step.
