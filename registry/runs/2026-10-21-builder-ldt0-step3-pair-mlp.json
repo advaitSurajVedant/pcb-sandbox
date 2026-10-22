@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-21-builder-ldt0-step3-pair-mlp",
+ "role": "builder",
+ "task": "pcb-ldt0",
+ "hypothesis": "a small torch MLP on pad/part/net-name pair features beats the best same-part baseline on val net-pair F1",
+ "commit": "working tree (router/learn/grouping_torch.py)",
+ "config": {"model": "MLP 18-64-64-1, BCE pos_weight, Adam 2e-3", "epochs_run": 40, "threshold": "picked on 10 held-out train boards", "device": "cpu 0-7,16-23", "neg_subsample_train": 0.25},
+ "dataset": "data/grouping split (69 train / 22 val), pads only, no hidden-test data",
+ "seeds": [0],
+ "budget": {"wall_s": 480, "gpu_h": 0},
+ "used": {"wall_s": 6, "gpu_h": 0},
+ "outputs": ["data/grouping/step3_model.json", "data/grouping/models/pair_mlp.pt", "data/grouping/pred/"],
+ "informational_metrics": {"val_pair_PRF_model": [0.712, 0.415, 0.525], "val_F1_same_part": 0.511, "val_F1_same_part_near": 0.361, "val_F1_rule": 0.064, "val_F1_old_mlp": 0.049, "margin_over_bar_F1": 0.014},
+ "status": "done"
+}

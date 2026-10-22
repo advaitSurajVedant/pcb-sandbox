@@ -1,12 +1,15 @@
 ---
 name: review-designer-own-errors-from-referee-tiers
-description: REVIEW check of a builder's "the board's rule errors are all the designer's own" claim — read the Referee's stored row tiers.T3_drc_errors vs T3_all; the builder's own scorer call can fail T0
+description: REVIEW: designer-own errors = Referee row tiers.T3_drc_errors vs T3_all; opens = tiers.detail.unconnected_legal; builder rescoring can fail T0
 metadata:
   type: feedback
 ---
 A builder claim "errors are the designer's own" is checked in the Referee's stored row, not the builder's file:
 `jq -c 'select(.board|test("<b>")) | .tiers | {T3_drc_errors, T3_all, T2_legal_completion}' runs/eval/<run id>/<suite>/results.jsonl`
 (T3_drc_errors = beyond the designer's own; T3_all = every error). Top-level T* keys are null; the tiers sit under `.tiers`.
+Opens per board = `.tiers.detail.unconnected_legal` (required connections = `.tiers.detail.required`); unclean =
+`select(.tiers.clean_pass|not)`. The e10 table json (scoreboard/reports/e10-table-*.json) has no per-board rows: list the
+close boards from results.jsonl in one jq call (REVIEW c20261021-170359-c1).
 
 **Why:** 2026-10-21 pcb-bcw0 step 3: the builder's own scorer call in step3a.json failed T0 ("an e9 rule set without its
 designer list (input.designer.json)"), so its claim rested only on the Referee rows (mppt T3 0/T3_all 8, pwm 0/47).
