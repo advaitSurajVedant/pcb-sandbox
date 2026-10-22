@@ -42,14 +42,17 @@ RIPUP_RESERVE_S = 0.0  # `--ripup-reserve S`: Freerouting's first job ends S sec
 STITCH = True  # v16 (pcb-kpn): same-net zone fills joined by through vias; `--no-stitch` = v15
 
 
+DANGLING_CLEAN = False  # pcb-bcw0 step 6: `--dangling-clean` deletes the routed stubs the scorer's DRC names (dangling.py)
+DANGLING_RESERVE_S = 40.0  # kept from the pipeline for the stub cleaner when it runs without the finisher
 FINISH_S = 0.0  # pcb-bcw0 (v37): `--finisher S` keeps S seconds after v34's pipeline for finisher.finish_inplace
 
 
 def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     """v34's pipeline in budget_s - FINISH_S, then (opt-in) our own finishing step in the reserve."""
-    if FINISH_S <= 0 or budget_s <= FINISH_S + 60:
-        return _route(inp, out, budget_s, seed)
     t0 = time.monotonic()
+    if FINISH_S <= 0 or budget_s <= FINISH_S + 60:
+        info = _route(inp, out, budget_s - (DANGLING_RESERVE_S if DANGLING_CLEAN else 0.0), seed)
+        return _dangling(info, inp, out, t0, budget_s) if DANGLING_CLEAN else info
     info = _route(inp, out, budget_s - FINISH_S, seed)
     left = budget_s - (time.monotonic() - t0) - 5.0
     try:
@@ -59,6 +62,21 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
             print(info["finisher"]["line"], file=sys.stderr, flush=True)
     except Exception as e:  # optional pass: never lose the routed board to it
         info["finisher"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+    info["total_s"] = round(time.monotonic() - t0, 2)
+    return _dangling(info, inp, out, t0, budget_s) if DANGLING_CLEAN else info
+
+
+def _dangling(info: dict, inp, out, t0: float, budget_s: float) -> dict:
+    if Path(out).exists():
+        try:
+            from router.fr_keepout import dangling
+            rules = Path(out).resolve().parent / "fr-work" / "input.kicad_pcb"
+            info["dangling"] = dangling.clean(out, rules if rules.exists() else inp, inp, t0 + budget_s - 3.0)
+            d = info["dangling"]
+            print("dangling-clean: rounds=%d deleted=%d left=%s" % (d["rounds"], d["deleted"], d["left"]),
+                  file=sys.stderr, flush=True)
+        except Exception as e:  # optional pass: never lose the routed board to it
+            info["dangling"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
     info["total_s"] = round(time.monotonic() - t0, 2)
     return info
 
@@ -321,6 +339,9 @@ if __name__ == "__main__":
         i = a.index("--ripup-reserve")
         RIPUP_RESERVE_S = float(a[i + 1])
         del a[i:i + 2]
+    if "--dangling-clean" in a:  # pcb-bcw0 step 6
+        a.remove("--dangling-clean")
+        DANGLING_CLEAN = True
     if "--finisher" in a:  # pcb-bcw0
         i = a.index("--finisher")
         FINISH_S = float(a[i + 1])

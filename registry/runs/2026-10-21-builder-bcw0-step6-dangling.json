@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-21-builder-bcw0-step6-dangling",
+ "role": "builder",
+ "task": "pcb-bcw0",
+ "hypothesis": "Horticulture's 2 counted errors are dangling stubs; deleting routed stubs the DRC names (repeated) makes it clean without touching clean boards",
+ "commit": "working tree (router/fr_keepout/dangling.py, __main__.py --dangling-clean, tests/test_dangling.py, scripts/bcw0_step6*.py)",
+ "config": {"budget_s": "stored route (no routing) + one 330 s wiring smoke", "switch": "--dangling-clean (v37)"},
+ "dataset": "Referee's stored v34 e10 run, Horticulture + 5 clean large boards",
+ "seeds": [0],
+ "budget": {"wall_s": 480, "gpu_h": 0},
+ "used": {"wall_s": 420, "gpu_h": 0},
+ "outputs": ["runs/builder/pcb-bcw0/step6.json", "runs/builder/pcb-bcw0/step6c/result.json", "runs/builder/pcb-bcw0/smoke6/"],
+ "informational_metrics": {"horticulture_stored": "0 opens, 2 -> 0 errors, clean", "clean_boards": "5 of 5 byte-identical", "candidate": "fr-keepout-v37"},
+ "status": "done"
+}
