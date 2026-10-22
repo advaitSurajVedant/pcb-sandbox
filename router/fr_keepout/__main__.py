@@ -17,7 +17,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import bundle_ripup, fallback, keepout, legalize, pour, repair, reroute, stitch, stub
+from router.fr_keepout import bundle_ripup, fallback, keepout, legalize, pour, repair, reroute, stitch, stub, widthfirst
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -135,6 +135,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
         info["bundle_first"] = {"bundles": len((data or {}).get("bundles", []))}
         if data:
             text, info["bundle_first"]["nets_moved"] = netorder.reorder(text, data["bundles"])
+    if widthfirst.ENABLED:  # pcb-qehh (v39): widened nets first in the DSN network section
+        text, info["widest_first"] = widthfirst.reorder(text)
     ses1_text = ""
     if STAGED:
         from router.fr_keepout import bundles, staged
@@ -363,6 +365,9 @@ if __name__ == "__main__":
         i = a.index("--ripup-reserve")
         RIPUP_RESERVE_S = float(a[i + 1])
         del a[i:i + 2]
+    if "--widest-first" in a:  # pcb-qehh (v39)
+        a.remove("--widest-first")
+        widthfirst.ENABLED = True
     if "--power-pour" in a:  # pcb-s3wl (v38)
         a.remove("--power-pour")
         pour.ENABLED = True

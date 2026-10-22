@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: window 6/6 spent, earlier versions unscored → GATE DUE, pre-rule outcomes, builder to Never idle](review_window_spent_gate_waits_on_scores_never_idle.md) — v37/v38 10-21
 - [PLAN: owner yes on a scorer rule mid-release → fold into staged release, launch step alone, lever on stored routes first](plan_owner_yes_scorer_rule_fold_and_stored_route_lever.md) — pours 10-21
 - [REVIEW: screen GAIN → undefer confirm + pre-rule the carrying board (spread boards carry nothing) + plateau landing](review_screen_gain_preRule_carrying_board.md) — v37 10-21
 - [PLAN: measuring slot free while a screen job runs → defer screen, run shown-only release w/ tiers-unchanged + bump-after-confirm](plan_release_beside_pending_confirm_guard.md) — nc4l s3 10-21
