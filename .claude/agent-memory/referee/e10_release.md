@@ -6,7 +6,10 @@ metadata:
 ---
 pcb-u6kj (owner's answers (a) and (c) of 2026-10-20 15:02). Owner set eval/VERSION = e10 in 6be720d5 (10-20 18:25).
 CLOSED 10-21 18:20. RELEASES lines e10, dev-v2-rs2, place-v2-rs2 = 6be720d5. Guard scoreboard/tools/e10_tree_rule.py.
-PROTOCOL.md has NO e10 section: noted on pcb-nc4l to add it with the next release.
+PROTOCOL.md has NO e10 section ON PURPOSE: eval/PROTOCOL.md is under eval/, pinned by blob in e10_tree_rule.py (only
+RELEASES exempt), so editing it turns the guard red in the main tree (I did it 10-21 19:00 and restored it). Draft:
+runs/referee/pcb-9f4t/protocol-e10-section.md; it goes in with the next release's staged content (note on pcb-nc4l).
+E0 for e10 dev runs = pcb-9v24 (after the running jobs).
 
 Staged code: eval/wide.py, suites eval/suites/rs/dev-v2-rs2 (manifest "budget" 600) and place-v2-rs2;
 run_suite.budget_of; metrics.EVALUATOR "e10". Width reaches the router only through .kicad_pro classes, the scorer
