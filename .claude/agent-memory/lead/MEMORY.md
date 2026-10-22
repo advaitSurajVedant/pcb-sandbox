@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: tidy candidate → recompute builder table with the Referee's MEDIAN-per-band rule before any screen](plan_tidy_candidate_check_referee_median_rule.md) — via pass 10|0 = M 0, 10-22
 - [REVIEW: candidate registered on an unscored sibling's command (not the specced base) → screen follows sibling's word; else base copy PART 0](review_registered_on_unscored_sibling_command.md) — v41 10-22
 - [REVIEW: "closer to designer" overshoot on a number the owner asked to cut (vias) → one-sided, rule before Referee looks](review_closer_to_designer_one_sided_for_owner_reduce_numbers.md) — n9um 10-22; m4 "more of" one-sided too; per size band
 - [PLAN: owner yes on a new gain rule for a parked line → reopen active, fresh window, ADR, release with pre-fixed pick rule](plan_owner_yes_new_gain_rule_reopen_and_adr.md) — tidy (A) 10-22
