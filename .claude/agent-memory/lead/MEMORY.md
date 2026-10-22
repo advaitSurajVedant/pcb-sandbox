@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: owner yes on a scorer rule mid-release → fold into staged release, launch step alone, lever on stored routes first](plan_owner_yes_scorer_rule_fold_and_stored_route_lever.md) — pours 10-21
 - [REVIEW: screen GAIN → undefer confirm + pre-rule the carrying board (spread boards carry nothing) + plateau landing](review_screen_gain_preRule_carrying_board.md) — v37 10-21
 - [PLAN: measuring slot free while a screen job runs → defer screen, run shown-only release w/ tiers-unchanged + bump-after-confirm](plan_release_beside_pending_confirm_guard.md) — nc4l s3 10-21
 - [REVIEW: exploring line's last 2 protected steps, no gain → ceiling test with designer labels, pre-ruled park](review_exploring_line_end_spend_on_ceiling_test.md) — ldt0 s8 10-21; 2nd check NO → new RFC, defer measure
@@ -12,7 +13,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [REVIEW: a builder RFC without "status: open" header is uncounted → add header + lead "In short" + [human] line](review_builder_rfc_needs_status_header.md) — pour zone 10-21
 - [REVIEW: builder did a 2-step block in 1 step → count 1, next builder step stays on that line](review_compressed_block_keeps_next_step_on_line.md) — ldt0 10-21
 - [Job progress = wc -l of results.jsonl in the job's worktree runs/wt/<plan name>/runs/eval/...](plan_job_progress_in_worktree_results_jsonl.md) — out.log empty
-- [REVIEW: "errors are the designer's own" → Referee row .tiers.T3_drc_errors vs T3_all; opens = detail.unconnected_legal](review_designer_own_errors_from_referee_tiers.md) — bcw0 s3; e10 close list
+- [REVIEW: "errors are the designer's own" → Referee row .tiers.T3_drc_errors vs T3_all; opens = detail.unconnected_legal](review_designer_own_errors_from_referee_tiers.md) — bcw0 s3; report "opens" col ≠ it (mppt 9 vs 1)
 - [PLAN: opens-fixing step → PART A = target's errors beyond designer's own? + prior task's close reason](plan_opens_target_check_errors_beyond_designer.md) — pwm 47 errs; 15lw "no time"
 - [REVIEW: measuring share = recount last 20 builder/Referee commits; idle waits don't count](review_recount_measuring_share_from_commits.md) — "5+1" was 3; above cap → defer the in_progress Referee measure
 - [PLAN: new plan re-lists parked lines → git diff program.md per line; same text = park stands](plan_new_plan_diff_program_lines_before_reopening.md) — placement 10-21; notes via python bd call
