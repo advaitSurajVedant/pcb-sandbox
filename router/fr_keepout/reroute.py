@@ -22,7 +22,8 @@ PROTECT = True  # existing wires become (type protect): Freerouting may only add
 EARLY_AT_S = 0.0   # v32 (pcb-vfti): `--reroute-early`: >0 = elapsed second (of the route) by which the stage ends when over EARLY_OPEN open
 EARLY_OPEN = 8
 EARLY_T0 = None    # monotonic start of the route, set by __main__
-MAX_FR_S = 120.0   # cap on the second Freerouting run
+EXTRA_FR_ARGS: list[str] = []  # tidy-small: extra Freerouting options for every run (set by `--fr-via-cost N`); empty = champion
+MAX_FR_S = 120.0  # cap on the second Freerouting run
 NET_WIDTH = False  # v25 (pcb-qckl): `--reroute-net-width` widens the second pass's wires to their class width
 KEEPOUT_SCALE = 1.0 #  starved-pad keepout half-size = scale * the radius used to delete copper there
 
@@ -105,6 +106,7 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
                f"--router.job_timeout={base._hms(job)}"]
         if no_fanout:
             cmd.append("--router.fanout.enabled=false")
+        cmd += EXTRA_FR_ARGS
         log = work / f"freerouting2-{n}.log"
         with open(log, "w") as lf:
             try:
