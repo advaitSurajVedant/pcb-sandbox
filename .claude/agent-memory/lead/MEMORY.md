@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: plateau + new version → bar run's rows give best case + cluster (0 errs, 1-2 opens, untargeted); tail pending.txt](review_plateau_cluster_from_rows_and_pending_gap.md) — v37 10-21
+- [PLAN: owner question open at a line's last protected step → no-answer lever from the bar rows (0 opens + counted errors)](plan_unanswered_owner_question_pick_no_answer_lever.md) — Horticulture 10-21
 - [REVIEW: a builder RFC without "status: open" header is uncounted → add header + lead "In short" + [human] line](review_builder_rfc_needs_status_header.md) — pour zone 10-21
 - [REVIEW: builder did a 2-step block in 1 step → count 1, next builder step stays on that line](review_compressed_block_keeps_next_step_on_line.md) — ldt0 10-21
 - [Job progress = wc -l of results.jsonl in the job's worktree runs/wt/<plan name>/runs/eval/...](plan_job_progress_in_worktree_results_jsonl.md) — out.log empty

@@ -1,0 +1,102 @@
+{
+ "suite": "place-v2-rs2",
+ "tool": "scoreboard/tools/e10_tables.py",
+ "release": "e10",
+ "runs": [
+  {
+   "run": "joint-search-v5-place-v2-rs2-e10-pin34-r1",
+   "dir": "runs/eval/joint-search-v5-place-v2-rs2-e10-pin34-r1/place-v2-rs2",
+   "kind": "place",
+   "rows_sha256": "26f60d9e0cd75f0532fc27f6558e5ce00a4de84fd554c6c60f29b853f955bc18",
+   "tree": "908d491e99657029686b97b8196c1032daa0dade",
+   "guard": "scoreboard/tools/e10_tree_rule.py",
+   "table": {
+    "n": 35,
+    "bands": {
+     "small": {
+      "n": 12,
+      "clean": 11,
+      "mean_T2": 0.994949
+     },
+     "medium": {
+      "n": 18,
+      "clean": 7,
+      "mean_T2": 0.957286
+     },
+     "large": {
+      "n": 5,
+      "clean": 1,
+      "mean_T2": 0.808752
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 19,
+    "mean_T2": 0.94898,
+    "mean_T2_uncensored": 0.94898,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 35,
+    "T3_unmeasured": [],
+    "T3_all": 35,
+    "cap_flagged": [],
+    "P0_fails": [],
+    "layout_clean": {
+     "n": 19,
+     "side_by_side": 0.048323,
+     "wasted_mm2": 15.513095,
+     "via_spots": 10.842105,
+     "area_per_join_mm2": 7.526787
+    }
+   },
+   "t0_t1": {
+    "T0_fails": [],
+    "T1_boards": [
+     "NavigationThing_NavigationThing"
+    ],
+    "T1_unmeasured": []
+   },
+   "lost_vs_e9": {
+    "e9_runs": [
+     {
+      "dir": "runs/eval/joint-search-v5-place-v2-rs-e9-pin34-r1/place-v2-rs",
+      "rows_sha256": "549d5b891b82cd23d65bde15db561cd4464f0892f25885df894322b170eab0a7"
+     },
+     {
+      "dir": "runs/eval/joint-search-v5-place-v2-rs-e9-pin34-r2/place-v2-rs",
+      "rows_sha256": "c6a0317061a877d3b69144f654c22961727a078725d6fbd2accade68ba493b38"
+     },
+     {
+      "dir": "runs/eval/joint-search-v5-place-v2-rs-e9-pin34-r3/place-v2-rs",
+      "rows_sha256": "a982525d55b1f5be01945f2afeabf71e4fff5769da66b83468992506d52827b2"
+     }
+    ],
+    "e9_clean_every_run": 21,
+    "lost": [
+     {
+      "board": "avr_frs_shield_avr_frs",
+      "status": null,
+      "T0": true,
+      "T1": 0,
+      "T2": 0.8870967741935484,
+      "opens": 7,
+      "T3": 0,
+      "counted_types": {},
+      "runtime_s": 253.372
+     },
+     {
+      "board": "iCE40-IO_ICE40-IO_Rev_A",
+      "status": null,
+      "T0": true,
+      "T1": 0,
+      "T2": 0.9814814814814815,
+      "opens": 3,
+      "T3": 0,
+      "counted_types": {},
+      "runtime_s": 210.989
+     }
+    ],
+    "gained": []
+   }
+  }
+ ]
+}
