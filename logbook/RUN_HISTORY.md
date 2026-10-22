@@ -660,3 +660,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-20 02:13 | lead:PLAN (retry) | usage limit | 1 | 0/0 (0) | 0 | 0 | 578790ba | You've hit your weekly limit · resets 8am (America/Los_Angeles) |
 | | logbook | | | | | | b2a8d46e | run history and failures updated |
 
+job-wait e11-v40-r1-20261022-075056 60
