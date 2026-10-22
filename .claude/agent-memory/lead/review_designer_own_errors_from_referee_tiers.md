@@ -9,7 +9,9 @@ A builder claim "errors are the designer's own" is checked in the Referee's stor
 (T3_drc_errors = beyond the designer's own; T3_all = every error). Top-level T* keys are null; the tiers sit under `.tiers`.
 Opens per board = `.tiers.detail.unconnected_legal` (required connections = `.tiers.detail.required`); unclean =
 `select(.tiers.clean_pass|not)`. The e10 table json (scoreboard/reports/e10-table-*.json) has no per-board rows: list the
-close boards from results.jsonl in one jq call (REVIEW c20261021-170359-c1).
+close boards from results.jsonl in one jq call (REVIEW c20261021-170359-c1). The screen report's "opens bar/cand"
+column is NOT unconnected_legal: mppt-2420 v37 r1 reads 9 there, unconnected_legal 1 (one island = several required
+joins; PLAN c20261021-204058-c1). Per-board rows live in runs/eval/<run>/<suite>/<board>/results.jsonl (no top-level file).
 
 **Why:** 2026-10-21 pcb-bcw0 step 3: the builder's own scorer call in step3a.json failed T0 ("an e9 rule set without its
 designer list (input.designer.json)"), so its claim rested only on the Referee rows (mppt T3 0/T3_all 8, pwm 0/47).

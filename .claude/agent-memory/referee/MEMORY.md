@@ -1,7 +1,7 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending. One short line an entry: status, NEXT, the one lesson; detail goes in the topic file.
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
-- [v37 screen](v37_screen.md) — pcb-9f4t: r1 screen GAIN 44 vs 42; NEXT make_plan_rep.py gate r2 (needs eval/ committed), bare gpu-run r2, then r3
+- [v37 screen](v37_screen.md) — pcb-9f4t: r1 screen GAIN 44 vs 42; r2 LAUNCHED 10-21 20:52 (e10-v37-r2-20261021-205251); NEXT gate r3 + bare gpu-run r3
 - [structure score steps 1-3](structure_score_step1.md) — pcb-nc4l: checks NO twice; step 3 e11 STAGED (keyed record, no rs3; rescore 91/91 same); NEXT bump RFC + PROTOCOL 14/15; staging e11 fails the e10 guard → only_e11_stage
 - [e10 release](e10_release.md) — pcb-u6kj CLOSED 10-21: bars dev-v2 v34 42/56 (.983057), place-v2 js-v5 19/35 (.94898); dev keeps no DRC JSON (pcb-9v24); eval/PROTOCOL.md is guard-pinned: edit only inside a release
 - [bd notes append](bd_notes_append.md) — `bd update --notes` REPLACES the lead's notes; always --append-notes
