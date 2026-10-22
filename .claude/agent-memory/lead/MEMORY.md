@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: tidy line's last step → 2nd number = most boards on the lever's far side of designer, in the band; queue Never-idle reopen blocked-by](plan_last_window_step_pick_number_by_over_designer_count.md) — m3 medium 8/11 vs m6 6/11, 03uu 10-22
 - [PLAN: lever pushes a two-sided tidy number one way → first count boards where ours is above vs below the designer](plan_two_sided_tidy_number_check_side_before_lever.md) — straighten 11|12; per BAND, 2 numbers in 1 band; pack moved m5 only → stack a 2nd lever, same band 10-22; bd --deps blocks:X = new blocks X (wrong way)
 - [PLAN: confirm can't change line_gain (bar board lost in r1, no excusal) → don't launch; no agent can stop a job](plan_futile_confirm_holds_slot_no_job_stop.md) — v40 r23 10-22
 - [PLAN: screen GAIN but a bar board lost in every recent screen → per-stage candidate.log compare; fix version replaces confirm](plan_repeat_lost_board_stage_compare_before_confirm.md) — Hort dangling 21 vs 0/9/9 10-22
@@ -76,28 +77,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [PLAN: a placement tie-break may be router spread — compare placed bytes; check the cluster type is counted](plan_placement_tie_break_check_placed_bytes.md) — v6/js3 = v4 bytes; h3nd: e9=e10 placed = widths lost it (router side)
 - [REVIEW: a time-split or added post-routing stage needs near-budget clean boards in its fast loop](review_time_split_change_needs_clean_boards_in_fast_loop.md) — v31; v39-v42 lost Horticulture to time 10-22
 - [REVIEW: a rule's number must be readable for that run kind (hidden counts = human-only)](review_check_rule_number_visible_for_run_kind.md) — launch, human reads; on yes: defer bead, drop CPU dep
-- [PLAN: builder OFF control unclean where Referee is clean → check argv vs registered command](plan_fast_loop_must_run_registered_command.md) — v29 lacked v25 switches
-- [REVIEW: submit by intent when the stage kept nothing on the "lost" boards; check best case vs bar](review_submit_by_intent_when_stage_kept_nothing.md) — +1 small never gains; fallback.before = upstream
-- [PLAN: hidden-only release edits eval/ tree → launch suite jobs first; post-release runs must label e9](plan_hidden_only_release_edits_eval_tree_label.md) — fix promo rule
-- [REVIEW: cell-swap note = `git show <HEAD>:methods.md`; bound a field deviation, don't redo](review_cell_swap_note_points_to_git_show.md) — ledger 420 KB
-- [PLAN: after blind side changes failed, block step 1 = owner test on stored routes](plan_owner_test_after_blind_side_changes.md) — A* w/ and w/o tracks; bd dep orders router after; place run 19 min
-- [PLAN: name the scorer path of the suite's kind; side share 1 in 4 = due within 6 steps](plan_name_suite_kind_scorer_path_and_side_share_window.md) — run_suite→metrics.tiers
-- [REVIEW: first release table w/o verdict or launch: judge per board, Best rule restarts count](review_first_release_scores_restart_count_and_missed_launch.md) — re-order in bead
-- [PLAN: a screen gain is confirmed by the candidate's 2 more runs only; check hidden scorer](plan_screen_gain_confirm_without_champion_reruns.md) — champion's 1 run = every run; set the order in_progress + pause note; hidden check at launch
-- [PLAN: a finished run inside a live job gives the cluster + a Referee table task](plan_finished_run_inside_live_job_gives_cluster_and_referee_table.md) — summary.json per run; band in input.rules.json
-- [REVIEW: split a broad MIXED placement cluster by owning stage](review_split_cluster_by_owner_stage.md) — annular = inner router, opens = placer
-- [REVIEW: read a running batch's first rows; A+B in one call loses both](review_read_batch_first_rows_per_side_results.md) — export-dsn 3/6; taskset refused
-- [PLAN: side block's cluster from stored routes re-scored, no routing](plan_cluster_from_stored_routes_rescored.md) — e2e.score route_fn; post-pass lever = stored s0/ files, no job
-- [PLAN: check an ordered launch's script path; submit rule = program.md's "fixes"](plan_check_launch_path_and_submit_rule_matches_program.md) — scripts/ exits 64; `-m` refused (2x: rg LAUNCH.txt); add closest boards
-- [REVIEW: A vs B open counts must come from the same result field](review_compare_counts_from_same_stage_field.md) — fr 22 vs end 45; open = suite_nets - made, IN the bead
-- [REVIEW: undefer = undefer + in_progress, or claim skips it; hold a request filed before green](review_undefer_needs_in_progress_and_held_request.md) — status: held
-- [REVIEW: a role's wrapper that makes gpu-run run uncommitted scripts — rule it out](review_wrapper_around_human_tool_guard.md) — rg the tool's guard; R13
-- [REVIEW: checks that ran before the step's last code edit don't accept](review_acceptance_ran_before_last_code_edit.md) — mtimes; rerun via gpu-run first; R12
-- [REVIEW: an exact-value acceptance needs repeat runs of that board first](review_exact_value_acceptance_needs_repeat_runs.md) — capped KiCad report is a draw; R11
-- [PLAN: trim 4 KB ledger cells with an archiving script; edit cells, don't append](plan_trim_ledger_cells_by_archiving_script.md) — every briefing reads the table
-- [REVIEW: a check script's red can be stricter than the ruling; a scorer rerun only adds](review_check_script_red_vs_ruling_and_rerun_adds_only.md) — diff keys yourself; R10
-- [PLAN: a review ruling needs a pointer in the bead; route only changed boards](plan_ruling_in_review_file_needs_bead_pointer.md) — R9 was only in comms/reviews
-- [PLAN: write a fixed rule's legality clause relative to flag off](plan_rule_clause_relative_to_flag_off.md) — baseline failed "all parts inside"
+- [Older entries (22, moved 2026-10-22 b, from 'PLAN: builder OFF control unclean where ' on)](index_older_2026-10-22b.md) — rg there first
 - [Older entries (25, moved 2026-10-22, from 'REVIEW: plateau before any version is' on)](index_older_2026-10-22.md) — rg there first
 - [Older entries (68, moved 2026-10-16, from 'two clean pre-checks' on)](index_older_2026-10-16.md) — rg there for older cases
 - [Full titles and hooks of every entry as of 2026-10-13 12:00](index_hooks_full_2026-10-13.md) — rg there when a line is too short; olde…
