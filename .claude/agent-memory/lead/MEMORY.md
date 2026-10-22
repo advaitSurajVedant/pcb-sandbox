@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: park the last active line + a reopen already queued → Never idle = that reopen, no WAITING; update the [human] line](review_park_last_active_line_never_idle_to_queued_reopen.md) — tidy-small 10-22
 - [REVIEW: fast-loop loss on a board the switch skipped = spread → note on the spread-check bead, pre-rule (a)](review_inert_switch_board_loss_is_spread_evidence.md) — cjgt s6 10-22
 - [PLAN: reopen rerun from stored state beside a job → control setting <2 of 3 clean = VOID; step after the launch](plan_reopen_rerun_beside_job_needs_control_void_clause.md) — pcb-f1t0 10-22
 - [REVIEW: park on a 1-run 1-board loss, upstream equal → reopen step 1 = rerun later stages from stored state, both settings](review_park_on_one_board_loss_split_spread_from_stored_upstream.md) — v38 10-22
@@ -26,7 +27,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [PLAN: opens-fixing step → PART A = target's errors beyond designer's own? + prior task's close reason](plan_opens_target_check_errors_beyond_designer.md) — pwm 47 errs; 15lw "no time"
 - [REVIEW: measuring share = recount last 20 builder/Referee commits; idle waits don't count](review_recount_measuring_share_from_commits.md) — "5+1" was 3; idle/lost steps DO fill the 20; above cap → defer the in_progress Referee measure
 - [PLAN: new plan re-lists parked lines → git diff program.md per line; same text = park stands](plan_new_plan_diff_program_lines_before_reopening.md) — placement 10-21; notes via python bd call
-- [PLAN: deferred job ENDED + mechanical park clause → read it at PLAN (out.log + rg switch line), park, next line steps](plan_job_ended_read_park_clause_at_plan.md) — fr-time600 step 8; fr-v250 (banner rg; last line → WAITING)
+- [PLAN: deferred job ENDED + mechanical park clause → read it at PLAN (out.log + rg switch line), park, next line steps](plan_job_ended_read_park_clause_at_plan.md) — fr-time600 step 8; fr-v250 (banner rg; last line → WAITING); tidy s8: lever acted → builder reads, fix next task's WHEN
 - [REVIEW: new router/ code (or env-var lever) can't reach a gpu-run job that step → code step, THEN launch step](review_env_only_lever_needs_router_option_before_job.md) — fr-v250; ldt0 s8 lost a step; rg the switch's input
 - [PLAN: plateau cluster: "time-bound" must drop with the bigger budget; "room" → DSN vs class clearance first](plan_plateau_cluster_check_budget_delta_and_dsn_clearance.md) — fr-time600: neither
 - [REVIEW: job done but a measure goes first → open + bd dep on it, not in_progress; fix-vs-split = smallest fix + hard split](review_block_deferred_task_on_next_measure_with_dep.md) — n67j/rrra; freed or supervisor-reopened → set in_progress (claim skips open+owner; 7rus 10-22)

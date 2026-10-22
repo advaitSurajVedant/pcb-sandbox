@@ -18,3 +18,6 @@ builder step to fr-v250 at once. See [[review-check-credited-stage-ran-and-bg-lo
 rule) to the builder. 2nd use: fr-v250 (PLAN c20261020-181053-c1): a version-swap lever has no log "line" of
 its own; check the tool's banner instead (`rg -l "Freerouting 2.5.0" -g freerouting_0.log` = 13 of 13). If it
 was the last open line and the human question is already asked: park + WAITING FOR OWNER, no new task.
+3rd case (tidy-small step 8, PLAN c20261022-035037-c1): run.log showed the gate acting on targets (fewer vias
+kept on 6 of 11), so NOT mechanical: undefer + in_progress for the builder's read, and rewrite the next line's
+task if its WHEN says "only while job X runs" (pcb-f1t0 would have been blocked forever).
