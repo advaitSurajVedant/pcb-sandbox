@@ -20,4 +20,10 @@ Step 3 PREP done 10-21 c160345 (scoreboard only): score/freeze_record/record_of/
 selfcheck 56/56 + 35/35 exact; plan + PROTOCOL drafts in runs/referee/pcb-nc4l/s3/ (runs/ is git-ignored).
 - rs_cases.OVERLAY is REQUIRED per board: a new beside-file needs new suites (rs3 = rs2 + input.structure.json),
   never an edit of rs2; also e2e.CARRY_EXTS. The row block must never raise (an exception in tiers() = error row).
-NEXT: step 3 proper per s3/PLAN.md once e10 is recorded ([[e10-release]]). Weights: owner's answer first (pcb-02v7).
+Owner answered (a) 10-21 16:17: VERSION 3 (958e275a) = open spaces, wasted, via spots per connection drawn.
+10-21 c190712 REPEAT CHECK: runs/referee/pcb-nc4l/check_e10.py IMPORTS check_stage (rules unchanged, sha e6b306f0) and
+only swaps inputs (e10 runs, V3, suite after "-e10-"); self-check e9 273 + e10 91; outputs in pcb-nc4l/e10/.
+V3 records keep raw layout numbers in version.detail.raw (compare stored rows against raw, never the per-connection).
+RESULT: NO (second no), D -0.0345 p 0.589; report scoreboard/reports/structure-check-e10.md (+5-line owner note).
+Self-check 252/273 e9, 84/91 e10 (the 7 = deleted-copper boards). Whole step took 41 s of compute.
+NEXT: step 3 = release with the score SHOWN ONLY (counts False), after the lead's measuring recount; no weight fitting.

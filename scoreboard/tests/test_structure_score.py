@@ -238,6 +238,25 @@ def test_block_never_raises():
     assert "error" in ss.block(None, _rec(), LAY)
 
 
+def test_connections_drawn_counts_pads_joined_by_their_own_nets_copper():
+    pads = [pad("U1", "A", 0, 0), pad("J1", "A", 10, 0), pad("R1", "A", 5, 5),  # A: two of three joined -> 1
+            pad("U1", "C", 0, 4), pad("J1", "C", 10, 4),                        # C: crossed by net X only -> 0
+            pad("U1", "", 0, 6), pad("J1", "", 10, 6)]                          # no net name: not counted
+    board = {"pad_list": pads, "wires": [wire(0, 0, 10, 0), wire(0, 4, 10, 4, net="X"), wire(0, 6, 10, 6, net="")],
+             "vias": []}
+    assert ss.connections_drawn(board) == 1
+    # B: F.Cu wire, a via, a B.Cu wire to a pad on F.Cu only: no shared layer at the far pad until a via sits there
+    pb = [pad("U1", "B", 0, 2), pad("J1", "B", 10, 2)]
+    ws = [wire(0, 2, 5, 2, net="B"), wire(5, 2, 10, 2, net="B", layer="B.Cu")]
+    span = frozenset({"F.Cu", "B.Cu"})
+    one_via = [(5, 2, 0.6, span, "B")]
+    assert ss.connections_drawn({"pad_list": pb, "wires": ws, "vias": one_via}) == 0
+    assert ss.connections_drawn({"pad_list": pb, "wires": ws, "vias": one_via + [(10, 2, 0.6, span, "B")]}) == 1
+    assert ss.per_connection({"open_spaces": 4, "wasted_mm2": 1.0, "via_spots": 2, "side_by_side": 3}, 2) == {
+        "open_spaces": 2.0, "wasted_mm2": 0.5, "via_spots": 1.0, "side_by_side": 3}
+    assert ss.per_connection({"open_spaces": 4}, 0) == {"open_spaces": None}
+
+
 def test_area_of_rebuilds_the_outline_with_holes():
     a = ss.area_of([{"outer": [[0, 0], [10, 0], [10, 10], [0, 10]], "holes": [[[2, 2], [4, 2], [4, 4], [2, 4]]]}])
     assert a.area == pytest.approx(96.0)
