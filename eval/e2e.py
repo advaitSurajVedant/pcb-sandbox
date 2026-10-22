@@ -54,7 +54,8 @@ DETAIL_KEYS = ("required", "unconnected_legal", "error_types", "shorts", "delete
                "capped_types", "wirelength_mm", "hpwl_mm", "integrity", "error", "neck_check", "track_width_limit",
                "rule_set", "counted_types", "left_out", "designer_capped", "teardrops",
                "required_joins", "layout", "zone_refill",
-               "cap_rerun", "cap_unknown", "cap_counted")  # e9 (R9-R11: KiCad report limits)
+               "cap_rerun", "cap_unknown", "cap_counted",  # e9 (R9-R11: KiCad report limits)
+               "structure")  # e11 (pcb-nc4l): the structure score, shown, counts for nothing
 _WARM_LOCK = threading.Lock()
 
 
