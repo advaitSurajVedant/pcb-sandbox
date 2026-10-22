@@ -28,4 +28,7 @@ T1 0, mean T2 .983057; lost vs e9 every-run 43: NunchukRF, poncho (wide-net open
 scoreboard/tools/e10_tables.py (imports e9_tables; --e9 DIRS gives the lost list). IDENTITY LESSON: the e10 guard
 FAILS on 6be720d5 itself (RELEASES has no e10 line there) -> e10_tables checks content == e10 on the run tree + guard
 ok on the main working files. A guard that wants the record line can't pass the approval commit: say so at launch.
-js-v5 job e10-js5-r1-20261021-171303 (launch.json has the read command). NEXT: read it, place bar, close pcb-u6kj.
+js-v5 job e10-js5-r1-20261021-171303 (launch.json has the read command; 25/35 rows at 17:49, ~0.7 rows/min).
+e10_js5/open_nets.py = place twin (placed.kicad_pcb rules); e9 sides = joint-search-v5-place-v2-rs-e9-pin34-r{1,2,3}.
+Waiting: a background waiter script (run_in_background) is allowed, a foreground wait is not.
+NEXT: read it (+ --e9 the 3 runs), place bar e10-bar-place-v2-js5, close pcb-u6kj.
