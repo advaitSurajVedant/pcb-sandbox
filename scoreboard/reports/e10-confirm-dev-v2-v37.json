@@ -1,0 +1,331 @@
+{
+ "tool": "scoreboard/tools/gain_e10.py",
+ "release": "e10",
+ "cfg": {
+  "suite": "dev-v2-rs2",
+  "bar": "runs/eval/fr-keepout@v34-e10-r1/dev-v2-rs2",
+  "bar_name": "fr-keepout@v34 (e10 run 1)",
+  "bar_rows_sha256": "48b5a601e6a694f69d8fd5a27e85f59c2147e734090baa8ee22d53ed4d44ea2b",
+  "cand": [
+   "runs/eval/fr-keepout@v37-e10-r1/dev-v2-rs2",
+   "runs/eval/fr-keepout@v37-e10-r2/dev-v2-rs2",
+   "runs/eval/fr-keepout@v37-e10-r3/dev-v2-rs2"
+  ],
+  "cand_name": "fr-keepout@v37",
+  "new_switches": [
+   "--dangling-clean"
+  ],
+  "screen": "scoreboard/reports/e10-screen-dev-v2-v37-r1.json",
+  "e9": [
+   "runs/eval/fr-keepout@v34-e9-r1/dev-v2-rs",
+   "runs/eval/fr-keepout@v34-e9-r2/dev-v2-rs",
+   "runs/eval/fr-keepout@v34-e9-r3/dev-v2-rs"
+  ],
+  "records": [
+   "runs/referee/pcb-9f4t/record.json",
+   "runs/referee/pcb-9f4t/record_r2.json",
+   "runs/referee/pcb-9f4t/record_r3.json"
+  ],
+  "out": "scoreboard/reports/e10-confirm-dev-v2-v37"
+ },
+ "runs": {
+  "bar": {
+   "dir": "runs/eval/fr-keepout@v34-e10-r1/dev-v2-rs2",
+   "rows_sha256": "48b5a601e6a694f69d8fd5a27e85f59c2147e734090baa8ee22d53ed4d44ea2b",
+   "tree": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
+   "id": "fr-keepout@v34-e10-r1"
+  },
+  "cand1": {
+   "dir": "runs/eval/fr-keepout@v37-e10-r1/dev-v2-rs2",
+   "rows_sha256": "187a21ffcddeef5d9ad576b67fa2456789ae41b039e22a45ced0c382b8e8a624",
+   "tree": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
+   "id": "fr-keepout@v37-e10-r1"
+  },
+  "cand2": {
+   "dir": "runs/eval/fr-keepout@v37-e10-r2/dev-v2-rs2",
+   "rows_sha256": "9aefdfab8c36a36281f37ed6ff325fe5b6dab1f83baeeb12cd57457555e4e1dc",
+   "tree": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
+   "id": "fr-keepout@v37-e10-r2"
+  },
+  "cand3": {
+   "dir": "runs/eval/fr-keepout@v37-e10-r3/dev-v2-rs2",
+   "rows_sha256": "e980926df02e58b9daefffbf428b4a10c790380c36e695973fe79aecf5561be7",
+   "tree": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
+   "id": "fr-keepout@v37-e10-r3"
+  }
+ },
+ "e9": [
+  {
+   "dir": "runs/eval/fr-keepout@v34-e9-r1/dev-v2-rs",
+   "rows_sha256": "15edc8480ad5fc5fa38060de5c19757ea6356549387e33d3c4f8d0ad36cf8247"
+  },
+  {
+   "dir": "runs/eval/fr-keepout@v34-e9-r2/dev-v2-rs",
+   "rows_sha256": "6a5187f5279a22297c09597e14eb881ff44e8f9ae79f00df47cba77c5f742966"
+  },
+  {
+   "dir": "runs/eval/fr-keepout@v34-e9-r3/dev-v2-rs",
+   "rows_sha256": "dad0a7d005362c22f0b415523e6be1f661f4b00517938f7a17ded640e9daa2f5"
+  }
+ ],
+ "record": {
+  "fr-keepout@v37-e10-r1": {
+   "wall_s": 6623.2,
+   "cpu_s": 8706.9,
+   "load_start": [
+    0.43,
+    0.56,
+    3.38
+   ],
+   "load_end": [
+    4.35,
+    3.87,
+    6.28
+   ],
+   "censored": [],
+   "rc": 0
+  },
+  "fr-keepout@v37-e10-r2": {
+   "wall_s": 6387.0,
+   "cpu_s": 8377.1,
+   "load_start": [
+    1.25,
+    0.83,
+    1.49
+   ],
+   "load_end": [
+    1.93,
+    1.94,
+    2.81
+   ],
+   "censored": [],
+   "rc": 0
+  },
+  "fr-keepout@v37-e10-r3": {
+   "wall_s": 6333.4,
+   "cpu_s": 8247.2,
+   "load_start": [
+    0.41,
+    0.71,
+    1.75
+   ],
+   "load_end": [
+    2.55,
+    2.54,
+    2.03
+   ],
+   "censored": [],
+   "rc": 0
+  }
+ },
+ "line_gain": {
+  "verdict": "yes",
+  "rule": "program.md gain rule (Plateau and pivot rules), 3 candidate runs against the bar's 1 run: 1 more large board clean in every run, with no board lost, no T0/T1 added, mean T2 within 0.005; clean in every run 43 vs 42 (+1), large +1, lost 0, T0/T1 added 0, mean T2 -0.000844",
+  "vs": "fr-keepout@v34 (e10 run 1)"
+ },
+ "re_run": "none: r2 and r3 are the confirmation",
+ "verdict": "yes",
+ "rule": "program.md gain rule (Plateau and pivot rules), 3 candidate runs against the bar's 1 run: 1 more large board clean in every run, with no board lost, no T0/T1 added, mean T2 within 0.005; clean in every run 43 vs 42 (+1), large +1, lost 0, T0/T1 added 0, mean T2 -0.000844",
+ "conditions": {
+  "none_lost": true,
+  "no_T0_T1_added": true,
+  "mean_T2": true,
+  "more_clean": true
+ },
+ "failed": [],
+ "clean": {
+  "bar": 42,
+  "cand_every_run": 43,
+  "cand_per_run": [
+   44,
+   44,
+   44
+  ]
+ },
+ "bands": {
+  "small": {
+   "bar": 25,
+   "cand_every_run": 25,
+   "cand_per_run": [
+    25,
+    25,
+    26
+   ],
+   "gained": [],
+   "lost": []
+  },
+  "medium": {
+   "bar": 10,
+   "cand_every_run": 10,
+   "cand_per_run": [
+    11,
+    11,
+    10
+   ],
+   "gained": [],
+   "lost": []
+  },
+  "large": {
+   "bar": 7,
+   "cand_every_run": 8,
+   "cand_per_run": [
+    8,
+    8,
+    8
+   ],
+   "gained": [
+    "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4"
+   ],
+   "lost": []
+  }
+ },
+ "gained": [
+  "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4"
+ ],
+ "lost": [],
+ "added_T0_T1": [],
+ "mean_T2": {
+  "bar": 0.983057,
+  "cand_runs": [
+   0.981923,
+   0.982213,
+   0.982502
+  ],
+  "cand_mean_of_3": 0.982213,
+  "change": -0.000844
+ },
+ "flips": {
+  "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc": {
+   "band": "small",
+   "cand": [
+    {
+     "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 0.9787234042553191,
+     "opens": 1,
+     "T3": 0,
+     "counted_types": {},
+     "runtime_s": 17.997,
+     "clean": false
+    },
+    {
+     "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 0.9787234042553191,
+     "opens": 1,
+     "T3": 0,
+     "counted_types": {},
+     "runtime_s": 17.948,
+     "clean": false
+    },
+    {
+     "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 1.0,
+     "opens": 0,
+     "T3": 0,
+     "counted_types": {},
+     "runtime_s": 22.959,
+     "clean": true
+    }
+   ],
+   "bar_clean": false
+  },
+  "pcbench__wavegen_waveform-generator": {
+   "band": "medium",
+   "cand": [
+    {
+     "board": "pcbench__wavegen_waveform-generator",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 1.0,
+     "opens": 0,
+     "T3": 0,
+     "counted_types": {},
+     "runtime_s": 55.764,
+     "clean": true
+    },
+    {
+     "board": "pcbench__wavegen_waveform-generator",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 1.0,
+     "opens": 0,
+     "T3": 0,
+     "counted_types": {},
+     "runtime_s": 51.668,
+     "clean": true
+    },
+    {
+     "board": "pcbench__wavegen_waveform-generator",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 0.9931506849315068,
+     "opens": 1,
+     "T3": 0,
+     "counted_types": {},
+     "runtime_s": 65.589,
+     "clean": false
+    }
+   ],
+   "bar_clean": false
+  }
+ },
+ "layout_beside": {
+  "boards": 42,
+  "side_by_side": {
+   "n": 42,
+   "bar": 0.045347,
+   "cand": 0.045318
+  },
+  "wasted_mm2": {
+   "n": 42,
+   "bar": 31.230029,
+   "cand": 31.204761
+  },
+  "via_spots": {
+   "n": 42,
+   "bar": 15.261905,
+   "cand": 15.285714
+  },
+  "area_per_join_mm2": {
+   "n": 42,
+   "bar": 11.548903,
+   "cand": 11.548623
+  }
+ },
+ "censored": {
+  "bar": [],
+  "cand": [
+   [],
+   [],
+   []
+  ]
+ },
+ "cap_flagged": {
+  "bar": [],
+  "cand": [
+   [],
+   [],
+   []
+  ]
+ },
+ "counted_errors": {
+  "bar": 29,
+  "cand": [
+   0,
+   0,
+   1
+  ]
+ },
+ "rules": "(written 2026-10-22 00:45 PDT, cycle 20261022-002729-c1, after r3's job ended and before any row of r3 was\nread by the Referee (the lead's informational peek is not an input). Rule source: program.md \"Plateau and pivot\nrules\" (lines 100-102), the bead pcb-9f4t, and scoreboard/tools/e9_dev_gain.py and screen_e10.py, whose definitions\nthis tool keeps word for word where they apply. A change is a new tool, never an edit):\n  identity   every run (bar + 3 candidate runs) passes e10_tables.check_identity (meta evaluator e10, meta suite = cfg\n             suite, the run tree holds e10's content, the main tree passes the e10 guard or the e11 amendment\n             _e11_live). The bar's rows sha256 = cfg bar_rows_sha256 (the published bar table's). Each candidate\n             run's meta spec command = the bar's command + exactly cfg new_switches (other words identical, in order).\n             The first candidate run is the screened one: its rows sha256 = the screen report's (cfg screen). Every\n             rows sha256 is recorded before anything is tallied. Any problem: no verdict, no files.\n  board set  e9_tables.tally on each run (the suite file's boards, one row each; missing/extra/repeated = problem).\n  clean      e9_tables.is_clean AND not e9_tables.censored (a time-capped row is never clean; listed). A = the bar's\n             clean set (1 run = every run of the bar); C = boards clean in EVERY candidate run. Size band per board\n             from the suite file (small <= 120 pads, medium 121-250, large > 250).\n  gained     C - A; lost = A - C (a board clean in the bar's run and unclean in ANY candidate run is lost); per band.\n             \"noise\" beside a lost board when its clean status differs between cfg e9 runs of the bar's version; it\n             still counts as lost.\n  T0/T1      added = boards where, in ANY candidate run, the row has T0_integrity_ok not True while the bar's is True,\n             or T1_shorts > 0 or None while the bar's is 0 (screen_e10's new T0/T1, applied per run).\n  mean T2    the evaluator's rule (tally mean_T2: None as 0, over all boards); change = the candidate's mean of its 3\n             run means minus the bar's run mean; floor -0.005 (+1e-9 for rounding).\n  verdict    line_gain yes iff no board lost AND no T0/T1 added AND change >= floor AND (|C| - |A| >= 2 OR\n             (large boards in C) - (large boards in A) >= 1). Else no, each failed condition named. The structure /\n             layout numbers decide nothing (the owner's answer of 2026-10-21, option (a): shown for every board,\n             clean boards decide everything), so program.md's \"equal clean, structure better\" way is not applied;\n             the four e10 layout numbers on the boards in A & C are shown beside, never a condition.\n  re-run     none: r2 and r3 are the confirmation (the brief's \"at most one confirmation re-run of the boards that\n             changed\" is spent by them). No board is run a 4th time.\n  beside     per run clean counts per band; candidate flips (clean in some candidate runs, not all; per run facts);\n             censored and cap-flagged per run; wall and CPU per run from cfg records.\n  scope      the verdict only. A yes makes the candidate the line's best on this release and suite; under the\n             provisional-champion rule (program.md, Promotion) it becomes the line's champion marked provisional,\n             written by a separate champion step, not by this tool."
+}
