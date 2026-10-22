@@ -26,3 +26,4 @@ joint-search@v4 f51787f
 joint-search@v5 3361f63
 fr-keepout@v38 b4495fb
 fr-keepout@v41 e9ff2bd not screened: via pass alone M=0 by the tidy rule (builder pcb-g1np PART 0)
+fr-keepout@v40 da9944f

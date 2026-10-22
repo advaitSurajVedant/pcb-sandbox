@@ -36,9 +36,23 @@ def test_pin37_differs_from_pin34_only_in_name_commits_and_one_switch(pins):
     assert p37 != e2e.INNER_ROUTER  # the default pin (v21) is untouched
 
 
-def test_the_live_placement_pin_in_champions_is_still_pin34():
-    """The champions file moves its placement pin only with the pin37 bar (step 3), not with the spec file."""
+def test_the_e9_placement_record_keeps_pin34():
+    """place-v2-rs is the e9 record and keeps pin34 (the lead, REVIEW c20261022-075719-c1); the pin moved in a new
+    place-v2-rs2 entry (pcb-l0hq step 4)."""
     if not PIN34.exists():
         pytest.skip("no pin_v34.json in this tree (runs/ is not in git)")
     ch = json.loads((ROOT / "scoreboard/champions.json").read_text())
     assert ch["suites"]["place-v2-rs"]["inner_router"] == json.loads(PIN34.read_text())
+
+
+def test_place_v2_rs2_entry_pins_v37_with_the_pin37_bar(pins):
+    """The place-v2-rs2 entry's inner_router is pin_v37.json exactly, as place_suite reads it, and its numbers are the
+    published pin37 bar's (one e11 run)."""
+    p37, p34 = pins
+    s = json.loads((ROOT / "scoreboard/champions.json").read_text())["suites"]["place-v2-rs2"]
+    assert s["inner_router"] == json.loads(PIN37.read_text()) == p37
+    assert s["previous_inner_router"]["commit"] == p34["commit"] and s["champion"] == "joint-search@v5"
+    rep = json.loads((ROOT / s["champion_results"]).read_text())
+    assert s["champion_evaluator"] == "e11" and s["champion_runs"] == [rep["run_A"]["dir"]]
+    assert (s["champion_clean_every_run"], s["champion_mean_T2"]) == (rep["tally_A"]["clean"], rep["tally_A"]["mean_T2"])
+    assert s["confirmed_champion"]["name"] == "grid packing"

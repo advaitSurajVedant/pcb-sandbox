@@ -2,9 +2,9 @@
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending. One short line an entry: status, NEXT, the one lesson; detail goes in the topic file.
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
 - [tidy numbers e12](tidy_numbers_step1.md) — pcb-932l step 2 DONE 10-22: e12 STAGED, RFC open; main tree fails e11 guard on purpose (only_e12_stage); eval/ edit = rerun pin_e12.py
-- [v40 screen](v40_screen.md) — pcb-16b5 word GAIN 10-22; r2+r3 job e11-v40-r23 (~14:45); NEXT gain_e11.py gain_v40.json (NO likely: Horticulture lost in r1); parse only what the rule names
+- [v40 screen](v40_screen.md) — pcb-16b5 CLOSED 10-22: v40 line_gain NO (Horticulture lost 3/3); frozen e11 tools need the only_e12_stage wrapper (gain_v40_e12stage.py) until the e12 bump
 - [v39 screen prep](v39_screen_prep.md) — pcb-50m7 word 10-22: GAIN except the flipper; no r2/r3 (v40 replaces); DEFERRED; override = own script beside the frozen one
-- [pin37 move](pin37_move.md) — pcb-l0hq step 3 DONE: pin37 bar 19/35 = pin34, reopen (1) not met; NEXT step 4 champions.json pin move; `date` before writing times
+- [pin37 move](pin37_move.md) — pcb-l0hq CLOSED 10-22: champions suites.place-v2-rs2 = js-v5 under pin37 (19/35, .942332); place-v2-rs keeps pin34; `date` before writing times
 - [v37 screen](v37_screen.md) — pcb-9f4t CLOSED 10-22: v37 line_gain YES (43 vs 42, +Horticulture); gain_e10.py = e10 confirm tool; champion written (pcb-l0hq step 1)
 - [e11 record + v38 screen](e11_record_v38_prep.md) — pcb-zbd6 CLOSED 10-22: v38 NO GAIN (Horticulture lost), line_gain no; verdict fields added by a script after the frozen tool
 - [structure score steps 1-4](structure_score_step1.md) — e11 is live (88a24b80, 10-21); a PROTOCOL.md edit = its blob in E11_FILES

@@ -1,0 +1,400 @@
+{
+ "tool": "scoreboard/tools/gain_e11.py",
+ "release": "e11",
+ "cfg": {
+  "suite": "dev-v2-rs2",
+  "bar": [
+   "runs/eval/fr-keepout@v37-e10-r1/dev-v2-rs2",
+   "runs/eval/fr-keepout@v37-e10-r2/dev-v2-rs2",
+   "runs/eval/fr-keepout@v37-e10-r3/dev-v2-rs2"
+  ],
+  "bar_rows_sha256": [
+   "187a21ffcddeef5d9ad576b67fa2456789ae41b039e22a45ced0c382b8e8a624",
+   "9aefdfab8c36a36281f37ed6ff325fe5b6dab1f83baeeb12cd57457555e4e1dc",
+   "e980926df02e58b9daefffbf428b4a10c790380c36e695973fe79aecf5561be7"
+  ],
+  "bar_name": "fr-keepout@v37 (e10, runs 1-3)",
+  "bar_clean_every": 43,
+  "flippers": [
+   "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+   "pcbench__wavegen_waveform-generator"
+  ],
+  "bar_mean_T2": 0.982213,
+  "cand": [
+   "runs/eval/fr-keepout@v40-e11-r1/dev-v2-rs2",
+   "runs/eval/fr-keepout@v40-e11-r2/dev-v2-rs2",
+   "runs/eval/fr-keepout@v40-e11-r3/dev-v2-rs2"
+  ],
+  "cand_name": "fr-keepout@v40 (e11, runs 1-3)",
+  "new_switches": [
+   "--power-pour-after",
+   "--retry-left"
+  ],
+  "screen": "scoreboard/reports/e11-screen-dev-v2-v40-r1.json",
+  "records": [
+   "runs/referee/pcb-16b5/record.json",
+   "runs/referee/pcb-16b5/record_r23.json"
+  ],
+  "out": "scoreboard/reports/e11-confirm-dev-v2-v40"
+ },
+ "runs": {
+  "bar1": {
+   "dir": "runs/eval/fr-keepout@v37-e10-r1/dev-v2-rs2",
+   "rows_sha256": "187a21ffcddeef5d9ad576b67fa2456789ae41b039e22a45ced0c382b8e8a624",
+   "tree": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
+   "id": "fr-keepout@v37-e10-r1"
+  },
+  "bar2": {
+   "dir": "runs/eval/fr-keepout@v37-e10-r2/dev-v2-rs2",
+   "rows_sha256": "9aefdfab8c36a36281f37ed6ff325fe5b6dab1f83baeeb12cd57457555e4e1dc",
+   "tree": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
+   "id": "fr-keepout@v37-e10-r2"
+  },
+  "bar3": {
+   "dir": "runs/eval/fr-keepout@v37-e10-r3/dev-v2-rs2",
+   "rows_sha256": "e980926df02e58b9daefffbf428b4a10c790380c36e695973fe79aecf5561be7",
+   "tree": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
+   "id": "fr-keepout@v37-e10-r3"
+  },
+  "cand1": {
+   "dir": "runs/eval/fr-keepout@v40-e11-r1/dev-v2-rs2",
+   "rows_sha256": "9a7ca124a35051fb56f864e1567566ffb265c1b778685eb4b820a342e2ce4ce2",
+   "tree": "88a24b80f97a35d988458a1a0e60b5c905590e56",
+   "id": "fr-keepout@v40-e11-r1"
+  },
+  "cand2": {
+   "dir": "runs/eval/fr-keepout@v40-e11-r2/dev-v2-rs2",
+   "rows_sha256": "bd72623a72fba7e0c4e3660f4e78a38031046438eecbfd2d7770e670c92f151f",
+   "tree": "88a24b80f97a35d988458a1a0e60b5c905590e56",
+   "id": "fr-keepout@v40-e11-r2"
+  },
+  "cand3": {
+   "dir": "runs/eval/fr-keepout@v40-e11-r3/dev-v2-rs2",
+   "rows_sha256": "efcc43ae38f89fc6353c6a48af36e4793e6def16116d8d9e82e57494741e500e",
+   "tree": "88a24b80f97a35d988458a1a0e60b5c905590e56",
+   "id": "fr-keepout@v40-e11-r3"
+  }
+ },
+ "record": {
+  "fr-keepout@v40-e11-r1": {
+   "wall_s": 7918.4,
+   "cpu_s": 10491.7,
+   "load_start": [
+    0.46,
+    0.45,
+    0.83
+   ],
+   "load_end": [
+    1.59,
+    1.62,
+    2.15
+   ],
+   "censored": [],
+   "rc": 0
+  },
+  "fr-keepout@v40-e11-r2": {
+   "wall_s": 7939.5,
+   "cpu_s": 10517.3,
+   "load_start": [
+    0.87,
+    1.5,
+    1.62
+   ],
+   "load_end": [
+    1.92,
+    2.11,
+    2.16
+   ],
+   "censored": [],
+   "rc": 0
+  },
+  "fr-keepout@v40-e11-r3": {
+   "wall_s": 7893.6,
+   "cpu_s": 10495.8,
+   "load_start": [
+    1.92,
+    2.11,
+    2.16
+   ],
+   "load_end": [
+    2.89,
+    2.66,
+    2.35
+   ],
+   "censored": [],
+   "rc": 0
+  }
+ },
+ "line_gain": {
+  "verdict": "no",
+  "rule": "program.md gain rule (Plateau and pivot rules), 3 candidate runs against the bar's 3 runs, flippers count nothing: lost 1 of the 43 boards clean in every bar run (pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4); clean in every run 45 vs 43 (gained 1, large 1; flippers clean in every candidate run 2, not counted), lost 1, T0/T1 added 0, mean T2 +0.000301",
+  "vs": "fr-keepout@v37 (e10, runs 1-3)"
+ },
+ "re_run": "none: r2 and r3 are the confirmation",
+ "verdict": "no",
+ "rule": "program.md gain rule (Plateau and pivot rules), 3 candidate runs against the bar's 3 runs, flippers count nothing: lost 1 of the 43 boards clean in every bar run (pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4); clean in every run 45 vs 43 (gained 1, large 1; flippers clean in every candidate run 2, not counted), lost 1, T0/T1 added 0, mean T2 +0.000301",
+ "conditions": {
+  "none_lost": false,
+  "no_T0_T1_added": true,
+  "mean_T2": true,
+  "more_clean": true
+ },
+ "failed": [
+  "none_lost"
+ ],
+ "clean": {
+  "bar_every": 43,
+  "bar_per_run": [
+   44,
+   44,
+   44
+  ],
+  "cand_every_run": 45,
+  "cand_per_run": [
+   45,
+   45,
+   45
+  ]
+ },
+ "bands": {
+  "small": {
+   "bar_every": 25,
+   "cand_every_run": 26,
+   "cand_per_run": [
+    26,
+    26,
+    26
+   ],
+   "gained": [],
+   "lost": []
+  },
+  "medium": {
+   "bar_every": 10,
+   "cand_every_run": 11,
+   "cand_per_run": [
+    11,
+    11,
+    11
+   ],
+   "gained": [],
+   "lost": []
+  },
+  "large": {
+   "bar_every": 8,
+   "cand_every_run": 8,
+   "cand_per_run": [
+    8,
+    8,
+    8
+   ],
+   "gained": [
+    "pcbench__mppt-2420-hc_mppt-2420-hc"
+   ],
+   "lost": [
+    "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4"
+   ]
+  }
+ },
+ "gained": [
+  "pcbench__mppt-2420-hc_mppt-2420-hc"
+ ],
+ "flippers": [
+  "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+  "pcbench__wavegen_waveform-generator"
+ ],
+ "flippers_clean_every_cand_run": [
+  "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+  "pcbench__wavegen_waveform-generator"
+ ],
+ "lost": [
+  {
+   "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "band": "large",
+   "cand": [
+    {
+     "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 0.9973821989528796,
+     "opens": 3,
+     "T3": 1,
+     "counted_types": {
+      "track_dangling": 1
+     },
+     "runtime_s": 253.93,
+     "clean": false
+    },
+    {
+     "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 0.9973821989528796,
+     "opens": 3,
+     "T3": 1,
+     "counted_types": {
+      "track_dangling": 1
+     },
+     "runtime_s": 229.241,
+     "clean": false
+    },
+    {
+     "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 0.9973821989528796,
+     "opens": 3,
+     "T3": 0,
+     "counted_types": {},
+     "runtime_s": 225.855,
+     "clean": false
+    }
+   ]
+  }
+ ],
+ "added_T0_T1": [],
+ "mean_T2": {
+  "bar_mean_of_run_means": 0.982213,
+  "cand_runs": [
+   0.983084,
+   0.981199,
+   0.98326
+  ],
+  "cand_mean_of_3": 0.982514,
+  "change": 0.000301
+ },
+ "flips": {},
+ "pours_per_run": [
+  {
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "added": 2,
+    "pass_rule": 2,
+    "flag": false
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "added": 1,
+    "pass_rule": 1,
+    "flag": false
+   },
+   "pcbench__kitspace_PSLab": {
+    "added": 1,
+    "pass_rule": 1,
+    "flag": false
+   },
+   "pcbench__mppt-2420-hc_mppt-2420-hc": {
+    "added": 1,
+    "pass_rule": 1,
+    "flag": false
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "added": 1,
+    "pass_rule": 1,
+    "flag": false
+   }
+  },
+  {
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "added": 1,
+    "pass_rule": 1,
+    "flag": false
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "added": 2,
+    "pass_rule": 2,
+    "flag": true
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "added": 1,
+    "pass_rule": 1,
+    "flag": false
+   },
+   "pcbench__kitspace_PSLab": {
+    "added": 2,
+    "pass_rule": 2,
+    "flag": false
+   },
+   "pcbench__mppt-2420-hc_mppt-2420-hc": {
+    "added": 1,
+    "pass_rule": 1,
+    "flag": false
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "added": 1,
+    "pass_rule": 1,
+    "flag": false
+   }
+  },
+  {
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "added": 1,
+    "pass_rule": 1,
+    "flag": false
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "added": 2,
+    "pass_rule": 2,
+    "flag": false
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "added": 1,
+    "pass_rule": 1,
+    "flag": false
+   },
+   "pcbench__kitspace_PSLab": {
+    "added": 2,
+    "pass_rule": 2,
+    "flag": false
+   },
+   "pcbench__mppt-2420-hc_mppt-2420-hc": {
+    "added": 1,
+    "pass_rule": 1,
+    "flag": false
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "added": 1,
+    "pass_rule": 1,
+    "flag": false
+   }
+  }
+ ],
+ "censored": {
+  "bar": [
+   [],
+   [],
+   []
+  ],
+  "cand": [
+   [],
+   [],
+   []
+  ]
+ },
+ "cap_flagged": {
+  "bar": [
+   [],
+   [],
+   []
+  ],
+  "cand": [
+   [],
+   [],
+   []
+  ]
+ },
+ "counted_errors": {
+  "bar": [
+   0,
+   0,
+   1
+  ],
+  "cand": [
+   1,
+   2,
+   0
+  ]
+ },
+ "rules": "(written 2026-10-22 ~10:30 PDT, cycle 20261022-100351-c1, after the confirm job e11-v40-r23 was launched and\nBEFORE any of its rows existed in the main tree or were read. Rule source: program.md \"Plateau and pivot rules\"\n(lines 100-102: \"at least 2 more boards clean in every run (or 1 more large board), makes no board that was clean in\nevery run unclean, adds no T0 or T1 failure, and its mean T2 falls by at most 0.005\"), the bead pcb-16b5 (\"line_gain\nvs v37's 3 e10 runs by program.md's rule (clean in every run; flippers count nothing)\"), and screen_e11.py /\ngain_e10.py, whose definitions this tool keeps word for word where they apply. A change is a new tool):\n  identity   each bar run passes e10_tables.check_identity and its rows sha256 = cfg bar_rows_sha256 (in order), as in\n             screen_e11.py. Each candidate run passes screen_e11.check_e11 (meta evaluator e11, meta suite = cfg\n             suite, its tree holds e11's content, the main tree's working files pass the e11 guard). The 3 bar\n             commands are identical; every candidate run's meta spec command = the bar's + exactly cfg new_switches.\n             The first candidate run is the screened one: its rows sha256 = the screen report's (cfg screen). Every\n             rows sha256 is recorded before anything is tallied. Exactly 3 candidate runs. Any problem: no verdict,\n             no files.\n  why e10 rows stand under e11: as screen_e11.py (no tier changed for a board without an added pour; lead's ruling).\n  board set  e9_tables.tally on each run (the suite file's boards, one row each; missing/extra/repeated = problem).\n  clean      e9_tables.is_clean AND not e9_tables.censored (a time-capped row is never clean; listed as censored).\n             E = boards clean in EVERY bar run; F = flippers (clean in some bar runs, not all); N = clean in none.\n             |E| must equal cfg bar_clean_every and F must equal cfg flippers, else a problem, no verdict.\n             C = boards clean in EVERY candidate run.\n  gained     C & N (flippers count nothing: C & F is shown, never counted); per band.\n  lost       E - C: a board clean in every bar run and unclean in ANY candidate run, with each run's facts. No\n             excusal (the screen's excusal rule belongs to the screen word only; program.md has none).\n  T0/T1      added = boards where, in ANY candidate run, the row has T0_integrity_ok not True while it is True in ANY\n             bar run, or T1_shorts > 0 or None while T1_shorts == 0 in ANY bar run (screen_e11's rule, per run).\n  mean T2    the evaluator's rule (tally mean_T2: None as 0, over all boards). Bar = mean of its 3 run means (must equal\n             cfg bar_mean_T2 within 1e-6); candidate = mean of its 3 run means; change = candidate - bar; floor -0.005\n             (+1e-9 for rounding).\n  verdict    line_gain yes iff no board lost AND no T0/T1 added AND change >= floor AND (|gained| >= 2 OR large boards\n             in gained >= 1). Else no, each failed condition named. Structure / layout numbers decide nothing (the\n             owner's answer of 2026-10-21, option (a)).\n  re-run     none: r2 and r3 are the confirmation (the brief's \"at most one confirmation re-run\" is spent by them).\n  beside     per run clean counts per band; candidate flips (clean in some candidate runs, not all); censored and\n             cap-flagged per run; added pours per run (count, passing the pour rule, flag as in screen_e11); wall and\n             CPU per run from cfg records. None of these is a condition.\n  scope      the verdict only. A yes makes the candidate the line's best on this release and suite (provisional\n             champion under program.md, Promotion), written by a separate champion step; the evaluated.txt line is\n             written by a separate step too.",
+ "reader": "Reader: runs/referee/pcb-16b5/gain_v40_e12stage.py ran the frozen gain_e11.py with the main-tree guard read also passing on e11_tree_rule.only_e12_stage (e12's staged files in the main tree, pcb-932l; the frozen tool stopped on that alone). Each run's own tree check is unchanged. No rule changed."
+}
