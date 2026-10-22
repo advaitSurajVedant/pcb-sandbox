@@ -32,7 +32,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [second placement suite request](second_placement_suite_request.md) — place-v2 request answered B; a release adds files only; option letter = rule name; verify.py sentence checks before filing
 - [e7 step 3 publish](e7_step3_publish.md) — dev suites + place-v1 published under e7 from composed run folders (compose → noise → rows); RULES copied + hashed before the first read
 - [e7 release step 2](e7_release_step2.md) — 834 pairs rescored under e7 in 8 min; e7 + h1 released at fdd5eef; launch BEFORE the RELEASES edit; a rescore keeps no DRC JSON
-- [E0 backfill](e0_backfill.md) — scoreboard/tools/e0_backfill.py --tree <release tree>; T1/T3 = first DRC, before pruning; JSON in <run>/e0/; e6 open (pcb-37dp)
+- [E0 backfill](e0_backfill.md) — pcb-9v24 CLOSED 10-22: e10 = e0_backfill_e10.py (whole tiers() + keep_json wrapper, 6be720d5 worktree), v37 r1 + v34 r1 112/112; e5 = e0_backfill.py
 - [fix version launch](fix_version_launch.md) — v22's e7 row source = compose_v22_e7.py; RELEASES guard = newest eN line, not the last; `changed` is two-sided, a fixed re-run set needs its own mode
 - [hidden-test placement path](holdout_place_path.md) — h1 + h2 released; gate 3 YES for placement-v4 and joint-search-v2; October at 3 of 4 runs; launch order, answer step and stand-in checks are in the topic file
 - [pad offset = e7 content](scorer_pad_offset_error.md) — a release must set metrics.EVALUATOR; test_p1_release pins E7_FILES by blob id; router imports eval, so boards a scorer change reaches need fresh runs

@@ -1,0 +1,62 @@
+{
+ "mode": "check",
+ "release": "e10",
+ "release_commit": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
+ "scorer_tree": "/home/advait/pcb-sandbox/runs/referee/pcb-9v24/tree",
+ "tree_rule": {
+  "guard": "scoreboard/tools/e10_tree_rule.py",
+  "content": "e10",
+  "content_sha256": "e3145d21765a225d0dba283f8600e038e518475ee83a4ec5202f04aa764ffa12",
+  "files": 1552,
+  "releases_has_e10_line": true,
+  "kicad_cli_blob_ok": true
+ },
+ "tool": "scoreboard/tools/e0_backfill_e10.py",
+ "tool_sha256": "e203a80101cd9a305274368f37ae9156eeea8e8d9d2567c27a9d4c5af44ccf7f",
+ "runs": {
+  "fr-keepout@v37-e10-r1": {
+   "rows": 56,
+   "drc_json": 56,
+   "drc_more": 128,
+   "same": 56,
+   "differs": 0,
+   "error row": 0,
+   "skipped": 0,
+   "replay failed": 0,
+   "tiers_all_same": 56,
+   "detail_all_same": 56,
+   "capped_rows": 13,
+   "listed": [],
+   "check_files_bad": [],
+   "check_differs": [],
+   "check_recounted": 56
+  },
+  "fr-keepout@v34-e10-r1": {
+   "rows": 56,
+   "drc_json": 56,
+   "drc_more": 177,
+   "same": 56,
+   "differs": 0,
+   "error row": 0,
+   "skipped": 0,
+   "replay failed": 0,
+   "tiers_all_same": 56,
+   "detail_all_same": 56,
+   "capped_rows": 13,
+   "listed": [],
+   "check_files_bad": [],
+   "check_differs": [],
+   "check_recounted": 56
+  }
+ },
+ "started": "2026-10-22T03:28:13",
+ "probe": {
+  "evaluator": "e10",
+  "kicad_cli": "9.0.8",
+  "kicad_cli_path": "/home/advait/pcb-sandbox/runs/referee/pcb-9v24/tree/tools/kicad-cli",
+  "modules_in_tree": true
+ },
+ "finished": "2026-10-22T03:28:14",
+ "wall_s": 0.8,
+ "uptime": "03:28:14 up 43 days,  7:14,  7 users,  load average: 0.44, 2.30, 2.93"
+}

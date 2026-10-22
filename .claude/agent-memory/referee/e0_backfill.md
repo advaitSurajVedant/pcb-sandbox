@@ -1,9 +1,17 @@
 ---
 name: e0-backfill
-description: How the KiCad DRC JSON of already scored rows is kept after the fact (E0) and recounted against the stored T1/T3 - tool, layout, what the check proves, traps (pcb-eur, e5 done; e6 open in pcb-37dp)
+description: How the KiCad DRC JSON of already scored rows is kept after the fact (E0) and recounted against the stored T1/T3 - tools for e5 and e10, layout, what the check proves, traps (pcb-eur e5; pcb-9v24 e10 v37 r1 + v34 r1 done 10-22)
 metadata:
   type: project
 ---
+
+**e10 form (pcb-9v24, CLOSED 10-22):** `scoreboard/tools/e0_backfill_e10.py` makes e10's WHOLE metrics.tiers() call
+(refill, designer split, tile completion are e10 steps: never re-written) on a temp copy of the stored routed board,
+with eval.drc.run wrapped only to add keep_json (first call = <board>.drc.json, later = <board>.more/<k>.json).
+Tree = `git worktree add --detach <dir> 6be720d5` (works in-session); guard = e10_tree_rule.decide(tree files, MAIN's
+eval/RELEASES) content "e10" (a 6be720d5 tree lacks its own record line). Case inputs from the tree's rs_cases.cases()
+(the run folder's s0/ lacks designer.json/required.json; tiers() reads them beside the CASE input). v37 r1 + v34 r1:
+112/112 same in the whole tier vector + detail, 29 s and 83 s. A new e10 run = one RUNS line; e11 runs need an e11 rule.
 
 E0 for released rows is made after the fact by `scoreboard/tools/e0_backfill.py --tree <release tree>` (pcb-eur,
 2026-10-11): it replays the first DRC of metrics.tiers() on each stored routed board with the release's own
