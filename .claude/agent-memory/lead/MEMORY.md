@@ -1,6 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [PLAN: lever pushes a two-sided tidy number one way → first count boards where ours is above vs below the designer](plan_two_sided_tidy_number_check_side_before_lever.md) — straighten 11|12 10-22; pre-created screen w/ job dep → bd close --force
+- [PLAN: lever pushes a two-sided tidy number one way → first count boards where ours is above vs below the designer](plan_two_sided_tidy_number_check_side_before_lever.md) — straighten 11|12; per BAND, 2 numbers in 1 band (pack: medium) 10-22; bd --deps blocks:X = new blocks X (wrong way)
 - [PLAN: confirm can't change line_gain (bar board lost in r1, no excusal) → don't launch; no agent can stop a job](plan_futile_confirm_holds_slot_no_job_stop.md) — v40 r23 10-22
 - [PLAN: screen GAIN but a bar board lost in every recent screen → per-stage candidate.log compare; fix version replaces confirm](plan_repeat_lost_board_stage_compare_before_confirm.md) — Hort dangling 21 vs 0/9/9 10-22
 - [PLAN: tidy candidate → recompute builder table with the Referee's MEDIAN-per-band rule before any screen](plan_tidy_candidate_check_referee_median_rule.md) — via pass 10|0 = M 0; looser gate 15/25 still 0 → act on all, 10-22
