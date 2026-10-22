@@ -1,6 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [REVIEW: "closer to designer" overshoot on a number the owner asked to cut (vias) → one-sided, rule before Referee looks](review_closer_to_designer_one_sided_for_owner_reduce_numbers.md) — n9um 10-22
+- [REVIEW: candidate registered on an unscored sibling's command (not the specced base) → screen follows sibling's word; else base copy PART 0](review_registered_on_unscored_sibling_command.md) — v41 10-22
+- [REVIEW: "closer to designer" overshoot on a number the owner asked to cut (vias) → one-sided, rule before Referee looks](review_closer_to_designer_one_sided_for_owner_reduce_numbers.md) — n9um 10-22; m4 "more of" one-sided too; per size band
 - [PLAN: owner yes on a new gain rule for a parked line → reopen active, fresh window, ADR, release with pre-fixed pick rule](plan_owner_yes_new_gain_rule_reopen_and_adr.md) — tidy (A) 10-22
 - [PLAN: a PART 1 lever clause names its probe form (whole-board vs shaped pour); a close covers that form only](plan_lever_clause_names_probe_form.md) — 3b49 10-22
 - [PLAN: v(N+1) ⊇ v(N)'s path → pre-create its screen to replace v(N)'s confirm on GAIN; dep-remove recipe; runtime guard](plan_superset_version_screen_replaces_parent_confirm.md) — 16b5; both words launch it → launch first
@@ -31,7 +32,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Job progress = wc -l of results.jsonl in the job's worktree runs/wt/<plan name>/runs/eval/...](plan_job_progress_in_worktree_results_jsonl.md) — out.log empty
 - [REVIEW: "errors are the designer's own" → Referee row .tiers.T3_drc_errors vs T3_all; opens = detail.unconnected_legal](review_designer_own_errors_from_referee_tiers.md) — bcw0 s3; report "opens" col ≠ it (mppt 9 vs 1); switch gate on raw DRC count skips clean boards (tidy s5)
 - [PLAN: opens-fixing step → PART A = target's errors beyond designer's own? + prior task's close reason](plan_opens_target_check_errors_beyond_designer.md) — pwm 47 errs; 15lw "no time"
-- [REVIEW: measuring share = recount last 20 builder/Referee commits; idle waits don't count](review_recount_measuring_share_from_commits.md) — "5+1" was 3; idle/lost steps DO fill the 20; above cap → defer the in_progress Referee measure
+- [REVIEW: measuring share = recount last 20 builder/Referee commits; idle waits don't count](review_recount_measuring_share_from_commits.md) — "5+1" was 3; idle/lost steps DO fill the 20; above cap → defer the in_progress Referee measure; "N more steps" incl. this cycle's builder → Referee step can be the measure
 - [PLAN: new plan re-lists parked lines → git diff program.md per line; same text = park stands](plan_new_plan_diff_program_lines_before_reopening.md) — placement 10-21; notes via python bd call
 - [PLAN: deferred job ENDED + mechanical park clause → read it at PLAN (out.log + rg switch line), park, next line steps](plan_job_ended_read_park_clause_at_plan.md) — fr-time600 step 8; fr-v250 (banner rg; last line → WAITING); tidy s8: lever acted → builder reads, fix next task's WHEN
 - [REVIEW: new router/ code (or env-var lever) can't reach a gpu-run job that step → code step, THEN launch step](review_env_only_lever_needs_router_option_before_job.md) — fr-v250; ldt0 s8 lost a step; rg the switch's input
