@@ -54,7 +54,7 @@ def check_identity(kind: str, meta: dict, suite: str, tree: str | None) -> tuple
     v = e10_tree_rule.read(ROOT, tree)
     if v.get("content") != RELEASE or v.get("n_missing") or v.get("n_extra") or v.get("n_wrong"):
         probs.append(f"tree {tree} does not hold e10's content")
-    if not e10_tree_rule.read(ROOT, None).get("ok"):
+    if not e10_tree_rule.read(ROOT, None).get("ok") and not e10_tree_rule.only_e11_stage(ROOT):  # e11 staged
         probs.append("main tree's working files fail the e10 guard (no e10 record line?)")
     return tree, probs
 

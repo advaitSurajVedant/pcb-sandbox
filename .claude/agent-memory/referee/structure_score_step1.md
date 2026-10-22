@@ -26,4 +26,10 @@ only swaps inputs (e10 runs, V3, suite after "-e10-"); self-check e9 273 + e10 9
 V3 records keep raw layout numbers in version.detail.raw (compare stored rows against raw, never the per-connection).
 RESULT: NO (second no), D -0.0345 p 0.589; report scoreboard/reports/structure-check-e10.md (+5-line owner note).
 Self-check 252/273 e9, 84/91 e10 (the 7 = deleted-copper boards). Whole step took 41 s of compute.
-NEXT: step 3 = release with the score SHOWN ONLY (counts False), after the lead's measuring recount; no weight fitting.
+10-21 c195641 STEP 3 STAGED (e11 in eval/, waits for the owner's VERSION bump): eval/structure.py + eval/structure_records/
+<suite>.json KEYED by sha256 of the board's input.layout.json (already beside every scored board, placed ones too), so
+NO rs3 suite, OVERLAY/CARRY_EXTS untouched. Rescore 91/91 stored e10 rows identical (s3/rescore_e11.py); report
+scoreboard/reports/e11-stage-structure.md. Staging e11 makes the main tree FAIL the e10 guard: stored-row readers and
+the v37 confirm gate need e10_tree_rule.only_e11_stage (narrow; a PROTOCOL.md edit needs its blob added to the pins).
+NEXT: the RFC for the bump (PROTOCOL sections 14 e10 + 15 structure; s3/protocol_draft.md's rs3 lines are stale);
+ask the owner to bump only after the v37 confirm runs end.

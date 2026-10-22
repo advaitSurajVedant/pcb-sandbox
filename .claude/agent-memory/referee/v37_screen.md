@@ -4,6 +4,9 @@ description: pcb-9f4t 10-21: fr-keepout@v37 one-run e10 dev-v2 screen vs v34 e10
 metadata:
   type: project
 ---
+10-21 c195641: r1 ENDED exit 0; screen word GAIN, clean 44 vs bar 42 (gained Horticulture_Light_EQ, wavegen; lost 0).
+r2 NOT launched: its gate refuses while eval/ is uncommitted (e11 staged; the driver commits at step end). NEXT step:
+`uv run python runs/referee/pcb-9f4t/make_plan_rep.py gate r2`, then the bare gpu-run line below; r3 after r2 ends.
 pcb-9f4t (lead's P0). LAUNCHED 10-21 18:31 PDT: job e10-v37-r1-20261021-183151; expect the end near 20:25 (v34 took 6721 s).
 19:52: 33 of 56. CONFIRM PLANS READY (not launched): make_plan_rep.py -> plan_r2.json, plan_r3.json (dry-run clean). On GAIN:
 `make_plan_rep.py gate r2` then bare `tools/gpu-run e10-v37-r2 uv run python eval/jobs/aa_runs.py runs/referee/pcb-9f4t/plan_r2.json`.

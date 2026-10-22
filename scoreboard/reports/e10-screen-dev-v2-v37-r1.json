@@ -1,0 +1,1685 @@
+{
+ "tool": "scoreboard/tools/screen_e10.py",
+ "release": "e10",
+ "cfg": {
+  "suite": "dev-v2-rs2",
+  "bar": "runs/eval/fr-keepout@v34-e10-r1/dev-v2-rs2",
+  "bar_rows_sha256": "48b5a601e6a694f69d8fd5a27e85f59c2147e734090baa8ee22d53ed4d44ea2b",
+  "cand": "runs/eval/fr-keepout@v37-e10-r1/dev-v2-rs2",
+  "new_switches": [
+   "--dangling-clean"
+  ],
+  "e9": [
+   "runs/eval/fr-keepout@v34-e9-r1/dev-v2-rs",
+   "runs/eval/fr-keepout@v34-e9-r2/dev-v2-rs",
+   "runs/eval/fr-keepout@v34-e9-r3/dev-v2-rs"
+  ],
+  "key_boards": [
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4"
+  ],
+  "need_more": 2,
+  "max_t2_drop": 0.005,
+  "out": "scoreboard/reports/e10-screen-dev-v2-v37-r1"
+ },
+ "runs": {
+  "bar": {
+   "dir": "runs/eval/fr-keepout@v34-e10-r1/dev-v2-rs2",
+   "rows_sha256": "48b5a601e6a694f69d8fd5a27e85f59c2147e734090baa8ee22d53ed4d44ea2b",
+   "tree": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
+   "id": "fr-keepout@v34-e10-r1"
+  },
+  "cand": {
+   "dir": "runs/eval/fr-keepout@v37-e10-r1/dev-v2-rs2",
+   "rows_sha256": "187a21ffcddeef5d9ad576b67fa2456789ae41b039e22a45ced0c382b8e8a624",
+   "tree": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
+   "id": "fr-keepout@v37-e10-r1"
+  }
+ },
+ "e9": [
+  {
+   "dir": "runs/eval/fr-keepout@v34-e9-r1/dev-v2-rs",
+   "rows_sha256": "15edc8480ad5fc5fa38060de5c19757ea6356549387e33d3c4f8d0ad36cf8247"
+  },
+  {
+   "dir": "runs/eval/fr-keepout@v34-e9-r2/dev-v2-rs",
+   "rows_sha256": "6a5187f5279a22297c09597e14eb881ff44e8f9ae79f00df47cba77c5f742966"
+  },
+  {
+   "dir": "runs/eval/fr-keepout@v34-e9-r3/dev-v2-rs",
+   "rows_sha256": "dad0a7d005362c22f0b415523e6be1f661f4b00517938f7a17ded640e9daa2f5"
+  }
+ ],
+ "line_gain_screen": {
+  "verdict": "GAIN",
+  "rule": "screen word (screen_e10.py RULES)",
+  "vs": "fr-keepout@v34-e10-r1"
+ },
+ "word": "GAIN",
+ "conditions": {
+  "key_or_more": true,
+  "no_lost": true,
+  "no_new_T0_T1": true,
+  "mean_T2_drop_ok": true
+ },
+ "failed": [],
+ "clean": {
+  "bar": 42,
+  "cand": 44
+ },
+ "clean_per_band": {
+  "small": {
+   "bar": 25,
+   "cand": 25
+  },
+  "medium": {
+   "bar": 10,
+   "cand": 11
+  },
+  "large": {
+   "bar": 7,
+   "cand": 8
+  }
+ },
+ "key_boards_clean": [
+  "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4"
+ ],
+ "key_boards_not_clean": [],
+ "gained": [
+  "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+  "pcbench__wavegen_waveform-generator"
+ ],
+ "lost": [],
+ "new_T0_T1": [],
+ "mean_T2": {
+  "bar": 0.983057,
+  "cand": 0.981923,
+  "drop": 0.001134,
+  "cand_uncensored": 0.981923
+ },
+ "censored_cand": [],
+ "counted_errors": {
+  "bar": 29,
+  "cand": 0
+ },
+ "tally_clean_cand": 44,
+ "boards": [
+  {
+   "board": "pcbench__4_digit_hex_display_4_digit_display",
+   "band": "medium",
+   "bar": {
+    "board": "pcbench__4_digit_hex_display_4_digit_display",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 56.969
+   },
+   "cand": {
+    "board": "pcbench__4_digit_hex_display_4_digit_display",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 59.23
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__74Logic_SA_ADC_SA-ADC",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__74Logic_SA_ADC_SA-ADC",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 1,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 530.794
+   },
+   "cand": {
+    "board": "pcbench__74Logic_SA_ADC_SA-ADC",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 1,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 491.4
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+   "band": "medium",
+   "bar": {
+    "board": "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 8.079
+   },
+   "cand": {
+    "board": "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 8.681
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__Aleste-520EX_aleste",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__Aleste-520EX_aleste",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.7572815533980582,
+    "opens": 404,
+    "T3": 6,
+    "counted_types": {
+     "track_dangling": 6
+    },
+    "runtime_s": 590.539
+   },
+   "cand": {
+    "board": "pcbench__Aleste-520EX_aleste",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.7081310679611651,
+    "opens": 485,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 564.767
+   },
+   "bar_clean": false,
+   "cand_clean": false
+  },
+  {
+   "board": "pcbench__AmpOne_dev-AmpOne",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__AmpOne_dev-AmpOne",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 50.47
+   },
+   "cand": {
+    "board": "pcbench__AmpOne_dev-AmpOne",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 77.386
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+   "band": "medium",
+   "bar": {
+    "board": "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 7.578
+   },
+   "cand": {
+    "board": "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 9.43
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__ESPLux_Board",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__ESPLux_Board",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 32.378
+   },
+   "cand": {
+    "board": "pcbench__ESPLux_Board",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 24.509
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 2,
+    "T3": 2,
+    "counted_types": {
+     "track_dangling": 1,
+     "via_dangling": 1
+    },
+    "runtime_s": 260.079
+   },
+   "cand": {
+    "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 2,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 285.828
+   },
+   "bar_clean": false,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__NRC2016_usb_sio",
+   "band": "medium",
+   "bar": {
+    "board": "pcbench__NRC2016_usb_sio",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 88.558
+   },
+   "cand": {
+    "board": "pcbench__NRC2016_usb_sio",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 61.228
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 11.535
+   },
+   "cand": {
+    "board": "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 6.825
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__NiMH-Charger_NiMH_Charger",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__NiMH-Charger_NiMH_Charger",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 11.74
+   },
+   "cand": {
+    "board": "pcbench__NiMH-Charger_NiMH_Charger",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 7.426
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9712041884816754,
+    "opens": 12,
+    "T3": 1,
+    "counted_types": {
+     "track_dangling": 1
+    },
+    "runtime_s": 559.047
+   },
+   "cand": {
+    "board": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9633507853403142,
+    "opens": 15,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 517.742
+   },
+   "bar_clean": false,
+   "cand_clean": false
+  },
+  {
+   "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9445983379501385,
+    "opens": 22,
+    "T3": 20,
+    "counted_types": {
+     "track_dangling": 19,
+     "via_dangling": 1
+    },
+    "runtime_s": 369.766
+   },
+   "cand": {
+    "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9445983379501385,
+    "opens": 22,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 381.89
+   },
+   "bar_clean": false,
+   "cand_clean": false
+  },
+  {
+   "board": "pcbench__PCB_serie_led_strip",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__PCB_serie_led_strip",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 5.374
+   },
+   "cand": {
+    "board": "pcbench__PCB_serie_led_strip",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 5.873
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__RASPMINI_RASPmini",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__RASPMINI_RASPmini",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 7.928
+   },
+   "cand": {
+    "board": "pcbench__RASPMINI_RASPmini",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 8.428
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 14.741
+   },
+   "cand": {
+    "board": "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 15.242
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__ThinkerShield_ThinkerShield",
+   "band": "medium",
+   "bar": {
+    "board": "pcbench__ThinkerShield_ThinkerShield",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 46.35
+   },
+   "cand": {
+    "board": "pcbench__ThinkerShield_ThinkerShield",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 59.972
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__Thremal-Printer_thermal_printer",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__Thremal-Printer_thermal_printer",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 7.427
+   },
+   "cand": {
+    "board": "pcbench__Thremal-Printer_thermal_printer",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 7.927
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__USBtin_USBtin",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__USBtin_USBtin",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 19.049
+   },
+   "cand": {
+    "board": "pcbench__USBtin_USBtin",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 20.6
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__badge2016_Badge_init",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__badge2016_Badge_init",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 4,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 23.362
+   },
+   "cand": {
+    "board": "pcbench__badge2016_Badge_init",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 4,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 24.064
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__beast-phat_beast-phat",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__beast-phat_beast-phat",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 21.554
+   },
+   "cand": {
+    "board": "pcbench__beast-phat_beast-phat",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 22.404
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__bypass_crossmix_bypass_crossmix",
+   "band": "medium",
+   "bar": {
+    "board": "pcbench__bypass_crossmix_bypass_crossmix",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 43.594
+   },
+   "cand": {
+    "board": "pcbench__bypass_crossmix_bypass_crossmix",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 43.493
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__cat-trainer_teensy_base_pcb",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__cat-trainer_teensy_base_pcb",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 19.25
+   },
+   "cand": {
+    "board": "pcbench__cat-trainer_teensy_base_pcb",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 20.104
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 6.225
+   },
+   "cand": {
+    "board": "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 6.677
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__deskbot_breakout",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__deskbot_breakout",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 22.356
+   },
+   "cand": {
+    "board": "pcbench__deskbot_breakout",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 18.046
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__esp-leipa_esp-12",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__esp-leipa_esp-12",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 21.103
+   },
+   "cand": {
+    "board": "pcbench__esp-leipa_esp-12",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 21.853
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__f.60_keyboard",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__f.60_keyboard",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 9.681
+   },
+   "cand": {
+    "board": "pcbench__f.60_keyboard",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 10.232
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9787234042553191,
+    "opens": 1,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 17.447
+   },
+   "cand": {
+    "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9787234042553191,
+    "opens": 1,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 17.997
+   },
+   "bar_clean": false,
+   "cand_clean": false
+  },
+  {
+   "board": "pcbench__karabas-nano_karabas-nano-revB",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__karabas-nano_karabas-nano-revB",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9363784665579119,
+    "opens": 45,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 553.77
+   },
+   "cand": {
+    "board": "pcbench__karabas-nano_karabas-nano-revB",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.933115823817292,
+    "opens": 47,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 516.663
+   },
+   "bar_clean": false,
+   "cand_clean": false
+  },
+  {
+   "board": "pcbench__kitspace_120-channel-test-board",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__kitspace_120-channel-test-board",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.7269076305220884,
+    "opens": 68,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 559.22
+   },
+   "cand": {
+    "board": "pcbench__kitspace_120-channel-test-board",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.7228915662650602,
+    "opens": 69,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 520.23
+   },
+   "bar_clean": false,
+   "cand_clean": false
+  },
+  {
+   "board": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9843260188087775,
+    "opens": 5,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 533.114
+   },
+   "cand": {
+    "board": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9811912225705329,
+    "opens": 6,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 522.7
+   },
+   "bar_clean": false,
+   "cand_clean": false
+  },
+  {
+   "board": "pcbench__kitspace_Control_20Board",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__kitspace_Control_20Board",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 39.835
+   },
+   "cand": {
+    "board": "pcbench__kitspace_Control_20Board",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 58.628
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__kitspace_PIS",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__kitspace_PIS",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 16.995
+   },
+   "cand": {
+    "board": "pcbench__kitspace_PIS",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 23.211
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__kitspace_PSLab",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__kitspace_PSLab",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.8141592920353983,
+    "opens": 63,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 561.941
+   },
+   "cand": {
+    "board": "pcbench__kitspace_PSLab",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.8112094395280236,
+    "opens": 64,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 520.272
+   },
+   "bar_clean": false,
+   "cand_clean": false
+  },
+  {
+   "board": "pcbench__kitspace_RPi_shield",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__kitspace_RPi_shield",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 14.089
+   },
+   "cand": {
+    "board": "pcbench__kitspace_RPi_shield",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 14.541
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__kitspace_dropbot-front-panel",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__kitspace_dropbot-front-panel",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 247.64
+   },
+   "cand": {
+    "board": "pcbench__kitspace_dropbot-front-panel",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 270.409
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__kitspace_flypi",
+   "band": "medium",
+   "bar": {
+    "board": "pcbench__kitspace_flypi",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 75.555
+   },
+   "cand": {
+    "board": "pcbench__kitspace_flypi",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 172.844
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__kitspace_led_driver",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__kitspace_led_driver",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 9.031
+   },
+   "cand": {
+    "board": "pcbench__kitspace_led_driver",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 13.394
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__kitspace_ss_relay",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__kitspace_ss_relay",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 7.53
+   },
+   "cand": {
+    "board": "pcbench__kitspace_ss_relay",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 10.333
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__kitspace_trans_switch_volt_amp",
+   "band": "medium",
+   "bar": {
+    "board": "pcbench__kitspace_trans_switch_volt_amp",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 16.945
+   },
+   "cand": {
+    "board": "pcbench__kitspace_trans_switch_volt_amp",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 21.257
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__kitspace_tt_nano_HAT_b1",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__kitspace_tt_nano_HAT_b1",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 6.826
+   },
+   "cand": {
+    "board": "pcbench__kitspace_tt_nano_HAT_b1",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 8.134
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__makerspace-emonth_load_box",
+   "band": "medium",
+   "bar": {
+    "board": "pcbench__makerspace-emonth_load_box",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 10.683
+   },
+   "cand": {
+    "board": "pcbench__makerspace-emonth_load_box",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 12.588
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__mearm-base-pcb_ServoPCB",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__mearm-base-pcb_ServoPCB",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 24.762
+   },
+   "cand": {
+    "board": "pcbench__mearm-base-pcb_ServoPCB",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 27.871
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__mechkeys_isp",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__mechkeys_isp",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 6.025
+   },
+   "cand": {
+    "board": "pcbench__mechkeys_isp",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 7.189
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__mechkeys_lfk78-jtag",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__mechkeys_lfk78-jtag",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 6.277
+   },
+   "cand": {
+    "board": "pcbench__mechkeys_lfk78-jtag",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 7.278
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__mini-whip_mini-whip",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__mini-whip_mini-whip",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 14.842
+   },
+   "cand": {
+    "board": "pcbench__mini-whip_mini-whip",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 17.446
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__mppt-2420-hc_mppt-2420-hc",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__mppt-2420-hc_mppt-2420-hc",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9968253968253968,
+    "opens": 9,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 175.169
+   },
+   "cand": {
+    "board": "pcbench__mppt-2420-hc_mppt-2420-hc",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9968253968253968,
+    "opens": 9,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 213.361
+   },
+   "bar_clean": false,
+   "cand_clean": false
+  },
+  {
+   "board": "pcbench__nRF24breakoutBoard_nRF24-breakout",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__nRF24breakoutBoard_nRF24-breakout",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 6.225
+   },
+   "cand": {
+    "board": "pcbench__nRF24breakoutBoard_nRF24-breakout",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 7.277
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+   "band": "medium",
+   "bar": {
+    "board": "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9809523809523809,
+    "opens": 2,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 88.243
+   },
+   "cand": {
+    "board": "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9809523809523809,
+    "opens": 2,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 111.905
+   },
+   "bar_clean": false,
+   "cand_clean": false
+  },
+  {
+   "board": "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+   "band": "medium",
+   "bar": {
+    "board": "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9826086956521739,
+    "opens": 2,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 32.126
+   },
+   "cand": {
+    "board": "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9826086956521739,
+    "opens": 2,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 38.386
+   },
+   "bar_clean": false,
+   "cand_clean": false
+  },
+  {
+   "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 26.112
+   },
+   "cand": {
+    "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 26.159
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9840764331210191,
+    "opens": 5,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 306.895
+   },
+   "cand": {
+    "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9840764331210191,
+    "opens": 5,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 257.808
+   },
+   "bar_clean": false,
+   "cand_clean": false
+  },
+  {
+   "board": "pcbench__rotorcontrol_nanomount",
+   "band": "small",
+   "bar": {
+    "board": "pcbench__rotorcontrol_nanomount",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 6.376
+   },
+   "cand": {
+    "board": "pcbench__rotorcontrol_nanomount",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 6.827
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__srambo_1_srambo_1",
+   "band": "medium",
+   "bar": {
+    "board": "pcbench__srambo_1_srambo_1",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 99.466
+   },
+   "cand": {
+    "board": "pcbench__srambo_1_srambo_1",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 101.573
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__tiny-8088_Computer",
+   "band": "large",
+   "bar": {
+    "board": "pcbench__tiny-8088_Computer",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 34.882
+   },
+   "cand": {
+    "board": "pcbench__tiny-8088_Computer",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 36.082
+   },
+   "bar_clean": true,
+   "cand_clean": true
+  },
+  {
+   "board": "pcbench__wavegen_waveform-generator",
+   "band": "medium",
+   "bar": {
+    "board": "pcbench__wavegen_waveform-generator",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 0.9931506849315068,
+    "opens": 1,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 63.635
+   },
+   "cand": {
+    "board": "pcbench__wavegen_waveform-generator",
+    "status": "ok",
+    "T0": true,
+    "T1": 0,
+    "T2": 1.0,
+    "opens": 0,
+    "T3": 0,
+    "counted_types": {},
+    "runtime_s": 55.764
+   },
+   "bar_clean": false,
+   "cand_clean": true
+  }
+ ]
+}
