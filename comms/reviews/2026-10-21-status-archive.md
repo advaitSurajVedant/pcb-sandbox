@@ -61,3 +61,5 @@
 - Open-space number: nothing until the owner answers; on (b), a Referee [measure] task after e10's bar run (fix the outline fallback, rule on empty corners, then a release request).
 - Deferred: pcb-662x, pcb-342p, pcb-nbpp, pcb-ltto, pcb-73y, pcb-dp5, pcb-qnx, pcb-h325, pcb-eun4.
 - [answer from the human, 2026-10-20 18:04, to your note "An update, then one question. The 600-second work on the large routing boards en…"] (a) Yes: build a small finishing router of our own for the close large boards; the 'not now' on an own router is lifted for this.
+
+[moved REVIEW c20261022-075719-c1] - Rule-check files kept under e10 (Referee pcb-9v24, scoreboard/reports/2026-10-22-e10-e0-backfill.md; not a result, no row changes): v37's and v34's first e10 runs re-scored with KiCad's rule-check file kept: "T1 and T3 same 112/112; whole tier vector and every stored detail field same 112/112". e11 runs keep no such file yet.

@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: "closer to designer" overshoot on a number the owner asked to cut (vias) → one-sided, rule before Referee looks](review_closer_to_designer_one_sided_for_owner_reduce_numbers.md) — n9um 10-22
+- [PLAN: owner yes on a new gain rule for a parked line → reopen active, fresh window, ADR, release with pre-fixed pick rule](plan_owner_yes_new_gain_rule_reopen_and_adr.md) — tidy (A) 10-22
 - [PLAN: a PART 1 lever clause names its probe form (whole-board vs shaped pour); a close covers that form only](plan_lever_clause_names_probe_form.md) — 3b49 10-22
 - [PLAN: v(N+1) ⊇ v(N)'s path → pre-create its screen to replace v(N)'s confirm on GAIN; dep-remove recipe; runtime guard](plan_superset_version_screen_replaces_parent_confirm.md) — 16b5; both words launch it → launch first
 - [PLAN: last queued step in flight → flippers' stored stage JSON; early finish + varying passes = whole-route retry task](plan_flipper_boards_early_finish_retry_lever.md) — v40 10-22

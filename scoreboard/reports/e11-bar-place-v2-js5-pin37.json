@@ -1,0 +1,557 @@
+{
+ "rules": "runs/referee/pcb-l0hq/read_pin37.py docstring",
+ "script_sha256": "489091c7b7dde2d147be43398ace076ffa023c9db71dcdabf3f1f7a7c2fa850a",
+ "pin_spec": {
+  "path": "runs/referee/pcb-l0hq/pin_v37.json",
+  "sha256": "4c79fe8d7c7425e6305dc64fbdcfb3fd0335594259cb6bf70dfa9a02fc58dab7"
+ },
+ "run_A": {
+  "dir": "runs/eval/joint-search-v5-place-v2-rs2-e11-pin37-r1/place-v2-rs2",
+  "rows_sha256": "b5fe5afedaec9d4104bf19c132ea3529f0ba218aecdbcaa00d26de2dc6da011d",
+  "kind": "place",
+  "meta": {}
+ },
+ "run_B": {
+  "dir": "runs/eval/joint-search-v5-place-v2-rs2-e10-pin34-r1/place-v2-rs2",
+  "rows_sha256": "26f60d9e0cd75f0532fc27f6558e5ce00a4de84fd554c6c60f29b853f955bc18",
+  "kind": "place",
+  "meta": {}
+ },
+ "tally_A": {
+  "n": 35,
+  "bands": {
+   "small": {
+    "n": 12,
+    "clean": 11,
+    "mean_T2": 0.994949
+   },
+   "medium": {
+    "n": 18,
+    "clean": 7,
+    "mean_T2": 0.956002
+   },
+   "large": {
+    "n": 5,
+    "clean": 1,
+    "mean_T2": 0.766836
+   }
+  },
+  "skipped_no_free_part": [],
+  "clean": 19,
+  "mean_T2": 0.942332,
+  "mean_T2_uncensored": 0.942332,
+  "censored": [],
+  "T2_none": [],
+  "counted_errors": 29,
+  "T3_unmeasured": [],
+  "T3_all": 29,
+  "cap_flagged": [],
+  "P0_fails": [],
+  "layout_clean": {
+   "n": 19,
+   "side_by_side": 0.048322,
+   "wasted_mm2": 15.440331,
+   "via_spots": 10.789474,
+   "area_per_join_mm2": 7.41147
+  },
+  "T0_fails": [],
+  "T1_boards": [
+   "NavigationThing_NavigationThing"
+  ]
+ },
+ "tally_B": {
+  "n": 35,
+  "bands": {
+   "small": {
+    "n": 12,
+    "clean": 11,
+    "mean_T2": 0.994949
+   },
+   "medium": {
+    "n": 18,
+    "clean": 7,
+    "mean_T2": 0.957286
+   },
+   "large": {
+    "n": 5,
+    "clean": 1,
+    "mean_T2": 0.808752
+   }
+  },
+  "skipped_no_free_part": [],
+  "clean": 19,
+  "mean_T2": 0.94898,
+  "mean_T2_uncensored": 0.94898,
+  "censored": [],
+  "T2_none": [],
+  "counted_errors": 35,
+  "T3_unmeasured": [],
+  "T3_all": 35,
+  "cap_flagged": [],
+  "P0_fails": [],
+  "layout_clean": {
+   "n": 19,
+   "side_by_side": 0.048323,
+   "wasted_mm2": 15.513095,
+   "via_spots": 10.842105,
+   "area_per_join_mm2": 7.526787
+  },
+  "T0_fails": [],
+  "T1_boards": [
+   "NavigationThing_NavigationThing"
+  ]
+ },
+ "gained": [],
+ "lost": [],
+ "unclean_A": [
+  {
+   "board": "FlashProgrammer_flash_programmer",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9716312056737588,
+   "opens": 4,
+   "T3": 0,
+   "counted_types": {},
+   "runtime_s": 225.953,
+   "band": "medium",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 10,
+    "unconnected": 4,
+    "on_wide": 0,
+    "all_on_wide": false,
+    "nets": [
+     "/Address Bus/A_OE_L",
+     "/Address Bus/A_RCK",
+     "/Address Bus/A_SER"
+    ]
+   }
+  },
+  {
+   "board": "LED_port-status_LED_port-status",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9264705882352942,
+   "opens": 10,
+   "T3": 16,
+   "counted_types": {
+    "solder_mask_bridge": 16
+   },
+   "runtime_s": 209.031,
+   "band": "medium",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 0,
+    "unconnected": 10,
+    "on_wide": 0,
+    "all_on_wide": false,
+    "nets": [
+     "Net-(D1-Pad1)",
+     "Net-(D15-Pad1)",
+     "Net-(D16-Pad1)"
+    ]
+   }
+  },
+  {
+   "board": "LiPoSensor_lipo_sensor",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9393939393939394,
+   "opens": 4,
+   "T3": 0,
+   "counted_types": {},
+   "runtime_s": 212.604,
+   "band": "small",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 0,
+    "unconnected": 5,
+    "on_wide": 0,
+    "all_on_wide": false,
+    "nets": [
+     "/Cell2",
+     "/Cell6",
+     "/RX"
+    ]
+   }
+  },
+  {
+   "board": "NavigationThing_NavigationThing",
+   "status": null,
+   "T0": true,
+   "T1": 1,
+   "T2": 0.9444444444444444,
+   "opens": 5,
+   "T3": 6,
+   "counted_types": {
+    "clearance": 3,
+    "solder_mask_bridge": 3
+   },
+   "runtime_s": 157.128,
+   "band": "medium",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 15,
+    "unconnected": 5,
+    "on_wide": 5,
+    "all_on_wide": true,
+    "nets": [
+     "+5V",
+     "GND",
+     "Net-(LED11-Pad2)"
+    ]
+   }
+  },
+  {
+   "board": "OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.7722513089005235,
+   "opens": 88,
+   "T3": 0,
+   "counted_types": {},
+   "runtime_s": 234.628,
+   "band": "large",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 3,
+    "unconnected": 87,
+    "on_wide": 0,
+    "all_on_wide": false,
+    "nets": [
+     "+3.3VADC",
+     "/ADS129x_CLK_ISO",
+     "/ADS129x_DOUT_ISO",
+     "/ADS129x_GPIO2_ISO",
+     "/ADS129x_GPIO3_ISO",
+     "/ADS129x_MOSI_ISO",
+     "/ADS129x_~{DRDY}_ISO",
+     "/AVDD",
+     "/AVDD1",
+     "/BIASINV",
+     "/BIASOUT",
+     "/BIASOUT_FILT"
+    ]
+   }
+  },
+  {
+   "board": "TMC261-stepstick_TMC261-stepstick-v1.1",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.6900826446280992,
+   "opens": 75,
+   "T3": 0,
+   "counted_types": {},
+   "runtime_s": 220.185,
+   "band": "large",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 27,
+    "unconnected": 75,
+    "on_wide": 20,
+    "all_on_wide": false,
+    "nets": [
+     "GND",
+     "M1_A1",
+     "M1_DIR",
+     "M2_A2",
+     "M2_B1",
+     "M2_CSN",
+     "M2_DIR",
+     "M2_SG",
+     "M2_STEP",
+     "M3_A1",
+     "M3_A2",
+     "M3_B2"
+    ]
+   }
+  },
+  {
+   "board": "VariableGainAmplifier_AnalogFrontEnd",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.990990990990991,
+   "opens": 1,
+   "T3": 0,
+   "counted_types": {},
+   "runtime_s": 214.527,
+   "band": "medium",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 1,
+    "unconnected": 1,
+    "on_wide": 0,
+    "all_on_wide": false,
+    "nets": [
+     "/AC/DC"
+    ]
+   }
+  },
+  {
+   "board": "avr_frs_shield_avr_frs",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.8870967741935484,
+   "opens": 7,
+   "T3": 0,
+   "counted_types": {},
+   "runtime_s": 207.024,
+   "band": "medium",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 43,
+    "unconnected": 7,
+    "on_wide": 7,
+    "all_on_wide": true,
+    "nets": [
+     "/1(Tx)",
+     "/10(**/SS)",
+     "/12(MISO)",
+     "/4",
+     "/7",
+     "/9(**)",
+     "Net-(IC1-Pad15)"
+    ]
+   }
+  },
+  {
+   "board": "bobc_matrix_clock",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.6810810810810811,
+   "opens": 59,
+   "T3": 0,
+   "counted_types": {},
+   "runtime_s": 216.348,
+   "band": "large",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 0,
+    "unconnected": 59,
+    "on_wide": 0,
+    "all_on_wide": false,
+    "nets": [
+     "/Digits Row 1/CLK",
+     "/Digits Row 1/DIN",
+     "/Digits Row 1/LOAD",
+     "/Digits Row 1/SEG_A",
+     "/Digits Row 1/SEG_B",
+     "/Digits Row 1/SEG_F",
+     "/Row 2/DIN",
+     "/Row 2/SEG_A",
+     "/Row 2/SEG_B",
+     "/Row 2/SEG_C",
+     "/Row 2/SEG_E",
+     "/Row 2/SEG_F"
+    ]
+   }
+  },
+  {
+   "board": "bypass_crossmix_bypass_crossmix",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9426229508196722,
+   "opens": 7,
+   "T3": 0,
+   "counted_types": {},
+   "runtime_s": 210.864,
+   "band": "medium",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 0,
+    "unconnected": 7,
+    "on_wide": 0,
+    "all_on_wide": false,
+    "nets": [
+     "-5V",
+     "GND"
+    ]
+   }
+  },
+  {
+   "board": "clock_cb2",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9823008849557522,
+   "opens": 2,
+   "T3": 7,
+   "counted_types": {
+    "clearance": 2,
+    "hole_clearance": 1,
+    "shorting_items": 2,
+    "solder_mask_bridge": 2
+   },
+   "runtime_s": 213.953,
+   "band": "medium",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 1,
+    "unconnected": 2,
+    "on_wide": 0,
+    "all_on_wide": false,
+    "nets": [
+     "Net-(P5-Pad2)",
+     "PROG_RESET"
+    ]
+   }
+  },
+  {
+   "board": "iCE40-IO_ICE40-IO_Rev_A",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9814814814814815,
+   "opens": 3,
+   "T3": 0,
+   "counted_types": {},
+   "runtime_s": 187.245,
+   "band": "medium",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 11,
+    "unconnected": 2,
+    "on_wide": 2,
+    "all_on_wide": true,
+    "nets": [
+     "GND"
+    ]
+   }
+  },
+  {
+   "board": "kitspace_120-channel-test-board",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.6907630522088354,
+   "opens": 77,
+   "T3": 0,
+   "counted_types": {},
+   "runtime_s": 225.945,
+   "band": "large",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 0,
+    "unconnected": 77,
+    "on_wide": 0,
+    "all_on_wide": false,
+    "nets": [
+     "CUR_SENSE",
+     "Net-(C100-Pad1)",
+     "Net-(C101-Pad1)",
+     "Net-(C102-Pad1)",
+     "Net-(C103-Pad1)",
+     "Net-(C104-Pad1)",
+     "Net-(C106-Pad1)",
+     "Net-(C107-Pad1)",
+     "Net-(C108-Pad1)",
+     "Net-(C109-Pad1)",
+     "Net-(C110-Pad1)",
+     "Net-(C111-Pad1)"
+    ]
+   }
+  },
+  {
+   "board": "kitspace_Driverino-Shield",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.968503937007874,
+   "opens": 4,
+   "T3": 0,
+   "counted_types": {},
+   "runtime_s": 215.441,
+   "band": "medium",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 2,
+    "unconnected": 4,
+    "on_wide": 0,
+    "all_on_wide": false,
+    "nets": [
+     "/11(**/MOSI)",
+     "/HBP",
+     "/ILIM",
+     "GND"
+    ]
+   }
+  },
+  {
+   "board": "kitspace_USB-C-Screen-Adapter-LDR6023SS",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.9632352941176471,
+   "opens": 5,
+   "T3": 0,
+   "counted_types": {},
+   "runtime_s": 209.042,
+   "band": "medium",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 0,
+    "unconnected": 5,
+    "on_wide": 0,
+    "all_on_wide": false,
+    "nets": [
+     "/_L0_P",
+     "AUX_P",
+     "L3_N",
+     "USB_N",
+     "USB_P"
+    ]
+   }
+  },
+  {
+   "board": "newer-motor-controllers_stm32f407riser",
+   "status": null,
+   "T0": true,
+   "T1": 0,
+   "T2": 0.6492537313432836,
+   "opens": 58,
+   "T3": 0,
+   "counted_types": {},
+   "runtime_s": 224.186,
+   "band": "medium",
+   "clean_in_B": false,
+   "first_drc": {
+    "wide_nets": 0,
+    "unconnected": 47,
+    "on_wide": 0,
+    "all_on_wide": false,
+    "nets": [
+     "+3V3",
+     "/Power MOSFETS/CAN_RX",
+     "/Power MOSFETS/CAN_TX",
+     "/Power MOSFETS/CurrentA",
+     "/Power MOSFETS/CurrentC",
+     "/Power MOSFETS/H1",
+     "/Power MOSFETS/H2",
+     "/Power MOSFETS/H3",
+     "/Power MOSFETS/HALL_1",
+     "/Power MOSFETS/HALL_2",
+     "/Power MOSFETS/HALL_3",
+     "/Power MOSFETS/L1"
+    ]
+   }
+  }
+ ],
+ "reopen": {
+  "clause_1_wide_net_board_cleaned": {
+   "met": false,
+   "boards": []
+  },
+  "clause_2_room_short": "not measured (the builder's room premise check)",
+  "clause_3_human": "not this read's"
+ },
+ "one_run_note": "one run: a gained or lost board is not separated from run-to-run spread"
+}

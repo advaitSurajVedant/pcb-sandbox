@@ -2,8 +2,8 @@
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending. One short line an entry: status, NEXT, the one lesson; detail goes in the topic file.
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
 - [v40 screen](v40_screen.md) — pcb-16b5 LAUNCHED 10-22 07:50 (e11-v40-r1-20261022-075056), deferred; NEXT after pcb-50m7: frozen check, screen_e11 cfg, word_v40.py
-- [v39 screen prep](v39_screen_prep.md) — pcb-50m7 job ENDED exit 0 (~07:35), word NOT yet read; NEXT Referee step = its report; sha256sum -c from repo root
-- [pin37 move](pin37_move.md) — pcb-l0hq 2b job ENDED exit 0; l0hq in_progress; NEXT step 3 bar report vs pin34 r1; runs/ is git-ignored
+- [v39 screen prep](v39_screen_prep.md) — pcb-50m7 word 10-22: GAIN except the flipper; no r2/r3 (v40 replaces); DEFERRED; override = own script beside the frozen one
+- [pin37 move](pin37_move.md) — pcb-l0hq step 3 DONE: pin37 bar 19/35 = pin34, reopen (1) not met; NEXT step 4 champions.json pin move; `date` before writing times
 - [v37 screen](v37_screen.md) — pcb-9f4t CLOSED 10-22: v37 line_gain YES (43 vs 42, +Horticulture); gain_e10.py = e10 confirm tool; champion written (pcb-l0hq step 1)
 - [e11 record + v38 screen](e11_record_v38_prep.md) — pcb-zbd6 CLOSED 10-22: v38 NO GAIN (Horticulture lost), line_gain no; verdict fields added by a script after the frozen tool
 - [structure score steps 1-4](structure_score_step1.md) — e11 is live (88a24b80, 10-21); a PROTOCOL.md edit = its blob in E11_FILES
