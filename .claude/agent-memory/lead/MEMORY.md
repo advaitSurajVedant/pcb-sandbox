@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: screen GAIN → undefer confirm + pre-rule the carrying board (spread boards carry nothing) + plateau landing](review_screen_gain_preRule_carrying_board.md) — v37 10-21
 - [PLAN: measuring slot free while a screen job runs → defer screen, run shown-only release w/ tiers-unchanged + bump-after-confirm](plan_release_beside_pending_confirm_guard.md) — nc4l s3 10-21
 - [REVIEW: exploring line's last 2 protected steps, no gain → ceiling test with designer labels, pre-ruled park](review_exploring_line_end_spend_on_ceiling_test.md) — ldt0 s8 10-21; 2nd check NO → new RFC, defer measure
 - [PLAN: e9-clean boards lost under a 2-change release + deterministic early finish → 2x2 inputs x budgets first](plan_release_two_changes_lost_clean_2x2.md) — pcb-qehh 10-21
