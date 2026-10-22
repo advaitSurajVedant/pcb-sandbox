@@ -17,33 +17,37 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MATCH_MM = 5.0
+GROUP_SOURCE = None  # pcb-ldt0: "same_part" = opt-in groups by shared part (--group-source); None = model groups
 
 
-def compute(board: str) -> dict:
+def compute(board: str, group_source: str | None = None) -> dict:
     sys.path.insert(0, str(ROOT))
     import pcbnew
     from router.learn.label_pairs import NM, mst
     from router.learn.predict_groups import predict_groups
     b = pcbnew.LoadBoard(str(board))
     nets: dict = {}
+    parts: dict = {}
     for fp in b.GetFootprints():
         for pad in fp.Pads():
             n = pad.GetNetname()
             if n:
+                parts.setdefault(n, set()).add(fp.GetReference())
                 nets.setdefault(n, []).append((round(pad.GetPosition().x / NM, 4), round(pad.GetPosition().y / NM, 4)))
     conns = []
     for n, pl in sorted(nets.items()):
         if 2 <= len(pl) <= 80:
             for k, (u, v) in enumerate(mst(pl)):
                 conns.append({"id": f"{n}#{k}", "net": n, "a": pl[u], "b": pl[v]})
-    gs = predict_groups(conns, 0.4)
+    gs = predict_groups(conns, 0.4, net_parts=parts if group_source == "same_part" else None)
     return {"conns": conns, "bundles": [{"conns": g["conns"], "nets": g["nets"]} for g in gs]}
 
 
 def compute_sub(board, timeout: float = 60.0) -> dict | None:
     """compute() in /usr/bin/python3; None on any failure (the caller keeps the old order)."""
     try:
-        p = subprocess.run(["/usr/bin/python3", str(Path(__file__).resolve()), str(board), "-"],
+        p = subprocess.run(["/usr/bin/python3", str(Path(__file__).resolve()), str(board), "-"]
+                           + ([GROUP_SOURCE] if GROUP_SOURCE else []),
                            capture_output=True, text=True, timeout=timeout, cwd=str(ROOT))
         return json.loads([ln for ln in p.stdout.splitlines() if ln.startswith("{")][-1])
     except Exception:  # noqa: BLE001 - optional
@@ -88,7 +92,7 @@ def order_open(todo: list, data: dict) -> tuple[list, int]:
 
 
 if __name__ == "__main__":
-    res = compute(sys.argv[1])
+    res = compute(sys.argv[1], sys.argv[3] if len(sys.argv) > 3 else None)
     if sys.argv[2] == "-":
         print(json.dumps(res))
     else:
