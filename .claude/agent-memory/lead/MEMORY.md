@@ -11,7 +11,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [REVIEW: measuring share = recount last 20 builder/Referee commits; idle waits don't count](review_recount_measuring_share_from_commits.md) — "5+1" was 3; above cap → defer the in_progress Referee measure
 - [PLAN: new plan re-lists parked lines → git diff program.md per line; same text = park stands](plan_new_plan_diff_program_lines_before_reopening.md) — placement 10-21; notes via python bd call
 - [PLAN: deferred job ENDED + mechanical park clause → read it at PLAN (out.log + rg switch line), park, next line steps](plan_job_ended_read_park_clause_at_plan.md) — fr-time600 step 8; fr-v250 (banner rg; last line → WAITING)
-- [REVIEW: an env-var-only lever can't reach a gpu-run job → router/ option committed a step before launch](review_env_only_lever_needs_router_option_before_job.md) — fr-v250 2.5.0
+- [REVIEW: an env-var-only lever can't reach a gpu-run job → router/ option committed a step before launch](review_env_only_lever_needs_router_option_before_job.md) — fr-v250 2.5.0; also: rg the switch's input source (ldt0 same_part)
 - [PLAN: plateau cluster: "time-bound" must drop with the bigger budget; "room" → DSN vs class clearance first](plan_plateau_cluster_check_budget_delta_and_dsn_clearance.md) — fr-time600: neither
 - [REVIEW: job done but a measure goes first → open + bd dep on it, not in_progress; fix-vs-split = smallest fix + hard split](review_block_deferred_task_on_next_measure_with_dep.md) — n67j/rrra; freed later → set in_progress (claim skips open+owner)
 - [REVIEW: staged release rewrites rule files → overlay them in the builder's fast loop before its launch](review_fast_loop_use_staged_release_inputs.md) — e10 wide: 8 of 18
