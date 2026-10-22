@@ -39,11 +39,12 @@
 - The rule sets are stricter than many designers built to (their own copper reads clean on 10 of 91 suite boards, all small).
 - Cost (REVIEW c20261021-193909-c1, last day, list price): $61.48 over 59 sessions; lead 29 $32.10 (mostly reviews and plans while jobs run; kept short with the no-score playbook), Referee 15 $22.29 (its top 5 were the one-off structure-score and e10 steps, $2.2-3.3 each), builder 15 $7.09.
 
-## Next (REVIEW c20261021-204058-c1: pour lever check passed; bundle routing window step 5 of 6)
-- Builder step 19 = window step 5 = pcb-s3wl PART 2 (in_progress): the opt-in pour switch on v37, tested on the Referee's stored v37 r1 routes (no routing: a 600 s route does not fit an 8-min call; bead note), unit test, register fr-keepout-v38 if mppt-2420 reaches 0 opens through the switch's code. Its screen waits for e11 with the pour rule.
-- Then pcb-qehh PART 2 (widths on NunchukRF_V3 and ponchoeduciaaiot; blocked on s3wl) = window step 6; its candidate is v39 if v38 exists.
-- Referee step = pcb-nc4l (in_progress): pin-test fix, the pour rule in staged e11 with canaries and the stored-row re-score, foreground tests; no bump request yet. pcb-9f4t stays deferred while r2 runs.
-- PLAN/REVIEW: when r2 ENDS, set pcb-9f4t in_progress (undefer + in_progress) for the r3 launch alone; then its line_gain word after r3.
+## Next (PLAN c20261021-205737-c1: nothing scored; bundle routing window step 5 of 6)
+- Builder step 19 = window step 5 = pcb-s3wl PART 2 (in_progress): the opt-in pour switch on v37, tested on the Referee's stored v37 r1 routes (no routing; bead note), unit test, register fr-keepout-v38 if mppt-2420 reaches 0 opens through the switch's code and no clean board changes.
+- Then pcb-qehh PART 2 (widths on NunchukRF_V3 and ponchoeduciaaiot; blocked on s3wl) = window step 6; its candidate is v39 if v38 exists, based on v38.
+- Referee step = pcb-nc4l (in_progress): pin-test fix, the pour rule in staged e11 with canaries and the stored-row re-score, foreground tests; name the staged pour function; no bump request yet. pcb-9f4t stays deferred while r2 runs.
+- pcb-zbd6 (new, Referee): v38's screen under e11, blocked on s3wl, 9f4t and nc4l; also needs the human's e11 bump; closes unused if v38 is not registered. Pre-ruled: only mppt-2420 can carry its gain; rtc and wavegen carry nothing.
+- PLAN/REVIEW: when r2 ENDS (about 22:45), set pcb-9f4t in_progress (undefer + in_progress) for the r3 launch alone; then its line_gain word after r3.
 - Pre-ruled: v37 line_gain YES -> provisional router champion v37, gain dates from builder step 11, since gain = 4, plateau ends; v38/v39 face v37's runs. NO -> window continues; v38 faces v34's e10 bar. Under e11 the e10 rows carry over only if the Referee shows them identical in every tier.
-- Measuring: 2 of 20 after this cycle; nc4l's pour steps make 3-4; the e11 bump request (structure shown + pour rule + PROTOCOL sections for e10, structure, pours) once 68f345f8 drops out, filed before r3 ends, bump after r3. pcb-9v24 stays DEFERRED.
-- Never idle: if bundle routing parks at its 6th window step with no gain, every line is parked: reopen the parked line closest to a gain (no unbudgeted owner idea is left once the pour is tried), and say which here.
+- Measuring: 2 of 20 before nc4l's pour step (3 after); the e11 bump request (structure shown + pour rule + PROTOCOL sections for e10, structure, pours) once 68f345f8 drops out, filed before r3 ends, bump after r3. pcb-9v24 stays DEFERRED.
+- Never idle: if bundle routing ends window step 6 with no gain and v38/v39 unscored, the park waits for their words; meanwhile reopen the parked line closest to a gain, and say which here.
