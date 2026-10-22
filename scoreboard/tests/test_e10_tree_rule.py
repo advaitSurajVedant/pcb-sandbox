@@ -59,4 +59,24 @@ def test_the_e10_tree_guard_passes_now():
     eval/ content needs a new guard (or content file) by RFC, and this reading then retires the way e9's did."""
     d = G.read(ROOT, None)
     why = {k: d[k] for k in ("missing", "extra", "wrong", "releases_has_e10_line", "git_ok") if d.get(k) is not None}
+    if not d["ok"] and _only_e11_stage():
+        return  # e11 staged (pcb-nc4l step 3, waits for the owner's eval/VERSION): the guard SHOULD stop e10 runs
     assert d["ok"], f"e10's tree guard stops: {json.dumps(why)[:400]}"
+
+
+def _only_e11_stage() -> bool:
+    """pcb-nc4l step 3: True when the main tree differs from e10's content only by the staged e11 files:
+    test_p1_release.E11_FILES and E11_READER_FILES at their pinned blobs, and test_p1_release.py itself (it holds
+    those pins). Anything else under eval/ keeps this test red. e10 runs (the v37 confirm runs) run from a worktree
+    at e10's release commit (eval/jobs/aa_runs.py checks its eval/ against that commit), never from this tree."""
+    return G.only_e11_stage(ROOT) and not P.rs_problems(ROOT / P.RS_DIR)
+
+
+def test_the_e11_stage_exception_is_narrow(monkeypatch):
+    """pcb-nc4l: _only_e11_stage accepts the live staged tree, and refuses it with one more eval/ file."""
+    real = G.tree_map(ROOT, None)
+    if not _only_e11_stage():
+        return  # no e11 stage in this tree (after the release step this test retires with the e10 guard)
+    box = {"tree": dict(real[0], **{"eval/extra_probe.py": "0" * 40})}
+    monkeypatch.setattr(G, "tree_map", lambda root=ROOT, rev=None: (box["tree"], real[1], real[2]))
+    assert not _only_e11_stage()

@@ -154,6 +154,21 @@ E10_FILES = {
     "eval/tests/test_wide.py": "02be6cbdccf63bc23c41cc833427550d88913201",
     "eval/wide.py": "ec465a7319e6084c97091ae72fafd8bb2cab1ee8",
 }
+# Evaluator e11 (pcb-nc4l; program.md's structure score, shown and counting for nothing, the owner's default (a) after
+# the stored-runs check said no twice): eval/structure.py, its two frozen record files and its test are new; metrics.py
+# (detail.structure and the EVALUATOR name) and run_suite.py (the row keeps detail.structure) replace e10's bytes.
+E11_FILES = {
+    "eval/metrics.py": "5fced28b516092b25934cd84e7cd8cf52daa66f8",
+    "eval/run_suite.py": "7764b81a3e5d43f6ab574a74fadf024141dcec11",
+    "eval/structure.py": "961a5093ac6300eb88e094be82f6fa43184273da",
+    "eval/structure_records/dev-v2-rs2.json": "4afbcaf7019c2c6adc078418b1b1a903c1b58bed",
+    "eval/structure_records/place-v2-rs2.json": "ff2370aaacdb16b9d783dcc71beb83dc6714fb52",
+    "eval/tests/test_structure.py": "42fe465e9d6dcd7fe1e513f0589ea86b669fba4a",
+}
+# e2e.py (placement set) keeps detail.structure in a placement row too; its only change, no scoring line of p1 moves.
+E11_READER_FILES = {
+    "eval/e2e.py": "9ee2a99d278db406ccc4d601fadd8d0a4a3b1e08",
+}
 
 
 def _git(*args: str) -> bytes:
@@ -265,6 +280,13 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     assert sorted(p for p in E10_FILES if p not in want) == ["eval/tests/test_wide.py", "eval/wide.py"]
     assert not [p for p in E10_FILES if want.get(p) == E10_FILES[p]]
     want |= E10_FILES
+    # e11: the structure code, its two record files and its test are new; metrics.py and run_suite.py replace e10's
+    assert not [p for p in E11_FILES if p in EXEMPT]
+    assert sorted(p for p in E11_FILES if p not in want) == [
+        "eval/structure.py", "eval/structure_records/dev-v2-rs2.json", "eval/structure_records/place-v2-rs2.json",
+        "eval/tests/test_structure.py"]
+    assert not [p for p in E11_FILES if want.get(p) == E11_FILES[p]]
+    want |= E11_FILES
     # eval/suites/w1/ is new since e6 and none of e7's, g1's or e8's code: it is left out below only by its own pin
     assert not [p for p in set(want) | EXEMPT if p.startswith(W1_DIR + "/")]
     w1 = {p for p in now if p.startswith(W1_DIR + "/")}
@@ -298,7 +320,8 @@ def test_the_hidden_test_path_leaves_p1_as_released():
             then[path.decode()] = head.split()[2].decode()
     changed = sorted(p for p in PLACEMENT if p != "eval/tests/test_p1_release.py"
                      and _blob_id((ROOT / p).read_bytes())
-                     != E9_READER_FILES.get(p, E8_READER_FILES.get(p, then.get(p))))
+                     != E11_READER_FILES.get(p, E9_READER_FILES.get(p, E8_READER_FILES.get(p, then.get(p)))))
+    assert sorted(p for p in PLACEMENT if p in E11_READER_FILES) == ["eval/e2e.py"]
     assert sorted(p for p in PLACEMENT if p in E8_READER_FILES) == ["eval/e2e.py", "eval/place_suite.py"]
     assert sorted(p for p in PLACEMENT if p in E9_READER_FILES) == ["eval/e2e.py", "eval/place_suite.py"]
     assert not changed, f"not p1's bytes (c7abc45) and not e9's reader plumbing: {changed}"

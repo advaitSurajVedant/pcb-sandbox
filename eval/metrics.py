@@ -36,10 +36,11 @@ from eval import drc, geom, integrity, sexpr
 from eval import widths  # noqa: E402,I001  (e8)
 from eval import connectivity  # noqa: E402,I001  (e9, pcb-h325)
 from eval import layout  # noqa: E402,I001  (e9, pcb-h325 step 2-ii)
+from eval import structure  # noqa: E402,I001  (e11, pcb-nc4l: the structure score, shown, counts for nothing)
 from eval import refill  # noqa: E402,I001  (e9, pcb-mrxc 2b-0a: zones refilled before DRC and connectivity)
 from eval.sexpr import Q
 
-EVALUATOR = "e10"
+EVALUATOR = "e11"
 DESIGNER_SUFFIX = ".designer.json"  # e9: the designer list beside a rule-set board's input (eval/rulesets.py)
 E9_DRU_MARK = "# e9 rule set"  # first comment of every e9 rule set's .kicad_dru (eval/rulesets.make)
 LEFT_OUT_KEEP = 50  # left-out errors kept in a row's detail (all are counted)
@@ -713,6 +714,9 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
             if lay is not None:
                 det["layout"] = {"version": layout.numbers(legal, lay["c_mm"], lay["required"]),
                                  "designer": lay["designer"]}
+            sb = structure.row_block(inp, legal, det.get("layout"))  # e11: shown; no tier, flag or rule reads it
+            if sb is not None:
+                det["structure"] = sb
         if req_list is not None:
             res["T2_legal_completion"] = sc["T2"]
         else:
