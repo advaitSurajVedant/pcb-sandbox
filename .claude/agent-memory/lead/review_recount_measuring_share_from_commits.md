@@ -15,3 +15,5 @@ cutting measuring tasks); the recount was 3 of 20, because old measuring steps h
 Above the cap with a Referee measuring task in_progress (it would keep working each step): defer it with a bead note
 naming the undefer condition (share 4 of 20 or less) and what goes first (the owner-set release bar); idle waits then
 let the share fall. REVIEW c20261021-160345-c1: 5 of 20, pcb-nc4l deferred, pcb-u6kj first.
+"At most 1 in 5" = 4 of 20 is ALLOWED; only a 5th waits. REVIEW c20261021-205737-c1: my earlier STATUS line made the
+e11 bump request wait for an old step to drop out at 4 of 20, which would have cost cycles; recount gave 3, bump = 4.

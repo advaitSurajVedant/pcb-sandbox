@@ -256,12 +256,18 @@ E9_KEYS = ("rule_set", "counted_types", "left_out", "designer_capped", "teardrop
            "cap_rerun", "cap_unknown", "cap_counted")  # R9-R11: a type at KiCad's report limit
 
 
-def test_both_readers_keep_the_two_form_keys_then_the_e9_keys_and_nothing_else_new():
-    n = len(E9_KEYS)
-    assert run_suite.DETAIL_KEYS[-n:] == E9_KEYS and e2e.DETAIL_KEYS[-n:] == E9_KEYS
-    assert run_suite.DETAIL_KEYS[-n - 2:-n] == FORM_KEYS and e2e.DETAIL_KEYS[-n - 2:-n] == FORM_KEYS
-    assert len(set(run_suite.DETAIL_KEYS)) == len(run_suite.DETAIL_KEYS) == 17 + n
-    assert len(set(e2e.DETAIL_KEYS)) == len(e2e.DETAIL_KEYS) == 13 + n
+# e11 (pcb-nc4l): the structure score, then the pour rule records, follow the e9 keys in both readers
+E11_KEYS = ("structure", "added_zones")
+
+
+def test_both_readers_keep_the_two_form_keys_then_the_e9_keys_then_the_e11_keys_and_nothing_else_new():
+    n, m = len(E9_KEYS), len(E11_KEYS)
+    for keys in (run_suite.DETAIL_KEYS, e2e.DETAIL_KEYS):
+        assert keys[-m:] == E11_KEYS
+        assert keys[-m - n:-m] == E9_KEYS
+        assert keys[-m - n - 2:-m - n] == FORM_KEYS
+    assert len(set(run_suite.DETAIL_KEYS)) == len(run_suite.DETAIL_KEYS) == 17 + n + m
+    assert len(set(e2e.DETAIL_KEYS)) == len(e2e.DETAIL_KEYS) == 13 + n + m
 
 
 def test_a_fresh_w1_row_from_run_suite_carries_neck_check_true_and_limit_1b(tmp_path):

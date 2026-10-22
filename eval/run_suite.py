@@ -45,7 +45,8 @@ DETAIL_KEYS = ("required", "unconnected_legal", "error_types", "shorts", "delete
                "rule_set", "counted_types", "left_out", "designer_capped", "teardrops",
                "required_joins", "layout", "zone_refill",
                "cap_rerun", "cap_unknown", "cap_counted",  # e9 (R9-R11: KiCad report limits)
-               "structure")  # e11 (pcb-nc4l): the structure score, shown, counts for nothing
+               "structure",  # e11 (pcb-nc4l): the structure score, shown, counts for nothing
+               "added_zones")  # e11 (pcb-nc4l part 4): the pour rule records (eval/pours.py), boards with an added zone only
 
 
 def hardware() -> str:
