@@ -21,7 +21,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [REVIEW: a builder RFC without "status: open" header is uncounted → add header + lead "In short" + [human] line](review_builder_rfc_needs_status_header.md) — pour zone 10-21
 - [REVIEW: builder did a 2-step block in 1 step (or closed "no lever" at step 1) → count 1, check the clause itself, step stays on line](review_compressed_block_keeps_next_step_on_line.md) — ldt0, w82s 10-21
 - [Job progress = wc -l of results.jsonl in the job's worktree runs/wt/<plan name>/runs/eval/...](plan_job_progress_in_worktree_results_jsonl.md) — out.log empty
-- [REVIEW: "errors are the designer's own" → Referee row .tiers.T3_drc_errors vs T3_all; opens = detail.unconnected_legal](review_designer_own_errors_from_referee_tiers.md) — bcw0 s3; report "opens" col ≠ it (mppt 9 vs 1)
+- [REVIEW: "errors are the designer's own" → Referee row .tiers.T3_drc_errors vs T3_all; opens = detail.unconnected_legal](review_designer_own_errors_from_referee_tiers.md) — bcw0 s3; report "opens" col ≠ it (mppt 9 vs 1); switch gate on raw DRC count skips clean boards (tidy s5)
 - [PLAN: opens-fixing step → PART A = target's errors beyond designer's own? + prior task's close reason](plan_opens_target_check_errors_beyond_designer.md) — pwm 47 errs; 15lw "no time"
 - [REVIEW: measuring share = recount last 20 builder/Referee commits; idle waits don't count](review_recount_measuring_share_from_commits.md) — "5+1" was 3; idle/lost steps DO fill the 20; above cap → defer the in_progress Referee measure
 - [PLAN: new plan re-lists parked lines → git diff program.md per line; same text = park stands](plan_new_plan_diff_program_lines_before_reopening.md) — placement 10-21; notes via python bd call
