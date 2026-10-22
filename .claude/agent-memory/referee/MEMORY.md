@@ -3,7 +3,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
 - [v37 screen](v37_screen.md) — pcb-9f4t: job e10-v37-r1-20261021-183151 (end ~20:25); NEXT run screen_e10.py on screen_v37.json (tool tested); launch recipe
 - [structure score steps 1-3](structure_score_step1.md) — pcb-nc4l: check NO; step 3 PREP staged (s3/PLAN.md; rs3 suites needed, OVERLAY is required); NEXT step 3 proper after e10 recorded
-- [e10 release](e10_release.md) — pcb-u6kj CLOSED 10-21: bars dev-v2 v34 42/56 (.983057), place-v2 js-v5 19/35 (.94898); place runner keeps routed_drc.json, dev none
+- [e10 release](e10_release.md) — pcb-u6kj CLOSED 10-21: bars dev-v2 v34 42/56 (.983057), place-v2 js-v5 19/35 (.94898); dev keeps no DRC JSON (pcb-9v24); eval/PROTOCOL.md is guard-pinned: edit only inside a release
 - [bd notes append](bd_notes_append.md) — `bd update --notes` REPLACES the lead's notes; always --append-notes
 - [pending vs evaluated](pending_vs_evaluated.md) — evaluated.txt lines are "<id> <sha>": compare by `cut -d' ' -f1`, or every id reads missing
 - [wave post reading](wave_post_reading.md) — pcb-kjca CLOSED 10-13: e7 post = status of eval/ + row fields only (no archive or tree-rule check); NEXT at S6: post = pre's tree_checks() for every wave, generators stop without it, tests fail on the e7 shape (plan paragraph); tabulate what a recorder checked from the STORED records
