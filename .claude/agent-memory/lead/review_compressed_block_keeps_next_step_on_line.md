@@ -11,4 +11,8 @@ count 1 builder step on the line, not 2, and keep the next builder step on the s
 breaks the block-of-2 rule and wastes the exploring share.
 **How to apply:** at REVIEW, rewrite both ledger rows' next cells (whose builder step is which), leave the task deferred
 with a bead note "PLAN specs step N and sets it in_progress"; don't undefer the other line's task yet.
+Same when the builder CLOSES a block "no lever" at step 1 (pcb-w82s, placement, 2026-10-21 c223957): check the park
+clause's own condition against its table (there: "no cluster of 2+" vs a 7-board cluster) — the builder's "no existing
+switch fits" is not the clause. Not met → line stays open, step 2 = a stored-file premise check of the builder's own
+candidate lever, with a re-park clause; spec it in STATUS Next for PLAN.
 Related: [[review-poll-only-builder-step-counts-on-line]].

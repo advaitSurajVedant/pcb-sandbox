@@ -4,6 +4,10 @@ description: pcb-9f4t 10-21: fr-keepout@v37 one-run e10 dev-v2 screen vs v34 e10
 metadata:
   type: project
 ---
+10-21 c223957: r3 LAUNCHED 22:48, job e10-v37-r3-20261021-224846 (end near 00:40). r2 = r1 exactly: 44 clean, same set (peek_r2.py).
+Gate r3 first refused on v38 in the candidate file; cand_problem() now passes a later version extending v37 (selftest 6/6).
+NEXT when r3 ends: line_gain r1-r3 vs bar v34-e10-r1 by the Gain rules (lead's Gain rules in program.md), report + json.
+Lesson: a whole-file equality check on a one-version-at-a-time file fires on every new registration; check the pinned entry.
 10-21 c204058: r2 LAUNCHED 20:52 PDT, job e10-v37-r2-20261021-205251 (gate r2 ok after the driver's commit); task deferred.
 NEXT when r2 ends: `make_plan_rep.py gate r3`, bare gpu-run e10-v37-r3 ... plan_r3.json; line_gain r1-r3 after r3.
 10-21 c195641: r1 ENDED exit 0; screen word GAIN, clean 44 vs bar 42 (gained Horticulture_Light_EQ, wavegen; lost 0).

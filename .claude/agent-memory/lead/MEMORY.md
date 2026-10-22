@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: confirm's run 2 ended → peek its clean set (runs/lead/*.py, e9_tables) before ordering run 3's launch](plan_peek_mid_confirm_run_before_last_launch.md) — v37 r2 10-21
 - [REVIEW: window 6/6 spent, earlier versions unscored → GATE DUE, pre-rule outcomes, builder to Never idle](review_window_spent_gate_waits_on_scores_never_idle.md) — v37/v38 10-21
 - [PLAN: owner yes on a scorer rule mid-release → fold into staged release, launch step alone, lever on stored routes first](plan_owner_yes_scorer_rule_fold_and_stored_route_lever.md) — pours 10-21
 - [REVIEW: screen GAIN → undefer confirm + pre-rule the carrying board (spread boards carry nothing) + plateau landing](review_screen_gain_preRule_carrying_board.md) — v37 10-21
@@ -12,7 +13,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [REVIEW: plateau + new version → bar run's rows give best case + cluster (0 errs, 1-2 opens, untargeted); tail pending.txt](review_plateau_cluster_from_rows_and_pending_gap.md) — v37 10-21
 - [PLAN: owner question open at a line's last protected step → no-answer lever from the bar rows (0 opens + counted errors)](plan_unanswered_owner_question_pick_no_answer_lever.md) — Horticulture 10-21
 - [REVIEW: a builder RFC without "status: open" header is uncounted → add header + lead "In short" + [human] line](review_builder_rfc_needs_status_header.md) — pour zone 10-21
-- [REVIEW: builder did a 2-step block in 1 step → count 1, next builder step stays on that line](review_compressed_block_keeps_next_step_on_line.md) — ldt0 10-21
+- [REVIEW: builder did a 2-step block in 1 step (or closed "no lever" at step 1) → count 1, check the clause itself, step stays on line](review_compressed_block_keeps_next_step_on_line.md) — ldt0, w82s 10-21
 - [Job progress = wc -l of results.jsonl in the job's worktree runs/wt/<plan name>/runs/eval/...](plan_job_progress_in_worktree_results_jsonl.md) — out.log empty
 - [REVIEW: "errors are the designer's own" → Referee row .tiers.T3_drc_errors vs T3_all; opens = detail.unconnected_legal](review_designer_own_errors_from_referee_tiers.md) — bcw0 s3; report "opens" col ≠ it (mppt 9 vs 1)
 - [PLAN: opens-fixing step → PART A = target's errors beyond designer's own? + prior task's close reason](plan_opens_target_check_errors_beyond_designer.md) — pwm 47 errs; 15lw "no time"
