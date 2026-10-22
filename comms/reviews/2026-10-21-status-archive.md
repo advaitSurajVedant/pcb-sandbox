@@ -63,3 +63,5 @@
 - [answer from the human, 2026-10-20 18:04, to your note "An update, then one question. The 600-second work on the large routing boards en…"] (a) Yes: build a small finishing router of our own for the close large boards; the 'not now' on an own router is lifted for this.
 
 [moved REVIEW c20261022-075719-c1] - Rule-check files kept under e10 (Referee pcb-9v24, scoreboard/reports/2026-10-22-e10-e0-backfill.md; not a result, no row changes): v37's and v34's first e10 runs re-scored with KiCad's rule-check file kept: "T1 and T3 same 112/112; whole tier vector and every stored detail field same 112/112". e11 runs keep no such file yet.
+
+- Router v34 confirm under e9, dev-v2 (Referee pcb-p9r8, scoreboard/reports/e9-dev-v34-confirm.md; 3 runs vs v30's 3): line_gain YES: clean in every run 43 (24/13/6) vs 37 (22/9/6); gained 4_digit_hex_display, NRC2016_usb_sio, srambo_1, ThinkerShield (medium), cat-trainer, deskbot (small); lost 0; T0/T1 added 0; mean T2 .980091 vs .961033. Per run 44/44/43 vs 40/39/39.  (moved by REVIEW c20261022-082316-c1)

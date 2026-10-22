@@ -1,0 +1,495 @@
+{
+ "task": "pcb-932l step 1",
+ "picked": [
+  "m5_side_by_side",
+  "m3_bends_per_10mm",
+  "m6_bundles",
+  "m4_axis"
+ ],
+ "floors": {
+  "m5_side_by_side": 0.001,
+  "m3_bends_per_10mm": 0.029,
+  "m6_bundles": 0.0,
+  "m4_axis": 0.001
+ },
+ "chosen_in_tool": {
+  "m5_side_by_side": [
+   "two",
+   0.001
+  ],
+  "m3_bends_per_10mm": [
+   "two",
+   0.029
+  ],
+  "m6_bundles": [
+   "two",
+   0.0
+  ],
+  "m4_axis": [
+   "two",
+   0.001
+  ]
+ },
+ "n_clean3": 43,
+ "clean3_by_band": {
+  "small": 25,
+  "medium": 10,
+  "large": 8
+ },
+ "pick_table": {
+  "m1_vias_per_net": {
+   "n": 25,
+   "ours_med": 0.077,
+   "des_med": 0.0,
+   "worse25": 2,
+   "worse25_one_direction": 7,
+   "gap_med": 0.0,
+   "spread_med": 0.0,
+   "passes": false
+  },
+  "m2_detour": {
+   "n": 25,
+   "ours_med": 0.984,
+   "des_med": 1.017,
+   "worse25": 6,
+   "worse25_one_direction": 5,
+   "gap_med": 0.111,
+   "spread_med": 0.0,
+   "passes": false
+  },
+  "m3_bends_per_10mm": {
+   "n": 25,
+   "ours_med": 2.074,
+   "des_med": 1.63,
+   "worse25": 15,
+   "worse25_one_direction": 11,
+   "gap_med": 0.488,
+   "spread_med": 0.0,
+   "passes": true
+  },
+  "m4_axis": {
+   "n": 25,
+   "ours_med": 0.498,
+   "des_med": 0.414,
+   "worse25": 13,
+   "worse25_one_direction": 1,
+   "gap_med": 0.1,
+   "spread_med": 0.0,
+   "passes": true
+  },
+  "m5_side_by_side": {
+   "n": 25,
+   "ours_med": 0.16,
+   "des_med": 0.216,
+   "worse25": 16,
+   "worse25_one_direction": 10,
+   "gap_med": 0.103,
+   "spread_med": 0.0,
+   "passes": true
+  },
+  "m6_bundles": {
+   "n": 25,
+   "ours_med": 0.0,
+   "des_med": 0.0,
+   "worse25": 14,
+   "worse25_one_direction": 8,
+   "gap_med": 0.091,
+   "spread_med": 0.0,
+   "passes": true
+  },
+  "m7_one_layer": {
+   "n": 25,
+   "ours_med": 0.923,
+   "des_med": 1.0,
+   "worse25": 4,
+   "worse25_one_direction": 1,
+   "gap_med": 0.08,
+   "spread_med": 0.0,
+   "passes": false
+  },
+  "m1_vias_per_net (two-sided, shown)": {
+   "n": 25,
+   "ours_med": 0.077,
+   "des_med": 0.0,
+   "worse25": 16,
+   "worse25_one_direction": 7,
+   "gap_med": 0.1,
+   "spread_med": 0.0,
+   "passes": true
+  }
+ },
+ "bands_all": {
+  "m1_vias_per_net": {
+   "small": {
+    "n": 26,
+    "ours_med": 0.082,
+    "des_med": 0.0,
+    "worse25": 2,
+    "worse25_one_direction": 7,
+    "gap_med": 0.0,
+    "spread_med": 0.0
+   },
+   "medium": {
+    "n": 13,
+    "ours_med": 0.561,
+    "des_med": 0.75,
+    "worse25": 2,
+    "worse25_one_direction": 3,
+    "gap_med": 0.0,
+    "spread_med": 0.0
+   },
+   "large": {
+    "n": 17,
+    "ours_med": 0.742,
+    "des_med": 1.741,
+    "worse25": 3,
+    "worse25_one_direction": 3,
+    "gap_med": 0.0,
+    "spread_med": 0.0
+   }
+  },
+  "m2_detour": {
+   "small": {
+    "n": 26,
+    "ours_med": 0.992,
+    "des_med": 1.0025,
+    "worse25": 7,
+    "worse25_one_direction": 6,
+    "gap_med": 0.1125,
+    "spread_med": 0.0
+   },
+   "medium": {
+    "n": 13,
+    "ours_med": 1.012,
+    "des_med": 0.982,
+    "worse25": 3,
+    "worse25_one_direction": 3,
+    "gap_med": 0.131,
+    "spread_med": 0.0
+   },
+   "large": {
+    "n": 17,
+    "ours_med": 1.025,
+    "des_med": 0.971,
+    "worse25": 5,
+    "worse25_one_direction": 4,
+    "gap_med": 0.138,
+    "spread_med": 0.0
+   }
+  },
+  "m3_bends_per_10mm": {
+   "small": {
+    "n": 26,
+    "ours_med": 2.1465,
+    "des_med": 1.6795,
+    "worse25": 15,
+    "worse25_one_direction": 11,
+    "gap_med": 0.4835,
+    "spread_med": 0.0
+   },
+   "medium": {
+    "n": 13,
+    "ours_med": 1.798,
+    "des_med": 1.804,
+    "worse25": 3,
+    "worse25_one_direction": 3,
+    "gap_med": 0.313,
+    "spread_med": 0.0
+   },
+   "large": {
+    "n": 17,
+    "ours_med": 2.153,
+    "des_med": 2.086,
+    "worse25": 5,
+    "worse25_one_direction": 4,
+    "gap_med": 0.377,
+    "spread_med": 0.003
+   }
+  },
+  "m4_axis": {
+   "small": {
+    "n": 26,
+    "ours_med": 0.499,
+    "des_med": 0.4285,
+    "worse25": 13,
+    "worse25_one_direction": 1,
+    "gap_med": 0.098,
+    "spread_med": 0.0
+   },
+   "medium": {
+    "n": 13,
+    "ours_med": 0.505,
+    "des_med": 0.438,
+    "worse25": 5,
+    "worse25_one_direction": 0,
+    "gap_med": 0.075,
+    "spread_med": 0.0
+   },
+   "large": {
+    "n": 17,
+    "ours_med": 0.548,
+    "des_med": 0.446,
+    "worse25": 9,
+    "worse25_one_direction": 3,
+    "gap_med": 0.126,
+    "spread_med": 0.0
+   }
+  },
+  "m5_side_by_side": {
+   "small": {
+    "n": 26,
+    "ours_med": 0.154,
+    "des_med": 0.2225,
+    "worse25": 17,
+    "worse25_one_direction": 11,
+    "gap_med": 0.1035,
+    "spread_med": 0.0
+   },
+   "medium": {
+    "n": 13,
+    "ours_med": 0.235,
+    "des_med": 0.355,
+    "worse25": 9,
+    "worse25_one_direction": 6,
+    "gap_med": 0.093,
+    "spread_med": 0.0
+   },
+   "large": {
+    "n": 17,
+    "ours_med": 0.306,
+    "des_med": 0.477,
+    "worse25": 11,
+    "worse25_one_direction": 10,
+    "gap_med": 0.144,
+    "spread_med": 0.0
+   }
+  },
+  "m6_bundles": {
+   "small": {
+    "n": 26,
+    "ours_med": 0.019,
+    "des_med": 0.0,
+    "worse25": 15,
+    "worse25_one_direction": 8,
+    "gap_med": 0.091,
+    "spread_med": 0.0
+   },
+   "medium": {
+    "n": 13,
+    "ours_med": 0.097,
+    "des_med": 0.253,
+    "worse25": 10,
+    "worse25_one_direction": 7,
+    "gap_med": 0.067,
+    "spread_med": 0.0
+   },
+   "large": {
+    "n": 17,
+    "ours_med": 0.181,
+    "des_med": 0.282,
+    "worse25": 12,
+    "worse25_one_direction": 11,
+    "gap_med": 0.092,
+    "spread_med": 0.0
+   }
+  },
+  "m7_one_layer": {
+   "small": {
+    "n": 26,
+    "ours_med": 0.918,
+    "des_med": 1.0,
+    "worse25": 5,
+    "worse25_one_direction": 1,
+    "gap_med": 0.081,
+    "spread_med": 0.0
+   },
+   "medium": {
+    "n": 13,
+    "ours_med": 0.818,
+    "des_med": 0.7,
+    "worse25": 4,
+    "worse25_one_direction": 1,
+    "gap_med": 0.109,
+    "spread_med": 0.0
+   },
+   "large": {
+    "n": 17,
+    "ours_med": 0.591,
+    "des_med": 0.553,
+    "worse25": 7,
+    "worse25_one_direction": 2,
+    "gap_med": 0.111,
+    "spread_med": 0.0
+   }
+  },
+  "m1_vias_per_net (two-sided, shown)": {
+   "small": {
+    "n": 26,
+    "ours_med": 0.082,
+    "des_med": 0.0,
+    "worse25": 17,
+    "worse25_one_direction": 7,
+    "gap_med": 0.1025,
+    "spread_med": 0.0
+   },
+   "medium": {
+    "n": 13,
+    "ours_med": 0.561,
+    "des_med": 0.75,
+    "worse25": 10,
+    "worse25_one_direction": 3,
+    "gap_med": 0.3,
+    "spread_med": 0.0
+   },
+   "large": {
+    "n": 17,
+    "ours_med": 0.742,
+    "des_med": 1.741,
+    "worse25": 14,
+    "worse25_one_direction": 3,
+    "gap_med": 1.15,
+    "spread_med": 0.0
+   }
+  }
+ },
+ "controls": {
+  "aa_v37r2": {
+   "verdict": "no",
+   "lost": [],
+   "numbers": {
+    "m5_side_by_side": {
+     "side": "two",
+     "floor": 0.001,
+     "n": 43,
+     "median_change": 0.0,
+     "state": "even",
+     "boards_closer": 0,
+     "boards_worse": 1
+    },
+    "m3_bends_per_10mm": {
+     "side": "two",
+     "floor": 0.029,
+     "n": 43,
+     "median_change": 0.0,
+     "state": "even",
+     "boards_closer": 2,
+     "boards_worse": 1
+    },
+    "m6_bundles": {
+     "side": "two",
+     "floor": 0.0,
+     "n": 43,
+     "median_change": 0.0,
+     "state": "even",
+     "boards_closer": 1,
+     "boards_worse": 0
+    },
+    "m4_axis": {
+     "side": "two",
+     "floor": 0.001,
+     "n": 43,
+     "median_change": 0.0,
+     "state": "even",
+     "boards_closer": 1,
+     "boards_worse": 2
+    }
+   }
+  },
+  "v39_r1": {
+   "verdict": "no",
+   "lost": [
+    "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4"
+   ],
+   "numbers": {
+    "m5_side_by_side": {
+     "side": "two",
+     "floor": 0.001,
+     "n": 42,
+     "median_change": 0.0,
+     "state": "even",
+     "boards_closer": 0,
+     "boards_worse": 1
+    },
+    "m3_bends_per_10mm": {
+     "side": "two",
+     "floor": 0.029,
+     "n": 42,
+     "median_change": 0.0,
+     "state": "even",
+     "boards_closer": 0,
+     "boards_worse": 0
+    },
+    "m6_bundles": {
+     "side": "two",
+     "floor": 0.0,
+     "n": 42,
+     "median_change": 0.0,
+     "state": "even",
+     "boards_closer": 0,
+     "boards_worse": 0
+    },
+    "m4_axis": {
+     "side": "two",
+     "floor": 0.001,
+     "n": 42,
+     "median_change": 0.0,
+     "state": "even",
+     "boards_closer": 1,
+     "boards_worse": 0
+    }
+   }
+  },
+  "v34_r1": {
+   "verdict": "no",
+   "lost": [
+    "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4"
+   ],
+   "numbers": {
+    "m5_side_by_side": {
+     "side": "two",
+     "floor": 0.001,
+     "n": 42,
+     "median_change": 0.0,
+     "state": "even",
+     "boards_closer": 2,
+     "boards_worse": 2
+    },
+    "m3_bends_per_10mm": {
+     "side": "two",
+     "floor": 0.029,
+     "n": 42,
+     "median_change": 0.0,
+     "state": "even",
+     "boards_closer": 2,
+     "boards_worse": 0
+    },
+    "m6_bundles": {
+     "side": "two",
+     "floor": 0.0,
+     "n": 42,
+     "median_change": 0.0,
+     "state": "even",
+     "boards_closer": 1,
+     "boards_worse": 0
+    },
+    "m4_axis": {
+     "side": "two",
+     "floor": 0.001,
+     "n": 42,
+     "median_change": 0.0,
+     "state": "even",
+     "boards_closer": 1,
+     "boards_worse": 1
+    }
+   }
+  }
+ },
+ "sha256": {
+  "numbers.jsonl": "ce84c00704b9bbb3b454d33f9c960786f6ee5876d91130b4cbf84e863a9eead2",
+  "step1.json": "92434c54eb38ab7d0160348a352b9cc72f17acd41d7e093c4f73001dc011592b",
+  "analyze.py": "220d499750568401c8dadc20970c6803643aa1e0821bf94735db79b0a36f54ab",
+  "compute.py": "8853f598e447ac624b77bed0c7a8ded2b6c684a490b4f41a81d82fc0beba5181",
+  "scoreboard/tools/tidy_numbers.py": "94acbc99b3933b1f5288c853b8664c7cb0af699caafb6998bf1469b727a2b697",
+  "scoreboard/tools/tidy_gain.py": "c25e0f7e9178402b82c0b5aecb15a0e8fd147e96667fd8ed5e06b2db441da66c"
+ }
+}

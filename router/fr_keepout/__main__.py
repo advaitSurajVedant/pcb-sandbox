@@ -136,6 +136,7 @@ def _retry(info: dict, inp, out, t0: float, budget_s: float, seed: int, dur1: fl
 POUR_AFTER = False  # pcb-axzf (v39): `--power-pour-after` = v37's full pipeline, then the pour in the time left
 VIA2_COST = 0  # pcb-cjgt (tidy-small-v1): `--via-price-second N` = a second full pass with Freerouting's via cost N, small boards only
 VIA2_MAX_PADS = 120
+DIR2_ARGS: list = []  # pcb-48oi: `--dir-prices-second k=v,k=v` = extra Freerouting scoring options (direction/bend prices) in the via second pass only
 OPT2_THR = None  # pcb-n9um (tidy-small-r1): `--opt-threshold-second X` = Freerouting optimizer improvement threshold X in the second pass; kept if fewer bends and no more vias
 VIA2_MIN_S = 150.0  # the second pass needs at least this much of the budget left, else it is skipped
 
@@ -192,6 +193,8 @@ def _via2(info: dict, inp, out, t0: float, budget_s: float, seed: int) -> None:
                 v2.mkdir(exist_ok=True)
                 o2 = v2 / out.name
                 reroute.EXTRA_FR_ARGS.append(f"--router.scoring.via_costs={int(VIA2_COST)}")
+                for kv in DIR2_ARGS:
+                    reroute.EXTRA_FR_ARGS.append(f"--router.scoring.{kv}")
                 if OPT2_THR is not None:
                     reroute.EXTRA_FR_ARGS.append(f"--router.optimizer.improvement_threshold={OPT2_THR}")
                 try:
@@ -202,7 +205,7 @@ def _via2(info: dict, inp, out, t0: float, budget_s: float, seed: int) -> None:
                     sc2 = reroute._score(o2, v2 / "fr-work" / "input.kicad_pcb", v2 / "fr-work")
                     n1, n2 = _count_vias(out), _count_vias(o2)
                     v.update(second=list(sc2), vias_first=n1, vias_second=n2)
-                    if OPT2_THR is not None:
+                    if OPT2_THR is not None or DIR2_ARGS:
                         keep = _via2_keep(base_sc, sc2) and n2 <= n1 and _bends(o2) < _bends(out)
                         v["bends"] = [_bends(out), _bends(o2)]
                     else:
@@ -552,6 +555,10 @@ if __name__ == "__main__":
     if "--via-price-second" in a:  # pcb-cjgt (tidy-small-v1)
         i = a.index("--via-price-second")
         globals()["VIA2_COST"] = int(a[i + 1])
+        del a[i:i + 2]
+    if "--dir-prices-second" in a:  # pcb-48oi
+        i = a.index("--dir-prices-second")
+        globals()["DIR2_ARGS"] = [x for x in a[i + 1].split(",") if x]
         del a[i:i + 2]
     if "--opt-threshold-second" in a:  # pcb-n9um
         i = a.index("--opt-threshold-second")

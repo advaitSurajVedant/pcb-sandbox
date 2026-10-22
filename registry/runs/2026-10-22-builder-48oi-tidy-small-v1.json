@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-22-builder-48oi-tidy-small-v1",
+ "role": "builder",
+ "task": "pcb-48oi",
+ "hypothesis": "With vias counted one-sided, the via second pass (cost 1000) is closer to the designers than v37 on at least 2 tidiness numbers and further on none, losing no small board clean; Freerouting's direction/bend prices in the same pass cut bends by 20% or more on cobwebb and mini-whip",
+ "commit": "working tree on 62b3178e (router/fr_keepout/__main__.py --dir-prices-second, tests/test_via2_large_board.py, test_dir2_off_by_default.py, scripts/tidy_r2_partA.py, register_v41.py, tidy_r2_partb_run.py)",
+ "config": {"part_a": "stored routes, no routing", "part_b_budget_s": 400, "switch": "--via-price-second 1000 (registered as fr-keepout@v41), --dir-prices-second undesired_direction_trace_cost=10,default_bend_cost=20 (opt-in, off)", "cpus": "0-7,16-23"},
+ "dataset": "dev-v2 small boards (26) for part A; cobwebb-junction-box, mini-whip for part B",
+ "seeds": [0],
+ "budget": {"wall_s": 2400, "gpu_h": 0},
+ "used": {"wall_s": 400, "gpu_h": 0},
+ "outputs": ["runs/builder/tidy-small-r2/partA.md", "runs/builder/tidy-small-r2/partB/result.json"],
+ "informational_metrics": {"m1_one_sided": "5 closer | 1 further", "m3_bends": "6|3", "m5_side_by_side": "9|0", "m6_bundles": "5|5", "small_clean_lost_where_switch_acted": 0, "registered": "fr-keepout@v41", "part_b_bends_change": "0% (cobwebb), -12% worse (mini-whip): inert"},
+ "status": "done"
+}
