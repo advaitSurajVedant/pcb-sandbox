@@ -1,6 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [PLAN: v(N+1) ⊇ v(N)'s path → pre-create its screen to replace v(N)'s confirm on GAIN; dep-remove recipe; runtime guard](plan_superset_version_screen_replaces_parent_confirm.md) — v40/16b5 10-22
+- [PLAN: v(N+1) ⊇ v(N)'s path → pre-create its screen to replace v(N)'s confirm on GAIN; dep-remove recipe; runtime guard](plan_superset_version_screen_replaces_parent_confirm.md) — 16b5; both words launch it → launch first
 - [PLAN: last queued step in flight → flippers' stored stage JSON; early finish + varying passes = whole-route retry task](plan_flipper_boards_early_finish_retry_lever.md) — v40 10-22
 - [PLAN: idle Referee + measure deferred "at cap" → spec step, launch only when no router screen waits; fix stale WHEN in desc](plan_idle_referee_reorder_deferred_measure_with_slot_priority.md) — l0hq 10-22
 - [REVIEW: park the last active line + a reopen already queued → Never idle = that reopen, no WAITING; update the [human] line](review_park_last_active_line_never_idle_to_queued_reopen.md) — tidy-small 10-22
