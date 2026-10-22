@@ -53,6 +53,9 @@ metadata:
   that the human must check the format against the docs. Don't spend turns retrying.
 - Command substitution with a quoted arg (`L=$(ls -t ... | head -1); tail "$L"`) is blocked as "cannot be statically
   analyzed". List with `ls -lt <dir> | head` and name the file in the next call.
+- To name a test that failed in a cut-off pytest dot log: write `uv run pytest --collect-only -q <paths>` to a file
+  under runs/supervisor/. It gives per-file counts in run order. Add them up to the F's index (72 dots a line).
+  Then rerun that file alone (10-21: found in 3 calls).
 - Process substitution `<(...)` is blocked. To find a job without an exit_code, compare `ls -la runs/jobs/` with
   `ls runs/jobs/*/exit_code` by eye.
 
