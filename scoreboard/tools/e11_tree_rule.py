@@ -73,6 +73,29 @@ def read(root: Path = ROOT, rev: str | None = None) -> dict:
     return d
 
 
+def only_e12_stage(root: Path = ROOT) -> bool:
+    """pcb-932l step 2 (2026-10-22): True when the working files differ from e11's content only by e12's staged files
+    (eval/tests/test_p1_release.py's E12_FILES and E12_READER_FILES at their pinned blobs, and that test file, which
+    holds the pins) and eval/RELEASES still holds e11's line. e12 changes metrics.py, run_suite.py and e2e.py (the row's
+    detail.tidy only) and adds files: no table, compare or gain code moves, so stored e11 rows read the same here. It
+    never makes a run count: the run's own tree must still hold e11's content (read(root, rev))."""
+    import importlib
+
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    p1 = importlib.import_module("eval.tests.test_p1_release")
+    tree, rel, ok = tree_map(root, None)
+    want = content(root)
+    staged = {**getattr(p1, "E12_FILES", {}), **getattr(p1, "E12_READER_FILES", {})}
+    if not ok or not want or not staged or not decide(tree, rel, want, ok).get("releases_has_e11_line"):
+        return False
+    t = {p: b for p, b in tree.items() if p not in EXEMPT}
+    if [p for p in want if p not in t and p not in staged]:
+        return False
+    odd = [p for p, b in t.items() if want.get(p) != b and p != "eval/tests/test_p1_release.py" and staged.get(p) != b]
+    return not odd and all(t.get(p) == b for p, b in staged.items())
+
+
 def fix(root: Path = ROOT) -> dict:
     base, _, ok = tree_map(root, RELEASE_COMMIT)
     work, _, ok2 = tree_map(root, None)

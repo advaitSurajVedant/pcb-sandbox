@@ -65,4 +65,24 @@ def test_the_e11_tree_guard_passes_now():
         pytest.skip(f"e11 superseded in eval/RELEASES (newest {max(newest, key=lambda e: int(e[1:]))})")
     d = G.read(ROOT, None)
     why = {k: d[k] for k in ("missing", "extra", "wrong", "releases_has_e11_line", "git_ok") if d.get(k) is not None}
+    if not d["ok"] and _only_e12_stage():
+        return  # e12 staged (pcb-932l step 2, waits for the owner's eval/VERSION): the guard SHOULD stop e11 runs here
     assert d["ok"], f"e11's tree guard stops: {json.dumps(why)[:400]}"
+
+
+def _only_e12_stage() -> bool:
+    """pcb-932l step 2: True when the main tree differs from e11's content only by the staged e12 files:
+    test_p1_release.E12_FILES and E12_READER_FILES at their pinned blobs, and test_p1_release.py itself (it holds
+    those pins). Anything else under eval/ keeps this test red. e11 runs run from a worktree at e11's release commit
+    (eval/jobs/aa_runs.py), never from this tree."""
+    return G.only_e12_stage(ROOT) and not P.rs_problems(ROOT / P.RS_DIR)
+
+
+def test_the_e12_stage_exception_is_narrow(monkeypatch):
+    """pcb-932l: _only_e12_stage accepts the live staged tree, and refuses it with one more eval/ file."""
+    real = G.tree_map(ROOT, None)
+    if not _only_e12_stage():
+        return  # no e12 stage in this tree (after the release step this test retires with the e11 guard)
+    box = {"tree": dict(real[0], **{"eval/extra_probe.py": "0" * 40})}
+    monkeypatch.setattr(G, "tree_map", lambda root=ROOT, rev=None: (box["tree"], real[1], real[2]))
+    assert not _only_e12_stage()

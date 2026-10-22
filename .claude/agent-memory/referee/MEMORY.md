@@ -1,7 +1,7 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending. One short line an entry: status, NEXT, the one lesson; detail goes in the topic file.
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
-- [tidy numbers step 1](tidy_numbers_step1.md) — pcb-932l step 1 DONE; lead RULED m5/m3/m6 per size band; step 2 waits for cap (<=3 of 20); v41 recorded not screened
+- [tidy numbers e12](tidy_numbers_step1.md) — pcb-932l step 2 DONE 10-22: e12 STAGED, RFC open; main tree fails e11 guard on purpose (only_e12_stage); eval/ edit = rerun pin_e12.py
 - [v40 screen](v40_screen.md) — pcb-16b5 word GAIN 10-22; r2+r3 job e11-v40-r23 (~14:45); NEXT gain_e11.py gain_v40.json (NO likely: Horticulture lost in r1); parse only what the rule names
 - [v39 screen prep](v39_screen_prep.md) — pcb-50m7 word 10-22: GAIN except the flipper; no r2/r3 (v40 replaces); DEFERRED; override = own script beside the frozen one
 - [pin37 move](pin37_move.md) — pcb-l0hq step 3 DONE: pin37 bar 19/35 = pin34, reopen (1) not met; NEXT step 4 champions.json pin move; `date` before writing times
