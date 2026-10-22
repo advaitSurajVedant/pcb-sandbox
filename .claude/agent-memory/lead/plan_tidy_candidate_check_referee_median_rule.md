@@ -12,4 +12,6 @@ more than half the band. Via pass, 10-22: m5 10|0 closer|further of 25 small boa
 **How to apply:** at PLAN, peek the builder's per-board table with the Referee's exact formula (a short script in
 runs/lead/<cycle>/); put the Referee's formula, OFF = median of the bar's runs and the floors in the builder's spec;
 target the change at the cluster the current gate skips. Don't re-tune the rule after the read (it was fixed first).
+Loosening a keep gate is not enough (pcb-g1np, 10-22: G2/G1 kept the second pass on 15/11 of 25, M still 0, best m5 10
+closer): the next step's change must act on every board of the band, so spec "acts on all N" as its first check.
 Related: [[plan-check-lever-evidence-on-base-version-runs]].
