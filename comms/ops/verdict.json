@@ -1,1 +1,1 @@
-{"cycle": "20261021-205737-c1", "action": "continue", "retry_step": "", "reason": "referee 83/80 turn cap with success and work committed; 2nd cap on pcb-nc4l, split task pcb-bwus filed for the lead", "human": ""}
+{"cycle": "20261021-225404-c1", "action": "retry", "retry_step": "builder", "reason": "builder, referee and review lost the API (DNS lookup failed, ENOTFOUND) from about 23:01 to 23:59; the network is back, the builder's stale claim on pcb-7rus is released, so re-run the builder", "human": ""}
