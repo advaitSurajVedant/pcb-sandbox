@@ -157,17 +157,28 @@ E10_FILES = {
 # Evaluator e11 (pcb-nc4l; program.md's structure score, shown and counting for nothing, the owner's default (a) after
 # the stored-runs check said no twice): eval/structure.py, its two frozen record files and its test are new; metrics.py
 # (detail.structure and the EVALUATOR name) and run_suite.py (the row keeps detail.structure) replace e10's bytes.
+# Part 4 (the owner's answer (A) of 2026-10-21 20:18, pours): eval/pours.py and its test are new; integrity.py (added
+# zones judged by the pour rule), refill.py (only=), metrics.py (detail.added_zones, the added zones' refill),
+# run_suite.py (the row keeps detail.added_zones), the canaries (4 pour canaries, 2 controls) and test_w1_cases.py (the
+# reader-key pin) replace their bytes. A board without an added zone scores as before.
 E11_FILES = {
-    "eval/metrics.py": "5fced28b516092b25934cd84e7cd8cf52daa66f8",
-    "eval/run_suite.py": "7764b81a3e5d43f6ab574a74fadf024141dcec11",
+    "eval/canaries/expected.json": "84cda1d22463121a6685a9b521a68c5d7e495e3e",
+    "eval/canaries/make.py": "b7bec790722ddfeaccb83a7c5bdd2a1231b7fa31",
+    "eval/integrity.py": "06a5845a9d4b047657098a9407e3ff24ec569e21",
+    "eval/metrics.py": "9a177fdde57f39c55b388968aeee8f81dfb374a7",
+    "eval/pours.py": "8340b83e4f8efd3e8cf26acd498e5f9c0cc1a98a",
+    "eval/refill.py": "958ed3118aa94abb68173f5d2d47467c5d02718f",
+    "eval/run_suite.py": "aadc3aa18797813f5fd7d72ce4faa3a77e90ab59",
     "eval/structure.py": "961a5093ac6300eb88e094be82f6fa43184273da",
     "eval/structure_records/dev-v2-rs2.json": "4afbcaf7019c2c6adc078418b1b1a903c1b58bed",
     "eval/structure_records/place-v2-rs2.json": "ff2370aaacdb16b9d783dcc71beb83dc6714fb52",
+    "eval/tests/test_pours.py": "d68b5936e26bfea6b3f091a3d88f19daf7f819a7",
     "eval/tests/test_structure.py": "42fe465e9d6dcd7fe1e513f0589ea86b669fba4a",
+    "eval/tests/test_w1_cases.py": "cee4676f540efa095d4cc125d6322cf204593afb",
 }
-# e2e.py (placement set) keeps detail.structure in a placement row too; its only change, no scoring line of p1 moves.
+# e2e.py (placement set) keeps detail.structure and detail.added_zones in a placement row too; its only change.
 E11_READER_FILES = {
-    "eval/e2e.py": "9ee2a99d278db406ccc4d601fadd8d0a4a3b1e08",
+    "eval/e2e.py": "b3cfaeba9bbb25c46fdf4d562bab4eea1463f0c0",
 }
 
 
@@ -283,8 +294,8 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     # e11: the structure code, its two record files and its test are new; metrics.py and run_suite.py replace e10's
     assert not [p for p in E11_FILES if p in EXEMPT]
     assert sorted(p for p in E11_FILES if p not in want) == [
-        "eval/structure.py", "eval/structure_records/dev-v2-rs2.json", "eval/structure_records/place-v2-rs2.json",
-        "eval/tests/test_structure.py"]
+        "eval/pours.py", "eval/structure.py", "eval/structure_records/dev-v2-rs2.json",
+        "eval/structure_records/place-v2-rs2.json", "eval/tests/test_pours.py", "eval/tests/test_structure.py"]
     assert not [p for p in E11_FILES if want.get(p) == E11_FILES[p]]
     want |= E11_FILES
     # eval/suites/w1/ is new since e6 and none of e7's, g1's or e8's code: it is left out below only by its own pin

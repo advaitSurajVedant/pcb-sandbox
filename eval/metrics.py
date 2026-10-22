@@ -579,6 +579,9 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
     integ = integrity.compare(inp, rtd)
     res["T0_integrity_ok"] = integ["ok"]
     det["integrity"] = {"n_diffs": integ["n_diffs"], "first_diffs": integ["diffs"][:5]}
+    pours_ok = {r["uuid"] for r in integ.get("added_zones", []) if r["ok"]}
+    if integ.get("added_zones"):  # e11 pour rule (eval/pours.py): only a board with an added zone has the key
+        det["added_zones"] = [{k: r[k] for k in ("uuid", "net", "layers", "ok", "why")} for r in integ["added_zones"]]
     try:
         tree = sexpr.parse_file(rtd)
         det["uuids_assigned"] = _normalize_uuids(tree)
@@ -593,6 +596,8 @@ def tiers(input_board, routed_board, runtime_s=None, reference=None) -> dict:
             fill = None
             if designer is not None:  # e9 (R2): zones refilled under the rule set before DRC and connectivity
                 fill = det["zone_refill"] = refill.refill_tree(tree, inp, td)
+            elif pours_ok:  # e11: a board without a rule set gets KiCad's fill of its added zones only
+                fill = det["zone_refill"] = refill.refill_tree(tree, inp, td, only=pours_ok)
             fresh = det["uuids_assigned"] == 0 and not (fill and fill["zones"])
             work = rtd if fresh else _write(tree, td / "routed.kicad_pcb")
             r = drc.run(work, rules_from=inp, severity_overrides=POLICY, return_report=True)

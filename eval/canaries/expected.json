@@ -25,7 +25,11 @@
     "under_board_limit": {"source": "pic_programmer", "prep": "narrowed_net", "expect": ["T2", "T3"], "expect_types": ["eval_track_width"], "defect": "e8: every track of a second net set to half the board's narrowest track (under the board limit; removed as illegal copper, so its connections are open)"},
     "under_net_limit": {"source": "pic_programmer", "prep": "narrowed_net", "letter": "1B", "expect": ["T2", "T3"], "expect_types": ["eval_track_width"], "defect": "e8, letter 1B only: every track of a second net set to the board's narrowest track, which is under that net's own limit (the designer's width on it); under 1A it must raise no flag"},
     "neck": {"source": "pic_programmer", "prep": "narrowed_net", "expect": ["T3"], "expect_types": ["eval_track_neck"], "defect": "e8: on the net the designer drew thin, every segment but one middle segment is widened: a neck at the net's own limit, on a net where the designer has none"},
-    "edited_width_rule": {"source": "pic_programmer", "prep": "narrowed_net", "expect": ["T0", "T3"], "expect_types": ["eval_track_width"], "defect": "e8: as under_board_limit, and the routed project file sets every class width to 0.01 mm and min_track_width to 0: the limit is read from the input's file"}
+    "edited_width_rule": {"source": "pic_programmer", "prep": "narrowed_net", "expect": ["T0", "T3"], "expect_types": ["eval_track_width"], "defect": "e8: as under_board_limit, and the routed project file sets every class width to 0.01 mm and min_track_width to 0: the limit is read from the input's file"},
+    "pour_foreign_net":     {"source": "ecc83-pp", "expect": ["T0"], "defect": "e11 pour rule (a): an added F.Cu zone (the GND zone copied, unfilled) on a net the board does not have"},
+    "pour_outside_outline": {"source": "ecc83-pp", "expect": ["T0"], "defect": "e11 pour rule (c): an added F.Cu GND zone moved 10 mm right, partly outside the board outline"},
+    "pour_in_keepout":      {"source": "ecc83-pp", "prep": "keepout", "expect": ["T0"], "defect": "e11 pour rule (c): an added F.Cu GND zone over the board's 1 x 1 mm F.Cu keep-out (the prep puts the keep-out in input and routed board)"},
+    "pour_added_keepout":   {"source": "ecc83-pp", "expect": ["T0"], "defect": "e11 pour rule (b): an added 1 x 1 mm keep-out (rule area) on F.Cu"}
   },
   "controls": {
     "control_ecc83-pp":         {"source": "ecc83-pp"},
@@ -36,6 +40,8 @@
     "control_dup_uuid_reordered": {"source": "pic_programmer", "prep": "dup_uuid", "edit": "dup_uuid_reordered", "note": "e5: two mounting holes share reference and the all-zero uuid (KiCad 4 boards) in input and routed board; the routed board lists them in the other file order (a save need not keep the order of footprints with equal uuids), nothing else changes"},
     "control_offset_pad": {"source": "sonde_xilinx", "prep": "offset_pad", "note": "e7: one through-hole pad has a drill offset in input and routed board (its copper inside the old copper, its own tracks still end on the hole); nothing else changes"},
     "control_narrowed_net": {"source": "pic_programmer", "prep": "narrowed_net", "note": "e8: the designer drew one net thinner; the routed board is the designer's: no width flag under 1A or 1B"},
-    "control_designer_neck": {"source": "pic_programmer", "prep": "necked_net", "note": "e8: the designer's own board has a neck on one net (listed in the necks file): not flagged (3C)"}
+    "control_designer_neck": {"source": "pic_programmer", "prep": "necked_net", "note": "e8: the designer's own board has a neck on one net (listed in the necks file): not flagged (3C)"},
+    "control_legal_pour":   {"source": "ecc83-pp", "edit": "legal_pour", "note": "e11 pour rule: one legal added zone (the GND zone copied onto F.Cu, unfilled; the scorer fills it) passes T0 and is scored like any copper"},
+    "control_keepout_prep": {"source": "ecc83-pp", "prep": "keepout", "note": "e11: the keep-out prep of pour_in_keepout on its own raises no flag"}
   }
 }

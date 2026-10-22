@@ -10,6 +10,8 @@ same-stem .kicad_pro (board.design_settings, net_settings, text_variables) and .
 Extra checks on the ignored copper: tracks/vias may only use nets of the input board, and every zone fill must
 lie on its zone's layers and inside its zone outline (stored fills count for DRC connectivity; kicad-cli
 9.0.8 does not refill zones).
+e11: a zone the input lacks is judged by the pour rule (eval/pours.py) instead of counting as "added in routed":
+it passes (no diff, an info line, a record in the result's "added_zones") or gives one zone diff with the reason.
 """
 from __future__ import annotations
 
@@ -18,7 +20,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from . import sexpr
+from . import pours, sexpr
 from .sexpr import Q
 
 TOL = 1e-6
@@ -231,6 +233,7 @@ class Board:
                 n = sexpr.find(pad, "net")
                 if n is not None:
                     self.nets_used.add(_net_name(n, self.netmap))
+        self.pad_nets = set(self.nets_used) - {None}  # e11: B's used nets without its added zones
         for z in self.zones_raw.values():
             n = sexpr.find(z, "net")
             nn = sexpr.find(z, "net_name")
@@ -449,24 +452,40 @@ def compare(input_board, routed_board) -> dict:
         if A.header.get(k) != B.header.get(k):
             info.append(f"{k}: {A.header.get(k)} -> {B.header.get(k)}")
 
+    drop = A.track_uuids | B.track_uuids
+    ca, cb = A.canon_items(drop), B.canon_items(drop)
+    cb, b_items, repaired = _pair_duplicates(A, B, ca, cb)
+    # e11 pour rule (eval/pours.py): a zone the input lacks is judged by the rule, not as "added in routed"; its
+    # net is left out of the used-net comparison below (rule (a) judges it, one diff, not two)
+    added = {k: b_items[k] for k in cb if k not in ca and sexpr.head(b_items[k]) == "zone"}
+    pour = pours.check(A, B, inp, rtd, added) if added else []
+    passed = {r["key"]: r for r in pour if r["ok"]}
+    b_used = B.nets_used
+    if added:
+        b_used = B.pad_nets | {pours.zone_net(z, B.netmap) for k, z in b_items.items()
+                               if sexpr.head(z) == "zone" and k not in added} - {"", None}
+
     # nets: names only; numbering may change
     if A.nets_declared is not None and B.nets_declared is not None and A.nets_declared != B.nets_declared:
         diffs.append({"section": "nets", "what": "declared nets differ",
                       "missing": sorted(A.nets_declared - B.nets_declared)[:20],
                       "added": sorted(B.nets_declared - A.nets_declared)[:20]})
-    if A.nets_used != B.nets_used:
+    if A.nets_used != b_used:
         diffs.append({"section": "nets", "what": "nets used by pads/zones differ",
-                      "missing": sorted(A.nets_used - B.nets_used)[:20],
-                      "added": sorted(B.nets_used - A.nets_used)[:20]})
+                      "missing": sorted(A.nets_used - b_used)[:20],
+                      "added": sorted(b_used - A.nets_used)[:20]})
 
-    drop = A.track_uuids | B.track_uuids
-    ca, cb = A.canon_items(drop), B.canon_items(drop)
-    cb, b_items, repaired = _pair_duplicates(A, B, ca, cb)
     if repaired:
         info.append(f"{repaired} items that share kind, reference and uuid paired by content, not file order")
     for k in sorted(set(ca) | set(cb)):
         if k not in cb:
             diffs.append({"section": _section(k, A.items[k]), "key": k, "what": "missing in routed"})
+        elif k in passed:
+            r = passed[k]
+            info.append(f"added zone {r['uuid']} on net {r['net']} ({' '.join(r['layers'])}) passes the pour rule")
+        elif k in added:
+            r = next(x for x in pour if x["key"] == k)
+            diffs.append({"section": "zone", "key": k, "what": f"added zone breaks the pour rule: {r['why']}"})
         elif k not in ca:
             diffs.append({"section": _section(k, b_items[k]), "key": k, "what": "added in routed"})
         elif not _eq(ca[k], cb[k]):
@@ -490,7 +509,10 @@ def compare(input_board, routed_board) -> dict:
 
     _compare_project(inp, rtd, diffs)
     n = len(diffs)
-    return {"ok": n == 0, "diffs": diffs[:MAX_DIFFS], "n_diffs": n, "info": info}
+    out = {"ok": n == 0, "diffs": diffs[:MAX_DIFFS], "n_diffs": n, "info": info}
+    if pour:  # e11: only a board with an added zone carries the key (other results read as before)
+        out["added_zones"] = pour
+    return out
 
 
 if __name__ == "__main__":  # python3 -m eval.integrity <input> <routed>

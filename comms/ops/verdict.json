@@ -1,1 +1,1 @@
-{"cycle": "20261021-195641-c1", "action": "continue", "retry_step": "", "reason": "referee e11 staging step succeeded at 89/80 (not cut); the one red test is named on pcb-nc4l (an e11 pin update in test_w1_cases), everything else green, nothing running", "human": ""}
+{"cycle": "20261021-205737-c1", "action": "continue", "retry_step": "", "reason": "referee 83/80 turn cap with success and work committed; 2nd cap on pcb-nc4l, split task pcb-bwus filed for the lead", "human": ""}
