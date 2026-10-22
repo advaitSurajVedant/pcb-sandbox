@@ -209,7 +209,7 @@ def test_record_of_reads_beside_the_input_and_refuses_a_partial_record(tmp_path)
 def _rec(**kw):
     polys = [{"outer": [[0, 0], [20, 0], [20, 10], [0, 10]], "holes": []}]
     return {"c_mm": C, "w_mm": W, "polys": polys, "groups": [], "outline": "closed",
-            "designer": {"open_spaces": 2, "bundle_breaks": 0}} | kw
+            "designer": {"open_spaces": 2, "bundle_breaks": 0, "drawn": 1}} | kw  # drawn: VERSION 3 records
 
 
 LAY = {"version": {"side_by_side": 0.0, "wasted_mm2": 0.0, "via_spots": 0},
@@ -220,11 +220,15 @@ def test_block_scores_the_legal_tree_against_the_frozen_record():
     t = sexpr.parse(HEAD + '(segment (start 0 5) (end 20 5) (width 0.2) (layer "F.Cu") (net 1) (uuid "s1")))')
     b = ss.block(t, _rec(), LAY)
     assert "error" not in b and b["counts"] is False
-    assert b["version"]["open_spaces"] == 2 + 1 + 1 + 1  # F.Cu cut in two; In1, In2, B.Cu whole
+    # VERSION 3 (owner's answer (a), 958e275a): open spaces, wasted gaps, via spots per connection drawn. HEAD has no
+    # pad, so the version drew 0 connections: those three are undefined (None) and left out of S.
+    assert b["drawn"] == {"version": 0, "designer": 1}
+    assert b["detail"]["raw"]["open_spaces"] == 2 + 1 + 1 + 1  # F.Cu cut in two; In1, In2, B.Cu whole
+    assert b["version"]["open_spaces"] is None and b["version"]["wasted_mm2"] is None
     assert b["designer"] == {"open_spaces": 2, "side_by_side": 0.5, "wasted_mm2": 1.0, "via_spots": 0,
                              "bundle_breaks": 0}
-    # used: open 5/2, side (version 0 -> 8), wasted (version 0 -> 1/8); via and breaks have designer 0
-    assert b["ratio"]["open_spaces"] == 2.5 and b["S"] == pytest.approx((math.log2(2.5) + 3 - 3) / 3)
+    # used: side only (version 0 -> 8); open and wasted undefined at drawn 0; via and breaks have designer 0
+    assert b["ratio"]["open_spaces"] is None and b["S"] == pytest.approx(3.0) and b["n_used"] == 1
 
 
 def test_block_never_raises():

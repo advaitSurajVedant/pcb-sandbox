@@ -1,0 +1,113 @@
+{
+ "suite": "dev-v2-rs2",
+ "tool": "scoreboard/tools/e10_tables.py",
+ "release": "e10",
+ "runs": [
+  {
+   "run": "fr-keepout@v34-e10-r1",
+   "dir": "runs/eval/fr-keepout@v34-e10-r1/dev-v2-rs2",
+   "kind": "dev",
+   "rows_sha256": "48b5a601e6a694f69d8fd5a27e85f59c2147e734090baa8ee22d53ed4d44ea2b",
+   "tree": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
+   "guard": "scoreboard/tools/e10_tree_rule.py",
+   "table": {
+    "n": 56,
+    "bands": {
+     "small": {
+      "n": 26,
+      "clean": 25,
+      "mean_T2": 0.999182
+     },
+     "medium": {
+      "n": 13,
+      "clean": 10,
+      "mean_T2": 0.99667
+     },
+     "large": {
+      "n": 17,
+      "clean": 7,
+      "mean_T2": 0.947986
+     }
+    },
+    "skipped_no_free_part": [],
+    "clean": 42,
+    "mean_T2": 0.983057,
+    "mean_T2_uncensored": 0.983057,
+    "censored": [],
+    "T2_none": [],
+    "counted_errors": 29,
+    "T3_unmeasured": [],
+    "T3_all": 3490,
+    "cap_flagged": [],
+    "layout_clean": {
+     "n": 42,
+     "side_by_side": 0.045347,
+     "wasted_mm2": 31.230029,
+     "via_spots": 15.261905,
+     "area_per_join_mm2": 11.548903
+    }
+   },
+   "t0_t1": {
+    "T0_fails": [],
+    "T1_boards": [],
+    "T1_unmeasured": []
+   },
+   "lost_vs_e9": {
+    "e9_runs": [
+     {
+      "dir": "runs/eval/fr-keepout@v34-e9-r1/dev-v2-rs",
+      "rows_sha256": "15edc8480ad5fc5fa38060de5c19757ea6356549387e33d3c4f8d0ad36cf8247"
+     },
+     {
+      "dir": "runs/eval/fr-keepout@v34-e9-r2/dev-v2-rs",
+      "rows_sha256": "6a5187f5279a22297c09597e14eb881ff44e8f9ae79f00df47cba77c5f742966"
+     },
+     {
+      "dir": "runs/eval/fr-keepout@v34-e9-r3/dev-v2-rs",
+      "rows_sha256": "dad0a7d005362c22f0b415523e6be1f661f4b00517938f7a17ded640e9daa2f5"
+     }
+    ],
+    "e9_clean_every_run": 43,
+    "lost": [
+     {
+      "board": "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+      "status": "ok",
+      "T0": true,
+      "T1": 0,
+      "T2": 0.9809523809523809,
+      "opens": 2,
+      "T3": 0,
+      "counted_types": {},
+      "runtime_s": 88.243
+     },
+     {
+      "board": "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+      "status": "ok",
+      "T0": true,
+      "T1": 0,
+      "T2": 0.9826086956521739,
+      "opens": 2,
+      "T3": 0,
+      "counted_types": {},
+      "runtime_s": 32.126
+     },
+     {
+      "board": "pcbench__wavegen_waveform-generator",
+      "status": "ok",
+      "T0": true,
+      "T1": 0,
+      "T2": 0.9931506849315068,
+      "opens": 1,
+      "T3": 0,
+      "counted_types": {},
+      "runtime_s": 63.635
+     }
+    ],
+    "gained": [
+     "pcbench__kitspace_dropbot-front-panel",
+     "pcbench__mearm-base-pcb_ServoPCB"
+    ]
+   }
+  }
+ ]
+}
