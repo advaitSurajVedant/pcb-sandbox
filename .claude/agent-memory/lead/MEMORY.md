@@ -7,7 +7,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [PLAN: reopen rerun from stored state beside a job → control <2 of 3 clean = VOID; pre-rule VOID too (both flip = spread)](plan_reopen_rerun_beside_job_needs_control_void_clause.md) — pcb-f1t0 10-22
 - [REVIEW: park on a 1-run 1-board loss, upstream equal → reopen step 1 = rerun later stages from stored state, both settings](review_park_on_one_board_loss_split_spread_from_stored_upstream.md) — v38 10-22
 - [PLAN: opt-in switch = no budget/route change where it acts on nothing; honor pre-ruled NO GAIN](plan_optin_switch_must_be_inert_where_it_acts_on_nothing.md) — v38 10-22
-- [PLAN: fast loop job or not = stored runtime_s per board; new line's version = own candidate id if file has a pending one](plan_fast_loop_job_by_stored_runtime_and_new_candidate_id.md) — tidy-small-v1 10-22
+- [PLAN: fast loop job or not = stored runtime_s per board (no-job loop: spec says FOREGROUND); own candidate id if pending](plan_fast_loop_job_by_stored_runtime_and_new_candidate_id.md) — tidy-small-v1; axzf bg runs died 10-22
 - [REVIEW: measure-then-lever task → check PART 2's "live" number has a gap ON its test boards; re-point by note](review_repoint_live_metric_to_measured_gap.md) — tidy-small m4/m5 10-22
 - [PLAN: human asks tidier routing on a full-clean band → NEW line, data step + renders, RFC "may numbers decide" (default guide)](plan_human_tidiness_on_saturated_band_new_line_and_decide_rfc.md) — tidy-small 10-21
 - [PLAN: confirm's run 2 ended → peek its clean set (runs/lead/*.py, e9_tables) before ordering run 3's launch](plan_peek_mid_confirm_run_before_last_launch.md) — v37 r2 10-21
