@@ -1,0 +1,60 @@
+{
+ "baselines": {
+  "rule": {
+   "P": 0.538,
+   "R": 0.034,
+   "F1": 0.064
+  },
+  "old_mlp": {
+   "P": 0.985,
+   "R": 0.025,
+   "F1": 0.049
+  },
+  "same_part": {
+   "P": 0.358,
+   "R": 0.888,
+   "F1": 0.511
+  },
+  "same_part_near": {
+   "P": 0.355,
+   "R": 0.368,
+   "F1": 0.361
+  }
+ },
+ "same_part_near_cutoff_mm": 8,
+ "bar_F1": 0.511,
+ "model": {
+  "P": 0.776,
+  "R": 0.405,
+  "F1": 0.532,
+  "threshold": 0.85,
+  "epochs_best": 4,
+  "epochs_run": 40,
+  "hold_F1": 0.622,
+  "features": [
+   "shared_parts",
+   "jaccard",
+   "near_shared_d",
+   "min_pad_d",
+   "cent_d",
+   "log_na",
+   "log_nb",
+   "nasb_ratio",
+   "smd_a",
+   "smd_b",
+   "bot_a",
+   "bot_b",
+   "same_sheet",
+   "pref_len",
+   "bbox_ov",
+   "span_a",
+   "span_b",
+   "same_n"
+  ]
+ },
+ "beats_bar": true,
+ "margin_F1": 0.021,
+ "val_pairs": 28275,
+ "val_pos": 5148,
+ "leak_check": "features read pads/parts/net names only; no tracks, vias or zones; label = step 1 lane rule"
+}
