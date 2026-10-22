@@ -46,10 +46,10 @@
 - The rule sets are stricter than many designers built to (their own copper reads clean on 10 of 91 suite boards, all small).
 - Cost (REVIEW c20261022-001105-c1, last day, list price): $99.38 over 95 sessions; lead 45 $51.08 (plans and reviews while jobs run; the no-score playbook keeps each near $1), Referee 23 $36.07 (its top 5 were the one-off e11 release and structure-score steps, $2.6-4.7 each; that release work is now done), builder 24 $10.37. No new scripting task: the costly kind was one-off.
 
-## Next (REVIEW c20261022-004546-c1: placement re-parked; v38's screen running)
-- Builder pcb-5pem (P1, tidy-small step 3, ready, builder step 25): tidy-small-v1 = v37's command + the via price (N from 200/400/1000 on PIS + RASPmini); fast loop in the step, no job (small boards end in 7-28 s) on all 26 small boards + 5 clean medium controls; submit rule set in the bead before any row; new candidate id tidy-small@v1.
-- Referee pcb-zbd6 (P1, deferred): after the job ends (about 02:45): 56 rows, both rule-file hashes, the screen tool, the word. pcb-l0hq step 2 (pin-v37 spec) waits for the lead's order; no placing runs (measuring at cap, placement parked).
-- On v38's screen: GAIN = order its 2 confirm runs; no GAIN = park bundle routing (post-mortem) at that review; tidy-small is then the only active line.
-- If tidy-small-v1 registers: the PLAN gives the Referee its screen; the clean rule decides unless you answer (A).
-- On your (A) to the tidiness question: Referee task to stage the chosen numbers as a release once measuring is below the cap. No answer: (B), builder-only numbers.
-- Measuring 4 of 20 (at cap, 3 more steps); pcb-9v24 stays DEFERRED.
+## Next (PLAN c20261022-010044-c1: no line change; nothing scored since the review)
+- Builder pcb-5pem (P1, tidy-small step 3 of 6 protected, ready): tidy-small-v1 = v37's command + the via price (N from 200/400/1000 on PIS + RASPmini); fast loop in the step, no job, on the 26 small boards + 5 clean medium controls; submit rule set in the bead before any row; new candidate id tidy-small@v1.
+- Referee pcb-zbd6 (P1, deferred): after the v38 job ends (about 02:45): 56 rows, the screen word; GAIN = its 2 confirm runs in the same task.
+- Referee pcb-odoc (P1, waits on pcb-5pem and pcb-zbd6 by dep): tidy-small-v1's screen, pre-ruled: no small board can carry a gain (25 of 26 clean in all 3 v37 runs, the 26th flips); clean boards decide; its tidiness numbers are reported and decide nothing. Not registered = closes itself.
+- On v38's word: GAIN = confirm runs first (completion before quality), tidy-small's screen after; no GAIN = park bundle routing (post-mortem) at that review; tidy-small is then the only active line.
+- On your (A) to the tidiness question: Referee task to stage the chosen numbers as a release once measuring is below the cap; stored screen rows get re-scored then. No answer: (B), builder-only numbers.
+- Measuring 4 of 20 (at cap); pcb-9v24 stays DEFERRED; pcb-l0hq step 2 (pin-v37 spec) waits (placement parked).

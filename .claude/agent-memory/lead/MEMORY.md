@@ -51,7 +51,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [PLAN: gpu-run = ONE job per role (exit 75); fast loop = ON r1 only, OFF = Referee's stored run](plan_two_route_fast_loop_as_two_concurrent_jobs.md) — 2-job lesson was wrong; ≤8-min calls = no job
 - [PLAN: driver job-wait idled in_progress builder beads (FIXED 10-16 by human); base a fix on the likely best](plan_driver_wait_idles_inprogress_builder_and_base_on_pending_verdict.md) — B over; applied-change commit can undefer
 - [REVIEW: count a credited stage's attempts in stored rows; an 'inert' close = rg ON logs for the switch's line](review_check_credited_stage_ran_and_bg_loop_mtime.md) — e8ir `--extra=` dropped; v30 rip-up 0 of 224
-- [PLAN: pre-create a maybe-registered version's screen task; rule its confirm before the word](plan_conditional_screen_task_for_maybe_registered_version.md) — deps on build + live job
+- [PLAN: pre-create a maybe-registered version's screen task; rule its confirm before the word](plan_conditional_screen_task_for_maybe_registered_version.md) — deps on build + live job; tidy1 pcb-odoc: full-clean band carries no gain, pre-rule it
 - [REVIEW: confirm yes -> re-point the next window task's OFF side to all 3 runs + flipper rule](review_confirm_yes_repoint_next_window_task_off_side.md) — +1 step for a dead-run block
 - [PLAN: stay under ~40 turns; raw-row questions go into the next bead's PART 1](plan_turn_budget_raw_rows_go_to_beads.md) — playbook plan-window-step; no $(...) in Bash
 - [REVIEW: a merge version's screen behind a parent's confirm — rule the bar before any row](review_rule_merge_version_bar_before_rows.md) — best at word time; bead notes
