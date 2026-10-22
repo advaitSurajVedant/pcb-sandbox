@@ -258,12 +258,14 @@ E9_KEYS = ("rule_set", "counted_types", "left_out", "designer_capped", "teardrop
 
 # e11 (pcb-nc4l): the structure score, then the pour rule records, follow the e9 keys in both readers
 E11_KEYS = ("structure", "added_zones")
+# e12 (pcb-932l): the tidiness numbers follow them
+E12_KEYS = ("tidy",)
 
 
 def test_both_readers_keep_the_two_form_keys_then_the_e9_keys_then_the_e11_keys_and_nothing_else_new():
-    n, m = len(E9_KEYS), len(E11_KEYS)
+    n, m = len(E9_KEYS), len(E11_KEYS) + len(E12_KEYS)
     for keys in (run_suite.DETAIL_KEYS, e2e.DETAIL_KEYS):
-        assert keys[-m:] == E11_KEYS
+        assert keys[-m:] == E11_KEYS + E12_KEYS
         assert keys[-m - n:-m] == E9_KEYS
         assert keys[-m - n - 2:-m - n] == FORM_KEYS
     assert len(set(run_suite.DETAIL_KEYS)) == len(run_suite.DETAIL_KEYS) == 17 + n + m

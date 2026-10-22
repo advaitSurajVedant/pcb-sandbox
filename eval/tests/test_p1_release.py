@@ -183,6 +183,24 @@ E11_FILES = {
 E11_READER_FILES = {
     "eval/e2e.py": "b3cfaeba9bbb25c46fdf4d562bab4eea1463f0c0",
 }
+# Evaluator e12 (pcb-932l; the owner's answer (A) of 2026-10-22 06:34, tidier routing): the tidiness numbers shown
+# on every row (eval/tidy.py, its two frozen record files and its test are new); metrics.py (detail.tidy, the
+# EVALUATOR name), run_suite.py and test_w1_cases.py (the row keeps detail.tidy) and eval/PROTOCOL.md (section 17)
+# replace e11's bytes. e11_tree_rule.only_e12_stage reads these pins.
+E12_FILES = {
+    "eval/PROTOCOL.md": "786852a93d28a27878de26093d22f9b1e65daf80",
+    "eval/metrics.py": "6da41801ef2116f2ac68cd25cd3c0b621a5b51c5",
+    "eval/run_suite.py": "43a385b8b451026276203d452175b61d6f6e996a",
+    "eval/tests/test_tidy.py": "6c3033c41355325f926fcf823bc273422dbabbb6",
+    "eval/tests/test_w1_cases.py": "35dd56cb89bed90ae407ce9f7e73470850b8fa87",
+    "eval/tidy.py": "b9b2eea9e780be093aff76504edf1ebe4be18253",
+    "eval/tidy_records/dev-v2-rs2.json": "40e14c41c7d31082f067bc066b5abc597832bf5a",
+    "eval/tidy_records/place-v2-rs2.json": "6bf634c72f5de68376aca92b2ec5b74dfb838efe",
+}
+# e2e.py (placement set) keeps detail.tidy in a placement row too; its only change.
+E12_READER_FILES = {
+    "eval/e2e.py": "08b1ddf9716f981ce474d986a8c32e6b93fc020f",
+}
 
 
 def _git(*args: str) -> bytes:
@@ -296,12 +314,21 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     want |= E10_FILES
     # e11: the structure code, its two record files and its test are new; metrics.py and run_suite.py replace e10's
     assert [p for p in E11_FILES if p in EXEMPT] == ["eval/PROTOCOL.md"]  # the one doc, pinned for the stage guard
-    assert _blob_id((ROOT / "eval/PROTOCOL.md").read_bytes()) == E11_FILES["eval/PROTOCOL.md"]
+    assert E11_FILES["eval/PROTOCOL.md"] != E12_FILES["eval/PROTOCOL.md"]  # e12 adds section 17
     assert sorted(p for p in E11_FILES if p not in want) == [
         "eval/pours.py", "eval/structure.py", "eval/structure_records/dev-v2-rs2.json",
         "eval/structure_records/place-v2-rs2.json", "eval/tests/test_pours.py", "eval/tests/test_structure.py"]
     assert not [p for p in E11_FILES if want.get(p) == E11_FILES[p]]
     want |= E11_FILES
+    # e12: the tidiness code, its two record files and its test are new; metrics.py, run_suite.py, test_w1_cases.py
+    # and PROTOCOL.md (the one doc, pinned for the stage guard) replace e11's bytes
+    assert [p for p in E12_FILES if p in EXEMPT] == ["eval/PROTOCOL.md"]
+    assert _blob_id((ROOT / "eval/PROTOCOL.md").read_bytes()) == E12_FILES["eval/PROTOCOL.md"]
+    assert sorted(p for p in E12_FILES if p not in want) == [
+        "eval/tests/test_tidy.py", "eval/tidy.py", "eval/tidy_records/dev-v2-rs2.json",
+        "eval/tidy_records/place-v2-rs2.json"]
+    assert not [p for p in E12_FILES if want.get(p) == E12_FILES[p]]
+    want |= E12_FILES
     # eval/suites/w1/ is new since e6 and none of e7's, g1's or e8's code: it is left out below only by its own pin
     assert not [p for p in set(want) | EXEMPT if p.startswith(W1_DIR + "/")]
     w1 = {p for p in now if p.startswith(W1_DIR + "/")}
@@ -335,7 +362,7 @@ def test_the_hidden_test_path_leaves_p1_as_released():
             then[path.decode()] = head.split()[2].decode()
     changed = sorted(p for p in PLACEMENT if p != "eval/tests/test_p1_release.py"
                      and _blob_id((ROOT / p).read_bytes())
-                     != E11_READER_FILES.get(p, E9_READER_FILES.get(p, E8_READER_FILES.get(p, then.get(p)))))
+                     != E12_READER_FILES.get(p, E11_READER_FILES.get(p, E9_READER_FILES.get(p, E8_READER_FILES.get(p, then.get(p))))))
     assert sorted(p for p in PLACEMENT if p in E11_READER_FILES) == ["eval/e2e.py"]
     assert sorted(p for p in PLACEMENT if p in E8_READER_FILES) == ["eval/e2e.py", "eval/place_suite.py"]
     assert sorted(p for p in PLACEMENT if p in E9_READER_FILES) == ["eval/e2e.py", "eval/place_suite.py"]

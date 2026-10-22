@@ -551,3 +551,33 @@ scoreboard/reports/e11-stage-structure.md, "Part 4".
   eval/tests/test_pours.py.
 - **Open point.** The copy check (detail.copy_similarity) reads tracks only, so a pour copied from the designer's board
   is not caught by it; routers have no reference boards during a run.
+
+## 17. Tidiness numbers and the tidy gain (e12; eval/tidy.py)
+
+The owner's answer (A) of 2026-10-22 06:34 (comms/rfc/2026-10-21-small-board-tidiness.md): a router version that loses
+no clean board and is closer to the designers on at least 2 of the chosen tidiness numbers, and worse on none, is kept.
+No tier changes; every stored e10 and e11 row scores the same under e12 (182 of 182 rows re-scored, every tier and
+detail key equal, a refill timing echo aside: scoreboard/reports/e12-stage-tidiness.md). The hidden test is unchanged
+except that its rows carry the shown block too.
+- **Shown on every row.** detail.tidy (counts false; no tier, flag or rule of tiers() reads it): the seven numbers m1-m7
+  on the legal copper, the designer's (frozen once in eval/tidy_records/<suite>.json, keyed by the sha256 of the
+  board's input.layout.json, from the KiCad 9.0.8 resave the e11 structure record names), and each distance to the
+  designer. m1 vias per net, m2 detour, m3 bends per 10 mm, m4 main-axis share, m5 side by side, m6 nets in bundles of
+  3+, m7 one-layer nets; definitions in eval/tidy.py. A board without a record has no block.
+- **Chosen numbers** (pcb-932l step 1 pick rule, written before any value was read, and the lead's ruling of REVIEW
+  c20261022-082316-c1): m5 side by side, m3 bends, m6 bundles, each two-sided (distance |x - designer|). m1 and m4 are
+  one-sided (fewer vias, or more wire along the axes, than the designer is never worse) and shown only.
+- **Floors** per chosen number and size band: the 90th percentile of per-board run-to-run |change| over v37's three
+  e10 runs, boards clean in all three in that band (small/medium/large: m5 0/.0042/0, m3 .0012/.0683/.0028, m6
+  0/.0286/0).
+- **tidy_gain** (eval.tidy.decide, read by scoreboard/tools/tidy_gain.py from stored run folders, each routed board
+  checked against its row): per band, over the boards clean in every run on both sides, per chosen number the median
+  over boards of (bar distance - candidate distance), each side's value the median of its runs; closer when above the
+  band's floor, worse when below minus it. yes iff no board clean in every bar run is lost, no T0/T1 failure is added,
+  mean T2 is down by at most .005, some band is closer on >= 2 chosen numbers, and no band is worse on any chosen
+  number. A clean-board gain stays a gain by line_gain as before; tidy_gain is a second way to gain, never a way to
+  lose one. Screen = 1 candidate run, confirm = 3; the bar = the line's best's stored runs. The verdict is recorded as
+  "tidy_gain": {"verdict", "rule", "vs"} beside line_gain.
+- **Canaries.** Copies of v37's 44 clean routes with zigzags (m3 and m2 up on every board; the rule reads m3 worse in
+  every band, no) and with a via added to every net (m1 up, m7 not up); the designer's own numbers as a candidate read
+  yes; A/A reads no (runs/referee/pcb-932l/s2/canaries.py). Tests: eval/tests/test_tidy.py.

@@ -1,25 +1,25 @@
 ---
 name: tidy-numbers-step1
-description: pcb-932l tidiness release step 1 (10-22): tools, pick, floors, the lead's rulings (m5/m3/m6, per size band), what step 2 must do
+description: pcb-932l tidiness release (10-22): step 1 pick + rulings, step 2 e12 STAGED (files, checks, pins, guard exception), what the bump needs
 metadata:
   type: project
 ---
-pcb-932l STEP 1 DONE 10-22 08:43 (cycle 20261022-082316-c1). Report scoreboard/reports/tidiness-numbers-e11.md/.json.
-Tools: scoreboard/tools/tidy_numbers.py (own m1-m7; builder's defs, wider neighbour reach) + tidy_gain.py (word
-tidy_gain, CHOSEN dict = (side, floor); reads stored run folders, checks routed sha vs rows; designers =
-runs/referee/pcb-nc4l/designer_k9 checked vs structure record designer_source_sha256; c = record c_mm).
-Work files runs/referee/pcb-932l/ (compute.py 3 s for 224 boards, analyze.py = pick rule, report.py generates the md).
+STEP 2 DONE 10-22 11:25 (cycle 20261022-104849-c1): e12 STAGED in the main tree, release RFC OPEN
+comms/rfc/2026-10-22-e12-release.md; report scoreboard/reports/e12-stage-tidiness.md. Bead left in_progress for the bump.
+- e12 content: eval/tidy.py (numbers = step 1 code byte for byte; SIDE, CHOSEN m5/m3/m6, BANDS, FLOORS per band,
+  decide(), freeze CLI), eval/tidy_records/{dev-v2-rs2,place-v2-rs2}.json (by input layout sha256), metrics.py
+  detail.tidy + EVALUATOR e12, run_suite/e2e DETAIL_KEYS "tidy", PROTOCOL §17, test_tidy.py, test_w1_cases E12_KEYS.
+- Pins: runs/referee/pcb-932l/s2/pin_e12.py writes E12_FILES/E12_READER_FILES into test_p1_release.py (re-runnable).
+  ANY eval/ edit before the bump = rerun it, then s2/after_fix.py (touched tests + only_e12_stage).
+- Main tree now FAILS the e11 guard on purpose; e11_tree_rule.only_e12_stage = the narrow exception (tests use it).
+  e11 runs (gain_e11 for v40 r2+r3) must read from a worktree at 88a24b80 or accept only_e12_stage.
+- Checks: rescore_e12.py 182/182 identical (amendment: zone_refill.runtime_s is a timing echo); canaries.py; controls.py
+  per band (all no, every band median 0.0); band_floors.py. report.py (step 1 md) is BROKEN vs new tidy_gain: don't rerun.
+- Lesson: a float equality in a test (0.7-0.5 != 0.2) cost a 7-min full run; use abs(...) < 1e-12 from the start.
+- AFTER BUMP: RELEASES e12 line, e12 tree guard + content file (copy e11_tree_rule shape), tidy_gain beside line_gain.
 
-RESULT: pick m5 side-by-side, m3 bends, m6 bundles, m4 axis (two-sided count); floors .001/.029/0/.001.
-v37 runs repeat (median spread 0) -> floors at rounding step; the median over boards is the real guard.
-
-LEAD RULED (REVIEW c20261022-082316-c1, on the bead): (1) m4 ONE-SIDED like m1 -> CHOSEN = m5, m3, m6 (m4 shown
-both ways). (2) DOMAIN PER SIZE BAND: M per chosen number per band; yes iff clean-rule conditions on all boards AND
->=2 chosen closer in some band AND no band worse on any chosen (floors per band from the same A/A controls).
-Step 2 starts with: edit CHOSEN + band split, re-run controls.py + report.py. 10-22 09:05 cap still full (7 to go).
-v41 (via pass) recorded not screened (evaluated line carries the reason text; lead ruling beats ADR-0004 amendment).
-
-STEP 2 (cap <= 3 of 20; after d354e01e leaves): move tidy_numbers into eval/ (new e12 content + tree rule, E12 pins in
-test_p1_release), freeze designer values into records, rows identical in every tier, canaries (added vias/zigzag on a
-copy of a clean route read worse), tests green, release RFC (In short). Lesson: builder used c=0.2 on every board
-(no input.rules.json in stored runs) - say so when comparing builder vs scorer m5/m6.
+STEP 1 (08:43): report tidiness-numbers-e11.md; tools scoreboard/tools/tidy_numbers.py + tidy_gain.py; designers =
+runs/referee/pcb-nc4l/designer_k9. LEAD RULED (REVIEW c20261022-082316-c1): m1, m4 one-sided; CHOSEN m5, m3, m6; per
+size band; yes iff clean conditions on all boards AND >=2 chosen closer in some band AND no band worse on any chosen.
+Builder used c=0.2 on every board (no input.rules.json in stored runs): say so when comparing builder vs scorer m5/m6.
+v41 (via pass) recorded not screened.
