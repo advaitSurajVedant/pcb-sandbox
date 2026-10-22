@@ -1,6 +1,7 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending. One short line an entry: status, NEXT, the one lesson; detail goes in the topic file.
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
+- [v39 screen prep](v39_screen_prep.md) — pcb-50m7 in_progress 10-22: plan + rules frozen (runs/referee/pcb-50m7), NOT launched; NEXT gate → bare launch → defer
 - [pin37 move](pin37_move.md) — pcb-l0hq 2b LAUNCHED 10-22 04:47 (e11-js5-pin37-r1-20261022-044720), deferred; NEXT step 3 bar report vs pin34 r1; runs/ is git-ignored
 - [v37 screen](v37_screen.md) — pcb-9f4t CLOSED 10-22: v37 line_gain YES (43 vs 42, +Horticulture); gain_e10.py = e10 confirm tool; champion written (pcb-l0hq step 1)
 - [e11 record + v38 screen](e11_record_v38_prep.md) — pcb-zbd6 CLOSED 10-22: v38 NO GAIN (Horticulture lost), line_gain no; verdict fields added by a script after the frozen tool
