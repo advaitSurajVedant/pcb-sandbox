@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: last reopen check reads spread on a lucky bar board (3/3 champion) → WAITING: re-bar 3 more runs (bar = all 6) or new idea](review_lucky_bar_board_spread_rebar_question.md) — v40 Hort 10-22
 - [PLAN: tidy line's last step → 2nd number = most boards on the lever's far side of designer, in the band; queue Never-idle reopen blocked-by](plan_last_window_step_pick_number_by_over_designer_count.md) — m3 medium 8/11 vs m6 6/11, 03uu 10-22
 - [PLAN: lever pushes a two-sided tidy number one way → first count boards where ours is above vs below the designer](plan_two_sided_tidy_number_check_side_before_lever.md) — straighten 11|12; per BAND, 2 numbers in 1 band; pack moved m5 only → stack a 2nd lever, same band 10-22; bd --deps blocks:X = new blocks X (wrong way)
 - [PLAN: confirm can't change line_gain (bar board lost in r1, no excusal) → don't launch; no agent can stop a job](plan_futile_confirm_holds_slot_no_job_stop.md) — v40 r23 10-22
