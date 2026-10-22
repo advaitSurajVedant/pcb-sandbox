@@ -58,3 +58,27 @@ def test_stops_at_deadline(monkeypatch, tmp_path):
     monkeypatch.setattr(pour, "_pcbnew", lambda args: {"order": ["F.Cu"]})
     info = pour.power_pour(out, out, 0.0, clock=lambda: 1.0)
     assert info["timeout"] and info["tried"] == 0 and out.read_text() == "x"
+
+
+def test_after_flag_full_budget_then_pour_and_skip(monkeypatch, tmp_path):
+    seen = {}
+    out = tmp_path / "o.kicad_pcb"
+    out.write_text("x")
+    monkeypatch.setattr(m, "POUR_AFTER", True)
+    monkeypatch.setattr(m, "_route", lambda inp, o, b, s=0: seen.setdefault("b", b) and {})
+    monkeypatch.setattr(pour, "power_pour", lambda *a, **k: {"kept": []})
+    info = m.route(tmp_path / "i.kicad_pcb", out, 100.0)
+    assert seen["b"] == 100.0 and info["pour"] == {"kept": []}
+    info = m.route(tmp_path / "i.kicad_pcb", out, 5.0)  # nothing left: skipped, board untouched
+    assert info["pour"]["skipped"] == "time" and out.read_text() == "x"
+
+
+def test_after_flag_pour_keeping_nothing_leaves_board_bytes(monkeypatch, tmp_path):
+    out = tmp_path / "o.kicad_pcb"
+    out.write_text("board-bytes")
+    monkeypatch.setattr(m, "POUR_AFTER", True)
+    monkeypatch.setattr(m, "_route", lambda inp, o, b, s=0: {})
+    monkeypatch.setattr(pour, "_score", lambda *a: (["GND"], 0, 0))
+    monkeypatch.setattr(pour, "_pcbnew", lambda args: {"order": []})
+    m.route(tmp_path / "i.kicad_pcb", out, 100.0)
+    assert out.read_text() == "board-bytes"
