@@ -4,6 +4,9 @@ description: pcb-9f4t 10-21: fr-keepout@v37 one-run e10 dev-v2 screen vs v34 e10
 metadata:
   type: project
 ---
+10-22 c001105: r3 at 46/56 at 00:21, not waited. e10_tables.check_identity refused ALL e10 runs once e11 went live
+(main tree not e10's content); amended with _e11_live() before any r3 row (identity_check.py ok). NEXT unchanged.
+Lesson: an owner's VERSION bump turns every "main tree = old release" clause red; check the old tally tools right away.
 10-21 c223957: r3 LAUNCHED 22:48, job e10-v37-r3-20261021-224846 (end near 00:40). r2 = r1 exactly: 44 clean, same set (peek_r2.py).
 Gate r3 first refused on v38 in the candidate file; cand_problem() now passes a later version extending v37 (selftest 6/6).
 NEXT when r3 ends: line_gain r1-r3 vs bar v34-e10-r1 by the Gain rules (lead's Gain rules in program.md), report + json.

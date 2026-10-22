@@ -56,7 +56,14 @@ def test_fixed_commits_fail():
 def test_the_e10_tree_guard_passes_now():
     """ON PURPOSE the one test of this file that reads the repository's working files: an e10 run counts from a tree
     whose eval/ is e10's content and whose RELEASES holds e10's line. Any other eval/ edit turns this red; a later
-    eval/ content needs a new guard (or content file) by RFC, and this reading then retires the way e9's did."""
+    eval/ content needs a new guard (or content file) by RFC, and this reading then retires the way e9's did.
+    Since e11 is recorded (eval/RELEASES, pcb-zbd6, 2026-10-22) the tree holds e11's content and e10 runs from it are
+    refused, as they should be (scoreboard/tests/test_e11_tree_rule.py reads the tree now)."""
+    rel = (ROOT / "eval" / "RELEASES").read_text()
+    newest = [ln.split()[0] for ln in rel.splitlines() if ln[:1] == "e" and ln.split()[0][1:].isdigit()]
+    if newest and max(newest, key=lambda e: int(e[1:])) != "e10":
+        import pytest
+        pytest.skip(f"e10 superseded in eval/RELEASES (newest {max(newest, key=lambda e: int(e[1:]))})")
     d = G.read(ROOT, None)
     why = {k: d[k] for k in ("missing", "extra", "wrong", "releases_has_e10_line", "git_ok") if d.get(k) is not None}
     if not d["ok"] and _only_e11_stage():
