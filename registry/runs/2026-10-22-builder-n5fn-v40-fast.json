@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-22-builder-n5fn-v40-fast",
+ "role": "builder",
+ "task": "pcb-n5fn",
+ "hypothesis": "Rerunning the whole route in the time left when it ends with opens or shorts, keeping a retry only if strictly better, makes the run-to-run flippers wavegen and hm-mod-rpi-rtc clean in every run without costing boards that are clean at attempt 1",
+ "commit": "working tree on e9bf1c84 (router/fr_keepout/__main__.py --retry-left, tests/test_retry_left.py, scripts/v40_fast.py, v40_table.py, register_v40.py)",
+ "config": {"budget_s": 530, "switch": "--retry-left (v40) on top of v39 command", "cpus": "0-7,16-23"},
+ "dataset": "dev-v2 boards wavegen, hm-mod-rpi-rtc, Horticulture_Light_EQ, mppt-2420-hc",
+ "seeds": [0],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 1100, "gpu_h": 0},
+ "outputs": ["runs/builder/fr-keepout-v40/table.md"],
+ "informational_metrics": {"wavegen_clean": "3/3 (no retry needed)", "rtc_clean": "4/4 (r4: retry 2 rescued)", "mppt_2420_hc": "clean, pour kept, 301 s, retry skipped for time", "horticulture": "clean 298 s, no retry", "max_runtime_s": 301.1},
+ "status": "done"
+}
