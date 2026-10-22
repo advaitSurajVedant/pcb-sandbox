@@ -677,3 +677,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-16 21:37 | lead:REVIEW | ok | 36 | 42/11.8k (894.8k) | 5 | 0 | eb0cc839 | I've finished the review for cycle 20261016-212342. Nothing new was scored this cycle; bo… |
 | | logbook | | | | | | 92349603 | run history and failures updated |
 
+job-wait e10-v37-r2-20261021-205251 45
