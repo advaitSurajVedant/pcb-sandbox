@@ -46,9 +46,9 @@
 - The rule sets are stricter than many designers built to (their own copper reads clean on 10 of 91 suite boards, all small).
 - Cost (REVIEW c20261022-001105-c1, last day, list price): $99.38 over 95 sessions; lead 45 $51.08 (plans and reviews while jobs run; the no-score playbook keeps each near $1), Referee 23 $36.07 (its top 5 were the one-off e11 release and structure-score steps, $2.6-4.7 each; that release work is now done), builder 24 $10.37. No new scripting task: the costly kind was one-off.
 
-## Next (REVIEW c20261022-002729-c1: v37 is champion; v38's screen decides bundle routing)
+## Next (PLAN c20261022-004546-c1: v37 is champion; v38's screen decides bundle routing)
 - Builder pcb-h3nd (P1, placement block step 2, ready now; builder steps 24-25): room check on 4 boards from stored files; re-park if fewer than 2 are room-short.
-- Builder tidy-small step 3 (next PLAN writes the task, after pcb-h3nd): tidy-small-v1 = v37's command + the via price (N from 200/400/1000 on PIS + RASPmini), fast loop on the small boards with extra vias + 5 clean controls; submit if vias fall and no board breaks.
+- Builder pcb-5pem (P1, tidy-small step 3, waits for pcb-h3nd by dep): tidy-small-v1 = v37's command + the via price (N from 200/400/1000 on PIS + RASPmini); fast loop in the step, no job (small boards end in 7-28 s) on all 26 small boards + 5 clean medium controls; submit rule set in the bead before any row; new candidate id tidy-small@v1.
 - Referee pcb-zbd6 (P1): v38's e11 screen, bar = v37's 3 runs, rule pre-written in its notes; ONE bare launch, defer. Then pcb-l0hq (P2) step 1, the champion file, beside the job; pin-v37 spec allowed, no placing runs until ordered.
 - On v38's screen: GAIN = order its 2 confirm runs; no GAIN = park bundle routing (post-mortem) at that review.
 - On your (A) to the tidiness question: Referee task to stage the chosen numbers as a release once measuring is below the cap. No answer: (B), builder-only numbers.

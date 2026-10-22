@@ -1,0 +1,16 @@
+---
+name: plan-fast-loop-job-by-stored-runtime-and-new-candidate-id
+description: PLAN speccing a new line's first version - read the Referee's stored runtime_s per target board to decide in-step loop vs gpu-run job; register under a new candidate id while another version is pending in the shared candidate file
+metadata:
+  type: feedback
+---
+Before speccing a fast loop, read `runtime_s` per board in the Referee's stored results.jsonl
+(runs/eval/<run id>/<suite>/results.jsonl). If every target ends far under the budget, the loop runs inside the
+builder step (8 at a time, one call under 9 min), with no job, so there is no separate launch step and read step.
+A new line's version on top of another line's champion gets its OWN candidate id (router/candidates/<line>.json,
+version 1, `<line>@v1` in registry/pending.txt) when the shared file holds a pending version.
+**Why:** PLAN c20261022-004546-c1: v37 ends the 26 small boards in 7-28 s of 600 s, so tidy-small-v1's loop costs 1
+step, not 3 (code, launch, read). fr-keepout.json held pending v38 (--power-pour), and tidy-small-v1 is v37 + via
+cost without the pour.
+**How to apply:** name the base version's command by `git show <commit>:<candidate file>`, not by the current file.
+Related: [[plan-two-route-fast-loop-as-two-concurrent-jobs]].
