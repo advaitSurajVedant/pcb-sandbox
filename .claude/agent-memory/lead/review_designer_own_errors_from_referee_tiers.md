@@ -1,6 +1,6 @@
 ---
 name: review-designer-own-errors-from-referee-tiers
-description: REVIEW: designer-own errors = Referee row tiers.T3_drc_errors vs T3_all; opens = tiers.detail.unconnected_legal; builder rescoring can fail T0
+description: REVIEW: designer-own errors = Referee row tiers.T3_drc_errors vs T3_all; opens = tiers.detail.unconnected_legal; builder rescoring can fail T0; a router self-check gate on the raw DRC count skips Referee-clean boards
 metadata:
   type: feedback
 ---
@@ -18,3 +18,8 @@ designer list (input.designer.json)"), so its claim rested only on the Referee r
 
 **How to apply:** when a builder's rescoring fails T0 on a copied input, tell the next bead to copy input.designer.json
 beside the rule set or to use the Referee's stored rows. Related: [[plan-opens-target-check-errors-beyond-designer]].
+
+Second case (REVIEW c20261022-030943-c1, tidy-small step 5): a router switch gated on its own check "(0,0,0)" (raw DRC
+count) skipped 11 of 26 small boards the Referee reads clean (third number 1-84 = designer-own errors), 4 of 8 targets.
+Peek: `rg -o '<switch>: \{"pads": [0-9]+, "first": \[[0-9, ]+\], "skipped"' <job out dir> -g run.log`. Fix = gate on
+opens 0 + shorts 0 and "errors <= first pass's"; the park clause waits for the fixed-gate rerun on the skipped boards.
