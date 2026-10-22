@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: a builder RFC without "status: open" header is uncounted → add header + lead "In short" + [human] line](review_builder_rfc_needs_status_header.md) — pour zone 10-21
 - [REVIEW: builder did a 2-step block in 1 step → count 1, next builder step stays on that line](review_compressed_block_keeps_next_step_on_line.md) — ldt0 10-21
 - [Job progress = wc -l of results.jsonl in the job's worktree runs/wt/<plan name>/runs/eval/...](plan_job_progress_in_worktree_results_jsonl.md) — out.log empty
 - [REVIEW: "errors are the designer's own" → Referee row .tiers.T3_drc_errors vs T3_all; opens = detail.unconnected_legal](review_designer_own_errors_from_referee_tiers.md) — bcw0 s3; e10 close list
