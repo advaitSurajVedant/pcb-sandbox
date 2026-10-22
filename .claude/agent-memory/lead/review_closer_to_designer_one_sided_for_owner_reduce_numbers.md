@@ -17,3 +17,5 @@ own words for that number. If they asked for less of it, rule it one-sided (defi
 Referee's staging bead BEFORE its pick/gain step looks at rows, report both readings, and tell the owner in a
 [human] line with "No answer needed" and a one-phrase veto. Leave numbers the owner didn't name two-sided.
 Related: [[plan-human-tidiness-on-saturated-band-new-line-and-decide-rfc]].
+
+- 2026-10-22 REVIEW c082316: same for a number the owner asked to have MORE of (m4 one direction per layer; ours more axis-aligned than designers): one-sided the other way, max(0, designer - x). Tidy gain domain ruled per size band (closer on >=2 in one band, worse in no band): a small-only switch needs 13 of 25, not 22 of 43. Both offered to the owner with a veto word in the [human] line.
