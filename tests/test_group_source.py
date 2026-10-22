@@ -11,6 +11,15 @@ def test_same_part_groups_only_nets_sharing_a_part():
     assert predict_groups(CONNS, 0.4, net_parts={"A": {"U1"}, "B": {"U2"}, "C": {"U3"}}) == []
 
 
+def test_designer_groups_follow_label_bundles(tmp_path):
+    import json
+    lab = tmp_path / "l.json"
+    lab.write_text(json.dumps({"bundles": [{"nets": ["A", "B"], "stretch_mm": 5.0}, {"nets": ["C"], "stretch_mm": 9.0}]}))
+    g = bundles.designer_groups(CONNS, str(lab))
+    assert [x["nets"] for x in g] == [["A", "B"]]
+    assert g[0]["conns"] == ["A#0", "B#0"]
+
+
 def test_default_path_unchanged():
     assert bundles.GROUP_SOURCE is None
     assert predict_groups(CONNS, 0.4) == predict_groups(CONNS, 0.4, net_parts=None)

@@ -20,6 +20,41 @@ MATCH_MM = 5.0
 GROUP_SOURCE = None  # pcb-ldt0: "same_part" = opt-in groups by shared part (--group-source); None = model groups
 
 
+def designer_groups(conns: list, label_path: str, max_lanes: int = 24) -> list:
+    """Groups = the designer's bundles from a label file (data/grouping/labels/<board>.json), widest stretch first;
+    a connection joins the first bundle holding its net. Same form as predict_groups; lanes ordered across the run."""
+    bl = sorted(json.loads(Path(label_path).read_text())["bundles"], key=lambda b: -b.get("stretch_mm", 0))
+    taken: set = set()
+    out = []
+    for b in bl:
+        ns = set(b["nets"])
+        mem = [i for i, c in enumerate(conns) if c["net"] in ns and i not in taken]
+        if len({conns[i]["net"] for i in mem}) < 2:
+            continue
+        taken.update(mem)
+        sx = sy = 0.0
+        ref = None
+        for i in mem:
+            c = conns[i]
+            vx, vy = c["b"][0] - c["a"][0], c["b"][1] - c["a"][1]
+            ref = ref or (vx, vy)
+            if vx * ref[0] + vy * ref[1] < 0:
+                vx, vy = -vx, -vy
+            sx += vx
+            sy += vy
+        L = math.hypot(sx, sy) or 1.0
+        ux, uy = sx / L, sy / L
+        mem.sort(key=lambda i: (((conns[i]["a"][0] + conns[i]["b"][0]) / 2) * -uy
+                                + ((conns[i]["a"][1] + conns[i]["b"][1]) / 2) * ux, i))
+        for k in range(0, len(mem), max_lanes):
+            ch = mem[k:k + max_lanes]
+            if len({conns[i]["net"] for i in ch}) >= 2:
+                out.append({"conns": [conns[i]["id"] for i in ch], "nets": sorted({conns[i]["net"] for i in ch}),
+                            "dir": (ux, uy)})
+    out.sort(key=lambda g: (-len(g["conns"]), g["conns"][0]))
+    return out
+
+
 def compute(board: str, group_source: str | None = None) -> dict:
     sys.path.insert(0, str(ROOT))
     import pcbnew
@@ -39,7 +74,10 @@ def compute(board: str, group_source: str | None = None) -> dict:
         if 2 <= len(pl) <= 80:
             for k, (u, v) in enumerate(mst(pl)):
                 conns.append({"id": f"{n}#{k}", "net": n, "a": pl[u], "b": pl[v]})
-    gs = predict_groups(conns, 0.4, net_parts=parts if group_source == "same_part" else None)
+    if group_source and group_source.startswith("designer:"):  # informational upper bound only (pcb-ldt0 step 8)
+        gs = designer_groups(conns, group_source.split(":", 1)[1])
+    else:
+        gs = predict_groups(conns, 0.4, net_parts=parts if group_source == "same_part" else None)
     return {"conns": conns, "bundles": [{"conns": g["conns"], "nets": g["nets"]} for g in gs]}
 
 
