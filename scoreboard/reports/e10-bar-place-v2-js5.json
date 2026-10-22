@@ -1,0 +1,52 @@
+{
+ "what": "joint-search-v5's e10 bar on place-v2-rs2 (placing and routing, inner router v34 through pin spec pin34): ONE run, as for v34's e10 bar on dev-v2. Not a noise file: one run has no spread.",
+ "release": "e10",
+ "release_commit": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
+ "suite": "place-v2-rs2",
+ "suite_manifest": "eval/suites/rs/place-v2-rs2/place-v2-rs2.json",
+ "champion": "joint-search-v5 (place-v2, pin v34)",
+ "champion_status": "provisional (scoreboard/champions.json unchanged: no promote decision)",
+ "candidate_commit": "3361f630 (same --cmd as e9 run pin34-js5-r3-20261016-202122: --budget-s 300 --v4 --wide)",
+ "pin_spec": "runs/referee/pcb-it1r/pin_v34.json sha256 689002934741f9bdece6c523ee97807a901c657e9e8f9c7d08b9c6d69de80586",
+ "run": "joint-search-v5-place-v2-rs2-e10-pin34-r1",
+ "run_dir": "runs/eval/joint-search-v5-place-v2-rs2-e10-pin34-r1/place-v2-rs2",
+ "rows_sha256": "26f60d9e0cd75f0532fc27f6558e5ce00a4de84fd554c6c60f29b853f955bc18",
+ "job": "e10-js5-r1-20261021-171303",
+ "job_commit": "908d491e99657029686b97b8196c1032daa0dade (holds e10's content under scoreboard/tools/e10_tree_rule.py)",
+ "job_record": "runs/referee/pcb-u6kj/e10_js5/launch.json",
+ "job_exit": 0,
+ "wall_s": 3143,
+ "wall_note": "launch 17:13:03 to exit_code file 18:05:26 (2026-10-21); 4 boards at a time; per-board sums: placer wall 6517.8 s (max 278.4), router wall 4898.1 s (max 268.6)",
+ "cpu_s": null,
+ "cpu_note": "the place runner logs no CPU time (as in every e9 place run); CPUs 8-15,24-31 pinned",
+ "censored": [],
+ "bar": {
+  "clean": 19,
+  "boards": 35,
+  "clean_per_band": {"small": "11 of 12", "medium": "7 of 18", "large": "1 of 5"},
+  "mean_T2": 0.94898,
+  "mean_T2_per_band": {"small": 0.9949, "medium": 0.9573, "large": 0.8088},
+  "P0_fails": 0,
+  "T0_fails": 0,
+  "T1_boards": 1,
+  "T1_note": "NavigationThing_NavigationThing T1 1, as in all 3 e9 runs",
+  "counted_errors": 35
+ },
+ "vs_e9": {
+  "e9_clean_every_run": 21,
+  "e9_mean_T2": [0.9527, 0.9539, 0.9521],
+  "lost": {
+   "avr_frs_shield_avr_frs": "7 opens, all 7 on wide nets (the board has 43 wide nets); 0 counted errors, no width error; T2 .8871",
+   "iCE40-IO_ICE40-IO_Rev_A": "3 opens in the row (first DRC lists 2 unconnected items, both GND, a wide net; the scorer's count after pruning can be higher); 0 counted errors, no width error; T2 .9815"
+  },
+  "gained": [],
+  "reading": "place-v2 kept its 600 s budget and the same inner-router call, so the widths are the one rule change here; every open on both lost boards is a wide net. One run cannot separate that from run-to-run spread (e9's 3 runs were 21, 21, 21).",
+  "open_nets_source": "runs/referee/pcb-u6kj/e10_js5/open_nets.py (first DRC after refill, informational); JSON in runs/referee/pcb-u6kj/e10_js5/lost/"
+ },
+ "table": "scoreboard/reports/e10-table-place-v2-js5-r1.json",
+ "tool": "scoreboard/tools/e10_tables.py",
+ "tool_sha256": "2b34f3e4369e2e45f176602d47ca70a0001264a5d91151782df886be6f03301f",
+ "guard": "scoreboard/tools/e10_tree_rule.py (run tree 908d491e holds e10's content; main tree's RELEASES holds the e10 line)",
+ "E0": "tier vectors (rows.jsonl), placed/routed boards and each board's KiCad DRC JSON (<board>/routed_drc.json, 35 of 35; p0_drc.json beside it) kept under run_dir; the two lost boards' first-DRC JSON after refill (informational) is in runs/referee/pcb-u6kj/e10_js5/lost/",
+ "date": "2026-10-21"
+}
