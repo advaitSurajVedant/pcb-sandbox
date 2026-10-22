@@ -187,6 +187,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                f"--router.job_timeout={base._hms(job_timeout)}"]
         if NO_FANOUT:
             cmd.append("--router.fanout.enabled=false")
+        cmd += reroute.EXTRA_FR_ARGS
+        info["extra_fr_args"] = list(reroute.EXTRA_FR_ARGS)
         info["no_fanout"] = NO_FANOUT
         with open(work / "freerouting.log", "w") as log:
             try:
@@ -377,6 +379,10 @@ if __name__ == "__main__":
     if "--finisher" in a:  # pcb-bcw0
         i = a.index("--finisher")
         FINISH_S = float(a[i + 1])
+        del a[i:i + 2]
+    if "--fr-via-cost" in a:  # tidy-small (pcb-7rus): Freerouting's via cost for every run; default off
+        i = a.index("--fr-via-cost")
+        reroute.EXTRA_FR_ARGS.append(f"--router.scoring.via_costs={int(a[i + 1])}")
         del a[i:i + 2]
     if "--fanout" in a:
         a.remove("--fanout")

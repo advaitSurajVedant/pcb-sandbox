@@ -1,7 +1,7 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending. One short line an entry: status, NEXT, the one lesson; detail goes in the topic file.
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
-- [v37 screen](v37_screen.md) — pcb-9f4t: r1 GAIN 44 vs 42, r2 = r1 (44, same set); r3 LAUNCHED 10-21 22:48 (e10-v37-r3-20261021-224846); NEXT line_gain r1-r3
+- [v37 screen](v37_screen.md) — pcb-9f4t CLOSED 10-22: v37 line_gain YES (43 vs 42, +Horticulture); gain_e10.py = e10 confirm tool; NEXT pcb-l0hq champion write, v38 vs v37's 3 runs
 - [e11 record + v38 prep](e11_record_v38_prep.md) — e11 LIVE + recorded 10-22 (guard e11_tree_rule.py); v38 plan gated, not launched; NEXT launch after v37 line_gain; e11 screen tool needed
 - [structure score steps 1-4](structure_score_step1.md) — e11 is live (88a24b80, 10-21); a PROTOCOL.md edit = its blob in E11_FILES
 - [e10 release](e10_release.md) — pcb-u6kj CLOSED 10-21: bars dev-v2 v34 42/56 (.983057), place-v2 js-v5 19/35 (.94898); dev keeps no DRC JSON (pcb-9v24); eval/PROTOCOL.md is guard-pinned: edit only inside a release
