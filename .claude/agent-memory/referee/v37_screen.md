@@ -5,6 +5,8 @@ metadata:
   type: project
 ---
 pcb-9f4t (lead's P0). LAUNCHED 10-21 18:31 PDT: job e10-v37-r1-20261021-183151; expect the end near 20:25 (v34 took 6721 s).
+18:52: 3 of 56 rows; builder's ldt0-step6 job (18:51) pins CPUs 0-7,16-23, ours 8-15,24-31 (disjoint). Check a builder
+job's pinning whenever load rises during a scored run; name it beside the table if a board hits the cap.
 Files: runs/referee/pcb-9f4t/{make_plan.py, plan.json, specs/, screen_v37.json, test_screen.py, selftest/}.
 Rows land LIVE in runs/wt/e10-v37-r1/runs/eval/fr-keepout@v37-e10-r1/dev-v2-rs2/ (worktree); aa_runs.py copies them to
 runs/eval/<id>/<suite>/ only at the end. Progress = wc -l of the worktree's results.jsonl.
