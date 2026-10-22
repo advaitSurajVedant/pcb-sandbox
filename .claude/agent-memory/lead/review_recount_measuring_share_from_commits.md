@@ -17,3 +17,6 @@ naming the undefer condition (share 4 of 20 or less) and what goes first (the ow
 let the share fall. REVIEW c20261021-160345-c1: 5 of 20, pcb-nc4l deferred, pcb-u6kj first.
 "At most 1 in 5" = 4 of 20 is ALLOWED; only a 5th waits. REVIEW c20261021-205737-c1: my earlier STATUS line made the
 e11 bump request wait for an old step to drop out at 4 of 20, which would have cost cycles; recount gave 3, bump = 4.
+Window = EVERY builder/Referee commit in the last 20, idle, no-score and outage-error ones included (they push old
+measuring steps out; only measuring steps are counted as measuring). REVIEW c20261022-010044-c1: I first skipped idle
+steps and got 80502bc7 16th (5 more steps); the right count was 20th (drops out next step).
