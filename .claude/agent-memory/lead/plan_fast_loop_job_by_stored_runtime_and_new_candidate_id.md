@@ -13,4 +13,7 @@ version 1, `<line>@v1` in registry/pending.txt) when the shared file holds a pen
 step, not 3 (code, launch, read). fr-keepout.json held pending v38 (--power-pour), and tidy-small-v1 is v37 + via
 cost without the pour.
 **How to apply:** name the base version's command by `git show <commit>:<candidate file>`, not by the current file.
+A no-job loop's spec must say FOREGROUND (Bash timeout 600000, "don't end the step before the rows exist"):
+pcb-axzf step 1 (10-22) ran "no job, each call under 10 min" as 2 background runs, ended its step, and both died at
+04:46 with no rows; that cost a builder step.
 Related: [[plan-two-route-fast-loop-as-two-concurrent-jobs]].
