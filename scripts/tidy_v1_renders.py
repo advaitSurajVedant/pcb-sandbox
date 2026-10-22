@@ -2,7 +2,7 @@ import subprocess
 from pathlib import Path
 
 OUT = Path("runs/builder/tidy-small-v1/step4")
-ON = OUT / "on"
+ON = Path("runs/builder/tidy-small-v1/step7/on")
 for b in ["ESPLux_Board", "kitspace_PIS"]:
     for side, src in (("designer", Path("runs/builder/pcb-7rus/designer") / f"pcbench__{b}.kicad_pcb"),
                       ("on", ON / b / "routed.kicad_pcb")):
