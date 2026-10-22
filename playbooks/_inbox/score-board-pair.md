@@ -1,7 +1,7 @@
 ---
 name: score-board-pair
 description: Score one routed board against its input with eval.metrics (T0..T5) after the canary gate passes; read flags and detail correctly.
-roles: [referee]
+roles: [referee, builder]
 created: 2026-10-07
 verified_by: [pcb-cjx]
 ---
@@ -21,3 +21,4 @@ verified_by: [pcb-cjx]
 - [score-board-pair-7] (+0/-0) Raw kicad-cli counts are capped (199 per violation type, 499 unconnected): use metrics.unconnected(), not drc.run()["unconnected"], on big boards.
 - [score-board-pair-8] (+0/-0) `error` in flags means T1..T5 are None (worst), never "clean"; check `detail.error`.
 - [score-board-pair-9] (+0/-0) Scripts outside the package need `PYTHONPATH=.` (or `uv run python -m eval...` from the repo root).
+- [score-board-pair-10] (+0/-0) Before calling tiers on a router output, copy the input's .kicad_pro, .kicad_dru (and neck file) next to routed.kicad_pcb as routed.* when the router wrote none, as eval/run_suite.py does (PROJECT_EXTS). Without it T0 fails on every board: `integrity.first_diffs` = `rules/.kicad_dru missing in routed` (grouping job ldt0-step6, 2026-10-21: "0 clean of 14", 11 really 0 opens 0 errors).
