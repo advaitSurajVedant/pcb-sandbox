@@ -660,3 +660,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-20 08:44 | lead:REVIEW | ok | 35 | 48/15.6k (1.2M) | 5 | 0 | 1c8a5198 | I parked the large-board line (fr-regions) after its fourth step failed the go/no-go chec… |
 | | logbook | | | | | | 30df9310 | run history and failures updated |
 
+job-wait e11-v40-r23-20261022-101621 180
