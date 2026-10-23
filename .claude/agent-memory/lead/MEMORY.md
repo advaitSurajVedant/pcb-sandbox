@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: milestone missed in a protected budget → MISSED History line, plain blockers, harness gap first; resum builder rows](review_milestone_missed_in_protected_budget.md) — M1 step 4 10-23
 - [PLAN: milestone step over a band too big for 1 step → builder fixes + its known boards, registers; Referee screen = full band](plan_milestone_step_builder_subset_referee_screen_full_band.md) — M1 39 boards 10-23
 - [REVIEW: pb.py promote refuses with 2 verified_by but 0 ok → check the handoff names it, `pb.py used <name> ok`, then promote](review_pb_promote_needs_used_ok_record.md) — screen pb 10-23
 - [PLAN: milestone metric not in scorer rows (core share) → router prints a summary line + Referee PART 0 frozen read kit](plan_milestone_metric_needs_router_summary_line_and_read_kit.md) — bcvs/yca1 10-23
