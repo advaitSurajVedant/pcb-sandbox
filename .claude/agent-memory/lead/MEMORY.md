@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: skip a Referee eval/ tooling task when the builder workaround is 1 cheap step and the last measuring slot waits on a read](plan_skip_referee_tooling_task_when_builder_workaround_cheaper.md) — 10-22
 - [PLAN: aa_runs REFUSED a builder subset plan on dev-v2-rs2 → own job script = code step + launch step; copy rule files beside routed before self-check](plan_builder_fast_loop_via_aa_runs_plan.md) — oz62 s3 10-22
 - [PLAN: with gpu-run --stop, a screen = one 3-run job, stop at NO GAIN r1; bar pre-ruled per pending re-bar word](plan_screen_as_three_run_job_with_stop_rule.md) — v43 pcb-3dsf 10-22
 - [REVIEW: time pre-rule on a stored-state rerun → read the segment a retry repeats, not the harness wall; re-word later guards](review_time_prerule_reads_retry_segment_not_harness_wall.md) — oz62 30 s vs 260 s 10-22
