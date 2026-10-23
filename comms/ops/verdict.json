@@ -1,1 +1,1 @@
-{"cycle": "20261022-104849-c1", "action": "continue", "retry_step": "", "reason": "referee 90/80 with success: e12 staged and committed (dd6263bb), handoff written; pcb-932l open by plan, waiting for the owner's e12 bump; not cut (88 calls/53 msgs)", "human": ""}
+{"cycle": "20261022-183021-c1", "action": "continue", "retry_step": "", "reason": "no_progress = planned poll steps on long jobs; builder job v43-fast now finished (exit 0) and referee has a written stop+read step for rebar-v37, so next cycle has work; no stale claims", "human": ""}
