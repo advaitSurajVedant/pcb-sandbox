@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: fast loop with a retry lever near 600 s → route-only call + score-only call; stacked stage inside the retry's try](plan_fast_loop_split_route_and_score_calls.md) — vmu9 10-23
 - [PLAN: register rule side clause (no counted X in any row) → scope to rows the lever acts on; other-mode losses = unclean, not veto](plan_register_side_clause_scope_to_lever_mode.md) — fvf0 h1 10-22
 - [PLAN: k-of-N stored-board pre-rule → count only runs of the lever's base version (older base = unreachable bar)](plan_prerule_counts_only_runs_of_the_lever_base.md) — evgl 10-22; retry_final = [shorts, opens, errors]
 - [PLAN: "no lever"/"spread" on unclean boards → router's own end opens vs scorer's unconnected_legal + deleted_copper; a gap = lever](plan_router_vs_scorer_open_gap_is_a_lever.md) — Hort evgl 10-22
