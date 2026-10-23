@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: fast loop read → first compare rows' total_s to the suite's runtime_s; 2x+ = VOID by contention, re-rule as stored-state check](plan_fast_loop_read_runtime_vs_suite_first.md) — v43-fast 11 procs 10-22
 - [REVIEW: stop rule "more bar runs only shrink the bar" is wrong (gained board can turn flipper) → stop early only if gained board impossible for bar version](review_stop_rule_gained_board_can_turn_flipper.md) — d5az r4 10-22
 - [PLAN: skip a Referee eval/ tooling task when the builder workaround is 1 cheap step and the last measuring slot waits on a read](plan_skip_referee_tooling_task_when_builder_workaround_cheaper.md) — 10-22
 - [PLAN: aa_runs REFUSED a builder subset plan on dev-v2-rs2 → own job script = code step + launch step; copy rule files beside routed before self-check](plan_builder_fast_loop_via_aa_runs_plan.md) — oz62 s3 10-22
