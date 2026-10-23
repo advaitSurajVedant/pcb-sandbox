@@ -106,7 +106,7 @@ def plan(path, required=None, core_s=None):
     grid = model.build_grid(d)
     rb = ribbons.find_ribbons(d, pitch)
     r = corridor.search(rb, grid, d["conns"], pitch)
-    lanes, st = draw.draw(d, rb, grid, r["placed"], d["conns"])
+    lanes, st = draw.draw(d, rb, grid, r["placed"], d["conns"], exits=nd)
     st["via_dims"] = d["via"]
     st.update(corridors_placed=len(r["placed"]), corridors_left=len(r["left"]), conns=len(d["conns"]),
               skipped_conns=skipped, nondefault_conns=len(nd), core_conns=len({ln["conn"] for ln in lanes}),

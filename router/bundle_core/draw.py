@@ -9,7 +9,7 @@ from .model import side_mid
 from . import stubs, model
 
 
-def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_room=True):
+def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_room=True, exits=()):
     by_id = {c["id"]: c for c in conns}
     holder = {}
     old, old_ck = L._pad_to_pad, L.Checker
@@ -80,8 +80,9 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
                 r = "no_common_layer" if not both else "no_direct_path"
                 why[r] = why.get(r, 0) + 1
         if free_room and not (d.get("deadline") and time.monotonic() > d["deadline"]):
-            todo = [c for c in conns if c["id"] in members and c["id"] not in {ln["conn"] for ln in lanes}]
-            gone = frees_room(d, ck, ix, lanes, vias, via_owner, todo, by_id, st)
+            todo = [c for c in conns if c["id"] not in {ln["conn"] for ln in lanes}]
+            todo += list(exits)  # connections left to Freerouting: only checked that they keep a way out
+            gone = frees_room(d, ck, ix, lanes, vias, via_owner, todo, by_id, st, members=members)
             fm = st.get("freed_made", 0)
             if fm:
                 why["no_direct_path"] = max(0, why.get("no_direct_path", 0) - fm)
@@ -168,7 +169,7 @@ def _add(d, ck, c, runs, vs, lanes, vias, via_owner):
         via_owner.append(c["id"])
 
 
-def frees_room(d, ck, ix, lanes, vias, via_owner, todo, by_id=None, stat=None, max_drop=3):
+def frees_room(d, ck, ix, lanes, vias, via_owner, todo, by_id=None, stat=None, max_drop=3, members=None):
     """For each connection the core does not make and cannot route round the core's lanes, find its path without
     them; drop the lanes that sit on that path, nearest to c's pads first, one at a time (at most max_drop
     connections), until c routes. c's path is kept (made); each dropped connection is re-routed round it inside the
@@ -207,13 +208,14 @@ def frees_room(d, ck, ix, lanes, vias, via_owner, todo, by_id=None, stat=None, m
         if not found:
             continue
         drop, (runs, vs) = found
+        ephemeral = members is not None and c["id"] not in members  # a way-out check for Freerouting: c is not kept
         lanes[:] = [ln for ln in lanes if ln["conn"] not in drop]
         ki = [i for i, cid in enumerate(via_owner) if cid not in drop]
         vias[:] = [vias[i] for i in ki]
         via_owner[:] = [via_owner[i] for i in ki]
         _rebuild(d, ck, lanes, vias, via_owner)
         _add(d, ck, c, runs, list(vs), lanes, vias, via_owner)
-        stat["freed_made"] = stat.get("freed_made", 0) + 1
+        stat["freed_made" if not ephemeral else "freed_exit"] = stat.get("freed_made" if not ephemeral else "freed_exit", 0) + 1
         for cid in sorted(drop):
             dc = by_id.get(cid)
             r = _probe(ck, ix, dc, via, half=True) if dc else None
@@ -223,4 +225,10 @@ def frees_room(d, ck, ix, lanes, vias, via_owner, todo, by_id=None, stat=None, m
             else:
                 gone.add(cid)
                 stat["dropped_handed"] = stat.get("dropped_handed", 0) + 1
+        if ephemeral:
+            lanes[:] = [ln for ln in lanes if ln["conn"] != c["id"]]
+            keep_idx = [i for i, cid in enumerate(via_owner) if cid != c["id"]]
+            vias[:] = [vias[i] for i in keep_idx]
+            via_owner[:] = [via_owner[i] for i in keep_idx]
+            _rebuild(d, ck, lanes, vias, via_owner)
     return gone
