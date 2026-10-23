@@ -659,3 +659,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-20 17:55 | lead:REVIEW | ok | 26 | 40/9.1k (885.5k) | 5 | 0 | 4b1bdb26 | I've finished the review for cycle 20261020-175009-c1. No new scores came in this cycle. … |
 | | logbook | | | | | | 6ffa4c9a | run history and failures updated |
 
+near-cap builder 61
