@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: owner says a human file (eval/VERSION) now reads X → cat + git log first; mismatch = STEP 0 check on the task + [human] line](plan_owner_says_file_bumped_verify_before_acting.md) — e12 said, e11 read, 10-23
 - [REVIEW: last Never-idle fix unregistered, no lever on any line → WAITING FOR OWNER first in Now, follow-up as option (d), no-answer = paused](review_never_idle_fix_unregistered_waiting_for_owner.md) — r0xj s2 10-23
 - [PLAN: switch with a pre-route plan on every board → plan-only pass on all starters first (acted list, ≤5 s elsewhere), route acted + fast controls](plan_switch_preroute_plan_pass_on_all_starters_first.md) — r0xj s2 10-23
 - [PLAN: copper-adding fix for one board → PART 1 probes starter (pre-route) AND stored routed boards r1-r3 (post-route stage); prefer post](plan_probe_both_pre_and_post_route_forms.md) — r0xj 10-23
