@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: a screen of a new version is NOT measuring → say so in the bead; STEP 0 close + --stop rule](plan_screen_of_new_version_not_measuring.md) — gw0s/u9ks 10-22
 - [REVIEW: a Referee noise file (new scoreboard tool + report) = measuring/scorer work in the cap, even if PLAN said not](review_noise_file_counts_as_measuring.md) — gpui 10-22; CANNOT READ replay → full-run foreground loop
 - [PLAN: stored-FR rerun spec → budget minus stored FR wall (time-gated retry acts as scored); base cmd from reg commit; specs via Write + --body-file](plan_stored_fr_rerun_budget_minus_fr_time.md) — fhis 10-22
 - [PLAN: pin move → old champion's command from git show <reg commit>:router/candidates/*.json; 3 measuring steps, read scripts in step 1](plan_pin_move_spec_from_registration_commit.md) — d90n 10-22
