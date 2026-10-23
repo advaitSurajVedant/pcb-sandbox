@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-23-builder-bcvs-step6",
+ "role": "builder",
+ "task": "pcb-bcvs",
+ "hypothesis": "Re-routing the dropped lanes inside the core (frees_room rip-up and re-route, at most 3 drops per stuck connection) raises the core's own share on the 10 small/medium boards above step 5's 160/242 without losing a clean board",
+ "commit": "working tree (router/bundle_core/draw.py, tests/test_bundle_core_step5.py, scripts/bundle_core_step6_*.sh/py, bundle_core_e2e_set600.sh)",
+ "config": {"budget_s": 600, "switch": "frees_room rips up nearest lanes (max 3), keeps stuck connection, re-routes dropped ones; todo limited to bundle members"},
+ "dataset": "dev-v2 10 small/medium boards of step 5",
+ "seeds": [0],
+ "budget": {"wall_s": 3000, "gpu_h": 0},
+ "used": {"wall_s": 2700, "gpu_h": 0},
+ "outputs": ["runs/builder/bundle-core/step6/table.md", "runs/builder/bundle-core/step6/core_only.md", "runs/builder/bundle-core/step6/e2e_rows.txt"],
+ "informational_metrics": {"core_share": "199/242 = 82%", "clean_as_v40": "8/10 (lost: NRC2016 10 open, ThinkerShield 1 open)", "registered": "no"},
+ "status": "done"
+}

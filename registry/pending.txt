@@ -25,3 +25,4 @@ fr-keepout@v40
 fr-keepout@v41
 fr-keepout@v44
 fr-keepout@v46
+bundle-core@v1
