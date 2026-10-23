@@ -150,7 +150,7 @@ def _hit_conns(c, runs, vs, lanes, vias, via_owner, ck, gone, via):
 
 def _rebuild(d, ck, lanes, vias, via_owner):
     """Reset ck in place to hold exactly these lanes and vias."""
-    ck.kept = {}
+    ck.kept = model.KeptDict()
     ck.vias = []
     for ln in lanes:
         ck.keep_lane(ln["poly"], ln["layer"], ln["net"])

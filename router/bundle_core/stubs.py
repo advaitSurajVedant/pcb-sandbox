@@ -71,7 +71,7 @@ def _pt_ok(ck, ix, p, layer, net, exempt):
     for e in ck.edges:
         if pt_seg_lt(px, py, e[0], e[1], e[2], e[3], ck.gap):
             return False
-    for c, e, onet in ck.kept.get(layer, ()):
+    for c, e, onet in ck.kept.near(layer, px, py, px, py, ck.w + ck.c):
         need = ck.w + ck.c if onet != net else ck.w
         if pt_seg_lt(px, py, c[0], c[1], e[0], e[1], need - 1e-6):
             return False
@@ -181,7 +181,7 @@ def _via_ok(ck, ix, p, net, via):
         if pt_seg_lt(px, py, e[0], e[1], e[2], e[3], g):
             return False
     for ly in ("F.Cu", "B.Cu"):
-        for c, e, onet in ck.kept.get(ly, ()):
+        for c, e, onet in ck.kept.near(ly, px, py, px, py, dia / 2 + ck.w / 2 + ck.c):
             need = dia / 2 + ck.w / 2 + ck.c if onet != net else dia / 2 + ck.w / 2
             if pt_seg_lt(px, py, c[0], c[1], e[0], e[1], need - 1e-6):
                 return False
@@ -193,8 +193,13 @@ def _via_ok(ck, ix, p, net, via):
 
 def _seg_vs_vias(ck, a, b, net, via):
     need = via[0] / 2 + ck.w / 2 + ck.c
+    d = need - 1e-6
+    x0, x1 = (a[0] - d, b[0] + d) if a[0] <= b[0] else (b[0] - d, a[0] + d)
+    y0, y1 = (a[1] - d, b[1] + d) if a[1] <= b[1] else (b[1] - d, a[1] + d)
     for v, onet in getattr(ck, "vias", ()):
-        if onet != net and seg_seg(a, b, v, v) < need - 1e-6:
+        if v[0] < x0 or v[0] > x1 or v[1] < y0 or v[1] > y1:
+            continue  # exact: farther than d from the segment's box
+        if onet != net and seg_seg(a, b, v, v) < d:
             return False
     return True
 
