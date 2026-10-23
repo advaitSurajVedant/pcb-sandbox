@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: line's last step → a gated task ("starts at M1") with no dep is ready; builder claims it on close → defer it](plan_last_step_defer_gated_ready_task.md) — pcb-31sp 10-23
 - [REVIEW: last milestone needs a line gated by a missed one → park near-certain; [human] "what after park" a step ahead](review_milestone_chain_unreachable_ask_owner_before_park.md) — bcvs M2 MISSED 10-23
 - [PLAN: screen wanted for a milestone table on band X, but reg rule vetoes on a band-Y loss no step fixed → at most N lost, listed](plan_register_for_milestone_table_loosen_small_board_veto.md) — bcvs s11 NRC2016 10-23
 - [REVIEW: builder did only a spec's "optional" item, no gate → count step, append-notes unmet parts in order; PLAN: no easy optional beside a hard change](review_builder_did_only_optional_part_of_spec.md) — bcvs s9 10-23
