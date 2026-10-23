@@ -15,3 +15,8 @@ job, this check costs minutes and no job.
 
 **How to apply:** at the park, put the check in the row's next cell; don't pre-name the board a flipper without it.
 Related: [[review-screen-gain-preRule-carrying-board]].
+
+Same harness for a lever on a post-Freerouting stage (2026-10-22, pcb-sxa7 named the dangling guard for Horticulture):
+spec its first test as seeds 1-3 OFF/ON from the stored Freerouting result (oz62 PART 1: scripts/fr_post_one.py,
+fr_post_drive.py, ~260 s a process), not the builder's proposed 600 s fast-loop job; pre-rule "OFF clean on all seeds
+= cannot read" -> only then the job.
