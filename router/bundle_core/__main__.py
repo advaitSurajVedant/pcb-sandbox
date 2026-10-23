@@ -12,11 +12,20 @@ from pathlib import Path
 
 from router.fr_keepout import plan_input
 from . import core, write
+from .ids import board_ids
 
 # hand-off base: fr-keepout version 40 (git show da9944fc:router/candidates/fr-keepout.json)
 V40 = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--fr-ripup", "--grid-legal",
        "--dangling-clean", "--power-pour-after", "--retry-left"]
 CORE_SHARE = 0.25  # of the budget at most for the core
+
+
+def find_required(src):
+    for n in board_ids(src):
+        r = plan_input.required_path(n)
+        if r:
+            return r
+    return None
 
 
 def main(argv):
@@ -26,7 +35,7 @@ def main(argv):
     src, dst = Path(a[0]), Path(a[1])
     budget = float(a[2]) if len(a) > 2 else 300.0
     seed = a[3] if len(a) > 3 else "0"
-    req = plan_input.required_path(src.parent.name) or plan_input.required_path("pcbench__" + src.parent.name)
+    req = find_required(src)
     lanes, st = core.plan(src, req, CORE_SHARE * budget)
     vias = st.pop("vias", [])
     mid = dst if core_only else dst.with_name("core_stage.kicad_pcb")
@@ -56,7 +65,8 @@ def main(argv):
     rest = found - made - sum(why.values())
     if rest > 0:
         why["not_placed_in_corridor"] = rest
-    print("BUNDLE_CORE_SUMMARY " + json.dumps({"found": found, "made": made, "handed_off": why}))
+    print("BUNDLE_CORE_SUMMARY " + json.dumps({"found": found, "made": made, "handed_off": why,
+                                                "req": "list" if req else "proxy"}))
     print(json.dumps(st))
 
 
