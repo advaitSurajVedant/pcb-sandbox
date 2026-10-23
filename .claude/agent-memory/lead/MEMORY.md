@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: builder hit turn cap, no handoff → count the step (partial), read work files, next note = unmet done-when first + call sizing](review_turn_cap_from_tokens_and_split_up_front.md) — bcvs s2 10-23
 - [REVIEW: milestone "core does X, fallback the rest, clean >= champion" passes with an inert core → pre-rule a coverage share](review_milestone_trivially_met_by_fallback_add_coverage_share.md) — bcvs 22/617 10-23
 - [PLAN: owner's new plan with its own beads → retitle, step plan to M1 in notes, STEP 0 guards, old line FALLBACK](plan_owner_new_plan_with_own_beads.md) — bundle-core 10-23
 - [REVIEW: pin move queued to vN while v(N+k) screens → note on the pin task: YES re-points the pin (one measuring run)](review_pending_pin_move_repoint_on_screen_yes.md) — d90n/olus 10-23
