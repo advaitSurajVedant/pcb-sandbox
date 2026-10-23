@@ -13,5 +13,8 @@ it leaves routing untouched on every other board, so the switch is inert by cons
 layer, and v40's candidate.log showed a post-route "power-pour" stage already existed (tried 4, kept 0). pcb-r0xj
 specced both forms.
 
+**Outcome (pcb-r0xj s1):** A passed (5/5, 0 new), B found no corridor in routed copper (k=3 in r1-r3), so the
+switch reserves the detour before routing = NOT inert elsewhere; REVIEW checks the fast loop's clean boards first.
+
 **How to apply:** before speccing, tail the target board's stored candidate.log for an existing stage the fix can
 join. Related: [[plan-lever-clause-names-probe-form]], [[plan-never-idle-pick-deterministic-board-untested-probe-form]].
