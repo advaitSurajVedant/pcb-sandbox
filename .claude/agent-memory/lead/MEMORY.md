@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: last milestone needs a line gated by a missed one → park near-certain; [human] "what after park" a step ahead](review_milestone_chain_unreachable_ask_owner_before_park.md) — bcvs M2 MISSED 10-23
 - [PLAN: screen wanted for a milestone table on band X, but reg rule vetoes on a band-Y loss no step fixed → at most N lost, listed](plan_register_for_milestone_table_loosen_small_board_veto.md) — bcvs s11 NRC2016 10-23
 - [REVIEW: builder did only a spec's "optional" item, no gate → count step, append-notes unmet parts in order; PLAN: no easy optional beside a hard change](review_builder_did_only_optional_part_of_spec.md) — bcvs s9 10-23
 - [PLAN: speed step after a constant-factor fix missed → find the linear scan, spec an index in the line's subclass over ALL scanned items](plan_speed_step_index_not_constant_factor_in_subclass.md) — bcvs s10 140→233; skipped exactness check = N+1's 1st item
