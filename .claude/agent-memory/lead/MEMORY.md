@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: core hand-off pass traded share for clean → rip-up+re-route in core, --core-only gate, register made>prev, next screen in read step](plan_core_share_rip_up_reroute_and_queue_next_screen.md) — bcvs s6 10-23
 - [REVIEW: core registered on "none lost" but share < pre-ruled M1 share → count, sum table, expect M1 miss; next = narrower fix](review_core_registered_below_share_bar.md) — bcvs s5 66% 10-23
 - [PLAN: router's board-id lookup broken by harness s0 layout → id order fix + summary key req list/proxy](plan_router_suite_lookup_add_summary_path_key.md) — bcvs s5 10-23
 - [REVIEW: milestone missed in a protected budget → MISSED History line, plain blockers, harness gap first; resum builder rows](review_milestone_missed_in_protected_budget.md) — M1 step 4 10-23
