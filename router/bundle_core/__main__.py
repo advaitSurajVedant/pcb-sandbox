@@ -1,22 +1,49 @@
-"""python3 -m router.bundle_core <input.kicad_pcb> <output.kicad_pcb> [budget_s] [seed]: step 1 = core copper only."""
+"""python3 -m router.bundle_core <input.kicad_pcb> <output.kicad_pcb> [budget_s] [seed] [--core-only]
+
+Core step 2: the core draws what it can (ribbon lanes, direct and via routes), then the champion's pipeline
+(fr-keepout v40 command) finishes the board with the core copper already in the input. --core-only writes the
+core copper alone (what scripts/bundle_core_step1.py measures). Prints one JSON line."""
 import json
 import shutil
+import subprocess
 import sys
+import time
 from pathlib import Path
 
 from router.fr_keepout import plan_input
 from . import core, write
 
+# hand-off base: fr-keepout version 40 (git show da9944fc:router/candidates/fr-keepout.json)
+V40 = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--fr-ripup", "--grid-legal",
+       "--dangling-clean", "--power-pour-after", "--retry-left"]
+CORE_SHARE = 0.25  # of the budget at most for the core
+
 
 def main(argv):
-    src, dst = Path(argv[1]), Path(argv[2])
+    t0 = time.monotonic()
+    a = [x for x in argv[1:] if not x.startswith("--")]
+    core_only = "--core-only" in argv
+    src, dst = Path(a[0]), Path(a[1])
+    budget = float(a[2]) if len(a) > 2 else 300.0
+    seed = a[3] if len(a) > 3 else "0"
     req = plan_input.required_path(src.parent.name) or plan_input.required_path("pcbench__" + src.parent.name)
     lanes, st = core.plan(src, req)
-    write.write_lanes(src, dst, lanes)
+    vias = st.pop("vias", [])
+    mid = dst if core_only else dst.with_name("core_stage.kicad_pcb")
+    write.write_lanes(src, mid, lanes, vias, st.get("via_dims"))
     for ext in (".kicad_pro", ".kicad_dru"):
         if src.with_suffix(ext).exists():
+            shutil.copyfile(src.with_suffix(ext), mid.with_suffix(ext))
             shutil.copyfile(src.with_suffix(ext), dst.with_suffix(ext))
     st["tracks_written"] = sum(len(ln["poly"]) - 1 for ln in lanes)
+    if not core_only:
+        left = max(budget - (time.monotonic() - t0), 30.0)
+        r = subprocess.run(["uv", "run", "python", "-m", "router.fr_keepout", str(mid), str(dst), str(int(left)), seed] + V40,
+                           capture_output=True, text=True)
+        st["handoff_rc"] = r.returncode
+        if r.returncode != 0 or not dst.exists():
+            shutil.copyfile(mid, dst)  # never lose the core copper
+            st["handoff_failed"] = (r.stderr or "")[-200:]
     print(json.dumps(st))
 
 

@@ -4,7 +4,7 @@ import pcbnew
 NM = 1e6
 
 
-def write_lanes(src, dst, lanes):
+def write_lanes(src, dst, lanes, vias=(), via=None):
     b = pcbnew.LoadBoard(str(src))
     n = 0
     for ln in lanes:
@@ -20,5 +20,14 @@ def write_lanes(src, dst, lanes):
             t.SetNet(net)
             b.Add(t)
             n += 1
+    for x, y, net in vias:
+        v = pcbnew.PCB_VIA(b)
+        v.SetPosition(pcbnew.VECTOR2I(int(round(x * NM)), int(round(y * NM))))
+        v.SetViaType(pcbnew.VIATYPE_THROUGH)
+        v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+        v.SetWidth(int(round(via[0] * NM)))
+        v.SetDrill(int(round(via[1] * NM)))
+        v.SetNet(b.FindNet(net))
+        b.Add(v)
     b.Save(str(dst))
     return n

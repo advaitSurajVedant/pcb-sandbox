@@ -5,7 +5,20 @@ spacing is legal for any class pair. The coarse grid (cell = 4 pitches) holds pe
 obstacles are pads, existing copper, keep-outs and the board edge.
 """
 from router.fr_keepout import coarse_grid
-from router.fr_keepout.lanes import Checker
+from router.fr_keepout import lanes as _L
+
+
+class Checker(_L.Checker):
+    """fr_keepout's checker with the clearance raised to twice the board's pad-to-mask margin (+0.01 mm), so no
+    solder_mask_bridge error appears between core copper and a foreign pad."""
+
+    def __init__(self, d, edge_gap=None):
+        super().__init__(d, edge_gap)
+        m = d.get("mask_mm", 0.0)
+        if 2 * m + 0.01 > self.c:
+            self.c = 2 * m + 0.01
+        if edge_gap is None:
+            self.gap = max(max(self.c, 0.3), d.get("edge_mm", 0.0) + 0.01) + self.w / 2
 
 LAYERS = ["F.Cu", "B.Cu"]
 
@@ -28,3 +41,55 @@ def side_mid(g, key):
     if kind == "h":
         return (g.x0 + (ix + 1) * c, g.y0 + (iy + 0.5) * c)
     return (g.x0 + (ix + 0.5) * c, g.y0 + (iy + 1) * c)
+
+
+def exempt_hit(rect, exempt):
+    """True when an exempt end point is the centre area of this pad rect (inside, within 30% of its half-extents
+    from the centre): a pad that merely overlaps the end point's pad is an obstacle, not an exemption."""
+    cx, cy = (rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2
+    hx, hy = max((rect[2] - rect[0]) * 0.3, 0.05), max((rect[3] - rect[1]) * 0.3, 0.05)
+    return any(abs(e[0] - cx) <= hx and abs(e[1] - cy) <= hy for e in exempt)
+
+
+def _violations(self, poly, layer, net, exempt=()):
+    n = 0
+    x0, y0, x1, y1 = self.bbox
+    r = self.w / 2 + self.c
+    for p in poly:
+        if not (x0 + self.gap <= p[0] <= x1 - self.gap and y0 + self.gap <= p[1] <= y1 - self.gap):
+            n += 1
+    for a, b in zip(poly, poly[1:]):
+        for rect, ly in self.pads:
+            if ly and layer not in ly:
+                continue
+            if exempt_hit(rect, exempt):
+                continue
+            if _L.seg_rect(a, b, rect) < r:
+                n += 1
+        for rect, ly in self.keep:
+            if layer in ly and _L.seg_rect(a, b, rect) < self.w / 2:
+                n += 1
+        for e in self.edges:
+            if _L.seg_seg(a, b, (e[0], e[1]), (e[2], e[3])) < self.gap:
+                n += 1
+        for c, e, onet in self.kept.get(layer, ()):
+            need = self.w + self.c if onet != net else self.w
+            if _L.seg_seg(a, b, c, e) < need - 1e-6:
+                n += 1
+    return n
+
+
+Checker.violations = _violations
+
+
+def via_dims(pro_path, minima):
+    """(diameter, drill) mm of the default net class's via, raised to the board minima; None if unreadable."""
+    import json
+    try:
+        pro = json.loads(open(pro_path).read())
+        dflt = [c for c in pro["net_settings"]["classes"] if c.get("name") == "Default"][0]
+        dia, dr = float(dflt["via_diameter"]), float(dflt["via_drill"])
+    except Exception:
+        return None
+    dia = max(dia, minima.get("min_via_diameter", 0) + 0.01)
+    return (dia, dr)
