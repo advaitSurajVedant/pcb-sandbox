@@ -1,0 +1,344 @@
+{
+ "tool": "runs/referee/pcb-d5az/read_amended.py",
+ "frozen_decide": "scoreboard/tools/gain_e11.py decide",
+ "release": "e11",
+ "suite": "dev-v2-rs2",
+ "bar": [
+  "runs/eval/fr-keepout@v37-e10-r1/dev-v2-rs2",
+  "runs/eval/fr-keepout@v37-e10-r2/dev-v2-rs2",
+  "runs/eval/fr-keepout@v37-e10-r3/dev-v2-rs2",
+  "runs/wt/e11-v37-rebar/runs/eval/fr-keepout@v37-e11-r4/dev-v2-rs2/results.jsonl (first 20 rows)"
+ ],
+ "r4_snapshot": "runs/referee/pcb-d5az/r4_partial/results.jsonl",
+ "r4_rows": 20,
+ "r4_rows_sha256": "7ebc58d64918b55b487cd2d82ea80c3ba5820aaf2989f5bbd88aeef1b134d227",
+ "rows_sha256": {
+  "bar1": "187a21ffcddeef5d9ad576b67fa2456789ae41b039e22a45ced0c382b8e8a624",
+  "bar2": "9aefdfab8c36a36281f37ed6ff325fe5b6dab1f83baeeb12cd57457555e4e1dc",
+  "bar3": "e980926df02e58b9daefffbf428b4a10c790380c36e695973fe79aecf5561be7",
+  "cand1": "9a7ca124a35051fb56f864e1567566ffb265c1b778685eb4b820a342e2ce4ce2",
+  "cand2": "bd72623a72fba7e0c4e3660f4e78a38031046438eecbfd2d7770e670c92f151f",
+  "cand3": "efcc43ae38f89fc6353c6a48af36e4793e6def16116d8d9e82e57494741e500e"
+ },
+ "reader_used": [
+  "only_e12_stage"
+ ],
+ "line_gain": {
+  "verdict": "yes",
+  "rule": "program.md gain rule (Plateau and pivot rules), 3 candidate runs against the bar (e10 r1-r3 + run 4's first 20 rows, amended stop rule), flippers count nothing: 1 more large board clean in every run, with no board lost, no T0/T1 added, mean T2 within 0.005; clean in every run 45 vs 42 (gained 1, large 1; flippers clean in every candidate run 2, not counted), lost 0, T0/T1 added 0, mean T2 +0.000259; mean T2 change vs the 3 complete runs +0.000301 (ok)",
+  "vs": "fr-keepout@v37 (e10 r1-r3 + e11 r4 partial, 20 of 56 rows; pcb-d5az re-bar, stopped)"
+ },
+ "decide": {
+  "verdict": "yes",
+  "rule": "program.md gain rule (Plateau and pivot rules), 3 candidate runs against the bar's 3 runs, flippers count nothing: 1 more large board clean in every run, with no board lost, no T0/T1 added, mean T2 within 0.005; clean in every run 45 vs 42 (gained 1, large 1; flippers clean in every candidate run 2, not counted), lost 0, T0/T1 added 0, mean T2 +0.000259",
+  "conditions": {
+   "none_lost": true,
+   "no_T0_T1_added": true,
+   "mean_T2": true,
+   "more_clean": true
+  },
+  "failed": [],
+  "clean": {
+   "bar_every": 42,
+   "bar_per_run": [
+    44,
+    44,
+    44,
+    43
+   ],
+   "cand_every_run": 45,
+   "cand_per_run": [
+    45,
+    45,
+    45
+   ]
+  },
+  "bands": {
+   "small": {
+    "bar_every": 25,
+    "cand_every_run": 26,
+    "cand_per_run": [
+     26,
+     26,
+     26
+    ],
+    "gained": [],
+    "lost": []
+   },
+   "medium": {
+    "bar_every": 10,
+    "cand_every_run": 11,
+    "cand_per_run": [
+     11,
+     11,
+     11
+    ],
+    "gained": [],
+    "lost": []
+   },
+   "large": {
+    "bar_every": 7,
+    "cand_every_run": 8,
+    "cand_per_run": [
+     8,
+     8,
+     8
+    ],
+    "gained": [
+     "pcbench__mppt-2420-hc_mppt-2420-hc"
+    ],
+    "lost": []
+   }
+  },
+  "gained": [
+   "pcbench__mppt-2420-hc_mppt-2420-hc"
+  ],
+  "flippers": [
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+   "pcbench__wavegen_waveform-generator"
+  ],
+  "flippers_clean_every_cand_run": [
+   "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+   "pcbench__wavegen_waveform-generator"
+  ],
+  "lost": [],
+  "added_T0_T1": [],
+  "mean_T2": {
+   "bar_mean_of_run_means": 0.982255,
+   "cand_runs": [
+    0.983084,
+    0.981199,
+    0.98326
+   ],
+   "cand_mean_of_3": 0.982514,
+   "change": 0.000259
+  },
+  "pours_per_run": [
+   {
+    "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+     "added": 2,
+     "pass_rule": 2,
+     "flag": false
+    },
+    "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+     "added": 1,
+     "pass_rule": 1,
+     "flag": false
+    },
+    "pcbench__kitspace_PSLab": {
+     "added": 1,
+     "pass_rule": 1,
+     "flag": false
+    },
+    "pcbench__mppt-2420-hc_mppt-2420-hc": {
+     "added": 1,
+     "pass_rule": 1,
+     "flag": false
+    },
+    "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+     "added": 1,
+     "pass_rule": 1,
+     "flag": false
+    }
+   },
+   {
+    "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+     "added": 1,
+     "pass_rule": 1,
+     "flag": false
+    },
+    "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+     "added": 2,
+     "pass_rule": 2,
+     "flag": true
+    },
+    "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+     "added": 1,
+     "pass_rule": 1,
+     "flag": false
+    },
+    "pcbench__kitspace_PSLab": {
+     "added": 2,
+     "pass_rule": 2,
+     "flag": false
+    },
+    "pcbench__mppt-2420-hc_mppt-2420-hc": {
+     "added": 1,
+     "pass_rule": 1,
+     "flag": false
+    },
+    "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+     "added": 1,
+     "pass_rule": 1,
+     "flag": false
+    }
+   },
+   {
+    "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+     "added": 1,
+     "pass_rule": 1,
+     "flag": false
+    },
+    "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+     "added": 2,
+     "pass_rule": 2,
+     "flag": false
+    },
+    "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+     "added": 1,
+     "pass_rule": 1,
+     "flag": false
+    },
+    "pcbench__kitspace_PSLab": {
+     "added": 2,
+     "pass_rule": 2,
+     "flag": false
+    },
+    "pcbench__mppt-2420-hc_mppt-2420-hc": {
+     "added": 1,
+     "pass_rule": 1,
+     "flag": false
+    },
+    "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+     "added": 1,
+     "pass_rule": 1,
+     "flag": false
+    }
+   }
+  ],
+  "censored": {
+   "bar": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "cand": [
+    [],
+    [],
+    []
+   ]
+  },
+  "cap_flagged": {
+   "bar": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "cand": [
+    [],
+    [],
+    []
+   ]
+  },
+  "counted_errors": {
+   "bar": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "cand": [
+    1,
+    2,
+    0
+   ]
+  }
+ },
+ "mean_T2_vs_3_complete_runs": {
+  "bar3": 0.982213,
+  "change": 0.000301,
+  "ok": true
+ },
+ "bar_cfg": {
+  "bar_clean_every": 42,
+  "flippers": [
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+   "pcbench__wavegen_waveform-generator"
+  ],
+  "bar_mean_T2": 0.982255
+ },
+ "bands_bar": {
+  "small": 25,
+  "medium": 10,
+  "large": 7
+ },
+ "beside": {
+  "gained_v37_rows": {
+   "pcbench__mppt-2420-hc_mppt-2420-hc": [
+    {
+     "board": "pcbench__mppt-2420-hc_mppt-2420-hc",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 0.9968253968253968,
+     "opens": 9,
+     "T3": 0,
+     "counted_types": {},
+     "runtime_s": 213.361,
+     "clean": false,
+     "run": "r1"
+    },
+    {
+     "board": "pcbench__mppt-2420-hc_mppt-2420-hc",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 0.9968253968253968,
+     "opens": 9,
+     "T3": 0,
+     "counted_types": {},
+     "runtime_s": 183.071,
+     "clean": false,
+     "run": "r2"
+    },
+    {
+     "board": "pcbench__mppt-2420-hc_mppt-2420-hc",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 0.9968253968253968,
+     "opens": 9,
+     "T3": 0,
+     "counted_types": {},
+     "runtime_s": 182.179,
+     "clean": false,
+     "run": "r3"
+    }
+   ]
+  },
+  "v40_T0_or_T1_fail": [],
+  "r4_boards": [
+   "pcbench__4_digit_hex_display_4_digit_display",
+   "pcbench__74Logic_SA_ADC_SA-ADC",
+   "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+   "pcbench__Aleste-520EX_aleste",
+   "pcbench__AmpOne_dev-AmpOne",
+   "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+   "pcbench__ESPLux_Board",
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "pcbench__NRC2016_usb_sio",
+   "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+   "pcbench__NiMH-Charger_NiMH_Charger",
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+   "pcbench__PCB_serie_led_strip",
+   "pcbench__RASPMINI_RASPmini",
+   "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+   "pcbench__ThinkerShield_ThinkerShield",
+   "pcbench__Thremal-Printer_thermal_printer",
+   "pcbench__USBtin_USBtin",
+   "pcbench__badge2016_Badge_init"
+  ],
+  "r4_boards_unclean": [
+   "pcbench__Aleste-520EX_aleste",
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator"
+  ]
+ },
+ "rules": "pcb-d5az READ under the lead's AMENDED stop rule (bead notes, LEAD 2026-10-22 18:40, REVIEW c20261022-183021-c1).\nWritten 2026-10-22 ~18:55 PDT (cycle 20261022-183959-c1) BEFORE this tool read any row of the new run (the lead's note\nalready names one fact: Horticulture's run-4 row is unclean, 2 opens; this tool re-reads it, it does not assume it).\nread.py (frozen) stays as written; this tool replaces only its trigger and bar for a partly written run.\n\nAmended rule, word for word in effect: \"Horticulture's row in ANY new run is unclean -> run the confirm for v40 NOW\nagainst bar = e10 r1-r3 + the rows of the new runs written so far (a board with a new row must be clean in it too; a\nboard without one keeps its 3-run status). If line_gain YES: tools/gpu-run --stop <job> (alone in its own Bash call),\nthen the READ part with r4 partial (say so in the report). If the tool reads NO: change nothing, let the job run, the\nold rule stands.\"\n\nModes (each prints one JSON line):\n  confirm  1. SNAPSHOT (write once): the complete lines of run 4's results.jsonl in the job's release worktree\n              (runs/wt/e11-v37-rebar/...) are copied to runs/referee/pcb-d5az/r4_partial/results.jsonl; an existing\n              snapshot is used as is (the decision is made once, on one fixed set of rows). Rows sha256 recorded.\n           2. IDENTITY. e10 bar runs r1-r3: gain_e11's own checks (e10 check_identity, rows sha256 = gain_v40.json's).\n              v40 runs: screen_e11.check_e11 (main-tree guard read also passes on only_e12_stage, as read.py), command\n              = the bar's + cfg new_switches, run 1 rows sha256 = the screen report's. Run 4 (no summary yet): the\n              worktree HEAD = plan release_commit, its eval/ equals the release commit's, its router/ equals router\n              commit cf3c429b, the spec command = the bar's command, every row's tiers.evaluator = \"e11\", each board in\n              the suite file once. Any problem: no verdict, no stop.\n           3. TRIGGER: Horticulture has a run-4 row and it is not clean (screen_e11.clean_set). Else: action none.\n           4. BAR as the amendment fixes, computed by the FROZEN gain_e11.decide on bars [r1, r2, r3, r4c], r4c = run 4's\n              rows for the boards it has + r1's rows for the rest. Proof it is the amended bar: for a board without a\n              run-4 row, r4c's row is r1's, so its membership in E (clean in every bar run), in the union and in the\n              T0/T1 \"ANY bar run\" tests equals its 3-run status; a board with a run-4 row must be clean in it too. The\n              cfg checks (bar_clean_every, flippers, bar_mean_T2) are computed from these same 4 row lists.\n           5. MEAN T2, conservative: decide's mean T2 condition uses the 4-list mean (r4c is a mixed list); this tool\n              also requires change >= -0.005 against the 3 complete runs' mean (gain_v40.json bar_mean_T2). Verdict\n              yes iff decide says yes AND that second mean condition holds. Both numbers are reported.\n           6. Output runs/referee/pcb-d5az/confirm_r4partial.{json,md}; action \"stop\" if yes, else \"let_run\".\n           Beside (no condition): what the unread rows could still change. They can only drop boards from E (lost can\n           only shrink); they could (a) take a gained board out of N if v37 is clean on it in a later row, (b) add a\n           T0/T1 failure if a later v37 row passes T0/T1 where a v40 run fails, (c) move the bar mean. Listed: v37's\n           facts for each gained board in every bar row, and the boards where some v40 run fails T0 or T1.\n  final    needs the job's exit_code and stop.json {\"bar_runs\": \"3+r4partial\", \"r4_rows\": n}. Writes scoreboard/\n           reports/e11-rebar-dev-v2-v37.{json,md} (per board: band, clean count over r1-r3 + run 4 where it has a row;\n           bar set per band; flippers; clean in none; \"stopped with run 4 partial, n of 56 rows\") and copies\n           confirm_r4partial.{json,md} to scoreboard/reports/e11-rebar-confirm-dev-v2-v40.{json,md}."
+}

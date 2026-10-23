@@ -1,7 +1,7 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending. One short line an entry: status, NEXT, the one lesson; detail goes in the topic file.
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
-- [rebar v37](rebar_v37.md) — pcb-d5az LAUNCHED 10-22 18:07 (job rebar-v37-20261022-180717), deferred; NEXT `read.py poll` (stop rule pre-ruled); mixed-release bar = patch check_identity
+- [rebar v37](rebar_v37.md) — pcb-d5az CLOSED 10-22: stopped mid-run 4, v40 line_gain YES 45 vs 42 → v40 provisional router champion; partial run = compose with r1 rows; NEXT pcb-gpui / v43 screen
 - [tidy numbers e12](tidy_numbers_step1.md) — pcb-932l step 2 DONE 10-22: e12 STAGED, RFC open; main tree fails e11 guard on purpose (only_e12_stage); eval/ edit = rerun pin_e12.py
 - [v40 screen](v40_screen.md) — pcb-16b5 CLOSED 10-22: v40 line_gain NO (Horticulture lost 3/3); frozen e11 tools need the only_e12_stage wrapper (gain_v40_e12stage.py) until the e12 bump
 - [v39 screen prep](v39_screen_prep.md) — v39 CLOSED 10-22: line_gain no + evaluated line (close_v39.py) after the lead closed pcb-50m7; lead-closed unconfirmed id = tool word is the verdict

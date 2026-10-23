@@ -1,19 +1,20 @@
 ---
 name: rebar-v37
-description: pcb-d5az (10-22): v37 re-bar runs r4-r6 launched under e11 (job rebar-v37-20261022-180717); pre-ruled read.py poll/confirm/final with stop rule
+description: pcb-d5az CLOSED 10-22: v37 re-bar stopped at run 4 row 20 (amended stop rule); v40 line_gain YES 45 vs 42; v40 = provisional router champion on dev-v2-rs2
 metadata:
   type: project
 ---
-LAUNCHED 10-22 18:07 PDT (cycle 20261022-175937-c1), task deferred. Job rebar-v37-20261022-180717, plan
-runs/referee/pcb-d5az/plan.json (release 88a24b80 e11, router cf3c429b, runs fr-keepout@v37-e11-r4..r6).
-Read = runs/referee/pcb-d5az/read.py (frozen.sha256): poll -> wait | stop_check | final; confirm = frozen gain_e11.py on a
-cfg built from the BAR rows only (gain_v40_bar<N>.json, write once) with 2 reader patches (only_e12_stage; e11 bar runs via
-screen_e11.check_e11); final writes scoreboard/reports/e11-rebar-dev-v2-v37 + copies confirm to e11-rebar-confirm-dev-v2-v40.
-Stop: stop_check + confirm YES -> `tools/gpu-run --stop <job>` alone, stop.json {"bar_runs": N}, then final.
-Control: bar3 confirm = stored v40 verdict field for field.
+CLOSED 10-22 18:58 PDT (cycle 20261022-183959-c1). Job rebar-v37-20261022-180717 stopped 18:52 after the lead's
+amended stop rule (partial run counts: a board with a new row must be clean in it, one without keeps its 3-run status).
+Reader runs/referee/pcb-d5az/read_amended.py: snapshot write-once of the worktree's partial results.jsonl, then the
+frozen gain_e11.decide on bars [r1, r2, r3, r4c] with r4c = run-4 rows + r1's rows for missing boards (same E, union
+and T0/T1 "ANY bar run" as the amendment). Verdict yes: bar 42 (25/10/7), v40 45 (26/11/8), mppt gained, lost 0.
+champions.json dev-v2-rs2 = fr-keepout@v40 (write_champion_v40.py). Follow-up pcb-gpui (noise file + noisy re-runs).
 
-**Why:** a frozen confirm tool's cfg fields (bar_clean_every, flippers, bar_mean_T2) can be computed from the bar rows
-alone, so a new bar size needs no tool edit; e10 check_identity rejects e11 rows, so mixed bars need a dispatch patch.
-**How to apply:** a bar mixing releases = patch gain_e11.check_identity by meta evaluator, never edit the tool; run the
-old-bar control first. A cfg listing a record file that the job writes later crashes the tool: list it only once it exists.
+**Why:** a partial run cannot go into the frozen tool's cfg (tally needs 56 rows); composing it with an earlier run's
+rows keeps decide() frozen and exact. A mixed-list mean T2 is not a suite mean, so require the floor against both.
+**How to apply:** a mid-run stop = snapshot once, compose, control with an empty partial (must equal the stored
+verdict), freeze the hash, then read. A partial run's rows live in the job worktree (runs/wt/<name>/runs/eval/...),
+not runs/eval/. e10_tables._e11_live reads e11_tree_rule.read: patch the stage guard BEFORE the bar identity checks.
+tools/gpu-run refuses from a non-root cwd: `cd` back in its own call first.
 Related: [[v40-screen]], [[tidy-numbers-step1]].
