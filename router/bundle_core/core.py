@@ -72,10 +72,31 @@ def canon_layers(d, path):
     return m
 
 
-def plan(path, required=None):
+def odd_via_nets(path):
+    import json
+    try:
+        cl = {c["name"]: (c["via_diameter"], c["via_drill"]) for c in
+              json.load(open(Path(path).with_suffix(".kicad_pro")))["net_settings"]["classes"]}
+    except Exception:
+        return set()
+    ref = cl.get("Default")
+    out = set()
+    for name, ni in pcbnew.LoadBoard(str(path)).GetNetsByName().items():
+        for part in str(ni.GetNetClassName()).split(","):
+            if part in cl and cl[part] != ref:
+                out.add(str(name))
+    return out
+
+
+def plan(path, required=None, core_s=None):
     t0 = time.monotonic()
     d = plan_input.load(path, required)
     d["conns"], skipped = same_net_conns(d["conns"], pad_nets(path))
+    # nets whose class has other via dimensions than the default (Power 1.2/1.0) are left to Freerouting
+    odd = odd_via_nets(path)
+    nd = [c for c in d["conns"] if c["net"] in odd]
+    d["conns"] = [c for c in d["conns"] if c["net"] not in odd]
+    d["deadline"] = t0 + core_s if core_s else None
     canon_layers(d, path)
     d["mask_mm"] = keepout.pad_to_mask_mm(path)
     d["edge_mm"] = keepout.board_minima(Path(path).with_suffix(".kicad_pro")).get("min_copper_edge_clearance", 0.0)
@@ -88,6 +109,6 @@ def plan(path, required=None):
     lanes, st = draw.draw(d, rb, grid, r["placed"], d["conns"])
     st["via_dims"] = d["via"]
     st.update(corridors_placed=len(r["placed"]), corridors_left=len(r["left"]), conns=len(d["conns"]),
-              skipped_conns=skipped, core_conns=len({ln["conn"] for ln in lanes}),
+              skipped_conns=skipped, nondefault_conns=len(nd), core_conns=len({ln["conn"] for ln in lanes}),
               runtime_s=int(round(time.monotonic() - t0)))
     return lanes, st

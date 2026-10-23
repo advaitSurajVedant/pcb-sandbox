@@ -27,7 +27,7 @@ def main(argv):
     budget = float(a[2]) if len(a) > 2 else 300.0
     seed = a[3] if len(a) > 3 else "0"
     req = plan_input.required_path(src.parent.name) or plan_input.required_path("pcbench__" + src.parent.name)
-    lanes, st = core.plan(src, req)
+    lanes, st = core.plan(src, req, CORE_SHARE * budget)
     vias = st.pop("vias", [])
     mid = dst if core_only else dst.with_name("core_stage.kicad_pcb")
     write.write_lanes(src, mid, lanes, vias, st.get("via_dims"))
@@ -44,7 +44,14 @@ def main(argv):
         if r.returncode != 0 or not dst.exists():
             shutil.copyfile(mid, dst)  # never lose the core copper
             st["handoff_failed"] = (r.stderr or "")[-200:]
-    found, made = int(st.get("ribbon_conns", 0)), int(st.get("core_total", 0))
+    if not core_only and dst.exists():
+        try:
+            pro = json.loads(src.with_suffix(".kicad_pro").read_text())
+            mh = float(pro["board"]["design_settings"]["rules"]["min_through_hole_diameter"])
+            st["drills_fixed"] = write.fix_drills(dst, mh) if mh > 0 else 0
+        except Exception:
+            pass
+    found, made =int(st.get("ribbon_conns", 0)), int(st.get("core_total", 0))
     why = dict(st.get("left_reasons") or {})
     rest = found - made - sum(why.values())
     if rest > 0:

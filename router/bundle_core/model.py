@@ -92,4 +92,10 @@ def via_dims(pro_path, minima):
     except Exception:
         return None
     dia = max(dia, minima.get("min_via_diameter", 0) + 0.01)
+    try:  # a drill at exactly the minimum is rounded below it on the way through Freerouting
+        mh = float(pro["board"]["design_settings"]["rules"]["min_through_hole_diameter"])
+        if dr < mh + 0.01:
+            dr = mh + 0.01
+    except Exception:
+        pass
     return (dia, dr)

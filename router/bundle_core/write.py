@@ -31,3 +31,16 @@ def write_lanes(src, dst, lanes, vias=(), via=None):
         b.Add(v)
     b.Save(str(dst))
     return n
+
+
+def fix_drills(path, min_mm):
+    """Raise through-via drills below the board's minimum hole (the Freerouting round trip rounds 0.34 down to 0.33)."""
+    b = pcbnew.LoadBoard(str(path))
+    n = 0
+    for t in b.GetTracks():
+        if t.Type() == pcbnew.PCB_VIA_T and t.GetDrillValue() < int(round(min_mm * NM)) + 10:
+            t.SetDrill(int(round((min_mm + 0.01) * NM)))
+            n += 1
+    if n:
+        b.Save(str(path))
+    return n
