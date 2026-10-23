@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: pb.py promote refuses with 2 verified_by but 0 ok → check the handoff names it, `pb.py used <name> ok`, then promote](review_pb_promote_needs_used_ok_record.md) — screen pb 10-23
 - [PLAN: milestone metric not in scorer rows (core share) → router prints a summary line + Referee PART 0 frozen read kit](plan_milestone_metric_needs_router_summary_line_and_read_kit.md) — bcvs/yca1 10-23
 - [REVIEW: builder hit turn cap, no handoff → count the step (partial), read work files, next note = unmet done-when first + call sizing](review_turn_cap_from_tokens_and_split_up_front.md) — bcvs s2 10-23
 - [REVIEW: milestone "core does X, fallback the rest, clean >= champion" passes with an inert core → pre-rule a coverage share](review_milestone_trivially_met_by_fallback_add_coverage_share.md) — bcvs 22/617 10-23
