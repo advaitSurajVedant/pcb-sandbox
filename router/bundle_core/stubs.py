@@ -28,6 +28,14 @@ def _inside(rect, e):
     return rect[0] - 1e-3 <= e[0] <= rect[2] + 1e-3 and rect[1] - 1e-3 <= e[1] <= rect[3] + 1e-3
 
 
+def pt_rect(p, r):
+    """== seg_rect(p, p, r): distance from a point to an axis rect (0 inside)."""
+    x, y = p
+    dx = r[0] - x if x < r[0] else (x - r[2] if x > r[2] else 0.0)
+    dy = r[1] - y if y < r[1] else (y - r[3] if y > r[3] else 0.0)
+    return math.hypot(dx, dy)
+
+
 def pt_seg_lt(px, py, ax, ay, bx, by, d):
     """seg_seg(p, p, a, b) < d, with an exact bounding-box early exit (distance >= d outside the box grown by d)."""
     if ax < bx:
@@ -54,10 +62,10 @@ def _pt_ok(ck, ix, p, layer, net, exempt):
             continue
         if exempt_hit(rect, exempt):
             continue
-        if seg_rect(p, p, rect) < r:
+        if pt_rect(p, rect) < r:
             return False
     for rect, ly in ck.keep:
-        if layer in ly and seg_rect(p, p, rect) < ck.w / 2:
+        if layer in ly and pt_rect(p, rect) < ck.w / 2:
             return False
     px, py = p
     for e in ck.edges:
@@ -163,18 +171,19 @@ def _via_ok(ck, ix, p, net, via):
     r = dia / 2 + ck.c
     for i in ix.near(p):
         rect, _ly = ck.pads[i]
-        if seg_rect(p, p, rect) < r:
+        if pt_rect(p, rect) < r:
             return False
     for rect, _ly in ck.keep:
-        if seg_rect(p, p, rect) < dia / 2:
+        if pt_rect(p, rect) < dia / 2:
             return False
+    px, py = p
     for e in ck.edges:
-        if seg_seg(p, p, (e[0], e[1]), (e[2], e[3])) < g:
+        if pt_seg_lt(px, py, e[0], e[1], e[2], e[3], g):
             return False
     for ly in ("F.Cu", "B.Cu"):
         for c, e, onet in ck.kept.get(ly, ()):
             need = dia / 2 + ck.w / 2 + ck.c if onet != net else dia / 2 + ck.w / 2
-            if seg_seg(p, p, c, e) < need - 1e-6:
+            if pt_seg_lt(px, py, c[0], c[1], e[0], e[1], need - 1e-6):
                 return False
     for v, onet in getattr(ck, "vias", ()):
         if math.dist(p, v) < dia + ck.c - 1e-6 and onet != net or math.dist(p, v) < dia - 1e-6:

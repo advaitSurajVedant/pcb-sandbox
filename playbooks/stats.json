@@ -17,8 +17,8 @@
   "created": null,
   "fail": 0,
   "last_used": "2026-10-23",
-  "ok": 12,
-  "uses": 12
+  "ok": 13,
+  "uses": 13
  },
  "publish-noise-floor-and-bar": {
   "created": "2026-10-10",
@@ -38,8 +38,8 @@
   "created": "2026-10-10",
   "fail": 0,
   "last_used": "2026-10-23",
-  "ok": 66,
-  "uses": 66
+  "ok": 67,
+  "uses": 67
  },
  "review-screen-scored": {
   "created": "2026-10-16",
