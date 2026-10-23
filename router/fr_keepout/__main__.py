@@ -18,7 +18,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
+from router.fr_keepout import detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -51,6 +51,26 @@ FINISH_S = 0.0  # pcb-bcw0 (v37): `--finisher S` keeps S seconds after v34's pip
 
 
 def route(inp, out, budget_s: float, seed: int = 0) -> dict:
+    """v40's route; with --detour-pour (pcb-r0xj, v47) corridors are reserved before and zoned after it."""
+    if not detour.ENABLED:
+        return _route_all(inp, out, budget_s, seed)
+    t0 = time.monotonic()
+    work = Path(out).resolve().parent / "detour-work"
+    inp2, items = detour.make_plan(inp, work)
+    if not items:
+        print("detour_pour: nets [] added 0", file=sys.stderr, flush=True)
+        return _route_all(inp, out, budget_s - (time.monotonic() - t0), seed)
+    info = _route_all(inp2, out, budget_s - (time.monotonic() - t0) - detour.RESERVE_S, seed)
+    try:
+        info["detour"] = detour.finish(out, inp, items, work, t0 + budget_s - 3.0)
+    except Exception as e:  # optional pass: never lose the routed board to it
+        info["detour"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+    print("detour_pour: %s" % json.dumps(info["detour"]), file=sys.stderr, flush=True)
+    info["total_s"] = round(time.monotonic() - t0, 2)
+    return info
+
+
+def _route_all(inp, out, budget_s: float, seed: int = 0) -> dict:
     """v34's pipeline in budget_s - FINISH_S, then (opt-in) our own finishing step in the reserve."""
     t0 = time.monotonic()
     if pour.ENABLED:  # pcb-s3wl (v38): opt-in power pour after the stub cleanup, in its own reserve
@@ -641,6 +661,9 @@ if __name__ == "__main__":
     if "--retry-left" in a:  # pcb-n5fn (v40)
         a.remove("--retry-left")
         globals()["RETRY_LEFT"] = True
+    if "--detour-pour" in a:  # pcb-r0xj (v47)
+        a.remove("--detour-pour")
+        detour.ENABLED = True
     if "--power-pour-after" in a:  # pcb-axzf (v39)
         a.remove("--power-pour-after")
         globals()["POUR_AFTER"] = True
