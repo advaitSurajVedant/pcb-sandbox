@@ -15,7 +15,7 @@ exactly that problem; builder bead pcb-7b3r adds the line). Both in FIXES.md.
 **Why:** a self-test that swaps the constant under test cannot catch a bug in that constant's use; the first real
 call is the test. A gate check that no number depends on (ADR-0004 amendment) can be waived only by a written wrapper.
 **How to apply:** poll step: from the root `sha256sum -c runs/referee/pcb-yca1/frozen.sha256`, then stop_check.py once
-runs/eval/bundle-core@v1-e11-r1/dev-v2-rs2 exists (about 07:00 PDT); read = read_core.py + an add-on listing boards
+runs/eval/bundle-core@v1-e11-r1/dev-v2-rs2 exists (06:23: 31/56 in runs/wt/e11-bc1-screen/runs/eval/..., so ~07:30); read = read_core.py + an add-on listing boards
 whose BUNDLE_CORE_SUMMARY says req "proxy" or has no req (lead's 035804 note, no kit change). evaluated.txt line
 "bundle-core@v1 a43e6a07" only after pcb-7b3r's pending line. Kit is e11 only. Rows hold no net names.
 Under eval.run_suite the input is <run>/<board>/s0/input.kicad_pcb (builder's ids.py fixed the lookup in v1).
