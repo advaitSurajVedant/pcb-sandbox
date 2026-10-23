@@ -62,36 +62,46 @@ M2 (from 2026-10-14, the clean-boards plan): more clean boards. Every promotion 
 place-v2 under the clean rule; after each one the lead writes the clean count per size band in STATUS.md (Now).
 
 ## Method direction
-Changed on 2026-10-14 (the clean-boards plan), on 2026-10-15 (the group-routing plan) and on 2026-10-21 (the
-structure-first plan); why: docs/PCB_STRUCTURE_FIRST_PLAN.md. The lead runs each line in comms/plans/methods.md. It may
-reorder lines that haven't started, or add new ones, with one line of reasoning in the ledger. Edit this list to steer it.
+Changed on 2026-10-14, 2026-10-15, 2026-10-21 and on 2026-10-23 (the bundle-core plan); why: docs/PCB_BUNDLE_CORE_PLAN.md
+and docs/PCB_STRUCTURE_FIRST_PLAN.md. The lead runs each line in comms/plans/methods.md. It may reorder lines that
+haven't started, or add new ones, with one line of reasoning in the ledger. Edit this list to steer it.
 The idea behind all of it: route the way a designer does. Wires that travel together go as one bundle, side by side at
-the minimum gap, with their vias in one block; that leaves few, large open spaces, and a bundle can be moved as one
-piece. Boards laid out like that are easier to finish and to repair than boards whose wires each found their own path.
-1. bundle routing (the router line, fr-keepout; active, the main builder budget):
-   a. Groups: the connections that travel together (pins that start close together and end close together, a bus, a
-      connector to a chip, or straight lines that cross the same stretch side by side), from the grouping model once it
-      is scored, until then from these rules.
-   b. Corridors and order: each group is routed as one wide wire on a coarse grid that knows each passage's room; the
-      hardest first (the widest groups, the tightest passages, fine-pitch escapes), single wires last. Where corridors
-      cross, one changes layer there with all its vias in one staggered block.
-   c. Lanes: each wire follows its corridor's center line shifted by its lane, corners concentric, spacing at the
-      minimum; wires fan in from the pins in order and split up at the far end.
-   d. Making room moves bundles too: when a new wire or group needs room (rip-up, push, repair), the router first
-      tries to move a whole bundle that is in the way, keeping its lanes and order, and only then single wires. A move
-      is kept when the board ends with no more open spaces and no broken bundle; one bundle moved beats five wires
-      moved one by one.
-   e. Finishing: our own finishing step (you approved it on 2026-10-20) for the boards that are nearly done; it works
-      with the same bundle moves, then Freerouting routes what is left with the bundles fixed, a pull-tight pass closes
-      leftover gaps, the repair loop runs the scorer's own check, and teardrops come last.
-   Every net at its rule-set width and gaps. Work on the closest boards first, then by size, small to large.
-2. grouping model (the GPU budget; restarted 2026-10-21 with a protected budget): learn from the designers' routed
-   boards which connections they bundle, where their vias cluster and in what order they route; its groups feed 1a. It
-   is judged by the structure score of the boards the router makes with its groups (that needs no finished board), and
-   then by clean boards.
-3. placement (Placer and Joint search, one side line; at least 1 builder step in 4, in blocks of 2 or more): placements
-   that make bundles easy (parts that share many connections close together and lined up), scored on place-v2.
-Not now: a whole new router from scratch, new suites, scorer features beyond the rules in this file.
+the minimum gap, with their vias in one block; when something needs room, a whole bundle moves as one piece.
+Why a core of our own now: on 2026-10-21 even the designers' own groups cleaned none of the unclean boards, because
+Freerouting's search runs out of time on the large boards (about 50 connections left open). Groups only help if the
+router that places them is ours.
+1. bundle core (new, active, the main builder budget; protected: 12 builder steps, milestones below): our own router
+   for bundles, used first on the large boards, with Freerouting kept for the single wires left at the end.
+   a. Board model: a routing grid per copper layer at the rule set's pitch (fine enough for the minimum width and gap),
+      the parts' pads and keep-outs as obstacles, each net's rule-set width.
+   b. Bundles: the groups (the "share a part" rule now, the grouping model's groups when they beat it), each a ribbon
+      with its lanes in pin order. A corridor search (A* over a coarse grid of passages with their capacity in lanes)
+      finds each bundle's path; the ribbon is then drawn lane by lane at the minimum pitch, corners concentric, vias of
+      a layer change in one staggered block, fan-in and fan-out in order at the ends.
+   c. Order and moves: the hardest bundles first. When a bundle or wire has no room, the core tries moves in this
+      order: shift a blocking bundle sideways as a whole, re-route a blocking bundle along another corridor, change its
+      layer with a via block, and only then rip up single wires. A move is kept when nothing that was connected breaks
+      and the structure numbers don't get worse.
+   d. Hand-off: what is left (single wires, short stubs) goes to Freerouting with every bundle fixed; then our
+      finishing step, the repair loop with the scorer's own check, teardrops last.
+   e. Milestones (they replace the park clauses inside the protected budget):
+      M1 by step 4: the core alone routes the bundles of the small and medium boards legally (no T0 or T1, the scorer's
+      check), hands the rest to Freerouting, and at least matches the champion's clean boards there.
+      M2 by step 8: on the large boards, fewer open connections at 600 s than the champion on at least 8 of them, and
+      one more large board clean.
+      M3 by step 12: the guided search (line 2) beats the core's fixed move order on open connections or clean boards.
+      A missed milestone is reported in STATUS.md with what blocked it; the line parks only after step 12 with neither
+      M2 nor M3 met.
+2. search and value net (the GPU budget; starts at M1; protected: 8 builder steps): the core's moves (which bundle
+   next, which move, where) become a search in the AlphaZero style: a small network on the GPU proposes moves and
+   estimates how close a board is to clean; it learns from the core's own runs (self-play on the training boards,
+   never the hidden test's) and from the designers' boards. Its reward: connections made, then the structure numbers.
+   It is judged against the fixed move order of 1c on the same boards and time.
+3. router line (fr-keepout, the champion; kept for comparison and as the fallback): small fixes only, no new windows.
+4. grouping model (parked; reopens when the core is in): it pays once groups are placed by our own router.
+5. placement (Placer and Joint search, one side line; at least 1 builder step in 4 once M1 is met): placements that make
+   bundles easy, scored on place-v2.
+Not now: new suites, scorer features beyond the rules in this file.
 
 ## Plateau and pivot rules
 Simplified on 2026-10-14 (the clean-boards plan; the layout numbers came with the group-routing plan, 2026-10-15);
@@ -195,3 +205,10 @@ The structure-first plan; these need no request:
 - Before the structure score counts, one check on stored runs (no new routing): do boards with a better structure
   score end up clean more often after the finishing pass? The Referee reports it in STATUS.md either way; if the answer
   is no, the lead proposes new weights to you instead of dropping the score.
+
+## Approved by you (2026-10-23)
+The bundle-core plan; these need no request:
+- Our own routing core for bundles (Method direction 1), first for the large boards, with Freerouting kept for the
+  single wires at the end; the protected 12 builder steps and the milestones M1 to M3 in place of park clauses.
+- The search and value net on the GPU (Method direction 2), trained on the core's own runs and the designers' boards,
+  never the hidden test's; PyTorch on ROCm as installed.
