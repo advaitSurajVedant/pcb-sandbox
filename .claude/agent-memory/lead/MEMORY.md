@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: protected line parks at its last screen → post-mortem, REWRITE [human], defer owner-waiting task; bd --notes REPLACES (use --append-notes)](review_park_protected_line_rewrite_human_and_defer_waiting_task.md) — bcvs 10-23
 - [PLAN: main line parks this read, rest parked/gated → Never-idle 1-change fix on fallback, same-opens-every-run board, untested probe form](plan_never_idle_pick_deterministic_board_untested_probe_form.md) — pcb-jp64 10-23
 - [PLAN: line's last step → a gated task ("starts at M1") with no dep is ready; builder claims it on close → defer it](plan_last_step_defer_gated_ready_task.md) — pcb-31sp 10-23
 - [REVIEW: last milestone needs a line gated by a missed one → park near-certain; [human] "what after park" a step ahead](review_milestone_chain_unreachable_ask_owner_before_park.md) — bcvs M2 MISSED 10-23
