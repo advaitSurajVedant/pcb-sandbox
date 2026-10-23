@@ -56,7 +56,8 @@ elif cmd == "zone":
     z.SetLocalClearance(int(cl * 1e6))
     z.SetMinThickness(int(minw * 1e6))
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
-    z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL if len(sys.argv) > 7 and sys.argv[7] == "FULL"
+                       else pcbnew.ZONE_CONNECTION_THERMAL)
     z.SetThermalReliefGap(int(0.5e6))
     z.SetThermalReliefSpokeWidth(int(0.5e6))
     z.Outline().Append(area)

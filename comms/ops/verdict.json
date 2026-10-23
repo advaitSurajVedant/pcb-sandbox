@@ -1,1 +1,1 @@
-{"cycle": "20261023-013134-c1", "action": "continue", "retry_step": "", "reason": "builder hit 61/60 once on a too-big step of multi-step pcb-bcvs; work committed (9780e976), lead's REVIEW already split step 3 (handoff by turn 45, fix red stub test, e2e in foreground)", "human": ""}
+{"cycle": "20261023-120334-c1", "action": "continue", "retry_step": "", "reason": "builder turn_cap 69/60 with success on step 1 of 2 of pcb-r0xj (68 calls in 58 msgs, not cut; handoff and notes in place); claim kept, step-2 timing risk noted on the bead", "human": ""}

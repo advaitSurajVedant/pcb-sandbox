@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: copper-adding fix for one board → PART 1 probes starter (pre-route) AND stored routed boards r1-r3 (post-route stage); prefer post](plan_probe_both_pre_and_post_route_forms.md) — r0xj 10-23
 - [REVIEW: protected line parks at its last screen → post-mortem, REWRITE [human], defer owner-waiting task; bd --notes REPLACES (use --append-notes)](review_park_protected_line_rewrite_human_and_defer_waiting_task.md) — bcvs 10-23
 - [PLAN: main line parks this read, rest parked/gated → Never-idle 1-change fix on fallback, same-opens-every-run board, untested probe form](plan_never_idle_pick_deterministic_board_untested_probe_form.md) — pcb-jp64 10-23
 - [PLAN: line's last step → a gated task ("starts at M1") with no dep is ready; builder claims it on close → defer it](plan_last_step_defer_gated_ready_task.md) — pcb-31sp 10-23
