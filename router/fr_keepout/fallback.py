@@ -10,6 +10,7 @@ bms-c1 a refill + DRC per pair left time for 2 pairs of 57.
 """
 from __future__ import annotations
 
+import random
 import json
 import os
 import re
@@ -199,6 +200,9 @@ def _by_order(todo: list, net_order) -> list:
     return sorted(todo, key=lambda t: rank.get(t[0], len(rank)))
 
 
+SHUFFLE_SEED = None  # pcb-oz62: None = unchanged order; an int shuffles the nets of the open connections with it
+
+
 def fallback(out, input_board, deadline: float, net_order=None) -> dict:
     """Edit `out` in place. `deadline` is a time.monotonic() limit. Returns info. net_order (pcb-15lw): nets routed first."""
     t_start = time.monotonic()
@@ -228,6 +232,11 @@ def fallback(out, input_board, deadline: float, net_order=None) -> dict:
                                     "s": round(time.monotonic() - tb, 1)}
         else:
             info["bundle_order"] = {"error": "no bundles"}
+    if SHUFFLE_SEED is not None and todo and not net_order:  # pcb-oz62 (v43): a post-retry tries another net order
+        names = sorted({t[0] for t in todo})
+        random.Random(SHUFFLE_SEED).shuffle(names)
+        net_order = names
+        info["shuffle_seed"] = SHUFFLE_SEED
     todo = _by_order(todo, net_order)
     seen: set = set()
     cand = work / (out.stem + "-gridfb.kicad_pcb")

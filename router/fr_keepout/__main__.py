@@ -238,7 +238,7 @@ def _pour(info: dict, inp, out, t0: float, budget_s: float) -> dict:
 def _route_main(inp, out, budget_s: float, seed: int, t0: float) -> dict:
     if FINISH_S <= 0 or budget_s <= FINISH_S + 60:
         info = _route(inp, out, budget_s - (DANGLING_RESERVE_S if DANGLING_CLEAN else 0.0), seed)
-        return _dangling(info, inp, out, t0, budget_s) if DANGLING_CLEAN else info
+        return _post_retry(_dangling(info, inp, out, t0, budget_s), out, t0, budget_s) if DANGLING_CLEAN else info
     info = _route(inp, out, budget_s - FINISH_S, seed)
     left = budget_s - (time.monotonic() - t0) - 5.0
     try:
@@ -249,7 +249,73 @@ def _route_main(inp, out, budget_s: float, seed: int, t0: float) -> dict:
     except Exception as e:  # optional pass: never lose the routed board to it
         info["finisher"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
     info["total_s"] = round(time.monotonic() - t0, 2)
-    return _dangling(info, inp, out, t0, budget_s) if DANGLING_CLEAN else info
+    return _post_retry(_dangling(info, inp, out, t0, budget_s), out, t0, budget_s) if DANGLING_CLEAN else info
+
+
+POST_RETRIES = 0  # pcb-oz62 (v43): `--post-retries K` re-runs fallback + dangling clean-up up to K times while the board is unclean
+POST_GUARD = 1.5  # a try starts only if the time left >= POST_GUARD x the first try's seconds + POST_SLACK_S
+POST_SLACK_S = 60.0
+
+
+def _post_retry(info: dict, out, t0: float, budget_s: float) -> dict:
+    """After the dangling clean-up: while the board has an open connection or a short, restore the state saved before
+    the fallback, shuffle the net order with random.Random(try index), run fallback + dangling clean-up again, keep the
+    try with the fewest (shorts, opens, errors) (earlier try wins ties; a try with a short never beats one without)."""
+    if POST_RETRIES <= 0:
+        return info
+    log: list = []
+    info["post_retry"] = log
+    out = Path(out)
+    try:
+        from router.fr_keepout import dangling
+        work = out.resolve().parent / "fr-work"
+        pre, rules = work / "pre_fallback.kicad_pcb", work / "input.kicad_pcb"
+        if not out.exists() or not pre.exists():
+            log.append({"skipped": "no saved state"})
+            return info
+        ts = time.monotonic()
+        best = reroute._score(out, rules, work)
+        score_s = time.monotonic() - ts
+        seg = (info.get("fallback_s") or 0.0) + ((info.get("dangling") or {}).get("s") or 0.0) + score_s
+        log.append({"try": 1, "s": round(seg, 1), "score": list(best), "kept": True})
+        best_bytes = None
+        for k in range(2, POST_RETRIES + 2):
+            if best[0] == 0 and best[1] == 0:
+                break
+            left = budget_s - (time.monotonic() - t0)
+            need = POST_GUARD * seg + POST_SLACK_S
+            if left < need:
+                log.append({"try": k, "skipped": "time", "left_s": round(left, 1), "need_s": round(need, 1)})
+                break
+            if best_bytes is None:
+                best_bytes = out.read_bytes()
+            t1 = time.monotonic()
+            rec: dict = {"try": k}
+            fallback.SHUFFLE_SEED = k
+            try:
+                shutil.copyfile(pre, out)
+                fallback.fallback(out, rules, t0 + budget_s - FALLBACK_MARGIN_S)
+                dangling.clean(out, rules, rules, t0 + budget_s - 3.0, keep_connected=DANGLING_KEEP)
+                sc = reroute._score(out, rules, work)
+                rec["score"] = list(sc)
+                rec["kept"] = _better(sc, best)
+                if rec["kept"]:
+                    best, best_bytes = sc, out.read_bytes()
+            except Exception as e:  # a failed try never loses the routed board
+                rec["error"] = f"{type(e).__name__}: {str(e)[:150]}"
+                rec["kept"] = False
+            finally:
+                fallback.SHUFFLE_SEED = None
+                out.write_bytes(best_bytes)
+            rec["s"] = round(time.monotonic() - t1, 1)
+            log.append(rec)
+            print("post-retry %d: score %s, %.0f s, kept %s" % (k, rec.get("score"), rec["s"],
+                  "yes" if rec["kept"] else "no"), file=sys.stderr, flush=True)
+        info["post_retry_final"] = list(best)
+    except Exception as e:  # optional pass: never lose the routed board to it
+        log.append({"error": f"{type(e).__name__}: {str(e)[:150]}"})
+    info["total_s"] = round(time.monotonic() - t0, 2)
+    return info
 
 
 def _dangling(info: dict, inp, out, t0: float, budget_s: float) -> dict:
@@ -420,10 +486,13 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                     info["stitch"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
             if FALLBACK and budget_s - (time.monotonic() - t0) >= fallback.MIN_S + FALLBACK_MARGIN_S:
                 info["fallback_start_s"] = round(time.monotonic() - t0, 1)
+                if POST_RETRIES > 0:  # pcb-oz62 (v43): the state a post-retry restores
+                    shutil.copyfile(out, work / "pre_fallback.kicad_pcb")
                 try:
                     info["fallback"] = fallback.fallback(out, work / "input.kicad_pcb", t0 + budget_s - FALLBACK_MARGIN_S)
                 except Exception as e:  # optional pass: never lose the routed board to it
                     info["fallback"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+                info["fallback_s"] = round(time.monotonic() - t0 - info["fallback_start_s"], 1)
             if repair.ENABLED:  # v26 (pcb-4mam), default off
                 try:
                     info["repair"] = repair.repair(out, work / "input.kicad_pcb", work,
@@ -546,6 +615,10 @@ if __name__ == "__main__":
     if "--dangling-keep-connected" in a:  # pcb-7ji9 (v42)
         a.remove("--dangling-keep-connected")
         globals()["DANGLING_KEEP"] = True
+    if "--post-retries" in a:  # pcb-oz62 (v43)
+        i = a.index("--post-retries")
+        globals()["POST_RETRIES"] = int(a[i + 1])
+        del a[i:i + 2]
     if "--retry-left" in a:  # pcb-n5fn (v40)
         a.remove("--retry-left")
         globals()["RETRY_LEFT"] = True
