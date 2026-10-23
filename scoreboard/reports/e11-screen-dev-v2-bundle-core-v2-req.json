@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "tool": "runs/referee/pcb-yca1/req_list.py",
+ "candidate": "bundle-core@v2",
+ "runs": {
+  "runs/eval/bundle-core@v2-e11-r1/dev-v2-rs2": {
+   "proxy": [],
+   "no_req": [],
+   "other_req": {},
+   "list": 39,
+   "no_summary": [],
+   "bad_summary": [],
+   "boards": 39
+  }
+ }
+}

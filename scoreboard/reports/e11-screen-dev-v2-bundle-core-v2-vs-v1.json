@@ -1,0 +1,132 @@
+{
+ "ok": true,
+ "boards": 17,
+ "counts": {
+  "fewer": 3,
+  "more": 11,
+  "same": 2,
+  "error": 1
+ },
+ "rows": [
+  {
+   "board": "pcbench__74Logic_SA_ADC_SA-ADC",
+   "v1": 15,
+   "v2": 52,
+   "v40_min": 0,
+   "v2_vs_v1": "more"
+  },
+  {
+   "board": "pcbench__Aleste-520EX_aleste",
+   "v1": 1584,
+   "v2": null,
+   "v40_min": 441,
+   "v2_vs_v1": "error"
+  },
+  {
+   "board": "pcbench__AmpOne_dev-AmpOne",
+   "v1": 0,
+   "v2": 2,
+   "v40_min": 0,
+   "v2_vs_v1": "more"
+  },
+  {
+   "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "v1": 0,
+   "v2": 1,
+   "v40_min": 1,
+   "v2_vs_v1": "more"
+  },
+  {
+   "board": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "v1": 49,
+   "v2": 20,
+   "v40_min": 12,
+   "v2_vs_v1": "fewer"
+  },
+  {
+   "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+   "v1": 21,
+   "v2": 45,
+   "v40_min": 17,
+   "v2_vs_v1": "more"
+  },
+  {
+   "board": "pcbench__badge2016_Badge_init",
+   "v1": 0,
+   "v2": 0,
+   "v40_min": 0,
+   "v2_vs_v1": "same"
+  },
+  {
+   "board": "pcbench__f.60_keyboard",
+   "v1": 0,
+   "v2": 0,
+   "v40_min": 0,
+   "v2_vs_v1": "same"
+  },
+  {
+   "board": "pcbench__karabas-nano_karabas-nano-revB",
+   "v1": 123,
+   "v2": 176,
+   "v40_min": 39,
+   "v2_vs_v1": "more"
+  },
+  {
+   "board": "pcbench__kitspace_120-channel-test-board",
+   "v1": 71,
+   "v2": 68,
+   "v40_min": 69,
+   "v2_vs_v1": "fewer"
+  },
+  {
+   "board": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+   "v1": 7,
+   "v2": 16,
+   "v40_min": 4,
+   "v2_vs_v1": "more"
+  },
+  {
+   "board": "pcbench__kitspace_Control_20Board",
+   "v1": 0,
+   "v2": 7,
+   "v40_min": 0,
+   "v2_vs_v1": "more"
+  },
+  {
+   "board": "pcbench__kitspace_PSLab",
+   "v1": 70,
+   "v2": 77,
+   "v40_min": 59,
+   "v2_vs_v1": "more"
+  },
+  {
+   "board": "pcbench__kitspace_dropbot-front-panel",
+   "v1": 45,
+   "v2": 44,
+   "v40_min": 0,
+   "v2_vs_v1": "fewer"
+  },
+  {
+   "board": "pcbench__mppt-2420-hc_mppt-2420-hc",
+   "v1": 0,
+   "v2": 2,
+   "v40_min": 0,
+   "v2_vs_v1": "more"
+  },
+  {
+   "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+   "v1": 3,
+   "v2": 5,
+   "v40_min": 5,
+   "v2_vs_v1": "more"
+  },
+  {
+   "board": "pcbench__tiny-8088_Computer",
+   "v1": 0,
+   "v2": 8,
+   "v40_min": 0,
+   "v2_vs_v1": "more"
+  }
+ ],
+ "note": "informational; run 1 of each version; decides nothing"
+}

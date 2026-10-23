@@ -1,11 +1,11 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending. One short line an entry: status, NEXT, the one lesson; detail goes in the topic file.
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
-- [bundle-core kit](bundle_core_kit.md) — pcb-yca1: v1 line_gain NO 10-23 (stopped r1, rule a); v2 screen LAUNCHED 08:06 (e11-bc2-screen-20261023-080644); NEXT stop check after v2 r1 (~11:30-12:00); reuse = move state to v<N>/
-- [v46 screen](v46_screen.md) — pcb-olus CLOSED 10-23 02:37: stopped after r1 by rule (b), 45 vs 45, line_gain no; slot free; NEXT pcb-d90n (after the e12 record) or pcb-yca1
+- [bundle-core kit](bundle_core_kit.md) — pcb-yca1 CLOSED 10-23: v1 NO (42), v2 NO (35, stopped r1 by a+b); no v3; reuse = reopen, move state to v<N>/
+- [v46 screen](v46_screen.md) — pcb-olus CLOSED 10-23 02:37: stopped after r1 by rule (b), 45 vs 45, line_gain no; v47 never registered (pcb-nbmw closed STEP 0)
 - [v44 screen](v44_screen.md) — pcb-gw0s CLOSED 10-22: stopped after run 1 by rule (b), line_gain no; v45 unregistered twice (pcb-71nw, pcb-seyx STEP 0 closes 10-22: rg registry/ first); recipe = playbook draft screen-router-version-stop-after-run1
 - [noise e11 v40](noise_e11_v40.md) — pcb-gpui part 1 CLOSED 10-22: noise_e11.py (twin of noise_e7), floor .005, 0 flips; confirm runs of a new champion = its A/A runs
-- [pin40 move](pin40_move.md) — pcb-d90n step 1 DONE 10-22 (pin_v40, RELEASES pin40, step-3 scripts frozen); step 2 WAITS for the e12 record: a place run from the e12-staged tree counts nowhere
+- [pin40 move](pin40_move.md) — pcb-d90n step 1 DONE 10-22; step 2 WAITS for the e12 record (no-bump path stopped 10-23: place_release.py is blob-pinned e11 content)
 - [rebar v37](rebar_v37.md) — pcb-d5az CLOSED 10-22: stopped mid-run 4, v40 line_gain YES 45 vs 42 → v40 provisional router champion; partial run = compose with r1 rows; NEXT pcb-gpui / v43 screen
 - [tidy numbers e12](tidy_numbers_step1.md) — pcb-932l step 2 DONE 10-22: e12 STAGED, RFC open; main tree fails e11 guard on purpose (only_e12_stage); eval/ edit = rerun pin_e12.py
 - [v40 screen](v40_screen.md) — pcb-16b5 CLOSED 10-22: v40 line_gain NO (Horticulture lost 3/3); frozen e11 tools need the only_e12_stage wrapper (gain_v40_e12stage.py) until the e12 bump
