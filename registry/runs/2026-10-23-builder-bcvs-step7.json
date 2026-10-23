@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-23-builder-bcvs-step7",
+ "role": "builder",
+ "task": "pcb-bcvs",
+ "hypothesis": "Checking that every connection left to Freerouting (including the non-default-class nets) still has a way out round the core's lanes, and dropping the lanes that block it, brings back ThinkerShield and NRC2016 without losing core share",
+ "commit": "working tree (router/bundle_core/draw.py frees_room members=/exits, core.py exits=nd)",
+ "config": {"budget_s": 600, "switch": "frees_room also probes unmade non-member connections and the odd-via-class nets; their probe path is not kept, only the blocking lanes are dropped and re-made"},
+ "dataset": "dev-v2: ThinkerShield, NRC2016_usb_sio",
+ "seeds": [0],
+ "budget": {"wall_s": 3000, "gpu_h": 0},
+ "used": {"wall_s": 2400, "gpu_h": 0},
+ "outputs": ["runs/builder/bundle-core/step7b/e2e_rows.txt", "runs/builder/bundle-core/step7c/e2e_rows.txt"],
+ "informational_metrics": {"ThinkerShield": "clean again (0 open, core 7/7)", "NRC2016": "still lost: 7 open (6 with re-make off); long bus nets /D3 /D4 /D6 /RX /S3 /S4 and Net-(U1-Pad13), 25-60 mm; 5 core_time_limit conns never probed", "registered": "no"},
+ "status": "done"
+}

@@ -14,3 +14,6 @@ TV1.5) were no longer checked for an exit. One rg call, named the step-7 lever.
 
 **How to apply:** in REVIEW, label the read "lead's read (informational)" in the ledger's next cell and advise it as
 the next step's first change; PLAN decides. Related: [[review-core-registered-below-share-bar]].
+PLAN follow-up (c20261023-053426-c1, step 7): restore the wide list for the guard, keep the new behaviour for the
+narrowed set; PART 1 from stored folders also checks a deadline guard that skips the pass; size e2e calls by stored
+total_s per board (ThinkerShield 522 s with a 3 s core: Freerouting time, so one board per call).
