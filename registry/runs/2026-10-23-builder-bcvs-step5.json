@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-10-23-builder-bcvs-step5",
+ "role": "builder",
+ "task": "pcb-bcvs",
+ "hypothesis": "Handing off the lanes that box in a connection the core cannot make (frees_room) recovers the 3 boards step 4 lost without losing any other of the 10",
+ "commit": "working tree (router/bundle_core/draw.py, ids.py, __main__.py, scripts/bundle_core_*.py, tests/test_bundle_core_step5.py)",
+ "config": {"budget_s": 600, "switch": "frees_room pass in the core + s0 board-id lookup + req in the summary"},
+ "dataset": "dev-v2 10 small/medium boards of step 4",
+ "seeds": [0],
+ "budget": {"wall_s": 2400, "gpu_h": 0},
+ "used": {"wall_s": 2400, "gpu_h": 0},
+ "outputs": ["runs/builder/bundle-core/step5/table.md", "runs/builder/bundle-core/step5/opens.md", "runs/builder/bundle-core/step5/e2e_rows.txt"],
+ "informational_metrics": {"clean_as_v40": "10/10", "core_share": "160/242 = 66%", "rule": "R2"},
+ "status": "done"
+}

@@ -3,12 +3,13 @@ Every lane is checked against pads, edge, keep-outs and the lanes already kept; 
 written. Pad stubs (A* on a fine lattice, see stubs.py) make a lane a full pad-to-pad connection. A second pass
 routes each ribbon connection the lanes left by a direct pad-to-pad A* (the ribbon's members, nothing else)."""
 from router.fr_keepout import lanes as L
+import math
 import time
 from .model import side_mid
 from . import stubs, model
 
 
-def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True):
+def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_room=True):
     by_id = {c["id"]: c for c in conns}
     holder = {}
     old, old_ck = L._pad_to_pad, L.Checker
@@ -27,7 +28,7 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True):
     st["ribbon_conns"] = len(members)
     st["lane_conns"] = len({ln["conn"] for ln in lanes})
     st["direct_conns"] = 0
-    vias = []
+    vias, via_owner = [], []
     if direct:
         ck = model.Checker(d)
         ix = stubs.Index(ck)
@@ -38,8 +39,10 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True):
         todo = sorted(members - done, key=lambda c: _len(by_id[c]))
         why = {}
         ck.vias = []
+        # the direct pass gets 60% of what is left; the rest is kept for the frees_room pass
+        dl_direct = (time.monotonic() + 0.6 * (d["deadline"] - time.monotonic())) if d.get("deadline") else None
         for cid in todo:
-            if d.get("deadline") and time.monotonic() > d["deadline"]:
+            if dl_direct and time.monotonic() > dl_direct:
                 why["core_time_limit"] = why.get("core_time_limit", 0) + 1
                 continue
             c = by_id[cid]
@@ -69,12 +72,19 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True):
                     for v in vs:
                         ck.vias.append((v, c["net"]))
                         vias.append((v[0], v[1], c["net"]))
+                        via_owner.append(cid)
                     st["via_conns"] = st.get("via_conns", 0) + 1
                     ok = True
             if not ok:
                 both = [ly for ly in ("F.Cu", "B.Cu") if L._pad_on_layer(ck, a, ly) and L._pad_on_layer(ck, b, ly)]
                 r = "no_common_layer" if not both else "no_direct_path"
                 why[r] = why.get(r, 0) + 1
+        if free_room and not (d.get("deadline") and time.monotonic() > d["deadline"]):
+            todo = [c for c in conns if c["id"] not in {ln["conn"] for ln in lanes}]
+            gone = frees_room(d, ck, ix, lanes, vias, via_owner, todo)
+            if gone:
+                why["frees_room"] = len(gone)
+                st["frees_room_dropped"] = len(gone)
         st["left_reasons"] = why
         L.Checker = model.Checker
         try:
@@ -88,3 +98,63 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True):
 
 def _len(c):
     return (c["a"][0] - c["b"][0]) ** 2 + (c["a"][1] - c["b"][1]) ** 2
+
+
+def _probe(ck, ix, c, via, half=True):
+    """Path for connection c on checker ck as ([(layer, poly)], [via points]) or None (a probe: nothing is kept)."""
+    a, b = c["a"], c["b"]
+    for layer in ("F.Cu", "B.Cu"):
+        if L._pad_on_layer(ck, a, layer) and L._pad_on_layer(ck, b, layer):
+            poly = stubs.stub(ck, ix, layer, c["net"], a, b, (a, b), step=ck.w + ck.c, max_exp=12000)
+            if poly and len(poly) >= 2:
+                return [(layer, poly)], []
+    if via:
+        res = stubs.route2(ck, ix, c["net"], a, b, via)
+        if not res and half:
+            res = stubs.route2(ck, ix, c["net"], a, b, via, step=(ck.w + ck.c) / 2, max_exp=60000)
+        if res:
+            return res[0], list(res[1])
+    return None
+
+
+def frees_room(d, ck, ix, lanes, vias, via_owner, todo):
+    """Once per board: for each connection the core does not make and cannot route round the core's lanes, find its
+    path without them and drop the lanes (whole connections, vias too) that sit on that path. They go to
+    Freerouting with the reason frees_room. Returns the set of dropped connection ids; edits lanes/vias in place."""
+    free = model.Checker(d)
+    free.vias = []
+    gone = set()
+    via = d.get("via")
+    todo = sorted(todo, key=lambda c: _len(c))
+    for c in todo:
+        if d.get("deadline") and time.monotonic() > d["deadline"]:
+            break
+        if _probe(ck, ix, c, via, half=False):
+            continue
+        res = _probe(free, ix, c, via, half=False)
+        if not res:
+            continue
+        runs, vs = res
+        need = ck.w + ck.c + 1e-6
+        hit = set()
+        for ln in lanes:
+            if ln["conn"] in gone or ln["net"] == c["net"]:
+                continue
+            lw = max(ln.get("width", ck.w), ck.w)
+            for ly, pl in runs:
+                if ly != ln["layer"]:
+                    continue
+                if any(L.seg_seg(pl[i], pl[i + 1], ln["poly"][j], ln["poly"][j + 1]) < need + (lw - ck.w) / 2
+                       for i in range(len(pl) - 1) for j in range(len(ln["poly"]) - 1)):
+                    hit.add(ln["conn"])
+                    break
+        for (x, y, net), cid in zip(vias, via_owner):
+            if net != c["net"] and any(math.dist((x, y), pl[i]) < (via[0] + ck.w) / 2 + ck.c for _, pl in runs for i in range(len(pl))):
+                hit.add(cid)
+        gone |= hit
+    if gone:
+        keep = [i for i, cid in enumerate(via_owner) if cid not in gone]
+        vias[:] = [vias[i] for i in keep]
+        via_owner[:] = [via_owner[i] for i in keep]
+        lanes[:] = [ln for ln in lanes if ln["conn"] not in gone]
+    return gone

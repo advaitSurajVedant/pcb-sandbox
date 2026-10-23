@@ -1,0 +1,6 @@
+# Handoff pcb-bcvs core step 5 (builder)
+Result: bundle-core-v1 REGISTERED (router/candidates/bundle-core.json, run card registry/runs/2026-10-23-builder-bcvs-step5.json). Task pcb-bcvs stays in progress: M1 is for the Referee's screen of the 39 small/medium boards.
+Done: (0) harness id lookup (router/bundle_core/ids.py; summary has req list|proxy; test). (1)/(2) the 3 losses were not track ends: core lanes boxed pads in and Freerouting left them open (opens.md). Fix: frees_room pass in draw.py (probe each unmade connection round the lanes; if none but one without, drop the lanes on that path, hand off, reason frees_room; direct pass stops at 60% of core time). Tests green (3 files).
+Numbers (informational, 600 s): 10 of 10 boards clean as v40 (table.md). Core share 160 of 242 = 66% (step 4: 76%), below the lead's "4 in 5" reading of M1.
+Next: Referee screen; then raise share: frees_room drops many (RASPMINI 7, NRC 11, bypass 6), core_time_limit on AVR/NRC; frees_room probe is slow (ThinkerShield core 96 s). Ideas: drop only the 1-2 lanes nearest the pad, speed up probes, via blocks (step 6+).
+Notes: uv env has no pcbnew; run the core with /usr/bin/python3. Bash filter rejects for-loops and braces-with-quotes: chain with && or Write files.
