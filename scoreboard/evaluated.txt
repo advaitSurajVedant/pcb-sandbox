@@ -29,3 +29,4 @@ fr-keepout@v41 e9ff2bd not screened: via pass alone M=0 by the tidy rule (builde
 fr-keepout@v40 da9944f
 fr-keepout@v39 9c8c9a4
 fr-keepout@v44 fbb4e80
+fr-keepout@v46 27206b2 no

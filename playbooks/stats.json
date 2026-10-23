@@ -44,9 +44,9 @@
  "review-screen-scored": {
   "created": "2026-10-16",
   "fail": 0,
-  "last_used": "2026-10-16",
-  "ok": 5,
-  "uses": 5
+  "last_used": "2026-10-23",
+  "ok": 6,
+  "uses": 6
  },
  "run-hidden-test": {
   "created": "2026-10-08",
@@ -93,8 +93,8 @@
  "screen-router-version-stop-after-run1": {
   "created": "2026-10-22",
   "fail": 0,
-  "last_used": null,
-  "ok": 0,
-  "uses": 0
+  "last_used": "2026-10-23",
+  "ok": 1,
+  "uses": 1
  }
 }

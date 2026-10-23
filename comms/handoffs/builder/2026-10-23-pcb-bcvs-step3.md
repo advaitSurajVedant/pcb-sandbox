@@ -1,0 +1,6 @@
+# Handoff pcb-bcvs core step 3 (builder)
+Done: red stub test fixed (the test was wrong: an F.Cu-only wall leaves B.Cu free; now F and B walls force a via; 8 tests pass). `python -m router.bundle_core` prints `BUNDLE_CORE_SUMMARY {"found","made","handed_off"}` before the stats line. scripts/bundle_core_e2e.py + bundle_core_e2e_set.sh run end to end in the foreground and DRC v40's stored r1-r3 boards beside it.
+Call A (6 boards, informational): core made 101 of 125 ribbon connections (81%); 5 of 6 clean as v40; every left connection is `no_direct_path`. Table: runs/builder/bundle-core/step3/table.md.
+Problems: ESPLux_Board lost clean (2 open on Power-class net P3-Pad1 and 1 annular_width via 0.6/drill 1.0 that appears only after the Freerouting hand-off; core's own vias are 0.6/0.4). AVR-ZIF core took 171 s (call B skipped by the plan's rule).
+Next (step 4, task pcb-bcvs stays in progress): ESPLux (core copper on Power-class nets: width/via class, maybe leave those nets to Freerouting); cut AVR core time; call B (4 boards) and remaining small/medium boards; register bundle-core-v1 when share >= 80% and clean >= 26 + 11.
+Note: heredocs are rejected by the Bash filter; scripts need `sys.path.insert(0, ".")` under uv run.
