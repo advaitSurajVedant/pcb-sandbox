@@ -19,6 +19,7 @@ from eval import kicad_py
 from router.fr_keepout import pour
 
 ENABLED = False  # `--detour-pour`
+RETRY = False  # `--detour-retry` (pcb-w016, v48): the plan runs only as a retry after opens
 PLAN_S = 45.0
 RESERVE_S = 30.0
 HELPER = Path(__file__).with_name("detour_pcbnew.py")

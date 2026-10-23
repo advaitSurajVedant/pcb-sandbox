@@ -1,0 +1,19 @@
+{
+ "run_id": "2026-10-23-builder-w016-v48",
+ "role": "builder",
+ "task": "pcb-w016",
+ "hypothesis": "Running the detour pour only as a retry after v40's route ends with opens makes pwm-2420-lus clean and leaves v40-clean boards unchanged",
+ "commit": "working tree (router/fr_keepout/__main__.py _route_detour_retry, detour.RETRY, tests/test_detour_retry.py, scripts/v48_fast.py)",
+ "config": {"switch": "--detour-retry", "base": "v40 argv", "budget_s": 600},
+ "dataset": "dev-v2-rs2: pwm-2420-lus, mppt-2420-hc, badge2016, kitspace_flypi (one route each, parallel)",
+ "seeds": [0],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 470, "gpu_h": 0},
+ "outputs": ["runs/builder/fr-keepout-v48/table.md"],
+ "informational_metrics": {
+  "pwm_opens": "5 -> 4 (retry kept), not clean",
+  "controls": "mppt, badge2016, flypi: 'detour_retry: skipped clean'",
+  "rule": "pre-rule failed: pwm-2420-lus not clean; nothing registered"
+ },
+ "status": "done"
+}
