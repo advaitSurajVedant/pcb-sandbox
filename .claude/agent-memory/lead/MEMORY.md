@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: k-of-N stored-board pre-rule → count only runs of the lever's base version (older base = unreachable bar)](plan_prerule_counts_only_runs_of_the_lever_base.md) — evgl 10-22; retry_final = [shorts, opens, errors]
 - [PLAN: "no lever"/"spread" on unclean boards → router's own end opens vs scorer's unconnected_legal + deleted_copper; a gap = lever](plan_router_vs_scorer_open_gap_is_a_lever.md) — Hort evgl 10-22
 - [PLAN: a screen of a new version is NOT measuring → say so in the bead; STEP 0 close + --stop rule](plan_screen_of_new_version_not_measuring.md) — gw0s/u9ks 10-22
 - [REVIEW: a Referee noise file (new scoreboard tool + report) = measuring/scorer work in the cap, even if PLAN said not](review_noise_file_counts_as_measuring.md) — gpui 10-22; CANNOT READ replay → full-run foreground loop
