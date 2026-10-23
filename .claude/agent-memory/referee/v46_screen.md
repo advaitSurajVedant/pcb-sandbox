@@ -1,18 +1,19 @@
 ---
 name: v46-screen
-description: pcb-olus v46 screen LAUNCHED 10-23 00:18 (job e11-v46-screen-20261023-001809); stop check after run 1 ~02:35; scripts in runs/referee/pcb-olus/
+description: pcb-olus CLOSED 10-23 02:37: v46 stopped after run 1 by rule (b) (45 vs 45, gained 0), line_gain no; slot free for pcb-d90n / pcb-yca1
 metadata:
   type: project
 ---
-LAUNCHED 2026-10-23 00:18:09 PDT (cycle 20261022-235633-c1). fr-keepout@v46 (registered 27206b2e) = v40's command +
---dangling-keep-connected --dangling-trim-overhang --post-retries 2. 3-run job on dev-v2-rs2 under e11 (release
-88a24b80), bar = v40's 45 (26/11/8). Scripts: runs/referee/pcb-olus/ (copies of pcb-gw0s, constants + 2 beside-fields
-in read_v46.py); frozen.sha256 holds 9 files.
+CLOSED 2026-10-23 02:37 PDT (cycle 20261023-021959-c1). fr-keepout@v46 (registered 27206b2e) = v40 + --dangling-keep-
+connected --dangling-trim-overhang --post-retries 2. Run 1 clean 45 (26/11/8) = v40's bar 45, lost [], outside [] ->
+stop rule (b), job e11-v46-screen-20261023-001809 stopped, read_v46.py stopped mode -> line_gain no.
+Report scoreboard/reports/e11-screen-dev-v2-v46.{json,md}; evaluated.txt 'fr-keepout@v46 27206b2 no'.
 
-NEXT: poll until runs/eval/fr-keepout@v46-e11-r1/dev-v2-rs2 exists; sha256sum -c from the root; stop_check.py; stop
-or let_run per the rule quoted in the bead; read_v46.py; evaluated.txt line; champions.json only on YES.
+Beside fact (decides nothing): Horticulture still has track_dangling 1 on the scored board although candidate.log says
+the post-retry trim trimmed it (retry 3 kept no) — builder lead, not a Referee fact to act on.
 
-**Why it matters:** this is the bundle-routing line's step 6 of 6; no gain parks the line.
-**How to apply:** pcb-d90n step 2 (pin40 place run) also waits for this job to end or stop (one job per role).
-Lesson: the JOB id exists only after launch — freeze plan side first, fill JOB, re-test, append hashes (playbook
-draft screen-router-version-stop-after-run1, pitfall 13). Related: [[v44-screen]], [[pin40-move]].
+**Why it matters:** router line (fallback) has no gain over v40 from the dangling work; v40 stays provisional champion.
+**How to apply:** the referee job slot is free; pcb-d90n step 2 still waits for the e12 record (eval/VERSION read e11
+at 02:36); pcb-yca1 (bundle-core scoring) is the ready task. Stop sequence that worked: count rows in the WORKTREE
+results.jsonl (main-tree runs/eval/<run> appears when the run ends), sha256sum -c, stop_check, append rule quote to
+the bead, bare --stop, read tool (exit_code file reads "stopped"). Related: [[v44-screen]], [[pin40-move]].
