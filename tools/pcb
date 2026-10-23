@@ -48,7 +48,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="7.17"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="7.18"    # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -3465,7 +3465,8 @@ cmd_github() {   # pcb github [setup <owner/repo> | push | off | on]
 PLANS=("2026-10-14|clean_plan.md|clean-boards|the clean-boards plan|docs/PCB_CLEAN_BOARDS_PLAN.md"
        "2026-10-15|group_plan.md|group-routing|the group-routing plan|docs/PCB_GROUP_ROUTING_PLAN.md"
        "2026-10-16|promotion_plan.md|provisional-champion|the provisional-champion plan|docs/PCB_PROVISIONAL_CHAMPION.md"
-       "2026-10-21|structure_plan.md|structure-first|the structure-first plan|docs/PCB_STRUCTURE_FIRST_PLAN.md")
+       "2026-10-21|structure_plan.md|structure-first|the structure-first plan|docs/PCB_STRUCTURE_FIRST_PLAN.md"
+       "2026-10-23|core_plan.md|bundle-core|the bundle-core plan|docs/PCB_BUNDLE_CORE_PLAN.md")
 plan_field() { local -a f; IFS='|' read -r -a f <<< "$1"; printf '%s' "${f[$2]}"; }
 plan_done() { [[ -f "$STATE/approach-$1.done" ]]; }
 approach_done() { local p; for p in "${PLANS[@]}"; do plan_done "$(plan_field "$p" 0)" || return 1; done; return 0; }
@@ -9555,7 +9556,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "7.17"
+REV = "7.18"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -22248,6 +22249,90 @@ Goal: program.md's Method direction 1d and 1e (approved 2026-10-21; your yes to 
 @@@ task: builder 1 [learn] Grouping model, restarted with a protected budget: groups, via clusters, order
 Goal: program.md's Method direction 2 (restarted 2026-10-21, 8 protected builder steps, the GPU). Steps 1 and 2: the data, from the designers' routed boards (runs/fixtures/, more from ~/pcb-data/fetch-more.sh; never the hidden test's): which connections they bundle, where their vias cluster, the order inside each bundle. Then a small model on the GPU (PyTorch on ROCm) that predicts groups and order from a board's parts and nets; feed its groups to the router's planner and judge them by the structure score of the boards produced (no finished board needed), then by clean boards. Post-mortem in the ledger before any park. Budget: 8 builder steps (protected).
 #==> END structure_plan.md
+#==> BEGIN core_plan.md
+@@@ program: Method direction
+## Method direction
+Changed on 2026-10-14, 2026-10-15, 2026-10-21 and on 2026-10-23 (the bundle-core plan); why: docs/PCB_BUNDLE_CORE_PLAN.md
+and docs/PCB_STRUCTURE_FIRST_PLAN.md. The lead runs each line in comms/plans/methods.md. It may reorder lines that
+haven't started, or add new ones, with one line of reasoning in the ledger. Edit this list to steer it.
+The idea behind all of it: route the way a designer does. Wires that travel together go as one bundle, side by side at
+the minimum gap, with their vias in one block; when something needs room, a whole bundle moves as one piece.
+Why a core of our own now: on 2026-10-21 even the designers' own groups cleaned none of the unclean boards, because
+Freerouting's search runs out of time on the large boards (about 50 connections left open). Groups only help if the
+router that places them is ours.
+1. bundle core (new, active, the main builder budget; protected: 12 builder steps, milestones below): our own router
+   for bundles, used first on the large boards, with Freerouting kept for the single wires left at the end.
+   a. Board model: a routing grid per copper layer at the rule set's pitch (fine enough for the minimum width and gap),
+      the parts' pads and keep-outs as obstacles, each net's rule-set width.
+   b. Bundles: the groups (the "share a part" rule now, the grouping model's groups when they beat it), each a ribbon
+      with its lanes in pin order. A corridor search (A* over a coarse grid of passages with their capacity in lanes)
+      finds each bundle's path; the ribbon is then drawn lane by lane at the minimum pitch, corners concentric, vias of
+      a layer change in one staggered block, fan-in and fan-out in order at the ends.
+   c. Order and moves: the hardest bundles first. When a bundle or wire has no room, the core tries moves in this
+      order: shift a blocking bundle sideways as a whole, re-route a blocking bundle along another corridor, change its
+      layer with a via block, and only then rip up single wires. A move is kept when nothing that was connected breaks
+      and the structure numbers don't get worse.
+   d. Hand-off: what is left (single wires, short stubs) goes to Freerouting with every bundle fixed; then our
+      finishing step, the repair loop with the scorer's own check, teardrops last.
+   e. Milestones (they replace the park clauses inside the protected budget):
+      M1 by step 4: the core alone routes the bundles of the small and medium boards legally (no T0 or T1, the scorer's
+      check), hands the rest to Freerouting, and at least matches the champion's clean boards there.
+      M2 by step 8: on the large boards, fewer open connections at 600 s than the champion on at least 8 of them, and
+      one more large board clean.
+      M3 by step 12: the guided search (line 2) beats the core's fixed move order on open connections or clean boards.
+      A missed milestone is reported in STATUS.md with what blocked it; the line parks only after step 12 with neither
+      M2 nor M3 met.
+2. search and value net (the GPU budget; starts at M1; protected: 8 builder steps): the core's moves (which bundle
+   next, which move, where) become a search in the AlphaZero style: a small network on the GPU proposes moves and
+   estimates how close a board is to clean; it learns from the core's own runs (self-play on the training boards,
+   never the hidden test's) and from the designers' boards. Its reward: connections made, then the structure numbers.
+   It is judged against the fixed move order of 1c on the same boards and time.
+3. router line (fr-keepout, the champion; kept for comparison and as the fallback): small fixes only, no new windows.
+4. grouping model (parked; reopens when the core is in): it pays once groups are placed by our own router.
+5. placement (Placer and Joint search, one side line; at least 1 builder step in 4 once M1 is met): placements that make
+   bundles easy, scored on place-v2.
+Not now: new suites, scorer features beyond the rules in this file.
+@@@ program: Approved by you (2026-10-23)
+## Approved by you (2026-10-23)
+The bundle-core plan; these need no request:
+- Our own routing core for bundles (Method direction 1), first for the large boards, with Freerouting kept for the
+  single wires at the end; the protected 12 builder steps and the milestones M1 to M3 in place of park clauses.
+- The search and value net on the GPU (Method direction 2), trained on the core's own runs and the designers' boards,
+  never the hidden test's; PyTorch on ROCm as installed.
+@@@ doc: docs/PCB_BUNDLE_CORE_PLAN.md
+# Bundle core (approved 2026-10-23)
+
+## Why
+The grouping model was trained and tried on 2026-10-21: 91 designers' boards labelled, 449 bundles, a PyTorch model
+that predicts them about as well as the rule "nets that share a part". The decisive test: with the designers' own
+groups, none of the unclean boards came out clean. The open connections come from Freerouting, which runs out of time
+on the large boards with about 50 left. Better groups only pay once the router that places them is ours.
+
+## The core, step by step
+1. Grid per copper layer at the rule set's pitch; pads and keep-outs as obstacles.
+2. Groups as ribbons, lanes in pin order.
+3. Corridor search for each ribbon (A* over passages with their room in lanes), hardest first.
+4. Draw each ribbon lane by lane at the minimum pitch; vias of a layer change in one block.
+5. No room: shift a blocking bundle, re-route it, change its layer; single wires last.
+6. Freerouting for what is left, bundles fixed; then the finishing step, the repair loop, teardrops.
+
+## The net
+Once the core works (M1), its move choices become a search guided by a small network: it proposes moves and estimates
+how close the board is to clean, learning from the core's own runs. It counts when it beats the fixed move order.
+
+## Milestones
+M1 by builder step 4 (small and medium boards, legal, at least the champion's clean boards); M2 by step 8 (fewer open
+connections than the champion on at least 8 large boards, one more large board clean); M3 by step 12 (the guided search
+beats the fixed order). The line parks only after step 12 with neither M2 nor M3.
+@@@ message
+Fifth update, approved by me on 2026-10-23: the bundle-core plan (program.md: Method direction and "Approved by you (2026-10-23)"; docs/PCB_BUNDLE_CORE_PLAN.md). The grouping model's test showed that even the designers' own groups clean no unclean board, because Freerouting runs out of time on the large boards. So build our own routing core for bundles: ribbons with lanes, corridor search, via blocks, moves that shift or re-route whole bundles before single wires, Freerouting only for the single wires left. 12 protected builder steps with milestones M1 to M3 instead of park clauses. Once M1 is met, start the search and value net on the GPU, trained on the core's own runs. The router line stays the champion and fallback, small fixes only. Start the tasks labelled bundle-core.
+@@@ task: builder 0 [core] Bundle core M1: grid, ribbons, corridor search, via blocks, bundle moves (approved 2026-10-23)
+Goal: program.md's Method direction 1 (docs/PCB_BUNDLE_CORE_PLAN.md). In router/bundle_core/ (new): the routing grid per copper layer at the rule set's pitch; groups as ribbons (the "share a part" rule); corridor search over passages with their room in lanes; ribbons drawn lane by lane at the minimum pitch with concentric corners and via blocks; the move order of 1c; the hand-off to Freerouting with bundles fixed, then the existing finishing step. Write the routed board so the scorer reads it like the router line's. Tests in tests/. M1 by builder step 4: on the small and medium boards of dev-v2 (your own runs, informational), legal output and at least the champion's clean boards; then register it as bundle-core-v1 (skill: submit-candidate). Budget: 12 builder steps (protected; milestones instead of park clauses).
+@@@ task: builder 1 [learn] Search and value net for the bundle core (starts at M1)
+Goal: program.md's Method direction 2. Once bundle-core-v1 meets M1: make the core's move choices (which bundle next, which move, where) a search, with a small network on the GPU (PyTorch on ROCm) that proposes moves and estimates how close the board is to clean. Train it on the core's own runs on the training boards (never the hidden test's) and on the designers' boards; reward: connections made, then the structure numbers. Judge it against the core's fixed move order on the same boards and time limit. Budget: 8 builder steps (protected).
+@@@ task: referee 1 [measure] Score bundle-core versions on dev-v2 like router versions; open connections at 600 s on the large boards
+Goal: program.md's Method direction 1e. Score each registered bundle-core version as the router line's are (screen, then 3 runs to confirm), and add one table per version: open connections at 600 s on each large board beside the champion's, for M2. Budget: within the measuring cap.
+#==> END core_plan.md
 #==> BEGIN call_count.py
 #!/usr/bin/env python3
 """PostToolUse hook, installed by pcb 7.16 for the request comms/rfc/2026-10-14-tool-call-counter-hook.md (approved by
