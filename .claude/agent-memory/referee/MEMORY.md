@@ -1,6 +1,7 @@
 # referee memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending. One short line an entry: status, NEXT, the one lesson; detail goes in the topic file.
 - [index detail 2026-10-13](index_detail_2026-10-13.md) — the long index lines as they stood before the compaction of 10-13 (counts, recipes, status notes); read when a topic file lacks a detail
+- [v44 screen](v44_screen.md) — pcb-gw0s LAUNCHED 10-22 19:59 (job e11-v44-screen-20261022-195944); stop_check.py + read_v44.py frozen; NEXT poll after run 1 (~22:15)
 - [noise e11 v40](noise_e11_v40.md) — pcb-gpui part 1 CLOSED 10-22: noise_e11.py (twin of noise_e7), floor .005, 0 flips; confirm runs of a new champion = its A/A runs
 - [pin40 move](pin40_move.md) — pcb-d90n step 1 DONE 10-22 (pin_v40, RELEASES pin40, step-3 scripts frozen); step 2 WAITS for the e12 record: a place run from the e12-staged tree counts nowhere
 - [rebar v37](rebar_v37.md) — pcb-d5az CLOSED 10-22: stopped mid-run 4, v40 line_gain YES 45 vs 42 → v40 provisional router champion; partial run = compose with r1 rows; NEXT pcb-gpui / v43 screen
