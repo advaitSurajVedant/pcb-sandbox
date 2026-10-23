@@ -22,3 +22,9 @@ pad, keep-out and edge per segment (only the point checks had a pad index), so t
 rg the mutations of the indexed list first (kept: keep_lane + one reset). Same-results = run the before-pass at HEAD
 before any edit, not a file swap. Drop optional items; move cheap checks after the gate.
 
+Confirmed (REVIEW c20261023-071413-c1): the kept-wire hash moved made 140 -> 233 on the 4 large boards where two
+constant factors moved 0. The builder ran the gate but skipped the before-pass and the test ("exact by
+construction"): count the step, and make the check step N+1's FIRST item. Cheapest same-results check: HEAD vs an
+earlier step's stored "after" outputs on boards that finish before the deadline (step8/same_after), when every
+change since claims to be exact; no old-commit before-pass needed.
+
