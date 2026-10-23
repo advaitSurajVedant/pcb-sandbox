@@ -1,0 +1,28 @@
+# Older lead memory entries (moved 2026-10-23 b)
+
+- [REVIEW: builder job self-score "0 clean" with 0 opens/errors → check detail.integrity (missing routed .kicad_dru)](review_builder_job_self_score_missing_rule_file.md) — ldt0 s6+s8 10-21; quote the copy line in the bead
+- [REVIEW: a print-only builder check gates the next step → rerun it with /usr/bin/python3 (pcbnew); gpu-run = main repo](review_print_only_check_rerun_with_system_python.md) — ldt0 s5 10-21
+- [PLAN: exploring block before a window step → close the done active task, exploring in_progress, window task open, no dep](plan_exploring_block_inprogress_window_open_no_dep.md) — ldt0/b68j 10-21
+- [REVIEW: plateau + new version → bar run's rows give best case + cluster (0 errs, 1-2 opens, untargeted); tail pending.txt](review_plateau_cluster_from_rows_and_pending_gap.md) — v37 10-21
+- [PLAN: owner question open at a line's last protected step → no-answer lever from the bar rows (0 opens + counted errors)](plan_unanswered_owner_question_pick_no_answer_lever.md) — Horticulture 10-21
+- [REVIEW: a builder RFC without "status: open" header is uncounted → add header + lead "In short" + [human] line](review_builder_rfc_needs_status_header.md) — pour zone 10-21
+- [REVIEW: builder did a 2-step block in 1 step (or closed "no lever" at step 1) → count 1, check the clause itself, step stays on line](review_compressed_block_keeps_next_step_on_line.md) — ldt0, w82s 10-21
+- [Job progress = wc -l of results.jsonl in the job's worktree runs/wt/<plan name>/runs/eval/...](plan_job_progress_in_worktree_results_jsonl.md) — out.log empty
+- [REVIEW: "errors are the designer's own" → Referee row .tiers.T3_drc_errors vs T3_all; opens = detail.unconnected_legal](review_designer_own_errors_from_referee_tiers.md) — bcw0 s3; report "opens" col ≠ it (mppt 9 vs 1); switch gate on raw DRC count skips clean boards (tidy s5)
+- [PLAN: opens-fixing step → PART A = target's errors beyond designer's own? + prior task's close reason](plan_opens_target_check_errors_beyond_designer.md) — pwm 47 errs; 15lw "no time"
+- [REVIEW: measuring share = recount last 20 builder/Referee commits; idle waits don't count](review_recount_measuring_share_from_commits.md) — "5+1" was 3; idle/lost steps DO fill the 20; above cap → defer the in_progress Referee measure; "N more steps" incl. this cycle's builder → Referee step can be the measure
+- [PLAN: new plan re-lists parked lines → git diff program.md per line; same text = park stands](plan_new_plan_diff_program_lines_before_reopening.md) — placement 10-21; notes via python bd call
+- [PLAN: deferred job ENDED + mechanical park clause → read it at PLAN (out.log + rg switch line), park, next line steps](plan_job_ended_read_park_clause_at_plan.md) — fr-time600 step 8; fr-v250 (banner rg; last line → WAITING); tidy s8: lever acted → builder reads, fix next task's WHEN
+- [REVIEW: new router/ code (or env-var lever) can't reach a gpu-run job that step → code step, THEN launch step](review_env_only_lever_needs_router_option_before_job.md) — fr-v250; ldt0 s8 lost a step; rg the switch's input
+- [PLAN: plateau cluster: "time-bound" must drop with the bigger budget; "room" → DSN vs class clearance first](plan_plateau_cluster_check_budget_delta_and_dsn_clearance.md) — fr-time600: neither
+- [REVIEW: job done but a measure goes first → open + bd dep on it, not in_progress; fix-vs-split = smallest fix + hard split](review_block_deferred_task_on_next_measure_with_dep.md) — n67j/rrra; freed or supervisor-reopened → set in_progress (claim skips open+owner; 7rus 10-22)
+- [REVIEW: staged release rewrites rule files → overlay them in the builder's fast loop before its launch](review_fast_loop_use_staged_release_inputs.md) — e10 wide: 8 of 18
+- [PLAN: owner approves 2 suite changes at once → 1 release, 1 re-score, split rule in the bead](plan_two_owner_suite_changes_one_release.md) — e10 = 600 s + widths
+- [REVIEW: PLAN's pause condition met (last side task closed, nothing ready) → write WAITING FOR OWNER now](review_write_waiting_for_owner_when_condition_met.md) — saves an empty cycle
+- [REVIEW: a pass acted on 0 items + its "works" test red → run it read-only on designer boards before parking](review_lever_zero_check_designer_layout_before_park.md) — pin-rows 5 of 21
+- [PLAN: a park clause counts boards where the lever's nets hold MOST opens, vs the gain bar](plan_park_clause_count_boards_where_lever_holds_most_opens.md) — pin-rows 5 vs 3
+- [PLAN: a bead reading stored runs names runs/eval/<run id> (cmd.txt's 1st arg), not job ids](plan_name_eval_run_folders_not_job_ids.md) — 3i4h's paths were wrong
+- [REVIEW: smoke misses a lever gate → check a suspected format cause byte-exact before speccing](review_lever_gate_failed_read_work_files_for_cause.md) — my rg 179 was 15; parked
+- [REVIEW: a builder smoke killed at session end — its partial logs still show if the lever reached the main pass](review_killed_smoke_partial_logs_lever_check.md) — fr-regions 613
+- [PLAN: human asks a scoring-only feature (wide traces) → data task + below-class check, then 1 [human] question](plan_human_asks_scoring_feature_data_first.md) — pin-rows 10-20
+- [PLAN: human says "reopen with a new approach" → NEW line, step 1 = stored-log lever check + park clause](plan_human_reopen_new_approach_as_new_line.md) — fr-regions 10-17
