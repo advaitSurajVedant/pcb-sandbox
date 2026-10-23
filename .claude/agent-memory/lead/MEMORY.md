@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: builder hit turn cap, no handoff → count the step (partial), read work files, next note = unmet done-when first + call sizing](review_turn_cap_from_tokens_and_split_up_front.md) — bcvs s2 10-23
 - [REVIEW: milestone "core does X, fallback the rest, clean >= champion" passes with an inert core → pre-rule a coverage share](review_milestone_trivially_met_by_fallback_add_coverage_share.md) — bcvs 22/617 10-23
 - [PLAN: owner's new plan with its own beads → retitle, step plan to M1 in notes, STEP 0 guards, old line FALLBACK](plan_owner_new_plan_with_own_beads.md) — bundle-core 10-23
 - [REVIEW: pin move queued to vN while v(N+k) screens → note on the pin task: YES re-points the pin (one measuring run)](review_pending_pin_move_repoint_on_screen_yes.md) — d90n/olus 10-23
@@ -10,7 +11,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [PLAN: a screen of a new version is NOT measuring → say so in the bead; STEP 0 close + --stop rule](plan_screen_of_new_version_not_measuring.md) — gw0s/u9ks 10-22
 - [REVIEW: a Referee noise file (new scoreboard tool + report) = measuring/scorer work in the cap, even if PLAN said not](review_noise_file_counts_as_measuring.md) — gpui 10-22; CANNOT READ replay → full-run foreground loop
 - [PLAN: stored-FR rerun spec → budget minus stored FR wall (time-gated retry acts as scored); base cmd from reg commit; specs via Write + --body-file](plan_stored_fr_rerun_budget_minus_fr_time.md) — fhis 10-22
-- [PLAN: pin move → old champion's command from git show <reg commit>:router/candidates/*.json; 3 measuring steps, read scripts in step 1](plan_pin_move_spec_from_registration_commit.md) — d90n 10-22
+- [PLAN: pin move → old champion's command from git show <reg commit>:router/candidates/*.json; 3 measuring steps, read scripts in step 1](plan_pin_move_spec_from_registration_commit.md) — d90n 10-22; same for a new core's hand-off base (bcvs: file held v46, v40 = da9944fc)
 - [REVIEW: late-confirmed gain on a parked line → steps since its build ≥6 = ACTIVE at PLATEAU, cluster window + park clause](review_late_gain_on_parked_line_active_at_plateau.md) — v40 10-22
 - [PLAN: fast loop read → first compare rows' total_s to the suite's runtime_s; 2x+ = VOID by contention, re-rule as stored-state check](plan_fast_loop_read_runtime_vs_suite_first.md) — v43-fast 11 procs 10-22
 - [REVIEW: stop rule "more bar runs only shrink the bar" is wrong (gained board can turn flipper) → stop early only if gained board impossible for bar version](review_stop_rule_gained_board_can_turn_flipper.md) — d5az r4 10-22

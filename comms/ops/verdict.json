@@ -1,1 +1,1 @@
-{"cycle": "20261022-183021-c1", "action": "continue", "retry_step": "", "reason": "no_progress = planned poll steps on long jobs; builder job v43-fast now finished (exit 0) and referee has a written stop+read step for rebar-v37, so next cycle has work; no stale claims", "human": ""}
+{"cycle": "20261023-013134-c1", "action": "continue", "retry_step": "", "reason": "builder hit 61/60 once on a too-big step of multi-step pcb-bcvs; work committed (9780e976), lead's REVIEW already split step 3 (handoff by turn 45, fix red stub test, e2e in foreground)", "human": ""}

@@ -28,7 +28,7 @@ def main(ids):
         wd = OUT / bid
         wd.mkdir(parents=True, exist_ok=True)
         dst = wd / "core.kicad_pcb"
-        r = subprocess.run([sys.executable, "-m", "router.bundle_core", str(src), str(dst), "300", "0"],
+        r = subprocess.run([sys.executable, "-m", "router.bundle_core", str(src), str(dst), "300", "0", "--core-only"],
                            capture_output=True, text=True, cwd=ROOT)
         try:
             st = json.loads(r.stdout.strip().splitlines()[-1])
@@ -45,9 +45,11 @@ def main(ids):
             by[v["type"]] = by.get(v["type"], 0) + 1
         st.update(board=bid, new_drc=len(new), new_drc_types=by, drc_ok=out is not None)
         (wd / "stats.json").write_text(json.dumps(st))
-        print("| %s | %s | %s | %s | %s | %s | %s | %s |" % (
-            bid.replace("pcbench__", "")[:34], st.get("conns"), st.get("ribbons_found"), st.get("corridors_placed"),
-            st.get("drawn"), st.get("core_conns"), by or 0, st.get("runtime_s")))
+        print("| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+            bid.replace("pcbench__", "")[:34], st.get("conns"), st.get("ribbon_conns"), st.get("lane_conns"),
+            st.get("direct_conns"), st.get("core_total"),
+            {k: v for k, v in (st.get("left_reasons") or {}).items()}, st.get("dropped_stub"), by or 0,
+            st.get("runtime_s")))
 
 
 if __name__ == "__main__":

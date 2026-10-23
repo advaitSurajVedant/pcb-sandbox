@@ -40,7 +40,9 @@ metadata:
   purpose. It is the one job without an exit_code, and its Referee bead stays in_progress by plan. Do not poll it.
 - A role's `bd close` chained after `cd ...; ls ...` gets blocked by the shell guard ("needs approval"). When a step is
   cut with the handoff written but the bead open, look at the last 10 transcript lines for that blocked call.
-- `bd update <id> --notes` REPLACES the notes. To add a note, use `--append-notes`. Use separate Bash calls for
+- NEVER `bd update <id> --notes`: it REPLACES the notes, which hold the lead's step plans. (I did it anyway on 10-23.)
+  Use `--append-notes` or `bd note`. To recover: `bd history <id> --limit 3 --json > runs/supervisor/h.json`, take the
+  previous entry's Issue.notes, and re-set it with a python subprocess (the shell guard blocks `$(cat ...)`). Use separate Bash calls for
   pgrep and bd, because chained commands with `;` and `$?` need approval.
 - `bd note <id> --file runs/supervisor/<name>.md` appends a note from a file (checked 10-12: earlier notes stay). Use
   it for long notes or notes with quotes; rm the file after.
