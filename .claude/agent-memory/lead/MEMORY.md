@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: "fewer opens than champion on N boards" milestone → only champion-unclean boards count; bound it from a peek](review_fewer_opens_milestone_counts_only_champion_unclean.md) — M2 9 of 17, max 4 < 8, 10-23
+- [PLAN: screen half done, step must be picked → peek its rows + summary lines, sum left-reasons, spec the dominant cluster](plan_peek_partial_screen_left_reasons_pick_cluster.md) — bcvs s8 time limit 2161/2480 10-23
 - [REVIEW: share up but boards lost at a later stage → git show diff for a narrowed todo/member list first](review_scope_narrowing_loses_handoff_boards.md) — bcvs s6 10-23
 - [PLAN: core hand-off pass traded share for clean → rip-up+re-route in core, --core-only gate, register made>prev, next screen in read step](plan_core_share_rip_up_reroute_and_queue_next_screen.md) — bcvs s6 10-23
 - [REVIEW: core registered on "none lost" but share < pre-ruled M1 share → count, sum table, expect M1 miss; next = narrower fix](review_core_registered_below_share_bar.md) — bcvs s5 66% 10-23
