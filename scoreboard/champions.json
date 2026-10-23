@@ -342,62 +342,87 @@
       "suite_manifest": "eval/suites/rs/dev-v2-rs2/dev-v2-rs2.json",
       "suite_sha256": "3f510397bb0fdfad6ccff76b0343a34234e64db450819857a880852617960a2b",
       "suite_role": "dev",
-      "champion": "fr-keepout@v37",
+      "champion": "fr-keepout@v40",
       "status": "provisional",
       "provisional": true,
       "since": "2026-10-22",
-      "champion_spec": "router/candidates/fr-keepout.json at cf3c429b (spec version 37), command uv run python -m router.fr_keepout {input} {output} {budget_s} {seed} --grid-net-width --reroute-net-width --mask-clearance --grid-rules --fr-ripup --grid-legal --dangling-clean",
-      "champion_router_commit": "cf3c429b",
-      "champion_evaluator": "e10",
-      "champion_release_commit": "6be720d5c9bb09d1da2dfe4ab28040f06ed3cb23",
-      "champion_command": "tools/gpu-run jobs e10-v37-r1-20261021-183151, e10-v37-r2-20261021-205251, e10-v37-r3-20261021-224846: uv run python eval/jobs/aa_runs.py runs/referee/pcb-9f4t/plan.json; uv run python eval/jobs/aa_runs.py runs/referee/pcb-9f4t/plan_r2.json; uv run python eval/jobs/aa_runs.py runs/referee/pcb-9f4t/plan_r3.json",
-      "champion_results": "scoreboard/reports/e10-confirm-dev-v2-v37.json",
-      "champion_results_sha256": "c25809305fcbf551cf85c0b3e4b75f2b68cd21bd0415c8ea464994397f2c4e98",
+      "champion_spec": "router/candidates/fr-keepout.json at da9944fc (spec version 40), command uv run python -m router.fr_keepout {input} {output} {budget_s} {seed} --grid-net-width --reroute-net-width --mask-clearance --grid-rules --fr-ripup --grid-legal --dangling-clean --power-pour-after --retry-left",
+      "champion_router_commit": "da9944fc",
+      "champion_evaluator": "e11",
+      "champion_release_commit": "88a24b80f97a35d988458a1a0e60b5c905590e56",
+      "champion_command": "tools/gpu-run jobs e11-v40-r1-20261022-075056, e11-v40-r23-20261022-101621: uv run python eval/jobs/aa_runs.py runs/referee/pcb-16b5/plan.json; uv run python eval/jobs/aa_runs.py runs/referee/pcb-16b5/plan_conf.json",
+      "champion_results": "scoreboard/reports/e11-rebar-confirm-dev-v2-v40.json",
+      "champion_results_sha256": "d933e2f69b9a5c9a3fae96c46eaaea3c88b5caf9c1b00e354c5c74d5ad52e84b",
       "champion_runs": [
-        "runs/eval/fr-keepout@v37-e10-r1/dev-v2-rs2",
-        "runs/eval/fr-keepout@v37-e10-r2/dev-v2-rs2",
-        "runs/eval/fr-keepout@v37-e10-r3/dev-v2-rs2"
+        "runs/eval/fr-keepout@v40-e11-r1/dev-v2-rs2",
+        "runs/eval/fr-keepout@v40-e11-r2/dev-v2-rs2",
+        "runs/eval/fr-keepout@v40-e11-r3/dev-v2-rs2"
       ],
       "champion_runs_rows_sha256": [
-        "187a21ffcddeef5d9ad576b67fa2456789ae41b039e22a45ced0c382b8e8a624",
-        "9aefdfab8c36a36281f37ed6ff325fe5b6dab1f83baeeb12cd57457555e4e1dc",
-        "e980926df02e58b9daefffbf428b4a10c790380c36e695973fe79aecf5561be7"
+        "9a7ca124a35051fb56f864e1567566ffb265c1b778685eb4b820a342e2ce4ce2",
+        "bd72623a72fba7e0c4e3660f4e78a38031046438eecbfd2d7770e670c92f151f",
+        "efcc43ae38f89fc6353c6a48af36e4793e6def16116d8d9e82e57494741e500e"
       ],
-      "champion_mean_T2": 0.982213,
+      "champion_mean_T2": 0.982514,
       "champion_runs_mean_T2": [
-        0.981923,
-        0.982213,
-        0.982502
+        0.983084,
+        0.981199,
+        0.98326
       ],
-      "champion_clean_every_run": 43,
+      "champion_clean_every_run": 45,
       "champion_clean_every_run_per_band": {
-        "small": 25,
-        "medium": 10,
+        "small": 26,
+        "medium": 11,
         "large": 8
       },
       "champion_clean_per_run": [
-        44,
-        44,
-        44
+        45,
+        45,
+        45
       ],
-      "decided_by": "the provisional-champion plan (program.md, Promotion, approved by the human 2026-10-16; docs/PCB_PROVISIONAL_CHAMPION.md): a confirmed gain promotes at once, marked provisional, with the last champion the hidden test confirmed beside it. v37's confirmed gain (pcb-9f4t): line_gain yes against fr-keepout@v34 (e10 run 1); rule: program.md gain rule (Plateau and pivot rules), 3 candidate runs against the bar's 1 run: 1 more large board clean in every run, with no board lost, no T0/T1 added, mean T2 within 0.005; clean in every run 43 vs 42 (+1), large +1, lost 0, T0/T1 added 0, mean T2 -0.000844 (scoreboard/reports/e10-confirm-dev-v2-v37.md). Champion step pcb-l0hq (lead REVIEW c20261022-002729-c1).",
+      "decided_by": "the provisional-champion plan (program.md, Promotion, approved by the human 2026-10-16; docs/PCB_PROVISIONAL_CHAMPION.md): a confirmed gain promotes at once, marked provisional, with the last champion the hidden test confirmed beside it. v40's confirmed gain (pcb-d5az, the owner's (A) of comms/rfc/2026-10-22-rebar-champion.md with the lead's amended stop rule of 2026-10-22 18:40): line_gain yes against fr-keepout@v37 (e10 r1-r3 + e11 r4 partial, 20 of 56 rows; pcb-d5az re-bar, stopped); rule: program.md gain rule (Plateau and pivot rules), 3 candidate runs against the bar (e10 r1-r3 + run 4's first 20 rows, amended stop rule), flippers count nothing: 1 more large board clean in every run, with no board lost, no T0/T1 added, mean T2 within 0.005; clean in every run 45 vs 42 (gained 1, large 1; flippers clean in every candidate run 2, not counted), lost 0, T0/T1 added 0, mean T2 +0.000259; mean T2 change vs the 3 complete runs +0.000301 (ok) (scoreboard/reports/e11-rebar-confirm-dev-v2-v40.md; re-bar scoreboard/reports/e11-rebar-dev-v2-v37.md).",
       "replaced_provisional": {
-        "champion": "fr-keepout@v34",
-        "champion_router_commit": "3d4a87c3",
+        "champion": "fr-keepout@v37",
+        "champion_router_commit": "cf3c429b",
         "champion_evaluator": "e10",
-        "e10_run": "runs/eval/fr-keepout@v34-e10-r1/dev-v2-rs2",
-        "e10_rows_sha256": "48b5a601e6a694f69d8fd5a27e85f59c2147e734090baa8ee22d53ed4d44ea2b",
-        "e10_clean": 42,
-        "e10_clean_per_band": {
-          "small": "25 of 26",
-          "medium": "10 of 13",
-          "large": "7 of 17"
+        "e10_runs": [
+          "runs/eval/fr-keepout@v37-e10-r1/dev-v2-rs2",
+          "runs/eval/fr-keepout@v37-e10-r2/dev-v2-rs2",
+          "runs/eval/fr-keepout@v37-e10-r3/dev-v2-rs2"
+        ],
+        "e10_rows_sha256": [
+          "187a21ffcddeef5d9ad576b67fa2456789ae41b039e22a45ced0c382b8e8a624",
+          "9aefdfab8c36a36281f37ed6ff325fe5b6dab1f83baeeb12cd57457555e4e1dc",
+          "e980926df02e58b9daefffbf428b4a10c790380c36e695973fe79aecf5561be7"
+        ],
+        "e10_clean_every_run": 43,
+        "e10_clean_every_run_per_band": {
+          "small": 25,
+          "medium": 10,
+          "large": 8
         },
-        "e10_mean_T2": 0.983057,
-        "e10_results": "scoreboard/reports/e10-bar-dev-v2-v34.json",
-        "e10_results_sha256": "1e096cb402bd25bf232dfa145871a0a0c2f394e202f6c6b82607000427f652a8",
-        "e9_entry": "suites.dev-v2-rs (v34's e9 champion entry, unchanged)",
-        "replaced": "2026-10-22 by fr-keepout@v37 (pcb-l0hq)"
+        "e10_mean_T2": 0.982213,
+        "e10_results": "scoreboard/reports/e10-confirm-dev-v2-v37.json",
+        "rebar": {
+          "runs": [
+            "runs/eval/fr-keepout@v37-e10-r1/dev-v2-rs2",
+            "runs/eval/fr-keepout@v37-e10-r2/dev-v2-rs2",
+            "runs/eval/fr-keepout@v37-e10-r3/dev-v2-rs2",
+            "runs/wt/e11-v37-rebar/runs/eval/fr-keepout@v37-e11-r4/dev-v2-rs2/results.jsonl (first 20 rows)"
+          ],
+          "r4_rows": 20,
+          "r4_rows_sha256": "7ebc58d64918b55b487cd2d82ea80c3ba5820aaf2989f5bbd88aeef1b134d227",
+          "clean_every_run": 42,
+          "clean_every_run_per_band": {
+            "small": 25,
+            "medium": 10,
+            "large": 7
+          },
+          "results": "scoreboard/reports/e11-rebar-dev-v2-v37.json",
+          "results_sha256": "800f1ecf5a0142e8423ad620e2c8bf6c3895e90394b0e646883c259b2c010885"
+        },
+        "full_entry": "runs/referee/pcb-d5az/champions.before.json (suites.dev-v2-rs2)",
+        "replaced": "2026-10-22 by fr-keepout@v40 (pcb-d5az)"
       },
       "confirmed_champion": {
         "name": "fr-keepout@v21",
@@ -414,12 +439,12 @@
         "e9_results": "scoreboard/reports/e9-table-dev-v2.json",
         "e7_entry": "previous.suites.dev-v2 (the e7 block below)"
       },
-      "hidden_test_due": "the first hidden-test run of November checks fr-keepout@v37 against fr-keepout@v21",
+      "hidden_test_due": "the first hidden-test run of November checks fr-keepout@v40 against fr-keepout@v21 (October's 4 hidden-test runs are used; v37's due check is replaced by this one)",
       "reference_baseline": "freerouting-2.4.1",
-      "release_note": "e10 numbers (600 s a board). Under e11 (88a24b80, live since 2026-10-22) no tier changed for a board without an added pour (pcb-nc4l: 91 of 91 stored rows identical), and v37 adds no pour, so these e10 rows are the line's bar under e11 too (lead, pcb-zbd6 REVIEW c20261022-001105-c1).",
-      "pin_move": "not done here: the placement suites' inner-router pin is still v34 (suites.place-v2-rs.inner_router); the v37 pin spec and any place-v2 run under it wait for the lead's order (pcb-l0hq step 2).",
-      "note": "no e10 noise file for this suite (no A/A of the champion under e10); the bar is v37's own 3 runs.",
-      "entry_written_by": "runs/referee/pcb-l0hq/write_champion_v37.py at HEAD 21518d3c (pcb-l0hq)"
+      "release_note": "e11 numbers (600 s a board). e12 (the tidiness rule) is staged and changes no tier, so these rows stand under e12 too.",
+      "pin_move": "not done here: the placement suites' inner-router pin stays v37 (suites.place-v2-rs2); a pin move to v40 (or to v43 if it confirms first) waits for the lead's order.",
+      "note": "no e11 noise file for this suite (no A/A of the champion under e11) and no re-run of its noisy boards yet; the bar is v40's own 3 runs.",
+      "entry_written_by": "runs/referee/pcb-d5az/write_champion_v40.py at HEAD d7b07205 (pcb-d5az)"
     },
     "place-v2-rs2": {
       "suite": "place-v2-rs2",
