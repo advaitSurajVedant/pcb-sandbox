@@ -1,0 +1,327 @@
+{
+ "tool": "runs/referee/pcb-yca1/m2_baseline.py",
+ "release": "e11",
+ "suite": "dev-v2-rs2",
+ "champion": "fr-keepout@v40",
+ "rows_sha256": {
+  "v40_r1": "9a7ca124a35051fb56f864e1567566ffb265c1b778685eb4b820a342e2ce4ce2",
+  "v40_r2": "bd72623a72fba7e0c4e3660f4e78a38031046438eecbfd2d7770e670c92f151f",
+  "v40_r3": "efcc43ae38f89fc6353c6a48af36e4793e6def16116d8d9e82e57494741e500e"
+ },
+ "reader_used": [
+  "only_e12_stage"
+ ],
+ "large_boards": 17,
+ "large_clean_per_run": [
+  [
+   "pcbench__74Logic_SA_ADC_SA-ADC",
+   "pcbench__AmpOne_dev-AmpOne",
+   "pcbench__badge2016_Badge_init",
+   "pcbench__f.60_keyboard",
+   "pcbench__kitspace_Control_20Board",
+   "pcbench__kitspace_dropbot-front-panel",
+   "pcbench__mppt-2420-hc_mppt-2420-hc",
+   "pcbench__tiny-8088_Computer"
+  ],
+  [
+   "pcbench__74Logic_SA_ADC_SA-ADC",
+   "pcbench__AmpOne_dev-AmpOne",
+   "pcbench__badge2016_Badge_init",
+   "pcbench__f.60_keyboard",
+   "pcbench__kitspace_Control_20Board",
+   "pcbench__kitspace_dropbot-front-panel",
+   "pcbench__mppt-2420-hc_mppt-2420-hc",
+   "pcbench__tiny-8088_Computer"
+  ],
+  [
+   "pcbench__74Logic_SA_ADC_SA-ADC",
+   "pcbench__AmpOne_dev-AmpOne",
+   "pcbench__badge2016_Badge_init",
+   "pcbench__f.60_keyboard",
+   "pcbench__kitspace_Control_20Board",
+   "pcbench__kitspace_dropbot-front-panel",
+   "pcbench__mppt-2420-hc_mppt-2420-hc",
+   "pcbench__tiny-8088_Computer"
+  ]
+ ],
+ "rows": [
+  {
+   "board": "pcbench__74Logic_SA_ADC_SA-ADC",
+   "v40": [
+    0,
+    0,
+    0
+   ],
+   "v40_min": 0,
+   "v40_median": 0,
+   "v40_max": 0,
+   "v40_opens": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "board": "pcbench__Aleste-520EX_aleste",
+   "v40": [
+    441,
+    654,
+    447
+   ],
+   "v40_min": 441,
+   "v40_median": 447,
+   "v40_max": 654,
+   "v40_opens": [
+    444,
+    655,
+    450
+   ]
+  },
+  {
+   "board": "pcbench__AmpOne_dev-AmpOne",
+   "v40": [
+    0,
+    0,
+    0
+   ],
+   "v40_min": 0,
+   "v40_median": 0,
+   "v40_max": 0,
+   "v40_opens": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "v40": [
+    1,
+    1,
+    1
+   ],
+   "v40_min": 1,
+   "v40_median": 1,
+   "v40_max": 1,
+   "v40_opens": [
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "board": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+   "v40": [
+    12,
+    13,
+    13
+   ],
+   "v40_min": 12,
+   "v40_median": 13,
+   "v40_max": 13,
+   "v40_opens": [
+    13,
+    14,
+    14
+   ]
+  },
+  {
+   "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+   "v40": [
+    17,
+    17,
+    18
+   ],
+   "v40_min": 17,
+   "v40_median": 17,
+   "v40_max": 18,
+   "v40_opens": [
+    19,
+    19,
+    20
+   ]
+  },
+  {
+   "board": "pcbench__badge2016_Badge_init",
+   "v40": [
+    0,
+    0,
+    0
+   ],
+   "v40_min": 0,
+   "v40_median": 0,
+   "v40_max": 0,
+   "v40_opens": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "board": "pcbench__f.60_keyboard",
+   "v40": [
+    0,
+    0,
+    0
+   ],
+   "v40_min": 0,
+   "v40_median": 0,
+   "v40_max": 0,
+   "v40_opens": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__karabas-nano_karabas-nano-revB",
+   "v40": [
+    40,
+    39,
+    41
+   ],
+   "v40_min": 39,
+   "v40_median": 40,
+   "v40_max": 41,
+   "v40_opens": [
+    46,
+    45,
+    47
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_120-channel-test-board",
+   "v40": [
+    69,
+    69,
+    69
+   ],
+   "v40_min": 69,
+   "v40_median": 69,
+   "v40_max": 69,
+   "v40_opens": [
+    69,
+    69,
+    69
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+   "v40": [
+    4,
+    5,
+    5
+   ],
+   "v40_min": 4,
+   "v40_median": 5,
+   "v40_max": 5,
+   "v40_opens": [
+    4,
+    5,
+    5
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_Control_20Board",
+   "v40": [
+    0,
+    0,
+    0
+   ],
+   "v40_min": 0,
+   "v40_median": 0,
+   "v40_max": 0,
+   "v40_opens": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_PSLab",
+   "v40": [
+    68,
+    59,
+    60
+   ],
+   "v40_min": 59,
+   "v40_median": 60,
+   "v40_max": 68,
+   "v40_opens": [
+    68,
+    59,
+    60
+   ]
+  },
+  {
+   "board": "pcbench__kitspace_dropbot-front-panel",
+   "v40": [
+    0,
+    0,
+    0
+   ],
+   "v40_min": 0,
+   "v40_median": 0,
+   "v40_max": 0,
+   "v40_opens": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "board": "pcbench__mppt-2420-hc_mppt-2420-hc",
+   "v40": [
+    0,
+    0,
+    0
+   ],
+   "v40_min": 0,
+   "v40_median": 0,
+   "v40_max": 0,
+   "v40_opens": [
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+   "v40": [
+    5,
+    5,
+    5
+   ],
+   "v40_min": 5,
+   "v40_median": 5,
+   "v40_max": 5,
+   "v40_opens": [
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "board": "pcbench__tiny-8088_Computer",
+   "v40": [
+    0,
+    0,
+    0
+   ],
+   "v40_min": 0,
+   "v40_median": 0,
+   "v40_max": 0,
+   "v40_opens": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "sum_unconnected_legal_per_run": [
+  657,
+  862,
+  659
+ ],
+ "note": "informational for the builder's M2 work (fewer open connections than the champion on >= 8 large boards); decides nothing"
+}

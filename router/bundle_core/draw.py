@@ -3,6 +3,7 @@ Every lane is checked against pads, edge, keep-outs and the lanes already kept; 
 written. Pad stubs (A* on a fine lattice, see stubs.py) make a lane a full pad-to-pad connection. A second pass
 routes each ribbon connection the lanes left by a direct pad-to-pad A* (the ribbon's members, nothing else)."""
 from router.fr_keepout import lanes as L
+import time
 from .model import side_mid
 from . import stubs, model
 
@@ -38,6 +39,9 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True):
         why = {}
         ck.vias = []
         for cid in todo:
+            if d.get("deadline") and time.monotonic() > d["deadline"]:
+                why["core_time_limit"] = why.get("core_time_limit", 0) + 1
+                continue
             c = by_id[cid]
             a, b = c["a"], c["b"]
             ok = False
