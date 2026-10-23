@@ -297,6 +297,12 @@ def _post_retry(info: dict, out, t0: float, budget_s: float) -> dict:
                 shutil.copyfile(pre, out)
                 fallback.fallback(out, rules, t0 + budget_s - FALLBACK_MARGIN_S)
                 dangling.clean(out, rules, rules, t0 + budget_s - 3.0, keep_connected=DANGLING_KEEP)
+                if DANGLING_TRIM:  # pcb-vmu9 (v46): the same overhang trim as the first try
+                    from router.fr_keepout import trim
+                    rec["trim"] = tr = trim.trim_overhang(out, rules, rules, t0 + budget_s - 3.0)
+                    print("dangling-trim (post-retry %d): found=%d trimmed=%d opens before/after=%s/%s" % (
+                        k, tr["found"], tr["trimmed"], tr["opens_before"], tr["opens_after"]),
+                        file=sys.stderr, flush=True)
                 sc = reroute._score(out, rules, work)
                 rec["score"] = list(sc)
                 rec["kept"] = _better(sc, best)

@@ -3,7 +3,7 @@ name: screen-router-version-stop-after-run1
 description: Screen a new router version against the champion's 3-run bar as one 3-run job with a written stop after run 1: copy, freeze, launch, stop check, stop, read.
 roles: [referee]
 created: 2026-10-22
-verified_by: [pcb-gw0s]
+verified_by: [pcb-gw0s, pcb-olus]
 ---
 ## When to use
 - [screen-router-version-stop-after-run1-1] (+0/-0) A lead task screens fr-keepout@vN (champion's command + switches) on dev-v2-rs2 under the live release, as one 3-run job, with the lead's written stop rule after run 1: (a) a bar board unclean in run 1, or (b) no board outside the bar's clean set clean in run 1. Not for placement suites (place_release.py has no release worktree).
@@ -23,4 +23,5 @@ verified_by: [pcb-gw0s]
 ## Pitfalls
 - [screen-router-version-stop-after-run1-10] (+0/-0) frozen.sha256 holds repo-root paths: run sha256sum -c from the root, not after cd into the folder.
 - [screen-router-version-stop-after-run1-11] (+0/-0) gain_e11.py main() checks its bar as e10 rows: the reader calls the frozen decide() with a cfg bar instead of copying the tool.
+- [screen-router-version-stop-after-run1-13] (+0/-0) The job id (name + launch time) exists only after the launch: freeze make_plan/plan/specs before it, set JOB in stop_check/read with a placeholder, fill it right after the launch, re-run both self-tests, then append their hashes (still before any row; pcb-olus). gpu-run needs only eval/jobs/aa_runs.py and router/ eval/ committed; the plan under runs/ may be new.
 - [screen-router-version-stop-after-run1-12] (+0/-0) While e12 is only staged in the main tree, main-tree reads need the only_e12_stage acceptance (stop_check/read record it in "reader_used").

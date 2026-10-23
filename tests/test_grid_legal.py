@@ -18,4 +18,4 @@ def test_grid_legal_default_off_and_passed():
 def test_candidate_command_has_switch():
     import json
     d = json.load(open("router/candidates/fr-keepout.json"))
-    assert d["command"][-1] == "--grid-legal" and d["version"] == 30
+    assert "--grid-legal" in d["command"] and d["version"] >= 30

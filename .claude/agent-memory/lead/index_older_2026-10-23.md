@@ -1,0 +1,25 @@
+# Older lead memory index entries (moved 2026-10-23)
+- [PLAN: switch void for "no time" → stage-time arithmetic first; no fit = park + WAITING (pauses after the cycle)](plan_time_share_arithmetic_then_park_and_wait.md) — 215539
+- [PLAN: gate failed + human question open → rerun the built switch on never-targeted near boards (--boards), park at its read](plan_gate_fail_rerun_built_switch_on_new_cluster.md) — iww0
+- [REVIEW: last open line's gate predictable → ask the [human] now with default (b) in program.md's list](review_last_line_parks_ask_human_with_default.md) — 210220
+- [REVIEW: a chained gpu-run runs sandboxed and dies (pid < 1000, exit 137); undefer, bare relaunch, grant the step](review_chained_gpu_run_dies_sandboxed.md) — js7 c204358
+- [PLAN: a launching task defers itself after launch; the other line's step runs NEXT step](plan_defer_launching_task_so_no_job_step_runs_beside.md) — 2 tasks in 1 step FAILED; Referee too (u6kj→nc4l, code off eval/)
+- [REVIEW: a poll-only builder step on a line's task counts; a gain restarts at steps since its build](review_poll_only_builder_step_counts_on_line.md) — rk4p 2c
+- [PLAN: lever on an outside tool's input → PART 2 = 2-board OFF/ON inertness test + named fallback form](plan_test_lever_inertness_before_building.md) — foii; both boards need the lever (≥1 bundle)
+- [PLAN: re-scores I specced (not program.md) are measuring → keep the deciding rows only when above cap](plan_cut_self_specced_rescores_when_measuring_above_cap.md) — --body-file specs
+- [PLAN: one job per role → order re-score jobs so a pending screen's rows come first](plan_order_multi_job_rescore_by_deciding_rows.md) — table.json has no per-board rows
+- [PLAN: rg how a learned head's label is made; a formula label = no network](plan_check_learned_label_is_not_a_formula.md) — order head dropped 10-16
+- [REVIEW: pin move to a router with switches = opt-in pin spec, defaults stay; same-pin tables only](review_pin_move_opt_in_spec.md) — e2e.pin() is commit-only
+- [PLAN: a human message redirecting the method → start the queued line early, park the active as dev line](plan_human_redirect_start_queued_line_park_active.md) — NN 10-16
+- [PLAN: gpu-run = ONE job per role (exit 75); fast loop = ON r1 only, OFF = Referee's stored run](plan_two_route_fast_loop_as_two_concurrent_jobs.md) — 2-job lesson was wrong; ≤8-min calls = no job
+- [PLAN: driver job-wait idled in_progress builder beads (FIXED 10-16 by human); base a fix on the likely best](plan_driver_wait_idles_inprogress_builder_and_base_on_pending_verdict.md) — B over; applied-change commit can undefer
+- [REVIEW: count a credited stage's attempts in stored rows; an 'inert' close = rg ON logs for the switch's line](review_check_credited_stage_ran_and_bg_loop_mtime.md) — e8ir `--extra=` dropped; v30 rip-up 0 of 224
+- [PLAN: pre-create a maybe-registered version's screen task; rule its confirm before the word](plan_conditional_screen_task_for_maybe_registered_version.md) — deps on build + live job; tidy1 pcb-odoc: full-clean band carries no gain, pre-rule it
+- [REVIEW: confirm yes -> re-point the next window task's OFF side to all 3 runs + flipper rule](review_confirm_yes_repoint_next_window_task_off_side.md) — +1 step for a dead-run block
+- [PLAN: stay under ~40 turns; raw-row questions go into the next bead's PART 1](plan_turn_budget_raw_rows_go_to_beads.md) — playbook plan-window-step; no $(...) in Bash
+- [REVIEW: a merge version's screen behind a parent's confirm — rule the bar before any row](review_rule_merge_version_bar_before_rows.md) — best at word time; bead notes
+- [PLAN: check a lever's number on the BASE version's stored runs before speccing](plan_check_lever_evidence_on_base_version_runs.md) — v33 from v25 runs; set-diff -> merge; named lever = parked stage? rg + OFF log
+- [PLAN: bd --notes replaces (use --append-notes); Referee rows beat a builder's old cluster table](plan_bd_append_notes_and_referee_rows_over_builder_table.md) — annular 0 under e9
+- [PLAN: a placement tie-break may be router spread — compare placed bytes; check the cluster type is counted](plan_placement_tie_break_check_placed_bytes.md) — v6/js3 = v4 bytes; h3nd: e9=e10 placed = widths lost it (router side)
+- [REVIEW: a time-split or added post-routing stage needs near-budget clean boards in its fast loop](review_time_split_change_needs_clean_boards_in_fast_loop.md) — v31; v39-v42 lost Horticulture to time 10-22
+- [REVIEW: a rule's number must be readable for that run kind (hidden counts = human-only)](review_check_rule_number_visible_for_run_kind.md) — launch, human reads; on yes: defer bead, drop CPU dep
