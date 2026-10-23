@@ -1,0 +1,20 @@
+{
+ "run_id": "2026-10-23-builder-r0xj-v47",
+ "role": "builder",
+ "task": "pcb-r0xj",
+ "hypothesis": "The detour-pour switch acts on at most 3 v40-clean dev-v2 boards (pwm and mppt included), so routing with it can be checked in one foreground call",
+ "commit": "working tree (router/fr_keepout/detour.py, detour_pcbnew.py, scripts/v47_plan_all.py)",
+ "config": {"switch": "--detour-pour", "plan_only": true, "PLAN_S": 45},
+ "dataset": "dev-v2-rs2 starters (56 boards), plan only, no routing",
+ "seeds": [0],
+ "budget": {"wall_s": 300, "gpu_h": 0},
+ "used": {"wall_s": 10, "gpu_h": 0},
+ "outputs": ["runs/builder/fr-keepout-v47/plan_all.json", "runs/builder/fr-keepout-v47/table.md"],
+ "informational_metrics": {
+  "boards_planned": 9,
+  "acted_v40_clean_boards": 5,
+  "max_plan_s_inert_clean": 2.3,
+  "rule": "pre-rule (ii) failed: more than 3 acted clean boards"
+ },
+ "status": "done"
+}
