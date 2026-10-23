@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: share up but boards lost at a later stage → git show diff for a narrowed todo/member list first](review_scope_narrowing_loses_handoff_boards.md) — bcvs s6 10-23
 - [PLAN: core hand-off pass traded share for clean → rip-up+re-route in core, --core-only gate, register made>prev, next screen in read step](plan_core_share_rip_up_reroute_and_queue_next_screen.md) — bcvs s6 10-23
 - [REVIEW: core registered on "none lost" but share < pre-ruled M1 share → count, sum table, expect M1 miss; next = narrower fix](review_core_registered_below_share_bar.md) — bcvs s5 66% 10-23
 - [PLAN: router's board-id lookup broken by harness s0 layout → id order fix + summary key req list/proxy](plan_router_suite_lookup_add_summary_path_key.md) — bcvs s5 10-23
