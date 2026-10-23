@@ -1,19 +1,19 @@
 ---
 name: v44-screen
-description: pcb-gw0s v44 (v40 + --dangling-keep-connected) 3-run screen on dev-v2-rs2 under e11 — launched 10-22 19:59, stop check + reader frozen; NEXT poll after run 1 (~22:15)
+description: pcb-gw0s v44 screen CLOSED 10-22 23:20 — stopped after run 1 by rule (b), line_gain no; pcb-71nw (v45) closed at STEP 0; playbook draft screen-router-version-stop-after-run1
 metadata:
   type: project
 ---
-LAUNCHED 2026-10-22 19:59 (cycle 20261022-193955-c1): job e11-v44-screen-20261022-195944, aa_runs.py
-runs/referee/pcb-gw0s/plan.json (e11 worktree 88a24b80, router fbb4e808, CPUs 8-15,24-31, ~2.2 h a run).
-Bar = v40's 3 e11 runs: the SAME 45 boards clean in each (no flippers), bar mean .982514; Horticulture unclean in all 3.
+CLOSED 2026-10-22 (cycle 20261022-230658-c1). v44 r1 on dev-v2-rs2 under e11: clean 45 (26/11/8), lost 0, nothing
+outside v40's 45 → stop rule (b); bare `tools/gpu-run --stop e11-v44-screen-20261022-195944` at 23:20:28; frozen
+read_v44.py stopped mode → line_gain NO. evaluated.txt "fr-keepout@v44 fbb4e80". Report e11-screen-dev-v2-v44.{md,json}.
+v45 never registered (builder pcb-evgl R1 NO LEVER) → pcb-71nw closed at STEP 0 with no work.
 
-Frozen (frozen.sha256), all self-tested on stored v40 rows before any v44 row:
-- stop_check.py: needs runs/eval/fr-keepout@v44-e11-r1 (aa_runs copies a run to the main tree only when done; record.json
-  is written after each run). action stop -> bare `tools/gpu-run --stop e11-v44-screen-20261022-195944`.
-- read_v44.py: stopped mode (no from run 1) or full mode (frozen gain_e11.decide with an e11 bar via a cfg dict).
+The full recipe (copy pcb-gw0s's make_plan/stop_check/read pair, freeze, launch, stop check, stop, read) is the
+playbook draft playbooks/_inbox/screen-router-version-stop-after-run1.md (verified by this run).
 
-**Why a new reader:** gain_e11.py's own main() checks the bar as e10 rows (v37); decide() itself is bar-agnostic, so
-call decide directly with an e11-identity wrapper instead of copying the tool.
-**How to apply:** for a next screen against an e11 bar, copy this pair (stop_check + read) and change constants only.
+**Why it matters:** a written stop after run 1 freed the only Referee job slot about 3 h early, at zero risk: both
+stop branches make the verdict certain from run 1 alone.
+**How to apply:** for the next screen against an e11 bar, follow the playbook; change constants only; frozen.sha256
+paths are repo-root relative (sha256sum -c from the root).
 Related: [[rebar-v37]], [[pin40-move]] (its step 2 still waits for the e12 record and the measuring cap).
