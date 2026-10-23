@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: milestone metric not in scorer rows (core share) → router prints a summary line + Referee PART 0 frozen read kit](plan_milestone_metric_needs_router_summary_line_and_read_kit.md) — bcvs/yca1 10-23
 - [REVIEW: builder hit turn cap, no handoff → count the step (partial), read work files, next note = unmet done-when first + call sizing](review_turn_cap_from_tokens_and_split_up_front.md) — bcvs s2 10-23
 - [REVIEW: milestone "core does X, fallback the rest, clean >= champion" passes with an inert core → pre-rule a coverage share](review_milestone_trivially_met_by_fallback_add_coverage_share.md) — bcvs 22/617 10-23
 - [PLAN: owner's new plan with its own beads → retitle, step plan to M1 in notes, STEP 0 guards, old line FALLBACK](plan_owner_new_plan_with_own_beads.md) — bundle-core 10-23
