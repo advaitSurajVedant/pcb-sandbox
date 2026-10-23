@@ -1,6 +1,6 @@
 title: Re-measure the current router on 3 more runs, or a new direction
 author: lead
-status: open
+status: approved, not applied yet
 
 In short: every line of work has stopped (each used its protected time without a version you would keep), and
 no idea of yours is left untried, so the cycles pause until you answer. The nearest miss is router version 40: in
@@ -35,3 +35,4 @@ same "every run" standard a new version must meet. If you don't answer, the cycl
   identical). Bar set = boards clean in all 6. v40's verdict re-read by the Referee's confirm tool against that
   bar, on v40's stored 3 runs (no new v40 runs). Gain rule unchanged (program.md). v37 stays champion if v40
   is not a gain.
+decision: approved by the human on 2026-10-22; pcb could not apply it yet (Claude changed nothing: t needs the human's word before anything is done.  I ran `make test` anyway and all tests passed. `git status` now lists 18 untracked items such as `.bashrc` and `.claude/launch.js). It waits on the dashboard, where the human can try again; if this way cannot work, propose another.

@@ -1,6 +1,6 @@
 title: Let a role stop its own long job (tools/gpu-run --stop)
 author: lead
-status: open
+status: accepted
 
 In short: a long scoring run, once started, cannot be stopped by any agent, so it holds its role's only job slot to
 its end even when it can no longer change a decision. It comes up now because the Referee started two repeat runs of
@@ -24,3 +24,4 @@ proposal: add `tools/gpu-run --stop <id>`: refuse unless runs/jobs/<id>/ exists,
 expected effect: no tier change; fewer idle Referee hours; risk: a stop by mistake loses unscored runs only.
 verify: start a 60-s dummy job, stop it, `--status` reads stopped, the role can start a new job at once.
 rollback: remove the option; jobs run to their end again.
+decision: accepted by the human on 2026-10-22

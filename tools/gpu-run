@@ -8,6 +8,8 @@
 # usage: tools/gpu-run <name> uv run python <script.py> [args...]
 #        tools/gpu-run <name> python3 <script.py> [args...]
 #        tools/gpu-run --status [<id>]          (no id: list the 10 most recent jobs)
+#        tools/gpu-run --stop <id>              (end a running job of your own role; only when your task's
+#                                                written rule says so; exit_code reads "stopped", logged)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 JOBS="$ROOT/runs/jobs"
@@ -42,7 +44,9 @@ status() {
   local id="$1" dir="$JOBS/$1" pid age
   [[ -d "$dir" ]] || { echo "no such job: $id" >&2; return 1; }
   pid=$(cat "$dir/pid" 2>/dev/null || echo "")
-  if [[ -f "$dir/exit_code" ]]; then
+  if [[ "$(cat "$dir/exit_code" 2>/dev/null)" == stopped ]]; then
+    echo "[gpu-run] $id stopped (tools/gpu-run --stop)"
+  elif [[ -f "$dir/exit_code" ]]; then
     echo "[gpu-run] $id finished exit=$(cat "$dir/exit_code")"
   elif [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
     echo "[gpu-run] $id running pid=$pid"
@@ -56,6 +60,45 @@ status() {
   tail -n 15 "$dir/out.log" 2>/dev/null | cut -c1-240 || true
 }
 
+# descendants <pid>: every process below pid. A suite starts each board run in its own session, so the job's own
+# process group doesn't hold them.
+descendants() {
+  local table p c
+  local -a todo=("$1")
+  table=$(ps -e -o pid=,ppid=)
+  while (( ${#todo[@]} )); do
+    p="${todo[0]}"; todo=("${todo[@]:1}")
+    for c in $(awk -v p="$p" '$2 == p {print $1}' <<< "$table"); do echo "$c"; todo+=("$c"); done
+  done
+}
+
+# stop <id>: end a running job of the caller's own role: its process group (started with setsid) and every
+# process group below it. Unscored runs are lost; exit_code reads "stopped" and the logbook gets a job_stop event.
+stop() {
+  local id="$1" dir="$JOBS/$1" role="${PCB_ROLE:-human}" pid pgids mine g n
+  [[ "$id" =~ ^[a-z0-9][a-z0-9._-]*$ && -d "$dir" && ! -L "$dir" ]] || { echo "[gpu-run] no such job: $id" >&2; return 64; }
+  [[ "$(cat "$dir/role" 2>/dev/null)" == "$role" ]] || { echo "[gpu-run] refused: $id is not a $role job" >&2; return 77; }
+  pid=$(cat "$dir/pid" 2>/dev/null || echo "")
+  if [[ -f "$dir/exit_code" || ! "$pid" =~ ^[0-9]+$ ]] || ! kill -0 "$pid" 2>/dev/null; then
+    echo "[gpu-run] refused: $id is not running" >&2; return 1
+  fi
+  mine=$(ps -o pgid= -p $$ | tr -d ' ')
+  pgids=$(ps -o pgid= -p "$( { echo "$pid"; descendants "$pid"; } | paste -sd,)" 2>/dev/null | tr -d ' ' \
+          | sort -un | awk -v m="$mine" '$1 > 1 && $1 != m' || true)
+  for g in $pgids; do kill -TERM -- "-$g" 2>/dev/null || true; done
+  for _ in $(seq 20); do   # up to 10 s to end on SIGTERM, then SIGKILL
+    n=0; for g in $pgids; do kill -0 -- "-$g" 2>/dev/null && n=$((n + 1)); done
+    (( n == 0 )) && break; sleep 0.5
+  done
+  for g in $pgids; do kill -KILL -- "-$g" 2>/dev/null || true; done
+  echo stopped > "$dir/exit_code"
+  echo "[gpu-run] stopped by $role at $(date '+%F %T')" >> "$dir/out.log"
+  jq -cn --arg ts "$(date '+%Y-%m-%dT%H:%M:%S')" --arg kind job_stop --arg job "$id" --arg role "$role" \
+     --arg cycle "${PCB_CYCLE:-}" '$ARGS.named' >> "${XDG_STATE_HOME:-$HOME/.local/state}/pcb/events.jsonl" \
+     || echo "[gpu-run] warning: could not log the stop to the logbook events" >&2
+  echo "[gpu-run] stopped $id (process groups: $(echo $pgids))"
+}
+
 if [[ "${1:-}" == "--status" ]]; then
   if [[ -n "${2:-}" ]]; then status "$2"; else ls -1t "$JOBS" | head -n 10; fi
   exit 0
@@ -65,6 +108,12 @@ if [[ "$(cat /proc/1/comm 2>/dev/null)" != "systemd" && "$$" -lt 1000 ]]; then
   echo "[gpu-run] refused: this call runs inside the command sandbox (chained or prefixed?)." >&2
   echo "[gpu-run] run tools/gpu-run alone, as the first word of its own Bash call." >&2
   exit 70
+fi
+
+if [[ "${1:-}" == "--stop" ]]; then
+  [[ -n "${2:-}" ]] || { echo "usage: tools/gpu-run --stop <id>" >&2; exit 64; }
+  stop "$2"
+  exit 0
 fi
 
 [[ $# -ge 3 ]] || { echo "usage: tools/gpu-run <name> uv run python <script.py> [args...]" >&2; exit 64; }

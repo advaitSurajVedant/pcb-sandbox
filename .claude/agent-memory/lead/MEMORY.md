@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [REVIEW: time pre-rule on a stored-state rerun → read the segment a retry repeats, not the harness wall; re-word later guards](review_time_prerule_reads_retry_segment_not_harness_wall.md) — oz62 30 s vs 260 s 10-22
+- [PLAN: owner yes on a re-bar at the measuring cap → commit-count WHEN, written --stop rule, fold release record, Never-idle lever for builder](plan_owner_rebar_yes_launch_at_cap_with_stop_rule_and_never_idle_lever.md) — d5az/oz62 10-22
 - [REVIEW: last reopen check reads spread on a lucky bar board (3/3 champion) → WAITING: re-bar 3 more runs (bar = all 6) or new idea](review_lucky_bar_board_spread_rebar_question.md) — v40 Hort 10-22
 - [PLAN: tidy line's last step → 2nd number = most boards on the lever's far side of designer, in the band; queue Never-idle reopen blocked-by](plan_last_window_step_pick_number_by_over_designer_count.md) — m3 medium 8/11 vs m6 6/11, 03uu 10-22
 - [PLAN: lever pushes a two-sided tidy number one way → first count boards where ours is above vs below the designer](plan_two_sided_tidy_number_check_side_before_lever.md) — straighten 11|12; per BAND, 2 numbers in 1 band; pack moved m5 only → stack a 2nd lever, same band 10-22; bd --deps blocks:X = new blocks X (wrong way)
