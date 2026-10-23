@@ -44,6 +44,7 @@ STITCH = True  # v16 (pcb-kpn): same-net zone fills joined by through vias; `--n
 
 
 DANGLING_KEEP = False  # pcb-7ji9 (v42): `--dangling-keep-connected` undoes a stub-deletion round that raises the open count
+DANGLING_TRIM = False  # pcb-fvf0 (v45): `--dangling-trim-overhang` shortens a still-dangling track to its nearest interior contact (trim.py)
 DANGLING_CLEAN = False  # pcb-bcw0 step 6: `--dangling-clean` deletes the routed stubs the scorer's DRC names (dangling.py)
 DANGLING_RESERVE_S = 40.0  # kept from the pipeline for the stub cleaner when it runs without the finisher
 FINISH_S = 0.0  # pcb-bcw0 (v37): `--finisher S` keeps S seconds after v34's pipeline for finisher.finish_inplace
@@ -335,6 +336,15 @@ def _dangling(info: dict, inp, out, t0: float, budget_s: float) -> dict:
                     file=sys.stderr, flush=True)
         except Exception as e:  # optional pass: never lose the routed board to it
             info["dangling"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+        if DANGLING_TRIM:
+            try:
+                from router.fr_keepout import trim
+                rules = Path(out).resolve().parent / "fr-work" / "input.kicad_pcb"
+                info["trim"] = tr = trim.trim_overhang(out, rules if rules.exists() else inp, inp, t0 + budget_s - 3.0)
+                print("dangling-trim: found=%d trimmed=%d opens before/after=%s/%s" % (
+                    tr["found"], tr["trimmed"], tr["opens_before"], tr["opens_after"]), file=sys.stderr, flush=True)
+            except Exception as e:  # optional pass: never lose the routed board to it
+                info["trim"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
     info["total_s"] = round(time.monotonic() - t0, 2)
     return info
 
@@ -615,6 +625,9 @@ if __name__ == "__main__":
     if "--dangling-keep-connected" in a:  # pcb-7ji9 (v42)
         a.remove("--dangling-keep-connected")
         globals()["DANGLING_KEEP"] = True
+    if "--dangling-trim-overhang" in a:  # pcb-fvf0 (v45)
+        a.remove("--dangling-trim-overhang")
+        globals()["DANGLING_TRIM"] = True
     if "--post-retries" in a:  # pcb-oz62 (v43)
         i = a.index("--post-retries")
         globals()["POST_RETRIES"] = int(a[i + 1])
