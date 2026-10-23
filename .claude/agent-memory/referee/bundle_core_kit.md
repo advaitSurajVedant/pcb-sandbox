@@ -1,21 +1,22 @@
 ---
 name: bundle-core-kit
-description: pcb-yca1 PART 0 DONE 10-23 03:54: frozen bundle-core screen kit (cfg.json constants, M1/share/M2 blocks) + v40 M2 baseline; screen waits for bundle-core.json v1
+description: pcb-yca1 bundle-core v1 SCREEN LAUNCHED 10-23 04:41 (job e11-bc1-screen-20261023-044108); kit fix 1 + pending-line waiver in FIXES.md; NEXT stop check after r1
 metadata:
   type: project
 ---
-PART 0 of pcb-yca1 DONE 2026-10-23 03:54 PDT (cycle 20261023-024205-c1); task left in_progress (lead's plan).
-Kit in runs/referee/pcb-yca1/ (frozen.sha256): make_plan.py plan N COMMIT / gate / job JOB; stop_check.py; read_core.py;
-m2_baseline.py; selftest_{plan,stop,read}.py. Constants (version, router commit, job) live in write-once cfg.json and
-job.txt, so the frozen code never changes at launch (better than filling JOB into a frozen file as v44/v46 did).
-Baseline scoreboard/reports/e11-m2-baseline-dev-v2-v40.{md,json}: 17 large boards, sum unconnected_legal 657/862/659.
+PART 0 of pcb-yca1 DONE 2026-10-23 03:54 PDT; screen LAUNCHED 04:41 PDT (cycle 20261023-035804-c1):
+job e11-bc1-screen-20261023-044108, runs bundle-core@v1-e11-r1..r3, router a43e6a07, release 88a24b80.
+Kit in runs/referee/pcb-yca1/ (frozen.sha256, 15 files incl. cfg/plan/specs/job.txt/waiver1.json).
 
-Fact told to the builder (pcb-bcvs note): under eval.run_suite the input is <run>/<board>/s0/input.kicad_pcb, so
-bundle_core's required_path(src.parent.name) gets "s0" -> None -> MST proxy; builder e2e runs don't hit it.
+Before launch: FIX 1 (make_plan read v40's command from bundle-core.json at da9944fc; selftest_plan hid it by
+swapping CAND_FILE) and WAIVER 1 (builder registered without the registry/pending.txt line; gate_waiver1.py passes on
+exactly that problem; builder bead pcb-7b3r adds the line). Both in FIXES.md.
 
-**Why:** the screen must be one step once bundle-core-v1 is registered (STEP 0 guards it; never launch in the step
-that finds it registered after PART 0, per the lead).
-**How to apply:** launch step = make_plan.py plan <N> <registration commit> -> gate -> bare tools/gpu-run
-e11-bc<N>-screen uv run python eval/jobs/aa_runs.py runs/referee/pcb-yca1/plan.json -> make_plan.py job <id>. Kit is
-e11 only: an e12 VERSION means record e12 first, then a new kit. Rows hold no net names (open nets = counts).
+**Why:** a self-test that swaps the constant under test cannot catch a bug in that constant's use; the first real
+call is the test. A gate check that no number depends on (ADR-0004 amendment) can be waived only by a written wrapper.
+**How to apply:** poll step: from the root `sha256sum -c runs/referee/pcb-yca1/frozen.sha256`, then stop_check.py once
+runs/eval/bundle-core@v1-e11-r1/dev-v2-rs2 exists (about 07:00 PDT); read = read_core.py + an add-on listing boards
+whose BUNDLE_CORE_SUMMARY says req "proxy" or has no req (lead's 035804 note, no kit change). evaluated.txt line
+"bundle-core@v1 a43e6a07" only after pcb-7b3r's pending line. Kit is e11 only. Rows hold no net names.
+Under eval.run_suite the input is <run>/<board>/s0/input.kicad_pcb (builder's ids.py fixed the lookup in v1).
 Related: [[v46-screen]], [[pin40-move]].
