@@ -28,6 +28,21 @@ def _inside(rect, e):
     return rect[0] - 1e-3 <= e[0] <= rect[2] + 1e-3 and rect[1] - 1e-3 <= e[1] <= rect[3] + 1e-3
 
 
+def pt_seg_lt(px, py, ax, ay, bx, by, d):
+    """seg_seg(p, p, a, b) < d, with an exact bounding-box early exit (distance >= d outside the box grown by d)."""
+    if ax < bx:
+        if px < ax - d or px > bx + d:
+            return False
+    elif px < bx - d or px > ax + d:
+        return False
+    if ay < by:
+        if py < ay - d or py > by + d:
+            return False
+    elif py < by - d or py > ay + d:
+        return False
+    return seg_seg((px, py), (px, py), (ax, ay), (bx, by)) < d
+
+
 def _pt_ok(ck, ix, p, layer, net, exempt):
     x0, y0, x1, y1 = ck.bbox
     if not (x0 + ck.gap <= p[0] <= x1 - ck.gap and y0 + ck.gap <= p[1] <= y1 - ck.gap):
@@ -44,12 +59,13 @@ def _pt_ok(ck, ix, p, layer, net, exempt):
     for rect, ly in ck.keep:
         if layer in ly and seg_rect(p, p, rect) < ck.w / 2:
             return False
+    px, py = p
     for e in ck.edges:
-        if seg_seg(p, p, (e[0], e[1]), (e[2], e[3])) < ck.gap:
+        if pt_seg_lt(px, py, e[0], e[1], e[2], e[3], ck.gap):
             return False
     for c, e, onet in ck.kept.get(layer, ()):
         need = ck.w + ck.c if onet != net else ck.w
-        if seg_seg(p, p, c, e) < need - 1e-6:
+        if pt_seg_lt(px, py, c[0], c[1], e[0], e[1], need - 1e-6):
             return False
     return True
 
