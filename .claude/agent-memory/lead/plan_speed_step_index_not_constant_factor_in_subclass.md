@@ -15,3 +15,10 @@ change the champion's runs. The core subclasses it (router/bundle_core/model.py)
 exact tests unchanged, same-results check on boards that finish before the deadline, and say "do NOT edit
 <champion module>" in the bead. Also check the builder's same-results script swaps every file the change touches
 (bcvs8_same.sh swapped stubs.py only). Heredocs in Bash are refused by the guard: Write the script file.
+
+Step 10 (PLAN c20261023-071413-c1): Read the WHOLE checker body before speccing: model._violations also scanned every
+pad, keep-out and edge per segment (only the point checks had a pad index), so the index covers static obstacles
+(built once) plus kept wires (incremental, rebuilt when the dict/list identity changes or shrinks: no hooks needed).
+rg the mutations of the indexed list first (kept: keep_lane + one reset). Same-results = run the before-pass at HEAD
+before any edit, not a file swap. Drop optional items; move cheap checks after the gate.
+

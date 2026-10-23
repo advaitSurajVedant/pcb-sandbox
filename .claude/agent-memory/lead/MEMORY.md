@@ -1,7 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
 - [REVIEW: builder did only a spec's "optional" item, no gate → count step, append-notes unmet parts in order; PLAN: no easy optional beside a hard change](review_builder_did_only_optional_part_of_spec.md) — bcvs s9 10-23
-- [PLAN: speed step after a constant-factor fix missed → find the linear scan, spec an index in the line's subclass, not the champion's module](plan_speed_step_index_not_constant_factor_in_subclass.md) — bcvs s9 10-23
+- [PLAN: speed step after a constant-factor fix missed → find the linear scan, spec an index in the line's subclass over ALL scanned items](plan_speed_step_index_not_constant_factor_in_subclass.md) — bcvs s9/s10 10-23
 - [REVIEW: "fewer opens than champion on N boards" milestone → only champion-unclean boards count; bound it from a peek](review_fewer_opens_milestone_counts_only_champion_unclean.md) — M2 9 of 17, max 4 < 8, 10-23
 - [PLAN: screen half done, step must be picked → peek its rows + summary lines, sum left-reasons, spec the dominant cluster](plan_peek_partial_screen_left_reasons_pick_cluster.md) — bcvs s8 time limit 2161/2480 10-23
 - [REVIEW: share up but boards lost at a later stage → git show diff for a narrowed todo/member list first](review_scope_narrowing_loses_handoff_boards.md) — bcvs s6 10-23
