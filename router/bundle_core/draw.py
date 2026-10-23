@@ -80,8 +80,13 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
                 r = "no_common_layer" if not both else "no_direct_path"
                 why[r] = why.get(r, 0) + 1
         if free_room and not (d.get("deadline") and time.monotonic() > d["deadline"]):
-            todo = [c for c in conns if c["id"] not in {ln["conn"] for ln in lanes}]
-            gone = frees_room(d, ck, ix, lanes, vias, via_owner, todo)
+            todo = [c for c in conns if c["id"] in members and c["id"] not in {ln["conn"] for ln in lanes}]
+            gone = frees_room(d, ck, ix, lanes, vias, via_owner, todo, by_id, st)
+            fm = st.get("freed_made", 0)
+            if fm:
+                why["no_direct_path"] = max(0, why.get("no_direct_path", 0) - fm)
+                if not why["no_direct_path"]:
+                    why.pop("no_direct_path")
             if gone:
                 why["frees_room"] = len(gone)
                 st["frees_room_dropped"] = len(gone)
@@ -117,14 +122,64 @@ def _probe(ck, ix, c, via, half=True):
     return None
 
 
-def frees_room(d, ck, ix, lanes, vias, via_owner, todo):
-    """Once per board: for each connection the core does not make and cannot route round the core's lanes, find its
-    path without them and drop the lanes (whole connections, vias too) that sit on that path. They go to
-    Freerouting with the reason frees_room. Returns the set of dropped connection ids; edits lanes/vias in place."""
+def _hit_conns(c, runs, vs, lanes, vias, via_owner, ck, gone, via):
+    """Connection ids of other nets whose lanes or vias sit on the path runs of c, with their distance to c's pads."""
+    need = ck.w + ck.c + 1e-6
+    hit = {}
+    def near(pts):
+        return min(math.dist(p, q) for p in pts for q in (c["a"], c["b"]))
+    for ln in lanes:
+        if ln["conn"] in gone or ln["net"] == c["net"]:
+            continue
+        lw = max(ln.get("width", ck.w), ck.w)
+        for ly, pl in runs:
+            if ly != ln["layer"]:
+                continue
+            if any(L.seg_seg(pl[i], pl[i + 1], ln["poly"][j], ln["poly"][j + 1]) < need + (lw - ck.w) / 2
+                   for i in range(len(pl) - 1) for j in range(len(ln["poly"]) - 1)):
+                hit[ln["conn"]] = min(hit.get(ln["conn"], 1e9), near(ln["poly"]))
+                break
+    for (x, y, net), cid in zip(vias, via_owner):
+        if cid in gone:
+            continue
+        if net != c["net"] and any(math.dist((x, y), pl[i]) < (via[0] + ck.w) / 2 + ck.c for _, pl in runs for i in range(len(pl))):
+            hit[cid] = min(hit.get(cid, 1e9), near([(x, y)]))
+    return hit
+
+
+def _rebuild(d, ck, lanes, vias, via_owner):
+    """Reset ck in place to hold exactly these lanes and vias."""
+    ck.kept = {}
+    ck.vias = []
+    for ln in lanes:
+        ck.keep_lane(ln["poly"], ln["layer"], ln["net"])
+    for v, cid in zip(vias, via_owner):
+        ck.vias.append(((v[0], v[1]), v[2]))
+
+
+def _add(d, ck, c, runs, vs, lanes, vias, via_owner):
+    wd = d.get("netcls", {}).get(c["net"], (d["width"],))[0]
+    for ly, pl in runs:
+        ck.keep_lane(pl, ly, c["net"])
+        lanes.append({"net": c["net"], "layer": ly, "poly": pl, "conn": c["id"], "width": wd})
+    for v in vs:
+        ck.vias.append((v, c["net"]))
+        vias.append((v[0], v[1], c["net"]))
+        via_owner.append(c["id"])
+
+
+def frees_room(d, ck, ix, lanes, vias, via_owner, todo, by_id=None, stat=None, max_drop=3):
+    """For each connection the core does not make and cannot route round the core's lanes, find its path without
+    them; drop the lanes that sit on that path, nearest to c's pads first, one at a time (at most max_drop
+    connections), until c routes. c's path is kept (made); each dropped connection is re-routed round it inside the
+    core; those that do not route are returned (they go to Freerouting with the reason frees_room). If c does not
+    route after max_drop drops, nothing changes. Edits ck/lanes/vias in place; returns the set of handed-off ids."""
     free = model.Checker(d)
     free.vias = []
     gone = set()
     via = d.get("via")
+    by_id = by_id or {}
+    stat = stat if stat is not None else {}
     todo = sorted(todo, key=lambda c: _len(c))
     for c in todo:
         if d.get("deadline") and time.monotonic() > d["deadline"]:
@@ -134,27 +189,38 @@ def frees_room(d, ck, ix, lanes, vias, via_owner, todo):
         res = _probe(free, ix, c, via, half=False)
         if not res:
             continue
-        runs, vs = res
-        need = ck.w + ck.c + 1e-6
-        hit = set()
-        for ln in lanes:
-            if ln["conn"] in gone or ln["net"] == c["net"]:
-                continue
-            lw = max(ln.get("width", ck.w), ck.w)
-            for ly, pl in runs:
-                if ly != ln["layer"]:
-                    continue
-                if any(L.seg_seg(pl[i], pl[i + 1], ln["poly"][j], ln["poly"][j + 1]) < need + (lw - ck.w) / 2
-                       for i in range(len(pl) - 1) for j in range(len(ln["poly"]) - 1)):
-                    hit.add(ln["conn"])
-                    break
-        for (x, y, net), cid in zip(vias, via_owner):
-            if net != c["net"] and any(math.dist((x, y), pl[i]) < (via[0] + ck.w) / 2 + ck.c for _, pl in runs for i in range(len(pl))):
-                hit.add(cid)
-        gone |= hit
-    if gone:
-        keep = [i for i, cid in enumerate(via_owner) if cid not in gone]
-        vias[:] = [vias[i] for i in keep]
-        via_owner[:] = [via_owner[i] for i in keep]
-        lanes[:] = [ln for ln in lanes if ln["conn"] not in gone]
+        hit = _hit_conns(c, res[0], res[1], lanes, vias, via_owner, ck, gone, via)
+        order = sorted(hit, key=lambda k: hit[k])[:max_drop]
+        found = None
+        for k in range(1, len(order) + 1):
+            drop = set(order[:k])
+            keep_l = [ln for ln in lanes if ln["conn"] not in drop]
+            ki = [i for i, cid in enumerate(via_owner) if cid not in drop]
+            tmp = model.Checker(d)
+            _rebuild(d, tmp, keep_l, [vias[i] for i in ki], [via_owner[i] for i in ki])
+            r = _probe(tmp, ix, c, via, half=False)
+            if r:
+                found = (drop, r)
+                break
+            if d.get("deadline") and time.monotonic() > d["deadline"]:
+                break
+        if not found:
+            continue
+        drop, (runs, vs) = found
+        lanes[:] = [ln for ln in lanes if ln["conn"] not in drop]
+        ki = [i for i, cid in enumerate(via_owner) if cid not in drop]
+        vias[:] = [vias[i] for i in ki]
+        via_owner[:] = [via_owner[i] for i in ki]
+        _rebuild(d, ck, lanes, vias, via_owner)
+        _add(d, ck, c, runs, list(vs), lanes, vias, via_owner)
+        stat["freed_made"] = stat.get("freed_made", 0) + 1
+        for cid in sorted(drop):
+            dc = by_id.get(cid)
+            r = _probe(ck, ix, dc, via, half=True) if dc else None
+            if r:
+                _add(d, ck, dc, r[0], list(r[1]), lanes, vias, via_owner)
+                stat["dropped_remade"] = stat.get("dropped_remade", 0) + 1
+            else:
+                gone.add(cid)
+                stat["dropped_handed"] = stat.get("dropped_handed", 0) + 1
     return gone
