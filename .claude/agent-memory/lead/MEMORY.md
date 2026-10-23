@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: pin move → old champion's command from git show <reg commit>:router/candidates/*.json; 3 measuring steps, read scripts in step 1](plan_pin_move_spec_from_registration_commit.md) — d90n 10-22
 - [REVIEW: late-confirmed gain on a parked line → steps since its build ≥6 = ACTIVE at PLATEAU, cluster window + park clause](review_late_gain_on_parked_line_active_at_plateau.md) — v40 10-22
 - [PLAN: fast loop read → first compare rows' total_s to the suite's runtime_s; 2x+ = VOID by contention, re-rule as stored-state check](plan_fast_loop_read_runtime_vs_suite_first.md) — v43-fast 11 procs 10-22
 - [REVIEW: stop rule "more bar runs only shrink the bar" is wrong (gained board can turn flipper) → stop early only if gained board impossible for bar version](review_stop_rule_gained_board_can_turn_flipper.md) — d5az r4 10-22
