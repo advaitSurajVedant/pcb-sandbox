@@ -15,3 +15,4 @@ plan, and the e12 bump is a human file — so nothing was left to start without 
 
 **How to apply:** check bd ready for both roles is empty and every deferred bead waits on the owner before writing
 WAITING; keep options in letter order; Next lists what each answer starts. See [[review-park-last-active-line-never-idle-to-queued-reopen]] for the case where a reopen is already queued (then no WAITING).
+Also (c20261023-124331-c1): even when the owner's answer already said "small fixes, then wait for my plan", add a fresh short [human] line on the pause (pcb moves answered lines out, so the WAITING would lose its question).
