@@ -9,6 +9,8 @@ v1 (a43e6a07): job e11-bc1-screen-20261023-044108, r1 took 04:41-~07:50 (3 h+); 
 boards lost; r1 clean 42 (25/10/7) vs 45; share .600; report scoreboard/reports/e11-screen-dev-v2-bundle-core-v1.*;
 evaluated.txt "bundle-core@v1 a43e6a0 no". v1 state files archived in v1/.
 v2 (00ad2c8f): job e11-bc2-screen-20261023-080644 launched 08:06 PDT, gate clean (no waiver). r1 expected ~11:30-12:00.
+Poll 08:38: running, r1 not landed. Lead PLAN 10-23 08:11: v3 pending at v2's read = screen v3 next, pcb-d90n after;
+builder step 12 (2661b2a9) registered nothing, so v3 may never come.
 
 **Why:** the kit's state files (cfg.json, plan.json, job.txt, record.json, stop_check.json) are write-once at FIXED
 paths, so reusing the kit for version N+1 needs v<N>'s state moved to v<N>/ first (tools untouched, FIXES.md entry).
