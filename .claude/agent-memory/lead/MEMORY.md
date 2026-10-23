@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: owner's new plan with its own beads → retitle, step plan to M1 in notes, STEP 0 guards, old line FALLBACK](plan_owner_new_plan_with_own_beads.md) — bundle-core 10-23
 - [REVIEW: pin move queued to vN while v(N+k) screens → note on the pin task: YES re-points the pin (one measuring run)](review_pending_pin_move_repoint_on_screen_yes.md) — d90n/olus 10-23
 - [PLAN: fast loop with a retry lever near 600 s → route-only call + score-only call; stacked stage inside the retry's try](plan_fast_loop_split_route_and_score_calls.md) — vmu9 10-23
 - [PLAN: register rule side clause (no counted X in any row) → scope to rows the lever acts on; other-mode losses = unclean, not veto](plan_register_side_clause_scope_to_lever_mode.md) — fvf0 h1 10-22
