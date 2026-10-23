@@ -1,0 +1,996 @@
+{
+ "ok": true,
+ "tool": "runs/referee/pcb-yca1/read_core.py",
+ "candidate": "bundle-core@v1",
+ "router_commit": "a43e6a07",
+ "release": "e11",
+ "suite": "dev-v2-rs2",
+ "mode": "stopped",
+ "job": "e11-bc1-screen-20261023-044108",
+ "job_exit": "stopped",
+ "rows_sha256": {
+  "bar1": "9a7ca124a35051fb56f864e1567566ffb265c1b778685eb4b820a342e2ce4ce2",
+  "bar2": "bd72623a72fba7e0c4e3660f4e78a38031046438eecbfd2d7770e670c92f151f",
+  "bar3": "efcc43ae38f89fc6353c6a48af36e4793e6def16116d8d9e82e57494741e500e",
+  "cand1": "8bdb3ea9d47704f5c964769ec57e204b65991a00959ef642ab01b521e04e4694"
+ },
+ "reader_used": [
+  "only_e12_stage"
+ ],
+ "line_gain": {
+  "verdict": "no",
+  "rule": "lead's stop rule in pcb-yca1 after run 1 (job stopped): (a) 4 of v40's 45 boards unclean in run 1 (pcbench__74Logic_SA_ADC_SA-ADC, pcbench__Thremal-Printer_thermal_printer, pcbench__kitspace_dropbot-front-panel, pcbench__srambo_1_srambo_1): lost >= 1 whatever runs 2-3 read; run 1 clean 42 vs 45",
+  "vs": "fr-keepout@v40 (e11 r1-r3 on dev-v2-rs2, provisional router champion; pcb-16b5, pcb-d5az)"
+ },
+ "decide": {
+  "verdict": "no",
+  "rule": "lead's stop rule in pcb-yca1 after run 1 (job stopped): (a) 4 of v40's 45 boards unclean in run 1 (pcbench__74Logic_SA_ADC_SA-ADC, pcbench__Thremal-Printer_thermal_printer, pcbench__kitspace_dropbot-front-panel, pcbench__srambo_1_srambo_1): lost >= 1 whatever runs 2-3 read; run 1 clean 42 vs 45",
+  "lost_r1": [
+   "pcbench__74Logic_SA_ADC_SA-ADC",
+   "pcbench__Thremal-Printer_thermal_printer",
+   "pcbench__kitspace_dropbot-front-panel",
+   "pcbench__srambo_1_srambo_1"
+  ],
+  "outside_r1": [
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4"
+  ]
+ },
+ "bar_every_per_band": {
+  "small": 26,
+  "medium": 11,
+  "large": 8
+ },
+ "cand_clean_per_run": [
+  {
+   "all": 42,
+   "small": 25,
+   "medium": 10,
+   "large": 7
+  }
+ ],
+ "m1": [
+  {
+   "clean": {
+    "small": 25,
+    "medium": 10,
+    "sum": 35
+   },
+   "bar": {
+    "small": 26,
+    "medium": 11,
+    "sum": 37
+   },
+   "lost": [
+    {
+     "board": "pcbench__Thremal-Printer_thermal_printer",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 0.9864864864864865,
+     "opens": 1,
+     "T3": 1,
+     "counted_types": {
+      "annular_width": 1
+     },
+     "runtime_s": 63.934,
+     "unconnected_legal": 1,
+     "error_types": {
+      "annular_width": 1
+     },
+     "error": null,
+     "band": "small"
+    },
+    {
+     "board": "pcbench__srambo_1_srambo_1",
+     "status": "ok",
+     "T0": true,
+     "T1": 0,
+     "T2": 0.9924242424242424,
+     "opens": 1,
+     "T3": 0,
+     "counted_types": {},
+     "runtime_s": 475.248,
+     "unconnected_legal": 1,
+     "error_types": {
+      "solder_mask_bridge": 96
+     },
+     "error": null,
+     "band": "medium"
+    }
+   ],
+   "t0_t1": [],
+   "facts_for_lead": {
+    "small_ge_26": false,
+    "medium_ge_11": false,
+    "no_t0_t1": true,
+    "share_ge_0_8": false
+   }
+  }
+ ],
+ "share": [
+  {
+   "small": {
+    "boards": 26,
+    "found": 389,
+    "made": 278,
+    "handed_off": {
+     "frees_room": 51,
+     "no_direct_path": 60
+    },
+    "core_s": 0.0,
+    "core_s_boards": 0,
+    "share": 0.714653,
+    "unexplained": 0
+   },
+   "medium": {
+    "boards": 13,
+    "found": 464,
+    "made": 234,
+    "handed_off": {
+     "core_time_limit": 27,
+     "frees_room": 41,
+     "no_common_layer": 20,
+     "no_direct_path": 142
+    },
+    "core_s": 0.0,
+    "core_s_boards": 0,
+    "share": 0.50431,
+    "unexplained": 0
+   },
+   "both": {
+    "boards": 39,
+    "found": 853,
+    "made": 512,
+    "handed_off": {
+     "core_time_limit": 27,
+     "frees_room": 92,
+     "no_common_layer": 20,
+     "no_direct_path": 202
+    },
+    "core_s": 0.0,
+    "core_s_boards": 0,
+    "share": 0.600234,
+    "unexplained": 0
+   },
+   "no_summary": [],
+   "bad_summary": [],
+   "other_keys": {
+    "req": 39
+   },
+   "per_board": [
+    {
+     "board": "pcbench__4_digit_hex_display_4_digit_display",
+     "band": "medium",
+     "found": 30,
+     "made": 30,
+     "handed_off": {},
+     "core_s": null
+    },
+    {
+     "board": "pcbench__AVR-ZIF-Programmer_AVR-ZIF-Prog",
+     "band": "medium",
+     "found": 35,
+     "made": 27,
+     "handed_off": {
+      "no_direct_path": 6,
+      "core_time_limit": 2
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver",
+     "band": "medium",
+     "found": 26,
+     "made": 19,
+     "handed_off": {
+      "no_direct_path": 1,
+      "frees_room": 6
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__ESPLux_Board",
+     "band": "small",
+     "found": 25,
+     "made": 11,
+     "handed_off": {
+      "no_direct_path": 7,
+      "frees_room": 7
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__NRC2016_usb_sio",
+     "band": "medium",
+     "found": 44,
+     "made": 18,
+     "handed_off": {
+      "no_direct_path": 7,
+      "core_time_limit": 8,
+      "frees_room": 11
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__Neptune-Hardware_DataAcquisitionBoard",
+     "band": "small",
+     "found": 22,
+     "made": 21,
+     "handed_off": {
+      "frees_room": 1
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__NiMH-Charger_NiMH_Charger",
+     "band": "small",
+     "found": 17,
+     "made": 17,
+     "handed_off": {},
+     "core_s": null
+    },
+    {
+     "board": "pcbench__PCB_serie_led_strip",
+     "band": "small",
+     "found": 0,
+     "made": 0,
+     "handed_off": {},
+     "core_s": null
+    },
+    {
+     "board": "pcbench__RASPMINI_RASPmini",
+     "band": "small",
+     "found": 20,
+     "made": 10,
+     "handed_off": {
+      "no_direct_path": 5,
+      "frees_room": 5
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__SynthDrumTrigger_Synth_Drum_Trigger",
+     "band": "small",
+     "found": 13,
+     "made": 13,
+     "handed_off": {},
+     "core_s": null
+    },
+    {
+     "board": "pcbench__ThinkerShield_ThinkerShield",
+     "band": "medium",
+     "found": 7,
+     "made": 5,
+     "handed_off": {
+      "frees_room": 2
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__Thremal-Printer_thermal_printer",
+     "band": "small",
+     "found": 50,
+     "made": 25,
+     "handed_off": {
+      "no_direct_path": 11,
+      "frees_room": 14
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__USBtin_USBtin",
+     "band": "small",
+     "found": 13,
+     "made": 13,
+     "handed_off": {},
+     "core_s": null
+    },
+    {
+     "board": "pcbench__beast-phat_beast-phat",
+     "band": "small",
+     "found": 22,
+     "made": 12,
+     "handed_off": {
+      "no_direct_path": 9,
+      "frees_room": 1
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__bypass_crossmix_bypass_crossmix",
+     "band": "medium",
+     "found": 42,
+     "made": 25,
+     "handed_off": {
+      "no_direct_path": 10,
+      "no_common_layer": 1,
+      "frees_room": 6
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__cat-trainer_teensy_base_pcb",
+     "band": "small",
+     "found": 16,
+     "made": 12,
+     "handed_off": {
+      "no_direct_path": 3,
+      "frees_room": 1
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__cobwebb-junction-box_CobwebbJunctionBox",
+     "band": "small",
+     "found": 2,
+     "made": 2,
+     "handed_off": {},
+     "core_s": null
+    },
+    {
+     "board": "pcbench__deskbot_breakout",
+     "band": "small",
+     "found": 28,
+     "made": 21,
+     "handed_off": {
+      "no_direct_path": 5,
+      "frees_room": 2
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__esp-leipa_esp-12",
+     "band": "small",
+     "found": 0,
+     "made": 0,
+     "handed_off": {},
+     "core_s": null
+    },
+    {
+     "board": "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc",
+     "band": "small",
+     "found": 19,
+     "made": 12,
+     "handed_off": {
+      "no_direct_path": 2,
+      "frees_room": 5
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__kitspace_PIS",
+     "band": "small",
+     "found": 29,
+     "made": 18,
+     "handed_off": {
+      "no_direct_path": 7,
+      "frees_room": 4
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__kitspace_RPi_shield",
+     "band": "small",
+     "found": 0,
+     "made": 0,
+     "handed_off": {},
+     "core_s": null
+    },
+    {
+     "board": "pcbench__kitspace_flypi",
+     "band": "medium",
+     "found": 54,
+     "made": 36,
+     "handed_off": {
+      "no_direct_path": 9,
+      "core_time_limit": 8,
+      "frees_room": 1
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__kitspace_led_driver",
+     "band": "small",
+     "found": 11,
+     "made": 7,
+     "handed_off": {
+      "no_direct_path": 1,
+      "frees_room": 3
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__kitspace_ss_relay",
+     "band": "small",
+     "found": 6,
+     "made": 5,
+     "handed_off": {
+      "frees_room": 1
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__kitspace_trans_switch_volt_amp",
+     "band": "medium",
+     "found": 6,
+     "made": 6,
+     "handed_off": {},
+     "core_s": null
+    },
+    {
+     "board": "pcbench__kitspace_tt_nano_HAT_b1",
+     "band": "small",
+     "found": 10,
+     "made": 9,
+     "handed_off": {
+      "no_direct_path": 1
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__makerspace-emonth_load_box",
+     "band": "medium",
+     "found": 14,
+     "made": 14,
+     "handed_off": {},
+     "core_s": null
+    },
+    {
+     "board": "pcbench__mearm-base-pcb_ServoPCB",
+     "band": "small",
+     "found": 11,
+     "made": 5,
+     "handed_off": {
+      "no_direct_path": 4,
+      "frees_room": 2
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__mechkeys_isp",
+     "band": "small",
+     "found": 11,
+     "made": 8,
+     "handed_off": {
+      "no_direct_path": 1,
+      "frees_room": 2
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__mechkeys_lfk78-jtag",
+     "band": "small",
+     "found": 10,
+     "made": 8,
+     "handed_off": {
+      "no_direct_path": 1,
+      "frees_room": 1
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__mini-whip_mini-whip",
+     "band": "small",
+     "found": 6,
+     "made": 6,
+     "handed_off": {},
+     "core_s": null
+    },
+    {
+     "board": "pcbench__nRF24breakoutBoard_nRF24-breakout",
+     "band": "small",
+     "found": 4,
+     "made": 4,
+     "handed_off": {},
+     "core_s": null
+    },
+    {
+     "board": "pcbench__nunchuk_rf_hw_NunchukRF_V3",
+     "band": "medium",
+     "found": 41,
+     "made": 6,
+     "handed_off": {
+      "no_direct_path": 19,
+      "no_common_layer": 5,
+      "frees_room": 11
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__ponchoeduciaaiot_ponchoeduciaaiot",
+     "band": "medium",
+     "found": 59,
+     "made": 36,
+     "handed_off": {
+      "no_direct_path": 21,
+      "frees_room": 2
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__prog-cc-100mA_prog-cc-100mA",
+     "band": "small",
+     "found": 36,
+     "made": 31,
+     "handed_off": {
+      "no_direct_path": 3,
+      "frees_room": 2
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__rotorcontrol_nanomount",
+     "band": "small",
+     "found": 8,
+     "made": 8,
+     "handed_off": {},
+     "core_s": null
+    },
+    {
+     "board": "pcbench__srambo_1_srambo_1",
+     "band": "medium",
+     "found": 99,
+     "made": 6,
+     "handed_off": {
+      "no_common_layer": 14,
+      "no_direct_path": 68,
+      "core_time_limit": 9,
+      "frees_room": 2
+     },
+     "core_s": null
+    },
+    {
+     "board": "pcbench__wavegen_waveform-generator",
+     "band": "medium",
+     "found": 7,
+     "made": 6,
+     "handed_off": {
+      "no_direct_path": 1
+     },
+     "core_s": null
+    }
+   ]
+  }
+ ],
+ "m2": {
+  "rows": [
+   {
+    "board": "pcbench__74Logic_SA_ADC_SA-ADC",
+    "v40": [
+     0,
+     0,
+     0
+    ],
+    "v40_min": 0,
+    "v40_median": 0,
+    "v40_max": 0,
+    "v40_opens": [
+     1,
+     1,
+     1
+    ],
+    "cand": [
+     15
+    ],
+    "cand_opens": [
+     16
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__Aleste-520EX_aleste",
+    "v40": [
+     441,
+     654,
+     447
+    ],
+    "v40_min": 441,
+    "v40_median": 447,
+    "v40_max": 654,
+    "v40_opens": [
+     444,
+     655,
+     450
+    ],
+    "cand": [
+     1584
+    ],
+    "cand_opens": [
+     1584
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__AmpOne_dev-AmpOne",
+    "v40": [
+     0,
+     0,
+     0
+    ],
+    "v40_min": 0,
+    "v40_median": 0,
+    "v40_max": 0,
+    "v40_opens": [
+     0,
+     0,
+     0
+    ],
+    "cand": [
+     0
+    ],
+    "cand_opens": [
+     0
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+    "v40": [
+     1,
+     1,
+     1
+    ],
+    "v40_min": 1,
+    "v40_median": 1,
+    "v40_max": 1,
+    "v40_opens": [
+     3,
+     3,
+     3
+    ],
+    "cand": [
+     0
+    ],
+    "cand_opens": [
+     2
+    ],
+    "below_min": [
+     true
+    ]
+   },
+   {
+    "board": "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield",
+    "v40": [
+     12,
+     13,
+     13
+    ],
+    "v40_min": 12,
+    "v40_median": 13,
+    "v40_max": 13,
+    "v40_opens": [
+     13,
+     14,
+     14
+    ],
+    "cand": [
+     49
+    ],
+    "cand_opens": [
+     50
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+    "v40": [
+     17,
+     17,
+     18
+    ],
+    "v40_min": 17,
+    "v40_median": 17,
+    "v40_max": 18,
+    "v40_opens": [
+     19,
+     19,
+     20
+    ],
+    "cand": [
+     21
+    ],
+    "cand_opens": [
+     23
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__badge2016_Badge_init",
+    "v40": [
+     0,
+     0,
+     0
+    ],
+    "v40_min": 0,
+    "v40_median": 0,
+    "v40_max": 0,
+    "v40_opens": [
+     4,
+     4,
+     4
+    ],
+    "cand": [
+     0
+    ],
+    "cand_opens": [
+     4
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__f.60_keyboard",
+    "v40": [
+     0,
+     0,
+     0
+    ],
+    "v40_min": 0,
+    "v40_median": 0,
+    "v40_max": 0,
+    "v40_opens": [
+     0,
+     0,
+     0
+    ],
+    "cand": [
+     0
+    ],
+    "cand_opens": [
+     0
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__karabas-nano_karabas-nano-revB",
+    "v40": [
+     40,
+     39,
+     41
+    ],
+    "v40_min": 39,
+    "v40_median": 40,
+    "v40_max": 41,
+    "v40_opens": [
+     46,
+     45,
+     47
+    ],
+    "cand": [
+     123
+    ],
+    "cand_opens": [
+     129
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_120-channel-test-board",
+    "v40": [
+     69,
+     69,
+     69
+    ],
+    "v40_min": 69,
+    "v40_median": 69,
+    "v40_max": 69,
+    "v40_opens": [
+     69,
+     69,
+     69
+    ],
+    "cand": [
+     71
+    ],
+    "cand_opens": [
+     71
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_BalthazarKeyboard3-keycaps",
+    "v40": [
+     4,
+     5,
+     5
+    ],
+    "v40_min": 4,
+    "v40_median": 5,
+    "v40_max": 5,
+    "v40_opens": [
+     4,
+     5,
+     5
+    ],
+    "cand": [
+     7
+    ],
+    "cand_opens": [
+     7
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_Control_20Board",
+    "v40": [
+     0,
+     0,
+     0
+    ],
+    "v40_min": 0,
+    "v40_median": 0,
+    "v40_max": 0,
+    "v40_opens": [
+     0,
+     0,
+     0
+    ],
+    "cand": [
+     0
+    ],
+    "cand_opens": [
+     0
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_PSLab",
+    "v40": [
+     68,
+     59,
+     60
+    ],
+    "v40_min": 59,
+    "v40_median": 60,
+    "v40_max": 68,
+    "v40_opens": [
+     68,
+     59,
+     60
+    ],
+    "cand": [
+     70
+    ],
+    "cand_opens": [
+     70
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__kitspace_dropbot-front-panel",
+    "v40": [
+     0,
+     0,
+     0
+    ],
+    "v40_min": 0,
+    "v40_median": 0,
+    "v40_max": 0,
+    "v40_opens": [
+     0,
+     0,
+     0
+    ],
+    "cand": [
+     45
+    ],
+    "cand_opens": [
+     45
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__mppt-2420-hc_mppt-2420-hc",
+    "v40": [
+     0,
+     0,
+     0
+    ],
+    "v40_min": 0,
+    "v40_median": 0,
+    "v40_max": 0,
+    "v40_opens": [
+     8,
+     8,
+     8
+    ],
+    "cand": [
+     0
+    ],
+    "cand_opens": [
+     8
+    ],
+    "below_min": [
+     false
+    ]
+   },
+   {
+    "board": "pcbench__pwm-2420-lus_pwm-2420-lus",
+    "v40": [
+     5,
+     5,
+     5
+    ],
+    "v40_min": 5,
+    "v40_median": 5,
+    "v40_max": 5,
+    "v40_opens": [
+     5,
+     5,
+     5
+    ],
+    "cand": [
+     3
+    ],
+    "cand_opens": [
+     3
+    ],
+    "below_min": [
+     true
+    ]
+   },
+   {
+    "board": "pcbench__tiny-8088_Computer",
+    "v40": [
+     0,
+     0,
+     0
+    ],
+    "v40_min": 0,
+    "v40_median": 0,
+    "v40_max": 0,
+    "v40_opens": [
+     0,
+     0,
+     0
+    ],
+    "cand": [
+     0
+    ],
+    "cand_opens": [
+     0
+    ],
+    "below_min": [
+     false
+    ]
+   }
+  ],
+  "below_min_per_run": [
+   2
+  ],
+  "below_min_every_run": 2,
+  "large_clean_per_run": [
+   7
+  ],
+  "bar_large_every": 8
+ },
+ "censored": [
+  []
+ ],
+ "tidy_needed": false
+}
