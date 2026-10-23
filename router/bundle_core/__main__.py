@@ -44,6 +44,12 @@ def main(argv):
         if r.returncode != 0 or not dst.exists():
             shutil.copyfile(mid, dst)  # never lose the core copper
             st["handoff_failed"] = (r.stderr or "")[-200:]
+    found, made = int(st.get("ribbon_conns", 0)), int(st.get("core_total", 0))
+    why = dict(st.get("left_reasons") or {})
+    rest = found - made - sum(why.values())
+    if rest > 0:
+        why["not_placed_in_corridor"] = rest
+    print("BUNDLE_CORE_SUMMARY " + json.dumps({"found": found, "made": made, "handed_off": why}))
     print(json.dumps(st))
 
 

@@ -17,8 +17,9 @@ def test_stub_goes_around_a_foreign_pad():
 
 
 def test_route2_uses_a_via_when_a_wall_blocks_one_layer():
-    wall = ((4.8, 1.0, 5.2, 19.0), ["F.Cu"])  # a foreign pad wall on F.Cu only
-    ck = model.Checker(_d([wall, ((2.8, 4.8, 3.2, 5.2), None), ((6.8, 4.8, 7.2, 5.2), None)]))
+    wall = ((6.0, 1.0, 6.4, 19.0), ["F.Cu"])  # F.Cu wall near Q: the end must be on B.Cu
+    wall2 = ((4.0, 1.0, 4.4, 19.0), ["B.Cu"])  # B.Cu wall near P: the start must be on F.Cu
+    ck = model.Checker(_d([wall, wall2, ((2.8, 4.8, 3.2, 5.2), None), ((6.8, 4.8, 7.2, 5.2), None)]))
     ix = stubs.Index(ck)
     P, Q = (3.0, 5.0), (7.0, 5.0)
     res = stubs.route2(ck, ix, "A", P, Q, (0.6, 0.3))
