@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: finisher closes last opens on stored runs → noise file T3_by_run first (Hort 1,1,0); gate on "scores clean", PART 1 re-score](plan_opens_closed_is_not_clean_check_t3_rows.md) — E066 s2 10-24
 - [PLAN: "time left" table → cap = suite manifest wall (rs2 600 s, eval/suites/rs/), not router budget_s 560; formula in the bead](plan_time_left_uses_harness_wall_not_router_budget.md) — E066 s1 10-24
 - [PLAN: 4 learn tries lost (few labels; then own labels but no headroom: order 1/20) → no 5th learn exp without a choice that matters; slot empty + trigger](plan_learn_bet_fails_twice_switch_to_dense_target.md) — E060-64 10-23
 - [PLAN: directive linked only to stopped exps reads "planned" → directive read --exp <OPEN ids only> re-links; core-first lost twice → act last (E066)](plan_relink_directive_from_stopped_experiment.md) — D005 10-23, 10-24

@@ -23,6 +23,12 @@
    "cycle": "20261024-011333-c1",
    "by": "builder",
    "note": "Build bundle-shift finisher, try on Horticulture, ExG, pwm-2420, nunchuk"
+  },
+  {
+   "when": "2026-10-24T01:30:26",
+   "cycle": "20261024-012604-c1",
+   "by": "builder",
+   "note": "Step 3: score Horticulture with real scorer, try smaller shifts on run 3"
   }
  ],
  "status": "running",
