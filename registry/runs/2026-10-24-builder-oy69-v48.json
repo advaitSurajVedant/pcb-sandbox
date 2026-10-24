@@ -1,0 +1,7 @@
+{"run_id": "2026-10-24-builder-oy69-v48", "role": "builder", "task": "pcb-oy69", "experiment": "E082", "version": "fr-keepout-v48",
+ "hypothesis": "sending Freerouting the board's own rules (pad-local clearance, legal via padstacks, edge clearance) stops legalize deleting copper and the scorer rejecting our vias",
+ "commit": "f73d47b8 + working tree (router/fr_keepout/rules.py, __main__.py, reroute.py, keepout.py, router/candidates/fr-keepout.json)",
+ "config": {"budget_s": 150, "switch": "v47 command plus --board-rules"},
+ "dataset": "static DSN check on 8 boards; one smoke route of clock_cb2", "seeds": [0], "budget": {"wall_s": 150, "gpu_h": 0}, "used": {"wall_s": 67, "gpu_h": 0},
+ "outputs": ["runs/builder/e082/static.json", "runs/builder/e082/smoke/out.kicad_pcb"],
+ "informational_metrics": {"smoke_clock_cb2_vias": "16 vias 0.66/0.4 (annular 0.13), were 0.6/0.4 (0.10)"}}

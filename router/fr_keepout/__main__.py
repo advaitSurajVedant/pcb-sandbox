@@ -18,7 +18,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import snaps, bundle_step, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
+from router.fr_keepout import rules as board_rules, snaps, bundle_step, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -474,6 +474,7 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
         if clr_floor:
             text = keepout.clamp_dsn(text, {**minima, "min_clearance": max(minima.get("min_clearance", 0), clr_floor)})
     text, info["edge_keepouts_grown"] = keepout.inflate_edge_keepouts(text, minima.get("min_copper_edge_clearance", 0))
+    text, info["board_rules"] = board_rules.apply_board_rules(text, sexpr.parse_file(inp), minima)
     if BUNDLE_FIRST:  # pcb-foii: nets of predicted bundles first in the DSN network section
         from router.fr_keepout import bundles, netorder
         data = bundles.compute_sub(inp)
@@ -665,6 +666,9 @@ if __name__ == "__main__":
     if "--no-fallback" in a:
         a.remove("--no-fallback")
         FALLBACK = False
+    if "--board-rules" in a:
+        a.remove("--board-rules")
+        board_rules.ENABLED = True
     if "--mask-clearance" in a:
         a.remove("--mask-clearance")
         MASK_CLEARANCE = True

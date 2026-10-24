@@ -11,9 +11,18 @@
  "why_budget": "code + static check + register; bus-arm rerun job; read",
  "why_new": "E001 set DSN widths to board minima blind; E081 measured which rule disagrees per removed wire: pad-local clearance, via annular after truncation, edge clearance. None of these was ever sent to Freerouting.",
  "bugfix": "The DSN we send Freerouting lacks pad-local clearances (P8000 mount holes 4.3 mm, sent 0.254; ExG 0.77), its via padstack breaks the annular minimum once drill is truncated to 1 um in the SES (0.304 < 0.3048; annular 0.127 and 0.10 < 0.13), and its edge clearance is 0.254 where the board says 0.3. Legalize and the scorer then delete or reject that copper (E081: 124 of 162 removals and errors).",
- "steps": [],
- "status": "planned",
- "versions": [],
+ "steps": [
+  {
+   "when": "2026-10-24T15:07:48",
+   "cycle": "20261024-150056-c1",
+   "by": "builder",
+   "note": "tell Freerouting board rules: pad clearance, legal vias, edge"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v48"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -42,6 +51,12 @@
    "by": "lead",
    "cycle": "20261024-150056-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-24T15:10:38",
+   "by": "builder",
+   "cycle": "20261024-150056-c1",
+   "what": "version fr-keepout-v48 registered"
   }
  ]
 }
