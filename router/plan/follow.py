@@ -5,7 +5,9 @@ corridors(path, d, rb, grid, pitch, budget_s) -> (r, stats): r has the shape of 
 A ribbon is mapped to the plan's chunks through its member connections (same net, nearest end points). Its corridor =
 the tiles of those chunks' paths plus the tiles of its two ends, grown by one tile. Hardest first = largest history
 cost on the path. A ribbon whose path crosses an overfull edge (or has no path) is skipped: Freerouting lays it."""
+import json
 import math
+import os
 
 from router.fr_keepout import corridors as C
 
@@ -61,7 +63,11 @@ LAST = {}  # the plan of the last corridors() call (read by lay_rest)
 def corridors(path, d, rb, grid, pitch, budget_s=60.0):
     from . import extract  # needs pcbnew
     m = extract.extract(str(path))
-    p = traffic.plan(m, budget_s)
+    hook = None
+    if os.environ.get("PCB_PRIOR_PEN"):  # E076 (default off): chunk tile costs precomputed by learn.corridor.pencache
+        pens = json.load(open(os.environ["PCB_PRIOR_PEN"]))
+        hook = lambda m_, g_, ch_: pens  # noqa: E731
+    p = traffic.plan(m, budget_s, prior=hook)
     g, W, H = p["grid_obj"], p["grid"]["W"], p["grid"]["H"]
     over = set(tuple(e) for e in p["overfull"])
     LAST.clear()

@@ -47,6 +47,12 @@
    "cycle": "20261024-130455-c1",
    "by": "builder",
    "note": "check (a) PASS 0.822 vs 0.635 at 2x (1x 0.668 vs 0.414); check (b): overfull 350 on vs 424 off (-17%), given room 684 on vs 692 off (informational)"
+  },
+  {
+   "when": "2026-10-24T13:44:38",
+   "cycle": "20261024-132931-c1",
+   "by": "builder",
+   "note": "prior option in route job + dry on 2 boards"
   }
  ],
  "status": "running",
