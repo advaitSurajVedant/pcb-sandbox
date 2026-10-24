@@ -37,11 +37,11 @@
    "note": "step2 gate MISSED: 0/17 pass (2 reach 20% legally but over 120 s); made 664/6358 (10%)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "On the large boards our bus router lays too little in time: a wider bus rule grouped 56% of the connections but it still laid only 10% (0 of 17 boards at 20% within 120 s); time and no free path past its own copper limit it, not the bus rule.",
  "created": "2026-10-23T21:18:11",
  "by": "lead",
  "cycle": "20261023-211435-c1",
@@ -78,10 +78,17 @@
    "by": "lead",
    "cycle": "20261023-211435-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-24T00:52:50",
+   "by": "lead",
+   "cycle": "20261024-005102-c1",
+   "what": "stopped: On the large boards our bus router lays too little in time: a wider bus rule grouped 56% of the connections but it still laid only 10% (0 of 17 boards at 20% within 120 s); time and no free path past its own copper limit it, not the bus rule."
   }
  ],
  "directives": [
   "D003",
   "D005"
- ]
+ ],
+ "ended": "2026-10-24T00:52:50"
 }

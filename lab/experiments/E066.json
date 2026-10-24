@@ -1,0 +1,62 @@
+{
+ "id": "E066",
+ "title": "Bundle finisher: after Router v40 ends with opens, close them by moving whole bundles aside",
+ "directive": "D003",
+ "line": "bundle-finish",
+ "lever": "finish",
+ "hypothesis": "Router v40 leaves 11 of 56 dev-v2 boards unclean (9 large) with a few to about 50 open connections. If our own finisher takes v40's end board and, for each open connection, finds the bundle of parallel wires that blocks it and shifts that whole bundle (or re-lays it beside its neighbours) to open a path, it closes the opens legally: at least 1 more large board clean (a gain by the rule) and no board lost, because it acts only on boards that end with opens.",
+ "change": "router/bundle_finish/ (new), using router/bundle_core's ribbon and grid code: read v40's end board, list its open connections, group the copper near each into bundles, try shift-the-whole-bundle moves and re-lay the open connection, keep a move only if the board stays legal (no short, no new DRC error); runs after v40's stages and only on boards with opens, within the time v40 leaves before the board's time cap. Freerouting and v40's settings unchanged.",
+ "check": "Step 1 (builder, informational, on v40's STORED end boards, no Freerouting run): the time v40 leaves before the cap on each unclean board, and how many opens the finisher closes legally in that time. Gate: all opens closed on at least 1 large or 2 boards within the time left; else one more step on the main blocker, then stop if still none. Decides (Referee, one run on all of dev-v2 against Router v40 by the gain rule): at least 2 more boards clean in every run or 1 more large board, no board lost that v40 has clean in every run, no T0 or T1 failure added.",
+ "budget": 5,
+ "why_budget": "1 measure + first finisher on stored boards, 1 fix of the main blocker, 1 wire into the v40 pipeline and register, 1 Referee read, 1 spare",
+ "why_new": "The core (E059, E065) laid buses FIRST and cost boards v40 cleans and ran out of time on the large boards. This acts LAST, only on v40's end board where opens remain, so it cannot lose a clean board, and it moves whole bundles to make room (the owner's D003), which no finisher tried; it is developed on stored end boards, no Freerouting run needed.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T00:53:07",
+ "by": "lead",
+ "cycle": "20261024-005102-c1",
+ "similar": [
+  {
+   "id": "E065",
+   "score": 0.46
+  },
+  {
+   "id": "E059",
+   "score": 0.37
+  },
+  {
+   "id": "E058",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-24T00:53:07",
+   "by": "lead",
+   "cycle": "20261024-005102-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T00:53:21",
+   "by": "lead",
+   "cycle": "20261024-005102-c1",
+   "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-24T00:53:26",
+   "by": "lead",
+   "cycle": "20261024-005102-c1",
+   "what": "also carries out D002"
+  }
+ ],
+ "directives": [
+  "D005",
+  "D002"
+ ]
+}
