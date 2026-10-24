@@ -1,0 +1,47 @@
+{
+ "id": "E082",
+ "title": "Rules match: give Freerouting the board's own rules (pad clearance, legal vias, edge)",
+ "directive": "D005",
+ "line": "fr-wrapper",
+ "lever": "fr-wrapper",
+ "hypothesis": "Most copper Router v40 deletes or gets rejected on the hard boards breaks a rule Freerouting was never told (E081, share 0.77). Telling it the board's own rules makes Freerouting's output legal as laid, so legalize stops opening connections (ExG 1 to 24, P8000 1 to 26) and the vias we add stop raising DRC errors (bobc_matrix_clock 54, clock_cb2 2).",
+ "change": "New version from fr-keepout-v47 (v40 plus stage snapshots), nothing else changed: (a) every pad whose own clearance exceeds its net class's goes into the DSN with that clearance (a keepout ring or a per-pad clearance class Freerouting honours); (b) the via padstack sent to Freerouting meets min drill, min diameter and min annular together, and vias read back from the SES are written with that padstack's exact size and drill (no 1 um truncation); (c) the DSN boundary clearance is the board's copper-to-edge clearance. Freerouting's settings are untouched.",
+ "check": "Referee screen on dev-v2 (3-run job, stop at no gain after run 1) against Router v40, with PCB_STAGES=1, autopsy on the unclean boards. Pre-ruled: (1) the fix took if opens added by legalize fall by half summed over the 11 boards v40 never cleans (55 now; ExG 23, P8000 25) and vias we add raise 0 annular/drill errors; else stop, naming the rule still broken. (2) gain if at least one of those 11 boards is clean and no board v40 cleaned in all its bar runs is lost; fix took but no new clean board -> inconclusive, lesson = Freerouting's own output (292 opens) is the bigger part. Side measure (builder job): E077's bus arm rerun with the new version on bobc_matrix_clock, clock_cb2, 120-channel-test-board; clean on 2 or more -> buses are the lever (D002, D003), next bet lays buses ourselves.",
+ "budget": 3,
+ "why_budget": "code + static check + register; bus-arm rerun job; read",
+ "why_new": "E001 set DSN widths to board minima blind; E081 measured which rule disagrees per removed wire: pad-local clearance, via annular after truncation, edge clearance. None of these was ever sent to Freerouting.",
+ "bugfix": "The DSN we send Freerouting lacks pad-local clearances (P8000 mount holes 4.3 mm, sent 0.254; ExG 0.77), its via padstack breaks the annular minimum once drill is truncated to 1 um in the SES (0.304 < 0.3048; annular 0.127 and 0.10 < 0.13), and its edge clearance is 0.254 where the board says 0.3. Legalize and the scorer then delete or reject that copper (E081: 124 of 162 removals and errors).",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T15:03:02",
+ "by": "lead",
+ "cycle": "20261024-150056-c1",
+ "similar": [
+  {
+   "id": "E081",
+   "score": 0.36
+  },
+  {
+   "id": "E012",
+   "score": 0.26
+  },
+  {
+   "id": "E030",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "free and walled opens added by legalize on OpenHardwareExG, P8000_WDC_Emulator (Freerouting's output 1 open each, after legalize 24 and 26; 55 added over the 10 boards); annular/drill errors on vias we add: bobc_matrix_clock 54, clock_cb2 2 (bus arm, 0 opens); rules disagree on 124 of 162 removals and errors (E081)",
+ "history": [
+  {
+   "when": "2026-10-24T15:03:02",
+   "by": "lead",
+   "cycle": "20261024-150056-c1",
+   "what": "created"
+  }
+ ]
+}
