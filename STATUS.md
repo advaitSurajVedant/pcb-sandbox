@@ -9,6 +9,7 @@
 - Placement stays closed while routing is the gap. No answer needed.
 - Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8 small/medium/large; e11, all 3 runs). Placement: joint-search-v5, 21 of 35 on place-v2 (19 in its last runs). Hidden-test runs in October: 4 of 4 used.
 - [human] The scorer update for tidier routing (version e12) still has not landed: the version file reads e11 at 11:59. The question: approve it once more in pcb's requests list, where it shows as a scorer release that needs you? Yes: the Referee records e12 (no board's tier changes) and re-measures placement with Router v40 inside, one run. No: nothing changes; the new work does not need it. I would approve it, since you asked for it four times. If you don't answer, the new work goes on and the re-measure waits.
+  - [answer from the human, 2026-10-24 12:01] Yes: I approve the e12 scorer release in the requests list; the Referee may record it and re-measure placement once.
 - [human] The supervisor asks to block long runs started in the background inside a step (they die with the step; fifth lost run today). Yes: a small check refuses them and points to the job tool. No: the supervisor keeps noting each lost run. I would say yes. If you don't answer, nothing changes; the builder's tasks already say "foreground only".
 - Spend today: $34 of $140 at 11:56.
 
