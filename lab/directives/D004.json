@@ -10,7 +10,7 @@
  "experiments": [
   "E060"
  ],
- "result": "The network training has now run (10-23, about 19:55, 6 seconds on the processor): trained on 42 boards, tested on 14 held back. It did not yet pass its test: it ranked the connections that stay open BELOW the others (score 0.25, where 0.5 is guessing and the bar is 0.75), and ordered the held-back boards by difficulty only loosely (0.52, bar 0.6). A score that far below guessing usually means something is flipped or mismatched, so the next step looks for that bug, fixes it and reruns, with 5 seeds. The weights and numbers are kept in runs/builder/e060/.",
+ "result": "The training ran (step 2: CPU, 6 s; 42 boards to learn from, 14 held back). Step 3 fixed it: a connection's own numbers compared with its board's typical values, and a short training. On the 14 held-back boards it now ranks the connections that stay open above the rest at 0.80 (bar 0.75; 0.5 = guessing) and orders the boards by difficulty at 0.70 (bar 0.6). Builder's numbers, informational: one setting was picked after looking at the held-back boards, so the next step re-checks with that choice made on the training boards only, on 4 different splits, before the Referee scores it.",
  "owner_note": "",
  "history": [
   {
@@ -36,6 +36,12 @@
    "by": "lead",
    "cycle": "20261023-195622-c1",
    "what": "done: The network training has now run (10-23, about 19:55, 6 seconds on the processor): trained on 42 boards, tested on 14 held back. It did not yet pass its test: it ranked the connections that stay open BELOW the others (score 0.25, where 0.5 is guessing and the bar is 0.75), and ordered the hel…"
+  },
+  {
+   "when": "2026-10-23T20:03:37",
+   "by": "lead",
+   "cycle": "20261023-200223-c1",
+   "what": "done: The training ran (step 2: CPU, 6 s; 42 boards to learn from, 14 held back). Step 3 fixed it: a connection's own numbers compared with its board's typical values, and a short training. On the 14 held-back boards it now ranks the connections that stay open above the rest at 0.80 (bar 0.75; 0.5…"
   }
  ]
 }

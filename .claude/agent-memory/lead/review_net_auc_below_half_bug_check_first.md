@@ -1,12 +1,15 @@
 ---
 name: review-net-auc-below-half-bug-check-first
-description: A learned model scoring held-out AUC far below 0.5 (e.g. 0.25 ≈ 1 - bar) means a flipped/mismatched label or transform; next step = diagnostics + bug fix, not retune or stop
+description: A learned model scoring held-out AUC far below 0.5 (e.g. 0.25) → diagnostics step first (labels, signs, board-level features that flip across boards, overfit); then a fix found by peeking at held-out needs a no-peek re-check
 metadata:
   type: feedback
 ---
-When a learning bet's held-out AUC lands far under 0.5 (E060 step 2: 0.251, bar 0.75), treat it as a bug signal, not a dead idea.
-**Why:** a model that learned nothing scores ~0.5; 0.25 means it learned the signal inverted. E060's train.py trained on
-`ver_open/ver_n` (all router versions) but tested on `champ_open > 0`, and applied `log1p(abs(X))` (drops signs).
-**How to apply:** spec the next step as diagnostics first (train-board AUC on the test label; held-out AUC of the training
-target vs the test label; single-feature AUCs; a logistic baseline; positive counts), then label/sign fixes counted as
-bug fixes, at most one tuning change, 5 seeds. Foreground on CPU if the net is tiny ([[plan-one-job-slot-tiny-net-foreground]]).
+When a learning bet's held-out AUC lands far under 0.5 (E060 step 2: 0.251, bar 0.75), treat it as a signal to diagnose, not a dead idea.
+**Why:** a model that learned nothing scores ~0.5; 0.25 means something reads inverted on the held-out boards. In E060 my guess
+(label mismatch, sign-dropping transform) was WRONG (labels corr 0.92, features all >= 0): the cause was board-level features
+(width, clearance, pad count) that flip direction on unseen boards, plus 300 epochs of overfit. Fix: per-connection features
+as ratios to the board median, 3 epochs → AUC 0.796, Spearman 0.697 (step 3).
+**How to apply:** spec diagnostics without naming one cause (train-board AUC on the test label; single-feature AUCs on
+train vs held-out; a logistic baseline; positive counts; board-level vs connection-level features). If the fix's setting was
+picked on held-out results, the next step = settings chosen by inner folds of the training boards + one check script over
+several board splits, and the Referee reruns that script on split seeds of its own ([[plan-one-job-slot-tiny-net-foreground]]).
