@@ -7,7 +7,7 @@
  "hypothesis": "The designers' routed boards (about 200+ in data/boards, never the hidden test's) show which connections are hard: long detours against the straight line, many vias, squeezed through dense areas. A net trained first on that much larger set of boards learns what makes a connection hard in a way that carries to boards it never saw, so it ranks the connections our router leaves open better than E060 did on 42 boards.",
  "change": "router/learn/difficulty/: (1) a hardness table from every designer board: per connection its detour ratio, via count and local density, features as in E060 (own-board relative values); (2) one-feature baselines (crossings, length, density) scored with check.py's honest protocol; (3) a net pre-trained on designer hardness (GPU job), then fitted on our open-connection labels; the held-back boards' designer boards are left out of pre-training too.",
  "check": "check.py, 4 board splits, training length picked on training boards only: AUC of open connections 0.75 or more and board Spearman 0.6 or more (mean over splits), and above the best one-feature baseline; then the Referee on splits of its own.",
- "budget": 4,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E060 learned from 42 of our own scored boards and failed the honest check (AUC about 0.5). This one learns first from the designers' routed boards (about 5x more boards, a different label: hardness, not open/closed), has to beat a one-feature baseline, and keeps held-back boards out of pre-training.",
  "bugfix": "",
@@ -50,6 +50,12 @@
    "by": "lead",
    "cycle": "20261023-200655-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-23T20:26:57",
+   "by": "lead",
+   "cycle": "20261023-202422-c1",
+   "what": "budget +1: step 1 was logged twice (one builder step, two step records), so the record shows 2 used where 1 was; plus 1 keeps 3 real steps"
   }
  ]
 }
