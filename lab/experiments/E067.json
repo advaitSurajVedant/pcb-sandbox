@@ -1,0 +1,42 @@
+{
+ "id": "E067",
+ "title": "Push chain: when the bundle shift hits neighbours, move the neighbour bundles along too",
+ "directive": "D003",
+ "line": "bundle-finish",
+ "lever": "finish",
+ "hypothesis": "The finisher (E066, bundle-finish-v1) closed Horticulture's last open in 2 of 3 stored runs and in the screen's run 1 (46 clean vs Router v40's 45). In stored run 3 every shift up to 0.45 mm stays blocked and 0.5 mm runs into the neighbouring wires, so it gives up. If the neighbour bundles move along by the same amount (a push chain, at most 2 bundles deep, same keep rule: no violation type rises), run 3 closes too, so Horticulture can be clean in every run, which is what the gain rule counts. This is the owner's advice for adjustments: move bundles together.",
+ "change": "router/bundle_finish: on a shift that collides with a neighbour bundle, shift that bundle too (then its neighbour, depth 2), one try per side and size; behind a new flag used only with --bundle-finish (off = v1 byte for byte). Register bundle-finish-v2 = v1's command + the flag.",
+ "check": "Builder, informational: Horticulture stored v40 end boards r1, r2, r3 with each run's real time left: r3 closes and scores clean, r1 and r2 stay clean; boards with opens from the screen's run 1 (nunchuk, poncho, pwm-2420, P8000, Balthazar) never worse and back before the deadline. Referee: 3-run dev-v2-rs2 e11 job vs v40, stop after run 1 if no gain board or any T0/T1; gain = a board clean in all 3 runs that v40 is not, no board lost.",
+ "budget": 3,
+ "why_budget": "1 build + stored check + register, 1 fix if the check names a blocker, 1 spare",
+ "why_new": "E066 shifts one bundle and gives up when the shift hits neighbouring wires; this moves the neighbours along (several bundles moved together), the case that leaves Horticulture open in run 3. E066 stays as v1's verdict.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T04:50:25",
+ "by": "lead",
+ "cycle": "20261024-044801-c1",
+ "similar": [
+  {
+   "id": "E066",
+   "score": 0.44
+  },
+  {
+   "id": "E059",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-24T04:50:25",
+   "by": "lead",
+   "cycle": "20261024-044801-c1",
+   "what": "created"
+  }
+ ]
+}

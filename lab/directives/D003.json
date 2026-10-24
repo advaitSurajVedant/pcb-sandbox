@@ -10,7 +10,8 @@
  "experiments": [
   "E059",
   "E065",
-  "E066"
+  "E066",
+  "E067"
  ],
  "result": "",
  "owner_note": "",
@@ -44,6 +45,12 @@
    "by": "lead",
    "cycle": "20261024-005102-c1",
    "what": "read: Our bus router laid first did not pay (it cost boards and ran out of time on the large boards), so from this cycle the bundle moves go where the open connections are: a finisher that takes Router v40's finished board and, for each connection left open, moves the whole blocking bundle aside to…"
+  },
+  {
+   "when": "2026-10-24T04:50:25",
+   "by": "lead",
+   "cycle": "20261024-044801-c1",
+   "what": "experiment E067: Push chain: when the bundle shift hits neighbours, move the neighbour bundles along too"
   }
  ]
 }
