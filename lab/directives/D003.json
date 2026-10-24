@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When making room for a new wire, move whole bundles of wires together rather than single wires, so space is reclaimed in usable pieces.",
- "plan": "Same path as your bus message: E082 first fixes the rules mismatch that spoiled the bus test on 2 of 3 boards and reruns that test; if buses are confirmed the lever, the bus-laying bet that follows also moves bundles as one when it makes room. E080 groups by whole nets per layer meanwhile.",
+ "reading": "The bus idea also applies when routes are moved to make room for a new one: move whole bundles together where possible, not single wires.",
+ "plan": "Same path as your bus message: buses kept from the designer finish all 3 test boards with Router v48. E086 (this cycle) measures our own bus router on those buses; moving bundles together comes in the bus router that follows it.",
  "question": "",
  "experiments": [
   "E059",
@@ -18,7 +18,8 @@
   "E074",
   "E077",
   "E081",
-  "E080"
+  "E080",
+  "E086"
  ],
  "result": "",
  "owner_note": "",
@@ -118,6 +119,12 @@
    "by": "lead",
    "cycle": "20261024-150056-c1",
    "what": "read: Same path as your bus message: E082 first fixes the rules mismatch that spoiled the bus test on 2 of 3 boards and reruns that test; if buses are confirmed the lever, the bus-laying bet that follows also moves bundles as one when it makes room. E080 groups by whole nets per layer meanwhile."
+  },
+  {
+   "when": "2026-10-24T16:35:53",
+   "by": "lead",
+   "cycle": "20261024-163204-c1",
+   "what": "read: Same path as your bus message: buses kept from the designer finish all 3 test boards with Router v48. E086 (this cycle) measures our own bus router on those buses; moving bundles together comes in the bus router that follows it."
   }
  ]
 }

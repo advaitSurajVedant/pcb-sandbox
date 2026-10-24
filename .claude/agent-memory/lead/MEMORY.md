@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: ceiling rule met but 3 slots full → diagnose exp (not counted) runs OUR code for the piece in a new arm; lead closes read (exp step builder-only)](plan_ceiling_rule_met_slots_full_diagnose_bridge.md) — E082→E086 10-24
 - [PLAN: exp's added idea loses to its own plain arm but plain arm is legal+strong → stop now, new exp widens plain arm to biggest cause on near-clean boards](plan_finisher_works_but_lever_lost_widen_to_free_opens.md) — E083→E085 10-24
 - [PLAN: learn exp good held-out but its use failed → stop now (card task kept), next learn exp reuses the trained model's other output for a new choice](plan_learn_carrier_stopped_reuse_trained_model_new_use.md) — E076→E084 10-24
 - [PLAN: directive carrier exp fails → new exp for its next part same PLAN, 1st task p0 blocked-by this cycle's task; owed card → force-close score task](plan_directive_carrier_stopped_next_part_runs_next_cycle.md) — E080→E083 10-24

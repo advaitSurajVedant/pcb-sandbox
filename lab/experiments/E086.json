@@ -1,0 +1,56 @@
+{
+ "id": "E086",
+ "title": "Our buses vs the designer's: same bus nets laid by our bundle core, then Router v48 routes the rest",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The designer's buses are what finishes these boards; we do not know which part of our own bus laying falls short: which bus nets our bundle core cannot lay legally, how long it takes, or whether its wires block the rest where the designer's do not.",
+ "change": "router/e077_ceiling.py gets arm 3: run our bundle core (router/bundle_core) on the bus nets arm 1 keeps from the designer, keep only its legal wires, then Router v48 (--board-rules) routes the rest. Rows add per board: bus nets laid by the core, its seconds, its track length against the designer's for the same nets. Step 1 measures the core alone (no Freerouting, foreground) and dry-checks arm 3's input; the arm-3 job runs through gpu-run; step 2 reads it. No change to any router version.",
+ "check": "Per board, arm 3 opens AND errors against arm 1 (designer buses: 0,0,0) and arm 0 (v48 alone: 0,1,66). Pre-ruled: arm 3 clean on clock_cb2 and 120-channel -> the next main bet registers core buses plus v48 as a version for a screen; the core lays under half the bus nets legally -> the next main bet fixes the core's laying on the nets it misses; it lays most but arm 3 stays unclean -> the wires' placement is the part (compare blocked opens near its buses).",
+ "budget": 2,
+ "why_budget": "1 build plus core-only measure and dry, 1 read of the arm-3 job (launched as STEP 0 of the next builder task)",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T16:35:08",
+ "by": "lead",
+ "cycle": "20261024-163204-c1",
+ "similar": [
+  {
+   "id": "E077",
+   "score": 0.45
+  },
+  {
+   "id": "E078",
+   "score": 0.45
+  },
+  {
+   "id": "E065",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "free and wires on clock_cb2, kitspace_120-channel-test-board: Router v48 alone leaves 1 and 66 opens; with the designer's bus wires kept (71% and 89% of their copper) v48 leaves 0 and 0, no errors; our bundle core laid only 10% of connections on large boards in E065",
+ "history": [
+  {
+   "when": "2026-10-24T16:35:08",
+   "by": "lead",
+   "cycle": "20261024-163204-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T16:35:53",
+   "by": "lead",
+   "cycle": "20261024-163204-c1",
+   "what": "also carries out D003"
+  }
+ ],
+ "directives": [
+  "D003"
+ ]
+}

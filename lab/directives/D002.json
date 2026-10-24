@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route like people do: lay nets as parallel buses and avoid leaving small unusable gaps, so later repairs are cheaper and whole sections can move together.",
- "plan": "The bus test showed keeping the designer's buses finishes a board our router never finishes (120-channel), and would have finished two more but our vias broke rules there. The Referee found the cause: we never tell Freerouting the board's own rules (E081). Experiment E082 fixes that now and reruns the bus test on those 3 boards in the same experiment; if 2 or more finish, the next main bet lays buses ourselves. E080 meanwhile keeps whole nets on one layer, the layer side of the same idea.",
+ "reading": "Learn from how human designers route: they lay connections as parallel buses and avoid leaving small unusable gaps, which makes later repairs cheaper and lets whole sections be moved together; our router should work that way.",
+ "plan": "With the board rules fixed (Router v48), keeping the designer's buses finished all 3 test boards, including 2 that v48 alone leaves unfinished (1 and 66 missing). So buses are the lever. First step (E086, this cycle): lay the same bus nets with our own bus router and measure where it falls short of the designer's; then the next main bet fixes that part.",
  "question": "",
  "experiments": [
   "E059",
@@ -21,7 +21,8 @@
   "E077",
   "E078",
   "E081",
-  "E080"
+  "E080",
+  "E086"
  ],
  "result": "",
  "owner_note": "",
@@ -151,6 +152,18 @@
    "by": "lead",
    "cycle": "20261024-150056-c1",
    "what": "read: The bus test showed keeping the designer's buses finishes a board our router never finishes (120-channel), and would have finished two more but our vias broke rules there. The Referee found the cause: we never tell Freerouting the board's own rules (E081). Experiment E082 fixes that now and r…"
+  },
+  {
+   "when": "2026-10-24T16:35:08",
+   "by": "lead",
+   "cycle": "20261024-163204-c1",
+   "what": "experiment E086: Our buses vs the designer's: same bus nets laid by our bundle core, then Router v48 routes the rest"
+  },
+  {
+   "when": "2026-10-24T16:35:53",
+   "by": "lead",
+   "cycle": "20261024-163204-c1",
+   "what": "read: With the board rules fixed (Router v48), keeping the designer's buses finished all 3 test boards, including 2 that v48 alone leaves unfinished (1 and 66 missing). So buses are the lever. First step (E086, this cycle): lay the same bus nets with our own bus router and measure where it falls sh…"
   }
  ]
 }
