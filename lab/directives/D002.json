@@ -4,13 +4,14 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: run related wires as parallel buses with no small gaps between them, and move a whole section or bus as one piece around an obstacle instead of nudging five wires one by one. That makes later repairs cheaper.",
- "plan": "This is the main bet, E059: our own router lays each bus as a ribbon at the minimum spacing and moves whole buses, with Freerouting only for the single wires left. First step this cycle: fix the hand-off that lost boards last time (Freerouting left connections open around our fixed wires) on the small and medium boards.",
+ "reading": "Route the way people do: in parallel buses with few small gaps, which makes repairs cheaper and lets whole sections move.",
+ "plan": "The main bet: our own bus router. E059 (small and medium boards) is being scored; E065 starts this cycle on the large boards, first measuring how much of them it can lay.",
  "question": "",
  "experiments": [
   "E059",
   "E063",
-  "E064"
+  "E064",
+  "E065"
  ],
  "result": "",
  "owner_note": "",
@@ -44,6 +45,18 @@
    "by": "lead",
    "cycle": "20261023-210708-c1",
    "what": "experiment E064: Order net from the core's own runs: learn which bus to lay next from many random orders our router tries itself"
+  },
+  {
+   "when": "2026-10-23T21:18:11",
+   "by": "lead",
+   "cycle": "20261023-211435-c1",
+   "what": "experiment E065: Bundle core M2: lay the large boards' buses ourselves so Freerouting has fewer connections left when it runs out of time"
+  },
+  {
+   "when": "2026-10-23T21:18:23",
+   "by": "lead",
+   "cycle": "20261023-211435-c1",
+   "what": "read: The main bet: our own bus router. E059 (small and medium boards) is being scored; E065 starts this cycle on the large boards, first measuring how much of them it can lay."
   }
  ]
 }

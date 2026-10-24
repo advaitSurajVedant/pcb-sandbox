@@ -1,0 +1,75 @@
+{
+ "id": "E065",
+ "title": "Bundle core M2: lay the large boards' buses ourselves so Freerouting has fewer connections left when it runs out of time",
+ "directive": "D002",
+ "line": "bundle-core",
+ "lever": "core",
+ "hypothesis": "On the large boards Freerouting runs out of time with about 50 connections open. If our bundle core lays the large boards' buses first (as it does on small and medium boards), Freerouting starts with fewer connections and leaves fewer open: fewer open connections than Router v40 on at least 8 large boards and one more large board clean (milestone M2).",
+ "change": "router/bundle_core/: run the core on the large boards of dev-v2 too (today it acts on small and medium only); step 1 measures, core only, no Freerouting, how many connections it lays legally on each large board and in what time, and how many of Router v40's end-open connections fall in the buses it lays; then core plus Freerouting on the large boards, Router v40 the fallback; if the core lays too little, widen what counts as a bus (connections from one part's pin row toward the same part group).",
+ "check": "Step 1 gate (builder, informational): the core lays at least 20% of the connections legally in at most 120 s on at least 8 large boards; else step 2 widens the bus rule and re-measures once, and stops if still fewer than 8. Decides (Referee, one run on all of dev-v2 against Router v40): fewer open connections than Router v40 on at least 8 large boards, no board lost that Router v40 has clean in every run, no T0 or T1 failure added; a gain by the gain rule ends the milestone.",
+ "budget": 5,
+ "why_budget": "1 core-only measure on large boards, 1 widen or wiring, 1 job launch, 1 read and register, 1 spare",
+ "why_new": "E059 ran the core on small and medium boards only (M1). This takes it to the large boards, where the open connections are (M2), with a measure-first gate on how much of them it can lay.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-23T21:20:01",
+   "cycle": "20261023-211435-c1",
+   "by": "builder",
+   "note": "measure core on large boards"
+  },
+  {
+   "when": "2026-10-23T21:29:53",
+   "cycle": "20261023-211435-c1",
+   "by": "builder",
+   "note": "gate missed: 0 of 17 large boards reach 20% (best 19%); total 458/6358 laid; no_direct_path dominates"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-23T21:18:11",
+ "by": "lead",
+ "cycle": "20261023-211435-c1",
+ "similar": [
+  {
+   "id": "E044",
+   "score": 0.38
+  },
+  {
+   "id": "E056",
+   "score": 0.32
+  },
+  {
+   "id": "E059",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-23T21:18:11",
+   "by": "lead",
+   "cycle": "20261023-211435-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-23T21:18:23",
+   "by": "lead",
+   "cycle": "20261023-211435-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-23T21:18:39",
+   "by": "lead",
+   "cycle": "20261023-211435-c1",
+   "what": "also carries out D005"
+  }
+ ],
+ "directives": [
+  "D003",
+  "D005"
+ ]
+}

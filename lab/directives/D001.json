@@ -3,14 +3,14 @@
  "text": "One useful metric is the number of usable spaces on the board after each route. Two wires routed side by side in parallel with no gap between them is ideal and leaves only 2 usable spaces, one on either side; if they have to go around things and there is a gap or divergence between them, there may be 3. Fewer separate spaces is better: it's not about the amount of space but the number of different spaces.",
  "when": "2026-10-21T09:34:00",
  "source": "before 8.0",
- "status": "planned",
+ "status": "done",
  "reading": "You want a routing measure that counts how many separate usable free spaces are left on the board after each route: two wires laid tight side by side leave 2, wires that wander apart leave 3 or more. Fewer separate spaces is better, whatever their total area. The router should use it while routing, not only report it at the end.",
  "plan": "New experiment E061: our own bundle router counts those spaces on each layer after every bundle it lays and picks the path that adds the fewest. The scorer already counts them on finished boards (shown, decides nothing), so the Referee judges it with that number. First step: the counter inside the bundle router, right after the main bet's first step.",
  "question": "",
  "experiments": [
   "E061"
  ],
- "result": "",
+ "result": "Built and tried: the bus router counts the separate free spaces on each layer after every bus and, with a switch on, picks the path that adds the fewest (E061). On 9 boards it changed nothing: free spaces equal on 8, one worse, clean boards unchanged; the router's paths are nearly forced, so the count has little to steer. The count stays in the router behind its switch and in the scorer's tidiness numbers (shown, deciding nothing). Earlier, E049 compared it on finished boards: inconclusive.",
  "owner_note": "",
  "history": [
   {
@@ -30,6 +30,12 @@
    "by": "lead",
    "cycle": "20261023-193609-c1",
    "what": "read: New experiment E061: our own bundle router counts those spaces on each layer after every bundle it lays and picks the path that adds the fewest. The scorer already counts them on finished boards (shown, decides nothing), so the Referee judges it with that number. First step: the counter insid…"
+  },
+  {
+   "when": "2026-10-23T21:18:23",
+   "by": "lead",
+   "cycle": "20261023-211435-c1",
+   "what": "done: Built and tried: the bus router counts the separate free spaces on each layer after every bus and, with a switch on, picks the path that adds the fewest (E061). On 9 boards it changed nothing: free spaces equal on 8, one worse, clean boards unchanged; the router's paths are nearly forced, so…"
   }
  ]
 }

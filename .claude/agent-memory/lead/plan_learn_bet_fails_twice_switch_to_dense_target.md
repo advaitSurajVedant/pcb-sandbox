@@ -13,3 +13,7 @@ also lost (net .692 vs shortest path .699 cover, bar .795; overfit on 10 boards 
 The data, not the label density, is the limit: next = labels the router makes itself (E064: core's bus search with 32 random
 orders per board on every non-test board), with a step-1 headroom gate (best-of-32 > default on >=30% of boards) before any net.
 Re-link the standing directive to the new exp. See [[review-net-auc-below-half-bug-check-first]].
+E064 result (10-23 21:13): headroom 1 of 20 (only 20 training boards have 2+ buses), and E061's spaces cost was equal on
+8 of 9: the core's choices on small/medium boards are nearly forced. So don't open a 5th learn exp without evidence that
+some choice matters; leave the learn slot empty (STATUS says why + trigger) and put the step into the main bet's
+large boards (E065), where a choice may exist. Mark a directive done when its idea was built and measured (D001).
