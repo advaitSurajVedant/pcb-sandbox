@@ -17,6 +17,12 @@
    "cycle": "20261024-085049-c1",
    "by": "builder",
    "note": "run finisher on one stored run of unclean place-v2 boards"
+  },
+  {
+   "when": "2026-10-24T10:48:13",
+   "cycle": "20261024-104431-c1",
+   "by": "builder",
+   "note": "run bundle finisher on stored run r1, 3 foreground shards"
   }
  ],
  "status": "running",
