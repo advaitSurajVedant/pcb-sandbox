@@ -1,0 +1,55 @@
+{
+ "id": "bundle-core-v3",
+ "line": "bundle-core",
+ "v": 3,
+ "parent": "bundle-core-v2",
+ "experiment": "E059",
+ "summary": "Our own bus router now steps aside where a bundle would wall off a later wire: 9 of 9 test boards match Router v40 (AVR-ZIF-Programmer now fully connected), core lays 106 of 212 bus connections (50%)",
+ "stages": [
+  {
+   "id": "input",
+   "label": "Read the board",
+   "kind": "input",
+   "does": "Loads the placed board and its nets."
+  },
+  {
+   "id": "bundle-core",
+   "label": "Lay parallel buses ourselves",
+   "kind": "route",
+   "does": "Finds bundles of parallel connections and lays whole bundles as movable ribbons, stepping aside for any bundle that would wall off a later connection.",
+   "params": {
+    "only_whole_bundles": true,
+    "yield_walls_off": true,
+    "request": "list"
+   }
+  },
+  {
+   "id": "freerouting",
+   "label": "Route the rest with Freerouting",
+   "kind": "external",
+   "does": "Hands every connection the core did not make to the frozen Router v40 Freerouting pipeline.",
+   "params": {
+    "pipeline": "router v40, unchanged"
+   }
+  },
+  {
+   "id": "check",
+   "label": "Check the result",
+   "kind": "check",
+   "does": "Counts unconnected nets and rule errors."
+  },
+  {
+   "id": "finish",
+   "label": "Write the board",
+   "kind": "finish",
+   "does": "Saves the routed board."
+  }
+ ],
+ "commit": "",
+ "registered": "2026-10-23T20:32:21",
+ "mapped": "2026-10-23T20:32:21",
+ "by": "builder",
+ "cycle": "20261023-202918-c1",
+ "backfilled": false,
+ "diff": null
+}

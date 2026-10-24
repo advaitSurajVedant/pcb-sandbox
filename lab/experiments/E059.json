@@ -29,10 +29,18 @@
    "cycle": "20261023-201220-c1",
    "by": "builder",
    "note": "yield bundles that wall off handed-off connections"
+  },
+  {
+   "when": "2026-10-23T20:32:30",
+   "cycle": "20261023-202918-c1",
+   "by": "builder",
+   "note": "run c: 9/9 match v40, share 50%; registered v3"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "bundle-core-v3"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -58,6 +66,12 @@
    "by": "lead",
    "cycle": "20261023-193609-c1",
    "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-23T20:32:21",
+   "by": "builder",
+   "cycle": "20261023-202918-c1",
+   "what": "version bundle-core-v3 registered"
   }
  ],
  "directives": [

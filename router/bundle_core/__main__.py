@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from router.fr_keepout import plan_input
-from . import core, write, yielding
+from . import core, corridor, write, yielding
 from .ids import board_ids
 
 # hand-off base: fr-keepout version 40 (git show da9944fc:router/candidates/fr-keepout.json)
@@ -73,6 +73,7 @@ def main(argv):
     t0 = time.monotonic()
     a = [x for x in argv[1:] if not x.startswith("--")]
     core_only = "--core-only" in argv
+    corridor.OPEN_SPACE_COST = "--open-space-cost" in argv
     src, dst = Path(a[0]), Path(a[1])
     budget = float(a[2]) if len(a) > 2 else 300.0
     seed = a[3] if len(a) > 3 else "0"

@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E049 only measured the count on finished boards (designer vs Router v34) and was inconclusive; this uses it during routing, after each bundle, to choose the path, inside our own core rather than Freerouting.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-23T20:32:32",
+   "cycle": "20261023-202918-c1",
+   "by": "builder",
+   "note": "step 1: count free spaces in core, match scorer"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

@@ -1,0 +1,17 @@
+{
+ "run_id": "2026-10-23-builder-e059-step3",
+ "role": "builder",
+ "task": "pcb-hv2c",
+ "experiment": "E059",
+ "version": "bundle-core-v3",
+ "hypothesis": "The core yields bundles that wall off a handed-off connection, so AVR-ZIF-Programmer stays clean without losing the other 8 boards",
+ "commit": "07487c1c + working tree (router/bundle_core/)",
+ "config": {"budget_s": 600, "switch": "yield_walls_off"},
+ "dataset": "9 dev-v2 small/medium boards (runs/builder/bundle-core/e059/c)",
+ "seeds": [0],
+ "budget": {"wall_s": 2400, "gpu_h": 0},
+ "used": {"wall_s": 1800, "gpu_h": 0},
+ "outputs": ["runs/builder/bundle-core/e059/c/e2e_rows.txt"],
+ "informational_metrics": {"core_share": "106/212 = 50%", "boards_match_v40": "9/9", "unconnected": 0},
+ "status": "done"
+}
