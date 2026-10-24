@@ -11,8 +11,21 @@
  "why_budget": "1 core-only measure on large boards, 1 widen or wiring, 1 job launch, 1 read and register, 1 spare",
  "why_new": "E059 ran the core on small and medium boards only (M1). This takes it to the large boards, where the open connections are (M2), with a measure-first gate on how much of them it can lay.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-23T21:20:01",
+   "cycle": "20261023-211435-c1",
+   "by": "builder",
+   "note": "measure core on large boards"
+  },
+  {
+   "when": "2026-10-23T21:29:53",
+   "cycle": "20261023-211435-c1",
+   "by": "builder",
+   "note": "gate missed: 0 of 17 large boards reach 20% (best 19%); total 458/6358 laid; no_direct_path dominates"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
