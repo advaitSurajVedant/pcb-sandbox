@@ -1,0 +1,30 @@
+{
+ "id": "builder-v9",
+ "line": "builder",
+ "v": 9,
+ "parent": "builder-v6",
+ "experiment": "E032",
+ "summary": "a corridor-room pass (smaller part at a group's ends tries nearby legal cells/turns, kept if corridors placed rise and required length rises <= 2%) places more corridors on near-clean place-v2 targets without hurting the clean set",
+ "stages": [],
+ "commit": "working tree on aacb24f5 (router/place/c",
+ "registered": "2026-10-15T03:30:37",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "flag": "--corridor-room (default off)",
+  "budget_s": 60,
+  "passes": 2,
+  "topn": 6,
+  "radius_mm": 2.0,
+  "track_width_assumed_mm": 0.2,
+  "boards": 35,
+  "placer_budget_s": 60,
+  "router": "v21 f5d8428",
+  "route_budget_s": 300,
+  "seed": 0
+ },
+ "runs": [
+  "2026-10-15-builder-v9-step1",
+  "2026-10-15-builder-v9-step2"
+ ]
+}

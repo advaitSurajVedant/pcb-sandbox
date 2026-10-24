@@ -1,0 +1,23 @@
+{
+ "id": "E036",
+ "title": "with --fr-ripup (rip up <=3 least-copper nets in a missing connection's box, Freerouting re-routes, kept only if strictly better), at least…",
+ "directive": "",
+ "line": "builder",
+ "lever": "fr-wrapper",
+ "hypothesis": "with --fr-ripup (rip up <=3 least-copper nets in a missing connection's box, Freerouting re-routes, kept only if strictly better), at least one of v25's 6 open-only dev-v2 boards routes clean in both routes, and no board clean without it goes unclean because of it",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "builder-v29"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-15T17:11:44",
+ "ended": "2026-10-15T17:11:44",
+ "by": "import",
+ "imported": true
+}

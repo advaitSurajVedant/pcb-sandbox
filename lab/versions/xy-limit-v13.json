@@ -1,0 +1,21 @@
+{
+ "id": "xy-limit-v13",
+ "line": "xy-limit",
+ "v": 13,
+ "parent": "",
+ "experiment": "E012",
+ "summary": "xy-limit loses a connection because Freerouting routes inside the board-edge margin of an Edge.Cuts hole; growing the DSN hole keepouts by (min_copper_edge_clearance - DSN clearance) removes the error, so legalize deletes nothing",
+ "stages": [],
+ "commit": "e34f8dc+worktree",
+ "registered": "2026-10-08T09:19:02",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "candidate": "router/candidates/fr-keepout.json",
+  "spec_version": 14,
+  "flags": "--skip-gate"
+ },
+ "runs": [
+  "2026-10-08-builder-xy-limit-01"
+ ]
+}

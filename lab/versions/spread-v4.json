@@ -1,0 +1,20 @@
+{
+ "id": "spread-v4",
+ "line": "spread",
+ "v": 4,
+ "parent": "",
+ "experiment": "E003",
+ "summary": "Single-seed T2 of fr-keepout v4 on the two job_timeout boards has a run-to-run spread; measure it with 3 identical repeats.",
+ "stages": [],
+ "commit": "HEAD (no router/ changes)",
+ "registered": "2026-10-08T00:12:02",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "fr-keepout v4",
+  "evaluator": "HEAD eval, --skip-gate, informational"
+ },
+ "runs": [
+  "2026-10-08-builder-spread-v4-01"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "joint-search-v4",
+ "line": "joint-search",
+ "v": 4,
+ "parent": "joint-search-v3",
+ "experiment": "E042",
+ "summary": "the search's 'complete' test used the old value, so it stopped on boards e9 counts open; with a value over the required joins and variants spread3/spread0/icm4 it finds clean placements on near boards",
+ "stages": [],
+ "commit": "HEAD",
+ "registered": "2026-10-16T06:06:23",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "candidate": "joint-search@v4",
+  "command": "router/candidates/joint-search.json",
+  "switches": "[\"--v4\"]"
+ },
+ "runs": [
+  "2026-10-16-builder-js4"
+ ]
+}

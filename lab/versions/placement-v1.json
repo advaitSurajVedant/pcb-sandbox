@@ -1,0 +1,33 @@
+{
+ "id": "placement-v1",
+ "line": "placement",
+ "v": 1,
+ "parent": "",
+ "experiment": "E016",
+ "summary": "the v1 grid placer's output passes the Referee's own P0 check (eval.placement) on all 35 place-v1 boards and routes end to end through fr-keepout v19 with T0 true",
+ "stages": [],
+ "commit": "uncommitted at write time (driver commit",
+ "registered": "2026-10-09T18:47:37",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "entry": "uv run python -m router.place.placer INPUT FIXED OUT --budget-s 300",
+  "grid_mm": 0.25,
+  "margin_mm": 0.05,
+  "rotations": "0/90/180/270",
+  "orders": "connectivity, then area-first and seeded shuffles on failure",
+  "refine_sweeps_max": 8,
+  "placer": "router.place.placer v1 (budget 300 s)",
+  "inner_router": "fr-keepout v19 (6263c98), 300 s, seed 0",
+  "cpus": "8-15,24-31",
+  "parallel": 8,
+  "script": "scripts/static_vs_routed.py",
+  "affinity": "taskset -c 8-15,24-31",
+  "inputs": "[\"runs/eval/human-place-v1-check2a\", \"runs/eval/grid-place-v1-check2b\", \"runs/e…"
+ },
+ "runs": [
+  "2026-10-09-builder-pcb-g6o-01",
+  "2026-10-09-builder-pcb-g6o-02",
+  "2026-10-10-builder-pcb-spy-01"
+ ]
+}

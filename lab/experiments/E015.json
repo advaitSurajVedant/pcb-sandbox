@@ -1,0 +1,23 @@
+{
+ "id": "E015",
+ "title": "10 boards run in parallel on 16 cores with a 200 s budget make a quick suite that finishes in about 5 minutes and still separates unclean f…",
+ "directive": "",
+ "line": "quick",
+ "lever": "finish",
+ "hypothesis": "10 boards run in parallel on 16 cores with a 200 s budget make a quick suite that finishes in about 5 minutes and still separates unclean from clean boards",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "quick-v19"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-08T21:58:16",
+ "ended": "2026-10-08T21:58:16",
+ "by": "import",
+ "imported": true
+}

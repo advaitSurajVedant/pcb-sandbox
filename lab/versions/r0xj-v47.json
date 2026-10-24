@@ -1,0 +1,21 @@
+{
+ "id": "r0xj-v47",
+ "line": "r0xj",
+ "v": 47,
+ "parent": "",
+ "experiment": "E057",
+ "summary": "The detour-pour switch acts on at most 3 v40-clean dev-v2 boards (pwm and mppt included), so routing with it can be checked in one foreground call",
+ "stages": [],
+ "commit": "working tree (router/fr_keepout/detour.p",
+ "registered": "2026-10-23T12:28:07",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "switch": "--detour-pour",
+  "plan_only": true,
+  "PLAN_S": 45
+ },
+ "runs": [
+  "2026-10-23-builder-r0xj-v47"
+ ]
+}

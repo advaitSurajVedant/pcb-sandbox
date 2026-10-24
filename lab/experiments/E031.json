@@ -1,0 +1,23 @@
+{
+ "id": "E031",
+ "title": "joint-search with --copper-contact on every state's placer command returns a placement for NavigationThing_NavigationThing with T1 0, and n…",
+ "directive": "",
+ "line": "joint-search",
+ "lever": "place",
+ "hypothesis": "joint-search with --copper-contact on every state's placer command returns a placement for NavigationThing_NavigationThing with T1 0, and no routed changed board gets P0, T0 or T1 worse than joint-search-v2's stored rows",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "joint-search-v3"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-13T09:04:29",
+ "ended": "2026-10-13T09:04:29",
+ "by": "import",
+ "imported": true
+}

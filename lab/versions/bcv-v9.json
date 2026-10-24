@@ -1,0 +1,20 @@
+{
+ "id": "bcv-v9",
+ "line": "bcv",
+ "v": 9,
+ "parent": "",
+ "experiment": "E006",
+ "summary": "A second Freerouting pass on the cleaned board (surviving copper kept, keepouts where copper was deleted) reroutes connections lost after the first pass to clear_starved/legalize, raising mean smoke T2 above .905 without new errors.",
+ "stages": [],
+ "commit": "uncommitted (driver commits)",
+ "registered": "2026-10-08T04:59:37",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "fr-keepout v9",
+  "evaluator": "e1 worktree runs/wt/e1 at 1e396ba, router copied in"
+ },
+ "runs": [
+  "2026-10-08-builder-bcv-v9-01"
+ ]
+}

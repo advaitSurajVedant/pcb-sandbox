@@ -1,0 +1,21 @@
+{
+ "id": "joint-search-v5",
+ "line": "joint-search",
+ "v": 5,
+ "parent": "joint-search-v4",
+ "experiment": "E043",
+ "summary": "routing all placement variants at once with state 0 (--wide) lets boards that run out of time in js-v4's one-at-a-time order finish clean",
+ "stages": [],
+ "commit": "HEAD",
+ "registered": "2026-10-16T17:12:57",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "candidate": "joint-search@v5",
+  "command": "router/candidates/joint-search.json",
+  "switches": "[\"--v4\", \"--wide\"]"
+ },
+ "runs": [
+  "2026-10-16-builder-js5"
+ ]
+}

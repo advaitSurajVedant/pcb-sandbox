@@ -1,0 +1,23 @@
+{
+ "id": "E043",
+ "title": "routing all placement variants at once with state 0 (--wide) lets boards that run out of time in js-v4's one-at-a-time order finish clean",
+ "directive": "",
+ "line": "joint-search",
+ "lever": "place",
+ "hypothesis": "routing all placement variants at once with state 0 (--wide) lets boards that run out of time in js-v4's one-at-a-time order finish clean",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "joint-search-v5"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-16T17:12:57",
+ "ended": "2026-10-16T17:12:57",
+ "by": "import",
+ "imported": true
+}

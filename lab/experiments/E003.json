@@ -1,0 +1,23 @@
+{
+ "id": "E003",
+ "title": "Single-seed T2 of fr-keepout v4 on the two job_timeout boards has a run-to-run spread; measure it with 3 identical repeats.",
+ "directive": "",
+ "line": "spread",
+ "lever": "fr-wrapper",
+ "hypothesis": "Single-seed T2 of fr-keepout v4 on the two job_timeout boards has a run-to-run spread; measure it with 3 identical repeats.",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "spread-v4"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-08T00:12:02",
+ "ended": "2026-10-08T00:12:02",
+ "by": "import",
+ "imported": true
+}

@@ -1,0 +1,21 @@
+{
+ "id": "builder-v28",
+ "line": "builder",
+ "v": 28,
+ "parent": "builder-v26",
+ "experiment": "E035",
+ "summary": "ripping up the <=3 least-copper other nets inside the box of a missing connection and re-routing with the grid A* turns at least one of v25's 6 open-only targets clean",
+ "stages": [],
+ "commit": "75998a7f + working tree (router/fr_keepo",
+ "registered": "2026-10-15T14:26:15",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "base": "fr-keepout v25 stored routes (runs/eval/fr-keepout@v25-e9-r1/dev-v2-rs, s0)",
+  "cap_s_per_board": 150,
+  "rule_sets": "e9 rule sets via eval.rs_cases (dev-v2-rs), scored with metrics.tiers(case inpu…"
+ },
+ "runs": [
+  "2026-10-15-builder-v28-step1"
+ ]
+}

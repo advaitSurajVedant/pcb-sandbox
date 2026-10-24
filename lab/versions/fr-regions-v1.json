@@ -1,0 +1,21 @@
+{
+ "id": "fr-regions-v1",
+ "line": "fr-regions",
+ "v": 1,
+ "parent": "",
+ "experiment": "E047",
+ "summary": "writing each region wire's net exactly as the DSN network section does (quoted ~{ } names) lets the region wires join their pads, so the main pass starts below 613 and pass 1 ends at or below 202",
+ "stages": [],
+ "commit": "HEAD",
+ "registered": "2026-10-20T08:23:45",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "command": "router/fr_keepout/regions_fast.py",
+  "switches": "[\"v34 command\", \"--fr-regions\"]"
+ },
+ "runs": [
+  "2026-10-20-builder-fr-regions-smoke",
+  "2026-10-20-builder-fr-regions-smoke3"
+ ]
+}

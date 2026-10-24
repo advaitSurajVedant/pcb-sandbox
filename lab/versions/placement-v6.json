@@ -1,0 +1,20 @@
+{
+ "id": "placement-v6",
+ "line": "placement",
+ "v": 6,
+ "parent": "placement-v5",
+ "experiment": "E029",
+ "summary": "placer --copper-contact (placement-v6) leaves 0 shorting_items on clock_cb2 and 0 text clearance entries on NavigationThing before routing, with P0 35 of 35 and 34 of 34, no board with more DRC entries, switch off = v4's positions",
+ "stages": [],
+ "commit": "uncommitted (driver commits the step); b",
+ "registered": "2026-10-12T09:04:05",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "commands": "[\"python3 scripts/pv6_run.py runs/builder/placement-v6/v2 v2 1\", \"python3 scrip…",
+  "pinning": "os.sched_setaffinity CPUs 8-15,24-31, 4 at a time"
+ },
+ "runs": [
+  "2026-10-12-builder-pcb-3cxy-01"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "E045",
+ "title": "joint search routing its trials with Router v34 (--trial-router v34) cleans at least one of the 3 near targets without losing a clean contr…",
+ "directive": "",
+ "line": "joint-search",
+ "lever": "place",
+ "hypothesis": "joint search routing its trials with Router v34 (--trial-router v34) cleans at least one of the 3 near targets without losing a clean control",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "joint-search-v6"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-16T19:31:43",
+ "ended": "2026-10-16T19:31:43",
+ "by": "import",
+ "imported": true
+}

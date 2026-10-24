@@ -1,0 +1,21 @@
+{
+ "id": "placement-v13",
+ "line": "placement",
+ "v": 13,
+ "parent": "placement-v10",
+ "experiment": "E039",
+ "summary": "placer --group-lineup (placement-v13: smaller part of each connection group tries 4 turns and slides to cut group crossings) moves a part on at least 3 of 6 targets, keeps P0 35/35, switch off = v4 bytes",
+ "stages": [],
+ "commit": "uncommitted (driver commits the step); b",
+ "registered": "2026-10-15T22:24:05",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "commands": "[\"python3 scripts/pv13_run.py runs/builder/placement-v13/off 0\", \"python3 scrip…",
+  "placer_argv_on": "--budget-s 300 --channel 1 --spread 2 --group-lineup --required input.required.…",
+  "pinning": "CPUs 0-7,16-23, 4 at a time"
+ },
+ "runs": [
+  "2026-10-16-builder-pcb-vxz9-01"
+ ]
+}

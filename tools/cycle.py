@@ -63,7 +63,7 @@ VERDICT = ROOT / "comms/ops/verdict.json"
 EVENTS_ON = [True]  # off for --dry-run
 
 MAX_TURNS = {"lead": 60, "referee": 80, "builder": 60, "supervisor": 30}
-BUDGET_USD = {"lead": 4, "referee": 8, "builder": 8, "supervisor": 3}  # list-price estimate cap, a runaway guard
+BUDGET_USD = {"lead": 6, "referee": 8, "builder": 8, "supervisor": 3}  # list-price estimate cap, a runaway guard
 PROMPTS = {
     "lead:PLAN": "PLAN. Follow the PLAN steps in your brief. Cycle {cycle}.",
     "lead:REVIEW": "REVIEW. Follow the REVIEW steps in your brief. Cycle {cycle}.",

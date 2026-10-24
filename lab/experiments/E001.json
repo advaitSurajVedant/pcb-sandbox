@@ -1,0 +1,23 @@
+{
+ "id": "E001",
+ "title": "clamping DSN widths/clearances/via circles to board minima, and widening SES wires narrower than min_track_width, removes track_width error…",
+ "directive": "",
+ "line": "fr-keepout",
+ "lever": "fr-wrapper",
+ "hypothesis": "clamping DSN widths/clearances/via circles to board minima, and widening SES wires narrower than min_track_width, removes track_width errors and raises T2",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "fr-keepout-v3"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-07T22:46:26",
+ "ended": "2026-10-07T22:46:26",
+ "by": "import",
+ "imported": true
+}

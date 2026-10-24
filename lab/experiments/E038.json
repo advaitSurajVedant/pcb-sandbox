@@ -1,0 +1,23 @@
+{
+ "id": "E038",
+ "title": "v25 lacks v23's --mask-clearance and --grid-rules; adding them stops legalize from deleting 80-581 pieces on mask-clearance boards, making…",
+ "directive": "",
+ "line": "builder",
+ "lever": "place",
+ "hypothesis": "v25 lacks v23's --mask-clearance and --grid-rules; adding them stops legalize from deleting 80-581 pieces on mask-clearance boards, making NRC2016, srambo_1, mearm-base, 4_digit clean without losing v25's clean boards",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "builder-v31"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-15T22:07:47",
+ "ended": "2026-10-15T22:07:47",
+ "by": "import",
+ "imported": true
+}

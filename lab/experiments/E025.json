@@ -1,0 +1,23 @@
+{
+ "id": "E025",
+ "title": "placer --copper-edge (placement-v5) leaves 0 copper_edge_clearance items in the placed board of kitspace_aquarius and a123-battery-integrat…",
+ "directive": "",
+ "line": "placement",
+ "lever": "place",
+ "hypothesis": "placer --copper-edge (placement-v5) leaves 0 copper_edge_clearance items in the placed board of kitspace_aquarius and a123-battery-integration_BCM, with P0 34 of 34 on place-v1 and, with the switch off, the same footprint positions as the stored v4 boards",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "placement-v5"
+ ],
+ "verdict": "no-gain",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-10T21:27:36",
+ "ended": "2026-10-10T21:27:36",
+ "by": "import",
+ "imported": true
+}

@@ -1,0 +1,21 @@
+{
+ "id": "D005",
+ "text": "Progress has halted, and it keeps trying the same thing expecting different results; something major has to change. Be more responsive to my advice, and make adjustments to the training when I give it.",
+ "when": "2026-10-23T01:19:00",
+ "source": "before 8.0",
+ "status": "new",
+ "reading": "",
+ "plan": "",
+ "question": "",
+ "experiments": [],
+ "result": "",
+ "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
+ "history": [
+  {
+   "when": "2026-10-23T19:35:54",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (before 8.0)"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "fr-keepout-v4",
+ "line": "fr-keepout",
+ "v": 4,
+ "parent": "fr-keepout-v3",
+ "experiment": "E002",
+ "summary": "KiCad's DSN export turns rule-area zones that allow tracks and vias (auto-placement areas) into full keepouts; removing them lets Freerouting route inside and raises T2 on multichannel_mixer",
+ "stages": [],
+ "commit": "HEAD + uncommitted work (the driver comm",
+ "registered": "2026-10-07T23:12:56",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "fr-keepout v4",
+  "evaluator": "HEAD eval, --skip-gate, informational"
+ },
+ "runs": [
+  "2026-10-07-builder-fr-keepout-v4-01",
+  "2026-10-07-builder-fr-keepout-v4-compare"
+ ]
+}

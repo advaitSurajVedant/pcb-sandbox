@@ -1,0 +1,22 @@
+{
+ "id": "grid-v23",
+ "line": "grid",
+ "v": 23,
+ "parent": "",
+ "experiment": "E030",
+ "summary": "the extra open connections of --grid-rules on pwm-2420-lus come from one term of the drilled-hole rule that over-blocks; making it exact lets --grid-rules pass R1 to R5",
+ "stages": [],
+ "commit": "uncommitted at run time (driver commits ",
+ "registered": "2026-10-12T12:59:42",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "fr_keepout fallback grid, replay only, no Freerouting",
+  "switch": "grid-rules",
+  "set": "ARC+HOLE(H4 skipped when covered)+MASK"
+ },
+ "runs": [
+  "2026-10-12-builder-mh3e-01",
+  "2026-10-12-builder-no12-01"
+ ]
+}

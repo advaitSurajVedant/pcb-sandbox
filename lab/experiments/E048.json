@@ -1,0 +1,23 @@
+{
+ "id": "E048",
+ "title": "parts tied to neighbouring chip pins sit in a row in the designers' boards but not in joint-search-v5's, and opens on those nets explain lo…",
+ "directive": "",
+ "line": "pin-rows",
+ "lever": "place",
+ "hypothesis": "parts tied to neighbouring chip pins sit in a row in the designers' boards but not in joint-search-v5's, and opens on those nets explain losses",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "pin-rows-v1"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-20T08:50:10",
+ "ended": "2026-10-20T08:50:10",
+ "by": "import",
+ "imported": true
+}

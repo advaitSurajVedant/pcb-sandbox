@@ -1,0 +1,23 @@
+{
+ "id": "fr-v22",
+ "line": "fr",
+ "v": 22,
+ "parent": "",
+ "experiment": "E026",
+ "summary": "raising DSN clearances to mask margin + 0.01 mm on the 6 strict boards ends the router's deleting there and closes or helps their open connections, with v21 byte for byte elsewhere",
+ "stages": [],
+ "commit": "7099d70",
+ "registered": "2026-10-11T05:21:29",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "fr-keepout",
+  "version": 22,
+  "switch": "--mask-clearance",
+  "budget_s": 300,
+  "seed": 0
+ },
+ "runs": [
+  "2026-10-11-builder-djlh-01"
+ ]
+}

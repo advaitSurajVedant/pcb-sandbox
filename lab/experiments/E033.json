@@ -1,0 +1,23 @@
+{
+ "id": "E033",
+ "title": "an escape halo (+0.5 mm box margin per side for parts whose closest pad centres are <= 1 mm apart) makes at least one open-only target clea…",
+ "directive": "",
+ "line": "placement",
+ "lever": "place",
+ "hypothesis": "an escape halo (+0.5 mm box margin per side for parts whose closest pad centres are <= 1 mm apart) makes at least one open-only target clean in both routes and breaks none",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "placement-v10"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-15T05:58:13",
+ "ended": "2026-10-15T05:58:13",
+ "by": "import",
+ "imported": true
+}

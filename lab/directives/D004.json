@@ -1,0 +1,29 @@
+{
+ "id": "D004",
+ "text": "Run the neural net training. I still don't think it has run the neural net, and I'm not sure why it keeps not doing it.",
+ "when": "2026-10-23T01:00:00",
+ "source": "before 8.0",
+ "status": "new",
+ "reading": "",
+ "plan": "",
+ "question": "",
+ "experiments": [
+  "E060"
+ ],
+ "result": "",
+ "owner_note": "",
+ "history": [
+  {
+   "when": "2026-10-23T19:35:54",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (before 8.0)"
+  },
+  {
+   "when": "2026-10-23T19:35:55",
+   "by": "owner",
+   "cycle": "",
+   "what": "experiment E060: Difficulty net: predict which connections stay open, from the stored runs"
+  }
+ ]
+}

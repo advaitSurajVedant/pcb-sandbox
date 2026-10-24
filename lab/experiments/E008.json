@@ -1,0 +1,23 @@
+{
+ "id": "E008",
+ "title": "scoring the reroute gate as (shorts, unconnected, errors) and reserving more time keeps unconnected-reducing rounds, fixes interf_u T3 and…",
+ "directive": "",
+ "line": "bqr",
+ "lever": "fr-wrapper",
+ "hypothesis": "scoring the reroute gate as (shorts, unconnected, errors) and reserving more time keeps unconnected-reducing rounds, fixes interf_u T3 and brings video under 270 s",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "bqr-v12"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-08T07:15:51",
+ "ended": "2026-10-08T07:15:51",
+ "by": "import",
+ "imported": true
+}

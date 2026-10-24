@@ -1,0 +1,23 @@
+{
+ "id": "E042",
+ "title": "the search's 'complete' test used the old value, so it stopped on boards e9 counts open; with a value over the required joins and variants…",
+ "directive": "",
+ "line": "joint-search",
+ "lever": "place",
+ "hypothesis": "the search's 'complete' test used the old value, so it stopped on boards e9 counts open; with a value over the required joins and variants spread3/spread0/icm4 it finds clean placements on near boards",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "joint-search-v4"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-16T06:06:23",
+ "ended": "2026-10-16T06:06:23",
+ "by": "import",
+ "imported": true
+}

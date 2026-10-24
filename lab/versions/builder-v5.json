@@ -1,0 +1,20 @@
+{
+ "id": "builder-v5",
+ "line": "builder",
+ "v": 5,
+ "parent": "",
+ "experiment": "E004",
+ "summary": "Skipping Freerouting fanout (no_fanout) lets routing passes run within job_timeout, raising T2 on coldfire and video without hurting other boards.",
+ "stages": [],
+ "commit": "7e4a0ce",
+ "registered": "2026-10-08T01:19:13",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "fr-keepout v5 (no_fanout default)",
+  "evaluator": "HEAD eval, --skip-gate, informational"
+ },
+ "runs": [
+  "2026-10-08-builder-v5-smoke-01"
+ ]
+}

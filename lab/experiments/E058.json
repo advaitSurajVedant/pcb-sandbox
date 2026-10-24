@@ -1,0 +1,23 @@
+{
+ "id": "E058",
+ "title": "Running the detour pour only as a retry after v40's route ends with opens makes pwm-2420-lus clean and leaves v40-clean boards unchanged",
+ "directive": "",
+ "line": "w016",
+ "lever": "fr-wrapper",
+ "hypothesis": "Running the detour pour only as a retry after v40's route ends with opens makes pwm-2420-lus clean and leaves v40-clean boards unchanged",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "w016-v48"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-23T12:58:31",
+ "ended": "2026-10-23T12:58:31",
+ "by": "import",
+ "imported": true
+}

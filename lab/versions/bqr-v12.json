@@ -1,0 +1,22 @@
+{
+ "id": "bqr-v12",
+ "line": "bqr",
+ "v": 12,
+ "parent": "",
+ "experiment": "E008",
+ "summary": "scoring the reroute gate as (shorts, unconnected, errors) and reserving more time keeps unconnected-reducing rounds, fixes interf_u T3 and brings video under 270 s",
+ "stages": [],
+ "commit": "3c56bf6",
+ "registered": "2026-10-08T07:15:51",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "fr-keepout",
+  "version": 12,
+  "RESERVE_S": 60,
+  "REROUTE_MARGIN_S": 20
+ },
+ "runs": [
+  "2026-10-08-builder-bqr-v12-01"
+ ]
+}

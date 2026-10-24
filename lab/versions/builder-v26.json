@@ -1,0 +1,21 @@
+{
+ "id": "builder-v26",
+ "line": "builder",
+ "v": 26,
+ "parent": "builder-v13",
+ "experiment": "E034",
+ "summary": "routing the missing required connections again with all other copper kept (Freerouting protect pass, then grid A*) turns at least one of v25's 1-2-open, 0-error targets clean",
+ "stages": [],
+ "commit": "8f1ee60f + working tree (router/fr_keepo",
+ "registered": "2026-10-15T11:43:48",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "base": "fr-keepout v25 stored routes (runs/eval/fr-keepout@v25-e9-r1/dev-v2-rs, s0)",
+  "repair_budget_s": 150,
+  "rule_sets": "e9 rule sets via eval.rs_cases (dev-v2-rs), scored with metrics.tiers(case inpu…"
+ },
+ "runs": [
+  "2026-10-15-builder-v26-step1"
+ ]
+}

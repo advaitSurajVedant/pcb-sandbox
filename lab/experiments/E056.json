@@ -1,0 +1,23 @@
+{
+ "id": "E056",
+ "title": "The faster core (step 10) keeps the small/medium results and makes more of the bundle connections itself than v1, losing at most 2 of the 1…",
+ "directive": "",
+ "line": "bundle-core",
+ "lever": "core",
+ "hypothesis": "The faster core (step 10) keeps the small/medium results and makes more of the bundle connections itself than v1, losing at most 2 of the 10 boards vs v40",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "bundle-core-v2"
+ ],
+ "verdict": "no-gain",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-23T08:04:32",
+ "ended": "2026-10-23T08:04:32",
+ "by": "import",
+ "imported": true
+}

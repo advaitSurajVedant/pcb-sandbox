@@ -1,0 +1,21 @@
+{
+ "id": "D001",
+ "text": "One useful metric is the number of usable spaces on the board after each route. Two wires routed side by side in parallel with no gap between them is ideal and leaves only 2 usable spaces, one on either side; if they have to go around things and there is a gap or divergence between them, there may be 3. Fewer separate spaces is better: it's not about the amount of space but the number of different spaces.",
+ "when": "2026-10-21T09:34:00",
+ "source": "before 8.0",
+ "status": "new",
+ "reading": "",
+ "plan": "",
+ "question": "",
+ "experiments": [],
+ "result": "",
+ "owner_note": "",
+ "history": [
+  {
+   "when": "2026-10-23T19:35:54",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (before 8.0)"
+  }
+ ]
+}

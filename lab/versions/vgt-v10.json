@@ -1,0 +1,20 @@
+{
+ "id": "vgt-v10",
+ "line": "vgt",
+ "v": 10,
+ "parent": "",
+ "experiment": "E007",
+ "summary": "stickhub's 10 solder_mask_bridge errors are routed tracks crossing foreign mask apertures of footprint logo/polygon graphics (LOGO3/LOGO4 on B.Mask, 2 polygons on F.Mask; DRC table: 4 tracks +5V, +3.3V, /U3D+, +1V8). Deleting just those tracks in legalize and passing a keepout around each aperture…",
+ "stages": [],
+ "commit": "uncommitted (driver commits)",
+ "registered": "2026-10-08T05:40:12",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "fr-keepout v10",
+  "evaluator": "e1 worktree runs/wt/e1-builder-vgt at 1e396ba, router copied in; spec runs/buil…"
+ },
+ "runs": [
+  "2026-10-08-builder-vgt-v10-01"
+ ]
+}

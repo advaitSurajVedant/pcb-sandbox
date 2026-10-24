@@ -1,0 +1,23 @@
+{
+ "id": "E005",
+ "title": "complex_hierarchy declares F.Cu as (type power); Freerouting treats it as a plane and never routes on it. Making such layers signal (unless…",
+ "directive": "",
+ "line": "builder",
+ "lever": "fr-wrapper",
+ "hypothesis": "complex_hierarchy declares F.Cu as (type power); Freerouting treats it as a plane and never routes on it. Making such layers signal (unless a plane is assigned) completes the board and lifts T2 above Freerouting's 0.688.",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "builder-v6"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-08T01:33:24",
+ "ended": "2026-10-08T01:33:24",
+ "by": "import",
+ "imported": true
+}

@@ -1,0 +1,23 @@
+{
+ "id": "E030",
+ "title": "the extra open connections of --grid-rules on pwm-2420-lus come from one term of the drilled-hole rule that over-blocks; making it exact le…",
+ "directive": "",
+ "line": "grid",
+ "lever": "fr-wrapper",
+ "hypothesis": "the extra open connections of --grid-rules on pwm-2420-lus come from one term of the drilled-hole rule that over-blocks; making it exact lets --grid-rules pass R1 to R5",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "grid-v23"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-12T12:59:42",
+ "ended": "2026-10-12T12:59:42",
+ "by": "import",
+ "imported": true
+}

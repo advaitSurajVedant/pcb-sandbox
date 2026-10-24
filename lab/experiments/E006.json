@@ -1,0 +1,23 @@
+{
+ "id": "E006",
+ "title": "A second Freerouting pass on the cleaned board (surviving copper kept, keepouts where copper was deleted) reroutes connections lost after t…",
+ "directive": "",
+ "line": "bcv",
+ "lever": "place",
+ "hypothesis": "A second Freerouting pass on the cleaned board (surviving copper kept, keepouts where copper was deleted) reroutes connections lost after the first pass to clear_starved/legalize, raising mean smoke T2 above .905 without new errors.",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "bcv-v9"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-08T04:59:37",
+ "ended": "2026-10-08T04:59:37",
+ "by": "import",
+ "imported": true
+}

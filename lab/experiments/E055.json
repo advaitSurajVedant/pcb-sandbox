@@ -1,0 +1,23 @@
+{
+ "id": "E055",
+ "title": "Trim plus post-retries 2 on top of the v44 guard keeps Horticulture clean in 3 of 3 fresh 600 s runs without harming wavegen or 74Logic",
+ "directive": "",
+ "line": "vmu9",
+ "lever": "fr-wrapper",
+ "hypothesis": "Trim plus post-retries 2 on top of the v44 guard keeps Horticulture clean in 3 of 3 fresh 600 s runs without harming wavegen or 74Logic",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "vmu9-v46"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-23T00:13:28",
+ "ended": "2026-10-23T00:13:28",
+ "by": "import",
+ "imported": true
+}

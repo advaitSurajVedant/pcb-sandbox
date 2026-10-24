@@ -1,0 +1,21 @@
+{
+ "id": "axzf-v39",
+ "line": "axzf",
+ "v": 39,
+ "parent": "",
+ "experiment": "E050",
+ "summary": "Running v37's whole pipeline with the full budget and the power pour only in the time left keeps the mppt-2420-hc gain and leaves boards where the pour keeps nothing as v37 leaves them",
+ "stages": [],
+ "commit": "working tree on 2d563252 (router/fr_keep",
+ "registered": "2026-10-22T05:08:19",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "budget_s": 530,
+  "switch": "--power-pour-after (v39)",
+  "cpus": "0-7,16-23"
+ },
+ "runs": [
+  "2026-10-22-builder-axzf-v39-fast"
+ ]
+}

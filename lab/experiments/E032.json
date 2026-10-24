@@ -1,0 +1,23 @@
+{
+ "id": "E032",
+ "title": "a corridor-room pass (smaller part at a group's ends tries nearby legal cells/turns, kept if corridors placed rise and required length rise…",
+ "directive": "",
+ "line": "builder",
+ "lever": "place",
+ "hypothesis": "a corridor-room pass (smaller part at a group's ends tries nearby legal cells/turns, kept if corridors placed rise and required length rises <= 2%) places more corridors on near-clean place-v2 targets without hurting the clean set",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "builder-v9"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-15T03:30:37",
+ "ended": "2026-10-15T03:30:37",
+ "by": "import",
+ "imported": true
+}

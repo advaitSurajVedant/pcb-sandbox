@@ -1,0 +1,20 @@
+{
+ "id": "fr-keepout-v3",
+ "line": "fr-keepout",
+ "v": 3,
+ "parent": "",
+ "experiment": "E001",
+ "summary": "clamping DSN widths/clearances/via circles to board minima, and widening SES wires narrower than min_track_width, removes track_width errors and raises T2",
+ "stages": [],
+ "commit": "HEAD + uncommitted work (the driver comm",
+ "registered": "2026-10-07T22:46:26",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "fr-keepout v3",
+  "evaluator": "HEAD eval, --skip-gate, informational"
+ },
+ "runs": [
+  "2026-10-07-builder-fr-keepout-v3-01"
+ ]
+}

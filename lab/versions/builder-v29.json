@@ -1,0 +1,24 @@
+{
+ "id": "builder-v29",
+ "line": "builder",
+ "v": 29,
+ "parent": "builder-v28",
+ "experiment": "E036",
+ "summary": "with --fr-ripup (rip up <=3 least-copper nets in a missing connection's box, Freerouting re-routes, kept only if strictly better), at least one of v25's 6 open-only dev-v2 boards routes clean in both routes, and no board clean without it goes unclean because of it",
+ "stages": [],
+ "commit": "working tree on 284d9a2c (router/fr_keep",
+ "registered": "2026-10-15T17:11:44",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "flag": "--fr-ripup",
+  "router": "fr-keepout v25 + flag",
+  "route_budget_s": 300,
+  "seeds": "[1, 2]",
+  "targets": 6,
+  "clean_set": 5
+ },
+ "runs": [
+  "2026-10-15-builder-v29"
+ ]
+}

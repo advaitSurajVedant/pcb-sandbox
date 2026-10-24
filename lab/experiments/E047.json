@@ -1,0 +1,23 @@
+{
+ "id": "E047",
+ "title": "writing each region wire's net exactly as the DSN network section does (quoted ~{ } names) lets the region wires join their pads, so the ma…",
+ "directive": "",
+ "line": "fr-regions",
+ "lever": "learn",
+ "hypothesis": "writing each region wire's net exactly as the DSN network section does (quoted ~{ } names) lets the region wires join their pads, so the main pass starts below 613 and pass 1 ends at or below 202",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "fr-regions-v1"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-20T08:23:45",
+ "ended": "2026-10-20T08:23:45",
+ "by": "import",
+ "imported": true
+}

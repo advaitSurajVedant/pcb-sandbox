@@ -1,0 +1,23 @@
+{
+ "id": "E034",
+ "title": "routing the missing required connections again with all other copper kept (Freerouting protect pass, then grid A*) turns at least one of v2…",
+ "directive": "",
+ "line": "builder",
+ "lever": "finish",
+ "hypothesis": "routing the missing required connections again with all other copper kept (Freerouting protect pass, then grid A*) turns at least one of v25's 1-2-open, 0-error targets clean",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "builder-v26"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-15T11:43:48",
+ "ended": "2026-10-15T11:43:48",
+ "by": "import",
+ "imported": true
+}

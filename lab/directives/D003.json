@@ -1,0 +1,21 @@
+{
+ "id": "D003",
+ "text": "This should apply to adjustments too: if you are moving routes around to make space for a new one, move bundles together when possible. That should help in the longer term.",
+ "when": "2026-10-21T12:07:00",
+ "source": "before 8.0",
+ "status": "new",
+ "reading": "",
+ "plan": "",
+ "question": "",
+ "experiments": [],
+ "result": "",
+ "owner_note": "",
+ "history": [
+  {
+   "when": "2026-10-23T19:35:54",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (before 8.0)"
+  }
+ ]
+}

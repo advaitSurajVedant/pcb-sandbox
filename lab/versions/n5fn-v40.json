@@ -1,0 +1,21 @@
+{
+ "id": "n5fn-v40",
+ "line": "n5fn",
+ "v": 40,
+ "parent": "",
+ "experiment": "E051",
+ "summary": "Rerunning the whole route in the time left when it ends with opens or shorts, keeping a retry only if strictly better, makes the run-to-run flippers wavegen and hm-mod-rpi-rtc clean in every run without costing boards that are clean at attempt 1",
+ "stages": [],
+ "commit": "working tree on e9bf1c84 (router/fr_keep",
+ "registered": "2026-10-22T05:41:05",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "budget_s": 530,
+  "switch": "--retry-left (v40) on top of v39 command",
+  "cpus": "0-7,16-23"
+ },
+ "runs": [
+  "2026-10-22-builder-n5fn-v40-fast"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "E057",
+ "title": "The detour-pour switch acts on at most 3 v40-clean dev-v2 boards (pwm and mppt included), so routing with it can be checked in one foregrou…",
+ "directive": "",
+ "line": "r0xj",
+ "lever": "infra",
+ "hypothesis": "The detour-pour switch acts on at most 3 v40-clean dev-v2 boards (pwm and mppt included), so routing with it can be checked in one foreground call",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "r0xj-v47"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-23T12:28:07",
+ "ended": "2026-10-23T12:28:07",
+ "by": "import",
+ "imported": true
+}

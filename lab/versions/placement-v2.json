@@ -1,0 +1,26 @@
+{
+ "id": "placement-v2",
+ "line": "placement",
+ "v": 2,
+ "parent": "placement-v1",
+ "experiment": "E017",
+ "summary": "if hole pads block both sides' occupancy grids (and boxes are courtyard united with pads grown by half the clearance), the placer's output has 0 pad conflicts (KiCad DRC shorting/clearance/hole_clearance between pads of two footprints, one free) and P0 35 of 35, so the 6 boards with v1 T1>0 route w…",
+ "stages": [],
+ "commit": "the builder commit of cycle 20261009-202",
+ "registered": "2026-10-09T20:38:56",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "placer": "router.place.placer v2 (budget 300 s, grid 0.25)",
+  "inner_router": "fr-keepout v19 (6263c98), 300 s, seed 0",
+  "parallel": 6,
+  "screening_router": "fr-keepout v19 (6263c98), 300 s, seed 0, 4 boards in parallel on CPUs 8-15,24-31",
+  "p0": "eval.placement (Referee draft) and scripts/place_p0.py with the ADR-0007 own-fr…",
+  "minimum_free_parts": 3,
+  "placer_for_added": "placement@v2 (router.place.placer, budget 300 s)"
+ },
+ "runs": [
+  "2026-10-09-builder-pcb-6ba-01",
+  "2026-10-09-builder-pcb-bqd-01"
+ ]
+}

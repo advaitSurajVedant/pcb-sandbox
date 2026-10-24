@@ -1,0 +1,38 @@
+{
+ "id": "E059",
+ "title": "Bundle core M1: our own router for the bundles of the small and medium boards",
+ "directive": "D002",
+ "line": "bundle-core",
+ "lever": "core",
+ "hypothesis": "Our own router that lays each bundle as a ribbon (corridor search, lanes at the minimum pitch, via blocks, moves that shift whole bundles before single wires) routes the bundles of the small and medium boards legally and keeps the champion's clean boards there.",
+ "change": "router/bundle_core/: a routing grid per copper layer, groups as ribbons, corridor A*, lane-by-lane drawing, via blocks, bundle moves; Freerouting only for the single wires left (program.md, Direction 1; docs/PCB_BUNDLE_CORE_PLAN.md).",
+ "check": "M1: on dev-v2's small and medium boards, no T0 or T1 failure and at least the champion's clean boards there (the Referee's screen of bundle-core-v1).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "pcb 8.0 starts this bet (program.md, Direction)",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-23T19:35:55",
+ "by": "owner",
+ "cycle": "",
+ "similar": [
+  {
+   "id": "E056",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-23T19:35:55",
+   "by": "owner",
+   "cycle": "",
+   "what": "created"
+  }
+ ]
+}

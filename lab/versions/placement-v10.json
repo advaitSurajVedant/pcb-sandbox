@@ -1,0 +1,27 @@
+{
+ "id": "placement-v10",
+ "line": "placement",
+ "v": 10,
+ "parent": "placement-v6",
+ "experiment": "E033",
+ "summary": "an escape halo (+0.5 mm box margin per side for parts whose closest pad centres are <= 1 mm apart) makes at least one open-only target clean in both routes and breaks none",
+ "stages": [],
+ "commit": "working tree on a58b2a72 (scripts/pv4_re",
+ "registered": "2026-10-15T05:58:13",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "scorer": "e9 committed",
+  "stored": "runs/eval/placement-v4-place-v2-e7-r1..r3",
+  "boards": 35,
+  "runs": 3,
+  "cpus": "0-7,16-23",
+  "placer": "placement-v4 flags + --halo 0.5",
+  "router": "fr-keepout v21 (f5d8428) 300 s",
+  "routes": 2
+ },
+ "runs": [
+  "2026-10-15-builder-placement-v10-step1",
+  "2026-10-15-builder-placement-v10-step2"
+ ]
+}

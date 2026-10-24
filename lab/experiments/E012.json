@@ -1,0 +1,23 @@
+{
+ "id": "E012",
+ "title": "xy-limit loses a connection because Freerouting routes inside the board-edge margin of an Edge.Cuts hole; growing the DSN hole keepouts by…",
+ "directive": "",
+ "line": "xy-limit",
+ "lever": "place",
+ "hypothesis": "xy-limit loses a connection because Freerouting routes inside the board-edge margin of an Edge.Cuts hole; growing the DSN hole keepouts by (min_copper_edge_clearance - DSN clearance) removes the error, so legalize deletes nothing",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "xy-limit-v13"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-08T09:19:02",
+ "ended": "2026-10-08T09:19:02",
+ "by": "import",
+ "imported": true
+}

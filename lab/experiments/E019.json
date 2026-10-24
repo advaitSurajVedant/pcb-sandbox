@@ -1,0 +1,23 @@
+{
+ "id": "E019",
+ "title": "If the fallback's cleanup deletes a whole own connection when an error names any of its copper, and the batch loop reserves time for 3 clea…",
+ "directive": "",
+ "line": "fr-keepout",
+ "lever": "fr-wrapper",
+ "hypothesis": "If the fallback's cleanup deletes a whole own connection when an error names any of its copper, and the batch loop reserves time for 3 cleanup DRCs, the cleanup ends in at most 3 DRC rounds whatever the chain length and hands over only DRC-checked copper (step 1b: code and unit tests only, no routi…",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "fr-keepout-v21"
+ ],
+ "verdict": "gain",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-10T01:07:48",
+ "ended": "2026-10-10T01:07:48",
+ "by": "import",
+ "imported": true
+}

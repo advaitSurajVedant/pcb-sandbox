@@ -1,0 +1,33 @@
+{
+ "id": "pool-v2",
+ "line": "pool",
+ "v": 2,
+ "parent": "",
+ "experiment": "E027",
+ "summary": "grid packing routes differently from placement-v4's stored placements on the 31 pool boards by more than two routes of placement-v4 differ from each other (grid_moved >= 8 and >= aa_moved + 6)",
+ "stages": [],
+ "commit": "9e87d81",
+ "registered": "2026-10-11T08:28:24",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "pinned inner router via eval.e2e (evaluator e7)",
+  "placements": "runs/builder/pool-v2 (placement-v4, stored 2026-10-11 08:27)",
+  "runs_per_board": 1,
+  "sides": "v4, v4b, grid",
+  "set": "b6",
+  "placer": "placement-v4 (--channel 1 --spread 2, budget 300 s)",
+  "check": "eval.placement P0 + kicad-cli drc --severity-all",
+  "routing": "none",
+  "commands": "[\"python3 scripts/pool_v2_route.py check\", \"uv run python scripts/pool_v2_route…",
+  "pinning": "taskset -c 8-15,24-31, 4 boards at a time, foreground, eval at e7",
+  "uptime_start": "09:54:06 load 0.40 0.37 1.03"
+ },
+ "runs": [
+  "2026-10-11-builder-5i8m-01",
+  "2026-10-11-builder-i2xa-01",
+  "2026-10-11-builder-mw8k-01",
+  "2026-10-11-builder-pcb-6cur-01",
+  "2026-10-11-builder-pcb-msfx-01"
+ ]
+}

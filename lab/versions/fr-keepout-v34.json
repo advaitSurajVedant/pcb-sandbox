@@ -1,0 +1,20 @@
+{
+ "id": "fr-keepout-v34",
+ "line": "fr-keepout",
+ "v": 34,
+ "parent": "fr-keepout-v32",
+ "experiment": "E049",
+ "summary": "the count of separate open-space regions (and sliver share) separates the designers' routed boards from Router v34's, beyond run noise and beyond the wasted-gaps number",
+ "stages": [],
+ "commit": "stored data only (HEAD at step start)",
+ "registered": "2026-10-20T16:12:47",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "free": "outline shrunk by c minus all copper grown by c, per layer with a wire; usable…",
+  "boards": "43 clean in all 3 runs of fr-keepout@v34-e9-r1..3 on dev-v2-rs"
+ },
+ "runs": [
+  "2026-10-20-builder-rrra-free-space"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "builder-v34",
+ "line": "builder",
+ "v": 34,
+ "parent": "builder-v31",
+ "experiment": "E041",
+ "summary": "v30's --fr-ripup --grid-legal and v31's --mask-clearance --grid-rules fix different boards; together they keep the union",
+ "stages": [],
+ "commit": "HEAD",
+ "registered": "2026-10-16T01:29:18",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "candidate": "fr-keepout@v34",
+  "command": "router/candidates/fr-keepout.json",
+  "switches": "[\"--grid-net-width\", \"--reroute-net-width\", \"--mask-clearance\", \"--grid-rules\",…"
+ },
+ "runs": [
+  "2026-10-16-builder-v34"
+ ]
+}

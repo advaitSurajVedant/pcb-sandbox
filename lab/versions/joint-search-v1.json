@@ -1,0 +1,26 @@
+{
+ "id": "joint-search-v1",
+ "line": "joint-search",
+ "v": 1,
+ "parent": "",
+ "experiment": "E021",
+ "summary": "joint-search v1 (rip-up + frozen pass-2 route move, keep only better states) meets the registration rule on 7 targets + 2 controls: T0 ok, shorts 0, unconnected and errors never above state 0, wall within budget, controls return state 0's file",
+ "stages": [],
+ "commit": "HEAD cb7d6a8 + uncommitted router/search",
+ "registered": "2026-10-10T09:37:46",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "joint-search v1 (unregistered)",
+  "inner": "fr-keepout v21 f5d8428",
+  "move": "reroute.reroute rounds=1",
+  "value": "(shorts, unconnected after prune replay, DRC errors)",
+  "budget_s": 300,
+  "seed": 0,
+  "cpus": "8-15,24-31, foreground"
+ },
+ "runs": [
+  "2026-10-10-builder-pcb-aji-01",
+  "2026-10-10-builder-pcb-aji-02"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "E029",
+ "title": "placer --copper-contact (placement-v6) leaves 0 shorting_items on clock_cb2 and 0 text clearance entries on NavigationThing before routing,…",
+ "directive": "",
+ "line": "placement",
+ "lever": "place",
+ "hypothesis": "placer --copper-contact (placement-v6) leaves 0 shorting_items on clock_cb2 and 0 text clearance entries on NavigationThing before routing, with P0 35 of 35 and 34 of 34, no board with more DRC entries, switch off = v4's positions",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "placement-v6"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-12T09:04:05",
+ "ended": "2026-10-12T09:04:05",
+ "by": "import",
+ "imported": true
+}

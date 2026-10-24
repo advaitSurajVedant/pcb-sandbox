@@ -1,0 +1,23 @@
+{
+ "id": "E013",
+ "title": "video is Freerouting-throughput bound (one single-threaded pass of 205 s, cut by job_timeout, 583 unrouted left); running fr-keepout's Free…",
+ "directive": "",
+ "line": "wip",
+ "lever": "fr-wrapper",
+ "hypothesis": "video is Freerouting-throughput bound (one single-threaded pass of 205 s, cut by job_timeout, 583 unrouted left); running fr-keepout's Freerouting with -mt 4 instead of 1 (32 cores free) completes more connections inside the same 203 s job_timeout, so video unconnected falls to <=520 with wall time…",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "wip-v16"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-08T11:56:20",
+ "ended": "2026-10-08T11:56:20",
+ "by": "import",
+ "imported": true
+}

@@ -1,0 +1,21 @@
+{
+ "id": "pi-interface-v13",
+ "line": "pi-interface",
+ "v": 13,
+ "parent": "",
+ "experiment": "E011",
+ "summary": "The pi-interface T2 .1 under fr-keepout v13 comes from a general router cause (lost connections after Freerouting, gate rejection or evaluator pruning) that a v14 change can fix",
+ "stages": [],
+ "commit": "bb87c98",
+ "registered": "2026-10-08T08:33:58",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "candidate": "router/candidates/fr-keepout.json",
+  "spec_version": 13,
+  "flags": "--skip-gate"
+ },
+ "runs": [
+  "2026-10-08-builder-pi-interface-01"
+ ]
+}

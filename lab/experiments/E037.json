@@ -1,0 +1,23 @@
+{
+ "id": "E037",
+ "title": "the grid fallback's paths are dropped by cleanup because of 3 model gaps (via clearance at start cells, mask graphics, PCB_TARGET crash); c…",
+ "directive": "",
+ "line": "builder",
+ "lever": "finish",
+ "hypothesis": "the grid fallback's paths are dropped by cleanup because of 3 model gaps (via clearance at start cells, mask graphics, PCB_TARGET crash); closing them under --grid-legal turns v29's FREE open connections into kept, legal copper",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "builder-v30"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-15T18:25:20",
+ "ended": "2026-10-15T18:25:20",
+ "by": "import",
+ "imported": true
+}

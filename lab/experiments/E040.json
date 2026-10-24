@@ -1,0 +1,23 @@
+{
+ "id": "E040",
+ "title": "fr-keepout --reroute-early (reroute stage ends by 165 s when over 8 open) gives the grid fallback 100 s+ and makes at least 2 of 6 mid-band…",
+ "directive": "",
+ "line": "fr-keepout",
+ "lever": "fr-wrapper",
+ "hypothesis": "fr-keepout --reroute-early (reroute stage ends by 165 s when over 8 open) gives the grid fallback 100 s+ and makes at least 2 of 6 mid-band targets clean on 2 of 2 routes, or cuts the 6 targets' open by 25%, with the 3 must-not-break boards clean",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "fr-keepout-v32"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-15T23:54:30",
+ "ended": "2026-10-15T23:54:30",
+ "by": "import",
+ "imported": true
+}

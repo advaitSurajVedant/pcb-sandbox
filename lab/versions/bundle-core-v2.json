@@ -1,0 +1,21 @@
+{
+ "id": "bundle-core-v2",
+ "line": "bundle-core",
+ "v": 2,
+ "parent": "",
+ "experiment": "E056",
+ "summary": "The faster core (step 10) keeps the small/medium results and makes more of the bundle connections itself than v1, losing at most 2 of the 10 boards vs v40",
+ "stages": [],
+ "commit": "working tree (router/bundle_core/model.p",
+ "registered": "2026-10-23T08:04:32",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "budget_s": 600,
+  "switch": "none new; registration of steps 8-10 speedups as bundle-core-v2"
+ },
+ "runs": [
+  "2026-10-23-builder-bcvs-step11"
+ ],
+ "verdict_before_v8": "no-gain"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "quick-v19",
+ "line": "quick",
+ "v": 19,
+ "parent": "",
+ "experiment": "E015",
+ "summary": "10 boards run in parallel on 16 cores with a 200 s budget make a quick suite that finishes in about 5 minutes and still separates unclean from clean boards",
+ "stages": [],
+ "commit": "682532e",
+ "registered": "2026-10-08T21:58:16",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "fr-keepout v19",
+  "budget_s": 200,
+  "cores": "8-15,24-31",
+  "parallel": 10
+ },
+ "runs": [
+  "2026-10-08-builder-0m7-quick-v19"
+ ]
+}

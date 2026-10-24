@@ -1,0 +1,23 @@
+{
+ "id": "E044",
+ "title": "ordering the grid fallback's open connections by predicted bundle (widest first) closes opens on large boards",
+ "directive": "",
+ "line": "grouping-model",
+ "lever": "group",
+ "hypothesis": "ordering the grid fallback's open connections by predicted bundle (widest first) closes opens on large boards",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "grouping-model-v1"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-16T17:54:59",
+ "ended": "2026-10-16T17:54:59",
+ "by": "import",
+ "imported": true
+}
