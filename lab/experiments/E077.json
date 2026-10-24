@@ -1,0 +1,75 @@
+{
+ "id": "E077",
+ "title": "Bus ceiling: keep the designer's buses, Freerouting routes the rest",
+ "directive": "D002",
+ "line": "core",
+ "lever": "core",
+ "hypothesis": "Designers finish boards our router cannot because they lay parallel buses first (the owner's advice). If we keep only the designer's bus wires on a hard board and let Freerouting (unchanged) route everything else, it finishes boards Router v40 leaves open; if it does not, buses are not what blocks us and the next bet must copy more of the designer's layout.",
+ "change": "A test job, no new version: on hard boards that have the designer's copper, three arms per board: (0) all copper stripped, Router v40 as is; (1) keep the designer's bus wires only (nets running side by side in groups of 3 or more), Router v40 routes the rest; (2) keep all designer copper except the nets Router v40 left open, Router v40 routes those (upper bound). Freerouting settings frozen.",
+ "check": "Pre-ruled: arm 1 clean on at least 2 boards where arm 0 is not (and no short) -> buses are the lever; next main bet makes designer-like buses ourselves from the learned corridor. Arm 2 clean on under half of its boards -> the block is rules or geometry, not layout; next bet measures widths and clearances against the designer. Otherwise stop with the lesson.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-24T13:22:06",
+   "cycle": "20261024-131744-c1",
+   "by": "builder",
+   "note": "write bus-ceiling test job and dry-run"
+  },
+  {
+   "when": "2026-10-24T13:27:55",
+   "cycle": "20261024-131744-c1",
+   "by": "builder",
+   "note": "job router/e077_ceiling.py written; dry-run 2 boards, all arms run"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T13:20:01",
+ "by": "lead",
+ "cycle": "20261024-131744-c1",
+ "similar": [
+  {
+   "id": "E066",
+   "score": 0.33
+  },
+  {
+   "id": "E074",
+   "score": 0.31
+  },
+  {
+   "id": "E063",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-24T13:20:01",
+   "by": "lead",
+   "cycle": "20261024-131744-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T13:20:22",
+   "by": "lead",
+   "cycle": "20261024-131744-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-24T13:20:22",
+   "by": "lead",
+   "cycle": "20261024-131744-c1",
+   "what": "also carries out D005"
+  }
+ ],
+ "directives": [
+  "D003",
+  "D005"
+ ]
+}
