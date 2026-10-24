@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "No past try split connections by layer: E074 laid a traffic plan's wires (no layer choice) and E066 finished after Freerouting; this decides layers from the crossing graph before any routing.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T14:00:04",
+   "cycle": "20261024-135655-c1",
+   "by": "builder",
+   "note": "write layer-split planner and dry-run on 2 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
