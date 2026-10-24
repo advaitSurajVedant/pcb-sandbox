@@ -17,6 +17,12 @@
    "cycle": "20261024-005102-c1",
    "by": "builder",
    "note": "Measure v40 end boards: time left and opens a bundle-shift finisher closes"
+  },
+  {
+   "when": "2026-10-24T01:17:11",
+   "cycle": "20261024-011333-c1",
+   "by": "builder",
+   "note": "Build bundle-shift finisher, try on Horticulture, ExG, pwm-2420, nunchuk"
   }
  ],
  "status": "running",

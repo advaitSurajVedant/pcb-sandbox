@@ -1,0 +1,142 @@
+"""E066: close the open connections of a routed board by laying them on a fine grid, shifting whole bundles aside when
+a bundle is in the way. Keep a step only if DRC shows no new violation of any kind. Run with /usr/bin/python3.
+
+    finish(src, dst, budget_s, log) -> dict(before_unconn, after_unconn, tried, kept, ...)
+"""
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+import pcbnew
+
+from .blocked import Model
+from .lay import lay
+from .shift import shift_bundle
+
+_B = re.compile(r"\[([^\]]*)\]")
+SCALE, CMIN = 0.35, 0.04
+EXT = (".kicad_pro", ".kicad_dru")
+
+
+def _sidecars(src, dst):
+    for ext in EXT:
+        if Path(src).with_suffix(ext).exists():
+            shutil.copyfile(Path(src).with_suffix(ext), Path(dst).with_suffix(ext))
+
+
+def drc(path):
+    with tempfile.TemporaryDirectory() as td:
+        w = Path(td) / "b.kicad_pcb"
+        shutil.copyfile(path, w)
+        _sidecars(path, w)
+        subprocess.run(["tools/kicad-cli", "pcb", "drc", "--format", "json", "--severity-all", "--units", "mm", "-o",
+                        str(Path(td) / "r.json"), str(w)], capture_output=True, timeout=900)
+        return json.load(open(Path(td) / "r.json"))
+
+
+def counts(r):
+    d = {}
+    for v in r.get("violations") or []:
+        d[v["type"]] = d.get(v["type"], 0) + 1
+    return d, len(r.get("unconnected_items") or [])
+
+
+def opens(r):
+    c = []
+    for v in r.get("unconnected_items") or []:
+        its = v.get("items") or []
+        if len(its) == 2:
+            n = [m.group(1) for m in (_B.search(i.get("description") or "") for i in its) if m]
+            if n:
+                c.append((n[0], its[0], its[1]))
+    return c
+
+
+def _resolve(b, it, other):
+    u = it["uuid"]
+    for fp in b.GetFootprints():
+        for pd in fp.Pads():
+            if pd.m_Uuid.AsString() == u:
+                p = pd.GetPosition()
+                return p.x / 1e6, p.y / 1e6, (0 if pd.IsOnLayer(pcbnew.F_Cu) else 1)
+    for t in b.GetTracks():
+        if t.m_Uuid.AsString() == u:
+            ly = 0 if t.GetLayer() == pcbnew.F_Cu else 1
+            if t.GetClass() == "PCB_VIA":
+                p = t.GetPosition()
+                return p.x / 1e6, p.y / 1e6, ly
+            e = [(t.GetStart().x / 1e6, t.GetStart().y / 1e6), (t.GetEnd().x / 1e6, t.GetEnd().y / 1e6)]
+            e.sort(key=lambda q: (q[0] - other[0]) ** 2 + (q[1] - other[1]) ** 2)
+            return e[0][0], e[0][1], ly
+    return None
+
+
+def _ends(b, ia, ib):
+    pa, pb = (ia["pos"]["x"], ia["pos"]["y"]), (ib["pos"]["x"], ib["pos"]["y"])
+    return _resolve(b, ia, pb), _resolve(b, ib, pa)
+
+
+def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5, -1))):
+    t0 = time.monotonic()
+    work = Path(dst)
+    q = pcbnew.LoadBoard(str(src))
+    q.BuildConnectivity()
+    if q.GetConnectivity().GetUnconnectedCount(True) == 0:   # nothing open: leave the board alone
+        if Path(src).resolve() != work.resolve():
+            shutil.copyfile(src, work)
+        return dict(before_unconn=0, after_unconn=0, tried=0, kept=0, drc_before={}, drc_after={}, seconds=round(time.monotonic() - t0, 2), noop=True)
+    shutil.copyfile(src, work)
+    _sidecars(src, work)
+    base = drc(work)
+    bc, bu = counts(base)
+    cur, cu = dict(bc), bu
+    out = dict(before_unconn=bu, tried=0, kept=0, drc_before=bc)
+    tmp = Path(str(work) + ".n.kicad_pcb")
+    for net, ia, ib in opens(base):
+        if time.monotonic() - t0 > budget_s:
+            break
+        for d, sg in [(0.0, 0)] + list(tries):
+            if time.monotonic() - t0 > budget_s:
+                break
+            m = Model(work, SCALE, CMIN)
+            A, Bq = _ends(m.b, ia, ib)
+            if not A or not Bq:
+                log({"net": net, "why": "item gone"})
+                break
+            r = m.solve(net, A[:2], Bq[:2], 1500000, A[2], Bq[2])
+            if r["reach"] in ("walled", "capped"):
+                log({"net": net, "reach": r["reach"]})
+                break
+            moved = 0
+            if d:
+                if r["reach"] == "free":
+                    break
+                moved = shift_bundle(m.b, r["members"], d, sg)
+                pcbnew.SaveBoard(str(tmp), m.b)
+                _sidecars(work, tmp)
+                m = Model(tmp, SCALE, CMIN)
+                A, Bq = _ends(m.b, ia, ib)
+                r = m.solve(net, A[:2], Bq[:2], 1500000, A[2], Bq[2])
+            if r["reach"] != "free":
+                log({"net": net, "shift": d * sg, "moved": moved, "reach": r["reach"], "kept": False})
+                continue
+            lay(m.b, net, A[:2], Bq[:2], r["path"])
+            pcbnew.SaveBoard(str(tmp), m.b)
+            _sidecars(work, tmp)
+            nc, nu = counts(drc(tmp))
+            worse = {k: v for k, v in nc.items() if v > cur.get(k, 0)}
+            out["tried"] += 1
+            ok = not worse and nu < cu
+            log({"net": net, "shift": d * sg, "moved": moved, "reach": r["reach"], "kept": ok, "worse": worse,
+                 "unconn": [cu, nu]})
+            if ok:
+                shutil.copyfile(tmp, work)
+                cur, cu = nc, nu
+                out["kept"] += 1
+                break
+    out.update(after_unconn=cu, drc_after=cur, seconds=round(time.monotonic() - t0, 1))
+    return out
