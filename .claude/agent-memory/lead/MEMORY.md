@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: gpu-run = 1 job per role + clean router/ → launch first call; tiny net training foreground on CPU, not a 2nd job](plan_one_job_slot_tiny_net_foreground.md) — E060 10-23
 - [PLAN: builder end-to-end test of new code = code step, gpu-run launch step (sandbox can't start FR), read step; pair the launch with another exp](plan_launch_step_pairs_with_other_experiment.md) — E059 s1 10-23
 - [pcb 8.0 (10-23 19:35) replaced method lines/parks/windows/measuring caps with lab.py directives + experiments; older park rules = history](project_pcb8_supersedes_method_rules.md)
 - [PLAN: owner says eval/VERSION reads X but no → `tools/pcb requests-json`: release RFC lacking "eval/VERSION" = lead "decide", Approve inert; reword](plan_owner_says_file_bumped_verify_before_acting.md) — e12 x4, 10-23
