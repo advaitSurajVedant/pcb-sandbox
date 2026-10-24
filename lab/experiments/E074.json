@@ -7,7 +7,7 @@
  "hypothesis": "Router v40 routes connection by connection, so early wires wall in later ones: its last opens are walled in (E068, E073), and on the designers' own placements it still leaves 6 of 7 legal hard boards open (E071), so placement is not the gap. A whole-board plan that routes all connections together on a coarse map and makes crowded spots dearer each round (negotiated congestion) moves the connections that have other ways out of the way of those that don't, before any wire is laid. Buses travel as one bundle and, when the plan reroutes to make room, the whole bundle moves together.",
  "change": "New opt-in planner in router/: a coarse grid (tile = about 4 track pitches, both layers, vias as layer steps), capacity per tile edge from the board's track width and clearance minus pads and keepouts; connections between the same parts (the core's bus groups) are one bundle with demand = its wire count; rounds of route-all, raise history cost on overfull edges, rip and reroute whole bundles, up to 60 s per board. Later steps: the bundle core lays each bundle inside its planned corridor and Freerouting (frozen settings) finishes the single wires. Off = Router v40 unchanged.",
  "check": "Step 1 (informational, no Freerouting): on the 6 designer-placed place-v2 boards v40 left open (E071 job) and the dev-v2 boards v40 leaves unclean, plan each board and, for every connection v40 left open, say if the plan gives it a path with no overfull edge. Stop if that holds for all of a board's opens on fewer than 4 boards. Else build the plan-following hand-off, route those boards in a job: 1+ more clean, 0 lost, no new short -> register; the Referee's dev-v2 screen against Router v40 decides (gain rule of pcb 8.0).",
- "budget": 5,
+ "budget": 7,
  "why_budget": "1 planner + table step (gate), 1 hand-off build + dry run, 1 job launch, 1 read + register, 1 spare for a fix",
  "why_new": "Router v27 (pcb-fpxu, before 8.0) planned groups and corridors one group at a time, and the bundle core (pcb-bcvs, E059) searches one bundle's corridor after another; E059 lost 4 boards because its laid bundles walled in other connections. Neither negotiates all connections at once with rising costs on crowded spots, and neither had a test set where placement is known to be good (E071's designer placements).",
  "bugfix": "",
@@ -90,6 +90,12 @@
    "by": "lead",
    "cycle": "20261024-112701-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-24T12:38:59",
+   "by": "lead",
+   "cycle": "20261024-123724-c1",
+   "what": "budget +2: Once only. The first 17-board job ran mixed code before the pad-exit fix (1 board clean that Router v40 left open: Horticulture, which v40 also closes in 1 of 3 runs; 11 of 17 boards ended with more opens, worst where most copper was laid). The fixed hand-off's job (route17b) runs now: s…"
   }
  ],
  "directives": [
