@@ -65,7 +65,7 @@ To change anything outside your area, write an RFC (skill: write-rfc).
 When compacting, keep: task id and goal, decisions and why, files changed, commands that worked, open
 problems, the next step. Drop: tool output, file contents, dead ends (one line each).
 
-<!-- pcb: dashboard rules v3 -->
+<!-- pcb: dashboard rules v4 -->
 ## The lab's records (pcb 8.0) and the human's dashboard
 - tools/lab.py keeps the owner's directives (lab/directives/), the experiments (lab/experiments/) and each version's map
   (lab/versions/). Only lab.py writes them; never edit them by hand. `python3 tools/lab.py brief` shows what is open.
@@ -75,6 +75,12 @@ problems, the next step. Drop: tool output, file contents, dead ends (one line e
   similar "<idea>"` shows what was tried before; lab.py refuses an idea close to a past one unless it says what is new.
 - Every version registered for scoring has its map: its stages, loops and settings (lab.py version add; the builder's
   brief says how). The owner's dashboard draws it and what changed against its parent.
+- Diagnosis first (pcb 8.1): `uv run python tools/autopsy.py` gives each open connection of a scored board one cause
+  (free: a path existed, the router stopped; via: needs a layer change that fits; wires: other nets block it; walled:
+  pads or the edge wall it in), with vias against the designer's and crossings; results in runs/autopsy/, the newest
+  in `lab.py brief` (WHERE IT FAILS). Every experiment names the cause and boards it attacks (--target); its verdict
+  says how that cause moved; a lesson names the part that failed. Routers keep a snapshot after each stage when run
+  with PCB_STAGES=1. The partial score of a half-finished board: `tools/autopsy.py partial`. Models get a card.
 - Live checklist: at the start of every step, write runs/checklists/<your role>.md (lead, builder, referee or
   supervisor): a first line "# " with what this step does, in plain words (at most 70 characters, no file names or
   task ids); a line "Why: " with one plain sentence on why it matters for the goal; then 3 to 7 items "- [ ] ..." in
