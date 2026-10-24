@@ -1,0 +1,21 @@
+{
+ "id": "D008",
+ "text": "Humans plan the routes at a high level: they bundle and group vias, so they deal with fewer issues later. Maybe route as much as possible without any vias first, and split the board into the connections that just need to be on another layer because they would intersect other routes if not.",
+ "when": "2026-10-24T15:31:01",
+ "source": "to Claude, Oct 24 (pcb 8.1)",
+ "status": "new",
+ "reading": "",
+ "plan": "",
+ "question": "",
+ "experiments": [],
+ "result": "",
+ "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
+ "history": [
+  {
+   "when": "2026-10-24T13:45:14",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (to Claude, Oct 24 (pcb 8.1))"
+  }
+ ]
+}

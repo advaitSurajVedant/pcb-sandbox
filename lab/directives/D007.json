@@ -1,0 +1,29 @@
+{
+ "id": "D007",
+ "text": "Make sure you have enough data so it's clear what exactly is failing as a part, not just the whole thing. When it gets stuck, it needs to understand what exactly went wrong in its process and how to improve, without just trying something else blindly.",
+ "when": "2026-10-24T15:31:00",
+ "source": "to Claude, Oct 24 (pcb 8.1)",
+ "status": "new",
+ "reading": "",
+ "plan": "",
+ "question": "",
+ "experiments": [
+  "E079"
+ ],
+ "result": "",
+ "owner_note": "pcb 8.1 is the first answer: tools/autopsy.py gives each open connection its cause (the Diagnosis tab); routers keep a snapshot after each stage; experiments name the cause they attack and their verdicts say how it changed.",
+ "history": [
+  {
+   "when": "2026-10-24T13:45:14",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (to Claude, Oct 24 (pcb 8.1))"
+  },
+  {
+   "when": "2026-10-24T13:45:15",
+   "by": "owner",
+   "cycle": "",
+   "what": "experiment E079: Step snapshots in the champion: which of Router v40's stages loses which connections"
+  }
+ ]
+}

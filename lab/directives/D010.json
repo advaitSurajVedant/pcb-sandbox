@@ -1,0 +1,21 @@
+{
+ "id": "D010",
+ "text": "It's not clear why the grouping model or the neural net is failing, or what each even does differently, so I can't advise on them. Get me that information and keep it somewhere I can see it.",
+ "when": "2026-10-24T15:31:03",
+ "source": "to Claude, Oct 24 (pcb 8.1)",
+ "status": "new",
+ "reading": "",
+ "plan": "",
+ "question": "",
+ "experiments": [],
+ "result": "",
+ "owner_note": "Model cards (lab.py exp card): what each model predicts, from what, the data, the baseline, train and held-out numbers, why it falls short; the dashboard shows them under Experiments.",
+ "history": [
+  {
+   "when": "2026-10-24T13:45:15",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (to Claude, Oct 24 (pcb 8.1))"
+  }
+ ]
+}

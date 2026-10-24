@@ -1,0 +1,41 @@
+{
+ "id": "E079",
+ "title": "Step snapshots in the champion: which of Router v40's stages loses which connections",
+ "directive": "D007",
+ "line": "fr-keepout",
+ "lever": "diagnose",
+ "hypothesis": "Most open connections on the 11 hard boards are lost at a few stages we can name (the time cap in the Freerouting stage, the legalize and fallback stages throwing wires away), and knowing which tells us what to change.",
+ "change": "Router fr-keepout-v47 = v40 plus the step snapshots (PCB_STAGES=1: the board after each of its 13 stages, in stages/ beside its output, and stages/trace.jsonl); nothing else changes.",
+ "check": "On the 11 boards v40 never gets clean, the Referee scores v47 with PCB_STAGES=1 and runs the autopsy: for each stage, the open connections by cause, and the stage where each board loses most. v47's clean boards equal v40's (it changes nothing).",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "pcb 8.1: diagnosis first (program.md, How we work (8.1))",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T13:45:15",
+ "by": "owner",
+ "cycle": "",
+ "similar": [
+  {
+   "id": "E066",
+   "score": 0.22
+  }
+ ],
+ "tasks": [
+  "pcb-c0hx"
+ ],
+ "target": "all causes on the 11 boards v40 never gets clean (694 open: free 436, via 212, wires 32, walled 14): which stage makes them",
+ "history": [
+  {
+   "when": "2026-10-24T13:45:15",
+   "by": "owner",
+   "cycle": "",
+   "what": "created"
+  }
+ ]
+}
