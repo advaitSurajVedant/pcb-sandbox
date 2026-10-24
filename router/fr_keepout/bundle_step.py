@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 ENABLED = False
+CHAIN = False   # E067: push neighbour bundles along (bundle-finish-v2)
 MIN_LEFT_S = 15.0
 END_MARGIN_S = 10.0
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,6 +27,9 @@ def _opens(out, inp) -> int:
 def _run(src, dst, budget_s: float, kill_at: float):
     """Finisher in a subprocess (own session, killed whole at kill_at). Returns (result dict | None, reason)."""
     env = dict(os.environ, PYTHONPATH=str(ROOT))
+    env.pop("BUNDLE_CHAIN", None)
+    if CHAIN:
+        env["BUNDLE_CHAIN"] = "2"
     p = subprocess.Popen(["/usr/bin/python3", "-m", "router.bundle_finish", str(src), str(dst), "%.1f" % budget_s],
                          cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
                          start_new_session=True)
@@ -77,6 +81,7 @@ def finish_after(out, inp, t0: float, budget_s: float) -> dict:
                     info["reason"] = why
                 else:
                     info["tries"], info["kept"] = int(res.get("tried", 0)), int(res.get("kept", 0))
+                    info["chain"] = int(res.get("chain", 0))
                     after = int(res.get("after_unconn", n))
                     bd, ad = res.get("drc_before"), res.get("drc_after")
                     if after < n and info["kept"] > 0:
@@ -86,7 +91,7 @@ def finish_after(out, inp, t0: float, budget_s: float) -> dict:
     except Exception:
         info["reason"] = "error"
     info["s"] = round(time.monotonic() - s0, 1)
-    print("BUNDLE_FINISH acted=%d opens_before=%d opens_after=%d tries=%d kept=%d s=%.0f reason=%s" % (
+    print("BUNDLE_FINISH acted=%d opens_before=%d opens_after=%d tries=%d kept=%d s=%.0f reason=%s%s" % (
         info["acted"], info["opens_before"], info["opens_after"], info["tries"], info["kept"], info["s"],
-        info["reason"]), flush=True)
+        info["reason"], (" chain=%d" % info.get("chain", 0)) if CHAIN else ""), flush=True)
     return info

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: exp mid-scoring + next idea is its v2 → new exp (v1 verdict closes old), v2 Referee task blocked-by builder, note v1 task](plan_refinement_while_scoring_new_experiment.md) — E066→E067 10-24
 - [PLAN: add-on gate met in 2 of 3 stored runs → opt-in switch on champion's reg-commit cmd, own candidate file, 3-run job r1 stop; next step = failing-run case](plan_stored_gate_met_register_own_candidate_and_every_run_risk.md) — E066 s3 10-24
 - [PLAN: finisher closes last opens on stored runs → noise file T3_by_run first (Hort 1,1,0); gate on "scores clean", PART 1 re-score](plan_opens_closed_is_not_clean_check_t3_rows.md) — E066 s2 10-24
 - [PLAN: "time left" table → cap = suite manifest wall (rs2 600 s, eval/suites/rs/), not router budget_s 560; formula in the bead](plan_time_left_uses_harness_wall_not_router_budget.md) — E066 s1 10-24

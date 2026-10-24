@@ -716,6 +716,9 @@ if __name__ == "__main__":
         i = a.index("--post-retries")
         globals()["POST_RETRIES"] = int(a[i + 1])
         del a[i:i + 2]
+    if "--bundle-finish-chain" in a:  # E067: only read together with --bundle-finish
+        a.remove("--bundle-finish-chain")
+        bundle_step.CHAIN = True
     if "--bundle-finish" in a:  # E066
         a.remove("--bundle-finish")
         bundle_step.ENABLED = True
