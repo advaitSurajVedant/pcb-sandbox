@@ -3,14 +3,15 @@
  "text": "Make sure you have enough data so it's clear what exactly is failing as a part, not just the whole thing. When it gets stuck, it needs to understand what exactly went wrong in its process and how to improve, without just trying something else blindly.",
  "when": "2026-10-24T15:31:00",
  "source": "to Claude, Oct 24 (pcb 8.1)",
- "status": "planned",
+ "status": "done",
  "reading": "When something fails, find out which part of the routing process loses each connection and why, with enough measurements to say so, and improve that part on purpose instead of trying unrelated ideas.",
  "plan": "Experiment E079 (yours) adds a snapshot after each of Router v40's 13 stages and changes nothing else; the builder builds it this cycle, then the Referee scores it on the 11 boards v40 never gets clean and the autopsy says, per stage, how many connections are open and why. Every new experiment from now names the cause and boards it attacks (E080 does: connections that need a via).",
  "question": "",
  "experiments": [
-  "E079"
+  "E079",
+  "E081"
  ],
- "result": "",
+ "result": "Router v40 now keeps a snapshot after each of its stages (version 47, switch PCB_STAGES=1), and the autopsy reads each one. On the 11 boards v40 never finishes (E079, one run): Freerouting's own output already has 292 open connections on 10 boards (90 had a free path, 172 needed a via, 25 were blocked by other wires, 5 walled in) plus 743 on Aleste; our clean-up step that removes illegal copper then adds 55 more (OpenHardwareExG 1 to 24, P8000 1 to 26); the fallback router closes 38 and the power pour 10; the other stages change nothing. We now improve those parts on purpose: the rules check E081 asks why clean-up removes Freerouting's wires, the layer split E080 attacks the via-needing ones.",
  "owner_note": "pcb 8.1 is the first answer: tools/autopsy.py gives each open connection its cause (the Diagnosis tab); routers keep a snapshot after each stage; experiments name the cause they attack and their verdicts say how it changed.",
  "history": [
   {
@@ -30,6 +31,18 @@
    "by": "lead",
    "cycle": "20261024-134519-c1",
    "what": "read: Experiment E079 (yours) adds a snapshot after each of Router v40's 13 stages and changes nothing else; the builder builds it this cycle, then the Referee scores it on the 11 boards v40 never gets clean and the autopsy says, per stage, how many connections are open and why. Every new experimen…"
+  },
+  {
+   "when": "2026-10-24T14:55:10",
+   "by": "lead",
+   "cycle": "20261024-145219-c1",
+   "what": "experiment E081: Which rule rejects good copper: legalize vs Freerouting, our rules vs the designer's"
+  },
+  {
+   "when": "2026-10-24T14:55:36",
+   "by": "lead",
+   "cycle": "20261024-145219-c1",
+   "what": "done: Router v40 now keeps a snapshot after each of its stages (version 47, switch PCB_STAGES=1), and the autopsy reads each one. On the 11 boards v40 never finishes (E079, one run): Freerouting's own output already has 292 open connections on 10 boards (90 had a free path, 172 needed a via, 25 wer…"
   }
  ]
 }

@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When making room for a new route by moving existing ones, move whole bundles together rather than single wires, to keep the board tidy and the repair cheap.",
- "plan": "Laying our planned wires before Freerouting made 10 of 17 hard boards worse (E074 stopped). Next: a ceiling test (E077): on hard boards with the designer's copper, keep only the designer's buses and let Freerouting route the rest; if that finishes boards Router v40 cannot, we build designer-like buses ourselves (from the learned corridor, E076). First step this cycle: the builder writes and dry-runs the test job. Arm 2 (keep everything but the open nets) also shows how much room moving whole bundles could free.",
+ "reading": "When moving wires to make room for a new one, move whole bundles together where possible, not single wires.",
+ "plan": "The bus test (E077) ended: keeping only the designer's bus wires and letting our router do the rest finished 120-channel-test-board, a board our router never finishes (71 open connections down to 0), and left 0 open on two more boards, but there our own rule checks reject the designer's copper (54 and 2 errors). So buses help, and our rules may be what stops them. First step, this cycle: the Referee measures which rule rejects good copper and by how much (E081). If the rules are the cause, the next main bet fixes them and then lays buses ourselves; the layer split (E080) continues beside it. Moving whole bundles to make room comes in the bet that lays our own buses, after E081 says whether the rules are in the way.",
  "question": "",
  "experiments": [
   "E059",
@@ -16,7 +16,8 @@
   "E072",
   "E073",
   "E074",
-  "E077"
+  "E077",
+  "E081"
  ],
  "result": "",
  "owner_note": "",
@@ -104,6 +105,12 @@
    "by": "lead",
    "cycle": "20261024-131744-c1",
    "what": "read: Laying our planned wires before Freerouting made 10 of 17 hard boards worse (E074 stopped). Next: a ceiling test (E077): on hard boards with the designer's copper, keep only the designer's buses and let Freerouting route the rest; if that finishes boards Router v40 cannot, we build designer-l…"
+  },
+  {
+   "when": "2026-10-24T14:55:29",
+   "by": "lead",
+   "cycle": "20261024-145219-c1",
+   "what": "read: The bus test (E077) ended: keeping only the designer's bus wires and letting our router do the rest finished 120-channel-test-board, a board our router never finishes (71 open connections down to 0), and left 0 open on two more boards, but there our own rule checks reject the designer's coppe…"
   }
  ]
 }

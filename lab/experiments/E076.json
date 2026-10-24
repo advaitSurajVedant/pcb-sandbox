@@ -53,6 +53,12 @@
    "cycle": "20261024-132931-c1",
    "by": "builder",
    "note": "prior option in route job + dry on 2 boards"
+  },
+  {
+   "when": "2026-10-24T14:57:38",
+   "cycle": "20261024-145219-c1",
+   "by": "builder",
+   "note": "launch 17-board route job with learned corridor: e076-route17p-20261024-145736"
   }
  ],
  "status": "running",
@@ -102,10 +108,17 @@
    "by": "lead",
    "cycle": "20261024-134519-c1",
    "what": "also carries out D010"
+  },
+  {
+   "when": "2026-10-24T14:55:29",
+   "by": "lead",
+   "cycle": "20261024-145219-c1",
+   "what": "also carries out D005"
   }
  ],
  "directives": [
   "D009",
-  "D010"
+  "D010",
+  "D005"
  ]
 }
