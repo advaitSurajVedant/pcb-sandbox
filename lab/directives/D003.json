@@ -5,11 +5,12 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When we move routes to make room for a new one, move whole buses together where we can, not wire by wire; you expect it to help.",
- "plan": "Carried by the bus router: E059 (small and medium boards, being scored) and now E065, which takes it to the large boards where routes most often have to move. First step this cycle: measure what our router can lay on the large boards.",
+ "plan": "Our bus router laid first did not pay (it cost boards and ran out of time on the large boards), so from this cycle the bundle moves go where the open connections are: a finisher that takes Router v40's finished board and, for each connection left open, moves the whole blocking bundle aside to make room. First step this cycle: try it on v40's stored finished boards.",
  "question": "",
  "experiments": [
   "E059",
-  "E065"
+  "E065",
+  "E066"
  ],
  "result": "",
  "owner_note": "",
@@ -31,6 +32,18 @@
    "by": "lead",
    "cycle": "20261023-211435-c1",
    "what": "read: Carried by the bus router: E059 (small and medium boards, being scored) and now E065, which takes it to the large boards where routes most often have to move. First step this cycle: measure what our router can lay on the large boards."
+  },
+  {
+   "when": "2026-10-24T00:53:07",
+   "by": "lead",
+   "cycle": "20261024-005102-c1",
+   "what": "experiment E066: Bundle finisher: after Router v40 ends with opens, close them by moving whole bundles aside"
+  },
+  {
+   "when": "2026-10-24T00:53:17",
+   "by": "lead",
+   "cycle": "20261024-005102-c1",
+   "what": "read: Our bus router laid first did not pay (it cost boards and ran out of time on the large boards), so from this cycle the bundle moves go where the open connections are: a finisher that takes Router v40's finished board and, for each connection left open, moves the whole blocking bundle aside to…"
   }
  ]
 }

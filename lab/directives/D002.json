@@ -5,13 +5,14 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route the way people do: in parallel buses with few small gaps, which makes repairs cheaper and lets whole sections move.",
- "plan": "The main bet: our own bus router. E059 (small and medium boards) is being scored; E065 starts this cycle on the large boards, first measuring how much of them it can lay.",
+ "plan": "Laying buses first (E059, E065) did not pay. Now repairs move sections as chunks: a finisher that closes Router v40's leftover open connections by moving whole bundles aside. First step this cycle on v40's stored finished boards.",
  "question": "",
  "experiments": [
   "E059",
   "E063",
   "E064",
-  "E065"
+  "E065",
+  "E066"
  ],
  "result": "",
  "owner_note": "",
@@ -57,6 +58,12 @@
    "by": "lead",
    "cycle": "20261023-211435-c1",
    "what": "read: The main bet: our own bus router. E059 (small and medium boards) is being scored; E065 starts this cycle on the large boards, first measuring how much of them it can lay."
+  },
+  {
+   "when": "2026-10-24T00:53:26",
+   "by": "lead",
+   "cycle": "20261024-005102-c1",
+   "what": "read: Laying buses first (E059, E065) did not pay. Now repairs move sections as chunks: a finisher that closes Router v40's leftover open connections by moving whole bundles aside. First step this cycle on v40's stored finished boards."
   }
  ]
 }

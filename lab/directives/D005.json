@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Progress stopped and we kept repeating ourselves; you want a real change of course, more weight on your advice, and changes to the network training whenever you suggest them.",
- "plan": "The Freerouting step stays frozen; builder steps go to our own bus router (E059 being scored, E065 on the large boards from this cycle). Four network tries today lost to simple rules or found nothing to learn, so the next one waits for a target with real choices (the large boards' buses); any training advice you give is acted on at the next plan.",
+ "plan": "Change of course: we stop laying buses first (two tries cost boards or ran out of time) and act last instead, only where Router v40 leaves connections open, moving whole bundles aside as you advised. Its first step runs this cycle. The network gets a real choice to learn from it: which bundle to move for each open connection, once the finisher logs its tries; any training advice you give is acted on at the next plan.",
  "question": "",
  "experiments": [
   "E060",
@@ -13,7 +13,8 @@
   "E061",
   "E062",
   "E063",
-  "E065"
+  "E065",
+  "E066"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -47,6 +48,12 @@
    "by": "lead",
    "cycle": "20261023-211435-c1",
    "what": "read: The Freerouting step stays frozen; builder steps go to our own bus router (E059 being scored, E065 on the large boards from this cycle). Four network tries today lost to simple rules or found nothing to learn, so the next one waits for a target with real choices (the large boards' buses); any…"
+  },
+  {
+   "when": "2026-10-24T00:53:21",
+   "by": "lead",
+   "cycle": "20261024-005102-c1",
+   "what": "read: Change of course: we stop laying buses first (two tries cost boards or ran out of time) and act last instead, only where Router v40 leaves connections open, moving whole bundles aside as you advised. Its first step runs this cycle. The network gets a real choice to learn from it: which bundle…"
   }
  ]
 }
