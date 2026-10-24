@@ -5,7 +5,7 @@ from pathlib import Path
 import pcbnew
 
 from router.fr_keepout import plan_input, keepout
-from . import model, ribbons, corridor, draw, reach
+from . import model, ribbons, corridor, draw, reach, spaces
 
 NM = 1e6
 
@@ -126,7 +126,12 @@ def plan(path, required=None, core_s=None):
     pitch = model.rule_pitch(d)
     grid = model.build_grid(d)
     rb = ribbons.find_ribbons(d, pitch)
-    r = corridor.search(rb, grid, d["conns"], pitch)
+    pads_ = spaces.pads_from_board(path)
+    outl_ = spaces.outline_from_board(path)
+    sp = spaces.Spaces(d, pads=pads_, outline=outl_)
+    n0 = sp.total()
+    clog = {}
+    r = corridor.search(rb, grid, d["conns"], pitch, sp if corridor.OPEN_SPACE_COST else None, clog)
     lanes, st = draw.draw(d, rb, grid, r["placed"], d["conns"], exits=nd)
     st["via_dims"] = d["via"]
     if WHOLE_ONLY:
@@ -141,6 +146,15 @@ def plan(path, required=None, core_s=None):
             lr = dict(st.get("left_reasons") or {})
             lr["walls_off"] = len(gone)
             st["left_reasons"] = lr
+    sp_end = spaces.Spaces(d, pads=pads_, outline=outl_)
+    for ln in lanes:
+        for ly_, pl_, wd_ in ((ln["layer"], ln["poly"], ln["width"]),):
+            sp_end.add_poly(pl_, ly_, wd_)
+    dia = (st.get("via_dims") or (0.6, 0.3))[0]
+    for v in st.get("vias", []):
+        sp_end.add_via(v[0], v[1], dia)
+    st.update(spaces_start=n0, spaces_end=sp_end.total(), spaces_after_bundle=clog.get("after_bundle"),
+              open_space_cost=bool(corridor.OPEN_SPACE_COST), spaces_c=d["clearance"], spaces_w=d["width"])
     st.update(corridors_placed=len(r["placed"]), corridors_left=len(r["left"]), conns=len(d["conns"]),
               skipped_conns=skipped, nondefault_conns=len(nd), core_conns=len({ln["conn"] for ln in lanes}),
               runtime_s=int(round(time.monotonic() - t0)))
