@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: in parallel buses with few small gaps, which makes repairs cheaper and lets whole sections, or a group of wires around an obstacle, move at once instead of five wires one by one.",
- "plan": "Repairs move whole bundles: the bundle finisher (being scored, 46 clean in runs 1 and 2 against 45) closes what Router v40 leaves open; next, the same finisher made fast enough for the large boards, where 7 of the 10 still-unclean boards are. First step this cycle: time left and opens on the large boards, then the finisher in a small window around each open.",
+ "reading": "People route in parallel buses and keep small gaps few; that cuts repair cost and makes whole sections easy to move. Use that way of thinking in how we place and route.",
+ "plan": "The bundle finisher (moves whole bundles aside to close what Router v40 leaves open) closed one more board in 2 of 3 scoring runs; the Referee's verdict is next, likely no gain by our all-3-runs rule. New: turn parts in placement so each bus between two parts runs straight instead of crossed. First step this cycle: count crossed buses on the 35 placement boards, ours against the designers'.",
  "question": "",
  "experiments": [
   "E059",
@@ -14,7 +14,8 @@
   "E065",
   "E066",
   "E068",
-  "E069"
+  "E069",
+  "E070"
  ],
  "result": "",
  "owner_note": "",
@@ -78,6 +79,18 @@
    "by": "lead",
    "cycle": "20261024-081325-c1",
    "what": "read: Repairs move whole bundles: the bundle finisher (being scored, 46 clean in runs 1 and 2 against 45) closes what Router v40 leaves open; next, the same finisher made fast enough for the large boards, where 7 of the 10 still-unclean boards are. First step this cycle: time left and opens on the…"
+  },
+  {
+   "when": "2026-10-24T08:38:40",
+   "by": "lead",
+   "cycle": "20261024-083614-c1",
+   "what": "experiment E070: Uncrossed buses in placement: turn parts so each bus between two parts runs straight, not crossed"
+  },
+  {
+   "when": "2026-10-24T08:39:48",
+   "by": "lead",
+   "cycle": "20261024-083614-c1",
+   "what": "read: The bundle finisher (moves whole bundles aside to close what Router v40 leaves open) closed one more board in 2 of 3 scoring runs; the Referee's verdict is next, likely no gain by our all-3-runs rule. New: turn parts in placement so each bus between two parts runs straight instead of crossed.…"
   }
  ]
 }

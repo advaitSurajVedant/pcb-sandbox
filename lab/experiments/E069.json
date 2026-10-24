@@ -12,11 +12,11 @@
  "why_new": "E066 runs the same finisher on the whole board and only reached medium boards; E065 laid buses before Freerouting and ran out of time. This changes only where and how fast the finisher works, after v40, so Freerouting's time is untouched.",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Speed was not the blocker on the large boards: the windowed finisher is 4x faster (13-17 s vs 50 s on OpenHardwareExG) but closes 1 of 12-13 opens there, the same as the whole-board finisher; the rest are walled by pads or the board edge, or need a bundle shift the rule check rejects. Only ExG and Balthazar have 20 s left in v40's runs; on Horticulture's run 3 neither form closes the open.",
  "created": "2026-10-24T08:15:22",
  "by": "lead",
  "cycle": "20261024-081325-c1",
@@ -53,10 +53,17 @@
    "by": "lead",
    "cycle": "20261024-081325-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-24T08:37:32",
+   "by": "lead",
+   "cycle": "20261024-083614-c1",
+   "what": "stopped: Speed was not the blocker on the large boards: the windowed finisher is 4x faster (13-17 s vs 50 s on OpenHardwareExG) but closes 1 of 12-13 opens there, the same as the whole-board finisher; the rest are walled by pads or the board edge, or need a bundle shift the rule check rejects. Only…"
   }
  ],
  "directives": [
   "D002",
   "D005"
- ]
+ ],
+ "ended": "2026-10-24T08:37:32"
 }

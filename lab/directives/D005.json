@@ -4,8 +4,8 @@
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Progress stopped and we kept repeating ourselves; you want a real change of course, more weight on your advice, and changes to the network training whenever you suggest them.",
- "plan": "We stopped laying buses first and act last instead, moving bundles as you advised: the bundle finisher gained a board in runs 1 and 2. Now the large boards: the finisher works in a small window so it fits the time left there (first step this cycle). The learning slot reopens when your advice or the finisher's moves give it a choice to learn.",
+ "reading": "Progress has stalled and we keep making the same kind of change; make a major change and follow the owner's advice more closely.",
+ "plan": "We moved from tuning Freerouting to your bundle advice: first after routing (the finisher), now in placement, where 16 of 35 boards still fail against 11 of 56 in routing alone: turn parts so buses run straight. First step this cycle: count crossed buses, ours against the designers', and stop at once if they do not explain the failures.",
  "question": "",
  "experiments": [
   "E060",
@@ -15,7 +15,8 @@
   "E063",
   "E065",
   "E066",
-  "E069"
+  "E069",
+  "E070"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -61,6 +62,12 @@
    "by": "lead",
    "cycle": "20261024-081325-c1",
    "what": "read: We stopped laying buses first and act last instead, moving bundles as you advised: the bundle finisher gained a board in runs 1 and 2. Now the large boards: the finisher works in a small window so it fits the time left there (first step this cycle). The learning slot reopens when your advice…"
+  },
+  {
+   "when": "2026-10-24T08:39:48",
+   "by": "lead",
+   "cycle": "20261024-083614-c1",
+   "what": "read: We moved from tuning Freerouting to your bundle advice: first after routing (the finisher), now in placement, where 16 of 35 boards still fail against 11 of 56 in routing alone: turn parts so buses run straight. First step this cycle: count crossed buses, ours against the designers', and stop…"
   }
  ]
 }

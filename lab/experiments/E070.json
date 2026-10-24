@@ -1,0 +1,55 @@
+{
+ "id": "E070",
+ "title": "Uncrossed buses in placement: turn parts so each bus between two parts runs straight, not crossed",
+ "directive": "D002",
+ "line": "bus-place",
+ "lever": "place",
+ "hypothesis": "Our placement (joint-search-v5, 19-21 of 35 clean on place-v2) turns parts without looking at buses; when the pins of a bus between two parts come in opposite order the wires must cross, which costs vias and walls in other nets. Turning parts so buses run straight should close boards Router v40 leaves open.",
+ "change": "An opt-in pass after joint-search-v5: for each part on a bus (3+ signal nets between the same two parts), try its 4 turns on the same side and keep the one with the fewest bus crossings that stays legal (no overlap, inside the board) and keeps total wire length within 5%. Off = the same placement.",
+ "check": "Step 1 (informational): a table of bus crossings per place-v2 board, ours vs the starter's designer placement when it has one, against clean/unclean in the e11 bar run; stop if unclean boards do not have more crossings on at least 3 boards. Then Router v40 on the boards the pass changes: gain 1+ clean, lose 0, no illegal placement -> register; the Referee's place-v2 runs against joint-search-v5 decide.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E048 (pin-rows) put small parts tied to chip pins in a row; this turns the multi-pin parts so whole buses stop crossing, which nothing has tried, and it follows the owner's advice that people route in parallel buses.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T08:38:40",
+ "by": "lead",
+ "cycle": "20261024-083614-c1",
+ "similar": [
+  {
+   "id": "E039",
+   "score": 0.33
+  },
+  {
+   "id": "E046",
+   "score": 0.32
+  },
+  {
+   "id": "E048",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-24T08:38:40",
+   "by": "lead",
+   "cycle": "20261024-083614-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T08:39:48",
+   "by": "lead",
+   "cycle": "20261024-083614-c1",
+   "what": "also carries out D005"
+  }
+ ],
+ "directives": [
+  "D005"
+ ]
+}
