@@ -1,0 +1,46 @@
+{
+ "id": "E072",
+ "title": "Bundle finisher on placed boards: run the finisher after Router on place-v2, where few opens are left",
+ "directive": "D003",
+ "line": "bundle-finish-place",
+ "lever": "finish",
+ "hypothesis": "The bundle finisher (moves whole bundles aside to make room, the owner's advice) closed Horticulture's last open in 2 of 3 runs on dev-v2, where only 11 boards are unclean and most are walled large boards. On place-v2, 16 of 35 placed boards stay unclean and several medium ones end with only a few opens: the finisher's own ground.",
+ "change": "Switch the existing bundle finisher (bundle-finish-v1) on after the router in the placement candidate: joint-search-v5 placement, the same router, then the finisher. Off = joint-search-v5 as is.",
+ "check": "Step 1 (informational): run the finisher on the stored routed boards of the 16 unclean place-v2 boards from joint-search-v5's bar runs, all stored runs; count boards made clean in every stored run. 2+ such boards and no new short or DRC error -> register the placement candidate with the finisher on; the Referee's place-v2 runs against joint-search-v5 decide. Fewer -> stop.",
+ "budget": 3,
+ "why_budget": "1 stored-board read, 1 register step, 1 spare for a fix",
+ "why_new": "E066 ran the finisher only on dev-v2 (routing on the designers' placement), where 45 of 56 are clean and the rest walled in; this runs it on our own placements (place-v2), a different set of 16 unclean boards with fewer opens on the medium ones, and no new finisher code.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T08:46:28",
+ "by": "lead",
+ "cycle": "20261024-084418-c1",
+ "similar": [
+  {
+   "id": "E066",
+   "score": 0.52
+  },
+  {
+   "id": "E069",
+   "score": 0.51
+  },
+  {
+   "id": "E067",
+   "score": 0.46
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-24T08:46:28",
+   "by": "lead",
+   "cycle": "20261024-084418-c1",
+   "what": "created"
+  }
+ ]
+}

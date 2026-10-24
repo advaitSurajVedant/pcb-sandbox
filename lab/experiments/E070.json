@@ -19,11 +19,11 @@
    "note": "Count bus crossings per place-v2 board vs clean/unclean"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Crossed buses do not explain placement failures: of the 11 unclean place-v2 boards with a bus, only 2 have more crossings than the designer (5 equal, 3 fewer), and a clean board has 37. The unclean boards are mostly large (59-88 opens) and small-gap medium ones; turning parts for buses would not close them.",
  "created": "2026-10-24T08:38:40",
  "by": "lead",
  "cycle": "20261024-083614-c1",
@@ -54,9 +54,16 @@
    "by": "lead",
    "cycle": "20261024-083614-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-24T08:46:07",
+   "by": "lead",
+   "cycle": "20261024-084418-c1",
+   "what": "stopped: Crossed buses do not explain placement failures: of the 11 unclean place-v2 boards with a bus, only 2 have more crossings than the designer (5 equal, 3 fewer), and a clean board has 37. The unclean boards are mostly large (59-88 opens) and small-gap medium ones; turning parts for buses wou…"
   }
  ],
  "directives": [
   "D005"
- ]
+ ],
+ "ended": "2026-10-24T08:46:07"
 }

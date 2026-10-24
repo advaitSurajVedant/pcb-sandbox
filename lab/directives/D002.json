@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "People route in parallel buses and keep small gaps few; that cuts repair cost and makes whole sections easy to move. Use that way of thinking in how we place and route.",
- "plan": "The bundle finisher (moves whole bundles aside to close what Router v40 leaves open) closed one more board in 2 of 3 scoring runs; the Referee's verdict is next, likely no gain by our all-3-runs rule. New: turn parts in placement so each bus between two parts runs straight instead of crossed. First step this cycle: count crossed buses on the 35 placement boards, ours against the designers'.",
+ "reading": "People route and place in parallel buses and keep small gaps out, and they move whole sections or groups of wires as one chunk rather than five wires one by one; apply that way of thinking to our routing and placement.",
+ "plan": "Turning single parts for bus order did not explain the placement failures (stopped). Next, the chunk idea in placement: place each schematic section as one block, then the parts inside it. First step this cycle: route the designers' own placements of the 16 failing placement boards with our router, to see if placement is the gap at all, and measure how scattered our sections are against theirs.",
  "question": "",
  "experiments": [
   "E059",
@@ -15,7 +15,8 @@
   "E066",
   "E068",
   "E069",
-  "E070"
+  "E070",
+  "E071"
  ],
  "result": "",
  "owner_note": "",
@@ -91,6 +92,18 @@
    "by": "lead",
    "cycle": "20261024-083614-c1",
    "what": "read: The bundle finisher (moves whole bundles aside to close what Router v40 leaves open) closed one more board in 2 of 3 scoring runs; the Referee's verdict is next, likely no gain by our all-3-runs rule. New: turn parts in placement so each bus between two parts runs straight instead of crossed.…"
+  },
+  {
+   "when": "2026-10-24T08:46:20",
+   "by": "lead",
+   "cycle": "20261024-084418-c1",
+   "what": "experiment E071: Place by blocks: place each schematic section's parts as one chunk, then the parts inside it"
+  },
+  {
+   "when": "2026-10-24T08:46:38",
+   "by": "lead",
+   "cycle": "20261024-084418-c1",
+   "what": "read: Turning single parts for bus order did not explain the placement failures (stopped). Next, the chunk idea in placement: place each schematic section as one block, then the parts inside it. First step this cycle: route the designers' own placements of the 16 failing placement boards with our r…"
   }
  ]
 }
