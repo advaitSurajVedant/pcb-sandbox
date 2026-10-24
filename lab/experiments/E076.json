@@ -11,8 +11,21 @@
  "why_budget": "1 corpus + data card, 1 train (gpu-run) + model check (a), 1 planner hook + check (b), 1 Referee job prep, 1 read, 1 spare",
  "why_new": "E063 used 10 designer boards and E062 19; this uses the ~800 not tied to eval authors (90x the data), splits by author, normalizes tiles by track pitch, augments 16-way, and feeds a choice that matters now: the E074 planner's per-net cost. The owner's D006 asks for exactly this data-first redesign.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T12:40:48",
+   "cycle": "20261024-123724-c1",
+   "by": "builder",
+   "note": "build connection dataset"
+  },
+  {
+   "when": "2026-10-24T12:42:15",
+   "cycle": "20261024-123724-c1",
+   "by": "builder",
+   "note": "corpus built: 559 train boards (325 authors), 23274 train / 3205 val / 2421 test samples; mean label 18.5 tiles; 0 eval authors; label coverage 1.00 on 3 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
