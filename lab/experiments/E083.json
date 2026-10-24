@@ -11,8 +11,21 @@
  "why_budget": "1 build + 2-board foreground check, 1 all 4 boards x 3 stored runs both arms, 1 read + register or stop",
  "why_new": "No finisher so far planned via spots; E080 split layers and laid no vias; E074 laid whole wires before Freerouting (made boards worse). This lays copper only after Router v40 is done, only for via-cause opens, and plans all their vias together.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T16:03:06",
+   "cycle": "20261024-160122-c1",
+   "by": "builder",
+   "note": "build grouped_vias finisher, try on PSLab and 120-channel"
+  },
+  {
+   "when": "2026-10-24T16:12:34",
+   "cycle": "20261024-160122-c1",
+   "by": "builder",
+   "note": "step1 result (informational, stored v40 r3, 0 shorts, 0 new DRC errors): via-cause opens closed grouped/alone: PSLab 36/38 of 59, 120-channel 17/20 of 39. Grouped does NOT beat alone (0.9x). Above the quarter stop rule on both."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
