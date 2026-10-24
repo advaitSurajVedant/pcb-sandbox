@@ -648,3 +648,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-22 01:00 | lead:REVIEW | ok | 19 | 32/14.6k (687.3k) | 4 | 0 | 6acf14e6 | The review for cycle 20261022-004546-c1 is done. No router version was scored this cycle,… |
 | | logbook | | | | | | d2798fa8 | run history and failures updated |
 
+near-cap builder 75
