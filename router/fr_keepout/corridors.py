@@ -49,12 +49,13 @@ def _astar(grid, used, layer, need, s, t):
     return None
 
 
-def place_corridors(groups, grid, rules=None, conns=None):
+def place_corridors(groups, grid, rules=None, conns=None, order=None):
     """groups: find_groups output; conns: the conns list it came from. Returns {"placed": [{group, layer,
     lanes, cells, sides}], "left": [group index], "used": {side key: lanes}}."""
     by_id = {c["id"]: c for c in (conns or ())}
     used, placed, left = {}, [], []
-    order = sorted(range(len(groups)), key=lambda i: -len(groups[i]["conns"]))
+    if order is None:
+        order = sorted(range(len(groups)), key=lambda i: -len(groups[i]["conns"]))
     for i in order:
         g = groups[i]
         need = len(g["conns"])

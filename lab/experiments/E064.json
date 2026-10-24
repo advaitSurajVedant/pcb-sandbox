@@ -11,8 +11,21 @@
  "why_budget": "1 headroom run, 1 training and held-out check, 1 core wiring, 1 scored run, 1 spare",
  "why_new": "E060, E062 and E063 learned from designers' copper or stored scored runs (10 to 42 boards) and each lost to a 1-line baseline. This one learns from labels our own core makes in seconds (many orders per board, every non-test board), checks first whether order matters at all, and its use is the core's order, as Direction's learning bet says.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-23T21:10:50",
+   "cycle": "20261023-210708-c1",
+   "by": "builder",
+   "note": "step 1: order headroom"
+  },
+  {
+   "when": "2026-10-23T21:13:24",
+   "cycle": "20261023-210708-c1",
+   "by": "builder",
+   "note": "headroom: n=20 boards, best-of-32 beats default on 1 (5%), mean gain 0.95 conns, median-default 0.3; gate 30% missed -> stop"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

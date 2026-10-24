@@ -29,6 +29,12 @@
    "cycle": "20261023-205343-c1",
    "by": "builder",
    "note": "job launched e061-on-20261023-205748"
+  },
+  {
+   "when": "2026-10-23T21:10:27",
+   "cycle": "20261023-210708-c1",
+   "by": "builder",
+   "note": "step 4: tabulate on vs off"
   }
  ],
  "status": "running",
