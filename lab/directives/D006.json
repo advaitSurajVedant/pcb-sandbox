@@ -3,11 +3,13 @@
  "text": "i think for the gPU training at least you should spend more time thinking about the data and then the method of training look at simila programs in different fields maybe like alphachip or other softwares. Does the training need more data a coulpe hundred boards is probably the bare minimum. How do you format the data to extract the best possible result think about how to feed it in do you feed in parts the whole thing sections what things do you remove or add information wise to each board. what method you use to train the nerual network. How do you score it well and create the right environment.",
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
- "status": "new",
- "reading": "",
- "plan": "",
+ "status": "planned",
+ "reading": "You want the next neural-network training to start from the data, not the model: get enough routed boards (a couple hundred at least), decide how each board is fed in (whole board, sections or single parts and connections; what to strip out, what to add), pick the training method, and design the score and the environment it learns in, borrowing from similar systems such as AlphaChip. You are right that data was our gap: the last two tries learned from 10 and 19 boards and overfit, while the designers' own routing of all 948 practice boards has been on disk since 10-11 (878 of them with 50 or more wires).",
+ "plan": "Written design (comms/plans/2026-10-24-d006-learning-design.md): train on about 800 designer boards (all boards by the authors of our test suites kept out), one sample per connection: a fixed-size section around it, measured in wire widths so all boards look alike, with its pads, the other pads, the board edge and crowding as inputs and the tiles the designer's wire used as the answer; stripped of silkscreen and ground pours; turned and mirrored 16 ways. A U-Net learns it on the GPU (the pattern of the chip-routing systems HubRouter and NeuralSteiner; AlphaChip-style reinforcement learning only after this shows a gain). Scored on authors it never saw against a plain shortest path, then by the routing it gives our traffic planner on the 17 hard boards. Experiment E076, 6 builder steps; first step (next builder step): build the dataset and its data card.",
  "question": "",
- "experiments": [],
+ "experiments": [
+  "E076"
+ ],
  "result": "",
  "owner_note": "",
  "history": [
@@ -16,6 +18,18 @@
    "by": "owner",
    "cycle": "",
    "what": "from the owner (dashboard)"
+  },
+  {
+   "when": "2026-10-24T12:24:43",
+   "by": "lead",
+   "cycle": "20261024-122152-c1",
+   "what": "experiment E076: Route corridors learned from 900 designer boards: per-net U-Net trained on the designers' own routing of the whole dev pool (author splits), used as the traffi…"
+  },
+  {
+   "when": "2026-10-24T12:25:09",
+   "by": "lead",
+   "cycle": "20261024-122152-c1",
+   "what": "read: Written design (comms/plans/2026-10-24-d006-learning-design.md): train on about 800 designer boards (all boards by the authors of our test suites kept out), one sample per connection: a fixed-size section around it, measured in wire widths so all boards look alike, with its pads, the other pa…"
   }
  ]
 }
