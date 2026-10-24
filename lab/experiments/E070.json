@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E048 (pin-rows) put small parts tied to chip pins in a row; this turns the multi-pin parts so whole buses stop crossing, which nothing has tried, and it follows the owner's advice that people route in parallel buses.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T08:41:23",
+   "cycle": "20261024-083614-c1",
+   "by": "builder",
+   "note": "Count bus crossings per place-v2 board vs clean/unclean"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
