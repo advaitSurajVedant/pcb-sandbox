@@ -16,13 +16,18 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--runs", nargs="*", default=["runs/eval/joint-search-v5-place-v2-rs2-e11-pin37-r1/place-v2-rs2"])
 ap.add_argument("--budget", type=float, default=90)
 ap.add_argument("--jobs", type=int, default=3)
+ap.add_argument("--shard", default="0/1", help="k/n: board i goes to shard i mod n")
+ap.add_argument("--score-timeout", type=float, default=240)
 a = ap.parse_args()
 OUT = Path("runs/builder/e072")
 OUT.mkdir(parents=True, exist_ok=True)
 
 
+_sx = ThreadPoolExecutor(8)
+
+
 def score(inp, routed):
-    t = metrics.tiers(inp, routed, runtime_s=None)
+    t = _sx.submit(metrics.tiers, inp, routed, runtime_s=None).result(timeout=a.score_timeout)
     return dict(clean=bool(t["clean_pass"]), shorts=t["T1_shorts"], open=1 - t["T2_legal_completion"],
                 drc=t["T3_drc_errors"], left=t["detail"].get("unconnected_legal"))
 
@@ -56,9 +61,12 @@ for run in a.runs:
         r = json.loads(l)
         if not r["tiers"].get("clean_pass") and (Path(run) / r["board"] / "routed.kicad_pcb").exists():
             jobs.append((run, r))
+k, n = map(int, a.shard.split("/"))
+jobs = [j for i, j in enumerate(jobs) if i % n == k]
+OUT_F = OUT / ("finish.json" if n == 1 else f"finish_shard{k}of{n}.json")
 with ThreadPoolExecutor(a.jobs) as ex:
     results = list(ex.map(one, jobs))
-json.dump(results, open(OUT / "finish.json", "w"), indent=1)
+json.dump(results, open(OUT_F, "w"), indent=1)
 newly = [r for r in results if r.get("after", {}).get("clean")]
 bad = [r["board"] for r in results if r.get("after") and r["before"] and
        (r["after"]["shorts"] > r["before"]["shorts"] or r["after"]["drc"] > r["before"]["drc"])]
