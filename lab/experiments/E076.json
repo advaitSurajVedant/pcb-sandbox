@@ -7,7 +7,7 @@
  "hypothesis": "E063 lost to a plain shortest path because it learned from 10 designer boards (568 connections, overfit). 947 designer-routed boards are on disk (878 with 50+ tracks); trained on the ~800 that are not by dev-v2/place-v2 authors (tens of thousands of nets), in a rule-normalized, augmented per-net format (HubRouter/NeuralSteiner pattern), a U-Net marks the tiles a net's route should use well enough to beat the shortest-path corridor on unseen authors, and that prior gives the E074 planner room on hard boards where its own costs do not.",
  "change": "Design: comms/plans/2026-10-24-d006-learning-design.md. scripts/ + router/learn/corridor/: (1) corpus: convert each runs/fixtures raw.kicad_pcb (kicad-cli upgrade on a copy), rasterize on the E074 planner grid (tile = track pitch), per net a 64x64-tile crop: input channels (own pads, other pads, through-holes, keepouts/outline, edge distance, pin density, crowding), label = tiles per layer the designer's copper passes + via tiles; drop silk/text/pours from labels; split by author (eval-suite authors out); data card. (2) U-Net, weighted CE + dice, 8-way + layer-swap augmentation, GPU via tools/gpu-run. (3) planner hook: cost - w*log(p), default off.",
  "check": "(a) model, held-out authors: share of the designer's route tiles inside the predicted corridor at equal area vs the planner's shortest-path corridor widened to that area: bar +10 points. (b) planner on the 17 hard dev-v2 boards: overfull edges and connections given room, with vs without. (c) Referee route job: lay + Freerouting (settings unchanged) on the 17 boards, connections closed and clean boards vs E074 without the prior and vs Router v40. Adopt if (a) and (c) gain; stop if (a) misses after step 3.",
- "budget": 6,
+ "budget": 9,
  "why_budget": "1 corpus + data card, 1 train (gpu-run) + model check (a), 1 planner hook + check (b), 1 Referee job prep, 1 read, 1 spare",
  "why_new": "E063 used 10 designer boards and E062 19; this uses the ~800 not tied to eval authors (90x the data), splits by author, normalizes tiles by track pitch, augments 16-way, and feeds a choice that matters now: the E074 planner's per-net cost. The owner's D006 asks for exactly this data-first redesign.",
  "bugfix": "",
@@ -72,6 +72,12 @@
    "by": "lead",
    "cycle": "20261024-122152-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-24T13:06:36",
+   "by": "lead",
+   "cycle": "20261024-130455-c1",
+   "what": "budget +3: Check (a) passed on held-back authors (test gap +18.7 points vs bar +10). Left: s6 check (b) on the 17 hard boards, s7 prior option in the route job + dry on 2, s8 launch the 17-board route job with the prior (builder slot), s9 read it vs the route job without the prior and Router v40."
   }
  ]
 }
