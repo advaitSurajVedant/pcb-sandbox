@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When moving existing routes aside to make room for a new one, move them as bundles together, not wire by wire; this should pay off over time.",
- "plan": "The bundle finisher does this; on the routing boards it gained nothing reliable because their last opens are walled in. Next: run the same finisher on our own placed boards, where several failing medium boards end with only a few opens. First step: run it on the stored routed placement boards and count boards made clean in every run.",
+ "plan": "Moving wires alone (the bundle finisher) closed none of our placed boards: their last opens are walled in by parts. Next: on our own placed boards, move the walled-in part together with its wires as one bundle, then close the open. First step: try it on the stored placed boards with at most 10 opens and count boards made clean.",
  "question": "",
  "experiments": [
   "E059",
@@ -13,7 +13,8 @@
   "E066",
   "E067",
   "E069",
-  "E072"
+  "E072",
+  "E073"
  ],
  "result": "",
  "owner_note": "",
@@ -77,6 +78,18 @@
    "by": "lead",
    "cycle": "20261024-084418-c1",
    "what": "read: The bundle finisher does this; on the routing boards it gained nothing reliable because their last opens are walled in. Next: run the same finisher on our own placed boards, where several failing medium boards end with only a few opens. First step: run it on the stored routed placement boards…"
+  },
+  {
+   "when": "2026-10-24T10:59:03",
+   "by": "lead",
+   "cycle": "20261024-105652-c1",
+   "what": "experiment E073: Move the part with its wires: on placed boards, shift a walled-in part together with its routed wires as one bundle to open a path, then close the open"
+  },
+  {
+   "when": "2026-10-24T10:59:13",
+   "by": "lead",
+   "cycle": "20261024-105652-c1",
+   "what": "read: Moving wires alone (the bundle finisher) closed none of our placed boards: their last opens are walled in by parts. Next: on our own placed boards, move the walled-in part together with its wires as one bundle, then close the open. First step: try it on the stored placed boards with at most 1…"
   }
  ]
 }
