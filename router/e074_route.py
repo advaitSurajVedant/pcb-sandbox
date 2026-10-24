@@ -66,7 +66,8 @@ def one(row, tag, budget, core_only):
                    bundles=tr.get("bundles"), bundles_laid=tr.get("bundles_placed"),
                    skipped_overfull=tr.get("bundles_skipped_overfull"), skipped_nopath=tr.get("bundles_skipped_nopath"),
                    no_fit=tr.get("bundles_no_corridor_fit"), plan_s=tr.get("plan_s"),
-                   plan_overfull=tr.get("plan_overfull"), handoff_rc=st.get("handoff_rc"))
+                   plan_overfull=tr.get("plan_overfull"), handoff_rc=st.get("handoff_rc"),
+                   obo={k: v for k, v in tr.items() if k.startswith("one_by_one")})
         c, unc = drc(out, wd / "drc.json")
         res.update(shorts=c.get("shorting_items", 0), clearance=c.get("clearance", 0), errors=sum(c.values()),
                    opens=unc, types=c)

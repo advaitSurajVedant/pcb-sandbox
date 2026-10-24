@@ -111,18 +111,18 @@ def _len(c):
     return (c["a"][0] - c["b"][0]) ** 2 + (c["a"][1] - c["b"][1]) ** 2
 
 
-def _probe(ck, ix, c, via, half=True):
+def _probe(ck, ix, c, via, half=True, confine=None):
     """Path for connection c on checker ck as ([(layer, poly)], [via points]) or None (a probe: nothing is kept)."""
     a, b = c["a"], c["b"]
     for layer in ("F.Cu", "B.Cu"):
         if L._pad_on_layer(ck, a, layer) and L._pad_on_layer(ck, b, layer):
-            poly = stubs.stub(ck, ix, layer, c["net"], a, b, (a, b), step=ck.w + ck.c, max_exp=12000)
+            poly = stubs.stub(ck, ix, layer, c["net"], a, b, (a, b), step=ck.w + ck.c, max_exp=12000, confine=confine)
             if poly and len(poly) >= 2:
                 return [(layer, poly)], []
     if via:
-        res = stubs.route2(ck, ix, c["net"], a, b, via)
+        res = stubs.route2(ck, ix, c["net"], a, b, via, confine=confine)
         if not res and half:
-            res = stubs.route2(ck, ix, c["net"], a, b, via, step=(ck.w + ck.c) / 2, max_exp=60000)
+            res = stubs.route2(ck, ix, c["net"], a, b, via, step=(ck.w + ck.c) / 2, max_exp=60000, confine=confine)
         if res:
             return res[0], list(res[1])
     return None

@@ -15,3 +15,8 @@ copper gives thousands of labels per board and the planner's room verdict is a c
 **How to apply:** split by BOARD (all 3 runs of a board on one side); check = the planner's verdict with learned vs
 geometric capacity against v40 clean-in-all-runs on held-out boards (balanced accuracy, pre-ruled margin), so a
 trivially large capacity cannot win. Pair its step 1 with the main bet's job launch (blocked-by the main bet's task).
+
+**Censored labels (E075 s1, 10-24):** copper shows what a router PUT through an edge, not what FITS (88% of edges 0,
+used edges 1.1 mean), so a q90 model on all edges learned "~1 everywhere" = a usage guess, useless as capacity. Spec
+from the start: train on USED edges only and use cap = max(prior estimate, learned) (only raises where copper proves
+more fit; geometric was below real copper on 11% of used edges). Keep the raw model informational, off the bar.

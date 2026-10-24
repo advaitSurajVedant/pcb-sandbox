@@ -141,7 +141,10 @@ def plan(path, required=None, core_s=None):
         r = corridor.search(rb, grid, d["conns"], pitch, sp if corridor.OPEN_SPACE_COST else None, clog)
     lanes, st = draw.draw(d, rb, grid, r["placed"], d["conns"], exits=nd)
     st["via_dims"] = d["via"]
-    if WHOLE_ONLY:
+    if TRAFFIC_PLAN:  # E074: no whole-bundle drop; the rest is laid one connection at a time inside the plan
+        from router.plan import follow
+        clog["traffic"].update(follow.lay_rest(d, lanes, st))
+    elif WHOLE_ONLY:
         lanes = whole_bundles(rb, lanes, st)
     if WALLS_OFF:
         vs, ow = st.get("vias", []), st.get("via_owner", [])
