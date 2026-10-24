@@ -28,3 +28,4 @@ fr-keepout@v46
 bundle-core@v1
 bundle-core@v2
 bundle-core@v3
+bundle-finish@v1

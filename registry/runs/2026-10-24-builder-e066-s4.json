@@ -1,0 +1,17 @@
+{
+ "run_id": "2026-10-24-builder-e066-s4",
+ "role": "builder",
+ "task": "pcb-n26v",
+ "experiment": "E066",
+ "version": "bundle-finish-v1",
+ "hypothesis": "Running the bundle finisher after Router v40 closes the last open on Horticulture without touching clean boards",
+ "commit": "990d5293 + working tree (router/fr_keepout/bundle_step.py, router/bundle_finish/__main__.py, tests/test_bundle_step.py)",
+ "config": {"switch": "--bundle-finish", "base": "v40 argv (da9944fc)", "tries": "0.25/0.5 mm both sides", "stop": "start+budget-10 s"},
+ "dataset": "stored v40 e11 end boards: Horticulture r1-3, pwm-2420-lus r1, wavegen r1",
+ "seeds": [0],
+ "budget": {"wall_s": 600, "gpu_h": 0},
+ "used": {"wall_s": 300, "gpu_h": 0},
+ "outputs": ["runs/builder/e066/s4_*"],
+ "informational_metrics": {"Horticulture r1": "1->0 opens, clean, 5 s", "Horticulture r2": "1->0 opens, clean, 5 s", "Horticulture r3": "1->1 unchanged, 82 s", "pwm-2420-lus r1": "5->5 unchanged, 43 s", "wavegen r1": "clean, not called"},
+ "status": "done"
+}

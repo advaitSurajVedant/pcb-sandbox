@@ -29,10 +29,18 @@
    "cycle": "20261024-012604-c1",
    "by": "builder",
    "note": "Step 3: score Horticulture with real scorer, try smaller shifts on run 3"
+  },
+  {
+   "when": "2026-10-24T01:41:49",
+   "cycle": "20261024-013800-c1",
+   "by": "builder",
+   "note": "wire finisher after v40, opt-in, register version"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "bundle-finish-v1"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -72,6 +80,12 @@
    "by": "lead",
    "cycle": "20261024-005102-c1",
    "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-24T01:46:02",
+   "by": "builder",
+   "cycle": "20261024-013800-c1",
+   "what": "version bundle-finish-v1 registered"
   }
  ],
  "directives": [

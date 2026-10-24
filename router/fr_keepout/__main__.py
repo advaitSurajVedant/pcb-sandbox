@@ -18,7 +18,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
+from router.fr_keepout import bundle_step, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -51,6 +51,15 @@ FINISH_S = 0.0  # pcb-bcw0 (v37): `--finisher S` keeps S seconds after v34's pip
 
 
 def route(inp, out, budget_s: float, seed: int = 0) -> dict:
+    """v40's route; with --bundle-finish (E066) the bundle finisher acts last on a board that still has opens."""
+    t0 = time.monotonic()
+    info = _route_v40(inp, out, budget_s, seed)
+    if bundle_step.ENABLED:
+        info["bundle_finish"] = bundle_step.finish_after(out, inp, t0, budget_s)
+    return info
+
+
+def _route_v40(inp, out, budget_s: float, seed: int = 0) -> dict:
     """v40's route; with --detour-pour (pcb-r0xj, v47) corridors are reserved before and zoned after it."""
     if detour.RETRY:
         return _route_detour_retry(inp, out, budget_s, seed)
@@ -707,6 +716,9 @@ if __name__ == "__main__":
         i = a.index("--post-retries")
         globals()["POST_RETRIES"] = int(a[i + 1])
         del a[i:i + 2]
+    if "--bundle-finish" in a:  # E066
+        a.remove("--bundle-finish")
+        bundle_step.ENABLED = True
     if "--retry-left" in a:  # pcb-n5fn (v40)
         a.remove("--retry-left")
         globals()["RETRY_LEFT"] = True

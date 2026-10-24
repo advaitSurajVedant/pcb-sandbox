@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: add-on gate met in 2 of 3 stored runs → opt-in switch on champion's reg-commit cmd, own candidate file, 3-run job r1 stop; next step = failing-run case](plan_stored_gate_met_register_own_candidate_and_every_run_risk.md) — E066 s3 10-24
 - [PLAN: finisher closes last opens on stored runs → noise file T3_by_run first (Hort 1,1,0); gate on "scores clean", PART 1 re-score](plan_opens_closed_is_not_clean_check_t3_rows.md) — E066 s2 10-24
 - [PLAN: "time left" table → cap = suite manifest wall (rs2 600 s, eval/suites/rs/), not router budget_s 560; formula in the bead](plan_time_left_uses_harness_wall_not_router_budget.md) — E066 s1 10-24
 - [PLAN: 4 learn tries lost (few labels; then own labels but no headroom: order 1/20) → no 5th learn exp without a choice that matters; slot empty + trigger](plan_learn_bet_fails_twice_switch_to_dense_target.md) — E060-64 10-23

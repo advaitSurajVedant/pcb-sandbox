@@ -1,0 +1,31 @@
+{
+ "id": "bundle-finish",
+ "command": [
+  "uv",
+  "run",
+  "python",
+  "-m",
+  "router.fr_keepout",
+  "{input}",
+  "{output}",
+  "{budget_s}",
+  "{seed}",
+  "--grid-net-width",
+  "--reroute-net-width",
+  "--mask-clearance",
+  "--grid-rules",
+  "--fr-ripup",
+  "--grid-legal",
+  "--dangling-clean",
+  "--power-pour-after",
+  "--retry-left",
+  "--bundle-finish"
+ ],
+ "seeds": [
+  0
+ ],
+ "cwd": ".",
+ "deterministic": "when Freerouting finishes before its job_timeout",
+ "note": "bundle-finish v1 (E066): Router v40's command plus --bundle-finish. After v40's whole pipeline, only if the board still has opens: the bundle finisher (router/bundle_finish, /usr/bin/python3) lays the open connection on a fine grid, shifting the blocking bundle 0.25 then 0.5 mm (both sides, 4 tries at most) and keeps a step only if no violation type rises. Hard stop at start+budget-10 s, skipped under 15 s left; any error keeps v40's board. One 'BUNDLE_FINISH acted= opens_before= opens_after= tries= kept= s= reason=' line per board on stdout. Informational (stored v40 end boards): Horticulture r1,r2 clean (5 s), r3 unchanged (82 s), pwm-2420-lus unchanged (43 s), clean board untouched.",
+ "version": 1
+}
