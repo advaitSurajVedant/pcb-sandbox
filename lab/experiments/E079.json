@@ -11,9 +11,24 @@
  "why_budget": "",
  "why_new": "pcb 8.1: diagnosis first (program.md, How we work (8.1))",
  "bugfix": "",
- "steps": [],
- "status": "planned",
- "versions": [],
+ "steps": [
+  {
+   "when": "2026-10-24T13:49:52",
+   "cycle": "20261024-134519-c1",
+   "by": "builder",
+   "note": "start: add PCB_STAGES snapshots to router v47"
+  },
+  {
+   "when": "2026-10-24T13:54:09",
+   "cycle": "20261024-134519-c1",
+   "by": "builder",
+   "note": "snapshots work on carte_test; v47 registered"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v47"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -36,6 +51,12 @@
    "by": "owner",
    "cycle": "",
    "what": "created"
+  },
+  {
+   "when": "2026-10-24T13:50:56",
+   "by": "builder",
+   "cycle": "20261024-134519-c1",
+   "what": "version fr-keepout-v47 registered"
   }
  ]
 }
