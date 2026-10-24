@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: exp similar can't see pre-8.0 work → rg board in STATUS Risks / bd search; spec "already tried" with bead ids](plan_exp_similar_misses_pre8_work_check_risks.md) — E068 pwm pours 10-24
 - [PLAN: lab steps can count 2 per builder step (start+end notes) → next spec = last, register-or-stop](plan_lab_step_count_can_jump_two_per_builder_step.md) — E067 10-24
 - [PLAN: exp mid-scoring + next idea is its v2 → new exp (v1 verdict closes old), v2 Referee task blocked-by builder, note v1 task](plan_refinement_while_scoring_new_experiment.md) — E066→E067 10-24
 - [PLAN: add-on gate met in 2 of 3 stored runs → opt-in switch on champion's reg-commit cmd, own candidate file, 3-run job r1 stop; next step = failing-run case](plan_stored_gate_met_register_own_candidate_and_every_run_risk.md) — E066 s3 10-24

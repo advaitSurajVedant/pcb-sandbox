@@ -12,7 +12,8 @@
   "E063",
   "E064",
   "E065",
-  "E066"
+  "E066",
+  "E068"
  ],
  "result": "",
  "owner_note": "",
@@ -64,6 +65,12 @@
    "by": "lead",
    "cycle": "20261024-005102-c1",
    "what": "read: Laying buses first (E059, E065) did not pay. Now repairs move sections as chunks: a finisher that closes Router v40's leftover open connections by moving whole bundles aside. First step this cycle on v40's stored finished boards."
+  },
+  {
+   "when": "2026-10-24T05:08:42",
+   "by": "lead",
+   "cycle": "20261024-050719-c1",
+   "what": "experiment E068: Walled power pads: join the power and ground pins Router v40 leaves walled in, the way the designer does"
   }
  ]
 }

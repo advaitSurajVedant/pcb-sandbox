@@ -31,11 +31,11 @@
    "note": "move vias and short wires with bundle"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Moving the neighbours along (push chain, then vias and short wires with the bundle) did not close Horticulture run 3: the shift moves 2-3 wires; 0.25 mm stays blocked and 0.5 mm frees the path but adds 2 clearance errors, 3 shorts and 28 mask bridges. The blocker is the straight offset itself, which does not check spacing against copper the finisher's grid counts as free, not the skipped vias. A…",
  "created": "2026-10-24T04:50:25",
  "by": "lead",
  "cycle": "20261024-044801-c1",
@@ -56,6 +56,13 @@
    "by": "lead",
    "cycle": "20261024-044801-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-24T05:08:11",
+   "by": "lead",
+   "cycle": "20261024-050719-c1",
+   "what": "stopped: Moving the neighbours along (push chain, then vias and short wires with the bundle) did not close Horticulture run 3: the shift moves 2-3 wires; 0.25 mm stays blocked and 0.5 mm frees the path but adds 2 clearance errors, 3 shorts and 28 mask bridges. The blocker is the straight offset its…"
   }
- ]
+ ],
+ "ended": "2026-10-24T05:08:11"
 }
