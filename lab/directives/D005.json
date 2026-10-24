@@ -4,11 +4,14 @@
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Progress has stalled because we kept making small changes to the same Freerouting settings. Something big has to change: act on your advice quickly, and when you give advice about the training, change the training to match.",
- "plan": "Now in force: the Freerouting step is frozen; every builder step goes to the 3 open experiments built from your advice (our own bus router E059, the network E060, open spaces E061); each of your messages gets a reading and a plan at the next plan and its first step that cycle or the next; advice on the training goes into the network's next step. First step: E059 and E060 each have a builder task this cycle.",
+ "reading": "Progress stalled because we kept making small changes to the same Freerouting settings and expecting a different result. Something big has to change: act on your advice fast, and when you give advice about the training, change the training to match it.",
+ "plan": "In force since pcb 8.0: the Freerouting step is frozen and every builder step goes to the three open experiments built from your advice: our own bus router (E059, its score on all 37 small and medium boards runs now), fewer separate free spaces built into that router's path choice (E061, its 9-board test is launched at the next builder step) and the network trained first on the designers' boards (E062, its training runs at the step after, three ways). Your advice on the training goes into the network's next step. First step: the next builder step (E061's test run).",
  "question": "",
  "experiments": [
-  "E060"
+  "E060",
+  "E059",
+  "E061",
+  "E062"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -24,6 +27,12 @@
    "by": "lead",
    "cycle": "20261023-193609-c1",
    "what": "read: Now in force: the Freerouting step is frozen; every builder step goes to the 3 open experiments built from your advice (our own bus router E059, the network E060, open spaces E061); each of your messages gets a reading and a plan at the next plan and its first step that cycle or the next; adv…"
+  },
+  {
+   "when": "2026-10-23T20:42:32",
+   "by": "lead",
+   "cycle": "20261023-204135-c1",
+   "what": "read: In force since pcb 8.0: the Freerouting step is frozen and every builder step goes to the three open experiments built from your advice: our own bus router (E059, its score on all 37 small and medium boards runs now), fewer separate free spaces built into that router's path choice (E061, its…"
   }
  ]
 }

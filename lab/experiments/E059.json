@@ -72,9 +72,16 @@
    "by": "builder",
    "cycle": "20261023-202918-c1",
    "what": "version bundle-core-v3 registered"
+  },
+  {
+   "when": "2026-10-23T20:42:32",
+   "by": "lead",
+   "cycle": "20261023-204135-c1",
+   "what": "also carries out D005"
   }
  ],
  "directives": [
-  "D003"
+  "D003",
+  "D005"
  ]
 }
