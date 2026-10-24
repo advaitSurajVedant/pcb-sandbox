@@ -19,4 +19,7 @@ pcb-axzf step 1 (10-22) ran "no job, each call under 10 min" as 2 background run
 Next, not in the bead; the builder's script ran 8 runs with `&` + `wait` via run_in_background and all died 26 s in.
 Put the exact call in the BEAD: "`bash <script>` in ONE Bash call, timeout 600000, NOT run_in_background". At REVIEW,
 check the loop's newest file mtime vs the step's commit time before trusting "results in <dir>" in a handoff.
+Third time, pcb-7z9a (E061 s2, 10-23 20:45): spec said "launch the gpu-run job as the LAST call"; near the turn cap the
+builder started its shell script in the background instead, and it died (empty rows). A job launch goes FIRST in the
+step, with the exact `tools/gpu-run <name> sh <script> <args>` line in the bead; extend the exp budget by 1 for it.
 Related: [[plan-two-route-fast-loop-as-two-concurrent-jobs]].

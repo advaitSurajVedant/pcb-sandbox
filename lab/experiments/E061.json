@@ -7,7 +7,7 @@
  "hypothesis": "If the bundle core counts the separate usable free spaces on each layer after each bundle it lays (the owner's metric) and, among its candidate corridors and lane sides, takes the one that adds the fewest new spaces (hug other bundles, edges and parts), the boards keep fewer, larger free spaces, so later wires and Freerouting's single wires find room: no clean board lost, fewer open spaces per connection.",
  "change": "router/bundle_core/: a count of separate free spaces per layer on the core's grid (free cells that still fit a wire of the rule-set width at its gap, the same rule as eval/structure.py's open_spaces), updated after each bundle; a cost term in the corridor and lane-side choice equal to the spaces it adds; a switch to turn it off. Parent: the newest bundle-core version of E059.",
  "check": "The Referee's screen on dev-v2's small and medium boards against its parent: no board lost that was clean in the parent's run, no T0 or T1 failure added, and at equal clean boards a better structure score (open_spaces lower and one more of its numbers better, none worse); or a gain by program.md's gain rule.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E049 only measured the count on finished boards (designer vs Router v34) and was inconclusive; this uses it during routing, after each bundle, to choose the path, inside our own core rather than Freerouting.",
  "bugfix": "",
@@ -56,6 +56,12 @@
    "by": "lead",
    "cycle": "20261023-204135-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-23T20:48:41",
+   "by": "lead",
+   "cycle": "20261023-204707-c1",
+   "what": "budget +1: Step 2's 9-board run was started as a plain background process and died when the step ended (only a tools/gpu-run job survives), so the end-to-end check never ran; step 3 launches it as a job, step 4 reads it and registers or reports negative."
   }
  ],
  "directives": [
