@@ -1,6 +1,6 @@
 title: Block long runs started in the background inside a step; point the role to tools/gpu-run
 author: supervisor
-status: open
+status: accepted
 
 In short: the agents sometimes start a long measuring run "in the background" inside their own step. Those runs die
 when the step ends, or sooner, and the work is lost without anyone noticing. It came up again today: a run of the
@@ -59,3 +59,4 @@ verify: in a role session, `uv run python -c "print(1)" &` and the same with run
 supervisor reports show no "in-step run died" cause.
 
 rollback: remove the hook line from .claude/settings.json and delete .claude/hooks/no_bg_runs.py.
+decision: accepted by the human on 2026-10-24
