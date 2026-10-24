@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: in parallel buses with few small gaps, which makes repairs cheaper and lets whole sections move.",
- "plan": "Laying buses first (E059, E065) did not pay. Now repairs move sections as chunks: a finisher that closes Router v40's leftover open connections by moving whole bundles aside. First step this cycle on v40's stored finished boards.",
+ "reading": "Route the way people do: in parallel buses with few small gaps, which makes repairs cheaper and lets whole sections, or a group of wires around an obstacle, move at once instead of five wires one by one.",
+ "plan": "Repairs move whole bundles: the bundle finisher (being scored, 46 clean in runs 1 and 2 against 45) closes what Router v40 leaves open; next, the same finisher made fast enough for the large boards, where 7 of the 10 still-unclean boards are. First step this cycle: time left and opens on the large boards, then the finisher in a small window around each open.",
  "question": "",
  "experiments": [
   "E059",
@@ -13,7 +13,8 @@
   "E064",
   "E065",
   "E066",
-  "E068"
+  "E068",
+  "E069"
  ],
  "result": "",
  "owner_note": "",
@@ -71,6 +72,12 @@
    "by": "lead",
    "cycle": "20261024-050719-c1",
    "what": "experiment E068: Walled power pads: join the power and ground pins Router v40 leaves walled in, the way the designer does"
+  },
+  {
+   "when": "2026-10-24T08:15:36",
+   "by": "lead",
+   "cycle": "20261024-081325-c1",
+   "what": "read: Repairs move whole bundles: the bundle finisher (being scored, 46 clean in runs 1 and 2 against 45) closes what Router v40 leaves open; next, the same finisher made fast enough for the large boards, where 7 of the 10 still-unclean boards are. First step this cycle: time left and opens on the…"
   }
  ]
 }

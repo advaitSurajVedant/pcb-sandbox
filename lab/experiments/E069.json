@@ -1,0 +1,62 @@
+{
+ "id": "E069",
+ "title": "Fast finisher for large boards: the bundle finisher works in a small window around each open so it fits the time v40 leaves on large boards",
+ "directive": "D003",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "7 of the 10 boards still unclean are large; the bundle finisher builds its fine grid over the whole board (48 s for one move on OpenHardwareExG, which has about 35 s left), so it never acts there. Building the grid only in a window around each open and its blocking bundle makes each try take a few seconds, so it can close the opens of a large board with few opens within its time left.",
+ "change": "Behind its own off-by-default switch on top of bundle-finish-v1: per open, a window (the open's box plus a margin, grown once if no path) instead of the whole board, same shift and keep rules (no counted violation type rises), hard stop at the board's time left (600 s wall minus runtime minus 10 s).",
+ "check": "Step 1 (stored v40 runs r1-r3 of the 7 unclean large boards): table of time left and opens; the windowed finisher closes every open legally within the time left on at least 1 large board in all 3 runs. Then the Referee's 3-run job vs bundle-finish-v1 (or v40 if v1 fails): one more board clean in all 3 runs, none lost.",
+ "budget": 3,
+ "why_budget": "3 steps: table + windowed finisher on stored runs, wire + register, a fix if one run misses; stop at step 1 if no large board has 20 s or more left in all 3 runs.",
+ "why_new": "E066 runs the same finisher on the whole board and only reached medium boards; E065 laid buses before Freerouting and ran out of time. This changes only where and how fast the finisher works, after v40, so Freerouting's time is untouched.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T08:15:22",
+ "by": "lead",
+ "cycle": "20261024-081325-c1",
+ "similar": [
+  {
+   "id": "E066",
+   "score": 0.54
+  },
+  {
+   "id": "E065",
+   "score": 0.36
+  },
+  {
+   "id": "E044",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-24T08:15:22",
+   "by": "lead",
+   "cycle": "20261024-081325-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T08:15:36",
+   "by": "lead",
+   "cycle": "20261024-081325-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-24T08:15:36",
+   "by": "lead",
+   "cycle": "20261024-081325-c1",
+   "what": "also carries out D005"
+  }
+ ],
+ "directives": [
+  "D002",
+  "D005"
+ ]
+}

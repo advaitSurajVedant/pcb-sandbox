@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: "read how designers do X" spec → check designer copper exists first (pcbench = unrouted + stats only)](plan_designer_copper_check_exists_before_spec.md) — E068 10-24
 - [PLAN: exp similar can't see pre-8.0 work → rg board in STATUS Risks / bd search; spec "already tried" with bead ids](plan_exp_similar_misses_pre8_work_check_risks.md) — E068 pwm pours 10-24
 - [PLAN: lab steps can count 2 per builder step (start+end notes) → next spec = last, register-or-stop](plan_lab_step_count_can_jump_two_per_builder_step.md) — E067 10-24
 - [PLAN: exp mid-scoring + next idea is its v2 → new exp (v1 verdict closes old), v2 Referee task blocked-by builder, note v1 task](plan_refinement_while_scoring_new_experiment.md) — E066→E067 10-24

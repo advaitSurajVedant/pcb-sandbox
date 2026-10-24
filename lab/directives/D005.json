@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Progress stopped and we kept repeating ourselves; you want a real change of course, more weight on your advice, and changes to the network training whenever you suggest them.",
- "plan": "Change of course: we stop laying buses first (two tries cost boards or ran out of time) and act last instead, only where Router v40 leaves connections open, moving whole bundles aside as you advised. Its first step runs this cycle. The network gets a real choice to learn from it: which bundle to move for each open connection, once the finisher logs its tries; any training advice you give is acted on at the next plan.",
+ "plan": "We stopped laying buses first and act last instead, moving bundles as you advised: the bundle finisher gained a board in runs 1 and 2. Now the large boards: the finisher works in a small window so it fits the time left there (first step this cycle). The learning slot reopens when your advice or the finisher's moves give it a choice to learn.",
  "question": "",
  "experiments": [
   "E060",
@@ -14,7 +14,8 @@
   "E062",
   "E063",
   "E065",
-  "E066"
+  "E066",
+  "E069"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -54,6 +55,12 @@
    "by": "lead",
    "cycle": "20261024-005102-c1",
    "what": "read: Change of course: we stop laying buses first (two tries cost boards or ran out of time) and act last instead, only where Router v40 leaves connections open, moving whole bundles aside as you advised. Its first step runs this cycle. The network gets a real choice to learn from it: which bundle…"
+  },
+  {
+   "when": "2026-10-24T08:15:36",
+   "by": "lead",
+   "cycle": "20261024-081325-c1",
+   "what": "read: We stopped laying buses first and act last instead, moving bundles as you advised: the bundle finisher gained a board in runs 1 and 2. Now the large boards: the finisher works in a small window so it fits the time left there (first step this cycle). The learning slot reopens when your advice…"
   }
  ]
 }
