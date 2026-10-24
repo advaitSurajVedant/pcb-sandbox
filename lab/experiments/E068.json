@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Not a bundle move: the bundle finisher and push chain shift wires sideways and cannot help a pin with no free path at the net's width; this changes how the last piece reaches the pin (width, layer or fill), following the designer.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T05:10:54",
+   "cycle": "20261024-050719-c1",
+   "by": "builder",
+   "note": "read how designers join walled power pins"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
