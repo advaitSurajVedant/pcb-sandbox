@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E060 learned from 42 of our own scored boards and failed the honest check (AUC about 0.5). This one learns first from the designers' routed boards (about 5x more boards, a different label: hardness, not open/closed), has to beat a one-feature baseline, and keeps held-back boards out of pre-training.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-23T20:21:36",
+   "cycle": "20261023-201906-c1",
+   "by": "builder",
+   "note": "hardness table + one-number baselines"
+  },
+  {
+   "when": "2026-10-23T20:23:17",
+   "cycle": "20261023-201906-c1",
+   "by": "builder",
+   "note": "step 1 done"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
