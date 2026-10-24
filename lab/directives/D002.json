@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "People route and place in parallel buses and keep small gaps out, and they move whole sections or groups of wires as one chunk rather than five wires one by one; apply that way of thinking to our routing and placement.",
- "plan": "Turning single parts for bus order did not explain the placement failures (stopped). Next, the chunk idea in placement: place each schematic section as one block, then the parts inside it. First step this cycle: route the designers' own placements of the 16 failing placement boards with our router, to see if placement is the gap at all, and measure how scattered our sections are against theirs.",
+ "plan": "Placing by blocks is stopped: on the designers' own placements our router still left 6 of 7 legal hard boards open, so routing is the gap. Next (E074): plan all connections at once on a coarse map, buses as one bundle, and make crowded spots dearer until none is overfull, then lay wires along the plan. First step this cycle: the planner and a table of whether it finds room for every connection our router leaves open.",
  "question": "",
  "experiments": [
   "E059",
@@ -16,7 +16,8 @@
   "E068",
   "E069",
   "E070",
-  "E071"
+  "E071",
+  "E074"
  ],
  "result": "",
  "owner_note": "",
@@ -104,6 +105,18 @@
    "by": "lead",
    "cycle": "20261024-084418-c1",
    "what": "read: Turning single parts for bus order did not explain the placement failures (stopped). Next, the chunk idea in placement: place each schematic section as one block, then the parts inside it. First step this cycle: route the designers' own placements of the 16 failing placement boards with our r…"
+  },
+  {
+   "when": "2026-10-24T11:30:12",
+   "by": "lead",
+   "cycle": "20261024-112701-c1",
+   "what": "experiment E074: Traffic plan first: route every connection on a coarse map at once, buses as one bundle, raising the cost of crowded spots until none is overfull; then lay wir…"
+  },
+  {
+   "when": "2026-10-24T11:30:39",
+   "by": "lead",
+   "cycle": "20261024-112701-c1",
+   "what": "read: Placing by blocks is stopped: on the designers' own placements our router still left 6 of 7 legal hard boards open, so routing is the gap. Next (E074): plan all connections at once on a coarse map, buses as one bundle, and make crowded spots dearer until none is overfull, then lay wires along…"
   }
  ]
 }

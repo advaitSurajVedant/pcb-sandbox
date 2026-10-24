@@ -25,11 +25,11 @@
    "note": "0 of 11 boards clean (informational); ~970 part moves tried, 0 kept"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Shifting a walled-in part (0.5/1 mm, 8 ways, or turning a 2-pin part) with its wires dragged closed no open: ~970 moves on 10 stored placed boards, 0 kept, 0 clean; single small moves do not free walled pads.",
  "created": "2026-10-24T10:59:03",
  "by": "lead",
  "cycle": "20261024-105652-c1",
@@ -54,6 +54,13 @@
    "by": "lead",
    "cycle": "20261024-105652-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-24T11:29:39",
+   "by": "lead",
+   "cycle": "20261024-112701-c1",
+   "what": "stopped: Shifting a walled-in part (0.5/1 mm, 8 ways, or turning a 2-pin part) with its wires dragged closed no open: ~970 moves on 10 stored placed boards, 0 kept, 0 clean; single small moves do not free walled pads."
   }
- ]
+ ],
+ "ended": "2026-10-24T11:29:39"
 }

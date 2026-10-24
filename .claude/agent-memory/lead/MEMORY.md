@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: ceiling job on designer placements → 9 of 16 fail our P0 (overlaps), never routed; pre-rule the bar on P0-legal only](plan_ceiling_job_designer_placements_fail_p0.md) — E071 10-24
 - [PLAN: builder skips "same session, then task B" → reopen+block task A so B is the only ready one; launch gates = checks, not marker files](plan_builder_one_task_per_step_block_the_other.md) — E072/E071 10-24
 - [PLAN: router/ job script needs a fix → builder fix + dry through imports AND harness sha/view checks; Referee reruns dry, launches same cycle](plan_router_script_launch_by_referee_same_cycle.md) — E071 x4 10-24
 - [PLAN: "rerun via gpu-run" note → check router/|eval/ path + role slot; else foreground --shard k/N, timeout 560 each](plan_rerun_spec_check_gpu_run_rules_else_foreground_shards.md) — E072 10-24

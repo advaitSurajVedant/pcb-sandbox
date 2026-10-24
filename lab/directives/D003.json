@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When moving existing routes aside to make room for a new one, move them as bundles together, not wire by wire; this should pay off over time.",
- "plan": "Moving wires alone (the bundle finisher) closed none of our placed boards: their last opens are walled in by parts. Next: on our own placed boards, move the walled-in part together with its wires as one bundle, then close the open. First step: try it on the stored placed boards with at most 10 opens and count boards made clean.",
+ "plan": "Moving a walled-in part a little closed nothing (E073 stopped, 0 of 11). In E074, when the plan reroutes to make room, a bus moves as one bundle, never wire by wire. First step this cycle: the planner and its table.",
  "question": "",
  "experiments": [
   "E059",
@@ -14,7 +14,8 @@
   "E067",
   "E069",
   "E072",
-  "E073"
+  "E073",
+  "E074"
  ],
  "result": "",
  "owner_note": "",
@@ -90,6 +91,12 @@
    "by": "lead",
    "cycle": "20261024-105652-c1",
    "what": "read: Moving wires alone (the bundle finisher) closed none of our placed boards: their last opens are walled in by parts. Next: on our own placed boards, move the walled-in part together with its wires as one bundle, then close the open. First step: try it on the stored placed boards with at most 1…"
+  },
+  {
+   "when": "2026-10-24T11:30:39",
+   "by": "lead",
+   "cycle": "20261024-112701-c1",
+   "what": "read: Moving a walled-in part a little closed nothing (E073 stopped, 0 of 11). In E074, when the plan reroutes to make room, a bus moves as one bundle, never wire by wire. First step this cycle: the planner and its table."
   }
  ]
 }
