@@ -62,7 +62,9 @@ def _pt_ok(ck, ix, p, layer, net, exempt):
             continue
         if exempt_hit(rect, exempt):
             continue
-        if pt_rect(p, rect) < r:
+        if getattr(ck, "padnet", None) and ck.padnet[i] == net:
+            continue
+        if pt_rect(p, rect) < (ck.w / 2 + ck.padc[i] if i in getattr(ck, "padc", ()) else r):
             return False
     for rect, ly in ck.keep:
         if layer in ly and pt_rect(p, rect) < ck.w / 2:

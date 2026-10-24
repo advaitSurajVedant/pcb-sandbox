@@ -35,6 +35,18 @@
    "cycle": "20261024-115611-c1",
    "by": "builder",
    "note": "PART1 not read (job running to ~12:33; boards launched after 12:00 use the new one-at-a-time code). PART2: dry2 laid share 120-ch 35% (88/249), Horticulture 96 closed, LED 4% (pad escape blocked at 0.3 clearance); 0 shorts, 0 clearance, 119 s max; gate FAILED on LED only"
+  },
+  {
+   "when": "2026-10-24T12:26:44",
+   "cycle": "20261024-122152-c1",
+   "by": "builder",
+   "note": "step 5 start: job still running; fixing pad escape"
+  },
+  {
+   "when": "2026-10-24T12:36:05",
+   "cycle": "20261024-122152-c1",
+   "by": "builder",
+   "note": "route17 job still running at read time (no counts yet); dry3 closed-by-laid share LED 36% (37/104), 120-ch 36% (89/249), Hort 214/363; 0 shorts, 0 clearance; gate passed (same-net pads + fine-pitch clearance fix)"
   }
  ],
  "status": "running",
