@@ -19,3 +19,7 @@ Repeat 10-24 c125606: two reads queued behind two jobs. Order the reads by which
 epochs x s/epoch or boards done x min/board), not by main/learn rank: swap with `bd dep remove A B; bd dep add B A`
 and raise the first one's priority (bd ready orders by it). Give the first read a useful STEP 0a (the next PART's
 prep, e.g. extract the 17 boards) before its status check, so a still-running job doesn't waste the step.
+
+Repeat 10-24 c130018: the second read may still find its job running. Pre-create the other bet's NEXT task (gated
+STEP 0 on its pending check, P1, blocked-by the first read) and --append-notes on the second read: "job still running
+-> do <that task> this same step". Keep extensions for when a check has decided (E076 waited for (a) before +3).
