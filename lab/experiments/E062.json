@@ -31,11 +31,11 @@
    "note": "step 2 done, no pass: mean AUC/Spearman A 0.50/0.42, B 0.47/0.36, C 0.46/0.38; best one-feature baseline AUC 0.77. Pre-training did not help; closest is A (control). Held-out AUC <0.5 on 3 of 4 splits; flipped features: thru_a/thru_b/pad_a (train ~0.62-0.66, held 0.23-0.34), crossings, dist (split…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Pre-training on the 109 boards with copper (19 of them designers') did not help: on 4 honest board splits the net ranked open connections at AUC 0.46-0.50 (bar 0.75), below one plain count (fewer pads on the connection's net, AUC 0.77-0.85 held-out). Features flip direction between training and held-out boards (crossings 0.75 vs 0.34), even as ratios to the board median. With about 42 labelled bo…",
  "created": "2026-10-23T20:08:33",
  "by": "lead",
  "cycle": "20261023-200655-c1",
@@ -68,9 +68,16 @@
    "by": "lead",
    "cycle": "20261023-204135-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-23T20:56:00",
+   "by": "lead",
+   "cycle": "20261023-205343-c1",
+   "what": "stopped: Pre-training on the 109 boards with copper (19 of them designers') did not help: on 4 honest board splits the net ranked open connections at AUC 0.46-0.50 (bar 0.75), below one plain count (fewer pads on the connection's net, AUC 0.77-0.85 held-out). Features flip direction between trainin…"
   }
  ],
  "directives": [
   "D005"
- ]
+ ],
+ "ended": "2026-10-23T20:56:00"
 }

@@ -1,0 +1,68 @@
+{
+ "id": "E063",
+ "title": "Route-map net: learn from the designers' copper where a connection's route goes, then use it as the bundle core's path cost",
+ "directive": "D002",
+ "line": "route-map-net",
+ "lever": "learn",
+ "hypothesis": "A designer's route for a connection follows habits a plain shortest path does not (runs beside its neighbours, keeps to one layer, leaves room). A small net that sees a crop of the board around the connection's pads (pads, keep-outs and other nets' pads per layer) can learn from the designers' routed boards where that route goes, every cell of copper being a label (thousands per board, not one per connection). As the bundle core's path cost it makes our routes more like the designers': more parallel, fewer stranded gaps, more boards clean.",
+ "change": "router/learn/routemap/: (1) per connection on the designers' routed boards, a raster crop per layer and the designer's copper of that net as the target; board splits; baselines (straight line, shortest grid path around pads) scored by how much of the designer's copper they cover at the same length; (2) a small conv net trained on GPU (job), settings from training boards only; (3) if it passes the gate: the bundle core adds the predicted map to its path cost behind a switch.",
+ "check": "Gate (builder, informational): on held-out designers' boards, mean over 4 board splits, the net's route covers at least 10 points more of the designer's copper than the best baseline at the same length. Decides (Referee): with the map cost on the 37 boards, the bundle core loses no board Router v40 has clean and gains core share or fewer free spaces on more boards than it loses.",
+ "budget": 5,
+ "why_budget": "1 data+baselines, 1 training job, 1 read, 1 core wiring, 1 scored run",
+ "why_new": "E060 and E062 tried to predict one yes/no per connection (stays open) from about 42 labelled boards and failed. This learns a dense target (where the designer's copper runs, a label per grid cell) and its use is a path cost inside our own router, not a ranking.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-23T20:57:53",
+   "cycle": "20261023-205343-c1",
+   "by": "builder",
+   "note": "step 1: routemap dataset + baselines"
+  },
+  {
+   "when": "2026-10-23T20:59:40",
+   "cycle": "20261023-205343-c1",
+   "by": "builder",
+   "note": "10 boards, 568 conns (145 too long skipped), 2.3M cells; best baseline grid_1layer cover 0.695 (straight 0.649); 1-epoch smoke runs, net 0.626 vs grid 0.629 on 20 conns"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-23T20:56:00",
+ "by": "lead",
+ "cycle": "20261023-205343-c1",
+ "similar": [
+  {
+   "id": "E062",
+   "score": 0.45
+  },
+  {
+   "id": "E060",
+   "score": 0.39
+  },
+  {
+   "id": "E028",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-23T20:56:00",
+   "by": "lead",
+   "cycle": "20261023-205343-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-23T20:56:09",
+   "by": "lead",
+   "cycle": "20261023-205343-c1",
+   "what": "also carries out D005"
+  }
+ ],
+ "directives": [
+  "D005"
+ ]
+}

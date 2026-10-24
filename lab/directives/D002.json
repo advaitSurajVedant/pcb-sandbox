@@ -8,7 +8,8 @@
  "plan": "This is the main bet, E059: our own router lays each bus as a ribbon at the minimum spacing and moves whole buses, with Freerouting only for the single wires left. First step this cycle: fix the hand-off that lost boards last time (Freerouting left connections open around our fixed wires) on the small and medium boards.",
  "question": "",
  "experiments": [
-  "E059"
+  "E059",
+  "E063"
  ],
  "result": "",
  "owner_note": "",
@@ -30,6 +31,12 @@
    "by": "lead",
    "cycle": "20261023-193609-c1",
    "what": "read: This is the main bet, E059: our own router lays each bus as a ribbon at the minimum spacing and moves whole buses, with Freerouting only for the single wires left. First step this cycle: fix the hand-off that lost boards last time (Freerouting left connections open around our fixed wires) on…"
+  },
+  {
+   "when": "2026-10-23T20:56:00",
+   "by": "lead",
+   "cycle": "20261023-205343-c1",
+   "what": "experiment E063: Route-map net: learn from the designers' copper where a connection's route goes, then use it as the bundle core's path cost"
   }
  ]
 }

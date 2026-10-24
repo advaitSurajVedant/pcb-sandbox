@@ -11,7 +11,7 @@
   "E060",
   "E062"
  ],
- "result": "The training ran (CPU, seconds; 42 of our boards to learn from, 14 held back). Under an honest check, where the training length is picked without looking at the held-back boards, on 4 different splits, it does no better than guessing: it ranks the connections that stay open at 0.45 to 0.58 (bar 0.75; 0.5 = guessing) and orders boards by difficulty at 0.10 to 0.54 (bar 0.6). The 0.80 reported earlier came from picking the length after seeing the held-back boards, so it does not count. Builder numbers, informational. That experiment (E060) is stopped; a new one (E062) trains first on the designers' routed boards, about 5 times more boards, as a GPU job, and must beat a one-number rule of thumb.",
+ "result": "The network has now been trained twice, honestly checked on boards it did not see. Both times it failed: first on our 42 scored boards (it ranked open connections no better than chance), then pre-trained on the 109 boards with copper (chance again, and worse than simply counting the pads on each connection). Both are stopped with their lessons. Training goes on in a new form: a network that learns from the designers' own copper where routes go, to steer our own router.",
  "owner_note": "",
  "history": [
   {
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261023-200655-c1",
    "what": "done: The training ran (CPU, seconds; 42 of our boards to learn from, 14 held back). Under an honest check, where the training length is picked without looking at the held-back boards, on 4 different splits, it does no better than guessing: it ranks the connections that stay open at 0.45 to 0.58 (b…"
+  },
+  {
+   "when": "2026-10-23T20:56:09",
+   "by": "lead",
+   "cycle": "20261023-205343-c1",
+   "what": "done: The network has now been trained twice, honestly checked on boards it did not see. Both times it failed: first on our 42 scored boards (it ranked open connections no better than chance), then pre-trained on the 109 boards with copper (chance again, and worse than simply counting the pads on e…"
   }
  ]
 }
