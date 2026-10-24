@@ -48,7 +48,7 @@ def split_classes(text: str, groups: dict) -> str:
     return text[:start] + "\n    ".join(blocks) + text[end:]
 
 
-def run(inp, work, cap_s: float = 120.0, info_path=None) -> dict:
+def run(inp, work, cap_s: float = 120.0, info_path=None, mode: str = "conn") -> dict:
     """Split, route the F/B nets on their layer, import. Writes work/viafree.kicad_pcb. Returns the numbers."""
     t0 = time.monotonic()
     inp, work = Path(inp).resolve(), Path(work).resolve()
@@ -58,7 +58,7 @@ def run(inp, work, cap_s: float = 120.0, info_path=None) -> dict:
     for ext in (".kicad_pro", ".kicad_dru"):
         if inp.with_suffix(ext).exists():
             shutil.copyfile(inp.with_suffix(ext), board.with_suffix(ext))
-    res = layer_split.classify(inp)
+    res = layer_split.classify(inp, mode=mode)
     info = {k: v for k, v in res.items() if k != "nets"}
     nets = res["nets"]
     (work / "layer_split.json").write_text(json.dumps(res))

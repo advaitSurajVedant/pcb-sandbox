@@ -17,6 +17,18 @@
    "cycle": "20261024-135655-c1",
    "by": "builder",
    "note": "write layer-split planner and dry-run on 2 boards"
+  },
+  {
+   "when": "2026-10-24T15:18:20",
+   "cycle": "20261024-151525-c1",
+   "by": "builder",
+   "note": "net-level layer split mode, run on 3 boards vs v40 alone"
+  },
+  {
+   "when": "2026-10-24T15:47:56",
+   "cycle": "20261024-151525-c1",
+   "by": "builder",
+   "note": "net-level split: 120-ch 26 nets/opens 79 vs 68, PSLab 6 nets/65 vs 70, Balthazar 0 nets; fails pre-rule"
   }
  ],
  "status": "running",
