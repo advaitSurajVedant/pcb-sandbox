@@ -1,12 +1,16 @@
 """E074: route the 17 boards of runs/builder/e074/plan.json with the traffic-plan switch on (bundle core inside the
 plan's corridors, then Freerouting with Router v40's frozen settings). Informational numbers.
 usage: [uv run] python router/e074_route.py [--dry] [--core-only] [--boards a,b] [--budget 600] [--jobs 4] [--tag name]
+         [--prior /abs/model.pt [--w 1.0]]
+  --prior      E076 (default off = same as route17b): corridor prior from the trained model costs the planner's tiles; needs
+               torch, so start with uv run python (the pcbnew steps run in /usr/bin/python3 subprocesses)
   --dry        load every board (pcbnew), check its rule files and the planner input, stop before Freerouting
   --core-only  plan + lay bundles only (no Freerouting), DRC on the laid copper: the step-2 dry run
 Output: runs/builder/e074/<tag>/rows.jsonl (one row per board) and <tag>.json; one summary line on stdout.
 Row: board, set, opens_v40 (plan.json n_opens), opens, shorts, clearance, errors, seconds, laid (tracks), core (made
 connections), bundles planned/laid/skipped."""
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -46,7 +50,21 @@ def drc(pcb, out):
     return dict(c), len(d.get("unconnected_items", []))
 
 
-def one(row, tag, budget, core_only):
+def prior_pen(inp, wd, prior, w):
+    """extract (pcbnew) then the prior's tile costs (torch) -> wd/pen.json; returns (chunks with a prior, chunks)."""
+    mj, pj = wd / "m.json", wd / "pen.json"
+    r = subprocess.run(["/usr/bin/python3", "-m", "router.learn.corridor.pencache", "extract", str(inp), str(mj)],
+                       capture_output=True, text=True, cwd=ROOT, timeout=600)
+    if r.returncode:
+        raise RuntimeError("extract: " + r.stderr[-200:])
+    r = subprocess.run([sys.executable, "-m", "router.learn.corridor.pencache", "pen", str(mj), prior, str(w), str(pj)],
+                       capture_output=True, text=True, cwd=ROOT, timeout=900)
+    if r.returncode:
+        raise RuntimeError("pen: " + r.stderr[-200:])
+    return json.loads(r.stdout.strip().splitlines()[-1]), pj
+
+
+def one(row, tag, budget, core_only, prior=None, w=1.0):
     name = row["board"]
     wd = ROOT / "runs/builder/e074" / tag / name
     inp, has_pro = prep(row, wd)
@@ -55,10 +73,18 @@ def one(row, tag, budget, core_only):
     cmd = ["/usr/bin/python3", "-m", "router.bundle_core", str(inp), str(out), str(budget), "0", "--traffic-plan"]
     if core_only:
         cmd.append("--core-only")
-    r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT, timeout=budget + 600)
+    env = None
+    pri = None
+    if prior:
+        try:
+            pri, pj = prior_pen(inp, wd, prior, w)
+            env = dict(os.environ, PCB_PRIOR_PEN=str(pj))
+        except Exception as e:  # noqa: BLE001
+            return dict(board=name, set=row["set"], opens_v40=row["n_opens"], error="prior " + repr(e)[:300])
+    r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT, timeout=budget + 600, env=env)
     dt = round(time.monotonic() - t0)
     (wd / "run.log").write_text(r.stdout + "\n" + r.stderr[-3000:])
-    res = dict(board=name, set=row["set"], opens_v40=row["n_opens"], seconds=dt, rules_file=has_pro)
+    res = dict(board=name, set=row["set"], opens_v40=row["n_opens"], seconds=dt, rules_file=has_pro, prior_chunks=pri)
     try:
         st = json.loads(r.stdout.strip().splitlines()[-1])
         tr = st.get("traffic") or {}
@@ -108,13 +134,21 @@ def main():
         print(json.dumps(dict(boards=len(res), bad=len(bad), bad_head=bad[:3])))
         sys.exit(1 if bad else 0)
     core_only = "--core-only" in sys.argv
+    prior, w = arg("--prior"), float(arg("--w", "1.0"))
+    if prior:  # fail at start, clearly
+        if not Path(prior).is_absolute() or not Path(prior).is_file():
+            sys.exit("e074_route: --prior model not found (need an absolute path): " + prior)
+        try:
+            import torch  # noqa: F401
+        except ImportError:
+            sys.exit("e074_route: --prior needs torch: start with uv run python")
     tag = arg("--tag", "dry3" if core_only else "route17")
     budget = int(arg("--budget", "300" if core_only else "600"))
     jobs = int(arg("--jobs", "1" if core_only else "4"))
     d = ROOT / "runs/builder/e074" / tag
     d.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(jobs) as ex:
-        res = list(ex.map(lambda r: one(r, tag, budget, core_only), rows))
+        res = list(ex.map(lambda r: one(r, tag, budget, core_only, prior, w), rows))
     with open(d / "rows.jsonl", "w") as f:
         for x in res:
             f.write(json.dumps(x) + "\n")
