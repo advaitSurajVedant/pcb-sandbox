@@ -60,7 +60,24 @@
    "by": "lead",
    "cycle": "20261023-211435-c1",
    "what": "stopped: Bus order does not matter to the core: only 20 training boards have 2 or more buses, and the best of 32 random orders beats the default on 1 of 20 (5%, gate 30%), mean gain under 1 connection; no labels worth learning (builder, informational)."
+  },
+  {
+   "when": "2026-10-24T13:56:05",
+   "by": "referee",
+   "cycle": "20261024-134519-c1",
+   "what": "model card: baseline, baseline_name, data, inputs, label, metric, task, train, why_failed"
   }
  ],
- "ended": "2026-10-23T21:16:04"
+ "ended": "2026-10-23T21:16:04",
+ "card": {
+  "task": "Choose which bus our bundle router should lay next, learned from many random orders it tried itself.",
+  "inputs": "Board and bus features plus the candidate bus (never trained: the first gate stopped it).",
+  "label": "Connections placed at the end of the core's run for each tried order.",
+  "data": "20 training boards with 2 or more buses; default order against the best of 32 random orders; no held-out split reached.",
+  "metric": "Share of boards where the best of 32 random orders beats the default order (gate 0.30)",
+  "baseline_name": "The core's default bus order",
+  "why_failed": "Order does not matter: the best of 32 random orders beat the default on 1 of 20 boards (mean gain under 1 connection), so there was nothing to learn; no model was trained, no held-out number exists.",
+  "baseline": 0.0,
+  "train": 0.05
+ }
 }

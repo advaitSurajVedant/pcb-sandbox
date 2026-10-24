@@ -74,10 +74,27 @@
    "by": "lead",
    "cycle": "20261023-205343-c1",
    "what": "stopped: Pre-training on the 109 boards with copper (19 of them designers') did not help: on 4 honest board splits the net ranked open connections at AUC 0.46-0.50 (bar 0.75), below one plain count (fewer pads on the connection's net, AUC 0.77-0.85 held-out). Features flip direction between trainin…"
+  },
+  {
+   "when": "2026-10-24T13:56:05",
+   "by": "referee",
+   "cycle": "20261024-134519-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, why_failed"
   }
  ],
  "directives": [
   "D005"
  ],
- "ended": "2026-10-23T20:56:00"
+ "ended": "2026-10-23T20:56:00",
+ "card": {
+  "task": "Same prediction as E060, but first pre-trained on how hard the designers' own routed connections were (detour, vias, density).",
+  "inputs": "Same connection features as E060, taken relative to each board's median.",
+  "label": "Designers' hardness table (109 boards with copper, 19 designers') then our open-connection labels.",
+  "data": "About 42 labelled boards, 4 splits by board; the held-back boards' designer boards left out of pre-training.",
+  "metric": "AUC of open connections on held-out boards (bar 0.75)",
+  "baseline_name": "Fewer pads on the connection's net (one plain count)",
+  "why_failed": "Features flip direction between training and held-out boards, so pre-training did not carry over; the net (AUC 0.46-0.50) lost to one plain pad count (0.77-0.85); train-side score not recorded.",
+  "baseline": 0.77,
+  "heldout": 0.48
+ }
 }

@@ -19,5 +19,24 @@
  "created": "2026-10-16T17:54:59",
  "ended": "2026-10-16T17:54:59",
  "by": "import",
- "imported": true
+ "imported": true,
+ "card": {
+  "task": "Predict which pairs of nets run together in a bundle, to order the grid fallback's open connections widest bundle first.",
+  "inputs": "Pad, part and net-name features only (shared parts, jaccard, pad distances, pad counts, SMD/bottom, same sheet, bbox overlap, span).",
+  "label": "Two nets in one bundle by the designers' copper (gap under width plus 2 clearances).",
+  "data": "91 designer boards: 69 train, 22 held-out (28,275 net pairs, 5,148 positive); threshold picked on 10 held-out train boards.",
+  "metric": "F1 of net-pair bundle prediction on held-out boards",
+  "baseline_name": "Two nets share a part",
+  "why_failed": "It beats the plain same-part rule by only 0.014 F1 (78% of bundle pairs share a part), so it adds almost nothing; the routing run with it was inconclusive; train-side score not recorded.",
+  "baseline": 0.511,
+  "heldout": 0.525
+ },
+ "history": [
+  {
+   "when": "2026-10-24T13:56:05",
+   "by": "referee",
+   "cycle": "20261024-134519-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, why_failed"
+  }
+ ]
 }

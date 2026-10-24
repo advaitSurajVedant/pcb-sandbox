@@ -66,7 +66,24 @@
    "by": "lead",
    "cycle": "20261024-122152-c1",
    "what": "stopped: Learned room per tile edge from Router v40's own copper does not tell boards with room from boards without: planner verdict balanced accuracy 0.530 learned (geometric raised where copper used more) vs 0.566 geometric, bar 0.70; it fixes pessimism on used edges (exceed share 0.117 -> 0.001)…"
+  },
+  {
+   "when": "2026-10-24T13:56:05",
+   "by": "referee",
+   "cycle": "20261024-134519-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, why_failed"
   }
  ],
- "ended": "2026-10-24T12:24:30"
+ "ended": "2026-10-24T12:24:30",
+ "card": {
+  "task": "Predict how many wires fit through each coarse tile edge, to give the traffic planner a learned capacity.",
+  "inputs": "Geometric capacity, pads/pins/keepout in the two tiles, layer, edge distance, track width, clearance.",
+  "label": "Wires of Router v40's own routed copper crossing each tile edge (90th percentile).",
+  "data": "168 routed boards (56 dev-v2 boards x 3 runs), 1.94M edges, 226k used; 5 folds split by board.",
+  "metric": "Balanced accuracy of the planner's room verdict against Router v40 clean (bar 0.70)",
+  "baseline_name": "Geometric capacity",
+  "why_failed": "Copper shows what a router used, not what fits: the learned capacity fixed pessimism on used edges (0.117 to 0.001 overfull) but added false room on failing boards; train-side score not recorded.",
+  "baseline": 0.566,
+  "heldout": 0.53
+ }
 }

@@ -72,10 +72,27 @@
    "by": "lead",
    "cycle": "20261023-210708-c1",
    "what": "stopped: A small conv net trained on 10 designers' boards (568 connections, a label per grid cell) did not beat a plain shortest path at covering the designer's copper on boards it never saw (mean 0.692 vs 0.699, bar 0.795; held-out cell precision 0.03-0.08 vs 0.09-0.30 on training: overfit). Third…"
+  },
+  {
+   "when": "2026-10-24T13:56:05",
+   "by": "referee",
+   "cycle": "20261024-134519-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, why_failed"
   }
  ],
  "directives": [
   "D005"
  ],
- "ended": "2026-10-23T21:08:43"
+ "ended": "2026-10-23T21:08:43",
+ "card": {
+  "task": "Predict, for one connection, which grid cells the designer's copper for it covers, to steer our bundle router's path cost.",
+  "inputs": "Per connection a raster crop per copper layer around the pads (pads, obstacles).",
+  "label": "The designer's copper of that net, cell by cell.",
+  "data": "10 designer boards, 568 connections (145 too long skipped), 2.3M cells; 4 splits by board.",
+  "metric": "Share of the designer's copper covered at the same route length (bar 0.795)",
+  "baseline_name": "Shortest grid path around pads, one layer",
+  "why_failed": "A small conv net trained on 10 boards overfit (held-out cell precision 0.03-0.08 against 0.09-0.30 on training) and did not beat a plain shortest path; too few labelled boards.",
+  "baseline": 0.699,
+  "heldout": 0.692
+ }
 }
