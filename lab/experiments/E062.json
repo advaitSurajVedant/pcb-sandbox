@@ -23,6 +23,12 @@
    "cycle": "20261023-201906-c1",
    "by": "builder",
    "note": "step 1 done"
+  },
+  {
+   "when": "2026-10-23T20:52:34",
+   "cycle": "20261023-204707-c1",
+   "by": "builder",
+   "note": "step 2 done, no pass: mean AUC/Spearman A 0.50/0.42, B 0.47/0.36, C 0.46/0.38; best one-feature baseline AUC 0.77. Pre-training did not help; closest is A (control). Held-out AUC <0.5 on 3 of 4 splits; flipped features: thru_a/thru_b/pad_a (train ~0.62-0.66, held 0.23-0.34), crossings, dist (split…"
   }
  ],
  "status": "running",
