@@ -11,8 +11,21 @@
  "why_budget": "1 planner + table step (gate), 1 hand-off build + dry run, 1 job launch, 1 read + register, 1 spare for a fix",
  "why_new": "Router v27 (pcb-fpxu, before 8.0) planned groups and corridors one group at a time, and the bundle core (pcb-bcvs, E059) searches one bundle's corridor after another; E059 lost 4 boards because its laid bundles walled in other connections. Neither negotiates all connections at once with rising costs on crowded spots, and neither had a test set where placement is known to be good (E071's designer placements).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T11:32:18",
+   "cycle": "20261024-112701-c1",
+   "by": "builder",
+   "note": "build traffic planner + table"
+  },
+  {
+   "when": "2026-10-24T11:36:53",
+   "cycle": "20261024-112701-c1",
+   "by": "builder",
+   "note": "traffic planner built; room for all opens on 10 of 17 boards (A 4/6, B 6/11); strict zero-overfull 2 of 17"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
