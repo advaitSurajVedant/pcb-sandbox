@@ -25,13 +25,13 @@
    "note": "snapshots work on carte_test; v47 registered"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v47"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "v47 with PCB_STAGES=1 ran on the 11 boards (1 run, budget 560 s, 4 at a time under load ~19; table runs/referee/tp8m/stages.json, summary.txt). Opens summed over the 10 boards without Aleste (free/via/wires/walled): after Freerouting import 292 [90,172,25,5]; legalize 347 [133,173,25,16] (+55); reroute 349; stub, stitch no change; fallback 311 (-38); fr-ripup, dangling, retry 311; pour 301 [59,147,83,12]. Aleste 743 at import, 749 at the end (nothing recovers it). Where each board loses most: legalize on OpenHardwareExG (1 -> 24 opens) and P8000 (1 -> 26): Freerouting's own output was nearly complete and legalize throws copper away; Horticulture and pwm-2420 reroute (+5, +2); Aleste, karabas-nano (99 at import, 98 final), 120-channel (83 -> 68), PSLab (85 -> 71), nunchuk, poncho lose noth…",
+ "lesson": "Two parts lose connections: Freerouting itself (importing its output already holds 292 opens on 10 boards + 743 on Aleste, mostly via-needed 172) and legalize (+55, nearly all on ExG/P8000 which Freerouting had finished); fallback recovers 38; reroute, stub, stitch, ripup, dangling, retry, pour move under 10.",
  "created": "2026-10-24T13:45:15",
  "by": "owner",
  "cycle": "",
@@ -57,6 +57,126 @@
    "by": "builder",
    "cycle": "20261024-134519-c1",
    "what": "version fr-keepout-v47 registered"
+  },
+  {
+   "when": "2026-10-24T14:50:39",
+   "by": "referee",
+   "cycle": "20261024-135655-c1",
+   "what": "verdict gain: v47 with PCB_STAGES=1 ran on the 11 boards (1 run, budget 560 s, 4 at a time under load ~19; table runs/referee/tp8m/stages.json, summary.txt). Opens summed over the 10 boards without Aleste (free/via/wires/walled): after Freerouting import 292 [90,172,25,5]; legalize 347 [133,173,25,…"
   }
- ]
+ ],
+ "ended": "2026-10-24T14:50:39",
+ "diagnosis": {
+  "run": "fr-keepout@v40-e11-r1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 416,
+   "via": 212,
+   "wires": 53,
+   "walled": 13
+  },
+  "opens": 694,
+  "unclean": 11,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 453,
+    "classes": {
+     "free": 366,
+     "via": 84,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4": {
+    "opens": 7,
+    "classes": {
+     "free": 7,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 20,
+    "classes": {
+     "free": 10,
+     "via": 1,
+     "wires": 0,
+     "walled": 9
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 20,
+    "classes": {
+     "free": 4,
+     "via": 0,
+     "wires": 16,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 44,
+    "classes": {
+     "free": 7,
+     "via": 17,
+     "wires": 20,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 69,
+    "classes": {
+     "free": 18,
+     "via": 48,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 4,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 68,
+    "classes": {
+     "free": 2,
+     "via": 58,
+     "wires": 8,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 6,
+    "classes": {
+     "free": 1,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }
