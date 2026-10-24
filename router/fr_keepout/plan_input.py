@@ -74,7 +74,7 @@ def load(path, required=None):
             padmap[(fp.GetReference(), pd.GetNumber())].append(
                 (int(round(r.x / 1e3)), int(round(r.y / 1e3)), pd.GetNetname(), p.x / NM, p.y / NM))
     nets = defaultdict(list)
-    obst = []
+    obst, obst_ref, obst_net = [], [], []
     for fp in b.GetFootprints():
         for pd in fp.Pads():
             p = pd.GetPosition()
@@ -84,6 +84,8 @@ def load(path, required=None):
             if smd and not layers:
                 layers = [b.GetLayerName(pd.GetLayer())]
             obst.append(((bb.GetLeft() / NM, bb.GetTop() / NM, bb.GetRight() / NM, bb.GetBottom() / NM), layers))
+            obst_ref.append(fp.GetReference())
+            obst_net.append(pd.GetNetname())
             n = pd.GetNetname()
             if n:
                 nets[n].append((p.x / NM, p.y / NM, pd.GetNumber()))
@@ -125,5 +127,5 @@ def load(path, required=None):
     for n in {c["net"] for c in conns}:
         k = ds.m_NetSettings.GetEffectiveNetClass(n)
         netcls[n] = (k.GetTrackWidth() / NM or w, k.GetClearance() / NM or c)
-    return {"netcls": netcls, "conns": conns, "bbox": box, "width": w, "clearance": c, "obstacles": obst,
+    return {"netcls": netcls, "conns": conns, "bbox": box, "width": w, "clearance": c, "obstacles": obst, "obst_ref": obst_ref, "obst_net": obst_net,
             "segments": segs, "edges": edges, "keepouts": keep}

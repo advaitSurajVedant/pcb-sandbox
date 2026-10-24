@@ -65,7 +65,7 @@ def corridors(path, d, rb, grid, pitch, budget_s=60.0):
     g, W, H = p["grid_obj"], p["grid"]["W"], p["grid"]["H"]
     over = set(tuple(e) for e in p["overfull"])
     LAST.clear()
-    LAST.update(m=m, p=p)
+    LAST.update(m=m, p=p, path=str(path))
     byn = {}
     for i, q in enumerate(m["conns"]):
         byn.setdefault(q["net"], []).append((i, q))
@@ -132,6 +132,25 @@ def corridors(path, d, rb, grid, pitch, budget_s=60.0):
     return {"placed": placed, "left": left, "used": used}, st
 
 
+def part_clearance(d, ck, path):
+    """E074 step 5: the board's own rule file loosens the clearance at the pads of some parts ("fine pitch REF" rules
+    of the scorer's rule set: clearance min X where one item is that part's). Returns {pad index: clearance} for the
+    pads of those parts, never below the checker's mask margin floor; {} when there is no rule file."""
+    import re
+    from pathlib import Path
+    refs = d.get("obst_ref")
+    dru = Path(path).with_suffix(".kicad_dru") if path else None
+    if not refs or dru is None or not dru.is_file() or len(refs) != len(ck.pads):
+        return {}
+    floor = 2 * d.get("mask_mm", 0.0) + 0.01
+    rule = {}
+    for ln in dru.read_text().splitlines():
+        m = re.search(r"memberOfFootprint\('([^']+)'\).*constraint clearance \(min ([0-9.]+)mm\)", ln)
+        if m:
+            rule[m.group(1)] = max(float(m.group(2)), floor)
+    return {i: rule[r] for i, r in enumerate(refs) if r in rule and rule[r] < ck.c}
+
+
 def lay_rest(d, lanes, st, cap_s=60.0):
     """E074 step 4: every connection of the board that the core did not lay is laid ONE AT A TIME, hardest plan edge
     first, by the core's own fine-grid search (straight/one-layer stub, else two-layer route2) confined to the tiles of
@@ -147,6 +166,9 @@ def lay_rest(d, lanes, st, cap_s=60.0):
     vias, owner = st.setdefault("vias", []), st.setdefault("via_owner", [])
     made = {ln["conn"] for ln in lanes}
     ck = model.Checker(d)
+    ck.padc = part_clearance(d, ck, LAST.get("path"))
+    if len(d.get("obst_net") or ()) == len(ck.pads):
+        ck.padnet = d["obst_net"]
     ix = stubs.Index(ck)
     draw._rebuild(d, ck, lanes, vias, owner)
     todo, why = [], {"no_path": 0}
