@@ -17,6 +17,12 @@
    "cycle": "20261023-202918-c1",
    "by": "builder",
    "note": "step 1: count free spaces in core, match scorer"
+  },
+  {
+   "when": "2026-10-23T20:44:22",
+   "cycle": "20261023-204135-c1",
+   "by": "builder",
+   "note": "step 2: tune counter, try switch, e2e"
   }
  ],
  "status": "running",
@@ -44,6 +50,15 @@
    "by": "lead",
    "cycle": "20261023-193609-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-23T20:42:32",
+   "by": "lead",
+   "cycle": "20261023-204135-c1",
+   "what": "also carries out D005"
   }
+ ],
+ "directives": [
+  "D005"
  ]
 }

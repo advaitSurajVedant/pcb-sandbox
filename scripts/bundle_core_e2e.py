@@ -27,7 +27,7 @@ def drc(pcb, name):
 src = ROOT / "runs/suites/dev-v2" / bid / "input.kicad_pcb"
 out = wd / "out.kicad_pcb"
 t0 = time.monotonic()
-r = subprocess.run(["/usr/bin/python3", "-m", "router.bundle_core", str(src), str(out), budget, "0"],
+r = subprocess.run(["/usr/bin/python3", "-m", "router.bundle_core", str(src), str(out), budget, "0"] + sys.argv[4:],
                    capture_output=True, text=True, cwd=ROOT)
 dt = int(time.monotonic() - t0)
 (wd / "core.log").write_text(r.stdout + "\n" + r.stderr[-2000:])
@@ -45,5 +45,5 @@ for i in (1, 2, 3):
     if p.exists():
         base.append(drc(p, f"v40_r{i}_drc.json"))
 print(json.dumps({"board": bid, "summary": summ, "core_s": st.get("runtime_s"), "total_s": dt,
-                  "handoff_rc": st.get("handoff_rc"), "drc": c, "unconnected": unc,
+                  "handoff_rc": st.get("handoff_rc"), "spaces_end": st.get("spaces_end"), "spaces_c": st.get("spaces_c"), "spaces_w": st.get("spaces_w"), "drc": c, "unconnected": unc,
                   "v40_r123": [[b[0], b[1]] for b in base]}))

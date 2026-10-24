@@ -56,6 +56,15 @@
    "by": "lead",
    "cycle": "20261023-202422-c1",
    "what": "budget +1: step 1 was logged twice (one builder step, two step records), so the record shows 2 used where 1 was; plus 1 keeps 3 real steps"
+  },
+  {
+   "when": "2026-10-23T20:42:32",
+   "by": "lead",
+   "cycle": "20261023-204135-c1",
+   "what": "also carries out D005"
   }
+ ],
+ "directives": [
+  "D005"
  ]
 }
