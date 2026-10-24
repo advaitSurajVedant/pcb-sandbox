@@ -1,0 +1,21 @@
+{
+ "id": "D006",
+ "text": "i think for the gPU training at least you should spend more time thinking about the data and then the method of training look at simila programs in different fields maybe like alphachip or other softwares. Does the training need more data a coulpe hundred boards is probably the bare minimum. How do you format the data to extract the best possible result think about how to feed it in do you feed in parts the whole thing sections what things do you remove or add information wise to each board. what method you use to train the nerual network. How do you score it well and create the right environment.",
+ "when": "2026-10-24T12:13:22",
+ "source": "dashboard",
+ "status": "new",
+ "reading": "",
+ "plan": "",
+ "question": "",
+ "experiments": [],
+ "result": "",
+ "owner_note": "",
+ "history": [
+  {
+   "when": "2026-10-24T12:21:52",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (dashboard)"
+  }
+ ]
+}
