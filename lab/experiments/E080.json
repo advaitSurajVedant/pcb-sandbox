@@ -31,11 +31,11 @@
    "note": "net-level split: 120-ch 26 nets/opens 79 vs 68, PSLab 6 nets/65 vs 70, Balthazar 0 nets; fails pre-rule"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The split failed, not the vias: splitting whole nets across the two layers left only 26, 6 and 0 nets needing no via on 120-channel, PSLab and Balthazar (27, 1, 0 per connection), with 224, 198 and 152 crossings still on one layer, so the via-free pass had little to lay and Router v40 did the same job. Opens after v40: 79 vs 68, 65 vs 70, same; via-cause opens 43 vs 47 and 54 vs 61 (the bar was a…",
  "created": "2026-10-24T13:47:19",
  "by": "lead",
  "cycle": "20261024-134519-c1",
@@ -71,11 +71,18 @@
    "by": "lead",
    "cycle": "20261024-150056-c1",
    "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-24T15:51:10",
+   "by": "lead",
+   "cycle": "20261024-154903-c1",
+   "what": "stopped: The split failed, not the vias: splitting whole nets across the two layers left only 26, 6 and 0 nets needing no via on 120-channel, PSLab and Balthazar (27, 1, 0 per connection), with 224, 198 and 152 crossings still on one layer, so the via-free pass had little to lay and Router v40 did…"
   }
  ],
  "directives": [
   "D005",
   "D002",
   "D003"
- ]
+ ],
+ "ended": "2026-10-24T15:51:10"
 }

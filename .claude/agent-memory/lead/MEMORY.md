@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: directive carrier exp fails → new exp for its next part same PLAN, 1st task p0 blocked-by this cycle's task; owed card → force-close score task](plan_directive_carrier_stopped_next_part_runs_next_cycle.md) — E080→E083 10-24
 - [PLAN: side bet's job holds the 1 slot + main bet's next step is a launch → launch before side read (dep flip), STEP 0 → 3rd exp's foreground task](plan_slot_frees_main_launch_before_side_read.md) — E082/E076 10-24
 - [PLAN: diagnose verdict = bug fix → exp new --lever fr-wrapper --bugfix (not "router"); fold the failed directive test's rerun into its check](plan_diagnose_bugfix_verdict_bundle_directive_check.md) — E081→E082 10-24
 - [PLAN: test-job read → opens AND errors per arm per board (0 opens can be unclean: designer copper vs our rules); "all but v40's open nets" ≠ upper bound](plan_ceiling_job_read_errors_column_not_just_opens.md) — E077→E081 10-24
