@@ -1,12 +1,13 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- pcb 8.0 is in force; the Freerouting step stays frozen (Router v40 stays champion and fallback). The scorer e12 is recorded (Referee, 182 stored rows unchanged).
-- Your network-training advice (data first, a couple hundred boards at least) is carried out by the learning bet (E076), and its first check passed: on held-back boards by authors it never saw, the network's corridor holds 82% of the designer's wires against 63% for a plain shortest-path corridor of the same size (bar: 10 points more; it got 19; builder's number, informational). Training finished at 13:04 (30 passes over 559 boards by 325 authors). I gave it 3 more steps (9 in all): the builder now checks on the 17 hard boards whether the corridor gives the planner more room, then puts it into the main bet's route job, runs it on those 17 boards and reads it. It goes to the Referee only if a board Router v40 never finishes comes out clean with no short. No answer needed.
-- Main bet (your bus and bundle advice): plan every connection at once on a coarse map, lay wires along it, Freerouting (unchanged) finishes. The fixed version's 17-board job is on board 15 of 17 (13:05). Its last step reads it next, under the same rule (a board Router v40 never finishes, clean, no short), else it stops and I start the next main-bet idea. No answer needed.
-- Placement re-measure under scorer e12 with Router v40 inside (one run, as you approved) now waits for that read, so it cannot take the Referee's one job slot ahead of a main-bet score; it starts right after if nothing was registered. No answer needed.
+- pcb 8.0 is in force; the Freerouting step stays frozen (Router v40 stays champion and fallback). The scorer e12 is recorded.
+- Main bet, your bus and bundle advice: the "plan every connection first, lay our wires, Freerouting finishes" idea is stopped. On the 17 hard boards it left 1047 connections open against Router v40's 831; 10 boards got worse, 5 better, and the one board it finished (Horticulture) Router v40 also finishes in 1 of 3 runs. Our pre-laid wires block Freerouting more than they guide it. No answer needed.
+- Next main bet, started now (E077, a test, not a new version): on hard boards that have the designer's own wiring, keep only the designer's buses (wires running side by side in groups) and let Freerouting route the rest. If that finishes boards Router v40 cannot, buses are what we lack and we build designer-like buses ourselves; if even keeping all the designer's wiring but the missing connections fails, the block is the rules or the geometry, not the layout. The builder writes and dry-runs it this step. No answer needed.
+- Learning bet, your network-training advice (E076): the network trained on 559 designer boards by 325 authors passed its first check (on authors it never saw, its corridor holds 82% of the designer's wires vs 63% for a plain corridor of the same size). Second check on the 17 hard boards: fewer overcrowded spots (350 vs 424) with about the same room for connections (684 vs 692), so it goes on: next it goes into the route job and runs on those 17 boards (builder numbers, informational). No answer needed.
+- Placement re-measure under scorer e12 with Router v40 inside (one run, as you approved): now free to start; the Referee launches it this cycle. No answer needed.
 - Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8 small/medium/large; e11, all 3 runs). Placement: joint-search-v5, 21 of 35 on place-v2 (19 in its last runs). Hidden-test runs in October: 4 of 4 used.
-- Spend today: $47 of $140 at 13:05.
+- Spend today: $49 of $140 at 13:17.
 
 ## Results (referee)
 - Bundle core version 2 (version 1 + the faster core of steps 8-10) under e11 on dev-v2, run 1 vs router v40's 45 (Referee pcb-yca1, scoreboard/reports/e11-screen-dev-v2-bundle-core-v2.md): line_gain NO by the written stop rules (a) and (b): clean 35 (25/8/2) vs 45 (26/11/8); lost 10 (small or medium: NRC2016, Thremal-Printer, emonth_load_box, srambo_1; large: 74Logic, AmpOne, Control_20Board, dropbot, mppt-2420-hc, tiny-8088), gained 0; Aleste hit the 600 s cap. Core share on small and medium boards 609 of 853 (0.714; v1 0.600). Second milestone table: fewer open connections than v40's minimum on 1 of 17 large boards (kitspace_120, 68 vs 69), 2 large clean (v40 8); against v1, fewer opens on 3 large boards, more on 11. Job stopped 11:54.
@@ -34,9 +35,9 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261024-130455-c1)
-- Builder now: pcb-smbl (E076 s6, in progress): check (a) PASS (test gap +0.187 at 2x, job ended 13:04) -> e076_check_b.py run t1, close.
-- Builder then: pcb-lvyc (E074 s7 of 7, P0): read route17b; REGISTER only on a solid board, 0 shorts/clearance; else STOP. Job still running -> pcb-ra5x that step.
-- E076 chain: pcb-ra5x (s7, prior option + dry on 2) -> pcb-tcpg (s8 launch, builder slot) -> pcb-0ctm (s9 read, register or stop) -> Referee pcb-nszg if registered.
-- Referee: pcb-76b4 (E074 screen) and pcb-d90n (placement re-measure) both now blocked-by pcb-lvyc (76b4 had been blocked by d90n by mistake); registered -> 76b4 first.
-- Next PLAN: E074 STOP -> exp stop + next main-bet idea (exp similar, 2 short queries); E076 (b) worse -> exp stop.
+## Next (PLAN c20261024-131744-c1)
+- Builder now: pcb-4t7w (E077 s1 of 4, P0): bus-ceiling job, 3 arms, STEP 0 counts hard boards with designer copper; dry on 2 boards.
+- Builder then: pcb-ra5x (E076 s7 of 9): corridor prior option in e074_route.py, dry on 2 -> pcb-tcpg launch -> pcb-0ctm read -> Referee pcb-nszg if registered.
+- E077 s2 = launch (builder slot; order with pcb-tcpg: whichever is ready first), s3 = read by the pre-ruled check.
+- Referee: pcb-d90n (placement re-measure, e12, pin v40, 1 run) is ready; launch it now.
+- E074 stopped (pcb-lvyc closed by lead read, pcb-76b4 not needed).

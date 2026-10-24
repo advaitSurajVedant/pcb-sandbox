@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "People route and place in parallel buses and keep small gaps out, and they move whole sections or groups of wires as one chunk rather than five wires one by one; apply that way of thinking to our routing and placement.",
- "plan": "Placing by blocks is stopped: on the designers' own placements our router still left 6 of 7 legal hard boards open, so routing is the gap. Next (E074): plan all connections at once on a coarse map, buses as one bundle, and make crowded spots dearer until none is overfull, then lay wires along the plan. First step this cycle: the planner and a table of whether it finds room for every connection our router leaves open.",
+ "reading": "Route the way people do: lay connections as parallel buses with no small useless gaps, so repairs are cheap and whole sections can be moved.",
+ "plan": "Laying our planned wires before Freerouting made 10 of 17 hard boards worse (E074 stopped). Next: a ceiling test (E077): on hard boards with the designer's copper, keep only the designer's buses and let Freerouting route the rest; if that finishes boards Router v40 cannot, we build designer-like buses ourselves (from the learned corridor, E076). First step this cycle: the builder writes and dry-runs the test job.",
  "question": "",
  "experiments": [
   "E059",
@@ -17,7 +17,9 @@
   "E069",
   "E070",
   "E071",
-  "E074"
+  "E074",
+  "E077",
+  "E078"
  ],
  "result": "",
  "owner_note": "",
@@ -117,6 +119,24 @@
    "by": "lead",
    "cycle": "20261024-112701-c1",
    "what": "read: Placing by blocks is stopped: on the designers' own placements our router still left 6 of 7 legal hard boards open, so routing is the gap. Next (E074): plan all connections at once on a coarse map, buses as one bundle, and make crowded spots dearer until none is overfull, then lay wires along…"
+  },
+  {
+   "when": "2026-10-24T13:20:01",
+   "by": "lead",
+   "cycle": "20261024-131744-c1",
+   "what": "experiment E077: Bus ceiling: keep the designer's buses, Freerouting routes the rest"
+  },
+  {
+   "when": "2026-10-24T13:20:07",
+   "by": "lead",
+   "cycle": "20261024-131744-c1",
+   "what": "experiment E078: Bus ceiling: keep the designer's buses, Freerouting routes the rest"
+  },
+  {
+   "when": "2026-10-24T13:20:22",
+   "by": "lead",
+   "cycle": "20261024-131744-c1",
+   "what": "read: Laying our planned wires before Freerouting made 10 of 17 hard boards worse (E074 stopped). Next: a ceiling test (E077): on hard boards with the designer's copper, keep only the designer's buses and let Freerouting route the rest; if that finishes boards Router v40 cannot, we build designer-l…"
   }
  ]
 }

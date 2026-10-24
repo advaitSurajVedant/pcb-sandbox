@@ -4,8 +4,8 @@
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Progress has stalled on repeats of the same tries; the owner wants a major change of method and closer follow-through on their advice.",
- "plan": "Two new bets carry it. Main: a whole-board traffic plan before any wire (E074): it found room for every missed connection on 10 of 17 hard boards, so next the router lays the bundles along the plan and the hard boards are routed in a job. Learning: a model taught by real routed copper how many wires fit through each spot of the board (E075), to replace the planner's rough geometric guess, which overfills 15 of 17 boards; first step this or next cycle.",
+ "reading": "Progress has stalled on repeats of the same idea; make a major change and follow the owner's advice (buses, bundles, the neural net) more closely.",
+ "plan": "Laying our planned wires before Freerouting made 10 of 17 hard boards worse (E074 stopped). Next: a ceiling test (E077): on hard boards with the designer's copper, keep only the designer's buses and let Freerouting route the rest; if that finishes boards Router v40 cannot, we build designer-like buses ourselves (from the learned corridor, E076). First step this cycle: the builder writes and dry-runs the test job. The learning bet (E076, corridors learned from 559 designer boards) goes on beside it.",
  "question": "",
  "experiments": [
   "E060",
@@ -19,7 +19,8 @@
   "E070",
   "E071",
   "E074",
-  "E075"
+  "E075",
+  "E077"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -95,6 +96,12 @@
    "by": "lead",
    "cycle": "20261024-113757-c1",
    "what": "read: Two new bets carry it. Main: a whole-board traffic plan before any wire (E074): it found room for every missed connection on 10 of 17 hard boards, so next the router lays the bundles along the plan and the hard boards are routed in a job. Learning: a model taught by real routed copper how man…"
+  },
+  {
+   "when": "2026-10-24T13:20:22",
+   "by": "lead",
+   "cycle": "20261024-131744-c1",
+   "what": "read: Laying our planned wires before Freerouting made 10 of 17 hard boards worse (E074 stopped). Next: a ceiling test (E077): on hard boards with the designer's copper, keep only the designer's buses and let Freerouting route the rest; if that finishes boards Router v40 cannot, we build designer-l…"
   }
  ]
 }

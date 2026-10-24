@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When moving existing routes aside to make room for a new one, move them as bundles together, not wire by wire; this should pay off over time.",
- "plan": "Moving a walled-in part a little closed nothing (E073 stopped, 0 of 11). In E074, when the plan reroutes to make room, a bus moves as one bundle, never wire by wire. First step this cycle: the planner and its table.",
+ "reading": "When making room for a new route by moving existing ones, move whole bundles together rather than single wires, to keep the board tidy and the repair cheap.",
+ "plan": "Laying our planned wires before Freerouting made 10 of 17 hard boards worse (E074 stopped). Next: a ceiling test (E077): on hard boards with the designer's copper, keep only the designer's buses and let Freerouting route the rest; if that finishes boards Router v40 cannot, we build designer-like buses ourselves (from the learned corridor, E076). First step this cycle: the builder writes and dry-runs the test job. Arm 2 (keep everything but the open nets) also shows how much room moving whole bundles could free.",
  "question": "",
  "experiments": [
   "E059",
@@ -15,7 +15,8 @@
   "E069",
   "E072",
   "E073",
-  "E074"
+  "E074",
+  "E077"
  ],
  "result": "",
  "owner_note": "",
@@ -97,6 +98,12 @@
    "by": "lead",
    "cycle": "20261024-112701-c1",
    "what": "read: Moving a walled-in part a little closed nothing (E073 stopped, 0 of 11). In E074, when the plan reroutes to make room, a bus moves as one bundle, never wire by wire. First step this cycle: the planner and its table."
+  },
+  {
+   "when": "2026-10-24T13:20:22",
+   "by": "lead",
+   "cycle": "20261024-131744-c1",
+   "what": "read: Laying our planned wires before Freerouting made 10 of 17 hard boards worse (E074 stopped). Next: a ceiling test (E077): on hard boards with the designer's copper, keep only the designer's buses and let Freerouting route the rest; if that finishes boards Router v40 cannot, we build designer-l…"
   }
  ]
 }

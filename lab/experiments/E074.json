@@ -49,11 +49,11 @@
    "note": "route17 job still running at read time (no counts yet); dry3 closed-by-laid share LED 36% (37/104), 120-ch 36% (89/249), Hort 214/363; 0 shorts, 0 clearance; gate passed (same-net pads + fine-pitch clearance fix)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Laying the traffic plan's wires before Freerouting makes boards worse: on the 17 hard boards the fixed hand-off (job route17b) ended with 1047 open connections against Router v40's 831; 10 boards got worse (karabas-nano 40->148, BalthazarKeyboard 4->27), 5 better (bobc 37->24, PSLab 68->59); the only clean board, Horticulture, Router v40 also finishes in 1 of 3 runs. Our pre-laid copper blocks Fr…",
  "created": "2026-10-24T11:30:12",
  "by": "lead",
  "cycle": "20261024-112701-c1",
@@ -96,10 +96,17 @@
    "by": "lead",
    "cycle": "20261024-123724-c1",
    "what": "budget +2: Once only. The first 17-board job ran mixed code before the pad-exit fix (1 board clean that Router v40 left open: Horticulture, which v40 also closes in 1 of 3 runs; 11 of 17 boards ended with more opens, worst where most copper was laid). The fixed hand-off's job (route17b) runs now: s…"
+  },
+  {
+   "when": "2026-10-24T13:19:51",
+   "by": "lead",
+   "cycle": "20261024-131744-c1",
+   "what": "stopped: Laying the traffic plan's wires before Freerouting makes boards worse: on the 17 hard boards the fixed hand-off (job route17b) ended with 1047 open connections against Router v40's 831; 10 boards got worse (karabas-nano 40->148, BalthazarKeyboard 4->27), 5 better (bobc 37->24, PSLab 68->59…"
   }
  ],
  "directives": [
   "D003",
   "D005"
- ]
+ ],
+ "ended": "2026-10-24T13:19:51"
 }
