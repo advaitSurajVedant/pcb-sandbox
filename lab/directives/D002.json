@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: lay connections as parallel buses with no small useless gaps, so repairs are cheap and whole sections can be moved.",
- "plan": "The bus test (E077) ended: keeping only the designer's bus wires and letting our router do the rest finished 120-channel-test-board, a board our router never finishes (71 open connections down to 0), and left 0 open on two more boards, but there our own rule checks reject the designer's copper (54 and 2 errors). So buses help, and our rules may be what stops them. First step, this cycle: the Referee measures which rule rejects good copper and by how much (E081). If the rules are the cause, the next main bet fixes them and then lays buses ourselves; the layer split (E080) continues beside it.",
+ "reading": "Route like people do: lay nets as parallel buses and avoid leaving small unusable gaps, so later repairs are cheaper and whole sections can move together.",
+ "plan": "The bus test showed keeping the designer's buses finishes a board our router never finishes (120-channel), and would have finished two more but our vias broke rules there. The Referee found the cause: we never tell Freerouting the board's own rules (E081). Experiment E082 fixes that now and reruns the bus test on those 3 boards in the same experiment; if 2 or more finish, the next main bet lays buses ourselves. E080 meanwhile keeps whole nets on one layer, the layer side of the same idea.",
  "question": "",
  "experiments": [
   "E059",
@@ -20,7 +20,8 @@
   "E074",
   "E077",
   "E078",
-  "E081"
+  "E081",
+  "E080"
  ],
  "result": "",
  "owner_note": "",
@@ -144,6 +145,12 @@
    "by": "lead",
    "cycle": "20261024-145219-c1",
    "what": "read: The bus test (E077) ended: keeping only the designer's bus wires and letting our router do the rest finished 120-channel-test-board, a board our router never finishes (71 open connections down to 0), and left 0 open on two more boards, but there our own rule checks reject the designer's coppe…"
+  },
+  {
+   "when": "2026-10-24T15:03:12",
+   "by": "lead",
+   "cycle": "20261024-150056-c1",
+   "what": "read: The bus test showed keeping the designer's buses finishes a board our router never finishes (120-channel), and would have finished two more but our vias broke rules there. The Referee found the cause: we never tell Freerouting the board's own rules (E081). Experiment E082 fixes that now and r…"
   }
  ]
 }

@@ -1,14 +1,14 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- pcb 8.1 is in force: find which part fails before changing it. Freerouting stays frozen; Router v40 stays champion and fallback.
-- Which part fails (your message, done; you close it): on the 11 boards Router v40 never finishes, Freerouting's own output already misses 292 connections (plus 743 on Aleste); our clean-up of illegal copper then removes 55 more (OpenHardwareExG 1 to 24, P8000 1 to 26); the fallback closes 38, the power pour 10, the other stages nothing. No answer needed.
-- Your bus advice (E077 ended): keeping only the designer's bus wires and letting v40 route the rest finished 120-channel-test-board (71 missing to 0), a board v40 never finishes, and left 0 missing on two more, where our rule checks reject the designer's own copper (54 and 2 errors). The rule written before the run needed 2 finished boards, so it stops, and says the block is our rules or geometry. No answer needed.
-- Main bet now, a measurement (E081): the Referee finds which rule rejects good copper (the clean-up's on ExG and P8000, the checks' on the designer's buses), and by how much. If the rules are the cause, the next main bet fixes them as a bug fix, then lays buses ourselves. No answer needed.
-- Layers first, vias last (your message, E080): splitting single connections across the two layers left too few nets whole on one layer (27 of 125 on 120-channel), and missing connections rose (85 vs 68). This step the builder splits whole nets instead, on 3 boards, against v40 measured on the same machine. No answer needed.
-- Learning bet (E076): the network trained on 559 designer boards starts its route run this step (the job slot is free); judged by the partial score; its model card follows. No answer needed.
-- Placement re-measure under scorer e12 with Router v40 inside ended: 19 of 35 clean, no illegal placement (informational until the Referee records it). No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 21 of 35 on place-v2. Hidden-test runs in October: 4 of 4 used. Spend today: $57 of $140 at 14:52.
+- pcb 8.1 is in force: find which part fails before changing it. Freerouting's settings stay frozen (bug fixes allowed); Router v40 stays champion and fallback.
+- Found a bug (E081, the Referee's measurement): 77% of the copper our clean-up deletes, or our checks reject, breaks a board rule we never tell Freerouting: big clearances set on single pads (P8000's mounting holes want 4.3 mm, we send 0.254), via sizes that break the minimum copper ring once rounded, and the board-edge gap (0.3 vs 0.254). The designer's own bus copper was fine; the rejected vias were ours. No answer needed.
+- Main bet now (E082, a bug fix): send Freerouting the board's own rules, change nothing else. The Referee then runs it on all 56 practice boards against Router v40; it counts if at least one of the 11 boards v40 never finishes comes out clean and none is lost. No answer needed.
+- Your bus advice (same experiment): with legal vias, the builder reruns "keep the designer's buses, our router does the rest" on the 3 boards where it reached 0 missing; if 2 or more come out clean, the next main bet lays buses ourselves. No answer needed.
+- Layers first, vias last (your message, E080): next step splits whole nets across the two layers on 3 boards, against v40 measured on the same machine. No answer needed.
+- Learning bet (E076): the network trained on 559 designer boards is in its route run now (started 14:57); the builder reads it after the bug fix, judged by the partial score; its model card follows. No answer needed.
+- Placement re-measure under scorer e12 with Router v40 inside ended: 19 of 35 clean, no illegal placement (the Referee records it this step). No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 21 of 35 on place-v2. Hidden-test runs in October: 4 of 4 used. Spend today: $59 of $140 at 15:01.
 
 ## Results (referee)
 - Bundle core version 2 (version 1 + the faster core of steps 8-10) under e11 on dev-v2, run 1 vs router v40's 45 (Referee pcb-yca1, scoreboard/reports/e11-screen-dev-v2-bundle-core-v2.md): line_gain NO by the written stop rules (a) and (b): clean 35 (25/8/2) vs 45 (26/11/8); lost 10 (small or medium: NRC2016, Thremal-Printer, emonth_load_box, srambo_1; large: 74Logic, AmpOne, Control_20Board, dropbot, mppt-2420-hc, tiny-8088), gained 0; Aleste hit the 600 s cap. Core share on small and medium boards 609 of 853 (0.714; v1 0.600). Second milestone table: fewer open connections than v40's minimum on 1 of 17 large boards (kitspace_120, 68 vs 69), 2 large clean (v40 8); against v1, fewer opens on 3 large boards, more on 11. Job stopped 11:54.
@@ -36,7 +36,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261024-145219-c1)
-- Builder now: pcb-tcpg (E076 route launch, step 8 of 9). Then pcb-7iw3 (E080 s2: per-net split on 120-channel, PSLab, Balthazar + v40 alone). Then pcb-0ctm (E076 read) when the job ends.
-- Referee now: pcb-p854 (E081 diagnose: legalize removals on ExG/P8000, DRC errors on bobc/clock_cb2 arm 1, designer widths vs ours; verdict by the pre-rule). Then pcb-d90n (record the e12 placement re-measure, job ended exit 0).
-- Next PLAN: E081 verdict -> main-bet experiment (rules match bug fix if share >= 1/2, else local repair after legalize), its builder task first. E080 s2 result -> launch step 3 or stop.
+## Next (PLAN c20261024-150056-c1)
+- Builder: pcb-oy69 (E082 s1, rules into the DSN + static table, register) -> pcb-0ctm (E076 read, job e076-route17p) -> pcb-cgbu (E082 s2, bus-arm rerun job on bobc, clock_cb2, 120-channel) -> pcb-7iw3 (E080 s2).
+- Referee: pcb-d90n (record the e12 placement re-measure) -> pcb-mf7c (E082 dev-v2 screen, PCB_STAGES=1, pre-ruled in exp show E082) when oy69 registers.
+- Next PLAN: oy69's static table -> screen goes; E076 read -> register or stop + model card; E080 s2 after cgbu.

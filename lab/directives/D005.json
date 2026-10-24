@@ -4,8 +4,8 @@
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Progress has stalled on repeats of the same idea; make a major change and follow the owner's advice (buses, bundles, the neural net) more closely.",
- "plan": "The bus test (E077) ended: keeping only the designer's bus wires and letting our router do the rest finished 120-channel-test-board, a board our router never finishes (71 open connections down to 0), and left 0 open on two more boards, but there our own rule checks reject the designer's copper (54 and 2 errors). So buses help, and our rules may be what stops them. First step, this cycle: the Referee measures which rule rejects good copper and by how much (E081). If the rules are the cause, the next main bet fixes them and then lays buses ourselves; the layer split (E080) continues beside it. The neural net trained on 559 designer boards goes into its route run this cycle (E076).",
+ "reading": "Progress has stalled on repeats of the same idea; something major must change, follow the owner's advice more closely, and diagnose before changing things.",
+ "plan": "Diagnosis found a plain bug: three board rules (pad clearance, via size, edge clearance) never reach Freerouting, and 77% of the copper we throw away breaks one of them (E081). E082 fixes that as the main bet now. The learning bet (E076, route run under way) and the layer-first bet (E080) carry your other advice.",
  "question": "",
  "experiments": [
   "E060",
@@ -23,7 +23,8 @@
   "E077",
   "E081",
   "E076",
-  "E080"
+  "E080",
+  "E082"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -123,6 +124,18 @@
    "by": "lead",
    "cycle": "20261024-145219-c1",
    "what": "read: The bus test (E077) ended: keeping only the designer's bus wires and letting our router do the rest finished 120-channel-test-board, a board our router never finishes (71 open connections down to 0), and left 0 open on two more boards, but there our own rule checks reject the designer's coppe…"
+  },
+  {
+   "when": "2026-10-24T15:03:02",
+   "by": "lead",
+   "cycle": "20261024-150056-c1",
+   "what": "experiment E082: Rules match: give Freerouting the board's own rules (pad clearance, legal vias, edge)"
+  },
+  {
+   "when": "2026-10-24T15:03:12",
+   "by": "lead",
+   "cycle": "20261024-150056-c1",
+   "what": "read: Diagnosis found a plain bug: three board rules (pad clearance, via size, edge clearance) never reach Freerouting, and 77% of the copper we throw away breaks one of them (E081). E082 fixes that as the main bet now. The learning bet (E076, route run under way) and the layer-first bet (E080) car…"
   }
  ]
 }

@@ -120,7 +120,8 @@ def board_minima(pro_path) -> dict:
         r = json.loads(Path(pro_path).read_text())["board"]["design_settings"]["rules"]
     except (OSError, ValueError, KeyError):
         r = {}
-    return {k: float(r.get(k) or 0) for k in ("min_track_width", "min_clearance", "min_via_diameter", "min_copper_edge_clearance")}
+    return {k: float(r.get(k) or 0) for k in ("min_track_width", "min_clearance", "min_via_diameter", "min_copper_edge_clearance",
+                                          "min_through_hole_diameter", "min_via_annular_width")}
 
 
 def clamp_dsn(text: str, minima: dict) -> str:
