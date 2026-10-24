@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "pcb 8.0 starts this bet (program.md, Direction)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-23T19:46:47",
+   "cycle": "20261023-194344-c1",
+   "by": "builder",
+   "note": "build the training data table from stored runs"
+  },
+  {
+   "when": "2026-10-23T19:51:00",
+   "cycle": "20261023-194344-c1",
+   "by": "builder",
+   "note": "step done"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
