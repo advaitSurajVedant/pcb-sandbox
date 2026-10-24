@@ -1,7 +1,7 @@
 """/usr/bin/python3 scripts/e066_s3.py <run> <budget_s> [graded]: finish Horticulture run N, then score it."""
 import glob
 import os
-os.environ.setdefault('BUNDLE_CHAIN', '2')
+os.environ.setdefault('BUNDLE_CHAIN', '2'); os.environ.setdefault('BUNDLE_VIAS', '1')
 import json
 import shutil
 import sys

@@ -23,6 +23,12 @@
    "cycle": "20261024-044801-c1",
    "by": "builder",
    "note": "built chain; r3 not closed; blocker named"
+  },
+  {
+   "when": "2026-10-24T05:03:45",
+   "cycle": "20261024-050028-c1",
+   "by": "builder",
+   "note": "move vias and short wires with bundle"
   }
  ],
  "status": "running",
