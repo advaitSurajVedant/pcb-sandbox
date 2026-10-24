@@ -3,9 +3,9 @@
  "text": "Run the neural net training. I still don't think it has run the neural net, and I'm not sure why it keeps not doing it.",
  "when": "2026-10-23T01:00:00",
  "source": "before 8.0",
- "status": "new",
- "reading": "",
- "plan": "",
+ "status": "planned",
+ "reading": "Actually train a neural network on the GPU now; every plan so far put it behind other work and it never ran.",
+ "plan": "Experiment E060 runs beside the main bet, not after it: a small network that predicts which connections stay open, trained on our stored scored runs and judged on boards it never saw. Step 1 this cycle builds the training data; step 2 trains it on the GPU.",
  "question": "",
  "experiments": [
   "E060"
@@ -24,6 +24,12 @@
    "by": "owner",
    "cycle": "",
    "what": "experiment E060: Difficulty net: predict which connections stay open, from the stored runs"
+  },
+  {
+   "when": "2026-10-23T19:38:02",
+   "by": "lead",
+   "cycle": "20261023-193609-c1",
+   "what": "read: Experiment E060 runs beside the main bet, not after it: a small network that predicts which connections stay open, trained on our stored scored runs and judged on boards it never saw. Step 1 this cycle builds the training data; step 2 trains it on the GPU."
   }
  ]
 }

@@ -3,11 +3,13 @@
  "text": "Progress has halted, and it keeps trying the same thing expecting different results; something major has to change. Be more responsive to my advice, and make adjustments to the training when I give it.",
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
- "status": "new",
- "reading": "",
- "plan": "",
+ "status": "planned",
+ "reading": "Progress has stalled because we kept making small changes to the same Freerouting settings. Something big has to change: act on your advice quickly, and when you give advice about the training, change the training to match.",
+ "plan": "Now in force: the Freerouting step is frozen; every builder step goes to the 3 open experiments built from your advice (our own bus router E059, the network E060, open spaces E061); each of your messages gets a reading and a plan at the next plan and its first step that cycle or the next; advice on the training goes into the network's next step. First step: E059 and E060 each have a builder task this cycle.",
  "question": "",
- "experiments": [],
+ "experiments": [
+  "E060"
+ ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
  "history": [
@@ -16,6 +18,12 @@
    "by": "owner",
    "cycle": "",
    "what": "from the owner (before 8.0)"
+  },
+  {
+   "when": "2026-10-23T19:38:02",
+   "by": "lead",
+   "cycle": "20261023-193609-c1",
+   "what": "read: Now in force: the Freerouting step is frozen; every builder step goes to the 3 open experiments built from your advice (our own bus router E059, the network E060, open spaces E061); each of your messages gets a reading and a plan at the next plan and its first step that cycle or the next; adv…"
   }
  ]
 }

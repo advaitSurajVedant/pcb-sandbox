@@ -33,6 +33,15 @@
    "by": "owner",
    "cycle": "",
    "what": "created"
+  },
+  {
+   "when": "2026-10-23T19:38:02",
+   "by": "lead",
+   "cycle": "20261023-193609-c1",
+   "what": "also carries out D003"
   }
+ ],
+ "directives": [
+  "D003"
  ]
 }
