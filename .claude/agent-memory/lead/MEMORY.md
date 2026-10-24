@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: hand-off dry shows wires_laid ~0 → job tests fallback only; spec copper fix now (job read = PART 1), relaunch gated; Bash refuses $(...)](plan_dry_lays_nothing_queue_copper_fix_before_job_read.md) — E074 10-24
 - [PLAN: learn slot trigger fires + planner's rough estimate is weak → learn that estimate from copper (tile-edge capacity), split by board](plan_learn_bet_on_weak_model_quantity_copper_labels.md) — E075 10-24
 - [PLAN: ceiling job on designer placements → 9 of 16 fail our P0 (overlaps), never routed; pre-rule the bar on P0-legal only](plan_ceiling_job_designer_placements_fail_p0.md) — E071 10-24
 - [PLAN: builder skips "same session, then task B" → reopen+block task A so B is the only ready one; launch gates = checks, not marker files](plan_builder_one_task_per_step_block_the_other.md) — E072/E071 10-24
