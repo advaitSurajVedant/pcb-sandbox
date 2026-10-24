@@ -1,0 +1,205 @@
+{
+ "id": "fr-keepout-v44",
+ "line": "fr-keepout",
+ "v": 44,
+ "parent": "fr-keepout-v40",
+ "experiment": "",
+ "summary": "v40 where the dangling clean-up undoes a deletion that adds an open",
+ "stages": [
+  {
+   "id": "read",
+   "label": "Read the board and its rules",
+   "kind": "input",
+   "does": "Export the board to Freerouting's DSN format; read the netless copper (keepouts) and the board minima."
+  },
+  {
+   "id": "rules",
+   "label": "Write the rules into the Freerouting input",
+   "kind": "plan",
+   "does": "Patch the DSN: netless copper as keepouts, widths/clearances/vias clamped to the board minima, clearances raised to mask margin on strict boards; power layers treated as signal.",
+   "params": {
+    "clamp_to_minima": true,
+    "netless_keepouts": true,
+    "permissive_keepouts_removed": true,
+    "mask_clearance": true,
+    "net_widths": true
+   }
+  },
+  {
+   "id": "freerouting",
+   "label": "Freerouting, first full pass",
+   "kind": "external",
+   "does": "One Freerouting run on the whole board with a job timeout; its wires narrower than the minimum are widened.",
+   "params": {
+    "threads": 1,
+    "job_timeout": "budget minus about 20 percent",
+    "fanout": "off"
+   }
+  },
+  {
+   "id": "import",
+   "label": "Bring the routed copper into KiCad",
+   "kind": "finish",
+   "does": "Import the session and refill the zones."
+  },
+  {
+   "id": "legalize",
+   "label": "Delete copper that breaks rules",
+   "kind": "check",
+   "does": "Run KiCad DRC and delete routed items it names (shorts, clearance, mask), then clear starved thermal pads.",
+   "params": {
+    "min_time_s": 20
+   },
+   "loop": {
+    "back_to": "legalize",
+    "over": "DRC rounds",
+    "until": "no item is named",
+    "max": 3
+   }
+  },
+  {
+   "id": "reroute",
+   "label": "Freerouting again on the cleaned board",
+   "kind": "external",
+   "does": "Keep surviving copper as protected wires and let Freerouting route what is open again, with keepouts at starved spots.",
+   "params": {
+    "max_rounds": 3,
+    "max_fr_s": 120,
+    "margin_s": 20,
+    "min_s": 60,
+    "net_width_second_pass": true
+   },
+   "loop": {
+    "back_to": "reroute",
+    "over": "rounds",
+    "until": "nothing open or time out",
+    "max": 3
+   },
+   "optional": true,
+   "when": "spots to fix, or 90 s or more left"
+  },
+  {
+   "id": "stub",
+   "label": "Stub starved pads",
+   "kind": "repair",
+   "does": "Give pads cut off from their zone a short stub wire.",
+   "params": {
+    "min_time_s": 15
+   },
+   "optional": true
+  },
+  {
+   "id": "stitch",
+   "label": "Join same-net zone fills with vias",
+   "kind": "repair",
+   "does": "Stitch separate fills of one net with through vias.",
+   "optional": true
+  },
+  {
+   "id": "fallback",
+   "label": "Our grid router closes the opens",
+   "kind": "route",
+   "does": "A* on a grid for each connection still open, in batches with a refill and DRC; the cleanup drops paths DRC names.",
+   "params": {
+    "grid_a_star": true,
+    "per_connection_s": 40,
+    "max_tries": 60,
+    "batch": 8,
+    "ends_before_budget_s": 25,
+    "grid_rules": true,
+    "grid_legal": true,
+    "net_widths": true
+   },
+   "loop": {
+    "back_to": "fallback",
+    "over": "batches of 8 connections",
+    "until": "no open or time out"
+   }
+  },
+  {
+   "id": "fr-ripup",
+   "label": "Rip up neighbours, re-route with Freerouting",
+   "kind": "repair",
+   "does": "Around a still-open connection rip up at most 3 other nets in a 1 mm box and let Freerouting re-route; keep it only if (shorts, opens, errors) improves.",
+   "params": {
+    "rip_box_mm": 1.0,
+    "max_nets": 3,
+    "try_s": 120,
+    "min_s": 30
+   },
+   "loop": {
+    "back_to": "fr-ripup",
+    "over": "open connections",
+    "until": "no gain or time out"
+   }
+  },
+  {
+   "id": "dangling",
+   "label": "Remove dangling wires",
+   "kind": "check",
+   "does": "Delete routed stubs the scorer's DRC calls dangling; a deletion that adds an open is undone.",
+   "params": {
+    "rounds_max": 15,
+    "keep_connected": true
+   },
+   "loop": {
+    "back_to": "dangling",
+    "over": "DRC rounds",
+    "until": "nothing dangling",
+    "max": 15
+   }
+  },
+  {
+   "id": "pour",
+   "label": "Power pour on a net, then check",
+   "kind": "repair",
+   "does": "After the full pipeline, try a copper pour on a power net in the time left; keep it only if the board stays no worse.",
+   "params": {
+    "reserve_s": 30,
+    "min_s": 20
+   },
+   "optional": true
+  },
+  {
+   "id": "retry",
+   "label": "Whole route again if it ends open",
+   "kind": "repair",
+   "does": "If opens or shorts remain and the time left is at least 1.5 x the first attempt + 20 s, route everything again into a temp folder; keep it only if strictly better.",
+   "params": {
+    "factor": 1.5,
+    "slack_s": 20
+   },
+   "loop": {
+    "back_to": "read",
+    "over": "whole routes",
+    "until": "clean or not enough time"
+   },
+   "optional": true,
+   "when": "board not clean after attempt 1"
+  }
+ ],
+ "commit": "fbb4e808",
+ "registered": "2026-10-23T19:43:05",
+ "mapped": "2026-10-23T19:43:05",
+ "by": "referee",
+ "cycle": "20261023-193609-c1",
+ "backfilled": true,
+ "diff": {
+  "added": [],
+  "removed": [],
+  "changed": {
+   "dangling": {
+    "does": [
+     "Delete routed stubs the scorer's DRC calls dangling.",
+     "Delete routed stubs the scorer's DRC calls dangling; a deletion that adds an open is undone."
+    ],
+    "params": {
+     "keep_connected": [
+      null,
+      true
+     ]
+    }
+   }
+  }
+ }
+}
