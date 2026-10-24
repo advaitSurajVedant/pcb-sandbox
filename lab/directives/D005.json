@@ -4,8 +4,8 @@
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Progress has stalled because we keep retrying the same kind of change; make a major change, follow the owner's advice more closely, and change the training when the owner says so.",
- "plan": "The major change now is a new routing method rather than more Freerouting or finisher tries: a whole-board traffic plan (E074) that settles where every bus and wire goes before any is laid, from your bus and bundle advice. First step this cycle: the planner and its table; it stops if it finds no room on most hard boards.",
+ "reading": "Progress has stalled on repeats of the same tries; the owner wants a major change of method and closer follow-through on their advice.",
+ "plan": "Two new bets carry it. Main: a whole-board traffic plan before any wire (E074): it found room for every missed connection on 10 of 17 hard boards, so next the router lays the bundles along the plan and the hard boards are routed in a job. Learning: a model taught by real routed copper how many wires fit through each spot of the board (E075), to replace the planner's rough geometric guess, which overfills 15 of 17 boards; first step this or next cycle.",
  "question": "",
  "experiments": [
   "E060",
@@ -18,7 +18,8 @@
   "E069",
   "E070",
   "E071",
-  "E074"
+  "E074",
+  "E075"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -82,6 +83,18 @@
    "by": "lead",
    "cycle": "20261024-112701-c1",
    "what": "read: The major change now is a new routing method rather than more Freerouting or finisher tries: a whole-board traffic plan (E074) that settles where every bus and wire goes before any is laid, from your bus and bundle advice. First step this cycle: the planner and its table; it stops if it finds…"
+  },
+  {
+   "when": "2026-10-24T11:40:48",
+   "by": "lead",
+   "cycle": "20261024-113757-c1",
+   "what": "experiment E075: Learned room per spot: learn from real routed copper how many wires pass through each coarse tile edge, and give the traffic planner that instead of its geomet…"
+  },
+  {
+   "when": "2026-10-24T11:41:26",
+   "by": "lead",
+   "cycle": "20261024-113757-c1",
+   "what": "read: Two new bets carry it. Main: a whole-board traffic plan before any wire (E074): it found room for every missed connection on 10 of 17 hard boards, so next the router lays the bundles along the plan and the hard boards are routed in a job. Learning: a model taught by real routed copper how man…"
   }
  ]
 }

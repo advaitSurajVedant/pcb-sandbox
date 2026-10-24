@@ -1,0 +1,25 @@
+# Older lead memory entries (moved 2026-10-24)
+- [PLAN: screen GAIN but a bar board lost in every recent screen → per-stage candidate.log compare; fix version replaces confirm](plan_repeat_lost_board_stage_compare_before_confirm.md) — Hort dangling 21 vs 0/9/9 10-22
+- [PLAN: tidy candidate → recompute builder table with the Referee's MEDIAN-per-band rule before any screen](plan_tidy_candidate_check_referee_median_rule.md) — via pass 10|0 = M 0; looser gate 15/25 still 0 → act on all, 10-22
+- [REVIEW: candidate registered on an unscored sibling's command (not the specced base) → screen follows sibling's word; else base copy PART 0](review_registered_on_unscored_sibling_command.md) — v41 10-22
+- [REVIEW: "closer to designer" overshoot on a number the owner asked to cut (vias) → one-sided, rule before Referee looks](review_closer_to_designer_one_sided_for_owner_reduce_numbers.md) — n9um 10-22; m4 "more of" one-sided too; per size band
+- [PLAN: owner yes on a new gain rule for a parked line → reopen active, fresh window, ADR, release with pre-fixed pick rule](plan_owner_yes_new_gain_rule_reopen_and_adr.md) — tidy (A) 10-22
+- [PLAN: a PART 1 lever clause names its probe form (whole-board vs shaped pour); a close covers that form only](plan_lever_clause_names_probe_form.md) — 3b49 10-22
+- [PLAN: v(N+1) ⊇ v(N)'s path → pre-create its screen to replace v(N)'s confirm on GAIN; dep-remove recipe; runtime guard](plan_superset_version_screen_replaces_parent_confirm.md) — 16b5; both words launch it → launch first
+- [PLAN: last queued step in flight → flippers' stored stage JSON; early finish + varying passes = whole-route retry task](plan_flipper_boards_early_finish_retry_lever.md) — v40 10-22
+- [PLAN: idle Referee + measure deferred "at cap" → spec step, launch only when no router screen waits; fix stale WHEN in desc](plan_idle_referee_reorder_deferred_measure_with_slot_priority.md) — l0hq 10-22
+- [REVIEW: park the last active line + a reopen already queued → Never idle = that reopen, no WAITING; update the [human] line](review_park_last_active_line_never_idle_to_queued_reopen.md) — tidy-small 10-22
+- [REVIEW: fast-loop loss on a board the switch skipped = spread → note on the spread-check bead, pre-rule (a)](review_inert_switch_board_loss_is_spread_evidence.md) — cjgt s6 10-22
+- [PLAN: reopen rerun from stored state beside a job → control <2 of 3 clean = VOID; pre-rule VOID too (both flip = spread)](plan_reopen_rerun_beside_job_needs_control_void_clause.md) — pcb-f1t0 10-22
+- [REVIEW: park on a 1-run 1-board loss, upstream equal → reopen step 1 = rerun later stages from stored state, both settings](review_park_on_one_board_loss_split_spread_from_stored_upstream.md) — v38 10-22; post-FR lever test too (sxa7 guard)
+- [PLAN: opt-in switch = no budget/route change where it acts on nothing; honor pre-ruled NO GAIN](plan_optin_switch_must_be_inert_where_it_acts_on_nothing.md) — v38 10-22
+- [PLAN: fast loop job or not = stored runtime_s per board (no-job loop: spec says FOREGROUND); own candidate id if pending](plan_fast_loop_job_by_stored_runtime_and_new_candidate_id.md) — tidy-small-v1; axzf+7ji9+7z9a bg runs died: exact gpu-run call FIRST in the BEAD
+- [REVIEW: measure-then-lever task → check PART 2's "live" number has a gap ON its test boards; re-point by note](review_repoint_live_metric_to_measured_gap.md) — tidy-small m4/m5 10-22
+- [PLAN: human asks tidier routing on a full-clean band → NEW line, data step + renders, RFC "may numbers decide" (default guide)](plan_human_tidiness_on_saturated_band_new_line_and_decide_rfc.md) — tidy-small 10-21
+- [PLAN: confirm's run 2 ended, or a stop-after-r1 screen still running → peek clean set (runs/lead/*.py); fires → note stop](plan_peek_mid_confirm_run_before_last_launch.md) — v37 r2, bc-v3 r1
+- [REVIEW: window 6/6 spent, earlier versions unscored → GATE DUE, pre-rule outcomes, builder to Never idle](review_window_spent_gate_waits_on_scores_never_idle.md) — v37/v38 10-21
+- [PLAN: owner yes on a scorer rule mid-release → fold into staged release, launch step alone, lever on stored routes first](plan_owner_yes_scorer_rule_fold_and_stored_route_lever.md) — pours 10-21
+- [REVIEW: screen GAIN → undefer confirm + pre-rule the carrying board (spread boards carry nothing) + plateau landing](review_screen_gain_preRule_carrying_board.md) — v37 10-21
+- [PLAN: measuring slot free while a screen job runs → defer screen, run shown-only release w/ tiers-unchanged + bump-after-confirm](plan_release_beside_pending_confirm_guard.md) — nc4l s3 10-21
+- [REVIEW: exploring line's last 2 protected steps, no gain → ceiling test with designer labels, pre-ruled park](review_exploring_line_end_spend_on_ceiling_test.md) — ldt0 s8 10-21; 2nd check NO → new RFC, defer measure
+- [PLAN: e9-clean boards lost under a 2-change release + deterministic early finish → 2x2 inputs x budgets first](plan_release_two_changes_lost_clean_2x2.md) — pcb-qehh 10-21

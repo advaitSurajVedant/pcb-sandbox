@@ -292,4 +292,5 @@ def plan(m, budget_s=60.0, max_rounds=1000):
         over = P.overfull()
     return dict(grid=dict(W=g["W"], H=g["H"], T=round(g["T"], 3)), chunks=chunks, conn_chunk=cc, paths=paths,
                 overfull=sorted(over), rounds=rounds, seconds=round(time.monotonic() - t0, 1),
-                unrouted=sum(1 for p in paths if p is None), grid_obj=g)
+                unrouted=sum(1 for p in paths if p is None), grid_obj=g,
+                hist=dict(E=P.hE, S=P.hS, V=P.hV))

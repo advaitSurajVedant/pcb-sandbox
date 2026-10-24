@@ -75,6 +75,7 @@ def main(argv):
     core_only = "--core-only" in argv
     ribbons.WIDE = "--wide" in argv
     corridor.OPEN_SPACE_COST = "--open-space-cost" in argv
+    core.TRAFFIC_PLAN = "--traffic-plan" in argv
     src, dst = Path(a[0]), Path(a[1])
     budget = float(a[2]) if len(a) > 2 else 300.0
     seed = a[3] if len(a) > 3 else "0"
