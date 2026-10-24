@@ -1,0 +1,23 @@
+{
+ "id": "E028",
+ "title": "from the same state 0, a rip set of an open connection's own net plus ONE corridor net (no zone nets) closes connections that the route mov…",
+ "directive": "",
+ "line": "js",
+ "lever": "place",
+ "hypothesis": "from the same state 0, a rip set of an open connection's own net plus ONE corridor net (no zone nets) closes connections that the route move alone does not",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "js-v3"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-11T16:57:36",
+ "ended": "2026-10-11T16:57:36",
+ "by": "import",
+ "imported": true
+}

@@ -1,0 +1,23 @@
+{
+ "id": "E027",
+ "title": "grid packing routes differently from placement-v4's stored placements on the 31 pool boards by more than two routes of placement-v4 differ…",
+ "directive": "",
+ "line": "pool",
+ "lever": "place",
+ "hypothesis": "grid packing routes differently from placement-v4's stored placements on the 31 pool boards by more than two routes of placement-v4 differ from each other (grid_moved >= 8 and >= aa_moved + 6)",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "pool-v2"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-11T08:28:24",
+ "ended": "2026-10-11T08:28:24",
+ "by": "import",
+ "imported": true
+}

@@ -1,0 +1,23 @@
+{
+ "id": "E007",
+ "title": "stickhub's 10 solder_mask_bridge errors are routed tracks crossing foreign mask apertures of footprint logo/polygon graphics (LOGO3/LOGO4 o…",
+ "directive": "",
+ "line": "vgt",
+ "lever": "place",
+ "hypothesis": "stickhub's 10 solder_mask_bridge errors are routed tracks crossing foreign mask apertures of footprint logo/polygon graphics (LOGO3/LOGO4 on B.Mask, 2 polygons on F.Mask; DRC table: 4 tracks +5V, +3.3V, /U3D+, +1V8). Deleting just those tracks in legalize and passing a keepout around each aperture…",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "vgt-v10"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-08T05:40:12",
+ "ended": "2026-10-08T05:40:12",
+ "by": "import",
+ "imported": true
+}

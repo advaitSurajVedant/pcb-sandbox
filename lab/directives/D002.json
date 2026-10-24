@@ -1,0 +1,35 @@
+{
+ "id": "D002",
+ "text": "Look at how humans think about routing: they route in parallel buses and minimize small gaps, which reduces repair cost, and it's easier to move sections as chunks, or wires as a group around something, than to adjust 5 wires at the same time.",
+ "when": "2026-10-21T09:52:00",
+ "source": "before 8.0",
+ "status": "planned",
+ "reading": "Route the way people do: run related wires as parallel buses with no small gaps between them, and move a whole section or bus as one piece around an obstacle instead of nudging five wires one by one. That makes later repairs cheaper.",
+ "plan": "This is the main bet, E059: our own router lays each bus as a ribbon at the minimum spacing and moves whole buses, with Freerouting only for the single wires left. First step this cycle: fix the hand-off that lost boards last time (Freerouting left connections open around our fixed wires) on the small and medium boards.",
+ "question": "",
+ "experiments": [
+  "E059"
+ ],
+ "result": "",
+ "owner_note": "",
+ "history": [
+  {
+   "when": "2026-10-23T19:35:54",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (before 8.0)"
+  },
+  {
+   "when": "2026-10-23T19:35:55",
+   "by": "owner",
+   "cycle": "",
+   "what": "experiment E059: Bundle core M1: our own router for the bundles of the small and medium boards"
+  },
+  {
+   "when": "2026-10-23T19:38:02",
+   "by": "lead",
+   "cycle": "20261023-193609-c1",
+   "what": "read: This is the main bet, E059: our own router lays each bus as a ribbon at the minimum spacing and moves whole buses, with Freerouting only for the single wires left. First step this cycle: fix the hand-off that lost boards last time (Freerouting left connections open around our fixed wires) on…"
+  }
+ ]
+}

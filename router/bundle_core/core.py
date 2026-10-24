@@ -88,6 +88,26 @@ def odd_via_nets(path):
     return out
 
 
+WHOLE_ONLY = True  # E059: a bundle with any member left open goes to Freerouting whole
+
+
+def whole_bundles(rb, lanes, st):
+    """Keep the core copper of a ribbon only if every member connection was made; drop the rest (lanes, vias)."""
+    made = {ln["conn"] for ln in lanes}
+    bad = set()
+    for g in rb:
+        if any(c not in made for c in g["conns"]):
+            bad |= set(g["conns"])
+    vias, owner = st.get("vias", []), st.get("via_owner", [])
+    st["vias"] = [v for v, o in zip(vias, owner) if o not in bad]
+    st["via_owner"] = [o for o in owner if o not in bad]
+    out = [ln for ln in lanes if ln["conn"] not in bad]
+    st["whole_dropped_conns"] = len(bad & made)
+    st["core_total"] = len({ln["conn"] for ln in out})
+    st["ribbons_whole"] = sum(1 for g in rb if not any(c in bad for c in g["conns"]))
+    return out
+
+
 def plan(path, required=None, core_s=None):
     t0 = time.monotonic()
     d = plan_input.load(path, required)
@@ -108,6 +128,8 @@ def plan(path, required=None, core_s=None):
     r = corridor.search(rb, grid, d["conns"], pitch)
     lanes, st = draw.draw(d, rb, grid, r["placed"], d["conns"], exits=nd)
     st["via_dims"] = d["via"]
+    if WHOLE_ONLY:
+        lanes = whole_bundles(rb, lanes, st)
     st.update(corridors_placed=len(r["placed"]), corridors_left=len(r["left"]), conns=len(d["conns"]),
               skipped_conns=skipped, nondefault_conns=len(nd), core_conns=len({ln["conn"] for ln in lanes}),
               runtime_s=int(round(time.monotonic() - t0)))

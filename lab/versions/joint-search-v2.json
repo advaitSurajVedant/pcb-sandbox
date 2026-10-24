@@ -1,0 +1,35 @@
+{
+ "id": "joint-search-v2",
+ "line": "joint-search",
+ "v": 2,
+ "parent": "joint-search-v1",
+ "experiment": "E024",
+ "summary": "The pair search at placement-v4's setting + icm4 (spread0/spread3 only if neither is complete), run through all 34 place-v1 boards 4 at a time, returns a P0-legal placement without track or via on 34 of 34 inside 290 s, never a value worse than state 0, and a placement the scorer routes with T0 tru…",
+ "stages": [],
+ "commit": "HEAD 7aa00cf plus router/search/place_se",
+ "registered": "2026-10-10T18:46:37",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "command": "scripts/place_search_table.py --jobs 3 --no-e2e --only <3 ids> (x3), then --onl…",
+  "seed": 0,
+  "cpus": "none (no CPU group)",
+  "jobs": 3,
+  "uptime_load1": "0.92 at 18:29, 1.8 before call 1, 2.0 before call 2, 2.8 before call 3, 2.8/4.3…",
+  "candidate": "joint-search@v2 (router/candidates/joint-search.json), budget_s 300, 4 boards p…",
+  "confirm": "returned placement of CLOSED boards routed with the pin, eval.e2e budget 300",
+  "pair": 1,
+  "start": "2026-10-11 00:38 PDT, 32 CPUs, load 0.5",
+  "script": "scripts/measure_escape_width.py --suite both --reading L|P; scripts/width_reach…",
+  "input_A": "runs/eval/joint-search-v2-place-v2-e7-r1/place-v2",
+  "input_B": "runs/eval/fr-keepout@v23-e7/dev-v2"
+ },
+ "runs": [
+  "2026-10-10-builder-bq5-01",
+  "2026-10-11-builder-2qnw-01",
+  "2026-10-11-builder-bq5-02",
+  "2026-10-11-builder-bq5-03",
+  "2026-10-13-builder-7a12-01"
+ ],
+ "verdict_before_v8": "gain"
+}

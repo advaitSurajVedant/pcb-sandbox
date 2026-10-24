@@ -1,0 +1,21 @@
+{
+ "id": "w016-v48",
+ "line": "w016",
+ "v": 48,
+ "parent": "",
+ "experiment": "E058",
+ "summary": "Running the detour pour only as a retry after v40's route ends with opens makes pwm-2420-lus clean and leaves v40-clean boards unchanged",
+ "stages": [],
+ "commit": "working tree (router/fr_keepout/__main__",
+ "registered": "2026-10-23T12:58:31",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "switch": "--detour-retry",
+  "base": "v40 argv",
+  "budget_s": 600
+ },
+ "runs": [
+  "2026-10-23-builder-w016-v48"
+ ]
+}

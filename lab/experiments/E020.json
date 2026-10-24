@@ -1,0 +1,23 @@
+{
+ "id": "E020",
+ "title": "writing the designers' narrowest widths into the rule file (option 4C) does not lower legal completion of the pinned router on place-v2 (ra…",
+ "directive": "",
+ "line": "placement",
+ "lever": "place",
+ "hypothesis": "writing the designers' narrowest widths into the rule file (option 4C) does not lower legal completion of the pinned router on place-v2 (raise boards R) and helps where widths only go down (L)",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "placement-v4"
+ ],
+ "verdict": "gain",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-10T03:03:04",
+ "ended": "2026-10-10T03:03:04",
+ "by": "import",
+ "imported": true
+}

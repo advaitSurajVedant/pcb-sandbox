@@ -1,0 +1,26 @@
+{
+ "id": "js-v3",
+ "line": "js",
+ "v": 3,
+ "parent": "",
+ "experiment": "E028",
+ "summary": "from the same state 0, a rip set of an open connection's own net plus ONE corridor net (no zone nets) closes connections that the route move alone does not",
+ "stages": [],
+ "commit": "bbb3a6e + uncommitted working tree (rout",
+ "registered": "2026-10-11T16:57:36",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "joint-search",
+  "version": 1,
+  "rip_k": "[1, 3]",
+  "budget_s": 300,
+  "place_moves": false,
+  "rip_rule": "[\"none\", \"one\"]",
+  "state0": "runs/builder/js-v3/state0/<board>"
+ },
+ "runs": [
+  "2026-10-11-builder-pcb-xbj1-01",
+  "2026-10-11-builder-pcb-xbj1-02"
+ ]
+}

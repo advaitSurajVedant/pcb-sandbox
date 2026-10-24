@@ -1,0 +1,21 @@
+{
+ "id": "wip-v16",
+ "line": "wip",
+ "v": 16,
+ "parent": "",
+ "experiment": "E013",
+ "summary": "video is Freerouting-throughput bound (one single-threaded pass of 205 s, cut by job_timeout, 583 unrouted left); running fr-keepout's Freerouting with -mt 4 instead of 1 (32 cores free) completes more connections inside the same 203 s job_timeout, so video unconnected falls to <=520 with wall time…",
+ "stages": [],
+ "commit": "3b77536",
+ "registered": "2026-10-08T11:56:20",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "candidate": "router/candidates/fr-keepout.json",
+  "spec_version": 15,
+  "planned_change": "threads 1 -> 4 in router/fr_keepout (not eval/baselines THREADS)"
+ },
+ "runs": [
+  "2026-10-08-builder-0s5-01"
+ ]
+}

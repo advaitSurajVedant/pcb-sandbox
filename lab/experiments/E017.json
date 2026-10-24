@@ -1,0 +1,23 @@
+{
+ "id": "E017",
+ "title": "if hole pads block both sides' occupancy grids (and boxes are courtyard united with pads grown by half the clearance), the placer's output…",
+ "directive": "",
+ "line": "placement",
+ "lever": "place",
+ "hypothesis": "if hole pads block both sides' occupancy grids (and boxes are courtyard united with pads grown by half the clearance), the placer's output has 0 pad conflicts (KiCad DRC shorting/clearance/hole_clearance between pads of two footprints, one free) and P0 35 of 35, so the 6 boards with v1 T1>0 route w…",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "placement-v2"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-09T20:38:56",
+ "ended": "2026-10-09T20:38:56",
+ "by": "import",
+ "imported": true
+}

@@ -1,0 +1,20 @@
+{
+ "id": "vmu9-v46",
+ "line": "vmu9",
+ "v": 46,
+ "parent": "",
+ "experiment": "E055",
+ "summary": "Trim plus post-retries 2 on top of the v44 guard keeps Horticulture clean in 3 of 3 fresh 600 s runs without harming wavegen or 74Logic",
+ "stages": [],
+ "commit": "working tree (router/fr_keepout/__main__",
+ "registered": "2026-10-23T00:13:28",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "budget_s": 600,
+  "switch": "--dangling-trim-overhang --post-retries 2 on top of the v44 command"
+ },
+ "runs": [
+  "2026-10-23-builder-vmu9-v46"
+ ]
+}

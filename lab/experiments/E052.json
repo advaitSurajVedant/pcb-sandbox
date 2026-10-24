@@ -1,0 +1,23 @@
+{
+ "id": "E052",
+ "title": "With vias counted one-sided, the via second pass (cost 1000) is closer to the designers than v37 on at least 2 tidiness numbers and further…",
+ "directive": "",
+ "line": "tidy-small",
+ "lever": "fr-wrapper",
+ "hypothesis": "With vias counted one-sided, the via second pass (cost 1000) is closer to the designers than v37 on at least 2 tidiness numbers and further on none, losing no small board clean; Freerouting's direction/bend prices in the same pass cut bends by 20% or more on cobwebb and mini-whip",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "tidy-small-v1"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-22T08:32:46",
+ "ended": "2026-10-22T08:32:46",
+ "by": "import",
+ "imported": true
+}

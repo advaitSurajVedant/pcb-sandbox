@@ -1,0 +1,49 @@
+{
+ "id": "E060",
+ "title": "Difficulty net: predict which connections stay open, from the stored runs",
+ "directive": "D004",
+ "line": "difficulty-net",
+ "lever": "learn",
+ "hypothesis": "The stored scored runs (which connections stayed open on which boards, in the KiCad check reports kept under runs/) hold enough signal for a small network to predict where routing fails; that tells the core which bundles to route first and which boards to work on.",
+ "change": "router/learn/difficulty/: per-connection and per-board features (pads, pitch, the rule set, length, crossings with other connections, local density) from the dev-v2 and place-v2 boards, labels from the scored runs' check reports; a small network trained on the GPU with tools/gpu-run; boards split into training and held-out by board, never the hidden test's.",
+ "check": "On held-out boards: it ranks the connections that stay open above the others (AUC 0.75 or more), and its board ranking by open connections agrees with the real one (Spearman 0.6 or more).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "pcb 8.0 starts this bet (program.md, Direction)",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-23T19:35:55",
+ "by": "owner",
+ "cycle": "",
+ "similar": [
+  {
+   "id": "E028",
+   "score": 0.24
+  }
+ ],
+ "tasks": [
+  "pcb-eutx"
+ ],
+ "history": [
+  {
+   "when": "2026-10-23T19:35:55",
+   "by": "owner",
+   "cycle": "",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-23T19:38:02",
+   "by": "lead",
+   "cycle": "20261023-193609-c1",
+   "what": "also carries out D005"
+  }
+ ],
+ "directives": [
+  "D005"
+ ]
+}

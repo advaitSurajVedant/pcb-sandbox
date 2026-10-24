@@ -1,0 +1,23 @@
+{
+ "id": "E016",
+ "title": "the v1 grid placer's output passes the Referee's own P0 check (eval.placement) on all 35 place-v1 boards and routes end to end through fr-k…",
+ "directive": "",
+ "line": "placement",
+ "lever": "place",
+ "hypothesis": "the v1 grid placer's output passes the Referee's own P0 check (eval.placement) on all 35 place-v1 boards and routes end to end through fr-keepout v19 with T0 true",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "placement-v1"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-09T18:47:37",
+ "ended": "2026-10-09T18:47:37",
+ "by": "import",
+ "imported": true
+}

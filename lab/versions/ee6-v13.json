@@ -1,0 +1,21 @@
+{
+ "id": "ee6-v13",
+ "line": "ee6",
+ "v": 13,
+ "parent": "",
+ "experiment": "E009",
+ "summary": "rejecting reroute rounds that leave starved_thermal makes the gate's unconnected count match the referee's, so carte_test stays at 15 with T3 0",
+ "stages": [],
+ "commit": "",
+ "registered": "2026-10-08T07:55:48",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "fr-keepout",
+  "version": 13,
+  "STRIPPED_TYPES": "[\"starved_thermal\"]"
+ },
+ "runs": [
+  "2026-10-08-builder-ee6-v13-01"
+ ]
+}

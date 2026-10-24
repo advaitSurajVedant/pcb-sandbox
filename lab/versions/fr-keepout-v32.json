@@ -1,0 +1,21 @@
+{
+ "id": "fr-keepout-v32",
+ "line": "fr-keepout",
+ "v": 32,
+ "parent": "fr-keepout-v21",
+ "experiment": "E040",
+ "summary": "fr-keepout --reroute-early (reroute stage ends by 165 s when over 8 open) gives the grid fallback 100 s+ and makes at least 2 of 6 mid-band targets clean on 2 of 2 routes, or cuts the 6 targets' open by 25%, with the 3 must-not-break boards clean",
+ "stages": [],
+ "commit": "uncommitted (driver commits the step); b",
+ "registered": "2026-10-15T23:54:30",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "commands": "[\"uv run python scripts/fastloop_fr32.py on1|on2|on3 --plus --reroute-early BOA…",
+  "base": "v25 command (registered v31 command minus --mask-clearance --grid-rules)",
+  "pinning": "CPUs 0-7,16-23"
+ },
+ "runs": [
+  "2026-10-16-builder-pcb-vfti-01"
+ ]
+}

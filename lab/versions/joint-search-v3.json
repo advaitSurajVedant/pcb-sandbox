@@ -1,0 +1,20 @@
+{
+ "id": "joint-search-v3",
+ "line": "joint-search",
+ "v": 3,
+ "parent": "joint-search-v2",
+ "experiment": "E031",
+ "summary": "joint-search with --copper-contact on every state's placer command returns a placement for NavigationThing_NavigationThing with T1 0, and no routed changed board gets P0, T0 or T1 worse than joint-search-v2's stored rows",
+ "stages": [],
+ "commit": "uncommitted (driver commits the step); b",
+ "registered": "2026-10-13T09:04:29",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "commands": "[\"python3 scripts/js3_t1.py runs/builder/joint-search-v3-reg\", \"python3 scripts…",
+  "pinning": "os.sched_setaffinity CPUs 8-15,24-31, 4 placer runs at a time, T2 one board at…"
+ },
+ "runs": [
+  "2026-10-13-builder-pcb-omt0-01"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "E022",
+ "title": "The T3 items of the place-v1 reference run (v21, e6) are mostly in the input before routing (footprint-level DRC types), not from routed co…",
+ "directive": "",
+ "line": "reference",
+ "lever": "place",
+ "hypothesis": "The T3 items of the place-v1 reference run (v21, e6) are mostly in the input before routing (footprint-level DRC types), not from routed copper; the manifest filter input_errors==0 counts only copper types",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "reference-v21"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-10T12:37:43",
+ "ended": "2026-10-10T12:37:43",
+ "by": "import",
+ "imported": true
+}

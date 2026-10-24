@@ -1,0 +1,22 @@
+{
+ "id": "tidy-small-v1",
+ "line": "tidy-small",
+ "v": 1,
+ "parent": "",
+ "experiment": "E052",
+ "summary": "With vias counted one-sided, the via second pass (cost 1000) is closer to the designers than v37 on at least 2 tidiness numbers and further on none, losing no small board clean; Freerouting's direction/bend prices in the same pass cut bends by 20% or more on cobwebb and mini-whip",
+ "stages": [],
+ "commit": "working tree on 62b3178e (router/fr_keep",
+ "registered": "2026-10-22T08:32:46",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "part_a": "stored routes, no routing",
+  "part_b_budget_s": 400,
+  "switch": "--via-price-second 1000 (registered as fr-keepout@v41), --dir-prices-second und…",
+  "cpus": "0-7,16-23"
+ },
+ "runs": [
+  "2026-10-22-builder-48oi-tidy-small-v1"
+ ]
+}

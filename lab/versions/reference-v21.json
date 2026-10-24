@@ -1,0 +1,21 @@
+{
+ "id": "reference-v21",
+ "line": "reference",
+ "v": 21,
+ "parent": "",
+ "experiment": "E022",
+ "summary": "The T3 items of the place-v1 reference run (v21, e6) are mostly in the input before routing (footprint-level DRC types), not from routed copper; the manifest filter input_errors==0 counts only copper types",
+ "stages": [],
+ "commit": "HEAD + uncommitted scripts/place_t3_spli",
+ "registered": "2026-10-10T12:37:43",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "inputs": "runs/eval/place-v1-reference-v21-e6/place-v1 (rows.jsonl, p0_drc.json, routed_d…",
+  "routing": "none",
+  "kicad_drc_runs": 0
+ },
+ "runs": [
+  "2026-10-10-builder-pcb-9d1-01"
+ ]
+}

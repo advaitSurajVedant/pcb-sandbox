@@ -1,0 +1,21 @@
+{
+ "id": "u9ks-v44",
+ "line": "u9ks",
+ "v": 44,
+ "parent": "",
+ "experiment": "E054",
+ "summary": "The dangling-wire guard (--dangling-keep-connected) on fresh full 600 s runs keeps Horticulture clean where the unguarded clean-up can delete the wire to U501.10",
+ "stages": [],
+ "commit": "working tree (scripts/v44_fast.py, v44_l",
+ "registered": "2026-10-22T19:57:42",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "budget_s": 600,
+  "switch": "--dangling-keep-connected on top of v40 command",
+  "arms": "OFF, ON; h1 h2 Horticulture, w1 wavegen"
+ },
+ "runs": [
+  "2026-10-22-builder-u9ks-v44-guard"
+ ]
+}

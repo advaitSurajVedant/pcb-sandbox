@@ -1,0 +1,23 @@
+{
+ "id": "E053",
+ "title": "A straightening post-pass (merge collinear segments, replace jogs/zigzags by 0/45/90 deg paths, geometric clearance and edge checks, board…",
+ "directive": "",
+ "line": "mi9j-tidy-small",
+ "lever": "scorer",
+ "hypothesis": "A straightening post-pass (merge collinear segments, replace jogs/zigzags by 0/45/90 deg paths, geometric clearance and edge checks, board kept only if DRC no worse) acting on every small board moves the median small board closer to the designers on at least 2 of m5, m3, m6 (M > 0) and further on n…",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "mi9j-tidy-small-v2"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-22T10:58:39",
+ "ended": "2026-10-22T10:58:39",
+ "by": "import",
+ "imported": true
+}

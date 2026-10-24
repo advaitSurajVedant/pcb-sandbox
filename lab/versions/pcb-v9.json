@@ -1,0 +1,23 @@
+{
+ "id": "pcb-v9",
+ "line": "pcb",
+ "v": 9,
+ "parent": "",
+ "experiment": "E023",
+ "summary": "measure only: on the 225 pad-box pairs of the 21 human placements, the pads themselves rarely touch, so P0 on pad shapes would pass most of the 21",
+ "stages": [],
+ "commit": "HEAD 9ee55f8 plus scripts/p0_pad_shapes.",
+ "registered": "2026-10-10T15:44:35",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "script": "scripts/p0_pad_shapes.py",
+  "tolerance_mm2": 0.001,
+  "cpus": "8-15,24-31",
+  "pad_shape": "pcbnew Pad.GetEffectivePolygon(copper layer); NPTH: TransformHoleToPolygon",
+  "distance": "SHAPE_POLY_SET.SquaredDistance(point) of each vertex to the other polygon, both…"
+ },
+ "runs": [
+  "2026-10-10-builder-pcb-v9x-01"
+ ]
+}

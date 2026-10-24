@@ -98,6 +98,7 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
         finally:
             L.Checker = old_ck
     st["vias"] = vias
+    st["via_owner"] = via_owner
     st["core_total"] = len({ln["conn"] for ln in lanes})
     return lanes, st
 

@@ -1,20 +1,90 @@
 {
   "roles": {
-    "lead": ["STATUS.md", "comms/plans/", "comms/reviews/", "docs/decisions/", "playbooks/"],
-    "referee": ["eval/", "scoreboard/"],
-    "builder": ["router/", "data/", "registry/", "tests/", "scripts/"],
-    "supervisor": ["comms/ops/"]
+    "lead": [
+      "STATUS.md",
+      "comms/plans/",
+      "comms/reviews/",
+      "docs/decisions/",
+      "playbooks/"
+    ],
+    "referee": [
+      "eval/",
+      "scoreboard/"
+    ],
+    "builder": [
+      "router/",
+      "data/",
+      "registry/",
+      "tests/",
+      "scripts/"
+    ],
+    "supervisor": [
+      "comms/ops/"
+    ]
   },
-  "shared": ["comms/rfc/", "comms/handoffs/", "playbooks/_inbox/", "playbooks/active/", "playbooks/stats.json",
-             "runs/", "journal/{role}/", "kb/{role}/", ".claude/agent-memory/{role}/"],
-  "protected": ["CLAUDE.md", "program.md", "START_HERE.md", ".gitignore", ".graphifyignore", "Makefile", "pyproject.toml",
-                ".claude/settings.json", ".claude/hooks/", ".claude/agents/", ".claude/skills/", ".claude/rules/",
-                "tools/", "ops/", "eval/VERSION", "logbook/"],
+  "shared": [
+    "comms/rfc/",
+    "comms/handoffs/",
+    "playbooks/_inbox/",
+    "playbooks/active/",
+    "playbooks/stats.json",
+    "runs/",
+    "journal/{role}/",
+    "kb/{role}/",
+    ".claude/agent-memory/{role}/",
+    "lab/"
+  ],
+  "protected": [
+    "CLAUDE.md",
+    "program.md",
+    "START_HERE.md",
+    ".gitignore",
+    ".graphifyignore",
+    "Makefile",
+    "pyproject.toml",
+    ".claude/settings.json",
+    ".claude/hooks/",
+    ".claude/agents/",
+    ".claude/skills/",
+    ".claude/rules/",
+    "tools/",
+    "ops/",
+    "eval/VERSION",
+    "logbook/"
+  ],
   "read_guard": {
-    "max_lines": 800, "max_bytes": 60000, "peek_lines": 200,
-    "deny_prefixes": ["/srv/pcb-test", "~/pcb-data/holdout", "~/.local/state/pcb/holdout"],
-    "never_read_ext": [".kicad_pcb", ".kicad_sch", ".kicad_pro", ".kicad_prl", ".dsn", ".ses", ".pt", ".ckpt", ".npz", ".npy", ".pkl", ".zip", ".gz", ".tar"],
-    "exempt_ext": [".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf"],
+    "max_lines": 800,
+    "max_bytes": 60000,
+    "peek_lines": 200,
+    "deny_prefixes": [
+      "/srv/pcb-test",
+      "~/pcb-data/holdout",
+      "~/.local/state/pcb/holdout"
+    ],
+    "never_read_ext": [
+      ".kicad_pcb",
+      ".kicad_sch",
+      ".kicad_pro",
+      ".kicad_prl",
+      ".dsn",
+      ".ses",
+      ".pt",
+      ".ckpt",
+      ".npz",
+      ".npy",
+      ".pkl",
+      ".zip",
+      ".gz",
+      ".tar"
+    ],
+    "exempt_ext": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".gif",
+      ".webp",
+      ".pdf"
+    ],
     "hints": {
       ".kicad_pcb": "python3 tools/board_summary.py <file> (add --json for details)",
       ".kicad_sch": "parse it with code; the router never needs the schematic",
@@ -25,5 +95,17 @@
       ".json": "jq 'keys' <file>, then jq the part you need"
     }
   },
-  "quiet_prefixes": ["pytest", "python -m pytest", "python3 -m pytest", "uv run pytest", "uv run python -m pytest", "uv sync", "uv pip install", "pip install", "java -jar", "tools/freerouting", "make"]
+  "quiet_prefixes": [
+    "pytest",
+    "python -m pytest",
+    "python3 -m pytest",
+    "uv run pytest",
+    "uv run python -m pytest",
+    "uv sync",
+    "uv pip install",
+    "pip install",
+    "java -jar",
+    "tools/freerouting",
+    "make"
+  ]
 }

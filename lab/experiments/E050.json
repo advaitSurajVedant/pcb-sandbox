@@ -1,0 +1,23 @@
+{
+ "id": "E050",
+ "title": "Running v37's whole pipeline with the full budget and the power pour only in the time left keeps the mppt-2420-hc gain and leaves boards wh…",
+ "directive": "",
+ "line": "axzf",
+ "lever": "infra",
+ "hypothesis": "Running v37's whole pipeline with the full budget and the power pour only in the time left keeps the mppt-2420-hc gain and leaves boards where the pour keeps nothing as v37 leaves them",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "axzf-v39"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-22T05:08:19",
+ "ended": "2026-10-22T05:08:19",
+ "by": "import",
+ "imported": true
+}

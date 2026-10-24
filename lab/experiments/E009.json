@@ -1,0 +1,23 @@
+{
+ "id": "E009",
+ "title": "rejecting reroute rounds that leave starved_thermal makes the gate's unconnected count match the referee's, so carte_test stays at 15 with…",
+ "directive": "",
+ "line": "ee6",
+ "lever": "fr-wrapper",
+ "hypothesis": "rejecting reroute rounds that leave starved_thermal makes the gate's unconnected count match the referee's, so carte_test stays at 15 with T3 0",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "ee6-v13"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-08T07:55:48",
+ "ended": "2026-10-08T07:55:48",
+ "by": "import",
+ "imported": true
+}

@@ -1,0 +1,66 @@
+{
+ "id": "fr-keepout-v3",
+ "line": "fr-keepout",
+ "v": 3,
+ "parent": "",
+ "experiment": "E001",
+ "summary": "clamping DSN widths/clearances/via circles to board minima, and widening SES wires narrower than min_track_width, removes track_width errors and raises T2",
+ "stages": [
+  {
+   "id": "read",
+   "label": "Read the board and its rules",
+   "kind": "input",
+   "does": "Export the board to Freerouting's DSN format; read the netless copper (keepouts) and the board minima."
+  },
+  {
+   "id": "rules",
+   "label": "Write the rules into the Freerouting input",
+   "kind": "plan",
+   "does": "Patch the DSN: netless copper as keepouts, widths/clearances/vias clamped to the board minima; power layers treated as signal.",
+   "params": {
+    "clamp_to_minima": true,
+    "netless_keepouts": true
+   }
+  },
+  {
+   "id": "freerouting",
+   "label": "Freerouting, first full pass",
+   "kind": "external",
+   "does": "One Freerouting run on the whole board with a job timeout; its wires narrower than the minimum are widened.",
+   "params": {
+    "threads": 1,
+    "job_timeout": "budget minus about 20 percent"
+   }
+  },
+  {
+   "id": "import",
+   "label": "Bring the routed copper into KiCad",
+   "kind": "finish",
+   "does": "Import the session and refill the zones."
+  },
+  {
+   "id": "legalize",
+   "label": "Delete copper that breaks rules",
+   "kind": "check",
+   "does": "Run KiCad DRC and delete routed items it names (shorts, clearance, mask), then clear starved thermal pads.",
+   "params": {
+    "min_time_s": 20
+   }
+  }
+ ],
+ "commit": "b66262d2",
+ "registered": "2026-10-07T22:46:26",
+ "by": "referee",
+ "imported": true,
+ "config": {
+  "router": "fr-keepout v3",
+  "evaluator": "HEAD eval, --skip-gate, informational"
+ },
+ "runs": [
+  "2026-10-07-builder-fr-keepout-v3-01"
+ ],
+ "mapped": "2026-10-23T19:43:00",
+ "cycle": "20261023-193609-c1",
+ "backfilled": true,
+ "diff": null
+}

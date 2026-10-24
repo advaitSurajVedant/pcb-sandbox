@@ -1,0 +1,22 @@
+{
+ "id": "builder-v31",
+ "line": "builder",
+ "v": 31,
+ "parent": "builder-v30",
+ "experiment": "E038",
+ "summary": "v25 lacks v23's --mask-clearance and --grid-rules; adding them stops legalize from deleting 80-581 pieces on mask-clearance boards, making NRC2016, srambo_1, mearm-base, 4_digit clean without losing v25's clean boards",
+ "stages": [],
+ "commit": "4599061a",
+ "registered": "2026-10-15T22:07:47",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "candidate": "fr-keepout@v31",
+  "command": "router/candidates/fr-keepout.json",
+  "switches_added": "[\"--mask-clearance\", \"--grid-rules\"]",
+  "switches_removed_vs_v30": "[\"--fr-ripup\", \"--grid-legal\"]"
+ },
+ "runs": [
+  "2026-10-16-builder-v31"
+ ]
+}

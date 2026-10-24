@@ -1,0 +1,21 @@
+{
+ "id": "builder-v30",
+ "line": "builder",
+ "v": 30,
+ "parent": "builder-v29",
+ "experiment": "E037",
+ "summary": "the grid fallback's paths are dropped by cleanup because of 3 model gaps (via clearance at start cells, mask graphics, PCB_TARGET crash); closing them under --grid-legal turns v29's FREE open connections into kept, legal copper",
+ "stages": [],
+ "commit": "3ee7c34a",
+ "registered": "2026-10-15T18:25:20",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "candidate": "fr-keepout@v30",
+  "command": "router/candidates/fr-keepout.json",
+  "switch": "--grid-legal"
+ },
+ "runs": [
+  "2026-10-16-builder-v30"
+ ]
+}

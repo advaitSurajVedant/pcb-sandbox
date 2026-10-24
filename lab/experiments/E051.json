@@ -1,0 +1,23 @@
+{
+ "id": "E051",
+ "title": "Rerunning the whole route in the time left when it ends with opens or shorts, keeping a retry only if strictly better, makes the run-to-run…",
+ "directive": "",
+ "line": "n5fn",
+ "lever": "fr-wrapper",
+ "hypothesis": "Rerunning the whole route in the time left when it ends with opens or shorts, keeping a retry only if strictly better, makes the run-to-run flippers wavegen and hm-mod-rpi-rtc clean in every run without costing boards that are clean at attempt 1",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "n5fn-v40"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-22T05:41:05",
+ "ended": "2026-10-22T05:41:05",
+ "by": "import",
+ "imported": true
+}

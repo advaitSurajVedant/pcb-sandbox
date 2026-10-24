@@ -1,0 +1,23 @@
+{
+ "id": "E054",
+ "title": "The dangling-wire guard (--dangling-keep-connected) on fresh full 600 s runs keeps Horticulture clean where the unguarded clean-up can dele…",
+ "directive": "",
+ "line": "u9ks",
+ "lever": "finish",
+ "hypothesis": "The dangling-wire guard (--dangling-keep-connected) on fresh full 600 s runs keeps Horticulture clean where the unguarded clean-up can delete the wire to U501.10",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "u9ks-v44"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-22T19:57:42",
+ "ended": "2026-10-22T19:57:42",
+ "by": "import",
+ "imported": true
+}

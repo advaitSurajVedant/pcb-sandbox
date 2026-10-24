@@ -1,0 +1,24 @@
+{
+ "id": "pin-rows-v1",
+ "line": "pin-rows",
+ "v": 1,
+ "parent": "",
+ "experiment": "E048",
+ "summary": "parts tied to neighbouring chip pins sit in a row in the designers' boards but not in joint-search-v5's, and opens on those nets explain losses",
+ "stages": [],
+ "commit": "stored data only (HEAD at step start)",
+ "registered": "2026-10-20T08:50:10",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "chip_pads_min": 14,
+  "signal_net_max_pads": 4,
+  "pitch_max_mm": 2.54,
+  "min_pins": 3,
+  "min_parts": 3,
+  "row_test": "centres within 1 part width of a line parallel to the side, pin order monotone…"
+ },
+ "runs": [
+  "2026-10-20-builder-pin-rows-step1"
+ ]
+}

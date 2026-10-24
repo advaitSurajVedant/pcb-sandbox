@@ -1,0 +1,33 @@
+{
+ "id": "placement-v3",
+ "line": "placement",
+ "v": 3,
+ "parent": "placement-v2",
+ "experiment": "E018",
+ "summary": "if free-part boxes get routing channels that grow with pin count (shrinking when a board has no room), the 7 place-v1 boards below T2 = 1 route to completion in the router's time; step 1 measures and builds the change, step 2 routes 12 boards",
+ "stages": [],
+ "commit": "builder step of cycle 20261009-232139-c1",
+ "registered": "2026-10-10T00:30:02",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "placer": "router.place.placer v3 candidate: --channel 1 (CH_PER_PIN 0.03, CH_MAX 0.5; lad…",
+  "inner_router": "not run in step 1",
+  "inputs": "stored v3 routes runs/builder/placement-v3/routed (fr-keepout v19 6263c98, 300…",
+  "routing_now": "none (stored boards only)",
+  "router": "fr-keepout v19 6263c98, 300 s, seed 0, --jobs 4, pinned CPUs 8-15,24-31",
+  "commands": "[\"uv run python scripts/route_placed_to.py runs/builder/placement-v4|placement-…",
+  "scripts": "[\"scripts/rest_boards.py\", \"scripts/rest_table.py\", \"scripts/rest_sha.py\"]",
+  "command": "router.place.placer {input} {fixed} {output} --budget-s 300 --channel 1",
+  "seed": 0,
+  "cpus": "8-15,24-31",
+  "jobs": 8,
+  "hard_limit_s": 120
+ },
+ "runs": [
+  "2026-10-09-builder-pcb-byh-01",
+  "2026-10-10-builder-pcb-3wt-01",
+  "2026-10-10-builder-pcb-ho3-01",
+  "2026-10-10-builder-pcb-yf8-01"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "E023",
+ "title": "measure only: on the 225 pad-box pairs of the 21 human placements, the pads themselves rarely touch, so P0 on pad shapes would pass most of…",
+ "directive": "",
+ "line": "pcb",
+ "lever": "place",
+ "hypothesis": "measure only: on the 225 pad-box pairs of the 21 human placements, the pads themselves rarely touch, so P0 on pad shapes would pass most of the 21",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "pcb-v9"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-10T15:44:35",
+ "ended": "2026-10-10T15:44:35",
+ "by": "import",
+ "imported": true
+}

@@ -1,0 +1,20 @@
+{
+ "id": "joint-search-v6",
+ "line": "joint-search",
+ "v": 6,
+ "parent": "joint-search-v5",
+ "experiment": "E045",
+ "summary": "joint search routing its trials with Router v34 (--trial-router v34) cleans at least one of the 3 near targets without losing a clean control",
+ "stages": [],
+ "commit": "HEAD",
+ "registered": "2026-10-16T19:31:43",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "command": "router/search/js6_fast.py --side on --jobs 4",
+  "switches": "[\"--trial-router v34\"]"
+ },
+ "runs": [
+  "2026-10-16-builder-js6-fast"
+ ]
+}

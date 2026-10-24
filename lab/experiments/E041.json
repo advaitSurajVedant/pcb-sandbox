@@ -1,0 +1,23 @@
+{
+ "id": "E041",
+ "title": "v30's --fr-ripup --grid-legal and v31's --mask-clearance --grid-rules fix different boards; together they keep the union",
+ "directive": "",
+ "line": "builder",
+ "lever": "learn",
+ "hypothesis": "v30's --fr-ripup --grid-legal and v31's --mask-clearance --grid-rules fix different boards; together they keep the union",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "builder-v34"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-16T01:29:18",
+ "ended": "2026-10-16T01:29:18",
+ "by": "import",
+ "imported": true
+}

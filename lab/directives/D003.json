@@ -1,0 +1,29 @@
+{
+ "id": "D003",
+ "text": "This should apply to adjustments too: if you are moving routes around to make space for a new one, move bundles together when possible. That should help in the longer term.",
+ "when": "2026-10-21T12:07:00",
+ "source": "before 8.0",
+ "status": "planned",
+ "reading": "When making room for a new wire by moving existing ones, move whole buses together where possible instead of single wires; it pays off later in the board.",
+ "plan": "Carried by the main bet E059, whose router moves whole buses before single wires. Its first step (this cycle) fixes the hand-off to Freerouting; the bus moves are the step after, checked by the Referee on the small and medium boards.",
+ "question": "",
+ "experiments": [
+  "E059"
+ ],
+ "result": "",
+ "owner_note": "",
+ "history": [
+  {
+   "when": "2026-10-23T19:35:54",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (before 8.0)"
+  },
+  {
+   "when": "2026-10-23T19:38:02",
+   "by": "lead",
+   "cycle": "20261023-193609-c1",
+   "what": "read: Carried by the main bet E059, whose router moves whole buses before single wires. Its first step (this cycle) fixes the hand-off to Freerouting; the bus moves are the step after, checked by the Referee on the small and medium boards."
+  }
+ ]
+}

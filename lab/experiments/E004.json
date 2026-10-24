@@ -1,0 +1,23 @@
+{
+ "id": "E004",
+ "title": "Skipping Freerouting fanout (no_fanout) lets routing passes run within job_timeout, raising T2 on coldfire and video without hurting other…",
+ "directive": "",
+ "line": "builder",
+ "lever": "fr-wrapper",
+ "hypothesis": "Skipping Freerouting fanout (no_fanout) lets routing passes run within job_timeout, raising T2 on coldfire and video without hurting other boards.",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "builder-v5"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-08T01:19:13",
+ "ended": "2026-10-08T01:19:13",
+ "by": "import",
+ "imported": true
+}

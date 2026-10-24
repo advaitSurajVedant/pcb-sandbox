@@ -1,0 +1,23 @@
+{
+ "id": "E035",
+ "title": "ripping up the <=3 least-copper other nets inside the box of a missing connection and re-routing with the grid A* turns at least one of v25…",
+ "directive": "",
+ "line": "builder",
+ "lever": "core",
+ "hypothesis": "ripping up the <=3 least-copper other nets inside the box of a missing connection and re-routing with the grid A* turns at least one of v25's 6 open-only targets clean",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "builder-v28"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-15T14:26:15",
+ "ended": "2026-10-15T14:26:15",
+ "by": "import",
+ "imported": true
+}

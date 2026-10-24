@@ -1,0 +1,22 @@
+{
+ "id": "synth-v1",
+ "line": "synth",
+ "v": 1,
+ "parent": "",
+ "experiment": "E014",
+ "summary": "A dense planted 2-layer level L3 (16-30 nets, 2-5 pads, obstacle pads) stays solvable by construction and is hard enough for fr-keepout v19 that at least one of 4 boards is not clean or median runtime exceeds 60 s",
+ "stages": [],
+ "commit": "1d495e5+worktree",
+ "registered": "2026-10-08T15:34:22",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "candidate": "router/candidates/fr-keepout.json",
+  "spec_version": 19,
+  "flags": "router.fr_keepout <in> <out> 120 0",
+  "generator": "scripts/synth/planted.py --level L3 --n 20 --seed 1"
+ },
+ "runs": [
+  "2026-10-08-builder-pcb-7nx-01"
+ ]
+}

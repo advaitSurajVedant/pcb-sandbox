@@ -1,0 +1,23 @@
+{
+ "id": "E046",
+ "title": "moving parts off their open pads (--open-moves) on joint-search-v5 cleans at least one of 3 early-finishing near boards without breaking a…",
+ "directive": "",
+ "line": "joint-search",
+ "lever": "place",
+ "hypothesis": "moving parts off their open pads (--open-moves) on joint-search-v5 cleans at least one of 3 early-finishing near boards without breaking a clean control",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "joint-search-v7"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-16T21:31:42",
+ "ended": "2026-10-16T21:31:42",
+ "by": "import",
+ "imported": true
+}

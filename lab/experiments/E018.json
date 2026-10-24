@@ -1,0 +1,23 @@
+{
+ "id": "E018",
+ "title": "if free-part boxes get routing channels that grow with pin count (shrinking when a board has no room), the 7 place-v1 boards below T2 = 1 r…",
+ "directive": "",
+ "line": "placement",
+ "lever": "place",
+ "hypothesis": "if free-part boxes get routing channels that grow with pin count (shrinking when a board has no room), the 7 place-v1 boards below T2 = 1 route to completion in the router's time; step 1 measures and builds the change, step 2 routes 12 boards",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "placement-v3"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-10T00:30:02",
+ "ended": "2026-10-10T00:30:02",
+ "by": "import",
+ "imported": true
+}

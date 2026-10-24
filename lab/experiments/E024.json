@@ -1,0 +1,23 @@
+{
+ "id": "E024",
+ "title": "The pair search at placement-v4's setting + icm4 (spread0/spread3 only if neither is complete), run through all 34 place-v1 boards 4 at a t…",
+ "directive": "",
+ "line": "joint-search",
+ "lever": "place",
+ "hypothesis": "The pair search at placement-v4's setting + icm4 (spread0/spread3 only if neither is complete), run through all 34 place-v1 boards 4 at a time, returns a P0-legal placement without track or via on 34 of 34 inside 290 s, never a value worse than state 0, and a placement the scorer routes with T0 tru…",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "joint-search-v2"
+ ],
+ "verdict": "gain",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-10T18:46:37",
+ "ended": "2026-10-10T18:46:37",
+ "by": "import",
+ "imported": true
+}

@@ -65,20 +65,24 @@ To change anything outside your area, write an RFC (skill: write-rfc).
 When compacting, keep: task id and goal, decisions and why, files changed, commands that worked, open
 problems, the next step. Drop: tool output, file contents, dead ends (one line each).
 
-<!-- pcb: dashboard rules v2 -->
-## For the human's dashboard
+<!-- pcb: dashboard rules v3 -->
+## The lab's records (pcb 8.0) and the human's dashboard
+- tools/lab.py keeps the owner's directives (lab/directives/), the experiments (lab/experiments/) and each version's map
+  (lab/versions/). Only lab.py writes them; never edit them by hand. `python3 tools/lab.py brief` shows what is open.
+- The owner's messages are directives: the lead answers each new one at its next PLAN with its reading and its plan.
+  No role parks, defers or narrows one; only the owner closes it.
+- All work is an experiment: one idea, the change, the check and a budget in builder steps. `python3 tools/lab.py exp
+  similar "<idea>"` shows what was tried before; lab.py refuses an idea close to a past one unless it says what is new.
+- Every version registered for scoring has its map: its stages, loops and settings (lab.py version add; the builder's
+  brief says how). The owner's dashboard draws it and what changed against its parent.
 - Live checklist: at the start of every step, write runs/checklists/<your role>.md (lead, builder, referee or
   supervisor): a first line "# " with what this step does, in plain words (at most 70 characters, no file names or
   task ids); a line "Why: " with one plain sentence on why it matters for the goal; then 3 to 7 items "- [ ] ..." in
   plain words. Mark an item [>] when you start it, [x] when it's done, [!] when it's blocked (add ": <by what>").
   Write and update it in the same message as another tool call, so it never costs a turn. Only the dashboard reads it.
-- Messages from the human: STATUS.md may start with a "## From the human" section. Lead: read it first when you plan;
-  its messages come before your own plans, within program.md and these rules. Reply under each message with an
-  indented "- [reply from the lead] ..." line: what you did about it, or why you can't. pcb moves answered messages
-  out of STATUS.md before the next cycle; don't remove them yourself.
 - Writing for the human: they set the goal and check in now and then; they know the big picture, not this run's
-  details, and they decide from what you write. Whatever you write for them ([human] lines in STATUS.md, replies to
-  their messages, and a request in comms/rfc/ that needs their decision) starts in plain words: what it is about and
+  details, and they decide from what you write. Whatever you write for them ([human] lines in STATUS.md, a directive's
+  reading, plan and result, and a request in comms/rfc/ that needs their decision) starts in plain words: what it is about and
   why it comes up now; the exact question; each option with what it changes, what it gains and what it costs; which
   you would pick and why; what happens if they don't answer. Write "No answer needed." when none is. In that part,
   no task ids, file names, version codes or abbreviations unless the same sentence says what they are. A request

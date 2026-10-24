@@ -1,0 +1,22 @@
+{
+ "id": "joint-search-v7",
+ "line": "joint-search",
+ "v": 7,
+ "parent": "joint-search-v6",
+ "experiment": "E046",
+ "summary": "moving parts off their open pads (--open-moves) on joint-search-v5 cleans at least one of 3 early-finishing near boards without breaking a clean control",
+ "stages": [],
+ "commit": "HEAD",
+ "registered": "2026-10-16T21:31:42",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "job": "js7-near5-on-r1-20261016-213130",
+  "command": "router/search/js7_fast.py runs/builder/joint-search-v7-near5 r1 --side on --boa…",
+  "switches": "[\"joint-search-v5\", \"pin v34\", \"--open-moves\"]"
+ },
+ "runs": [
+  "2026-10-16-builder-js7-open-moves-near5",
+  "2026-10-16-builder-js7-open-moves-targets"
+ ]
+}

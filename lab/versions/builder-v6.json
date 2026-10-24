@@ -1,0 +1,20 @@
+{
+ "id": "builder-v6",
+ "line": "builder",
+ "v": 6,
+ "parent": "builder-v5",
+ "experiment": "E005",
+ "summary": "complex_hierarchy declares F.Cu as (type power); Freerouting treats it as a plane and never routes on it. Making such layers signal (unless a plane is assigned) completes the board and lifts T2 above Freerouting's 0.688.",
+ "stages": [],
+ "commit": "uncommitted (driver commits)",
+ "registered": "2026-10-08T01:33:24",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "router": "fr-keepout v6 (power_layers_to_signal)",
+  "evaluator": "HEAD eval, spec fr-keepout-wip, complex_hierarchy only, informational"
+ },
+ "runs": [
+  "2026-10-08-builder-v6-cx-01"
+ ]
+}

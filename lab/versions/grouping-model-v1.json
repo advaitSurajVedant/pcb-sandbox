@@ -1,0 +1,21 @@
+{
+ "id": "grouping-model-v1",
+ "line": "grouping-model",
+ "v": 1,
+ "parent": "",
+ "experiment": "E044",
+ "summary": "ordering the grid fallback's open connections by predicted bundle (widest first) closes opens on large boards",
+ "stages": [],
+ "commit": "HEAD",
+ "registered": "2026-10-16T17:54:59",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "candidate": "grouping-model@v1",
+  "command": "router/candidates/grouping-model.json",
+  "switches": "[\"--bundle-order\"]"
+ },
+ "runs": [
+  "2026-10-16-builder-grouping-model-v1"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "builder-v13",
+ "line": "builder",
+ "v": 13,
+ "parent": "builder-v9",
+ "experiment": "E010",
+ "summary": "fr-keepout v13 has no T0 failure, T1>0 or runtime >270 s on the 7 GitHub dev-v1 boards plus synth L0/L1/L2 (PROTOCOL 6 condition 1 risk check)",
+ "stages": [],
+ "commit": "8c73c0c",
+ "registered": "2026-10-08T08:18:11",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "candidate": "router/candidates/fr-keepout.json",
+  "spec_version": 13,
+  "flags": "--skip-gate"
+ },
+ "runs": [
+  "2026-10-08-builder-v13-dev-gh-01"
+ ]
+}

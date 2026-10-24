@@ -1,0 +1,23 @@
+{
+ "id": "E011",
+ "title": "The pi-interface T2 .1 under fr-keepout v13 comes from a general router cause (lost connections after Freerouting, gate rejection or evalua…",
+ "directive": "",
+ "line": "pi-interface",
+ "lever": "fr-wrapper",
+ "hypothesis": "The pi-interface T2 .1 under fr-keepout v13 comes from a general router cause (lost connections after Freerouting, gate rejection or evaluator pruning) that a v14 change can fix",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "pi-interface-v13"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-08T08:33:58",
+ "ended": "2026-10-08T08:33:58",
+ "by": "import",
+ "imported": true
+}

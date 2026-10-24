@@ -1,0 +1,20 @@
+{
+ "id": "mi9j-tidy-small-v2",
+ "line": "mi9j-tidy-small",
+ "v": 2,
+ "parent": "",
+ "experiment": "E053",
+ "summary": "A straightening post-pass (merge collinear segments, replace jogs/zigzags by 0/45/90 deg paths, geometric clearance and edge checks, board kept only if DRC no worse) acting on every small board moves the median small board closer to the designers on at least 2 of m5, m3, m6 (M > 0) and further on n…",
+ "stages": [],
+ "commit": "working tree on 94c41edf (router/tidy/st",
+ "registered": "2026-10-22T10:58:39",
+ "by": "import",
+ "imported": true,
+ "config": {
+  "part": "1 only, stored v37 e10 r1 routes, no routing",
+  "pass": "straighten.straighten, SLACK 1.02, clearance = largest class clearance + 0.02,…"
+ },
+ "runs": [
+  "2026-10-22-builder-mi9j-tidy-small-v2"
+ ]
+}

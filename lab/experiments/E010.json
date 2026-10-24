@@ -1,0 +1,23 @@
+{
+ "id": "E010",
+ "title": "fr-keepout v13 has no T0 failure, T1>0 or runtime >270 s on the 7 GitHub dev-v1 boards plus synth L0/L1/L2 (PROTOCOL 6 condition 1 risk che…",
+ "directive": "",
+ "line": "builder",
+ "lever": "fr-wrapper",
+ "hypothesis": "fr-keepout v13 has no T0 failure, T1>0 or runtime >270 s on the 7 GitHub dev-v1 boards plus synth L0/L1/L2 (PROTOCOL 6 condition 1 risk check)",
+ "change": "",
+ "check": "",
+ "budget": 0,
+ "steps": [],
+ "status": "done",
+ "versions": [
+  "builder-v13"
+ ],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-08T08:18:11",
+ "ended": "2026-10-08T08:18:11",
+ "by": "import",
+ "imported": true
+}
