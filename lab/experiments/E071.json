@@ -29,6 +29,12 @@
    "cycle": "20261024-103946-c1",
    "by": "builder",
    "note": "fix import path in ref-route script; Referee launches job"
+  },
+  {
+   "when": "2026-10-24T11:02:11",
+   "cycle": "20261024-105652-c1",
+   "by": "builder",
+   "note": "fix file check order; dry-run"
   }
  ],
  "status": "running",
