@@ -37,13 +37,13 @@
    "note": "wire finisher after v40, opt-in, register version"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "bundle-finish-v1"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "Full 3 runs vs Router v40: clean 46/46/45 against 45; clean in every run 45 vs 45, gained 0 (Horticulture clean in r1 and r2 only: finisher acted, 1->0 opens in 5 s, 2->1 opens in 88 s in r3, not clean there), none lost; one timeout on Aleste-520EX in r3 (T0 not true) counts as a T0/T1 add; mean T2 -0.0038.",
+ "lesson": "The finisher closes Horticulture's last open in some runs but not reliably, and gains nothing in every-run terms; no other board it touched changed state.",
  "created": "2026-10-24T00:53:07",
  "by": "lead",
  "cycle": "20261024-005102-c1",
@@ -86,10 +86,17 @@
    "by": "builder",
    "cycle": "20261024-013800-c1",
    "what": "version bundle-finish-v1 registered"
+  },
+  {
+   "when": "2026-10-24T08:43:33",
+   "by": "referee",
+   "cycle": "20261024-083614-c1",
+   "what": "verdict no-gain: Full 3 runs vs Router v40: clean 46/46/45 against 45; clean in every run 45 vs 45, gained 0 (Horticulture clean in r1 and r2 only: finisher acted, 1->0 opens in 5 s, 2->1 opens in 88 s in r3, not clean there), none lost; one timeout on Aleste-520EX in r3 (T0 not true) counts as a T…"
   }
  ],
  "directives": [
   "D005",
   "D002"
- ]
+ ],
+ "ended": "2026-10-24T08:43:33"
 }
