@@ -76,3 +76,4 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [kicad-cli DRC quirks](kicad_cli_drc_quirks.md) — report caps 199/499, silent re-netting, stored fills, inert exclusions, dangling=warning
 - [Sandbox PID namespaces](sandbox_pid_namespaces.md) — ps/pkill can't see background tasks; move output dirs aside, verify meta
 - [Sandbox placeholder files](sandbox_placeholder_files.md) — untracked root dotfiles are /dev/null mounts; stage explicit paths only
+- [bundle-finish kit](bundle_finish_kit.md) — pcb-hbcm E066 screen launched 10-24 01:47; stop rule differs from bundle-core; read_core.py unadapted
