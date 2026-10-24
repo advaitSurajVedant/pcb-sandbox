@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When we move routes to make room for a new one, move whole buses together where we can, not wire by wire; you expect it to help.",
- "plan": "Our bus router laid first did not pay (it cost boards and ran out of time on the large boards), so from this cycle the bundle moves go where the open connections are: a finisher that takes Router v40's finished board and, for each connection left open, moves the whole blocking bundle aside to make room. First step this cycle: try it on v40's stored finished boards.",
+ "reading": "When we move routes aside to make room for a new one, move bundles together, not single wires.",
+ "plan": "The bundle finisher does exactly that after Router v40; its scoring ended (one more board clean in 2 of 3 runs) and the Referee writes its verdict next. The fast windowed version for the large boards was stopped: speed was not the blocker, the open connections there are walled in by pads and the board edge.",
  "question": "",
  "experiments": [
   "E059",
@@ -58,6 +58,12 @@
    "by": "lead",
    "cycle": "20261024-081325-c1",
    "what": "experiment E069: Fast finisher for large boards: the bundle finisher works in a small window around each open so it fits the time v40 leaves on large boards"
+  },
+  {
+   "when": "2026-10-24T08:39:48",
+   "by": "lead",
+   "cycle": "20261024-083614-c1",
+   "what": "read: The bundle finisher does exactly that after Router v40; its scoring ended (one more board clean in 2 of 3 runs) and the Referee writes its verdict next. The fast windowed version for the large boards was stopped: speed was not the blocker, the open connections there are walled in by pads and…"
   }
  ]
 }
