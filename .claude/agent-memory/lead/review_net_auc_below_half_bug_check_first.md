@@ -13,3 +13,6 @@ as ratios to the board median, 3 epochs → AUC 0.796, Spearman 0.697 (step 3).
 train vs held-out; a logistic baseline; positive counts; board-level vs connection-level features). If the fix's setting was
 picked on held-out results, the next step = settings chosen by inner folds of the training boards + one check script over
 several board splits, and the Referee reruns that script on split seeds of its own ([[plan-one-job-slot-tiny-net-foreground]]).
+**Outcome (E060 step 4):** the no-peek re-check gave AUC 0.45-0.58 — the peeked 0.80 was the whole effect. Then: `exp stop`
+with lesson (no Referee task to confirm a builder-reported miss), re-issue `directive done D<n> --result` to correct the owner's
+record, and open the learning bet's next exp on MORE BOARDS (designer boards, ~5x) that must beat one-feature baselines.

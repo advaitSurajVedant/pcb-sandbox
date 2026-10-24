@@ -43,11 +43,11 @@
    "note": "step4 done: check.py, honest 4-split: AUC 0.49/0.57/0.45/0.55, Spearman 0.43/0.54/0.10/0.43, not met"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Under an honest check (training length picked on training boards only, 4 board splits) the net ranks open connections at AUC 0.45-0.58 and boards at Spearman 0.10-0.54: no better than guessing. The 0.80 earlier came from picking the training length after seeing the held-back boards. 42 training boards of our own runs are too few for these features to carry across boards; next try needs far more b…",
  "created": "2026-10-23T19:35:55",
  "by": "owner",
  "cycle": "",
@@ -72,9 +72,16 @@
    "by": "lead",
    "cycle": "20261023-193609-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-23T20:08:33",
+   "by": "lead",
+   "cycle": "20261023-200655-c1",
+   "what": "stopped: Under an honest check (training length picked on training boards only, 4 board splits) the net ranks open connections at AUC 0.45-0.58 and boards at Spearman 0.10-0.54: no better than guessing. The 0.80 earlier came from picking the training length after seeing the held-back boards. 42 tra…"
   }
  ],
  "directives": [
   "D005"
- ]
+ ],
+ "ended": "2026-10-23T20:08:33"
 }
