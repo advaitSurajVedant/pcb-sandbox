@@ -11,8 +11,21 @@
  "why_budget": "1 build step on stored boards, 1 step for the other two runs, 1 register step",
  "why_new": "E066/E067/E072 moved only wires (parts fixed) and E072 showed the placed boards' last opens are walled in by parts; E046 (pre-8.0 open-moves, pcb-iww0: 0 of 5 clean) moved parts off open pads and then re-routed the whole board from scratch. This keeps all routed copper and moves the part and its wires together as one bundle, after routing.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T11:06:21",
+   "cycle": "20261024-110353-c1",
+   "by": "builder",
+   "note": "move walled-in part with its wires on 11 stored placed boards"
+  },
+  {
+   "when": "2026-10-24T11:26:00",
+   "cycle": "20261024-110353-c1",
+   "by": "builder",
+   "note": "0 of 11 boards clean (informational); ~970 part moves tried, 0 kept"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
