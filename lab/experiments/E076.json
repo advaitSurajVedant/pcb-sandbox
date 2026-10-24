@@ -35,6 +35,12 @@
    "cycle": "20261024-124928-c1",
    "by": "builder",
    "note": "launch full corridor training on GPU"
+  },
+  {
+   "when": "2026-10-24T12:59:03",
+   "cycle": "20261024-125606-c1",
+   "by": "builder",
+   "note": "read check (a); prep 17 boards for check (b)"
   }
  ],
  "status": "running",
