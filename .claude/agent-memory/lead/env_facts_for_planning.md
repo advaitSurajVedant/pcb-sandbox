@@ -180,3 +180,4 @@ Checked 2026-10-07:
 - tools/holdout has no CPU pin option (checked 2026-10-15): a hidden run must start only when no timed suite job (e.g. place_release on 8-15,24-31) is running, or its 300 s routes share CPUs. Order: suite job first, hidden run after it ends.
 
 - Freerouting's -mt flag sets only the route optimizer's thread pool (tools/freerouting -help, checked 2026-10-20): the routing passes stay single-threaded, so it is no substitute for splitting a board (fr-regions). npx/ctx7 docs lookup is blocked by the network proxy (registry.npmjs.org 403); use the local tool's own help instead.
+- bd defer --until takes relative (+55m) or a date (2025-01-15), not an ISO time; snooze a read task until its job ends so the builder takes the other ready task (2026-10-24).
