@@ -3,11 +3,13 @@
  "text": "It's not clear why the grouping model or the neural net is failing, or what each even does differently, so I can't advise on them. Get me that information and keep it somewhere I can see it.",
  "when": "2026-10-24T15:31:03",
  "source": "to Claude, Oct 24 (pcb 8.1)",
- "status": "new",
- "reading": "",
- "plan": "",
+ "status": "planned",
+ "reading": "For every model we have tried (the grouping model and each neural network), write down plainly what it predicts, from what data, what plain rule it had to beat, its numbers on training and unseen boards, and why it fell short, and keep it where the owner can see it.",
+ "plan": "The Referee writes a model card for every learning and grouping try so far (E060, E062, E063, E064, E075 and the grouping model) as its next free step (this cycle; it needs no job), and the builder writes the card for the current network (E076) at its read step. The dashboard shows the cards under Experiments; each ends with one plain sentence on why the model fell short.",
  "question": "",
- "experiments": [],
+ "experiments": [
+  "E076"
+ ],
  "result": "",
  "owner_note": "Model cards (lab.py exp card): what each model predicts, from what, the data, the baseline, train and held-out numbers, why it falls short; the dashboard shows them under Experiments.",
  "history": [
@@ -16,6 +18,12 @@
    "by": "owner",
    "cycle": "",
    "what": "from the owner (to Claude, Oct 24 (pcb 8.1))"
+  },
+  {
+   "when": "2026-10-24T13:47:40",
+   "by": "lead",
+   "cycle": "20261024-134519-c1",
+   "what": "read: The Referee writes a model card for every learning and grouping try so far (E060, E062, E063, E064, E075 and the grouping model) as its next free step (this cycle; it needs no job), and the builder writes the card for the current network (E076) at its read step. The dashboard shows the cards…"
   }
  ]
 }
