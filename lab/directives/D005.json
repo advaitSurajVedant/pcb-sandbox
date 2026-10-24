@@ -4,8 +4,8 @@
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Progress has stalled and we keep making the same kind of change; make a major change and follow the owner's advice more closely.",
- "plan": "We moved from tuning Freerouting to your bundle advice: first after routing (the finisher), now in placement, where 16 of 35 boards still fail against 11 of 56 in routing alone: turn parts so buses run straight. First step this cycle: count crossed buses, ours against the designers', and stop at once if they do not explain the failures.",
+ "reading": "Progress has stalled because we keep retrying the same kind of change; make a major change, follow the owner's advice more closely, and change the training when the owner says so.",
+ "plan": "Freerouting tuning is frozen and the finisher and bus-turning tries are closed. The major change now: placement by blocks, the way designers place, after first checking whether our router can even route the designers' own placements (if it cannot, placement is not the gap and we say so). Beside it, the bundle finisher is tried on our placed boards. First steps run this cycle.",
  "question": "",
  "experiments": [
   "E060",
@@ -16,7 +16,8 @@
   "E065",
   "E066",
   "E069",
-  "E070"
+  "E070",
+  "E071"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -68,6 +69,12 @@
    "by": "lead",
    "cycle": "20261024-083614-c1",
    "what": "read: We moved from tuning Freerouting to your bundle advice: first after routing (the finisher), now in placement, where 16 of 35 boards still fail against 11 of 56 in routing alone: turn parts so buses run straight. First step this cycle: count crossed buses, ours against the designers', and stop…"
+  },
+  {
+   "when": "2026-10-24T08:46:38",
+   "by": "lead",
+   "cycle": "20261024-084418-c1",
+   "what": "read: Freerouting tuning is frozen and the finisher and bus-turning tries are closed. The major change now: placement by blocks, the way designers place, after first checking whether our router can even route the designers' own placements (if it cannot, placement is not the gap and we say so). Besi…"
   }
  ]
 }

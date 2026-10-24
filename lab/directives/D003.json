@@ -4,15 +4,16 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When we move routes aside to make room for a new one, move bundles together, not single wires.",
- "plan": "The bundle finisher does exactly that after Router v40; its scoring ended (one more board clean in 2 of 3 runs) and the Referee writes its verdict next. The fast windowed version for the large boards was stopped: speed was not the blocker, the open connections there are walled in by pads and the board edge.",
+ "reading": "When moving existing routes aside to make room for a new one, move them as bundles together, not wire by wire; this should pay off over time.",
+ "plan": "The bundle finisher does this; on the routing boards it gained nothing reliable because their last opens are walled in. Next: run the same finisher on our own placed boards, where several failing medium boards end with only a few opens. First step: run it on the stored routed placement boards and count boards made clean in every run.",
  "question": "",
  "experiments": [
   "E059",
   "E065",
   "E066",
   "E067",
-  "E069"
+  "E069",
+  "E072"
  ],
  "result": "",
  "owner_note": "",
@@ -64,6 +65,18 @@
    "by": "lead",
    "cycle": "20261024-083614-c1",
    "what": "read: The bundle finisher does exactly that after Router v40; its scoring ended (one more board clean in 2 of 3 runs) and the Referee writes its verdict next. The fast windowed version for the large boards was stopped: speed was not the blocker, the open connections there are walled in by pads and…"
+  },
+  {
+   "when": "2026-10-24T08:46:28",
+   "by": "lead",
+   "cycle": "20261024-084418-c1",
+   "what": "experiment E072: Bundle finisher on placed boards: run the finisher after Router on place-v2, where few opens are left"
+  },
+  {
+   "when": "2026-10-24T08:46:38",
+   "by": "lead",
+   "cycle": "20261024-084418-c1",
+   "what": "read: The bundle finisher does this; on the routing boards it gained nothing reliable because their last opens are walled in. Next: run the same finisher on our own placed boards, where several failing medium boards end with only a few opens. First step: run it on the stored routed placement boards…"
   }
  ]
 }

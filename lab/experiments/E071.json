@@ -1,0 +1,62 @@
+{
+ "id": "E071",
+ "title": "Place by blocks: place each schematic section's parts as one chunk, then the parts inside it",
+ "directive": "D002",
+ "line": "block-place",
+ "lever": "place",
+ "hypothesis": "Designers place a board block by block (each schematic section, or each chip with its helpers, kept together) and move whole sections as chunks; joint-search-v5 places part by part, so a section's parts can end up scattered and its wires cross the board. Placing sections as chunks first should leave short local wiring and open channels between blocks, and close place-v2 boards Router v40 leaves open (16 of 35 unclean).",
+ "change": "An opt-in pass before joint-search-v5: group parts into sections (schematic sheet when the board has 2+ sheets, else each multi-pin chip with the parts tied to it by 2+ nets); place each section's box as one chunk to shorten wires between sections; then joint-search-v5 places parts inside, with a cost for leaving their section's box. Off = the same placement.",
+ "check": "Step 1 (informational): Router v40 on the designers' own placements of the 16 unclean place-v2 boards, and a table per board of how scattered each section is (its parts' box area), ours vs the designer's. Stop if the designer placement routes clean on fewer than 4 of the 16, or ours is not more scattered on at least 4 of the boards it cleans. Then on the boards the pass changes: gain 1+ clean, lose 0, all placements legal -> register; the Referee's place-v2 runs against joint-search-v5 decide.",
+ "budget": 5,
+ "why_budget": "Step 1 needs a routing job on the designers' placements (launch + read), then 2 build steps and a register step",
+ "why_new": "E070 turned single parts for bus order and found crossings do not explain failures; E048 lined up small parts by chip pins; spread/congestion work (placement-v3/v4) moved free parts apart. None places whole schematic sections as one chunk, and none measured whether the designers' own placement routes clean with our router (the ceiling the whole placement lever depends on).",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-24T08:48:29",
+   "cycle": "20261024-084418-c1",
+   "by": "builder",
+   "note": "sections table + launch reference-placement routing job"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T08:46:20",
+ "by": "lead",
+ "cycle": "20261024-084418-c1",
+ "similar": [
+  {
+   "id": "E070",
+   "score": 0.4
+  },
+  {
+   "id": "E048",
+   "score": 0.31
+  },
+  {
+   "id": "E046",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-24T08:46:20",
+   "by": "lead",
+   "cycle": "20261024-084418-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T08:46:38",
+   "by": "lead",
+   "cycle": "20261024-084418-c1",
+   "what": "also carries out D005"
+  }
+ ],
+ "directives": [
+  "D005"
+ ]
+}

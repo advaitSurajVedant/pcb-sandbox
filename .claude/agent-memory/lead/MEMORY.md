@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: lever on long no-gain streak + designer files exist → step 1 = ceiling job (our router on designers' placements), pre-ruled stop](plan_lever_ceiling_before_next_idea.md) — E071 10-24
 - [PLAN: exp similar → 2 short mechanism-word queries + rg router/ before why-new (long prose missed E039 part-turns)](plan_exp_similar_query_phrasing_mechanism_words.md) — E070 10-24
 - [PLAN: "read how designers do X" spec → check designer copper exists first (pcbench = unrouted + stats only)](plan_designer_copper_check_exists_before_spec.md) — E068 10-24
 - [PLAN: exp similar can't see pre-8.0 work → rg board in STATUS Risks / bd search; spec "already tried" with bead ids](plan_exp_similar_misses_pre8_work_check_risks.md) — E068 pwm pours 10-24
