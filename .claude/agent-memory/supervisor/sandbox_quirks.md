@@ -58,6 +58,9 @@ metadata:
 - To name a test that failed in a cut-off pytest dot log: write `uv run pytest --collect-only -q <paths>` to a file
   under runs/supervisor/. It gives per-file counts in run order. Add them up to the F's index (72 dots a line).
   Then rerun that file alone (10-21: found in 3 calls).
+- Subshells `( ... ) &` and `$f` inside loops are blocked too. A quick transcript summary: write a small python
+  script under runs/ (glob ~/.claude/projects/*/<sid>.jsonl, print ts + tool_use name/input + result heads), then rm it.
+- A gpu-run job with exit 0 can still be empty: read one row of its rows.jsonl (P0_reasons, router) before trusting it.
 - Process substitution `<(...)` is blocked. To find a job without an exit_code, compare `ls -la runs/jobs/` with
   `ls runs/jobs/*/exit_code` by eye.
 
