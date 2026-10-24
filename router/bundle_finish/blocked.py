@@ -35,15 +35,18 @@ def _pitch(b):
 
 
 class Model:
-    def __init__(self, path):
+    def __init__(self, path, cell_scale=1.0, cell_min=0.12):
         self.b = b = pcbnew.LoadBoard(str(path))
         self.w, self.c = _pitch(b)
         bb = b.GetBoardEdgesBoundingBox()
         self.x0, self.y0 = bb.GetX() / MM, bb.GetY() / MM
         self.x1, self.y1 = self.x0 + bb.GetWidth() / MM, self.y0 + bb.GetHeight() / MM
-        self.cell = max(0.12, (self.w + self.c) / 2)
+        self.mouth = 0.35
+        self.via = 0.8
+        self.cell = max(cell_min, (self.w + self.c) / 2 * cell_scale)
         self.nx = int((self.x1 - self.x0) / self.cell) + 3
         self.ny = int((self.y1 - self.y0) / self.cell) + 3
+        self.uuid = {}
         self.items = []   # (kind, layer_idx_list, geom, net, width/radius)
         for fp in b.GetFootprints():
             for pd in fp.Pads():
@@ -59,6 +62,7 @@ class Model:
                 a, e = t.GetStart(), t.GetEnd()
                 ly = 0 if t.GetLayer() == pcbnew.F_Cu else 1 if t.GetLayer() == pcbnew.B_Cu else None
                 if ly is not None:
+                    self.uuid[len(self.items)] = t.m_Uuid.AsString()
                     self.items.append(("trk", [ly], ((a.x / MM, a.y / MM), (e.x / MM, e.y / MM)), t.GetNetname(),
                                        t.GetWidth() / MM / 2))
         self._bundles()
@@ -146,7 +150,7 @@ class Model:
             if sign > 0 and it[0] != "pad":
                 lab[ly][xs, ys] = self.bundle.get(i, -1 - i)
 
-    def solve(self, net, pa, pb, max_exp=600000):
+    def solve(self, net, pa, pb, max_exp=600000, la=None, lb=None):
         """Cheapest path pa -> pb for `net`; own-net copper is free. Returns dict."""
         hard, soft, lab = self.hard.copy(), self.soft.copy(), self.lab
         for i, it in enumerate(self.items):
@@ -159,9 +163,18 @@ class Model:
         hard[:, -m:, :] += 1
         hard[:, :, :m] += 1
         hard[:, :, -m:] += 1
+        # a via is fatter than a track: forbid it where copper of other nets is within (via - track)/2 + a hole margin
+        from scipy.ndimage import binary_dilation
+        k = int(math.ceil(((self.via - self.w) / 2 + 0.1) / cell))
+        st = np.ones((2 * k + 1, 2 * k + 1), bool)
+        nov = [binary_dilation((hard[L] > 0) | (soft[L] > 0), st) for L in (0, 1)]
         ix = lambda p: (int((p[0] - self.x0) / cell), int((p[1] - self.y0) / cell))
         a, g = ix(pa), ix(pb)
-        starts = [(a[0], a[1], ly) for ly in (0, 1)]
+        if la is not None:   # open the pad's own mouth: neighbours' clearance must not wall the ends in
+            r = max(1, int(self.mouth / cell))
+            for (cx, cy), L in ((a, la), (g, lb)):
+                hard[L, max(0, cx - r):cx + r + 1, max(0, cy - r):cy + r + 1] = 0
+        starts = [(a[0], a[1], ly) for ly in ((0, 1) if la is None else (la,))]
         pq, best, prev = [], {}, {}
         for s in starts:
             best[s] = 0.0
@@ -171,14 +184,14 @@ class Model:
         n = 0
         end = None
         t0 = time.monotonic()
-        near = lambda x, y: x == g[0] and y == g[1]
+        near = lambda x, y, ly=None: x == g[0] and y == g[1] and (lb is None or ly == lb)
         while pq and n < max_exp:
             cst, s = heapq.heappop(pq)
             if cst > best.get(s, 1e18):
                 continue
             n += 1
             x, y, ly = s
-            if near(x, y):
+            if near(x, y, ly):
                 end = s
                 break
             for dx, dy, st in dirs:
@@ -192,7 +205,7 @@ class Model:
                     prev[t] = s
                     heapq.heappush(pq, (c2 + 0.0, t))
             o = 1 - ly
-            if hard[o, x, y] == 0 and hard[ly, x, y] == 0:
+            if hard[o, x, y] == 0 and hard[ly, x, y] == 0 and not nov[o][x, y] and not nov[ly][x, y]:
                 c2 = cst + VIA + (SOFT if soft[o, x, y] > 0 else 0.0)
                 t = (x, y, o)
                 if c2 < best.get(t, 1e18):
@@ -202,15 +215,19 @@ class Model:
         if end is None:
             return {"reach": "walled" if not pq else "capped", "exp": n, "s": round(time.monotonic() - t0, 1)}
         wires, bundles, s = set(), set(), end
+        path = []
         while True:
             x, y, ly = s
+            path.append((self.x0 + (x + .5) * cell, self.y0 + (y + .5) * cell, ly))
             if soft[ly, x, y] > 0:
                 bundles.add(int(lab[ly, x, y]))
             if s not in prev:
                 break
             s = prev[s]
         singles = sum(1 for k in bundles if self.bsize.get(k, 1) <= 1)
-        return {"reach": "free" if not bundles else "bundle", "n_bundles": len(bundles), "n_single": singles,
+        path.reverse()
+        members = sorted(self.uuid[i] for i, k in self.bundle.items() if k in bundles and i in self.uuid)
+        return {"path": path, "members": members, "bundle_ids": sorted(bundles), "reach": "free" if not bundles else "bundle", "n_bundles": len(bundles), "n_single": singles,
                 "n_in_bundle": sum(self.bsize.get(k, 1) for k in bundles), "exp": n, "s": round(time.monotonic() - t0, 1)}
 
 
