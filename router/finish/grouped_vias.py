@@ -187,6 +187,7 @@ class Conn:
         self.pieces = None    # [(layer, [(x,y)...])]
         self.vias = []
         self.reason = ""
+        self.how = ""
 
 
 def pad_layers(p, nl):
@@ -265,7 +266,7 @@ def run(routed, inp, out, arm, autopsy_json=None, budget=500.0, site_score="plai
     for p in b["pads"]:
         if p[7]:
             pads_of.setdefault(p[7], []).append(p)
-    todo = [d for d in res["list"] if d["class"] == "via"]
+    todo = [d for d in res["list"] if d["class"] in (("via", "free") if arm == "path" else ("via",))]
     before = {"via_opens": len(todo), "opens": res["opens"]}
     conns = []
     for d in todo:
@@ -283,12 +284,18 @@ def run(routed, inp, out, arm, autopsy_json=None, budget=500.0, site_score="plai
         F = Field(b, rules, w)
         sp = F.vsp
         deadline = t0 + budget
-        if arm == "grouped":
+        if arm == "path":
+            _path(F, cs, sp, b, added_tracks, added_vias, deadline, log)
+        elif arm == "grouped":
             _grouped(F, cs, sp, b, added_tracks, added_vias, deadline, log)
         else:
             _alone(F, cs, sp, b, added_tracks, added_vias, deadline, log)
     stats["closed"] = sum(1 for c in conns if c.pieces)
     stats["vias_added"] = len(added_vias)
+    stats["how"] = {}
+    for c in conns:
+        key = "%s:%s" % (c.d["class"], c.how or ("failed: " + (c.reason or "?")))
+        stats["how"][key] = stats["how"].get(key, 0) + 1
     stats["seconds"] = round(time.time() - t0, 1)
     _write(routed, out, b, added_tracks, added_vias)
     stats.update(before)
@@ -322,6 +329,29 @@ def _try_plan(F, c, plan, sites_pts, margin=9.0):
 
 def _band(c):
     return max(2.5, min(8.0, c.len * 0.25))
+
+
+def _path(F, cs, sp, b, added_tracks, added_vias, deadline, log):
+    """E085: per open, a one-layer path first (any layer both pads share), else one via with two halves (spots alone)."""
+    cs.sort(key=lambda c: c.len)
+    for c in cs:
+        if time.time() > deadline:
+            c.reason = "budget"
+            continue
+        common = [L for L in c.la if L in c.lb]
+        for L in common:
+            r = F.route(c.k, L, c.a, c.b, margin=max(9.0, _band(c)))
+            if r:
+                c.pieces, c.vias, c.how = [(L, r)], [], "one-layer"
+                break
+        if not c.pieces:
+            _solve(F, c, sp, [], deadline)
+            if c.pieces:
+                c.how = "via"
+            else:
+                c.reason = ("no one-layer path, " if common else "no shared layer, ") + "no via route"
+        if c.pieces:
+            _commit(F, c, b, added_tracks, added_vias)
 
 
 def _alone(F, cs, sp, b, added_tracks, added_vias, deadline, log):
@@ -430,8 +460,9 @@ def _grouped(F, cs, sp, b, added_tracks, added_vias, deadline, log):
 # ---------------------------------------------------------------- writing
 def _write(routed, out, b, tracks, vias):
     text = Path(routed).read_text()
-    names = {int(m.group(1)): m.group(2) for m in re.finditer(r'^\s*\(net (\d+) "([^"]*)"\)', text, re.M)}
+    names = {int(m.group(1)): m.group(2) for m in re.finditer(r'^\s*\(net (\d+) "((?:[^"\\]|\\.)*)"\)', text, re.M)}
     nid = {v: k for k, v in names.items()}
+    nid.update({v.replace('\\"', '"'): k for k, v in names.items()})   # names with escaped quotes
     lay = b["layers"]
     rules_via = None
     drill = None

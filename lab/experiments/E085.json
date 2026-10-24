@@ -11,8 +11,21 @@
  "why_budget": "1 build + r3 on 13 boards, 1 r1-r2 + register with map, 1 fix or read",
  "why_new": "E066 and E072 moved whole bundles aside and laid no new paths; E083 placed vias only for via-cause opens and never tried the free ones; nothing yet routes the free-path opens after the router at the board's real clearance, one layer first.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T16:19:11",
+   "cycle": "20261024-161347-c1",
+   "by": "builder",
+   "note": "add path arm: one-layer path then via halves, run r3 on 13 boards"
+  },
+  {
+   "when": "2026-10-24T16:30:54",
+   "cycle": "20261024-161347-c1",
+   "by": "builder",
+   "note": "r3 on 13 boards: 0 clean; small-5 free opens closed 21/38 (55%); opens 952-ish down on 9 boards (PSLab 62->23, 120ch 55->21, Aleste 685->381); 0 shorts; P8000 DRC 10->297, ExG 6->9"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
