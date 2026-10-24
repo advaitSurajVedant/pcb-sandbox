@@ -4,11 +4,12 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When making room for a new wire by moving existing ones, move whole buses together where possible instead of single wires; it pays off later in the board.",
- "plan": "Carried by the main bet E059, whose router moves whole buses before single wires. Its first step (this cycle) fixes the hand-off to Freerouting; the bus moves are the step after, checked by the Referee on the small and medium boards.",
+ "reading": "When we move routes to make room for a new one, move whole buses together where we can, not wire by wire; you expect it to help.",
+ "plan": "Carried by the bus router: E059 (small and medium boards, being scored) and now E065, which takes it to the large boards where routes most often have to move. First step this cycle: measure what our router can lay on the large boards.",
  "question": "",
  "experiments": [
-  "E059"
+  "E059",
+  "E065"
  ],
  "result": "",
  "owner_note": "",
@@ -24,6 +25,12 @@
    "by": "lead",
    "cycle": "20261023-193609-c1",
    "what": "read: Carried by the main bet E059, whose router moves whole buses before single wires. Its first step (this cycle) fixes the hand-off to Freerouting; the bus moves are the step after, checked by the Referee on the small and medium boards."
+  },
+  {
+   "when": "2026-10-23T21:18:23",
+   "by": "lead",
+   "cycle": "20261023-211435-c1",
+   "what": "read: Carried by the bus router: E059 (small and medium boards, being scored) and now E065, which takes it to the large boards where routes most often have to move. First step this cycle: measure what our router can lay on the large boards."
   }
  ]
 }

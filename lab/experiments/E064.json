@@ -25,11 +25,11 @@
    "note": "headroom: n=20 boards, best-of-32 beats default on 1 (5%), mean gain 0.95 conns, median-default 0.3; gate 30% missed -> stop"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Bus order does not matter to the core: only 20 training boards have 2 or more buses, and the best of 32 random orders beats the default on 1 of 20 (5%, gate 30%), mean gain under 1 connection; no labels worth learning (builder, informational).",
  "created": "2026-10-23T21:08:57",
  "by": "lead",
  "cycle": "20261023-210708-c1",
@@ -54,6 +54,13 @@
    "by": "lead",
    "cycle": "20261023-210708-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-23T21:16:04",
+   "by": "lead",
+   "cycle": "20261023-211435-c1",
+   "what": "stopped: Bus order does not matter to the core: only 20 training boards have 2 or more buses, and the best of 32 random orders beats the default on 1 of 20 (5%, gate 30%), mean gain under 1 connection; no labels worth learning (builder, informational)."
   }
- ]
+ ],
+ "ended": "2026-10-23T21:16:04"
 }

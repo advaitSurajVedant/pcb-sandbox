@@ -1,6 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [PLAN: learn nets lose 3x to 1-line baselines (few labelled boards, sparse or dense) → stop early; next learn bet = self-made labels (core random orders) + headroom gate](plan_learn_bet_fails_twice_switch_to_dense_target.md) — E060/62/63→E064 10-23
+- [PLAN: 4 learn tries lost (few labels; then own labels but no headroom: order 1/20) → no 5th learn exp without a choice that matters; slot empty + trigger](plan_learn_bet_fails_twice_switch_to_dense_target.md) — E060-64 10-23
 - [PLAN: directive linked only to a stopped exp reads "planned" → directive read --exp E1,E2,E3 re-links; bd notes one call each](plan_relink_directive_from_stopped_experiment.md) — D005 10-23
 - [PLAN: read step may register → pre-create Referee score task --deps blocked-by:<builder task>; 19 of 109 copper boards are designers'](plan_referee_task_blocked_by_registering_task.md) — E059/E062 10-23
 - [PLAN: core hand-off loses a clean board by 1-few opens → read FR 1st-pass unrouted; spec pre-hand-off free-path yield, not post-FR retry](plan_core_handoff_loss_prehandoff_reachability_yield.md) — E059 s2 AVR-ZIF 10-23

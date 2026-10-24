@@ -37,11 +37,11 @@
    "note": "step 4: tabulate on vs off"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "A free-spaces cost in the bundle core changed nothing that matters: on 9 boards end free spaces equal on 8 and worse on 1, clean and DRC unchanged on all 9; the core's corridors are nearly forced, so the cost has little to steer (builder, informational).",
  "created": "2026-10-23T19:37:51",
  "by": "lead",
  "cycle": "20261023-193609-c1",
@@ -74,9 +74,16 @@
    "by": "lead",
    "cycle": "20261023-204707-c1",
    "what": "budget +1: Step 2's 9-board run was started as a plain background process and died when the step ended (only a tools/gpu-run job survives), so the end-to-end check never ran; step 3 launches it as a job, step 4 reads it and registers or reports negative."
+  },
+  {
+   "when": "2026-10-23T21:16:04",
+   "by": "lead",
+   "cycle": "20261023-211435-c1",
+   "what": "stopped: A free-spaces cost in the bundle core changed nothing that matters: on 9 boards end free spaces equal on 8 and worse on 1, clean and DRC unchanged on all 9; the core's corridors are nearly forced, so the cost has little to steer (builder, informational)."
   }
  ],
  "directives": [
   "D005"
- ]
+ ],
+ "ended": "2026-10-23T21:16:04"
 }
