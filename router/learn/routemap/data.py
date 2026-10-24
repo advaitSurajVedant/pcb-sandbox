@@ -214,7 +214,7 @@ def mask_of(path, shape):
     return m
 
 
-def routes(x, ends_a, ends_b, probs=None):
+def routes(x, ends_a, ends_b, probs=None, cost_map=None):
     """Baseline routes. Returns dict name -> path mask (or None)."""
     (ax, ay), (bx, by) = ends_a, ends_b
     out = {}
@@ -244,8 +244,8 @@ def routes(x, ends_a, ends_b, probs=None):
         else:
             p = astar(unit, blk, start, goal, la, lb)
             out[name] = mask_of(p, (N, N)) if p else None
-    if probs is not None:
-        cost = (0.1 + 2.0 * (1 - probs)).astype(np.float32)
+    if probs is not None or cost_map is not None:
+        cost = cost_map if cost_map is not None else (0.1 + 2.0 * (1 - probs)).astype(np.float32)
         p = astar(cost, blk, start, goal, la, lb)
         out["net"] = mask_of(p, (N, N)) if p else None
     return out
