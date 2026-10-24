@@ -11,8 +11,21 @@
  "why_budget": "1 build + stored check + register, 1 fix if the check names a blocker, 1 spare",
  "why_new": "E066 shifts one bundle and gives up when the shift hits neighbouring wires; this moves the neighbours along (several bundles moved together), the case that leaves Horticulture open in run 3. E066 stays as v1's verdict.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T04:52:08",
+   "cycle": "20261024-044801-c1",
+   "by": "builder",
+   "note": "read finisher code, add push-chain flag"
+  },
+  {
+   "when": "2026-10-24T04:59:26",
+   "cycle": "20261024-044801-c1",
+   "by": "builder",
+   "note": "built chain; r3 not closed; blocker named"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

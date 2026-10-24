@@ -23,3 +23,8 @@ def test_deadline_kills_and_keeps_board(tmp_path, monkeypatch):
     info = bs.finish_after(out, tmp_path / "in.kicad_pcb", t, 5.0)   # board file is not a real board: finisher stalls or errors
     assert time.monotonic() - t < 8.0 and out.read_bytes() == before
     assert info["reason"] in ("timeout", "error") and info["acted"] == 0
+
+
+def test_chain_flag_off_by_default():
+    # E067: without --bundle-finish-chain the finisher gets no BUNDLE_CHAIN, so it behaves as v1
+    assert bs.CHAIN is False

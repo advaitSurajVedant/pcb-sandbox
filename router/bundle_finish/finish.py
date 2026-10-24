@@ -4,6 +4,7 @@ a bundle is in the way. Keep a step only if DRC shows no new violation of any ki
     finish(src, dst, budget_s, log) -> dict(before_unconn, after_unconn, tried, kept, ...)
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -94,7 +95,8 @@ def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5
     base = drc(work)
     bc, bu = counts(base)
     cur, cu = dict(bc), bu
-    out = dict(before_unconn=bu, tried=0, kept=0, drc_before=bc)
+    out = dict(before_unconn=bu, tried=0, kept=0, drc_before=bc, chain=0)
+    depth_max = int(os.environ.get("BUNDLE_CHAIN", "0") or 0)   # E067: 0 = v1 behaviour
     tmp = Path(str(work) + ".n.kicad_pcb")
     for net, ia, ib in opens(base):
         if time.monotonic() - t0 > budget_s:
@@ -115,12 +117,28 @@ def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5
             if d:
                 if r["reach"] == "free":
                     break
+                done = set(r["members"])
                 moved = shift_bundle(m.b, r["members"], d, sg)
                 pcbnew.SaveBoard(str(tmp), m.b)
                 _sidecars(work, tmp)
                 m = Model(tmp, SCALE, CMIN)
                 A, Bq = _ends(m.b, ia, ib)
                 r = m.solve(net, A[:2], Bq[:2], 1500000, A[2], Bq[2])
+                depth = 1
+                while r["reach"] == "bundle" and depth <= depth_max - 1 and time.monotonic() - t0 <= budget_s:
+                    nxt = [u for u in r["members"] if u not in done]   # the neighbours the shift ran into
+                    if not nxt:
+                        break
+                    done |= set(nxt)
+                    moved += shift_bundle(m.b, nxt, d, sg)
+                    depth += 1
+                    pcbnew.SaveBoard(str(tmp), m.b)
+                    _sidecars(work, tmp)
+                    m = Model(tmp, SCALE, CMIN)
+                    A, Bq = _ends(m.b, ia, ib)
+                    r = m.solve(net, A[:2], Bq[:2], 1500000, A[2], Bq[2])
+                if depth > 1:
+                    out["chain"] = max(out["chain"], depth)
             if r["reach"] != "free":
                 log({"net": net, "shift": d * sg, "moved": moved, "reach": r["reach"], "kept": False})
                 continue
