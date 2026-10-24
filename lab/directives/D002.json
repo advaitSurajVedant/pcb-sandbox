@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Learn from how human designers route: they lay connections as parallel buses and avoid leaving small unusable gaps, which makes later repairs cheaper and lets whole sections be moved together; our router should work that way.",
- "plan": "With the board rules fixed (Router v48), keeping the designer's buses finished all 3 test boards, including 2 that v48 alone leaves unfinished (1 and 66 missing). So buses are the lever. First step (E086, this cycle): lay the same bus nets with our own bus router and measure where it falls short of the designer's; then the next main bet fixes that part.",
+ "reading": "Route like a human: lay parallel buses with no small gaps between wires, so later repairs cost less and whole sections can move together.",
+ "plan": "Your advice is confirmed: keeping the designer's buses lets Router v48 finish all 3 test boards. Our own bus router fails to lay those same buses (2 of 226 nets), though the designer proves the room exists. This cycle the builder finds which of its rules rejects the designer's own bus paths (E087, one step); the fix of that rule becomes the main bet as soon as the Referee's current run frees a slot.",
  "question": "",
  "experiments": [
   "E059",
@@ -22,7 +22,8 @@
   "E078",
   "E081",
   "E080",
-  "E086"
+  "E086",
+  "E087"
  ],
  "result": "",
  "owner_note": "",
@@ -164,6 +165,18 @@
    "by": "lead",
    "cycle": "20261024-163204-c1",
    "what": "read: With the board rules fixed (Router v48), keeping the designer's buses finished all 3 test boards, including 2 that v48 alone leaves unfinished (1 and 66 missing). So buses are the lever. First step (E086, this cycle): lay the same bus nets with our own bus router and measure where it falls sh…"
+  },
+  {
+   "when": "2026-10-24T16:52:31",
+   "by": "lead",
+   "cycle": "20261024-165100-c1",
+   "what": "experiment E087: Why our bus core finds no room: replay the designer's bus wires through the core's own rules"
+  },
+  {
+   "when": "2026-10-24T16:52:40",
+   "by": "lead",
+   "cycle": "20261024-165100-c1",
+   "what": "read: Your advice is confirmed: keeping the designer's buses lets Router v48 finish all 3 test boards. Our own bus router fails to lay those same buses (2 of 226 nets), though the designer proves the room exists. This cycle the builder finds which of its rules rejects the designer's own bus paths (…"
   }
  ]
 }

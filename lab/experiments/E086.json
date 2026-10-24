@@ -25,11 +25,11 @@
    "note": "core alone: bus nets laid 0/83 bobc, 2/23 clock_cb2, 0/120 kitspace (74-104 s); arm3 dry input has wires only on clock_cb2"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our bundle core's laying failed, not the bus idea: on the 3 boards where the designer's buses plus Router v48 finish clean, our core laid 2 of 226 bus nets (bobc_matrix_clock 0/83, clock_cb2 2/23 with 124 mm vs designer 1307 mm, kitspace_120 0/120). It found 123/48/105 ribbon connections but made 0/15/0: no_path_room 92 on bobc, no_path_cap 41 and not_placed_in_corridor 43 on kitspace, walls_off…",
  "created": "2026-10-24T16:35:08",
  "by": "lead",
  "cycle": "20261024-163204-c1",
@@ -61,9 +61,16 @@
    "by": "lead",
    "cycle": "20261024-163204-c1",
    "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-24T16:52:24",
+   "by": "lead",
+   "cycle": "20261024-165100-c1",
+   "what": "stopped: Our bundle core's laying failed, not the bus idea: on the 3 boards where the designer's buses plus Router v48 finish clean, our core laid 2 of 226 bus nets (bobc_matrix_clock 0/83, clock_cb2 2/23 with 124 mm vs designer 1307 mm, kitspace_120 0/120). It found 123/48/105 ribbon connections b…"
   }
  ],
  "directives": [
   "D003"
- ]
+ ],
+ "ended": "2026-10-24T16:52:24"
 }
