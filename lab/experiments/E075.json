@@ -1,0 +1,46 @@
+{
+ "id": "E075",
+ "title": "Learned room per spot: learn from real routed copper how many wires pass through each coarse tile edge, and give the traffic planner that instead of its geomet…",
+ "directive": "D005",
+ "line": "learned-capacity",
+ "lever": "learn",
+ "hypothesis": "The traffic planner (E074) judges room with a geometric capacity per tile edge; it ends with overfull edges on 15 of 17 boards, often where Router v40 really did fit the wires, and is optimistic elsewhere (no rule check). A model trained on real copper (Router v40's stored routed boards, 3 runs of dev-v2, and the designers' routed boards if present) of how many wires actually pass a tile edge with given pads, pins, keepouts and rules gives the planner a capacity that tells boards with room from boards without.",
+ "change": "scripts/ only, no router change yet: rasterize each routed board on the E074 planner grid (router/plan/extract.py), label = wires crossing each tile edge per layer, features = geometric capacity, pads/pins/keepout in the two tiles, layer, edge distance, track width and clearance; train a small quantile model (90th percentile; tiny net or boosted trees, GPU optional), split by BOARD (all runs of a board on one side), 5 folds. Then run the E074 planner with the held-out fold's learned capacity vs the geometric one on every dev-v2 board.",
+ "check": "Held out by board: (1) share of used tile edges where real copper exceeds the capacity, learned vs geometric; (2) the planner's verdict (zero overfull edges) against Router v40 clean in all 3 runs, on the 56 dev-v2 boards: balanced accuracy learned vs geometric. Adopt into E074's planner if learned >= geometric + 0.15 and >= 0.70; else stop with the lesson.",
+ "budget": 3,
+ "why_budget": "1 labels + train + held-out edge table, 1 planner both ways on 56 boards + accuracy, 1 spare",
+ "why_new": "E060/E062/E064 predicted which connections stay open (few labels, no headroom); this predicts room per tile edge, with thousands of labels per board from copper that exists, and feeds a choice that matters now: the planner's room verdict and convergence.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T11:40:48",
+ "by": "lead",
+ "cycle": "20261024-113757-c1",
+ "similar": [
+  {
+   "id": "E074",
+   "score": 0.36
+  },
+  {
+   "id": "E060",
+   "score": 0.3
+  },
+  {
+   "id": "E063",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-24T11:40:48",
+   "by": "lead",
+   "cycle": "20261024-113757-c1",
+   "what": "created"
+  }
+ ]
+}
