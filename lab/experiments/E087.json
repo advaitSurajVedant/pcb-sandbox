@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E086 measured that our core fails (2 of 226 nets); this one measures why, by testing the designer's own paths against each core rule. No laying, no Freerouting.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T16:54:42",
+   "cycle": "20261024-165100-c1",
+   "by": "builder",
+   "note": "replay designer bus wires through core rules"
+  },
+  {
+   "when": "2026-10-24T16:59:27",
+   "cycle": "20261024-165100-c1",
+   "by": "builder",
+   "note": "replay done on 3 boards: runs/builder/e087/s1.json; nets rejected any-test 83/83, 23/23, 120/120; clear_other_net 60/83,15/23,120/120; over_cap 79,20,58; pad 51,19,0; corridor 83,23,107"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
