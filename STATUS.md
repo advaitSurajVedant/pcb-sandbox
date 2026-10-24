@@ -1,13 +1,12 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- pcb 8.0 is in force; the Freerouting step stays frozen (Router v40 stays champion and fallback). The scorer e12 is recorded.
-- Main bet, your bus and bundle advice (E077, a test, not a new version): on 16 hard boards with the designer's own wiring, keep only the designer's buses and let Freerouting route the rest. The test is written and tried on 2 boards (it runs, no shorts); the builder starts the full run this step (about 1.5 hours). If it finishes boards Router v40 cannot, buses are what we lack and we build designer-like buses ourselves; if even keeping all the designer's wiring but the missing connections fails, the block is the rules or the geometry, not the layout. No answer needed.
-- Learning bet, your network-training advice (E076): the network trained on 559 designer boards passed both checks so far (on unseen authors 82% of the designer's wires inside its corridor vs 63% for a plain one; on the 17 hard boards fewer overcrowded spots, 350 vs 424). Next it goes into the route job; that run waits until the bus test frees the builder's one job slot. No answer needed.
-- Placement re-measure under scorer e12 with Router v40 inside (one run, as you approved): running since 13:29. No answer needed.
-- A duplicate copy of the bus test, opened twice by mistake last plan, is closed with no work lost.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8 small/medium/large; e11, all 3 runs). Placement: joint-search-v5, 21 of 35 on place-v2 (19 in its last runs). Hidden-test runs in October: 4 of 4 used.
-- Spend today: $51 of $140 at 13:29.
+- pcb 8.1 is in force: before changing anything we find which part fails (the autopsy gives each missing connection one cause). Freerouting stays frozen; Router v40 stays champion and fallback.
+- Your four new messages are answered: (1) which part fails: experiment E079 (yours) adds a snapshot after each of Router v40's stages; the builder builds it now, then the Referee scores it on the 11 boards v40 never gets clean. (2) Layers first, vias last: new experiment E080 splits the connections between the two copper layers so few cross, routes those with no vias first, then v40 does the rest (on one board the split leaves no crossing at all; 212 of 694 missing connections need a via). (3) Partial credit: the network's route run is now judged by the partial score (connections done or still doable). (4) What each model does: the Referee writes a card for every past model this cycle. No answer needed.
+- Main bet, your bus advice (E077): the full run on 16 hard boards (keep only the designer's buses, Freerouting routes the rest) runs since 13:32, about 1.5 hours. No answer needed.
+- Learning bet (E076): the network trained on 559 designer boards passed both checks; its route run waits until the bus run frees the builder's one job slot (about 15:00). No answer needed.
+- Placement re-measure under scorer e12 with Router v40 inside: running since 13:29. No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 21 of 35 on place-v2. Hidden-test runs in October: 4 of 4 used. Spend today: $52 of $140 at 13:45.
 
 ## Results (referee)
 - Bundle core version 2 (version 1 + the faster core of steps 8-10) under e11 on dev-v2, run 1 vs router v40's 45 (Referee pcb-yca1, scoreboard/reports/e11-screen-dev-v2-bundle-core-v2.md): line_gain NO by the written stop rules (a) and (b): clean 35 (25/8/2) vs 45 (26/11/8); lost 10 (small or medium: NRC2016, Thremal-Printer, emonth_load_box, srambo_1; large: 74Logic, AmpOne, Control_20Board, dropbot, mppt-2420-hc, tiny-8088), gained 0; Aleste hit the 600 s cap. Core share on small and medium boards 609 of 853 (0.714; v1 0.600). Second milestone table: fewer open connections than v40's minimum on 1 of 17 large boards (kitspace_120, 68 vs 69), 2 large clean (v40 8); against v1, fewer opens on 3 large boards, more on 11. Job stopped 11:54.
@@ -35,8 +34,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261024-132931-c1)
-- Builder now: pcb-45tg (E077 s3 of 5, P0): launch e077-ceiling in the first call (python3, --jobs 4, --budget 560); then pcb-ra5x (E076 s7: corridor prior in the route job, dry on 2).
-- Builder then: pcb-3iqb (E077 read, pre-ruled check; STEP 0 job status) when the job ends; pcb-tcpg (E076 launch) only once the builder slot is free -> pcb-0ctm -> Referee pcb-nszg if registered.
-- Referee: placement re-measure job e12-js5-pin40-r1 runs (pcb-d90n); read it when it ends.
-- E078 stopped as a duplicate of E077; E077 budget 4 -> 5 (step 1 logged twice).
+## Next (PLAN c20261024-134519-c1)
+- Builder now: pcb-3iqb STEP 0 (bus job still runs -> note only), then pcb-c0hx (E079: snapshots in v40 = v47, register, open the Referee score task).
+- Builder next: pcb-be45 (E080 s1: layer split + via-free pass, dry on 120-channel and PSLab, job script, no launch); pcb-3iqb when e077-ceiling ends; then pcb-tcpg (now blocked-by 3iqb) -> pcb-0ctm (partial score + E076 card).
+- Referee: pcb-gans (model cards + champion autopsy); placement re-measure job (pcb-d90n); E079 score task once v47 is registered.

@@ -18,7 +18,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import bundle_step, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
+from router.fr_keepout import snaps, bundle_step, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -140,6 +140,7 @@ def _route_all(inp, out, budget_s: float, seed: int = 0) -> dict:
     _via2(info, inp, out, t0, budget_s, seed)
     if RETRY_LEFT:  # pcb-n5fn (v40): whole-route retries in the time left while attempt 1 ends with opens/shorts
         _retry(info, inp, out, t0, budget_s, seed, dur1)
+        snaps.snap(out, "retry")
     if POUR_AFTER:  # pcb-axzf (v39): v37's pipeline with its full budget, the pour only in the time left
         left = budget_s - (time.monotonic() - t0)
         if left < pour.MIN_S + 10.0:
@@ -310,6 +311,7 @@ def _pour(info: dict, inp, out, t0: float, budget_s: float) -> dict:
             print("power-pour: %s" % json.dumps(info["pour"]), file=sys.stderr, flush=True)
         except Exception as e:  # optional pass: never lose the routed board to it
             info["pour"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+        snaps.snap(out, "pour")
     info["total_s"] = round(time.monotonic() - t0, 2)
     return info
 
@@ -337,6 +339,13 @@ POST_SLACK_S = 60.0
 
 
 def _post_retry(info: dict, out, t0: float, budget_s: float) -> dict:
+    r = _post_retry0(info, out, t0, budget_s)
+    if POST_RETRIES > 0:
+        snaps.snap(out, "retry")
+    return r
+
+
+def _post_retry0(info: dict, out, t0: float, budget_s: float) -> dict:
     """After the dangling clean-up: while the board has an open connection or a short, restore the state saved before
     the fallback, shuffle the net order with random.Random(try index), run fallback + dangling clean-up again, keep the
     try with the fewest (shorts, opens, errors) (earlier try wins ties; a try with a short never beats one without)."""
@@ -429,12 +438,15 @@ def _dangling(info: dict, inp, out, t0: float, budget_s: float) -> dict:
                     tr["found"], tr["trimmed"], tr["opens_before"], tr["opens_after"]), file=sys.stderr, flush=True)
             except Exception as e:  # optional pass: never lose the routed board to it
                 info["trim"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+        snaps.snap(out, "dangling")
     info["total_s"] = round(time.monotonic() - t0, 2)
     return info
 
 
 def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
     t0 = time.monotonic()
+    if snaps._T0 is None:
+        snaps.reset()
     inp, out = Path(inp).resolve(), Path(out).resolve()
     work = out.parent / "fr-work"
     if work.exists():
@@ -546,6 +558,7 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
         res = kicad_py.run("import-ses", board, ses, out)
         info["import"] = {k: v for k, v in res.items() if k != "ok"}
         info["output"] = "routed"
+        snaps.snap(out, "import")
         if budget_s - (time.monotonic() - t0) >= LEGALIZE_MIN_S:
             shutil.copyfile(inp, work / "input.kicad_pcb")
             for ext in (".kicad_pro", ".kicad_dru"):
@@ -558,6 +571,7 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
             info["starved"] = st
             if info["starved"]["deleted"]:  # drop the stubs the deletion left dangling
                 info["legalize2"] = legalize.legalize(out, work / "input.kicad_pcb")
+            snaps.snap(out, "legalize")
             nothing = (info.get("fr_final", {}).get("unrouted", 1) == 0 and not info["legalize"]["deleted"]
                        and not st["deleted"] and not spots)
             if REROUTE and nothing:
@@ -570,14 +584,17 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 info["reroute"] = reroute.reroute(out, board, work / "input.kicad_pcb", inp, work, spots,
                                                   budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S, NO_FANOUT,
                                                   clr_floor=clr_floor)
+            snaps.snap(out, "reroute")
             if budget_s - (time.monotonic() - t0) >= STUB_MIN_S:
                 info["stub"] = stub.stub_starved(out, work / "input.kicad_pcb", minima["min_track_width"],
                                                  t0 + budget_s - STUB_MARGIN_S)
+            snaps.snap(out, "stub")
             if STITCH and budget_s - (time.monotonic() - t0) >= STUB_MIN_S:
                 try:
                     info["stitch"] = stitch.stitch(out, work / "input.kicad_pcb", t0 + budget_s - STUB_MARGIN_S, work)
                 except Exception as e:  # the stitch pass is optional: never lose the routed board to it
                     info["stitch"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+            snaps.snap(out, "stitch")
             if FALLBACK and budget_s - (time.monotonic() - t0) >= fallback.MIN_S + FALLBACK_MARGIN_S:
                 info["fallback_start_s"] = round(time.monotonic() - t0, 1)
                 if POST_RETRIES > 0:  # pcb-oz62 (v43): the state a post-retry restores
@@ -587,6 +604,7 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 except Exception as e:  # optional pass: never lose the routed board to it
                     info["fallback"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
                 info["fallback_s"] = round(time.monotonic() - t0 - info["fallback_start_s"], 1)
+            snaps.snap(out, "fallback")
             if repair.ENABLED:  # v26 (pcb-4mam), default off
                 try:
                     info["repair"] = repair.repair(out, work / "input.kicad_pcb", work,
@@ -615,6 +633,7 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                                                          t0 + budget_s - FALLBACK_MARGIN_S, _key, NO_FANOUT)
                 except Exception as e:  # optional pass: never lose the routed board to it
                     info["fr_ripup"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+            snaps.snap(out, "fr-ripup")
             if bundle_ripup.ENABLED:  # pcb-15lw (grouping-model-v1), default off
                 try:
                     from router.fr_keepout import bundles as _b

@@ -1,0 +1,39 @@
+{
+ "id": "E080",
+ "title": "Layer split first: give each connection a layer so few cross, route those with no vias, then the rest",
+ "directive": "D008",
+ "line": "fr-keepout",
+ "lever": "group",
+ "hypothesis": "Most via opens come from connections that only need to sit on the other layer: if we split the connections onto the two layers so few cross before routing, route each layer with no vias first and leave only the true crossings for vias, the via opens fall and boards with a near-planar split (120-channel, PSLab) get clean.",
+ "change": "A plan stage before Router v40: take the starter's straight connections, split them onto the two copper layers with the autopsy's crossing local search (tools/autopsy.py crossings(), copied into router/), route each net whose connections all sit uncrossed on one layer on that layer only with no vias (Freerouting on a DSN whose net classes restrict each such net to its layer: an input to the router, not a time, pass or retry setting), keep that copper, then run v40 unchanged on the rest.",
+ "check": "Job on the 11 boards v40 never gets clean, one run, against v40's stored runs; each board scored with tools/autopsy.py (causes) and tools/autopsy.py partial. Pre-ruled: no shorts, and either a board clean that v40 never cleans, or via-cause opens down by a third summed over the 11 with the partial score up on 6 or more -> register for the Referee's screen. Otherwise stop with a lesson naming the part that failed (the split, the via-free routing, or what v40 did with the rest), with the numbers.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "No past try split connections by layer: E074 laid a traffic plan's wires (no layer choice) and E066 finished after Freerouting; this decides layers from the crossing graph before any routing.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T13:47:19",
+ "by": "lead",
+ "cycle": "20261024-134519-c1",
+ "similar": [
+  {
+   "id": "E063",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "via on PSLab, 120-channel-test-board, Balthazar, karabas-nano, Aleste (the 11 boards Router v40 never gets clean): 212 of 694 opens need a via that fits; v40 uses 3 to 30 times fewer vias than the designers (Aleste 35-37 vs 1041, PSLab 15 vs 174, 120-channel 116 vs 285); after the best 2-layer split of the straight connections 0 crossings stay on 120-channel, 114 on PSLab, 2,932 on Aleste",
+ "history": [
+  {
+   "when": "2026-10-24T13:47:19",
+   "by": "lead",
+   "cycle": "20261024-134519-c1",
+   "what": "created"
+  }
+ ]
+}

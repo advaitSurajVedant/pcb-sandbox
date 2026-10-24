@@ -1,0 +1,35 @@
+{
+ "id": "D008",
+ "text": "Humans plan the routes at a high level: they bundle and group vias, so they deal with fewer issues later. Maybe route as much as possible without any vias first, and split the board into the connections that just need to be on another layer because they would intersect other routes if not.",
+ "when": "2026-10-24T15:31:01",
+ "source": "to Claude, Oct 24 (pcb 8.1)",
+ "status": "planned",
+ "reading": "Plan routes like a designer: first split the connections between the two copper layers so that few of them cross, route everything that can go with no vias at all, and only then deal with the connections that truly must change layer, with their vias grouped together.",
+ "plan": "New experiment E080: a step before Router v40 splits the connections onto the two layers so few cross (the autopsy's split), routes the ones that need no via on their layer only, keeps that copper, then v40 routes the rest. First step this cycle or next: the builder writes it and tries it on 2 boards; then one run on the 11 hard boards, judged on connections that need a via and the partial score. If vias are then the part that fails, the next step groups the vias.",
+ "question": "",
+ "experiments": [
+  "E080"
+ ],
+ "result": "",
+ "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
+ "history": [
+  {
+   "when": "2026-10-24T13:45:14",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (to Claude, Oct 24 (pcb 8.1))"
+  },
+  {
+   "when": "2026-10-24T13:47:19",
+   "by": "lead",
+   "cycle": "20261024-134519-c1",
+   "what": "experiment E080: Layer split first: give each connection a layer so few cross, route those with no vias, then the rest"
+  },
+  {
+   "when": "2026-10-24T13:47:27",
+   "by": "lead",
+   "cycle": "20261024-134519-c1",
+   "what": "read: New experiment E080: a step before Router v40 splits the connections onto the two layers so few cross (the autopsy's split), routes the ones that need no via on their layer only, keeps that copper, then v40 routes the rest. First step this cycle or next: the builder writes it and tries it on…"
+  }
+ ]
+}

@@ -9,13 +9,17 @@
     python3 tools/lab.py directive done D3 --result "..."                  lead: fulfilled (the owner closes it)
     python3 tools/lab.py exp similar "<the idea in a sentence>"            anyone: what was tried before
     python3 tools/lab.py exp new --title T --lever L --hypothesis H --change C --check K --budget N
-                                 [--directive D3] [--line L] [--why-new W] [--bugfix B]          lead
+                                 --target "<cause: boards>" [--directive D3] [--line L] [--why-new W] [--bugfix B]   lead
+                                 (--target, 8.1: the failure it attacks, from tools/autopsy.py summary)
     python3 tools/lab.py exp list [--all] | show E5
     python3 tools/lab.py exp step E5 --note "what this step does"        builder, at the start of each step on it
     python3 tools/lab.py exp verdict E5 --verdict gain|no-gain|broken|inconclusive --result R --lesson L
-                                                                          referee (or lead)
+                                 [--diagnosis runs/autopsy/<run>/<suite>/summary.json]   referee (or lead)
     python3 tools/lab.py exp stop E5 --lesson "..."                      lead
     python3 tools/lab.py exp budget E5 --add 2 --why "..."               lead
+    python3 tools/lab.py exp card E5 --task-desc ... --inputs ... --label ... --data ... --metric ... --baseline-name ...
+                                 --baseline 0.77 --train 0.91 --heldout 0.48 [--failure "why it fell short"]
+                                                                          8.1: a learned model's card (builder, referee)
     python3 tools/lab.py version add <line>-v<N> --parent <id> --exp E5 --summary "..."
                                  (--stages stages.json | --like <id>) [--set stage.param=value ...]   builder
     python3 tools/lab.py version add <line>-v<N> --backfill [--replace] --stages s.json   the map of a past version
@@ -51,7 +55,9 @@ LEVERS = {
     "scorer": "scoring (frozen unless the owner asks)",
     "data": "data and test boards",
     "infra": "tools, speed and plumbing",
+    "diagnose": "finding out what fails and why (traces, autopsies, model cards): doesn't count against the 3",
 }
+NEEDS_TARGET = ("core", "learn", "finish", "group", "place", "fr-wrapper")   # 8.1: they say which failure they attack
 STAGE_KINDS = {
     "input": "read the board and its rules", "plan": "decide what goes where (groups, order, corridors)",
     "route": "our own routing search", "external": "an outside tool (Freerouting)", "learn": "a learned model decides",
@@ -380,8 +386,12 @@ def cmd_exp(a):
         if a.budget > 6 and not (a.why_budget or "").strip():
             die("more than 6 builder steps needs --why-budget \"...\" (split it into experiments with their own checks "
                 "if you can)")
-        running = [e for e in load_all("experiments") if e.get("status") in E_OPEN]
-        if len(running) >= MAX_RUNNING:
+        if a.lever in NEEDS_TARGET and not (a.target or "").strip():
+            die("--target: the cause and the boards this attacks, from the autopsy (tools/autopsy.py summary), e.g. "
+                "\"via: 52 opens on 120-channel, 50 on PSLab\" or \"free: 363 on Aleste (time cap)\". Every experiment "
+                "names the failure it means to shrink; its verdict reports how that failure changed.")
+        running = [e for e in load_all("experiments") if e.get("status") in E_OPEN and e.get("lever") != "diagnose"]
+        if a.lever != "diagnose" and len(running) >= MAX_RUNNING:
             die(f"{len(running)} experiments are open already ({', '.join(e['id'] for e in running)}); at most "
                 f"{MAX_RUNNING} at once: finish or stop one first (lab.py exp stop)")
         hits = similar(f"{a.title} {a.hypothesis} {a.change}", a.lever)
@@ -404,7 +414,8 @@ def cmd_exp(a):
              "bugfix": one_line(a.bugfix, 600), "steps": [], "status": "planned", "versions": [], "verdict": "",
              "result": "", "lesson": "", "created": now(), "by": ROLE or "owner", "cycle": CYCLE,
              "similar": [{"id": x["id"], "score": s} for s, x in hits[:3] if s >= SIM_SHOW],
-             "tasks": [t.strip() for t in (a.task or "").split(",") if t.strip()]}
+             "tasks": [t.strip() for t in (a.task or "").split(",") if t.strip()],
+             "target": one_line(a.target, 600)}
         note(e, "created")
         save("experiments", e)
         if a.directive:
@@ -445,6 +456,18 @@ def cmd_exp(a):
             die("give --result (the numbers, against what) and --lesson (one line: what we learned)")
         e.update(verdict=a.verdict, result=one_line(a.result, 800), lesson=one_line(a.lesson, 400), status="done",
                  ended=now())
+        if a.diagnosis:   # 8.1: the autopsy of the version's run, so the verdict shows which failures moved
+            try:
+                sm = json.loads(Path(a.diagnosis).read_text())
+                e["diagnosis"] = {"run": sm.get("run"), "suite": sm.get("suite"), "totals": sm.get("totals"),
+                                  "opens": sm.get("opens"), "unclean": sm.get("unclean"),
+                                  "boards": {x["board"]: {"opens": x.get("opens"), "classes": x.get("classes")}
+                                             for x in sm.get("boards") or [] if x.get("opens")}}
+            except (OSError, ValueError, KeyError, TypeError) as ex:
+                die(f"--diagnosis {a.diagnosis}: {ex} (it is runs/autopsy/<run>/<suite>/summary.json)")
+        elif e.get("lever") in NEEDS_TARGET and e.get("lever") != "learn":
+            print("note: no --diagnosis given; run tools/autopsy.py on the version's run and pass its summary.json, so "
+                  "the owner sees which failures moved", file=sys.stderr)
         if a.version:
             vid = norm_vid(a.version)[0]
             if vid not in e.get("versions", []):
@@ -461,6 +484,30 @@ def cmd_exp(a):
         note(e, "stopped: " + e["lesson"])
         save("experiments", e)
         print(f"{e['id']} stopped")
+        return
+    if a.op == "card":   # 8.1: what a learned model does, from what, and how it compares with a plain baseline
+        need("builder", "referee", "lead")
+        card = dict(e.get("card") or {})
+        for k, attr in (("task", "task_desc"), ("inputs", "inputs"), ("label", "label"), ("data", "data"),
+                        ("metric", "metric"), ("baseline_name", "baseline_name"), ("why_failed", "failure")):
+            v = getattr(a, attr, "")
+            if (v or "").strip():
+                card[k] = one_line(v, 400)
+        for k, attr in (("baseline", "baseline"), ("train", "train"), ("heldout", "heldout")):
+            v = getattr(a, attr, "")
+            if (v or "").strip():
+                try:
+                    card[k] = float(v)
+                except ValueError:
+                    die(f"--{attr} is a number (the metric's value)")
+        if not card:
+            die("give the card's fields: --task-desc (what it predicts, from what), --inputs, --label, --data (boards, "
+                "samples, how they are split), --metric, --baseline-name and --baseline (a plain rule's score), --train "
+                "and --heldout (the model's score), --failure (why it fell short, when it did)")
+        e["card"] = card
+        note(e, "model card: " + ", ".join(sorted(card)))
+        save("experiments", e)
+        print(f"{e['id']} card: " + json.dumps(card))
         return
     if a.op == "budget":
         need("lead")
@@ -750,7 +797,9 @@ def cmd_brief(a):
             print(f"       plan: {one_line(d['plan'], 130)}" + (f" [{exps}]" if exps else " [no experiment yet]"))
     print()
     run = [e for e in es if e.get("status") in E_OPEN]
-    print(f"OPEN EXPERIMENTS ({len(run)} of at most {MAX_RUNNING})")
+    counted = [e for e in run if e.get("lever") != "diagnose"]
+    print(f"OPEN EXPERIMENTS ({len(counted)} of at most {MAX_RUNNING}"
+          + (f", plus {len(run) - len(counted)} finding out what fails" if len(run) > len(counted) else "") + ")")
     if not run:
         print("  none: start the main bet and the learning bet (program.md, Direction)")
     for e in run:
@@ -758,6 +807,8 @@ def cmd_brief(a):
         flag = "  OVER BUDGET" if used > bud else ""
         print(f"  {e['id']} [{e.get('lever')}] {one_line(e.get('title'), 70)}  steps {used}/{bud}{flag}  {e.get('status')}"
               + (f"  ({e['directive']})" if e.get("directive") else ""))
+        if e.get("target"):
+            print(f"       target: {one_line(e['target'], 120)}")
         for vid in e.get("versions") or []:
             print(f"       version {vid}" + (" (waiting for the Referee)" if e.get("status") == "scoring" else ""))
     print()
@@ -792,9 +843,57 @@ def cmd_brief(a):
     if streaks:
         print("REPEAT WATCH: " + "; ".join(streaks) + ". Don't spend more there without a new idea.")
         print()
+    diag = diagnosis_lines()
+    if diag:
+        print()
+        for ln in diag:
+            print(ln)
     bl = budget_line()
     if bl:
         print(bl)
+
+
+def diagnosis_lines():
+    """8.1: where the champion's open connections come from, by cause (tools/autopsy.py's newest summary of it)."""
+    idx_p = ROOT / "runs/autopsy/index.json"
+    try:
+        idx = json.loads(idx_p.read_text())
+    except (OSError, ValueError):
+        return ["WHERE IT FAILS: no autopsy yet (pcb runs one on the champion; or: uv run python tools/autopsy.py run "
+                "runs/eval/<run>/<suite>)"]
+    champ = ""
+    try:
+        cj = json.loads((ROOT / "scoreboard/champions.json").read_text())
+        suites = sorted((cj.get("suites") or {}).items(), key=lambda kv: not str(kv[0]).startswith("dev"))
+        for _s, c in suites:   # the routing suite's champion (dev-v2), else the first one named
+            m = re.match(r"([a-z0-9-]+?)[@-]v(\d+)", str(c.get("champion") or "")) if isinstance(c, dict) else None
+            if m:
+                champ = f"{m.group(1)}@v{m.group(2)}"
+                break
+    except (OSError, ValueError):
+        pass
+    cand = [x for x in idx if champ and str(x.get("run", "")).startswith(champ + "-")] or idx
+    if not cand:
+        return []
+    x = max(cand, key=lambda x: x.get("made") or "")
+    try:
+        s = json.loads((ROOT / "runs/autopsy" / x["path"]).read_text())
+    except (OSError, ValueError, KeyError):
+        return []
+    t = s.get("totals") or {}
+    words = {"free": "a free path existed (the router stopped)", "via": "needed a via that fits (layer assignment)",
+             "wires": "blocked by other nets' wires (order, rip-up)", "walled": "walled in by pads or edge (pours, necking)"}
+    out = [f"WHERE IT FAILS: {s.get('run')} on {s.get('suite')}: {s.get('opens')} open connections on "
+           f"{s.get('unclean')} unclean boards (tools/autopsy.py summary for more)"]
+    for k in ("free", "via", "wires", "walled"):
+        if t.get(k):
+            out.append(f"  {t[k]:5} {words[k]}")
+    for bb in sorted([y for y in s.get("boards") or [] if y.get("opens")], key=lambda y: -y["opens"])[:6]:
+        v = bb.get("vias") or {}
+        out.append(f"  {bb['board'][:34]:34} {bb['opens']:4} open: " + ", ".join(f"{k} {n}" for k, n in (bb.get("classes") or {}).items() if n)
+                   + f"; vias {v.get('ours')} vs designer {v.get('designer', '?')}")
+    out.append("  Name the cause and boards you attack (--target); judge by how that cause moves.")
+    return out
 
 
 # ------------------------------------------------------------------ check, and history from before 8.0
@@ -822,7 +921,7 @@ def cmd_check(a):
                 probs.append(f"{v['id']}: its map doesn't check")
         if v.get("experiment") and v["experiment"] not in ids["experiments"]:
             probs.append(f"{v['id']}: experiment {v['experiment']} doesn't exist")
-    run = [e for e in ids["experiments"].values() if e.get("status") in E_OPEN]
+    run = [e for e in ids["experiments"].values() if e.get("status") in E_OPEN and e.get("lever") != "diagnose"]
     if len(run) > MAX_RUNNING:
         probs.append(f"{len(run)} experiments open (at most {MAX_RUNNING})")
     for p in probs:
@@ -961,11 +1060,13 @@ def main(argv=None):
     for k in ("text", "when", "source", "reading", "plan", "question", "result", "exp", "note"):
         d.add_argument("--" + k, default="")
     e = sub.add_parser("exp")
-    e.add_argument("op", choices=["similar", "new", "list", "show", "step", "verdict", "stop", "budget"])
+    e.add_argument("op", choices=["similar", "new", "list", "show", "step", "verdict", "stop", "budget", "card"])
     e.add_argument("id", nargs="?")
     e.add_argument("--all", action="store_true")
     for k in ("title", "lever", "hypothesis", "change", "check", "directive", "line", "why-new", "why-budget", "bugfix",
-              "note", "verdict", "result", "lesson", "why", "version", "task"):
+              "note", "verdict", "result", "lesson", "why", "version", "task", "target", "diagnosis",
+              "task-desc", "inputs", "label", "data", "metric", "baseline-name", "baseline", "train", "heldout",
+              "failure"):
         e.add_argument("--" + k, default="")
     e.add_argument("--budget", type=int, default=0)
     e.add_argument("--add", type=int, default=0)

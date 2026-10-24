@@ -90,6 +90,22 @@
    "by": "lead",
    "cycle": "20261024-130455-c1",
    "what": "budget +3: Check (a) passed on held-back authors (test gap +18.7 points vs bar +10). Left: s6 check (b) on the 17 hard boards, s7 prior option in the route job + dry on 2, s8 launch the 17-board route job with the prior (builder slot), s9 read it vs the route job without the prior and Router v40."
+  },
+  {
+   "when": "2026-10-24T13:47:40",
+   "by": "lead",
+   "cycle": "20261024-134519-c1",
+   "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-24T13:47:40",
+   "by": "lead",
+   "cycle": "20261024-134519-c1",
+   "what": "also carries out D010"
   }
+ ],
+ "directives": [
+  "D009",
+  "D010"
  ]
 }
