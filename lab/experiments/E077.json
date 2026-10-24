@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T13:22:06",
+   "cycle": "20261024-131744-c1",
+   "by": "builder",
+   "note": "write bus-ceiling test job and dry-run"
+  },
+  {
+   "when": "2026-10-24T13:27:55",
+   "cycle": "20261024-131744-c1",
+   "by": "builder",
+   "note": "job router/e077_ceiling.py written; dry-run 2 boards, all arms run"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
