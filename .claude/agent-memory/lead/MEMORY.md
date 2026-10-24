@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: router/ job script needs a fix → builder fix + dry check AFTER imports (sys.path!), Referee launches it same cycle](plan_router_script_launch_by_referee_same_cycle.md) — E071 10-24
 - [PLAN: "rerun via gpu-run" note → check router/|eval/ path + role slot; else foreground --shard k/N, timeout 560 each](plan_rerun_spec_check_gpu_run_rules_else_foreground_shards.md) — E072 10-24
 - [PLAN: lever on long no-gain streak + designer files exist → step 1 = ceiling job (our router on designers' placements), pre-ruled stop](plan_lever_ceiling_before_next_idea.md) — E071 10-24
 - [PLAN: exp similar → 2 short mechanism-word queries + rg router/ before why-new (long prose missed E039 part-turns)](plan_exp_similar_query_phrasing_mechanism_words.md) — E070 10-24
