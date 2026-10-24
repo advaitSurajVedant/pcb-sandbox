@@ -11,8 +11,15 @@
  "why_budget": "1 stored-board read, 1 register step, 1 spare for a fix",
  "why_new": "E066 ran the finisher only on dev-v2 (routing on the designers' placement), where 45 of 56 are clean and the rest walled in; this runs it on our own placements (place-v2), a different set of 16 unclean boards with fewer opens on the medium ones, and no new finisher code.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T08:53:22",
+   "cycle": "20261024-085049-c1",
+   "by": "builder",
+   "note": "run finisher on one stored run of unclean place-v2 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
