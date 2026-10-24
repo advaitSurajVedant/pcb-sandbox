@@ -57,97 +57,52 @@ anything under .claude/ or ops/, and every test-suite run.
 ## Test-set exclusions
 - Do not fetch: PCBWorld D3, PCBench.
 
-## Current milestone
-M2 (from 2026-10-14, the clean-boards plan): more clean boards. Every promotion must add clean boards on dev-v2 or
-place-v2 under the clean rule; after each one the lead writes the clean count per size band in STATUS.md (Now).
+## Where we are (pcb 8.0, 2026-10-23)
+- Router: Router v40 is the provisional champion, 45 of 56 boards clean on dev-v2 under e11. From Oct 16 to Oct 23 the
+  line gained 2 boards, partly from scoring changes; Router v37 to v46 were small changes to the same Freerouting step.
+- Placement: 21 of 35 (Joint search v5, Oct 17); nothing since.
+- Learning: PyTorch runs on the GPU; no model has helped a board yet.
+- The bundle core (approved 2026-10-23) is starting.
+Milestone M2: more clean boards, from our own bundle core rather than from Freerouting's settings.
 
-## Method direction
-Changed on 2026-10-14, 2026-10-15, 2026-10-21 and on 2026-10-23 (the bundle-core plan); why: docs/PCB_BUNDLE_CORE_PLAN.md
-and docs/PCB_STRUCTURE_FIRST_PLAN.md. The lead runs each line in comms/plans/methods.md. It may reorder lines that
-haven't started, or add new ones, with one line of reasoning in the ledger. Edit this list to steer it.
-The idea behind all of it: route the way a designer does. Wires that travel together go as one bundle, side by side at
-the minimum gap, with their vias in one block; when something needs room, a whole bundle moves as one piece.
-Why a core of our own now: on 2026-10-21 even the designers' own groups cleaned none of the unclean boards, because
-Freerouting's search runs out of time on the large boards (about 50 connections left open). Groups only help if the
-router that places them is ours.
-1. bundle core (new, active, the main builder budget; protected: 12 builder steps, milestones below): our own router
-   for bundles, used first on the large boards, with Freerouting kept for the single wires left at the end.
-   a. Board model: a routing grid per copper layer at the rule set's pitch (fine enough for the minimum width and gap),
-      the parts' pads and keep-outs as obstacles, each net's rule-set width.
-   b. Bundles: the groups (the "share a part" rule now, the grouping model's groups when they beat it), each a ribbon
-      with its lanes in pin order. A corridor search (A* over a coarse grid of passages with their capacity in lanes)
-      finds each bundle's path; the ribbon is then drawn lane by lane at the minimum pitch, corners concentric, vias of
-      a layer change in one staggered block, fan-in and fan-out in order at the ends.
-   c. Order and moves: the hardest bundles first. When a bundle or wire has no room, the core tries moves in this
-      order: shift a blocking bundle sideways as a whole, re-route a blocking bundle along another corridor, change its
-      layer with a via block, and only then rip up single wires. A move is kept when nothing that was connected breaks
-      and the structure numbers don't get worse.
-   d. Hand-off: what is left (single wires, short stubs) goes to Freerouting with every bundle fixed; then our
-      finishing step, the repair loop with the scorer's own check, teardrops last.
-   e. Milestones (they replace the park clauses inside the protected budget):
-      M1 by step 4: the core alone routes the bundles of the small and medium boards legally (no T0 or T1, the scorer's
-      check), hands the rest to Freerouting, and at least matches the champion's clean boards there.
-      M2 by step 8: on the large boards, fewer open connections at 600 s than the champion on at least 8 of them, and
-      one more large board clean.
-      M3 by step 12: the guided search (line 2) beats the core's fixed move order on open connections or clean boards.
-      A missed milestone is reported in STATUS.md with what blocked it; the line parks only after step 12 with neither
-      M2 nor M3 met.
-2. search and value net (the GPU budget; starts at M1; protected: 8 builder steps): the core's moves (which bundle
-   next, which move, where) become a search in the AlphaZero style: a small network on the GPU proposes moves and
-   estimates how close a board is to clean; it learns from the core's own runs (self-play on the training boards,
-   never the hidden test's) and from the designers' boards. Its reward: connections made, then the structure numbers.
-   It is judged against the fixed move order of 1c on the same boards and time.
-3. router line (fr-keepout, the champion; kept for comparison and as the fallback): small fixes only, no new windows.
-4. grouping model (parked; reopens when the core is in): it pays once groups are placed by our own router.
-5. placement (Placer and Joint search, one side line; at least 1 builder step in 4 once M1 is met): placements that make
-   bundles easy, scored on place-v2.
-Not now: new suites, scorer features beyond the rules in this file.
+## Direction (the v8 plan, 2026-10-23)
+Changed with pcb 8.0 (the v8 plan); why: docs/PCB_V8.md. The bets, in order of builder steps. The lead runs them as
+experiments (tools/lab.py), at most 3 open at once:
+1. Main bet: the bundle core (approved 2026-10-23; docs/PCB_BUNDLE_CORE_PLAN.md): our own router for bundles, with
+   Freerouting only for the single wires left; milestones M1 (by its 4th builder step), M2 (8th) and M3 (12th). It gets
+   at least every other builder step.
+2. Learning bet (the GPU), starting now rather than after the core: first a net that predicts, from a board (its parts,
+   pads, rules and connections), which connections end up open; trained on the stored scored runs and the designers'
+   boards (never the hidden test's) and judged on boards it didn't train on. Its first use: the core's order (hardest
+   bundles first) and which boards to work on. From M1 on: the search and value net over the core's moves (approved
+   2026-10-23).
+3. One more: the owner's newest directive that needs an experiment of its own; else placement for bundles (place-v2).
+Frozen: the Freerouting step and its settings (Router v40 stays the champion and the fallback): bug fixes only. Parked
+until the core is in: the grouping model.
 
-## Plateau and pivot rules
-Simplified on 2026-10-14 (the clean-boards plan; the layout numbers came with the group-routing plan, 2026-10-15);
-promotion changed on 2026-10-16 (the provisional-champion plan); the structure score and the protected budgets came on
-2026-10-21 (the structure-first plan); this replaces the longer rules that were here.
-- First, clean boards under the Goal contract. A version is a gain when, against its line's best on the same suite, it
-  makes at least 2 more boards clean in every run (or 1 more large board), makes no board that was clean in every run
-  unclean, adds no T0 or T1 failure, and its mean T2 falls by at most 0.005.
-- Then the structure score, for every scored board, clean or not: how the board is laid out, each number as a ratio to
-  the designer's own board (1.0 = as tidy as the designer): open spaces (the separate usable regions left per copper
-  layer; fewer is better: two wires side by side leave 2, the same two with a gap between them leave 3), wires side by
-  side (the share of wire length next to another net's wire at up to 1.25 times the minimum gap), wasted gaps (slivers
-  too narrow for another wire), via spots (vias within 1.5 mm of each other count as one spot) and bundle breaks (wires
-  of one group that split, cross or swap lanes before their far end). At equal clean boards, a version whose structure
-  score is better on at least two numbers and worse on none is a gain; a version that is better on structure on the
-  boards it doesn't finish counts as a step forward on its line (no plateau step), even with no new clean board.
-- Fast loop: the builder tries each change first on the boards it targets plus 5 boards that are clean now (its own
-  runs with the scorer, informational: minutes, not hours), and looks at the structure numbers as well as clean
-  boards; it submits a candidate when it fixes a target board, or improves the structure there, and breaks none. The
-  Referee screens a candidate with one run of the whole suite, and runs it 3 times only to confirm a gain.
-- Promotion (provisional champions, 2026-10-16): a confirmed gain makes the version its line's champion at once,
-  marked provisional in scoreboard/champions.json (status "provisional", with the last champion the hidden test
-  confirmed beside it); the pin of the placement suites' inner router moves to a new router champion the same way.
-  Nothing waits for the hidden test. It checks the newest provisional champion against the last confirmed one at the
-  next run available (at most 4 hidden-test runs a calendar month, one per decision; one run covers the provisional
-  champions before it): "not worse" (no fewer clean boards, no more T0 or T1 failures) confirms it; a no rolls the line
-  back to the last confirmed champion, the pin with it, and the versions promoted since are screened again against it.
-- Protected budgets: a line started on your ask, or restarted by a plan of yours, gets at least 6 builder steps before
-  any park clause applies (the grouping model: 8, its first 2 for data). Early-park clauses never fire in the first
-  window.
-- Plateau: 6 builder steps in a row on a line without a gain or a structure step forward. Then the lead writes in the
-  ledger, in at most 5 lines, which failure cluster the next steps attack, or parks the line with the condition that
-  would reopen it.
-- Never idle: when every line is parked, the lead doesn't wait: it takes up the newest idea you sent that hasn't had its
-  protected budget yet (your messages and answers in STATUS.md and the ledger's history), or reopens the parked line
-  closest to a gain, and says which in STATUS.md. It asks you only when no idea of yours is left.
-- Measuring is capped: at most 1 step in 5 (Referee steps, and builder steps on eval/, scoreboard/ or reports) goes to
-  measuring, re-measuring or scorer work; the rest goes to making boards clean and tidy. The lead keeps the share of the
-  last 20 steps in STATUS.md (Now) and cuts measuring tasks while it is above that.
-- The scorer is frozen: after the releases approved in this file (e9; e10 once you say yes; the structure score in the
-  release after it) no evaluator release, suite change, re-measuring campaign or report-format change, unless you ask
-  for one or a scorer bug makes a board count wrongly. Scores compare within a release.
-- No waiting cycles: when the next useful step needs your answer and nothing else is left (see "Never idle"), the lead
-  asks once and writes a line starting with "WAITING FOR OWNER:" at the top of STATUS.md's Now section. pcb then pauses
-  the cycles until you answer. The lead removes that line once the answer is in.
-- None of this needs your approval beyond "Needs your approval". The lead notes gains, plateaus and parks in STATUS.md.
+## How we work (8.0)
+Replaces the plateau and pivot rules, the method lines and their ledger (kept in docs/before-8.0/).
+- Directives: every message from the owner (pcb tell, the dashboard) is a directive in lab/directives/. The lead answers
+  each new one at its next PLAN with its reading and its plan, whose first step runs that cycle or the next. No role
+  parks, defers or narrows a directive or queues it behind other work. The lead may ask one question when one is
+  unclear, and marks it done with the evidence; only the owner closes it.
+- Experiments: all work is an experiment in tools/lab.py: one idea, the change, the check, a budget of 2 to 6 builder
+  steps. An idea close to a past one is refused unless it says what is different. An experiment ends with the Referee's
+  verdict or a stop, and a one-line lesson. No plateau windows, park clauses or method lines.
+- Versions: every version is registered with its map (its stages, loops, settings and parent); the dashboard draws it
+  and what changed.
+- A gain, against its parent and the line's champion on the same suite and release: at least 2 more boards clean in
+  every run (or 1 more large board), no board lost that was clean in every run, no T0 or T1 failure added. At equal clean
+  boards, a better structure score (two of its numbers better, none worse) is a step forward. The Referee screens with
+  one run and confirms a gain with 2 more.
+- Promotion and the hidden test: as approved on 2026-10-16 (provisional champions; at most 4 hidden-test runs a month).
+- The scorer is frozen: no evaluator release, suite change or re-measuring unless the owner asks or a scorer bug makes a
+  board count wrongly.
+- Spend: pcb paces the day (pcb budget: $140 a day at list price unless the owner changes it); when it is used up, the
+  cycles wait for midnight. Steps stay lean: the lead reads the brief, the handoffs and what they point to.
+- Never idle: with nothing open, the lead starts the next bet of Direction. "WAITING FOR OWNER:" only when every open
+  experiment is blocked on the owner.
+- None of this needs the owner's approval beyond "Needs your approval".
 
 ## Approved by you (2026-10-08)
 These need no request; everything else under "Needs your approval" still does.
@@ -212,3 +167,10 @@ The bundle-core plan; these need no request:
   single wires at the end; the protected 12 builder steps and the milestones M1 to M3 in place of park clauses.
 - The search and value net on the GPU (Method direction 2), trained on the core's own runs and the designers' boards,
   never the hidden test's; PyTorch on ROCm as installed.
+
+## Approved by you (2026-10-23, 8.0)
+The v8 plan; these need no request:
+- The lab's records (tools/lab.py and lab/): directives, experiments and version maps; pcb writes the owner's directives.
+- The learning bet starts now, on the stored runs and the designers' boards (never the hidden test's), on the GPU.
+- The Freerouting step is frozen except for bug fixes.
+- pcb's daily budget.
