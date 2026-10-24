@@ -5,7 +5,7 @@ from pathlib import Path
 import pcbnew
 
 from router.fr_keepout import plan_input, keepout
-from . import model, ribbons, corridor, draw
+from . import model, ribbons, corridor, draw, reach
 
 NM = 1e6
 
@@ -88,6 +88,7 @@ def odd_via_nets(path):
     return out
 
 
+WALLS_OFF = True   # E059 step 3: yield bundles that wall off a connection handed to Freerouting
 WHOLE_ONLY = True  # E059: a bundle with any member left open goes to Freerouting whole
 
 
@@ -130,6 +131,16 @@ def plan(path, required=None, core_s=None):
     st["via_dims"] = d["via"]
     if WHOLE_ONLY:
         lanes = whole_bundles(rb, lanes, st)
+    if WALLS_OFF:
+        vs, ow = st.get("vias", []), st.get("via_owner", [])
+        gone = reach.yield_walls(d, rb, lanes, vs, ow, list(d["conns"]) + list(nd))
+        st["vias"], st["via_owner"] = vs, ow
+        st["walls_off"] = len(gone)
+        st["core_total"] = len({ln["conn"] for ln in lanes})
+        if gone:
+            lr = dict(st.get("left_reasons") or {})
+            lr["walls_off"] = len(gone)
+            st["left_reasons"] = lr
     st.update(corridors_placed=len(r["placed"]), corridors_left=len(r["left"]), conns=len(d["conns"]),
               skipped_conns=skipped, nondefault_conns=len(nd), core_conns=len({ln["conn"] for ln in lanes}),
               runtime_s=int(round(time.monotonic() - t0)))

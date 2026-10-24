@@ -23,6 +23,12 @@
    "cycle": "20261023-200655-c1",
    "by": "builder",
    "note": "9-board read: 65% share, AVR-ZIF lost one open; not registered"
+  },
+  {
+   "when": "2026-10-23T20:15:17",
+   "cycle": "20261023-201220-c1",
+   "by": "builder",
+   "note": "yield bundles that wall off handed-off connections"
   }
  ],
  "status": "running",
