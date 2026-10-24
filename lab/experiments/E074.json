@@ -29,6 +29,12 @@
    "cycle": "20261024-113757-c1",
    "by": "builder",
    "note": "plan-following hand-off built; dry run: laid 0/0/32 wires on 120-ch/LED/Horticulture (10 conns closed), 0 shorts, 0 clearance; job script ready (--dry passes 17)"
+  },
+  {
+   "when": "2026-10-24T12:07:02",
+   "cycle": "20261024-115611-c1",
+   "by": "builder",
+   "note": "PART1 not read (job running to ~12:33; boards launched after 12:00 use the new one-at-a-time code). PART2: dry2 laid share 120-ch 35% (88/249), Horticulture 96 closed, LED 4% (pad escape blocked at 0.3 clearance); 0 shorts, 0 clearance, 119 s max; gate FAILED on LED only"
   }
  ],
  "status": "running",

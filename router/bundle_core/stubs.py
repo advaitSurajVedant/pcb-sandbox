@@ -81,7 +81,7 @@ def _pt_ok(ck, ix, p, layer, net, exempt):
 LAST_CAP = [False]  # E065: did the last failed search stop at its expansion cap (True) or run out of room (False)
 
 
-def stub(ck, ix, layer, net, P, Q, exempt, step=None, max_exp=6000):
+def stub(ck, ix, layer, net, P, Q, exempt, step=None, max_exp=6000, confine=None):
     step = step or (ck.w + ck.c) / 2
     if math.dist(P, Q) < 1e-6:
         return [P, Q]
@@ -91,7 +91,8 @@ def stub(ck, ix, layer, net, P, Q, exempt, step=None, max_exp=6000):
     def ok(k):
         v = okc.get(k)
         if v is None:
-            v = okc[k] = _pt_ok(ck, ix, (P[0] + k[0] * step, P[1] + k[1] * step), layer, net, exempt)
+            q = (P[0] + k[0] * step, P[1] + k[1] * step)
+            v = okc[k] = (confine is None or confine(q)) and _pt_ok(ck, ix, q, layer, net, exempt)
         return v
 
     def pos(k):
@@ -208,7 +209,7 @@ def _seg_vs_vias(ck, a, b, net, via):
     return True
 
 
-def route2(ck, ix, net, P, Q, via, step=None, max_exp=40000, via_cost=4.0):
+def route2(ck, ix, net, P, Q, via, step=None, max_exp=40000, via_cost=4.0, confine=None):
     """Pad P to pad Q (centres) on F.Cu/B.Cu with through vias. Returns (runs, vias) where runs = [(layer, poly)]
     or None. Legality of every run is re-checked with ck.violations before returning."""
     from router.fr_keepout import lanes as L
@@ -228,7 +229,7 @@ def route2(ck, ix, net, P, Q, via, step=None, max_exp=40000, via_cost=4.0):
         v = okc.get(key)
         if v is None:
             p = pos(k)
-            v = okc[key] = _pt_ok(ck, ix, p, ly, net, ex) and all(
+            v = okc[key] = (confine is None or confine(p)) and _pt_ok(ck, ix, p, ly, net, ex) and all(
                 math.dist(p, vv) >= via[0] / 2 + ck.w / 2 + ck.c - 1e-6 or onet == net for vv, onet in getattr(ck, "vias", ()))
         return v
 

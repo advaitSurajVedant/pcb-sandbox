@@ -17,3 +17,26 @@ def test_tiles_of_edges():
 def test_sub_filters_neighbours():
     s = Sub(G(), {(0, 0), (0, 1)})
     assert [n[:2] for n in s.neighbours(0, 0)] == [(0, 1)]
+
+
+def test_confine_blocks_stub_nodes():
+    from router.bundle_core import stubs
+
+    class CK:
+        w, c, gap = 0.2, 0.2, 0.1
+        bbox = (0, 0, 10, 10)
+        pads, keep, edges = [], [], []
+
+        class kept:
+            @staticmethod
+            def near(*a):
+                return []
+
+        def violations(self, *a, **k):
+            return 0
+
+    ck = CK()
+    ix = stubs.Index(ck)
+    P, Q = (1.0, 1.0), (3.0, 1.0)
+    assert stubs.stub(ck, ix, "F.Cu", "n", P, Q, (P, Q), step=0.4, confine=lambda q: q[1] < 1.1)
+    assert stubs.stub(ck, ix, "F.Cu", "n", P, Q, (P, Q), step=0.4, confine=lambda q: q[0] < 1.5) is None
