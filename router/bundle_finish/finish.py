@@ -81,7 +81,7 @@ def _ends(b, ia, ib):
     return _resolve(b, ia, pb), _resolve(b, ib, pa)
 
 
-def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5, -1))):
+def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5, -1)), window=False):
     t0 = time.monotonic()
     work = Path(dst)
     q = pcbnew.LoadBoard(str(src))
@@ -98,18 +98,39 @@ def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5
     out = dict(before_unconn=bu, tried=0, kept=0, drc_before=bc, chain=0)
     depth_max = int(os.environ.get("BUNDLE_CHAIN", "0") or 0)   # E067: 0 = v1 behaviour
     tmp = Path(str(work) + ".n.kicad_pcb")
+    wb = None
+    if window:   # E069: end points of every open, from the board before any move
+        pb0 = pcbnew.LoadBoard(str(work))
+
+        def W(ia, ib):
+            e = _ends(pb0, ia, ib)
+            if not e[0] or not e[1]:
+                return None
+            mg = grow[0]
+            return (min(e[0][0], e[1][0]) - mg, min(e[0][1], e[1][1]) - mg, max(e[0][0], e[1][0]) + mg,
+                    max(e[0][1], e[1][1]) + mg)
+    else:
+        def W(ia, ib):
+            return None
+    grow = [3.0]
     for net, ia, ib in opens(base):
+        grow[0] = 3.0
         if time.monotonic() - t0 > budget_s:
             break
         for d, sg in [(0.0, 0)] + list(tries):
             if time.monotonic() - t0 > budget_s:
                 break
-            m = Model(work, SCALE, CMIN)
+            m = Model(work, SCALE, CMIN, W(ia, ib))
             A, Bq = _ends(m.b, ia, ib)
             if not A or not Bq:
                 log({"net": net, "why": "item gone"})
                 break
             r = m.solve(net, A[:2], Bq[:2], 1500000, A[2], Bq[2])
+            if window and r["reach"] in ("walled", "capped") and grow[0] < 8.0:   # grow the window once
+                grow[0] = 8.0
+                m = Model(work, SCALE, CMIN, W(ia, ib))
+                A, Bq = _ends(m.b, ia, ib)
+                r = m.solve(net, A[:2], Bq[:2], 1500000, A[2], Bq[2])
             if r["reach"] in ("walled", "capped"):
                 log({"net": net, "reach": r["reach"]})
                 break
@@ -121,7 +142,7 @@ def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5
                 moved = shift_bundle(m.b, r["members"], d, sg)
                 pcbnew.SaveBoard(str(tmp), m.b)
                 _sidecars(work, tmp)
-                m = Model(tmp, SCALE, CMIN)
+                m = Model(tmp, SCALE, CMIN, W(ia, ib))
                 A, Bq = _ends(m.b, ia, ib)
                 r = m.solve(net, A[:2], Bq[:2], 1500000, A[2], Bq[2])
                 depth = 1
@@ -134,7 +155,7 @@ def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5
                     depth += 1
                     pcbnew.SaveBoard(str(tmp), m.b)
                     _sidecars(work, tmp)
-                    m = Model(tmp, SCALE, CMIN)
+                    m = Model(tmp, SCALE, CMIN, W(ia, ib))
                     A, Bq = _ends(m.b, ia, ib)
                     r = m.solve(net, A[:2], Bq[:2], 1500000, A[2], Bq[2])
                 if depth > 1:
