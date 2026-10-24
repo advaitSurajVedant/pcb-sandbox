@@ -11,8 +11,21 @@
  "why_budget": "1 build plus core-only measure and dry, 1 read of the arm-3 job (launched as STEP 0 of the next builder task)",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T16:37:13",
+   "cycle": "20261024-163204-c1",
+   "by": "builder",
+   "note": "add arm 3 (bundle core on bus nets) to e077_ceiling, measure core alone, dry check"
+  },
+  {
+   "when": "2026-10-24T16:49:51",
+   "cycle": "20261024-163204-c1",
+   "by": "builder",
+   "note": "core alone: bus nets laid 0/83 bobc, 2/23 clock_cb2, 0/120 kitspace (74-104 s); arm3 dry input has wires only on clock_cb2"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
