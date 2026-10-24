@@ -1,0 +1,232 @@
+"""E066: what blocks an open connection on a routed board. Run with KiCad's python (/usr/bin/python3: pcbnew + numpy).
+
+Grid (cell ~ half a pitch) on F.Cu/B.Cu. Other nets' pads, the board edge are hard walls; other nets' tracks and vias
+are soft (a path may cross them at a cost). The cheapest path from one open end to the other crosses some wires; wires
+are grouped into bundles (same layer, near parallel, within 2 pitches, different nets). Reports per open:
+  reach  'free'   a legal path exists with no copper crossed (the grid A* would have found it)
+         'bundle' crossing only soft copper: n_wires, n_bundles, n_single (bundles of 1 wire)
+         'walled' no path even through all tracks (pads/edge wall it in)
+"""
+import heapq
+import math
+import sys
+import time
+
+import numpy as np
+import pcbnew
+
+MM = 1e6
+SOFT = 30.0     # extra cost (cells) for one soft cell
+VIA = 12.0
+
+
+def _pitch(b):
+    ds = b.GetDesignSettings()
+    nc = ds.m_NetSettings.GetDefaultNetclass()
+    w = max(nc.GetTrackWidth() or 0, ds.m_TrackMinWidth)
+    c = max(nc.GetClearance() or 0, ds.m_MinClearance)
+    try:   # worst case over every net class (what fr_keepout's Checker does)
+        for _, k in ds.m_NetSettings.GetNetclasses().items():
+            w = max(w, k.GetTrackWidth() or 0)
+            c = max(c, k.GetClearance() or 0)
+    except Exception:  # noqa: BLE001
+        pass
+    return w / MM, c / MM
+
+
+class Model:
+    def __init__(self, path):
+        self.b = b = pcbnew.LoadBoard(str(path))
+        self.w, self.c = _pitch(b)
+        bb = b.GetBoardEdgesBoundingBox()
+        self.x0, self.y0 = bb.GetX() / MM, bb.GetY() / MM
+        self.x1, self.y1 = self.x0 + bb.GetWidth() / MM, self.y0 + bb.GetHeight() / MM
+        self.cell = max(0.12, (self.w + self.c) / 2)
+        self.nx = int((self.x1 - self.x0) / self.cell) + 3
+        self.ny = int((self.y1 - self.y0) / self.cell) + 3
+        self.items = []   # (kind, layer_idx_list, geom, net, width/radius)
+        for fp in b.GetFootprints():
+            for pd in fp.Pads():
+                r = pd.GetBoundingBox()
+                ly = [i for i, L in enumerate((pcbnew.F_Cu, pcbnew.B_Cu)) if pd.IsOnLayer(L)]
+                self.items.append(("pad", ly, (r.GetLeft() / MM, r.GetTop() / MM, r.GetRight() / MM, r.GetBottom() / MM),
+                                   pd.GetNetname(), 0))
+        for t in b.GetTracks():
+            if t.GetClass() == "PCB_VIA":
+                p = t.GetPosition()
+                self.items.append(("via", [0, 1], (p.x / MM, p.y / MM), t.GetNetname(), t.GetWidth(pcbnew.F_Cu) / MM / 2))
+            elif t.GetClass() == "PCB_TRACK":
+                a, e = t.GetStart(), t.GetEnd()
+                ly = 0 if t.GetLayer() == pcbnew.F_Cu else 1 if t.GetLayer() == pcbnew.B_Cu else None
+                if ly is not None:
+                    self.items.append(("trk", [ly], ((a.x / MM, a.y / MM), (e.x / MM, e.y / MM)), t.GetNetname(),
+                                       t.GetWidth() / MM / 2))
+        self._bundles()
+        self.hard = np.zeros((2, self.nx, self.ny), np.int16)
+        self.soft = np.zeros((2, self.nx, self.ny), np.int16)
+        self.lab = np.zeros((2, self.nx, self.ny), np.int32)
+        self.stamps = {}
+        for i, it in enumerate(self.items):
+            self._stamp(i, +1)
+
+    # --- bundles: union-find over near-parallel tracks of different nets on one layer
+    def _bundles(self):
+        trk = [i for i, it in enumerate(self.items) if it[0] == "trk"]
+        par = {i: i for i in trk}
+
+        def f(i):
+            while par[i] != i:
+                par[i] = par[par[i]]
+                i = par[i]
+            return i
+        grid = {}
+        for i in trk:
+            (a, e), ly = self.items[i][2], self.items[i][1][0]
+            for cx in range(int(min(a[0], e[0]) // 2) - 1, int(max(a[0], e[0]) // 2) + 2):
+                for cy in range(int(min(a[1], e[1]) // 2) - 1, int(max(a[1], e[1]) // 2) + 2):
+                    grid.setdefault((ly, cx, cy), []).append(i)
+        reach = 2 * (self.w + self.c)
+        for ids in grid.values():
+            for ii in range(len(ids)):
+                for jj in range(ii + 1, len(ids)):
+                    i, j = ids[ii], ids[jj]
+                    if f(i) == f(j) or self.items[i][3] == self.items[j][3]:
+                        continue
+                    if _parallel_near(self.items[i][2], self.items[j][2], reach):
+                        par[f(i)] = f(j)
+        self.bundle = {i: f(i) for i in trk}
+        size = {}
+        for i in trk:
+            size.setdefault(self.bundle[i], set()).add(i)
+        self.bsize = {k: len(v) for k, v in size.items()}
+
+    def _cells(self, it, grow):
+        kind, ly, g, net, r = it
+        cell = self.cell
+        if kind == "pad":
+            x0, y0, x1, y1 = g[0] - grow, g[1] - grow, g[2] + grow, g[3] + grow
+            xs = range(int((x0 - self.x0) / cell), int((x1 - self.x0) / cell) + 1)
+            ys = range(int((y0 - self.y0) / cell), int((y1 - self.y0) / cell) + 1)
+            return [(x, y) for x in xs for y in ys]
+        if kind == "via":
+            R = r + grow
+            cx, cy = (g[0] - self.x0) / cell, (g[1] - self.y0) / cell
+            n = int(R / cell) + 1
+            return [(x, y) for x in range(int(cx) - n, int(cx) + n + 1) for y in range(int(cy) - n, int(cy) + n + 1)
+                    if math.hypot((x + .5) * cell - (g[0] - self.x0), (y + .5) * cell - (g[1] - self.y0)) <= R]
+        (a, e) = g
+        R = r + grow
+        out = set()
+        L = math.dist(a, e)
+        n = max(1, int(L / (cell * 0.7)))
+        m = int(R / cell) + 1
+        for k in range(n + 1):
+            px, py = a[0] + (e[0] - a[0]) * k / n, a[1] + (e[1] - a[1]) * k / n
+            cx, cy = int((px - self.x0) / cell), int((py - self.y0) / cell)
+            for x in range(cx - m, cx + m + 1):
+                for y in range(cy - m, cy + m + 1):
+                    if math.hypot((x + .5) * cell - (px - self.x0), (y + .5) * cell - (py - self.y0)) <= R:
+                        out.add((x, y))
+        return list(out)
+
+    def _stamp(self, i, sign, arrs=None):
+        it = self.items[i]
+        hard, soft, lab = arrs or (self.hard, self.soft, self.lab)
+        grow = self.w / 2 + self.c
+        cells = self.stamps.get(i)
+        if cells is None:
+            cells = self.stamps[i] = [(x, y) for x, y in self._cells(it, grow) if 0 <= x < self.nx and 0 <= y < self.ny]
+        if not cells:
+            return
+        xs = np.fromiter((c[0] for c in cells), np.int32)
+        ys = np.fromiter((c[1] for c in cells), np.int32)
+        tgt = hard if it[0] == "pad" else soft
+        for ly in it[1]:
+            np.add.at(tgt[ly], (xs, ys), sign)
+            if sign > 0 and it[0] != "pad":
+                lab[ly][xs, ys] = self.bundle.get(i, -1 - i)
+
+    def solve(self, net, pa, pb, max_exp=600000):
+        """Cheapest path pa -> pb for `net`; own-net copper is free. Returns dict."""
+        hard, soft, lab = self.hard.copy(), self.soft.copy(), self.lab
+        for i, it in enumerate(self.items):
+            if it[3] == net:
+                self._stamp(i, -1, (hard, soft, lab))
+        # board edge: outside the bbox margin is a wall
+        cell = self.cell
+        m = int((self.w / 2 + 0.3) / cell)
+        hard[:, :m, :] += 1
+        hard[:, -m:, :] += 1
+        hard[:, :, :m] += 1
+        hard[:, :, -m:] += 1
+        ix = lambda p: (int((p[0] - self.x0) / cell), int((p[1] - self.y0) / cell))
+        a, g = ix(pa), ix(pb)
+        starts = [(a[0], a[1], ly) for ly in (0, 1)]
+        pq, best, prev = [], {}, {}
+        for s in starts:
+            best[s] = 0.0
+            heapq.heappush(pq, (0.0, s))
+        dirs = [(1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0), (1, 1, 1.414), (1, -1, 1.414), (-1, 1, 1.414),
+                (-1, -1, 1.414)]
+        n = 0
+        end = None
+        t0 = time.monotonic()
+        near = lambda x, y: x == g[0] and y == g[1]
+        while pq and n < max_exp:
+            cst, s = heapq.heappop(pq)
+            if cst > best.get(s, 1e18):
+                continue
+            n += 1
+            x, y, ly = s
+            if near(x, y):
+                end = s
+                break
+            for dx, dy, st in dirs:
+                nx_, ny_ = x + dx, y + dy
+                if not (0 <= nx_ < self.nx and 0 <= ny_ < self.ny) or hard[ly, nx_, ny_] > 0:
+                    continue
+                c2 = cst + st + (SOFT if soft[ly, nx_, ny_] > 0 else 0.0)
+                t = (nx_, ny_, ly)
+                if c2 < best.get(t, 1e18):
+                    best[t] = c2
+                    prev[t] = s
+                    heapq.heappush(pq, (c2 + 0.0, t))
+            o = 1 - ly
+            if hard[o, x, y] == 0 and hard[ly, x, y] == 0:
+                c2 = cst + VIA + (SOFT if soft[o, x, y] > 0 else 0.0)
+                t = (x, y, o)
+                if c2 < best.get(t, 1e18):
+                    best[t] = c2
+                    prev[t] = s
+                    heapq.heappush(pq, (c2, t))
+        if end is None:
+            return {"reach": "walled" if not pq else "capped", "exp": n, "s": round(time.monotonic() - t0, 1)}
+        wires, bundles, s = set(), set(), end
+        while True:
+            x, y, ly = s
+            if soft[ly, x, y] > 0:
+                bundles.add(int(lab[ly, x, y]))
+            if s not in prev:
+                break
+            s = prev[s]
+        singles = sum(1 for k in bundles if self.bsize.get(k, 1) <= 1)
+        return {"reach": "free" if not bundles else "bundle", "n_bundles": len(bundles), "n_single": singles,
+                "n_in_bundle": sum(self.bsize.get(k, 1) for k in bundles), "exp": n, "s": round(time.monotonic() - t0, 1)}
+
+
+def _parallel_near(s1, s2, reach):
+    (a, b), (c, d) = s1, s2
+    v1, v2 = (b[0] - a[0], b[1] - a[1]), (d[0] - c[0], d[1] - c[1])
+    l1, l2 = math.hypot(*v1), math.hypot(*v2)
+    if l1 < 0.5 or l2 < 0.5:
+        return False
+    if abs(v1[0] * v2[1] - v1[1] * v2[0]) / (l1 * l2) > 0.17:
+        return False
+    # perpendicular distance of c from line a-b and overlap along a-b
+    def perp(p):
+        return abs((p[0] - a[0]) * v1[1] - (p[1] - a[1]) * v1[0]) / l1
+    if min(perp(c), perp(d)) > reach:
+        return False
+    t = lambda p: ((p[0] - a[0]) * v1[0] + (p[1] - a[1]) * v1[1]) / l1
+    lo, hi = max(0.0, min(t(c), t(d))), min(l1, max(t(c), t(d)))
+    return hi - lo >= 1.0

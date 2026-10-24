@@ -11,8 +11,15 @@
  "why_budget": "1 measure + first finisher on stored boards, 1 fix of the main blocker, 1 wire into the v40 pipeline and register, 1 Referee read, 1 spare",
  "why_new": "The core (E059, E065) laid buses FIRST and cost boards v40 cleans and ran out of time on the large boards. This acts LAST, only on v40's end board where opens remain, so it cannot lose a clean board, and it moves whole bundles to make room (the owner's D003), which no finisher tried; it is developed on stored end boards, no Freerouting run needed.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T00:55:04",
+   "cycle": "20261024-005102-c1",
+   "by": "builder",
+   "note": "Measure v40 end boards: time left and opens a bundle-shift finisher closes"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
