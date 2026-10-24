@@ -80,8 +80,26 @@ experiments (tools/lab.py), at most 3 open at once:
 Frozen: the Freerouting step and its settings (Router v40 stays the champion and the fallback): bug fixes only. Parked
 until the core is in: the grouping model.
 
-## How we work (8.0)
-Replaces the plateau and pivot rules, the method lines and their ledger (kept in docs/before-8.0/).
+## How we work (8.1)
+Changed with pcb 8.1 (the diagnosis plan, 2026-10-24); why: docs/PCB_V81.md. The 8.0 rules stand; the new ones are
+the first four.
+- Diagnosis first: every scored run gets an autopsy (tools/autopsy.py: plain code, a few seconds a board). Each open
+  connection gets one cause: free (a path existed on one layer: the router stopped before it), via (only through a
+  layer change, and a via fits), wires (other nets' wires and vias block every way), walled (pads, keep-outs or the
+  edge wall it in at its width). With them: our vias against the designer's, how many connections cross and how many
+  crossings a split onto two layers leaves, the runtime against the cap. The lead's brief shows it (WHERE IT FAILS);
+  the owner's dashboard draws it (Diagnosis).
+- Every experiment names its target: the cause and the boards it attacks, with the numbers now. Its verdict reports
+  that cause before and after (lab.py exp verdict --diagnosis), and its lesson names the part that failed, with the
+  numbers. When nobody can say which part fails, the first experiment is a diagnose experiment: it measures, it
+  doesn't fix (budget 1 or 2; it doesn't count against the 3 open).
+- Step snapshots: from 8.1 on, a router keeps the board after each of its stages when it runs with PCB_STAGES=1, so the
+  autopsy shows which stage loses which connections.
+- Learning: a model learns from labels that measure the board (the autopsy's causes; the partial score, "live
+  connections": the connections done plus the open ones that still have room, over all; the designers' boards), not
+  only whether a run came out clean. Its check compares it with a plain baseline on boards it didn't train on, and it
+  gets a model card (lab.py exp card): what it predicts, from what, the data, the baseline, train and held-out numbers,
+  and why it falls short.
 - Directives: every message from the owner (pcb tell, the dashboard) is a directive in lab/directives/. The lead answers
   each new one at its next PLAN with its reading and its plan, whose first step runs that cycle or the next. No role
   parks, defers or narrows a directive or queues it behind other work. The lead may ask one question when one is
@@ -94,8 +112,9 @@ Replaces the plateau and pivot rules, the method lines and their ledger (kept in
 - A gain, against its parent and the line's champion on the same suite and release: at least 2 more boards clean in
   every run (or 1 more large board), no board lost that was clean in every run, no T0 or T1 failure added. At equal clean
   boards, a better structure score (two of its numbers better, none worse) is a step forward. The Referee screens with
-  one run and confirms a gain with 2 more.
+  one run and confirms a gain with 2 more. The autopsy is a diagnosis, never a score: it doesn't decide a gain.
 - Promotion and the hidden test: as approved on 2026-10-16 (provisional champions; at most 4 hidden-test runs a month).
+  No autopsy, snapshot or model ever reads the hidden test's boards.
 - The scorer is frozen: no evaluator release, suite change or re-measuring unless the owner asks or a scorer bug makes a
   board count wrongly.
 - Spend: pcb paces the day (pcb budget: $140 a day at list price unless the owner changes it); when it is used up, the
@@ -174,3 +193,11 @@ The v8 plan; these need no request:
 - The learning bet starts now, on the stored runs and the designers' boards (never the hidden test's), on the GPU.
 - The Freerouting step is frozen except for bug fixes.
 - pcb's daily budget.
+
+## Approved by you (2026-10-24, 8.1)
+The diagnosis plan; these need no request:
+- tools/autopsy.py and its results in runs/autopsy/; pcb runs it on the champion's runs (pcb autopsy), and the Referee
+  on every run it scores. Never on the hidden test's boards.
+- Every experiment names its target cause and boards; diagnose experiments; model cards.
+- Step snapshots in the routers (PCB_STAGES=1): a fix to the Freerouting line that only adds them is allowed (it
+  changes no setting).
