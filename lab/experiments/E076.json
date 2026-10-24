@@ -61,11 +61,11 @@
    "note": "launch 17-board route job with learned corridor: e076-route17p-20261024-145736"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The network is right, the use was wrong: on unseen authors its corridors hold 82% of the designer's route tiles against 64% for a shortest path (2x area), but laying those planned wires before Freerouting made the 17 hard boards worse: 1074 open connections with the network, 1047 with the plain plan, 831 for Router v40, no board newly clean. Same failing part as E074: copper laid before Freerouti…",
  "created": "2026-10-24T12:24:43",
  "by": "lead",
  "cycle": "20261024-122152-c1",
@@ -114,11 +114,18 @@
    "by": "lead",
    "cycle": "20261024-145219-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-24T15:57:58",
+   "by": "lead",
+   "cycle": "20261024-155520-c1",
+   "what": "stopped: The network is right, the use was wrong: on unseen authors its corridors hold 82% of the designer's route tiles against 64% for a shortest path (2x area), but laying those planned wires before Freerouting made the 17 hard boards worse: 1074 open connections with the network, 1047 with the…"
   }
  ],
  "directives": [
   "D009",
   "D010",
   "D005"
- ]
+ ],
+ "ended": "2026-10-24T15:57:58"
 }
