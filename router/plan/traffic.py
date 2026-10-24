@@ -253,9 +253,11 @@ class Plan:
         return o
 
 
-def plan(m, budget_s=60.0, max_rounds=1000):
+def plan(m, budget_s=60.0, max_rounds=1000, capfn=None):
     t0 = time.monotonic()
     g = build_grid(m)
+    if capfn is not None:  # optional capacity hook (E075): capfn(m, g) edits g['capE'/'capS'] in place; default off
+        capfn(m, g)
     chunks, cc = make_chunks(m, g)
     pin_access(m, g)
     P = Plan(g)
