@@ -32,7 +32,7 @@ STORED = ROOT / "runs/eval/fr-keepout@v40-e11-r1/dev-v2-rs2"
 V40 = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--fr-ripup", "--grid-legal",
        "--dangling-clean", "--power-pour-after", "--retry-left"]  # = router.bundle_core.__main__.V40 (checked in --dry)
 NM = 1e6
-ARMS = [0, 1, 2]  # --arms 0,1 skips the arm-2 route
+ARMS = [0, 1, 2, 3]  # --arms 0,1 skips the arm-2 route
 EXTRA = []  # --extra-flags "--board-rules" appends router flags (E082: Router v48); default unchanged
 PITCH_X, MIN_LEN, MIN_NETS = 3.0, 5.0, 3
 
@@ -196,6 +196,51 @@ def prep_arms(fixture, inp, outdir, arms, open_nets):
     return info
 
 
+CORE_S = 150  # E086 arm 3: seconds of budget given to the bundle core alone (core uses 25% of what it is given: 600)
+
+
+def prep3(fixture, inp, outdir, core_budget=600):
+    """E086 arm 3 (pcbnew side): run our bundle core alone (--core-only) on arm0/input (all copper stripped), keep
+    only its tracks and vias on the nets arm 1 keeps (the designer's bus nets), write arm3/input.kicad_pcb.
+    Returns core_bus_nets_laid, bus_nets, core_seconds, core_track_mm, designer_track_mm (same nets)."""
+    import pcbnew
+    core_budget = int(core_budget)
+    designer = pcbnew.LoadBoard(str(FIX / fixture / "raw.kicad_pcb"))
+    clr = designer.GetDesignSettings().m_MinClearance / NM or 0.2
+    segs = segs_of(designer)
+    bus, groups = bus_nets(segs, clr)
+    d = Path(outdir) / "arm3"
+    d.mkdir(parents=True, exist_ok=True)
+    a0 = Path(outdir) / "arm0" / "input.kicad_pcb"
+    for ext in (".kicad_pro", ".kicad_dru"):
+        r = Path(outdir) / "arm0" / ("input" + ext)
+        if r.is_file():
+            shutil.copyfile(r, d / ("core" + ext))
+            shutil.copyfile(r, d / ("input" + ext))
+    t0 = time.monotonic()
+    r = subprocess.run(["/usr/bin/python3", "-m", "router.bundle_core", str(a0), str(d / "core.kicad_pcb"),
+                        str(core_budget), "0", "--core-only"], capture_output=True, text=True, cwd=ROOT,
+                       timeout=core_budget + 300)
+    secs = round(time.monotonic() - t0, 1)
+    (d / "core.log").write_text("\n".join(x for x in (r.stdout + r.stderr).splitlines() if "Debug:" not in x)[-3000:])
+    b = pcbnew.LoadBoard(str(d / "core.kicad_pcb"))
+    laid, mm = set(), 0.0
+    for t in list(b.GetTracks()):
+        n = t.GetNetname()
+        if n in bus:
+            laid.add(n)
+            if t.GetClass() != "PCB_VIA":
+                mm += t.GetLength() / NM
+        else:
+            b.Remove(t)
+    b.Save(str(d / "input.kicad_pcb"))
+    dmm = sum(s[7] for s in segs if s[0] in bus)
+    res = dict(core_bus_nets_laid=len(laid), bus_nets=len(bus), core_seconds=secs, core_track_mm=round(mm),
+               designer_track_mm=round(dmm), core_rc=r.returncode)
+    (d / "info.json").write_text(json.dumps(res))  # stdout is shared with swig leak chatter
+    return res
+
+
 def open_net_names(drc_json):
     d = json.loads(Path(drc_json).read_text())
     names = set()
@@ -271,10 +316,22 @@ def run_board(row, tag, budget, rerun0, skip_route=False):
     rows.append(r0)
     open0 = open_net_names(d0 / "drc.json") if (d0 / "drc.json").is_file() else []
     r0["open_nets_arm0"] = len(open0)
+    if 3 in ARMS:
+        p3 = subprocess.run(["/usr/bin/python3", __file__, "--prep3", row["fixture"], str(ROOT / row["input"]),
+                             str(wd)], capture_output=True, text=True, cwd=ROOT)
+        i3 = json.loads((wd / "arm3" / "info.json").read_text())
+        if skip_route:
+            rows.append(dict(board=row["board"], arm=3, dry=True, **i3))
+            return rows
+        d3 = wd / "arm3"
+        secs, rc = route(d3, budget)
+        rows.append(measure(row, 3, d3, secs, rc, dict(base, **i3)))
     if skip_route:
         info2 = prep_sub(row, wd, [2], open0)
         rows.append(dict(board=row["board"], arm=1, dry=True, **info["arm1"], **base))
         rows.append(dict(board=row["board"], arm=2, dry=True, **info2["arm2"], **base))
+        return rows
+    if 1 not in ARMS:
         return rows
     d1 = wd / "arm1"
     secs, rc = route(d1, budget)
@@ -290,6 +347,10 @@ def run_board(row, tag, budget, rerun0, skip_route=False):
 
 
 def main():
+    if "--prep3" in sys.argv:
+        i = sys.argv.index("--prep3")
+        print(json.dumps(prep3(*sys.argv[i + 1:i + 4])))
+        return
     if "--prep" in sys.argv:  # pcbnew-side helper: prints one JSON line
         i = sys.argv.index("--prep")
         fx, inp, wd, arms, opens = sys.argv[i + 1:i + 6]
@@ -318,7 +379,7 @@ def main():
         for x in flat:
             f.write(json.dumps(x) + "\n")
     summ = dict(boards=len(rows), rows=len(flat))
-    for k in (0, 1, 2):
+    for k in (0, 1, 2, 3):
         a = [x for x in flat if x["arm"] == k and "opens" in x]
         summ[f"arm{k}"] = dict(n=len(a), clean=sum(1 for x in a if x.get("opens") == 0 and not x.get("errors")),
                                opens=sum(x["opens"] for x in a), shorts=sum(x.get("shorts", 0) for x in a))
