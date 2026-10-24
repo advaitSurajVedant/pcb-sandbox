@@ -11,8 +11,21 @@
  "why_budget": "1 data+baselines, 1 training job, 1 read, 1 core wiring, 1 scored run",
  "why_new": "E060 and E062 tried to predict one yes/no per connection (stays open) from about 42 labelled boards and failed. This learns a dense target (where the designer's copper runs, a label per grid cell) and its use is a path cost inside our own router, not a ranking.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-23T20:57:53",
+   "cycle": "20261023-205343-c1",
+   "by": "builder",
+   "note": "step 1: routemap dataset + baselines"
+  },
+  {
+   "when": "2026-10-23T20:59:40",
+   "cycle": "20261023-205343-c1",
+   "by": "builder",
+   "note": "10 boards, 568 conns (145 too long skipped), 2.3M cells; best baseline grid_1layer cover 0.695 (straight 0.649); 1-epoch smoke runs, net 0.626 vs grid 0.629 on 20 conns"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
