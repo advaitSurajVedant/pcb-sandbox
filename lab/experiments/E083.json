@@ -1,0 +1,43 @@
+{
+ "id": "E083",
+ "title": "Grouped vias: plan the via spots of all layer-change opens together in shared rows, then route each as two one-layer halves",
+ "directive": "D008",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The via-cause opens are long connections (PSLab 12MHz 30 mm) that would route if they could change layer, but each via placed alone blocks the channel the next one needs. Choosing the via spots of all such connections at once, in grouped rows in free space as designers do (D008), then routing each as a top half to its via and a bottom half from it around the fixed copper, closes most of them without new errors.",
+ "change": "router/finish/ (new, opt-in): on a routed board, take the via-cause opens (tools/autopsy.py classes), find candidate via sites on a grid in free space near each connection's straight line, assign sites jointly (shared rows, min spacing = via clearance) so no two block each other, route each half on its own layer with the existing maze/grid search, keep a connection only if both halves fit; write the board; nothing else changes.",
+ "check": "On the stored Router v40 runs r1-r3 of the 4 boards (no Freerouting rerun): via-cause opens closed, scored by the scorer (0 new shorts or clearance errors), against the same finisher with one via per connection chosen alone (no grouping). Bar: grouped closes at least half of the 171 and at least 1.5x the alone arm, or 1 board scores clean. Stop after step 1 if it closes under a quarter on PSLab and 120-channel.",
+ "budget": 3,
+ "why_budget": "1 build + 2-board foreground check, 1 all 4 boards x 3 stored runs both arms, 1 read + register or stop",
+ "why_new": "No finisher so far planned via spots; E080 split layers and laid no vias; E074 laid whole wires before Freerouting (made boards worse). This lays copper only after Router v40 is done, only for via-cause opens, and plans all their vias together.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T15:51:10",
+ "by": "lead",
+ "cycle": "20261024-154903-c1",
+ "similar": [
+  {
+   "id": "E080",
+   "score": 0.33
+  },
+  {
+   "id": "E066",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "via on PSLab, 120-channel-test-board, karabas-nano, Aleste: 171 of their 886 opens need a layer change that fits (PSLab 59 of 62); we use 33 vias where the designer used 174 on PSLab, 138 vs 285 on 120-channel",
+ "history": [
+  {
+   "when": "2026-10-24T15:51:10",
+   "by": "lead",
+   "cycle": "20261024-154903-c1",
+   "what": "created"
+  }
+ ]
+}

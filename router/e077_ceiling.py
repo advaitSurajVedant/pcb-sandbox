@@ -32,6 +32,8 @@ STORED = ROOT / "runs/eval/fr-keepout@v40-e11-r1/dev-v2-rs2"
 V40 = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--fr-ripup", "--grid-legal",
        "--dangling-clean", "--power-pour-after", "--retry-left"]  # = router.bundle_core.__main__.V40 (checked in --dry)
 NM = 1e6
+ARMS = [0, 1, 2]  # --arms 0,1 skips the arm-2 route
+EXTRA = []  # --extra-flags "--board-rules" appends router flags (E082: Router v48); default unchanged
 PITCH_X, MIN_LEN, MIN_NETS = 3.0, 5.0, 3
 
 
@@ -218,7 +220,7 @@ def route(d, budget):
     """Router v40 on d/input.kicad_pcb -> d/out.kicad_pcb (the E074 hand-off call, the same flags)."""
     t0 = time.monotonic()
     r = subprocess.run(["uv", "run", "python", "-m", "router.fr_keepout", str(d / "input.kicad_pcb"),
-                        str(d / "out.kicad_pcb"), str(int(budget)), "0"] + V40,
+                        str(d / "out.kicad_pcb"), str(int(budget)), "0"] + V40 + EXTRA,
                        capture_output=True, text=True, cwd=ROOT, timeout=budget + 600,
                        env={k: v for k, v in os.environ.items() if k != "DISPLAY"})  # no X: Java runs headless
     (d / "run.log").write_text(r.stdout[-3000:] + "\n" + r.stderr[-3000:])
@@ -277,7 +279,7 @@ def run_board(row, tag, budget, rerun0, skip_route=False):
     d1 = wd / "arm1"
     secs, rc = route(d1, budget)
     rows.append(measure(row, 1, d1, secs, rc, dict(base, **info["arm1"])))
-    if open0:
+    if open0 and 2 in ARMS:
         info2 = prep_sub(row, wd, [2], open0)
         d2 = wd / "arm2"
         secs, rc = route(d2, budget)
@@ -301,6 +303,8 @@ def main():
     budget = int(arg("--budget", "600"))
     jobs = int(arg("--jobs", "6"))
     rerun0 = "--rerun0" in sys.argv
+    EXTRA.extend((arg("--extra-flags") or "").split())
+    ARMS[:] = [int(a) for a in (arg("--arms") or "0,1,2").split(",")]
     dry = "--dry" in sys.argv
     if dry:
         from router.bundle_core import __main__ as bc
