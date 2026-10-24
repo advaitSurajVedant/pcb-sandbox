@@ -1,6 +1,6 @@
 """E071 step 1 part B: route the designers' placements (reference) of the 16 unclean place-v2 boards with the bar
 run's router (pin37, 300 s). Wraps eval.place_suite (source reference). Informational.
-Output: runs/eval/e071-refroute/place-v2-rs2/rows.jsonl; summary runs/builder/e071/refroute.json."""
+Output: runs/eval/e071-refroute2/place-v2-rs2/rows.jsonl; summary runs/builder/e071/refroute.json."""
 import json, subprocess, sys
 from pathlib import Path
 
@@ -12,13 +12,25 @@ pin = meta['key']['inner_router']
 cross = json.load(open('runs/builder/e070/crossings.json'))
 boards = sorted(k for k, v in cross.items() if 'clean' in v and not v['clean'])
 (OUT / 'boards16.json').write_text(json.dumps(boards))
-cmd = ['uv', 'run', 'python', '-m', 'eval.place_suite', 'e071-refroute', '--source', 'reference',
+cmd = ['uv', 'run', 'python', '-m', 'eval.place_suite', 'e071-refroute2', '--source', 'reference',
        '--manifest', 'eval/suites/rs/place-v2-rs2/place-v2-rs2.json', '--pin-spec', str(OUT / 'pin37.json'),
        '--boards', ','.join(boards), '--jobs', '4']
 if '--dry' in sys.argv:
     print(' '.join(cmd)); sys.exit(0)
-subprocess.run(cmd, check=False)
-rows = [json.loads(l) for l in open('runs/eval/e071-refroute/place-v2-rs2/rows.jsonl')]
+# Fix (step 2): the designers' boards carry their own project rules; keep the starter's rules (input's) and take only
+# the designers' part positions, as the placer path does (e2e.input_rules), by wrapping the rs board view.
+from eval import rs_cases, e2e, place_suite
+_orig = rs_cases.place_view
+def _view(path, old_root, dest=None):
+    man, root = _orig(path, old_root, dest)
+    for bid in man['ids']:
+        d = Path(root) / bid
+        if (d / 'reference.kicad_pcb').is_file():
+            e2e.input_rules(d / 'input.kicad_pcb', d / 'reference.kicad_pcb')
+    return man, root
+rs_cases.place_view = _view
+place_suite.main(cmd[5:])
+rows = [json.loads(l) for l in open('runs/eval/e071-refroute2/place-v2-rs2/rows.jsonl')]
 res = {}
 for r in rows:
     t = r.get('tiers') or {}
