@@ -48,6 +48,7 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
             c = by_id[cid]
             a, b = c["a"], c["b"]
             ok = False
+            stubs.LAST_CAP[0] = False
             for layer in ("F.Cu", "B.Cu"):
                 if not (L._pad_on_layer(ck, a, layer) and L._pad_on_layer(ck, b, layer)):
                     continue
@@ -77,7 +78,7 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
                     ok = True
             if not ok:
                 both = [ly for ly in ("F.Cu", "B.Cu") if L._pad_on_layer(ck, a, ly) and L._pad_on_layer(ck, b, ly)]
-                r = "no_common_layer" if not both else "no_direct_path"
+                r = "no_common_layer" if not both else ("no_path_cap" if stubs.LAST_CAP[0] else "no_path_room")
                 why[r] = why.get(r, 0) + 1
         if free_room and not (d.get("deadline") and time.monotonic() > d["deadline"]):
             todo = [c for c in conns if c["id"] not in {ln["conn"] for ln in lanes}]
@@ -85,9 +86,12 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
             gone = frees_room(d, ck, ix, lanes, vias, via_owner, todo, by_id, st, members=members)
             fm = st.get("freed_made", 0)
             if fm:
-                why["no_direct_path"] = max(0, why.get("no_direct_path", 0) - fm)
-                if not why["no_direct_path"]:
-                    why.pop("no_direct_path")
+                for k in ("no_path_room", "no_path_cap"):
+                    t = min(fm, why.get(k, 0))
+                    fm -= t
+                    why[k] = why.get(k, 0) - t
+                    if not why[k]:
+                        why.pop(k)
             if gone:
                 why["frees_room"] = len(gone)
                 st["frees_room_dropped"] = len(gone)

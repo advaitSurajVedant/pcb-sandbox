@@ -32,3 +32,4 @@ fr-keepout@v44 fbb4e80
 fr-keepout@v46 27206b2 no
 bundle-core@v1 a43e6a0 no
 bundle-core@v2 00ad2c8 no
+bundle-core@v3 9ce8423 no

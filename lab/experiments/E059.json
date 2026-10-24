@@ -37,13 +37,13 @@
    "note": "run c: 9/9 match v40, share 50%; registered v3"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "bundle-core-v3"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "Stopped after run 1 by rule (a): clean 41 vs v40's 45 (small 25/26, medium 9/11, large 7/8); no T0/T1 failure; outside gained Horticulture only. Lost: 4_digit_hex_display (core made 30/30, so the core's bundles or the hand-off to Freerouting lost it: 1 open), NRC2016_usb_sio (core 14/44, 3 opens), Thremal-Printer (core 22/50, 2 opens + 2 annular T3), 74Logic_SA_ADC (large; core acted 52/296, 1 unconnected), mppt-2420-hc (large; core acted 37/156). Core share small+medium 415/853 = .487 (small .609, medium .384), below the .8 bar; M2 below v40 min on 3 of 17 large boards. Core touched all 5 lost boards.",
+ "lesson": "The core still costs boards v40 cleans, even where it hands the large ones on: bus connections the core makes (or the hand-off after them) leave opens; share .49 is too low to pay for that.",
  "created": "2026-10-23T19:35:55",
  "by": "owner",
  "cycle": "",
@@ -78,10 +78,17 @@
    "by": "lead",
    "cycle": "20261023-204135-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-24T00:50:22",
+   "by": "referee",
+   "cycle": "20261024-003101-c1",
+   "what": "verdict no-gain: Stopped after run 1 by rule (a): clean 41 vs v40's 45 (small 25/26, medium 9/11, large 7/8); no T0/T1 failure; outside gained Horticulture only. Lost: 4_digit_hex_display (core made 30/30, so the core's bundles or the hand-off to Freerouting lost it: 1 open), NRC2016_usb_sio (core…"
   }
  ],
  "directives": [
   "D003",
   "D005"
- ]
+ ],
+ "ended": "2026-10-24T00:50:22"
 }

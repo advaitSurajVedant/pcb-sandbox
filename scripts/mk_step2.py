@@ -1,0 +1,12 @@
+from pathlib import Path
+p = Path("router/bundle_core/__main__.py")
+s = p.read_text()
+s = s.replace("from . import core, corridor, write, yielding", "from . import core, corridor, ribbons, write, yielding", 1)
+s = s.replace('    core_only = "--core-only" in argv\n', '    core_only = "--core-only" in argv\n    ribbons.WIDE = "--wide" in argv\n', 1)
+p.write_text(s)
+t = Path("scripts/e065_step1.py").read_text()
+t = t.replace('"--core-only"]', '"--core-only", "--wide"]')
+t = t.replace("e065_step1.py", "e065_step2.py").replace("E065 step 1", "E065 step 2 (--wide)")
+t = t.replace('OUT = ROOT / "runs/builder/e065"', 'OUT = ROOT / "runs/builder/e065/s2"')
+t = t.replace('OUT / "step1.json"', 'OUT.parent / "step2.json"')
+Path("scripts/e065_step2.py").write_text(t)
