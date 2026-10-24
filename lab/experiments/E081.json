@@ -12,11 +12,11 @@
  "why_new": "E001 changed the DSN widths to board minima blind; this measures, per removed wire and per error, which rule and which value disagree, before any change.",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "done",
  "versions": [],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "Share 124/162 = 0.77 of legalize removals (ExG 41, P8000 65 violations) plus arm-1 errors (bobc 54, clock_cb2 2) where two rule values disagree. Pad-local hole clearance (P8000 footprint 4.3 mm vs DSN 0.254: 59, ExG 0.77: 3) 62; via diameter/drill/annular on vias we added 56 (designer copper has 0 errors; drill 0.304 vs min 0.3048 by 1 um truncation, annular 0.127/0.10 < 0.13); copper edge 0.3 vs DSN 0.254: 6. ExG's 30 track-track clearances agree on values (real geometry). Summary: runs/referee/pcb-p854/summary.txt",
+ "lesson": "Rules mismatch confirmed (0.77 >= 1/2): the DSN lacks pad-local clearance and keeps via dia, drill and annular minima separate; the 'designer copper rejected' reading was wrong, the rejected vias are ours.",
  "created": "2026-10-24T14:55:10",
  "by": "lead",
  "cycle": "20261024-145219-c1",
@@ -47,11 +47,18 @@
    "by": "lead",
    "cycle": "20261024-145219-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-24T15:00:15",
+   "by": "referee",
+   "cycle": "20261024-145219-c1",
+   "what": "verdict gain: Share 124/162 = 0.77 of legalize removals (ExG 41, P8000 65 violations) plus arm-1 errors (bobc 54, clock_cb2 2) where two rule values disagree. Pad-local hole clearance (P8000 footprint 4.3 mm vs DSN 0.254: 59, ExG 0.77: 3) 62; via diameter/drill/annular on vias we added 56 (designer…"
   }
  ],
  "directives": [
   "D002",
   "D003",
   "D005"
- ]
+ ],
+ "ended": "2026-10-24T15:00:15"
 }
