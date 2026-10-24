@@ -31,11 +31,11 @@
    "note": "launched job e077-ceiling-20261024-133255"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Pre-ruled check, read from runs/builder/e077/run/rows.jsonl (16 hard boards, 1 run each, no shorts anywhere): the bus arm (keep the designer's bus wires, Router v40 routes the rest) is clean on 1 board where plain v40 is not (120-channel-test-board: 71 opens -> 0), short of the 2 the rule asked; it also reaches 0 opens on bobc_matrix_clock (33 -> 0) and clock_cb2 (3 -> 0) but those carry 54 and 2…",
  "created": "2026-10-24T13:20:01",
  "by": "lead",
  "cycle": "20261024-131744-c1",
@@ -78,10 +78,17 @@
    "by": "lead",
    "cycle": "20261024-132931-c1",
    "what": "budget +1: Step 1 logged two lab steps (start and end notes); the launch and the read are still needed, so 5 steps in all."
+  },
+  {
+   "when": "2026-10-24T14:54:51",
+   "by": "lead",
+   "cycle": "20261024-145219-c1",
+   "what": "stopped: Pre-ruled check, read from runs/builder/e077/run/rows.jsonl (16 hard boards, 1 run each, no shorts anywhere): the bus arm (keep the designer's bus wires, Router v40 routes the rest) is clean on 1 board where plain v40 is not (120-channel-test-board: 71 opens -> 0), short of the 2 the rule…"
   }
  ],
  "directives": [
   "D003",
   "D005"
- ]
+ ],
+ "ended": "2026-10-24T14:54:51"
 }

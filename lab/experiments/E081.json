@@ -1,0 +1,57 @@
+{
+ "id": "E081",
+ "title": "Which rule rejects good copper: legalize vs Freerouting, our rules vs the designer's",
+ "directive": "D007",
+ "line": "core",
+ "lever": "diagnose",
+ "hypothesis": "Two measured losses look like a rules mismatch, not layout: Router v40's legalize stage turns Freerouting's 1 open into 24 on OpenHardwareExG and 26 on P8000 (E079), and the designer's own bus copper, kept on bobc_matrix_clock and clock_cb2, raises 54 and 2 DRC errors under our rules (E077). If most removed wires and errors come from a rule value that differs between what Freerouting is told, what legalize checks, what the scorer checks and what the board itself sets, fixing that mismatch is a bug fix that cleans boards.",
+ "change": "No router change. A measuring script (runs/, not router/): for ExG and P8000, diff the import and legalize snapshots of the E079 run (runs/referee/tp8m) and for every wire legalize removed record the rule it broke (clearance to which object, width, hole, edge, mask), the value legalize used, the value in the DSN sent to Freerouting, the board's own rule (design settings, net class) and the scorer's; for bobc_matrix_clock and clock_cb2 arm 1 (runs/builder/e077/run) list each DRC error with the same columns plus the designer's copper value. Also the widths and clearances of designer copper vs our net classes on the 16 E077 boards.",
+ "check": "A table per board (removed wire or error -> rule, our value, DSN value, board value, designer value, scorer value) and one count: the share of removals and errors where two of those values disagree. Pre-ruled: share >= 1/2 -> next main bet makes the rules match (a bug fix, scored on the 11 boards v40 never cleans); share < 1/2 -> the losses are real geometry and the next bet repairs locally after legalize. Either way the verdict names the rule and the numbers.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E001 changed the DSN widths to board minima blind; this measures, per removed wire and per error, which rule and which value disagree, before any change.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T14:55:10",
+ "by": "lead",
+ "cycle": "20261024-145219-c1",
+ "similar": [],
+ "tasks": [],
+ "target": "free and walled opens added by legalize on OpenHardwareExG, P8000 (Freerouting output 1 open each, after legalize 24 and 26; legalize adds 55 opens over the 10 boards); designer copper rejected on bobc_matrix_clock, clock_cb2 (54 and 2 DRC errors with 0 opens)",
+ "history": [
+  {
+   "when": "2026-10-24T14:55:10",
+   "by": "lead",
+   "cycle": "20261024-145219-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T14:55:29",
+   "by": "lead",
+   "cycle": "20261024-145219-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-24T14:55:29",
+   "by": "lead",
+   "cycle": "20261024-145219-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-24T14:55:29",
+   "by": "lead",
+   "cycle": "20261024-145219-c1",
+   "what": "also carries out D005"
+  }
+ ],
+ "directives": [
+  "D002",
+  "D003",
+  "D005"
+ ]
+}

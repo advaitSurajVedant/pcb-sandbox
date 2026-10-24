@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: test-job read → opens AND errors per arm per board (0 opens can be unclean: designer copper vs our rules); "all but v40's open nets" ≠ upper bound](plan_ceiling_job_read_errors_column_not_just_opens.md) — E077→E081 10-24
 - [PLAN: directive batch with owner-made exp/beads (8.1 E079, c0hx, gans) → link --exp, new exp only for the uncovered one; score/card asks → learn exp's read task](plan_owner_precreated_exp_and_tasks_link_dont_duplicate.md) — D007-10 10-24
 - [PLAN: brief lists 2 exps with the same title → exp stop the 0-step one, +1 budget on the real one; gpu-run takes python3 (pcbnew)](plan_brief_duplicate_experiment_stop_empty_one.md) — E077/E078 10-24
 - [PLAN: deciding job ended + read task open + rule plainly missed → lead reads summary JSON, exp stop, close read+score tasks, next bet same PLAN](plan_job_ended_rule_clear_lead_reads_and_stops.md) — E074→E077 10-24
