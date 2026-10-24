@@ -23,6 +23,12 @@
    "cycle": "20261023-205343-c1",
    "by": "builder",
    "note": "10 boards, 568 conns (145 too long skipped), 2.3M cells; best baseline grid_1layer cover 0.695 (straight 0.649); 1-epoch smoke runs, net 0.626 vs grid 0.629 on 20 conns"
+  },
+  {
+   "when": "2026-10-23T21:06:01",
+   "cycle": "20261023-210056-c1",
+   "by": "builder",
+   "note": "step 2 MISS: mean net cover 0.692 vs grid_1layer 0.699 (bar 0.795); per split net/grid1 0.746/0.730, 0.730/0.858, 0.756/0.715, 0.534/0.493; cell AP held-out 0.03-0.08 vs train 0.09-0.30 (overfit)"
   }
  ],
  "status": "running",
