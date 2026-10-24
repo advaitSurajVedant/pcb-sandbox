@@ -3,14 +3,14 @@
  "text": "Run the neural net training. I still don't think it has run the neural net, and I'm not sure why it keeps not doing it.",
  "when": "2026-10-23T01:00:00",
  "source": "before 8.0",
- "status": "planned",
+ "status": "done",
  "reading": "Actually train a neural network on the GPU now; every plan so far put it behind other work and it never ran.",
  "plan": "Experiment E060 runs beside the main bet, not after it: a small network that predicts which connections stay open, trained on our stored scored runs and judged on boards it never saw. Step 1 this cycle builds the training data; step 2 trains it on the GPU.",
  "question": "",
  "experiments": [
   "E060"
  ],
- "result": "",
+ "result": "The network training has now run (10-23, about 19:55, 6 seconds on the processor): trained on 42 boards, tested on 14 held back. It did not yet pass its test: it ranked the connections that stay open BELOW the others (score 0.25, where 0.5 is guessing and the bar is 0.75), and ordered the held-back boards by difficulty only loosely (0.52, bar 0.6). A score that far below guessing usually means something is flipped or mismatched, so the next step looks for that bug, fixes it and reruns, with 5 seeds. The weights and numbers are kept in runs/builder/e060/.",
  "owner_note": "",
  "history": [
   {
@@ -30,6 +30,12 @@
    "by": "lead",
    "cycle": "20261023-193609-c1",
    "what": "read: Experiment E060 runs beside the main bet, not after it: a small network that predicts which connections stay open, trained on our stored scored runs and judged on boards it never saw. Step 1 this cycle builds the training data; step 2 trains it on the GPU."
+  },
+  {
+   "when": "2026-10-23T19:57:38",
+   "by": "lead",
+   "cycle": "20261023-195622-c1",
+   "what": "done: The network training has now run (10-23, about 19:55, 6 seconds on the processor): trained on 42 boards, tested on 14 held back. It did not yet pass its test: it ranked the connections that stay open BELOW the others (score 0.25, where 0.5 is guessing and the bar is 0.75), and ordered the hel…"
   }
  ]
 }
