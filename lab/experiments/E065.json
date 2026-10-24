@@ -23,6 +23,18 @@
    "cycle": "20261023-211435-c1",
    "by": "builder",
    "note": "gate missed: 0 of 17 large boards reach 20% (best 19%); total 458/6358 laid; no_direct_path dominates"
+  },
+  {
+   "when": "2026-10-24T00:34:59",
+   "cycle": "20261024-003101-c1",
+   "by": "builder",
+   "note": "widen bus grouping + split no_direct_path counter, re-measure"
+  },
+  {
+   "when": "2026-10-24T00:49:26",
+   "cycle": "20261024-003101-c1",
+   "by": "builder",
+   "note": "step2 gate MISSED: 0/17 pass (2 reach 20% legally but over 120 s); made 664/6358 (10%)"
   }
  ],
  "status": "running",
