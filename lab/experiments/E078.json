@@ -12,11 +12,11 @@
  "why_new": "E074 and E066 laid or moved OUR copper; E063 learned where wires go. None kept the designer's own wires on a hard board to measure what part of their layout lets Freerouting finish: this is a ceiling test of the owner's bus advice before we build more.",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Duplicate of E077 (same idea, created twice in one PLAN by mistake); no work was done on it. E077 carries the bus ceiling test.",
  "created": "2026-10-24T13:20:07",
  "by": "lead",
  "cycle": "20261024-131744-c1",
@@ -41,6 +41,13 @@
    "by": "lead",
    "cycle": "20261024-131744-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-24T13:31:07",
+   "by": "lead",
+   "cycle": "20261024-132931-c1",
+   "what": "stopped: Duplicate of E077 (same idea, created twice in one PLAN by mistake); no work was done on it. E077 carries the bus ceiling test."
   }
- ]
+ ],
+ "ended": "2026-10-24T13:31:07"
 }

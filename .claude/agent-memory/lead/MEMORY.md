@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: brief lists 2 exps with the same title → exp stop the 0-step one, +1 budget on the real one; gpu-run takes python3 (pcbnew)](plan_brief_duplicate_experiment_stop_empty_one.md) — E077/E078 10-24
 - [PLAN: deciding job ended + read task open + rule plainly missed → lead reads summary JSON, exp stop, close read+score tasks, next bet same PLAN](plan_job_ended_rule_clear_lead_reads_and_stops.md) — E074→E077 10-24
 - [PLAN: pre-created "score if registered" task → bd show DEPENDS ON = builder read (76b4 was blocked by the hours-long re-measure); re-measure blocked-by read too](plan_check_score_task_deps_point_at_builder_read.md) — E074 10-24
 - [PLAN: main bet over budget, deciding job still running → extend once, pre-ruled read blocked-by other bet's task; screen blocked-by read+slot job](plan_main_bet_job_running_learn_step_first_read_blocked.md) — E074 10-24; 2 reads → first = job ending first, STEP 0a = prep

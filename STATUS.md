@@ -2,12 +2,12 @@
 
 ## Now
 - pcb 8.0 is in force; the Freerouting step stays frozen (Router v40 stays champion and fallback). The scorer e12 is recorded.
-- Main bet, your bus and bundle advice: the "plan every connection first, lay our wires, Freerouting finishes" idea is stopped. On the 17 hard boards it left 1047 connections open against Router v40's 831; 10 boards got worse, 5 better, and the one board it finished (Horticulture) Router v40 also finishes in 1 of 3 runs. Our pre-laid wires block Freerouting more than they guide it. No answer needed.
-- Next main bet, started now (E077, a test, not a new version): on hard boards that have the designer's own wiring, keep only the designer's buses (wires running side by side in groups) and let Freerouting route the rest. If that finishes boards Router v40 cannot, buses are what we lack and we build designer-like buses ourselves; if even keeping all the designer's wiring but the missing connections fails, the block is the rules or the geometry, not the layout. The builder writes and dry-runs it this step. No answer needed.
-- Learning bet, your network-training advice (E076): the network trained on 559 designer boards by 325 authors passed its first check (on authors it never saw, its corridor holds 82% of the designer's wires vs 63% for a plain corridor of the same size). Second check on the 17 hard boards: fewer overcrowded spots (350 vs 424) with about the same room for connections (684 vs 692), so it goes on: next it goes into the route job and runs on those 17 boards (builder numbers, informational). No answer needed.
-- Placement re-measure under scorer e12 with Router v40 inside (one run, as you approved): now free to start; the Referee launches it this cycle. No answer needed.
+- Main bet, your bus and bundle advice (E077, a test, not a new version): on 16 hard boards with the designer's own wiring, keep only the designer's buses and let Freerouting route the rest. The test is written and tried on 2 boards (it runs, no shorts); the builder starts the full run this step (about 1.5 hours). If it finishes boards Router v40 cannot, buses are what we lack and we build designer-like buses ourselves; if even keeping all the designer's wiring but the missing connections fails, the block is the rules or the geometry, not the layout. No answer needed.
+- Learning bet, your network-training advice (E076): the network trained on 559 designer boards passed both checks so far (on unseen authors 82% of the designer's wires inside its corridor vs 63% for a plain one; on the 17 hard boards fewer overcrowded spots, 350 vs 424). Next it goes into the route job; that run waits until the bus test frees the builder's one job slot. No answer needed.
+- Placement re-measure under scorer e12 with Router v40 inside (one run, as you approved): running since 13:29. No answer needed.
+- A duplicate copy of the bus test, opened twice by mistake last plan, is closed with no work lost.
 - Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8 small/medium/large; e11, all 3 runs). Placement: joint-search-v5, 21 of 35 on place-v2 (19 in its last runs). Hidden-test runs in October: 4 of 4 used.
-- Spend today: $49 of $140 at 13:17.
+- Spend today: $51 of $140 at 13:29.
 
 ## Results (referee)
 - Bundle core version 2 (version 1 + the faster core of steps 8-10) under e11 on dev-v2, run 1 vs router v40's 45 (Referee pcb-yca1, scoreboard/reports/e11-screen-dev-v2-bundle-core-v2.md): line_gain NO by the written stop rules (a) and (b): clean 35 (25/8/2) vs 45 (26/11/8); lost 10 (small or medium: NRC2016, Thremal-Printer, emonth_load_box, srambo_1; large: 74Logic, AmpOne, Control_20Board, dropbot, mppt-2420-hc, tiny-8088), gained 0; Aleste hit the 600 s cap. Core share on small and medium boards 609 of 853 (0.714; v1 0.600). Second milestone table: fewer open connections than v40's minimum on 1 of 17 large boards (kitspace_120, 68 vs 69), 2 large clean (v40 8); against v1, fewer opens on 3 large boards, more on 11. Job stopped 11:54.
@@ -35,9 +35,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261024-131744-c1)
-- Builder now: pcb-4t7w (E077 s1 of 4, P0): bus-ceiling job, 3 arms, STEP 0 counts hard boards with designer copper; dry on 2 boards.
-- Builder then: pcb-ra5x (E076 s7 of 9): corridor prior option in e074_route.py, dry on 2 -> pcb-tcpg launch -> pcb-0ctm read -> Referee pcb-nszg if registered.
-- E077 s2 = launch (builder slot; order with pcb-tcpg: whichever is ready first), s3 = read by the pre-ruled check.
-- Referee: pcb-d90n (placement re-measure, e12, pin v40, 1 run) is ready; launch it now.
-- E074 stopped (pcb-lvyc closed by lead read, pcb-76b4 not needed).
+## Next (PLAN c20261024-132931-c1)
+- Builder now: pcb-45tg (E077 s3 of 5, P0): launch e077-ceiling in the first call (python3, --jobs 4, --budget 560); then pcb-ra5x (E076 s7: corridor prior in the route job, dry on 2).
+- Builder then: pcb-3iqb (E077 read, pre-ruled check; STEP 0 job status) when the job ends; pcb-tcpg (E076 launch) only once the builder slot is free -> pcb-0ctm -> Referee pcb-nszg if registered.
+- Referee: placement re-measure job e12-js5-pin40-r1 runs (pcb-d90n); read it when it ends.
+- E078 stopped as a duplicate of E077; E077 budget 4 -> 5 (step 1 logged twice).
