@@ -8,7 +8,7 @@ import numpy as np
 from scipy import ndimage as ndi
 
 MAX_CELLS = 6e6
-MIN_RES = 0.05
+MIN_RES = float(__import__("os").environ.get("E061_RES", "0.05"))
 
 
 def _disc(r):
