@@ -23,6 +23,12 @@
    "cycle": "20261023-194344-c1",
    "by": "builder",
    "note": "step done"
+  },
+  {
+   "when": "2026-10-23T19:59:13",
+   "cycle": "20261023-195622-c1",
+   "by": "builder",
+   "note": "find label/sign bug in network training, rerun 5 seeds"
   }
  ],
  "status": "running",
