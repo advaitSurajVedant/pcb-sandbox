@@ -29,6 +29,12 @@
    "cycle": "20261024-124336-c1",
    "by": "builder",
    "note": "write corridor training job and smoke test"
+  },
+  {
+   "when": "2026-10-24T12:52:29",
+   "cycle": "20261024-124928-c1",
+   "by": "builder",
+   "note": "launch full corridor training on GPU"
   }
  ],
  "status": "running",

@@ -171,6 +171,8 @@ class Plan:
         sx, sy = ch["src"]
         dx, dy = ch["dst"]
         goal = {l * N + dy * W + dx for l in ch["dl"]}
+        pen = ch.get("pen")  # E076 corridor prior (default off): extra cost of entering a tile, L: 2N (layer-major), V: N
+        pL, pV = (pen["L"], pen["V"]) if pen else (None, None)
         pad = 12
         while True:
             xa, xb = max(0, min(sx, dx) - pad), min(W - 1, max(sx, dx) + pad)
@@ -218,6 +220,8 @@ class Plan:
                            VIA_COST * (1.0 + hV[r]) * (1.0 + (pf * o if o > 0 else 0.0)), ("V", r)))
                 for n2, c, ed in nb:
                     g2 = gc + c
+                    if pL is not None:
+                        g2 += pV[r] if ed[0] == "V" else pL[n2]
                     if g2 < best.get(n2, 1e18):
                         best[n2] = g2
                         prev[n2] = (n, ed)
@@ -253,13 +257,16 @@ class Plan:
         return o
 
 
-def plan(m, budget_s=60.0, max_rounds=1000, capfn=None):
+def plan(m, budget_s=60.0, max_rounds=1000, capfn=None, prior=None):
     t0 = time.monotonic()
     g = build_grid(m)
     if capfn is not None:  # optional capacity hook (E075): capfn(m, g) edits g['capE'/'capS'] in place; default off
         capfn(m, g)
     chunks, cc = make_chunks(m, g)
     pin_access(m, g)
+    if prior is not None:  # E076 hook (default off): prior(m, g, chunks) -> per chunk None or dict(L=, V=) tile costs
+        for ch, pn in zip(chunks, prior(m, g, chunks)):
+            ch["pen"] = pn
     P = Plan(g)
     order = sorted(range(len(chunks)), key=lambda i: -(abs(chunks[i]["src"][0] - chunks[i]["dst"][0]) +
                                                        abs(chunks[i]["src"][1] - chunks[i]["dst"][1])))
