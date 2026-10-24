@@ -11,7 +11,8 @@
   "E059",
   "E065",
   "E066",
-  "E067"
+  "E067",
+  "E069"
  ],
  "result": "",
  "owner_note": "",
@@ -51,6 +52,12 @@
    "by": "lead",
    "cycle": "20261024-044801-c1",
    "what": "experiment E067: Push chain: when the bundle shift hits neighbours, move the neighbour bundles along too"
+  },
+  {
+   "when": "2026-10-24T08:15:22",
+   "by": "lead",
+   "cycle": "20261024-081325-c1",
+   "what": "experiment E069: Fast finisher for large boards: the bundle finisher works in a small window around each open so it fits the time v40 leaves on large boards"
   }
  ]
 }

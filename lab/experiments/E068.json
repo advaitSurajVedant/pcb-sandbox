@@ -19,11 +19,11 @@
    "note": "read how designers join walled power pins"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The walled opens are not a power-pin problem: the designers' routed boards are not in our data (only unrouted starters, no zones), Nunchuk's 2 opens are signals, and 7 of the 8 opens stay walled even at the board's thinnest wire with vias; only a ground fill ever joined pwm-2420's GND, on the bare starter. Next: free room by moving wires (spacing-aware), not by changing how the last piece reaches…",
  "created": "2026-10-24T05:08:42",
  "by": "lead",
  "cycle": "20261024-050719-c1",
@@ -40,6 +40,13 @@
    "by": "lead",
    "cycle": "20261024-050719-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-24T08:15:07",
+   "by": "lead",
+   "cycle": "20261024-081325-c1",
+   "what": "stopped: The walled opens are not a power-pin problem: the designers' routed boards are not in our data (only unrouted starters, no zones), Nunchuk's 2 opens are signals, and 7 of the 8 opens stay walled even at the board's thinnest wire with vias; only a ground fill ever joined pwm-2420's GND, on…"
   }
- ]
+ ],
+ "ended": "2026-10-24T08:15:07"
 }

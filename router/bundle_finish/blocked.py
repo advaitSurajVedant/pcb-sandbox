@@ -35,12 +35,15 @@ def _pitch(b):
 
 
 class Model:
-    def __init__(self, path, cell_scale=1.0, cell_min=0.12):
+    def __init__(self, path, cell_scale=1.0, cell_min=0.12, window=None):
         self.b = b = pcbnew.LoadBoard(str(path))
         self.w, self.c = _pitch(b)
         bb = b.GetBoardEdgesBoundingBox()
         self.x0, self.y0 = bb.GetX() / MM, bb.GetY() / MM
         self.x1, self.y1 = self.x0 + bb.GetWidth() / MM, self.y0 + bb.GetHeight() / MM
+        if window:   # E069: grid only over this box (clamped to the board); outside it is a wall
+            self.x0, self.y0, self.x1, self.y1 = (max(self.x0, window[0]), max(self.y0, window[1]),
+                                                  min(self.x1, window[2]), min(self.y1, window[3]))
         self.mouth = 0.35
         self.via = 0.8
         self.cell = max(cell_min, (self.w + self.c) / 2 * cell_scale)
@@ -71,7 +74,19 @@ class Model:
         self.lab = np.zeros((2, self.nx, self.ny), np.int32)
         self.stamps = {}
         for i, it in enumerate(self.items):
+            if window and not self._inside(it):
+                continue
             self._stamp(i, +1)
+
+    def _inside(self, it):
+        g, m = it[2], self.w / 2 + self.c + it[4] + 0.2
+        if it[0] == "pad":
+            bx = (g[0], g[1], g[2], g[3])
+        elif it[0] == "via":
+            bx = (g[0], g[1], g[0], g[1])
+        else:
+            bx = (min(g[0][0], g[1][0]), min(g[0][1], g[1][1]), max(g[0][0], g[1][0]), max(g[0][1], g[1][1]))
+        return not (bx[2] + m < self.x0 or bx[0] - m > self.x1 or bx[3] + m < self.y0 or bx[1] - m > self.y1)
 
     # --- bundles: union-find over near-parallel tracks of different nets on one layer
     def _bundles(self):
