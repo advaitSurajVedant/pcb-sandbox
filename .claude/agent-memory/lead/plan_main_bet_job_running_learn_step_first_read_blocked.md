@@ -14,3 +14,8 @@ Repeat 10-24 c124336: the learn bet's next work was a GPU job. gpu-run (tools/gp
 router/|eval/ scripts committed at the step's base, with no router/ or eval/ changes since, so: code step (CPU smoke),
 then a launch task whose FIRST call is the launch and whose rest is the bet's next code (hook), then the main bet's
 read blocked-by the launch task. Specs say "ONE lab.py exp step note per step" (one step had logged 2 of 6).
+
+Repeat 10-24 c125606: two reads queued behind two jobs. Order the reads by which job ends FIRST (estimate from
+epochs x s/epoch or boards done x min/board), not by main/learn rank: swap with `bd dep remove A B; bd dep add B A`
+and raise the first one's priority (bd ready orders by it). Give the first read a useful STEP 0a (the next PART's
+prep, e.g. extract the 17 boards) before its status check, so a still-running job doesn't waste the step.
