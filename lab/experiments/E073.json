@@ -1,0 +1,46 @@
+{
+ "id": "E073",
+ "title": "Move the part with its wires: on placed boards, shift a walled-in part together with its routed wires as one bundle to open a path, then close the open",
+ "directive": "D003",
+ "line": "part-bundle-move",
+ "lever": "finish",
+ "hypothesis": "On our placed boards the last 1-10 opens sit on pads walled in by the placement (the finisher found no wire bundle to move on 5 of them). Since we own the placement, moving the walled part a small step together with the wires attached to it, as one bundle, opens a path without tearing up routed copper; the finisher then closes the open.",
+ "change": "After Router and the finisher on a placed board, for each open pad the finisher could not reach: try small moves of its part (and of the neighbour part blocking it) that keep the placement legal, dragging the attached wires along as a bundle; keep a move only if the board has fewer opens and no new short or DRC error; then rerun the finisher. Opt-in; off = same board.",
+ "check": "Step 1 (informational, foreground, stored run 1 of joint-search-v5 on place-v2, the 11 unclean boards with at most 10 opens): 2 or more boards become clean with legal placement and no new short or DRC error, else stop. Then the same on runs 2 and 3; register if it holds; the Referee's place-v2 runs against joint-search-v5 decide.",
+ "budget": 3,
+ "why_budget": "1 build step on stored boards, 1 step for the other two runs, 1 register step",
+ "why_new": "E066/E067/E072 moved only wires (parts fixed) and E072 showed the placed boards' last opens are walled in by parts; E046 (pre-8.0 open-moves, pcb-iww0: 0 of 5 clean) moved parts off open pads and then re-routed the whole board from scratch. This keeps all routed copper and moves the part and its wires together as one bundle, after routing.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T10:59:03",
+ "by": "lead",
+ "cycle": "20261024-105652-c1",
+ "similar": [
+  {
+   "id": "E072",
+   "score": 0.51
+  },
+  {
+   "id": "E066",
+   "score": 0.49
+  },
+  {
+   "id": "E067",
+   "score": 0.41
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-24T10:59:03",
+   "by": "lead",
+   "cycle": "20261024-105652-c1",
+   "what": "created"
+  }
+ ]
+}

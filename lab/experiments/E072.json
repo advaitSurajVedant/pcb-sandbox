@@ -25,11 +25,11 @@
    "note": "run bundle finisher on stored run r1, 3 foreground shards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "On the 16 unclean placed boards of joint-search-v5's run 1, the bundle finisher (90 s) made 0 clean, no new error; 7 ended with fewer opens (bypass_crossmix 7->1, LED_port-status 10->4, clock_cb2 2->1). On 5 boards with 1-5 opens it found no wire bundle worth moving (tried 0): their open pads are walled in by the placement itself, so moving wires alone cannot reach them.",
  "created": "2026-10-24T08:46:28",
  "by": "lead",
  "cycle": "20261024-084418-c1",
@@ -54,6 +54,13 @@
    "by": "lead",
    "cycle": "20261024-084418-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-24T10:58:46",
+   "by": "lead",
+   "cycle": "20261024-105652-c1",
+   "what": "stopped: On the 16 unclean placed boards of joint-search-v5's run 1, the bundle finisher (90 s) made 0 clean, no new error; 7 ended with fewer opens (bypass_crossmix 7->1, LED_port-status 10->4, clock_cb2 2->1). On 5 boards with 1-5 opens it found no wire bundle worth moving (tried 0): their open p…"
   }
- ]
+ ],
+ "ended": "2026-10-24T10:58:46"
 }
