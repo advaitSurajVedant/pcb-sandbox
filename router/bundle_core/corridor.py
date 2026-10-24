@@ -12,9 +12,10 @@ WEIGHT = 3.0   # cells of path length per added free space
 HUG = 1.0      # extra step cost for a side with slack (hugging variant)
 
 
-def search(ribbons, grid, conns, pitch, spaces=None, log=None):
+def search(ribbons, grid, conns, pitch, spaces=None, log=None, order=None):
+    """order: optional list of group indexes (default None = biggest group first)."""
     if not (OPEN_SPACE_COST and spaces is not None):
-        return corridors.place_corridors(ribbons, grid, {"pitch": pitch}, conns)
+        return corridors.place_corridors(ribbons, grid, {"pitch": pitch}, conns, order)
     return _place(ribbons, grid, conns, pitch, spaces, log if log is not None else {})
 
 

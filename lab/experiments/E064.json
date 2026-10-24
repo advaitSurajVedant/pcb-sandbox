@@ -1,0 +1,59 @@
+{
+ "id": "E064",
+ "title": "Order net from the core's own runs: learn which bus to lay next from many random orders our router tries itself",
+ "directive": "D002",
+ "line": "core-order-net",
+ "lever": "learn",
+ "hypothesis": "The bundle core lays buses biggest first and greedily; the order decides which buses still fit. Our core can try many orders per board in seconds, so it can make its own labels (thousands of orders, on every non-test board), unlike the 10 to 42 labelled boards that sank the last three nets. If some orders place clearly more connections than the default, a small net trained on these runs can pick a better order on boards it never saw: more connections in our own buses, fewer left to Freerouting.",
+ "change": "router/learn/order/: (1) headroom: on training boards (data/manifest.jsonl boards not in data/manifests/dev-v2.json; never test), the core's bus search with the default order and 32 random orders (fixed seeds, same time limit), recording connections placed and free spaces at the end; (2) a small scorer of (board and bus features, candidate bus) to the final placed share, trained on those runs with 4 board splits, used greedily to order the buses; (3) if it passes, the core takes the net's order behind a switch, scored on the 37 boards.",
+ "check": "Step 1 gate (builder, informational): best of 32 random orders places more connections than the default order on at least 30% of training boards with 2+ buses, else stop (order does not matter). Step 2 gate: on held-out boards, mean over 4 splits, the net's order closes at least half the gap between the default order and the best of 32. Decides (Referee): with the net's order on the 37 boards Router v40 has clean, the bundle core loses none and gains core share on more boards than it loses.",
+ "budget": 5,
+ "why_budget": "1 headroom run, 1 training and held-out check, 1 core wiring, 1 scored run, 1 spare",
+ "why_new": "E060, E062 and E063 learned from designers' copper or stored scored runs (10 to 42 boards) and each lost to a 1-line baseline. This one learns from labels our own core makes in seconds (many orders per board, every non-test board), checks first whether order matters at all, and its use is the core's order, as Direction's learning bet says.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-23T21:10:50",
+   "cycle": "20261023-210708-c1",
+   "by": "builder",
+   "note": "step 1: order headroom"
+  },
+  {
+   "when": "2026-10-23T21:13:24",
+   "cycle": "20261023-210708-c1",
+   "by": "builder",
+   "note": "headroom: n=20 boards, best-of-32 beats default on 1 (5%), mean gain 0.95 conns, median-default 0.3; gate 30% missed -> stop"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-23T21:08:57",
+ "by": "lead",
+ "cycle": "20261023-210708-c1",
+ "similar": [
+  {
+   "id": "E060",
+   "score": 0.32
+  },
+  {
+   "id": "E062",
+   "score": 0.28
+  },
+  {
+   "id": "E044",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-23T21:08:57",
+   "by": "lead",
+   "cycle": "20261023-210708-c1",
+   "what": "created"
+  }
+ ]
+}
