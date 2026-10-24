@@ -23,6 +23,12 @@
    "cycle": "20261024-123724-c1",
    "by": "builder",
    "note": "corpus built: 559 train boards (325 authors), 23274 train / 3205 val / 2421 test samples; mean label 18.5 tiles; 0 eval authors; label coverage 1.00 on 3 boards"
+  },
+  {
+   "when": "2026-10-24T12:47:04",
+   "cycle": "20261024-124336-c1",
+   "by": "builder",
+   "note": "write corridor training job and smoke test"
   }
  ],
  "status": "running",
