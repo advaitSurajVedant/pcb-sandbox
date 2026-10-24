@@ -23,6 +23,12 @@
    "cycle": "20261024-103545-c1",
    "by": "builder",
    "note": "launched designer-placement routing job e071-refroute2-20261024-103833"
+  },
+  {
+   "when": "2026-10-24T10:43:13",
+   "cycle": "20261024-103946-c1",
+   "by": "builder",
+   "note": "fix import path in ref-route script; Referee launches job"
   }
  ],
  "status": "running",

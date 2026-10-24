@@ -3,6 +3,7 @@ run's router (pin37, 300 s). Wraps eval.place_suite (source reference). Informat
 Output: runs/eval/e071-refroute2/place-v2-rs2/rows.jsonl; summary runs/builder/e071/refroute.json."""
 import json, subprocess, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 BAR = Path('runs/eval/joint-search-v5-place-v2-rs2-e11-pin37-r1/place-v2-rs2')
 OUT = Path('runs/builder/e071'); OUT.mkdir(parents=True, exist_ok=True)
