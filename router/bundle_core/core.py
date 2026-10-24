@@ -88,7 +88,9 @@ def odd_via_nets(path):
     return out
 
 
-WALLS_OFF = True   # E059 step 3: yield bundles that wall off a connection handed to Freerouting
+TRAFFIC_PLAN = False   # E074 switch (--traffic-plan): off = the corridor search above, unchanged
+TRAFFIC_PLAN_S = 60.0
+WALLS_OFF = True  # E059 step 3: yield bundles that wall off a connection handed to Freerouting
 WHOLE_ONLY = True  # E059: a bundle with any member left open goes to Freerouting whole
 
 
@@ -131,7 +133,12 @@ def plan(path, required=None, core_s=None):
     sp = spaces.Spaces(d, pads=pads_, outline=outl_)
     n0 = sp.total()
     clog = {}
-    r = corridor.search(rb, grid, d["conns"], pitch, sp if corridor.OPEN_SPACE_COST else None, clog)
+    if TRAFFIC_PLAN:  # E074: bundles laid inside the traffic plan's corridors; overfull ones go to Freerouting
+        from router.plan import follow
+        r, pst = follow.corridors(path, d, rb, grid, pitch, TRAFFIC_PLAN_S)
+        clog["traffic"] = pst
+    else:
+        r = corridor.search(rb, grid, d["conns"], pitch, sp if corridor.OPEN_SPACE_COST else None, clog)
     lanes, st = draw.draw(d, rb, grid, r["placed"], d["conns"], exits=nd)
     st["via_dims"] = d["via"]
     if WHOLE_ONLY:
@@ -153,6 +160,7 @@ def plan(path, required=None, core_s=None):
     dia = (st.get("via_dims") or (0.6, 0.3))[0]
     for v in st.get("vias", []):
         sp_end.add_via(v[0], v[1], dia)
+    st["traffic"] = clog.get("traffic")
     st.update(spaces_start=n0, spaces_end=sp_end.total(), spaces_after_bundle=clog.get("after_bundle"),
               open_space_cost=bool(corridor.OPEN_SPACE_COST), spaces_c=d["clearance"], spaces_w=d["width"])
     st.update(corridors_placed=len(r["placed"]), corridors_left=len(r["left"]), conns=len(d["conns"]),
