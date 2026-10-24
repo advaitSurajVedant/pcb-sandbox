@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "pcb 8.0 starts this bet (program.md, Direction)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-23T19:39:43",
+   "cycle": "20261023-193609-c1",
+   "by": "builder",
+   "note": "hand core wires to Freerouting as movable, whole bundles only"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
