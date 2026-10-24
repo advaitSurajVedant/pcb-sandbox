@@ -1,0 +1,45 @@
+{
+ "id": "E068",
+ "title": "Walled power pads: join the power and ground pins Router v40 leaves walled in, the way the designer does",
+ "directive": "D002",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "On 3 medium boards (Nunchuk, Poncho, pwm-2420) the last opens are power or ground pins walled in by pads or the board edge at the net's own width, so no path or shift reaches them; the designers join such pins another way (a thinner neck between pads, a via at or beside the pad to the other side, or a ground fill), and doing the same after v40 closes them.",
+ "change": "Step 1 reads how the designers' boards (or the rules) join each walled pin and counts which way covers most of them; then a finisher stage, behind its own off-by-default switch, does that way only on pins still open after v40 and the bundle finisher, kept only if no counted violation type rises.",
+ "check": "On v40's stored end boards (all stored runs) the stage closes every open of at least one of the 3 boards in every run, scorer clean, no new violation; then the Referee's 3-run job vs v40: one more board clean in all 3 runs and none lost.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "Not a bundle move: the bundle finisher and push chain shift wires sideways and cannot help a pin with no free path at the net's width; this changes how the last piece reaches the pin (width, layer or fill), following the designer.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-24T05:10:54",
+   "cycle": "20261024-050719-c1",
+   "by": "builder",
+   "note": "read how designers join walled power pins"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T05:08:42",
+ "by": "lead",
+ "cycle": "20261024-050719-c1",
+ "similar": [
+  {
+   "id": "E066",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "history": [
+  {
+   "when": "2026-10-24T05:08:42",
+   "by": "lead",
+   "cycle": "20261024-050719-c1",
+   "what": "created"
+  }
+ ]
+}
