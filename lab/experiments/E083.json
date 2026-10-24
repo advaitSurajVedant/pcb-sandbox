@@ -25,11 +25,11 @@
    "note": "step1 result (informational, stored v40 r3, 0 shorts, 0 new DRC errors): via-cause opens closed grouped/alone: PSLab 36/38 of 59, 120-channel 17/20 of 39. Grouped does NOT beat alone (0.9x). Above the quarter stop rule on both."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The grouping part failed, the finisher works. On stored Router v40 r3, grouped via spots closed 36 of 59 via opens on PSLab and 17 of 39 on 120-channel, against 38 and 20 for spots chosen alone (0.9x; bar 1.5x, out of reach since alone already closes 59%). Grouped reserves spots for connections that later fail. The finisher itself (one-layer halves through a via, at clearance = max(autopsy, netcl…",
  "created": "2026-10-24T15:51:10",
  "by": "lead",
  "cycle": "20261024-154903-c1",
@@ -51,6 +51,13 @@
    "by": "lead",
    "cycle": "20261024-154903-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-24T16:17:03",
+   "by": "lead",
+   "cycle": "20261024-161347-c1",
+   "what": "stopped: The grouping part failed, the finisher works. On stored Router v40 r3, grouped via spots closed 36 of 59 via opens on PSLab and 17 of 39 on 120-channel, against 38 and 20 for spots chosen alone (0.9x; bar 1.5x, out of reach since alone already closes 59%). Grouped reserves spots for connec…"
   }
- ]
+ ],
+ "ended": "2026-10-24T16:17:03"
 }

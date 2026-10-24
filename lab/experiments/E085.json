@@ -1,0 +1,47 @@
+{
+ "id": "E085",
+ "title": "Path finisher: after the router, route each open on one layer first at the board's real clearance, else through a via as two halves",
+ "directive": "D008",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "Most open connections have a path the router never took (Freerouting stopped, or legalize cut its copper). Routing each open after the router, one at a time, first on one layer at the board's real clearance and track width, then through one via as two one-layer halves (E083's finisher, spots chosen alone), closes all opens on the small boards and makes 2 or more of them clean. This is D008's order (no vias first, layer change last) applied to what the router leaves.",
+ "change": "router/finish/ (opt-in): extend E083's finisher (grouped_vias.py, arm alone) to every open of class free or via: try a one-layer path at clearance = max(autopsy, netclass, pad_to_mask) with the net's netclass width, on each layer; if none fits, the via halves; keep a connection only if it fits; record per open which way it closed or why it failed. Nothing else changes.",
+ "check": "On the champion's stored runs r1-r3 of the 13 unclean boards (no Freerouting rerun), scored by the scorer: boards clean, opens closed per cause, shorts and DRC errors against the stored run. Bar: 2 or more boards the champion leaves unclean score clean in 2 of 3 runs, 0 new shorts, no board with more DRC errors; then register it as a version for the Referee. Stop after step 1 if r3 makes 0 boards clean and closes under a third of the free opens on the 5 small boards.",
+ "budget": 3,
+ "why_budget": "1 build + r3 on 13 boards, 1 r1-r2 + register with map, 1 fix or read",
+ "why_new": "E066 and E072 moved whole bundles aside and laid no new paths; E083 placed vias only for via-cause opens and never tried the free ones; nothing yet routes the free-path opens after the router at the board's real clearance, one layer first.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T16:17:23",
+ "by": "lead",
+ "cycle": "20261024-161347-c1",
+ "similar": [
+  {
+   "id": "E083",
+   "score": 0.44
+  },
+  {
+   "id": "E080",
+   "score": 0.34
+  },
+  {
+   "id": "E073",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "free and via on hm-mod-rpi-rtc, mppt-2420-hc, Horticulture, BalthazarKeyboard, P8000, 120-channel, PSLab: the champion's run r3 leaves 1, 3, 6, 9, 24, 55, 62 opens there; 725 of all 952 opens have a free path at the autopsy's clearance and 176 need a via; E083's via halves closed 58 of 98 via opens on PSLab and 120-channel but nothing tried the free ones",
+ "history": [
+  {
+   "when": "2026-10-24T16:17:23",
+   "by": "lead",
+   "cycle": "20261024-161347-c1",
+   "what": "created"
+  }
+ ]
+}
