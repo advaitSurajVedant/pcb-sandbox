@@ -3,10 +3,16 @@ import json, os, shutil, subprocess, time
 from router.plan import via_free
 
 b = sys.argv[1]
-d = "runs/e080/" + b
+mode = sys.argv[2] if len(sys.argv) > 2 else "conn"
+d = "runs/e080/" + ("" if mode == "conn" else mode + "/") + b
 inp = "data/boards/" + b + "/input.kicad_pcb"
 os.makedirs(d + "/out", exist_ok=True)
-info = via_free.run(inp, d + "/vf", 120, d + "/vf_info.json")
+if mode == "off":
+    os.makedirs(d + "/vf", exist_ok=True)
+    shutil.copyfile(inp, d + "/vf/viafree.kicad_pcb")
+    info = {}
+else:
+    info = via_free.run(inp, d + "/vf", 120, d + "/vf_info.json", mode=mode)
 src = d + "/vf/viafree.kicad_pcb"
 shutil.copyfile(src, d + "/start.kicad_pcb")
 for e in (".kicad_pro", ".kicad_dru"):
