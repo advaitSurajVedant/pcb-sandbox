@@ -11,8 +11,15 @@
  "why_budget": "Step 1 needs a routing job on the designers' placements (launch + read), then 2 build steps and a register step",
  "why_new": "E070 turned single parts for bus order and found crossings do not explain failures; E048 lined up small parts by chip pins; spread/congestion work (placement-v3/v4) moved free parts apart. None places whole schematic sections as one chunk, and none measured whether the designers' own placement routes clean with our router (the ceiling the whole placement lever depends on).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T08:48:29",
+   "cycle": "20261024-084418-c1",
+   "by": "builder",
+   "note": "sections table + launch reference-placement routing job"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
