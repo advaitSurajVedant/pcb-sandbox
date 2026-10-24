@@ -37,11 +37,11 @@
    "note": "fix file check order; dry-run"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Placement is not what blocks the 16 hard place-v2 boards: on the designers' own placements Router v40 made 1 of 7 legal ones clean (iCE40; the rest 75-99% complete, 0 DRC); the other 9 designer placements fail our legality check (courtyard or pad-box overlaps) and were not routed. Routing is the gap.",
  "created": "2026-10-24T08:46:20",
  "by": "lead",
  "cycle": "20261024-084418-c1",
@@ -72,9 +72,16 @@
    "by": "lead",
    "cycle": "20261024-084418-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-24T11:29:39",
+   "by": "lead",
+   "cycle": "20261024-112701-c1",
+   "what": "stopped: Placement is not what blocks the 16 hard place-v2 boards: on the designers' own placements Router v40 made 1 of 7 legal ones clean (iCE40; the rest 75-99% complete, 0 DRC); the other 9 designer placements fail our legality check (courtyard or pad-box overlaps) and were not routed. Routing…"
   }
  ],
  "directives": [
   "D005"
- ]
+ ],
+ "ended": "2026-10-24T11:29:39"
 }

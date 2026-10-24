@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Progress has stalled because we keep retrying the same kind of change; make a major change, follow the owner's advice more closely, and change the training when the owner says so.",
- "plan": "Freerouting tuning is frozen and the finisher and bus-turning tries are closed. The major change now: placement by blocks, the way designers place, after first checking whether our router can even route the designers' own placements (if it cannot, placement is not the gap and we say so). Beside it, the bundle finisher is tried on our placed boards. First steps run this cycle.",
+ "plan": "The major change now is a new routing method rather than more Freerouting or finisher tries: a whole-board traffic plan (E074) that settles where every bus and wire goes before any is laid, from your bus and bundle advice. First step this cycle: the planner and its table; it stops if it finds no room on most hard boards.",
  "question": "",
  "experiments": [
   "E060",
@@ -17,7 +17,8 @@
   "E066",
   "E069",
   "E070",
-  "E071"
+  "E071",
+  "E074"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -75,6 +76,12 @@
    "by": "lead",
    "cycle": "20261024-084418-c1",
    "what": "read: Freerouting tuning is frozen and the finisher and bus-turning tries are closed. The major change now: placement by blocks, the way designers place, after first checking whether our router can even route the designers' own placements (if it cannot, placement is not the gap and we say so). Besi…"
+  },
+  {
+   "when": "2026-10-24T11:30:39",
+   "by": "lead",
+   "cycle": "20261024-112701-c1",
+   "what": "read: The major change now is a new routing method rather than more Freerouting or finisher tries: a whole-board traffic plan (E074) that settles where every bus and wire goes before any is laid, from your bus and bundle advice. First step this cycle: the planner and its table; it stops if it finds…"
   }
  ]
 }
