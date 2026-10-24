@@ -4,11 +4,12 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "The neural network must be trained and judged with a score that gives credit for partial progress: a half-finished board should score in proportion to how much of it is done and still doable, not count as a plain failure.",
- "plan": "The learned-corridor network (E076) goes into the route job as soon as the builder's job slot frees (the bus test ends about 15:00). Its deciding read now scores every board with the partial score (connections done plus open ones that still have room, over all) for the network against the same job without it and against Router v40. If the network helps, its next training round uses that partial score of the boards it routed as the target, not only the designers' wires.",
+ "reading": "Any network we train must be judged and taught with a score that gives credit for partial progress: a board half finished should score partly well, not just clean or not clean.",
+ "plan": "The corridor network (E076) is stopped: it made routing worse when its wires were laid before Freerouting. Its partial scores per board are written next (with its model card) so you see whether it made progress where open connections rose. The next try (E084) uses the same network only to pick via spots after our router has finished, and is judged by the partial score per board against a plain rule. First step: the builder checks on unseen designers' boards whether the network's via map finds the designers' vias better than the plain rule.",
  "question": "",
  "experiments": [
-  "E076"
+  "E076",
+  "E084"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -24,6 +25,12 @@
    "by": "lead",
    "cycle": "20261024-134519-c1",
    "what": "read: The learned-corridor network (E076) goes into the route job as soon as the builder's job slot frees (the bus test ends about 15:00). Its deciding read now scores every board with the partial score (connections done plus open ones that still have room, over all) for the network against the sam…"
+  },
+  {
+   "when": "2026-10-24T15:58:19",
+   "by": "lead",
+   "cycle": "20261024-155520-c1",
+   "what": "read: The corridor network (E076) is stopped: it made routing worse when its wires were laid before Freerouting. Its partial scores per board are written next (with its model card) so you see whether it made progress where open connections rose. The next try (E084) uses the same network only to pic…"
   }
  ]
 }

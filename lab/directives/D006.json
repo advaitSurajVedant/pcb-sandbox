@@ -4,11 +4,12 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "You want the next neural-network training to start from the data, not the model: get enough routed boards (a couple hundred at least), decide how each board is fed in (whole board, sections or single parts and connections; what to strip out, what to add), pick the training method, and design the score and the environment it learns in, borrowing from similar systems such as AlphaChip. You are right that data was our gap: the last two tries learned from 10 and 19 boards and overfit, while the designers' own routing of all 948 practice boards has been on disk since 10-11 (878 of them with 50 or more wires).",
- "plan": "Written design (comms/plans/2026-10-24-d006-learning-design.md): train on about 800 designer boards (all boards by the authors of our test suites kept out), one sample per connection: a fixed-size section around it, measured in wire widths so all boards look alike, with its pads, the other pads, the board edge and crowding as inputs and the tiles the designer's wire used as the answer; stripped of silkscreen and ground pours; turned and mirrored 16 ways. A U-Net learns it on the GPU (the pattern of the chip-routing systems HubRouter and NeuralSteiner; AlphaChip-style reinforcement learning only after this shows a gain). Scored on authors it never saw against a plain shortest path, then by the routing it gives our traffic planner on the 17 hard boards. Experiment E076, 6 builder steps; first step (next builder step): build the dataset and its data card.",
+ "reading": "For the network training, think harder about the data first and then the training method; look at similar programs before building.",
+ "plan": "E076 followed the written data design (559 designer boards split by author) and learned designers' corridors well on unseen authors (82% vs 64%), but its use (laying wires before Freerouting) failed. The data and network stay; E084 changes only the use: its via map picks the via spots of the grouped-via finisher after our router is done. First step: the held-out via check against a plain rule, this cycle or next.",
  "question": "",
  "experiments": [
-  "E076"
+  "E076",
+  "E084"
  ],
  "result": "",
  "owner_note": "",
@@ -30,6 +31,18 @@
    "by": "lead",
    "cycle": "20261024-122152-c1",
    "what": "read: Written design (comms/plans/2026-10-24-d006-learning-design.md): train on about 800 designer boards (all boards by the authors of our test suites kept out), one sample per connection: a fixed-size section around it, measured in wire widths so all boards look alike, with its pads, the other pa…"
+  },
+  {
+   "when": "2026-10-24T15:58:07",
+   "by": "lead",
+   "cycle": "20261024-155520-c1",
+   "what": "experiment E084: Learned via spots: the E076 network already predicts each net's via tiles from 559 designer boards; use that map to pick the grouped-via finisher's via spots"
+  },
+  {
+   "when": "2026-10-24T15:58:19",
+   "by": "lead",
+   "cycle": "20261024-155520-c1",
+   "what": "read: E076 followed the written data design (559 designer boards split by author) and learned designers' corridors well on unseen authors (82% vs 64%), but its use (laying wires before Freerouting) failed. The data and network stay; E084 changes only the use: its via map picks the via spots of the…"
   }
  ]
 }
