@@ -11,8 +11,15 @@
  "why_budget": "1 labels + train + held-out edge table, 1 planner both ways on 56 boards + accuracy, 1 spare",
  "why_new": "E060/E062/E064 predicted which connections stay open (few labels, no headroom); this predicts room per tile edge, with thousands of labels per board from copper that exists, and feeds a choice that matters now: the planner's room verdict and convergence.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T11:54:58",
+   "cycle": "20261024-114933-c1",
+   "by": "builder",
+   "note": "168 routed boards (56 x 3 runs, 0 failed), 1.94M edges, 226k used; exceed share on used edges learned 0.094 vs geometric 0.110; mean cap learned 1.2 used/1.1 unused vs geometric 3.7/4.1"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

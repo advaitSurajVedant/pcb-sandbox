@@ -79,7 +79,7 @@ def build_grid(m):
         for x in range(W):
             a = fa[y * t:(y + 1) * t, x * t:(x + 1) * t].sum() * s * s
             capV[y, x] = int(a / (vp * vp))
-    return dict(W=W, H=H, T=T, x0=x0, y0=y0, capE=capE, capS=capS, capV=capV, pitch=pitch)
+    return dict(W=W, H=H, T=T, x0=x0, y0=y0, capE=capE, capS=capS, capV=capV, pitch=pitch, blk=blk, s=s, t=t)
 
 
 def tile_of(g, x, y):
