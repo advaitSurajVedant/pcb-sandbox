@@ -31,11 +31,11 @@
    "note": "step 2 MISS: mean net cover 0.692 vs grid_1layer 0.699 (bar 0.795); per split net/grid1 0.746/0.730, 0.730/0.858, 0.756/0.715, 0.534/0.493; cell AP held-out 0.03-0.08 vs train 0.09-0.30 (overfit)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "A small conv net trained on 10 designers' boards (568 connections, a label per grid cell) did not beat a plain shortest path at covering the designer's copper on boards it never saw (mean 0.692 vs 0.699, bar 0.795; held-out cell precision 0.03-0.08 vs 0.09-0.30 on training: overfit). Third learning try lost to a simple baseline for lack of labelled boards: the next learning bet must make its own…",
  "created": "2026-10-23T20:56:00",
  "by": "lead",
  "cycle": "20261023-205343-c1",
@@ -66,9 +66,16 @@
    "by": "lead",
    "cycle": "20261023-205343-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-23T21:08:43",
+   "by": "lead",
+   "cycle": "20261023-210708-c1",
+   "what": "stopped: A small conv net trained on 10 designers' boards (568 connections, a label per grid cell) did not beat a plain shortest path at covering the designer's copper on boards it never saw (mean 0.692 vs 0.699, bar 0.795; held-out cell precision 0.03-0.08 vs 0.09-0.30 on training: overfit). Third…"
   }
  ],
  "directives": [
   "D005"
- ]
+ ],
+ "ended": "2026-10-23T21:08:43"
 }

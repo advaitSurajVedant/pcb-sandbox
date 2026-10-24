@@ -9,7 +9,8 @@
  "question": "",
  "experiments": [
   "E059",
-  "E063"
+  "E063",
+  "E064"
  ],
  "result": "",
  "owner_note": "",
@@ -37,6 +38,12 @@
    "by": "lead",
    "cycle": "20261023-205343-c1",
    "what": "experiment E063: Route-map net: learn from the designers' copper where a connection's route goes, then use it as the bundle core's path cost"
+  },
+  {
+   "when": "2026-10-23T21:08:57",
+   "by": "lead",
+   "cycle": "20261023-210708-c1",
+   "what": "experiment E064: Order net from the core's own runs: learn which bus to lay next from many random orders our router tries itself"
   }
  ]
 }
