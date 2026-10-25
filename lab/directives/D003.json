@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When routes must move to make room for a new one, move whole bundles together where possible.",
- "plan": "Moving bundles needs our buses laid first: E091 raised that from 8 to 50 of 226 bus nets; E092 now checks whether they help Router v40 finish the bus boards before we build bundle moves on them. First step: the builder's run this cycle.",
+ "reading": "When routes must move to make room for a new one, move whole bundles together rather than single wires.",
+ "plan": "Moving bundles needs our buses to survive the hand-off to Router v40 first; E096 fixes the rule mismatch that gets them removed (351 breaks on the 120-channel board). Bundle moves come once buses are kept.",
  "question": "",
  "experiments": [
   "E059",
@@ -24,7 +24,8 @@
   "E088",
   "E089",
   "E091",
-  "E092"
+  "E092",
+  "E096"
  ],
  "result": "",
  "owner_note": "",
@@ -166,6 +167,12 @@
    "by": "lead",
    "cycle": "20261024-181138-c1",
    "what": "read: Moving bundles needs our buses laid first: E091 raised that from 8 to 50 of 226 bus nets; E092 now checks whether they help Router v40 finish the bus boards before we build bundle moves on them. First step: the builder's run this cycle."
+  },
+  {
+   "when": "2026-10-24T19:00:54",
+   "by": "lead",
+   "cycle": "20261024-185930-c1",
+   "what": "read: Moving bundles needs our buses to survive the hand-off to Router v40 first; E096 fixes the rule mismatch that gets them removed (351 breaks on the 120-channel board). Bundle moves come once buses are kept."
   }
  ]
 }

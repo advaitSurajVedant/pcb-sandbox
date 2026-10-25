@@ -1,0 +1,56 @@
+{
+ "id": "E096",
+ "title": "Bus core hand-off: make the core's laid wires legal in Freerouting's rules so legalize keeps them",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The core's wires break a rule the DSN declares (clearance, width, pad entry or net class) that our own checks don't; if the core lays to the same rules the DSN gives Freerouting (or the DSN declares the board's real rules for them), Freerouting keeps them, legalize removes none, and the 120-channel board ends with fewer opens than v40 alone.",
+ "change": "Step 1: on the stored E092 arm-3 120-channel and bobc runs, list the 351 violations by rule and by which net's wire (core or Freerouting), and fix the hand-off at the rule that causes most (core lays to the DSN's clearance/width, or the DSN exports the board's rule for those nets); dry check on the stored core snapshot: Freerouting import violations from core wires. Step 2: launch arm 3 with the fix beside v40 alone on the 3 bus boards. Step 3: read.",
+ "check": "Pre-ruled: Freerouting reports at most 20 violations on core wires (now 351); legalize removes at most 100 mm of copper on 120-channel (now 660); final opens 120-channel at most 60 (v40 alone 65), bobc at most 33, clock_cb2 at most 3; 0 shorts, 0 errors. Miss on 120-channel -> stop with the rule that still fails.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E081/E082 fixed the DSN rules for Router v40's own copper (pad-local clearance, via minima); E092 showed the bus core's pre-laid wires are a different case: 351 violations only in the arm with core wires, stripped by legalize.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T19:00:47",
+ "by": "lead",
+ "cycle": "20261024-185930-c1",
+ "similar": [
+  {
+   "id": "E086",
+   "score": 0.37
+  },
+  {
+   "id": "E092",
+   "score": 0.34
+  },
+  {
+   "id": "E065",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_120-channel-test-board, bobc_matrix_clock, clock_cb2: with the bus core's 50 laid nets handed to Router v40, Freerouting reads them as 351 violations and the legalize stage strips 660 mm of copper on 120-channel (opens 70 after Freerouting -> 106); final opens 92/45/1 vs v40 alone 65/33/3",
+ "history": [
+  {
+   "when": "2026-10-24T19:00:47",
+   "by": "lead",
+   "cycle": "20261024-185930-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T19:00:54",
+   "by": "lead",
+   "cycle": "20261024-185930-c1",
+   "what": "also carries out D003"
+  }
+ ],
+ "directives": [
+  "D003"
+ ]
+}

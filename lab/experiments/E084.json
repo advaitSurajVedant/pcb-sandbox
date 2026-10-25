@@ -11,8 +11,21 @@
  "why_budget": "1 via-channel held-out check plus the site-score function, 1 the 4 boards x 3 stored runs both arms through E083's finisher, 1 read plus model card, 1 register or spare",
  "why_new": "Past learning tries predicted something no routing choice used (E060 opens, E062/E063 grouping, E075 capacities) or laid copper before Freerouting (E076 corridors, E074 plan). This reuses the already trained network, only to choose where vias go after the champion has routed, on the via cause the autopsy names, judged by the partial score (D009) against a plain rule.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T19:02:36",
+   "cycle": "20261024-185930-c1",
+   "by": "builder",
+   "note": "build via_sites + held-out check"
+  },
+  {
+   "when": "2026-10-24T19:03:08",
+   "cycle": "20261024-185930-c1",
+   "by": "builder",
+   "note": "(a) network 38.3% vs plain 22.5% of designer vias found on 819 held-out nets (53 boards, 2033 vias); bar +10 points: met (+15.8)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

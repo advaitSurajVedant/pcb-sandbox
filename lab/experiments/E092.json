@@ -37,11 +37,11 @@
    "note": "READ: rule fails (120-ch arm3 92 vs arm0 65 autopsy; need <=33), 0 errors; hand-off broken at FR import+reroute: core wires reach Freerouting as 351 violations (arm0: 0), FR gets full 381 s in both arms (core 156 s is not taken from it). 120-ch opens by stage arm0/arm3: core -/208, FR import 84/70,…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The hand-off from our bus core to Router v40 is the part that fails, at its legalize stage after Freerouting: on the 120-channel board arm 3 is better right after Freerouting (70 open vs 84 for v40 alone) but legalize then strips 660 mm of copper (1924 to 1264 mm) and opens jump to 106 (final 92 vs 65). Freerouting reads the core's wires as 351 violations (v40 alone: 0). On bobc the core's wires…",
  "created": "2026-10-24T18:13:54",
  "by": "lead",
  "cycle": "20261024-181138-c1",
@@ -79,9 +79,16 @@
    "by": "lead",
    "cycle": "20261024-182435-c1",
    "what": "budget +2: Launch blocked: gpu-run runs only committed code and the launch script landed after the step; now committed (5cb66ecb). +1 launch, +1 read of the job."
+  },
+  {
+   "when": "2026-10-24T19:00:33",
+   "by": "lead",
+   "cycle": "20261024-185930-c1",
+   "what": "stopped: The hand-off from our bus core to Router v40 is the part that fails, at its legalize stage after Freerouting: on the 120-channel board arm 3 is better right after Freerouting (70 open vs 84 for v40 alone) but legalize then strips 660 mm of copper (1924 to 1264 mm) and opens jump to 106 (fi…"
   }
  ],
  "directives": [
   "D003"
- ]
+ ],
+ "ended": "2026-10-24T19:00:33"
 }

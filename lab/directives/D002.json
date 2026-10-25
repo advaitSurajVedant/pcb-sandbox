@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: lay signals as parallel buses with no small gaps, so later fixes cost less and whole sections can move together.",
- "plan": "The pad-exit fix (E091) raised our bus router from 8 to 50 of 226 bus nets laid, short of its bar of 60. Before laying more, E092 checks whether those 50 help Router v40 finish the 3 bus boards; if the 120-channel board's open connections halve, the next step groups the 59 bus nets never put in a bus; if not, the hand-off to v40 is fixed first. First step: the builder's run this cycle.",
+ "reading": "Route the way people do: lay parallel buses with no small gaps between wires, so later repairs cost less and whole sections can be moved together.",
+ "plan": "Our bus router now lays 50 of 226 bus nets, but handing them to Router v40 made things worse (E092): Freerouting reads our wires as 351 rule breaks and a later clean-up step removes 660 mm of them on the 120-channel board. E096 finds which rule they break and makes our bus router lay to the same rules, so its buses survive; first step this cycle or next: list the 351 breaks by rule.",
  "question": "",
  "experiments": [
   "E059",
@@ -28,7 +28,8 @@
   "E089",
   "E090",
   "E091",
-  "E092"
+  "E092",
+  "E096"
  ],
  "result": "",
  "owner_note": "",
@@ -242,6 +243,18 @@
    "by": "lead",
    "cycle": "20261024-181138-c1",
    "what": "read: The pad-exit fix (E091) raised our bus router from 8 to 50 of 226 bus nets laid, short of its bar of 60. Before laying more, E092 checks whether those 50 help Router v40 finish the 3 bus boards; if the 120-channel board's open connections halve, the next step groups the 59 bus nets never put…"
+  },
+  {
+   "when": "2026-10-24T19:00:47",
+   "by": "lead",
+   "cycle": "20261024-185930-c1",
+   "what": "experiment E096: Bus core hand-off: make the core's laid wires legal in Freerouting's rules so legalize keeps them"
+  },
+  {
+   "when": "2026-10-24T19:00:54",
+   "by": "lead",
+   "cycle": "20261024-185930-c1",
+   "what": "read: Our bus router now lays 50 of 226 bus nets, but handing them to Router v40 made things worse (E092): Freerouting reads our wires as 351 rule breaks and a later clean-up step removes 660 mm of them on the 120-channel board. E096 finds which rule they break and makes our bus router lay to the s…"
   }
  ]
 }
