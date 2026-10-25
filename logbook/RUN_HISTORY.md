@@ -594,3 +594,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-23 20:46 | referee | ok | 4 | 8/751 (102.8k) | 0 | 0 | 810e9ba3 | The bundle-core v3 screen (pcb-d1n6) is still running, so I scored nothing this step. The… |
 | | logbook | | | | | | c1158f96 | run history and failures updated |
 
+near-cap builder 65
