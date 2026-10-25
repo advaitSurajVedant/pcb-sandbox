@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When moving routes to make room for a new one, move whole bundles together rather than single wires.",
- "plan": "Same path as your bus message: our bus router must first lay buses like the designer's (it lays 2 of 226 nets now). E087 finds which of its rules blocks that this cycle; moving bundles together comes in the fix that follows, since a bundle must exist before it can move.",
+ "plan": "Same path as your bus message: our bus router must first lay buses like the designer's. It spaces every wire by the board's widest rule, so it finds no room (2 of 226 bus nets laid). The fix (space each bus by its own width and gap) starts at the next plan; moving bundles together follows once the bundles exist.",
  "question": "",
  "experiments": [
   "E059",
@@ -132,6 +132,12 @@
    "by": "lead",
    "cycle": "20261024-165100-c1",
    "what": "read: Same path as your bus message: our bus router must first lay buses like the designer's (it lays 2 of 226 nets now). E087 finds which of its rules blocks that this cycle; moving bundles together comes in the fix that follows, since a bundle must exist before it can move."
+  },
+  {
+   "when": "2026-10-24T17:03:25",
+   "by": "lead",
+   "cycle": "20261024-170033-c1",
+   "what": "read: Same path as your bus message: our bus router must first lay buses like the designer's. It spaces every wire by the board's widest rule, so it finds no room (2 of 226 bus nets laid). The fix (space each bus by its own width and gap) starts at the next plan; moving bundles together follows onc…"
   }
  ]
 }

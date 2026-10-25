@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route like a human: lay parallel buses with no small gaps between wires, so later repairs cost less and whole sections can move together.",
- "plan": "Your advice is confirmed: keeping the designer's buses lets Router v48 finish all 3 test boards. Our own bus router fails to lay those same buses (2 of 226 nets), though the designer proves the room exists. This cycle the builder finds which of its rules rejects the designer's own bus paths (E087, one step); the fix of that rule becomes the main bet as soon as the Referee's current run frees a slot.",
+ "plan": "Found why our bus router fails where the designer's buses fit: it spaces every wire as if it were the widest, most spaced-out kind on the board (on one board almost 4 times the designer's spacing), and its room count uses that same spacing, so it sees no room. Next, the main bet: space each bus by its own wire width and gap, then check on the same 3 boards how many of the 226 bus nets it lays and whether Router v48 then finishes them. Its first builder step runs next cycle: all 3 experiment slots are full this cycle, and the finisher's last step (this cycle) or the Referee's current run frees one.",
  "question": "",
  "experiments": [
   "E059",
@@ -177,6 +177,12 @@
    "by": "lead",
    "cycle": "20261024-165100-c1",
    "what": "read: Your advice is confirmed: keeping the designer's buses lets Router v48 finish all 3 test boards. Our own bus router fails to lay those same buses (2 of 226 nets), though the designer proves the room exists. This cycle the builder finds which of its rules rejects the designer's own bus paths (…"
+  },
+  {
+   "when": "2026-10-24T17:03:38",
+   "by": "lead",
+   "cycle": "20261024-170033-c1",
+   "what": "read: Found why our bus router fails where the designer's buses fit: it spaces every wire as if it were the widest, most spaced-out kind on the board (on one board almost 4 times the designer's spacing), and its room count uses that same spacing, so it sees no room. Next, the main bet: space each b…"
   }
  ]
 }
