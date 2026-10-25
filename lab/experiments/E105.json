@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E099 made every stage's time a share of the budget and E102 stopped repair stages on no progress; both moved time among the stages after Freerouting. This gives the time to Freerouting itself, which E102's log shows was cut by its clock.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T14:17:57",
+   "cycle": "20261025-141150-c1",
+   "by": "builder",
+   "note": "check FR progress at its clock; code longer FR time"
+  },
+  {
+   "when": "2026-10-25T14:27:53",
+   "cycle": "20261025-141150-c1",
+   "by": "builder",
+   "note": "(a) Aleste still falling at its clock (116 to 93 unrouted); karabas near flat (30-36 over last 5 passes); not flat on both. (b) e105.py + PCB_E105_FR_TIME=1, reserve max(300, 0.205 x budget); tests/test_e105.py pass. (c) router/e105_launch.py dry ok on cb2, 0 shorts. Launch: tools/gpu-run e105 uv r…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

@@ -18,7 +18,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import shares, rules as board_rules, snaps, bundle_step, powerfirst, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
+from router.fr_keepout import e105, shares, rules as board_rules, snaps, bundle_step, powerfirst, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -591,7 +591,7 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
     dsn.write_text(text)
     info["minima"] = minima
     info["keepouts"] = len(items)
-    left, job_timeout = base.plan(budget_s - RIPUP_RESERVE_S, time.monotonic() - t0)
+    left, job_timeout = (e105.plan if e105.enabled() else base.plan)(budget_s - RIPUP_RESERVE_S, time.monotonic() - t0)
     info["freerouting_cap_s"], info["job_timeout_s"] = round(left, 1), job_timeout
     if job_timeout >= 5:
         cmd = [str(base.FREEROUTING), "-de", str(dsn), "-do", str(ses), "-mt", str(base.THREADS),
