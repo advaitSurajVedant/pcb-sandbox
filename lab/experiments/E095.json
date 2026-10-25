@@ -1,0 +1,47 @@
+{
+ "id": "E095",
+ "title": "Power trunks first on Aleste: our own step joins GND/VCC before Freerouting, which then sees only the signals",
+ "directive": "D005",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Freerouting runs out of time on Aleste's 1652 connections; E094 showed that leaving power out halves the signal opens. If a fast step of our own joins the power nets first (wide trunks along the IC rows, like the designer's 2-layer board), Freerouting routes only signals around them and total opens fall well below 660.",
+ "change": "Step 1, a probe on Aleste only (no router/ version yet): lay the 6 power nets with our own existing single-net path code (finisher maze or core lane router), keep that copper fixed, then run Freerouting with v40 settings on the signal nets only (E094's split); autopsy the result. Step 2 if go: an opt-in switch in a v40 copy for boards over 1000 first-run items, registered for the Referee.",
+ "check": "Probe on Aleste, informational: power step time, power opens left, signal opens after Freerouting, total opens. Pre-ruled go: power step at most 150 s, power opens at most 100 of 483, total opens at most 450 (full run 660), 0 shorts. Miss -> stop, the lesson names which number missed (power step too slow, power left open, or signals blocked by the trunks).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E094 left power for later steps and freed no time; this joins power first with our own code so Freerouting never sees it. E050 ran v37 with the power pour on (no pours fit a 2-layer board with 0 zones).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T18:54:10",
+ "by": "lead",
+ "cycle": "20261024-185128-c1",
+ "similar": [
+  {
+   "id": "E094",
+   "score": 0.58
+  },
+  {
+   "id": "E077",
+   "score": 0.26
+  },
+  {
+   "id": "E078",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "free on pcbench__Aleste-520EX_aleste: 629 of 685 opens had a free path (v34 r3); Freerouting is time-bound: full run 660 opens (482 signal, 178 power) at the 380 s timeout; without the 6 power nets (483 connections) signal opens fall to 246 but power is left all open (729 total); vias 24 vs designer 1041 on this 2-layer board",
+ "history": [
+  {
+   "when": "2026-10-24T18:54:10",
+   "by": "lead",
+   "cycle": "20261024-185128-c1",
+   "what": "created"
+  }
+ ]
+}
