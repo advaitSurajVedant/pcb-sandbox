@@ -1,0 +1,41 @@
+{
+ "id": "E099",
+ "title": "The router uses its time: every stage's time from the board's budget, loops stop on no progress",
+ "directive": "D011",
+ "line": "fr-keepout",
+ "lever": "time",
+ "hypothesis": "Router v40 stops with free paths left because its stages have fixed seconds (Freerouting's job time, reroute 120 s, 40 s a connection in the fallback, 2-minute rip-up tries) and its loops end on the clock; with time as shares of the board's budget and loops that run while they make progress, the large boards close most of their free-path connections.",
+ "change": "The next Router version (fr-keepout-v49 if free) = v47 (v40 with step snapshots) where every time limit is a share of route()'s budget_s instead of a fixed number of seconds, and every loop (reroute, fallback, rip-up, retry) runs until it stops making progress (no fewer open connections over its last two rounds) or the budget ends. No other setting changes.",
+ "check": "On the boards v40 never gets clean, with each board's e13 budget: the free-path connections fall by at least half on the large boards (v40: 416 of 694, Aleste 366), no board clean under v40 is lost, no T0 or T1 failure; then the Referee's screen of it under e13 against v40's e13 runs.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "to Claude, Oct 25 (pcb 8.2): the owner's plan",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T09:21:36",
+ "by": "owner",
+ "cycle": "",
+ "similar": [
+  {
+   "id": "E019",
+   "score": 0.22
+  }
+ ],
+ "tasks": [
+  "pcb-fmhl"
+ ],
+ "target": "free on the large boards that hit the 600 s cap: 416 of v40's 694 open connections (Aleste 366, 120-channel 18, ExG 10, karabas 7)",
+ "history": [
+  {
+   "when": "2026-10-25T09:21:36",
+   "by": "owner",
+   "cycle": "",
+   "what": "created"
+  }
+ ]
+}

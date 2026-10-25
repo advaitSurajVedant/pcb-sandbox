@@ -19,8 +19,10 @@ Follow the lookup order in CLAUDE.md before exploring.
 Work:
 - Make the experiment's change, not another one. If it can't work as written, say why in the handoff; don't swap in a
   different idea (the lead plans, and the repeat check only sees ideas that go through it).
-- The Freerouting step is frozen: don't touch its settings (time limits, retries, passes, windows, trims) unless the
-  experiment is a bug fix.
+- The Freerouting step is frozen: don't touch its settings (retries, passes, windows, trims) unless the experiment is
+  a bug fix. Its time is not (the time plan, 8.2): every time limit inside a router is a share of the board's budget
+  (route(board, budget_s, seed) gets it), never a fixed number of seconds, and a loop stops when it stops making
+  progress (no fewer open connections over its last two rounds), not on the clock.
 - Know what fails before and after your change: `uv run python tools/autopsy.py board <routed.kicad_pcb> --input
   <input.kicad_pcb>` gives each open connection its cause (free, via, wires, walled) and the nets in its way. Your fast
   loop reports the target cause's count on the target boards, before and after, not just clean or not.

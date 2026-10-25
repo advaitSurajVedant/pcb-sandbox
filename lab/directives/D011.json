@@ -1,0 +1,29 @@
+{
+ "id": "D011",
+ "text": "Why is there a time cap of just 10 minutes? Is that reasonable for the more complicated boards? It should be proportional to board complexity. Not enough time should not be an issue right now. Fix the program just stopping when it can do more.",
+ "when": "2026-10-25T11:52:00",
+ "source": "to Claude, Oct 25 (pcb 8.2)",
+ "status": "new",
+ "reading": "",
+ "plan": "",
+ "question": "",
+ "experiments": [
+  "E099"
+ ],
+ "result": "",
+ "owner_note": "pcb 8.2's time plan (program.md, Goal contract and How we work (8.2); docs/PCB_TIME.md): each board gets 3 s per required connection, at least 10 minutes and at most 2 hours (Aleste about 83 minutes), in a new scoring release (e13); inside the router every time limit is a share of that budget and loops stop on no progress, not on the clock. In Router v40's runs 416 of 694 open connections still had a free path when the large boards hit the 600 s cap.",
+ "history": [
+  {
+   "when": "2026-10-25T09:21:35",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (to Claude, Oct 25 (pcb 8.2))"
+  },
+  {
+   "when": "2026-10-25T09:21:36",
+   "by": "owner",
+   "cycle": "",
+   "what": "experiment E099: The router uses its time: every stage's time from the board's budget, loops stop on no progress"
+  }
+ ]
+}

@@ -45,8 +45,10 @@ PLAN: about 15 tool calls; read what these steps name, not more.
      it) and a budget of 2 to 6 builder steps. One ends with the Referee's verdict, or with `lab.py exp stop E<n>
      --lesson "..."`; over budget, extend it once with a reason (`lab.py exp budget`) or stop it. A lesson names the
      part that failed and the numbers ("the finisher closed 3 of 212 via opens: no room for vias next to the BGA"),
-     never just "no gain". The Freerouting step is frozen: no experiment on its settings (time limits, retries,
-     passes, windows, trims) unless it fixes a bug.
+     never just "no gain". The Freerouting step is frozen: no experiment on its settings (retries, passes,
+     windows, trims) unless it fixes a bug. Time is not frozen (the time plan, 8.2): each board's budget grows with
+     the board, and a router stops on no progress, not on the clock; an open connection with a free path on a board
+     that stopped before its budget is the router quitting early (`--lever time`).
 4. Tasks (beads), so nobody waits: for each open experiment its next builder task, `bd create "[E<n>] <imperative
    title>" -l role:builder -p <0-2> -d "<goal; inputs; done when; budget>"` (or update the open one). The main bet gets
    at least every other builder step. For each version waiting for the Referee, a referee task "[E<n>] score <version>"
