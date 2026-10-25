@@ -25,11 +25,11 @@
    "note": "Step 1 probe result: STOP by the written rule. Aleste, v40 settings (1 thread, 380 s job), same autopsy count on both. Full run: 660 opens (482 signal, 178 power). Signal-only run (6 power nets out: GND, VCC, +-12V, AGND, AVCC): 246 signal opens, 483 power opens (all, as built), 729 total. Signal o…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting's time per connection is the limit on Aleste, not which nets it sees first. With the 6 power nets (GND, VCC, +-12V, AGND, AVCC: 483 connections) left out, signal opens fell 482 to 246 (0.51, bar 0.50: missed by 5), but no time was freed: pass 1 ended at 312 s and pass 2 ran to the 380 s timeout (342 to 242 items). Total opens rose 660 to 729, since all 483 power connections are left f…",
  "created": "2026-10-24T18:34:46",
  "by": "lead",
  "cycle": "20261024-183244-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261024-183244-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-24T18:53:41",
+   "by": "lead",
+   "cycle": "20261024-185128-c1",
+   "what": "stopped: Freerouting's time per connection is the limit on Aleste, not which nets it sees first. With the 6 power nets (GND, VCC, +-12V, AGND, AVCC: 483 connections) left out, signal opens fell 482 to 246 (0.51, bar 0.50: missed by 5), but no time was freed: pass 1 ended at 312 s and pass 2 ran to…"
   }
- ]
+ ],
+ "ended": "2026-10-24T18:53:41"
 }

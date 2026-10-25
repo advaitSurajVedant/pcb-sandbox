@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: --lever list has no "router" (own-router work = core); e077_ceiling jobs → runs/builder/e077/<tag>.json; Aleste 2-layer 0 zones](plan_lever_list_and_e077_ceiling_output_path.md) — E092/E095 10-24
 - [PLAN: diagnose says FR time-bound (settings frozen) → group-lever exp on which nets its 1st run sees; v40 pours power late (E050)](plan_diagnose_says_fr_time_bound_shrink_input_group_lever.md) — E093→E094 10-24
 - [PLAN: diagnose task's options → rg runs/referee/*/summary.txt first (tp8m stages excluded Aleste (c)); Referee job w/o task → p2 read task](plan_stage_table_answers_diagnose_part_before_builder_step.md) — E093 10-24
 - [PLAN: new router/ launch script refused by gpu-run (uncommitted) → exp budget +2, append launch cmd, gate read behind another task](plan_launch_script_uncommitted_extend_and_gate_read.md) — E092 10-24

@@ -29,6 +29,12 @@
    "cycle": "20261024-182435-c1",
    "by": "builder",
    "note": "launched job e092-20261024-182706 (arms 0,3, 3 bus boards, PCB_E091=1); poll with tools/gpu-run --status"
+  },
+  {
+   "when": "2026-10-24T18:58:11",
+   "cycle": "20261024-185128-c1",
+   "by": "builder",
+   "note": "READ: rule fails (120-ch arm3 92 vs arm0 65 autopsy; need <=33), 0 errors; hand-off broken at FR import+reroute: core wires reach Freerouting as 351 violations (arm0: 0), FR gets full 381 s in both arms (core 156 s is not taken from it). 120-ch opens by stage arm0/arm3: core -/208, FR import 84/70,…"
   }
  ],
  "status": "running",

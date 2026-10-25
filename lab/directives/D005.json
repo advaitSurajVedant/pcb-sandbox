@@ -28,7 +28,8 @@
   "E084",
   "E091",
   "E093",
-  "E094"
+  "E094",
+  "E095"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -170,6 +171,12 @@
    "by": "lead",
    "cycle": "20261024-183244-c1",
    "what": "experiment E094: Power after signals on time-bound boards: Freerouting's first run sees only signal nets, power nets are joined after"
+  },
+  {
+   "when": "2026-10-24T18:54:10",
+   "by": "lead",
+   "cycle": "20261024-185128-c1",
+   "what": "experiment E095: Power trunks first on Aleste: our own step joins GND/VCC before Freerouting, which then sees only the signals"
   }
  ]
 }
