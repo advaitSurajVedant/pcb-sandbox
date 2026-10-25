@@ -35,6 +35,12 @@
    "cycle": "20261024-192344-c1",
    "by": "builder",
    "note": "s2 check (b), 24 rows (4 boards x r1-r3, finisher alone, budget 500): via opens closed plain 132 vs learned 170 (1.29x, bar 1.25 met); shorts 0/0, DRC 0/0; BUT partial score equal on all 4 boards (0.945/0.988/0.969/0.998), bar 'better on 3 of 4' missed: via-class opens already count live in partial…"
+  },
+  {
+   "when": "2026-10-25T11:10:11",
+   "cycle": "20261025-104828-c1",
+   "by": "builder",
+   "note": "s5 within v40's real fallback window (600 - fallback_start_s, 105-114 s; Aleste no value: 60 s), 12 runs each arm: via opens closed plain 132 vs learned 170 (1.29x, bar 1.25 met); shorts 0/0, DRC 0/0; opens after 1971 vs 1933; partial equal on all 4 boards (0.945/0.988/0.969/0.998); finisher ends i…"
   }
  ],
  "status": "running",
@@ -97,6 +103,12 @@
    "by": "lead",
    "cycle": "20261024-200429-c1",
    "what": "budget +2: Bar (b) met on what can move: learned spots closed 170 via opens against 132 for plain spots (1.29x, bar 1.25), 0 shorts, 0 errors. The partial-score clause cannot move (autopsy partial already counts via-cause opens as live). Open question: does the gain survive inside Router v40's own…"
+  },
+  {
+   "when": "2026-10-25T11:10:11",
+   "by": "builder",
+   "cycle": "20261025-104828-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
  ],
  "directives": [
@@ -104,5 +116,17 @@
   "D010",
   "D008",
   "D005"
- ]
+ ],
+ "card": {
+  "task": "Predicts, for each tile of a board and net, the chance a designer put a via there; used only to pick via spots for the post-route via finisher",
+  "inputs": "E076 network inputs: pad and obstacle maps, net pad layout, per tile",
+  "label": "Designer vias and routes of 559 designer boards, split by author",
+  "data": "559 designer boards; held-out: 819 nets on 53 unseen-author boards (2033 vias); finisher check: 4 boards x 3 stored v40 runs",
+  "metric": "share of designer vias within 1 tile of top-k predicted via tiles",
+  "baseline_name": "tiles on the straight line between the pads",
+  "why_failed": "Partial score does not move (via opens already count live); gain is only via opens closed, 170 vs 132 over 12 runs, on two boards (PSLab +1, 120-channel +42); karabas and Aleste gain nothing or lose 5; train figure is the held-out one (no separate train number kept)",
+  "baseline": 0.225,
+  "train": 0.383,
+  "heldout": 0.383
+ }
 }
