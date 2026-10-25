@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: builder closes on description's Done when, skips note-only asks (fmhl: no launcher) → launcher in Done when; dep-chain launch](plan_launcher_in_done_when_not_notes.md) — E099 10-25
 - [PLAN: owner-made exp pushes open to 4 → stop the bet its change supersedes (E095), never a directive's only carrier; split owner task notes, launch = next STEP 0](plan_owner_exp_over_cap_stop_superseded_bet.md) — D011/E099 10-25
 - [PLAN: builder's in-step bg run died → rg its FR log warnings vs plain run first (E095 136k vs 0); Python launcher under router/, Referee launches](plan_dead_bg_run_check_fr_log_warnings_then_router_launcher.md) — E095 10-25
 - [PLAN: diagnose reading met + slots fill → stop, open the named follow-up; 2nd directive = measure-only item in its s1](plan_diagnose_reading_new_exp_fold_second_directive_measure.md) — E097→E098 10-24

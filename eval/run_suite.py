@@ -29,7 +29,7 @@ if not __package__ and sys.path and Path(sys.path[0] or ".").resolve() == Path(_
     # Run as a script: Python put eval/ first on sys.path; put the repo root there instead, as -m does from it.
     sys.path[0] = str(Path(__file__).resolve().parent.parent)
 
-from eval import compare, metrics  # noqa: E402
+from eval import budget, compare, metrics  # noqa: E402
 from eval.suites import build  # noqa: E402
 from eval.widths import NECKS_SUFFIX
 
@@ -184,7 +184,9 @@ def run(spec: dict, suite: str, boards=None, skip_gate: bool = False, out_root=N
     with open(root / "results.jsonl", "w") as f:
         for c in cases:
             for s in meta["seeds"]:
-                r = run_one(spec, c, s, float(manifest["budget"]["wall_s_per_board"]), root)
+                bb = budget.for_board(manifest["suite"], c["id"])  # e13: the board's own budget, else the suite's
+                r = run_one(spec, c, s, bb["route_s"] if bb else float(manifest["budget"]["wall_s_per_board"]), root)
+                r["budget_s"] = bb["route_s"] if bb else float(manifest["budget"]["wall_s_per_board"])
                 rows.append(r)
                 f.write(json.dumps(r) + "\n")
                 f.flush()

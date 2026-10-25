@@ -7,7 +7,7 @@
  "hypothesis": "Router v40 stops with free paths left because its stages have fixed seconds (Freerouting's job time, reroute 120 s, 40 s a connection in the fallback, 2-minute rip-up tries) and its loops end on the clock; with time as shares of the board's budget and loops that run while they make progress, the large boards close most of their free-path connections.",
  "change": "The next Router version (fr-keepout-v49 if free) = v47 (v40 with step snapshots) where every time limit is a share of route()'s budget_s instead of a fixed number of seconds, and every loop (reroute, fallback, rip-up, retry) runs until it stops making progress (no fewer open connections over its last two rounds) or the budget ends. No other setting changes.",
  "check": "On the boards v40 never gets clean, with each board's e13 budget: the free-path connections fall by at least half on the large boards (v40: 416 of 694, Aleste 366), no board clean under v40 is lost, no T0 or T1 failure; then the Referee's screen of it under e13 against v40's e13 runs.",
- "budget": 3,
+ "budget": 5,
  "why_budget": "",
  "why_new": "to Claude, Oct 25 (pcb 8.2): the owner's plan",
  "bugfix": "",
@@ -23,6 +23,18 @@
    "cycle": "20261025-092137-c1",
    "by": "builder",
    "note": "built v49 (--time-shares: limits as budget shares, loops stop on no progress); smoke ok; tests pass; next: Aleste and karabas at their e13 times"
+  },
+  {
+   "when": "2026-10-25T09:36:11",
+   "cycle": "20261025-093253-c1",
+   "by": "builder",
+   "note": "write e099 launcher and dry it"
+  },
+  {
+   "when": "2026-10-25T09:44:47",
+   "cycle": "20261025-093253-c1",
+   "by": "builder",
+   "note": "launcher router/e099_launch.py dry ok on clock_cb2 (113 conn, budget forced 600): both arms 1 open, 0 shorts, 10 stages each with per-stage seconds; computed budgets Aleste 4956, karabas revB 1839"
   }
  ],
  "status": "scoring",
@@ -63,6 +75,12 @@
    "by": "builder",
    "cycle": "20261025-092137-c1",
    "what": "version fr-keepout-v49 registered"
+  },
+  {
+   "when": "2026-10-25T09:34:26",
+   "by": "lead",
+   "cycle": "20261025-093253-c1",
+   "what": "budget +2: step 2 built and registered v49 but not the test launcher; step 3 = launcher + dry, step 4 = launch (gpu-run, after commit), step 5 = read the Aleste/karabas test at e13 times"
   }
  ],
  "directives": [

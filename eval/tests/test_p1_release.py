@@ -201,6 +201,21 @@ E12_FILES = {
 E12_READER_FILES = {
     "eval/e2e.py": "08b1ddf9716f981ce474d986a8c32e6b93fc020f",
 }
+# Evaluator e13 (pcb-d7l7; the owner's time plan of 2026-10-25): each board's time budget from its required
+# connections (eval/budget.py, its two frozen record files, its test); run_suite.py and holdout.py read it.
+E13_FILES = {
+    "eval/budget.py": "7effb3f6ff786d7d7c6a37d60e1ecbd7b4639cf4",
+    "eval/budget_records/dev-v2-rs2.json": "a3ca1e126d248fcba7913a2f2aef489723a724f1",
+    "eval/budget_records/place-v2-rs2.json": "a1dc73c3f0ad3408c3ad3723578f61364790f222",
+    "eval/holdout.py": "86f855c65a94deddc1bd856d163d7a128b8daab9",
+    "eval/run_suite.py": "5f08ba97a04dce2ac2f493f3a7e8d94ece5bf00a",
+    "eval/tests/test_budget.py": "31f961efd4076487c5abf9e09d436e31d85bc916",
+}
+# the placement runners read the same budget; their only change.
+E13_READER_FILES = {
+    "eval/holdout_place.py": "60b01fd3d3c7d5472a5d0d67381e825d9976eb56",
+    "eval/place_suite.py": "853b46d049456333fa857eaa0fca1e1b2852eef7",
+}
 
 
 def _git(*args: str) -> bytes:
@@ -329,6 +344,12 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
         "eval/tidy_records/place-v2-rs2.json"]
     assert not [p for p in E12_FILES if want.get(p) == E12_FILES[p]]
     want |= E12_FILES
+    # e13: the budget code, its two record files and its test are new; run_suite.py and holdout.py (and the files
+    # in extra_files.json) replace e12's bytes
+    assert sorted(p for p in E13_FILES if p not in want) == [
+        "eval/budget.py", "eval/budget_records/dev-v2-rs2.json", "eval/budget_records/place-v2-rs2.json",
+        "eval/tests/test_budget.py"]
+    want |= E13_FILES
     # eval/suites/w1/ is new since e6 and none of e7's, g1's or e8's code: it is left out below only by its own pin
     assert not [p for p in set(want) | EXEMPT if p.startswith(W1_DIR + "/")]
     w1 = {p for p in now if p.startswith(W1_DIR + "/")}
@@ -362,7 +383,7 @@ def test_the_hidden_test_path_leaves_p1_as_released():
             then[path.decode()] = head.split()[2].decode()
     changed = sorted(p for p in PLACEMENT if p != "eval/tests/test_p1_release.py"
                      and _blob_id((ROOT / p).read_bytes())
-                     != E12_READER_FILES.get(p, E11_READER_FILES.get(p, E9_READER_FILES.get(p, E8_READER_FILES.get(p, then.get(p))))))
+                     != E13_READER_FILES.get(p, E12_READER_FILES.get(p, E11_READER_FILES.get(p, E9_READER_FILES.get(p, E8_READER_FILES.get(p, then.get(p)))))))
     assert sorted(p for p in PLACEMENT if p in E11_READER_FILES) == ["eval/e2e.py"]
     assert sorted(p for p in PLACEMENT if p in E8_READER_FILES) == ["eval/e2e.py", "eval/place_suite.py"]
     assert sorted(p for p in PLACEMENT if p in E9_READER_FILES) == ["eval/e2e.py", "eval/place_suite.py"]

@@ -437,7 +437,7 @@ def main(argv: list[str] | None = None) -> int:
     score_fn = prepare_code(sides, pin, out)
 
     def cfg(source: str, sub: str, side: dict | None = None) -> dict:
-        return {"source": source, "boards_root": str(out / "boards"), "out": str(out / "runs" / sub), "pin": pin,
+        return {"source": source, "boards_root": str(out / "boards"), "out": str(out / "runs" / sub), "pin": pin, "hidden_budget": True,
                 "cmd": (side or {}).get("cmd"), "placer_cap_s": cap, "placer_tree": (side or {}).get("tree")}
 
     # filters a, b, c: convert and screen, no routing

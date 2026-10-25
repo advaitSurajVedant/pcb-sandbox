@@ -213,6 +213,15 @@ def rule_set(src: Path, d: Path) -> dict:
             "designer_errors": sum(des["by_type"].values())}
 
 
+def case_budget(case: dict, given, default: float) -> float:
+    """e13: with no --budget, a board's own time from its required connections (eval.budget), computed inside the run."""
+    from eval import budget as _b
+
+    if given or not _b.live():
+        return default
+    return _b.for_input(case["input"])["route_s"]
+
+
 def run_task(spec: dict, case: dict, seed: int, budget_s: float, root: Path) -> dict:
     from eval import run_suite
 
@@ -349,7 +358,8 @@ def main(argv: list[str] | None = None) -> int:
             tasks.append((s, {"id": b.name, "input": str(inp), "reference": None, "rs": True}))
     done = 0
     with ThreadPoolExecutor(max(1, a.jobs)) as ex:
-        futs = {ex.submit(run_task, sides[s]["run_spec"], case, a.seed, budget, out / "runs" / s): s
+        futs = {ex.submit(run_task, sides[s]["run_spec"], case, a.seed, case_budget(case, a.budget, budget),
+                         out / "runs" / s): s
                 for s, case in tasks}
         for f in as_completed(futs):
             rows[futs[f]].append(f.result())

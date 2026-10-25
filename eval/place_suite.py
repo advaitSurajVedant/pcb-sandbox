@@ -38,7 +38,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import e2e, grid_pack
+from . import budget, e2e, grid_pack
 
 SOURCES = ("reference", "grid", "placer")
 ROOT = e2e.ROOT
@@ -146,13 +146,19 @@ def one_board(bid: str, cfg: dict, score_fn=None, place_fn=None) -> dict:
     if cfg.get("rs") and not (src / "input.required.json").is_file():  # e9 (pcb-h325): nor without its required list
         raise ValueError(f"{bid}: a rule-set board without its required list")
     row: dict = {"board": bid, "source": cfg["source"], "placer": None}
+    bb = (budget.for_input(src / "input.kicad_pcb") if cfg.get("hidden_budget") and budget.live()
+          else budget.for_board(str(cfg.get("suite")), bid))  # e13: the board's own time (placer and router get route_s each)
+    pin = {**cfg["pin"], "budget_s": bb["route_s"]} if bb else cfg["pin"]
+    if bb:
+        row["budget_s"] = {"route_s": bb["route_s"], "place_route_s": bb["place_route_s"], "required": bb["required"]}
     void = None
     if cfg["source"] == "reference":
         placed = src / "reference.kicad_pcb"
     else:
         grid = cfg["source"] == "grid"
         tree_dir = Path(cfg["placer_tree"]) if cfg["placer_tree"] else None
-        pl = (place_fn or (grid_place if grid else place))(src, work, tree_dir, cfg["cmd"], cfg["placer_cap_s"])
+        cap = bb["route_s"] if bb else cfg["placer_cap_s"]
+        pl = (place_fn or (grid_place if grid else place))(src, work, tree_dir, cfg["cmd"], cap)
         placed = pl["placed"]
         if (cfg.get("w1") or cfg.get("rs")) and placed:  # e8 w1 and e9 rs suites: the input's rule files win (R16)
             e2e.input_rules(src / "input.kicad_pcb", Path(placed))
@@ -160,7 +166,7 @@ def one_board(bid: str, cfg: dict, score_fn=None, place_fn=None) -> dict:
         void = None if placed else f"{'grid packing' if grid else 'placer'} {pl['status']}"
     try:
         row.update((score_fn or e2e.score)(src / "input.kicad_pcb", src / "fixed.json", placed, work,
-                                           pin=cfg["pin"], void_reason=void))
+                                           pin=pin, void_reason=void))
     except Exception as e:  # noqa: BLE001  a scorer error is a row, not a lost run; it never counts as a pass
         row.update({"P0_ok": False, "P0_reasons": [f"scorer error: {type(e).__name__}: {e}"[:300]], "router": None,
                     "tiers": e2e.void_tiers(["error", "T0"], None, error=f"{type(e).__name__}: {e}"[:300]),
@@ -234,7 +240,7 @@ def run(run_id: str, source: str, manifest=MANIFEST, boards_root=BOARDS, commit:
                                       "cpus": cpus, "jobs": jobs}, indent=1))
     done = {r["board"] for r in read_rows(rows_p)}
     todo = [b for b in ids if b not in done]
-    cfg = {"source": source, "boards_root": str(boards_root), "out": str(out), "pin": pin, "cmd": cmd,
+    cfg = {"suite": suite, "source": source, "boards_root": str(boards_root), "out": str(out), "pin": pin, "cmd": cmd,
            "placer_cap_s": placer_cap_s, "placer_tree": None, "w1": bool(man.get("w1")), "rs": bool(man.get("rs"))}
     if cpus:
         os.sched_setaffinity(0, set(cpus) & os.sched_getaffinity(0) or os.sched_getaffinity(0))
