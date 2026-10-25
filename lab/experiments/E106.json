@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E077 kept the designer's whole buses (the ceiling); this keeps one half at a time to find which half carries the 0-open result. E100/E103/E104 generated our own fan-out; this copies the designer's.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T15:05:38",
+   "cycle": "20261025-144951-c1",
+   "by": "builder",
+   "note": "add FO/TR bus arms to e077_ceiling, dry table, launcher"
+  },
+  {
+   "when": "2026-10-25T15:06:34",
+   "cycle": "20261025-144951-c1",
+   "by": "builder",
+   "note": "FO/TR arms (7,8) in e077_ceiling + launcher dry106/run106; dry table runs/builder/e106/dry.json: FO/TR kept segs/vias bobc 746/54 vs 195/0, cb2 268/2 vs 183/0, 120ch 240/54 vs 765/186; clashes 0/0, 2/3, 0/0; shorts 0. Launch: python3 router/e100_launch.py run106"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
