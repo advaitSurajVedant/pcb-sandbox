@@ -27,7 +27,8 @@
   "E082",
   "E084",
   "E091",
-  "E093"
+  "E093",
+  "E094"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -163,6 +164,12 @@
    "by": "lead",
    "cycle": "20261024-181138-c1",
    "what": "read: We measure the failing part before changing it. E092 checks whether our partial buses help the champion router (your bus advice); E093 measures why the champion leaves 604 connections open on Aleste that had room, the biggest single loss; E084 tests learned via spots. First step: E092's run t…"
+  },
+  {
+   "when": "2026-10-24T18:34:46",
+   "by": "lead",
+   "cycle": "20261024-183244-c1",
+   "what": "experiment E094: Power after signals on time-bound boards: Freerouting's first run sees only signal nets, power nets are joined after"
   }
  ]
 }

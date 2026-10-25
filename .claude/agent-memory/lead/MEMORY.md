@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: diagnose says FR time-bound (settings frozen) → group-lever exp on which nets its 1st run sees; v40 pours power late (E050)](plan_diagnose_says_fr_time_bound_shrink_input_group_lever.md) — E093→E094 10-24
 - [PLAN: diagnose task's options → rg runs/referee/*/summary.txt first (tp8m stages excluded Aleste (c)); Referee job w/o task → p2 read task](plan_stage_table_answers_diagnose_part_before_builder_step.md) — E093 10-24
 - [PLAN: new router/ launch script refused by gpu-run (uncommitted) → exp budget +2, append launch cmd, gate read behind another task](plan_launch_script_uncommitted_extend_and_gate_read.md) — E092 10-24
 - [PLAN: core misses count bar but count rose 6x, hand-off never shown to help → stop per rule, diagnose arm 3 vs champion before widening](plan_core_count_rose_but_handoff_unproven_diagnose_handoff_first.md) — E091→E092 10-24

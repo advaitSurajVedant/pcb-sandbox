@@ -1,0 +1,47 @@
+{
+ "id": "E094",
+ "title": "Power after signals on time-bound boards: Freerouting's first run sees only signal nets, power nets are joined after",
+ "directive": "D005",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "Freerouting loses Aleste by time inside pass 1 (E093). With the power nets (477 of 1652 connections) left out of its first run, it finishes the signals in time, and the power nets are joined after in the time left by v40's own later stages (re-route of what is open with surviving copper protected, stubs, fill stitching, the power pour), so Aleste's free opens fall.",
+ "change": "A switch on Router v40, active only when Freerouting's input has more connections than a threshold set in step 1 (Aleste has 1652): drop the power nets from the first Freerouting run's DSN; everything after stays v40's. Freerouting's settings (time limit, passes) are unchanged.",
+ "check": "Step 1 probe (Freerouting only, v40 settings, Aleste): signal-only DSN vs full DSN; pass-1 time and signal connections left unrouted vs the full run's count among its 672. Go if signal opens halve and at least 150 s of the 560 s are left; else stop. Final (job, 3 runs): Aleste opens from 665 to 330 or fewer with no new shorts or errors; every board under the threshold unchanged.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E050 poured power after the whole pipeline in leftover time with power still in Freerouting's first run; here power is out of the first run, so Freerouting's pass 1 is shorter. Freerouting's settings stay frozen: only which nets its first run sees changes.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T18:34:46",
+ "by": "lead",
+ "cycle": "20261024-183244-c1",
+ "similar": [
+  {
+   "id": "E068",
+   "score": 0.26
+  },
+  {
+   "id": "E093",
+   "score": 0.26
+  },
+  {
+   "id": "E005",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "free on pcbench__Aleste-520EX_aleste: 604 of 665 opens had a free path (v48 r1; 629 of 685 in v34 r3); Freerouting gets 1642 unrouted items, finishes only pass 1 in 380 s and stops at 672; GND/VCC are 477 of its 1652 connections",
+ "history": [
+  {
+   "when": "2026-10-24T18:34:46",
+   "by": "lead",
+   "cycle": "20261024-183244-c1",
+   "what": "created"
+  }
+ ]
+}
