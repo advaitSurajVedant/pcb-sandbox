@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T18:30:57",
+   "cycle": "20261024-182821-c1",
+   "by": "builder",
+   "note": "Read Freerouting log, via rule vs designer, stage snapshots for Aleste"
+  },
+  {
+   "when": "2026-10-24T18:31:34",
+   "cycle": "20261024-182821-c1",
+   "by": "builder",
+   "note": "result: (b) time-bound; Freerouting pass 1 times out at 380s of 560s with 672 unrouted; via 1.0/0.5 not blocking; no later-stage loss"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
