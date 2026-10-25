@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "Plan routes like a designer: first split the connections between the two copper layers so few cross, route all that need no via, and treat the ones that truly must change layer last, with their vias planned and grouped together.",
- "plan": "The finisher (E085) is stopped: routing each missing connection on one layer first, then through a via, cut missing connections a lot (PSLab 62 to 23, Horticulture 6 to 1) but finished no board; on each nearly finished board the last 1 or 2 connections had no path its search accepts. The bundle part of your message now runs in E088 (main bet, builder's next step: lay buses at their own width and gap); the via part in E084 (learned via spots: does the network find designers' vias better than a plain rule).",
+ "plan": "The finisher (E085, one layer first, then a via) is stopped: it cut open connections a lot on one stored run but finished no board. The bus router that would lay the no-via bundles first loses 219 of 226 bus nets; E089 finds the step that loses them (the builder's next step). Planned, grouped vias: E084 checks whether the trained network's via map finds the designers' via spots better than a plain rule.",
  "question": "",
  "experiments": [
   "E080",
@@ -64,6 +64,12 @@
    "by": "lead",
    "cycle": "20261024-170730-c1",
    "what": "read: The finisher (E085) is stopped: routing each missing connection on one layer first, then through a via, cut missing connections a lot (PSLab 62 to 23, Horticulture 6 to 1) but finished no board; on each nearly finished board the last 1 or 2 connections had no path its search accepts. The bund…"
+  },
+  {
+   "when": "2026-10-24T17:48:04",
+   "by": "lead",
+   "cycle": "20261024-174511-c1",
+   "what": "read: The finisher (E085, one layer first, then a via) is stopped: it cut open connections a lot on one stored run but finished no board. The bus router that would lay the no-via bundles first loses 219 of 226 bus nets; E089 finds the step that loses them (the builder's next step). Planned, grouped…"
   }
  ]
 }

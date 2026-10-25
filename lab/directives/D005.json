@@ -4,8 +4,8 @@
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Progress has stalled on repeats of the same idea; something major must change, follow the owner's advice more closely, and diagnose before changing things.",
- "plan": "Diagnosis found a plain bug: three board rules (pad clearance, via size, edge clearance) never reach Freerouting, and 77% of the copper we throw away breaks one of them (E081). E082 fixes that as the main bet now. The learning bet (E076, route run under way) and the layer-first bet (E080) carry your other advice.",
+ "reading": "Progress has stalled on repeats of the same idea; something major must change: follow the owner's advice more closely, diagnose before changing things, and change the training when the owner advises it.",
+ "plan": "The rules fix for Freerouting (E082, Router v48) lost: 43 clean practice boards against Router v40's 45, so v40 stays. Your bus advice now runs as E089: it finds the step of our bus router that loses 219 of 226 bus nets before the next fix. Your via and training advice runs as E084: it checks whether the trained network's via map finds the designers' via spots better than a plain rule, on boards it never saw. First step: E089, the builder's next step.",
  "question": "",
  "experiments": [
   "E060",
@@ -24,7 +24,8 @@
   "E081",
   "E076",
   "E080",
-  "E082"
+  "E082",
+  "E084"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -136,6 +137,12 @@
    "by": "lead",
    "cycle": "20261024-150056-c1",
    "what": "read: Diagnosis found a plain bug: three board rules (pad clearance, via size, edge clearance) never reach Freerouting, and 77% of the copper we throw away breaks one of them (E081). E082 fixes that as the main bet now. The learning bet (E076, route run under way) and the layer-first bet (E080) car…"
+  },
+  {
+   "when": "2026-10-24T17:48:04",
+   "by": "lead",
+   "cycle": "20261024-174511-c1",
+   "what": "read: The rules fix for Freerouting (E082, Router v48) lost: 43 clean practice boards against Router v40's 45, so v40 stays. Your bus advice now runs as E089: it finds the step of our bus router that loses 219 of 226 bus nets before the next fix. Your via and training advice runs as E084: it checks…"
   }
  ]
 }
