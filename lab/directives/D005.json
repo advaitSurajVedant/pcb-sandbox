@@ -4,8 +4,8 @@
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Progress stalled from repeating the same thing; change something major and follow my advice more closely.",
- "plan": "We measure the failing part before changing it. E092 checks whether our partial buses help the champion router (your bus advice); E093 measures why the champion leaves 604 connections open on Aleste that had room, the biggest single loss; E084 tests learned via spots. First step: E092's run this cycle.",
+ "reading": "Progress stalled because we kept repeating the same thing; change something major, follow my advice more closely, and adjust the training when I say so.",
+ "plan": "Biggest change so far: on Aleste (two-thirds of all our missing connections) our own code now joins the power nets first and Freerouting routes only the signals; on a test it cut that board's missing connections from 660 to 422. Next it goes into a copy of Router v40 and to the Referee. E084 tests learned via spots within v40's real time; E097 measures why our bus wires hurt Freerouting.",
  "question": "",
  "experiments": [
   "E060",
@@ -177,6 +177,12 @@
    "by": "lead",
    "cycle": "20261024-185128-c1",
    "what": "experiment E095: Power trunks first on Aleste: our own step joins GND/VCC before Freerouting, which then sees only the signals"
+  },
+  {
+   "when": "2026-10-24T20:22:14",
+   "by": "lead",
+   "cycle": "20261024-202035-c1",
+   "what": "read: Biggest change so far: on Aleste (two-thirds of all our missing connections) our own code now joins the power nets first and Freerouting routes only the signals; on a test it cut that board's missing connections from 660 to 422. Next it goes into a copy of Router v40 and to the Referee. E084…"
   }
  ]
 }

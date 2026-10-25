@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: probe misses "0 shorts" but baseline has the same shorts → GO, bar moves after v40's stages; Referee slot busy → directive task first](plan_probe_go_with_baseline_shorts_order_by_referee_slot.md) — E095 10-24
 - [PLAN: fix meets its rule bars but board ends worse → read run.log line 1 per arm yourself, compare e077 designer arm, then diagnose the difference](plan_fix_worked_but_board_worse_compare_designer_arm.md) — E096→E097 10-24
 - [PLAN: legality fix → 0 DRC but piece lays less (E096 41→27 nets) → launch full test as STEP 0 anyway, read pre-rules "survives but too few"](plan_legality_fix_shrinks_output_launch_anyway.md) — E096 10-24
 - [PLAN: diagnose read names a stage → print per-stage opens+tracks_mm yourself (E092: legalize, not reroute, cut 660 mm)](plan_stage_table_find_loss_stage_by_copper_drop.md) — E092→E096 10-24
