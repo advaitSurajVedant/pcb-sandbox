@@ -1,0 +1,47 @@
+{
+ "id": "E105",
+ "title": "Freerouting gets the time: its clock rises from two thirds of the board's budget to all but what the last repair stages use",
+ "directive": "D011",
+ "line": "",
+ "lever": "time",
+ "hypothesis": "At its own time Router v40 cuts Freerouting by its job clock (3342 s of Aleste's 4956 s) with 93 unrouted, then spends 1590 s in stages that connect 10 of 73. Freerouting given that time, with the later stages kept to what they use, ends Aleste with fewer open connections.",
+ "change": "Opt-in PCB_E105_FR_TIME=1 in router/fr_keepout (default unchanged): Freerouting's job timeout = board budget minus a reserve for the stages that connect (fallback + pour as used in E102's plain arm, scaled with board size, floor 300 s); reroute runs only on time left after that reserve. Freerouting's other settings unchanged.",
+ "check": "Step 1: from E102's stored Freerouting logs, unrouted count against time on Aleste and karabas: still falling at the clock, or flat for its last 10 minutes? Flat on both = more time can't help, stop at step 1. Else code + dry + launcher. Step 2: run the new arm in the builder's gpu-run slot on Aleste and karabas at their own time (4956 s / 1839 s); plain from E102 and earlier: Aleste 63 and 71 open, karabas 30 and 16. Step 3 read: Aleste at most 50 open (below both plain runs), karabas at most 30, 0 shorts or clearance errors = register v52 for the Referee; Aleste above 50 = Freerouting's extra time gives little, stop naming where the time went.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E099 made every stage's time a share of the budget and E102 stopped repair stages on no progress; both moved time among the stages after Freerouting. This gives the time to Freerouting itself, which E102's log shows was cut by its clock.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T14:15:54",
+ "by": "lead",
+ "cycle": "20261025-141150-c1",
+ "similar": [
+  {
+   "id": "E102",
+   "score": 0.44
+  },
+  {
+   "id": "E099",
+   "score": 0.39
+  },
+  {
+   "id": "E079",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "free on Aleste, karabas: at its own time (4956 s) Router v40 cuts Freerouting by its job clock at 3342 s with 93 unrouted; the stages after it connect 10 of 73 in 1590 s (reroute 0 in 539 s); plain ends 63 open (17 free path, 37 via, 9 wires), karabas 30 (1 free)",
+ "history": [
+  {
+   "when": "2026-10-25T14:15:54",
+   "by": "lead",
+   "cycle": "20261025-141150-c1",
+   "what": "created"
+  }
+ ]
+}

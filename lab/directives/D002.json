@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route like people do: lay connections as parallel buses with no small wasted gaps between wires, so later repairs cost less and whole sections can be moved together.",
- "plan": "E103 found the via beside each bus pad does not fit on fine-pitch pads (60 of 122 refused on the 120-channel board), yet where it fit the bus copper reached the designer's layer (0.01 to 0.83). E104 steps that via out along its stub, staggered like designers do, keeps every lane, then runs Router v40 after these buses on the same 3 boards: half the open connections or fewer where the layer is reached means the layer is what our buses miss. First step: the builder's next step (code and a dry run), then the routing job.",
+ "reading": "You ask us to route the way people do: lay connections as parallel buses with no small gaps between them, so later repairs cost less and whole sections are easier to move.",
+ "plan": "When Router v40 keeps the designer's own bus wires, three boards finish with 0 open connections, while our buses change nothing. Our tries to make our buses leave the pads like the designer's failed (the last: the short wires from the pads were blocked, 60 bus lanes dropped on the 120-channel board). New measurement E106 keeps only half of the designer's buses: either just the part next to the pads, or just the long parallel runs, and lets Router v40 route the rest. That tells which half our buses must copy. The builder writes it this cycle or next. Moving sections together is carried by E101 (bundle moves).",
  "question": "",
  "experiments": [
   "E059",
@@ -34,7 +34,9 @@
   "E098",
   "E100",
   "E103",
-  "E104"
+  "E104",
+  "E106",
+  "E101"
  ],
  "result": "",
  "owner_note": "",
@@ -320,6 +322,18 @@
    "by": "lead",
    "cycle": "20261025-135423-c1",
    "what": "read: E103 found the via beside each bus pad does not fit on fine-pitch pads (60 of 122 refused on the 120-channel board), yet where it fit the bus copper reached the designer's layer (0.01 to 0.83). E104 steps that via out along its stub, staggered like designers do, keeps every lane, then runs Ro…"
+  },
+  {
+   "when": "2026-10-25T14:15:54",
+   "by": "lead",
+   "cycle": "20261025-141150-c1",
+   "what": "experiment E106: Fan-out or trunk: keep only the designer's bus fan-out, or only its trunks, Router v40 routes the rest"
+  },
+  {
+   "when": "2026-10-25T14:16:24",
+   "by": "lead",
+   "cycle": "20261025-141150-c1",
+   "what": "read: When Router v40 keeps the designer's own bus wires, three boards finish with 0 open connections, while our buses change nothing. Our tries to make our buses leave the pads like the designer's failed (the last: the short wires from the pads were blocked, 60 bus lanes dropped on the 120-channel…"
   }
  ]
 }
