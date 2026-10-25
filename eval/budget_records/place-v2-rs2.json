@@ -1,0 +1,182 @@
+{
+ "suite": "place-v2-rs2",
+ "manifest_sha256": "b2cabebc0c6179500584db5e28d818f46cb385a5ae12e0784d7b77c75888316f",
+ "rule": "route = clamp(3 s x required connections, 600, 7200); placing and routing = 2 x route (placer route, router route)",
+ "boards": {
+  "DasBlinkinput_Das_Blinkinput": {
+   "required": 72,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "ESP07-Breakout_ESP07-Breakout": {
+   "required": 65,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "FlashProgrammer_flash_programmer": {
+   "required": 141,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "LED_port-status_LED_port-status": {
+   "required": 136,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "LiPoSensor_lipo_sensor": {
+   "required": 66,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M": {
+   "required": 74,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "NRC2016_z80": {
+   "required": 290,
+   "route_s": 870.0,
+   "place_route_s": 1740.0
+  },
+  "NavigationThing_NavigationThing": {
+   "required": 90,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "NiMH-Charger_NiMH_Charger": {
+   "required": 45,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+   "required": 383,
+   "route_s": 1149.0,
+   "place_route_s": 2298.0
+  },
+  "PCB_small_halogen_replacement": {
+   "required": 52,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "Photodiode_dethead": {
+   "required": 40,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "Prototyping_Workshop_Prototyping_PCB": {
+   "required": 80,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "S4A-Mini-board_s4a-mini-board": {
+   "required": 52,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "TMC261-stepstick_TMC261-stepstick-v1.1": {
+   "required": 242,
+   "route_s": 726.0,
+   "place_route_s": 1452.0
+  },
+  "ThinkerShield_ThinkerShield": {
+   "required": 87,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "VariableGainAmplifier_AnalogFrontEnd": {
+   "required": 111,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "WeatherSpot_Weather_station_unit": {
+   "required": 91,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "avr_frs_shield_avr_frs": {
+   "required": 62,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "bee-light-measurement-matrix_bee-light-measurement-matrix": {
+   "required": 165,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "bobc_matrix_clock": {
+   "required": 185,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "bypass_crossmix_bypass_crossmix": {
+   "required": 122,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "clock_cb2": {
+   "required": 113,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "fan_controller_fan_controller": {
+   "required": 115,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "filament_extruder_extruder": {
+   "required": 91,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "iCE40-IO_ICE40-IO_Rev_A": {
+   "required": 109,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "kitspace_120-channel-test-board": {
+   "required": 249,
+   "route_s": 747.0,
+   "place_route_s": 1494.0
+  },
+  "kitspace_Driverino-Shield": {
+   "required": 127,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "kitspace_Potentiometer_mount_16LED": {
+   "required": 32,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "kitspace_USB-C-Screen-Adapter-LDR6023SS": {
+   "required": 136,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "newer-motor-controllers_stm32f407riser": {
+   "required": 145,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "phone_rtty_interface_phone_rtty_rev_b": {
+   "required": 67,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "rgb-strip-controller__autosave-rgb-strip": {
+   "required": 39,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "shutter_Shutter_V4": {
+   "required": 58,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  },
+  "wavegen_wavegen-alt": {
+   "required": 146,
+   "route_s": 600.0,
+   "place_route_s": 1200.0
+  }
+ }
+}
