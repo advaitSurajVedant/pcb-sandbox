@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "The bus idea also applies when routes are moved to make room for a new one: move whole bundles together where possible, not single wires.",
- "plan": "Same path as your bus message: buses kept from the designer finish all 3 test boards with Router v48. E086 (this cycle) measures our own bus router on those buses; moving bundles together comes in the bus router that follows it.",
+ "reading": "When moving routes to make room for a new one, move whole bundles together rather than single wires.",
+ "plan": "Same path as your bus message: our bus router must first lay buses like the designer's (it lays 2 of 226 nets now). E087 finds which of its rules blocks that this cycle; moving bundles together comes in the fix that follows, since a bundle must exist before it can move.",
  "question": "",
  "experiments": [
   "E059",
@@ -19,7 +19,8 @@
   "E077",
   "E081",
   "E080",
-  "E086"
+  "E086",
+  "E087"
  ],
  "result": "",
  "owner_note": "",
@@ -125,6 +126,12 @@
    "by": "lead",
    "cycle": "20261024-163204-c1",
    "what": "read: Same path as your bus message: buses kept from the designer finish all 3 test boards with Router v48. E086 (this cycle) measures our own bus router on those buses; moving bundles together comes in the bus router that follows it."
+  },
+  {
+   "when": "2026-10-24T16:52:40",
+   "by": "lead",
+   "cycle": "20261024-165100-c1",
+   "what": "read: Same path as your bus message: our bus router must first lay buses like the designer's (it lays 2 of 226 nets now). E087 finds which of its rules blocks that this cycle; moving bundles together comes in the fix that follows, since a bundle must exist before it can move."
   }
  ]
 }
