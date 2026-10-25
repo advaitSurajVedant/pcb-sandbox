@@ -25,11 +25,11 @@
    "note": "own-class w/c + mask margin split. Core alone laid (before->after): bobc 2->2/83, clock_cb2 2->2/23, kitspace 0->3/120. Replay rejections (nets, before->after): clear_other_net 60->0, 15->15, 120->0; pad 51->5, 19->19, 0->0; over_cap 79->82, 20->20, 58->23; outside_corridor ~unchanged (83,23,105).…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pitch was not the main blocker; the core's own laying is. With each bus at its own width and gap (kitspace pitch 0.70 to 0.36 mm), the core alone lays 7 of 226 bus nets (bobc 2/83, clock_cb2 2/23, 120-channel 3/120; 60 mm of track where the designer has 5259 on bobc), far below the 113 bar. Replaying the designer's bus wires, clear_other_net rejections fell 60 to 0 and 120 to 0 and pad 51 to…",
  "created": "2026-10-24T17:09:06",
  "by": "lead",
  "cycle": "20261024-170730-c1",
@@ -67,10 +67,17 @@
    "by": "lead",
    "cycle": "20261024-170730-c1",
    "what": "also carries out D008"
+  },
+  {
+   "when": "2026-10-24T17:47:11",
+   "by": "lead",
+   "cycle": "20261024-174511-c1",
+   "what": "stopped: The pitch was not the main blocker; the core's own laying is. With each bus at its own width and gap (kitspace pitch 0.70 to 0.36 mm), the core alone lays 7 of 226 bus nets (bobc 2/83, clock_cb2 2/23, 120-channel 3/120; 60 mm of track where the designer has 5259 on bobc), far below the 113…"
   }
  ],
  "directives": [
   "D003",
   "D008"
- ]
+ ],
+ "ended": "2026-10-24T17:47:11"
 }

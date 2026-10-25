@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route like a person does: lay connections that run together as parallel buses with small, even gaps, so repairs cost less and whole sections can be moved later.",
- "plan": "Started E088 (the main bet now): our bus router spaces each bus by its own track width and gap and counts room from those, instead of the board's widest, most spaced-out kind (the cause E087 found: it rejected the designer's own buses). First step (builder, next): on 3 test boards, count how many of the 226 bus nets it now lays (2 today). If it lays at least half and, with Router v48 routing the rest, 2 of those boards finish, it becomes a version for the 56-board test.",
+ "plan": "E088 (each bus at its own width and gap) is stopped: our bus router still lays only 7 of the 226 bus nets on the 3 test boards, where the designer's buses plus our router finish all 3. E089 now follows our bus router net by net to find the step that loses them (finding a way, counting room, laying the lanes, leaving the pads); the fix of that step is the main bet's next experiment. First step: the builder's next step.",
  "question": "",
  "experiments": [
   "E059",
@@ -24,7 +24,9 @@
   "E080",
   "E086",
   "E087",
-  "E088"
+  "E088",
+  "E089",
+  "E090"
  ],
  "result": "",
  "owner_note": "",
@@ -196,6 +198,24 @@
    "by": "lead",
    "cycle": "20261024-170730-c1",
    "what": "read: Started E088 (the main bet now): our bus router spaces each bus by its own track width and gap and counts room from those, instead of the board's widest, most spaced-out kind (the cause E087 found: it rejected the designer's own buses). First step (builder, next): on 3 test boards, count how…"
+  },
+  {
+   "when": "2026-10-24T17:47:28",
+   "by": "lead",
+   "cycle": "20261024-174511-c1",
+   "what": "experiment E089: Where our bus core loses its bus nets: a per-net funnel of its own run on the 3 bus boards"
+  },
+  {
+   "when": "2026-10-24T17:47:35",
+   "by": "lead",
+   "cycle": "20261024-174511-c1",
+   "what": "experiment E090: Where our bus core loses its bus nets: a per-net funnel of its own run on the 3 bus boards"
+  },
+  {
+   "when": "2026-10-24T17:47:57",
+   "by": "lead",
+   "cycle": "20261024-174511-c1",
+   "what": "read: E088 (each bus at its own width and gap) is stopped: our bus router still lays only 7 of the 226 bus nets on the 3 test boards, where the designer's buses plus our router finish all 3. E089 now follows our bus router net by net to find the step that loses them (finding a way, counting room, l…"
   }
  ]
 }

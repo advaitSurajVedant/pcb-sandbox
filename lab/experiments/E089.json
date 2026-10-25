@@ -1,0 +1,56 @@
+{
+ "id": "E089",
+ "title": "Where our bus core loses its bus nets: a per-net funnel of its own run on the 3 bus boards",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most bus nets are lost at one stage of the core's own run (corridor search, room count, laying the ribbon inside its corridor, pad fan-out stubs, clearance or short drops), not spread evenly; the dropped_stub and whole-ribbon counts of E088 explain under half of the lost connections.",
+ "change": "No routing change: the E088 core (own-pitch) logs, for each bus net, the first stage that loses it: no corridor found / corridor left for lack of room / ribbon not laid in its corridor / whole ribbon dropped (with its reason) / lane dropped at the pad fan-out / dropped for clearance or short / laid. Run with PCB_STAGES=1 so the snapshots stay.",
+ "check": "On the 3 boards, 1 run each: a table per board of bus nets lost at each stage, summing to the bus nets (226 in all, 7 laid). The stage that loses the most bus nets over the 3 boards names the next core fix. If it is the pad fan-out, also count how many of those pads have the designer's escape stub on the same layer (designer copper on disk).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T17:47:28",
+ "by": "lead",
+ "cycle": "20261024-174511-c1",
+ "similar": [
+  {
+   "id": "E087",
+   "score": 0.36
+  },
+  {
+   "id": "E086",
+   "score": 0.31
+  },
+  {
+   "id": "E088",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "wires and free on bobc_matrix_clock, clock_cb2, kitspace_120-channel-test-board: the core lays 7 of 226 bus nets; the designer's buses plus Router v48 finish all 3 (E086); 120-channel is one of v40's 11 never-clean boards (55 opens: via 39, free 15)",
+ "history": [
+  {
+   "when": "2026-10-24T17:47:28",
+   "by": "lead",
+   "cycle": "20261024-174511-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T17:47:57",
+   "by": "lead",
+   "cycle": "20261024-174511-c1",
+   "what": "also carries out D003"
+  }
+ ],
+ "directives": [
+  "D003"
+ ]
+}
