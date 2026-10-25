@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E103 put the via right beside the pad and dropped the lane when it did not fit (60 of 122 on 120-channel). This steps the via out along the stub, staggered like designers do, keeps every lane, and runs the routing job without a dry gate so the layer question gets an answer on the boards that reach the layer.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T13:58:05",
+   "cycle": "20261025-135423-c1",
+   "by": "builder",
+   "note": "stagger pad vias along stub, keep lane on pad layer if none fit; dry 3 boards"
+  },
+  {
+   "when": "2026-10-25T14:09:30",
+   "cycle": "20261025-135423-c1",
+   "by": "builder",
+   "note": "DRY (core only, stagger+fallback): share on designer layer bobc 0.60 / cb2 0.58 / 120ch 0.72 (E103: 0.60/0.58/0.83; none >=0.8). Pad vias made 17/0/62, refused(count of tries) 10 stub_blocked / 0 / 34 stub_blocked+86 via_clearance; lanes kept on pad layer instead of dropped 5/0/60 (dropped_padvia 0…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

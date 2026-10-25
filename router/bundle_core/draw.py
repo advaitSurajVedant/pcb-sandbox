@@ -112,7 +112,7 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
     if st.get("padvias") is not None and (st.get("padvias") or st.get("padvia_refused")):
         kept = {pv["conn"] for pv in st["padvias"]}
         print("E103 padvia:", {"made": len(st["padvias"]), "conns": len(kept), "refused": st.get("padvia_refused"),
-                               "dropped_lane": st.get("dropped_padvia", 0), "overlaps": st.get("overlaps")})
+                               "dropped_lane": st.get("dropped_padvia", 0), "kept_on_pad_layer": st.get("padvia_kept_on_pad_layer", 0), "overlaps": st.get("overlaps")})
     st["padvias_n"] = len(st.pop("padvias", ()))
     st["core_total"] = len({ln["conn"] for ln in lanes})
     return lanes, st

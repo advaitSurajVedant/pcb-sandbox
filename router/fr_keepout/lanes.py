@@ -132,15 +132,22 @@ import os
 PADVIA = os.environ.get("PCB_E103_PADVIA", "") == "1" and os.environ.get("PCB_E100_ORACLE_LAYER", "") == "1"
 
 
-def _pad_via(ck, ix, d, net, P, ply, toward, why):
+STAGGER = PADVIA and os.environ.get("PCB_E104_STAGGER", "") == "1"
+
+
+def _pad_via(ck, ix, d, net, P, ply, toward, why, far=False):
     """E103: a through via beside pad P (a pad on layer ply only): the legal spot nearest P, leaning toward `toward`,
     with a straight stub P->via on ply. Returns the via point or None (why counts the refusals by rule)."""
     from router.bundle_core import stubs
     via = d["via"]
     base = math.atan2(toward[1] - P[1], toward[0] - P[0])
     cands = []
-    for k in range(28):
-        r = 0.25 + 0.1 * k
+    vp = via[0] + ck.c  # E104: a far pad's via starts about 2x via pitch out (staggered with its near neighbours)
+    r0 = 2.0 * vp if (STAGGER and far) else 0.25
+    for k in range(34):
+        r = r0 + 0.1 * k
+        if STAGGER and r > 6.0:
+            break
         for a in range(24):
             ang = a * math.pi / 12
             lean = abs((ang - base + math.pi) % (2 * math.pi) - math.pi)
@@ -221,10 +228,13 @@ def draw_lanes(d, gs, grid, placed, by_id, side_mid, trim=1, stubs=True):
                 if pv_ix is not None:  # E103: a pad off the lane's layer gets a via beside it, lane runs via to via
                     alt = "B.Cu" if layer == "F.Cu" else "F.Cu"
                     ends = [a_, b_]
+                    far = bool(STAGGER and (st["drawn"] % 2))
                     for i, (P, T) in enumerate(((a_, poly[0]), (b_, poly[-1]))):
                         if _pad_on_layer(ck, P, layer) or not _pad_on_layer(ck, P, alt):
                             continue
-                        q = _pad_via(ck, pv_ix, d, net, P, alt, T, pv_why)
+                        q = _pad_via(ck, pv_ix, d, net, P, alt, T, pv_why, far)
+                        if q is None and STAGGER:
+                            q = _pad_via(ck, pv_ix, d, net, P, alt, T, pv_why, not far)
                         if q is None:
                             ends = None
                             break
@@ -238,8 +248,13 @@ def draw_lanes(d, gs, grid, placed, by_id, side_mid, trim=1, stubs=True):
                         ends[i] = q
                     if ends is None:
                         _undo(ck, d, padvias, mk)
-                        st["dropped_padvia"] = st.get("dropped_padvia", 0) + 1
-                        continue
+                        if STAGGER and _pad_on_layer(ck, a_, alt) and _pad_on_layer(ck, b_, alt):
+                            layer = alt  # E104: no via fits: keep the lane on the pads' own layer
+                            st["padvia_kept_on_pad_layer"] = st.get("padvia_kept_on_pad_layer", 0) + 1
+                            ends = [a_, b_]
+                        else:
+                            st["dropped_padvia"] = st.get("dropped_padvia", 0) + 1
+                            continue
                     a_, b_ = ends
                 elif not (_pad_on_layer(ck, a_, layer) and _pad_on_layer(ck, b_, layer)):
                     alt = "B.Cu" if layer == "F.Cu" else "F.Cu"
