@@ -17,6 +17,12 @@
    "cycle": "20261024-190416-c1",
    "by": "builder",
    "note": "DRC arm3 core+stages by rule; compare DSN rules; fix core; dry check"
+  },
+  {
+   "when": "2026-10-24T19:33:25",
+   "cycle": "20261024-192344-c1",
+   "by": "builder",
+   "note": "s2 launched job e096-20261024-193323: arm 0 (v40 alone) vs arm 3 (core PCB_E091=1 PCB_E096=1, then v40) on 3 bus boards"
   }
  ],
  "status": "running",
