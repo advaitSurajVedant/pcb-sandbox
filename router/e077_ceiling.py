@@ -356,6 +356,17 @@ def run_board(row, tag, budget, rerun0, skip_route=False):
         d3 = wd / "arm3O"
         secs, rc = route(d3, budget)
         rows.append(measure(row, "3O", d3, secs, rc, dict(base, **i3)))
+    if 6 in ARMS:  # E104 arm 3OS = arm 3O + E103 pad vias + E104 staggered fan-out (via steps out along the stub)
+        subprocess.run(["/usr/bin/python3", __file__, "--prep3", row["fixture"], str(ROOT / row["input"]), str(wd),
+                        "600", "arm3OS"], capture_output=True, text=True, cwd=ROOT,
+                       env=dict(os.environ, PCB_E100_ORACLE_LAYER="1", PCB_E103_PADVIA="1", PCB_E104_STAGGER="1"))
+        i3 = json.loads((wd / "arm3OS" / "info.json").read_text())
+        if skip_route:
+            rows.append(dict(board=row["board"], arm="3OS", dry=True, **i3))
+            return rows
+        d3 = wd / "arm3OS"
+        secs, rc = route(d3, budget)
+        rows.append(measure(row, "3OS", d3, secs, rc, dict(base, **i3)))
     if skip_route:
         info2 = prep_sub(row, wd, [2], open0)
         rows.append(dict(board=row["board"], arm=1, dry=True, **info["arm1"], **base))

@@ -25,11 +25,11 @@
    "note": "dry (core only, PADVIA on): share on designer layer bobc 0.60, cb2 0.58, 120ch 0.83 (E100: 0.35/0.50/0.01); core overlaps 0/3(pre-existing, same as E100; no pad vias needed on cb2)/0; pad vias made/refused bobc 17/5 (stub_blocked), cb2 0/0, 120ch 62/60 (via_clearance, 60 lanes dropped); vias ours/d…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pad-via placement is the part that fails: a via right beside each bus pad does not fit at fine pitch. 120-channel: 60 of 122 pad vias refused by via-to-pad clearance and each refusal dropped its lane (60 lanes); bobc: 5 of 22 blocked by stub clearance; clock_cb2 needs no pad vias but lost 13 lanes to pad stubs. Bus copper on the designer's layer 0.60/0.58/0.83 (E100: 0.35/0.50/0.01), rule nee…",
  "created": "2026-10-25T13:40:29",
  "by": "lead",
  "cycle": "20261025-133808-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261025-133808-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-25T13:56:12",
+   "by": "lead",
+   "cycle": "20261025-135423-c1",
+   "what": "stopped: The pad-via placement is the part that fails: a via right beside each bus pad does not fit at fine pitch. 120-channel: 60 of 122 pad vias refused by via-to-pad clearance and each refusal dropped its lane (60 lanes); bobc: 5 of 22 blocked by stub clearance; clock_cb2 needs no pad vias but l…"
   }
- ]
+ ],
+ "ended": "2026-10-25T13:56:12"
 }

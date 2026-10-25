@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way designers do: lay connections as parallel buses with no small gaps between wires, so later repairs cost less and whole groups can be moved together.",
- "plan": "The last test (E100) found why steering our buses onto the designer's layer never took: the bus pads all sit on one layer, and the designer reaches the other layer with a via at each pad, which our bus step never does. Where the layer was reached for most of the copper (one clock board) the board came out with no open connections. Next (E103, a 2-step measurement): add a via at each bus pad, lay the bus on the designer's layer, then run Router v40, on the same 3 boards. If the boards end with half the open connections or fewer, the layer is what our buses miss and we learn to pick it; if not, buses on the designer's layer don't help and we say so. First step this cycle: the via fan-out and a quick check that the copper really lands on that layer.",
+ "reading": "Route like people do: lay connections as parallel buses with no small wasted gaps between wires, so later repairs cost less and whole sections can be moved together.",
+ "plan": "E103 found the via beside each bus pad does not fit on fine-pitch pads (60 of 122 refused on the 120-channel board), yet where it fit the bus copper reached the designer's layer (0.01 to 0.83). E104 steps that via out along its stub, staggered like designers do, keeps every lane, then runs Router v40 after these buses on the same 3 boards: half the open connections or fewer where the layer is reached means the layer is what our buses miss. First step: the builder's next step (code and a dry run), then the routing job.",
  "question": "",
  "experiments": [
   "E059",
@@ -33,7 +33,8 @@
   "E097",
   "E098",
   "E100",
-  "E103"
+  "E103",
+  "E104"
  ],
  "result": "",
  "owner_note": "",
@@ -307,6 +308,18 @@
    "by": "lead",
    "cycle": "20261025-133808-c1",
    "what": "read: The last test (E100) found why steering our buses onto the designer's layer never took: the bus pads all sit on one layer, and the designer reaches the other layer with a via at each pad, which our bus step never does. Where the layer was reached for most of the copper (one clock board) the b…"
+  },
+  {
+   "when": "2026-10-25T13:56:13",
+   "by": "lead",
+   "cycle": "20261025-135423-c1",
+   "what": "experiment E104: Staggered fan-out: the bus pad's via steps out along its stub until it fits, lanes never dropped, then Router v40"
+  },
+  {
+   "when": "2026-10-25T13:56:13",
+   "by": "lead",
+   "cycle": "20261025-135423-c1",
+   "what": "read: E103 found the via beside each bus pad does not fit on fine-pitch pads (60 of 122 refused on the 120-channel board), yet where it fit the bus copper reached the designer's layer (0.01 to 0.83). E104 steps that via out along its stub, staggered like designers do, keeps every lane, then runs Ro…"
   }
  ]
 }
