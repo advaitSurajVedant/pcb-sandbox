@@ -3,7 +3,7 @@
  "text": "It's not clear why the grouping model or the neural net is failing, or what each even does differently, so I can't advise on them. Get me that information and keep it somewhere I can see it.",
  "when": "2026-10-24T15:31:03",
  "source": "to Claude, Oct 24 (pcb 8.1)",
- "status": "planned",
+ "status": "done",
  "reading": "For every model we have tried (the grouping model and each neural network), write down plainly what it predicts, from what data, what plain rule it had to beat, its numbers on training and unseen boards, and why it fell short, and keep it where the owner can see it.",
  "plan": "Cards are written for E060, E062, E063, E064, E075 and the grouping model (dashboard, under Experiments). The corridor network's card (E076, stopped) is the builder's task after the main bet's read; the via-spot try (E084) gets its card at its read step. When E076's card is on file I report this done.",
  "question": "",
@@ -11,7 +11,7 @@
   "E076",
   "E084"
  ],
- "result": "",
+ "result": "Every model we tried now has a card on the dashboard (Experiments): the grouping model, E060, E062, E063, E064, E075 and now the corridor network E076. E076 in plain words: it predicts, for one net, the strip of board its route should use, learned from 559 designers' boards; on designers it never saw it covers 82% of their route against 63% for a plain shortest-path strip. It still failed in use: laying wires along it before Freerouting left 1074 connections open on 17 hard boards against 1047 without it and 831 for Router v40, because laying our wires first blocks Freerouting (E074's part), not because the strip is wrong. One flaw: its 'train' number (85) is the validation number. The next model (learned via spots, E084) gets its card at its read step.",
  "owner_note": "Model cards (lab.py exp card): what each model predicts, from what, the data, the baseline, train and held-out numbers, why it falls short; the dashboard shows them under Experiments.",
  "history": [
   {
@@ -31,6 +31,12 @@
    "by": "lead",
    "cycle": "20261024-155520-c1",
    "what": "read: Cards are written for E060, E062, E063, E064, E075 and the grouping model (dashboard, under Experiments). The corridor network's card (E076, stopped) is the builder's task after the main bet's read; the via-spot try (E084) gets its card at its read step. When E076's card is on file I report t…"
+  },
+  {
+   "when": "2026-10-24T18:41:11",
+   "by": "lead",
+   "cycle": "20261024-184002-c1",
+   "what": "done: Every model we tried now has a card on the dashboard (Experiments): the grouping model, E060, E062, E063, E064, E075 and now the corridor network E076. E076 in plain words: it predicts, for one net, the strip of board its route should use, learned from 559 designers' boards; on designers it n…"
   }
  ]
 }
