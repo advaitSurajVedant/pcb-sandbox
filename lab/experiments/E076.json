@@ -120,6 +120,12 @@
    "by": "lead",
    "cycle": "20261024-155520-c1",
    "what": "stopped: The network is right, the use was wrong: on unseen authors its corridors hold 82% of the designer's route tiles against 64% for a shortest path (2x area), but laying those planned wires before Freerouting made the 17 hard boards worse: 1074 open connections with the network, 1047 with the…"
+  },
+  {
+   "when": "2026-10-24T18:38:47",
+   "by": "builder",
+   "cycle": "20261024-183244-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
  ],
  "directives": [
@@ -127,5 +133,17 @@
   "D010",
   "D005"
  ],
- "ended": "2026-10-24T15:57:58"
+ "ended": "2026-10-24T15:57:58",
+ "card": {
+  "task": "For one net on a board, mark the grid tiles its route should pass through (a corridor) so the planner can keep nets apart",
+  "inputs": "64x64-tile crop per net: own pads, other pads, through-holes, keepouts and outline, edge distance, pin density, crowding",
+  "label": "Tiles the designer's own routing of that net used (from 559 designer boards, 325 authors; none by eval authors)",
+  "data": "23274 train / 3205 val / 2421 held-out-author samples; then 17 hard dev-v2 boards in the route job",
+  "metric": "share of designer route tiles inside the corridor at twice the route's area (percent)",
+  "baseline_name": "plain shortest-path corridor widened to equal area",
+  "why_failed": "Wins on the tile metric (+19 points) but in the route job it closed 1 more board (Driverino) while leaving 1074 connections open against 1047 without it and 831 for Router v40; corridor is right but laying planned wires before Freerouting blocks it (E074's part)",
+  "baseline": 63.0,
+  "train": 85.0,
+  "heldout": 82.0
+ }
 }

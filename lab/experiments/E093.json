@@ -25,11 +25,11 @@
    "note": "result: (b) time-bound; Freerouting pass 1 times out at 380s of 560s with 672 unrouted; via 1.0/0.5 not blocking; no later-stage loss"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting is the part that loses Aleste, by time, not by rules: it gets 1642 unrouted items, finishes only pass 1 in 380 s and stops at 672 unrouted (2nd run 1046 -> 975, 197 violations). The via rule (1.0/0.5 mm, clearance 0.2) is smaller than the 1.6-2.3 mm through-hole pads, so it blocks nothing; our later stages remove no wires. Causes (a) rules and (c) later stages ruled out; (b) time-boun…",
  "created": "2026-10-24T18:14:01",
  "by": "lead",
  "cycle": "20261024-181138-c1",
@@ -51,6 +51,13 @@
    "by": "lead",
    "cycle": "20261024-181138-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-24T18:34:09",
+   "by": "lead",
+   "cycle": "20261024-183244-c1",
+   "what": "stopped: Freerouting is the part that loses Aleste, by time, not by rules: it gets 1642 unrouted items, finishes only pass 1 in 380 s and stops at 672 unrouted (2nd run 1046 -> 975, 197 violations). The via rule (1.0/0.5 mm, clearance 0.2) is smaller than the 1.6-2.3 mm through-hole pads, so it blo…"
   }
- ]
+ ],
+ "ended": "2026-10-24T18:34:09"
 }
