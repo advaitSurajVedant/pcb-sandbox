@@ -11,8 +11,21 @@
  "why_budget": "1 code + clock_cb2 dry + launcher dry, 1 launch in the builder's gpu-run slot (Aleste about 83 min), 1 read and register or stop",
  "why_new": "E102 stopped stages after a minute without progress but handed the time to the next stage (dead too); E105 raised Freerouting's clock but left reroute free to eat the reserve (534 s for 0 on Aleste), so the fallback stopped on time and pour timed out. This skips only reroute, only above 600 s, and gives its time to the one stage still improving. E040 cut reroute early at the 10-minute budget; this does not touch 600 s boards.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T16:35:13",
+   "cycle": "20261025-162921-c1",
+   "by": "builder",
+   "note": "add PCB_E108_NO_REROUTE + clock floor in fr_keepout, e108 launcher, dry"
+  },
+  {
+   "when": "2026-10-25T16:43:12",
+   "cycle": "20261025-162921-c1",
+   "by": "builder",
+   "note": "dry clock_cb2 600s both switches: FR job 380 s (v40 clock, floor applied), reroute ran, opens 1 (= E105 dry), 0 shorts, 0 clr; launcher dry OK via uv run"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

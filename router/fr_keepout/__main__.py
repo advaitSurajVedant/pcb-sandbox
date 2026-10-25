@@ -591,7 +591,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
     dsn.write_text(text)
     info["minima"] = minima
     info["keepouts"] = len(items)
-    left, job_timeout = (e105.plan if e105.enabled() else base.plan)(budget_s - RIPUP_RESERVE_S, time.monotonic() - t0)
+    left, job_timeout = ((lambda b, e: e105.plan_floor(b, e, base.plan)) if e105.enabled() else base.plan)(
+        budget_s - RIPUP_RESERVE_S, time.monotonic() - t0)
     info["freerouting_cap_s"], info["job_timeout_s"] = round(left, 1), job_timeout
     if job_timeout >= 5:
         cmd = [str(base.FREEROUTING), "-de", str(dsn), "-do", str(ses), "-mt", str(base.THREADS),
@@ -644,6 +645,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                        and not st["deleted"] and not spots)
             if REROUTE and nothing:
                 info["reroute"] = {"skipped": "nothing to reroute"}
+            elif REROUTE and e105.skip_reroute(budget_s):
+                info["reroute"] = {"skipped": "E108: budget above 600 s"}
             elif (REROUTE and not spots and budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S < REROUTE_NOSPOT_MIN_S):
                 # v18: bms-c1 v17: 0 spots, 3 s Freerouting job, 21 s spent, score unchanged
                 info["reroute"] = {"skipped": "no spots, little time"}
