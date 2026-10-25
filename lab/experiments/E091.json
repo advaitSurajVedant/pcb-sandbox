@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E088 changed the bus pitch and E089 only measured; this is the first change to the fan-out step, which E089 found loses 107 of 226 bus nets. E059's bundle core never had a per-lane drop or a pad-centre escape.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T18:03:21",
+   "cycle": "20261024-175948-c1",
+   "by": "builder",
+   "note": "fan-out: per-lane drop + straight pad-centre escape in bundle_core"
+  },
+  {
+   "when": "2026-10-24T18:10:15",
+   "cycle": "20261024-175948-c1",
+   "by": "builder",
+   "note": "laid 50/226 (was 8; bar 60 NOT met); fan-out losses 41 direct + 25 whole-labelled (now walls_off yields); overlaps 0 on all 3; biggest stage now not_in_ribbon 59, then fan-out tail stubs 102 failed, no_corridor 31"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
