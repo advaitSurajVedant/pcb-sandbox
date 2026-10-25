@@ -1,0 +1,69 @@
+{
+ "id": "E092",
+ "title": "Do partial buses help Router v40? Hand the bus core's 50 laid nets to v40 on the 3 bus boards",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "If the 50 bus nets the core now lays legally cut the 120-channel board's opens well below Router v40 alone with no new errors, laying more buses is worth chasing (next: the 59 never grouped). If opens stay or rise, the hand-off from the core to v40 is the part that fails and must be fixed first.",
+ "change": "No router change: run E086's arm 3 (core buses first, then Router v40 routes the rest) with PCB_E091=1 and PCB_STAGES=1 on the 3 bus boards, 1 run each, beside v40 alone (arm 0) on the same boards the same day; autopsy every result.",
+ "check": "Per board, opens AND errors, arm 3 vs arm 0, plus the autopsy causes on 120-channel. Pre-ruled: 120-channel opens in arm 3 at most half of arm 0's, 0 new errors, bobc and clock_cb2 no worse -> next main bet widens the core's laying (top stage: 59 bus nets never grouped); 120-channel no better -> next main bet fixes the hand-off at the stage the snapshots show losing the connections.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E086 ran arm 3 when the core laid 2 of 226 bus nets; this is the first hand-off test with the fan-out fix (50 laid, 42 on 120-channel) and against v40, not v48.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-24T18:15:56",
+   "cycle": "20261024-181138-c1",
+   "by": "builder",
+   "note": "launch arm 3 (bus core PCB_E091=1 then v40) + arm 0 v40 alone on 3 bus boards"
+  },
+  {
+   "when": "2026-10-24T18:22:20",
+   "cycle": "20261024-181138-c1",
+   "by": "builder",
+   "note": "dry run OK (scripts/e092_launch.py, copy router/e092_launch.py; arms 0,3 --rerun0, PCB_E091=1 PCB_STAGES=1). gpu-run refused: router/e092_launch.py not yet committed; launch next task: tools/gpu-run e092 python3 router/e092_launch.py run"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T18:13:54",
+ "by": "lead",
+ "cycle": "20261024-181138-c1",
+ "similar": [
+  {
+   "id": "E086",
+   "score": 0.52
+  },
+  {
+   "id": "E077",
+   "score": 0.38
+  },
+  {
+   "id": "E078",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "wires and free on kitspace_120-channel-test-board, bobc_matrix_clock, clock_cb2: Router v48 alone leaves 66, 0, 1 opens; the bus core now lays 50 of 226 bus nets legally (42, 8, 0); the designer's buses plus v48 finish all 3",
+ "history": [
+  {
+   "when": "2026-10-24T18:13:54",
+   "by": "lead",
+   "cycle": "20261024-181138-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T18:14:11",
+   "by": "lead",
+   "cycle": "20261024-181138-c1",
+   "what": "also carries out D003"
+  }
+ ],
+ "directives": [
+  "D003"
+ ]
+}

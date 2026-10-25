@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: core misses count bar but count rose 6x, hand-off never shown to help → stop per rule, diagnose arm 3 vs champion before widening](plan_core_count_rose_but_handoff_unproven_diagnose_handoff_first.md) — E091→E092 10-24
 - [PLAN: exp new | tail hid the "created" line → retry made a duplicate (E090); check exp list before retry; directive read needs --reading too](plan_exp_new_tail_hides_created_line_check_list_before_retry.md) — E089 10-24
 - [PLAN: last-step rerun started in bg (.sh wrapper) died + run in hand misses bar plainly → exp stop, close tasks, slot to waiting bet](plan_bg_rerun_died_bar_missed_on_stored_run_stop.md) — E085→E088 10-24
 - [PLAN: our piece lays ~0 where designer copper proves room + slots full → stop diagnose, 2nd diagnose replays designer wires through each of our rules](plan_our_piece_fails_where_designer_copper_proves_room_replay_diagnose.md) — E086→E087 10-24

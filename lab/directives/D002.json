@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: lay connections as parallel buses with small, even gaps, so later repairs cost less and whole sections can be moved together.",
- "plan": "The measurement (E089) found where our bus router loses its bus nets: of 226 on the 3 test boards it lays 8, and 107 die where the wires leave the chip pads (one failed pad also threw away its whole bus). New experiment E091, the builder's next step: a failed pad drops only its own wire, and gets one more try with a straight exit from the pad centre, the way the designer leaves most of those pads. Bar: 60 of 226 bus nets laid; then the buses go to Router v40 on the same 3 boards.",
+ "reading": "Route the way people do: lay signals as parallel buses with no small gaps, so later fixes cost less and whole sections can move together.",
+ "plan": "The pad-exit fix (E091) raised our bus router from 8 to 50 of 226 bus nets laid, short of its bar of 60. Before laying more, E092 checks whether those 50 help Router v40 finish the 3 bus boards; if the 120-channel board's open connections halve, the next step groups the 59 bus nets never put in a bus; if not, the hand-off to v40 is fixed first. First step: the builder's run this cycle.",
  "question": "",
  "experiments": [
   "E059",
@@ -27,7 +27,8 @@
   "E088",
   "E089",
   "E090",
-  "E091"
+  "E091",
+  "E092"
  ],
  "result": "",
  "owner_note": "",
@@ -229,6 +230,18 @@
    "by": "lead",
    "cycle": "20261024-175948-c1",
    "what": "read: The measurement (E089) found where our bus router loses its bus nets: of 226 on the 3 test boards it lays 8, and 107 die where the wires leave the chip pads (one failed pad also threw away its whole bus). New experiment E091, the builder's next step: a failed pad drops only its own wire, and…"
+  },
+  {
+   "when": "2026-10-24T18:13:54",
+   "by": "lead",
+   "cycle": "20261024-181138-c1",
+   "what": "experiment E092: Do partial buses help Router v40? Hand the bus core's 50 laid nets to v40 on the 3 bus boards"
+  },
+  {
+   "when": "2026-10-24T18:14:11",
+   "by": "lead",
+   "cycle": "20261024-181138-c1",
+   "what": "read: The pad-exit fix (E091) raised our bus router from 8 to 50 of 226 bus nets laid, short of its bar of 60. Before laying more, E092 checks whether those 50 help Router v40 finish the 3 bus boards; if the 120-channel board's open connections halve, the next step groups the 59 bus nets never put…"
   }
  ]
 }
