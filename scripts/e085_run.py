@@ -21,6 +21,7 @@ rid = {"r1": "fr-keepout@v34-e9-r1", "r2": "fr-keepout@v34-e9-r2", "r3": "fr-kee
 src = Path("runs/eval") / rid / "dev-v2-rs" / board / "s0"
 rs = Path("eval/suites/rs/dev-v2-rs") / board
 aj = Path("runs/autopsy") / rid / "dev-v2-rs" / (board + ".json")
+aj = aj if aj.exists() else None
 out = Path("runs/builder/e085") / ("%s-%s-%s" % (board.replace("pcbench__", ""), run, arm))
 out.mkdir(parents=True, exist_ok=True)
 for f in rs.glob("input.*"):

@@ -25,11 +25,11 @@
    "note": "replay done on 3 boards: runs/builder/e087/s1.json; nets rejected any-test 83/83, 23/23, 120/120; clear_other_net 60/83,15/23,120/120; over_cap 79,20,58; pad 51,19,0; corridor 83,23,107"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bus core's own rules reject the designer's bus paths, not the bus idea: replaying the designer's bus wires on bobc_matrix_clock, clock_cb2 and kitspace_120-channel, every bus net fails at least one core test. Clearance to other nets' bus wires at the core's single worst-case pitch rejects 72%, 65% and 100% of bus nets; the coarse capacity cap 95%, 87% and 48%; pad clearance 61%, 83% and 0%. O…",
  "created": "2026-10-24T16:52:31",
  "by": "lead",
  "cycle": "20261024-165100-c1",
@@ -61,9 +61,16 @@
    "by": "lead",
    "cycle": "20261024-165100-c1",
    "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-24T17:03:15",
+   "by": "lead",
+   "cycle": "20261024-170033-c1",
+   "what": "stopped: The bus core's own rules reject the designer's bus paths, not the bus idea: replaying the designer's bus wires on bobc_matrix_clock, clock_cb2 and kitspace_120-channel, every bus net fails at least one core test. Clearance to other nets' bus wires at the core's single worst-case pitch reje…"
   }
  ],
  "directives": [
   "D003"
- ]
+ ],
+ "ended": "2026-10-24T17:03:15"
 }

@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 run = sys.argv[1] if len(sys.argv) > 1 else "r3"
 rid = "fr-keepout@v34-e9-" + run
-d = "runs/autopsy/%s/dev-v2-rs" % rid
+d = "runs/autopsy/fr-keepout@v34-e9-r3/dev-v2-rs"
 boards = sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json") and f != "summary.json")
 os.makedirs("runs/builder/e085", exist_ok=True)
 
