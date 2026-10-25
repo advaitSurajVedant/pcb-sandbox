@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: oracle/forced arm's dry shows the forced layer not in drawn copper, job already running → +2 budget, dig task, read chained after it, excludes boards <0.8](plan_oracle_not_in_drawn_copper_dig_before_read.md) — E100 10-25
 - [PLAN: learned steering misses its pre-ruled bar, only carrier of 2 directives → stop, diagnose with the designer's choice forced (oracle) first](plan_steering_missed_bar_oracle_diagnose_next.md) — E098→E100 10-25
 - [PLAN: Referee task waits on owner's VERSION bump → bd defer it, idle Referee launches builder job; snooze job reads --until](plan_owner_blocked_referee_task_defer_lend_slot.md) — E098/E099 10-25
 - [PLAN: builder closes on description's Done when, skips note-only asks (fmhl: no launcher) → launcher in Done when; dep-chain launch](plan_launcher_in_done_when_not_notes.md) — E099 10-25

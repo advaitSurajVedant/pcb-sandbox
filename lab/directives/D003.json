@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When existing routes must move to make room for a new one, move whole bundles together rather than single wires, to keep repairs cheap in the long run.",
- "plan": "Measured (E098): moving the whole bus that blocks a connection aside by one or two track widths frees only 3 of 19 blocked connections on the two bus boards, so bundle moves don't rescue our bus paths. E100 now checks the same idea on Router v40's own boards: of its 62 connections blocked by other wires on three boards, why the bundle finisher of E066 did not free them (no bundle found, the move collides, or the path stays blocked).",
+ "reading": "When we move routes to make room for a new one, move whole bundles together where we can, so a repair disturbs less of the board.",
+ "plan": "Measured (E100): our bundle mover freed 0 of the 62 connections other wires block on PSLab, karabas-nano and P8000: 21 moves were legal for the bundle but broke a spacing rule elsewhere, 9 were walled in by pads, 7 had every move blocked, 25 were not reached in 450 seconds. E100 next finds why our drawn buses leave their layer; the 21 moves that break spacing elsewhere are the part to fix after it.",
  "question": "",
  "experiments": [
   "E059",
@@ -194,6 +194,12 @@
    "by": "lead",
    "cycle": "20261025-102201-c1",
    "what": "read: Measured (E098): moving the whole bus that blocks a connection aside by one or two track widths frees only 3 of 19 blocked connections on the two bus boards, so bundle moves don't rescue our bus paths. E100 now checks the same idea on Router v40's own boards: of its 62 connections blocked by…"
+  },
+  {
+   "when": "2026-10-25T10:51:09",
+   "by": "lead",
+   "cycle": "20261025-104828-c1",
+   "what": "read: Measured (E100): our bundle mover freed 0 of the 62 connections other wires block on PSLab, karabas-nano and P8000: 21 moves were legal for the bundle but broke a spacing rule elsewhere, 9 were walled in by pads, 7 had every move blocked, 25 were not reached in 450 seconds. E100 next finds wh…"
   }
  ]
 }

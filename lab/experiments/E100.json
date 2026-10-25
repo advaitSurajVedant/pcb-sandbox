@@ -7,7 +7,7 @@
  "hypothesis": "If the layer is the gap, our own bus paths with each bus forced onto the layer the designer used for it (an oracle, read from the designer's copper) let Router v40 finish about as well as the designer's buses; if the boards still end near arm 3, the corridor or the number of buses laid is the gap, not the layer.",
  "change": "router/bundle_core: an opt-in switch (default off) that sets each bus's layer from the designer's copper of its nets (majority by length) instead of the core's own choice; nothing else changes. Launcher arm 3O = core with the switch, then v40, hand-off as E096 arm 3; job arms 0, 3, 3O on the 3 bus boards of E091. Measure-only for D003: for v40's own 'wires' opens on PSLab, karabas-nano and P8000 (62 of 72), say why the E066 bundle finisher did not free them (no bundle found, shift collides, shift legal but path still blocked) from its stored logs or a rerun.",
  "check": "Per board, arms 0/3/3O: open connections after v40 by autopsy, shorts, DRC errors, bus nets laid, share of bus copper on the designer's layer. Pre-ruled: 3O at most half of arm 3's opens on at least 2 of 3 boards with 0 new shorts -> the layer is the gap, next experiment picks each bus's layer by a plain rule learned from designers (not the corridor cost); 3O within 25% of arm 3 -> the corridor or coverage is the gap, next measure forces the designer's corridor; core lays 30% fewer buses with the switch -> our legality on that layer is the limit, report which rule blocks.",
- "budget": 2,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E098 steered the core's cost with a network and never got the layer right (35%); this forces the designer's layer exactly, so it measures whether the layer matters at all, which no experiment has tested.",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261025-102201-c1",
    "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-25T10:50:09",
+   "by": "lead",
+   "cycle": "20261025-104828-c1",
+   "what": "budget +2: Step 1's dry found the forced designer layer does not reach the drawn copper (share on the designer layer 0.60->0.35 bobc, 0.47->0.58 cb2, 0.26->0.19 120-channel), so the running job's oracle arm does not test the layer. One step finds where the drawing stage leaves the bus's layer (this…"
   }
  ],
  "directives": [
