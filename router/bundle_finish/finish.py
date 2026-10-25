@@ -29,6 +29,17 @@ def _sidecars(src, dst):
             shutil.copyfile(Path(src).with_suffix(ext), Path(dst).with_suffix(ext))
 
 
+def refill(path):
+    """E101: refill every zone in place, as the scorer does before its DRC (the stored fill is stale after new copper)."""
+    if not os.environ.get("BUNDLE_REFILL"):
+        return
+    b = pcbnew.LoadBoard(str(path))
+    zs = [z for z in b.Zones() if not z.GetIsRuleArea()]
+    if zs:
+        pcbnew.ZONE_FILLER(b).Fill(zs)
+        pcbnew.SaveBoard(str(path), b)
+
+
 def drc(path):
     with tempfile.TemporaryDirectory() as td:
         w = Path(td) / "b.kicad_pcb"
@@ -44,6 +55,19 @@ def counts(r):
     for v in r.get("violations") or []:
         d[v["type"]] = d.get(v["type"], 0) + 1
     return d, len(r.get("unconnected_items") or [])
+
+
+def vkeys(r):
+    """Multiset of violations as (rule, sorted object types): the first word of each item description."""
+    d = {}
+    for v in r.get("violations") or []:
+        k = (v["type"], tuple(sorted((i.get("description") or "?").split(" ")[0] for i in v.get("items") or [])))
+        d[k] = d.get(k, 0) + 1
+    return d
+
+
+def vdelta(new, old):
+    return {"%s|%s" % (k[0], "+".join(k[1])): n - old.get(k, 0) for k, n in new.items() if n > old.get(k, 0)}
 
 
 def opens(r):
@@ -92,9 +116,11 @@ def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5
         return dict(before_unconn=0, after_unconn=0, tried=0, kept=0, drc_before={}, drc_after={}, seconds=round(time.monotonic() - t0, 2), noop=True)
     shutil.copyfile(src, work)
     _sidecars(src, work)
+    refill(work)
     base = drc(work)
     bc, bu = counts(base)
     cur, cu = dict(bc), bu
+    ck = vkeys(base)
     out = dict(before_unconn=bu, tried=0, kept=0, drc_before=bc, chain=0)
     depth_max = int(os.environ.get("BUNDLE_CHAIN", "0") or 0)   # E067: 0 = v1 behaviour
     tmp = Path(str(work) + ".n.kicad_pcb")
@@ -166,15 +192,18 @@ def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5
             lay(m.b, net, A[:2], Bq[:2], r["path"])
             pcbnew.SaveBoard(str(tmp), m.b)
             _sidecars(work, tmp)
-            nc, nu = counts(drc(tmp))
+            refill(tmp)
+            rep = drc(tmp)
+            nc, nu = counts(rep)
+            nk = vkeys(rep)
             worse = {k: v for k, v in nc.items() if v > cur.get(k, 0)}
             out["tried"] += 1
             ok = not worse and nu < cu
             log({"net": net, "shift": d * sg, "moved": moved, "reach": r["reach"], "kept": ok, "worse": worse,
-                 "unconn": [cu, nu]})
+                 "unconn": [cu, nu], "new_by_obj": vdelta(nk, ck)})
             if ok:
                 shutil.copyfile(tmp, work)
-                cur, cu = nc, nu
+                cur, cu, ck = nc, nu, nk
                 out["kept"] += 1
                 break
     out.update(after_unconn=cu, drc_after=cur, seconds=round(time.monotonic() - t0, 1))

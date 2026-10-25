@@ -11,8 +11,21 @@
  "why_budget": "1 split the 31 rejects by rule + fix + karabas setup, 1 rerun the 3 boards before/after, 1 read and register or stop",
  "why_new": "E066 judged the finisher by opens closed and stopped there. This fixes the part E100's D003 measurement names: every shift the finisher judged free was rejected afterwards (31 of 31), and on karabas it tried nothing in 477 s. The fix is in the move check, not a new move.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T11:15:40",
+   "cycle": "20261025-111122-c1",
+   "by": "builder",
+   "note": "log rejects by rule, fix move check, profile karabas setup"
+  },
+  {
+   "when": "2026-10-25T12:07:50",
+   "cycle": "20261025-111122-c1",
+   "by": "builder",
+   "note": "rejects (30 of 30 d=0, no shift involved): base = Track+Zone clearance (stale zone fill; scorer refills) 16, NPTH hole clearance incl. pad-local 4.3mm 14, via on PTH hole (holes_co_located/hole_to_hole) 14. Fixes behind BUNDLE_REFILL=1 BUNDLE_HOLES=1 + window=True (karabas: was 0 tried/477s, solves…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
