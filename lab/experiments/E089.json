@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T17:50:01",
+   "cycle": "20261024-174511-c1",
+   "by": "builder",
+   "note": "log per-net first-loss stage in bundle core, run on 3 boards"
+  },
+  {
+   "when": "2026-10-24T17:57:40",
+   "cycle": "20261024-174511-c1",
+   "by": "builder",
+   "note": "Bus nets lost per stage (bobc+cb2+kitspace=226, informational): ribbon_dropped_whole 67 (66 of them because a mate lost its lane at pad fan-out), not_in_ribbon 59, lane_dropped_fanout 42, no_corridor 31, walls_off 14, dropped_clear 3, not_in_core 2, laid 8. Fan-out is behind 108 of 226; designer ha…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
