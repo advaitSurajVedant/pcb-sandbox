@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: Referee slot booked for hours → diagnose job in the builder's own gpu-run slot: code p0 → launch p0 (no exp step) → read](plan_referee_slot_booked_use_builder_slot_launch_task.md) — E103 10-25
 - [PLAN: bd defer "+85m" = 85 MONTHS → ISO UTC --until, check defer_until; accept commit wrote eval/VERSION e099 for e13 → RFC at once](plan_bd_defer_minutes_and_accept_tool_version_slip.md) — rad7/d7l7 10-25
 - [PLAN: long lab.py exp new args refused by Bash approval → uv run python runs/lead/<x>.py subprocess; big informational gain → append to waiting RFC](plan_long_lab_args_via_script_and_time_gain_in_rfc.md) — E102 10-25
 - [PLAN: directive plan says "fix after <exp>" + slot free → open its fix exp now (E101 for D003), 1st task p0 ahead of a waking p0 read](plan_directive_plan_says_after_x_open_fix_exp_now.md) — 10-25

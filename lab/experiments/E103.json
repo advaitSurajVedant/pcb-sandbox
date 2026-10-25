@@ -1,0 +1,47 @@
+{
+ "id": "E103",
+ "title": "Bus pads fan out by via: a via at each bus pad, then the lane on the designer's layer",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Designers reach a bus's layer with a via at each pad. Give our bus core the same fan-out: a via beside each bus pad that is not on the bus's layer, then the lane on the designer's layer (oracle). Measures whether the layer matters once the copper is really on it.",
+ "change": "Opt-in PCB_E103_PADVIA=1 in router/bundle_core (draw.py): with PCB_E100_ORACLE_LAYER=1, place a via next to each bus pad whose layer differs from the bus's layer (legal under our clearance rules), lay the lane on that layer from via to via; new arm '3OV' in router/e100_launch.py; default behaviour unchanged.",
+ "check": "Step 1 dry (core only, 3 boards): drawn bus copper on the designer's layer at least 0.8 on at least 2 of 3 boards with 0 overlaps; else stop: the pad vias do not fit (name the rule and count). Step 2 job (builder slot, same settings as E100's run): arm 3OV against E100's arms in runs/builder/e077/e100run.json. 3OV at most half of arm 3's opens on at least 2 of 3 boards with 0 new shorts or errors: the layer is the gap (next: a learned layer plus pad vias). 3OV within 25% of arm 3: the layer is not the gap; buses on the designer's layer do not help Router v40. Also report 3OV against arm 0 (v40 alone: 32/3/67) and vias added against the designer's.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E091 fanned lanes out in the plane on the pad's own layer; E100 forced the designer's layer but its copper could not reach it (no vias). This adds the designer's own fan-out, a via at each bus pad, so the forced layer is used.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T13:40:29",
+ "by": "lead",
+ "cycle": "20261025-133808-c1",
+ "similar": [
+  {
+   "id": "E100",
+   "score": 0.5
+  },
+  {
+   "id": "E091",
+   "score": 0.39
+  },
+  {
+   "id": "E086",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_120-channel-test-board, bobc_matrix_clock, clock_cb2: after Router v40, v40 alone / our bus core / core forced to the designer's layer end 67/78/77, 32/42/36, 3/3/0 open; the forced layer held only 13%, 39%, 63% of drawn bus copper because bus pads sit on one layer (120-channel 240 of 240 on the top; the designer puts a via at each pad)",
+ "history": [
+  {
+   "when": "2026-10-25T13:40:29",
+   "by": "lead",
+   "cycle": "20261025-133808-c1",
+   "what": "created"
+  }
+ ]
+}

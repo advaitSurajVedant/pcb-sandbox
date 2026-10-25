@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: lay connections as parallel buses with few small useless gaps, so later repairs are cheap and whole sections can be moved.",
- "plan": "Steering our buses with the network that learned designers' paths failed (E098: on the designer's layer for 35% of their length at best, the bar was 50%). Now E100 measures the cause directly: our own bus paths, but each bus forced onto the layer the designer used, then Router v40. If that finishes the boards, the next experiment picks layers like designers do; if not, the bus path itself is the next thing to copy. First step this cycle or the next.",
+ "reading": "Route the way designers do: lay connections as parallel buses with no small gaps between wires, so later repairs cost less and whole groups can be moved together.",
+ "plan": "The last test (E100) found why steering our buses onto the designer's layer never took: the bus pads all sit on one layer, and the designer reaches the other layer with a via at each pad, which our bus step never does. Where the layer was reached for most of the copper (one clock board) the board came out with no open connections. Next (E103, a 2-step measurement): add a via at each bus pad, lay the bus on the designer's layer, then run Router v40, on the same 3 boards. If the boards end with half the open connections or fewer, the layer is what our buses miss and we learn to pick it; if not, buses on the designer's layer don't help and we say so. First step this cycle: the via fan-out and a quick check that the copper really lands on that layer.",
  "question": "",
  "experiments": [
   "E059",
@@ -32,7 +32,8 @@
   "E096",
   "E097",
   "E098",
-  "E100"
+  "E100",
+  "E103"
  ],
  "result": "",
  "owner_note": "",
@@ -294,6 +295,18 @@
    "by": "lead",
    "cycle": "20261025-102201-c1",
    "what": "read: Steering our buses with the network that learned designers' paths failed (E098: on the designer's layer for 35% of their length at best, the bar was 50%). Now E100 measures the cause directly: our own bus paths, but each bus forced onto the layer the designer used, then Router v40. If that fi…"
+  },
+  {
+   "when": "2026-10-25T13:40:29",
+   "by": "lead",
+   "cycle": "20261025-133808-c1",
+   "what": "experiment E103: Bus pads fan out by via: a via at each bus pad, then the lane on the designer's layer"
+  },
+  {
+   "when": "2026-10-25T13:40:38",
+   "by": "lead",
+   "cycle": "20261025-133808-c1",
+   "what": "read: The last test (E100) found why steering our buses onto the designer's layer never took: the bus pads all sit on one layer, and the designer reaches the other layer with a via at each pad, which our bus step never does. Where the layer was reached for most of the copper (one clock board) the b…"
   }
  ]
 }
