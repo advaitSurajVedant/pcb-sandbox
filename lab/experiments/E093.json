@@ -1,0 +1,43 @@
+{
+ "id": "E093",
+ "title": "Why Router v40 leaves 604 free opens on Aleste and lays 28 vias where the designer laid 1041",
+ "directive": "D005",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Aleste needs about 1000 layer changes but gets 28. Either the design file we hand Freerouting makes vias too big or too costly to place (a bug we may fix), or Freerouting ends its passes early with time left, or a later stage of ours removes wires. Measuring the log, our via rule against the designer's vias and the stage snapshots tells which.",
+ "change": "None, measure only, from the stored v48 and v40 runs of Aleste: Freerouting's log (passes, unrouted count per pass, why it stopped, time used), the via size, clearance and via cost in the design file we give it vs the designer's via sizes, and the opens at each stage snapshot.",
+ "check": "Pre-ruled, name the part with its numbers: (a) our via rule is bigger than the designer's vias or its cost blocks vias -> next is a bug-fix experiment on that rule for Aleste; (b) Freerouting ends its passes with unrouted left and time to spare -> record passes and unrouted per pass, Aleste goes to a finisher or placement look; (c) a later stage of ours removes wires -> next fixes that stage.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T18:14:01",
+ "by": "lead",
+ "cycle": "20261024-181138-c1",
+ "similar": [
+  {
+   "id": "E081",
+   "score": 0.26
+  },
+  {
+   "id": "E086",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "free on pcbench__Aleste-520EX_aleste: 604 of its 665 opens had a free path (v48 r1); Freerouting ends at 385 s with 660 opens; 28 vias vs the designer's 1041 on a 2-layer board with 9635 crossing pairs",
+ "history": [
+  {
+   "when": "2026-10-24T18:14:01",
+   "by": "lead",
+   "cycle": "20261024-181138-c1",
+   "what": "created"
+  }
+ ]
+}

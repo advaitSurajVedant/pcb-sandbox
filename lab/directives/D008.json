@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:01",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "Plan routes at a high level the way people do: group connections into bundles and group the vias, route as much as possible without vias first, and add vias last, so fewer problems are left at the end.",
- "plan": "E091 lays the buses with no vias at all (the new pad exit stays on the pad's layer); its bar is 60 of 226 bus nets laid before anything else routes. E084 then checks whether the network's planned via spots match the designers' grouped vias better than a plain rule.",
+ "reading": "Plan routes at a high level: bundle and group vias, route as much as possible without vias, and add vias last.",
+ "plan": "Our bus router lays its buses with no vias (E091: 50 of 226 bus nets); E092 checks whether they help Router v40 finish. E093 measures why Aleste gets 28 vias where the designer used 1041, and E084 checks learned via spots. First step: E092's run this cycle.",
  "question": "",
  "experiments": [
   "E080",
@@ -77,6 +77,12 @@
    "by": "lead",
    "cycle": "20261024-175948-c1",
    "what": "read: E091 lays the buses with no vias at all (the new pad exit stays on the pad's layer); its bar is 60 of 226 bus nets laid before anything else routes. E084 then checks whether the network's planned via spots match the designers' grouped vias better than a plain rule."
+  },
+  {
+   "when": "2026-10-24T18:14:11",
+   "by": "lead",
+   "cycle": "20261024-181138-c1",
+   "what": "read: Our bus router lays its buses with no vias (E091: 50 of 226 bus nets); E092 checks whether they help Router v40 finish. E093 measures why Aleste gets 28 vias where the designer used 1041, and E084 checks learned via spots. First step: E092's run this cycle."
   }
  ]
 }

@@ -25,11 +25,11 @@
    "note": "laid 50/226 (was 8; bar 60 NOT met); fan-out losses 41 direct + 25 whole-labelled (now walls_off yields); overlaps 0 on all 3; biggest stage now not_in_ribbon 59, then fan-out tail stubs 102 failed, no_corridor 31"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The fan-out fix lifted the bus core from 8 to 50 of 226 bus nets laid with 0 overlaps (120-channel 42/120, bobc 8/83, clock_cb2 0/23) but missed the bar of 60. Fan-out still loses 66: 41 lanes whose pad stub fails (102 tail stubs failed; the straight pad-centre escape did not help 120-channel's tail pads) and 25 dropped with their ribbon. The stage that now loses the most is grouping: 59 bus nets…",
  "created": "2026-10-24T18:01:32",
  "by": "lead",
  "cycle": "20261024-175948-c1",
@@ -73,11 +73,18 @@
    "by": "lead",
    "cycle": "20261024-175948-c1",
    "what": "also carries out D008"
+  },
+  {
+   "when": "2026-10-24T18:13:54",
+   "by": "lead",
+   "cycle": "20261024-181138-c1",
+   "what": "stopped: The fan-out fix lifted the bus core from 8 to 50 of 226 bus nets laid with 0 overlaps (120-channel 42/120, bobc 8/83, clock_cb2 0/23) but missed the bar of 60. Fan-out still loses 66: 41 lanes whose pad stub fails (102 tail stubs failed; the straight pad-centre escape did not help 120-chan…"
   }
  ],
  "directives": [
   "D003",
   "D005",
   "D008"
- ]
+ ],
+ "ended": "2026-10-24T18:13:54"
 }

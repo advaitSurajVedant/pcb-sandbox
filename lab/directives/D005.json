@@ -4,8 +4,8 @@
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Progress has stalled on repeated tries of the same thing; change something major, follow the owner's advice more closely, and change how the models are trained and checked, not only their settings.",
- "plan": "We now measure which part fails before changing it. The bus measurement (E089) found the exact step that loses the buses (the pad exits, 107 of 226 bus nets); E091 fixes only that step, next builder step. The learning side writes the corridor network's model card, then E084 checks its via map against a plain rule on unseen boards.",
+ "reading": "Progress stalled from repeating the same thing; change something major and follow my advice more closely.",
+ "plan": "We measure the failing part before changing it. E092 checks whether our partial buses help the champion router (your bus advice); E093 measures why the champion leaves 604 connections open on Aleste that had room, the biggest single loss; E084 tests learned via spots. First step: E092's run this cycle.",
  "question": "",
  "experiments": [
   "E060",
@@ -26,7 +26,8 @@
   "E080",
   "E082",
   "E084",
-  "E091"
+  "E091",
+  "E093"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -150,6 +151,18 @@
    "by": "lead",
    "cycle": "20261024-175948-c1",
    "what": "read: We now measure which part fails before changing it. The bus measurement (E089) found the exact step that loses the buses (the pad exits, 107 of 226 bus nets); E091 fixes only that step, next builder step. The learning side writes the corridor network's model card, then E084 checks its via map…"
+  },
+  {
+   "when": "2026-10-24T18:14:01",
+   "by": "lead",
+   "cycle": "20261024-181138-c1",
+   "what": "experiment E093: Why Router v40 leaves 604 free opens on Aleste and lays 28 vias where the designer laid 1041"
+  },
+  {
+   "when": "2026-10-24T18:14:11",
+   "by": "lead",
+   "cycle": "20261024-181138-c1",
+   "what": "read: We measure the failing part before changing it. E092 checks whether our partial buses help the champion router (your bus advice); E093 measures why the champion leaves 604 connections open on Aleste that had room, the biggest single loss; E084 tests learned via spots. First step: E092's run t…"
   }
  ]
 }
