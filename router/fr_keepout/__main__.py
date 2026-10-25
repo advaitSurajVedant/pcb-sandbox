@@ -18,7 +18,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import rules as board_rules, snaps, bundle_step, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
+from router.fr_keepout import rules as board_rules, snaps, bundle_step, powerfirst, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -483,6 +483,13 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
             text, info["bundle_first"]["nets_moved"] = netorder.reorder(text, data["bundles"])
     if widthfirst.ENABLED:  # pcb-qehh (v39): widened nets first in the DSN network section
         text, info["widest_first"] = widthfirst.reorder(text)
+    pw_info = None
+    if powerfirst.applies(inp):  # E095: power trunks of our own first, Freerouting routes the signals around them
+        text, pw_info = powerfirst.prepare(board, text, work)
+        info["power_first"] = pw_info
+        if pw_info.get("applied"):
+            shutil.copyfile(work / "power.kicad_pcb", out)
+            snaps.snap(out, "power_trunks")
     ses1_text = ""
     if STAGED:
         from router.fr_keepout import bundles, staged
@@ -558,6 +565,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
             ses.write_text(txt)
         res = kicad_py.run("import-ses", board, ses, out)
         info["import"] = {k: v for k, v in res.items() if k != "ok"}
+        if pw_info and pw_info.get("applied"):
+            pw_info["merged"] = powerfirst.merge_back(out, work)
         info["output"] = "routed"
         snaps.snap(out, "import")
         if budget_s - (time.monotonic() - t0) >= LEGALIZE_MIN_S:
@@ -745,6 +754,9 @@ if __name__ == "__main__":
     if "--bundle-finish" in a:  # E066
         a.remove("--bundle-finish")
         bundle_step.ENABLED = True
+    if "--power-first" in a:  # E095
+        a.remove("--power-first")
+        powerfirst.ENABLED = True
     if "--retry-left" in a:  # pcb-n5fn (v40)
         a.remove("--retry-left")
         globals()["RETRY_LEFT"] = True
