@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 25 (pcb 8.2)",
  "status": "planned",
  "reading": "You ask why every board gets the same 10 minutes when big boards need more: time should grow with how complex the board is, running out of time must not be what limits us now, and the router must not stop while it could still connect more.",
- "plan": "Giving Freerouting a longer clock on big boards (E105) helped but not enough: Aleste ended at 54 open connections instead of 63 and 71, short of the 50 we set (karabas 26). Its log shows why: the next step, a reroute that connects nothing on big boards (0 on Aleste in 9 minutes), ate the time the later repair steps needed. Next (E108): on boards that get more than 10 minutes, skip that reroute and give its time to Freerouting, which was still improving when stopped. First step: the builder builds it this cycle; a 2-hour test on Aleste and karabas follows. Scoring with each board's own time still waits on your answer about the scorer's version file.",
+ "plan": "Giving Freerouting a longer clock on big boards (E105) helped but not enough: Aleste ended at 54 open connections instead of 63 and 71, short of the 50 we set (karabas 26). A reroute step that connects nothing on big boards (0 on Aleste in 9 minutes) ate the time the later repair steps needed: the last fallback stopped with 20 connections it could still make, and the copper pour ran out of time. Next (E108, built and checked on a small board): on boards that get more than 10 minutes, skip that reroute so its time goes back to those repair steps; Freerouting keeps the longer clock it already had. The 85-minute test on Aleste and karabas starts when the job slot frees, about an hour from now. If Aleste stays above 50, the test shows which step was still short of time. Scoring with each board's own time still waits on your answer about the scorer's version file.",
  "question": "",
  "experiments": [
   "E099",
@@ -69,6 +69,12 @@
    "by": "lead",
    "cycle": "20261025-162921-c1",
    "what": "read: Giving Freerouting a longer clock on big boards (E105) helped but not enough: Aleste ended at 54 open connections instead of 63 and 71, short of the 50 we set (karabas 26). Its log shows why: the next step, a reroute that connects nothing on big boards (0 on Aleste in 9 minutes), ate the time…"
+  },
+  {
+   "when": "2026-10-25T16:46:11",
+   "by": "lead",
+   "cycle": "20261025-164421-c1",
+   "what": "read: Giving Freerouting a longer clock on big boards (E105) helped but not enough: Aleste ended at 54 open connections instead of 63 and 71, short of the 50 we set (karabas 26). A reroute step that connects nothing on big boards (0 on Aleste in 9 minutes) ate the time the later repair steps needed…"
   }
  ]
 }

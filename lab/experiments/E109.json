@@ -11,8 +11,21 @@
  "why_budget": "1 code + rerun the 3 boards (fits one step, as E107 s1 did), 1 read and register or stop",
  "why_new": "E107 made vias hard walls in the search: fewer shorts (4 vs 8) but slower, so 40 opens were never tried and it freed 5. This keeps the search as in E101's nocut run (9 freed) and guards only the smoothing step, the one E107 found still cuts next to vias.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T16:47:20",
+   "cycle": "20261025-164421-c1",
+   "by": "builder",
+   "note": "add BUNDLE_SMOOTH_VIAS guard, rerun 3 boards"
+  },
+  {
+   "when": "2026-10-25T16:56:06",
+   "cycle": "20261025-164421-c1",
+   "by": "builder",
+   "note": "result: 9 freed, identical to nocut; stop"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
