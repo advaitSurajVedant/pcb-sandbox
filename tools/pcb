@@ -23,6 +23,8 @@ case "$(head -c 8192 "$0" 2> /dev/null | tr -dc '\r' | head -c 1)" in ?*) _t="${
 #   pcb advice          your directives and where they stand; pcb advice close|reopen|answer D<n> [".."]
 #   pcb budget [$|off]  today's spend at list price and its limit ($140 a day unless you change it); the cycles
 #                       wait for midnight once it is used up
+#   pcb login           log Claude Code in again when its login expired (it opens here; over SSH: ssh -t); the
+#                       cycles wait for it instead of pausing, and go on by themselves once you're logged in
 #   pcb autopsy [what]  why each connection is still open on the boards that aren't clean, in the background (pcb
 #                       8.1; the dashboard's Diagnosis tab): champion (its newest runs), recent, or runs/eval/<run>/<suite>;
 #                       pcb autopsy status|stop. It also runs by itself after every cycle on the newly scored runs.
@@ -54,7 +56,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="8.1"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="8.2"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -127,6 +129,25 @@ cap_per_day() {
 cycles() { [[ "$1" == 1 ]] && echo "1 cycle" || echo "$1 cycles"; }
 cycles_today() { local n; n="$(grep -c "^$(date +%F) " "$STATE/cycles.log" 2> /dev/null)"; echo "${n:-0}"; }
 claude_auth() { env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN "$CLAUDE" auth status 2> /dev/null; }
+claude_logged_in() { [[ "$(claude_auth | jq -r '.loggedIn // false' 2> /dev/null)" == true ]]; }
+CRED_FILE="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.credentials.json"
+LOGIN_STATE="login expired: Claude Code's login on this PC expired, so no agent step can run. Log in again from your laptop: ssh -t remotepc pcb login. The cycles go on by themselves once you're logged in."
+AUTH_RX='Failed to authenticate|OAuth (session|token)[^.]*(expired|revoked|invalid)|[Nn]ot logged in|[Pp]lease run /login|authentication_error'
+login_wait() {   # login_wait status|failed: no failed cycles and no pause while Claude's login is gone; on once it's back
+  local t0 c0
+  t0="$(date +%s)"; c0="$(stat -c %Y "$CRED_FILE" 2> /dev/null || echo 0)"
+  setstate "$LOGIN_STATE"
+  event login_expired seen "$1"
+  while [[ ! -f STOP ]]; do
+    sleep "${PCB_LOGIN_POLL:-60}"
+    claude_logged_in || continue
+    [[ "$1" == status ]] && break   # the login itself was gone: it's back
+    # the steps failed to authenticate though a login was there: wait for a new one (pcb login, or /login in claude)
+    (( $(stat -c %Y "$CRED_FILE" 2> /dev/null || echo 0) != c0 )) && break
+    (( $(stat -c %Y "$STATE/login.done" 2> /dev/null || echo 0) > t0 )) && break
+  done
+  [[ -f STOP ]] || { event login_back; setstate "logged in again: the cycles go on"; }
+}
 trusted() {
   [[ "$(jq -r --arg p "$ROOT" '.projects[$p].hasTrustDialogAccepted // false' "$HOME/.claude.json" 2> /dev/null)" == "true" ]]
 }
@@ -2248,6 +2269,7 @@ apply_decisions() {   # carry out answered requests and commit them; only while 
   busy || counter_apply   # the tool-call counter you approved (7.16), before any answer is applied
   busy || v8_apply        # 8.0: the lab's records and the agents' new briefs, once
   busy || v81_apply       # 8.1: diagnosis first (the autopsy, the briefs, your Oct 24 advice), once
+  busy || v82_apply       # 8.2: the time plan (time per board grows with the board; the router uses it), once
   apply_replies
   apply_messages
   for d in "$STATE"/decisions/*.env; do
@@ -2690,6 +2712,7 @@ cmd_start() {   # pcb start [N]
   [[ -n "${XDG_STATE_HOME:-}" ]] && envs+=("XDG_STATE_HOME=$XDG_STATE_HOME")
   [[ -n "${PCB_CYCLE_ARGS:-}" ]] && envs+=("PCB_CYCLE_ARGS=$PCB_CYCLE_ARGS")
   [[ -n "${PCB_STALL_MIN:-}" ]] && envs+=("PCB_STALL_MIN=$PCB_STALL_MIN")
+  [[ -n "${PCB_LOGIN_POLL:-}" ]] && envs+=("PCB_LOGIN_POLL=$PCB_LOGIN_POLL")
   "${TMUX_CMD[@]}" new-session -d -s "$SESSION" -c "$ROOT" "$(printf '%q ' "${envs[@]}" "$ROOT/tools/pcb" _loop ${n:+"$n"})"
   sleep 1
   loop_alive || die "Couldn't start the background session (tmux). Details: $LOG"
@@ -2738,6 +2761,7 @@ cmd_update() {   # run.sh --update: this file becomes the pcb command and the da
   [[ -n "${XDG_STATE_HOME:-}" ]] && envs+=("XDG_STATE_HOME=$XDG_STATE_HOME")
   [[ -n "${PCB_CYCLE_ARGS:-}" ]] && envs+=("PCB_CYCLE_ARGS=$PCB_CYCLE_ARGS")
   [[ -n "${PCB_STALL_MIN:-}" ]] && envs+=("PCB_STALL_MIN=$PCB_STALL_MIN")
+  [[ -n "${PCB_LOGIN_POLL:-}" ]] && envs+=("PCB_LOGIN_POLL=$PCB_LOGIN_POLL")
   "${TMUX_CMD[@]}" kill-session -t "=$SWAP_SESSION" 2> /dev/null
   "${TMUX_CMD[@]}" new-session -d -s "$SWAP_SESSION" -c "$ROOT" \
     "$(printf '%q ' "${envs[@]}" bash "$next" _swap) >> $(printf '%q' "$STATE/update.log") 2>&1"
@@ -2910,8 +2934,15 @@ cmd_heal() {   # pcb heal [on|off|status]: what the pcb-heal timer runs every 10
   [[ "$(repo_state)" == current ]] || return 0
   local st t now reason src
   st="$(cut -f2 "$STATE/loop.state" 2> /dev/null)"; t="$(stat -c %Y "$STATE/loop.state" 2> /dev/null || echo 0)"; now="$(date +%s)"
+  case "$st" in ""|stopped*|finished*|"paused by the supervisor"*) ;; *)   # 8.2: the run needs Claude's login first
+    if ! claude_logged_in; then
+      [[ "$st" == "login expired"* ]] || { setstate "$LOGIN_STATE" > /dev/null; event heal action "waiting for your login" reason "Claude Code's login expired (last state: ${st:0:80})"; }
+      return 0
+    fi ;;
+  esac
   case "$st" in
     ""|stopped*|finished*) return 0 ;;               # never started, stopped by you, or pcb start N is done
+    "login expired"*) reason="you logged in again" ;;
     "paused by the supervisor"*)                     # the supervisor wants you to look first: once you have (7.17),
       owner_answered_since "$t" || return 0           # an answer, a decision or a plan of yours after the pause, it goes on
       reason="the supervisor had paused it; your answer came in since" ;;
@@ -3088,7 +3119,7 @@ run_driver() {   # run_driver <cycle.py args...>: the cycle driver under the wat
   return 124
 }
 cmd_loop() {   # runs inside the tmux session that pcb start creates
-  local n="${1:-}" done_n=0 rc crashes=0 stalls=0 tail_txt src
+  local n="${1:-}" done_n=0 rc crashes=0 stalls=0 tail_txt src logpos=0
   cd "$ROOT" || exit 1
   mkdir -p runs/logs
   exec > >(tee -a "$LOG") 2>&1
@@ -3109,6 +3140,7 @@ cmd_loop() {   # runs inside the tmux session that pcb start creates
     fi
     while busy && [[ ! -f STOP ]]; do setstate "another run is active (the systemd timer?); checking again in 5 min"; nap 300; done
     [[ -f STOP ]] && continue
+    if ! claude_logged_in; then login_wait status; continue; fi   # 8.2: an expired login waits for you, never pauses
     wait_lock                       # a chat or inbox session that is open finishes first
     approach_apply                  # the plans you approved, each once (pcb approach)
     apply_decisions
@@ -3118,6 +3150,7 @@ cmd_loop() {   # runs inside the tmux session that pcb start creates
     printf '%s start\n' "$(date '+%F %T')" >> "$STATE/cycles.log"
     setstate "running cycle $( [[ -n "$n" ]] && echo "$((done_n + 1)) of $n" || echo "$(cycles_today) of today's $(cap_per_day)")"
     # shellcheck disable=SC2086  # PCB_CYCLE_ARGS: extra driver options (tests use --pause 0)
+    logpos="$(stat -c %s "$LOG" 2> /dev/null || echo 0)"
     run_driver --cycles 1 --plan "$(cycle_plan)" ${PCB_CYCLE_ARGS:-}
     rc=$?
     drop_lock
@@ -3140,6 +3173,8 @@ cmd_loop() {   # runs inside the tmux session that pcb start creates
         if tail -n 5 "$LOG" | grep -q 'another cycle driver is running'; then
           setstate "another run is active (the systemd timer?); trying again in 10 min"; nap 600; continue
         fi
+        if ! claude_logged_in; then crashes=0; login_wait status; continue; fi
+        if tail -c +"$((logpos + 1))" "$LOG" 2> /dev/null | grep -qE "$AUTH_RX"; then crashes=0; login_wait failed; continue; fi
         crashes=$((crashes + 1))
         tail_txt="$(tail -n 40 "$LOG")"
         event loop_error rc "$rc" detail "$(tail -n 4 "$LOG" | tr '\n' ' ')"
@@ -3590,7 +3625,8 @@ PLANS=("2026-10-14|clean_plan.md|clean-boards|the clean-boards plan|docs/PCB_CLE
        "2026-10-21|structure_plan.md|structure-first|the structure-first plan|docs/PCB_STRUCTURE_FIRST_PLAN.md"
        "2026-10-23|core_plan.md|bundle-core|the bundle-core plan|docs/PCB_BUNDLE_CORE_PLAN.md"
        "2026-10-23-v8|v8_plan.md|v8|the v8 plan|docs/PCB_V8.md"
-       "2026-10-24-v81|v81_plan.md|v81|the diagnosis plan|docs/PCB_V81.md")
+       "2026-10-24-v81|v81_plan.md|v81|the diagnosis plan|docs/PCB_V81.md"
+       "2026-10-25-v82|v82_plan.md|v82|the time plan|docs/PCB_TIME.md")
 plan_field() { local -a f; IFS='|' read -r -a f <<< "$1"; printf '%s' "${f[$2]}"; }
 plan_done() { [[ -f "$STATE/approach-$1.done" ]]; }
 approach_done() { local p; for p in "${PLANS[@]}"; do plan_done "$(plan_field "$p" 0)" || return 1; done; return 0; }
@@ -4006,7 +4042,8 @@ if what == "champion":
     champ = None
     try:
         cj = json.loads((root / "scoreboard/champions.json").read_text(encoding="utf-8"))
-        for _s, c in sorted((cj.get("suites") or {}).items(), key=lambda kv: not str(kv[0]).startswith("dev")):
+        for _s, c in sorted((cj.get("suites") or {}).items(), reverse=True,
+                            key=lambda kv: (str(kv[0]).startswith("dev"), str(kv[1].get("since") or "") if isinstance(kv[1], dict) else "", str(kv[0]))):
             m = re.match(r"([a-z0-9-]+?)[@-]v(\d+)", str((c or {}).get("champion") or "")) if isinstance(c, dict) else None
             if m:
                 champ = m.groups()
@@ -4095,6 +4132,104 @@ cmd_autopsy() {   # pcb autopsy [champion | recent | runs/eval/<run>/<suite> | s
     -h|--help|help) say "pcb autopsy [champion | recent | runs/eval/<run>/<suite> | status | stop]: why each connection is still open, in the background." ;;
     *) autopsy_start "${1:-champion}" ;;
   esac
+}
+# ------------------------------------------------------------------ 8.2: the time plan, and Claude's login
+# What changed and why: docs/PCB_TIME.md. Each board gets time in proportion to its size (3 s per required connection,
+# 10 minutes to 2 hours) in a new scoring release, e13, which the Referee makes; inside the router every time limit is a
+# share of that budget and loops stop on no progress, not on the clock (the builder's task). Once, between two cycles,
+# after 8.1: the plan, the briefs and lab.py (time is a lever, no longer frozen), your message as a directive, the
+# experiment and its task, and the Referee's e13 task.
+V82_DONE="$STATE/v82.done"
+lab_seed() {   # lab_seed <seeds block> <label> <source>: directives, experiments with their tasks, tasks; each once
+  local block="$1" label="$2" source="$3" k id e eid t
+  local -A dkey=()
+  while IFS= read -r k; do
+    [[ -n "$k" ]] || continue
+    id="$(lab directive add --text "$(jq -r .text <<< "$k")" --when "$(jq -r '.when // ""' <<< "$k")" \
+          --source "$source" --note "$(jq -r '.note // ""' <<< "$k")" 2> /dev/null)"
+    [[ "$id" =~ ^D[0-9]+$ ]] && dkey["$(jq -r .key <<< "$k")"]="$id"
+  done < <(embedded "$block" | jq -c '.directives[]' 2> /dev/null)
+  while IFS= read -r e; do
+    [[ -n "$e" ]] || continue
+    eid="$(python3 - "$(jq -r .title <<< "$e")" <<'PY'
+import json, pathlib, sys
+for p in sorted(pathlib.Path("lab/experiments").glob("E*.json")):
+    try:
+        if json.loads(p.read_text(encoding="utf-8")).get("title") == sys.argv[1]:
+            print(p.stem)
+            break
+    except ValueError:
+        pass
+PY
+)"
+    [[ -n "$eid" ]] && continue
+    eid="$(lab exp new --title "$(jq -r .title <<< "$e")" --lever "$(jq -r .lever <<< "$e")" --line "$(jq -r .line <<< "$e")" \
+           --hypothesis "$(jq -r .hypothesis <<< "$e")" --change "$(jq -r .change <<< "$e")" --check "$(jq -r .check <<< "$e")" \
+           --budget "$(jq -r .budget <<< "$e")" --directive "${dkey[$(jq -r .directive <<< "$e")]:-}" \
+           --target "$(jq -r '.target // ""' <<< "$e")" --why-new "$source: the owner's plan" 2> /dev/null | head -n 1)"
+    [[ "$eid" =~ ^E[0-9]+$ ]] || { warn "  couldn't start the experiment \"$(jq -r .title <<< "$e")\""; continue; }
+    if [[ -d .beads && "$(jq -r '.new_task // empty' <<< "$e")" != "" ]]; then
+      t="$(jq -r .new_task.desc <<< "$e" | sed "s/\[E<n>\]/[$eid]/g" | seed_one "$(jq -r .new_task.role <<< "$e")" "$(jq -r .new_task.prio <<< "$e")" \
+             "[$eid] $(jq -r .new_task.title <<< "$e")" "$label")"
+      [[ -n "$t" ]] && python3 - "lab/experiments/$eid.json" "$t" <<'PY'
+import json, sys
+p, t = sys.argv[1], sys.argv[2]
+e = json.load(open(p, encoding="utf-8"))
+e.setdefault("tasks", []).append(t)
+open(p, "w", encoding="utf-8").write(json.dumps(e, indent=1, ensure_ascii=False) + "\n")
+PY
+    fi
+  done < <(embedded "$block" | jq -c '.experiments[]' 2> /dev/null)
+  if [[ -d .beads && ! -f "$STATE/$label-tasks.done" ]]; then
+    while IFS= read -r t; do
+      [[ -n "$t" ]] && jq -r .desc <<< "$t" | seed_one "$(jq -r .role <<< "$t")" "$(jq -r .prio <<< "$t")" "$(jq -r .title <<< "$t")" "$label" > /dev/null
+    done < <(embedded "$block" | jq -c '.tasks[]' 2> /dev/null)
+    touch "$STATE/$label-tasks.done"
+    commit_beads "pcb $RUNSH_REV: the owner's plan's tasks"
+  fi
+}
+v82_apply() {   # the caller holds the pcb lock, or no cycle runs
+  [[ -f "$V82_DONE" ]] && return 0
+  [[ -f "$V81_DONE" ]] && lab_on || return 0
+  busy && return 0
+  approach_apply   # the time plan's sections of program.md come first
+  plan_done 2026-10-25-v82 || return 0
+  local f
+  cd "$ROOT" || return 0
+  v8_put lab81.py tools/lab.py 755 && v8_put autopsy.py tools/autopsy.py 755 && v8_put lead81.md .claude/agents/lead.md \
+    && v8_put builder81.md .claude/agents/builder.md && v8_put referee81.md .claude/agents/referee.md \
+    || { warn "  couldn't write 8.2's files; pcb tries again before the next cycle"; return 0; }
+  lab_seed v82_seeds.json v82 "to Claude, Oct 25 (pcb 8.2)"
+  for f in tools/lab.py tools/autopsy.py lab .claude/agents; do
+    [[ -e "$f" ]] && g add -A -- "$f"
+  done
+  g diff --cached --quiet || g commit -q -m "human: pcb 8.2: the time plan: time per board grows with the board (the Referee's e13), the router uses its time (an experiment), time no longer frozen; your message of Oct 25 as a directive"
+  touch "$V82_DONE"
+  event v82 applied plan "the time plan"
+  say "  pcb 8.2 is in: the time plan (docs/PCB_TIME.md): each board's time grows with the board; the Referee makes release e13, the builder the router that uses it"
+}
+cmd_login() {   # pcb login: log Claude Code in again (it opens in this terminal); then the cycles go on
+  [[ -f "$ROOT/CLAUDE.md" ]] || die "No sandbox at $ROOT."
+  local st
+  st="$(cut -f2 "$STATE/loop.state" 2> /dev/null)"
+  if claude_logged_in && [[ "$st" != "login expired"* ]] && loop_alive; then
+    say "Claude Code is logged in and the cycles are running: nothing to do."; return 0
+  fi
+  if ! claude_logged_in || [[ "$st" == "login expired"* ]]; then
+    { : < /dev/tty; } 2> /dev/null || die "pcb login needs a terminal. From your laptop: ssh -t remotepc pcb login"
+    bold "Log Claude Code in again (it opens in this terminal)"
+    say "  - Type /login and pick your Claude account (Max). Over SSH it prints a link: open it on your laptop, then paste the code back."
+    say "  - Then type /exit to come back here."
+    ask "Press Enter to open Claude Code" > /dev/null
+    (cd "$ROOT" && on_tty "$CLAUDE")
+    claude_logged_in || die "Still not logged in. Run pcb login again."
+    touch "$STATE/login.done"
+    event login_back how "pcb login"
+    good "Claude Code is logged in"
+  fi
+  if loop_alive; then say "The cycles go on by themselves within a minute."
+  elif [[ -f "$ROOT/STOP" ]]; then say "A stop you asked for is pending (pcb stop cancel takes it back), so the cycles stay off; pcb start starts them."
+  else say "Starting the cycles."; cmd_start; fi
 }
 # ------------------------------------------------------------------ the day's spend (8.0)
 BUDGET_FILE="$STATE/budget"   # your daily limit in dollars at list price, or "off"; 140 until you change it
@@ -4227,6 +4362,7 @@ main() {
     tell) cmd_tell "$@" ;;
     advice) cmd_advice "$@" ;;
     budget) cmd_budget "$@" ;;
+    login) cmd_login "$@" ;;
     autopsy) cmd_autopsy "$@" ;;
     approach) cmd_approach "$@" ;;
     log) less +G "$LOG" ;;
@@ -10068,7 +10204,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "8.1"
+REV = "8.2"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -11464,10 +11600,16 @@ def live():
                 sub = f"{short(last_rec.get('step'), 40)} finished; the next step starts in a moment"
     elif loop_on:
         low = text.lower()
-        if low.startswith("waiting for you"):   # pcb pauses the cycles while the lead waits for your answer (7.14)
+        if low.startswith("login expired"):   # 8.2: Claude's login on the PC expired; the loop waits for it
+            mode, headline = "needs", "Claude's login expired"
+            sub = "log in again from your laptop: ssh -t remotepc pcb login. The cycles go on by themselves once you're logged in"
+        elif low.startswith("waiting for you"):   # pcb pauses the cycles while the lead waits for your answer (7.14)
             mode, headline = "needs", "Waiting for your answer"
             why = text.split(":", 1)[1].strip() if ":" in text else ""
             sub = (why + "; " if why else "") + "the cycles go on as soon as you answer (Needs you, or Talk to the lead)"
+        elif low.startswith("waiting: today's budget"):
+            mode, headline = "waiting", "Waiting: today's budget is used"
+            sub = text
         elif low.startswith("waiting"):
             mode, headline = "waiting", "Done for today: the daily number of cycles is reached"
             sub = text
@@ -11477,7 +11619,10 @@ def live():
             mode, headline, sub = "between", "The loop is on, between cycles", text
     else:
         low = text.lower()
-        if low.startswith("paused"):
+        if low.startswith("login expired"):
+            mode, headline = "needs", "Claude's login expired"
+            sub = "log in again from your laptop: ssh -t remotepc pcb login (it starts the cycles too)"
+        elif low.startswith("paused"):
             mode, headline, sub = "paused", "Paused", text
         else:
             mode, headline = "off", "The cycles are off"
@@ -18016,6 +18161,16 @@ def control_state(lv, stop):
     return st
 
 
+def claude_logged_in():
+    """True or False from claude auth status (8.2); None when it can't tell."""
+    try:
+        p = subprocess.run([CLAUDE_BIN, "auth", "status"], capture_output=True, text=True, timeout=30, env=claude_env(),
+                           stdin=subprocess.DEVNULL)
+        return bool(json.loads(p.stdout or "{}").get("loggedIn"))
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+
+
 def control(body):
     act = str(body.get("action", ""))
     lockpid = read(ROOT / "runs/state/cycle.lock").strip()
@@ -18036,6 +18191,9 @@ def control(body):
         if rc == 0 and st.strip() and not any(j["running"] for j in job_rows()):
             raise ValueError("The repository has uncommitted changes (an interrupted step?). Start it on the PC with "
                              "pcb start: it asks what to do with them.")
+        if claude_logged_in() is False:
+            raise ValueError("Claude Code's login on the PC expired, and logging in needs a terminal. From your laptop: "
+                             "ssh -t remotepc pcb login (it logs you in and starts the cycles).")
         args, what = ["start"], "start the cycles (pcb start)"
     else:
         raise ValueError("action must be pause, keep_going or resume")
@@ -18468,7 +18626,8 @@ def _router_champion():
         cj = json.loads(read(ROOT / "scoreboard/champions.json") or "{}")
     except ValueError:
         return ""
-    suites = sorted(((cj.get("suites") or {}) if isinstance(cj, dict) else {}).items(), key=lambda kv: not str(kv[0]).startswith("dev"))
+    suites = sorted(((cj.get("suites") or {}) if isinstance(cj, dict) else {}).items(), reverse=True,   # the newest routing suite's
+                    key=lambda kv: (str(kv[0]).startswith("dev"), str(kv[1].get("since") or "") if isinstance(kv[1], dict) else "", str(kv[0])))
     for _suite, c in suites:
         m = re.match(r"([a-z0-9-]+?)[@-]v(\d+)", str((c or {}).get("champion") or "")) if isinstance(c, dict) else None
         if m:
@@ -24707,7 +24866,7 @@ function renderDiag() {
     tot.append(r); void sc;
   }
   const bl = $("dgboards"); bl.textContent = "";
-  const unclean = S.boards.filter((b) => !b.clean || b.opens), clean = S.boards.filter((b) => b.clean && !b.opens);
+  const unclean = S.boards.filter((b) => !b.clean), clean = S.boards.filter((b) => b.clean);   // the scorer's word, not the autopsy's
   const maxO = Math.max(1, ...unclean.map((b) => b.opens));
   const head = el("div", "dgrow dghead"); head.append(el("span", null, "Board"), el("span", null, "Open, by cause"), el("span", "r", "open"), el("span", "r hide-s", "vias: ours / designer"), el("span", "r hide-s", "time"));
   bl.append(head);
@@ -27421,9 +27580,10 @@ def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=
             boards.append({"board": b, "clean": clean, "error": f"{type(e).__name__}: {str(e)[:200]}"})
         print(f"  {b}: " + (f"{boards[-1].get('opens')} open " + json.dumps(boards[-1].get('classes')) if "opens" in boards[-1]
                              else boards[-1].get("error", "clean")), flush=True)
-    tot = {c: sum((x.get("classes") or {}).get(c, 0) for x in boards) for c in CLASSES}
+    bad = [x for x in boards if not x.get("clean")]   # a board the scorer calls clean counts for nothing (its "opens"
+    tot = {c: sum((x.get("classes") or {}).get(c, 0) for x in bad) for c in CLASSES}   # are ones the designer left open)
     summary = {"run": run, "suite": suite, "made": time.strftime("%Y-%m-%dT%H:%M:%S"), "boards": boards, "totals": tot,
-               "opens": sum(x.get("opens") or 0 for x in boards), "unclean": sum(1 for x in boards if not x.get("clean"))}
+               "opens": sum(x.get("opens") or 0 for x in bad), "unclean": len(bad)}
     (dest / "summary.json").write_text(json.dumps(summary, indent=1))
     write_index(out_root)
     return summary
@@ -27565,13 +27725,14 @@ LEVERS = {
     "finish": "finishing and repair after routing",
     "group": "which wires travel together, and in what order",
     "place": "placement",
-    "fr-wrapper": "the Freerouting step and its settings (frozen: bug fixes only)",
+    "fr-wrapper": "the Freerouting step and its settings (frozen but for its time: bug fixes only)",
+    "time": "the time a board gets and how the router spends it (the time plan, 8.2): scale with the board, stop on no progress",
     "scorer": "scoring (frozen unless the owner asks)",
     "data": "data and test boards",
     "infra": "tools, speed and plumbing",
     "diagnose": "finding out what fails and why (traces, autopsies, model cards): doesn't count against the 3",
 }
-NEEDS_TARGET = ("core", "learn", "finish", "group", "place", "fr-wrapper")   # 8.1: they say which failure they attack
+NEEDS_TARGET = ("core", "learn", "finish", "group", "place", "fr-wrapper", "time")   # 8.1: they say which failure they attack
 STAGE_KINDS = {
     "input": "read the board and its rules", "plan": "decide what goes where (groups, order, corridors)",
     "route": "our own routing search", "external": "an outside tool (Freerouting)", "learn": "a learned model decides",
@@ -27894,9 +28055,10 @@ def cmd_exp(a):
         if a.lever not in LEVERS:
             die("--lever is one of: " + ", ".join(f"{k} ({v})" for k, v in LEVERS.items()))
         if a.lever == "fr-wrapper" and not (a.bugfix or "").strip():
-            die("the Freerouting step is frozen (program.md, How we work): its settings (time limits, retries, passes, "
-                "windows, trims) get bug fixes only. Give --bugfix \"<what is broken, with the evidence>\" if it is one; "
-                "otherwise put the effort into the bundle core or the learning bet.")
+            die("the Freerouting step is frozen (program.md, How we work): its settings (retries, passes, windows, "
+                "trims) get bug fixes only. Give --bugfix \"<what is broken, with the evidence>\" if it is one. Its time "
+                "is not frozen (the time plan, 8.2): an experiment on how much time a board gets or how the router spends "
+                "it is --lever time. Otherwise put the effort into the bundle core or the learning bet.")
         if a.budget > 6 and not (a.why_budget or "").strip():
             die("more than 6 builder steps needs --why-budget \"...\" (split it into experiments with their own checks "
                 "if you can)")
@@ -27905,7 +28067,7 @@ def cmd_exp(a):
                 "\"via: 52 opens on 120-channel, 50 on PSLab\" or \"free: 363 on Aleste (time cap)\". Every experiment "
                 "names the failure it means to shrink; its verdict reports how that failure changed.")
         running = [e for e in load_all("experiments") if e.get("status") in E_OPEN and e.get("lever") != "diagnose"]
-        if a.lever != "diagnose" and len(running) >= MAX_RUNNING:
+        if a.lever != "diagnose" and len(running) >= MAX_RUNNING and ROLE:   # the owner's own (pcb's plans) start now
             die(f"{len(running)} experiments are open already ({', '.join(e['id'] for e in running)}); at most "
                 f"{MAX_RUNNING} at once: finish or stop one first (lab.py exp stop)")
         hits = similar(f"{a.title} {a.hypothesis} {a.change}", a.lever)
@@ -28378,8 +28540,9 @@ def diagnosis_lines():
     champ = ""
     try:
         cj = json.loads((ROOT / "scoreboard/champions.json").read_text())
-        suites = sorted((cj.get("suites") or {}).items(), key=lambda kv: not str(kv[0]).startswith("dev"))
-        for _s, c in suites:   # the routing suite's champion (dev-v2), else the first one named
+        suites = sorted((cj.get("suites") or {}).items(), reverse=True,
+                        key=lambda kv: (str(kv[0]).startswith("dev"), str(kv[1].get("since") or "") if isinstance(kv[1], dict) else "", str(kv[0])))
+        for _s, c in suites:   # the routing suite's champion: the newest dev suite's (dev-v2-rs2 over dev-v2-rs), else any
             m = re.match(r"([a-z0-9-]+?)[@-]v(\d+)", str(c.get("champion") or "")) if isinstance(c, dict) else None
             if m:
                 champ = f"{m.group(1)}@v{m.group(2)}"
@@ -28657,8 +28820,10 @@ PLAN: about 15 tool calls; read what these steps name, not more.
      it) and a budget of 2 to 6 builder steps. One ends with the Referee's verdict, or with `lab.py exp stop E<n>
      --lesson "..."`; over budget, extend it once with a reason (`lab.py exp budget`) or stop it. A lesson names the
      part that failed and the numbers ("the finisher closed 3 of 212 via opens: no room for vias next to the BGA"),
-     never just "no gain". The Freerouting step is frozen: no experiment on its settings (time limits, retries,
-     passes, windows, trims) unless it fixes a bug.
+     never just "no gain". The Freerouting step is frozen: no experiment on its settings (retries, passes,
+     windows, trims) unless it fixes a bug. Time is not frozen (the time plan, 8.2): each board's budget grows with
+     the board, and a router stops on no progress, not on the clock; an open connection with a free path on a board
+     that stopped before its budget is the router quitting early (`--lever time`).
 4. Tasks (beads), so nobody waits: for each open experiment its next builder task, `bd create "[E<n>] <imperative
    title>" -l role:builder -p <0-2> -d "<goal; inputs; done when; budget>"` (or update the open one). The main bet gets
    at least every other builder step. For each version waiting for the Referee, a referee task "[E<n>] score <version>"
@@ -28692,8 +28857,10 @@ Follow the lookup order in CLAUDE.md before exploring.
 Work:
 - Make the experiment's change, not another one. If it can't work as written, say why in the handoff; don't swap in a
   different idea (the lead plans, and the repeat check only sees ideas that go through it).
-- The Freerouting step is frozen: don't touch its settings (time limits, retries, passes, windows, trims) unless the
-  experiment is a bug fix.
+- The Freerouting step is frozen: don't touch its settings (retries, passes, windows, trims) unless the experiment is
+  a bug fix. Its time is not (the time plan, 8.2): every time limit inside a router is a share of the board's budget
+  (route(board, budget_s, seed) gets it), never a fixed number of seconds, and a loop stops when it stops making
+  progress (no fewer open connections over its last two rounds), not on the clock.
 - Know what fails before and after your change: `uv run python tools/autopsy.py board <routed.kicad_pcb> --input
   <input.kicad_pcb>` gives each open connection its cause (free, via, wires, walled) and the nets in its way. Your fast
   loop reports the target cause's count on the target boards, before and after, not just clean or not.
@@ -28926,4 +29093,152 @@ overfit 10 boards, the finishers failed because the opens they targeted were the
  ]
 }
 #==> END v81_seeds.json
+#==> BEGIN v82_plan.md
+@@@ program: Goal contract
+## Goal contract
+The end goal (you set it on 2026-10-08): end to end, a schematic in, a placed and routed board out
+(docs/PCB_END_TO_END.md). Its headline changed on 2026-10-14 (the clean-boards plan): it counts clean boards; its
+required connections on 2026-10-15 (the group-routing plan): they are the designer's; and its time per board on
+2026-10-25 (the time plan): it grows with the board.
+- Input, as in Quilter: the schematic with footprints assigned, and a starter board (.kicad_pcb) with the board
+outline, stackup, design rules and netlist. Parts you fix stay where you put them (connectors, mounting holes,
+anything sensitive or locked); every part outside the outline is the system's to place.
+- Clean: every required connection made (T2 = 1), no short (T1 = 0), the board intact (T0), P0 passed on placement
+suites, and no error against the board's rule set (below) beyond the designer's own. An error counts unless the
+designer's board (its placement, the suite's reference board, checked once by the scorer with the same rule set and
+severities) has an error of the same type on the same items. Errors that come with the parts or the designer's
+layout (overlapping or broken courtyards, a solder-mask sliver inside a footprint) are not the system's to fix; any
+error on a track or via the system drew always counts, and so does an overlap that involves a part the system placed.
+- Required connections: exactly the designer's. A connection is required when the designer's routed board (the dev
+pool's original, runs/fixtures/<board>/raw.kicad_pcb) makes it with copper: tracks, vias or a filled zone, by KiCad's
+own connectivity. One the designer left open is not required and counts neither for nor against a version; one the
+designer made through a zone counts as made on a routed board when that zone, filled, makes it there too. T2 is the
+share of the required connections a board makes legally.
+- Rule sets: every board gets one set of design rules, written once by the Referee and frozen with its suite, the way
+a designer sets them for a fab: the standard limits of a common fab process for its layer count (for example
+0.15 mm minimum track and gap, 0.3 mm minimum drill with a 0.6 mm via pad, 0.13 mm annular ring, 0.3 mm copper to
+the board edge), tightened where the board's own rules are stricter, and loosened to the fab's advanced limits only
+where its parts need it (fine-pitch pins, as the designer's board shows); net classes from the designer's board
+(power and ground keep their wider widths). Each net is routed at its class width, narrowed only for a short neck
+between fine-pitch pins and never below the minimum: no width changes along a wire otherwise. Pad and via joints
+get teardrops. The router routes to the rule set and the scorer checks against it (KiCad DRC with the board's rule
+set); it replaces e8's per-net designer-width rule. Until the router adds teardrops on every board, joints without
+one are reported next to the clean count instead of counted as errors.
+- Time per board (the time plan, 2026-10-25): routing gets 3 seconds per required connection, at least 10 minutes and
+at most 2 hours (a board with 200 connections: 10 minutes; karabas, 613: about 31 minutes; Aleste, 1652: about 83
+minutes); placing and routing gets twice that. Each board's budget is computed once from its required connections
+and frozen with its suite. It is a ceiling, not a target: a router stops as soon as the board is done, and before
+that only when it stops making progress.
+- Headline: the number of clean boards, per suite and per size band (small: up to 120 pads; medium: 121 to 250;
+large: over 250), on the router suite (dev-v2) and the placement suite (place-v2), each board with its time budget
+above. Mean T2, the error count and the layout numbers (Plateau and pivot rules) are reported next to it, never
+instead of it.
+- Tiers, compared lexicographically as before: P0 placement, then T0..T5 of docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md
+§1.1 on the routed board. Only DRC-legal copper counts as a completed connection. Changes to this section need you.
+@@@ program: How we work
+## How we work (8.2)
+Changed with pcb 8.1 (the diagnosis plan, 2026-10-24; docs/PCB_V81.md) and pcb 8.2 (the time plan, 2026-10-25;
+docs/PCB_TIME.md). The 8.0 rules stand; the new ones are the first five.
+- Diagnosis first: every scored run gets an autopsy (tools/autopsy.py: plain code, a few seconds a board). Each open
+  connection gets one cause: free (a path existed on one layer: the router stopped before it), via (only through a
+  layer change, and a via fits), wires (other nets' wires and vias block every way), walled (pads, keep-outs or the
+  edge wall it in at its width). With them: our vias against the designer's, how many connections cross and how many
+  crossings a split onto two layers leaves, the runtime against the cap. The lead's brief shows it (WHERE IT FAILS);
+  the owner's dashboard draws it (Diagnosis).
+- Every experiment names its target: the cause and the boards it attacks, with the numbers now. Its verdict reports
+  that cause before and after (lab.py exp verdict --diagnosis), and its lesson names the part that failed, with the
+  numbers. When nobody can say which part fails, the first experiment is a diagnose experiment: it measures, it
+  doesn't fix (budget 1 or 2; it doesn't count against the 3 open).
+- Time: a board gets time in proportion to its size (Goal contract), and a router uses it: every time limit inside it is
+  a share of the board's budget, never a fixed number of seconds, and a loop stops when it stops making progress (no
+  fewer open connections over its last two rounds), not on the clock. An open connection with a free path on a board
+  that stopped before its budget is the router quitting early; one on a board that used all of it is time: both are
+  targets (--lever time). Not enough time is not the limit we work on now.
+- Step snapshots: from 8.1 on, a router keeps the board after each of its stages when it runs with PCB_STAGES=1, so the
+  autopsy shows which stage loses which connections.
+- Learning: a model learns from labels that measure the board (the autopsy's causes; the partial score, "live
+  connections": the connections done plus the open ones that still have room, over all; the designers' boards), not
+  only whether a run came out clean. Its check compares it with a plain baseline on boards it didn't train on, and it
+  gets a model card (lab.py exp card): what it predicts, from what, the data, the baseline, train and held-out numbers,
+  and why it falls short.
+- Directives: every message from the owner (pcb tell, the dashboard) is a directive in lab/directives/. The lead answers
+  each new one at its next PLAN with its reading and its plan, whose first step runs that cycle or the next. No role
+  parks, defers or narrows a directive or queues it behind other work. The lead may ask one question when one is
+  unclear, and marks it done with the evidence; only the owner closes it.
+- Experiments: all work is an experiment in tools/lab.py: one idea, the change, the check, a budget of 2 to 6 builder
+  steps. An idea close to a past one is refused unless it says what is different. An experiment ends with the Referee's
+  verdict or a stop, and a one-line lesson. No plateau windows, park clauses or method lines.
+- Versions: every version is registered with its map (its stages, loops, settings and parent); the dashboard draws it
+  and what changed.
+- A gain, against its parent and the line's champion on the same suite and release: at least 2 more boards clean in
+  every run (or 1 more large board), no board lost that was clean in every run, no T0 or T1 failure added. At equal clean
+  boards, a better structure score (two of its numbers better, none worse) is a step forward. The Referee screens with
+  one run and confirms a gain with 2 more. The autopsy is a diagnosis, never a score: it doesn't decide a gain.
+- Promotion and the hidden test: as approved on 2026-10-16 (provisional champions; at most 4 hidden-test runs a month).
+  No autopsy, snapshot or model ever reads the hidden test's boards.
+- The scorer is frozen: no evaluator release, suite change or re-measuring unless the owner asks or a scorer bug makes a
+  board count wrongly.
+- Spend: pcb paces the day (pcb budget: $140 a day at list price unless the owner changes it); when it is used up, the
+  cycles wait for midnight. Steps stay lean: the lead reads the brief, the handoffs and what they point to.
+- Never idle: with nothing open, the lead starts the next bet of Direction. "WAITING FOR OWNER:" only when every open
+  experiment is blocked on the owner.
+- None of this needs the owner's approval beyond "Needs your approval".
+@@@ program: Approved by you (2026-10-25, 8.2)
+## Approved by you (2026-10-25, 8.2)
+The time plan; these need no request:
+- One evaluator release (e13): e12 plus each board's time budget (Goal contract, Time per board), computed once from its
+  required connections and frozen with each suite, the hidden test's script the same way; nothing else in it. Three
+  scoring runs of the champion under it to set its new numbers, and one of each newer version.
+- Time limits inside the routers (Freerouting's job time, the seconds of every stage and loop) are no longer frozen:
+  they follow the board's budget, and loops stop on no progress. Freerouting's other settings stay frozen.
+- If boards still end at their ceiling with free paths left, the Referee may raise the rule once more, to 6 seconds
+  per connection and at most 4 hours, in one more release, without asking.
+@@@ doc: docs/PCB_TIME.md
+# pcb 8.2: time per board (the time plan, approved 2026-10-25)
+
+## What was wrong
+- Every board got the same time, about 10 minutes for routing, from a tiny one with 14 connections to Aleste with 1652.
+- The large boards all ran into it: Router v40's large boards stopped at 548 to 578 seconds (its 600-second cap), and
+  in its runs 416 of the 694 open connections (60%) still had a free path: room existed, the router just stopped. On
+  Aleste alone: 366.
+- Inside the router, stages had fixed seconds too (a reroute pass at most 120 s, 40 s per connection in the fallback, a
+  2-minute rip-up try), so even more time wouldn't have reached the stages that need it.
+- The Freerouting step's settings, its time limits included, were frozen with 8.0, so no experiment could fix this.
+
+## What changed
+1. Each board gets 3 seconds per required connection, at least 10 minutes and at most 2 hours (Aleste: about 83
+   minutes); placing and routing twice that. It is a ceiling: a board that's done stops at once. A new scoring release
+   (e13) puts it in; the champion is scored again under it.
+2. Inside a router every time limit is a share of the board's budget, and a loop stops when it stops making progress,
+   not on the clock. The time settings are unfrozen; Freerouting's other settings stay frozen.
+3. The autopsy tells the two kinds of "free path" apart: on a board that used its whole budget it is time; on one that
+   stopped early it is the router quitting while it could do more.
+4. pcb no longer pauses when Claude's login on the PC expires: it waits, says so on the dashboard, and goes on by
+   itself once you log in again (pcb login).
+#==> END v82_plan.md
+#==> BEGIN v82_seeds.json
+{
+ "directives": [
+  {"key": "time", "when": "2026-10-25T11:52:00",
+   "text": "Why is there a time cap of just 10 minutes? Is that reasonable for the more complicated boards? It should be proportional to board complexity. Not enough time should not be an issue right now. Fix the program just stopping when it can do more.",
+   "note": "pcb 8.2's time plan (program.md, Goal contract and How we work (8.2); docs/PCB_TIME.md): each board gets 3 s per required connection, at least 10 minutes and at most 2 hours (Aleste about 83 minutes), in a new scoring release (e13); inside the router every time limit is a share of that budget and loops stop on no progress, not on the clock. In Router v40's runs 416 of 694 open connections still had a free path when the large boards hit the 600 s cap."}
+ ],
+ "experiments": [
+  {"key": "stagetime", "directive": "time", "lever": "time", "line": "fr-keepout", "budget": 3,
+   "title": "The router uses its time: every stage's time from the board's budget, loops stop on no progress",
+   "hypothesis": "Router v40 stops with free paths left because its stages have fixed seconds (Freerouting's job time, reroute 120 s, 40 s a connection in the fallback, 2-minute rip-up tries) and its loops end on the clock; with time as shares of the board's budget and loops that run while they make progress, the large boards close most of their free-path connections.",
+   "change": "The next Router version (fr-keepout-v49 if free) = v47 (v40 with step snapshots) where every time limit is a share of route()'s budget_s instead of a fixed number of seconds, and every loop (reroute, fallback, rip-up, retry) runs until it stops making progress (no fewer open connections over its last two rounds) or the budget ends. No other setting changes.",
+   "check": "On the boards v40 never gets clean, with each board's e13 budget: the free-path connections fall by at least half on the large boards (v40: 416 of 694, Aleste 366), no board clean under v40 is lost, no T0 or T1 failure; then the Referee's screen of it under e13 against v40's e13 runs.",
+   "target": "free on the large boards that hit the 600 s cap: 416 of v40's 694 open connections (Aleste 366, 120-channel 18, ExG 10, karabas 7)",
+   "new_task": {"role": "builder", "prio": 0,
+    "title": "Router: stage times as shares of the board's budget; loops stop on no progress",
+    "desc": "Goal: the router uses the time a board gets (the owner's time plan, program.md Goal contract and How we work (8.2); docs/PCB_TIME.md). Start from Router v47 (v40 with step snapshots). Replace every fixed number of seconds inside it with a share of route()'s budget_s: Freerouting's job time, the reroute pass (max_fr_s 120), the fallback's per-connection 40 s and its end margin, the rip-up tries (120 s), the legalize, stub and pour minimums, the retry's slack. Make every loop (reroute, fallback, rip-up, the whole-route retry) go on while it makes progress (fewer open connections than two rounds before) and stop when it doesn't or the budget ends; a board that is done stops at once. Nothing else changes. Check on Aleste and karabas with the budgets e13 will give them (3 s per required connection, at least 600 s, at most 7200 s: about 4956 s and 1839 s) against v47 at the same budget, with PCB_STAGES=1 and the autopsy per stage: free-path opens before and after, and where the time went per stage. Register it as the next free fr-keepout version (v49 if free; --parent fr-keepout-v47, its map with the new time params) and submit it. Done when: it's in registry/pending.txt with those numbers in its run card. Budget: 2 builder steps."}}
+ ],
+ "tasks": [
+  {"role": "referee", "prio": 0,
+   "title": "[time] Release e13: each board's time budget grows with the board",
+   "desc": "Goal: the owner's time plan (program.md, Goal contract: Time per board; Approved by you (2026-10-25, 8.2); docs/PCB_TIME.md), approved by the owner: no request needed. Make release e13 = e12 plus one change: each board's routing budget is 3 s per required connection, at least 600 s and at most 7200 s; placing and routing twice that. Compute it once per board from its required connections, freeze it in each suite's manifest (and the hidden test's script, the same rule, computed inside the holdout run), pass it to the router as budget_s and make the scorer's own timeout follow it (with the margin it has now). Nothing else changes. Then score the champion (Router v40) three times on dev-v2 under e13, run the autopsy on each run, and write scoreboard/reports/e13-champion.md: clean boards per run against its e12 runs, each large board's time used against its budget, and the free-path opens before and after. Promotions after this compare under e13 only. Budget: 2 referee steps plus the runs (tools/q; don't wait on them inside a step)."}
+ ]
+}
+#==> END v82_seeds.json
 __PCB_EMBEDDED_DATA__

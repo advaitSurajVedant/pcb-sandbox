@@ -25,11 +25,11 @@
    "note": "port power-trunks-first into opt-in copy of v40"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting's time on Aleste was the limit the power-first step worked around, and the time plan removes it. The step itself worked in the builder's test: our code joined the power nets first and Aleste ended with 422 missing connections against 660 at 560 s, 0 shorts (bar 450; builder numbers, informational). Its full run was never measured: started inside a step it died at 1 min, and its Freero…",
  "created": "2026-10-24T18:54:10",
  "by": "lead",
  "cycle": "20261024-185128-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261024-185128-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-25T09:24:38",
+   "by": "lead",
+   "cycle": "20261025-092137-c1",
+   "what": "stopped: Freerouting's time on Aleste was the limit the power-first step worked around, and the time plan removes it. The step itself worked in the builder's test: our code joined the power nets first and Aleste ended with 422 missing connections against 660 at 560 s, 0 shorts (bar 450; builder num…"
   }
- ]
+ ],
+ "ended": "2026-10-25T09:24:38"
 }

@@ -51,13 +51,14 @@ LEVERS = {
     "finish": "finishing and repair after routing",
     "group": "which wires travel together, and in what order",
     "place": "placement",
-    "fr-wrapper": "the Freerouting step and its settings (frozen: bug fixes only)",
+    "fr-wrapper": "the Freerouting step and its settings (frozen but for its time: bug fixes only)",
+    "time": "the time a board gets and how the router spends it (the time plan, 8.2): scale with the board, stop on no progress",
     "scorer": "scoring (frozen unless the owner asks)",
     "data": "data and test boards",
     "infra": "tools, speed and plumbing",
     "diagnose": "finding out what fails and why (traces, autopsies, model cards): doesn't count against the 3",
 }
-NEEDS_TARGET = ("core", "learn", "finish", "group", "place", "fr-wrapper")   # 8.1: they say which failure they attack
+NEEDS_TARGET = ("core", "learn", "finish", "group", "place", "fr-wrapper", "time")   # 8.1: they say which failure they attack
 STAGE_KINDS = {
     "input": "read the board and its rules", "plan": "decide what goes where (groups, order, corridors)",
     "route": "our own routing search", "external": "an outside tool (Freerouting)", "learn": "a learned model decides",
@@ -380,9 +381,10 @@ def cmd_exp(a):
         if a.lever not in LEVERS:
             die("--lever is one of: " + ", ".join(f"{k} ({v})" for k, v in LEVERS.items()))
         if a.lever == "fr-wrapper" and not (a.bugfix or "").strip():
-            die("the Freerouting step is frozen (program.md, How we work): its settings (time limits, retries, passes, "
-                "windows, trims) get bug fixes only. Give --bugfix \"<what is broken, with the evidence>\" if it is one; "
-                "otherwise put the effort into the bundle core or the learning bet.")
+            die("the Freerouting step is frozen (program.md, How we work): its settings (retries, passes, windows, "
+                "trims) get bug fixes only. Give --bugfix \"<what is broken, with the evidence>\" if it is one. Its time "
+                "is not frozen (the time plan, 8.2): an experiment on how much time a board gets or how the router spends "
+                "it is --lever time. Otherwise put the effort into the bundle core or the learning bet.")
         if a.budget > 6 and not (a.why_budget or "").strip():
             die("more than 6 builder steps needs --why-budget \"...\" (split it into experiments with their own checks "
                 "if you can)")
@@ -391,7 +393,7 @@ def cmd_exp(a):
                 "\"via: 52 opens on 120-channel, 50 on PSLab\" or \"free: 363 on Aleste (time cap)\". Every experiment "
                 "names the failure it means to shrink; its verdict reports how that failure changed.")
         running = [e for e in load_all("experiments") if e.get("status") in E_OPEN and e.get("lever") != "diagnose"]
-        if a.lever != "diagnose" and len(running) >= MAX_RUNNING:
+        if a.lever != "diagnose" and len(running) >= MAX_RUNNING and ROLE:   # the owner's own (pcb's plans) start now
             die(f"{len(running)} experiments are open already ({', '.join(e['id'] for e in running)}); at most "
                 f"{MAX_RUNNING} at once: finish or stop one first (lab.py exp stop)")
         hits = similar(f"{a.title} {a.hypothesis} {a.change}", a.lever)
@@ -864,8 +866,9 @@ def diagnosis_lines():
     champ = ""
     try:
         cj = json.loads((ROOT / "scoreboard/champions.json").read_text())
-        suites = sorted((cj.get("suites") or {}).items(), key=lambda kv: not str(kv[0]).startswith("dev"))
-        for _s, c in suites:   # the routing suite's champion (dev-v2), else the first one named
+        suites = sorted((cj.get("suites") or {}).items(), reverse=True,
+                        key=lambda kv: (str(kv[0]).startswith("dev"), str(kv[1].get("since") or "") if isinstance(kv[1], dict) else "", str(kv[0])))
+        for _s, c in suites:   # the routing suite's champion: the newest dev suite's (dev-v2-rs2 over dev-v2-rs), else any
             m = re.match(r"([a-z0-9-]+?)[@-]v(\d+)", str(c.get("champion") or "")) if isinstance(c, dict) else None
             if m:
                 champ = f"{m.group(1)}@v{m.group(2)}"

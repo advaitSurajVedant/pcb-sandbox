@@ -1219,9 +1219,10 @@ def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=
             boards.append({"board": b, "clean": clean, "error": f"{type(e).__name__}: {str(e)[:200]}"})
         print(f"  {b}: " + (f"{boards[-1].get('opens')} open " + json.dumps(boards[-1].get('classes')) if "opens" in boards[-1]
                              else boards[-1].get("error", "clean")), flush=True)
-    tot = {c: sum((x.get("classes") or {}).get(c, 0) for x in boards) for c in CLASSES}
+    bad = [x for x in boards if not x.get("clean")]   # a board the scorer calls clean counts for nothing (its "opens"
+    tot = {c: sum((x.get("classes") or {}).get(c, 0) for x in bad) for c in CLASSES}   # are ones the designer left open)
     summary = {"run": run, "suite": suite, "made": time.strftime("%Y-%m-%dT%H:%M:%S"), "boards": boards, "totals": tot,
-               "opens": sum(x.get("opens") or 0 for x in boards), "unclean": sum(1 for x in boards if not x.get("clean"))}
+               "opens": sum(x.get("opens") or 0 for x in bad), "unclean": len(bad)}
     (dest / "summary.json").write_text(json.dumps(summary, indent=1))
     write_index(out_root)
     return summary

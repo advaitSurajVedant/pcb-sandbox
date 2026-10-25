@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Progress stalled because we kept repeating the same thing; change something major, follow my advice more closely, and adjust the training when I say so.",
- "plan": "Biggest change so far: on Aleste (two-thirds of all our missing connections) our own code now joins the power nets first and Freerouting routes only the signals; on a test it cut that board's missing connections from 660 to 422. Next it goes into a copy of Router v40 and to the Referee. E084 tests learned via spots within v40's real time; E097 measures why our bus wires hurt Freerouting.",
+ "plan": "The biggest change now is your time plan: each board gets time in proportion to its size (Aleste about 83 minutes instead of 10) and the router uses it (E099). The power-first step on Aleste is stopped: it cut that board's missing connections from 660 to 422 in a test, but only worked around the old time limit; it is retried if Aleste still runs out. E084 retests the learned via spots inside the router's real time.",
  "question": "",
  "experiments": [
   "E060",
@@ -29,7 +29,8 @@
   "E091",
   "E093",
   "E094",
-  "E095"
+  "E095",
+  "E099"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -183,6 +184,12 @@
    "by": "lead",
    "cycle": "20261024-202035-c1",
    "what": "read: Biggest change so far: on Aleste (two-thirds of all our missing connections) our own code now joins the power nets first and Freerouting routes only the signals; on a test it cut that board's missing connections from 660 to 422. Next it goes into a copy of Router v40 and to the Referee. E084…"
+  },
+  {
+   "when": "2026-10-25T09:24:50",
+   "by": "lead",
+   "cycle": "20261025-092137-c1",
+   "what": "read: The biggest change now is your time plan: each board gets time in proportion to its size (Aleste about 83 minutes instead of 10) and the router uses it (E099). The power-first step on Aleste is stopped: it cut that board's missing connections from 660 to 422 in a test, but only worked around…"
   }
  ]
 }

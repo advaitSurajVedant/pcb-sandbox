@@ -35,7 +35,8 @@ GRID_FINE = False  # v36 (pcb-nbpp): a connection with "no path" is tried again 
 GRID_RULES = False  # v23 (pcb-mh3e): `--grid-rules` adds ARC, HOLE and MASK rules to the grid (one extra argument)
 MIN_S = 8.0         # skip when less than this remains (a batch needs one A* ~3 s + refill/DRC ~5 s)
 PER_CONN_S = 40.0   # A* cap per connection
-MAX_TRIES = 60      # connections attempted per board
+MAX_TRIES = 60      # connections attempted per board (E099 --time-shares: past it, while the last 2 batches gained)
+PROGRESS_LOOP = False
 BATCH = 8           # connections per refill + DRC
 _BRACKET = re.compile(r"\[([^\]]*)\]")
 
@@ -306,7 +307,8 @@ def fallback(out, input_board, deadline: float, net_order=None) -> dict:
         from router.fr_keepout import bundles
         return [t[:3] for t in bundles.order_open(connections_pos(report), bdata)[0]]
 
-    while todo and info["tried"] < MAX_TRIES and not state["stop"]:
+    gains: list = []  # accepted count of each batch so far
+    while todo and (info["tried"] < MAX_TRIES or (PROGRESS_LOOP and any(gains[-2:]))) and not state["stop"]:
         if end - time.monotonic() < MIN_S:
             info["stopped"] = "time"
             break
@@ -320,6 +322,7 @@ def fallback(out, input_board, deadline: float, net_order=None) -> dict:
         info["tried"] += len(batch)
         t1 = time.monotonic()
         best, acc = accept_batch(batch, evaluate, commit, best)
+        gains.append(len(acc))
         info["batches"].append({"n": len(batch), "accepted": len(acc), "score": best,
                                 "s": round(time.monotonic() - t1, 1), "nets": sorted({b[0] for b in batch})[:6]})
         if acc:
