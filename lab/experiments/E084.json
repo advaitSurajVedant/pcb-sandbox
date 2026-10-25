@@ -41,10 +41,18 @@
    "cycle": "20261025-104828-c1",
    "by": "builder",
    "note": "s5 within v40's real fallback window (600 - fallback_start_s, 105-114 s; Aleste no value: 60 s), 12 runs each arm: via opens closed plain 132 vs learned 170 (1.29x, bar 1.25 met); shorts 0/0, DRC 0/0; opens after 1971 vs 1933; partial equal on all 4 boards (0.945/0.988/0.969/0.998); finisher ends i…"
+  },
+  {
+   "when": "2026-10-25T13:24:11",
+   "cycle": "20261025-123242-c1",
+   "by": "builder",
+   "note": "s6 registered fr-keepout-v51 = v40 + --learned-vias (fallback gets first half of window, finisher second half, kept only if shorts/opens/errors don't rise). Dry at 520 s budget (600 s exceeds the 10-min foreground limit; gpu-run needs a commit), learned spots live on CPU, cache 1.4 s: PSLab 71 via…"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v51"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -109,6 +117,12 @@
    "by": "builder",
    "cycle": "20261025-104828-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-25T13:24:02",
+   "by": "builder",
+   "cycle": "20261025-123242-c1",
+   "what": "version fr-keepout-v51 registered"
   }
  ],
  "directives": [
