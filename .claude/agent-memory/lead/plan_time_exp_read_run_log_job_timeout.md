@@ -12,3 +12,6 @@ the router's run.log JSON line (job_timeout_s, freerouting_cap_s, fr_final.unrou
 **How to apply:** the next time lever goes to the stage that still connects (Freerouting, E105), and its step 1 checks
 the stored FR log for progress at the clock (flat = stop at step 1). Judge karabas-like controls by the import count
 first — import differs run to run by ~7. Related: [[plan-stage-table-find-loss-stage-by-copper-drop]].
+E105 (10-25): FR +565 s gave 93→80 unrouted, Aleste 54 (bar 50) — but a spec'd "reroute only on time after the
+reserve" still let reroute eat 534 s for 0 (fallback stopped "time", pour timeout). Check each stage's stage_s against
+the reserve it was meant to leave; the leak is the next exp (E108: skip reroute >600 s, time to FR).
