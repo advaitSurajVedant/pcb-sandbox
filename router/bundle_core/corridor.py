@@ -4,6 +4,7 @@ OPEN_SPACE_COST (E061, switch --open-space-cost, default off = the parent's sear
 shortest path and a hugging path, on each layer) are each costed length + W * (separate usable free spaces the ribbon's
 swath adds on its layer, counted by spaces.Spaces), and the cheapest is taken."""
 import heapq
+import os
 
 from router.fr_keepout import corridors
 
@@ -12,8 +13,98 @@ WEIGHT = 3.0   # cells of path length per added free space
 HUG = 1.0      # extra step cost for a side with slack (hugging variant)
 
 
+PEN_FILE = os.environ.get("PCB_E098_PEN", "")   # E098 (default off): npz from learn.corridor.pencache netpens
+PEN_W = float(os.environ.get("PCB_E098_W", "0") or 0)  # cells of path length per unit of -log(p) of the network
+_pen = {}
+
+
+def _load_pen():
+    if "z" not in _pen:
+        import json
+        import numpy as np
+        z = np.load(PEN_FILE)
+        _pen["z"] = ({k[2:]: z[k] for k in z.files if k.startswith("n:")}, json.loads(str(z["grid"])))
+    return _pen["z"]
+
+
+def _group_pen(g, by_id):
+    """(2,H,W) mean of the group's nets' F/B penalty maps, or None when no net has one."""
+    by, _ = _load_pen()
+    ps = [by[by_id[c]["net"]][:2].astype("float32") for c in g["conns"] if by_id[c]["net"] in by]
+    return sum(ps) / len(ps) if ps else None
+
+
+def _astar_pen(grid, used, layer, need, s, t, pen, li, gp):
+    """_corridors._astar with step cost 1 + PEN_W * pen of the cell entered, on layer index li."""
+    x0, y0, T, W, H = gp
+    cache = {}
+
+    def cost(v):
+        if v not in cache:
+            ix = min(max(int((grid.x0 + (v[0] + 0.5) * grid.cell - x0) / T), 0), W - 1)
+            iy = min(max(int((grid.y0 + (v[1] + 0.5) * grid.cell - y0) / T), 0), H - 1)
+            cache[v] = 1.0 + PEN_W * float(pen[li, iy, ix])
+        return cache[v]
+    best, prev, pq = {s: 0.0}, {}, [(0.0, s)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if u == t:
+            sides = []
+            while u != s:
+                p, k = prev[u]
+                sides.append(k)
+                u = p
+            return d, sides
+        if d > best.get(u, 1e18):
+            continue
+        for jx, jy, kind, sx, sy in grid.neighbours(*u):
+            key = (kind, layer, sx, sy)
+            if grid.capacity(kind, layer, sx, sy) - used.get(key, 0) < need:
+                continue
+            v = (jx, jy)
+            nd = d + cost(v)
+            if nd < best.get(v, 1e18):
+                best[v] = nd
+                prev[v] = (u, key)
+                heapq.heappush(pq, (nd, v))
+    return None
+
+
+def _place_steered(groups, grid, conns):
+    """corridors.place_corridors with the network's cost in the search; the layer is the cheaper one."""
+    by_id = {c["id"]: c for c in conns}
+    gp = _load_pen()[1]
+    used, placed, left = {}, [], []
+    for i in sorted(range(len(groups)), key=lambda i: -len(groups[i]["conns"])):
+        g = groups[i]
+        need = len(g["conns"])
+        a, b = corridors._ends(g, by_id)
+        s, t = grid.cell_of(*a), grid.cell_of(*b)
+        pen = _group_pen(g, by_id)
+        best = None
+        for li, layer in enumerate(grid.layers):
+            if s == t:
+                r = (0, [])
+            elif pen is None:
+                r = corridors._astar(grid, used, layer, need, s, t)
+            else:
+                r = _astar_pen(grid, used, layer, need, s, t, pen, li, gp)
+            if r is not None and (best is None or r[0] < best[0]):
+                best = (r[0], layer, r[1])
+        if best is None:
+            left.append(i)
+            continue
+        _, layer, sides = best
+        for k in sides:
+            used[k] = used.get(k, 0) + need
+        placed.append({"group": i, "layer": layer, "lanes": need, "cells": len(sides) + 1, "sides": sides})
+    return {"placed": placed, "left": left, "used": used}
+
+
 def search(ribbons, grid, conns, pitch, spaces=None, log=None, order=None):
     """order: optional list of group indexes (default None = biggest group first)."""
+    if PEN_FILE and PEN_W > 0 and not OPEN_SPACE_COST:
+        return _place_steered(ribbons, grid, conns)
     if not (OPEN_SPACE_COST and spaces is not None):
         return corridors.place_corridors(ribbons, grid, {"pitch": pitch}, conns, order)
     return _place(ribbons, grid, conns, pitch, spaces, log if log is not None else {})
