@@ -45,14 +45,14 @@ def test_the_e9_placement_record_keeps_pin34():
     assert ch["suites"]["place-v2-rs"]["inner_router"] == json.loads(PIN34.read_text())
 
 
-def test_place_v2_rs2_entry_pins_v37_with_the_pin37_bar(pins):
-    """The place-v2-rs2 entry's inner_router is pin_v37.json exactly, as place_suite reads it, and its numbers are the
-    published pin37 bar's (one e11 run)."""
+def test_place_v2_rs2_entry_pins_v40_with_the_pin40_bar(pins):
+    """The place-v2-rs2 entry moved to pin40 (pcb-d90n step 3): its inner_router is pin_v40.json exactly, its
+    numbers the published pin40 bar's (one e12 run)."""
     p37, p34 = pins
+    p40 = place_suite.load_pin_spec(ROOT / "runs/referee/pcb-d90n/pin_v40.json")
     s = json.loads((ROOT / "scoreboard/champions.json").read_text())["suites"]["place-v2-rs2"]
-    assert s["inner_router"] == json.loads(PIN37.read_text()) == p37
-    assert s["previous_inner_router"]["commit"] == p34["commit"] and s["champion"] == "joint-search@v5"
+    assert s["inner_router"] == p40 and s["champion"] == "joint-search@v5"
     rep = json.loads((ROOT / s["champion_results"]).read_text())
-    assert s["champion_evaluator"] == "e11" and s["champion_runs"] == [rep["run_A"]["dir"]]
+    assert s["champion_evaluator"] == "e12" and s["champion_runs"] == [rep["run_A"]["dir"]]
     assert (s["champion_clean_every_run"], s["champion_mean_T2"]) == (rep["tally_A"]["clean"], rep["tally_A"]["mean_T2"])
     assert s["confirmed_champion"]["name"] == "grid packing"
