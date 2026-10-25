@@ -50,6 +50,7 @@ DANGLING_RESERVE_S = 40.0  # kept from the pipeline for the stub cleaner when it
 FINISH_S = 0.0  # pcb-bcw0 (v37): `--finisher S` keeps S seconds after v34's pipeline for finisher.finish_inplace
 
 
+LEARNED_VIAS = False  # E084: `--learned-vias`
 PROGRESS_WINDOW = False  # E102 (v50): `--progress-window` (with --time-shares): every repair loop stops after max(60 s, 2 %) without a connection
 TIME_SHARES = False  # E099 (v49): `--time-shares` makes the fixed limits shares of the budget (shares.py)
 
@@ -320,6 +321,13 @@ def _pour(info: dict, inp, out, t0: float, budget_s: float) -> dict:
         snaps.snap(out, "pour")
     info["total_s"] = round(time.monotonic() - t0, 2)
     return info
+
+
+def _fb_deadline(t0: float, budget_s: float) -> float:
+    """The grid fallback's end. With --learned-vias (E084) the fallback gets the first half of the window v40 leaves
+    and the via finisher the second half (the evidence: the finisher closed 170 via opens in a v40-sized window)."""
+    end = t0 + budget_s - FALLBACK_MARGIN_S
+    return end - 0.5 * (end - time.monotonic()) if LEARNED_VIAS else end
 
 
 def _route_main(inp, out, budget_s: float, seed: int, t0: float) -> dict:
@@ -660,11 +668,20 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 if POST_RETRIES > 0:  # pcb-oz62 (v43): the state a post-retry restores
                     shutil.copyfile(out, work / "pre_fallback.kicad_pcb")
                 try:
-                    info["fallback"] = fallback.fallback(out, work / "input.kicad_pcb", t0 + budget_s - FALLBACK_MARGIN_S)
+                    info["fallback"] = fallback.fallback(out, work / "input.kicad_pcb", _fb_deadline(t0, budget_s))
                 except Exception as e:  # optional pass: never lose the routed board to it
                     info["fallback"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
                 info["fallback_s"] = round(time.monotonic() - t0 - info["fallback_start_s"], 1)
             snaps.snap(out, "fallback")
+            if LEARNED_VIAS:  # E084 (opt-in --learned-vias): grouped-via finisher with the network's via spots
+                try:
+                    from router.finish import learned_stage
+                    info["learned_vias"] = learned_stage.learned_vias(
+                        out, inp, work, t0 + budget_s - FALLBACK_MARGIN_S)
+                    print("learned-vias: %s" % json.dumps(info["learned_vias"]), file=sys.stderr, flush=True)
+                except Exception as e:  # optional pass: never lose the routed board to it
+                    info["learned_vias"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+                snaps.snap(out, "learned-vias")
             if repair.ENABLED:  # v26 (pcb-4mam), default off
                 try:
                     info["repair"] = repair.repair(out, work / "input.kicad_pcb", work,
@@ -730,6 +747,9 @@ if __name__ == "__main__":
     if "--time-shares" in a:
         a.remove("--time-shares")
         TIME_SHARES = True
+    if "--learned-vias" in a:
+        a.remove("--learned-vias")
+        LEARNED_VIAS = True
     if "--progress-window" in a:
         a.remove("--progress-window")
         PROGRESS_WINDOW = True
