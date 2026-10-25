@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E081/E082 fixed the DSN rules for Router v40's own copper (pad-local clearance, via minima); E092 showed the bus core's pre-laid wires are a different case: 351 violations only in the arm with core wires, stripped by legalize.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T19:06:30",
+   "cycle": "20261024-190416-c1",
+   "by": "builder",
+   "note": "DRC arm3 core+stages by rule; compare DSN rules; fix core; dry check"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
