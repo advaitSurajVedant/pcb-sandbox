@@ -7,7 +7,7 @@
  "hypothesis": "At its own time Router v40 cuts Freerouting by its job clock (3342 s of Aleste's 4956 s) with 93 unrouted, then spends 1590 s in stages that connect 10 of 73. Freerouting given that time, with the later stages kept to what they use, ends Aleste with fewer open connections.",
  "change": "Opt-in PCB_E105_FR_TIME=1 in router/fr_keepout (default unchanged): Freerouting's job timeout = board budget minus a reserve for the stages that connect (fallback + pour as used in E102's plain arm, scaled with board size, floor 300 s); reroute runs only on time left after that reserve. Freerouting's other settings unchanged.",
  "check": "Step 1: from E102's stored Freerouting logs, unrouted count against time on Aleste and karabas: still falling at the clock, or flat for its last 10 minutes? Flat on both = more time can't help, stop at step 1. Else code + dry + launcher. Step 2: run the new arm in the builder's gpu-run slot on Aleste and karabas at their own time (4956 s / 1839 s); plain from E102 and earlier: Aleste 63 and 71 open, karabas 30 and 16. Step 3 read: Aleste at most 50 open (below both plain runs), karabas at most 30, 0 shorts or clearance errors = register v52 for the Referee; Aleste above 50 = Freerouting's extra time gives little, stop naming where the time went.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E099 made every stage's time a share of the budget and E102 stopped repair stages on no progress; both moved time among the stages after Freerouting. This gives the time to Freerouting itself, which E102's log shows was cut by its clock.",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261025-141150-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-25T14:38:53",
+   "by": "lead",
+   "cycle": "20261025-143809-c1",
+   "what": "budget +1: the deciding job e105-20261025-143644 started 14:36 and ends about 16:40; its read (register v52 or stop) is the 4th step"
   }
  ]
 }

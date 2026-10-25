@@ -19,6 +19,7 @@ import pcbnew
 MM = 1e6
 SOFT = 30.0     # extra cost (cells) for one soft cell
 VIA = 12.0
+NOCUT = bool(os.environ.get("BUNDLE_NOCUT"))   # E101: no corner-cutting diagonals (default off)
 
 
 def _pitch(b):
@@ -242,6 +243,8 @@ class Model:
                 nx_, ny_ = x + dx, y + dy
                 if not (0 <= nx_ < self.nx and 0 <= ny_ < self.ny) or hard[ly, nx_, ny_] > 0:
                     continue
+                if NOCUT and dx and dy and (hard[ly, x + dx, y] > 0 or hard[ly, x, y + dy] > 0):
+                    continue   # E101: a diagonal step may not cut the corner of a blocked cell
                 c2 = cst + st + (SOFT if soft[ly, nx_, ny_] > 0 else 0.0)
                 t = (nx_, ny_, ly)
                 if c2 < best.get(t, 1e18):

@@ -23,6 +23,18 @@
    "cycle": "20261025-111122-c1",
    "by": "builder",
    "note": "rejects (30 of 30 d=0, no shift involved): base = Track+Zone clearance (stale zone fill; scorer refills) 16, NPTH hole clearance incl. pad-local 4.3mm 14, via on PTH hole (holes_co_located/hole_to_hole) 14. Fixes behind BUNDLE_REFILL=1 BUNDLE_HOLES=1 + window=True (karabas: was 0 tried/477s, solves…"
+  },
+  {
+   "when": "2026-10-25T14:40:12",
+   "cycle": "20261025-143809-c1",
+   "by": "builder",
+   "note": "Add clearance check of laid paths in bundle_finish lay(), behind switch, rerun 3 boards"
+  },
+  {
+   "when": "2026-10-25T14:48:35",
+   "cycle": "20261025-143809-c1",
+   "by": "builder",
+   "note": "nocut run: wires-cause freed PSLab 7 (59->31 opens), karabas 0 (39->38), P8000 2 (17->15) = 9 of 62, bar 10; 0 new DRC kept; 12 rejects: Track+Via short 8, clearance Track+Via 5, Track+Track short 4, clearance Track+Track 2"
   }
  ],
  "status": "running",
