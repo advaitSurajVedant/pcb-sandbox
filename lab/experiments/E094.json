@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E050 poured power after the whole pipeline in leftover time with power still in Freerouting's first run; here power is out of the first run, so Freerouting's pass 1 is shorter. Freerouting's settings stay frozen: only which nets its first run sees changes.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T18:42:10",
+   "cycle": "20261024-184002-c1",
+   "by": "builder",
+   "note": "Step 1: probe Freerouting on Aleste with power nets left out"
+  },
+  {
+   "when": "2026-10-24T18:50:14",
+   "cycle": "20261024-184002-c1",
+   "by": "builder",
+   "note": "Step 1 probe result: STOP by the written rule. Aleste, v40 settings (1 thread, 380 s job), same autopsy count on both. Full run: 660 opens (482 signal, 178 power). Signal-only run (6 power nets out: GND, VCC, +-12V, AGND, AVCC): 246 signal opens, 483 power opens (all, as built), 729 total. Signal o…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
