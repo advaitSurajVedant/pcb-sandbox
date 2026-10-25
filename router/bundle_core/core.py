@@ -115,6 +115,7 @@ def whole_bundles(rb, lanes, st):
 
 def plan(path, required=None, core_s=None):
     t0 = time.monotonic()
+    corridor.SRC["path"] = str(path)
     d = plan_input.load(path, required)
     d["conns"], skipped = same_net_conns(d["conns"], pad_nets(path))
     # nets whose class has other via dimensions than the default (Power 1.2/1.0) are left to Freerouting

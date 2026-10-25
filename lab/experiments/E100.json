@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E098 steered the core's cost with a network and never got the layer right (35%); this forces the designer's layer exactly, so it measures whether the layer matters at all, which no experiment has tested.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T10:27:04",
+   "cycle": "20261025-102201-c1",
+   "by": "builder",
+   "note": "add oracle-layer switch, dry core on 3 bus boards, launcher, D003 measure"
+  },
+  {
+   "when": "2026-10-25T10:46:53",
+   "cycle": "20261025-102201-c1",
+   "by": "builder",
+   "note": "Dry (core alone, switch on vs off; share on designer layer / nets laid): bobc 0.60->0.35 / 12->11; clock_cb2 0.47->0.58 / 18->14; 120-channel 0.26->0.19 / 28->28. Forcing the corridor layer does not put drawn copper on it. D003 (finisher rerun 450 s, 62 wires opens): shift legal but DRC rejects 21,…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

@@ -345,6 +345,17 @@ def run_board(row, tag, budget, rerun0, skip_route=False):
         d3 = wd / "arm3L"
         secs, rc = route(d3, budget)
         rows.append(measure(row, "3L", d3, secs, rc, dict(base, **i3)))
+    if 5 in ARMS:  # E100 arm 3O = arm 3 with each bus forced onto the designer's layer (PCB_E100_ORACLE_LAYER=1)
+        subprocess.run(["/usr/bin/python3", __file__, "--prep3", row["fixture"], str(ROOT / row["input"]), str(wd),
+                        "600", "arm3O"], capture_output=True, text=True, cwd=ROOT,
+                       env=dict(os.environ, PCB_E100_ORACLE_LAYER="1"))
+        i3 = json.loads((wd / "arm3O" / "info.json").read_text())
+        if skip_route:
+            rows.append(dict(board=row["board"], arm="3O", dry=True, **i3))
+            return rows
+        d3 = wd / "arm3O"
+        secs, rc = route(d3, budget)
+        rows.append(measure(row, "3O", d3, secs, rc, dict(base, **i3)))
     if skip_route:
         info2 = prep_sub(row, wd, [2], open0)
         rows.append(dict(board=row["board"], arm=1, dry=True, **info["arm1"], **base))
@@ -398,7 +409,7 @@ def main():
         for x in flat:
             f.write(json.dumps(x) + "\n")
     summ = dict(boards=len(rows), rows=len(flat))
-    for k in (0, 1, 2, 3, "3L"):
+    for k in (0, 1, 2, 3, "3L", "3O"):
         a = [x for x in flat if x["arm"] == k and "opens" in x]
         summ[f"arm{k}"] = dict(n=len(a), clean=sum(1 for x in a if x.get("opens") == 0 and not x.get("errors")),
                                opens=sum(x["opens"] for x in a), shorts=sum(x.get("shorts", 0) for x in a))
