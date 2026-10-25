@@ -25,11 +25,11 @@
    "note": "start mode: FULL runs (v40 later stages cannot start from a snapshot file without a refactor); both arms in parallel from the same input; compare connected_after_import in summary.json"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The repair stages after Freerouting are the part that fails, not their clock. At Aleste's own 4956 s, Freerouting ran to its job clock (3342 s) and left 73 open (plain) / 76 (v50); after it, reroute connected 0 in 539 s (plain) and 0 in 180 s (v50), fallback 9 in 689 s vs 2 in 621 s, and v50's extra pass connected 0 in 388 s. Stopping on no progress cut a stage that connects nothing and gave the…",
  "created": "2026-10-25T12:12:01",
  "by": "lead",
  "cycle": "20261025-120904-c1",
@@ -51,6 +51,13 @@
    "by": "lead",
    "cycle": "20261025-120904-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-25T14:15:54",
+   "by": "lead",
+   "cycle": "20261025-141150-c1",
+   "what": "stopped: The repair stages after Freerouting are the part that fails, not their clock. At Aleste's own 4956 s, Freerouting ran to its job clock (3342 s) and left 73 open (plain) / 76 (v50); after it, reroute connected 0 in 539 s (plain) and 0 in 180 s (v50), fallback 9 in 689 s vs 2 in 621 s, and v…"
   }
- ]
+ ],
+ "ended": "2026-10-25T14:15:54"
 }

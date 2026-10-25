@@ -5,11 +5,12 @@
  "source": "to Claude, Oct 25 (pcb 8.2)",
  "status": "planned",
  "reading": "You ask why every board gets the same 10 minutes when big boards need more: time should grow with how complex the board is, running out of time must not be what limits us now, and the router must not stop while it could still connect more.",
- "plan": "The time itself works: given Aleste's own 83 minutes, Router v40 ends with 71 open connections instead of 666 (karabas 16 instead of 40), with no shorts. Making every limit inside the router a share of that time (E099) did worse (85 open), because one repair loop spent 25 minutes connecting nothing before it checked its progress. New experiment E102: each repair stage stops as soon as it has connected nothing for a minute, and the time left goes to the stage that still connects; the builder writes it this cycle and tests it on Aleste and karabas from the same starting point as the plain router. The scoring change that gives each scored board its own time still waits for your yes.",
+ "plan": "Measured: with Aleste's own 83 minutes, the repair steps after Freerouting connect almost nothing (10 of 73 missing connections in 26 minutes), and stopping them early only moved the time to another step that connects nothing (74 open instead of 63), so that test is stopped. But Freerouting itself is still cut by a clock at two thirds of the board's time, with 93 connections unrouted. New experiment E105 gives Freerouting that time and keeps for the last repair steps only what they use. First step this cycle: check in the stored logs whether Freerouting was still improving when its clock stopped it, then build it and test on Aleste and karabas at their own time. Scoring every board with its own time (your yes) still waits on the scorer's version file being corrected.",
  "question": "",
  "experiments": [
   "E099",
-  "E102"
+  "E102",
+  "E105"
  ],
  "result": "",
  "owner_note": "pcb 8.2's time plan (program.md, Goal contract and How we work (8.2); docs/PCB_TIME.md): each board gets 3 s per required connection, at least 10 minutes and at most 2 hours (Aleste about 83 minutes), in a new scoring release (e13); inside the router every time limit is a share of that budget and loops stop on no progress, not on the clock. In Router v40's runs 416 of 694 open connections still had a free path when the large boards hit the 600 s cap.",
@@ -43,6 +44,18 @@
    "by": "lead",
    "cycle": "20261025-120904-c1",
    "what": "read: The time itself works: given Aleste's own 83 minutes, Router v40 ends with 71 open connections instead of 666 (karabas 16 instead of 40), with no shorts. Making every limit inside the router a share of that time (E099) did worse (85 open), because one repair loop spent 25 minutes connecting n…"
+  },
+  {
+   "when": "2026-10-25T14:15:54",
+   "by": "lead",
+   "cycle": "20261025-141150-c1",
+   "what": "experiment E105: Freerouting gets the time: its clock rises from two thirds of the board's budget to all but what the last repair stages use"
+  },
+  {
+   "when": "2026-10-25T14:16:24",
+   "by": "lead",
+   "cycle": "20261025-141150-c1",
+   "what": "read: Measured: with Aleste's own 83 minutes, the repair steps after Freerouting connect almost nothing (10 of 73 missing connections in 26 minutes), and stopping them early only moved the time to another step that connects nothing (74 open instead of 63), so that test is stopped. But Freerouting i…"
   }
  ]
 }
