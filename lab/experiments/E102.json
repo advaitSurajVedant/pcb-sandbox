@@ -1,0 +1,43 @@
+{
+ "id": "E102",
+ "title": "Stages stop when they stop connecting: progress checked per minute, the time left goes to the stage still connecting",
+ "directive": "D011",
+ "line": "fr-keepout",
+ "lever": "time",
+ "hypothesis": "Router v40 under the new time still ends with free paths because its time after Freerouting goes to stages that connect nothing (reroute, most of pour); v49 made it worse because it checked progress only after two whole rounds, and one round lasts 25 minutes. If each repair stage stops once it connected nothing in its last window and the time left goes to the stage that still connects (the fallback), the free-path opens on Aleste fall.",
+ "change": "fr-keepout-v50 = v49 (time shares) with one change: every repair loop checks progress per window (no connection made in the last max(60 s, 2 percent of the budget) stops that stage), and while any stage connected something in its last pass and time is left, the fallback and rip-up run again. Default off; no Freerouting setting changes. Prefer testing from the plain arm's saved after-import snapshot (runs/builder/e099/off, per board), so both arms start from the same Freerouting result.",
+ "check": "Aleste and karabas at their new times, same after-import start for both arms (or full runs if a snapshot start is not possible): v50 connects more after import than plain v40 (Aleste: free path from 18 to at most 9 and fewer opens than 71; karabas: no more than 16 open), 0 new shorts or clearance errors. Met: register v50 for the Referee's screen under the new scorer; else stop with the stage that used the time and its numbers.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E099 gave every stage a share and stopped loops after two rounds without gain; its reroute ate 1509 s for 0. This checks progress per minute and moves the unused time to the one stage that connected (fallback), measured per stage on the same import.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T12:12:01",
+ "by": "lead",
+ "cycle": "20261025-120904-c1",
+ "similar": [
+  {
+   "id": "E099",
+   "score": 0.52
+  },
+  {
+   "id": "E069",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "free on Aleste (karabas as control): at its own time (4956 s) plain v40 ends 71 open, 18 with a free path, when the clock runs out; after Freerouting's import it connects only 13 in 1600 s (reroute 138 s: 0, fallback 726 s: 11, pour 688 s: 2); v49's reroute loop connected 0 in 1509 s (Aleste) and 498 s (karabas)",
+ "history": [
+  {
+   "when": "2026-10-25T12:12:01",
+   "by": "lead",
+   "cycle": "20261025-120904-c1",
+   "what": "created"
+  }
+ ]
+}
