@@ -7,7 +7,7 @@
  "hypothesis": "Designers put vias where both halves of a connection route. The E076 network learned the designers' corridors well on unseen authors (82% vs 64% of their route tiles) and has a via output channel. Used only to choose via spots after Router v40 has routed (no copper laid before Freerouting, the part that failed in E074 and E076), it picks spots where both halves fit more often than the plain nearest-free-spot rule, so more via-cause opens close and the partial score rises.",
  "change": "router/learn/corridor/via_sites.py (new): per board and net, the trained network's via-channel probability per tile (reuses prior.py and pencache.py with the model in runs/builder/e076/train/t1; no new training). A site-score option in E083's router/finish/grouped_vias.py (--site-score plain|learned, default plain). Nothing else changes.",
  "check": "(a) Model check on held-out authors (runs/builder/e076/splits.json test split; eval-suite authors are out): share of the designer's vias within 1 tile of the network's top-k via tiles per net (k = the designer's via count for that net) against the plain baseline (tiles on the straight line between the connection's pads nearest its middle, same k). Bar (a): +10 points. (b) On the stored Router v40 runs r1-r3 of the 4 boards, E083's finisher with learned spots against plain spots: via-cause opens closed, scorer shorts and clearance errors, partial score (tools/autopsy.py partial) per board. Bar (b): learned closes at least 1.25x the plain arm, 0 new shorts or clearance errors, higher partial score on 3 of 4 boards. Stop after step 1 if (a) misses.",
- "budget": 4,
+ "budget": 6,
  "why_budget": "1 via-channel held-out check plus the site-score function, 1 the 4 boards x 3 stored runs both arms through E083's finisher, 1 read plus model card, 1 register or spare",
  "why_new": "Past learning tries predicted something no routing choice used (E060 opens, E062/E063 grouping, E075 capacities) or laid copper before Freerouting (E076 corridors, E074 plan). This reuses the already trained network, only to choose where vias go after the champion has routed, on the via cause the autopsy names, judged by the partial score (D009) against a plain rule.",
  "bugfix": "",
@@ -91,6 +91,12 @@
    "by": "lead",
    "cycle": "20261024-174511-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-24T20:07:05",
+   "by": "lead",
+   "cycle": "20261024-200429-c1",
+   "what": "budget +2: Bar (b) met on what can move: learned spots closed 170 via opens against 132 for plain spots (1.29x, bar 1.25), 0 shorts, 0 errors. The partial-score clause cannot move (autopsy partial already counts via-cause opens as live). Open question: does the gain survive inside Router v40's own…"
   }
  ],
  "directives": [

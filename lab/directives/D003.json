@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When routes must move to make room for a new one, move whole bundles together rather than single wires.",
- "plan": "Moving bundles needs our buses to survive the hand-off to Router v40 first; E096 fixes the rule mismatch that gets them removed (351 breaks on the 120-channel board). Bundle moves come once buses are kept.",
+ "reading": "When existing routes must move to make room for a new one, move whole bundles together rather than single wires, to keep repairs cheap.",
+ "plan": "Moving bundles needs our buses to survive inside Router v40 first. They now pass its rules (E096) but still hurt Freerouting. E097 checks whether Freerouting gets our bus wires as fixed or movable; if fixed wires block it, the next experiment hands them over so they can move, then moves them as a bundle.",
  "question": "",
  "experiments": [
   "E059",
@@ -25,7 +25,8 @@
   "E089",
   "E091",
   "E092",
-  "E096"
+  "E096",
+  "E097"
  ],
  "result": "",
  "owner_note": "",
@@ -173,6 +174,12 @@
    "by": "lead",
    "cycle": "20261024-185930-c1",
    "what": "read: Moving bundles needs our buses to survive the hand-off to Router v40 first; E096 fixes the rule mismatch that gets them removed (351 breaks on the 120-channel board). Bundle moves come once buses are kept."
+  },
+  {
+   "when": "2026-10-24T20:07:51",
+   "by": "lead",
+   "cycle": "20261024-200429-c1",
+   "what": "read: Moving bundles needs our buses to survive inside Router v40 first. They now pass its rules (E096) but still hurt Freerouting. E097 checks whether Freerouting gets our bus wires as fixed or movable; if fixed wires block it, the next experiment hands them over so they can move, then moves them…"
   }
  ]
 }

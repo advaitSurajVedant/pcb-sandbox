@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: lay parallel buses with no small gaps between wires, so later repairs cost less and whole sections can be moved together.",
- "plan": "Our bus router now lays 50 of 226 bus nets, but handing them to Router v40 made things worse (E092): Freerouting reads our wires as 351 rule breaks and a later clean-up step removes 660 mm of them on the 120-channel board. E096 finds which rule they break and makes our bus router lay to the same rules, so its buses survive; first step this cycle or next: list the 351 breaks by rule.",
+ "reading": "Route the way people do: lay signals as parallel buses with small, even gaps, so later repairs cost less and whole sections can be moved together.",
+ "plan": "Our bus wires are now legal (E096: Freerouting's rule breaks 351 to 6, nothing deleted), but Freerouting still finishes fewer connections around them (120-channel ends 80 open against 65), while the designer's own buses let it finish everything. E097 measures why this cycle: whether our wires sit in the paths Freerouting needed, or reach it as wires it may not move. Its answer picks the next fix: hand them over movable, or choose bus paths the way designers do.",
  "question": "",
  "experiments": [
   "E059",
@@ -29,7 +29,8 @@
   "E090",
   "E091",
   "E092",
-  "E096"
+  "E096",
+  "E097"
  ],
  "result": "",
  "owner_note": "",
@@ -255,6 +256,18 @@
    "by": "lead",
    "cycle": "20261024-185930-c1",
    "what": "read: Our bus router now lays 50 of 226 bus nets, but handing them to Router v40 made things worse (E092): Freerouting reads our wires as 351 rule breaks and a later clean-up step removes 660 mm of them on the 120-channel board. E096 finds which rule they break and makes our bus router lay to the s…"
+  },
+  {
+   "when": "2026-10-24T20:07:43",
+   "by": "lead",
+   "cycle": "20261024-200429-c1",
+   "what": "experiment E097: Why our legal bus wires make Freerouting finish fewer while the designer's let it finish"
+  },
+  {
+   "when": "2026-10-24T20:07:51",
+   "by": "lead",
+   "cycle": "20261024-200429-c1",
+   "what": "read: Our bus wires are now legal (E096: Freerouting's rule breaks 351 to 6, nothing deleted), but Freerouting still finishes fewer connections around them (120-channel ends 80 open against 65), while the designer's own buses let it finish everything. E097 measures why this cycle: whether our wires…"
   }
  ]
 }
