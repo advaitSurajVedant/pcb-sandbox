@@ -37,13 +37,13 @@
    "note": "launcher router/e099_launch.py dry ok on clock_cb2 (113 conn, budget forced 600): both arms 1 open, 0 shorts, 10 stages each with per-stage seconds; computed budgets Aleste 4956, karabas revB 1839"
   }
  ],
- "status": "scoring",
+ "status": "stopped",
  "versions": [
   "fr-keepout-v49"
  ],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "v49's reroute loop is the part that fails: with its time a share of the budget and 'stop after two rounds with no gain', one round is so long that it spent 1509 s on Aleste and 498 s on karabas and connected 0, which starved the fallback (it connected 11 and 2 in the plain arm). At the boards' new times (Aleste 4956 s, karabas 1839 s): v49 ends 85 and 28 open (25 and 0 free path), plain v40 71 an…",
  "created": "2026-10-25T09:21:36",
  "by": "owner",
  "cycle": "",
@@ -81,9 +81,16 @@
    "by": "lead",
    "cycle": "20261025-093253-c1",
    "what": "budget +2: step 2 built and registered v49 but not the test launcher; step 3 = launcher + dry, step 4 = launch (gpu-run, after commit), step 5 = read the Aleste/karabas test at e13 times"
+  },
+  {
+   "when": "2026-10-25T12:11:17",
+   "by": "lead",
+   "cycle": "20261025-120904-c1",
+   "what": "stopped: v49's reroute loop is the part that fails: with its time a share of the budget and 'stop after two rounds with no gain', one round is so long that it spent 1509 s on Aleste and 498 s on karabas and connected 0, which starved the fallback (it connected 11 and 2 in the plain arm). At the boa…"
   }
  ],
  "directives": [
   "D005"
- ]
+ ],
+ "ended": "2026-10-25T12:11:17"
 }

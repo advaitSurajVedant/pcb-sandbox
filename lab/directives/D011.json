@@ -5,10 +5,11 @@
  "source": "to Claude, Oct 25 (pcb 8.2)",
  "status": "planned",
  "reading": "You ask why every board gets the same 10 minutes when big boards need more: time should grow with how complex the board is, running out of time must not be what limits us now, and the router must not stop while it could still connect more.",
- "plan": "Your time plan carries it, in two parts that start now. The Referee releases a new scoring version that gives each board 3 seconds per connection it needs (at least 10 minutes, at most 2 hours; Aleste about 83 minutes) and scores Router v40 three times under it. Experiment E099 makes every time limit inside the router a share of the board's time and lets each repair loop go on while it still connects more. First step this cycle: the builder writes that change and its test; the next builder step starts the test on Aleste and karabas at their new times, against the same router with fixed times. I stopped the power-first experiment on Aleste, which only worked around the old time limit; its code stays and is retried if Aleste still runs out.",
+ "plan": "The time itself works: given Aleste's own 83 minutes, Router v40 ends with 71 open connections instead of 666 (karabas 16 instead of 40), with no shorts. Making every limit inside the router a share of that time (E099) did worse (85 open), because one repair loop spent 25 minutes connecting nothing before it checked its progress. New experiment E102: each repair stage stops as soon as it has connected nothing for a minute, and the time left goes to the stage that still connects; the builder writes it this cycle and tests it on Aleste and karabas from the same starting point as the plain router. The scoring change that gives each scored board its own time still waits for your yes.",
  "question": "",
  "experiments": [
-  "E099"
+  "E099",
+  "E102"
  ],
  "result": "",
  "owner_note": "pcb 8.2's time plan (program.md, Goal contract and How we work (8.2); docs/PCB_TIME.md): each board gets 3 s per required connection, at least 10 minutes and at most 2 hours (Aleste about 83 minutes), in a new scoring release (e13); inside the router every time limit is a share of that budget and loops stop on no progress, not on the clock. In Router v40's runs 416 of 694 open connections still had a free path when the large boards hit the 600 s cap.",
@@ -30,6 +31,18 @@
    "by": "lead",
    "cycle": "20261025-092137-c1",
    "what": "read: Your time plan carries it, in two parts that start now. The Referee releases a new scoring version that gives each board 3 seconds per connection it needs (at least 10 minutes, at most 2 hours; Aleste about 83 minutes) and scores Router v40 three times under it. Experiment E099 makes every ti…"
+  },
+  {
+   "when": "2026-10-25T12:12:01",
+   "by": "lead",
+   "cycle": "20261025-120904-c1",
+   "what": "experiment E102: Stages stop when they stop connecting: progress checked per minute, the time left goes to the stage still connecting"
+  },
+  {
+   "when": "2026-10-25T12:12:12",
+   "by": "lead",
+   "cycle": "20261025-120904-c1",
+   "what": "read: The time itself works: given Aleste's own 83 minutes, Router v40 ends with 71 open connections instead of 666 (karabas 16 instead of 40), with no shorts. Making every limit inside the router a share of that time (E099) did worse (85 open), because one repair loop spent 25 minutes connecting n…"
   }
  ]
 }

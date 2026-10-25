@@ -33,6 +33,17 @@ GRID_LEGAL = False  # v30 (pcb-8ynd): `--grid-legal` mask graphics + via clearan
 BUNDLE_ORDER = False  # pcb-ksyd: `--bundle-order` routes the open connections bundle by bundle (predicted bundles)
 GRID_FINE = False  # v36 (pcb-nbpp): a connection with "no path" is tried again at 0.05 mm pitch in a window around it
 GRID_RULES = False  # v23 (pcb-mh3e): `--grid-rules` adds ARC, HOLE and MASK rules to the grid (one extra argument)
+
+def _window() -> bool:
+    from router.fr_keepout import shares
+    return shares.WINDOW
+
+
+def _stalled(t_gain, clock=time.monotonic) -> bool:
+    from router.fr_keepout import shares
+    return shares.WINDOW and clock() - t_gain > shares.WINDOW_S
+
+
 MIN_S = 8.0         # skip when less than this remains (a batch needs one A* ~3 s + refill/DRC ~5 s)
 PER_CONN_S = 40.0   # A* cap per connection
 MAX_TRIES = 60      # connections attempted per board (E099 --time-shares: past it, while the last 2 batches gained)
@@ -308,7 +319,12 @@ def fallback(out, input_board, deadline: float, net_order=None) -> dict:
         return [t[:3] for t in bundles.order_open(connections_pos(report), bdata)[0]]
 
     gains: list = []  # accepted count of each batch so far
-    while todo and (info["tried"] < MAX_TRIES or (PROGRESS_LOOP and any(gains[-2:]))) and not state["stop"]:
+    t_gain = time.monotonic()
+    while todo and (info["tried"] < MAX_TRIES or (PROGRESS_LOOP and any(gains[-2:]))
+                    or (_window() and not _stalled(t_gain))) and not state["stop"]:
+        if _stalled(t_gain):
+            info["stopped"] = "no progress (window)"
+            break
         if end - time.monotonic() < MIN_S:
             info["stopped"] = "time"
             break
@@ -323,6 +339,8 @@ def fallback(out, input_board, deadline: float, net_order=None) -> dict:
         t1 = time.monotonic()
         best, acc = accept_batch(batch, evaluate, commit, best)
         gains.append(len(acc))
+        if acc:
+            t_gain = time.monotonic()
         info["batches"].append({"n": len(batch), "accepted": len(acc), "score": best,
                                 "s": round(time.monotonic() - t1, 1), "nets": sorted({b[0] for b in batch})[:6]})
         if acc:

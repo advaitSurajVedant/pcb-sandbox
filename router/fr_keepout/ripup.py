@@ -72,6 +72,17 @@ def delete_items(board: Path, uuids: set) -> int:
     return k - len(tree)
 
 
+def _more(info: dict, seen: set, max_targets: int, reset: bool = False) -> bool:
+    """Loop condition: v40's target count; E099 progress; E102 window (kept something in the last WINDOW_S)."""
+    from router.fr_keepout import shares
+    if shares.WINDOW:
+        now = time.monotonic()
+        if reset or "_tg" not in info or info["kept"] != info.get("_k"):
+            info["_k"], info["_tg"] = info["kept"], now
+        return now - info["_tg"] <= shares.WINDOW_S
+    return len(seen) < max_targets or (PROGRESS_LOOP and _recent_kept(info))
+
+
 def _recent_kept(info: dict) -> bool:
     """E099: did one of the last two targets get a kept try."""
     return any(a.get("kept") or any(isinstance(x, dict) and x.get("kept") for x in a.get("tries", []))
@@ -91,7 +102,7 @@ def ripup(out, input_board, work, deadline: float, score_fn, max_targets: int = 
         if out.with_suffix(ext).exists():
             shutil.copyfile(out.with_suffix(ext), cand.with_suffix(ext))
     seen: set = set()
-    while best[1] > 0 and (len(seen) < max_targets or (PROGRESS_LOOP and _recent_kept(info))) and deadline - time.monotonic() > RIP_MIN_S:
+    while best[1] > 0 and _more(info, seen, max_targets) and deadline - time.monotonic() > RIP_MIN_S:
         r = drc.run(out, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
         todo = [t for t in fallback.connections(r["report"]) if (t[1], t[2]) not in seen]
         if not todo:
@@ -158,7 +169,7 @@ def ripup_fr(out, input_board, work, deadline: float, score_fn, no_fanout: bool 
     old_min = reroute.MIN_S
     reroute.MIN_S = FR_MIN_S
     try:
-        while best[1] > 0 and (len(seen) < max_targets or (PROGRESS_LOOP and _recent_kept(info))) and deadline - time.monotonic() > FR_MIN_S:
+        while best[1] > 0 and _more(info, seen, max_targets) and deadline - time.monotonic() > FR_MIN_S:
             r = drc.run(out, rules_from=input_board, severity_overrides=metrics.POLICY, return_report=True)
             todo = [t for t in fallback.connections(r["report"]) if (t[1], t[2]) not in seen]
             if not todo:
