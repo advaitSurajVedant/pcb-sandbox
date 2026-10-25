@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When we move routes to make room for a new one, move whole bundles together where we can, so a repair disturbs less of the board.",
- "plan": "Measured (E100): our bundle mover freed 0 of the 62 connections other wires block on PSLab, karabas-nano and P8000: 21 moves were legal for the bundle but broke a spacing rule elsewhere, 9 were walled in by pads, 7 had every move blocked, 25 were not reached in 450 seconds. E100 next finds why our drawn buses leave their layer; the 21 moves that break spacing elsewhere are the part to fix after it.",
+ "reading": "When we move wires aside to make room for a new connection, move whole bundles together where we can, so a repair disturbs less of the board.",
+ "plan": "Measured: our bundle mover freed 0 of the 62 connections that other wires block on three boards; every move it judged free was rejected by the full rule check afterwards, and on one board it tried nothing in 8 minutes. New experiment E101 (starts this cycle): find which rule rejects those moves, make the mover check that rule itself and try the next move instead of giving up. If it frees at least 10 of the 62 with no new rule errors, it goes to the Referee; else we stop with the rule named.",
  "question": "",
  "experiments": [
   "E059",
@@ -28,7 +28,8 @@
   "E096",
   "E097",
   "E098",
-  "E100"
+  "E100",
+  "E101"
  ],
  "result": "",
  "owner_note": "",
@@ -200,6 +201,18 @@
    "by": "lead",
    "cycle": "20261025-104828-c1",
    "what": "read: Measured (E100): our bundle mover freed 0 of the 62 connections other wires block on PSLab, karabas-nano and P8000: 21 moves were legal for the bundle but broke a spacing rule elsewhere, 9 were walled in by pads, 7 had every move blocked, 25 were not reached in 450 seconds. E100 next finds wh…"
+  },
+  {
+   "when": "2026-10-25T11:13:41",
+   "by": "lead",
+   "cycle": "20261025-111122-c1",
+   "what": "experiment E101: Bundle moves that pass the scorer: find which rule rejects every shift our bundle finisher judges free, make its move check use that rule, retry the next shift"
+  },
+  {
+   "when": "2026-10-25T11:13:55",
+   "by": "lead",
+   "cycle": "20261025-111122-c1",
+   "what": "read: Measured: our bundle mover freed 0 of the 62 connections that other wires block on three boards; every move it judged free was rejected by the full rule check afterwards, and on one board it tried nothing in 8 minutes. New experiment E101 (starts this cycle): find which rule rejects those mov…"
   }
  ]
 }

@@ -1,0 +1,47 @@
+{
+ "id": "E101",
+ "title": "Bundle moves that pass the scorer: find which rule rejects every shift our bundle finisher judges free, make its move check use that rule, retry the next shift",
+ "directive": "D003",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The bundle finisher's own legality check is weaker than the scorer's: it finds a shift that frees the path, then the board-level check rejects it. If its check uses the rule that rejects (clearance to pads/vias/zones, the board's net-class values, or the open count not dropping) and it tries the next shift instead of giving up, some of the 62 wires-blocked connections close with 0 new shorts or DRC errors, and the time saved reaches the 25 not tried.",
+ "change": "router/bundle_finish/finish.py: log for every rejected shift which test failed (DRC delta by rule and object, open count before/after); fix the move check to match it; on a reject try the next shift; find why karabas tries nothing in 477 s (setup cost) and fix it. Default behaviour unchanged unless the fix is a bug fix; new behaviour behind a switch.",
+ "check": "Rerun scripts/e100_d003.py (450 s per board) on v40's stored PSLab, karabas-nano, P8000 boards, before and after. Count wires-cause opens freed, new shorts, new DRC errors, nets tried. Pre-ruled: at least 10 of 62 freed with 0 new shorts/DRC -> register an opt-in version (finisher after v40's fallback) for the Referee; fewer -> stop, the lesson names the rule that rejects and the counts.",
+ "budget": 3,
+ "why_budget": "1 split the 31 rejects by rule + fix + karabas setup, 1 rerun the 3 boards before/after, 1 read and register or stop",
+ "why_new": "E066 judged the finisher by opens closed and stopped there. This fixes the part E100's D003 measurement names: every shift the finisher judged free was rejected afterwards (31 of 31), and on karabas it tried nothing in 477 s. The fix is in the move check, not a new move.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T11:13:41",
+ "by": "lead",
+ "cycle": "20261025-111122-c1",
+ "similar": [
+  {
+   "id": "E066",
+   "score": 0.35
+  },
+  {
+   "id": "E067",
+   "score": 0.33
+  },
+  {
+   "id": "E073",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "wires on PSLab, karabas-nano, P8000: 62 of Router v40's opens are blocked by other nets' wires (24/21/17); the E066 bundle finisher freed 0: 31 of 31 shifts it judged free were rejected (DRC worse or opens not down), 25 nets not reached in 450 s, karabas tried 0 in 477 s",
+ "history": [
+  {
+   "when": "2026-10-25T11:13:41",
+   "by": "lead",
+   "cycle": "20261025-111122-c1",
+   "what": "created"
+  }
+ ]
+}
