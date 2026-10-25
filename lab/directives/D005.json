@@ -4,8 +4,8 @@
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Progress has stalled on repeats of the same idea; something major must change: follow the owner's advice more closely, diagnose before changing things, and change the training when the owner advises it.",
- "plan": "The rules fix for Freerouting (E082, Router v48) lost: 43 clean practice boards against Router v40's 45, so v40 stays. Your bus advice now runs as E089: it finds the step of our bus router that loses 219 of 226 bus nets before the next fix. Your via and training advice runs as E084: it checks whether the trained network's via map finds the designers' via spots better than a plain rule, on boards it never saw. First step: E089, the builder's next step.",
+ "reading": "Progress has stalled on repeated tries of the same thing; change something major, follow the owner's advice more closely, and change how the models are trained and checked, not only their settings.",
+ "plan": "We now measure which part fails before changing it. The bus measurement (E089) found the exact step that loses the buses (the pad exits, 107 of 226 bus nets); E091 fixes only that step, next builder step. The learning side writes the corridor network's model card, then E084 checks its via map against a plain rule on unseen boards.",
  "question": "",
  "experiments": [
   "E060",
@@ -25,7 +25,8 @@
   "E076",
   "E080",
   "E082",
-  "E084"
+  "E084",
+  "E091"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -143,6 +144,12 @@
    "by": "lead",
    "cycle": "20261024-174511-c1",
    "what": "read: The rules fix for Freerouting (E082, Router v48) lost: 43 clean practice boards against Router v40's 45, so v40 stays. Your bus advice now runs as E089: it finds the step of our bus router that loses 219 of 226 bus nets before the next fix. Your via and training advice runs as E084: it checks…"
+  },
+  {
+   "when": "2026-10-24T18:01:45",
+   "by": "lead",
+   "cycle": "20261024-175948-c1",
+   "what": "read: We now measure which part fails before changing it. The bus measurement (E089) found the exact step that loses the buses (the pad exits, 107 of 226 bus nets); E091 fixes only that step, next builder step. The learning side writes the corridor network's model card, then E084 checks its via map…"
   }
  ]
 }

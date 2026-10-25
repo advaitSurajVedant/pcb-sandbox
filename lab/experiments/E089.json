@@ -25,11 +25,11 @@
    "note": "Bus nets lost per stage (bobc+cb2+kitspace=226, informational): ribbon_dropped_whole 67 (66 of them because a mate lost its lane at pad fan-out), not_in_ribbon 59, lane_dropped_fanout 42, no_corridor 31, walls_off 14, dropped_clear 3, not_in_core 2, laid 8. Fan-out is behind 108 of 226; designer ha…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pad fan-out is the part that loses the bus nets: of 226 bus nets on the 3 bus boards, the core lays 8; the fan-out loses 107 (42 lanes that cannot leave their pad, and 65 more dropped because one ribbon mate failed its fan-out and the whole ribbon went). Next: 59 nets never put in a ribbon, 31 with no corridor, 14 walls off, 3 clearance. The designer's escape track touches the pad centre at 4…",
  "created": "2026-10-24T17:47:28",
  "by": "lead",
  "cycle": "20261024-174511-c1",
@@ -61,9 +61,16 @@
    "by": "lead",
    "cycle": "20261024-174511-c1",
    "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-24T18:01:20",
+   "by": "lead",
+   "cycle": "20261024-175948-c1",
+   "what": "stopped: The pad fan-out is the part that loses the bus nets: of 226 bus nets on the 3 bus boards, the core lays 8; the fan-out loses 107 (42 lanes that cannot leave their pad, and 65 more dropped because one ribbon mate failed its fan-out and the whole ribbon went). Next: 59 nets never put in a ri…"
   }
  ],
  "directives": [
   "D003"
- ]
+ ],
+ "ended": "2026-10-24T18:01:20"
 }
