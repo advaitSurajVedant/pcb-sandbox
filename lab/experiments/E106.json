@@ -7,7 +7,7 @@
  "hypothesis": "The designer's whole buses end 120-channel, bobc_matrix_clock and clock_cb2 at 0 open (E077) while ours change nothing (E097), and E100-E104 failed at the fan-out. Keeping one half of the designer's bus copper shows which half carries the gain: the fan-out (pad stubs and their vias) or the trunks between them.",
  "change": "Two opt-in arms in router/e077_ceiling.py next to E077's bus arm (default unchanged): FO keeps each bus net's designer copper only within the fan-out zone of each bus pad (pad to its first via, or 3 mm along the copper if none); TR keeps the bus copper outside those zones. Router v40 routes the rest with the bus arm's settings. A launcher mode runs both arms on the 3 boards.",
  "check": "Step 1: code + dry (copy only): per board and arm bus nets, segments and vias kept, clashes with our rules; launch in the builder's gpu-run slot. Step 2 read against E077 (v40 alone 71/33/3 open, whole designer buses 0/0/0): FO at most half of v40 alone (120-channel <=35, bobc <=16, clock_cb2 <=1) on 2 of 3 boards and TR not = fan-out is what our buses miss (next: a counted core experiment copying designers' fan-out patterns); TR at half and FO not = the trunk path is the gap (next: core path choice from designer corridors); both = either half is enough; neither = only the whole bus helps. An arm with new shorts doesn't count.",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "E077 kept the designer's whole buses (the ceiling); this keeps one half at a time to find which half carries the 0-open result. E100/E103/E104 generated our own fan-out; this copies the designer's.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261025-141150-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-25T15:08:35",
+   "by": "lead",
+   "cycle": "20261025-150753-c1",
+   "what": "budget +1: Step 1 counted 2 lab steps; the arms are built and dry-checked, the read of the job (pcb-y1ni) still needs its step"
   }
  ]
 }
