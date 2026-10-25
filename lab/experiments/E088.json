@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E087 found the cause (one worst-case pitch for all lanes and the room count); E059/E061 never changed the core's spacing rules, they changed what it routes and its path cost.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T17:11:15",
+   "cycle": "20261024-170730-c1",
+   "by": "builder",
+   "note": "bus lanes at own width/gap in bundle_core; replay + core alone"
+  },
+  {
+   "when": "2026-10-24T17:37:57",
+   "cycle": "20261024-170730-c1",
+   "by": "builder",
+   "note": "own-class w/c + mask margin split. Core alone laid (before->after): bobc 2->2/83, clock_cb2 2->2/23, kitspace 0->3/120. Replay rejections (nets, before->after): clear_other_net 60->0, 15->15, 120->0; pad 51->5, 19->19, 0->0; over_cap 79->82, 20->20, 58->23; outside_corridor ~unchanged (83,23,105).…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

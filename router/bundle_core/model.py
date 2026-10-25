@@ -59,6 +59,10 @@ class KeptDict(dict):
         return kl.near(x0, y0, x1, y1, m) if kl else ()
 
 
+MASK_PADS_ONLY = 'vias'  # 'vias': mask margin only for vias; 'pads': for tracks vs pads too; False: old.  E088: mask margin only against pads
+OWN_CLASSES = True  # E088: width/clearance from the bus nets' own classes
+
+
 class Checker(_L.Checker):
     """fr_keepout's checker with the clearance raised to twice the board's pad-to-mask margin (+0.01 mm), so no
     solder_mask_bridge error appears between core copper and a foreign pad."""
@@ -69,10 +73,14 @@ class Checker(_L.Checker):
         self.padnet = None  # E074: net name of each pad (same-net copper is no obstacle); None = off
         self.padc = {}  # E074: pad index -> its own clearance where the board's rules loosen it (fine-pitch parts); {} = off
         m = d.get("mask_mm", 0.0)
-        if 2 * m + 0.01 > self.c:
+        # E088: the mask margin raises the clearance to pads only; track-to-track keeps the rule clearance
+        self.cv = max(self.c, 2 * m + 0.01)  # via mask openings vs pad openings
+        self.cp = self.cv if MASK_PADS_ONLY == 'pads' else self.c
+        if not MASK_PADS_ONLY and 2 * m + 0.01 > self.c:
             self.c = 2 * m + 0.01
+            self.cp = self.c
         if edge_gap is None:
-            self.gap = max(max(self.c, 0.3), d.get("edge_mm", 0.0) + 0.01) + self.w / 2
+            self.gap = max(max(self.cp, 0.3), d.get("edge_mm", 0.0) + 0.01) + self.w / 2
 
 LAYERS = ["F.Cu", "B.Cu"]
 
@@ -108,7 +116,7 @@ def exempt_hit(rect, exempt):
 def _violations(self, poly, layer, net, exempt=()):
     n = 0
     x0, y0, x1, y1 = self.bbox
-    r = self.w / 2 + self.c
+    r = self.w / 2 + self.cp
     for p in poly:
         if not (x0 + self.gap <= p[0] <= x1 - self.gap and y0 + self.gap <= p[1] <= y1 - self.gap):
             n += 1

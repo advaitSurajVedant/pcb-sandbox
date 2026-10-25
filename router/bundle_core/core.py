@@ -121,6 +121,13 @@ def plan(path, required=None, core_s=None):
     d["conns"] = [c for c in d["conns"] if c["net"] not in odd]
     d["deadline"] = t0 + core_s if core_s else None
     canon_layers(d, path)
+    if model.OWN_CLASSES:  # E088: worst case over the nets this core routes, not over every class on the board
+        nets = {c["net"] for c in d["conns"]}
+        nc = {n: v for n, v in d["netcls"].items() if n in nets}
+        d["netcls"] = nc
+        if nc:
+            d["width"] = max(v[0] for v in nc.values())
+            d["clearance"] = max(v[1] for v in nc.values())
     d["mask_mm"] = keepout.pad_to_mask_mm(path)
     d["edge_mm"] = keepout.board_minima(Path(path).with_suffix(".kicad_pro")).get("min_copper_edge_clearance", 0.0)
     mn = keepout.board_minima(Path(path).with_suffix(".kicad_pro"))

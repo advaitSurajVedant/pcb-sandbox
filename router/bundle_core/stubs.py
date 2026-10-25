@@ -16,8 +16,8 @@ class Index:
         self.cell = cell
         self.h = {}
         for i, (rect, ly) in enumerate(ck.pads):
-            for ix in range(int((rect[0] - ck.c - ck.w) // cell), int((rect[2] + ck.c + ck.w) // cell) + 1):
-                for iy in range(int((rect[1] - ck.c - ck.w) // cell), int((rect[3] + ck.c + ck.w) // cell) + 1):
+            for ix in range(int((rect[0] - ck.cp - ck.w) // cell), int((rect[2] + ck.cp + ck.w) // cell) + 1):
+                for iy in range(int((rect[1] - ck.cp - ck.w) // cell), int((rect[3] + ck.cp + ck.w) // cell) + 1):
                     self.h.setdefault((ix, iy), []).append(i)
 
     def near(self, p):
@@ -55,7 +55,7 @@ def _pt_ok(ck, ix, p, layer, net, exempt):
     x0, y0, x1, y1 = ck.bbox
     if not (x0 + ck.gap <= p[0] <= x1 - ck.gap and y0 + ck.gap <= p[1] <= y1 - ck.gap):
         return False
-    r = ck.w / 2 + ck.c
+    r = ck.w / 2 + ck.cp
     for i in ix.near(p):
         rect, ly = ck.pads[i]
         if ly and layer not in ly:
@@ -175,7 +175,7 @@ def _via_ok(ck, ix, p, net, via):
     g = ck.gap + (dia - ck.w) / 2
     if not (x0 + g <= p[0] <= x1 - g and y0 + g <= p[1] <= y1 - g):
         return False
-    r = dia / 2 + ck.c
+    r = dia / 2 + ck.cv
     for i in ix.near(p):
         rect, _ly = ck.pads[i]
         if pt_rect(p, rect) < r:
