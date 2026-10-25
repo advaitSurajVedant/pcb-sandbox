@@ -37,11 +37,11 @@
    "note": "nocut run: wires-cause freed PSLab 7 (59->31 opens), karabas 0 (39->38), P8000 2 (17->15) = 9 of 62, bar 10; 0 new DRC kept; 12 rejects: Track+Via short 8, clearance Track+Via 5, Track+Track short 4, clearance Track+Track 2"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bundle mover's path laying is the part that still fails, on vias: with zone refill, hole clearance and no corner cutting (BUNDLE_REFILL, BUNDLE_HOLES, BUNDLE_NOCUT) it frees 9 of the 62 wires-blocked connections (PSLab 7, P8000 2, karabas-nano 0; bar 10), 0 new shorts or DRC errors in the moves it keeps. Its 12 rejected moves fail mostly on track-to-via (8 shorts, 5 clearance), then track-to-…",
  "created": "2026-10-25T11:13:41",
  "by": "lead",
  "cycle": "20261025-111122-c1",
@@ -73,9 +73,16 @@
    "by": "lead",
    "cycle": "20261025-141150-c1",
    "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-25T15:04:22",
+   "by": "lead",
+   "cycle": "20261025-144951-c1",
+   "what": "stopped: The bundle mover's path laying is the part that still fails, on vias: with zone refill, hole clearance and no corner cutting (BUNDLE_REFILL, BUNDLE_HOLES, BUNDLE_NOCUT) it frees 9 of the 62 wires-blocked connections (PSLab 7, P8000 2, karabas-nano 0; bar 10), 0 new shorts or DRC errors in…"
   }
  ],
  "directives": [
   "D002"
- ]
+ ],
+ "ended": "2026-10-25T15:04:22"
 }

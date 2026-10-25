@@ -1,0 +1,47 @@
+{
+ "id": "E107",
+ "title": "Bundle mover lays around vias: its path check blocks every via with its clearance, so the moves rejected for track-to-via shorts pass",
+ "directive": "D003",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The mover's lay() blocks other wires' cells and holes but not vias at their full pad size plus clearance, so a moved or new path runs through a via and the full check rejects it. If lay() blocks every via (pad radius + the net class clearance, on every layer it spans) and tries the next path on a reject, most of the 12 rejected moves pass and PSLab and P8000 free at least 12 of 62.",
+ "change": "router/bundle_finish (blocked.py / lay()): vias blocked with their pad size plus clearance on all their layers, behind a new switch BUNDLE_VIAS=1 (with BUNDLE_REFILL, BUNDLE_HOLES, BUNDLE_NOCUT on); a rejected path tries the next one. Default behaviour unchanged.",
+ "check": "scripts/e101_run3.sh (450 s per board) on Router v40's stored PSLab, karabas-nano, P8000 with BUNDLE_VIAS on vs E101's nocut run (9 freed). Pre-ruled: at least 12 of 62 wires opens freed, 0 new shorts, 0 new DRC errors -> register the bundle-finish version (v40 + finisher after its fallback, switches named) for the Referee; fewer -> stop, the lesson names the rule that still rejects.",
+ "budget": 2,
+ "why_budget": "1 fix lay() + rerun the 3 boards (fits one step, as E101 s3 did), 1 read and register or stop",
+ "why_new": "E101 fixed the zone, hole and corner rules (8 then 9 freed) and its last run names the one rule that still rejects: laid paths hit vias. This changes only how lay() sees vias.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T15:04:23",
+ "by": "lead",
+ "cycle": "20261025-144951-c1",
+ "similar": [
+  {
+   "id": "E101",
+   "score": 0.47
+  },
+  {
+   "id": "E073",
+   "score": 0.28
+  },
+  {
+   "id": "E066",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "wires on PSLab, P8000: 41 of Router v40's opens are blocked by other nets' wires (24/17); the bundle mover frees 9 of 62 (E101); 12 of its moves are rejected, mostly track-to-via (8 shorts, 5 clearance)",
+ "history": [
+  {
+   "when": "2026-10-25T15:04:23",
+   "by": "lead",
+   "cycle": "20261025-144951-c1",
+   "what": "created"
+  }
+ ]
+}

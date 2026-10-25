@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When we move wires aside to make room for a new connection, move whole bundles together where we can, so a repair disturbs less of the board.",
- "plan": "Measured: our bundle mover freed 0 of the 62 connections that other wires block on three boards; every move it judged free was rejected by the full rule check afterwards, and on one board it tried nothing in 8 minutes. New experiment E101 (starts this cycle): find which rule rejects those moves, make the mover check that rule itself and try the next move instead of giving up. If it frees at least 10 of the 62 with no new rule errors, it goes to the Referee; else we stop with the rule named.",
+ "plan": "Our bundle mover now frees 9 of the 62 connections other wires block on three boards (E101, bar 10, stopped). The moves it still loses are rejected because their new paths run into vias. Next (E107, starts this cycle): the mover treats every via with its clearance as an obstacle and tries another path when one fails, then reruns the three boards. At least 12 of 62 freed with no new rule errors goes to the Referee; else we stop with the rule named.",
  "question": "",
  "experiments": [
   "E059",
@@ -29,7 +29,8 @@
   "E097",
   "E098",
   "E100",
-  "E101"
+  "E101",
+  "E107"
  ],
  "result": "",
  "owner_note": "",
@@ -213,6 +214,18 @@
    "by": "lead",
    "cycle": "20261025-111122-c1",
    "what": "read: Measured: our bundle mover freed 0 of the 62 connections that other wires block on three boards; every move it judged free was rejected by the full rule check afterwards, and on one board it tried nothing in 8 minutes. New experiment E101 (starts this cycle): find which rule rejects those mov…"
+  },
+  {
+   "when": "2026-10-25T15:04:23",
+   "by": "lead",
+   "cycle": "20261025-144951-c1",
+   "what": "experiment E107: Bundle mover lays around vias: its path check blocks every via with its clearance, so the moves rejected for track-to-via shorts pass"
+  },
+  {
+   "when": "2026-10-25T15:04:39",
+   "by": "lead",
+   "cycle": "20261025-144951-c1",
+   "what": "read: Our bundle mover now frees 9 of the 62 connections other wires block on three boards (E101, bar 10, stopped). The moves it still loses are rejected because their new paths run into vias. Next (E107, starts this cycle): the mover treats every via with its clearance as an obstacle and tries ano…"
   }
  ]
 }
