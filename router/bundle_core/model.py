@@ -4,6 +4,8 @@ Rule set: pitch = worst-case track width + worst-case clearance over the board's
 spacing is legal for any class pair. The coarse grid (cell = 4 pitches) holds per-layer side capacities in lanes;
 obstacles are pads, existing copper, keep-outs and the board edge.
 """
+import os
+
 from router.fr_keepout import coarse_grid
 from router.fr_keepout import lanes as _L
 
@@ -60,6 +62,7 @@ class KeptDict(dict):
 
 
 MASK_PADS_ONLY = 'vias'  # 'vias': mask margin only for vias; 'pads': for tracks vs pads too; False: old.  E088: mask margin only against pads
+MASK_TRACK_PAD = os.environ.get("PCB_E096", "0") == "1"  # E096: track-to-foreign-pad gap = mask margin + 0.01 (the DSN's floor), no mask bridge
 OWN_CLASSES = True  # E088: width/clearance from the bus nets' own classes
 
 
@@ -76,6 +79,8 @@ class Checker(_L.Checker):
         # E088: the mask margin raises the clearance to pads only; track-to-track keeps the rule clearance
         self.cv = max(self.c, 2 * m + 0.01)  # via mask openings vs pad openings
         self.cp = self.cv if MASK_PADS_ONLY == 'pads' else self.c
+        if MASK_TRACK_PAD:
+            self.cp = max(self.c, m + 0.01)
         if not MASK_PADS_ONLY and 2 * m + 0.01 > self.c:
             self.c = 2 * m + 0.01
             self.cp = self.c
