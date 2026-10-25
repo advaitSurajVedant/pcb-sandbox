@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: builder says a time switch's freed time lands in another stage (E108 → fallback+pour, not FR) → decide from last stage table, launch as built; budget --add](plan_builder_says_freed_time_lands_elsewhere.md) — 10-25
 - [PLAN: builder launch step made its own ready p0 "poll/read" task → close as dup of the deferred read, job id + budget +1 on it](plan_launch_step_makes_duplicate_read_task.md) — E105 10-25
 - [PLAN: launcher run as `python router/x.py` died "No module named router" (E105) → dry with the exact gpu-run form; relaunch → re-chain read](plan_launcher_script_import_dry_as_job_runs.md) — 10-25
 - [PLAN: time split tested at long budget → at 600 s its reserve floor skipped FR (E105 -25 s); read's GO = clock ≥ champion's + 600 s dry](plan_time_reserve_floor_skips_fr_small_budget.md) — 10-25
