@@ -1,0 +1,69 @@
+{
+ "id": "E100",
+ "title": "Layer or path: force each of our buses onto the designer's layer and see whether Router v40 then finishes the bus boards",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "If the layer is the gap, our own bus paths with each bus forced onto the layer the designer used for it (an oracle, read from the designer's copper) let Router v40 finish about as well as the designer's buses; if the boards still end near arm 3, the corridor or the number of buses laid is the gap, not the layer.",
+ "change": "router/bundle_core: an opt-in switch (default off) that sets each bus's layer from the designer's copper of its nets (majority by length) instead of the core's own choice; nothing else changes. Launcher arm 3O = core with the switch, then v40, hand-off as E096 arm 3; job arms 0, 3, 3O on the 3 bus boards of E091. Measure-only for D003: for v40's own 'wires' opens on PSLab, karabas-nano and P8000 (62 of 72), say why the E066 bundle finisher did not free them (no bundle found, shift collides, shift legal but path still blocked) from its stored logs or a rerun.",
+ "check": "Per board, arms 0/3/3O: open connections after v40 by autopsy, shorts, DRC errors, bus nets laid, share of bus copper on the designer's layer. Pre-ruled: 3O at most half of arm 3's opens on at least 2 of 3 boards with 0 new shorts -> the layer is the gap, next experiment picks each bus's layer by a plain rule learned from designers (not the corridor cost); 3O within 25% of arm 3 -> the corridor or coverage is the gap, next measure forces the designer's corridor; core lays 30% fewer buses with the switch -> our legality on that layer is the limit, report which rule blocks.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E098 steered the core's cost with a network and never got the layer right (35%); this forces the designer's layer exactly, so it measures whether the layer matters at all, which no experiment has tested.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-25T10:27:04",
+   "cycle": "20261025-102201-c1",
+   "by": "builder",
+   "note": "add oracle-layer switch, dry core on 3 bus boards, launcher, D003 measure"
+  },
+  {
+   "when": "2026-10-25T10:46:53",
+   "cycle": "20261025-102201-c1",
+   "by": "builder",
+   "note": "Dry (core alone, switch on vs off; share on designer layer / nets laid): bobc 0.60->0.35 / 12->11; clock_cb2 0.47->0.58 / 18->14; 120-channel 0.26->0.19 / 28->28. Forcing the corridor layer does not put drawn copper on it. D003 (finisher rerun 450 s, 62 wires opens): shift legal but DRC rejects 21,…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T10:24:38",
+ "by": "lead",
+ "cycle": "20261025-102201-c1",
+ "similar": [
+  {
+   "id": "E086",
+   "score": 0.47
+  },
+  {
+   "id": "E097",
+   "score": 0.44
+  },
+  {
+   "id": "E092",
+   "score": 0.43
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_120-channel-test-board, bobc_matrix_clock: with our buses the boards end 40 and 35 open (newly open nets crossed by our bus copper in 7 of 13 and 10 of 15), with the designer's buses 0; our buses sit on the designer's layer for 26% and 60% of their length and the network could raise that only to 35%",
+ "history": [
+  {
+   "when": "2026-10-25T10:24:38",
+   "by": "lead",
+   "cycle": "20261025-102201-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-25T10:24:51",
+   "by": "lead",
+   "cycle": "20261025-102201-c1",
+   "what": "also carries out D003"
+  }
+ ],
+ "directives": [
+  "D003"
+ ]
+}

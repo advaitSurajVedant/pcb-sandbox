@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When existing routes must move to make room for a new one, move whole bundles together rather than single wires, to keep repairs cheap.",
- "plan": "Measured (E097): Freerouting gets our bus wires as movable but never moves them, and in 7 of 13 and 10 of 15 cases the connection it then loses is crossed by one of our buses. E098's first step also measures, for each of those connections, whether shifting the whole bus aside by one or two track widths (as a block, still legal) clears its path; if it clears most, the next experiment builds that bundle move into our bus router, if not, the bus paths themselves (E098) are the fix.",
+ "reading": "When existing routes must move to make room for a new one, move whole bundles together rather than single wires, to keep repairs cheap in the long run.",
+ "plan": "Measured (E098): moving the whole bus that blocks a connection aside by one or two track widths frees only 3 of 19 blocked connections on the two bus boards, so bundle moves don't rescue our bus paths. E100 now checks the same idea on Router v40's own boards: of its 62 connections blocked by other wires on three boards, why the bundle finisher of E066 did not free them (no bundle found, the move collides, or the path stays blocked).",
  "question": "",
  "experiments": [
   "E059",
@@ -27,7 +27,8 @@
   "E092",
   "E096",
   "E097",
-  "E098"
+  "E098",
+  "E100"
  ],
  "result": "",
  "owner_note": "",
@@ -187,6 +188,12 @@
    "by": "lead",
    "cycle": "20261024-202607-c1",
    "what": "read: Measured (E097): Freerouting gets our bus wires as movable but never moves them, and in 7 of 13 and 10 of 15 cases the connection it then loses is crossed by one of our buses. E098's first step also measures, for each of those connections, whether shifting the whole bus aside by one or two tr…"
+  },
+  {
+   "when": "2026-10-25T10:24:51",
+   "by": "lead",
+   "cycle": "20261025-102201-c1",
+   "what": "read: Measured (E098): moving the whole bus that blocks a connection aside by one or two track widths frees only 3 of 19 blocked connections on the two bus boards, so bundle moves don't rescue our bus paths. E100 now checks the same idea on Router v40's own boards: of its 62 connections blocked by…"
   }
  ]
 }

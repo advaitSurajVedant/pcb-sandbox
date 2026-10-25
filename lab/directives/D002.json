@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way designers think: lay connections that run together as parallel buses and leave few small unusable gaps, so later repairs are cheap and whole sections are easy to move.",
- "plan": "Our bus wires are legal now and Freerouting may move them, but they take other paths and layers than the designer's (on the designer's layer for 17% of their length on the 120-channel board), and the board ends no better (40 open with them, 40 without; 0 with the designer's buses). New experiment E098 steers our bus router with the network that learned designers' corridors, so each bus takes the designer-like path and layer; first step next builder step: build it and measure the layer match on stored boards, then a full test against Router v40 alone.",
+ "reading": "Route the way people do: lay connections as parallel buses with few small useless gaps, so later repairs are cheap and whole sections can be moved.",
+ "plan": "Steering our buses with the network that learned designers' paths failed (E098: on the designer's layer for 35% of their length at best, the bar was 50%). Now E100 measures the cause directly: our own bus paths, but each bus forced onto the layer the designer used, then Router v40. If that finishes the boards, the next experiment picks layers like designers do; if not, the bus path itself is the next thing to copy. First step this cycle or the next.",
  "question": "",
  "experiments": [
   "E059",
@@ -31,7 +31,8 @@
   "E092",
   "E096",
   "E097",
-  "E098"
+  "E098",
+  "E100"
  ],
  "result": "",
  "owner_note": "",
@@ -281,6 +282,18 @@
    "by": "lead",
    "cycle": "20261024-202607-c1",
    "what": "read: Our bus wires are legal now and Freerouting may move them, but they take other paths and layers than the designer's (on the designer's layer for 17% of their length on the 120-channel board), and the board ends no better (40 open with them, 40 without; 0 with the designer's buses). New experi…"
+  },
+  {
+   "when": "2026-10-25T10:24:38",
+   "by": "lead",
+   "cycle": "20261025-102201-c1",
+   "what": "experiment E100: Layer or path: force each of our buses onto the designer's layer and see whether Router v40 then finishes the bus boards"
+  },
+  {
+   "when": "2026-10-25T10:24:51",
+   "by": "lead",
+   "cycle": "20261025-102201-c1",
+   "what": "read: Steering our buses with the network that learned designers' paths failed (E098: on the designer's layer for 35% of their length at best, the bar was 50%). Now E100 measures the cause directly: our own bus paths, but each bus forced onto the layer the designer used, then Router v40. If that fi…"
   }
  ]
 }
