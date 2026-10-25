@@ -21,6 +21,8 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
     finally:
         L._pad_to_pad = old
         L.Checker = old_ck
+    for ln in lanes:
+        ln.setdefault("src", "ribbon")
     st["ribbons_found"] = len(ribbons)
     st["stub_fail_head"] = holder.get("fail_head", 0)
     st["stub_fail_tail"] = holder.get("fail_tail", 0)
@@ -49,13 +51,13 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
             a, b = c["a"], c["b"]
             ok = False
             stubs.LAST_CAP[0] = False
-            for layer in ("F.Cu", "B.Cu"):
+            for layer in _layer_order(c["net"]):
                 if not (L._pad_on_layer(ck, a, layer) and L._pad_on_layer(ck, b, layer)):
                     continue
                 poly = stubs.stub(ck, ix, layer, c["net"], a, b, (a, b), step=ck.w + ck.c, max_exp=12000)
                 if poly and len(poly) >= 2:
                     ck.keep_lane(poly, layer, c["net"])
-                    lanes.append({"net": c["net"], "layer": layer, "poly": poly, "conn": cid,
+                    lanes.append({"net": c["net"], "layer": layer, "poly": poly, "conn": cid, "src": "direct",
                                   "width": d.get("netcls", {}).get(c["net"], (d["width"],))[0]})
                     st["direct_conns"] += 1
                     ok = True
@@ -69,7 +71,7 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
                     wd = d.get("netcls", {}).get(c["net"], (d["width"],))[0]
                     for ly, pl in runs:
                         ck.keep_lane(pl, ly, c["net"])
-                        lanes.append({"net": c["net"], "layer": ly, "poly": pl, "conn": cid, "width": wd})
+                        lanes.append({"net": c["net"], "layer": ly, "poly": pl, "conn": cid, "width": wd, "src": "via"})
                     for v in vs:
                         ck.vias.append((v, c["net"]))
                         vias.append((v[0], v[1], c["net"]))
@@ -103,6 +105,7 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
             L.Checker = old_ck
     st["vias"] = vias
     st["via_owner"] = via_owner
+    _e100_dump(lanes, placed, ribbons, by_id)
     st["core_total"] = len({ln["conn"] for ln in lanes})
     return lanes, st
 
@@ -114,7 +117,7 @@ def _len(c):
 def _probe(ck, ix, c, via, half=True, confine=None):
     """Path for connection c on checker ck as ([(layer, poly)], [via points]) or None (a probe: nothing is kept)."""
     a, b = c["a"], c["b"]
-    for layer in ("F.Cu", "B.Cu"):
+    for layer in _layer_order(c["net"]):
         if L._pad_on_layer(ck, a, layer) and L._pad_on_layer(ck, b, layer):
             poly = stubs.stub(ck, ix, layer, c["net"], a, b, (a, b), step=ck.w + ck.c, max_exp=12000, confine=confine)
             if poly and len(poly) >= 2:
@@ -167,7 +170,7 @@ def _add(d, ck, c, runs, vs, lanes, vias, via_owner):
     wd = d.get("netcls", {}).get(c["net"], (d["width"],))[0]
     for ly, pl in runs:
         ck.keep_lane(pl, ly, c["net"])
-        lanes.append({"net": c["net"], "layer": ly, "poly": pl, "conn": c["id"], "width": wd})
+        lanes.append({"net": c["net"], "layer": ly, "poly": pl, "conn": c["id"], "width": wd, "src": "free"})
     for v in vs:
         ck.vias.append((v, c["net"]))
         vias.append((v[0], v[1], c["net"]))
@@ -237,3 +240,47 @@ def frees_room(d, ck, ix, lanes, vias, via_owner, todo, by_id=None, stat=None, m
             via_owner[:] = [via_owner[i] for i in keep_idx]
             _rebuild(d, ck, lanes, vias, via_owner)
     return gone
+
+
+def _e100_dump(lanes, placed, ribbons, by_id):
+    """E100 (only with PCB_E100_ORACLE_LAYER=1): print the off-designer-layer length of the drawn lanes by source."""
+    from . import corridor
+    if not (corridor.ORACLE and corridor.SRC["path"]):
+        return
+    ol = corridor._oracle_layers()
+    held = {}
+    for p in placed:
+        for cid in ribbons[p["group"]]["conns"]:
+            held[cid] = p["layer"]
+    tot = {}
+    for ln in lanes:
+        want = ol.get(ln["net"])
+        pl = ln["poly"]
+        n = sum(math.hypot(pl[i + 1][0] - pl[i][0], pl[i + 1][1] - pl[i][1]) for i in range(len(pl) - 1))
+        h = held.get(ln["conn"])
+        if want is None:
+            k = "no_designer_copper"
+        elif ln["layer"] == want:
+            k = "on"
+        elif h is not None and h != want:
+            k = "off:corridor_not_" + want[:1]
+        else:
+            k = "off:" + ln["src"] + (":corridor_ok" if h == want else ":no_corridor")
+        tot[k] = round(tot.get(k, 0.0) + n, 1)
+    print("E100 offlayer:", tot)
+
+
+_OL = {}
+_PREF = __import__("os").environ.get("PCB_E100_PREF", "") == "1"  # tried: no gain, off
+
+
+def _layer_order(net):
+    """('F.Cu', 'B.Cu'), or with PCB_E100_ORACLE_LAYER=1 the designer's layer for the net first (E100, default off)."""
+    from . import corridor
+    if not (corridor.ORACLE and corridor.SRC["path"] and _PREF):
+        return ("F.Cu", "B.Cu")
+    if corridor.SRC["path"] not in _OL:
+        _OL.clear()
+        _OL[corridor.SRC["path"]] = corridor._oracle_layers()
+    w = _OL[corridor.SRC["path"]].get(net)
+    return ("B.Cu", "F.Cu") if w == "B.Cu" else ("F.Cu", "B.Cu")
