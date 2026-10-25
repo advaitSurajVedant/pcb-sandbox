@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from router import e102_launch as L
 
 BUDGETS = {"Aleste": 4956, "karabas": 1839}
