@@ -8,6 +8,10 @@ while they still make progress: they stop when the last STOP_AFTER rounds gained
 from router.fr_keepout import fallback, reroute, ripup
 
 ENABLED = False
+WINDOW = False        # E102 (v50): loops stop when no connection was made in the last WINDOW_S
+WINDOW_S = 60.0
+MIN_WINDOW_S = 60.0
+WINDOW_FRAC = 0.02
 REF_BUDGET_S = 300.0
 # (module, attribute) -> the old fixed seconds
 _LIMITS = {(reroute, "MAX_FR_S"): 120.0, (fallback, "PER_CONN_S"): 40.0,
@@ -18,6 +22,22 @@ MAX_ROUNDS_PROGRESS = 40  # reroute rounds cap while progress continues (each ro
 
 def share(old_s: float, budget_s: float) -> float:
     return max(old_s, old_s / REF_BUDGET_S * budget_s)
+
+
+def stalled(t_gain: float) -> bool:
+    """E102: True when window mode is on and nothing was connected since t_gain (a time.monotonic() value)."""
+    import time
+    return WINDOW and time.monotonic() - t_gain > WINDOW_S
+
+
+def apply_window(budget_s: float) -> dict:
+    """E102 (v50): per-item limits stay at v40's seconds; every repair loop runs while it connected something in its
+    last max(60 s, 2 % of the budget)."""
+    global ENABLED, WINDOW, WINDOW_S
+    ENABLED, WINDOW = True, True
+    WINDOW_S = max(MIN_WINDOW_S, WINDOW_FRAC * budget_s)
+    reroute.PROGRESS_LOOP = fallback.PROGRESS_LOOP = ripup.PROGRESS_LOOP = True
+    return {"window_s": round(WINDOW_S, 1)}
 
 
 def apply(budget_s: float) -> dict:

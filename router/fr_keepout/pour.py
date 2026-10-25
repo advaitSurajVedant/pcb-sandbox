@@ -16,6 +16,17 @@ from eval import drc, kicad_py, metrics
 from router.fr_keepout import fallback
 
 HELPER = Path(__file__).with_name("pour_pcbnew.py")
+
+def _window() -> bool:
+    from router.fr_keepout import shares
+    return shares.WINDOW
+
+
+def _stalled(t_gain, clock=time.monotonic) -> bool:
+    from router.fr_keepout import shares
+    return shares.WINDOW and clock() - t_gain > shares.WINDOW_S
+
+
 RESERVE_S = 30.0     # `route` keeps this much of the budget for the pass when it is on
 MIN_S = 20.0         # a trial = save + refill + DRC
 ENABLED = False      # `--power-pour`
@@ -56,7 +67,11 @@ def power_pour(out, input_board, deadline: float, clock=time.monotonic) -> dict:
         if input_board.with_suffix(ext).exists():
             shutil.copyfile(input_board.with_suffix(ext), cand.with_suffix(ext))
     pro = input_board.with_suffix(".kicad_pro")
+    t_gain = clock()
     for net in open_nets(cur[0]):
+        if _stalled(t_gain, clock):
+            info["stopped"] = "no progress (window)"
+            break
         info["nets"].append(net)
         try:
             order = _pcbnew(["layers", str(out), net])["order"]
@@ -79,6 +94,7 @@ def power_pour(out, input_board, deadline: float, clock=time.monotonic) -> dict:
                 cand.replace(out)
                 cur = new
                 info["kept"].append(f"{net}@{lay}")
+                t_gain = clock()
                 break
         if info.get("timeout"):
             break

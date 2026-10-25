@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E099 gave every stage a share and stopped loops after two rounds without gain; its reroute ate 1509 s for 0. This checks progress per minute and moves the unused time to the one stage that connected (fallback), measured per stage on the same import.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T12:14:16",
+   "cycle": "20261025-120904-c1",
+   "by": "builder",
+   "note": "build v50: no-progress window in repair loops; launcher e102_launch from e099_launch; start mode snapshot (after-import board of e099 off arm)"
+  },
+  {
+   "when": "2026-10-25T12:23:45",
+   "cycle": "20261025-120904-c1",
+   "by": "builder",
+   "note": "start mode: FULL runs (v40 later stages cannot start from a snapshot file without a refactor); both arms in parallel from the same input; compare connected_after_import in summary.json"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

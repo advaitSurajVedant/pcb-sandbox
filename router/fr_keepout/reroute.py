@@ -15,6 +15,17 @@ from eval import drc, kicad_py, metrics, sexpr
 from eval.baselines import freerouting as base
 from router.fr_keepout import keepout, legalize
 
+
+def _window() -> bool:
+    from router.fr_keepout import shares
+    return shares.WINDOW
+
+
+def _stalled(t_gain, clock=time.monotonic) -> bool:
+    from router.fr_keepout import shares
+    return shares.WINDOW and clock() - t_gain > shares.WINDOW_S
+
+
 MIN_S = 60.0       # skip the pass when less budget than this remains
 RESERVE_S = 60.0   # kept for import-ses + legalize + clear_starved after Freerouting
 MAX_ROUNDS = 3
@@ -87,6 +98,7 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
     spots = list(spots)
     cur = out
     stall = 0
+    t_gain = time.monotonic()
     if PROGRESS_LOOP and rounds == MAX_ROUNDS:
         rounds = 40
     for n in range(rounds):
@@ -148,9 +160,13 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
             out.write_text(cand.read_text())
             rd["accepted"] = True
             stall = 0
+            t_gain = time.monotonic()
         else:
             stall += 1
-            if PROGRESS_LOOP and stall >= 2:
+            if _stalled(t_gain):
+                info["stopped"] = "no progress (window)"
+                break
+            if PROGRESS_LOOP and not _window() and stall >= 2:
                 info["stopped"] = "no progress"
                 break
             if not st["deleted"] and sc2 == best:

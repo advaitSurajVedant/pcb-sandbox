@@ -50,13 +50,14 @@ DANGLING_RESERVE_S = 40.0  # kept from the pipeline for the stub cleaner when it
 FINISH_S = 0.0  # pcb-bcw0 (v37): `--finisher S` keeps S seconds after v34's pipeline for finisher.finish_inplace
 
 
+PROGRESS_WINDOW = False  # E102 (v50): `--progress-window` (with --time-shares): every repair loop stops after max(60 s, 2 %) without a connection
 TIME_SHARES = False  # E099 (v49): `--time-shares` makes the fixed limits shares of the budget (shares.py)
 
 
 def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     """v40's route; with --bundle-finish (E066) the bundle finisher acts last on a board that still has opens."""
     if TIME_SHARES:
-        print('time shares: %s' % shares.apply(budget_s), file=sys.stderr, flush=True)
+        print('time shares: %s' % (shares.apply_window(budget_s) if PROGRESS_WINDOW else shares.apply(budget_s)), file=sys.stderr, flush=True)
     t0 = time.monotonic()
     info = _route_v40(inp, out, budget_s, seed)
     if bundle_step.ENABLED:
@@ -343,6 +344,48 @@ POST_GUARD = 1.5  # a try starts only if the time left >= POST_GUARD x the first
 POST_SLACK_S = 60.0
 
 
+def _gained(i: dict) -> int:
+    f = i.get("fallback") or {}
+    return int(f.get("added") or 0) + int((i.get("grid_ripup") or {}).get("kept") or 0) + int((i.get("fr_ripup") or {}).get("kept") or 0)
+
+
+def _again(info: dict, inp, out, work, t0: float, budget_s: float) -> list:
+    """E102: while the last fallback/rip-up pass connected something and time is left, run both again."""
+    log, prev = [], _gained(info)
+    end = t0 + budget_s - FALLBACK_MARGIN_S
+    rules = work / "input.kicad_pcb"
+    while prev > 0 and end - time.monotonic() >= fallback.MIN_S + 10.0:
+        rec: dict = {"round": len(log) + 1}
+        log.append(rec)
+        t1 = time.monotonic()
+        try:
+            if FALLBACK:
+                fb = fallback.fallback(out, rules, end)
+                rec["fallback_added"] = int(fb.get("added") or 0)
+            if (repair.FR_RIPUP or GRID_RIPUP) and end - time.monotonic() >= 40.0:
+                from eval import metrics as _m
+                from router.fr_keepout import ripup as _rip
+
+                def _key(p):
+                    if repair.FR_RIPUP_DRC:
+                        return reroute._score(p, rules, work)
+                    t = _m.tiers(inp, p)
+                    rj = t["detail"].get("required_joins") or {}
+                    return (t["T1_shorts"] or 0, (rj.get("suite_nets") or 0) - (rj.get("made") or 0), t["T3_drc_errors"] or 0)
+                if GRID_RIPUP:
+                    rec["grid_kept"] = _rip.ripup(out, rules, work, end, _key)["kept"]
+                if repair.FR_RIPUP:
+                    rec["fr_kept"] = _rip.ripup_fr(out, rules, work, end, _key, NO_FANOUT)["kept"]
+        except Exception as e:  # noqa: BLE001  optional pass
+            rec["error"] = f"{type(e).__name__}: {str(e)[:120]}"
+            break
+        rec["s"] = round(time.monotonic() - t1, 1)
+        prev = rec.get("fallback_added", 0) + rec.get("grid_kept", 0) + rec.get("fr_kept", 0)
+        rec["gained"] = prev
+    snaps.snap(out, "again")
+    return log
+
+
 def _post_retry(info: dict, out, t0: float, budget_s: float) -> dict:
     r = _post_retry0(info, out, t0, budget_s)
     if POST_RETRIES > 0:
@@ -408,6 +451,8 @@ def _post_retry0(info: dict, out, t0: float, budget_s: float) -> dict:
                 out.write_bytes(best_bytes)
             rec["s"] = round(time.monotonic() - t1, 1)
             log.append(rec)
+            if shares.WINDOW and not rec["kept"]:
+                break
             print("post-retry %d: score %s, %.0f s, kept %s" % (k, rec.get("score"), rec["s"],
                   "yes" if rec["kept"] else "no"), file=sys.stderr, flush=True)
         info["post_retry_final"] = list(best)
@@ -639,7 +684,7 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                         return (t["T1_shorts"] or 0, (rj.get("suite_nets") or 0) - (rj.get("made") or 0),
                                 t["T3_drc_errors"] or 0)
                     if GRID_RIPUP:
-                        gdl = min(t0 + budget_s - FALLBACK_MARGIN_S, time.monotonic() + (shares.share(GRID_RIPUP_S, budget_s) if shares.ENABLED else GRID_RIPUP_S))
+                        gdl = min(t0 + budget_s - FALLBACK_MARGIN_S, time.monotonic() + (budget_s if shares.WINDOW else shares.share(GRID_RIPUP_S, budget_s) if shares.ENABLED else GRID_RIPUP_S))
                         info["grid_ripup"] = _rip.ripup(out, work / "input.kicad_pcb", work, gdl, _key)
                         print("grid_ripup: attempts=%d kept=%d" % (len(info["grid_ripup"]["attempts"]),
                               info["grid_ripup"]["kept"]), file=sys.stderr, flush=True)
@@ -657,6 +702,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                         _b.compute_sub(inp) if budget_s - (time.monotonic() - t0) > bundle_ripup.MIN_S + 25 else None)
                 except Exception as e:  # optional pass: never lose the routed board to it
                     info["bundle_ripup"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+            if shares.WINDOW:  # E102: the stages that connected run again while time is left
+                info["again"] = _again(info, inp, out, work, t0, budget_s)
         else:
             info["legalize"] = "skipped (time)"
     else:
@@ -683,6 +730,9 @@ if __name__ == "__main__":
     if "--time-shares" in a:
         a.remove("--time-shares")
         TIME_SHARES = True
+    if "--progress-window" in a:
+        a.remove("--progress-window")
+        PROGRESS_WINDOW = True
     if "--board-rules" in a:
         a.remove("--board-rules")
         board_rules.ENABLED = True
