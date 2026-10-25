@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: diagnose task's options → rg runs/referee/*/summary.txt first (tp8m stages excluded Aleste (c)); Referee job w/o task → p2 read task](plan_stage_table_answers_diagnose_part_before_builder_step.md) — E093 10-24
 - [PLAN: new router/ launch script refused by gpu-run (uncommitted) → exp budget +2, append launch cmd, gate read behind another task](plan_launch_script_uncommitted_extend_and_gate_read.md) — E092 10-24
 - [PLAN: core misses count bar but count rose 6x, hand-off never shown to help → stop per rule, diagnose arm 3 vs champion before widening](plan_core_count_rose_but_handoff_unproven_diagnose_handoff_first.md) — E091→E092 10-24
 - [PLAN: exp new | tail hid the "created" line → retry made a duplicate (E090); check exp list before retry; directive read needs --reading too](plan_exp_new_tail_hides_created_line_check_list_before_retry.md) — E089 10-24
@@ -49,44 +50,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [REVIEW: protected line parks at its last screen → post-mortem, REWRITE [human], defer owner-waiting task; bd --notes REPLACES (use --append-notes)](review_park_protected_line_rewrite_human_and_defer_waiting_task.md) — bcvs 10-23
 - [PLAN: main line parks this read, rest parked/gated → Never-idle 1-change fix on fallback, same-opens-every-run board, untested probe form](plan_never_idle_pick_deterministic_board_untested_probe_form.md) — pcb-jp64 10-23
 - [PLAN: line's last step → a gated task ("starts at M1") with no dep is ready; builder claims it on close → defer it](plan_last_step_defer_gated_ready_task.md) — pcb-31sp 10-23
-- [REVIEW: last milestone needs a line gated by a missed one → park near-certain; [human] "what after park" a step ahead](review_milestone_chain_unreachable_ask_owner_before_park.md) — bcvs M2 MISSED 10-23
-- [PLAN: screen wanted for a milestone table on band X, but reg rule vetoes on a band-Y loss no step fixed → at most N lost, listed](plan_register_for_milestone_table_loosen_small_board_veto.md) — bcvs s11 NRC2016 10-23
-- [REVIEW: builder did only a spec's "optional" item, no gate → count step, append-notes unmet parts in order; PLAN: no easy optional beside a hard change](review_builder_did_only_optional_part_of_spec.md) — bcvs s9 10-23
-- [PLAN: speed step after a constant-factor fix missed → find the linear scan, spec an index in the line's subclass over ALL scanned items](plan_speed_step_index_not_constant_factor_in_subclass.md) — bcvs s10 140→233; skipped exactness check = N+1's 1st item
-- [REVIEW: "fewer opens than champion on N boards" milestone → only champion-unclean boards count; bound it from a peek](review_fewer_opens_milestone_counts_only_champion_unclean.md) — M2 9 of 17, max 4 < 8, 10-23
-- [PLAN: screen half done, step must be picked → peek its rows + summary lines, sum left-reasons, spec the dominant cluster](plan_peek_partial_screen_left_reasons_pick_cluster.md) — bcvs s8 time limit 2161/2480 10-23
-- [REVIEW: share up but boards lost at a later stage → git show diff for a narrowed todo/member list first](review_scope_narrowing_loses_handoff_boards.md) — bcvs s6 10-23
-- [PLAN: core hand-off pass traded share for clean → rip-up+re-route in core, --core-only gate, register made>prev, next screen in read step](plan_core_share_rip_up_reroute_and_queue_next_screen.md) — bcvs s6 10-23
-- [REVIEW: core registered on "none lost" but share < pre-ruled M1 share → count, sum table, expect M1 miss; next = narrower fix](review_core_registered_below_share_bar.md) — bcvs s5 66% 10-23
-- [PLAN: router's board-id lookup broken by harness s0 layout → id order fix + summary key req list/proxy](plan_router_suite_lookup_add_summary_path_key.md) — bcvs s5 10-23
-- [REVIEW: milestone missed in a protected budget → MISSED History line, plain blockers, harness gap first; resum builder rows](review_milestone_missed_in_protected_budget.md) — M1 step 4 10-23
-- [PLAN: milestone step over a band too big for 1 step → builder fixes + its known boards, registers; Referee screen = full band](plan_milestone_step_builder_subset_referee_screen_full_band.md) — M1 39 boards 10-23
-- [REVIEW: pb.py promote refuses with 2 verified_by but 0 ok → check the handoff names it, `pb.py used <name> ok`, then promote](review_pb_promote_needs_used_ok_record.md) — screen pb 10-23
-- [PLAN: milestone metric not in scorer rows (core share) → router prints a summary line + Referee PART 0 frozen read kit](plan_milestone_metric_needs_router_summary_line_and_read_kit.md) — bcvs/yca1 10-23
-- [REVIEW: builder hit turn cap, no handoff → count the step (partial), read work files, next note = unmet done-when first + call sizing](review_turn_cap_from_tokens_and_split_up_front.md) — bcvs s2 10-23
-- [REVIEW: milestone "core does X, fallback the rest, clean >= champion" passes with an inert core → pre-rule a coverage share](review_milestone_trivially_met_by_fallback_add_coverage_share.md) — bcvs 22/617 10-23
-- [PLAN: owner's new plan with its own beads → retitle, step plan to M1 in notes, STEP 0 guards, old line FALLBACK](plan_owner_new_plan_with_own_beads.md) — bundle-core 10-23
-- [REVIEW: pin move queued to vN while v(N+k) screens → note on the pin task: YES re-points the pin (one measuring run)](review_pending_pin_move_repoint_on_screen_yes.md) — d90n/olus 10-23
-- [PLAN: fast loop with a retry lever near 600 s → route-only call + score-only call; stacked stage inside the retry's try](plan_fast_loop_split_route_and_score_calls.md) — vmu9 10-23
-- [PLAN: register rule side clause (no counted X in any row) → scope to rows the lever acts on; other-mode losses = unclean, not veto](plan_register_side_clause_scope_to_lever_mode.md) — fvf0 h1 10-22
-- [PLAN: k-of-N stored-board pre-rule → count only runs of the lever's base version (older base = unreachable bar)](plan_prerule_counts_only_runs_of_the_lever_base.md) — evgl 10-22; retry_final = [shorts, opens, errors]
-- [PLAN: "no lever"/"spread" on unclean boards → router's own end opens vs scorer's unconnected_legal + deleted_copper; a gap = lever](plan_router_vs_scorer_open_gap_is_a_lever.md) — Hort evgl 10-22
-- [PLAN: a screen of a new version is NOT measuring → say so in the bead; STEP 0 close + --stop rule](plan_screen_of_new_version_not_measuring.md) — gw0s/u9ks 10-22
-- [REVIEW: a Referee noise file (new scoreboard tool + report) = measuring/scorer work in the cap, even if PLAN said not](review_noise_file_counts_as_measuring.md) — gpui 10-22; CANNOT READ replay → full-run foreground loop
-- [PLAN: stored-FR rerun spec → budget minus stored FR wall (time-gated retry acts as scored); base cmd from reg commit; specs via Write + --body-file](plan_stored_fr_rerun_budget_minus_fr_time.md) — fhis 10-22
-- [PLAN: pin move → old champion's command from git show <reg commit>:router/candidates/*.json; 3 measuring steps, read scripts in step 1](plan_pin_move_spec_from_registration_commit.md) — d90n 10-22; same for a new core's hand-off base (bcvs: file held v46, v40 = da9944fc)
-- [REVIEW: late-confirmed gain on a parked line → steps since its build ≥6 = ACTIVE at PLATEAU, cluster window + park clause](review_late_gain_on_parked_line_active_at_plateau.md) — v40 10-22
-- [PLAN: fast loop read → first compare rows' total_s to the suite's runtime_s; 2x+ = VOID by contention, re-rule as stored-state check](plan_fast_loop_read_runtime_vs_suite_first.md) — v43-fast 11 procs 10-22
-- [REVIEW: stop rule "more bar runs only shrink the bar" is wrong (gained board can turn flipper) → stop early only if gained board impossible for bar version](review_stop_rule_gained_board_can_turn_flipper.md) — d5az r4 10-22
-- [PLAN: skip a Referee eval/ tooling task when the builder workaround is 1 cheap step and the last measuring slot waits on a read](plan_skip_referee_tooling_task_when_builder_workaround_cheaper.md) — 10-22
-- [PLAN: aa_runs REFUSED a builder subset plan on dev-v2-rs2 → own job script = code step + launch step; copy rule files beside routed before self-check](plan_builder_fast_loop_via_aa_runs_plan.md) — oz62 s3 10-22
-- [PLAN: with gpu-run --stop, a screen = one 3-run job, stop at NO GAIN r1; bar pre-ruled per pending re-bar word](plan_screen_as_three_run_job_with_stop_rule.md) — v43 pcb-3dsf 10-22
-- [REVIEW: time pre-rule on a stored-state rerun → read the segment a retry repeats, not the harness wall; re-word later guards](review_time_prerule_reads_retry_segment_not_harness_wall.md) — oz62 30 s vs 260 s 10-22
-- [PLAN: owner yes on a re-bar at the measuring cap → commit-count WHEN, written --stop rule, fold release record, Never-idle lever for builder](plan_owner_rebar_yes_launch_at_cap_with_stop_rule_and_never_idle_lever.md) — d5az/oz62 10-22
-- [REVIEW: last reopen check reads spread on a lucky bar board (3/3 champion) → WAITING: re-bar 3 more runs (bar = all 6) or new idea](review_lucky_bar_board_spread_rebar_question.md) — v40 Hort 10-22
-- [PLAN: tidy line's last step → 2nd number = most boards on the lever's far side of designer, in the band; queue Never-idle reopen blocked-by](plan_last_window_step_pick_number_by_over_designer_count.md) — m3 medium 8/11 vs m6 6/11, 03uu 10-22
-- [PLAN: lever pushes a two-sided tidy number one way → first count boards where ours is above vs below the designer](plan_two_sided_tidy_number_check_side_before_lever.md) — straighten 11|12; per BAND, 2 numbers in 1 band; pack moved m5 only → stack a 2nd lever, same band 10-22; bd --deps blocks:X = new blocks X (wrong way)
-- [PLAN: confirm can't change line_gain (bar board lost in r1, no excusal) → don't launch; no agent can stop a job](plan_futile_confirm_holds_slot_no_job_stop.md) — v40 r23 10-22
+- [Older entries (38, moved 2026-10-24 b, from 'REVIEW: last milestone needs a line gate' on)](index_older_2026-10-24b.md) — rg there first
 - [Older entries (24, moved 2026-10-24, from 'PLAN: screen GAIN but a bar board lost in ' on)](index_older_2026-10-24.md) — rg there first
 - [Older entries (26, moved 2026-10-23 b, from 'REVIEW: builder job self-score "0 clean"' on)](index_older_2026-10-23b.md) — rg there first
 - [Older entries (24, moved 2026-10-23, from 'PLAN: switch void for "no time" → stage-' on)](index_older_2026-10-23.md) — rg there first
