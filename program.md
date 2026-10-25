@@ -2,38 +2,44 @@
 
 ## Goal contract
 The end goal (you set it on 2026-10-08): end to end, a schematic in, a placed and routed board out
-(docs/PCB_END_TO_END.md). Its headline changed on 2026-10-14 (the clean-boards plan): it counts clean boards; and its
-required connections on 2026-10-15 (the group-routing plan): they are the designer's.
+(docs/PCB_END_TO_END.md). Its headline changed on 2026-10-14 (the clean-boards plan): it counts clean boards; its
+required connections on 2026-10-15 (the group-routing plan): they are the designer's; and its time per board on
+2026-10-25 (the time plan): it grows with the board.
 - Input, as in Quilter: the schematic with footprints assigned, and a starter board (.kicad_pcb) with the board
-  outline, stackup, design rules and netlist. Parts you fix stay where you put them (connectors, mounting holes,
-  anything sensitive or locked); every part outside the outline is the system's to place.
+outline, stackup, design rules and netlist. Parts you fix stay where you put them (connectors, mounting holes,
+anything sensitive or locked); every part outside the outline is the system's to place.
 - Clean: every required connection made (T2 = 1), no short (T1 = 0), the board intact (T0), P0 passed on placement
-  suites, and no error against the board's rule set (below) beyond the designer's own. An error counts unless the
-  designer's board (its placement, the suite's reference board, checked once by the scorer with the same rule set and
-  severities) has an error of the same type on the same items. Errors that come with the parts or the designer's
-  layout (overlapping or broken courtyards, a solder-mask sliver inside a footprint) are not the system's to fix; any
-  error on a track or via the system drew always counts, and so does an overlap that involves a part the system placed.
+suites, and no error against the board's rule set (below) beyond the designer's own. An error counts unless the
+designer's board (its placement, the suite's reference board, checked once by the scorer with the same rule set and
+severities) has an error of the same type on the same items. Errors that come with the parts or the designer's
+layout (overlapping or broken courtyards, a solder-mask sliver inside a footprint) are not the system's to fix; any
+error on a track or via the system drew always counts, and so does an overlap that involves a part the system placed.
 - Required connections: exactly the designer's. A connection is required when the designer's routed board (the dev
-  pool's original, runs/fixtures/<board>/raw.kicad_pcb) makes it with copper: tracks, vias or a filled zone, by KiCad's
-  own connectivity. One the designer left open is not required and counts neither for nor against a version; one the
-  designer made through a zone counts as made on a routed board when that zone, filled, makes it there too. T2 is the
-  share of the required connections a board makes legally.
+pool's original, runs/fixtures/<board>/raw.kicad_pcb) makes it with copper: tracks, vias or a filled zone, by KiCad's
+own connectivity. One the designer left open is not required and counts neither for nor against a version; one the
+designer made through a zone counts as made on a routed board when that zone, filled, makes it there too. T2 is the
+share of the required connections a board makes legally.
 - Rule sets: every board gets one set of design rules, written once by the Referee and frozen with its suite, the way
-  a designer sets them for a fab: the standard limits of a common fab process for its layer count (for example
-  0.15 mm minimum track and gap, 0.3 mm minimum drill with a 0.6 mm via pad, 0.13 mm annular ring, 0.3 mm copper to
-  the board edge), tightened where the board's own rules are stricter, and loosened to the fab's advanced limits only
-  where its parts need it (fine-pitch pins, as the designer's board shows); net classes from the designer's board
-  (power and ground keep their wider widths). Each net is routed at its class width, narrowed only for a short neck
-  between fine-pitch pins and never below the minimum: no width changes along a wire otherwise. Pad and via joints
-  get teardrops. The router routes to the rule set and the scorer checks against it (KiCad DRC with the board's rule
-  set); it replaces e8's per-net designer-width rule. Until the router adds teardrops on every board, joints without
-  one are reported next to the clean count instead of counted as errors.
+a designer sets them for a fab: the standard limits of a common fab process for its layer count (for example
+0.15 mm minimum track and gap, 0.3 mm minimum drill with a 0.6 mm via pad, 0.13 mm annular ring, 0.3 mm copper to
+the board edge), tightened where the board's own rules are stricter, and loosened to the fab's advanced limits only
+where its parts need it (fine-pitch pins, as the designer's board shows); net classes from the designer's board
+(power and ground keep their wider widths). Each net is routed at its class width, narrowed only for a short neck
+between fine-pitch pins and never below the minimum: no width changes along a wire otherwise. Pad and via joints
+get teardrops. The router routes to the rule set and the scorer checks against it (KiCad DRC with the board's rule
+set); it replaces e8's per-net designer-width rule. Until the router adds teardrops on every board, joints without
+one are reported next to the clean count instead of counted as errors.
+- Time per board (the time plan, 2026-10-25): routing gets 3 seconds per required connection, at least 10 minutes and
+at most 2 hours (a board with 200 connections: 10 minutes; karabas, 613: about 31 minutes; Aleste, 1652: about 83
+minutes); placing and routing gets twice that. Each board's budget is computed once from its required connections
+and frozen with its suite. It is a ceiling, not a target: a router stops as soon as the board is done, and before
+that only when it stops making progress.
 - Headline: the number of clean boards, per suite and per size band (small: up to 120 pads; medium: 121 to 250;
-  large: over 250), on the router suite (dev-v2) and the placement suite (place-v2), at 300 s per board for routing
-  and 600 s for placing and routing. Mean T2, the error count and the layout numbers (Plateau and pivot rules) are
-  reported next to it, never instead of it.
+large: over 250), on the router suite (dev-v2) and the placement suite (place-v2), each board with its time budget
+above. Mean T2, the error count and the layout numbers (Plateau and pivot rules) are reported next to it, never
+instead of it.
 - Tiers, compared lexicographically as before: P0 placement, then T0..T5 of docs/PCB_SANDBOX_AGENT_ARCHITECTURE.md
-  §1.1 on the routed board. Only DRC-legal copper counts as a completed connection. Changes to this section need you.
+§1.1 on the routed board. Only DRC-legal copper counts as a completed connection. Changes to this section need you.
 
 ## Versions and conventions
 - KiCad 9 or 10 through tools/kicad-cli (a system KiCad >= 9, or the KiCad 10 AppImage setup_pc.sh puts in
@@ -80,9 +86,9 @@ experiments (tools/lab.py), at most 3 open at once:
 Frozen: the Freerouting step and its settings (Router v40 stays the champion and the fallback): bug fixes only. Parked
 until the core is in: the grouping model.
 
-## How we work (8.1)
-Changed with pcb 8.1 (the diagnosis plan, 2026-10-24); why: docs/PCB_V81.md. The 8.0 rules stand; the new ones are
-the first four.
+## How we work (8.2)
+Changed with pcb 8.1 (the diagnosis plan, 2026-10-24; docs/PCB_V81.md) and pcb 8.2 (the time plan, 2026-10-25;
+docs/PCB_TIME.md). The 8.0 rules stand; the new ones are the first five.
 - Diagnosis first: every scored run gets an autopsy (tools/autopsy.py: plain code, a few seconds a board). Each open
   connection gets one cause: free (a path existed on one layer: the router stopped before it), via (only through a
   layer change, and a via fits), wires (other nets' wires and vias block every way), walled (pads, keep-outs or the
@@ -93,6 +99,11 @@ the first four.
   that cause before and after (lab.py exp verdict --diagnosis), and its lesson names the part that failed, with the
   numbers. When nobody can say which part fails, the first experiment is a diagnose experiment: it measures, it
   doesn't fix (budget 1 or 2; it doesn't count against the 3 open).
+- Time: a board gets time in proportion to its size (Goal contract), and a router uses it: every time limit inside it is
+  a share of the board's budget, never a fixed number of seconds, and a loop stops when it stops making progress (no
+  fewer open connections over its last two rounds), not on the clock. An open connection with a free path on a board
+  that stopped before its budget is the router quitting early; one on a board that used all of it is time: both are
+  targets (--lever time). Not enough time is not the limit we work on now.
 - Step snapshots: from 8.1 on, a router keeps the board after each of its stages when it runs with PCB_STAGES=1, so the
   autopsy shows which stage loses which connections.
 - Learning: a model learns from labels that measure the board (the autopsy's causes; the partial score, "live
@@ -201,3 +212,13 @@ The diagnosis plan; these need no request:
 - Every experiment names its target cause and boards; diagnose experiments; model cards.
 - Step snapshots in the routers (PCB_STAGES=1): a fix to the Freerouting line that only adds them is allowed (it
   changes no setting).
+
+## Approved by you (2026-10-25, 8.2)
+The time plan; these need no request:
+- One evaluator release (e13): e12 plus each board's time budget (Goal contract, Time per board), computed once from its
+  required connections and frozen with each suite, the hidden test's script the same way; nothing else in it. Three
+  scoring runs of the champion under it to set its new numbers, and one of each newer version.
+- Time limits inside the routers (Freerouting's job time, the seconds of every stage and loop) are no longer frozen:
+  they follow the board's budget, and loops stop on no progress. Freerouting's other settings stay frozen.
+- If boards still end at their ceiling with free paths left, the Referee may raise the rule once more, to 6 seconds
+  per connection and at most 4 hours, in one more release, without asking.
