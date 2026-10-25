@@ -11,8 +11,21 @@
  "why_budget": "1 fix lay() + rerun the 3 boards (fits one step, as E101 s3 did), 1 read and register or stop",
  "why_new": "E101 fixed the zone, hole and corner rules (8 then 9 freed) and its last run names the one rule that still rejects: laid paths hit vias. This changes only how lay() sees vias.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T15:09:48",
+   "cycle": "20261025-150753-c1",
+   "by": "builder",
+   "note": "add BUNDLE_VIAS switch to bundle mover; rerun 3 boards"
+  },
+  {
+   "when": "2026-10-25T15:18:04",
+   "cycle": "20261025-150753-c1",
+   "by": "builder",
+   "note": "BUNDLE_VIAS (vias hard walls) 450s x3: wires-cause freed 5 of ~62 (PSLab 4, karabas 0, P8000 1) vs nocut 9; total freed 12 vs 31 (time ran out: 40 not_tried); rejects 3, still 4 Track+Via shorts; miss -> not registered"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

@@ -19,6 +19,7 @@ import pcbnew
 MM = 1e6
 SOFT = 30.0     # extra cost (cells) for one soft cell
 VIA = 12.0
+VIAS = bool(os.environ.get("BUNDLE_VIAS"))   # E107: other nets' vias are hard walls (pad radius + clearance)
 NOCUT = bool(os.environ.get("BUNDLE_NOCUT"))   # E101: no corner-cutting diagonals (default off)
 
 
@@ -174,10 +175,10 @@ class Model:
             return
         xs = np.fromiter((c[0] for c in cells), np.int32)
         ys = np.fromiter((c[1] for c in cells), np.int32)
-        tgt = hard if it[0] == "pad" else soft
+        tgt = hard if (it[0] == "pad" or (VIAS and it[0] == "via")) else soft
         for ly in it[1]:
             np.add.at(tgt[ly], (xs, ys), sign)
-            if sign > 0 and it[0] != "pad":
+            if sign > 0 and tgt is soft:
                 lab[ly][xs, ys] = self.bundle.get(i, -1 - i)
 
     def solve(self, net, pa, pb, max_exp=600000, la=None, lb=None):
