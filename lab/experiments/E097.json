@@ -1,0 +1,56 @@
+{
+ "id": "E097",
+ "title": "Why our legal bus wires make Freerouting finish fewer while the designer's let it finish",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Our core's bus paths sit where Freerouting needed to route other nets, or reach it as wires it may not move; the designer's buses avoid both.",
+ "change": "No router change. A measuring script on the stored E096 job outputs (runs/builder/e077/e096run, arm 0 v40 alone, arm 3 core then v40) and the E077 designer-bus arm (runs/builder/e077/run, arm 1).",
+ "check": "On 120-channel and bobc_matrix_clock: (1) how our core wires reach Freerouting: count of fix / protect / route wire types in arm 3's DSN (fr-work/*.dsn); (2) each connection open in arm 3 but routed in arm 0: does our core copper cross arm 0's path for it (count, and mm of overlap); (3) per bus net laid by the core: our length vs the designer's on the same net, and the share on the same layer. Pre-ruled reading: most new opens crossed by our wires and wires passed as fix/protect -> next is handing them over movable; crossed but movable -> next is the core's path choice (follow designer-like corridors); few crossed -> Freerouting time, and the bus hand-off stops.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E092/E096 found and fixed the rule mismatch; this is the first measurement of why legal core wires still hurt Freerouting, against the designer's buses on the same board.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T20:07:43",
+ "by": "lead",
+ "cycle": "20261024-200429-c1",
+ "similar": [
+  {
+   "id": "E086",
+   "score": 0.55
+  },
+  {
+   "id": "E092",
+   "score": 0.4
+  },
+  {
+   "id": "E087",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_120-channel-test-board, bobc_matrix_clock: with the core's 27 legal bus nets Freerouting leaves 91 unrouted against 83 without them (board ends 80 open against 65); with the designer's buses kept it ends at 0 open",
+ "history": [
+  {
+   "when": "2026-10-24T20:07:43",
+   "by": "lead",
+   "cycle": "20261024-200429-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T20:07:51",
+   "by": "lead",
+   "cycle": "20261024-200429-c1",
+   "what": "also carries out D003"
+  }
+ ],
+ "directives": [
+  "D003"
+ ]
+}

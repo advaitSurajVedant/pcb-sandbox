@@ -25,11 +25,11 @@
    "note": "s2 launched job e096-20261024-193323: arm 0 (v40 alone) vs arm 3 (core PCB_E091=1 PCB_E096=1, then v40) on 3 bus boards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The rule fix worked, Freerouting is now the part that loses. With the bus core's 27 legal bus nets (752 mm) on 120-channel, Freerouting reports 6 rule breaks (was 351) and the clean-up deletes 0 mm (was 660), but Freerouting leaves 91 unrouted against 83 without our wires and the board ends at 80 open against 65 (bar 60). bobc_matrix_clock: Freerouting 52 unrouted against 68, yet ends 35 against…",
  "created": "2026-10-24T19:00:47",
  "by": "lead",
  "cycle": "20261024-185930-c1",
@@ -61,9 +61,16 @@
    "by": "lead",
    "cycle": "20261024-185930-c1",
    "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-24T20:06:53",
+   "by": "lead",
+   "cycle": "20261024-200429-c1",
+   "what": "stopped: The rule fix worked, Freerouting is now the part that loses. With the bus core's 27 legal bus nets (752 mm) on 120-channel, Freerouting reports 6 rule breaks (was 351) and the clean-up deletes 0 mm (was 660), but Freerouting leaves 91 unrouted against 83 without our wires and the board end…"
   }
  ],
  "directives": [
   "D003"
- ]
+ ],
+ "ended": "2026-10-24T20:06:53"
 }

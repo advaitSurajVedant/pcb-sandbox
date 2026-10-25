@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: fix meets its rule bars but board ends worse → read run.log line 1 per arm yourself, compare e077 designer arm, then diagnose the difference](plan_fix_worked_but_board_worse_compare_designer_arm.md) — E096→E097 10-24
 - [PLAN: legality fix → 0 DRC but piece lays less (E096 41→27 nets) → launch full test as STEP 0 anyway, read pre-rules "survives but too few"](plan_legality_fix_shrinks_output_launch_anyway.md) — E096 10-24
 - [PLAN: diagnose read names a stage → print per-stage opens+tracks_mm yourself (E092: legalize, not reroute, cut 660 mm)](plan_stage_table_find_loss_stage_by_copper_drop.md) — E092→E096 10-24
 - [PLAN: --lever list has no "router" (own-router work = core); e077_ceiling jobs → runs/builder/e077/<tag>.json; Aleste 2-layer 0 zones](plan_lever_list_and_e077_ceiling_output_path.md) — E092/E095 10-24

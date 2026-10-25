@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E094 left power for later steps and freed no time; this joins power first with our own code so Freerouting never sees it. E050 ran v37 with the power pour on (no pours fit a 2-layer board with 0 zones).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T20:09:48",
+   "cycle": "20261024-200429-c1",
+   "by": "builder",
+   "note": "write power-first trunk probe on Aleste, run power step, record numbers"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
