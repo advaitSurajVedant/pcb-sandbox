@@ -1,0 +1,47 @@
+{
+ "id": "E104",
+ "title": "Staggered fan-out: the bus pad's via steps out along its stub until it fits, lanes never dropped, then Router v40",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Designers fan fine-pitch bus pads out with a short stub and a via placed a little away from the pad, staggered between neighbours, so the via clears the next pad. If our bus core does the same and never drops a lane, most bus copper reaches the designer's layer on all 3 boards, and we can finally measure whether buses on the designer's layer help Router v40 finish.",
+ "change": "Opt-in PCB_E104_STAGGER=1 on top of E103's PCB_E103_PADVIA=1 + PCB_E100_ORACLE_LAYER=1 in router/bundle_core and router/fr_keepout/lanes.py: when the via beside a pad is refused, try via spots further out along the lane's stub (e.g. 1x, 1.5x, 2x, 3x the via pitch), alternating between neighbouring pads (staggered); if none fits, keep the lane on the pad's own layer instead of dropping it. New arm '3OS' in router/e100_launch.py with the same settings as E100's run; default behaviour unchanged.",
+ "check": "No gate before the job: step 1 = code + dry (core only, 3 boards): per board share of bus copper on the designer's layer, lanes dropped, vias made/refused and why, core overlaps. Launch arm 3OS in the builder's gpu-run slot. Step 2 read against runs/builder/e077/e100run.json: on each board where the share is at least 0.8 and 0 new shorts or clearance errors: opens at most half of v40 alone (120-channel <=33, bobc <=16, clock_cb2 <=1) on most such boards = the designer's layer is the gap (next: a counted core experiment, learned layer + staggered fan-out). Opens within 25% of v40 alone or worse on those boards = buses on the designer's layer do not help Router v40; D002's next part leaves layers. No board at 0.8 = the fan-out still fails; stop naming the rule and counts.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E103 put the via right beside the pad and dropped the lane when it did not fit (60 of 122 on 120-channel). This steps the via out along the stub, staggered like designers do, keeps every lane, and runs the routing job without a dry gate so the layer question gets an answer on the boards that reach the layer.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T13:56:13",
+ "by": "lead",
+ "cycle": "20261025-135423-c1",
+ "similar": [
+  {
+   "id": "E103",
+   "score": 0.66
+  },
+  {
+   "id": "E091",
+   "score": 0.43
+  },
+  {
+   "id": "E089",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_120-channel-test-board, bobc_matrix_clock, clock_cb2: after Router v40 alone 67/32/3 open; E103's pad vias put 0.83/0.60/0.58 of bus copper on the designer's layer but dropped 60 lanes on 120-channel (via-to-pad clearance) and 13 on clock_cb2 (pad stubs)",
+ "history": [
+  {
+   "when": "2026-10-25T13:56:13",
+   "by": "lead",
+   "cycle": "20261025-135423-c1",
+   "what": "created"
+  }
+ ]
+}
