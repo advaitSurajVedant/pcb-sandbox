@@ -1,0 +1,63 @@
+{
+ "id": "E088",
+ "title": "Bus core at each net's own pitch: lanes at their own width and gap, room counted from those pitches",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The core spaces every lane at the board's worst-case pitch (widest class width + clearance raised by the mask margin; kitspace clearance 0.518, pitch 0.696 against the designer's 0.178 wires) and sizes its room from it, so it sees no room where the designer's buses fit. Spacing each bus by its own width and gap lets it lay most bus nets.",
+ "change": "router/ bundle core only: each net's width and clearance from its own class; track-to-track gap = the board's clearance rule, mask margin only against pads; room cap from the sum of the bus's own pitches. Nothing else changes.",
+ "check": "On the 3 boards, 1 run each, E086's arms: (a) bus nets the core lays legally (now 2/226) plus E087's replay on the core's new copper; (b) arm 3 (core buses + v48) opens AND errors per board vs arm 0 (v48 alone 0,1,66) and arm 1 (designer buses 0,0,0). Core lays >= 113 of 226 AND arm 3 clean on clock_cb2 and 120-channel -> register core+v48 for a dev-v2 screen. Lays >= 113 but arm 3 unclean -> next part is where lanes go. Lays < 113 -> stop; the lesson names the test that still rejects.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E087 found the cause (one worst-case pitch for all lanes and the room count); E059/E061 never changed the core's spacing rules, they changed what it routes and its path cost.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T17:09:06",
+ "by": "lead",
+ "cycle": "20261024-170730-c1",
+ "similar": [
+  {
+   "id": "E087",
+   "score": 0.45
+  },
+  {
+   "id": "E061",
+   "score": 0.34
+  },
+  {
+   "id": "E059",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "wires and free on bobc_matrix_clock, clock_cb2, kitspace_120-channel-test-board: our bus core lays 2 of 226 bus nets; E087: at the core's single worst-case pitch, other-net clearance rejects 72/65/100% of the designer's own bus nets and the room cap 95/87/48%; designer buses + Router v48 finish all 3 (v48 alone leaves 0, 1, 66 open)",
+ "history": [
+  {
+   "when": "2026-10-24T17:09:06",
+   "by": "lead",
+   "cycle": "20261024-170730-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T17:09:55",
+   "by": "lead",
+   "cycle": "20261024-170730-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-24T17:09:55",
+   "by": "lead",
+   "cycle": "20261024-170730-c1",
+   "what": "also carries out D008"
+  }
+ ],
+ "directives": [
+  "D003",
+  "D008"
+ ]
+}

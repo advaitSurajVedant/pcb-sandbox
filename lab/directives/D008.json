@@ -5,12 +5,14 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "Plan routes like a designer: first split the connections between the two copper layers so few cross, route all that need no via, and treat the ones that truly must change layer last, with their vias planned and grouped together.",
- "plan": "Splitting whole nets failed (E080), and grouping the via spots did not beat placing each via alone (E083: 53 against 58 of 98 via-needing connections closed on 2 boards). But that via step works and adds no errors. Next (E085, next builder step): after our router is done, route every unfinished connection on one layer first, and only if none fits, through a via as two halves; tried on the stored runs of the 13 unfinished boards. It counts if 2 or more come out fully routed.",
+ "plan": "The finisher (E085) is stopped: routing each missing connection on one layer first, then through a via, cut missing connections a lot (PSLab 62 to 23, Horticulture 6 to 1) but finished no board; on each nearly finished board the last 1 or 2 connections had no path its search accepts. The bundle part of your message now runs in E088 (main bet, builder's next step: lay buses at their own width and gap); the via part in E084 (learned via spots: does the network find designers' vias better than a plain rule).",
  "question": "",
  "experiments": [
   "E080",
   "E083",
-  "E085"
+  "E085",
+  "E088",
+  "E084"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -56,6 +58,12 @@
    "by": "lead",
    "cycle": "20261024-161347-c1",
    "what": "read: Splitting whole nets failed (E080), and grouping the via spots did not beat placing each via alone (E083: 53 against 58 of 98 via-needing connections closed on 2 boards). But that via step works and adds no errors. Next (E085, next builder step): after our router is done, route every unfinish…"
+  },
+  {
+   "when": "2026-10-24T17:09:55",
+   "by": "lead",
+   "cycle": "20261024-170730-c1",
+   "what": "read: The finisher (E085) is stopped: routing each missing connection on one layer first, then through a via, cut missing connections a lot (PSLab 62 to 23, Horticulture 6 to 1) but finished no board; on each nearly finished board the last 1 or 2 connections had no path its search accepts. The bund…"
   }
  ]
 }

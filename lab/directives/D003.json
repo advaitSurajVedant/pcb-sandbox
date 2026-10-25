@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When moving routes to make room for a new one, move whole bundles together rather than single wires.",
- "plan": "Same path as your bus message: our bus router must first lay buses like the designer's. It spaces every wire by the board's widest rule, so it finds no room (2 of 226 bus nets laid). The fix (space each bus by its own width and gap) starts at the next plan; moving bundles together follows once the bundles exist.",
+ "reading": "When routes are moved to make room for a new one, move whole bundles together where possible, not single wires.",
+ "plan": "Carried by E088 (main bet): our bus router must first lay buses the way the designer does; today it spaces every wire by the board's widest, most spaced-out kind and lays 2 of 226 bus nets. Its first step (builder, next) fixes that spacing. Once it lays buses, moving a whole bus to make room becomes the next part.",
  "question": "",
  "experiments": [
   "E059",
@@ -20,7 +20,8 @@
   "E081",
   "E080",
   "E086",
-  "E087"
+  "E087",
+  "E088"
  ],
  "result": "",
  "owner_note": "",
@@ -138,6 +139,12 @@
    "by": "lead",
    "cycle": "20261024-170033-c1",
    "what": "read: Same path as your bus message: our bus router must first lay buses like the designer's. It spaces every wire by the board's widest rule, so it finds no room (2 of 226 bus nets laid). The fix (space each bus by its own width and gap) starts at the next plan; moving bundles together follows onc…"
+  },
+  {
+   "when": "2026-10-24T17:09:55",
+   "by": "lead",
+   "cycle": "20261024-170730-c1",
+   "what": "read: Carried by E088 (main bet): our bus router must first lay buses the way the designer does; today it spaces every wire by the board's widest, most spaced-out kind and lays 2 of 226 bus nets. Its first step (builder, next) fixes that spacing. Once it lays buses, moving a whole bus to make room…"
   }
  ]
 }

@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route like a human: lay parallel buses with no small gaps between wires, so later repairs cost less and whole sections can move together.",
- "plan": "Found why our bus router fails where the designer's buses fit: it spaces every wire as if it were the widest, most spaced-out kind on the board (on one board almost 4 times the designer's spacing), and its room count uses that same spacing, so it sees no room. Next, the main bet: space each bus by its own wire width and gap, then check on the same 3 boards how many of the 226 bus nets it lays and whether Router v48 then finishes them. Its first builder step runs next cycle: all 3 experiment slots are full this cycle, and the finisher's last step (this cycle) or the Referee's current run frees one.",
+ "reading": "Route like a person does: lay connections that run together as parallel buses with small, even gaps, so repairs cost less and whole sections can be moved later.",
+ "plan": "Started E088 (the main bet now): our bus router spaces each bus by its own track width and gap and counts room from those, instead of the board's widest, most spaced-out kind (the cause E087 found: it rejected the designer's own buses). First step (builder, next): on 3 test boards, count how many of the 226 bus nets it now lays (2 today). If it lays at least half and, with Router v48 routing the rest, 2 of those boards finish, it becomes a version for the 56-board test.",
  "question": "",
  "experiments": [
   "E059",
@@ -23,7 +23,8 @@
   "E081",
   "E080",
   "E086",
-  "E087"
+  "E087",
+  "E088"
  ],
  "result": "",
  "owner_note": "",
@@ -183,6 +184,18 @@
    "by": "lead",
    "cycle": "20261024-170033-c1",
    "what": "read: Found why our bus router fails where the designer's buses fit: it spaces every wire as if it were the widest, most spaced-out kind on the board (on one board almost 4 times the designer's spacing), and its room count uses that same spacing, so it sees no room. Next, the main bet: space each b…"
+  },
+  {
+   "when": "2026-10-24T17:09:06",
+   "by": "lead",
+   "cycle": "20261024-170730-c1",
+   "what": "experiment E088: Bus core at each net's own pitch: lanes at their own width and gap, room counted from those pitches"
+  },
+  {
+   "when": "2026-10-24T17:09:49",
+   "by": "lead",
+   "cycle": "20261024-170730-c1",
+   "what": "read: Started E088 (the main bet now): our bus router spaces each bus by its own track width and gap and counts room from those, instead of the board's widest, most spaced-out kind (the cause E087 found: it rejected the designer's own buses). First step (builder, next): on 3 test boards, count how…"
   }
  ]
 }

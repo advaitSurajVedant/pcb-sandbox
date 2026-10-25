@@ -31,11 +31,11 @@
    "note": "run finisher r1,r2,r3 with width fix"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The finisher's path search failed on the last opens, not the layer-first order: on stored Router v40 r3 it cut opens on 9 of 13 unfinished boards (PSLab 62 to 23, 120-channel 55 to 21, Aleste 685 to 381, Horticulture 6 to 1, mppt 3 to 1) with 0 shorts, but finished none: the last open on hm-mod-rpi-rtc, Horticulture and mppt (and 6 of Balthazar's 7) is one the autopsy calls a free or via path yet…",
  "created": "2026-10-24T16:17:23",
  "by": "lead",
  "cycle": "20261024-161347-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261024-161347-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-24T17:08:55",
+   "by": "lead",
+   "cycle": "20261024-170730-c1",
+   "what": "stopped: The finisher's path search failed on the last opens, not the layer-first order: on stored Router v40 r3 it cut opens on 9 of 13 unfinished boards (PSLab 62 to 23, 120-channel 55 to 21, Aleste 685 to 381, Horticulture 6 to 1, mppt 3 to 1) with 0 shorts, but finished none: the last open on h…"
   }
- ]
+ ],
+ "ended": "2026-10-24T17:08:55"
 }
