@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: new router/ launch script refused by gpu-run (uncommitted) → exp budget +2, append launch cmd, gate read behind another task](plan_launch_script_uncommitted_extend_and_gate_read.md) — E092 10-24
 - [PLAN: core misses count bar but count rose 6x, hand-off never shown to help → stop per rule, diagnose arm 3 vs champion before widening](plan_core_count_rose_but_handoff_unproven_diagnose_handoff_first.md) — E091→E092 10-24
 - [PLAN: exp new | tail hid the "created" line → retry made a duplicate (E090); check exp list before retry; directive read needs --reading too](plan_exp_new_tail_hides_created_line_check_list_before_retry.md) — E089 10-24
 - [PLAN: last-step rerun started in bg (.sh wrapper) died + run in hand misses bar plainly → exp stop, close tasks, slot to waiting bet](plan_bg_rerun_died_bar_missed_on_stored_run_stop.md) — E085→E088 10-24
