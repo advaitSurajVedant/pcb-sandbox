@@ -25,11 +25,11 @@
    "note": "result: 9 freed, identical to nocut; stop"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The path smoothing is not the part that fails: lay._simplify merges only exactly collinear cells, so checking the smoothed segments against vias changed nothing (9 of 62 wires-blocked opens freed on PSLab 7, P8000 2, the same as E101's nocut run; bar 12). The 8 track-to-via shorts and 5 track-to-via clearance rejects are unchanged. The cut-in comes either from the search grid (cell about half a p…",
  "created": "2026-10-25T16:32:37",
  "by": "lead",
  "cycle": "20261025-162921-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261025-162921-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-25T16:58:44",
+   "by": "lead",
+   "cycle": "20261025-165720-c1",
+   "what": "stopped: The path smoothing is not the part that fails: lay._simplify merges only exactly collinear cells, so checking the smoothed segments against vias changed nothing (9 of 62 wires-blocked opens freed on PSLab 7, P8000 2, the same as E101's nocut run; bar 12). The 8 track-to-via shorts and 5 tr…"
   }
- ]
+ ],
+ "ended": "2026-10-25T16:58:44"
 }

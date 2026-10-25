@@ -1,0 +1,47 @@
+{
+ "id": "E110",
+ "title": "Where bundle moves cut into vias: for each rejected track-to-via move, is the offending segment a pad-end segment or a grid-cell segment, and by how much",
+ "directive": "D003",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The 13 track-to-via rejects come from one of two parts of the mover's path laying: the pad-end segments (the pad position replaces the first or last cell centre, so that segment runs where no cell was checked) or the grid cells (cell about half a pitch, so cells that clear a via can join by a segment inside its clearance). Measuring each reject says which part to fix.",
+ "change": "router/bundle_finish: a dump switch BUNDLE_DUMP_REJECTS=1 (default off) writes for every rejected move the offending track segment (net, layer, endpoints, its index in the path: first or last = pad-end, else mid), the via it hits (net, centre, pad radius, required clearance, old via or laid by the move), the actual gap and the grid cell size there. Nothing the mover lays changes.",
+ "check": "Rerun scripts/e109_run.sh (PSLab, karabas-nano, P8000, 450 s, E109's switches) with the dump on; one row per reject in runs/builder/e110/rejects.json. Pre-ruled reading: 8 or more of the 13 at pad-end segments -> next fix checks the pad-end segments against vias (bend to the first cell clear of the via); 8 or more at mid-path segments short by under half a cell -> next fix inflates vias by half a cell in the search, only for cells next to a via; a split -> the table's counts pick the larger. Also: the 9 freed must stay identical (the dump changes nothing), and how many of the 62 were never tried.",
+ "budget": 2,
+ "why_budget": "1 step: dump switch + rerun 3 boards + table (fits one step, as E109 did); 1 spare if the rerun runs long",
+ "why_new": "E109 showed the smoothing is not where the cut-in happens; no step has yet measured which segment of a rejected move hits the via, or by how much.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T16:58:44",
+ "by": "lead",
+ "cycle": "20261025-165720-c1",
+ "similar": [
+  {
+   "id": "E109",
+   "score": 0.48
+  },
+  {
+   "id": "E107",
+   "score": 0.4
+  },
+  {
+   "id": "E087",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "wires on PSLab, P8000: 41 of Router v40's opens are blocked by other nets' wires (24/17); the bundle mover frees 9 of 62; 13 moves are rejected for track-to-via shorts (8) or clearance (5), and which part of the mover's path laying makes them is not known",
+ "history": [
+  {
+   "when": "2026-10-25T16:58:44",
+   "by": "lead",
+   "cycle": "20261025-165720-c1",
+   "what": "created"
+  }
+ ]
+}
