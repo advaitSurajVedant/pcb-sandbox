@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E092/E096 found and fixed the rule mismatch; this is the first measurement of why legal core wires still hurt Freerouting, against the designer's buses on the same board.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-24T20:23:44",
+   "cycle": "20261024-202035-c1",
+   "by": "builder",
+   "note": "measure bus wires vs Freerouting"
+  },
+  {
+   "when": "2026-10-24T20:24:52",
+   "cycle": "20261024-202035-c1",
+   "by": "builder",
+   "note": "RESULT. (1) our core wires reach Freerouting in the DSN as type route (movable): 213/213 on 120-channel, 129/129 on bobc; zero fix/protect. Yet Freerouting kept every core segment unchanged in its output (246/246, 138/138). (2) Nets with more opens in arm3 than arm0: 13 on 120-channel (19 conns), 1…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
