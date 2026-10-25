@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-24 05:12 | referee | ok | 3 | 6/454 (73.3k) | 0 | 0 | 842d2b43 | `pcb-hbcm` (the E066 score of bundle-finish-v1) is still in progress, and I did nothing t… |
 | | logbook | | | | | | 07addc98 | run history and failures updated |
 
+near-cap builder 65
