@@ -36,6 +36,16 @@ class KeptLayer(list):
         super().append(it)
         self._ins(len(self) - 1, it)
 
+    def truncate(self, n):
+        """E103: drop the wires after the first n (undo of a lane's pad via); the hash grid loses their indices."""
+        del self[n:]
+        for k, v in list(self.grid.items()):
+            v2 = [i for i in v if i < n]
+            if v2:
+                self.grid[k] = v2
+            else:
+                del self.grid[k]
+
     def near(self, x0, y0, x1, y1, m):
         C = self.CELL
         gx0, gx1 = int((min(x0, x1) - m) // C), int((max(x0, x1) + m) // C)
@@ -73,6 +83,8 @@ class Checker(_L.Checker):
     def __init__(self, d, edge_gap=None):
         super().__init__(d, edge_gap)
         self.kept = KeptDict()
+        if d.get("padvia_rects"):  # E103: pad vias are pads on every layer
+            self.pads = list(d["obstacles"]) + d["padvia_rects"]
         self.padnet = None  # E074: net name of each pad (same-net copper is no obstacle); None = off
         self.padc = {}  # E074: pad index -> its own clearance where the board's rules loosen it (fine-pitch parts); {} = off
         m = d.get("mask_mm", 0.0)

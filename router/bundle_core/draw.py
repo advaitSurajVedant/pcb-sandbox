@@ -31,6 +31,9 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
     st["lane_conns"] = len({ln["conn"] for ln in lanes})
     st["direct_conns"] = 0
     vias, via_owner = [], []
+    for pv in st.get("padvias", ()):  # E103 (opt-in): vias beside bus pads, already in d['padvia_rects']
+        vias.append((pv["via"][0], pv["via"][1], pv["net"]))
+        via_owner.append(pv["conn"])
     if direct:
         ck = model.Checker(d)
         ix = stubs.Index(ck)
@@ -40,7 +43,7 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
         # short connections first: they block least
         todo = sorted(members - done, key=lambda c: _len(by_id[c]))
         why = {}
-        ck.vias = []
+        ck.vias = [((v[0], v[1]), v[2]) for v in vias]
         # the direct pass gets 60% of what is left; the rest is kept for the frees_room pass
         dl_direct = (time.monotonic() + 0.6 * (d["deadline"] - time.monotonic())) if d.get("deadline") else None
         for cid in todo:
@@ -106,6 +109,11 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
     st["vias"] = vias
     st["via_owner"] = via_owner
     _e100_dump(lanes, placed, ribbons, by_id)
+    if st.get("padvias") is not None and (st.get("padvias") or st.get("padvia_refused")):
+        kept = {pv["conn"] for pv in st["padvias"]}
+        print("E103 padvia:", {"made": len(st["padvias"]), "conns": len(kept), "refused": st.get("padvia_refused"),
+                               "dropped_lane": st.get("dropped_padvia", 0), "overlaps": st.get("overlaps")})
+    st["padvias_n"] = len(st.pop("padvias", ()))
     st["core_total"] = len({ln["conn"] for ln in lanes})
     return lanes, st
 

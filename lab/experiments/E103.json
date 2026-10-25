@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E091 fanned lanes out in the plane on the pad's own layer; E100 forced the designer's layer but its copper could not reach it (no vias). This adds the designer's own fan-out, a via at each bus pad, so the forced layer is used.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T13:42:33",
+   "cycle": "20261025-133808-c1",
+   "by": "builder",
+   "note": "add opt-in pad vias for bus pads off the designer layer; dry 3 boards"
+  },
+  {
+   "when": "2026-10-25T13:53:07",
+   "cycle": "20261025-133808-c1",
+   "by": "builder",
+   "note": "dry (core only, PADVIA on): share on designer layer bobc 0.60, cb2 0.58, 120ch 0.83 (E100: 0.35/0.50/0.01); core overlaps 0/3(pre-existing, same as E100; no pad vias needed on cb2)/0; pad vias made/refused bobc 17/5 (stub_blocked), cb2 0/0, 120ch 62/60 (via_clearance, 60 lanes dropped); vias ours/d…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
