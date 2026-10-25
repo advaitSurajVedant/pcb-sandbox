@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: last-step rerun started in bg (.sh wrapper) died + run in hand misses bar plainly → exp stop, close tasks, slot to waiting bet](plan_bg_rerun_died_bar_missed_on_stored_run_stop.md) — E085→E088 10-24
 - [PLAN: our piece lays ~0 where designer copper proves room + slots full → stop diagnose, 2nd diagnose replays designer wires through each of our rules](plan_our_piece_fails_where_designer_copper_proves_room_replay_diagnose.md) — E086→E087 10-24
 - [PLAN: ceiling rule met but 3 slots full → diagnose exp (not counted) runs OUR code for the piece in a new arm; lead closes read (exp step builder-only)](plan_ceiling_rule_met_slots_full_diagnose_bridge.md) — E082→E086 10-24
 - [PLAN: exp's added idea loses to its own plain arm but plain arm is legal+strong → stop now, new exp widens plain arm to biggest cause on near-clean boards](plan_finisher_works_but_lever_lost_widen_to_free_opens.md) — E083→E085 10-24

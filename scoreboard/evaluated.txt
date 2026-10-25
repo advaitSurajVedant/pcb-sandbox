@@ -34,3 +34,4 @@ bundle-core@v1 a43e6a0 no
 bundle-core@v2 00ad2c8 no
 bundle-core@v3 9ce8423 no
 bundle-finish@v1 10b4546 no
+fr-keepout@v48 ede9b71 no
