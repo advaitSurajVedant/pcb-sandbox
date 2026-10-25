@@ -11,9 +11,24 @@
  "why_budget": "",
  "why_new": "to Claude, Oct 25 (pcb 8.2): the owner's plan",
  "bugfix": "",
- "steps": [],
- "status": "planned",
- "versions": [],
+ "steps": [
+  {
+   "when": "2026-10-25T09:26:48",
+   "cycle": "20261025-092137-c1",
+   "by": "builder",
+   "note": "audit router time limits; make them shares of budget; loops stop on no progress"
+  },
+  {
+   "when": "2026-10-25T09:29:49",
+   "cycle": "20261025-092137-c1",
+   "by": "builder",
+   "note": "built v49 (--time-shares: limits as budget shares, loops stop on no progress); smoke ok; tests pass; next: Aleste and karabas at their e13 times"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v49"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -42,6 +57,12 @@
    "by": "lead",
    "cycle": "20261025-092137-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-25T09:28:38",
+   "by": "builder",
+   "cycle": "20261025-092137-c1",
+   "what": "version fr-keepout-v49 registered"
   }
  ],
  "directives": [

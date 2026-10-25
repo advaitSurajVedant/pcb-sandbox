@@ -18,7 +18,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import rules as board_rules, snaps, bundle_step, powerfirst, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
+from router.fr_keepout import shares, rules as board_rules, snaps, bundle_step, powerfirst, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -50,8 +50,13 @@ DANGLING_RESERVE_S = 40.0  # kept from the pipeline for the stub cleaner when it
 FINISH_S = 0.0  # pcb-bcw0 (v37): `--finisher S` keeps S seconds after v34's pipeline for finisher.finish_inplace
 
 
+TIME_SHARES = False  # E099 (v49): `--time-shares` makes the fixed limits shares of the budget (shares.py)
+
+
 def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     """v40's route; with --bundle-finish (E066) the bundle finisher acts last on a board that still has opens."""
+    if TIME_SHARES:
+        print('time shares: %s' % shares.apply(budget_s), file=sys.stderr, flush=True)
     t0 = time.monotonic()
     info = _route_v40(inp, out, budget_s, seed)
     if bundle_step.ENABLED:
@@ -634,7 +639,7 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                         return (t["T1_shorts"] or 0, (rj.get("suite_nets") or 0) - (rj.get("made") or 0),
                                 t["T3_drc_errors"] or 0)
                     if GRID_RIPUP:
-                        gdl = min(t0 + budget_s - FALLBACK_MARGIN_S, time.monotonic() + GRID_RIPUP_S)
+                        gdl = min(t0 + budget_s - FALLBACK_MARGIN_S, time.monotonic() + (shares.share(GRID_RIPUP_S, budget_s) if shares.ENABLED else GRID_RIPUP_S))
                         info["grid_ripup"] = _rip.ripup(out, work / "input.kicad_pcb", work, gdl, _key)
                         print("grid_ripup: attempts=%d kept=%d" % (len(info["grid_ripup"]["attempts"]),
                               info["grid_ripup"]["kept"]), file=sys.stderr, flush=True)
@@ -675,6 +680,9 @@ if __name__ == "__main__":
     if "--no-fallback" in a:
         a.remove("--no-fallback")
         FALLBACK = False
+    if "--time-shares" in a:
+        a.remove("--time-shares")
+        TIME_SHARES = True
     if "--board-rules" in a:
         a.remove("--board-rules")
         board_rules.ENABLED = True

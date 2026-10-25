@@ -23,7 +23,8 @@ EARLY_AT_S = 0.0   # v32 (pcb-vfti): `--reroute-early`: >0 = elapsed second (of 
 EARLY_OPEN = 8
 EARLY_T0 = None    # monotonic start of the route, set by __main__
 EXTRA_FR_ARGS: list[str] = []  # tidy-small: extra Freerouting options for every run (set by `--fr-via-cost N`); empty = champion
-MAX_FR_S = 120.0  # cap on the second Freerouting run
+MAX_FR_S = 120.0  # cap on the second Freerouting run (E099: a share of the budget under --time-shares)
+PROGRESS_LOOP = False  # E099: rounds go on while they lower the score; stop after 2 without gain
 NET_WIDTH = False  # v25 (pcb-qckl): `--reroute-net-width` widens the second pass's wires to their class width
 KEEPOUT_SCALE = 1.0 #  starved-pad keepout half-size = scale * the radius used to delete copper there
 
@@ -85,6 +86,9 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
     items = keepout.netless_items(tree)
     spots = list(spots)
     cur = out
+    stall = 0
+    if PROGRESS_LOOP and rounds == MAX_ROUNDS:
+        rounds = 40
     for n in range(rounds):
         left = remaining_s - (time.monotonic() - t0)
         if left < MIN_S:
@@ -143,8 +147,14 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
             best = sc2
             out.write_text(cand.read_text())
             rd["accepted"] = True
-        elif not st["deleted"] and sc2 == best:
-            break
+            stall = 0
+        else:
+            stall += 1
+            if PROGRESS_LOOP and stall >= 2:
+                info["stopped"] = "no progress"
+                break
+            if not st["deleted"] and sc2 == best:
+                break
     info["after"] = best
     info["s"] = round(time.monotonic() - t0, 1)
     return info

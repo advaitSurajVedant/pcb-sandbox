@@ -31,3 +31,4 @@ bundle-core@v3
 bundle-finish@v1
 fr-keepout@v47
 fr-keepout@v48
+fr-keepout@v49
