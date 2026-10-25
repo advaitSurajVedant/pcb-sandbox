@@ -199,7 +199,7 @@ def prep_arms(fixture, inp, outdir, arms, open_nets):
 CORE_S = 150  # E086 arm 3: seconds of budget given to the bundle core alone (core uses 25% of what it is given: 600)
 
 
-def prep3(fixture, inp, outdir, core_budget=600):
+def prep3(fixture, inp, outdir, core_budget=600, name="arm3", pen=""):
     """E086 arm 3 (pcbnew side): run our bundle core alone (--core-only) on arm0/input (all copper stripped), keep
     only its tracks and vias on the nets arm 1 keeps (the designer's bus nets), write arm3/input.kicad_pcb.
     Returns core_bus_nets_laid, bus_nets, core_seconds, core_track_mm, designer_track_mm (same nets)."""
@@ -209,7 +209,7 @@ def prep3(fixture, inp, outdir, core_budget=600):
     clr = designer.GetDesignSettings().m_MinClearance / NM or 0.2
     segs = segs_of(designer)
     bus, groups = bus_nets(segs, clr)
-    d = Path(outdir) / "arm3"
+    d = Path(outdir) / name
     d.mkdir(parents=True, exist_ok=True)
     a0 = Path(outdir) / "arm0" / "input.kicad_pcb"
     for ext in (".kicad_pro", ".kicad_dru"):
@@ -218,9 +218,12 @@ def prep3(fixture, inp, outdir, core_budget=600):
             shutil.copyfile(r, d / ("core" + ext))
             shutil.copyfile(r, d / ("input" + ext))
     t0 = time.monotonic()
+    env = dict(os.environ)
+    if pen:  # E098: the corridor network steers the core's corridors (arm 3L), w fixed on the dry
+        env.update(PCB_E098_PEN=pen, PCB_E098_W=os.environ.get("PCB_E098_W", "3"))
     r = subprocess.run(["/usr/bin/python3", "-m", "router.bundle_core", str(a0), str(d / "core.kicad_pcb"),
                         str(core_budget), "0", "--core-only"], capture_output=True, text=True, cwd=ROOT,
-                       timeout=core_budget + 300)
+                       timeout=core_budget + 300, env=env)
     secs = round(time.monotonic() - t0, 1)
     (d / "core.log").write_text("\n".join(x for x in (r.stdout + r.stderr).splitlines() if "Debug:" not in x)[-3000:])
     b = pcbnew.LoadBoard(str(d / "core.kicad_pcb"))
@@ -326,6 +329,22 @@ def run_board(row, tag, budget, rerun0, skip_route=False):
         d3 = wd / "arm3"
         secs, rc = route(d3, budget)
         rows.append(measure(row, 3, d3, secs, rc, dict(base, **i3)))
+    if 4 in ARMS:  # E098 arm 3L = arm 3 with the corridor network steering the core
+        pen = wd / "pen.npz"
+        mj = wd / "pen.json"
+        subprocess.run(["/usr/bin/python3", "-m", "router.learn.corridor.pencache", "extract",
+                        str(wd / "arm0" / "input.kicad_pcb"), str(mj)], capture_output=True, text=True, cwd=ROOT)
+        subprocess.run(["uv", "run", "python", "-m", "router.learn.corridor.pencache", "netpens", str(mj),
+                        "runs/builder/e076/train/t1/model.pt", str(pen)], capture_output=True, text=True, cwd=ROOT)
+        subprocess.run(["/usr/bin/python3", __file__, "--prep3", row["fixture"], str(ROOT / row["input"]), str(wd),
+                        "600", "arm3L", str(pen)], capture_output=True, text=True, cwd=ROOT)
+        i3 = json.loads((wd / "arm3L" / "info.json").read_text())
+        if skip_route:
+            rows.append(dict(board=row["board"], arm="3L", dry=True, **i3))
+            return rows
+        d3 = wd / "arm3L"
+        secs, rc = route(d3, budget)
+        rows.append(measure(row, "3L", d3, secs, rc, dict(base, **i3)))
     if skip_route:
         info2 = prep_sub(row, wd, [2], open0)
         rows.append(dict(board=row["board"], arm=1, dry=True, **info["arm1"], **base))
@@ -349,7 +368,7 @@ def run_board(row, tag, budget, rerun0, skip_route=False):
 def main():
     if "--prep3" in sys.argv:
         i = sys.argv.index("--prep3")
-        print(json.dumps(prep3(*sys.argv[i + 1:i + 4])))
+        print(json.dumps(prep3(*sys.argv[i + 1:i + 7])))
         return
     if "--prep" in sys.argv:  # pcbnew-side helper: prints one JSON line
         i = sys.argv.index("--prep")
@@ -379,7 +398,7 @@ def main():
         for x in flat:
             f.write(json.dumps(x) + "\n")
     summ = dict(boards=len(rows), rows=len(flat))
-    for k in (0, 1, 2, 3):
+    for k in (0, 1, 2, 3, "3L"):
         a = [x for x in flat if x["arm"] == k and "opens" in x]
         summ[f"arm{k}"] = dict(n=len(a), clean=sum(1 for x in a if x.get("opens") == 0 and not x.get("errors")),
                                opens=sum(x["opens"] for x in a), shorts=sum(x.get("shorts", 0) for x in a))

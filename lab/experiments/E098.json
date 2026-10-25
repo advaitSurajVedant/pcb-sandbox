@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E076 laid whole planned wires from the network before Freerouting (E074 planner) and lost; this uses the network only as a cost inside the bus core's corridor search and to pick each bus's layer, on buses E096 made legal; E097 measured the path and layer mismatch as the failing part.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T10:04:04",
+   "cycle": "20261025-095955-c1",
+   "by": "builder",
+   "note": "step 1: opt-in corridor-network cost in bus core, dry on 3 bus boards"
+  },
+  {
+   "when": "2026-10-25T10:20:35",
+   "cycle": "20261025-095955-c1",
+   "by": "builder",
+   "note": "dry done: w=3 (best, fixed). 120-channel layer match off 25.6% -> 35.4% at w=3 (0.16 at w 0.3..10); bobc 60->60%, cb2 47->44%; bus nets laid 28/28 (120ch), 16 vs 12 (bobc), 15 vs 18 (cb2). Target (a) >=50% on 120ch MISSED at every w (0.3,1,3,10,30). D003 shift of crossing bus 1/2 pitches clears: 12…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
