@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: lay signals as parallel buses with small, even gaps, so later repairs cost less and whole sections can be moved together.",
- "plan": "Our bus wires are now legal (E096: Freerouting's rule breaks 351 to 6, nothing deleted), but Freerouting still finishes fewer connections around them (120-channel ends 80 open against 65), while the designer's own buses let it finish everything. E097 measures why this cycle: whether our wires sit in the paths Freerouting needed, or reach it as wires it may not move. Its answer picks the next fix: hand them over movable, or choose bus paths the way designers do.",
+ "reading": "Route the way designers think: lay connections that run together as parallel buses and leave few small unusable gaps, so later repairs are cheap and whole sections are easy to move.",
+ "plan": "Our bus wires are legal now and Freerouting may move them, but they take other paths and layers than the designer's (on the designer's layer for 17% of their length on the 120-channel board), and the board ends no better (40 open with them, 40 without; 0 with the designer's buses). New experiment E098 steers our bus router with the network that learned designers' corridors, so each bus takes the designer-like path and layer; first step next builder step: build it and measure the layer match on stored boards, then a full test against Router v40 alone.",
  "question": "",
  "experiments": [
   "E059",
@@ -30,7 +30,8 @@
   "E091",
   "E092",
   "E096",
-  "E097"
+  "E097",
+  "E098"
  ],
  "result": "",
  "owner_note": "",
@@ -268,6 +269,18 @@
    "by": "lead",
    "cycle": "20261024-200429-c1",
    "what": "read: Our bus wires are now legal (E096: Freerouting's rule breaks 351 to 6, nothing deleted), but Freerouting still finishes fewer connections around them (120-channel ends 80 open against 65), while the designer's own buses let it finish everything. E097 measures why this cycle: whether our wires…"
+  },
+  {
+   "when": "2026-10-24T20:27:49",
+   "by": "lead",
+   "cycle": "20261024-202607-c1",
+   "what": "experiment E098: Designer-like bus paths: the corridor network steers the bus core's corridor and layer choice"
+  },
+  {
+   "when": "2026-10-24T20:28:23",
+   "by": "lead",
+   "cycle": "20261024-202607-c1",
+   "what": "read: Our bus wires are legal now and Freerouting may move them, but they take other paths and layers than the designer's (on the designer's layer for 17% of their length on the 120-channel board), and the board ends no better (40 open with them, 40 without; 0 with the designer's buses). New experi…"
   }
  ]
 }

@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When existing routes must move to make room for a new one, move whole bundles together rather than single wires, to keep repairs cheap.",
- "plan": "Moving bundles needs our buses to survive inside Router v40 first. They now pass its rules (E096) but still hurt Freerouting. E097 checks whether Freerouting gets our bus wires as fixed or movable; if fixed wires block it, the next experiment hands them over so they can move, then moves them as a bundle.",
+ "plan": "Measured (E097): Freerouting gets our bus wires as movable but never moves them, and in 7 of 13 and 10 of 15 cases the connection it then loses is crossed by one of our buses. E098's first step also measures, for each of those connections, whether shifting the whole bus aside by one or two track widths (as a block, still legal) clears its path; if it clears most, the next experiment builds that bundle move into our bus router, if not, the bus paths themselves (E098) are the fix.",
  "question": "",
  "experiments": [
   "E059",
@@ -26,7 +26,8 @@
   "E091",
   "E092",
   "E096",
-  "E097"
+  "E097",
+  "E098"
  ],
  "result": "",
  "owner_note": "",
@@ -180,6 +181,12 @@
    "by": "lead",
    "cycle": "20261024-200429-c1",
    "what": "read: Moving bundles needs our buses to survive inside Router v40 first. They now pass its rules (E096) but still hurt Freerouting. E097 checks whether Freerouting gets our bus wires as fixed or movable; if fixed wires block it, the next experiment hands them over so they can move, then moves them…"
+  },
+  {
+   "when": "2026-10-24T20:28:23",
+   "by": "lead",
+   "cycle": "20261024-202607-c1",
+   "what": "read: Measured (E097): Freerouting gets our bus wires as movable but never moves them, and in 7 of 13 and 10 of 15 cases the connection it then loses is crossed by one of our buses. E098's first step also measures, for each of those connections, whether shifting the whole bus aside by one or two tr…"
   }
  ]
 }
