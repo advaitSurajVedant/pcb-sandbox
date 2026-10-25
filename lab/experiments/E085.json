@@ -23,6 +23,12 @@
    "cycle": "20261024-161347-c1",
    "by": "builder",
    "note": "r3 on 13 boards: 0 clean; small-5 free opens closed 21/38 (55%); opens 952-ish down on 9 boards (PSLab 62->23, 120ch 55->21, Aleste 685->381); 0 shorts; P8000 DRC 10->297, ExG 6->9"
+  },
+  {
+   "when": "2026-10-24T17:05:17",
+   "cycle": "20261024-170033-c1",
+   "by": "builder",
+   "note": "run finisher r1,r2,r3 with width fix"
   }
  ],
  "status": "running",
