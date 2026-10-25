@@ -31,11 +31,11 @@
    "note": "launched Freerouting-time job e105-20261025-143644"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting's clock is not the whole limit: with 3907 s instead of 3342 s on Aleste it ended at 80 unrouted instead of 93 and the board at 60 open after import, but the reroute stage then spent 534 s and connected 0, so the fallback stopped on time (16 wires added, 20 free paths left) and pour timed out: 54 open vs plain 63 and 71, bar 50. karabas 26 (bar 30). 0 shorts, 0 clearance errors. Next:…",
  "created": "2026-10-25T14:15:54",
  "by": "lead",
  "cycle": "20261025-141150-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261025-143809-c1",
    "what": "budget +1: the deciding job e105-20261025-143644 started 14:36 and ends about 16:40; its read (register v52 or stop) is the 4th step"
+  },
+  {
+   "when": "2026-10-25T16:32:37",
+   "by": "lead",
+   "cycle": "20261025-162921-c1",
+   "what": "stopped: Freerouting's clock is not the whole limit: with 3907 s instead of 3342 s on Aleste it ended at 80 unrouted instead of 93 and the board at 60 open after import, but the reroute stage then spent 534 s and connected 0, so the fallback stopped on time (16 wires added, 20 free paths left) and…"
   }
- ]
+ ],
+ "ended": "2026-10-25T16:32:37"
 }

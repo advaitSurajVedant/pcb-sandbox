@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When we move wires aside to make room for a new connection, move whole bundles together where we can, so a repair disturbs less of the board.",
- "plan": "Our bundle mover now frees 9 of the 62 connections other wires block on three boards (E101, bar 10, stopped). The moves it still loses are rejected because their new paths run into vias. Next (E107, starts this cycle): the mover treats every via with its clearance as an obstacle and tries another path when one fails, then reruns the three boards. At least 12 of 62 freed with no new rule errors goes to the Referee; else we stop with the rule named.",
+ "plan": "Our bundle mover frees 9 of the 62 connections other wires block (on three boards) when it treats vias loosely, and only 5 when it treats every via as a wall (E107: each search got slower, so 40 were never tried). The shorts it still makes come from the step that straightens a found path, which cuts corners next to vias. Next (E109): keep the fast search and check only the straightened path against vias, keeping the unstraightened path where it fails. At least 12 of 62 freed with no new errors goes to the Referee. First step: the builder, this cycle or the next.",
  "question": "",
  "experiments": [
   "E059",
@@ -30,7 +30,8 @@
   "E098",
   "E100",
   "E101",
-  "E107"
+  "E107",
+  "E109"
  ],
  "result": "",
  "owner_note": "",
@@ -226,6 +227,18 @@
    "by": "lead",
    "cycle": "20261025-144951-c1",
    "what": "read: Our bundle mover now frees 9 of the 62 connections other wires block on three boards (E101, bar 10, stopped). The moves it still loses are rejected because their new paths run into vias. Next (E107, starts this cycle): the mover treats every via with its clearance as an obstacle and tries ano…"
+  },
+  {
+   "when": "2026-10-25T16:32:37",
+   "by": "lead",
+   "cycle": "20261025-162921-c1",
+   "what": "experiment E109: Bundle mover's path smoothing keeps clear of vias: vias stay soft in the search, and a smoothed segment that passes a via inside clearance keeps the grid cells…"
+  },
+  {
+   "when": "2026-10-25T16:33:31",
+   "by": "lead",
+   "cycle": "20261025-162921-c1",
+   "what": "read: Our bundle mover frees 9 of the 62 connections other wires block (on three boards) when it treats vias loosely, and only 5 when it treats every via as a wall (E107: each search got slower, so 40 were never tried). The shorts it still makes come from the step that straightens a found path, whi…"
   }
  ]
 }

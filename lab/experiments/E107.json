@@ -25,11 +25,11 @@
    "note": "BUNDLE_VIAS (vias hard walls) 450s x3: wires-cause freed 5 of ~62 (PSLab 4, karabas 0, P8000 1) vs nocut 9; total freed 12 vs 31 (time ran out: 40 not_tried); rejects 3, still 4 Track+Via shorts; miss -> not registered"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The search's via walls are the part that failed: with every via a hard wall (pad radius + clearance) each solve got slower and took longer detours, so in 450 s 40 opens were never tried (PSLab 39); wires-cause freed 5 of 62 (PSLab 4, karabas 0, P8000 1) vs 9 with soft vias (E101), bar 12. Track-to-via shorts fell from 8 to 4 but remain: the path smoothing (grid cell about half a pitch) still cuts…",
  "created": "2026-10-25T15:04:23",
  "by": "lead",
  "cycle": "20261025-144951-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261025-144951-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-25T16:32:37",
+   "by": "lead",
+   "cycle": "20261025-162921-c1",
+   "what": "stopped: The search's via walls are the part that failed: with every via a hard wall (pad radius + clearance) each solve got slower and took longer detours, so in 450 s 40 opens were never tried (PSLab 39); wires-cause freed 5 of 62 (PSLab 4, karabas 0, P8000 1) vs 9 with soft vias (E101), bar 12.…"
   }
- ]
+ ],
+ "ended": "2026-10-25T16:32:37"
 }

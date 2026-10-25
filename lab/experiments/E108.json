@@ -1,0 +1,47 @@
+{
+ "id": "E108",
+ "title": "Dead stage gives its time to Freerouting: on boards above 600 s the reroute stage, which connects nothing there, is skipped and its time goes to Freerouting's…",
+ "directive": "D011",
+ "line": "",
+ "lever": "time",
+ "hypothesis": "Reroute connects nothing on big boards at their own time (Aleste 0 in 534 s, karabas 0 in 129 s) and eats the reserve the fallback and pour need. If reroute is skipped when the board's budget is above 600 s and its time is added to Freerouting's clock (fallback and pour keep their reserve), Freerouting ends with fewer unrouted (it fell 13 for E105's extra 565 s) and Aleste ends at 50 open or fewer.",
+ "change": "router/fr_keepout: new opt-in PCB_E108_NO_REROUTE=1 on top of PCB_E105_FR_TIME=1: when the board budget is above 600 s, the reroute stage is skipped and its time is added to Freerouting's job clock; fallback and pour keep their reserve. Plus E105's small-budget floor: Freerouting's clock is never below Router v40's own, max(v40 clock, budget - elapsed - reserve). Default unchanged; at 600 s identical to Router v40.",
+ "check": "Builder gpu-run job (the router/e105_launch.py pattern, new arm) on Aleste (4956 s) and karabas (1839 s) with both switches, plus a dry on clock_cb2 at 600 s showing Freerouting ran with Router v40's clock and the same opens. Compare E105: Aleste 54, karabas 26; plain Aleste 63 and 71, karabas 30 and 16. Pre-ruled: Aleste at most 50, karabas at most 30, 0 shorts, 0 clearance errors = register v52 (Router v40 + both switches) for the Referee under release e13; Aleste above 50 = stop, the lesson names Freerouting's unrouted at its new clock and what fallback and pour connected.",
+ "budget": 3,
+ "why_budget": "1 code + clock_cb2 dry + launcher dry, 1 launch in the builder's gpu-run slot (Aleste about 83 min), 1 read and register or stop",
+ "why_new": "E102 stopped stages after a minute without progress but handed the time to the next stage (dead too); E105 raised Freerouting's clock but left reroute free to eat the reserve (534 s for 0 on Aleste), so the fallback stopped on time and pour timed out. This skips only reroute, only above 600 s, and gives its time to the one stage still improving. E040 cut reroute early at the 10-minute budget; this does not touch 600 s boards.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T16:32:37",
+ "by": "lead",
+ "cycle": "20261025-162921-c1",
+ "similar": [
+  {
+   "id": "E105",
+   "score": 0.67
+  },
+  {
+   "id": "E099",
+   "score": 0.39
+  },
+  {
+   "id": "E102",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "free on Aleste, karabas: at its own 4956 s with E105's clock Freerouting (3907 s, 80 unrouted, still falling) leaves 60 open; reroute then spends 534 s for 0 (karabas 129 s for 0), the fallback stops on time with 20 free and pour times out; ends Aleste 54 (bar 50), karabas 26",
+ "history": [
+  {
+   "when": "2026-10-25T16:32:37",
+   "by": "lead",
+   "cycle": "20261025-162921-c1",
+   "what": "created"
+  }
+ ]
+}

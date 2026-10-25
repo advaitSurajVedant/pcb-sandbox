@@ -1,0 +1,47 @@
+{
+ "id": "E109",
+ "title": "Bundle mover's path smoothing keeps clear of vias: vias stay soft in the search, and a smoothed segment that passes a via inside clearance keeps the grid cells…",
+ "directive": "D003",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The track-to-via rejects come from the path smoothing (grid cell about half a pitch) cutting corners next to vias, not from the search. If the search stays as in E101's nocut run (fast, so every candidate is tried) and only the smoothed path is checked against every via with its pad radius plus clearance, keeping the unsmoothed grid cells where it fails, the rejected moves pass and PSLab and P8000 free at least 12 of 62.",
+ "change": "router/bundle_finish: new switch BUNDLE_SMOOTH_VIAS=1 (with BUNDLE_REFILL, BUNDLE_HOLES, BUNDLE_NOCUT on, BUNDLE_VIAS off): after smoothing, each segment is checked against vias (pad radius + net-class clearance, on the layers they span); a failing segment is replaced by its grid cells. Default unchanged.",
+ "check": "bash scripts/e101_run3.sh (450 s per board) on Router v40's stored PSLab, karabas-nano, P8000 with the new switch vs E101's nocut run (9 freed), compared with scripts/e107_cmp.sh. Pre-ruled: at least 12 of 62 wires opens freed, 0 new shorts, 0 new DRC errors on kept moves -> register the bundle-finish version (Router v40 + finisher after its fallback, switches named) for the Referee; fewer -> stop, the lesson names the rule that still rejects.",
+ "budget": 2,
+ "why_budget": "1 code + rerun the 3 boards (fits one step, as E107 s1 did), 1 read and register or stop",
+ "why_new": "E107 made vias hard walls in the search: fewer shorts (4 vs 8) but slower, so 40 opens were never tried and it freed 5. This keeps the search as in E101's nocut run (9 freed) and guards only the smoothing step, the one E107 found still cuts next to vias.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T16:32:37",
+ "by": "lead",
+ "cycle": "20261025-162921-c1",
+ "similar": [
+  {
+   "id": "E107",
+   "score": 0.49
+  },
+  {
+   "id": "E101",
+   "score": 0.25
+  },
+  {
+   "id": "E037",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "wires on PSLab, P8000: 41 of Router v40's opens are blocked by other nets' wires (24/17); the mover frees 9 of 62 with soft vias (E101 nocut) and 5 with hard via walls (E107: slower, 40 never tried in 450 s); 4 track-to-via shorts remain from the path smoothing",
+ "history": [
+  {
+   "when": "2026-10-25T16:32:37",
+   "by": "lead",
+   "cycle": "20261025-162921-c1",
+   "what": "created"
+  }
+ ]
+}
