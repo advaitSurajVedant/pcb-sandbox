@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: diagnose reading met + slots fill → stop, open the named follow-up; 2nd directive = measure-only item in its s1](plan_diagnose_reading_new_exp_fold_second_directive_measure.md) — E097→E098 10-24
 - [PLAN: probe misses "0 shorts" but baseline has the same shorts → GO, bar moves after v40's stages; Referee slot busy → directive task first](plan_probe_go_with_baseline_shorts_order_by_referee_slot.md) — E095 10-24
 - [PLAN: fix meets its rule bars but board ends worse → read run.log line 1 per arm yourself, compare e077 designer arm, then diagnose the difference](plan_fix_worked_but_board_worse_compare_designer_arm.md) — E096→E097 10-24
 - [PLAN: legality fix → 0 DRC but piece lays less (E096 41→27 nets) → launch full test as STEP 0 anyway, read pre-rules "survives but too few"](plan_legality_fix_shrinks_output_launch_anyway.md) — E096 10-24

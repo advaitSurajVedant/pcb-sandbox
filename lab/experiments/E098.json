@@ -1,0 +1,56 @@
+{
+ "id": "E098",
+ "title": "Designer-like bus paths: the corridor network steers the bus core's corridor and layer choice",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Our legal buses don't help Router v40 because they take other corridors and layers than the designer's (layer match 17% on 120-channel); steered by the E076 corridor network (82% of designer route tiles on unseen authors), the buses sit where the designer's do and Freerouting finishes more around them, as it does around the designer's buses (0 open).",
+ "change": "router/bundle_core/corridor.py: an opt-in cost term -w*log(p) in _astar from the E076 network's per-layer corridor map (router/learn/corridor/prior.py, model runs/builder/e076/train/t1/model.pt, no new training), and each bus put on the layer the network rates higher; switch default off, w one fixed value chosen on the dry. Hand-off to v40 exactly as E096 arm 3. Nothing else changes.",
+ "check": "On the 3 bus boards of E091 (120-channel, bobc_matrix_clock and the third), arms: 0 = v40 alone, 3 = core then v40 (E096), 3L = steered core then v40. (a) share of bus copper on the designer's layer: 120-channel from 17% to at least 50%; (b) open connections after v40 by autopsy (now 40 on 120-channel, 33 on bobc in arm 0): 3L below arm 0 on at least 2 of 3 boards, 0 new shorts, no more DRC errors than arm 0; (c) bus nets laid at least 45 of 226. Pre-ruled: (a) met but (b) missed -> path choice is not the gap, next measure coverage (the designer arm lays far more bus nets); (a) missed -> the network's layer output is not usable for the core, stop.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E076 laid whole planned wires from the network before Freerouting (E074 planner) and lost; this uses the network only as a cost inside the bus core's corridor search and to pick each bus's layer, on buses E096 made legal; E097 measured the path and layer mismatch as the failing part.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T20:27:49",
+ "by": "lead",
+ "cycle": "20261024-202607-c1",
+ "similar": [
+  {
+   "id": "E084",
+   "score": 0.44
+  },
+  {
+   "id": "E076",
+   "score": 0.38
+  },
+  {
+   "id": "E063",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_120-channel-test-board, bobc_matrix_clock: newly open nets are crossed by our bus copper on the same layer in 7 of 13 and 10 of 15; our buses sit on the designer's layer for 17% and 61% of their length; board ends 40 and 35 open with our buses, 0 with the designer's",
+ "history": [
+  {
+   "when": "2026-10-24T20:27:49",
+   "by": "lead",
+   "cycle": "20261024-202607-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T20:28:23",
+   "by": "lead",
+   "cycle": "20261024-202607-c1",
+   "what": "also carries out D003"
+  }
+ ],
+ "directives": [
+  "D003"
+ ]
+}

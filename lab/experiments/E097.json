@@ -25,11 +25,11 @@
    "note": "RESULT. (1) our core wires reach Freerouting in the DSN as type route (movable): 213/213 on 120-channel, 129/129 on bobc; zero fix/protect. Yet Freerouting kept every core segment unchanged in its output (246/246, 138/138). (2) Nets with more opens in arm3 than arm0: 13 on 120-channel (19 conns), 1…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The core's path choice is the part that fails, not the hand-over: Freerouting gets every core wire as movable (213/213 on 120-channel, 129/129 on bobc_matrix_clock, none fixed) and keeps all of them unchanged (246/246, 138/138 segments). By the autopsy our buses neither hurt nor help (120-channel 40 open with them vs 40 without; bobc 35 vs 33) while the designer's buses end the board at 0. Nets n…",
  "created": "2026-10-24T20:07:43",
  "by": "lead",
  "cycle": "20261024-200429-c1",
@@ -61,9 +61,16 @@
    "by": "lead",
    "cycle": "20261024-200429-c1",
    "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-24T20:27:23",
+   "by": "lead",
+   "cycle": "20261024-202607-c1",
+   "what": "stopped: The core's path choice is the part that fails, not the hand-over: Freerouting gets every core wire as movable (213/213 on 120-channel, 129/129 on bobc_matrix_clock, none fixed) and keeps all of them unchanged (246/246, 138/138 segments). By the autopsy our buses neither hurt nor help (120-…"
   }
  ],
  "directives": [
   "D003"
- ]
+ ],
+ "ended": "2026-10-24T20:27:23"
 }

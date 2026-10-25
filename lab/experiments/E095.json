@@ -17,6 +17,12 @@
    "cycle": "20261024-200429-c1",
    "by": "builder",
    "note": "write power-first trunk probe on Aleste, run power step, record numbers"
+  },
+  {
+   "when": "2026-10-24T20:29:55",
+   "cycle": "20261024-202607-c1",
+   "by": "builder",
+   "note": "port power-trunks-first into opt-in copy of v40"
   }
  ],
  "status": "running",
