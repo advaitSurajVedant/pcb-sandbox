@@ -23,6 +23,18 @@
    "cycle": "20261025-102201-c1",
    "by": "builder",
    "note": "Dry (core alone, switch on vs off; share on designer layer / nets laid): bobc 0.60->0.35 / 12->11; clock_cb2 0.47->0.58 / 18->14; 120-channel 0.26->0.19 / 28->28. Forcing the corridor layer does not put drawn copper on it. D003 (finisher rerun 450 s, 62 wires opens): shift legal but DRC rejects 21,…"
+  },
+  {
+   "when": "2026-10-25T13:28:42",
+   "cycle": "20261025-132528-c1",
+   "by": "builder",
+   "note": "find where drawn bus copper leaves the forced designer layer"
+  },
+  {
+   "when": "2026-10-25T13:36:55",
+   "cycle": "20261025-132528-c1",
+   "by": "builder",
+   "note": "Off-layer copper by reason, switch on (mm; on-layer/off): bobc 706/1088: ribbon lanes 157+81 (corridor kept other layer), direct 354, via 288, free 186; cb2 434/258: direct 138, via 70, free 11; 120ch 113/734: direct 646, free 74, via 8. Ribbon lanes follow the oracle; the direct pass, via routes a…"
   }
  ],
  "status": "running",
