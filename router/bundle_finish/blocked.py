@@ -9,6 +9,7 @@ are grouped into bundles (same layer, near parallel, within 2 pitches, different
 """
 import heapq
 import math
+import os
 import sys
 import time
 
@@ -68,6 +69,19 @@ class Model:
                     self.uuid[len(self.items)] = t.m_Uuid.AsString()
                     self.items.append(("trk", [ly], ((a.x / MM, a.y / MM), (e.x / MM, e.y / MM)), t.GetNetname(),
                                        t.GetWidth() / MM / 2))
+        self.holes = []   # E101: (x, y, drill radius, is NPTH) of every pad with a hole
+        if os.environ.get("BUNDLE_HOLES"):
+            ds = b.GetDesignSettings()
+            self.hc = max(getattr(ds, "m_HoleClearance", 0) or 0, getattr(ds, "m_HoleToHoleMin", 0) or 0, int(0.25 * MM)) / MM
+            for fp in b.GetFootprints():
+                for pd in fp.Pads():
+                    dr = pd.GetDrillSize()
+                    if dr.x > 0:
+                        q = pd.GetPosition()
+                        lc = pd.GetLocalClearance()
+                        lc = (lc if isinstance(lc, int) else 0) / MM   # a pad's own clearance (4.3 mm on P8000 mounting holes)
+                        self.holes.append((q.x / MM, q.y / MM, max(dr.x, dr.y) / MM / 2,
+                                           pd.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH, max(self.hc, lc)))
         self._bundles()
         self.hard = np.zeros((2, self.nx, self.ny), np.int16)
         self.soft = np.zeros((2, self.nx, self.ny), np.int16)
@@ -183,12 +197,27 @@ class Model:
         k = int(math.ceil(((self.via - self.w) / 2 + 0.1) / cell))
         st = np.ones((2 * k + 1, 2 * k + 1), bool)
         nov = [binary_dilation((hard[L] > 0) | (soft[L] > 0), st) for L in (0, 1)]
+        hm = np.zeros((self.nx, self.ny), bool)
+        for hx, hy, hr, npth, hc in self.holes:   # E101: holes keep vias (and, NPTH, tracks) away
+            for R, tgt in ((hr + self.via / 2 + hc + 0.5 * cell, nov), (hr + self.w / 2 + hc + 0.7 * cell, hm if npth else None)):
+                if tgt is None:
+                    continue
+                cx, cy = (hx - self.x0) / cell, (hy - self.y0) / cell
+                n = int(R / cell) + 1
+                for x in range(max(0, int(cx) - n), min(self.nx, int(cx) + n + 1)):
+                    for y in range(max(0, int(cy) - n), min(self.ny, int(cy) + n + 1)):
+                        if math.hypot((x + .5) * cell - (hx - self.x0), (y + .5) * cell - (hy - self.y0)) <= R:
+                            if tgt is nov:
+                                nov[0][x, y] = nov[1][x, y] = True
+                            else:
+                                hm[x, y] = True
         ix = lambda p: (int((p[0] - self.x0) / cell), int((p[1] - self.y0) / cell))
         a, g = ix(pa), ix(pb)
         if la is not None:   # open the pad's own mouth: neighbours' clearance must not wall the ends in
             r = max(1, int(self.mouth / cell))
             for (cx, cy), L in ((a, la), (g, lb)):
                 hard[L, max(0, cx - r):cx + r + 1, max(0, cy - r):cy + r + 1] = 0
+        hard[:, hm] += 1   # NPTH keep-out stays closed even at a pad's mouth
         starts = [(a[0], a[1], ly) for ly in ((0, 1) if la is None else (la,))]
         pq, best, prev = [], {}, {}
         for s in starts:

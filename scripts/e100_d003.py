@@ -14,7 +14,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 AUT = ROOT + "/runs/autopsy/fr-keepout@v40-e11-r2/dev-v2-rs2/"
-O = ROOT + "/runs/builder/e100/d003/"
+O = ROOT + ("/runs/builder/e101/" + os.environ.get("E101_TAG", "base") + "/" if os.environ.get("E101_TAG") else "/runs/builder/e100/d003/")
 NAMES = {"PSLab": "kitspace_PSLab", "karabas-nano": "karabas-nano_karabas-nano-revB", "P8000": "P8000_WDC_Emulator"}
 
 
@@ -24,7 +24,8 @@ def one(short, budget):
     a = json.load(open(f))
     os.makedirs(O, exist_ok=True)
     ev = []
-    res = finish(ROOT + "/" + a["routed"], O + short + ".kicad_pcb", float(budget), ev.append)
+    res = finish(ROOT + "/" + a["routed"], O + short + ".kicad_pcb", float(budget), ev.append, window=bool(os.environ.get("E101_WINDOW")))
+    json.dump(ev, open(O + short + ".events.json", "w"))
     by = collections.defaultdict(list)
     for e in ev:
         by[e["net"]].append(e)
