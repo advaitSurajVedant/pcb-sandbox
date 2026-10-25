@@ -23,6 +23,18 @@
    "cycle": "20261024-185930-c1",
    "by": "builder",
    "note": "(a) network 38.3% vs plain 22.5% of designer vias found on 819 held-out nets (53 boards, 2033 vias); bar +10 points: met (+15.8)"
+  },
+  {
+   "when": "2026-10-24T19:27:27",
+   "cycle": "20261024-192344-c1",
+   "by": "builder",
+   "note": "s2: launch E096 s2 then via finisher plain vs learned"
+  },
+  {
+   "when": "2026-10-24T20:03:16",
+   "cycle": "20261024-192344-c1",
+   "by": "builder",
+   "note": "s2 check (b), 24 rows (4 boards x r1-r3, finisher alone, budget 500): via opens closed plain 132 vs learned 170 (1.29x, bar 1.25 met); shorts 0/0, DRC 0/0; BUT partial score equal on all 4 boards (0.945/0.988/0.969/0.998), bar 'better on 3 of 4' missed: via-class opens already count live in partial…"
   }
  ],
  "status": "running",

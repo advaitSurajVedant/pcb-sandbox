@@ -173,9 +173,31 @@ def candidates(F, k, p, q, band, limit, near=None):
             continue
         seen.add(key)
         out.append((float(sc[i] - L), float(X[i]), float(Y[i])))
-        if len(out) >= limit:
+        if len(out) >= (limit * 6 if LEARNED else limit):
             break
+    if LEARNED and out:
+        ps = [_learned_p(F.b["nets"][k], x, y) for _, x, y in out]
+        pm = max(ps) or 1.0
+        out = [o for _, o in sorted(zip([o[0] - LEARNED_W * pp / pm for o, pp in zip(out, ps)], out), key=lambda t: t[0])][:limit]
     return out
+
+
+LEARNED = None      # E084: {"grid", "nets"} cache from scripts/e084_cache.py when --site-score learned
+LEARNED_W = 3.0     # mm of detour one unit of normalised via probability is worth
+
+
+def _learned_p(net, x, y):
+    """Network via probability at (x, y) for this net: max over the 3x3 tiles around it (0 when no crop covers it)."""
+    d = LEARNED["nets"].get(net)
+    if d is None:
+        return 0.0
+    g = LEARNED["grid"]
+    ox, oy, S, k, p = d
+    i, j = int((x - g["x0"]) / g["T"]), int((y - g["y0"]) / g["T"])
+    c, r = (i - ox) // k, (j - oy) // k
+    if not (0 <= c < 64 and 0 <= r < 64):
+        return 0.0
+    return float(p[max(0, r - 1):r + 2, max(0, c - 1):c + 2].max())
 
 
 # ---------------------------------------------------------------- the finisher
@@ -248,11 +270,15 @@ def effective_clearance(routed, inp, base):
 
 def run(routed, inp, out, arm, autopsy_json=None, budget=500.0, site_score="plain", log=print):
     t0 = time.time()
+    global LEARNED
+    LEARNED = None
     if site_score == "learned":
-        try:
-            from router.learn.corridor import via_sites  # noqa: F401  (E084 writes via_scores(board, net))
-        except ImportError as e:
-            raise SystemExit("site-score learned needs router/learn/corridor/via_sites.py (E084 step 1): %s" % e)
+        import os
+        import pickle
+        cache = os.environ.get("PCB_VIA_CACHE")     # pickle from scripts/e084_cache.py (network run on the input board)
+        if not cache or not os.path.exists(cache):
+            raise SystemExit("site-score learned needs PCB_VIA_CACHE=<scripts/e084_cache.py pickle>")
+        LEARNED = pickle.load(open(cache, "rb"))
     b = A.parse_board(Path(routed))
     rules = A.board_rules(inp, None, routed=b)
     if autopsy_json:
