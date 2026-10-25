@@ -23,6 +23,18 @@
    "cycle": "20261025-092137-c1",
    "by": "builder",
    "note": "built v49 (--time-shares: limits as budget shares, loops stop on no progress); smoke ok; tests pass; next: Aleste and karabas at their e13 times"
+  },
+  {
+   "when": "2026-10-25T09:36:11",
+   "cycle": "20261025-093253-c1",
+   "by": "builder",
+   "note": "write e099 launcher and dry it"
+  },
+  {
+   "when": "2026-10-25T09:44:47",
+   "cycle": "20261025-093253-c1",
+   "by": "builder",
+   "note": "launcher router/e099_launch.py dry ok on clock_cb2 (113 conn, budget forced 600): both arms 1 open, 0 shorts, 10 stages each with per-stage seconds; computed budgets Aleste 4956, karabas revB 1839"
   }
  ],
  "status": "scoring",
