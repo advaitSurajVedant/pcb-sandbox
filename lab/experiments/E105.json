@@ -23,6 +23,12 @@
    "cycle": "20261025-141150-c1",
    "by": "builder",
    "note": "(a) Aleste still falling at its clock (116 to 93 unrouted); karabas near flat (30-36 over last 5 passes); not flat on both. (b) e105.py + PCB_E105_FR_TIME=1, reserve max(300, 0.205 x budget); tests/test_e105.py pass. (c) router/e105_launch.py dry ok on cb2, 0 shorts. Launch: tools/gpu-run e105 uv r…"
+  },
+  {
+   "when": "2026-10-25T14:36:47",
+   "cycle": "20261025-143433-c1",
+   "by": "builder",
+   "note": "launched Freerouting-time job e105-20261025-143644"
   }
  ],
  "status": "running",
