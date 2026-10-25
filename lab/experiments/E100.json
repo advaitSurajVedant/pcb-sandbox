@@ -37,11 +37,11 @@
    "note": "Off-layer copper by reason, switch on (mm; on-layer/off): bobc 706/1088: ribbon lanes 157+81 (corridor kept other layer), direct 354, via 288, free 186; cb2 434/258: direct 138, via 70, free 11; 120ch 113/734: direct 646, free 74, via 8. Ribbon lanes follow the oracle; the direct pass, via routes a…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bus core's drawing stage is the part that fails, not the layer idea: bus pads sit on one layer (120-channel 240 of 240 on the top layer; the designer runs the bottom layer with a via at each pad; bobc 82 of 254 pads off the designer's layer), and our pad-to-pad copper cannot reach the designer's layer without vias. Forcing the layer kept only 39%, 63% and 13% of drawn bus copper on it (bobc,…",
  "created": "2026-10-25T10:24:38",
  "by": "lead",
  "cycle": "20261025-102201-c1",
@@ -79,9 +79,16 @@
    "by": "lead",
    "cycle": "20261025-104828-c1",
    "what": "budget +2: Step 1's dry found the forced designer layer does not reach the drawn copper (share on the designer layer 0.60->0.35 bobc, 0.47->0.58 cb2, 0.26->0.19 120-channel), so the running job's oracle arm does not test the layer. One step finds where the drawing stage leaves the bus's layer (this…"
+  },
+  {
+   "when": "2026-10-25T13:40:29",
+   "by": "lead",
+   "cycle": "20261025-133808-c1",
+   "what": "stopped: The bus core's drawing stage is the part that fails, not the layer idea: bus pads sit on one layer (120-channel 240 of 240 on the top layer; the designer runs the bottom layer with a via at each pad; bobc 82 of 254 pads off the designer's layer), and our pad-to-pad copper cannot reach the…"
   }
  ],
  "directives": [
   "D003"
- ]
+ ],
+ "ended": "2026-10-25T13:40:29"
 }
