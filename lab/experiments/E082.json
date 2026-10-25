@@ -25,13 +25,13 @@
    "note": "launch bus arm 1 with v48 on 3 boards"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v48"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "Run 1 of 3 (stopped by rule): 43 clean vs v40's 45 in every run (26/10/7 vs 26/11/8). Lost 4_digit_hex_display (1 open) and 74Logic_SA_ADC (2 opens); gained none of the 11 never-clean boards; T0/T1 0. Legalize-added opens over the 10 boards 55 -> 33 (needed 27; ExG still 0 -> 27). Unclean-board opens 694 -> 881; free 416 -> 640, via 212 -> 174, wires 53 -> 52, walled 13 -> 15 (Aleste 453 -> 665).",
+ "lesson": "Check 1 failed: legalize still adds 27 opens on ExG after the rules fix, and Freerouting's own output got worse (free opens 416 -> 640, 2 clean boards lost); a rule other than pad clearance, via and edge is still not matched.",
  "created": "2026-10-24T15:03:02",
  "by": "lead",
  "cycle": "20261024-150056-c1",
@@ -63,6 +63,189 @@
    "by": "builder",
    "cycle": "20261024-150056-c1",
    "what": "version fr-keepout-v48 registered"
+  },
+  {
+   "when": "2026-10-24T17:44:28",
+   "by": "referee",
+   "cycle": "20261024-170730-c1",
+   "what": "verdict no-gain: Run 1 of 3 (stopped by rule): 43 clean vs v40's 45 in every run (26/10/7 vs 26/11/8). Lost 4_digit_hex_display (1 open) and 74Logic_SA_ADC (2 opens); gained none of the 11 never-clean boards; T0/T1 0. Legalize-added opens over the 10 boards 55 -> 33 (needed 27; ExG still 0 -> 27).…"
   }
- ]
+ ],
+ "ended": "2026-10-24T17:44:28",
+ "diagnosis": {
+  "run": "fr-keepout@v48-e12-r1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 649,
+   "via": 174,
+   "wires": 52,
+   "walled": 15
+  },
+  "opens": 890,
+  "unclean": 13,
+  "boards": {
+   "pcbench__4_digit_hex_display_4_digit_display": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__74Logic_SA_ADC_SA-ADC": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 665,
+    "classes": {
+     "free": 604,
+     "via": 58,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4": {
+    "opens": 1,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 24,
+    "classes": {
+     "free": 12,
+     "via": 1,
+     "wires": 1,
+     "walled": 10
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 5,
+    "classes": {
+     "free": 2,
+     "via": 2,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__deskbot_breakout": {
+    "opens": 1,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__hm-mod-rpi-rtc_hm-mod-rpi-rtc": {
+    "opens": 1,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 45,
+    "classes": {
+     "free": 4,
+     "via": 11,
+     "wires": 30,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 65,
+    "classes": {
+     "free": 15,
+     "via": 49,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 3,
+    "classes": {
+     "free": 2,
+     "via": 0,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 60,
+    "classes": {
+     "free": 0,
+     "via": 49,
+     "wires": 11,
+     "walled": 0
+    }
+   },
+   "pcbench__makerspace-emonth_load_box": {
+    "opens": 1,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__mppt-2420-hc_mppt-2420-hc": {
+    "opens": 4,
+    "classes": {
+     "free": 4,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 4,
+    "classes": {
+     "free": 0,
+     "via": 4,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__prog-cc-100mA_prog-cc-100mA": {
+    "opens": 2,
+    "classes": {
+     "free": 2,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 6,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 4
+    }
+   }
+  }
+ }
 }
