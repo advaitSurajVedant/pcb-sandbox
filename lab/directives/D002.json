@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route like a person does: lay connections that run together as parallel buses with small, even gaps, so repairs cost less and whole sections can be moved later.",
- "plan": "E088 (each bus at its own width and gap) is stopped: our bus router still lays only 7 of the 226 bus nets on the 3 test boards, where the designer's buses plus our router finish all 3. E089 now follows our bus router net by net to find the step that loses them (finding a way, counting room, laying the lanes, leaving the pads); the fix of that step is the main bet's next experiment. First step: the builder's next step.",
+ "reading": "Route the way people do: lay connections as parallel buses with small, even gaps, so later repairs cost less and whole sections can be moved together.",
+ "plan": "The measurement (E089) found where our bus router loses its bus nets: of 226 on the 3 test boards it lays 8, and 107 die where the wires leave the chip pads (one failed pad also threw away its whole bus). New experiment E091, the builder's next step: a failed pad drops only its own wire, and gets one more try with a straight exit from the pad centre, the way the designer leaves most of those pads. Bar: 60 of 226 bus nets laid; then the buses go to Router v40 on the same 3 boards.",
  "question": "",
  "experiments": [
   "E059",
@@ -26,7 +26,8 @@
   "E087",
   "E088",
   "E089",
-  "E090"
+  "E090",
+  "E091"
  ],
  "result": "",
  "owner_note": "",
@@ -216,6 +217,18 @@
    "by": "lead",
    "cycle": "20261024-174511-c1",
    "what": "read: E088 (each bus at its own width and gap) is stopped: our bus router still lays only 7 of the 226 bus nets on the 3 test boards, where the designer's buses plus our router finish all 3. E089 now follows our bus router net by net to find the step that loses them (finding a way, counting room, l…"
+  },
+  {
+   "when": "2026-10-24T18:01:32",
+   "by": "lead",
+   "cycle": "20261024-175948-c1",
+   "what": "experiment E091: Bus core fan-out: a lane that cannot leave its pad drops alone, and gets a straight escape try"
+  },
+  {
+   "when": "2026-10-24T18:01:45",
+   "by": "lead",
+   "cycle": "20261024-175948-c1",
+   "what": "read: The measurement (E089) found where our bus router loses its bus nets: of 226 on the 3 test boards it lays 8, and 107 die where the wires leave the chip pads (one failed pad also threw away its whole bus). New experiment E091, the builder's next step: a failed pad drops only its own wire, and…"
   }
  ]
 }

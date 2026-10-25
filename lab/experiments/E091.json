@@ -1,0 +1,83 @@
+{
+ "id": "E091",
+ "title": "Bus core fan-out: a lane that cannot leave its pad drops alone, and gets a straight escape try",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Most lost bus nets die at the pad fan-out, and most of those because one failed mate drops the whole ribbon. If a failed lane drops alone (the ribbon keeps its other lanes) and a failed pad gets one more try with a straight escape from the pad centre to its lane (the way the designer leaves 46 of the 86 pads), the core lays at least 60 of 226 bus nets instead of 8.",
+ "change": "Only the core's pad fan-out step (router/bundle_core/): (1) a lane whose pad stub fails is removed from its ribbon and the rest of the ribbon is still laid (re-spaced if needed); (2) before giving up on a pad, try a straight stub from the pad centre along the pad's long axis to the lane, on the pad's layer, no via. Nothing else in the core or Freerouting changes.",
+ "check": "Step 1, core alone, the E089 funnel (scripts/e089_funnel.py, arm 0 input, 150 s, 1 run per board): laid bus nets >= 60 of 226 AND fan-out losses (lane_dropped_fanout + ribbon_dropped_whole) <= 40 of 226 AND no shorts or clearance errors in the core's copper. Met -> step 2: arm 3 (core buses handed to Router v40) opens AND errors per board vs v40 alone on the same 3 boards; clean on clock_cb2 and 120-channel and no worse on bobc -> register core+v40 for a dev-v2 screen. Laid < 60 -> stop; the lesson names the funnel stage that now loses the most.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E088 changed the bus pitch and E089 only measured; this is the first change to the fan-out step, which E089 found loses 107 of 226 bus nets. E059's bundle core never had a per-lane drop or a pad-centre escape.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-24T18:03:21",
+   "cycle": "20261024-175948-c1",
+   "by": "builder",
+   "note": "fan-out: per-lane drop + straight pad-centre escape in bundle_core"
+  },
+  {
+   "when": "2026-10-24T18:10:15",
+   "cycle": "20261024-175948-c1",
+   "by": "builder",
+   "note": "laid 50/226 (was 8; bar 60 NOT met); fan-out losses 41 direct + 25 whole-labelled (now walls_off yields); overlaps 0 on all 3; biggest stage now not_in_ribbon 59, then fan-out tail stubs 102 failed, no_corridor 31"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-24T18:01:32",
+ "by": "lead",
+ "cycle": "20261024-175948-c1",
+ "similar": [
+  {
+   "id": "E089",
+   "score": 0.39
+  },
+  {
+   "id": "E090",
+   "score": 0.39
+  },
+  {
+   "id": "E059",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "wires and free on bobc_matrix_clock, clock_cb2, kitspace_120-channel-test-board: the core lays 8 of 226 bus nets; the pad fan-out loses 107 (42 lanes cannot leave their pad, 65 more dropped because one ribbon mate failed and the whole ribbon went); the designer's escape track touches the pad centre at 46 of the 86 failed pads; designer buses + Router v48 finish all 3 (v48 alone leaves 0, 1, 66 open)",
+ "history": [
+  {
+   "when": "2026-10-24T18:01:32",
+   "by": "lead",
+   "cycle": "20261024-175948-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-24T18:01:45",
+   "by": "lead",
+   "cycle": "20261024-175948-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-24T18:01:45",
+   "by": "lead",
+   "cycle": "20261024-175948-c1",
+   "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-24T18:01:45",
+   "by": "lead",
+   "cycle": "20261024-175948-c1",
+   "what": "also carries out D008"
+  }
+ ],
+ "directives": [
+  "D003",
+  "D005",
+  "D008"
+ ]
+}

@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When routes are moved to make room for a new one, move whole bundles together where possible, not single wires.",
- "plan": "Moving bundles needs our bus router to lay bundles first; it lays 7 of 226 bus nets today. E089 (the builder's next step) finds the step that loses them; moving whole bundles to make room comes once buses are laid. First step: the builder's next step.",
+ "reading": "When routes must move to make room for a new one, move whole bundles together rather than single wires, to keep the bus structure and cut repair work.",
+ "plan": "Moving bundles needs our bus router to lay bundles first; it lays 8 of 226 bus nets today, and the measurement (E089) showed 107 die at the pad exits. E091 (builder's next step) fixes the pad exits first; once it lays most buses, bundle moves are the next experiment on top of it.",
  "question": "",
  "experiments": [
   "E059",
@@ -22,7 +22,8 @@
   "E086",
   "E087",
   "E088",
-  "E089"
+  "E089",
+  "E091"
  ],
  "result": "",
  "owner_note": "",
@@ -152,6 +153,12 @@
    "by": "lead",
    "cycle": "20261024-174511-c1",
    "what": "read: Moving bundles needs our bus router to lay bundles first; it lays 7 of 226 bus nets today. E089 (the builder's next step) finds the step that loses them; moving whole bundles to make room comes once buses are laid. First step: the builder's next step."
+  },
+  {
+   "when": "2026-10-24T18:01:45",
+   "by": "lead",
+   "cycle": "20261024-175948-c1",
+   "what": "read: Moving bundles needs our bus router to lay bundles first; it lays 8 of 226 bus nets today, and the measurement (E089) showed 107 die at the pad exits. E091 (builder's next step) fixes the pad exits first; once it lays most buses, bundle moves are the next experiment on top of it."
   }
  ]
 }

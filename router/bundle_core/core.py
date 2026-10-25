@@ -92,6 +92,8 @@ TRAFFIC_PLAN = False   # E074 switch (--traffic-plan): off = the corridor search
 TRAFFIC_PLAN_S = 60.0
 WALLS_OFF = True  # E059 step 3: yield bundles that wall off a connection handed to Freerouting
 WHOLE_ONLY = True  # E059: a bundle with any member left open goes to Freerouting whole
+import os
+PER_LANE = os.environ.get("PCB_E091", "0") == "1"  # E091: a lane that failed drops alone; its ribbon keeps the rest
 
 
 def whole_bundles(rb, lanes, st):
@@ -99,7 +101,7 @@ def whole_bundles(rb, lanes, st):
     made = {ln["conn"] for ln in lanes}
     bad = set()
     for g in rb:
-        if any(c not in made for c in g["conns"]):
+        if not PER_LANE and any(c not in made for c in g["conns"]):
             bad |= set(g["conns"])
     vias, owner = st.get("vias", []), st.get("via_owner", [])
     st["vias"] = [v for v, o in zip(vias, owner) if o not in bad]
