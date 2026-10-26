@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E091, E104, E130 and E131 each changed our own stub or via maker and lost the same stubs. This gives the core the designer's escapes, legal on this board, so it measures whether any stub lets the ribbons lay, which none of them measured.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T03:23:23",
+   "cycle": "20261026-031951-c1",
+   "by": "builder",
+   "note": "start: add PCB_E133 designer stubs to bus core"
+  },
+  {
+   "when": "2026-10-26T03:28:06",
+   "cycle": "20261026-031951-c1",
+   "by": "builder",
+   "note": "diagnose done (PCB_E133 on E131, designer board = e106 arm8): designer stub given to 98 of 182 bus pad ends (92 end in a via, 6 on a bend), 84 had no designer track (kept E131 in-pad via). Tail stubs failed 89, head 3 (E131: 95/3); ribbons drawn 13 of 30 (E131 14), ribbon conns 13 of 91 (E131 14);…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

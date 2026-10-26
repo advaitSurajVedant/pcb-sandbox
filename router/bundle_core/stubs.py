@@ -175,9 +175,9 @@ def escape(ck, layer, net, P, Q, exempt):
 
 
 def make_pad_to_pad(ix_holder):
-    def pad_to_pad(ck, poly, layer, net, a, b):
+    def pad_to_pad(ck, poly, layer, net, a, b, free=False):
         from router.fr_keepout import lanes as L
-        if not (L._pad_on_layer(ck, a, layer) and L._pad_on_layer(ck, b, layer)):
+        if not free and not (L._pad_on_layer(ck, a, layer) and L._pad_on_layer(ck, b, layer)):
             return None
         if "ix" not in ix_holder:
             ix_holder["ix"] = Index(ck)
