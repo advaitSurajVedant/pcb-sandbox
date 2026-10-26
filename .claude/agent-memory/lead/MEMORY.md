@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: learn use fails at step reach (E115 tried 7/29, 1 vs plain 2) → stop; new learn exp changes signal+env: nets removed from designer boards, partial-score label (E120)](plan_learn_use_fails_at_reach_change_signal_restore_env.md) — D003/6/9 10-25
 - [PLAN: pad exit lays nets only through other pads' mask (E118 31/41, all solder_mask_bridge = counted) → stop, copy designer's via-in-pad (E119)](plan_exit_fails_on_mask_bridge_copy_designer_via_in_pad.md) — 10-25
 - [PLAN: owner "accepted" lowering eval/VERSION (e099→e13) but file unchanged: tools/pcb release_in only raises → ask hand edit or e100](plan_accept_tool_only_raises_version.md) — d7l7 10-26
 - [PLAN: diagnose names main-bet fix but cap 3 full (lab.py dies) → stop unstarted low-value exp (E117), fold its directive into an open exp's desc (D003→E115)](plan_cap_full_main_bet_needs_slot_fold_directive.md) — E118 10-25

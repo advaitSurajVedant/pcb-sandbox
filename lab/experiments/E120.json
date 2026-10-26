@@ -1,0 +1,63 @@
+{
+ "id": "E120",
+ "title": "Restore-net value model: learn from the partial score which legal path to lay, on designer boards with nets removed",
+ "directive": "D009",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Among the finisher's legal candidate paths for an open connection, the shortest is often not the one that leaves room for the next ones; a small value net trained on the board's partial score after putting back removed nets on designer boards picks better, so more of Router v40's via and wires opens close.",
+ "change": "router/learn/restore/: an environment that removes the copper of some nets from a designer-routed board (training authors only) and puts them back with the E085 finisher, which offers up to 8 legal candidate paths per connection (via spots, layers, cost weights); label of a candidate = the partial score (tools/autopsy.py partial) after it and plain picks for the rest; a small value net on E076's corridor tiles plus candidate features; an opt-in learned pick in the finisher, default off.",
+ "check": "(a) on unseen authors' boards (40 or more), the learned pick puts back at least 5 points more of the removed connections legally than the plain pick (shortest legal candidate) and a higher mean partial score; (b) on stored Router v40 PSLab, karabas-nano, P8000, the finisher with the learned pick closes 10 or more more of the 114 via and wires opens than with the plain pick, 0 new shorts or KiCad DRC errors. Step 1 gate: if no candidate beats the plain pick on 10% or more of picks (no headroom), it stops.",
+ "budget": 5,
+ "why_budget": "",
+ "why_new": "E076, E084, E098 and E115 imitated the designer's corridors and used that map as a cost inside a step; this learns from the partial score of the whole board after each pick (D009), in a new environment made from designer boards with nets removed (D006: hundreds of boards, many episodes per board), and only chooses among paths already legal, so a bad prediction cannot add errors.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T20:03:18",
+ "by": "lead",
+ "cycle": "20261025-195841-c1",
+ "similar": [
+  {
+   "id": "E084",
+   "score": 0.48
+  },
+  {
+   "id": "E115",
+   "score": 0.44
+  },
+  {
+   "id": "E063",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on PSLab, karabas-nano, P8000: Router v40 leaves 114 opens there by autopsy (via 37+15+0, wires 24+21+17); E115's plain rip-up freed 2 and its corridor arm 1; E085's plain finisher cut PSLab 62 to 23 but the shortest legal path it lays first can take the room the next connection needs",
+ "history": [
+  {
+   "when": "2026-10-25T20:03:18",
+   "by": "lead",
+   "cycle": "20261025-195841-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-25T20:03:18",
+   "by": "lead",
+   "cycle": "20261025-195841-c1",
+   "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-25T20:03:18",
+   "by": "lead",
+   "cycle": "20261025-195841-c1",
+   "what": "also carries out D003"
+  }
+ ],
+ "directives": [
+  "D006",
+  "D003"
+ ]
+}

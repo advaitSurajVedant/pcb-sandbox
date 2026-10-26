@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When we move existing routes to make room for a new one, move whole bundles together where we can, not single wires.",
- "plan": "E117 (not started) is stopped to free its slot for the main bet. E115 carries this now: when it moves a blocking wire onto its learned corridor to make room, it moves that wire's bundle (its parallel neighbours that share the corridor) together, and lays the freed connection only after the move, so the freed connection's own via (the cause of all 13 thrown-out moves in E111) is never in the way. Its first step is the builder's next step.",
+ "reading": "When routes are moved to make space for a new one, move whole bundles together where possible.",
+ "plan": "E115 moved bundles together, but its rip-up step tried only 7 moves (2 of them bundles) and freed 1, so it stopped. E120 carries this: nets removed from a bundle on a designer board are put back either together as a bundle with our bus router or one by one; its first step measures which puts back more, and the learned choice then picks between them.",
  "question": "",
  "experiments": [
   "E059",
@@ -35,7 +35,8 @@
   "E110",
   "E111",
   "E117",
-  "E115"
+  "E115",
+  "E120"
  ],
  "result": "",
  "owner_note": "",
@@ -285,6 +286,12 @@
    "by": "lead",
    "cycle": "20261025-184028-c1",
    "what": "read: E117 (not started) is stopped to free its slot for the main bet. E115 carries this now: when it moves a blocking wire onto its learned corridor to make room, it moves that wire's bundle (its parallel neighbours that share the corridor) together, and lays the freed connection only after the mo…"
+  },
+  {
+   "when": "2026-10-25T20:03:18",
+   "by": "lead",
+   "cycle": "20261025-195841-c1",
+   "what": "read: E115 moved bundles together, but its rip-up step tried only 7 moves (2 of them bundles) and freed 1, so it stopped. E120 carries this: nets removed from a bundle on a designer board are put back either together as a bundle with our bus router or one by one; its first step measures which puts…"
   }
  ]
 }
