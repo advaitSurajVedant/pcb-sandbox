@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: exp reads at/over budget (E145 6/6, read pending, extended once) → list steps by cycle; 2 per cycle = double log → budget --add correction, not an extension](plan_count_double_logged_steps_before_extending.md) — 10-26
 - [PLAN: stopping an owner-plan exp (E142) frees no cap slot (cap = E108 scoring+E140+E145) → fold follow-up into learn exp as a step during job wait](plan_owner_plan_stop_frees_no_slot_fold_into_learn.md) — E145 s5 10-26
 - [PLAN: diagnose ends "learned model next" w/ learn bet open, cap full (E144→E145) → stop + fold as proposed s6 in learn read notes; directive read needs --reading+--plan](plan_diagnose_points_to_learned_model_fold_into_learn_read.md) — 10-26
 - [PLAN: shared job, arms need different board lists (E143 4x5, E140 2x3, E145 1x2) → read launcher ARMS/argv; p0 --jobs list mode + missing arms first](plan_shared_job_needs_job_list_launcher.md) — upa2 10-26

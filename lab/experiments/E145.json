@@ -7,7 +7,7 @@
  "hypothesis": "A model trained on the designers' own choices per net (kept on one layer with no via or not; main layer) picks the nets to hold to one layer better than the order test, so a layer plan that holds only those nets cuts needless vias without walling the other nets in.",
  "change": "Data first: per-net features from the unrouted board (pad sides and layers, pin count, span, bundle membership from E144's net-level finder, the order test's verdict, crossings of its straight lines, layer count, board size); labels from the designer's copper on the 710-board learning corpus (one layer and no via: yes or no; the layer carrying most of its copper). Plain baselines first, then a small model (gradient-boosted trees or logistic, then a small MLP if trees win), split by board 80/20. Use: E142's PCB_LAYER_PLAN switch holds only the nets the model calls one-layer.",
  "check": "On held-out designer boards (split by board, never trained on): the one-layer call beats both plain baselines (the order test; all pads on one side and in a bundle) by at least 5 points of balanced accuracy, and the layer pick beats the side most of its pads are on. Then a use test on karabas-nano revB and OpenHardwareExG_Shield at their e13 budgets: needless vias (on nets one layer could carry) no more than E142's full plan and open connections no more than Router v40's (19 and 22), with the partial score (tools/autopsy.py partial) not below v40's.",
- "budget": 6,
+ "budget": 8,
  "why_budget": "",
  "why_new": "E064, E132 and E137 learned bus or re-lay order from our own runs on about 20 boards and E141 learned blockers from 18 autopsies: all too few boards. This learns from the designers' own copper on 710 boards (13588 bundle connections already measured by E144), the label is a measured per-net choice, not clean or not, and its output is a per-net layer plan that E142's switch already hands to Freerouting.",
  "bugfix": "",
@@ -109,6 +109,12 @@
    "by": "builder",
    "cycle": "20261026-113622-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-26T11:49:09",
+   "by": "lead",
+   "cycle": "20261026-114555-c1",
+   "what": "budget +2: Correction of two double counts, not more work: step 1 was logged twice in cycle 20261026-090814-c1 (09:11 and 09:14) and step 5 twice in cycle 20261026-113622-c1 (11:39 and 11:43). Real builder steps so far: 4 of the 6 allowed. The read pcb-fmes is the real 5th; if it is GO it registers…"
   }
  ],
  "directives": [

@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E099 and E108 change the time each stage gets; this measures where the free opens are lost, per connection, on the boards E108 doesn't target (ExG, 120-channel) and on Aleste",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T11:50:45",
+   "cycle": "20261026-114555-c1",
+   "by": "builder",
+   "note": "s1: read v40 e13 ExG logs and snapshots"
+  },
+  {
+   "when": "2026-10-26T11:52:17",
+   "cycle": "20261026-114555-c1",
+   "by": "builder",
+   "note": "s1: ExG 12/12 free opens laid by Freerouting (1 open after import, 24 after legalize) then removed by legalize; reroute plateaus 25/35/36"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
