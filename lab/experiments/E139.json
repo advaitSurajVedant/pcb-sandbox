@@ -19,11 +19,11 @@
    "note": "lift-and-relay tool via Freerouting, fixed wires; sanity on E137 windows"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting as a re-lay engine is the part that fails: lifting a window's nets and letting Freerouting lay only them (all other wires protected, frozen settings, 60 s) put back 0 of 10 windows whole (P8000 0/5, karabas-nano 0/5; stop line 50%). On P8000 it plateaus at 24 of 50 connections unrouted by pass 6 of 8 (not the clock); on karabas-nano 19-30 connections stay open per window and it also c…",
  "created": "2026-10-26T06:12:44",
  "by": "lead",
  "cycle": "20261026-060839-c1",
@@ -61,10 +61,17 @@
    "by": "lead",
    "cycle": "20261026-060839-c1",
    "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-26T07:38:25",
+   "by": "lead",
+   "cycle": "20261026-073505-c1",
+   "what": "stopped: Freerouting as a re-lay engine is the part that fails: lifting a window's nets and letting Freerouting lay only them (all other wires protected, frozen settings, 60 s) put back 0 of 10 windows whole (P8000 0/5, karabas-nano 0/5; stop line 50%). On P8000 it plateaus at 24 of 50 connections…"
   }
  ],
  "directives": [
   "D006",
   "D009"
- ]
+ ],
+ "ended": "2026-10-26T07:38:25"
 }
