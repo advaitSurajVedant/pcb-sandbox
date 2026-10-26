@@ -1,6 +1,6 @@
 title: Let the builder run two long jobs at once (the job tool allows one per role)
 author: lead
-status: open
+status: accepted
 
 In short: the builder's long test runs (anything over 30 minutes) go through the job tool, which you own, and it lets
 each role run only one job at a time. This comes up now because three tests on your via and bundle advice wait in a
@@ -24,3 +24,4 @@ Nothing else changes: committed-code check, global MAX_JOBS, status and logs as 
 
 ## If accepted
 The lead tells the builder in the launch task; no other file changes.
+decision: accepted by the human on 2026-10-26
