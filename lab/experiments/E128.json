@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T01:27:20",
+   "cycle": "20261026-012247-c1",
+   "by": "builder",
+   "note": "Screen run 41 opens (free 31). Class counts: (a) FR never routed 31, (b) removed later 0, (c) bus hand-off 0. FR stop: pass limit/plateau (18 passes, 197s, unrouted flat 48-62, no gain >0.5 since pass 8), p2 passes flat 48->46->43. Reading: class (a) by passes = what Freerouting is given (input/ord…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
