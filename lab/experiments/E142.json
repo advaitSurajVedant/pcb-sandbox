@@ -37,11 +37,11 @@
    "note": "arm_table.py: read table per arm and board with v40 rows; E142 P8000 and karabas-nano read"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The one-layer bundle plan is the part that fails: holding in-order signals to one layer before Freerouting cut needless vias on karabas-nano from 61 to 4 (designer 24) but left more connections open on all 5 boards at full time: Aleste 219 vs Router v40 90, karabas-nano 58 vs 19, P8000 25 vs 19, Balthazar 12 vs 5, nunchuk 32 vs 2, no shorts. The new opens are connections that now need a via (Ales…",
  "created": "2026-10-26T08:27:12",
  "by": "owner",
  "cycle": "",
@@ -75,6 +75,13 @@
    "by": "lead",
    "cycle": "20261026-090453-c1",
    "what": "budget +2: The launch was refused twice for tool rules (script had to sit under router/ and be committed), not for the idea; no run yet. +2 covers the launch (pcb-3qf6) and the read with its pre-ruled check (pcb-42ur). No further extension."
+  },
+  {
+   "when": "2026-10-26T11:31:36",
+   "by": "lead",
+   "cycle": "20261026-113001-c1",
+   "what": "stopped: The one-layer bundle plan is the part that fails: holding in-order signals to one layer before Freerouting cut needless vias on karabas-nano from 61 to 4 (designer 24) but left more connections open on all 5 boards at full time: Aleste 219 vs Router v40 90, karabas-nano 58 vs 19, P8000 25…"
   }
- ]
+ ],
+ "ended": "2026-10-26T11:31:36"
 }
