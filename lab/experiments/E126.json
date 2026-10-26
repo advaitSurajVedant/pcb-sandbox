@@ -11,8 +11,21 @@
  "why_budget": "s1 CPU training + held-out ranks (gate); s2 use test on held-out misses + model card; s3 bundle-move arm with learned spots (D003) + live boards; s4 rerun or card fix",
  "why_new": "E125 never trained: both GPU jobs crashed inside torch (exit 134) and its budget ran out with no numbers. This trains the same model on the CPU, which is proven to run, splits the evaluation out of training so no command passes 10 minutes, and adds the bundle-move arm for D003.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T00:15:15",
+   "cycle": "20261026-001057-c1",
+   "by": "builder",
+   "note": "train via-spot model on CPU, read held-out ranks, gate"
+  },
+  {
+   "when": "2026-10-26T00:50:59",
+   "cycle": "20261026-001057-c1",
+   "by": "builder",
+   "note": "GATE GO: held-out designer cell in net top40 33.8% (483 cells, 331 boxes; median rank ~90; top200 62.9%) vs plain 1.5%; train subset 37.2% (150 boxes) so gap small; loss 4.65->2.82 over 8 CPU epochs. USE TEST GAIN: of 35 misses learned finds legal path for 26 (74%), plain top40 0, every spot+box x2…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

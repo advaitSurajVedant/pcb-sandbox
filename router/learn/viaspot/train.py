@@ -150,6 +150,9 @@ def main():
     maxf = int(a[1]) if len(a) > 1 else 0
     bs = int(a[2]) if len(a) > 2 else 32
     dev = "cuda" if torch.cuda.is_available() else "cpu"
+    opts = {x.split("=")[0]: x.split("=")[1] for x in sys.argv[1:] if x.startswith("--") and "=" in x}
+    upto = int(opts.get("--upto", epochs))
+    evalpart = opts.get("--eval")
     tr, ho = load("train_*.npz", maxf), load("heldout_*.npz", maxf)
     tr = [(m, prep(c, dev), y) for m, c, y in tr]
     ho = [(m, prep(c, dev), y) for m, c, y in ho]
@@ -158,9 +161,30 @@ def main():
     opt = torch.optim.AdamW(net.parameters(), 1e-3, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, max(1, epochs))
     rng = np.random.default_rng(0)
-    t0, hist = time.time(), []
+    t0, hist, ep0 = time.time(), [], 0
+    ck = OUT / "ckpt.pt"
+    if evalpart:
+        net.load_state_dict(torch.load(OUT / "viaspot.pt"))
+        if evalpart == "train":
+            boxes = [tr[i] for i in np.random.default_rng(1).permutation(len(tr))[:150]]
+        else:
+            k = int(evalpart[2:])
+            boxes = ho[k::2]
+        r = evaluate(net, boxes, dev)
+        r["boxes"] = len(boxes)
+        json.dump(r, open(OUT / f"eval_{evalpart}.json", "w"), indent=1)
+        print(json.dumps(r), flush=True)
+        return
+    if ck.exists():
+        c = torch.load(ck, weights_only=False)
+        net.load_state_dict(c["net"])
+        opt.load_state_dict(c["opt"])
+        sched.load_state_dict(c["sched"])
+        rng.bit_generator.state = c["rng"]
+        hist = c["hist"]
+        ep0 = c["ep"]
     tgt = torch.zeros(bs, dtype=torch.long, device=dev)
-    for ep in range(epochs):
+    for ep in range(ep0, min(epochs, upto)):
         order = rng.permutation(len(tr))
         tot, nb = 0.0, 0
         for s in range(0, len(order), bs):
@@ -190,6 +214,10 @@ def main():
     if not dry:
         OUT.mkdir(parents=True, exist_ok=True)
         torch.save(net.state_dict(), OUT / "viaspot.pt")
+        torch.save({"net": net.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(),
+                    "rng": rng.bit_generator.state, "hist": hist, "ep": len(hist)}, ck)
+        json.dump({"loss_per_epoch": hist, "epochs": epochs}, open(OUT / "loss.json", "w"), indent=1)
+        return
         sub = [tr[i] for i in np.random.default_rng(1).permutation(len(tr))[:150]]
         res = {"loss_per_epoch": hist, "epochs": epochs, "train_eval_boxes": len(sub), "heldout_boxes": len(ho),
                "train": evaluate(net, sub, dev), "heldout": evaluate(net, ho, dev), "seconds": round(time.time() - t0)}
