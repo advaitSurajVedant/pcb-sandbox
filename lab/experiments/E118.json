@@ -11,8 +11,21 @@
  "why_budget": "s1 exit finder + lone-net test on the 41; s2 full bus pass + hand-off on 120-channel; s3 register and map; s4 spare",
  "why_new": "E091's exit was one straight line along the pad's long axis at full width and did not help 120-channel's tail pads; E103/E104 put a via beside the pad or along its stub and were refused by via-to-pad clearance. This one searches at a fine step in any direction with up to 2 bends, tries the board's narrowest legal width near the pad and the other layer for through-hole pads, and starts from E116's measured sealed pads (49-cell regions ringed 100% by other pads' clearance).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T19:39:09",
+   "cycle": "20261025-193509-c1",
+   "by": "builder",
+   "note": "fine-step exit finder + lone-net test on 41 sealed pads"
+  },
+  {
+   "when": "2026-10-25T19:50:58",
+   "cycle": "20261025-193509-c1",
+   "by": "builder",
+   "note": "s1 result: spec exits 0/41; relaxed (6mm, 8 segs, rule clearance) 31/41 laid alone but 0 clean (solder_mask_bridge); designer uses via-in-pad"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

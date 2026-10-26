@@ -253,13 +253,13 @@ def _seg_vs_vias(ck, a, b, net, via):
     return True
 
 
-def route2(ck, ix, net, P, Q, via, step=None, max_exp=40000, via_cost=4.0, confine=None):
+def route2(ck, ix, net, P, Q, via, step=None, max_exp=40000, via_cost=4.0, confine=None, start_layers=None):
     """Pad P to pad Q (centres) on F.Cu/B.Cu with through vias. Returns (runs, vias) where runs = [(layer, poly)]
     or None. Legality of every run is re-checked with ck.violations before returning."""
     from router.fr_keepout import lanes as L
     step = step or (ck.w + ck.c)
     lays = ("F.Cu", "B.Cu")
-    sl = [ly for ly in lays if L._pad_on_layer(ck, P, ly)]
+    sl = list(start_layers) if start_layers else [ly for ly in lays if L._pad_on_layer(ck, P, ly)]
     gl = {ly for ly in lays if L._pad_on_layer(ck, Q, ly)}
     if not sl or not gl:
         return None
