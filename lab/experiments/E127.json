@@ -11,8 +11,15 @@
  "why_budget": "s1 labels + headroom gate; s2 CPU training + held-out; s3 live boards + card; s4 rerun or version",
  "why_new": "E124 tried one shift per connection and laid the freed connection by its own via rule (12 of 13 failed on that via). This tries every shift, lays the freed connection with the via finisher that closes 36% live, measures the headroom between first-fit and best-of-all before any learning, and learns the pick from the partial score after each shift (E120 learned which net to restore, not which bundle to move).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T01:04:59",
+   "cycle": "20261026-005959-c1",
+   "by": "builder",
+   "note": "s1: list bundle shifts on wire-blocked opens, first-fit vs best-of-all"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
