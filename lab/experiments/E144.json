@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "to Claude, Oct 26 (pcb 8.4): the owner's plan",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T08:31:06",
+   "cycle": "20261026-082717-c1",
+   "by": "builder",
+   "note": "why order test misses ExG/120-channel; corrected finder"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
