@@ -1,0 +1,63 @@
+{
+ "id": "E149",
+ "title": "Learned take-back: the designer-taught one-layer model picks which via-free plan wires stay; the rest go back to Freerouting",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "E145's model (0.821 balanced accuracy on held-out designer boards) knows which nets a designer keeps on one layer; keeping only those planned wires sets the take-back share per board by itself, small where the plan helps and large where it walls nets in.",
+ "change": "Run E145's logistic one-layer model on the dev boards' nets (check none of them is in its 533 training boards); after the via-free plan, keep the planned wires of nets with model probability at or above a threshold fixed before the run (the one matching the designers' base rate 0.63 on held-out boards), take back the rest, Freerouting routes them. Plain baselines: 15% and 72% crossing-ranked take-back (E140 numbers). Card: lab.py exp card with the use numbers.",
+ "check": "One job at e13 budgets on karabas-nano, PSLab, 120-channel, ExG: GO if one threshold gives karabas-nano 40 or fewer open, PSLab 30 or fewer, 120-channel 40 or fewer, ExG within 10% of Router v40 (22), 0 shorts, and partial score (tools/autopsy.py partial) not below the better crossing share on 3 of 4 boards. GO = it becomes the plan arm of E148's version. Else stop with take-back share and opens per board.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E145 held the model's nets to one layer before routing (hard hold, walls nets in); E140 chose the take-back by crossing counts. This keeps the via-free plan and lets the learned per-net call decide what stays, so the share differs per board.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T14:13:59",
+ "by": "lead",
+ "cycle": "20261026-141055-c1",
+ "similar": [
+  {
+   "id": "E145",
+   "score": 0.38
+  },
+  {
+   "id": "E141",
+   "score": 0.37
+  },
+  {
+   "id": "E148",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, kitspace_PSLab, 120-channel-test: crossing-ranked take-back can't serve all three (15%: 143/11/40 open; 72%: 31/51/24; Router v40 19/63/61); the plan's kept wires wall other nets in on karabas-nano",
+ "history": [
+  {
+   "when": "2026-10-26T14:13:59",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T14:14:11",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-26T14:14:11",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "also carries out D012"
+  }
+ ],
+ "directives": [
+  "D009",
+  "D012"
+ ]
+}

@@ -55,11 +55,11 @@
    "note": "use test: karabas 36 open (v40 19), ExG 24 (v40 22); fails rule; not Referee"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The model works; using it as a hard hold fails. The designer-taught one-layer call reaches 0.821 balanced accuracy on 126 held-out designer boards (train 0.813; plain rules 0.618 and 0.529), but holding the nets it names to one layer left karabas-nano 36 open (Router v40 19) and ExG 24 (22), partial score 0.951/0.958: held nets wall the others in, as in E142. Next use is softer: the model picks w…",
  "created": "2026-10-26T09:01:12",
  "by": "lead",
  "cycle": "20261026-085925-c1",
@@ -121,6 +121,18 @@
    "by": "lead",
    "cycle": "20261026-114555-c1",
    "what": "budget +2: Correction of two double counts, not more work: step 1 was logged twice in cycle 20261026-090814-c1 (09:11 and 09:14) and step 5 twice in cycle 20261026-113622-c1 (11:39 and 11:43). Real builder steps so far: 4 of the 6 allowed. The read pcb-fmes is the real 5th; if it is GO it registers…"
+  },
+  {
+   "when": "2026-10-26T14:13:36",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "stopped: The model works; using it as a hard hold fails. The designer-taught one-layer call reaches 0.821 balanced accuracy on 126 held-out designer boards (train 0.813; plain rules 0.618 and 0.529), but holding the nets it names to one layer left karabas-nano 36 open (Router v40 19) and ExG 24 (22…"
+  },
+  {
+   "when": "2026-10-26T14:13:46",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
  ],
  "directives": [
@@ -130,13 +142,14 @@
  "card": {
   "task": "Tells which grouped signals (2+ between the same two parts) the designer runs side by side on one layer with no via",
   "inputs": "Unrouted board only: group size, pad pitch and extent at both ends, order test and net-level verdicts, pad sides, through-hole share, crossings, layers, connections",
-  "label": "Designer copper: net on one layer, no via, within 1 mm of a sibling net for half its length",
-  "data": "711 designer boards; 506 train / 123 held-out boards (13297 / 2930 nets, 2237 / 505 positives)",
-  "metric": "precision at recall 0.55 (held-out)",
-  "baseline_name": "old order test (recall 0.60)",
-  "why_failed": "marginal over the 0.40 bar for the chosen MLP (logistic 0.57, train CV 0.34); Aleste gets 40 false flags; no gain in the one-layer call",
-  "baseline": 0.24,
-  "train": 0.39,
-  "heldout": 0.41
- }
+  "label": "designer kept the net on one layer with no via (yes/no), from the designer's copper",
+  "data": "27549 nets from 659 designer boards: 533 train, 126 held out, split by board",
+  "metric": "balanced accuracy",
+  "baseline_name": "all pads on one side (best plain rule); order test 0.529",
+  "why_failed": "Label call is good; the use failed: holding the named nets to one layer left karabas-nano 36 open (v40 19), ExG 24 (22)",
+  "baseline": 0.618,
+  "train": 0.813,
+  "heldout": 0.821
+ },
+ "ended": "2026-10-26T14:13:36"
 }

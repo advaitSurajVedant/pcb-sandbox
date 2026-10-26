@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before training the network, think harder about its data and its training method, learn from similar programs, and use enough boards: a couple hundred at the least.",
- "plan": "The blocker model (E141) failed on 18 boards, as you warned. The learning now uses the designers' own boards: 710 of them, with 13588 signal links already measured. E145 learns, per signal, whether the designer kept it on one layer with no via and on which layer, and checks this on boards it never saw against two plain rules. If it wins, it tells the bundle plan which signals to hold to one layer and which may take vias. First step this cycle or the next: build the table and score the plain rules, no training yet.",
+ "reading": "Before more training, think harder about the data and the training method, and look at how similar programs in other fields learn.",
+ "plan": "Stopped: holding the nets the learned model names to one layer. The model is good (it tells which nets a designer keeps on one layer right 82% of the time, balanced, on 126 designers' boards it never saw; the plain rules 62% and 53%), but the hold walled other nets in (karabas-nano 36 open against 19). Next (E149): the same model decides which wires of the via-free plan stay, so the share taken back differs per board. First step: run the model on the test boards and build the switch.",
  "question": "",
  "experiments": [
   "E076",
@@ -23,7 +23,8 @@
   "E137",
   "E139",
   "E141",
-  "E145"
+  "E145",
+  "E149"
  ],
  "result": "",
  "owner_note": "",
@@ -183,6 +184,18 @@
    "by": "lead",
    "cycle": "20261026-085925-c1",
    "what": "read: The blocker model (E141) failed on 18 boards, as you warned. The learning now uses the designers' own boards: 710 of them, with 13588 signal links already measured. E145 learns, per signal, whether the designer kept it on one layer with no via and on which layer, and checks this on boards it…"
+  },
+  {
+   "when": "2026-10-26T14:13:59",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "experiment E149: Learned take-back: the designer-taught one-layer model picks which via-free plan wires stay; the rest go back to Freerouting"
+  },
+  {
+   "when": "2026-10-26T14:14:11",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "read: Stopped: holding the nets the learned model names to one layer. The model is good (it tells which nets a designer keeps on one layer right 82% of the time, balanced, on 126 designers' boards it never saw; the plain rules 62% and 53%), but the hold walled other nets in (karabas-nano 36 open ag…"
   }
  ]
 }
