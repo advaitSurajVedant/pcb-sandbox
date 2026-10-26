@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:01",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "Plan routes at a high level as designers do: bundle the wires and group the vias, route as much as possible without vias first, then move to the other layer only the connections that would cross other routes, so fewer problems are left at the end.",
- "plan": "The bus test on the 120-channel board failed again: drawing each bus beside the pad row cleared the pads, but the router then laid only 47 of 249 connections, so the bus work on that board stops. The main bet is now your via-free first pass, on PSLab and karabas-nano, where most open connections need a via and we use far fewer vias than the designers (18 against 174, 277 against 555). New experiment E136: first lay every connection that fits on one layer with no via, detours allowed; then only the connections left change layer, at their crossing, side by side with the others crossing the same bundle, their vias in one row; then the usual router finishes. First step next cycle: those two passes alone on both boards, counting what each lays.",
+ "reading": "Plan routes at a high level: lay as much as possible with no via first and group the remaining vias, so fewer problems show up later.",
+ "plan": "The via-free plan (lay every connection that fits with no via, then let only the leftovers change layer) cut the 2-layer PSLab board from 62 to 20 open connections, but on karabas-nano the board ended at 139 open instead of 40: Freerouting, run after the plan, lost its way there. This cycle E138 measures why (its shortened clock or rules the plan's copper breaks); the fix it names is the next main bet.",
  "question": "",
  "experiments": [
   "E080",
@@ -23,7 +23,8 @@
   "E131",
   "E133",
   "E135",
-  "E136"
+  "E136",
+  "E138"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -159,6 +160,18 @@
    "by": "lead",
    "cycle": "20261026-034459-c1",
    "what": "read: The bus test on the 120-channel board failed again: drawing each bus beside the pad row cleared the pads, but the router then laid only 47 of 249 connections, so the bus work on that board stops. The main bet is now your via-free first pass, on PSLab and karabas-nano, where most open connecti…"
+  },
+  {
+   "when": "2026-10-26T06:12:44",
+   "by": "lead",
+   "cycle": "20261026-060839-c1",
+   "what": "experiment E138: Why Freerouting falls apart on karabas-nano after the via-free plan: its clock or the plan's copper"
+  },
+  {
+   "when": "2026-10-26T06:13:17",
+   "by": "lead",
+   "cycle": "20261026-060839-c1",
+   "what": "read: The via-free plan (lay every connection that fits with no via, then let only the leftovers change layer) cut the 2-layer PSLab board from 62 to 20 open connections, but on karabas-nano the board ended at 139 open instead of 40: Freerouting, run after the plan, lost its way there. This cycle E…"
   }
  ]
 }

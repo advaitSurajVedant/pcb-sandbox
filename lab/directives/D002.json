@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: wires in parallel buses with no small gaps between them, so repairs cost less and whole sections, or a group of wires around an obstacle, move as one chunk instead of five wires at once.",
- "plan": "The bus work on the 120-channel board stopped: drawing each bus beside the pad row cleared other nets' pads and vias (58 clearance drops down to 2), but then only 47 of 249 connections laid. Your bus idea now rides in the new main bet (E136) on PSLab and karabas-nano: the connections that must change layer go as buses, side by side, their vias in one row. First step next cycle. Moving bundles together during repairs is tested this cycle (E134).",
+ "reading": "Route like a human: parallel buses with no small gaps, so repairs cost less and whole sections can be moved together.",
+ "plan": "The via-free plan (lay every connection that fits with no via, then let only the leftovers change layer) cut the 2-layer PSLab board from 62 to 20 open connections, but on karabas-nano the board ended at 139 open instead of 40: Freerouting, run after the plan, lost its way there. This cycle E138 measures why (its shortened clock or rules the plan's copper breaks); the fix it names is the next main bet.",
  "question": "",
  "experiments": [
   "E059",
@@ -50,7 +50,8 @@
   "E131",
   "E133",
   "E135",
-  "E136"
+  "E136",
+  "E138"
  ],
  "result": "",
  "owner_note": "",
@@ -504,6 +505,12 @@
    "by": "lead",
    "cycle": "20261026-034459-c1",
    "what": "read: The bus work on the 120-channel board stopped: drawing each bus beside the pad row cleared other nets' pads and vias (58 clearance drops down to 2), but then only 47 of 249 connections laid. Your bus idea now rides in the new main bet (E136) on PSLab and karabas-nano: the connections that mus…"
+  },
+  {
+   "when": "2026-10-26T06:13:17",
+   "by": "lead",
+   "cycle": "20261026-060839-c1",
+   "what": "read: The via-free plan (lay every connection that fits with no via, then let only the leftovers change layer) cut the 2-layer PSLab board from 62 to 20 open connections, but on karabas-nano the board ended at 139 open instead of 40: Freerouting, run after the plan, lost its way there. This cycle E…"
   }
  ]
 }

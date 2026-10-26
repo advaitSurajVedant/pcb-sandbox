@@ -1,0 +1,69 @@
+{
+ "id": "E138",
+ "title": "Why Freerouting falls apart on karabas-nano after the via-free plan: its clock or the plan's copper",
+ "directive": "D008",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "On karabas-nano Freerouting after the plan ends worse than the plan alone (204 unrouted vs 145 left) for one of two reasons: the plan's time cut its clock to 584 s, or the plan's copper breaks rules Freerouting enforces (315 violations), so it spends its clock on them and rips plan copper.",
+ "change": "No router change kept. From E136's stored karabas-nano run (runs/builder/e136/run/karabas: e136-work, fr-work, stages/): (1) DRC of the plan's copper alone under the board's own rules (tools/kicad-cli pcb drc), errors by type, and how many of Freerouting's 315 violations sit on plan segments or vias; (2) one gpu-run job on karabas-nano (and PSLab as a control) with PCB_E136: arm A = Freerouting gets Router v40's full clock for the board on top of the plan's time; arm B = A with every plan segment or via that has a DRC error removed before Freerouting. Per arm: opens by cause (tools/autopsy.py), partial score, shorts, Freerouting's start violations and end unrouted.",
+ "check": "Pre-ruled: A ends karabas-nano at 40 or fewer open with 0 shorts = the clock is the cause, next main bet = plan plus Freerouting with its own full clock on PSLab, karabas-nano, 120-channel, Aleste; B at 40 or fewer and A not = the plan's illegal copper is the cause, next = plan copper legal under the board's rules before hand-off; both over 80 = the plan's copper walls the other nets, next = plan only nets that cross no unplanned net; in between = the better arm's change is the next bet. PSLab must stay under 30 open in the chosen arm.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-26T06:14:48",
+   "cycle": "20261026-060839-c1",
+   "by": "builder",
+   "note": "DRC of plan copper; arms A/B coded, dry-run"
+  },
+  {
+   "when": "2026-10-26T06:16:49",
+   "cycle": "20261026-060839-c1",
+   "by": "builder",
+   "note": "plan copper DRC: 0 copper errors (503 = input's); arm B removes 0 so B==A; A/B coded behind PCB_E138_ARM, dry-run ok"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T06:12:44",
+ "by": "lead",
+ "cycle": "20261026-060839-c1",
+ "similar": [
+  {
+   "id": "E081",
+   "score": 0.25
+  },
+  {
+   "id": "E136",
+   "score": 0.25
+  },
+  {
+   "id": "E105",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: after E136's via-free plan 139 open (wires 123) vs Router v40's 40 (wires 21); the plan left 145 of 613, Freerouting then ended at 204 unrouted with 315 violations and a 584 s clock",
+ "history": [
+  {
+   "when": "2026-10-26T06:12:44",
+   "by": "lead",
+   "cycle": "20261026-060839-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T06:13:16",
+   "by": "lead",
+   "cycle": "20261026-060839-c1",
+   "what": "also carries out D002"
+  }
+ ],
+ "directives": [
+  "D002"
+ ]
+}
