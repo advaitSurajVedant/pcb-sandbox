@@ -1,0 +1,9 @@
+{"id": "fr-keepout@v51", "task": "pcb-o99v", "experiment": "E084", "evaluator": "e12", "suite": "dev-v2-rs2",
+ "runs": ["runs/eval/fr-keepout@v51-e12-r1/dev-v2-rs2"], "stopped_after_run": 1, "stop_check": "runs/referee/pcb-o99v/stop_check.py (rule b: no board outside v40's 45 clean)",
+ "bar": "fr-keepout@v40 e11 runs 1-3 (45 clean in every run)",
+ "clean": 43, "per_band": {"small": 26, "medium": 10, "large": 7}, "t0_t1_failures": 0,
+ "lost_vs_v40": ["pcbench__4_digit_hex_display_4_digit_display", "pcbench__74Logic_SA_ADC_SA-ADC"], "gained_outside_45": [],
+ "autopsy_unclean_run1": {"v40": {"boards": 11, "opens": 694, "free": 416, "via": 212, "wires": 53, "walled": 13},
+                          "v51": {"boards": 10, "opens": 743, "free": 449, "via": 205, "wires": 75, "walled": 14}},
+ "via_opens_4_boards": {"v40": 207, "v51": 200, "PSLab": [58, 47], "120-channel": [48, 66], "karabas": [17, 12], "Aleste": [84, 75]},
+ "verdict": "no-gain", "line_gain": "no"}
