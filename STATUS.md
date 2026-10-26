@@ -6,6 +6,7 @@
 - [human] Your failure report reads ExG wrong in two ways: it misses the bundles, and it says we put 0 mm of wire on the designer's plane layers because his file and ours call the inner layers by different names. May we fix both in the report tool, which is in the shared tools you own? Yes: the dashboard's bundle and plane numbers become right and past reports are rerun; no score changes. No or no answer: the builder measures with its own copy and the dashboard keeps showing 0 for ExG. I'd say yes. The fix is written and checked on ExG; applying it is one command, given in the request. Details: the request "autopsy bundles and plane names" in comms/rfc/.
   - [answer from the human, 2026-10-26 13:15] Yes, fix the report tool for bundles and plane names, and rerun the past reports
 - [human] The job tool, which you own, runs one long builder test at a time, so three of your tests now share one job that waits for the first test's to end (the machine has 32 cores and runs at about 4). May it allow two builder jobs at once? Yes: tests start up to 1.5 hours sooner; the overall cap stays; results don't change. No or no answer: they keep sharing one job at a time. I'd say yes. Details: the request "two builder jobs" in comms/rfc/.
+  - [answer from the human, 2026-10-26 13:16] Yes, allow two builder jobs at once
 - Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $71 of $140 at 13:42.
 
 ## Results (referee)
