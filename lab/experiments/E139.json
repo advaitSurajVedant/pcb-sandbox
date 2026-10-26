@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E132, E134 and E137 used our own re-lay engines (the finisher, the fine engine, the exact-geometry engine), which put back at most 16% of v40's own windows; this one uses Freerouting, which laid that copper, with all other wires fixed, and lifts whole bundles of blockers, not single nets. Router v40's reroute stage reruns Freerouting on the whole board with keep-outs; it never lifts a net set.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T06:21:54",
+   "cycle": "20261026-061822-c1",
+   "by": "builder",
+   "note": "lift-and-relay tool via Freerouting, fixed wires; sanity on E137 windows"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
