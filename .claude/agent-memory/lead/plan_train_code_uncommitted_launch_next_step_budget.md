@@ -25,3 +25,7 @@ ISO"), chained read <- launch <- code. The lead's new launch task: pcb-shox.
 Recurred E142 (10-26, pcb-2s03): my spec named the launcher scripts/e142_launch.py; gpu-run refuses anything outside
 router/ or eval/, and then refused the router/ copy as uncommitted: 2 refusals, 1 lost step, budget +2. Any launcher
 in a spec must be router/<name>.py; check `git log -1 -- <path>` before calling a launch task ready.
+
+Recurred E149 (10-26, pcb-0ams): the launch task itself needed a new arm in router/e143_launch.py, so the builder
+coded it in the launch step and gpu-run refused again (1 lost step). A launch task is ready only when every arm it
+runs is already in HEAD (rg the arm name in `git show HEAD:router/<launcher>`); else the arm code is the code task.
