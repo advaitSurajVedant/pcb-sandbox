@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E081/E082 found and matched pad clearance, via drill and edge; E082 still lost 27 opens to legalize on ExG with no rule named. This classifies the remaining violations on v40's own pass, from E146's re-import, with the shortfall per violation and wires deleted per violation",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T14:45:32",
+   "cycle": "20261026-144247-c1",
+   "by": "builder",
+   "note": "classify legalize rule breaks on ExG re-imported board"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
