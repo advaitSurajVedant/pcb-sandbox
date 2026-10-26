@@ -17,6 +17,18 @@
    "cycle": "20261025-195841-c1",
    "by": "builder",
    "note": "E119 s1: via inside sealed pad (router/bundle_core/vip.py, PCB_E119=1). Lone-net test on the 41 sealed nets of 120-channel: via fits 41/41 (centre 37, designer offset 4, 0 refused), laid alone 41/41, KiCad DRC errors 0 on all 41 (E118: 0 clean). Bar 30/25 met. Each net uses 2 vias (one in the pad,…"
+  },
+  {
+   "when": "2026-10-25T20:11:32",
+   "cycle": "20261025-200857-c1",
+   "by": "builder",
+   "note": "step 2: full bus pass with vias in sealed pads"
+  },
+  {
+   "when": "2026-10-25T20:22:00",
+   "cycle": "20261025-200857-c1",
+   "by": "builder",
+   "note": "step 2 recorded: bar A missed (24/59, 2 DRC errors)"
   }
  ],
  "status": "running",
