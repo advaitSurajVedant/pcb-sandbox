@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "to Claude, Oct 26 (pcb 8.4): the owner's plan",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T08:40:40",
+   "cycle": "20261026-083651-c1",
+   "by": "builder",
+   "note": "write per-board layer plan from net-level finder; dry check of per-net layer rules in Freerouting dsn on ExG"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
