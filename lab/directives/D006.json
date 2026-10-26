@@ -4,12 +4,13 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "For the network training, think harder about the data first and then the training method; look at similar programs before building.",
- "plan": "E076 followed the written data design (559 designer boards split by author) and learned designers' corridors well on unseen authors (82% vs 64%), but its use (laying wires before Freerouting) failed. The data and network stay; E084 changes only the use: its via map picks the via spots of the grouped-via finisher after our router is done. First step: the held-out via check against a plain rule, this cycle or next.",
+ "reading": "Before more network training, think harder about the data and how to train, and look at similar programs elsewhere.",
+ "plan": "The data design was done for the corridor network (559 designer boards split by author; 82% of the designer's route on unseen authors). Its uses so far failed (laying wires before Freerouting, via spots, steering the bus layer). E115 tries a use where it can help: moving wires that block other connections, judged against a plain version.",
  "question": "",
  "experiments": [
   "E076",
-  "E084"
+  "E084",
+  "E115"
  ],
  "result": "",
  "owner_note": "",
@@ -43,6 +44,12 @@
    "by": "lead",
    "cycle": "20261024-155520-c1",
    "what": "read: E076 followed the written data design (559 designer boards split by author) and learned designers' corridors well on unseen authors (82% vs 64%), but its use (laying wires before Freerouting) failed. The data and network stay; E084 changes only the use: its via map picks the via spots of the…"
+  },
+  {
+   "when": "2026-10-25T17:54:03",
+   "by": "lead",
+   "cycle": "20261025-175005-c1",
+   "what": "read: The data design was done for the corridor network (559 designer boards split by author; 82% of the designer's route on unseen authors). Its uses so far failed (laying wires before Freerouting, via spots, steering the bus layer). E115 tries a use where it can help: moving wires that block othe…"
   }
  ]
 }

@@ -1,0 +1,69 @@
+{
+ "id": "E114",
+ "title": "What takes the room on 120-channel: search each skipped bus net alone, and lay the skipped nets first",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The 27 bus nets our router lays first (all of which Router v40 closes anyway) take the lanes the 59 skipped nets need; searched alone, or laid first, most of the 59 find a legal path.",
+ "change": "Measuring script only (default-off switches if code is touched): our bus router on 120-channel at 16x cap, as E113 ran it. Arm A: each of the 41 no_path_room nets searched alone (pads, keep-outs, zones and edge only; no other bus copper). Arm B: the 59 nets laid first, the other 32 bus nets after. Per net: laid or not, reason, nodes, and for A the cell type where the search ran out. One row per net in runs/builder/e114/room.json; table of at most 15 lines.",
+ "check": "(a) Arm A finds a legal path for 30 or more of the 41 -> earlier nets' lanes take the room; if arm B also lays 30 or more of the 59 with 0 new DRC errors, the next counted core experiment lays the nets Router v40 leaves open first and hands the rest to Router v40 on 120-channel and the dev boards. (b) Arm A finds fewer than 15 -> our router's own rules wall each net in even alone (pad stubs, grid, clearance); next diagnose names the cell type that stops the search. Between 15 and 29 -> both; the larger count in B decides. Also: how many of the 59 arm B lays and with how many DRC errors.",
+ "budget": 2,
+ "why_budget": "1 step: script + foreground runs (each arm about 4 minutes, no Freerouting); 1 spare if a run must go through gpu-run",
+ "why_new": "E113 changed only the search cap; E087 replayed the designer's wires through our rules; E064 found order did not matter for the older core on 20 boards. No step has searched each skipped net alone or laid the skipped nets first on the current bus router.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-25T17:55:23",
+   "cycle": "20261025-175005-c1",
+   "by": "builder",
+   "note": "Write measuring script: arm A each net alone, arm B skipped nets first"
+  },
+  {
+   "when": "2026-10-25T18:03:46",
+   "cycle": "20261025-175005-c1",
+   "by": "builder",
+   "note": "Result (b): arm A 0/41 laid alone (all no_path_room, ~180k nodes). Arm B: 3/59 laid first (0 DRC), then 11 others laid with 6 DRC errors; 43/59 no_path_room. Earlier nets do not take the room: own rules wall each net in. Next: name the cell type that stops the search. scripts/e114_room.py; runs/bui…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T17:53:41",
+ "by": "lead",
+ "cycle": "20261025-175005-c1",
+ "similar": [
+  {
+   "id": "E113",
+   "score": 0.59
+  },
+  {
+   "id": "E112",
+   "score": 0.4
+  },
+  {
+   "id": "E086",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_120-channel-test-board: Router v40 alone 64 open (free 18, via 48, wires 3; 114 vias vs the designer's 285); our bus router lays 0 of the 59 nets the designer's trunks close; at 16x its search cap 41 of them end no_path_room (E113)",
+ "history": [
+  {
+   "when": "2026-10-25T17:53:41",
+   "by": "lead",
+   "cycle": "20261025-175005-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-25T17:54:03",
+   "by": "lead",
+   "cycle": "20261025-175005-c1",
+   "what": "also carries out D008"
+  }
+ ],
+ "directives": [
+  "D008"
+ ]
+}

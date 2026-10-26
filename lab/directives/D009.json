@@ -4,12 +4,13 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "Any network we train must be judged and taught with a score that gives credit for partial progress: a board half finished should score partly well, not just clean or not clean.",
- "plan": "The corridor network (E076) is stopped: it made routing worse when its wires were laid before Freerouting. Its partial scores per board are written next (with its model card) so you see whether it made progress where open connections rose. The next try (E084) uses the same network only to pick via spots after our router has finished, and is judged by the partial score per board against a plain rule. First step: the builder checks on unseen designers' boards whether the network's via map finds the designers' vias better than the plain rule.",
+ "reading": "The neural network needs a score for partial progress: a half-finished board should score partly well, not as a plain failure.",
+ "plan": "E115 uses the board's partial score to decide: when another net's wire blocks a connection, the finisher moves that wire onto the corridor the network learned from designers, and keeps the move only if the partial score rises. First step: check the network on boards it never saw, then build the step and a plain version to compare.",
  "question": "",
  "experiments": [
   "E076",
-  "E084"
+  "E084",
+  "E115"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -31,6 +32,18 @@
    "by": "lead",
    "cycle": "20261024-155520-c1",
    "what": "read: The corridor network (E076) is stopped: it made routing worse when its wires were laid before Freerouting. Its partial scores per board are written next (with its model card) so you see whether it made progress where open connections rose. The next try (E084) uses the same network only to pic…"
+  },
+  {
+   "when": "2026-10-25T17:53:41",
+   "by": "lead",
+   "cycle": "20261025-175005-c1",
+   "what": "experiment E115: Corridor-guided rip-up: a net blocked by other nets' wires moves the blocker onto its learned corridor, kept only if the partial score rises"
+  },
+  {
+   "when": "2026-10-25T17:54:03",
+   "by": "lead",
+   "cycle": "20261025-175005-c1",
+   "what": "read: E115 uses the board's partial score to decide: when another net's wire blocks a connection, the finisher moves that wire onto the corridor the network learned from designers, and keeps the move only if the partial score rises. First step: check the network on boards it never saw, then build t…"
   }
  ]
 }

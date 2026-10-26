@@ -25,11 +25,11 @@
    "note": "x16 over the 59 nets: (a) laid clean 0, (b) not laid and no_path_room 41 (other 18: walls_off or no trace), (c) laid with DRC errors 0. x4 same as x16: the 60 capped connections all turn into no_path_room, search exhausts at about 181k nodes. Bus router seconds x1 155, x4 214, x16 203 (DRC 0 each;…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bus router's search limit is not the part that fails on 120-channel: at 4 and 16 times the node cap it lays 0 of the 59 nets (as at 1x); all 60 capped connections turn into no_path_room (the search runs out of cells after about 181k nodes); 41 of the 59 nets end no_path_room, 18 walls_off or untraced; DRC 0; 155 to 214 s alone. The room is gone, not the search budget: next, find what takes it.",
  "created": "2026-10-25T17:33:53",
  "by": "lead",
  "cycle": "20261025-173136-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261025-173136-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-25T17:53:41",
+   "by": "lead",
+   "cycle": "20261025-175005-c1",
+   "what": "stopped: The bus router's search limit is not the part that fails on 120-channel: at 4 and 16 times the node cap it lays 0 of the 59 nets (as at 1x); all 60 capped connections turn into no_path_room (the search runs out of cells after about 181k nodes); 41 of the 59 nets end no_path_room, 18 walls_…"
   }
- ]
+ ],
+ "ended": "2026-10-25T17:53:41"
 }

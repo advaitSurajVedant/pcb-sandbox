@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: lay connections as parallel buses and avoid small leftover gaps, so later repairs cost less and whole sections can be moved together.",
- "plan": "Our bus router lays none of the 59 connections that the designer's long parallel runs close on the 120-channel board (Router v40 alone: 64 open; with the designer's runs: 5). Its path search gives up at a fixed limit on 60 of its 91 bus connections. E113 (a measurement, now) reruns it with a larger search limit: if it then lays 30 or more of them without new errors, the next main experiment makes the limit grow with the board and lets Router v40 finish after it.",
+ "reading": "Route the way people do: lay connections as parallel buses and keep few small gaps, so repairs cost less and whole sections are easier to move.",
+ "plan": "The bus router's search limit was not why it skips the 59 bus connections on the 120-channel board (E113): the room is gone. E114 measures what takes it: each skipped net searched alone, and the skipped nets laid first. If they fit, the next main experiment lays the hardest bus nets first and lets Router v40 finish.",
  "question": "",
  "experiments": [
   "E059",
@@ -38,7 +38,8 @@
   "E106",
   "E101",
   "E112",
-  "E113"
+  "E113",
+  "E114"
  ],
  "result": "",
  "owner_note": "",
@@ -360,6 +361,18 @@
    "by": "lead",
    "cycle": "20261025-173136-c1",
    "what": "read: Our bus router lays none of the 59 connections that the designer's long parallel runs close on the 120-channel board (Router v40 alone: 64 open; with the designer's runs: 5). Its path search gives up at a fixed limit on 60 of its 91 bus connections. E113 (a measurement, now) reruns it with a…"
+  },
+  {
+   "when": "2026-10-25T17:53:41",
+   "by": "lead",
+   "cycle": "20261025-175005-c1",
+   "what": "experiment E114: What takes the room on 120-channel: search each skipped bus net alone, and lay the skipped nets first"
+  },
+  {
+   "when": "2026-10-25T17:54:03",
+   "by": "lead",
+   "cycle": "20261025-175005-c1",
+   "what": "read: The bus router's search limit was not why it skips the 59 bus connections on the 120-channel board (E113): the room is gone. E114 measures what takes it: each skipped net searched alone, and the skipped nets laid first. If they fit, the next main experiment lays the hardest bus nets first and…"
   }
  ]
 }

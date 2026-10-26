@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: learn verdict orphans D006/D009 → same PLAN open learn exp on an untried use of the trained model (E115), relink all; bd create via runs/lead script](plan_learn_carrier_ended_directives_orphaned_new_use.md) — E084→E115 10-25
 - [PLAN: diagnose names a reason code (E112 no_path_cap) → rg its meaning in router/ first (search node cap, not capacity); slots full → x1/x4/x16 switch diagnose (E113)](plan_skip_reason_name_check_code_meaning.md) — D002 10-25
 - [PLAN: deferred read's job already ended + launch waits on that slot → lead reads rows JSON (n=0 arms = other exps'), stop, launch = STEP 0 of main bet task](plan_diagnose_job_ended_early_slot_free_fold_launch.md) — E106/E108 10-26
 - [PLAN: fix guarded a step that was a no-op (E109 smoothing) → stop, diagnose with a default-off reject dump + pre-ruled fix pick (E110)](plan_guarded_step_was_noop_dump_rejects_diagnose.md) — D003 10-25

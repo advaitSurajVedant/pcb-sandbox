@@ -61,6 +61,15 @@
    "by": "lead",
    "cycle": "20261025-164421-c1",
    "what": "budget +1: launch is its own builder step (step 1 logged 2 lab steps). Lead answer to the builder: launch as built; the skipped reroute's time goes back to the fallback and pour (they ran out in E105 with 20 free opens left), not to Freerouting's clock; the read names which stage used it"
+  },
+  {
+   "when": "2026-10-25T17:54:03",
+   "by": "lead",
+   "cycle": "20261025-175005-c1",
+   "what": "also carries out D005"
   }
+ ],
+ "directives": [
+  "D005"
  ]
 }
