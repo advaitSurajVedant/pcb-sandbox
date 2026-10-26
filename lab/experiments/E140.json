@@ -7,7 +7,7 @@
  "hypothesis": "On karabas-nano the plan lays 468 of 613 connections, but its wires lie across the 145 it leaves and Freerouting stalls near 200 unrouted from its first pass. Taking back only the planned wires that cross a left connection's straight pad-to-pad line frees those corridors and keeps most no-via wires; taking back the crossing net's whole bundle (D003) frees wider corridors.",
  "change": "Behind a default-off env flag in the E136/E138 launcher (router/e138_launch.py and the E136 plan code), after the plan and before Freerouting (full clock as E138 arm A): arm T = remove the wires and vias of every planned net that crosses the straight pad-to-pad line of any connection the plan left; arm U = T plus every planned net running beside a removed one within 1 mm for most of its length (its bundle, D003). One gpu-run job: T and U on karabas-nano, PSLab and kitspace_120-channel. Per arm and board: planned connections removed, opens by cause (tools/autopsy.py), partial score (tools/autopsy.py partial), shorts, Freerouting's start and end unrouted and violations.",
  "check": "Pre-ruled: an arm with karabas-nano at 40 or fewer open, PSLab at 30 or fewer and 0 shorts = GO: next step registers a version (plan + that arm, v40 otherwise unchanged) for the Referee on dev-v2. Best arm at 41-80 on karabas-nano = one more step on it (wider corridor). Both over 80 = the plan cannot hand off on 4-layer boards: stop; next is a version with the plan on 2-layer boards only.",
- "budget": 6,
+ "budget": 7,
  "why_budget": "",
  "why_new": "E074 laid a coarse plan's wires for every connection before Freerouting, and E136/E138 laid every via-free connection that fits: both kept wires that wall in what they left. This takes back exactly the planned wires that cross the connections the plan left, so Freerouting gets their corridors.",
  "bugfix": "",
@@ -97,6 +97,12 @@
    "by": "lead",
    "cycle": "20261026-075004-c1",
    "what": "budget +2: Step 1 was logged twice and the launch step was refused because the code was not yet committed, so no run has happened; +2 covers the launch and the read (and the pre-ruled one more step if karabas-nano ends at 41-80 means stopping at budget)."
+  },
+  {
+   "when": "2026-10-26T10:16:30",
+   "by": "lead",
+   "cycle": "20261026-101241-c1",
+   "what": "budget +1: Correction of a double count, not more work: pcb-5lga logged step 5 twice in one builder step (10:06 and 10:11, same task). The read pcb-o30r is the real 6th step; the pre-ruled check is unchanged."
   }
  ],
  "directives": [

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: shared job, arms need different board lists (E143 4x5, E140 2x3, E145 1x2) → read launcher ARMS/argv; p0 --jobs list mode + missing arms first](plan_shared_job_needs_job_list_launcher.md) — upa2 10-26
 - [PLAN: one job carries several exps' arms (dsza: E143+E145+E140) but only E140 had a read → one pre-ruled read per exp, dep on launch](plan_shared_job_one_read_task_per_exp.md) — 10-26
 - [PLAN: knob extremes split boards (E140 full plan PSLab 20/karabas 137 vs take-back 51/31) → in-between arms, launch in next queued job](plan_bracket_take_back_share_fold_into_next_job.md) — budget kept; $VAR → script
 - [PLAN: job ended before the deferred read/launch (E140 16:45Z vs 17:30Z) → undefer both (bd update --defer ""), launch first; fold small use-test arms into next launch](plan_job_ended_early_undefer_fold_small_arms.md) — E145 10-26
