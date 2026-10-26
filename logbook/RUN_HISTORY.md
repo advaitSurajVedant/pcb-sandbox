@@ -594,3 +594,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-25 14:34 | referee | ok | 9 | 16/1.1k (229.2k) | 0 | 0 | 5318d5b6 | The v51 screen job is still running, so there's nothing to score yet. It started at 14:11… |
 | | logbook | | | | | | f8b6c3f2 | run history and failures updated |
 
+job-wait e13-v40-20261026-031920 28
