@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E076, E084, E098 and E115 imitated the designer's corridors and used that map as a cost inside a step; this learns from the partial score of the whole board after each pick (D009), in a new environment made from designer boards with nets removed (D006: hundreds of boards, many episodes per board), and only chooses among paths already legal, so a bad prediction cannot add errors.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T20:35:08",
+   "cycle": "20261025-202318-c1",
+   "by": "builder",
+   "note": "Step 1 GATE FAILED: headroom 3 of 151 sampled picks (2%, bar 10%); score-only 2 of 151. Env: router/learn/restore/env.py; 75 training boards, 75 authors (PSLab, P8000, karabas-nano excluded), 483 nets removed, 623 connections (8560 board total, ~7%). Finisher restored 324 picks (199 more removed co…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
