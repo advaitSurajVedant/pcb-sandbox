@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before training the network, think harder about its data and its training method, and learn from similar programs.",
- "plan": "Re-laying with Freerouting failed too (0 of 10 patches put back), so the learning moves to a question with measured answers: which nets' wires end up blocking other connections; every stored scored board's autopsy names them. First step (data first, no training yet): build that table, check it covers enough boards, and measure a plain rule (count of straight-line crossings) on held-out boards. Then a small network must beat that rule on boards it didn't train on, and its use in the via-free plan is judged by the partial score (E141).",
+ "reading": "Before training the network, think harder about its data and its training method, learn from similar programs, and use enough boards: a couple hundred at the least.",
+ "plan": "The blocker model (E141) failed on 18 boards, as you warned. The learning now uses the designers' own boards: 710 of them, with 13588 signal links already measured. E145 learns, per signal, whether the designer kept it on one layer with no via and on which layer, and checks this on boards it never saw against two plain rules. If it wins, it tells the bundle plan which signals to hold to one layer and which may take vias. First step this cycle or the next: build the table and score the plain rules, no training yet.",
  "question": "",
  "experiments": [
   "E076",
@@ -22,7 +22,8 @@
   "E134",
   "E137",
   "E139",
-  "E141"
+  "E141",
+  "E145"
  ],
  "result": "",
  "owner_note": "",
@@ -170,6 +171,18 @@
    "by": "lead",
    "cycle": "20261026-073505-c1",
    "what": "read: Re-laying with Freerouting failed too (0 of 10 patches put back), so the learning moves to a question with measured answers: which nets' wires end up blocking other connections; every stored scored board's autopsy names them. First step (data first, no training yet): build that table, check i…"
+  },
+  {
+   "when": "2026-10-26T09:01:12",
+   "by": "lead",
+   "cycle": "20261026-085925-c1",
+   "what": "experiment E145: Designer-taught layer plan: learn from 710 designer boards which nets stay on one layer with no via, and on which layer"
+  },
+  {
+   "when": "2026-10-26T09:01:19",
+   "by": "lead",
+   "cycle": "20261026-085925-c1",
+   "what": "read: The blocker model (E141) failed on 18 boards, as you warned. The learning now uses the designers' own boards: 710 of them, with 13588 signal links already measured. E145 learns, per signal, whether the designer kept it on one layer with no via and on which layer, and checks this on boards it…"
   }
  ]
 }
