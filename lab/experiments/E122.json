@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E120 removed 7% of nets spread over the whole board, so picks never competed, and its label counted still-routable opens as done (1Bitsy 0.9875 with 16 of 160 open). This removes every net in one window (dense competition, like our crowded opens), labels only legally laid connections, and replays the designer's own path for the connections that got no candidate to find which rule refuses it.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T20:50:25",
+   "cycle": "20261025-204755-c1",
+   "by": "builder",
+   "note": "build window-mode restore gate: pick headroom, no-candidate replay, bundle together vs one-by-one"
+  },
+  {
+   "when": "2026-10-25T20:59:05",
+   "cycle": "20261025-204755-c1",
+   "by": "builder",
+   "note": "GATE FAILS, lead stops E122. (a) window mode, 56 boards: another candidate beat the shortest on 1 of 161 decisions (0.6%, bar 10%); 464 of 745 picks had a choice. (b) no legal candidate: 446 of 1191 window conns (E120 mode 285 of 624); designer path replayed on 373 window / 280 E120 (replay cap 14/…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
