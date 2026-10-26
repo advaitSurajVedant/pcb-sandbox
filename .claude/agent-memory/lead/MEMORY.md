@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: owner "accepted" lowering eval/VERSION (e099→e13) but file unchanged: tools/pcb release_in only raises → ask hand edit or e100](plan_accept_tool_only_raises_version.md) — d7l7 10-26
 - [PLAN: diagnose names main-bet fix but cap 3 full (lab.py dies) → stop unstarted low-value exp (E117), fold its directive into an open exp's desc (D003→E115)](plan_cap_full_main_bet_needs_slot_fold_directive.md) — E118 10-25
 - [PLAN: fix left the same rejects with identical gaps (E111 13) → its check never met them; print reject dump, find the shared field (via_net==this_net) → tag-then-check exp](plan_fix_rejects_identical_check_never_fired.md) — E117 10-25
 - [PLAN: lone net still no path (E114 0/41 at 16x) → diagnose floods from each pad, pre-rule sealed pad/wall/end test; put cell-type ask in Done when](plan_lone_net_no_path_flood_each_pad.md) — E116 10-25

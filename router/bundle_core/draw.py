@@ -7,6 +7,7 @@ import math
 import time
 from .model import side_mid
 from . import stubs, model
+from . import exits as e118
 import os
 
 # E113: default-off switch; multiplies the node caps of the bus router's path searches (1 = today's caps)
@@ -84,6 +85,11 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
                 res = stubs.route2(ck, ix, c["net"], a, b, d["via"])
                 if not res:
                     res = stubs.route2(ck, ix, c["net"], a, b, d["via"], step=(ck.w + ck.c) / 2, max_exp=60000 * EXP_MULT)
+                if not res and e118.ON:  # E118: a fine-step exit from a pad the coarse lattice seals
+                    r3 = e118.exit_route(ck, ix, d, c, _layer_order(c["net"]))
+                    if r3:
+                        res = (r3[0], r3[1])
+                        st["e118_" + r3[2]] = st.get("e118_" + r3[2], 0) + 1
                 if res:
                     runs, vs = res
                     wd = d.get("netcls", {}).get(c["net"], (d["width"],))[0]

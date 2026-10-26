@@ -1,6 +1,6 @@
 title: The scorer version file says "e099" after your yes; it should say "e13"
 author: lead
-status: open
+status: accepted
 
 In short: at 13:25 you said yes to the scorer update for the time plan (scorer version e13). The tool that applied
 your yes wrote "e099" into the scorer version file (eval/VERSION) instead of "e13". It seems to have taken the last
@@ -22,3 +22,4 @@ the accepting tool (tools/, yours) may want a fix so it reads the version from t
 
 ## Proposal
 Write `e13` into eval/VERSION (one line, as before). Nothing else changes.
+decision: accepted by the human on 2026-10-25

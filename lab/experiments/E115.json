@@ -7,7 +7,7 @@
  "hypothesis": "The corridor network (E076: 82% of the designer's route tiles on unseen authors vs 64% for a shortest path) knows where a blocking wire can go instead. Rerouting the blocker along its learned corridor, and keeping the move only when the board's partial score rises, frees more wires-blocked connections than the same rip-up with a plain shortest path.",
  "change": "A default-off finisher step on Router v40's routed board (after its last stage): for each open connection whose autopsy cause is wires, rip up the blocking wire(s) of other nets, reroute the blocker along the corridor network's cost map, then route the open connection; keep the pair of moves only if tools/autopsy.py partial rises and our DRC adds no errors. Plain arm: the same step with a shortest-path cost. Inputs: stored Router v40 runs of the 3 boards. Model card on the version (what it predicts, from what, data, baseline, train and held-out numbers).",
  "check": "On PSLab, P8000 and karabas-nano (first confirm their authors were not in E076's training split; else retrain without them): corridor arm frees 15 or more of the 62 wires-blocked connections with 0 new shorts or DRC errors, and at least 5 more than the plain arm. Fewer than 15, or not 5 above plain -> stop; the lesson names whether the corridor or the rip-up failed.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "1 step: held-out check + finisher step + plain arm on stored runs (foreground, no Freerouting); 1 step: fixes and the 3-board run; 1 spare for registering a version",
  "why_new": "The corridor network was used to lay wires before Freerouting (E076), to place vias (E084) and to steer the bus core's layer (E098); never to move a blocking wire after Freerouting, and no step has accepted a move by the partial score.",
  "bugfix": "",
@@ -67,6 +67,12 @@
    "by": "lead",
    "cycle": "20261025-184028-c1",
    "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-25T19:37:27",
+   "by": "lead",
+   "cycle": "20261025-193509-c1",
+   "what": "budget +1: Step 1 was recorded twice in one builder step (ops report): full run not launched yet; launch + read = last step"
   }
  ],
  "directives": [
