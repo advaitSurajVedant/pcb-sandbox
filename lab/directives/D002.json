@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: lay connections in parallel buses and avoid small leftover gaps, so repairs cost less and whole sections can be moved as a block.",
- "plan": "Our bus router skips 59 connections on the 120-channel board. A via inside the pad (E119) lets each of the 41 shut-in ones leave alone, but with all bus nets laid together only 24 of 59 were laid and 2 vias touched other wires: tracks laid first took the spots the vias needed. E121 (the main bet) does what a designer does: place all those pad vias first, together, then lay the tracks around them. First step: the bus pass on that board with vias first (bar: 30 of 59 laid, no errors); then Router v40 finishes the board (bar: 50 open connections or fewer, now 69).",
+ "reading": "Route as people do: lay wires in parallel buses and keep small gaps out, so later repairs cost less and whole sections can be moved together.",
+ "plan": "Placing every pad's via first works on the 120-channel board (it laid the 60 connections next to the vias), but all 30 parallel bus ribbons were thrown out for clearance, so Freerouting got 167 of 249 connections and stalled with 41 open (Router v40: 69). First step this cycle: E129 finds what the ribbons hit; the next fix goes straight at that.",
  "question": "",
  "experiments": [
   "E059",
@@ -44,7 +44,8 @@
   "E118",
   "E119",
   "E121",
-  "E128"
+  "E128",
+  "E129"
  ],
  "result": "",
  "owner_note": "",
@@ -432,6 +433,18 @@
    "by": "lead",
    "cycle": "20261026-012247-c1",
    "what": "experiment E128: Which stage drops the free-path opens on 120-channel after the bus vias"
+  },
+  {
+   "when": "2026-10-26T01:31:34",
+   "by": "lead",
+   "cycle": "20261026-012839-c1",
+   "what": "experiment E129: Why every bus ribbon drops for clearance on 120-channel once the pad vias are placed"
+  },
+  {
+   "when": "2026-10-26T01:31:59",
+   "by": "lead",
+   "cycle": "20261026-012839-c1",
+   "what": "read: Placing every pad's via first works on the 120-channel board (it laid the 60 connections next to the vias), but all 30 parallel bus ribbons were thrown out for clearance, so Freerouting got 167 of 249 connections and stalled with 41 open (Router v40: 69). First step this cycle: E129 finds wha…"
   }
  ]
 }

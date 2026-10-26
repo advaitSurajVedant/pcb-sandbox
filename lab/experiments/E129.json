@@ -1,0 +1,47 @@
+{
+ "id": "E129",
+ "title": "Why every bus ribbon drops for clearance on 120-channel once the pad vias are placed",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "One kind of obstacle stops all 30 bus ribbons of the 120-channel board (30 of 30 dropped_clear, 61 stub tails failed, 0 drawn in the Referee's bus-vias-v1 run): the pad vias placed first (this net's own via counted as an obstacle, or a neighbour's via), or other copper laid before the ribbons, or pads and the board edge.",
+ "change": "None to the router's output (measure only). Rerun the bus core of bus-vias-v1 alone on the 120-channel board (about 90 s, same entry and settings as the Referee's run) with a default-off dump of each dropped ribbon and each failed stub tail: what its first clearance conflict hits (item type, its net, this ribbon's net, distance vs rule).",
+ "check": "Table of the 30 dropped ribbons and 61 failed stub tails by first conflict: (i) a pad via placed first, own net; (ii) a pad via of another net; (iii) other tracks laid earlier (bus or core); (iv) pads, keep-outs or the edge. Pre-ruled: the class with at least half names the main bet's next fix: (i) = the check counts the own-net via as an obstacle (bug: tag the via with its net, as E117), (ii) = the pad-via spots must leave the ribbon its lanes (place spots along the ribbon's lane pitch), (iii) = order (ribbons before the other core copper), (iv) = the ribbon's lane pitch or exit side. No class at half = stop with the table. The dump is off by default and changes no output (same tracks_written 550 with it off).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E089/E104 measured where the bus core lost nets before the pad vias existed (fan-out, stubs); this measures what the ribbons hit after E121 places every pad via first, in the scored run.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T01:31:34",
+ "by": "lead",
+ "cycle": "20261026-012839-c1",
+ "similar": [
+  {
+   "id": "E089",
+   "score": 0.52
+  },
+  {
+   "id": "E090",
+   "score": 0.52
+  },
+  {
+   "id": "E091",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "free on kitspace_120-channel-test-board: Freerouting is given 167 of 249 connections and leaves 41 open (free 31) because all 30 bus ribbons (91 connections) drop for clearance after the pad vias are placed; Router v40 leaves 69 open",
+ "history": [
+  {
+   "when": "2026-10-26T01:31:34",
+   "by": "lead",
+   "cycle": "20261026-012839-c1",
+   "what": "created"
+  }
+ ]
+}

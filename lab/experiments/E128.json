@@ -19,11 +19,11 @@
    "note": "Screen run 41 opens (free 31). Class counts: (a) FR never routed 31, (b) removed later 0, (c) bus hand-off 0. FR stop: pass limit/plateau (18 passes, 197s, unrouted flat 48-62, no gain >0.5 since pass 8), p2 passes flat 48->46->43. Reading: class (a) by passes = what Freerouting is given (input/ord…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting is the part that loses the 31 free-path opens on 120-channel (Referee's bus-vias-v1 run): it never routed any of them, and it stopped on passes, not the clock (pass 1: 167 -> 48 unrouted in 197 s, flat 48-62 after pass 8, 18 passes; later runs 48 -> 46 -> 43). No later stage removed copper (class b 0) and the bus hand-off left none (class c 0). It was given 167 of 249 connections beca…",
  "created": "2026-10-26T01:25:15",
  "by": "lead",
  "cycle": "20261026-012247-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261026-012247-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-26T01:31:34",
+   "by": "lead",
+   "cycle": "20261026-012839-c1",
+   "what": "stopped: Freerouting is the part that loses the 31 free-path opens on 120-channel (Referee's bus-vias-v1 run): it never routed any of them, and it stopped on passes, not the clock (pass 1: 167 -> 48 unrouted in 197 s, flat 48-62 after pass 8, 18 passes; later runs 48 -> 46 -> 43). No later stage re…"
   }
- ]
+ ],
+ "ended": "2026-10-26T01:31:34"
 }
