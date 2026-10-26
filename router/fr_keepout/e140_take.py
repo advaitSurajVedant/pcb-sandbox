@@ -58,13 +58,69 @@ def take(plan, arm, inp=None, dry=False):
     rem = set()
     for n, ss in segs.items():
         for ln in left:
-            if ln[4] == n:
+            if ln[4] == items[n][0].GetNetCode():
                 continue
             a, c = (ln[0], ln[1]), (ln[2], ln[3])
             if any(_cross(a, c, (s[1], s[2]), (s[3], s[4])) for s in ss):
                 rem.add(n)
                 break
     st["T_nets"] = len(rem)
+    if arm == "N" or arm.startswith("K"):
+        rem = set()
+        uids = {n: {t.m_Uuid.AsString() for t in items[n]} for n in items}
+        code = {n: items[n][0].GetNetCode() for n in items}   # autopsy's net id = KiCad net code
+        crossing = []   # per left connection: {layer: set(nets crossing its line on that layer)}
+        for ln in left:
+            a, c = (ln[0], ln[1]), (ln[2], ln[3])
+            per = defaultdict(set)
+            for n, ss in segs.items():
+                if code[n] == ln[4]:
+                    continue
+                for s_ in ss:
+                    if _cross(a, c, (s_[1], s_[2]), (s_[3], s_[4])):
+                        per[s_[0]].add(n)
+            crossing.append(per)
+        if arm == "N":   # one free lane per left connection: the layer with fewest crossers (layers with none cost nothing)
+            layers = {s_[0] for ss in segs.values() for s_ in ss}
+            for per in crossing:
+                if per:
+                    rem |= min((per.get(l_, set()) for l_ in layers), key=len)
+        else:   # K<pct>: rank nets by left connections crossed; take back from the top until pct% of planned connections are gone
+            pct = float(arm[1:] or 25)
+            # planned connections = open ones on the plan board with every planned wire removed, minus those left (independent of how the input parses)
+            import tempfile
+            tmp = str(Path(tempfile.mkdtemp()) / "w.kicad_pcb")
+            for n in items:
+                for t in items[n]:
+                    b.Remove(t)
+            pcbnew.SaveBoard(tmp, b)
+            for n in items:
+                for t in items[n]:
+                    b.Add(t)
+            tot = len(A.ratsnest(A.parse_board(tmp))) - len(left)
+            score = defaultdict(int)
+            for per in crossing:
+                for n in set().union(*per.values()) if per else ():
+                    score[n] += 1
+
+            def weight_of(n):   # connections taken back when this net's planned copper alone goes (trial on a fresh load)
+                for t in items[n]:
+                    b.Remove(t)
+                pcbnew.SaveBoard(tmp, b)
+                for t in items[n]:
+                    b.Add(t)
+                return len(A.ratsnest(A.parse_board(tmp))) - len(left)
+            gone = 0
+            cap = pct / 100.0 * tot
+            for n in sorted(score, key=lambda k_: -score[k_]):   # greedy by crossings; skip a net that would pass the cap
+                if gone >= cap:
+                    break
+                w = weight_of(n)
+                if gone + w <= cap:
+                    rem.add(n)
+                    gone += w
+            st["K_planned_total"] = tot
+        st["sel_nets"] = len(rem)
     if arm == "U":
         remsegs = [s for n in rem for s in segs[n]]
         for n, ss in segs.items():

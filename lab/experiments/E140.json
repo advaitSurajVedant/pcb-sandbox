@@ -35,6 +35,18 @@
    "cycle": "20261026-094951-c1",
    "by": "builder",
    "note": "read T/U vs v40: T karabas 31, PSLab 51, 120ch 24 (v40 19/63/61); U karabas 30 (pre-pour), PSLab 57; T took back 72-75% of plan on karabas/PSLab (rule too broad); PSLab 39 of 51 opens are via-cause: one more step aimed there; not Referee"
+  },
+  {
+   "when": "2026-10-26T10:06:09",
+   "cycle": "20261026-100337-c1",
+   "by": "builder",
+   "note": "add narrower take-back arms N and K, count on stored plans, shorts, launch arms"
+  },
+  {
+   "when": "2026-10-26T10:11:10",
+   "cycle": "20261026-100337-c1",
+   "by": "builder",
+   "note": "N/K arms counted (N 65-68% -> dropped for K15; K25/K15 = 25/15%), 0 shorts on T boards, timeout fixed, k25/k15 in e143 launcher, dry ok"
   }
  ],
  "status": "running",
