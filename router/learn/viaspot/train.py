@@ -173,7 +173,7 @@ def main():
             opt.zero_grad()
             loss.backward()
             opt.step()
-            tot += float(loss)
+            tot += loss.item()
             nb += 1
             if nb % 10 == 0:
                 print({"epoch": ep, "batch": nb, "loss": round(tot / nb, 4), "s": round(time.time() - t0)}, flush=True)
@@ -181,7 +181,7 @@ def main():
                 break
         sched.step()
         h = {"epoch": ep, "loss": round(tot / max(1, nb), 4), "s": round(time.time() - t0)}
-        if dry or ep % 2 == 1 or ep == epochs - 1:
+        if dry:
             h["heldout"] = evaluate(net, ho, dev, 4 if dry else 0)["net"]
         hist.append(h)
         print(h, flush=True)
@@ -190,7 +190,7 @@ def main():
     if not dry:
         OUT.mkdir(parents=True, exist_ok=True)
         torch.save(net.state_dict(), OUT / "viaspot.pt")
-        sub = [tr[i] for i in np.random.default_rng(1).permutation(len(tr))[:400]]
+        sub = [tr[i] for i in np.random.default_rng(1).permutation(len(tr))[:150]]
         res = {"loss_per_epoch": hist, "epochs": epochs, "train_eval_boxes": len(sub), "heldout_boxes": len(ho),
                "train": evaluate(net, sub, dev), "heldout": evaluate(net, ho, dev), "seconds": round(time.time() - t0)}
         json.dump(res, open(OUT / "train.json", "w"), indent=1)
