@@ -2,10 +2,10 @@
 
 ## Now
 - Your via and bundle advice: the 5-board run that tries both Router v40 and the via-free plan on each board and keeps the better one is running; it ends about 15:52 your time, and the rules for reading it were written before it started. No answer needed.
-- Your training advice: the builder now runs the learned model (right 82% of the time on designers' boards it never saw) on the four test boards to choose which of the plan's wires stay; its own run starts when the run above ends. No answer needed.
-- Your time advice: next, a one-step check names which rule ExG's deleted Freerouting wires break. The Referee is on its 3 runs of Router v40 under the new time plan, then scores the version that gives Aleste more of Freerouting's time. No answer needed.
+- Your training advice: the learned model (right 82% of the time on designers' boards it never saw) has scored every net of the four test boards. One reading looks wrong: it calls every net of the 120-channel board "keep on one layer" although its designer used 285 vias. That board is in an old file format, so the builder first checks the model's calls on all four boards against the designers' own routing and fixes the input if it is broken; the routing run starts when the run above ends. No answer needed.
+- Your time advice: a one-step check names which rule ExG's deleted Freerouting wires break (builder, this step). The Referee is on its 3 runs of Router v40 under the new time plan, then scores the version that gives Aleste more of Freerouting's time. No answer needed.
 - The change you accepted to allow two builder jobs at once is not in the job launcher yet (still one builder job, two jobs in all). While the Referee's job runs it would not help, since two jobs already run. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $78 of $140 at 14:27.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $79 of $140 at 14:42.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -35,8 +35,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261026-142645-c1)
-- Main bet E148 (D002/3/8), 3/5: job e148-20261026-142517 alive (5 boards, est end 22:52Z); read pcb-xzdn deferred to 22:55Z with wall-time and contention pre-rules.
-- Learn bet E149 (D006/9/12), 0/4: builder p0 pcb-1cjs now (model on 4 boards, fixed threshold, karabas dry fg) -> pcb-0ams launch p0, deferred 22:55Z (one builder job; launch first, then xzdn) -> pcb-hkc6 read.
-- E147 diagnose (D011, pcb-ha2f p1): next step after 1cjs, read-only.
-- Referee: pcb-d7l7 (e13, v40 run 2 of 3 running), then pcb-eq5p (v52).
+## Next (PLAN c20261026-144247-c1)
+- Main bet E148 (D002/3/8), 3/5: job e148-20261026-142517 alive at 21:43Z (heartbeat ok, est end 22:52Z); read pcb-xzdn deferred to 22:55Z with wall-time and contention pre-rules.
+- Learn bet E149 (D006/9/12), 1/4: s1 done (threshold .4348; yes share PSLab .29, 120-ch 1.0, karabas .42, ExG .52). Step 2 pcb-aks9 p1: model vs designer one-layer labels per board, fix the 2017 re-save features if 120-ch is broken -> step 3 pcb-0ams launch (dep on aks9, deferred 22:55Z) -> step 4 pcb-hkc6 read + card.
+- E147 diagnose (D011, pcb-ha2f p1): builder now, read-only.
+- Referee: pcb-d7l7 (e13, v40 runs), then pcb-eq5p (v52).
