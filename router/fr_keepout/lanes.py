@@ -188,6 +188,7 @@ def draw_lanes(d, gs, grid, placed, by_id, side_mid, trim=1, stubs=True):
     of the corridor so the last stretch (pad fan-out) is left to Freerouting."""
     d["padvia_rects"] = []
     ck = Checker(d)
+    ck.dref = d
     pitch = ck.w + ck.c
     lanes = []
     padvias, pv_why, pv_ix = [], {}, None
@@ -271,6 +272,9 @@ def draw_lanes(d, gs, grid, placed, by_id, side_mid, trim=1, stubs=True):
                 ex = (poly[0], poly[-1])
             v = ck.violations(poly, layer, net, exempt=ex)
             if v:
+                if os.environ.get("PCB_E129_DUMP"):
+                    from router.bundle_core import e129_dump
+                    e129_dump.dump("ribbon", cid, ck, poly, layer, net, ex)
                 if pv_ix is not None:
                     _undo(ck, d, padvias, mk)
                 st["dropped_clear"] += 1

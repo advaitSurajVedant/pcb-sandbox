@@ -202,6 +202,9 @@ def make_pad_to_pad(ix_holder):
             if t is not None:
                 ix_holder["esc_tail"] = ix_holder.get("esc_tail", 0) + 1
         if t is None:
+            if os.environ.get("PCB_E129_DUMP"):
+                from router.bundle_core import e129_dump
+                e129_dump.dump("tail", None, ck, [b, poly[-1]], layer, net, ex)
             ix_holder["fail_tail"] = ix_holder.get("fail_tail", 0) + 1
             return None
         return merge_collinear(h + list(poly)[1:-1] + t[::-1])

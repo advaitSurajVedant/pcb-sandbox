@@ -37,3 +37,4 @@ bundle-finish@v1 10b4546 no
 fr-keepout@v48 ede9b71 no
 fr-keepout@v47 5838eea9 no
 fr-keepout@v51 bf7985c no
+bus-vias@v1 bc36d50 no

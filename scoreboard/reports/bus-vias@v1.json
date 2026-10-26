@@ -1,0 +1,58 @@
+{
+ "id": "bus-vias@v1",
+ "task": "pcb-lu5t",
+ "experiment": "E121",
+ "evaluator": "e12",
+ "suite": "dev-v2-rs2",
+ "runs": [
+  "runs/eval/bus-vias@v1-e12-r1/dev-v2-rs2"
+ ],
+ "bar": "fr-keepout@v40 e11 runs 1-3 (45 clean)",
+ "clean": 40,
+ "t0_t1_failures": 0,
+ "lost_vs_v40": [
+  "4_digit_hex_display",
+  "ThinkerShield",
+  "Thremal-Printer",
+  "kitspace_dropbot-front-panel",
+  "mppt-2420-hc",
+  "srambo_1"
+ ],
+ "gained_outside_45": [
+  "Horticulture_Light_EQ_3-Band"
+ ],
+ "rows_sha256": "85300b9ad9696fb496175b200c6e56e47ac6556871da7cecdf617754f02c9785",
+ "autopsy_unclean_run1": {
+  "v40": {
+   "boards": 11,
+   "opens": 694,
+   "free": 416,
+   "via": 212,
+   "wires": 53,
+   "walled": 13
+  },
+  "bus-vias": {
+   "boards": 16,
+   "opens": 1116,
+   "free": 816,
+   "via": 117,
+   "wires": 168,
+   "walled": 15
+  }
+ },
+ "target_120ch": {
+  "v40": {
+   "opens": 69,
+   "free": 18,
+   "via": 48,
+   "wires": 3
+  },
+  "bus-vias": {
+   "opens": 41,
+   "free": 31,
+   "via": 6,
+   "wires": 4
+  }
+ },
+ "line_gain": "no"
+}
