@@ -23,6 +23,18 @@
    "cycle": "20261025-230702-c1",
    "by": "builder",
    "note": "Data set built (router/learn/viaspot/data.py): 547 boards run; train 266 boards/187 authors/2439 boxes/3648 designer vias (1040 single-via), median 14402 free cells per box; held-out (val authors) 37 boards/24 authors/331 boxes/483 vias. Plain rules on held-out, designer cell rank: (a) pad-line med…"
+  },
+  {
+   "when": "2026-10-25T23:21:16",
+   "cycle": "20261025-231739-c1",
+   "by": "builder",
+   "note": "train via-spot ranker, launch job"
+  },
+  {
+   "when": "2026-10-25T23:24:19",
+   "cycle": "20261025-231739-c1",
+   "by": "builder",
+   "note": "code ready and CPU-tested; gpu-run refused uncommitted code, launch is the next task"
   }
  ],
  "status": "running",

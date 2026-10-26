@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: bd create --deps blocks:X makes the NEW task block X → create plain, then bd dep add <read> <launch>; check bd ready](plan_bd_deps_blocks_direction.md) — E125 10-25
 - [PLAN: owner clears a blocker (VERSION e13) → undefer parked referee tasks, dep candidate score on champion runs; diagnose read met → stop + learn exp](plan_owner_fixed_blocker_undefer_and_order_referee.md) — E125 10-25
 - [PLAN: version registered but builder's in-step bg dry died + no score task → lead makes "[E<n>] score" task, builder skips dry](plan_registered_version_dry_died_lead_makes_score_task.md) — E121 10-25
 - [PLAN: bd update --notes REPLACES notes → --append-notes; bundle test ties control + rejects name another cause → D003 rides as an arm of that fix](plan_bd_update_notes_replaces_use_append.md) — E124 10-25

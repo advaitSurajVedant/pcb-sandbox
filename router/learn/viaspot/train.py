@@ -11,6 +11,7 @@ usage: tools/gpu-run e125-train uv run python -m router.learn.viaspot.train [epo
 """
 import glob
 import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -56,12 +57,34 @@ def feats(m, cells_yx):
     return f
 
 
-def patches(crop, cells_yx):
+_AR = None
+
+
+def prep(crop, dev):
+    """Pad the box raster once (outside the board = blocked) and keep it on the device."""
     pad = np.pad(crop, ((0, 0), (PATCH // 2, PATCH // 2), (PATCH // 2, PATCH // 2)), constant_values=1)
-    out = np.empty((len(cells_yx), CH, PATCH, PATCH), np.float32)
-    for i, (y, x) in enumerate(cells_yx):
-        out[i] = pad[:, y:y + PATCH, x:x + PATCH]
-    return out
+    return torch.from_numpy(pad).to(dev)
+
+
+def patches(padt, cells_yx):
+    """(n, CH, PATCH, PATCH) float patches cut by index on the device; cells_yx is a long tensor (n, 2)."""
+    global _AR
+    if _AR is None or _AR.device != padt.device:
+        _AR = torch.arange(PATCH, device=padt.device)
+    yy = cells_yx[:, 0, None, None] + _AR[None, :, None]
+    xx = cells_yx[:, 1, None, None] + _AR[None, None, :]
+    return padt[:, yy, xx].permute(1, 0, 2, 3).float()
+
+
+def rules(m, cells):
+    """Plain-rule scores (lower = better) for every cell: a = distance to the pad line, b = distance to the nearest pad."""
+    f = feats(m, cells)
+    px = m["gx0"] + (cells[:, 1].astype(np.float64) + m["origin"][1]) * m["pitch"]
+    py = m["gy0"] + (cells[:, 0].astype(np.float64) + m["origin"][0]) * m["pitch"]
+    (ax, ay), (bx, by) = m["a"], m["b"]
+    L = math.hypot(bx - ax, by - ay) or 1e-9
+    ra = np.abs(-(px - ax) * (by - ay) / L + (py - ay) * (bx - ax) / L)
+    return ra, np.minimum(f[:, 2], f[:, 5])
 
 
 class Net(nn.Module):
@@ -76,34 +99,48 @@ class Net(nn.Module):
         return self.h(torch.cat([self.c(p), f], 1)).squeeze(1)
 
 
-def sample(box, rng):
-    m, crop, cells = box
+def sample(box, rng, dev):
+    m, padt, cells = box
     j = int(rng.choice(m["pos"]))
     n = len(cells)
     f_all = feats(m, cells)
-    near = np.argsort(np.minimum(f_all[:, 2], f_all[:, 5]))[: max(NNEG, 1) * 4]
+    near = np.argsort(np.minimum(f_all[:, 2], f_all[:, 5]))[: NNEG * 4]
     neg = np.concatenate([rng.choice(n, NNEG // 2, replace=n < NNEG // 2), rng.choice(near, NNEG - NNEG // 2)])
     neg = neg[neg != j]
     ids = np.concatenate([[j], neg])
-    return patches(crop, cells[ids]), f_all[ids]
+    c = torch.from_numpy(cells[ids].astype(np.int64)).to(dev)
+    return patches(padt, c), torch.from_numpy(f_all[ids]).to(dev)
 
 
-def evaluate(net, boxes, dev, limit=60):
-    ranks = []
+def ranks_of(sc, pos):
+    return [int((sc < sc[j]).sum()) + 1 for j in pos]
+
+
+def summ(r):
+    r = sorted(r)
+    n = max(1, len(r))
+    return {"n": len(r), "median_rank": r[len(r) // 2] if r else None, "top40": round(sum(x <= 40 for x in r) / n, 3),
+            "top200": round(sum(x <= 200 for x in r) / n, 3)}
+
+
+def evaluate(net, boxes, dev, limit=0):
+    """Rank of every designer cell among all cells of its box: the net and the two plain rules (same boxes)."""
+    rn, ra_, rb_ = [], [], []
     net.eval()
     with torch.no_grad():
-        for m, crop, cells in boxes[:limit]:
+        for m, padt, cells in (boxes[:limit] if limit else boxes):
             f = feats(m, cells)
             sc = []
             for s in range(0, len(cells), 4096):
-                p = torch.from_numpy(patches(crop, cells[s:s + 4096])).to(dev)
-                sc.append(net(p, torch.from_numpy(f[s:s + 4096]).to(dev)).cpu().numpy())
-            sc = np.concatenate(sc)
-            for j in m["pos"]:
-                ranks.append(int((sc > sc[j]).sum()) + 1)
+                c = torch.from_numpy(cells[s:s + 4096].astype(np.int64)).to(dev)
+                sc.append(net(patches(padt, c), torch.from_numpy(f[s:s + 4096]).to(dev)).cpu().numpy())
+            sc = -np.concatenate(sc)
+            ra, rb = rules(m, cells)
+            rn += ranks_of(sc, m["pos"])
+            ra_ += ranks_of(ra, m["pos"])
+            rb_ += ranks_of(rb, m["pos"])
     net.train()
-    r = sorted(ranks)
-    return {"n": len(r), "median_rank": r[len(r) // 2] if r else None, "top40": round(sum(1 for x in r if x <= 40) / max(1, len(r)), 3)}
+    return {"net": summ(rn), "rule_pad_line": summ(ra_), "rule_nearest_pad": summ(rb_)}
 
 
 def main():
@@ -114,35 +151,50 @@ def main():
     bs = int(a[2]) if len(a) > 2 else 32
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     tr, ho = load("train_*.npz", maxf), load("heldout_*.npz", maxf)
+    tr = [(m, prep(c, dev), y) for m, c, y in tr]
+    ho = [(m, prep(c, dev), y) for m, c, y in ho]
     print({"train_boxes": len(tr), "heldout_boxes": len(ho), "dev": dev}, flush=True)
     net = Net().to(dev)
     opt = torch.optim.AdamW(net.parameters(), 1e-3, weight_decay=1e-4)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, max(1, epochs))
     rng = np.random.default_rng(0)
     t0, hist = time.time(), []
+    tgt = torch.zeros(bs, dtype=torch.long, device=dev)
     for ep in range(epochs):
         order = rng.permutation(len(tr))
-        tot = 0.0
+        tot, nb = 0.0, 0
         for s in range(0, len(order), bs):
-            loss = 0.0
-            for i in order[s:s + bs]:
-                p, f = sample(tr[i], rng)
-                sc = net(torch.from_numpy(p).to(dev), torch.from_numpy(f).to(dev))
-                loss = loss + Fn.cross_entropy(sc[None], torch.zeros(1, dtype=torch.long, device=dev))
-            loss = loss / len(order[s:s + bs])
+            ids = order[s:s + bs]
+            ps, fs = zip(*[sample(tr[i], rng, dev) for i in ids])
+            n = [len(x) for x in ps]
+            sc = net(torch.cat(ps), torch.cat(fs))
+            lists = torch.nn.utils.rnn.pad_sequence(list(sc.split(n)), batch_first=True, padding_value=-1e9)
+            loss = Fn.cross_entropy(lists, tgt[:len(ids)])
             opt.zero_grad()
             loss.backward()
             opt.step()
             tot += float(loss)
+            nb += 1
+            if nb % 10 == 0:
+                print({"epoch": ep, "batch": nb, "loss": round(tot / nb, 4), "s": round(time.time() - t0)}, flush=True)
             if dry:
                 break
-        ev = evaluate(net, ho, dev, 4 if dry else 60)
-        hist.append({"epoch": ep, "loss": tot, "heldout": ev, "s": round(time.time() - t0)})
-        print(hist[-1], flush=True)
+        sched.step()
+        h = {"epoch": ep, "loss": round(tot / max(1, nb), 4), "s": round(time.time() - t0)}
+        if dry or ep % 2 == 1 or ep == epochs - 1:
+            h["heldout"] = evaluate(net, ho, dev, 4 if dry else 0)["net"]
+        hist.append(h)
+        print(h, flush=True)
         if dry:
             break
     if not dry:
+        OUT.mkdir(parents=True, exist_ok=True)
         torch.save(net.state_dict(), OUT / "viaspot.pt")
-        json.dump(hist, open(OUT / "train_hist.json", "w"))
+        sub = [tr[i] for i in np.random.default_rng(1).permutation(len(tr))[:400]]
+        res = {"loss_per_epoch": hist, "epochs": epochs, "train_eval_boxes": len(sub), "heldout_boxes": len(ho),
+               "train": evaluate(net, sub, dev), "heldout": evaluate(net, ho, dev), "seconds": round(time.time() - t0)}
+        json.dump(res, open(OUT / "train.json", "w"), indent=1)
+        print(json.dumps({k: res[k] for k in ("train", "heldout")}), flush=True)
 
 
 if __name__ == "__main__":
