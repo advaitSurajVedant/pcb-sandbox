@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E091, E103, E104 and E119 placed the bus pads' exits and vias; E129 then showed the ribbons themselves are drawn on the pad layer through other nets' pads (91 of 91). None changed the layer a ribbon is drawn on.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T01:45:28",
+   "cycle": "20261026-014159-c1",
+   "by": "builder",
+   "note": "start: layer-clearing for bus ribbons"
+  },
+  {
+   "when": "2026-10-26T01:52:51",
+   "cycle": "20261026-014159-c1",
+   "by": "builder",
+   "note": "STEP1 bars MISSED (120-channel, bus core alone, PCB_E130=1 in router/fr_keepout/lanes.py, scripts/e130_run.py). Ribbon retry on other layer alone: 0 drawn (pads are F.Cu only, no via exists at ribbon time: E121 vias are placed after ribbons). With E103 beside-pad vias on for the retry: ribbon conne…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
