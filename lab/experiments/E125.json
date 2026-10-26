@@ -11,8 +11,21 @@
  "why_budget": "s1 data + plain baselines on the author split; s2 train (GPU) and held-out ranks; s3 search use on held-out misses; s4 live boards + D003 arm; s5 card or a rerun",
  "why_new": "E084 reused E076's coarse per-tile via-channel map from our own runs on live boards. This learns a per-cell rank directly from the designers' via positions and is judged first where the designer's path is known legal and only the via spot is missing (E123's misses), against the plain distance rule E123 measured.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T23:11:13",
+   "cycle": "20261025-230702-c1",
+   "by": "builder",
+   "note": "build designer via-spot dataset + plain baselines"
+  },
+  {
+   "when": "2026-10-25T23:16:19",
+   "cycle": "20261025-230702-c1",
+   "by": "builder",
+   "note": "Data set built (router/learn/viaspot/data.py): 547 boards run; train 266 boards/187 authors/2439 boxes/3648 designer vias (1040 single-via), median 14402 free cells per box; held-out (val authors) 37 boards/24 authors/331 boxes/483 vias. Plain rules on held-out, designer cell rank: (a) pad-line med…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
