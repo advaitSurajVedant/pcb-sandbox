@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When we move existing routes to make room for a new one, move whole bundles together where we can, not single wires.",
- "plan": "E124 showed the bundle move itself works; 12 of its 13 failures broke on the freed connection's own via. E125 reruns the bundle move on PSLab, karabas-nano and P8000 with that via taken from the learned spots (its fourth step) and compares with E124's 9 of 62 freed.",
+ "reading": "When moving routes around to make space for a new one, move bundles together when possible.",
+ "plan": "E124 showed the bundle move works; 12 of 13 failures broke on the freed connection's own via. E126's third step reruns the bundle move with the freed connection's via taken from the learned spots, against the plain rule, on PSLab, karabas-nano and the 120-channel board.",
  "question": "",
  "experiments": [
   "E059",
@@ -40,7 +40,8 @@
   "E122",
   "E123",
   "E124",
-  "E125"
+  "E125",
+  "E126"
  ],
  "result": "",
  "owner_note": "",
@@ -332,6 +333,12 @@
    "by": "lead",
    "cycle": "20261025-230702-c1",
    "what": "read: E124 showed the bundle move itself works; 12 of its 13 failures broke on the freed connection's own via. E125 reruns the bundle move on PSLab, karabas-nano and P8000 with that via taken from the learned spots (its fourth step) and compares with E124's 9 of 62 freed."
+  },
+  {
+   "when": "2026-10-26T00:14:00",
+   "by": "lead",
+   "cycle": "20261026-001057-c1",
+   "what": "read: E124 showed the bundle move works; 12 of 13 failures broke on the freed connection's own via. E126's third step reruns the bundle move with the freed connection's via taken from the learned spots, against the plain rule, on PSLab, karabas-nano and the 120-channel board."
   }
  ]
 }
