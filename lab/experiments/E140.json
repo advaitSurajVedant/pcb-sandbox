@@ -29,6 +29,12 @@
    "cycle": "20261026-074603-c1",
    "by": "builder",
    "note": "launch T and U on karabas, PSLab, 120-channel as one gpu-run job"
+  },
+  {
+   "when": "2026-10-26T09:54:56",
+   "cycle": "20261026-094951-c1",
+   "by": "builder",
+   "note": "read T/U vs v40: T karabas 31, PSLab 51, 120ch 24 (v40 19/63/61); U karabas 30 (pre-pour), PSLab 57; T took back 72-75% of plan on karabas/PSLab (rule too broad); PSLab 39 of 51 opens are via-cause: one more step aimed there; not Referee"
   }
  ],
  "status": "running",

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: job ended before the deferred read/launch (E140 16:45Z vs 17:30Z) → undefer both (bd update --defer ""), launch first; fold small use-test arms into next launch](plan_job_ended_early_undefer_fold_small_arms.md) — E145 10-26
 - [PLAN: prune launch arms from the dry (E143 dir10 worse on vias+opens → drop; via300 21 vias/77 open → mild via)](plan_prune_launch_arms_from_dry.md) — 10-26
 - [PLAN: dry reads 0 on every arm incl off (E143 ExG vias 0 vs autopsy 104) + turn cap → resume, measure fix, Done when off = autopsy; budget --add](plan_dry_measure_zero_all_arms_off_arm_check.md) — 10-26
 - [PLAN: gpu-run allows 1 job per role (E142 launch refused while E140 job ran) → defer 2nd launch to 1st job's end in Z, fill with in-step work; RFC 2 jobs](plan_gpu_run_one_job_per_role_queue.md) — 10-26
