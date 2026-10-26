@@ -40,6 +40,8 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
     st["stub_fail_head"] = holder.get("fail_head", 0)
     st["stub_fail_tail"] = holder.get("fail_tail", 0)
     members = {cid for g in ribbons for cid in g["conns"]}
+    if os.environ.get("PCB_E114_ALLDIRECT") == "1":  # E114 (measuring only): every connection goes to the direct pass
+        members = set(by_id)
     st["ribbon_conns"] = len(members)
     st["lane_conns"] = len({ln["conn"] for ln in lanes})
     st["direct_conns"] = 0

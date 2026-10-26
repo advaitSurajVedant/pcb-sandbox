@@ -88,6 +88,7 @@ def odd_via_nets(path):
     return out
 
 
+ONLY_NETS = None  # E114: set of net names to route alone (None = all)
 TRAFFIC_PLAN = False   # E074 switch (--traffic-plan): off = the corridor search above, unchanged
 TRAFFIC_PLAN_S = 60.0
 WALLS_OFF = True  # E059 step 3: yield bundles that wall off a connection handed to Freerouting
@@ -122,6 +123,8 @@ def plan(path, required=None, core_s=None):
     odd = odd_via_nets(path)
     nd = [c for c in d["conns"] if c["net"] in odd]
     d["conns"] = [c for c in d["conns"] if c["net"] not in odd]
+    if ONLY_NETS is not None:  # E114 (measuring only, default off): route only these nets
+        d["conns"] = [c for c in d["conns"] if c["net"] in ONLY_NETS]
     d["deadline"] = t0 + core_s if core_s else None
     canon_layers(d, path)
     if model.OWN_CLASSES:  # E088: worst case over the nets this core routes, not over every class on the board

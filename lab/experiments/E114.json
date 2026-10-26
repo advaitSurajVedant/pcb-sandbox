@@ -11,8 +11,21 @@
  "why_budget": "1 step: script + foreground runs (each arm about 4 minutes, no Freerouting); 1 spare if a run must go through gpu-run",
  "why_new": "E113 changed only the search cap; E087 replayed the designer's wires through our rules; E064 found order did not matter for the older core on 20 boards. No step has searched each skipped net alone or laid the skipped nets first on the current bus router.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T17:55:23",
+   "cycle": "20261025-175005-c1",
+   "by": "builder",
+   "note": "Write measuring script: arm A each net alone, arm B skipped nets first"
+  },
+  {
+   "when": "2026-10-25T18:03:46",
+   "cycle": "20261025-175005-c1",
+   "by": "builder",
+   "note": "Result (b): arm A 0/41 laid alone (all no_path_room, ~180k nodes). Arm B: 3/59 laid first (0 DRC), then 11 others laid with 6 DRC errors; 43/59 no_path_room. Earlier nets do not take the room: own rules wall each net in. Next: name the cell type that stops the search. scripts/e114_room.py; runs/bui…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
