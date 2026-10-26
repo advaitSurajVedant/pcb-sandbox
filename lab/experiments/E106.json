@@ -25,11 +25,11 @@
    "note": "FO/TR arms (7,8) in e077_ceiling + launcher dry106/run106; dry table runs/builder/e106/dry.json: FO/TR kept segs/vias bobc 746/54 vs 195/0, cb2 268/2 vs 183/0, 120ch 240/54 vs 765/186; clashes 0/0, 2/3, 0/0; shorts 0. Launch: python3 router/e100_launch.py run106"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Which half of the designer's buses matters depends on the board, and neither half alone gives a clean board. Trunks only (the long parallel runs): 120-channel 64 -> 5 open, clock_cb2 3 -> 1, but bobc 31 -> 54. Fan-out only (the wiring next to the pads): bobc 31 -> 1 and clock_cb2 3 -> 0, but with 53 and 2 DRC errors (the designer's fan-out breaks our clearance rules), and 120-channel 64 -> 57. 0…",
  "created": "2026-10-25T14:15:54",
  "by": "lead",
  "cycle": "20261025-141150-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261025-150753-c1",
    "what": "budget +1: Step 1 counted 2 lab steps; the arms are built and dry-checked, the read of the job (pcb-y1ni) still needs its step"
+  },
+  {
+   "when": "2026-10-25T17:27:23",
+   "by": "lead",
+   "cycle": "20261025-172419-c1",
+   "what": "stopped: Which half of the designer's buses matters depends on the board, and neither half alone gives a clean board. Trunks only (the long parallel runs): 120-channel 64 -> 5 open, clock_cb2 3 -> 1, but bobc 31 -> 54. Fan-out only (the wiring next to the pads): bobc 31 -> 1 and clock_cb2 3 -> 0, b…"
   }
- ]
+ ],
+ "ended": "2026-10-25T17:27:23"
 }

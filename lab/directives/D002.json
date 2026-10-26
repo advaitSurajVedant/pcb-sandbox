@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "You ask us to route the way people do: lay connections as parallel buses with no small gaps between them, so later repairs cost less and whole sections are easier to move.",
- "plan": "When Router v40 keeps the designer's own bus wires, three boards finish with 0 open connections, while our buses change nothing. Our tries to make our buses leave the pads like the designer's failed (the last: the short wires from the pads were blocked, 60 bus lanes dropped on the 120-channel board). New measurement E106 keeps only half of the designer's buses: either just the part next to the pads, or just the long parallel runs, and lets Router v40 route the rest. That tells which half our buses must copy. The builder writes it this cycle or next. Moving sections together is carried by E101 (bundle moves).",
+ "reading": "Route the way people do: lay connections as parallel buses and keep small gaps between wires to a minimum, so repairs cost less and whole sections are easier to move later.",
+ "plan": "Keeping only the designer's long parallel runs (trunks) takes the 120-channel board from 64 open connections to 5; keeping only the wiring next to the pads helps two other boards but breaks our clearance rules (E106). Next (E112, runs now): compare our bus router's trunks with the designer's net by net on that board, to see whether ours skip those nets, stay on one layer where the designer changes layer, or are lost later. Then one fix for that part as a counted experiment.",
  "question": "",
  "experiments": [
   "E059",
@@ -36,7 +36,8 @@
   "E103",
   "E104",
   "E106",
-  "E101"
+  "E101",
+  "E112"
  ],
  "result": "",
  "owner_note": "",
@@ -334,6 +335,18 @@
    "by": "lead",
    "cycle": "20261025-141150-c1",
    "what": "read: When Router v40 keeps the designer's own bus wires, three boards finish with 0 open connections, while our buses change nothing. Our tries to make our buses leave the pads like the designer's failed (the last: the short wires from the pads were blocked, 60 bus lanes dropped on the 120-channel…"
+  },
+  {
+   "when": "2026-10-25T17:27:23",
+   "by": "lead",
+   "cycle": "20261025-172419-c1",
+   "what": "experiment E112: Our trunks against the designer's on 120-channel: which bus nets the designer's trunks close that our bus router leaves, and why"
+  },
+  {
+   "when": "2026-10-25T17:27:38",
+   "by": "lead",
+   "cycle": "20261025-172419-c1",
+   "what": "read: Keeping only the designer's long parallel runs (trunks) takes the 120-channel board from 64 open connections to 5; keeping only the wiring next to the pads helps two other boards but breaks our clearance rules (E106). Next (E112, runs now): compare our bus router's trunks with the designer's…"
   }
  ]
 }

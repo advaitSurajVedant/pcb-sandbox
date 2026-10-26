@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: deferred read's job already ended + launch waits on that slot → lead reads rows JSON (n=0 arms = other exps'), stop, launch = STEP 0 of main bet task](plan_diagnose_job_ended_early_slot_free_fold_launch.md) — E106/E108 10-26
 - [PLAN: fix guarded a step that was a no-op (E109 smoothing) → stop, diagnose with a default-off reject dump + pre-ruled fix pick (E110)](plan_guarded_step_was_noop_dump_rejects_diagnose.md) — D003 10-25
 - [PLAN: builder says a time switch's freed time lands in another stage (E108 → fallback+pour, not FR) → decide from last stage table, launch as built; budget --add](plan_builder_says_freed_time_lands_elsewhere.md) — 10-25
 - [PLAN: builder launch step made its own ready p0 "poll/read" task → close as dup of the deferred read, job id + budget +1 on it](plan_launch_step_makes_duplicate_read_task.md) — E105 10-25

@@ -25,11 +25,11 @@
    "note": "Measured 13 rejects on PSLab(10)/P8000(2)... all 13 are SHIFTED neighbour tracks (not the laid path) cutting vias: 8 on tracks with a pad-end (PSLab 7+1), 5 mid; shortfall mostly 0.2-0.68 mm vs half cell 0.04-0.11 (only 3 under half a cell). Laid path itself never violates a via. 9 freed unchanged;…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bundle mover's shift step is the part that fails, not the path it lays: all 13 thrown-out moves (PSLab 11, P8000 2, karabas 0) are neighbour tracks moved by shift_bundle that cut other nets' existing vias; the newly laid path never hits a via. 8 of 13 are tracks with an end on a pad (3-21 mm long, the whole run swings), 5 mid-track. 10 of 13 miss by 0.2-0.68 mm, more than half a grid cell (0.…",
  "created": "2026-10-25T16:58:44",
  "by": "lead",
  "cycle": "20261025-165720-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261025-165720-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-25T17:27:23",
+   "by": "lead",
+   "cycle": "20261025-172419-c1",
+   "what": "stopped: The bundle mover's shift step is the part that fails, not the path it lays: all 13 thrown-out moves (PSLab 11, P8000 2, karabas 0) are neighbour tracks moved by shift_bundle that cut other nets' existing vias; the newly laid path never hits a via. 8 of 13 are tracks with an end on a pad (3…"
   }
- ]
+ ],
+ "ended": "2026-10-25T17:27:23"
 }
