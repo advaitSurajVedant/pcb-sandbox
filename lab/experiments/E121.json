@@ -49,13 +49,13 @@
    "note": "Registered bus-vias-v1 and handed it to the Referee (pcb-lu5t). The 900 s dry run on the 120-channel board did not finish; the small-board dry passed."
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "bus-vias-v1"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "40 clean vs v40's 45 (e12, 1 run, 0 T0/T1). Lost 4_digit_hex_display, ThinkerShield, Thremal-Printer, dropbot-front-panel, mppt-2420-hc, srambo_1; gained Horticulture. 120-channel: 41 open vs 69 (via 48->6, free 18->31); all unclean boards 1116 open vs 694 (free 816 vs 416, via 117 vs 212, wires 168 vs 53); karabas 158 vs 44, Aleste 682 vs 453, PSLab 84 vs 68.",
+ "lesson": "In-pad via first fixes the via cause on 120-channel (48->6) but Freerouting then stalls on free-path opens (31) and the wrapper hurts others: 40 vs 45 clean, free opens 816 vs 416.",
  "created": "2026-10-25T20:26:18",
  "by": "lead",
  "cycle": "20261025-202318-c1",
@@ -99,9 +99,165 @@
    "by": "builder",
    "cycle": "20261025-220221-c1",
    "what": "version bus-vias-v1 registered"
+  },
+  {
+   "when": "2026-10-26T01:41:15",
+   "by": "referee",
+   "cycle": "20261026-012839-c1",
+   "what": "verdict no-gain: 40 clean vs v40's 45 (e12, 1 run, 0 T0/T1). Lost 4_digit_hex_display, ThinkerShield, Thremal-Printer, dropbot-front-panel, mppt-2420-hc, srambo_1; gained Horticulture. 120-channel: 41 open vs 69 (via 48->6, free 18->31); all unclean boards 1116 open vs 694 (free 816 vs 416, via 117…"
   }
  ],
  "directives": [
   "D008"
- ]
+ ],
+ "ended": "2026-10-26T01:41:15",
+ "diagnosis": {
+  "run": "bus-vias@v1-e12-r1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 816,
+   "via": 117,
+   "wires": 168,
+   "walled": 15
+  },
+  "opens": 1116,
+  "unclean": 16,
+  "boards": {
+   "pcbench__4_digit_hex_display_4_digit_display": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 682,
+    "classes": {
+     "free": 657,
+     "via": 25,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 23,
+    "classes": {
+     "free": 9,
+     "via": 3,
+     "wires": 1,
+     "walled": 10
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 51,
+    "classes": {
+     "free": 40,
+     "via": 4,
+     "wires": 7,
+     "walled": 0
+    }
+   },
+   "pcbench__ThinkerShield_ThinkerShield": {
+    "opens": 2,
+    "classes": {
+     "free": 1,
+     "via": 1,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 158,
+    "classes": {
+     "free": 25,
+     "via": 16,
+     "wires": 117,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 41,
+    "classes": {
+     "free": 31,
+     "via": 6,
+     "wires": 4,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 15,
+    "classes": {
+     "free": 13,
+     "via": 1,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 84,
+    "classes": {
+     "free": 1,
+     "via": 50,
+     "wires": 33,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_dropbot-front-panel": {
+    "opens": 31,
+    "classes": {
+     "free": 31,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__mppt-2420-hc_mppt-2420-hc": {
+    "opens": 2,
+    "classes": {
+     "free": 2,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 4,
+    "classes": {
+     "free": 0,
+     "via": 3,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 5,
+    "classes": {
+     "free": 3,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 8,
+    "classes": {
+     "free": 2,
+     "via": 2,
+     "wires": 0,
+     "walled": 4
+    }
+   },
+   "pcbench__srambo_1_srambo_1": {
+    "opens": 9,
+    "classes": {
+     "free": 1,
+     "via": 6,
+     "wires": 2,
+     "walled": 0
+    }
+   }
+  }
+ }
 }
