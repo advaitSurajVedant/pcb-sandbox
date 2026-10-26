@@ -1,1 +1,1 @@
-{"cycle": "20261024-085049-c1", "action": "retry", "retry_step": "builder", "reason": "builder and referee failed on a transient API network outage (ENOTFOUND, 16:14-17:30 UTC), now cleared; dead E072 claim released with rerun note; E071 job routed nothing (P0 rules diff), noted on pcb-4vdk", "human": ""}
+{"cycle": "20261025-184028-c1", "action": "continue", "retry_step": "", "reason": "builder 61/60 ended with success on a planned multi-step task (pcb-lg0e, step 1 done and committed); first cap, not cut; next-step note added", "human": ""}
