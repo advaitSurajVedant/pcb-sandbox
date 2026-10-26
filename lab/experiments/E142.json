@@ -17,6 +17,12 @@
    "cycle": "20261026-083651-c1",
    "by": "builder",
    "note": "write per-board layer plan from net-level finder; dry check of per-net layer rules in Freerouting dsn on ExG"
+  },
+  {
+   "when": "2026-10-26T08:55:29",
+   "cycle": "20261026-085122-c1",
+   "by": "builder",
+   "note": "step 2: PCB_LAYER_PLAN switch, per-board table, revB dry, launcher"
   }
  ],
  "status": "running",

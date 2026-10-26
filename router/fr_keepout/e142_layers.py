@@ -40,6 +40,7 @@ def _open(body: str) -> int:
 
 def apply(text: str, plan: dict[str, str], no_via: bool = False) -> tuple[str, dict]:
     stats = {"classes_split": 0, "nets": 0}
+    plan = {**plan, **{n.replace("{", "").replace("}", ""): l for n, l in plan.items()}}   # DSN keeps KiCad's "~{M1}"; the board parser's name is "~M1"
     out, pos = [], 0
     n0 = text.find("(network")
     if n0 < 0 or not plan:
@@ -59,7 +60,7 @@ def apply(text: str, plan: dict[str, str], no_via: bool = False) -> tuple[str, d
         keep = []
         for t in nets:
             n = t[1:-1] if t.startswith('"') else t
-            (by[plan[n]] if plan.get(n) in by else keep).append(t)
+            (by[plan.get(n) or plan.get(n.replace("{", "").replace("}", ""))] if (plan.get(n) or plan.get(n.replace("{", "").replace("}", ""))) in by else keep).append(t)
         if not by["F.Cu"] and not by["B.Cu"]:
             continue
         tail = body[h_end:-1]   # (circuit ...) (rule ...) without the class's closing paren
