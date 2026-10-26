@@ -48,9 +48,16 @@
    "by": "lead",
    "cycle": "20261025-175005-c1",
    "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-25T18:44:27",
+   "by": "lead",
+   "cycle": "20261025-184028-c1",
+   "what": "also carries out D003"
   }
  ],
  "directives": [
-  "D006"
+  "D006",
+  "D003"
  ]
 }

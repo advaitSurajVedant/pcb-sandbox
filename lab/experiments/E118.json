@@ -1,0 +1,56 @@
+{
+ "id": "E118",
+ "title": "Bus router escapes sealed pads: a fine-step legal exit from each pad its grid seals, then the normal search",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The 41 sealed pads on 120-channel are sealed by our coarse grid and full track width, not by the board: a legal exit found at a fine step (narrower near the pad if the board's rules allow it, or on another layer) exists for most of them, and from its end the bus router's search reaches the other pad, so the bus router lays most of the 59 nets it skips there and the board's via-cause opens fall.",
+ "change": "Default-off switch PCB_E118=1 in router/bundle_core: for a pad whose grid region is under 100 cells (the E116 flood test), search at a step of 0.05 mm or less with exact geometry (ck.violations) for an exit of at most 3 segments and 3 mm from the pad to the nearest open coarse-grid cell, trying in order: (1) the pad's layer at normal width; (2) the board's narrowest allowed track width (its rules or net class) for the exit only; (3) another copper layer if the pad is through-hole; (4) a via at the end of a (1)/(2) exit where it fits, going on on the other layer. The exit becomes part of the net's path; the grid search starts from its end. Count per pad which kind worked. For the same 41 pads record the designer's exit (layer, width, via within 1 mm) from the designer's copper.",
+ "check": "Step 1 (foreground, 120-channel, lone-net test as E114 arm A with PCB_E118=1): an exit found for 30 or more of the 41 sealed pads and 25 or more of the 41 nets laid alone with 0 DRC errors by our checker (now 0). Missed -> stop; the lesson names the exit kind that failed and what the designer does at those pads. Step 2: full bus pass on 120-channel with PCB_E118=1 lays 30 or more of the 59 skipped bus nets (now 3) with 0 bus overlaps or DRC errors, then the hand-off to Router v40's stages ends 120-channel at 50 open or fewer (v40: 69) with 0 shorts and the autopsy's via cause there down by 15 or more (from 48). Met -> register with its map; Referee one run on dev-v2-rs2, no clean board lost against v40's 45.",
+ "budget": 4,
+ "why_budget": "s1 exit finder + lone-net test on the 41; s2 full bus pass + hand-off on 120-channel; s3 register and map; s4 spare",
+ "why_new": "E091's exit was one straight line along the pad's long axis at full width and did not help 120-channel's tail pads; E103/E104 put a via beside the pad or along its stub and were refused by via-to-pad clearance. This one searches at a fine step in any direction with up to 2 bends, tries the board's narrowest legal width near the pad and the other layer for through-hole pads, and starts from E116's measured sealed pads (49-cell regions ringed 100% by other pads' clearance).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T18:44:22",
+ "by": "lead",
+ "cycle": "20261025-184028-c1",
+ "similar": [
+  {
+   "id": "E116",
+   "score": 0.4
+  },
+  {
+   "id": "E103",
+   "score": 0.28
+  },
+  {
+   "id": "E091",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_120-channel-test-board: 69 open in Router v40 (free 18, via 48, wires 3; 114 vias vs the designer's 285); our bus router skips 59 bus nets there, 41 sealed at one pad whose region is 49 grid cells ringed 100% by other pads' clearance on the 0.356 mm grid (E116); 0 of 41 laid alone",
+ "history": [
+  {
+   "when": "2026-10-25T18:44:22",
+   "by": "lead",
+   "cycle": "20261025-184028-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-25T18:44:27",
+   "by": "lead",
+   "cycle": "20261025-184028-c1",
+   "what": "also carries out D008"
+  }
+ ],
+ "directives": [
+  "D008"
+ ]
+}
