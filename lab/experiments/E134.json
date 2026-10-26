@@ -11,8 +11,21 @@
  "why_budget": "s1 engine+sanity+order test, s2 designer labels+train+card, s3 held-out live, s4 spare",
  "why_new": "E132 re-laid with the finisher at default clearance 0.2 mm and 0.08 mm cells, which failed at the first wire 31-33 times on P8000 and karabas-nano and so measured the engine, not the order. E134 changes the engine (board's own clearances, finer grid) and must first put the lifted window back before any order is compared.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T03:49:50",
+   "cycle": "20261026-034459-c1",
+   "by": "builder",
+   "note": "step: make re-lay engine work at board clearances; sanity put-back"
+  },
+  {
+   "when": "2026-10-26T03:59:39",
+   "cycle": "20261026-034459-c1",
+   "by": "builder",
+   "note": "s1 sanity: engine already used board clearance; put back whole: karabas 0/6, P8000 0/8, PSLab 0/8 (3/8 only at clearance 0.1). Under 50%, stop. Walls: class clearance at fine-pitch stubs (karabas, PSLab); worst-class 1.0mm width caps search (P8000). runs/builder/e134/s1.json"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
