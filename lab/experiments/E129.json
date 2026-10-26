@@ -19,11 +19,11 @@
    "note": "Reproduced 30 ribbons dropped + 61 tails failed (needs input.kicad_pro/dru beside the input: clearance 0.1778, via 0.772/0.391); dump on/off same tracks_written 546. First conflict, all 91 of 91: class (iv) a PAD of another net, dist 0.000 vs rule 0.267 (no padvia, no earlier track, no own-net item…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The ribbon's layer is the part that fails: on 120-channel (2 copper layers) all 30 dropped bus ribbons and all 61 failed stub tails are drawn on F.Cu, and the first conflict of each (91 of 91) is another net's F.Cu pad at distance 0.000 vs the 0.267 rule: 14 ribbons hit CUR_SENSE pads, the rest the neighbour channels' Net-(Cn-Pad1) pads. No pad via, earlier track, own-net item, keep-out or edge c…",
  "created": "2026-10-26T01:31:34",
  "by": "lead",
  "cycle": "20261026-012839-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261026-012839-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-26T01:44:13",
+   "by": "lead",
+   "cycle": "20261026-014159-c1",
+   "what": "stopped: The ribbon's layer is the part that fails: on 120-channel (2 copper layers) all 30 dropped bus ribbons and all 61 failed stub tails are drawn on F.Cu, and the first conflict of each (91 of 91) is another net's F.Cu pad at distance 0.000 vs the 0.267 rule: 14 ribbons hit CUR_SENSE pads, the…"
   }
- ]
+ ],
+ "ended": "2026-10-26T01:44:13"
 }

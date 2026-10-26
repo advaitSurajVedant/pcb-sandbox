@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: diagnose lands in a broad pre-ruled class → Counter the dump's layer/net fields + board layers first (E129 91/91 F.Cu, 2-layer → E130 layer fix)](plan_diagnose_class_check_layer_field_sharpens_fix.md) — 10-26
 - [PLAN: builder diagnose says "stage did nothing" from one counter (E128 bus drawn 0) → rg the stage's stats line in candidate.log (core 82/249 laid) before ruling](plan_builder_stage_counter_misread_check_log_line.md) — E129 10-26
 - [PLAN: cap full, all exps waiting, builder idle → 1-step read-only diagnose on the cause the main bet's test left (E128); exp new output lists similar ids, verify](plan_builder_idle_while_verdict_pending_open_diagnose.md) — 10-26
 - [PLAN: job "running" but all child runs died at 0 s (uv's python3, no pcbnew) → launch Done when: pcbnew import, 2nd status ≥60 s, child logs](plan_launch_running_but_parts_died_alive_check.md) — E127 10-26

@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your bundle, training-data and partial-score advice: the run that tries every way to shift a bundle of wires aside, on the 62 connections other nets' wires block on PSLab, karabas-nano and P8000, restarted at 01:21 and this time all 6 parts were still running 2 minutes later. It ends about 02:05. It first measures whether the best shift frees about twice as many connections as the first one that fits; only then does it train a network to pick the shift. No answer needed.
-- Your bus and via advice (the main bet): in the Referee's run of the bus version on the 120-channel board, 41 connections stay open (Router v40: 69). Placing each pad's via first works: it laid the 60 connections next to those vias. But all 30 parallel bus ribbons (91 connections) were thrown out because they came too close to something, so Freerouting got 167 of the 249 connections. It stalled with 31 still open that had a free path: it ran out of useful passes, not out of time. The builder now finds what the ribbons hit; the next fix goes straight at that. The Referee's verdict comes when its scoring ends. No answer needed.
-- Your time advice: after that scoring, the Referee releases the time plan (Router v40 three times with each board's own time), then scores the time version v52 (Aleste 49 open connections in its test, against 63 to 71). No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $8 of $140 at 01:22.
+- Your bus and via advice (the main bet): the Referee scored the bus version on all 56 practice boards: 40 clean against Router v40's 45, so it is not kept. On the 120-channel board it left 41 connections open (v40: 69), and placing each pad's via first worked. The builder then found why all 30 parallel bus ribbons were thrown out: on this two-layer board every ribbon is drawn on the top layer, straight through the pads of the next channels. The new experiment draws each ribbon on the layer where it clears those pads, using the vias already placed in the pads. The builder tries it on that board in its next step. No answer needed.
+- Your bundle, training-data and partial-score advice: the run that tries every way to shift a bundle of wires aside, on the 62 connections other nets' wires block on PSLab, karabas-nano and P8000, is still running and writing results. It ends about 02:05. It first measures whether the best shift frees about twice as many connections as the first one that fits; only then does it train a network to pick the shift. No answer needed.
+- Your time advice: the Referee now releases the time plan (Router v40 three times with each board's own time), then scores the time version v52 (Aleste 49 open connections in its test, against 63 to 71). No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $12 of $140 at 01:42.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -34,10 +34,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261026-012839-c1)
-- No new directives. Open: E108 (time, scoring), E121 (main, scoring), E127 (learn, 1/4); E129 diagnose (not counted).
-- E128 stopped: all 31 free opens = FR never routed them, stopped on passes (flat after pass 8), not clock; FR got 167/249 because 30/30 ribbons dropped_clear (stub_fail_tail 61), core laid 82 (e121 60).
-- E129 (diagnose, 1 step, pcb-j387 p0): dump each dropped ribbon's first conflict (own-net pad via / other pad via / earlier tracks / pads-edge); class at half names the fix.
-- E127: job e127-s1-20261026-012120 alive (child dirs written 01:30). pcb-d1yf deferred to 09:05Z reads it.
-- E121 (main, 6/6): Referee pcb-lu5t screen still running. E108/v52: pcb-d7l7 then pcb-eq5p after it.
-- Next PLAN: lu5t verdict + E129 table -> stop E121, open the main-bet fix on the class E129 names (p0).
+## Next (PLAN c20261026-014159-c1)
+- No new directives. Open: E108 (time, scoring), E127 (learn, 1/4), E130 (main, 0/3). E121 no-gain (40 vs 45 clean; lost 6 boards). E129 stopped.
+- E129: 91/91 first conflicts = other net's F.Cu pad at 0.000 vs 0.267 (14 CUR_SENSE, rest Net-(Cn-Pad1)); all ribbons+tails on F.Cu, board is 2-layer.
+- E130 (D002+D008, pcb-ux50 p0): ribbon on the layer that clears other nets' pads via the in-pad via; bars >= 15/30 ribbons, >= 150/249 core, then full run < 41 open + 4_digit/ThinkerShield as v40.
+- E127: job e127-s1-20261026-012120 alive (files 01:42). pcb-d1yf deferred to 09:05Z reads it.
+- Referee: pcb-d7l7 (e13 release) then pcb-eq5p (v52).
+- Next PLAN: E130 step 1 numbers -> launch task (p0) or stop; d1yf read -> E127 gate.

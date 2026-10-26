@@ -152,6 +152,7 @@ def _fake_main(tmp_path, monkeypatch, neck: bool, rows_of):
         return d / "input.kicad_pcb", None
 
     monkeypatch.setattr(holdout, "prepare", prepare)
+    monkeypatch.setattr(holdout, "case_budget", lambda case, flag, default: default)  # e13: fake boards have no pads
     monkeypatch.setattr(holdout, "run_task", lambda spec, case, seed, budget, root: calls.append(case["id"]) or
                         rows_of(case["id"]))
     rc = holdout.main(["--candidate", "eval/baselines/null.json", "--reference", "eval/baselines/null.json"])
