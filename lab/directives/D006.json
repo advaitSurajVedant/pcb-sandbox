@@ -4,13 +4,14 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before more network training, think harder about the data and how to train, and look at similar programs elsewhere.",
- "plan": "The data design was done for the corridor network (559 designer boards split by author; 82% of the designer's route on unseen authors). Its uses so far failed (laying wires before Freerouting, via spots, steering the bus layer). E115 tries a use where it can help: moving wires that block other connections, judged against a plain version.",
+ "reading": "Before training, think harder about the data and the method: look at similar programs (AlphaChip and others), use a few hundred boards at least, decide how a board is fed in (whole, sections or parts) and what to remove or add, which training method, how to score it and what environment to build.",
+ "plan": "E120 is a new training setup, like AlphaChip's: the model makes one routing choice at a time and is scored on the whole board's partial score. Data: some hundreds of designer boards split by author; each gives many training cases by removing different nets (the removed nets are the task, the rest of the board is the context). It is compared with the plain shortest choice on authors it never saw. First step builds it on 20 boards and counts the boards and authors on disk.",
  "question": "",
  "experiments": [
   "E076",
   "E084",
-  "E115"
+  "E115",
+  "E120"
  ],
  "result": "",
  "owner_note": "",
@@ -50,6 +51,12 @@
    "by": "lead",
    "cycle": "20261025-175005-c1",
    "what": "read: The data design was done for the corridor network (559 designer boards split by author; 82% of the designer's route on unseen authors). Its uses so far failed (laying wires before Freerouting, via spots, steering the bus layer). E115 tries a use where it can help: moving wires that block othe…"
+  },
+  {
+   "when": "2026-10-25T20:03:18",
+   "by": "lead",
+   "cycle": "20261025-195841-c1",
+   "what": "read: E120 is a new training setup, like AlphaChip's: the model makes one routing choice at a time and is scored on the whole board's partial score. Data: some hundreds of designer boards split by author; each gives many training cases by removing different nets (the removed nets are the task, the…"
   }
  ]
 }

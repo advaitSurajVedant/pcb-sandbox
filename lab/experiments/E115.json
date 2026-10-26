@@ -25,11 +25,11 @@
    "note": "Step 1 result: authors check OK (all 3 boards in E076 excluded sets, none in train). Built router/bundle_finish/corridor_rip.py (rip blocker bundle, legal reroute around a reserved strip of the freed path, then lay it; arms corridor/plain; keep if DRC no worse, opens drop, partial rises). 300 s smo…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The rip-up step's reach and its moves both fail, not the network: on stored Router v40 PSLab, P8000, karabas-nano (62 wires-blocked opens by autopsy) the step's own check counted 29 as wires-blocked, tried 7 (karabas-nano 0: 7 of 10 capped; PSLab 7 child crashes JSONDecodeError; P8000 5 windows too big), and freed 1 with the corridor network's cost against 2 with plain shortest path (PSLab 59 to…",
  "created": "2026-10-25T17:53:41",
  "by": "lead",
  "cycle": "20261025-175005-c1",
@@ -73,10 +73,17 @@
    "by": "lead",
    "cycle": "20261025-193509-c1",
    "what": "budget +1: Step 1 was recorded twice in one builder step (ops report): full run not launched yet; launch + read = last step"
+  },
+  {
+   "when": "2026-10-25T20:02:02",
+   "by": "lead",
+   "cycle": "20261025-195841-c1",
+   "what": "stopped: The rip-up step's reach and its moves both fail, not the network: on stored Router v40 PSLab, P8000, karabas-nano (62 wires-blocked opens by autopsy) the step's own check counted 29 as wires-blocked, tried 7 (karabas-nano 0: 7 of 10 capped; PSLab 7 child crashes JSONDecodeError; P8000 5 wi…"
   }
  ],
  "directives": [
   "D006",
   "D003"
- ]
+ ],
+ "ended": "2026-10-25T20:02:02"
 }

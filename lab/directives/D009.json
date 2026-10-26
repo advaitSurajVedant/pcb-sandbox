@@ -4,13 +4,14 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "The neural network needs a score for partial progress: a half-finished board should score partly well, not as a plain failure.",
- "plan": "E115 uses the board's partial score to decide: when another net's wire blocks a connection, the finisher moves that wire onto the corridor the network learned from designers, and keeps the move only if the partial score rises. First step: check the network on boards it never saw, then build the step and a plain version to compare.",
+ "reading": "The network must be judged by partial progress: a half-finished board should score part-way, so learning can tell a better unfinished board from a worse one, not only clean or not clean.",
+ "plan": "E115's rip-up test missed (1 connection freed with the network, 2 without), so it stopped. E120 trains a value model whose label is the board's partial score: on designer boards we remove some nets, the finisher puts them back choosing among legal paths, and the model learns which choice leaves the higher partial score. First step: build that setup on 20 boards and measure how often a choice other than the shortest scores higher.",
  "question": "",
  "experiments": [
   "E076",
   "E084",
-  "E115"
+  "E115",
+  "E120"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -44,6 +45,18 @@
    "by": "lead",
    "cycle": "20261025-175005-c1",
    "what": "read: E115 uses the board's partial score to decide: when another net's wire blocks a connection, the finisher moves that wire onto the corridor the network learned from designers, and keeps the move only if the partial score rises. First step: check the network on boards it never saw, then build t…"
+  },
+  {
+   "when": "2026-10-25T20:03:18",
+   "by": "lead",
+   "cycle": "20261025-195841-c1",
+   "what": "experiment E120: Restore-net value model: learn from the partial score which legal path to lay, on designer boards with nets removed"
+  },
+  {
+   "when": "2026-10-25T20:03:18",
+   "by": "lead",
+   "cycle": "20261025-195841-c1",
+   "what": "read: E115's rip-up test missed (1 connection freed with the network, 2 without), so it stopped. E120 trains a value model whose label is the board's partial score: on designer boards we remove some nets, the finisher puts them back choosing among legal paths, and the model learns which choice leav…"
   }
  ]
 }
