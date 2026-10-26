@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: per-net layer plan can't carry example board (ExG bundle nets have F+B pads) → option (b) where it applies + pre-ruled read; example to E143; check dry board rev](plan_net_level_layer_plan_mixed_side_nets.md) — E142 10-26
 - [PLAN: autopsy measure 0 but builder count high (ExG planes 0.0 vs 182 mm) → names differ designer vs ours (Inner1 vs In1); RFC, measure by stack position](plan_autopsy_layer_names_differ_designer_vs_ours.md) — E143/E144 10-26
 - [PLAN: directive's example board reads 0 on the measure its exps are judged by (D012 ExG: 0 bundles, 2 needless vias) → diagnose that measure first, chain fix exp](plan_owner_example_board_measure_reads_zero.md) — E144→E142 10-26
 - [PLAN: builder deferred the launch task, not the read, with local time as Z (local = UTC-7) → launch re-ready; close launch, defer read to local+7h Z](plan_defer_local_time_marked_z_wrong_task.md) — E140 10-26
