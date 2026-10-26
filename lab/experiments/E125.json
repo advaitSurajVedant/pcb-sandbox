@@ -7,7 +7,7 @@
  "hypothesis": "Designers put a connection's via where the local copper leaves room on both layers, which a distance rule cannot see. A small network that scores each free cell of the search box from the copper around it (as Neural A* learns a guidance map from expert paths, and routability CNNs read congestion from layout patches) ranks the designer's via cell near the top, so the search offered its top 40 spots finds the legal paths the plain rule misses at a small search cost.",
  "change": "router/learn/viaspot/ (new): data from the designers' boards of the training authors only (the author split E120/E122 used): each designer via of a two-pin connection is a positive; the other free cells of that connection's search box are its negatives. Input per cell: a patch around it on each copper layer (pads, other nets' tracks and vias, keep-outs, edge), the offsets to the connection's two pads and its pad layers. A small CNN, trained with a listwise loss (softmax over the cells of one box) on the GPU (tools/gpu-run). A --via-spots plain|learned option (default plain) in the finisher's candidate search that offers the top K=40 learned cells. No other default changes. D003 arm: E124's bundle move on PSLab, karabas-nano, P8000 with the freed connection's via taken from the learned spo…",
  "check": "Pre-ruled, on held-out authors only. (1) Rank: the designer's via cell's median rank and the share in the top 40, learned against the plain distance rule (5171; 0/25). (2) Use: rerun E123's misses of the held-out boards with the search offered the top 40 learned spots against the top 40 plain ones and against every spot + box x2 (11/116 at 17x): legal paths found, search pops, and the window's partial score (share of connections legally laid, tools/autopsy.py partial). GAIN if learned finds a legal path for 25% or more of the via-spot misses, at least 10 points over plain top 40, at 5x the control's pops or less; then (3) live: the finisher with learned spots on stored Router v40 PSLab, karabas-nano and 120-channel closes 20 or more of their 100 via-cause opens with no new clearance error…",
- "budget": 5,
+ "budget": 8,
  "why_budget": "s1 data + plain baselines on the author split; s2 train (GPU) and held-out ranks; s3 search use on held-out misses; s4 live boards + D003 arm; s5 card or a rerun",
  "why_new": "E084 reused E076's coarse per-tile via-channel map from our own runs on live boards. This learns a per-cell rank directly from the designers' via positions and is judged first where the designer's path is known legal and only the via spot is missing (E123's misses), against the plain distance rule E123 measured.",
  "bugfix": "",
@@ -35,6 +35,12 @@
    "cycle": "20261025-231739-c1",
    "by": "builder",
    "note": "code ready and CPU-tested; gpu-run refused uncommitted code, launch is the next task"
+  },
+  {
+   "when": "2026-10-25T23:27:51",
+   "cycle": "20261025-232538-c1",
+   "by": "builder",
+   "note": "Launched via-spot ranker training on GPU, job e125-train-20261025-232749 (8 epochs); result runs/builder/e125/train.json"
   }
  ],
  "status": "running",
@@ -79,6 +85,12 @@
    "by": "lead",
    "cycle": "20261025-230702-c1",
    "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-25T23:26:23",
+   "by": "lead",
+   "cycle": "20261025-232538-c1",
+   "what": "budget +3: The launch was a lost step (the job tool refuses uncommitted code, so the builder had to stop and a new step launches it), and the builder logged two notes per step. Left: launch (1), held-out read + use test (1), the bundle-move arm for D003 with learned vias (1)."
   }
  ],
  "directives": [
