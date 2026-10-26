@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
  "reading": "The owner wants the router to decide, the way a designer does, where vias belong and where they don't, and which signals belong together as a bundle: on OpenHardwareExG_Shield the designer fans the chip's signals out to the connector on the left with no vias, while we hop layers there and the result looks messy. Use all the layers well, vias where they help and no more, and give the computer a way to know which signals can and should be bundled.",
- "plan": "All three of the owner's experiments run. Done first: why the bundle test missed ExG (it looks only at each signal's shortest-tree links, so chip-to-connector links vanish behind resistors and extra pins; counting whole signals shared by two parts finds the chip-to-left-connector bundle of 4 and the chip-to-chip bundle of 5). Also found: the report reads 0 mm of our wire on ExG's plane layers only because it names the layers differently (we lay 182 mm on the inner layers in that box, the designer none); a request to fix both is with the owner. Next: the bundle-and-layer plan on ExG, PSLab and karabas-nano using the corrected bundles (this step), then the finders scored against the designers' copper, then the via cost and planes-closed test.",
+ "plan": "Finished: the test of the bundle finder. It now sees ExG's bundles (5, the report said 0) and our 826 mm of wire on the designer's plane layers (the report said 0; the fix waits on your answer to the request about the report). But on 711 designers' boards the order rule alone is right only about 1 time in 5 when it says signals run side by side (1 in 6 by chance), so the next finder should be learned, not another rule. Running: the plan that holds each bundle to one layer (5 boards, ends about 11:30 your time); then one shared job from about 11:30 to 13:30 with planes kept free of signals plus a higher via price, and the learned layer plan (right 82% of the time on 126 unseen boards about which signals the designer keeps on one layer). Each has a rule written before its run for going to the Referee.",
  "question": "",
  "experiments": [
   "E142",
@@ -50,6 +50,12 @@
    "by": "lead",
    "cycle": "20261026-083651-c1",
    "what": "read: All three of the owner's experiments run. Done first: why the bundle test missed ExG (it looks only at each signal's shortest-tree links, so chip-to-connector links vanish behind resistors and extra pins; counting whole signals shared by two parts finds the chip-to-left-connector bundle of 4…"
+  },
+  {
+   "when": "2026-10-26T10:29:56",
+   "by": "lead",
+   "cycle": "20261026-102822-c1",
+   "what": "read: Finished: the test of the bundle finder. It now sees ExG's bundles (5, the report said 0) and our 826 mm of wire on the designer's plane layers (the report said 0; the fix waits on your answer to the request about the report). But on 711 designers' boards the order rule alone is right only ab…"
   }
  ]
 }
