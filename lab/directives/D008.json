@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:01",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "Plan routes at a high level: bundle and group vias, route as much as possible without vias, and add vias last.",
- "plan": "Our bus router lays its buses with no vias (E091: 50 of 226 bus nets); E092 checks whether they help Router v40 finish. E093 measures why Aleste gets 28 vias where the designer used 1041, and E084 checks learned via spots. First step: E092's run this cycle.",
+ "reading": "Plan routes at a high level as people do: bundle connections and group vias, so fewer problems come later; perhaps route as much as possible with no vias first, then add vias in groups.",
+ "plan": "Our bus router lays its buses with no vias but skips 59 connections on the 120-channel board for lack of room. E114 finds what takes that room; its result decides how the via-free bus is laid before Router v40 adds the rest.",
  "question": "",
  "experiments": [
   "E080",
@@ -13,7 +13,8 @@
   "E085",
   "E088",
   "E084",
-  "E091"
+  "E091",
+  "E114"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -83,6 +84,12 @@
    "by": "lead",
    "cycle": "20261024-181138-c1",
    "what": "read: Our bus router lays its buses with no vias (E091: 50 of 226 bus nets); E092 checks whether they help Router v40 finish. E093 measures why Aleste gets 28 vias where the designer used 1041, and E084 checks learned via spots. First step: E092's run this cycle."
+  },
+  {
+   "when": "2026-10-25T17:54:03",
+   "by": "lead",
+   "cycle": "20261025-175005-c1",
+   "what": "read: Our bus router lays its buses with no vias but skips 59 connections on the 120-channel board for lack of room. E114 finds what takes that room; its result decides how the via-free bus is laid before Router v40 adds the rest."
   }
  ]
 }
