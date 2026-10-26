@@ -593,3 +593,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-25 11:10 | referee | ok | 3 | 6/398 (76.1k) | 0 | 0 | c12cec58 | Nothing to score now. v49 has to wait for e13, and the human hasn't yet written `eval/VER… |
 | | logbook | | | | | | 1d424e6a | run history and failures updated |
 
+near-cap builder 72
