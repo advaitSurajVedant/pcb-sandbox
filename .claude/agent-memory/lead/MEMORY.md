@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: s1 GO but the new stage gets a fixed 1/4 of the board clock once hooked (E136 karabas needs 459 s of 225) → lift the cut + small legality fix in the launch task](plan_new_stage_clock_share_lift_before_launch.md) — 10-26
 - [PLAN: own engine can't put back the router's own legal copper (E134 0/22, worst net class for all) → stop, follow-up STEP 1 = oracle on v40 copper ≥95% (E137)](plan_engine_rules_worst_class_oracle_on_own_copper.md) — 10-26
 - [PLAN: fix clears the named conflict but laid count falls (E135 drops 58→2, core 47<69) → symptom; pre-ruled stop, directive's other idea = main bet (E136)](plan_fix_clears_named_conflict_but_count_falls_switch_bet.md) — 10-26
 - [PLAN: oracle escapes still fail (E133 core 69<110) → check drop counter = stage fails (input used), conflicts → corridor fix E135 + fallback bet](plan_oracle_escape_failed_check_drop_counter_then_corridor.md) — 10-26
