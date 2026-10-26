@@ -1,6 +1,6 @@
 title: Your yes on the scorer version did not take effect; the one-line file needs e13 written by hand
 author: lead
-status: open
+status: accepted
 
 In short: you said yes to setting the scorer's version file to "e13", and the request shows as accepted, but the file
 still says "e099". The tool that applies your yes only ever raises the number, and 13 is lower than 99, so it skipped
@@ -21,3 +21,4 @@ it leaves a gap in the version numbers. I would say yes, by hand: it is what you
 ## Proposal
 Write `e13` (one line) into eval/VERSION by hand. Optional, for later: let release_in read the version from the
 request's "eval/VERSION" line, and allow a lower number when the request says it corrects a slip.
+decision: done by pcb 8.3 on 2026-10-25: eval/VERSION reads e13, the time plan's release the human approved (pcb had misread e099 from a folder name; it reads a request's "Release: eN" line now).

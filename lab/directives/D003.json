@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When we move existing routes to make room for a new connection, move the whole bundle of parallel wires together rather than one wire at a time, so the moved copper stays tidy and leaves room for later connections.",
- "plan": "E124 tried it where it applies: on the three boards where other nets' wires block Router v40 (PSLab, karabas-nano, P8000: 62 open connections), moving the whole bundle freed 9 and moving only the blocking wire also freed 9. 12 of the 13 failed moves broke on the freed connection's own via, which hit fixed tracks at pad ends, not the moved wires. So the via spot limits us there, not how we move. Next: E123 is measuring the via-spot fix (offer every free via spot); whichever fix it leads to (a plain rule or a learned via-spot ranker) reruns the same bundle-versus-one-wire comparison on top of it as one arm of its check, so bundles get a fair second test once vias are not the wall.",
+ "reading": "When we move existing routes to make room for a new one, move whole bundles together where we can, not single wires.",
+ "plan": "E124 showed the bundle move itself works; 12 of its 13 failures broke on the freed connection's own via. E125 reruns the bundle move on PSLab, karabas-nano and P8000 with that via taken from the learned spots (its fourth step) and compares with E124's 9 of 62 freed.",
  "question": "",
  "experiments": [
   "E059",
@@ -39,7 +39,8 @@
   "E120",
   "E122",
   "E123",
-  "E124"
+  "E124",
+  "E125"
  ],
  "result": "",
  "owner_note": "",
@@ -325,6 +326,12 @@
    "by": "lead",
    "cycle": "20261025-220221-c1",
    "what": "read: E124 tried it where it applies: on the three boards where other nets' wires block Router v40 (PSLab, karabas-nano, P8000: 62 open connections), moving the whole bundle freed 9 and moving only the blocking wire also freed 9. 12 of the 13 failed moves broke on the freed connection's own via, wh…"
+  },
+  {
+   "when": "2026-10-25T23:09:21",
+   "by": "lead",
+   "cycle": "20261025-230702-c1",
+   "what": "read: E124 showed the bundle move itself works; 12 of its 13 failures broke on the freed connection's own via. E125 reruns the bundle move on PSLab, karabas-nano and P8000 with that via taken from the learned spots (its fourth step) and compares with E124's 9 of 62 freed."
   }
  ]
 }

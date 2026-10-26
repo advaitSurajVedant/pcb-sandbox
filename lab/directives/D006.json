@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before training the network, think hard about what data it learns from and how it is trained; look at similar programs (published learned routers and placers) and use what works for them.",
- "plan": "E123 walked each designer path our search missed and named the first check that drops it: the via spot was never offered for 51 of 125, the path left the search box for 35, the grid for 21, the layer plan for 15. Step 4 (next builder steps) measures the plain answer first: offer every free via spot and widen the box, and where the designer's via spot ranks under simple rules. If the plain rule finds 60% or more, it becomes a core fix; if not, the learn experiment opens in the next free slot (E124 ends within 2 builder steps): a network that ranks via spots from the board, trained on designers' boards with the laid-connections partial score as its label, judged on boards it never saw against the best plain rule.",
+ "reading": "Before training a network on the GPU, think hard about the data and the training method, and look at how similar programs elsewhere learn routing, instead of training on whatever data is at hand.",
+ "plan": "The last measurement found where our search loses paths that designers drew legally: for 51 of 125 it never offers the spot where the designer put the via, and simple distance rules put that spot around 5000th of 15000. E125 trains a small network on the designers' own vias (every via on the training authors' boards, thousands of examples, not the 568 connections from 10 boards that overfit in E063), ranking the free spots of each connection the way Neural A* learns a guide from expert paths. First step: build that data set and the plain-rule baseline. It is judged on authors it never saw, against the plain rule.",
  "question": "",
  "experiments": [
   "E076",
@@ -13,7 +13,8 @@
   "E115",
   "E120",
   "E122",
-  "E123"
+  "E123",
+  "E125"
  ],
  "result": "",
  "owner_note": "",
@@ -83,6 +84,18 @@
    "by": "lead",
    "cycle": "20261025-214032-c1",
    "what": "read: E123 walked each designer path our search missed and named the first check that drops it: the via spot was never offered for 51 of 125, the path left the search box for 35, the grid for 21, the layer plan for 15. Step 4 (next builder steps) measures the plain answer first: offer every free vi…"
+  },
+  {
+   "when": "2026-10-25T23:08:58",
+   "by": "lead",
+   "cycle": "20261025-230702-c1",
+   "what": "experiment E125: Via-spot ranker: learn from designers' boards where a connection's via goes, offer its top spots to the search"
+  },
+  {
+   "when": "2026-10-25T23:09:21",
+   "by": "lead",
+   "cycle": "20261025-230702-c1",
+   "what": "read: The last measurement found where our search loses paths that designers drew legally: for 51 of 125 it never offers the spot where the designer put the via, and simple distance rules put that spot around 5000th of 15000. E125 trains a small network on the designers' own vias (every via on the…"
   }
  ]
 }
