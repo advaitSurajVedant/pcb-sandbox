@@ -19,11 +19,11 @@
    "note": "s1: list bundle shifts on wire-blocked opens, first-fit vs best-of-all"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bundle shift is the part that fails: of the 62 wire-blocked opens on PSLab, karabas-nano and P8000, the best of 20 shifts per open (0.1 to 0.25 mm, either side, chains of 1 or 3 bundles) frees 5 (PSLab 4, P8000 1, karabas 0) and first-fit frees the same 5; 50 stay blocked after every shift and 7 have no legal shift. On PSLab the shifts also freed 8 of 37 via-cause opens. Pre-ruled: best under…",
  "created": "2026-10-26T01:03:00",
  "by": "lead",
  "cycle": "20261026-005959-c1",
@@ -61,10 +61,17 @@
    "by": "lead",
    "cycle": "20261026-005959-c1",
    "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-26T02:29:00",
+   "by": "lead",
+   "cycle": "20261026-022507-c1",
+   "what": "stopped: The bundle shift is the part that fails: of the 62 wire-blocked opens on PSLab, karabas-nano and P8000, the best of 20 shifts per open (0.1 to 0.25 mm, either side, chains of 1 or 3 bundles) frees 5 (PSLab 4, P8000 1, karabas 0) and first-fit frees the same 5; 50 stay blocked after every s…"
   }
  ],
  "directives": [
   "D006",
   "D009"
- ]
+ ],
+ "ended": "2026-10-26T02:29:00"
 }

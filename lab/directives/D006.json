@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Think harder about the network's training data and training method, and look at similar programs in the field, before and while training on the graphics card.",
- "plan": "The via-spot network trained and ranks well on unseen designers, but live it closed no more than the plain rule (32 vs 36 of 100). E127 changes the data: each training example is a bundle shift on a designer's board with its measured outcome (connection closed legally, partial score after), many per connection, instead of one designer spot. It trains only if trying every shift beats the first one by 2x (first step measures that).",
+ "plan": "E132 learns an order, not a pick: the data are windows of lifted nets on our runs and designers' boards, labelled by the partial score after each order, judged against the best plain rule on unseen boards; a no-learning step first measures whether the order matters enough to learn.",
  "question": "",
  "experiments": [
   "E076",
@@ -17,7 +17,8 @@
   "E125",
   "E126",
   "E127",
-  "E108"
+  "E108",
+  "E132"
  ],
  "result": "",
  "owner_note": "",
@@ -129,6 +130,12 @@
    "by": "lead",
    "cycle": "20261026-005959-c1",
    "what": "read: The via-spot network trained and ranks well on unseen designers, but live it closed no more than the plain rule (32 vs 36 of 100). E127 changes the data: each training example is a bundle shift on a designer's board with its measured outcome (connection closed legally, partial score after), m…"
+  },
+  {
+   "when": "2026-10-26T02:29:00",
+   "by": "lead",
+   "cycle": "20261026-022507-c1",
+   "what": "read: E132 learns an order, not a pick: the data are windows of lifted nets on our runs and designers' boards, labelled by the partial score after each order, judged against the best plain rule on unseen boards; a no-learning step first measures whether the order matters enough to learn."
   }
  ]
 }

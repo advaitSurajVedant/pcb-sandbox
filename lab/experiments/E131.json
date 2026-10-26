@@ -1,0 +1,63 @@
+{
+ "id": "E131",
+ "title": "In-pad vias placed before the bus ribbons, each ribbon drawn on B.Cu from them (120-channel)",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E121's in-pad vias fit at the bus pads (via cause 48 to 6) but are placed after the ribbons. Placed first, they give each bus net a B.Cu start at its pad, so ribbons drawn on B.Cu clear the F.Cu pads; most of the 30 ribbons lay and Freerouting leaves fewer than 41 open.",
+ "change": "In router/bundle_core (draw.py order) with E130's layer retry (router/fr_keepout/lanes.py): run E121's in-pad via preplacement before the ribbons are drawn; draw each ribbon and its tails on F.Cu where it clears, else on B.Cu starting at those vias; no beside-pad vias; drop as now if neither clears. Switch on only in the new version; Router v40 untouched.",
+ "check": "Step 1 (builder, informational, bus core alone on 120-channel as scripts/e130_run.py runs it): ribbons drawn >= 15 of 30, 0 first conflicts on drawn ones, core lays >= 150 of 249 (E129 82, E130 42). Step 2 (gpu-run): the full version on 120-channel < 41 open with KiCad DRC no worse than E121's run; 4_digit_hex_display and ThinkerShield end as v40. Pre-ruled: step 1 under 15 ribbons = stop with each ribbon's reason; step 2 >= 41 open = stop naming core or Freerouting. Both met = register; the Referee screens it on dev-v2 against v40's 45 clean.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E130 never had a via at ribbon time: E121's in-pad vias came after the ribbons, so its B.Cu retry drew 0 and it fell back to E103's beside-pad vias, which don't fit. This moves the in-pad vias, which do fit (E121: via cause 48 to 6), before the ribbons.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-26T02:30:14",
+   "cycle": "20261026-022507-c1",
+   "by": "builder",
+   "note": "Move E121 in-pad via preplacement before ribbon drawing; ribbons on B.Cu from them"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T02:29:00",
+ "by": "lead",
+ "cycle": "20261026-022507-c1",
+ "similar": [
+  {
+   "id": "E130",
+   "score": 0.76
+  },
+  {
+   "id": "E129",
+   "score": 0.45
+  },
+  {
+   "id": "E091",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_120-channel-test-board: 48 of v40's 69 opens need a via; E121's in-pad vias cut that to 6 but its run still leaves 41 open (free 31) because all 30 bus ribbons (91 connections) drop: at ribbon time no via exists to leave the F.Cu pads (E130: 0 ribbons on B.Cu; beside-pad vias refused 120 times); core lays 82 of 249",
+ "history": [
+  {
+   "when": "2026-10-26T02:29:00",
+   "by": "lead",
+   "cycle": "20261026-022507-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T02:29:00",
+   "by": "lead",
+   "cycle": "20261026-022507-c1",
+   "what": "also carries out D008"
+  }
+ ],
+ "directives": [
+  "D008"
+ ]
+}

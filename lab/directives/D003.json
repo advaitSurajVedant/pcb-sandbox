@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When moving routes around to make space for a new one, move bundles together when possible.",
- "plan": "E127 tries every bundle shift that could free each of the 62 connections other nets' wires block on PSLab, karabas-nano and P8000, lays the freed connection with the via finisher, and compares the first shift that fits with the best one. First step next builder step: the shifts and their results.",
+ "plan": "Shifting bundles sideways freed 5 of 62 wire-blocked connections (E127). E132 lifts the blocked net with its blockers' whole bundles and re-lays them bundle by bundle in the best order; first step: measure how many each order frees on PSLab, karabas-nano and P8000.",
  "question": "",
  "experiments": [
   "E059",
@@ -43,7 +43,8 @@
   "E125",
   "E126",
   "E127",
-  "E108"
+  "E108",
+  "E132"
  ],
  "result": "",
  "owner_note": "",
@@ -365,6 +366,18 @@
    "by": "lead",
    "cycle": "20261026-005959-c1",
    "what": "read: E127 tries every bundle shift that could free each of the 62 connections other nets' wires block on PSLab, karabas-nano and P8000, lays the freed connection with the via finisher, and compares the first shift that fits with the best one. First step next builder step: the shifts and their resu…"
+  },
+  {
+   "when": "2026-10-26T02:29:00",
+   "by": "lead",
+   "cycle": "20261026-022507-c1",
+   "what": "experiment E132: Re-lay order for wire-blocked opens: lift the blocked net with its blockers' bundles, re-lay in the best order"
+  },
+  {
+   "when": "2026-10-26T02:29:00",
+   "by": "lead",
+   "cycle": "20261026-022507-c1",
+   "what": "read: Shifting bundles sideways freed 5 of 62 wire-blocked connections (E127). E132 lifts the blocked net with its blockers' whole bundles and re-lays them bundle by bundle in the best order; first step: measure how many each order frees on PSLab, karabas-nano and P8000."
   }
  ]
 }
