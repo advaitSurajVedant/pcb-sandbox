@@ -29,6 +29,12 @@
    "cycle": "20261026-050405-c1",
    "by": "builder",
    "note": "s2 launch failed at once (plan_input imported pcbnew in the uv process); fixed in __main__.py, relaunch needs the driver's commit"
+  },
+  {
+   "when": "2026-10-26T05:12:21",
+   "cycle": "20261026-050821-c1",
+   "by": "builder",
+   "note": "s2 relaunched job e136-s2-20261026-051046 (started 05:10); plan stats line OK on PSLab (28 left of 339), run continues ~1h"
   }
  ],
  "status": "running",
