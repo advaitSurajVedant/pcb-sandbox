@@ -596,3 +596,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-25 22:12 | referee | ok | 11 | 20/3.5k (346.0k) | 0 | 0 | 40d5396c | I launched the screen run of bus-vias-v1 on dev-v2-rs2 under e12 as job `e12-busvias-scre… |
 | | logbook | | | | | | 5ee4b005 | run history and failures updated |
 
+job-wait e13-v40-20261026-031920 40
