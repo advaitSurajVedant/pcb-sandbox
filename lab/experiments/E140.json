@@ -47,6 +47,12 @@
    "cycle": "20261026-100337-c1",
    "by": "builder",
    "note": "N/K arms counted (N 65-68% -> dropped for K15; K25/K15 = 25/15%), 0 shorts on T boards, timeout fixed, k25/k15 in e143 launcher, dry ok"
+  },
+  {
+   "when": "2026-10-26T13:45:51",
+   "cycle": "20261026-133050-c1",
+   "by": "builder",
+   "note": "read K25/K15 vs v40: karabas 86/143 (fail <=40), PSLab 36/11, 120ch 38/40; stop"
   }
  ],
  "status": "running",

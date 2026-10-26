@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: diagnose blames a post-Freerouting stage (E146 legalize: ExG 1→24 open) → exp similar finds E081/E082 rule fixes; 1-step classify diagnose (E147) w/ pre-rule, off-cap](plan_diagnose_names_post_router_stage_check_past_rule_fixes.md) — 10-26
 - [PLAN: exp reads at/over budget (E145 6/6, read pending, extended once) → list steps by cycle; 2 per cycle = double log → budget --add correction, not an extension](plan_count_double_logged_steps_before_extending.md) — 10-26
 - [PLAN: stopping an owner-plan exp (E142) frees no cap slot (cap = E108 scoring+E140+E145) → fold follow-up into learn exp as a step during job wait](plan_owner_plan_stop_frees_no_slot_fold_into_learn.md) — E145 s5 10-26
 - [PLAN: diagnose ends "learned model next" w/ learn bet open, cap full (E144→E145) → stop + fold as proposed s6 in learn read notes; directive read needs --reading+--plan](plan_diagnose_points_to_learned_model_fold_into_learn_read.md) — 10-26

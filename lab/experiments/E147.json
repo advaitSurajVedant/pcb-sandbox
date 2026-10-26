@@ -1,0 +1,47 @@
+{
+ "id": "E147",
+ "title": "Which rule Freerouting's ExG copper breaks: rule mismatch or a legalize that deletes too much",
+ "directive": "D011",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of the 50 violations are small clearance shortfalls (under 0.05 mm) of one rule Freerouting's DSN doesn't carry; if so the fix is a nudge repair or that rule in the DSN, not deleting whole wires",
+ "change": "None to the router: from E146's re-imported ExG board (Freerouting's pass, before legalize) run KiCad DRC and the legalize stage's own reject list; per violation: DRC type, the two items (track/via/pad/zone, net class), actual vs required clearance, and the wires legalize deleted for it",
+ "check": "Table of the 50 violations by rule and shortfall. Pre-rule: one rule with at least half of them names the fix (rule in the DSN if E082 didn't carry it; else a nudge repair if at least half fall short by under 0.05 mm; else a segment-only delete). Also: wires deleted per violation (76 for 50 now)",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E081/E082 found and matched pad clearance, via drill and edge; E082 still lost 27 opens to legalize on ExG with no rule named. This classifies the remaining violations on v40's own pass, from E146's re-import, with the shortfall per violation and wires deleted per violation",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T13:43:20",
+ "by": "lead",
+ "cycle": "20261026-133050-c1",
+ "similar": [
+  {
+   "id": "E081",
+   "score": 0.48
+  },
+  {
+   "id": "E096",
+   "score": 0.41
+  },
+  {
+   "id": "E082",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "free on OpenHardwareExG_Shield: 12 of Router v40's 22 opens had a free path; Freerouting's pass left 1 open, legalize deleted 76 wires for 42 DRC errors and 8 shorts (24 open), reroute won back 11 (13 open)",
+ "history": [
+  {
+   "when": "2026-10-26T13:43:20",
+   "by": "lead",
+   "cycle": "20261026-133050-c1",
+   "what": "created"
+  }
+ ]
+}

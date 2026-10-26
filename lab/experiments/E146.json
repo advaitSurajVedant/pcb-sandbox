@@ -25,11 +25,11 @@
    "note": "s1: ExG 12/12 free opens laid by Freerouting (1 open after import, 24 after legalize) then removed by legalize; reroute plateaus 25/35/36"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Legalize is the part that loses ExG's free connections, not Freerouting's time or search: Freerouting's first pass left 1 open on ExG, then legalize deleted 76 wires over 42 DRC errors and 8 shorts (24 open) and reroute won only 11 back (13 open; Freerouting plateaued at 25/35/36 unrouted). ExG used 761 of its 1109 s. 12 of 12 free opens are class (c). Aleste and 120-channel not rechecked (E093/E…",
  "created": "2026-10-26T11:38:25",
  "by": "lead",
  "cycle": "20261026-113622-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261026-113622-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-26T13:42:32",
+   "by": "lead",
+   "cycle": "20261026-133050-c1",
+   "what": "stopped: Legalize is the part that loses ExG's free connections, not Freerouting's time or search: Freerouting's first pass left 1 open on ExG, then legalize deleted 76 wires over 42 DRC errors and 8 shorts (24 open) and reroute won only 11 back (13 open; Freerouting plateaued at 25/35/36 unrouted)…"
   }
- ]
+ ],
+ "ended": "2026-10-26T13:42:32"
 }
