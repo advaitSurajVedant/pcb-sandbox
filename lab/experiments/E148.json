@@ -23,6 +23,12 @@
    "cycle": "20261026-141055-c1",
    "by": "builder",
    "note": "fact table, side-by-side pick built and dried"
+  },
+  {
+   "when": "2026-10-26T14:25:10",
+   "cycle": "20261026-142249-c1",
+   "by": "builder",
+   "note": "launch the 5-board job"
   }
  ],
  "status": "running",
