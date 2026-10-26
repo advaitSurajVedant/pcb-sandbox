@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T06:14:48",
+   "cycle": "20261026-060839-c1",
+   "by": "builder",
+   "note": "DRC of plan copper; arms A/B coded, dry-run"
+  },
+  {
+   "when": "2026-10-26T06:16:49",
+   "cycle": "20261026-060839-c1",
+   "by": "builder",
+   "note": "plan copper DRC: 0 copper errors (503 = input's); arm B removes 0 so B==A; A/B coded behind PCB_E138_ARM, dry-run ok"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
