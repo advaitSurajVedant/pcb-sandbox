@@ -11,6 +11,7 @@ import pcbnew
 MM = 1e6
 
 
+MOVED = set()   # E124: uuids of tracks shifted or created by the shift (dump classifies by it)
 STATS = {"jogged": 0, "shrunk": 0, "skipped": 0}   # E111 counters (BUNDLE_SHIFT_VIAS=1), summed over calls
 
 
@@ -85,6 +86,10 @@ def shift_bundle(board, members, d_mm, sign):
     return 0
 
 
+OWNVIA = os.environ.get("BUNDLE_SHIFT_OWNVIA") == "1"
+ONE_WIRE = os.environ.get("BUNDLE_ONE_WIRE") == "1"
+
+
 def _shift(board, members, d_mm, sign, vias_chk, dry=False):
     """Move the tracks whose uuid is in `members` by sign*d_mm along their own left normal. Returns wires moved."""
     ids = set(members)
@@ -148,6 +153,10 @@ def _shift(board, members, d_mm, sign, vias_chk, dry=False):
         for t, a, e, a2, e2, fa, fe in plan:
             na = a2 if fa else joint[key(a)]
             ne = e2 if fe else joint[key(e)]
+            if OWNVIA:   # E124: the connectors from a fixed end to the shifted end face the same via test
+                for p0, q0, fx in ((a, na, fa), (e, ne, fe)):
+                    if fx and _via_hits(board, t, p0, q0, vias_chk):
+                        return None
             hits = _via_hits(board, t, na, ne, vias_chk)
             if hits:
                 pts = _jog(t, na, ne, hits, vias_chk)
@@ -160,18 +169,19 @@ def _shift(board, members, d_mm, sign, vias_chk, dry=False):
     for t, a, e, a2, e2, fa, fe in plan:
         na = a2 if fa else joint[key(a)]
         ne = e2 if fe else joint[key(e)]
+        MOVED.add(t.m_Uuid.AsString())
         if t.m_Uuid.AsString() in jogs:
             pts = jogs[t.m_Uuid.AsString()]
             t.SetStart(pts[0]); t.SetEnd(pts[1])
             for p, q in zip(pts[1:], pts[2:]):
                 j = pcbnew.PCB_TRACK(board)
                 j.SetStart(p); j.SetEnd(q); j.SetLayer(t.GetLayer()); j.SetWidth(t.GetWidth()); j.SetNet(t.GetNet())
-                board.Add(j)
+                board.Add(j); MOVED.add(j.m_Uuid.AsString())
             for p, q, fx in ((a, na, fa), (e, ne, fe)):
                 if fx:
                     j = pcbnew.PCB_TRACK(board)
                     j.SetStart(p); j.SetEnd(q); j.SetLayer(t.GetLayer()); j.SetWidth(t.GetWidth()); j.SetNet(t.GetNet())
-                    board.Add(j)
+                    board.Add(j); MOVED.add(j.m_Uuid.AsString())
             continue
         t.SetStart(na)
         t.SetEnd(ne)
@@ -183,5 +193,5 @@ def _shift(board, members, d_mm, sign, vias_chk, dry=False):
                 j.SetLayer(t.GetLayer())
                 j.SetWidth(t.GetWidth())
                 j.SetNet(t.GetNet())
-                board.Add(j)
+                board.Add(j); MOVED.add(j.m_Uuid.AsString())
     return len(plan)

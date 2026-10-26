@@ -105,6 +105,27 @@ def _ends(b, ia, ib):
     return _resolve(b, ia, pb), _resolve(b, ib, pa)
 
 
+def _one_wire(b, members, path):
+    """E124 control arm (BUNDLE_ONE_WIRE=1): of the blocking bundle wires keep the one the path runs closest to."""
+    import math
+    if os.environ.get("BUNDLE_ONE_WIRE") != "1" or len(members) < 2 or not path:
+        return members
+    trk = {t.m_Uuid.AsString(): t for t in b.GetTracks() if t.GetClass() == "PCB_TRACK"}
+
+    def dist(t):
+        a, e = t.GetStart(), t.GetEnd()
+        dx, dy = e.x - a.x, e.y - a.y
+        L2 = dx * dx + dy * dy or 1
+        best = 1e30
+        for c in path:
+            px, py = c[0] * 1e6, c[1] * 1e6
+            u = max(0.0, min(1.0, ((px - a.x) * dx + (py - a.y) * dy) / L2))
+            best = min(best, math.hypot(px - a.x - u * dx, py - a.y - u * dy))
+        return best
+    cand = [u for u in members if u in trk]
+    return [min(cand, key=lambda u: dist(trk[u]))] if cand else members
+
+
 def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5, -1)), window=False):
     t0 = time.monotonic()
     work = Path(dst)
@@ -165,7 +186,7 @@ def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5
                 if r["reach"] == "free":
                     break
                 done = set(r["members"])
-                moved = shift_bundle(m.b, r["members"], d, sg)
+                moved = shift_bundle(m.b, _one_wire(m.b, r["members"], r["path"]), d, sg)
                 pcbnew.SaveBoard(str(tmp), m.b)
                 _sidecars(work, tmp)
                 m = Model(tmp, SCALE, CMIN, W(ia, ib))
@@ -177,7 +198,7 @@ def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5
                     if not nxt:
                         break
                     done |= set(nxt)
-                    moved += shift_bundle(m.b, nxt, d, sg)
+                    moved += shift_bundle(m.b, _one_wire(m.b, nxt, r["path"]), d, sg)
                     depth += 1
                     pcbnew.SaveBoard(str(tmp), m.b)
                     _sidecars(work, tmp)
