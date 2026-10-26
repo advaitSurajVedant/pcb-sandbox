@@ -53,6 +53,18 @@
    "cycle": "20261025-233326-c1",
    "by": "builder",
    "note": "Held-out plain arms done (scripts/e125_use.py, runs/builder/e125/use_plain.json): 63 val boards (53 with data, 15 authors, 0 train boards) give 35 via-spot misses. Plain top 40 finds 0 of 35 (median 227,770 pops, 18.2M total); every spot + box x2 finds 4 of 35 (11%) at 18.8x pops; opens closed 0 vs…"
+  },
+  {
+   "when": "2026-10-25T23:54:55",
+   "cycle": "20261025-235138-c1",
+   "by": "builder",
+   "note": "fix training crash: split pcbnew features from torch training"
+  },
+  {
+   "when": "2026-10-26T00:09:29",
+   "cycle": "20261025-235138-c1",
+   "by": "builder",
+   "note": "x"
   }
  ],
  "status": "running",
