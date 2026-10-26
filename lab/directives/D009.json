@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "The network needs a score for partial progress: a half-finished board must score partly well, not just pass or fail.",
- "plan": "The partial score was tried as a label (E120) and saturates (16 of 160 open scores 0.9875); E122 counted legally laid connections instead, and no pick was better. E123 measures why our search finds no path for 37% of connections; the learning experiment after it is judged by connections laid legally per board (partial progress), on boards it did not train on.",
+ "reading": "The network must learn from a score of partial progress, so a half-finished board scores partly well, not just clean or not clean.",
+ "plan": "E123 walked each designer path our search missed and named the first check that drops it: the via spot was never offered for 51 of 125, the path left the search box for 35, the grid for 21, the layer plan for 15. Step 4 (next builder steps) measures the plain answer first: offer every free via spot and widen the box, and where the designer's via spot ranks under simple rules. If the plain rule finds 60% or more, it becomes a core fix; if not, the learn experiment opens in the next free slot (E124 ends within 2 builder steps): a network that ranks via spots from the board, trained on designers' boards with the laid-connections partial score as its label, judged on boards it never saw against the best plain rule.",
  "question": "",
  "experiments": [
   "E076",
@@ -77,6 +77,12 @@
    "by": "lead",
    "cycle": "20261025-210927-c1",
    "what": "read: The partial score was tried as a label (E120) and saturates (16 of 160 open scores 0.9875); E122 counted legally laid connections instead, and no pick was better. E123 measures why our search finds no path for 37% of connections; the learning experiment after it is judged by connections laid…"
+  },
+  {
+   "when": "2026-10-25T21:43:21",
+   "by": "lead",
+   "cycle": "20261025-214032-c1",
+   "what": "read: E123 walked each designer path our search missed and named the first check that drops it: the via spot was never offered for 51 of 125, the path left the search box for 35, the grid for 21, the layer plan for 15. Step 4 (next builder steps) measures the plain answer first: offer every free vi…"
   }
  ]
 }

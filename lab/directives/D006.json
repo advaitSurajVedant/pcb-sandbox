@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before more GPU training, think about the data and the training method, and look at how similar programs learn to route.",
- "plan": "E120 and E122 showed what to learn is not the pick among our paths (it mattered in 1 of 161 choices) but finding a path at all: our search found none for 446 of 1191 connections designers had routed, and for 77 of 310 checked the designer's path was legal. E123 measures why the search misses them (node cap, deadline, layers, vias, grid). If it runs out of nodes, the next learning experiment trains a guide map on designers' paths, as Neural A* does, and is judged on authors it never saw against plain search.",
+ "reading": "Before training the network, think hard about what data it learns from and how it is trained; look at similar programs (published learned routers and placers) and use what works for them.",
+ "plan": "E123 walked each designer path our search missed and named the first check that drops it: the via spot was never offered for 51 of 125, the path left the search box for 35, the grid for 21, the layer plan for 15. Step 4 (next builder steps) measures the plain answer first: offer every free via spot and widen the box, and where the designer's via spot ranks under simple rules. If the plain rule finds 60% or more, it becomes a core fix; if not, the learn experiment opens in the next free slot (E124 ends within 2 builder steps): a network that ranks via spots from the board, trained on designers' boards with the laid-connections partial score as its label, judged on boards it never saw against the best plain rule.",
  "question": "",
  "experiments": [
   "E076",
@@ -77,6 +77,12 @@
    "by": "lead",
    "cycle": "20261025-210927-c1",
    "what": "read: E120 and E122 showed what to learn is not the pick among our paths (it mattered in 1 of 161 choices) but finding a path at all: our search found none for 446 of 1191 connections designers had routed, and for 77 of 310 checked the designer's path was legal. E123 measures why the search misses…"
+  },
+  {
+   "when": "2026-10-25T21:43:21",
+   "by": "lead",
+   "cycle": "20261025-214032-c1",
+   "what": "read: E123 walked each designer path our search missed and named the first check that drops it: the via spot was never offered for 51 of 125, the path left the search box for 35, the grid for 21, the layer plan for 15. Step 4 (next builder steps) measures the plain answer first: offer every free vi…"
   }
  ]
 }
