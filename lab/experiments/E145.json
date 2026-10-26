@@ -1,0 +1,56 @@
+{
+ "id": "E145",
+ "title": "Designer-taught layer plan: learn from 710 designer boards which nets stay on one layer with no via, and on which layer",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "A model trained on the designers' own choices per net (kept on one layer with no via or not; main layer) picks the nets to hold to one layer better than the order test, so a layer plan that holds only those nets cuts needless vias without walling the other nets in.",
+ "change": "Data first: per-net features from the unrouted board (pad sides and layers, pin count, span, bundle membership from E144's net-level finder, the order test's verdict, crossings of its straight lines, layer count, board size); labels from the designer's copper on the 710-board learning corpus (one layer and no via: yes or no; the layer carrying most of its copper). Plain baselines first, then a small model (gradient-boosted trees or logistic, then a small MLP if trees win), split by board 80/20. Use: E142's PCB_LAYER_PLAN switch holds only the nets the model calls one-layer.",
+ "check": "On held-out designer boards (split by board, never trained on): the one-layer call beats both plain baselines (the order test; all pads on one side and in a bundle) by at least 5 points of balanced accuracy, and the layer pick beats the side most of its pads are on. Then a use test on karabas-nano revB and OpenHardwareExG_Shield at their e13 budgets: needless vias (on nets one layer could carry) no more than E142's full plan and open connections no more than Router v40's (19 and 22), with the partial score (tools/autopsy.py partial) not below v40's.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E064, E132 and E137 learned bus or re-lay order from our own runs on about 20 boards and E141 learned blockers from 18 autopsies: all too few boards. This learns from the designers' own copper on 710 boards (13588 bundle connections already measured by E144), the label is a measured per-net choice, not clean or not, and its output is a per-net layer plan that E142's switch already hands to Freerouting.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T09:01:12",
+ "by": "lead",
+ "cycle": "20261026-085925-c1",
+ "similar": [
+  {
+   "id": "E142",
+   "score": 0.44
+  },
+  {
+   "id": "E080",
+   "score": 0.36
+  },
+  {
+   "id": "E063",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste, PSLab, 120-channel, karabas-nano: 146 open connections need a via that fits; needless vias on nets one layer could carry: ours 349 vs the designers' 341 over dev-v2, karabas-nano 61 vs 24, ExG 23 signal vias vs 10 in the chip-to-connector box",
+ "history": [
+  {
+   "when": "2026-10-26T09:01:12",
+   "by": "lead",
+   "cycle": "20261026-085925-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T09:01:19",
+   "by": "lead",
+   "cycle": "20261026-085925-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D009"
+ ]
+}

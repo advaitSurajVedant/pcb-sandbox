@@ -23,6 +23,12 @@
    "cycle": "20261026-085122-c1",
    "by": "builder",
    "note": "step 2: PCB_LAYER_PLAN switch, per-board table, revB dry, launcher"
+  },
+  {
+   "when": "2026-10-26T09:03:27",
+   "cycle": "20261026-085925-c1",
+   "by": "builder",
+   "note": "launch layer-plan runs via gpu-run"
   }
  ],
  "status": "running",
