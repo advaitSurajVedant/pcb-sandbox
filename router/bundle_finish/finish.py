@@ -199,6 +199,9 @@ def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5
             worse = {k: v for k, v in nc.items() if v > cur.get(k, 0)}
             out["tried"] += 1
             ok = not worse and nu < cu
+            if os.environ.get("BUNDLE_DUMP_REJECTS") == "1":
+                from .lay import LAST_DUMP as _LD
+                log({"net": net, "dump": [dict(x, cell=m.cell, kept=ok) for x in _LD]})
             log({"net": net, "shift": d * sg, "moved": moved, "reach": r["reach"], "kept": ok, "worse": worse,
                  "unconn": [cu, nu], "new_by_obj": vdelta(nk, ck)})
             if ok:

@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When we move wires aside to make room for a new connection, move whole bundles together where we can, so a repair disturbs less of the board.",
- "plan": "Our bundle mover frees 9 of the 62 connections other wires block (on three boards) when it treats vias loosely, and only 5 when it treats every via as a wall (E107: each search got slower, so 40 were never tried). The shorts it still makes come from the step that straightens a found path, which cuts corners next to vias. Next (E109): keep the fast search and check only the straightened path against vias, keeping the unstraightened path where it fails. At least 12 of 62 freed with no new errors goes to the Referee. First step: the builder, this cycle or the next.",
+ "reading": "When existing wires block a new connection, move a whole bundle of parallel wires aside together rather than one wire at a time, so making room costs fewer repairs.",
+ "plan": "Our bundle mover frees 9 of the 62 connections that other wires block (PSLab, P8000); 13 of its moves are thrown out because a moved wire cuts into a via. Checking the straightened path did not help (E109): that is not where it cuts. Next (E110, runs now): measure, on each thrown-out move, whether the cut comes from the wire's last stretch into the pad or from the search's coarse grid. Then one fix for the part it names, aiming at 12 or more of 62 freed with no new errors.",
  "question": "",
  "experiments": [
   "E059",
@@ -31,7 +31,8 @@
   "E100",
   "E101",
   "E107",
-  "E109"
+  "E109",
+  "E110"
  ],
  "result": "",
  "owner_note": "",
@@ -239,6 +240,18 @@
    "by": "lead",
    "cycle": "20261025-162921-c1",
    "what": "read: Our bundle mover frees 9 of the 62 connections other wires block (on three boards) when it treats vias loosely, and only 5 when it treats every via as a wall (E107: each search got slower, so 40 were never tried). The shorts it still makes come from the step that straightens a found path, whi…"
+  },
+  {
+   "when": "2026-10-25T16:58:44",
+   "by": "lead",
+   "cycle": "20261025-165720-c1",
+   "what": "experiment E110: Where bundle moves cut into vias: for each rejected track-to-via move, is the offending segment a pad-end segment or a grid-cell segment, and by how much"
+  },
+  {
+   "when": "2026-10-25T16:58:52",
+   "by": "lead",
+   "cycle": "20261025-165720-c1",
+   "what": "read: Our bundle mover frees 9 of the 62 connections that other wires block (PSLab, P8000); 13 of its moves are thrown out because a moved wire cuts into a via. Checking the straightened path did not help (E109): that is not where it cuts. Next (E110, runs now): measure, on each thrown-out move, wh…"
   }
  ]
 }
