@@ -21,3 +21,7 @@ Recurred E127 (10-26, pcb-crcw): a spec asking "write launcher + dry + gpu-run" 
 part; the builder closed the launch task anyway. Since then: any spec that needs new router/ code for a job is TWO
 tasks (code+dry, then a p0 launch task whose Done when is "gpu-run --status shows <name> running + read task deferred
 ISO"), chained read <- launch <- code. The lead's new launch task: pcb-shox.
+
+Recurred E142 (10-26, pcb-2s03): my spec named the launcher scripts/e142_launch.py; gpu-run refuses anything outside
+router/ or eval/, and then refused the router/ copy as uncommitted: 2 refusals, 1 lost step, budget +2. Any launcher
+in a spec must be router/<name>.py; check `git log -1 -- <path>` before calling a launch task ready.
