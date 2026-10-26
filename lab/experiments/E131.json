@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E130 never had a via at ribbon time: E121's in-pad vias came after the ribbons, so its B.Cu retry drew 0 and it fell back to E103's beside-pad vias, which don't fit. This moves the in-pad vias, which do fit (E121: via cause 48 to 6), before the ribbons.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T02:30:14",
+   "cycle": "20261026-022507-c1",
+   "by": "builder",
+   "note": "Move E121 in-pad via preplacement before ribbon drawing; ribbons on B.Cu from them"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

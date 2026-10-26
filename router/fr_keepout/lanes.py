@@ -129,10 +129,10 @@ class Checker:
 
 
 import os
-PADVIA = (os.environ.get("PCB_E103_PADVIA", "") == "1" and os.environ.get("PCB_E100_ORACLE_LAYER", "") == "1") or os.environ.get("PCB_E130", "0") == "1"
+PADVIA = (os.environ.get("PCB_E103_PADVIA", "") == "1" and os.environ.get("PCB_E100_ORACLE_LAYER", "") == "1") or os.environ.get("PCB_E130", "0") == "1" or os.environ.get("PCB_E131", "0") == "1"
 
 
-STAGGER = PADVIA and (os.environ.get("PCB_E104_STAGGER", "") == "1" or os.environ.get("PCB_E130", "0") == "1")
+STAGGER = PADVIA and (os.environ.get("PCB_E104_STAGGER", "") == "1" or os.environ.get("PCB_E130", "0") == "1" or os.environ.get("PCB_E131", "0") == "1")
 
 
 def _pad_via(ck, ix, d, net, P, ply, toward, why, far=False):
@@ -167,6 +167,26 @@ def _pad_via(ck, ix, d, net, P, ply, toward, why, far=False):
     return None
 
 
+E131 = os.environ.get("PCB_E131", "0") == "1"  # E131: the via sits IN the pad (E121 spots), placed before its ribbon
+
+
+def _pad_via_in(ck, ix, d, net, P, why):
+    """E131: an in-pad through via at pad P (E121's candidates and checks). Returns the via point or None."""
+    from router.bundle_core import vip
+    via = d["via"]
+    for kind, V in vip._cands(ck, ix, P, net, via[0]):
+        r = vip._via_ok_in_pad(ck, ix, V, net, via, (P,))
+        if r:
+            why["inpad:" + r] = why.get("inpad:" + r, 0) + 1
+            continue
+        if any(math.dist(V, v[0]) < via[0] + ck.c for v in ck.vias):
+            why["inpad:via"] = why.get("inpad:via", 0) + 1
+            continue
+        return V
+    why["no_spot:inpad"] = why.get("no_spot:inpad", 0) + 1
+    return None
+
+
 def _mark(ck, d, padvias):
     return (len(ck.pads), len(d["padvia_rects"]), len(ck.vias), len(padvias), {ly: len(v) for ly, v in ck.kept.items()})
 
@@ -183,7 +203,7 @@ def _undo(ck, d, padvias, m):
             del v[m[4].get(ly, 0):]
 
 
-E130 = os.environ.get("PCB_E130", "0") == "1"  # E130: a ribbon that fails on its layer is tried on the other copper layer
+E130 = os.environ.get("PCB_E130", "0") == "1" or os.environ.get("PCB_E131", "0") == "1"  # E130: a ribbon that fails on its layer is tried on the other copper layer
 
 
 def draw_lanes(d, gs, grid, placed, by_id, side_mid, trim=1, stubs=True):
@@ -201,6 +221,22 @@ def draw_lanes(d, gs, grid, placed, by_id, side_mid, trim=1, stubs=True):
         ck.pads = list(ck.pads)
         pv_ix = _st.Index(ck)
     st = {"groups": len(placed), "drawn": 0, "dropped_bounds": 0, "dropped_clear": 0, "short": 0}
+    pre131 = {}
+    if E131 and pv_ix is not None:  # E131: every F.Cu-only bus pad's in-pad via first, obstacle for every ribbon
+        h_ = d["via"][0] / 2
+        for p in placed:
+            for cid in gs[p["group"]]["conns"]:
+                for i, P in enumerate((by_id[cid]["a"], by_id[cid]["b"])):
+                    if _pad_on_layer(ck, P, "B.Cu") or not _pad_on_layer(ck, P, "F.Cu"):
+                        continue
+                    q = _pad_via_in(ck, pv_ix, d, by_id[cid]["net"], P, pv_why)
+                    if q is None:
+                        continue
+                    rect = ((q[0] - h_, q[1] - h_, q[0] + h_, q[1] + h_), ())
+                    ck.pads.append(rect)
+                    ck.vias.append((q, by_id[cid]["net"]))
+                    pre131[(cid, i)] = (q, rect)
+        st["e131_pre"] = len(pre131)
     for p in placed:
         g = gs[p["group"]]
         pts = [side_mid(grid, k) for k in reversed(p["sides"])]
@@ -239,10 +275,25 @@ def draw_lanes(d, gs, grid, placed, by_id, side_mid, trim=1, stubs=True):
                         ends = [a_, b_]
                         far = bool(STAGGER and (st["drawn"] % 2))
                         for i, (P, T) in enumerate(((a_, poly[0]), (b_, poly[-1]))):
+                            if E131:
+                                if layer == "F.Cu":
+                                    continue
+                                if (cid, i) not in pre131:
+                                    if _pad_on_layer(ck, P, "B.Cu"):
+                                        continue
+                                    ends = None
+                                    break
+                                q, rect = pre131[(cid, i)]
+                                padvias.append({"via": q, "pad": P, "net": net, "conn": cid, "layer": alt})
+                                ends[i] = q
+                                continue
                             if _pad_on_layer(ck, P, layer) or not _pad_on_layer(ck, P, alt):
                                 continue
-                            q = _pad_via(ck, pv_ix, d, net, P, alt, T, pv_why, far)
-                            if q is None and STAGGER:
+                            if E131:
+                                q = _pad_via_in(ck, pv_ix, d, net, P, pv_why)
+                            else:
+                                q = _pad_via(ck, pv_ix, d, net, P, alt, T, pv_why, far)
+                            if q is None and STAGGER and not E131:
                                 q = _pad_via(ck, pv_ix, d, net, P, alt, T, pv_why, not far)
                             if q is None:
                                 ends = None
@@ -252,7 +303,8 @@ def draw_lanes(d, gs, grid, placed, by_id, side_mid, trim=1, stubs=True):
                             ck.pads.append(rect)
                             d["padvia_rects"].append(rect)
                             ck.vias.append((q, net))
-                            ck.keep_lane([P, q], alt, net)
+                            if not E131:
+                                ck.keep_lane([P, q], alt, net)
                             padvias.append({"via": q, "pad": P, "net": net, "conn": cid, "layer": alt})
                             ends[i] = q
                         if ends is None:
@@ -292,14 +344,19 @@ def draw_lanes(d, gs, grid, placed, by_id, side_mid, trim=1, stubs=True):
                 for pv in padvias:
                     if pv["conn"] == cid and not pv.get("done"):
                         pv["done"] = True
-                        lanes.append({"net": net, "layer": pv["layer"], "poly": [pv["pad"], pv["via"]], "conn": cid,
-                                      "width": d.get("netcls", {}).get(net, (d["width"],))[0], "src": "padvia"})
+                        if not E131:
+                            lanes.append({"net": net, "layer": pv["layer"], "poly": [pv["pad"], pv["via"]], "conn": cid,
+                                          "width": d.get("netcls", {}).get(net, (d["width"],))[0], "src": "padvia"})
                 st["drawn"] += 1
                 done_ = True
             if done_ and E130 and layer != p["layer"]:
                 st["e130_other_layer"] = st.get("e130_other_layer", 0) + 1
     # independent recount: every kept lane against every other kept lane and static obstacles
     st["overlaps"] = recount(d, lanes)
+    if E131:
+        used = {tuple(pv["via"]) for pv in padvias}
+        d["padvia_rects"] = [r_ for (q_, r_) in pre131.values() if tuple(q_) in used]
+        st["e131_used"] = len(used)
     st["padvias"] = padvias
     st["padvia_refused"] = pv_why
     return lanes, st
