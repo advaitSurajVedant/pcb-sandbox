@@ -1,0 +1,70 @@
+{
+ "id": "E127",
+ "title": "Bundle shift picker: try every bundle shift that frees a wire-blocked connection, label each by the partial score, learn the pick",
+ "directive": "D003",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "A connection blocked by other nets' wires is freed by some shift of a bundle (D003); which shift is learnable from the partial score after it. Trying every candidate shift, with the via finisher laying the freed connection, closes at least 15 of the 62 wire-blocked opens on PSLab, karabas-nano and P8000 legally; E124's first-fit pick closes at most half of that; a picker trained on designers' boards closes more than first-fit on boards it did not train on.",
+ "change": "s1 (labels and headroom, no learning): on stored Router v40 PSLab, karabas-nano and P8000 runs, for each open the autopsy calls 'wires': list E124's candidate bundle shifts (up to 20, router/ bundle mover), apply each, lay the freed connection with the grouped_vias finisher (router/finish/grouped_vias.py, --via-spots plain and learned), record closed or not and the partial score after (tools/autopsy.py partial). Arms: first-fit (E124's pick) and best-of-all. A close counts only with 0 new KiCad DRC errors. Same on designers' boards with one window's nets removed (E122's harness) for training labels. s2: train a small picker (shift features: bundle size, length moved, crossings freed, layer, via room) on the CPU, held-out designers. s3: live on the 3 boards, picker vs first-fit vs best-of-…",
+ "check": "s1 gate: best-of-all closes 15 or more of the 62 wire-blocked opens with 0 new DRC errors and first-fit half of that or less: GO to s2. Best-of-all under 8: stop (shifting bundles is not what frees them; the lesson names what blocks). First-fit at 0.8 of best-of-all or more: no room to learn; stop the learning and register first-fit as a finisher version if it closes 10 or more. s3: the learned pick closes at least first-fit + 5 on boards it did not train on, 0 new DRC errors, partial score up on each board.",
+ "budget": 4,
+ "why_budget": "s1 labels + headroom gate; s2 CPU training + held-out; s3 live boards + card; s4 rerun or version",
+ "why_new": "E124 tried one shift per connection and laid the freed connection by its own via rule (12 of 13 failed on that via). This tries every shift, lays the freed connection with the via finisher that closes 36% live, measures the headroom between first-fit and best-of-all before any learning, and learns the pick from the partial score after each shift (E120 learned which net to restore, not which bundle to move).",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-26T01:04:59",
+   "cycle": "20261026-005959-c1",
+   "by": "builder",
+   "note": "s1: list bundle shifts on wire-blocked opens, first-fit vs best-of-all"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T01:03:00",
+ "by": "lead",
+ "cycle": "20261026-005959-c1",
+ "similar": [
+  {
+   "id": "E120",
+   "score": 0.51
+  },
+  {
+   "id": "E122",
+   "score": 0.5
+  },
+  {
+   "id": "E124",
+   "score": 0.43
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_PSLab, karabas-nano, P8000_WDC_Emulator: 62 open connections blocked by other nets' wires in Router v40 (24, 21, 17); E124's bundle move made room but 12 of 13 freed connections failed on their own via; the via finisher now closes 36 of 100 via opens on these boards (E126)",
+ "history": [
+  {
+   "when": "2026-10-26T01:03:00",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T01:03:00",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-26T01:03:00",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D006",
+  "D009"
+ ]
+}

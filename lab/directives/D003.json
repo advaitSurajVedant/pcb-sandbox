@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When moving routes around to make space for a new one, move bundles together when possible.",
- "plan": "E124 showed the bundle move works; 12 of 13 failures broke on the freed connection's own via. E126's third step reruns the bundle move with the freed connection's via taken from the learned spots, against the plain rule, on PSLab, karabas-nano and the 120-channel board.",
+ "plan": "E127 tries every bundle shift that could free each of the 62 connections other nets' wires block on PSLab, karabas-nano and P8000, lays the freed connection with the via finisher, and compares the first shift that fits with the best one. First step next builder step: the shifts and their results.",
  "question": "",
  "experiments": [
   "E059",
@@ -41,7 +41,9 @@
   "E123",
   "E124",
   "E125",
-  "E126"
+  "E126",
+  "E127",
+  "E108"
  ],
  "result": "",
  "owner_note": "",
@@ -339,6 +341,30 @@
    "by": "lead",
    "cycle": "20261026-001057-c1",
    "what": "read: E124 showed the bundle move works; 12 of 13 failures broke on the freed connection's own via. E126's third step reruns the bundle move with the freed connection's via taken from the learned spots, against the plain rule, on PSLab, karabas-nano and the 120-channel board."
+  },
+  {
+   "when": "2026-10-26T01:03:00",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "experiment E127: Bundle shift picker: try every bundle shift that frees a wire-blocked connection, label each by the partial score, learn the pick"
+  },
+  {
+   "when": "2026-10-26T01:03:00",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "read: E127 tries every bundle shift that could free each of the 62 connections other nets' wires block on PSLab, karabas-nano and P8000, lays the freed connection with the via finisher, and compares the first shift that fits with the best one. First step next builder step: the shifts and their resu…"
+  },
+  {
+   "when": "2026-10-26T01:03:05",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "read: E108 tries every bundle shift that could free each of the 62 connections other nets' wires block on PSLab, karabas-nano and P8000, lays the freed connection with the via finisher, and compares the first shift that fits with the best one. First step next builder step: the shifts and their resu…"
+  },
+  {
+   "when": "2026-10-26T01:03:28",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "read: E127 tries every bundle shift that could free each of the 62 connections other nets' wires block on PSLab, karabas-nano and P8000, lays the freed connection with the via finisher, and compares the first shift that fits with the best one. First step next builder step: the shifts and their resu…"
   }
  ]
 }

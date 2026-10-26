@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Think harder about the network's training data and training method, and look at similar programs in the field, before and while training on the graphics card.",
- "plan": "E126 trains the via-spot ranker (designed from Neural A* and routability networks, data from 187 designers' boards, tested on 24 unseen designers) on the processor, because both graphics-card runs crashed inside the training library. First step this cycle: train, then the held-out ranks against the plain rule (bar: designer's spot in the first 40 at least 10 in 100).",
+ "plan": "The via-spot network trained and ranks well on unseen designers, but live it closed no more than the plain rule (32 vs 36 of 100). E127 changes the data: each training example is a bundle shift on a designer's board with its measured outcome (connection closed legally, partial score after), many per connection, instead of one designer spot. It trains only if trying every shift beats the first one by 2x (first step measures that).",
  "question": "",
  "experiments": [
   "E076",
@@ -15,7 +15,9 @@
   "E122",
   "E123",
   "E125",
-  "E126"
+  "E126",
+  "E127",
+  "E108"
  ],
  "result": "",
  "owner_note": "",
@@ -109,6 +111,24 @@
    "by": "lead",
    "cycle": "20261026-001057-c1",
    "what": "read: E126 trains the via-spot ranker (designed from Neural A* and routability networks, data from 187 designers' boards, tested on 24 unseen designers) on the processor, because both graphics-card runs crashed inside the training library. First step this cycle: train, then the held-out ranks again…"
+  },
+  {
+   "when": "2026-10-26T01:03:00",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "read: The via-spot network trained and ranks well on unseen designers, but live it closed no more than the plain rule (32 vs 36 of 100). E127 changes the data: each training example is a bundle shift on a designer's board with its measured outcome (connection closed legally, partial score after), m…"
+  },
+  {
+   "when": "2026-10-26T01:03:05",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "read: The via-spot network trained and ranks well on unseen designers, but live it closed no more than the plain rule (32 vs 36 of 100). E108 changes the data: each training example is a bundle shift on a designer's board with its measured outcome (connection closed legally, partial score after), m…"
+  },
+  {
+   "when": "2026-10-26T01:03:28",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "read: The via-spot network trained and ranks well on unseen designers, but live it closed no more than the plain rule (32 vs 36 of 100). E127 changes the data: each training example is a bundle shift on a designer's board with its measured outcome (connection closed legally, partial score after), m…"
   }
  ]
 }

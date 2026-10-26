@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "The network needs a score for partial progress: a half-finished board should score partially well, so learning gets credit for each connection legally laid.",
- "plan": "E126's use test scores each test window by the partial score (share of connections legally laid, tools/autopsy.py partial) for learned via spots against the plain rule and against trying every spot. It runs right after the held-out ranks pass their bar, this step or the next.",
+ "plan": "E127 labels every bundle shift by the partial score after it (share of connections legally laid, tools/autopsy.py partial) and whether the freed connection closed with no new error; the picker learns from that score. First step next builder step.",
  "question": "",
  "experiments": [
   "E076",
@@ -15,7 +15,9 @@
   "E122",
   "E123",
   "E125",
-  "E126"
+  "E126",
+  "E127",
+  "E108"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -97,6 +99,24 @@
    "by": "lead",
    "cycle": "20261026-001057-c1",
    "what": "read: E126's use test scores each test window by the partial score (share of connections legally laid, tools/autopsy.py partial) for learned via spots against the plain rule and against trying every spot. It runs right after the held-out ranks pass their bar, this step or the next."
+  },
+  {
+   "when": "2026-10-26T01:03:00",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "read: E127 labels every bundle shift by the partial score after it (share of connections legally laid, tools/autopsy.py partial) and whether the freed connection closed with no new error; the picker learns from that score. First step next builder step."
+  },
+  {
+   "when": "2026-10-26T01:03:05",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "read: E108 labels every bundle shift by the partial score after it (share of connections legally laid, tools/autopsy.py partial) and whether the freed connection closed with no new error; the picker learns from that score. First step next builder step."
+  },
+  {
+   "when": "2026-10-26T01:03:28",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "read: E127 labels every bundle shift by the partial score after it (share of connections legally laid, tools/autopsy.py partial) and whether the freed connection closed with no new error; the picker learns from that score. First step next builder step."
   }
  ]
 }

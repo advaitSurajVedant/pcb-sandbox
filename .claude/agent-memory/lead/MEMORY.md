@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: never re-run a runs/lead plan script (re-run linked D003/6/9 to E108 via a refusal's id, dup task) → fix by directive read --exp --note](plan_lead_script_never_rerun_side_effects.md) — E127 10-26
+- [PLAN: learned via spots lose live to the finisher's own plain spots (32 vs 36; window baseline was weaker) → stop, learn exp on the cause left (wires: bundle shifts, first-fit vs best gate)](plan_lead_script_never_rerun_side_effects.md) — E126→E127 10-26
 - [PLAN: learn gate + use test GO in one builder step (E126 2/4) → live-board test p0 w/ card in Done when; directive arm retargeted + dep after it](plan_learn_gate_and_use_go_one_step_live_next.md) — 10-26
 - [PLAN: learn exp over budget, never trained (GPU torch crash x2) → stop "training step failed", new exp same model CPU fg ≤5 epochs/cmd, eval split](plan_learn_never_trained_gpu_crash_restart_cpu.md) — E125→E126 10-26
 - [PLAN: train job crashed (torch bad_variant_access, pcbnew same process), last step, extended once → fix + CPU fg train + read same step; side arm to follow-up](plan_train_crash_last_step_cpu_foreground.md) — E125 10-25

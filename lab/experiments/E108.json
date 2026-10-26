@@ -81,9 +81,30 @@
    "by": "builder",
    "cycle": "20261025-195220-c1",
    "what": "version fr-keepout-v52 registered"
+  },
+  {
+   "when": "2026-10-26T01:03:05",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-26T01:03:05",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-26T01:03:05",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "also carries out D009"
   }
  ],
  "directives": [
-  "D005"
+  "D005",
+  "D003",
+  "D006",
+  "D009"
  ]
 }
