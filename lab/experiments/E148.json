@@ -29,6 +29,12 @@
    "cycle": "20261026-142249-c1",
    "by": "builder",
    "note": "launch the 5-board job"
+  },
+  {
+   "when": "2026-10-26T16:54:54",
+   "cycle": "20261026-165147-c1",
+   "by": "builder",
+   "note": "read 5-board job: contention on 3 boards, PSLab plan arm 475 clearance errors; next sequential arms at half budget"
   }
  ],
  "status": "running",
