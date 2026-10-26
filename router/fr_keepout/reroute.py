@@ -125,6 +125,9 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
         if no_fanout:
             cmd.append("--router.fanout.enabled=false")
         cmd += EXTRA_FR_ARGS
+        from router.fr_keepout import e143_settings  # E143 (default off)
+        if e143_settings.enabled():
+            cmd += e143_settings.args(work, text, tree)
         log = work / f"freerouting2-{n}.log"
         with open(log, "w") as lf:
             try:

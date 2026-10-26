@@ -18,7 +18,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import e105, shares, rules as board_rules, snaps, bundle_step, powerfirst, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
+from router.fr_keepout import e143_settings, e105, shares, rules as board_rules, snaps, bundle_step, powerfirst, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -690,6 +690,9 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
         if NO_FANOUT:
             cmd.append("--router.fanout.enabled=false")
         cmd += reroute.EXTRA_FR_ARGS
+        if e143_settings.enabled():  # E143 (default off): via cost, direction cost, plane layers closed
+            cmd += e143_settings.args(work, text, sexpr.parse_file(inp))
+            info["e143"] = dict(e143_settings.args.info)
         info["extra_fr_args"] = list(reroute.EXTRA_FR_ARGS)
         info["no_fanout"] = NO_FANOUT
         with open(work / "freerouting.log", "w") as log:

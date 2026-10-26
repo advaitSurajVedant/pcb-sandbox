@@ -1,0 +1,48 @@
+"""E143 launcher: arms of Freerouting settings (router/fr_keepout/e143_settings.py) on dev-v2 boards at each board's e13
+budget, v40's flags, PCB_STAGES=1. Baseline: Referee's runs/autopsy/fr-keepout@v40-e13-c1/dev-v2-rs2/ (not rerun).
+usage: e143_launch.py <arms comma list> [boards comma list|all|4l|2l] [parallel=2] [budget_s override]
+arms: via300, via1000, dir10, planes, combo (planes + via300 + dir10), off (v40 exactly, for the 60 s dry).
+Out: runs/e143/<arm>/<board id>/routed.kicad_pcb (+stages/, log.json). Prints JSON [[arm, board, budget, exit]].
+Boards: 4l = ExG, Balthazar, PSLab; 2l = karabas, P8000, Aleste, 120-channel, NunchukRF, pwm-2420; all = both."""
+import json, os, shutil, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root))
+from eval import budget
+B4 = ["OpenHardwareExG_Shield_OpenHardwareExG_Shield", "kitspace_BalthazarKeyboard3-keycaps", "kitspace_PSLab"]
+B2 = ["karabas-nano_karabas-nano-revB", "P8000_WDC_Emulator_P8000_WDC_Emulator", "Aleste-520EX_aleste",
+      "kitspace_120-channel-test-board", "nunchuk_rf_hw_NunchukRF_V3", "pwm-2420-lus_pwm-2420-lus"]
+FLAGS = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--fr-ripup", "--grid-legal",
+         "--dangling-clean", "--power-pour-after", "--retry-left"]
+ARMS = {"off": {}, "via300": {"PCB_E143_VIA": "300"}, "via1000": {"PCB_E143_VIA": "1000"},
+        "dir10": {"PCB_E143_DIR": "10"}, "planes": {"PCB_E143_PLANES": "1"},
+        "combo": {"PCB_E143_PLANES": "1", "PCB_E143_VIA": "300", "PCB_E143_DIR": "10"}}
+
+
+def run(job):
+    arm, name, override = job
+    bid = "pcbench__" + name
+    b = override or budget.for_board("dev-v2-rs2", bid)["route_s"]
+    w = root / "runs/e143" / arm / bid
+    w.mkdir(parents=True, exist_ok=True)
+    src = Path.home() / "pcb-data/pcbench" / name
+    for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru"):
+        if (src / ("unrouted" + ext)).exists():
+            shutil.copyfile(src / ("unrouted" + ext), w / ("input" + ext))
+    env = dict(os.environ, PCB_STAGES="1", **ARMS[arm])
+    with open(w / "log.json", "w") as lo, open(w / "err.log", "w") as er:
+        r = subprocess.run(["uv", "run", "python", "-m", "router.fr_keepout", str(w / "input.kicad_pcb"),
+                            str(w / "routed.kicad_pcb"), str(int(b)), "0"] + FLAGS, cwd=root, env=env, stdout=lo, stderr=er)
+    return arm, bid, int(b), r.returncode
+
+
+if __name__ == "__main__":
+    arms = sys.argv[1].split(",")
+    sel = sys.argv[2] if len(sys.argv) > 2 else "all"
+    boards = {"4l": B4, "2l": B2, "all": B4 + B2}.get(sel) or sel.split(",")
+    par = int(sys.argv[3]) if len(sys.argv) > 3 else 2
+    ov = float(sys.argv[4]) if len(sys.argv) > 4 else 0
+    jobs = [(a, n, ov) for n in boards for a in arms]
+    with ThreadPoolExecutor(par) as ex:
+        print(json.dumps(list(ex.map(run, jobs))))
