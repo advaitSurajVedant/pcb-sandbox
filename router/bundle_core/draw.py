@@ -63,6 +63,20 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
         ck.vias = [((v[0], v[1]), v[2]) for v in vias]
         # the direct pass gets 60% of what is left; the rest is kept for the frees_room pass
         dl_direct = (time.monotonic() + 0.6 * (d["deadline"] - time.monotonic())) if d.get("deadline") else None
+        pre121, rec121 = {}, []
+        if e119.ON and e119.ON121:  # E121: every sealed pad's in-pad via first, obstacles for all later tracks
+            pre121 = e119.preplace(ck, ix, d, [by_id[x] for x in todo], _layer_order, rec121)
+            for cid_, (P_, O_, V_, k_, ol_) in pre121.items():
+                vias.append((V_[0], V_[1], by_id[cid_]["net"]))
+                via_owner.append(cid_)
+            st["e121_placed"] = len(pre121)
+            st["e121_sealed"] = len(rec121)
+            lf = os.environ.get("PCB_E119_LOG")
+            if lf:
+                import json
+                with open(lf, "a") as fh:
+                    for r_ in rec121:
+                        fh.write(json.dumps(dict(r_, e121=True)) + "\n")
         for cid in todo:
             if dl_direct and time.monotonic() > dl_direct:
                 why["core_time_limit"] = why.get("core_time_limit", 0) + 1
@@ -71,6 +85,33 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
             a, b = c["a"], c["b"]
             ok = False
             stubs.LAST_CAP[0] = False
+            if cid in pre121:  # E121: the via is down; lay the rest from it on the other layer
+                P_, O_, V_, k_, ol_ = pre121[cid]
+                res = stubs.route2(ck, ix, c["net"], V_, O_, d["via"], start_layers=(ol_,))
+                if not res:
+                    res = stubs.route2(ck, ix, c["net"], V_, O_, d["via"], step=(ck.w + ck.c) / 2,
+                                       max_exp=60000 * EXP_MULT, start_layers=(ol_,))
+                if res:
+                    wd = d.get("netcls", {}).get(c["net"], (d["width"],))[0]
+                    for ly, pl in res[0]:
+                        ck.keep_lane(pl, ly, c["net"])
+                        lanes.append({"net": c["net"], "layer": ly, "poly": pl, "conn": cid, "width": wd, "src": "via"})
+                    for v in res[1]:
+                        ck.vias.append((v, c["net"]))
+                        vias.append((v[0], v[1], c["net"]))
+                        via_owner.append(cid)
+                    st["via_conns"] = st.get("via_conns", 0) + 1
+                    st["e121_laid"] = st.get("e121_laid", 0) + 1
+                    continue
+                # no path from the pre-placed via: release it (the normal routes below may still lay the net)
+                ck.vias = [x for x in ck.vias if x[0] != V_]
+                for i_ in range(len(vias) - 1, -1, -1):
+                    if via_owner[i_] == cid and (vias[i_][0], vias[i_][1]) == tuple(V_):
+                        del vias[i_]
+                        del via_owner[i_]
+                        break
+                st["e121_dropped"] = st.get("e121_dropped", 0) + 1
+                _trace(c, "e121_no_path_from_via")
             for layer in _layer_order(c["net"]):
                 if not (L._pad_on_layer(ck, a, layer) and L._pad_on_layer(ck, b, layer)):
                     continue
