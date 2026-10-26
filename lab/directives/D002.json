@@ -43,7 +43,8 @@
   "E116",
   "E118",
   "E119",
-  "E121"
+  "E121",
+  "E128"
  ],
  "result": "",
  "owner_note": "",
@@ -425,6 +426,12 @@
    "by": "lead",
    "cycle": "20261025-202318-c1",
    "what": "read: Our bus router skips 59 connections on the 120-channel board. A via inside the pad (E119) lets each of the 41 shut-in ones leave alone, but with all bus nets laid together only 24 of 59 were laid and 2 vias touched other wires: tracks laid first took the spots the vias needed. E121 (the main…"
+  },
+  {
+   "when": "2026-10-26T01:25:15",
+   "by": "lead",
+   "cycle": "20261026-012247-c1",
+   "what": "experiment E128: Which stage drops the free-path opens on 120-channel after the bus vias"
   }
  ]
 }

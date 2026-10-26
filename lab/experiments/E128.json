@@ -1,0 +1,47 @@
+{
+ "id": "E128",
+ "title": "Which stage drops the free-path opens on 120-channel after the bus vias",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of the 29 free-path opens are lost at one stage: either Freerouting never routes them (its clock or pass count ends while unrouted still falls), or a later repair stage removes copper Freerouting laid, or the bus stage hands them off with no room.",
+ "change": "None (measure only). Read the scored screen run of bus-vias-v1 on the 120-channel board.",
+ "check": "For each free-cause open on that board (Referee screen run, or the builder test if the screen is not done): (a) open after the bus stage and Freerouting ended with it unrouted, with FR's stop reason (clock, passes) and whether unrouted was still falling; (b) routed by Freerouting, removed by a later stage (name it, per-stage opens and track mm from run.log); (c) handed off by the bus stage. Pre-ruled: the class with at least half names the follow-up part: (a) by clock = time plan, (a) by passes = order/input to FR, (b) = that repair stage, (c) = bus hand-off. No class at half = stop with the table.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T01:25:15",
+ "by": "lead",
+ "cycle": "20261026-012247-c1",
+ "similar": [
+  {
+   "id": "E093",
+   "score": 0.4
+  },
+  {
+   "id": "E089",
+   "score": 0.3
+  },
+  {
+   "id": "E090",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "free on kitspace_120-channel-test-board: after bus-vias-v1 placed the pad vias, the builder's test left 36 open (free 29, via 4, wires 3; Router v40 69: free 18, via 48, wires 3). The via cause fell 44, the free cause rose 11.",
+ "history": [
+  {
+   "when": "2026-10-26T01:25:15",
+   "by": "lead",
+   "cycle": "20261026-012247-c1",
+   "what": "created"
+  }
+ ]
+}
