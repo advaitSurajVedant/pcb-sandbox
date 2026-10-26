@@ -1,0 +1,63 @@
+{
+ "id": "E139",
+ "title": "Freerouting as the re-lay engine: lift a blocked connection's blocking bundle, Freerouting lays only those nets, all other wires fixed",
+ "directive": "D003",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Our own re-lay engines can't put back Router v40's copper (E134, E137: 16% of windows), but Freerouting laid that copper, so lifting a patch's nets and letting Freerouting route only them, with every other wire fixed, puts most patches back. Then lifting a blocking bundle together (D003) can be compared with lifting single nets, and a ranker can learn which lift set to try, labelled by the partial score (D009), like the learned rip-up order of chip routers (D006).",
+ "change": "Step 1 (stored v40 runs; runs/builder/e137/*.base.kicad_pcb and E137's 45 windows): a lift-and-relay tool: remove the wires of a chosen net set, export the board for Freerouting with every other wire and via fixed (protected), run Freerouting with its frozen settings and a short clock on only those nets, import, DRC. Sanity: lift the 45 windows' nets and put them back. Step 2 (if sanity GO): for the 62 wire-blocked opens, lift sets: the open with its direct blockers (the autopsy's 'crossed by' list), the blockers' whole bundle (all wires running beside a blocker within 1 mm for most of its length, D003), and 3 random sets of the same size as the plain baseline; per set opens closed, partial score after (tools/autopsy.py partial), new DRC, seconds. Steps 3-4 (if GO): a ranker over candidat…",
+ "check": "Step 1: 80%+ of the 45 windows put back whole with 0 new DRC = go on; under 50% = stop (Freerouting can't re-lay a patch with the rest fixed); in between = one fix then decide. Step 2: the best lift rule closes 15+ of the 62 with 0 new DRC and the partial score up = GO (a plain rule that wins becomes a finisher stage); bundle beats single by 5+ opens = D003 holds. Trained: on held-out boards the ranker's first pick closes 20% more wire-blocked opens than the best plain rule at the same number of Freerouting calls.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E132, E134 and E137 used our own re-lay engines (the finisher, the fine engine, the exact-geometry engine), which put back at most 16% of v40's own windows; this one uses Freerouting, which laid that copper, with all other wires fixed, and lifts whole bundles of blockers, not single nets. Router v40's reroute stage reruns Freerouting on the whole board with keep-outs; it never lifts a net set.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T06:12:44",
+ "by": "lead",
+ "cycle": "20261026-060839-c1",
+ "similar": [
+  {
+   "id": "E134",
+   "score": 0.51
+  },
+  {
+   "id": "E132",
+   "score": 0.5
+  },
+  {
+   "id": "E137",
+   "score": 0.48
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000_WDC_Emulator, karabas-nano, kitspace_PSLab: 62 open connections blocked by other nets' wires in Router v40 (17, 21, 24); our own re-lay engines put back 7 of 45 lifted windows whole",
+ "history": [
+  {
+   "when": "2026-10-26T06:12:44",
+   "by": "lead",
+   "cycle": "20261026-060839-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T06:13:17",
+   "by": "lead",
+   "cycle": "20261026-060839-c1",
+   "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-26T06:13:17",
+   "by": "lead",
+   "cycle": "20261026-060839-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D006",
+  "D009"
+ ]
+}

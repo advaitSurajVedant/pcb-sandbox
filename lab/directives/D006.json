@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "For the network training, spend more thought on the data and the training method first, and look at how similar programs do it, before training.",
- "plan": "The network that would learn the best re-lay order has nothing to learn from yet: our re-lay tool could not put back even the router's own copper, so no order could be scored. New experiment E137 fixes the tool first (each connection's own width and spacing, checked on the router's own copper), then compares plain orders; the network trains only if some order beats the plain ones, the way some detailed routers learn which net to lay next, on patches from our runs, judged on boards it never saw, with a model card.",
+ "reading": "Before training the network, think harder about its data and its training method, and learn from similar programs.",
+ "plan": "Our own re-lay tools could not put back the router's own copper (at best 16% of patches), so there was nothing to learn from. E139 uses Freerouting itself as the re-lay tool: lift a blocked connection's blocking wires (one net, or the whole bundle beside it), Freerouting lays only those with everything else fixed. If that works, each choice is scored by the partial score after it and a ranker learns which wires to lift, like the learned rip-up order in chip routers. First step this cycle: the put-back check on 3 boards.",
  "question": "",
  "experiments": [
   "E076",
@@ -20,7 +20,8 @@
   "E108",
   "E132",
   "E134",
-  "E137"
+  "E137",
+  "E139"
  ],
  "result": "",
  "owner_note": "",
@@ -150,6 +151,12 @@
    "by": "lead",
    "cycle": "20261026-040114-c1",
    "what": "read: The network that would learn the best re-lay order has nothing to learn from yet: our re-lay tool could not put back even the router's own copper, so no order could be scored. New experiment E137 fixes the tool first (each connection's own width and spacing, checked on the router's own copper…"
+  },
+  {
+   "when": "2026-10-26T06:13:17",
+   "by": "lead",
+   "cycle": "20261026-060839-c1",
+   "what": "read: Our own re-lay tools could not put back the router's own copper (at best 16% of patches), so there was nothing to learn from. E139 uses Freerouting itself as the re-lay tool: lift a blocked connection's blocking wires (one net, or the whole bundle beside it), Freerouting lays only those with…"
   }
  ]
 }

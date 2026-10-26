@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "The network needs a score for partial progress, so a half-finished board scores partly well.",
- "plan": "Each re-lay order will be scored by the partial score after it (the share of connections legally laid), so a half-repaired patch scores partly well. That needs a re-lay tool that works: our tool put back 0 of 22 lifted patches because it used the board's widest track and largest spacing for every connection. New experiment E137 fixes that first, then labels every order by the partial score; the network learns from those labels only if some order beats the plain ones.",
+ "plan": "Our own re-lay tools could not put back the router's own copper (at best 16% of patches), so there was nothing to learn from. E139 uses Freerouting itself as the re-lay tool: lift a blocked connection's blocking wires (one net, or the whole bundle beside it), Freerouting lays only those with everything else fixed. If that works, each choice is scored by the partial score after it and a ranker learns which wires to lift, like the learned rip-up order in chip routers. First step this cycle: the put-back check on 3 boards.",
  "question": "",
  "experiments": [
   "E076",
@@ -20,7 +20,8 @@
   "E108",
   "E132",
   "E134",
-  "E137"
+  "E137",
+  "E139"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -138,6 +139,12 @@
    "by": "lead",
    "cycle": "20261026-040114-c1",
    "what": "read: Each re-lay order will be scored by the partial score after it (the share of connections legally laid), so a half-repaired patch scores partly well. That needs a re-lay tool that works: our tool put back 0 of 22 lifted patches because it used the board's widest track and largest spacing for e…"
+  },
+  {
+   "when": "2026-10-26T06:13:17",
+   "by": "lead",
+   "cycle": "20261026-060839-c1",
+   "what": "read: Our own re-lay tools could not put back the router's own copper (at best 16% of patches), so there was nothing to learn from. E139 uses Freerouting itself as the re-lay tool: lift a blocked connection's blocking wires (one net, or the whole bundle beside it), Freerouting lays only those with…"
   }
  ]
 }

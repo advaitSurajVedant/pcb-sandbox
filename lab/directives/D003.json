@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When we move routes to make room for a new one, move whole bundles together where we can; this applies to later adjustments, not only to the first routing.",
- "plan": "Moving bundles together during repairs needs a tool that can lift a crowded patch and lay it again. Our tool could not put back a single lifted patch on three boards (0 of 22), because it gave every connection the widest track and the largest spacing used anywhere on the board. New experiment E137: give each connection its own width and spacing, first check the tool accepts the router's own legal copper, then check it puts lifted patches back; only then compare moving the bundles together against moving one connection at a time on the 62 connections blocked by other wires. First step this cycle or next, after the main bet's step.",
+ "reading": "When wires move to make room for a new one, move whole bundles together rather than one wire at a time.",
+ "plan": "Our own re-lay tools could not put back the router's own copper (at best 16% of patches), so there was nothing to learn from. E139 uses Freerouting itself as the re-lay tool: lift a blocked connection's blocking wires (one net, or the whole bundle beside it), Freerouting lays only those with everything else fixed. If that works, each choice is scored by the partial score after it and a ranker learns which wires to lift, like the learned rip-up order in chip routers. First step this cycle: the put-back check on 3 boards.",
  "question": "",
  "experiments": [
   "E059",
@@ -46,7 +46,8 @@
   "E108",
   "E132",
   "E134",
-  "E137"
+  "E137",
+  "E139"
  ],
  "result": "",
  "owner_note": "",
@@ -404,6 +405,18 @@
    "by": "lead",
    "cycle": "20261026-040114-c1",
    "what": "read: Moving bundles together during repairs needs a tool that can lift a crowded patch and lay it again. Our tool could not put back a single lifted patch on three boards (0 of 22), because it gave every connection the widest track and the largest spacing used anywhere on the board. New experiment…"
+  },
+  {
+   "when": "2026-10-26T06:12:44",
+   "by": "lead",
+   "cycle": "20261026-060839-c1",
+   "what": "experiment E139: Freerouting as the re-lay engine: lift a blocked connection's blocking bundle, Freerouting lays only those nets, all other wires fixed"
+  },
+  {
+   "when": "2026-10-26T06:13:17",
+   "by": "lead",
+   "cycle": "20261026-060839-c1",
+   "what": "read: Our own re-lay tools could not put back the router's own copper (at best 16% of patches), so there was nothing to learn from. E139 uses Freerouting itself as the re-lay tool: lift a blocked connection's blocking wires (one net, or the whole bundle beside it), Freerouting lays only those with…"
   }
  ]
 }

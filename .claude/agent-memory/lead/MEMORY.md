@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: main-bet run wins one board, breaks the other (E136 PSLab 62→20, karabas 40→139) → stop, 2-step diagnose of the hand-off w/ pre-ruled arms (E138); re-lay engine → Freerouting (E139)](plan_split_result_one_board_wins_one_breaks_diagnose_handoff.md) — 10-26
 - [PLAN: builder hit turn cap mid-gate (E137 1 of 3 boards) → resume same task, scope = gate only, next part own blocked task, pre-rule the gap band](plan_turn_cap_resume_cut_scope_rule_gap_band.md) — 10-26
 - [PLAN: s1 GO but the new stage gets a fixed 1/4 of the board clock once hooked (E136 karabas needs 459 s of 225) → lift the cut + small legality fix in the launch task](plan_new_stage_clock_share_lift_before_launch.md) — 10-26
 - [PLAN: own engine can't put back the router's own legal copper (E134 0/22, worst net class for all) → stop, follow-up STEP 1 = oracle on v40 copper ≥95% (E137)](plan_engine_rules_worst_class_oracle_on_own_copper.md) — 10-26

@@ -37,11 +37,11 @@
    "note": "s2 relaunched job e136-s2-20261026-051046 (started 05:10); plan stats line OK on PSLab (28 left of 339), run continues ~1h"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting after the plan is the part that fails on karabas-nano, not the plan: on PSLab the via-free plan then Router v40 left 20 open connections (v40 62; via cause 37 to 3, wires 24 to 17, partial score 0.93 to 0.95, 0 shorts); on karabas-nano the plan laid 468 of 613 (145 left) but Freerouting, with a 584 s clock and 315 violations against the plan's copper, ended at 204 unrouted and the boa…",
  "created": "2026-10-26T03:48:20",
  "by": "lead",
  "cycle": "20261026-034459-c1",
@@ -79,9 +79,16 @@
    "by": "lead",
    "cycle": "20261026-050405-c1",
    "what": "budget +1: the s2 launch needs its own short builder step (gpu-run runs only committed code), so read = s4 and register = s5"
+  },
+  {
+   "when": "2026-10-26T06:12:44",
+   "by": "lead",
+   "cycle": "20261026-060839-c1",
+   "what": "stopped: Freerouting after the plan is the part that fails on karabas-nano, not the plan: on PSLab the via-free plan then Router v40 left 20 open connections (v40 62; via cause 37 to 3, wires 24 to 17, partial score 0.93 to 0.95, 0 shorts); on karabas-nano the plan laid 468 of 613 (145 left) but Fr…"
   }
  ],
  "directives": [
   "D002"
- ]
+ ],
+ "ended": "2026-10-26T06:12:44"
 }
