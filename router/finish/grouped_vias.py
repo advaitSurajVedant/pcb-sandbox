@@ -146,6 +146,8 @@ class Field:
 # ---------------------------------------------------------------- candidate sites
 def candidates(F, k, p, q, band, limit, near=None):
     """Via sites (cell centres, mm) near the line p-q, best first: [(score, x, y)]. near=(point, radius) restricts to a disc."""
+    if CHOOSER is not None and CUR is not None:     # E126 --via-spots learned
+        return CHOOSER(F, k, p, q, band, limit, near, CUR)
     g = F.g
     x0, x1 = min(p[0], q[0]) - band, max(p[0], q[0]) + band
     y0, y1 = min(p[1], q[1]) - band, max(p[1], q[1]) + band
@@ -182,6 +184,8 @@ def candidates(F, k, p, q, band, limit, near=None):
     return out
 
 
+CHOOSER = None      # E126: learned via-spot chooser (router.learn.viaspot.chooser.chooser); None = plain rule
+CUR = None          # the connection being solved (set in _solve)
 LEARNED = None      # E084: {"grid", "nets"} cache from scripts/e084_cache.py when --site-score learned
 LEARNED_W = 3.0     # mm of detour one unit of normalised via probability is worth
 
@@ -268,9 +272,14 @@ def effective_clearance(routed, inp, base):
     return c
 
 
-def run(routed, inp, out, arm, autopsy_json=None, budget=500.0, site_score="plain", log=print):
+def run(routed, inp, out, arm, autopsy_json=None, budget=500.0, site_score="plain", log=print, via_spots="plain"):
     t0 = time.time()
-    global LEARNED
+    global LEARNED, CHOOSER
+    if via_spots == "learned":
+        from router.learn.viaspot.chooser import chooser
+        CHOOSER = chooser
+    else:
+        CHOOSER = None
     LEARNED = None
     if site_score == "learned":
         import os
@@ -421,6 +430,8 @@ def _alone(F, cs, sp, b, added_tracks, added_vias, deadline, log):
 
 def _solve(F, c, sp, reserved, deadline, chosen=None):
     """Find the best working site(s) for c given `reserved` (sites of others: spacing only). Sets c.pieces / c.vias."""
+    global CUR
+    CUR = c
     band = _band(c)
     for plan in plan_options(c, F.nl):
         if len(plan) == 2:
@@ -543,10 +554,11 @@ def main(argv=None):
     ap.add_argument("--arm", choices=["grouped", "alone"], default="grouped")
     ap.add_argument("--autopsy-json")
     ap.add_argument("--site-score", choices=["plain", "learned"], default="plain")
+    ap.add_argument("--via-spots", choices=["plain", "learned"], default="plain")
     ap.add_argument("--budget", type=float, default=500.0)
     ap.add_argument("--summary")
     a = ap.parse_args(argv)
-    s = run(a.routed, a.input, a.out, a.arm, a.autopsy_json, a.budget, a.site_score)
+    s = run(a.routed, a.input, a.out, a.arm, a.autopsy_json, a.budget, a.site_score, via_spots=a.via_spots)
     if a.summary:
         Path(a.summary).write_text(json.dumps(s))
     print(json.dumps(s))
