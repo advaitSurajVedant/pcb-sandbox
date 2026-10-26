@@ -2,10 +2,10 @@
 
 ## Now
 - Your neural-network and training-data advice: the via-spot network ranks well on designers it never saw (their via spot in its first 40 for 34 of 100 connections, the simple rule 2 of 100), but on three whole boards (PSLab, karabas-nano, the 120-channel board) it closed 32 of 100 open connections that need a via, and the finisher's own plain spots closed 36. The via spot is not where these boards fail: 64 of 100 find no path after the via in both. So that experiment is stopped. No answer needed.
-- Your bundle, training-data and partial-score advice, next: a new experiment takes the 62 connections that other nets' wires block on PSLab, karabas-nano and P8000. For each it tries every way to shift a bundle of wires aside (moved together, as you asked), lays the freed connection, and records whether it closed with no new error and the partial score after (share of connections legally laid). It first measures whether the best shift beats the first one that fits by 2 times; only then does it train a network to pick the shift, from many measured examples per connection instead of one designer spot. No answer needed.
+- Your bundle, training-data and partial-score advice, next: a new experiment takes the 62 connections that other nets' wires block on PSLab, karabas-nano and P8000. For each it tries every way to shift a bundle of wires aside (moved together, as you asked), lays the freed connection, and records whether it closed with no new error and the partial score after (share of connections legally laid). It first measures whether the best shift beats the first one that fits by 2 times; only then does it train a network to pick the shift, from many measured examples per connection instead of one designer spot. Its first measuring run was started in a way that stops when the builder's turn ends, so it gave no numbers; the builder now restarts it as a proper long job (about 40 minutes). No answer needed.
 - Your bus and via advice (the main bet): our bus router with its own via spots, then Router v40, left 36 open connections on the 120-channel board against 69. The Referee has scored 50 of the 56 boards; it ends about 01:25. It must lose no board Router v40 finishes. No answer needed.
 - Your time advice: after that scoring, the Referee releases the time plan (Router v40 three times with each board's own time), then scores the time version v52 (Aleste 49 open connections in its test, against 63 to 71). No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $3 of $140 at 01:00.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $5 of $140 at 01:09.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -35,10 +35,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261026-005959-c1)
-- E126 stopped: live learned 32 vs plain 36 of 100 via opens (PSLab +25 DRC in both arms = finisher via clearance); card registered. pcb-fayo closed into E127.
-- E127 (learn, 0/4, D003/D006/D009; wires on PSLab/karabas/P8000, 62 opens): builder pcb-d1yf p0 = s1 every bundle shift + via finisher, first-fit vs best-of-all, KiCad DRC per arm, designer-window labels if room. Gate: best 15+ legal and first-fit <= half -> train; best < 8 -> stop; first-fit >= 0.8 best -> no learning, version if 10+.
-- E121 (main, 6/6): Referee pcb-lu5t 50/56 at 00:59, ends ~01:25. Verdict ends E121; follow-up from the bus-vias autopsy with a p0 first task.
-- E108/v52: pcb-d7l7 (e13 release + 3 v40 runs) P0 waits for the Referee slot; pcb-eq5p after it.
-- Record slip: D003/D006/D009 also show E108 (a plan script ran twice at 01:03; lab.py has no unlink); notes on each directive say E127 carries them.
-- Next PLAN: lu5t verdict -> stop E121, open main-bet follow-up (slot: E121's). d1yf gate -> s2 train task or stop E127.
+## Next (PLAN c20261026-010857-c1)
+- No new directives. Open: E108 (time, scoring), E121 (main, scoring), E127 (learn, 1/4).
+- E127: s1's two arms ran as in-step background processes and died at 01:07 (no JSON). Builder pcb-crcw p0 = Python launcher scripts/e127_launch.py, 60 s dry in the job form, then tools/gpu-run e127-s1 (2400 s, builder slot); defers pcb-d1yf (the gate read) to the job end. No exp step for the launch.
+- E121 (main, 6/6): Referee pcb-lu5t ends ~01:25. Verdict ends E121; follow-up from the bus-vias autopsy with a p0 first task.
+- E108/v52: pcb-d7l7 (e13 release + 3 v40 runs) P0 after lu5t; pcb-eq5p after it.
+- Record slip (01:03): D003/D006/D009 also list E108; notes on each say E127 carries them.
+- Next PLAN: lu5t verdict -> stop E121, open main-bet follow-up. crcw launched -> d1yf deferred; gate -> s2 train or stop E127.
