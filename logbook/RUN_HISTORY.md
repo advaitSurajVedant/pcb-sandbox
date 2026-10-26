@@ -590,3 +590,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-24 12:55 | referee | ok | 3 | 6/411 (72.5k) | 0 | 0 | ded4762d | Nothing is ready to score yet. The placement re-measure (pcb-d90n step 2) has to wait for… |
 | | logbook | | | | | | fc233760 | run history and failures updated |
 
+near-cap builder 61
