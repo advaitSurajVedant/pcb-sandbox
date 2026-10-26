@@ -39,3 +39,8 @@ def test_paren_names():
 
 def test_none():
     assert L.apply(DSN, {})[0] == DSN
+
+
+def test_empty_plan_unchanged():
+    out, st = L.apply(DSN, {})
+    assert out == DSN and st["nets"] == 0
