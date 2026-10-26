@@ -25,11 +25,11 @@
    "note": "s1 result: spec exits 0/41; relaxed (6mm, 8 segs, rule clearance) 31/41 laid alone but 0 clean (solder_mask_bridge); designer uses via-in-pad"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The exit's clearance to other pads is the part that fails on 120-channel: at the mask-safe clearance to other pads (0.264 mm, E096) no exit of 3 mm / 3 segments exists for any of the 41 sealed pads (0/41), and no narrower width exists (the net class width 0.1778 is the board minimum). At the plain rule clearance (0.1778) with 6 mm / 8 segments, 31 of 41 are laid alone, but each one crosses anothe…",
  "created": "2026-10-25T18:44:22",
  "by": "lead",
  "cycle": "20261025-184028-c1",
@@ -61,9 +61,16 @@
    "by": "lead",
    "cycle": "20261025-184028-c1",
    "what": "also carries out D008"
+  },
+  {
+   "when": "2026-10-25T19:54:44",
+   "by": "lead",
+   "cycle": "20261025-195220-c1",
+   "what": "stopped: The exit's clearance to other pads is the part that fails on 120-channel: at the mask-safe clearance to other pads (0.264 mm, E096) no exit of 3 mm / 3 segments exists for any of the 41 sealed pads (0/41), and no narrower width exists (the net class width 0.1778 is the board minimum). At t…"
   }
  ],
  "directives": [
   "D008"
- ]
+ ],
+ "ended": "2026-10-25T19:54:44"
 }

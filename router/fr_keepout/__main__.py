@@ -753,6 +753,10 @@ if __name__ == "__main__":
     if "--learned-vias" in a:
         a.remove("--learned-vias")
         LEARNED_VIAS = True
+    if "--e108-time" in a:  # E108 (v52): both time switches, as the e108 launcher set them in the environment
+        a.remove("--e108-time")
+        os.environ["PCB_E105_FR_TIME"] = "1"
+        os.environ["PCB_E108_NO_REROUTE"] = "1"
     if "--progress-window" in a:
         a.remove("--progress-window")
         PROGRESS_WINDOW = True

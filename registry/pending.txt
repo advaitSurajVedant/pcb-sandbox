@@ -33,3 +33,4 @@ fr-keepout@v47
 fr-keepout@v48
 fr-keepout@v49
 fr-keepout@v51
+fr-keepout@v52

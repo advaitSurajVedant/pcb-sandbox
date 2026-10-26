@@ -23,10 +23,18 @@
    "cycle": "20261025-162921-c1",
    "by": "builder",
    "note": "dry clock_cb2 600s both switches: FR job 380 s (v40 clock, floor applied), reroute ran, opens 1 (= E105 dry), 0 shorts, 0 clr; launcher dry OK via uv run"
+  },
+  {
+   "when": "2026-10-25T19:56:43",
+   "cycle": "20261025-195220-c1",
+   "by": "builder",
+   "note": "read: Aleste 49 (4940 s), karabas 20, 0 shorts, 0 clr: meets rule; register v52"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v52"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -67,6 +75,12 @@
    "by": "lead",
    "cycle": "20261025-175005-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-25T19:57:13",
+   "by": "builder",
+   "cycle": "20261025-195220-c1",
+   "what": "version fr-keepout-v52 registered"
   }
  ],
  "directives": [
