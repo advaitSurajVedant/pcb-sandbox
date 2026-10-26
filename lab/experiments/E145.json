@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E064, E132 and E137 learned bus or re-lay order from our own runs on about 20 boards and E141 learned blockers from 18 autopsies: all too few boards. This learns from the designers' own copper on 710 boards (13588 bundle connections already measured by E144), the label is a measured per-net choice, not clean or not, and its output is a per-net layer plan that E142's switch already hands to Freerouting.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T09:11:52",
+   "cycle": "20261026-090814-c1",
+   "by": "builder",
+   "note": "build per-signal table, score plain rules"
+  },
+  {
+   "when": "2026-10-26T09:14:21",
+   "cycle": "20261026-090814-c1",
+   "by": "builder",
+   "note": "s1 done: 27549 rows (533 train/126 eval boards, 0 failed); base rate one-layer 0.626 eval; bal acc eval: order test 0.529, all pads one side 0.618, one side+bundle 0.541; layer pick (side most pads) 0.933 on one-layer nets. Table runs/builder/e145/table.jsonl, s1.json"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
