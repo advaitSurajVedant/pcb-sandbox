@@ -1,7 +1,7 @@
 """E143 launcher: arms of Freerouting settings (router/fr_keepout/e143_settings.py) on dev-v2 boards at each board's e13
 budget, v40's flags, PCB_STAGES=1. Baseline: Referee's runs/autopsy/fr-keepout@v40-e13-c1/dev-v2-rs2/ (not rerun).
 usage: e143_launch.py <arms comma list> [boards comma list|all|4l|2l] [parallel=2] [budget_s override]
-arms: via300, via1000, dir10, planes, combo (planes + via300 + dir10), off (v40 exactly, for the 60 s dry).
+arms: e145 (learned plan, out runs/builder/e145/use/, boards karabas+ExG only), via300, via1000, dir10, planes, combo (planes + via300 + dir10), off (v40 exactly, for the 60 s dry).
 Out: runs/e143/<arm>/<board id>/routed.kicad_pcb (+stages/, log.json). Prints JSON [[arm, board, budget, exit]].
 Boards: 4l = ExG, Balthazar, PSLab; 2l = karabas, P8000, Aleste, 120-channel, NunchukRF, pwm-2420; all = both."""
 import json, os, shutil, subprocess, sys
@@ -30,7 +30,17 @@ def run(job):
     for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru"):
         if (src / ("unrouted" + ext)).exists():
             shutil.copyfile(src / ("unrouted" + ext), w / ("input" + ext))
-    env = dict(os.environ, PCB_STAGES="1", **ARMS[arm])
+    env = dict(os.environ, PCB_STAGES="1", **ARMS.get(arm, {}))
+    if arm == "e145":  # E145 use test: learned one-layer nets held to the plain pick via PCB_LAYER_PLAN_FILE
+        w = root / "runs/builder/e145/use" / bid
+        w.mkdir(parents=True, exist_ok=True)
+        for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru"):
+            if (src / ("unrouted" + ext)).exists():
+                shutil.copyfile(src / ("unrouted" + ext), w / ("input" + ext))
+        pred = root / "runs/builder/e145" / ("pred_" + name + ".json")
+        subprocess.run(["uv", "run", "python", "scripts/e145_plan.py", str(w / "input.kicad_pcb"), str(pred),
+                        str(w / "plan.json")], cwd=root, check=True, stdout=subprocess.DEVNULL)
+        env.update(PCB_LAYER_PLAN="1", PCB_LAYER_PLAN_FILE=str(w / "plan.json"))
     with open(w / "log.json", "w") as lo, open(w / "err.log", "w") as er:
         r = subprocess.run(["uv", "run", "python", "-m", "router.fr_keepout", str(w / "input.kicad_pcb"),
                             str(w / "routed.kicad_pcb"), str(int(b)), "0"] + FLAGS, cwd=root, env=env, stdout=lo, stderr=er)
