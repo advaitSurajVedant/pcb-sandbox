@@ -1,0 +1,49 @@
+{
+ "id": "E144",
+ "title": "Which signals the designers bundle: check the order test against the designers' boards",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The order test (in-order connections between two parts run side by side on one layer) is how designers decide bundles; if it agrees with what they routed, it can steer the router as a plain rule, and a learned model is needed only where it misses.",
+ "change": "On the designers' routed boards (the ~800 of the learning corpus, split by author; never the hidden test's): for every connection, the layer and vias the designer gave it and whether it runs beside its bundle neighbours on one layer (within a few track pitches for most of its length); against that, the order test's bundles and in-order sets.",
+ "check": "The order test's precision and recall against the designers' side-by-side bundles, overall and by board size; the share of designer vias on nets the order test puts on one layer; where it misses (multi-row parts, buses split across sides, power), so the next experiment knows whether a rule fix or a learned model comes next.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "to Claude, Oct 26 (pcb 8.4): the owner's plan",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T08:27:15",
+ "by": "owner",
+ "cycle": "",
+ "similar": [
+  {
+   "id": "E064",
+   "score": 0.42
+  },
+  {
+   "id": "E142",
+   "score": 0.41
+  },
+  {
+   "id": "E132",
+   "score": 0.36
+  }
+ ],
+ "tasks": [
+  "pcb-qw1p"
+ ],
+ "target": "which connections designers run side by side on one layer and where they put vias, against the order test",
+ "history": [
+  {
+   "when": "2026-10-26T08:27:15",
+   "by": "owner",
+   "cycle": "",
+   "what": "created"
+  }
+ ]
+}

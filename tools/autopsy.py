@@ -956,9 +956,8 @@ def _seg_cross(a, b):
     return ((d1 > 1e-9 > d2) or (d1 < -1e-9 < d2)) and ((d3 > 1e-9 > d4) or (d3 < -1e-9 < d4))
 
 
-def crossings(segs, budget_s=20.0):
-    """The straight connections that cross another net's, and how many crossings stay on one layer after the best
-    split of the connections into two layers we find (a local search): the layer changes a router cannot avoid."""
+def _cross_adj(segs, budget_s=20.0):
+    """Which straight connections cross another net's: (adjacency sets, crossing pairs, cut short by the budget)."""
     t_end = time.time() + budget_s
     n = len(segs)
     cell = 5.0
@@ -971,7 +970,7 @@ def crossings(segs, budget_s=20.0):
     X = 0
     for ids in grid.values():
         if time.time() > t_end:
-            return {"connections": n, "partial": True}
+            return adj, X, True
         for a in range(len(ids)):
             for b2 in range(a + 1, len(ids)):
                 i, j = ids[a], ids[b2]
@@ -981,6 +980,16 @@ def crossings(segs, budget_s=20.0):
                     adj[i].add(j)
                     adj[j].add(i)
                     X += 1
+    return adj, X, False
+
+
+def crossings(segs, budget_s=20.0, cross=None):
+    """The straight connections that cross another net's, and how many crossings stay on one layer after the best
+    split of the connections into two layers we find (a local search): the layer changes a router cannot avoid."""
+    n = len(segs)
+    adj, X, partial = cross if cross is not None else _cross_adj(segs, budget_s)
+    if partial:
+        return {"connections": n, "partial": True}
     col = [-1] * n
     for s in range(n):
         if col[s] >= 0:
@@ -1006,6 +1015,202 @@ def crossings(segs, budget_s=20.0):
     return {"connections": n, "crossing_pairs": X, "with_crossing": sum(1 for a in adj if a), "left_after_split": left}
 
 
+# ------------------------------------------------------------------ the via plan (pcb 8.4)
+# Where a via is needed, and where one isn't. A designer sees it before routing: wires that leave one part in the same
+# order as they arrive at the other run side by side on one layer and need no via; only the ones out of order change
+# layer. The order test: for every pair of parts joined by 3 or more connections (a bundle), sort its ends across the
+# bundle on both parts; the longest run in the same order (the longest increasing subsequence) can go on one layer.
+# A net whose every connection passes the order test (or crosses nothing at all), with its pads on a shared layer, can
+# be routed with no via: each via on it is a needless one. With them: the designer's vias on the same nets, and the
+# layers the designer kept as planes (filled with a zone) against the signal wire we lay on them.
+def _pad_owners(path):
+    """Every pad's centre -> its part's reference, bucketed by 0.1 mm (the same placement maths as parse_board)."""
+    tree = sexpr(read(path))
+    own = {}
+    for node in (tree[1:] if tree else []):
+        if not isinstance(node, list) or not node or node[0] not in ("footprint", "module"):
+            continue
+        at = child(node, "at") or ["at", 0, 0]
+        fx, fy = f(at[1]), f(at[2])
+        fa = f(at[3]) if len(at) > 3 else 0.0
+        ref = ""
+        for p in children(node, "property"):
+            if len(p) >= 3 and p[1] == "Reference":
+                ref = str(p[2])
+        for tx in children(node, "fp_text"):
+            if len(tx) >= 3 and tx[1] == "reference":
+                ref = str(tx[2])
+        ref = ref or f"@{fx:.1f},{fy:.1f}"
+        for pad in children(node, "pad"):
+            pat = child(pad, "at") or ["at", 0, 0]
+            dx, dy = rot(f(pat[1]), f(pat[2]), fa)
+            x, y = fx + dx, fy + dy
+            own.setdefault((round(x, 1), round(y, 1)), []).append((x, y, ref))
+    return own
+
+
+def _near(index, x, y, tol=0.06):
+    best, bd = None, tol
+    kx, ky = round(x, 1), round(y, 1)
+    for ox in (-0.1, 0.0, 0.1):
+        for oy in (-0.1, 0.0, 0.1):
+            for item in index.get((round(kx + ox, 1), round(ky + oy, 1)), ()):
+                d = abs(item[0] - x) + abs(item[1] - y)
+                if d <= bd:
+                    best, bd = item, d
+    return best
+
+
+def _lis(seq):
+    """Indices of a longest strictly increasing subsequence of seq."""
+    import bisect
+    tails, tails_i, prev = [], [], [-1] * len(seq)
+    for i, v in enumerate(seq):
+        k = bisect.bisect_left(tails, v)
+        if k == len(tails):
+            tails.append(v)
+            tails_i.append(i)
+        else:
+            tails[k] = v
+            tails_i[k] = i
+        prev[i] = tails_i[k - 1] if k else -1
+    out, i = [], tails_i[-1] if tails_i else -1
+    while i >= 0:
+        out.append(i)
+        i = prev[i]
+    return set(out)
+
+
+def _poly_area(pts):
+    a = 0.0
+    for i in range(0, len(pts) - 2, 2):
+        a += pts[i] * pts[i + 3] - pts[i + 2] * pts[i + 1]
+    if len(pts) >= 4:
+        a += pts[-2] * pts[1] - pts[0] * pts[-1]
+    return abs(a) / 2
+
+
+def _planes(d):
+    """The inner copper layers the designer's board fills with a zone over a third of its area (its planes): layer
+    name -> zone nets. An outer layer's pour isn't a plane: signals share it."""
+    if not d:
+        return {}
+    x0, y0, x1, y1 = d["bbox"]
+    area = max(1e-6, (x1 - x0) * (y1 - y0))
+    per = {}
+    for z in d["zones"]:
+        name = d["layers"][z[0]] if 0 <= z[0] < len(d["layers"]) else ""
+        a = per.setdefault(name, [0.0, set()])
+        a[0] += _poly_area(z[2])
+        if z[1]:
+            a[1].add(d["nets"][z[1]])
+    return {k: sorted(v[1]) for k, v in per.items() if k and k not in ("F.Cu", "B.Cu") and v[0] / area > 0.33}
+
+
+def _signal_mm(b, planes):
+    tot = 0.0
+    for t in b["tracks"]:
+        name = b["layers"][t[5]] if 0 <= t[5] < len(b["layers"]) else ""
+        if name in planes and b["nets"][t[6]] not in planes[name]:
+            tot += math.hypot(t[2] - t[0], t[3] - t[1])
+    return round(tot, 1)
+
+
+def _one_layer_nets(bb):
+    """Net names a board routes on one layer with no via (a bundle member done the designer's way)."""
+    if not bb:
+        return None
+    layers, vias = {}, {}
+    for tr in bb["tracks"]:
+        layers.setdefault(bb["nets"][tr[6]], set()).add(tr[5])
+    for ar in bb["arcs"]:
+        layers.setdefault(bb["nets"][ar[2]], set()).add(ar[0])
+    for v in bb["vias"]:
+        vias[bb["nets"][v[4]]] = vias.get(bb["nets"][v[4]], 0) + 1
+    return {nm for nm, ls in layers.items() if nm and len(ls) == 1 and not vias.get(nm)}
+
+
+def via_plan(b, bi, d, input_path, seg_in, cross):
+    """The order test, the nets one layer can carry, our vias on them against the designer's, and the planes."""
+    adj = cross[0]
+    owners = _pad_owners(input_path)
+    pidx = {}
+    for p in bi["pads"]:
+        pidx.setdefault((round(p[0], 1), round(p[1], 1)), []).append((p[0], p[1], p))
+    ok = [False] * len(seg_in)
+    bundles = {}
+    for i, s in enumerate(seg_in):
+        pa, pb = _near(pidx, s[0], s[1]), _near(pidx, s[2], s[3])
+        if not pa or not pb or not (pa[2][6] & pb[2][6]):   # no copper layer in common: a via is needed anyway
+            continue
+        if not adj[i]:
+            ok[i] = True   # it crosses no other connection
+        oa, ob = _near(owners, s[0], s[1]), _near(owners, s[2], s[3])
+        if oa and ob and oa[2] != ob[2]:
+            key = tuple(sorted((oa[2], ob[2])))
+            ends = ((s[0], s[1]), (s[2], s[3])) if oa[2] == key[0] else ((s[2], s[3]), (s[0], s[1]))
+            bundles.setdefault(key, []).append((i,) + ends)
+    rows = []
+    for key, items in bundles.items():
+        if len(items) < 3:
+            continue
+        ax = sum(e[1][0] for e in items) / len(items)
+        ay = sum(e[1][1] for e in items) / len(items)
+        bx = sum(e[2][0] for e in items) / len(items)
+        by = sum(e[2][1] for e in items) / len(items)
+        dx, dy = bx - ax, by - ay
+        L = math.hypot(dx, dy)
+        if L < 1e-6:
+            continue
+        px, py = -dy / L, dx / L
+        order_a = sorted(range(len(items)), key=lambda k: items[k][1][0] * px + items[k][1][1] * py)
+        order_b = sorted(range(len(items)), key=lambda k: items[k][2][0] * px + items[k][2][1] * py)
+        rank_b = {k: r for r, k in enumerate(order_b)}
+        seq = [rank_b[k] for k in order_a]
+        keep = _lis(seq)
+        for pos in keep:
+            ok[items[order_a[pos]][0]] = True
+        rows.append({"a": key[0], "b": key[1], "n": len(items), "one_layer": len(keep), "crossers": len(items) - len(keep),
+                     "nets": sorted({bi["nets"][seg_in[items[order_a[pos]][0]][4]] for pos in keep})})
+    rows.sort(key=lambda r: -r["n"])
+    ours_1, des_1 = _one_layer_nets(b), _one_layer_nets(d)
+    for r in rows:   # the bundle's one-layer set: how many each board kept on one layer with no via
+        r["ours_one_layer"] = sum(1 for nm in r["nets"] if nm in ours_1)
+        r["designer_one_layer"] = sum(1 for nm in r["nets"] if nm in des_1) if des_1 is not None else None
+        r["nets"] = r["nets"][:40]
+    by_net = {}
+    for i, s in enumerate(seg_in):
+        by_net.setdefault(bi["nets"][s[4]], []).append(ok[i])
+    planar = {nm for nm, v in by_net.items() if nm and all(v)}
+    ours = [v for v in b["vias"] if v[4] and b["nets"][v[4]] in planar]
+    res = {"bundles": len(rows), "bundle_connections": sum(r["n"] for r in rows), "one_layer": sum(r["one_layer"] for r in rows),
+           "crossers": sum(r["crossers"] for r in rows), "top_bundles": rows[:8], "planar_nets": len(planar),
+           "nets": len([k for k in by_net if k]), "needless_vias": len(ours), "vias": len(b["vias"]),
+           "bundle_one_layer": {"order_test": sum(r["one_layer"] for r in rows), "ours": sum(r["ours_one_layer"] for r in rows),
+                                "designer": sum(r["designer_one_layer"] for r in rows) if des_1 is not None else None},
+           "needless_xy": [[round(v[0], 2), round(v[1], 2)] for v in ours[:3000]]}
+    if d:
+        res["designer_needless_vias"] = sum(1 for v in d["vias"] if v[4] and d["nets"][v[4]] in planar)
+        planes = _planes(d)
+        res["plane_layers"] = sorted(planes)
+        res["signal_mm_on_planes"] = {"ours": _signal_mm(b, planes), "designer": _signal_mm(d, planes)} if planes else None
+    return res
+
+
+def via_plan_only(routed_path, input_path, designer_path=None):
+    """The via plan of a board on its own (a clean board gets no autopsy, but its vias count too)."""
+    b = parse_board(Path(routed_path))
+    bi = parse_board(Path(input_path))
+    seg_in = ratsnest(bi, max_pads=5000)
+    d = None
+    if designer_path and Path(designer_path).exists():
+        try:
+            d = parse_board(Path(designer_path))
+        except (OSError, ValueError):
+            d = None
+    return via_plan(b, bi, d, input_path, seg_in, _cross_adj(seg_in, 20.0))
+
+
 def _is_power(name):
     return bool(POWER_RX.search(str(name or "")))
 
@@ -1019,6 +1224,7 @@ def autopsy(routed_path, input_path=None, designer_path=None, rules_path=None, r
     opens = ratsnest(b, max_pads=5000)
     total = None
     seg_in = None
+    bi = None
     if input_path and Path(input_path).exists():
         try:
             bi = parse_board(Path(input_path))
@@ -1096,11 +1302,22 @@ def autopsy(routed_path, input_path=None, designer_path=None, rules_path=None, r
         live = classes["free"] + classes["via"]
         res["live"] = {"connections": total, "done": total - len(opens), "live": live, "dead": classes["wires"] + classes["walled"],
                        "score": round((total - len(opens) + live) / total, 4)}
-    if seg_in:
-        res["crossings"] = crossings(seg_in, crossings_budget)
+    d = None
     if designer_path and Path(designer_path).exists():
         try:
             d = parse_board(Path(designer_path))
+        except (OSError, ValueError):
+            d = None
+    if seg_in:
+        cross = _cross_adj(seg_in, crossings_budget) if crossings_budget else None
+        res["crossings"] = crossings(seg_in, crossings_budget, cross) if cross else None
+        if cross and not cross[2]:
+            try:
+                res["via_plan"] = via_plan(b, bi, d, input_path, seg_in, cross)
+            except Exception as e:  # noqa: BLE001 - the rest of the autopsy stands without it
+                res["via_plan_error"] = f"{type(e).__name__}: {str(e)[:200]}"
+    if d:
+        try:
             zn = sorted({d["nets"][z[1]] for z in d["zones"] if z[1]})
             res["designer_board"] = {"vias": len(d["vias"]), "tracks_mm": round(sum(math.hypot(t[2] - t[0], t[3] - t[1]) for t in d["tracks"]), 1),
                                      "zone_nets": zn[:30], "layers": len(d["layers"])}
@@ -1178,6 +1395,17 @@ def _stages(bdir, input_path, designer, rules):
     return out
 
 
+def _vp_short(v):
+    if not isinstance(v, dict):
+        return None
+    out = {k: v.get(k) for k in ("needless_vias", "designer_needless_vias", "vias", "planar_nets", "nets", "bundles",
+                                 "bundle_connections", "one_layer", "crossers", "bundle_one_layer", "plane_layers",
+                                 "signal_mm_on_planes")}
+    out["top_bundles"] = [{k: r.get(k) for k in ("a", "b", "n", "one_layer", "crossers", "ours_one_layer", "designer_one_layer")}
+                          for r in (v.get("top_bundles") or [])[:5]]
+    return out
+
+
 def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=None):
     run_dir = Path(run_dir)
     suite, run = run_dir.name, run_dir.parent.name
@@ -1195,13 +1423,19 @@ def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=
         if bdir is None:
             continue
         has_stages = (bdir / "stages").is_dir()
-        if clean and not everything and not has_stages:
-            boards.append({"board": b, "clean": True})
-            continue
         inp = bdir / "input.kicad_pcb"
         if not inp.exists():
             inp = bdir / "placed.kicad_pcb"
         des = _designer(root, b)
+        if clean and not everything and not has_stages:   # 8.4: a clean board's bundles and vias count too
+            row = {"board": b, "clean": True}
+            if inp.exists():
+                try:
+                    row["via_plan"] = _vp_short(via_plan_only(bdir / "routed.kicad_pcb", inp, des))
+                except Exception as e:  # noqa: BLE001
+                    row["via_plan_error"] = f"{type(e).__name__}: {str(e)[:160]}"
+            boards.append(row)
+            continue
         t0 = time.time()
         try:
             a = autopsy(bdir / "routed.kicad_pcb", inp if inp.exists() else None, des, rules, row=r)
@@ -1214,15 +1448,22 @@ def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=
                            "power_opens": a["power_opens"], "vias": a["vias"], "crossings": a.get("crossings"),
                            "live": a.get("live"), "runtime_s": a.get("runtime_s"), "rules": a["rules"]["source"],
                            "stages": [{k: s.get(k) for k in ("stage", "opens", "classes", "vias", "t_s")} for s in st] if st else None,
+                           "via_plan": _vp_short(a.get("via_plan")),
                            "seconds": round(time.time() - t0, 1)})
         except Exception as e:  # noqa: BLE001
             boards.append({"board": b, "clean": clean, "error": f"{type(e).__name__}: {str(e)[:200]}"})
         print(f"  {b}: " + (f"{boards[-1].get('opens')} open " + json.dumps(boards[-1].get('classes')) if "opens" in boards[-1]
                              else boards[-1].get("error", "clean")), flush=True)
+    vp = [x["via_plan"] for x in boards if x.get("via_plan")]
+    vtot = {"boards": len(vp), "needless_vias": sum(v.get("needless_vias") or 0 for v in vp),
+            "designer_needless_vias": sum(v.get("designer_needless_vias") or 0 for v in vp),
+            "order_test": sum((v.get("bundle_one_layer") or {}).get("order_test") or 0 for v in vp),
+            "ours_one_layer": sum((v.get("bundle_one_layer") or {}).get("ours") or 0 for v in vp),
+            "designer_one_layer": sum((v.get("bundle_one_layer") or {}).get("designer") or 0 for v in vp)}
     bad = [x for x in boards if not x.get("clean")]   # a board the scorer calls clean counts for nothing (its "opens"
     tot = {c: sum((x.get("classes") or {}).get(c, 0) for x in bad) for c in CLASSES}   # are ones the designer left open)
     summary = {"run": run, "suite": suite, "made": time.strftime("%Y-%m-%dT%H:%M:%S"), "boards": boards, "totals": tot,
-               "opens": sum(x.get("opens") or 0 for x in bad), "unclean": len(bad)}
+               "opens": sum(x.get("opens") or 0 for x in bad), "unclean": len(bad), "via_plan": vtot}
     (dest / "summary.json").write_text(json.dumps(summary, indent=1))
     write_index(out_root)
     return summary
@@ -1298,6 +1539,11 @@ def main(argv=None):
         s = json.loads((out / x["path"]).read_text())
         print(f"autopsy of {s['run']} on {s['suite']} ({s['made'][:16]}): {s['opens']} open connections on {s['unclean']} unclean boards")
         print("  causes: " + ", ".join(f"{k} {v}" for k, v in s["totals"].items()))
+        vt = s.get("via_plan") or {}
+        if vt.get("boards"):
+            print(f"  bundles (pcb 8.4): {vt['order_test']} connections can run side by side on one layer by the order test; "
+                  f"we kept {vt['ours_one_layer']} so, the designers {vt['designer_one_layer']}; needless vias: ours "
+                  f"{vt['needless_vias']}, the designers' on the same nets {vt['designer_needless_vias']}")
         for bb in sorted([y for y in s["boards"] if y.get("opens")], key=lambda y: -y["opens"])[:12]:
             v = bb.get("vias") or {}
             print(f"  {bb['board'][:40]:40} {bb['opens']:4} open  " + " ".join(f"{k} {n}" for k, n in bb["classes"].items() if n)

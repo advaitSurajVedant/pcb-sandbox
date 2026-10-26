@@ -1,0 +1,49 @@
+{
+ "id": "E142",
+ "title": "Bundle and layer plan before routing: in-order signals side by side on one layer, crossers grouped with their vias in a row",
+ "directive": "D012",
+ "line": "fr-keepout",
+ "lever": "layers",
+ "hypothesis": "Router v40 picks each connection's layer as it goes, so it puts vias where none are needed and spreads bundles over layers; deciding bundles and layers first, the designer's way (the order test, then one layer choice for the whole board that keeps crossings and vias low), gives Freerouting or our bus router a plan it can follow, with fewer needless vias, more bundles kept on one layer, and fewer via-cause opens.",
+ "change": "Before routing: the order test on every pair of parts joined by 3 or more connections (tools/autopsy.py's via_plan has it), each bundle's in-order set assigned to one layer together and its crossers to the other as their own group with their via spots in a row; the rest of the connections' layers chosen for the whole board to keep crossings and vias low (the crossing graph the autopsy builds; for two layers this is a max-cut). The plan goes to Freerouting as each net's layer (or to our bus router for the bundles), then the normal pipeline.",
+ "check": "On OpenHardwareExG_Shield, kitspace_120-channel-test-board, kitspace_PSLab and karabas-nano under e13: vias on nets one layer could carry at most half of Router v40's, bundle connections kept on one layer at least the designer's share, no more open connections than v40, no board lost that v40 finishes clean; then the Referee's screen.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "to Claude, Oct 26 (pcb 8.4): the owner's plan",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T08:27:12",
+ "by": "owner",
+ "cycle": "",
+ "similar": [
+  {
+   "id": "E080",
+   "score": 0.43
+  },
+  {
+   "id": "E136",
+   "score": 0.41
+  },
+  {
+   "id": "E103",
+   "score": 0.31
+  }
+ ],
+ "tasks": [
+  "pcb-zk66"
+ ],
+ "target": "bundles and vias on the boards where Router v40 hops layers: ExG (the chip's fan-out to the connector column on the left), 120-channel, PSLab, karabas-nano: vias on nets one layer could carry, bundle connections kept on one layer, via-cause opens",
+ "history": [
+  {
+   "when": "2026-10-26T08:27:12",
+   "by": "owner",
+   "cycle": "",
+   "what": "created"
+  }
+ ]
+}

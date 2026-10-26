@@ -53,12 +53,13 @@ LEVERS = {
     "place": "placement",
     "fr-wrapper": "the Freerouting step and its settings (frozen but for its time: bug fixes only)",
     "time": "the time a board gets and how the router spends it (the time plan, 8.2): scale with the board, stop on no progress",
+    "layers": "bundles, layers and vias (the via plan, 8.4): which signals run together on one layer, where vias go, planes kept",
     "scorer": "scoring (frozen unless the owner asks)",
     "data": "data and test boards",
     "infra": "tools, speed and plumbing",
     "diagnose": "finding out what fails and why (traces, autopsies, model cards): doesn't count against the 3",
 }
-NEEDS_TARGET = ("core", "learn", "finish", "group", "place", "fr-wrapper", "time")   # 8.1: they say which failure they attack
+NEEDS_TARGET = ("core", "learn", "finish", "group", "place", "fr-wrapper", "time", "layers")   # 8.1: they say which failure they attack
 STAGE_KINDS = {
     "input": "read the board and its rules", "plan": "decide what goes where (groups, order, corridors)",
     "route": "our own routing search", "external": "an outside tool (Freerouting)", "learn": "a learned model decides",
@@ -382,9 +383,9 @@ def cmd_exp(a):
             die("--lever is one of: " + ", ".join(f"{k} ({v})" for k, v in LEVERS.items()))
         if a.lever == "fr-wrapper" and not (a.bugfix or "").strip():
             die("the Freerouting step is frozen (program.md, How we work): its settings (retries, passes, windows, "
-                "trims) get bug fixes only. Give --bugfix \"<what is broken, with the evidence>\" if it is one. Its time "
-                "is not frozen (the time plan, 8.2): an experiment on how much time a board gets or how the router spends "
-                "it is --lever time. Otherwise put the effort into the bundle core or the learning bet.")
+                "trims) get bug fixes only. Give --bugfix \"<what is broken, with the evidence>\" if it is one. Not frozen: "
+                "its time (the time plan, 8.2: --lever time) and its via cost, preferred directions and which layers carry "
+                "signals (the via plan, 8.4: --lever layers). Otherwise put the effort into the bundle core or the learning bet.")
         if a.budget > 6 and not (a.why_budget or "").strip():
             die("more than 6 builder steps needs --why-budget \"...\" (split it into experiments with their own checks "
                 "if you can)")
@@ -392,7 +393,8 @@ def cmd_exp(a):
             die("--target: the cause and the boards this attacks, from the autopsy (tools/autopsy.py summary), e.g. "
                 "\"via: 52 opens on 120-channel, 50 on PSLab\" or \"free: 363 on Aleste (time cap)\". Every experiment "
                 "names the failure it means to shrink; its verdict reports how that failure changed.")
-        running = [e for e in load_all("experiments") if e.get("status") in E_OPEN and e.get("lever") != "diagnose"]
+        running = [e for e in load_all("experiments") if e.get("status") in E_OPEN and e.get("lever") != "diagnose"
+                   and e.get("by") != "owner"]   # the owner's plans start theirs beside the lead's three
         if a.lever != "diagnose" and len(running) >= MAX_RUNNING and ROLE:   # the owner's own (pcb's plans) start now
             die(f"{len(running)} experiments are open already ({', '.join(e['id'] for e in running)}); at most "
                 f"{MAX_RUNNING} at once: finish or stop one first (lab.py exp stop)")
@@ -799,9 +801,11 @@ def cmd_brief(a):
             print(f"       plan: {one_line(d['plan'], 130)}" + (f" [{exps}]" if exps else " [no experiment yet]"))
     print()
     run = [e for e in es if e.get("status") in E_OPEN]
-    counted = [e for e in run if e.get("lever") != "diagnose"]
+    counted = [e for e in run if e.get("lever") != "diagnose" and e.get("by") != "owner"]
+    owners = [e for e in run if e.get("lever") != "diagnose" and e.get("by") == "owner"]
     print(f"OPEN EXPERIMENTS ({len(counted)} of at most {MAX_RUNNING}"
-          + (f", plus {len(run) - len(counted)} finding out what fails" if len(run) > len(counted) else "") + ")")
+          + (f", plus {len(owners)} from the owner's plans" if owners else "")
+          + (f", plus {len(run) - len(counted) - len(owners)} finding out what fails" if len(run) > len(counted) + len(owners) else "") + ")")
     if not run:
         print("  none: start the main bet and the learning bet (program.md, Direction)")
     for e in run:
@@ -895,6 +899,11 @@ def diagnosis_lines():
         v = bb.get("vias") or {}
         out.append(f"  {bb['board'][:34]:34} {bb['opens']:4} open: " + ", ".join(f"{k} {n}" for k, n in (bb.get("classes") or {}).items() if n)
                    + f"; vias {v.get('ours')} vs designer {v.get('designer', '?')}")
+    vp = s.get("via_plan") or {}
+    if vp.get("boards"):
+        out.append(f"  bundles and vias (8.4): {vp.get('order_test')} connections can run side by side on one layer by the order "
+                   f"test; we kept {vp.get('ours_one_layer')} so, the designers {vp.get('designer_one_layer')}; vias on nets one "
+                   f"layer could carry: ours {vp.get('needless_vias')}, the designers' {vp.get('designer_needless_vias')}")
     out.append("  Name the cause and boards you attack (--target); judge by how that cause moves.")
     return out
 
@@ -924,7 +933,8 @@ def cmd_check(a):
                 probs.append(f"{v['id']}: its map doesn't check")
         if v.get("experiment") and v["experiment"] not in ids["experiments"]:
             probs.append(f"{v['id']}: experiment {v['experiment']} doesn't exist")
-    run = [e for e in ids["experiments"].values() if e.get("status") in E_OPEN and e.get("lever") != "diagnose"]
+    run = [e for e in ids["experiments"].values() if e.get("status") in E_OPEN and e.get("lever") != "diagnose"
+           and e.get("by") != "owner"]   # the owner's plans start theirs beside the lead's three
     if len(run) > MAX_RUNNING:
         probs.append(f"{len(run)} experiments open (at most {MAX_RUNNING})")
     for p in probs:

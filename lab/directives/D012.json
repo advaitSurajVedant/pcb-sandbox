@@ -1,0 +1,43 @@
+{
+ "id": "D012",
+ "text": "We need a better way to understand when and when not to use vias, and how to split things up. On OpenHardwareExG_Shield the designer clearly sees the parallel structure: on the left side he takes all the signals from the chip without vias and just spreads them out, while our program uses many unnecessary vias and layers in that section. Find approaches that take full advantage of the layers and make cleaner designs, using vias without overusing them and without creating these messy designs. This relates to bundling too: find strategies that let the computer understand which signals can and should be bundled.",
+ "when": "2026-10-26T10:57:00",
+ "source": "to Claude, Oct 26 (pcb 8.4)",
+ "status": "new",
+ "reading": "",
+ "plan": "",
+ "question": "",
+ "experiments": [
+  "E142",
+  "E143",
+  "E144"
+ ],
+ "result": "",
+ "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
+ "history": [
+  {
+   "when": "2026-10-26T08:27:12",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (to Claude, Oct 26 (pcb 8.4))"
+  },
+  {
+   "when": "2026-10-26T08:27:12",
+   "by": "owner",
+   "cycle": "",
+   "what": "experiment E142: Bundle and layer plan before routing: in-order signals side by side on one layer, crossers grouped with their vias in a row"
+  },
+  {
+   "when": "2026-10-26T08:27:14",
+   "by": "owner",
+   "cycle": "",
+   "what": "experiment E143: Planes stay planes and vias cost: no signals on the designer's plane layers, a higher via cost, a direction per layer"
+  },
+  {
+   "when": "2026-10-26T08:27:15",
+   "by": "owner",
+   "cycle": "",
+   "what": "experiment E144: Which signals the designers bundle: check the order test against the designers' boards"
+  }
+ ]
+}
