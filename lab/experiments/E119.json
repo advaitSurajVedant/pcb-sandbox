@@ -31,11 +31,11 @@
    "note": "step 2 recorded: bar A missed (24/59, 2 DRC errors)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The in-pad via is the part that fails once all bus nets compete, not alone: placed only when its own net is laid, after earlier nets' tracks had passed the pad, 22 of 60 via attempts were refused by other nets' items and 2 slipped in as collisions (1 short via-to-track C39/C41, 1 clearance C116/C112). The full bus pass laid 24 of the 59 skipped nets on 120-channel (bar 30; before 0 to 3; alone 41…",
  "created": "2026-10-25T19:54:44",
  "by": "lead",
  "cycle": "20261025-195220-c1",
@@ -67,9 +67,16 @@
    "by": "lead",
    "cycle": "20261025-195220-c1",
    "what": "also carries out D008"
+  },
+  {
+   "when": "2026-10-25T20:26:18",
+   "by": "lead",
+   "cycle": "20261025-202318-c1",
+   "what": "stopped: The in-pad via is the part that fails once all bus nets compete, not alone: placed only when its own net is laid, after earlier nets' tracks had passed the pad, 22 of 60 via attempts were refused by other nets' items and 2 slipped in as collisions (1 short via-to-track C39/C41, 1 clearance…"
   }
  ],
  "directives": [
   "D008"
- ]
+ ],
+ "ended": "2026-10-25T20:26:18"
 }

@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route the way people do: lay connections in parallel buses and avoid small leftover gaps, so repairs cost less and whole sections can be moved as a block.",
- "plan": "Our bus router skips 59 connections on the 120-channel board; 41 are shut in at one end pad by the ring of neighbouring pads. A track out of that ring always crosses a neighbour's solder-mask opening (E118: 0 of 41 clean). E119 (the main bet) does what the designer did at 45 of those 82 pads: a via inside the pad itself, then the bus continues on the other layer. First step: the via-in-pad and the test on those 41 alone; bar 25 of 41 laid with no errors (now 0).",
+ "plan": "Our bus router skips 59 connections on the 120-channel board. A via inside the pad (E119) lets each of the 41 shut-in ones leave alone, but with all bus nets laid together only 24 of 59 were laid and 2 vias touched other wires: tracks laid first took the spots the vias needed. E121 (the main bet) does what a designer does: place all those pad vias first, together, then lay the tracks around them. First step: the bus pass on that board with vias first (bar: 30 of 59 laid, no errors); then Router v40 finishes the board (bar: 50 open connections or fewer, now 69).",
  "question": "",
  "experiments": [
   "E059",
@@ -42,7 +42,8 @@
   "E114",
   "E116",
   "E118",
-  "E119"
+  "E119",
+  "E121"
  ],
  "result": "",
  "owner_note": "",
@@ -412,6 +413,18 @@
    "by": "lead",
    "cycle": "20261025-195220-c1",
    "what": "read: Our bus router skips 59 connections on the 120-channel board; 41 are shut in at one end pad by the ring of neighbouring pads. A track out of that ring always crosses a neighbour's solder-mask opening (E118: 0 of 41 clean). E119 (the main bet) does what the designer did at 45 of those 82 pads:…"
+  },
+  {
+   "when": "2026-10-25T20:26:18",
+   "by": "lead",
+   "cycle": "20261025-202318-c1",
+   "what": "experiment E121: Bus router places every sealed pad's in-pad via first, then lays the bus tracks around them"
+  },
+  {
+   "when": "2026-10-25T20:26:19",
+   "by": "lead",
+   "cycle": "20261025-202318-c1",
+   "what": "read: Our bus router skips 59 connections on the 120-channel board. A via inside the pad (E119) lets each of the 41 shut-in ones leave alone, but with all bus nets laid together only 24 of 59 were laid and 2 vias touched other wires: tracks laid first took the spots the vias needed. E121 (the main…"
   }
  ]
 }
