@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E127 moved blockers sideways, E115 rerouted one blocker along a corridor, E120 and E122 picked among candidate paths for one restored net: none changed the order in which a blocked net and its blockers' bundles are laid.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T02:46:44",
+   "cycle": "20261026-024324-c1",
+   "by": "builder",
+   "note": "build re-lay order measurement harness on E127 stored runs"
+  },
+  {
+   "when": "2026-10-26T03:18:42",
+   "cycle": "20261026-024324-c1",
+   "by": "builder",
+   "note": "s1 done: runs/builder/e132/s1.json. Windows laid (all window conns) 7 of 62 at best (PSLab only: v40 order 6, blocked-first 6, bundle 6, best-of-4-orders 7; karabas 0, P8000 0 of the ~10-14 tried each before the 7 min cap). Open count dropped only 59->58 on PSLab and every arm adds DRC errors (3-4…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

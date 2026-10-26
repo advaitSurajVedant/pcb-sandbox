@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: 3+ fixes lose at the same part (stubs: E091/E104/E130/E131) → 1-step diagnose with the designer's version of that part (E133), learn task p0 first](plan_same_part_fails_across_fixes_oracle_input_diagnose.md) — 10-26
 - [PLAN: launcher summary "codes 1, json false" but child JSONs fine (E127) → read child JSON/log tails; fix premise on stage order wrong (E130) → pre-rule stop + reorder exp](plan_launcher_summary_misreports_read_child_json.md) — E131/E132 10-26
 - [PLAN: diagnose lands in a broad pre-ruled class → Counter the dump's layer/net fields + board layers first (E129 91/91 F.Cu, 2-layer → E130 layer fix)](plan_diagnose_class_check_layer_field_sharpens_fix.md) — 10-26
 - [PLAN: builder diagnose says "stage did nothing" from one counter (E128 bus drawn 0) → rg the stage's stats line in candidate.log (core 82/249 laid) before ruling](plan_builder_stage_counter_misread_check_log_line.md) — E129 10-26

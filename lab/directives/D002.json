@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route as people do: lay wires in parallel buses and keep small gaps out, so later repairs cost less and whole sections can be moved together.",
- "plan": "E131 places each bus pad's in-pad via before the bus ribbons, so each ribbon runs on the bottom layer from its pad's via (E130 drew none: no via existed yet when the ribbons were drawn); first step this cycle: the bus core alone on the 120-channel board.",
+ "reading": "Route the way people do: wires in parallel buses with no small gaps between them, so repairs cost less and whole sections can be moved together.",
+ "plan": "The bus ribbons on the 120-channel board keep failing at the same spot: the short piece of wire from each pad to its ribbon (95 failed in E131). E133 gives our bus router the designer's own pad exits to learn whether any exit lets the ribbons lay (then we fix our exit maker) or not (then the ribbon plan or the board choice changes). First step: the builder's next step after E132's.",
  "question": "",
  "experiments": [
   "E059",
@@ -47,7 +47,8 @@
   "E128",
   "E129",
   "E130",
-  "E131"
+  "E131",
+  "E133"
  ],
  "result": "",
  "owner_note": "",
@@ -471,6 +472,18 @@
    "by": "lead",
    "cycle": "20261026-022507-c1",
    "what": "read: E131 places each bus pad's in-pad via before the bus ribbons, so each ribbon runs on the bottom layer from its pad's via (E130 drew none: no via existed yet when the ribbons were drawn); first step this cycle: the bus core alone on the 120-channel board."
+  },
+  {
+   "when": "2026-10-26T02:45:16",
+   "by": "lead",
+   "cycle": "20261026-024324-c1",
+   "what": "experiment E133: Designer's own pad escapes on 120-channel: does the bus core lay its ribbons when each bus pad starts from the designer's escape?"
+  },
+  {
+   "when": "2026-10-26T02:45:31",
+   "by": "lead",
+   "cycle": "20261026-024324-c1",
+   "what": "read: The bus ribbons on the 120-channel board keep failing at the same spot: the short piece of wire from each pad to its ribbon (95 failed in E131). E133 gives our bus router the designer's own pad exits to learn whether any exit lets the ribbons lay (then we fix our exit maker) or not (then the…"
   }
  ]
 }
