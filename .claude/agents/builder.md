@@ -22,7 +22,13 @@ Work:
 - The Freerouting step is frozen: don't touch its settings (retries, passes, windows, trims) unless the experiment is
   a bug fix. Its time is not (the time plan, 8.2): every time limit inside a router is a share of the board's budget
   (route(board, budget_s, seed) gets it), never a fixed number of seconds, and a loop stops when it stops making
-  progress (no fewer open connections over its last two rounds), not on the clock.
+  progress (no fewer open connections over its last two rounds), not on the clock. Nor are its via cost, preferred
+  directions and which layers carry signals (the via plan, 8.4).
+- Bundles and vias (8.4): the autopsy's via_plan gives the order test's bundles (the connections between two parts that
+  keep their order can run side by side on one layer with no via; the rest are its crossers), how many we and the
+  designer kept on one layer, our vias on nets one layer could carry against the designer's on the same nets, and the
+  designer's plane layers with the signal wire we lay on them. A version that changes bundles, layers or vias reports
+  these before and after on its target boards.
 - Know what fails before and after your change: `uv run python tools/autopsy.py board <routed.kicad_pcb> --input
   <input.kicad_pcb>` gives each open connection its cause (free, via, wires, walled) and the nets in its way. Your fast
   loop reports the target cause's count on the target boards, before and after, not just clean or not.

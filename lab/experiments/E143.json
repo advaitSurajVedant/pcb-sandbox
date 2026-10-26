@@ -1,0 +1,49 @@
+{
+ "id": "E143",
+ "title": "Planes stay planes and vias cost: no signals on the designer's plane layers, a higher via cost, a direction per layer",
+ "directive": "D012",
+ "line": "fr-keepout",
+ "lever": "layers",
+ "hypothesis": "On 4-layer boards Router v40 runs signals on the inner layers the designer keeps as ground and power planes, and Freerouting's default via cost lets it hop layers freely; closing the plane layers to signals, raising the via cost and giving each signal layer a preferred direction cuts the layer hopping and the needless vias at almost no cost.",
+ "change": "Router v40's Freerouting step with its settings changed only in these ways: the layers the input board's zones fill as planes (inner layers) closed to signal routing, a higher via cost, and a preferred direction for each signal layer (top mostly one way, bottom the other); power and ground reach the planes by short vias. Everything else as v40.",
+ "check": "On the 4-layer boards of dev-v2 (ExG first) and 3 two-layer boards, under e13: signal wire on the designer's plane layers near 0, vias on nets one layer could carry at most half of v40's, no more open connections, no board lost that v40 finishes clean.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "to Claude, Oct 26 (pcb 8.4): the owner's plan",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T08:27:14",
+ "by": "owner",
+ "cycle": "",
+ "similar": [
+  {
+   "id": "E142",
+   "score": 0.42
+  },
+  {
+   "id": "E005",
+   "score": 0.27
+  },
+  {
+   "id": "E095",
+   "score": 0.27
+  }
+ ],
+ "tasks": [
+  "pcb-nqcg"
+ ],
+ "target": "signal wire on the designer's plane layers and needless vias on the 4-layer boards (OpenHardwareExG_Shield first)",
+ "history": [
+  {
+   "when": "2026-10-26T08:27:14",
+   "by": "owner",
+   "cycle": "",
+   "what": "created"
+  }
+ ]
+}

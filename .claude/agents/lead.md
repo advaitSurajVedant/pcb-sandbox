@@ -48,7 +48,11 @@ PLAN: about 15 tool calls; read what these steps name, not more.
      never just "no gain". The Freerouting step is frozen: no experiment on its settings (retries, passes,
      windows, trims) unless it fixes a bug. Time is not frozen (the time plan, 8.2): each board's budget grows with
      the board, and a router stops on no progress, not on the clock; an open connection with a free path on a board
-     that stopped before its budget is the router quitting early (`--lever time`).
+     that stopped before its budget is the router quitting early (`--lever time`). Nor are Freerouting's via cost,
+     preferred directions and which layers carry signals (the via plan, 8.4, `--lever layers`): the autopsy's bundles
+     and vias (which signals the order test says run side by side on one layer, how many we and the designer kept so,
+     our vias on nets one layer could carry against the designer's, signal wire on the designer's plane layers) are
+     targets like the four causes.
 4. Tasks (beads), so nobody waits: for each open experiment its next builder task, `bd create "[E<n>] <imperative
    title>" -l role:builder -p <0-2> -d "<goal; inputs; done when; budget>"` (or update the open one). The main bet gets
    at least every other builder step. For each version waiting for the Referee, a referee task "[E<n>] score <version>"
