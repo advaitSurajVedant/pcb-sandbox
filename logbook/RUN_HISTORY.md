@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-24 16:50 | referee | ok | 4 | 8/523 (105.6k) | 0 | 0 | 352be85f | The v48 screen job (pcb-mf7c) is still running, so there is nothing to score yet. It star… |
 | | logbook | | | | | | 41a1a903 | run history and failures updated |
 
+job-wait e12-busvias-screen-20261025-221238 46
