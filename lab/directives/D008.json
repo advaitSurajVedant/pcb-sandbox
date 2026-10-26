@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:01",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "Plan routes at a high level like a designer: bundle the routes and group the vias so fewer problems come up later; lay as much as possible without vias first.",
- "plan": "Plan the vias first, as designers do: E131 places every bus pad's in-pad via before any ribbon is drawn and starts the ribbons from them; first step this cycle on the 120-channel board.",
+ "reading": "Plan routes at a high level as designers do: bundle the wires and group the vias, route as much as possible before adding vias, so fewer problems are left at the end.",
+ "plan": "Placing the vias first works (all 182 pad vias fit in E131), but the wires from those pads to the bus still fail. E133 tests the designer's own pad exits with our bus router; its answer decides the next via-planning step.",
  "question": "",
  "experiments": [
   "E080",
@@ -20,7 +20,8 @@
   "E119",
   "E121",
   "E130",
-  "E131"
+  "E131",
+  "E133"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -132,6 +133,12 @@
    "by": "lead",
    "cycle": "20261026-022507-c1",
    "what": "read: Plan the vias first, as designers do: E131 places every bus pad's in-pad via before any ribbon is drawn and starts the ribbons from them; first step this cycle on the 120-channel board."
+  },
+  {
+   "when": "2026-10-26T02:45:31",
+   "by": "lead",
+   "cycle": "20261026-024324-c1",
+   "what": "read: Placing the vias first works (all 182 pad vias fit in E131), but the wires from those pads to the bus still fail. E133 tests the designer's own pad exits with our bus router; its answer decides the next via-planning step."
   }
  ]
 }

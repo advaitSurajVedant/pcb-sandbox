@@ -1,0 +1,56 @@
+{
+ "id": "E133",
+ "title": "Designer's own pad escapes on 120-channel: does the bus core lay its ribbons when each bus pad starts from the designer's escape?",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Four fan-out tries (E091, E104, E130, E131) failed at the same part, the pad-to-ribbon stub. Either no stub fits beside that pad row, so the ribbon plan is wrong for this board, or our stub maker misses escapes that exist. Giving the core the designer's own escape for each bus pad tells which.",
+ "change": "Diagnose only, default-off switch: for each bus pad on 120-channel, take the designer's tracks and via from the pad until it leaves the pad row (first via, or first bend more than 1.5 mm off the row line); give it to the bus core as that pad's fixed stub with its layer; the ribbon tail starts at the stub's far end. The rest as E131 (in-pad vias first). Bus core alone, as scripts/e131_run.py runs it.",
+ "check": "Bus core alone on 120-channel: tail stubs failed, ribbons drawn of 30, ribbon connections of 91, core laid of 249, conflicts (E131: 95, 14, 83). Pre-ruled: core >= 150 with <= 10 stub fails = our stub maker is the part; next a core exp that makes escapes like the designer's, and a learning use that learns escape direction and layer from designers' boards. Core < 110 = stubs are not the limit; name the 3 first conflicts per dropped ribbon; next the ribbon corridor plan, or the main bet moves to the via cause on PSLab and Aleste. Between: both, the numbers pick.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E091, E104, E130 and E131 each changed our own stub or via maker and lost the same stubs. This gives the core the designer's escapes, legal on this board, so it measures whether any stub lets the ribbons lay, which none of them measured.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T02:45:16",
+ "by": "lead",
+ "cycle": "20261026-024324-c1",
+ "similar": [
+  {
+   "id": "E091",
+   "score": 0.51
+  },
+  {
+   "id": "E129",
+   "score": 0.46
+  },
+  {
+   "id": "E103",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_120-channel-test-board: 48 of v40's 69 opens need a via; with in-pad vias first the bus core lays 83 of 249 connections because 95 pad-to-ribbon stubs fail (E131)",
+ "history": [
+  {
+   "when": "2026-10-26T02:45:16",
+   "by": "lead",
+   "cycle": "20261026-024324-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T02:45:31",
+   "by": "lead",
+   "cycle": "20261026-024324-c1",
+   "what": "also carries out D008"
+  }
+ ],
+ "directives": [
+  "D008"
+ ]
+}

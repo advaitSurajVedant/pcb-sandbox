@@ -19,11 +19,11 @@
    "note": "Move E121 in-pad via preplacement before ribbon drawing; ribbons on B.Cu from them"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pad-to-ribbon stub is the part that fails, again: on 120-channel all 182 in-pad vias placed first fit (0 refused), but 95 tail stubs and 3 head stubs failed (98 lanes dropped) and 56 more dropped for clearance: a B.Cu ribbon along the 2.54 mm pad row runs over the neighbours' in-pad vias, an F.Cu one over other nets' pads. 14 ribbon connections of 91 drawn (bar 15 ribbons), core 83 of 249 (ba…",
  "created": "2026-10-26T02:29:00",
  "by": "lead",
  "cycle": "20261026-022507-c1",
@@ -55,9 +55,16 @@
    "by": "lead",
    "cycle": "20261026-022507-c1",
    "what": "also carries out D008"
+  },
+  {
+   "when": "2026-10-26T02:45:16",
+   "by": "lead",
+   "cycle": "20261026-024324-c1",
+   "what": "stopped: The pad-to-ribbon stub is the part that fails, again: on 120-channel all 182 in-pad vias placed first fit (0 refused), but 95 tail stubs and 3 head stubs failed (98 lanes dropped) and 56 more dropped for clearance: a B.Cu ribbon along the 2.54 mm pad row runs over the neighbours' in-pad vi…"
   }
  ],
  "directives": [
   "D008"
- ]
+ ],
+ "ended": "2026-10-26T02:45:16"
 }
