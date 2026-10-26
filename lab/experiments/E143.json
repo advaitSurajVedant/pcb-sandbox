@@ -17,6 +17,18 @@
    "cycle": "20261026-091542-c1",
    "by": "builder",
    "note": "env switches in Freerouting step: planes closed, via cost, directions"
+  },
+  {
+   "when": "2026-10-26T09:39:39",
+   "cycle": "20261026-093621-c1",
+   "by": "builder",
+   "note": "make ExG dry readable: fix measure, plane detection"
+  },
+  {
+   "when": "2026-10-26T09:42:24",
+   "cycle": "20261026-093621-c1",
+   "by": "builder",
+   "note": "ExG dry readable: planes closed (layer_type rule) gives 0 inner wire, vias 92->54, but opens 29->57 at 110 s; via300 21 vias/77 open; dir10 49 open"
   }
  ],
  "status": "running",
