@@ -11,8 +11,21 @@
  "why_budget": "s1 bus core alone 2 arms (95 s each), s2 whole router on 120-channel if arm A >= 150",
  "why_new": "E091, E104, E130, E131 and E133 changed the pad escapes, the via makers or the ribbon's layer; every one kept the ribbon on the pad row line. This moves the ribbon's corridor off the row, clear of the pads and vias E133 found in 55 of its 58 drops.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T03:33:10",
+   "cycle": "20261026-032925-c1",
+   "by": "builder",
+   "note": "offset ribbon centre line beside pad row (PCB_E135), two arms on 120-channel"
+  },
+  {
+   "when": "2026-10-26T03:42:31",
+   "cycle": "20261026-032925-c1",
+   "by": "builder",
+   "note": "RESULT: arm A (E131+E135) core laid 47/249 (E133 69, E131 83); ribbons drawn 67 conns of 91 (66 shifted), dropped_clear 2 (both F.Cu other-net pad), stub fails head/tail inflated by trial loop, left walls_off 33 / core_time_limit 14 / no_path_room 2. Arm B (+E133) laid 38/249, drawn 62, dropped_cle…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
