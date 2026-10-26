@@ -11,8 +11,21 @@
  "why_budget": "s1 vias-first pass + bus count + launcher dry; s2 read the hand-off job; s3 register and map; s4 spare",
  "why_new": "E119 placed each in-pad via while laying its own net, after other nets' tracks were down (22 of 60 refused, 2 collisions). E103/E104 put vias beside the pad or along its stub (refused by via-to-pad clearance). E091 was a lane fan-out without vias. This places all sealed pads' vias first, together, as one planned fanout, and reserves them before any track.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T20:40:49",
+   "cycle": "20261025-203619-c1",
+   "by": "builder",
+   "note": "start: implement E121 pre-placed in-pad vias"
+  },
+  {
+   "when": "2026-10-25T20:45:14",
+   "cycle": "20261025-203619-c1",
+   "by": "builder",
+   "note": "Part A MET (runs/builder/e121/bus.json): PCB_E121=1 preplaces in-pad vias before any track: 60 of 60 sealed connections placed (41 pads; 0 refused), 39 of 59 skipped nets laid (E119: 24), 39 clean, 0 overlaps, 0 KiCad DRC errors (82 s). Unlaid 20: no trace line (handed off 'walls_off' 16 + 4, not r…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

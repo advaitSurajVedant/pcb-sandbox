@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When routes are moved to make space for a new one, move whole bundles together where possible.",
- "plan": "E115 moved bundles together, but its rip-up step tried only 7 moves (2 of them bundles) and freed 1, so it stopped. E120 carries this: nets removed from a bundle on a designer board are put back either together as a bundle with our bus router or one by one; its first step measures which puts back more, and the learned choice then picks between them.",
+ "reading": "When moving routes to make room for a new one, move whole bundles of parallel wires together rather than one wire at a time.",
+ "plan": "E120 counted the bundles (175 of 483 removed nets ran in 62 parallel bundles on 41 boards) but did not compare. E122's first step does: each removed bundle is put back together (each next wire is pulled to run beside the one just laid) against one wire at a time, counting how many are laid legally. If together lays clearly more, a bundle-move test follows.",
  "question": "",
  "experiments": [
   "E059",
@@ -36,7 +36,8 @@
   "E111",
   "E117",
   "E115",
-  "E120"
+  "E120",
+  "E122"
  ],
  "result": "",
  "owner_note": "",
@@ -292,6 +293,12 @@
    "by": "lead",
    "cycle": "20261025-195841-c1",
    "what": "read: E115 moved bundles together, but its rip-up step tried only 7 moves (2 of them bundles) and freed 1, so it stopped. E120 carries this: nets removed from a bundle on a designer board are put back either together as a bundle with our bus router or one by one; its first step measures which puts…"
+  },
+  {
+   "when": "2026-10-25T20:39:16",
+   "by": "lead",
+   "cycle": "20261025-203619-c1",
+   "what": "read: E120 counted the bundles (175 of 483 removed nets ran in 62 parallel bundles on 41 boards) but did not compare. E122's first step does: each removed bundle is put back together (each next wire is pulled to run beside the one just laid) against one wire at a time, counting how many are laid le…"
   }
  ]
 }

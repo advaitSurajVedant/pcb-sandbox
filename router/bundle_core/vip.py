@@ -131,6 +131,63 @@ def via_in_pad(ck, ix, d, c, layers, rec=None, max_exp=48000):
     return None
 
 
+ON121 = os.environ.get("PCB_E121", "0") == "1"
+
+
+class _NoPads:
+    """ck view with no pads (the via sits inside its own pad; foreign pads were checked by _via_ok_in_pad)."""
+    def __init__(self, ck):
+        self._ck = ck
+        self.pads = [((1e9, 1e9, 1e9, 1e9), ())] * len(ck.pads)
+
+    def __getattr__(self, k):
+        return getattr(self._ck, k)
+
+
+def preplace(ck, ix, d, conns, layers_of, rec_out):
+    """E121 (PCB_E121=1 with PCB_E119=1): one pass over the connections BEFORE any track: for each whose pad is sealed
+    (coarse region under SEALED cells) place the in-pad via (candidates and exact checks of via_in_pad, against the
+    board and the vias placed so far in this pass; other spots on a conflict). Placed vias go into ck.vias, so they are
+    obstacles for every later track. Returns {conn id: (P, O, V, kind, other layer)}; rec_out: one dict per sealed conn."""
+    via = d.get("via")
+    pre = {}
+    if not via:
+        return pre
+    cs = ck.w + ck.c
+    for c in conns:
+        a, b, net = c["a"], c["b"], c["net"]
+        ex = (a, b)
+        for layer in layers_of(net):
+            if not (L._pad_on_layer(ck, a, layer) and L._pad_on_layer(ck, b, layer)):
+                continue
+            reg = {id(p): exits.region(ck, ix, layer, net, p, ex, cs) for p in (a, b)}
+            sealed = [p for p in (a, b) if reg[id(p)] < exits.SEALED]
+            if not sealed:
+                continue
+            P = sealed[0]
+            O = b if P is a else a
+            why = {}
+            got = None
+            for kind, V in _cands(ck, ix, P, net, via[0]):
+                r = _via_ok_in_pad(ck, ix, V, net, via, ex)
+                if r:
+                    why[r] = why.get(r, 0) + 1
+                    continue
+                got = (kind, V)
+                break
+            rec = {"conn": c["id"], "net": net, "sealed_cells": reg[id(P)], "refused": why}
+            if got:
+                kind, V = got
+                ck.vias.append((V, net))
+                pre[c["id"]] = (P, O, V, kind, "B.Cu" if layer == "F.Cu" else "F.Cu")
+                rec.update(placed=True, kind=kind, via=[round(V[0], 3), round(V[1], 3)])
+            else:
+                rec["placed"] = False
+            rec_out.append(rec)
+            break
+    return pre
+
+
 def log(c, rec):
     import json
     f = os.environ.get("PCB_E119_LOG")

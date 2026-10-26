@@ -19,11 +19,11 @@
    "note": "Step 1 GATE FAILED: headroom 3 of 151 sampled picks (2%, bar 10%); score-only 2 of 151. Env: router/learn/restore/env.py; 75 training boards, 75 authors (PSLab, P8000, karabas-nano excluded), 483 nets removed, 623 connections (8560 board total, ~7%). Finisher restored 324 picks (199 more removed co…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pick among legal paths is not where we lose, and the partial-score label can't tell picks apart: on 75 designer boards (75 authors) with 623 connections removed (7%), the E085 finisher put back 324; 151 picks had a choice and another candidate beat the shortest on 3 (2%, gate 10%). The partial score saturates (1Bitsy 0.9875 with 16 of 160 open), so ties dominate. The part that fails is the fi…",
  "created": "2026-10-25T20:03:18",
  "by": "lead",
  "cycle": "20261025-195841-c1",
@@ -61,10 +61,17 @@
    "by": "lead",
    "cycle": "20261025-195841-c1",
    "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-25T20:38:13",
+   "by": "lead",
+   "cycle": "20261025-203619-c1",
+   "what": "stopped: The pick among legal paths is not where we lose, and the partial-score label can't tell picks apart: on 75 designer boards (75 authors) with 623 connections removed (7%), the E085 finisher put back 324; 151 picks had a choice and another candidate beat the shortest on 3 (2%, gate 10%). The…"
   }
  ],
  "directives": [
   "D006",
   "D003"
- ]
+ ],
+ "ended": "2026-10-25T20:38:13"
 }
