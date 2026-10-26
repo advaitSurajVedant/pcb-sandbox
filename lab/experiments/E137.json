@@ -23,6 +23,12 @@
    "cycle": "20261026-051348-c1",
    "by": "builder",
    "note": "PSLab only: oracle 228/228 v40 window segments accepted at 0.5-cell tol (219/228 at 0); put-back 7/12 windows whole, 0 new DRC except 2 dangling; fails are walled pad stubs and capped long nets; karabas, P8000 not run"
+  },
+  {
+   "when": "2026-10-26T06:07:24",
+   "cycle": "20261026-053127-c1",
+   "by": "builder",
+   "note": "Step 1 gate: put-back whole PSLab 7/12, karabas 0/19, P8000 0/14 (16% overall, under 50%) -> STOP. Oracle at zero margin 84-88% on karabas/P8000 (under 95%); all caps/walled at stubs; no new DRC but no connections laid there."
   }
  ],
  "status": "running",
