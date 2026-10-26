@@ -85,10 +85,17 @@
    "by": "lead",
    "cycle": "20261026-094951-c1",
    "what": "budget +2: Model passed held-out (0.821 vs bar 0.668, plain rule 0.618) at step 3 of 4; the use test needs its arms written and dry-checked (step 4), a launch shared with E143's job, and a read (steps 5-6). Extended once."
+  },
+  {
+   "when": "2026-10-26T11:33:03",
+   "by": "lead",
+   "cycle": "20261026-113001-c1",
+   "what": "also carries out D012"
   }
  ],
  "directives": [
-  "D009"
+  "D009",
+  "D012"
  ],
  "card": {
   "task": "For each signal net of an unplaced-routing board: will the designer keep it on one layer with no via (yes/no), and which outer layer",
