@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E140 searched one take-back share for all boards; this stops searching the share and chooses per board, by a board fact or by running both and keeping the better.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T14:16:52",
+   "cycle": "20261026-141055-c1",
+   "by": "builder",
+   "note": "fact table, per-board plan choice, dry"
+  },
+  {
+   "when": "2026-10-26T14:21:15",
+   "cycle": "20261026-141055-c1",
+   "by": "builder",
+   "note": "fact table, side-by-side pick built and dried"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
