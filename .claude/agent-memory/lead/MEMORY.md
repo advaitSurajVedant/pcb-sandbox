@@ -1,7 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
 - [PLAN: FR's own imported copper breaks its DSN rule (E147 32/42 track-track, 8 shorts, 0.119 of 0.2032) → off-cap width/import diagnose (E150) before the delete fix](plan_router_breaks_own_rule_check_width_import_first.md) — 10-26
-- [PLAN: learned model's dry all one class on a board the designer contradicts (E149 120-ch 1.0 vs 285 vias, 2017 re-save) → label-check step before launch](plan_model_all_yes_on_board_check_vs_designer_labels.md) — aks9 10-26
+- [PLAN: learned model all one class on a board the designer contradicts (E149 120-ch) → label check first; was a pad-only model limit: keep as control, card --failure](plan_model_all_yes_on_board_check_vs_designer_labels.md) — aks9 10-26
 - [PLAN: accepted tools/ RFC not yet in the tool (2 builder jobs: gpu-run still 1/role, 2 total, Referee holds one) → rg the tool before a spec relies on it](plan_accepted_rfc_check_tool_before_spec.md) — E149 10-26
 - [PLAN: "run both, keep better" version (E148 v40+plan in parallel) → pre-rule wall time ≤ e13 budget + v40-arm contention check in the read](plan_side_by_side_pick_contention_walltime_prerule.md) — 10-26
 - [PLAN: every knob arm trades boards (E140 K15 PSLab 11/karabas 143) → stop, choose per board (E148); good model, hard use fails → softer use (E149); Bash guard: no $VAR/functions](plan_knob_splits_boards_choose_per_board_and_bash_guard.md) — 10-26
