@@ -594,3 +594,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-25 13:37 | referee | ok | 2 | 4/391 (46.5k) | 0 | 0 | fa82de22 | `eval/VERSION` reads `e099`, not `e13`, so I can't cut the release. Only the human can wr… |
 | | logbook | | | | | | 44593cd1 | run history and failures updated |
 
+job-wait e13-v40-20261026-031920 51
