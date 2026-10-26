@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When we move routes to make room for a new one, move whole bundles together where we can; this applies to later adjustments, not only to the first routing.",
- "plan": "Lifting a blocked connection with the bundles in its way and laying them again failed in E132 because our re-lay tool could not even lay the first wire back (31-33 failures on two boards). E134 first gives that tool each board's own spacing rules and a finer grid and checks it can put a lifted bundle window back, then compares orders. First step: that check, in the builder step after E133.",
+ "plan": "Moving bundles together during repairs needs a tool that can lift a crowded patch and lay it again. Our tool could not put back a single lifted patch on three boards (0 of 22), because it gave every connection the widest track and the largest spacing used anywhere on the board. New experiment E137: give each connection its own width and spacing, first check the tool accepts the router's own legal copper, then check it puts lifted patches back; only then compare moving the bundles together against moving one connection at a time on the 62 connections blocked by other wires. First step this cycle or next, after the main bet's step.",
  "question": "",
  "experiments": [
   "E059",
@@ -45,7 +45,8 @@
   "E127",
   "E108",
   "E132",
-  "E134"
+  "E134",
+  "E137"
  ],
  "result": "",
  "owner_note": "",
@@ -391,6 +392,18 @@
    "by": "lead",
    "cycle": "20261026-031951-c1",
    "what": "read: Lifting a blocked connection with the bundles in its way and laying them again failed in E132 because our re-lay tool could not even lay the first wire back (31-33 failures on two boards). E134 first gives that tool each board's own spacing rules and a finer grid and checks it can put a lifte…"
+  },
+  {
+   "when": "2026-10-26T04:03:08",
+   "by": "lead",
+   "cycle": "20261026-040114-c1",
+   "what": "experiment E137: Re-lay engine with each net's own width and clearance, checked on v40's own copper, then bundle re-lay orders"
+  },
+  {
+   "when": "2026-10-26T04:03:08",
+   "by": "lead",
+   "cycle": "20261026-040114-c1",
+   "what": "read: Moving bundles together during repairs needs a tool that can lift a crowded patch and lay it again. Our tool could not put back a single lifted patch on three boards (0 of 22), because it gave every connection the widest track and the largest spacing used anywhere on the board. New experiment…"
   }
  ]
 }

@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "For the network training, spend more thought on the data and the training method first, and look at how similar programs do it, before training.",
- "plan": "E134 trains a ranker of re-lay orders, the way some detailed routers learn which net to lay next, on windows from our runs and from designers' boards with nets removed, labelled by the partial score, and compares it with the best plain order on boards it did not train on. It trains only if step 1 shows, with a re-lay tool that works, that a better order exists.",
+ "plan": "The network that would learn the best re-lay order has nothing to learn from yet: our re-lay tool could not put back even the router's own copper, so no order could be scored. New experiment E137 fixes the tool first (each connection's own width and spacing, checked on the router's own copper), then compares plain orders; the network trains only if some order beats the plain ones, the way some detailed routers learn which net to lay next, on patches from our runs, judged on boards it never saw, with a model card.",
  "question": "",
  "experiments": [
   "E076",
@@ -19,7 +19,8 @@
   "E127",
   "E108",
   "E132",
-  "E134"
+  "E134",
+  "E137"
  ],
  "result": "",
  "owner_note": "",
@@ -143,6 +144,12 @@
    "by": "lead",
    "cycle": "20261026-031951-c1",
    "what": "read: E134 trains a ranker of re-lay orders, the way some detailed routers learn which net to lay next, on windows from our runs and from designers' boards with nets removed, labelled by the partial score, and compares it with the best plain order on boards it did not train on. It trains only if st…"
+  },
+  {
+   "when": "2026-10-26T04:03:08",
+   "by": "lead",
+   "cycle": "20261026-040114-c1",
+   "what": "read: The network that would learn the best re-lay order has nothing to learn from yet: our re-lay tool could not put back even the router's own copper, so no order could be scored. New experiment E137 fixes the tool first (each connection's own width and spacing, checked on the router's own copper…"
   }
  ]
 }
