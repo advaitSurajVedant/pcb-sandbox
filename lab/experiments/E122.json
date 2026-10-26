@@ -1,0 +1,63 @@
+{
+ "id": "E122",
+ "title": "Dense-window restore: remove every net in one window of a designer board so put-back picks compete; learn the pick from a laid-only partial score",
+ "directive": "D009",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "E120 found no headroom because 7% of nets removed across the whole board never compete and its partial score counts still-routable opens as done; with every net removed inside one window (dense, like Router v40's crowded via and wires opens) and a label that counts only legally laid connections, the pick among legal paths matters, and a small value net picks better than the shortest.",
+ "change": "router/learn/restore/env.py: a window mode (remove every net with copper inside a 15 to 25 mm square around a dense spot; training authors only, PSLab, P8000, karabas-nano excluded); label = removed connections laid legally after the pick and plain picks for the rest, divided by removed (no live term); candidate list unchanged (up to 8 legal paths). Only if the gate passes: a small value net on E076's corridor tiles plus candidate features, and an opt-in learned pick in the finisher, default off. Two measures in step 1: (i) for each removed connection that gets no legal candidate, replay the designer's own path through the finisher's legality check and count pass or fail by rule; (ii) D003: put each removed bundle back together (each next net of the bundle gets a cost bonus for running at…",
+ "check": "Step 1 gate: on 40 or more training boards in window mode, another candidate beats the shortest on 10% or more of the picks that have a choice, by the laid-only label; else stop. (a) on 40 or more unseen authors' boards, the learned pick lays at least 5 points more of the removed connections legally than the shortest pick; (b) on stored Router v40 PSLab, karabas-nano, P8000, the finisher with the learned pick closes 10 or more more of the 114 via and wires opens than with the plain pick, 0 new shorts or KiCad DRC errors.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E120 removed 7% of nets spread over the whole board, so picks never competed, and its label counted still-routable opens as done (1Bitsy 0.9875 with 16 of 160 open). This removes every net in one window (dense competition, like our crowded opens), labels only legally laid connections, and replays the designer's own path for the connections that got no candidate to find which rule refuses it.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T20:39:05",
+ "by": "lead",
+ "cycle": "20261025-203619-c1",
+ "similar": [
+  {
+   "id": "E120",
+   "score": 0.66
+  },
+  {
+   "id": "E084",
+   "score": 0.38
+  },
+  {
+   "id": "E063",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on PSLab, karabas-nano, P8000: Router v40 leaves 114 opens there by autopsy (via 37+15+0, wires 24+21+17); on designer boards E120's finisher put back only 324 of 623 removed connections (199 got no legal candidate) and its shortest pick lost to another candidate on 3 of 151 (2%)",
+ "history": [
+  {
+   "when": "2026-10-25T20:39:05",
+   "by": "lead",
+   "cycle": "20261025-203619-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-25T20:39:16",
+   "by": "lead",
+   "cycle": "20261025-203619-c1",
+   "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-25T20:39:16",
+   "by": "lead",
+   "cycle": "20261025-203619-c1",
+   "what": "also carries out D003"
+  }
+ ],
+ "directives": [
+  "D006",
+  "D003"
+ ]
+}

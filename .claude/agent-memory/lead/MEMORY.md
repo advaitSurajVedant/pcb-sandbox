@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: learn gate no headroom (E120 2%) but 199/623 designer conns had no candidate → stop, E122: window removal + laid-only label + designer-path replay by rule](plan_learn_gate_no_headroom_check_candidates_not_picks.md) — D003/6/9 10-25
 - [PLAN: fix passes alone, fails with all nets competing (E119 41/41 → 24/59, vias lost to earlier tracks) → stop, reserve-first exp (E121); note = exp step --note](plan_lone_fix_fails_under_competition_place_reserved_first.md) — 10-25
 - [PLAN: learn use fails at step reach (E115 tried 7/29, 1 vs plain 2) → stop; new learn exp changes signal+env: nets removed from designer boards, partial-score label (E120)](plan_learn_use_fails_at_reach_change_signal_restore_env.md) — D003/6/9 10-25
 - [PLAN: pad exit lays nets only through other pads' mask (E118 31/41, all solder_mask_bridge = counted) → stop, copy designer's via-in-pad (E119)](plan_exit_fails_on_mask_bridge_copy_designer_via_in_pad.md) — 10-25
