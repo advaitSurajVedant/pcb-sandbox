@@ -63,8 +63,13 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     plan_info = None
     if os.environ.get("PCB_E136") == "1":   # E136: via-free first pass + grouped layer change, laid before Freerouting
         tp = time.monotonic()
+        orig_inp = inp
         inp, plan_info = _e136_plan(inp, out, budget_s)
         arm = os.environ.get("PCB_E138_ARM", "")   # E138 (default off): A = Freerouting keeps v40's full clock on top of the plan's time; B = A + DRC-bad plan copper removed
+        take = os.environ.get("PCB_E140_ARM", "")   # E140 (default off): T/U = take back planned nets crossing a left connection (U: + their bundle), then arm A's clock
+        if take in ("T", "U") and plan_info and "error" not in plan_info:
+            plan_info["e140"] = _e140_take(inp, take, orig_inp)
+            arm = arm or "A"
         if arm in ("A", "B"):
             if arm == "B" and plan_info and "error" not in plan_info:
                 plan_info["e138_removed"] = _e138_strip(inp)
@@ -104,6 +109,21 @@ def _e136_plan(inp, out, budget_s: float):
         return inp, {"error": "plan failed"}
     print("e136: " + json.dumps(st), file=sys.stderr, flush=True)
     return str(dst), st
+
+
+def _e140_take(plan, arm, src) -> dict:
+    """E140: take planned nets back (router/fr_keepout/e140_take.py, KiCad's python); the input board is the original of the plan."""
+    root = Path(__file__).resolve().parents[2]
+    r = subprocess.run(["/usr/bin/python3", "-c", "import sys,json,os;from router.fr_keepout.e140_take import take;"
+                        "r=take(sys.argv[1],sys.argv[2],sys.argv[3]);sys.stdout.write('\\n'+json.dumps(r)+'\\n');sys.stdout.flush();os._exit(0)",
+                        str(plan), arm, str(src)], cwd=root, capture_output=True, text=True)
+    try:
+        st = json.loads([ln for ln in r.stdout.splitlines() if ln.startswith("{")][-1])
+        st.pop("nets", None)
+        print("e140: " + json.dumps(st), file=sys.stderr, flush=True)
+        return st
+    except Exception:  # noqa: BLE001
+        return {"error": (r.stderr or "")[-200:]}
 
 
 def _e138_strip(plan) -> dict:

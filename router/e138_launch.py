@@ -35,12 +35,14 @@ for short, bid in BOARDS.items():
         if inp.with_suffix(ext).exists():
             shutil.copyfile(inp.with_suffix(ext), src.with_suffix(ext))
     out = d / "routed.kicad_pcb"
-    env = dict(os.environ, PCB_E136="1", PCB_E138_ARM=ARM, PCB_STAGES="1")
+    env = dict(os.environ, PCB_E136="1", PCB_E138_ARM="A" if ARM in ("T", "U") else ARM, PCB_STAGES="1")
+    if ARM in ("T", "U"):   # E140: take-back arm T or U (arm A's clock)
+        env["PCB_E140_ARM"] = ARM
     cmd = ["uv", "run", "python", "-m", "router.fr_keepout", str(src), str(out), BUDGET, "0"] + V40
     t = time.time()
     if mode == "dry":
         r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=400)
-        lg = [ln[:170] for ln in (r.stderr + r.stdout).splitlines() if "e138" in ln or "e136:" in ln][:3]
+        lg = [ln[:170] for ln in (r.stderr + r.stdout).splitlines() if "e138" in ln or "e136:" in ln or "e140" in ln or "Error" in ln][:5]
         res[ARM + "-" + short] = {"rc": r.returncode, "s": round(time.time() - t), "log": lg}
         continue
     subprocess.run(cmd, env=env, timeout=int(BUDGET) + 900)

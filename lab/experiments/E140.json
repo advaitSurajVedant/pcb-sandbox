@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E074 laid a coarse plan's wires for every connection before Freerouting, and E136/E138 laid every via-free connection that fits: both kept wires that wall in what they left. This takes back exactly the planned wires that cross the connections the plan left, so Freerouting gets their corridors.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T07:40:12",
+   "cycle": "20261026-073505-c1",
+   "by": "builder",
+   "note": "take-back arms T/U: count removals on stored plan copper, add env-flag, dry-run PSLab"
+  },
+  {
+   "when": "2026-10-26T07:43:51",
+   "cycle": "20261026-073505-c1",
+   "by": "builder",
+   "note": "counted T/U removals on stored E138 plans (PSLab 244/260 of 339 planned conns, karabas 350/351 of 468); flag PCB_E140_ARM wired, PSLab dry-run ok (rc2 same as arm A at 20 s)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
