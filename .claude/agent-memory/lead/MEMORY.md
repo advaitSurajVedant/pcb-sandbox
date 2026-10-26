@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: run-both pick right 6/6 but over time + arms slow each other (E148) → sequential, plan first ≤half; type winning arm's DRC (PSLab 521) first](plan_run_both_arms_over_time_go_sequential_check_drc.md) — 10-26
 - [PLAN: diagnose pre-rules a fix but cap full + builder waits on job (E150 → segment delete) → stop, queue fix for next slot; no 4th diagnose; FR THREADS=1](plan_cap_full_fix_ready_builder_idle_queue_not_diagnose.md) — 10-26
 - [PLAN: FR's own imported copper breaks its DSN rule (E147 32/42 track-track, 8 shorts, 0.119 of 0.2032) → off-cap width/import diagnose (E150) before the delete fix](plan_router_breaks_own_rule_check_width_import_first.md) — 10-26
 - [PLAN: learned model all one class on a board the designer contradicts (E149 120-ch) → label check first; was a pad-only model limit: keep as control, card --failure](plan_model_all_yes_on_board_check_vs_designer_labels.md) — aks9 10-26
