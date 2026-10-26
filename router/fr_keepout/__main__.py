@@ -579,7 +579,10 @@ def _e142_plan(inp, text: str) -> dict:
     sys.path.insert(0, str(sd))
     try:
         import e142_plan
-        plan, rows = e142_plan.plan_nets(inp)
+        if os.environ.get("PCB_LAYER_PLAN_FILE"):  # E145: a plan made elsewhere (learned one-layer nets)
+            plan, rows = json.loads(Path(os.environ["PCB_LAYER_PLAN_FILE"]).read_text()), []
+        else:
+            plan, rows = e142_plan.plan_nets(inp)
     finally:
         sys.path.remove(str(sd))
     text2, st = e142_layers.apply(text, plan)

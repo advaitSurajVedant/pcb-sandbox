@@ -29,6 +29,12 @@
    "cycle": "20261026-094339-c1",
    "by": "builder",
    "note": "s2: logistic eval bal acc 0.821 (train 0.813; MLP 0.816/0.854) vs bar 0.668, rule 0.618, order test 0.529: passes. Carried by crossings, all-pads-one-side, bundle. By band <=40: 0.72, 41-150: 0.80, >150: 0.84. Layer pick model 0.872 vs side-most-pads 0.934: no gain, use the plain pick. Preds: pred_…"
+  },
+  {
+   "when": "2026-10-26T10:02:18",
+   "cycle": "20261026-095623-c1",
+   "by": "builder",
+   "note": "s4: use-test arm 'e145' added to router/e143_launch.py (plan: scripts/e145_plan.py, env PCB_LAYER_PLAN_FILE read in fr_keepout; out runs/builder/e145/use/). ExG dry 110s informational vs off: 51 predicted one-layer nets (all F), held on one layer no via 28 -> 47, vias 92 -> 47; but open 29 -> 53 (p…"
   }
  ],
  "status": "running",
