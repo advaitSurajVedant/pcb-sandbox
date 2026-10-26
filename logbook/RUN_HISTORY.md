@@ -594,3 +594,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-25 20:35 | referee | ok | 3 | 6/765 (75.8k) | 0 | 0 | 478568eb | I scored nothing this step. Both pending versions, `fr-keepout@v49` and `fr-keepout@v52`,… |
 | | logbook | | | | | | 78ad95e3 | run history and failures updated |
 
+job-wait e13-v40-20261026-031920 97
