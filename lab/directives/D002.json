@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: lay connections as parallel buses and keep few small gaps, so repairs cost less and whole sections are easier to move.",
- "plan": "Searched alone, none of the 41 skipped bus connections on the 120-channel board finds a path (E114), so our bus router's own rules shut them in, not other nets. E116 finds where each lone search is sealed off (at a pad, a wall across the board, or the end test); its answer picks the fix for the next main experiment.",
+ "reading": "Route the way people do: lay connections in parallel buses and avoid small leftover gaps, so repairs cost less and whole sections can be moved as a block.",
+ "plan": "E116 found why our bus router skips 41 of the 59 bus connections on the 120-channel board: one end pad of each is ringed by its neighbours' clearance on our coarse grid, so the search can never leave it. E118 (the main bet) gives each sealed pad a legal exit found at a fine step (normal width, then the board's narrowest allowed width near the pad, then the other layer or a via), and records what the designer did at those pads. First step: the exit finder and the test on those 41 alone; bar 25 of 41 laid (now 0).",
  "question": "",
  "experiments": [
   "E059",
@@ -40,7 +40,8 @@
   "E112",
   "E113",
   "E114",
-  "E116"
+  "E116",
+  "E118"
  ],
  "result": "",
  "owner_note": "",
@@ -386,6 +387,18 @@
    "by": "lead",
    "cycle": "20261025-180510-c1",
    "what": "read: Searched alone, none of the 41 skipped bus connections on the 120-channel board finds a path (E114), so our bus router's own rules shut them in, not other nets. E116 finds where each lone search is sealed off (at a pad, a wall across the board, or the end test); its answer picks the fix for t…"
+  },
+  {
+   "when": "2026-10-25T18:44:22",
+   "by": "lead",
+   "cycle": "20261025-184028-c1",
+   "what": "experiment E118: Bus router escapes sealed pads: a fine-step legal exit from each pad its grid seals, then the normal search"
+  },
+  {
+   "when": "2026-10-25T18:44:27",
+   "by": "lead",
+   "cycle": "20261025-184028-c1",
+   "what": "read: E116 found why our bus router skips 41 of the 59 bus connections on the 120-channel board: one end pad of each is ringed by its neighbours' clearance on our coarse grid, so the search can never leave it. E118 (the main bet) gives each sealed pad a legal exit found at a fine step (normal width…"
   }
  ]
 }

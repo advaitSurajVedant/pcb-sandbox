@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:01",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "Plan routes at a high level as people do: bundle connections and group vias, so fewer problems come later; perhaps route as much as possible with no vias first, then add vias in groups.",
- "plan": "Our bus router lays its buses with no vias but skips 59 connections on the 120-channel board; searched alone none of them fits (E114), so its own rules shut them in. E116 finds which rule; that fix decides how the via-free bus is laid before Router v40 adds the rest.",
+ "reading": "Plan routes at a high level like a designer: bundle the routes and group the vias so fewer problems come up later; lay as much as possible without vias first.",
+ "plan": "Our bus router lays its buses without vias but skips 59 connections on the 120-channel board; 41 are shut in at one pad by our coarse grid (E116). E118 tries a via-free exit first (fine step, then narrower near the pad) and a via only when no via-free exit fits, so vias stay few and next to the pad rows. First step: the exit finder and the test on those 41 alone.",
  "question": "",
  "experiments": [
   "E080",
@@ -15,7 +15,8 @@
   "E084",
   "E091",
   "E114",
-  "E116"
+  "E116",
+  "E118"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -97,6 +98,12 @@
    "by": "lead",
    "cycle": "20261025-180510-c1",
    "what": "read: Our bus router lays its buses with no vias but skips 59 connections on the 120-channel board; searched alone none of them fits (E114), so its own rules shut them in. E116 finds which rule; that fix decides how the via-free bus is laid before Router v40 adds the rest."
+  },
+  {
+   "when": "2026-10-25T18:44:27",
+   "by": "lead",
+   "cycle": "20261025-184028-c1",
+   "what": "read: Our bus router lays its buses without vias but skips 59 connections on the 120-channel board; 41 are shut in at one pad by our coarse grid (E116). E118 tries a via-free exit first (fine step, then narrower near the pad) and a via only when no via-free exit fits, so vias stay few and next to t…"
   }
  ]
 }

@@ -12,11 +12,11 @@
  "why_new": "E111 checked each shifted segment against vias already on the board and the 13 rejects stayed identical, so its check never met them. This one first tags which object makes each cut (all 13 cut a via of the net being freed; 8 at pad ends) and checks that object.",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Not run (0 of 2 steps): stopped to free its slot for the main bet's pad-exit fix that E116 called for. Its finding (all 13 of E111's thrown-out bundle moves cut a via of the very connection being freed, 8 at pad ends) goes into E115: it moves the blocker first and lays the freed connection only after, so that via is never in the way; D003 (move bundles together) moves to E115.",
  "created": "2026-10-25T18:29:41",
  "by": "lead",
  "cycle": "20261025-182714-c1",
@@ -42,6 +42,13 @@
    "by": "lead",
    "cycle": "20261025-182714-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-25T18:44:22",
+   "by": "lead",
+   "cycle": "20261025-184028-c1",
+   "what": "stopped: Not run (0 of 2 steps): stopped to free its slot for the main bet's pad-exit fix that E116 called for. Its finding (all 13 of E111's thrown-out bundle moves cut a via of the very connection being freed, 8 at pad ends) goes into E115: it moves the blocker first and lays the freed connection…"
   }
- ]
+ ],
+ "ended": "2026-10-25T18:44:22"
 }

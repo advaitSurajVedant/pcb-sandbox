@@ -31,11 +31,11 @@
    "note": "RESULT reading (a): 41/41 nets: pad b region is 49 cells (inside its own pad), 100% of its boundary is other pads' clearance (1312 cells); pad a region ~15.5k cells never reaches b (closest 3.9mm). Control 5/5 laid: both regions ~15.6k cells and meet (closest 0.15mm). Grid step 0.356, w 0.178, clea…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our bus router's grid is the part that fails on 120-channel, not the board: all 41 sealed nets are closed at one pad (pad b): its reachable region is 49 grid cells, all inside the pad, and 100% of its boundary is other pads' clearance on the 0.356 mm grid (track 0.178, clearance 0.178, pad clearance 0.264); pad a's region (~15.5k cells) is open but never gets within 3.9 mm of b. Control: 5 laid n…",
  "created": "2026-10-25T18:07:25",
  "by": "lead",
  "cycle": "20261025-180510-c1",
@@ -67,9 +67,16 @@
    "by": "lead",
    "cycle": "20261025-180510-c1",
    "what": "also carries out D008"
+  },
+  {
+   "when": "2026-10-25T18:44:22",
+   "by": "lead",
+   "cycle": "20261025-184028-c1",
+   "what": "stopped: Our bus router's grid is the part that fails on 120-channel, not the board: all 41 sealed nets are closed at one pad (pad b): its reachable region is 49 grid cells, all inside the pad, and 100% of its boundary is other pads' clearance on the 0.356 mm grid (track 0.178, clearance 0.178, pad…"
   }
  ],
  "directives": [
   "D008"
- ]
+ ],
+ "ended": "2026-10-25T18:44:22"
 }

@@ -11,8 +11,21 @@
  "why_budget": "1 step: held-out check + finisher step + plain arm on stored runs (foreground, no Freerouting); 1 step: fixes and the 3-board run; 1 spare for registering a version",
  "why_new": "The corridor network was used to lay wires before Freerouting (E076), to place vias (E084) and to steer the bus core's layer (E098); never to move a blocking wire after Freerouting, and no step has accepted a move by the partial score.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T18:46:21",
+   "cycle": "20261025-184028-c1",
+   "by": "builder",
+   "note": "held-out author check; build corridor-guided bundle rip-up finisher + plain arm; run on 3 boards"
+  },
+  {
+   "when": "2026-10-25T19:32:23",
+   "cycle": "20261025-184028-c1",
+   "by": "builder",
+   "note": "Step 1 result: authors check OK (all 3 boards in E076 excluded sets, none in train). Built router/bundle_finish/corridor_rip.py (rip blocker bundle, legal reroute around a reserved strip of the freed path, then lay it; arms corridor/plain; keep if DRC no worse, opens drop, partial rises). 300 s smo…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
@@ -48,9 +61,16 @@
    "by": "lead",
    "cycle": "20261025-175005-c1",
    "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-25T18:44:27",
+   "by": "lead",
+   "cycle": "20261025-184028-c1",
+   "what": "also carries out D003"
   }
  ],
  "directives": [
-  "D006"
+  "D006",
+  "D003"
  ]
 }

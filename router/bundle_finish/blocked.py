@@ -181,12 +181,19 @@ class Model:
             if sign > 0 and tgt is soft:
                 lab[ly][xs, ys] = self.bundle.get(i, -1 - i)
 
-    def solve(self, net, pa, pb, max_exp=600000, la=None, lb=None):
-        """Cheapest path pa -> pb for `net`; own-net copper is free. Returns dict."""
+    def solve(self, net, pa, pb, max_exp=600000, la=None, lb=None, strict=False, extra_hard=None, costmap=None, viacost=None):
+        """Cheapest path pa -> pb for `net`; own-net copper is free. Returns dict.
+        E115 (all default off): strict = other nets' tracks are walls too (a legal route, no crossing); extra_hard =
+        (2,nx,ny) bool cells that are walls; costmap = (2,nx,ny) float step-cost multiplier; viacost = (nx,ny) added to a via."""
         hard, soft, lab = self.hard.copy(), self.soft.copy(), self.lab
         for i, it in enumerate(self.items):
             if it[3] == net:
                 self._stamp(i, -1, (hard, soft, lab))
+        if strict:
+            hard += (soft > 0).astype(hard.dtype)
+            soft[:] = 0
+        if extra_hard is not None:
+            hard += extra_hard.astype(hard.dtype)
         # board edge: outside the bbox margin is a wall
         cell = self.cell
         m = int((self.w / 2 + 0.3) / cell)
@@ -215,10 +222,11 @@ class Model:
                                 hm[x, y] = True
         ix = lambda p: (int((p[0] - self.x0) / cell), int((p[1] - self.y0) / cell))
         a, g = ix(pa), ix(pb)
-        if la is not None:   # open the pad's own mouth: neighbours' clearance must not wall the ends in
+        if la is not None or lb is not None:   # open the pad's own mouth: neighbours' clearance must not wall the ends in
             r = max(1, int(self.mouth / cell))
             for (cx, cy), L in ((a, la), (g, lb)):
-                hard[L, max(0, cx - r):cx + r + 1, max(0, cy - r):cy + r + 1] = 0
+                for LL in ((0, 1) if L is None else (L,)):   # E115: a via end opens both layers
+                    hard[LL, max(0, cx - r):cx + r + 1, max(0, cy - r):cy + r + 1] = 0
         hard[:, hm] += 1   # NPTH keep-out stays closed even at a pad's mouth
         starts = [(a[0], a[1], ly) for ly in ((0, 1) if la is None else (la,))]
         pq, best, prev = [], {}, {}
@@ -246,7 +254,7 @@ class Model:
                     continue
                 if NOCUT and dx and dy and (hard[ly, x + dx, y] > 0 or hard[ly, x, y + dy] > 0):
                     continue   # E101: a diagonal step may not cut the corner of a blocked cell
-                c2 = cst + st + (SOFT if soft[ly, nx_, ny_] > 0 else 0.0)
+                c2 = cst + (st if costmap is None else st * float(costmap[ly, nx_, ny_])) + (SOFT if soft[ly, nx_, ny_] > 0 else 0.0)
                 t = (nx_, ny_, ly)
                 if c2 < best.get(t, 1e18):
                     best[t] = c2
@@ -254,7 +262,7 @@ class Model:
                     heapq.heappush(pq, (c2 + 0.0, t))
             o = 1 - ly
             if hard[o, x, y] == 0 and hard[ly, x, y] == 0 and not nov[o][x, y] and not nov[ly][x, y]:
-                c2 = cst + VIA + (SOFT if soft[o, x, y] > 0 else 0.0)
+                c2 = cst + VIA + (0.0 if viacost is None else float(viacost[x, y])) + (SOFT if soft[o, x, y] > 0 else 0.0)
                 t = (x, y, o)
                 if c2 < best.get(t, 1e18):
                     best[t] = c2
