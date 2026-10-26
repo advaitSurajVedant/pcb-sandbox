@@ -11,8 +11,15 @@
  "why_budget": "s1 the rerun and the bundle-shift count (foreground on stored episodes); s2 spare for a rerun",
  "why_new": "E112/E113 switched the node cap on the bus core's lone nets on 120-channel; E122 found the misses but not why. This reruns the finisher's own candidate search on designers' window episodes where the designer's path is known to be legal, one limit at a time.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T21:30:12",
+   "cycle": "20261025-211825-c1",
+   "by": "builder",
+   "note": "E123 miss rerun, 125 misses (77 pass + 48 grid snap) on 59 window boards. Share found per switch (pass n77 / grid snap n48): node cap x4 0/0, x16 0/0 (so search size is NOT the cause); per-board deadline 0 by construction (candidates() has no deadline); site-try limit x4 2/0; designer layer sequenc…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

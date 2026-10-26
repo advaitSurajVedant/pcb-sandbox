@@ -29,6 +29,18 @@
    "cycle": "20261025-210927-c1",
    "by": "builder",
    "note": "Part B MET (runs/builder/e121/handoff.json): 120-channel, arm 3 (bus with in-pad vias first, then v40) 31 open (autopsy 33) vs arm 0 (v40 alone, same run) 73; 0 shorts, 0 KiCad DRC errors both. Via cause 3 (arm 0: 54; v40 earlier 48), free 27, wires 3. Vias 175 vs 100. Done-of-conns by stage arm 3:…"
+  },
+  {
+   "when": "2026-10-25T21:23:01",
+   "cycle": "20261025-211825-c1",
+   "by": "builder",
+   "note": "STEP 0 start: no-hint bus pass"
+  },
+  {
+   "when": "2026-10-25T21:26:09",
+   "cycle": "20261025-211825-c1",
+   "by": "builder",
+   "note": "STEP 0 no-hint bus pass: GATE MET; 60/60 sealed-pad connections with via (41 pads), 39/59 nets laid (all DRC-clean), 0 overlaps, 0 DRC errors, 126 vias, 87 s; with designer spots 41/41, 39/59. Dry run exits 0. Refusals none. e121_launch run/dry now unhinted (run-hint = oracle)."
   }
  ],
  "status": "running",

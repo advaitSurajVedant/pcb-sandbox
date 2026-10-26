@@ -1,11 +1,11 @@
 """E121 part A: bus pass (core-only) on 120-channel with PCB_E119=1 PCB_E121=1 (all sealed pads' in-pad vias first).
-usage: /usr/bin/python3 scripts/e121_bus.py [budget_s] -> runs/builder/e121/bus.json"""
+usage: /usr/bin/python3 scripts/e121_bus.py [budget_s] -> runs/builder/e121/bus_nohint.json"""
 import collections, json, os, re, subprocess, sys, time
 from pathlib import Path
 ROOT = Path("/home/advait/pcb-sandbox")
 src = ROOT / "runs/builder/e077/e092run/kitspace_120-channel-test-board/arm0"
 des = ROOT / "runs/builder/e077/e106run106/kitspace_120-channel-test-board/arm8/input.kicad_pcb"
-O = ROOT / "runs/builder/e121/bus"; O.mkdir(parents=True, exist_ok=True)
+O = ROOT / "runs/builder/e121/bus_nohint"; O.mkdir(parents=True, exist_ok=True)
 budget = sys.argv[1] if len(sys.argv) > 1 else "150"
 
 
@@ -23,7 +23,8 @@ for ext in (".kicad_pro", ".kicad_dru"):
 tr = O / "trace.jsonl"; tr.unlink(missing_ok=True)
 lg = O / "vip.jsonl"; lg.unlink(missing_ok=True)
 env = dict(os.environ, PCB_E091="1", PCB_E096="1", PCB_CORE_EXP_MULT="16", PCB_CORE_TRACE=str(tr), PCB_E119="1",
-           PCB_E121="1", PCB_E119_DES=str(des), PCB_E119_LOG=str(lg))
+           PCB_E121="1", PCB_E119_LOG=str(lg))
+env.pop("PCB_E119_DES", None)
 t = time.time()
 r = subprocess.run(["/usr/bin/python3", "-m", "router.bundle_core", str(src / "input.kicad_pcb"), str(O / "core.kicad_pcb"),
                     budget, "0", "--core-only"], capture_output=True, text=True, cwd=ROOT, env=env, timeout=1800)
@@ -59,5 +60,5 @@ out = {"seconds": round(sec), "summary": summ, "laid59": sum(n in laid for n in 
        "notlaid_reasons": dict(reasons), "vias_total": txt.count("(via"),
        "e121_sealed": len(pre), "e121_placed": sum(1 for v in pre if v.get("placed")),
        "e121_refusals": dict(collections.Counter(k for v in pre if not v.get("placed") for k in v.get("refused", {})))}
-json.dump(out, open(ROOT / "runs/builder/e121/bus.json", "w"), indent=1)
+json.dump(out, open(ROOT / "runs/builder/e121/bus_nohint.json", "w"), indent=1)
 print(json.dumps(out)[:900])
