@@ -7,6 +7,19 @@ import math
 import time
 from .model import side_mid
 from . import stubs, model
+import os
+
+# E113: default-off switch; multiplies the node caps of the bus router's path searches (1 = today's caps)
+EXP_MULT = max(1, int(os.environ.get("PCB_CORE_EXP_MULT", "1") or 1))
+
+
+def _trace(c, reason):
+    """E113: one JSON line per connection the direct pass could not lay (only when PCB_CORE_TRACE names a file)."""
+    f = os.environ.get("PCB_CORE_TRACE")
+    if f:
+        import json
+        with open(f, "a") as fh:
+            fh.write(json.dumps({"conn": c["id"], "net": c["net"], "reason": reason, "nodes": stubs.LAST_N[0]}) + "\n")
 
 
 def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_room=True, exits=()):
@@ -57,7 +70,7 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
             for layer in _layer_order(c["net"]):
                 if not (L._pad_on_layer(ck, a, layer) and L._pad_on_layer(ck, b, layer)):
                     continue
-                poly = stubs.stub(ck, ix, layer, c["net"], a, b, (a, b), step=ck.w + ck.c, max_exp=12000)
+                poly = stubs.stub(ck, ix, layer, c["net"], a, b, (a, b), step=ck.w + ck.c, max_exp=12000 * EXP_MULT)
                 if poly and len(poly) >= 2:
                     ck.keep_lane(poly, layer, c["net"])
                     lanes.append({"net": c["net"], "layer": layer, "poly": poly, "conn": cid, "src": "direct",
@@ -68,7 +81,7 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
             if not ok and d.get("via"):
                 res = stubs.route2(ck, ix, c["net"], a, b, d["via"])
                 if not res:
-                    res = stubs.route2(ck, ix, c["net"], a, b, d["via"], step=(ck.w + ck.c) / 2, max_exp=60000)
+                    res = stubs.route2(ck, ix, c["net"], a, b, d["via"], step=(ck.w + ck.c) / 2, max_exp=60000 * EXP_MULT)
                 if res:
                     runs, vs = res
                     wd = d.get("netcls", {}).get(c["net"], (d["width"],))[0]
@@ -85,6 +98,7 @@ def draw(d, ribbons, grid, placed, conns, astar_stubs=True, direct=True, free_ro
                 both = [ly for ly in ("F.Cu", "B.Cu") if L._pad_on_layer(ck, a, ly) and L._pad_on_layer(ck, b, ly)]
                 r = "no_common_layer" if not both else ("no_path_cap" if stubs.LAST_CAP[0] else "no_path_room")
                 why[r] = why.get(r, 0) + 1
+                _trace(c, r)
         if free_room and not (d.get("deadline") and time.monotonic() > d["deadline"]):
             todo = [c for c in conns if c["id"] not in {ln["conn"] for ln in lanes}]
             todo += list(exits)  # connections left to Freerouting: only checked that they keep a way out
@@ -127,13 +141,13 @@ def _probe(ck, ix, c, via, half=True, confine=None):
     a, b = c["a"], c["b"]
     for layer in _layer_order(c["net"]):
         if L._pad_on_layer(ck, a, layer) and L._pad_on_layer(ck, b, layer):
-            poly = stubs.stub(ck, ix, layer, c["net"], a, b, (a, b), step=ck.w + ck.c, max_exp=12000, confine=confine)
+            poly = stubs.stub(ck, ix, layer, c["net"], a, b, (a, b), step=ck.w + ck.c, max_exp=12000 * EXP_MULT, confine=confine)
             if poly and len(poly) >= 2:
                 return [(layer, poly)], []
     if via:
         res = stubs.route2(ck, ix, c["net"], a, b, via, confine=confine)
         if not res and half:
-            res = stubs.route2(ck, ix, c["net"], a, b, via, step=(ck.w + ck.c) / 2, max_exp=60000, confine=confine)
+            res = stubs.route2(ck, ix, c["net"], a, b, via, step=(ck.w + ck.c) / 2, max_exp=60000 * EXP_MULT, confine=confine)
         if res:
             return res[0], list(res[1])
     return None

@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: lay connections as parallel buses and keep small gaps between wires to a minimum, so repairs cost less and whole sections are easier to move later.",
- "plan": "Keeping only the designer's long parallel runs (trunks) takes the 120-channel board from 64 open connections to 5; keeping only the wiring next to the pads helps two other boards but breaks our clearance rules (E106). Next (E112, runs now): compare our bus router's trunks with the designer's net by net on that board, to see whether ours skip those nets, stay on one layer where the designer changes layer, or are lost later. Then one fix for that part as a counted experiment.",
+ "reading": "Route the way people do: lay connections as parallel buses and avoid small leftover gaps, so later repairs cost less and whole sections can be moved together.",
+ "plan": "Our bus router lays none of the 59 connections that the designer's long parallel runs close on the 120-channel board (Router v40 alone: 64 open; with the designer's runs: 5). Its path search gives up at a fixed limit on 60 of its 91 bus connections. E113 (a measurement, now) reruns it with a larger search limit: if it then lays 30 or more of them without new errors, the next main experiment makes the limit grow with the board and lets Router v40 finish after it.",
  "question": "",
  "experiments": [
   "E059",
@@ -37,7 +37,8 @@
   "E104",
   "E106",
   "E101",
-  "E112"
+  "E112",
+  "E113"
  ],
  "result": "",
  "owner_note": "",
@@ -347,6 +348,18 @@
    "by": "lead",
    "cycle": "20261025-172419-c1",
    "what": "read: Keeping only the designer's long parallel runs (trunks) takes the 120-channel board from 64 open connections to 5; keeping only the wiring next to the pads helps two other boards but breaks our clearance rules (E106). Next (E112, runs now): compare our bus router's trunks with the designer's…"
+  },
+  {
+   "when": "2026-10-25T17:33:53",
+   "by": "lead",
+   "cycle": "20261025-173136-c1",
+   "what": "experiment E113: Bus router's search limit on 120-channel: do the 59 skipped nets get laid when its path search may expand more nodes"
+  },
+  {
+   "when": "2026-10-25T17:34:05",
+   "by": "lead",
+   "cycle": "20261025-173136-c1",
+   "what": "read: Our bus router lays none of the 59 connections that the designer's long parallel runs close on the 120-channel board (Router v40 alone: 64 open; with the designer's runs: 5). Its path search gives up at a fixed limit on 60 of its 91 bus connections. E113 (a measurement, now) reruns it with a…"
   }
  ]
 }
