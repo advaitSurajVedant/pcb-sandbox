@@ -41,7 +41,7 @@ from eval import tidy  # noqa: E402,I001  (e12, pcb-932l: the tidiness numbers, 
 from eval import refill  # noqa: E402,I001  (e9, pcb-mrxc 2b-0a: zones refilled before DRC and connectivity)
 from eval.sexpr import Q
 
-EVALUATOR = "e12"
+EVALUATOR = "e13"
 DESIGNER_SUFFIX = ".designer.json"  # e9: the designer list beside a rule-set board's input (eval/rulesets.py)
 E9_DRU_MARK = "# e9 rule set"  # first comment of every e9 rule set's .kicad_dru (eval/rulesets.make)
 LEFT_OUT_KEEP = 50  # left-out errors kept in a row's detail (all are counted)

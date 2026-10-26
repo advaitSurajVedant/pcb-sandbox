@@ -581,3 +581,17 @@ except that its rows carry the shown block too.
 - **Canaries.** Copies of v37's 44 clean routes with zigzags (m3 and m2 up on every board; the rule reads m3 worse in
   every band, no) and with a via added to every net (m1 up, m7 not up); the designer's own numbers as a candidate read
   yes; A/A reads no (runs/referee/pcb-932l/s2/canaries.py). Tests: eval/tests/test_tidy.py.
+
+## 18. Each board's time budget (e13; eval/budget.py)
+
+Released with e13 (comms/rfc/2026-10-25-e13-release.md; the owner's time plan, program.md Goal contract "Time per board").
+e13 = e12 plus one change; no tier, flag or rule of tiers() changes, so a stored e12 row scores the same under e13.
+- **Routing budget** of a board = 3 s per required connection, at least 600 s and at most 7200 s, computed once from the
+  board's required connections and frozen per suite in eval/budget_records/<suite>.json (dev-v2-rs2, place-v2-rs2); a row
+  carries it as budget_s. Placing and routing together get twice that (a placer `route` seconds, the pinned inner router
+  `route` seconds).
+- **Scorer timeout** is the board's budget (no margin was ever added); it reaches the router as {budget_s}.
+- **Hidden test** applies the same rule, computed inside the holdout run from the board's required connections.
+- **Live** only when metrics.EVALUATOR is e13 or later (budget.live()); under e12 every number is the old one.
+- Runs made under e12 keep their numbers; promotions after e13 compare under e13 only (champions are re-run:
+  scoreboard/reports/e13-champion.md). Tests: eval/tests/test_budget.py.

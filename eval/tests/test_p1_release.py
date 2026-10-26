@@ -204,12 +204,15 @@ E12_READER_FILES = {
 # Evaluator e13 (pcb-d7l7; the owner's time plan of 2026-10-25): each board's time budget from its required
 # connections (eval/budget.py, its two frozen record files, its test); run_suite.py and holdout.py read it.
 E13_FILES = {
+    "eval/PROTOCOL.md": "a2c0fb21a11154bd307e6028c4dce9c2c1692974",
     "eval/budget.py": "7effb3f6ff786d7d7c6a37d60e1ecbd7b4639cf4",
     "eval/budget_records/dev-v2-rs2.json": "a3ca1e126d248fcba7913a2f2aef489723a724f1",
     "eval/budget_records/place-v2-rs2.json": "a1dc73c3f0ad3408c3ad3723578f61364790f222",
     "eval/holdout.py": "86f855c65a94deddc1bd856d163d7a128b8daab9",
+    "eval/metrics.py": "20dca74c83c2c7729bd7177f7539a0f607ff7ad8",
     "eval/run_suite.py": "5f08ba97a04dce2ac2f493f3a7e8d94ece5bf00a",
     "eval/tests/test_budget.py": "31f961efd4076487c5abf9e09d436e31d85bc916",
+    "eval/tests/test_holdout.py": "6a5cc06b05a7af8726a08e72c2d3ffcee876a3cf",
 }
 # the placement runners read the same budget; their only change.
 E13_READER_FILES = {
@@ -338,7 +341,7 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     # e12: the tidiness code, its two record files and its test are new; metrics.py, run_suite.py, test_w1_cases.py
     # and PROTOCOL.md (the one doc, pinned for the stage guard) replace e11's bytes
     assert [p for p in E12_FILES if p in EXEMPT] == ["eval/PROTOCOL.md"]
-    assert _blob_id((ROOT / "eval/PROTOCOL.md").read_bytes()) == E12_FILES["eval/PROTOCOL.md"]
+    assert _blob_id((ROOT / "eval/PROTOCOL.md").read_bytes()) == E13_FILES["eval/PROTOCOL.md"]  # e13 owns it now
     assert sorted(p for p in E12_FILES if p not in want) == [
         "eval/tests/test_tidy.py", "eval/tidy.py", "eval/tidy_records/dev-v2-rs2.json",
         "eval/tidy_records/place-v2-rs2.json"]
