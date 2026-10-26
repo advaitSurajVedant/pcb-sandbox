@@ -35,6 +35,12 @@
    "cycle": "20261026-101241-c1",
    "by": "builder",
    "note": "one job file: via120 arm, combo planes+via120, --jobs mode, dry, estimate"
+  },
+  {
+   "when": "2026-10-26T11:34:27",
+   "cycle": "20261026-113001-c1",
+   "by": "builder",
+   "note": "launch the one shared job (28 runs)"
   }
  ],
  "status": "running",
