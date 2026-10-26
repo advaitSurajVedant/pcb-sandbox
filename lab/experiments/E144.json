@@ -25,11 +25,11 @@
    "note": "step 2: score finders vs copper, row split, plane wire by stack, autopsy patch"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The order test is the part that fails at telling which signals designers run side by side. On 711 designer boards (16721 grouped nets, 16% run side by side on one layer), the old order test picks them with precision 0.21 (recall 0.55) and the new net-level finder 0.18 (recall 0.68): barely above the 16% base rate, because designers use vias or other layers on most nets the order test would keep o…",
  "created": "2026-10-26T08:27:15",
  "by": "owner",
  "cycle": "",
@@ -57,6 +57,13 @@
    "by": "owner",
    "cycle": "",
    "what": "created"
+  },
+  {
+   "when": "2026-10-26T10:29:26",
+   "by": "lead",
+   "cycle": "20261026-102822-c1",
+   "what": "stopped: The order test is the part that fails at telling which signals designers run side by side. On 711 designer boards (16721 grouped nets, 16% run side by side on one layer), the old order test picks them with precision 0.21 (recall 0.55) and the new net-level finder 0.18 (recall 0.68): barely…"
   }
- ]
+ ],
+ "ended": "2026-10-26T10:29:26"
 }

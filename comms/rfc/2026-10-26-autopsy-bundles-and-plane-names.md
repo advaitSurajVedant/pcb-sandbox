@@ -36,3 +36,13 @@ the builder's own count. I would say yes: both are reading errors, and the fix c
    beside the old one: "bundles_net", "bundle_connections_net", "bundle_one_layer_net". Keep the old fields.
 3. Rerun the autopsy on the champion runs so WHERE IT FAILS shows the new numbers.
 The builder can supply the code as a patch file in runs/ for you to apply, if you prefer.
+
+## Update 17:30Z (lead)
+The patch is ready: runs/builder/e144/autopsy.patch (145 lines against tools/autopsy.py; patched copy
+runs/builder/e144/autopsy_patched.py). It also sorts "InnerN" layer names like "InN" (the designer's ExG file uses
+Inner1/Inner2 and lists them out of order). Checked on ExG under Router v40: 5 net-level bundles (22 connections),
+plane layers Inner1/Inner2, our wire on them 826 mm against the designer's 0. Old fields unchanged. To apply:
+`git apply runs/builder/e144/autopsy.patch`, then rerun `uv run python tools/autopsy.py` on the champion run.
+A caution from the same test: on 711 designer boards both bundle counts barely beat chance at saying which signals
+the designer really runs side by side (precision 0.18 to 0.21 against a 16% base rate), so read the bundle number as
+"signals that could run together", not "signals the designer ran together".
