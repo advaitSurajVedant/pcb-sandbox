@@ -35,6 +35,12 @@
    "cycle": "20261025-231739-c1",
    "by": "builder",
    "note": "code ready and CPU-tested; gpu-run refused uncommitted code, launch is the next task"
+  },
+  {
+   "when": "2026-10-25T23:27:51",
+   "cycle": "20261025-232538-c1",
+   "by": "builder",
+   "note": "Launched via-spot ranker training on GPU, job e125-train-20261025-232749 (8 epochs); result runs/builder/e125/train.json"
   }
  ],
  "status": "running",
