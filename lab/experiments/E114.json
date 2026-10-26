@@ -25,11 +25,11 @@
    "note": "Result (b): arm A 0/41 laid alone (all no_path_room, ~180k nodes). Arm B: 3/59 laid first (0 DRC), then 11 others laid with 6 DRC errors; 43/59 no_path_room. Earlier nets do not take the room: own rules wall each net in. Next: name the cell type that stops the search. scripts/e114_room.py; runs/bui…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our bus router's own rules are the part that fails on 120-channel, not the room other nets take: searched alone at 16x cap, 0 of the 41 no_path_room nets found a path (each search used up about 180k cells and never reached the other pad); laid first, only 3 of the 59 skipped nets were laid (0 DRC), then 11 other bus nets with 6 DRC errors; 43 of 59 still no_path_room. The cell type that seals eac…",
  "created": "2026-10-25T17:53:41",
  "by": "lead",
  "cycle": "20261025-175005-c1",
@@ -61,9 +61,16 @@
    "by": "lead",
    "cycle": "20261025-175005-c1",
    "what": "also carries out D008"
+  },
+  {
+   "when": "2026-10-25T18:07:25",
+   "by": "lead",
+   "cycle": "20261025-180510-c1",
+   "what": "stopped: Our bus router's own rules are the part that fails on 120-channel, not the room other nets take: searched alone at 16x cap, 0 of the 41 no_path_room nets found a path (each search used up about 180k cells and never reached the other pad); laid first, only 3 of the 59 skipped nets were laid…"
   }
  ],
  "directives": [
   "D008"
- ]
+ ],
+ "ended": "2026-10-25T18:07:25"
 }

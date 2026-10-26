@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route the way people do: lay connections as parallel buses and keep few small gaps, so repairs cost less and whole sections are easier to move.",
- "plan": "The bus router's search limit was not why it skips the 59 bus connections on the 120-channel board (E113): the room is gone. E114 measures what takes it: each skipped net searched alone, and the skipped nets laid first. If they fit, the next main experiment lays the hardest bus nets first and lets Router v40 finish.",
+ "plan": "Searched alone, none of the 41 skipped bus connections on the 120-channel board finds a path (E114), so our bus router's own rules shut them in, not other nets. E116 finds where each lone search is sealed off (at a pad, a wall across the board, or the end test); its answer picks the fix for the next main experiment.",
  "question": "",
  "experiments": [
   "E059",
@@ -39,7 +39,8 @@
   "E101",
   "E112",
   "E113",
-  "E114"
+  "E114",
+  "E116"
  ],
  "result": "",
  "owner_note": "",
@@ -373,6 +374,18 @@
    "by": "lead",
    "cycle": "20261025-175005-c1",
    "what": "read: The bus router's search limit was not why it skips the 59 bus connections on the 120-channel board (E113): the room is gone. E114 measures what takes it: each skipped net searched alone, and the skipped nets laid first. If they fit, the next main experiment lays the hardest bus nets first and…"
+  },
+  {
+   "when": "2026-10-25T18:07:25",
+   "by": "lead",
+   "cycle": "20261025-180510-c1",
+   "what": "experiment E116: Where a lone bus net is sealed off on 120-channel: flood from each pad, name the cells that close it"
+  },
+  {
+   "when": "2026-10-25T18:07:28",
+   "by": "lead",
+   "cycle": "20261025-180510-c1",
+   "what": "read: Searched alone, none of the 41 skipped bus connections on the 120-channel board finds a path (E114), so our bus router's own rules shut them in, not other nets. E116 finds where each lone search is sealed off (at a pad, a wall across the board, or the end test); its answer picks the fix for t…"
   }
  ]
 }

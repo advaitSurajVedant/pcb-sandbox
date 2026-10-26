@@ -1,0 +1,56 @@
+{
+ "id": "E116",
+ "title": "Where a lone bus net is sealed off on 120-channel: flood from each pad, name the cells that close it",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "A lone net's search on a near-empty board ends with no path because one of its two pads is sealed off by our own rules (other pads' clearance on the coarse grid, own pad not entered, zone outlines treated as walls, or a goal test that the grid can never meet), not by lack of board room.",
+ "change": "Measuring script only (default-off switches if router code is touched): for each of the 41 nets of E114 arm A (scripts/e114_room.py, core.ONLY_NETS, PCB_E114_ALLDIRECT=1, PCB_CORE_EXP_MULT=16), on each layer the stub search uses, flood the grid from pad a and separately from pad b with the same blocked-cell rules; record the cells reached from each, whether the two regions meet, and for the smaller region the count of its boundary cells by type (other pad's clearance, own pad, zone, keep-out, edge, capacity cap, off-grid); also pad size, pitch to the nearest other pad and the grid step. Control: the same flood for 5 nets the bus router does lay on 120-channel. One row per net in runs/builder/e116/flood.json; table of at most 15 lines.",
+ "check": "(a) For 30 or more of the 41, one pad's region holds fewer than 100 cells and other pads' clearance (or own-pad entry) is most of its boundary -> pads are sealed on the grid; next is a counted core experiment that adds a legal escape from each pad to the nearest open cell. (b) Both regions are large (over 10k cells) but never meet for 30 or more -> a wall across the board; its main cell type is named, and if it is a zone outline or the capacity cap the next step is a bug fix. (c) The regions meet for 30 or more yet the search said no path -> the goal test is the bug; next is a bug fix. The control nets must show regions that meet, or the flood itself is wrong.",
+ "budget": 2,
+ "why_budget": "1 step: flood script and a foreground run (seconds per net, no Freerouting); 1 spare if the flood disagrees with the control",
+ "why_new": "E113 changed the search cap and E114 removed other nets; neither looked at where the search is sealed. E087 tested the designer's wires against our rules but never flooded from each pad of a lone net.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T18:07:25",
+ "by": "lead",
+ "cycle": "20261025-180510-c1",
+ "similar": [
+  {
+   "id": "E114",
+   "score": 0.41
+  },
+  {
+   "id": "E110",
+   "score": 0.32
+  },
+  {
+   "id": "E113",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_120-channel-test-board: 69 open in Router v40's latest autopsy (free 18, via 48, wires 3; 114 vias vs the designer's 285); searched alone at 16x cap our bus router lays 0 of the 41 no_path_room nets (E114 arm A, about 180k cells each), laid first 3 of 59",
+ "history": [
+  {
+   "when": "2026-10-25T18:07:25",
+   "by": "lead",
+   "cycle": "20261025-180510-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-25T18:07:28",
+   "by": "lead",
+   "cycle": "20261025-180510-c1",
+   "what": "also carries out D008"
+  }
+ ],
+ "directives": [
+  "D008"
+ ]
+}
