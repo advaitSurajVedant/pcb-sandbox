@@ -7,7 +7,7 @@
  "hypothesis": "Router v40 leaves most open connections on PSLab and karabas-nano needing a via and uses far fewer vias than the designers. If we first lay every connection that fits with no via (each on one layer, detours allowed), the connections left are the ones that really must cross other routes; giving only those a via pair at the crossing, the ones crossing the same bundle hopping together side by side, lays most via-cause opens before Freerouting sees the board.",
  "change": "Default-off switch PCB_E136 in router/fr_keepout: a plan stage before Router v40's stages. Pass 1: our own maze router (the one the bus core and finisher use) lays each connection, shortest first, on whichever single signal layer lays it, vias forbidden, with the board's own clearances and widths; laid copper is kept. Pass 2: each connection pass 1 left is routed with only its crossing stretch on the other layer and a via pair at each end of it; connections that cross the same bundle within a few pitches go as one group, side by side, their vias in one row. Then Router v40 runs unchanged on the rest with that copper kept, as E080 kept its via-free copper.",
  "check": "s1: code + the plan stage alone (no Freerouting) on PSLab and karabas-nano: per board connections laid with no via (of 339 / 613), left, laid by pass 2 (grouped / alone), vias placed (v40 18/277, designer 174/555), shorts and DRC of the kept copper. Pre-ruled s1: pass 1 under 50% on both boards = the via-free pass fails, stop; pass 2 under a third of what pass 1 left on both = the layer change fails, stop; shorts in kept copper = fix before any job; else GO. s2 launches one run of the whole Router v40 with PCB_E136 on both boards (gpu-run); s3 reads it against fr-keepout@v40-e11-r2 with tools/autopsy.py and partial. Pre-ruled s3: via-cause opens summed fall by a third (52 to 34 or fewer), no shorts and the partial score up on both boards = register a version for the Referee (s4); else sto…",
- "budget": 4,
+ "budget": 5,
  "why_budget": "s1 code + plan stage alone on 2 boards (minutes), s2 launch whole v40 job, s3 read, s4 register",
  "why_new": "E080 chose layers before routing from straight-line crossings, so on PSLab only 6 nets (1 connection) qualified and its via-free pass laid almost nothing. This routes first with vias forbidden and detours allowed, so a connection changes layer only if it really failed to lay, and only at its crossing, grouped with the others crossing the same bundle. E083 grouped via spots for v40's stored opens after the run; this plans them before Freerouting.",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261026-034459-c1",
    "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-26T05:05:02",
+   "by": "lead",
+   "cycle": "20261026-050405-c1",
+   "what": "budget +1: the s2 launch needs its own short builder step (gpu-run runs only committed code), so read = s4 and register = s5"
   }
  ],
  "directives": [
