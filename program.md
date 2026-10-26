@@ -86,9 +86,10 @@ experiments (tools/lab.py), at most 3 open at once:
 Frozen: the Freerouting step and its settings (Router v40 stays the champion and the fallback): bug fixes only. Parked
 until the core is in: the grouping model.
 
-## How we work (8.2)
-Changed with pcb 8.1 (the diagnosis plan, 2026-10-24; docs/PCB_V81.md) and pcb 8.2 (the time plan, 2026-10-25;
-docs/PCB_TIME.md). The 8.0 rules stand; the new ones are the first five.
+## How we work (8.4)
+Changed with pcb 8.1 (the diagnosis plan, 2026-10-24; docs/PCB_V81.md), pcb 8.2 (the time plan, 2026-10-25;
+docs/PCB_TIME.md) and pcb 8.4 (the via plan, 2026-10-26; docs/PCB_VIAS.md). The 8.0 rules stand; the new ones are the
+first six.
 - Diagnosis first: every scored run gets an autopsy (tools/autopsy.py: plain code, a few seconds a board). Each open
   connection gets one cause: free (a path existed on one layer: the router stopped before it), via (only through a
   layer change, and a via fits), wires (other nets' wires and vias block every way), walled (pads, keep-outs or the
@@ -104,6 +105,13 @@ docs/PCB_TIME.md). The 8.0 rules stand; the new ones are the first five.
   fewer open connections over its last two rounds), not on the clock. An open connection with a free path on a board
   that stopped before its budget is the router quitting early; one on a board that used all of it is time: both are
   targets (--lever time). Not enough time is not the limit we work on now.
+- Bundles, layers and vias: a designer decides before routing which signals run together and where layers change. The
+  order test (tools/autopsy.py) does it the same way: the connections between two parts that keep their order across
+  run side by side on one layer with no via (a bundle); only the ones out of order change layer, as their own group,
+  with their vias in a row. The autopsy reports per board how many we and the designer kept on one layer, our vias on
+  nets one layer could carry against the designer's on the same nets, and signal wire on the designer's plane layers.
+  These are targets like the four causes (--lever layers). Freerouting's via cost, preferred directions and which
+  layers carry signals are no longer frozen.
 - Step snapshots: from 8.1 on, a router keeps the board after each of its stages when it runs with PCB_STAGES=1, so the
   autopsy shows which stage loses which connections.
 - Learning: a model learns from labels that measure the board (the autopsy's causes; the partial score, "live
@@ -222,3 +230,12 @@ The time plan; these need no request:
   they follow the board's budget, and loops stop on no progress. Freerouting's other settings stay frozen.
 - If boards still end at their ceiling with free paths left, the Referee may raise the rule once more, to 6 seconds
   per connection and at most 4 hours, in one more release, without asking.
+
+## Approved by you (2026-10-26, 8.4)
+The via plan; these need no request:
+- The order test, the bundle and via counts and the plane check in tools/autopsy.py and the lead's brief (pcb puts
+  them in).
+- Freerouting's via cost, each layer's preferred direction and which layers carry signals may change (on a 4-layer
+  board the designer's plane layers may be closed to signals). Its other settings stay frozen.
+- Our own bundle and layer plan before routing, handed to Freerouting or our bus router; measuring which signals the
+  designers bundle on their boards (never the hidden test's).
