@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: wires in parallel buses with no small gaps between them, so repairs cost less and whole sections can be moved together.",
- "plan": "The bus ribbons on the 120-channel board keep failing at the same spot: the short piece of wire from each pad to its ribbon (95 failed in E131). E133 gives our bus router the designer's own pad exits to learn whether any exit lets the ribbons lay (then we fix our exit maker) or not (then the ribbon plan or the board choice changes). First step: the builder's next step after E132's.",
+ "reading": "Route the way people do: wires in parallel buses with no small gaps between them, so repairs cost less and whole sections, or a group of wires around an obstacle, move as one chunk instead of five wires at once.",
+ "plan": "On the 120-channel board our bus router draws each bus along the row of pads, right through other nets' pads and the vias inside the bus pads, so even with the designer's own pad exits it laid only 69 of 249 connections. The new experiment E135 draws each bus beside the pad row, clear of those pads and vias. Its first step, this cycle: the bus router alone on that board. 150 or more laid: the whole router runs on it next. Under 110: the bus work on that board stops and the main bet moves to the connections that need a via on two other boards (PSLab, karabas-nano).",
  "question": "",
  "experiments": [
   "E059",
@@ -48,7 +48,8 @@
   "E129",
   "E130",
   "E131",
-  "E133"
+  "E133",
+  "E135"
  ],
  "result": "",
  "owner_note": "",
@@ -484,6 +485,18 @@
    "by": "lead",
    "cycle": "20261026-024324-c1",
    "what": "read: The bus ribbons on the 120-channel board keep failing at the same spot: the short piece of wire from each pad to its ribbon (95 failed in E131). E133 gives our bus router the designer's own pad exits to learn whether any exit lets the ribbons lay (then we fix our exit maker) or not (then the…"
+  },
+  {
+   "when": "2026-10-26T03:31:53",
+   "by": "lead",
+   "cycle": "20261026-032925-c1",
+   "what": "experiment E135: Bus ribbons planned beside the pad row, clear of pads and in-pad vias, on 120-channel"
+  },
+  {
+   "when": "2026-10-26T03:31:53",
+   "by": "lead",
+   "cycle": "20261026-032925-c1",
+   "what": "read: On the 120-channel board our bus router draws each bus along the row of pads, right through other nets' pads and the vias inside the bus pads, so even with the designer's own pad exits it laid only 69 of 249 connections. The new experiment E135 draws each bus beside the pad row, clear of thos…"
   }
  ]
 }
