@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: diagnose pre-rules a fix but cap full + builder waits on job (E150 → segment delete) → stop, queue fix for next slot; no 4th diagnose; FR THREADS=1](plan_cap_full_fix_ready_builder_idle_queue_not_diagnose.md) — 10-26
 - [PLAN: FR's own imported copper breaks its DSN rule (E147 32/42 track-track, 8 shorts, 0.119 of 0.2032) → off-cap width/import diagnose (E150) before the delete fix](plan_router_breaks_own_rule_check_width_import_first.md) — 10-26
 - [PLAN: learned model all one class on a board the designer contradicts (E149 120-ch) → label check first; was a pad-only model limit: keep as control, card --failure](plan_model_all_yes_on_board_check_vs_designer_labels.md) — aks9 10-26
 - [PLAN: accepted tools/ RFC not yet in the tool (2 builder jobs: gpu-run still 1/role, 2 total, Referee holds one) → rg the tool before a spec relies on it](plan_accepted_rfc_check_tool_before_spec.md) — E149 10-26
