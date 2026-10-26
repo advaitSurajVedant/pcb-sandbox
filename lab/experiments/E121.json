@@ -41,6 +41,12 @@
    "cycle": "20261025-211825-c1",
    "by": "builder",
    "note": "STEP 0 no-hint bus pass: GATE MET; 60/60 sealed-pad connections with via (41 pads), 39/59 nets laid (all DRC-clean), 0 overlaps, 0 DRC errors, 126 vias, 87 s; with designer spots 41/41, 39/59. Dry run exits 0. Refusals none. e121_launch run/dry now unhinted (run-hint = oracle)."
+  },
+  {
+   "when": "2026-10-25T22:11:40",
+   "cycle": "20261025-220902-c1",
+   "by": "builder",
+   "note": "Registered bus-vias-v1 and handed it to the Referee (pcb-lu5t). The 900 s dry run on the 120-channel board did not finish; the small-board dry passed."
   }
  ],
  "status": "scoring",
