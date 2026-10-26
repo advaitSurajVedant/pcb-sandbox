@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route the way people do: lay connections in parallel buses and avoid small leftover gaps, so repairs cost less and whole sections can be moved as a block.",
- "plan": "E116 found why our bus router skips 41 of the 59 bus connections on the 120-channel board: one end pad of each is ringed by its neighbours' clearance on our coarse grid, so the search can never leave it. E118 (the main bet) gives each sealed pad a legal exit found at a fine step (normal width, then the board's narrowest allowed width near the pad, then the other layer or a via), and records what the designer did at those pads. First step: the exit finder and the test on those 41 alone; bar 25 of 41 laid (now 0).",
+ "plan": "Our bus router skips 59 connections on the 120-channel board; 41 are shut in at one end pad by the ring of neighbouring pads. A track out of that ring always crosses a neighbour's solder-mask opening (E118: 0 of 41 clean). E119 (the main bet) does what the designer did at 45 of those 82 pads: a via inside the pad itself, then the bus continues on the other layer. First step: the via-in-pad and the test on those 41 alone; bar 25 of 41 laid with no errors (now 0).",
  "question": "",
  "experiments": [
   "E059",
@@ -41,7 +41,8 @@
   "E113",
   "E114",
   "E116",
-  "E118"
+  "E118",
+  "E119"
  ],
  "result": "",
  "owner_note": "",
@@ -399,6 +400,18 @@
    "by": "lead",
    "cycle": "20261025-184028-c1",
    "what": "read: E116 found why our bus router skips 41 of the 59 bus connections on the 120-channel board: one end pad of each is ringed by its neighbours' clearance on our coarse grid, so the search can never leave it. E118 (the main bet) gives each sealed pad a legal exit found at a fine step (normal width…"
+  },
+  {
+   "when": "2026-10-25T19:54:44",
+   "by": "lead",
+   "cycle": "20261025-195220-c1",
+   "what": "experiment E119: Bus router leaves sealed pads by a via inside the pad, like the designer, then the other layer"
+  },
+  {
+   "when": "2026-10-25T19:54:48",
+   "by": "lead",
+   "cycle": "20261025-195220-c1",
+   "what": "read: Our bus router skips 59 connections on the 120-channel board; 41 are shut in at one end pad by the ring of neighbouring pads. A track out of that ring always crosses a neighbour's solder-mask opening (E118: 0 of 41 clean). E119 (the main bet) does what the designer did at 45 of those 82 pads:…"
   }
  ]
 }

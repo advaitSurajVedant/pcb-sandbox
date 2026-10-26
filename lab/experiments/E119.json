@@ -1,0 +1,56 @@
+{
+ "id": "E119",
+ "title": "Bus router leaves sealed pads by a via inside the pad, like the designer, then the other layer",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The 41 sealed bus pads on 120-channel cannot be left by a track on their own layer without crossing another pad's mask opening (E118), but a via inside the pad's own copper needs no track there: it is the same net as the pad, so it has no clearance to that pad and no stub, and the designer did exactly this at 45 of the 82 end pads. From the via the bus router's search on the other layer reaches the other pad for most of the 41, so the bus router lays most of the 59 nets it skips there and the board's via-cause opens fall.",
+ "change": "Default-off switch PCB_E119=1 in router/bundle_core (reuse E118's exits.py and its hook in draw.py): for a pad whose grid region is under 100 cells (E116 flood test), place a via inside the pad: at the designer's offset and size at that pad when the designer has one within 0.3 mm and it is inside the board's rules, else centred with the board's smallest legal via (design settings / net class). Keep it only if exact geometry (ck.violations) finds no clearance, hole-clearance, annular, hole-to-hole or solder-mask error against other nets. The via joins the net's path and the grid search starts from it on the other copper layer. A pad where no via fits falls back to E118's mask-safe exit. Count per pad: via placed (designer's or smallest), refused (by what).",
+ "check": "Step 1 (foreground, 120-channel, lone-net test as E118 with PCB_E119=1, real KiCad DRC per net as scripts/e118_drc1.py): a via fits in 30 or more of the 41 sealed pads and 25 or more of the 41 nets are laid alone with 0 KiCad DRC errors including solder_mask_bridge (E118: 0). Missed -> stop; the lesson names what refused the via (size against the pad, other pads' holes or mask, the other layer's room). Step 2: full bus pass on 120-channel with PCB_E119=1 lays 30 or more of the 59 skipped bus nets (now 3) with 0 bus overlaps or DRC errors, then the hand-off to Router v40's stages ends 120-channel at 50 open or fewer (v40: 69) with 0 shorts and the autopsy's via cause there down by 15 or more (from 48). Met -> register with its map; Referee one run on dev-v2-rs2, no clean board lost against…",
+ "budget": 4,
+ "why_budget": "s1 via-in-pad + lone-net test on the 41; s2 full bus pass + hand-off on 120-channel (job); s3 register and map; s4 spare",
+ "why_new": "E103/E104 put the via beside the pad or further out along its stub, outside the pad: refused by via-to-pad clearance (60 of 122 on 120-channel) and blocked stubs. E118 looked for a track exit through the ring of other pads: none legal (0/41 mask-safe; 31 at rule clearance all bridge solder mask). This one puts the via inside the pad's own copper, same net, no stub, as the designer did at 45 of 82 of these pads, and leaves on the other layer.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T19:54:44",
+ "by": "lead",
+ "cycle": "20261025-195220-c1",
+ "similar": [
+  {
+   "id": "E118",
+   "score": 0.65
+  },
+  {
+   "id": "E116",
+   "score": 0.45
+  },
+  {
+   "id": "E091",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_120-channel-test-board: 69 open in Router v40 (free 18, via 48, wires 3; 114 vias vs the designer's 285); our bus router skips 59 bus nets there, 41 sealed at one pad; E118's track exits: 0 of 41 at the mask-safe clearance, 31 laid at rule clearance but all bridge another pad's solder mask (0 clean); the designer has a via within 0.3 mm of 45 of the 82 end pads",
+ "history": [
+  {
+   "when": "2026-10-25T19:54:44",
+   "by": "lead",
+   "cycle": "20261025-195220-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-25T19:54:48",
+   "by": "lead",
+   "cycle": "20261025-195220-c1",
+   "what": "also carries out D008"
+  }
+ ],
+ "directives": [
+  "D008"
+ ]
+}
