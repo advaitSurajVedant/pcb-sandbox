@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When wires move to make room for a new one, move whole bundles together rather than one wire at a time.",
- "plan": "Our own re-lay tools could not put back the router's own copper (at best 16% of patches), so there was nothing to learn from. E139 uses Freerouting itself as the re-lay tool: lift a blocked connection's blocking wires (one net, or the whole bundle beside it), Freerouting lays only those with everything else fixed. If that works, each choice is scored by the partial score after it and a ranker learns which wires to lift, like the learned rip-up order in chip routers. First step this cycle: the put-back check on 3 boards.",
+ "plan": "The via-free plan (lay every connection that fits with no via first, then let only the leftovers change layer) cut PSLab from 62 to 20 open connections, but karabas-nano ends at 137 open instead of 40 even when Freerouting gets its full time: the plan's wires lie across the connections it leaves, and Freerouting can't get past them. Next (E140): take back the planned wires that cross a connection the plan left open, one net at a time or its whole bundle (your bundle advice), then Freerouting. First step this cycle: code both and test them on karabas-nano, PSLab and 120-channel.",
  "question": "",
  "experiments": [
   "E059",
@@ -47,7 +47,8 @@
   "E132",
   "E134",
   "E137",
-  "E139"
+  "E139",
+  "E140"
  ],
  "result": "",
  "owner_note": "",
@@ -417,6 +418,12 @@
    "by": "lead",
    "cycle": "20261026-060839-c1",
    "what": "read: Our own re-lay tools could not put back the router's own copper (at best 16% of patches), so there was nothing to learn from. E139 uses Freerouting itself as the re-lay tool: lift a blocked connection's blocking wires (one net, or the whole bundle beside it), Freerouting lays only those with…"
+  },
+  {
+   "when": "2026-10-26T07:38:53",
+   "by": "lead",
+   "cycle": "20261026-073505-c1",
+   "what": "read: The via-free plan (lay every connection that fits with no via first, then let only the leftovers change layer) cut PSLab from 62 to 20 open connections, but karabas-nano ends at 137 open instead of 40 even when Freerouting gets its full time: the plan's wires lie across the connections it lea…"
   }
  ]
 }

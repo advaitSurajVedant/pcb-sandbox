@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: "more FR time" arm → rg FR pass lines (E138 269→204 pass 1, then 201 by pass 5 = plateau) → stop; take-back main bet E140 + data-first learn E141](plan_fr_plateau_not_clock_take_back_crossing_wires.md) — 10-26
 - [PLAN: diagnose arm void (E138 B strips 0 DRC-bad copper = A) + builder logged 2 exp steps in 1 cycle → drop arm, budget +2 once, extra arm pre-ruled in read notes](plan_diagnose_arm_void_and_double_step_count.md) — 10-26
 - [PLAN: main-bet run wins one board, breaks the other (E136 PSLab 62→20, karabas 40→139) → stop, 2-step diagnose of the hand-off w/ pre-ruled arms (E138); re-lay engine → Freerouting (E139)](plan_split_result_one_board_wins_one_breaks_diagnose_handoff.md) — 10-26
 - [PLAN: builder hit turn cap mid-gate (E137 1 of 3 boards) → resume same task, scope = gate only, next part own blocked task, pre-rule the gap band](plan_turn_cap_resume_cut_scope_rule_gap_band.md) — 10-26

@@ -25,11 +25,11 @@
    "note": "plan copper DRC: 0 copper errors (503 = input's); arm B removes 0 so B==A; A/B coded behind PCB_E138_ARM, dry-run ok"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting is not short of time after the plan; the plan's copper walls the other nets in on karabas-nano. With Router v40's full clock (Freerouting 900 s, board 1359 s) arm A ended karabas-nano at 137 open (wires 124, via 13; v40 40 open, wires 21; partial 0.80 vs 0.97): Freerouting started with 269 unrouted, was at 204 after pass 1 and 201 after pass 5 (a plateau, not the clock), with 317 viol…",
  "created": "2026-10-26T06:12:44",
  "by": "lead",
  "cycle": "20261026-060839-c1",
@@ -67,9 +67,16 @@
    "by": "lead",
    "cycle": "20261026-061822-c1",
    "what": "budget +2: Step 1 used both steps on the DRC check and coding; the real run of arm A (arm B is void: the plan's copper has 0 DRC errors, so B removes nothing) still needs its read, plus one pre-ruled extra arm if A lands between 41 and 80 open."
+  },
+  {
+   "when": "2026-10-26T07:38:25",
+   "by": "lead",
+   "cycle": "20261026-073505-c1",
+   "what": "stopped: Freerouting is not short of time after the plan; the plan's copper walls the other nets in on karabas-nano. With Router v40's full clock (Freerouting 900 s, board 1359 s) arm A ended karabas-nano at 137 open (wires 124, via 13; v40 40 open, wires 21; partial 0.80 vs 0.97): Freerouting star…"
   }
  ],
  "directives": [
   "D002"
- ]
+ ],
+ "ended": "2026-10-26T07:38:25"
 }

@@ -1,0 +1,56 @@
+{
+ "id": "E141",
+ "title": "Blocker predictor: learn from the autopsies which nets' wires end up blocking other connections, judged on held-out boards against a plain crossing count",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The autopsies of stored scored runs name, for each wire-blocked open, the nets whose wires cross it. A small network over the board (nets, pads, straight lines, crossings, layers) predicts each net's blocking count on held-out boards better than the plain count of straight-line crossings, so the via-free plan can leave the predicted blockers to Freerouting instead of laying then removing them.",
+ "change": "Step 1 (data first, no training; D006): from runs/autopsy/*/*/*.json a table per board and net: features known before routing (pads, straight-line length, crossings with other connections' straight lines, layer count, bus-name group) and labels measured on the routed board (wire-blocked opens its wires cross; the board's partial score, tools/autopsy.py partial, D009). Report rows, distinct boards, label spread, repeats across runs, and the plain baseline (crossing count) on a board-level held-out split: rank correlation and top-10 blocker recall. Step 2: a small graph net trained by gpu-run on the train boards, same split, model card (lab.py exp card). Step 3: E140's plan skips the predicted top blockers, judged by opens and partial score against E140's take-back arm.",
+ "check": "Pre-ruled: step 1 with fewer than 8 distinct boards that have blocked opens = the data can't judge a model: stop and name the missing data. Step 2 GO when the net's held-out top-10 blocker recall beats the plain crossing count by 10 points or more on boards it didn't train on; else stop with the card.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "Earlier learning experiments predicted which connections stay open (E060), corridors for rip-up (E115) or re-lay picks (E120-E127), labelled by run outcomes or window replays. This predicts which nets block others, labelled by the autopsy's measured crossings on routed boards, checks a plain baseline first, and its use is the main bet's plan order.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T07:38:25",
+ "by": "lead",
+ "cycle": "20261026-073505-c1",
+ "similar": [
+  {
+   "id": "E115",
+   "score": 0.48
+  },
+  {
+   "id": "E060",
+   "score": 0.4
+  },
+  {
+   "id": "E132",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, kitspace_PSLab, P8000_WDC_Emulator: 62 opens blocked by other nets' wires in Router v40 (21, 24, 17); 124 on karabas-nano after the via-free plan",
+ "history": [
+  {
+   "when": "2026-10-26T07:38:25",
+   "by": "lead",
+   "cycle": "20261026-073505-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T07:38:53",
+   "by": "lead",
+   "cycle": "20261026-073505-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D009"
+ ]
+}

@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "Plan routes at a high level: lay as much as possible with no via first and group the remaining vias, so fewer problems show up later.",
- "plan": "The via-free plan (lay every connection that fits with no via, then let only the leftovers change layer) cut the 2-layer PSLab board from 62 to 20 open connections, but on karabas-nano the board ended at 139 open instead of 40: Freerouting, run after the plan, lost its way there. This cycle E138 measures why (its shortened clock or rules the plan's copper breaks); the fix it names is the next main bet.",
+ "plan": "The via-free plan (lay every connection that fits with no via first, then let only the leftovers change layer) cut PSLab from 62 to 20 open connections, but karabas-nano ends at 137 open instead of 40 even when Freerouting gets its full time: the plan's wires lie across the connections it leaves, and Freerouting can't get past them. Next (E140): take back the planned wires that cross a connection the plan left open, one net at a time or its whole bundle (your bundle advice), then Freerouting. First step this cycle: code both and test them on karabas-nano, PSLab and 120-channel.",
  "question": "",
  "experiments": [
   "E080",
@@ -24,7 +24,8 @@
   "E133",
   "E135",
   "E136",
-  "E138"
+  "E138",
+  "E140"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -172,6 +173,18 @@
    "by": "lead",
    "cycle": "20261026-060839-c1",
    "what": "read: The via-free plan (lay every connection that fits with no via, then let only the leftovers change layer) cut the 2-layer PSLab board from 62 to 20 open connections, but on karabas-nano the board ended at 139 open instead of 40: Freerouting, run after the plan, lost its way there. This cycle E…"
+  },
+  {
+   "when": "2026-10-26T07:38:25",
+   "by": "lead",
+   "cycle": "20261026-073505-c1",
+   "what": "experiment E140: Via-free plan that walls nothing in: take back the planned wires that cross a connection the plan left open (one net, or its whole bundle), then Freerouting"
+  },
+  {
+   "when": "2026-10-26T07:38:53",
+   "by": "lead",
+   "cycle": "20261026-073505-c1",
+   "what": "read: The via-free plan (lay every connection that fits with no via first, then let only the leftovers change layer) cut PSLab from 62 to 20 open connections, but karabas-nano ends at 137 open instead of 40 even when Freerouting gets its full time: the plan's wires lie across the connections it lea…"
   }
  ]
 }
