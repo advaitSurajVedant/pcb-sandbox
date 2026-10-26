@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-24 15:00 | referee | ok | 31 | 58/15.3k (1.4M) | 2 | 0 | 82978b42 | pcb-p854 (E081) is closed with verdict "gain". Of the 162 removals and errors I counted, … |
 | | logbook | | | | | | a702f850 | run history and failures updated |
 
+job-wait e121-handoff-20261025-204721 9
