@@ -11,8 +11,21 @@
  "why_budget": "step 1 switch + rerun + compare (as E109 and E110 did in one step), step 2 register or stop, 1 spare if the rerun runs long",
  "why_new": "E067 pushed neighbours along with the bundle (moving vias with it); E107 made every via a wall for the newly laid path; E109 checked the smoothed laid path. E110 showed the laid path never hits a via, the shifted neighbours do, and no step has yet checked or bent them.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T18:08:49",
+   "cycle": "20261025-180510-c1",
+   "by": "builder",
+   "note": "add BUNDLE_SHIFT_VIAS: jog/shrink/skip shifted neighbours near other nets' vias; rerun e110"
+  },
+  {
+   "when": "2026-10-25T18:25:58",
+   "cycle": "20261025-180510-c1",
+   "by": "builder",
+   "note": "RESULT: stop. BUNDLE_SHIFT_VIAS=1 (e111_run.sh) freed 9 of 62 wires-blocked (same as E110; bar 12), 0 new shorts, track-to-via rejects 13 (same segs/gaps as E110; bar <13). Counts jogged/shrunk/skipped: PSLab 7/6/1, karabas 9/3/27, P8000 0/2/12. All three acted but none removed a reject: the 13 off…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

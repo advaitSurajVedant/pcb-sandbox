@@ -44,7 +44,7 @@ def one(short, budget):
         else:
             o = "bundle_no_shift_helps"
         out.setdefault(it["class"], collections.Counter())[o] += 1
-    r = dict(board=short, finish={k: res.get(k) for k in ("before_unconn", "after_unconn", "tried", "kept", "seconds")},
+    r = dict(board=short, finish={k: res.get(k) for k in ("before_unconn", "after_unconn", "tried", "kept", "seconds", "shift_vias")},
              by_class={k: dict(v) for k, v in out.items()})
     json.dump(r, open(O + short + ".json", "w"), indent=1)
     print(json.dumps(r))

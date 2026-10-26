@@ -209,5 +209,6 @@ def finish(src, dst, budget_s, log, tries=((0.25, 1), (0.25, -1), (0.5, 1), (0.5
                 cur, cu, ck = nc, nu, nk
                 out["kept"] += 1
                 break
-    out.update(after_unconn=cu, drc_after=cur, seconds=round(time.monotonic() - t0, 1))
+    from .shift import STATS as _SS
+    out.update(shift_vias=dict(_SS), after_unconn=cu, drc_after=cur, seconds=round(time.monotonic() - t0, 1))
     return out
