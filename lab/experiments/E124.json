@@ -19,11 +19,11 @@
    "note": "STOP. Bundle arm freed 9 of 62 wires-blocked (bar 12), 12 rejects (bar 6, 12 shorting_items, 7 clearance); one-wire arm freed 9, 10 rejects: ratio 1.0 (bar 1.5x), so bundles gave nothing over one wire. Dump of the rejects: 12 of 13 cut objects are static tracks near the freed net's own existing via…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bundle move is not the part that fails; the freed connection's own via is. On PSLab, karabas-nano and P8000 (62 open connections blocked by other nets' wires) moving the whole bundle freed 9 and moving only the blocking wire freed 9 (1.0x, bar 1.5x); rejects 12 vs 10 (bar 6). 12 of the 13 own-via rejects hit fixed tracks (8 at pad ends, 4 mid), not moved copper, and the connector-via test cha…",
  "created": "2026-10-25T21:33:59",
  "by": "lead",
  "cycle": "20261025-213126-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261025-213126-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-25T22:04:01",
+   "by": "lead",
+   "cycle": "20261025-220221-c1",
+   "what": "stopped: The bundle move is not the part that fails; the freed connection's own via is. On PSLab, karabas-nano and P8000 (62 open connections blocked by other nets' wires) moving the whole bundle freed 9 and moving only the blocking wire freed 9 (1.0x, bar 1.5x); rejects 12 vs 10 (bar 6). 12 of the…"
   }
- ]
+ ],
+ "ended": "2026-10-25T22:04:01"
 }

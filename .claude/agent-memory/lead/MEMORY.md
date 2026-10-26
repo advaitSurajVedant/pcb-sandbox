@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: bd update --notes REPLACES notes → --append-notes; bundle test ties control + rejects name another cause → D003 rides as an arm of that fix](plan_bd_update_notes_replaces_use_append.md) — E124 10-25
 - [PLAN: diagnose has no 50% reason + cap full (E123 via 51/box 35 of 125) → extend once for the plain-baseline arm, name the slot the learn exp takes](plan_diagnose_no_majority_cap_full_extend_for_plain_baseline.md) — 10-25
 - [PLAN: directive measure reads 0 vs 0 where it can't apply (D003 in E123 windows) → reopen unrun exp (E117→E124) + control arm](plan_directive_measured_where_n_a_reopen_unrun_exp.md) — 10-25
 - [PLAN: main-bet bars met on a designer-board input (E121 via spots = oracle) → +2, STEP 0 gate w/o it, Referee launches after commit](plan_bars_met_on_oracle_input_rerun_without_referee_launch.md) — 10-25
