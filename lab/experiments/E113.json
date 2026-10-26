@@ -1,0 +1,47 @@
+{
+ "id": "E113",
+ "title": "Bus router's search limit on 120-channel: do the 59 skipped nets get laid when its path search may expand more nodes",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Our bus router skips 120-channel's long bus nets because its path search stops at a fixed node cap (stub 12000, route2 60000 nodes), not because the room is gone. With a larger cap it lays most of them legally.",
+ "change": "A default-off switch (env PCB_CORE_EXP_MULT, default 1 = today's caps) multiplying the node caps of the bus router's path searches (router/bundle_core/draw.py lines 60, 71, 130, 136). A measuring script runs our bus router alone on 120-channel as E112's input did (E096 arm 3) at multipliers 1, 4 and 16, then our DRC on its copper; per net: laid or not, reason (no_path_cap, no_path_room, walls_off), nodes, seconds. One row per net in runs/builder/e113/cap.json, table of at most 15 lines.",
+ "check": "Over the 59 nets E112 found (open in Router v40 alone, closed by the designer's trunks), at multiplier 16: (a) 30 or more laid with no new DRC errors -> the node cap is the failing part; next core experiment scales the cap with the board's time plan and lets Router v40 finish after it on 120-channel and the dev boards; (b) 30 or more still not laid and now no_path_room -> room is the part (lanes our earlier nets keep, our rules); next diagnose replays the order; (c) 30 or more laid but with DRC errors -> the path's legality is the part; a split -> the largest count picks. Also report the bus router's seconds at each multiplier against the board's time budget.",
+ "budget": 2,
+ "why_budget": "1 step: switch + script + foreground runs of the bus router alone (no Freerouting); 1 spare only if multiplier 16 is too slow for the foreground and needs a gpu-run launch",
+ "why_new": "No step has changed the bus router's search node cap; E087 replayed the designer's wires through our rules, E112 found that 60 of 91 bus connections end at that cap.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T17:33:53",
+ "by": "lead",
+ "cycle": "20261025-173136-c1",
+ "similar": [
+  {
+   "id": "E087",
+   "score": 0.36
+  },
+  {
+   "id": "E112",
+   "score": 0.33
+  },
+  {
+   "id": "E086",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_120-channel-test-board: Router v40 alone 64 open (free 18, via 48, wires 3; 114 vias vs the designer's 285); our bus router lays none of the 59 nets the designer's trunks close: 60 of its 91 bus connections end with the path search at its node cap (no_path_cap), 27 made",
+ "history": [
+  {
+   "when": "2026-10-25T17:33:53",
+   "by": "lead",
+   "cycle": "20261025-173136-c1",
+   "what": "created"
+  }
+ ]
+}

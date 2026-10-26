@@ -25,11 +25,11 @@
    "note": "Of 59 nets open in arm 0 and closed in TR: (a) not laid by our bus router 59, (b) 0, (c) 0; ours laid 27 nets, none open in arm 0 (Router v40 closes them anyway); 0 laid without a designer trunk. Core log: of 91 conns, 27 made, 60 no_path_cap, 10 walls_off. Reading (a): fix why the bus router skips…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our bus router is the part that fails on 120-channel, by skipping nets, not by laying them badly: of the 59 nets Router v40 leaves open and the designer's trunks close, our bus router laid 0 (it laid 27 others, all of which Router v40 closes anyway). Its log: of 91 bus connections 27 made, 60 no_path_cap, 10 walls_off. no_path_cap means the last path search (route2, half step, 60000 node cap; dra…",
  "created": "2026-10-25T17:27:23",
  "by": "lead",
  "cycle": "20261025-172419-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261025-172419-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-25T17:33:29",
+   "by": "lead",
+   "cycle": "20261025-173136-c1",
+   "what": "stopped: Our bus router is the part that fails on 120-channel, by skipping nets, not by laying them badly: of the 59 nets Router v40 leaves open and the designer's trunks close, our bus router laid 0 (it laid 27 others, all of which Router v40 closes anyway). Its log: of 91 bus connections 27 made,…"
   }
- ]
+ ],
+ "ended": "2026-10-25T17:33:29"
 }
