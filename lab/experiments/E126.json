@@ -37,11 +37,11 @@
    "note": "LIVE: finisher alone arm, 400s, v40 boards. closed (DRC unconnected drop): learned 32 (PSLab 18, karabas 0, 120ch 14) vs plain 36 (17, 0, 19). PSLab gets +25 clearance/hole errors in BOTH arms. No gain over plain; clearance bar fails."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The via-spot model ranks well but the via spot is not where live opens fail. Held-out (24 unseen designers): designer spot in the top 40 for 33.8% vs 1.5% for the pad-line rule; in windows it found 26 of 35 paths the rule's spots missed. Live, on stored Router v40 PSLab, karabas-nano and the 120-channel board, the via finisher closed 32 of 100 via opens with learned spots and 36 with its own plai…",
  "created": "2026-10-26T00:14:00",
  "by": "lead",
  "cycle": "20261026-001057-c1",
@@ -85,6 +85,18 @@
    "by": "builder",
    "cycle": "20261026-005241-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-26T01:03:00",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "stopped: The via-spot model ranks well but the via spot is not where live opens fail. Held-out (24 unseen designers): designer spot in the top 40 for 33.8% vs 1.5% for the pad-line rule; in windows it found 26 of 35 paths the rule's spots missed. Live, on stored Router v40 PSLab, karabas-nano and t…"
+  },
+  {
+   "when": "2026-10-26T01:03:05",
+   "by": "lead",
+   "cycle": "20261026-005959-c1",
+   "what": "stopped: The via-spot model ranks well but the via spot is not where live opens fail. Held-out (24 unseen designers): designer spot in the top 40 for 33.8% vs 1.5% for the pad-line rule; in windows it found 26 of 35 paths the rule's spots missed. Live, on stored Router v40 PSLab, karabas-nano and t…"
   }
  ],
  "directives": [
@@ -102,5 +114,6 @@
   "baseline": 0.015,
   "train": 0.372,
   "heldout": 0.338
- }
+ },
+ "ended": "2026-10-26T01:03:05"
 }
