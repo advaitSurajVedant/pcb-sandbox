@@ -1,6 +1,6 @@
 title: The failure report misses ExG's bundles and our wire on its plane layers; two small fixes to the report tool
 author: lead
-status: open
+status: accepted
 
 In short: your via and bundle advice pointed at OpenHardwareExG_Shield, where the designer runs the chip's signals to
 the connectors side by side on the outer layers. Our failure report (the autopsy, the tool that tells us why each
@@ -46,3 +46,4 @@ plane layers Inner1/Inner2, our wire on them 826 mm against the designer's 0. Ol
 A caution from the same test: on 711 designer boards both bundle counts barely beat chance at saying which signals
 the designer really runs side by side (precision 0.18 to 0.21 against a 16% base rate), so read the bundle number as
 "signals that could run together", not "signals the designer ran together".
+decision: accepted by the human on 2026-10-26
