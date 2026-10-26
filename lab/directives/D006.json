@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Think harder about the network's training data and training method, and look at similar programs in the field, before and while training on the graphics card.",
- "plan": "E132 learns an order, not a pick: the data are windows of lifted nets on our runs and designers' boards, labelled by the partial score after each order, judged against the best plain rule on unseen boards; a no-learning step first measures whether the order matters enough to learn.",
+ "reading": "For the network training, spend more thought on the data and the training method first, and look at how similar programs do it, before training.",
+ "plan": "E134 trains a ranker of re-lay orders, the way some detailed routers learn which net to lay next, on windows from our runs and from designers' boards with nets removed, labelled by the partial score, and compares it with the best plain order on boards it did not train on. It trains only if step 1 shows, with a re-lay tool that works, that a better order exists.",
  "question": "",
  "experiments": [
   "E076",
@@ -18,7 +18,8 @@
   "E126",
   "E127",
   "E108",
-  "E132"
+  "E132",
+  "E134"
  ],
  "result": "",
  "owner_note": "",
@@ -136,6 +137,12 @@
    "by": "lead",
    "cycle": "20261026-022507-c1",
    "what": "read: E132 learns an order, not a pick: the data are windows of lifted nets on our runs and designers' boards, labelled by the partial score after each order, judged against the best plain rule on unseen boards; a no-learning step first measures whether the order matters enough to learn."
+  },
+  {
+   "when": "2026-10-26T03:22:11",
+   "by": "lead",
+   "cycle": "20261026-031951-c1",
+   "what": "read: E134 trains a ranker of re-lay orders, the way some detailed routers learn which net to lay next, on windows from our runs and from designers' boards with nets removed, labelled by the partial score, and compares it with the best plain order on boards it did not train on. It trains only if st…"
   }
  ]
 }
