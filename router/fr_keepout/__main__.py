@@ -67,7 +67,7 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
         inp, plan_info = _e136_plan(inp, out, budget_s)
         arm = os.environ.get("PCB_E138_ARM", "")   # E138 (default off): A = Freerouting keeps v40's full clock on top of the plan's time; B = A + DRC-bad plan copper removed
         take = os.environ.get("PCB_E140_ARM", "")   # E140 (default off): T/U = take back planned nets crossing a left connection (U: + their bundle), then arm A's clock
-        if (take in ("T", "U", "N") or take.startswith("K")) and plan_info and "error" not in plan_info:
+        if (take in ("T", "U", "N", "L") or take.startswith("K")) and plan_info and "error" not in plan_info:
             plan_info["e140"] = _e140_take(inp, take, orig_inp)
             arm = arm or "A"
         if arm in ("A", "B"):
