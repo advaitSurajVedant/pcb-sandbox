@@ -23,6 +23,12 @@
    "cycle": "20261026-045844-c1",
    "by": "builder",
    "note": "s2: remove quarter-budget cut on plan stage, lattice pitch respects hole-to-hole, launch whole-router run"
+  },
+  {
+   "when": "2026-10-26T05:06:50",
+   "cycle": "20261026-050405-c1",
+   "by": "builder",
+   "note": "s2 launch failed at once (plan_input imported pcbnew in the uv process); fixed in __main__.py, relaunch needs the driver's commit"
   }
  ],
  "status": "running",
