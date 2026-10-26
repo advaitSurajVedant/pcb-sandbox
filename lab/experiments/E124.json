@@ -1,0 +1,47 @@
+{
+ "id": "E124",
+ "title": "Bundle move lays the freed connection after the shift: fix the 13 own-via rejects, bundle vs one-wire arm",
+ "directive": "D003",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The 13 rejects come from the order of work, not from the room: the freed connection's own via is laid before (or without seeing) the shifted wires. Laying the freed connection only after the shift, with the shifted wires as obstacles and its via placed clear of them, keeps those moves legal and frees 12 or more of 62. Moving the whole bundle frees more than moving only the one blocking wire (owner's advice D003).",
+ "change": "Default-off switch BUNDLE_SHIFT_OWNVIA=1 on top of E111's switches (router/bundle_finish/shift.py, finish.py). First a dump: for each reject, which object moved into the conflict (shifted segment, 45-degree leg, carried via, or the freed net's via laid after the shift). Then: the freed connection is laid after the shift with the shifted wires blocked and its via clear of them; legs and carried vias go through the same via test as shifted segments. One-wire arm (D003): same switches with the shift limited to the single blocking wire (BUNDLE_ONE_WIRE=1, default off).",
+ "check": "scripts/e111_run.sh (PSLab, karabas-nano, P8000, 450 s, Router v40's stored runs) with the switch, two arms: bundle and one-wire, against E111's run (9 freed, 13 rejects). Pre-ruled: bundle arm frees 12 or more of 62 wires-blocked opens, at most 6 track-to-via rejects, 0 new shorts, 0 new DRC errors on kept moves -> s2 registers Router v40 + this finisher for the Referee; else stop naming which object made the cuts (dump counts). D003: bundle arm frees 1.5x or more what the one-wire arm frees -> bundles help, reported in D003's result with both numbers either way.",
+ "budget": 2,
+ "why_budget": "s1 dump + fix + both arms (foreground, about 8 min per arm); s2 register for the Referee or rerun",
+ "why_new": "E117 is this idea but never ran (0 of 2 steps): stopped only to free its slot for E118. Adds a one-wire arm so the owner's bundle advice gets a direct count, which E123's window episodes could not give (41 of 53 blockers there were fixed copper; bundle 0 vs one-wire 0).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T21:33:59",
+ "by": "lead",
+ "cycle": "20261025-213126-c1",
+ "similar": [
+  {
+   "id": "E117",
+   "score": 0.76
+  },
+  {
+   "id": "E111",
+   "score": 0.57
+  },
+  {
+   "id": "E101",
+   "score": 0.5
+  }
+ ],
+ "tasks": [],
+ "target": "wires on PSLab, karabas-nano, P8000: 62 of Router v40's open connections are blocked by other nets' wires (autopsy: 24/21/17); the bundle mover frees 9 of 62; all 13 thrown-out moves cut a via of the very connection being freed (8 at pad ends) and E111's check left all 13 unchanged",
+ "history": [
+  {
+   "when": "2026-10-25T21:33:59",
+   "by": "lead",
+   "cycle": "20261025-213126-c1",
+   "what": "created"
+  }
+ ]
+}
