@@ -29,6 +29,18 @@
    "cycle": "20261025-213126-c1",
    "by": "builder",
    "note": "walk of 125 misses (77 pass + 48 grid snap; 59 boards), first failing check. pass: outside band 25, plan not offered 10, via site not offered 41, grid 0, pad entry 0, search order 1. grid snap: band 10, plan 5, via site 10, grid blocks 21 (pad cells 398, track 43; longest run 2.3 mm), pad entry 2.…"
+  },
+  {
+   "when": "2026-10-25T22:14:59",
+   "cycle": "20261025-221313-c1",
+   "by": "builder",
+   "note": "step 4: rank of designer via spot and rerun with all spots / wider box"
+  },
+  {
+   "when": "2026-10-25T22:19:57",
+   "cycle": "20261025-221313-c1",
+   "by": "builder",
+   "note": "plain.json (116 of 125 misses; 9 lost to the 150 s board cap). Via-spot misses 49: 25 one-via, 24 two-via. One-via: designer cell free in all 25; median 14986 free cells in box; designer rank median 8899 by distance to pad-pad line (a), 5171 by distance to nearest pad (b); share at rank<=40: 0/25 b…"
   }
  ],
  "status": "running",
