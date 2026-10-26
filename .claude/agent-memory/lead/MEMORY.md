@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: main-bet bars met on a designer-board input (E121 via spots = oracle) → +2, STEP 0 gate w/o it, Referee launches after commit](plan_bars_met_on_oracle_input_rerun_without_referee_launch.md) — 10-25
 - [PLAN: learn pick gate fails again (E122 0.6%) but designer paths legal for 77/310 misses → diagnose search limit first (E123), D003 measure-only](plan_learn_gate_fails_candidates_missing_diagnose_search_limit.md) — 10-25
 - [PLAN: launch task closed → its read task ready while job runs ~25 min → defer read to est. end (like job's runs/jobs mtimes), other bet first](plan_read_ready_at_launch_defer_to_job_end.md) — E121 10-25
 - [PLAN: learn gate no headroom (E120 2%) but 199/623 designer conns had no candidate → stop, E122: window removal + laid-only label + designer-path replay by rule](plan_learn_gate_no_headroom_check_candidates_not_picks.md) — D003/6/9 10-25

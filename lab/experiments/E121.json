@@ -7,7 +7,7 @@
  "hypothesis": "E119's vias fail only under competition: each was placed when its own net came up, after earlier nets' tracks had taken the room at the pad. A designer fans out the connector first. Placing all sealed pads' in-pad vias in one pass before any track, and making them obstacles for other nets, keeps those spots (they fit 41 of 41 alone), removes the via-against-track errors, and lets the bus router lay most of the 59 nets it skips; Router v40 then has fewer via-cause opens to finish.",
  "change": "Default-off switch PCB_E121=1 (with PCB_E119=1) in router/bundle_core: before any bus track, one pass places the in-pad via (vip.py) of every sealed pad (E116 flood test, under 100 cells), each checked with exact geometry against the board and the vias already placed in the pass, trying vip.py's other spots on a conflict; placed vias become obstacles for other nets in the grid and the exact check, and the start of their own net on the other layer. Every unlaid bus net gets one recorded reason.",
  "check": "Step 1 (foreground, 120-channel bus-only pass, env and 1500 s budget of scripts/e119_bus.py, real KiCad DRC as scripts/e119_drc1.py): 35 or more of 41 vias placed in the first pass, 30 or more of the 59 skipped bus nets laid (E119: 24), 0 overlaps, 0 KiCad DRC errors. Missed -> stop; the lesson names what refused the vias or the tracks. Step 2 (Referee-launched job, router.e077_ceiling arms 0 and 3): the hand-off to Router v40 ends 120-channel at 50 open or fewer (v40: 69) with 0 shorts and the autopsy's via cause there at 33 or fewer (from 48). Met -> register with its map; Referee one run on dev-v2-rs2, no clean board lost against Router v40.",
- "budget": 4,
+ "budget": 6,
  "why_budget": "s1 vias-first pass + bus count + launcher dry; s2 read the hand-off job; s3 register and map; s4 spare",
  "why_new": "E119 placed each in-pad via while laying its own net, after other nets' tracks were down (22 of 60 refused, 2 collisions). E103/E104 put vias beside the pad or along its stub (refused by via-to-pad clearance). E091 was a lane fan-out without vias. This places all sealed pads' vias first, together, as one planned fanout, and reserves them before any track.",
  "bugfix": "",
@@ -67,6 +67,12 @@
    "by": "lead",
    "cycle": "20261025-202318-c1",
    "what": "also carries out D008"
+  },
+  {
+   "when": "2026-10-25T21:21:42",
+   "by": "lead",
+   "cycle": "20261025-211825-c1",
+   "what": "budget +2: Step 2's 31 open vs 73 placed each sealed pad's via where the designer's solved board has it (PCB_E119_DES), which a scored router can't have. s4 = the bus pass without designer spots (gate: E121 step-1 bars) and the launcher without them, the Referee launches the job; s5 = read it, and…"
   }
  ],
  "directives": [
