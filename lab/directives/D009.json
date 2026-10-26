@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "The network needs a score for partial progress, so a half-finished board scores partly well.",
- "plan": "E145 learns from a score per signal, not from whether a whole board came out clean: did the designer keep this signal on one layer with no via, and on which layer. Its use test on karabas-nano and ExG is judged by the partial score of the half-finished boards (tools/autopsy.py partial), the open connections and the needless vias. First step this cycle or the next: build the per-signal table from 710 designer boards and score the plain rules.",
+ "reading": "The network needs a score for partial progress, so a half-finished board scores partly well instead of just failing.",
+ "plan": "Stopped: holding the nets the learned model names to one layer. The model is good (it tells which nets a designer keeps on one layer right 82% of the time, balanced, on 126 designers' boards it never saw; the plain rules 62% and 53%), but the hold walled other nets in (karabas-nano 36 open against 19). Next (E149): the same model decides which wires of the via-free plan stay, so the share taken back differs per board. First step: run the model on the test boards and build the switch. Its labels are per signal (did the designer keep it on one layer) and its check uses the partial score per board.",
  "question": "",
  "experiments": [
   "E076",
@@ -23,7 +23,8 @@
   "E137",
   "E139",
   "E141",
-  "E145"
+  "E145",
+  "E149"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -159,6 +160,12 @@
    "by": "lead",
    "cycle": "20261026-085925-c1",
    "what": "read: E145 learns from a score per signal, not from whether a whole board came out clean: did the designer keep this signal on one layer with no via, and on which layer. Its use test on karabas-nano and ExG is judged by the partial score of the half-finished boards (tools/autopsy.py partial), the o…"
+  },
+  {
+   "when": "2026-10-26T14:14:11",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "read: Stopped: holding the nets the learned model names to one layer. The model is good (it tells which nets a designer keeps on one layer right 82% of the time, balanced, on 126 designers' boards it never saw; the plain rules 62% and 53%), but the hold walled other nets in (karabas-nano 36 open ag…"
   }
  ]
 }

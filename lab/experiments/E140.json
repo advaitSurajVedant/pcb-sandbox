@@ -55,11 +55,11 @@
    "note": "read K25/K15 vs v40: karabas 86/143 (fail <=40), PSLab 36/11, 120ch 38/40; stop"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The crossing-ranked take-back share is the part that fails: no one share serves both kinds of board. Take back 15% (K15): PSLab 11 open, 120-channel 40, karabas-nano 143; 25% (K25): 36/38/86; 72-75% (T): 51/24/31; Router v40 (Referee): 63/61/19; 0 shorts on T boards. The plan wins on PSLab and 120-channel at every share and loses on karabas-nano at every share; pre-ruled next: the plan only on th…",
  "created": "2026-10-26T07:38:25",
  "by": "lead",
  "cycle": "20261026-073505-c1",
@@ -109,10 +109,17 @@
    "by": "lead",
    "cycle": "20261026-101241-c1",
    "what": "budget +1: Correction of a double count, not more work: pcb-5lga logged step 5 twice in one builder step (10:06 and 10:11, same task). The read pcb-o30r is the real 6th step; the pre-ruled check is unchanged."
+  },
+  {
+   "when": "2026-10-26T14:13:36",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "stopped: The crossing-ranked take-back share is the part that fails: no one share serves both kinds of board. Take back 15% (K15): PSLab 11 open, 120-channel 40, karabas-nano 143; 25% (K25): 36/38/86; 72-75% (T): 51/24/31; Router v40 (Referee): 63/61/19; 0 shorts on T boards. The plan wins on PSLab…"
   }
  ],
  "directives": [
   "D002",
   "D003"
- ]
+ ],
+ "ended": "2026-10-26T14:13:36"
 }

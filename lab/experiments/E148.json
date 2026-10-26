@@ -1,0 +1,76 @@
+{
+ "id": "E148",
+ "title": "Via-free plan only where it helps: per board, keep the better of Router v40 and the plan with 15% take-back",
+ "directive": "D008",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "The plan helps some boards and breaks others; choosing per board keeps the PSLab and 120-channel gains without the karabas-nano loss.",
+ "change": "Step 1: compare layer count, size and density of PSLab and 120-channel (plan wins) against karabas-nano (plan loses), as E140's pre-rule said (plan on 2-layer boards only). If one plain board fact splits them, the version applies the plan + 15% take-back only on those boards (no extra time). Otherwise the version runs Router v40 and the plan + 15% take-back side by side on each board inside its e13 time and keeps the better result by the lexicographic score (clean, shorts, opens, DRC errors, then vias). Router v40 otherwise unchanged.",
+ "check": "Informational job on PSLab, 120-channel, karabas-nano, Aleste, ExG at e13 budgets: no board worse than Router v40 by more than 10% open, PSLab and 120-channel at least 25% fewer opens. GO = register a version; the Referee scores it on dev-v2 against Router v40 (45 of 56 clean): clean count at least 45 and total open connections lower.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E140 searched one take-back share for all boards; this stops searching the share and chooses per board, by a board fact or by running both and keeping the better.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-26T14:16:52",
+   "cycle": "20261026-141055-c1",
+   "by": "builder",
+   "note": "fact table, per-board plan choice, dry"
+  },
+  {
+   "when": "2026-10-26T14:21:15",
+   "cycle": "20261026-141055-c1",
+   "by": "builder",
+   "note": "fact table, side-by-side pick built and dried"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T14:13:46",
+ "by": "lead",
+ "cycle": "20261026-141055-c1",
+ "similar": [
+  {
+   "id": "E138",
+   "score": 0.46
+  },
+  {
+   "id": "E140",
+   "score": 0.37
+  },
+  {
+   "id": "E136",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_PSLab, 120-channel-test (gain) and karabas-nano (loss): the via-free plan with 15% take-back left PSLab 11 open and 120-channel 40 against Router v40's 63 and 61, but karabas-nano 143 against 19; no single take-back share passes all three (E140)",
+ "history": [
+  {
+   "when": "2026-10-26T14:13:46",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T14:14:11",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-26T14:14:11",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "also carries out D003"
+  }
+ ],
+ "directives": [
+  "D002",
+  "D003"
+ ]
+}

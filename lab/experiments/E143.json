@@ -49,11 +49,11 @@
    "note": "read planes/via120/combo vs off: planes ExG 19 vs 16, Balthazar 11 vs 7 opens (>10%); plane wire ExG 580->12; via120 karabas 49 vs 33; not Referee"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Keeping signals off the designer's plane layers is the part that costs: on ExG plane wire fell from 580 to 12 mm, but open connections rose against the plain run (ExG 19 vs 16, Balthazar 11 vs 7, over the 10% rule); a milder via price (via120) left karabas-nano 49 open vs 33 plain. Plain reruns in the shared job were worse than the Referee's Router v40 (PSLab 141 vs 63), so single builder runs ar…",
  "created": "2026-10-26T08:27:14",
  "by": "owner",
  "cycle": "",
@@ -99,6 +99,13 @@
    "by": "lead",
    "cycle": "20261026-102125-c1",
    "what": "budget +1: launch of the shared 28-run job and its read are steps 5 and 6; step 4 went to the job-list launcher that lets E140 and E145 share the job. Extended once."
+  },
+  {
+   "when": "2026-10-26T14:13:36",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "stopped: Keeping signals off the designer's plane layers is the part that costs: on ExG plane wire fell from 580 to 12 mm, but open connections rose against the plain run (ExG 19 vs 16, Balthazar 11 vs 7, over the 10% rule); a milder via price (via120) left karabas-nano 49 open vs 33 plain. Plain r…"
   }
- ]
+ ],
+ "ended": "2026-10-26T14:13:36"
 }

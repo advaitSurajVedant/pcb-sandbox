@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When wires move to make room for a new one, move whole bundles together rather than one wire at a time.",
- "plan": "The via-free plan (lay every connection that fits with no via first, then let only the leftovers change layer) cut PSLab from 62 to 20 open connections, but karabas-nano ends at 137 open instead of 40 even when Freerouting gets its full time: the plan's wires lie across the connections it leaves, and Freerouting can't get past them. Next (E140): take back the planned wires that cross a connection the plan left open, one net at a time or its whole bundle (your bundle advice), then Freerouting. First step this cycle: code both and test them on karabas-nano, PSLab and 120-channel.",
+ "reading": "Apply bundling to adjustments too: when routes move to make room for a new one, move bundles together where possible.",
+ "plan": "Stopped: taking back a fixed share of the via-free plan's wires. Taking back 15% left PSLab at 11 open connections and 120-channel at 40 (Router v40: 63 and 61) but karabas-nano at 143 (v40: 19); no share works on all three. Next (E148): use the plan only where it helps, per board, either by a plain board fact such as layer count or by running both and keeping the better. First step: the builder compares those boards and builds it. The learned take-back (E149) moves a bundle's planned wires together when the model calls them one-layer.",
  "question": "",
  "experiments": [
   "E059",
@@ -48,7 +48,8 @@
   "E134",
   "E137",
   "E139",
-  "E140"
+  "E140",
+  "E148"
  ],
  "result": "",
  "owner_note": "",
@@ -424,6 +425,12 @@
    "by": "lead",
    "cycle": "20261026-073505-c1",
    "what": "read: The via-free plan (lay every connection that fits with no via first, then let only the leftovers change layer) cut PSLab from 62 to 20 open connections, but karabas-nano ends at 137 open instead of 40 even when Freerouting gets its full time: the plan's wires lie across the connections it lea…"
+  },
+  {
+   "when": "2026-10-26T14:14:11",
+   "by": "lead",
+   "cycle": "20261026-141055-c1",
+   "what": "read: Stopped: taking back a fixed share of the via-free plan's wires. Taking back 15% left PSLab at 11 open connections and 120-channel at 40 (Router v40: 63 and 61) but karabas-nano at 143 (v40: 19); no share works on all three. Next (E148): use the plan only where it helps, per board, either by…"
   }
  ]
 }

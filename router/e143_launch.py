@@ -15,7 +15,7 @@ B2 = ["karabas-nano_karabas-nano-revB", "P8000_WDC_Emulator_P8000_WDC_Emulator",
       "kitspace_120-channel-test-board", "nunchuk_rf_hw_NunchukRF_V3", "pwm-2420-lus_pwm-2420-lus"]
 FLAGS = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--fr-ripup", "--grid-legal",
          "--dangling-clean", "--power-pour-after", "--retry-left"]
-ARMS = {"off": {}, "via300": {"PCB_E143_VIA": "300"}, "via1000": {"PCB_E143_VIA": "1000"},
+ARMS = {"off": {}, "e148": {}, "via300": {"PCB_E143_VIA": "300"}, "via1000": {"PCB_E143_VIA": "1000"},
         "dir10": {"PCB_E143_DIR": "10"}, "planes": {"PCB_E143_PLANES": "1"},
         "k25": {"PCB_E136": "1", "PCB_E138_ARM": "A", "PCB_E140_ARM": "K"},    # E140 step 5: plan, take back top crossers to 25%
         "k15": {"PCB_E136": "1", "PCB_E138_ARM": "A", "PCB_E140_ARM": "K15"},  # same, to 15%
@@ -45,7 +45,8 @@ def run(job):
                         str(w / "plan.json")], cwd=root, check=True, stdout=subprocess.DEVNULL)
         env.update(PCB_LAYER_PLAN="1", PCB_LAYER_PLAN_FILE=str(w / "plan.json"))
     with open(w / "log.json", "w") as lo, open(w / "err.log", "w") as er:
-        r = subprocess.run(["uv", "run", "python", "-m", "router.fr_keepout", str(w / "input.kicad_pcb"),
+        mod = "router.fr_keepout.e148_pick" if arm == "e148" else "router.fr_keepout"  # E148: both arms side by side
+        r = subprocess.run(["uv", "run", "python", "-m", mod, str(w / "input.kicad_pcb"),
                             str(w / "routed.kicad_pcb"), str(int(b)), "0"] + FLAGS, cwd=root, env=env, stdout=lo, stderr=er)
     return arm, bid, int(b), r.returncode
 
