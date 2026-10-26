@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-24 20:25 | referee | ok | 4 | 8/783 (104.7k) | 0 | 0 | 68cc7275 | I scored nothing this step. The only open task, pcb-75bc (reading the Router v47 dev-v2 s… |
 | | logbook | | | | | | 96f24dd0 | run history and failures updated |
 
+near-cap builder 61
