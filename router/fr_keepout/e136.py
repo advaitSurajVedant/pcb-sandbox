@@ -68,7 +68,11 @@ class Grid:
         self.shapes = defaultdict(list)   # net -> [(layer, kind, geom, hw, extra)]
         self.pads = defaultdict(list)     # net -> [(x, y, layers, bbox)]
         self.vias = defaultdict(list)
-        self.kv = max(1, int(math.ceil((self.vd + self.c) / PITCH - 1e-9)))
+        try:
+            h2h = ds.m_HoleToHoleMin / MM
+        except Exception:  # noqa: BLE001
+            h2h = 0.25
+        self.kv = max(1, int(math.ceil(max(self.vd + self.c, self.vdrill + h2h + 0.05) / PITCH - 1e-9)))
         self._load(conns)
 
     # --- shapes -------------------------------------------------------------

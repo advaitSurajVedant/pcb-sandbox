@@ -17,6 +17,12 @@
    "cycle": "20261026-040114-c1",
    "by": "builder",
    "note": "s1: write PCB_E136 plan stage (via-free pass + grouped layer change), run alone on PSLab, karabas"
+  },
+  {
+   "when": "2026-10-26T05:01:55",
+   "cycle": "20261026-045844-c1",
+   "by": "builder",
+   "note": "s2: remove quarter-budget cut on plan stage, lattice pitch respects hole-to-hole, launch whole-router run"
   }
  ],
  "status": "running",

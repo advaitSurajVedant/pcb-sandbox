@@ -2,9 +2,9 @@
 
 ## Now
 - Your bundle, training-data and partial-score advice: our re-lay tool (it lifts a crowded patch and lays it again) put back 0 of 22 patches on three boards, even in the router's own order, because it gave every connection the widest track and largest spacing used anywhere on the board. By the rule set beforehand that test stops. The new test gives each connection its own width and spacing, first checks the tool accepts the router's own legal copper, then that it puts patches back; only then does it compare moving bundles together against one connection at a time, and a network learns the order (scored by the partial score) only if some order beats the plain ones. No answer needed.
-- Your via advice is the main bet and goes first this cycle, on PSLab and karabas-nano (we use 18 and 277 vias where the designers used 174 and 555): lay every connection that fits on one layer with no via, then only the ones left change layer at their crossing, side by side, vias in one row (your bus idea rides here); the first step counts what each pass lays. No answer needed.
-- Your time advice: the Referee is running three runs of Router v40 with each board's own time budget, then scores the time version v52 (Aleste: 49 open connections in its test, against 63 to 71). No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $24 of $140 at 04:01.
+- Your via advice (the main bet) passed its first check: on PSLab and karabas-nano, laying every connection that fits with no via first laid 57% of each board's connections; then letting only the leftovers change layer, their vias lined up in rows, laid 113 of the 145 left on PSLab and 115 of 264 on karabas-nano. With no help from Freerouting, PSLab ends with 32 open connections (Router v40 leaves 62 after the whole run). There are no shorts and 1 spacing error between two vias, which is being fixed. Next the whole router runs with this plan stage first, and its open connections and partial score are compared with Router v40's. No answer needed.
+- Your time advice: the Referee is still running three runs of Router v40 with each board's own time budget, then scores the time version v52 (Aleste: 49 open connections in its test, against 63 to 71). No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $26 of $140 at 04:58.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -34,9 +34,9 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261026-040114-c1)
-- No new directives. Open: E108 (time, scoring), E136 (group, main bet, 0/4), E137 (learn, 0/4). Cap 3 full.
-- E134 stopped (pre-ruled sanity < 50%): put back whole 0/6 karabas, 0/8 P8000, 0/8 PSLab; worst-class rules (c 0.2/0.156, w 1.0 on P8000).
-- E136 (D008+D002, pcb-en3f p0, this builder step): s1 plan stage alone on PSLab/karabas; pass 1 < 50% both or pass 2 < 1/3 of left both = stop.
-- E137 (D003+D006+D009, pcb-2mqx p1, next step): per-net width, per-pair clearance, own-pad access; oracle accepts >= 95% of v40 window copper, put-back >= 80% GO / < 50% stop.
-- Referee: pcb-d7l7 (e13, 3 v40 runs), then pcb-eq5p (v52).
+## Next (PLAN c20261026-045844-c1)
+- No new directives. Open: E108 (time, scoring), E136 (group, main bet, 1/4), E137 (learn, 0/4). Cap 3 full.
+- E136 s1 GO (pass 1 194/339 PSLab, 349/613 karabas; pass 2 113/145, 115/264; vias 156/187; 1 hole_to_hole).
+- E136 s2 (pcb-a6zy p0, this builder step): plan stage not cut at 1/4 budget (stops on no progress, cap 900 s), lattice pitch fixes hole_to_hole, launch e136-s2. s3 read (pcb-qkuq p0, deferred to 13:15Z, dep on launch): via opens 52 -> <=34, 0 shorts, partial up on both = register.
+- E137 (D003+D006+D009, pcb-2mqx p1, next builder step while the job runs): oracle on v40 copper >= 95%, put-back >= 80% GO / < 50% stop.
+- Referee: pcb-d7l7 (e13, 3 v40 runs, job e13-v40-20261026-031920 running), then pcb-eq5p (v52).

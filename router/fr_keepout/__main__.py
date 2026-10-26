@@ -63,7 +63,6 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     plan_info = None
     if os.environ.get("PCB_E136") == "1":   # E136: via-free first pass + grouped layer change, laid before Freerouting
         inp, plan_info = _e136_plan(inp, out, budget_s)
-        budget_s -= time.monotonic() - t0
     info = _route_v40(inp, out, budget_s, seed)
     if plan_info:
         info["e136"] = plan_info
@@ -73,8 +72,8 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
 
 
 def _e136_plan(inp, out, budget_s: float):
-    """PCB_E136: plan stage in KiCad's python (pcbnew); returns (planned board path, its stats). It gets a quarter of
-    the board's budget at most; on any failure the original input is routed unchanged."""
+    """PCB_E136: plan stage in KiCad's python (pcbnew); returns (planned board path, its stats). It runs to the end of pass 2 (900 s cap,
+    then v40 gets the full budget); on any failure the original input is routed unchanged."""
     from router.fr_keepout import plan_input
     work = Path(out).resolve().parent / "e136-work"
     work.mkdir(parents=True, exist_ok=True)
@@ -86,7 +85,7 @@ def _e136_plan(inp, out, budget_s: float):
     req = plan_input.required_path(Path(inp).resolve().parent.name)
     root = Path(__file__).resolve().parents[2]
     r = subprocess.run(["/usr/bin/python3", "-m", "router.fr_keepout.e136", str(inp), str(dst), str(req) if req else "-",
-                        str(0.25 * budget_s)], cwd=root, capture_output=True, text=True)
+                        str(min(900.0, budget_s))], cwd=root, capture_output=True, text=True)
     try:
         st = json.loads(r.stdout.strip().splitlines()[-1])
     except Exception:  # noqa: BLE001
