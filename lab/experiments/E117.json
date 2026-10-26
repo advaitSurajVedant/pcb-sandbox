@@ -1,0 +1,47 @@
+{
+ "id": "E117",
+ "title": "Bundle move checks the piece that cuts the freed net's own via: tag each of the 13 rejects, check that piece",
+ "directive": "D003",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The 13 rejects come from a piece of the move that no check covers: the freed net's own new via laid after the shift (its route not seeing the shifted wires), a 45-degree leg at a fixed pad end, or a via carried with the bundle. Checking that piece (jog, shrink or skip as in E111) turns most of the 13 into kept moves.",
+ "change": "Default-off switch BUNDLE_SHIFT_OWNVIA=1 on top of E111's switches (router/bundle_finish/shift.py, finish.py). First, a dump: for each reject, which object moved into the conflict (shifted segment, 45-degree leg, carried via, or the freed net's via laid after the shift) and at which point of the move. Then check that object: legs and carried vias go through the same via test as the shifted segments (jog, shrink, skip); the freed net's route treats the shifted wires as blocked when it places its via.",
+ "check": "Rerun scripts/e111_run.sh (PSLab, karabas-nano, P8000, 450 s, Router v40's stored runs) with the new switch against E111's run. Pre-ruled: at least 12 of 62 wires-blocked opens freed, at most 6 track-to-via rejects (13 now), 0 new shorts, 0 new DRC errors on kept moves -> register Router v40 + this finisher for the Referee; else stop, naming which object made the cuts (counts from the dump) and how many the check removed.",
+ "budget": 2,
+ "why_budget": "1 step: dump + check + the 450 s rerun in the foreground as E111 did; 1 spare to register or to fix a second object type if the dump splits the 13",
+ "why_new": "E111 checked each shifted segment against vias already on the board and the 13 rejects stayed identical, so its check never met them. This one first tags which object makes each cut (all 13 cut a via of the net being freed; 8 at pad ends) and checks that object.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T18:29:41",
+ "by": "lead",
+ "cycle": "20261025-182714-c1",
+ "similar": [
+  {
+   "id": "E111",
+   "score": 0.51
+  },
+  {
+   "id": "E101",
+   "score": 0.46
+  },
+  {
+   "id": "E107",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "wires on PSLab, P8000: 41 of Router v40's opens are blocked by other nets' wires (24/17); the bundle mover frees 9 of 62; all 13 thrown-out moves (PSLab 11, P8000 2) cut a via of the net being freed, and E111's check of the shifted segments left all 13 unchanged",
+ "history": [
+  {
+   "when": "2026-10-25T18:29:41",
+   "by": "lead",
+   "cycle": "20261025-182714-c1",
+   "what": "created"
+  }
+ ]
+}
