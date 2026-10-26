@@ -43,11 +43,11 @@
    "note": "plain.json (116 of 125 misses; 9 lost to the 150 s board cap). Via-spot misses 49: 25 one-via, 24 two-via. One-via: designer cell free in all 25; median 14986 free cells in box; designer rank median 8899 by distance to pad-pad line (a), 5171 by distance to nearest pad (b); share at rank<=40: 0/25 b…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The candidate search's via-spot offer is the part that fails, not its size: of 125 legal designer paths it missed on 59 window boards, the first failing check was via spot not offered for 51, search box for 35, grid for 21, layer plan for 15; node cap x4 and x16 found 0. In the 25 one-via misses the designer's via cell is always free but ranks median 8899 (distance to the pad-pad line) and 5171 (…",
  "created": "2026-10-25T21:12:07",
  "by": "lead",
  "cycle": "20261025-210927-c1",
@@ -91,10 +91,17 @@
    "by": "lead",
    "cycle": "20261025-214032-c1",
    "what": "budget +2: The walk named the first dropped check for 125 designer-legal misses (via spot not offered 51, outside the search box 35, grid 21, layer plan 15), none at 50%. One more measuring step decides what comes next: a plain rule (offer every free via spot, wider box) or a learned via-spot ranke…"
+  },
+  {
+   "when": "2026-10-25T23:08:57",
+   "by": "lead",
+   "cycle": "20261025-230702-c1",
+   "what": "stopped: The candidate search's via-spot offer is the part that fails, not its size: of 125 legal designer paths it missed on 59 window boards, the first failing check was via spot not offered for 51, search box for 35, grid for 21, layer plan for 15; node cap x4 and x16 found 0. In the 25 one-via…"
   }
  ],
  "directives": [
   "D009",
   "D003"
- ]
+ ],
+ "ended": "2026-10-25T23:08:57"
 }

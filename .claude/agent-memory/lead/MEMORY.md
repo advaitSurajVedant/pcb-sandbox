@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: owner clears a blocker (VERSION e13) → undefer parked referee tasks, dep candidate score on champion runs; diagnose read met → stop + learn exp](plan_owner_fixed_blocker_undefer_and_order_referee.md) — E125 10-25
 - [PLAN: version registered but builder's in-step bg dry died + no score task → lead makes "[E<n>] score" task, builder skips dry](plan_registered_version_dry_died_lead_makes_score_task.md) — E121 10-25
 - [PLAN: bd update --notes REPLACES notes → --append-notes; bundle test ties control + rejects name another cause → D003 rides as an arm of that fix](plan_bd_update_notes_replaces_use_append.md) — E124 10-25
 - [PLAN: diagnose has no 50% reason + cap full (E123 via 51/box 35 of 125) → extend once for the plain-baseline arm, name the slot the learn exp takes](plan_diagnose_no_majority_cap_full_extend_for_plain_baseline.md) — 10-25
