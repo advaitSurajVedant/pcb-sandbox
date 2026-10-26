@@ -74,7 +74,6 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
 def _e136_plan(inp, out, budget_s: float):
     """PCB_E136: plan stage in KiCad's python (pcbnew); returns (planned board path, its stats). It runs to the end of pass 2 (900 s cap,
     then v40 gets the full budget); on any failure the original input is routed unchanged."""
-    from router.fr_keepout import plan_input
     work = Path(out).resolve().parent / "e136-work"
     work.mkdir(parents=True, exist_ok=True)
     dst = work / "plan.kicad_pcb"
@@ -82,8 +81,13 @@ def _e136_plan(inp, out, budget_s: float):
     for ext in (".kicad_pro", ".kicad_dru"):
         if Path(inp).with_suffix(ext).exists():
             shutil.copyfile(Path(inp).with_suffix(ext), dst.with_suffix(ext))
-    req = plan_input.required_path(Path(inp).resolve().parent.name)
     root = Path(__file__).resolve().parents[2]
+    req = None
+    for suite in ("dev-v2-rs", "place-v2-rs"):
+        q = root / "eval/suites/rs" / suite / Path(inp).resolve().parent.name / "input.required.json"
+        if q.exists():
+            req = q
+            break
     r = subprocess.run(["/usr/bin/python3", "-m", "router.fr_keepout.e136", str(inp), str(dst), str(req) if req else "-",
                         str(min(900.0, budget_s))], cwd=root, capture_output=True, text=True)
     try:
