@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E081/E082 matched pad clearance, drill and edge; E147 found Freerouting's copper breaks the clearance its DSN carries, mostly track against track. Nobody has compared the wire widths Freerouting routed with the widths KiCad gets back",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T14:55:19",
+   "cycle": "20261026-145307-c1",
+   "by": "builder",
+   "note": "compare KiCad vs Freerouting widths on ExG"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
