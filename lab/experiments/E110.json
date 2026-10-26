@@ -11,8 +11,21 @@
  "why_budget": "1 step: dump switch + rerun 3 boards + table (fits one step, as E109 did); 1 spare if the rerun runs long",
  "why_new": "E109 showed the smoothing is not where the cut-in happens; no step has yet measured which segment of a rejected move hits the via, or by how much.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T17:00:14",
+   "cycle": "20261025-165720-c1",
+   "by": "builder",
+   "note": "add reject dump switch, rerun 3 boards"
+  },
+  {
+   "when": "2026-10-25T17:23:07",
+   "cycle": "20261025-165720-c1",
+   "by": "builder",
+   "note": "Measured 13 rejects on PSLab(10)/P8000(2)... all 13 are SHIFTED neighbour tracks (not the laid path) cutting vias: 8 on tracks with a pad-end (PSLab 7+1), 5 mid; shortfall mostly 0.2-0.68 mm vs half cell 0.04-0.11 (only 3 under half a cell). Laid path itself never violates a via. 9 freed unchanged;…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

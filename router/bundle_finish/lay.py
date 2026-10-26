@@ -54,6 +54,41 @@ def _guard_vias(board, net, nc, w, pts, path, pa, pb):
     return out
 
 
+LAST_DUMP = []
+
+
+def _dump(board, net, nc, w, pts, made):
+    """E110: every track (laid or moved by the shift) closer to another net's via than pad radius + half width +
+    clearance (diagnostic only). where: pad-end = the track touches a pad of its net at an end, else mid."""
+    dsm = board.GetDesignSettings().m_MinClearance
+    new = {id(t) for t in made}
+    vias = [(t, t.GetPosition().x / MM, t.GetPosition().y / MM, t.GetWidth(pcbnew.F_Cu) / MM / 2)
+            for t in board.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
+    out = []
+    for t in board.GetTracks():
+        if t.Type() != pcbnew.PCB_TRACE_T:
+            continue
+        tn = t.GetNetname()
+        tc = board.GetDesignSettings().m_NetSettings.GetEffectiveNetClass(tn)
+        clr = max((tc.GetClearance() if tc else 0) or 0, dsm) / MM
+        a = (t.GetStart().x / MM, t.GetStart().y / MM)
+        b = (t.GetEnd().x / MM, t.GetEnd().y / MM)
+        hw = t.GetWidth() / MM / 2
+        ends = []
+        for e in (t.GetStart(), t.GetEnd()):
+            ends.append(any(p.GetNetname() == tn and p.HitTest(e) for p in board.GetPads()))
+        for v, vx, vy, r in vias:
+            if v.GetNetname() == tn:
+                continue
+            gap = _seg_dist((vx, vy), a, b) - r - hw
+            if gap < clr - 1e-4:
+                out.append(dict(track_net=tn, laid_by_move=id(t) in new, this_net=net, layer=int(t.GetLayer()),
+                                seg=[list(a), list(b)], seglen=math.dist(a, b), pad_end=ends,
+                                where="pad-end" if any(ends) else "mid", via_net=v.GetNetname(), via_xy=[vx, vy],
+                                via_r=r, req=clr, gap=gap, short=clr - gap, via_laid_by_move=id(v) in new))
+    LAST_DUMP[:] = out
+
+
 def lay(board, net, pa, pb, path, width_mm=None, via_mm=None, drill_mm=None):
     """Add copper for `path` from pa to pb (mm). Returns list of created items."""
     ni = board.FindNet(net)
@@ -80,4 +115,6 @@ def lay(board, net, pa, pb, path, width_mm=None, via_mm=None, drill_mm=None):
         t.SetStart(P(a[0], a[1])); t.SetEnd(P(b[0], b[1]))
         t.SetLayer(LAY[b[2]] if a[2] == b[2] else LAY[a[2]]); t.SetWidth(w); t.SetNet(ni)
         board.Add(t); made.append(t)
+    if os.environ.get("BUNDLE_DUMP_REJECTS") == "1":
+        _dump(board, net, nc, w, pts, made)
     return made
