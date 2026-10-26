@@ -23,6 +23,18 @@
    "cycle": "20261026-001057-c1",
    "by": "builder",
    "note": "GATE GO: held-out designer cell in net top40 33.8% (483 cells, 331 boxes; median rank ~90; top200 62.9%) vs plain 1.5%; train subset 37.2% (150 boxes) so gap small; loss 4.65->2.82 over 8 CPU epochs. USE TEST GAIN: of 35 misses learned finds legal path for 26 (74%), plain top40 0, every spot+box x2…"
+  },
+  {
+   "when": "2026-10-26T00:55:04",
+   "cycle": "20261026-005241-c1",
+   "by": "builder",
+   "note": "live test: finisher with learned via spots on PSLab, karabas-nano, 120-channel"
+  },
+  {
+   "when": "2026-10-26T00:58:41",
+   "cycle": "20261026-005241-c1",
+   "by": "builder",
+   "note": "LIVE: finisher alone arm, 400s, v40 boards. closed (DRC unconnected drop): learned 32 (PSLab 18, karabas 0, 120ch 14) vs plain 36 (17, 0, 19). PSLab gets +25 clearance/hole errors in BOTH arms. No gain over plain; clearance bar fails."
   }
  ],
  "status": "running",
@@ -67,10 +79,28 @@
    "by": "lead",
    "cycle": "20261026-001057-c1",
    "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-26T00:56:12",
+   "by": "builder",
+   "cycle": "20261026-005241-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
  ],
  "directives": [
   "D009",
   "D003"
- ]
+ ],
+ "card": {
+  "task": "Ranks the free cells of a connection's search box by how likely the designer put the via there; the finisher tries the top 40",
+  "inputs": "32x32 copper patches around each cell (other-net and own-net copper per layer, via-blocked map) plus pad-relative features",
+  "label": "The cell where the designer's own path put its via, on 59 designers' boards (author-disjoint train/held-out split)",
+  "data": "Train: 150 boxes of train authors; held-out: 331 boxes / 483 cells of unseen authors; CPU, 8 epochs",
+  "metric": "designer cell in the net's top 40 (share)",
+  "baseline_name": "pad-line distance rule top 40",
+  "why_failed": "window partial score did not rise (0.9601 vs 0.9615) in window tests; labels are one designer path per connection, other legal spots also exist; small train set",
+  "baseline": 0.015,
+  "train": 0.372,
+  "heldout": 0.338
+ }
 }
