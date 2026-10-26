@@ -16,3 +16,8 @@ two exp-step notes per task, so the budget runs out a step early (E125 hit 4/5 w
 the budget once (`lab.py exp budget E<n> --add N --why ...`) naming the lost launch step. Next PLAN defers the
 blocked tasks to the job's estimated end. In future code-for-a-job specs, put "launch is the next task" in Done when
 so the builder isn't surprised. Related: [[plan-launch-script-uncommitted-extend-and-gate-read]].
+
+Recurred E127 (10-26, pcb-crcw): a spec asking "write launcher + dry + gpu-run" in ONE step always fails the last
+part; the builder closed the launch task anyway. Since then: any spec that needs new router/ code for a job is TWO
+tasks (code+dry, then a p0 launch task whose Done when is "gpu-run --status shows <name> running + read task deferred
+ISO"), chained read <- launch <- code. The lead's new launch task: pcb-shox.

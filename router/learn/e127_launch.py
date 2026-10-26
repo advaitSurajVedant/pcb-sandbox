@@ -15,7 +15,7 @@ for arm in ("first", "best"):
     for b in ("PSLab", "karabas-nano", "P8000"):
         log = open("%s/runs/builder/e127_%s_%s.log" % (ROOT, arm, b), "w")
         procs.append((arm, b, subprocess.Popen(
-            ["python3", ROOT + "/scripts/e127_finish.py", b, budget, arm],
+            ["/usr/bin/python3", ROOT + "/scripts/e127_finish.py", b, budget, arm],
             cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)))
 codes = {"%s/%s" % (a, b): p.wait() for a, b, p in procs}
 have = {"%s/%s" % (a, b): os.path.exists("%s/runs/builder/e127/%s/%s.json" % (ROOT, a, b))
