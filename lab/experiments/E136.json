@@ -11,8 +11,15 @@
  "why_budget": "s1 code + plan stage alone on 2 boards (minutes), s2 launch whole v40 job, s3 read, s4 register",
  "why_new": "E080 chose layers before routing from straight-line crossings, so on PSLab only 6 nets (1 connection) qualified and its via-free pass laid almost nothing. This routes first with vias forbidden and detours allowed, so a connection changes layer only if it really failed to lay, and only at its crossing, grouped with the others crossing the same bundle. E083 grouped via spots for v40's stored opens after the run; this plans them before Freerouting.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T04:04:26",
+   "cycle": "20261026-040114-c1",
+   "by": "builder",
+   "note": "s1: write PCB_E136 plan stage (via-free pass + grouped layer change), run alone on PSLab, karabas"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

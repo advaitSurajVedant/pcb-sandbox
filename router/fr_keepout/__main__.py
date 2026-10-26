@@ -60,10 +60,40 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     if TIME_SHARES:
         print('time shares: %s' % (shares.apply_window(budget_s) if PROGRESS_WINDOW else shares.apply(budget_s)), file=sys.stderr, flush=True)
     t0 = time.monotonic()
+    plan_info = None
+    if os.environ.get("PCB_E136") == "1":   # E136: via-free first pass + grouped layer change, laid before Freerouting
+        inp, plan_info = _e136_plan(inp, out, budget_s)
+        budget_s -= time.monotonic() - t0
     info = _route_v40(inp, out, budget_s, seed)
+    if plan_info:
+        info["e136"] = plan_info
     if bundle_step.ENABLED:
         info["bundle_finish"] = bundle_step.finish_after(out, inp, t0, budget_s)
     return info
+
+
+def _e136_plan(inp, out, budget_s: float):
+    """PCB_E136: plan stage in KiCad's python (pcbnew); returns (planned board path, its stats). It gets a quarter of
+    the board's budget at most; on any failure the original input is routed unchanged."""
+    from router.fr_keepout import plan_input
+    work = Path(out).resolve().parent / "e136-work"
+    work.mkdir(parents=True, exist_ok=True)
+    dst = work / "plan.kicad_pcb"
+    shutil.copyfile(inp, dst)
+    for ext in (".kicad_pro", ".kicad_dru"):
+        if Path(inp).with_suffix(ext).exists():
+            shutil.copyfile(Path(inp).with_suffix(ext), dst.with_suffix(ext))
+    req = plan_input.required_path(Path(inp).resolve().parent.name)
+    root = Path(__file__).resolve().parents[2]
+    r = subprocess.run(["/usr/bin/python3", "-m", "router.fr_keepout.e136", str(inp), str(dst), str(req) if req else "-",
+                        str(0.25 * budget_s)], cwd=root, capture_output=True, text=True)
+    try:
+        st = json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception:  # noqa: BLE001
+        print("e136: plan failed " + (r.stderr or "")[-300:], file=sys.stderr, flush=True)
+        return inp, {"error": "plan failed"}
+    print("e136: " + json.dumps(st), file=sys.stderr, flush=True)
+    return str(dst), st
 
 
 def _route_v40(inp, out, budget_s: float, seed: int = 0) -> dict:
