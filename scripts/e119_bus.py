@@ -1,0 +1,57 @@
+"""E119 step 2: full bus pass (core-only) on 120-channel with PCB_E119=1; counts the 59 skipped nets laid, DRC.
+usage: /usr/bin/python3 scripts/e119_bus.py [budget_s] -> runs/builder/e119/bus.json"""
+import collections, importlib.util, json, os, subprocess, sys, time
+from pathlib import Path
+ROOT = Path("/home/advait/pcb-sandbox")
+spec = importlib.util.spec_from_file_location("e113", ROOT / "scripts/e113_cap.py")
+src = ROOT / "runs/builder/e077/e092run/kitspace_120-channel-test-board/arm0"
+des = ROOT / "runs/builder/e077/e106run106/kitspace_120-channel-test-board/arm8/input.kicad_pcb"
+O = ROOT / "runs/builder/e119/bus"; O.mkdir(parents=True, exist_ok=True)
+budget = sys.argv[1] if len(sys.argv) > 1 else "150"
+import re
+def nets_of(txt):
+    names = dict(re.findall(r'\(net (\d+) "([^"]*)"\)', txt))
+    laid = set()
+    for m in re.finditer(r"\((?:segment|via)\b(?:[^\n]*\n){1,8}?\s*\(net (\d+)\)", txt):
+        laid.add(names.get(m.group(1), m.group(1)))
+    return laid
+for ext in (".kicad_pro", ".kicad_dru"):
+    if (src / ("input" + ext)).is_file():
+        (O / ("core" + ext)).write_bytes((src / ("input" + ext)).read_bytes())
+tr = O / "trace.jsonl"; tr.unlink(missing_ok=True)
+lg = O / "vip.jsonl"; lg.unlink(missing_ok=True)
+env = dict(os.environ, PCB_E091="1", PCB_E096="1", PCB_CORE_EXP_MULT="16", PCB_CORE_TRACE=str(tr), PCB_E119="1",
+           PCB_E119_DES=str(des), PCB_E119_LOG=str(lg))
+t = time.time()
+r = subprocess.run(["/usr/bin/python3", "-m", "router.bundle_core", str(src / "input.kicad_pcb"), str(O / "core.kicad_pcb"),
+                    budget, "0", "--core-only"], capture_output=True, text=True, cwd=ROOT, env=env, timeout=590)
+sec = time.time() - t
+summ = [x[:400] for x in r.stdout.splitlines() if "BUNDLE_CORE_SUMMARY" in x]
+subprocess.run([str(ROOT / "tools/kicad-cli"), "pcb", "drc", "--format", "json", "--severity-error", "--output",
+                str(O / "drc.json"), str(O / "core.kicad_pcb")], capture_output=True, timeout=500)
+viol = json.load(open(O / "drc.json"))["violations"]
+types = collections.Counter(v["type"] for v in viol)
+cap = json.load(open(ROOT / "runs/builder/e113/cap.json"))["rows"]
+s59 = sorted(n for n, v in cap.items() if v["in59"])
+txt = (O / "core.kicad_pcb").read_text()
+laid = nets_of(txt)
+drcn = collections.Counter()
+for v in viol:
+    for it in v.get("items", []):
+        s = it.get("description", "")
+        if "[" in s and "]" in s:
+            drcn[s[s.index("[") + 1:s.rindex("]")]] += 1
+reasons = collections.Counter()
+trr = {}
+if tr.exists():
+    for ln in tr.read_text().splitlines():
+        j = json.loads(ln); trr.setdefault(j["net"], []).append(j["reason"])
+for n in s59:
+    if n not in laid:
+        reasons[(trr.get(n) or ["none"])[0]] += 1
+vip = [json.loads(l) for l in lg.read_text().splitlines()] if lg.exists() else []
+out = {"seconds": round(sec), "summary": summ, "laid59": sum(n in laid for n in s59),
+       "laid59_clean": sum(n in laid and not drcn[n] for n in s59), "drc_total": len(viol), "drc_types": dict(types),
+       "notlaid_reasons": dict(reasons), "vias_in_pad_log": len(vip), "vias_total": txt.count("(via")}
+json.dump(out, open(ROOT / "runs/builder/e119/bus.json", "w"), indent=1)
+print(json.dumps(out)[:900])
