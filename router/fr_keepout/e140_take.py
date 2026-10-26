@@ -65,6 +65,14 @@ def take(plan, arm, inp=None, dry=False):
                 rem.add(n)
                 break
     st["T_nets"] = len(rem)
+    if arm == "L":   # E149: take back planned nets whose learned one-layer probability is below the threshold fixed before the run
+        import os
+        pr = json.load(open(os.environ["PCB_E149_P"]))
+        thr = float(os.environ["PCB_E149_THR"])
+        rem = {n for n in items if n in pr and pr[n] < thr}   # a planned net the model has no row for stays
+        st["L_unscored"] = sum(1 for n in items if n not in pr)
+        st["L_thr"] = thr
+        st["sel_nets"] = len(rem)
     if arm == "N" or arm.startswith("K"):
         rem = set()
         uids = {n: {t.m_Uuid.AsString() for t in items[n]} for n in items}

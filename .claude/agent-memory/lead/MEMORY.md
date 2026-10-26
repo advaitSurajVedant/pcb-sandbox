@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: accepted tools/ RFC not yet in the tool (2 builder jobs: gpu-run still 1/role, 2 total, Referee holds one) → rg the tool before a spec relies on it](plan_accepted_rfc_check_tool_before_spec.md) — E149 10-26
 - [PLAN: "run both, keep better" version (E148 v40+plan in parallel) → pre-rule wall time ≤ e13 budget + v40-arm contention check in the read](plan_side_by_side_pick_contention_walltime_prerule.md) — 10-26
 - [PLAN: every knob arm trades boards (E140 K15 PSLab 11/karabas 143) → stop, choose per board (E148); good model, hard use fails → softer use (E149); Bash guard: no $VAR/functions](plan_knob_splits_boards_choose_per_board_and_bash_guard.md) — 10-26
 - [PLAN: diagnose blames a post-Freerouting stage (E146 legalize: ExG 1→24 open) → exp similar finds E081/E082 rule fixes; 1-step classify diagnose (E147) w/ pre-rule, off-cap](plan_diagnose_names_post_router_stage_check_past_rule_fixes.md) — 10-26

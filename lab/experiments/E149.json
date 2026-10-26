@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E145 held the model's nets to one layer before routing (hard hold, walls nets in); E140 chose the take-back by crossing counts. This keeps the via-free plan and lets the learned per-net call decide what stays, so the share differs per board.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T14:41:10",
+   "cycle": "20261026-142645-c1",
+   "by": "builder",
+   "note": "overlap clean, threshold 0.4348, per-board probs, arm L, karabas dry"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
