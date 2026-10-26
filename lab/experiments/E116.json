@@ -11,8 +11,27 @@
  "why_budget": "1 step: flood script and a foreground run (seconds per net, no Freerouting); 1 spare if the flood disagrees with the control",
  "why_new": "E113 changed the search cap and E114 removed other nets; neither looked at where the search is sealed. E087 tested the designer's wires against our rules but never flooded from each pad of a lone net.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T18:31:08",
+   "cycle": "20261025-182714-c1",
+   "by": "builder",
+   "note": "Write flood script mirroring the stub search blocked-cell rules; run on 41 nets + 5 control"
+  },
+  {
+   "when": "2026-10-25T18:34:09",
+   "cycle": "20261025-182714-c1",
+   "by": "builder",
+   "note": "Spare step: first-run control nets (not in the 59) were not laid either, so control invalid; pick control nets the direct pass actually lays"
+  },
+  {
+   "when": "2026-10-25T18:39:07",
+   "cycle": "20261025-182714-c1",
+   "by": "builder",
+   "note": "RESULT reading (a): 41/41 nets: pad b region is 49 cells (inside its own pad), 100% of its boundary is other pads' clearance (1312 cells); pad a region ~15.5k cells never reaches b (closest 3.9mm). Control 5/5 laid: both regions ~15.6k cells and meet (closest 0.15mm). Grid step 0.356, w 0.178, clea…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

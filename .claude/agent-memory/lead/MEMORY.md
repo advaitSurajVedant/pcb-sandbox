@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: fix left the same rejects with identical gaps (E111 13) → its check never met them; print reject dump, find the shared field (via_net==this_net) → tag-then-check exp](plan_fix_rejects_identical_check_never_fired.md) — E117 10-25
 - [PLAN: lone net still no path (E114 0/41 at 16x) → diagnose floods from each pad, pre-rule sealed pad/wall/end test; put cell-type ask in Done when](plan_lone_net_no_path_flood_each_pad.md) — E116 10-25
 - [PLAN: learn verdict orphans D006/D009 → same PLAN open learn exp on an untried use of the trained model (E115), relink all; bd create via runs/lead script](plan_learn_carrier_ended_directives_orphaned_new_use.md) — E084→E115 10-25
 - [PLAN: diagnose names a reason code (E112 no_path_cap) → rg its meaning in router/ first (search node cap, not capacity); slots full → x1/x4/x16 switch diagnose (E113)](plan_skip_reason_name_check_code_meaning.md) — D002 10-25

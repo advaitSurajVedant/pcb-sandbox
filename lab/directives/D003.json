@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When existing wires block a new connection, move a whole bundle of parallel wires aside together rather than one wire at a time, so making room costs fewer repairs.",
- "plan": "Our bundle mover frees 9 of the 62 connections that other wires block (PSLab, P8000). The measurement (E110) found why 13 more moves are thrown out: the neighbour wires the bundle pushes aside cut into other nets' vias; the new path itself never does. Next (E111): pushed wires bend around those vias, or move less, aiming at 12 or more of 62 freed with no new errors; then the Referee scores it.",
+ "reading": "When existing wires are moved to make room for a new connection, move whole bundles together where possible, so the repair stays tidy and cheaper.",
+ "plan": "Our bundle mover frees 9 of the 62 connections other wires block. Its 13 thrown-out moves all cut a via of the very connection being freed, and keeping the moved wires off existing vias (E111) changed none of them. E117 first names which piece makes each cut (that connection's own new via, the angled leg at a pad, or a via carried along with the bundle), then checks that piece; bar: 12 or more freed, 0 new shorts.",
  "question": "",
  "experiments": [
   "E059",
@@ -33,7 +33,8 @@
   "E107",
   "E109",
   "E110",
-  "E111"
+  "E111",
+  "E117"
  ],
  "result": "",
  "owner_note": "",
@@ -265,6 +266,18 @@
    "by": "lead",
    "cycle": "20261025-172419-c1",
    "what": "read: Our bundle mover frees 9 of the 62 connections that other wires block (PSLab, P8000). The measurement (E110) found why 13 more moves are thrown out: the neighbour wires the bundle pushes aside cut into other nets' vias; the new path itself never does. Next (E111): pushed wires bend around tho…"
+  },
+  {
+   "when": "2026-10-25T18:29:41",
+   "by": "lead",
+   "cycle": "20261025-182714-c1",
+   "what": "experiment E117: Bundle move checks the piece that cuts the freed net's own via: tag each of the 13 rejects, check that piece"
+  },
+  {
+   "when": "2026-10-25T18:29:45",
+   "by": "lead",
+   "cycle": "20261025-182714-c1",
+   "what": "read: Our bundle mover frees 9 of the 62 connections other wires block. Its 13 thrown-out moves all cut a via of the very connection being freed, and keeping the moved wires off existing vias (E111) changed none of them. E117 first names which piece makes each cut (that connection's own new via, th…"
   }
  ]
 }

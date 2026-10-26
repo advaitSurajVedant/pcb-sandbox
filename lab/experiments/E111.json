@@ -25,11 +25,11 @@
    "note": "RESULT: stop. BUNDLE_SHIFT_VIAS=1 (e111_run.sh) freed 9 of 62 wires-blocked (same as E110; bar 12), 0 new shorts, track-to-via rejects 13 (same segs/gaps as E110; bar <13). Counts jogged/shrunk/skipped: PSLab 7/6/1, karabas 9/3/27, P8000 0/2/12. All three acted but none removed a reject: the 13 off…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The shift step's via check is the part that failed: it tests each shifted segment against vias already on the board, and although it acted on many moves (jogged 16, shrunk 11, skipped 40; karabas alone skipped 27) the same 13 rejects stayed with identical segments and gaps, so 9 of 62 wires-blocked opens freed (bar 12). In all 13 rejects the via that is cut belongs to the net being freed (via net…",
  "created": "2026-10-25T17:27:23",
  "by": "lead",
  "cycle": "20261025-172419-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261025-172419-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-25T18:29:41",
+   "by": "lead",
+   "cycle": "20261025-182714-c1",
+   "what": "stopped: The shift step's via check is the part that failed: it tests each shifted segment against vias already on the board, and although it acted on many moves (jogged 16, shrunk 11, skipped 40; karabas alone skipped 27) the same 13 rejects stayed with identical segments and gaps, so 9 of 62 wire…"
   }
- ]
+ ],
+ "ended": "2026-10-25T18:29:41"
 }
