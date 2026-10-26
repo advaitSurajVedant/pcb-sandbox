@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: learn exp over budget, never trained (GPU torch crash x2) → stop "training step failed", new exp same model CPU fg ≤5 epochs/cmd, eval split](plan_learn_never_trained_gpu_crash_restart_cpu.md) — E125→E126 10-26
 - [PLAN: train job crashed (torch bad_variant_access, pcbnew same process), last step, extended once → fix + CPU fg train + read same step; side arm to follow-up](plan_train_crash_last_step_cpu_foreground.md) — E125 10-25
 - [PLAN: training just started, read + next arm need the model → p0 prep task: held-out set, harness, plain arms; chain read→prep, arm→read](plan_training_running_split_read_plain_arms_first.md) — E125 10-25
 - [PLAN: job code written but gpu-run refused it (uncommitted), builder made p2 launch task → p0, chain read + directive arm, budget +3 once](plan_train_code_uncommitted_launch_next_step_budget.md) — E125 10-25

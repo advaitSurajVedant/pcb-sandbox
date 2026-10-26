@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before training a network on the GPU, think hard about the data and the training method, and look at how similar programs elsewhere learn routing, instead of training on whatever data is at hand.",
- "plan": "The last measurement found where our search loses paths that designers drew legally: for 51 of 125 it never offers the spot where the designer put the via, and simple distance rules put that spot around 5000th of 15000. E125 trains a small network on the designers' own vias (every via on the training authors' boards, thousands of examples, not the 568 connections from 10 boards that overfit in E063), ranking the free spots of each connection the way Neural A* learns a guide from expert paths. First step: build that data set and the plain-rule baseline. It is judged on authors it never saw, against the plain rule.",
+ "reading": "Think harder about the network's training data and training method, and look at similar programs in the field, before and while training on the graphics card.",
+ "plan": "E126 trains the via-spot ranker (designed from Neural A* and routability networks, data from 187 designers' boards, tested on 24 unseen designers) on the processor, because both graphics-card runs crashed inside the training library. First step this cycle: train, then the held-out ranks against the plain rule (bar: designer's spot in the first 40 at least 10 in 100).",
  "question": "",
  "experiments": [
   "E076",
@@ -14,7 +14,8 @@
   "E120",
   "E122",
   "E123",
-  "E125"
+  "E125",
+  "E126"
  ],
  "result": "",
  "owner_note": "",
@@ -96,6 +97,18 @@
    "by": "lead",
    "cycle": "20261025-230702-c1",
    "what": "read: The last measurement found where our search loses paths that designers drew legally: for 51 of 125 it never offers the spot where the designer put the via, and simple distance rules put that spot around 5000th of 15000. E125 trains a small network on the designers' own vias (every via on the…"
+  },
+  {
+   "when": "2026-10-26T00:14:00",
+   "by": "lead",
+   "cycle": "20261026-001057-c1",
+   "what": "experiment E126: Via-spot ranker trained on the CPU: rank designer via spots on unseen designers, then offer the top 40 to the search and the bundle move"
+  },
+  {
+   "when": "2026-10-26T00:14:00",
+   "by": "lead",
+   "cycle": "20261026-001057-c1",
+   "what": "read: E126 trains the via-spot ranker (designed from Neural A* and routability networks, data from 187 designers' boards, tested on 24 unseen designers) on the processor, because both graphics-card runs crashed inside the training library. First step this cycle: train, then the held-out ranks again…"
   }
  ]
 }

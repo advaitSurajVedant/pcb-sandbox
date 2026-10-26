@@ -67,11 +67,11 @@
    "note": "x"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The training step failed, not the model or the data: both GPU training jobs died about 5 minutes in (std::bad_variant_access inside torch on cuda, exit 134; train.py imports no pcbnew), so E125 ended with its data (2439 training boxes from 187 designers, 331 held-out boxes from 24 unseen designers) and no trained model, no held-out ranks. The CPU dry run passes at 92 s per epoch; the full held-ou…",
  "created": "2026-10-25T23:08:58",
  "by": "lead",
  "cycle": "20261025-230702-c1",
@@ -115,10 +115,17 @@
    "by": "lead",
    "cycle": "20261025-232538-c1",
    "what": "budget +3: The launch was a lost step (the job tool refuses uncommitted code, so the builder had to stop and a new step launches it), and the builder logged two notes per step. Left: launch (1), held-out read + use test (1), the bundle-move arm for D003 with learned vias (1)."
+  },
+  {
+   "when": "2026-10-26T00:14:00",
+   "by": "lead",
+   "cycle": "20261026-001057-c1",
+   "what": "stopped: The training step failed, not the model or the data: both GPU training jobs died about 5 minutes in (std::bad_variant_access inside torch on cuda, exit 134; train.py imports no pcbnew), so E125 ended with its data (2439 training boxes from 187 designers, 331 held-out boxes from 24 unseen d…"
   }
  ],
  "directives": [
   "D009",
   "D003"
- ]
+ ],
+ "ended": "2026-10-26T00:14:00"
 }
