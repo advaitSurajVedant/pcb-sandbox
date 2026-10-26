@@ -1,0 +1,63 @@
+{
+ "id": "E134",
+ "title": "Fine re-lay engine for wire-blocked windows, then a learned re-lay order",
+ "directive": "D003",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "E132 measured the finisher's grid, not the order: at the default clearance 0.2 mm and 0.08 mm cells it cannot lay the first wire of most windows, even where v40 had laid those nets. A re-lay engine at each board's own net-class clearances and a finer grid puts a lifted window back; then the order matters, and a model trained on the partial score after each order can pick it.",
+ "change": "Step 1 (stored v40 runs, no GPU, extends scripts/e132_relay.py): the re-lay engine uses each board's own net-class clearances and widths and a finer cell (0.04 mm or the finest that fits); the window is lifted as whole bundles (D003). Sanity first: lift each window, re-lay it in v40's order, count windows put back whole. Then all 62 opens (time per window scaled to its size, no 7 min board cap): v40 order, blocked-first, bundle-by-bundle, 12 random orders; per order the window nets laid, the partial score after (tools/autopsy.py partial) and new KiCad DRC errors. No Freerouting as the engine (its step is frozen). If GO: labels from designers' boards with windows removed (E122's harness), a small order ranker, card, held-out boards.",
+ "check": "Step 1 sanity: the engine puts back 80%+ of lifted windows in v40's order with 0 new DRC; under 50%: stop, naming the rule that walls the first wire. Gate: the best order closes 15+ of the 62 with 0 new DRC and v40's order is 0.8 of best or less: GO to train. Best under 8, or a plain order at 0.8+ of best: stop (a plain order that wins becomes a finisher step). Trained: on held-out boards the model's order closes 20% more wire-blocked opens than the best plain order; the model gets a card.",
+ "budget": 4,
+ "why_budget": "s1 engine+sanity+order test, s2 designer labels+train+card, s3 held-out live, s4 spare",
+ "why_new": "E132 re-laid with the finisher at default clearance 0.2 mm and 0.08 mm cells, which failed at the first wire 31-33 times on P8000 and karabas-nano and so measured the engine, not the order. E134 changes the engine (board's own clearances, finer grid) and must first put the lifted window back before any order is compared.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T03:21:55",
+ "by": "lead",
+ "cycle": "20261026-031951-c1",
+ "similar": [
+  {
+   "id": "E132",
+   "score": 0.7
+  },
+  {
+   "id": "E064",
+   "score": 0.42
+  },
+  {
+   "id": "E122",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000_WDC_Emulator, karabas-nano, kitspace_PSLab: 62 open connections blocked by other nets' wires in Router v40 (17+21+24); E132's finisher re-lay closed 7 (PSLab only) and failed the window's first wire 31 times on P8000 and 33 on karabas-nano",
+ "history": [
+  {
+   "when": "2026-10-26T03:21:55",
+   "by": "lead",
+   "cycle": "20261026-031951-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T03:22:11",
+   "by": "lead",
+   "cycle": "20261026-031951-c1",
+   "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-26T03:22:11",
+   "by": "lead",
+   "cycle": "20261026-031951-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D006",
+  "D009"
+ ]
+}

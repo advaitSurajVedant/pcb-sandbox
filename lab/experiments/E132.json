@@ -25,11 +25,11 @@
    "note": "s1 done: runs/builder/e132/s1.json. Windows laid (all window conns) 7 of 62 at best (PSLab only: v40 order 6, blocked-first 6, bundle 6, best-of-4-orders 7; karabas 0, P8000 0 of the ~10-14 tried each before the 7 min cap). Open count dropped only 59->58 on PSLab and every arm adds DRC errors (3-4…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The re-lay engine is the part that fails, not the order: the finisher (default clearance 0.2 mm, 0.08 mm cells) failed the window's first wire 31 times on P8000 and 33 on karabas-nano, so the best of 4 orders laid a whole window for 7 of 62 wire-blocked opens (PSLab only; v40's order 6, blocked-first 6, bundle 6), every PSLab arm added 3-7 DRC errors, and a plain order got 0.86 of best: no room t…",
  "created": "2026-10-26T02:29:00",
  "by": "lead",
  "cycle": "20261026-022507-c1",
@@ -67,10 +67,17 @@
    "by": "lead",
    "cycle": "20261026-022507-c1",
    "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-26T03:21:55",
+   "by": "lead",
+   "cycle": "20261026-031951-c1",
+   "what": "stopped: The re-lay engine is the part that fails, not the order: the finisher (default clearance 0.2 mm, 0.08 mm cells) failed the window's first wire 31 times on P8000 and 33 on karabas-nano, so the best of 4 orders laid a whole window for 7 of 62 wire-blocked opens (PSLab only; v40's order 6, bl…"
   }
  ],
  "directives": [
   "D006",
   "D009"
- ]
+ ],
+ "ended": "2026-10-26T03:21:55"
 }

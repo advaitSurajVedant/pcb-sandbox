@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: re-lay order test failed 1st wire 31-33x (E132 finisher 0.2/0.08) = measured the engine → stop, follow-up step 1 = put-back sanity arm (E134)](plan_relay_test_needs_put_back_sanity_first.md) — 10-26
 - [PLAN: 3+ fixes lose at the same part (stubs: E091/E104/E130/E131) → 1-step diagnose with the designer's version of that part (E133), learn task p0 first](plan_same_part_fails_across_fixes_oracle_input_diagnose.md) — 10-26
 - [PLAN: launcher summary "codes 1, json false" but child JSONs fine (E127) → read child JSON/log tails; fix premise on stage order wrong (E130) → pre-rule stop + reorder exp](plan_launcher_summary_misreports_read_child_json.md) — E131/E132 10-26
 - [PLAN: diagnose lands in a broad pre-ruled class → Counter the dump's layer/net fields + board layers first (E129 91/91 F.Cu, 2-layer → E130 layer fix)](plan_diagnose_class_check_layer_field_sharpens_fix.md) — 10-26

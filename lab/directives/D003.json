@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When moving routes around to make space for a new one, move bundles together when possible.",
- "plan": "Shifting bundles sideways freed 5 of 62 wire-blocked connections (E127). E132 lifts the blocked net with its blockers' whole bundles and re-lays them bundle by bundle in the best order; first step: measure how many each order frees on PSLab, karabas-nano and P8000.",
+ "reading": "When we move routes to make room for a new one, move whole bundles together where we can; this applies to later adjustments, not only to the first routing.",
+ "plan": "Lifting a blocked connection with the bundles in its way and laying them again failed in E132 because our re-lay tool could not even lay the first wire back (31-33 failures on two boards). E134 first gives that tool each board's own spacing rules and a finer grid and checks it can put a lifted bundle window back, then compares orders. First step: that check, in the builder step after E133.",
  "question": "",
  "experiments": [
   "E059",
@@ -44,7 +44,8 @@
   "E126",
   "E127",
   "E108",
-  "E132"
+  "E132",
+  "E134"
  ],
  "result": "",
  "owner_note": "",
@@ -378,6 +379,18 @@
    "by": "lead",
    "cycle": "20261026-022507-c1",
    "what": "read: Shifting bundles sideways freed 5 of 62 wire-blocked connections (E127). E132 lifts the blocked net with its blockers' whole bundles and re-lays them bundle by bundle in the best order; first step: measure how many each order frees on PSLab, karabas-nano and P8000."
+  },
+  {
+   "when": "2026-10-26T03:21:55",
+   "by": "lead",
+   "cycle": "20261026-031951-c1",
+   "what": "experiment E134: Fine re-lay engine for wire-blocked windows, then a learned re-lay order"
+  },
+  {
+   "when": "2026-10-26T03:22:11",
+   "by": "lead",
+   "cycle": "20261026-031951-c1",
+   "what": "read: Lifting a blocked connection with the bundles in its way and laying them again failed in E132 because our re-lay tool could not even lay the first wire back (31-33 failures on two boards). E134 first gives that tool each board's own spacing rules and a finer grid and checks it can put a lifte…"
   }
  ]
 }
