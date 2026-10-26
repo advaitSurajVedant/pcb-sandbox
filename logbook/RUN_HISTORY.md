@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-25 22:08 | referee | ok | 7 | 14/1.5k (206.6k) | 0 | 0 | 4c957e2c | I scored nothing this step, and no result was written. - **`fr-keepout@v52` (time plan):*… |
 | | logbook | | | | | | aeb8e825 | run history and failures updated |
 
+job-wait e13-v40-20261026-031920 57
