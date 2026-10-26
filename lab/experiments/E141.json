@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Earlier learning experiments predicted which connections stay open (E060), corridors for rip-up (E115) or re-lay picks (E120-E127), labelled by run outcomes or window replays. This predicts which nets block others, labelled by the autopsy's measured crossings on routed boards, checks a plain baseline first, and its use is the main bet's plan order.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T07:53:30",
+   "cycle": "20261026-075004-c1",
+   "by": "builder",
+   "note": "Table built (2200 net rows, 18 boards with blocked opens, gate passed). Crossing-count baseline: held-out 6 boards Spearman 0.505, top-10 recall 0.50 (train 0.425). Step 2 net must reach ~0.60 recall. runs/builder/e141/s1.json, table.json"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
