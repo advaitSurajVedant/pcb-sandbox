@@ -35,6 +35,18 @@
    "cycle": "20261026-095623-c1",
    "by": "builder",
    "note": "s4: use-test arm 'e145' added to router/e143_launch.py (plan: scripts/e145_plan.py, env PCB_LAYER_PLAN_FILE read in fr_keepout; out runs/builder/e145/use/). ExG dry 110s informational vs off: 51 predicted one-layer nets (all F), held on one layer no via 28 -> 47, vias 92 -> 47; but open 29 -> 53 (p…"
+  },
+  {
+   "when": "2026-10-26T11:39:57",
+   "cycle": "20261026-113622-c1",
+   "by": "builder",
+   "note": "s5: learn side-by-side bundle flag from unrouted-board features"
+  },
+  {
+   "when": "2026-10-26T11:43:38",
+   "cycle": "20261026-113622-c1",
+   "by": "builder",
+   "note": "s5 done: learned side-by-side flag (logistic and 32-16 MLP, 13297 train / 2930 held-out grouped nets, 506/123 boards, base rate 0.17). Held-out precision at recall 0.55: logistic 0.570, MLP 0.408 (MLP chosen by train cross-validation, whose own number is 0.39; logistic 0.34), old order test 0.24 at…"
   }
  ],
  "status": "running",
@@ -91,6 +103,12 @@
    "by": "lead",
    "cycle": "20261026-113001-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-26T11:43:38",
+   "by": "builder",
+   "cycle": "20261026-113622-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
  ],
  "directives": [
@@ -98,15 +116,15 @@
   "D012"
  ],
  "card": {
-  "task": "For each signal net of an unplaced-routing board: will the designer keep it on one layer with no via (yes/no), and which outer layer",
-  "inputs": "pad count, share of pads on top/bottom, through-hole share, span and bbox, bundle membership and size, order test verdict, crossings of straight lines, layer count, connection count (no designer copper)",
-  "label": "designer's copper per net: one layer and no via; layer with most wire",
-  "data": "710-board corpus: 533 train boards (22534 nets), 126 held-back boards (5015 nets); split by board",
-  "metric": "balanced accuracy of the one-layer call",
-  "baseline_name": "all pads share an outer layer",
-  "why_failed": "layer pick (0.872) does not beat plain side-with-most-pads (0.934); nets with no designer wire or on designer planes are excluded from labels; <=40-connection boards weaker (0.72, 230 rows)",
-  "baseline": 0.6175,
-  "train": 0.8129,
-  "heldout": 0.8214
+  "task": "Tells which grouped signals (2+ between the same two parts) the designer runs side by side on one layer with no via",
+  "inputs": "Unrouted board only: group size, pad pitch and extent at both ends, order test and net-level verdicts, pad sides, through-hole share, crossings, layers, connections",
+  "label": "Designer copper: net on one layer, no via, within 1 mm of a sibling net for half its length",
+  "data": "711 designer boards; 506 train / 123 held-out boards (13297 / 2930 nets, 2237 / 505 positives)",
+  "metric": "precision at recall 0.55 (held-out)",
+  "baseline_name": "old order test (recall 0.60)",
+  "why_failed": "marginal over the 0.40 bar for the chosen MLP (logistic 0.57, train CV 0.34); Aleste gets 40 false flags; no gain in the one-layer call",
+  "baseline": 0.24,
+  "train": 0.39,
+  "heldout": 0.41
  }
 }
