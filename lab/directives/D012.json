@@ -3,9 +3,9 @@
  "text": "We need a better way to understand when and when not to use vias, and how to split things up. On OpenHardwareExG_Shield the designer clearly sees the parallel structure: on the left side he takes all the signals from the chip without vias and just spreads them out, while our program uses many unnecessary vias and layers in that section. Find approaches that take full advantage of the layers and make cleaner designs, using vias without overusing them and without creating these messy designs. This relates to bundling too: find strategies that let the computer understand which signals can and should be bundled.",
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
- "status": "new",
- "reading": "",
- "plan": "",
+ "status": "planned",
+ "reading": "The owner wants the router to decide, the way a designer does, where vias belong and where they don't, and which signals belong together as a bundle: on OpenHardwareExG_Shield the designer fans the chip's signals out to the connector on the left with no vias, while we hop layers there and the result looks messy. Use all the layers well, vias where they help and no more, and give the computer a way to know which signals can and should be bundled. A first check found a gap: the autopsy's bundle test finds no bundle at all on ExG (and none on 120-channel) and counts only 2 needless vias there, so the measures the three new experiments are judged by can't yet see the problem the owner points at.",
+ "plan": "All three of the owner's experiments run, in this order. First (this cycle): the check of the bundle test against the designers' boards starts on ExG and 120-channel, to find why it sees no bundle where the designer clearly routed one (signals passing through resistors, connectors with two pad rows, or the 3-connection rule) and to count our vias against the designer's in that left section; then the same check over the designers' corpus. Next: the bundle-and-layer plan before routing (the main bet for this directive), using the corrected bundles, on ExG, 120-channel, PSLab and karabas-nano. Alongside: planes kept as planes, a higher via cost and a direction per layer, tried on the 4-layer boards and three 2-layer boards with the most needless vias (karabas-nano 61 vs the designer's 24, P8000 16 vs 2).",
  "question": "",
  "experiments": [
   "E142",
@@ -38,6 +38,12 @@
    "by": "owner",
    "cycle": "",
    "what": "experiment E144: Which signals the designers bundle: check the order test against the designers' boards"
+  },
+  {
+   "when": "2026-10-26T08:29:15",
+   "by": "lead",
+   "cycle": "20261026-082717-c1",
+   "what": "read: All three of the owner's experiments run, in this order. First (this cycle): the check of the bundle test against the designers' boards starts on ExG and 120-channel, to find why it sees no bundle where the designer clearly routed one (signals passing through resistors, connectors with two pa…"
   }
  ]
 }

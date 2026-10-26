@@ -31,11 +31,11 @@
    "note": "Step 2 NO-GO: 3-fold mean top-10 recall crossing 0.450, linear 0.417, net 0.383 (step-1 split fold0: 0.50/0.50/0.483). Net does not beat crossing count; stop per check. Partial-score column not added. runs/builder/e141/s2.json, scripts/e141_step2.py"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The model is the part that fails, not the data step: on 18 boards (2200 nets labelled by how many connections their wires block) a small graph net finds 3.8 of each held-out board's 10 worst blockers and a linear model 4.2, both below the plain straight-line crossing count's 4.5 (3 board folds); 18 boards with labels from a few runs each are too few to beat the plain count, so a plan that skips p…",
  "created": "2026-10-26T07:38:25",
  "by": "lead",
  "cycle": "20261026-073505-c1",
@@ -73,6 +73,12 @@
    "by": "builder",
    "cycle": "20261026-075456-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-26T08:29:07",
+   "by": "lead",
+   "cycle": "20261026-082717-c1",
+   "what": "stopped: The model is the part that fails, not the data step: on 18 boards (2200 nets labelled by how many connections their wires block) a small graph net finds 3.8 of each held-out board's 10 worst blockers and a linear model 4.2, both below the plain straight-line crossing count's 4.5 (3 board f…"
   }
  ],
  "directives": [
@@ -89,5 +95,6 @@
   "baseline": 0.45,
   "train": 0.0,
   "heldout": 0.383
- }
+ },
+ "ended": "2026-10-26T08:29:07"
 }
