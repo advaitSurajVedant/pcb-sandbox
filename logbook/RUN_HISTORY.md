@@ -594,3 +594,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-25 19:58 | referee | ok | 4 | 8/662 (104.5k) | 0 | 0 | 86eb6a74 | I did not score v52. `eval/VERSION` still reads `e099`, not `e13`, and v52 only differs f… |
 | | logbook | | | | | | ad9ff4a5 | run history and failures updated |
 
+job-wait e13-v40-20261026-031920 56
