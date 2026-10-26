@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "Plan routes at a high level like a designer: bundle the routes and group the vias so fewer problems come up later; lay as much as possible without vias first.",
- "plan": "Plan the vias at a high level and group them, as designers do: E121 places all the pad vias of the 120-channel board's bus in one planned pass before any track, then lays the bus around them. E119 placed them one net at a time and lost 22 of 60 to wires laid earlier. First step: the bus pass with vias first (bar: 30 of 59 laid, no errors).",
+ "plan": "Plan the vias first and group them, as designers do: E121's in-pad vias stay, and E130 uses them to put each bus ribbon on the layer that clears the pads, so the whole bus is laid before Freerouting; first step this cycle on the 120-channel board.",
  "question": "",
  "experiments": [
   "E080",
@@ -18,7 +18,8 @@
   "E116",
   "E118",
   "E119",
-  "E121"
+  "E121",
+  "E130"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -118,6 +119,12 @@
    "by": "lead",
    "cycle": "20261025-202318-c1",
    "what": "read: Plan the vias at a high level and group them, as designers do: E121 places all the pad vias of the 120-channel board's bus in one planned pass before any track, then lays the bus around them. E119 placed them one net at a time and lost 22 of 60 to wires laid earlier. First step: the bus pass…"
+  },
+  {
+   "when": "2026-10-26T01:44:13",
+   "by": "lead",
+   "cycle": "20261026-014159-c1",
+   "what": "read: Plan the vias first and group them, as designers do: E121's in-pad vias stay, and E130 uses them to put each bus ribbon on the layer that clears the pads, so the whole bus is laid before Freerouting; first step this cycle on the 120-channel board."
   }
  ]
 }

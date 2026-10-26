@@ -1,0 +1,56 @@
+{
+ "id": "E130",
+ "title": "Bus ribbons drawn on the copper layer that clears other nets' pads (120-channel: 30 of 30 cross F.Cu pads)",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The bus ribbons drop because the bus core draws them on the pad layer (F.Cu) of a 2-layer board, across the neighbour channels' pads. The in-pad vias placed first (E121) already let each bus net change layer at its pad, so drawing each ribbon and its tails on the layer where its lanes clear every other net's pad (B.Cu here) lays most of the 30 ribbons; Freerouting then gets most of the 249 connections done and leaves fewer open.",
+ "change": "In the bus core of bus-vias-v1 (router/bundle_core: lanes.py, stubs.py, as E129's dump hooks show): for each ribbon, test its lanes and tails against other nets' pads on each copper layer and draw it on the first layer where they clear, joined to its pad by the in-pad via already placed; if no layer clears, try the lanes shifted by half a pitch; else drop as now. On only in the new version; Router v40 untouched.",
+ "check": "Step 1 (builder, informational; the bus core alone on 120-channel, run as E129 ran it, about 90 s): ribbons drawn >= 15 of 30, E129's dump shows 0 first conflicts on the drawn ones, core lays >= 150 of 249 (now 82). Step 2 (builder, gpu-run): the full version on 120-channel: open connections < 41 (E121's) with KiCad DRC no worse than E121's run; the same run on 4_digit_hex_display and ThinkerShield (lost in E121's screen) ends as v40. Pre-ruled: step 1 under 15 ribbons = stop with each ribbon's reason; step 2 >= 41 open = stop, the lesson says whether the core or Freerouting lost them. Both met = register the version; the Referee screens it on dev-v2 against v40's 45 clean.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E091, E103, E104 and E119 placed the bus pads' exits and vias; E129 then showed the ribbons themselves are drawn on the pad layer through other nets' pads (91 of 91). None changed the layer a ribbon is drawn on.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T01:44:13",
+ "by": "lead",
+ "cycle": "20261026-014159-c1",
+ "similar": [
+  {
+   "id": "E091",
+   "score": 0.54
+  },
+  {
+   "id": "E103",
+   "score": 0.49
+  },
+  {
+   "id": "E129",
+   "score": 0.49
+  }
+ ],
+ "tasks": [],
+ "target": "free on kitspace_120-channel-test-board: Referee's bus-vias-v1 run leaves 41 open (free 31, via 6; v40 69); Freerouting gets 167 of 249 connections because all 30 bus ribbons (91 connections) are dropped: every ribbon and stub tail is drawn on F.Cu through another net's F.Cu pad (91 of 91 first conflicts at distance 0 vs 0.267, E129); core lays 82",
+ "history": [
+  {
+   "when": "2026-10-26T01:44:13",
+   "by": "lead",
+   "cycle": "20261026-014159-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T01:44:13",
+   "by": "lead",
+   "cycle": "20261026-014159-c1",
+   "what": "also carries out D008"
+  }
+ ],
+ "directives": [
+  "D008"
+ ]
+}

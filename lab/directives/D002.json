@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route as people do: lay wires in parallel buses and keep small gaps out, so later repairs cost less and whole sections can be moved together.",
- "plan": "Placing every pad's via first works on the 120-channel board (it laid the 60 connections next to the vias), but all 30 parallel bus ribbons were thrown out for clearance, so Freerouting got 167 of 249 connections and stalled with 41 open (Router v40: 69). First step this cycle: E129 finds what the ribbons hit; the next fix goes straight at that.",
+ "plan": "E130 draws each bus ribbon on the copper layer where it clears the other nets' pads (on the 120-channel board all 30 ribbons are now drawn through pads on the top layer and dropped); first step: the bus core alone on that board, then the full run.",
  "question": "",
  "experiments": [
   "E059",
@@ -45,7 +45,8 @@
   "E119",
   "E121",
   "E128",
-  "E129"
+  "E129",
+  "E130"
  ],
  "result": "",
  "owner_note": "",
@@ -445,6 +446,18 @@
    "by": "lead",
    "cycle": "20261026-012839-c1",
    "what": "read: Placing every pad's via first works on the 120-channel board (it laid the 60 connections next to the vias), but all 30 parallel bus ribbons were thrown out for clearance, so Freerouting got 167 of 249 connections and stalled with 41 open (Router v40: 69). First step this cycle: E129 finds wha…"
+  },
+  {
+   "when": "2026-10-26T01:44:13",
+   "by": "lead",
+   "cycle": "20261026-014159-c1",
+   "what": "experiment E130: Bus ribbons drawn on the copper layer that clears other nets' pads (120-channel: 30 of 30 cross F.Cu pads)"
+  },
+  {
+   "when": "2026-10-26T01:44:13",
+   "by": "lead",
+   "cycle": "20261026-014159-c1",
+   "what": "read: E130 draws each bus ribbon on the copper layer where it clears the other nets' pads (on the 120-channel board all 30 ribbons are now drawn through pads on the top layer and dropped); first step: the bus core alone on that board, then the full run."
   }
  ]
 }
