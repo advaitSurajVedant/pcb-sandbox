@@ -56,7 +56,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="8.3"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="8.4"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -2271,6 +2271,7 @@ apply_decisions() {   # carry out answered requests and commit them; only while 
   busy || v81_apply       # 8.1: diagnosis first (the autopsy, the briefs, your Oct 24 advice), once
   busy || v82_apply       # 8.2: the time plan (time per board grows with the board; the router uses it), once
   busy || v83_apply       # 8.3: eval/VERSION reads the release you approved (e13), once
+  busy || v84_apply       # 8.4: the via plan (bundles, layers and vias), once
   apply_replies
   apply_messages
   for d in "$STATE"/decisions/*.env; do
@@ -3643,7 +3644,8 @@ PLANS=("2026-10-14|clean_plan.md|clean-boards|the clean-boards plan|docs/PCB_CLE
        "2026-10-23|core_plan.md|bundle-core|the bundle-core plan|docs/PCB_BUNDLE_CORE_PLAN.md"
        "2026-10-23-v8|v8_plan.md|v8|the v8 plan|docs/PCB_V8.md"
        "2026-10-24-v81|v81_plan.md|v81|the diagnosis plan|docs/PCB_V81.md"
-       "2026-10-25-v82|v82_plan.md|v82|the time plan|docs/PCB_TIME.md")
+       "2026-10-25-v82|v82_plan.md|v82|the time plan|docs/PCB_TIME.md"
+       "2026-10-26-v84|v84_plan.md|v84|the via plan|docs/PCB_VIAS.md")
 plan_field() { local -a f; IFS='|' read -r -a f <<< "$1"; printf '%s' "${f[$2]}"; }
 plan_done() { [[ -f "$STATE/approach-$1.done" ]]; }
 approach_done() { local p; for p in "${PLANS[@]}"; do plan_done "$(plan_field "$p" 0)" || return 1; done; return 0; }
@@ -4294,6 +4296,34 @@ v83_apply() {   # the caller holds the pcb lock, or no cycle runs
     say "  pcb 8.3: eval/VERSION reads e13, the release you approved (it had read e099 from a folder name)"
   fi
   touch "$V83_DONE"
+}
+# ------------------------------------------------------------------ 8.4: the via plan (bundles, layers and vias)
+# What changed and why: docs/PCB_VIAS.md. The autopsy's order test says which connections between two parts can run side
+# by side on one layer with no via, and counts how many we and the designer kept so, our vias on nets one layer could
+# carry, and signal wire on the designer's plane layers; the lead's brief shows them. Freerouting's via cost, directions
+# and signal layers are unfrozen. Once, between two cycles, after 8.3: the plan, tools/autopsy.py, lab.py and the
+# briefs, your directive and three experiments; then the autopsy of the champion again, with the new numbers.
+V84_DONE="$STATE/v84.done"
+v84_apply() {   # the caller holds the pcb lock, or no cycle runs
+  [[ -f "$V84_DONE" ]] && return 0
+  [[ -f "$V83_DONE" ]] && lab_on || return 0
+  busy && return 0
+  approach_apply
+  plan_done 2026-10-26-v84 || return 0
+  local f
+  cd "$ROOT" || return 0
+  v8_put autopsy.py tools/autopsy.py 755 && v8_put lab81.py tools/lab.py 755 && v8_put lead81.md .claude/agents/lead.md \
+    && v8_put builder81.md .claude/agents/builder.md && v8_put referee81.md .claude/agents/referee.md \
+    || { warn "  couldn't write 8.4's files; pcb tries again before the next cycle"; return 0; }
+  lab_seed v84_seeds.json v84 "to Claude, Oct 26 (pcb 8.4)"
+  for f in tools/lab.py tools/autopsy.py lab .claude/agents; do
+    [[ -e "$f" ]] && g add -A -- "$f"
+  done
+  g diff --cached --quiet || g commit -q -m "human: pcb 8.4: the via plan: the autopsy's order test (which signals run side by side on one layer, which change layer), bundle and via counts, Freerouting's via cost, directions and signal layers unfrozen; your directive and three experiments"
+  touch "$V84_DONE"
+  event v84 applied plan "the via plan"
+  say "  pcb 8.4 is in: the via plan (docs/PCB_VIAS.md): bundles, layers and vias in the autopsy and the brief, three experiments"
+  autopsy_start champion > /dev/null 2>&1 || true
 }
 # ------------------------------------------------------------------ the day's spend (8.0)
 BUDGET_FILE="$STATE/budget"   # your daily limit in dollars at list price, or "off"; 140 until you change it
@@ -10268,7 +10298,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "8.3"
+REV = "8.4"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -18724,6 +18754,29 @@ def _run_label(run):
     return name + (f" · {ev.group(1)}" if ev else "") + (f" · run {rn.group(2)}" if rn else "")
 
 
+def _vp(v):
+    """The bundle and via numbers of one board (8.4), or of a run's totals."""
+    if not isinstance(v, dict):
+        return None
+    out = {k: as_num(v.get(k)) for k in ("needless_vias", "designer_needless_vias", "vias", "planar_nets", "nets", "bundles",
+                                         "bundle_connections", "one_layer", "crossers", "boards", "order_test",
+                                         "ours_one_layer", "designer_one_layer") if k in v}
+    bo = v.get("bundle_one_layer") if isinstance(v.get("bundle_one_layer"), dict) else None
+    if bo:
+        out["bundle_one_layer"] = {k: as_num(bo.get(k)) for k in ("order_test", "ours", "designer")}
+    sp = v.get("signal_mm_on_planes") if isinstance(v.get("signal_mm_on_planes"), dict) else None
+    if sp:
+        out["signal_mm_on_planes"] = {k: as_num(sp.get(k)) for k in ("ours", "designer")}
+    if isinstance(v.get("plane_layers"), list):
+        out["plane_layers"] = [sval(x, 20) for x in v["plane_layers"][:8]]
+    if isinstance(v.get("top_bundles"), list):
+        out["top_bundles"] = [{"a": sval(r.get("a"), 40), "b": sval(r.get("b"), 40), "n": as_num(r.get("n")),
+                               "one_layer": as_num(r.get("one_layer")), "crossers": as_num(r.get("crossers")),
+                               "ours_one_layer": as_num(r.get("ours_one_layer")), "designer_one_layer": as_num(r.get("designer_one_layer"))}
+                              for r in v["top_bundles"][:8] if isinstance(r, dict)]
+    return out
+
+
 def _board_row(x):
     cr = x.get("crossings") if isinstance(x.get("crossings"), dict) else None
     v = x.get("vias") if isinstance(x.get("vias"), dict) else {}
@@ -18739,7 +18792,8 @@ def _board_row(x):
             "vias": {"ours": as_num(v.get("ours")), "designer": as_num(v.get("designer"))},
             "crossings": {k: as_num(cr.get(k)) for k in ("connections", "crossing_pairs", "with_crossing", "left_after_split")} if cr else None,
             "live": {k: as_num(lv.get(k)) for k in ("connections", "done", "live", "dead", "score")} if lv else None,
-            "runtime_s": as_num(x.get("runtime_s")), "stages": st[:40], "error": sval(x.get("error"), 300)}
+            "runtime_s": as_num(x.get("runtime_s")), "stages": st[:40], "error": sval(x.get("error"), 300),
+            "via_plan": _vp(x.get("via_plan"))}
 
 
 def diagnosis_view(sel=""):
@@ -18774,7 +18828,7 @@ def diagnosis_view(sel=""):
                    "unclean": int(as_num(sm.get("unclean")) or 0), "boards": boards, "clean": sum(1 for b in boards if b["clean"]),
                    "live": {"connections": sum(x["connections"] or 0 for x in lv), "done": sum(x["done"] or 0 for x in lv),
                             "live": sum(x["live"] or 0 for x in lv), "dead": sum(x["dead"] or 0 for x in lv)} if lv else None,
-                   "has_stages": any(b["stages"] for b in boards)}
+                   "has_stages": any(b["stages"] for b in boards), "via_plan": _vp(sm.get("via_plan"))}
     return {"on": (ROOT / "tools/autopsy.py").exists(), "champion": champ, "champion_name": _run_label(champ) if champ else "",
             "index": items[:80], "selected": pick, "summary": summary, "status": autopsy_state(), "words": CAUSE_WORDS}
 
@@ -18809,6 +18863,8 @@ def diagnosis_board(sel, board):
         out["rules"] = {k: (a.get("rules") or {}).get(k) for k in ("clearance", "default_width", "via", "edge_clearance", "source")}
         out["grid_mm"] = as_num(a.get("grid_mm"))
         out["designer_board"] = a.get("designer_board") if isinstance(a.get("designer_board"), dict) else None
+        vpa = a.get("via_plan") if isinstance(a.get("via_plan"), dict) else {}
+        out["needless_xy"] = [p for p in (vpa.get("needless_xy") or [])[:3000] if isinstance(p, list) and len(p) == 2]
         out["list"] = [{"net": sval(o.get("net"), 80), "a": o.get("a"), "b": o.get("b"), "class": sval(o.get("class"), 10),
                         "length": as_num(o.get("length")), "power": bool(o.get("power")),
                         "blockers": [sval(x, 60) for x in (o.get("blockers") or [])[:6]]}
@@ -24043,7 +24099,11 @@ details[open] > summary::before { content: "▾ "; }
 .pairbar .bar-track.designer > i { background: var(--ink-3); }
 .pairbar .bar-track.ours > i { background: var(--c-via); }
 .pairbar .bar-track.left > i { background: var(--c-wires); }
-.pairbar .bar-track.all > i { background: var(--hair-3); }
+.pairbar .bar-track.all > i { background: var(--ink-4); }
+.pairbar .bar-track.kept > i { background: var(--c-free); }
+.vptot { display: flex; gap: 8px 22px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.vptot b { color: var(--ink); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.bund { font-size: 12.5px; color: var(--ink-2); }
 .mrow { display: grid; grid-template-columns: minmax(100px, 170px) 1fr 130px; gap: 10px; align-items: center; font-size: 12.5px; }
 .mrow .bn { font-family: var(--mono); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mrow .r { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -24220,12 +24280,19 @@ details[open] > summary::before { content: "▾ "; }
         <div id="dgtotal" class="col" style="gap:12px"></div>
         <div class="dgrows" id="dgboards"></div>
       </section>
+      <section class="card" aria-label="Bundles and vias">
+        <header><div><h2>Bundles and vias</h2><div class="sub">Signals that leave one part in the same order they reach another can run side by side on one layer with no via (the order test). How many we kept that way against the designer, and the vias we put on nets that need none.</div></div>
+          <div class="legend"><span><i style="background:var(--ink-4)"></i>one layer by the order test</span><span><i style="background:var(--c-free)"></i>we kept</span><span><i style="background:var(--ink-3)"></i>the designer kept</span></div></header>
+        <div class="vptot" id="dgvptot"></div>
+        <div id="dgvp" class="col" style="gap:7px"></div>
+      </section>
       <div class="grid2">
         <section class="card" aria-label="The board">
           <header><div><h2 id="dgbtitle">The board</h2><div class="sub" id="dgbsub">Pick a board above.</div></div></header>
           <div class="row" id="dgtogs"></div>
           <canvas id="dgcanvas" aria-label="The routed board with its open connections drawn by cause"></canvas>
           <div class="pick" id="dgpick" hidden></div>
+          <div class="col bund" id="dgbund" style="gap:3px"></div>
           <div class="note">Faint lines are the routed wires (amber: top layer, blue: bottom); each coloured line is a connection still open, drawn straight from pad to pad. Click one for its net and what's in its way.</div>
           <details id="dgolist"><summary>The open connections, one by one</summary><div id="dgotable"></div></details>
         </section>
@@ -24241,7 +24308,7 @@ details[open] > summary::before { content: "▾ "; }
           </section>
           <section class="card" aria-label="Crossings">
             <header><div><h2>Crossings if every connection went straight</h2><div class="sub">How often the straight lines between pads cross, and how many crossings are left after the best split onto two layers: the planning the designers do first.</div></div>
-              <div class="legend"><span><i style="background:var(--hair-3)"></i>crossings</span><span><i style="background:var(--c-wires)"></i>left after a 2-layer split</span></div></header>
+              <div class="legend"><span><i style="background:var(--ink-4)"></i>crossings</span><span><i style="background:var(--c-wires)"></i>left after a 2-layer split</span></div></header>
             <div id="dgcross" class="col" style="gap:7px"></div>
           </section>
           <section class="card" aria-label="Time">
@@ -24864,7 +24931,7 @@ const CAUSEC = {free: "var(--c-free)", via: "var(--c-via)", wires: "var(--c-wire
 const CAUSEW = {free: ["Free path", "A way existed on one layer; the router stopped before it."], via: ["Needs a via", "Only through the other layer, and a via fits."],
   wires: ["Blocked by wires", "Other nets' wires close every way."], walled: ["Walled in", "Pads or the edge leave no room."]};
 let DG = null, dgSel = "", dgBoard = "", DB = null, dgPick = null;
-const dgShow = {free: true, via: true, wires: true, walled: true};
+const dgShow = {free: true, via: true, wires: true, walled: true, needless: true};
 const fmtn = (x) => (x === null || x === undefined || x === "") ? "–" : Number(x).toLocaleString();
 const pct = (a, b) => b ? Math.round(1000 * a / b) / 10 + "%" : "–";
 const cw = (k) => (DG && DG.words && DG.words[k]) || CAUSEW[k];
@@ -24944,6 +25011,7 @@ function renderDiag() {
   }
   if (clean.length) { const d = el("details"); d.append(el("summary", null, `${clean.length} boards clean`)); d.append(el("div", "note", clean.map((b) => b.name).join(", "))); d.style.marginTop = "6px"; bl.append(d); }
   renderDgSide(S, unclean);
+  renderVias(S);
   const rl = $("dgruns"); rl.textContent = "";
   const maxR = Math.max(1, ...DG.index.map((x) => x.opens));
   for (const x of DG.index.slice(0, 16)) {
@@ -24955,6 +25023,39 @@ function renderDiag() {
     rl.append(r);
   }
   loadDgBoard();
+}
+
+function renderVias(S) {
+  const tot = $("dgvptot"), box = $("dgvp"); tot.textContent = ""; box.textContent = "";
+  const V = S.via_plan;
+  const rows = S.boards.filter((b) => b.via_plan && (b.via_plan.bundle_one_layer || b.via_plan.needless_vias !== undefined));
+  if (!V || !V.boards || !rows.length) { box.append(el("div", "empty", "No bundle numbers for this run yet: the autopsy from pcb 8.4 on adds them (Run the autopsy).")); return; }
+  const stat = (n, label) => { const sp = el("span"); sp.append(el("b", null, fmtn(n)), document.createTextNode(label)); return sp; };
+  tot.append(stat(V.order_test, "on one layer by the order test"), stat(V.ours_one_layer, "we kept"), stat(V.designer_one_layer, "the designers kept"),
+    stat(V.needless_vias, "our vias on nets that need none"), stat(V.designer_needless_vias, "the designers' on the same nets"));
+  rows.sort((a, b) => ((b.via_plan.needless_vias || 0) - (a.via_plan.needless_vias || 0)) || (((b.via_plan.bundle_one_layer || {}).order_test || 0) - ((a.via_plan.bundle_one_layer || {}).order_test || 0)));
+  const mx = Math.max(1, ...rows.map((b) => (b.via_plan.bundle_one_layer || {}).order_test || 0));
+  const row = (b) => {
+    const v = b.via_plan, o = v.bundle_one_layer || {}, r = el("div", "mrow"), pb = el("div", "pairbar");
+    pb.append(track("all", (o.order_test || 0) / mx, `${o.order_test || 0} can run on one layer`), track("kept", (o.ours || 0) / mx, `we kept ${o.ours || 0}`),
+      track("designer", (o.designer || 0) / mx, `the designer kept ${o.designer ?? "?"}`));
+    const sp = v.signal_mm_on_planes;
+    r.append(el("span", "bn", b.name + (b.clean ? "" : " ·")), pb,
+      el("span", "r", `${fmtn(v.needless_vias)} needless (designer ${fmtn(v.designer_needless_vias)})` + (sp && sp.ours ? ` · ${Math.round(sp.ours)} mm on planes` : "")));
+    r.title = `${b.name}: ${o.order_test || 0} connections can run side by side on one layer; we kept ${o.ours || 0}, the designer ${o.designer ?? "?"}. ` +
+      `Vias on nets one layer could carry: ours ${v.needless_vias ?? "?"}, the designer's ${v.designer_needless_vias ?? "?"}.` + (v.plane_layers && v.plane_layers.length ? ` Planes: ${v.plane_layers.join(", ")}.` : "");
+    r.style.cursor = "pointer"; r.onclick = () => { if (!b.clean) { dgBoard = b.board; dgPick = null; renderDiag(); } };
+    return r;
+  };
+  for (const b of rows.slice(0, 14)) box.append(row(b));
+  if (rows.length > 14) { const d = el("details"); d.append(el("summary", null, `${rows.length - 14} more boards`)); const c = el("div", "col"); c.style.gap = "7px"; c.style.marginTop = "8px"; for (const b of rows.slice(14)) c.append(row(b)); d.append(c); box.append(d); }
+  box.append(el("div", "note", "A dot after a name: the board isn't clean (click it to see it below). Needless: our vias on nets the order test puts on one layer; the designer's count on the same nets is the fair comparison."));
+}
+function renderBundles(B) {
+  const box = $("dgbund"); box.textContent = "";
+  const v = B && B.via_plan; if (!v || !(v.top_bundles || []).length) return;
+  box.append(el("span", "note", "Bundles on this board (the order test):"));
+  for (const r of v.top_bundles) box.append(el("span", null, `${r.a} to ${r.b}: ${r.n} connections, ${r.one_layer} in order (one layer), ${r.crossers} out of order; we kept ${r.ours_one_layer} on one layer, the designer ${r.designer_one_layer ?? "?"}`));
 }
 function renderDgSide(S, unclean) {
   const vb = $("dgvias"); vb.textContent = "";
@@ -25000,6 +25101,12 @@ function renderDgBoard() {
     t.append(el("i"), document.createTextNode(`${cw(k)[0]}${B ? " " + fmtn(B.classes[k]) : ""}`));
     t.onclick = () => { dgShow[k] = !dgShow[k]; renderDgBoard(); }; togs.append(t);
   }
+  if (B && (B.needless_xy || []).length) {
+    const t = el("button", "ctog"); t.type = "button"; t.style.setProperty("--cc", "var(--ink)"); t.setAttribute("aria-pressed", String(dgShow.needless));
+    t.append(el("i"), document.createTextNode(`Needless vias ${fmtn(B.needless_xy.length)}`));
+    t.onclick = () => { dgShow.needless = !dgShow.needless; renderDgBoard(); }; togs.append(t);
+  }
+  renderBundles(B);
   const st = $("dgsteps"); st.textContent = "";
   if (!B) { $("dgbsub").textContent = dgBoard ? "Loading…" : "Pick a board above."; st.append(el("div", "empty", "Pick a board.")); drawDgBoard(); return; }
   $("dgbtitle").textContent = B.name;
@@ -25068,6 +25175,11 @@ function drawDgBoard() {
     const c = col("--c-" + k); ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = lw;
     ctx.beginPath(); for (const o of B.list) if (o.class === k && o.a && o.b) { ctx.moveTo(o.a[0], o.a[1]); ctx.lineTo(o.b[0], o.b[1]); } ctx.stroke();
     ctx.beginPath(); for (const o of B.list) if (o.class === k && o.a && o.b) { ctx.moveTo(o.a[0] + dot, o.a[1]); ctx.arc(o.a[0], o.a[1], dot, 0, 2 * Math.PI); ctx.moveTo(o.b[0] + dot, o.b[1]); ctx.arc(o.b[0], o.b[1], dot, 0, 2 * Math.PI); } ctx.fill();
+  }
+  if (dgShow.needless && (B.needless_xy || []).length) {
+    ctx.strokeStyle = col("--ink"); ctx.lineWidth = Math.max(0.12, 1.4 / s);
+    const rr = Math.max(0.5, 4 / s);
+    ctx.beginPath(); for (const p of B.needless_xy) { ctx.moveTo(p[0] + rr, p[1]); ctx.arc(p[0], p[1], rr, 0, 2 * Math.PI); } ctx.stroke();
   }
   if (dgPick) { ctx.strokeStyle = col("--ink"); ctx.lineWidth = lw * 2.2; ctx.beginPath(); ctx.moveTo(dgPick.a[0], dgPick.a[1]); ctx.lineTo(dgPick.b[0], dgPick.b[1]); ctx.stroke(); }
 }
@@ -27381,9 +27493,8 @@ def _seg_cross(a, b):
     return ((d1 > 1e-9 > d2) or (d1 < -1e-9 < d2)) and ((d3 > 1e-9 > d4) or (d3 < -1e-9 < d4))
 
 
-def crossings(segs, budget_s=20.0):
-    """The straight connections that cross another net's, and how many crossings stay on one layer after the best
-    split of the connections into two layers we find (a local search): the layer changes a router cannot avoid."""
+def _cross_adj(segs, budget_s=20.0):
+    """Which straight connections cross another net's: (adjacency sets, crossing pairs, cut short by the budget)."""
     t_end = time.time() + budget_s
     n = len(segs)
     cell = 5.0
@@ -27396,7 +27507,7 @@ def crossings(segs, budget_s=20.0):
     X = 0
     for ids in grid.values():
         if time.time() > t_end:
-            return {"connections": n, "partial": True}
+            return adj, X, True
         for a in range(len(ids)):
             for b2 in range(a + 1, len(ids)):
                 i, j = ids[a], ids[b2]
@@ -27406,6 +27517,16 @@ def crossings(segs, budget_s=20.0):
                     adj[i].add(j)
                     adj[j].add(i)
                     X += 1
+    return adj, X, False
+
+
+def crossings(segs, budget_s=20.0, cross=None):
+    """The straight connections that cross another net's, and how many crossings stay on one layer after the best
+    split of the connections into two layers we find (a local search): the layer changes a router cannot avoid."""
+    n = len(segs)
+    adj, X, partial = cross if cross is not None else _cross_adj(segs, budget_s)
+    if partial:
+        return {"connections": n, "partial": True}
     col = [-1] * n
     for s in range(n):
         if col[s] >= 0:
@@ -27431,6 +27552,202 @@ def crossings(segs, budget_s=20.0):
     return {"connections": n, "crossing_pairs": X, "with_crossing": sum(1 for a in adj if a), "left_after_split": left}
 
 
+# ------------------------------------------------------------------ the via plan (pcb 8.4)
+# Where a via is needed, and where one isn't. A designer sees it before routing: wires that leave one part in the same
+# order as they arrive at the other run side by side on one layer and need no via; only the ones out of order change
+# layer. The order test: for every pair of parts joined by 3 or more connections (a bundle), sort its ends across the
+# bundle on both parts; the longest run in the same order (the longest increasing subsequence) can go on one layer.
+# A net whose every connection passes the order test (or crosses nothing at all), with its pads on a shared layer, can
+# be routed with no via: each via on it is a needless one. With them: the designer's vias on the same nets, and the
+# layers the designer kept as planes (filled with a zone) against the signal wire we lay on them.
+def _pad_owners(path):
+    """Every pad's centre -> its part's reference, bucketed by 0.1 mm (the same placement maths as parse_board)."""
+    tree = sexpr(read(path))
+    own = {}
+    for node in (tree[1:] if tree else []):
+        if not isinstance(node, list) or not node or node[0] not in ("footprint", "module"):
+            continue
+        at = child(node, "at") or ["at", 0, 0]
+        fx, fy = f(at[1]), f(at[2])
+        fa = f(at[3]) if len(at) > 3 else 0.0
+        ref = ""
+        for p in children(node, "property"):
+            if len(p) >= 3 and p[1] == "Reference":
+                ref = str(p[2])
+        for tx in children(node, "fp_text"):
+            if len(tx) >= 3 and tx[1] == "reference":
+                ref = str(tx[2])
+        ref = ref or f"@{fx:.1f},{fy:.1f}"
+        for pad in children(node, "pad"):
+            pat = child(pad, "at") or ["at", 0, 0]
+            dx, dy = rot(f(pat[1]), f(pat[2]), fa)
+            x, y = fx + dx, fy + dy
+            own.setdefault((round(x, 1), round(y, 1)), []).append((x, y, ref))
+    return own
+
+
+def _near(index, x, y, tol=0.06):
+    best, bd = None, tol
+    kx, ky = round(x, 1), round(y, 1)
+    for ox in (-0.1, 0.0, 0.1):
+        for oy in (-0.1, 0.0, 0.1):
+            for item in index.get((round(kx + ox, 1), round(ky + oy, 1)), ()):
+                d = abs(item[0] - x) + abs(item[1] - y)
+                if d <= bd:
+                    best, bd = item, d
+    return best
+
+
+def _lis(seq):
+    """Indices of a longest strictly increasing subsequence of seq."""
+    import bisect
+    tails, tails_i, prev = [], [], [-1] * len(seq)
+    for i, v in enumerate(seq):
+        k = bisect.bisect_left(tails, v)
+        if k == len(tails):
+            tails.append(v)
+            tails_i.append(i)
+        else:
+            tails[k] = v
+            tails_i[k] = i
+        prev[i] = tails_i[k - 1] if k else -1
+    out, i = [], tails_i[-1] if tails_i else -1
+    while i >= 0:
+        out.append(i)
+        i = prev[i]
+    return set(out)
+
+
+def _poly_area(pts):
+    a = 0.0
+    for i in range(0, len(pts) - 2, 2):
+        a += pts[i] * pts[i + 3] - pts[i + 2] * pts[i + 1]
+    if len(pts) >= 4:
+        a += pts[-2] * pts[1] - pts[0] * pts[-1]
+    return abs(a) / 2
+
+
+def _planes(d):
+    """The inner copper layers the designer's board fills with a zone over a third of its area (its planes): layer
+    name -> zone nets. An outer layer's pour isn't a plane: signals share it."""
+    if not d:
+        return {}
+    x0, y0, x1, y1 = d["bbox"]
+    area = max(1e-6, (x1 - x0) * (y1 - y0))
+    per = {}
+    for z in d["zones"]:
+        name = d["layers"][z[0]] if 0 <= z[0] < len(d["layers"]) else ""
+        a = per.setdefault(name, [0.0, set()])
+        a[0] += _poly_area(z[2])
+        if z[1]:
+            a[1].add(d["nets"][z[1]])
+    return {k: sorted(v[1]) for k, v in per.items() if k and k not in ("F.Cu", "B.Cu") and v[0] / area > 0.33}
+
+
+def _signal_mm(b, planes):
+    tot = 0.0
+    for t in b["tracks"]:
+        name = b["layers"][t[5]] if 0 <= t[5] < len(b["layers"]) else ""
+        if name in planes and b["nets"][t[6]] not in planes[name]:
+            tot += math.hypot(t[2] - t[0], t[3] - t[1])
+    return round(tot, 1)
+
+
+def _one_layer_nets(bb):
+    """Net names a board routes on one layer with no via (a bundle member done the designer's way)."""
+    if not bb:
+        return None
+    layers, vias = {}, {}
+    for tr in bb["tracks"]:
+        layers.setdefault(bb["nets"][tr[6]], set()).add(tr[5])
+    for ar in bb["arcs"]:
+        layers.setdefault(bb["nets"][ar[2]], set()).add(ar[0])
+    for v in bb["vias"]:
+        vias[bb["nets"][v[4]]] = vias.get(bb["nets"][v[4]], 0) + 1
+    return {nm for nm, ls in layers.items() if nm and len(ls) == 1 and not vias.get(nm)}
+
+
+def via_plan(b, bi, d, input_path, seg_in, cross):
+    """The order test, the nets one layer can carry, our vias on them against the designer's, and the planes."""
+    adj = cross[0]
+    owners = _pad_owners(input_path)
+    pidx = {}
+    for p in bi["pads"]:
+        pidx.setdefault((round(p[0], 1), round(p[1], 1)), []).append((p[0], p[1], p))
+    ok = [False] * len(seg_in)
+    bundles = {}
+    for i, s in enumerate(seg_in):
+        pa, pb = _near(pidx, s[0], s[1]), _near(pidx, s[2], s[3])
+        if not pa or not pb or not (pa[2][6] & pb[2][6]):   # no copper layer in common: a via is needed anyway
+            continue
+        if not adj[i]:
+            ok[i] = True   # it crosses no other connection
+        oa, ob = _near(owners, s[0], s[1]), _near(owners, s[2], s[3])
+        if oa and ob and oa[2] != ob[2]:
+            key = tuple(sorted((oa[2], ob[2])))
+            ends = ((s[0], s[1]), (s[2], s[3])) if oa[2] == key[0] else ((s[2], s[3]), (s[0], s[1]))
+            bundles.setdefault(key, []).append((i,) + ends)
+    rows = []
+    for key, items in bundles.items():
+        if len(items) < 3:
+            continue
+        ax = sum(e[1][0] for e in items) / len(items)
+        ay = sum(e[1][1] for e in items) / len(items)
+        bx = sum(e[2][0] for e in items) / len(items)
+        by = sum(e[2][1] for e in items) / len(items)
+        dx, dy = bx - ax, by - ay
+        L = math.hypot(dx, dy)
+        if L < 1e-6:
+            continue
+        px, py = -dy / L, dx / L
+        order_a = sorted(range(len(items)), key=lambda k: items[k][1][0] * px + items[k][1][1] * py)
+        order_b = sorted(range(len(items)), key=lambda k: items[k][2][0] * px + items[k][2][1] * py)
+        rank_b = {k: r for r, k in enumerate(order_b)}
+        seq = [rank_b[k] for k in order_a]
+        keep = _lis(seq)
+        for pos in keep:
+            ok[items[order_a[pos]][0]] = True
+        rows.append({"a": key[0], "b": key[1], "n": len(items), "one_layer": len(keep), "crossers": len(items) - len(keep),
+                     "nets": sorted({bi["nets"][seg_in[items[order_a[pos]][0]][4]] for pos in keep})})
+    rows.sort(key=lambda r: -r["n"])
+    ours_1, des_1 = _one_layer_nets(b), _one_layer_nets(d)
+    for r in rows:   # the bundle's one-layer set: how many each board kept on one layer with no via
+        r["ours_one_layer"] = sum(1 for nm in r["nets"] if nm in ours_1)
+        r["designer_one_layer"] = sum(1 for nm in r["nets"] if nm in des_1) if des_1 is not None else None
+        r["nets"] = r["nets"][:40]
+    by_net = {}
+    for i, s in enumerate(seg_in):
+        by_net.setdefault(bi["nets"][s[4]], []).append(ok[i])
+    planar = {nm for nm, v in by_net.items() if nm and all(v)}
+    ours = [v for v in b["vias"] if v[4] and b["nets"][v[4]] in planar]
+    res = {"bundles": len(rows), "bundle_connections": sum(r["n"] for r in rows), "one_layer": sum(r["one_layer"] for r in rows),
+           "crossers": sum(r["crossers"] for r in rows), "top_bundles": rows[:8], "planar_nets": len(planar),
+           "nets": len([k for k in by_net if k]), "needless_vias": len(ours), "vias": len(b["vias"]),
+           "bundle_one_layer": {"order_test": sum(r["one_layer"] for r in rows), "ours": sum(r["ours_one_layer"] for r in rows),
+                                "designer": sum(r["designer_one_layer"] for r in rows) if des_1 is not None else None},
+           "needless_xy": [[round(v[0], 2), round(v[1], 2)] for v in ours[:3000]]}
+    if d:
+        res["designer_needless_vias"] = sum(1 for v in d["vias"] if v[4] and d["nets"][v[4]] in planar)
+        planes = _planes(d)
+        res["plane_layers"] = sorted(planes)
+        res["signal_mm_on_planes"] = {"ours": _signal_mm(b, planes), "designer": _signal_mm(d, planes)} if planes else None
+    return res
+
+
+def via_plan_only(routed_path, input_path, designer_path=None):
+    """The via plan of a board on its own (a clean board gets no autopsy, but its vias count too)."""
+    b = parse_board(Path(routed_path))
+    bi = parse_board(Path(input_path))
+    seg_in = ratsnest(bi, max_pads=5000)
+    d = None
+    if designer_path and Path(designer_path).exists():
+        try:
+            d = parse_board(Path(designer_path))
+        except (OSError, ValueError):
+            d = None
+    return via_plan(b, bi, d, input_path, seg_in, _cross_adj(seg_in, 20.0))
+
+
 def _is_power(name):
     return bool(POWER_RX.search(str(name or "")))
 
@@ -27444,6 +27761,7 @@ def autopsy(routed_path, input_path=None, designer_path=None, rules_path=None, r
     opens = ratsnest(b, max_pads=5000)
     total = None
     seg_in = None
+    bi = None
     if input_path and Path(input_path).exists():
         try:
             bi = parse_board(Path(input_path))
@@ -27521,11 +27839,22 @@ def autopsy(routed_path, input_path=None, designer_path=None, rules_path=None, r
         live = classes["free"] + classes["via"]
         res["live"] = {"connections": total, "done": total - len(opens), "live": live, "dead": classes["wires"] + classes["walled"],
                        "score": round((total - len(opens) + live) / total, 4)}
-    if seg_in:
-        res["crossings"] = crossings(seg_in, crossings_budget)
+    d = None
     if designer_path and Path(designer_path).exists():
         try:
             d = parse_board(Path(designer_path))
+        except (OSError, ValueError):
+            d = None
+    if seg_in:
+        cross = _cross_adj(seg_in, crossings_budget) if crossings_budget else None
+        res["crossings"] = crossings(seg_in, crossings_budget, cross) if cross else None
+        if cross and not cross[2]:
+            try:
+                res["via_plan"] = via_plan(b, bi, d, input_path, seg_in, cross)
+            except Exception as e:  # noqa: BLE001 - the rest of the autopsy stands without it
+                res["via_plan_error"] = f"{type(e).__name__}: {str(e)[:200]}"
+    if d:
+        try:
             zn = sorted({d["nets"][z[1]] for z in d["zones"] if z[1]})
             res["designer_board"] = {"vias": len(d["vias"]), "tracks_mm": round(sum(math.hypot(t[2] - t[0], t[3] - t[1]) for t in d["tracks"]), 1),
                                      "zone_nets": zn[:30], "layers": len(d["layers"])}
@@ -27603,6 +27932,17 @@ def _stages(bdir, input_path, designer, rules):
     return out
 
 
+def _vp_short(v):
+    if not isinstance(v, dict):
+        return None
+    out = {k: v.get(k) for k in ("needless_vias", "designer_needless_vias", "vias", "planar_nets", "nets", "bundles",
+                                 "bundle_connections", "one_layer", "crossers", "bundle_one_layer", "plane_layers",
+                                 "signal_mm_on_planes")}
+    out["top_bundles"] = [{k: r.get(k) for k in ("a", "b", "n", "one_layer", "crossers", "ours_one_layer", "designer_one_layer")}
+                          for r in (v.get("top_bundles") or [])[:5]]
+    return out
+
+
 def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=None):
     run_dir = Path(run_dir)
     suite, run = run_dir.name, run_dir.parent.name
@@ -27620,13 +27960,19 @@ def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=
         if bdir is None:
             continue
         has_stages = (bdir / "stages").is_dir()
-        if clean and not everything and not has_stages:
-            boards.append({"board": b, "clean": True})
-            continue
         inp = bdir / "input.kicad_pcb"
         if not inp.exists():
             inp = bdir / "placed.kicad_pcb"
         des = _designer(root, b)
+        if clean and not everything and not has_stages:   # 8.4: a clean board's bundles and vias count too
+            row = {"board": b, "clean": True}
+            if inp.exists():
+                try:
+                    row["via_plan"] = _vp_short(via_plan_only(bdir / "routed.kicad_pcb", inp, des))
+                except Exception as e:  # noqa: BLE001
+                    row["via_plan_error"] = f"{type(e).__name__}: {str(e)[:160]}"
+            boards.append(row)
+            continue
         t0 = time.time()
         try:
             a = autopsy(bdir / "routed.kicad_pcb", inp if inp.exists() else None, des, rules, row=r)
@@ -27639,15 +27985,22 @@ def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=
                            "power_opens": a["power_opens"], "vias": a["vias"], "crossings": a.get("crossings"),
                            "live": a.get("live"), "runtime_s": a.get("runtime_s"), "rules": a["rules"]["source"],
                            "stages": [{k: s.get(k) for k in ("stage", "opens", "classes", "vias", "t_s")} for s in st] if st else None,
+                           "via_plan": _vp_short(a.get("via_plan")),
                            "seconds": round(time.time() - t0, 1)})
         except Exception as e:  # noqa: BLE001
             boards.append({"board": b, "clean": clean, "error": f"{type(e).__name__}: {str(e)[:200]}"})
         print(f"  {b}: " + (f"{boards[-1].get('opens')} open " + json.dumps(boards[-1].get('classes')) if "opens" in boards[-1]
                              else boards[-1].get("error", "clean")), flush=True)
+    vp = [x["via_plan"] for x in boards if x.get("via_plan")]
+    vtot = {"boards": len(vp), "needless_vias": sum(v.get("needless_vias") or 0 for v in vp),
+            "designer_needless_vias": sum(v.get("designer_needless_vias") or 0 for v in vp),
+            "order_test": sum((v.get("bundle_one_layer") or {}).get("order_test") or 0 for v in vp),
+            "ours_one_layer": sum((v.get("bundle_one_layer") or {}).get("ours") or 0 for v in vp),
+            "designer_one_layer": sum((v.get("bundle_one_layer") or {}).get("designer") or 0 for v in vp)}
     bad = [x for x in boards if not x.get("clean")]   # a board the scorer calls clean counts for nothing (its "opens"
     tot = {c: sum((x.get("classes") or {}).get(c, 0) for x in bad) for c in CLASSES}   # are ones the designer left open)
     summary = {"run": run, "suite": suite, "made": time.strftime("%Y-%m-%dT%H:%M:%S"), "boards": boards, "totals": tot,
-               "opens": sum(x.get("opens") or 0 for x in bad), "unclean": len(bad)}
+               "opens": sum(x.get("opens") or 0 for x in bad), "unclean": len(bad), "via_plan": vtot}
     (dest / "summary.json").write_text(json.dumps(summary, indent=1))
     write_index(out_root)
     return summary
@@ -27723,6 +28076,11 @@ def main(argv=None):
         s = json.loads((out / x["path"]).read_text())
         print(f"autopsy of {s['run']} on {s['suite']} ({s['made'][:16]}): {s['opens']} open connections on {s['unclean']} unclean boards")
         print("  causes: " + ", ".join(f"{k} {v}" for k, v in s["totals"].items()))
+        vt = s.get("via_plan") or {}
+        if vt.get("boards"):
+            print(f"  bundles (pcb 8.4): {vt['order_test']} connections can run side by side on one layer by the order test; "
+                  f"we kept {vt['ours_one_layer']} so, the designers {vt['designer_one_layer']}; needless vias: ours "
+                  f"{vt['needless_vias']}, the designers' on the same nets {vt['designer_needless_vias']}")
         for bb in sorted([y for y in s["boards"] if y.get("opens")], key=lambda y: -y["opens"])[:12]:
             v = bb.get("vias") or {}
             print(f"  {bb['board'][:40]:40} {bb['opens']:4} open  " + " ".join(f"{k} {n}" for k, n in bb["classes"].items() if n)
@@ -27791,12 +28149,13 @@ LEVERS = {
     "place": "placement",
     "fr-wrapper": "the Freerouting step and its settings (frozen but for its time: bug fixes only)",
     "time": "the time a board gets and how the router spends it (the time plan, 8.2): scale with the board, stop on no progress",
+    "layers": "bundles, layers and vias (the via plan, 8.4): which signals run together on one layer, where vias go, planes kept",
     "scorer": "scoring (frozen unless the owner asks)",
     "data": "data and test boards",
     "infra": "tools, speed and plumbing",
     "diagnose": "finding out what fails and why (traces, autopsies, model cards): doesn't count against the 3",
 }
-NEEDS_TARGET = ("core", "learn", "finish", "group", "place", "fr-wrapper", "time")   # 8.1: they say which failure they attack
+NEEDS_TARGET = ("core", "learn", "finish", "group", "place", "fr-wrapper", "time", "layers")   # 8.1: they say which failure they attack
 STAGE_KINDS = {
     "input": "read the board and its rules", "plan": "decide what goes where (groups, order, corridors)",
     "route": "our own routing search", "external": "an outside tool (Freerouting)", "learn": "a learned model decides",
@@ -28120,9 +28479,9 @@ def cmd_exp(a):
             die("--lever is one of: " + ", ".join(f"{k} ({v})" for k, v in LEVERS.items()))
         if a.lever == "fr-wrapper" and not (a.bugfix or "").strip():
             die("the Freerouting step is frozen (program.md, How we work): its settings (retries, passes, windows, "
-                "trims) get bug fixes only. Give --bugfix \"<what is broken, with the evidence>\" if it is one. Its time "
-                "is not frozen (the time plan, 8.2): an experiment on how much time a board gets or how the router spends "
-                "it is --lever time. Otherwise put the effort into the bundle core or the learning bet.")
+                "trims) get bug fixes only. Give --bugfix \"<what is broken, with the evidence>\" if it is one. Not frozen: "
+                "its time (the time plan, 8.2: --lever time) and its via cost, preferred directions and which layers carry "
+                "signals (the via plan, 8.4: --lever layers). Otherwise put the effort into the bundle core or the learning bet.")
         if a.budget > 6 and not (a.why_budget or "").strip():
             die("more than 6 builder steps needs --why-budget \"...\" (split it into experiments with their own checks "
                 "if you can)")
@@ -28130,7 +28489,8 @@ def cmd_exp(a):
             die("--target: the cause and the boards this attacks, from the autopsy (tools/autopsy.py summary), e.g. "
                 "\"via: 52 opens on 120-channel, 50 on PSLab\" or \"free: 363 on Aleste (time cap)\". Every experiment "
                 "names the failure it means to shrink; its verdict reports how that failure changed.")
-        running = [e for e in load_all("experiments") if e.get("status") in E_OPEN and e.get("lever") != "diagnose"]
+        running = [e for e in load_all("experiments") if e.get("status") in E_OPEN and e.get("lever") != "diagnose"
+                   and e.get("by") != "owner"]   # the owner's plans start theirs beside the lead's three
         if a.lever != "diagnose" and len(running) >= MAX_RUNNING and ROLE:   # the owner's own (pcb's plans) start now
             die(f"{len(running)} experiments are open already ({', '.join(e['id'] for e in running)}); at most "
                 f"{MAX_RUNNING} at once: finish or stop one first (lab.py exp stop)")
@@ -28537,9 +28897,11 @@ def cmd_brief(a):
             print(f"       plan: {one_line(d['plan'], 130)}" + (f" [{exps}]" if exps else " [no experiment yet]"))
     print()
     run = [e for e in es if e.get("status") in E_OPEN]
-    counted = [e for e in run if e.get("lever") != "diagnose"]
+    counted = [e for e in run if e.get("lever") != "diagnose" and e.get("by") != "owner"]
+    owners = [e for e in run if e.get("lever") != "diagnose" and e.get("by") == "owner"]
     print(f"OPEN EXPERIMENTS ({len(counted)} of at most {MAX_RUNNING}"
-          + (f", plus {len(run) - len(counted)} finding out what fails" if len(run) > len(counted) else "") + ")")
+          + (f", plus {len(owners)} from the owner's plans" if owners else "")
+          + (f", plus {len(run) - len(counted) - len(owners)} finding out what fails" if len(run) > len(counted) + len(owners) else "") + ")")
     if not run:
         print("  none: start the main bet and the learning bet (program.md, Direction)")
     for e in run:
@@ -28633,6 +28995,11 @@ def diagnosis_lines():
         v = bb.get("vias") or {}
         out.append(f"  {bb['board'][:34]:34} {bb['opens']:4} open: " + ", ".join(f"{k} {n}" for k, n in (bb.get("classes") or {}).items() if n)
                    + f"; vias {v.get('ours')} vs designer {v.get('designer', '?')}")
+    vp = s.get("via_plan") or {}
+    if vp.get("boards"):
+        out.append(f"  bundles and vias (8.4): {vp.get('order_test')} connections can run side by side on one layer by the order "
+                   f"test; we kept {vp.get('ours_one_layer')} so, the designers {vp.get('designer_one_layer')}; vias on nets one "
+                   f"layer could carry: ours {vp.get('needless_vias')}, the designers' {vp.get('designer_needless_vias')}")
     out.append("  Name the cause and boards you attack (--target); judge by how that cause moves.")
     return out
 
@@ -28662,7 +29029,8 @@ def cmd_check(a):
                 probs.append(f"{v['id']}: its map doesn't check")
         if v.get("experiment") and v["experiment"] not in ids["experiments"]:
             probs.append(f"{v['id']}: experiment {v['experiment']} doesn't exist")
-    run = [e for e in ids["experiments"].values() if e.get("status") in E_OPEN and e.get("lever") != "diagnose"]
+    run = [e for e in ids["experiments"].values() if e.get("status") in E_OPEN and e.get("lever") != "diagnose"
+           and e.get("by") != "owner"]   # the owner's plans start theirs beside the lead's three
     if len(run) > MAX_RUNNING:
         probs.append(f"{len(run)} experiments open (at most {MAX_RUNNING})")
     for p in probs:
@@ -28887,7 +29255,11 @@ PLAN: about 15 tool calls; read what these steps name, not more.
      never just "no gain". The Freerouting step is frozen: no experiment on its settings (retries, passes,
      windows, trims) unless it fixes a bug. Time is not frozen (the time plan, 8.2): each board's budget grows with
      the board, and a router stops on no progress, not on the clock; an open connection with a free path on a board
-     that stopped before its budget is the router quitting early (`--lever time`).
+     that stopped before its budget is the router quitting early (`--lever time`). Nor are Freerouting's via cost,
+     preferred directions and which layers carry signals (the via plan, 8.4, `--lever layers`): the autopsy's bundles
+     and vias (which signals the order test says run side by side on one layer, how many we and the designer kept so,
+     our vias on nets one layer could carry against the designer's, signal wire on the designer's plane layers) are
+     targets like the four causes.
 4. Tasks (beads), so nobody waits: for each open experiment its next builder task, `bd create "[E<n>] <imperative
    title>" -l role:builder -p <0-2> -d "<goal; inputs; done when; budget>"` (or update the open one). The main bet gets
    at least every other builder step. For each version waiting for the Referee, a referee task "[E<n>] score <version>"
@@ -28924,7 +29296,13 @@ Work:
 - The Freerouting step is frozen: don't touch its settings (retries, passes, windows, trims) unless the experiment is
   a bug fix. Its time is not (the time plan, 8.2): every time limit inside a router is a share of the board's budget
   (route(board, budget_s, seed) gets it), never a fixed number of seconds, and a loop stops when it stops making
-  progress (no fewer open connections over its last two rounds), not on the clock.
+  progress (no fewer open connections over its last two rounds), not on the clock. Nor are its via cost, preferred
+  directions and which layers carry signals (the via plan, 8.4).
+- Bundles and vias (8.4): the autopsy's via_plan gives the order test's bundles (the connections between two parts that
+  keep their order can run side by side on one layer with no via; the rest are its crossers), how many we and the
+  designer kept on one layer, our vias on nets one layer could carry against the designer's on the same nets, and the
+  designer's plane layers with the signal wire we lay on them. A version that changes bundles, layers or vias reports
+  these before and after on its target boards.
 - Know what fails before and after your change: `uv run python tools/autopsy.py board <routed.kicad_pcb> --input
   <input.kicad_pcb>` gives each open connection its cause (free, via, wires, walled) and the nets in its way. Your fast
   loop reports the target cause's count on the target boards, before and after, not just clean or not.
@@ -29307,4 +29685,137 @@ The time plan; these need no request:
  ]
 }
 #==> END v82_seeds.json
+#==> BEGIN v84_plan.md
+@@@ program: How we work
+## How we work (8.4)
+Changed with pcb 8.1 (the diagnosis plan, 2026-10-24; docs/PCB_V81.md), pcb 8.2 (the time plan, 2026-10-25;
+docs/PCB_TIME.md) and pcb 8.4 (the via plan, 2026-10-26; docs/PCB_VIAS.md). The 8.0 rules stand; the new ones are the
+first six.
+- Diagnosis first: every scored run gets an autopsy (tools/autopsy.py: plain code, a few seconds a board). Each open
+  connection gets one cause: free (a path existed on one layer: the router stopped before it), via (only through a
+  layer change, and a via fits), wires (other nets' wires and vias block every way), walled (pads, keep-outs or the
+  edge wall it in at its width). With them: our vias against the designer's, how many connections cross and how many
+  crossings a split onto two layers leaves, the runtime against the cap. The lead's brief shows it (WHERE IT FAILS);
+  the owner's dashboard draws it (Diagnosis).
+- Every experiment names its target: the cause and the boards it attacks, with the numbers now. Its verdict reports
+  that cause before and after (lab.py exp verdict --diagnosis), and its lesson names the part that failed, with the
+  numbers. When nobody can say which part fails, the first experiment is a diagnose experiment: it measures, it
+  doesn't fix (budget 1 or 2; it doesn't count against the 3 open).
+- Time: a board gets time in proportion to its size (Goal contract), and a router uses it: every time limit inside it is
+  a share of the board's budget, never a fixed number of seconds, and a loop stops when it stops making progress (no
+  fewer open connections over its last two rounds), not on the clock. An open connection with a free path on a board
+  that stopped before its budget is the router quitting early; one on a board that used all of it is time: both are
+  targets (--lever time). Not enough time is not the limit we work on now.
+- Bundles, layers and vias: a designer decides before routing which signals run together and where layers change. The
+  order test (tools/autopsy.py) does it the same way: the connections between two parts that keep their order across
+  run side by side on one layer with no via (a bundle); only the ones out of order change layer, as their own group,
+  with their vias in a row. The autopsy reports per board how many we and the designer kept on one layer, our vias on
+  nets one layer could carry against the designer's on the same nets, and signal wire on the designer's plane layers.
+  These are targets like the four causes (--lever layers). Freerouting's via cost, preferred directions and which
+  layers carry signals are no longer frozen.
+- Step snapshots: from 8.1 on, a router keeps the board after each of its stages when it runs with PCB_STAGES=1, so the
+  autopsy shows which stage loses which connections.
+- Learning: a model learns from labels that measure the board (the autopsy's causes; the partial score, "live
+  connections": the connections done plus the open ones that still have room, over all; the designers' boards), not
+  only whether a run came out clean. Its check compares it with a plain baseline on boards it didn't train on, and it
+  gets a model card (lab.py exp card): what it predicts, from what, the data, the baseline, train and held-out numbers,
+  and why it falls short.
+- Directives: every message from the owner (pcb tell, the dashboard) is a directive in lab/directives/. The lead answers
+  each new one at its next PLAN with its reading and its plan, whose first step runs that cycle or the next. No role
+  parks, defers or narrows a directive or queues it behind other work. The lead may ask one question when one is
+  unclear, and marks it done with the evidence; only the owner closes it.
+- Experiments: all work is an experiment in tools/lab.py: one idea, the change, the check, a budget of 2 to 6 builder
+  steps. An idea close to a past one is refused unless it says what is different. An experiment ends with the Referee's
+  verdict or a stop, and a one-line lesson. No plateau windows, park clauses or method lines.
+- Versions: every version is registered with its map (its stages, loops, settings and parent); the dashboard draws it
+  and what changed.
+- A gain, against its parent and the line's champion on the same suite and release: at least 2 more boards clean in
+  every run (or 1 more large board), no board lost that was clean in every run, no T0 or T1 failure added. At equal clean
+  boards, a better structure score (two of its numbers better, none worse) is a step forward. The Referee screens with
+  one run and confirms a gain with 2 more. The autopsy is a diagnosis, never a score: it doesn't decide a gain.
+- Promotion and the hidden test: as approved on 2026-10-16 (provisional champions; at most 4 hidden-test runs a month).
+  No autopsy, snapshot or model ever reads the hidden test's boards.
+- The scorer is frozen: no evaluator release, suite change or re-measuring unless the owner asks or a scorer bug makes a
+  board count wrongly.
+- Spend: pcb paces the day (pcb budget: $140 a day at list price unless the owner changes it); when it is used up, the
+  cycles wait for midnight. Steps stay lean: the lead reads the brief, the handoffs and what they point to.
+- Never idle: with nothing open, the lead starts the next bet of Direction. "WAITING FOR OWNER:" only when every open
+  experiment is blocked on the owner.
+- None of this needs the owner's approval beyond "Needs your approval".
+@@@ program: Approved by you (2026-10-26, 8.4)
+## Approved by you (2026-10-26, 8.4)
+The via plan; these need no request:
+- The order test, the bundle and via counts and the plane check in tools/autopsy.py and the lead's brief (pcb puts
+  them in).
+- Freerouting's via cost, each layer's preferred direction and which layers carry signals may change (on a 4-layer
+  board the designer's plane layers may be closed to signals). Its other settings stay frozen.
+- Our own bundle and layer plan before routing, handed to Freerouting or our bus router; measuring which signals the
+  designers bundle on their boards (never the hidden test's).
+@@@ doc: docs/PCB_VIAS.md
+# pcb 8.4: bundles, layers and vias (the via plan, approved 2026-10-26)
+
+## What you saw
+On OpenHardwareExG_Shield the designer takes the chip's signals out to the connector column on one layer, side by side,
+with no vias: the pins leave the chip in the same order they reach the connector, so nothing has to cross. Router v40
+puts vias and inner-layer detours all over that section. It doesn't use too many vias overall (103 against the
+designer's 147 in its e11 run); they are in the wrong places: where none are needed, and missing where they are.
+On this 4-layer board the designer keeps signals on the outer two layers and fills the inner two as ground and power
+planes; Router v40 runs signals on all four.
+
+## Why
+Freerouting routes one connection at a time and takes whatever layer is free at that moment. Nothing decides, before
+routing, which signals belong together (a bundle) and which ones must change layer. That decision is what makes a
+designer's board clean.
+
+## What changed
+1. The order test, in the autopsy: for every pair of parts joined by 3 or more connections, sort the ends across the
+   bundle on both parts; the longest run in the same order (the longest increasing subsequence) can go side by side on
+   one layer with no via. The rest are the bundle's crossers: they change layer, as their own group.
+2. New numbers per board, in the Diagnosis tab and the lead's brief: connections the order test puts on one layer, how
+   many we and the designer kept so; our vias on nets one layer could carry against the designer's on the same nets;
+   the designer's plane layers and the signal wire we lay on them.
+3. Unfrozen: Freerouting's via cost, its preferred direction per layer, and which layers carry signals.
+4. Three experiments: our own bundle and layer plan handed to Freerouting; planes kept as planes with vias made to
+   cost; and a measurement of which signals the designers bundle on their ~800 boards, to check the order test against
+   them (a learned model only where the rule falls short).
+#==> END v84_plan.md
+#==> BEGIN v84_seeds.json
+{
+ "directives": [
+  {"key": "vias", "when": "2026-10-26T10:57:00",
+   "text": "We need a better way to understand when and when not to use vias, and how to split things up. On OpenHardwareExG_Shield the designer clearly sees the parallel structure: on the left side he takes all the signals from the chip without vias and just spreads them out, while our program uses many unnecessary vias and layers in that section. Find approaches that take full advantage of the layers and make cleaner designs, using vias without overusing them and without creating these messy designs. This relates to bundling too: find strategies that let the computer understand which signals can and should be bundled.",
+   "note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle."}
+ ],
+ "experiments": [
+  {"key": "plan", "directive": "vias", "lever": "layers", "line": "fr-keepout", "budget": 4,
+   "title": "Bundle and layer plan before routing: in-order signals side by side on one layer, crossers grouped with their vias in a row",
+   "hypothesis": "Router v40 picks each connection's layer as it goes, so it puts vias where none are needed and spreads bundles over layers; deciding bundles and layers first, the designer's way (the order test, then one layer choice for the whole board that keeps crossings and vias low), gives Freerouting or our bus router a plan it can follow, with fewer needless vias, more bundles kept on one layer, and fewer via-cause opens.",
+   "change": "Before routing: the order test on every pair of parts joined by 3 or more connections (tools/autopsy.py's via_plan has it), each bundle's in-order set assigned to one layer together and its crossers to the other as their own group with their via spots in a row; the rest of the connections' layers chosen for the whole board to keep crossings and vias low (the crossing graph the autopsy builds; for two layers this is a max-cut). The plan goes to Freerouting as each net's layer (or to our bus router for the bundles), then the normal pipeline.",
+   "check": "On OpenHardwareExG_Shield, kitspace_120-channel-test-board, kitspace_PSLab and karabas-nano under e13: vias on nets one layer could carry at most half of Router v40's, bundle connections kept on one layer at least the designer's share, no more open connections than v40, no board lost that v40 finishes clean; then the Referee's screen.",
+   "target": "bundles and vias on the boards where Router v40 hops layers: ExG (the chip's fan-out to the connector column on the left), 120-channel, PSLab, karabas-nano: vias on nets one layer could carry, bundle connections kept on one layer, via-cause opens",
+   "new_task": {"role": "builder", "prio": 0,
+    "title": "Bundle and layer plan: order test, in-order sets on one layer, crossers grouped, plan handed to Freerouting",
+    "desc": "Goal: the router decides bundles and layers before routing, the way a designer does (the owner's directive; program.md How we work (8.4); docs/PCB_VIAS.md). Step 1: from tools/autopsy.py's via_plan (load it with importlib; via_plan_only(routed, input, designer) or autopsy(...)['via_plan']) take each bundle (two parts, 3 or more connections) and its in-order set (the order test); assign the set to one layer together (the layer its pads are on, else the one with room) and its crossers to the other layer as a group, their via spots in a row beside the pad row; choose the remaining connections' layers for the whole board to keep crossings and vias low (start from the autopsy's crossing graph and its two-layer split). Step 2: hand the plan to Freerouting (each net's layer as a net rule or a per-net layer restriction in the .dsn, whatever the bundled Freerouting supports; check its docs) or lay the bundles with our bus router first, then Router v40's pipeline. Measure on ExG, 120-channel, PSLab and karabas-nano with each board's e13 budget, against Router v40 at the same budget: the autopsy's via_plan numbers (needless vias, bundle one-layer, signals on planes) and the open connections by cause. Register the next free fr-keepout version with its map and submit it if it meets the check. Budget: this experiment's 4 builder steps."}},
+  {"key": "planes", "directive": "vias", "lever": "layers", "line": "fr-keepout", "budget": 2,
+   "title": "Planes stay planes and vias cost: no signals on the designer's plane layers, a higher via cost, a direction per layer",
+   "hypothesis": "On 4-layer boards Router v40 runs signals on the inner layers the designer keeps as ground and power planes, and Freerouting's default via cost lets it hop layers freely; closing the plane layers to signals, raising the via cost and giving each signal layer a preferred direction cuts the layer hopping and the needless vias at almost no cost.",
+   "change": "Router v40's Freerouting step with its settings changed only in these ways: the layers the input board's zones fill as planes (inner layers) closed to signal routing, a higher via cost, and a preferred direction for each signal layer (top mostly one way, bottom the other); power and ground reach the planes by short vias. Everything else as v40.",
+   "check": "On the 4-layer boards of dev-v2 (ExG first) and 3 two-layer boards, under e13: signal wire on the designer's plane layers near 0, vias on nets one layer could carry at most half of v40's, no more open connections, no board lost that v40 finishes clean.",
+   "target": "signal wire on the designer's plane layers and needless vias on the 4-layer boards (OpenHardwareExG_Shield first)",
+   "new_task": {"role": "builder", "prio": 1,
+    "title": "Planes stay planes: close plane layers to signals, raise Freerouting's via cost, a direction per layer",
+    "desc": "Goal: a cheap first answer to the owner's via directive (program.md How we work (8.4): Freerouting's via cost, preferred directions and which layers carry signals are unfrozen). In Router v40's Freerouting step (its .dsn autoroute settings or options; check the bundled Freerouting's docs for the via cost, each layer's preferred direction and whether a layer is active for routing): close the inner layers the input board fills with plane zones to signals, raise the via cost (try 2 or 3 values), set top and bottom to different preferred directions. Measure on ExG and the other 4-layer dev-v2 boards plus 3 two-layer boards with each board's e13 budget, against v40 at the same budget: the autopsy's via_plan numbers and the open connections by cause. Register the best setting as the next free fr-keepout version with its map and submit it if it meets the check. Budget: 2 builder steps."}},
+  {"key": "designers", "directive": "vias", "lever": "diagnose", "line": "", "budget": 2,
+   "title": "Which signals the designers bundle: check the order test against the designers' boards",
+   "hypothesis": "The order test (in-order connections between two parts run side by side on one layer) is how designers decide bundles; if it agrees with what they routed, it can steer the router as a plain rule, and a learned model is needed only where it misses.",
+   "change": "On the designers' routed boards (the ~800 of the learning corpus, split by author; never the hidden test's): for every connection, the layer and vias the designer gave it and whether it runs beside its bundle neighbours on one layer (within a few track pitches for most of its length); against that, the order test's bundles and in-order sets.",
+   "check": "The order test's precision and recall against the designers' side-by-side bundles, overall and by board size; the share of designer vias on nets the order test puts on one layer; where it misses (multi-row parts, buses split across sides, power), so the next experiment knows whether a rule fix or a learned model comes next.",
+   "target": "which connections designers run side by side on one layer and where they put vias, against the order test",
+   "new_task": {"role": "builder", "prio": 1,
+    "title": "Measure the order test against the designers' bundles on their boards",
+    "desc": "Goal: know whether the order test describes how designers bundle (the owner's directive: let the computer understand which signals can and should be bundled; docs/PCB_VIAS.md). On the designers' boards of the learning corpus (split by author as in runs/builder/e076/splits.json; never the hidden test's): run tools/autopsy.py's via_plan on each (the designer's board as both routed and designer, its unrouted copy as input), and from the designer's copper mark each connection's layer, its vias, and whether it runs beside its bundle neighbours on one layer for most of its length. Report: the order test's precision and recall for 'runs side by side on one layer', by board size; the designer vias on nets it puts on one layer; the kinds of misses. Write runs/builder/<exp>/bundles.json and a short summary in the handoff. Budget: 2 builder steps."}}
+ ],
+ "tasks": []
+}
+#==> END v84_seeds.json
 __PCB_EMBEDDED_DATA__
