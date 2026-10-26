@@ -1,11 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your via, bundle and training advice: all three tests failed the rules written before their runs, so none goes to the Referee. (1) Taking back part of the via-free plan's wires: at 15% PSLab ends at 11 open connections and 120-channel at 40 (Router v40: 63 and 61), but karabas-nano at 143 (v40: 19); no single share works on all three. (2) No signals on the designer's plane layers: ExG's plane wire falls from 580 to 12 mm, but ExG and Balthazar each end with 3 to 4 more open connections. (3) Holding the nets the learned model names to one layer: the model itself is good (right 82% of the time on designers' boards it never saw, against 62% for the best plain rule), but the hold walls other nets in (karabas-nano 36 open against 19). No answer needed.
-- What's next for that advice: two new tests. The via-free plan only on the boards where it helps, chosen per board by a plain board fact such as layer count, or by running both and keeping the better result. And the learned model choosing which of the plan's wires stay, so the share taken back differs per board. No answer needed.
-- Your time advice: ExG's loss is our clean-up step, not time: it deletes 76 of Freerouting's wires over 50 rule breaks. A one-step check names which rule they break and by how much. The Referee scores the version that gives Aleste more of Freerouting's time after its 3 runs of Router v40. No answer needed.
-- Your yes to the report fix and to two builder jobs at once: both are in. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $71 of $140 at 13:42.
+- Your via and bundle advice: the via-free plan helps PSLab and 120-channel and hurts karabas-nano, and no plain board fact (layer count, size) tells them apart. So the new version runs both on each board, Router v40 and the plan, inside the board's own time, and keeps the better result. Its one short trial picked Router v40 (8 open connections against 22). The 5-board run starts next; the rules for reading it are written before it runs. No answer needed.
+- Your training advice: next, the learned model (right 82% of the time on designers' boards it never saw) picks which of the plan's wires stay, so each board keeps a different share. No answer needed.
+- Your time advice: a one-step check names which rule ExG's 76 deleted Freerouting wires break. The Referee scores the version that gives Aleste more of Freerouting's time after its 3 runs of Router v40. No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $77 of $140 at 14:22.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -35,9 +34,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261026-141055-c1)
-- Stopped E140 (K15 PSLab 11/120ch 40/karabas 143), E143 (planes +3-4 opens ExG/Balthazar), E145 (model 0.821 held-out, hard hold karabas 36). Card written.
-- Main bet E148 (group, D002/3/8): plan + K15 only where it helps. Builder p0 pcb-gpdy (facts + switch + dry) -> pcb-ksfy launch (p0) -> pcb-xzdn read (pre-ruled).
-- Learn bet E149 (learn, D006/9/12): E145 model picks kept plan wires. pcb-1cjs -> pcb-0ams launch (may share E148's job) -> pcb-hkc6 read.
-- E147 diagnose (pcb-ha2f, p1): ExG's 50 legalize breaks by rule. Order: gpdy, ha2f, 1cjs, then launches.
+## Next (PLAN c20261026-142249-c1)
+- Main bet E148 (D002/3/8): side-by-side pick built, dry picked v40. Builder p0 pcb-ksfy (launch 5 boards) -> pcb-xzdn read, pre-rules added: wall time within e13 budget, contention check on the v40 arm. Budget 5 (+1 correction: step 1 logged twice).
+- Learn bet E149 (D006/9/12): pcb-1cjs -> pcb-0ams launch (2nd job allowed) -> pcb-hkc6 read.
+- E147 diagnose (D011, pcb-ha2f p1): ExG's 50 legalize breaks by rule. Order: ksfy, then ha2f / 1cjs while the job runs.
 - Referee: pcb-d7l7 (e13, 3 v40 runs), then pcb-eq5p (v52).
