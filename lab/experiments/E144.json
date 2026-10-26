@@ -17,6 +17,12 @@
    "cycle": "20261026-082717-c1",
    "by": "builder",
    "note": "why order test misses ExG/120-channel; corrected finder"
+  },
+  {
+   "when": "2026-10-26T10:23:39",
+   "cycle": "20261026-102125-c1",
+   "by": "builder",
+   "note": "step 2: score finders vs copper, row split, plane wire by stack, autopsy patch"
   }
  ],
  "status": "running",

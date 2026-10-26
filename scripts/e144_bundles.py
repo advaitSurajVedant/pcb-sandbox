@@ -94,6 +94,10 @@ def find_bundles(inp_path, min_n=3, through=True, split_rows=True, level="net", 
         groups = [items]
         if split_rows and len(items) >= 2:
             groups = _split(items)
+            # a split that leaves a row with fewer than min_n connections drops them (ExG P20/P21: 3 and 4 signals on a
+            # two-row header, split 2+1 / 2+2); keep the split only if it loses no bundle the whole set would give
+            if len(items) >= min_n and sum(len(g) for g in groups if len(g) >= min_n) < len(items):
+                groups = [items]
         for g in groups:
             if len(g) < min_n:
                 continue
