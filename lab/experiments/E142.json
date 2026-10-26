@@ -29,6 +29,12 @@
    "cycle": "20261026-085925-c1",
    "by": "builder",
    "note": "launch layer-plan runs via gpu-run"
+  },
+  {
+   "when": "2026-10-26T10:32:40",
+   "cycle": "20261026-102822-c1",
+   "by": "builder",
+   "note": "arm_table.py: read table per arm and board with v40 rows; E142 P8000 and karabas-nano read"
   }
  ],
  "status": "running",
