@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-24 12:59 | referee | ok | 5 | 8/733 (100.9k) | 0 | 0 | 4c98dc91 | Nothing to score, and I did not start the placement re-measure. - No version is waiting: … |
 | | logbook | | | | | | faff96bd | run history and failures updated |
 
+near-cap builder 84
