@@ -1,7 +1,7 @@
 """E143 launcher: arms of Freerouting settings (router/fr_keepout/e143_settings.py) on dev-v2 boards at each board's e13
 budget, v40's flags, PCB_STAGES=1. Baseline: Referee's runs/autopsy/fr-keepout@v40-e13-c1/dev-v2-rs2/ (not rerun).
 usage: e143_launch.py <arms comma list> [boards comma list|all|4l|2l] [parallel=2] [budget_s override]
-arms: k25, k15 (E140: E136 plan + narrower take-back, then v40 at the board's budget; N dropped: it took back 65-68% on karabas/PSLab), e145 (learned plan, out runs/builder/e145/use/, boards karabas+ExG only), via300, via1000, dir10, planes, combo (planes + via300 + dir10), off (v40 exactly, for the 60 s dry).
+arms: k25, k15 (E140: E136 plan + narrower take-back, then v40 at the board's budget; N dropped: it took back 65-68% on karabas/PSLab), e145 (learned plan, out runs/builder/e145/use/, boards karabas+ExG only), via300, via1000, dir10, planes, via120, combo (planes + via120), off (v40 exactly, for the 60 s dry).
 Out: runs/e143/<arm>/<board id>/routed.kicad_pcb (+stages/, log.json). Prints JSON [[arm, board, budget, exit]].
 Boards: 4l = ExG, Balthazar, PSLab; 2l = karabas, P8000, Aleste, 120-channel, NunchukRF, pwm-2420; all = both."""
 import json, os, shutil, subprocess, sys
@@ -19,7 +19,8 @@ ARMS = {"off": {}, "via300": {"PCB_E143_VIA": "300"}, "via1000": {"PCB_E143_VIA"
         "dir10": {"PCB_E143_DIR": "10"}, "planes": {"PCB_E143_PLANES": "1"},
         "k25": {"PCB_E136": "1", "PCB_E138_ARM": "A", "PCB_E140_ARM": "K"},    # E140 step 5: plan, take back top crossers to 25%
         "k15": {"PCB_E136": "1", "PCB_E138_ARM": "A", "PCB_E140_ARM": "K15"},  # same, to 15%
-        "combo": {"PCB_E143_PLANES": "1", "PCB_E143_VIA": "300", "PCB_E143_DIR": "10"}}
+        "via120": {"PCB_E143_VIA": "120"},
+        "combo": {"PCB_E143_PLANES": "1", "PCB_E143_VIA": "120"}}
 
 
 def run(job):
@@ -49,7 +50,16 @@ def run(job):
     return arm, bid, int(b), r.returncode
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1] == "--jobs":
+    # --jobs <file.json> <parallel> [budget override]: list of [arm, board]; one pool, longest budget first
+    pairs = json.load(open(sys.argv[2]))
+    par = int(sys.argv[3])
+    ov = float(sys.argv[4]) if len(sys.argv) > 4 else 0
+    jobs = [(a, n, ov) for a, n in pairs]
+    jobs.sort(key=lambda j: -(j[2] or budget.for_board("dev-v2-rs2", "pcbench__" + j[1])["route_s"]))
+    with ThreadPoolExecutor(par) as ex:
+        print(json.dumps(list(ex.map(run, jobs))))
+elif __name__ == "__main__":
     arms = sys.argv[1].split(",")
     sel = sys.argv[2] if len(sys.argv) > 2 else "all"
     boards = {"4l": B4, "2l": B2, "all": B4 + B2}.get(sel) or sel.split(",")

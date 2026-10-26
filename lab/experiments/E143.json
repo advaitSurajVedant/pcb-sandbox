@@ -29,6 +29,12 @@
    "cycle": "20261026-093621-c1",
    "by": "builder",
    "note": "ExG dry readable: planes closed (layer_type rule) gives 0 inner wire, vias 92->54, but opens 29->57 at 110 s; via300 21 vias/77 open; dir10 49 open"
+  },
+  {
+   "when": "2026-10-26T10:17:53",
+   "cycle": "20261026-101241-c1",
+   "by": "builder",
+   "note": "one job file: via120 arm, combo planes+via120, --jobs mode, dry, estimate"
   }
  ],
  "status": "running",
