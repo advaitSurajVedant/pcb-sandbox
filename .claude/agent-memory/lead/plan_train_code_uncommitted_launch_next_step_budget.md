@@ -1,0 +1,18 @@
+---
+name: plan-train-code-uncommitted-launch-next-step-budget
+description: Builder wrote GPU training code but gpu-run refused it (uncommitted) and made its own p2 launch task → lead raises it to p0, chains read + directive arm after it, extends budget once
+metadata:
+  type: feedback
+---
+When a builder step writes new router/ code meant to run as a gpu-run job, the launch can't happen in that step
+(gpu-run refuses uncommitted code; the driver commits after the step). The builder then files its own launch task,
+often at p2 (E125 pcb-gxwo).
+
+**Why:** the launch is the main thing blocking the learn bet; at p2 it sits behind any p1 task, and the builder logs
+two exp-step notes per task, so the budget runs out a step early (E125 hit 4/5 with only data + code done).
+
+**How to apply:** raise the launch task to p0 with Done when = "job heartbeat + id in ONE exp step note"; `bd dep add
+<read> <launch>` for the read task and for any directive arm that needs the model (D003 bundle arm pcb-fayo); extend
+the budget once (`lab.py exp budget E<n> --add N --why ...`) naming the lost launch step. Next PLAN defers the
+blocked tasks to the job's estimated end. In future code-for-a-job specs, put "launch is the next task" in Done when
+so the builder isn't surprised. Related: [[plan-launch-script-uncommitted-extend-and-gate-read]].
