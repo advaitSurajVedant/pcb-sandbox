@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route as people do: lay wires in parallel buses and keep small gaps out, so later repairs cost less and whole sections can be moved together.",
- "plan": "E130 draws each bus ribbon on the copper layer where it clears the other nets' pads (on the 120-channel board all 30 ribbons are now drawn through pads on the top layer and dropped); first step: the bus core alone on that board, then the full run.",
+ "plan": "E131 places each bus pad's in-pad via before the bus ribbons, so each ribbon runs on the bottom layer from its pad's via (E130 drew none: no via existed yet when the ribbons were drawn); first step this cycle: the bus core alone on the 120-channel board.",
  "question": "",
  "experiments": [
   "E059",
@@ -46,7 +46,8 @@
   "E121",
   "E128",
   "E129",
-  "E130"
+  "E130",
+  "E131"
  ],
  "result": "",
  "owner_note": "",
@@ -458,6 +459,18 @@
    "by": "lead",
    "cycle": "20261026-014159-c1",
    "what": "read: E130 draws each bus ribbon on the copper layer where it clears the other nets' pads (on the 120-channel board all 30 ribbons are now drawn through pads on the top layer and dropped); first step: the bus core alone on that board, then the full run."
+  },
+  {
+   "when": "2026-10-26T02:29:00",
+   "by": "lead",
+   "cycle": "20261026-022507-c1",
+   "what": "experiment E131: In-pad vias placed before the bus ribbons, each ribbon drawn on B.Cu from them (120-channel)"
+  },
+  {
+   "when": "2026-10-26T02:29:00",
+   "by": "lead",
+   "cycle": "20261026-022507-c1",
+   "what": "read: E131 places each bus pad's in-pad via before the bus ribbons, so each ribbon runs on the bottom layer from its pad's via (E130 drew none: no via existed yet when the ribbons were drawn); first step this cycle: the bus core alone on the 120-channel board."
   }
  ]
 }

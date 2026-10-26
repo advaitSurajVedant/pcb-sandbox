@@ -25,11 +25,11 @@
    "note": "STEP1 bars MISSED (120-channel, bus core alone, PCB_E130=1 in router/fr_keepout/lanes.py, scripts/e130_run.py). Ribbon retry on other layer alone: 0 drawn (pads are F.Cu only, no via exists at ribbon time: E121 vias are placed after ribbons). With E103 beside-pad vias on for the retry: ribbon conne…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The missing via at ribbon time is the part that fails, not the layer: on 120-channel the B.Cu retry drew 0 ribbons because the bus pads are F.Cu only and E121's in-pad vias are placed after the ribbons. With E103's beside-pad vias instead, 31 of 91 ribbon connections were drawn (0 conflicts) but 120 pad vias were refused (86 clearance, 34 stub blocked), 60 lanes fell back to F.Cu, and the core la…",
  "created": "2026-10-26T01:44:13",
  "by": "lead",
  "cycle": "20261026-014159-c1",
@@ -61,9 +61,16 @@
    "by": "lead",
    "cycle": "20261026-014159-c1",
    "what": "also carries out D008"
+  },
+  {
+   "when": "2026-10-26T02:29:00",
+   "by": "lead",
+   "cycle": "20261026-022507-c1",
+   "what": "stopped: The missing via at ribbon time is the part that fails, not the layer: on 120-channel the B.Cu retry drew 0 ribbons because the bus pads are F.Cu only and E121's in-pad vias are placed after the ribbons. With E103's beside-pad vias instead, 31 of 91 ribbon connections were drawn (0 conflict…"
   }
  ],
  "directives": [
   "D008"
- ]
+ ],
+ "ended": "2026-10-26T02:29:00"
 }

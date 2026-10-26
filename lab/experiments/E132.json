@@ -1,0 +1,63 @@
+{
+ "id": "E132",
+ "title": "Re-lay order for wire-blocked opens: lift the blocked net with its blockers' bundles, re-lay in the best order",
+ "directive": "D003",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The blocked connections lose to the order nets were laid in, not to where the blockers sit. Lifting each blocked net together with its blockers' whole bundles (moved together, as D003 asks) and re-laying them in a better order (blocked first, or bundle by bundle) lays the whole window in more cases than v40's order; if the best order wins by enough, a model trained on the partial score after each order (D009) can pick it.",
+ "change": "Step 1, no learning (stored v40 runs, no GPU): per wire-blocked open, a window = the open net plus every net whose wires block it, with their parallel bundles; rip them; re-lay with the finisher in v40's order, blocked-first, bundle-by-bundle and 12 random orders; record per order the window nets laid, the partial score after (tools/autopsy.py partial) and new KiCad DRC errors. If GO: labels from the same on designers' boards with windows removed (E122's harness), an order model, held-out boards, baseline = the best plain rule.",
+ "check": "Step 1 gate: the best order closes 15+ of the 62 with every window net laid and 0 new DRC errors, and v40's order half of that or less: GO to train. Best under 8: stop, naming per open what still blocks. A plain rule at 0.8 of best or more: no room to learn; the rule becomes a finisher step. If trained: on held-out boards the model's order closes 20% more wire-blocked opens than the best plain rule. The model gets a card.",
+ "budget": 5,
+ "why_budget": "",
+ "why_new": "E127 moved blockers sideways, E115 rerouted one blocker along a corridor, E120 and E122 picked among candidate paths for one restored net: none changed the order in which a blocked net and its blockers' bundles are laid.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T02:29:00",
+ "by": "lead",
+ "cycle": "20261026-022507-c1",
+ "similar": [
+  {
+   "id": "E064",
+   "score": 0.52
+  },
+  {
+   "id": "E115",
+   "score": 0.42
+  },
+  {
+   "id": "E127",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_PSLab, karabas-nano, P8000_WDC_Emulator: 62 open connections blocked by other nets' wires in Router v40 (24+21+17); E127's 20 bundle shifts per open free 5 (best = first-fit); E115's rip-up reach failed",
+ "history": [
+  {
+   "when": "2026-10-26T02:29:00",
+   "by": "lead",
+   "cycle": "20261026-022507-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T02:29:00",
+   "by": "lead",
+   "cycle": "20261026-022507-c1",
+   "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-26T02:29:00",
+   "by": "lead",
+   "cycle": "20261026-022507-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D006",
+  "D009"
+ ]
+}
