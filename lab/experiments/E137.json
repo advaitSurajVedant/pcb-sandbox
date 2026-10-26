@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E134 gave every net the worst net class's width and clearance (0.2 / 0.156 mm, 1.0 mm wide on P8000) and inflated neighbouring pads over a net's own pad, and never checked its rules against v40's legal copper; this one uses each net's own width, per-pair clearance and exact pad access, and gates on the checker accepting v40's own copper before any re-lay.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T05:15:33",
+   "cycle": "20261026-051348-c1",
+   "by": "builder",
+   "note": "per-net width/clearance checker; oracle on v40 copper in 22 windows"
+  },
+  {
+   "when": "2026-10-26T05:29:03",
+   "cycle": "20261026-051348-c1",
+   "by": "builder",
+   "note": "PSLab only: oracle 228/228 v40 window segments accepted at 0.5-cell tol (219/228 at 0); put-back 7/12 windows whole, 0 new DRC except 2 dangling; fails are walled pad stubs and capped long nets; karabas, P8000 not run"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

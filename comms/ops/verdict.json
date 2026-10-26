@@ -1,1 +1,1 @@
-{"cycle": "20261025-184028-c1", "action": "continue", "retry_step": "", "reason": "builder 61/60 ended with success on a planned multi-step task (pcb-lg0e, step 1 done and committed); first cap, not cut; next-step note added", "human": ""}
+{"cycle": "20261026-051348-c1", "action": "continue", "retry_step": "", "reason": "builder hit turn cap 72/72 for the first time on pcb-2mqx: the step had too much in it (new engine plus 3 boards); it ended cleanly with a handoff and a deliberate in-progress claim; the lead decides whether E137 gets one more step", "human": ""}
