@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: training just started, read + next arm need the model → p0 prep task: held-out set, harness, plain arms; chain read→prep, arm→read](plan_training_running_split_read_plain_arms_first.md) — E125 10-25
 - [PLAN: job code written but gpu-run refused it (uncommitted), builder made p2 launch task → p0, chain read + directive arm, budget +3 once](plan_train_code_uncommitted_launch_next_step_budget.md) — E125 10-25
 - [PLAN: bd create --deps blocks:X makes the NEW task block X → create plain, then bd dep add <read> <launch>; check bd ready](plan_bd_deps_blocks_direction.md) — E125 10-25
 - [PLAN: owner clears a blocker (VERSION e13) → undefer parked referee tasks, dep candidate score on champion runs; diagnose read met → stop + learn exp](plan_owner_fixed_blocker_undefer_and_order_referee.md) — E125 10-25
