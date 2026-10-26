@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E089/E104 measured where the bus core lost nets before the pad vias existed (fan-out, stubs); this measures what the ribbons hit after E121 places every pad via first, in the scored run.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T01:39:49",
+   "cycle": "20261026-012839-c1",
+   "by": "builder",
+   "note": "Reproduced 30 ribbons dropped + 61 tails failed (needs input.kicad_pro/dru beside the input: clearance 0.1778, via 0.772/0.391); dump on/off same tracks_written 546. First conflict, all 91 of 91: class (iv) a PAD of another net, dist 0.000 vs rule 0.267 (no padvia, no earlier track, no own-net item…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
