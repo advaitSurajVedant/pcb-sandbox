@@ -13,15 +13,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
-BOARDS = {"PSLab": "pcbench__kitspace_PSLab", "karabas": "pcbench__karabas-nano_karabas-nano-revB"}
+BOARDS = {"PSLab": "pcbench__kitspace_PSLab", "karabas": "pcbench__karabas-nano_karabas-nano-revB",
+          "120ch": "pcbench__kitspace_120-channel-test-board"}
 V40 = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--fr-ripup", "--grid-legal",
        "--dangling-clean", "--power-pour-after", "--retry-left"]   # = router.bundle_core.__main__.V40
 mode = sys.argv[1] if len(sys.argv) > 1 else "dry"
-ARM = sys.argv[2] if len(sys.argv) > 2 else "A"
+ARMS = (sys.argv[2] if len(sys.argv) > 2 else "A").split(",")   # e.g. T,U: one job, both arms
 ONLY = sys.argv[3:]
 BUDGET = "900" if mode != "dry" else "20"   # per board; the plan stage gets at most a quarter of it
 res = {}
-for short, bid in BOARDS.items():
+for ARM, (short, bid) in [(a_, kv) for a_ in ARMS for kv in BOARDS.items()]:
     if ONLY and short not in ONLY:
         continue
     inp = ROOT / "data/boards" / bid / "input.kicad_pcb"
