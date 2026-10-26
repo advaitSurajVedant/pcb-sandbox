@@ -41,6 +41,12 @@
    "cycle": "20261026-113001-c1",
    "by": "builder",
    "note": "launch the one shared job (28 runs)"
+  },
+  {
+   "when": "2026-10-26T13:46:30",
+   "cycle": "20261026-133050-c1",
+   "by": "builder",
+   "note": "read planes/via120/combo vs off: planes ExG 19 vs 16, Balthazar 11 vs 7 opens (>10%); plane wire ExG 580->12; via120 karabas 49 vs 33; not Referee"
   }
  ],
  "status": "running",

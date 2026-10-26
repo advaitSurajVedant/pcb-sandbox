@@ -47,6 +47,12 @@
    "cycle": "20261026-113622-c1",
    "by": "builder",
    "note": "s5 done: learned side-by-side flag (logistic and 32-16 MLP, 13297 train / 2930 held-out grouped nets, 506/123 boards, base rate 0.17). Held-out precision at recall 0.55: logistic 0.570, MLP 0.408 (MLP chosen by train cross-validation, whose own number is 0.39; logistic 0.34), old order test 0.24 at…"
+  },
+  {
+   "when": "2026-10-26T13:46:30",
+   "cycle": "20261026-133050-c1",
+   "by": "builder",
+   "note": "use test: karabas 36 open (v40 19), ExG 24 (v40 22); fails rule; not Referee"
   }
  ],
  "status": "running",
