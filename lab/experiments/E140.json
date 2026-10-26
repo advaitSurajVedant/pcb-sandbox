@@ -23,6 +23,12 @@
    "cycle": "20261026-073505-c1",
    "by": "builder",
    "note": "counted T/U removals on stored E138 plans (PSLab 244/260 of 339 planned conns, karabas 350/351 of 468); flag PCB_E140_ARM wired, PSLab dry-run ok (rc2 same as arm A at 20 s)"
+  },
+  {
+   "when": "2026-10-26T07:48:03",
+   "cycle": "20261026-074603-c1",
+   "by": "builder",
+   "note": "launch T and U on karabas, PSLab, 120-channel as one gpu-run job"
   }
  ],
  "status": "running",
