@@ -11,8 +11,21 @@
  "why_budget": "1 step: switch + script + foreground runs of the bus router alone (no Freerouting); 1 spare only if multiplier 16 is too slow for the foreground and needs a gpu-run launch",
  "why_new": "No step has changed the bus router's search node cap; E087 replayed the designer's wires through our rules, E112 found that 60 of 91 bus connections end at that cap.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-25T17:35:33",
+   "cycle": "20261025-173136-c1",
+   "by": "builder",
+   "note": "add PCB_CORE_EXP_MULT switch and run bus router at x1/x4/x16"
+  },
+  {
+   "when": "2026-10-25T17:47:35",
+   "cycle": "20261025-173136-c1",
+   "by": "builder",
+   "note": "x16 over the 59 nets: (a) laid clean 0, (b) not laid and no_path_room 41 (other 18: walls_off or no trace), (c) laid with DRC errors 0. x4 same as x16: the 60 capped connections all turn into no_path_room, search exhausts at about 181k nodes. Bus router seconds x1 155, x4 214, x16 203 (DRC 0 each;…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

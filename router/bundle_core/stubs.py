@@ -80,6 +80,7 @@ def _pt_ok(ck, ix, p, layer, net, exempt):
     return True
 
 
+LAST_N = [0]  # E113: nodes expanded by the last search
 LAST_CAP = [False]  # E065: did the last failed search stop at its expansion cap (True) or run out of room (False)
 
 
@@ -137,6 +138,7 @@ def stub(ck, ix, layer, net, P, Q, exempt, step=None, max_exp=6000, confine=None
             prev[nk] = k
             heapq.heappush(pq, (cost + math.dist(pos(nk), Q), cost, nk))
     LAST_CAP[0] = bool(pq) and n >= max_exp
+    LAST_N[0] = n
     return None
 
 
@@ -318,6 +320,7 @@ def route2(ck, ix, net, P, Q, via, step=None, max_exp=40000, via_cost=4.0, confi
             prev[ns] = s
             heapq.heappush(pq, (cost + math.dist(pos(k), Q), cost, ns))
     LAST_CAP[0] = bool(pq) and n >= max_exp
+    LAST_N[0] = n
     return None
 
 
