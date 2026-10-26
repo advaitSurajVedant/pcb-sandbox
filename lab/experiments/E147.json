@@ -19,11 +19,11 @@
    "note": "classify legalize rule breaks on ExG re-imported board"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Legalize deletes ExG's wires because Freerouting's own copper, once imported, breaks the 0.2032 mm clearance its DSN already carries: 42 DRC errors, 41 in U1's fine-pitch fan-out on F.Cu (18 nets), 32 of them track against track (8 shorts), 24 short by about 0.084 mm (actual 0.119), only 5 by under 0.05 mm, so a nudge repair can't fix them and adding the rule won't either. Pre-rule names a segmen…",
  "created": "2026-10-26T13:43:20",
  "by": "lead",
  "cycle": "20261026-133050-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261026-133050-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-26T14:49:30",
+   "by": "lead",
+   "cycle": "20261026-144754-c1",
+   "what": "stopped: Legalize deletes ExG's wires because Freerouting's own copper, once imported, breaks the 0.2032 mm clearance its DSN already carries: 42 DRC errors, 41 in U1's fine-pitch fan-out on F.Cu (18 nets), 32 of them track against track (8 shorts), 24 short by about 0.084 mm (actual 0.119), only 5…"
   }
- ]
+ ],
+ "ended": "2026-10-26T14:49:30"
 }
