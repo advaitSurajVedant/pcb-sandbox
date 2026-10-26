@@ -1,0 +1,47 @@
+{
+ "id": "E150",
+ "title": "Why Freerouting's own ExG wires come back too close: width or import mismatch",
+ "directive": "D011",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting routed U1's fan-out with narrower wires or other positions than the ones KiCad imports (net-class width in the DSN vs the width written back, or the session import), so wires legal in Freerouting's model overlap in KiCad by about the shortfall; if so it is an export/import bug and the fix is to make the widths match, not to delete less",
+ "change": "None to the router: for each of the 32 track-to-track errors and 8 shorts on E146's re-imported ExG board, the KiCad width of both tracks, the width Freerouting wrote in its session file for the same wire, the DSN's width rule for that net, and whether the wire came from Freerouting or from an earlier Router v40 stage. Also from existing v40 e13 run logs: wires legalize deletes per board on the other 10 unclean boards",
+ "check": "Pre-rule: if at least half of the 40 track errors have KiCad width minus Freerouting width within 0.01 mm of the shortfall, it's a width bug: next a bugfix experiment on the export/import, all boards; else if at least half involve a wire from an earlier stage left fixed in the DSN, it's a hand-off bug: fix the hand-off; else build the segment-only delete E147 named. Also report legalize deletions per board, to say how many boards the fix reaches",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E081/E082 matched pad clearance, drill and edge; E147 found Freerouting's copper breaks the clearance its DSN carries, mostly track against track. Nobody has compared the wire widths Freerouting routed with the widths KiCad gets back",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T14:49:30",
+ "by": "lead",
+ "cycle": "20261026-144754-c1",
+ "similar": [
+  {
+   "id": "E147",
+   "score": 0.46
+  },
+  {
+   "id": "E081",
+   "score": 0.32
+  },
+  {
+   "id": "E096",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "free on OpenHardwareExG_Shield: legalize deletes 76 wires for 42 DRC errors in Freerouting's pass (32 track-to-track, 8 shorts, 24 at 0.119 mm of 0.2032), leaving 24 open where Freerouting left 1",
+ "history": [
+  {
+   "when": "2026-10-26T14:49:30",
+   "by": "lead",
+   "cycle": "20261026-144754-c1",
+   "what": "created"
+  }
+ ]
+}

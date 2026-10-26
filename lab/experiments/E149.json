@@ -17,6 +17,12 @@
    "cycle": "20261026-142645-c1",
    "by": "builder",
    "note": "overlap clean, threshold 0.4348, per-board probs, arm L, karabas dry"
+  },
+  {
+   "when": "2026-10-26T14:51:09",
+   "cycle": "20261026-144754-c1",
+   "by": "builder",
+   "note": "check one-layer calls vs designer routing on 4 boards"
   }
  ],
  "status": "running",
