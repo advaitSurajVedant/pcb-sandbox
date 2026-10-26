@@ -1,0 +1,47 @@
+{
+ "id": "E111",
+ "title": "Bundle shift keeps clear of vias: a neighbour track the shift would push into another net's via bends around it, or moves less",
+ "directive": "D003",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The shift step moves neighbour tracks without checking other nets' vias. If each shifted track bends around such a via (a short jog that keeps clearance) or, when no jog fits, the shift is cut back to the largest step that clears, most of the 13 thrown-out moves become legal and free their connections.",
+ "change": "router/bundle_finish shift_bundle: new switch BUNDLE_SHIFT_VIAS=1 (default off; E109's switches on): each shifted neighbour segment is checked against other nets' vias (pad radius + net-class clearance on its layer). On a hit: first replace that segment by a jog around the via on the same layer (clearance to other copper kept), else shrink that shift to the largest step that clears, else skip the move. Counted per move: jogged, shrunk, skipped.",
+ "check": "Rerun scripts/e110_run.sh (PSLab, karabas-nano, P8000, 450 s, Router v40's stored runs) with the switch against E110's run (9 freed), scored as E109 was. Pre-ruled: at least 12 of 62 wires-blocked opens freed, 0 new shorts, 0 new DRC errors on kept moves, track-to-via rejects below 13 -> register Router v40 + this finisher for the Referee next step; fewer -> stop, naming which of jog, shrink or skip failed and on how many moves.",
+ "budget": 3,
+ "why_budget": "step 1 switch + rerun + compare (as E109 and E110 did in one step), step 2 register or stop, 1 spare if the rerun runs long",
+ "why_new": "E067 pushed neighbours along with the bundle (moving vias with it); E107 made every via a wall for the newly laid path; E109 checked the smoothed laid path. E110 showed the laid path never hits a via, the shifted neighbours do, and no step has yet checked or bent them.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T17:27:23",
+ "by": "lead",
+ "cycle": "20261025-172419-c1",
+ "similar": [
+  {
+   "id": "E101",
+   "score": 0.43
+  },
+  {
+   "id": "E067",
+   "score": 0.4
+  },
+  {
+   "id": "E073",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "wires on PSLab, P8000: 41 of Router v40's opens are blocked by other nets' wires (24/17); the bundle mover frees 9 of 62; all 13 thrown-out moves (PSLab 11, P8000 2) are neighbour tracks moved by the shift step that cut other nets' existing vias, 10 of them by 0.2-0.68 mm",
+ "history": [
+  {
+   "when": "2026-10-25T17:27:23",
+   "by": "lead",
+   "cycle": "20261025-172419-c1",
+   "what": "created"
+  }
+ ]
+}

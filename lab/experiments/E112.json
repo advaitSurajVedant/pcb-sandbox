@@ -1,0 +1,60 @@
+{
+ "id": "E112",
+ "title": "Our trunks against the designer's on 120-channel: which bus nets the designer's trunks close that our bus router leaves, and why",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The designer's trunks close 120-channel's opens either because they change layer where ours stay on one layer, or because our bus router does not lay those nets at all, or because Router v40 loses what ours lays. Measuring each net says which part to build.",
+ "change": "A measuring script (no router change): for each bus net on 120-channel, the designer's trunk (E106's TR arm copper) against our bus router's own output (E091's bus router run alone on the starter board): laid or not and why not, layers, vias, length, and whether Router v40 leaves the net open in E106's arm 0 and closes it in TR. One row per net in runs/builder/e112/trunks.json and a short table.",
+ "check": "Over the nets open in arm 0 and closed in TR (about 59): (a) 30 or more not laid by our bus router -> next core experiment fixes why it skips them (the reason column picks how); (b) 30 or more laid on one layer where the designer changes layer -> next core experiment lets our trunks change layer (a via pair per bus); (c) 30 or more laid like the designer's but still open after Router v40 -> the hand-off loses them, next diagnose the hand-off; a split -> the largest count picks. Also count bus nets we lay that have no designer trunk.",
+ "budget": 2,
+ "why_budget": "1 step: script + table (foreground, no routing job); 1 spare if our bus router's run on the board needs a fix to run alone",
+ "why_new": "E106 found the trunk is what our buses miss on 120-channel (64 -> 5 open); no step has compared our trunks with the designer's net by net.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-25T17:29:34",
+   "cycle": "20261025-172419-c1",
+   "by": "builder",
+   "note": "build trunk comparison script"
+  },
+  {
+   "when": "2026-10-25T17:30:07",
+   "cycle": "20261025-172419-c1",
+   "by": "builder",
+   "note": "Of 59 nets open in arm 0 and closed in TR: (a) not laid by our bus router 59, (b) 0, (c) 0; ours laid 27 nets, none open in arm 0 (Router v40 closes them anyway); 0 laid without a designer trunk. Core log: of 91 conns, 27 made, 60 no_path_cap, 10 walls_off. Reading (a): fix why the bus router skips…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T17:27:23",
+ "by": "lead",
+ "cycle": "20261025-172419-c1",
+ "similar": [
+  {
+   "id": "E106",
+   "score": 0.49
+  },
+  {
+   "id": "E086",
+   "score": 0.39
+  },
+  {
+   "id": "E097",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_120-channel-test-board: Router v40 alone 64 open (free 18, via 48, wires 3; 114 vias vs the designer's 285); with only the designer's trunks kept, 5 open (E106); our bus router's own trunks do not close them and why is not known",
+ "history": [
+  {
+   "when": "2026-10-25T17:27:23",
+   "by": "lead",
+   "cycle": "20261025-172419-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When existing wires block a new connection, move a whole bundle of parallel wires aside together rather than one wire at a time, so making room costs fewer repairs.",
- "plan": "Our bundle mover frees 9 of the 62 connections that other wires block (PSLab, P8000); 13 of its moves are thrown out because a moved wire cuts into a via. Checking the straightened path did not help (E109): that is not where it cuts. Next (E110, runs now): measure, on each thrown-out move, whether the cut comes from the wire's last stretch into the pad or from the search's coarse grid. Then one fix for the part it names, aiming at 12 or more of 62 freed with no new errors.",
+ "plan": "Our bundle mover frees 9 of the 62 connections that other wires block (PSLab, P8000). The measurement (E110) found why 13 more moves are thrown out: the neighbour wires the bundle pushes aside cut into other nets' vias; the new path itself never does. Next (E111): pushed wires bend around those vias, or move less, aiming at 12 or more of 62 freed with no new errors; then the Referee scores it.",
  "question": "",
  "experiments": [
   "E059",
@@ -32,7 +32,8 @@
   "E101",
   "E107",
   "E109",
-  "E110"
+  "E110",
+  "E111"
  ],
  "result": "",
  "owner_note": "",
@@ -252,6 +253,18 @@
    "by": "lead",
    "cycle": "20261025-165720-c1",
    "what": "read: Our bundle mover frees 9 of the 62 connections that other wires block (PSLab, P8000); 13 of its moves are thrown out because a moved wire cuts into a via. Checking the straightened path did not help (E109): that is not where it cuts. Next (E110, runs now): measure, on each thrown-out move, wh…"
+  },
+  {
+   "when": "2026-10-25T17:27:23",
+   "by": "lead",
+   "cycle": "20261025-172419-c1",
+   "what": "experiment E111: Bundle shift keeps clear of vias: a neighbour track the shift would push into another net's via bends around it, or moves less"
+  },
+  {
+   "when": "2026-10-25T17:27:38",
+   "by": "lead",
+   "cycle": "20261025-172419-c1",
+   "what": "read: Our bundle mover frees 9 of the 62 connections that other wires block (PSLab, P8000). The measurement (E110) found why 13 more moves are thrown out: the neighbour wires the bundle pushes aside cut into other nets' vias; the new path itself never does. Next (E111): pushed wires bend around tho…"
   }
  ]
 }
