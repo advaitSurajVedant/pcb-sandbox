@@ -4,15 +4,16 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "For the network, think first about the data and how it is trained, and borrow from similar programs (such as chip-placement learning), not only the model.",
- "plan": "The data change in E122: episodes made from designers' finished boards with a whole window of nets removed (many episodes per board, 75 boards from 75 authors), so the choices are as crowded as on our own failing boards; it also checks why our finisher found no legal path for 199 of 623 connections the designer had routed. First step after the main bet's next one.",
+ "reading": "Before more GPU training, think about the data and the training method, and look at how similar programs learn to route.",
+ "plan": "E120 and E122 showed what to learn is not the pick among our paths (it mattered in 1 of 161 choices) but finding a path at all: our search found none for 446 of 1191 connections designers had routed, and for 77 of 310 checked the designer's path was legal. E123 measures why the search misses them (node cap, deadline, layers, vias, grid). If it runs out of nodes, the next learning experiment trains a guide map on designers' paths, as Neural A* does, and is judged on authors it never saw against plain search.",
  "question": "",
  "experiments": [
   "E076",
   "E084",
   "E115",
   "E120",
-  "E122"
+  "E122",
+  "E123"
  ],
  "result": "",
  "owner_note": "",
@@ -64,6 +65,18 @@
    "by": "lead",
    "cycle": "20261025-203619-c1",
    "what": "read: The data change in E122: episodes made from designers' finished boards with a whole window of nets removed (many episodes per board, 75 boards from 75 authors), so the choices are as crowded as on our own failing boards; it also checks why our finisher found no legal path for 199 of 623 conne…"
+  },
+  {
+   "when": "2026-10-25T21:12:07",
+   "by": "lead",
+   "cycle": "20261025-210927-c1",
+   "what": "experiment E123: Why our path search misses legal designer paths: rerun each miss with one limit lifted"
+  },
+  {
+   "when": "2026-10-25T21:12:11",
+   "by": "lead",
+   "cycle": "20261025-210927-c1",
+   "what": "read: E120 and E122 showed what to learn is not the pick among our paths (it mattered in 1 of 161 choices) but finding a path at all: our search found none for 446 of 1191 connections designers had routed, and for 77 of 310 checked the designer's path was legal. E123 measures why the search misses…"
   }
  ]
 }
