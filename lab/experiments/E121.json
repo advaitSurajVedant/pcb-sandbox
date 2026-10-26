@@ -23,6 +23,12 @@
    "cycle": "20261025-203619-c1",
    "by": "builder",
    "note": "Part A MET (runs/builder/e121/bus.json): PCB_E121=1 preplaces in-pad vias before any track: 60 of 60 sealed connections placed (41 pads; 0 refused), 39 of 59 skipped nets laid (E119: 24), 39 clean, 0 overlaps, 0 KiCad DRC errors (82 s). Unlaid 20: no trace line (handed off 'walls_off' 16 + 4, not r…"
+  },
+  {
+   "when": "2026-10-25T21:16:46",
+   "cycle": "20261025-210927-c1",
+   "by": "builder",
+   "note": "Part B MET (runs/builder/e121/handoff.json): 120-channel, arm 3 (bus with in-pad vias first, then v40) 31 open (autopsy 33) vs arm 0 (v40 alone, same run) 73; 0 shorts, 0 KiCad DRC errors both. Via cause 3 (arm 0: 54; v40 earlier 48), free 27, wires 3. Vias 175 vs 100. Done-of-conns by stage arm 3:…"
   }
  ],
  "status": "running",

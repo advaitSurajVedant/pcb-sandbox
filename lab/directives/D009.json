@@ -4,15 +4,16 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "The neural network must learn from a score of partial progress: a half-finished board should get partial credit, so the network can tell a better half-finished board from a worse one.",
- "plan": "E120 trained on the existing partial score and found almost nothing to learn: it saturates (a board with 16 of 160 connections open still scores 0.9875) and a pick other than the shortest scored higher only 2% of the time. E122 keeps your idea but sharpens both: it removes every net inside one window of a designer's board so the put-back choices compete, and scores only the connections actually laid legally. First step, next builder step after the main bet's: count how often a non-shortest pick scores higher; 10% or more and the network is trained, less and it stops.",
+ "reading": "The network needs a score for partial progress: a half-finished board must score partly well, not just pass or fail.",
+ "plan": "The partial score was tried as a label (E120) and saturates (16 of 160 open scores 0.9875); E122 counted legally laid connections instead, and no pick was better. E123 measures why our search finds no path for 37% of connections; the learning experiment after it is judged by connections laid legally per board (partial progress), on boards it did not train on.",
  "question": "",
  "experiments": [
   "E076",
   "E084",
   "E115",
   "E120",
-  "E122"
+  "E122",
+  "E123"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -70,6 +71,12 @@
    "by": "lead",
    "cycle": "20261025-203619-c1",
    "what": "read: E120 trained on the existing partial score and found almost nothing to learn: it saturates (a board with 16 of 160 connections open still scores 0.9875) and a pick other than the shortest scored higher only 2% of the time. E122 keeps your idea but sharpens both: it removes every net inside on…"
+  },
+  {
+   "when": "2026-10-25T21:12:11",
+   "by": "lead",
+   "cycle": "20261025-210927-c1",
+   "what": "read: The partial score was tried as a label (E120) and saturates (16 of 160 open scores 0.9875); E122 counted legally laid connections instead, and no pick was better. E123 measures why our search finds no path for 37% of connections; the learning experiment after it is judged by connections laid…"
   }
  ]
 }

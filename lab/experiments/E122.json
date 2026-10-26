@@ -25,11 +25,11 @@
    "note": "GATE FAILS, lead stops E122. (a) window mode, 56 boards: another candidate beat the shortest on 1 of 161 decisions (0.6%, bar 10%); 464 of 745 picks had a choice. (b) no legal candidate: 446 of 1191 window conns (E120 mode 285 of 624); designer path replayed on 373 window / 280 E120 (replay cap 14/…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pick among legal candidates is not the part that fails, the candidate search is: on 56 designers' boards with a whole 20 mm window of nets removed, another candidate laid more than the shortest in 1 of 161 decisions (0.6%, bar 10%), but the search found no legal candidate at all for 446 of 1191 window connections. Replaying the designer's own path for 310 of them: 77 passed every one of our r…",
  "created": "2026-10-25T20:39:05",
  "by": "lead",
  "cycle": "20261025-203619-c1",
@@ -67,10 +67,17 @@
    "by": "lead",
    "cycle": "20261025-203619-c1",
    "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-25T21:12:07",
+   "by": "lead",
+   "cycle": "20261025-210927-c1",
+   "what": "stopped: The pick among legal candidates is not the part that fails, the candidate search is: on 56 designers' boards with a whole 20 mm window of nets removed, another candidate laid more than the shortest in 1 of 161 decisions (0.6%, bar 10%), but the search found no legal candidate at all for 44…"
   }
  ],
  "directives": [
   "D006",
   "D003"
- ]
+ ],
+ "ended": "2026-10-25T21:12:07"
 }

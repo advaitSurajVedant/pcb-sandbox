@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When moving routes to make room for a new one, move whole bundles of parallel wires together rather than one wire at a time.",
- "plan": "E120 counted the bundles (175 of 483 removed nets ran in 62 parallel bundles on 41 boards) but did not compare. E122's first step does: each removed bundle is put back together (each next wire is pulled to run beside the one just laid) against one wire at a time, counting how many are laid legally. If together lays clearly more, a bundle-move test follows.",
+ "reading": "When moving routes to make space for a new one, move whole bundles together instead of one wire at a time.",
+ "plan": "E122 put bundles back together (213 laid) against one by one (217): no gain from laying them together. That was laying, not moving. E123 now tests the move itself: where our own laid wires refuse a designer's legal path (53 connections), does shifting the whole blocking bundle by one pitch free more connections than shifting only the one blocking wire? 1.5x or more -> a bundle-move experiment.",
  "question": "",
  "experiments": [
   "E059",
@@ -37,7 +37,8 @@
   "E117",
   "E115",
   "E120",
-  "E122"
+  "E122",
+  "E123"
  ],
  "result": "",
  "owner_note": "",
@@ -299,6 +300,12 @@
    "by": "lead",
    "cycle": "20261025-203619-c1",
    "what": "read: E120 counted the bundles (175 of 483 removed nets ran in 62 parallel bundles on 41 boards) but did not compare. E122's first step does: each removed bundle is put back together (each next wire is pulled to run beside the one just laid) against one wire at a time, counting how many are laid le…"
+  },
+  {
+   "when": "2026-10-25T21:12:11",
+   "by": "lead",
+   "cycle": "20261025-210927-c1",
+   "what": "read: E122 put bundles back together (213 laid) against one by one (217): no gain from laying them together. That was laying, not moving. E123 now tests the move itself: where our own laid wires refuse a designer's legal path (53 connections), does shifting the whole blocking bundle by one pitch fr…"
   }
  ]
 }

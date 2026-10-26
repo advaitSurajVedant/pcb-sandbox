@@ -1,0 +1,63 @@
+{
+ "id": "E123",
+ "title": "Why our path search misses legal designer paths: rerun each miss with one limit lifted",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "One limit of the candidate search, not the rules, loses most of the connections whose designer path is legal: its node cap, its per-board deadline, its layer or via limits, or its grid pitch. Knowing which decides the next learning bet: a learned guide trained on designers' paths (as Neural A* learns a guidance map from expert paths) only helps if the search runs out of nodes before it reaches a path that exists.",
+ "change": "No router default changes. scripts/e123_miss.py reuses E122's window episodes (router/learn/restore/env.py, window=20.0) and, for each connection E122 recorded as 'pass' or 'grid snap', reruns the candidate search at the same board state with one limit lifted at a time: node cap x4 and x16, no per-board deadline, the designer's layer sequence allowed, via count unlimited, half grid pitch (grid snap ones). It records which switch first finds a legal path, nodes expanded, and the designer path's length. Measure-only for D003: for the connections refused by our own laid copper, whether the blocking wires belong to one bundle and whether shifting that whole bundle by one track pitch (legal check) lets the designer path pass, against shifting only the one blocking wire.",
+ "check": "Pre-ruled. If one switch finds a legal path for 50% or more of the 'pass' misses, that switch is the cause: node cap -> next is a learning experiment, a guide map trained on the designers' paths of the training authors' boards, judged on held-out authors by connections laid at the plain node cap against plain search at x16; deadline -> a time experiment; layer or via limit -> a rule fix experiment. If no switch reaches 50%, the lesson gives each switch's share. D003 item: bundle shift frees 1.5x or more as many connections as the one-wire shift -> a bundle-move experiment follows; under that, D003's result says so with the numbers.",
+ "budget": 2,
+ "why_budget": "s1 the rerun and the bundle-shift count (foreground on stored episodes); s2 spare for a rerun",
+ "why_new": "E112/E113 switched the node cap on the bus core's lone nets on 120-channel; E122 found the misses but not why. This reruns the finisher's own candidate search on designers' window episodes where the designer's path is known to be legal, one limit at a time.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-25T21:12:07",
+ "by": "lead",
+ "cycle": "20261025-210927-c1",
+ "similar": [
+  {
+   "id": "E113",
+   "score": 0.42
+  },
+  {
+   "id": "E063",
+   "score": 0.29
+  },
+  {
+   "id": "E087",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "free on 59 designers' boards (E122 window mode): the finisher's candidate search found no legal path for 446 of 1191 window connections; for 77 of 310 replayed the designer's own path passes all our rules at that moment, 48 fail only on grid snap, 53 are refused by our own laid copper (E120 mode: 55, 45, 58 of 242). Router v40's free cause on dev-v2: 649 opens (Aleste 608, 120-channel 18, OpenHardwareExG 6)",
+ "history": [
+  {
+   "when": "2026-10-25T21:12:07",
+   "by": "lead",
+   "cycle": "20261025-210927-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-25T21:12:11",
+   "by": "lead",
+   "cycle": "20261025-210927-c1",
+   "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-25T21:12:11",
+   "by": "lead",
+   "cycle": "20261025-210927-c1",
+   "what": "also carries out D003"
+  }
+ ],
+ "directives": [
+  "D009",
+  "D003"
+ ]
+}
