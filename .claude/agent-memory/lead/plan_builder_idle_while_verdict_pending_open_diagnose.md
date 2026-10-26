@@ -16,3 +16,6 @@ spending the next builder step on diagnosis.
 **How to apply:** pre-rule the reading in --check (class with ≥ half names the follow-up part). In a runs/lead
 script, `lab.py exp new` output also lists similar past exps (E090 etc.): parse the "created"/new-id line, then
 verify with `exp list` before trusting the id in a bd title. Related: [[plan-lead-script-never-rerun-side-effects]].
+Also (E146, 10-26): `exp similar` with plain idea words missed past diagnoses of the same cause; `exp new`'s "related"
+list then showed E128 (120ch, 0.62) and E093 (Aleste) already blamed Freerouting → word the similar query like the
+target ("free-path opens <board> stage") and narrow the task to the boards no past diagnose covered (ExG).

@@ -1,0 +1,47 @@
+{
+ "id": "E146",
+ "title": "Where the free connections are lost: Freerouting never lays them, or a later stage strips them",
+ "directive": "D011",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most free-path opens on these 3 boards were laid by Freerouting and later removed by a cleanup stage (illegal copper stripped), not left unrouted for lack of time; if so the fix is that stage, not more clock",
+ "change": "None to the router: read Router v40's scored runs on the 3 boards (stage stats in each candidate log, Freerouting's own unrouted count per pass, stage snapshots where kept) and, if snapshots are missing, re-run ExG alone with PCB_STAGES=1 in the foreground",
+ "check": "Per free open: (a) never laid by Freerouting, still falling at stop, (b) never laid, Freerouting plateaued, (c) laid then removed by a named stage, (d) other. A class with at least half of the 54 names the fix: (a) time, (b) Freerouting's search on that net, (c) that stage",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E099 and E108 change the time each stage gets; this measures where the free opens are lost, per connection, on the boards E108 doesn't target (ExG, 120-channel) and on Aleste",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T11:38:25",
+ "by": "lead",
+ "cycle": "20261026-113622-c1",
+ "similar": [
+  {
+   "id": "E128",
+   "score": 0.62
+  },
+  {
+   "id": "E093",
+   "score": 0.46
+  },
+  {
+   "id": "E079",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "free on OpenHardwareExG_Shield, Aleste, 120-channel: 54 of Router v40's 63 free-path opens (ExG 12 of 22, Aleste 29 of 90, 120-channel 13 of 61); ExG's are short (1.9 to 7 mm, no blockers) on a 761 s run",
+ "history": [
+  {
+   "when": "2026-10-26T11:38:25",
+   "by": "lead",
+   "cycle": "20261026-113622-c1",
+   "what": "created"
+  }
+ ]
+}
