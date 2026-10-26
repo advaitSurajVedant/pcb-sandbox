@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: cap full, all exps waiting, builder idle → 1-step read-only diagnose on the cause the main bet's test left (E128); exp new output lists similar ids, verify](plan_builder_idle_while_verdict_pending_open_diagnose.md) — 10-26
 - [PLAN: job "running" but all child runs died at 0 s (uv's python3, no pcbnew) → launch Done when: pcbnew import, 2nd status ≥60 s, child logs](plan_launch_running_but_parts_died_alive_check.md) — E127 10-26
 - [PLAN: "write launcher + gpu-run" in one step always fails (gpu-run needs committed code) → 2 tasks: code+dry, then p0 launch (pcb-shox)](plan_train_code_uncommitted_launch_next_step_budget.md) — E127 10-26
 - [PLAN: builder ran s1 arms in-step bg (.sh &), died at step end, no JSON → p0 launch task (gpu-run in Done when), reopen read + dep on launch](plan_builder_bg_arms_died_launch_task_ahead_of_read.md) — E127 10-26
