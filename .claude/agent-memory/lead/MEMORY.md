@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: diagnose has no 50% reason + cap full (E123 via 51/box 35 of 125) → extend once for the plain-baseline arm, name the slot the learn exp takes](plan_diagnose_no_majority_cap_full_extend_for_plain_baseline.md) — 10-25
 - [PLAN: directive measure reads 0 vs 0 where it can't apply (D003 in E123 windows) → reopen unrun exp (E117→E124) + control arm](plan_directive_measured_where_n_a_reopen_unrun_exp.md) — 10-25
 - [PLAN: main-bet bars met on a designer-board input (E121 via spots = oracle) → +2, STEP 0 gate w/o it, Referee launches after commit](plan_bars_met_on_oracle_input_rerun_without_referee_launch.md) — 10-25
 - [PLAN: learn pick gate fails again (E122 0.6%) but designer paths legal for 77/310 misses → diagnose search limit first (E123), D003 measure-only](plan_learn_gate_fails_candidates_missing_diagnose_search_limit.md) — 10-25

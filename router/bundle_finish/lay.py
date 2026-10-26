@@ -61,7 +61,9 @@ def _dump(board, net, nc, w, pts, made):
     """E110: every track (laid or moved by the shift) closer to another net's via than pad radius + half width +
     clearance (diagnostic only). where: pad-end = the track touches a pad of its net at an end, else mid."""
     dsm = board.GetDesignSettings().m_MinClearance
+    from .shift import MOVED
     new = {id(t) for t in made}
+    kind = lambda o: "laid" if id(o) in new else ("shifted" if o.m_Uuid.AsString() in MOVED else "static")
     vias = [(t, t.GetPosition().x / MM, t.GetPosition().y / MM, t.GetWidth(pcbnew.F_Cu) / MM / 2)
             for t in board.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
     out = []
@@ -82,7 +84,7 @@ def _dump(board, net, nc, w, pts, made):
                 continue
             gap = _seg_dist((vx, vy), a, b) - r - hw
             if gap < clr - 1e-4:
-                out.append(dict(track_net=tn, laid_by_move=id(t) in new, this_net=net, layer=int(t.GetLayer()),
+                out.append(dict(track_net=tn, laid_by_move=id(t) in new, track_obj=kind(t), via_obj=kind(v), this_net=net, layer=int(t.GetLayer()),
                                 seg=[list(a), list(b)], seglen=math.dist(a, b), pad_end=ends,
                                 where="pad-end" if any(ends) else "mid", via_net=v.GetNetname(), via_xy=[vx, vy],
                                 via_r=r, req=clr, gap=gap, short=clr - gap, via_laid_by_move=id(v) in new))
