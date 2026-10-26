@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "The network needs a score for partial progress, so a half-finished board scores partly well.",
- "plan": "E134 labels each re-lay order by the partial score after it (the share of connections legally laid), so a half-done window scores partly; the same label as E132, now with a re-lay tool that can put the window back.",
+ "plan": "Each re-lay order will be scored by the partial score after it (the share of connections legally laid), so a half-repaired patch scores partly well. That needs a re-lay tool that works: our tool put back 0 of 22 lifted patches because it used the board's widest track and largest spacing for every connection. New experiment E137 fixes that first, then labels every order by the partial score; the network learns from those labels only if some order beats the plain ones.",
  "question": "",
  "experiments": [
   "E076",
@@ -19,7 +19,8 @@
   "E127",
   "E108",
   "E132",
-  "E134"
+  "E134",
+  "E137"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -131,6 +132,12 @@
    "by": "lead",
    "cycle": "20261026-031951-c1",
    "what": "read: E134 labels each re-lay order by the partial score after it (the share of connections legally laid), so a half-done window scores partly; the same label as E132, now with a re-lay tool that can put the window back."
+  },
+  {
+   "when": "2026-10-26T04:03:08",
+   "by": "lead",
+   "cycle": "20261026-040114-c1",
+   "what": "read: Each re-lay order will be scored by the partial score after it (the share of connections legally laid), so a half-repaired patch scores partly well. That needs a re-lay tool that works: our tool put back 0 of 22 lifted patches because it used the board's widest track and largest spacing for e…"
   }
  ]
 }

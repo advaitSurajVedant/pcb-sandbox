@@ -1,0 +1,63 @@
+{
+ "id": "E137",
+ "title": "Re-lay engine with each net's own width and clearance, checked on v40's own copper, then bundle re-lay orders",
+ "directive": "D003",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The re-lay engine fails because it gives every net the worst net class's width and clearance and inflates neighbouring pads over a net's own pad, so it walls the first wire where v40's legal copper fits. With each net's own width, the pair's clearance (the larger of the two classes, as KiCad checks it) and exact-geometry access to a net's own pads, it puts back most lifted windows; only then can re-lay orders (bundles together or one net at a time) be compared and learned.",
+ "change": "Step 1 (stored v40 runs, foreground, no GPU; extends scripts/e134_relay.py and router/bundle_finish): per-net width and per-pair clearance from the board's net classes and pad-local clearances; a net's own pads reachable by an exact geometry check, not cell inflation. Oracle first: the engine's legality check on v40's own copper in each of the 22 windows (share of v40 segments and vias it accepts). Then the put-back sanity (lift, re-lay in v40's order). Step 2 (only if step 1 GO): for the 62 opens, orders v40, blocked-first, bundle-by-bundle (D003), 12 random; per order window nets laid, partial score after (tools/autopsy.py partial), new DRC. Steps 3-4 (only if the order gate is GO): a ranker of re-lay orders labelled by the partial score (D006, D009), trained on windows from our runs, j…",
+ "check": "Step 1: the checker accepts 95%+ of v40's own window copper (under: name the rule still rejecting it, stop); the engine puts back 80%+ of the 22 windows whole in v40's order with 0 new DRC = GO; under 50% = stop, our own re-lay engines end for this cause. Step 2 gate: the best order closes 15+ of the 62 with 0 new DRC and v40's order is 0.8 of best or less = GO to train; best under 8, or a plain order at 0.8+ of best = stop (a plain winning order becomes a finisher step). Trained: on held-out boards the model's order closes 20% more wire-blocked opens than the best plain order.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E134 gave every net the worst net class's width and clearance (0.2 / 0.156 mm, 1.0 mm wide on P8000) and inflated neighbouring pads over a net's own pad, and never checked its rules against v40's legal copper; this one uses each net's own width, per-pair clearance and exact pad access, and gates on the checker accepting v40's own copper before any re-lay.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T04:03:08",
+ "by": "lead",
+ "cycle": "20261026-040114-c1",
+ "similar": [
+  {
+   "id": "E134",
+   "score": 0.76
+  },
+  {
+   "id": "E132",
+   "score": 0.65
+  },
+  {
+   "id": "E064",
+   "score": 0.42
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000_WDC_Emulator, karabas-nano, kitspace_PSLab: 62 open connections blocked by other nets' wires in Router v40 (17+21+24); E134's re-lay engine put back 0 of 22 lifted windows whole (worst net class applied to all nets: clearance 0.2 / 0.156 mm, width 1.0 mm on P8000)",
+ "history": [
+  {
+   "when": "2026-10-26T04:03:08",
+   "by": "lead",
+   "cycle": "20261026-040114-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T04:03:08",
+   "by": "lead",
+   "cycle": "20261026-040114-c1",
+   "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-26T04:03:08",
+   "by": "lead",
+   "cycle": "20261026-040114-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D006",
+  "D009"
+ ]
+}

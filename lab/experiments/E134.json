@@ -25,11 +25,11 @@
    "note": "s1 sanity: engine already used board clearance; put back whole: karabas 0/6, P8000 0/8, PSLab 0/8 (3/8 only at clearance 0.1). Under 50%, stop. Walls: class clearance at fine-pitch stubs (karabas, PSLab); worst-class 1.0mm width caps search (P8000). runs/builder/e134/s1.json"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The re-lay engine's rules are the part that fails, not the order: lifting each wire-blocked open's window and re-laying it in v40's own order put back 0 of 6 windows whole on karabas-nano, 0 of 8 on P8000 and 0 of 8 on PSLab. The engine applies the worst net class to every net (clearance 0.2 mm on karabas-nano, 0.156 on PSLab, track width 1.0 mm on P8000, where the first wire hits the 400k search…",
  "created": "2026-10-26T03:21:55",
  "by": "lead",
  "cycle": "20261026-031951-c1",
@@ -67,10 +67,17 @@
    "by": "lead",
    "cycle": "20261026-031951-c1",
    "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-26T04:03:08",
+   "by": "lead",
+   "cycle": "20261026-040114-c1",
+   "what": "stopped: The re-lay engine's rules are the part that fails, not the order: lifting each wire-blocked open's window and re-laying it in v40's own order put back 0 of 6 windows whole on karabas-nano, 0 of 8 on P8000 and 0 of 8 on PSLab. The engine applies the worst net class to every net (clearance 0…"
   }
  ],
  "directives": [
   "D006",
   "D009"
- ]
+ ],
+ "ended": "2026-10-26T04:03:08"
 }
