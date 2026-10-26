@@ -25,11 +25,11 @@
    "note": "RESULT: arm A (E131+E135) core laid 47/249 (E133 69, E131 83); ribbons drawn 67 conns of 91 (66 shifted), dropped_clear 2 (both F.Cu other-net pad), stub fails head/tail inflated by trial loop, left walls_off 33 / core_time_limit 14 / no_path_room 2. Arm B (+E133) laid 38/249, drawn 62, dropped_cle…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The core around the ribbons is the part that fails, not the ribbon's corridor: with each ribbon shifted beside the pad row (66 of 91 ribbon connections shifted), drops for clearance fell from 58 to 2 and ribbon connections drawn reached 67 of 91, but the bus core laid only 47 of 249 connections (38 with the designer's escapes; E133 69, E131 83). Left after the core: walls_off 33, core time limit…",
  "created": "2026-10-26T03:31:53",
  "by": "lead",
  "cycle": "20261026-032925-c1",
@@ -61,9 +61,16 @@
    "by": "lead",
    "cycle": "20261026-032925-c1",
    "what": "also carries out D008"
+  },
+  {
+   "when": "2026-10-26T03:48:20",
+   "by": "lead",
+   "cycle": "20261026-034459-c1",
+   "what": "stopped: The core around the ribbons is the part that fails, not the ribbon's corridor: with each ribbon shifted beside the pad row (66 of 91 ribbon connections shifted), drops for clearance fell from 58 to 2 and ribbon connections drawn reached 67 of 91, but the bus core laid only 47 of 249 connec…"
   }
  ],
  "directives": [
   "D008"
- ]
+ ],
+ "ended": "2026-10-26T03:48:20"
 }

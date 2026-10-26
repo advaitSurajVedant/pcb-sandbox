@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route the way people do: wires in parallel buses with no small gaps between them, so repairs cost less and whole sections, or a group of wires around an obstacle, move as one chunk instead of five wires at once.",
- "plan": "On the 120-channel board our bus router draws each bus along the row of pads, right through other nets' pads and the vias inside the bus pads, so even with the designer's own pad exits it laid only 69 of 249 connections. The new experiment E135 draws each bus beside the pad row, clear of those pads and vias. Its first step, this cycle: the bus router alone on that board. 150 or more laid: the whole router runs on it next. Under 110: the bus work on that board stops and the main bet moves to the connections that need a via on two other boards (PSLab, karabas-nano).",
+ "plan": "The bus work on the 120-channel board stopped: drawing each bus beside the pad row cleared other nets' pads and vias (58 clearance drops down to 2), but then only 47 of 249 connections laid. Your bus idea now rides in the new main bet (E136) on PSLab and karabas-nano: the connections that must change layer go as buses, side by side, their vias in one row. First step next cycle. Moving bundles together during repairs is tested this cycle (E134).",
  "question": "",
  "experiments": [
   "E059",
@@ -49,7 +49,8 @@
   "E130",
   "E131",
   "E133",
-  "E135"
+  "E135",
+  "E136"
  ],
  "result": "",
  "owner_note": "",
@@ -497,6 +498,12 @@
    "by": "lead",
    "cycle": "20261026-032925-c1",
    "what": "read: On the 120-channel board our bus router draws each bus along the row of pads, right through other nets' pads and the vias inside the bus pads, so even with the designer's own pad exits it laid only 69 of 249 connections. The new experiment E135 draws each bus beside the pad row, clear of thos…"
+  },
+  {
+   "when": "2026-10-26T03:48:21",
+   "by": "lead",
+   "cycle": "20261026-034459-c1",
+   "what": "read: The bus work on the 120-channel board stopped: drawing each bus beside the pad row cleared other nets' pads and vias (58 clearance drops down to 2), but then only 47 of 249 connections laid. Your bus idea now rides in the new main bet (E136) on PSLab and karabas-nano: the connections that mus…"
   }
  ]
 }

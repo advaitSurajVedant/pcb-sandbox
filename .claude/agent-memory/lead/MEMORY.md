@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: fix clears the named conflict but laid count falls (E135 drops 58→2, core 47<69) → symptom; pre-ruled stop, directive's other idea = main bet (E136)](plan_fix_clears_named_conflict_but_count_falls_switch_bet.md) — 10-26
 - [PLAN: oracle escapes still fail (E133 core 69<110) → check drop counter = stage fails (input used), conflicts → corridor fix E135 + fallback bet](plan_oracle_escape_failed_check_drop_counter_then_corridor.md) — 10-26
 - [PLAN: re-lay order test failed 1st wire 31-33x (E132 finisher 0.2/0.08) = measured the engine → stop, follow-up step 1 = put-back sanity arm (E134)](plan_relay_test_needs_put_back_sanity_first.md) — 10-26
 - [PLAN: 3+ fixes lose at the same part (stubs: E091/E104/E130/E131) → 1-step diagnose with the designer's version of that part (E133), learn task p0 first](plan_same_part_fails_across_fixes_oracle_input_diagnose.md) — 10-26
