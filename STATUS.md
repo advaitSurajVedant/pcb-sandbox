@@ -1,11 +1,11 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your via and bundle advice: the 5-board run that tries both Router v40 and the via-free plan on each board and keeps the better one is still running (alive at 14:53 your time); it ends about 15:52, and the rules for reading it were written before it started. No answer needed.
-- Your training advice: the check of the learned model against the designers' own routing is done. It is right 90-98% of the time on three of the four boards, but on the 120-channel board it is wrong on almost every net: it calls them all "keep on one layer" although the designer used 285 vias. The input is not broken: every pad on that board sits on the top side, and the model only sees pads, not how crowded the board is. So on that board the run takes back no wires (the same as the plain via-free plan), and the model's report card will name this as its failure. The routing run starts when the run above ends. No answer needed.
-- Your time advice: the builder now measures whether wire widths change between what Freerouting routed on ExG and what KiCad gets back (Freerouting's wires come back 0.12 mm apart where it was told 0.2 mm). If they change, it is a bug we fix for every board; if not, we delete only the bad pieces instead of whole wires. The Referee is on its 3 runs of Router v40 under the new time plan, then scores the version that gives Aleste more of Freerouting's time. No answer needed.
-- The change you accepted to allow two builder jobs at once is not in the job launcher yet; it does not block anything today. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $82 of $140 at 14:53.
+- Your via and bundle advice: the 5-board run that tries both Router v40 and the via-free plan on each board and keeps the better one runs longer than planned: 3 boards are done, Aleste and the 120-channel board are still running (until about 16:40 your time). On the 3 done boards it kept the via-free plan on PSLab and Router v40 on the other two, as hoped; but the two halves running side by side slow each other (Router v40 alone left 136 open on PSLab where it usually leaves 63). The rules for reading it were written before it started. No answer needed.
+- Your training advice: the learned model's routing run starts as soon as that run ends (only one builder job can run at a time). No answer needed.
+- Your time advice: the check is done and it is not a width bug: Freerouting gets the right widths and the right 0.2 mm spacing, runs single-threaded, and still lays wires 0.12 mm apart. Our clean-up then deletes whole wires on 8 of the 56 boards (140 on P8000, 123 on Aleste, 76 on ExG, fewer on 5 others). The fix is to delete only the bad pieces of each wire; it starts in the next free experiment slot (all 3 are busy: the run above, the learned model, and the version waiting for the Referee). No answer needed.
+- The change you accepted to allow two builder jobs at once is not in the job launcher yet; today it makes the learned model's run wait about an hour. No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $83 of $140 at 15:55.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -35,8 +35,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261026-145307-c1)
-- Main bet E148 (D002/3/8), 3/5: job e148-20261026-142517 alive 21:53Z (est end 22:52Z); read pcb-xzdn deferred to 22:55Z, pre-ruled.
-- Learn bet E149 (D006/9/12), 2/4: aks9 done (acc PSLab .91, karabas .90, ExG .98, 120-ch .04 = model limit, not input). pcb-0ams launch (deferred 22:55Z, p0) -> pcb-hkc6 read + full card (notes list fields).
-- E150 diagnose (D011, pcb-g87i p1): builder next; width/import mismatch vs earlier-stage wire vs segment-only delete, pre-ruled.
+## Next (PLAN c20261026-155505-c1)
+- Main bet E148 (D002/3/8), 3/5: job e148-20261026-142517 still running at 22:55Z (karabas pick v40 22, PSLab pick plan 23, ExG pick v40 11; Aleste + 120-ch left). pcb-xzdn read deferred 23:40Z, pre-ruled as written.
+- Learn bet E149 (D006/9/12), 2/4: pcb-0ams launch (p0) deferred 23:40Z (one builder job at a time) -> pcb-hkc6 read + card.
+- E150 stopped (not width, not hand-off, THREADS=1; legalize deletes on 8/56). Next free slot (E148 stop or E108 verdict): fix exp "legalize deletes only the bad segments" on P8000, Aleste, ExG (+5).
 - Referee: pcb-d7l7 (e13, v40 runs), then pcb-eq5p (v52).

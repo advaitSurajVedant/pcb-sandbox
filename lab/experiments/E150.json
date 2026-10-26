@@ -19,11 +19,11 @@
    "note": "compare KiCad vs Freerouting widths on ExG"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Not a width or hand-off bug: on ExG's first pass the widths are equal in the DSN, the SES and KiCad (254/508/500 um), the DSN asks 0.2032 mm for every class, no fixed wires go in, and Freerouting runs single-threaded (THREADS=1); still its copper comes back 0.119 mm apart. The part that fails is Freerouting's own spacing; legalize then deletes whole wires on 8 of 56 dev-v2 boards (P8000 140, Ales…",
  "created": "2026-10-26T14:49:30",
  "by": "lead",
  "cycle": "20261026-144754-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261026-144754-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-26T15:58:46",
+   "by": "lead",
+   "cycle": "20261026-155505-c1",
+   "what": "stopped: Not a width or hand-off bug: on ExG's first pass the widths are equal in the DSN, the SES and KiCad (254/508/500 um), the DSN asks 0.2032 mm for every class, no fixed wires go in, and Freerouting runs single-threaded (THREADS=1); still its copper comes back 0.119 mm apart. The part that fa…"
   }
- ]
+ ],
+ "ended": "2026-10-26T15:58:46"
 }
