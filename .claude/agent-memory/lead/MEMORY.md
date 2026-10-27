@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: pick dry shows clean boards inside targets' fact range (E159 74Logic 14.9 between PSLab 11.7/120ch 15.7) → stop picking; champion first, alt in leftover time (E160)](plan_pick_fact_no_split_run_plain_first.md) — 10-26
 - [PLAN: pick exp fails its gate → print which arm each board ran first (E155 PSLab 162.8 run vs ≤16 table → ran v40); builder harness v40 PSLab 137 vs Referee 67](plan_pick_runtime_fact_differs_from_table.md) — E159 10-26
 - [PLAN: many-runs data step pre-ruled STOP on serial per-run time (E157 67-400+ s, spread unmeasured) → 32 cores: side by side + cap (E158)](plan_serial_runs_too_slow_run_side_by_side.md) — 10-26
 - [PLAN: designer-taught model fails 2x as our take-back pick (E149, E153 3/3 worse) → learn from own cheap planner runs, spread check first (E157)](plan_designer_model_fails_our_use_self_generated_labels.md) — 10-26

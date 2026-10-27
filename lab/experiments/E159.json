@@ -25,11 +25,11 @@
    "note": "STOP: no area/conn+floor rule; PSLab 11.7, 120ch 15.7, 74Logic 14.9 (clean v40). runs/builder/e159/s1.json"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed is the pick's board fact: no fact the router can read before routing separates the target boards from clean ones. With the correct pad count (pcbnew, 336 connections) PSLab reads 11.7 square mm per connection and 120-channel 15.7, but 74Logic (14.9, 446 connections, 2 layers) and Horticulture (8.2, 380, 2 layers) sit between or below them and are clean under Router v40 e13; l…",
  "created": "2026-10-26T23:17:57",
  "by": "lead",
  "cycle": "20261026-231517-c1",
@@ -79,6 +79,12 @@
    "by": "lead",
    "cycle": "20261026-231517-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-26T23:25:21",
+   "by": "lead",
+   "cycle": "20261026-232339-c1",
+   "what": "stopped: The part that failed is the pick's board fact: no fact the router can read before routing separates the target boards from clean ones. With the correct pad count (pcbnew, 336 connections) PSLab reads 11.7 square mm per connection and 120-channel 15.7, but 74Logic (14.9, 446 connections, 2…"
   }
  ],
  "directives": [
@@ -86,5 +92,6 @@
   "D003",
   "D005",
   "D012"
- ]
+ ],
+ "ended": "2026-10-26T23:25:21"
 }
