@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: gate passes by nets, fails by pre-set connections (E163 1 of 3) → hold pre-set unit, stop; side numbers (plan nets blame 9/13) name next label (E164 harm)](plan_preset_unit_holds_side_finding_names_next_label.md) — 10-27
 - [PLAN: why-new "10x data" from memory was false (E162 vs E145's 710 boards) → exp similar + read top lessons first; new learn = change label or use (E163)](plan_check_similar_before_why_new_data_scale_claim.md) — 10-27
 - [PLAN: stage fix blocked on gpu-run's 1 builder slot (E156 behind E161 ~3.5 h) → foreground replay of the stage on stored snapshots, launch deferred](plan_job_slot_held_replay_stage_on_snapshots.md) — 10-27
 - [PLAN: launcher's 2x old budget ≠ new rule on floor boards (E161 1200 vs e14 630-690) + default par 2 = 7 h → par 8, time bar vs e14 records](plan_doubled_budget_vs_new_rule_floor_boards.md) — 10-27

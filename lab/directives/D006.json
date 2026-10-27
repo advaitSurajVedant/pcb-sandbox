@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Think harder about the training data and method before training: enough boards (a couple hundred at least), the right format and the right label, and learn from how similar programs train.",
- "plan": "The designer-taught model already learned from 710 boards and scores well, but every use of it in our router lost, and the plan order did not matter (E158). E163 first checks whether the designer's label matches what our planner can lay, from runs already on disk; if not, it makes our own labels from our planner on 150+ boards, scored by partial progress, and tests on boards it did not see.",
+ "reading": "Before training, think hard about the data and the method; look at how similar programs learn; train on enough boards to matter.",
+ "plan": "E164 makes its own labels from our planner on 150+ designer boards (E141 had 18), checks the label spread and the plain baseline on a 24-board pilot first, and trains only on GO; trees and a small graph net against the crossing count on held-out boards.",
  "question": "",
  "experiments": [
   "E076",
@@ -29,7 +29,8 @@
   "E157",
   "E158",
   "E162",
-  "E163"
+  "E163",
+  "E164"
  ],
  "result": "",
  "owner_note": "",
@@ -243,6 +244,12 @@
    "by": "lead",
    "cycle": "20261027-002038-c1",
    "what": "read: The designer-taught model already learned from 710 boards and scores well, but every use of it in our router lost, and the plan order did not matter (E158). E163 first checks whether the designer's label matches what our planner can lay, from runs already on disk; if not, it makes our own lab…"
+  },
+  {
+   "when": "2026-10-27T00:32:00",
+   "by": "lead",
+   "cycle": "20261027-003002-c1",
+   "what": "read: E164 makes its own labels from our planner on 150+ designer boards (E141 had 18), checks the label spread and the plain baseline on a 24-board pilot first, and trains only on GO; trees and a small graph net against the crossing count on held-out boards."
   }
  ]
 }
