@@ -31,13 +31,13 @@
    "note": "read: Aleste 49 (4940 s), karabas 20, 0 shorts, 0 clr: meets rule; register v52"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v52"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "e13 run 1: 45 clean vs v40 46/45/46; lost Horticulture_Light_EQ (clean in all 3 v40 runs), gained none; mean T2 .9918 vs .9886/.9889/.9880; Aleste .9496 vs .949/.948/.948, karabas .982 vs .976/.969/.958; opens 219 vs 299 (c3): free 45 vs 68, via 105 vs 164, wires 54 vs 53, walled 15 vs 14; 0 T0/T1; stopped after run 1",
+ "lesson": "Skipping reroute above 600 s cut free opens 68 to 45 and raised big-board T2, but no board turned clean and Horticulture was lost (45 vs 46)",
  "created": "2026-10-25T16:32:37",
  "by": "lead",
  "cycle": "20261025-162921-c1",
@@ -99,6 +99,12 @@
    "by": "lead",
    "cycle": "20261026-005959-c1",
    "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-26T22:25:15",
+   "by": "referee",
+   "cycle": "20261026-222108-c1",
+   "what": "verdict no-gain: e13 run 1: 45 clean vs v40 46/45/46; lost Horticulture_Light_EQ (clean in all 3 v40 runs), gained none; mean T2 .9918 vs .9886/.9889/.9880; Aleste .9496 vs .949/.948/.948, karabas .982 vs .976/.969/.958; opens 219 vs 299 (c3): free 45 vs 68, via 105 vs 164, wires 54 vs 53, walled 1…"
   }
  ],
  "directives": [
@@ -106,5 +112,119 @@
   "D003",
   "D006",
   "D009"
- ]
+ ],
+ "ended": "2026-10-26T22:25:15",
+ "diagnosis": {
+  "run": "fr-keepout@v52-e13-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 45,
+   "via": 105,
+   "wires": 54,
+   "walled": 15
+  },
+  "opens": 219,
+  "unclean": 11,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 86,
+    "classes": {
+     "free": 28,
+     "via": 54,
+     "wires": 4,
+     "walled": 0
+    }
+   },
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4": {
+    "opens": 3,
+    "classes": {
+     "free": 2,
+     "via": 1,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 20,
+    "classes": {
+     "free": 2,
+     "via": 0,
+     "wires": 8,
+     "walled": 10
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 20,
+    "classes": {
+     "free": 3,
+     "via": 0,
+     "wires": 17,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 11,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 11,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 37,
+    "classes": {
+     "free": 9,
+     "via": 25,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 5,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 29,
+    "classes": {
+     "free": 0,
+     "via": 21,
+     "wires": 8,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 5,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }

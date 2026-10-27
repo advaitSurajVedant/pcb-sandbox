@@ -17,6 +17,12 @@
    "cycle": "20261026-185550-c1",
    "by": "builder",
    "note": "code M arms, dry vs crossing rank, jobs.json"
+  },
+  {
+   "when": "2026-10-26T22:23:41",
+   "cycle": "20261026-222108-c1",
+   "by": "builder",
+   "note": "STOP: learned ranking left PSLab 16 open (crossing 11), 120-channel 45 (4), karabas 71 (31), PSLab 519 clearance errors; worse on 3 of 3, needed 20 percent fewer on 2. Data runs/builder/e153/s3.json"
   }
  ],
  "status": "running",

@@ -1,0 +1,44 @@
+{
+ "id": "fr-keepout@v52",
+ "task": "pcb-eq5p",
+ "experiment": "E108",
+ "evaluator": "e13",
+ "suite": "dev-v2-rs2",
+ "runs": [
+  "runs/eval/fr-keepout@v52-e13-c1/dev-v2-rs2"
+ ],
+ "stopped_after_run": 1,
+ "bar": "fr-keepout@v40 e13 c1-c3 (46/45/46 clean)",
+ "clean": 45,
+ "t0_t1_failures": 0,
+ "mean_t2": 0.9918,
+ "bar_mean_t2": [
+  0.9886,
+  0.9889,
+  0.988
+ ],
+ "lost_vs_v40": [
+  "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4"
+ ],
+ "gained_outside_v40": [],
+ "aleste_t2": 0.9496,
+ "karabas_t2": 0.9821,
+ "autopsy_opens": {
+  "v52": {
+   "opens": 219,
+   "free": 45,
+   "via": 105,
+   "wires": 54,
+   "walled": 15
+  },
+  "v40_c3": {
+   "opens": 299,
+   "free": 68,
+   "via": 164,
+   "wires": 53,
+   "walled": 14
+  }
+ },
+ "line_gain": "no",
+ "note": "fewer opens and higher mean T2, but one clean board fewer than the bar's minimum and none gained; stopped after run 1"
+}

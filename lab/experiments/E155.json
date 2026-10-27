@@ -7,7 +7,7 @@
  "hypothesis": "One board fact known before routing (signal layer count, or the share of connections the order test says can run side by side on one layer) sends PSLab and 120-channel to the via-free plan and karabas-nano, Aleste, ExG and the clean boards to Router v40; with the whole e13 budget each, the plan's full-time results (PSLab about 11 open in E140, 120-channel about 20) hold while every other board keeps Router v40's result.",
  "change": "A pick at the start of the router from one board fact with a threshold fixed before any run; plan boards run the via-free plan with 15% take-back then Freerouting, as in E140 K15 (PCB_PLAN_MARGIN_MM=0), with the full e13 budget; all other boards run Router v40 unchanged (no split).",
  "check": "Step 1 (no job): the facts for all 56 dev-v2 boards; a rule is accepted only if it sends PSLab and 120-channel to the plan, karabas-nano, Aleste and ExG to Router v40, and at most 5 other boards to the plan, else stop. Step 2 (job): the plan at full budget on the plan boards; DRC under the scorer's own rules; each plan board at least 25% fewer open than Router v40 under e13 (PSLab 63, 120-channel 61) and no clean board turns unclean. GO = register; the Referee scores dev-v2 against Router v40 under e13 (46, 45, 46 of 56 clean): clean at least 45 and total open lower.",
- "budget": 4,
+ "budget": 5,
  "why_budget": "step 1 board facts and the rule (no job); step 2 the plan-board job and its read; step 3 register and the Referee's task",
  "why_new": "E148 and E154 ran both routes inside one board budget and lost on time (Router v40 at half time doubles Aleste's opens); this picks before routing from the board alone, so each board runs one route with its whole budget, and boards sent to Router v40 need no new run.",
  "bugfix": "",
@@ -29,6 +29,12 @@
    "cycle": "20261026-214204-c1",
    "by": "builder",
    "note": "pick built (PCB_E155=1, e155_pick.py, launcher arm e155); dry: pick prints the 6 plan boards of 56; 74Logic plan path reached Freerouting and wrote a board at 90 s; ponchoedu took v40 path; jobs.json written, not launched"
+  },
+  {
+   "when": "2026-10-26T22:23:08",
+   "cycle": "20261026-222108-c1",
+   "by": "builder",
+   "note": "launch the 6 plan boards at full budget"
   }
  ],
  "status": "running",
@@ -85,6 +91,12 @@
    "by": "lead",
    "cycle": "20261026-214204-c1",
    "what": "budget +1: correction, not an extension: step 1 was logged twice in cycle 20261026-213532-c1 (measure + rule notes are one builder step)"
+  },
+  {
+   "when": "2026-10-26T22:22:08",
+   "by": "lead",
+   "cycle": "20261026-222108-c1",
+   "what": "budget +1: the one extension: step 4 launches the 6-board job (about 45 min); its read lands in the next builder step, since nobody waits on a job inside a turn"
   }
  ],
  "directives": [
