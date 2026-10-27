@@ -35,6 +35,12 @@
    "cycle": "20261026-165147-c1",
    "by": "builder",
    "note": "read 5-board job: contention on 3 boards, PSLab plan arm 475 clearance errors; next sequential arms at half budget"
+  },
+  {
+   "when": "2026-10-26T17:31:15",
+   "cycle": "20261026-170146-c1",
+   "by": "builder",
+   "note": "planner margin, legal-only key, sequential arms, dried"
   }
  ],
  "status": "running",
