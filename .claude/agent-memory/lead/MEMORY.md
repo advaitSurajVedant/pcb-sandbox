@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: fix's run 1 new unclean touched boards (v41: beast-phat/deskbot/flypi power opens, 74-93 s) = not load → off-cap diagnose now (E178), Referee 2-run close hint](plan_fix_run1_new_losses_check_runtime_then_diagnose.md) — 10-27
 - [PLAN: 2nd budget "correction" for the same double log = the one extension (E167 01:17 + 06:39) → at budget w/ gate passed: stop, use test = new exp (E177)](plan_duplicate_budget_correction_counts_as_extension.md) — 10-27
 - [PLAN: builder blames FR copper for legalize loss (E175 164 mask bridges, src "mixed") → 1 DRC of saved pre-router board: planner made all 164 (E176); bd blocks: dir](plan_builder_blames_router_drc_pre_router_board.md) — 10-27
 - [PLAN: stage diagnose blames clean-up on a run older than a fix to its input (E174 legalize 17→67, run 01:28 < v41 import fix 01:55) → replay saved session through fix first (E175)](plan_stage_loss_run_predates_fix_replay_through_fix.md) — 10-27
