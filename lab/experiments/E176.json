@@ -11,8 +11,15 @@
  "why_budget": "code and planner replay, launch, read, register",
  "why_new": "E026 and E038 raised Freerouting's own DSN clearance to the mask margin (now Router v40's mask-clearance switch: 0.264 mm on 120-channel, and legalize deletes 0 on v40's own run). This is the first finding that the via-free planner's own wires and vias sit inside other nets' mask openings: DRC of the saved pre-router plan board shows all 164 bridges before Freerouting runs.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T07:02:17",
+   "cycle": "20261027-065808-c1",
+   "by": "builder",
+   "note": "planner keeps solder-mask margin from other nets' pads; replay on 120ch and PSLab"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
