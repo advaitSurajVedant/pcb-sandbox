@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "A half-finished board must score partly well, and the network must learn from that partial score, not only from clean or not.",
- "plan": "E164 labels each net our own planner lays by what it costs the others (connections its wires block, the partial score), first on a 24-board pilot from planner runs, then 150+ boards; it trains only if the plain crossing count leaves room.",
+ "reading": "The network needs a score for partial progress: a half-finished board should score partly well, not just clean or not.",
+ "plan": "E165's label is graded: how much extra path each planned net forces on the others, so a net that hurts a little scores better than one that walls others in. 24-board pilot this cycle (spread, agreement with the blamed nets, room over the crossing count), then training on 150+ boards and a take-back test on PSLab and karabas-nano.",
  "question": "",
  "experiments": [
   "E076",
@@ -29,7 +29,8 @@
   "E157",
   "E158",
   "E163",
-  "E164"
+  "E164",
+  "E165"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -213,6 +214,18 @@
    "by": "lead",
    "cycle": "20261027-003002-c1",
    "what": "read: E164 labels each net our own planner lays by what it costs the others (connections its wires block, the partial score), first on a 24-board pilot from planner runs, then 150+ boards; it trains only if the plain crossing count leaves room."
+  },
+  {
+   "when": "2026-10-27T00:42:58",
+   "by": "lead",
+   "cycle": "20261027-004049-c1",
+   "what": "experiment E165: Dense harm label: the detour each planned net forces on the others"
+  },
+  {
+   "when": "2026-10-27T00:43:08",
+   "by": "lead",
+   "cycle": "20261027-004049-c1",
+   "what": "read: E165's label is graded: how much extra path each planned net forces on the others, so a net that hurts a little scores better than one that walls others in. 24-board pilot this cycle (spread, agreement with the blamed nets, room over the crossing count), then training on 150+ boards and a tak…"
   }
  ]
 }

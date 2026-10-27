@@ -1,0 +1,56 @@
+{
+ "id": "E165",
+ "title": "Dense harm label: the detour each planned net forces on the others",
+ "directive": "D009",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "A label every laid net has (the extra path length its copper alone forces on the other connections on its layer) measures the plan's harm where E164's blame label was empty for 860 of 944 nets, and a model can rank it better than the crossing count.",
+ "change": "Reuse scripts/e164_run.py (planner e136 on stripped designer boards). For each laid net n: on n's layer, shortest legal grid path of every other connection whose straight line meets n's copper box, without and with n's copper as an obstacle; label = sum of (with - without)/without, a blocked path counts 3. Baseline: crossing count (other connections' straight lines n's copper crosses).",
+ "check": "Step 1 (pilot, the 24 E164 boards): GO if the label is nonzero for at least half the laid nets on at least 20 boards, AND on the 14 boards with blamed nets its top-10 finds at least 0.675 of them (the crossing count's recall), AND the crossing count's rank correlation with the label is 0.6 or less (room to learn); else STOP. Step 2: 150+ boards up to 600 connections, train a small model on held-in boards. Step 3: GO if it beats the crossing count's rank correlation by 0.1 on held-out boards. Step 4: GO if take-back by the model leaves fewer open than crossing-ranked take-back on PSLab (11) and karabas-nano (31), legal copper.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E164 labelled a net only when a leftover open blamed it (sparse: 0 for 91 percent of nets); this label is a measured detour for every laid net, graded (partial progress, D009), and is first checked against E164's blamed nets and the crossing count before any training.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T00:42:58",
+ "by": "lead",
+ "cycle": "20261027-004049-c1",
+ "similar": [
+  {
+   "id": "E164",
+   "score": 0.48
+  },
+  {
+   "id": "E141",
+   "score": 0.39
+  },
+  {
+   "id": "E162",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_PSLab, karabas-nano: the via-free plan's own wires wall other nets in; crossing-ranked take-back leaves PSLab 11 open and karabas-nano 31 (E140); plan nets are blamed for 9 of 13 wire-blocked opens on PSLab (E163); E164's blame label was 0 for 860 of 944 nets on small boards",
+ "history": [
+  {
+   "when": "2026-10-27T00:42:58",
+   "by": "lead",
+   "cycle": "20261027-004049-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T00:43:08",
+   "by": "lead",
+   "cycle": "20261027-004049-c1",
+   "what": "also carries out D006"
+  }
+ ],
+ "directives": [
+  "D006"
+ ]
+}

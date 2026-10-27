@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: builder skipped re-specced task 2x (title said gpu-run launch, note said foreground replay: E156) → retitle + p0; sparse-label pilot → new label (E165)](plan_retitle_task_when_notes_change_step.md) — 10-27
 - [PLAN: gate passes by nets, fails by pre-set connections (E163 1 of 3) → hold pre-set unit, stop; side numbers (plan nets blame 9/13) name next label (E164 harm)](plan_preset_unit_holds_side_finding_names_next_label.md) — 10-27
 - [PLAN: why-new "10x data" from memory was false (E162 vs E145's 710 boards) → exp similar + read top lessons first; new learn = change label or use (E163)](plan_check_similar_before_why_new_data_scale_claim.md) — 10-27
 - [PLAN: stage fix blocked on gpu-run's 1 builder slot (E156 behind E161 ~3.5 h) → foreground replay of the stage on stored snapshots, launch deferred](plan_job_slot_held_replay_stage_on_snapshots.md) — 10-27

@@ -25,11 +25,11 @@
    "note": "pilot done (informational): 24 boards, 944 labelled nets, 14 boards with any blocker (860 nets harm 0, 53 at 1, max 6), crossing top-10 recall mean 0.675. Pre-set rule: STOP on all three tests (<1000 nets, <20 boards, recall >0.6). Planner leaves few wire-blocked opens on small boards (0-8 each)."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed is the label source: our planner on 24 stripped designer boards of 50-250 connections leaves only 0-8 wire-blocked opens per board, so the blame label is empty for 860 of 944 laid nets (53 at 1, max 6) and only 14 boards have any blocker (rule: 1000 nets on 20 boards); on these sparse labels the plain crossing count already finds 0.675 of each board's top-10 blockers (rule: 0…",
  "created": "2026-10-27T00:31:55",
  "by": "lead",
  "cycle": "20261027-003002-c1",
@@ -61,9 +61,16 @@
    "by": "lead",
    "cycle": "20261027-003002-c1",
    "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-27T00:42:23",
+   "by": "lead",
+   "cycle": "20261027-004049-c1",
+   "what": "stopped: The part that failed is the label source: our planner on 24 stripped designer boards of 50-250 connections leaves only 0-8 wire-blocked opens per board, so the blame label is empty for 860 of 944 laid nets (53 at 1, max 6) and only 14 boards have any blocker (rule: 1000 nets on 20 boards);…"
   }
  ],
  "directives": [
   "D006"
- ]
+ ],
+ "ended": "2026-10-27T00:42:23"
 }
