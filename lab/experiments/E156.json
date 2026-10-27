@@ -11,8 +11,15 @@
  "why_budget": "code + dry on 3 boards, fix, version add, spare",
  "why_new": "E146/E147/E150 only measured legalize (whole wires deleted for Freerouting's own 0.119 mm spacing); this changes what it deletes: segments, not wires.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T22:31:10",
+   "cycle": "20261026-222559-c1",
+   "by": "builder",
+   "note": "code legalize segment-level switch + unit test, launch ExG dry"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
