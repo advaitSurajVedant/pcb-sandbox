@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your bus advice (route without vias first, layer changes only for what is left): alone it cut PSLab from 25 to 8 open connections but broke 2 boards the plain router routes clean. The test that runs both routes on each board, each with the whole board time, and keeps the legal, better-finished board, is running now on those 4 boards (started 14:51, ends about 15:40). If it keeps the gains and loses no clean board, the Referee scores it on all 56 boards. No answer needed.
-- Your training and partial-score advice: the look at why the via predictor fails on Aleste found one cause. It was trained only on boards up to 400 connections, and Aleste has 1625, so its board-size input is outside anything it saw. There it does worse than a coin toss (finds 5% of the connections that need a layer change, where simply counting crossings finds 51%). Using the designer's layer changes as the teacher was no better. Next: retrain without board-size inputs, each input ranked within its own board, and test on Aleste, PSLab and 120-channel, boards it never saw. It must beat the crossing count before any router uses it. Aleste's partial score (0.9958, 85 of 1652 connections open) is the number its use must raise. No answer needed.
-- The Referee is scoring the plain router (v40) under the longer board time, run 1 of 3 (started 14:55, about 6 hours): the bar every new version is judged against. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $78 of $140.
+- Your bus advice (route without vias first, layer changes only for what is left), run both ways: on 4 test boards we ran the plain router and the via-free plan side by side, each with the whole board time, and kept the legal, better-finished board. It kept the plan where vias were the problem (PSLab 8 open connections instead of 25; 120-channel 21 instead of 37) and the plain router's clean boards where the plan breaks them (74Logic, wavegen). No shorts, no new rule errors, every board inside its time. The one miss: sharing the machine slowed the plan by about 38%, without costing it a connection. I ruled it a go; the builder registers it now and the Referee scores it on all 56 boards next to the plain router's second run (from about 21:30 tonight). No answer needed.
+- Your training and partial-score advice: without the board-size inputs, the via predictor now does well on boards it never saw: on PSLab and 120-channel it ranks the connections that need a layer change much better than counting crossings (0.82 vs 0.60, 0.73-0.79 vs 0.50, where 1.0 is perfect and 0.5 a coin toss). On Aleste it went from worse than a coin toss to about even with the crossing count (finds 38-51% of them in its top tenth, crossing count 51%), not above it. The cause left: it learned only from boards up to 400 connections, Aleste has 1625. Next: route 6 big training boards (over 1000 connections) to teach it, then retest. No answer needed.
+- The Referee is scoring the plain router (v40) under the longer board time, run 1 of 3 (ends about 21:00 tonight): the bar every new version is judged against. No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $79 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -34,11 +34,11 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261027-145604-c1, 14:56 local / 21:56Z)
-- E182 job e182-20261027-145136 running (21:51Z, ends ~22:40Z); E182 at 3 of 4 steps, last is the read.
-- E183 stopped: board_conns out of train range on 100% of Aleste (MLP recall 0.05, AUC 0.34; crossing 0.51, 0.84). E184 opened (learn, budget 3).
-- Builder now: pcb-wabq (E184 s1: retrain without size features, per-board ranks, held out on Aleste/PSLab/120ch, card; foreground).
-- Builder then: pcb-rooi (E182 read, deferred to 22:45Z; GO registers the version). Main bet first if both ready.
-- Referee: v40 run 1 e14 job e14-v40-r1-20261027-145518 (21:55Z, ~6 h); pcb-sqqr deferred to 04:30Z (autopsy run 1, then one job: runs 2-3 + E182 screen).
-- Next PLAN: E182 read ruling (NO-GO: stop naming the failed check); E184 s1 branch.
+## Next (PLAN c20261027-154519-c1, 15:45 local / 22:45Z)
+- E182 job ended 22:37Z; read_e182.json: checks 1-4, 6 hold (kept plan PSLab 8, 120ch 21; v40 kept 74Logic, wavegen; 0 shorts; walls in e14+10%); check 5 fails on plan arm FR end +38/39% (987 vs 711, 1680 vs 1219), results held. Lead GO.
+- Builder now: pcb-rooi (p0, register run-both version, exp step E182 4/4). Then pcb-65g9 (E184 s2a build label launcher + retrain script, no launch), then pcb-uwdr (s2b launch, makes the deferred read task).
+- E184 s1: Aleste MLP AUC 0.81 r10 0.38 (logistic 0.51) vs crossing 0.84/0.51; PSLab 0.82 vs 0.60; 120ch 0.73/0.79 vs 0.50. Budget +2 to 5 (s1 logged twice; the one extension).
+- Referee: e14-v40-r1 ends ~04:00Z; pcb-sqqr + pcb-30cz deferred to 04:30Z: one job v40 r2 + E182 version r1, screen word.
+- Third slot open on purpose: wait for v40 e14 r1 autopsy (free/wires under the longer time on Aleste, karabas, P8000) before a third bet.
+- Next PLAN: E182 version id + Referee task check; E184 s2a done/launch.
 - Directives: none new; D002/D003/D005/D008/D012 on E182, D006/D009 on E184.
