@@ -80,3 +80,4 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Sandbox placeholder files](sandbox_placeholder_files.md) — untracked root dotfiles are /dev/null mounts; stage explicit paths only
 - [bundle-finish kit](bundle_finish_kit.md) — pcb-hbcm E066 screen launched 10-24 01:47; stop rule differs from bundle-core; read_core.py unadapted
 - [v41 screen](v41_screen.md) — pcb-3zp4 launched 10-27 02:06 (job e13-v41-20261027-020609); NEXT poll, autopsy, verdict E169
+- [v40 e14 run1](v40_e14_run1.md) — pcb-ke52 CLOSED 10-27: job e14-v40-r1-20261027-145518 launched; NEXT poll, autopsy, pcb-sqqr
