@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E164 labelled a net only when a leftover open blamed it (sparse: 0 for 91 percent of nets); this label is a measured detour for every laid net, graded (partial progress, D009), and is first checked against E164's blamed nets and the crossing count before any training.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T00:51:46",
+   "cycle": "20261027-004727-c1",
+   "by": "builder",
+   "note": "dense harm label pilot on 24 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

@@ -4,8 +4,8 @@
  "when": "2026-10-25T11:52:00",
  "source": "to Claude, Oct 25 (pcb 8.2)",
  "status": "planned",
- "reading": "The owner asks why every board had the same 10-minute cap; a board's time should grow with how complex it is, not be one flat number.",
- "plan": "Two things carry it. E156: the clean-up deletes only the bad pieces, so wires laid in the extra time stay (code and a 3-board dry run, builder). And the second step you pre-approved in the time plan: four boards still end at their ceiling with free paths left (Aleste 30, 120-channel 17, PSLab 7, karabas 1), so the Referee checks that in its own runs and, if it holds, raises the rule to 6 s per connection (at most 4 hours); E161 uses the added time.",
+ "reading": "The owner asks why every board had the same 10-minute cap; a board's time should grow with how complex it is, not be one flat number, and the program should not stop while it can still do more.",
+ "plan": "E156 stopped: cutting only the bad wire pieces gave the same boards as cutting whole wires, so the clean-up is not where the extra time's wires are lost. E166 (one step) finds which part of Freerouting lays the wires that break the rule on ExG and P8000, so the time they need isn't thrown away. The raise to 6 s per connection (at most 4 hours a board) is ready and waits only on the owner writing e14; E161 uses the added time and its plain-router-with-double-time control measures what time alone gives.",
  "question": "",
  "experiments": [
   "E099",
@@ -16,7 +16,8 @@
   "E147",
   "E150",
   "E156",
-  "E161"
+  "E161",
+  "E166"
  ],
  "result": "",
  "owner_note": "pcb 8.2's time plan (program.md, Goal contract and How we work (8.2); docs/PCB_TIME.md): each board gets 3 s per required connection, at least 10 minutes and at most 2 hours (Aleste about 83 minutes), in a new scoring release (e13); inside the router every time limit is a share of that budget and loops stop on no progress, not on the clock. In Router v40's runs 416 of 694 open connections still had a free path when the large boards hit the 600 s cap.",
@@ -116,6 +117,12 @@
    "by": "lead",
    "cycle": "20261026-233032-c1",
    "what": "read: Two things carry it. E156: the clean-up deletes only the bad pieces, so wires laid in the extra time stay (code and a 3-board dry run, builder). And the second step you pre-approved in the time plan: four boards still end at their ceiling with free paths left (Aleste 30, 120-channel 17, PSLab…"
+  },
+  {
+   "when": "2026-10-27T00:50:03",
+   "by": "lead",
+   "cycle": "20261027-004727-c1",
+   "what": "read: E156 stopped: cutting only the bad wire pieces gave the same boards as cutting whole wires, so the clean-up is not where the extra time's wires are lost. E166 (one step) finds which part of Freerouting lays the wires that break the rule on ExG and P8000, so the time they need isn't thrown awa…"
   }
  ]
 }
