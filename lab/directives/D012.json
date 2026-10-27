@@ -4,15 +4,17 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "Decide, the way a designer does, where vias belong and where not, and which signals belong together as a bundle: on OpenHardwareExG_Shield the designer fans the chip's signals out with no vias while we hop layers. Use all the layers well, vias where they help and no more, and give the computer a way to know which signals can and should be bundled.",
- "plan": "Stopped two tests: keeping signals off the designer's plane layers cut ExG's plane wire from 580 to 12 mm but cost 3 to 4 more open connections on ExG and Balthazar; holding the learned one-layer nets cut vias but walled other nets in. Next (E149): the learned model (82% right on unseen designer boards) decides which via-free wires stay, so vias go only where the model says a designer would use one; ExG is one of its four test boards.",
+ "reading": "Learn when a via is worth it and how to split signals across layers, as the ExG shield's designer clearly did, instead of adding vias where one layer would do.",
+ "plan": "Two tests carry it: one keeps the via-free plan only on boards where it helps (its run starts this cycle, one route after the other); the other lets the designer-taught model choose which planned nets go back to the plain router. First step: the builder launches the first test's run this cycle.",
  "question": "",
  "experiments": [
   "E142",
   "E143",
   "E144",
   "E145",
-  "E149"
+  "E149",
+  "E153",
+  "E148"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -70,6 +72,18 @@
    "by": "lead",
    "cycle": "20261026-141055-c1",
    "what": "read: Stopped two tests: keeping signals off the designer's plane layers cut ExG's plane wire from 580 to 12 mm but cost 3 to 4 more open connections on ExG and Balthazar; holding the learned one-layer nets cut vias but walled other nets in. Next (E149): the learned model (82% right on unseen desig…"
+  },
+  {
+   "when": "2026-10-26T18:58:44",
+   "by": "lead",
+   "cycle": "20261026-185550-c1",
+   "what": "read: Two tests carry it: one keeps the via-free plan only on boards where it helps (its run starts this cycle, one route after the other); the other lets the designer-taught model (which nets designers keep on one layer) choose which planned nets go back to the plain router. First step: the builde…"
+  },
+  {
+   "when": "2026-10-26T18:58:44",
+   "by": "lead",
+   "cycle": "20261026-185550-c1",
+   "what": "read: Two tests carry it: one keeps the via-free plan only on boards where it helps (its run starts this cycle, one route after the other); the other lets the designer-taught model choose which planned nets go back to the plain router. First step: the builder launches the first test's run this cycl…"
   }
  ]
 }

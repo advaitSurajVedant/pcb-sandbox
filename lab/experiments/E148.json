@@ -97,10 +97,17 @@
    "by": "lead",
    "cycle": "20261026-164057-c1",
    "what": "budget +2: 1 corrects the double log (steps 1 and 2 both in cycle 141055: one builder step). 1 extension, once: all three pre-rules of the step-3 read point to one more run with the two arms one after the other (wall time over the e13 budget on all 6 boards, Aleste 7565 s of 4956; the v40 arm alone…"
+  },
+  {
+   "when": "2026-10-26T18:58:44",
+   "by": "lead",
+   "cycle": "20261026-185550-c1",
+   "what": "also carries out D012"
   }
  ],
  "directives": [
   "D002",
-  "D003"
+  "D003",
+  "D012"
  ]
 }

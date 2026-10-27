@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your via and bundle advice: the 454 spacing errors in the via-free planner's wires on PSLab were our counting mistake, not real. They were counted against KiCad's default 0.2 mm gap; PSLab's own rule (the one the scorer and our clean-up use) is 0.156 mm, and under it the planner's wires have 0 errors. So the safety margin we added goes back to 0, and every count now uses the scorer's rules. The two-route run (keep the better of the plain router and the via-free plan on each board) starts right after the learned model's run is read, in the same builder step if time allows. No answer needed.
-- Your training advice: the learned model's routing run (4 boards) has finished; the builder reads it now against the bar set before the run. No answer needed.
-- Your time advice: the Referee is scoring the time-plan version (each board gets time in proportion to its size) against Router v40's 3 runs: 46, 45 and 46 of 56 clean. The clean-up fix (delete only the bad pieces of a wire, not whole wires) starts as soon as the learned model's read frees an experiment slot (next plan). No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 under scorer e11 (46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $93 of $140 at 18:50.
+- Your training advice: the learned model's run failed its bar on 3 of 4 boards. It decided by itself how much of the via-free plan to undo, and undid far too much on PSLab (82%: 68 open connections, where undoing 15% by a plain count left 11) and nothing on 120-channel (it calls every net one-layer there; that board passed, 25 open). The next test keeps the share that worked best on each board and lets the model choose only which nets to undo, against the plain count at the same share. It also carries your partial-score and via advice. No answer needed.
+- Your via and bundle advice: the two-route run (keep the better of the plain router and the via-free plan on each board, one after the other) launches this builder step; every error count uses the scorer's own rules now. No answer needed.
+- Your time advice: the Referee is scoring the time-plan version (each board gets time in proportion to its size) against Router v40's 3 runs (46, 45, 46 of 56 clean). The clean-up fix (delete only the bad pieces of a wire, not whole wires; today it deletes 140 wires on P8000, 123 on Aleste, 76 on ExG) waits for that verdict: the slot that just freed has to go to the learning test, which the plan always keeps open. No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 under scorer e11 (46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $95 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -34,9 +34,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261026-185045-c1)
-- E152 stopped, ruling (a) (zdu8, informational): PSLab plan copper 0 clearance under eval.drc (Default 0.156 from work .kicad_pro) at import/legalize/final; plain kicad-cli 451-454 = 0.2 default, no pro. E151's lesson was this error. Margin -> 0.
-- Builder now: pcb-hkc6 (E149 s3, ready; job e149-20261026-165024 exit 0): read vs pre-ruled bar, eval.drc counts, card; recommend GO/stop.
-- Same step if time: pcb-sg2t (E148 s6-7): margin 0, reads on eval.drc, PSLab final clearance also under the Referee's rules dir (dataset has no .kicad_pro); jobs_seq_e149.json only if hkc6 GO.
-- E108 (D011): Referee pcb-eq5p scores v52 (job e13-v52-screen running).
-- Next PLAN: close E149 by hkc6's read -> open legalize segment-delete fix (D011): P8000 140, Aleste 123, ExG 76 whole wires deleted (+5 boards).
+## Next (PLAN c20261026-185550-c1, 01:58Z)
+- E149 stopped (hkc6, informational): threshold share 82/0/65/25% -> opens PSLab 68, 120ch 25, karabas 61, ExG 46; bar 1 of 4. E153 (learn, D006/D009/D012) opened: same model, share fixed per board at crossing's best (15/15/72%).
+- Builder now: pcb-sg2t (E148 s6-7, ready): launch e148seq with jobs_seq.json; then the E153 code+dry task same step (job queued behind e148seq).
+- E108 (D011): Referee pcb-eq5p scores v52 (job running). Its verdict frees the slot for the legalize segment-delete fix (D011): P8000 140, Aleste 123, ExG 76 whole wires deleted (+5 boards); ExG 1 open after Freerouting -> 24 after legalize.
+- Next PLAN: check e148seq launched (2nd status running); E108 verdict -> open legalize fix.
