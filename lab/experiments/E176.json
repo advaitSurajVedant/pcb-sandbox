@@ -29,6 +29,12 @@
    "cycle": "20261027-081321-c1",
    "by": "builder",
    "note": "score the 4 saved boards with the scorer"
+  },
+  {
+   "when": "2026-10-27T10:03:36",
+   "cycle": "20261027-100029-c1",
+   "by": "builder",
+   "note": "Step B rules rerun read (informational, rules-in present, min_clearance 0.15 logged). Kept boards: 74Logic 0 open, 0 shorts, 102 DRC errors (96 solder_mask_bridge, 6 track_width) NOT clean; wavegen 16 open 0 shorts 10 courtyard errs (input-side) NOT clean; 120-ch 30 open 0 shorts 0 errs (<=38 ok);…"
   }
  ],
  "status": "scoring",

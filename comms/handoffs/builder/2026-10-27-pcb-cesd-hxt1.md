@@ -1,0 +1,5 @@
+# pcb-cesd closed (E176 NO-GO); pcb-hxt1 (E180) job launched
+
+- E176 rules rerun read (informational): rules files present in all work dirs. Kept boards: 74Logic 0 open, 0 shorts, 102 rule errors (96 mask bridge, 6 track width), not clean; wavegen 16 open, not clean; 120-channel 30 open, 0 shorts, 0 errors (ok, bar 38); PSLab 25 open (ok, bar 67). Pre-ruled bar failed on 74Logic and wavegen: NO-GO, E176 stops before the Referee. Scores: runs/builder/e176/score.json (old in score_prev.json). Causes: 120-ch free5/via24/wires1; PSLab free5/via13/wires7; wavegen via1/wires15.
+- E180 job e180-20261027-100357 launched (4 arms x 2 boards, ~1 h). Work dirs runs/e143/e180-*/ have rules files. Not yet checked: log.json board rules after 60 s beyond the files, "no planner lines".
+- Next: poll `tools/gpu-run --status e180-20261027-100357` (run alone, no cd prefix). When ended, score per arm (opens by cause, partial, shorts, DRC errors, Freerouting end vs budget), apply E180's pre-ruled check, log with lab.py exp step E180. pcb-hxt1 stays in progress.
