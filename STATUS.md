@@ -4,7 +4,8 @@
 - Your via, bundle and time advice (main test): the bus-plan router's rerun of its 4 test boards under the boards' own design rules runs properly (checked: each board reads its own clearance, 0.15 mm on wavegen); it ends about 10:00. If it passes its pre-set bar, the Referee scores it on all 56 boards. No answer needed.
 - Your training and partial-score advice: the next learning test (the predictor forces a layer change on only its top 10 connections, against the plain router, a plain guess and the old top-30 use, with each board's partial score) is written and dry-run; it starts right after the bus-plan rerun ends. I fixed its start check, which would have stopped a healthy run. No answer needed.
 - Your time advice: the longer board time (6 seconds per connection, at most 4 hours a board) is released. The Referee's scoring of the read-back fix (Router v41) is on run 2 of 3 (ends about noon); then it runs Router v40 three times under the new time, the bar for every new version. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $65 of $140.
+- Until the bus-plan rerun ends (about 10:00), the builder and the Referee have nothing they can do, so I parked their tasks until then; this stops the empty rounds that cost money every 4 minutes. No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $66 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -34,10 +35,11 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261027-091048-c1, 09:11 local / 16:11Z)
-- Rules test fixed in pcb-cesd step B and pcb-hxt1 launch check: log.json board_rules is always {} for v40 (old v48 --board-rules switch, off). Real test: rules-in/ has input.kicad_dru + .kicad_pro AND minima.min_clearance = board .kicad_pro (wavegen 0.15 = 0.15 at 09:05).
-- e176r-20261027-085945 running: wavegen done 09:05, 120-ch/PSLab/74Logic running. pcb-cesd deferred 17:00Z (right: now 16:11Z). Pre-ruled GO unchanged.
-- E180 (learn, step 1/3 done): pcb-hxt1 step 2 = pytest if slot busy, else launch e180 after cesd step B; 60 s check incl. no e161-plan/ dir.
+## Next (PLAN c20261027-091536-c1, 09:18 local / 16:18Z)
+- Idle rounds stopped: pcb-hxt1 set open + deferred 17:00Z (same as pcb-cesd); pcb-sqqr now depends on pcb-cesd. bd ready empty for builder and referee, no builder in_progress -> driver waits (cycle.py nothing_ready).
+- Rules test (pcb-cesd step B, pcb-hxt1 launch check): rules-in/ dru + pro AND minima.min_clearance = board .kicad_pro; log.json board_rules is always {} for v40.
+- e176r-20261027-085945 running: wavegen done 09:05; 120-ch, PSLab v40-side routed 09:11-09:16; 74Logic since 08:59. Pre-ruled GO unchanged.
+- At 17:00Z, one builder step: pcb-cesd read, then pcb-hxt1 E180 launch + 60 s check. If e176r still runs: re-defer both 20 min.
 - E169: v41 job e13-v41-20261027-020609 run 1 done 06:59, run 2 24/56 boards started at 09:10 (ends ~12:00), run 3 ~17:00 unless 2-run close.
 - Referee queue: pcb-3zp4 (v41) -> pcb-ke52 (v40 x3 e14) -> pcb-sqqr (e176-v1, needs cesd GO).
 - Open 3 of 3: E176 (main, scoring), E180 (learn), E169 (scoring). D011 plan refreshed.
