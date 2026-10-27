@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E001 and v25 added the widening (track-width errors); E150 compared widths on ExG's first pass only and missed the necked wires; E168 measured that the gap is lost in our widen, not in Freerouting. No past step changed the widen rule.",
  "bugfix": "widen_ses_to_class (router/fr_keepout/keepout.py, v25) widens every wire to its net's class width; on ExG it widens 56 wires Freerouting deliberately necked to 0.2488 mm back to 0.508 mm and turns legal 0.25 mm gaps into 0.119 mm ones (E168)",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T01:51:47",
+   "cycle": "20261027-014705-c1",
+   "by": "builder",
+   "note": "fix necked-wire widen, replay on ExG and P8000 sessions"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
