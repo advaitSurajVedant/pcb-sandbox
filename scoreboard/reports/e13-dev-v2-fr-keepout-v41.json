@@ -1,0 +1,1 @@
+{"id": "fr-keepout-v41", "release": "e13", "suite": "dev-v2-rs2", "runs": ["fr-keepout-v41-e13-c1", "fr-keepout-v41-e13-c2"], "clean": [43, 43], "v40_clean": [46, 45, 46], "line_gain": "no", "note": "stopped after run 2; lost beast-phat, deskbot, flypi in both runs (DRC errors)"}

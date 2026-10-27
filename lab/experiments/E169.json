@@ -31,13 +31,13 @@
    "note": "register v41 for the Referee"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v41"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "v41 vs v40 on dev-v2 e13, stopped after run 2 (both runs repeat): clean 43 and 43 vs v40 46/45/46; lost beast-phat, deskbot, flypi in both runs (no gains; dropbot-fron gained only vs v40 c2); 0 shorts. Those 3 now have 6, 1, 8 DRC errors (v40: 0); Balthazar 3-6 DRC errors. ExG opens fell (T2 .9974 vs .963-.966) but no clean board; P8000 no worse (.947-.958 vs .950-.958); wavegen stays clean; PSLab .79-.82 vs .81-.82. Mean T2 .9849/.9865 vs .9886/.9889/.988.",
+ "lesson": "Widening only as the gap allows fixes ExG (T2 +.003) but leaves DRC errors (6,1,8,3-6) on beast-phat, deskbot, flypi, Balthazar: clean 43 vs 46",
  "created": "2026-10-27T01:49:17",
  "by": "lead",
  "cycle": "20261027-014705-c1",
@@ -69,6 +69,126 @@
    "by": "builder",
    "cycle": "20261027-020059-c1",
    "what": "version fr-keepout-v41 registered"
+  },
+  {
+   "when": "2026-10-27T14:47:35",
+   "by": "referee",
+   "cycle": "20261027-142907-c1",
+   "what": "verdict no-gain: v41 vs v40 on dev-v2 e13, stopped after run 2 (both runs repeat): clean 43 and 43 vs v40 46/45/46; lost beast-phat, deskbot, flypi in both runs (no gains; dropbot-fron gained only vs v40 c2); 0 shorts. Those 3 now have 6, 1, 8 DRC errors (v40: 0); Balthazar 3-6 DRC errors. ExG open…"
   }
- ]
+ ],
+ "ended": "2026-10-27T14:47:35",
+ "diagnosis": {
+  "run": "fr-keepout-v41-e13-c2",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 60,
+   "via": 192,
+   "wires": 51,
+   "walled": 5
+  },
+  "opens": 308,
+  "unclean": 13,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 111,
+    "classes": {
+     "free": 27,
+     "via": 78,
+     "wires": 6,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 7,
+    "classes": {
+     "free": 6,
+     "via": 0,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 17,
+    "classes": {
+     "free": 2,
+     "via": 1,
+     "wires": 14,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 17,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 13,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 69,
+    "classes": {
+     "free": 18,
+     "via": 48,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 3,
+    "classes": {
+     "free": 0,
+     "via": 3,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 74,
+    "classes": {
+     "free": 4,
+     "via": 58,
+     "wires": 12,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_flypi": {
+    "opens": 1,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 6,
+    "classes": {
+     "free": 1,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }
