@@ -23,10 +23,18 @@
    "cycle": "20261027-015627-c1",
    "by": "builder",
    "note": "Full v41 runs on ExG, P8000, wavegen"
+  },
+  {
+   "when": "2026-10-27T02:04:15",
+   "cycle": "20261027-020059-c1",
+   "by": "builder",
+   "note": "register v41 for the Referee"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v41"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -55,6 +63,12 @@
    "by": "lead",
    "cycle": "20261027-014705-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-27T02:04:23",
+   "by": "builder",
+   "cycle": "20261027-020059-c1",
+   "what": "version fr-keepout-v41 registered"
   }
  ]
 }
