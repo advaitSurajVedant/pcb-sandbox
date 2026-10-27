@@ -17,6 +17,12 @@
    "cycle": "20261027-065808-c1",
    "by": "builder",
    "note": "planner keeps solder-mask margin from other nets' pads; replay on 120ch and PSLab"
+  },
+  {
+   "when": "2026-10-27T07:18:23",
+   "cycle": "20261027-071525-c1",
+   "by": "builder",
+   "note": "launch plan-path job with mask-margin planner"
   }
  ],
  "status": "running",
