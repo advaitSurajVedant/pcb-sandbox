@@ -64,6 +64,12 @@ class Grid:
             k = ds.m_NetSettings.GetEffectiveNetClass(n)
             vd = max(vd, (k.GetViaDiameter() or 0) / MM)
         self.vd = vd or 0.8
+        # E176: other nets' pads keep the solder-mask floor (pad_to_mask + 0.01) for wires and vias, as Freerouting's --mask-clearance does
+        self.mask_floor = 0.0
+        if os.environ.get("PCB_PLAN_MASK", "1") == "1":
+            from router.fr_keepout import keepout as _ko
+            self.mask_floor = _ko.mask_clearance_floor("(clearance %d)" % round(self.c * 1000), _ko.pad_to_mask_mm(os.environ.get("E136_INPUT", "")))
+        self.pad_extra = max(0.0, self.mask_floor - self.c)
         self.vdrill = (ds.m_NetSettings.GetDefaultNetclass().GetViaDrill() or int(0.4 * MM)) / MM
         self.cnt = [np.zeros((self.H, self.W), np.int16) for _ in range(2)]    # track-centre blocked count per layer
         self.cntv = [np.zeros((self.H, self.W), np.int16) for _ in range(2)]   # via-centre blocked count per layer
@@ -124,9 +130,9 @@ class Grid:
                 circ = pd.GetShape() == pcbnew.PAD_SHAPE_CIRCLE
                 for i in lay:
                     if circ:
-                        self.add(n, i, "circ", (p.x / MM, p.y / MM, bb.GetWidth() / MM / 2))
+                        self.add(n, i, "circ", (p.x / MM, p.y / MM, bb.GetWidth() / MM / 2), 0.0, self.pad_extra if n else 0.0)
                     else:
-                        self.add(n, i, "rect", rect)
+                        self.add(n, i, "rect", rect, 0.0, self.pad_extra if n else 0.0)
                 if n:
                     self.pads[n].append((p.x / MM, p.y / MM, lay, rect))
         # board edge and no-track rule areas
@@ -340,6 +346,7 @@ class Grid:
 
 def plan(in_pcb, out_pcb, required=None, budget_s=None, log=None):
     t0 = time.monotonic()
+    os.environ["E136_INPUT"] = str(in_pcb)
     d = plan_input.load(in_pcb, required)
     b = pcbnew.LoadBoard(str(in_pcb))
     g = Grid(b, d["conns"], d["netcls"])
@@ -364,7 +371,7 @@ def plan(in_pcb, out_pcb, required=None, budget_s=None, log=None):
         os.environ["E157_BUNDLES"] = str(sum(1 for k in keys if len(grp[k]) >= 2))
     conns = conns[:int(os.environ.get("E136_LIMIT", "100000"))]
     st = {"connections": len(conns), "pass1": 0, "pass2_lattice": 0, "pass2_alone": 0, "left": 0, "vias": 0, "tracks": 0,
-          "fail": defaultdict(int), "w": g.w, "clearance": g.c, "via_d": g.vd, "pitch": PITCH, "lattice_cells": g.kv}
+          "fail": defaultdict(int), "w": g.w, "clearance": g.c, "via_d": g.vd, "pitch": PITCH, "lattice_cells": g.kv, "mask_floor": g.mask_floor}
     left = []
     for c in conns:
         if budget_s and time.monotonic() - t0 > 0.6 * budget_s:

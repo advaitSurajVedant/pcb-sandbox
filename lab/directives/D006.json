@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before more training, think harder about what data the model learns from and how it is trained, and look at how similar programs learn routing, rather than repeating small trials.",
- "plan": "E165 stopped: its detour label mostly re-measured the plain crossing count. E167 learns from far more data (150+ training boards, where E060 failed with 42): which connections our own router leaves open for want of a via, labeled by the autopsy, the way routability predictors such as RouteNet learn trouble spots before routing. First step this cycle or next: build the data step and dry-run it on 3 boards.",
+ "reading": "The owner wants more thought on the training data and method before training, looking at similar programs, not quick small runs.",
+ "plan": "E167 trained on 167 boards' worth of our own router's failures and beat the plain guess on 2 of 3 held-out boards (fails on Aleste). E177 tests its use in the router against a plain-guess arm with the same number of changes. First step: the builder writes the step and a dry check this or next cycle.",
  "question": "",
  "experiments": [
   "E076",
@@ -32,7 +32,8 @@
   "E163",
   "E164",
   "E165",
-  "E167"
+  "E167",
+  "E177"
  ],
  "result": "",
  "owner_note": "",
@@ -270,6 +271,18 @@
    "by": "lead",
    "cycle": "20261027-005501-c1",
    "what": "read: E165 stopped: its detour label mostly re-measured the plain crossing count. E167 learns from far more data (150+ training boards, where E060 failed with 42): which connections our own router leaves open for want of a via, labeled by the autopsy, the way routability predictors such as RouteNet…"
+  },
+  {
+   "when": "2026-10-27T07:00:29",
+   "by": "lead",
+   "cycle": "20261027-065808-c1",
+   "what": "experiment E177: Use the via-open predictor: early layer change for its top 30 connections on PSLab and 120-channel"
+  },
+  {
+   "when": "2026-10-27T07:00:37",
+   "by": "lead",
+   "cycle": "20261027-065808-c1",
+   "what": "read: E167 trained on 167 boards' worth of our own router's failures and beat the plain guess on 2 of 3 held-out boards (fails on Aleste). E177 tests its use in the router against a plain-guess arm with the same number of changes. First step: the builder writes the step and a dry check this or next…"
   }
  ]
 }

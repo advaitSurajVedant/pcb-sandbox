@@ -55,11 +55,11 @@
    "note": "target gate PASS 2/3 (informational): top-50 recall mlp vs crossings PSLab .40/.31 (AUC .83/.60), 120ch .35/.00 (AUC .80/.50), Aleste .04/.31 (AUC .34/.84). Proposed use: pre-place via beside pad / flip preferred layer in DSN for top ~30 predicted conns on PSLab+120ch only, in the route stage befor…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The predictor works on 2 of 3 target boards and fails on Aleste; it was never used in the router. Trained on 167 boards' autopsies of our own Router v40 runs, on held-out PSLab and 120-channel it finds via-cause opens far better than the plain crossing count (top-50 recall 0.40 vs 0.31 and 0.35 vs 0.00; AUC 0.83 vs 0.60 and 0.80 vs 0.50). On Aleste it ranks them worse than a coin toss (AUC 0.34 v…",
  "created": "2026-10-27T00:56:38",
  "by": "lead",
  "cycle": "20261027-005501-c1",
@@ -115,6 +115,12 @@
    "by": "builder",
    "cycle": "20261027-064900-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-27T06:59:59",
+   "by": "lead",
+   "cycle": "20261027-065808-c1",
+   "what": "stopped: The predictor works on 2 of 3 target boards and fails on Aleste; it was never used in the router. Trained on 167 boards' autopsies of our own Router v40 runs, on held-out PSLab and 120-channel it finds via-cause opens far better than the plain crossing count (top-50 recall 0.40 vs 0.31 and…"
   }
  ],
  "directives": [
@@ -131,5 +137,6 @@
   "baseline": 0.53,
   "train": 0.77,
   "heldout": 0.55
- }
+ },
+ "ended": "2026-10-27T06:59:59"
 }
