@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When existing wires are moved to make room for a new one, move whole bundles together rather than single wires.",
- "plan": "Not yet tested head-on: the take-back in E154 and E153 undoes single nets of the via-free plan. E154's read (next builder step after its job) counts on each board how many side-by-side bundles survive the take-back and the plain router's repair (the autopsy's bundle count; today we keep 296, the designers 244). If the repair splits bundles, the next test moves a bundle as one piece.",
+ "reading": "When routes are moved to make room for a new one, move bundles together where possible, not one wire at a time.",
+ "plan": "E155's read counts per board how many of the plan's bundles stay whole after the take-back and Freerouting, against the plain router; E153 tests the learned choice of which nets to undo. Both report bundles kept and split.",
  "question": "",
  "experiments": [
   "E059",
@@ -50,7 +50,8 @@
   "E139",
   "E140",
   "E148",
-  "E154"
+  "E154",
+  "E155"
  ],
  "result": "",
  "owner_note": "",
@@ -444,6 +445,12 @@
    "by": "lead",
    "cycle": "20261026-191637-c1",
    "what": "read: Not yet tested head-on: the take-back in E154 and E153 undoes single nets of the via-free plan. E154's read (next builder step after its job) counts on each board how many side-by-side bundles survive the take-back and the plain router's repair (the autopsy's bundle count; today we keep 296,…"
+  },
+  {
+   "when": "2026-10-26T21:37:47",
+   "by": "lead",
+   "cycle": "20261026-213532-c1",
+   "what": "read: E155's read counts per board how many of the plan's bundles stay whole after the take-back and Freerouting, against the plain router; E153 tests the learned choice of which nets to undo. Both report bundles kept and split."
   }
  ]
 }

@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route the way people do: lay wires as parallel buses with no small useless gaps between them, so repairs cost less and whole sections can be moved together.",
- "plan": "The via-free plan lays bundles side by side on one layer; E148 showed it wins on PSLab and 120-channel but loses on karabas-nano. E154 now runs it first, then the plain router in the time left, and keeps the better legal board. Its job launches this builder step.",
+ "reading": "Route like people: parallel buses, few small gaps, so repairs cost less and whole sections can move.",
+ "plan": "The via-free plan lays buses side by side on one layer. It wins on PSLab and 120-channel but loses on karabas-nano and the big boards. E155 picks it only where the board says it fits and gives it the whole time; first step this builder step.",
  "question": "",
  "experiments": [
   "E059",
@@ -54,7 +54,8 @@
   "E138",
   "E140",
   "E148",
-  "E154"
+  "E154",
+  "E155"
  ],
  "result": "",
  "owner_note": "",
@@ -532,6 +533,12 @@
    "by": "lead",
    "cycle": "20261026-191637-c1",
    "what": "read: The via-free plan lays bundles side by side on one layer; E148 showed it wins on PSLab and 120-channel but loses on karabas-nano. E154 now runs it first, then the plain router in the time left, and keeps the better legal board. Its job launches this builder step."
+  },
+  {
+   "when": "2026-10-26T21:37:47",
+   "by": "lead",
+   "cycle": "20261026-213532-c1",
+   "what": "read: The via-free plan lays buses side by side on one layer. It wins on PSLab and 120-channel but loses on karabas-nano and the big boards. E155 picks it only where the board says it fits and gives it the whole time; first step this builder step."
   }
  ]
 }

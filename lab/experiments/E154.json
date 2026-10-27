@@ -19,11 +19,11 @@
    "note": "launched e154seq job (jobs_seq.json, 2 parallel)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed is splitting one board's e13 budget between two routes. All 5 boards finished inside their time (PSLab 878 of 897 s), but Router v40 in the time left after the plan (about half) is far worse than at full time: Aleste 184 open vs 92, karabas-nano 43 vs 19, PSLab 146 vs 63. Only 120-channel passed (plan 44 open vs 61, -28%). PSLab's plan arm read 127 open with 519 clearance err…",
  "created": "2026-10-26T19:19:03",
  "by": "lead",
  "cycle": "20261026-191637-c1",
@@ -67,11 +67,18 @@
    "by": "lead",
    "cycle": "20261026-191637-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-26T21:37:23",
+   "by": "lead",
+   "cycle": "20261026-213532-c1",
+   "what": "stopped: The part that failed is splitting one board's e13 budget between two routes. All 5 boards finished inside their time (PSLab 878 of 897 s), but Router v40 in the time left after the plan (about half) is far worse than at full time: Aleste 184 open vs 92, karabas-nano 43 vs 19, PSLab 146 vs…"
   }
  ],
  "directives": [
   "D002",
   "D003",
   "D012"
- ]
+ ],
+ "ended": "2026-10-26T21:37:23"
 }
