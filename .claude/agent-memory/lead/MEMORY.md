@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: many-runs data step pre-ruled STOP on serial per-run time (E157 67-400+ s, spread unmeasured) → 32 cores: side by side + cap (E158)](plan_serial_runs_too_slow_run_side_by_side.md) — 10-26
 - [PLAN: designer-taught model fails 2x as our take-back pick (E149, E153 3/3 worse) → learn from own cheap planner runs, spread check first (E157)](plan_designer_model_fails_our_use_self_generated_labels.md) — 10-26
 - [PLAN: builder's in_progress read waits on a running job (E153 2oi0) → open + defer to job end Z; main bet code+dry p0 now, launch chained](plan_in_progress_read_job_running_reopen_defer.md) — 10-26
 - [PLAN: 2 routes in 1 board budget fail both ways (E148 parallel, E154 seq: v40 half time Aleste 184/92) → pick before routing (E155); builder labeled E154 read "E148"](plan_split_budget_fails_pick_before_routing.md) — 10-26

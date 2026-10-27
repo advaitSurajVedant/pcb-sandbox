@@ -1,0 +1,56 @@
+{
+ "id": "E158",
+ "title": "Does the plan's order matter? Many planner orders run side by side, then learn the best order from them",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The via-free planner's result (connections laid legally, partial score) changes with the order it lays bundles in by enough to learn from; a model taught by our own best orders beats the plain order (shortest first) on boards it did not see.",
+ "change": "Step 1 (measure only): E157_SEED orders (router/fr_keepout/e136.py, scripts/e157_run.py) run 16 at a time side by side (32 cores, cap 450 s each) on ExG, PSLab, karabas-nano, P8000: seed 0 = plain order plus 15 shuffles; per run laid connections on legal copper, vias, bundles, partial score (tools/autopsy.py partial). Step 2 only if the spread is real: per-bundle features, a pairwise order model trained on the best vs worst orders, leave-one-board-out.",
+ "check": "Step 1 spread gate: GO if on at least 2 of the 4 boards the best order lays 5 or more connections more than seed 0 (or 10% fewer left); else STOP, the order does not matter. Step 2: the learned order on each held-out board against seed 0 and the mean shuffle: GO if it leaves fewer open on PSLab and karabas-nano than both.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E157 measured the cost, not the spread: runs went one after another (ExG 67 s, P8000 317 s, Aleste over 400 s). This runs the orders side by side on 32 cores with a 450 s cap, skips Aleste, and reads the spread before any training.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T23:11:24",
+ "by": "lead",
+ "cycle": "20261026-231004-c1",
+ "similar": [
+  {
+   "id": "E157",
+   "score": 0.61
+  },
+  {
+   "id": "E132",
+   "score": 0.57
+  },
+  {
+   "id": "E064",
+   "score": 0.53
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_PSLab, karabas-nano: the via-free plan's own wires wall other nets in; with crossing-ranked take-back PSLab leaves 11 open at 15% and karabas-nano 31 at 72% (E140), the designer-taught ranking 16 and 71 (E153)",
+ "history": [
+  {
+   "when": "2026-10-26T23:11:24",
+   "by": "lead",
+   "cycle": "20261026-231004-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T23:11:30",
+   "by": "lead",
+   "cycle": "20261026-231004-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D009"
+ ]
+}

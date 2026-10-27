@@ -35,6 +35,12 @@
    "cycle": "20261026-222108-c1",
    "by": "builder",
    "note": "launch the 6 plan boards at full budget"
+  },
+  {
+   "when": "2026-10-26T23:13:45",
+   "cycle": "20261026-231004-c1",
+   "by": "builder",
+   "note": "STOP (informational): open PSLab 137 (gate 47), 120-channel 68 (gate 45), nunchuk_rf 17 (gate 2); previously clean boards not clean: hex_display 6 open+2 DRC, 74Logic 31 open+626 DRC, Horticulture 1 open+30 DRC; 0 shorts. Read: runs/builder/e155/s3.json"
   }
  ],
  "status": "running",
