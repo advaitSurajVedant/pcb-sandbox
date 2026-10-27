@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: learn dry label rare (E167 open_via 8/3 boards, ~400 vs gate 1000) → widen pick to 150-1500 conns + pre-ruled fallback label needs-via before launch](plan_dry_label_sparse_prerule_pick_and_fallback.md) — 10-27
 - [PLAN: learn dry blocked on builder's 1 gpu-run slot (E167 vs E161 job, 2.5 h) → foreground pool 3 + per-board cap, project from budget sums; model code next (torch only)](plan_job_slot_held_dry_foreground_capped.md) — 10-27
 - [PLAN: bd spec text saying run_in_background / "nohup &" is refused by the no_bg_runs hook → write "one foreground script, pool of N"; separate calls](plan_spec_text_bg_words_blocked_by_hook.md) — E168 10-27
 - [PLAN: learn label pilot re-measures plain baseline (E165 Spearman 0.665, recall 0.714<0.826) → new label source + scale old lesson asked (E060 42 boards → E167 150+)](plan_label_fails_new_label_source_and_scale.md) — 10-27

@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E150 compared widths only and E166 switched Freerouting phases; neither measured the gaps in Freerouting's own session file or changed the clearance it is given, which is what tells its reading apart from our import",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T01:31:52",
+   "cycle": "20261027-012859-c1",
+   "by": "builder",
+   "note": "measure session gaps on ExG/P8000 arm A; run clearance arms B (300um all) and C (smd_smd 203.2um)"
+  },
+  {
+   "when": "2026-10-27T01:45:39",
+   "cycle": "20261027-012859-c1",
+   "by": "builder",
+   "note": "result: ExG 43 track-track errors, raw session gaps median 0.2516 mm (all >=0.2032) vs imported 0.1194: our widen_ses_to_class widens Freerouting's necked 0.2488 mm wires to class width 0.508; B(300um) errors 100->2 but opens 1->65; C no change; P8000 errors are all hole_clearance(55)/edge/courtyar…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
