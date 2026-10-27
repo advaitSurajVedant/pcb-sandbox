@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: stage fix GO on target's saved file (E169 ExG 0 errors, 24→1 open) → full-run step adds the clean board the fix touches most (wavegen 42 wires) as pre-ruled no-regression](plan_fix_go_add_most_touched_clean_board.md) — 10-27
 - [PLAN: diagnose finds router's raw file legal, our read-back moves copper (E168 widen 0.2488→0.508, gaps 0.25→0.12) → bug-fix exp: replay saved file, full board, Referee (E169)](plan_diagnose_finds_our_postprocess_moves_copper.md) — 10-27
 - [PLAN: learn dry label rare (E167 open_via 8/3 boards, ~400 vs gate 1000) → widen pick to 150-1500 conns + pre-ruled fallback label needs-via before launch](plan_dry_label_sparse_prerule_pick_and_fallback.md) — 10-27
 - [PLAN: learn dry blocked on builder's 1 gpu-run slot (E167 vs E161 job, 2.5 h) → foreground pool 3 + per-board cap, project from budget sums; model code next (torch only)](plan_job_slot_held_dry_foreground_capped.md) — 10-27
