@@ -29,6 +29,12 @@
    "cycle": "20261027-023024-c1",
    "by": "builder",
    "note": "read 6s job (eval/VERSION still e13): STOP. 120-channel plan 50 open > bar 45 (ctl 56, e13 61); PSLab 34 open ok (bar 46, ctl 112) but DRC 519 vs v40 8; 120ch DRC 1 vs 0; also nunchuk 155 vs 4, 74Logic 623 vs 119 errors. 0 shorts. Plan not run on clean boards. Aleste e161 plan still running (last f…"
+  },
+  {
+   "when": "2026-10-27T02:42:15",
+   "cycle": "20261027-023652-c1",
+   "by": "builder",
+   "note": "recount DRC under board rules; relaunch PSLab+120ch 4 at once"
   }
  ],
  "status": "running",
