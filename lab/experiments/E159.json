@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E155 never ran the plan on its target boards: its run-time fact disagreed with its own table. This one shares one function between the check and the router, adds a size floor so the 4 small boards the plan broke in E155 stay on Router v40, and gates against the same harness's plain run.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T23:20:20",
+   "cycle": "20261026-231517-c1",
+   "by": "builder",
+   "note": "step 1: shared fact fn + dry pick on 56 boards"
+  },
+  {
+   "when": "2026-10-26T23:22:04",
+   "cycle": "20261026-231517-c1",
+   "by": "builder",
+   "note": "STOP: no area/conn+floor rule; PSLab 11.7, 120ch 15.7, 74Logic 14.9 (clean v40). runs/builder/e159/s1.json"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
