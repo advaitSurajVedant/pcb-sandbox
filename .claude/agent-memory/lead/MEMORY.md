@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: builder STOP read on a void measure (E161 par 8: v40 74Logic 231 open; hook DRC rules from input w/o .kicad_pro = 0.2 default) → extend once, recount, re-run bar boards par ≤4](plan_par8_load_and_hook_drc_default_rules_read_void.md) — 10-27
 - [PLAN: read deferred to job end can start once bar boards are done (E161 17/18 done 1 h early) → check per-board mtimes vs jobs.json, undefer read](plan_deferred_read_start_when_bar_boards_done.md) — 10-27
 - [PLAN: why-new "never looked at" false — pre-8.0 bead pcb-sxa7 had read near-clean boards (E172); exp similar misses beads → bd search first; fix via task notes](plan_why_new_check_beads_not_only_exp_similar.md) — 10-27
 - [PLAN: diagnose rules a fix an old bundled version already carried (E170 pad clearance ⊂ E082 v48 no-gain) + cap full → off-cap diagnose reads old record first (E171)](plan_diagnose_ruling_fix_was_in_old_bundled_version.md) — 10-27

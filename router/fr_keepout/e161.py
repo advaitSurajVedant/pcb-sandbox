@@ -11,6 +11,19 @@ from pathlib import Path
 MIN_LEFT_S = 150.0   # less than this left after v40: the plan cannot do anything useful, skip
 
 
+RULES_ROOT = Path(__file__).resolve().parents[2] / "runs/structure-freeze/dev-v2-rs2"
+
+
+def rules_board(inp, out) -> Path:
+    """The board whose .kicad_pro/.kicad_dru are the rules: the input if it has a project file beside it, else the Referee's
+    rules dir copy of the board named like the run dir (E152's counting error: no project file = KiCad's 0.2 mm default)."""
+    inp = Path(inp)
+    if inp.with_suffix(".kicad_pro").is_file():
+        return inp
+    cand = RULES_ROOT / Path(out).resolve().parent.name / "input.kicad_pcb"
+    return cand if cand.is_file() else inp
+
+
 def score(board, rules_from) -> tuple:
     """(shorts, unconnected, errors) of a board under the rules beside rules_from (the scorer's own policy)."""
     from eval import drc, metrics
@@ -24,7 +37,9 @@ def hybrid(inp, out, budget_s, seed, t0, v40_info, plan_route) -> dict:
     total = float(os.environ.get("PCB_E161_TOTAL_S", "0") or 0) or 2.0 * budget_s
     rec["total_s"] = total
     try:
-        sv = score(out, inp)
+        rules = rules_board(inp, out)
+        rec["rules_from"] = str(rules)
+        sv = score(out, rules)
     except Exception as e:  # noqa: BLE001
         rec["error"] = "score v40: %s" % str(e)[:200]
         print("e161: " + rec["error"], file=sys.stderr, flush=True)
@@ -48,7 +63,7 @@ def hybrid(inp, out, budget_s, seed, t0, v40_info, plan_route) -> dict:
     print("e161: v40 opens %d shorts %d errors %d; plan in %.0f s" % (sv[1], sv[0], sv[2], left), file=sys.stderr, flush=True)
     try:
         pinfo = plan_route(inp, pout, left - 30.0, seed)   # 30 s kept for the DRC of both boards
-        sp = score(pout, inp)
+        sp = score(pout, rules)
     except Exception as e:  # noqa: BLE001
         rec["error"] = "plan: %s" % str(e)[:200]
         print("e161: " + rec["error"], file=sys.stderr, flush=True)

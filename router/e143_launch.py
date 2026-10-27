@@ -33,17 +33,21 @@ def run(job):
     arm, name, override = job
     bid = "pcbench__" + name
     b = override or budget.for_board("dev-v2-rs2", bid)["route_s"]
-    w = root / "runs/e143" / arm / bid
+    w = root / "runs/e143" / (os.environ["E161_OUT"] + "-" + arm if os.environ.get("E161_OUT") else arm) / bid
     w.mkdir(parents=True, exist_ok=True)
     src = Path.home() / "pcb-data/pcbench" / name
     for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru"):
         if (src / ("unrouted" + ext)).exists():
             shutil.copyfile(src / ("unrouted" + ext), w / ("input" + ext))
     env = dict(os.environ, PCB_STAGES="1", **ARMS.get(arm, {}))
+    tot = 2 * b
+    if os.environ.get("E161_RATE6"):   # E161 step 4: total = the e14 budget (6 s per connection, 600..14400 s), v40 part keeps the e13 budget
+        n = budget.for_board("dev-v2-rs2", bid)["required"]
+        tot = min(14400.0, max(600.0, 6.0 * n))
     if arm == "v40x2":
-        b = 2 * b
+        b = tot
     if arm == "e161":
-        env["PCB_E161_TOTAL_S"] = str(int(2 * b))
+        env["PCB_E161_TOTAL_S"] = str(int(tot))
     if arm in ("e149", "m15", "m72") or (arm == "e148" and os.environ.get("PCB_E148_PLAN") == "e149"):  # E149: learned take-back; per-board probabilities, threshold fixed before the run
         env.update(PCB_PLAN_MARGIN_MM="0") if arm[0] == "m" else None
         env.update(PCB_E149_P=str(root / "runs/builder/e149" / ("p_" + name + ".json")),

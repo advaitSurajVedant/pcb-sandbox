@@ -7,7 +7,7 @@
  "hypothesis": "If Router v40 runs exactly as under e13 (its stage times from the 3 s per connection budget) and, only where opens remain, the via-free plan then runs from the bare board in the time the 6 s per connection rule adds, keeping the board with fewer opens after DRC (0 shorts first), then PSLab and 120-channel leave at least 25 percent fewer open than v40 and every board v40 finishes clean is byte-identical (the plan never runs there).",
  "change": "Router v40 unchanged, its stage times computed from the e13 budget (3 s per required connection, as now). After it, only if opens remain, the E155 plan path runs from the bare board with the rest of the board's 6 s per connection budget (PSLab about 960 s, 120-channel about 690 s); the board with fewer opens after DRC under the board's own rules (0 shorts first, then opens, then DRC errors) is written. No board fact, no pick before routing, no no-progress window.",
  "check": "Step 1: code; dry on 3 small boards v40 finishes clean (output byte-identical to v40, plan not run). Step 2: gpu-run job on the 10 boards v40 e13 leaves open plus Horticulture, 74Logic, hex_display, nunchuk_rf at 6 s per connection, and v40 alone at 6 s per connection on PSLab, 120-channel, Aleste, karabas as the control. Step 3 read: GO if PSLab and 120-channel leave at least 25 percent fewer open than the harness's v40 at e13 (62 and 61: at most 46 and 45) and than the v40 control at 6 s, 0 shorts, DRC errors no worse, the clean boards unchanged, every board within its 6 s budget; GO = register, the Referee scores under the 6 s release. Else stop with per-board numbers.",
- "budget": 4,
+ "budget": 6,
  "why_budget": "code + dry, launch, read, one spare for the long Aleste run (about 2.7 hours at 6 s per connection)",
  "why_new": "E160's gate failed only on time under e13. The owner pre-approved one raise to 6 s per connection when boards end at their ceiling with free paths left, and four do (Aleste 30 free, PSLab 7, 120-channel 17, karabas 1). v40 keeps exactly its e13 time, so clean boards cannot change and no stop window is needed; the plan gets only the added half.",
  "bugfix": "",
@@ -29,6 +29,12 @@
    "cycle": "20261027-023024-c1",
    "by": "builder",
    "note": "read 6s job (eval/VERSION still e13): STOP. 120-channel plan 50 open > bar 45 (ctl 56, e13 61); PSLab 34 open ok (bar 46, ctl 112) but DRC 519 vs v40 8; 120ch DRC 1 vs 0; also nunchuk 155 vs 4, 74Logic 623 vs 119 errors. 0 shorts. Plan not run on clean boards. Aleste e161 plan still running (last f…"
+  },
+  {
+   "when": "2026-10-27T02:42:15",
+   "cycle": "20261027-023652-c1",
+   "by": "builder",
+   "note": "recount DRC under board rules; relaunch PSLab+120ch 4 at once"
   }
  ],
  "status": "running",
@@ -91,6 +97,12 @@
    "by": "lead",
    "cycle": "20261026-233032-c1",
    "what": "also carries out D011"
+  },
+  {
+   "when": "2026-10-27T02:40:14",
+   "by": "lead",
+   "cycle": "20261027-023652-c1",
+   "what": "budget +2: The read did not measure its own bar. Running 8 at once wrecked the v40 arm (74Logic 231 open on a board the Referee scores clean; PSLab control at 6 s 112 open against 62 at 3 s), and the DRC count used KiCad's 0.2 mm default because score() took rules from input.kicad_pcb with no proje…"
   }
  ],
  "directives": [
