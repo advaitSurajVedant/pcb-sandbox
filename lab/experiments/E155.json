@@ -11,8 +11,21 @@
  "why_budget": "step 1 board facts and the rule (no job); step 2 the plan-board job and its read; step 3 register and the Referee's task",
  "why_new": "E148 and E154 ran both routes inside one board budget and lost on time (Router v40 at half time doubles Aleste's opens); this picks before routing from the board alone, so each board runs one route with its whole budget, and boards sent to Router v40 need no new run.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T21:39:39",
+   "cycle": "20261026-213532-c1",
+   "by": "builder",
+   "note": "measure board facts on 56 dev-v2 inputs; fix pick rule"
+  },
+  {
+   "when": "2026-10-26T21:40:51",
+   "cycle": "20261026-213532-c1",
+   "by": "builder",
+   "note": "RULE accepted: area_per_conn<=16.0 (bbox area / connections, input only) sends 6 boards to plan: PSLab, 120ch + 4 others (hex_display, 74Logic, Horticulture, nunchuk); karabas/Aleste/ExG stay v40. Layers and connection count fail. Fragile margin (15.5 vs 16.5). PSLab plan arm under Referee rules: 0…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
