@@ -21,6 +21,7 @@ ARMS = {"off": {}, "e148": {}, "e149": {"PCB_E136": "1", "PCB_E138_ARM": "A", "P
         "k15": {"PCB_E136": "1", "PCB_E138_ARM": "A", "PCB_E140_ARM": "K15"},  # same, to 15%
         "m15": {"PCB_E136": "1", "PCB_E138_ARM": "A", "PCB_E140_ARM": "M15"},  # E153: plan, take back lowest model probability to 15%
         "m72": {"PCB_E136": "1", "PCB_E138_ARM": "A", "PCB_E140_ARM": "M72"},
+        "e155": {"PCB_E155": "1"},  # E155: the per-board pick (area per connection <= 16 mm2 -> plan K15, else v40)
         "via120": {"PCB_E143_VIA": "120"},
         "combo": {"PCB_E143_PLANES": "1", "PCB_E143_VIA": "120"}}
 

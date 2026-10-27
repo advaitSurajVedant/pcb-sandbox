@@ -23,6 +23,12 @@
    "cycle": "20261026-213532-c1",
    "by": "builder",
    "note": "RULE accepted: area_per_conn<=16.0 (bbox area / connections, input only) sends 6 boards to plan: PSLab, 120ch + 4 others (hex_display, 74Logic, Horticulture, nunchuk); karabas/Aleste/ExG stay v40. Layers and connection count fail. Fragile margin (15.5 vs 16.5). PSLab plan arm under Referee rules: 0…"
+  },
+  {
+   "when": "2026-10-26T21:50:24",
+   "cycle": "20261026-214204-c1",
+   "by": "builder",
+   "note": "pick built (PCB_E155=1, e155_pick.py, launcher arm e155); dry: pick prints the 6 plan boards of 56; 74Logic plan path reached Freerouting and wrote a board at 90 s; ponchoedu took v40 path; jobs.json written, not launched"
   }
  ],
  "status": "running",
