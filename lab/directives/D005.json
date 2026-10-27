@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Progress has stalled on repeats of the same idea; change something major and follow the owner's advice more closely.",
- "plan": "Correction: the via-free bus plan's apparent gain (120-channel 30 open, PSLab 25) was the longer board time, not the plan: the plan never ran in that test. The longer time itself (your time advice) halved those two boards' open connections in that run; the Referee's three runs of the plain router under it start about noon and decide it on every board. E181 tests the bus plan alone at that same time; if it is not at least 5 open connections better on those two boards, it stops and the bus plan is set aside.",
+ "plan": "Your bus advice now shows a real gain under the boards' own rules (PSLab 25 to 8 open connections, 120-channel 25 to 22), and the forced-via use of the predictor is dropped after two losses. Next: both routes on each board at once, each with the whole board time, keep the legal and better one; first step this cycle.",
  "question": "",
  "experiments": [
   "E060",
@@ -40,7 +40,8 @@
   "E174",
   "E175",
   "E176",
-  "E181"
+  "E181",
+  "E182"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -266,6 +267,12 @@
    "by": "lead",
    "cycle": "20261027-111101-c1",
    "what": "read: Correction: the via-free bus plan's apparent gain (120-channel 30 open, PSLab 25) was the longer board time, not the plan: the plan never ran in that test. The longer time itself (your time advice) halved those two boards' open connections in that run; the Referee's three runs of the plain ro…"
+  },
+  {
+   "when": "2026-10-27T14:35:27",
+   "by": "lead",
+   "cycle": "20261027-142907-c1",
+   "what": "read: Your bus advice now shows a real gain under the boards' own rules (PSLab 25 to 8 open connections, 120-channel 25 to 22), and the forced-via use of the predictor is dropped after two losses. Next: both routes on each board at once, each with the whole board time, keep the legal and better one…"
   }
  ]
 }

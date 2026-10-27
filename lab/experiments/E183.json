@@ -1,0 +1,56 @@
+{
+ "id": "E183",
+ "title": "Why the via predictor ranks Aleste's via opens poorly: features, label or model",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Aleste's via opens sit in a connection type the training boards rarely show (dense fan-out under big parts, long buses across the board), so the predictor's features are out of range there; the designer's 1041 vias would label those connections better than our autopsies.",
+ "change": "No routing, one foreground script: score the E167 predictor on Aleste's connections against the autopsy's via opens; split the misses by connection type (fan-out from a pin under a part, bus member by the order test, power, other) and by how far each feature lies outside the training range; label the same connections by whether the designer's board changes layer on them and compare how well each label is ranked; report the partial score (tools/autopsy.py partial) of Aleste's v40 board as the reference.",
+ "check": "Pre-ruled: if recall on Aleste's 55 via opens is under 0.5 and at least 60% of the misses fall in one type, the next learning experiment adds that type's features and trains on it; if the designer label is ranked at least 0.2 better in recall than the autopsy label on Aleste, the next one trains on designer layer changes for that type; if neither, the model is the part and the next one changes the model, not the data.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E167 found the failure on Aleste but never measured why; E163 checked the designer label only for the one-layer call on other boards. This one splits Aleste's misses by type and feature range and tests the designer label on Aleste itself.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T14:34:53",
+ "by": "lead",
+ "cycle": "20261027-142907-c1",
+ "similar": [
+  {
+   "id": "E167",
+   "score": 0.3
+  },
+  {
+   "id": "E164",
+   "score": 0.28
+  },
+  {
+   "id": "E062",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "via on pcbench__Aleste-520EX_aleste: 55 of 92 opens need a via (Router v40 e13 run 3); we place 498 vias where the designer placed 1041; the predictor (runs/builder/e167) works on 120-channel and PSLab and fails on Aleste",
+ "history": [
+  {
+   "when": "2026-10-27T14:34:53",
+   "by": "lead",
+   "cycle": "20261027-142907-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T14:35:34",
+   "by": "lead",
+   "cycle": "20261027-142907-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D009"
+ ]
+}
