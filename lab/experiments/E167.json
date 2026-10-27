@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "Not E141 (blocker predictor: which nets' wires block others, 18 dev boards' autopsies) nor E145/E149/E153 (designer's one-layer choice as label, used as a take-back pick): the label here is our own router's via failure, at 150+ training boards, and the use is an early layer change, not a take-back pick.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T01:12:00",
+   "cycle": "20261027-010726-c1",
+   "by": "builder",
+   "note": "build via-open data step, dry-run 3 boards"
+  },
+  {
+   "when": "2026-10-27T01:14:12",
+   "cycle": "20261027-010726-c1",
+   "by": "builder",
+   "note": "data code built, tested on a dev routed board (opens match autopsy); 3-board dry launches next step after commit"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
