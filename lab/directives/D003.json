@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When existing routes are moved to make room for a new one, move whole bundles together where possible.",
- "plan": "E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pick so the plan is kept only where its board ends legal.",
+ "plan": "Correction: the run that seemed to show the via-free bus plan cutting 120-channel to 30 open and PSLab to 25 never ran the plan (a missing file made it skip); those numbers came from the plain router given the longer board time. E181 now runs the bus plan alone, with the same longer time and the boards' own rules, on 4 boards, and keeps it only where it ends legal with at least 5 fewer open connections than the plain router at equal time. First step: the next builder step fixes the missing file and launches that run.",
  "question": "",
  "experiments": [
   "E059",
@@ -507,6 +507,12 @@
    "by": "lead",
    "cycle": "20261027-100532-c1",
    "what": "read: E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pic…"
+  },
+  {
+   "when": "2026-10-27T11:13:51",
+   "by": "lead",
+   "cycle": "20261027-111101-c1",
+   "what": "read: Correction: the run that seemed to show the via-free bus plan cutting 120-channel to 30 open and PSLab to 25 never ran the plan (a missing file made it skip); those numbers came from the plain router given the longer board time. E181 now runs the bus plan alone, with the same longer time and…"
   }
  ]
 }

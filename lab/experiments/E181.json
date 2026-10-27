@@ -7,7 +7,7 @@
  "hypothesis": "The loss on 74Logic and wavegen is the harness's pick or its v40 route, not the planner: scored after pours under the boards' rules, a legal-first pick (shorts, rule errors, then opens) keeps the plan only on 120-channel and PSLab and keeps v40's clean board elsewhere.",
  "change": "Step 1, no routing: score each route's saved board from the E176 rules rerun after pours with the Referee's scorer; say which route made 74Logic's 96 mask bridges and wavegen's 16 opens and what each route scored. Step 2: if v40's route is clean there, the harness picks legal-first after pours; rerun the 4 boards. If v40's route itself is not clean, find why it differs from plain v40 (time share, load) before any rerun.",
  "check": "Pre-ruled, 4 boards under their own rules: 74Logic and wavegen clean, 120-channel at most 38 open, PSLab at most 50, 0 shorts, no new rule errors; then the Referee scores it on dev-v2 against Router v40 x3 under e14.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E148 and E154 split one old board budget between the two routes; E155 and E159 picked from board facts before routing; E176 picked on counts before pours. This one keeps both whole routes under the released e14 time and judges the pick on the scored, poured boards, starting from saved boards with no routing.",
  "bugfix": "",
@@ -23,6 +23,12 @@
    "cycle": "20261027-100532-c1",
    "by": "builder",
    "note": "Scored rerun, old plan and Referee v40 boards under own rules (runs/builder/e181/arms.json). The E176 rerun never ran the plan: score of v40 failed (rules-in has no input.designer.json), so every rerun board is v40 alone at e14 time. 74Logic rerun 0 open, T3 102 (96 mask + 6 track_width) vs Referee…"
+  },
+  {
+   "when": "2026-10-27T11:15:40",
+   "cycle": "20261027-111101-c1",
+   "by": "builder",
+   "note": "fix rules-in designer file; plan-only switch; launch plan alone at e14 time"
   }
  ],
  "status": "running",
@@ -79,6 +85,12 @@
    "by": "lead",
    "cycle": "20261027-100532-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-27T11:13:41",
+   "by": "lead",
+   "cycle": "20261027-111101-c1",
+   "what": "budget +1: Step 1 was logged twice in one builder step (10:09 start, 10:13 result). Step 1 found the E176 rerun never ran the plan route (rules-in/ lacked input.designer.json), so step 3 = harness fix + plan-only launch at e14 time on the 4 boards, step 4 = the pre-ruled read against v40's e14 boar…"
   }
  ],
  "directives": [

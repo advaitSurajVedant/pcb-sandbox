@@ -39,6 +39,9 @@ def with_rules(inp, out) -> Path:
     for ext in (".kicad_pro", ".kicad_dru"):
         if rb.with_suffix(ext).is_file():
             shutil.copyfile(rb.with_suffix(ext), (d / inp.name).with_suffix(ext))
+    for x in rb.parent.glob("input.*"):   # E181: the scorer also needs the rule set record and the designer list (input.designer.json)
+        if x.suffix != ".kicad_pcb" and not (d / x.name).exists():
+            shutil.copyfile(x, d / x.name)
     print("e161: no rules beside the input; rules from %s" % rb, file=sys.stderr, flush=True)
     return d / inp.name
 
