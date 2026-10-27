@@ -27,7 +27,8 @@
   "E138",
   "E140",
   "E148",
-  "E151"
+  "E151",
+  "E152"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -205,6 +206,12 @@
    "by": "lead",
    "cycle": "20261026-165619-c1",
    "what": "experiment E151: Where the via-free plan's illegal copper comes from on PSLab (475 clearance errors in the arm the pick kept)"
+  },
+  {
+   "when": "2026-10-26T17:35:54",
+   "by": "lead",
+   "cycle": "20261026-173354-c1",
+   "what": "experiment E152: Which rule set is right for the via-free plan's PSLab copper: KiCad default 0.2 mm or the board's own rules"
   }
  ]
 }

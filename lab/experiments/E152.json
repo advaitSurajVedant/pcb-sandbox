@@ -1,0 +1,60 @@
+{
+ "id": "E152",
+ "title": "Which rule set is right for the via-free plan's PSLab copper: KiCad default 0.2 mm or the board's own rules",
+ "directive": "D008",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The 475 errors were measured under KiCad's default rule, not the board's own rules the Referee and legalize use; under the evaluator's DRC the pre-margin plan arm is legal or nearly so, and E148's reads and pick key must use the evaluator's DRC",
+ "change": "None to the router. On E148's pre-margin PSLab plan-arm final board and on the margin dry board: clearance errors under (1) plain kicad-cli DRC and (2) eval.drc.run(board, rules_from=input board, severity_overrides=metrics.POLICY) as legalize and the Referee do; PSLab input's net-class and custom clearance values; which DRC call E148's pick key (e148_pick) and reads use",
+ "check": "Pre-rule: (a) evaluator DRC shows 10 or fewer clearance errors on the pre-margin plan board: the 475 were a measuring error; before E148's launch its key and read switch to the evaluator DRC and the planner margin goes back to 0. (b) evaluator DRC shows 100 or more: legalize is blind for another reason; name it (planner wires counted as input copper, or legalize ran before they were added) for the legalize fix experiment; E148 launches as is with the margin. (c) 11 to 99: keep the margin, switch the key to the evaluator DRC, report both counts",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E151 located the copper under one DRC call without asking which rules that call used; nobody compared the reads' DRC with legalize's and the evaluator's on the same board",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-26T17:37:29",
+   "cycle": "20261026-173354-c1",
+   "by": "builder",
+   "note": "measure PSLab plan copper under evaluator DRC vs default"
+  },
+  {
+   "when": "2026-10-26T17:38:48",
+   "cycle": "20261026-173354-c1",
+   "by": "builder",
+   "note": "ruling (a): evaluator DRC 0 clearance errors on pre-margin PSLab plan boards (rules: Default 0.156 from work input.kicad_pro); plain kicad-cli without pro used 0.2 default -> 451-454. See runs/builder/e152/s1.json"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T17:35:54",
+ "by": "lead",
+ "cycle": "20261026-173354-c1",
+ "similar": [
+  {
+   "id": "E151",
+   "score": 0.5
+  },
+  {
+   "id": "E147",
+   "score": 0.29
+  },
+  {
+   "id": "E138",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_PSLab: E151 and E148's reads counted 454-475 clearance errors in the plan arm with plain kicad-cli DRC (KiCad default 0.2 mm, no project file); legalize, which runs DRC with the input board's rules and the evaluator policy, saw 0 clearance and 8 courtyard",
+ "history": [
+  {
+   "when": "2026-10-26T17:35:54",
+   "by": "lead",
+   "cycle": "20261026-173354-c1",
+   "what": "created"
+  }
+ ]
+}
