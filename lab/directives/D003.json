@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When routes move to make room for a new one, move whole bundles together.",
- "plan": "E176 carries the bus plan (bundles laid together): its first step makes the planner keep the solder-mask margin from other nets' pads, which is why our clean-up deleted 50+ of its connections on 120-channel; then the full plan path on 120-channel and PSLab.",
+ "reading": "When existing routes are moved to make room for a new one, move whole bundles together where possible.",
+ "plan": "E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pick so the plan is kept only where its board ends legal.",
  "question": "",
  "experiments": [
   "E059",
@@ -58,7 +58,8 @@
   "E173",
   "E174",
   "E175",
-  "E176"
+  "E176",
+  "E181"
  ],
  "result": "",
  "owner_note": "",
@@ -500,6 +501,12 @@
    "by": "lead",
    "cycle": "20261027-064900-c1",
    "what": "read: E176 carries the bus plan (bundles laid together): its first step makes the planner keep the solder-mask margin from other nets' pads, which is why our clean-up deleted 50+ of its connections on 120-channel; then the full plan path on 120-channel and PSLab."
+  },
+  {
+   "when": "2026-10-27T10:08:14",
+   "by": "lead",
+   "cycle": "20261027-100532-c1",
+   "what": "read: E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pic…"
   }
  ]
 }

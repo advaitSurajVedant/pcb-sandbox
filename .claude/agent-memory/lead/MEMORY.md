@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: run-both NO-GO read with pick.json from the earlier void run (E176 08:32 vs score 10:03) → mtime check; next exp step 1 scores each route's saved board (E181)](plan_stale_pick_record_check_mtime_before_lesson.md) — 10-27
 - [PLAN: driver ran 4 empty rounds (builder in_progress + referee ready, all waiting on a job) → open+defer to job end Z, bd dep add; check bd ready []](plan_idle_rounds_defer_inprogress_and_dep_ready.md) — 10-27
 - [PLAN: specs said "stop if log.json board_rules empty" but it is always {} for v40 (old v48 switch) → test rules-in/ files + minima vs .kicad_pro](plan_board_rules_field_not_a_rules_test.md) — 10-27
 - [PLAN: v40-only learn spec reused PCB_E161 for board rules, but it also turns on the plan path (E180) → own rules switch; read last Next notes first](plan_rules_switch_also_turns_on_plan_path.md) — 10-27
