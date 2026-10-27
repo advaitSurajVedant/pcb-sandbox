@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E167 trained with absolute board-size features and never tested without them; E183 found board_conns out of range on 100% of Aleste. This removes the size features and ranks per board, changing no data.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T14:59:35",
+   "cycle": "20261027-145604-c1",
+   "by": "builder",
+   "note": "retrain via ranker without size features, rank-normalised, test Aleste/PSLab/120ch"
+  },
+  {
+   "when": "2026-10-27T15:00:39",
+   "cycle": "20261027-145604-c1",
+   "by": "builder",
+   "note": "s1 done: Aleste mlp AUC 0.81 r10 0.38 (logistic 0.51) vs crossing 0.84/0.51 (was 0.34/0.05); PSLab mlp 0.82 vs crossing 0.60; 120ch mlp 0.73 (logistic 0.79) vs 0.5. Aleste up but under baseline -> s2 large-board labels. Not GO. runs/builder/e184/s1.json"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
@@ -48,9 +61,27 @@
    "by": "lead",
    "cycle": "20261027-145604-c1",
    "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-27T15:00:38",
+   "by": "builder",
+   "cycle": "20261027-145604-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
  ],
  "directives": [
   "D009"
- ]
+ ],
+ "card": {
+  "task": "ranks a board's unrouted connections by how likely they need a layer change (via)",
+  "inputs": "12 geometry features per connection, each as its rank within its own board; no board-size features",
+  "label": "autopsy cause 'via' of Router v40 open connections (E167 rows)",
+  "data": "167 non-dev boards, MLP x3 seeds; held out Aleste (1625 conns, 55 pos), PSLab (339, 57), 120-channel (249, 43)",
+  "metric": "AUC on held-out boards",
+  "baseline_name": "ratsnest crossing count",
+  "why_failed": "Aleste AUC 0.81 and recall 0.38 still under the crossing count; train boards are small so large-board behaviour is unseen; labels are run noise",
+  "baseline": 0.84,
+  "train": 0.859,
+  "heldout": 0.809
+ }
 }
