@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: version registered on a no-rules test job (e176-v1: v40 74Logic 227 open) → 1 extension: 4-board rules rerun in builder slot before Referee dev-v2; re-autopsy free opens](plan_registered_on_void_job_rerun_with_rules_first.md) — E176 10-27
 - [PLAN: harness work dir held only input.kicad_pcb (log.json board_rules {}, v40 arm 74Logic legalize del 1319) → check rules files + log before trusting "v40 arm"](plan_harness_workdir_no_board_rules.md) — E176 10-27
 - [PLAN: harness pick key pre-pour, opens before errors → kept plan on clean 74Logic (33 open/562 err; v40 arm "226") → scorer read + pick fix on saved boards](plan_harness_pick_key_prepour_keeps_illegal_arm.md) — E176 10-27
 - [PLAN: read deferred "to job end" had Z time 4 h late (pcb-ntwb 19:25Z vs 15:30Z) → check defer_until vs date -u each PLAN](plan_check_defer_time_utc_vs_local.md) — 10-27
