@@ -43,11 +43,11 @@
    "note": "STOP (informational): open PSLab 137 (gate 47), 120-channel 68 (gate 45), nunchuk_rf 17 (gate 2); previously clean boards not clean: hex_display 6 open+2 DRC, 74Logic 31 open+626 DRC, Horticulture 1 open+30 DRC; 0 shorts. Read: runs/builder/e155/s3.json"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed is the pick, not the plan: at run time the router read PSLab's area per connection as 162.8 (its step 1 table had it at 16 or less), so PSLab and 120-channel ran Router v40 (137 and 68 open, the same as this harness's plain run: PSLab 138) and the plan never ran on its target boards. The 4 small boards the rule sent to the plan all got worse: hex_display 6 open (was clean), 7…",
  "created": "2026-10-26T21:37:33",
  "by": "lead",
  "cycle": "20261026-213532-c1",
@@ -109,6 +109,12 @@
    "by": "lead",
    "cycle": "20261026-222559-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-26T23:17:57",
+   "by": "lead",
+   "cycle": "20261026-231517-c1",
+   "what": "stopped: The part that failed is the pick, not the plan: at run time the router read PSLab's area per connection as 162.8 (its step 1 table had it at 16 or less), so PSLab and 120-channel ran Router v40 (137 and 68 open, the same as this harness's plain run: PSLab 138) and the plan never ran on its…"
   }
  ],
  "directives": [
@@ -116,5 +122,6 @@
   "D003",
   "D012",
   "D005"
- ]
+ ],
+ "ended": "2026-10-26T23:17:57"
 }

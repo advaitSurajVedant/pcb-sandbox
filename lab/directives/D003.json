@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When routes are moved to make room for a new one, move bundles together where possible, not one wire at a time.",
- "plan": "E155's read counts per board how many of the plan's bundles stay whole after the take-back and Freerouting, against the plain router; E153 tests the learned choice of which nets to undo. Both report bundles kept and split.",
+ "plan": "The last test of choosing, before routing, between the via-free bus plan and the plain router never tried the plan on the two boards it was for: the choice read a different board measure while routing than in its own check, so PSLab and the 120-channel board got the plain router and four small boards got the plan and got worse. The new test (E159) uses one measure for both, keeps small boards the plain router already finishes on it, and gives the plan boards their whole time. First step this cycle: check the choice on all 56 boards without routing. Its read also counts how many of the plan's bundles stay whole after the take-back and Freerouting, against the plain router.",
  "question": "",
  "experiments": [
   "E059",
@@ -51,7 +51,8 @@
   "E140",
   "E148",
   "E154",
-  "E155"
+  "E155",
+  "E159"
  ],
  "result": "",
  "owner_note": "",
@@ -451,6 +452,12 @@
    "by": "lead",
    "cycle": "20261026-213532-c1",
    "what": "read: E155's read counts per board how many of the plan's bundles stay whole after the take-back and Freerouting, against the plain router; E153 tests the learned choice of which nets to undo. Both report bundles kept and split."
+  },
+  {
+   "when": "2026-10-26T23:18:35",
+   "by": "lead",
+   "cycle": "20261026-231517-c1",
+   "what": "read: The last test of choosing, before routing, between the via-free bus plan and the plain router never tried the plan on the two boards it was for: the choice read a different board measure while routing than in its own check, so PSLab and the 120-channel board got the plain router and four smal…"
   }
  ]
 }

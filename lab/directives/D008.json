@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "Plan routes at a high level the way people do: lay bundles and group the vias first, route as much as possible with no vias, so fewer problems come up later.",
- "plan": "Running both routes inside one board's time failed twice: the plain router with half the time doubled Aleste's open connections. E155 now decides per board, before routing and from the board alone, whether the via-free plan or the plain router gets the whole time. First step (this builder step, no job): measure that board fact on all 56 boards and fix the rule.",
+ "plan": "The last test of choosing, before routing, between the via-free bus plan and the plain router never tried the plan on the two boards it was for: the choice read a different board measure while routing than in its own check, so PSLab and the 120-channel board got the plain router and four small boards got the plan and got worse. The new test (E159) uses one measure for both, keeps small boards the plain router already finishes on it, and gives the plan boards their whole time. First step this cycle: check the choice on all 56 boards without routing.",
  "question": "",
  "experiments": [
   "E080",
@@ -30,7 +30,8 @@
   "E151",
   "E152",
   "E154",
-  "E155"
+  "E155",
+  "E159"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -238,6 +239,18 @@
    "by": "lead",
    "cycle": "20261026-213532-c1",
    "what": "read: Running both routes inside one board's time failed twice: the plain router with half the time doubled Aleste's open connections. E155 now decides per board, before routing and from the board alone, whether the via-free plan or the plain router gets the whole time. First step (this builder ste…"
+  },
+  {
+   "when": "2026-10-26T23:17:57",
+   "by": "lead",
+   "cycle": "20261026-231517-c1",
+   "what": "experiment E159: Pick per board, fixed: one shared fact function, plan only for boards Router v40 fails"
+  },
+  {
+   "when": "2026-10-26T23:18:35",
+   "by": "lead",
+   "cycle": "20261026-231517-c1",
+   "what": "read: The last test of choosing, before routing, between the via-free bus plan and the plain router never tried the plan on the two boards it was for: the choice read a different board measure while routing than in its own check, so PSLab and the 120-channel board got the plain router and four smal…"
   }
  ]
 }
