@@ -29,10 +29,24 @@
    "cycle": "20261027-144825-c1",
    "by": "builder",
    "note": "launch run-both job"
+  },
+  {
+   "when": "2026-10-27T15:50:24",
+   "cycle": "20261027-154519-c1",
+   "by": "builder",
+   "note": "read run-both job: checks 1,2,3,4,6 hold; check 5 fails on plan arm (+38-39%) but results held; lead ruled GO; register version"
+  },
+  {
+   "when": "2026-10-27T15:54:28",
+   "cycle": "20261027-154519-c1",
+   "by": "builder",
+   "note": "registered fr-keepout-v53 (router.fr_keepout.e182_both; smoke: wavegen v40 key 0/10/0 matches read; plan arm needs a real budget)"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v53"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -91,6 +105,12 @@
    "by": "lead",
    "cycle": "20261027-144825-c1",
    "what": "budget +1: The builder logged its one step (cycle 142907, build + pick test) twice (14:37 and 14:46), so 2/3 is one real step. Step 3 launches the job (E183's diagnose in the same step); step 4 reads it and registers the version on GO. This is E182's one extension."
+  },
+  {
+   "when": "2026-10-27T15:54:21",
+   "by": "builder",
+   "cycle": "20261027-154519-c1",
+   "what": "version fr-keepout-v53 registered"
   }
  ],
  "directives": [
