@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your via, bundle and time advice (main test): the bus-plan router waits for the Referee. Before the Referee spends a full run, the builder reruns its 4 test boards with the boards' design rules. The first try of that rerun died within a second (it was started without its list of boards), so nothing was lost but 20 minutes; the builder restarts it now, about 1 hour. No answer needed.
-- Your training and partial-score advice: the via predictor's first use failed by its pre-set rule. Forcing an early layer change on its 30 top connections cut the connections left open for want of a layer change on 120-channel (33 down to 18, plain guess 25), but left 24 more open that had a free path, so more stayed open in total (50 against 39). On PSLab it changed nothing. The predictor's ranking looks right; the way we used it is wrong. Now a short read, no routing, checks whether those 24 are the forced connections themselves; the next learning test changes how the model is used to match. No answer needed.
-- Your time advice: the longer board time (6 seconds per connection, at most 4 hours a board) is released. The Referee is finishing the read-back fix's (Router v41) scoring runs; next it runs Router v40 three times under the new time, and the bus-plan version once the builder's rerun passes. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $62 of $140.
+- Your via, bundle and time advice (main test): the bus-plan router waits for the Referee. The builder's rerun of its 4 test boards under the boards' own design rules is now running properly (restarted with its list of boards, rules files in place); it ends about 10:00. If it passes its pre-set bar, the Referee scores it on all 56 boards. No answer needed.
+- Your training and partial-score advice: the short read found that the predictor's forced layer changes do not lose their own connections (24 of 30 got routed); they block other nets while the router works. So the next learning test forces only the predictor's top 10, under the boards' design rules, against the plain router, a plain guess, and the old top-30 use, and reports each board's partial score. The builder writes it now and starts it when its job slot frees (about 10:00). No answer needed.
+- Your time advice: the longer board time (6 seconds per connection, at most 4 hours a board) is released. The Referee is finishing the read-back fix's (Router v41) scoring runs, then runs Router v40 three times under the new time. No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $63 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -34,11 +34,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261027-085600-c1, 08:56 local / 15:56Z)
-- e176r-20261027-085455 died exit=1 in 1 s (IndexError sys.argv[1], launched with no args). pcb-cesd p0 retitled RELAUNCH: tools/gpu-run e176r uv run python router/e176_launch.py --jobs runs/builder/e176/jobs.json 4; 60 s later check alive + one log.json board_rules non-empty.
-- Same builder step: pcb-mc74 p0 (E179 diagnose, 1/1, off-cap): E177's saved boards, per arm free opens among its 30 forced conns vs others; pre-ruled >=16 of 24 forced -> next learn: model marks, Freerouting places the via; <=8 -> early vias block others.
-- E177 stopped (NO-GO by pre-rule: 120-ch via 33/18/25 but free 6/30/6, total 39/50/39; PSLab via 57/59/62). D006/D009 carried by E179 until the next learn exp.
-- Next builder step: pcb-cesd read (pre-ruled GO if 74Logic + wavegen clean, 120-ch <=38 open/0 shorts/<=1 err, PSLab <67; else E176 stops before the Referee).
-- Referee: pcb-3zp4 (v41 runs 2-3, verdict E169), then pcb-ke52 (v40 x3 under e14); pcb-sqqr (e176-v1 dev-v2) now depends on pcb-cesd too.
-- Open 2 of 3 + 1 diagnose: E176 (main, 3/5 logged, scoring), E169 (scoring), E179 (diagnose). Note for the next v40-only learn test: with_rules is gated by PCB_E161, which also turns on the plan path; it needs its own switch.
-- Next PLAN: E179 reading -> new learn exp (one change of use, board rules, plain-guess arm, partial score); v41 verdict E169.
+## Next (PLAN c20261027-090254-c1, 09:03 local / 16:03Z)
+- E179 stopped (diagnose done): 0 of 30 free opens on 120-ch are forced conns; 4 of 30 early vias kept; 24 of 30 forced routed. Loss = early copper blocks others.
+- New learn exp E180 (D006, D009; budget 3): top-10 early layer change, under board rules, 4 arms x 120-ch/PSLab (v40, model 10, plain guess 10, model 30), par 4, e14 time. pcb-hxt1 p0: code + dry now; NOT PCB_E161 (turns on plan path): own rules switch. Launch after e176r ends.
+- pcb-cesd retitled READ, deferred to 17:00Z (job e176r-20261027-085945 running, rules files in place). Pre-ruled GO if 74Logic + wavegen clean, 120-ch <=38 open/0 shorts/<=1 err, PSLab <67; else E176 stops before the Referee.
+- Referee: pcb-3zp4 (v41 runs 2-3, verdict E169), then pcb-ke52 (v40 x3 under e14); pcb-sqqr (e176-v1 dev-v2) depends on pcb-cesd.
+- Open 3 of 3: E176 (main, scoring), E180 (learn), E169 (scoring).
+- Next PLAN: v41 verdict E169; pcb-cesd read (~17:00Z); E180 dry picks + launch.

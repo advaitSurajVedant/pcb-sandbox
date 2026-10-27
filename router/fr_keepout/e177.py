@@ -198,7 +198,7 @@ def apply(text: str, inp, clr_mm: float):
     if not w:
         return text, {}
     try:
-        bi, ch = picks(inp, w)
+        bi, ch = picks(inp, w, int(os.environ.get("PCB_E177_K", TOP_N)))  # E180: K setting, default 30
         text, st = lay(text, bi, ch, clr_mm)
         st["mode"] = w
         return text, st

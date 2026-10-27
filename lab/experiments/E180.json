@@ -1,0 +1,63 @@
+{
+ "id": "E180",
+ "title": "Via predictor, lighter use: early layer change on its top 10 only, under the boards' design rules",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "E179 showed the forced connections mostly get routed (24 of 30) and the loss is other nets blocked by the early copper. A third of the picks (top 10) keeps most of the via gain on the highest-ranked connections and blocks far fewer nets, so total opens fall below plain Router v40's.",
+ "change": "Same E177 code path (Router v40 + early layer change in the DSN for the predictor's top-K, model in runs/builder/e167), K=10 instead of 30, run with the boards' design rules (with_rules, PCB_E161=1 as E176's jobs) at e14 board time (6 s per connection). Nothing else changes.",
+ "check": "One job, par 4, one run each on 120-channel and PSLab, four arms: (a) v40 plain, (b) model top 10, (c) plain guess top 10 (crossing count, ties by length, as E177), (d) model top 30 (E177's arm, now under rules). Per arm: opens by cause (tools/autopsy.py), partial score (tools/autopsy.py partial), shorts, DRC errors under the board rules, Freerouting end time vs its budget. Pre-ruled GO: on 120-channel arm b total opens below arm a and arm c, via opens below arm a, free opens at most arm a + 3; PSLab arm b total not above arm a; 0 shorts; DRC errors not above arm a. GO = register a version for the Referee. NO-GO with arm b free opens up by more than its via opens fell = forced copper of any size blocks the router: stop, the next learning use gives no copper (the predictor only sets per-ne…",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E177 forced 30 picks and ran all arms without the boards' design rules; E179 found the loss is to other nets, not the picks. This cuts the picks to 10 and measures under the rules, with E177's arm repeated under rules as the control.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-27T09:08:55",
+   "cycle": "20261027-090254-c1",
+   "by": "builder",
+   "note": "step 1: K setting, PCB_WITH_RULES, 4 arms, prepared inputs (E177 120ch had 1 pick from raw file); dry picks 10 each; launch pending slot"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T09:05:01",
+ "by": "lead",
+ "cycle": "20261027-090254-c1",
+ "similar": [
+  {
+   "id": "E177",
+   "score": 0.57
+  },
+  {
+   "id": "E167",
+   "score": 0.36
+  },
+  {
+   "id": "E179",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_120-channel-test, kitspace_PSLab: 43 and 57 opens need a via (Router v40 e13 run 3); E177's top-30 use cut 120-channel's via opens 33 to 18 but free opens rose 6 to 30, measured without board rules",
+ "history": [
+  {
+   "when": "2026-10-27T09:05:01",
+   "by": "lead",
+   "cycle": "20261027-090254-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T09:05:35",
+   "by": "lead",
+   "cycle": "20261027-090254-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D009"
+ ]
+}

@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "The owner wants the network to learn from partial progress: a half-finished board should score partly well, so its labels measure how far a board got, not only whether it ended clean.",
- "plan": "E177's predictor, trained on each connection's outcome in our own runs, ranked via-needing connections well on 120-channel but its forced early vias added free opens. Diagnose E179 reads whether those opens are the forced connections themselves; the next learning test changes the use by that reading (the model marks connections and Freerouting places the via, or fewer vias outside busy channels), checked against a plain guess on the partial score.",
+ "reading": "The learned model needs a score for partial progress, so a half-finished board scores partly well, not just clean or not.",
+ "plan": "E180 reports each arm's partial score (tools/autopsy.py partial) beside opens by cause; the predictor's labels are the autopsy's causes, not clean or not. First step this cycle.",
  "question": "",
  "experiments": [
   "E076",
@@ -33,7 +33,8 @@
   "E165",
   "E167",
   "E177",
-  "E179"
+  "E179",
+  "E180"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -247,6 +248,12 @@
    "by": "lead",
    "cycle": "20261027-085600-c1",
    "what": "read: E177's predictor, trained on each connection's outcome in our own runs, ranked via-needing connections well on 120-channel but its forced early vias added free opens. Diagnose E179 reads whether those opens are the forced connections themselves; the next learning test changes the use by that…"
+  },
+  {
+   "when": "2026-10-27T09:05:35",
+   "by": "lead",
+   "cycle": "20261027-090254-c1",
+   "what": "read: E180 reports each arm's partial score (tools/autopsy.py partial) beside opens by cause; the predictor's labels are the autopsy's causes, not clean or not. First step this cycle."
   }
  ]
 }

@@ -25,6 +25,8 @@ ARMS = {"off": {}, "e148": {}, "e149": {"PCB_E136": "1", "PCB_E138_ARM": "A", "P
         "e161": {"PCB_E161": "1"},  # E161: v40 at the e13 budget, then the plan in the rest of 2x that budget (PCB_E161_TOTAL_S set in run())
         "v40x2": {},                # E161 control: v40 alone, budget doubled in run()
         "seg": {"PCB_LEGALIZE_SEGMENTS": "1"},  # E156: legalize removes the later-laid item of a clearance pair only
+        "e180m": {"PCB_E177": "model", "PCB_E177_K": "10", "PCB_WITH_RULES": "1"}, "e180p": {"PCB_E177": "plain", "PCB_E177_K": "10", "PCB_WITH_RULES": "1"},
+        "e180m30": {"PCB_E177": "model", "PCB_WITH_RULES": "1"}, "e180off": {"PCB_WITH_RULES": "1"},
         "e177m": {"PCB_E177": "model"}, "e177p": {"PCB_E177": "plain"},  # E177: early layer change for the top 30 (model / plain guess); arms run at the e14 time like v40x2
         "via120": {"PCB_E143_VIA": "120"},
         "combo": {"PCB_E143_PLANES": "1", "PCB_E143_VIA": "120"}}
@@ -40,12 +42,17 @@ def run(job):
     for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru"):
         if (src / ("unrouted" + ext)).exists():
             shutil.copyfile(src / ("unrouted" + ext), w / ("input" + ext))
+    sf = root / "runs/structure-freeze/dev-v2-rs2" / bid   # E180: the scorer's prepared input (KiCad 9, layers, board rules), not the raw pcbench file
+    if os.environ.get("E180_SF") and sf.is_dir():
+        for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru"):
+            if (sf / ("input" + ext)).exists():
+                shutil.copyfile(sf / ("input" + ext), w / ("input" + ext))
     env = dict(os.environ, PCB_STAGES="1", **ARMS.get(arm, {}))
     tot = 2 * b
     if os.environ.get("E161_RATE6"):   # E161 step 4: total = the e14 budget (6 s per connection, 600..14400 s), v40 part keeps the e13 budget
         n = budget.for_board("dev-v2-rs2", bid)["required"]
         tot = min(14400.0, max(600.0, 6.0 * n))
-    if arm in ("v40x2", "e177m", "e177p") or (arm == "off" and os.environ.get("E177_A")):
+    if arm in ("v40x2", "e177m", "e177p", "e180m", "e180p", "e180m30", "e180off") or (arm == "off" and os.environ.get("E177_A")):
         b = tot
     if arm == "e161":
         env["PCB_E161_TOTAL_S"] = str(int(tot))
