@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Think harder about the data and the training method for the learned models, and learn from similar programs, so the network actually helps routing.",
- "plan": "E180: the via predictor trained on our own runs' autopsies ranks the right connections; E179 showed its forced layer changes block other nets. E180 forces only its top 10, under the boards' design rules, against plain Router v40 and the plain guess; first step (code + dry picks) runs this cycle.",
+ "plan": "The via predictor ranks well on two boards, but forcing layer changes from it lost connections on 120-channel twice (top 30, then top 10), so that use is dropped. Before more training, a one-step look at why it fails on Aleste, the board with the most via problems: which kinds of connections it misses, whether its inputs are out of range there, and whether the designer's own layer changes teach it better. That decides the next training run's data; first step this cycle.",
  "question": "",
  "experiments": [
   "E076",
@@ -35,7 +35,8 @@
   "E167",
   "E177",
   "E179",
-  "E180"
+  "E180",
+  "E183"
  ],
  "result": "",
  "owner_note": "",
@@ -303,6 +304,18 @@
    "by": "lead",
    "cycle": "20261027-090254-c1",
    "what": "read: E180: the via predictor trained on our own runs' autopsies ranks the right connections; E179 showed its forced layer changes block other nets. E180 forces only its top 10, under the boards' design rules, against plain Router v40 and the plain guess; first step (code + dry picks) runs this cyc…"
+  },
+  {
+   "when": "2026-10-27T14:34:53",
+   "by": "lead",
+   "cycle": "20261027-142907-c1",
+   "what": "experiment E183: Why the via predictor ranks Aleste's via opens poorly: features, label or model"
+  },
+  {
+   "when": "2026-10-27T14:35:34",
+   "by": "lead",
+   "cycle": "20261027-142907-c1",
+   "what": "read: The via predictor ranks well on two boards, but forcing layer changes from it lost connections on 120-channel twice (top 30, then top 10), so that use is dropped. Before more training, a one-step look at why it fails on Aleste, the board with the most via problems: which kinds of connections…"
   }
  ]
 }

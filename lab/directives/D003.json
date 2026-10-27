@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When existing routes are moved to make room for a new one, move whole bundles together where possible.",
- "plan": "Correction: the run that seemed to show the via-free bus plan cutting 120-channel to 30 open and PSLab to 25 never ran the plan (a missing file made it skip); those numbers came from the plain router given the longer board time. E181 now runs the bus plan alone, with the same longer time and the boards' own rules, on 4 boards, and keeps it only where it ends legal with at least 5 fewer open connections than the plain router at equal time. First step: the next builder step fixes the missing file and launches that run.",
+ "plan": "The bus plan lays bundles first; with the boards' own rules it cut PSLab from 25 to 8 open connections but broke 2 clean boards. Next: run it beside the plain router on each board and keep the legal, better board (first step this cycle); moving whole bundles during repair comes after that keeps its gain on all 56 boards.",
  "question": "",
  "experiments": [
   "E059",
@@ -59,7 +59,8 @@
   "E174",
   "E175",
   "E176",
-  "E181"
+  "E181",
+  "E182"
  ],
  "result": "",
  "owner_note": "",
@@ -513,6 +514,12 @@
    "by": "lead",
    "cycle": "20261027-111101-c1",
    "what": "read: Correction: the run that seemed to show the via-free bus plan cutting 120-channel to 30 open and PSLab to 25 never ran the plan (a missing file made it skip); those numbers came from the plain router given the longer board time. E181 now runs the bus plan alone, with the same longer time and…"
+  },
+  {
+   "when": "2026-10-27T14:35:27",
+   "by": "lead",
+   "cycle": "20261027-142907-c1",
+   "what": "read: The bus plan lays bundles first; with the boards' own rules it cut PSLab from 25 to 8 open connections but broke 2 clean boards. Next: run it beside the plain router on each board and keep the legal, better board (first step this cycle); moving whole bundles during repair comes after that kee…"
   }
  ]
 }

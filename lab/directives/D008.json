@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "Plan routes at a high level like a designer: bundle signals and group vias, route as much as possible without vias first, so fewer problems come later.",
- "plan": "Correction: the run that seemed to show the via-free bus plan cutting 120-channel to 30 open and PSLab to 25 never ran the plan (a missing file made it skip); those numbers came from the plain router given the longer board time (61 and 63 open with the old time). E181 now runs the bus plan alone, with the same longer time and the boards' own rules, on 120-channel, PSLab, 74Logic and wavegen, and keeps it only where it ends legal with at least 5 fewer open connections than the plain router at equal time. First step: the next builder step fixes the missing file and launches that run.",
+ "plan": "The bus plan (route without vias first, layer changes only for what is left), run with the boards' own rules and the longer board time, cut PSLab from 25 to 8 open connections and 120-channel from 25 to 22, but broke two boards the plain router routes clean (74Logic, wavegen). Next: run both routes at once on each board, each with the whole board time, and keep the legal, better finished board; first step this cycle on those 4 boards, then the Referee scores it on all 56.",
  "question": "",
  "experiments": [
   "E080",
@@ -38,7 +38,8 @@
   "E174",
   "E175",
   "E176",
-  "E181"
+  "E181",
+  "E182"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -348,6 +349,18 @@
    "by": "lead",
    "cycle": "20261027-111101-c1",
    "what": "read: Correction: the run that seemed to show the via-free bus plan cutting 120-channel to 30 open and PSLab to 25 never ran the plan (a missing file made it skip); those numbers came from the plain router given the longer board time (61 and 63 open with the old time). E181 now runs the bus plan al…"
+  },
+  {
+   "when": "2026-10-27T14:34:38",
+   "by": "lead",
+   "cycle": "20261027-142907-c1",
+   "what": "experiment E182: Run both whole routes side by side, each with the board's full e14 time; keep the legal-first better poured board"
+  },
+  {
+   "when": "2026-10-27T14:35:27",
+   "by": "lead",
+   "cycle": "20261027-142907-c1",
+   "what": "read: The bus plan (route without vias first, layer changes only for what is left), run with the boards' own rules and the longer board time, cut PSLab from 25 to 8 open connections and 120-channel from 25 to 22, but broke two boards the plain router routes clean (74Logic, wavegen). Next: run both…"
   }
  ]
 }

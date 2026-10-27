@@ -31,11 +31,11 @@
    "note": "step 3 read: NO-GO. 120ch open a=25 b=29 c=26 d=34 (via a16 b18 c16 d23; free 6/6/9/7): b not below a or c, via not below a. PSLab a=25 b=21 c=22 d=10 (d: free2 via3 wires5). Shorts 0, DRC same all arms. Top-10 does not help on 120ch; top-30 under rules cuts PSLab to 10 but worsens 120ch. Numbers:…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed is the use on 120-channel, not the ranking: under the boards' own rules at e14 time (one run each), forcing an early layer change on the model's top 10 left 120-channel at 29 open against plain Router v40's 25 (plain guess top 10: 26; model top 30: 34). On PSLab every forced arm beat plain v40's 25 (model top 10: 21, guess: 22, model top 30: 10). Forced vias help PSLab and hu…",
  "created": "2026-10-27T09:05:01",
  "by": "lead",
  "cycle": "20261027-090254-c1",
@@ -67,9 +67,16 @@
    "by": "lead",
    "cycle": "20261027-090254-c1",
    "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-27T14:34:26",
+   "by": "lead",
+   "cycle": "20261027-142907-c1",
+   "what": "stopped: The part that failed is the use on 120-channel, not the ranking: under the boards' own rules at e14 time (one run each), forcing an early layer change on the model's top 10 left 120-channel at 29 open against plain Router v40's 25 (plain guess top 10: 26; model top 30: 34). On PSLab every…"
   }
  ],
  "directives": [
   "D009"
- ]
+ ],
+ "ended": "2026-10-27T14:34:26"
 }

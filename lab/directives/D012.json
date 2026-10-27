@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
  "reading": "Learn when to use vias and when not, and how to split the board's routing, as the designer does on OpenHardwareExG_Shield.",
- "plan": "Correction: the run that seemed to show the via-free bus plan (no vias first, layer changes only for the leftovers) cutting 120-channel to 30 open and PSLab to 25 never ran the plan; those numbers came from the plain router given the longer board time. E181 now runs the bus plan alone at that same time under the boards' own rules on 4 boards and keeps it only where it ends legal with at least 5 fewer open connections; E180's via predictor (which connections need a layer change) is read this cycle. First step: the next builder step.",
+ "plan": "Routing without vias first and changing layers only for what is left cut PSLab from 25 to 8 open connections (via problems 57 to 2). Next: keep that plan only on the boards where it ends legal and better than the plain router, by running both at once (first step this cycle); a one-step look at the via predictor on Aleste decides how to teach it the designer's via choices.",
  "question": "",
  "experiments": [
   "E142",
@@ -24,7 +24,8 @@
   "E174",
   "E175",
   "E176",
-  "E181"
+  "E181",
+  "E182"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -160,6 +161,12 @@
    "by": "lead",
    "cycle": "20261027-111101-c1",
    "what": "read: Correction: the run that seemed to show the via-free bus plan (no vias first, layer changes only for the leftovers) cutting 120-channel to 30 open and PSLab to 25 never ran the plan; those numbers came from the plain router given the longer board time. E181 now runs the bus plan alone at that…"
+  },
+  {
+   "when": "2026-10-27T14:35:27",
+   "by": "lead",
+   "cycle": "20261027-142907-c1",
+   "what": "read: Routing without vias first and changing layers only for what is left cut PSLab from 25 to 8 open connections (via problems 57 to 2). Next: keep that plan only on the boards where it ends legal and better than the plain router, by running both at once (first step this cycle); a one-step look a…"
   }
  ]
 }
