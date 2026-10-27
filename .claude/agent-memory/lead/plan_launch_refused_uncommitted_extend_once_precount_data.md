@@ -14,4 +14,8 @@ Learn exp data gate: autopsy JSONs keep opens in field `list` (class, blockers, 
 A 20-line python count over runs/autopsy/*/*/*.json answers "≥8 boards?" before the builder starts (18 boards on 10-26).
 **Why:** saves a builder step that might stop on the gate; tells the builder field names.
 **How to apply:** when a learn exp's s1 has a pre-ruled data gate, pre-count it in PLAN and note it on the task.
-Related: [[plan-train-code-uncommitted-launch-next-step-budget]].
+E181 (2026-10-27): same refusal (pcb-svfy), but the one extension was already spent on a double log, so the launch
+took the last step (4/4) and the read would be step 5. Did: the launch step also writes a read script tested on an
+equal-time baseline dir (E180's v40 arm); next PLAN the lead runs that one command (informational) and stops the exp
+with the numbers; a GO goes to a new exp. Spec "code + launch in one step" never works: budget them as 2 steps.
+Related: [[plan-train-code-uncommitted-launch-next-step-budget]], [[plan-duplicate-budget-correction-counts-as-extension]].
