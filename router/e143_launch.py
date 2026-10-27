@@ -19,6 +19,8 @@ ARMS = {"off": {}, "e148": {}, "e149": {"PCB_E136": "1", "PCB_E138_ARM": "A", "P
         "dir10": {"PCB_E143_DIR": "10"}, "planes": {"PCB_E143_PLANES": "1"},
         "k25": {"PCB_E136": "1", "PCB_E138_ARM": "A", "PCB_E140_ARM": "K"},    # E140 step 5: plan, take back top crossers to 25%
         "k15": {"PCB_E136": "1", "PCB_E138_ARM": "A", "PCB_E140_ARM": "K15"},  # same, to 15%
+        "m15": {"PCB_E136": "1", "PCB_E138_ARM": "A", "PCB_E140_ARM": "M15"},  # E153: plan, take back lowest model probability to 15%
+        "m72": {"PCB_E136": "1", "PCB_E138_ARM": "A", "PCB_E140_ARM": "M72"},
         "via120": {"PCB_E143_VIA": "120"},
         "combo": {"PCB_E143_PLANES": "1", "PCB_E143_VIA": "120"}}
 
@@ -34,7 +36,8 @@ def run(job):
         if (src / ("unrouted" + ext)).exists():
             shutil.copyfile(src / ("unrouted" + ext), w / ("input" + ext))
     env = dict(os.environ, PCB_STAGES="1", **ARMS.get(arm, {}))
-    if arm == "e149" or (arm == "e148" and os.environ.get("PCB_E148_PLAN") == "e149"):  # E149: learned take-back; per-board probabilities, threshold fixed before the run
+    if arm in ("e149", "m15", "m72") or (arm == "e148" and os.environ.get("PCB_E148_PLAN") == "e149"):  # E149: learned take-back; per-board probabilities, threshold fixed before the run
+        env.update(PCB_PLAN_MARGIN_MM="0") if arm[0] == "m" else None
         env.update(PCB_E149_P=str(root / "runs/builder/e149" / ("p_" + name + ".json")),
                    PCB_E149_THR=str(json.load(open(root / "runs/builder/e149/thr.json"))["threshold"]))
     if arm == "e145":  # E145 use test: learned one-layer nets held to the plain pick via PCB_LAYER_PLAN_FILE

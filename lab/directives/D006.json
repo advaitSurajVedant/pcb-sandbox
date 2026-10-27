@@ -24,7 +24,8 @@
   "E139",
   "E141",
   "E145",
-  "E149"
+  "E149",
+  "E153"
  ],
  "result": "",
  "owner_note": "",
@@ -196,6 +197,12 @@
    "by": "lead",
    "cycle": "20261026-141055-c1",
    "what": "read: Stopped: holding the nets the learned model names to one layer. The model is good (it tells which nets a designer keeps on one layer right 82% of the time, balanced, on 126 designers' boards it never saw; the plain rules 62% and 53%), but the hold walled other nets in (karabas-nano 36 open ag…"
+  },
+  {
+   "when": "2026-10-26T18:58:23",
+   "by": "lead",
+   "cycle": "20261026-185550-c1",
+   "what": "experiment E153: Learned ranking at a fixed take-back share: the one-layer model, not crossing counts, picks which via-free plan nets go back to Freerouting"
   }
  ]
 }

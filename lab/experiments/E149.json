@@ -31,11 +31,11 @@
    "note": "read job: opens PSLab 68, 120ch 25, karabas 61, ExG 46; bar met 1 of 4 -> stop"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed is the probability threshold setting each board's take-back share. At p>=0.4348 the model took back 82% of PSLab's planned connections (68 open, bar 30; crossing-ranked 15% left 11), 65% on karabas-nano (61 open, bar 40; crossing 72% left 31), 0% on 120-channel (it says yes to all 125 nets; 25 open, bar 40 met) and 25% on ExG (46 open vs Router v40's 22). Bar met on 1 of 4; 0…",
  "created": "2026-10-26T14:13:59",
  "by": "lead",
  "cycle": "20261026-141055-c1",
@@ -79,6 +79,12 @@
    "by": "builder",
    "cycle": "20261026-185045-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-26T18:57:59",
+   "by": "lead",
+   "cycle": "20261026-185550-c1",
+   "what": "stopped: The part that failed is the probability threshold setting each board's take-back share. At p>=0.4348 the model took back 82% of PSLab's planned connections (68 open, bar 30; crossing-ranked 15% left 11), 65% on karabas-nano (61 open, bar 40; crossing 72% left 31), 0% on 120-channel (it say…"
   }
  ],
  "directives": [
@@ -96,5 +102,6 @@
   "baseline": 0.04,
   "train": 0.82,
   "heldout": 0.58
- }
+ },
+ "ended": "2026-10-26T18:57:59"
 }

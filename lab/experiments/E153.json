@@ -1,0 +1,70 @@
+{
+ "id": "E153",
+ "title": "Learned ranking at a fixed take-back share: the one-layer model, not crossing counts, picks which via-free plan nets go back to Freerouting",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "E145's model (0.821 balanced accuracy on held-out designer boards) ranks nets a designer keeps on one layer better than our crossing count does; at the same share, taking back its lowest-probability nets first leaves fewer open connections.",
+ "change": "Reuse scripts/e149_s3.py and the E140 arms: share fixed per board at crossing ranking's best (PSLab 15%, 120-channel 15%, karabas-nano 72%); the nets taken back are those with the lowest model probability instead of the most crossings; everything else as E140. Card: lab.py exp card with use numbers.",
+ "check": "One job at e13 budgets on PSLab, 120-channel, karabas-nano: GO if the learned ranking leaves at least 20% fewer open connections than crossing ranking at the same share (E140: PSLab 11, karabas 31, 120-channel 4) on 2 of 3 boards, none worse by more than 10%, 0 shorts and 0 clearance errors under eval.drc with the scorer's rules. GO = it becomes E148's plan-arm ranking. Else stop with opens per board for both rankings.",
+ "budget": 3,
+ "why_budget": "code+dry, launch, read",
+ "why_new": "E149 let the probability threshold set the share (82% on PSLab, 0% on 120-channel); this fixes the share at crossing ranking's best per board and tests only which nets the model picks against crossings.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-26T19:01:35",
+   "cycle": "20261026-185550-c1",
+   "by": "builder",
+   "note": "code M arms, dry vs crossing rank, jobs.json"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T18:58:23",
+ "by": "lead",
+ "cycle": "20261026-185550-c1",
+ "similar": [
+  {
+   "id": "E149",
+   "score": 0.64
+  },
+  {
+   "id": "E141",
+   "score": 0.37
+  },
+  {
+   "id": "E145",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_PSLab, karabas-nano: crossing-ranked take-back leaves PSLab 11 open at 15% and karabas-nano 31 at 72% (143 at 15%); E149's threshold-set share left PSLab 68 and karabas 61",
+ "history": [
+  {
+   "when": "2026-10-26T18:58:23",
+   "by": "lead",
+   "cycle": "20261026-185550-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T18:58:44",
+   "by": "lead",
+   "cycle": "20261026-185550-c1",
+   "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-26T18:58:44",
+   "by": "lead",
+   "cycle": "20261026-185550-c1",
+   "what": "also carries out D012"
+  }
+ ],
+ "directives": [
+  "D009",
+  "D012"
+ ]
+}

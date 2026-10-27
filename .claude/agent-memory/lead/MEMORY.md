@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: learn exp stops (E149) but a queued fix was promised its slot → Direction keeps a learn bet: new learn exp (E153), fix waits for scoring verdict](plan_learn_slot_freed_stays_learn_queued_fix_waits.md) — 10-26
 - [PLAN: DRC-source diagnose rules (a) measuring error (E152: 0 under eval.drc vs 451 plain 0.2) → stop naming the wrong earlier lesson, append ruling to waiting tasks; dataset w/o .kicad_pro → count once under Referee rules dir](plan_diagnose_ruling_a_measuring_error_fold_into_tasks.md) — 10-26
 - [PLAN: builder DRC count legalize "didn't see" (E151 475 vs 8) → rg the DRC call: plain kicad-cli = default 0.2, not board rules; 1-step both-ways diagnose (E152)](plan_drc_count_check_rule_source_before_ruling.md) — 10-26
 - [PLAN: diagnose names a small fix in the main bet's part (E151 planner 5-43 um short) → stop, fold into main-bet task w/ margin + dry at same stage](plan_diagnose_names_small_fix_fold_into_main_bet_dry_at_stage.md) — 10-26
