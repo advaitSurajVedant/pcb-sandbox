@@ -1,0 +1,56 @@
+{
+ "id": "E167",
+ "title": "Via-open predictor: learn from autopsies of our own Router v40 runs on 150+ training boards which connections end open for want of a via",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Which connections end via-open is predictable before routing from plain geometry (pad layers, ratsnest crossings, pad density at the ends, BGA pitch, edge distance), as routability predictors like RouteNet predict DRC hotspots from placement; a model trained on our own runs' autopsy causes beats the plain ratsnest-crossing count on boards it did not see, and giving its top connections a layer change early cuts via opens.",
+ "change": "s1: data code + dry: run Router v40 as scored (e13 budget) on training boards (not dev-v2, never test), autopsy each with tools/autopsy.py board, write one row per connection (label: routed one-layer / routed with via / open via / wires / free / walled; pre-route features). Dry on 3 boards, at most 4 processes while E161's job runs. s2: launch 150+ boards by gpu-run after E161's job ends. s3: read + gate + train gradient-boosted trees vs baseline, split by board. s4: use: early via / layer change for the top-predicted connections on PSLab, 120ch, Aleste.",
+ "check": "s3 data gate: at least 1000 via-cause opens over at least 40 boards, else stop (labels too sparse). s3 model gate: held-out-board AUC for via-open at least baseline (ratsnest crossing count) + 0.05 and top-50 recall per board higher on 2 of 3 target boards. s4: via-cause opens fall at least 25 percent on 2 of 3 target boards with no new DRC errors or shorts (informational, then Referee).",
+ "budget": 5,
+ "why_budget": "",
+ "why_new": "Not E141 (blocker predictor: which nets' wires block others, 18 dev boards' autopsies) nor E145/E149/E153 (designer's one-layer choice as label, used as a take-back pick): the label here is our own router's via failure, at 150+ training boards, and the use is an early layer change, not a take-back pick.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T00:56:38",
+ "by": "lead",
+ "cycle": "20261027-005501-c1",
+ "similar": [
+  {
+   "id": "E141",
+   "score": 0.39
+  },
+  {
+   "id": "E060",
+   "score": 0.38
+  },
+  {
+   "id": "E162",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste-520EX, kitspace_PSLab, 120-channel-test: 164 of 299 dev-v2 opens need a via that fits (Aleste 55, PSLab 57, 120ch 43); our vias 498/24/122 vs the designers' 1041/174/285",
+ "history": [
+  {
+   "when": "2026-10-27T00:56:38",
+   "by": "lead",
+   "cycle": "20261027-005501-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T00:56:54",
+   "by": "lead",
+   "cycle": "20261027-005501-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D009"
+ ]
+}
