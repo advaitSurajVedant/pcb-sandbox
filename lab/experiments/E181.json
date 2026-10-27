@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E148 and E154 split one old board budget between the two routes; E155 and E159 picked from board facts before routing; E176 picked on counts before pours. This one keeps both whole routes under the released e14 time and judges the pick on the scored, poured boards, starting from saved boards with no routing.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T10:09:58",
+   "cycle": "20261027-100532-c1",
+   "by": "builder",
+   "note": "score both routes' saved boards from E176 rerun"
+  },
+  {
+   "when": "2026-10-27T10:13:10",
+   "cycle": "20261027-100532-c1",
+   "by": "builder",
+   "note": "Scored rerun, old plan and Referee v40 boards under own rules (runs/builder/e181/arms.json). The E176 rerun never ran the plan: score of v40 failed (rules-in has no input.designer.json), so every rerun board is v40 alone at e14 time. 74Logic rerun 0 open, T3 102 (96 mask + 6 track_width) vs Referee…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
