@@ -55,11 +55,11 @@
    "note": "STOP. 4-at-once, board rules: PSLab plan 10 open/8 err (v40 same run 140 [load damaged vs 62], v40x2 108) ok; 120ch plan 47 open > bar 45, 1 err vs 0, v40x2 39 (fewer). 0 shorts. Plan board on 74Logic has 393 clearance+9 track_width errors vs v40 ref 0 (illegal copper); nunchuk 7 track_width; Horti…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed on the 120-channel board is the via-free plan's use of the added time: run after Router v40's e13 time on the connections v40 left open, it left 47 open (bar 45, 1 rule error vs 0) where Router v40 given the same added time left 39; on PSLab it left 10 open against 108 for v40 at double time (load-damaged; harness at e13 62), with the same 8 rule errors. The keep key (shorts,…",
  "created": "2026-10-26T23:33:21",
  "by": "lead",
  "cycle": "20261026-233032-c1",
@@ -121,6 +121,12 @@
    "by": "lead",
    "cycle": "20261027-023652-c1",
    "what": "budget +2: The read did not measure its own bar. Running 8 at once wrecked the v40 arm (74Logic 231 open on a board the Referee scores clean; PSLab control at 6 s 112 open against 62 at 3 s), and the DRC count used KiCad's 0.2 mm default because score() took rules from input.kicad_pcb with no proje…"
+  },
+  {
+   "when": "2026-10-27T04:03:37",
+   "by": "lead",
+   "cycle": "20261027-040033-c1",
+   "what": "stopped: The part that failed on the 120-channel board is the via-free plan's use of the added time: run after Router v40's e13 time on the connections v40 left open, it left 47 open (bar 45, 1 rule error vs 0) where Router v40 given the same added time left 39; on PSLab it left 10 open against 108…"
   }
  ],
  "directives": [
@@ -129,5 +135,6 @@
   "D005",
   "D012",
   "D011"
- ]
+ ],
+ "ended": "2026-10-27T04:03:37"
 }

@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When routes are moved to make room for a new one, move bundles together where possible, not one wire at a time.",
- "plan": "The via-free bus plan works on the boards that need it (PSLab about 10 open against 67) but never fit in a board's time after the normal router (E160: 1100 s needed, 977 s given). You already allowed one doubling of each board's time (6 s per connection) when boards end at their ceiling with free paths left; four do. E161: the normal router runs exactly as now, then the plan runs in the added time only where connections stay open, and the better board is kept, so boards it finishes now cannot change. First step, next builder step: code and a dry run showing clean boards stay identical; the Referee checks the condition and cuts the release in parallel.",
+ "reading": "When routes must move to make room for a new one, move whole bundles together, not single wires.",
+ "plan": "E161 stopped (bus plan in the added time: PSLab 10 open, 120-channel 47 vs the plain router's 39). E173 measures whether the plan's bundles block other nets there; if so the next main bet makes a blocking bundle move or yield as a whole.",
  "question": "",
  "experiments": [
   "E059",
@@ -54,7 +54,8 @@
   "E155",
   "E159",
   "E160",
-  "E161"
+  "E161",
+  "E173"
  ],
  "result": "",
  "owner_note": "",
@@ -472,6 +473,12 @@
    "by": "lead",
    "cycle": "20261026-233032-c1",
    "what": "read: The via-free bus plan works on the boards that need it (PSLab about 10 open against 67) but never fit in a board's time after the normal router (E160: 1100 s needed, 977 s given). You already allowed one doubling of each board's time (6 s per connection) when boards end at their ceiling with…"
+  },
+  {
+   "when": "2026-10-27T04:04:02",
+   "by": "lead",
+   "cycle": "20261027-040033-c1",
+   "what": "read: E161 stopped (bus plan in the added time: PSLab 10 open, 120-channel 47 vs the plain router's 39). E173 measures whether the plan's bundles block other nets there; if so the next main bet makes a blocking bundle move or yield as a whole."
   }
  ]
 }
