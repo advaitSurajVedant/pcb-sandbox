@@ -345,6 +345,23 @@ def plan(in_pcb, out_pcb, required=None, budget_s=None, log=None):
     g = Grid(b, d["conns"], d["netcls"])
     conns = [c for c in d["conns"] if c["net"]]
     conns.sort(key=lambda c: math.dist(c["a"], c["b"]))
+    if os.environ.get("E157_SEED"):   # E157 (default off): bundles = connections between the same two parts, shuffled by seed; inside a bundle shortest first
+        import random
+        pos = {}
+        for fp in b.GetFootprints():
+            for pd in fp.Pads():
+                p_ = pd.GetPosition()
+                pos[(round(p_.x / 1e6, 3), round(p_.y / 1e6, 3))] = fp.GetReference()
+
+        def _ref(xy):
+            return pos.get((round(xy[0], 3), round(xy[1], 3)), "?")
+        grp = defaultdict(list)
+        for c in conns:
+            grp[frozenset((_ref(c["a"]), _ref(c["b"])))].append(c)
+        keys = sorted(grp, key=lambda k: sorted(k))
+        random.Random(int(os.environ["E157_SEED"])).shuffle(keys)
+        conns = [c for k in keys for c in grp[k]]
+        os.environ["E157_BUNDLES"] = str(sum(1 for k in keys if len(grp[k]) >= 2))
     conns = conns[:int(os.environ.get("E136_LIMIT", "100000"))]
     st = {"connections": len(conns), "pass1": 0, "pass2_lattice": 0, "pass2_alone": 0, "left": 0, "vias": 0, "tracks": 0,
           "fail": defaultdict(int), "w": g.w, "clearance": g.c, "via_d": g.vd, "pitch": PITCH, "lattice_cells": g.kv}
@@ -397,6 +414,7 @@ def plan(in_pcb, out_pcb, required=None, budget_s=None, log=None):
             st["fail"][c["why1"] + "/" + why] += 1
             still.append(c)
     st["left"] = len(still)
+    st["bundles2"] = int(os.environ.get("E157_BUNDLES", "-1"))
     st["fail"] = dict(st["fail"])
     st["time_s"] = round(time.monotonic() - t0, 1)
     pcbnew.SaveBoard(str(out_pcb), b)

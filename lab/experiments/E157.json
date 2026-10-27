@@ -11,8 +11,15 @@
  "why_budget": "data and spread, data job, train and card, use test",
  "why_new": "E141 learned blockers from 18 boards with a few runs each (too few labels); E149/E153 reused a designer-taught model for the take-back. This makes its own labels from many cheap planner-only runs per board and learns the plan's order, not the take-back.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T22:35:22",
+   "cycle": "20261026-223311-c1",
+   "by": "builder",
+   "note": "time planner-only runs, spread over random bundle orders on 3 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
