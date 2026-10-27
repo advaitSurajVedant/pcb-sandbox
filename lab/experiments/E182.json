@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E148 split one e13 board budget between parallel routes and its arms ran out of time; E154 ran them one after the other in half the time each; E155, E159 picked a route before routing; E176 ran without the board's rules and picked before pours. Here each route gets the whole e14 time at once, both run with the rules, and the pick is made on the poured, scored boards.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T14:37:53",
+   "cycle": "20261027-142907-c1",
+   "by": "builder",
+   "note": "build run-both harness e182_launch + pick + read"
+  },
+  {
+   "when": "2026-10-27T14:46:06",
+   "cycle": "20261027-142907-c1",
+   "by": "builder",
+   "note": "run-both launcher router/e182_launch.py + scripts/e182_read.py built; pick 4/4 on saved pairs; harness start seen"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

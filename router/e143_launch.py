@@ -44,7 +44,7 @@ def run(job):
         if (src / ("unrouted" + ext)).exists():
             shutil.copyfile(src / ("unrouted" + ext), w / ("input" + ext))
     sf = root / "runs/structure-freeze/dev-v2-rs2" / bid   # E180: the scorer's prepared input (KiCad 9, layers, board rules), not the raw pcbench file
-    if os.environ.get("E180_SF") and sf.is_dir():
+    if os.environ.get("E180_SF") and sf.is_dir() and not (arm == "e181p" and os.environ.get("E182_PLAN_RAW")):   # E182: the plan arm keeps the raw copy + rules-in (as in E181)
         for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru"):
             if (sf / ("input" + ext)).exists():
                 shutil.copyfile(sf / ("input" + ext), w / ("input" + ext))
