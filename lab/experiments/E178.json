@@ -1,0 +1,47 @@
+{
+ "id": "E178",
+ "title": "Why v41's import fix leaves power nets open on 3 small boards v40 kept clean",
+ "directive": "D011",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "v41 (widen Freerouting's necked wires only as far as the gap allows) left GND/VCC connections open on beast-phat, deskbot and flypi in its first scored run; these boards finish in 74-93 s, far under their time, so it is not load. One step of v41's read-back removes or splits power copper the session has.",
+ "change": "None to the router: replay Freerouting on the 3 boards (foreground, about 90 s each) and read the same session back with v40's and v41's import; compare each open power connection's copper in the session, after read-back, after clean-up.",
+ "check": "Per open connection: is it routed in the session (yes/no), which import step removes or splits it (name the function), its widths before/after. Pre-ruled: if v41's read-back removes or disconnects copper the session has, the next step is a fix for that case that keeps ExG's gain (19 to 3 open in run 1); if the session itself lacks it in both v40 and v41 replays, it is Freerouting variance and v41 waits for runs 2-3.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T07:23:15",
+ "by": "lead",
+ "cycle": "20261027-072046-c1",
+ "similar": [
+  {
+   "id": "E175",
+   "score": 0.37
+  },
+  {
+   "id": "E172",
+   "score": 0.3
+  },
+  {
+   "id": "E094",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "free on beast-phat, deskbot, flypi: v41 run 1 leaves 5 power-net opens (GND 0.7 mm, VCC 1.016 mm, GND 0.5 mm) on 3 boards v40 kept clean in 3 of 3 runs; the same run cut ExG from 15-22 to 3 open",
+ "history": [
+  {
+   "when": "2026-10-27T07:23:15",
+   "by": "lead",
+   "cycle": "20261027-072046-c1",
+   "what": "created"
+  }
+ ]
+}
