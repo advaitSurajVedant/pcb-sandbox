@@ -1,11 +1,11 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your via and bundle advice: the run that routes each board both ways and keeps the better one has been read. Its best result does not stand: on PSLab the via-free plan's board (23 open instead of 63) breaks the copper spacing rule 475 times, and illegal copper never counts. The cause is that our picker ranked open connections ahead of rule errors. Now: a one-step check finds which wires break the rule (our planner's own wires, Freerouting's, or a skipped clean-up). After that the picker counts only legal copper, and the next run routes the two ways one after the other inside each board's time budget. The 120-channel board (39 open instead of 61) is checked the same way. No answer needed.
+- Your via and bundle advice: the check found where PSLab's rule-breaking copper comes from. Our own via-free planner lays its wires a hair too close together (5 thousandths of a millimetre short of the 0.2 mm spacing rule in the typical case, 43 at worst); 454 of the 475 errors are in its wires before Freerouting runs, and our clean-up step did not see them. The 120-channel board's result is legal: 39 open connections instead of Router v40's 51 stand. Now: the planner keeps a 0.05 mm safety margin, the picker counts only legal copper, and the two routes run one after the other inside each board's time budget; the run starts after the learned model's run ends (about 18:50 local). No answer needed.
 - Your training advice: the learned model's routing run (4 boards) is running. It ends about 18:50 local time and is read right after, also counting only legal copper. No answer needed.
 - Your time advice: the fix (our clean-up deletes only the bad pieces of a wire instead of whole wires, which today loses wires on 8 of the 56 boards) starts when the learned model's run is read, because all 3 experiment slots are busy. No answer needed.
 - The Referee's 3 scoring runs of Router v40 under the new time budget are on the third run. The next version to score (v52, the time plan) waits for them. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $89 of $140 at 16:56.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (26/11/8). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $90 of $140 at 17:01.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -35,9 +35,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261026-165619-c1)
-- Builder now: pcb-pe3g (E151 diagnose, p0, 1 step: DRC by type on all 12 E148 arm outputs; classify PSLab plan-arm clearance by copper source; pre-rules a-d), then pcb-jiyj (E148 s5: legal-copper pick key + sequential arms + E151's fix if small; dry take15).
-- Main bet E148 (D002/3/8), steps 4/7, extended once already: jiyj (s5) -> pcb-sg2t launch + read (s6-7, waits on hkc6). No more extension.
+## Next (PLAN c20261026-170146-c1)
+- E151 stopped, rule (a): plan wires illegal at import (PSLab 454/475, median 5 um short, max 43 um); legalize blind to them (8 courtyard only); 120-ch plan arm legal (39 open).
+- Builder now: pcb-jiyj p0 (E148 s5): planner margin PCB_PLAN_MARGIN_MM=0.05 + legal-only key + SEQ code; dry 1 PSLab import clearance <=10 (was 454), dry 2 pwm-2420-lus SEQ. Idle until 01:50Z after it (cap full, no new diagnose).
+- Main bet E148 (D002/3/8), steps 4/7, extended once already: jiyj (s5) -> pcb-sg2t launch (s6, after E149 job ends, picks plan arm from hkc6) + read (s7). No more extension.
 - Learn bet E149 (D006/9/12): job e149-20261026-165024 running; pcb-hkc6 read + card at 01:50Z, opens counted with illegal copper removed; close E149 after it.
 - E149 closed -> open fix exp "legalize deletes only the bad segments" (D011) on P8000 140, Aleste 123, ExG 76 deleted wires (+5 boards); in-step re-legalize of saved Freerouting output first.
 - Referee: pcb-d7l7 (e13 v40 job e13-v40-20261026-031920 still running, c2 autopsied, c3 running; poll only, no relaunch), then pcb-eq5p (v52, E108).
