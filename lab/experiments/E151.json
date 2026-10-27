@@ -1,0 +1,60 @@
+{
+ "id": "E151",
+ "title": "Where the via-free plan's illegal copper comes from on PSLab (475 clearance errors in the arm the pick kept)",
+ "directive": "D008",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The plan arm's PSLab board breaks clearance 475 times because one part lays copper at the wrong gap: our planner's own wires, Freerouting's wires against imported plan wires, or the plan arm skipping legalize. Knowing which part says whether the via-free plan's PSLab gain (23 open vs 63) can be made legal.",
+ "change": "None (measure only). DRC by type on every E148 step-3 arm output (runs/e143/e148/<board>/e148_arms/{v40,plan15}); for PSLab and any other plan-arm board with clearance errors, classify each clearance error by the copper on its two sides (plan-laid, Freerouting-laid, pad), layer and gap vs rule; check the plan arm's log for the legalize stage line.",
+ "check": "Pre-ruled: (a) 50% or more of errors touch plan-laid copper at a gap below the rule = the planner's clearance is wrong, fix in the planner; (b) legalize stage absent from the plan arm's log and 50% or more are Freerouting-vs-Freerouting = the arm skips legalize, run it; (c) 50% or more Freerouting copper against imported plan copper = plan wires reach the DSN with wrong width or clearance (as E147); (d) none at 50% = top 3 classes with counts. Also: is 120-channel's plan arm (39 open) legal.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E138 asked why Freerouting falls apart after the plan on karabas (time vs walls); E147 asked which rule Freerouting's own ExG copper breaks without a plan. This asks which copper is illegal in the plan arm's output on PSLab, which no step measured.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-26T16:59:33",
+   "cycle": "20261026-165619-c1",
+   "by": "builder",
+   "note": "classify clearance errors in plan arm outputs"
+  },
+  {
+   "when": "2026-10-26T17:00:26",
+   "cycle": "20261026-165619-c1",
+   "by": "builder",
+   "note": "result: rule (a). PSLab plan arm 454/475 clearance errors already in the planner's own wires at import (input and v40 arm: 0); shortfalls median 5 um, max 43 um under 0.2 rule; legalize ran but deleted 0 (sees only 8 courtyard errors). Freerouting adds 21. 120-channel plan arm final: 0 errors, lega…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T16:58:05",
+ "by": "lead",
+ "cycle": "20261026-165619-c1",
+ "similar": [
+  {
+   "id": "E138",
+   "score": 0.49
+  },
+  {
+   "id": "E148",
+   "score": 0.4
+  },
+  {
+   "id": "E140",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_PSLab, 120-channel-test: E148's pick kept the via-free plan on PSLab (23 open vs Router v40's 63) but that board has 475 clearance errors and 144 footprint warnings, so its 23 opens don't stand; 120-channel's 39 is unchecked",
+ "history": [
+  {
+   "when": "2026-10-26T16:58:05",
+   "by": "lead",
+   "cycle": "20261026-165619-c1",
+   "what": "created"
+  }
+ ]
+}

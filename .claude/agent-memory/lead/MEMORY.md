@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: pick key ranked opens before DRC (E148 PSLab plan 23 open, 475 clearance) → legal-copper key + off-cap 1-step diagnose of illegal copper source (E151)](plan_pick_key_ranks_opens_before_drc_illegal_win.md) — 10-26
 - [PLAN: run-both pick right 6/6 but over time + arms slow each other (E148) → sequential, plan first ≤half; type winning arm's DRC (PSLab 521) first](plan_run_both_arms_over_time_go_sequential_check_drc.md) — 10-26
 - [PLAN: diagnose pre-rules a fix but cap full + builder waits on job (E150 → segment delete) → stop, queue fix for next slot; no 4th diagnose; FR THREADS=1](plan_cap_full_fix_ready_builder_idle_queue_not_diagnose.md) — 10-26
 - [PLAN: FR's own imported copper breaks its DSN rule (E147 32/42 track-track, 8 shorts, 0.119 of 0.2032) → off-cap width/import diagnose (E150) before the delete fix](plan_router_breaks_own_rule_check_width_import_first.md) — 10-26
