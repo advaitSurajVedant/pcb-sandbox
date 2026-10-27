@@ -1,0 +1,60 @@
+{
+ "id": "E171",
+ "title": "Would sending P8000's 4.3 mm hole rule to Freerouting work: what v48 already showed, does the designer meet it, which boards have such pads",
+ "directive": "D011",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "A keep-out ring of slot plus its pad clearance in the DSN makes Freerouting route outside P8000's 5 unplated slots, the ring is routable (the designer meets it), and only a few dev-v2 boards carry pad clearances above their class, so a narrow fix on v41 can clean P8000 without E082's losses",
+ "change": "None to the router; reads only, at most one foreground Freerouting run. (1) E082's fr-keepout-v48 already sent pad clearances into the DSN (with via and edge changes): from the Referee's saved v48 run and autopsy of P8000, its hole-clearance errors, opens and causes against v40, and the form the DSN gave the slots (keepout or clearance class, size); (2) the designer's own P8000: KiCad DRC under the board's own rules, hole-clearance errors and the nearest copper to each of the 5 slots; (3) dev-v2's 56 boards: which have pads whose own clearance exceeds their net class, how many, and how many of v40-e13's DRC errors sit at them; (4) only if (1) has no saved P8000 data: P8000's DSN with v48's part (a) alone added, Freerouting once in the foreground (skip if over 9 min), hole errors and opens",
+ "check": "Pre-rule: (a) v48's or the one run's P8000 hole errors are 5 or fewer, its opens under 17, and the designer meets the ring: next a fix experiment, v41 plus E082's pad-clearance part alone, only pads above their class, judged on P8000 and the boards from (3). (b) the rings were in the DSN and Freerouting still crossed them: next, the form Freerouting honours (keepout vs clearance class). (c) the designer's own board breaks the ring: report, the lead decides whether to ask the Referee about a rule the designer does not meet. (d) else the table, the lead decides.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E170 found where the errors come from (the DSN lacks the pad rule); this measures whether the fix would work and how far it reaches: E082's v48 result on P8000, the designer's board against the ring, and the boards with such pads. It decides the fix's form and scope before a slot opens.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-27T02:19:29",
+   "cycle": "20261027-021555-c1",
+   "by": "builder",
+   "note": "read-only measure of P8000 hole rule"
+  },
+  {
+   "when": "2026-10-27T02:20:54",
+   "cycle": "20261027-021555-c1",
+   "by": "builder",
+   "note": "RESULT call (c): designer P8000 has 16 hole errors (4.165-4.209 mm vs 4.25-4.30 rule), so it does not meet the ring. v48 P8000: 0 hole errors, 5 opens (v40: 17). 7 of 56 boards have pads above class. Table runs/builder/e171/table.json, survey.json (informational)"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T02:18:08",
+ "by": "lead",
+ "cycle": "20261027-021555-c1",
+ "similar": [
+  {
+   "id": "E170",
+   "score": 0.53
+  },
+  {
+   "id": "E082",
+   "score": 0.36
+  },
+  {
+   "id": "E081",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000_WDC_Emulator: 17 open (wires 15, free 2), 55 hole-clearance errors at 5 unplated slots with a 4.3 mm pad rule the DSN does not carry; 14 of 19 opens on those nets",
+ "history": [
+  {
+   "when": "2026-10-27T02:18:08",
+   "by": "lead",
+   "cycle": "20261027-021555-c1",
+   "what": "created"
+  }
+ ]
+}

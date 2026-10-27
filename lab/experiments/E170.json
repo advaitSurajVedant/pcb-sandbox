@@ -19,11 +19,11 @@
    "note": "Diagnosed: all 55 hole errors from a per-pad 4.3 mm clearance in the footprint; DSN has only the pad-sized padstack at 0.254 clearance; call (a)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that fails is our DSN export (ruling a): all 55 of P8000's hole errors come from a per-pad clearance of 4.25-4.30 mm written in 5 unplated 4x8 mm slot footprints; the DSN sends each slot as a plain padstack at the global 0.254 mm, so Freerouting routes 0.26 mm from the holes and legalize deletes those wires; 14 of P8000's 19 opens are on those nets (edge 10 and courtyard 7 errors add non…",
  "created": "2026-10-27T01:49:30",
  "by": "lead",
  "cycle": "20261027-014705-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261027-014705-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-27T02:17:50",
+   "by": "lead",
+   "cycle": "20261027-021555-c1",
+   "what": "stopped: The part that fails is our DSN export (ruling a): all 55 of P8000's hole errors come from a per-pad clearance of 4.25-4.30 mm written in 5 unplated 4x8 mm slot footprints; the DSN sends each slot as a plain padstack at the global 0.254 mm, so Freerouting routes 0.26 mm from the holes and l…"
   }
- ]
+ ],
+ "ended": "2026-10-27T02:17:50"
 }
