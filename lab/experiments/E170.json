@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T02:14:47",
+   "cycle": "20261027-021037-c1",
+   "by": "builder",
+   "note": "Diagnosed: all 55 hole errors from a per-pad 4.3 mm clearance in the footprint; DSN has only the pad-sized padstack at 0.254 clearance; call (a)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
