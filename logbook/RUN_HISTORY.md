@@ -597,3 +597,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-26 11:35 | referee | ok | 5 | 10/698 (118.3k) | 0 | 0 | 6a8c0120 | The three e13 runs of Router v40 are still going, so there are no results yet. The job (`… |
 | | logbook | | | | | | b49a10ea | run history and failures updated |
 
+job-wait e13-v41-20261027-020609 135
