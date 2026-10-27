@@ -11,8 +11,15 @@
  "why_budget": "launch; read and register; one spare for the read script's DRC switch",
  "why_new": "E148 ran the two routes side by side in one budget and lost on time (all 6 boards over budget, the arms slowed each other); this runs them one after the other in shares of the budget, with the pick on legal copper under the scorer's rules. The code is built; only the run and its read remain.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T19:21:07",
+   "cycle": "20261026-191637-c1",
+   "by": "builder",
+   "note": "launched e154seq job (jobs_seq.json, 2 parallel)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
