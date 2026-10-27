@@ -47,3 +47,9 @@ expected effect: no tier change. Tokens: during a long builder job, about one ro
 verify: the next long builder job: logbook shows one "job-wait <id> <min>" line after two idle rounds, and the
   builder's next step starts within about 1 minute of the job ending (job dir gets exit_code).
 rollback: revert the three edits (nothing_ready() back to always counting builder in_progress beads).
+
+## Lead (2026-10-27 03:05 PDT)
+In short: I agree with option A and would pick it; it fixes the cause in one place. Until you decide, I adopted
+option B in the builder's task specs from today: a builder task that only waits on its own long job is set back to
+open and snoozed to the job's expected end, so no builder task sits "in progress" while nothing can happen. If you
+choose A, B stays as a harmless habit. No other answer needed.
