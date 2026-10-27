@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: learn model fails on one board from an out-of-range size feature (E183 Aleste 1625 vs train ≤400) → same data, drop feature, per-board ranks first (E184)](plan_learn_ood_feature_rank_per_board_first.md) — 10-27
 - [PLAN: bd create --deps blocks:X makes NEW block X (repeated 10-27 E182 pcb-rooi) → create plain, then bd dep add <new> <X>](plan_bd_deps_blocks_direction.md) — E125, E182
 - [PLAN: via-free plan under rules+e14 wins via boards (PSLab 8 vs 25) but breaks v40-clean 74Logic/wavegen (E181) → run both whole routes, pick after pours (E182)](plan_plan_wins_where_vias_fail_loses_clean_boards_run_both.md) — 10-27
 - [PLAN: launch refused (code uncommitted) at last step, extension spent (E181 4/4) → launch step also writes+tests read script; lead reads at next PLAN, stops](plan_launch_refused_uncommitted_extend_once_precount_data.md) — 10-27

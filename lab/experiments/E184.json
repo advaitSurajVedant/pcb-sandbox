@@ -1,0 +1,56 @@
+{
+ "id": "E184",
+ "title": "Via-open ranker without board-size features: per-board ranks, tested held out on Aleste",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The E167 via predictor fails on Aleste only because board-size features (board_conns and any absolute count) lie outside the training range (train boards <=400 connections, Aleste 1625). With those removed and every feature turned into its rank within its own board, the same 167-board autopsy data ranks Aleste's via opens better than the crossing count, and keeps PSLab and 120-channel at least at E167's level. Use (later, after E182's verdict): send the top-ranked connections straight to a layer change in the via-free plan's leftover pass.",
+ "change": "s1 (foreground, no routing): retrain the E167 model on its 167 training boards with board-size features dropped and per-board rank features; score held out on Aleste, PSLab, 120-channel against the crossing count; write the model card. s2: if Aleste still under the crossing count, label 5+ non-dev boards over 1000 connections (Router v40, e14 time, one capped gpu-run job) and retrain; if the gate passes, a dry of the use on Aleste's saved session. s3: read.",
+ "check": "Pre-ruled: GO if on held-out Aleste the top-10% recall of its 55 via opens is at least the crossing count's 0.51 + 0.10 and AUC >= 0.84, and on PSLab and 120-channel AUC stays >= E167's (0.83, 0.80). If Aleste improves but stays under the crossing count: data is the part (s2 large-board labels). If Aleste does not move from 0.05: the board-size feature was not the cause; stop with the numbers.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E167 trained with absolute board-size features and never tested without them; E183 found board_conns out of range on 100% of Aleste. This removes the size features and ranks per board, changing no data.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T14:57:47",
+ "by": "lead",
+ "cycle": "20261027-145604-c1",
+ "similar": [
+  {
+   "id": "E183",
+   "score": 0.48
+  },
+  {
+   "id": "E162",
+   "score": 0.43
+  },
+  {
+   "id": "E167",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "via on pcbench__Aleste-520EX_aleste, kitspace_PSLab, kitspace_120-channel-test: 55, 57, 43 opens need a via (v40 e13 run 3); the E167 predictor finds 0.05 of Aleste's 55 in its top 10% (AUC 0.34) vs the crossing count's 0.51 (AUC 0.84); Aleste partial 0.9958",
+ "history": [
+  {
+   "when": "2026-10-27T14:57:47",
+   "by": "lead",
+   "cycle": "20261027-145604-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T14:58:18",
+   "by": "lead",
+   "cycle": "20261027-145604-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D009"
+ ]
+}
