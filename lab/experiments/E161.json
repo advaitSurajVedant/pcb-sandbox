@@ -11,8 +11,15 @@
  "why_budget": "code + dry, launch, read, one spare for the long Aleste run (about 2.7 hours at 6 s per connection)",
  "why_new": "E160's gate failed only on time under e13. The owner pre-approved one raise to 6 s per connection when boards end at their ceiling with free paths left, and four do (Aleste 30 free, PSLab 7, 120-channel 17, karabas 1). v40 keeps exactly its e13 time, so clean boards cannot change and no stop window is needed; the plan gets only the added half.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T23:35:29",
+   "cycle": "20261026-233032-c1",
+   "by": "builder",
+   "note": "code v40-then-plan hook; dry on 3 clean boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
