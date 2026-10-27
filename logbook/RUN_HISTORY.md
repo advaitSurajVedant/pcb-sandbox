@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-25 23:51 | referee | ok | 10 | 18/1.4k (262.8k) | 0 | 0 | 1c593332 | The E121 screen job is still running, so I scored nothing this step. It has finished 29 o… |
 | | logbook | | | | | | c4d10e46 | run history and failures updated |
 
+job-wait e13-v52-screen-20261026-174006 70
