@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T09:01:30",
+   "cycle": "20261027-085600-c1",
+   "by": "builder",
+   "note": "Read (informational, no board rules): 120ch model arm: 0 of its 30 free opens are among its 30 forced connections (0 even by net), 30 other; plain 12 free, 0 forced. PSLab model 1 of 6 forced (+2 same net), plain 0 of 7. Only 4 of 30 early vias are still in the model arm's routed 120ch board (neare…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
