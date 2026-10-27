@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: clean-up fix replay identical both arms (E156 seg vs whole delete, ExG 25/25 open) → loss upstream: 1-step diagnose switching Freerouting phases (E166)](plan_fix_arms_identical_loss_upstream_switch_phases.md) — 10-27
 - [PLAN: builder skipped re-specced task 2x (title said gpu-run launch, note said foreground replay: E156) → retitle + p0; sparse-label pilot → new label (E165)](plan_retitle_task_when_notes_change_step.md) — 10-27
 - [PLAN: gate passes by nets, fails by pre-set connections (E163 1 of 3) → hold pre-set unit, stop; side numbers (plan nets blame 9/13) name next label (E164 harm)](plan_preset_unit_holds_side_finding_names_next_label.md) — 10-27
 - [PLAN: why-new "10x data" from memory was false (E162 vs E145's 710 boards) → exp similar + read top lessons first; new learn = change label or use (E163)](plan_check_similar_before_why_new_data_scale_claim.md) — 10-27
@@ -62,26 +63,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [PLAN: builder ran s1 arms in-step bg (.sh &), died at step end, no JSON → p0 launch task (gpu-run in Done when), reopen read + dep on launch](plan_builder_bg_arms_died_launch_task_ahead_of_read.md) — E127 10-26
 - [PLAN: never re-run a runs/lead plan script (re-run linked D003/6/9 to E108 via a refusal's id, dup task) → fix by directive read --exp --note](plan_lead_script_never_rerun_side_effects.md) — E127 10-26
 - [PLAN: learned via spots lose live to the finisher's own plain spots (32 vs 36; window baseline was weaker) → stop, learn exp on the cause left (wires: bundle shifts, first-fit vs best gate)](plan_lead_script_never_rerun_side_effects.md) — E126→E127 10-26
-- [PLAN: learn gate + use test GO in one builder step (E126 2/4) → live-board test p0 w/ card in Done when; directive arm retargeted + dep after it](plan_learn_gate_and_use_go_one_step_live_next.md) — 10-26
-- [PLAN: learn exp over budget, never trained (GPU torch crash x2) → stop "training step failed", new exp same model CPU fg ≤5 epochs/cmd, eval split](plan_learn_never_trained_gpu_crash_restart_cpu.md) — E125→E126 10-26
-- [PLAN: train job crashed (torch bad_variant_access, pcbnew same process), last step, extended once → fix + CPU fg train + read same step; side arm to follow-up](plan_train_crash_last_step_cpu_foreground.md) — E125 10-25
-- [PLAN: training just started, read + next arm need the model → p0 prep task: held-out set, harness, plain arms; chain read→prep, arm→read](plan_training_running_split_read_plain_arms_first.md) — E125 10-25
-- [PLAN: job code written but gpu-run refused it (uncommitted), builder made p2 launch task → p0, chain read + directive arm, budget +3 once](plan_train_code_uncommitted_launch_next_step_budget.md) — E125 10-25
-- [PLAN: bd create --deps blocks:X makes the NEW task block X → create plain, then bd dep add <read> <launch>; check bd ready](plan_bd_deps_blocks_direction.md) — E125 10-25
-- [PLAN: owner clears a blocker (VERSION e13) → undefer parked referee tasks, dep candidate score on champion runs; diagnose read met → stop + learn exp](plan_owner_fixed_blocker_undefer_and_order_referee.md) — E125 10-25
-- [PLAN: version registered but builder's in-step bg dry died + no score task → lead makes "[E<n>] score" task, builder skips dry](plan_registered_version_dry_died_lead_makes_score_task.md) — E121 10-25
-- [PLAN: bd update --notes REPLACES notes → --append-notes; bundle test ties control + rejects name another cause → D003 rides as an arm of that fix](plan_bd_update_notes_replaces_use_append.md) — E124 10-25
-- [PLAN: diagnose has no 50% reason + cap full (E123 via 51/box 35 of 125) → extend once for the plain-baseline arm, name the slot the learn exp takes](plan_diagnose_no_majority_cap_full_extend_for_plain_baseline.md) — 10-25
-- [PLAN: directive measure reads 0 vs 0 where it can't apply (D003 in E123 windows) → reopen unrun exp (E117→E124) + control arm](plan_directive_measured_where_n_a_reopen_unrun_exp.md) — 10-25
-- [PLAN: main-bet bars met on a designer-board input (E121 via spots = oracle) → +2, STEP 0 gate w/o it, Referee launches after commit](plan_bars_met_on_oracle_input_rerun_without_referee_launch.md) — 10-25
-- [PLAN: learn pick gate fails again (E122 0.6%) but designer paths legal for 77/310 misses → diagnose search limit first (E123), D003 measure-only](plan_learn_gate_fails_candidates_missing_diagnose_search_limit.md) — 10-25
-- [PLAN: launch task closed → its read task ready while job runs ~25 min → defer read to est. end (like job's runs/jobs mtimes), other bet first](plan_read_ready_at_launch_defer_to_job_end.md) — E121 10-25
-- [PLAN: learn gate no headroom (E120 2%) but 199/623 designer conns had no candidate → stop, E122: window removal + laid-only label + designer-path replay by rule](plan_learn_gate_no_headroom_check_candidates_not_picks.md) — D003/6/9 10-25
-- [PLAN: fix passes alone, fails with all nets competing (E119 41/41 → 24/59, vias lost to earlier tracks) → stop, reserve-first exp (E121); note = exp step --note](plan_lone_fix_fails_under_competition_place_reserved_first.md) — 10-25
-- [PLAN: learn use fails at step reach (E115 tried 7/29, 1 vs plain 2) → stop; new learn exp changes signal+env: nets removed from designer boards, partial-score label (E120)](plan_learn_use_fails_at_reach_change_signal_restore_env.md) — D003/6/9 10-25
-- [PLAN: pad exit lays nets only through other pads' mask (E118 31/41, all solder_mask_bridge = counted) → stop, copy designer's via-in-pad (E119)](plan_exit_fails_on_mask_bridge_copy_designer_via_in_pad.md) — 10-25
-- [PLAN: owner "accepted" lowering eval/VERSION (e099→e13) but file unchanged: tools/pcb release_in only raises → ask hand edit or e100](plan_accept_tool_only_raises_version.md) — d7l7 10-26
-- [PLAN: diagnose names main-bet fix but cap 3 full (lab.py dies) → stop unstarted low-value exp (E117), fold its directive into an open exp's desc (D003→E115)](plan_cap_full_main_bet_needs_slot_fold_directive.md) — E118 10-25
+- [Older entries (20, moved 2026-10-27, from 'PLAN: learn gate + use test GO in one buil' on)](index_older_2026-10-27.md) — rg there first
 - [Older entries (47, moved 2026-10-26, from 'PLAN: fix left the same rejects with ident' on)](index_older_2026-10-26.md) — rg there first
 - [Older entries (32, moved 2026-10-25, from 'PLAN: learn bet → count designer copper on' on)](index_older_2026-10-25.md) — rg there first
 - [Older entries (38, moved 2026-10-24 b, from 'REVIEW: last milestone needs a line gate' on)](index_older_2026-10-24b.md) — rg there first

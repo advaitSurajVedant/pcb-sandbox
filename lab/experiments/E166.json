@@ -1,0 +1,56 @@
+{
+ "id": "E166",
+ "title": "Which Freerouting phase puts ExG and P8000 wires closer than the rule: routing passes, optimizer or fan-out",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting's illegal copper (ExG 100 DRC errors, 18 shorts; P8000 enough for legalize to cut 137 pieces) comes from one phase we can switch off, the optimizer or the fan-out, not from the routing passes",
+ "change": "None to the router. On the DSN Router v40 gives Freerouting's first pass on ExG and P8000: run Freerouting 2.4.1 three ways, same time limit and threads as v40: (A) as now, (B) optimizer off, (C) fan-out off; import each session the router's way; count under the board's own rules (eval.drc, as legalize does, not plain kicad-cli) clearance errors, shorts and open connections before legalize",
+ "check": "Pre-rule: (a) B or C cuts errors plus shorts by at least half on both boards with at most 3 more opens before legalize: next a bug-fix experiment with that switch in every Freerouting pass, all boards. (b) all arms within 20 percent of A: the routing passes place it; next check how Freerouting reads the DSN clearance for U1's fan-out class. (c) else: table, the lead decides",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E147 sorted ExG's breaks by rule and E150 ruled out width and import; neither ran Freerouting with its own phases switched, which is what this measures",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T00:49:38",
+ "by": "lead",
+ "cycle": "20261027-004727-c1",
+ "similar": [
+  {
+   "id": "E147",
+   "score": 0.38
+  },
+  {
+   "id": "E150",
+   "score": 0.34
+  },
+  {
+   "id": "E081",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "free and wires on OpenHardwareExG_Shield, P8000_WDC_Emulator: Freerouting returns ExG with 1 open but 100 DRC errors and 18 shorts, legalize cuts 81 pieces and leaves 25 open; P8000: 137 cut, 40 DRC left, 29 open; deleting only bad segments changes nothing (E156)",
+ "history": [
+  {
+   "when": "2026-10-27T00:49:38",
+   "by": "lead",
+   "cycle": "20261027-004727-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T00:50:03",
+   "by": "lead",
+   "cycle": "20261027-004727-c1",
+   "what": "also carries out D011"
+  }
+ ],
+ "directives": [
+  "D011"
+ ]
+}

@@ -25,11 +25,11 @@
    "note": "stage replay: legalize off vs segments on saved snapshots"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed is the premise that legalize over-deletes: on saved Freerouting outputs, deleting only the DRC-bad segments gave the same boards as deleting whole wires (P8000 137 deleted, 40 DRC, 29 open both ways; Aleste 32 deleted, 747 open both ways; ExG 81 vs 77 deleted, 25 open both ways, 11-12 DRC left). The loss is Freerouting's own illegal copper (ExG 100 DRC, 18 shorts before legal…",
  "created": "2026-10-26T22:29:26",
  "by": "lead",
  "cycle": "20261026-222559-c1",
@@ -47,6 +47,13 @@
    "by": "lead",
    "cycle": "20261026-222559-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-27T00:49:16",
+   "by": "lead",
+   "cycle": "20261027-004727-c1",
+   "what": "stopped: The part that failed is the premise that legalize over-deletes: on saved Freerouting outputs, deleting only the DRC-bad segments gave the same boards as deleting whole wires (P8000 137 deleted, 40 DRC, 29 open both ways; Aleste 32 deleted, 747 open both ways; ExG 81 vs 77 deleted, 25 open…"
   }
- ]
+ ],
+ "ended": "2026-10-27T00:49:16"
 }
