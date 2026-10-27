@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: launch refused (code uncommitted) at last step, extension spent (E181 4/4) → launch step also writes+tests read script; lead reads at next PLAN, stops](plan_launch_refused_uncommitted_extend_once_precount_data.md) — 10-27
 - [PLAN: told owner "bus plan works" from a run-both rerun whose plan never ran (E176: no designer file, gains = e14 time) → check per-route log lines; compare at equal time (E181)](plan_run_both_gain_check_second_route_ran.md) — 10-27
 - [PLAN: run-both NO-GO read with pick.json from the earlier void run (E176 08:32 vs score 10:03) → mtime check; next exp step 1 scores each route's saved board (E181)](plan_stale_pick_record_check_mtime_before_lesson.md) — 10-27
 - [PLAN: driver ran 4 empty rounds (builder in_progress + referee ready, all waiting on a job) → open+defer to job end Z, bd dep add; check bd ready []](plan_idle_rounds_defer_inprogress_and_dep_ready.md) — 10-27
