@@ -11,8 +11,15 @@
  "why_budget": "code+dry, launch, read",
  "why_new": "E149 let the probability threshold set the share (82% on PSLab, 0% on 120-channel); this fixes the share at crossing ranking's best per board and tests only which nets the model picks against crossings.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T19:01:35",
+   "cycle": "20261026-185550-c1",
+   "by": "builder",
+   "note": "code M arms, dry vs crossing rank, jobs.json"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

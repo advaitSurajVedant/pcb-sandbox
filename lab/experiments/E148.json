@@ -41,6 +41,12 @@
    "cycle": "20261026-170146-c1",
    "by": "builder",
    "note": "planner margin, legal-only key, sequential arms, dried"
+  },
+  {
+   "when": "2026-10-26T19:01:35",
+   "cycle": "20261026-185550-c1",
+   "by": "builder",
+   "note": "launch pending: gpu-run needs committed code; launcher router/e148_seq_main.py"
   }
  ],
  "status": "running",

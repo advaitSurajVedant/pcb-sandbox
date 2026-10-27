@@ -73,7 +73,7 @@ def take(plan, arm, inp=None, dry=False):
         st["L_unscored"] = sum(1 for n in items if n not in pr)
         st["L_thr"] = thr
         st["sel_nets"] = len(rem)
-    if arm == "N" or arm.startswith("K"):
+    if arm == "N" or arm[:1] in ("K", "M"):
         rem = set()
         uids = {n: {t.m_Uuid.AsString() for t in items[n]} for n in items}
         code = {n: items[n][0].GetNetCode() for n in items}   # autopsy's net id = KiCad net code
@@ -94,7 +94,7 @@ def take(plan, arm, inp=None, dry=False):
                 if per:
                     rem |= min((per.get(l_, set()) for l_ in layers), key=len)
         else:   # K<pct>: rank nets by left connections crossed; take back from the top until pct% of planned connections are gone
-            pct = float(arm[1:] or 25)
+            pct = float(arm[1:] or 25)   # K<pct> ranks by crossings; M<pct> (E153) by the one-layer model: lowest probability goes back first
             # planned connections = open ones on the plan board with every planned wire removed, minus those left (independent of how the input parses)
             import tempfile
             tmp = str(Path(tempfile.mkdtemp()) / "w.kicad_pcb")
@@ -120,7 +120,13 @@ def take(plan, arm, inp=None, dry=False):
                 return len(A.ratsnest(A.parse_board(tmp))) - len(left)
             gone = 0
             cap = pct / 100.0 * tot
-            for n in sorted(score, key=lambda k_: -score[k_]):   # greedy by crossings; skip a net that would pass the cap
+            order = sorted(score, key=lambda k_: -score[k_])
+            if arm[0] == "M":   # E153: same share and same greedy cap, ranked by model probability (unscored nets last); every planned net is a candidate
+                import os
+                pr = json.load(open(os.environ["PCB_E149_P"]))
+                st["M_unscored"] = sum(1 for n in items if n not in pr)
+                order = sorted(items, key=lambda k_: (pr.get(k_, 1.0), -score.get(k_, 0)))
+            for n in order:   # greedy; skip a net that would pass the cap
                 if gone >= cap:
                     break
                 w = weight_of(n)
@@ -153,6 +159,8 @@ def take(plan, arm, inp=None, dry=False):
         st["U_nets"] = len(rem)
     st["removed_items"] = sum(len(items[n]) for n in rem)
     st["nets"] = sorted(rem)[:40]
+    if dry:
+        st["nets_all"] = sorted(rem)
     for n in rem:
         for t in items[n]:
             b.Remove(t)
