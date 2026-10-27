@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E151 located the copper under one DRC call without asking which rules that call used; nobody compared the reads' DRC with legalize's and the evaluator's on the same board",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T17:37:29",
+   "cycle": "20261026-173354-c1",
+   "by": "builder",
+   "note": "measure PSLab plan copper under evaluator DRC vs default"
+  },
+  {
+   "when": "2026-10-26T17:38:48",
+   "cycle": "20261026-173354-c1",
+   "by": "builder",
+   "note": "ruling (a): evaluator DRC 0 clearance errors on pre-margin PSLab plan boards (rules: Default 0.156 from work input.kicad_pro); plain kicad-cli without pro used 0.2 default -> 451-454. See runs/builder/e152/s1.json"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
