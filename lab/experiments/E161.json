@@ -41,6 +41,18 @@
    "cycle": "20261027-030604-c1",
    "by": "builder",
    "note": "launch 4-at-once relaunch of PSLab and 120-channel"
+  },
+  {
+   "when": "2026-10-27T03:55:28",
+   "cycle": "20261027-035352-c1",
+   "by": "builder",
+   "note": "read 4-at-once relaunch (sn0j)"
+  },
+  {
+   "when": "2026-10-27T03:56:20",
+   "cycle": "20261027-035352-c1",
+   "by": "builder",
+   "note": "STOP. 4-at-once, board rules: PSLab plan 10 open/8 err (v40 same run 140 [load damaged vs 62], v40x2 108) ok; 120ch plan 47 open > bar 45, 1 err vs 0, v40x2 39 (fewer). 0 shorts. Plan board on 74Logic has 393 clearance+9 track_width errors vs v40 ref 0 (illegal copper); nunchuk 7 track_width; Horti…"
   }
  ],
  "status": "running",
