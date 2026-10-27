@@ -35,6 +35,12 @@
    "cycle": "20261027-040918-c1",
    "by": "builder",
    "note": "launched data run e167-20261027-041130, 16 at once, expected ~2.25h"
+  },
+  {
+   "when": "2026-10-27T06:34:58",
+   "cycle": "20261027-063043-c1",
+   "by": "builder",
+   "note": "read rows, data gate, train model vs crossing baseline"
   }
  ],
  "status": "running",
@@ -79,9 +85,27 @@
    "by": "lead",
    "cycle": "20261027-011535-c1",
    "what": "budget +1: correction, not an extension: the builder logged step 1 twice in cycle 20261027-010726-c1 (one builder step)"
+  },
+  {
+   "when": "2026-10-27T06:36:28",
+   "by": "builder",
+   "cycle": "20261027-063043-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
  ],
  "directives": [
   "D009"
- ]
+ ],
+ "card": {
+  "task": "For each connection of a board before routing, predict whether Router v40 will leave it open for want of a via",
+  "inputs": "Plain geometry: length, ratsnest crossings, pad density, pitch, edge distance, mask and through-hole at both ends, layer count, connections on the board",
+  "label": "Autopsy cause 'via' of each connection after Router v40 runs on 167 training boards (47864 rows, 1674 via-open)",
+  "data": "167 training boards, leave-one-board-out; 81 boards have a positive; dev-v2 target boards not in the data",
+  "metric": "held-out-board AUC (mean over 81 boards)",
+  "baseline_name": "ratsnest crossing count",
+  "why_failed": "Held-out is leave-one-board-out so the train figure equals it; top-50 recall on PSLab/120ch/Aleste not measured (they are dev boards with no rows); labels are one router run, some run noise",
+  "baseline": 0.533,
+  "train": 0.765,
+  "heldout": 0.765
+ }
 }
