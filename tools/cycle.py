@@ -273,9 +273,19 @@ def live_job():
     return None
 
 
-def nothing_ready():
+def idle_twice():
+    """True when the last two cycles' builder and referee steps changed no files (HEALTH history)."""
+    try:
+        hist = json.loads(HEALTH.read_text())
+    except (OSError, json.JSONDecodeError):
+        return False
+    return len(hist) >= 2 and all(h.get("progress", 1) == 0 for h in hist[-2:])
+
+
+def nothing_ready(count_builder=True):
     """True when bd lists no ready builder or referee task and no builder task in_progress (referee in_progress
-    beads don't count). Any bd failure counts as work ready, so the cycle runs."""
+    beads don't count; builder ones neither when count_builder is False). Any bd failure counts as work ready, so the
+    cycle runs."""
     for role in ("builder", "referee"):
         try:
             p = subprocess.run(["bd", "ready", "-l", f"role:{role}", "--json"], cwd=ROOT, capture_output=True,
@@ -284,7 +294,7 @@ def nothing_ready():
                 return False
         except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError):
             return False
-    if in_progress_beads("builder"):
+    if count_builder and in_progress_beads("builder"):
         return False
     return True
 
@@ -315,9 +325,10 @@ def job_wait(args):
     Returns (job id, minutes waited), or None when it didn't wait."""
     job, t0 = None, time.time()
     deadline = t0 + args.job_wait_min * 60
+    idle = idle_twice()
     while time.time() < deadline and not STOP.exists():
         cur = live_job()
-        if not cur or inputs_changed() or not nothing_ready():
+        if not cur or (job and cur != job) or inputs_changed() or not nothing_ready(count_builder=not idle):
             break
         if not job:
             print(f"job {cur} is running and no task is ready; waiting up to {args.job_wait_min} min", flush=True)
