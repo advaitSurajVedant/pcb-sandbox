@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "The owner wants more thought on the training data and method before training, looking at similar programs, not quick small runs.",
- "plan": "E167 trained on 167 boards' worth of our own router's failures and beat the plain guess on 2 of 3 held-out boards (fails on Aleste). E177 tests its use in the router against a plain-guess arm with the same number of changes. First step: the builder writes the step and a dry check this or next cycle.",
+ "reading": "Think harder about the data and the training method for the learned models, and learn from similar programs, so the network actually helps routing.",
+ "plan": "E180: the via predictor trained on our own runs' autopsies ranks the right connections; E179 showed its forced layer changes block other nets. E180 forces only its top 10, under the boards' design rules, against plain Router v40 and the plain guess; first step (code + dry picks) runs this cycle.",
  "question": "",
  "experiments": [
   "E076",
@@ -34,7 +34,8 @@
   "E165",
   "E167",
   "E177",
-  "E179"
+  "E179",
+  "E180"
  ],
  "result": "",
  "owner_note": "",
@@ -290,6 +291,18 @@
    "by": "lead",
    "cycle": "20261027-085600-c1",
    "what": "experiment E179: Where the via predictor's forced layer changes lose 120-channel's connections: the forced ones or their neighbours"
+  },
+  {
+   "when": "2026-10-27T09:05:01",
+   "by": "lead",
+   "cycle": "20261027-090254-c1",
+   "what": "experiment E180: Via predictor, lighter use: early layer change on its top 10 only, under the boards' design rules"
+  },
+  {
+   "when": "2026-10-27T09:05:35",
+   "by": "lead",
+   "cycle": "20261027-090254-c1",
+   "what": "read: E180: the via predictor trained on our own runs' autopsies ranks the right connections; E179 showed its forced layer changes block other nets. E180 forces only its top 10, under the boards' design rules, against plain Router v40 and the plain guess; first step (code + dry picks) runs this cyc…"
   }
  ]
 }
