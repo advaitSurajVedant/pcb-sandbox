@@ -662,6 +662,9 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
             text = keepout.clamp_dsn(text, {**minima, "min_clearance": max(minima.get("min_clearance", 0), clr_floor)})
     text, info["edge_keepouts_grown"] = keepout.inflate_edge_keepouts(text, minima.get("min_copper_edge_clearance", 0))
     text, info["board_rules"] = board_rules.apply_board_rules(text, sexpr.parse_file(inp), minima)
+    if os.environ.get("PCB_E177") in ("model", "plain"):  # E177 (default off): early layer change (a via beside the pad) for the top 30 picks
+        from router.fr_keepout import e177
+        text, info["e177"] = e177.apply(text, inp, max(minima.get("min_clearance", 0.0), clr_floor, 0.2))
     if os.environ.get("PCB_LAYER_PLAN") == "1":  # E142 (default off): in-order bundle nets on one layer, their crossers on the other
         from router.fr_keepout import e142_layers
         info["layer_plan"] = _e142_plan(inp, text)
