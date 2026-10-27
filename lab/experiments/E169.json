@@ -1,0 +1,47 @@
+{
+ "id": "E169",
+ "title": "Import bug fix: widen Freerouting's necked wires only as far as the gap allows",
+ "directive": "D011",
+ "line": "",
+ "lever": "fr-wrapper",
+ "hypothesis": "Freerouting's necked wires are legal as it writes them; widening a wire that is more than 10 um under its class width only up to the width its gaps allow (never below the board's minimum track width) removes most of ExG's track errors and all 18 shorts, so legalize deletes fewer wires and ExG ends with fewer opens, with no change on boards Freerouting does not neck",
+ "change": "In widen_ses_to_class only: a wire within 10 um of its class width is widened as now (the v25 case, 0.2498 for 0.254); a wire more than 10 um under it is widened to the largest width up to its class width that keeps the board clearance to every other net's wires, vias and pads, and at least to the board's minimum track width. Nothing else changes. New version v41 = v40 + this fix, registered with its map.",
+ "check": "Pre-rule. Step 1 (foreground, stored sessions, then one full v41 run each on ExG and P8000): on E168's saved ExG arm A session, fixed vs current import under eval.drc with the board's rules: GO if track-track errors plus shorts fall from 61 to at most 6, track-pad errors from 39 to at most 10, no new track-width errors, and after legalize fewer opens than the current import on the same session; P8000 no worse (74 errors, 2 opens). Also count, on every stored v40 Freerouting session, the wires more than 10 um under class width per board (which boards it touches). NO-GO if errors plus shorts fall by less than half: stop, the lesson names what is left. Verdict: the Referee scores v41 against v40 on dev-v2 under the current scorer, 3 runs; WIN if clean boards rise or ExG's opens fall with no…",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E001 and v25 added the widening (track-width errors); E150 compared widths on ExG's first pass only and missed the necked wires; E168 measured that the gap is lost in our widen, not in Freerouting. No past step changed the widen rule.",
+ "bugfix": "widen_ses_to_class (router/fr_keepout/keepout.py, v25) widens every wire to its net's class width; on ExG it widens 56 wires Freerouting deliberately necked to 0.2488 mm back to 0.508 mm and turns legal 0.25 mm gaps into 0.119 mm ones (E168)",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T01:49:17",
+ "by": "lead",
+ "cycle": "20261027-014705-c1",
+ "similar": [
+  {
+   "id": "E150",
+   "score": 0.44
+  },
+  {
+   "id": "E001",
+   "score": 0.41
+  },
+  {
+   "id": "E088",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "free and walled on OpenHardwareExG_Shield: 19 open (free 9, walled 9); Freerouting's own session is legal (43 track-track gaps all at least 0.2032 mm) but our widen of 56 necked wires leaves 100 DRC errors and 18 shorts, and legalize then deletes those wires",
+ "history": [
+  {
+   "when": "2026-10-27T01:49:17",
+   "by": "lead",
+   "cycle": "20261027-014705-c1",
+   "what": "created"
+  }
+ ]
+}

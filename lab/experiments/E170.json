@@ -1,0 +1,47 @@
+{
+ "id": "E170",
+ "title": "Does Freerouting know P8000's 4.3 mm hole clearance: count where its 55 hole errors come from",
+ "directive": "D011",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The DSN we give Freerouting has no keep-out for P8000's unplated holes at their 4.3 mm clearance, so Freerouting routes through rings it cannot see and legalize deletes the wires",
+ "change": "None to the router. On E168's saved P8000 arm A run (runs/builder/e168/, scripts/e168_run.py): for each of the 55 hole-clearance errors, which hole, its drill, the clearance KiCad applies and where that rule comes from (pad, footprint, net class, board setup or a custom rule file); whether the DSN holds a keep-out or padstack for that hole and of what size; and how many of P8000's scored open connections are on nets whose wires legalize deleted for hole, edge or courtyard errors",
+ "check": "Pre-rule: (a) the DSN has no keep-out (or a smaller one) for at least half the holes with errors: next a bug fix in the DSN export that adds a keep-out ring of hole plus clearance, all boards. (b) the DSN has the right keep-outs and Freerouting still crosses them: next a check of how Freerouting reads keep-outs. (c) the clearance comes from a rule the scorer applies but the board's own design rules do not name (a scorer mismatch): an RFC to the Referee. (d) else the table, the lead decides. Also report how many of the 17 opens the hole, edge and courtyard deletions explain.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T01:49:30",
+ "by": "lead",
+ "cycle": "20261027-014705-c1",
+ "similar": [
+  {
+   "id": "E012",
+   "score": 0.4
+  },
+  {
+   "id": "E147",
+   "score": 0.32
+  },
+  {
+   "id": "E081",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000_WDC_Emulator: 17 open (wires 15, free 2); Freerouting's own copper has 74 DRC errors, 55 of them hole clearance around unplated (NPTH) holes with a 4.3 mm rule, 10 board edge, 7 courtyard; legalize deletes those wires",
+ "history": [
+  {
+   "when": "2026-10-27T01:49:30",
+   "by": "lead",
+   "cycle": "20261027-014705-c1",
+   "what": "created"
+  }
+ ]
+}

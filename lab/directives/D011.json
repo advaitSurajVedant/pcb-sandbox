@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 25 (pcb 8.2)",
  "status": "planned",
  "reading": "The owner asks why every board had the same 10-minute cap; a board's time should grow with how complex it is, not be one flat number, and the program should not stop while it can still do more.",
- "plan": "E166 stopped: switching off Freerouting's tidy-up pass changed nothing and its fan-out pass cut no more than a fifth of the bad wires, so its main routing passes lay them, while it believes they are legal. E168 (one step) measures whether Freerouting itself puts them 0.119 mm apart or our import moves them, and tries a wider spacing rule; the answer names a bug fix that keeps the wires the extra time lays. The raise to 6 s per connection (at most 4 hours a board) is ready and waits only on the owner writing e14; E161 uses the added time and its plain-router-with-double-time control measures what time alone gives.",
+ "plan": "Time now grows with the board (the 6 s per connection rule waits for the owner's switch-on of scorer e14). Part of each board's time is wasted: the check of Freerouting's own file (E168) showed its ExG wires are legal, and our read-back widens 56 thin wires to full width, eats the gap and makes 100 rule errors and 18 shorts that the clean-up then deletes. E169 fixes that read-back (widen only as far as the gap allows), first on ExG's saved file this cycle, then the Referee scores it. E170 checks, in one step, why P8000's wires cross the 4.3 mm ring around its unplated holes.",
  "question": "",
  "experiments": [
   "E099",
@@ -18,7 +18,9 @@
   "E156",
   "E161",
   "E166",
-  "E168"
+  "E168",
+  "E169",
+  "E170"
  ],
  "result": "",
  "owner_note": "pcb 8.2's time plan (program.md, Goal contract and How we work (8.2); docs/PCB_TIME.md): each board gets 3 s per required connection, at least 10 minutes and at most 2 hours (Aleste about 83 minutes), in a new scoring release (e13); inside the router every time limit is a share of that budget and loops stop on no progress, not on the clock. In Router v40's runs 416 of 694 open connections still had a free path when the large boards hit the 600 s cap.",
@@ -136,6 +138,30 @@
    "by": "lead",
    "cycle": "20261027-010726-c1",
    "what": "read: E166 stopped: switching off Freerouting's tidy-up pass changed nothing and its fan-out pass cut no more than a fifth of the bad wires, so its main routing passes lay them, while it believes they are legal. E168 (one step) measures whether Freerouting itself puts them 0.119 mm apart or our imp…"
+  },
+  {
+   "when": "2026-10-27T01:49:17",
+   "by": "lead",
+   "cycle": "20261027-014705-c1",
+   "what": "experiment E169: Import bug fix: widen Freerouting's necked wires only as far as the gap allows"
+  },
+  {
+   "when": "2026-10-27T01:49:30",
+   "by": "lead",
+   "cycle": "20261027-014705-c1",
+   "what": "experiment E170: Does Freerouting know P8000's 4.3 mm hole clearance: count where its 55 hole errors come from"
+  },
+  {
+   "when": "2026-10-27T01:49:41",
+   "by": "lead",
+   "cycle": "20261027-014705-c1",
+   "what": "read: Time now grows with the board (the 6 s per connection rule waits for the owner's switch-on of scorer e14). Part of each board's time is wasted: the check of Freerouting's own file (E168) showed its ExG wires are legal, and our read-back widens 56 thin wires to full width, eats the gap and mak…"
+  },
+  {
+   "when": "2026-10-27T01:49:41",
+   "by": "lead",
+   "cycle": "20261027-014705-c1",
+   "what": "read: Time now grows with the board (the 6 s per connection rule waits for the owner's switch-on of scorer e14). Part of each board's time is wasted: the check of Freerouting's own file (E168) showed its ExG wires are legal, and our read-back widens 56 thin wires to full width, eats the gap and mak…"
   }
  ]
 }
