@@ -97,11 +97,18 @@
    "by": "lead",
    "cycle": "20261026-222108-c1",
    "what": "budget +1: the one extension: step 4 launches the 6-board job (about 45 min); its read lands in the next builder step, since nobody waits on a job inside a turn"
+  },
+  {
+   "when": "2026-10-26T22:29:26",
+   "by": "lead",
+   "cycle": "20261026-222559-c1",
+   "what": "also carries out D005"
   }
  ],
  "directives": [
   "D002",
   "D003",
-  "D012"
+  "D012",
+  "D005"
  ]
 }

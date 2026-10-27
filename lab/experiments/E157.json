@@ -1,0 +1,56 @@
+{
+ "id": "E157",
+ "title": "Learned plan order from our own planner's runs: many cheap planner-only runs per board make the labels E141 lacked",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The via-free planner's order (which bundles it lays first) decides which nets it lays without vias and which it walls in; a small model trained on many planner-only runs with random orders, labelled by the partial score of the planned board and its legally laid connections, picks orders that lay more on boards it never saw than the current order does.",
+ "change": "Step 1, data first, no training: time one planner-only run (no Freerouting) and measure the spread of legally laid connections and partial score (tools/autopsy.py partial) over 20 random bundle orders on 3 training boards (not PSLab, 120-channel, karabas-nano). Step 2: a gpu-run job makes the runs on the training boards (dev boards not used for the check and unrouted designer boards). Step 3: a small ranker over bundle features (pins, span, crossings, sides, E145's one-layer probability), baselines current order and crossing count, card. Step 4: use test with 15% take-back.",
+ "check": "Pre-rule step 1: STOP if the laid-legal spread over 20 orders is under 5% of planned connections on all 3 boards, or one planner run takes over 120 s. Final: on PSLab, 120-channel and karabas-nano (held out), learned order plus 15% take-back leaves at least 20% fewer open connections than the current order at the same share on 2 of 3 boards, none worse by more than 10%, 0 shorts and 0 clearance errors under eval.drc with the scorer's rules; card with train and held-out numbers.",
+ "budget": 4,
+ "why_budget": "data and spread, data job, train and card, use test",
+ "why_new": "E141 learned blockers from 18 boards with a few runs each (too few labels); E149/E153 reused a designer-taught model for the take-back. This makes its own labels from many cheap planner-only runs per board and learns the plan's order, not the take-back.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T22:29:26",
+ "by": "lead",
+ "cycle": "20261026-222559-c1",
+ "similar": [
+  {
+   "id": "E064",
+   "score": 0.55
+  },
+  {
+   "id": "E132",
+   "score": 0.44
+  },
+  {
+   "id": "E134",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_PSLab, karabas-nano: the via-free plan's own wires wall other nets in; with crossing-ranked take-back PSLab leaves 11 open at 15% and karabas-nano 31 at 72% (E140), the designer-taught ranking 16 and 71 (E153)",
+ "history": [
+  {
+   "when": "2026-10-26T22:29:26",
+   "by": "lead",
+   "cycle": "20261026-222559-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T22:29:26",
+   "by": "lead",
+   "cycle": "20261026-222559-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D009"
+ ]
+}

@@ -4,8 +4,8 @@
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Progress has stalled on repeats; make a major change and follow the owner's advice more closely.",
- "plan": "The major change now is the time plan: each board gets time in proportion to its size. E108 gives the time of a reroute step that connected nothing on big boards back to the repair steps and the pour; its test on Aleste and karabas ends about 02:15 UTC.",
+ "reading": "The owner says the lab kept repeating the same thing; something major has to change and the lab must follow their advice more closely.",
+ "plan": "Three changes now, each from the owner's advice: E155 picks per board, before routing, whether to route with the via-free plan and gives it the whole time (its read lands next step); E156 stops the clean-up deleting whole wires (time advice); E157 makes its own training data instead of reusing 18 boards (training advice).",
  "question": "",
  "experiments": [
   "E060",
@@ -31,7 +31,8 @@
   "E094",
   "E095",
   "E099",
-  "E108"
+  "E108",
+  "E155"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -197,6 +198,12 @@
    "by": "lead",
    "cycle": "20261025-175005-c1",
    "what": "read: The major change now is the time plan: each board gets time in proportion to its size. E108 gives the time of a reroute step that connected nothing on big boards back to the repair steps and the pour; its test on Aleste and karabas ends about 02:15 UTC."
+  },
+  {
+   "when": "2026-10-26T22:29:26",
+   "by": "lead",
+   "cycle": "20261026-222559-c1",
+   "what": "read: Three changes now, each from the owner's advice: E155 picks per board, before routing, whether to route with the via-free plan and gives it the whole time (its read lands next step); E156 stops the clean-up deleting whole wires (time advice); E157 makes its own training data instead of reusin…"
   }
  ]
 }

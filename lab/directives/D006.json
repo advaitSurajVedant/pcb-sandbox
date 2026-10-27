@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before more training, think harder about the data and the training method, and look at how similar programs in other fields learn.",
- "plan": "Stopped: holding the nets the learned model names to one layer. The model is good (it tells which nets a designer keeps on one layer right 82% of the time, balanced, on 126 designers' boards it never saw; the plain rules 62% and 53%), but the hold walled other nets in (karabas-nano 36 open against 19). Next (E149): the same model decides which wires of the via-free plan stay, so the share taken back differs per board. First step: run the model on the test boards and build the switch.",
+ "reading": "The owner wants more thought on the training data and method before training, looking at how similar programs learn routing.",
+ "plan": "Two designer-taught uses failed (E149, E153): the model knows designers, not our plan. E157 makes its own data, many cheap planner-only runs per board with different orders, as learned routing-order work does; step 1 measures whether order matters before any training.",
  "question": "",
  "experiments": [
   "E076",
@@ -25,7 +25,8 @@
   "E141",
   "E145",
   "E149",
-  "E153"
+  "E153",
+  "E157"
  ],
  "result": "",
  "owner_note": "",
@@ -203,6 +204,18 @@
    "by": "lead",
    "cycle": "20261026-185550-c1",
    "what": "experiment E153: Learned ranking at a fixed take-back share: the one-layer model, not crossing counts, picks which via-free plan nets go back to Freerouting"
+  },
+  {
+   "when": "2026-10-26T22:29:26",
+   "by": "lead",
+   "cycle": "20261026-222559-c1",
+   "what": "experiment E157: Learned plan order from our own planner's runs: many cheap planner-only runs per board make the labels E141 lacked"
+  },
+  {
+   "when": "2026-10-26T22:29:26",
+   "by": "lead",
+   "cycle": "20261026-222559-c1",
+   "what": "read: Two designer-taught uses failed (E149, E153): the model knows designers, not our plan. E157 makes its own data, many cheap planner-only runs per board with different orders, as learned routing-order work does; step 1 measures whether order matters before any training."
   }
  ]
 }

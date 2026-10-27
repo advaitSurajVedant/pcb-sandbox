@@ -25,11 +25,11 @@
    "note": "STOP: learned ranking left PSLab 16 open (crossing 11), 120-channel 45 (4), karabas 71 (31), PSLab 519 clearance errors; worse on 3 of 3, needed 20 percent fewer on 2. Data runs/builder/e153/s3.json"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The ranking is the part that failed: at crossing ranking's best share per board, taking back the via-free plan nets with the lowest designer-taught one-layer probability left PSLab 16 open (crossing ranking 11), 120-channel 45 (4) and karabas-nano 71 (31), with 519 clearance errors on PSLab: worse on 3 of 3 boards (the check needed 20% fewer on 2). The model tells which nets a designer keeps on o…",
  "created": "2026-10-26T18:58:23",
  "by": "lead",
  "cycle": "20261026-185550-c1",
@@ -67,10 +67,17 @@
    "by": "lead",
    "cycle": "20261026-185550-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-26T22:29:26",
+   "by": "lead",
+   "cycle": "20261026-222559-c1",
+   "what": "stopped: The ranking is the part that failed: at crossing ranking's best share per board, taking back the via-free plan nets with the lowest designer-taught one-layer probability left PSLab 16 open (crossing ranking 11), 120-channel 45 (4) and karabas-nano 71 (31), with 519 clearance errors on PSLa…"
   }
  ],
  "directives": [
   "D009",
   "D012"
- ]
+ ],
+ "ended": "2026-10-26T22:29:26"
 }
