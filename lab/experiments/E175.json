@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E174 measured that legalize, not Freerouting's stop, loses 50 connections on the plan path; E151 found 120-channel's planner copper legal, and E161's run predates v41's import fix, so this is the first replay of the plan path's own session through the fixed import.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T06:46:55",
+   "cycle": "20261027-064344-c1",
+   "by": "builder",
+   "note": "replay saved plan session through v41 import + legalize"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
