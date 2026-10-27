@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T07:29:17",
+   "cycle": "20261027-072634-c1",
+   "by": "builder",
+   "note": "replay v41 import on 3 boards"
+  },
+  {
+   "when": "2026-10-27T07:34:35",
+   "cycle": "20261027-072634-c1",
+   "by": "builder",
+   "note": "replay: raw session opens 2/2/12 (beast,deskbot,flypi) identical under none/v40/v41 import and after legalize; full route() v40-vs-v41 import opens 0/0, 2/2, 10/9. No copper lost by v41 read-back"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
