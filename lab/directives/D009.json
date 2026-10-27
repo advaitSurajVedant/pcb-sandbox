@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "The owner wants the network to learn from a score that gives a half-finished board partial credit, not only clean or not clean.",
- "plan": "E167's predictor learned from each connection's outcome in our own runs (routed, or open with its cause) and passed on 2 of 3 boards it never saw. E177 now uses it inside the router: its top 30 connections per board get an early layer change, checked against the plain guess on PSLab and 120-channel. First step: the builder writes the step and a dry check.",
+ "reading": "The owner wants the network to learn from partial progress: a half-finished board should score partly well, so its labels measure how far a board got, not only whether it ended clean.",
+ "plan": "E177's predictor, trained on each connection's outcome in our own runs, ranked via-needing connections well on 120-channel but its forced early vias added free opens. Diagnose E179 reads whether those opens are the forced connections themselves; the next learning test changes the use by that reading (the model marks connections and Freerouting places the via, or fewer vias outside busy channels), checked against a plain guess on the partial score.",
  "question": "",
  "experiments": [
   "E076",
@@ -32,7 +32,8 @@
   "E164",
   "E165",
   "E167",
-  "E177"
+  "E177",
+  "E179"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -240,6 +241,12 @@
    "by": "lead",
    "cycle": "20261027-065808-c1",
    "what": "read: E167's predictor learned from each connection's outcome in our own runs (routed, or open with its cause) and passed on 2 of 3 boards it never saw. E177 now uses it inside the router: its top 30 connections per board get an early layer change, checked against the plain guess on PSLab and 120-c…"
+  },
+  {
+   "when": "2026-10-27T08:58:09",
+   "by": "lead",
+   "cycle": "20261027-085600-c1",
+   "what": "read: E177's predictor, trained on each connection's outcome in our own runs, ranked via-needing connections well on 120-channel but its forced early vias added free opens. Diagnose E179 reads whether those opens are the forced connections themselves; the next learning test changes the use by that…"
   }
  ]
 }

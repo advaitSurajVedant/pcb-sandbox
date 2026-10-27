@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: spec "launch bare" → builder dropped args, job died 1 s (e176r IndexError) but handoff said "launched 1 h" → full command verbatim + status each launched job](plan_spec_bare_launch_lost_args_give_full_command.md) — 10-27
 - [PLAN: harness fix (with_rules, PCB_E161) missed a job launched before it / launcher w/o flag (E177 3 arms board_rules {}) → read 1 log per running job; relative read + void test](plan_harness_fix_check_other_running_jobs.md) — 10-27
 - [PLAN: version registered on a no-rules test job (e176-v1: v40 74Logic 227 open) → 1 extension: 4-board rules rerun in builder slot before Referee dev-v2; re-autopsy free opens](plan_registered_on_void_job_rerun_with_rules_first.md) — E176 10-27
 - [PLAN: harness work dir held only input.kicad_pcb (log.json board_rules {}, v40 arm 74Logic legalize del 1319) → check rules files + log before trusting "v40 arm"](plan_harness_workdir_no_board_rules.md) — E176 10-27

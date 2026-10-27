@@ -37,11 +37,11 @@
    "note": "Read (informational, no board rules, 3 arms comparable only to each other). via-cause opens off/model/plain: 120-channel 33/18/25 (total opens 39/50/39, free 6/30/6); PSLab 57/59/62 (total 110/116/116). Shorts 0, rule errs 0 everywhere. Pre-rule needs model < both on every board: fails on PSLab (59…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed is the use, not the predictor's ranking: forcing an early layer change on the model's top 30 cut 120-channel's via-cause opens 33 to 18 (plain guess 25) but free-cause opens rose 6 to 30, so total opens went 39 to 50; on PSLab it did nothing (via opens 57 to 59, total 110 to 116; plain guess 62/116). 0 shorts, 0 rule errors. All three arms ran without the board's design rules…",
  "created": "2026-10-27T07:00:29",
  "by": "lead",
  "cycle": "20261027-065808-c1",
@@ -79,9 +79,16 @@
    "by": "lead",
    "cycle": "20261027-074305-c1",
    "what": "budget +1: The dry could not show whether Freerouting keeps and connects the 30 pre-placed vias; one foreground check now (while E176's job holds the builder's job slot) keeps the 1-hour 3-arm job from being wasted. Steps: dry, via check, launch, read."
+  },
+  {
+   "when": "2026-10-27T08:57:31",
+   "by": "lead",
+   "cycle": "20261027-085600-c1",
+   "what": "stopped: The part that failed is the use, not the predictor's ranking: forcing an early layer change on the model's top 30 cut 120-channel's via-cause opens 33 to 18 (plain guess 25) but free-cause opens rose 6 to 30, so total opens went 39 to 50; on PSLab it did nothing (via opens 57 to 59, total…"
   }
  ],
  "directives": [
   "D009"
- ]
+ ],
+ "ended": "2026-10-27T08:57:31"
 }

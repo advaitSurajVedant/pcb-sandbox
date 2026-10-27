@@ -1,0 +1,56 @@
+{
+ "id": "E179",
+ "title": "Where the via predictor's forced layer changes lose 120-channel's connections: the forced ones or their neighbours",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The 24 extra free-cause opens are mostly the 30 forced connections themselves: Freerouting never finishes the stub between the pad and the early via it was handed, so the via change helps only if Freerouting places the via itself.",
+ "change": "None: a read of E177's saved boards (off, model, plain arms) and its top-30 lists; no routing.",
+ "check": "For 120-channel and PSLab, per arm: how many free-cause opens are among the arm's 30 forced connections and how many are other nets; for the forced ones, whether the early via is still in the routed board and which side (pad to via, via to pad) is missing; whether the model arm stopped on the clock or on no progress (log). Pre-ruled: if at least 16 of the 24 extra free opens on 120-channel are forced connections, the use fails on the handed-over stub (next learn test lets Freerouting place the via: the model only marks the connection); if at most 8, the early vias block other nets (next: only vias outside the busy channels, or fewer); otherwise both, the next test tries the first fix.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T08:57:39",
+ "by": "lead",
+ "cycle": "20261027-085600-c1",
+ "similar": [
+  {
+   "id": "E177",
+   "score": 0.27
+  },
+  {
+   "id": "E100",
+   "score": 0.23
+  },
+  {
+   "id": "E104",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "free on kitspace_120-channel-test: the predictor arm of E177 had 30 free-cause opens against 6 with plain Router v40 (via-cause 18 against 33; total 50 against 39), PSLab unchanged (via 59 against 57)",
+ "history": [
+  {
+   "when": "2026-10-27T08:57:39",
+   "by": "lead",
+   "cycle": "20261027-085600-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T08:58:09",
+   "by": "lead",
+   "cycle": "20261027-085600-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D009"
+ ]
+}
