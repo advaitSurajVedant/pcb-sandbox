@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-26 21:41 | referee | ok | 4 | 8/487 (104.2k) | 0 | 0 | 7ed399f6 | The v52 screen job is still running, so there is nothing to score yet. Its job id is `e13… |
 | | logbook | | | | | | 67cde66b | run history and failures updated |
 
+job-wait e13-v41-20261027-020609 56
