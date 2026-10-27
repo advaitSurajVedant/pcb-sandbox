@@ -49,11 +49,11 @@
    "note": "launch pending: gpu-run needs committed code; launcher router/e148_seq_main.py"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed is running both routes side by side inside one board budget: the pick chose the better route on 6 of 6 boards, but wall time went over the board's e13 budget on all 6 (Aleste 7565 s of 4956) and the two arms slowed each other (Router v40's arm worse than alone on 3 boards). PSLab's plan-arm 475 clearance errors were our check using KiCad's default 0.2 mm rule, 0 under the sco…",
  "created": "2026-10-26T14:13:46",
  "by": "lead",
  "cycle": "20261026-141055-c1",
@@ -109,11 +109,18 @@
    "by": "lead",
    "cycle": "20261026-185550-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-26T19:19:03",
+   "by": "lead",
+   "cycle": "20261026-191637-c1",
+   "what": "stopped: The part that failed is running both routes side by side inside one board budget: the pick chose the better route on 6 of 6 boards, but wall time went over the board's e13 budget on all 6 (Aleste 7565 s of 4956) and the two arms slowed each other (Router v40's arm worse than alone on 3 boa…"
   }
  ],
  "directives": [
   "D002",
   "D003",
   "D012"
- ]
+ ],
+ "ended": "2026-10-26T19:19:03"
 }

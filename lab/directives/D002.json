@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route like people do: parallel buses with small gaps kept to a minimum, which lowers repair cost and lets whole sections move.",
- "plan": "Stopped: taking back a fixed share of the via-free plan's wires. Taking back 15% left PSLab at 11 open connections and 120-channel at 40 (Router v40: 63 and 61) but karabas-nano at 143 (v40: 19); no share works on all three. Next (E148): use the plan only where it helps, per board, either by a plain board fact such as layer count or by running both and keeping the better. First step: the builder compares those boards and builds it.",
+ "reading": "Route the way people do: lay wires as parallel buses with no small useless gaps between them, so repairs cost less and whole sections can be moved together.",
+ "plan": "The via-free plan lays bundles side by side on one layer; E148 showed it wins on PSLab and 120-channel but loses on karabas-nano. E154 now runs it first, then the plain router in the time left, and keeps the better legal board. Its job launches this builder step.",
  "question": "",
  "experiments": [
   "E059",
@@ -53,7 +53,8 @@
   "E136",
   "E138",
   "E140",
-  "E148"
+  "E148",
+  "E154"
  ],
  "result": "",
  "owner_note": "",
@@ -525,6 +526,12 @@
    "by": "lead",
    "cycle": "20261026-141055-c1",
    "what": "read: Stopped: taking back a fixed share of the via-free plan's wires. Taking back 15% left PSLab at 11 open connections and 120-channel at 40 (Router v40: 63 and 61) but karabas-nano at 143 (v40: 19); no share works on all three. Next (E148): use the plan only where it helps, per board, either by…"
+  },
+  {
+   "when": "2026-10-26T19:19:28",
+   "by": "lead",
+   "cycle": "20261026-191637-c1",
+   "what": "read: The via-free plan lays bundles side by side on one layer; E148 showed it wins on PSLab and 120-channel but loses on karabas-nano. E154 now runs it first, then the plain router in the time left, and keeps the better legal board. Its job launches this builder step."
   }
  ]
 }
