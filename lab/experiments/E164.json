@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E141 learned the same kind of blocker label from 18 boards' autopsies with a few runs each and lost to the crossing count (3.8 and 4.2 of 10 against 4.5); this makes its own labels from our planner on 150+ designer boards (D006: data first, at scale; D009: partial score as label), and gates on whether the crossing count leaves room before any training. E163 showed the one-layer label is not the limit but the plan's laid nets cause most wire-blocked opens.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T00:33:26",
+   "cycle": "20261027-003002-c1",
+   "by": "builder",
+   "note": "build planner-only harm-label pilot on 24 stripped designer boards"
+  },
+  {
+   "when": "2026-10-27T00:39:23",
+   "cycle": "20261027-003002-c1",
+   "by": "builder",
+   "note": "pilot done (informational): 24 boards, 944 labelled nets, 14 boards with any blocker (860 nets harm 0, 53 at 1, max 6), crossing top-10 recall mean 0.675. Pre-set rule: STOP on all three tests (<1000 nets, <20 boards, recall >0.6). Planner leaves few wire-blocked opens on small boards (0-8 each)."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
