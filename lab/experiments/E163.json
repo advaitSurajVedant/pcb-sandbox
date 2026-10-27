@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E145/E149/E153 all learned the designer's label and failed in use; E157/E158 learned plan orders and found no spread on PSLab and karabas-nano. This checks the label itself against our planner's legal outcome from data already on disk, and only then makes per-connection labels from our own planner on 150+ boards (D006: hundreds of boards; D009: partial score as the label).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T00:28:30",
+   "cycle": "20261027-002038-c1",
+   "by": "builder",
+   "note": "s1 (informational): E145 call vs seed-0 plan, per connection (pads-1) disagree: ExG 37.6% (yes/no 85, no/yes 0 of 226), PSLab unmeasurable (features gave 5 of 114 nets: layer names F.Cu-L1 break parse; 20.8% on those 24), karabas 9.0% (yes_no 42, no_yes 13 of 613), P8000 2.6%. By net count ExG 41.8…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
