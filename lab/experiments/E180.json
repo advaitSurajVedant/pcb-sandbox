@@ -17,6 +17,12 @@
    "cycle": "20261027-090254-c1",
    "by": "builder",
    "note": "step 1: K setting, PCB_WITH_RULES, 4 arms, prepared inputs (E177 120ch had 1 pick from raw file); dry picks 10 each; launch pending slot"
+  },
+  {
+   "when": "2026-10-27T10:04:11",
+   "cycle": "20261027-100029-c1",
+   "by": "builder",
+   "note": "Launched e180-20261027-100357 (4 arms x 2 boards, rules + dru/pro present in work dirs). Read after it ends."
   }
  ],
  "status": "running",
