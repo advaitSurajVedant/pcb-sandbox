@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
  "reading": "Learn when to use vias and how to split routing up, as the ExG designer did.",
- "plan": "E175 continues the via-free plan (laid 235 of 249 on 120-channel before clean-up lost 50); E167's via model is checked on PSLab, 120-channel and Aleste this cycle and decides the layer changes next.",
+ "plan": "E176 continues the via-free plan (it lays 235 of 249 on 120-channel; the loss after it is its wires inside other nets' solder-mask openings, now being fixed); E167's via model is checked on PSLab, 120-channel and Aleste from the Referee's routed boards.",
  "question": "",
  "experiments": [
   "E142",
@@ -22,7 +22,8 @@
   "E161",
   "E173",
   "E174",
-  "E175"
+  "E175",
+  "E176"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -140,6 +141,12 @@
    "by": "lead",
    "cycle": "20261027-064344-c1",
    "what": "read: E175 continues the via-free plan (laid 235 of 249 on 120-channel before clean-up lost 50); E167's via model is checked on PSLab, 120-channel and Aleste this cycle and decides the layer changes next."
+  },
+  {
+   "when": "2026-10-27T06:52:15",
+   "by": "lead",
+   "cycle": "20261027-064900-c1",
+   "what": "read: E176 continues the via-free plan (it lays 235 of 249 on 120-channel; the loss after it is its wires inside other nets' solder-mask openings, now being fixed); E167's via model is checked on PSLab, 120-channel and Aleste from the Referee's routed boards."
   }
  ]
 }

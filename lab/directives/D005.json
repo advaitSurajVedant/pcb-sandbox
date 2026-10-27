@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Progress has stopped; change something major and follow the owner's advice more closely.",
- "plan": "Main bet E175 follows the owner's bus plan: E174 found the loss is our clean-up deleting 50 laid connections, not the router; E175 replays with the fixed import, then runs the plan in full.",
+ "plan": "Main bet E176 follows the owner's bus plan: the loss on 120-channel is the planner's wires inside other nets' solder-mask openings (164, all before the outside router runs), which our clean-up deletes. First step: planner keeps that margin, replay on 120-channel and PSLab; then the full run.",
  "question": "",
  "experiments": [
   "E060",
@@ -38,7 +38,8 @@
   "E161",
   "E173",
   "E174",
-  "E175"
+  "E175",
+  "E176"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -246,6 +247,12 @@
    "by": "lead",
    "cycle": "20261027-064344-c1",
    "what": "read: Main bet E175 follows the owner's bus plan: E174 found the loss is our clean-up deleting 50 laid connections, not the router; E175 replays with the fixed import, then runs the plan in full."
+  },
+  {
+   "when": "2026-10-27T06:52:15",
+   "by": "lead",
+   "cycle": "20261027-064900-c1",
+   "what": "read: Main bet E176 follows the owner's bus plan: the loss on 120-channel is the planner's wires inside other nets' solder-mask openings (164, all before the outside router runs), which our clean-up deletes. First step: planner keeps that margin, replay on 120-channel and PSLab; then the full run."
   }
  ]
 }

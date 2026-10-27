@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "Plan routes at a high level: bundle, group vias, route as much as possible without vias first.",
- "plan": "E174 found our clean-up deletes about 50 of the 120-channel connections the via-free plan laid; that run used the import from before the v41 fix. E175 replays the plan's saved session through the fixed import first; if clean-up stops deleting, a full run of the plan on 120-channel and PSLab follows.",
+ "plan": "E176 (main bet): the via-free planner's own wires and vias sit inside other nets' solder-mask openings (164 bridges on 120-channel before the outside router runs); legalize deletes them and the board ends at 73 open instead of 17. First step: the planner keeps the mask margin, replayed on 120-channel and PSLab; then the full plan path at the new board time.",
  "question": "",
  "experiments": [
   "E080",
@@ -36,7 +36,8 @@
   "E161",
   "E173",
   "E174",
-  "E175"
+  "E175",
+  "E176"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -316,6 +317,18 @@
    "by": "lead",
    "cycle": "20261027-064344-c1",
    "what": "read: E174 found our clean-up deletes about 50 of the 120-channel connections the via-free plan laid; that run used the import from before the v41 fix. E175 replays the plan's saved session through the fixed import first; if clean-up stops deleting, a full run of the plan on 120-channel and PSLab f…"
+  },
+  {
+   "when": "2026-10-27T06:51:59",
+   "by": "lead",
+   "cycle": "20261027-064900-c1",
+   "what": "experiment E176: Via-free planner keeps the solder-mask margin from other nets' pads, so legalize stops deleting the plan's connections"
+  },
+  {
+   "when": "2026-10-27T06:52:15",
+   "by": "lead",
+   "cycle": "20261027-064900-c1",
+   "what": "read: E176 (main bet): the via-free planner's own wires and vias sit inside other nets' solder-mask openings (164 bridges on 120-channel before the outside router runs); legalize deletes them and the board ends at 73 open instead of 17. First step: the planner keeps the mask margin, replayed on 120…"
   }
  ]
 }
