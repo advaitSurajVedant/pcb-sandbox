@@ -1,0 +1,56 @@
+{
+ "id": "E177",
+ "title": "Use the via-open predictor: early layer change for its top 30 connections on PSLab and 120-channel",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Connections the predictor ranks most likely to end open for want of a layer change get that layer change before Freerouting runs (a via placed beside the pad, or the net's preferred layer set in the DSN), so Freerouting spends its time on the rest.",
+ "change": "Router v40 plus one pre-route step: score each connection with the E167 model (runs/builder/e167), take the top 30 per board, give each an early layer change in the DSN; nothing else changes.",
+ "check": "One job, Router v40 at e14 board time (6 s per connection), one run each on PSLab and 120-channel, three arms: (a) v40 plain, (b) v40 + early layer change on the predictor's top 30, (c) v40 + the same on the plain guess's top 30 (crossing count, ties by length). Pass: arm b's via-cause opens fall at least 25 percent against arm a on both boards and are lower than arm c on at least one, with no new shorts or DRC errors; else stop. Informational, then Referee.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E167 only measured the predictor; this is its first use inside the router. Past model uses (E149, E153) were designer-taught models used to take wires back after routing; this one is taught by our own router's via-cause opens, changes layers before routing, and is checked against a plain-guess arm with the same number of changes.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T07:00:29",
+ "by": "lead",
+ "cycle": "20261027-065808-c1",
+ "similar": [
+  {
+   "id": "E167",
+   "score": 0.42
+  },
+  {
+   "id": "E080",
+   "score": 0.32
+  },
+  {
+   "id": "E145",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_PSLab, kitspace_120-channel-test: PSLab 57 of 67 opens need a via that fits (our vias 24, designer 174); 120-channel 43 of 64 (vias 122 vs 285); the predictor finds them at top-50 recall 0.40 and 0.35 against 0.31 and 0.00 for crossings",
+ "history": [
+  {
+   "when": "2026-10-27T07:00:29",
+   "by": "lead",
+   "cycle": "20261027-065808-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T07:00:37",
+   "by": "lead",
+   "cycle": "20261027-065808-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D009"
+ ]
+}
