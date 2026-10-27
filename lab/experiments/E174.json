@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E161 gave the plan half the board's time and stopped on the result; E173 found 35 of its 36 misses are free paths after the planner had laid 235 of 249, so this measures where they are lost and lifts the plan's Freerouting stop, which no past experiment changed.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T06:41:34",
+   "cycle": "20261027-063837-c1",
+   "by": "builder",
+   "note": "measure where plan board loses 120-channel connections"
+  },
+  {
+   "when": "2026-10-27T06:42:26",
+   "cycle": "20261027-063837-c1",
+   "by": "builder",
+   "note": "STOP per pre-rule: legalize took open 17 to 67 (about 50 deleted; loss after take-back was 24 to 50, so clean-up deleted more than half). Freerouting ended on no progress, not time. Next: planner clearance shortfall. stages: runs/builder/e174/stages.json"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
