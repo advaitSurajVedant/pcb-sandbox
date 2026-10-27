@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "No past experiment looked at the boards one step from clean; every router experiment since E059 aimed at the big boards (Aleste, PSLab, 120-channel), where 19 builds in a row lost. These 4 boards hold 14 opens and 4 possible clean boards; this measures which part loses them before any fix.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T02:27:05",
+   "cycle": "20261027-022158-c1",
+   "by": "builder",
+   "note": "read which stage loses last opens on 4 near-clean boards"
+  },
+  {
+   "when": "2026-10-27T02:28:55",
+   "cycle": "20261027-022158-c1",
+   "by": "builder",
+   "note": "RESULT call (e): Freerouting's own output (p2-out-0, c3) already has the opens (Balthazar 10, Nunchuk 2, poncho 3, pwm 6+4 dead); our import deletes none, fallback closes some (final 14). Same opens in all 6 runs, 0 clean runs, so (a) and (d) fail; (b) only Nunchuk (fallback ended in 4.6 s of 560 s…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
