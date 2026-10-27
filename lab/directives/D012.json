@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "Learn when a via is worth it and how to split signals across layers, as the ExG shield's designer clearly did, instead of adding vias where one layer would do.",
- "plan": "Two tests carry it: one keeps the via-free plan only on boards where it helps (its run starts this cycle, one route after the other); the other lets the designer-taught model choose which planned nets go back to the plain router. First step: the builder launches the first test's run this cycle.",
+ "reading": "Learn when a via helps and when it does not, and how to split nets between layers, as the ExG designer clearly did.",
+ "plan": "Two tests: E154 keeps the via-free plan only on boards where it gives a better legal board (launches this builder step); E153 lets the designer-taught model choose which nets keep vias, at the share that worked best.",
  "question": "",
  "experiments": [
   "E142",
@@ -14,7 +14,8 @@
   "E145",
   "E149",
   "E153",
-  "E148"
+  "E148",
+  "E154"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -84,6 +85,12 @@
    "by": "lead",
    "cycle": "20261026-185550-c1",
    "what": "read: Two tests carry it: one keeps the via-free plan only on boards where it helps (its run starts this cycle, one route after the other); the other lets the designer-taught model choose which planned nets go back to the plain router. First step: the builder launches the first test's run this cycl…"
+  },
+  {
+   "when": "2026-10-26T19:19:28",
+   "by": "lead",
+   "cycle": "20261026-191637-c1",
+   "what": "read: Two tests: E154 keeps the via-free plan only on boards where it gives a better legal board (launches this builder step); E153 lets the designer-taught model choose which nets keep vias, at the share that worked best."
   }
  ]
 }

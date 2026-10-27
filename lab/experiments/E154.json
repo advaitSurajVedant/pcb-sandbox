@@ -1,0 +1,77 @@
+{
+ "id": "E154",
+ "title": "One after the other: the via-free plan, then Router v40 in the time left; keep the better legal board",
+ "directive": "D008",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "Run one after the other, each within its share of the board's e13 time, the two routes stop slowing each other and fit the budget; picking the better legal result keeps the plan's PSLab and 120-channel gains and Router v40 on karabas-nano and the big boards.",
+ "change": "Already built and dried in E148 step 5 and committed (router/e148_seq_main.py, PCB_E148_SEQ=1, PCB_PLAN_MARGIN_MM=0): the via-free plan with 15% take-back runs first in at most half the e13 budget, then Router v40 in the time left; the pick key is the lexicographic score on legal copper, DRC under the scorer's own rules (eval.drc rules_from the input board). Nothing else changes.",
+ "check": "Informational 5-board job (PSLab, 120-channel, karabas-nano, Aleste, ExG): every board within its e13 time; no board more than 10% more open than Router v40 under e13 (Referee: PSLab 63, 120-channel 61, karabas-nano 19, Aleste 92, ExG 22); PSLab and 120-channel each at least 25% fewer open. GO = register the version; the Referee scores it on dev-v2 against Router v40 under e13 (46, 45, 46 of 56 clean): clean at least 45 and total open lower.",
+ "budget": 3,
+ "why_budget": "launch; read and register; one spare for the read script's DRC switch",
+ "why_new": "E148 ran the two routes side by side in one budget and lost on time (all 6 boards over budget, the arms slowed each other); this runs them one after the other in shares of the budget, with the pick on legal copper under the scorer's rules. The code is built; only the run and its read remain.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-26T19:21:07",
+   "cycle": "20261026-191637-c1",
+   "by": "builder",
+   "note": "launched e154seq job (jobs_seq.json, 2 parallel)"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T19:19:03",
+ "by": "lead",
+ "cycle": "20261026-191637-c1",
+ "similar": [
+  {
+   "id": "E148",
+   "score": 0.51
+  },
+  {
+   "id": "E152",
+   "score": 0.43
+  },
+  {
+   "id": "E151",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_PSLab, 120-channel-test: Router v40 (e13) leaves 67 and 64 open, 57 and 43 of them need a via; the via-free plan left 11 and about 20; wires on karabas-nano: 26 open (21 wires), where the plan makes it worse, so Router v40 must be kept there",
+ "history": [
+  {
+   "when": "2026-10-26T19:19:03",
+   "by": "lead",
+   "cycle": "20261026-191637-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T19:19:28",
+   "by": "lead",
+   "cycle": "20261026-191637-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-26T19:19:28",
+   "by": "lead",
+   "cycle": "20261026-191637-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-26T19:19:28",
+   "by": "lead",
+   "cycle": "20261026-191637-c1",
+   "what": "also carries out D012"
+  }
+ ],
+ "directives": [
+  "D002",
+  "D003",
+  "D012"
+ ]
+}

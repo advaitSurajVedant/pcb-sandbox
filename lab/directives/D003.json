@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Apply bundling to adjustments too: when routes move to make room for a new one, move bundles together where possible.",
- "plan": "Stopped: taking back a fixed share of the via-free plan's wires. Taking back 15% left PSLab at 11 open connections and 120-channel at 40 (Router v40: 63 and 61) but karabas-nano at 143 (v40: 19); no share works on all three. Next (E148): use the plan only where it helps, per board, either by a plain board fact such as layer count or by running both and keeping the better. First step: the builder compares those boards and builds it. The learned take-back (E149) moves a bundle's planned wires together when the model calls them one-layer.",
+ "reading": "When existing wires are moved to make room for a new one, move whole bundles together rather than single wires.",
+ "plan": "Not yet tested head-on: the take-back in E154 and E153 undoes single nets of the via-free plan. E154's read (next builder step after its job) counts on each board how many side-by-side bundles survive the take-back and the plain router's repair (the autopsy's bundle count; today we keep 296, the designers 244). If the repair splits bundles, the next test moves a bundle as one piece.",
  "question": "",
  "experiments": [
   "E059",
@@ -49,7 +49,8 @@
   "E137",
   "E139",
   "E140",
-  "E148"
+  "E148",
+  "E154"
  ],
  "result": "",
  "owner_note": "",
@@ -431,6 +432,18 @@
    "by": "lead",
    "cycle": "20261026-141055-c1",
    "what": "read: Stopped: taking back a fixed share of the via-free plan's wires. Taking back 15% left PSLab at 11 open connections and 120-channel at 40 (Router v40: 63 and 61) but karabas-nano at 143 (v40: 19); no share works on all three. Next (E148): use the plan only where it helps, per board, either by…"
+  },
+  {
+   "when": "2026-10-26T19:19:28",
+   "by": "lead",
+   "cycle": "20261026-191637-c1",
+   "what": "read: Carried by the via-free plan's take-back (it takes back bundles, not single wires) in E154, which launches this builder step; the learned ranking of which nets to take back is E153."
+  },
+  {
+   "when": "2026-10-26T19:19:43",
+   "by": "lead",
+   "cycle": "20261026-191637-c1",
+   "what": "read: Not yet tested head-on: the take-back in E154 and E153 undoes single nets of the via-free plan. E154's read (next builder step after its job) counts on each board how many side-by-side bundles survive the take-back and the plain router's repair (the autopsy's bundle count; today we keep 296,…"
   }
  ]
 }

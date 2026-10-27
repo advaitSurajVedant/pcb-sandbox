@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:01",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "Plan routes at a high level the way people do: bundle signals and group vias so fewer problems come up later; route as much as possible with no via first.",
- "plan": "Stopped: taking back a fixed share of the via-free plan's wires. Taking back 15% left PSLab at 11 open connections and 120-channel at 40 (Router v40: 63 and 61) but karabas-nano at 143 (v40: 19); no share works on all three. Next (E148): use the plan only where it helps, per board, either by a plain board fact such as layer count or by running both and keeping the better. First step: the builder compares those boards and builds it.",
+ "reading": "Plan routes at a high level like people do: group wires into bundles and group vias, route as much as possible without vias first, so fewer problems come up later.",
+ "plan": "E154 runs the via-free plan first, then the plain router in the time left, and keeps the better legal board per board; its job launches this builder step. E153 lets a designer-taught model choose which nets get vias back.",
  "question": "",
  "experiments": [
   "E080",
@@ -28,7 +28,8 @@
   "E140",
   "E148",
   "E151",
-  "E152"
+  "E152",
+  "E154"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -212,6 +213,18 @@
    "by": "lead",
    "cycle": "20261026-173354-c1",
    "what": "experiment E152: Which rule set is right for the via-free plan's PSLab copper: KiCad default 0.2 mm or the board's own rules"
+  },
+  {
+   "when": "2026-10-26T19:19:03",
+   "by": "lead",
+   "cycle": "20261026-191637-c1",
+   "what": "experiment E154: One after the other: the via-free plan, then Router v40 in the time left; keep the better legal board"
+  },
+  {
+   "when": "2026-10-26T19:19:43",
+   "by": "lead",
+   "cycle": "20261026-191637-c1",
+   "what": "read: E154 runs the via-free plan first, then the plain router in the time left, and keeps the better legal board per board; its job launches this builder step. E153 lets a designer-taught model choose which nets get vias back."
   }
  ]
 }
