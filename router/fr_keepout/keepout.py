@@ -259,14 +259,19 @@ def dsn_class_widths(dsn_text: str) -> dict:
     return out
 
 
-def widen_ses_to_class(ses_text: str, dsn_text: str) -> tuple[str, int]:
-    """v25 (pcb-qckl): Freerouting writes some wires a few um narrower than the net's class width (0.2498 for 0.254,
-    its own output; the DSN names the right width). Widen every wire of a net to the DSN class width of that net.
-    Returns (text, wires widened). Clearance fallout is left to the legalize pass."""
+def widen_ses_to_class(ses_text: str, dsn_text: str, legacy: bool = False) -> tuple[str, int]:
+    """v25 (pcb-qckl): Freerouting writes some wires a few um narrower than the net's class width (0.2498 for 0.254).
+    v41 (E169): a wire within 10 um of the class width goes to it; a thinner one (Freerouting necked it to fit between
+    pins) is widened only as far as the board clearance to other nets' wires, vias and pads allows (widen_gap).
+    legacy=True: the v25 rule, every wire to the class width. Returns (text, wires widened)."""
     cw = dsn_class_widths(dsn_text)
     m = re.search(r"\(resolution\s+um\s+(\d+)\)", ses_text)
     if not cw or not m:
         return ses_text, 0
+    if not legacy:
+        from router.fr_keepout import widen_gap
+        txt, st = widen_gap.widen_necked(ses_text, dsn_text, cw)
+        return txt, st["full"] + st["partial"]
     unit = int(m.group(1)) * 1000
     n = 0
     parts = re.split(r"(?=\(net\s)", ses_text)
