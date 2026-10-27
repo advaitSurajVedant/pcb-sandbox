@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-26 22:25 | referee | ok | 20 | 34/6.8k (578.0k) | 4 | 0 | 6835891f | I scored v52 as no gain and wrote the handoff to `comms/handoffs/referee/2026-10-26-pcb-e… |
 | | logbook | | | | | | 520b1343 | run history and failures updated |
 
+job-wait e13-v41-20261027-020609 180
