@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: told owner "bus plan works" from a run-both rerun whose plan never ran (E176: no designer file, gains = e14 time) → check per-route log lines; compare at equal time (E181)](plan_run_both_gain_check_second_route_ran.md) — 10-27
 - [PLAN: run-both NO-GO read with pick.json from the earlier void run (E176 08:32 vs score 10:03) → mtime check; next exp step 1 scores each route's saved board (E181)](plan_stale_pick_record_check_mtime_before_lesson.md) — 10-27
 - [PLAN: driver ran 4 empty rounds (builder in_progress + referee ready, all waiting on a job) → open+defer to job end Z, bd dep add; check bd ready []](plan_idle_rounds_defer_inprogress_and_dep_ready.md) — 10-27
 - [PLAN: specs said "stop if log.json board_rules empty" but it is always {} for v40 (old v48 switch) → test rules-in/ files + minima vs .kicad_pro](plan_board_rules_field_not_a_rules_test.md) — 10-27

@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Progress has stalled on repeats of the same idea; change something major and follow the owner's advice more closely.",
- "plan": "E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pick so the plan is kept only where its board ends legal.",
+ "plan": "Correction: the via-free bus plan's apparent gain (120-channel 30 open, PSLab 25) was the longer board time, not the plan: the plan never ran in that test. The longer time itself (your time advice) halved those two boards' open connections in that run; the Referee's three runs of the plain router under it start about noon and decide it on every board. E181 tests the bus plan alone at that same time; if it is not at least 5 open connections better on those two boards, it stops and the bus plan is set aside.",
  "question": "",
  "experiments": [
   "E060",
@@ -260,6 +260,12 @@
    "by": "lead",
    "cycle": "20261027-100532-c1",
    "what": "read: E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pic…"
+  },
+  {
+   "when": "2026-10-27T11:13:51",
+   "by": "lead",
+   "cycle": "20261027-111101-c1",
+   "what": "read: Correction: the via-free bus plan's apparent gain (120-channel 30 open, PSLab 25) was the longer board time, not the plan: the plan never ran in that test. The longer time itself (your time advice) halved those two boards' open connections in that run; the Referee's three runs of the plain ro…"
   }
  ]
 }
