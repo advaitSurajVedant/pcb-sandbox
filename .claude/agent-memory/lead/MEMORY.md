@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: why-new "10x data" from memory was false (E162 vs E145's 710 boards) → exp similar + read top lessons first; new learn = change label or use (E163)](plan_check_similar_before_why_new_data_scale_claim.md) — 10-27
 - [PLAN: stage fix blocked on gpu-run's 1 builder slot (E156 behind E161 ~3.5 h) → foreground replay of the stage on stored snapshots, launch deferred](plan_job_slot_held_replay_stage_on_snapshots.md) — 10-27
 - [PLAN: launcher's 2x old budget ≠ new rule on floor boards (E161 1200 vs e14 630-690) + default par 2 = 7 h → par 8, time bar vs e14 records](plan_doubled_budget_vs_new_rule_floor_boards.md) — 10-27
 - [PLAN: gate fails only on time (E160 v40 uses all e13 on PSLab 995/977, plan needs 665 more) → pre-approved 8.2 raise to 6 s/conn via Referee; old stage times fixed (E161)](plan_time_gate_fails_use_preapproved_raise.md) — 10-26

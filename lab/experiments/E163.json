@@ -1,0 +1,56 @@
+{
+ "id": "E163",
+ "title": "Label check: does the designer's one-layer call match what our plan can lay? If not, our planner's own labels at scale",
+ "directive": "D009",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The designer-taught model (E145, 0.82 on held-out designer boards) loses as the plan's pick (E149, E153) because its label is the designer's choice, not what our via-free planner can lay legally without walling others in; labels from our own planner runs, scored by the partial score, would pick better.",
+ "change": "Step 1 (measure, no new runs): on ExG, PSLab, karabas-nano, P8000 join each connection's E145 model call (one layer or not) with our plan's outcome in E158's 16 stored orders (runs/builder/e157/<board>/s0..s15): laid on legal copper on one layer in seed 0, and in how many of 16; report the 2x2 table per board and how many opens the plan's laid nets cause (autopsy wires blamed on plan nets). Step 2 only on GO: the planner on 150+ pcbench designer boards stripped of copper (gpu-run, 16 side by side, 450 s cap, targets and dev-v2/place-v2 excluded), label per connection = laid legally and the partial-score change it caused (tools/autopsy.py partial). Step 3: trees on those labels, AUC on the 4 target boards against the crossing-count rule and the E145 model. Step 4: the pick on PSLab and 120…",
+ "check": "Step 1: GO if on at least 2 of 4 boards the E145 call and our plan's seed-0 legal one-layer outcome disagree on 25 percent or more of connections; else STOP, the label is not the limit. Step 3: GO if the self-label model beats both the crossing rule and the E145 model by 0.03 AUC on at least 3 of 4 boards. Step 4: GO if the plan with its pick leaves fewer open than crossing ranking on PSLab and 120-channel, legal copper.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E145/E149/E153 all learned the designer's label and failed in use; E157/E158 learned plan orders and found no spread on PSLab and karabas-nano. This checks the label itself against our planner's legal outcome from data already on disk, and only then makes per-connection labels from our own planner on 150+ boards (D006: hundreds of boards; D009: partial score as the label).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T00:24:28",
+ "by": "lead",
+ "cycle": "20261027-002038-c1",
+ "similar": [
+  {
+   "id": "E157",
+   "score": 0.55
+  },
+  {
+   "id": "E162",
+   "score": 0.51
+  },
+  {
+   "id": "E149",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_PSLab, karabas-nano: the via-free plan's own wires wall other nets in; crossing-ranked take-back leaves PSLab 11 open and karabas-nano 31 (E140), the designer-taught pick 16 and 71 (E153)",
+ "history": [
+  {
+   "when": "2026-10-27T00:24:28",
+   "by": "lead",
+   "cycle": "20261027-002038-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T00:24:35",
+   "by": "lead",
+   "cycle": "20261027-002038-c1",
+   "what": "also carries out D006"
+  }
+ ],
+ "directives": [
+  "D006"
+ ]
+}

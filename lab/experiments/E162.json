@@ -1,0 +1,54 @@
+{
+ "id": "E162",
+ "title": "One layer or a via, learned from 200+ designer boards: data first, then a model against the crossing rule on boards it did not see",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "With 10x the data of E149/E153 (200+ routed designer boards instead of about 18) and context features (crossings with other connections, neighbour pads, layer count), a model predicts which connections a designer routes on one layer without a via better than the crossing-count rule on held-out boards; used as the via-free plan's pick it leaves fewer open than crossing ranking.",
+ "change": "Step 1 (data only): from ~/pcb-data/pcbench designer boards that load and are at least 90 percent routed (exclude PSLab, karabas-nano, 120-channel, Aleste, ExG, P8000 and every dev-v2 and place-v2 board), one row per connection: label 1 if the designer's copper for it uses one layer and no via, else 0; features: pad layers and sides, length, straight-line crossings with other connections (the 8.4 order test), pad density near both ends, layer count, net pin count. Report boards kept, rows, label share per board. Step 2: gradient-boosted trees (a small graph net only if trees plateau) trained on that set; AUC and accuracy on the 6 held-out target boards against the crossing-count rule. Step 3: the model as the plan's pick on PSLab and 120-channel at the plan's share, against crossing ranki…",
+ "check": "Step 1 gate: GO if at least 150 boards and 20000 connections are kept with both labels present on at least 100 boards; else STOP (the data is the limit). Step 2 gate: GO if on at least 4 of the 6 held-out boards the model's AUC beats the crossing rule by 0.03 or more; else STOP (the features are the limit). Step 3: GO if the plan with the model's pick leaves fewer open than crossing ranking on both PSLab and 120-channel, legal copper, scored by tools/autopsy.py partial.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E149 and E153 learned the designer's one-layer choice from about 18 dev boards with pad-only features and went straight to the routing use, where they lost 3 of 3. This builds 10x the data from the 949-board pcbench corpus with crossing and neighbour context, and gates on held-out agreement with the designer against the crossing rule before any routing use (D006: data and format first).",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Opened in error, no step run: its steps 1-2 repeat E145 (designer one-layer model from 710 boards, 0.821 balanced accuracy on 126 held-out boards against plain rules 0.618) and its step 3 repeats E153 (that model as the plan's pick lost on 3 of 3 boards). The data and the model are not the limit; the use is.",
+ "created": "2026-10-27T00:23:25",
+ "by": "lead",
+ "cycle": "20261027-002038-c1",
+ "similar": [
+  {
+   "id": "E145",
+   "score": 0.52
+  },
+  {
+   "id": "E141",
+   "score": 0.5
+  },
+  {
+   "id": "E153",
+   "score": 0.48
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_PSLab, 120-channel-test, Aleste-520EX: 57, 43 and 55 opens need a via; we use 24, 122 and 498 vias where the designers used 174, 285 and 1041; the via-free plan's pick of which nets stay on one layer decides who gets room for vias",
+ "history": [
+  {
+   "when": "2026-10-27T00:23:25",
+   "by": "lead",
+   "cycle": "20261027-002038-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T00:24:28",
+   "by": "lead",
+   "cycle": "20261027-002038-c1",
+   "what": "stopped: Opened in error, no step run: its steps 1-2 repeat E145 (designer one-layer model from 710 boards, 0.821 balanced accuracy on 126 held-out boards against plain rules 0.618) and its step 3 repeats E153 (that model as the plan's pick lost on 3 of 3 boards). The data and the model are not the…"
+  }
+ ],
+ "ended": "2026-10-27T00:24:28"
+}

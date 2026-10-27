@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Think harder about the training data and method before training; look at how similar programs learn.",
- "plan": "Data first: E158 makes its own labels from many cheap planner runs on 4 boards, scored by partial progress, and checks the spread before choosing a method (a pairwise order model, as learned search orderings do), tested on boards it did not see.",
+ "reading": "Think harder about the training data and method before training: enough boards (a couple hundred at least), the right format and the right label, and learn from how similar programs train.",
+ "plan": "The designer-taught model already learned from 710 boards and scores well, but every use of it in our router lost, and the plan order did not matter (E158). E163 first checks whether the designer's label matches what our planner can lay, from runs already on disk; if not, it makes our own labels from our planner on 150+ boards, scored by partial progress, and tests on boards it did not see.",
  "question": "",
  "experiments": [
   "E076",
@@ -27,7 +27,9 @@
   "E149",
   "E153",
   "E157",
-  "E158"
+  "E158",
+  "E162",
+  "E163"
  ],
  "result": "",
  "owner_note": "",
@@ -229,6 +231,18 @@
    "by": "lead",
    "cycle": "20261026-231004-c1",
    "what": "read: Data first: E158 makes its own labels from many cheap planner runs on 4 boards, scored by partial progress, and checks the spread before choosing a method (a pairwise order model, as learned search orderings do), tested on boards it did not see."
+  },
+  {
+   "when": "2026-10-27T00:23:25",
+   "by": "lead",
+   "cycle": "20261027-002038-c1",
+   "what": "experiment E162: One layer or a via, learned from 200+ designer boards: data first, then a model against the crossing rule on boards it did not see"
+  },
+  {
+   "when": "2026-10-27T00:24:35",
+   "by": "lead",
+   "cycle": "20261027-002038-c1",
+   "what": "read: The designer-taught model already learned from 710 boards and scores well, but every use of it in our router lost, and the plan order did not matter (E158). E163 first checks whether the designer's label matches what our planner can lay, from runs already on disk; if not, it makes our own lab…"
   }
  ]
 }
