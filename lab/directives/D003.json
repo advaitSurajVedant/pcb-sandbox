@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When routes are moved to make room for a new one, move bundles together where possible, not one wire at a time.",
- "plan": "The last test of choosing, before routing, between the via-free bus plan and the plain router never tried the plan on the two boards it was for: the choice read a different board measure while routing than in its own check, so PSLab and the 120-channel board got the plain router and four small boards got the plan and got worse. The new test (E159) uses one measure for both, keeps small boards the plain router already finishes on it, and gives the plan boards their whole time. First step this cycle: check the choice on all 56 boards without routing. Its read also counts how many of the plan's bundles stay whole after the take-back and Freerouting, against the plain router.",
+ "plan": "The choice made before routing failed a fourth time: no board measure separates the two boards that need the via-free bus plan (PSLab, 120-channel) from boards the plain router already finishes. Next (E160): the plain router runs first and stops when it stops improving; only if connections stay open does the via-free plan run in the time left, and the better board is kept, so finished boards never change. Its first step reads existing logs to check the time left is enough, no run needed.",
  "question": "",
  "experiments": [
   "E059",
@@ -52,7 +52,8 @@
   "E148",
   "E154",
   "E155",
-  "E159"
+  "E159",
+  "E160"
  ],
  "result": "",
  "owner_note": "",
@@ -458,6 +459,12 @@
    "by": "lead",
    "cycle": "20261026-231517-c1",
    "what": "read: The last test of choosing, before routing, between the via-free bus plan and the plain router never tried the plan on the two boards it was for: the choice read a different board measure while routing than in its own check, so PSLab and the 120-channel board got the plain router and four smal…"
+  },
+  {
+   "when": "2026-10-26T23:26:15",
+   "by": "lead",
+   "cycle": "20261026-232339-c1",
+   "what": "read: The choice made before routing failed a fourth time: no board measure separates the two boards that need the via-free bus plan (PSLab, 120-channel) from boards the plain router already finishes. Next (E160): the plain router runs first and stops when it stops improving; only if connections st…"
   }
  ]
 }

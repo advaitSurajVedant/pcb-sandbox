@@ -1,0 +1,77 @@
+{
+ "id": "E160",
+ "title": "Router v40 first, via-free plan only in the time it leaves: no pick before routing",
+ "directive": "D008",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "If Router v40 runs first and stops when its open count stops falling, then the via-free plan runs from the bare board only on boards v40 leaves open, in the time v40 did not use, and the better board is kept by opens after DRC, PSLab and 120-channel leave at least 25 percent fewer open while every board v40 finishes clean stays exactly the same (the plan never runs there).",
+ "change": "Router v40 unchanged, plus a stop on no progress (no fall in open count for a window fixed in step 1). After it, only when opens remain and the time left is at least the plan's need measured in step 1, the E155 plan path runs from the bare board in that time; the board with fewer opens after DRC under the scorer's rules (0 shorts first) is written. No board fact, no pick before routing.",
+ "check": "Step 1 (no job, from existing logs): for each of the 10 boards v40 e13 leaves open, the time of v40's last fall in open count against the board's e13 budget (Referee e13 v40 run logs or stage snapshots), and the plan's time to reach 25 percent fewer opens than v40 on PSLab and 120-channel (E140, E154 plan logs). Gate: on PSLab and 120-channel, v40's last-fall time plus the plan's need fits in the budget; else stop with the numbers. Step 2: code, dry on 3 boards v40 finishes clean (output identical, plan not run). Step 3 job on the 10 unclean boards plus Horticulture, 74Logic, hex_display, nunchuk_rf: PSLab and 120-channel at least 25 percent fewer open than the same harness's v40 runs, 0 shorts, DRC no worse, clean boards unchanged, wall time within budget. GO = register; the Referee scor…",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "Reverses E154's order and drops every pick: v40 keeps its own time until it stops improving, so boards it finishes clean never change, and the plan gets only the time v40 leaves. Step 1 checks from logs, before any code, that the leftover time is enough.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T23:25:54",
+ "by": "lead",
+ "cycle": "20261026-232339-c1",
+ "similar": [
+  {
+   "id": "E159",
+   "score": 0.49
+  },
+  {
+   "id": "E148",
+   "score": 0.47
+  },
+  {
+   "id": "E155",
+   "score": 0.47
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_PSLab, 120-channel-test: Router v40 (e13) leaves 67 and 64 open, 57 and 43 of them need a via; the via-free plan left about 10 open on PSLab at full time (E140) and 44 against 61 on 120-channel at half time (E154); four forms failed at the pick or the time split, never at the plan (E148, E154, E155, E159: no board fact separates PSLab and 120-channel from clean 74Logic and Horticulture)",
+ "history": [
+  {
+   "when": "2026-10-26T23:25:54",
+   "by": "lead",
+   "cycle": "20261026-232339-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T23:26:15",
+   "by": "lead",
+   "cycle": "20261026-232339-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-26T23:26:15",
+   "by": "lead",
+   "cycle": "20261026-232339-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-26T23:26:15",
+   "by": "lead",
+   "cycle": "20261026-232339-c1",
+   "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-26T23:26:15",
+   "by": "lead",
+   "cycle": "20261026-232339-c1",
+   "what": "also carries out D012"
+  }
+ ],
+ "directives": [
+  "D002",
+  "D003",
+  "D005",
+  "D012"
+ ]
+}
