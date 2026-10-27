@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "Plan routes at a high level the way people do: lay bundles and group the vias first, route as much as possible with no vias, so fewer problems come up later.",
- "plan": "The choice made before routing failed a fourth time: no board measure separates the two boards that need the via-free bus plan (PSLab, 120-channel) from boards the plain router already finishes. Next (E160): the plain router runs first and stops when it stops improving; only if connections stay open does the via-free plan run in the time left, and the better board is kept, so finished boards never change. Its first step reads existing logs to check the time left is enough, no run needed.",
+ "plan": "The via-free bus plan works on the boards that need it (PSLab about 10 open against 67) but never fit in a board's time after the normal router (E160: 1100 s needed, 977 s given). You already allowed one doubling of each board's time (6 s per connection) when boards end at their ceiling with free paths left; four do. E161: the normal router runs exactly as now, then the plan runs in the added time only where connections stay open, and the better board is kept, so boards it finishes now cannot change. First step, next builder step: code and a dry run showing clean boards stay identical; the Referee checks the condition and cuts the release in parallel.",
  "question": "",
  "experiments": [
   "E080",
@@ -32,7 +32,8 @@
   "E154",
   "E155",
   "E159",
-  "E160"
+  "E160",
+  "E161"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -264,6 +265,18 @@
    "by": "lead",
    "cycle": "20261026-232339-c1",
    "what": "read: The choice made before routing failed a fourth time: no board measure separates the two boards that need the via-free bus plan (PSLab, 120-channel) from boards the plain router already finishes. Next (E160): the plain router runs first and stops when it stops improving; only if connections st…"
+  },
+  {
+   "when": "2026-10-26T23:33:21",
+   "by": "lead",
+   "cycle": "20261026-233032-c1",
+   "what": "experiment E161: Router v40 as now, then the via-free plan in the time the 6 s rule adds, keep the better board"
+  },
+  {
+   "when": "2026-10-26T23:34:06",
+   "by": "lead",
+   "cycle": "20261026-233032-c1",
+   "what": "read: The via-free bus plan works on the boards that need it (PSLab about 10 open against 67) but never fit in a board's time after the normal router (E160: 1100 s needed, 977 s given). You already allowed one doubling of each board's time (6 s per connection) when boards end at their ceiling with…"
   }
  ]
 }

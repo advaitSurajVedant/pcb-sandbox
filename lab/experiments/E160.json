@@ -25,11 +25,11 @@
    "note": "STOP: PSLab v40 last FR fall 399 of 977 s (fallback falls 903-980), plan need ~665 s; 120ch last fall 480 of 707 s, plan need ~485 s; window 36 s (clean-board max gap, dropbot). 399+36+665=1100>977; 480+36+485=1001>707. Plan cannot fit after v40. runs/builder/e160/s1.json"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed is time under e13, not the plan or a pick: Router v40 uses its whole e13 budget on the boards it leaves open (PSLab 995 of 977 s, 120-channel 725 of 707 s, Aleste 4939 of 4916 s, karabas 1835 of 1817 s) and its fallback still lowers PSLab's opens at 903-980 s (81 to 62). The plan needs about 665 s on PSLab and 485 s on 120-channel: 399+36+665 = 1100 > 977 and 480+36+485 = 100…",
  "created": "2026-10-26T23:25:54",
  "by": "lead",
  "cycle": "20261026-232339-c1",
@@ -79,6 +79,12 @@
    "by": "lead",
    "cycle": "20261026-232339-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-26T23:33:21",
+   "by": "lead",
+   "cycle": "20261026-233032-c1",
+   "what": "stopped: The part that failed is time under e13, not the plan or a pick: Router v40 uses its whole e13 budget on the boards it leaves open (PSLab 995 of 977 s, 120-channel 725 of 707 s, Aleste 4939 of 4916 s, karabas 1835 of 1817 s) and its fallback still lowers PSLab's opens at 903-980 s (81 to 62…"
   }
  ],
  "directives": [
@@ -86,5 +92,6 @@
   "D003",
   "D005",
   "D012"
- ]
+ ],
+ "ended": "2026-10-26T23:33:21"
 }

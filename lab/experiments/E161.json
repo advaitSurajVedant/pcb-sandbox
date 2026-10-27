@@ -1,0 +1,84 @@
+{
+ "id": "E161",
+ "title": "Router v40 as now, then the via-free plan in the time the 6 s rule adds, keep the better board",
+ "directive": "D008",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "If Router v40 runs exactly as under e13 (its stage times from the 3 s per connection budget) and, only where opens remain, the via-free plan then runs from the bare board in the time the 6 s per connection rule adds, keeping the board with fewer opens after DRC (0 shorts first), then PSLab and 120-channel leave at least 25 percent fewer open than v40 and every board v40 finishes clean is byte-identical (the plan never runs there).",
+ "change": "Router v40 unchanged, its stage times computed from the e13 budget (3 s per required connection, as now). After it, only if opens remain, the E155 plan path runs from the bare board with the rest of the board's 6 s per connection budget (PSLab about 960 s, 120-channel about 690 s); the board with fewer opens after DRC under the board's own rules (0 shorts first, then opens, then DRC errors) is written. No board fact, no pick before routing, no no-progress window.",
+ "check": "Step 1: code; dry on 3 small boards v40 finishes clean (output byte-identical to v40, plan not run). Step 2: gpu-run job on the 10 boards v40 e13 leaves open plus Horticulture, 74Logic, hex_display, nunchuk_rf at 6 s per connection, and v40 alone at 6 s per connection on PSLab, 120-channel, Aleste, karabas as the control. Step 3 read: GO if PSLab and 120-channel leave at least 25 percent fewer open than the harness's v40 at e13 (62 and 61: at most 46 and 45) and than the v40 control at 6 s, 0 shorts, DRC errors no worse, the clean boards unchanged, every board within its 6 s budget; GO = register, the Referee scores under the 6 s release. Else stop with per-board numbers.",
+ "budget": 4,
+ "why_budget": "code + dry, launch, read, one spare for the long Aleste run (about 2.7 hours at 6 s per connection)",
+ "why_new": "E160's gate failed only on time under e13. The owner pre-approved one raise to 6 s per connection when boards end at their ceiling with free paths left, and four do (Aleste 30 free, PSLab 7, 120-channel 17, karabas 1). v40 keeps exactly its e13 time, so clean boards cannot change and no stop window is needed; the plan gets only the added half.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T23:33:21",
+ "by": "lead",
+ "cycle": "20261026-233032-c1",
+ "similar": [
+  {
+   "id": "E160",
+   "score": 0.78
+  },
+  {
+   "id": "E155",
+   "score": 0.52
+  },
+  {
+   "id": "E159",
+   "score": 0.48
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_PSLab, 120-channel-test: Router v40 (e13) leaves 67 and 64 open, 57 and 43 of them need a via, and both end at their time ceiling (995 of 977 s, 725 of 707 s); the via-free plan left about 10 open on PSLab at full time (E140) and 44 against 61 on 120-channel at half time (E154) but cannot fit after v40 inside e13 (E160: 1100 > 977 s, 1001 > 707 s)",
+ "history": [
+  {
+   "when": "2026-10-26T23:33:21",
+   "by": "lead",
+   "cycle": "20261026-233032-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T23:34:06",
+   "by": "lead",
+   "cycle": "20261026-233032-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-26T23:34:06",
+   "by": "lead",
+   "cycle": "20261026-233032-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-26T23:34:06",
+   "by": "lead",
+   "cycle": "20261026-233032-c1",
+   "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-26T23:34:06",
+   "by": "lead",
+   "cycle": "20261026-233032-c1",
+   "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-26T23:34:06",
+   "by": "lead",
+   "cycle": "20261026-233032-c1",
+   "what": "also carries out D011"
+  }
+ ],
+ "directives": [
+  "D002",
+  "D003",
+  "D005",
+  "D012",
+  "D011"
+ ]
+}
