@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When routes must move to make room for a new one, move whole bundles together, not single wires.",
- "plan": "E161 stopped (bus plan in the added time: PSLab 10 open, 120-channel 47 vs the plain router's 39). E173 measures whether the plan's bundles block other nets there; if so the next main bet makes a blocking bundle move or yield as a whole.",
+ "reading": "When routes move to make room for a new one, move whole bundles together.",
+ "plan": "E173 found the bus plan's misses on 120-channel are free paths, not wires its bundles block (35 of 36); E174 lets the plan's router keep going until no progress or the board's time ends; bundle moves come back if blocking wires become the main cause.",
  "question": "",
  "experiments": [
   "E059",
@@ -55,7 +55,8 @@
   "E159",
   "E160",
   "E161",
-  "E173"
+  "E173",
+  "E174"
  ],
  "result": "",
  "owner_note": "",
@@ -479,6 +480,12 @@
    "by": "lead",
    "cycle": "20261027-040033-c1",
    "what": "read: E161 stopped (bus plan in the added time: PSLab 10 open, 120-channel 47 vs the plain router's 39). E173 measures whether the plan's bundles block other nets there; if so the next main bet makes a blocking bundle move or yield as a whole."
+  },
+  {
+   "when": "2026-10-27T06:33:31",
+   "by": "lead",
+   "cycle": "20261027-063043-c1",
+   "what": "read: E173 found the bus plan's misses on 120-channel are free paths, not wires its bundles block (35 of 36); E174 lets the plan's router keep going until no progress or the board's time ends; bundle moves come back if blocking wires become the main cause."
   }
  ]
 }

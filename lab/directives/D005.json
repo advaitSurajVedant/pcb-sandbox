@@ -4,8 +4,8 @@
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Progress has stalled on repeats; make a major change and follow the owner's advice more closely.",
- "plan": "E161 stopped with a split result (PSLab 10 open vs 62 to 108; 120-channel 47 vs 39). E173 measures the cause of each last open before the next change, so the next bet attacks a named cause, not a retry.",
+ "reading": "Progress has stopped; change something major and follow the owner's advice more closely.",
+ "plan": "Main bet E174 follows the owner's bus plan: the plan laid 235 of 249 on 120-channel but lost them after; E174 finds where and lets its router finish. E167 (learning from 167 of our own boards) is read this cycle.",
  "question": "",
  "experiments": [
   "E060",
@@ -36,7 +36,8 @@
   "E159",
   "E160",
   "E161",
-  "E173"
+  "E173",
+  "E174"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -232,6 +233,12 @@
    "by": "lead",
    "cycle": "20261027-040033-c1",
    "what": "read: E161 stopped with a split result (PSLab 10 open vs 62 to 108; 120-channel 47 vs 39). E173 measures the cause of each last open before the next change, so the next bet attacks a named cause, not a retry."
+  },
+  {
+   "when": "2026-10-27T06:33:31",
+   "by": "lead",
+   "cycle": "20261027-063043-c1",
+   "what": "read: Main bet E174 follows the owner's bus plan: the plan laid 235 of 249 on 120-channel but lost them after; E174 finds where and lets its router finish. E167 (learning from 167 of our own boards) is read this cycle."
   }
  ]
 }

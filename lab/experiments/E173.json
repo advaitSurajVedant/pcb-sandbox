@@ -19,11 +19,11 @@
    "note": "120ch: 36 plan-open/v40x2-routed, 35 free 1 via -> free (stopped early). PSLab 10 open: via 5 wires 5 -> via. 74Logic clearance 393: plan-only 169, mixed 79, FR-only 145 (planner involved 63pct under 90 -> keep key alone); shortfall um median 20-35 max 50; 9 track_width plan. runs/builder/e173/read…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that loses 120-channel's connections is after the via-free planner: the planner laid 235 of 249 in 198 s of the plan's 767 s, take-back left 24 open, yet the board ended at 47 to 50 open; 35 of the 36 that Router v40 at double time routed are free paths on the plan board (the router stopped). PSLab's 10 opens: via 5, wires 5. 74Logic's 393 clearance errors: planner involved in 63 percent…",
  "created": "2026-10-27T04:03:37",
  "by": "lead",
  "cycle": "20261027-040033-c1",
@@ -73,6 +73,12 @@
    "by": "lead",
    "cycle": "20261027-040033-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-27T06:32:57",
+   "by": "lead",
+   "cycle": "20261027-063043-c1",
+   "what": "stopped: The part that loses 120-channel's connections is after the via-free planner: the planner laid 235 of 249 in 198 s of the plan's 767 s, take-back left 24 open, yet the board ended at 47 to 50 open; 35 of the 36 that Router v40 at double time routed are free paths on the plan board (the rout…"
   }
  ],
  "directives": [
@@ -80,5 +86,6 @@
   "D003",
   "D005",
   "D012"
- ]
+ ],
+ "ended": "2026-10-27T06:32:57"
 }

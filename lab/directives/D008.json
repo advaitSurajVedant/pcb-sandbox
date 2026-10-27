@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:01",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "Plan routes at a high level like people do: bundle signals and group vias, and route as much as possible without vias first, so fewer problems come later.",
- "plan": "E161 stopped: the via-free plan in the added time cut PSLab to 10 open (plain router 62 to 108) but lost to the plain router given the same time on the 120-channel board (47 vs 39) and kept illegal copper on 74Logic. E173 (next builder step after the learning launch) measures each last open's cause and who lays the illegal copper; its pre-set ruling picks the next main-bet change.",
+ "reading": "Plan routes at a high level: bundle, group vias, route as much as possible without vias first.",
+ "plan": "E173: on 120-channel the via-free plan laid 235 of 249 connections, then the board ended at 47 open, 35 of the misses being free paths. E174 finds which later stage loses them and lets the plan's router run until no progress or the board's time ends.",
  "question": "",
  "experiments": [
   "E080",
@@ -34,7 +34,8 @@
   "E159",
   "E160",
   "E161",
-  "E173"
+  "E173",
+  "E174"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -290,6 +291,18 @@
    "by": "lead",
    "cycle": "20261027-040033-c1",
    "what": "read: E161 stopped: the via-free plan in the added time cut PSLab to 10 open (plain router 62 to 108) but lost to the plain router given the same time on the 120-channel board (47 vs 39) and kept illegal copper on 74Logic. E173 (next builder step after the learning launch) measures each last open's…"
+  },
+  {
+   "when": "2026-10-27T06:32:57",
+   "by": "lead",
+   "cycle": "20261027-063043-c1",
+   "what": "experiment E174: Via-free plan that does not quit early: its Freerouting stage keeps routing the plan board until no progress or the board's 6 s budget ends"
+  },
+  {
+   "when": "2026-10-27T06:33:37",
+   "by": "lead",
+   "cycle": "20261027-063043-c1",
+   "what": "read: E173: on 120-channel the via-free plan laid 235 of 249 connections, then the board ended at 47 open, 35 of the misses being free paths. E174 finds which later stage loses them and lets the plan's router run until no progress or the board's time ends."
   }
  ]
 }

@@ -1,0 +1,77 @@
+{
+ "id": "E174",
+ "title": "Via-free plan that does not quit early: its Freerouting stage keeps routing the plan board until no progress or the board's 6 s budget ends",
+ "directive": "D008",
+ "line": "",
+ "lever": "time",
+ "hypothesis": "On 120-channel the plan path's Freerouting stage stops (its own pass limit or its fixed share of the clock) with free paths open and board time unused; letting it run until no progress or the board's 6 s per connection budget ends routes most of the 35 free opens.",
+ "change": "Step 1 (measure, from E161's 120-channel log and stage snapshots if kept, before code): laid count after planner, take-back, Freerouting and clean-up, the wall time of each, and why Freerouting stopped. Then the change in E161's path only: the plan path's Freerouting stage gets all the board's time left (6 s per connection minus what came before) and stops on no progress, not on a fixed share; Router v40 first, the keep key (0 shorts, opens, then rule errors under board rules) and everything else unchanged.",
+ "check": "Pre-ruled. Stop at step 1, no code, if clean-up deleted at least half of the connections lost after take-back (then the next fixes the planner's 20-50 um clearance shortfall) or if Freerouting already used all its time. Else run 120-channel and PSLab with the plan path at 6 s per connection, 4 at once as in job e161b, with 74Logic and the wave-generator board as no-regression boards. GO if 120-channel at most 38 open, 0 shorts, rule errors at most 1; PSLab at most 10 open; 74Logic and the wave-generator board keep Router v40's board; every board within its 6 s budget. GO registers a version for the Referee once the 6 s rule (scorer e14) is released. Else stop with the stage counts as the lesson.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E161 gave the plan half the board's time and stopped on the result; E173 found 35 of its 36 misses are free paths after the planner had laid 235 of 249, so this measures where they are lost and lifts the plan's Freerouting stop, which no past experiment changed.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T06:32:57",
+ "by": "lead",
+ "cycle": "20261027-063043-c1",
+ "similar": [
+  {
+   "id": "E099",
+   "score": 0.52
+  },
+  {
+   "id": "E161",
+   "score": 0.42
+  },
+  {
+   "id": "E102",
+   "score": 0.41
+  }
+ ],
+ "tasks": [],
+ "target": "free on kitspace_120-channel-test: the plan board leaves 47 open where Router v40 at double time leaves 39; 35 of the 36 it misses are free paths; the planner laid 235 of 249 in 198 s, then 24 open became 47",
+ "history": [
+  {
+   "when": "2026-10-27T06:32:57",
+   "by": "lead",
+   "cycle": "20261027-063043-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T06:33:25",
+   "by": "lead",
+   "cycle": "20261027-063043-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-27T06:33:31",
+   "by": "lead",
+   "cycle": "20261027-063043-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-27T06:33:31",
+   "by": "lead",
+   "cycle": "20261027-063043-c1",
+   "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-27T06:33:31",
+   "by": "lead",
+   "cycle": "20261027-063043-c1",
+   "what": "also carries out D012"
+  }
+ ],
+ "directives": [
+  "D002",
+  "D003",
+  "D005",
+  "D012"
+ ]
+}
