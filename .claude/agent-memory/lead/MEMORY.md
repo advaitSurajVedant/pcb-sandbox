@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: Referee scores a narrow fix beside a builder job (E169 v41 vs E161 pool) → pre-rule untouched boards as load control; bd --append-notes](plan_scoring_beside_builder_job_load_control.md) — 10-27
 - [PLAN: builder full-board trial blocked (1 gpu slot held by E161, foreground 600 s < ExG 1149 s) → register now, Referee scores in its own slot, pre-rule in score task (E169 v41)](plan_full_run_blocked_register_referee_scores.md) — 10-27
 - [PLAN: stage fix GO on target's saved file (E169 ExG 0 errors, 24→1 open) → full-run step adds the clean board the fix touches most (wavegen 42 wires) as pre-ruled no-regression](plan_fix_go_add_most_touched_clean_board.md) — 10-27
 - [PLAN: diagnose finds router's raw file legal, our read-back moves copper (E168 widen 0.2488→0.508, gaps 0.25→0.12) → bug-fix exp: replay saved file, full board, Referee (E169)](plan_diagnose_finds_our_postprocess_moves_copper.md) — 10-27
