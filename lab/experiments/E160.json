@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "Reverses E154's order and drops every pick: v40 keeps its own time until it stops improving, so boards it finishes clean never change, and the plan gets only the time v40 leaves. Step 1 checks from logs, before any code, that the leftover time is enough.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T23:27:49",
+   "cycle": "20261026-232339-c1",
+   "by": "builder",
+   "note": "read logs for timed open counts"
+  },
+  {
+   "when": "2026-10-26T23:29:12",
+   "cycle": "20261026-232339-c1",
+   "by": "builder",
+   "note": "STOP: PSLab v40 last FR fall 399 of 977 s (fallback falls 903-980), plan need ~665 s; 120ch last fall 480 of 707 s, plan need ~485 s; window 36 s (clean-board max gap, dropbot). 399+36+665=1100>977; 480+36+485=1001>707. Plan cannot fit after v40. runs/builder/e160/s1.json"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
