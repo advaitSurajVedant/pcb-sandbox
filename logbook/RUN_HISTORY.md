@@ -597,3 +597,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-26 10:20 | referee | ok | 5 | 10/592 (136.3k) | 0 | 0 | bf6e7f73 | The e13 champion job (`e13-v40-20261026-031920`) is already running, so I launched nothin… |
 | | logbook | | | | | | 47292094 | run history and failures updated |
 
+job-wait e13-v41-20261027-020609 37
