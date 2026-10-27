@@ -1,0 +1,60 @@
+{
+ "id": "E172",
+ "title": "Near-clean boards: which part loses the last few connections on Balthazar, nunchuk, poncho and pwm",
+ "directive": "D011",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Each of the 4 near-clean boards loses its last opens to one nameable part (Freerouting laid them and our import or legalize deleted them, or Freerouting stopped with time left, or the power/pour step drops them), and that part is the same on at least 2 boards, so one narrow fix could add clean boards",
+ "change": "None to the router; reads only. For each open of the 4 boards in the Referee's v40 runs (runs/eval/fr-keepout@v40-e13-c1..c3 and e11-r1..r3, routed.kicad_pcb, input, candidate.log, autopsy JSONs in runs/autopsy/): (1) in which of the 6 runs each board was clean, and whether the same connections stay open; (2) for each open: did Freerouting's session (saved .ses/raw file if kept) carry a wire for it that our import or legalize deleted, and why (DRC rule, short, width), or did Freerouting never route it; time used vs the board's budget; (3) for power opens (pwm 6, poncho 1): pour, plane or stitching state on that net, and which pads stay unjoined; (4) whether any open touches a pad above its class (E171 survey: Balthazar 6, pwm 2 such pads); (5) at most one foreground re-run per board with…",
+ "check": "Pre-rule: (a) at least 8 of the 14 opens were laid by Freerouting and deleted by our own import or legalize: name the rule; if it is the pad clearance, they join the queued pad-clearance fix's judged boards, else a narrow fix experiment for that rule. (b) at least 8 never routed while the board stopped before its budget: a time experiment. (c) the power opens sit on a pour or plane step that leaves pads unjoined: name the step, fix experiment. (d) the opens move between runs with no common part (each board clean in at least 2 of 6 runs): report flaky, no fix; the lead weighs a run-to-run spread measure. (e) else the table, the lead decides.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "No past experiment looked at the boards one step from clean; every router experiment since E059 aimed at the big boards (Aleste, PSLab, 120-channel), where 19 builds in a row lost. These 4 boards hold 14 opens and 4 possible clean boards; this measures which part loses them before any fix.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-27T02:27:05",
+   "cycle": "20261027-022158-c1",
+   "by": "builder",
+   "note": "read which stage loses last opens on 4 near-clean boards"
+  },
+  {
+   "when": "2026-10-27T02:28:55",
+   "cycle": "20261027-022158-c1",
+   "by": "builder",
+   "note": "RESULT call (e): Freerouting's own output (p2-out-0, c3) already has the opens (Balthazar 10, Nunchuk 2, poncho 3, pwm 6+4 dead); our import deletes none, fallback closes some (final 14). Same opens in all 6 runs, 0 clean runs, so (a) and (d) fail; (b) only Nunchuk (fallback ended in 4.6 s of 560 s…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T02:24:42",
+ "by": "lead",
+ "cycle": "20261027-022158-c1",
+ "similar": [
+  {
+   "id": "E150",
+   "score": 0.31
+  },
+  {
+   "id": "E058",
+   "score": 0.28
+  },
+  {
+   "id": "E146",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "wires, walled and via on Balthazar, nunchuk, poncho, pwm: v40-e13-c3 leaves 14 opens on 4 boards that are otherwise routed (Balthazar 5 of 319, nunchuk 2 of 105, poncho 1 of 115 power, pwm 6 of 314 all power)",
+ "history": [
+  {
+   "when": "2026-10-27T02:24:42",
+   "by": "lead",
+   "cycle": "20261027-022158-c1",
+   "what": "created"
+  }
+ ]
+}
