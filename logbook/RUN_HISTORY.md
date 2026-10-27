@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-26 19:23 | referee | ok | 4 | 8/553 (104.7k) | 0 | 0 | 046d1aad | The v52 screening job (`e13-v52-screen-20261026-174006`) is still running. It started at … |
 | | logbook | | | | | | 953e510a | run history and failures updated |
 
+job-wait e13-v41-20261027-020609 39
