@@ -19,11 +19,11 @@
    "note": "time planner-only runs, spread over random bundle orders on 3 boards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed is the data source: one planner-only run (e136 plan, no Freerouting) takes ExG 67 s (93 s with a shuffled order), P8000 317 s, Aleste over 400 s, so 20 orders per board one after another don't fit a step; the order spread was never measured. Fix the cost, not the idea: run the orders side by side (32 cores) with a cap.",
  "created": "2026-10-26T22:29:26",
  "by": "lead",
  "cycle": "20261026-222559-c1",
@@ -55,9 +55,16 @@
    "by": "lead",
    "cycle": "20261026-222559-c1",
    "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-26T23:11:11",
+   "by": "lead",
+   "cycle": "20261026-231004-c1",
+   "what": "stopped: The part that failed is the data source: one planner-only run (e136 plan, no Freerouting) takes ExG 67 s (93 s with a shuffled order), P8000 317 s, Aleste over 400 s, so 20 orders per board one after another don't fit a step; the order spread was never measured. Fix the cost, not the idea:…"
   }
  ],
  "directives": [
   "D009"
- ]
+ ],
+ "ended": "2026-10-26T23:11:11"
 }

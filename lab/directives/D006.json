@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "The owner wants more thought on the training data and method before training, looking at how similar programs learn routing.",
- "plan": "Two designer-taught uses failed (E149, E153): the model knows designers, not our plan. E157 makes its own data, many cheap planner-only runs per board with different orders, as learned routing-order work does; step 1 measures whether order matters before any training.",
+ "reading": "Think harder about the training data and method before training; look at how similar programs learn.",
+ "plan": "Data first: E158 makes its own labels from many cheap planner runs on 4 boards, scored by partial progress, and checks the spread before choosing a method (a pairwise order model, as learned search orderings do), tested on boards it did not see.",
  "question": "",
  "experiments": [
   "E076",
@@ -26,7 +26,8 @@
   "E145",
   "E149",
   "E153",
-  "E157"
+  "E157",
+  "E158"
  ],
  "result": "",
  "owner_note": "",
@@ -216,6 +217,18 @@
    "by": "lead",
    "cycle": "20261026-222559-c1",
    "what": "read: Two designer-taught uses failed (E149, E153): the model knows designers, not our plan. E157 makes its own data, many cheap planner-only runs per board with different orders, as learned routing-order work does; step 1 measures whether order matters before any training."
+  },
+  {
+   "when": "2026-10-26T23:11:24",
+   "by": "lead",
+   "cycle": "20261026-231004-c1",
+   "what": "experiment E158: Does the plan's order matter? Many planner orders run side by side, then learn the best order from them"
+  },
+  {
+   "when": "2026-10-26T23:11:30",
+   "by": "lead",
+   "cycle": "20261026-231004-c1",
+   "what": "read: Data first: E158 makes its own labels from many cheap planner runs on 4 boards, scored by partial progress, and checks the spread before choosing a method (a pairwise order model, as learned search orderings do), tested on boards it did not see."
   }
  ]
 }
