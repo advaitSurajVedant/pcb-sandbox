@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "Learn when to use vias and how to split routing up, as the ExG designer did.",
- "plan": "E176 continues the via-free plan (it lays 235 of 249 on 120-channel; the loss after it is its wires inside other nets' solder-mask openings, now being fixed); E167's via model is checked on PSLab, 120-channel and Aleste from the Referee's routed boards.",
+ "reading": "Learn when to use vias and when not, and how to split the board's routing, as the designer does on OpenHardwareExG_Shield.",
+ "plan": "E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pick so the plan is kept only where its board ends legal.",
  "question": "",
  "experiments": [
   "E142",
@@ -23,7 +23,8 @@
   "E173",
   "E174",
   "E175",
-  "E176"
+  "E176",
+  "E181"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -147,6 +148,12 @@
    "by": "lead",
    "cycle": "20261027-064900-c1",
    "what": "read: E176 continues the via-free plan (it lays 235 of 249 on 120-channel; the loss after it is its wires inside other nets' solder-mask openings, now being fixed); E167's via model is checked on PSLab, 120-channel and Aleste from the Referee's routed boards."
+  },
+  {
+   "when": "2026-10-27T10:08:14",
+   "by": "lead",
+   "cycle": "20261027-100532-c1",
+   "what": "read: E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pic…"
   }
  ]
 }

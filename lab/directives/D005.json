@@ -4,8 +4,8 @@
  "when": "2026-10-23T01:19:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Progress has stopped; change something major and follow the owner's advice more closely.",
- "plan": "Main bet E176 follows the owner's bus plan: the loss on 120-channel is the planner's wires inside other nets' solder-mask openings (164, all before the outside router runs), which our clean-up deletes. First step: planner keeps that margin, replay on 120-channel and PSLab; then the full run.",
+ "reading": "Progress has stalled on repeats of the same idea; change something major and follow the owner's advice more closely.",
+ "plan": "E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pick so the plan is kept only where its board ends legal.",
  "question": "",
  "experiments": [
   "E060",
@@ -39,7 +39,8 @@
   "E173",
   "E174",
   "E175",
-  "E176"
+  "E176",
+  "E181"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -253,6 +254,12 @@
    "by": "lead",
    "cycle": "20261027-064900-c1",
    "what": "read: Main bet E176 follows the owner's bus plan: the loss on 120-channel is the planner's wires inside other nets' solder-mask openings (164, all before the outside router runs), which our clean-up deletes. First step: planner keeps that margin, replay on 120-channel and PSLab; then the full run."
+  },
+  {
+   "when": "2026-10-27T10:08:14",
+   "by": "lead",
+   "cycle": "20261027-100532-c1",
+   "what": "read: E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pic…"
   }
  ]
 }

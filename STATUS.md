@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your via, bundle and time advice (main test): the bus-plan router's rerun of its 4 test boards under the boards' own design rules finished at 10:00 with no crash. The builder scores those 4 boards now against the bar set before the run (74Logic and wavegen stay clean, 120-channel at most 38 open, PSLab under 67). If it passes, the Referee scores it on all 56 boards once its current job ends (about noon); if not, the test stops and I plan the next one from its numbers. No answer needed.
-- Your training and partial-score advice: the next learning test (the predictor forces a layer change on only its top 10 connections, against the plain router, a plain guess and the old top-30 use, each with its partial score) starts in the same builder step, now that the machine slot is free; it takes about an hour. No answer needed.
-- Your time advice: the longer board time (6 seconds per connection, at most 4 hours a board) is released. The Referee's scoring of the read-back fix (Router v41) is on run 2 of 3 (ends about noon); then one job runs Router v40 three times under the new time (the bar for every new version) and, if it passed, the bus-plan router. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $68 of $140.
+- Your via, bundle and time advice (main test): the bus plan, which routes as much as possible without vias, works where you said it would. Under the boards' own design rules it left 30 connections open on 120-channel and 25 on PSLab; the plain router leaves 64 and 67. But the test kept the better of two routes per board, and on two boards the plain router gets clean it ended worse: 74Logic with 102 rule errors and wavegen with 16 open connections. It failed the bar set before the run, so it stopped before the Referee. The next main test starts now: first, with no routing, it scores both routes' saved boards to find which one made those errors. Then it fixes the choice so the plan is kept only where its board ends legal. No answer needed.
+- Your training and partial-score advice: the learning test (the predictor forces a layer change on only its top 10 connections, against the plain router, a plain guess and the old top-30 use, each with its partial score) is running; it ends about 11:10 and the builder reads it then. No answer needed.
+- Your time advice: the longer board time (6 seconds per connection, at most 4 hours a board) is released. The Referee's scoring of the read-back fix (Router v41) ends about noon; then it runs the plain router three times under the new time, the bar for every new version. No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $69 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -34,9 +34,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261027-100029-c1, 10:00 local / 17:00Z)
-- e176r-20261027-085945 ended exit 0 at ~17:00Z (74Logic 2694 s, PSLab 2034, 120-ch 1494, wavegen 876). Builder pcb-cesd step B now (rules test = rules-in/ + minima.min_clearance), then pcb-hxt1 E180 launch + check, then hxt1 open + deferred launch+70 min.
-- pcb-sqqr (Referee, e176-v1 on dev-v2 with v40 x3 e14 = pcb-ke52) deferred 19:00Z (v41 job end) and still blocked by pcb-cesd. cesd NO-GO -> lead closes sqqr and stops E176 (at budget).
-- E169: v41 job e13-v41-20261027-020609 run 2, ends ~19:00Z; pcb-3zp4 in progress.
-- Open 3 of 3: E176 (main, step 5 of 5), E180 (learn, step 2 of 3), E169 (scoring). No new directive.
-- Next PLAN: cesd verdict -> GO keeps sqqr; NO-GO -> stop E176 with the lesson from its 4-board numbers, new main bet from the autopsy (via 164, free 68 on dev-v2).
+## Next (PLAN c20261027-100532-c1, 10:05 local / 17:05Z)
+- E176 stopped (pcb-cesd NO-GO: 74Logic 0 open/102 err (96 mask bridge, 6 width), wavegen 16 open; 120-ch 30, PSLab 25). runs/builder/e176/pick.json is 08:32 = void run, so the kept route per board is unknown.
+- E181 (main, group, budget 3): builder p0 task "[E181] Score both routes' saved boards..." now, no job slot needed: per-route post-pour scores from runs/e143/e176-e161/, legal-first pick on saved boards, branch GO / rerun 2 boards / v40-route diagnosis.
+- E180: job e180-20261027-100357 (launched 17:03Z, ~1 h); pcb-hxt1 open, deferred 18:10Z.
+- Referee: pcb-3zp4 (v41 runs 2-3, ends ~19:00Z), then pcb-sqqr (v40 x3 under e14 only; e176-v1 dropped), deferred 19:00Z. pcb-ke52 noted: e14 already released, close if empty.
+- Open 3 of 3: E181 (main), E180 (learn), E169 (scoring). No new directive; D002/D003/D005/D008/D012 now point at E181.
+- Next PLAN: E181 step 1 branch; if GO, spec the harness pick fix + 4-board rerun with the full command verbatim (runs in the builder slot after E180's job).

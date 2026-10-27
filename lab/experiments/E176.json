@@ -37,13 +37,13 @@
    "note": "Step B rules rerun read (informational, rules-in present, min_clearance 0.15 logged). Kept boards: 74Logic 0 open, 0 shorts, 102 DRC errors (96 solder_mask_bridge, 6 track_width) NOT clean; wavegen 16 open 0 shorts 10 courtyard errs (input-side) NOT clean; 120-ch 30 open 0 shorts 0 errs (<=38 ok);…"
   }
  ],
- "status": "scoring",
+ "status": "stopped",
  "versions": [
   "e176-v1"
  ],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The via-free planner with the mask margin works on the via-heavy boards: under the boards' own rules 120-channel ends at 30 open (free 5, via 24, wires 1; 0 rule errors) and PSLab at 25 (free 5, via 13, wires 7), against plain Router v40's 64 and 67. What failed is the clean boards in the run-both harness: 74Logic ends with 0 open but 102 rule errors (96 solder-mask bridges, 6 track width) and wa…",
  "created": "2026-10-27T06:51:59",
  "by": "lead",
  "cycle": "20261027-064900-c1",
@@ -105,6 +105,12 @@
    "by": "lead",
    "cycle": "20261027-083609-c1",
    "what": "budget +1: The step-2 job routed both routes with no board rules (only the board file in each work dir), so its v40 numbers are void (74Logic 227 open, wavegen 28, PSLab 139, where the Referee's v40 has 74Logic and wavegen clean and PSLab 67). One rerun of e176-v1 with the rules fix on the 4 target…"
+  },
+  {
+   "when": "2026-10-27T10:07:42",
+   "by": "lead",
+   "cycle": "20261027-100532-c1",
+   "what": "stopped: The via-free planner with the mask margin works on the via-heavy boards: under the boards' own rules 120-channel ends at 30 open (free 5, via 24, wires 1; 0 rule errors) and PSLab at 25 (free 5, via 13, wires 7), against plain Router v40's 64 and 67. What failed is the clean boards in the…"
   }
  ],
  "directives": [
@@ -112,5 +118,6 @@
   "D003",
   "D005",
   "D012"
- ]
+ ],
+ "ended": "2026-10-27T10:07:42"
 }

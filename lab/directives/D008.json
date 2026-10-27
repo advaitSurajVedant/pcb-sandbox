@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:01",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "Plan routes at a high level: bundle, group vias, route as much as possible without vias first.",
- "plan": "E176 (main bet): the via-free planner's own wires and vias sit inside other nets' solder-mask openings (164 bridges on 120-channel before the outside router runs); legalize deletes them and the board ends at 73 open instead of 17. First step: the planner keeps the mask margin, replayed on 120-channel and PSLab; then the full plan path at the new board time.",
+ "reading": "Plan routes at a high level like a designer: bundle signals and group vias, route as much as possible without vias first, so fewer problems come later.",
+ "plan": "E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pick so the plan is kept only where its board ends legal.",
  "question": "",
  "experiments": [
   "E080",
@@ -37,7 +37,8 @@
   "E173",
   "E174",
   "E175",
-  "E176"
+  "E176",
+  "E181"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -329,6 +330,18 @@
    "by": "lead",
    "cycle": "20261027-064900-c1",
    "what": "read: E176 (main bet): the via-free planner's own wires and vias sit inside other nets' solder-mask openings (164 bridges on 120-channel before the outside router runs); legalize deletes them and the board ends at 73 open instead of 17. First step: the planner keeps the mask margin, replayed on 120…"
+  },
+  {
+   "when": "2026-10-27T10:07:58",
+   "by": "lead",
+   "cycle": "20261027-100532-c1",
+   "what": "experiment E181: Keep the via-free plan only where its board ends legal: score both routes' saved boards after pours, then fix the pick"
+  },
+  {
+   "when": "2026-10-27T10:08:08",
+   "by": "lead",
+   "cycle": "20261027-100532-c1",
+   "what": "read: E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pic…"
   }
  ]
 }

@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route as people do: parallel buses with few small gaps, so sections are cheap to repair and move.",
- "plan": "E176 (main bet) keeps the bus plan: the via-free planner lays 235 of 249 on 120-channel, but its own wires and vias sit inside other nets' solder-mask openings (164 bridges before the outside router runs), so our clean-up deletes them and the board ends at 73 open instead of 17. First step this cycle: the planner keeps the mask margin, replayed on 120-channel and PSLab; then the full plan path at the new board time.",
+ "reading": "Route like humans do: lay signals as parallel buses with few small gaps between wires, so repairs cost less and sections move as a whole.",
+ "plan": "E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pick so the plan is kept only where its board ends legal.",
  "question": "",
  "experiments": [
   "E059",
@@ -62,7 +62,8 @@
   "E173",
   "E174",
   "E175",
-  "E176"
+  "E176",
+  "E181"
  ],
  "result": "",
  "owner_note": "",
@@ -588,6 +589,12 @@
    "by": "lead",
    "cycle": "20261027-064900-c1",
    "what": "read: E176 (main bet) keeps the bus plan: the via-free planner lays 235 of 249 on 120-channel, but its own wires and vias sit inside other nets' solder-mask openings (164 bridges before the outside router runs), so our clean-up deletes them and the board ends at 73 open instead of 17. First step th…"
+  },
+  {
+   "when": "2026-10-27T10:08:14",
+   "by": "lead",
+   "cycle": "20261027-100532-c1",
+   "what": "read: E181 (main bet) keeps the via-free bus plan, which under the boards' own rules cut 120-channel to 30 open and PSLab to 25 (plain router 64 and 67). First step, this cycle: score both routes' saved boards to find which one made 74Logic's 102 rule errors and wavegen's 16 opens; then fix the pic…"
   }
  ]
 }
