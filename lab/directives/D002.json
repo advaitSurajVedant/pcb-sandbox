@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route as people do: parallel buses with few small gaps, so sections are cheap to repair and move.",
- "plan": "The via-free bus plan lays 235 of 249 on 120-channel but our clean-up deletes about 50 after; E175 checks whether the v41 import fix stops that, then runs the plan in full.",
+ "plan": "E176 (main bet) keeps the bus plan: the via-free planner lays 235 of 249 on 120-channel, but its own wires and vias sit inside other nets' solder-mask openings (164 bridges before the outside router runs), so our clean-up deletes them and the board ends at 73 open instead of 17. First step this cycle: the planner keeps the mask margin, replayed on 120-channel and PSLab; then the full plan path at the new board time.",
  "question": "",
  "experiments": [
   "E059",
@@ -61,7 +61,8 @@
   "E161",
   "E173",
   "E174",
-  "E175"
+  "E175",
+  "E176"
  ],
  "result": "",
  "owner_note": "",
@@ -581,6 +582,12 @@
    "by": "lead",
    "cycle": "20261027-064344-c1",
    "what": "read: The via-free bus plan lays 235 of 249 on 120-channel but our clean-up deletes about 50 after; E175 checks whether the v41 import fix stops that, then runs the plan in full."
+  },
+  {
+   "when": "2026-10-27T06:52:15",
+   "by": "lead",
+   "cycle": "20261027-064900-c1",
+   "what": "read: E176 (main bet) keeps the bus plan: the via-free planner lays 235 of 249 on 120-channel, but its own wires and vias sit inside other nets' solder-mask openings (164 bridges before the outside router runs), so our clean-up deletes them and the board ends at 73 open instead of 17. First step th…"
   }
  ]
 }

@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When routes move to make room for a new one, move whole bundles together.",
- "plan": "E175 carries the bus plan (bundles laid together); its first step finds why our clean-up deletes 50 of the plan's connections on 120-channel and whether the v41 import fix ends it.",
+ "plan": "E176 carries the bus plan (bundles laid together): its first step makes the planner keep the solder-mask margin from other nets' pads, which is why our clean-up deleted 50+ of its connections on 120-channel; then the full plan path on 120-channel and PSLab.",
  "question": "",
  "experiments": [
   "E059",
@@ -57,7 +57,8 @@
   "E161",
   "E173",
   "E174",
-  "E175"
+  "E175",
+  "E176"
  ],
  "result": "",
  "owner_note": "",
@@ -493,6 +494,12 @@
    "by": "lead",
    "cycle": "20261027-064344-c1",
    "what": "read: E175 carries the bus plan (bundles laid together); its first step finds why our clean-up deletes 50 of the plan's connections on 120-channel and whether the v41 import fix ends it."
+  },
+  {
+   "when": "2026-10-27T06:52:15",
+   "by": "lead",
+   "cycle": "20261027-064900-c1",
+   "what": "read: E176 carries the bus plan (bundles laid together): its first step makes the planner keep the solder-mask margin from other nets' pads, which is why our clean-up deleted 50+ of its connections on 120-channel; then the full plan path on 120-channel and PSLab."
   }
  ]
 }

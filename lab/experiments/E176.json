@@ -1,0 +1,77 @@
+{
+ "id": "E176",
+ "title": "Via-free planner keeps the solder-mask margin from other nets' pads, so legalize stops deleting the plan's connections",
+ "directive": "D008",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "If the via-free planner keeps its wires and vias at the mask floor (pad_to_mask_clearance + 0.01 mm, 0.264 on 120-channel, the floor Freerouting already gets) from other nets' pads, its board has no mask bridges, legalize deletes almost nothing, and the plan path ends near Freerouting's 17 open on 120-channel, well under Router v40's 64.",
+ "change": "Step 1 (code + foreground, no Freerouting): the via-free planner uses, as its clearance from other nets' pads for wires and vias, the floor fr_keepout sends Freerouting (keepout.mask_clearance_floor with keepout.pad_to_mask_mm; the board clearance when the floor is 0); wire-to-wire clearance unchanged. Replay the planner on 120-channel and PSLab from the stored inputs and DRC its board under each board's rules. Step 2: one gpu-run job of the plan path on 120-channel and PSLab at the e14 budget (6 s per connection), 74Logic and the wave-generator board as no-regression, as job e161b did. Step 3: read the job; on GO register the version for the Referee.",
+ "check": "Step 1 GO if the planner's board has 0 solder_mask_bridge and 0 clearance errors on both boards and the planner still lays at least 215 of 249 connections on 120-channel (old 235); else stop with laid counts and bridges by kind. Full run GO: 120-channel at most 38 open, 0 shorts, rule errors at most 1; PSLab at most 10 open; 74Logic and wavegen keep Router v40's result; then the Referee scores the version on dev-v2.",
+ "budget": 4,
+ "why_budget": "code and planner replay, launch, read, register",
+ "why_new": "E026 and E038 raised Freerouting's own DSN clearance to the mask margin (now Router v40's mask-clearance switch: 0.264 mm on 120-channel, and legalize deletes 0 on v40's own run). This is the first finding that the via-free planner's own wires and vias sit inside other nets' mask openings: DRC of the saved pre-router plan board shows all 164 bridges before Freerouting runs.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T06:51:59",
+ "by": "lead",
+ "cycle": "20261027-064900-c1",
+ "similar": [
+  {
+   "id": "E175",
+   "score": 0.39
+  },
+  {
+   "id": "E159",
+   "score": 0.35
+  },
+  {
+   "id": "E173",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "free on kitspace_120-channel-test: the plan path had 17 open after Freerouting, then legalize deleted 283 items for 164 solder-mask bridges that the planner's own wires (144) and vias (20) make, all present before Freerouting runs, ending at 73 open; Router v40 ends at 64 open under e13 (free 17, via 43)",
+ "history": [
+  {
+   "when": "2026-10-27T06:51:59",
+   "by": "lead",
+   "cycle": "20261027-064900-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T06:52:15",
+   "by": "lead",
+   "cycle": "20261027-064900-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-27T06:52:15",
+   "by": "lead",
+   "cycle": "20261027-064900-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-27T06:52:15",
+   "by": "lead",
+   "cycle": "20261027-064900-c1",
+   "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-27T06:52:15",
+   "by": "lead",
+   "cycle": "20261027-064900-c1",
+   "what": "also carries out D012"
+  }
+ ],
+ "directives": [
+  "D002",
+  "D003",
+  "D005",
+  "D012"
+ ]
+}
