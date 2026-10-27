@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "Train and judge the learned model with a score for partial progress, so a half-finished board scores partly well instead of pass or fail.",
- "plan": "The last test (the learned model deciding how much of the via-free plan to undo) failed on 3 of 4 boards: it undid 82% on PSLab. Next test: keep the share that worked best on each board and let the model choose only which nets to undo, judged by open connections and the partial score against the plain crossing count. The builder codes it this cycle or the next.",
+ "reading": "The owner wants the network to learn from a partial-progress score: a half-finished board should score partly well.",
+ "plan": "E157 labels each planner-only run with the partial score of the planned board and its legally laid connections; step 1 measures how much these move with the order on 3 boards.",
  "question": "",
  "experiments": [
   "E076",
@@ -25,7 +25,8 @@
   "E141",
   "E145",
   "E149",
-  "E153"
+  "E153",
+  "E157"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -173,6 +174,12 @@
    "by": "lead",
    "cycle": "20261026-185550-c1",
    "what": "read: The last test (the learned model deciding how much of the via-free plan to undo) failed on 3 of 4 boards: it undid 82% on PSLab. Next test: keep the share that worked best on each board and let the model choose only which nets to undo, judged by open connections and the partial score against…"
+  },
+  {
+   "when": "2026-10-26T22:29:26",
+   "by": "lead",
+   "cycle": "20261026-222559-c1",
+   "what": "read: E157 labels each planner-only run with the partial score of the planned board and its legally laid connections; step 1 measures how much these move with the order on 3 boards."
   }
  ]
 }

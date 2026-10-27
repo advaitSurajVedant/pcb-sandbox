@@ -1,0 +1,39 @@
+{
+ "id": "E156",
+ "title": "Legalize deletes only the bad pieces: cut the DRC-bad segments of Freerouting's wires, keep the rest for reroute",
+ "directive": "D011",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "Most of a wire legalize deletes is legal; deleting only the segments and vias named in each DRC violation keeps that copper, so reroute only has short gaps to close and the free-path opens fall.",
+ "change": "Router v40's legalize stage: for each clearance or short violation remove only the track segments and vias it names (for clearance the one laid later, for a short both), recheck, repeat until 0 errors; after reroute delete dangling stubs left unconnected. Everything else as v40 (e13 budgets).",
+ "check": "Dry with PCB_STAGES=1 at e13 budgets on ExG, Aleste, P8000: GO if after reroute ExG has 10 or fewer open (v40 19), Aleste 83 or fewer (92), P8000 not worse (17), with 0 shorts, 0 DRC errors and no dangling-track errors under eval.drc with the scorer's rules; GO = version add + Referee screen against v40 e13 (46/45/46 clean): kept if 46 or more clean and no clean board lost. Else stop with wires deleted, segments deleted and opens per board after each stage.",
+ "budget": 4,
+ "why_budget": "code + dry on 3 boards, fix, version add, spare",
+ "why_new": "E146/E147/E150 only measured legalize (whole wires deleted for Freerouting's own 0.119 mm spacing); this changes what it deletes: segments, not wires.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T22:29:26",
+ "by": "lead",
+ "cycle": "20261026-222559-c1",
+ "similar": [
+  {
+   "id": "E147",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "free on OpenHardwareExG_Shield, Aleste-520EX, P8000_WDC_Emulator: 68 of 299 opens had a free path (ExG 9 of 19, Aleste 30 of 92, P8000 2 of 17); legalize deletes whole wires for one bad segment: on ExG 76 wires for 42 DRC errors, 1 open after Freerouting, 24 after legalize, 13 after reroute (E146/E147/E150)",
+ "history": [
+  {
+   "when": "2026-10-26T22:29:26",
+   "by": "lead",
+   "cycle": "20261026-222559-c1",
+   "what": "created"
+  }
+ ]
+}

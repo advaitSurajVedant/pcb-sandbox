@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: designer-taught model fails 2x as our take-back pick (E149, E153 3/3 worse) → learn from own cheap planner runs, spread check first (E157)](plan_designer_model_fails_our_use_self_generated_labels.md) — 10-26
 - [PLAN: builder's in_progress read waits on a running job (E153 2oi0) → open + defer to job end Z; main bet code+dry p0 now, launch chained](plan_in_progress_read_job_running_reopen_defer.md) — 10-26
 - [PLAN: 2 routes in 1 board budget fail both ways (E148 parallel, E154 seq: v40 half time Aleste 184/92) → pick before routing (E155); builder labeled E154 read "E148"](plan_split_budget_fails_pick_before_routing.md) — 10-26
 - [PLAN: job out dir reused across runs held an older board (E154 dir: pwm 17:28, job ran 5) → name the job's boards in the read notes, exclude rest](plan_job_out_dir_holds_older_board_runs.md) — 10-26

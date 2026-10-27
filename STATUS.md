@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your via and bundle advice: the per-board choice is built and tried on two boards (a crowded one took the via-free plan, a roomy one kept the plain router; both wrote a board). The full test starts now: the 6 crowded boards, each with its whole time. It passes if PSLab and 120-channel lose a quarter of their open connections (PSLab 47 or fewer, 120-channel 45 or fewer), nunchuk_rf stays at 2 or fewer, and the 3 clean boards stay clean. About 45 minutes, read next step. No answer needed.
-- Your training advice: the learned-model test (the model chooses which nets of the via-free plan to undo) has finished, earlier than planned; the builder reads it this step against the rule written before it ran. No answer needed.
-- Your time advice: the scoring run for the time-plan version (each board gets time in proportion to its size) has finished; the Referee writes the verdict now. The clean-up fix (delete only the bad pieces of a wire, not whole wires) takes that slot after it. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 under scorer e11 (46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $102 of $140.
+- Your via and bundle advice: the full test of the per-board choice (each board picks, before routing, the via-free plan or the plain router, and gets its whole time) is running on the 6 crowded boards; it ends about 23:15 and is read against the rule written before it ran (PSLab 47 or fewer open, 120-channel 45 or fewer, nunchuk_rf 2 or fewer, the 3 clean boards stay clean). No answer needed.
+- Your time advice: the time-plan version (each board's time grows with its size) scored no gain: 45 clean against the champion's 46. More time did lay more wires (open connections whose path was free fell from 68 to 45), but the clean-up then deletes a whole wire for one bad piece. The next test makes the clean-up delete only the bad pieces; the builder codes it and tries 3 boards now. No answer needed.
+- Your training advice: the learned model choosing which planned nets to undo lost on all 3 boards (PSLab 16 open against 11 with the plain crossing count, 120-channel 45 against 4, karabas-nano 71 against 31). It knows what designers keep on one layer, not which of our wires block others, so it is stopped. The new learning test makes its own training data: many quick runs of our planner per board with different orders, each scored for partial progress; its first step checks whether the order changes the result at all before any training. No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 under scorer e11 (46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $103 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -34,8 +34,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261026-222108-c1, 05:23Z)
-- E153's job (e153-20261026-213332) and the v52 screen job both ended early (exit 0). Undeferred pcb-yhw5 and pcb-2oi0.
-- Builder now: pcb-yhw5 (E155 s4, p0) launches the 6 plan boards first, then pcb-2oi0 (E153 read, p1) in the same step. E155 budget 4 -> 5 (its one extension: the read lands next step).
-- Referee: pcb-eq5p scores v52 (E108, D011). Verdict -> stop/close E108; segment-delete fix exp (D011) takes the slot.
-- Next PLAN: E153 GO/STOP; E155 job status (read when it ends); E108 verdict.
+## Next (PLAN c20261026-222559-c1, 05:30Z)
+- E153 stopped (learned ranking worse on 3 of 3). E108 no-gain (v52: 45 vs 46, Referee pcb-eq5p). Open: E155 (main, D008/D012/D002/D003/D005), E156 (segment-delete legalize, D011, finish), E157 (learned planner order from own runs, D006/D009, learn).
+- Builder: pcb-x9s0 (E156 s1 code + dry ExG/Aleste/P8000, p1) and pcb-gn2p (E157 s1 data + spread, p1, pre-ruled stop) now; pcb-yhw5 (E155 read, p0) deferred to 06:15Z, job e155-20261026-222310.
+- Referee: nothing waiting. Next PLAN: E155 GO (version add + score task) or STOP; E156 dry; E157 spread GO/STOP.
