@@ -29,6 +29,12 @@
    "cycle": "20261026-214204-c1",
    "by": "builder",
    "note": "pick built (PCB_E155=1, e155_pick.py, launcher arm e155); dry: pick prints the 6 plan boards of 56; 74Logic plan path reached Freerouting and wrote a board at 90 s; ponchoedu took v40 path; jobs.json written, not launched"
+  },
+  {
+   "when": "2026-10-26T22:23:08",
+   "cycle": "20261026-222108-c1",
+   "by": "builder",
+   "note": "launch the 6 plan boards at full budget"
   }
  ],
  "status": "running",
