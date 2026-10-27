@@ -17,6 +17,12 @@
    "cycle": "20261027-014705-c1",
    "by": "builder",
    "note": "fix necked-wire widen, replay on ExG and P8000 sessions"
+  },
+  {
+   "when": "2026-10-27T01:58:49",
+   "cycle": "20261027-015627-c1",
+   "by": "builder",
+   "note": "Full v41 runs on ExG, P8000, wavegen"
   }
  ],
  "status": "running",
