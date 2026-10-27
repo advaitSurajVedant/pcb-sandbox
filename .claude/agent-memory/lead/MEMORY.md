@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: launcher's 2x old budget ≠ new rule on floor boards (E161 1200 vs e14 630-690) + default par 2 = 7 h → par 8, time bar vs e14 records](plan_doubled_budget_vs_new_rule_floor_boards.md) — 10-27
 - [PLAN: gate fails only on time (E160 v40 uses all e13 on PSLab 995/977, plan needs 665 more) → pre-approved 8.2 raise to 6 s/conn via Referee; old stage times fixed (E161)](plan_time_gate_fails_use_preapproved_raise.md) — 10-26
 - [PLAN: pick dry shows clean boards inside targets' fact range (E159 74Logic 14.9 between PSLab 11.7/120ch 15.7) → stop picking; champion first, alt in leftover time (E160)](plan_pick_fact_no_split_run_plain_first.md) — 10-26
 - [PLAN: pick exp fails its gate → print which arm each board ran first (E155 PSLab 162.8 run vs ≤16 table → ran v40); builder harness v40 PSLab 137 vs Referee 67](plan_pick_runtime_fact_differs_from_table.md) — E159 10-26
