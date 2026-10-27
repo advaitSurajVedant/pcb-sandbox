@@ -23,6 +23,12 @@
    "cycle": "20261027-145604-c1",
    "by": "builder",
    "note": "s1 done: Aleste mlp AUC 0.81 r10 0.38 (logistic 0.51) vs crossing 0.84/0.51 (was 0.34/0.05); PSLab mlp 0.82 vs crossing 0.60; 120ch mlp 0.73 (logistic 0.79) vs 0.5. Aleste up but under baseline -> s2 large-board labels. Not GO. runs/builder/e184/s1.json"
+  },
+  {
+   "when": "2026-10-27T15:58:52",
+   "cycle": "20261027-155550-c1",
+   "by": "builder",
+   "note": "build large-board label job + retrain script"
   }
  ],
  "status": "running",
