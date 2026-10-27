@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E147 sorted ExG's breaks by rule and E150 ruled out width and import; neither ran Freerouting with its own phases switched, which is what this measures",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T00:58:33",
+   "cycle": "20261027-005501-c1",
+   "by": "builder",
+   "note": "Run Freerouting A/B/C on ExG and P8000, count DRC"
+  },
+  {
+   "when": "2026-10-27T01:06:04",
+   "cycle": "20261027-005501-c1",
+   "by": "builder",
+   "note": "Result (informational): errors+shorts ExG A 100+18, B(optimizer off) 100+18, C(fan-out ON; v40 already has it off) 87+9; P8000 A 74+0, B 74+0, C 82+0. opens 1/1/1 and 2/2/0. Optimizer stage ran 0.5 s (no-op). Pre-rule (b): routing passes place it."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
