@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E167 found the failure on Aleste but never measured why; E163 checked the designer label only for the one-layer call on other boards. This one splits Aleste's misses by type and feature range and tests the designer label on Aleste itself.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T14:53:45",
+   "cycle": "20261027-144825-c1",
+   "by": "builder",
+   "note": "Aleste diagnosis: MLP recall 0.05 at top10pct (55 via opens, 1625 conns), AUC 0.34 (below chance) vs crossing baseline AUC 0.84 recall 0.51; board_conns is outside the training range for 100% of Aleste (train boards <=400 conns), len/cross/edge 8-19% outside; misses 43 of 55 in 'other' type (bus 8,…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
