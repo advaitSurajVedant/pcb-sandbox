@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: DRC-source diagnose rules (a) measuring error (E152: 0 under eval.drc vs 451 plain 0.2) → stop naming the wrong earlier lesson, append ruling to waiting tasks; dataset w/o .kicad_pro → count once under Referee rules dir](plan_diagnose_ruling_a_measuring_error_fold_into_tasks.md) — 10-26
 - [PLAN: builder DRC count legalize "didn't see" (E151 475 vs 8) → rg the DRC call: plain kicad-cli = default 0.2, not board rules; 1-step both-ways diagnose (E152)](plan_drc_count_check_rule_source_before_ruling.md) — 10-26
 - [PLAN: diagnose names a small fix in the main bet's part (E151 planner 5-43 um short) → stop, fold into main-bet task w/ margin + dry at same stage](plan_diagnose_names_small_fix_fold_into_main_bet_dry_at_stage.md) — 10-26
 - [PLAN: pick key ranked opens before DRC (E148 PSLab plan 23 open, 475 clearance) → legal-copper key + off-cap 1-step diagnose of illegal copper source (E151)](plan_pick_key_ranks_opens_before_drc_illegal_win.md) — 10-26

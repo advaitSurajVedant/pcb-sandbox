@@ -23,6 +23,12 @@
    "cycle": "20261026-144754-c1",
    "by": "builder",
    "note": "check one-layer calls vs designer routing on 4 boards"
+  },
+  {
+   "when": "2026-10-26T18:54:27",
+   "cycle": "20261026-185045-c1",
+   "by": "builder",
+   "note": "read job: opens PSLab 68, 120ch 25, karabas 61, ExG 46; bar met 1 of 4 -> stop"
   }
  ],
  "status": "running",
@@ -67,10 +73,28 @@
    "by": "lead",
    "cycle": "20261026-141055-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-26T18:54:27",
+   "by": "builder",
+   "cycle": "20261026-185045-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
  ],
  "directives": [
   "D009",
   "D012"
- ]
+ ],
+ "card": {
+  "task": "For each net on an unrouted board, says whether a designer would keep it on one layer with no via; nets above the threshold keep their via-free planned wires, the rest go back to Freerouting",
+  "inputs": "Unrouted board only: group size, pad pitch and extent, order test, pad sides, through-hole share, crossings, layers (E145 features)",
+  "label": "designer kept the net on one layer with no via, from the designer's copper on 533 training boards",
+  "data": "train 533 designer boards, eval 126 boards (5015 nets); use rows: PSLab, 120-channel, karabas-nano, ExG (none in training), 114/125/154/98 nets",
+  "metric": "accuracy vs designer on the 4 dev boards (use rows); eval balanced accuracy for train/eval",
+  "baseline_name": "always say yes (designer one-layer share)",
+  "why_failed": "120-channel: 125 two-pad top-top nets, model says yes to all (acc .04), designer used 285 vias; pad side alone cannot tell which top-only nets need vias. Use rows: PSLab .91, karabas .90, ExG .98, 120-channel .04 (mean .58)",
+  "baseline": 0.04,
+  "train": 0.82,
+  "heldout": 0.58
+ }
 }

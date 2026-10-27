@@ -25,11 +25,11 @@
    "note": "ruling (a): evaluator DRC 0 clearance errors on pre-margin PSLab plan boards (rules: Default 0.156 from work input.kicad_pro); plain kicad-cli without pro used 0.2 default -> 451-454. See runs/builder/e152/s1.json"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Ruling (a): the part that failed was our measuring, not the planner. PSLab's via-free plan copper has 0 clearance errors under the board's own rules (Default class 0.156 mm) at import, legalize and final, as legalize and the scorer judge it; the 451-475 errors came from plain kicad-cli on stage boards with no project file beside them, which uses KiCad's 0.2 mm default. E151's lesson (planner wire…",
  "created": "2026-10-26T17:35:54",
  "by": "lead",
  "cycle": "20261026-173354-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261026-173354-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-26T18:52:10",
+   "by": "lead",
+   "cycle": "20261026-185045-c1",
+   "what": "stopped: Ruling (a): the part that failed was our measuring, not the planner. PSLab's via-free plan copper has 0 clearance errors under the board's own rules (Default class 0.156 mm) at import, legalize and final, as legalize and the scorer judge it; the 451-475 errors came from plain kicad-cli on…"
   }
- ]
+ ],
+ "ended": "2026-10-26T18:52:10"
 }
