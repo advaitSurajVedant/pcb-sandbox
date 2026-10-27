@@ -7,7 +7,7 @@
  "hypothesis": "The plan wins on via-heavy boards and loses where v40 is clean (E181). Running both whole routes at once, each with the board's full e14 time, and keeping the poured board that is legal first (shorts, then rule errors, then opens) keeps PSLab near 8 and 120-channel at most 25 while 74Logic and wavegen keep v40's clean board, without the time split that sank E148 and E154.",
  "change": "E176's run-both harness with E181's rules-in designer file fix: Router v40 and the via-free plan run side by side per board, each with the board's whole e14 time (6 s per connection), Freerouting threads 1 each; both boards are poured and scored under the board's own rules; pick key shorts, then rule errors, then opens; ties keep v40. Nothing else changes.",
  "check": "One job, 4 boards (120-channel, PSLab, 74Logic, wavegen), par 4. Pre-ruled GO: log shows both routes ran on every board (plan.kicad_pcb and a v40 board saved); kept board 0 shorts on all 4; 74Logic and wavegen keep v40's board; PSLab kept board at most 12 open and legal; 120-channel at most 25 open and legal; each route's Freerouting end time within 20% of its alone run (E181 plan, E180 plain); each board's wall time at most its e14 budget plus 10%. GO: register the version, Referee scores dev-v2 against Router v40 x3 under e14. Slow arms: lesson names contention.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E148 split one e13 board budget between parallel routes and its arms ran out of time; E154 ran them one after the other in half the time each; E155, E159 picked a route before routing; E176 ran without the board's rules and picked before pours. Here each route gets the whole e14 time at once, both run with the rules, and the pick is made on the poured, scored boards.",
  "bugfix": "",
@@ -23,6 +23,12 @@
    "cycle": "20261027-142907-c1",
    "by": "builder",
    "note": "run-both launcher router/e182_launch.py + scripts/e182_read.py built; pick 4/4 on saved pairs; harness start seen"
+  },
+  {
+   "when": "2026-10-27T14:51:32",
+   "cycle": "20261027-144825-c1",
+   "by": "builder",
+   "note": "launch run-both job"
   }
  ],
  "status": "running",
@@ -79,6 +85,12 @@
    "by": "lead",
    "cycle": "20261027-142907-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-27T14:49:47",
+   "by": "lead",
+   "cycle": "20261027-144825-c1",
+   "what": "budget +1: The builder logged its one step (cycle 142907, build + pick test) twice (14:37 and 14:46), so 2/3 is one real step. Step 3 launches the job (E183's diagnose in the same step); step 4 reads it and registers the version on GO. This is E182's one extension."
   }
  ],
  "directives": [
