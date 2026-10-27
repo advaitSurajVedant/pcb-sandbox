@@ -1,1 +1,1 @@
-{"cycle": "20261027-024957-c1", "action": "continue", "retry_step": "", "reason": "no_progress is harmless: builder (pcb-qew5, job e161 ends ~02:57) and referee (pcb-3zp4, job e13-v41) poll live gpu-run jobs with fresh heartbeats; claims not stale", "human": ""}
+{"cycle": "20261027-025309-c1", "action": "continue", "retry_step": "", "reason": "no_progress is harmless: builder (E161 job on its last board, ends ~02:57) and referee (v41 scoring job) are correctly polling live jobs; no stale claim or fault", "human": ""}
