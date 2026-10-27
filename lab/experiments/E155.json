@@ -1,0 +1,83 @@
+{
+ "id": "E155",
+ "title": "Pick the route per board before routing, from the board alone, and give it the whole budget: the via-free plan or Router v40",
+ "directive": "D008",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "One board fact known before routing (signal layer count, or the share of connections the order test says can run side by side on one layer) sends PSLab and 120-channel to the via-free plan and karabas-nano, Aleste, ExG and the clean boards to Router v40; with the whole e13 budget each, the plan's full-time results (PSLab about 11 open in E140, 120-channel about 20) hold while every other board keeps Router v40's result.",
+ "change": "A pick at the start of the router from one board fact with a threshold fixed before any run; plan boards run the via-free plan with 15% take-back then Freerouting, as in E140 K15 (PCB_PLAN_MARGIN_MM=0), with the full e13 budget; all other boards run Router v40 unchanged (no split).",
+ "check": "Step 1 (no job): the facts for all 56 dev-v2 boards; a rule is accepted only if it sends PSLab and 120-channel to the plan, karabas-nano, Aleste and ExG to Router v40, and at most 5 other boards to the plan, else stop. Step 2 (job): the plan at full budget on the plan boards; DRC under the scorer's own rules; each plan board at least 25% fewer open than Router v40 under e13 (PSLab 63, 120-channel 61) and no clean board turns unclean. GO = register; the Referee scores dev-v2 against Router v40 under e13 (46, 45, 46 of 56 clean): clean at least 45 and total open lower.",
+ "budget": 3,
+ "why_budget": "step 1 board facts and the rule (no job); step 2 the plan-board job and its read; step 3 register and the Referee's task",
+ "why_new": "E148 and E154 ran both routes inside one board budget and lost on time (Router v40 at half time doubles Aleste's opens); this picks before routing from the board alone, so each board runs one route with its whole budget, and boards sent to Router v40 need no new run.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-26T21:39:39",
+   "cycle": "20261026-213532-c1",
+   "by": "builder",
+   "note": "measure board facts on 56 dev-v2 inputs; fix pick rule"
+  },
+  {
+   "when": "2026-10-26T21:40:51",
+   "cycle": "20261026-213532-c1",
+   "by": "builder",
+   "note": "RULE accepted: area_per_conn<=16.0 (bbox area / connections, input only) sends 6 boards to plan: PSLab, 120ch + 4 others (hex_display, 74Logic, Horticulture, nunchuk); karabas/Aleste/ExG stay v40. Layers and connection count fail. Fragile margin (15.5 vs 16.5). PSLab plan arm under Referee rules: 0…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T21:37:33",
+ "by": "lead",
+ "cycle": "20261026-213532-c1",
+ "similar": [
+  {
+   "id": "E148",
+   "score": 0.62
+  },
+  {
+   "id": "E154",
+   "score": 0.55
+  },
+  {
+   "id": "E138",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_PSLab, 120-channel-test: Router v40 (e13) leaves 67 and 64 open, 57 and 43 of them need a via; the via-free plan at full time left about 11 and 20, but at half time (E154) 127 and 44; Router v40 at half time on Aleste 184 vs 92 and karabas-nano 43 vs 19, so no board may split its time",
+ "history": [
+  {
+   "when": "2026-10-26T21:37:33",
+   "by": "lead",
+   "cycle": "20261026-213532-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T21:37:47",
+   "by": "lead",
+   "cycle": "20261026-213532-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-26T21:37:47",
+   "by": "lead",
+   "cycle": "20261026-213532-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-26T21:37:47",
+   "by": "lead",
+   "cycle": "20261026-213532-c1",
+   "what": "also carries out D012"
+  }
+ ],
+ "directives": [
+  "D002",
+  "D003",
+  "D012"
+ ]
+}
