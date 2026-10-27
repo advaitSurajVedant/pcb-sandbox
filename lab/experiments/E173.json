@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E151 typed the plan's illegal copper on PSLab under the wrong 0.2 mm rule (E152 showed it was a counting error); this measures under each board's own rules on 74Logic, and no past experiment ran the autopsy on the plan's own boards against Router v40 given the same time.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T04:14:07",
+   "cycle": "20261027-040918-c1",
+   "by": "builder",
+   "note": "120ch: 36 plan-open/v40x2-routed, 35 free 1 via -> free (stopped early). PSLab 10 open: via 5 wires 5 -> via. 74Logic clearance 393: plan-only 169, mixed 79, FR-only 145 (planner involved 63pct under 90 -> keep key alone); shortfall um median 20-35 max 50; 9 track_width plan. runs/builder/e173/read…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
