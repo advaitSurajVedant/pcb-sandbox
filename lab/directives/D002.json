@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route as people do: parallel buses with few small gaps, so sections are cheap to repair and move.",
- "plan": "E173 found the via-free bus plan loses 120-channel's connections after it laid 235 of 249; E174 finds which stage loses them and lets the plan's router keep going until no progress or the board's time ends.",
+ "plan": "The via-free bus plan lays 235 of 249 on 120-channel but our clean-up deletes about 50 after; E175 checks whether the v41 import fix stops that, then runs the plan in full.",
  "question": "",
  "experiments": [
   "E059",
@@ -60,7 +60,8 @@
   "E160",
   "E161",
   "E173",
-  "E174"
+  "E174",
+  "E175"
  ],
  "result": "",
  "owner_note": "",
@@ -574,6 +575,12 @@
    "by": "lead",
    "cycle": "20261027-063043-c1",
    "what": "read: E173 found the via-free bus plan loses 120-channel's connections after it laid 235 of 249; E174 finds which stage loses them and lets the plan's router keep going until no progress or the board's time ends."
+  },
+  {
+   "when": "2026-10-27T06:45:28",
+   "by": "lead",
+   "cycle": "20261027-064344-c1",
+   "what": "read: The via-free bus plan lays 235 of 249 on 120-channel but our clean-up deletes about 50 after; E175 checks whether the v41 import fix stops that, then runs the plan in full."
   }
  ]
 }
