@@ -1,0 +1,77 @@
+{
+ "id": "E175",
+ "title": "Via-free plan with v41's import: replay 120-channel's saved plan session, then a full run if legalize stops deleting",
+ "directive": "D008",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "Most of the ~50 connections legalize deletes on 120-channel's plan board are Freerouting wires that our old import widened into other nets (the E168 bug, fixed in v41); with v41's import legalize deletes few, and the plan path ends at or under Router v40's 39 open.",
+ "change": "Step 1 (foreground, no Freerouting, no new code): on E161's saved 120-channel plan session (runs/e143/e161/pcbench__kitspace_120-channel-test-board/e161-plan/fr-work: board.ses, board.dsn, board.kicad_pcb), import with the current code (v41 widen fix) and with legacy=True, run legalize on each under the board's rules, and count: open after import and after legalize, connections deleted, and for each deleted connection its copper source (planner wire, Freerouting wire) and the rule and shortfall in um. Step 2 by the pre-rule: (a) run the plan path on current code; (b) add a clearance margin to the planner's wires and replay the planner; then the full run.",
+ "check": "Pre-ruled after step 1. (a) GO-import if the v41 import leaves at most 25 open after legalize (old: 67): step 2 runs the plan path on current code on 120-channel and PSLab at 6 s per connection (scorer e14 budget), 74Logic and the wave-generator board as no-regression, as in job e161b. (b) GO-planner if at least half of the deleted connections under the v41 import are planner wires short of clearance by at most 50 um: step 2 adds a 0.05 mm margin to the planner's clearance, replays the planner on 120-channel and PSLab from the stored input (0 planner clearance errors under board rules), then the same full run. Else stop with the classification. Full run GO: 120-channel at most 38 open, 0 shorts, rule errors at most 1; PSLab at most 10 open; 74Logic and wavegen keep Router v40's board; GO…",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E174 measured that legalize, not Freerouting's stop, loses 50 connections on the plan path; E151 found 120-channel's planner copper legal, and E161's run predates v41's import fix, so this is the first replay of the plan path's own session through the fixed import.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T06:45:18",
+ "by": "lead",
+ "cycle": "20261027-064344-c1",
+ "similar": [
+  {
+   "id": "E147",
+   "score": 0.36
+  },
+  {
+   "id": "E155",
+   "score": 0.34
+  },
+  {
+   "id": "E150",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "free on kitspace_120-channel-test: the plan board had 17 open after import, then legalize deleted about 50 connections (67 open), final 50 vs Router v40's 39 at double time; E161's plan run imported its session with the old widen code (before v41's fix)",
+ "history": [
+  {
+   "when": "2026-10-27T06:45:18",
+   "by": "lead",
+   "cycle": "20261027-064344-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T06:45:28",
+   "by": "lead",
+   "cycle": "20261027-064344-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-27T06:45:28",
+   "by": "lead",
+   "cycle": "20261027-064344-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-27T06:45:28",
+   "by": "lead",
+   "cycle": "20261027-064344-c1",
+   "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-27T06:45:28",
+   "by": "lead",
+   "cycle": "20261027-064344-c1",
+   "what": "also carries out D012"
+  }
+ ],
+ "directives": [
+  "D002",
+  "D003",
+  "D005",
+  "D012"
+ ]
+}

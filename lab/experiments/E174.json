@@ -25,11 +25,11 @@
    "note": "STOP per pre-rule: legalize took open 17 to 67 (about 50 deleted; loss after take-back was 24 to 50, so clean-up deleted more than half). Freerouting ended on no progress, not time. Next: planner clearance shortfall. stages: runs/builder/e174/stages.json"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that loses 120-channel's connections on the via-free plan path is legalize (our clean-up), not Freerouting's stop: planner laid 235 of 249 (14 open), take-back 24, Freerouting 20, import 17, legalize 67 (about 50 connections deleted), reroute 55, final 50 with 1 rule error. Freerouting's first run ended on no progress (optimizer gain under 1%), not on time; the reroute runs timed out but…",
  "created": "2026-10-27T06:32:57",
  "by": "lead",
  "cycle": "20261027-063043-c1",
@@ -79,6 +79,12 @@
    "by": "lead",
    "cycle": "20261027-063043-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-27T06:45:18",
+   "by": "lead",
+   "cycle": "20261027-064344-c1",
+   "what": "stopped: The part that loses 120-channel's connections on the via-free plan path is legalize (our clean-up), not Freerouting's stop: planner laid 235 of 249 (14 open), take-back 24, Freerouting 20, import 17, legalize 67 (about 50 connections deleted), reroute 55, final 50 with 1 rule error. Freero…"
   }
  ],
  "directives": [
@@ -86,5 +92,6 @@
   "D003",
   "D005",
   "D012"
- ]
+ ],
+ "ended": "2026-10-27T06:45:18"
 }
