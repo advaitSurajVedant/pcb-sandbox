@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: harness pick key pre-pour, opens before errors → kept plan on clean 74Logic (33 open/562 err; v40 arm "226") → scorer read + pick fix on saved boards](plan_harness_pick_key_prepour_keeps_illegal_arm.md) — E176 10-27
 - [PLAN: read deferred "to job end" had Z time 4 h late (pcb-ntwb 19:25Z vs 15:30Z) → check defer_until vs date -u each PLAN](plan_check_defer_time_utc_vs_local.md) — 10-27
 - [PLAN: Referee polls in_progress job, skips no-job task (e14 cut 5 steps late, notes unread) → RETITLE in_progress "FIRST x"; aa_runs job is in pinned worktree](plan_referee_polls_job_skips_no_job_task.md) — 10-27
 - [PLAN: fix's run 1 new unclean touched boards (v41: beast-phat/deskbot/flypi power opens, 74-93 s) = not load → off-cap diagnose now (E178), Referee 2-run close hint](plan_fix_run1_new_losses_check_runtime_then_diagnose.md) — 10-27
