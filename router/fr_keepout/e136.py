@@ -57,6 +57,8 @@ class Grid:
         self.c = max(v[1] for v in netcls.values())
         self.w = float(os.environ.get("E136_W", self.w))
         self.c = float(os.environ.get("E136_C", self.c))
+        # E148/E151: cell-grid rounding left wires up to 43 um short of the rule; lay them at rule + margin
+        self.c += float(os.environ.get("PCB_PLAN_MARGIN_MM", "0.05"))
         vd = 0.0
         for n in netcls:
             k = ds.m_NetSettings.GetEffectiveNetClass(n)

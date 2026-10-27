@@ -34,7 +34,7 @@ def run(job):
         if (src / ("unrouted" + ext)).exists():
             shutil.copyfile(src / ("unrouted" + ext), w / ("input" + ext))
     env = dict(os.environ, PCB_STAGES="1", **ARMS.get(arm, {}))
-    if arm == "e149":  # E149: learned take-back; per-board probabilities, threshold fixed before the run
+    if arm == "e149" or (arm == "e148" and os.environ.get("PCB_E148_PLAN") == "e149"):  # E149: learned take-back; per-board probabilities, threshold fixed before the run
         env.update(PCB_E149_P=str(root / "runs/builder/e149" / ("p_" + name + ".json")),
                    PCB_E149_THR=str(json.load(open(root / "runs/builder/e149/thr.json"))["threshold"]))
     if arm == "e145":  # E145 use test: learned one-layer nets held to the plain pick via PCB_LAYER_PLAN_FILE

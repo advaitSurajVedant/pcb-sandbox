@@ -25,11 +25,11 @@
    "note": "result: rule (a). PSLab plan arm 454/475 clearance errors already in the planner's own wires at import (input and v40 arm: 0); shortfalls median 5 um, max 43 um under 0.2 rule; legalize ran but deleted 0 (sees only 8 courtyard errors). Freerouting adds 21. 120-channel plan arm final: 0 errors, lega…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The via-free planner's own wires are the illegal copper, not Freerouting or a skipped clean-up: on PSLab 454 of 475 clearance errors are already in the plan's wires at import (gaps short of the 0.2 mm rule by median 5 um, max 43 um; Router v40's arm and the input have 0); Freerouting adds 21; legalize ran but deleted 0 because it saw only 8 courtyard errors. 120-channel's plan arm is legal: its 3…",
  "created": "2026-10-26T16:58:05",
  "by": "lead",
  "cycle": "20261026-165619-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261026-165619-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-26T17:03:15",
+   "by": "lead",
+   "cycle": "20261026-170146-c1",
+   "what": "stopped: The via-free planner's own wires are the illegal copper, not Freerouting or a skipped clean-up: on PSLab 454 of 475 clearance errors are already in the plan's wires at import (gaps short of the 0.2 mm rule by median 5 um, max 43 um; Router v40's arm and the input have 0); Freerouting adds…"
   }
- ]
+ ],
+ "ended": "2026-10-26T17:03:15"
 }
