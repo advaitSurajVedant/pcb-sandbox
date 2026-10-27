@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before training, think hard about the data and the method; look at how similar programs learn; train on enough boards to matter.",
- "plan": "E164 makes its own labels from our planner on 150+ designer boards (E141 had 18), checks the label spread and the plain baseline on a 24-board pilot first, and trains only on GO; trees and a small graph net against the crossing count on held-out boards.",
+ "reading": "Before more network training, think hard about the data and the training method, and look at similar programs for how they do it.",
+ "plan": "E164's pilot failed: a label read off leftover open connections was empty for 91 percent of nets. E165 measures a label every planned net has (the detour its wires force on the others), checks its spread and the plain crossing count on 24 boards before any training, then 150+ boards and a held-out comparison. First step: the 24-board label pilot this cycle.",
  "question": "",
  "experiments": [
   "E076",
@@ -30,7 +30,8 @@
   "E158",
   "E162",
   "E163",
-  "E164"
+  "E164",
+  "E165"
  ],
  "result": "",
  "owner_note": "",
@@ -250,6 +251,12 @@
    "by": "lead",
    "cycle": "20261027-003002-c1",
    "what": "read: E164 makes its own labels from our planner on 150+ designer boards (E141 had 18), checks the label spread and the plain baseline on a 24-board pilot first, and trains only on GO; trees and a small graph net against the crossing count on held-out boards."
+  },
+  {
+   "when": "2026-10-27T00:43:08",
+   "by": "lead",
+   "cycle": "20261027-004049-c1",
+   "what": "read: E164's pilot failed: a label read off leftover open connections was empty for 91 percent of nets. E165 measures a label every planned net has (the detour its wires force on the others), checks its spread and the plain crossing count on 24 boards before any training, then 150+ boards and a hel…"
   }
  ]
 }
