@@ -4,8 +4,8 @@
  "when": "2026-10-25T11:52:00",
  "source": "to Claude, Oct 25 (pcb 8.2)",
  "status": "planned",
- "reading": "The owner asks why every board had the same 10-minute cap; a board's time should grow with how complex it is, not be one flat number, and the program should not stop while it can still do more.",
- "plan": "Time now grows with the board (the 6 s per connection rule waits for the owner's switch-on of scorer e14). Part of each board's time is wasted: the check of Freerouting's own file (E168) showed its ExG wires are legal, and our read-back widens 56 thin wires to full width, eats the gap and makes 100 rule errors and 18 shorts that the clean-up then deletes. E169 fixes that read-back (widen only as far as the gap allows), first on ExG's saved file this cycle, then the Referee scores it. E170 checks, in one step, why P8000's wires cross the 4.3 mm ring around its unplated holes.",
+ "reading": "Each board's routing time should grow with how complex the board is, not one fixed cap; a router should stop when it stops making progress, not when a clock runs out.",
+ "plan": "The longer board time (6 s per connection, at most 4 h a board) is released in scorer e14 (cut 08:20 today). The Referee finishes Router v41's three scoring runs (the read-back fix, run 2 of 3 now, ends about noon), then runs Router v40 three times under the new time: that is the bar every new version is judged against. Each test the builder runs also uses the new time.",
  "question": "",
  "experiments": [
   "E099",
@@ -183,6 +183,12 @@
    "by": "lead",
    "cycle": "20261027-072046-c1",
    "what": "experiment E178: Why v41's import fix leaves power nets open on 3 small boards v40 kept clean"
+  },
+  {
+   "when": "2026-10-27T09:13:17",
+   "by": "lead",
+   "cycle": "20261027-091048-c1",
+   "what": "read: The longer board time (6 s per connection, at most 4 h a board) is released in scorer e14 (cut 08:20 today). The Referee finishes Router v41's three scoring runs (the read-back fix, run 2 of 3 now, ends about noon), then runs Router v40 three times under the new time: that is the bar every ne…"
   }
  ]
 }

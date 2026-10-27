@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: specs said "stop if log.json board_rules empty" but it is always {} for v40 (old v48 switch) → test rules-in/ files + minima vs .kicad_pro](plan_board_rules_field_not_a_rules_test.md) — 10-27
 - [PLAN: v40-only learn spec reused PCB_E161 for board rules, but it also turns on the plan path (E180) → own rules switch; read last Next notes first](plan_rules_switch_also_turns_on_plan_path.md) — 10-27
 - [PLAN: spec "launch bare" → builder dropped args, job died 1 s (e176r IndexError) but handoff said "launched 1 h" → full command verbatim + status each launched job](plan_spec_bare_launch_lost_args_give_full_command.md) — 10-27
 - [PLAN: harness fix (with_rules, PCB_E161) missed a job launched before it / launcher w/o flag (E177 3 arms board_rules {}) → read 1 log per running job; relative read + void test](plan_harness_fix_check_other_running_jobs.md) — 10-27
