@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E138 asked why Freerouting falls apart after the plan on karabas (time vs walls); E147 asked which rule Freerouting's own ExG copper breaks without a plan. This asks which copper is illegal in the plan arm's output on PSLab, which no step measured.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-26T16:59:33",
+   "cycle": "20261026-165619-c1",
+   "by": "builder",
+   "note": "classify clearance errors in plan arm outputs"
+  },
+  {
+   "when": "2026-10-26T17:00:26",
+   "cycle": "20261026-165619-c1",
+   "by": "builder",
+   "note": "result: rule (a). PSLab plan arm 454/475 clearance errors already in the planner's own wires at import (input and v40 arm: 0); shortfalls median 5 um, max 43 um under 0.2 rule; legalize ran but deleted 0 (sees only 8 courtyard errors). Freerouting adds 21. 120-channel plan arm final: 0 errors, lega…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
