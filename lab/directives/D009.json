@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "The learned model needs a score for partial progress, so a half-finished board scores partly well, not just clean or not.",
- "plan": "Every test now reports the partial score beside open connections by cause. The one-step look at the via predictor on Aleste (first step this cycle) reports Aleste's partial score as the reference the next training run must raise, and compares the autopsy's causes with the designer's layer changes as labels.",
+ "reading": "A half-finished board must still get a score that rises with how much of it is done well, and the neural net must learn from and be judged by that score, not only by whether a run ended clean.",
+ "plan": "The Aleste look found why the via predictor fails there: it was trained only on boards a quarter of Aleste's size. New experiment E184 retrains it without board-size inputs, learning from each connection's measured outcome on 167 boards, and tests it on Aleste, PSLab and 120-channel, boards it never saw. Aleste's partial score (0.9958, 85 of 1652 connections open) is the number its use must raise.",
  "question": "",
  "experiments": [
   "E076",
@@ -35,7 +35,8 @@
   "E177",
   "E179",
   "E180",
-  "E183"
+  "E183",
+  "E184"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -261,6 +262,12 @@
    "by": "lead",
    "cycle": "20261027-142907-c1",
    "what": "read: Every test now reports the partial score beside open connections by cause. The one-step look at the via predictor on Aleste (first step this cycle) reports Aleste's partial score as the reference the next training run must raise, and compares the autopsy's causes with the designer's layer cha…"
+  },
+  {
+   "when": "2026-10-27T14:58:18",
+   "by": "lead",
+   "cycle": "20261027-145604-c1",
+   "what": "read: The Aleste look found why the via predictor fails there: it was trained only on boards a quarter of Aleste's size. New experiment E184 retrains it without board-size inputs, learning from each connection's measured outcome on 167 boards, and tests it on Aleste, PSLab and 120-channel, boards i…"
   }
  ]
 }
