@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: diagnose rules a fix an old bundled version already carried (E170 pad clearance ⊂ E082 v48 no-gain) + cap full → off-cap diagnose reads old record first (E171)](plan_diagnose_ruling_fix_was_in_old_bundled_version.md) — 10-27
 - [PLAN: Referee scores a narrow fix beside a builder job (E169 v41 vs E161 pool) → pre-rule untouched boards as load control; bd --append-notes](plan_scoring_beside_builder_job_load_control.md) — 10-27
 - [PLAN: builder full-board trial blocked (1 gpu slot held by E161, foreground 600 s < ExG 1149 s) → register now, Referee scores in its own slot, pre-rule in score task (E169 v41)](plan_full_run_blocked_register_referee_scores.md) — 10-27
 - [PLAN: stage fix GO on target's saved file (E169 ExG 0 errors, 24→1 open) → full-run step adds the clean board the fix touches most (wavegen 42 wires) as pre-ruled no-regression](plan_fix_go_add_most_touched_clean_board.md) — 10-27

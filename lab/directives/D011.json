@@ -20,7 +20,8 @@
   "E166",
   "E168",
   "E169",
-  "E170"
+  "E170",
+  "E171"
  ],
  "result": "",
  "owner_note": "pcb 8.2's time plan (program.md, Goal contract and How we work (8.2); docs/PCB_TIME.md): each board gets 3 s per required connection, at least 10 minutes and at most 2 hours (Aleste about 83 minutes), in a new scoring release (e13); inside the router every time limit is a share of that budget and loops stop on no progress, not on the clock. In Router v40's runs 416 of 694 open connections still had a free path when the large boards hit the 600 s cap.",
@@ -162,6 +163,12 @@
    "by": "lead",
    "cycle": "20261027-014705-c1",
    "what": "read: Time now grows with the board (the 6 s per connection rule waits for the owner's switch-on of scorer e14). Part of each board's time is wasted: the check of Freerouting's own file (E168) showed its ExG wires are legal, and our read-back widens 56 thin wires to full width, eats the gap and mak…"
+  },
+  {
+   "when": "2026-10-27T02:18:08",
+   "by": "lead",
+   "cycle": "20261027-021555-c1",
+   "what": "experiment E171: Would sending P8000's 4.3 mm hole rule to Freerouting work: what v48 already showed, does the designer meet it, which boards have such pads"
   }
  ]
 }
