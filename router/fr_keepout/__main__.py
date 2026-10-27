@@ -61,7 +61,22 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
         print('time shares: %s' % (shares.apply_window(budget_s) if PROGRESS_WINDOW else shares.apply(budget_s)), file=sys.stderr, flush=True)
     t0 = time.monotonic()
     plan_info = None
-    if os.environ.get("PCB_E136") == "1":   # E136: via-free first pass + grouped layer change, laid before Freerouting
+    e155 = os.environ.get("PCB_E155") == "1"   # E155 (default off): the plan route for boards with area per connection <= 16 mm2, v40 for the rest
+    e155_plan = False
+    if e155:
+        from . import e155_pick
+        try:
+            apc = e155_pick.area_per_conn(inp)
+            e155_plan = apc <= e155_pick.THRESHOLD
+        except Exception as e:  # noqa: BLE001
+            apc = -1.0
+            print("e155: pick failed, v40: %s" % e, file=sys.stderr, flush=True)
+        print("e155: area_per_conn %.1f -> %s" % (apc, "plan" if e155_plan else "v40"), file=sys.stderr, flush=True)
+    if e155_plan:
+        os.environ["PCB_PLAN_MARGIN_MM"] = "0"
+        os.environ["PCB_E138_ARM"] = "A"
+        os.environ["PCB_E140_ARM"] = "K15"
+    if os.environ.get("PCB_E136") == "1" or e155_plan:   # E136: via-free first pass + grouped layer change, laid before Freerouting
         tp = time.monotonic()
         orig_inp = inp
         inp, plan_info = _e136_plan(inp, out, budget_s)
@@ -76,6 +91,8 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
             budget_s = budget_s + (time.monotonic() - tp)
             print("e138: arm %s, budget now %.0f s" % (arm, budget_s), file=sys.stderr, flush=True)
     info = _route_v40(inp, out, budget_s, seed)
+    if e155:
+        info["e155"] = {"plan": e155_plan}
     if plan_info:
         info["e136"] = plan_info
     if bundle_step.ENABLED:
