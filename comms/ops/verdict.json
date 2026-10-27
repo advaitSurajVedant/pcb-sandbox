@@ -1,1 +1,1 @@
-{"cycle": "20261026-091542-c1", "action": "continue", "retry_step": "", "reason": "builder cut at 61/60 (72 calls/60 msgs) on E143 step 1 (pcb-nqcg), first cap on this task; switch, launcher and ExG dry committed (544fa803); bead noted with what is left and a suspect measure (0 vias in every arm)", "human": ""}
+{"cycle": "20261027-024957-c1", "action": "continue", "retry_step": "", "reason": "no_progress is harmless: builder (pcb-qew5, job e161 ends ~02:57) and referee (pcb-3zp4, job e13-v41) poll live gpu-run jobs with fresh heartbeats; claims not stale", "human": ""}
