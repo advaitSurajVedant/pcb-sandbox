@@ -595,3 +595,14 @@ e13 = e12 plus one change; no tier, flag or rule of tiers() changes, so a stored
 - **Live** only when metrics.EVALUATOR is e13 or later (budget.live()); under e12 every number is the old one.
 - Runs made under e12 keep their numbers; promotions after e13 compare under e13 only (champions are re-run:
   scoreboard/reports/e13-champion.md). Tests: eval/tests/test_budget.py.
+
+## 19. Longer time per connection (e14; eval/budget.py)
+
+Released with e14 (comms/rfc/2026-10-27-e14-release.md; accepted by the owner 2026-10-27, eval/VERSION = e14).
+e14 = e13 plus one change; no tier, flag or rule of tiers() changes.
+- **Routing budget** of a board = 6 s per required connection, at least 600 s and at most 14400 s (4 h); placing and routing
+  together stay twice that. Frozen per suite in eval/budget_records/<suite>-e14.json (dev-v2-rs2, place-v2-rs2); the e13
+  records keep their bytes.
+- Reason: under e13, Aleste and 120-channel ended at their ceiling with free-path opens in all 3 v40 runs.
+- Runs made under e13 keep their numbers; promotions after e14 compare under e14 only (champion v40 is re-run 3 times).
+  Tests: eval/tests/test_budget.py.
