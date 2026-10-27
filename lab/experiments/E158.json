@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E157 measured the cost, not the spread: runs went one after another (ExG 67 s, P8000 317 s, Aleste over 400 s). This runs the orders side by side on 32 cores with a 450 s cap, skips Aleste, and reads the spread before any training.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T00:18:47",
+   "cycle": "20261027-001424-c1",
+   "by": "builder",
+   "note": "GO by the pre-ruled gate, weakly. Legal-copper laid (laid minus DRC errors), seed0/best/worst/mean: ExG 310/315/255/304.8 (left 64 vs best 59); PSLab 295/295/264/275.0 (plain is best); karabas 226/226/196/205.1 (plain is best, 15 of 16 ran); P8000 163/203/54/136.9 (only 8 of 16 finished in the cap;…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
