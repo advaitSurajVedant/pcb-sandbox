@@ -50,3 +50,18 @@ def test_record_tamper_is_refused(tmp_path, monkeypatch):
     monkeypatch.setattr(budget, "REC_DIR", tmp_path)
     with pytest.raises(RuntimeError):
         budget.load("dev-v2-rs2")
+
+
+def test_e14_rule_and_records(monkeypatch):
+    monkeypatch.setattr(metrics, "EVALUATOR", "e14")
+    assert budget.route_s(14) == 600.0
+    assert budget.route_s(200) == 1200.0
+    assert budget.route_s(1652) == 9912.0
+    assert budget.route_s(5000) == 14400.0
+    assert budget.place_route_s(1652) == 19824.0
+    for suite in sorted(budget.SUITE_FILES):
+        rec = budget.load(suite)  # the e14 record file, recomputed from the manifest
+        assert budget.rec_path(suite).name == f"{suite}-e14.json"
+        assert all(600.0 <= b["route_s"] <= 14400.0 for b in rec["boards"].values())
+    monkeypatch.setattr(metrics, "EVALUATOR", "e13")
+    assert budget.route_s(1652) == 4956.0 and budget.rec_path("dev-v2-rs2").name == "dev-v2-rs2.json"

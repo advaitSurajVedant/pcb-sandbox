@@ -95,9 +95,32 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
         info["e155"] = {"plan": e155_plan}
     if plan_info:
         info["e136"] = plan_info
+    if os.environ.get("PCB_E161") == "1":   # E161 (default off): after v40, the plan path in the added time, the better board kept
+        from . import e161
+        info["e161"] = e161.hybrid(inp, out, budget_s, seed, t0, info, _e161_plan)
     if bundle_step.ENABLED:
         info["bundle_finish"] = bundle_step.finish_after(out, inp, t0, budget_s)
     return info
+
+
+def _e161_plan(inp, pout, left_s: float, seed: int) -> dict:
+    """E161: the E155 plan path (plan + K15 take-back, then v40's Freerouting pipeline) with left_s in all, written to pout."""
+    keep = {k: os.environ.get(k) for k in ("PCB_PLAN_MARGIN_MM", "PCB_E138_ARM", "PCB_E140_ARM")}
+    os.environ.update(PCB_PLAN_MARGIN_MM="0", PCB_E138_ARM="A", PCB_E140_ARM="K15")
+    try:
+        t1 = time.monotonic()
+        pinp, plan_info = _e136_plan(inp, pout, left_s)
+        if plan_info and "error" not in plan_info:
+            plan_info["e140"] = _e140_take(pinp, "K15", inp)
+        info = _route_v40(pinp, pout, left_s - (time.monotonic() - t1), seed)
+        info["e136"] = plan_info
+        return info
+    finally:
+        for k, v in keep.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
 
 
 def _e136_plan(inp, out, budget_s: float):

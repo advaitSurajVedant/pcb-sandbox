@@ -205,13 +205,15 @@ E12_READER_FILES = {
 # connections (eval/budget.py, its two frozen record files, its test); run_suite.py and holdout.py read it.
 E13_FILES = {
     "eval/PROTOCOL.md": "a2c0fb21a11154bd307e6028c4dce9c2c1692974",
-    "eval/budget.py": "7effb3f6ff786d7d7c6a37d60e1ecbd7b4639cf4",
+    "eval/budget.py": "67473fca014a330679012eda4a990c647b7778ed",
+    "eval/budget_records/dev-v2-rs2-e14.json": "8c18dfdc50e2007e4eef9acfb3df23f95187bbcc",
     "eval/budget_records/dev-v2-rs2.json": "a3ca1e126d248fcba7913a2f2aef489723a724f1",
+    "eval/budget_records/place-v2-rs2-e14.json": "e5aa3825093eccd37ae3bf5abc24bf11406bc7bc",
     "eval/budget_records/place-v2-rs2.json": "a1dc73c3f0ad3408c3ad3723578f61364790f222",
     "eval/holdout.py": "86f855c65a94deddc1bd856d163d7a128b8daab9",
     "eval/metrics.py": "20dca74c83c2c7729bd7177f7539a0f607ff7ad8",
     "eval/run_suite.py": "5f08ba97a04dce2ac2f493f3a7e8d94ece5bf00a",
-    "eval/tests/test_budget.py": "31f961efd4076487c5abf9e09d436e31d85bc916",
+    "eval/tests/test_budget.py": "456fbbad3d9aee3d789cf2367e72c1edf7aee3a6",
     "eval/tests/test_holdout.py": "6a5cc06b05a7af8726a08e72c2d3ffcee876a3cf",
 }
 # the placement runners read the same budget; their only change.
@@ -350,7 +352,8 @@ def test_everything_outside_the_placement_set_is_e6_or_e7s_pinned_content():
     # e13: the budget code, its two record files and its test are new; run_suite.py and holdout.py (and the files
     # in extra_files.json) replace e12's bytes
     assert sorted(p for p in E13_FILES if p not in want) == [
-        "eval/budget.py", "eval/budget_records/dev-v2-rs2.json", "eval/budget_records/place-v2-rs2.json",
+        "eval/budget.py", "eval/budget_records/dev-v2-rs2-e14.json", "eval/budget_records/dev-v2-rs2.json",
+        "eval/budget_records/place-v2-rs2-e14.json", "eval/budget_records/place-v2-rs2.json",
         "eval/tests/test_budget.py"]
     want |= E13_FILES
     # eval/suites/w1/ is new since e6 and none of e7's, g1's or e8's code: it is left out below only by its own pin

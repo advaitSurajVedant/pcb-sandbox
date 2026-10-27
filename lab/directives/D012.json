@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
  "reading": "Find a better way to decide when to use vias and when not, and how to split signals between layers; the ExG designer clearly sees which signals belong together on one layer.",
- "plan": "The choice made before routing failed a fourth time: no board measure separates the two boards that need the via-free bus plan (PSLab, 120-channel) from boards the plain router already finishes. Next (E160): the plain router runs first and stops when it stops improving; only if connections stay open does the via-free plan run in the time left, and the better board is kept, so finished boards never change. Its first step reads existing logs to check the time left is enough, no run needed.",
+ "plan": "The via-free bus plan works on the boards that need it (PSLab about 10 open against 67) but never fit in a board's time after the normal router (E160: 1100 s needed, 977 s given). You already allowed one doubling of each board's time (6 s per connection) when boards end at their ceiling with free paths left; four do. E161: the normal router runs exactly as now, then the plan runs in the added time only where connections stay open, and the better board is kept, so boards it finishes now cannot change. First step, next builder step: code and a dry run showing clean boards stay identical; the Referee checks the condition and cuts the release in parallel.",
  "question": "",
  "experiments": [
   "E142",
@@ -18,7 +18,8 @@
   "E154",
   "E155",
   "E159",
-  "E160"
+  "E160",
+  "E161"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -112,6 +113,12 @@
    "by": "lead",
    "cycle": "20261026-232339-c1",
    "what": "read: The choice made before routing failed a fourth time: no board measure separates the two boards that need the via-free bus plan (PSLab, 120-channel) from boards the plain router already finishes. Next (E160): the plain router runs first and stops when it stops improving; only if connections st…"
+  },
+  {
+   "when": "2026-10-26T23:34:06",
+   "by": "lead",
+   "cycle": "20261026-233032-c1",
+   "what": "read: The via-free bus plan works on the boards that need it (PSLab about 10 open against 67) but never fit in a board's time after the normal router (E160: 1100 s needed, 977 s given). You already allowed one doubling of each board's time (6 s per connection) when boards end at their ceiling with…"
   }
  ]
 }
