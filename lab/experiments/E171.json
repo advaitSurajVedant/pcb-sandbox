@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E170 found where the errors come from (the DSN lacks the pad rule); this measures whether the fix would work and how far it reaches: E082's v48 result on P8000, the designer's board against the ring, and the boards with such pads. It decides the fix's form and scope before a slot opens.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T02:19:29",
+   "cycle": "20261027-021555-c1",
+   "by": "builder",
+   "note": "read-only measure of P8000 hole rule"
+  },
+  {
+   "when": "2026-10-27T02:20:54",
+   "cycle": "20261027-021555-c1",
+   "by": "builder",
+   "note": "RESULT call (c): designer P8000 has 16 hole errors (4.165-4.209 mm vs 4.25-4.30 rule), so it does not meet the ring. v48 P8000: 0 hole errors, 5 opens (v40: 17). 7 of 56 boards have pads above class. Table runs/builder/e171/table.json, survey.json (informational)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
