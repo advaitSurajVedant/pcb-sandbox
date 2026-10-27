@@ -43,7 +43,7 @@ def pick(n, lo=100, hi=400):
     print(json.dumps(out))
 
 
-def run_router(name):
+def run_router(name, cap=None):
     from eval import budget, metrics
     w = OUT / "work" / name
     w.mkdir(parents=True, exist_ok=True)
@@ -51,13 +51,14 @@ def run_router(name):
     for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru"):
         if (src / ("unrouted" + ext)).exists():
             shutil.copyfile(src / ("unrouted" + ext), w / ("input" + ext))
-    b = int(budget.for_input(w / "input.kicad_pcb")["route_s"])
+    full = int(budget.for_input(w / "input.kicad_pcb")["route_s"])
+    b = min(full, cap) if cap else full
     env = dict(os.environ, PCB_STAGES="0")
     t0 = time.time()
     with open(w / "log.json", "w") as lo, open(w / "err.log", "w") as er:
         r = subprocess.run(["uv", "run", "python", "-m", "router.fr_keepout", str(w / "input.kicad_pcb"),
                             str(w / "routed.kicad_pcb"), str(b), "0"] + FLAGS, cwd=root, env=env, stdout=lo, stderr=er)
-    return b, r.returncode, time.time() - t0
+    return b, r.returncode, time.time() - t0, full
 
 
 def restricted(b, net, pads):
@@ -159,7 +160,8 @@ if __name__ == "__main__":
     if cmd == "pick":
         pick(int(sys.argv[2]), *(int(x) for x in sys.argv[3:5]))
     elif cmd == "run":
-        b, rc, s = run_router(sys.argv[2])
-        print(json.dumps(make_rows(sys.argv[2], {"budget_s": b, "exit": rc, "route_s": round(s)})))
+        cap = int(sys.argv[3]) if len(sys.argv) > 3 else None
+        b, rc, s, full = run_router(sys.argv[2], cap)
+        print(json.dumps(make_rows(sys.argv[2], {"budget_s": full, "cap_s": cap, "used_budget_s": b, "exit": rc, "route_s": round(s)})))
     elif cmd == "rows":
         print(json.dumps(make_rows(sys.argv[2])))
