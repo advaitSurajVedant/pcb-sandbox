@@ -1,0 +1,47 @@
+{
+ "id": "E168",
+ "title": "Does Freerouting place ExG and P8000 wires too close itself, or does our import move them: session gaps and a raised-clearance arm",
+ "directive": "D011",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting reads the DSN clearance (0.2032 mm) but writes wires that are already 0.119 mm apart in its session file, so the fault is in its reading of our rules, not in our import",
+ "change": "None to the router. From E166's arm A sessions (runs/builder/e166/, ExG and P8000): for every eval.drc track-to-track error, the gap computed from the session's own wire coordinates and widths, the gap after our import, and the two nets' classes. Then two more Freerouting runs per board on the same DSN, same settings as E166 arm A (scripts/e166_arm.py): (B) every clearance in the DSN (structure rule and each class rule) raised to 0.30 mm; (C) the smd_smd clearance raised from 50.8 to 203.2 um; count errors, shorts and opens under the board's own rules before legalize",
+ "check": "Pre-rule: (a) session gaps equal the imported gaps (within 0.01 mm) on at least half the track errors and B cuts errors plus shorts by at least half on both boards with at most 3 more opens: Freerouting needs a margin; next a bug fix that pads the exported clearance by the measured shortfall, all boards. (b) session gaps meet 0.2032 mm where the imported ones fall short on at least half: our import moves copper; next a bug fix in the import. (c) session gaps short and B does not halve them but C does: Freerouting applies the pin rule to these wires; next a bug fix on that rule. (d) else: the table, the lead decides",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E150 compared widths only and E166 switched Freerouting phases; neither measured the gaps in Freerouting's own session file or changed the clearance it is given, which is what tells its reading apart from our import",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T01:09:53",
+ "by": "lead",
+ "cycle": "20261027-010726-c1",
+ "similar": [
+  {
+   "id": "E150",
+   "score": 0.43
+  },
+  {
+   "id": "E147",
+   "score": 0.35
+  },
+  {
+   "id": "E166",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "free and wires on OpenHardwareExG_Shield, P8000_WDC_Emulator: Freerouting's own output has ExG 1 open with 100 DRC errors and 18 shorts, P8000 2 open with 74 errors; after legalize deletes the bad wires the scored boards end 19 and 17 open",
+ "history": [
+  {
+   "when": "2026-10-27T01:09:53",
+   "by": "lead",
+   "cycle": "20261027-010726-c1",
+   "what": "created"
+  }
+ ]
+}

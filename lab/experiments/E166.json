@@ -25,11 +25,11 @@
    "note": "Result (informational): errors+shorts ExG A 100+18, B(optimizer off) 100+18, C(fan-out ON; v40 already has it off) 87+9; P8000 A 74+0, B 74+0, C 82+0. opens 1/1/1 and 2/2/0. Optimizer stage ran 0.5 s (no-op). Pre-rule (b): routing passes place it."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that places the illegal copper is Freerouting's routing passes, not its optimizer or fan-out: on v40's first-pass DSN, optimizer off gave the same boards (ExG 100 DRC errors + 18 shorts, P8000 74 + 0; the optimizer ran 0.5 s), fan-out on (v40 runs it off) gave ExG 87 + 9 and P8000 82 + 0, no halving (pre-rule b). Freerouting reports 0 violations on its own output while the DSN asks 0.203…",
  "created": "2026-10-27T00:49:38",
  "by": "lead",
  "cycle": "20261027-004727-c1",
@@ -61,9 +61,16 @@
    "by": "lead",
    "cycle": "20261027-004727-c1",
    "what": "also carries out D011"
+  },
+  {
+   "when": "2026-10-27T01:09:42",
+   "by": "lead",
+   "cycle": "20261027-010726-c1",
+   "what": "stopped: The part that places the illegal copper is Freerouting's routing passes, not its optimizer or fan-out: on v40's first-pass DSN, optimizer off gave the same boards (ExG 100 DRC errors + 18 shorts, P8000 74 + 0; the optimizer ran 0.5 s), fan-out on (v40 runs it off) gave ExG 87 + 9 and P8000…"
   }
  ],
  "directives": [
   "D011"
- ]
+ ],
+ "ended": "2026-10-27T01:09:42"
 }

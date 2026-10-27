@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 25 (pcb 8.2)",
  "status": "planned",
  "reading": "The owner asks why every board had the same 10-minute cap; a board's time should grow with how complex it is, not be one flat number, and the program should not stop while it can still do more.",
- "plan": "E156 stopped: cutting only the bad wire pieces gave the same boards as cutting whole wires, so the clean-up is not where the extra time's wires are lost. E166 (one step) finds which part of Freerouting lays the wires that break the rule on ExG and P8000, so the time they need isn't thrown away. The raise to 6 s per connection (at most 4 hours a board) is ready and waits only on the owner writing e14; E161 uses the added time and its plain-router-with-double-time control measures what time alone gives.",
+ "plan": "E166 stopped: switching off Freerouting's tidy-up pass changed nothing and its fan-out pass cut no more than a fifth of the bad wires, so its main routing passes lay them, while it believes they are legal. E168 (one step) measures whether Freerouting itself puts them 0.119 mm apart or our import moves them, and tries a wider spacing rule; the answer names a bug fix that keeps the wires the extra time lays. The raise to 6 s per connection (at most 4 hours a board) is ready and waits only on the owner writing e14; E161 uses the added time and its plain-router-with-double-time control measures what time alone gives.",
  "question": "",
  "experiments": [
   "E099",
@@ -17,7 +17,8 @@
   "E150",
   "E156",
   "E161",
-  "E166"
+  "E166",
+  "E168"
  ],
  "result": "",
  "owner_note": "pcb 8.2's time plan (program.md, Goal contract and How we work (8.2); docs/PCB_TIME.md): each board gets 3 s per required connection, at least 10 minutes and at most 2 hours (Aleste about 83 minutes), in a new scoring release (e13); inside the router every time limit is a share of that budget and loops stop on no progress, not on the clock. In Router v40's runs 416 of 694 open connections still had a free path when the large boards hit the 600 s cap.",
@@ -123,6 +124,18 @@
    "by": "lead",
    "cycle": "20261027-004727-c1",
    "what": "read: E156 stopped: cutting only the bad wire pieces gave the same boards as cutting whole wires, so the clean-up is not where the extra time's wires are lost. E166 (one step) finds which part of Freerouting lays the wires that break the rule on ExG and P8000, so the time they need isn't thrown awa…"
+  },
+  {
+   "when": "2026-10-27T01:09:53",
+   "by": "lead",
+   "cycle": "20261027-010726-c1",
+   "what": "experiment E168: Does Freerouting place ExG and P8000 wires too close itself, or does our import move them: session gaps and a raised-clearance arm"
+  },
+  {
+   "when": "2026-10-27T01:10:12",
+   "by": "lead",
+   "cycle": "20261027-010726-c1",
+   "what": "read: E166 stopped: switching off Freerouting's tidy-up pass changed nothing and its fan-out pass cut no more than a fifth of the bad wires, so its main routing passes lay them, while it believes they are legal. E168 (one step) measures whether Freerouting itself puts them 0.119 mm apart or our imp…"
   }
  ]
 }
