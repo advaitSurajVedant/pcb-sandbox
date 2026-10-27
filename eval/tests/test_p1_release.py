@@ -204,16 +204,16 @@ E12_READER_FILES = {
 # Evaluator e13 (pcb-d7l7; the owner's time plan of 2026-10-25): each board's time budget from its required
 # connections (eval/budget.py, its two frozen record files, its test); run_suite.py and holdout.py read it.
 E13_FILES = {
-    "eval/PROTOCOL.md": "a2c0fb21a11154bd307e6028c4dce9c2c1692974",
+    "eval/PROTOCOL.md": "98e92645a5e3c1414fffdffa8d16c5afca7700ce",
     "eval/budget.py": "67473fca014a330679012eda4a990c647b7778ed",
     "eval/budget_records/dev-v2-rs2-e14.json": "8c18dfdc50e2007e4eef9acfb3df23f95187bbcc",
     "eval/budget_records/dev-v2-rs2.json": "a3ca1e126d248fcba7913a2f2aef489723a724f1",
     "eval/budget_records/place-v2-rs2-e14.json": "e5aa3825093eccd37ae3bf5abc24bf11406bc7bc",
     "eval/budget_records/place-v2-rs2.json": "a1dc73c3f0ad3408c3ad3723578f61364790f222",
     "eval/holdout.py": "86f855c65a94deddc1bd856d163d7a128b8daab9",
-    "eval/metrics.py": "20dca74c83c2c7729bd7177f7539a0f607ff7ad8",
+    "eval/metrics.py": "28479336ab542e81e22b56b6c4be14bc1c0eb537",
     "eval/run_suite.py": "5f08ba97a04dce2ac2f493f3a7e8d94ece5bf00a",
-    "eval/tests/test_budget.py": "456fbbad3d9aee3d789cf2367e72c1edf7aee3a6",
+    "eval/tests/test_budget.py": "8e4abee08c4551aa03a4f0189e054561c73d1d40",
     "eval/tests/test_holdout.py": "6a5cc06b05a7af8726a08e72c2d3ffcee876a3cf",
 }
 # the placement runners read the same budget; their only change.

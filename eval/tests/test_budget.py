@@ -6,6 +6,12 @@ import pytest
 from eval import budget, metrics
 
 
+@pytest.fixture(autouse=True)
+def _e13_unless_set(monkeypatch):
+    """The e13 tests below describe the e13 rule; tests that need another release set it themselves."""
+    monkeypatch.setattr(metrics, "EVALUATOR", "e13")
+
+
 def test_rule_values():
     assert budget.route_s(14) == 600.0
     assert budget.route_s(200) == 600.0
