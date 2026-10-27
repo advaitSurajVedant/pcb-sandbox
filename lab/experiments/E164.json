@@ -1,0 +1,69 @@
+{
+ "id": "E164",
+ "title": "Which planned nets wall others in: a harm label from our own planner on 150+ designer boards, against the crossing count",
+ "directive": "D009",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The take-back pick loses because the crossing count ranks badly which planned nets wall others in; a per-net harm label (connections its wires block, partial-score loss) measured on our own planner's runs over 150+ boards, not 18 as in E141, can rank them better.",
+ "change": "Step 1 (pilot, foreground, no training): the via-free planner (as in E157/E158, no Freerouting) on 24 copper-stripped pcbench designer boards (50-400 connections; targets, dev-v2 and place-v2 excluded), at most 8 side by side so the E161 timed job is not slowed, 300 s cap each; per net: features known before routing (pads, straight length, crossings, bus group, layer count) and labels from the routed result (connections its wires block, by the autopsy's wires blame; the partial score, tools/autopsy.py partial). Report labelled nets, boards with any blocker, label spread, and the crossing count's top-10 blocker recall per board. Step 2 (gpu-run, after the job slot frees): the same on 150+ boards. Step 3: trees and a small graph net, board-held-out folds, top-10 blocker recall against the c…",
+ "check": "Step 1: GO if at least 1000 labelled nets on at least 20 boards have any blocker and the crossing count's mean top-10 blocker recall is 0.6 or less (room to learn); else STOP (the plain count is enough or the labels are empty). Step 3: GO if the model beats the crossing count by 1.0 of 10 top-10 blockers on held-out boards. Step 4: GO if fewer open than crossing-ranked take-back on PSLab (11) and karabas-nano (31), legal copper.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E141 learned the same kind of blocker label from 18 boards' autopsies with a few runs each and lost to the crossing count (3.8 and 4.2 of 10 against 4.5); this makes its own labels from our planner on 150+ designer boards (D006: data first, at scale; D009: partial score as label), and gates on whether the crossing count leaves room before any training. E163 showed the one-layer label is not the limit but the plan's laid nets cause most wire-blocked opens.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-27T00:33:26",
+   "cycle": "20261027-003002-c1",
+   "by": "builder",
+   "note": "build planner-only harm-label pilot on 24 stripped designer boards"
+  },
+  {
+   "when": "2026-10-27T00:39:23",
+   "cycle": "20261027-003002-c1",
+   "by": "builder",
+   "note": "pilot done (informational): 24 boards, 944 labelled nets, 14 boards with any blocker (860 nets harm 0, 53 at 1, max 6), crossing top-10 recall mean 0.675. Pre-set rule: STOP on all three tests (<1000 nets, <20 boards, recall >0.6). Planner leaves few wire-blocked opens on small boards (0-8 each)."
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T00:31:55",
+ "by": "lead",
+ "cycle": "20261027-003002-c1",
+ "similar": [
+  {
+   "id": "E141",
+   "score": 0.63
+  },
+  {
+   "id": "E163",
+   "score": 0.58
+  },
+  {
+   "id": "E162",
+   "score": 0.54
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_PSLab, karabas-nano: the via-free plan's own wires wall other nets in; crossing-ranked take-back leaves PSLab 11 open and karabas-nano 31 (E140); nets the plan lays are blamed for 9 of 13 wire-blocked opens on PSLab and 6 of 20 on karabas-nano (E163)",
+ "history": [
+  {
+   "when": "2026-10-27T00:31:55",
+   "by": "lead",
+   "cycle": "20261027-003002-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T00:32:00",
+   "by": "lead",
+   "cycle": "20261027-003002-c1",
+   "what": "also carries out D006"
+  }
+ ],
+ "directives": [
+  "D006"
+ ]
+}
