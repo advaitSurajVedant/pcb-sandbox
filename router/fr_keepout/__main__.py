@@ -60,6 +60,9 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     if TIME_SHARES:
         print('time shares: %s' % (shares.apply_window(budget_s) if PROGRESS_WINDOW else shares.apply(budget_s)), file=sys.stderr, flush=True)
     t0 = time.monotonic()
+    if os.environ.get("PCB_E161") == "1":   # E176: a board with no project file beside it gets the Referee's rules for both routes
+        from . import e161
+        inp = e161.with_rules(inp, out)
     plan_info = None
     e155 = os.environ.get("PCB_E155") == "1"   # E155 (default off): the plan route for boards with area per connection <= 16 mm2, v40 for the rest
     e155_plan = False

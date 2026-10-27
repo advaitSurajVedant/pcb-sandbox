@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: harness work dir held only input.kicad_pcb (log.json board_rules {}, v40 arm 74Logic legalize del 1319) → check rules files + log before trusting "v40 arm"](plan_harness_workdir_no_board_rules.md) — E176 10-27
 - [PLAN: harness pick key pre-pour, opens before errors → kept plan on clean 74Logic (33 open/562 err; v40 arm "226") → scorer read + pick fix on saved boards](plan_harness_pick_key_prepour_keeps_illegal_arm.md) — E176 10-27
 - [PLAN: read deferred "to job end" had Z time 4 h late (pcb-ntwb 19:25Z vs 15:30Z) → check defer_until vs date -u each PLAN](plan_check_defer_time_utc_vs_local.md) — 10-27
 - [PLAN: Referee polls in_progress job, skips no-job task (e14 cut 5 steps late, notes unread) → RETITLE in_progress "FIRST x"; aa_runs job is in pinned worktree](plan_referee_polls_job_skips_no_job_task.md) — 10-27

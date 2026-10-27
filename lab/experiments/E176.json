@@ -31,8 +31,10 @@
    "note": "score the 4 saved boards with the scorer"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "e176-v1"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -85,6 +87,12 @@
    "by": "lead",
    "cycle": "20261027-064900-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-27T08:34:19",
+   "by": "builder",
+   "cycle": "20261027-082536-c1",
+   "what": "version e176-v1 registered"
   }
  ],
  "directives": [
