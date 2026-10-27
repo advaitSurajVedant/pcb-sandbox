@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: learn label pilot re-measures plain baseline (E165 Spearman 0.665, recall 0.714<0.826) → new label source + scale old lesson asked (E060 42 boards → E167 150+)](plan_label_fails_new_label_source_and_scale.md) — 10-27
 - [PLAN: clean-up fix replay identical both arms (E156 seg vs whole delete, ExG 25/25 open) → loss upstream: 1-step diagnose switching Freerouting phases (E166)](plan_fix_arms_identical_loss_upstream_switch_phases.md) — 10-27
 - [PLAN: builder skipped re-specced task 2x (title said gpu-run launch, note said foreground replay: E156) → retitle + p0; sparse-label pilot → new label (E165)](plan_retitle_task_when_notes_change_step.md) — 10-27
 - [PLAN: gate passes by nets, fails by pre-set connections (E163 1 of 3) → hold pre-set unit, stop; side numbers (plan nets blame 9/13) name next label (E164 harm)](plan_preset_unit_holds_side_finding_names_next_label.md) — 10-27

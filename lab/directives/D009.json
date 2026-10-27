@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "The network needs a score for partial progress: a half-finished board should score partly well, not just clean or not.",
- "plan": "E165's label is graded: how much extra path each planned net forces on the others, so a net that hurts a little scores better than one that walls others in. 24-board pilot this cycle (spread, agreement with the blamed nets, room over the crossing count), then training on 150+ boards and a take-back test on PSLab and karabas-nano.",
+ "reading": "The learned model needs a score for partial progress: a half-finished board should score partly well, not just clean or not clean.",
+ "plan": "E167's labels grade every connection of a half-finished board (routed on one layer, routed with a via, or open with its cause) and keep each board's partial score from the autopsy, so the model learns from every connection, not one pass/fail bit per board. First step: the data step's dry run on 3 boards.",
  "question": "",
  "experiments": [
   "E076",
@@ -30,7 +30,8 @@
   "E158",
   "E163",
   "E164",
-  "E165"
+  "E165",
+  "E167"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -226,6 +227,12 @@
    "by": "lead",
    "cycle": "20261027-004049-c1",
    "what": "read: E165's label is graded: how much extra path each planned net forces on the others, so a net that hurts a little scores better than one that walls others in. 24-board pilot this cycle (spread, agreement with the blamed nets, room over the crossing count), then training on 150+ boards and a tak…"
+  },
+  {
+   "when": "2026-10-27T00:56:54",
+   "by": "lead",
+   "cycle": "20261027-005501-c1",
+   "what": "read: E167's labels grade every connection of a half-finished board (routed on one layer, routed with a via, or open with its cause) and keep each board's partial score from the autopsy, so the model learns from every connection, not one pass/fail bit per board. First step: the data step's dry run…"
   }
  ]
 }

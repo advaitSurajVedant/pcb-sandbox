@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before more network training, think hard about the data and the training method, and look at similar programs for how they do it.",
- "plan": "E164's pilot failed: a label read off leftover open connections was empty for 91 percent of nets. E165 measures a label every planned net has (the detour its wires force on the others), checks its spread and the plain crossing count on 24 boards before any training, then 150+ boards and a held-out comparison. First step: the 24-board label pilot this cycle.",
+ "reading": "Before more training, think harder about what data the model learns from and how it is trained, and look at how similar programs learn routing, rather than repeating small trials.",
+ "plan": "E165 stopped: its detour label mostly re-measured the plain crossing count. E167 learns from far more data (150+ training boards, where E060 failed with 42): which connections our own router leaves open for want of a via, labeled by the autopsy, the way routability predictors such as RouteNet learn trouble spots before routing. First step this cycle or next: build the data step and dry-run it on 3 boards.",
  "question": "",
  "experiments": [
   "E076",
@@ -31,7 +31,8 @@
   "E162",
   "E163",
   "E164",
-  "E165"
+  "E165",
+  "E167"
  ],
  "result": "",
  "owner_note": "",
@@ -257,6 +258,18 @@
    "by": "lead",
    "cycle": "20261027-004049-c1",
    "what": "read: E164's pilot failed: a label read off leftover open connections was empty for 91 percent of nets. E165 measures a label every planned net has (the detour its wires force on the others), checks its spread and the plain crossing count on 24 boards before any training, then 150+ boards and a hel…"
+  },
+  {
+   "when": "2026-10-27T00:56:38",
+   "by": "lead",
+   "cycle": "20261027-005501-c1",
+   "what": "experiment E167: Via-open predictor: learn from autopsies of our own Router v40 runs on 150+ training boards which connections end open for want of a via"
+  },
+  {
+   "when": "2026-10-27T00:56:54",
+   "by": "lead",
+   "cycle": "20261027-005501-c1",
+   "what": "read: E165 stopped: its detour label mostly re-measured the plain crossing count. E167 learns from far more data (150+ training boards, where E060 failed with 42): which connections our own router leaves open for want of a via, labeled by the autopsy, the way routability predictors such as RouteNet…"
   }
  ]
 }

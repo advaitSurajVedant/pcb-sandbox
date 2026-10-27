@@ -19,11 +19,11 @@
    "note": "dense harm label pilot on 24 boards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed is the label: the single-layer grid detour each planned net forces on the others is above 0 for half the laid nets on only 13 of 24 boards (gate 20), and it mostly re-measures the copper-crossing count (Spearman 0.665, gate at most 0.6). It finds the blamed nets (top-10 recall 0.714) but the plain copper-crossing count finds more (0.826), so on small boards there is little fo…",
  "created": "2026-10-27T00:42:58",
  "by": "lead",
  "cycle": "20261027-004049-c1",
@@ -55,9 +55,16 @@
    "by": "lead",
    "cycle": "20261027-004049-c1",
    "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-27T00:56:27",
+   "by": "lead",
+   "cycle": "20261027-005501-c1",
+   "what": "stopped: The part that failed is the label: the single-layer grid detour each planned net forces on the others is above 0 for half the laid nets on only 13 of 24 boards (gate 20), and it mostly re-measures the copper-crossing count (Spearman 0.665, gate at most 0.6). It finds the blamed nets (top-1…"
   }
  ],
  "directives": [
   "D006"
- ]
+ ],
+ "ended": "2026-10-27T00:56:27"
 }
