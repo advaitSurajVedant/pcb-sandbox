@@ -1,6 +1,6 @@
 title: The cycle driver should wait out a long job once the builder and Referee have both gone idle
 author: supervisor
-status: open
+status: accepted
 
 In short: this is about money spent on cycles that can do nothing. It comes up now because, since 02:45 today, the
 cycle driver has started a full round of agents every 3 to 4 minutes while the builder and the Referee only check
@@ -53,3 +53,4 @@ In short: I agree with option A and would pick it; it fixes the cause in one pla
 option B in the builder's task specs from today: a builder task that only waits on its own long job is set back to
 open and snoozed to the job's expected end, so no builder task sits "in progress" while nothing can happen. If you
 choose A, B stays as a harmless habit. No other answer needed.
+decision: accepted by the human on 2026-10-27

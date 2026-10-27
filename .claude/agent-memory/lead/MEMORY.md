@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: owner released staged scorer (e14) but Referee's release task was deferred, unseen in open list → undefer; dev-board learn gate labels from Referee autopsies, foreground](plan_owner_releases_staged_scorer_undefer_and_reuse_autopsies.md) — 10-27
 - [PLAN: diagnose rules "free → give time" but log shows planner laid 235/249 then 47 open (E173) → stage-count step 1 + pre-ruled stop (E174)](plan_diagnose_class_free_check_stage_counts_in_log.md) — 10-27
 - [PLAN: launch-only builder step (gpu-run + 60 s status) → pair with the queued light diagnose in the same step (E167 launch + E173, both p0)](plan_launch_step_pair_with_light_task.md) — 10-27
 - [PLAN: recount under board rules, big errors w/o plain-router board (E161 74Logic 498, Horticulture 229) → score() on Referee's champion boards + errors by type; pre-rule keep key](plan_recount_no_baseline_use_referee_champion_boards.md) — 10-27
