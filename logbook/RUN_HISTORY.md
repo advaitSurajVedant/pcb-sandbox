@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-26 00:59 | referee | ok | 7 | 14/1.2k (198.8k) | 0 | 0 | edeeeb27 | The E121 screen of bus-vias-v1 is still running, so I haven't scored it yet. The job (`e1… |
 | | logbook | | | | | | 22308017 | run history and failures updated |
 
+job-wait e13-v52-screen-20261026-174006 127
