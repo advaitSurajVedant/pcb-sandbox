@@ -23,6 +23,12 @@
    "cycle": "20261027-100532-c1",
    "by": "builder",
    "note": "Scored rerun, old plan and Referee v40 boards under own rules (runs/builder/e181/arms.json). The E176 rerun never ran the plan: score of v40 failed (rules-in has no input.designer.json), so every rerun board is v40 alone at e14 time. 74Logic rerun 0 open, T3 102 (96 mask + 6 track_width) vs Referee…"
+  },
+  {
+   "when": "2026-10-27T11:15:40",
+   "cycle": "20261027-111101-c1",
+   "by": "builder",
+   "note": "fix rules-in designer file; plan-only switch; launch plan alone at e14 time"
   }
  ],
  "status": "running",

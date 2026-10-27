@@ -63,6 +63,8 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     if os.environ.get("PCB_E161") == "1" or os.environ.get("PCB_WITH_RULES") == "1":   # E180: PCB_WITH_RULES only copies the rules (no plan path). E176: a board with no project file beside it gets the Referee's rules for both routes
         from . import e161
         inp = e161.with_rules(inp, out)
+    if os.environ.get("PCB_E181_PLAN_ONLY") == "1":   # E181 (default off): no v40 first; the via-free plan route gets the whole budget_s
+        return _e161_plan(inp, out, budget_s, seed)
     plan_info = None
     e155 = os.environ.get("PCB_E155") == "1"   # E155 (default off): the plan route for boards with area per connection <= 16 mm2, v40 for the rest
     e155_plan = False
