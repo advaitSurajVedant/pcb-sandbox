@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route like people: parallel buses, few small gaps, so repairs cost less and whole sections can move.",
- "plan": "The via-free bus plan works on the boards that need it (PSLab about 10 open against 67) but never fit in a board's time after the normal router (E160: 1100 s needed, 977 s given). You already allowed one doubling of each board's time (6 s per connection) when boards end at their ceiling with free paths left; four do. E161: the normal router runs exactly as now, then the plan runs in the added time only where connections stay open, and the better board is kept, so boards it finishes now cannot change. First step, next builder step: code and a dry run showing clean boards stay identical; the Referee checks the condition and cuts the release in parallel.",
+ "reading": "Route the way people do: parallel buses with no small gaps between wires, so repairs cost less and whole sections can be moved.",
+ "plan": "E161 stopped: the via-free bus plan in the added time cut PSLab to 10 open (plain router 62 to 108) but lost to the plain router given the same time on the 120-channel board (47 vs 39) and kept illegal copper on 74Logic. E173 (one step, next builder step after the learning launch) measures why; its pre-set ruling picks the next main-bet change.",
  "question": "",
  "experiments": [
   "E059",
@@ -58,7 +58,8 @@
   "E155",
   "E159",
   "E160",
-  "E161"
+  "E161",
+  "E173"
  ],
  "result": "",
  "owner_note": "",
@@ -560,6 +561,12 @@
    "by": "lead",
    "cycle": "20261026-233032-c1",
    "what": "read: The via-free bus plan works on the boards that need it (PSLab about 10 open against 67) but never fit in a board's time after the normal router (E160: 1100 s needed, 977 s given). You already allowed one doubling of each board's time (6 s per connection) when boards end at their ceiling with…"
+  },
+  {
+   "when": "2026-10-27T04:04:02",
+   "by": "lead",
+   "cycle": "20261027-040033-c1",
+   "what": "read: E161 stopped: the via-free bus plan in the added time cut PSLab to 10 open (plain router 62 to 108) but lost to the plain router given the same time on the 120-channel board (47 vs 39) and kept illegal copper on 74Logic. E173 (one step, next builder step after the learning launch) measures wh…"
   }
  ]
 }
