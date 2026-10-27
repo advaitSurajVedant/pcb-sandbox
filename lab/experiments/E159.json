@@ -1,0 +1,77 @@
+{
+ "id": "E159",
+ "title": "Pick per board, fixed: one shared fact function, plan only for boards Router v40 fails",
+ "directive": "D008",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "If the router's pick reads the same board fact as the check (one function) and a size floor keeps small boards on Router v40, PSLab and 120-channel get the via-free plan with their whole time and leave fewer open than the plain router in the same harness, while no clean board changes.",
+ "change": "The pick at the start of the router calls the one function that also prints the step 1 table (no second copy of the fact); the rule (area per connection plus a floor on connection count, both fixed in step 1 before any run) sends PSLab and 120-channel to the plan and keeps hex_display, 74Logic, Horticulture, nunchuk_rf, karabas-nano, Aleste and ExG on Router v40. Plan boards run the E155 plan path unchanged with the full e13 budget; all others run Router v40 unchanged.",
+ "check": "Step 1 (no job): the router's own pick code, run dry on all 56 dev-v2 inputs, prints the same choice as the step 1 table: PSLab and 120-channel to the plan, the 7 boards named above to Router v40, at most 2 others to the plan and none of them clean under Router v40 e13; else stop. Step 2 (job, the plan boards only): DRC under the scorer's own rules (eval.drc with the Referee's rules dir); against the same harness's plain runs (runs/e143/e155: PSLab 137, 120-channel 68 open) each plan board at least 25 percent fewer open (PSLab 102 or fewer, 120-channel 51 or fewer), 0 shorts, DRC errors no more than the plain run's. GO = register; the Referee scores dev-v2 against Router v40 under e13 (46, 45, 46 of 56 clean): clean at least 45 and total open lower.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E155 never ran the plan on its target boards: its run-time fact disagreed with its own table. This one shares one function between the check and the router, adds a size floor so the 4 small boards the plan broke in E155 stay on Router v40, and gates against the same harness's plain run.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-26T23:17:57",
+ "by": "lead",
+ "cycle": "20261026-231517-c1",
+ "similar": [
+  {
+   "id": "E155",
+   "score": 0.63
+  },
+  {
+   "id": "E148",
+   "score": 0.46
+  },
+  {
+   "id": "E154",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_PSLab, 120-channel-test: Router v40 (e13) leaves 67 and 64 open, 57 and 43 of them need a via; E155 meant to give them the via-free plan but its pick read PSLab as 162.8 per connection at run time (16 or less in its table) and ran Router v40 (137 and 68 open in the builder harness); the plan at full time left about 10 open on PSLab (E140 K15, 0 DRC under the scorer's rules per E152)",
+ "history": [
+  {
+   "when": "2026-10-26T23:17:57",
+   "by": "lead",
+   "cycle": "20261026-231517-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-26T23:18:35",
+   "by": "lead",
+   "cycle": "20261026-231517-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-26T23:18:35",
+   "by": "lead",
+   "cycle": "20261026-231517-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-26T23:18:35",
+   "by": "lead",
+   "cycle": "20261026-231517-c1",
+   "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-26T23:18:35",
+   "by": "lead",
+   "cycle": "20261026-231517-c1",
+   "what": "also carries out D012"
+  }
+ ],
+ "directives": [
+  "D002",
+  "D003",
+  "D005",
+  "D012"
+ ]
+}

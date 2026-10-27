@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your via and bundle advice: the full test of the per-board choice (each board picks, before routing, the via-free plan or the plain router, and gets its whole time) finished on the 6 crowded boards at 23:09. The builder reads it now against the rule written before it ran (PSLab 47 or fewer open, 120-channel 45 or fewer, nunchuk_rf 2 or fewer, the 3 clean boards stay clean); if it passes, it goes to the Referee for a full score. No answer needed.
-- Your time advice: the clean-up fix (when two wires sit too close, remove only the one laid later) starts its 3-board test now, on the boards where the extra time's wires were undone (ExG, Aleste, P8000); read about 00:15. No answer needed.
-- Your training advice: the order-learning test stopped before measuring anything: one run of our planner takes 67 s on the small board, 317 s and over 400 s on the big ones, too slow one after another. The replacement runs 16 orders per board side by side on the machine's 32 cores (4 boards, under 25 minutes) and first checks whether the order changes how many connections get laid, scored for partial progress. An older test found bus order didn't matter to an earlier router, so this check decides before any training. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 under scorer e11 (46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $106 of $140.
+- Your via and bundle advice: the per-board choice test never tried the via-free plan where it was meant to go. While routing, the choice read a different board measure than in its own check (PSLab 162.8 square mm per connection instead of 16 or less), so PSLab and the 120-channel board got the plain router (137 and 68 open, as before) and four small boards got the plan and got worse (one that was clean now has 31 open). Stopped. The redo uses one measure for both, keeps small boards the plain router already finishes on it, and is checked on all 56 boards without routing before any run. No answer needed.
+- Your time advice: the clean-up fix (when two wires sit too close, remove only the one laid later) was not launched last cycle; the builder launches its 3-board test (ExG, Aleste, P8000) next. No answer needed.
+- Your training advice: the order test (16 planner orders per board side by side on the machine's 32 cores, 4 boards, scored for partial progress) is written and launches next; it decides whether the order matters before any training. No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 under scorer e11 (46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 under scorer e12. Hidden-test runs in October: 4 of 4 used. Spend today: $107 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -34,7 +34,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261026-231004-c1, 06:12Z)
-- Open: E155 (main, job done exit 0, read pending), E156 (keep-earlier clearance rule, launch now), E158 (learn: order spread side by side; replaces E157, stopped: planner 67-400+ s/run serial).
-- Builder: pcb-yhw5 (p0, undeferred): launch E156 first, then E155 read by its pre-rule; pcb-5ay0 (E158 s1, foreground ≤25 min, pre-ruled gate); pcb-x9s0 (E156 read, 07:15Z).
-- Referee: nothing waiting. Next PLAN: E155 GO -> version add + score task, else stop; E158 spread GO/STOP; e156 job alive.
+## Next (PLAN c20261026-231517-c1, 06:20Z)
+- Open: E159 (main: E155's pick fixed, one shared fact function + size floor; budget 3), E156 (keep-earlier clearance rule, not launched yet), E158 (learn: order spread, code committed, launch next). E155 stopped: pick read PSLab 162.8 at run time vs ≤16 in its table.
+- Builder: pcb-5ay0 (in progress: launch E158 via gpu-run, then next ready); pcb-txbd (p0, E159 s1 dry pick on 56 boards); pcb-x9s0 (p1, undeferred: launch E156, then defer read to job end Z).
+- Gates in the builder harness compare with the same harness's plain run (PSLab 137-146 open there vs Referee 67).
+- Referee: nothing waiting. Next PLAN: E159 s1 rule found or stop; e158 and e156 jobs alive.

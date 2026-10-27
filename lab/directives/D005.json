@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "The owner says the lab kept repeating the same thing; something major has to change and the lab must follow their advice more closely.",
- "plan": "Three changes now, each from the owner's advice: E155 picks per board, before routing, whether to route with the via-free plan and gives it the whole time (its read lands next step); E156 stops the clean-up deleting whole wires (time advice); E157 makes its own training data instead of reusing 18 boards (training advice).",
+ "plan": "The last test of choosing, before routing, between the via-free bus plan and the plain router never tried the plan on the two boards it was for: the choice read a different board measure while routing than in its own check, so PSLab and the 120-channel board got the plain router and four small boards got the plan and got worse. The new test (E159) uses one measure for both, keeps small boards the plain router already finishes on it, and gives the plan boards their whole time. First step this cycle: check the choice on all 56 boards without routing.",
  "question": "",
  "experiments": [
   "E060",
@@ -32,7 +32,8 @@
   "E095",
   "E099",
   "E108",
-  "E155"
+  "E155",
+  "E159"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -204,6 +205,12 @@
    "by": "lead",
    "cycle": "20261026-222559-c1",
    "what": "read: Three changes now, each from the owner's advice: E155 picks per board, before routing, whether to route with the via-free plan and gives it the whole time (its read lands next step); E156 stops the clean-up deleting whole wires (time advice); E157 makes its own training data instead of reusin…"
+  },
+  {
+   "when": "2026-10-26T23:18:35",
+   "by": "lead",
+   "cycle": "20261026-231517-c1",
+   "what": "read: The last test of choosing, before routing, between the via-free bus plan and the plain router never tried the plan on the two boards it was for: the choice read a different board measure while routing than in its own check, so PSLab and the 120-channel board got the plain router and four smal…"
   }
  ]
 }
