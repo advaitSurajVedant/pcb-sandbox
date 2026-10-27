@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: launch-only builder step (gpu-run + 60 s status) → pair with the queued light diagnose in the same step (E167 launch + E173, both p0)](plan_launch_step_pair_with_light_task.md) — 10-27
 - [PLAN: recount under board rules, big errors w/o plain-router board (E161 74Logic 498, Horticulture 229) → score() on Referee's champion boards + errors by type; pre-rule keep key](plan_recount_no_baseline_use_referee_champion_boards.md) — 10-27
 - [PLAN: builder STOP read on a void measure (E161 par 8: v40 74Logic 231 open; hook DRC rules from input w/o .kicad_pro = 0.2 default) → extend once, recount, re-run bar boards par ≤4](plan_par8_load_and_hook_drc_default_rules_read_void.md) — 10-27
 - [PLAN: read deferred to job end can start once bar boards are done (E161 17/18 done 1 h early) → check per-board mtimes vs jobs.json, undefer read](plan_deferred_read_start_when_bar_boards_done.md) — 10-27
