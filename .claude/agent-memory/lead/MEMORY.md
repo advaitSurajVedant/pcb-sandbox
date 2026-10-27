@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: read deferred to job end can start once bar boards are done (E161 17/18 done 1 h early) → check per-board mtimes vs jobs.json, undefer read](plan_deferred_read_start_when_bar_boards_done.md) — 10-27
 - [PLAN: why-new "never looked at" false — pre-8.0 bead pcb-sxa7 had read near-clean boards (E172); exp similar misses beads → bd search first; fix via task notes](plan_why_new_check_beads_not_only_exp_similar.md) — 10-27
 - [PLAN: diagnose rules a fix an old bundled version already carried (E170 pad clearance ⊂ E082 v48 no-gain) + cap full → off-cap diagnose reads old record first (E171)](plan_diagnose_ruling_fix_was_in_old_bundled_version.md) — 10-27
 - [PLAN: Referee scores a narrow fix beside a builder job (E169 v41 vs E161 pool) → pre-rule untouched boards as load control; bd --append-notes](plan_scoring_beside_builder_job_load_control.md) — 10-27
