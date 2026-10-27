@@ -25,11 +25,11 @@
    "note": "replay: raw session opens 2/2/12 (beast,deskbot,flypi) identical under none/v40/v41 import and after legalize; full route() v40-vs-v41 import opens 0/0, 2/2, 10/9. No copper lost by v41 read-back"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that drops beast-phat, deskbot and flypi's power wires in v41 run 1 is not v41's read-back (import widen): the same Freerouting session read back with no widen, v40's and v41's widen gives the same opens (raw 2/2/12, full route() 0/0, 2/2, 10/9), widen touched 0-4 wires, legalize deleted 0. Left: Freerouting's run-to-run variance or the scorer's later stages (pour refill); the replay har…",
  "created": "2026-10-27T07:23:15",
  "by": "lead",
  "cycle": "20261027-072046-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261027-072046-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-27T07:37:05",
+   "by": "lead",
+   "cycle": "20261027-073601-c1",
+   "what": "stopped: The part that drops beast-phat, deskbot and flypi's power wires in v41 run 1 is not v41's read-back (import widen): the same Freerouting session read back with no widen, v40's and v41's widen gives the same opens (raw 2/2/12, full route() 0/0, 2/2, 10/9), widen touched 0-4 wires, legalize…"
   }
- ]
+ ],
+ "ended": "2026-10-27T07:37:05"
 }
