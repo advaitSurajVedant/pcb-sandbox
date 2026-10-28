@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route like humans do: lay signals as parallel buses with few small gaps between wires, so repairs cost less and sections move as a whole.",
- "plan": "The bus plan run side by side with the plain router (keep the better legal board) could not be scored: in the Referee's run it could not find the board's rules and kept the plain route everywhere. E189 fixes that; builder now, then the Referee scores it (about 8 hours).",
+ "plan": "The bus plan runs beside the plain router and the better legal board is kept; the last scoring lost 3 boards to the picking step, not the bus plan. The fixed version is registered this cycle and scored in the Referee's next job.",
  "question": "",
  "experiments": [
   "E059",
@@ -65,7 +65,8 @@
   "E176",
   "E181",
   "E182",
-  "E189"
+  "E189",
+  "E196"
  ],
  "result": "",
  "owner_note": "",
@@ -615,6 +616,12 @@
    "by": "lead",
    "cycle": "20261027-233450-c1",
    "what": "read: The bus plan run side by side with the plain router (keep the better legal board) could not be scored: in the Referee's run it could not find the board's rules and kept the plain route everywhere. E189 fixes that; builder now, then the Referee scores it (about 8 hours)."
+  },
+  {
+   "when": "2026-10-28T12:22:47",
+   "by": "lead",
+   "cycle": "20261028-122005-c1",
+   "what": "read: The bus plan runs beside the plain router and the better legal board is kept; the last scoring lost 3 boards to the picking step, not the bus plan. The fixed version is registered this cycle and scored in the Referee's next job."
   }
  ]
 }

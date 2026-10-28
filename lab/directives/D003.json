@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When existing routes are moved to make room for a new one, move whole bundles together where possible.",
- "plan": "The bus plan, which lays bundles first, runs side by side with the plain router; its scoring failed on a missing rules file and E189 fixes that; builder now, then the Referee (about 8 hours). Moving whole bundles during repair waits on that verdict.",
+ "plan": "The bus plan, which lays bundles first, runs beside the plain router; the last scoring lost 3 boards to the picking step, not the plan. The fixed version is registered this cycle and scored in the Referee's next job.",
  "question": "",
  "experiments": [
   "E059",
@@ -61,7 +61,8 @@
   "E176",
   "E181",
   "E182",
-  "E189"
+  "E189",
+  "E196"
  ],
  "result": "",
  "owner_note": "",
@@ -527,6 +528,12 @@
    "by": "lead",
    "cycle": "20261027-233450-c1",
    "what": "read: The bus plan, which lays bundles first, runs side by side with the plain router; its scoring failed on a missing rules file and E189 fixes that; builder now, then the Referee (about 8 hours). Moving whole bundles during repair waits on that verdict."
+  },
+  {
+   "when": "2026-10-28T12:22:47",
+   "by": "lead",
+   "cycle": "20261028-122005-c1",
+   "what": "read: The bus plan, which lays bundles first, runs beside the plain router; the last scoring lost 3 boards to the picking step, not the plan. The fixed version is registered this cycle and scored in the Referee's next job."
   }
  ]
 }

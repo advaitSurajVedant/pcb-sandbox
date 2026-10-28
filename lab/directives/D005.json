@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Progress has stalled on repeats of the same idea; change something major and follow the owner's advice more closely.",
- "plan": "Your bus advice (PSLab 8 open connections instead of 25 in the builder's test) goes to the Referee as E189 once its rules lookup is fixed this cycle; your time advice now targets the measured loss (E190: free-path connections found then thrown away).",
+ "plan": "Your bus advice is scored again with the three picking bugs fixed (the last scoring found them: wrong count, plain route run with other settings, a route past its time). Registered this cycle, scored in the Referee's next job.",
  "question": "",
  "experiments": [
   "E060",
@@ -42,7 +42,8 @@
   "E176",
   "E181",
   "E182",
-  "E189"
+  "E189",
+  "E196"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -280,6 +281,12 @@
    "by": "lead",
    "cycle": "20261027-233450-c1",
    "what": "read: Your bus advice (PSLab 8 open connections instead of 25 in the builder's test) goes to the Referee as E189 once its rules lookup is fixed this cycle; your time advice now targets the measured loss (E190: free-path connections found then thrown away)."
+  },
+  {
+   "when": "2026-10-28T12:22:47",
+   "by": "lead",
+   "cycle": "20261028-122005-c1",
+   "what": "read: Your bus advice is scored again with the three picking bugs fixed (the last scoring found them: wrong count, plain route run with other settings, a route past its time). Registered this cycle, scored in the Referee's next job."
   }
  ]
 }

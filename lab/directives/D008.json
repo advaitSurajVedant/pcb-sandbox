@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "Plan routes at a high level like a designer: bundle signals and group vias, route as much as possible without vias first, so fewer problems come later.",
- "plan": "The router that runs plain Router v40 and the via-free plan side by side and keeps the better legal board (builder's own test: PSLab 8 open connections instead of 25, 120-channel 21 instead of 37, clean boards kept) could not be scored: in the Referee's run it could not find the board's rules and kept the plain route on every board. New experiment E189 fixes only where it finds them; the builder fixes and tests it now, then the Referee scores it beside the plain router (about 8 hours).",
+ "plan": "Run both whole routes (via-free first, layer changes only for what is left; and the plain router) and keep the better legal board, with the three fixes the last scoring named: the pick counts like the Referee, the plain route runs exactly like the plain router, each route stops at its time. Registered this cycle, scored in the Referee's next job beside a second plain-router run. Where the pick worked before it beat the plain router on all four hard boards (Referee: PSLab 28 to 10 open, ExG 18 to 4).",
  "question": "",
  "experiments": [
   "E080",
@@ -41,7 +41,8 @@
   "E181",
   "E182",
   "E189",
-  "E195"
+  "E195",
+  "E196"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -381,6 +382,18 @@
    "by": "lead",
    "cycle": "20261028-105501-c1",
    "what": "experiment E195: Why the run-both pick keeps the worse route: its counts against the Referee's score of each route's saved board"
+  },
+  {
+   "when": "2026-10-28T12:22:16",
+   "by": "lead",
+   "cycle": "20261028-122005-c1",
+   "what": "experiment E196: Run both whole routes, keep the better legal board: fixed harness (pick by the Referee's tiers, plain v40 arm, hard stop per arm)"
+  },
+  {
+   "when": "2026-10-28T12:22:47",
+   "by": "lead",
+   "cycle": "20261028-122005-c1",
+   "what": "read: Run both whole routes (via-free first, layer changes only for what is left; and the plain router) and keep the better legal board, with the three fixes the last scoring named: the pick counts like the Referee, the plain route runs exactly like the plain router, each route stops at its time. R…"
   }
  ]
 }

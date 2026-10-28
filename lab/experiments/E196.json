@@ -1,0 +1,77 @@
+{
+ "id": "E196",
+ "title": "Run both whole routes, keep the better legal board: fixed harness (pick by the Referee's tiers, plain v40 arm, hard stop per arm)",
+ "directive": "D008",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "E189's losses were harness bugs, not the via-free plan: with the pick reading the Referee's own tiers, the v40 arm run exactly like plain v40 and each arm killed at its budget, run-both keeps every board v40 cleans and keeps v54's gains on the hard boards.",
+ "change": "router/fr_keepout/e182_both.py as fixed in pcb-2do7: pick = (shorts, -T2, T3) from eval.metrics.tiers with the suite's rule files, ties to v40; v40 arm env {} and no extra rule files; killpg at arm budget; RESERVE_MAX 240 s (Aleste tiers takes ~115 s). Registered as fr-keepout-v55.",
+ "check": "Referee e14 run 1 of v55 on dev-v2 vs v40 r1 and v40 r2 (r2 in the same job = load control): GO if clean >= v40's (no board v40 cleans in both runs is lost), shorts and DRC errors do not rise, and opens fall on PSLab, 120-channel, ExG, P8000 (v40 r1 28/25/18/18); Aleste must write a board. A lost board is read from the pick record (which arm, both arms' tiers) before any lesson.",
+ "budget": 2,
+ "why_budget": "1 step registers v55 (code is built and replay-checked), 1 step reads the Referee's run and fixes one named loss",
+ "why_new": "Same idea as E182/E189; new is only the three fixes E189's verdict and E195's diagnosis named (pick by the Referee's tiers not our own count, v40 arm without the rules switch, hard stop per arm). E189 ended on its verdict with the fixed code built but not registered.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-28T12:22:16",
+ "by": "lead",
+ "cycle": "20261028-122005-c1",
+ "similar": [
+  {
+   "id": "E182",
+   "score": 0.34
+  },
+  {
+   "id": "E189",
+   "score": 0.34
+  },
+  {
+   "id": "E181",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on kitspace_PSLab, kitspace_120-channel-test, OpenHardwareExG_Shield, P8000_WDC_Emulator: v40 e14 r1 28/25/18/18 opens (via 13/16/0/0, wires 8/3/0/10); v54's pick took them to 10/21/4/17 but lost Horticulture and flypi (pick kept the worse route) and Aleste (no board, arm overran)",
+ "history": [
+  {
+   "when": "2026-10-28T12:22:16",
+   "by": "lead",
+   "cycle": "20261028-122005-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-28T12:22:47",
+   "by": "lead",
+   "cycle": "20261028-122005-c1",
+   "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-28T12:22:47",
+   "by": "lead",
+   "cycle": "20261028-122005-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-28T12:22:47",
+   "by": "lead",
+   "cycle": "20261028-122005-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-28T12:22:47",
+   "by": "lead",
+   "cycle": "20261028-122005-c1",
+   "what": "also carries out D005"
+  }
+ ],
+ "directives": [
+  "D012",
+  "D002",
+  "D003",
+  "D005"
+ ]
+}
