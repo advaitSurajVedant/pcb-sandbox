@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: launch spec w/ env+taskset prefix, scripts/ path, uncommitted launcher → gpu-run refused all (E185 b6hr) → bare cmd, committed router/ launcher](plan_launch_spec_check_gpurun_rules_first.md) — 10-28
 - [PLAN: leftover-open labels near-empty on big boards (E184 142/150 from 1 board) → per-board label + spread gate first (E185 via cost)](plan_leftover_labels_sparse_big_boards_per_board_label.md) — 10-27
 - [PLAN: pre-ruled timing guard failed (E182 plan FR end +38%) but all result checks held → lead GO in notes; guard results not timing](plan_timing_guard_fails_results_hold_rule_go.md) — 10-27
 - [PLAN: learn model fails on one board from an out-of-range size feature (E183 Aleste 1625 vs train ≤400) → same data, drop feature, per-board ranks first (E184)](plan_learn_ood_feature_rank_per_board_first.md) — 10-27
