@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "A half-finished board must score partially well, so the neural net learns from partial progress, not only from clean or not clean.",
- "plan": "The per-board via-cost model (E185) did not beat a fixed via cost; its one-run labels look like noise (draco 163 to 129 at every changed cost, Lys with no trend). First step (E191, next builder step): repeat runs on 6 boards to measure how much one run's open count and partial score move by chance; the next learning experiment then uses labels averaged over repeats or repeatable runs.",
+ "reading": "The network needs a score for partial progress, so a half-finished board counts partly, not as a plain fail.",
+ "plan": "Each connection gets a partial label (the share of 3 repeat runs where it stayed open, and why), so a board's score is the sum over its connections, not clean or not clean. E194 builds those labels and trains on them; first step this cycle.",
  "question": "",
  "experiments": [
   "E076",
@@ -38,7 +38,8 @@
   "E183",
   "E184",
   "E185",
-  "E191"
+  "E191",
+  "E194"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -294,6 +295,12 @@
    "by": "lead",
    "cycle": "20261028-010425-c1",
    "what": "read: The per-board via-cost model (E185) did not beat a fixed via cost; its one-run labels look like noise (draco 163 to 129 at every changed cost, Lys with no trend). First step (E191, next builder step): repeat runs on 6 boards to measure how much one run's open count and partial score move by c…"
+  },
+  {
+   "when": "2026-10-28T07:49:00",
+   "by": "lead",
+   "cycle": "20261028-074528-c1",
+   "what": "read: Each connection gets a partial label (the share of 3 repeat runs where it stayed open, and why), so a board's score is the sum over its connections, not clean or not clean. E194 builds those labels and trains on them; first step this cycle."
   }
  ]
 }

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: E191 repeat spread 1-49 ≥ via-cost gap (5/6 boards), job done before deferred read; Aleste baseline AUC 0.84 → bar "beat baseline"](plan_noise_diagnose_labels_and_strong_baseline_bar.md) — 10-28
 - [PLAN: read fails on a board where the add-only pass kept 0 (E190 P8000 16>15, ExG 13 vs 1 noise) → lead GO in notes; guards pass-level](plan_result_check_fails_where_change_kept_nothing.md) — 10-28
 - [PLAN: autopsy partial = 1-dead/total → all-live board scores 1.0, flips with cause class (E191 Mailbox .97→.67 opens flat) → labels = open counts; RFC pt 2](plan_partial_score_all_live_scores_one.md) — 10-28
 - [PLAN: Referee task deferred only for an early check → lead reads 3 boards' records in runs/wt/<run>/…/s0, defers to job end (E189 v54)](plan_lead_does_early_check_defer_referee_to_end.md) — 10-28
