@@ -19,11 +19,11 @@
    "note": "compare pick counts with Referee score of each route board"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The run-both harness's pick and arm settings are the parts that failed, not the plan route. Horticulture: the pick counted autopsy opens (plan 2 vs v40 arm 5) and kept the plan (completion .9974) where the v40 arm scored clean (1.0). flypi: the pick was right by the Referee's score (plan 1 error vs v40 arm 8), but the v40 arm runs with other settings than plain v40 (board rules on, 1 thread, a sm…",
  "created": "2026-10-28T10:57:08",
  "by": "lead",
  "cycle": "20261028-105501-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261028-105501-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-28T11:20:17",
+   "by": "lead",
+   "cycle": "20261028-111848-c1",
+   "what": "stopped: The run-both harness's pick and arm settings are the parts that failed, not the plan route. Horticulture: the pick counted autopsy opens (plan 2 vs v40 arm 5) and kept the plan (completion .9974) where the v40 arm scored clean (1.0). flypi: the pick was right by the Referee's score (plan 1…"
   }
- ]
+ ],
+ "ended": "2026-10-28T11:20:17"
 }

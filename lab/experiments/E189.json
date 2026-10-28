@@ -7,7 +7,7 @@
  "hypothesis": "Running plain Router v40 and the via-free plan side by side, each with the board's full e14 time, and keeping the legal better-finished board cuts open connections on via-bound boards (PSLab, 120-channel) without losing a v40-clean board",
  "change": "Fix fr-keepout-v53's pick (router/fr_keepout/e182_both.py _start/key): find the board's designer list and rule files (input.designer.json, input.rules, required, layout.json) in the suite folder runs/suites/<suite>/<board>/ when the run folder lacks them; test on the Referee's saved v53 boards; re-register as a new version",
  "check": "Builder: on the Referee's saved v53 folders for 74Logic and 4_digit_hex_display (runs/wt/e14-v53-r1/...), the fixed key scores both routes (no 'not scored' in e182.json), and one e9-rule board routed in a folder laid out like the Referee's prints both keys. Referee: dev-v2 under e14 beside Router v40 run 2; early check on the first 5 boards that both routes scored; GO if clean boards >= v40's and PSLab and 120-channel end with fewer open connections than v40",
- "budget": 2,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E182's version was never scored: in the Referee's folder its pick could not read the board's rules and kept v40 on every board. Same idea; the change is only where the pick finds the rules, so the Referee's scoring measures the idea",
  "bugfix": "",
@@ -87,6 +87,12 @@
    "by": "builder",
    "cycle": "20261027-233450-c1",
    "what": "version fr-keepout-v54 registered"
+  },
+  {
+   "when": "2026-10-28T11:20:17",
+   "by": "lead",
+   "cycle": "20261028-111848-c1",
+   "what": "budget +2: E195 named the three harness parts that lost v54's boards (pick on autopsy opens, v40 arm on other settings than plain v40, no hard stop per arm); same idea, and the v54 run left both routes' boards on 7 boards to test the fix on before the Referee scores it"
   }
  ],
  "directives": [
