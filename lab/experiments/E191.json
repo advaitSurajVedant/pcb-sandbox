@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "First measure of run-to-run noise of the labels a learning experiment uses; E003 measured a seed on 2 timeout boards for an old wrapper, not label noise across via costs, and nothing checked the explicit-default code path.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-28T01:40:02",
+   "cycle": "20261028-013634-c1",
+   "by": "builder",
+   "note": "write noise-test job and read script"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
