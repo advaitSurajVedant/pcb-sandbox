@@ -1,0 +1,47 @@
+{
+ "id": "E192",
+ "title": "Rip up one blocking net, lay the open, re-lay the net, with the last pass's one-connection gate",
+ "directive": "",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "Wire-blocked opens can be closed by lifting the one net whose wires block them and re-laying both with the last pass's grid search at the board's own clearance, kept only when the board gains; the engine that failed in E132 (default 0.2 mm clearance) is what held this, not the idea",
+ "change": "New stage file router/fr_keepout/ripup_pass.py (does not edit last_pass.py while E190's job runs): for each wires-blocked open (autopsy names the wires in its way), remove the wires of the one other net that blocks it most, lay the open with last_pass's search, then re-lay the removed net's connections; one gate per try (refill + score): keep only if opens fall and shorts and DRC errors do not rise, else restore",
+ "check": "Step 1 (builder, foreground, informational): on the saved v40 e14 run-1 final boards of karabas-nano, P8000 and PSLab, pre-ruled GO if it closes at least 6 of the 27 wire-blocked opens net (ripped nets re-laid count) with 0 shorts and 0 new DRC errors by score(), and the time fits each board's unused e14 time; it prints rejects by DRC type and how many re-lays failed. STOP if the removed net's re-lay fails on 2 of 3 tries or more (the lesson names the engine). Step 2 on GO: chain it after E190's pass in full routes and register",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E115, E132 and E139 failed on the re-lay engine (default 0.2 mm clearance, 0.08 mm cells; Freerouting windows). E190 built a gated one-connection search at the board's own clearance that closed 18 free-path opens with 0 new errors; this reuses that engine for the lift-and-relay, one net per gate",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-28T01:33:07",
+ "by": "lead",
+ "cycle": "20261028-013117-c1",
+ "similar": [
+  {
+   "id": "E132",
+   "score": 0.4
+  },
+  {
+   "id": "E115",
+   "score": 0.39
+  },
+  {
+   "id": "E137",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000_WDC_Emulator, kitspace_PSLab: 9, 10 and 8 opens blocked by other nets' wires (v40 e14 run 1, 44 on dev-v2 in all); karabas-nano is 10 open in all, the nearest unclean board",
+ "history": [
+  {
+   "when": "2026-10-28T01:33:07",
+   "by": "lead",
+   "cycle": "20261028-013117-c1",
+   "what": "created"
+  }
+ ]
+}
