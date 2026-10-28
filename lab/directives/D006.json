@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Think harder about the data and the training method before training, use far more boards (a couple hundred at least), and learn from similar programs such as AlphaChip, so the GPU work actually helps a board.",
- "plan": "E185 trained on 20 boards, below your minimum, and its labels look like run noise. First step (E191): measure that noise with repeat runs on 6 boards. If it is large, the next learning experiment uses repeatable or averaged labels on a couple hundred boards; if small, it scales the via-cost data instead.",
+ "reading": "Think hard about the training data and the training method before training, and learn from similar programs, so the model learns something real.",
+ "plan": "The noise test is done: one run's open count moves by 1 to 49 between repeats at the same setting, so the old labels were mostly chance. New experiment E194 labels each connection by how often it stayed open over 3 repeat runs, on 40 training boards including big ones, trains the via-need predictor on that, and must beat the plain crossing-count rule on boards it never saw before it is used in the router. First step this cycle: the builder launches the repeat runs.",
  "question": "",
  "experiments": [
   "E076",
@@ -39,7 +39,8 @@
   "E183",
   "E184",
   "E185",
-  "E191"
+  "E191",
+  "E194"
  ],
  "result": "",
  "owner_note": "",
@@ -337,6 +338,18 @@
    "by": "lead",
    "cycle": "20261028-010425-c1",
    "what": "read: E185 trained on 20 boards, below your minimum, and its labels look like run noise. First step (E191): measure that noise with repeat runs on 6 boards. If it is large, the next learning experiment uses repeatable or averaged labels on a couple hundred boards; if small, it scales the via-cost d…"
+  },
+  {
+   "when": "2026-10-28T07:48:39",
+   "by": "lead",
+   "cycle": "20261028-074528-c1",
+   "what": "experiment E194: Via-need predictor trained on per-connection labels averaged over 3 repeat runs, then used to allow vias up front in the via-free plan"
+  },
+  {
+   "when": "2026-10-28T07:49:00",
+   "by": "lead",
+   "cycle": "20261028-074528-c1",
+   "what": "read: The noise test is done: one run's open count moves by 1 to 49 between repeats at the same setting, so the old labels were mostly chance. New experiment E194 labels each connection by how often it stayed open over 3 repeat runs, on 40 training boards including big ones, trains the via-need pre…"
   }
  ]
 }

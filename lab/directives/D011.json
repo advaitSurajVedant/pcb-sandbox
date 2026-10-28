@@ -4,8 +4,8 @@
  "when": "2026-10-25T11:52:00",
  "source": "to Claude, Oct 25 (pcb 8.2)",
  "status": "planned",
- "reading": "The owner wants each board's time to grow with the board and the router not to quit before it has used it; where connections stay open with time left, find why and fix it.",
- "plan": "The 60-try limit of the router's last stage was not what held the boards. Measured one connection at a time (E188): most connections with a free path were found and then thrown away (a batch of 8 rejected whole, or deleted by a later clean-up); laid alone on the finished board, 18 of 38 could be kept legally. New experiment E190 adds a last pass that adds them back one at a time, each kept only if the board stays legal, in the board's remaining time. First step this cycle or next: run it on three finished boards (Aleste, P8000, ExG); it should close at least 12.",
+ "reading": "Board time should grow with the board, and the router should stop only when it stops making progress, not on a fixed clock.",
+ "plan": "The last pass that adds back free-path connections (Aleste 58 to 51 open in the builder's run) waits for the Referee after the bus-plan scoring job, likely tonight UTC. The follow-up that let it keep 7 more paths (P8000 16 to 13, Aleste 51 to 47) was stopped as too slow on P8000; it joins the last pass only if the Referee scores a gain.",
  "question": "",
  "experiments": [
   "E099",
@@ -242,6 +242,12 @@
    "by": "lead",
    "cycle": "20261028-043014-c1",
    "what": "experiment E193: Grid search keeps the board's hole clearance and thermal spokes, so the last pass keeps paths it now rejects"
+  },
+  {
+   "when": "2026-10-28T07:49:00",
+   "by": "lead",
+   "cycle": "20261028-074528-c1",
+   "what": "read: The last pass that adds back free-path connections (Aleste 58 to 51 open in the builder's run) waits for the Referee after the bus-plan scoring job, likely tonight UTC. The follow-up that let it keep 7 more paths (P8000 16 to 13, Aleste 51 to 47) was stopped as too slow on P8000; it joins the…"
   }
  ]
 }

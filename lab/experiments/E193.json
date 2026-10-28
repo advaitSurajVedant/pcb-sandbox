@@ -31,11 +31,11 @@
    "note": "grid keeps mask openings, class clearance, spokes; replay"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The grid search's start/goal snapping is the part that failed, and the fix helps only a little and too slowly. Coarse 0.244 mm grid pitch on big boards snapped goal cells inside a neighbour pad's clearance; with pad clearance plus 0.75-pitch slack the last pass kept 7 more paths on saved E190 boards (P8000 16 to 13, Aleste 51 to 47, ExG 0 of 18) with 0 shorts and 0 new errors, but the P8000 repla…",
  "created": "2026-10-28T04:32:06",
  "by": "lead",
  "cycle": "20261028-043014-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261028-043014-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-28T07:48:14",
+   "by": "lead",
+   "cycle": "20261028-074528-c1",
+   "what": "stopped: The grid search's start/goal snapping is the part that failed, and the fix helps only a little and too slowly. Coarse 0.244 mm grid pitch on big boards snapped goal cells inside a neighbour pad's clearance; with pad clearance plus 0.75-pitch slack the last pass kept 7 more paths on saved E…"
   }
- ]
+ ],
+ "ended": "2026-10-28T07:48:14"
 }

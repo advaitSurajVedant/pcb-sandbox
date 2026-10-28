@@ -1,0 +1,56 @@
+{
+ "id": "E194",
+ "title": "Via-need predictor trained on per-connection labels averaged over 3 repeat runs, then used to allow vias up front in the via-free plan",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Labels averaged over 3 repeat runs per connection, with big boards in training, let a model find the connections that need a layer change on all three via targets, including Aleste where one-run labels failed",
+ "change": "Data: 3 repeat v40 runs at e14 time on 40 training boards (8+ with 1000+ connections), autopsy each, label each connection by its open fraction and majority cause. Model: E167's via-open predictor features, size as per-board ranks, retrained on these labels. Use: the via-free plan allows vias up front for the model's top-k connections per board.",
+ "check": "Step 2 (model): on boards held out by board (4 folds of the training pool) and on the three targets' Referee autopsies (test only), AUC and top-50 recall of via-cause opens vs the plain crossing count and vs E167's one-run model. GO for the use step: AUC >= 0.70 on all three targets including Aleste and >= 0.10 above crossing count on each, held-out folds >= E167. Use step: replay the via-free plan on saved target boards with vias allowed up front only for the model's top-k connections per board; GO if via opens fall on 2 of 3 targets with no new shorts or errors and no rise in opens.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E060 and E167 learned from one run per board; E191 just showed one run's opens move by 1-49 between repeats at the same setting. This one averages 3 repeat runs per connection (labels = open fraction and majority cause), puts 8+ boards with 1000+ connections in training with size as per-board ranks (E183/E184 lesson: Aleste was out of range), and gives the model a use in the via-free plan, which E167 never had.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-28T07:48:39",
+ "by": "lead",
+ "cycle": "20261028-074528-c1",
+ "similar": [
+  {
+   "id": "E184",
+   "score": 0.39
+  },
+  {
+   "id": "E183",
+   "score": 0.38
+  },
+  {
+   "id": "E167",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_PSLab, kitspace_120-channel-test, Aleste: 13, 16 and 28 opens need a via (v40 e14 run 1); the one-run-label predictor (E167) ranks them at AUC 0.83, 0.80 and 0.34 (Aleste worse than chance); one-run labels move by 1-49 opens between repeat runs (E191)",
+ "history": [
+  {
+   "when": "2026-10-28T07:48:39",
+   "by": "lead",
+   "cycle": "20261028-074528-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-28T07:49:00",
+   "by": "lead",
+   "cycle": "20261028-074528-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D009"
+ ]
+}
