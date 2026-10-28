@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
  "reading": "Learn when to use vias and when not, and how to split the board's routing, as the designer does on OpenHardwareExG_Shield.",
- "plan": "Route without vias first, layer changes only for what is left, kept per board only where it ends legal and better (E189, fixed this cycle, then scored by the Referee); the learned via cost per board (E185) reads its data at 09:30 UTC.",
+ "plan": "Via-free first, layer changes only for what is left, kept per board only where it ends legal and better: the fixed version (pick counts like the Referee, plain route exactly like the plain router, each route stops on time) is registered this cycle and scored in the Referee's next job. Before, where the pick worked: ExG 18 to 4 open, PSLab 28 to 10. The via-need model (E194) is the learned half.",
  "question": "",
  "experiments": [
   "E142",
@@ -26,7 +26,8 @@
   "E176",
   "E181",
   "E182",
-  "E189"
+  "E189",
+  "E196"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -174,6 +175,12 @@
    "by": "lead",
    "cycle": "20261027-233450-c1",
    "what": "read: Route without vias first, layer changes only for what is left, kept per board only where it ends legal and better (E189, fixed this cycle, then scored by the Referee); the learned via cost per board (E185) reads its data at 09:30 UTC."
+  },
+  {
+   "when": "2026-10-28T12:22:47",
+   "by": "lead",
+   "cycle": "20261028-122005-c1",
+   "what": "read: Via-free first, layer changes only for what is left, kept per board only where it ends legal and better: the fixed version (pick counts like the Referee, plain route exactly like the plain router, each route stops on time) is registered this cycle and scored in the Referee's next job. Before,…"
   }
  ]
 }
