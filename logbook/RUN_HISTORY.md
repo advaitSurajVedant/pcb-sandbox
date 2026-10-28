@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 02:06 | referee | ok | 21 | 38/7.5k (859.6k) | 2 | 0 | 2b3c0308 | I launched the three-run scoring of v41 on dev-v2-rs2 under scorer e13, but there are no … |
 | | logbook | | | | | | 526dd450 | run history and failures updated |
 
+job-wait e14-v40r2-v54r1-20261027-234309 60
