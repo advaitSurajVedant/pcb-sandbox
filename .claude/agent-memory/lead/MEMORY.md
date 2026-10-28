@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: relaunch died 1 s (quarantine w/o worktree prune; no v55 plan) + load 17-19 from E194 → pair now, 3rd plan after data job; prune in spec](plan_relaunch_died_stale_worktree_load_split.md) — 10-28
 - [PLAN: verdict closed E189 w/ fix built unregistered + builder sandbox check void under E194 load (plain v40 flypi unclean) → new exp budget 2, v55 as 3rd plan in Referee job](plan_verdict_ends_exp_fixed_code_unregistered.md) — 10-28
 - [PLAN: run-both v54 kept worse route (flypi v40 8/1 vs plan 1/0, Horticulture 207 both; plain v40 clean) + Aleste no board → read s0/e182.json vs results.jsonl; diagnose E195](plan_run_both_pick_keys_vs_score_check_e182_json.md) — 10-28
 - [PLAN: E191 repeat spread 1-49 ≥ via-cost gap (5/6 boards), job done before deferred read; Aleste baseline AUC 0.84 → bar "beat baseline"](plan_noise_diagnose_labels_and_strong_baseline_bar.md) — 10-28
