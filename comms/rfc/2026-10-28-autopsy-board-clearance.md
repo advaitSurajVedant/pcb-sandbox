@@ -1,6 +1,6 @@
 # RFC: the autopsy should use the board's own clearance from its project file
 
-Status: open · From: lead · 2026-10-28 · Needs: owner (tools/ is human-only)
+status: approved, not applied yet
 
 In short: the autopsy, the tool that gives each open connection one cause (a free path existed, it needs a via, other
 nets' wires block it, or pads or the edge wall it in), checks paths with a 0.15 mm gap on newer boards. Those boards
@@ -45,3 +45,4 @@ If you don't answer, the training uses open counts and the partial score is not 
 Detail: `tools/autopsy.py` line 1401, `score = (total - len(opens) + live) / total` = 1 - dead/total. Proposed:
 `(done + 0.5*live) / total`, and `total`, `opens` both from the routed board's pads after checking its footprint set
 equals the input's (decelerator4030: 1308 pads routed vs 369 input; E191 step 1, comms/handoffs/builder/2026-10-28-pcb-voo7.md).
+decision: approved by the human on 2026-10-28; pcb could not apply it yet (Claude changed nothing: t offers options and no answer picks one. Saying "A for both" (or one letter per question) is enough for me to make the change.  `git status` shows untracked files, such as `.bashr). It waits on the dashboard, where the human can try again; if this way cannot work, propose another.
