@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Think harder about the data and the training method for the learned models, and learn from similar programs, so the network actually helps routing.",
- "plan": "The via predictor ranks well on two boards, but forcing layer changes from it lost connections on 120-channel twice (top 30, then top 10), so that use is dropped. Before more training, a one-step look at why it fails on Aleste, the board with the most via problems: which kinds of connections it misses, whether its inputs are out of range there, and whether the designer's own layer changes teach it better. That decides the next training run's data; first step this cycle.",
+ "reading": "Think harder about the data and the training method before training, and learn from similar programs, so the GPU work actually helps a board.",
+ "plan": "The via ranker stopped: big boards gave almost no via labels (142 of 150 from one board). New learning experiment E185 changes the data: one label per board (which via cost leaves the fewest opens, from the partial score), dense on big boards too. First step: the plain router at 4 via costs on 20-24 training boards, to see if the best cost really differs by board.",
  "question": "",
  "experiments": [
   "E076",
@@ -37,7 +37,8 @@
   "E179",
   "E180",
   "E183",
-  "E184"
+  "E184",
+  "E185"
  ],
  "result": "",
  "owner_note": "",
@@ -323,6 +324,12 @@
    "by": "lead",
    "cycle": "20261027-145604-c1",
    "what": "experiment E184: Via-open ranker without board-size features: per-board ranks, tested held out on Aleste"
+  },
+  {
+   "when": "2026-10-27T21:33:41",
+   "by": "lead",
+   "cycle": "20261027-213026-c1",
+   "what": "read: The via ranker stopped: big boards gave almost no via labels (142 of 150 from one board). New learning experiment E185 changes the data: one label per board (which via cost leaves the fewest opens, from the partial score), dense on big boards too. First step: the plain router at 4 via costs o…"
   }
  ]
 }
