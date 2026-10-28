@@ -20,6 +20,7 @@ if pcbnew.Version().split("+")[0] != "9.0.8":  # same pin as eval/kicad_py.py
     sys.exit(2)
 
 MM = 1_000_000
+PADCLR = False  # E193: a pad's own (local) clearance also widens its hole clearance; argument `grid-padclr`
 GRIDX = set()  # pcb-mh3e: {'ARC', 'HOLE', 'MASK'} when argument 10 is `grid-rules` (set in main); never from the environment
 VIA_COST = 25.0   # in grid steps
 
@@ -79,6 +80,8 @@ def main():
     min_w, clr, edge, budget = (float(v) for v in sys.argv[6:10])
     if "grid-rules" in sys.argv[10:]:
         GRIDX.update(("ARC", "HOLE", "MASK"))
+    global PADCLR
+    PADCLR = "grid-padclr" in sys.argv[10:]
     legal = "grid-legal" in sys.argv[10:]  # v30 (pcb-8ynd): mask graphics, via clearance at start cells, PCB_TARGET
     net_width = "grid-net-width" in sys.argv[10:]  # v24 (pcb-rk3p): the net's own class width, resolved by name
     w, c, e = int(min_w * MM), int(clr * MM), int(edge * MM)
@@ -215,18 +218,19 @@ def main():
         for pd in board.GetPads():
             dz = pd.GetDrillSize()
             if max(dz.x, dz.y) > 0:
-                holes.append((pd.GetPosition().x, pd.GetPosition().y, max(dz.x, dz.y) / 2, pd.GetNetCode()))
+                holes.append((pd.GetPosition().x, pd.GetPosition().y, max(dz.x, dz.y) / 2, pd.GetNetCode(),
+                              max(hclr, pd.GetLocalClearance() or 0) if PADCLR else hclr))
         for tr in board.GetTracks():
             if tr.Type() == pcbnew.PCB_VIA_T:
-                holes.append((tr.GetPosition().x, tr.GetPosition().y, tr.GetDrillValue() / 2, tr.GetNetCode()))
+                holes.append((tr.GetPosition().x, tr.GetPosition().y, tr.GetDrillValue() / 2, tr.GetNetCode(), hclr))
         if "HOLE" in GRIDX:
-            for hx, hy, hr, hn in holes:
+            for hx, hy, hr, hn, hcl in holes:
                 cx_, cy_ = cell(_V(hx, hy))
                 if hn != netcode:   # track of another net: edge to hole wall >= hole clearance
                     for i in range(nl):
-                        _stamp(blk[i], cx_, cy_, (hr + hclr + w / 2 + slack) / pitch)
+                        _stamp(blk[i], cx_, cy_, (hr + hcl + w / 2 + slack) / pitch)
                     # a new via's drill wall to the other net's copper is covered by via_d/2 + c below; its hole wall:
-                    _stamp(vblk, cx_, cy_, (hr + hclr + via_dr / 2 + slack) / pitch)
+                    _stamp(vblk, cx_, cy_, (hr + hcl + via_dr / 2 + slack) / pitch)
                 _stamp(vblk, cx_, cy_, (hr + h2h + via_dr / 2 + slack) / pitch)   # hole to hole, same net too
             for it in items.values():   # new via drill vs other-net copper: wall to copper >= hole clearance
                 if it.GetNetCode() == netcode:

@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E107 made every via a hard wall in a different search (the bundle mover) and blocked all paths; this blocks only the hole-clearance ring by the board's own rule in the last pass's grid, and measures it on the 19 paths the strict gate rejected. E170 found the export, not Freerouting, lost P8000's hole rule; here it is our grid search.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-28T04:34:10",
+   "cycle": "20261028-043014-c1",
+   "by": "builder",
+   "note": "grid search keeps hole clearance + thermal spokes; replay last pass on P8000/Aleste"
+  },
+  {
+   "when": "2026-10-28T04:45:26",
+   "cycle": "20261028-043014-c1",
+   "by": "builder",
+   "note": "NO-GO by pre-rule: P8000 pad-local-clearance fix keeps 5 (16->11 open, 0 new errors, 0 shorts) vs need 6; Aleste 0 of 6 (still blocked by clearance 4, solder_mask_bridge 3, starved_thermal 1; off arm identical). Cause on P8000: NPTH pad local clearance 4.25 mm ignored by grid. runs/builder/e193/rea…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
