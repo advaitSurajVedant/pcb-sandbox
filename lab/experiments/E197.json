@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "No past experiment laid escape stubs only: E074 laid whole planned wires before Freerouting (karabas 40 to 148 open), E091/E133 escaped pads for our own bus core on 120-channel, never for Freerouting on chip and connector rows.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-28T15:48:11",
+   "cycle": "20261028-154207-c1",
+   "by": "builder",
+   "note": "write stub maker, check on karabas-nano, launcher smoke"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
