@@ -25,11 +25,11 @@
    "note": "NO-GO: 0 of 27 wire-blocked opens closed. karabas 0/9 (all open_no_path after lifting 1 net; 6 blockers each), P8000 0/10 (8 rejected: hole_clearance +1..31, 3 re-lays failed, 2 no path), PSLab 0/8 (3 no path, 2 net in >8 pieces, 1 rejected, 2 no non-GND blocker). Shorts 0. Informational"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The one-net rip-up is the part that failed: lifting the top blocking net freed 0 of 27 wire-blocked opens (karabas-nano 0/9: each open has about 6 blocking nets, no path after one is lifted; P8000 0/10: 8 paths rejected for hole_clearance +1..+31 and starved thermals added by the grid search, 2 no path; PSLab 0/8: 3 no path, 2 blockers in 18 pieces, 2 only GND in the way). One net is not the only…",
  "created": "2026-10-28T01:33:07",
  "by": "lead",
  "cycle": "20261028-013117-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261028-013117-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-28T04:31:52",
+   "by": "lead",
+   "cycle": "20261028-043014-c1",
+   "what": "stopped: The one-net rip-up is the part that failed: lifting the top blocking net freed 0 of 27 wire-blocked opens (karabas-nano 0/9: each open has about 6 blocking nets, no path after one is lifted; P8000 0/10: 8 paths rejected for hole_clearance +1..+31 and starved thermals added by the grid sear…"
   }
- ]
+ ],
+ "ended": "2026-10-28T04:31:52"
 }

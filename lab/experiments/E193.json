@@ -1,0 +1,47 @@
+{
+ "id": "E193",
+ "title": "Grid search keeps the board's hole clearance and thermal spokes, so the last pass keeps paths it now rejects",
+ "directive": "D011",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The last pass finds paths but throws them away because the grid search lays copper too close to drilled holes and starves thermal spokes; if the grid blocks those cells by the board's own rules, most rejected paths become legal and are kept.",
+ "change": "In the grid search used by the last pass (router/fr_keepout/fallback.py, gridroute.py): mark cells within the board's hole_clearance (from its .kicad_pro / rules, not the 0.2 default) of every drilled hole as blocked for other nets, and keep thermal spoke cells of zone pads free. Nothing else changes.",
+ "check": "Step 1 (builder, foreground, informational): replay the last pass on the saved E190 work boards of P8000 and Aleste (runs/builder/e190/work) with and without the fix: GO if P8000 keeps at least 6 of its 13 rejected and Aleste at least 3 of its 6, with 0 shorts and 0 new DRC errors by score(), and no kept path on a clean board changes. Step 2: full routes under e14 of P8000, Aleste, ExG, 74Logic, wavegen as E190 did; GO if P8000 ends at most 10 open and Aleste at most 51, clean boards stay clean; register on top of E190's version for the Referee.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E107 made every via a hard wall in a different search (the bundle mover) and blocked all paths; this blocks only the hole-clearance ring by the board's own rule in the last pass's grid, and measures it on the 19 paths the strict gate rejected. E170 found the export, not Freerouting, lost P8000's hole rule; here it is our grid search.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-28T04:32:06",
+ "by": "lead",
+ "cycle": "20261028-043014-c1",
+ "similar": [
+  {
+   "id": "E107",
+   "score": 0.36
+  },
+  {
+   "id": "E109",
+   "score": 0.32
+  },
+  {
+   "id": "E190",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "free and wires on P8000_WDC_Emulator, Aleste: the last pass found paths but rejected them for new DRC errors (P8000 13 rejected, 0 kept; Aleste 6 rejected, 7 kept, E190 full run); without the strict gate P8000 went 15 to 5 open but errors 335 to 399 (hole_clearance, starved_thermal)",
+ "history": [
+  {
+   "when": "2026-10-28T04:32:06",
+   "by": "lead",
+   "cycle": "20261028-043014-c1",
+   "what": "created"
+  }
+ ]
+}
