@@ -1,0 +1,147 @@
+{
+ "summary": {
+  "n": [
+   56,
+   56
+  ],
+  "clean": [
+   46,
+   44
+  ],
+  "meanT2": [
+   0.993772,
+   0.977221
+  ],
+  "lost": [
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4",
+   "pcbench__kitspace_flypi"
+  ],
+  "gained": [],
+  "newT0T1": [
+   [
+    "pcbench__Aleste-520EX_aleste",
+    "T0"
+   ],
+   [
+    "pcbench__Aleste-520EX_aleste",
+    "T1"
+   ]
+  ],
+  "b_T0T1_fail": [
+   "pcbench__Aleste-520EX_aleste"
+  ],
+  "timeouts": [
+   "pcbench__Aleste-520EX_aleste"
+  ],
+  "pick": {
+   "v40": 46,
+   "null": 1,
+   "plan": 9
+  },
+  "notscored": 0
+ },
+ "diff": [
+  [
+   "_Aleste-520EX_aleste",
+   0.9648,
+   2,
+   0,
+   null,
+   null,
+   "timeout"
+  ],
+  [
+   "_Horticulture_Light_EQ",
+   1.0,
+   0,
+   0.9974,
+   0,
+   "plan",
+   "ok"
+  ],
+  [
+   "_OpenHardwareExG_Shiel",
+   0.966,
+   0,
+   0.9974,
+   0,
+   "v40",
+   "ok"
+  ],
+  [
+   "_P8000_WDC_Emulator_P8",
+   0.9584,
+   0,
+   0.9612,
+   0,
+   "v40",
+   "ok"
+  ],
+  [
+   "_kitspace_120-channel-",
+   0.8996,
+   0,
+   0.9157,
+   0,
+   "plan",
+   "ok"
+  ],
+  [
+   "_kitspace_BalthazarKey",
+   0.9843,
+   0,
+   0.9467,
+   1,
+   "plan",
+   "ok"
+  ],
+  [
+   "_kitspace_PSLab",
+   0.9381,
+   0,
+   0.9735,
+   0,
+   "plan",
+   "ok"
+  ],
+  [
+   "_kitspace_flypi",
+   1.0,
+   0,
+   0.9925,
+   1,
+   "plan",
+   "ok"
+  ]
+ ],
+ "screen_word": "NO GAIN (broken: Aleste wrote no board, T0/T1 fail)",
+ "bar": "fr-keepout@v40-e14-c1 (v40 e14 run 1; run 2 does not exist)",
+ "run": "fr-keepout@v54-e14-c1",
+ "suite": "dev-v2-rs2",
+ "evaluator": "e14",
+ "autopsy": {
+  "v40": {
+   "unclean": 10,
+   "opens": 175,
+   "free": 54,
+   "via": 62,
+   "wires": 44,
+   "walled": 15
+  },
+  "v54": {
+   "unclean": 11,
+   "opens": 90,
+   "free": 36,
+   "via": 13,
+   "wires": 35,
+   "walled": 6
+  }
+ },
+ "targets": {
+  "PSLab": "28 open (free7 via13 wires8) -> 10 (1/3/6)",
+  "120ch": "25 (6/16/3) -> 21 (21/0/0)",
+  "ExG": "18 (free8 walled10) -> 4 (free3 walled1)",
+  "P8000": "18 (free8 wires10) -> 17 (free3 wires14)",
+  "Aleste": "61 (22/28/11) -> no board"
+ }
+}

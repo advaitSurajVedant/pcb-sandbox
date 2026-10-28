@@ -7,7 +7,7 @@
  "hypothesis": "Running plain Router v40 and the via-free plan side by side, each with the board's full e14 time, and keeping the legal better-finished board cuts open connections on via-bound boards (PSLab, 120-channel) without losing a v40-clean board",
  "change": "Fix fr-keepout-v53's pick (router/fr_keepout/e182_both.py _start/key): find the board's designer list and rule files (input.designer.json, input.rules, required, layout.json) in the suite folder runs/suites/<suite>/<board>/ when the run folder lacks them; test on the Referee's saved v53 boards; re-register as a new version",
  "check": "Builder: on the Referee's saved v53 folders for 74Logic and 4_digit_hex_display (runs/wt/e14-v53-r1/...), the fixed key scores both routes (no 'not scored' in e182.json), and one e9-rule board routed in a folder laid out like the Referee's prints both keys. Referee: dev-v2 under e14 beside Router v40 run 2; early check on the first 5 boards that both routes scored; GO if clean boards >= v40's and PSLab and 120-channel end with fewer open connections than v40",
- "budget": 2,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E182's version was never scored: in the Referee's folder its pick could not read the board's rules and kept v40 on every board. Same idea; the change is only where the pick finds the rules, so the Referee's scoring measures the idea",
  "bugfix": "",
@@ -23,15 +23,21 @@
    "cycle": "20261027-233450-c1",
    "by": "builder",
    "note": "checked on saved boards, registered v54"
+  },
+  {
+   "when": "2026-10-28T11:23:29",
+   "cycle": "20261028-111848-c1",
+   "by": "builder",
+   "note": "fix run-both pick, v40 arm = plain, hard stop"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v54"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "broken",
+ "result": "v54 e14 run 1 vs v40 e14 run 1 (run 2 does not exist): clean 44 vs 46, mean T2 .977221 vs .993772. Lost Horticulture and flypi (pick kept plan, 1 open each), gained none. Aleste wrote no board (plan arm 1140 s past arm budget, timeout, T0/T1 fail). Opens 90 vs 175 (free 36 vs 54, via 13 vs 62, wires 35 vs 44, walled 6 vs 15), but Aleste's 61 not counted. PSLab 28->10, 120ch 25->21 (all free), ExG 18->4, P8000 18->17",
+ "lesson": "the pick/arm timing failed: Aleste plan arm overran, and pick kept worse route on Horticulture and flypi; targets improved (PSLab, ExG)",
  "created": "2026-10-27T23:36:45",
  "by": "lead",
  "cycle": "20261027-233450-c1",
@@ -87,6 +93,18 @@
    "by": "builder",
    "cycle": "20261027-233450-c1",
    "what": "version fr-keepout-v54 registered"
+  },
+  {
+   "when": "2026-10-28T11:20:17",
+   "by": "lead",
+   "cycle": "20261028-111848-c1",
+   "what": "budget +2: E195 named the three harness parts that lost v54's boards (pick on autopsy opens, v40 arm on other settings than plain v40, no hard stop per arm); same idea, and the v54 run left both routes' boards on 7 boards to test the fix on before the Referee scores it"
+  },
+  {
+   "when": "2026-10-28T12:15:43",
+   "by": "referee",
+   "cycle": "20261028-111848-c1",
+   "what": "verdict broken: v54 e14 run 1 vs v40 e14 run 1 (run 2 does not exist): clean 44 vs 46, mean T2 .977221 vs .993772. Lost Horticulture and flypi (pick kept plan, 1 open each), gained none. Aleste wrote no board (plan arm 1140 s past arm budget, timeout, T0/T1 fail). Opens 90 vs 175 (free 36 vs 54, vi…"
   }
  ],
  "directives": [
@@ -94,5 +112,110 @@
   "D003",
   "D005",
   "D012"
- ]
+ ],
+ "ended": "2026-10-28T12:15:43",
+ "diagnosis": {
+  "run": "fr-keepout@v54-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 36,
+   "via": 13,
+   "wires": 35,
+   "walled": 6
+  },
+  "opens": 90,
+  "unclean": 11,
+  "boards": {
+   "pcbench__Horticulture_Light_EQ_3-Band_3_channel_led_driver_rev0.4": {
+    "opens": 2,
+    "classes": {
+     "free": 1,
+     "via": 1,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 4,
+    "classes": {
+     "free": 3,
+     "via": 0,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 17,
+    "classes": {
+     "free": 3,
+     "via": 0,
+     "wires": 14,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 10,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 9,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 21,
+    "classes": {
+     "free": 21,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 17,
+    "classes": {
+     "free": 6,
+     "via": 7,
+     "wires": 3,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 10,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 6,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 6,
+    "classes": {
+     "free": 1,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }
