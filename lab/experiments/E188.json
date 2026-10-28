@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T23:20:31",
+   "cycle": "20261027-231711-c1",
+   "by": "builder",
+   "note": "replay fallback on free opens, 3 boards"
+  },
+  {
+   "when": "2026-10-27T23:32:34",
+   "cycle": "20261027-231711-c1",
+   "by": "builder",
+   "note": "38 free opens: 18 found by fallback replay on final copper and kept alone by its gate, 8 found but no gain at gate, 4 blocked at netclass clearance 0.2 vs autopsy 0.15, 6 no path (ExG), 2 zero-length. No single part >=20; all ExG/P8000 opens and ~55 of 64 Aleste tries were tried in run (log), so 26…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
