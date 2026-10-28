@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E187 lifted the fallback's try cap: it tried more but batches of 8 were still rejected whole and later stages deleted what it laid. E188 measured that each connection alone on the final copper is keepable for 18 of 38. The change is the unit (one connection per gate) and the place (after everything that deletes copper), not the number of tries",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T23:47:37",
+   "cycle": "20261027-234347-c1",
+   "by": "builder",
+   "note": "Build last one-at-a-time pass and run on saved v40 boards"
+  },
+  {
+   "when": "2026-10-27T23:57:04",
+   "cycle": "20261027-234347-c1",
+   "by": "builder",
+   "note": "Step 1 result: last pass closes Aleste 8 (58->50 unconnected), P8000 10 (15->5), ExG 0; but DRC errors rise Aleste 22->26, P8000 335->399; Aleste hit 500s cap (30 no-path tries ~13s each). Informational NO-GO on 0-new-errors."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
