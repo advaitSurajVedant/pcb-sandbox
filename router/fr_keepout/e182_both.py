@@ -18,7 +18,7 @@ import signal
 
 ARMS = {"v40": {}, "plan": {"PCB_WITH_RULES": "1", "PCB_E181_PLAN_ONLY": "1"}}
 BAD = 10 ** 9
-RESERVE_FRAC, RESERVE_MAX = 0.03, 120.0
+RESERVE_FRAC, RESERVE_MAX = 0.03, 240.0
 
 
 RULE_FILES = ("designer.json", "rules.json", "required.json", "layout.json")

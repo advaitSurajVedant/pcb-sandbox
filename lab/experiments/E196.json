@@ -11,9 +11,18 @@
  "why_budget": "1 step registers v55 (code is built and replay-checked), 1 step reads the Referee's run and fixes one named loss",
  "why_new": "Same idea as E182/E189; new is only the three fixes E189's verdict and E195's diagnosis named (pick by the Referee's tiers not our own count, v40 arm without the rules switch, hard stop per arm). E189 ended on its verdict with the fixed code built but not registered.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
- "versions": [],
+ "steps": [
+  {
+   "when": "2026-10-28T12:25:15",
+   "cycle": "20261028-122005-c1",
+   "by": "builder",
+   "note": "registered v55; replay done"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v55"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -66,6 +75,12 @@
    "by": "lead",
    "cycle": "20261028-122005-c1",
    "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-28T12:25:12",
+   "by": "builder",
+   "cycle": "20261028-122005-c1",
+   "what": "version fr-keepout-v55 registered"
   }
  ],
  "directives": [
