@@ -11,9 +11,24 @@
  "why_budget": "",
  "why_new": "E182's version was never scored: in the Referee's folder its pick could not read the board's rules and kept v40 on every board. Same idea; the change is only where the pick finds the rules, so the Referee's scoring measures the idea",
  "bugfix": "",
- "steps": [],
- "status": "planned",
- "versions": [],
+ "steps": [
+  {
+   "when": "2026-10-27T23:39:48",
+   "cycle": "20261027-233450-c1",
+   "by": "builder",
+   "note": "fix e182_both rule-file lookup via suite folder"
+  },
+  {
+   "when": "2026-10-27T23:41:46",
+   "cycle": "20261027-233450-c1",
+   "by": "builder",
+   "note": "checked on saved boards, registered v54"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v54"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -66,6 +81,12 @@
    "by": "lead",
    "cycle": "20261027-233450-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-27T23:41:22",
+   "by": "builder",
+   "cycle": "20261027-233450-c1",
+   "what": "version fr-keepout-v54 registered"
   }
  ],
  "directives": [
