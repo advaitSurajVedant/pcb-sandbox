@@ -23,6 +23,12 @@
    "cycle": "20261027-225419-c1",
    "by": "builder",
    "note": "Replay past the old cap (informational, start = e14 post-fallback boards, 8-try seed batch then progress loop, time = e14 time left): 120-channel 25->20 open (25 of 25 tries connect, cleanup removed 225 own items, 0 shorts, 0 errors, 240 s of 329); PSLab 21->21 (8 tried, 0 connect, 32 fails in 202…"
+  },
+  {
+   "when": "2026-10-27T23:07:35",
+   "cycle": "20261027-230436-c1",
+   "by": "builder",
+   "note": "Aleste replay past fallback cap, 540 s"
   }
  ],
  "status": "running",
