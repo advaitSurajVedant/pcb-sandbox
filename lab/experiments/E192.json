@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E115, E132 and E139 failed on the re-lay engine (default 0.2 mm clearance, 0.08 mm cells; Freerouting windows). E190 built a gated one-connection search at the board's own clearance that closed 18 free-path opens with 0 new errors; this reuses that engine for the lift-and-relay, one net per gate",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-28T01:48:50",
+   "cycle": "20261028-014534-c1",
+   "by": "builder",
+   "note": "build lift-and-relay pass script"
+  },
+  {
+   "when": "2026-10-28T01:57:58",
+   "cycle": "20261028-014534-c1",
+   "by": "builder",
+   "note": "NO-GO: 0 of 27 wire-blocked opens closed. karabas 0/9 (all open_no_path after lifting 1 net; 6 blockers each), P8000 0/10 (8 rejected: hole_clearance +1..31, 3 re-lays failed, 2 no path), PSLab 0/8 (3 no path, 2 net in >8 pieces, 1 rejected, 2 no non-GND blocker). Shorts 0. Informational"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
