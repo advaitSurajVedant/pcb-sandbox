@@ -16,6 +16,26 @@ COSTS = ["default", "25", "12", "100"]
 FEATS = ["connections", "crossings_per_conn", "layers", "density", "plane_layers", "min_pad_pitch"]
 
 
+def tf(name, v):
+    """Feature transform: connections enter as log(connections), so a board 4x larger than any training board is
+    a step of 1.4 in log, not a 4x extrapolation."""
+    return float(np.log(max(float(v), 1.0))) if name == "connections" else float(v)
+
+
+def out_of_range(feats, train, targets, names=FEATS):
+    """For each target board: the features (transformed) that lie outside the training boards' min..max."""
+    res = {}
+    for t in targets:
+        bad = {}
+        for f in names:
+            vals = [tf(f, feats[b][f]) for b in train if feats.get(b, {}).get(f) is not None]
+            v = feats.get(t, {}).get(f)
+            if vals and v is not None and not (min(vals) <= tf(f, v) <= max(vals)):
+                bad[f] = [round(tf(f, v), 3), [round(min(vals), 3), round(max(vals), 3)]]
+        res[t] = bad
+    return res
+
+
 def table(rows, feats):
     """rows: list of dicts -> (boards, X, opens[board][cost], score[board][cost], conns)."""
     by = {}
@@ -25,7 +45,7 @@ def table(rows, feats):
         by.setdefault(r["board"], {})[r["cost"]] = r
     boards = sorted(b for b, d in by.items() if all(c in d for c in COSTS))
     names = [f for f in FEATS if boards and all(f in feats.get(b, {}) for b in boards)]
-    X = np.array([[float(feats[b][f]) for f in names] for b in boards]) if names else np.zeros((len(boards), 0))
+    X = np.array([[tf(f, feats[b][f]) for f in names] for b in boards]) if names else np.zeros((len(boards), 0))
     opens = {b: {c: by[b][c]["opens"] for c in COSTS} for b in boards}
     score = {b: {c: (by[b][c].get("partial") or {}).get("score") or 0.0 for c in COSTS} for b in boards}
     conns = {b: by[b]["default"].get("connections") or 1 for b in boards}
@@ -78,5 +98,9 @@ if __name__ == "__main__":
     for r in rows:
         feats.setdefault(r["board"], {}).setdefault("connections", r.get("connections"))
     res = evaluate(rows, feats)
+    targets = [b for b in feats if b not in {r["board"] for r in rows} and "error" not in feats[b]]
+    train = sorted({r["board"] for r in rows})
+    res["out_of_range"] = out_of_range(feats, train, targets)
+    print("out of training range:", json.dumps(res["out_of_range"]))
     (root / "train.json").write_text(json.dumps(res, indent=1))
     print(json.dumps({k: v for k, v in res.items() if k != "picks"}))

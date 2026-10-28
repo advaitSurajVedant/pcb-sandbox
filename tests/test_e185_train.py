@@ -33,3 +33,9 @@ def test_incomplete_boards_dropped():
     rows, feats = fake()
     rows = [r for r in rows if not (r["board"] == "b0" and r["cost"] == "25")]
     assert m.evaluate(rows, feats)["boards"] == 11
+
+
+def test_out_of_range_flags_big_board():
+    feats = {"a": {"connections": 100}, "b": {"connections": 400}, "big": {"connections": 1600}, "mid": {"connections": 200}}
+    r = m.out_of_range(feats, ["a", "b"], ["big", "mid"])
+    assert "connections" in r["big"] and r["mid"] == {}

@@ -29,6 +29,12 @@
    "cycle": "20261027-213931-c1",
    "by": "builder",
    "note": "launch 4-via-cost data job, then write trainer"
+  },
+  {
+   "when": "2026-10-27T21:52:04",
+   "cycle": "20261027-214854-c1",
+   "by": "builder",
+   "note": "board features for via-cost trainer"
   }
  ],
  "status": "running",
