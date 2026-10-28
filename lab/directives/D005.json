@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Progress has stalled on repeats of the same idea; change something major and follow the owner's advice more closely.",
- "plan": "Your bus advice now shows a real gain under the boards' own rules (PSLab 25 to 8 open connections, 120-channel 25 to 22), and the forced-via use of the predictor is dropped after two losses. Next: both routes on each board at once, each with the whole board time, keep the legal and better one; first step this cycle.",
+ "plan": "Your bus advice (PSLab 8 open connections instead of 25 in the builder's test) goes to the Referee as E189 once its rules lookup is fixed this cycle; your time advice now targets the measured loss (E190: free-path connections found then thrown away).",
  "question": "",
  "experiments": [
   "E060",
@@ -41,7 +41,8 @@
   "E175",
   "E176",
   "E181",
-  "E182"
+  "E182",
+  "E189"
  ],
  "result": "",
  "owner_note": "pcb 8.0 is the first answer: program.md's Direction and How we work (8.0), docs/PCB_V8.md.",
@@ -273,6 +274,12 @@
    "by": "lead",
    "cycle": "20261027-142907-c1",
    "what": "read: Your bus advice now shows a real gain under the boards' own rules (PSLab 25 to 8 open connections, 120-channel 25 to 22), and the forced-via use of the predictor is dropped after two losses. Next: both routes on each board at once, each with the whole board time, keep the legal and better one…"
+  },
+  {
+   "when": "2026-10-27T23:37:24",
+   "by": "lead",
+   "cycle": "20261027-233450-c1",
+   "what": "read: Your bus advice (PSLab 8 open connections instead of 25 in the builder's test) goes to the Referee as E189 once its rules lookup is fixed this cycle; your time advice now targets the measured loss (E190: free-path connections found then thrown away)."
   }
  ]
 }

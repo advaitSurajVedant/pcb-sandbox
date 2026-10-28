@@ -43,13 +43,13 @@
    "note": "registered fr-keepout-v53 (router.fr_keepout.e182_both; smoke: wavegen v40 key 0/10/0 matches read; plan arm needs a real budget)"
   }
  ],
- "status": "scoring",
+ "status": "stopped",
  "versions": [
   "fr-keepout-v53"
  ],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The run-both harness's pick is the part that failed, in scoring only: in the Referee's run folder (only input.kicad_pcb, .kicad_dru, .kicad_pro) its key could not read the board's rules (no designer list, input.designer.json), so both routes were unscored on every board and each board fell back to v40; the Referee caught it at its early check (4_digit_hex_display, 74Logic) and stopped the job. Th…",
  "created": "2026-10-27T14:34:38",
  "by": "lead",
  "cycle": "20261027-142907-c1",
@@ -111,6 +111,12 @@
    "by": "builder",
    "cycle": "20261027-154519-c1",
    "what": "version fr-keepout-v53 registered"
+  },
+  {
+   "when": "2026-10-27T23:36:45",
+   "by": "lead",
+   "cycle": "20261027-233450-c1",
+   "what": "stopped: The run-both harness's pick is the part that failed, in scoring only: in the Referee's run folder (only input.kicad_pcb, .kicad_dru, .kicad_pro) its key could not read the board's rules (no designer list, input.designer.json), so both routes were unscored on every board and each board fell…"
   }
  ],
  "directives": [
@@ -118,5 +124,6 @@
   "D003",
   "D005",
   "D012"
- ]
+ ],
+ "ended": "2026-10-27T23:36:45"
 }

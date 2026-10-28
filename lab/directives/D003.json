@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "When existing routes are moved to make room for a new one, move whole bundles together where possible.",
- "plan": "The bus plan lays bundles first; with the boards' own rules it cut PSLab from 25 to 8 open connections but broke 2 clean boards. Next: run it beside the plain router on each board and keep the legal, better board (first step this cycle); moving whole bundles during repair comes after that keeps its gain on all 56 boards.",
+ "plan": "The bus plan, which lays bundles first, runs side by side with the plain router; its scoring failed on a missing rules file and E189 fixes that; builder now, then the Referee (about 8 hours). Moving whole bundles during repair waits on that verdict.",
  "question": "",
  "experiments": [
   "E059",
@@ -60,7 +60,8 @@
   "E175",
   "E176",
   "E181",
-  "E182"
+  "E182",
+  "E189"
  ],
  "result": "",
  "owner_note": "",
@@ -520,6 +521,12 @@
    "by": "lead",
    "cycle": "20261027-142907-c1",
    "what": "read: The bus plan lays bundles first; with the boards' own rules it cut PSLab from 25 to 8 open connections but broke 2 clean boards. Next: run it beside the plain router on each board and keep the legal, better board (first step this cycle); moving whole bundles during repair comes after that kee…"
+  },
+  {
+   "when": "2026-10-27T23:37:24",
+   "by": "lead",
+   "cycle": "20261027-233450-c1",
+   "what": "read: The bus plan, which lays bundles first, runs side by side with the plain router; its scoring failed on a missing rules file and E189 fixes that; builder now, then the Referee (about 8 hours). Moving whole bundles during repair waits on that verdict."
   }
  ]
 }

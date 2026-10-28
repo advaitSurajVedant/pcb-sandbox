@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route like humans do: lay signals as parallel buses with few small gaps between wires, so repairs cost less and sections move as a whole.",
- "plan": "The bus plan, now with the boards' own rules and the longer time, cut PSLab from 25 to 8 open connections but broke 2 boards the plain router routes clean. Next: run both routes on each board at once, each with the whole board time, keep the legal and better board; first step this cycle on 4 boards.",
+ "plan": "The bus plan run side by side with the plain router (keep the better legal board) could not be scored: in the Referee's run it could not find the board's rules and kept the plain route everywhere. E189 fixes that; builder now, then the Referee scores it (about 8 hours).",
  "question": "",
  "experiments": [
   "E059",
@@ -64,7 +64,8 @@
   "E175",
   "E176",
   "E181",
-  "E182"
+  "E182",
+  "E189"
  ],
  "result": "",
  "owner_note": "",
@@ -608,6 +609,12 @@
    "by": "lead",
    "cycle": "20261027-142907-c1",
    "what": "read: The bus plan, now with the boards' own rules and the longer time, cut PSLab from 25 to 8 open connections but broke 2 boards the plain router routes clean. Next: run both routes on each board at once, each with the whole board time, keep the legal and better board; first step this cycle on 4…"
+  },
+  {
+   "when": "2026-10-27T23:37:24",
+   "by": "lead",
+   "cycle": "20261027-233450-c1",
+   "what": "read: The bus plan run side by side with the plain router (keep the better legal board) could not be scored: in the Referee's run it could not find the board's rules and kept the plain route everywhere. E189 fixes that; builder now, then the Referee scores it (about 8 hours)."
   }
  ]
 }
