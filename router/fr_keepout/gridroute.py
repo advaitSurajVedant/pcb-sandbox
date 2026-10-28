@@ -154,7 +154,7 @@ def main():
     if netcode is None:
         print(json.dumps({"ok": False, "error": "net not found"}))
         return
-    slack = 0.35 * pitch
+    slack = (0.75 if "grid-slack" in sys.argv[10:] else 0.35) * pitch   # E193: a diagonal can cut a corner by up to 0.71 pitch
     blk = [np.zeros((H, W), bool) for _ in layers]       # track centre not allowed
     vblk = np.zeros((H, W), bool)                       # via centre not allowed (any layer)
     goal = [np.zeros((H, W), bool) for _ in layers]
@@ -357,6 +357,11 @@ def main():
                         _stamp(target[i], *cell(it.GetPosition()), 0.6)
     paint(start, cb)
     paint(goal, ca)
+    if "grid-slack" in sys.argv[10:]:   # E193: a start/goal cell inside another net's clearance would end the path too close
+        g2 = [goal[i] & ~blk[i] for i in range(nl)]
+        s2 = [start[i] & ~blk[i] for i in range(nl)]
+        if any(g.any() for g in g2) and any(x.any() for x in s2):
+            goal, start = g2, s2
     for i in range(nl):  # a start/goal cell is always usable
         blk[i][start[i] | goal[i]] = False
     if not legal:  # v30: with grid-legal a via at a start cell still keeps the other nets' clearance

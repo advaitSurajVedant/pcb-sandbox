@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 WORK = ROOT / "runs/builder/e190/work"
 OUT = ROOT / "runs/builder/e193"
-LIM = float(os.environ.get("E193_S", "560"))
+LIM = float(os.environ.get("E193_S", "480"))
 BASE = ["grid-rules", "grid-net-width", "grid-legal"]
 
 
@@ -19,12 +19,12 @@ def go(job):
         if (WORK / short / f).exists():
             shutil.copyfile(WORK / short / f, d / f)
     info = last_pass.last_pass(d / "routed.kicad_pcb", d / "input.kicad_pcb", time.monotonic() + LIM,
-                               extra_args=BASE + (["grid-padclr"] if arm == "on" else []))
+                               extra_args=BASE + ["grid-padclr"] + (["grid-slack"] if arm == "on" else []))
     return "%s/%s" % (short, arm), info
 
 
 if __name__ == "__main__":
-    shorts = sys.argv[1:] or ["P8000", "Aleste"]
+    shorts = sys.argv[1:] or ["P8000", "Aleste", "ExG"]
     jobs = [(s, a) for s in shorts for a in ("off", "on")]
     with Pool(len(jobs)) as p:
         res = dict(p.map(go, jobs))
