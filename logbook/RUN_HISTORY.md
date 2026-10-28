@@ -598,3 +598,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | | logbook | | | | | | 69e9cd5d | run history and failures updated |
 
 job-wait e14-v40r2-v54r1-20261027-234309 15
+near-cap builder 60
