@@ -23,7 +23,8 @@
   "E170",
   "E171",
   "E172",
-  "E178"
+  "E178",
+  "E186"
  ],
  "result": "",
  "owner_note": "pcb 8.2's time plan (program.md, Goal contract and How we work (8.2); docs/PCB_TIME.md): each board gets 3 s per required connection, at least 10 minutes and at most 2 hours (Aleste about 83 minutes), in a new scoring release (e13); inside the router every time limit is a share of that budget and loops stop on no progress, not on the clock. In Router v40's runs 416 of 694 open connections still had a free path when the large boards hit the 600 s cap.",
@@ -189,6 +190,12 @@
    "by": "lead",
    "cycle": "20261027-091048-c1",
    "what": "read: The longer board time (6 s per connection, at most 4 h a board) is released in scorer e14 (cut 08:20 today). The Referee finishes Router v41's three scoring runs (the read-back fix, run 2 of 3 now, ends about noon), then runs Router v40 three times under the new time: that is the bar every ne…"
+  },
+  {
+   "when": "2026-10-27T22:48:05",
+   "by": "lead",
+   "cycle": "20261027-224607-c1",
+   "what": "experiment E186: Why Router v40 stops before its e14 board time with opens left (120-channel, ExG, karabas, PSLab)"
   }
  ]
 }
