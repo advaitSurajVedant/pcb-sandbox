@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: two_runs job ran 1 arm (aa_runs refused stale runs/wt/e14-v40-r2; out.log "problems"); runs/suites in Referee wt built at run start → not void](plan_two_runs_arm_refused_stale_worktree.md) — 10-28
 - [PLAN: run-both pick passed builder read, "not scored" in Referee s0 (no input.designer.json; E182 v53) → register test in Referee-like folder; over budget → new exp E189](plan_harness_tested_in_builder_folder_fails_in_referee_s0.md) — 10-28
 - [PLAN: cap lift gains 1 board only (E187 Aleste 0/8) but autopsy calls 22 free → diagnose autopsy test vs router search per open (E188)](plan_cap_lift_fails_free_class_diagnose_search_mismatch.md) — 10-28
 - [PLAN: cap hit 64/64 ≠ more reachable (E187 PSLab 0/8 past cap, 120ch 25→20) → pre-rule over all cap boards; last step = Aleste (most time left)](plan_cap_hit_all_success_not_more_reachable.md) — 10-28
