@@ -27,7 +27,8 @@
   "E186",
   "E187",
   "E188",
-  "E190"
+  "E190",
+  "E193"
  ],
  "result": "",
  "owner_note": "pcb 8.2's time plan (program.md, Goal contract and How we work (8.2); docs/PCB_TIME.md): each board gets 3 s per required connection, at least 10 minutes and at most 2 hours (Aleste about 83 minutes), in a new scoring release (e13); inside the router every time limit is a share of that budget and loops stop on no progress, not on the clock. In Router v40's runs 416 of 694 open connections still had a free path when the large boards hit the 600 s cap.",
@@ -235,6 +236,12 @@
    "by": "lead",
    "cycle": "20261027-233450-c1",
    "what": "read: The 60-try limit of the router's last stage was not what held the boards. Measured one connection at a time (E188): most connections with a free path were found and then thrown away (a batch of 8 rejected whole, or deleted by a later clean-up); laid alone on the finished board, 18 of 38 could…"
+  },
+  {
+   "when": "2026-10-28T04:32:06",
+   "by": "lead",
+   "cycle": "20261028-043014-c1",
+   "what": "experiment E193: Grid search keeps the board's hole clearance and thermal spokes, so the last pass keeps paths it now rejects"
   }
  ]
 }
