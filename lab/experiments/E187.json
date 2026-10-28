@@ -1,0 +1,47 @@
+{
+ "id": "E187",
+ "title": "Grid A* fallback keeps going while its batches gain: no 60-connection try cap",
+ "directive": "D011",
+ "line": "",
+ "lever": "time",
+ "hypothesis": "On boards where the fallback's batches still gain at the cap, letting it run on until a batch gains nothing or its time reserve is reached closes more of the opens it already reaches (every try at the cap worked), with no change on boards that never reach the cap.",
+ "change": "router/fr_keepout/fallback.py: MAX_TRIES no longer stops the batch loop; it stops when two batches in a row add nothing or the deadline minus the cleanup reserve is reached. Nothing else changes (Freerouting, reroute, retry, pour as v40).",
+ "check": "Informational builder replay of the stages after Freerouting on 120-channel and PSLab, then the Referee on dev-v2 under e14 against v40's bar runs. Pre-ruled GO to register: 120-channel and PSLab together lose at least 10 open connections with 0 new shorts and 0 new DRC errors, each within its e14 time. Pre-ruled STOP: past the old cap fewer than half the tries connect, or a cleanup DRC no longer fits the time. Verdict judged by how free and wires opens move on the 2 target boards, and no clean board turns unclean.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E099 gave every stage a share of the clock and its reroute loop starved the fallback; this keeps v40's stages and time split and only removes the fallback's own try cap, which E186 found stopped it on 2 boards while all 64 tries had worked and 329 and 388 s were left.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T22:56:17",
+ "by": "lead",
+ "cycle": "20261027-225419-c1",
+ "similar": [
+  {
+   "id": "E019",
+   "score": 0.32
+  },
+  {
+   "id": "E108",
+   "score": 0.31
+  },
+  {
+   "id": "E099",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "free, wires and via on kitspace_120-channel-test, kitspace_PSLab: under e14 run 1 Router v40 ends 25 and 28 open; its fallback hit the 60-try cap after 64 of 64 tries worked (82 to 25, 74 to 21 open) with 329 and 388 s of the board time left",
+ "history": [
+  {
+   "when": "2026-10-27T22:56:17",
+   "by": "lead",
+   "cycle": "20261027-225419-c1",
+   "what": "created"
+  }
+ ]
+}

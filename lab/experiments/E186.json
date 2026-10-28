@@ -25,11 +25,11 @@
    "note": "RULING time-lever fix. Last stage on all 4 = grid A* fallback, ended on own rule not clock. Left at end: 120ch 329s, ExG 749s, karabas 1517s, PSLab 388s. Opens by cause: 120ch via16 wires3 free6; ExG free8 walled10; karabas wires9 via1; PSLab free7 via13 wires8. free+wires: 9,8,9,15 (all >=5, all >…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The last stage, the grid A* fallback, is the part that ends early, on its own rule, not the clock. On 120-channel and PSLab it hit its 60-connection try cap after 64 of 64 tries had worked (82 to 25 and 74 to 21 open) with 329 and 388 s left; the full retry after it was then skipped for time (needs 1671 and 2393 s). On ExG and karabas the fallback fails most tries (39 and 34 failed, 8 and 3 added…",
  "created": "2026-10-27T22:48:05",
  "by": "lead",
  "cycle": "20261027-224607-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261027-224607-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-27T22:56:07",
+   "by": "lead",
+   "cycle": "20261027-225419-c1",
+   "what": "stopped: The last stage, the grid A* fallback, is the part that ends early, on its own rule, not the clock. On 120-channel and PSLab it hit its 60-connection try cap after 64 of 64 tries had worked (82 to 25 and 74 to 21 open) with 329 and 388 s left; the full retry after it was then skipped for ti…"
   }
- ]
+ ],
+ "ended": "2026-10-27T22:56:07"
 }
