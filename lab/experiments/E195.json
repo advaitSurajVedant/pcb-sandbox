@@ -1,0 +1,47 @@
+{
+ "id": "E195",
+ "title": "Why the run-both pick keeps the worse route: its counts against the Referee's score of each route's saved board",
+ "directive": "D008",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The pick's open/error count is not the Referee's count (it counts before pours or under other rules), so it prefers the plan where the v40 route would score clean; and on Aleste the two routes together overrun the board's time so neither board is written",
+ "change": "None (measure only). Score each route's saved board under e14 in the Referee-like folder of the v54 run on 6 boards (flypi, Horticulture, PSLab, 120-channel, ExG, P8000) and print per route: the pick's key, the Referee score (opens, shorts, errors), runtime; read Aleste's two route logs for where its time went",
+ "check": "Ruling, pre-set: (a) pick count differs from the Referee score on flypi or Horticulture and the v40 route scores clean there -> the fix is to pick on the Referee's score of both finished boards; (b) the v40 route really is worse there (scores unclean) -> running both slows the v40 route, fix is time or order; (c) Aleste: which route used the time and whether a board existed before the cut -> a write-best-so-far fix",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E182 found the pick failed for a missing designer file in the Referee folder; E176 for a pre-pour key. This is the first run where both routes ran with the board's rules in the Referee's folder and finished, so the saved boards of both routes exist to compare the pick with the score",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-28T10:57:08",
+ "by": "lead",
+ "cycle": "20261028-105501-c1",
+ "similar": [
+  {
+   "id": "E181",
+   "score": 0.46
+  },
+  {
+   "id": "E152",
+   "score": 0.27
+  },
+  {
+   "id": "E182",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "free and via on kitspace_flypi, Horticulture_Light_EQ, Aleste: in the v54 scoring run (informational, 54/56 boards) the pick kept the via-free plan on flypi (pick saw v40 8 open/1 error, plan 1/0) and Horticulture (both 207 open) where plain v40 is clean; both scored 1 open; Aleste gave no board (9912 of 9912 s). Target boards gained (PSLab 0.938->0.973 complete, 120ch 0.900->0.916, ExG 0.966->0.997)",
+ "history": [
+  {
+   "when": "2026-10-28T10:57:08",
+   "by": "lead",
+   "cycle": "20261028-105501-c1",
+   "what": "created"
+  }
+ ]
+}

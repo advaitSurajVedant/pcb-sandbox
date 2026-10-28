@@ -40,7 +40,8 @@
   "E176",
   "E181",
   "E182",
-  "E189"
+  "E189",
+  "E195"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -374,6 +375,12 @@
    "by": "lead",
    "cycle": "20261027-233450-c1",
    "what": "read: The router that runs plain Router v40 and the via-free plan side by side and keeps the better legal board (builder's own test: PSLab 8 open connections instead of 25, 120-channel 21 instead of 37, clean boards kept) could not be scored: in the Referee's run it could not find the board's rules…"
+  },
+  {
+   "when": "2026-10-28T10:57:08",
+   "by": "lead",
+   "cycle": "20261028-105501-c1",
+   "what": "experiment E195: Why the run-both pick keeps the worse route: its counts against the Referee's score of each route's saved board"
   }
  ]
 }
