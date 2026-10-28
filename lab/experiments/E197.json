@@ -1,0 +1,47 @@
+{
+ "id": "E197",
+ "title": "Escape stubs first on karabas-nano: do straight stubs out of long pin rows fit, and do they free the wire-blocked opens? (pilot, no version)",
+ "directive": "D013",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "karabas-nano's opens are mostly blocked by bus wires (/D6, /A12, /D2...) that leave long pin rows in every direction with vias beside the pins; laying a straight 1-3 mm stub out of every pin of each row of 8+ pins first (perpendicular, pad layer, at pin pitch, via spots staggered behind) leaves the router room, so wire-blocked opens fall.",
+ "change": "New stub maker (new file under router/): finds rows of 8+ pins (QFP/QFN edges, connectors, headers) on the starter board, lays one perpendicular stub per pin on the pad's layer, 1-3 mm (as long as fits legally under the board's own rules), via spots staggered behind the stubs; the stubs go into the board as fixed copper before Router v40's Freerouting step. Nothing else changes.",
+ "check": "Step 1 (foreground, no router): rows found, pins with a legal stub, via spots that fit; how ours (v40 e14 r1 saved board) and the designer's wires leave those rows (share leaving within 20 degrees of perpendicular, vias within 1 mm of a pin); how many of karabas's wire-blocked opens have a blocker that leaves a long row. Step 2 (gpu-run): karabas-nano 3 runs with stubs vs 3 plain v40 runs in the same job at the e14 time: works if mean wire-blocked opens fall by at least 5 and by more than the plain runs' spread, DRC errors and shorts do not rise, and the stubbed nets grow at most 15% in length (the owner's limit).",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "No past experiment laid escape stubs only: E074 laid whole planned wires before Freerouting (karabas 40 to 148 open), E091/E133 escaped pads for our own bus core on 120-channel, never for Freerouting on chip and connector rows.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-28T15:45:26",
+ "by": "lead",
+ "cycle": "20261028-154207-c1",
+ "similar": [
+  {
+   "id": "E133",
+   "score": 0.33
+  },
+  {
+   "id": "E104",
+   "score": 0.3
+  },
+  {
+   "id": "E083",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: 9 of 10 opens blocked by other nets' wires (v40 e14 r1; 13-21 of 19-26 in the three e13 runs), blockers are bus nets /D6 /A12 /D2 /A11 /D1; vias 426 vs designer 555",
+ "history": [
+  {
+   "when": "2026-10-28T15:45:26",
+   "by": "lead",
+   "cycle": "20261028-154207-c1",
+   "what": "created"
+  }
+ ]
+}

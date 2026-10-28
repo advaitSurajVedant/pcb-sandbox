@@ -3,11 +3,13 @@
  "text": "Look at karabas-nano around the chips on the left of the board. On the designer's board, wires leave each long pin row (the chip edges and the connectors) straight out, side by side at the pin pitch. They turn together at 45° and stay parallel for several millimetres before they split off. Ours leave the same pins in every direction, with vias right next to the pins, because each wire takes its own shortest path. That mess also blocks later wires: in Router v40's runs, 20 to 30 of karabas's open connections are blocked by other nets' wires. I'll accept a bit more wire length (up to about 15% on these nets) to get parallel, bundled routes. Ideas to try, in this order: 1. Escape first. Before any other routing, give every pin of a part with a long pin row (QFP/QFN edges, connectors, headers: 8 or more pins in a row) a short straight stub out of the row. The stub runs perpendicular to the row, on the pad's layer, at the pin pitch, for 1 to 3 mm. Any via a pin needs goes behind the stubs in a staggered row, never between the pins. 2. Route bundles as ribbons. Use the order test (8.4) to find the wires that leave one part in the same order they reach another. Find one path for the whole group (a corridor as wide as the group), then lay each wire beside its neighbour at the minimum spacing, all bending at the same place. Our bus router already does this for the 120-channel buses; use it for every chip and connector bundle. 3. Reserve the corridor. Once a bundle's corridor is chosen, keep it out of bounds for other nets until the bundle is laid, so wires routed by shortest length don't cut through it. 4. Direction rules near the part. Within a few millimetres of a dense pin row, allow only the stub direction and 45° turns, give each layer its own main direction, and add a cost for every bend, every via and every step away from the bundle neighbour. 5. Score the trade-off, not just length: length plus bends plus vias plus distance from the bundle neighbour, so a sligh",
  "when": "2026-10-28T13:00:22",
  "source": "dashboard",
- "status": "new",
- "reading": "",
- "plan": "",
+ "status": "planned",
+ "reading": "On karabas-nano the designer's wires leave each long pin row (chip edges, connectors) straight out, side by side at the pin spacing, turn together and stay parallel before splitting; ours leave the same pins in every direction with vias right beside the pins, and that tangle blocks later wires (in the plain router's runs, 9 to 21 of karabas's 10 to 44 open connections are blocked by other nets' wires, mostly the data and address bus). You accept up to about 15% more wire on those nets for bundled routes, and ask us to try five ideas in order: straight escape stubs out of every row of 8+ pins with vias staggered behind them; ribbons for wires that keep their order between two parts; a reserved corridor for each ribbon until it is laid; direction rules and bend/via costs near dense rows; and a score that weighs bends, vias and distance from the neighbour, not only length.",
+ "plan": "Experiment E197 tries idea 1 first, on karabas-nano. This cycle the builder writes the stub maker (one straight 1-3 mm stub per pin out of every row of 8+ pins, on the pad's layer, via spots staggered behind) and measures how many pins get a legal stub and how our and the designer's wires leave those rows today. Next step, from about 01:00 UTC when the builder's machine slot frees: the plain router routes karabas-nano 3 times with the stubs laid first and 3 times without, at the same time; it works if the wire-blocked opens fall, errors don't rise and those nets grow at most 15%. Ideas 2 to 5 follow in your order on top of what works. A warning from history: laying whole wires before the router once made karabas much worse (40 to 148 open); stubs are short, so they may not.",
  "question": "",
- "experiments": [],
+ "experiments": [
+  "E197"
+ ],
  "result": "",
  "owner_note": "",
  "history": [
@@ -16,6 +18,18 @@
    "by": "owner",
    "cycle": "",
    "what": "from the owner (dashboard)"
+  },
+  {
+   "when": "2026-10-28T15:45:26",
+   "by": "lead",
+   "cycle": "20261028-154207-c1",
+   "what": "experiment E197: Escape stubs first on karabas-nano: do straight stubs out of long pin rows fit, and do they free the wire-blocked opens? (pilot, no version)"
+  },
+  {
+   "when": "2026-10-28T15:45:36",
+   "by": "lead",
+   "cycle": "20261028-154207-c1",
+   "what": "read: Experiment E197 tries idea 1 first, on karabas-nano. This cycle the builder writes the stub maker (one straight 1-3 mm stub per pin out of every row of 8+ pins, on the pad's layer, via spots staggered behind) and measures how many pins get a legal stub and how our and the designer's wires lea…"
   }
  ]
 }

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: bd --defer +135m = 135 MONTHS (2038), ISO w/ time refused → --defer +Nh, read defer_until back (E197 pcb-xmz1)](plan_bd_defer_minutes_parsed_as_months.md) — 10-28
 - [PLAN: planned 2nd Referee job "after 01:00Z" while its 11 h job ran; gpu-run = 1 job/role → own task deferred to job end, or 3rd plan in same job](plan_second_referee_job_one_per_role.md) — 10-28
 - [PLAN: relaunch died 1 s (quarantine w/o worktree prune; no v55 plan) + load 17-19 from E194 → pair now, 3rd plan after data job; prune in spec](plan_relaunch_died_stale_worktree_load_split.md) — 10-28
 - [PLAN: verdict closed E189 w/ fix built unregistered + builder sandbox check void under E194 load (plain v40 flypi unclean) → new exp budget 2, v55 as 3rd plan in Referee job](plan_verdict_ends_exp_fixed_code_unregistered.md) — 10-28
