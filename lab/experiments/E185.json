@@ -1,0 +1,56 @@
+{
+ "id": "E185",
+ "title": "Learned via cost per board: measure how much each board's best Freerouting via cost differs, then learn it from the board",
+ "directive": "D009",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The plain router's one global via cost is wrong in opposite ways on different boards (too dear where we use 7x fewer vias than the designer, e.g. PSLab); a small model can tell from a board's features which via cost leaves the fewest open connections, giving the via-heavy boards more layer changes without hurting the clean ones, and without running two routes per board.",
+ "change": "Step 1 (data): Router v40 on 20-24 training boards (150-1500 connections, each board's own rules) at 4 via costs (default, 1/2, 1/4, 2x), side by side on the cores the Referee does not use; label each board with each cost's open count, partial score and DRC. Step 2: train a small model (board features: connections, crossings per connection, layers, density, plane layers, pad pitch) to pick the cost; leave-boards-out. Step 3: use it on the held-out targets.",
+ "check": "Pre-ruled. Spread gate (step 1 read): on at least 6 boards the best cost beats the default by 2+ open connections with 0 shorts and no new DRC errors, and no single cost is best on more than 75% of those boards; if one cost wins nearly everywhere, stop and say so (a global via-cost change is the next experiment); if spread is under 6 boards, stop (via cost is not a lever). Learn gate (step 3): on boards it did not train on, the model's pick beats always-default and the best single global cost in total opens and in mean partial score (tools/autopsy.py partial), and on PSLab, 120-channel, Aleste it leaves fewer via-cause opens than v40 at equal e14 time.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "No past experiment tried a per-board via cost: E140/E148 chose per board between v40 and the via-free plan (two routes), E143 kept signals off plane layers, E145-E184 ranked connections (use failed or Aleste ranking failed). Labels here are per board (dense on large boards too, the gap E184 named), from the partial score and opens, not per-connection leftovers.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T21:33:34",
+ "by": "lead",
+ "cycle": "20261027-213026-c1",
+ "similar": [
+  {
+   "id": "E162",
+   "score": 0.42
+  },
+  {
+   "id": "E063",
+   "score": 0.41
+  },
+  {
+   "id": "E062",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "via on pcbench__Aleste-520EX_aleste, kitspace_PSLab, kitspace_120-channel-test: 55, 57, 43 opens need a via (v40 e13 c3); we use 498, 24, 122 vias where the designers used 1041, 174, 285",
+ "history": [
+  {
+   "when": "2026-10-27T21:33:34",
+   "by": "lead",
+   "cycle": "20261027-213026-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T21:33:41",
+   "by": "lead",
+   "cycle": "20261027-213026-c1",
+   "what": "also carries out D006"
+  }
+ ],
+ "directives": [
+  "D006"
+ ]
+}
