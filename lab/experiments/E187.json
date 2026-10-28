@@ -31,11 +31,11 @@
    "note": "Aleste replay past fallback cap, 540 s"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The fallback grid A* stage's 60-try cap was not what held the opens. Lifted, it closed 5 on 120-channel (25 to 20, 25 of 25 extra tries worked), 0 on PSLab (0 of 8) and 0 on Aleste (0 of 8, 25 routing fails, 58 open stays 58, stopped on time at 470 of 540 s). Total -5 against the pre-ruled -10. Past the cap the fallback search cannot reach the remaining opens on the copper as laid, even where the…",
  "created": "2026-10-27T22:56:17",
  "by": "lead",
  "cycle": "20261027-225419-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261027-225419-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-27T23:17:54",
+   "by": "lead",
+   "cycle": "20261027-231711-c1",
+   "what": "stopped: The fallback grid A* stage's 60-try cap was not what held the opens. Lifted, it closed 5 on 120-channel (25 to 20, 25 of 25 extra tries worked), 0 on PSLab (0 of 8) and 0 on Aleste (0 of 8, 25 routing fails, 58 open stays 58, stopped on time at 470 of 540 s). Total -5 against the pre-ruled…"
   }
- ]
+ ],
+ "ended": "2026-10-27T23:17:54"
 }

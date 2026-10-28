@@ -1,0 +1,47 @@
+{
+ "id": "E188",
+ "title": "Why the router leaves free-path connections open: replay its fallback search on each one",
+ "directive": "D011",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "On the 38 opens the autopsy calls free on Aleste, ExG and P8000 (Router v40, e14 run 1), one difference between the autopsy's path test and the router's last stage (the grid A* fallback) explains most: it never tried them, its grid or clearance or width differs, it cannot leave or enter the pads, or a later clean-up deleted the path it found.",
+ "change": "No router change. One foreground script on the 3 saved run-1 boards: for each free open (1) did the fallback try it (router log), (2) run the fallback search alone on that one connection with the final copper and record found or why not, (3) rerun the autopsy's path test with the fallback's grid, clearance and width, one parameter at a time, and name the first one that flips it to blocked, (4) if the fallback found a path in the run, did a later step delete it.",
+ "check": "Pre-ruled: one part (never tried / a named parameter / pad exit / deleted later) accounts for at least 20 of the 38 opens: the next experiment fixes that part on these 3 boards. If no part reaches 20, the lesson lists the split and the next experiment goes after the wires cause instead.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T23:18:55",
+ "by": "lead",
+ "cycle": "20261027-231711-c1",
+ "similar": [
+  {
+   "id": "E146",
+   "score": 0.28
+  },
+  {
+   "id": "E186",
+   "score": 0.27
+  },
+  {
+   "id": "E044",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "free on Aleste, OpenHardwareExG_Shield, P8000_WDC_Emulator: 22, 8 and 8 opens had a free path under v40 e14 run 1 (short: median 6.4 and 2.5 mm on Aleste and ExG); E187 let the fallback run past its cap and it connected 0 of 8 tries on Aleste",
+ "history": [
+  {
+   "when": "2026-10-27T23:18:55",
+   "by": "lead",
+   "cycle": "20261027-231711-c1",
+   "what": "created"
+  }
+ ]
+}
