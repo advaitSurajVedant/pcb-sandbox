@@ -7,7 +7,7 @@
  "hypothesis": "Most free-path opens are found and then lost (batches rejected whole, legalize and clean-up deleting them); a final pass after all clean-up that lays each open connection alone with the grid search and keeps it only if the refill and DRC check pass closes most of the 18 that E188 found keepable (Aleste 13, P8000 5) with no new errors",
  "change": "Add a last stage to Router v40 (router/fr_keepout, after legalize, dangling clean-up and pours): for each open connection, gridroute's fallback search on the current copper with the board's netclass clearance, one connection per gate (refill + DRC score), keep on gain, stop when a full sweep adds none or the board's e14 time ends; nothing runs after it that deletes copper",
  "check": "Step 1 (builder, foreground, informational): the pass alone on the saved v40 e14 run-1 final boards of Aleste, P8000 and ExG (E188's): pre-ruled GO if it closes at least 12 of the 18 keepable in sequence with 0 shorts and 0 new DRC errors by score(), and its time fits each board's unused e14 time. Step 2: full routes under e14 of Aleste, P8000, ExG plus wavegen and 74Logic: GO if Aleste ends at most 53 open and P8000 at most 15, both clean boards stay clean, wall time within e14 budget + 10%; register. Then the Referee on dev-v2 against v40",
- "budget": 3,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E187 lifted the fallback's try cap: it tried more but batches of 8 were still rejected whole and later stages deleted what it laid. E188 measured that each connection alone on the final copper is keepable for 18 of 38. The change is the unit (one connection per gate) and the place (after everything that deletes copper), not the number of tries",
  "bugfix": "",
@@ -29,6 +29,12 @@
    "cycle": "20261028-010425-c1",
    "by": "builder",
    "note": "strict-gate last pass, rerun on 3 boards"
+  },
+  {
+   "when": "2026-10-28T01:25:27",
+   "cycle": "20261028-012019-c1",
+   "by": "builder",
+   "note": "own slice of time for last pass, launcher, read script"
   }
  ],
  "status": "running",
@@ -61,6 +67,12 @@
    "by": "lead",
    "cycle": "20261027-233450-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-28T01:22:56",
+   "by": "lead",
+   "cycle": "20261028-012019-c1",
+   "what": "budget +2: Step 3 passed its pre-ruled check (18 free-path opens closed on saved boards, 0 new errors). Step 4 gives the pass its own slice of board time (v40 used 9880 of Aleste's 9912 s, so the pass would get 30 s) and writes the full-route launcher; step 5 launches it and reads the full routes,…"
   }
  ]
 }

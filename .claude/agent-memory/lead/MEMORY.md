@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: last-pass replay GO on saved boards (E190 Aleste 58→41 in 487 s) but full route uses 9880/9912 s → read runtime vs budget, reserve time before full-route step](plan_stage_replay_go_check_full_route_time_left.md) — 10-28
 - [PLAN: per-board one-run labels passed spread gate but were noise (E185 draco 163→129 at every cost, model = fixed 100) → noise diagnose first (E191)](plan_per_board_run_label_noise_measure_first.md) — 10-28
 - [PLAN: any keep gate/pick key ranking opens before errors keeps illegal copper (E148 PSLab 475 errs, E190 last pass +64) → spec "errors/shorts may not rise AND opens fall"](plan_pick_key_ranks_opens_before_drc_illegal_win.md) — 10-28
 - [PLAN: two_runs job ran 1 arm (aa_runs refused stale runs/wt/e14-v40-r2; out.log "problems"); runs/suites in Referee wt built at run start → not void](plan_two_runs_arm_refused_stale_worktree.md) — 10-28
