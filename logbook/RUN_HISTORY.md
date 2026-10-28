@@ -600,3 +600,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 00:20 | referee | ok | 7 | 14/1.0k (192.8k) | 0 | 0 | 3ac47254 | v49 was stopped by the builder and its scoring task was closed as not needed, so nothing … |
 | | logbook | | | | | | d19a4be6 | run history and failures updated |
 
+job-wait e14-v40-r1-20261027-145518 155
