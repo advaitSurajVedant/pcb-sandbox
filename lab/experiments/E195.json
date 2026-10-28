@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E182 found the pick failed for a missing designer file in the Referee folder; E176 for a pre-pour key. This is the first run where both routes ran with the board's rules in the Referee's folder and finished, so the saved boards of both routes exist to compare the pick with the score",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-28T10:59:18",
+   "cycle": "20261028-105501-c1",
+   "by": "builder",
+   "note": "compare pick counts with Referee score of each route board"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
