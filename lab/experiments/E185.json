@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "No past experiment tried a per-board via cost: E140/E148 chose per board between v40 and the via-free plan (two routes), E143 kept signals off plane layers, E145-E184 ranked connections (use failed or Aleste ranking failed). Labels here are per board (dense on large boards too, the gap E184 named), from the partial score and opens, not per-connection leftovers.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T21:35:21",
+   "cycle": "20261027-213026-c1",
+   "by": "builder",
+   "note": "build via-cost data job + smoke"
+  },
+  {
+   "when": "2026-10-27T21:38:02",
+   "cycle": "20261027-213026-c1",
+   "by": "builder",
+   "note": "x"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
