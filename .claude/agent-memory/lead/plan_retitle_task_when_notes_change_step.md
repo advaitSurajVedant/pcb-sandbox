@@ -12,3 +12,5 @@ When a later PLAN changes what a builder task's next step is (E156 pcb-x9s0: "co
 **How to apply:** each PLAN, if a builder handoff says "X waits for the job slot" about a task you had re-specced as no-job work, retitle it (`bd update --title`) and set p0, with an append note naming the skip.
 
 Related, same PLAN (E164 → E165): a learn pilot whose pre-set gate fails because the label is sparse (blame read off leftover opens: 0 for 860 of 944 nets on small boards) is stopped as pre-set; the follow-up changes the label to one every item has (detour each planned net forces), not just a bigger pool — see [[plan-preset-unit-holds-side-finding-names-next-label]].
+
+Repeat 2026-10-28 (E190 pcb-ax1y): a p0 "launch, then read and register on GO" task got a lead GO only in notes; the builder took the newly created p1 E193 task instead and left the register undone one step. Fix used: retitle to "FIRST: register ... (lead GO in notes)" in the same PLAN that writes the GO, not one PLAN later.
