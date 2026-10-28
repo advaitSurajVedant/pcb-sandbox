@@ -32,3 +32,16 @@ def test_switch_on_runs_last_stage(monkeypatch, tmp_path):
     monkeypatch.setenv("PCB_E190", "1")
     monkeypatch.setattr(last_pass, "last_pass", lambda o, i, d, extra_args=None: dict(kept=2))
     assert m.route(tmp_path / "i.kicad_pcb", out, 100.0)["e190"] == dict(kept=2)
+
+
+def test_reserve_cuts_pour_only_when_on(monkeypatch, tmp_path):
+    out = _stub(monkeypatch, tmp_path)
+    monkeypatch.setattr(last_pass, "last_pass", lambda o, i, d, extra_args=None: {})
+    monkeypatch.delenv("PCB_E190", raising=False)
+    m.route(tmp_path / "i.kicad_pcb", out, 1000.0)
+    assert m._E190_RESERVE_S == 0.0
+    monkeypatch.setenv("PCB_E190", "1")
+    m.route(tmp_path / "i.kicad_pcb", out, 1000.0)
+    assert m._E190_RESERVE_S == 60.0
+    m.route(tmp_path / "i.kicad_pcb", out, 20000.0)
+    assert m._E190_RESERVE_S == 600.0

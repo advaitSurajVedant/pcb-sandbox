@@ -55,11 +55,18 @@ PROGRESS_WINDOW = False  # E102 (v50): `--progress-window` (with --time-shares):
 TIME_SHARES = False  # E099 (v49): `--time-shares` makes the fixed limits shares of the budget (shares.py)
 
 
+_E190_RESERVE_S = 0.0
+
+
 def route(inp, out, budget_s: float, seed: int = 0) -> dict:
     """v40's route; with --bundle-finish (E066) the bundle finisher acts last on a board that still has opens."""
     if TIME_SHARES:
         print('time shares: %s' % (shares.apply_window(budget_s) if PROGRESS_WINDOW else shares.apply(budget_s)), file=sys.stderr, flush=True)
     t0 = time.monotonic()
+    global _E190_RESERVE_S
+    _E190_RESERVE_S = min(600.0, 0.06 * budget_s) if os.environ.get("PCB_E190") == "1" else 0.0   # E190: the power pour (the stage that runs to the deadline) ends this much early; the last pass gets it
+    if _E190_RESERVE_S:
+        print("e190: pour ends %.0f s before the budget, for the last pass" % _E190_RESERVE_S, file=sys.stderr, flush=True)
     if os.environ.get("PCB_E161") == "1" or os.environ.get("PCB_WITH_RULES") == "1":   # E180: PCB_WITH_RULES only copies the rules (no plan path). E176: a board with no project file beside it gets the Referee's rules for both routes
         from . import e161
         inp = e161.with_rules(inp, out)
@@ -436,7 +443,7 @@ def _pour(info: dict, inp, out, t0: float, budget_s: float) -> dict:
     if Path(out).exists():
         try:
             rules = Path(out).resolve().parent / "fr-work" / "input.kicad_pcb"
-            info["pour"] = pour.power_pour(out, rules if rules.exists() else inp, t0 + budget_s - 3.0)
+            info["pour"] = pour.power_pour(out, rules if rules.exists() else inp, t0 + budget_s - 3.0 - _E190_RESERVE_S)
             print("power-pour: %s" % json.dumps(info["pour"]), file=sys.stderr, flush=True)
         except Exception as e:  # optional pass: never lose the routed board to it
             info["pour"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
