@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 01:06 | referee | ok | 7 | 14/932 (193.4k) | 0 | 0 | de35dc03 | Nothing to score: v49 was stopped by the lead (task closed as not needed), and eval/VERSI… |
 | | logbook | | | | | | e5301059 | run history and failures updated |
 
+job-wait e14-v40-r1-20261027-145518 46
