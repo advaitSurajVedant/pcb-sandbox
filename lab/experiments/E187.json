@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E099 gave every stage a share of the clock and its reroute loop starved the fallback; this keeps v40's stages and time split and only removes the fallback's own try cap, which E186 found stopped it on 2 boards while all 64 tries had worked and 329 and 388 s were left.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T22:58:02",
+   "cycle": "20261027-225419-c1",
+   "by": "builder",
+   "note": "step1: add env switch, replay 120-channel+PSLab cap on/off"
+  },
+  {
+   "when": "2026-10-27T23:03:13",
+   "cycle": "20261027-225419-c1",
+   "by": "builder",
+   "note": "Replay past the old cap (informational, start = e14 post-fallback boards, 8-try seed batch then progress loop, time = e14 time left): 120-channel 25->20 open (25 of 25 tries connect, cleanup removed 225 own items, 0 shorts, 0 errors, 240 s of 329); PSLab 21->21 (8 tried, 0 connect, 32 fails in 202…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

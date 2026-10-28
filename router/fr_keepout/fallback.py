@@ -47,7 +47,7 @@ def _stalled(t_gain, clock=time.monotonic) -> bool:
 MIN_S = 8.0         # skip when less than this remains (a batch needs one A* ~3 s + refill/DRC ~5 s)
 PER_CONN_S = 40.0   # A* cap per connection
 MAX_TRIES = 60      # connections attempted per board (E099 --time-shares: past it, while the last 2 batches gained)
-PROGRESS_LOOP = False
+PROGRESS_LOOP = os.environ.get("FR_FALLBACK_NOCAP") == "1"  # E187: no MAX_TRIES stop; ends when 2 batches in a row add nothing, or at the reserve
 BATCH = 8           # connections per refill + DRC
 _BRACKET = re.compile(r"\[([^\]]*)\]")
 
