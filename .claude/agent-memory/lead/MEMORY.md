@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: any keep gate/pick key ranking opens before errors keeps illegal copper (E148 PSLab 475 errs, E190 last pass +64) → spec "errors/shorts may not rise AND opens fall"](plan_pick_key_ranks_opens_before_drc_illegal_win.md) — 10-28
 - [PLAN: two_runs job ran 1 arm (aa_runs refused stale runs/wt/e14-v40-r2; out.log "problems"); runs/suites in Referee wt built at run start → not void](plan_two_runs_arm_refused_stale_worktree.md) — 10-28
 - [PLAN: run-both pick passed builder read, "not scored" in Referee s0 (no input.designer.json; E182 v53) → register test in Referee-like folder; over budget → new exp E189](plan_harness_tested_in_builder_folder_fails_in_referee_s0.md) — 10-28
 - [PLAN: cap lift gains 1 board only (E187 Aleste 0/8) but autopsy calls 22 free → diagnose autopsy test vs router search per open (E188)](plan_cap_lift_fails_free_class_diagnose_search_mismatch.md) — 10-28
@@ -65,7 +66,6 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [PLAN: DRC-source diagnose rules (a) measuring error (E152: 0 under eval.drc vs 451 plain 0.2) → stop naming the wrong earlier lesson, append ruling to waiting tasks; dataset w/o .kicad_pro → count once under Referee rules dir](plan_diagnose_ruling_a_measuring_error_fold_into_tasks.md) — 10-26
 - [PLAN: builder DRC count legalize "didn't see" (E151 475 vs 8) → rg the DRC call: plain kicad-cli = default 0.2, not board rules; 1-step both-ways diagnose (E152)](plan_drc_count_check_rule_source_before_ruling.md) — 10-26
 - [PLAN: diagnose names a small fix in the main bet's part (E151 planner 5-43 um short) → stop, fold into main-bet task w/ margin + dry at same stage](plan_diagnose_names_small_fix_fold_into_main_bet_dry_at_stage.md) — 10-26
-- [PLAN: pick key ranked opens before DRC (E148 PSLab plan 23 open, 475 clearance) → legal-copper key + off-cap 1-step diagnose of illegal copper source (E151)](plan_pick_key_ranks_opens_before_drc_illegal_win.md) — 10-26
 - [PLAN: run-both pick right 6/6 but over time + arms slow each other (E148) → sequential, plan first ≤half; type winning arm's DRC (PSLab 521) first](plan_run_both_arms_over_time_go_sequential_check_drc.md) — 10-26
 - [PLAN: diagnose pre-rules a fix but cap full + builder waits on job (E150 → segment delete) → stop, queue fix for next slot; no 4th diagnose; FR THREADS=1](plan_cap_full_fix_ready_builder_idle_queue_not_diagnose.md) — 10-26
 - [PLAN: FR's own imported copper breaks its DSN rule (E147 32/42 track-track, 8 shorts, 0.119 of 0.2032) → off-cap width/import diagnose (E150) before the delete fix](plan_router_breaks_own_rule_check_width_import_first.md) — 10-26

@@ -35,6 +35,12 @@
    "cycle": "20261027-214854-c1",
    "by": "builder",
    "note": "board features for via-cost trainer"
+  },
+  {
+   "when": "2026-10-28T01:01:57",
+   "cycle": "20261028-005826-c1",
+   "by": "builder",
+   "note": "read via-cost data: spread gate"
   }
  ],
  "status": "running",
