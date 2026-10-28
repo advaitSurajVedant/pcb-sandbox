@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: planned 2nd Referee job "after 01:00Z" while its 11 h job ran; gpu-run = 1 job/role → own task deferred to job end, or 3rd plan in same job](plan_second_referee_job_one_per_role.md) — 10-28
 - [PLAN: relaunch died 1 s (quarantine w/o worktree prune; no v55 plan) + load 17-19 from E194 → pair now, 3rd plan after data job; prune in spec](plan_relaunch_died_stale_worktree_load_split.md) — 10-28
 - [PLAN: verdict closed E189 w/ fix built unregistered + builder sandbox check void under E194 load (plain v40 flypi unclean) → new exp budget 2, v55 as 3rd plan in Referee job](plan_verdict_ends_exp_fixed_code_unregistered.md) — 10-28
 - [PLAN: run-both v54 kept worse route (flypi v40 8/1 vs plan 1/0, Horticulture 207 both; plain v40 clean) + Aleste no board → read s0/e182.json vs results.jsonl; diagnose E195](plan_run_both_pick_keys_vs_score_check_e182_json.md) — 10-28

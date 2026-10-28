@@ -17,6 +17,12 @@
    "cycle": "20261028-074528-c1",
    "by": "builder",
    "note": "write and dry-run 3-repeat data job"
+  },
+  {
+   "when": "2026-10-28T15:38:17",
+   "cycle": "20261028-153340-c1",
+   "by": "builder",
+   "note": "write via-need model check script, dry-run on partial boards"
   }
  ],
  "status": "running",
