@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E060 and E167 learned from one run per board; E191 just showed one run's opens move by 1-49 between repeats at the same setting. This one averages 3 repeat runs per connection (labels = open fraction and majority cause), puts 8+ boards with 1000+ connections in training with size as per-board ranks (E183/E184 lesson: Aleste was out of range), and gives the model a use in the via-free plan, which E167 never had.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-28T07:51:00",
+   "cycle": "20261028-074528-c1",
+   "by": "builder",
+   "note": "write and dry-run 3-repeat data job"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
