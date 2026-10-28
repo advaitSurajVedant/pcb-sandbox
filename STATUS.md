@@ -1,11 +1,12 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your bus advice (route without vias first, change layers only for what is left; run both ways, keep the better legal board): the Referee's scoring run of the fixed version is under way beside a second run of the plain router (3 of 56 boards done in each after 3 hours; the big Aleste board is running in both). It ends about 06:40 UTC; the verdict follows. No answer needed.
-- Your question on board time (the router shouldn't quit early): the last pass that adds back connections with a free path waits a few hours more than I said: the machine runs one scoring job at a time per role, so it starts when the current one ends (about 06:40 UTC), not at 01:00. No answer needed.
-- Your training and partial-score advice: about 30 of the 40 training boards now have all 3 repeat runs. The builder writes the model check now and tries it on those 30 (light, it doesn't slow the scoring run), so the full check on all 40 runs minutes after the data ends at 01:00 UTC. No answer needed.
+- Your karabas-nano advice (wires should leave long pin rows straight out, side by side, and bundle): started now, idea 1 first. This step the builder writes the maker of straight 1-3 mm stubs out of every row of 8+ pins and checks they fit; from about 01:00 UTC the plain router routes karabas-nano 3 times with the stubs and 3 times without. Today 9 of its 10 open connections are blocked by other wires, mostly the data and address bus. Ideas 2-5 follow in your order. No answer needed.
+- Your bus advice (route without vias first, change layers only for what is left; run both ways, keep the better legal board): the Referee's scoring run is under way beside a second plain-router run; it ends about 06:40 UTC, the verdict follows. No answer needed.
+- Your question on board time: the last pass that adds back free-path connections is scored when that run ends (one scoring job at a time per role). No answer needed.
+- Your training and partial-score advice: the builder's first model check on 33 of the 40 boards (informational) is worse than the plain baseline (it ranks the connections that need a via at 0.63, where 1 is perfect and 0.5 is chance; the older one-run model 0.75); the builder suspects a weighting bug in training. The full check on all 40 runs after the data ends at 01:00 UTC; it is stopped if it still loses. No answer needed.
 - Two questions for you, in comms/rfc/ (the diagnosis tool): (1) may it read each board's own clearance from its project file? Today it overcounts "free path" connections on newer boards (P8000: 8 counted, 5 under the board's gap). (2) May its partial score count an open connection as half, not as finished? Today a board whose open connections could all still be routed scores 1.0, like a finished one, so it can't teach the training. If you don't answer, I correct (1) by hand in plans and the training uses open counts instead.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $24 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $26 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -35,9 +36,11 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261028-153340-c1, 22:35Z)
-- Job e14-v40r2x-v55r1-20261028-123247 running: v40 r2 and v55 r1 3/56 each, Aleste running in both (since 20:11Z/20:31Z). e194data: r1/r2/r3 31/33/30 of 40 boards.
-- E196 (main bet, D008 +D002/3/5/12, 1/2): Referee pcb-n65q (read v55) deferred 06:40Z; builder pcb-g1mh (step 2) waits on it.
-- E190 (finish, D011, 5/5): gpu-run = one job per role, so e190 r1 can't start at 01:00Z. pcb-yau8 closed; new Referee pcb-epsr (p0, FIRST, deferred 06:40Z) launches e190 r1 (+ v55 r2 if v55 passes) when the job ends.
-- E194 (learn, D006+D009, 1/4): builder pcb-vab6 (p0, ready) writes router/learn/e194_model.py + dry-run on the ~30 boards with 3 repeats (1 thread, no Freerouting); pcb-xqik (full 40 + card + GO/STOP) depends on it, deferred 01:00Z.
-- Next PLAN: vab6 done with partial AUC per target? xqik claimed after e194data finished? job still filling, no 'problems'?
+## Next (PLAN c20261028-154207-c1, 22:50Z)
+- Jobs running, both healthy: e14-v40r2x-v55r1-20261028-123247 (Referee, ends ~06:40Z), e194data-20261028-105913 (builder, ~01:00Z).
+- E197 (diagnose pilot, D013 idea 1, 0/2): builder pcb-l67d (p0, ready): router/escape/e197_stubs.py + DRC of stubs + ours-vs-designer escape numbers + launcher smoke. pcb-xmz1 (p0, after l67d, deferred 00:46Z): launch karabas 3 stub + 3 plain at e14 time, then pcb-xqik. Past risk: E074 pre-laid wires karabas 40->148.
+- E194 (learn, D006+D009, 2/4): partial AUC E194 .63 < E167 .75 (crossing .57), Aleste .46. pcb-xqik (deferred 01:00Z): check pos_weight with soft labels first, then full 40 + card + GO/STOP.
+- E196 (main bet, D008 +D002/3/5/12, 1/2): Referee pcb-n65q deferred 06:40Z; builder pcb-g1mh waits on it.
+- E190 (finish, D011, 5/5): Referee pcb-epsr (FIRST, deferred 06:40Z) launches e190 r1 when the job ends.
+- Open slots: E197 is a diagnose pilot (no version). If it shows gain, the router version needs a slot: E194 ends at its check if it still loses.
+- Next PLAN: l67d stubs_check.json (pins stubbed, DRC 0 new)? xmz1 launched after e194data, healthy? xqik GO/STOP?

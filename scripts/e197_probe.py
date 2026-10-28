@@ -1,0 +1,16 @@
+import pcbnew
+b = pcbnew.LoadBoard("runs/structure-freeze/dev-v2-rs2/pcbench__karabas-nano_karabas-nano-revB/input.kicad_pcb")
+ds = b.GetDesignSettings()
+print(ds.m_MinClearance, ds.m_TrackMinWidth, ds.m_ViasMinSize, ds.m_CopperEdgeClearance)
+nc = ds.m_NetSettings.GetDefaultNetclass()
+print(nc.GetClearance(), nc.GetTrackWidth(), nc.GetViaDiameter(), nc.GetViaDrill())
+p = [q for q in b.GetPads() if q.IsOnLayer(pcbnew.F_Cu)][0]
+s = p.GetEffectiveShape(pcbnew.F_Cu)
+print(type(s), p.GetOwnClearance(pcbnew.F_Cu))
+t = pcbnew.PCB_TRACK(b)
+t.SetStart(p.GetPosition()); t.SetEnd(pcbnew.VECTOR2I(p.GetPosition().x + 3000000, p.GetPosition().y))
+t.SetWidth(250000); t.SetLayer(pcbnew.F_Cu)
+ts = t.GetEffectiveShape()
+print(type(ts), [m for m in dir(ts) if "ollide" in m])
+print(ts.Collide(s, 200000))
+print(ts.Collide(s, 0))
