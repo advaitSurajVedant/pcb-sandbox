@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-27T22:49:31",
+   "cycle": "20261027-224607-c1",
+   "by": "builder",
+   "note": "read e14 logs of 4 boards"
+  },
+  {
+   "when": "2026-10-27T22:50:47",
+   "cycle": "20261027-224607-c1",
+   "by": "builder",
+   "note": "RULING time-lever fix. Last stage on all 4 = grid A* fallback, ended on own rule not clock. Left at end: 120ch 329s, ExG 749s, karabas 1517s, PSLab 388s. Opens by cause: 120ch via16 wires3 free6; ExG free8 walled10; karabas wires9 via1; PSLab free7 via13 wires8. free+wires: 9,8,9,15 (all >=5, all >…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
