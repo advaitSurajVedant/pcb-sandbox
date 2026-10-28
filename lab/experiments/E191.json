@@ -1,0 +1,48 @@
+{
+ "id": "E191",
+ "title": "How noisy are one-run open counts? Repeat runs at the same via cost on the E185 boards, and default vs an explicit default value",
+ "directive": "D009",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E185's per-board via-cost labels are mostly run-to-run noise (time-limited Freerouting under varying load), plus one code-path artifact: any explicit via cost beat the default on draco and Roomba. If one run's open count moves as much as the via cost does, no per-board run label is learnable until the label is averaged or the run made repeatable.",
+ "change": "No router change. Router v40, each board's own rules and e14 time, on the 6 E185 boards with the largest gaps (draco, FMCW_RADAR, HW-ESP8266 Roomba, cnlohr_wiflier, Lys, kitspace_ardfpga) plus decelerator4030 and Own-Mailbox (the two broken rows). Arms: default twice more, the default's own value set explicitly once, via cost 100 twice more. One gpu-run job, then a read step. Also check whether Freerouting with one thread at a fixed pass count gives the same board twice.",
+ "check": "Pre-ruled, per board and summed over the 6 gap boards. NOISE: if the summed spread of the 3 default runs is at least the summed default-vs-100 gap, the labels are noise: the next learning experiment must average 3 runs or use repeatable runs, and a global via cost of 100 is not sent to the Referee. ARTIFACT: if explicit-default beats default by more than the default spread on 4 of 6 boards, the default path differs (a bug to find). GO for a global via cost 100 test: 100 beats default in both repeats on 4 of 6 boards and in the sum by more than twice the spread, with no new shorts or DRC errors. Also: why decelerator counts 654 opens on 195 connections with partial 1.0, and mailbox partial drops 0.97 to 0.67.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "First measure of run-to-run noise of the labels a learning experiment uses; E003 measured a seed on 2 timeout boards for an old wrapper, not label noise across via costs, and nothing checked the explicit-default code path.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-28T01:07:16",
+ "by": "lead",
+ "cycle": "20261028-010425-c1",
+ "similar": [
+  {
+   "id": "E185",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "via on draco, FMCW_RADAR, HW-ESP8266 Roomba, kitspace_ardfpga (training boards): one-run opens move 163 to 129, 86 to 78, 33 to 23, 70 to 62 across via costs with no trend on Lys (15/13/21/18); learning targets PSLab, 120-channel (13 and 16 via opens) had no rows",
+ "history": [
+  {
+   "when": "2026-10-28T01:07:16",
+   "by": "lead",
+   "cycle": "20261028-010425-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-28T01:08:18",
+   "by": "lead",
+   "cycle": "20261028-010425-c1",
+   "what": "also carries out D006"
+  }
+ ],
+ "directives": [
+  "D006"
+ ]
+}

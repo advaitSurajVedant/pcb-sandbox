@@ -43,11 +43,11 @@
    "note": "read via-cost data: spread gate"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The model is the part that failed, and its labels are why. On 20 training boards (the owner asked for a couple hundred) the leave-boards-out pick left 1156 opens vs always-100 1155, and mean partial score 0.9453 vs always-default 0.9545. The per-board labels look like run noise, not via cost: every explicit cost beat the default on draco (137/142/129 vs 163) and Roomba (26/26/23 vs 33), Lys went…",
  "created": "2026-10-27T21:33:34",
  "by": "lead",
  "cycle": "20261027-213026-c1",
@@ -85,9 +85,16 @@
    "by": "lead",
    "cycle": "20261027-214422-c1",
    "what": "budget +2: One step was a double log (21:38 'x') and one was lost when the job tool refused the launch (env/taskset prefix, scripts/ path, uncommitted launcher); the plan is unchanged: launch now (step 4), spread-gate read (5), train + held-out use if the gate passes (6)."
+  },
+  {
+   "when": "2026-10-28T01:07:04",
+   "by": "lead",
+   "cycle": "20261028-010425-c1",
+   "what": "stopped: The model is the part that failed, and its labels are why. On 20 training boards (the owner asked for a couple hundred) the leave-boards-out pick left 1156 opens vs always-100 1155, and mean partial score 0.9453 vs always-default 0.9545. The per-board labels look like run noise, not via co…"
   }
  ],
  "directives": [
   "D006"
- ]
+ ],
+ "ended": "2026-10-28T01:07:04"
 }

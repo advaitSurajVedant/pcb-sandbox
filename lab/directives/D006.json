@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Think harder about the data and the training method before training, and learn from similar programs, so the GPU work actually helps a board.",
- "plan": "The via ranker stopped: big boards gave almost no via labels (142 of 150 from one board). New learning experiment E185 changes the data: one label per board (which via cost leaves the fewest opens, from the partial score), dense on big boards too. First step: the plain router at 4 via costs on 20-24 training boards, to see if the best cost really differs by board.",
+ "reading": "Think harder about the data and the training method before training, use far more boards (a couple hundred at least), and learn from similar programs such as AlphaChip, so the GPU work actually helps a board.",
+ "plan": "E185 trained on 20 boards, below your minimum, and its labels look like run noise. First step (E191): measure that noise with repeat runs on 6 boards. If it is large, the next learning experiment uses repeatable or averaged labels on a couple hundred boards; if small, it scales the via-cost data instead.",
  "question": "",
  "experiments": [
   "E076",
@@ -38,7 +38,8 @@
   "E180",
   "E183",
   "E184",
-  "E185"
+  "E185",
+  "E191"
  ],
  "result": "",
  "owner_note": "",
@@ -330,6 +331,12 @@
    "by": "lead",
    "cycle": "20261027-213026-c1",
    "what": "read: The via ranker stopped: big boards gave almost no via labels (142 of 150 from one board). New learning experiment E185 changes the data: one label per board (which via cost leaves the fewest opens, from the partial score), dense on big boards too. First step: the plain router at 4 via costs o…"
+  },
+  {
+   "when": "2026-10-28T01:08:18",
+   "by": "lead",
+   "cycle": "20261028-010425-c1",
+   "what": "read: E185 trained on 20 boards, below your minimum, and its labels look like run noise. First step (E191): measure that noise with repeat runs on 6 boards. If it is large, the next learning experiment uses repeatable or averaged labels on a couple hundred boards; if small, it scales the via-cost d…"
   }
  ]
 }
