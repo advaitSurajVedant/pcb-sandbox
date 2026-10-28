@@ -23,6 +23,12 @@
    "cycle": "20261027-234347-c1",
    "by": "builder",
    "note": "Step 1 result: last pass closes Aleste 8 (58->50 unconnected), P8000 10 (15->5), ExG 0; but DRC errors rise Aleste 22->26, P8000 335->399; Aleste hit 500s cap (30 no-path tries ~13s each). Informational NO-GO on 0-new-errors."
+  },
+  {
+   "when": "2026-10-28T01:09:39",
+   "cycle": "20261028-010425-c1",
+   "by": "builder",
+   "note": "strict-gate last pass, rerun on 3 boards"
   }
  ],
  "status": "running",
