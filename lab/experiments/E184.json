@@ -35,6 +35,12 @@
    "cycle": "20261027-160212-c1",
    "by": "builder",
    "note": "launch large-board label job"
+  },
+  {
+   "when": "2026-10-27T18:53:20",
+   "cycle": "20261027-185032-c1",
+   "by": "builder",
+   "note": "retrain with large-board labels, read gate"
   }
  ],
  "status": "running",
@@ -85,21 +91,27 @@
    "by": "lead",
    "cycle": "20261027-154519-c1",
    "what": "budget +2: s1 was one builder step logged twice (start note 14:59 + done note 15:00, same cycle); the pre-ruled s2 (large-board labels) needs a build step and a separate launch step (launch refuses code written in the same step), then one retrain+gate read: s2a build, s2b launch, s3 retrain+read =…"
+  },
+  {
+   "when": "2026-10-27T18:53:42",
+   "by": "builder",
+   "cycle": "20261027-185032-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
  ],
  "directives": [
   "D009"
  ],
  "card": {
-  "task": "ranks a board's unrouted connections by how likely they need a layer change (via)",
-  "inputs": "12 geometry features per connection, each as its rank within its own board; no board-size features",
-  "label": "autopsy cause 'via' of Router v40 open connections (E167 rows)",
-  "data": "167 non-dev boards, MLP x3 seeds; held out Aleste (1625 conns, 55 pos), PSLab (339, 57), 120-channel (249, 43)",
-  "metric": "AUC on held-out boards",
-  "baseline_name": "ratsnest crossing count",
-  "why_failed": "Aleste AUC 0.81 and recall 0.38 still under the crossing count; train boards are small so large-board behaviour is unseen; labels are run noise",
-  "baseline": 0.84,
-  "train": 0.859,
-  "heldout": 0.809
+  "task": "Ranks a board's connections by how likely they need a layer change (via), without board-size inputs",
+  "inputs": "12 per-board rank-normalised connection features (length, crossings, density, pitch, edge, mask, through-hole per layer)",
+  "label": "open_via label from the plain router's autopsy; 167 old no-rules boards plus 6 large boards with fab rules",
+  "data": "173 train boards (53631 rows, 1824 via-open: 1674 old, 150 new); held out Aleste, PSLab, 120-channel",
+  "metric": "Aleste top-10% recall / AUC (MLP)",
+  "baseline_name": "crossing count",
+  "why_failed": "new labels nearly all from one board (logicbone 142 of 150; 5 of 6 have 0-8); Aleste AUC 0.78 vs 0.84 baseline, recall 0.36 vs 0.51; PSLab AUC 0.81 passes, 120ch 0.75 under 0.80",
+  "baseline": 0.51,
+  "train": 0.86,
+  "heldout": 0.36
  }
 }
