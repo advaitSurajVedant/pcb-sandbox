@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "Plan routes at a high level like a designer: bundle signals and group vias, route as much as possible without vias first, so fewer problems come later.",
- "plan": "The bus plan (route without vias first, layer changes only for what is left), run with the boards' own rules and the longer board time, cut PSLab from 25 to 8 open connections and 120-channel from 25 to 22, but broke two boards the plain router routes clean (74Logic, wavegen). Next: run both routes at once on each board, each with the whole board time, and keep the legal, better finished board; first step this cycle on those 4 boards, then the Referee scores it on all 56.",
+ "plan": "The router that runs plain Router v40 and the via-free plan side by side and keeps the better legal board (builder's own test: PSLab 8 open connections instead of 25, 120-channel 21 instead of 37, clean boards kept) could not be scored: in the Referee's run it could not find the board's rules and kept the plain route on every board. New experiment E189 fixes only where it finds them; the builder fixes and tests it now, then the Referee scores it beside the plain router (about 8 hours).",
  "question": "",
  "experiments": [
   "E080",
@@ -39,7 +39,8 @@
   "E175",
   "E176",
   "E181",
-  "E182"
+  "E182",
+  "E189"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -361,6 +362,18 @@
    "by": "lead",
    "cycle": "20261027-142907-c1",
    "what": "read: The bus plan (route without vias first, layer changes only for what is left), run with the boards' own rules and the longer board time, cut PSLab from 25 to 8 open connections and 120-channel from 25 to 22, but broke two boards the plain router routes clean (74Logic, wavegen). Next: run both…"
+  },
+  {
+   "when": "2026-10-27T23:36:45",
+   "by": "lead",
+   "cycle": "20261027-233450-c1",
+   "what": "experiment E189: Run both whole routes and keep the better, with the pick reading the board's rules from the suite folder"
+  },
+  {
+   "when": "2026-10-27T23:37:24",
+   "by": "lead",
+   "cycle": "20261027-233450-c1",
+   "what": "read: The router that runs plain Router v40 and the via-free plan side by side and keeps the better legal board (builder's own test: PSLab 8 open connections instead of 25, 120-channel 21 instead of 37, clean boards kept) could not be scored: in the Referee's run it could not find the board's rules…"
   }
  ]
 }

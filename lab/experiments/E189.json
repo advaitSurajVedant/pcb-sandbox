@@ -1,0 +1,77 @@
+{
+ "id": "E189",
+ "title": "Run both whole routes and keep the better, with the pick reading the board's rules from the suite folder",
+ "directive": "D008",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "Running plain Router v40 and the via-free plan side by side, each with the board's full e14 time, and keeping the legal better-finished board cuts open connections on via-bound boards (PSLab, 120-channel) without losing a v40-clean board",
+ "change": "Fix fr-keepout-v53's pick (router/fr_keepout/e182_both.py _start/key): find the board's designer list and rule files (input.designer.json, input.rules, required, layout.json) in the suite folder runs/suites/<suite>/<board>/ when the run folder lacks them; test on the Referee's saved v53 boards; re-register as a new version",
+ "check": "Builder: on the Referee's saved v53 folders for 74Logic and 4_digit_hex_display (runs/wt/e14-v53-r1/...), the fixed key scores both routes (no 'not scored' in e182.json), and one e9-rule board routed in a folder laid out like the Referee's prints both keys. Referee: dev-v2 under e14 beside Router v40 run 2; early check on the first 5 boards that both routes scored; GO if clean boards >= v40's and PSLab and 120-channel end with fewer open connections than v40",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E182's version was never scored: in the Referee's folder its pick could not read the board's rules and kept v40 on every board. Same idea; the change is only where the pick finds the rules, so the Referee's scoring measures the idea",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T23:36:45",
+ "by": "lead",
+ "cycle": "20261027-233450-c1",
+ "similar": [
+  {
+   "id": "E182",
+   "score": 0.47
+  },
+  {
+   "id": "E155",
+   "score": 0.32
+  },
+  {
+   "id": "E161",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "via and free on kitspace_PSLab, kitspace_120-channel-test: plain Router v40 at e14 ends 28 and 25 open (via 13 and 16); the builder's run-both read kept the plan's 8 and 21",
+ "history": [
+  {
+   "when": "2026-10-27T23:36:45",
+   "by": "lead",
+   "cycle": "20261027-233450-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-27T23:37:24",
+   "by": "lead",
+   "cycle": "20261027-233450-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-27T23:37:24",
+   "by": "lead",
+   "cycle": "20261027-233450-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-27T23:37:24",
+   "by": "lead",
+   "cycle": "20261027-233450-c1",
+   "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-27T23:37:24",
+   "by": "lead",
+   "cycle": "20261027-233450-c1",
+   "what": "also carries out D012"
+  }
+ ],
+ "directives": [
+  "D002",
+  "D003",
+  "D005",
+  "D012"
+ ]
+}
