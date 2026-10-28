@@ -23,6 +23,12 @@
    "cycle": "20261027-233450-c1",
    "by": "builder",
    "note": "checked on saved boards, registered v54"
+  },
+  {
+   "when": "2026-10-28T11:23:29",
+   "cycle": "20261028-111848-c1",
+   "by": "builder",
+   "note": "fix run-both pick, v40 arm = plain, hard stop"
   }
  ],
  "status": "scoring",
