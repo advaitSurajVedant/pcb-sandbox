@@ -35,10 +35,18 @@
    "cycle": "20261028-012019-c1",
    "by": "builder",
    "note": "own slice of time for last pass, launcher, read script"
+  },
+  {
+   "when": "2026-10-28T04:51:22",
+   "cycle": "20261028-044705-c1",
+   "by": "builder",
+   "note": "Registered e190-v1 (v40 + last pass + time reserve); GO per lead"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "e190-v1"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -73,6 +81,12 @@
    "by": "lead",
    "cycle": "20261028-012019-c1",
    "what": "budget +2: Step 3 passed its pre-ruled check (18 free-path opens closed on saved boards, 0 new errors). Step 4 gives the pass its own slice of board time (v40 used 9880 of Aleste's 9912 s, so the pass would get 30 s) and writes the full-route launcher; step 5 launches it and reads the full routes,…"
+  },
+  {
+   "when": "2026-10-28T04:51:22",
+   "by": "builder",
+   "cycle": "20261028-044705-c1",
+   "what": "version e190-v1 registered"
   }
  ]
 }
