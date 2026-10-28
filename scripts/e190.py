@@ -31,5 +31,5 @@ if __name__ == "__main__":
     shorts = sys.argv[1:] or list(B)
     with Pool(len(shorts)) as p:
         res = dict(p.map(go, shorts))
-    (OUT / ("rows_" + "_".join(shorts) + ".json")).write_text(json.dumps(res, indent=1, default=str))
+    (OUT / ("strict_rows_" + "_".join(shorts) + ".json")).write_text(json.dumps(res, indent=1, default=str))
     print(json.dumps(res, default=str))
