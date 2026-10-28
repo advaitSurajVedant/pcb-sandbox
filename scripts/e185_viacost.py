@@ -52,7 +52,7 @@ def one(name, cost, budget=None):
     inp, rt = w / "input.kicad_pcb", w / "routed.kicad_pcb"
     c = len(A.ratsnest(A.parse_board(inp)))
     b = budget or e14(c)
-    cmd = ["taskset", "-c", os.environ.get("E185_CPUS", "0-7,16-23")] if os.environ.get("E185_PIN") else []
+    cmd = ["taskset", "-c", os.environ.get("E185_CPUS", "0-7,16-23")] if os.environ.get("E185_PIN", "1") != "0" else []
     cmd += ["uv", "run", "python", "-m", "router.fr_keepout", str(inp), str(rt), str(b), "0"] + FLAGS
     if cost != "default":
         cmd += ["--fr-via-cost", cost]
