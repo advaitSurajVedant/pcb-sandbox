@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: cap lift gains 1 board only (E187 Aleste 0/8) but autopsy calls 22 free → diagnose autopsy test vs router search per open (E188)](plan_cap_lift_fails_free_class_diagnose_search_mismatch.md) — 10-28
 - [PLAN: cap hit 64/64 ≠ more reachable (E187 PSLab 0/8 past cap, 120ch 25→20) → pre-rule over all cap boards; last step = Aleste (most time left)](plan_cap_hit_all_success_not_more_reachable.md) — 10-28
 - [PLAN: stop-early diagnose "own rule" = fallback 60-try cap hit with 64/64 added (E186 120ch/PSLab) → lift cap only, cap-board list (E187)](plan_diagnose_cap_hit_full_success_lift_cap.md) — 10-28
 - [PLAN: summary.json runtime_s vs budget_s names early stops (e14 r1 v40 59-81% on 4 unclean boards) → diagnose E186; check job end before defer](plan_runtime_vs_budget_finds_early_stops.md) — 10-28
