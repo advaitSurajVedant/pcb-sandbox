@@ -1,0 +1,47 @@
+{
+ "id": "E186",
+ "title": "Why Router v40 stops before its e14 board time with opens left (120-channel, ExG, karabas, PSLab)",
+ "directive": "D011",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Under e14 Router v40 ends early on unclean boards because a stage loop exits on its own pass/no-progress rule while free-path or wire-blocked opens remain; the stage logs name which stage ends and why.",
+ "change": "None to the router: read the e14 bar run 1 stage logs and saved boards of 4 unclean boards, autopsy each, and tabulate per stage: start/end time, opens before/after, stop reason.",
+ "check": "Per board: seconds left at stop, the stage that ended last and its stop reason, opens by cause at the end. Pre-ruled: if on >=2 boards the last stage quit on its own rule with >=5 free+wires opens and >=300 s left -> a time-lever fix experiment (keep that stage going on no-progress, not its pass count). If the run ended because every stage hit its own share of the clock -> the fix is the time split. If opens are mostly via -> no time fix; say so.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-27T22:48:05",
+ "by": "lead",
+ "cycle": "20261027-224607-c1",
+ "similar": [
+  {
+   "id": "E128",
+   "score": 0.4
+  },
+  {
+   "id": "E146",
+   "score": 0.39
+  },
+  {
+   "id": "E174",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "free and wires on kitspace_120-channel-test, OpenHardwareExG_Shield, karabas-nano, kitspace_PSLab: under e14 run 1 Router v40 stopped at 1175/1494 s, 1509/2298 s, 2178/3714 s, 1645/2034 s; e13 autopsy free 17, 9, 1, 7 and wires 4, 0, 21, 3",
+ "history": [
+  {
+   "when": "2026-10-27T22:48:05",
+   "by": "lead",
+   "cycle": "20261027-224607-c1",
+   "what": "created"
+  }
+ ]
+}

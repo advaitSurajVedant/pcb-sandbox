@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: summary.json runtime_s vs budget_s names early stops (e14 r1 v40 59-81% on 4 unclean boards) → diagnose E186; check job end before defer](plan_runtime_vs_budget_finds_early_stops.md) — 10-28
 - [PLAN: launch task closed at launch, Part B skipped + dup READ ready w/ local time as UTC (E185 at46) → light part own p0 task, close dup, re-defer](plan_launch_task_part_b_skipped_own_task.md) — 10-28
 - [PLAN: launch spec w/ env+taskset prefix, scripts/ path, uncommitted launcher → gpu-run refused all (E185 b6hr) → bare cmd, committed router/ launcher](plan_launch_spec_check_gpurun_rules_first.md) — 10-28
 - [PLAN: leftover-open labels near-empty on big boards (E184 142/150 from 1 board) → per-board label + spread gate first (E185 via cost)](plan_leftover_labels_sparse_big_boards_per_board_label.md) — 10-27
