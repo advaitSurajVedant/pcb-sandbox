@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: autopsy partial = 1-dead/total → all-live board scores 1.0, flips with cause class (E191 Mailbox .97→.67 opens flat) → labels = open counts; RFC pt 2](plan_partial_score_all_live_scores_one.md) — 10-28
 - [PLAN: Referee task deferred only for an early check → lead reads 3 boards' records in runs/wt/<run>/…/s0, defers to job end (E189 v54)](plan_lead_does_early_check_defer_referee_to_end.md) — 10-28
 - [PLAN: builder slot held 3 h + queue blocked → 3rd slot = foreground replay reusing the just-proven engine (E192 on E190's gate), new file only](plan_slot_held_reuse_proven_engine_new_file.md) — 10-28
 - [PLAN: last-pass replay GO on saved boards (E190 Aleste 58→41 in 487 s) but full route uses 9880/9912 s → read runtime vs budget, reserve time before full-route step](plan_stage_replay_go_check_full_route_time_left.md) — 10-28

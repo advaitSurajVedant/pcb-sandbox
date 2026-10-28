@@ -28,3 +28,20 @@ Test: Aleste, P8000, ExG autopsy free counts match E188's clearance column.
 
 ## Cost and risk
 Free counts on the scored boards drop a little; older autopsy records are not comparable on "free" without a re-run.
+
+## Second question (added 2026-10-28 08:50 UTC): the partial score
+In short: you asked that a half-finished board score partially well, so the training can learn from it. The partial
+score the same tool gives today counts a connection that is still open but has a free path or a via path exactly like
+a finished one. So a board where every open connection could still be routed scores 1.0, the same as a finished
+board, and the score drops only when the cause of an open changes, not when more connections are routed. The builder
+saw both this week: one training board scored 0.97 then 0.67 with the same number of open connections (97 and 102),
+and another scored 1.0 with 654 open connections, because the routed board had more parts than the input and the tool
+counted opens on one and the total on the other. The question: may the tool change? Option A (I pick this): finished
+connections count 1, open ones with a free or via path count one half, the rest 0; and the tool refuses a board whose
+parts don't match the input (it reports "parts differ" instead of a score). It costs a small change and old partial
+scores are no longer comparable. Option B: leave it; the next training then uses open counts, not the partial score.
+If you don't answer, the training uses open counts and the partial score is not used as a label.
+
+Detail: `tools/autopsy.py` line 1401, `score = (total - len(opens) + live) / total` = 1 - dead/total. Proposed:
+`(done + 0.5*live) / total`, and `total`, `opens` both from the routed board's pads after checking its footprint set
+equals the input's (decelerator4030: 1308 pads routed vs 369 input; E191 step 1, comms/handoffs/builder/2026-10-28-pcb-voo7.md).
