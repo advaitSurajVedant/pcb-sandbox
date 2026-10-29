@@ -286,7 +286,7 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
                     shp = S.seg_shape(S.v(*vpt), S.v(*vpt), int(c.via_d))
                     new += [(shp, net, pcbnew.F_Cu), (shp, net, pcbnew.B_Cu)]
             if not good:
-                fails.append([i, "trunk", wn.split(" ")[0], wn, [round(q, 1) for q in (legs[len(new)][1] if len(new) < len(legs) else (0, 0))]])
+                fails.append([i, "trunk", wn.split(" ")[0], wn, [round(q, 1) for q in (legs[len(new)][1] if len(new) < len(legs) else (0, 0))]] + ([G.NET2B.get(G.LAST_NET)] if wn == "wire" else []))
                 continue
             taken += new
             out[i] = dict(legs=legs, vias=vlist, shapes=new, w=w_iu, ma=P.pos(sa, off[i] + sh), mb=P.pos(sb, off[i] + sh))

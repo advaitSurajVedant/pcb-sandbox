@@ -320,6 +320,8 @@ def why_not(c, pad, a, b_, w, layer, others):
             return "edge"
     for osh, onet, olay in others:
         if onet != net and olay == layer and sh.Collide(osh, c.clr):
+            global LAST_NET
+            LAST_NET = onet
             return "wire"
     return ""
 
@@ -542,6 +544,10 @@ UNLOCK_ON = 0
 MINSEG = 0  # E216: drop segments shorter than the track width (off-grid stubs -> copper slivers)
 
 
+LAST_NET = None
+NET2B = {}
+
+
 def run(src, planf, dst, repf, lock=False, prm=None, layfn=None, layall=None):
     prm = prm or dict(b=0.3, v=5.0, k=0.5)
     t0 = time.time()
@@ -550,11 +556,23 @@ def run(src, planf, dst, repf, lock=False, prm=None, layfn=None, layall=None):
     ob = Obst(c)
     accepted, acc, vias_all = [], [], []
     allw, allv, reps = [], [], []
+    global NET2B
+    first = [int(x) for x in os.environ.get("E217_FIRST", "").split(",") if x != ""]
+    if first:   # E217: move these bundles to the front of the lay order
+        o = first + [k for k in range(len(plan["bundles"])) if k not in first]
+        plan["bundles"] = [plan["bundles"][k] for k in o]
+    else:
+        o = list(range(len(plan["bundles"])))
+    NET2B = {}
+    for k, bd_ in enumerate(plan["bundles"]):
+        for nm_ in bd_["nets"]:
+            NET2B[c.b.FindNet(nm_).GetNetCode() if c.b.FindNet(nm_) else nm_] = o[k]
     res = layall(c, ob, plan["bundles"], accepted, acc, vias_all, plan["grid"], prm) if layall else None
     for k, bd in enumerate(plan["bundles"]):
         t1 = time.time()
         w, v, r = res[k] if res else (layfn or lay_bundle)(c, ob, bd, accepted, acc, vias_all, plan["grid"], prm)
         r["s"] = round(time.time() - t1, 1)
+        r["idx"] = o[k]
         allw += w
         allv += v
         reps.append(r)

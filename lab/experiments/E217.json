@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E215 tested the layer and found it is not the block; E112 compared our trunks with the designer's on 120-channel. This measures what blocks each failed trunk and whether order fixes it, before any model is trained (D006: data first).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T15:28:14",
+   "cycle": "20261029-152545-c1",
+   "by": "builder",
+   "note": "name blockers of failed trunks; order swaps"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
