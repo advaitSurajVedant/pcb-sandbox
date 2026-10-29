@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E200 used the same ribbons as FIXED wires; E201 made wires movable but its Freerouting stage A kept only 1 of 19 groups. Here E200's laying (19 of 19) is joined with E201's movable merge: the one change from E200 is fixed -> movable.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-28T23:45:23",
+   "cycle": "20261028-234046-c1",
+   "by": "builder",
+   "note": "build karabas-nano with E200 ribbons as movable wires"
+  },
+  {
+   "when": "2026-10-28T23:46:17",
+   "cycle": "20261028-234046-c1",
+   "by": "builder",
+   "note": "step1 done: 106 ribbon wires unlocked, 19/19 groups side by side, DSN types route=106 (no protect/fix), DRC merged = input (199 mask bridge + 1 courtyard). Launcher router/escape/e202_launch.py, dry check passes; real job: tools/gpu-run e202 uv run python router/escape/e202_launch.py"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
