@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 04:08 | referee | ok | 3 | 6/395 (77.8k) | 0 | 0 | c84c8d06 | The v41 scoring job (`e13-v41-20261027-020609`) is still running, so I scored nothing thi… |
 | | logbook | | | | | | 2c6d04dc | run history and failures updated |
 
+job-wait e14-v40r2x-v55r1-20261028-123247 110
