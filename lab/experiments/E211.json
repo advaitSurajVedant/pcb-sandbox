@@ -44,6 +44,22 @@
    "by": "owner",
    "cycle": "",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T10:26:10",
+   "by": "lead",
+   "cycle": "20261029-102400-c1",
+   "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-29T10:26:10",
+   "by": "lead",
+   "cycle": "20261029-102400-c1",
+   "what": "also carries out D009"
   }
+ ],
+ "directives": [
+  "D006",
+  "D009"
  ]
 }

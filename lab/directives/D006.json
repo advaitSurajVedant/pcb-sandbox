@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Before more GPU training, think hard about the data, then the training method, and look at how similar programs learn.",
- "plan": "The perfect-position test worked: the designer's own via spots, handed to the router, cut the opens that need a layer change from 14 to 1 and 16 to 4 on two boards. So we now train a model on other designers' boards to predict those spots, and first check it offline against a plain rule (spot halfway along the connection) before any route. First step this cycle: the same perfect-position routes on Aleste (the largest such board), 3 hours, while the builder builds the training data.",
+ "plan": "The via-site model (E206) stopped: its spots matched the designer's on 10% of our hard boards' via openings against 6.7% for a plain rule, and on Aleste the openings are long connections a single-spot label does not fit. The learning bet now starts from the data: a 1-step measurement (E211) of which side-by-side wire groups the designers keep and where they change layer, on the designers' boards, by board size; it fixes the labels (a share of length kept side by side, so a half-kept bundle scores half) and the plain rule a model must beat on boards it did not train on. The model that ranks the plan-first core's bundle plans follows from it, with a model card.",
  "question": "",
  "experiments": [
   "E076",
@@ -43,7 +43,8 @@
   "E194",
   "E199",
   "E204",
-  "E206"
+  "E206",
+  "E211"
  ],
  "result": "",
  "owner_note": "",
@@ -389,6 +390,12 @@
    "by": "lead",
    "cycle": "20261029-080013-c1",
    "what": "read: The perfect-position test worked: the designer's own via spots, handed to the router, cut the opens that need a layer change from 14 to 1 and 16 to 4 on two boards. So we now train a model on other designers' boards to predict those spots, and first check it offline against a plain rule (spot…"
+  },
+  {
+   "when": "2026-10-29T10:26:10",
+   "by": "lead",
+   "cycle": "20261029-102400-c1",
+   "what": "read: The via-site model (E206) stopped: its spots matched the designer's on 10% of our hard boards' via openings against 6.7% for a plain rule, and on Aleste the openings are long connections a single-spot label does not fit. The learning bet now starts from the data: a 1-step measurement (E211) o…"
   }
  ]
 }

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: owner's 8.5 directive came with E209-E211 + tasks pre-made → link (--exp), no duplicates; fold deferred launch into in-progress main-bet task notes](plan_owner_precreated_exps_link_and_fold_launch.md) — 10-29
 - [PLAN: run-both "v40 arm ≠ v40" was the builder's check script w/o candidate flags (E203) → diff check cmd vs candidate first; arm = champion call, run first](plan_run_both_champion_arm_not_champion_run_first.md) — 10-29
 - [PLAN: Referee job on version predating a shared-code fix (v56 c59c6b8d < E208 66a6bc35) → referee stops (lead --stop refused), re-register, 1 job both](plan_scoring_job_predates_shared_fix_stop_rereg.md) — 10-29
 - [PLAN: 2 versions lose SAME v40-clean boards (v41, e190-v1: beast-phat/deskbot/flypi), own change tried 0 → suspect tree drift vs pinned v40, 3-arm test (E208)](plan_same_small_boards_lost_by_two_versions_tree_drift.md) — 10-29
