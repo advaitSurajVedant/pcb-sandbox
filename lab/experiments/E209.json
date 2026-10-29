@@ -41,6 +41,18 @@
    "cycle": "20261029-105950-c1",
    "by": "builder",
    "note": "ribbons from plan on karabas: 26/87 wires laid (30%, aim 90% missed), DRC new errors 0, 0 vias in rows; launcher router/core/launch.py tested on PSLab (1 bundle, 1/5 laid): routed, DRC courtyards only"
+  },
+  {
+   "when": "2026-10-29T11:32:12",
+   "cycle": "20261029-112745-c1",
+   "by": "builder",
+   "note": "step 4 part 2: ribbon width vs pads, per-end pitch, 2-row ends, via rows"
+  },
+  {
+   "when": "2026-10-29T11:40:05",
+   "cycle": "20261029-112745-c1",
+   "by": "builder",
+   "note": "ribbons A* full-width centre line: karabas 36/87 laid (41%), aim 70 missed; 2-row ends and via rows left"
   }
  ],
  "status": "running",

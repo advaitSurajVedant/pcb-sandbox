@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [bd create --deps blocks:X is REVERSED (X waits on new task; main bet pcb-xlyt got blocked) → bd dep add <new> <X>, check bd ready](plan_bd_create_deps_blocks_reversed.md) — 10-29
 - [ALWAYS bd --append-notes: --notes wiped pcb-w7jo/pcb-264u notes again 10-29 (rule was only in env_facts)](plan_bd_notes_flag_wipes_again.md) — 10-29
 - [PLAN: directive's p1 side exps ran 0 steps while new p0s kept coming (D014 E210/E211) → p0 + bd dep on main-bet task; pair w/ launch](plan_directive_subexp_p1_passed_over_dep_order.md) — 10-29
 - [PLAN: builder logged 1 step twice (E209 start+done → 2/6) → count from handoffs, spec "ONE step note at end", extend once at budget](plan_builder_double_step_log_inflates_budget.md) — 10-29
