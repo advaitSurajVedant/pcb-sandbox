@@ -56,7 +56,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="8.4"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="8.5"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -2272,6 +2272,7 @@ apply_decisions() {   # carry out answered requests and commit them; only while 
   busy || v82_apply       # 8.2: the time plan (time per board grows with the board; the router uses it), once
   busy || v83_apply       # 8.3: eval/VERSION reads the release you approved (e13), once
   busy || v84_apply       # 8.4: the via plan (bundles, layers and vias), once
+  busy || v85_apply       # 8.5: the plan-first core (bundles from the pins, planned, then laid), once
   apply_replies
   apply_messages
   for d in "$STATE"/decisions/*.env; do
@@ -3645,7 +3646,8 @@ PLANS=("2026-10-14|clean_plan.md|clean-boards|the clean-boards plan|docs/PCB_CLE
        "2026-10-23-v8|v8_plan.md|v8|the v8 plan|docs/PCB_V8.md"
        "2026-10-24-v81|v81_plan.md|v81|the diagnosis plan|docs/PCB_V81.md"
        "2026-10-25-v82|v82_plan.md|v82|the time plan|docs/PCB_TIME.md"
-       "2026-10-26-v84|v84_plan.md|v84|the via plan|docs/PCB_VIAS.md")
+       "2026-10-26-v84|v84_plan.md|v84|the via plan|docs/PCB_VIAS.md"
+       "2026-10-29-v85|v85_plan.md|v85|the plan-first core|docs/PCB_BUNDLES.md")
 plan_field() { local -a f; IFS='|' read -r -a f <<< "$1"; printf '%s' "${f[$2]}"; }
 plan_done() { [[ -f "$STATE/approach-$1.done" ]]; }
 approach_done() { local p; for p in "${PLANS[@]}"; do plan_done "$(plan_field "$p" 0)" || return 1; done; return 0; }
@@ -4323,6 +4325,35 @@ v84_apply() {   # the caller holds the pcb lock, or no cycle runs
   touch "$V84_DONE"
   event v84 applied plan "the via plan"
   say "  pcb 8.4 is in: the via plan (docs/PCB_VIAS.md): bundles, layers and vias in the autopsy and the brief, three experiments"
+  autopsy_start champion > /dev/null 2>&1 || true
+}
+# ------------------------------------------------------------------ 8.5: the plan-first core
+# What changed and why: docs/PCB_BUNDLES.md. A bundle is the wires whose pins sit next to each other at both ends, in the
+# same or mirrored order; the core plans all bundles before any wire (paths, layers, and via rows wherever a bundle
+# passes under or over another route, as often as it needs), lays them as ribbons, and leaves Freerouting the single
+# wires. The autopsy's bundle score (the designer's side-by-side length we keep, vias in rows) goes in the brief and the
+# Diagnosis tab. Once, between two cycles, after 8.4: the plan, tools/autopsy.py, lab.py and the briefs, your directive
+# and three experiments; then the autopsy of the champion again, with the bundle score.
+V85_DONE="$STATE/v85.done"
+v85_apply() {   # the caller holds the pcb lock, or no cycle runs
+  [[ -f "$V85_DONE" ]] && return 0
+  [[ -f "$V84_DONE" ]] && lab_on || return 0
+  busy && return 0
+  approach_apply
+  plan_done 2026-10-29-v85 || return 0
+  local f
+  cd "$ROOT" || return 0
+  v8_put autopsy.py tools/autopsy.py 755 && v8_put lab81.py tools/lab.py 755 && v8_put lead81.md .claude/agents/lead.md \
+    && v8_put builder81.md .claude/agents/builder.md && v8_put referee81.md .claude/agents/referee.md \
+    || { warn "  couldn't write 8.5's files; pcb tries again before the next cycle"; return 0; }
+  lab_seed v85_seeds.json v85 "to Claude, Oct 29 (pcb 8.5)"
+  for f in tools/lab.py tools/autopsy.py lab .claude/agents; do
+    [[ -e "$f" ]] && g add -A -- "$f"
+  done
+  g diff --cached --quiet || g commit -q -m "human: pcb 8.5: the plan-first core: bundles from the pins (adjacent to adjacent, same or mirrored order), planned with their layers and via rows before any wire, laid as ribbons, Freerouting for the single wires; the bundle score; your directive and three experiments"
+  touch "$V85_DONE"
+  event v85 applied plan "the plan-first core"
+  say "  pcb 8.5 is in: the plan-first core (docs/PCB_BUNDLES.md): bundles found from the pins and planned before routing, the bundle score in the autopsy, three experiments"
   autopsy_start champion > /dev/null 2>&1 || true
 }
 # ------------------------------------------------------------------ the day's spend (8.0)
@@ -10298,7 +10329,7 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "8.4"
+REV = "8.5"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -18754,8 +18785,25 @@ def _run_label(run):
     return name + (f" · {ev.group(1)}" if ev else "") + (f" · run {rn.group(2)}" if rn else "")
 
 
+def _bscore(v):
+    """8.5: the bundle score of one board or of a run: bundles from the pins, side by side mm (ours, the designer's, kept),
+    vias in rows; a board's first bundles."""
+    if not isinstance(v, dict):
+        return None
+    out = {k: as_num(v.get(k)) for k in ("boards", "bundles", "wires", "mirrored", "ours_mm", "designer_mm", "kept_mm", "score",
+                                         "ours_vias", "ours_vias_grouped", "designer_vias", "designer_vias_grouped") if k in v}
+    if isinstance(v.get("list"), list):
+        out["list"] = [{"a": sval(r.get("a"), 40), "b": sval(r.get("b"), 40), "wires": as_num(r.get("wires")),
+                        "order": sval(r.get("order"), 10), "ours_mm": as_num(r.get("ours_mm")),
+                        "designer_mm": as_num(r.get("designer_mm")), "ours_vias": as_num(r.get("ours_vias")),
+                        "ours_vias_grouped": as_num(r.get("ours_vias_grouped")), "designer_vias": as_num(r.get("designer_vias")),
+                        "designer_vias_grouped": as_num(r.get("designer_vias_grouped"))}
+                       for r in v["list"][:12] if isinstance(r, dict)]
+    return out
+
+
 def _vp(v):
-    """The bundle and via numbers of one board (8.4), or of a run's totals."""
+    """The bundle and via numbers of one board (8.4; the bundle score, 8.5), or of a run's totals."""
     if not isinstance(v, dict):
         return None
     out = {k: as_num(v.get(k)) for k in ("needless_vias", "designer_needless_vias", "vias", "planar_nets", "nets", "bundles",
@@ -18769,6 +18817,11 @@ def _vp(v):
         out["signal_mm_on_planes"] = {k: as_num(sp.get(k)) for k in ("ours", "designer")}
     if isinstance(v.get("plane_layers"), list):
         out["plane_layers"] = [sval(x, 20) for x in v["plane_layers"][:8]]
+    if isinstance(v.get("bundles"), dict):   # a run's totals: the 8.5 bundle score (a board's "bundles" is the order test's count)
+        out.pop("bundles", None)
+        out["bundle_score"] = _bscore(v["bundles"])
+    if isinstance(v.get("bundle_report"), dict):
+        out["bundle_score"] = _bscore(v["bundle_report"])
     if isinstance(v.get("top_bundles"), list):
         out["top_bundles"] = [{"a": sval(r.get("a"), 40), "b": sval(r.get("b"), 40), "n": as_num(r.get("n")),
                                "one_layer": as_num(r.get("one_layer")), "crossers": as_num(r.get("crossers")),
@@ -24104,6 +24157,7 @@ details[open] > summary::before { content: "▾ "; }
 .vptot { display: flex; gap: 8px 22px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
 .vptot b { color: var(--ink); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 4px; }
 .bund { font-size: 12.5px; color: var(--ink-2); }
+.mrow.wide { grid-template-columns: minmax(100px, 170px) 1fr 210px; }
 .mrow { display: grid; grid-template-columns: minmax(100px, 170px) 1fr 130px; gap: 10px; align-items: center; font-size: 12.5px; }
 .mrow .bn { font-family: var(--mono); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mrow .r { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -24153,7 +24207,7 @@ details[open] > summary::before { content: "▾ "; }
   .causes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dgrow { grid-template-columns: minmax(80px, 1fr) minmax(70px, 1.4fr) 54px; }
   .dgrow .hide-s { display: none; }
-  .mrow { grid-template-columns: minmax(70px, 1fr) 1.4fr; } .mrow .r { display: none; }
+  .mrow, .mrow.wide { grid-template-columns: minmax(70px, 1fr) 1.4fr; } .mrow .r { display: none; }
   .mbar { grid-template-columns: 96px 1fr 46px; }
 }
 </style>
@@ -24279,6 +24333,12 @@ details[open] > summary::before { content: "▾ "; }
         <header><div><h2 id="dgtitle">Open connections by cause</h2><div class="sub" id="dgsub"></div></div></header>
         <div id="dgtotal" class="col" style="gap:12px"></div>
         <div class="dgrows" id="dgboards"></div>
+      </section>
+      <section class="card" aria-label="Bundle score">
+        <header><div><h2>Bundle score</h2><div class="sub">A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order. Of the length the designer runs them side by side, how much we keep; and how many of their vias change layer together, in a row.</div></div>
+          <div class="legend"><span><i style="background:var(--ink-3)"></i>the designer side by side</span><span><i style="background:var(--c-free)"></i>we keep</span></div></header>
+        <div class="vptot" id="dgbstot"></div>
+        <div id="dgbs" class="col" style="gap:7px"></div>
       </section>
       <section class="card" aria-label="Bundles and vias">
         <header><div><h2>Bundles and vias</h2><div class="sub">Signals that leave one part in the same order they reach another can run side by side on one layer with no via (the order test). How many we kept that way against the designer, and the vias we put on nets that need none.</div></div>
@@ -25011,6 +25071,7 @@ function renderDiag() {
   }
   if (clean.length) { const d = el("details"); d.append(el("summary", null, `${clean.length} boards clean`)); d.append(el("div", "note", clean.map((b) => b.name).join(", "))); d.style.marginTop = "6px"; bl.append(d); }
   renderDgSide(S, unclean);
+  renderBundleScore(S);
   renderVias(S);
   const rl = $("dgruns"); rl.textContent = "";
   const maxR = Math.max(1, ...DG.index.map((x) => x.opens));
@@ -25051,10 +25112,46 @@ function renderVias(S) {
   if (rows.length > 14) { const d = el("details"); d.append(el("summary", null, `${rows.length - 14} more boards`)); const c = el("div", "col"); c.style.gap = "7px"; c.style.marginTop = "8px"; for (const b of rows.slice(14)) c.append(row(b)); d.append(c); box.append(d); }
   box.append(el("div", "note", "A dot after a name: the board isn't clean (click it to see it below). Needless: our vias on nets the order test puts on one layer; the designer's count on the same nets is the fair comparison."));
 }
+
+function renderBundleScore(S) {
+  const tot = $("dgbstot"), box = $("dgbs"); tot.textContent = ""; box.textContent = "";
+  const V = S.via_plan && S.via_plan.bundle_score;
+  const rows = S.boards.filter((b) => b.via_plan && b.via_plan.bundle_score && b.via_plan.bundle_score.bundles);
+  if (!V || !V.bundles || !rows.length) { box.append(el("div", "empty", "No bundle score for this run yet: the autopsy from pcb 8.5 on adds it (Run the autopsy).")); return; }
+  const stat = (n, label) => { const sp = el("span"); sp.append(el("b", null, n), document.createTextNode(label)); return sp; };
+  const pc = (x) => (x === null || x === undefined ? "?" : Math.round(x * 100) + "%");
+  const pl = (n, w) => w + (n === 1 ? "" : "s");
+  tot.append(stat(pc(V.score), "bundle score"), stat(fmtn(V.bundles), `${pl(V.bundles, "bundle")} of ${fmtn(V.wires)} wires`),
+    stat(fmtn(Math.round(V.kept_mm || 0)), `mm kept of the designers' ${fmtn(Math.round(V.designer_mm || 0))}`),
+    stat(`${fmtn(V.ours_vias_grouped)}/${fmtn(V.ours_vias)}`, "our bundle vias in rows"),
+    stat(`${fmtn(V.designer_vias_grouped)}/${fmtn(V.designer_vias)}`, "the designers'"));
+  rows.sort((a, b) => ((b.via_plan.bundle_score.designer_mm || 0) - (a.via_plan.bundle_score.designer_mm || 0)));
+  const mx = Math.max(1, ...rows.map((b) => Math.max(b.via_plan.bundle_score.designer_mm || 0, b.via_plan.bundle_score.ours_mm || 0)));
+  const row = (b) => {
+    const v = b.via_plan.bundle_score, r = el("div", "mrow wide"), pb = el("div", "pairbar");
+    pb.append(track("designer", (v.designer_mm || 0) / mx, `the designer: ${Math.round(v.designer_mm || 0)} mm side by side`),
+      track("kept", (v.kept_mm || 0) / mx, `we keep ${Math.round(v.kept_mm || 0)} mm of it`));
+    r.append(el("span", "bn", b.name + (b.clean ? "" : " ·")), pb,
+      el("span", "r", `${pc(v.score)} · in rows ${fmtn(v.ours_vias_grouped)}/${fmtn(v.ours_vias)}, designer ${v.designer_vias_grouped ?? "?"}/${v.designer_vias ?? "?"}`));
+    r.title = `${b.name}: ${v.bundles} ${pl(v.bundles, "bundle")} of ${v.wires} wires (${v.mirrored || 0} mirrored). The designer runs them ${Math.round(v.designer_mm || 0)} mm side by side; ` +
+      `we keep ${Math.round(v.kept_mm || 0)} mm of that (${pc(v.score)}). Their vias: ours ${v.ours_vias} (${v.ours_vias_grouped} in rows), the designer's ${v.designer_vias ?? "?"} (${v.designer_vias_grouped ?? "?"} in rows).`;
+    r.style.cursor = "pointer"; r.onclick = () => { if (!b.clean) { dgBoard = b.board; dgPick = null; renderDiag(); } };
+    return r;
+  };
+  for (const b of rows.slice(0, 14)) box.append(row(b));
+  if (rows.length > 14) { const d = el("details"); d.append(el("summary", null, `${rows.length - 14} more boards`)); const c = el("div", "col"); c.style.gap = "7px"; c.style.marginTop = "8px"; for (const b of rows.slice(14)) c.append(row(b)); d.append(c); box.append(d); }
+  box.append(el("div", "note", "The score: of the length the designer runs each bundle's neighbouring wires side by side, the share we keep (at most the designer's, bundle by bundle). In a row: a bundle via with another of the same bundle within 2 mm. A dot after a name: the board isn't clean (click it to see it below)."));
+}
 function renderBundles(B) {
   const box = $("dgbund"); box.textContent = "";
-  const v = B && B.via_plan; if (!v || !(v.top_bundles || []).length) return;
-  box.append(el("span", "note", "Bundles on this board (the order test):"));
+  const v = B && B.via_plan; if (!v) return;
+  const bs = v.bundle_score;
+  if (bs && (bs.list || []).length) {
+    box.append(el("span", "note", `Bundles on this board (pins next to each other at both ends): ${fmtn(bs.bundles)}; bundle score ${bs.score === null || bs.score === undefined ? "?" : Math.round(bs.score * 100) + "%"}`));
+    for (const r of bs.list) box.append(el("span", null, `${r.a} to ${r.b}: ${fmtn(r.wires)} wires, ${r.order === "mirrored" ? "mirrored" : r.order === "same" ? "same order" : "mixed order"}; side by side ours ${fmtn(Math.round(r.ours_mm || 0))} mm, the designer ${r.designer_mm === null || r.designer_mm === undefined ? "?" : fmtn(Math.round(r.designer_mm))} mm; vias ${fmtn(r.ours_vias)} (${fmtn(r.ours_vias_grouped)} in rows), the designer's ${r.designer_vias ?? "?"} (${r.designer_vias_grouped ?? "?"} in rows)`));
+  }
+  if (!(v.top_bundles || []).length) return;
+  box.append(el("span", "note", "The order test (8.4): which connections between two parts keep their order"));
   for (const r of v.top_bundles) box.append(el("span", null, `${r.a} to ${r.b}: ${r.n} connections, ${r.one_layer} in order (one layer), ${r.crossers} out of order; we kept ${r.ours_one_layer} on one layer, the designer ${r.designer_one_layer ?? "?"}`));
 }
 function renderDgSide(S, unclean) {
@@ -26544,6 +26641,9 @@ board is. Plain code, no model: run it with the project's Python (it needs numpy
     uv run python tools/autopsy.py board <routed.kicad_pcb> --input <input.kicad_pcb> [--designer <raw.kicad_pcb>]
     uv run python tools/autopsy.py partial <half-routed.kicad_pcb> --input <input.kicad_pcb>   the partial score
     uv run python tools/autopsy.py summary [<run id>]                the newest autopsy in a few lines
+    uv run python tools/autopsy.py bundles <input.kicad_pcb> [--routed <board>] [--designer <raw.kicad_pcb>]
+                                      the board's bundles (pcb 8.5: adjacent pins to adjacent pins, in the same or
+                                      mirrored order) and how a routed board keeps them side by side: the bundle score
 
 Each open connection gets one cause: free (a path existed on one layer: the router stopped before it), via (only
 through a layer change, and a via fits: layer assignment), wires (blocked by other nets' wires and vias: order or
@@ -27726,11 +27826,229 @@ def via_plan(b, bi, d, input_path, seg_in, cross):
            "bundle_one_layer": {"order_test": sum(r["one_layer"] for r in rows), "ours": sum(r["ours_one_layer"] for r in rows),
                                 "designer": sum(r["designer_one_layer"] for r in rows) if des_1 is not None else None},
            "needless_xy": [[round(v[0], 2), round(v[1], 2)] for v in ours[:3000]]}
+    try:
+        res["bundle_report"] = bundle_report(b, d, bi, input_path, seg_in)
+    except Exception as e:  # noqa: BLE001 - the via plan stands without it
+        res["bundle_report_error"] = f"{type(e).__name__}: {str(e)[:200]}"
     if d:
         res["designer_needless_vias"] = sum(1 for v in d["vias"] if v[4] and d["nets"][v[4]] in planar)
         planes = _planes(d)
         res["plane_layers"] = sorted(planes)
         res["signal_mm_on_planes"] = {"ours": _signal_mm(b, planes), "designer": _signal_mm(d, planes)} if planes else None
+    return res
+
+
+
+# ------------------------------------------------------------------ bundles (pcb 8.5)
+# A bundle, the owner's way: wires that start next to each other and end next to each other. A run of connections
+# between two parts in which each one's pins are adjacent (within about two pin pitches, one skipped pin allowed) to the
+# next one's on BOTH parts; same order or mirrored. Wires from different places that only meet later are never a bundle.
+# For each bundle, on our board and on the designer's: how far its neighbouring wires run side by side (same layer,
+# parallel, within a few track pitches), its vias, and how many of them change layer together (a via row).
+def _parts(input_path):
+    """part reference -> its pad centres (from the same placement maths as parse_board)."""
+    parts = {}
+    for items in _pad_owners(input_path).values():
+        for x, y, ref in items:
+            parts.setdefault(ref, []).append((x, y))
+    return parts
+
+
+def _pitch(pts):
+    best = 1e9
+    for i in range(len(pts)):
+        for j in range(i + 1, min(len(pts), i + 400)):
+            d = math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1])
+            if 0.2 < d < best:
+                best = d
+    return best if best < 1e9 else 2.54
+
+
+def _axis(pts):
+    """The principal direction of a set of points (unit vector)."""
+    n = len(pts)
+    mx = sum(p[0] for p in pts) / n
+    my = sum(p[1] for p in pts) / n
+    sxx = sum((p[0] - mx) ** 2 for p in pts)
+    syy = sum((p[1] - my) ** 2 for p in pts)
+    sxy = sum((p[0] - mx) * (p[1] - my) for p in pts)
+    ang = 0.5 * math.atan2(2 * sxy, sxx - syy)
+    return math.cos(ang), math.sin(ang)
+
+
+def find_bundles(bi, input_path, seg_in, gap=2.2, min_size=3):
+    """The bundles of a board: [{a, b, nets (in order along part a), order: same|mirrored|mixed, pitch_a, pitch_b}]."""
+    owners = _pad_owners(input_path)
+    parts = _parts(input_path)
+    pitch = {}
+    pairs = {}
+    for s in seg_in:
+        oa, ob = _near(owners, s[0], s[1]), _near(owners, s[2], s[3])
+        if not oa or not ob or oa[2] == ob[2] or _is_power(bi["nets"][s[4]]):   # signals only: a ground net isn't a bundle
+            continue
+        key = tuple(sorted((oa[2], ob[2])))
+        ea, eb = ((s[0], s[1]), (s[2], s[3])) if oa[2] == key[0] else ((s[2], s[3]), (s[0], s[1]))
+        pairs.setdefault(key, []).append((ea, eb, bi["nets"][s[4]]))
+    out = []
+    for (ra, rb), items in pairs.items():
+        if len(items) < min_size:
+            continue
+        for r in (ra, rb):
+            if r not in pitch:
+                pitch[r] = _pitch(parts.get(r) or [])
+        pa, pb = pitch[ra] * gap, pitch[rb] * gap
+        parent = list(range(len(items)))
+
+        def find(i):
+            while parent[i] != i:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
+        for i in range(len(items)):
+            for j in range(i + 1, len(items)):
+                (a1, b1, _n1), (a2, b2, _n2) = items[i], items[j]
+                if math.hypot(a1[0] - a2[0], a1[1] - a2[1]) <= pa and math.hypot(b1[0] - b2[0], b1[1] - b2[1]) <= pb:
+                    parent[find(i)] = find(j)
+        groups = {}
+        for i in range(len(items)):
+            groups.setdefault(find(i), []).append(items[i])
+        for g in groups.values():
+            nets = []
+            for it in g:
+                if it[2] and it[2] not in nets:
+                    nets.append(it[2])
+            if len(nets) < min_size:
+                continue
+            ux, uy = _axis([it[0] for it in g])
+            vx, vy = _axis([it[1] for it in g])
+            g = sorted(g, key=lambda it: it[0][0] * ux + it[0][1] * uy)
+            pos_b = [it[1][0] * vx + it[1][1] * vy for it in g]
+            inc = sum(1 for i in range(len(pos_b) - 1) if pos_b[i + 1] > pos_b[i])
+            dec = len(pos_b) - 1 - inc
+            order = "same" if dec == 0 else "mirrored" if inc == 0 else "mixed"
+            seq = []
+            for it in g:
+                if it[2] and it[2] not in seq:
+                    seq.append(it[2])
+            out.append({"a": ra, "b": rb, "nets": seq, "wires": len(g), "order": order,
+                        "pitch_a": round(pitch[ra], 3), "pitch_b": round(pitch[rb], 3),
+                        "ends_a": [[round(it[0][0], 2), round(it[0][1], 2)] for it in g],
+                        "ends_b": [[round(it[1][0], 2), round(it[1][1], 2)] for it in g]})
+    out.sort(key=lambda r: -r["wires"])
+    return out
+
+
+def _segs_by_net(bb):
+    by = {}
+    for tr in bb["tracks"]:
+        nm = bb["nets"][tr[6]]
+        if nm:
+            by.setdefault(nm, []).append((tr[0], tr[1], tr[2], tr[3], tr[4], tr[5]))
+    return by
+
+
+def _pt_seg(px, py, s):
+    dx, dy = s[2] - s[0], s[3] - s[1]
+    L2 = dx * dx + dy * dy
+    t = 0.0 if L2 < 1e-12 else max(0.0, min(1.0, ((px - s[0]) * dx + (py - s[1]) * dy) / L2))
+    return math.hypot(px - (s[0] + t * dx), py - (s[1] + t * dy))
+
+
+def _side_by_side(segs1, segs2, clearance=0.15, step=0.25, pitch=0.0):
+    """mm of net 1's wire that runs beside net 2's: same layer, parallel within 20 degrees, within 2.5 track pitches
+    (or 1.2 pin pitches: wires that run on at the pitch they left the pins with are together too)."""
+    if not segs1 or not segs2:
+        return 0.0
+    cell = 2.0
+    grid = {}
+    for s in segs2:
+        for gx in range(int(min(s[0], s[2]) // cell) - 1, int(max(s[0], s[2]) // cell) + 2):
+            for gy in range(int(min(s[1], s[3]) // cell) - 1, int(max(s[1], s[3]) // cell) + 2):
+                grid.setdefault((gx, gy, s[5]), []).append(s)
+    tot = 0.0
+    for s in segs1:
+        L = math.hypot(s[2] - s[0], s[3] - s[1])
+        if L < 1e-6:
+            continue
+        ux, uy = (s[2] - s[0]) / L, (s[3] - s[1]) / L
+        dmax = max(0.6, 2.5 * (s[4] + clearance), 1.2 * pitch)
+        n = max(1, int(L / step))
+        for k in range(n):
+            px, py = s[0] + ux * (k + 0.5) * L / n, s[1] + uy * (k + 0.5) * L / n
+            for o in grid.get((int(px // cell), int(py // cell), s[5]), ()):
+                Lo = math.hypot(o[2] - o[0], o[3] - o[1])
+                if Lo < 1e-6 or abs(ux * (o[2] - o[0]) / Lo + uy * (o[3] - o[1]) / Lo) < 0.94:
+                    continue
+                if _pt_seg(px, py, o) <= dmax:
+                    tot += L / n
+                    break
+    return tot
+
+
+def _via_groups(vias, radius=2.0):
+    """How many of these vias change layer together: a via with another of the bundle's within radius mm."""
+    n = 0
+    for i, v in enumerate(vias):
+        if any(j != i and math.hypot(v[0] - w[0], v[1] - w[1]) <= radius for j, w in enumerate(vias)):
+            n += 1
+    return n
+
+
+def bundle_report(b, d, bi, input_path, seg_in, limit=60):
+    """Each bundle on our board and on the designer's: side by side mm, vias, vias in rows; the board's bundle score
+    (the share of the designer's side-by-side length we keep, bundle by bundle, capped at the designer's)."""
+    bundles = find_bundles(bi, input_path, seg_in)
+    ours_by, des_by = _segs_by_net(b), (_segs_by_net(d) if d else None)
+    ours_v, des_v = {}, {}
+    for v in b["vias"]:
+        ours_v.setdefault(b["nets"][v[4]], []).append(v)
+    for v in (d["vias"] if d else []):
+        des_v.setdefault(d["nets"][v[4]], []).append(v)
+    rows, keep_sum, des_sum, ours_sum = [], 0.0, 0.0, 0.0
+    for bd in bundles[:limit]:
+        nets = bd["nets"]
+        pp = min(bd["pitch_a"], bd["pitch_b"])
+        o_sbs = sum(_side_by_side(ours_by.get(nets[i]), ours_by.get(nets[i + 1]), pitch=pp) for i in range(len(nets) - 1))
+        r = {k: bd[k] for k in ("a", "b", "wires", "order", "pitch_a", "pitch_b")}
+        r["nets"] = nets[:40]
+        r["ours_mm"] = round(o_sbs, 1)
+        ov = [v for nm in nets for v in ours_v.get(nm, [])]
+        r["ours_vias"], r["ours_vias_grouped"] = len(ov), _via_groups(ov)
+        if des_by is not None:
+            d_sbs = sum(_side_by_side(des_by.get(nets[i]), des_by.get(nets[i + 1]), pitch=pp) for i in range(len(nets) - 1))
+            dv = [v for nm in nets for v in des_v.get(nm, [])]
+            r["designer_mm"] = round(d_sbs, 1)
+            r["designer_vias"], r["designer_vias_grouped"] = len(dv), _via_groups(dv)
+            keep_sum += min(o_sbs, d_sbs)
+            des_sum += d_sbs
+        ours_sum += o_sbs
+        rows.append(r)
+    res = {"bundles": len(bundles), "wires": sum(x["wires"] for x in bundles),
+           "mirrored": sum(1 for x in bundles if x["order"] == "mirrored"), "ours_mm": round(ours_sum, 1),
+           "ours_vias": sum(r["ours_vias"] for r in rows), "ours_vias_grouped": sum(r["ours_vias_grouped"] for r in rows),
+           "list": rows}
+    if des_by is not None:
+        res["designer_mm"] = round(des_sum, 1)
+        res["kept_mm"] = round(keep_sum, 1)
+        res["score"] = round(keep_sum / des_sum, 3) if des_sum > 0 else None
+        res["designer_vias"] = sum(r.get("designer_vias", 0) for r in rows)
+        res["designer_vias_grouped"] = sum(r.get("designer_vias_grouped", 0) for r in rows)
+    return res
+
+
+def bundles_only(input_path, routed_path=None, designer_path=None):
+    """8.5: a board's bundles (adjacent pins to adjacent pins, in the same or mirrored order); given a routed board (or
+    only the designer's), how each bundle is kept side by side, its vias, and the bundle score."""
+    bi = parse_board(Path(input_path))
+    seg_in = ratsnest(bi, max_pads=5000)
+    found = find_bundles(bi, input_path, seg_in)
+    if not routed_path and not designer_path:
+        return {"bundles": len(found), "wires": sum(x["wires"] for x in found), "list": found}
+    b = parse_board(Path(routed_path or designer_path))
+    d = parse_board(Path(designer_path)) if designer_path and Path(designer_path).exists() else None
+    res = bundle_report(b, d, bi, input_path, seg_in, limit=500)
+    for r, f in zip(res["list"], found):
+        r["ends_a"], r["ends_b"] = f["ends_a"], f["ends_b"]
     return res
 
 
@@ -27940,6 +28258,13 @@ def _vp_short(v):
                                  "signal_mm_on_planes")}
     out["top_bundles"] = [{k: r.get(k) for k in ("a", "b", "n", "one_layer", "crossers", "ours_one_layer", "designer_one_layer")}
                           for r in (v.get("top_bundles") or [])[:5]]
+    br = v.get("bundle_report")
+    if isinstance(br, dict):   # 8.5: bundles the owner's way (adjacent pins to adjacent pins)
+        out["bundle_report"] = {k: br.get(k) for k in ("bundles", "wires", "mirrored", "ours_mm", "designer_mm", "kept_mm", "score",
+                                                       "ours_vias", "ours_vias_grouped", "designer_vias", "designer_vias_grouped")}
+        out["bundle_report"]["list"] = [{k: r.get(k) for k in ("a", "b", "wires", "order", "ours_mm", "designer_mm", "ours_vias",
+                                                               "ours_vias_grouped", "designer_vias", "designer_vias_grouped")}
+                                        for r in (br.get("list") or [])[:8]]
     return out
 
 
@@ -27997,6 +28322,17 @@ def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=
             "order_test": sum((v.get("bundle_one_layer") or {}).get("order_test") or 0 for v in vp),
             "ours_one_layer": sum((v.get("bundle_one_layer") or {}).get("ours") or 0 for v in vp),
             "designer_one_layer": sum((v.get("bundle_one_layer") or {}).get("designer") or 0 for v in vp)}
+    brs = [v["bundle_report"] for v in vp if isinstance(v.get("bundle_report"), dict)]
+    if brs:   # 8.5: the run's bundle score: the designers' side-by-side length we keep, over all boards
+        des = sum(b.get("designer_mm") or 0 for b in brs)
+        vtot["bundles"] = {"boards": len(brs), "bundles": sum(b.get("bundles") or 0 for b in brs),
+                           "wires": sum(b.get("wires") or 0 for b in brs), "designer_mm": round(des, 1),
+                           "ours_mm": round(sum(b.get("ours_mm") or 0 for b in brs), 1),
+                           "kept_mm": round(sum(b.get("kept_mm") or 0 for b in brs), 1),
+                           "score": round(sum(b.get("kept_mm") or 0 for b in brs) / des, 3) if des else None,
+                           "ours_vias": sum(b.get("ours_vias") or 0 for b in brs), "ours_vias_grouped": sum(b.get("ours_vias_grouped") or 0 for b in brs),
+                           "designer_vias": sum(b.get("designer_vias") or 0 for b in brs),
+                           "designer_vias_grouped": sum(b.get("designer_vias_grouped") or 0 for b in brs)}
     bad = [x for x in boards if not x.get("clean")]   # a board the scorer calls clean counts for nothing (its "opens"
     tot = {c: sum((x.get("classes") or {}).get(c, 0) for x in bad) for c in CLASSES}   # are ones the designer left open)
     summary = {"run": run, "suite": suite, "made": time.strftime("%Y-%m-%dT%H:%M:%S"), "boards": boards, "totals": tot,
@@ -28039,6 +28375,12 @@ def main(argv=None):
     p.add_argument("board")
     p.add_argument("--input", required=True, help="the unrouted board (it says how many connections there are)")
     p.add_argument("--rules")
+    bu = sub.add_parser("bundles", help="a board's bundles (pcb 8.5: adjacent pins to adjacent pins, same or mirrored "
+                        "order) and how a routed board keeps them side by side")
+    bu.add_argument("input", help="the unrouted board")
+    bu.add_argument("--routed", help="a routed board: how it keeps each bundle")
+    bu.add_argument("--designer", help="the designer's board: what it keeps, and the bundle score")
+    bu.add_argument("--json", help="write the whole result here")
     s = sub.add_parser("summary", help="the newest autopsy of a run (or the newest of all), in a few lines")
     s.add_argument("run", nargs="?")
     s.add_argument("--out", default="runs/autopsy")
@@ -28051,6 +28393,23 @@ def main(argv=None):
         print(json.dumps({k: res.get(k) for k in ("opens", "classes", "power_opens", "vias", "live", "crossings", "rules", "seconds")}, indent=1))
         for o in res["list"][:40]:
             print(f"  {o['class']:7} {o['net'][:28]:28} {o['length']:6.1f} mm  at {o['a']}" + (f"  crossed by {', '.join(o['blockers'][:3])}" if o["blockers"] else ""))
+        return 0
+    if a.cmd == "bundles":
+        res = bundles_only(a.input, a.routed, a.designer)
+        if a.json:
+            Path(a.json).write_text(json.dumps(res, indent=1))
+        head = f"{res['bundles']} bundle{'' if res['bundles'] == 1 else 's'} of {res['wires']} wires (adjacent pins to adjacent pins)"
+        if res.get("score") is not None or "ours_mm" in res:
+            head += (f"; side by side: ours {res.get('ours_mm')} mm" + (f", the designer's {res['designer_mm']} mm, kept "
+                     f"{res['kept_mm']} (score {res['score']})" if "designer_mm" in res else ""))
+        print(head)
+        for x in res["list"][:40]:
+            line = f"  {x['a']:>6} -> {x['b']:<6} {x['wires']:3} wires  {x['order']:8} pitch {x['pitch_a']}/{x['pitch_b']} mm"
+            if "ours_mm" in x:
+                line += f"  ours {x['ours_mm']} mm, {x['ours_vias']} vias ({x['ours_vias_grouped']} in rows)"
+            if "designer_mm" in x:
+                line += f"  | designer {x['designer_mm']} mm, {x['designer_vias']} vias ({x['designer_vias_grouped']} in rows)"
+            print(line)
         return 0
     if a.cmd == "partial":
         res = autopsy(a.board, a.input, None, a.rules, crossings_budget=0)
@@ -28081,6 +28440,11 @@ def main(argv=None):
             print(f"  bundles (pcb 8.4): {vt['order_test']} connections can run side by side on one layer by the order test; "
                   f"we kept {vt['ours_one_layer']} so, the designers {vt['designer_one_layer']}; needless vias: ours "
                   f"{vt['needless_vias']}, the designers' on the same nets {vt['designer_needless_vias']}")
+        bt = vt.get("bundles") or {}
+        if bt.get("bundles"):
+            print(f"  bundles (pcb 8.5, adjacent pins to adjacent pins): {bt['bundles']} bundle{'' if bt['bundles'] == 1 else 's'} of {bt['wires']} wires; the designers "
+                  f"keep {bt['designer_mm']} mm side by side, we keep {bt['kept_mm']} mm of it (score {bt['score']}); vias on them: "
+                  f"ours {bt['ours_vias']} ({bt['ours_vias_grouped']} in rows), the designers' {bt['designer_vias']} ({bt['designer_vias_grouped']} in rows)")
         for bb in sorted([y for y in s["boards"] if y.get("opens")], key=lambda y: -y["opens"])[:12]:
             v = bb.get("vias") or {}
             print(f"  {bb['board'][:40]:40} {bb['opens']:4} open  " + " ".join(f"{k} {n}" for k, n in bb["classes"].items() if n)
@@ -28142,7 +28506,7 @@ ROLE = os.environ.get("PCB_ROLE", "")
 CYCLE = os.environ.get("PCB_CYCLE", "")
 
 LEVERS = {
-    "core": "our own bundle router (the bundle core)",
+    "core": "our own router, plan first (8.5): find the bundles, plan their paths, layers and via rows, lay them; Freerouting for the single wires",
     "learn": "a learned model on the GPU",
     "finish": "finishing and repair after routing",
     "group": "which wires travel together, and in what order",
@@ -28481,7 +28845,7 @@ def cmd_exp(a):
             die("the Freerouting step is frozen (program.md, How we work): its settings (retries, passes, windows, "
                 "trims) get bug fixes only. Give --bugfix \"<what is broken, with the evidence>\" if it is one. Not frozen: "
                 "its time (the time plan, 8.2: --lever time) and its via cost, preferred directions and which layers carry "
-                "signals (the via plan, 8.4: --lever layers). Otherwise put the effort into the bundle core or the learning bet.")
+                "signals (the via plan, 8.4: --lever layers). Otherwise put the effort into the plan-first core (8.5) or the learning bet.")
         if a.budget > 6 and not (a.why_budget or "").strip():
             die("more than 6 builder steps needs --why-budget \"...\" (split it into experiments with their own checks "
                 "if you can)")
@@ -29000,6 +29364,12 @@ def diagnosis_lines():
         out.append(f"  bundles and vias (8.4): {vp.get('order_test')} connections can run side by side on one layer by the order "
                    f"test; we kept {vp.get('ours_one_layer')} so, the designers {vp.get('designer_one_layer')}; vias on nets one "
                    f"layer could carry: ours {vp.get('needless_vias')}, the designers' {vp.get('designer_needless_vias')}")
+    bt = vp.get("bundles") or {}
+    if bt.get("bundles"):
+        out.append(f"  bundles (8.5: adjacent pins to adjacent pins): {bt.get('bundles')} bundle{'' if bt.get('bundles') == 1 else 's'} of {bt.get('wires')} wires; the "
+                   f"designers keep {bt.get('designer_mm')} mm of them side by side, we keep {bt.get('kept_mm')} mm (bundle score "
+                   f"{bt.get('score')}); their vias in rows: ours {bt.get('ours_vias_grouped')} of {bt.get('ours_vias')}, the "
+                   f"designers' {bt.get('designer_vias_grouped')} of {bt.get('designer_vias')}")
     out.append("  Name the cause and boards you attack (--target); judge by how that cause moves.")
     return out
 
@@ -29207,7 +29577,7 @@ if __name__ == "__main__":
 #==> BEGIN lead81.md
 ---
 name: lead
-description: Research director of the PCB routing sandbox (pcb 8.1). Answers the owner's directives, runs the experiments (at most 3 open) against the failures the autopsy names, turns them into tasks, keeps STATUS.md short. Use for planning and reviewing, not for implementation.
+description: Research director of the PCB routing sandbox (pcb 8.5). Answers the owner's directives, runs the experiments (at most 3 open) against the failures the autopsy names, turns them into tasks, keeps STATUS.md short. Use for planning and reviewing, not for implementation.
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, Agent(summarizer, Explore)
 model: opus
 effort: high
@@ -29259,7 +29629,11 @@ PLAN: about 15 tool calls; read what these steps name, not more.
      preferred directions and which layers carry signals (the via plan, 8.4, `--lever layers`): the autopsy's bundles
      and vias (which signals the order test says run side by side on one layer, how many we and the designer kept so,
      our vias on nets one layer could carry against the designer's, signal wire on the designer's plane layers) are
-     targets like the four causes.
+     targets like the four causes. The main bet is the plan-first core (8.5, `--lever core`; program.md Direction,
+     docs/PCB_BUNDLES.md): a bundle is the wires whose pins sit next to each other at both ends (same or mirrored
+     order), planned as one ribbon before any wire is laid; it may change layer as a group, through a row of vias, as
+     often as it needs to pass under or over other routes. Its measure is the bundle score (`tools/autopsy.py bundles`,
+     the brief's "bundles (8.5)" line): the share of the designer's side-by-side length we keep, and vias in rows.
 4. Tasks (beads), so nobody waits: for each open experiment its next builder task, `bd create "[E<n>] <imperative
    title>" -l role:builder -p <0-2> -d "<goal; inputs; done when; budget>"` (or update the open one). The main bet gets
    at least every other builder step. For each version waiting for the Referee, a referee task "[E<n>] score <version>"
@@ -29274,7 +29648,7 @@ owner. Keep what you write short and in plain words.
 #==> BEGIN builder81.md
 ---
 name: builder
-description: Builds the routers (the bundle core; the Freerouting line's bug fixes and step snapshots), the learning code and the data pipeline, one experiment at a time, and registers each version with its map. Use for implementation tasks in router/, data/, registry/, tests/ and scripts/.
+description: Builds the routers (the plan-first core; the Freerouting line's bug fixes and step snapshots), the learning code and the data pipeline, one experiment at a time, and registers each version with its map. Use for implementation tasks in router/, data/, registry/, tests/ and scripts/.
 tools: Read, Grep, Glob, Bash, Write, Edit, LSP, WebSearch, WebFetch, Agent(summarizer, Explore)
 model: sonnet
 effort: high
@@ -29303,6 +29677,17 @@ Work:
   designer kept on one layer, our vias on nets one layer could carry against the designer's on the same nets, and the
   designer's plane layers with the signal wire we lay on them. A version that changes bundles, layers or vias reports
   these before and after on its target boards.
+- The plan-first core (8.5; docs/PCB_BUNDLES.md): a bundle is the wires whose pins sit next to each other at both ends,
+  in the same or mirrored order (`uv run python tools/autopsy.py bundles <input.kicad_pcb>` lists them with their pin
+  ends; in Python, load tools/autopsy.py with importlib and call bundles_only(input)). The core decides, before any
+  wire: each bundle's path, its layer on each stretch, and where it changes layer, always as a group through a row of
+  vias (as many times as it needs to pass under or over another route); then it lays each bundle as a ribbon straight
+  from its pins at the pin pitch, and Freerouting gets only the single wires, with the bundles fixed. Never route a
+  bundle's wires one by one and hope they meet. Its measure: the bundle score (`tools/autopsy.py bundles <input>
+  --routed <ours> --designer <raw>`: the designer's side-by-side length we keep, and vias in rows), before and after,
+  next to the open connections. Python and numpy first; when a measured profile shows the search is what takes the
+  time, its inner loop may move to C++ (a small extern "C" library built with g++ -O2 -shared by a script in scripts/,
+  loaded with ctypes: no new package). If g++ is missing, the lead asks the owner.
 - Know what fails before and after your change: `uv run python tools/autopsy.py board <routed.kicad_pcb> --input
   <input.kicad_pcb>` gives each open connection its cause (free, via, wires, walled) and the nets in its way. Your fast
   loop reports the target cause's count on the target boards, before and after, not just clean or not.
@@ -29818,4 +30203,241 @@ designer's board clean.
  "tasks": []
 }
 #==> END v84_seeds.json
+#==> BEGIN v85_plan.md
+@@@ program: Direction
+## Direction (the plan-first core, pcb 8.5, 2026-10-29)
+Changed with pcb 8.0 (the v8 plan, 2026-10-23) and pcb 8.5 (the plan-first core, 2026-10-29); why: docs/PCB_BUNDLES.md.
+The bets, in order of builder steps. The lead runs them as experiments (tools/lab.py), at most 3 open at once:
+1. Main bet: the plan-first core (docs/PCB_BUNDLES.md). It replaces the bundle core of 2026-10-23, whose groups ("nets
+   that share a part") took wires from different places that met for a short stretch. Its four steps:
+   a. Find the bundles: the wires whose pins sit next to each other at both ends, in the same or mirrored order
+      (tools/autopsy.py bundles).
+   b. Plan before any wire is laid: each bundle's path over a coarse grid of the board, its layer on each stretch, and
+      where it changes layer: always as a whole, through a row of vias, as often as it needs to pass under or over
+      another bundle or route. The plan keeps each passage within its room on every layer and costs length, layer
+      changes and crossings; all bundles are planned together.
+   c. Lay each bundle as a ribbon: out of its pins at the pin pitch, side by side for its whole length, its corners
+      together, its vias in a row.
+   d. Freerouting routes only the single wires, with the bundles fixed; then the finishing step.
+   It is judged like any version (clean boards, open connections) and by the bundle score: the share of the designer's
+   side-by-side length we keep, and vias in rows. It gets at least every other builder step. Milestones: P1 (its 2nd
+   builder step) the plan of karabas-nano drawn, finding the designer's bundles; P2 (4th) karabas-nano laid from the
+   plan, bundle score at least 0.6, no more open connections than Router v40; P3 (6th) fewer open connections than
+   Router v40 on half the boards with bundles.
+2. Learning bet (the GPU): what the designers bundle and where they change layer, learned from their boards (never the
+   hidden test's), to rank the core's plans; judged against the plain rule (adjacent pins to adjacent pins) on boards
+   it didn't train on. The search and value net over the core's choices (approved 2026-10-23) follows once the core
+   lays bundles.
+3. One more: the owner's newest directive that needs an experiment of its own; else speed (each answer in less time:
+   a profile of where the time goes, the fast loop on a small set in parallel, our slow code in C++).
+Frozen: the Freerouting step's search settings (retries, passes, windows, trims): bug fixes only. Router v40 stays the
+champion and the fallback until a core version beats it. Retired: the "share a part" groups; a bundle is defined by
+its pins.
+@@@ program: How we work
+## How we work (8.5)
+Changed with pcb 8.1 (the diagnosis plan, 2026-10-24; docs/PCB_V81.md), pcb 8.2 (the time plan, 2026-10-25;
+docs/PCB_TIME.md), pcb 8.4 (the via plan, 2026-10-26; docs/PCB_VIAS.md) and pcb 8.5 (the plan-first core, 2026-10-29;
+docs/PCB_BUNDLES.md). The 8.0 rules stand; the new ones are the first seven.
+- Diagnosis first: every scored run gets an autopsy (tools/autopsy.py: plain code, a few seconds a board). Each open
+  connection gets one cause: free (a path existed on one layer: the router stopped before it), via (only through a
+  layer change, and a via fits), wires (other nets' wires and vias block every way), walled (pads, keep-outs or the
+  edge wall it in at its width). With them: our vias against the designer's, how many connections cross and how many
+  crossings a split onto two layers leaves, the runtime against the cap. The lead's brief shows it (WHERE IT FAILS);
+  the owner's dashboard draws it (Diagnosis).
+- Every experiment names its target: the cause and the boards it attacks, with the numbers now. Its verdict reports
+  that cause before and after (lab.py exp verdict --diagnosis), and its lesson names the part that failed, with the
+  numbers. When nobody can say which part fails, the first experiment is a diagnose experiment: it measures, it
+  doesn't fix (budget 1 or 2; it doesn't count against the 3 open).
+- Time: a board gets time in proportion to its size (Goal contract), and a router uses it: every time limit inside it is
+  a share of the board's budget, never a fixed number of seconds, and a loop stops when it stops making progress (no
+  fewer open connections over its last two rounds), not on the clock. An open connection with a free path on a board
+  that stopped before its budget is the router quitting early; one on a board that used all of it is time: both are
+  targets (--lever time). Not enough time is not the limit we work on now.
+- Bundles, layers and vias: a designer decides before routing which wires run together and where they change layer,
+  and so does our core (8.5). A bundle is the wires whose pins sit next to each other at both ends, in the same or
+  mirrored order: wires that start together and stay together, never wires from different places gathered on the way.
+  It is planned and laid as one ribbon from its pins; when it must pass another route it changes layer as a group,
+  through a row of vias, as many times as it needs. The order test (8.4) says which connections between two parts keep
+  their order (side by side on one layer) and which cross. The autopsy reports per board the bundle score (the share
+  of the designer's side-by-side length we keep, bundle by bundle), the bundles' vias in rows, how many connections we
+  and the designer kept on one layer, our vias on nets one layer could carry, and signal wire on the designer's plane
+  layers. These are targets like the four causes (--lever core or layers), and a diagnosis, never a gain by
+  themselves. Freerouting's via cost, preferred directions and which layers carry signals are not frozen.
+- Speed (8.5): each board's time stays as the time plan set it; what gets faster is each answer. The builder's fast
+  loop runs its small set (the target boards and 5 clean ones) all at once, reuses a stage whose input and settings
+  haven't changed, and our own code that a profile shows is slow may move to C++ (a small library built with g++ and
+  loaded with ctypes: no new package). The Referee's scoring is unchanged.
+- Step snapshots: from 8.1 on, a router keeps the board after each of its stages when it runs with PCB_STAGES=1, so the
+  autopsy shows which stage loses which connections.
+- Learning: a model learns from labels that measure the board (the autopsy's causes; the partial score, "live
+  connections": the connections done plus the open ones that still have room, over all; the bundle score; the
+  designers' boards), not only whether a run came out clean. Its check compares it with a plain baseline on boards it
+  didn't train on, and it gets a model card (lab.py exp card): what it predicts, from what, the data, the baseline,
+  train and held-out numbers, and why it falls short.
+- Directives: every message from the owner (pcb tell, the dashboard) is a directive in lab/directives/. The lead answers
+  each new one at its next PLAN with its reading and its plan, whose first step runs that cycle or the next. No role
+  parks, defers or narrows a directive or queues it behind other work. The lead may ask one question when one is
+  unclear, and marks it done with the evidence; only the owner closes it.
+- Experiments: all work is an experiment in tools/lab.py: one idea, the change, the check, a budget of 2 to 6 builder
+  steps. An idea close to a past one is refused unless it says what is different. An experiment ends with the Referee's
+  verdict or a stop, and a one-line lesson. No plateau windows, park clauses or method lines.
+- Versions: every version is registered with its map (its stages, loops, settings and parent); the dashboard draws it
+  and what changed.
+- A gain, against its parent and the line's champion on the same suite and release: at least 2 more boards clean in
+  every run (or 1 more large board), no board lost that was clean in every run, no T0 or T1 failure added. At equal clean
+  boards, a better structure score (two of its numbers better, none worse) is a step forward. The Referee screens with
+  one run and confirms a gain with 2 more. The autopsy is a diagnosis, never a score: it doesn't decide a gain.
+- Promotion and the hidden test: as approved on 2026-10-16 (provisional champions; at most 4 hidden-test runs a month).
+  No autopsy, snapshot or model ever reads the hidden test's boards.
+- The scorer is frozen: no evaluator release, suite change or re-measuring unless the owner asks or a scorer bug makes a
+  board count wrongly.
+- Spend: pcb paces the day (pcb budget: $140 a day at list price unless the owner changes it); when it is used up, the
+  cycles wait for midnight. Steps stay lean: the lead reads the brief, the handoffs and what they point to.
+- Never idle: with nothing open, the lead starts the next bet of Direction. "WAITING FOR OWNER:" only when every open
+  experiment is blocked on the owner.
+- None of this needs the owner's approval beyond "Needs your approval".
+@@@ program: Approved by you (2026-10-29, 8.5)
+## Approved by you (2026-10-29, 8.5)
+The plan-first core; these need no request:
+- The plan-first core replaces the bundle core of 2026-10-23 as the main bet: bundles found from the pins (adjacent to
+  adjacent, same or mirrored order), planned with their paths, layers and via rows before any wire, laid as ribbons;
+  Freerouting routes only the single wires. A new router line for it (plan-core).
+- A bundle may change layer as many times as it needs, as a group, through a row of vias.
+- The bundle score in tools/autopsy.py and the lead's brief (pcb puts them in).
+- C++ for our own slow code: a small library built with the system's g++ and loaded with ctypes (no new package).
+  Installing g++, if it is missing, is the owner's.
+- The fast loop's small set, run all at once, and saved stages reused in the builder's runs; the Referee's scoring is
+  unchanged.
+@@@ doc: docs/PCB_BUNDLES.md
+# pcb 8.5: the plan-first core (approved 2026-10-29)
+
+## What you saw
+On karabas-nano (karabas-nano_karabas-nano-revB) the designer's bundling is plain to see: wires leave a part side by
+side, stay together for most of their length, and arrive at the other part in the same or the mirrored order. Ours
+start from different places, wiggle, and run in parallel for a short stretch somewhere in the middle. That isn't
+bundling, and it doesn't help.
+
+## What the lab had found
+- E198: on karabas-nano the designer keeps 138 of 236 pin-row wires in 26 groups; we keep 87 in 21. All 9 of its
+  wire-blocked opens are blocked by a group we split.
+- E201: Freerouting alone keeps 1 of 19 groups together, with 198 vias.
+- E200: ribbons fixed before Freerouting left 49 open connections against 22; E202: movable ribbons were ripped up
+  (18 of 19). What both lacked is what the plan adds: all bundles planned together, with room kept for the rest, and
+  layer changes as via rows.
+The lesson: bundling has to be decided before routing, for all bundles at once; Freerouting routes one wire at a time
+and can't do it.
+
+## A bundle
+The wires whose pins sit next to each other at both ends: neighbouring pins on one part going to neighbouring pins on
+another, in the same order or the mirrored one. Power and ground nets are not bundles. `uv run python tools/autopsy.py
+bundles <input.kicad_pcb>` lists a board's bundles with their pin ends.
+
+## The core, step by step
+1. Find the bundles (above).
+2. Plan: a coarse grid over the board (cells of a few mm, each with its room in lanes per layer once pads, keep-outs and
+   the edge are taken out). Each bundle's path runs over cells and layers. A layer change is a row of vias that has to
+   fit where it is put, and a bundle may change layer as often as it needs: it can start on the top layer, go under
+   another route through a via row, and come back up through another. All bundles are planned together, hardest
+   first, with a cost that rises in passages used over their room each round until none is over (negotiated
+   congestion, as in PathFinder). A bundle is never split.
+3. Lay each bundle as a ribbon from its pins at the pin pitch, corners together, its via rows staggered to fit.
+4. Freerouting routes the single wires, with the bundles fixed; then the finishing step.
+This is close to what the commercial tools do (Cadence Allegro's flow planning, Altium's ActiveRoute) and to the
+published bus planners (Wu, Ma and Wong, "An ILP-based automatic bus planner for dense PCBs", ASP-DAC 2013: 97.4% of
+buses routed against 84.7%).
+
+## The bundle score
+For each bundle and each pair of neighbouring wires in it: the length they run side by side (same layer, parallel,
+within about a track pitch or the pin pitch they left at), on our board and on the designer's. The score is the
+designer's side-by-side length we keep (bundle by bundle, at most the designer's), over the designer's total: 1 means
+we bundle everything the designer bundled. With it: the bundles' vias, and how many of them are in rows. It is in the
+Diagnosis tab and the lead's brief; like all of the autopsy, it is a diagnosis, never a gain by itself.
+
+## A neural net?
+Not first. The rule (adjacent pins to adjacent pins) finds the bundles, and planning them is a search, which is where
+the work is. A learned model comes in where the rule isn't enough: ranking plans and choosing where layers change,
+trained on the designers' boards with the bundle score as its label, and judged against the rule on boards it didn't
+train on.
+
+## C++?
+Not a port. A board takes up to 10,000 s because the time plan gives it that much and Freerouting (Java) uses it; the
+rest of pcb is a small share. Our core's search is new code, so its inner loop may be C++ once a profile shows it is
+the slow part (a small library built with g++, loaded with ctypes). The speed experiment also makes each answer
+faster: the fast loop's boards run all at once, and unchanged stages are reused.
+
+## Experiments started
+1. The plan-first core (main bet, 6 builder steps; P1 to P3 above).
+2. Speed: where the time goes, the fast loop in parallel, saved stages.
+3. Which bundles the designers keep: the finder against the designers' boards (a diagnosis).
+The 8.4 experiment "Bundle and layer plan before routing" is folded into the core.
+#==> END v85_plan.md
+#==> BEGIN v85_seeds.json
+{
+ "directives": [
+  {
+   "key": "core85",
+   "when": "2026-10-29T12:48:00",
+   "text": "Should we port to C or C++ for speed, given that boards take up to 10,000 s? For bundling, it's not about keeping wires close to each other; it's about taking wires that are already close to each other and keeping them together. Instead it seems you take wires from different spots that wiggle around and eventually bundle in parallel for a bit; this does not help. There should be more computation before routing about which wires can be bundled into groups and which layer they should go on. Look at karabas-nano_karabas-nano-revB: clear bundling, wires stay bundled for large portions, and mirroring. Really think about radical changes, maybe a model like a neural net that learns specifically about bundling with a clear scoring model, or something simpler. Then: do the plan-first core as pcb 8.5. The bundles don't have to be constrained to one layer: a bundle can take vias multiple times to go under other sections if needed, so it can start on one layer, then use a set of vias to move the bundle underneath or over another route.",
+   "note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's slow parts, after a profile. A learned model comes after the rule, to rank plans. The 8.4 experiment \"Bundle and layer plan before routing\" is folded into the core: stop it with its lesson (lab.py exp stop) unless its version is already with the Referee."
+  }
+ ],
+ "experiments": [
+  {
+   "key": "core",
+   "directive": "core85",
+   "lever": "core",
+   "line": "plan-core",
+   "budget": 6,
+   "title": "Plan-first core: bundles found from the pins, their paths, layers and via rows planned together, laid as ribbons, Freerouting for the single wires",
+   "hypothesis": "Router v40 routes one wire at a time, so wires that leave a part side by side split up, wander, and meet again only for a short stretch; the split bundles then wall in other wires (E198: on karabas-nano all 9 wire-blocked opens are blocked by a group we split). Finding the bundles from the pins, planning all of them together with their layers and via rows before any wire is laid, and laying them as ribbons leaves Freerouting only the single wires, with fewer open connections and the designer's bundling.",
+   "change": "A new router line, plan-core. (1) Bundles: tools/autopsy.py's bundles_only(input): wires whose pins sit next to each other at both ends, same or mirrored order. (2) Plan: a coarse grid over the board, each cell's room in lanes per layer; each bundle's path over cells and layers, a layer change being a row of vias that must fit, as many changes as it needs (it may go under another route and come back up); all bundles together, hardest first, with negotiated congestion (cells over their room cost more each round) until none is over; a bundle is never split. (3) Lay each bundle as a ribbon from its pins at the pin pitch, corners together, vias in a staggered row. (4) Freerouting routes the single wires with the bundles fixed; then Router v40's finishing step.",
+   "check": "P1 (step 2): the plan of karabas-nano and 3 more dev-v2 boards with bundles, written and drawn; the finder lists at least 80% of the bundles the designer keeps side by side. P2 (step 4): karabas-nano laid from the plan, with each board's budget under the release in force: bundle score at least 0.6 and at least twice Router v40's, at least half of the bundles' vias in rows, no more open connections than Router v40, no T0 or T1. P3 (step 6): fewer open connections than Router v40 on at least half of the dev-v2 boards with bundles (karabas-nano, Aleste, 120-channel, PSLab, ExG first), no board lost that v40 finishes clean; then the Referee's screen. A missed milestone goes in STATUS.md with what blocked it.",
+   "target": "wires: open connections blocked by bundles we split, on karabas-nano (E198: the designer keeps 138 of 236 pin-row wires in 26 bundles, we keep 87 in 21; all 9 wire-blocked opens are blocked by a bundle we split) and the large boards; the bundle score and vias in rows (tools/autopsy.py bundles; the brief's bundles (8.5) line)",
+   "new_task": {
+    "role": "builder",
+    "prio": 0,
+    "title": "Plan-first core P1: bundles from the pins, the plan with layers and via rows, drawn for karabas-nano",
+    "desc": "Goal: P1 of the plan-first core (the owner's directive; program.md Direction 1; docs/PCB_BUNDLES.md). In router/core/ (the new line plan-core): (a) bundles: load tools/autopsy.py with importlib and call bundles_only(input): each bundle's nets in order and its pin ends at both parts (same or mirrored). (b) The plan: a coarse grid over the board (cells of a few mm; each cell's room in lanes per layer once pads, keep-outs and the edge are taken out, at the rule set's width and gap); each bundle's path over cells and layers, where a layer change is a row of vias that must fit in its cell and a bundle may change layer as often as it needs (under another route and back up); all bundles planned together, hardest first (most wires, least room), negotiated congestion (cells over their room cost more each round) until no cell is over on any layer; a bundle is never split. Python and numpy first; time each part. (c) Write runs/builder/<exp>/<board>/plan.json (each bundle: its nets, cells, layer per stretch, via rows) and plan.png (the outline, the parts, each bundle's path in its layer's colour, via rows as bars). (d) On karabas-nano (karabas-nano_karabas-nano-revB) and 3 more dev-v2 boards with bundles: `uv run python tools/autopsy.py bundles <input> --designer <raw>` gives the bundles the designer keeps side by side; report how many the finder lists, and where the plan's layer per stretch and layer changes match the designer's. Done when the plan is written and drawn for the 4 boards, with those numbers and each part's time in the handoff; the next step (P2) lays the ribbons. Budget: 2 builder steps."
+   }
+  },
+  {
+   "key": "speed",
+   "directive": "core85",
+   "lever": "infra",
+   "line": "",
+   "budget": 2,
+   "title": "Faster answers: where each board's time goes, the fast loop's boards all at once, saved stages reused",
+   "hypothesis": "A board takes up to 10,000 s because the time plan gives Freerouting that much and it uses it; a port of pcb to C++ wouldn't change that. What makes the work slow is that every answer waits for whole runs, one board after another. A profile says where the time goes; running the fast loop's boards at once and reusing unchanged stages makes each answer come in the time of its slowest board, without changing what the Referee scores.",
+   "change": "(1) A profile: Router v40 on karabas-nano, Aleste and 3 medium boards with PCB_STAGES=1: the time per stage (the snapshots' t_s) and, inside our own Python, per function (cProfile); written to runs/builder/<exp>/profile.json. (2) scripts/fastloop.py: runs a version on the target boards plus 5 clean ones all at once (as many as the PC's cores and memory allow), reuses a stage whose input board and settings hash the same as a saved one (in the builder's runs only), and prints one table: open connections by cause, bundle score, vias, time. (3) Where the profile shows our own code is slow, its inner loop in C++ (extern \"C\", built with g++ -O2 -shared by a script in scripts/, loaded with ctypes; no new package). The time per board and the Referee's scoring stay as they are.",
+   "check": "The fast loop answers on its set in about the time of its slowest board (not the sum); its numbers match a normal run's on the same boards within run-to-run noise; the profile names the slow parts; any code moved to C++ gives the same result and is at least 5 times faster.",
+   "target": "",
+   "new_task": {
+    "role": "builder",
+    "prio": 1,
+    "title": "Speed: profile where the time goes; scripts/fastloop.py runs the small set all at once with saved stages",
+    "desc": "Goal: each answer in less time (the owner asked about C++ for speed; docs/PCB_BUNDLES.md, C++?). (1) Profile Router v40 on karabas-nano, Aleste and 3 medium dev-v2 boards with PCB_STAGES=1: seconds per stage from stages/trace.jsonl, and cProfile of our own Python; write runs/builder/<exp>/profile.json and say in the handoff which share is Freerouting and which is ours. (2) scripts/fastloop.py <version> --boards <list> [--clean 5]: all boards at once (cap by cores and memory), a stage cache keyed by the hash of the stage's input board and settings (the builder's runs only, never the Referee's), one table of open connections by cause, bundle score (tools/autopsy.py bundles), vias and seconds. (3) If the profile shows our own code is slow, move that inner loop to C++ with ctypes (g++ -O2 -shared from a script in scripts/; check g++ --version first; if it is missing, write an RFC asking the owner to install it). Done when fastloop.py runs and its numbers match a normal run on 2 boards. Budget: 2 builder steps."
+   }
+  },
+  {
+   "key": "designers85",
+   "directive": "core85",
+   "lever": "diagnose",
+   "line": "",
+   "budget": 1,
+   "title": "Which bundles the designers keep: the 8.5 bundle finder on the designers' boards",
+   "hypothesis": "If the designers run most of what the finder lists (adjacent pins to adjacent pins) side by side, the rule is enough for the core's plan and a learned model only has to rank plans; where they don't, the misses say what the rule lacks.",
+   "change": "On the designers' boards of the learning corpus (split by author as in runs/builder/e076/splits.json; never the hidden test's): tools/autopsy.py bundles <unrouted copy> --designer <board>; per bundle, the share of its length the designer runs side by side, its layers, how often it changes layer and whether as a row.",
+   "check": "The share of the finder's bundles the designers keep side by side for most of their length, by board size; layer changes per bundle and the share done as a row; the kinds of misses (two-row connectors, buses split across sides, pairs), so the core's plan and the learning bet know what to trust.",
+   "target": "",
+   "new_task": {
+    "role": "builder",
+    "prio": 1,
+    "title": "Measure the 8.5 bundle finder against the designers' boards",
+    "desc": "Goal: know how far the rule 'adjacent pins to adjacent pins' describes the designers' bundling, and give the learning bet its labels (docs/PCB_BUNDLES.md). On the designers' boards of the learning corpus (split by author as in runs/builder/e076/splits.json; never the hidden test's): `uv run python tools/autopsy.py bundles <unrouted copy> --designer <board> --json <out>` for each; from the list, per bundle the designer's side-by-side mm over its wires' length, its vias and vias in rows. Report: the share of bundles kept side by side for most of their length, by board size; layer changes per bundle and the share done as a row; the kinds of misses. Write runs/builder/<exp>/bundles85.json and a short summary in the handoff. Budget: 1 builder step."
+   }
+  }
+ ],
+ "tasks": []
+}
+#==> END v85_seeds.json
 __PCB_EMBEDDED_DATA__
