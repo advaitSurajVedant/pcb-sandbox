@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 06:48 | referee | ok | 3 | 6/564 (75.7k) | 0 | 0 | 588fcf91 | The v41 screen (pcb-3zp4) is still running, and I haven't started on the e14 release (pcb… |
 | | logbook | | | | | | 95b2ee82 | run history and failures updated |
 
+job-wait e14-v40r2x-v55r1-20261028-123247 115
