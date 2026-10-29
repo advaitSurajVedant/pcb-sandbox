@@ -7,7 +7,7 @@
  "hypothesis": "If the designer's own vias, placed in the plain router's input as movable vias on the nets whose connections stay open needing a via, do not cut via opens, no via-site model can help and via-site learning stops; if they do, a via-site model trained on the designers' boards is worth building",
  "change": "No model. Default-off switch: before Freerouting, add the designer's vias (from the designer board the autopsy reads) on the nets with via-cause opens in v40's e14 run 1 autopsy, as movable vias the router may use, move or rip up (like E202's movable wires). Arms on PSLab and 120-channel-test, 1 run each, same time budget as v40: oracle (designer vias) and random (same nets and count, each via moved to a random legal spot within 5 mm). Control = v40's existing e14 runs on these boards (r1, r2 and the E191 repeats), no new control run. Aleste only in step 2 if step 1 is GO.",
  "check": "Per board and arm: via-cause opens, total opens, shorts, DRC errors (score + autopsy). GO for a via-site model if on both boards the oracle arm's via-cause opens are at least 30% below the lowest of v40's existing runs, beat the random arm, and total opens, shorts and errors are not above v40's highest run. Otherwise stop via-site learning; the lesson says whether the sites or the router's use of them failed (how many offered vias the router kept).",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "E084 put learned spots into our finisher after routing, and E199 gave perfect labels of which connections need a via but no place for it. Nobody offered the router the designer's own via positions (perfect sites) in its input; this bounds every via-site model before training one.",
  "bugfix": "",
@@ -23,6 +23,12 @@
    "cycle": "20261029-015004-c1",
    "by": "builder",
    "note": "built router/fr_keepout/e204_vias.py + e204_launch.py. Offered vias (oracle=random count): PSLab 17 of 19 designer vias on 13 via-cause nets (2 dropped: break board clearance vs input pads); 120-channel 24 of 39 (15 dropped, same rule). DSN types all route (no protect/fix). DRC merged vs input: no…"
+  },
+  {
+   "when": "2026-10-29T05:00:26",
+   "cycle": "20261029-045351-c1",
+   "by": "builder",
+   "note": "launched e204-20261029-050022; running, log clean at launch"
   }
  ],
  "status": "running",
@@ -61,6 +67,12 @@
    "by": "lead",
    "cycle": "20261029-014445-c1",
    "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-29T04:57:40",
+   "by": "lead",
+   "cycle": "20261029-045351-c1",
+   "what": "budget +1: The 4 routes take 20-27 min each, over the 600 s foreground call, and the job slot was held by E202 until 11:50 UTC, so the launch is its own step; the lead reads the result at the next PLAN."
   }
  ],
  "directives": [

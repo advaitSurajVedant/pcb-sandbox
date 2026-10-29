@@ -1,0 +1,60 @@
+{
+ "id": "E205",
+ "title": "Designer-style layer discipline on karabas-nano: cheaper vias plus a main direction for each layer in Freerouting, so wires run straight and parallel and chang…",
+ "directive": "D013",
+ "line": "",
+ "lever": "layers",
+ "hypothesis": "On this 2-layer board the designer changes layer more often (555 vias vs our 426) and lays less track (9922 vs 11007 mm), the usual top-one-way, bottom-the-other style that keeps wires parallel. Freerouting with a cheaper via and a firm main direction per layer stops wires weaving across each other's way, so wire-blocked opens fall. E143 tried the opposite price (dearer vias plus directions): karabas 49 open vs 33.",
+ "change": "No new routing code: Router v40 unchanged except Freerouting's scoring options, passed the way E143's settings file and the via-second-pass direction prices pass them (router/fr_keepout/e143_settings.py, __main__.py --router.scoring.via_costs). Step 1 measures the designer's karabas board and our v40 e14-c2 board: per layer, share of track length running horizontal, vertical, diagonal; vias per connection; and sets two arms: A = via cost half of v40's plus a per-layer main direction matching the designer's split (against-direction cost raised); B = the same directions with v40's via cost. Launcher: 2 runs per arm, pool 4, e14 time plan, board rules, direct router.fr_keepout call like router/escape/e202_launch.py.",
+ "check": "GO for an arm if over its 2 runs mean opens <= 16.5 (25% under 22.0) AND mean wire-blocked opens <= 10 AND shorts 0 AND DRC <= 200 with no new type in both runs; report vias, track length and per-layer direction shares against the designer's (555 vias, 9922 mm). GO -> next step 3 confirm runs of that arm on karabas plus 2 other 2-layer dev boards as no-regression, then a version with its map. Else stop; the lesson says whether the direction shares moved toward the designer's and how opens moved by cause.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E143 raised the via cost with directions (karabas 49 vs 33); this lowers it, from the designer's own counts on karabas (555 vias vs our 426), and is D013's idea 4 (direction rules) after ideas 1-3 failed with pre-laid copper (E197, E200, E201, E202).",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-29T05:00:34",
+   "cycle": "20261029-045351-c1",
+   "by": "builder",
+   "note": "measure designer directions; build e205 launcher"
+  },
+  {
+   "when": "2026-10-29T05:06:53",
+   "cycle": "20261029-045351-c1",
+   "by": "builder",
+   "note": "dirs.json: designer F.Cu h45/v25/d30, B.Cu h30/v30/d40 (555 vias, 0.905/conn, 9922mm); v40 F.Cu h56/v15/d29, B.Cu h13/v57/d31 (426 vias, 0.695/conn, 11007mm). FR default top-H/bottom-V already matches; designer less directional than v40, so dir10 pushes further (dry A: F h86, B v89). v40 via 50, di…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T04:57:36",
+ "by": "lead",
+ "cycle": "20261029-045351-c1",
+ "similar": [
+  {
+   "id": "E143",
+   "score": 0.43
+  },
+  {
+   "id": "E142",
+   "score": 0.24
+  },
+  {
+   "id": "E185",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: 3 plain Router v40 runs average 22.0 opens, 14.7 blocked by other nets' wires; we use 426 vias and 11007 mm of track where the designer used 555 vias and 9922 mm (2 layers)",
+ "history": [
+  {
+   "when": "2026-10-29T04:57:36",
+   "by": "lead",
+   "cycle": "20261029-045351-c1",
+   "what": "created"
+  }
+ ]
+}
