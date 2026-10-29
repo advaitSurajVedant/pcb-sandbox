@@ -18,4 +18,7 @@ E181 (2026-10-27): same refusal (pcb-svfy), but the one extension was already sp
 took the last step (4/4) and the read would be step 5. Did: the launch step also writes a read script tested on an
 equal-time baseline dir (E180's v40 arm); next PLAN the lead runs that one command (informational) and stops the exp
 with the numbers; a GO goes to a new exp. Spec "code + launch in one step" never works: budget them as 2 steps.
+E199 (2026-10-29, 3rd case): spec "add pool, then launch" in one task (pcb-qau6) → refused again, 3 h of slot lost,
+and the builder filed a duplicate launch task. Spec any code change and its gpu-run launch as 2 tasks, the launch
+task blocked by the code task (bd dep add), never one; close the builder's duplicate, keep one FIRST task.
 Related: [[plan-train-code-uncommitted-launch-next-step-budget]], [[plan-duplicate-budget-correction-counts-as-extension]].
