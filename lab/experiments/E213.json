@@ -17,6 +17,12 @@
    "cycle": "20261029-121041-c1",
    "by": "builder",
    "note": "build guided wire-by-wire bundle router"
+  },
+  {
+   "when": "2026-10-29T12:57:32",
+   "cycle": "20261029-125148-c1",
+   "by": "builder",
+   "note": "Guided wires on karabas (b0.6 v8 k1.0): 74/87 laid, new DRC 0 (also P8000 pW: 0 new). Biggest loss class: too_far = 1192 of 2457 laid mm (49%): the neighbour wire is laid but not within the gap; kept 693 mm (28%), other_layer 304, near_pin 266, nb_unlaid 6. Score 0.154; vias in rows 77 of 150 vs de…"
   }
  ],
  "status": "running",
