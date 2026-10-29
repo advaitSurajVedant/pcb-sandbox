@@ -23,10 +23,18 @@
    "cycle": "20261029-091332-c1",
    "by": "builder",
    "note": "Arm a (v40 da9944fc) 0 errors on beast-phat/deskbot/flypi; arms b (today's tree, no switches) and c (PCB_E190=1) both 6/1/8 track_width errors, same Freerouting result. Cause: keepout.widen_ses_to_class default became the E169 gap rule after v40. Default restored to legacy=True. Fixed b clean on al…"
+  },
+  {
+   "when": "2026-10-29T09:46:02",
+   "cycle": "20261029-092757-c1",
+   "by": "builder",
+   "note": "Fixed tree + PCB_E190=1 (arm c): run 1 clean on beast-phat, deskbot, flypi (0 shorts, 0 opens, 0 errors; runs/builder/e208/arms_fixed-c1.json), run 2 clean earlier. Registered fr-keepout-v57 (parent v40; map = v40 + last pass, widen rule = v40's). Note: scripts/e208_arms.py needs uv run (system pyt…"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v57"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -55,6 +63,12 @@
    "by": "lead",
    "cycle": "20261029-091332-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T09:35:32",
+   "by": "builder",
+   "cycle": "20261029-092757-c1",
+   "what": "version fr-keepout-v57 registered"
   }
  ]
 }

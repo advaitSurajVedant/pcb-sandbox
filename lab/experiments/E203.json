@@ -17,6 +17,12 @@
    "cycle": "20261028-235523-c1",
    "by": "builder",
    "note": "run 3-board output check in foreground"
+  },
+  {
+   "when": "2026-10-29T09:46:02",
+   "cycle": "20261029-092757-c1",
+   "by": "builder",
+   "note": "3-board check of run-both on the fixed tree (dev-v2-rs2 with rules, runs/builder/e203/check_fixed.json): beast-phat clean (pick plan; v40 arm 9 errors), deskbot clean (pick plan; v40 arm 1 error, 91% done), flypi NOT clean: pick plan, 5 opens (T2 0.963), v40 arm 9 errors 10 opens. Plain v40 in the…"
   }
  ],
  "status": "scoring",
