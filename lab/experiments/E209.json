@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "to Claude, Oct 29 (pcb 8.5): the owner's plan",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T10:28:15",
+   "cycle": "20261029-102400-c1",
+   "by": "builder",
+   "note": "Step 1: bundles from pins, coarse-grid plan with layers and via rows, draw for 4 boards"
+  },
+  {
+   "when": "2026-10-29T10:38:27",
+   "cycle": "20261029-102400-c1",
+   "by": "builder",
+   "note": "P1 step 1 done: plan.py written, plans drawn for karabas, Aleste, srambo, P8000; overuse left (12/154/58/124 edges), via rows far fewer than designer; see handoff"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
