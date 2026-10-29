@@ -11,8 +11,21 @@
  "why_budget": "1 step arm R and its counts; 1 data set and baseline map; 1 training job and card; 1 arm M in the planner; 1 spare.",
  "why_new": "E063 trained a route-map net on 10 boards for single connections and E098's corridor net failed on its layer output; E215 showed the layer is not the block. E217 measured the block: pads (65%). This trains on about 379 designers' bundle boards, predicts bundle corridors past pad fields, and is judged by trunk wires laid against a pad-avoiding rule.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T16:36:23",
+   "cycle": "20261029-163307-c1",
+   "by": "builder",
+   "note": "arm R: pad-aware trunk plan, count wires laid on P8000/karabas"
+  },
+  {
+   "when": "2026-10-29T16:47:27",
+   "cycle": "20261029-163307-c1",
+   "by": "builder",
+   "note": "arm R built (trunk.py --r 1): narrowed ribbon vs polyline per bundle. P8000 15->20/57 (narrow-only 24), karabas 60->60/87 (narrow-only 55); 0 new DRC; table runs/builder/e218/arm_r.md. Informational."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
