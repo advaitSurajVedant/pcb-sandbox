@@ -11,8 +11,15 @@
  "why_budget": "oracle use test + labels; model on held-out authors; use in the core: one step each",
  "why_new": "E145 learned which nets hold one layer and forced it as a hard hold in Freerouting (failed); this tests the designer's layer per bundle trunk inside our own core first (oracle before model, E199 lesson), and only then learns it, against a direction rule",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T14:58:42",
+   "cycle": "20261029-145406-c1",
+   "by": "builder",
+   "note": "add trunk-layer flag (default/oracle/dir), run arms on karabas and P8000, per-bundle layer labels"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
