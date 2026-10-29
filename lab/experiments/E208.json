@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E190 tested the last pass and the Referee found the pass itself fine (free 54 to 27) but did not test where the three losses come from; E178 cleared v41's own read-back. New: measure the losses against the pinned v40 and today's tree with switches off, to name the shared code, then keep only the last pass on top of v40.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T09:16:54",
+   "cycle": "20261029-091332-c1",
+   "by": "builder",
+   "note": "find which arm drops beast-phat/deskbot/flypi"
+  },
+  {
+   "when": "2026-10-29T09:26:06",
+   "cycle": "20261029-091332-c1",
+   "by": "builder",
+   "note": "Arm a (v40 da9944fc) 0 errors on beast-phat/deskbot/flypi; arms b (today's tree, no switches) and c (PCB_E190=1) both 6/1/8 track_width errors, same Freerouting result. Cause: keepout.widen_ses_to_class default became the E169 gap rule after v40. Default restored to legacy=True. Fixed b clean on al…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

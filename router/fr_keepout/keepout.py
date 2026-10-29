@@ -259,10 +259,11 @@ def dsn_class_widths(dsn_text: str) -> dict:
     return out
 
 
-def widen_ses_to_class(ses_text: str, dsn_text: str, legacy: bool = False) -> tuple[str, int]:
+def widen_ses_to_class(ses_text: str, dsn_text: str, legacy: bool = True) -> tuple[str, int]:
     """v25 (pcb-qckl): Freerouting writes some wires a few um narrower than the net's class width (0.2498 for 0.254).
     v41 (E169): a wire within 10 um of the class width goes to it; a thinner one (Freerouting necked it to fit between
     pins) is widened only as far as the board clearance to other nets' wires, vias and pads allows (widen_gap).
+    E208: the default is the v25 rule again (legacy=True), as in v40; the E169 gap rule needs legacy=False.
     legacy=True: the v25 rule, every wire to the class width. Returns (text, wires widened)."""
     cw = dsn_class_widths(dsn_text)
     m = re.search(r"\(resolution\s+um\s+(\d+)\)", ses_text)
