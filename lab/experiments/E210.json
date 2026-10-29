@@ -17,6 +17,18 @@
    "cycle": "20261029-114147-c1",
    "by": "builder",
    "note": "profile from traces on disk + cProfile plan.py"
+  },
+  {
+   "when": "2026-10-29T13:20:01",
+   "cycle": "20261029-131613-c1",
+   "by": "builder",
+   "note": "build fastloop"
+  },
+  {
+   "when": "2026-10-29T13:23:05",
+   "cycle": "20261029-131613-c1",
+   "by": "builder",
+   "note": "scripts/fastloop.py built + smoke-tested on 3 clean boards (parallel, run+autopsy cache, one table); full 9-board run needs gpu-run after the driver commits router/fastloop_run.py; C++ port left: lead said port E213 guided A* only if the loop shows it slow"
   }
  ],
  "status": "running",
