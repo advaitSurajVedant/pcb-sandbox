@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 11:28 | referee | ok | 3 | 6/438 (74.9k) | 0 | 0 | c83dd8a6 | Job e13-v41-20261027-020609 is still running. Its heartbeat was 18 seconds old, and runs … |
 | | logbook | | | | | | 1d410138 | run history and failures updated |
 
+near-cap builder 75
