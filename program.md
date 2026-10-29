@@ -71,25 +71,39 @@ anything under .claude/ or ops/, and every test-suite run.
 - The bundle core (approved 2026-10-23) is starting.
 Milestone M2: more clean boards, from our own bundle core rather than from Freerouting's settings.
 
-## Direction (the v8 plan, 2026-10-23)
-Changed with pcb 8.0 (the v8 plan); why: docs/PCB_V8.md. The bets, in order of builder steps. The lead runs them as
-experiments (tools/lab.py), at most 3 open at once:
-1. Main bet: the bundle core (approved 2026-10-23; docs/PCB_BUNDLE_CORE_PLAN.md): our own router for bundles, with
-   Freerouting only for the single wires left; milestones M1 (by its 4th builder step), M2 (8th) and M3 (12th). It gets
-   at least every other builder step.
-2. Learning bet (the GPU), starting now rather than after the core: first a net that predicts, from a board (its parts,
-   pads, rules and connections), which connections end up open; trained on the stored scored runs and the designers'
-   boards (never the hidden test's) and judged on boards it didn't train on. Its first use: the core's order (hardest
-   bundles first) and which boards to work on. From M1 on: the search and value net over the core's moves (approved
-   2026-10-23).
-3. One more: the owner's newest directive that needs an experiment of its own; else placement for bundles (place-v2).
-Frozen: the Freerouting step and its settings (Router v40 stays the champion and the fallback): bug fixes only. Parked
-until the core is in: the grouping model.
+## Direction (the plan-first core, pcb 8.5, 2026-10-29)
+Changed with pcb 8.0 (the v8 plan, 2026-10-23) and pcb 8.5 (the plan-first core, 2026-10-29); why: docs/PCB_BUNDLES.md.
+The bets, in order of builder steps. The lead runs them as experiments (tools/lab.py), at most 3 open at once:
+1. Main bet: the plan-first core (docs/PCB_BUNDLES.md). It replaces the bundle core of 2026-10-23, whose groups ("nets
+   that share a part") took wires from different places that met for a short stretch. Its four steps:
+   a. Find the bundles: the wires whose pins sit next to each other at both ends, in the same or mirrored order
+      (tools/autopsy.py bundles).
+   b. Plan before any wire is laid: each bundle's path over a coarse grid of the board, its layer on each stretch, and
+      where it changes layer: always as a whole, through a row of vias, as often as it needs to pass under or over
+      another bundle or route. The plan keeps each passage within its room on every layer and costs length, layer
+      changes and crossings; all bundles are planned together.
+   c. Lay each bundle as a ribbon: out of its pins at the pin pitch, side by side for its whole length, its corners
+      together, its vias in a row.
+   d. Freerouting routes only the single wires, with the bundles fixed; then the finishing step.
+   It is judged like any version (clean boards, open connections) and by the bundle score: the share of the designer's
+   side-by-side length we keep, and vias in rows. It gets at least every other builder step. Milestones: P1 (its 2nd
+   builder step) the plan of karabas-nano drawn, finding the designer's bundles; P2 (4th) karabas-nano laid from the
+   plan, bundle score at least 0.6, no more open connections than Router v40; P3 (6th) fewer open connections than
+   Router v40 on half the boards with bundles.
+2. Learning bet (the GPU): what the designers bundle and where they change layer, learned from their boards (never the
+   hidden test's), to rank the core's plans; judged against the plain rule (adjacent pins to adjacent pins) on boards
+   it didn't train on. The search and value net over the core's choices (approved 2026-10-23) follows once the core
+   lays bundles.
+3. One more: the owner's newest directive that needs an experiment of its own; else speed (each answer in less time:
+   a profile of where the time goes, the fast loop on a small set in parallel, our slow code in C++).
+Frozen: the Freerouting step's search settings (retries, passes, windows, trims): bug fixes only. Router v40 stays the
+champion and the fallback until a core version beats it. Retired: the "share a part" groups; a bundle is defined by
+its pins.
 
-## How we work (8.4)
+## How we work (8.5)
 Changed with pcb 8.1 (the diagnosis plan, 2026-10-24; docs/PCB_V81.md), pcb 8.2 (the time plan, 2026-10-25;
-docs/PCB_TIME.md) and pcb 8.4 (the via plan, 2026-10-26; docs/PCB_VIAS.md). The 8.0 rules stand; the new ones are the
-first six.
+docs/PCB_TIME.md), pcb 8.4 (the via plan, 2026-10-26; docs/PCB_VIAS.md) and pcb 8.5 (the plan-first core, 2026-10-29;
+docs/PCB_BUNDLES.md). The 8.0 rules stand; the new ones are the first seven.
 - Diagnosis first: every scored run gets an autopsy (tools/autopsy.py: plain code, a few seconds a board). Each open
   connection gets one cause: free (a path existed on one layer: the router stopped before it), via (only through a
   layer change, and a via fits), wires (other nets' wires and vias block every way), walled (pads, keep-outs or the
@@ -105,20 +119,27 @@ first six.
   fewer open connections over its last two rounds), not on the clock. An open connection with a free path on a board
   that stopped before its budget is the router quitting early; one on a board that used all of it is time: both are
   targets (--lever time). Not enough time is not the limit we work on now.
-- Bundles, layers and vias: a designer decides before routing which signals run together and where layers change. The
-  order test (tools/autopsy.py) does it the same way: the connections between two parts that keep their order across
-  run side by side on one layer with no via (a bundle); only the ones out of order change layer, as their own group,
-  with their vias in a row. The autopsy reports per board how many we and the designer kept on one layer, our vias on
-  nets one layer could carry against the designer's on the same nets, and signal wire on the designer's plane layers.
-  These are targets like the four causes (--lever layers). Freerouting's via cost, preferred directions and which
-  layers carry signals are no longer frozen.
+- Bundles, layers and vias: a designer decides before routing which wires run together and where they change layer,
+  and so does our core (8.5). A bundle is the wires whose pins sit next to each other at both ends, in the same or
+  mirrored order: wires that start together and stay together, never wires from different places gathered on the way.
+  It is planned and laid as one ribbon from its pins; when it must pass another route it changes layer as a group,
+  through a row of vias, as many times as it needs. The order test (8.4) says which connections between two parts keep
+  their order (side by side on one layer) and which cross. The autopsy reports per board the bundle score (the share
+  of the designer's side-by-side length we keep, bundle by bundle), the bundles' vias in rows, how many connections we
+  and the designer kept on one layer, our vias on nets one layer could carry, and signal wire on the designer's plane
+  layers. These are targets like the four causes (--lever core or layers), and a diagnosis, never a gain by
+  themselves. Freerouting's via cost, preferred directions and which layers carry signals are not frozen.
+- Speed (8.5): each board's time stays as the time plan set it; what gets faster is each answer. The builder's fast
+  loop runs its small set (the target boards and 5 clean ones) all at once, reuses a stage whose input and settings
+  haven't changed, and our own code that a profile shows is slow may move to C++ (a small library built with g++ and
+  loaded with ctypes: no new package). The Referee's scoring is unchanged.
 - Step snapshots: from 8.1 on, a router keeps the board after each of its stages when it runs with PCB_STAGES=1, so the
   autopsy shows which stage loses which connections.
 - Learning: a model learns from labels that measure the board (the autopsy's causes; the partial score, "live
-  connections": the connections done plus the open ones that still have room, over all; the designers' boards), not
-  only whether a run came out clean. Its check compares it with a plain baseline on boards it didn't train on, and it
-  gets a model card (lab.py exp card): what it predicts, from what, the data, the baseline, train and held-out numbers,
-  and why it falls short.
+  connections": the connections done plus the open ones that still have room, over all; the bundle score; the
+  designers' boards), not only whether a run came out clean. Its check compares it with a plain baseline on boards it
+  didn't train on, and it gets a model card (lab.py exp card): what it predicts, from what, the data, the baseline,
+  train and held-out numbers, and why it falls short.
 - Directives: every message from the owner (pcb tell, the dashboard) is a directive in lab/directives/. The lead answers
   each new one at its next PLAN with its reading and its plan, whose first step runs that cycle or the next. No role
   parks, defers or narrows a directive or queues it behind other work. The lead may ask one question when one is
@@ -239,3 +260,15 @@ The via plan; these need no request:
   board the designer's plane layers may be closed to signals). Its other settings stay frozen.
 - Our own bundle and layer plan before routing, handed to Freerouting or our bus router; measuring which signals the
   designers bundle on their boards (never the hidden test's).
+
+## Approved by you (2026-10-29, 8.5)
+The plan-first core; these need no request:
+- The plan-first core replaces the bundle core of 2026-10-23 as the main bet: bundles found from the pins (adjacent to
+  adjacent, same or mirrored order), planned with their paths, layers and via rows before any wire, laid as ribbons;
+  Freerouting routes only the single wires. A new router line for it (plan-core).
+- A bundle may change layer as many times as it needs, as a group, through a row of vias.
+- The bundle score in tools/autopsy.py and the lead's brief (pcb puts them in).
+- C++ for our own slow code: a small library built with the system's g++ and loaded with ctypes (no new package).
+  Installing g++, if it is missing, is the owner's.
+- The fast loop's small set, run all at once, and saved stages reused in the builder's runs; the Referee's scoring is
+  unchanged.
