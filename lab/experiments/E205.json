@@ -23,6 +23,12 @@
    "cycle": "20261029-045351-c1",
    "by": "builder",
    "note": "dirs.json: designer F.Cu h45/v25/d30, B.Cu h30/v30/d40 (555 vias, 0.905/conn, 9922mm); v40 F.Cu h56/v15/d29, B.Cu h13/v57/d31 (426 vias, 0.695/conn, 11007mm). FR default top-H/bottom-V already matches; designer less directional than v40, so dir10 pushes further (dry A: F h86, B v89). v40 via 50, di…"
+  },
+  {
+   "when": "2026-10-29T06:05:17",
+   "cycle": "20261029-055918-c1",
+   "by": "builder",
+   "note": "launched e205-20261029-060505"
   }
  ],
  "status": "running",
