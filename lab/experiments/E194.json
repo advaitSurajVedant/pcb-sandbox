@@ -61,9 +61,27 @@
    "by": "lead",
    "cycle": "20261028-074528-c1",
    "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-28T17:52:15",
+   "by": "builder",
+   "cycle": "20261028-174745-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
  ],
  "directives": [
   "D009"
- ]
+ ],
+ "card": {
+  "task": "ranks open connections by how likely they need a via (share of 3 repeat runs)",
+  "inputs": "E167 via-open features, size as per-board ranks",
+  "label": "open_frac of via cause over 3 repeat runs per connection; done_other dropped",
+  "data": "40 boards, 16801 connections, 279 positive; 4 folds by board; targets PSLab,120ch,Aleste held out",
+  "metric": "AUC / top-50 recall",
+  "baseline_name": "crossing count",
+  "why_failed": "Aleste AUC 0.44 (crossing 0.80); only 279 positives; soft labels are run noise; fold AUC below E167 one-run model 0.80",
+  "baseline": 0.58,
+  "train": 0.8,
+  "heldout": 0.71
+ }
 }
