@@ -35,6 +35,12 @@
    "cycle": "20261029-132426-c1",
    "by": "builder",
    "note": "launch 9-board run, job fastloop-v40-20261029-132835 (--jobs 5)"
+  },
+  {
+   "when": "2026-10-29T16:31:44",
+   "cycle": "20261029-162700-c1",
+   "by": "builder",
+   "note": "read fast loop vs v40 e14 refs; slow stages table"
   }
  ],
  "status": "running",

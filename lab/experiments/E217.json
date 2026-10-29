@@ -19,11 +19,11 @@
    "note": "name blockers of failed trunks; order swaps"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bundle plan's paths are the part that fails, not the order: other nets' pads block 37 of 54 failed trunk wires (P8000 31 of 37 incl. 2 holes, karabas-nano 6 of 17), earlier trunks only 15 (28%, below the half the check needed); laying the failed bundle first laid more in 3 of 5 pairs (+2, +6, +6; karabas 0 and -2). Next: pad-aware plan paths, with order as a second effect.",
  "created": "2026-10-29T15:16:33",
  "by": "lead",
  "cycle": "20261029-151450-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261029-151450-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T16:28:57",
+   "by": "lead",
+   "cycle": "20261029-162700-c1",
+   "what": "stopped: The bundle plan's paths are the part that fails, not the order: other nets' pads block 37 of 54 failed trunk wires (P8000 31 of 37 incl. 2 holes, karabas-nano 6 of 17), earlier trunks only 15 (28%, below the half the check needed); laying the failed bundle first laid more in 3 of 5 pairs (…"
   }
- ]
+ ],
+ "ended": "2026-10-29T16:28:57"
 }

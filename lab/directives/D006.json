@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Spend more effort on the data and the training method for the network, looking at similar programs, before training.",
- "plan": "E215 (designer's trunk layer) was NO-GO: layer is not what blocks the core's trunks (57 vs 60 of 87 on karabas-nano), so no model trained. Next, E217 measures what blocks each failed trunk and whether laying bundles in another order fixes it; if order fixes most, the next learning step learns bundle order from those swap results; first step: builder task after the full-route build.",
+ "reading": "Spend more effort on the data and the training method for the network (what data, how much, how to format and feed it, how to score it, what environment), looking at similar programs, before training.",
+ "plan": "E217 found what blocks the bundle plan: other nets' pads block 65% of failed bundle wires, earlier bundles 28%, so order is not the thing to learn. E218 trains on the designers' boards where bundles pass pad rows (starting from the corridor network of E076, trained on 900 designers' boards), and steers the bundle plan with it, judged against a plain pad-avoiding rule on boards it never saw. First step: the builder builds the plain rule and counts bundle wires laid, right after launching the bundle full-route test.",
  "question": "",
  "experiments": [
   "E076",
@@ -47,7 +47,8 @@
   "E211",
   "E212",
   "E215",
-  "E217"
+  "E217",
+  "E218"
  ],
  "result": "",
  "owner_note": "",
@@ -435,6 +436,18 @@
    "by": "lead",
    "cycle": "20261029-151450-c1",
    "what": "read: E215 (designer's trunk layer) was NO-GO: layer is not what blocks the core's trunks (57 vs 60 of 87 on karabas-nano), so no model trained. Next, E217 measures what blocks each failed trunk and whether laying bundles in another order fixes it; if order fixes most, the next learning step learns…"
+  },
+  {
+   "when": "2026-10-29T16:29:23",
+   "by": "lead",
+   "cycle": "20261029-162700-c1",
+   "what": "experiment E218: Bundle paths past pads, learned from designers: a corridor map trained on about 379 designers' boards steers the core's trunk plan through pad fields, against…"
+  },
+  {
+   "when": "2026-10-29T16:29:33",
+   "by": "lead",
+   "cycle": "20261029-162700-c1",
+   "what": "read: E217 found what blocks the bundle plan: other nets' pads block 65% of failed bundle wires, earlier bundles 28%, so order is not the thing to learn. E218 trains on the designers' boards where bundles pass pad rows (starting from the corridor network of E076, trained on 900 designers' boards),…"
   }
  ]
 }

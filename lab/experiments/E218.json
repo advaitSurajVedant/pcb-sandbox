@@ -1,0 +1,47 @@
+{
+ "id": "E218",
+ "title": "Bundle paths past pads, learned from designers: a corridor map trained on about 379 designers' boards steers the core's trunk plan through pad fields, against…",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The core plans trunk paths straight through other nets' pads. A map learned from where designers run their bundles past pad rows (around a chip, one wire per pin gap, or on the other side under SMD pads) gets more trunks laid than a plain rule that only avoids pads at ribbon width.",
+ "change": "Arm R (plain baseline, built first; the main bet can use it at once): the trunk planner treats other nets' pads per layer (through-hole pads and holes on every layer) inflated by half the ribbon width plus clearance as walls; where no path fits, the ribbon narrows to the widest sub-ribbon that passes. Arm M: a small image model (U-Net-like, PyTorch on the GPU) trained on the designers' boards that have bundles: input rasters per layer at a fixed grid (other nets' pads, holes, board edge and keep-outs, the bundle's two pin ends), label = the designer's bundle copper per layer; trained on tiles with flips and rotations; its predicted corridor becomes the planner's path cost on top of arm R's walls. Held out: karabas-nano, P8000 and all dev-v2 boards.",
+ "check": "Arm R lays more trunk wires than today's planner on P8000 and karabas-nano (15 of 57, 60 of 87). Arm M's corridor map beats a pad-distance baseline map on held-out designers' boards (per-cell AUC), and in the planner lays at least as many trunk wires as arm R on both boards and more on one. Model card: train and held-out numbers.",
+ "budget": 5,
+ "why_budget": "1 step arm R and its counts; 1 data set and baseline map; 1 training job and card; 1 arm M in the planner; 1 spare.",
+ "why_new": "E063 trained a route-map net on 10 boards for single connections and E098's corridor net failed on its layer output; E215 showed the layer is not the block. E217 measured the block: pads (65%). This trains on about 379 designers' bundle boards, predicts bundle corridors past pad fields, and is judged by trunk wires laid against a pad-avoiding rule.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T16:29:23",
+ "by": "lead",
+ "cycle": "20261029-162700-c1",
+ "similar": [
+  {
+   "id": "E063",
+   "score": 0.44
+  },
+  {
+   "id": "E215",
+   "score": 0.39
+  },
+  {
+   "id": "E076",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "walled on P8000_WDC_Emulator, karabas-nano (core trunks): the trunk-only core lays 15 of 57 and 60 of 87 planned bundle wires; other nets' pads and holes block 37 of 54 failed trunk wires (P8000 31 of 37, karabas-nano 6 of 17), earlier trunks 15 (E217)",
+ "history": [
+  {
+   "when": "2026-10-29T16:29:23",
+   "by": "lead",
+   "cycle": "20261029-162700-c1",
+   "what": "created"
+  }
+ ]
+}
