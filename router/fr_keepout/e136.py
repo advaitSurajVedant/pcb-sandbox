@@ -373,6 +373,32 @@ def plan(in_pcb, out_pcb, required=None, budget_s=None, log=None):
     st = {"connections": len(conns), "pass1": 0, "pass2_lattice": 0, "pass2_alone": 0, "left": 0, "vias": 0, "tracks": 0,
           "fail": defaultdict(int), "w": g.w, "clearance": g.c, "via_d": g.vd, "pitch": PITCH, "lattice_cells": g.kv, "mask_floor": g.mask_floor}
     left = []
+    if os.environ.get("E199_LIST"):   # E199 (default off): connections in this JSON list [{net,a,b}] are laid first, vias allowed (as pass 2); a failure goes on to pass 1 as usual
+        want = json.load(open(os.environ["E199_LIST"]))
+        key = {(w["net"], round(w["a"][0], 2), round(w["a"][1], 2), round(w["b"][0], 2), round(w["b"][1], 2)) for w in want}
+        key |= {(w["net"], round(w["b"][0], 2), round(w["b"][1], 2), round(w["a"][0], 2), round(w["a"][1], 2)) for w in want}
+        pre, rest = [], []
+        for c in conns:
+            k = (c["net"], round(c["a"][0], 2), round(c["a"][1], 2), round(c["b"][0], 2), round(c["b"][1], 2))
+            (pre if k in key else rest).append(c)
+        st["e199_listed"] = len(want)
+        st["e199_matched"] = len(pre)
+        st["e199_laid"] = 0
+        conns = []
+        for c in pre:
+            done = False
+            for lat in (True, False):
+                path, pa, pb, why = g.route(c["net"], c["a"], c["b"], True, lat, 8.0, 80000)
+                if path:
+                    nt, nv = g.lay(c["net"], path, pa, pb)
+                    st["e199_laid"] += 1
+                    st["vias"] += nv
+                    st["tracks"] += nt
+                    done = True
+                    break
+            if not done:
+                conns.append(c)
+        conns = rest + conns
     for c in conns:
         if budget_s and time.monotonic() - t0 > 0.6 * budget_s:
             c["why1"] = "time"
