@@ -23,6 +23,12 @@
    "cycle": "20261029-125148-c1",
    "by": "builder",
    "note": "Guided wires on karabas (b0.6 v8 k1.0): 74/87 laid, new DRC 0 (also P8000 pW: 0 new). Biggest loss class: too_far = 1192 of 2457 laid mm (49%): the neighbour wire is laid but not within the gap; kept 693 mm (28%), other_layer 304, near_pin 266, nb_unlaid 6. Score 0.154; vias in rows 77 of 150 vs de…"
+  },
+  {
+   "when": "2026-10-29T13:14:55",
+   "cycle": "20261029-130807-c1",
+   "by": "builder",
+   "note": "follower lane k=5/k=20 on karabas: laid 65/66 of 87 (was 74 at k1), new DRC 0, bundle score 0.147/0.145 (was 0.154), too_far 1178/1457 mm (was 1192), kept 318/313 mm (was 693 loss-table), vias in rows 79/89 of 154/172 (designer 126/198). Lane weight does not move too_far: the lane already follows t…"
   }
  ],
  "status": "running",
