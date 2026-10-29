@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "to Claude, Oct 29 (pcb 8.5): the owner's plan",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T11:25:22",
+   "cycle": "20261029-112112-c1",
+   "by": "builder",
+   "note": "measure finder bundles vs designer boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
