@@ -17,6 +17,12 @@
    "cycle": "20261028-122005-c1",
    "by": "builder",
    "note": "registered v55; replay done"
+  },
+  {
+   "when": "2026-10-28T23:52:15",
+   "cycle": "20261028-234749-c1",
+   "by": "builder",
+   "note": "fix run-both output copy, test via run_suite"
   }
  ],
  "status": "scoring",
