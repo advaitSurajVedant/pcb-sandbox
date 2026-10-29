@@ -7,3 +7,4 @@ metadata:
 A builder can log `lab.py exp step` at the start AND the end of one step; lab.py counts both (E209: 2/6 after step 1).
 **Why:** budgets and milestones (P1 at step 2, P2 at step 4) are counted by these notes, so a double log eats budget and shifts milestones; a 2nd "correction" later counts as the one extension ([[plan-duplicate-budget-correction-counts-as-extension]]).
 **How to apply:** count real steps from builder handoffs; write "log ONE step note at the end" in every builder spec; at budget, use the one extension with the double log as the reason, not a separate correction.
+Repeat 10-29 c114147: E209 double-logged a 3rd time after the +2 extension (7/8 logged, 4 real). The "ONE note" line was only in some specs → put "no start note" in EVERY spec of that exp; after the one extension, plan the last step as decisive and a follow-on exp if it falls short (no 2nd extension).

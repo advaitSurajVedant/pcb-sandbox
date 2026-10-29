@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "to Claude, Oct 29 (pcb 8.5): the owner's plan",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T11:46:02",
+   "cycle": "20261029-114147-c1",
+   "by": "builder",
+   "note": "profile from traces on disk + cProfile plan.py"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
