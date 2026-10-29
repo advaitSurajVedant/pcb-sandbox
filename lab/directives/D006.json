@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Think hard about the training data and the training method before training, and learn from similar programs, so the model learns something real.",
- "plan": "The noise test is done: one run's open count moves by 1 to 49 between repeats at the same setting, so the old labels were mostly chance. New experiment E194 labels each connection by how often it stayed open over 3 repeat runs, on 40 training boards including big ones, trains the via-need predictor on that, and must beat the plain crossing-count rule on boards it never saw before it is used in the router. First step this cycle: the builder launches the repeat runs.",
+ "plan": "The last model (labels averaged over 3 repeat runs) ranked worse than the older one-run model (0.71 vs 0.80, where 0.5 is chance) and worse than a plain wire-crossing count on the biggest board, so it is stopped. Before any more training, a test with perfect labels and no model: let the via-free route use vias up front exactly for the connections that truly needed one, on three boards. If even that does not cut those failures, predicting them is useless and the learning moves to another failure; if it does, the next model is trained for that use. First step this cycle.",
  "question": "",
  "experiments": [
   "E076",
@@ -40,7 +40,8 @@
   "E184",
   "E185",
   "E191",
-  "E194"
+  "E194",
+  "E199"
  ],
  "result": "",
  "owner_note": "",
@@ -350,6 +351,18 @@
    "by": "lead",
    "cycle": "20261028-074528-c1",
    "what": "read: The noise test is done: one run's open count moves by 1 to 49 between repeats at the same setting, so the old labels were mostly chance. New experiment E194 labels each connection by how often it stayed open over 3 repeat runs, on 40 training boards including big ones, trains the via-need pre…"
+  },
+  {
+   "when": "2026-10-28T17:55:35",
+   "by": "lead",
+   "cycle": "20261028-175346-c1",
+   "what": "experiment E199: Perfect-label test for via-need learning: does allowing vias up front for the connections that truly need one cut via opens?"
+  },
+  {
+   "when": "2026-10-28T17:55:59",
+   "by": "lead",
+   "cycle": "20261028-175346-c1",
+   "what": "read: The last model (labels averaged over 3 repeat runs) ranked worse than the older one-run model (0.71 vs 0.80, where 0.5 is chance) and worse than a plain wire-crossing count on the biggest board, so it is stopped. Before any more training, a test with perfect labels and no model: let the via-f…"
   }
  ]
 }

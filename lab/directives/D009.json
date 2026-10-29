@@ -4,8 +4,8 @@
  "when": "2026-10-24T15:31:02",
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
- "reading": "The network needs a score for partial progress, so a half-finished board counts partly, not as a plain fail.",
- "plan": "Each connection gets a partial label (the share of 3 repeat runs where it stayed open, and why), so a board's score is the sum over its connections, not clean or not clean. E194 builds those labels and trains on them; first step this cycle.",
+ "reading": "The model needs a score for partial progress: a half-finished board should score partially well, not zero.",
+ "plan": "Labels are per connection (did it stay open, and why), so a board's score is partial by construction. The model trained on them lost (stopped); next, a test with perfect labels checks whether the use of such a model helps at all before more training. The partial-score rule itself waits on your answer in the diagnosis-tool request (count an open connection as half); until then training uses open counts.",
  "question": "",
  "experiments": [
   "E076",
@@ -39,7 +39,8 @@
   "E184",
   "E185",
   "E191",
-  "E194"
+  "E194",
+  "E199"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -301,6 +302,12 @@
    "by": "lead",
    "cycle": "20261028-074528-c1",
    "what": "read: Each connection gets a partial label (the share of 3 repeat runs where it stayed open, and why), so a board's score is the sum over its connections, not clean or not clean. E194 builds those labels and trains on them; first step this cycle."
+  },
+  {
+   "when": "2026-10-28T17:55:59",
+   "by": "lead",
+   "cycle": "20261028-175346-c1",
+   "what": "read: Labels are per connection (did it stay open, and why), so a board's score is partial by construction. The model trained on them lost (stopped); next, a test with perfect labels checks whether the use of such a model helps at all before more training. The partial-score rule itself waits on you…"
   }
  ]
 }

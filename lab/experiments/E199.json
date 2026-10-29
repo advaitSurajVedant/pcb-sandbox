@@ -1,0 +1,48 @@
+{
+ "id": "E199",
+ "title": "Perfect-label test for via-need learning: does allowing vias up front for the connections that truly need one cut via opens?",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "If even perfect via-need labels do not cut via opens when the via-free plan allows vias up front for those connections, no via-need model can help and the learning bet must move to another failure",
+ "change": "No model. Oracle set per board = connections open with cause via in at least 2 of the 3 E194 repeat runs (runs/builder/e194/labels.jsonl). Run the via-free plan route on PSLab, 120-channel-test and Aleste in three arms at the same time budget: no up-front vias (control), vias allowed up front for the oracle set, vias allowed up front for a random set of the same size. Switch default off, new file or env switch only.",
+ "check": "Per board and arm: via-cause opens, total opens, shorts, DRC errors (autopsy + score). GO for a learning step if the oracle arm cuts via-cause opens by at least 30% on 2 of 3 boards, beats the random arm, and total opens, shorts and errors do not rise vs control. Otherwise stop via-need learning; the lesson names whether the plan's via handling or the label is the part that fails.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E194 and E167 measured only how well a model ranks; none tested whether vias up front for the right connections help the router at all. This uses perfect labels and no model, so it bounds every via-need model before more learning.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-28T17:55:35",
+ "by": "lead",
+ "cycle": "20261028-175346-c1",
+ "similar": [
+  {
+   "id": "E194",
+   "score": 0.51
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_PSLab, kitspace_120-channel-test, Aleste: 13, 16 and 28 opens need a via (v40 e14 r1); best learned ranking AUC .81/.75/.44 (E167, E194), crossing count .60/.50/.80; no use of any such ranking was ever tested",
+ "history": [
+  {
+   "when": "2026-10-28T17:55:35",
+   "by": "lead",
+   "cycle": "20261028-175346-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-28T17:55:59",
+   "by": "lead",
+   "cycle": "20261028-175346-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D009"
+ ]
+}

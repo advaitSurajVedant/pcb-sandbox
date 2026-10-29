@@ -25,11 +25,11 @@
    "note": "write via-need model check script, dry-run on partial boards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The model and its labels are the parts that failed. Averaging 3 repeat runs per connection (40 boards, 16801 connections, only 279 needing a via) made held-out ranking worse, not better: AUC .71 vs .80 for the one-run E167 model; on the targets e194/e167/crossing count: PSLab .64/.81/.60, 120ch .74/.75/.50, Aleste .44/.32/.80. On Aleste both models rank worse than chance while the plain crossing…",
  "created": "2026-10-28T07:48:39",
  "by": "lead",
  "cycle": "20261028-074528-c1",
@@ -67,6 +67,12 @@
    "by": "builder",
    "cycle": "20261028-174745-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-28T17:55:12",
+   "by": "lead",
+   "cycle": "20261028-175346-c1",
+   "what": "stopped: The model and its labels are the parts that failed. Averaging 3 repeat runs per connection (40 boards, 16801 connections, only 279 needing a via) made held-out ranking worse, not better: AUC .71 vs .80 for the one-run E167 model; on the targets e194/e167/crossing count: PSLab .64/.81/.60,…"
   }
  ],
  "directives": [
@@ -83,5 +89,6 @@
   "baseline": 0.58,
   "train": 0.8,
   "heldout": 0.71
- }
+ },
+ "ended": "2026-10-28T17:55:12"
 }
