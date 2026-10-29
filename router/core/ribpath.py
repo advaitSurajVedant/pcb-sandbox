@@ -10,6 +10,7 @@ import pcbnew
 
 G = 0.25  # mm grid
 DEBUG = False
+FAR = 0   # E214 B2: pin-row exits hemmed in by pads: keep looking outward for a free start instead of giving up
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 STEP = [1.0, math.sqrt(2)] * 4
 
@@ -93,7 +94,7 @@ def find(field, layer, rad, nets, start, tip_dir_a, end, tip_dir_b, clr, edge_cl
     def sources1(c0, e_, r0, r1, sk=0.0):
         out = []
         t = 0.9 if sk < 0.05 else sk + 0.95 + rad + clr
-        r1 = max(r1, t + (4.0 if sk > 0.05 else 0.5))
+        r1 = max(r1, t + (4.0 if sk > 0.05 else (8.0 if FAR else 0.5)))
         r0 = max(r0, t)
         while t <= r1 + 1e-9:
             p = (c0[0] + e_[0] * t, c0[1] + e_[1] * t)
@@ -101,7 +102,7 @@ def find(field, layer, rad, nets, start, tip_dir_a, end, tip_dir_b, clr, edge_cl
             if not (0 <= i < field.nx and 0 <= j < field.ny):
                 break
             if ms[i, j]:
-                if sk > 0.05:   # two-row connector: pins hem the start in; the wires thread through on their own, so look further out
+                if sk > 0.05 or FAR:   # two-row connector: pins hem the start in; the wires thread through on their own, so look further out
                     t += G
                     continue
                 break

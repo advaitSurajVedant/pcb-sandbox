@@ -23,6 +23,12 @@
    "cycle": "20261029-132426-c1",
    "by": "builder",
    "note": "P1 built (router/core/trunk.py, scripts/e214_run.sh): karabas 59/87 laid (bar 70), 0 new DRC, kept share of own length 0.76 (bar .45), bundle score 0.265 (bar .30; E213 .154; v40 .422 on all its wires), vias in rows 92/120. P8000 15/57 (E213 21), 1 new copper_sliver. Failing part: trunk fit (karaba…"
+  },
+  {
+   "when": "2026-10-29T14:24:23",
+   "cycle": "20261029-141331-c1",
+   "by": "builder",
+   "note": "step 2: two-pass/far-start/short-retry arms: karabas best 51/87 (A 59), P8000 best 14/57 (A 15); P1 fails, no full route"
   }
  ],
  "status": "running",
