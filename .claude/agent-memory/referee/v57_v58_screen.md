@@ -12,3 +12,4 @@ Lesson: tools/gpu-run must be alone in its Bash call (no cd/; prefix).
 10-29 12:10 check: job running, 3/46 boards each arm; nothing to do until done. NEXT poll.
 10-29 12:58 check: job running, nothing to do. NEXT poll.
 10-29 13:03 check: job running. NEXT poll.
+10-29 13:08 check: job running. NEXT poll.
