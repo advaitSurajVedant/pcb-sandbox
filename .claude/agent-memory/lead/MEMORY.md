@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: Referee job on version predating a shared-code fix (v56 c59c6b8d < E208 66a6bc35) → referee stops (lead --stop refused), re-register, 1 job both](plan_scoring_job_predates_shared_fix_stop_rereg.md) — 10-29
 - [PLAN: 2 versions lose SAME v40-clean boards (v41, e190-v1: beast-phat/deskbot/flypi), own change tried 0 → suspect tree drift vs pinned v40, 3-arm test (E208)](plan_same_small_boards_lost_by_two_versions_tree_drift.md) — 10-29
 - [PLAN: cheaper via hit designer's count (E205 karabas 593 vs 555) w/o cutting wire-blocked opens → test via PLACE (E207), not count; twice-extended exp's step → follow-on exp step 1](plan_count_vs_place_of_vias_karabas.md) — 10-29
 - [PLAN: designer via SITES GO (E204 PSLab via 14→1, 120ch 16→4) where via-need labels failed (E199); PSLab random total 17 ≤ oracle 19 → judge totals vs random, Aleste before model](plan_oracle_sites_go_where_labels_failed.md) — 10-29
