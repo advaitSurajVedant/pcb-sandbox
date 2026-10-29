@@ -596,3 +596,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 08:43 | referee | ok | 7 | 14/991 (193.3k) | 0 | 0 | b6d79e5b | Run 1's autopsy is written (13 boards unclean, 352 opens). The job is still on run 2, and… |
 | | logbook | | | | | | c8342f09 | run history and failures updated |
 
+job-wait e14-e190r1-20261028-235430 51
