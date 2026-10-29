@@ -15,6 +15,8 @@ import pcbnew
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "escape"))
 import e197_stubs as S  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ribpath as RP  # noqa: E402
 
 MM = S.MM
 ESC = 1.2  # mm: each ribbon runs straight out of its pin row this far before it turns
@@ -45,6 +47,33 @@ def clean(pts):
         res.append(b)
     res.append(out[-1])
     return res
+
+
+def octi(pts):
+    """replace each segment that is not a multiple of 45 degrees by a straight part and a 45-degree part (straight first,
+    the last segment diagonal first, so the ribbon leaves and arrives straight out of its pin row)"""
+    out = [pts[0]]
+    last = len(pts) - 2
+    for k, (a, b) in enumerate(zip(pts, pts[1:])):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        ax, ay = abs(dx), abs(dy)
+        if min(ax, ay) < 0.05 or abs(ax - ay) < 0.05:
+            out.append(b)
+            continue
+        sx, sy = (1 if dx > 0 else -1), (1 if dy > 0 else -1)
+        if ax > ay:
+            st, di = (sx * (ax - ay), 0.0), (sx * ay, sy * ay)
+        else:
+            st, di = (0.0, sy * (ay - ax)), (sx * ax, sy * ax)
+        first = di if k == last else st
+        out.append((a[0] + first[0], a[1] + first[1]))
+        out.append(b)
+    return out
+
+
+OCTI = True
+ASTAR = True
+FIELD = [None]
 
 
 class Poly:
@@ -152,8 +181,32 @@ def why_not(c, pad, a, b_, w, layer, others):
             return "edge"
     for osh, onet, olay in others:
         if onet != net and olay == layer and sh.Collide(osh, c.clr):
-            return "wire"
+            bb = osh.BBox()
+            return "wire@%.1f,%.1f" % (bb.GetCenter().x / MM, bb.GetCenter().y / MM)
     return ""
+
+
+def row_dir(raw, ends):
+    """unit vector leaving the pin row (the row's normal, on the side the plan heads to)"""
+    c0 = raw[0]
+    if len(ends) < 2:
+        return (0.0, 1.0)
+    sxx = sum((e[0] - c0[0]) ** 2 for e in ends)
+    syy = sum((e[1] - c0[1]) ** 2 for e in ends)
+    sxy = sum((e[0] - c0[0]) * (e[1] - c0[1]) for e in ends)
+    th = 0.5 * math.atan2(2 * sxy, sxx - syy)
+    e_ = (-math.sin(th), math.cos(th))
+    far = raw[min(3, len(raw) - 1)]
+    if (far[0] - c0[0]) * e_[0] + (far[1] - c0[1]) * e_[1] < 0:
+        e_ = (-e_[0], -e_[1])
+    return e_
+
+
+def fan_spread(ends, c0, e_, lp):
+    """largest sideways move a wire makes from its pad to its lane (pads sorted sideways, lanes at pitch lp)"""
+    q = sorted((e[0] - c0[0]) * (-e_[1]) + (e[1] - c0[1]) * e_[0] for e in ends)
+    n = len(q)
+    return max(abs(q[k] - (k - (n - 1) / 2) * lp) for k in range(n))
 
 
 def escape(raw, ends):
@@ -199,14 +252,40 @@ def lay_bundle(c, bd, accepted, grid):
     ca = (sum(e[0] for e in ea) / n, sum(e[1] for e in ea) / n)
     cb = (sum(e[0] for e in eb) / n, sum(e[1] for e in eb) / n)
     raw = build_poly(bd, ca, cb, grid)
-    # leave each pin row at a right angle: first and last leg run outward from the row, not along it
-    raw = escape(raw, ea)
-    raw = escape(raw[::-1], eb)[::-1]
-    pts = clean(raw)
+    pts = None
+    layers0 = [s["layer"] for s in plan["plan"]["stretches"]]
+    if ASTAR and FIELD[0] is not None:
+        w0 = max(c.width_of(nm) for nm in bd["nets"]) / MM
+        minp0 = w0 + c.clr / MM + 0.02
+        pit0 = [x for x in (bd.get("pitch_a"), bd.get("pitch_b")) if x]
+        lp0 = min(max(min(pit0) if pit0 else minp0, minp0), 3 * minp0)
+        rad = ((n - 1) * lp0 + w0) / 2 + 0.05
+        fld = FIELD[0]
+        ea_dir = row_dir(raw, ea)
+        eb_dir = row_dir(raw[::-1], eb)
+        lay0 = layers0[0]
+        pl = [pad_layer(p_) for p_ in pa + pb if pad_layer(p_)]
+        pref = max(set(pl), key=pl.count) if pl else lay0
+        for lay_try in dict.fromkeys([pref, lay0, "F.Cu" if lay0 == "B.Cu" else "B.Cu"]):
+            ra, rb = ESC + fan_spread(ea, ca, ea_dir, lp0) + 0.5, ESC + fan_spread(eb, cb, eb_dir, lp0) + 0.5
+            ptsA = RP.find(fld, lay_try, rad, set(bd["nets"]), ca, ea_dir, cb, eb_dir, c.clr / MM, c.edge_clr / MM, ra, rb, ra + 3.0, rb + 3.0)
+            if ptsA:
+                pts = clean(ptsA)
+                layers0 = [lay_try]
+                plan = dict(bd)
+                plan["plan"] = dict(bd["plan"], stretches=[dict(bd["plan"]["stretches"][0], layer=lay_try)], via_rows=[])
+                rep["astar"] = lay_try
+                break
+    if pts is None:
+        # leave each pin row at a right angle: first and last leg run outward from the row, not along it
+        raw = escape(raw, ea)
+        raw = escape(raw[::-1], eb)[::-1]
+        pts = clean(octi(clean(raw))) if OCTI else clean(raw)
     if len(pts) < 2:
         rep["why"] = "path too short"
         return [], [], rep
     P = Poly(pts)
+    rep["pts"] = [[round(q[0], 2), round(q[1], 2)] for q in pts]
     w = max(c.width_of(nm) for nm in bd["nets"]) / MM
     minp = w + c.clr / MM + 0.02
     pit = [x for x in (bd.get("pitch_a"), bd.get("pitch_b")) if x]
@@ -216,6 +295,8 @@ def lay_bundle(c, bd, accepted, grid):
     qa = [P.lateral(*ea[i]) for i in range(n)]
     qb = [P.lateral(*eb[i]) for i in range(n)]
     order = sorted(range(n), key=lambda i: qa[i])
+    rep["order_b"] = "same" if order == sorted(range(n), key=lambda i: qb[i]) else (
+        "rev" if order == sorted(range(n), key=lambda i: -qb[i]) else "mixed")
     rank = {i: r for r, i in enumerate(order)}
     off = {i: (rank[i] - (n - 1) / 2) * lp for i in range(n)}
     offv = {i: (rank[i] - (n - 1) / 2) * max(vp, lp) for i in range(n)}
@@ -283,7 +364,7 @@ def lay_bundle(c, bd, accepted, grid):
             wn = why_not(c, pa[i], a, b, w_iu, LAY[ly], accepted + newshapes)
             if wn:
                 good = False
-                rep.setdefault("fails", []).append(dict(wire=i, why=wn.split(" ")[0], hit=wn, layer=ly, at=len(newshapes),
+                rep.setdefault("fails", []).append(dict(wire=i, why=wn.split(" ")[0].split("@")[0], hit=wn, layer=ly, at=len(newshapes),
                                                         leg=[[round(p0[0], 2), round(p0[1], 2)], [round(p1[0], 2), round(p1[1], 2)]]))
                 break
             newshapes.append((S.seg_shape(a, b, w_iu), net, LAY[ly]))
@@ -305,6 +386,9 @@ def lay_bundle(c, bd, accepted, grid):
         for vp_ in vlist:
             vias.append((net, vp_))
         laid += 1
+    if laid and FIELD[0] is not None:
+        for ly_ in ({rep["astar"]} if rep.get("astar") else set(layers)):
+            FIELD[0].laid[ly_].append((pts, ((n - 1) * lp + w) / 2))
     rep["laid"], rep["vias"] = laid, len(vias)
     rep["rows"] = len(ev)
     rep["lane_pitch"] = round(lp, 3)
@@ -320,6 +404,7 @@ def main():
     src, planf, dst, repf = Path(a[0]), Path(a[1]), Path(a[2]), Path(a[3])
     plan = json.loads(Path(planf).read_text())
     c = S.Ctx(src)
+    FIELD[0] = RP.Field(c, MM) if ASTAR else None
     accepted = []
     allw, allv, reps = [], [], []
     for bd in plan["bundles"]:
