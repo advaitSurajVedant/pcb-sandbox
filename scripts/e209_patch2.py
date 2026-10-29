@@ -1,31 +1,36 @@
-p = "router/core/ribbons.py"
-L = open(p).read().split("\n")
-i0 = next(i for i, l in enumerate(L) if "# leave each pin row at a right angle" in l)
-i1 = next(i for i, l in enumerate(L) if l.strip() == "pts = clean(raw)")
-new = '''    # leave each pin row at a right angle: first and last leg run outward from the row, not along it
-    raw = escape(raw, ea)
-    raw = escape(raw[::-1], eb)[::-1]'''.split("\n")
-L[i0:i1] = new
-s = "\n".join(L)
-s = s.replace("def lay_bundle(", '''def escape(raw, ends):
-    """raw[0] = centre of the pins: put a tip ESC mm straight out of the pin row, drop path points behind the tip"""
-    c0 = raw[0]
-    if len(ends) < 2 or len(raw) < 3:
-        return raw
-    sxx = sum((e[0] - c0[0]) ** 2 for e in ends)
-    syy = sum((e[1] - c0[1]) ** 2 for e in ends)
-    sxy = sum((e[0] - c0[0]) * (e[1] - c0[1]) for e in ends)
-    th = 0.5 * math.atan2(2 * sxy, sxx - syy)
-    e_ = (-math.sin(th), math.cos(th))
-    far = raw[min(3, len(raw) - 1)]
-    if (far[0] - c0[0]) * e_[0] + (far[1] - c0[1]) * e_[1] < 0:
-        e_ = (-e_[0], -e_[1])
-    tip = (c0[0] + e_[0] * ESC, c0[1] + e_[1] * ESC)
-    rest = raw[1:]
-    while len(rest) > 1 and (rest[0][0] - c0[0]) * e_[0] + (rest[0][1] - c0[1]) * e_[1] < ESC + 0.2:
-        rest = rest[1:]
-    return [c0, tip] + rest
+p='router/core/ribpath.py'
+s=open(p).read()
+s=s.replace("reach1, reach1b, max_pops=400000):","reach1, reach1b, max_pops=400000, skip_a=(0.0, 0.0), skip_b=(0.0, 0.0)):")
+s=s.replace("""    def sources1(c0, e_, r0, r1):
+        out = []
+        t = 0.9
+""","""    def sources1(c0, e_, r0, r1, sk=0.0):
+        out = []
+        t = 0.9 if sk < 0.05 else sk + 1.0
+        r1 = max(r1, t + 0.5)
+        r0 = max(r0, t)
+""")
+s=s.replace("""    def sources(c0, e_, r0, r1):
+        both = sources1(c0, e_, r0, r1) + sources1(c0, (-e_[0], -e_[1]), r0, r1)
+        return both
+    srcs, tgts = sources(start, tip_dir_a, reach0, reach1), sources(end, tip_dir_b, reach0b, reach1b)""","""    def sources(c0, e_, r0, r1, sk):
+        return sources1(c0, e_, r0, r1, sk[0]) + sources1(c0, (-e_[0], -e_[1]), r0, r1, sk[1])
+    srcs, tgts = sources(start, tip_dir_a, reach0, reach1, skip_a), sources(end, tip_dir_b, reach0b, reach1b, skip_b)""")
+# the scan must pass over the outer row pads: break only when blocked beyond the skip
+s=s.replace("            if not (0 <= i < field.nx and 0 <= j < field.ny) or ms[i, j]:\n                break","            if not (0 <= i < field.nx and 0 <= j < field.ny) or ms[i, j]:\n                break")
+open(p,'w').write(s)
+p='router/core/ribbons.py'
+s=open(p).read()
+s=s.replace("""            ra, rb = ESC + fan_spread""","""            ska, skb = skips(ea, ca, ea_dir), skips(eb, cb, eb_dir)
+            ra, rb = ESC + fan_spread""")
+s=s.replace("ra + 3.0, rb + 3.0)","ra + 3.0, rb + 3.0, skip_a=ska, skip_b=skb)")
+s=s.replace("def fan_spread(","""def skips(ends, c0, e_):
+    \"\"\"how far the outermost pad centres reach out of the row centre along e_ (+side, -side); 0 for a single row\"\"\"
+    pr = [(e[0] - c0[0]) * e_[0] + (e[1] - c0[1]) * e_[1] for e in ends]
+    return (max(0.0, max(pr)), max(0.0, -min(pr)))
 
 
-def lay_bundle(''', 1)
-open(p, "w").write(s)
+def fan_spread(""",1)
+s=s.replace("eA = min(ESC, P.S[1]) if len(ea) >= 2 else 0.0","eA = (P.S[1] if max(skips(ea, ca, row_dir(raw, ea))) > 0.05 else min(ESC, P.S[1])) if len(ea) >= 2 else 0.0")
+s=s.replace("eB = min(ESC, P.len - P.S[-2]) if len(eb) >= 2 else 0.0","eB = (P.len - P.S[-2] if max(skips(eb, cb, row_dir(raw[::-1], eb))) > 0.05 else min(ESC, P.len - P.S[-2])) if len(eb) >= 2 else 0.0")
+open(p,'w').write(s)

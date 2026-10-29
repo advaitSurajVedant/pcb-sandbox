@@ -53,6 +53,12 @@
    "cycle": "20261029-112745-c1",
    "by": "builder",
    "note": "ribbons A* full-width centre line: karabas 36/87 laid (41%), aim 70 missed; 2-row ends and via rows left"
+  },
+  {
+   "when": "2026-10-29T12:00:40",
+   "cycle": "20261029-114931-c1",
+   "by": "builder",
+   "note": "Step 5: per-wire end legs (own A*, 0.05 mm grid) + 2-row start fix: karabas-nano 36 -> 39 of 87 laid (aim 70 missed), bundle score 0.134, 0 new DRC errors; P8000 9/57 (7 hole_clearance from the board's 4.25 mm NPTH rule, pre-existing in ribbons); no launch"
   }
  ],
  "status": "running",

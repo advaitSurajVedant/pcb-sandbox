@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "escape"))
 import e197_stubs as S  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ribpath as RP  # noqa: E402
+from ribleg import leg, WHY  # noqa: E402
 
 MM = S.MM
 ESC = 1.2  # mm: each ribbon runs straight out of its pin row this far before it turns
@@ -73,6 +74,8 @@ def octi(pts):
 
 OCTI = True
 ASTAR = True
+LEGS = True
+ACC = []
 FIELD = [None]
 
 
@@ -202,6 +205,12 @@ def row_dir(raw, ends):
     return e_
 
 
+def skips(ends, c0, e_):
+    """how far the outermost pad centres reach out of the row centre along e_ (+side, -side); 0 for a single row"""
+    pr = [(e[0] - c0[0]) * e_[0] + (e[1] - c0[1]) * e_[1] for e in ends]
+    return (max(0.0, max(pr)), max(0.0, -min(pr)))
+
+
 def fan_spread(ends, c0, e_, lp):
     """largest sideways move a wire makes from its pad to its lane (pads sorted sideways, lanes at pitch lp)"""
     q = sorted((e[0] - c0[0]) * (-e_[1]) + (e[1] - c0[1]) * e_[0] for e in ends)
@@ -267,8 +276,9 @@ def lay_bundle(c, bd, accepted, grid):
         pl = [pad_layer(p_) for p_ in pa + pb if pad_layer(p_)]
         pref = max(set(pl), key=pl.count) if pl else lay0
         for lay_try in dict.fromkeys([pref, lay0, "F.Cu" if lay0 == "B.Cu" else "B.Cu"]):
+            ska, skb = skips(ea, ca, ea_dir), skips(eb, cb, eb_dir)
             ra, rb = ESC + fan_spread(ea, ca, ea_dir, lp0) + 0.5, ESC + fan_spread(eb, cb, eb_dir, lp0) + 0.5
-            ptsA = RP.find(fld, lay_try, rad, set(bd["nets"]), ca, ea_dir, cb, eb_dir, c.clr / MM, c.edge_clr / MM, ra, rb, ra + 3.0, rb + 3.0)
+            ptsA = RP.find(fld, lay_try, rad, set(bd["nets"]), ca, ea_dir, cb, eb_dir, c.clr / MM, c.edge_clr / MM, ra, rb, ra + 3.0, rb + 3.0, skip_a=ska, skip_b=skb)
             if ptsA:
                 pts = clean(ptsA)
                 layers0 = [lay_try]
@@ -301,8 +311,8 @@ def lay_bundle(c, bd, accepted, grid):
     off = {i: (rank[i] - (n - 1) / 2) * lp for i in range(n)}
     offv = {i: (rank[i] - (n - 1) / 2) * max(vp, lp) for i in range(n)}
     taper = max(abs(offv[i] - off[i]) for i in range(n)) + 0.25
-    eA = min(ESC, P.S[1]) if len(ea) >= 2 else 0.0   # straight out of the pin row up to here, wires at the pads' own sideways spots
-    eB = min(ESC, P.len - P.S[-2]) if len(eb) >= 2 else 0.0
+    eA = (P.S[1] if max(skips(ea, ca, row_dir(raw, ea))) > 0.05 else min(ESC, P.S[1])) if len(ea) >= 2 else 0.0   # straight out of the pin row up to here, wires at the pads' own sideways spots
+    eB = (P.len - P.S[-2] if max(skips(eb, cb, row_dir(raw[::-1], eb))) > 0.05 else min(ESC, P.len - P.S[-2])) if len(eb) >= 2 else 0.0
     sA = min(eA + max(abs(qa[i] - off[i]) for i in range(n)) + 0.4, 0.45 * P.len)
     sB = min(eB + max(abs(qb[i] - off[i]) for i in range(n)) + 0.4, 0.45 * P.len)
     # layer events: plan via rows in path order, plus pad-layer changes at the ends
@@ -344,43 +354,72 @@ def lay_bundle(c, bd, accepted, grid):
         for s in sset:
             path.append((P.pos(s, lerp_knots(kn, s)), s))
         path.append((S.mm(pb[i].GetPosition()), P.len))
-        # layer of each leg; via at the event stations
-        cur = first
-        evq = sorted(evs, key=lambda e: e[0])
-        legs, vlist = [], []
-        qi = 0
-        for (p0, s0), (p1, s1) in zip(path, path[1:]):
-            if p0 != p1:
-                legs.append((cur, p0, p1))
-            while qi < len(evq) and abs(s1 - evq[qi][0]) < 1e-5 and s1 > 0:
-                vlist.append(p1)
-                cur = evq[qi][2]
-                qi += 1
         net = pa[i].GetNetCode()
         w_iu = c.width_of(bd["nets"][i])
-        newshapes, good = [], True
-        for ly, p0, p1 in legs:
-            a, b = S.v(*p0), S.v(*p1)
-            wn = why_not(c, pa[i], a, b, w_iu, LAY[ly], accepted + newshapes)
-            if wn:
-                good = False
-                rep.setdefault("fails", []).append(dict(wire=i, why=wn.split(" ")[0].split("@")[0], hit=wn, layer=ly, at=len(newshapes),
-                                                        leg=[[round(p0[0], 2), round(p0[1], 2)], [round(p1[0], 2), round(p1[1], 2)]]))
-                break
-            newshapes.append((S.seg_shape(a, b, w_iu), net, LAY[ly]))
-        if good:
-            for vp_ in vlist:
-                pt = S.v(*vp_)
-                if not S.via_fits(c, pt, c.via_d, accepted + newshapes, net):
-                    good = False
-                    rep.setdefault("fails", []).append(dict(wire=i, why="via", hit="via", at=[round(vp_[0], 2), round(vp_[1], 2)]))
+        evq = sorted(evs, key=lambda e: e[0])
+        lastl = evq[-1][2] if evq else first
+        attempts = [path]
+        if LEGS and FIELD[0] is not None:
+            attempts.append(None)   # rebuilt below from per-wire end legs
+        for att, pth in enumerate(attempts):
+            if pth is None:
+                mid = [(q_, s_) for q_, s_ in path[1:-1] if sA - 1e-6 <= s_ <= P.len - sB + 1e-6]
+                if len(mid) < 1:
                     break
-                sh = S.seg_shape(pt, pt, int(c.via_d))
-                newshapes += [(sh, net, pcbnew.F_Cu), (sh, net, pcbnew.B_Cu)]
+                wmm = w_iu / MM
+                clrmm, eclr = c.clr / MM, c.edge_clr / MM
+                la_ = leg(FIELD[0], ACC, first, bd["nets"][i], path[0][0], mid[0][0], wmm, clrmm, eclr)
+                lb_ = leg(FIELD[0], ACC, lastl, bd["nets"][i], mid[-1][0], path[-1][0], wmm, clrmm, eclr)
+                if la_ is None or lb_ is None:
+                    rep.setdefault("leg_why", []).append([i, "A" if la_ is None else "B", WHY[0], [round(v, 2) for v in (path[0][0] if la_ is None else mid[-1][0])], [round(v, 2) for v in (mid[0][0] if la_ is None else path[-1][0])]])
+                    rep.setdefault("leg_none", 0)
+                    rep["leg_none"] += 1
+                    break
+                pth = [(q_, 0.0) for q_ in la_[:-1]] + mid + [(q_, P.len) for q_ in lb_[1:]]
+            cur = first
+            legs, vlist = [], []
+            qi = 0
+            for (p0, s0), (p1, s1) in zip(pth, pth[1:]):
+                if p0 != p1:
+                    legs.append((cur, p0, p1))
+                while qi < len(evq) and abs(s1 - evq[qi][0]) < 1e-5 and s1 > 0:
+                    vlist.append(p1)
+                    cur = evq[qi][2]
+                    qi += 1
+            newshapes, good = [], True
+            fl = []
+            for ly, p0, p1 in legs:
+                a_, b_ = S.v(*p0), S.v(*p1)
+                wn = why_not(c, pa[i], a_, b_, w_iu, LAY[ly], accepted + newshapes)
+                if wn:
+                    good = False
+                    fl.append(dict(wire=i, why=wn.split(" ")[0].split("@")[0], hit=wn, layer=ly, at=len(newshapes),
+                                   leg=[[round(p0[0], 2), round(p0[1], 2)], [round(p1[0], 2), round(p1[1], 2)]], att=att))
+                    break
+                newshapes.append((S.seg_shape(a_, b_, w_iu), net, LAY[ly]))
+            if good:
+                for vp_ in vlist:
+                    pt = S.v(*vp_)
+                    if not S.via_fits(c, pt, c.via_d, accepted + newshapes, net):
+                        good = False
+                        fl.append(dict(wire=i, why="via", hit="via", at=[round(vp_[0], 2), round(vp_[1], 2)], att=att))
+                        break
+                    sh = S.seg_shape(pt, pt, int(c.via_d))
+                    newshapes += [(sh, net, pcbnew.F_Cu), (sh, net, pcbnew.B_Cu)]
+            if good:
+                if att:
+                    rep["leg_laid"] = rep.get("leg_laid", 0) + 1
+                break
+            if att == len(attempts) - 1 or pth is None:
+                rep.setdefault("fails", []).extend(fl)
+            elif att == 0:
+                rep.setdefault("fails0", []).extend(fl)
         if not good:
             ok_all = False
             continue
         accepted += newshapes
+        for ly, p0, p1 in legs:
+            ACC.append((ly, p0, p1, w_iu / MM / 2, bd['nets'][i]))
         for ly, p0, p1 in legs:
             wires.append((net, ly, p0, p1, w_iu))
         for vp_ in vlist:

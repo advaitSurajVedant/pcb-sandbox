@@ -1,11 +1,16 @@
-p = "router/core/ribbons.py"
-s = open(p).read()
-s = s.replace('''    sA = min(max(abs(qa[i] - off[i]) for i in range(n)) + 0.4, 0.45 * P.len)
-    sB = min(max(abs(qb[i] - off[i]) for i in range(n)) + 0.4, 0.45 * P.len)''', '''    eA = P.S[1] if P.S[1] <= ESC + 0.5 else 0.0   # straight out of the pin row up to here, wires at the pads' own sideways spots
-    eB = P.len - P.S[-2] if P.len - P.S[-2] <= ESC + 0.5 else 0.0
-    sA = min(eA + max(abs(qa[i] - off[i]) for i in range(n)) + 0.4, 0.45 * P.len)
-    sB = min(eB + max(abs(qb[i] - off[i]) for i in range(n)) + 0.4, 0.45 * P.len)''')
-s = s.replace("        kn = [(sA, off[i])]", "        kn = [(eA, qa[i]), (sA, off[i])]")
-s = s.replace("        kn += [(P.len - sB, off[i])]", "        kn += [(P.len - sB, off[i]), (P.len - eB, qb[i])]")
-s = s.replace("for s in P.S if sA < s < P.len - sB})", "for s in P.S if eA < s < P.len - eB})")
-open(p, "w").write(s)
+p='router/core/ribpath.py'
+s=open(p).read()
+s=s.replace("""            if DEBUG and sk > 0.05:
+                print("  scan", round(t, 2), tuple(round(v, 2) for v in p), bool(ms[i, j]), bool(m[i, j]), "rad", round(rad, 2))
+            if not (0 <= i < field.nx and 0 <= j < field.ny) or ms[i, j]:
+                break
+""","""            if not (0 <= i < field.nx and 0 <= j < field.ny):
+                break
+            if ms[i, j]:
+                if sk > 0.05:   # two-row connector: pins hem the start in; the wires thread through on their own, so look further out
+                    t += G
+                    continue
+                break
+""")
+s=s.replace("r1 = max(r1, t + 0.5)","r1 = max(r1, t + (4.0 if sk > 0.05 else 0.5))")
+open(p,'w').write(s)
