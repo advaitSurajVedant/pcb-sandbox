@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Learn model GO, use test runs in main-bet router (E212 s3) → queue after main bet's next step; next PLAN adds dep on the bead not yet made](plan_learn_use_step_queued_after_main_bet_next_step.md) — 10-29
 - [Builder step cut at turn cap mid-measure (E213 61 turns) → finish+loss table closes bead; fix = NEW bead after side bet, alternate](plan_step_cut_finish_task_then_queue.md) — 10-29
 - [Learn label forced by 1 feature (E212 1319/3614 layer changes = pin on other layer) → add that rule as baseline + score unforced rows; drop copper leaks](plan_learn_label_forced_by_feature_add_rule_baseline.md) — 10-29
 - [Owner exps skip the 3-cap; lead follow-on of owner main bet refused → stop a SCORING exp (verdict works on stopped), note Referee task](plan_owner_exp_slot_lost_on_followon.md) — 10-29
