@@ -593,3 +593,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 09:02 | referee | ok | 3 | 6/470 (75.6k) | 0 | 0 | 1e3054b5 | pcb-3zp4 is still in progress. Job e13-v41-20261027-020609 is running, and only run 1 (fr… |
 | | logbook | | | | | | 1f88a7b9 | run history and failures updated |
 
+job-wait e206aleste-20261029-080808 16
