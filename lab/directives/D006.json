@@ -45,7 +45,8 @@
   "E204",
   "E206",
   "E211",
-  "E212"
+  "E212",
+  "E215"
  ],
  "result": "",
  "owner_note": "",
@@ -415,6 +416,12 @@
    "by": "lead",
    "cycle": "20261029-121041-c1",
    "what": "read: Data first, then method: step 1 built the data from 711 designers' boards (8288 wires in bundles, each labelled by how much of it the designer keeps beside its neighbour and whether it changes layer, split by author so the test authors are never seen). The bar is set by plain rules (error 0.2…"
+  },
+  {
+   "when": "2026-10-29T14:15:09",
+   "by": "lead",
+   "cycle": "20261029-141331-c1",
+   "what": "experiment E215: Trunk layer from the designers: test the designer's own trunk layers in the core first, then learn them per bundle and beat the direction rule"
   }
  ]
 }

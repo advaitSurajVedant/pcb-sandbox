@@ -1,0 +1,47 @@
+{
+ "id": "E215",
+ "title": "Trunk layer from the designers: test the designer's own trunk layers in the core first, then learn them per bundle and beat the direction rule",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Trunks collide because the core puts crossing bundles on the same layer. Designers put each bundle's middle on a layer that lets crossing bundles pass (often one direction per layer). Giving each trunk the designer's layer (oracle) lays more of the planned wires; a small model from bundle geometry (direction, pin layers at both ends, length, wire count, layer count) predicts that layer on boards it never saw better than the direction rule and the pin-layer rule, and in the core it keeps most of the oracle's gain.",
+ "change": "Step 1 (oracle use test, before any training): in E214's trunk mode a default-off flag sets each trunk's layer from the designer's routed copper of that bundle on karabas-nano and P8000 (majority of the bundle's middle length); arms: core default vs oracle vs direction rule (per board, the layer whose designer copper runs mostly in the trunk's direction). Labels for all split boards (by author, never the hidden test): per bundle, share of its middle length on each layer (half on one, half on another counts half). Step 2 (model, only if oracle lays >= 5 more karabas wires than default): gradient boosting or small MLP vs the two rules on held-out authors, model card. Step 3: model arm in the core on karabas and P8000.",
+ "check": "Step 1 GO: the oracle arm lays at least 5 more of karabas's planned wires than the core default with no more wire-blocked opens and 0 new DRC; else stop (layer is not what blocks the trunks; lesson names what does). Step 2: held-out authors, model's per-bundle layer accuracy (length-weighted) beats both rules by 0.05. Step 3: model arm lays no fewer wires than the better rule and keeps at least half the oracle's gain on karabas.",
+ "budget": 3,
+ "why_budget": "oracle use test + labels; model on held-out authors; use in the core: one step each",
+ "why_new": "E145 learned which nets hold one layer and forced it as a hard hold in Freerouting (failed); this tests the designer's layer per bundle trunk inside our own core first (oracle before model, E199 lesson), and only then learns it, against a direction rule",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T14:15:09",
+ "by": "lead",
+ "cycle": "20261029-141331-c1",
+ "similar": [
+  {
+   "id": "E212",
+   "score": 0.46
+  },
+  {
+   "id": "E145",
+   "score": 0.4
+  },
+  {
+   "id": "E205",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000_WDC_Emulator: the core's trunk mode lays 59 of 87 and 15 of 57 planned bundle wires (trunks hit trunks laid earlier on karabas); v40 e14 averages 22.0 opens on karabas, 14.7 blocked by other nets' wires; P8000 14 of 18 opens wire-blocked",
+ "history": [
+  {
+   "when": "2026-10-29T14:15:09",
+   "by": "lead",
+   "cycle": "20261029-141331-c1",
+   "what": "created"
+  }
+ ]
+}

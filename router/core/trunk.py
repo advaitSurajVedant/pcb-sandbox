@@ -172,8 +172,9 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
     lp = min(max(min(pit) if pit else minp, minp), 3 * minp)
     vp = c.via_d / MM + c.clr / MM + 0.05
     spread = (n - 1) * max(vp, lp) / 2
-    da = prm.get("d", 0) or 2 * (bd.get("pitch_a") or 1.27)
-    db = prm.get("d", 0) or 2 * (bd.get("pitch_b") or 1.27)
+    fct = prm.get("_f", 2)
+    da = prm.get("d", 0) or fct * (bd.get("pitch_a") or 1.27)
+    db = prm.get("d", 0) or fct * (bd.get("pitch_b") or 1.27)
     pta = [S.mm(p.GetPosition()) for p in pa]
     ptb = [S.mm(p.GetPosition()) for p in pb]
 
@@ -203,6 +204,8 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
     inside = [e for e in ev if sa <= e[0] <= sb]
     layer_b = layers[min(sum(1 for e in ev if e[0] <= sb), len(layers) - 1)]
     if sb - sa < 1.0 + 2 * taper * len(inside):
+        if prm.get("d1") and fct > 1:   # E214 B3: retry a short bundle with the trunk starting 1 pitch from the pins
+            return lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, dict(prm, _f=1))
         rep2 = None
         w_, v_, rep2 = G.lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, dict(prm, k=prm.get('fk', 0.5)))
         rep2["fallback"] = "short trunk %.1f mm" % max(sb - sa, 0.0)
@@ -286,66 +289,98 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
         dv = {id(x) for x in t["vs"]}
         vias_all[:] = [x for x in vias_all if id(x) not in dv]
 
-    # ---- ends, outer slots first
-    wires, vias = [], []
-    for i in sorted(trunk, key=lambda j: (1 if prm.get('inner') else -1) * abs(off[j])):
-        t = trunk[i]
-        w_iu, net = t["w"], pa[i].GetNetCode()
-        la, va, wa = end_leg(c, ob, pa[i], t["ma"], layer_a, w_iu, accepted, acc, vias_all, prm)
-        if la is None:
-            rep["fails"].append([i, "end", "A", wa])
-            drop(i)
-            continue
-        # A's copper joins the lists so B's search sees it
-        ashapes = [(S.seg_shape(S.v(*a_), S.v(*b_), w_iu), net, PYL[ly]) for ly, a_, b_ in la]
-        for vpt in va:
-            sh = S.seg_shape(S.v(*vpt), S.v(*vpt), int(c.via_d))
-            ashapes += [(sh, net, pcbnew.F_Cu), (sh, net, pcbnew.B_Cu)]
-        aacc = [(ly, a_, b_, w_iu / MM / 2, bd["nets"][i]) for ly, a_, b_ in la]
-        avs = [(q, bd["nets"][i]) for q in va]
-        accepted += ashapes
-        acc += aacc
-        vias_all += avs
-        lb, vb, wb = end_leg(c, ob, pb[i], t["mb"], layer_b, w_iu, accepted, acc, vias_all, prm)
-        if lb is None:
-            rep["fails"].append([i, "end", "B", wb])
-            da2 = {id(x) for x in ashapes}
-            accepted[:] = [x for x in accepted if id(x) not in da2]
-            acc[:] = [x for x in acc if id(x) not in {id(y) for y in aacc}]
-            vias_all[:] = [x for x in vias_all if id(x) not in {id(y) for y in avs}]
-            drop(i)
-            continue
-        lb = [(ly, b_, a_) for ly, a_, b_ in reversed(lb)]
-        for ly, a_, b_ in lb:
-            accepted.append((S.seg_shape(S.v(*a_), S.v(*b_), w_iu), net, PYL[ly]))
-            acc.append((ly, a_, b_, w_iu / MM / 2, bd["nets"][i]))
-        for vpt in vb:
-            sh = S.seg_shape(S.v(*vpt), S.v(*vpt), int(c.via_d))
-            accepted += [(sh, net, pcbnew.F_Cu), (sh, net, pcbnew.B_Cu)]
-            vias_all.append((vpt, bd["nets"][i]))
-        for ly, a_, b_ in la + t["legs"] + lb:
-            wires.append((net, ly, a_, b_, w_iu))
-        for vpt in va + t["vias"] + vb:
-            vias.append((net, vpt))
-        ln = lambda L: sum(math.hypot(b_[0] - a_[0], b_[1] - a_[1]) for _, a_, b_ in L)  # noqa: E731
-        rep.setdefault("enddet", []).append([i, round(ln(la), 1), round(math.dist(S.mm(pa[i].GetPosition()), t["ma"]), 1), len(va),
-                                             round(ln(lb), 1), round(math.dist(S.mm(pb[i].GetPosition()), t["mb"]), 1), len(vb)])
-        rep["trunk_mm"] += ln(t["legs"])
-        rep["ends_mm"] += ln(la) + ln(lb)
-        rep["laid"] += 1
-    fk = rep.pop("field_key", None)
-    if fk and rep["laid"]:
-        FIELD[0].laid[fk[0]].append((fk[1], fk[2]))
-    rep["vias"] = len(vias)
-    rep["len_mm"] = round(rep["trunk_mm"] + rep["ends_mm"], 1)
-    rep["trunk_mm"], rep["ends_mm"] = round(rep["trunk_mm"], 1), round(rep["ends_mm"], 1)
-    return wires, vias, rep
+    def finish():
+        nonlocal accepted, acc, vias_all
+        # ---- ends, outer slots first
+        wires, vias = [], []
+        for i in sorted(trunk, key=lambda j: (1 if prm.get('inner') else -1) * abs(off[j])):
+            t = trunk[i]
+            w_iu, net = t["w"], pa[i].GetNetCode()
+            la, va, wa = end_leg(c, ob, pa[i], t["ma"], layer_a, w_iu, accepted, acc, vias_all, prm)
+            if la is None:
+                rep["fails"].append([i, "end", "A", wa])
+                drop(i)
+                continue
+            # A's copper joins the lists so B's search sees it
+            ashapes = [(S.seg_shape(S.v(*a_), S.v(*b_), w_iu), net, PYL[ly]) for ly, a_, b_ in la]
+            for vpt in va:
+                sh = S.seg_shape(S.v(*vpt), S.v(*vpt), int(c.via_d))
+                ashapes += [(sh, net, pcbnew.F_Cu), (sh, net, pcbnew.B_Cu)]
+            aacc = [(ly, a_, b_, w_iu / MM / 2, bd["nets"][i]) for ly, a_, b_ in la]
+            avs = [(q, bd["nets"][i]) for q in va]
+            accepted += ashapes
+            acc += aacc
+            vias_all += avs
+            lb, vb, wb = end_leg(c, ob, pb[i], t["mb"], layer_b, w_iu, accepted, acc, vias_all, prm)
+            if lb is None:
+                rep["fails"].append([i, "end", "B", wb])
+                da2 = {id(x) for x in ashapes}
+                accepted[:] = [x for x in accepted if id(x) not in da2]
+                acc[:] = [x for x in acc if id(x) not in {id(y) for y in aacc}]
+                vias_all[:] = [x for x in vias_all if id(x) not in {id(y) for y in avs}]
+                drop(i)
+                continue
+            lb = [(ly, b_, a_) for ly, a_, b_ in reversed(lb)]
+            for ly, a_, b_ in lb:
+                accepted.append((S.seg_shape(S.v(*a_), S.v(*b_), w_iu), net, PYL[ly]))
+                acc.append((ly, a_, b_, w_iu / MM / 2, bd["nets"][i]))
+            for vpt in vb:
+                sh = S.seg_shape(S.v(*vpt), S.v(*vpt), int(c.via_d))
+                accepted += [(sh, net, pcbnew.F_Cu), (sh, net, pcbnew.B_Cu)]
+                vias_all.append((vpt, bd["nets"][i]))
+            for ly, a_, b_ in la + t["legs"] + lb:
+                wires.append((net, ly, a_, b_, w_iu))
+            for vpt in va + t["vias"] + vb:
+                vias.append((net, vpt))
+            ln = lambda L: sum(math.hypot(b_[0] - a_[0], b_[1] - a_[1]) for _, a_, b_ in L)  # noqa: E731
+            rep.setdefault("enddet", []).append([i, round(ln(la), 1), round(math.dist(S.mm(pa[i].GetPosition()), t["ma"]), 1), len(va),
+                                                 round(ln(lb), 1), round(math.dist(S.mm(pb[i].GetPosition()), t["mb"]), 1), len(vb)])
+            rep["trunk_mm"] += ln(t["legs"])
+            rep["ends_mm"] += ln(la) + ln(lb)
+            rep["laid"] += 1
+        fk = rep.pop("field_key", None)
+        if fk and rep["laid"]:
+            FIELD[0].laid[fk[0]].append((fk[1], fk[2]))
+        rep["vias"] = len(vias)
+        rep["len_mm"] = round(rep["trunk_mm"] + rep["ends_mm"], 1)
+        rep["trunk_mm"], rep["ends_mm"] = round(rep["trunk_mm"], 1), round(rep["ends_mm"], 1)
+        return wires, vias, rep
+
+    if prm.get("_defer") is not None:
+        return DEFER, finish, rep
+    return finish()
+
+
+DEFER = object()
+
+
+def lay_all(c, ob, bundles, accepted, acc, vias_all, grid, prm):
+    """E214 B1: every bundle's trunk first (longest first), then all ends, in the same order."""
+    if not prm.get("pass2"):
+        return None
+    def span(bd):
+        ea, eb = bd["ends_a"], bd["ends_b"]
+        return -math.dist((sum(e[0] for e in ea) / len(ea), sum(e[1] for e in ea) / len(ea)),
+                          (sum(e[0] for e in eb) / len(eb), sum(e[1] for e in eb) / len(eb)))
+    order = sorted(range(len(bundles)), key=lambda k: span(bundles[k]))
+    out, pend = {}, {}
+    p1 = dict(prm, _defer=1)
+    for k in order:
+        r = lay_bundle(c, ob, bundles[k], accepted, acc, vias_all, grid, p1)
+        if r[0] is DEFER:
+            pend[k] = r
+        else:
+            out[k] = r
+    for k in order:
+        if k in pend:
+            out[k] = pend[k][1]()
+    return [out[k] for k in range(len(bundles))]
 
 
 def main():
     a = sys.argv[1:]
     lock = "--lock" in a
-    prm = dict(b=0.3, v=5.0, k=0.0, d=0.0, inner=0.0, shift=0.4, arm=0.0)
+    prm = dict(b=0.3, v=5.0, k=0.0, d=0.0, inner=0.0, shift=0.4, arm=0.0, pass2=0.0, far=0.0, d1=0.0)
     for key in prm:
         if "--" + key in a:
             prm[key] = float(a[a.index("--" + key) + 1])
@@ -353,12 +388,13 @@ def main():
     for x in a:
         if skip:
             skip = False
-        elif x in ("--b", "--v", "--k", "--d", "--inner", "--shift", "--arm"):
+        elif x in ("--b", "--v", "--k", "--d", "--inner", "--shift", "--arm", "--pass2", "--far", "--d1"):
             skip = True
         elif not x.startswith("--"):
             pos.append(x)
     import json
-    print(json.dumps(G.run(pos[0], pos[1], pos[2], pos[3], lock, prm, layfn=lay_bundle)))
+    RP.FAR = int(prm["far"])
+    print(json.dumps(G.run(pos[0], pos[1], pos[2], pos[3], lock, prm, layfn=lay_bundle, layall=lay_all)))
 
 
 if __name__ == "__main__":
