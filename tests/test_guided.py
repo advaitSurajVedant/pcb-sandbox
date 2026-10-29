@@ -6,8 +6,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-pytest.importorskip("pcbnew")
-pytest.importorskip("scipy")
+from unittest import mock  # noqa: E402
+
+for _m in ("pcbnew", "scipy", "scipy.ndimage"):   # the search needs none of them: stub when absent (uv env has no pcbnew)
+    try:
+        __import__(_m)
+    except ImportError:
+        sys.modules[_m] = mock.MagicMock()
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "router" / "core"))
 import guided as G  # noqa: E402
 
@@ -50,3 +55,16 @@ def test_hole_rule_reads_pad_clearance():
             return 0
     assert abs(G.hole_rule(C, Pad()) - 4.252) < 1e-6
     assert abs(G.hole_rule(C, Plain()) - 0.25) < 1e-6
+
+
+def test_lane_cost_pulls_path(monkeypatch):
+    monkeypatch.setattr(G, "_lib", lambda: False)
+    nx, ny = 40, 16
+    z = bytes(np.zeros(nx * ny, bool))
+    lane = np.full((nx, ny), 5.0, np.float32)
+    lane[:, 11] = 0.0                       # lane along row 11; start and goal on row 4
+    path, why = G.astar([z, z], z, lane.ravel(), (2, 4), (nx - 3, 4), [0], [0], nx, ny, 0.2, 0.1, 1.0)
+    assert path is not None, why
+    assert max(abs(p[2] - 11) for p in path[len(path) // 3:2 * len(path) // 3]) <= 1
+    path2, _ = G.astar([z, z], z, lane.ravel() * 0, (2, 4), (nx - 3, 4), [0], [0], nx, ny, 0.2, 0.1, 1.0)
+    assert all(p[2] == 4 for p in path2)    # no lane cost: straight

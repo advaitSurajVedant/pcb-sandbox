@@ -10,3 +10,4 @@ NEXT: within 1 h open first finished small board in each (results.jsonl, real ou
 Lesson: tools/gpu-run must be alone in its Bash call (no cd/; prefix).
 10-29 11:50 check: job running, boards finishing (results.jsonl in runs/wt/e14-v57-r1/runs/eval/..., not runs/eval); v56 job was stopped by referee 09:47 (v58 arms replaced it?). NEXT poll; autopsy+verdicts when done.
 10-29 12:10 check: job running, 3/46 boards each arm; nothing to do until done. NEXT poll.
+10-29 12:58 check: job running, nothing to do. NEXT poll.
