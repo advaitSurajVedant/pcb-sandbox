@@ -35,6 +35,12 @@
    "cycle": "20261029-142534-c1",
    "by": "builder",
    "note": "step 3: C1 rescue by single guided wires: karabas 72/87 (A 59), P8000 31/57 (A 15), score 0.34; fails P1 on DRC (2 dup vias / 1 sliver) and kept share 0.38; C2 half ribbons no gain"
+  },
+  {
+   "when": "2026-10-29T14:42:24",
+   "cycle": "20261029-143855-c1",
+   "by": "builder",
+   "note": "step 4: dup-via fix, sliver, kept share"
   }
  ],
  "status": "running",

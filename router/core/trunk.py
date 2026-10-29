@@ -438,7 +438,7 @@ def lay_all(c, ob, bundles, accepted, acc, vias_all, grid, prm):
 def main():
     a = sys.argv[1:]
     lock = "--lock" in a
-    prm = dict(b=0.3, v=5.0, k=0.0, d=0.0, inner=0.0, shift=0.4, arm=0.0, pass2=0.0, far=0.0, d1=0.0, c1=0.0, c2=0.0)
+    prm = dict(b=0.3, v=5.0, k=0.0, d=0.0, inner=0.0, shift=0.4, arm=0.0, pass2=0.0, far=0.0, d1=0.0, c1=0.0, c2=0.0, sv=0.0, fk=0.5)
     for key in prm:
         if "--" + key in a:
             prm[key] = float(a[a.index("--" + key) + 1])
@@ -446,12 +446,13 @@ def main():
     for x in a:
         if skip:
             skip = False
-        elif x in ("--b", "--v", "--k", "--d", "--inner", "--shift", "--arm", "--pass2", "--far", "--d1", "--c1", "--c2"):
+        elif x in ("--b", "--v", "--k", "--d", "--inner", "--shift", "--arm", "--pass2", "--far", "--d1", "--c1", "--c2", "--sv", "--fk"):
             skip = True
         elif not x.startswith("--"):
             pos.append(x)
     import json
     RP.FAR = int(prm["far"])
+    G.SAMENET_VIA = int(prm["sv"])
     print(json.dumps(G.run(pos[0], pos[1], pos[2], pos[3], lock, prm, layfn=lay_bundle, layall=lay_all)))
 
 

@@ -104,6 +104,9 @@ def circ_mark(m, x0, y0, cx, cy, rad):
     _mark_seg(m, x0, y0, (cx, cy), (cx, cy), rad)
 
 
+SAMENET_VIA = 0  # E214 step 4: a new via keeps via pitch from vias of its own net
+
+
 def build_masks(ob, x0, y0, nx, ny, net, w, via_d, clr, edge_clr, acc, vias):
     """-> (mask F, mask B, via mask): True = a wire centre / via centre may NOT be there"""
     c = ob.c
@@ -134,6 +137,9 @@ def build_masks(ob, x0, y0, nx, ny, net, w, via_d, clr, edge_clr, acc, vias):
         _mark_seg(mv[li], x0, y0, a, b, via_d / 2 + hw + clr + 0.02)
     for (p, nm) in vias:
         if nm == net:
+            if SAMENET_VIA:
+                circ_mark(mv[0], x0, y0, p[0], p[1], via_d + clr + 0.02)
+                circ_mark(mv[1], x0, y0, p[0], p[1], via_d + clr + 0.02)
             continue
         for li in (0, 1):
             circ_mark(mw[li], x0, y0, p[0], p[1], w / 2 + via_d / 2 + clr + 0.02)
