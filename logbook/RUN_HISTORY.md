@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 07:26 | referee | ok | 3 | 6/501 (76.0k) | 0 | 0 | 33477e58 | Nothing to do this step. The v41 scoring job (pcb-3zp4) is still running under e13, with … |
 | | logbook | | | | | | 1a2460e0 | run history and failures updated |
 
+job-wait e14-v40r2x-v55r1-20261028-123247 38
