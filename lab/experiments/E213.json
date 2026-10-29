@@ -31,11 +31,11 @@
    "note": "follower lane k=5/k=20 on karabas: laid 65/66 of 87 (was 74 at k1), new DRC 0, bundle score 0.147/0.145 (was 0.154), too_far 1178/1457 mm (was 1192), kept 318/313 mm (was 693 loss-table), vias in rows 79/89 of 154/172 (designer 126/198). Lane weight does not move too_far: the lane already follows t…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The lane-as-cost is the part that failed on karabas-nano: laying each wire alone on two layers laid 74 of 87 planned wires (rigid ribbon 39) with 0 new DRC, but only 19% of our laid bundle length runs beside the neighbour (designer 56%); bundle score 0.154 vs bar 0.6. Raising the lane weight from 1 to 5 and 20 did not pull wires in (too-far 1192 -> 1178 / 1457 mm) and lost wires (laid 74 -> 65 /…",
  "created": "2026-10-29T12:05:10",
  "by": "lead",
  "cycle": "20261029-120209-c1",
@@ -67,9 +67,16 @@
    "by": "lead",
    "cycle": "20261029-120209-c1",
    "what": "also carries out D013"
+  },
+  {
+   "when": "2026-10-29T13:17:54",
+   "by": "lead",
+   "cycle": "20261029-131613-c1",
+   "what": "stopped: The lane-as-cost is the part that failed on karabas-nano: laying each wire alone on two layers laid 74 of 87 planned wires (rigid ribbon 39) with 0 new DRC, but only 19% of our laid bundle length runs beside the neighbour (designer 56%); bundle score 0.154 vs bar 0.6. Raising the lane weig…"
   }
  ],
  "directives": [
   "D013"
- ]
+ ],
+ "ended": "2026-10-29T13:17:54"
 }

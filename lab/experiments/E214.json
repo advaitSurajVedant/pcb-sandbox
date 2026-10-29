@@ -1,0 +1,47 @@
+{
+ "id": "E214",
+ "title": "Ribbon trunk, wire-by-wire ends: lay each bundle's middle as one rigid ribbon at fixed pitch (changing layer as a group through a via row), and route only each…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The rigid ribbon (E209) keeps wires side by side by construction but fails at the ends (2-row headers, fine-pitch fans); the guided wires (E213) reach the pins but drift apart in the middle (too-far 49% of laid length, deaf to lane weight 1-20). Laying the trunk as a ribbon and routing only the short ends alone, each from its pin to its fixed slot at the trunk's mouth, keeps the middle side by side and reaches the pins, so most wires are laid and most of their length is kept beside the neighbour.",
+ "change": "New default-off mode in router/core: for each bundle, cut the plan path where it is at least d mm (start 2x pin pitch) from both pin rows; the middle is laid by E209's ribbon code (fixed pitch = width + clearance, one-sided order from the pin order, mirrored allowed, layer change as a group through a via row); each wire's two ends are E213's guided.py two-layer A* from the pin to its slot at the trunk mouth (cost length + bend + via, no lane term). If a trunk does not fit, shift or shrink it (drop the outer wire to the ends router) before giving up. Then Freerouting routes the rest with these wires fixed, PCB_STAGES=1, e14 budget (step 3).",
+ "check": "P1 (bundle wires only, karabas and P8000, informational): at least 70 of karabas's 87 planned wires laid, 0 new DRC errors against the input on both (kicad-cli), side-by-side share of our laid bundle length >= 0.45 (E213 0.19, designer 0.56) and bundle score >= 0.30 (E213 0.154), with v40's karabas bundle score in the same table; vias in rows reported. P2 (full route karabas, 2 runs): mean opens <= 22.0, wire-blocked <= 14.7, shorts 0, bundle score > v40's. P1 fails: name the part (trunk fit, ends, mouth slots) with numbers; no full route.",
+ "budget": 4,
+ "why_budget": "Step 1 trunk/ends split + P1 numbers on karabas and P8000; step 2 fix the part that loses wires or length; step 3 launch full karabas route (2 runs); step 4 read P2.",
+ "why_new": "E209 laid the whole bundle as a rigid ribbon (fails at ends); E213 laid each wire alone with a lane cost (fails in the middle). This uses each only where it worked: ribbon for the middle, single-wire search only for the short ends to fixed slots, with no lane cost.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T13:18:08",
+ "by": "lead",
+ "cycle": "20261029-131613-c1",
+ "similar": [
+  {
+   "id": "E213",
+   "score": 0.54
+  },
+  {
+   "id": "E200",
+   "score": 0.4
+  },
+  {
+   "id": "E209",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000_WDC_Emulator: v40 e14 runs average 22.0 opens on karabas, 14.7 blocked by other nets' wires; guided wires (E213) lay 74 of 87 planned bundle wires but only 19% of our bundle length runs beside the neighbour (designer 56%), bundle score 0.154; rigid ribbon (E209) laid 39 of 87, losing 42 of 48 at the ends",
+ "history": [
+  {
+   "when": "2026-10-29T13:18:08",
+   "by": "lead",
+   "cycle": "20261029-131613-c1",
+   "what": "created"
+  }
+ ]
+}
