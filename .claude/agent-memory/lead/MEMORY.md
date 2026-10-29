@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: foreground pool of full routes spec'd while slot held, but routes 1150-1600 s > 600 s call (E204 PSLab/120ch) → read runtime_s first; build now, launch deferred](plan_foreground_spec_check_route_runtime.md) — 10-29
 - [PLAN: oracle via list = random arm, opens shift via→wires/free (E199 Aleste totals 302/302/316) → stop "which", test "where" (E204); control = existing runs](plan_oracle_list_equals_random_causes_shift.md) — 10-29
 - [PLAN: Referee run "54/56 done" was void, 55/55 "no output board" (E196 v55 harness never copied pick to out) → open results.jsonl flags each PLAN; test via eval/run_suite.py](plan_referee_run_void_open_first_board_record.md) — 10-29
 - [PLAN: 2-stage exp dies at stage A (E201 1/19) but old exp had good stage A (E200 19/19 fixed) → join them, one change (E202 movable)](plan_failed_stage_swap_in_proven_layer.md) — 10-29
