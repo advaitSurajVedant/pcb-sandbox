@@ -23,6 +23,12 @@
    "cycle": "20261028-234046-c1",
    "by": "builder",
    "note": "step1 done: 106 ribbon wires unlocked, 19/19 groups side by side, DSN types route=106 (no protect/fix), DRC merged = input (199 mask bridge + 1 courtyard). Launcher router/escape/e202_launch.py, dry check passes; real job: tools/gpu-run e202 uv run python router/escape/e202_launch.py"
+  },
+  {
+   "when": "2026-10-29T01:48:49",
+   "cycle": "20261029-014445-c1",
+   "by": "builder",
+   "note": "launched e202-movable-20261029-014840; running, log clean after 60 s"
   }
  ],
  "status": "running",
