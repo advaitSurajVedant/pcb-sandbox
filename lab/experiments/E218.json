@@ -23,6 +23,12 @@
    "cycle": "20261029-163307-c1",
    "by": "builder",
    "note": "arm R built (trunk.py --r 1): narrowed ribbon vs polyline per bundle. P8000 15->20/57 (narrow-only 24), karabas 60->60/87 (narrow-only 55); 0 new DRC; table runs/builder/e218/arm_r.md. Informational."
+  },
+  {
+   "when": "2026-10-29T16:52:34",
+   "cycle": "20261029-164845-c1",
+   "by": "builder",
+   "note": "part A: after arm R only 7 trunk-fail wires are pad/hole-blocked (k 0, P8000 7; 23 of 32 by earlier trunks) < 8: arm M has no pad target; part B skipped. runs/builder/e218/data.md. Informational."
   }
  ],
  "status": "running",
