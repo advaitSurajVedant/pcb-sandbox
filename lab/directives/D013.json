@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "On karabas-nano, wires should leave each long pin row (chip edges, connectors) side by side and stay parallel as the designer's do, accepting up to about 15% more length on those nets, so later wires are no longer blocked; you listed five ideas to try in order.",
- "plan": "Ideas 1 to 3 all started the router from wires we laid first, fixed or movable, and every time karabas got worse (38, 49, 39 open vs 22 for the plain router; when the ribbons were movable the router tore up 18 of the 19). So we now try idea 4, the direction rules, where the router itself decides: on this two-layer board the designer changes layer more often than we do (555 layer changes vs our 426) and uses less wire (9.9 m vs 11.0 m). The router gets a cheaper layer change and one main direction per layer (as the designer's board shows), in 2 settings, 2 routes each. First step this cycle: measure the designer's direction per layer and build the 4 routes; they run after the via-position test, about 13:00 UTC; answer about 14:00 UTC.",
+ "plan": "Idea 4 (direction rules) failed: Freerouting has only one direction cost for the whole board, and raising it made each layer more one-way than the designer's, while open connections stayed at 20 to 23 (22 before). Cheaper layer changes raised our count to 593, above the designer's 555, yet as many wires were blocked, so the number of layer changes is not the problem; where they sit may be. Next we offer the router the designer's own layer-change spots on the blocked nets and the nets in their way (the test that worked on two other boards). Built this cycle, routed after the Aleste routes, about 19:30 UTC. If it fails, idea 5 next (score bends and distance from the neighbour wire).",
  "question": "",
  "experiments": [
   "E197",
@@ -13,7 +13,8 @@
   "E200",
   "E201",
   "E202",
-  "E205"
+  "E205",
+  "E207"
  ],
  "result": "",
  "owner_note": "",
@@ -95,6 +96,18 @@
    "by": "lead",
    "cycle": "20261029-045351-c1",
    "what": "read: Ideas 1 to 3 all started the router from wires we laid first, fixed or movable, and every time karabas got worse (38, 49, 39 open vs 22 for the plain router; when the ribbons were movable the router tore up 18 of the 19). So we now try idea 4, the direction rules, where the router itself deci…"
+  },
+  {
+   "when": "2026-10-29T08:05:09",
+   "by": "lead",
+   "cycle": "20261029-080013-c1",
+   "what": "experiment E207: Designer via-site test on karabas-nano: do the designer's own layer changes, offered on the wire-blocked nets and the nets that block them, cut wire-blocked op…"
+  },
+  {
+   "when": "2026-10-29T08:05:17",
+   "by": "lead",
+   "cycle": "20261029-080013-c1",
+   "what": "read: Idea 4 (direction rules) failed: Freerouting has only one direction cost for the whole board, and raising it made each layer more one-way than the designer's, while open connections stayed at 20 to 23 (22 before). Cheaper layer changes raised our count to 593, above the designer's 555, yet as…"
   }
  ]
 }

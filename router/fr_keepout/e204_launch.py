@@ -56,10 +56,10 @@ def check_input(w, res):
 
 
 def one(job):
-    bid, arm, budget, base, check_only, skip_route = job
-    w = base / f"{bid.replace('pcbench__', '')}-{arm}"
-    res = V.build(bid, arm, w)
-    res.update(run=1, dir=str(w.relative_to(ROOT)), budget_s=int(budget))
+    bid, arm, budget, base, check_only, skip_route, run, nets = job
+    w = base / (f"{bid.replace('pcbench__', '')}-{arm}" + (f"-r{run}" if run > 1 else ""))
+    res = V.build(bid, arm, w, seed=run - 1, nets=nets)
+    res.update(board=bid, arm=arm, nets=nets, run=run, dir=str(w.relative_to(ROOT)), budget_s=int(budget))
     check_input(w, res)
     if check_only:
         return res
@@ -117,6 +117,7 @@ def controls(bid):
 
 def main():
     pool, tag, check = int(arg("--pool", "4")), arg("--tag", ""), "--check" in sys.argv
+    nets, runs = arg("--nets", "via"), int(arg("--runs", "1"))
     boards = arg("--boards", ",".join(BOARDS)).split(",")
     arms = arg("--arms", "oracle,random").split(",")
     base = ROOT / "runs/builder/e204" / tag if tag else ROOT / "runs/builder/e204"
@@ -126,13 +127,13 @@ def main():
     for bid in boards:
         req = budget.for_board("dev-v2-rs2", bid)["required"]
         b = float(arg("--budget", str(min(14400.0, max(600.0, 6.0 * req)))))
-        jobs += [(bid, a, b, base, check, False) for a in arms]
+        jobs += [(bid, a, b, base, check, False, r, nets) for r in range(1, runs + 1) for a in arms]
     with ThreadPoolExecutor(pool) as ex:
         runs = list(ex.map(one, jobs))
     summ = dict(check_only=check, runs=runs, controls={b: controls(b) for b in boards},
                 go="GO if on both boards oracle via-cause opens >=30% below the lowest control run, below random arm, and opens/shorts/errors not above the highest control")
     (base / "arms.json").write_text(json.dumps(summ, indent=1))
-    print(json.dumps({"runs": [{k: r.get(k) for k in ("board", "arm", "offered", "dsn_wire_types", "drc_new_types", "opens", "opens_by_cause", "offered_kept", "shorts", "drc_errors", "error")} for r in runs]}))
+    print(json.dumps({"runs": [{k: r.get(k) for k in ("board", "arm", "run", "via_nets", "offered", "dsn_wire_types", "drc_new_types", "opens", "opens_by_cause", "offered_kept", "shorts", "drc_errors", "error")} for r in runs]}))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: cheaper via hit designer's count (E205 karabas 593 vs 555) w/o cutting wire-blocked opens → test via PLACE (E207), not count; twice-extended exp's step → follow-on exp step 1](plan_count_vs_place_of_vias_karabas.md) — 10-29
 - [PLAN: designer via SITES GO (E204 PSLab via 14→1, 120ch 16→4) where via-need labels failed (E199); PSLab random total 17 ≤ oracle 19 → judge totals vs random, Aleste before model](plan_oracle_sites_go_where_labels_failed.md) — 10-29
 - [PLAN: foreground pool of full routes spec'd while slot held, but routes 1150-1600 s > 600 s call (E204 PSLab/120ch) → read runtime_s first; build now, launch deferred](plan_foreground_spec_check_route_runtime.md) — 10-29
 - [PLAN: oracle via list = random arm, opens shift via→wires/free (E199 Aleste totals 302/302/316) → stop "which", test "where" (E204); control = existing runs](plan_oracle_list_equals_random_causes_shift.md) — 10-29

@@ -1,0 +1,54 @@
+{
+ "id": "E207",
+ "title": "Designer via-site test on karabas-nano: do the designer's own layer changes, offered on the wire-blocked nets and the nets that block them, cut wire-blocked op…",
+ "directive": "D013",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "On karabas the designer's wires leave the long pin rows side by side because each layer change sits behind the row, not next to the pin. If the router gets the designer's via positions on the nets that end up blocked and on the nets blocking them, those wires stop crossing each other's way and wire-blocked opens fall. If they don't, the mess is in the wire paths, not the via spots.",
+ "change": "E204's default-off switch (router/fr_keepout/e204_vias.py, e204_launch.py) with karabas added (fixture runs/fixtures/karabas-nano_karabas-nano-revB) and one new net choice for it: the nets of wire-blocked opens and their blockers (list[].class == wires and list[].blockers) in the autopsies runs/autopsy/fr-keepout@v40-e14-c1 and -c2 of karabas; other boards unchanged. Arms: oracle (designer's vias on those nets, movable) and random (same nets and count, each within 5 mm). 2 runs per arm, pool 4, e14 time plan (3714 s). Control: v40's e14 runs and E205's 4 runs, no new control run.",
+ "check": "GO (the designer's via spots are what keeps his wires out of each other's way) if the oracle arm's mean wire-blocked opens <= 7.4 (half of 14.7) and below the random arm's mean, mean total opens <= 16.5, shorts 0, DRC <= 200 with no new type. Report offered vias kept by the router, vias and track length against the designer's (555, 9922 mm). GO: the via-site model (E206) adds karabas's wire-blocked nets to its use. Else D013's idea 5 next; the lesson says how many offered vias the router kept and how wire-blocked opens moved.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E204 offered designer vias only on via-cause nets of PSLab, 120-channel and Aleste; karabas has 1 via-cause open and 9 to 22 wire-blocked ones. This offers them on the blocked nets and their blockers, the cause D013 names, on a two-layer board.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-29T08:09:51",
+   "cycle": "20261029-080013-c1",
+   "by": "builder",
+   "note": "built+checked: karabas in FIX, --nets wires, --runs N; 38 nets, 316 designer vias, 272 offered (44 illegal dropped), oracle=random count, DSN route 272, no new DRC types (random arm needed Edge.Cuts-segment check, added)"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T08:05:09",
+ "by": "lead",
+ "cycle": "20261029-080013-c1",
+ "similar": [
+  {
+   "id": "E198",
+   "score": 0.48
+  },
+  {
+   "id": "E204",
+   "score": 0.43
+  },
+  {
+   "id": "E200",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: v40 e14 runs average 22.0 opens, 14.7 blocked by other nets' wires (E205's arms 15.0 and 16.5); we use 426 vias, the designer 555, mostly in staggered rows behind the pin rows",
+ "history": [
+  {
+   "when": "2026-10-29T08:05:09",
+   "by": "lead",
+   "cycle": "20261029-080013-c1",
+   "what": "created"
+  }
+ ]
+}
