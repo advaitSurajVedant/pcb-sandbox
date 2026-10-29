@@ -49,6 +49,15 @@
    "by": "lead",
    "cycle": "20261029-080013-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T08:13:26",
+   "by": "lead",
+   "cycle": "20261029-081127-c1",
+   "what": "also carries out D009"
   }
+ ],
+ "directives": [
+  "D009"
  ]
 }
