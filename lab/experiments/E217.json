@@ -1,0 +1,47 @@
+{
+ "id": "E217",
+ "title": "What blocks the core's failed trunks on karabas-nano and P8000, and would a different bundle order lay them (data for the next learning step)",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most failed trunks are blocked by trunks laid earlier in the same run (an order effect a model can learn), not by other nets' pads or the board edge (a planning bug a rule must fix).",
+ "change": "No router change. On E214/E215's trunk-only runs (default layer, --inner 1) for karabas and P8000: for each failed trunk, name the first copper on its planned path: pad of another net, a trunk of bundle N laid earlier, pre-existing input copper, edge/keep-out. For each pair (failed trunk, blocking trunk) rerun the core with the failed bundle moved first and count laid wires of both. Write runs/builder/e217/blockers.jsonl and a table: counts by blocker kind, and how many swaps lay more wires.",
+ "check": "Decides the next learning step: if earlier trunks block at least half the failed trunks and swapping order lays more wires in at least half those pairs, the next learning experiment learns bundle order (labels = swap gains). If pads/edge block most, the next step is a plan fix (pad-aware plan paths), not a model.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E215 tested the layer and found it is not the block; E112 compared our trunks with the designer's on 120-channel. This measures what blocks each failed trunk and whether order fixes it, before any model is trained (D006: data first).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T15:16:33",
+ "by": "lead",
+ "cycle": "20261029-151450-c1",
+ "similar": [
+  {
+   "id": "E216",
+   "score": 0.45
+  },
+  {
+   "id": "E112",
+   "score": 0.44
+  },
+  {
+   "id": "E215",
+   "score": 0.42
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000_WDC_Emulator: trunk-only core lays 60 of 87 and 15 of 57 planned bundle wires (17 and ~20 trunk fails); E215 showed the designer's layer does not help (57 vs 60)",
+ "history": [
+  {
+   "when": "2026-10-29T15:16:33",
+   "by": "lead",
+   "cycle": "20261029-151450-c1",
+   "what": "created"
+  }
+ ]
+}

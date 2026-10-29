@@ -19,11 +19,11 @@
    "note": "add trunk-layer flag (default/oracle/dir), run arms on karabas and P8000, per-bundle layer labels"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The trunk's layer is not what blocks the trunks: with the designer's majority layer per bundle the core laid 57 of karabas-nano's 87 planned wires against 60 by default and 55 by the direction rule (trunk fails 19/17/20); P8000 18 vs 15 of 57; with the single-wire rescue all arms tie (karabas 72, P8000 31). The trunks collide with copper laid before them, and on P8000 the plan's paths cross pads;…",
  "created": "2026-10-29T14:15:09",
  "by": "lead",
  "cycle": "20261029-141331-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261029-141331-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T15:16:17",
+   "by": "lead",
+   "cycle": "20261029-151450-c1",
+   "what": "stopped: The trunk's layer is not what blocks the trunks: with the designer's majority layer per bundle the core laid 57 of karabas-nano's 87 planned wires against 60 by default and 55 by the direction rule (trunk fails 19/17/20); P8000 18 vs 15 of 57; with the single-wire rescue all arms tie (kara…"
   }
- ]
+ ],
+ "ended": "2026-10-29T15:16:17"
 }

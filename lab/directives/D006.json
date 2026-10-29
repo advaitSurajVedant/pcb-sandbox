@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before more GPU training, think hard about the data, then the training method, and look at how similar programs learn.",
- "plan": "Data first, then method: step 1 built the data from 711 designers' boards (8288 wires in bundles, each labelled by how much of it the designer keeps beside its neighbour and whether it changes layer, split by author so the test authors are never seen). The bar is set by plain rules (error 0.27 on the kept share; layer changes guessed at 0.57, near a coin). Step 2 is a small network on the CPU, not the GPU, with a plain learned baseline beside it and a model card; it must beat the rules on unseen authors. It runs right after the next bundle-router step; step 3 uses it in the bundle planner.",
+ "reading": "Spend more effort on the data and the training method for the network, looking at similar programs, before training.",
+ "plan": "E215 (designer's trunk layer) was NO-GO: layer is not what blocks the core's trunks (57 vs 60 of 87 on karabas-nano), so no model trained. Next, E217 measures what blocks each failed trunk and whether laying bundles in another order fixes it; if order fixes most, the next learning step learns bundle order from those swap results; first step: builder task after the full-route build.",
  "question": "",
  "experiments": [
   "E076",
@@ -46,7 +46,8 @@
   "E206",
   "E211",
   "E212",
-  "E215"
+  "E215",
+  "E217"
  ],
  "result": "",
  "owner_note": "",
@@ -422,6 +423,18 @@
    "by": "lead",
    "cycle": "20261029-141331-c1",
    "what": "experiment E215: Trunk layer from the designers: test the designer's own trunk layers in the core first, then learn them per bundle and beat the direction rule"
+  },
+  {
+   "when": "2026-10-29T15:16:33",
+   "by": "lead",
+   "cycle": "20261029-151450-c1",
+   "what": "experiment E217: What blocks the core's failed trunks on karabas-nano and P8000, and would a different bundle order lay them (data for the next learning step)"
+  },
+  {
+   "when": "2026-10-29T15:16:58",
+   "by": "lead",
+   "cycle": "20261029-151450-c1",
+   "what": "read: E215 (designer's trunk layer) was NO-GO: layer is not what blocks the core's trunks (57 vs 60 of 87 on karabas-nano), so no model trained. Next, E217 measures what blocks each failed trunk and whether laying bundles in another order fixes it; if order fixes most, the next learning step learns…"
   }
  ]
 }

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder handoff "exp stopped" but record still running (E215 NO-GO) → lead exp stop w/ numbers, slot → diagnose E217 for the same directive](plan_builder_says_stopped_record_running.md) — 10-29
 - [Core P1 passed count/DRC, failed share, full route never run (E214) → follow-on full route w/ ALL vs TRUNK arms names which copper walls (E216)](plan_core_followon_split_arm_which_copper_walls.md) — 10-29
 - [Builder job (fast loop ~3 h) holds the 1 builder slot while main bet needs a full route → reader task last, main bet readies launch, fires only if job done](plan_builder_slot_job_reader_last.md) — 10-29
 - [Hybrid (E214 ribbon+guided) DROPPED failed-trunk wires, 3 trunk knobs laid fewer (49-51 vs 59) → spec fallback to the better half's router, bar = its count](plan_hybrid_drops_failed_part_add_fallback.md) — 10-29
