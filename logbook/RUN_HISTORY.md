@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 08:35 | referee | ok | 4 | 8/596 (104.6k) | 0 | 0 | 1174e0d0 | Run 1 is still in progress; run 2 hasn't started. Nothing to do this step. The job `e13-v… |
 | | logbook | | | | | | 2ed24955 | run history and failures updated |
 
+job-wait e14-e190r1-20261028-235430 168
