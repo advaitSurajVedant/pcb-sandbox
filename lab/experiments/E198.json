@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E144 asked, over 711 boards and whole nets, whether the order test predicts one-layer side-by-side signals (precision 0.21). This measures only karabas-nano's long pin rows, side by side length after the escape, ours against the designer's, and ties it to the 9 blocked opens: whether idea 2 of the owner's list attacks the cause on this board.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-28T17:57:27",
+   "cycle": "20261028-175346-c1",
+   "by": "builder",
+   "note": "measure side-by-side groups on karabas-nano rows"
+  },
+  {
+   "when": "2026-10-28T17:58:14",
+   "cycle": "20261028-175346-c1",
+   "by": "builder",
+   "note": "result: designer groups 138 wires/26 groups/8.38mm vs ours 87/21/6.06mm (ratio 1.38 <2); 9/9 blocked opens have split-group blocker; order test prec .92 rec .50 (top bundles only). STOP per check"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
