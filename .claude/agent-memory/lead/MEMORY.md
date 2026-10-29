@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder job (fast loop ~3 h) holds the 1 builder slot while main bet needs a full route → reader task last, main bet readies launch, fires only if job done](plan_builder_slot_job_reader_last.md) — 10-29
 - [Hybrid (E214 ribbon+guided) DROPPED failed-trunk wires, 3 trunk knobs laid fewer (49-51 vs 59) → spec fallback to the better half's router, bar = its count](plan_hybrid_drops_failed_part_add_fallback.md) — 10-29
 - [Parallel builder run (fastloop 9 boards = cores//3) while Referee job scores → spec --jobs cap + uptime < 24/32 in bead notes](plan_parallel_builder_run_cap_while_referee_scores.md) — 10-29
 - [Bundle score capped when our wires are shorter (E213 karabas 0.44x len → max ~0.45, bar 0.6 unreachable) → read len_ratio, add own-length share bar](plan_bundle_score_capped_by_short_paths.md) — 10-29
