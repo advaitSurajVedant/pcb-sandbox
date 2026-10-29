@@ -5,12 +5,13 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "On karabas-nano the designer's wires leave each long pin row (chip edges, connectors) straight out, side by side at the pin spacing, turn together and stay parallel before splitting; ours leave the same pins in every direction with vias right beside the pins, and that tangle blocks later wires (in the plain router's runs, 9 to 21 of karabas's 10 to 44 open connections are blocked by other nets' wires, mostly the data and address bus). You accept up to about 15% more wire on those nets for bundled routes, and ask us to try five ideas in order: straight escape stubs out of every row of 8+ pins with vias staggered behind them; ribbons for wires that keep their order between two parts; a reserved corridor for each ribbon until it is laid; direction rules and bend/via costs near dense rows; and a score that weighs bends, vias and distance from the neighbour, not only length.",
- "plan": "Idea 1 (straight stubs out of every pin of the 13 long rows) was tried and made things worse: 3 routes each, 38 open connections with stubs vs 22 without, because the stubs took the spots beside the pins where the router puts its vias. Idea 2 (ribbons) runs now: the designer's side-by-side groups that we split cause all 9 of our wire-blocked opens; the builder lays those groups first (106 wires in 19 groups, checked legal), then 3 runs of the plain router around them, done about 05:00 UTC. It succeeds if wire-blocked opens halve (from about 15 to 7 or fewer) and total opens, shorts and errors don't rise; then it goes to the Referee. Ideas 3 to 5 follow, in your order.",
+ "plan": "Ideas 1 and 2 both made karabas worse when the wires laid first were fixed in place: stubs 38 open connections, ribbons (106 wires in 19 side-by-side groups, all legal) 49, against 22 for the plain router (3 routes each). Fixed wires at the pins took the spots where the router puts its vias and the room it needs to move wires. Idea 3 now, adapted to that: the router first routes only the bundle nets, with nothing else on the board (their corridors are reserved until they are laid), then routes everything with those wires left movable. First step this cycle or next: route the bundles alone and check they stay side by side; then 3 full routes after the training test frees the machine (about 09:00 UTC). It passes if wire-blocked opens halve (about 15 to 7) and total opens stay at or below 22. Ideas 4 and 5 follow.",
  "question": "",
  "experiments": [
   "E197",
   "E198",
-  "E200"
+  "E200",
+  "E201"
  ],
  "result": "",
  "owner_note": "",
@@ -56,6 +57,18 @@
    "by": "lead",
    "cycle": "20261028-203345-c1",
    "what": "read: Idea 1 (straight stubs out of every pin of the 13 long rows) was tried and made things worse: 3 routes each, 38 open connections with stubs vs 22 without, because the stubs took the spots beside the pins where the router puts its vias. Idea 2 (ribbons) runs now: the designer's side-by-side gr…"
+  },
+  {
+   "when": "2026-10-28T22:38:27",
+   "by": "lead",
+   "cycle": "20261028-223608-c1",
+   "what": "experiment E201: Bundles first, then release: Freerouting routes karabas-nano's side-by-side row groups alone, then Router v40 routes all nets with those wires movable"
+  },
+  {
+   "when": "2026-10-28T22:38:36",
+   "by": "lead",
+   "cycle": "20261028-223608-c1",
+   "what": "read: Ideas 1 and 2 both made karabas worse when the wires laid first were fixed in place: stubs 38 open connections, ribbons (106 wires in 19 side-by-side groups, all legal) 49, against 22 for the plain router (3 routes each). Fixed wires at the pins took the spots where the router puts its vias a…"
   }
  ]
 }
