@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "On karabas-nano, wires should leave each long pin row (chip edges, connectors) side by side and stay parallel as the designer's do, accepting up to about 15% more length on those nets, so later wires are no longer blocked; you listed five ideas to try in order.",
- "plan": "Idea 4 (direction rules) failed: Freerouting has only one direction cost for the whole board, and raising it made each layer more one-way than the designer's, while open connections stayed at 20 to 23 (22 before). Cheaper layer changes raised our count to 593, above the designer's 555, yet as many wires were blocked, so the number of layer changes is not the problem; where they sit may be. Next we offer the router the designer's own layer-change spots on the blocked nets and the nets in their way (the test that worked on two other boards). Built this cycle, routed after the Aleste routes, about 19:30 UTC. If it fails, idea 5 next (score bends and distance from the neighbour wire).",
+ "plan": "The designer's own layer-change spots did not help: offered on the 38 blocked nets and the nets in their way, they made karabas-nano worse (41 open connections on average, 54 with random spots nearby, against 22 before), and blocked wires fell only from about 15 to 11. Together with the three earlier tests that laid ribbons before the outside router, this says: whatever we fix in place before that router makes karabas worse. So idea 5 now goes into our own router: each bundle's wires are laid one at a time on both layers, and each wire's cost is its length plus a charge for every bend, every layer change and every step away from the wire beside it, with layer changes only behind the pin row (your idea 1). It is the next builder step after the bundle-learning data (first step this cycle or the next); it must lay at least 70 of the 87 planned wires with no new rule errors and keep 60% of the designer's side-by-side length before a full route is tried.",
  "question": "",
  "experiments": [
   "E197",
@@ -14,7 +14,8 @@
   "E201",
   "E202",
   "E205",
-  "E207"
+  "E207",
+  "E213"
  ],
  "result": "",
  "owner_note": "",
@@ -108,6 +109,12 @@
    "by": "lead",
    "cycle": "20261029-080013-c1",
    "what": "read: Idea 4 (direction rules) failed: Freerouting has only one direction cost for the whole board, and raising it made each layer more one-way than the designer's, while open connections stayed at 20 to 23 (22 before). Cheaper layer changes raised our count to 593, above the designer's 555, yet as…"
+  },
+  {
+   "when": "2026-10-29T12:05:30",
+   "by": "lead",
+   "cycle": "20261029-120209-c1",
+   "what": "read: The designer's own layer-change spots did not help: offered on the 38 blocked nets and the nets in their way, they made karabas-nano worse (41 open connections on average, 54 with random spots nearby, against 22 before), and blocked wires fell only from about 15 to 11. Together with the three…"
   }
  ]
 }

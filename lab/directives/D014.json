@@ -5,13 +5,14 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "You ask four things. First, whether to rewrite the system in C or C++ because a board can take up to 10,000 seconds. Second, what a bundle is: wires that already start side by side should stay together, not wires from different places that wander and run parallel for a short stretch, which is what our grouping did and which does not help. Third, much more work before any wire is laid: which wires form a bundle and which layer each bundle takes, with karabas-nano as the model (long bundled stretches, mirrored pin orders). Fourth, think radically: perhaps a neural net that learns bundling with a clear score, or something simpler; then build the plan-first core as pcb 8.5 sets it, where a bundle may change layer as a group through a row of vias as often as it needs, to pass under or over another route.",
- "plan": "Speed answer (from the profile of timings on disk): rewriting in C++ would not shorten board time much. Nearly all of a long board's time is spent in Freerouting, the outside router we call (Aleste 3178 s, of which 1223 in the copper-fill stage, 710 in the fallback and 599 in the last pass; ExG shield 1739 s, 1393 in retries). Our own code is small next to it; its one slow part is the bundle plan's path search (26 s on karabas-nano, about 235 s on Aleste). So C++ only for that search, to speed up our own test loop, in the last speed step. Builder order now: the plan-first core's last budgeted step (E209: each ribbon's middle rigid, each wire's end routed on its own, mixed-order groups cut into true bundles, rows of layer-change holes laid, full karabas-nano route once 70 of 87 are laid); then the bundle-learning data from all 639 designers' boards (E212); then the fast loop and the C++ path search (E210 step 2).",
+ "plan": "Speed: rewriting in C++ would not shorten board time much; nearly all of a long board's time is in Freerouting, the outside router (Aleste 3178 s, ExG shield 1739 s). Plan-first core: laying each bundle as one rigid ribbon reached its limit at 39 of karabas-nano's 87 planned wires (from 26), with no new rule errors, but only 13% of the designer's side-by-side length and no rows of layer-change holes yet. It fails at the wire ends: two-row connectors whose inner pins sit right under the outer ones, and the fine-pitch chips where the wires fan out. The next test keeps the plan (which wires form a bundle, its path and layer) but lays each wire on its own, on both layers, following the wire beside it wherever it fits, and leaving it only near its pins. Builder order: the bundle-learning data from all 639 designers' boards (next step), then this guided bundle router, then the fast test loop; the C++ port is for whichever of our own path searches the fast loop shows is slow.",
  "question": "",
  "experiments": [
   "E209",
   "E210",
   "E211",
-  "E212"
+  "E212",
+  "E213"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -63,6 +64,18 @@
    "by": "lead",
    "cycle": "20261029-114931-c1",
    "what": "read: Speed answer (from the profile of timings on disk): rewriting in C++ would not shorten board time much. Nearly all of a long board's time is spent in Freerouting, the outside router we call (Aleste 3178 s, of which 1223 in the copper-fill stage, 710 in the fallback and 599 in the last pass; E…"
+  },
+  {
+   "when": "2026-10-29T12:05:10",
+   "by": "lead",
+   "cycle": "20261029-120209-c1",
+   "what": "experiment E213: Guided wire-by-wire bundles: lay each bundle's wires one at a time on both layers, cost = length + bends + vias + distance from the neighbour wire (D013 idea 5)"
+  },
+  {
+   "when": "2026-10-29T12:05:30",
+   "by": "lead",
+   "cycle": "20261029-120209-c1",
+   "what": "read: Speed: rewriting in C++ would not shorten board time much; nearly all of a long board's time is in Freerouting, the outside router (Aleste 3178 s, ExG shield 1739 s). Plan-first core: laying each bundle as one rigid ribbon reached its limit at 39 of karabas-nano's 87 planned wires (from 26),…"
   }
  ]
 }

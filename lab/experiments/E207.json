@@ -25,11 +25,11 @@
    "note": "launched e207karabas-20261029-105747"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The designer's own layer-change spots, offered on karabas-nano's 38 wire-blocked and blocking nets (272 vias offered, the router kept 119-136), are the part that failed: total opens rose to 41 (oracle, runs 47/35) and 54.5 (random, 45/64) against v40's 22; wire-blocked opens fell only to 11 (oracle) and 13.5 (random) against 14.7, and the cause moved to via (20-36 per run against v40's 1). Like t…",
  "created": "2026-10-29T08:05:09",
  "by": "lead",
  "cycle": "20261029-080013-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261029-080013-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T12:03:39",
+   "by": "lead",
+   "cycle": "20261029-120209-c1",
+   "what": "stopped: The designer's own layer-change spots, offered on karabas-nano's 38 wire-blocked and blocking nets (272 vias offered, the router kept 119-136), are the part that failed: total opens rose to 41 (oracle, runs 47/35) and 54.5 (random, 45/64) against v40's 22; wire-blocked opens fell only to 1…"
   }
- ]
+ ],
+ "ended": "2026-10-29T12:03:39"
 }
