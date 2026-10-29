@@ -9,6 +9,7 @@ import numpy as np
 import pcbnew
 
 G = 0.25  # mm grid
+DEBUG = False
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 STEP = [1.0, math.sqrt(2)] * 4
 
@@ -83,29 +84,37 @@ class Field:
         return m
 
 
-def find(field, layer, rad, nets, start, tip_dir_a, end, tip_dir_b, clr, edge_clr, reach0, reach0b, reach1, reach1b, max_pops=400000):
+def find(field, layer, rad, nets, start, tip_dir_a, end, tip_dir_b, clr, edge_clr, reach0, reach0b, reach1, reach1b, max_pops=400000, skip_a=(0.0, 0.0), skip_b=(0.0, 0.0)):
     """start/end: pin-row centres; tip_dir: unit vector leaving the row. -> polyline [start, ..., end] or None"""
     m = field.blocked(layer, rad, nets, clr, edge_clr)
 
     ms = field.blocked(layer, rad * 0.5, nets, clr, edge_clr)   # the fan near the pins is narrower than the ribbon
 
-    def sources1(c0, e_, r0, r1):
+    def sources1(c0, e_, r0, r1, sk=0.0):
         out = []
-        t = 0.9
+        t = 0.9 if sk < 0.05 else sk + 0.95 + rad + clr
+        r1 = max(r1, t + (4.0 if sk > 0.05 else 0.5))
+        r0 = max(r0, t)
         while t <= r1 + 1e-9:
             p = (c0[0] + e_[0] * t, c0[1] + e_[1] * t)
             i, j = field.ix(p[0]), field.iy(p[1])
-            if not (0 <= i < field.nx and 0 <= j < field.ny) or ms[i, j]:
+            if not (0 <= i < field.nx and 0 <= j < field.ny):
+                break
+            if ms[i, j]:
+                if sk > 0.05:   # two-row connector: pins hem the start in; the wires thread through on their own, so look further out
+                    t += G
+                    continue
                 break
             if t >= r0 and not m[i, j]:
                 out.append((t, p, (i, j), e_))
             t += G
         return out
 
-    def sources(c0, e_, r0, r1):
-        both = sources1(c0, e_, r0, r1) + sources1(c0, (-e_[0], -e_[1]), r0, r1)
-        return both
-    srcs, tgts = sources(start, tip_dir_a, reach0, reach1), sources(end, tip_dir_b, reach0b, reach1b)
+    def sources(c0, e_, r0, r1, sk):
+        return sources1(c0, e_, r0, r1, sk[0]) + sources1(c0, (-e_[0], -e_[1]), r0, r1, sk[1])
+    srcs, tgts = sources(start, tip_dir_a, reach0, reach1, skip_a), sources(end, tip_dir_b, reach0b, reach1b, skip_b)
+    if DEBUG:
+        print("find", start, len(srcs), end, len(tgts), skip_a, skip_b)
     if not srcs or not tgts:
         return None
     tmap = {s[2]: s for s in tgts}

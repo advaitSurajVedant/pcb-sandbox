@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "You ask four things. First, whether to rewrite the system in C or C++ because a board can take up to 10,000 seconds. Second, what a bundle is: wires that already start side by side should stay together, not wires from different places that wander and run parallel for a short stretch, which is what our grouping did and which does not help. Third, much more work before any wire is laid: which wires form a bundle and which layer each bundle takes, with karabas-nano as the model (long bundled stretches, mirrored pin orders). Fourth, think radically: perhaps a neural net that learns bundling with a clear score, or something simpler; then build the plan-first core as pcb 8.5 sets it, where a bundle may change layer as a group through a row of vias as often as it needs, to pass under or over another route.",
- "plan": "Three tracks, in this builder order. Speed (E210) next: where each board's time goes, from timings already on disk, then a fast loop for the small boards; C++ only for an inner loop the profile shows is ours and slow. Then the plan-first core (E209, main bet, every other builder step): ribbons now lay 36 of karabas-nano's 87 planned wires (from 26); the next step keeps each ribbon's middle rigid but routes each wire's end on its own (two-row connectors, mirrored order, each end's own pin spacing), cuts mixed-order groups into true bundles, lays the planned rows of layer-change holes, and starts the full karabas-nano route once 70 of 87 are laid. Then bundle learning (E212): the data from all 639 designers' boards, a small model that must beat two plain rules on designers it never saw, then its use in the plan.",
+ "plan": "Speed answer (from the profile of timings on disk): rewriting in C++ would not shorten board time much. Nearly all of a long board's time is spent in Freerouting, the outside router we call (Aleste 3178 s, of which 1223 in the copper-fill stage, 710 in the fallback and 599 in the last pass; ExG shield 1739 s, 1393 in retries). Our own code is small next to it; its one slow part is the bundle plan's path search (26 s on karabas-nano, about 235 s on Aleste). So C++ only for that search, to speed up our own test loop, in the last speed step. Builder order now: the plan-first core's last budgeted step (E209: each ribbon's middle rigid, each wire's end routed on its own, mixed-order groups cut into true bundles, rows of layer-change holes laid, full karabas-nano route once 70 of 87 are laid); then the bundle-learning data from all 639 designers' boards (E212); then the fast loop and the C++ path search (E210 step 2).",
  "question": "",
  "experiments": [
   "E209",
@@ -57,6 +57,12 @@
    "by": "lead",
    "cycle": "20261029-114147-c1",
    "what": "read: Three tracks, in this builder order. Speed (E210) next: where each board's time goes, from timings already on disk, then a fast loop for the small boards; C++ only for an inner loop the profile shows is ours and slow. Then the plan-first core (E209, main bet, every other builder step): ribbon…"
+  },
+  {
+   "when": "2026-10-29T11:51:09",
+   "by": "lead",
+   "cycle": "20261029-114931-c1",
+   "what": "read: Speed answer (from the profile of timings on disk): rewriting in C++ would not shorten board time much. Nearly all of a long board's time is spent in Freerouting, the outside router we call (Aleste 3178 s, of which 1223 in the copper-fill stage, 710 in the fallback and 599 in the last pass; E…"
   }
  ]
 }
