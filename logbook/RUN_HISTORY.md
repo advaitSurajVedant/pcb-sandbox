@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 08:12 | referee | ok | 27 | 42/6.4k (804.3k) | 6 | 0 | 8bc4ec12 | The e14 scorer is cut in the working tree but not yet recorded in `eval/RELEASES`. That l… |
 | | logbook | | | | | | 19fd706b | run history and failures updated |
 
+job-wait e14-e190r1-20261028-235430 97
