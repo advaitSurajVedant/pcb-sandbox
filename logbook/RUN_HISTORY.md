@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 16:06 | referee | ok | 6 | 10/782 (147.9k) | 0 | 0 | df6dcbe6 | Nothing to score yet, so I stopped without scoring anything. - **v40 run 1:** the job (`e… |
 | | logbook | | | | | | a5f350d3 | run history and failures updated |
 
+near-cap builder 61
