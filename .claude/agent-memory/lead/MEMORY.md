@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder ran sh script as background Bash (gpu-run = python only) → died at step end, 0 numbers (E213 ge14) → spec foreground 1 run/call or gpu-run py wrapper](plan_builder_background_bash_dies_spec_foreground.md) — 10-29
 - [Learn model GO, use test runs in main-bet router (E212 s3) → queue after main bet's next step; next PLAN adds dep on the bead not yet made](plan_learn_use_step_queued_after_main_bet_next_step.md) — 10-29
 - [Builder step cut at turn cap mid-measure (E213 61 turns) → finish+loss table closes bead; fix = NEW bead after side bet, alternate](plan_step_cut_finish_task_then_queue.md) — 10-29
 - [Learn label forced by 1 feature (E212 1319/3614 layer changes = pin on other layer) → add that rule as baseline + score unforced rows; drop copper leaks](plan_learn_label_forced_by_feature_add_rule_baseline.md) — 10-29
