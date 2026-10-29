@@ -17,6 +17,12 @@
    "cycle": "20261029-120209-c1",
    "by": "builder",
    "note": "Step 1: data build on all split boards"
+  },
+  {
+   "when": "2026-10-29T13:01:59",
+   "cycle": "20261029-125845-c1",
+   "by": "builder",
+   "note": "Step 2: MLP and logreg vs rules on held-out authors: GO (runs/builder/e212/model/metrics.json)"
   }
  ],
  "status": "running",
@@ -61,10 +67,28 @@
    "by": "lead",
    "cycle": "20261029-112745-c1",
    "what": "also carries out D014"
+  },
+  {
+   "when": "2026-10-29T13:01:59",
+   "by": "builder",
+   "cycle": "20261029-125845-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
  ],
  "directives": [
   "D009",
   "D014"
- ]
+ ],
+ "card": {
+  "task": "Per bundle wire: the share of its length the designer keeps beside its neighbour, and whether it changes layer",
+  "inputs": "Pin pitch at both ends, order kind, two-row connector, rows apart, pins on the other layer, distance, obstacles, wires in bundle, position, layers",
+  "label": "Designer boards: kept share (half kept counts half) and layer change per wire, measured by scripts/e211_all.py",
+  "data": "7825 wires (463 with no measurable share dropped) from 711 boards; train by author, 52 held-out authors, 1700ish held-out wires; 3 seeds",
+  "metric": "held-out share MAE (lower) and layer-change AUC",
+  "baseline_name": "order-kind rule (train mean by kind)",
+  "why_failed": "Not failed. Gain on share is modest (0.268 to 0.235); layer AUC 0.835 overall but 0.735 when no pin forces it; labels come from one designer each, noisy",
+  "baseline": 0.268,
+  "train": 0.2,
+  "heldout": 0.235
+ }
 }
