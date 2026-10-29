@@ -4,8 +4,8 @@
  "when": "2026-10-21T09:52:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "Route like humans do: lay signals as parallel buses with few small gaps between wires, so repairs cost less and sections move as a whole.",
- "plan": "The bus plan runs beside the plain router and the better legal board is kept; the last scoring lost 3 boards to the picking step, not the bus plan. The fixed version is registered this cycle and scored in the Referee's next job.",
+ "reading": "Route the way people do: wires in parallel buses with no small gaps between them, which cuts repair cost and lets whole sections move together.",
+ "plan": "The bus plan (via-free bundles first, layer changes only for what is left) runs beside the plain router on every board and the better legal board is kept. The last scoring was void: the step that picks the better board never wrote it out. That fix is tested on 3 small boards this morning, then the Referee scores it from about 15:00 UTC (E203).",
  "question": "",
  "experiments": [
   "E059",
@@ -66,7 +66,8 @@
   "E181",
   "E182",
   "E189",
-  "E196"
+  "E196",
+  "E203"
  ],
  "result": "",
  "owner_note": "",
@@ -622,6 +623,12 @@
    "by": "lead",
    "cycle": "20261028-122005-c1",
    "what": "read: The bus plan runs beside the plain router and the better legal board is kept; the last scoring lost 3 boards to the picking step, not the bus plan. The fixed version is registered this cycle and scored in the Referee's next job."
+  },
+  {
+   "when": "2026-10-28T23:57:21",
+   "by": "lead",
+   "cycle": "20261028-235523-c1",
+   "what": "read: The bus plan (via-free bundles first, layer changes only for what is left) runs beside the plain router on every board and the better legal board is kept. The last scoring was void: the step that picks the better board never wrote it out. That fix is tested on 3 small boards this morning, the…"
   }
  ]
 }

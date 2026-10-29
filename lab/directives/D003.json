@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "When existing routes are moved to make room for a new one, move whole bundles together where possible.",
- "plan": "The bus plan, which lays bundles first, runs beside the plain router; the last scoring lost 3 boards to the picking step, not the plan. The fixed version is registered this cycle and scored in the Referee's next job.",
+ "reading": "The same for adjustments: when wires move to make room for a new one, move whole bundles together where possible, so fewer repairs follow.",
+ "plan": "The bus plan (via-free bundles first, layer changes only for what is left) runs beside the plain router on every board and the better legal board is kept. The last scoring was void: the step that picks the better board never wrote it out. That fix is tested on 3 small boards this morning, then the Referee scores it from about 15:00 UTC (E203).",
  "question": "",
  "experiments": [
   "E059",
@@ -62,7 +62,8 @@
   "E181",
   "E182",
   "E189",
-  "E196"
+  "E196",
+  "E203"
  ],
  "result": "",
  "owner_note": "",
@@ -534,6 +535,12 @@
    "by": "lead",
    "cycle": "20261028-122005-c1",
    "what": "read: The bus plan, which lays bundles first, runs beside the plain router; the last scoring lost 3 boards to the picking step, not the plan. The fixed version is registered this cycle and scored in the Referee's next job."
+  },
+  {
+   "when": "2026-10-28T23:57:21",
+   "by": "lead",
+   "cycle": "20261028-235523-c1",
+   "what": "read: The bus plan (via-free bundles first, layer changes only for what is left) runs beside the plain router on every board and the better legal board is kept. The last scoring was void: the step that picks the better board never wrote it out. That fix is tested on 3 small boards this morning, the…"
   }
  ]
 }

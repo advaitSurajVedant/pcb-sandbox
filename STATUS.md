@@ -1,12 +1,12 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your bus advice (route without vias first, change layers only for what is left; run both ways, keep the better legal board): the Referee's scoring run is void, about 11 hours lost. Every board came out "no output board": the step that runs both routes picks the better board but never writes it to the output file. The builder fixes that this morning and tests it the way the Referee runs boards (3 small boards) before the rescore. My fault too: we checked how many boards were done, not what one of them looked like; from now on the first finished board is opened within an hour. No answer needed.
-- Your question on board time: the last pass that adds back free-path connections starts scoring now, in the slot the void run frees (about 11 hours). No answer needed.
+- Your bus advice (route without vias first, change layers only for what is left; run both ways, keep the better legal board): the void scoring run is stopped. The fix (write the picked board to the output) is built and passes its unit tests; the builder runs it on 3 small boards this morning the way the Referee runs boards, without waiting for a job slot. The Referee scores it from about 15:00 UTC, when its current job ends (it may run one at a time); results about 23:00 UTC. It is a new experiment because the old one closed on the void run. No answer needed.
+- Your question on board time: the last pass that adds back free-path connections has been scoring since 06:54 UTC; it ends about 15:00 UTC. No answer needed.
 - Your karabas-nano advice: the side-by-side ribbons (19 of 19 groups, all legal) now go onto the board as wires the router may move or rip up. The builder built and checked that board: same errors as the empty board, nothing new. 3 full routes start about 08:45 UTC, when the training test frees the builder's job slot. No answer needed.
 - Your training advice: the test with perfect labels and no model (the via-free route uses vias up front exactly where they were needed, on 3 boards) is running, ends about 08:50 UTC. First board (PSLab): 28 open connections with perfect labels, 28 without, so no help there so far. If the other two boards agree, predicting those labels is useless and the learning moves to another failure. No answer needed.
 - Two questions for you, in comms/rfc/ (the diagnosis tool): (1) may it read each board's own clearance from its project file? Today it overcounts "free path" connections on newer boards (P8000: 8 counted, 5 under the board's gap). (2) May its partial score count an open connection as half, not as finished? Today a board whose open connections could all still be routed scores 1.0, like a finished one, so it can't teach the training. If you don't answer, I correct (1) by hand in plans and the training uses open counts instead.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $43 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $45 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -36,11 +36,11 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261028-234749-c1, 06:55Z 10-29)
-- v55 void: 55/55 rows "no output board" (e182_both.main never copies the pick to argv[2]). v40 r2x half done (record-v40-r2.json).
-- Referee: pcb-n65q (p0: kill job, publish E196 broken) -> pcb-epsr (E190 r1 launch now; pair with v56 if pcb-y1qp closed) ; pcb-zxzs (score v56, blocked by y1qp).
-- Builder: pcb-y1qp (p0, E196 step 2/2: copy fix + eval/run_suite.py on 3 small boards + pytest + register v56) -> pcb-eku8 (E202 launch + E199 numbers, deferred 08:44Z).
+## Next (PLAN c20261028-235523-c1, 06:58Z 10-29)
+- E196 closed broken (no boards); E203 (main bet, budget 2, D008 + D002/D003/D005/D012) carries v56. v40 r2 kept (runs/referee/pcb-yau8/record-v40-r2.json).
+- Builder: pcb-y1qp (p0, now [E203]: e196_check.py foreground pool 3 / 600 s, else gpu-run at E199 end before eku8; register v56 --exp E203) -> pcb-eku8 (E202 launch + E199 numbers, 08:44Z).
+- Referee: E190 r1 job e14-e190r1-20261028-235430 (06:54Z); read pcb-9khr 15:00Z. pcb-zxzs (v56) deferred 15:00Z + blocked by y1qp; first board opened within 1 h.
 - E202 shows 2/3 steps: builder logged step 1 twice. Launch = 3/3; if GO, extend once for registration.
 - E202 GO = wires <= 7.3, opens <= 22.0, via <= 7.0, shorts 0, DRC <= 200 no new type.
 - E199 (diagnose, 1/2): job ~08:50Z; PSLab oracle 28 = control 28. Stop on the 3 boards' numbers; learning moves cause.
-- Next PLAN: n65q verdict; y1qp 3-board records; e199 end -> stop E199 + next learning cause; E202 job read.
+- Next PLAN: y1qp 3-board records (output board, T0, tiers vs v40) + v56 registered; e199 end -> stop E199 + next learning cause; E202 job launched (60 s status).
