@@ -17,6 +17,12 @@
    "cycle": "20261029-080013-c1",
    "by": "builder",
    "note": "built+checked: karabas in FIX, --nets wires, --runs N; 38 nets, 316 designer vias, 272 offered (44 illegal dropped), oracle=random count, DSN route 272, no new DRC types (random arm needed Edge.Cuts-segment check, added)"
+  },
+  {
+   "when": "2026-10-29T10:58:05",
+   "cycle": "20261029-105342-c1",
+   "by": "builder",
+   "note": "launched e207karabas-20261029-105747"
   }
  ],
  "status": "running",
