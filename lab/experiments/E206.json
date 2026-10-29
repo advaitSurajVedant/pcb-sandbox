@@ -17,6 +17,18 @@
    "cycle": "20261029-080013-c1",
    "by": "builder",
    "note": "launched e206aleste-20261029-080808"
+  },
+  {
+   "when": "2026-10-29T08:16:55",
+   "cycle": "20261029-081127-c1",
+   "by": "builder",
+   "note": "offline hit-rate check: E125 viaspot.pt vs pad-line midpoint, held-out + train boxes + PSLab/120ch/Aleste via-cause opens"
+  },
+  {
+   "when": "2026-10-29T08:54:26",
+   "cycle": "20261029-081127-c1",
+   "by": "builder",
+   "note": "Offline done (runs/builder/e206/offline.json). Within 1 mm of a designer via, top-1: held-out authors 37 boards/331 conns model 43.8% vs midpoint rule 7.6%; train sample 80 boards in file. On the via-cause opens of v40 e14-c2 (routed board with its copper): PSLab 2/14 vs 2/14, 120-channel 2/16 vs 0…"
   }
  ],
  "status": "running",
@@ -49,6 +61,15 @@
    "by": "lead",
    "cycle": "20261029-080013-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T08:13:26",
+   "by": "lead",
+   "cycle": "20261029-081127-c1",
+   "what": "also carries out D009"
   }
+ ],
+ "directives": [
+  "D009"
  ]
 }

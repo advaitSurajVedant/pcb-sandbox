@@ -43,13 +43,13 @@
    "note": "Registered e190-v1 (v40 + last pass + time reserve); GO per lead"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "e190-v1"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "dev-v2 e14 run 1: clean 43 vs v40 46 (r1) and 46 (r2); lost beast-phat, deskbot, flypi (clean in both v40 runs, now 6/1/8 DRC errors, T2 .976/.971/.978), gained none; T0/T1 0; mean T2 .9947 vs .9938/.9928 (opens 118 vs 175/280; Aleste .975, ExG .997, P8000 .964, 120ch .952, PSLab .968 all up). Target cause free: 27 vs 54/62 (Aleste/P8000/ExG all finished). Pre-ruled check fails: v40-clean boards lost",
+ "lesson": "Not the pour (tried 0 on all three) and not the last pass (tried 0, before=after): the loss is earlier, in the reroute round, which now logs cleaned:True and ends at [0,0,6] where v40 ends [0,0,0] (beast-phat); fix that clean-up, the last pass itself is fine",
  "created": "2026-10-27T23:36:56",
  "by": "lead",
  "cycle": "20261027-233450-c1",
@@ -87,6 +87,126 @@
    "by": "builder",
    "cycle": "20261028-044705-c1",
    "what": "version e190-v1 registered"
+  },
+  {
+   "when": "2026-10-29T08:56:29",
+   "by": "referee",
+   "cycle": "20261029-081127-c1",
+   "what": "verdict no-gain: dev-v2 e14 run 1: clean 43 vs v40 46 (r1) and 46 (r2); lost beast-phat, deskbot, flypi (clean in both v40 runs, now 6/1/8 DRC errors, T2 .976/.971/.978), gained none; T0/T1 0; mean T2 .9947 vs .9938/.9928 (opens 118 vs 175/280; Aleste .975, ExG .997, P8000 .964, 120ch .952, PSLab .…"
   }
- ]
+ ],
+ "ended": "2026-10-29T08:56:29",
+ "diagnosis": {
+  "run": "e190@v1-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 27,
+   "via": 38,
+   "wires": 48,
+   "walled": 5
+  },
+  "opens": 118,
+  "unclean": 13,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 47,
+    "classes": {
+     "free": 12,
+     "via": 24,
+     "wires": 11,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 4,
+    "classes": {
+     "free": 3,
+     "via": 0,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 16,
+    "classes": {
+     "free": 3,
+     "via": 0,
+     "wires": 13,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 10,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 9,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 12,
+    "classes": {
+     "free": 2,
+     "via": 7,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 3,
+    "classes": {
+     "free": 0,
+     "via": 3,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 15,
+    "classes": {
+     "free": 4,
+     "via": 2,
+     "wires": 9,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_flypi": {
+    "opens": 1,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 7,
+    "classes": {
+     "free": 2,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }
