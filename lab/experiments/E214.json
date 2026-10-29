@@ -29,6 +29,12 @@
    "cycle": "20261029-141331-c1",
    "by": "builder",
    "note": "step 2: two-pass/far-start/short-retry arms: karabas best 51/87 (A 59), P8000 best 14/57 (A 15); P1 fails, no full route"
+  },
+  {
+   "when": "2026-10-29T14:37:44",
+   "cycle": "20261029-142534-c1",
+   "by": "builder",
+   "note": "step 3: C1 rescue by single guided wires: karabas 72/87 (A 59), P8000 31/57 (A 15), score 0.34; fails P1 on DRC (2 dup vias / 1 sliver) and kept share 0.38; C2 half ribbons no gain"
   }
  ],
  "status": "running",
