@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E084 put learned spots into our finisher after routing, and E199 gave perfect labels of which connections need a via but no place for it. Nobody offered the router the designer's own via positions (perfect sites) in its input; this bounds every via-site model before training one.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T01:54:43",
+   "cycle": "20261029-015004-c1",
+   "by": "builder",
+   "note": "build designer-via inputs for PSLab and 120-channel plus launcher"
+  },
+  {
+   "when": "2026-10-29T02:04:25",
+   "cycle": "20261029-015004-c1",
+   "by": "builder",
+   "note": "built router/fr_keepout/e204_vias.py + e204_launch.py. Offered vias (oracle=random count): PSLab 17 of 19 designer vias on 13 via-cause nets (2 dropped: break board clearance vs input pads); 120-channel 24 of 39 (15 dropped, same rule). DSN types all route (no protect/fix). DRC merged vs input: no…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
