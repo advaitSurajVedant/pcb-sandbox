@@ -23,6 +23,12 @@
    "cycle": "20261028-183134-c1",
    "by": "builder",
    "note": "step 1 done"
+  },
+  {
+   "when": "2026-10-28T20:37:08",
+   "cycle": "20261028-203345-c1",
+   "by": "builder",
+   "note": "launch ribbon job (3 runs v40)"
   }
  ],
  "status": "running",
