@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: learn model lost on ranking w/ use never tested (E194 AUC .71<.80, Aleste .44 vs crossing .80) → oracle-label use diagnose before training (E199)](plan_learn_test_use_with_oracle_labels_first.md) — 10-29
 - [PLAN: step 1 measures owner's premise absent (D013 first-mm straight 46 vs 47%) → next idea as 1-step diagnose beside route job (E198)](plan_owner_claim_measured_equal_start_next_idea_diagnose.md) — 10-29
 - [PLAN: bd --defer +135m = 135 MONTHS (2038), ISO w/ time refused → --defer +Nh, read defer_until back (E197 pcb-xmz1)](plan_bd_defer_minutes_parsed_as_months.md) — 10-28
 - [PLAN: planned 2nd Referee job "after 01:00Z" while its 11 h job ran; gpu-run = 1 job/role → own task deferred to job end, or 3rd plan in same job](plan_second_referee_job_one_per_role.md) — 10-28
