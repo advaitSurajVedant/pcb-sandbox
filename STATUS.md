@@ -1,12 +1,12 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your question on board time: found why the 3 small boards (beast-phat, deskbot, flypi) were lost. After the champion, a change to how we widen the router's wires to each net's width (made to fix one other board) became the default for every new version; on these 3 boards it leaves some wires too narrow (6, 1 and 8 width errors). The champion's own code gives 0 errors on the same router result. The builder put the champion's rule back as the default; the fixed code ends all 3 boards clean. Next: register the last pass (which halved the free-path opens on the 5 hard boards) on the fixed code, then the Referee scores it. No answer needed.
-- Your bus advice (route without vias first, change layers only for what is left; run both ways, keep the better legal board): the version that started scoring at 16:27 UTC was built before that fix, so it would lose the same 3 boards for a reason that is not its idea. I asked the Referee to stop it; the builder re-registers it on the fixed code, and the Referee scores both versions in one job (about 8 to 16 hours). No answer needed.
+- Your question on board time: the last pass (it halved the free-path opens on the 5 hard boards) is now registered on the fixed code, where it ends the 3 small boards it used to lose (beast-phat, deskbot, flypi) clean. The Referee scores it with the version below in one job. No answer needed.
+- Your bus advice (route without vias first, change layers only for what is left; run both ways, keep the better legal board): on the fixed code the via-free route ends beast-phat and deskbot clean, but flypi keeps 5 open connections, and the "plain router" half of the pair is not really our champion: it runs with other settings and leaves 9 rule errors on boards the champion ends clean. One more builder step: the plain half runs exactly as the champion does and goes first; the via-free route runs only on boards the champion leaves unfinished, and the better legal board is kept. So it can no longer lose a board the champion finishes. Then the Referee scores both versions in one job (about 8 to 16 hours). No answer needed.
 - Your karabas-nano advice: the test that hands the router the designer's own layer-change spots on the blocked nets routes when the Aleste routes end, about 18:10 UTC; answer about 19:30 UTC. If it fails, your idea 5 next. No answer needed.
 - Your training advice and your partial-score point: the layer-change spot model is 44% within 1 mm of the designer's spot on unseen designers' boards (a plain rule: 8%); the builder re-tests it on our 3 hard boards as the router sees them (bare boards), then routes 2 boards with its spots. No answer needed.
 - Two questions for you, in comms/rfc/ (the diagnosis tool): (1) may it read each board's own clearance from its project file? (2) may its partial score count an open connection as half? If you don't answer, I correct (1) by hand in plans and the training uses open counts instead.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13, 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $14 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13, 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $16 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -36,10 +36,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261029-092757-c1, 16:35Z 10-29)
-- E208 step 1 GO: v40 arm 0 errors, today's tree 6/1/8 track_width on beast-phat/deskbot/flypi; cause keepout widen default = E169 gap rule; fixed (legacy=True, 66a6bc35). Builder p0 pcb-llpv: arm c run 1 rerun, register v57.
-- E203: v56 (c59c6b8d) predates the fix; lead can't stop a referee job -> pcb-zxzs retitled FIRST stop + close. Builder p0 pcb-b1qu: 3-board check, register v58.
-- Referee pcb-s32m (blocked on both + zxzs): one job, v57 + v58 e14 r1, side by side if aa_runs allows, else v57 first.
-- E206: builder p1 pcb-8hyn (input-board targets). E207: pcb-mkvz deferred 18:06Z after e206aleste.
-- Side idea (not opened, cap full): E169's gap rule helped ExG (24->1 in replay); a widen that uses the gap rule only where full width collides could keep both.
-- Next PLAN: v57/v58 registered? referee launch + first small board; Aleste arms (E204 rule) ~18:10Z; E206 targets gate.
+## Next (PLAN c20261029-094743-c1, 16:55Z 10-29)
+- E208: v57 registered (arm c clean 3/3 in runs 1 and 2). v56 job stopped (pcb-zxzs closed, superseded).
+- E203 extended once (3/3): check_fixed v40 arm 0.952/9 err, 0.912/1, 0.903/9 on beast-phat/deskbot/flypi vs plain v40 clean; plan arm flypi 0.963/0. Builder p0 pcb-5t64: arm = plain v40 call, run first, plan only where unclean; GO -> v58, NO-GO -> stop E203.
+- Referee pcb-s32m depends on pcb-5t64: v57+v58 one e14 job, or v57 alone if no v58.
+- E206: builder p1 pcb-8hyn (input-board targets, foreground). E207: pcb-mkvz deferred 18:06Z after e206aleste (running, ~17:55Z end).
+- Side idea (cap full): E169's gap rule only where full width collides (ExG 24->1 in replay) without the 3 small-board losses.
+- Next PLAN: v58 registered or E203 stop; referee launch + first board read; Aleste arms read; E206 gate.
