@@ -23,11 +23,18 @@
    "cycle": "20261029-092757-c1",
    "by": "builder",
    "note": "3-board check of run-both on the fixed tree (dev-v2-rs2 with rules, runs/builder/e203/check_fixed.json): beast-phat clean (pick plan; v40 arm 9 errors), deskbot clean (pick plan; v40 arm 1 error, 91% done), flypi NOT clean: pick plan, 5 opens (T2 0.963), v40 arm 9 errors 10 opens. Plain v40 in the…"
+  },
+  {
+   "when": "2026-10-29T10:01:06",
+   "cycle": "20261029-094743-c1",
+   "by": "builder",
+   "note": "v58: v40 arm = plain v40 call run first, plan arm only if v40 unclean. Step-2 mismatch was my check omitting the candidate flags. dev-v2-rs2 real command: beast-phat, deskbot, flypi all clean with v40 picked (flypi 83 s); flypi forced-both: both keys [0,-1,0], v40 103 s, plan 264 s. GO, registered."
   }
  ],
  "status": "scoring",
  "versions": [
-  "fr-keepout-v56"
+  "fr-keepout-v56",
+  "fr-keepout-v58"
  ],
  "verdict": "",
  "result": "",
@@ -93,6 +100,12 @@
    "by": "lead",
    "cycle": "20261029-094743-c1",
    "what": "budget +1: Step 2 named the failing part by numbers: the v40 arm inside run-both is not plain v40 (other settings: 1 thread, its own rule handling). On flypi it ended 0.903 done with 9 errors where plain v40 is clean in the Referee run, and on beast-phat 9 errors. One step: make the v40 arm call pl…"
+  },
+  {
+   "when": "2026-10-29T10:00:56",
+   "by": "builder",
+   "cycle": "20261029-094743-c1",
+   "what": "version fr-keepout-v58 registered"
   }
  ],
  "directives": [

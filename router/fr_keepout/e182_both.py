@@ -102,43 +102,49 @@ def main(a: list[str]) -> int:
     b = max(10.0, budget - reserve)
     work = out.parent / "e182_arms"
     sdir = suite_dir(out)
-    procs = {n: _start(n, work / n, inp, b, seed, flags, sdir) for n in ARMS}
-    killed = []
-    for n, p in procs.items():  # hard stop: each arm's process group dies at the arm budget
+    # E203 step 3: the v40 arm is plain v40 (same call, no extra env), run FIRST with the whole arm budget; the plan arm
+    # runs only if the v40 arm's board is not clean (0 shorts, completion 1.0, 0 rule errors); the better one is kept.
+    import multiprocessing as mp
+    killed, keys, rt, done = [], {}, {}, []
+
+    def run_arm(n, bb):
+        ta = time.monotonic()
+        pr = _start(n, work / n, inp, bb, seed, flags, sdir)
         try:
-            p.wait(timeout=max(1.0, b - (time.monotonic() - t0)))
+            pr.wait(timeout=max(1.0, bb))
         except subprocess.TimeoutExpired:
-            _kill(p)
+            _kill(pr)
             killed.append(n)
-    done = [n for n in ARMS if (work / n / "routed.kicad_pcb").exists() and n not in killed]
-    keys, best = {}, None
-    if len(done) == 1:
-        best = done[0]
-    elif len(done) > 1:
-        import multiprocessing as mp
-        q = mp.Queue()
-        ps = [mp.Process(target=_score, args=(work / n, q, sdir)) for n in done]
-        for pr in ps:
-            pr.start()
-        left = max(5.0, budget - (time.monotonic() - t0) - 5.0)
-        for _ in ps:
+        rt[n] = round(time.monotonic() - ta, 1)
+        if (work / n / "routed.kicad_pcb").exists() and n not in killed:
+            done.append(n)
+            q = mp.Queue()
+            sp = mp.Process(target=_score, args=(work / n, q, sdir))
+            sp.start()
             try:
-                n, k, err = q.get(timeout=left)
+                _, k, err = q.get(timeout=max(30.0, reserve))
+                if err:
+                    keys[n + "_err"] = err
+                else:
+                    keys[n] = tuple(k)
             except Exception:
-                break
-            if err:
-                keys[n + "_err"] = err
-            else:
-                keys[n] = tuple(k)
-            left = max(1.0, budget - (time.monotonic() - t0) - 5.0)
-        for pr in ps:
-            if pr.is_alive():
-                pr.kill()
-        for n in done:  # v40 first: wins ties
-            if n in keys and (best is None or keys[n] < keys[best]):
-                best = n
-        if best is None:
-            best = done[0]  # nothing scored in time: the v40 arm's board
+                pass
+            if sp.is_alive():
+                sp.kill()
+
+    def clean(n):
+        k = keys.get(n)
+        return k is not None and k[0] == 0 and k[1] <= -1.0 and k[2] == 0 and not os.environ.get("PCB_E203_FORCE_BOTH")
+
+    run_arm("v40", b)
+    if not clean("v40"):
+        run_arm("plan", b)
+    best = None
+    for n in ("v40", "plan"):  # v40 first: wins ties
+        if n in keys and (best is None or keys[n] < keys[best]):
+            best = n
+    if best is None and done:
+        best = done[0]
     if best:  # E196: the pick goes to the output path, with the files the plain router leaves beside it
         wb = work / best
         for f in wb.iterdir():
@@ -146,7 +152,7 @@ def main(a: list[str]) -> int:
                 shutil.copyfile(f, out.parent / (out.stem + f.name[len("routed"):]))
         if (wb / "stages").is_dir():
             shutil.copytree(wb / "stages", out.parent / "stages", dirs_exist_ok=True)
-    info = {"router": "fr-keepout-e182", "pick": best, "keys": {k: list(v) if not isinstance(v, str) else v for k, v in keys.items()}, "killed": killed, "arm_budget_s": b,
+    info = {"router": "fr-keepout-e182", "pick": best, "keys": {k: list(v) if not isinstance(v, str) else v for k, v in keys.items()}, "killed": killed, "arm_budget_s": b, "runtime_s": rt,
             "elapsed_s": round(time.monotonic() - t0, 1)}
     (out.parent / "e182.json").write_text(json.dumps(info))
     print(json.dumps(info))
