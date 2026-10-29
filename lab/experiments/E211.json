@@ -19,11 +19,11 @@
    "note": "measure finder bundles vs designer boards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose done (informational, 42 of 639 split boards sampled, 22 have finder bundles, 89 bundles): the adjacent-pin finder is right for same-order bundles (designers keep >=50% of the length side by side on 81%) and mirrored ones (75%), and the part that misses is two-row connector ends (39% kept) and mixed order (56%); 37% of bundles change layer (mixed 69%, same order 26%), 1.5 vias per bundle,…",
  "created": "2026-10-29T10:23:59",
  "by": "owner",
  "cycle": "",
@@ -63,10 +63,17 @@
    "by": "lead",
    "cycle": "20261029-102400-c1",
    "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-29T11:29:39",
+   "by": "lead",
+   "cycle": "20261029-112745-c1",
+   "what": "stopped: Diagnose done (informational, 42 of 639 split boards sampled, 22 have finder bundles, 89 bundles): the adjacent-pin finder is right for same-order bundles (designers keep >=50% of the length side by side on 81%) and mirrored ones (75%), and the part that misses is two-row connector ends (3…"
   }
  ],
  "directives": [
   "D006",
   "D009"
- ]
+ ],
+ "ended": "2026-10-29T11:29:39"
 }

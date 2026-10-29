@@ -1,0 +1,63 @@
+{
+ "id": "E212",
+ "title": "Bundle-keep model: learn from designers' boards which of the finder's bundles stay side by side and where they change layer, beat the adjacent-pin rule",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "On the designers' boards the adjacent-pin rule already holds for same-order bundles (81% kept) but misses two-row connector ends (39%) and mixed order (56%) (E211). A small model from pin geometry (pin pitch at each end, order kind, two-row, rows apart, pins on other layers, distance, obstacles between the ends) predicts per wire whether the designer keeps it in its bundle and whether the bundle changes layer as a row better than the rule, on authors it never saw; the core's plan then lays only bundles the model trusts and keeps fewer wires blocked by split bundles.",
+ "change": "Step 1 (data): scripts/e211_all.py on all 639 split boards (runs/builder/e076/splits.json, by author; never the hidden test's), per wire: kept side by side with its bundle neighbours (share of its length, so half kept counts half; D009), changes layer, its via in a row, and why the layer change (pin on the other layer / whole bundle / single wire), plus the features; train/held-out by author. Step 2 (model): gradient boosting or a small MLP on CPU against two baselines (keep every finder bundle; the rule by order kind from E211); model card. Step 3 (use): router/core/plan.py takes the model's per-bundle keep/split and layer-change calls on karabas-nano and P8000; ribbon coverage, opens by cause and bundle score against the plain rule.",
+ "check": "Held-out authors: the model's error on the per-wire kept share and its AUC for layer change beat both baselines, and on the mixed-order and two-row cases by at least 0.05 AUC; then in use on karabas-nano and P8000 (informational, builder) the plan with the model's calls has no fewer wires laid and no more opens blocked by other nets' wires than the plain rule. Fails if it does not beat the order-kind rule on held-out authors.",
+ "budget": 3,
+ "why_budget": "data, model, use in the core's plan: one step each",
+ "why_new": "E211 measured the rule on 42 boards and named where it misses; E163/E145 learned a one-layer call for order-test groups, not per-wire keep shares for adjacent-pin bundles, and never compared against a rule on held-out authors",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T11:29:39",
+ "by": "lead",
+ "cycle": "20261029-112745-c1",
+ "similar": [
+  {
+   "id": "E211",
+   "score": 0.51
+  },
+  {
+   "id": "E144",
+   "score": 0.44
+  },
+  {
+   "id": "E145",
+   "score": 0.44
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000_WDC_Emulator, Aleste: 9, 14 and 33 opens blocked by other nets' wires (v40 e14 c2); bundle score 0.483 on dev-v2 (designers keep 35808 mm side by side, we 17288 mm); the finder's rule misses two-row connector ends (designers keep 39%) and mixed order (56%) (E211)",
+ "history": [
+  {
+   "when": "2026-10-29T11:29:39",
+   "by": "lead",
+   "cycle": "20261029-112745-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-29T11:30:00",
+   "by": "lead",
+   "cycle": "20261029-112745-c1",
+   "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-29T11:30:00",
+   "by": "lead",
+   "cycle": "20261029-112745-c1",
+   "what": "also carries out D014"
+  }
+ ],
+ "directives": [
+  "D009",
+  "D014"
+ ]
+}

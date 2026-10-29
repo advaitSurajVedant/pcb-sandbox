@@ -5,12 +5,13 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "You ask four things. First, whether to rewrite the system in C or C++ because a board can take up to 10,000 seconds. Second, what a bundle is: wires that already start side by side should stay together, not wires from different places that wander and run parallel for a short stretch, which is what our grouping did and which does not help. Third, much more work before any wire is laid: which wires form a bundle and which layer each bundle takes, with karabas-nano as the model (long bundled stretches, mirrored pin orders). Fourth, think radically: perhaps a neural net that learns bundling with a clear score, or something simpler; then build the plan-first core as pcb 8.5 sets it, where a bundle may change layer as a group through a row of vias as often as it needs, to pass under or over another route.",
- "plan": "Three experiments, all started now. The plan-first core (E209, the main bet, at least every other builder step) finds the bundles from the pins, plans all their paths, layers and via rows on a coarse grid before any wire, lays them as ribbons, and leaves Freerouting only the single wires; its first builder step starts in this cycle and draws the plan for karabas-nano and 3 more boards (milestone at its 2nd step), then lays karabas-nano (4th step: bundle score 0.6 and no more open connections than Router v40), then half the boards with bundles (6th). Bundle learning: first a 1-step measurement (E211) of which of the finder's bundles the designers really keep side by side and where they change layer, on the designers' boards; that gives the labels and the plain rule a model must beat, and the learning experiment that ranks the core's plans follows from it. Speed (E210): measure where each board's time goes before rewriting anything; a fast loop runs the small boards all at once; only our own code that the measurement shows slow moves to C++. Most of the 10,000 seconds is Freerouting, a Java program using each board's time budget, so a C++ port of our part alone would not shorten it.",
+ "plan": "Three tracks. The plan-first core (E209, main bet, every other builder step): the first ribbons on karabas-nano laid 26 of 87 planned wires because the ribbons ran too close to pads; the next builder step fixes ribbon width against pads, each end's own pin spacing and two-row connectors, lays the planned rows of layer-change holes, and launches the full karabas-nano route once at least 70 of 87 are laid. Bundle learning: the survey of the designers' boards (E211) is done; the model that learns which bundles to keep and where they change layer (E212) starts right after. Speed (E210): where each board's time goes, from timings already on disk, then a fast loop that runs the small boards at once; C++ only for an inner loop the profile shows is ours and slow.",
  "question": "",
  "experiments": [
   "E209",
   "E210",
-  "E211"
+  "E211",
+  "E212"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -44,6 +45,12 @@
    "by": "lead",
    "cycle": "20261029-102400-c1",
    "what": "read: Three experiments, all started now. The plan-first core (E209, the main bet, at least every other builder step) finds the bundles from the pins, plans all their paths, layers and via rows on a coarse grid before any wire, lays them as ribbons, and leaves Freerouting only the single wires; its…"
+  },
+  {
+   "when": "2026-10-29T11:30:00",
+   "by": "lead",
+   "cycle": "20261029-112745-c1",
+   "what": "read: Three tracks. The plan-first core (E209, main bet, every other builder step): the first ribbons on karabas-nano laid 26 of 87 planned wires because the ribbons ran too close to pads; the next builder step fixes ribbon width against pads, each end's own pin spacing and two-row connectors, lays…"
   }
  ]
 }

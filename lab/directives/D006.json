@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Before more GPU training, think hard about the data, then the training method, and look at how similar programs learn.",
- "plan": "The via-site model (E206) stopped: its spots matched the designer's on 10% of our hard boards' via openings against 6.7% for a plain rule, and on Aleste the openings are long connections a single-spot label does not fit. The learning bet now starts from the data: a 1-step measurement (E211) of which side-by-side wire groups the designers keep and where they change layer, on the designers' boards, by board size; it fixes the labels (a share of length kept side by side, so a half-kept bundle scores half) and the plain rule a model must beat on boards it did not train on. The model that ranks the plan-first core's bundle plans follows from it, with a model card.",
+ "plan": "The bundle survey (E211) is done: on 42 designers' boards, designers keep most of the finder's same-order bundles side by side (81%) but only 39% at two-row connectors and 56% where the pin order is mixed. The learning experiment E212 follows from it: step 1 builds the data first, all 639 designers' boards split by author, a label per wire for how much of its length stays beside its bundle (half kept counts half) and why a bundle changes layer; step 2 trains a small model and compares it with two plain rules on authors it never saw (model card); step 3 uses it in the bundle planner on karabas-nano and P8000. Its first step is the builder step right after the next ribbon step.",
  "question": "",
  "experiments": [
   "E076",
@@ -44,7 +44,8 @@
   "E199",
   "E204",
   "E206",
-  "E211"
+  "E211",
+  "E212"
  ],
  "result": "",
  "owner_note": "",
@@ -396,6 +397,18 @@
    "by": "lead",
    "cycle": "20261029-102400-c1",
    "what": "read: The via-site model (E206) stopped: its spots matched the designer's on 10% of our hard boards' via openings against 6.7% for a plain rule, and on Aleste the openings are long connections a single-spot label does not fit. The learning bet now starts from the data: a 1-step measurement (E211) o…"
+  },
+  {
+   "when": "2026-10-29T11:29:39",
+   "by": "lead",
+   "cycle": "20261029-112745-c1",
+   "what": "experiment E212: Bundle-keep model: learn from designers' boards which of the finder's bundles stay side by side and where they change layer, beat the adjacent-pin rule"
+  },
+  {
+   "when": "2026-10-29T11:30:00",
+   "by": "lead",
+   "cycle": "20261029-112745-c1",
+   "what": "read: The bundle survey (E211) is done: on 42 designers' boards, designers keep most of the finder's same-order bundles side by side (81%) but only 39% at two-row connectors and 56% where the pin order is mixed. The learning experiment E212 follows from it: step 1 builds the data first, all 639 des…"
   }
  ]
 }
