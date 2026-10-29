@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Owner exps skip the 3-cap; lead follow-on of owner main bet refused → stop a SCORING exp (verdict works on stopped), note Referee task](plan_owner_exp_slot_lost_on_followon.md) — 10-29
 - [Builder left part-done task in_progress (pcb-264u) → blocked main bet via deps → lead closes it, follow-on bead, check bd ready](plan_builder_left_task_open_blocks_main_bet.md) — 10-29
 - [bd create --deps blocks:X is REVERSED (X waits on new task; main bet pcb-xlyt got blocked) → bd dep add <new> <X>, check bd ready](plan_bd_create_deps_blocks_reversed.md) — 10-29
 - [ALWAYS bd --append-notes: --notes wiped pcb-w7jo/pcb-264u notes again 10-29 (rule was only in env_facts)](plan_bd_notes_flag_wipes_again.md) — 10-29

@@ -1,0 +1,56 @@
+{
+ "id": "E213",
+ "title": "Guided wire-by-wire bundles: lay each bundle's wires one at a time on both layers, cost = length + bends + vias + distance from the neighbour wire (D013 idea 5)",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The rigid ribbon fails at the wire ends (42 of 48 unlaid: 2-row headers, fine-pitch fans), not in the middle. If each wire of a bundle is routed on its own, in the bundle's pin order, by a two-layer path search whose cost adds bends, vias and every step away from the lane beside the previous wire (D013 idea 5), most wires follow the planned lane where it fits and leave it only near their pins, so many more are laid side by side and the layer changes line up in rows behind the pins.",
+ "change": "New default-off mode in router/core (E209's plan.py bundles, paths and layers kept as the guide): for each bundle in plan order, each wire in pin order gets an A* on both copper layers (ribleg.py's grid, 0.05 mm, extended to 2 layers with a via move) with cost length + bend + via + k * distance from the lane cell beside the previous wire; vias allowed only behind the pin row (D013 idea 1). Ctx reads the board's own track-to-NPTH hole clearance (P8000 4.25 mm). Then Freerouting routes the rest with the guided wires fixed, PCB_STAGES=1, e14 per-board budget.",
+ "check": "P1 (guided wires only, karabas and P8000): at least 70 of karabas's 87 planned wires laid, 0 new DRC errors against the input on both boards (kicad-cli), bundle score of the guided board >= 0.6 of the designer's side-by-side length on those bundles, track length of those nets <= 1.15x the designer's, vias in rows reported. P2 (full route, karabas, 2 runs, informational until the Referee): mean opens <= 22.0 and wire-blocked <= 14.7 (v40 e14), shorts 0, bundle score >= 2x v40's; report how much room the guided wires leave the rest. P1 fails: name the part (lane cost, ends, vias) and the numbers; no full route.",
+ "budget": 4,
+ "why_budget": "Step 1 two-layer guided A* + NPTH clearance, P1 numbers; step 2 fix the part that loses wires (rows of vias, mixed-order cut); step 3 launch the full karabas route; step 4 read P2.",
+ "why_new": "E059 routed whole bundles with our own router and handed the rest on; E209 laid a rigid ribbon. This routes each wire alone on two layers, with the plan's lane only as a cost (distance from the neighbour wire, bends, vias), so a wire can leave the lane at its pins where the ribbon could not.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T12:05:10",
+ "by": "lead",
+ "cycle": "20261029-120209-c1",
+ "similar": [
+  {
+   "id": "E209",
+   "score": 0.47
+  },
+  {
+   "id": "E212",
+   "score": 0.34
+  },
+  {
+   "id": "E059",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000_WDC_Emulator: v40 e14 runs average 22.0 opens on karabas, 14.7 blocked by other nets' wires (c2: 9 of 10), P8000 14 of 18; bundle score 0.483 on dev-v2 (karabas ribbons-only 0.134, 305 of the designer's 2160 mm); E209's rigid ribbon laid 39 of 87 planned wires, 0 vias in rows",
+ "history": [
+  {
+   "when": "2026-10-29T12:05:10",
+   "by": "lead",
+   "cycle": "20261029-120209-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-29T12:05:30",
+   "by": "lead",
+   "cycle": "20261029-120209-c1",
+   "what": "also carries out D013"
+  }
+ ],
+ "directives": [
+  "D013"
+ ]
+}

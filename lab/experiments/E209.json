@@ -61,11 +61,11 @@
    "note": "Step 5: per-wire end legs (own A*, 0.05 mm grid) + 2-row start fix: karabas-nano 36 -> 39 of 87 laid (aim 70 missed), bundle score 0.134, 0 new DRC errors; P8000 9/57 (7 hole_clearance from the board's 4.25 mm NPTH rule, pre-existing in ribbons); no launch"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The rigid ribbon is the part that failed on karabas-nano: 8 steps laid 39 of the 87 planned bundle wires (from 26; aim 70), 0 new DRC errors, bundle score of the ribbons-only board 0.134 (305 mm side by side against the designer's 2160 mm; aim 0.6), 0 vias laid in rows (the path search runs on one layer). Per-wire end legs added only 3 wires: 42 of the 48 unlaid fail at the end leg (20 start, 22…",
  "created": "2026-10-29T10:23:56",
  "by": "owner",
  "cycle": "",
@@ -99,6 +99,13 @@
    "by": "lead",
    "cycle": "20261029-112112-c1",
    "what": "budget +2: Steps 1 and 4 were each logged twice (start and done notes), so 5 of 6 shows but only 3 builder steps ran (plan, calibrate, ribbons). Ribbons laid 26 of 87 wires on karabas-nano (30%, aim 90%): pad clearance is 56 of 61 fails. Left: coverage fix (ribbon width as pad clearance, per-end pi…"
+  },
+  {
+   "when": "2026-10-29T12:03:39",
+   "by": "lead",
+   "cycle": "20261029-120209-c1",
+   "what": "stopped: The rigid ribbon is the part that failed on karabas-nano: 8 steps laid 39 of the 87 planned bundle wires (from 26; aim 70), 0 new DRC errors, bundle score of the ribbons-only board 0.134 (305 mm side by side against the designer's 2160 mm; aim 0.6), 0 vias laid in rows (the path search run…"
   }
- ]
+ ],
+ "ended": "2026-10-29T12:03:39"
 }

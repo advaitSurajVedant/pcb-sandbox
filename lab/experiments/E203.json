@@ -31,14 +31,14 @@
    "note": "v58: v40 arm = plain v40 call run first, plan arm only if v40 unclean. Step-2 mismatch was my check omitting the candidate flags. dev-v2-rs2 real command: beast-phat, deskbot, flypi all clean with v40 picked (flypi 83 s); flypi forced-both: both keys [0,-1,0], v40 103 s, plan 264 s. GO, registered."
   }
  ],
- "status": "scoring",
+ "status": "stopped",
  "versions": [
   "fr-keepout-v56",
   "fr-keepout-v58"
  ],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Stopped while its version fr-keepout-v58 (run-both with the width fix) waits for the Referee, to give the main bet (E213, plan-first bundles) a slot: at most 3 lead experiments open. Nothing failed yet: the Referee job e14-v57-v58-r1-20261029-100251 still scores v58 beside v57, and lab.py exp verdict E203 still records its verdict.",
  "created": "2026-10-28T23:56:39",
  "by": "lead",
  "cycle": "20261028-235523-c1",
@@ -106,6 +106,12 @@
    "by": "builder",
    "cycle": "20261029-094743-c1",
    "what": "version fr-keepout-v58 registered"
+  },
+  {
+   "when": "2026-10-29T12:05:10",
+   "by": "lead",
+   "cycle": "20261029-120209-c1",
+   "what": "stopped: Stopped while its version fr-keepout-v58 (run-both with the width fix) waits for the Referee, to give the main bet (E213, plan-first bundles) a slot: at most 3 lead experiments open. Nothing failed yet: the Referee job e14-v57-v58-r1-20261029-100251 still scores v58 beside v57, and lab.py…"
   }
  ],
  "directives": [
@@ -113,5 +119,6 @@
   "D003",
   "D005",
   "D012"
- ]
+ ],
+ "ended": "2026-10-29T12:05:10"
 }
