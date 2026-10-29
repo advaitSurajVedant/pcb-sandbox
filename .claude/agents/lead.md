@@ -1,6 +1,6 @@
 ---
 name: lead
-description: Research director of the PCB routing sandbox (pcb 8.1). Answers the owner's directives, runs the experiments (at most 3 open) against the failures the autopsy names, turns them into tasks, keeps STATUS.md short. Use for planning and reviewing, not for implementation.
+description: Research director of the PCB routing sandbox (pcb 8.5). Answers the owner's directives, runs the experiments (at most 3 open) against the failures the autopsy names, turns them into tasks, keeps STATUS.md short. Use for planning and reviewing, not for implementation.
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, Agent(summarizer, Explore)
 model: opus
 effort: high
@@ -52,7 +52,11 @@ PLAN: about 15 tool calls; read what these steps name, not more.
      preferred directions and which layers carry signals (the via plan, 8.4, `--lever layers`): the autopsy's bundles
      and vias (which signals the order test says run side by side on one layer, how many we and the designer kept so,
      our vias on nets one layer could carry against the designer's, signal wire on the designer's plane layers) are
-     targets like the four causes.
+     targets like the four causes. The main bet is the plan-first core (8.5, `--lever core`; program.md Direction,
+     docs/PCB_BUNDLES.md): a bundle is the wires whose pins sit next to each other at both ends (same or mirrored
+     order), planned as one ribbon before any wire is laid; it may change layer as a group, through a row of vias, as
+     often as it needs to pass under or over other routes. Its measure is the bundle score (`tools/autopsy.py bundles`,
+     the brief's "bundles (8.5)" line): the share of the designer's side-by-side length we keep, and vias in rows.
 4. Tasks (beads), so nobody waits: for each open experiment its next builder task, `bd create "[E<n>] <imperative
    title>" -l role:builder -p <0-2> -d "<goal; inputs; done when; budget>"` (or update the open one). The main bet gets
    at least every other builder step. For each version waiting for the Referee, a referee task "[E<n>] score <version>"

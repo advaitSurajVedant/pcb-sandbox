@@ -1,0 +1,45 @@
+{
+ "id": "E210",
+ "title": "Faster answers: where each board's time goes, the fast loop's boards all at once, saved stages reused",
+ "directive": "D014",
+ "line": "",
+ "lever": "infra",
+ "hypothesis": "A board takes up to 10,000 s because the time plan gives Freerouting that much and it uses it; a port of pcb to C++ wouldn't change that. What makes the work slow is that every answer waits for whole runs, one board after another. A profile says where the time goes; running the fast loop's boards at once and reusing unchanged stages makes each answer come in the time of its slowest board, without changing what the Referee scores.",
+ "change": "(1) A profile: Router v40 on karabas-nano, Aleste and 3 medium boards with PCB_STAGES=1: the time per stage (the snapshots' t_s) and, inside our own Python, per function (cProfile); written to runs/builder/<exp>/profile.json. (2) scripts/fastloop.py: runs a version on the target boards plus 5 clean ones all at once (as many as the PC's cores and memory allow), reuses a stage whose input board and settings hash the same as a saved one (in the builder's runs only), and prints one table: open connections by cause, bundle score, vias, time. (3) Where the profile shows our own code is slow, its inner loop in C++ (extern \"C\", built with g++ -O2 -shared by a script in scripts/, loaded with ctypes; no new package). The time per board and the Referee's scoring stay as they are.",
+ "check": "The fast loop answers on its set in about the time of its slowest board (not the sum); its numbers match a normal run's on the same boards within run-to-run noise; the profile names the slow parts; any code moved to C++ gives the same result and is at least 5 times faster.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "to Claude, Oct 29 (pcb 8.5): the owner's plan",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T10:23:57",
+ "by": "owner",
+ "cycle": "",
+ "similar": [
+  {
+   "id": "E099",
+   "score": 0.23
+  },
+  {
+   "id": "E102",
+   "score": 0.22
+  }
+ ],
+ "tasks": [
+  "pcb-264u"
+ ],
+ "target": "",
+ "history": [
+  {
+   "when": "2026-10-29T10:23:57",
+   "by": "owner",
+   "cycle": "",
+   "what": "created"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 ---
 name: builder
-description: Builds the routers (the bundle core; the Freerouting line's bug fixes and step snapshots), the learning code and the data pipeline, one experiment at a time, and registers each version with its map. Use for implementation tasks in router/, data/, registry/, tests/ and scripts/.
+description: Builds the routers (the plan-first core; the Freerouting line's bug fixes and step snapshots), the learning code and the data pipeline, one experiment at a time, and registers each version with its map. Use for implementation tasks in router/, data/, registry/, tests/ and scripts/.
 tools: Read, Grep, Glob, Bash, Write, Edit, LSP, WebSearch, WebFetch, Agent(summarizer, Explore)
 model: sonnet
 effort: high
@@ -29,6 +29,17 @@ Work:
   designer kept on one layer, our vias on nets one layer could carry against the designer's on the same nets, and the
   designer's plane layers with the signal wire we lay on them. A version that changes bundles, layers or vias reports
   these before and after on its target boards.
+- The plan-first core (8.5; docs/PCB_BUNDLES.md): a bundle is the wires whose pins sit next to each other at both ends,
+  in the same or mirrored order (`uv run python tools/autopsy.py bundles <input.kicad_pcb>` lists them with their pin
+  ends; in Python, load tools/autopsy.py with importlib and call bundles_only(input)). The core decides, before any
+  wire: each bundle's path, its layer on each stretch, and where it changes layer, always as a group through a row of
+  vias (as many times as it needs to pass under or over another route); then it lays each bundle as a ribbon straight
+  from its pins at the pin pitch, and Freerouting gets only the single wires, with the bundles fixed. Never route a
+  bundle's wires one by one and hope they meet. Its measure: the bundle score (`tools/autopsy.py bundles <input>
+  --routed <ours> --designer <raw>`: the designer's side-by-side length we keep, and vias in rows), before and after,
+  next to the open connections. Python and numpy first; when a measured profile shows the search is what takes the
+  time, its inner loop may move to C++ (a small extern "C" library built with g++ -O2 -shared by a script in scripts/,
+  loaded with ctypes: no new package). If g++ is missing, the lead asks the owner.
 - Know what fails before and after your change: `uv run python tools/autopsy.py board <routed.kicad_pcb> --input
   <input.kicad_pcb>` gives each open connection its cause (free, via, wires, walled) and the nets in its way. Your fast
   loop reports the target cause's count on the target boards, before and after, not just clean or not.

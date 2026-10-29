@@ -46,7 +46,7 @@ ROLE = os.environ.get("PCB_ROLE", "")
 CYCLE = os.environ.get("PCB_CYCLE", "")
 
 LEVERS = {
-    "core": "our own bundle router (the bundle core)",
+    "core": "our own router, plan first (8.5): find the bundles, plan their paths, layers and via rows, lay them; Freerouting for the single wires",
     "learn": "a learned model on the GPU",
     "finish": "finishing and repair after routing",
     "group": "which wires travel together, and in what order",
@@ -385,7 +385,7 @@ def cmd_exp(a):
             die("the Freerouting step is frozen (program.md, How we work): its settings (retries, passes, windows, "
                 "trims) get bug fixes only. Give --bugfix \"<what is broken, with the evidence>\" if it is one. Not frozen: "
                 "its time (the time plan, 8.2: --lever time) and its via cost, preferred directions and which layers carry "
-                "signals (the via plan, 8.4: --lever layers). Otherwise put the effort into the bundle core or the learning bet.")
+                "signals (the via plan, 8.4: --lever layers). Otherwise put the effort into the plan-first core (8.5) or the learning bet.")
         if a.budget > 6 and not (a.why_budget or "").strip():
             die("more than 6 builder steps needs --why-budget \"...\" (split it into experiments with their own checks "
                 "if you can)")
@@ -904,6 +904,12 @@ def diagnosis_lines():
         out.append(f"  bundles and vias (8.4): {vp.get('order_test')} connections can run side by side on one layer by the order "
                    f"test; we kept {vp.get('ours_one_layer')} so, the designers {vp.get('designer_one_layer')}; vias on nets one "
                    f"layer could carry: ours {vp.get('needless_vias')}, the designers' {vp.get('designer_needless_vias')}")
+    bt = vp.get("bundles") or {}
+    if bt.get("bundles"):
+        out.append(f"  bundles (8.5: adjacent pins to adjacent pins): {bt.get('bundles')} bundle{'' if bt.get('bundles') == 1 else 's'} of {bt.get('wires')} wires; the "
+                   f"designers keep {bt.get('designer_mm')} mm of them side by side, we keep {bt.get('kept_mm')} mm (bundle score "
+                   f"{bt.get('score')}); their vias in rows: ours {bt.get('ours_vias_grouped')} of {bt.get('ours_vias')}, the "
+                   f"designers' {bt.get('designer_vias_grouped')} of {bt.get('designer_vias')}")
     out.append("  Name the cause and boards you attack (--target); judge by how that cause moves.")
     return out
 

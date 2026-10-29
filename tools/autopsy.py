@@ -7,6 +7,9 @@ board is. Plain code, no model: run it with the project's Python (it needs numpy
     uv run python tools/autopsy.py board <routed.kicad_pcb> --input <input.kicad_pcb> [--designer <raw.kicad_pcb>]
     uv run python tools/autopsy.py partial <half-routed.kicad_pcb> --input <input.kicad_pcb>   the partial score
     uv run python tools/autopsy.py summary [<run id>]                the newest autopsy in a few lines
+    uv run python tools/autopsy.py bundles <input.kicad_pcb> [--routed <board>] [--designer <raw.kicad_pcb>]
+                                      the board's bundles (pcb 8.5: adjacent pins to adjacent pins, in the same or
+                                      mirrored order) and how a routed board keeps them side by side: the bundle score
 
 Each open connection gets one cause: free (a path existed on one layer: the router stopped before it), via (only
 through a layer change, and a via fits: layer assignment), wires (blocked by other nets' wires and vias: order or
@@ -142,7 +145,7 @@ def parse_board(path, text=None):
             return -1
         if name == "B.Cu":
             return 10 ** 6
-        m = re.match(r"In(?:ner)?(\d+)\.Cu", name)
+        m = re.match(r"In(\d+)\.Cu", name)
         return int(m.group(1)) if m else 5000
     copper = sorted(dict.fromkeys(copper), key=lorder) or ["F.Cu", "B.Cu"]
     li = {n: i for i, n in enumerate(copper)}
@@ -1104,16 +1107,14 @@ def _planes(d):
         a[0] += _poly_area(z[2])
         if z[1]:
             a[1].add(d["nets"][z[1]])
-    # keyed by the layer's place in the stack (F.Cu 0, inner layers in order, B.Cu last), so a board that names its inner
-    # layers "Inner1" and one that names them "In1" compare: layer index -> zone nets
-    return {d["layers"].index(k): sorted(v[1]) for k, v in per.items()
-            if k and k not in ("F.Cu", "B.Cu") and v[0] / area > 0.33}
+    return {k: sorted(v[1]) for k, v in per.items() if k and k not in ("F.Cu", "B.Cu") and v[0] / area > 0.33}
 
 
 def _signal_mm(b, planes):
     tot = 0.0
     for t in b["tracks"]:
-        if t[5] in planes and b["nets"][t[6]] not in planes[t[5]]:
+        name = b["layers"][t[5]] if 0 <= t[5] < len(b["layers"]) else ""
+        if name in planes and b["nets"][t[6]] not in planes[name]:
             tot += math.hypot(t[2] - t[0], t[3] - t[1])
     return round(tot, 1)
 
@@ -1191,107 +1192,230 @@ def via_plan(b, bi, d, input_path, seg_in, cross):
            "bundle_one_layer": {"order_test": sum(r["one_layer"] for r in rows), "ours": sum(r["ours_one_layer"] for r in rows),
                                 "designer": sum(r["designer_one_layer"] for r in rows) if des_1 is not None else None},
            "needless_xy": [[round(v[0], 2), round(v[1], 2)] for v in ours[:3000]]}
+    try:
+        res["bundle_report"] = bundle_report(b, d, bi, input_path, seg_in)
+    except Exception as e:  # noqa: BLE001 - the via plan stands without it
+        res["bundle_report_error"] = f"{type(e).__name__}: {str(e)[:200]}"
     if d:
         res["designer_needless_vias"] = sum(1 for v in d["vias"] if v[4] and d["nets"][v[4]] in planar)
         planes = _planes(d)
-        res["plane_layers"] = [d["layers"][i] for i in sorted(planes)]
+        res["plane_layers"] = sorted(planes)
         res["signal_mm_on_planes"] = {"ours": _signal_mm(b, planes), "designer": _signal_mm(d, planes)} if planes else None
-    try:
-        res.update(_bundles_net(input_path, bi, ours_1, des_1))
-    except Exception:   # noqa: the old count stays when the net-level pass fails
-        pass
     return res
 
 
-def _bundles_net(input_path, bi, ours_1, des_1, max_parts=6, min_n=3):
-    """Bundles counted by whole signals shared by two parts (nets with at most max_parts parts; a signal that passes
-    through a 2-pad part counts for the parts at both far ends), not by minimum-spanning-tree links: a signal that also goes
-    to a resistor or a third pin is chained through them and the pair vanishes from the tree. A part's pad rows
-    (two-row connectors) are split unless the split would leave a row under min_n signals. -> bundles_net, bundle_connections_net,
-    bundle_one_layer_net {order_test, ours, designer}."""
-    own = _pad_owners(input_path)
-    npads = {}
-    for lst in own.values():
-        for it in lst:
-            npads[it[2]] = npads.get(it[2], 0) + 1
-    pads, by_part = {}, {}
-    for p in bi["pads"]:
-        o = _near(own, p[0], p[1])
-        if o and p[7]:
-            pads.setdefault(p[7], {}).setdefault(o[2], []).append((p[0], p[1]))
-            by_part.setdefault(o[2], set()).add(p[7])
-    groups = {}
-    for n, parts in pads.items():
-        if len(parts) > max_parts:
+
+# ------------------------------------------------------------------ bundles (pcb 8.5)
+# A bundle, the owner's way: wires that start next to each other and end next to each other. A run of connections
+# between two parts in which each one's pins are adjacent (within about two pin pitches, one skipped pin allowed) to the
+# next one's on BOTH parts; same order or mirrored. Wires from different places that only meet later are never a bundle.
+# For each bundle, on our board and on the designer's: how far its neighbouring wires run side by side (same layer,
+# parallel, within a few track pitches), its vias, and how many of them change layer together (a via row).
+def _parts(input_path):
+    """part reference -> its pad centres (from the same placement maths as parse_board)."""
+    parts = {}
+    for items in _pad_owners(input_path).values():
+        for x, y, ref in items:
+            parts.setdefault(ref, []).append((x, y))
+    return parts
+
+
+def _pitch(pts):
+    best = 1e9
+    for i in range(len(pts)):
+        for j in range(i + 1, min(len(pts), i + 400)):
+            d = math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1])
+            if 0.2 < d < best:
+                best = d
+    return best if best < 1e9 else 2.54
+
+
+def _axis(pts):
+    """The principal direction of a set of points (unit vector)."""
+    n = len(pts)
+    mx = sum(p[0] for p in pts) / n
+    my = sum(p[1] for p in pts) / n
+    sxx = sum((p[0] - mx) ** 2 for p in pts)
+    syy = sum((p[1] - my) ** 2 for p in pts)
+    sxy = sum((p[0] - mx) * (p[1] - my) for p in pts)
+    ang = 0.5 * math.atan2(2 * sxy, sxx - syy)
+    return math.cos(ang), math.sin(ang)
+
+
+def find_bundles(bi, input_path, seg_in, gap=2.2, min_size=3):
+    """The bundles of a board: [{a, b, nets (in order along part a), order: same|mirrored|mixed, pitch_a, pitch_b}]."""
+    owners = _pad_owners(input_path)
+    parts = _parts(input_path)
+    pitch = {}
+    pairs = {}
+    for s in seg_in:
+        oa, ob = _near(owners, s[0], s[1]), _near(owners, s[2], s[3])
+        if not oa or not ob or oa[2] == ob[2] or _is_power(bi["nets"][s[4]]):   # signals only: a ground net isn't a bundle
             continue
-        ends = {r: (pl, None) for r, pl in parts.items() if npads.get(r, 0) > 2}
-        for r in [r for r in parts if npads.get(r, 0) == 2]:
-            for n2 in by_part[r]:
-                if n2 == n or len(pads[n2]) > max_parts:
-                    continue
-                for r2, pl2 in pads[n2].items():
-                    if npads.get(r2, 0) > 2 and r2 not in ends:
-                        ends[r2] = (pl2, r)
-        refs = sorted(ends)
-        for ia in range(len(refs)):
-            for ib in range(ia + 1, len(refs)):
-                a, b2 = refs[ia], refs[ib]
-                if ends[a][1] and ends[b2][1]:
-                    continue
-                best = min((math.hypot(x[0] - y[0], x[1] - y[1]), x, y) for x in ends[a][0] for y in ends[b2][0])
-                groups.setdefault((a, b2), []).append((n, best[1], best[2]))
+        key = tuple(sorted((oa[2], ob[2])))
+        ea, eb = ((s[0], s[1]), (s[2], s[3])) if oa[2] == key[0] else ((s[2], s[3]), (s[0], s[1]))
+        pairs.setdefault(key, []).append((ea, eb, bi["nets"][s[4]]))
+    out = []
+    for (ra, rb), items in pairs.items():
+        if len(items) < min_size:
+            continue
+        for r in (ra, rb):
+            if r not in pitch:
+                pitch[r] = _pitch(parts.get(r) or [])
+        pa, pb = pitch[ra] * gap, pitch[rb] * gap
+        parent = list(range(len(items)))
 
-    def rows_of(pts):
-        xs, ys = {round(p[0], 1) for p in pts}, {round(p[1], 1) for p in pts}
-        k = 1 if len(xs) >= len(ys) else 0
-        vals = sorted({round(p[k], 1) for p in pts})
-        cl, cur = [], [vals[0]]
-        for v in vals[1:]:
-            if v - cur[-1] > 1.2:
-                cl.append(cur)
-                cur = [v]
-            else:
-                cur.append(v)
-        cl.append(cur)
-        return k, [(c[0], c[-1]) for c in cl]
+        def find(i):
+            while parent[i] != i:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
+        for i in range(len(items)):
+            for j in range(i + 1, len(items)):
+                (a1, b1, _n1), (a2, b2, _n2) = items[i], items[j]
+                if math.hypot(a1[0] - a2[0], a1[1] - a2[1]) <= pa and math.hypot(b1[0] - b2[0], b1[1] - b2[1]) <= pb:
+                    parent[find(i)] = find(j)
+        groups = {}
+        for i in range(len(items)):
+            groups.setdefault(find(i), []).append(items[i])
+        for g in groups.values():
+            nets = []
+            for it in g:
+                if it[2] and it[2] not in nets:
+                    nets.append(it[2])
+            if len(nets) < min_size:
+                continue
+            ux, uy = _axis([it[0] for it in g])
+            vx, vy = _axis([it[1] for it in g])
+            g = sorted(g, key=lambda it: it[0][0] * ux + it[0][1] * uy)
+            pos_b = [it[1][0] * vx + it[1][1] * vy for it in g]
+            inc = sum(1 for i in range(len(pos_b) - 1) if pos_b[i + 1] > pos_b[i])
+            dec = len(pos_b) - 1 - inc
+            order = "same" if dec == 0 else "mirrored" if inc == 0 else "mixed"
+            seq = []
+            for it in g:
+                if it[2] and it[2] not in seq:
+                    seq.append(it[2])
+            out.append({"a": ra, "b": rb, "nets": seq, "wires": len(g), "order": order,
+                        "pitch_a": round(pitch[ra], 3), "pitch_b": round(pitch[rb], 3),
+                        "ends_a": [[round(it[0][0], 2), round(it[0][1], 2)] for it in g],
+                        "ends_b": [[round(it[1][0], 2), round(it[1][1], 2)] for it in g]})
+    out.sort(key=lambda r: -r["wires"])
+    return out
 
-    tot = {"b": 0, "c": 0, "kept": 0, "ours": 0, "des": 0}
-    for items in groups.values():
-        parts = [items]
-        if len(items) >= 2:
-            ka, ra = rows_of([e[1] for e in items])
-            kb, rb = rows_of([e[2] for e in items])
-            if len(ra) > 1 or len(rb) > 1:
-                sp = {}
-                for e in items:
-                    ia = next((k for k, r in enumerate(ra) if r[0] - 0.05 <= e[1][ka] <= r[1] + 0.05), 0)
-                    ib = next((k for k, r in enumerate(rb) if r[0] - 0.05 <= e[2][kb] <= r[1] + 0.05), 0)
-                    sp.setdefault((ia, ib), []).append(e)
-                parts = list(sp.values())
-                if len(items) >= min_n and sum(len(g) for g in parts if len(g) >= min_n) < len(items):
-                    parts = [items]
-        for g in parts:
-            if len(g) < min_n:
-                continue
-            dx = sum(e[2][0] - e[1][0] for e in g) / len(g)
-            dy = sum(e[2][1] - e[1][1] for e in g) / len(g)
-            L = math.hypot(dx, dy)
-            if L < 1e-6:
-                continue
-            px, py = -dy / L, dx / L
-            oa = sorted(range(len(g)), key=lambda k: g[k][1][0] * px + g[k][1][1] * py)
-            ob = sorted(range(len(g)), key=lambda k: g[k][2][0] * px + g[k][2][1] * py)
-            rk = {k: r for r, k in enumerate(ob)}
-            keep = _lis([rk[k] for k in oa])
-            names = [g[oa[q]][0] for q in keep]
-            tot["b"] += 1
-            tot["c"] += len(g)
-            tot["kept"] += len(keep)
-            tot["ours"] += sum(1 for nm in names if ours_1 and nm in ours_1)
-            tot["des"] += sum(1 for nm in names if des_1 and nm in des_1)
-    return {"bundles_net": tot["b"], "bundle_connections_net": tot["c"],
-            "bundle_one_layer_net": {"order_test": tot["kept"], "ours": tot["ours"],
-                                     "designer": tot["des"] if des_1 is not None else None}}
+
+def _segs_by_net(bb):
+    by = {}
+    for tr in bb["tracks"]:
+        nm = bb["nets"][tr[6]]
+        if nm:
+            by.setdefault(nm, []).append((tr[0], tr[1], tr[2], tr[3], tr[4], tr[5]))
+    return by
+
+
+def _pt_seg(px, py, s):
+    dx, dy = s[2] - s[0], s[3] - s[1]
+    L2 = dx * dx + dy * dy
+    t = 0.0 if L2 < 1e-12 else max(0.0, min(1.0, ((px - s[0]) * dx + (py - s[1]) * dy) / L2))
+    return math.hypot(px - (s[0] + t * dx), py - (s[1] + t * dy))
+
+
+def _side_by_side(segs1, segs2, clearance=0.15, step=0.25, pitch=0.0):
+    """mm of net 1's wire that runs beside net 2's: same layer, parallel within 20 degrees, within 2.5 track pitches
+    (or 1.2 pin pitches: wires that run on at the pitch they left the pins with are together too)."""
+    if not segs1 or not segs2:
+        return 0.0
+    cell = 2.0
+    grid = {}
+    for s in segs2:
+        for gx in range(int(min(s[0], s[2]) // cell) - 1, int(max(s[0], s[2]) // cell) + 2):
+            for gy in range(int(min(s[1], s[3]) // cell) - 1, int(max(s[1], s[3]) // cell) + 2):
+                grid.setdefault((gx, gy, s[5]), []).append(s)
+    tot = 0.0
+    for s in segs1:
+        L = math.hypot(s[2] - s[0], s[3] - s[1])
+        if L < 1e-6:
+            continue
+        ux, uy = (s[2] - s[0]) / L, (s[3] - s[1]) / L
+        dmax = max(0.6, 2.5 * (s[4] + clearance), 1.2 * pitch)
+        n = max(1, int(L / step))
+        for k in range(n):
+            px, py = s[0] + ux * (k + 0.5) * L / n, s[1] + uy * (k + 0.5) * L / n
+            for o in grid.get((int(px // cell), int(py // cell), s[5]), ()):
+                Lo = math.hypot(o[2] - o[0], o[3] - o[1])
+                if Lo < 1e-6 or abs(ux * (o[2] - o[0]) / Lo + uy * (o[3] - o[1]) / Lo) < 0.94:
+                    continue
+                if _pt_seg(px, py, o) <= dmax:
+                    tot += L / n
+                    break
+    return tot
+
+
+def _via_groups(vias, radius=2.0):
+    """How many of these vias change layer together: a via with another of the bundle's within radius mm."""
+    n = 0
+    for i, v in enumerate(vias):
+        if any(j != i and math.hypot(v[0] - w[0], v[1] - w[1]) <= radius for j, w in enumerate(vias)):
+            n += 1
+    return n
+
+
+def bundle_report(b, d, bi, input_path, seg_in, limit=60):
+    """Each bundle on our board and on the designer's: side by side mm, vias, vias in rows; the board's bundle score
+    (the share of the designer's side-by-side length we keep, bundle by bundle, capped at the designer's)."""
+    bundles = find_bundles(bi, input_path, seg_in)
+    ours_by, des_by = _segs_by_net(b), (_segs_by_net(d) if d else None)
+    ours_v, des_v = {}, {}
+    for v in b["vias"]:
+        ours_v.setdefault(b["nets"][v[4]], []).append(v)
+    for v in (d["vias"] if d else []):
+        des_v.setdefault(d["nets"][v[4]], []).append(v)
+    rows, keep_sum, des_sum, ours_sum = [], 0.0, 0.0, 0.0
+    for bd in bundles[:limit]:
+        nets = bd["nets"]
+        pp = min(bd["pitch_a"], bd["pitch_b"])
+        o_sbs = sum(_side_by_side(ours_by.get(nets[i]), ours_by.get(nets[i + 1]), pitch=pp) for i in range(len(nets) - 1))
+        r = {k: bd[k] for k in ("a", "b", "wires", "order", "pitch_a", "pitch_b")}
+        r["nets"] = nets[:40]
+        r["ours_mm"] = round(o_sbs, 1)
+        ov = [v for nm in nets for v in ours_v.get(nm, [])]
+        r["ours_vias"], r["ours_vias_grouped"] = len(ov), _via_groups(ov)
+        if des_by is not None:
+            d_sbs = sum(_side_by_side(des_by.get(nets[i]), des_by.get(nets[i + 1]), pitch=pp) for i in range(len(nets) - 1))
+            dv = [v for nm in nets for v in des_v.get(nm, [])]
+            r["designer_mm"] = round(d_sbs, 1)
+            r["designer_vias"], r["designer_vias_grouped"] = len(dv), _via_groups(dv)
+            keep_sum += min(o_sbs, d_sbs)
+            des_sum += d_sbs
+        ours_sum += o_sbs
+        rows.append(r)
+    res = {"bundles": len(bundles), "wires": sum(x["wires"] for x in bundles),
+           "mirrored": sum(1 for x in bundles if x["order"] == "mirrored"), "ours_mm": round(ours_sum, 1),
+           "ours_vias": sum(r["ours_vias"] for r in rows), "ours_vias_grouped": sum(r["ours_vias_grouped"] for r in rows),
+           "list": rows}
+    if des_by is not None:
+        res["designer_mm"] = round(des_sum, 1)
+        res["kept_mm"] = round(keep_sum, 1)
+        res["score"] = round(keep_sum / des_sum, 3) if des_sum > 0 else None
+        res["designer_vias"] = sum(r.get("designer_vias", 0) for r in rows)
+        res["designer_vias_grouped"] = sum(r.get("designer_vias_grouped", 0) for r in rows)
+    return res
+
+
+def bundles_only(input_path, routed_path=None, designer_path=None):
+    """8.5: a board's bundles (adjacent pins to adjacent pins, in the same or mirrored order); given a routed board (or
+    only the designer's), how each bundle is kept side by side, its vias, and the bundle score."""
+    bi = parse_board(Path(input_path))
+    seg_in = ratsnest(bi, max_pads=5000)
+    found = find_bundles(bi, input_path, seg_in)
+    if not routed_path and not designer_path:
+        return {"bundles": len(found), "wires": sum(x["wires"] for x in found), "list": found}
+    b = parse_board(Path(routed_path or designer_path))
+    d = parse_board(Path(designer_path)) if designer_path and Path(designer_path).exists() else None
+    res = bundle_report(b, d, bi, input_path, seg_in, limit=500)
+    for r, f in zip(res["list"], found):
+        r["ends_a"], r["ends_b"] = f["ends_a"], f["ends_b"]
+    return res
 
 
 def via_plan_only(routed_path, input_path, designer_path=None):
@@ -1497,10 +1621,16 @@ def _vp_short(v):
         return None
     out = {k: v.get(k) for k in ("needless_vias", "designer_needless_vias", "vias", "planar_nets", "nets", "bundles",
                                  "bundle_connections", "one_layer", "crossers", "bundle_one_layer", "plane_layers",
-                                 "bundles_net", "bundle_connections_net", "bundle_one_layer_net",
                                  "signal_mm_on_planes")}
     out["top_bundles"] = [{k: r.get(k) for k in ("a", "b", "n", "one_layer", "crossers", "ours_one_layer", "designer_one_layer")}
                           for r in (v.get("top_bundles") or [])[:5]]
+    br = v.get("bundle_report")
+    if isinstance(br, dict):   # 8.5: bundles the owner's way (adjacent pins to adjacent pins)
+        out["bundle_report"] = {k: br.get(k) for k in ("bundles", "wires", "mirrored", "ours_mm", "designer_mm", "kept_mm", "score",
+                                                       "ours_vias", "ours_vias_grouped", "designer_vias", "designer_vias_grouped")}
+        out["bundle_report"]["list"] = [{k: r.get(k) for k in ("a", "b", "wires", "order", "ours_mm", "designer_mm", "ours_vias",
+                                                               "ours_vias_grouped", "designer_vias", "designer_vias_grouped")}
+                                        for r in (br.get("list") or [])[:8]]
     return out
 
 
@@ -1558,6 +1688,17 @@ def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=
             "order_test": sum((v.get("bundle_one_layer") or {}).get("order_test") or 0 for v in vp),
             "ours_one_layer": sum((v.get("bundle_one_layer") or {}).get("ours") or 0 for v in vp),
             "designer_one_layer": sum((v.get("bundle_one_layer") or {}).get("designer") or 0 for v in vp)}
+    brs = [v["bundle_report"] for v in vp if isinstance(v.get("bundle_report"), dict)]
+    if brs:   # 8.5: the run's bundle score: the designers' side-by-side length we keep, over all boards
+        des = sum(b.get("designer_mm") or 0 for b in brs)
+        vtot["bundles"] = {"boards": len(brs), "bundles": sum(b.get("bundles") or 0 for b in brs),
+                           "wires": sum(b.get("wires") or 0 for b in brs), "designer_mm": round(des, 1),
+                           "ours_mm": round(sum(b.get("ours_mm") or 0 for b in brs), 1),
+                           "kept_mm": round(sum(b.get("kept_mm") or 0 for b in brs), 1),
+                           "score": round(sum(b.get("kept_mm") or 0 for b in brs) / des, 3) if des else None,
+                           "ours_vias": sum(b.get("ours_vias") or 0 for b in brs), "ours_vias_grouped": sum(b.get("ours_vias_grouped") or 0 for b in brs),
+                           "designer_vias": sum(b.get("designer_vias") or 0 for b in brs),
+                           "designer_vias_grouped": sum(b.get("designer_vias_grouped") or 0 for b in brs)}
     bad = [x for x in boards if not x.get("clean")]   # a board the scorer calls clean counts for nothing (its "opens"
     tot = {c: sum((x.get("classes") or {}).get(c, 0) for x in bad) for c in CLASSES}   # are ones the designer left open)
     summary = {"run": run, "suite": suite, "made": time.strftime("%Y-%m-%dT%H:%M:%S"), "boards": boards, "totals": tot,
@@ -1600,6 +1741,12 @@ def main(argv=None):
     p.add_argument("board")
     p.add_argument("--input", required=True, help="the unrouted board (it says how many connections there are)")
     p.add_argument("--rules")
+    bu = sub.add_parser("bundles", help="a board's bundles (pcb 8.5: adjacent pins to adjacent pins, same or mirrored "
+                        "order) and how a routed board keeps them side by side")
+    bu.add_argument("input", help="the unrouted board")
+    bu.add_argument("--routed", help="a routed board: how it keeps each bundle")
+    bu.add_argument("--designer", help="the designer's board: what it keeps, and the bundle score")
+    bu.add_argument("--json", help="write the whole result here")
     s = sub.add_parser("summary", help="the newest autopsy of a run (or the newest of all), in a few lines")
     s.add_argument("run", nargs="?")
     s.add_argument("--out", default="runs/autopsy")
@@ -1612,6 +1759,23 @@ def main(argv=None):
         print(json.dumps({k: res.get(k) for k in ("opens", "classes", "power_opens", "vias", "live", "crossings", "rules", "seconds")}, indent=1))
         for o in res["list"][:40]:
             print(f"  {o['class']:7} {o['net'][:28]:28} {o['length']:6.1f} mm  at {o['a']}" + (f"  crossed by {', '.join(o['blockers'][:3])}" if o["blockers"] else ""))
+        return 0
+    if a.cmd == "bundles":
+        res = bundles_only(a.input, a.routed, a.designer)
+        if a.json:
+            Path(a.json).write_text(json.dumps(res, indent=1))
+        head = f"{res['bundles']} bundle{'' if res['bundles'] == 1 else 's'} of {res['wires']} wires (adjacent pins to adjacent pins)"
+        if res.get("score") is not None or "ours_mm" in res:
+            head += (f"; side by side: ours {res.get('ours_mm')} mm" + (f", the designer's {res['designer_mm']} mm, kept "
+                     f"{res['kept_mm']} (score {res['score']})" if "designer_mm" in res else ""))
+        print(head)
+        for x in res["list"][:40]:
+            line = f"  {x['a']:>6} -> {x['b']:<6} {x['wires']:3} wires  {x['order']:8} pitch {x['pitch_a']}/{x['pitch_b']} mm"
+            if "ours_mm" in x:
+                line += f"  ours {x['ours_mm']} mm, {x['ours_vias']} vias ({x['ours_vias_grouped']} in rows)"
+            if "designer_mm" in x:
+                line += f"  | designer {x['designer_mm']} mm, {x['designer_vias']} vias ({x['designer_vias_grouped']} in rows)"
+            print(line)
         return 0
     if a.cmd == "partial":
         res = autopsy(a.board, a.input, None, a.rules, crossings_budget=0)
@@ -1642,6 +1806,11 @@ def main(argv=None):
             print(f"  bundles (pcb 8.4): {vt['order_test']} connections can run side by side on one layer by the order test; "
                   f"we kept {vt['ours_one_layer']} so, the designers {vt['designer_one_layer']}; needless vias: ours "
                   f"{vt['needless_vias']}, the designers' on the same nets {vt['designer_needless_vias']}")
+        bt = vt.get("bundles") or {}
+        if bt.get("bundles"):
+            print(f"  bundles (pcb 8.5, adjacent pins to adjacent pins): {bt['bundles']} bundle{'' if bt['bundles'] == 1 else 's'} of {bt['wires']} wires; the designers "
+                  f"keep {bt['designer_mm']} mm side by side, we keep {bt['kept_mm']} mm of it (score {bt['score']}); vias on them: "
+                  f"ours {bt['ours_vias']} ({bt['ours_vias_grouped']} in rows), the designers' {bt['designer_vias']} ({bt['designer_vias_grouped']} in rows)")
         for bb in sorted([y for y in s["boards"] if y.get("opens")], key=lambda y: -y["opens"])[:12]:
             v = bb.get("vias") or {}
             print(f"  {bb['board'][:40]:40} {bb['opens']:4} open  " + " ".join(f"{k} {n}" for k, n in bb["classes"].items() if n)

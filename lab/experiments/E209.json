@@ -1,0 +1,49 @@
+{
+ "id": "E209",
+ "title": "Plan-first core: bundles found from the pins, their paths, layers and via rows planned together, laid as ribbons, Freerouting for the single wires",
+ "directive": "D014",
+ "line": "plan-core",
+ "lever": "core",
+ "hypothesis": "Router v40 routes one wire at a time, so wires that leave a part side by side split up, wander, and meet again only for a short stretch; the split bundles then wall in other wires (E198: on karabas-nano all 9 wire-blocked opens are blocked by a group we split). Finding the bundles from the pins, planning all of them together with their layers and via rows before any wire is laid, and laying them as ribbons leaves Freerouting only the single wires, with fewer open connections and the designer's bundling.",
+ "change": "A new router line, plan-core. (1) Bundles: tools/autopsy.py's bundles_only(input): wires whose pins sit next to each other at both ends, same or mirrored order. (2) Plan: a coarse grid over the board, each cell's room in lanes per layer; each bundle's path over cells and layers, a layer change being a row of vias that must fit, as many changes as it needs (it may go under another route and come back up); all bundles together, hardest first, with negotiated congestion (cells over their room cost more each round) until none is over; a bundle is never split. (3) Lay each bundle as a ribbon from its pins at the pin pitch, corners together, vias in a staggered row. (4) Freerouting routes the single wires with the bundles fixed; then Router v40's finishing step.",
+ "check": "P1 (step 2): the plan of karabas-nano and 3 more dev-v2 boards with bundles, written and drawn; the finder lists at least 80% of the bundles the designer keeps side by side. P2 (step 4): karabas-nano laid from the plan, with each board's budget under the release in force: bundle score at least 0.6 and at least twice Router v40's, at least half of the bundles' vias in rows, no more open connections than Router v40, no T0 or T1. P3 (step 6): fewer open connections than Router v40 on at least half of the dev-v2 boards with bundles (karabas-nano, Aleste, 120-channel, PSLab, ExG first), no board lost that v40 finishes clean; then the Referee's screen. A missed milestone goes in STATUS.md with what blocked it.",
+ "budget": 6,
+ "why_budget": "",
+ "why_new": "to Claude, Oct 29 (pcb 8.5): the owner's plan",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T10:23:56",
+ "by": "owner",
+ "cycle": "",
+ "similar": [
+  {
+   "id": "E059",
+   "score": 0.44
+  },
+  {
+   "id": "E074",
+   "score": 0.43
+  },
+  {
+   "id": "E200",
+   "score": 0.38
+  }
+ ],
+ "tasks": [
+  "pcb-fm5p"
+ ],
+ "target": "wires: open connections blocked by bundles we split, on karabas-nano (E198: the designer keeps 138 of 236 pin-row wires in 26 bundles, we keep 87 in 21; all 9 wire-blocked opens are blocked by a bundle we split) and the large boards; the bundle score and vias in rows (tools/autopsy.py bundles; the brief's bundles (8.5) line)",
+ "history": [
+  {
+   "when": "2026-10-29T10:23:56",
+   "by": "owner",
+   "cycle": "",
+   "what": "created"
+  }
+ ]
+}
