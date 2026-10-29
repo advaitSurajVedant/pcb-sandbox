@@ -94,15 +94,26 @@ def main():
     arms = (sys.argv[3] if len(sys.argv) > 3 else "control,oracle,random").split(",")
     res_p = OUT / "arms.json"
     res = json.load(open(res_p)) if res_p.exists() else {}
-    for short in (BOARDS if which == "all" else [which]):
+    jobs = []
+    order = ["Aleste"] + [k for k in BOARDS if k != "Aleste"]
+    for short in [k for k in order if which == "all" or k == which]:
         inp, oracle = lists(BOARDS[short])
         allc = all_conns(ROOT / inp)
         b = budget or 6.0 * len(allc)
         rnd = random.Random(199).sample(allc, min(len(oracle), len(allc)))
         res.setdefault(short, {"oracle_size": len(oracle), "budget_s": b})
         for arm in arms:
-            lst = {"control": None, "oracle": oracle, "random": rnd}[arm]
-            res[short][arm] = run_arm(short, arm, inp, lst, b)
+            jobs.append((short, arm, inp, {"control": None, "oracle": oracle, "random": rnd}[arm], b))
+    import concurrent.futures as cf
+    nproc = int(os.environ.get("E199_POOL", "4"))
+    with cf.ProcessPoolExecutor(nproc) as ex:   # a pool of arms, Aleste's three first
+        futs = {ex.submit(run_arm, *j): j for j in jobs}
+        for f in cf.as_completed(futs):
+            short, arm = futs[f][:2]
+            try:
+                res[short][arm] = f.result()
+            except Exception as e:  # noqa: BLE001
+                res[short][arm] = {"error": str(e)[:200]}
             res_p.write_text(json.dumps(res, indent=1))
             print(short, arm, json.dumps(res[short][arm])[:200], flush=True)
 

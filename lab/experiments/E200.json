@@ -31,11 +31,11 @@
    "note": "launch ribbon job (3 runs v40)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The fixed ribbon wires are the part that failed on karabas-nano, not the laying: all 106 wires in 19 of 21 groups were laid legal (DRC 200 = input's 200), but 3 runs of Router v40 around them left 49 open on average (47-51) vs 22 without (15-29, E197 control): wire-blocked 23.7 vs 14.7, needs-a-via 16 vs 5, free path 9.3 vs 2.3; our vias fell to 288-295 (designer 555). As with E197's stubs, fixed…",
  "created": "2026-10-28T18:02:12",
  "by": "lead",
  "cycle": "20261028-175939-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261028-203345-c1",
    "what": "budget +1: step 1 was logged twice (start and done), so the record shows 2 of 3 before the launch; the launch (step 2) and the read with version registration if GO (step 3) remain"
+  },
+  {
+   "when": "2026-10-28T22:38:12",
+   "by": "lead",
+   "cycle": "20261028-223608-c1",
+   "what": "stopped: The fixed ribbon wires are the part that failed on karabas-nano, not the laying: all 106 wires in 19 of 21 groups were laid legal (DRC 200 = input's 200), but 3 runs of Router v40 around them left 49 open on average (47-51) vs 22 without (15-29, E197 control): wire-blocked 23.7 vs 14.7, ne…"
   }
- ]
+ ],
+ "ended": "2026-10-28T22:38:12"
 }

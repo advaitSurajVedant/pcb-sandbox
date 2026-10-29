@@ -1,0 +1,47 @@
+{
+ "id": "E201",
+ "title": "Bundles first, then release: Freerouting routes karabas-nano's side-by-side row groups alone, then Router v40 routes all nets with those wires movable",
+ "directive": "D013",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "The bundle nets get their corridors when nothing else is on the board (the owner's idea 3: the corridor is reserved until the bundle is laid), and because the wires stay movable afterwards the router keeps its via spots and rip-up room that fixed copper took in E197 and E200; wire-blocked opens fall without via-need opens rising.",
+ "change": "New default-off module, new file under router/escape/: (A) export karabas-nano to DSN keeping only the nets of the 19 groups E200's finder lays (router/escape/e200_ribbons.py; other nets dropped from the network so their pads stay as plain obstacles) and route them with Freerouting at Router v40's settings; (B) put the routed wires into the full board as ordinary unlocked tracks (not fixed), then run Router v40 unchanged (e14 time plan) on that board, its Freerouting free to rip them up. No designer copper is used at route time.",
+ "check": "Step 1 (foreground, no full route): stage A on karabas-nano: group nets routed (of N), groups still side by side by the order test (of 19; E200 ribbons 19, designer 26 groups), vias on group nets, DRC of the merged board vs input (no new errors), and proof v40 reads the tracks as movable (DSN wire type not protect). Step 2 (one gpu-run job, 3 runs of A+B, after E199's job frees the slot): GO if mean wire-blocked opens <= 7.3 AND mean opens <= 22.0 AND mean needs-a-via opens <= 5.0+2 AND shorts 0 AND DRC <= 200 with no new type in every run; also report groups still side by side after B and length on group nets vs plain (owner accepts +15%). GO -> register a version for the Referee. Else stop; lesson says whether stage A failed to keep bundles or B ripped them up / pushed opens to another…",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E197 and E200 laid copper as FIXED wires and lost via spots and rip-up room (opens 22 -> 38 and 49); here the bundle wires are routed by Freerouting itself with only bundle nets present, then left movable. E114 laid skipped bus nets first with our own bundle core (which failed); here Freerouting does all routing.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-28T22:38:27",
+ "by": "lead",
+ "cycle": "20261028-223608-c1",
+ "similar": [
+  {
+   "id": "E200",
+   "score": 0.47
+  },
+  {
+   "id": "E198",
+   "score": 0.32
+  },
+  {
+   "id": "E077",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: 9 of 10 opens blocked by other nets' wires (v40 e14 r1); 3 plain v40 runs (E197 control) 22.0 open, 14.7 wire-blocked, 5.0 need a via; fixed stubs (E197) and fixed ribbons (E200: 49 open, 23.7 wire-blocked, 16 need a via) both made it worse",
+ "history": [
+  {
+   "when": "2026-10-28T22:38:27",
+   "by": "lead",
+   "cycle": "20261028-223608-c1",
+   "what": "created"
+  }
+ ]
+}

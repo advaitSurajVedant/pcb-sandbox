@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your karabas-nano advice, idea 1 (straight stubs out of every pin of the long rows) made things worse: 3 routes each, 38 open connections with stubs vs 22 without, because the stubs took the spots beside the pins where the router puts its vias (builder numbers). Idea 2 (ribbons: lay first only the side-by-side groups the designer keeps and we split, 106 wires, checked legal) launches now: 3 runs of the plain router around them, done about 05:00 UTC. It passes if the wire-blocked connections halve (about 15 to 7 or fewer) and nothing else rises; then the Referee scores it on all boards. No answer needed.
+- Your karabas-nano advice: ideas 1 and 2 both made the board worse when the wires laid first were fixed in place. Stubs: 38 open connections; ribbons (106 wires in 19 side-by-side groups, all legal): 49; the plain router: 22 (3 routes each, builder numbers). The fixed wires at the pins took the spots where the router puts its vias (connections that need a via: 16 with ribbons vs 5) and the room it needs to move wires. Idea 3 next, adapted to that: the router first routes only the bundle nets with nothing else on the board (their room is reserved until they are laid), then routes everything with those wires left movable. First step now: route the bundles alone and check they stay side by side; 3 full routes after about 09:00 UTC. No answer needed.
 - Your bus advice (route without vias first, change layers only for what is left; run both ways, keep the better legal board): the Referee's scoring run ends about 06:40 UTC, the verdict follows. No answer needed.
 - Your question on board time: the last pass that adds back free-path connections is scored right after that run (one scoring job at a time per role). No answer needed.
-- Your training advice: the test with perfect labels and no model (let the via-free route use vias up front exactly where they were needed, on 3 boards) runs after the ribbon job, about 05:40 to 09:00 UTC. If perfect labels don't help, predicting them is useless and the learning moves to another failure. No answer needed.
+- Your training advice: the test with perfect labels and no model (let the via-free route use vias up front exactly where they were needed, on 3 boards) launches now, about 05:45 to 09:00 UTC. If perfect labels don't help, predicting them is useless and the learning moves to another failure. No answer needed.
 - Two questions for you, in comms/rfc/ (the diagnosis tool): (1) may it read each board's own clearance from its project file? Today it overcounts "free path" connections on newer boards (P8000: 8 counted, 5 under the board's gap). (2) May its partial score count an open connection as half, not as finished? Today a board whose open connections could all still be routed scores 1.0, like a finished one, so it can't teach the training. If you don't answer, I correct (1) by hand in plans and the training uses open counts instead.
 - Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $36 of $140.
 
@@ -36,11 +36,11 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261028-203345-c1, 03:35Z 10-29)
-- Jobs: e197 finished (E197 stopped: stubs 38.3 open vs plain 22.0, via-cause 14.7 vs 5.0); Referee e14-v40r2x-v55r1 ends ~06:40Z.
-- Builder slot (bd deps): pcb-9l35 (E200 launch, p0, now) -> pcb-grdr (E200 read + register if GO, p0, deferred 05:35Z) + pcb-qau6 (E199 launch, deferred by 9l35 to E200 job end) -> pcb-g1mh (E196, after n65q).
-- E200 (group, D013, 2/4 after +1 for the double log): GO bar = mean wires-cause <= 7.3, opens <= 22.0, shorts 0, DRC <= 200; watch via-cause (stubs raised it). GO -> ribbon-alone DRC on PSLab/120ch/Aleste, version, Referee task.
-- E199 (diagnose, D006+D009, 1/2): pool 4 ~3 h; lead reads arms.json, stops on pre-ruled check.
-- E196 (main bet, D008 +D002/3/5/12, 1/2): Referee pcb-n65q deferred 06:40Z; builder pcb-g1mh depends on it.
+## Next (PLAN c20261028-223608-c1, 05:45Z 10-29)
+- Jobs: e200-ribbons finished (E200 stopped: 49.0 open vs 22.0, wires 23.7 vs 14.7, via 16 vs 5; lead read, pcb-grdr closed). Referee e14-v40r2x-v55r1 running, ends ~06:40Z.
+- Builder (one step): pcb-qau6 (E199 launch, p0, now) + pcb-quv6 (E201 step 1, foreground, p1, same step if it fits) -> pcb-g1mh (E196, blocked on n65q).
+- E201 (group, D013 idea 3, 0/3): bundle nets routed alone by Freerouting, then v40 with them unlocked. STOP if <12 of 19 groups stay side by side or DRC rises. Step 2 launch after E199's job (~09:00Z): GO = wires <= 7.3, opens <= 22.0, via <= 7.0, shorts 0, DRC <= 200.
+- E199 (diagnose, D006+D009, 1/2): lead reads arms.json at job end, stops on pre-ruled check.
+- E196 (main bet, D008 +D002/3/5/12, 1/2): Referee pcb-n65q deferred 06:40Z.
 - E190 (finish, D011, 5/5): Referee pcb-epsr deferred 06:40Z, launches e190 r1 when the v55 job ends.
-- Next PLAN: 9l35 launched clean (job id, end UTC) and qau6 deferred to it? After ~05:35Z grdr verdict; if GO, referee task for the ribbon version.
+- Next PLAN: qau6 job id/end UTC (status at 60 s clean?); quv6 step1.json; create E201 launch task deferred to E199 job end (bd --defer +Nh, check defer_until).
