@@ -18,6 +18,7 @@ import guided as G  # noqa: E402
 import ribbons as R  # noqa: E402
 import ribpath as RP  # noqa: E402
 import e197_stubs as S  # noqa: E402
+import keepcalls as KC  # noqa: E402
 
 MM = S.MM
 LAY, PYL = G.LAY, G.PYL
@@ -100,6 +101,28 @@ def end_leg(c, ob, pad, mouth, mlay, w_iu, accepted, acc, vias_all, prm):
 
 
 def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
+    arm = int(prm.get("arm", 0))
+    if arm and bd["plan"] is not None and not bd.get("_armed"):
+        # E212 step 3 (default off): keep call per wire, layer-change call per bundle
+        n0 = bd["wires"]
+        pa0 = [R.find_pad(c, bd["ends_a"][i], bd["nets"][i]) for i in range(n0)]
+        pb0 = [R.find_pad(c, bd["ends_b"][i], bd["nets"][i]) for i in range(n0)]
+        if not any(p is None for p in pa0 + pb0):
+            lc = {}
+            for s_ in bd["plan"]["stretches"]:
+                lc[s_["layer"]] = lc.get(s_["layer"], 0) + len(s_["cells"])
+            dom = max(lc, key=lc.get)
+            keep, chg = KC.calls(arm, KC.feats(c, bd, [R.pad_layer(p) for p in pa0], [R.pad_layer(p) for p in pb0], dom, MM))
+            ks = [i for i in range(n0) if keep[i]]
+            bd2 = dict(bd, _armed=1, wires=len(ks), nets=[bd["nets"][i] for i in ks], ends_a=[bd["ends_a"][i] for i in ks],
+                       ends_b=[bd["ends_b"][i] for i in ks])
+            p2 = dict(prm, astar=0 if (chg and bd["plan"]["via_rows"]) else prm.get("astar", 1))
+            if not ks:
+                return [], [], dict(nets=bd["nets"], wires=n0, laid=0, vias=0, len_mm=0.0, trunk_mm=0.0, ends_mm=0.0, fails=[],
+                                    why="model: all alone", kept=0, change=chg)
+            w_, v_, r_ = lay_bundle(c, ob, bd2, accepted, acc, vias_all, grid, p2)
+            r_["wires"], r_["nets"], r_["kept"], r_["change"] = n0, bd["nets"], len(ks), chg
+            return w_, v_, r_
     n = bd["wires"]
     rep = dict(nets=bd["nets"], wires=n, laid=0, vias=0, len_mm=0.0, trunk_mm=0.0, ends_mm=0.0, fails=[])
     if bd["plan"] is None:
@@ -322,7 +345,7 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
 def main():
     a = sys.argv[1:]
     lock = "--lock" in a
-    prm = dict(b=0.3, v=5.0, k=0.0, d=0.0, inner=0.0, shift=0.4)
+    prm = dict(b=0.3, v=5.0, k=0.0, d=0.0, inner=0.0, shift=0.4, arm=0.0)
     for key in prm:
         if "--" + key in a:
             prm[key] = float(a[a.index("--" + key) + 1])
@@ -330,7 +353,7 @@ def main():
     for x in a:
         if skip:
             skip = False
-        elif x in ("--b", "--v", "--k", "--d", "--inner", "--shift"):
+        elif x in ("--b", "--v", "--k", "--d", "--inner", "--shift", "--arm"):
             skip = True
         elif not x.startswith("--"):
             pos.append(x)

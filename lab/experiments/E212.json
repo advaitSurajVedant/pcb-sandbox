@@ -23,6 +23,12 @@
    "cycle": "20261029-125845-c1",
    "by": "builder",
    "note": "Step 2: MLP and logreg vs rules on held-out authors: GO (runs/builder/e212/model/metrics.json)"
+  },
+  {
+   "when": "2026-10-29T14:12:05",
+   "cycle": "20261029-135254-c1",
+   "by": "builder",
+   "note": "Step 3 use test: NO-GO. karabas laid 54 (model) vs 60/60/62 (none/order rule/pin rule), wire-blocked opens 14 vs 7/7/14, score 0.293 vs 0.265/0.265/0.296; P8000 15/57 in all arms. Table runs/builder/e212/use/table.md"
   }
  ],
  "status": "running",
@@ -73,6 +79,12 @@
    "by": "builder",
    "cycle": "20261029-125845-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-29T14:12:00",
+   "by": "builder",
+   "cycle": "20261029-135254-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
  ],
  "directives": [
@@ -86,7 +98,7 @@
   "data": "7825 wires (463 with no measurable share dropped) from 711 boards; train by author, 52 held-out authors, 1700ish held-out wires; 3 seeds",
   "metric": "held-out share MAE (lower) and layer-change AUC",
   "baseline_name": "order-kind rule (train mean by kind)",
-  "why_failed": "Not failed. Gain on share is modest (0.268 to 0.235); layer AUC 0.835 overall but 0.735 when no pin forces it; labels come from one designer each, noisy",
+  "why_failed": "Use test (karabas-nano, P8000; core = E214 trunk mode; informational): NO-GO. Model arm lays 54/87 on karabas against 60 (no model, order rule) and 62 (pin rule), wire-blocked opens 14 against 7 (order rule 7, pin rule 14); bundle score 0.293 against 0.265 (no model) but pin rule 0.296. P8000: every arm 15/57, the calls change nothing there, because the trunk fails on plan paths over pads, not on…",
   "baseline": 0.268,
   "train": 0.2,
   "heldout": 0.235
