@@ -1,0 +1,65 @@
+{
+ "id": "E211",
+ "title": "Which bundles the designers keep: the 8.5 bundle finder on the designers' boards",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "If the designers run most of what the finder lists (adjacent pins to adjacent pins) side by side, the rule is enough for the core's plan and a learned model only has to rank plans; where they don't, the misses say what the rule lacks.",
+ "change": "On the designers' boards of the learning corpus (split by author as in runs/builder/e076/splits.json; never the hidden test's): tools/autopsy.py bundles <unrouted copy> --designer <board>; per bundle, the share of its length the designer runs side by side, its layers, how often it changes layer and whether as a row.",
+ "check": "The share of the finder's bundles the designers keep side by side for most of their length, by board size; layer changes per bundle and the share done as a row; the kinds of misses (two-row connectors, buses split across sides, pairs), so the core's plan and the learning bet know what to trust.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "to Claude, Oct 29 (pcb 8.5): the owner's plan",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T10:23:59",
+ "by": "owner",
+ "cycle": "",
+ "similar": [
+  {
+   "id": "E144",
+   "score": 0.51
+  },
+  {
+   "id": "E198",
+   "score": 0.41
+  },
+  {
+   "id": "E209",
+   "score": 0.34
+  }
+ ],
+ "tasks": [
+  "pcb-w7jo"
+ ],
+ "target": "",
+ "history": [
+  {
+   "when": "2026-10-29T10:23:59",
+   "by": "owner",
+   "cycle": "",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-29T10:26:10",
+   "by": "lead",
+   "cycle": "20261029-102400-c1",
+   "what": "also carries out D006"
+  },
+  {
+   "when": "2026-10-29T10:26:10",
+   "by": "lead",
+   "cycle": "20261029-102400-c1",
+   "what": "also carries out D009"
+  }
+ ],
+ "directives": [
+  "D006",
+  "D009"
+ ]
+}

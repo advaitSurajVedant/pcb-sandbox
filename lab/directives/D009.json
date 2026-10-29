@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "The owner wants the network to learn from a score that rewards partial progress: a half-finished board should score partly well, not zero, so training gets a signal from every board.",
- "plan": "E206 carries it: the via-site model learns per connection (the designer's layer-change spot is the label) and is judged per board by the share of layer-change connections whose top spot lands within 1 mm of the designer's, a partial score, not clean/unclean. First step now: the builder builds that data and the offline check against a midpoint rule (task pcb-ouf1). The request to count an open connection as half in the diagnosis tool's partial score is still with you.",
+ "plan": "The via-site model (E206) stopped: its spots matched the designer's on 10% of our hard boards' via openings against 6.7% for a plain rule, and on Aleste the openings are long connections a single-spot label does not fit. The learning bet now starts from the data: a 1-step measurement (E211) of which side-by-side wire groups the designers keep and where they change layer, on the designers' boards, by board size; it fixes the labels (a share of length kept side by side, so a half-kept bundle scores half) and the plain rule a model must beat on boards it did not train on. The model that ranks the plan-first core's bundle plans follows from it, with a model card.",
  "question": "",
  "experiments": [
   "E076",
@@ -42,7 +42,8 @@
   "E194",
   "E199",
   "E204",
-  "E206"
+  "E206",
+  "E211"
  ],
  "result": "",
  "owner_note": "The partial score, live connections (the connections done plus the open ones that still have room, over all): uv run python tools/autopsy.py partial <board> --input <input board>.",
@@ -322,6 +323,12 @@
    "by": "lead",
    "cycle": "20261029-081127-c1",
    "what": "read: E206 carries it: the via-site model learns per connection (the designer's layer-change spot is the label) and is judged per board by the share of layer-change connections whose top spot lands within 1 mm of the designer's, a partial score, not clean/unclean. First step now: the builder builds…"
+  },
+  {
+   "when": "2026-10-29T10:26:10",
+   "by": "lead",
+   "cycle": "20261029-102400-c1",
+   "what": "read: The via-site model (E206) stopped: its spots matched the designer's on 10% of our hard boards' via openings against 6.7% for a plain rule, and on Aleste the openings are long connections a single-spot label does not fit. The learning bet now starts from the data: a 1-step measurement (E211) o…"
   }
  ]
 }

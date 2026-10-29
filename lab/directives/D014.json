@@ -1,0 +1,49 @@
+{
+ "id": "D014",
+ "text": "Should we port to C or C++ for speed, given that boards take up to 10,000 s? For bundling, it's not about keeping wires close to each other; it's about taking wires that are already close to each other and keeping them together. Instead it seems you take wires from different spots that wiggle around and eventually bundle in parallel for a bit; this does not help. There should be more computation before routing about which wires can be bundled into groups and which layer they should go on. Look at karabas-nano_karabas-nano-revB: clear bundling, wires stay bundled for large portions, and mirroring. Really think about radical changes, maybe a model like a neural net that learns specifically about bundling with a clear scoring model, or something simpler. Then: do the plan-first core as pcb 8.5. The bundles don't have to be constrained to one layer: a bundle can take vias multiple times to go under other sections if needed, so it can start on one layer, then use a set of vias to move the bundle underneath or over another route.",
+ "when": "2026-10-29T12:48:00",
+ "source": "to Claude, Oct 29 (pcb 8.5)",
+ "status": "planned",
+ "reading": "You ask four things. First, whether to rewrite the system in C or C++ because a board can take up to 10,000 seconds. Second, what a bundle is: wires that already start side by side should stay together, not wires from different places that wander and run parallel for a short stretch, which is what our grouping did and which does not help. Third, much more work before any wire is laid: which wires form a bundle and which layer each bundle takes, with karabas-nano as the model (long bundled stretches, mirrored pin orders). Fourth, think radically: perhaps a neural net that learns bundling with a clear score, or something simpler; then build the plan-first core as pcb 8.5 sets it, where a bundle may change layer as a group through a row of vias as often as it needs, to pass under or over another route.",
+ "plan": "Three experiments, all started now. The plan-first core (E209, the main bet, at least every other builder step) finds the bundles from the pins, plans all their paths, layers and via rows on a coarse grid before any wire, lays them as ribbons, and leaves Freerouting only the single wires; its first builder step starts in this cycle and draws the plan for karabas-nano and 3 more boards (milestone at its 2nd step), then lays karabas-nano (4th step: bundle score 0.6 and no more open connections than Router v40), then half the boards with bundles (6th). Bundle learning: first a 1-step measurement (E211) of which of the finder's bundles the designers really keep side by side and where they change layer, on the designers' boards; that gives the labels and the plain rule a model must beat, and the learning experiment that ranks the core's plans follows from it. Speed (E210): measure where each board's time goes before rewriting anything; a fast loop runs the small boards all at once; only our own code that the measurement shows slow moves to C++. Most of the 10,000 seconds is Freerouting, a Java program using each board's time budget, so a C++ port of our part alone would not shorten it.",
+ "question": "",
+ "experiments": [
+  "E209",
+  "E210",
+  "E211"
+ ],
+ "result": "",
+ "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
+ "history": [
+  {
+   "when": "2026-10-29T10:23:56",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (to Claude, Oct 29 (pcb 8.5))"
+  },
+  {
+   "when": "2026-10-29T10:23:56",
+   "by": "owner",
+   "cycle": "",
+   "what": "experiment E209: Plan-first core: bundles found from the pins, their paths, layers and via rows planned together, laid as ribbons, Freerouting for the single wires"
+  },
+  {
+   "when": "2026-10-29T10:23:57",
+   "by": "owner",
+   "cycle": "",
+   "what": "experiment E210: Faster answers: where each board's time goes, the fast loop's boards all at once, saved stages reused"
+  },
+  {
+   "when": "2026-10-29T10:23:59",
+   "by": "owner",
+   "cycle": "",
+   "what": "experiment E211: Which bundles the designers keep: the 8.5 bundle finder on the designers' boards"
+  },
+  {
+   "when": "2026-10-29T10:25:47",
+   "by": "lead",
+   "cycle": "20261029-102400-c1",
+   "what": "read: Three experiments, all started now. The plan-first core (E209, the main bet, at least every other builder step) finds the bundles from the pins, plans all their paths, layers and via rows on a coarse grid before any wire, lays them as ribbons, and leaves Freerouting only the single wires; its…"
+  }
+ ]
+}

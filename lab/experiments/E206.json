@@ -43,11 +43,11 @@
    "note": "NO-GO. Input boards (no routed copper), top-1 within 1 mm of a designer via: PSLab model 2/14 vs midpoint 2/14; 120-channel 1/16 vs 0/16; pooled 3/30=10% vs 6.7% (gate: 2x and 30%). Aleste 0/80 both, not a matching bug (frames identical; its pairs are long ratsnest edges, nearest designer via 6-70…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The via-site model (E125 viaspot.pt) is the part that failed on our routing boards: scored on their unrouted input, its top spot is within 1 mm of a designer via for 3 of 30 via-cause opens (PSLab 2/14, 120-channel 1/16) = 10%, against the plain rule's 6.7% (2/14, 0/16); the gate was twice the rule and 30%. Its 43.8% vs 7.6% on held-out designers' boards does not carry to these boards. Aleste 0/8…",
  "created": "2026-10-29T08:04:57",
  "by": "lead",
  "cycle": "20261029-080013-c1",
@@ -79,9 +79,16 @@
    "by": "lead",
    "cycle": "20261029-081127-c1",
    "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-29T10:25:53",
+   "by": "lead",
+   "cycle": "20261029-102400-c1",
+   "what": "stopped: The via-site model (E125 viaspot.pt) is the part that failed on our routing boards: scored on their unrouted input, its top spot is within 1 mm of a designer via for 3 of 30 via-cause opens (PSLab 2/14, 120-channel 1/16) = 10%, against the plain rule's 6.7% (2/14, 0/16); the gate was twice…"
   }
  ],
  "directives": [
   "D009"
- ]
+ ],
+ "ended": "2026-10-29T10:25:53"
 }
