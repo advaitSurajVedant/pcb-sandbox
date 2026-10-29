@@ -37,11 +37,11 @@
    "note": "Aleste check ok: offered 293 vias (oracle=random), DSN wire types signal/smd_smd/route all route, no new DRC types; fixed FIX map in e204_vias.py"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose done, the via sites are worth learning (informational, 1 run per arm): with the designer's own via positions offered as movable vias on the via-cause nets, via-cause opens fell PSLab 14 to 1 and 120-channel 16 to 4 (random positions within 5 mm: 7 and 34); total opens PSLab 27 to 19 (random 17: its opens moved to wire-blocked) and 120-channel 25 to 11; errors and shorts equal to v40. Ale…",
  "created": "2026-10-29T01:46:45",
  "by": "lead",
  "cycle": "20261029-014445-c1",
@@ -85,9 +85,16 @@
    "by": "lead",
    "cycle": "20261029-055918-c1",
    "what": "budget +1: Step 1 is GO by the pre-ruled check on both boards (informational, 1 run each, runs/builder/e204/arms.json): PSLab via-cause opens 1 (oracle) vs 13-14 (v40 e14 c1/c2) and 7 (random), total 19 vs 27-28, errors 8 = control 8, shorts 0; 120-channel via-cause 4 vs 16 and 34 (random), total 1…"
+  },
+  {
+   "when": "2026-10-29T08:04:12",
+   "by": "lead",
+   "cycle": "20261029-080013-c1",
+   "what": "stopped: Diagnose done, the via sites are worth learning (informational, 1 run per arm): with the designer's own via positions offered as movable vias on the via-cause nets, via-cause opens fell PSLab 14 to 1 and 120-channel 16 to 4 (random positions within 5 mm: 7 and 34); total opens PSLab 27 to…"
   }
  ],
  "directives": [
   "D009"
- ]
+ ],
+ "ended": "2026-10-29T08:04:12"
 }

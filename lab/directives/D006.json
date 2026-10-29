@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Think hard about the training data and the training method before training, and learn from similar programs, so the model learns something real.",
- "plan": "Before more training, we test each use with perfect labels and no model. The first (tell the router up front which connections need a via) failed on 3 of 3 boards and did no better than a random choice, so that model is dropped. The second (give the router the designer's own via positions on the nets that stay open, E204, first run today on 2 boards) decides whether a via-position model, trained on the designers' boards like the published learned routers train on expert layouts, is worth building.",
+ "reading": "Before more GPU training, think hard about the data, then the training method, and look at how similar programs learn.",
+ "plan": "The perfect-position test worked: the designer's own via spots, handed to the router, cut the opens that need a layer change from 14 to 1 and 16 to 4 on two boards. So we now train a model on other designers' boards to predict those spots, and first check it offline against a plain rule (spot halfway along the connection) before any route. First step this cycle: the same perfect-position routes on Aleste (the largest such board), 3 hours, while the builder builds the training data.",
  "question": "",
  "experiments": [
   "E076",
@@ -42,7 +42,8 @@
   "E191",
   "E194",
   "E199",
-  "E204"
+  "E204",
+  "E206"
  ],
  "result": "",
  "owner_note": "",
@@ -376,6 +377,18 @@
    "by": "lead",
    "cycle": "20261029-014445-c1",
    "what": "read: Before more training, we test each use with perfect labels and no model. The first (tell the router up front which connections need a via) failed on 3 of 3 boards and did no better than a random choice, so that model is dropped. The second (give the router the designer's own via positions on…"
+  },
+  {
+   "when": "2026-10-29T08:04:57",
+   "by": "lead",
+   "cycle": "20261029-080013-c1",
+   "what": "experiment E206: Via-site model: learn from other designers' boards where a net changes layer, and offer the predicted sites to Freerouting as movable vias (E204's switch)"
+  },
+  {
+   "when": "2026-10-29T08:05:17",
+   "by": "lead",
+   "cycle": "20261029-080013-c1",
+   "what": "read: The perfect-position test worked: the designer's own via spots, handed to the router, cut the opens that need a layer change from 14 to 1 and 16 to 4 on two boards. So we now train a model on other designers' boards to predict those spots, and first check it offline against a plain rule (spot…"
   }
  ]
 }

@@ -31,11 +31,11 @@
    "note": "launched e205-20261029-060505"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting's one global against-direction cost (dir 10) is the part that failed on karabas-nano: it made each layer MORE one-directional (F.Cu 78-83% horizontal, B.Cu 81-86% vertical), away from the designer (45% and no main direction) and from v40 (56%, 57%). Opens did not fall: arm A (via 25 + dir 10) mean 23.0 (wire-blocked 15.0), arm B (via 50 + dir 10) mean 20.0 (wire-blocked 16.5) vs v40 2…",
  "created": "2026-10-29T04:57:36",
  "by": "lead",
  "cycle": "20261029-045351-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261029-045351-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T08:04:12",
+   "by": "lead",
+   "cycle": "20261029-080013-c1",
+   "what": "stopped: Freerouting's one global against-direction cost (dir 10) is the part that failed on karabas-nano: it made each layer MORE one-directional (F.Cu 78-83% horizontal, B.Cu 81-86% vertical), away from the designer (45% and no main direction) and from v40 (56%, 57%). Opens did not fall: arm A (v…"
   }
- ]
+ ],
+ "ended": "2026-10-29T08:04:12"
 }

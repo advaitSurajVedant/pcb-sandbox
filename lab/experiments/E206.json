@@ -1,0 +1,47 @@
+{
+ "id": "E206",
+ "title": "Via-site model: learn from other designers' boards where a net changes layer, and offer the predicted sites to Freerouting as movable vias (E204's switch)",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "E204 showed that the designer's via positions, offered before Freerouting, close most via-cause opens. A model trained on other designers' boards can place sites near enough to the designer's that the router closes clearly more via-cause opens than with a plain rule.",
+ "change": "Step 1: launch E204's built Aleste arms (oracle, random; router/fr_keepout/e204_launch.py --boards pcbench__Aleste-520EX_aleste --tag aleste), the ceiling and baseline on a board the model never trains on. Then, foreground: data from designer boards outside dev-v2 (author split as E120/E122; reuse router/learn/viaspot from E125 if it loads): per two-pin connection that changes layer, the designer's via cell is the positive, the other legal cells of its search box the negatives; inputs a patch per copper layer (pads, other nets' copper, keep-outs, edge) plus offsets to both pads. Small ranker (E125's CNN, or boosted trees on hand features if faster). Plain baseline: the midpoint of the pad-to-pad line moved to the nearest legal spot. Use: E204's switch, model's top site per via-cause conne…",
+ "check": "Offline first, on held-out PSLab, 120-channel and Aleste: share of via-cause connections whose top site is within 1.0 mm of a designer via of that net, model vs plain baseline; GO to routing if the model reaches at least 2x the baseline and at least 30%. Then 1 route per board with model sites: GO if via-cause opens PSLab <= 7 and 120-channel <= 10 (halfway from v40 to the designer's sites), total opens not above v40's highest run (PSLab 28, 120-channel 25), shorts 0, errors not above v40's; Aleste the same rule against its own oracle and random arms. Model card with train and held-out numbers. If the Aleste oracle arm itself misses E204's rule, the use test runs on PSLab and 120-channel only.",
+ "budget": 5,
+ "why_budget": "",
+ "why_new": "E084 used learned spots in our own finisher after Freerouting (closed 7 of 207) and E125's training jobs died before a model existed. E204 found the use that works: sites handed to Freerouting before it routes, as movable vias on the via-cause nets (PSLab 14 to 1). This learns that input, with an offline hit-rate gate against a plain rule before any route.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T08:04:57",
+ "by": "lead",
+ "cycle": "20261029-080013-c1",
+ "similar": [
+  {
+   "id": "E125",
+   "score": 0.44
+  },
+  {
+   "id": "E204",
+   "score": 0.42
+  },
+  {
+   "id": "E084",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "via on kitspace_PSLab, kitspace_120-channel-test, Aleste: 14, 16 and 100 via-cause opens (v40 e14-c2); the designer's own sites offered as movable vias cut PSLab 14 to 1 and 120-channel 16 to 4, random sites within 5 mm 7 and 34 (E204)",
+ "history": [
+  {
+   "when": "2026-10-29T08:04:57",
+   "by": "lead",
+   "cycle": "20261029-080013-c1",
+   "what": "created"
+  }
+ ]
+}
