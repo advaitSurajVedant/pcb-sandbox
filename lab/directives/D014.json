@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "You ask four things. First, whether to rewrite the system in C or C++ because a board can take up to 10,000 seconds. Second, what a bundle is: wires that already start side by side should stay together, not wires from different places that wander and run parallel for a short stretch, which is what our grouping did and which does not help. Third, much more work before any wire is laid: which wires form a bundle and which layer each bundle takes, with karabas-nano as the model (long bundled stretches, mirrored pin orders). Fourth, think radically: perhaps a neural net that learns bundling with a clear score, or something simpler; then build the plan-first core as pcb 8.5 sets it, where a bundle may change layer as a group through a row of vias as often as it needs, to pass under or over another route.",
- "plan": "Three tracks. The plan-first core (E209, main bet, every other builder step): the first ribbons on karabas-nano laid 26 of 87 planned wires because the ribbons ran too close to pads; the next builder step fixes ribbon width against pads, each end's own pin spacing and two-row connectors, lays the planned rows of layer-change holes, and launches the full karabas-nano route once at least 70 of 87 are laid. Bundle learning: the survey of the designers' boards (E211) is done; the model that learns which bundles to keep and where they change layer (E212) starts right after. Speed (E210): where each board's time goes, from timings already on disk, then a fast loop that runs the small boards at once; C++ only for an inner loop the profile shows is ours and slow.",
+ "plan": "Three tracks, in this builder order. Speed (E210) next: where each board's time goes, from timings already on disk, then a fast loop for the small boards; C++ only for an inner loop the profile shows is ours and slow. Then the plan-first core (E209, main bet, every other builder step): ribbons now lay 36 of karabas-nano's 87 planned wires (from 26); the next step keeps each ribbon's middle rigid but routes each wire's end on its own (two-row connectors, mirrored order, each end's own pin spacing), cuts mixed-order groups into true bundles, lays the planned rows of layer-change holes, and starts the full karabas-nano route once 70 of 87 are laid. Then bundle learning (E212): the data from all 639 designers' boards, a small model that must beat two plain rules on designers it never saw, then its use in the plan.",
  "question": "",
  "experiments": [
   "E209",
@@ -51,6 +51,12 @@
    "by": "lead",
    "cycle": "20261029-112745-c1",
    "what": "read: Three tracks. The plan-first core (E209, main bet, every other builder step): the first ribbons on karabas-nano laid 26 of 87 planned wires because the ribbons ran too close to pads; the next builder step fixes ribbon width against pads, each end's own pin spacing and two-row connectors, lays…"
+  },
+  {
+   "when": "2026-10-29T11:44:49",
+   "by": "lead",
+   "cycle": "20261029-114147-c1",
+   "what": "read: Three tracks, in this builder order. Speed (E210) next: where each board's time goes, from timings already on disk, then a fast loop for the small boards; C++ only for an inner loop the profile shows is ours and slow. Then the plan-first core (E209, main bet, every other builder step): ribbon…"
   }
  ]
 }
