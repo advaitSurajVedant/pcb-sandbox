@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 24 (pcb 8.1)",
  "status": "planned",
  "reading": "The owner wants the network to learn from a score that rewards partial progress: a half-finished board should score partly well, not zero, so training gets a signal from every board.",
- "plan": "The bundle survey (E211) is done: on 42 designers' boards, designers keep most of the finder's same-order bundles side by side (81%) but only 39% at two-row connectors and 56% where the pin order is mixed. The learning experiment E212 follows from it: step 1 builds the data first, all 639 designers' boards split by author, a label per wire for how much of its length stays beside its bundle (half kept counts half) and why a bundle changes layer; step 2 trains a small model and compares it with two plain rules on authors it never saw (model card); step 3 uses it in the bundle planner on karabas-nano and P8000. Its first step is the builder step right after the next ribbon step.",
+ "plan": "Step 1 is done: from 711 designers' boards (379 with bundles) we labelled 8288 wires by how much of each stays beside its bundle neighbour (half kept counts half) and whether it changes layer, split by author. Two plain rules set the bar on the held-out authors: always keep (error 0.33) and keep by pin-order kind (error 0.27; it guesses layer changes barely better than a coin, 0.57). Step 2 trains a small network on the pin layout alone and must beat both, and a third rule (a pin on the other layer forces a layer change), on those authors; it gets a model card. It runs right after the next bundle-router step. Step 3 uses it in the bundle planner on karabas-nano and P8000.",
  "question": "",
  "experiments": [
   "E076",
@@ -336,6 +336,12 @@
    "by": "lead",
    "cycle": "20261029-112745-c1",
    "what": "read: The bundle survey (E211) is done: on 42 designers' boards, designers keep most of the finder's same-order bundles side by side (81%) but only 39% at two-row connectors and 56% where the pin order is mixed. The learning experiment E212 follows from it: step 1 builds the data first, all 639 des…"
+  },
+  {
+   "when": "2026-10-29T12:12:14",
+   "by": "lead",
+   "cycle": "20261029-121041-c1",
+   "what": "read: Step 1 is done: from 711 designers' boards (379 with bundles) we labelled 8288 wires by how much of each stays beside its bundle neighbour (half kept counts half) and whether it changes layer, split by author. Two plain rules set the bar on the held-out authors: always keep (error 0.33) and k…"
   }
  ]
 }
