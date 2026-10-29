@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-UTIL = 0.45   # usable share of a cell edge (bends, 45-degree runs, keep-outs the grid does not see)
+UTIL = 0.75   # usable share of a cell edge; the designers' own wires fit 95%+ of mid-route edges at this (E209 step 2)
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -32,8 +32,24 @@ def _autopsy():
     return m
 
 
+def load_designer(A, raw, tmpdir):
+    """Parse the designer's board; old KiCad-4 files name the copper layers Front/Back, which parse_board skips."""
+    des = A.parse_board(Path(raw))
+    if des["tracks"]:
+        return des
+    import re
+    txt = Path(raw).read_text(errors="replace")
+    txt = re.sub(r"\bFront\b", "F.Cu", txt)
+    txt = re.sub(r"\bBack\b", "B.Cu", txt)
+    Path(tmpdir).mkdir(parents=True, exist_ok=True)
+    q = Path(tmpdir) / "raw_fixed.kicad_pcb"
+    q.write_text(txt)
+    return A.parse_board(q)
+
+
 class Grid:
-    def __init__(self, b, rules, cell=2.5, res=0.1):
+    def __init__(self, b, rules, cell=2.5, res=0.1, util=None):
+        self.util = UTIL if util is None else util
         from shapely.geometry import Polygon
         from shapely import contains_xy
         self.b, self.cell, self.res = b, cell, res
@@ -87,7 +103,7 @@ class Grid:
 
     def _edge_caps(self):
         k, res = self.k, self.res
-        lanes = self.pitch / res / UTIL
+        lanes = self.pitch / res / self.util
         L, H, W = self.free.shape
         # east edge of cell (i,j): pixel column (i+1)*k; free if free on both sides
         ex = np.zeros((L, self.ny, max(self.nx - 1, 0)), int)
@@ -126,7 +142,7 @@ def _pad_layers(b, x, y, L):
     return [li for li in range(L) if m >> li & 1] or list(range(L))
 
 
-def plan_bundles(g, bundles, rounds=40, via_cost=8.0, seed=0):
+def plan_bundles(g, bundles, rounds=40, via_cost=2.0, seed=0, nbund=None):
     """Negotiated-congestion planning of all bundles together. Returns (paths, stats)."""
     L, nx, ny = g.L, g.nx, g.ny
     cap_x, cap_y = g.ex.copy(), g.ey.copy()
@@ -253,6 +269,34 @@ def plan_bundles(g, bundles, rounds=40, via_cost=8.0, seed=0):
         hist_x += 0.3 * (ox > 0)
         hist_y += 0.3 * (oy > 0)
         hist_v += 0.3 * (ov > 0)
+    # edges still over: where, layer, pin cell or mid-route, and the load split bundle / single
+    nb = len(bundles) if nbund is None else nbund
+    ub_x, ub_y, ub_v = np.zeros_like(use_x), np.zeros_like(use_y), np.zeros_like(use_v)
+    for k, p in enumerate(paths):
+        if p and k < nb:
+            for s, t in zip(p, p[1:]):
+                (i, j, li), (i2, j2, l2) = s, t
+                n = info[k]["n"]
+                if l2 != li:
+                    ub_v[j, i] += n
+                elif j == j2:
+                    ub_x[li, j, min(i, i2)] += n
+                else:
+                    ub_y[li, min(j, j2), i] += n
+    ol = []
+    for kind, use, cap, ub in (("x", use_x, cap_x, ub_x), ("y", use_y, cap_y, ub_y)):
+        for li, a, b2 in zip(*np.nonzero(use > cap)):
+            i, j = (b2, a) if kind == "x" else (b2, a)
+            i2, j2 = (i + 1, j) if kind == "x" else (i, j + 1)
+            pin = any((c in exempt) for c in ((i, j), (i2, j2)))
+            ol.append({"edge": kind, "cell": [int(i), int(j)], "layer": g.b["layers"][li], "use": int(use[li, a, b2]),
+                       "room": int(cap[li, a, b2]), "bundle_load": int(ub[li, a, b2]), "pin_cell": pin})
+    for j, i in zip(*np.nonzero(use_v > vcap)):
+        ol.append({"edge": "via", "cell": [int(i), int(j)], "use": int(use_v[j, i]), "room": int(vcap[j, i]),
+                   "bundle_load": int(ub_v[j, i]), "pin_cell": (i, j) in exempt})
+    stats["over_list"] = ol
+    stats["over_pin"] = sum(1 for o in ol if o["pin_cell"])
+    stats["over_mid"] = sum(1 for o in ol if not o["pin_cell"])
     out = []
     for k, p in enumerate(paths):
         if p is None:
@@ -392,7 +436,7 @@ def draw(g, bundles, plans, path, max_px=1600):
     _png(path, img)
 
 
-def plan_board(input_path, out_dir, designer_path=None, cell=2.5):
+def plan_board(input_path, out_dir, designer_path=None, cell=2.5, via_cost=2.0, util=None, png=True):
     A = _autopsy()
     tm = {}
     t = time.time()
@@ -402,7 +446,7 @@ def plan_board(input_path, out_dir, designer_path=None, cell=2.5):
     found = A.find_bundles(b, input_path, seg)
     tm["load_and_find_bundles_s"] = round(time.time() - t, 2)
     t = time.time()
-    g = Grid(b, rules, cell=cell)
+    g = Grid(b, rules, cell=cell, util=util)
     tm["grid_and_capacities_s"] = round(time.time() - t, 2)
     t = time.time()
     inb = set()
@@ -419,7 +463,8 @@ def plan_board(input_path, out_dir, designer_path=None, cell=2.5):
             continue
         singles.append({"wires": 1, "ends_a": [list(pa)], "ends_b": [list(pb)], "nets": [b["nets"][s[4]]]})
     singles = singles[:2500]
-    plans, stats, order = plan_bundles(g, found + singles)
+    plans, stats, order = plan_bundles(g, found + singles, via_cost=via_cost, nbund=len(found))
+    over_list = stats.pop("over_list")
     stats["singles"] = len(singles)
     stats["singles_unrouted"] = sum(1 for p in plans[len(found):] if p is None)
     stats["singles_with_via"] = sum(1 for p in plans[len(found):] if p and p["via_rows"])
@@ -431,12 +476,14 @@ def plan_board(input_path, out_dir, designer_path=None, cell=2.5):
            "grid": {"cell_mm": cell, "nx": g.nx, "ny": g.ny, "layers": b["layers"]}, "stats": stats,
            "bundles": [dict(nets=bd["nets"], wires=bd["wires"], a=bd["a"], b=bd["b"], order=bd["order"], plan=pl)
                        for bd, pl in zip(found, plans)]}
+    (out / "over.json").write_text(json.dumps(over_list))
     t = time.time()
-    draw(g, found, plans, out / "plan.png")
+    if png:
+        draw(g, found, plans, out / "plan.png")
     tm["draw_s"] = round(time.time() - t, 2)
     if designer_path and Path(designer_path).exists():
         t = time.time()
-        des = A.parse_board(Path(designer_path))
+        des = load_designer(A, designer_path, out)
         tot, per = compare_designer(g, found, plans, des)
         tm["compare_s"] = round(time.time() - t, 2)
         res["vs_designer"] = {"total": tot, "per_bundle": per}

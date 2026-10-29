@@ -23,6 +23,12 @@
    "cycle": "20261029-102400-c1",
    "by": "builder",
    "note": "P1 step 1 done: plan.py written, plans drawn for karabas, Aleste, srambo, P8000; overuse left (12/154/58/124 edges), via rows far fewer than designer; see handoff"
+  },
+  {
+   "when": "2026-10-29T10:43:20",
+   "cycle": "20261029-104022-c1",
+   "by": "builder",
+   "note": "calibrate plan: over list, room from designers, via cost"
   }
  ],
  "status": "running",
