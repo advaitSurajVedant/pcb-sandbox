@@ -4,15 +4,16 @@
  "when": "2026-10-28T13:00:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "On karabas-nano, wires should leave each long pin row (chip edges, connectors) side by side as the designer's do, and we should copy that way of routing so the board routes cleaner.",
- "plan": "Ideas 1 and 2 made karabas worse with the first wires fixed in place (stubs 38 open, ribbons 49, plain router 22). Idea 3 as first tried (the router lays the bundle nets alone first) kept only 1 of 19 groups side by side, so it stopped. Next: the ribbons that did stay side by side (19 of 19) go in as wires the router may still move, then the plain router routes the board; 3 routes once the builder's job slot frees (about 09:00 UTC). First step this morning: build that board and check the wires are movable and legal.",
+ "reading": "On karabas-nano, wires should leave each long pin row (chip edges, connectors) side by side and stay parallel as the designer's do, accepting up to about 15% more length on those nets, so later wires are no longer blocked; you listed five ideas to try in order.",
+ "plan": "Ideas 1 to 3 all started the router from wires we laid first, fixed or movable, and every time karabas got worse (38, 49, 39 open vs 22 for the plain router; when the ribbons were movable the router tore up 18 of the 19). So we now try idea 4, the direction rules, where the router itself decides: on this two-layer board the designer changes layer more often than we do (555 layer changes vs our 426) and uses less wire (9.9 m vs 11.0 m). The router gets a cheaper layer change and one main direction per layer (as the designer's board shows), in 2 settings, 2 routes each. First step this cycle: measure the designer's direction per layer and build the 4 routes; they run after the via-position test, about 13:00 UTC; answer about 14:00 UTC.",
  "question": "",
  "experiments": [
   "E197",
   "E198",
   "E200",
   "E201",
-  "E202"
+  "E202",
+  "E205"
  ],
  "result": "",
  "owner_note": "",
@@ -82,6 +83,18 @@
    "by": "lead",
    "cycle": "20261028-234046-c1",
    "what": "read: Ideas 1 and 2 made karabas worse with the first wires fixed in place (stubs 38 open, ribbons 49, plain router 22). Idea 3 as first tried (the router lays the bundle nets alone first) kept only 1 of 19 groups side by side, so it stopped. Next: the ribbons that did stay side by side (19 of 19)…"
+  },
+  {
+   "when": "2026-10-29T04:57:36",
+   "by": "lead",
+   "cycle": "20261029-045351-c1",
+   "what": "experiment E205: Designer-style layer discipline on karabas-nano: cheaper vias plus a main direction for each layer in Freerouting, so wires run straight and parallel and chang…"
+  },
+  {
+   "when": "2026-10-29T04:57:47",
+   "by": "lead",
+   "cycle": "20261029-045351-c1",
+   "what": "read: Ideas 1 to 3 all started the router from wires we laid first, fixed or movable, and every time karabas got worse (38, 49, 39 open vs 22 for the plain router; when the ribbons were movable the router tore up 18 of the 19). So we now try idea 4, the direction rules, where the router itself deci…"
   }
  ]
 }

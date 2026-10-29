@@ -31,11 +31,11 @@
    "note": "launched e202-movable-20261029-014840; running, log clean after 60 s"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Movable ribbon wires are the part that failed on karabas-nano: the router ripped up 18 of the 19 side-by-side groups (1 of 19 left at the end in all 3 runs) and the board got worse, 38.7 opens on average vs 22.0 for plain Router v40 (wire-blocked 16.7 vs 14.7, needs-a-via 12.3, free 9.7); shorts 0, DRC 200 = input in every run. Pre-laid copper, fixed or movable, makes Freerouting worse on karabas…",
  "created": "2026-10-28T23:43:11",
  "by": "lead",
  "cycle": "20261028-234046-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261029-015004-c1",
    "what": "budget +1: The 3-run job (e202-movable-20261029-014840, launched 08:48 UTC, about 3 h) is the last step's work; one more step reads its 3 runs against the pre-set GO check and registers a version with its map if GO. No new work."
+  },
+  {
+   "when": "2026-10-29T04:57:00",
+   "by": "lead",
+   "cycle": "20261029-045351-c1",
+   "what": "stopped: Movable ribbon wires are the part that failed on karabas-nano: the router ripped up 18 of the 19 side-by-side groups (1 of 19 left at the end in all 3 runs) and the board got worse, 38.7 opens on average vs 22.0 for plain Router v40 (wire-blocked 16.7 vs 14.7, needs-a-via 12.3, free 9.7);…"
   }
- ]
+ ],
+ "ended": "2026-10-29T04:57:00"
 }
