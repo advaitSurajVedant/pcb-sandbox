@@ -1,0 +1,47 @@
+{
+ "id": "E198",
+ "title": "Ribbons on karabas-nano: which wires leaving its long pin rows did the designer keep side by side that we split, and do they block our opens? (measure, no vers…",
+ "directive": "D013",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Our wires leave karabas-nano's long rows as straight as the designer's for the first 1 mm (E197 step 1), so the difference the owner sees is after it: the designer keeps groups of row wires side by side for several mm and turns them together; ours split at once, and the split wires are the ones that block the 9 wire-blocked opens.",
+ "change": "None to the router. New measure script under scripts/: on the designer's karabas-nano and on our v40 e14 r1 saved board, for each long row from E197's stub maker, find groups of 3+ adjacent row wires that run side by side (centre gap <= 2x the board's min spacing plus width) and the length they stay so; list which nets the order test (autopsy 8.4) would group from that row, and compare with the designer's groups.",
+ "check": "One foreground step: per row, designer vs ours: wires in side-by-side groups, mean side-by-side length (mm), group count; order test precision/recall against the designer's groups on these rows (E144 found 0.21/0.55 over 711 boards); of the 9 wire-blocked opens, how many have a blocker net that is in a designer group we split. GO to an idea-2 ribbon experiment if the designer keeps at least 2x our side-by-side length on these rows and at least 5 of 9 blocked opens have such a blocker; else the lesson names what does differ.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E144 asked, over 711 boards and whole nets, whether the order test predicts one-layer side-by-side signals (precision 0.21). This measures only karabas-nano's long pin rows, side by side length after the escape, ours against the designer's, and ties it to the 9 blocked opens: whether idea 2 of the owner's list attacks the cause on this board.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-28T17:49:49",
+ "by": "lead",
+ "cycle": "20261028-174745-c1",
+ "similar": [
+  {
+   "id": "E197",
+   "score": 0.41
+  },
+  {
+   "id": "E144",
+   "score": 0.29
+  },
+  {
+   "id": "E077",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: 9 of 10 opens blocked by other nets' wires (v40 e14 r1), all 9 blockers have a pin on a long row (28 such nets); first 1 mm leaves straight on 46% of our wired row pins vs 47% of the designer's, so the gap is not the first millimetre",
+ "history": [
+  {
+   "when": "2026-10-28T17:49:49",
+   "by": "lead",
+   "cycle": "20261028-174745-c1",
+   "what": "created"
+  }
+ ]
+}
