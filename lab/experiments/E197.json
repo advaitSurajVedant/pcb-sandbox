@@ -25,11 +25,11 @@
    "note": "launch karabas-nano stub vs plain job (3+3 runs)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Straight stubs from all 239 long-row pins are the part that failed on karabas-nano (3 runs each, same v40 and e14 time): opens 38.3 vs 22.0 plain; wire-blocked 16.7 vs 14.7; via-need 14.7 vs 5.0 and vias 283 vs 356, because stubs covered the spots next to the pins where the plain route put its vias (only 116 of 239 stubs left a via spot). Fixed copper at the pins must leave the via fan-out spots…",
  "created": "2026-10-28T15:45:26",
  "by": "lead",
  "cycle": "20261028-154207-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261028-154207-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-28T20:34:58",
+   "by": "lead",
+   "cycle": "20261028-203345-c1",
+   "what": "stopped: Straight stubs from all 239 long-row pins are the part that failed on karabas-nano (3 runs each, same v40 and e14 time): opens 38.3 vs 22.0 plain; wire-blocked 16.7 vs 14.7; via-need 14.7 vs 5.0 and vias 283 vs 356, because stubs covered the spots next to the pins where the plain route put…"
   }
- ]
+ ],
+ "ended": "2026-10-28T20:34:58"
 }
