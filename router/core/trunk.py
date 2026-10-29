@@ -1,0 +1,342 @@
+"""Plan-first core, ribbon trunk + wire-by-wire ends (E214). Run with /usr/bin/python3 (pcbnew + scipy). Default off.
+Per bundle: the plan path is cut where it is at least d mm (2 x pin pitch) from both pin rows; the middle of the path is laid
+as one rigid ribbon (each wire at a fixed lateral slot, pitch = width + clearance, order from the pins, layer changes as a
+group through a row of vias with the slots spread to the via pitch); each wire's two ends are laid alone by guided.py's
+two-layer A* from the pin to the wire's slot at the trunk mouth (cost length + bend + via, no lane term). A wire whose trunk or
+either end does not fit is dropped whole (its trunk is taken out again); a bundle too short for a trunk falls back to
+guided.py's wire-by-wire lay_bundle. Outer wires are ended first so the inner ones keep their straight way out of the mouth.
+usage: trunk.py <in.kicad_pcb> <plan.json> <out.kicad_pcb> <report.json> [--lock] [--d MM] [--b B] [--v V]"""
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+import pcbnew
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import guided as G  # noqa: E402
+import ribbons as R  # noqa: E402
+import ribpath as RP  # noqa: E402
+import e197_stubs as S  # noqa: E402
+
+MM = S.MM
+LAY, PYL = G.LAY, G.PYL
+FIELD = [None]
+
+
+def end_leg(c, ob, pad, mouth, mlay, w_iu, accepted, acc, vias_all, prm):
+    """pad -> mouth point on layer mlay (name). -> (legs [(layer, a, b)], vias [pt], why)"""
+    net = pad.GetNetCode()
+    wmm = w_iu / MM
+    clr, eclr, via_d = c.clr / MM, c.edge_clr / MM, c.via_d / MM
+    p0 = S.mm(pad.GetPosition())
+    fb = pad.GetParentFootprint().GetBoundingBox(False, False)
+    allp = [p0, mouth, (fb.GetX() / MM, fb.GetY() / MM), (fb.GetRight() / MM, fb.GetBottom() / MM)]
+    x0 = min(q[0] for q in allp) - G.MARGIN
+    y0 = min(q[1] for q in allp) - G.MARGIN
+    for hh in (0.05, 0.1, 0.15, 0.2):
+        G.set_h(hh)
+        nx = int((max(q[0] for q in allp) + G.MARGIN - x0) / G.H) + 2
+        ny = int((max(q[1] for q in allp) + G.MARGIN - y0) / G.H) + 2
+        if nx * ny <= G.MAXCELLS:
+            break
+    if nx * ny > G.MAXCELLS:
+        return None, None, "big"
+    H = G.H
+    sl = R.pad_layer(pad)
+    ml = LAY.index(mlay)
+    why = "?"
+    for tight in (0.02, 0.0):
+        mw, mvia = G.build_masks(ob, x0, y0, nx, ny, pad.GetNetname(), wmm, via_d, clr - tight, eclr, acc, vias_all)
+        st = G.find_stub(c, pad, p0, [LAY.index(sl)] if sl else [0, 1], mw, x0, y0, nx, ny, w_iu, accepted)
+        if st is None:
+            why = "no stub"
+            continue
+        t0, l0 = st
+        s = (int(round((t0[0] - x0) / H)), int(round((t0[1] - y0) / H)))
+        g = (int(round((mouth[0] - x0) / H)), int(round((mouth[1] - y0) / H)))
+        if not (0 <= g[0] < nx and 0 <= g[1] < ny):
+            return None, None, "mouth outside"
+        for li in (0, 1):
+            for cc in (s, g):
+                mw[li][cc[0], cc[1]] = False
+        mwb = [bytes(mw[0].ravel()), bytes(mw[1].ravel())]
+        path, why = G.astar(mwb, bytes(mvia.ravel()), np.zeros(nx * ny, np.float32), s, g, [l0], [ml], nx, ny, prm["b"], prm["v"], 0.0)
+        if path is None:
+            continue
+        runs, vlist = G.to_runs(path, x0, y0)
+        tried = "illegal"
+        for mode in ("los", "raw"):
+            legs, ok, new = [], True, []
+            for (ly, pts, cells) in runs:
+                cl = cells
+                if mode == "los":
+                    cl = G.simplify(cells, mwb[LAY.index(ly)], ny)
+                cl = G.merge_collinear(cl) if len(cl) > 2 else cl
+                pp = [(x0 + q[1] * H, y0 + q[2] * H) for q in cl]
+                if cells is runs[0][2]:
+                    pp = ([p0] if t0 != p0 else []) + [t0] + pp[1:]
+                if cells is runs[-1][2]:
+                    pp = pp[:-1] + [mouth]
+                for a_, b_ in zip(pp, pp[1:]):
+                    if a_ != b_:
+                        legs.append((ly, a_, b_))
+            for ly, a_, b_ in legs:
+                if G.why_not(c, pad, S.v(*a_), S.v(*b_), w_iu, PYL[ly], accepted + new):
+                    ok = False
+                    break
+                new.append((S.seg_shape(S.v(*a_), S.v(*b_), w_iu), net, PYL[ly]))
+            if ok:
+                for vp in vlist:
+                    if not G.via_ok(c, S.v(*vp), accepted + new, net):
+                        ok = False
+                        break
+                    sh = S.seg_shape(S.v(*vp), S.v(*vp), int(c.via_d))
+                    new += [(sh, net, pcbnew.F_Cu), (sh, net, pcbnew.B_Cu)]
+            if ok:
+                return legs, vlist, ""
+        why = tried
+    return None, None, why
+
+
+def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
+    n = bd["wires"]
+    rep = dict(nets=bd["nets"], wires=n, laid=0, vias=0, len_mm=0.0, trunk_mm=0.0, ends_mm=0.0, fails=[])
+    if bd["plan"] is None:
+        rep["why"] = "no plan"
+        return [], [], rep
+    ea, eb = bd["ends_a"], bd["ends_b"]
+    pa = [R.find_pad(c, ea[i], bd["nets"][i]) for i in range(n)]
+    pb = [R.find_pad(c, eb[i], bd["nets"][i]) for i in range(n)]
+    if any(p is None for p in pa + pb):
+        rep["why"] = "pad not found"
+        return [], [], rep
+    ca = (sum(e[0] for e in ea) / n, sum(e[1] for e in ea) / n)
+    cb = (sum(e[0] for e in eb) / n, sum(e[1] for e in eb) / n)
+    raw = R.build_poly(bd, ca, cb, grid)
+    plan_pts = R.clean(raw)
+    layers0 = [s_["layer"] for s_ in bd["plan"]["stretches"]]
+    via_rows = bd["plan"]["via_rows"]
+    if prm.get("astar", 1):
+        if FIELD[0] is None:
+            FIELD[0] = RP.Field(c, MM)
+        w0 = max(c.width_of(nm) for nm in bd["nets"]) / MM
+        minp0 = w0 + c.clr / MM + 0.02
+        pit0 = [x for x in (bd.get("pitch_a"), bd.get("pitch_b")) if x]
+        lp0 = min(max(min(pit0) if pit0 else minp0, minp0), 3 * minp0)
+        rad = ((n - 1) * lp0 + w0) / 2 + 0.05
+        ea_dir, eb_dir = R.row_dir(raw, ea), R.row_dir(raw[::-1], eb)
+        pl = [R.pad_layer(p_) for p_ in pa + pb if R.pad_layer(p_)]
+        pref = max(set(pl), key=pl.count) if pl else layers0[0]
+        for lay_try in dict.fromkeys([pref, layers0[0], "F.Cu" if layers0[0] == "B.Cu" else "B.Cu"]):
+            ska, skb = R.skips(ea, ca, ea_dir), R.skips(eb, cb, eb_dir)
+            ra, rb = R.ESC + R.fan_spread(ea, ca, ea_dir, lp0) + 0.5, R.ESC + R.fan_spread(eb, cb, eb_dir, lp0) + 0.5
+            ptsA = RP.find(FIELD[0], lay_try, rad, set(bd["nets"]), ca, ea_dir, cb, eb_dir, c.clr / MM, c.edge_clr / MM, ra, rb,
+                           ra + 3.0, rb + 3.0, skip_a=ska, skip_b=skb)
+            if ptsA:
+                plan_pts = R.clean(ptsA)
+                layers0, via_rows = [lay_try], []
+                rep["astar"] = lay_try
+                rep["field_key"] = (lay_try, plan_pts, rad)
+                break
+    if len(plan_pts) < 2:
+        rep["why"] = "path too short"
+        return [], [], rep
+    P = R.Poly(plan_pts)
+    w = max(c.width_of(nm) for nm in bd["nets"]) / MM
+    minp = w + c.clr / MM + 0.02
+    pit = [x for x in (bd.get("pitch_a"), bd.get("pitch_b")) if x]
+    lp = min(max(min(pit) if pit else minp, minp), 3 * minp)
+    vp = c.via_d / MM + c.clr / MM + 0.05
+    spread = (n - 1) * max(vp, lp) / 2
+    da = prm.get("d", 0) or 2 * (bd.get("pitch_a") or 1.27)
+    db = prm.get("d", 0) or 2 * (bd.get("pitch_b") or 1.27)
+    pta = [S.mm(p.GetPosition()) for p in pa]
+    ptb = [S.mm(p.GetPosition()) for p in pb]
+
+    def clear(s, pts, d):
+        q = P.pos(s, 0.0)
+        return min(math.hypot(q[0] - x, q[1] - y) for x, y in pts) >= d + spread
+
+    sa = 0.0
+    while sa < P.len and not clear(sa, pta, da):
+        sa += 0.1
+    sb = P.len
+    while sb > 0 and not clear(sb, ptb, db):
+        sb -= 0.1
+    taper = spread * 0.0 + (max(vp, lp) - lp) * (n - 1) / 2 + 0.25
+    st = bd["plan"]["stretches"]
+    layers = layers0
+    ev = []
+    for r, (l0, l1) in zip(via_rows, zip(layers, layers[1:])):
+        sv = P.project(*r["xy"])
+        k = P.seg_at(sv)
+        lo, hi = P.S[k] + taper + 0.1, P.S[k + 1] - taper - 0.1
+        if lo <= hi:
+            sv = min(max(sv, lo), hi)
+        ev.append([sv, l0, l1])
+    ev.sort(key=lambda e: e[0])
+    layer_a = layers[min(sum(1 for e in ev if e[0] < sa), len(layers) - 1)]
+    inside = [e for e in ev if sa <= e[0] <= sb]
+    layer_b = layers[min(sum(1 for e in ev if e[0] <= sb), len(layers) - 1)]
+    if sb - sa < 1.0 + 2 * taper * len(inside):
+        rep2 = None
+        w_, v_, rep2 = G.lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, dict(prm, k=prm.get('fk', 0.5)))
+        rep2["fallback"] = "short trunk %.1f mm" % max(sb - sa, 0.0)
+        rep2["trunk_mm"], rep2["ends_mm"] = 0.0, rep2["len_mm"]
+        return w_, v_, rep2
+    qa = [P.lateral(*ea[i]) for i in range(n)]
+    order = sorted(range(n), key=lambda i: qa[i])
+    rank = {i: r for r, i in enumerate(order)}
+    off = {i: (rank[i] - (n - 1) / 2) * lp for i in range(n)}
+    offv = {i: (rank[i] - (n - 1) / 2) * max(vp, lp) for i in range(n)}
+    rep.update(trunk=[round(sa, 1), round(sb, 1), round(P.len, 1)], rows=len(inside), lane_pitch=round(lp, 3),
+               layers=[layer_a, layer_b])
+    # ---- trunks: try the whole ribbon at a few sideways shifts, keep the shift that fits most wires
+    def try_trunks(sh):
+        out, fails, taken = {}, [], []
+        for i in range(n):
+            o1, o2 = off[i] + sh, offv[i] + sh
+            kn = [(sa, o1)]
+            for e in inside:
+                kn += [(max(e[0] - taper, sa), o1), (e[0], o2), (min(e[0] + taper, sb), o1)]
+            kn.append((sb, o1))
+            kn.sort()
+            sset = sorted({round(s, 6) for s, _ in kn} | {round(s, 6) for s in P.S if sa < s < sb})
+            pts = [(P.pos(s, R.lerp_knots(kn, s)), s) for s in sset]
+            w_iu = c.width_of(bd["nets"][i])
+            net = pa[i].GetNetCode()
+            cur = layer_a
+            legs, vlist, qi = [], [], 0
+            for (p0, s0), (p1, s1) in zip(pts, pts[1:]):
+                if p0 != p1:
+                    legs.append((cur, p0, p1))
+                while qi < len(inside) and abs(s1 - inside[qi][0]) < 1e-5:
+                    vlist.append(p1)
+                    cur = inside[qi][2]
+                    qi += 1
+            new, good, wn = [], True, ""
+            for ly, a_, b_ in legs:
+                wn = G.why_not(c, pa[i], S.v(*a_), S.v(*b_), w_iu, PYL[ly], accepted + taken + new)
+                if wn:
+                    good = False
+                    break
+                new.append((S.seg_shape(S.v(*a_), S.v(*b_), w_iu), net, PYL[ly]))
+            if good:
+                for vpt in vlist:
+                    if not G.via_ok(c, S.v(*vpt), accepted + taken + new, net):
+                        good, wn = False, "via"
+                        break
+                    shp = S.seg_shape(S.v(*vpt), S.v(*vpt), int(c.via_d))
+                    new += [(shp, net, pcbnew.F_Cu), (shp, net, pcbnew.B_Cu)]
+            if not good:
+                fails.append([i, "trunk", wn.split(" ")[0], wn, [round(q, 1) for q in (legs[len(new)][1] if len(new) < len(legs) else (0, 0))]])
+                continue
+            taken += new
+            out[i] = dict(legs=legs, vias=vlist, shapes=new, w=w_iu, ma=P.pos(sa, off[i] + sh), mb=P.pos(sb, off[i] + sh))
+        return out, fails
+
+    best = None
+    step = prm.get("shift", 0.4)
+    for sh in [0.0] + [sg * step * k for k in range(1, 9) for sg in (1, -1)]:
+        out, fails = try_trunks(sh)
+        if best is None or len(out) > len(best[1]):
+            best = (sh, out, fails)
+        if len(out) == n:
+            break
+    sh, trunk, tf = best
+    rep["fails"] += tf
+    rep["shift"] = round(sh, 2)
+    for i, t in trunk.items():
+        t["acc"] = [(ly, a_, b_, t["w"] / MM / 2, bd["nets"][i]) for ly, a_, b_ in t["legs"]]
+        t["vs"] = [(q, bd["nets"][i]) for q in t["vias"]]
+        accepted += t["shapes"]
+        acc += t["acc"]
+        vias_all += t["vs"]
+
+    def drop(i):
+        t = trunk.pop(i)
+        dead = {id(x) for x in t["shapes"]}
+        accepted[:] = [x for x in accepted if id(x) not in dead]
+        da_ = {id(x) for x in t["acc"]}
+        acc[:] = [x for x in acc if id(x) not in da_]
+        dv = {id(x) for x in t["vs"]}
+        vias_all[:] = [x for x in vias_all if id(x) not in dv]
+
+    # ---- ends, outer slots first
+    wires, vias = [], []
+    for i in sorted(trunk, key=lambda j: (1 if prm.get('inner') else -1) * abs(off[j])):
+        t = trunk[i]
+        w_iu, net = t["w"], pa[i].GetNetCode()
+        la, va, wa = end_leg(c, ob, pa[i], t["ma"], layer_a, w_iu, accepted, acc, vias_all, prm)
+        if la is None:
+            rep["fails"].append([i, "end", "A", wa])
+            drop(i)
+            continue
+        # A's copper joins the lists so B's search sees it
+        ashapes = [(S.seg_shape(S.v(*a_), S.v(*b_), w_iu), net, PYL[ly]) for ly, a_, b_ in la]
+        for vpt in va:
+            sh = S.seg_shape(S.v(*vpt), S.v(*vpt), int(c.via_d))
+            ashapes += [(sh, net, pcbnew.F_Cu), (sh, net, pcbnew.B_Cu)]
+        aacc = [(ly, a_, b_, w_iu / MM / 2, bd["nets"][i]) for ly, a_, b_ in la]
+        avs = [(q, bd["nets"][i]) for q in va]
+        accepted += ashapes
+        acc += aacc
+        vias_all += avs
+        lb, vb, wb = end_leg(c, ob, pb[i], t["mb"], layer_b, w_iu, accepted, acc, vias_all, prm)
+        if lb is None:
+            rep["fails"].append([i, "end", "B", wb])
+            da2 = {id(x) for x in ashapes}
+            accepted[:] = [x for x in accepted if id(x) not in da2]
+            acc[:] = [x for x in acc if id(x) not in {id(y) for y in aacc}]
+            vias_all[:] = [x for x in vias_all if id(x) not in {id(y) for y in avs}]
+            drop(i)
+            continue
+        lb = [(ly, b_, a_) for ly, a_, b_ in reversed(lb)]
+        for ly, a_, b_ in lb:
+            accepted.append((S.seg_shape(S.v(*a_), S.v(*b_), w_iu), net, PYL[ly]))
+            acc.append((ly, a_, b_, w_iu / MM / 2, bd["nets"][i]))
+        for vpt in vb:
+            sh = S.seg_shape(S.v(*vpt), S.v(*vpt), int(c.via_d))
+            accepted += [(sh, net, pcbnew.F_Cu), (sh, net, pcbnew.B_Cu)]
+            vias_all.append((vpt, bd["nets"][i]))
+        for ly, a_, b_ in la + t["legs"] + lb:
+            wires.append((net, ly, a_, b_, w_iu))
+        for vpt in va + t["vias"] + vb:
+            vias.append((net, vpt))
+        ln = lambda L: sum(math.hypot(b_[0] - a_[0], b_[1] - a_[1]) for _, a_, b_ in L)  # noqa: E731
+        rep.setdefault("enddet", []).append([i, round(ln(la), 1), round(math.dist(S.mm(pa[i].GetPosition()), t["ma"]), 1), len(va),
+                                             round(ln(lb), 1), round(math.dist(S.mm(pb[i].GetPosition()), t["mb"]), 1), len(vb)])
+        rep["trunk_mm"] += ln(t["legs"])
+        rep["ends_mm"] += ln(la) + ln(lb)
+        rep["laid"] += 1
+    fk = rep.pop("field_key", None)
+    if fk and rep["laid"]:
+        FIELD[0].laid[fk[0]].append((fk[1], fk[2]))
+    rep["vias"] = len(vias)
+    rep["len_mm"] = round(rep["trunk_mm"] + rep["ends_mm"], 1)
+    rep["trunk_mm"], rep["ends_mm"] = round(rep["trunk_mm"], 1), round(rep["ends_mm"], 1)
+    return wires, vias, rep
+
+
+def main():
+    a = sys.argv[1:]
+    lock = "--lock" in a
+    prm = dict(b=0.3, v=5.0, k=0.0, d=0.0, inner=0.0, shift=0.4)
+    for key in prm:
+        if "--" + key in a:
+            prm[key] = float(a[a.index("--" + key) + 1])
+    pos, skip = [], False
+    for x in a:
+        if skip:
+            skip = False
+        elif x in ("--b", "--v", "--k", "--d", "--inner", "--shift"):
+            skip = True
+        elif not x.startswith("--"):
+            pos.append(x)
+    import json
+    print(json.dumps(G.run(pos[0], pos[1], pos[2], pos[3], lock, prm, layfn=lay_bundle)))
+
+
+if __name__ == "__main__":
+    main()
