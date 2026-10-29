@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E197 and E200 laid copper as FIXED wires and lost via spots and rip-up room (opens 22 -> 38 and 49); here the bundle wires are routed by Freerouting itself with only bundle nets present, then left movable. E114 laid skipped bus nets first with our own bundle core (which failed); here Freerouting does all routing.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-28T22:51:20",
+   "cycle": "20261028-224947-c1",
+   "by": "builder",
+   "note": "step1: bundle nets alone with Freerouting, merge movable, measure"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
