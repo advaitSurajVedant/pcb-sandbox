@@ -31,11 +31,11 @@
    "note": "Step 3 use test: NO-GO. karabas laid 54 (model) vs 60/60/62 (none/order rule/pin rule), wire-blocked opens 14 vs 7/7/14, score 0.293 vs 0.265/0.265/0.296; P8000 15/57 in all arms. Table runs/builder/e212/use/table.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The model's calls are the part that failed in use, not its predictions: on designers it never saw it beat the rules (layer change AUC 0.84 vs pin rule 0.71, order rule 0.57; kept-share error 0.24 vs 0.27), but inside the core's trunk mode on karabas-nano it laid 54 of 87 planned wires against 60 with no calls (order rule 60, pin rule 62) and doubled wire-blocked opens (7 to 14); its layer-change…",
  "created": "2026-10-29T11:29:39",
  "by": "lead",
  "cycle": "20261029-112745-c1",
@@ -85,6 +85,12 @@
    "by": "builder",
    "cycle": "20261029-135254-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-29T14:14:43",
+   "by": "lead",
+   "cycle": "20261029-141331-c1",
+   "what": "stopped: The model's calls are the part that failed in use, not its predictions: on designers it never saw it beat the rules (layer change AUC 0.84 vs pin rule 0.71, order rule 0.57; kept-share error 0.24 vs 0.27), but inside the core's trunk mode on karabas-nano it laid 54 of 87 planned wires agai…"
   }
  ],
  "directives": [
@@ -102,5 +108,6 @@
   "baseline": 0.268,
   "train": 0.2,
   "heldout": 0.235
- }
+ },
+ "ended": "2026-10-29T14:14:43"
 }
