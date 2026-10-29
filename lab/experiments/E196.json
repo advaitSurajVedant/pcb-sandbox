@@ -25,13 +25,13 @@
    "note": "fix run-both output copy, test via run_suite"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v55"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "broken",
+ "result": "v55 run 1 void: all 55 finished boards in the e14 run wrote 'no output board', so 0 clean boards against v40's; no board gained or lost to read; no pick records usable; job stopped by me at about 11 h in. v40 run 2 (load control) finished and is kept as v40's e14 run 2 (record-v40-r2.json).",
+ "lesson": "run-both main() in router/fr_keepout/e182_both.py never copied the picked arm's board to the output file (55/55 no output board); the builder's first-finished-board check was missing",
  "created": "2026-10-28T12:22:16",
  "by": "lead",
  "cycle": "20261028-122005-c1",
@@ -87,6 +87,12 @@
    "by": "builder",
    "cycle": "20261028-122005-c1",
    "what": "version fr-keepout-v55 registered"
+  },
+  {
+   "when": "2026-10-28T23:54:22",
+   "by": "referee",
+   "cycle": "20261028-234749-c1",
+   "what": "verdict broken: v55 run 1 void: all 55 finished boards in the e14 run wrote 'no output board', so 0 clean boards against v40's; no board gained or lost to read; no pick records usable; job stopped by me at about 11 h in. v40 run 2 (load control) finished and is kept as v40's e14 run 2 (record-v40-r…"
   }
  ],
  "directives": [
@@ -94,5 +100,6 @@
   "D002",
   "D003",
   "D005"
- ]
+ ],
+ "ended": "2026-10-28T23:54:22"
 }
