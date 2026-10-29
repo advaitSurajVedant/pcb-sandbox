@@ -593,3 +593,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 21:54 | referee | ok | 4 | 8/616 (106.3k) | 0 | 0 | 5390ae80 | I scored nothing this step. The only job in progress is the v40 run 1 under e14 (job e14-… |
 | | logbook | | | | | | f603f9ca | run history and failures updated |
 
+near-cap builder 66
