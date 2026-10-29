@@ -9,7 +9,8 @@
  "question": "",
  "experiments": [
   "E197",
-  "E198"
+  "E198",
+  "E200"
  ],
  "result": "",
  "owner_note": "",
@@ -43,6 +44,12 @@
    "by": "lead",
    "cycle": "20261028-174745-c1",
    "what": "read: Idea 1 (experiment E197): the stub maker is built and legal on karabas-nano (239 pins in 13 rows all got a stub, no new errors). It also found that in the first millimetre our wires leave these rows as straight as the designer's (46% vs 47%) with almost no vias by the pins (1 vs 0), so the di…"
+  },
+  {
+   "when": "2026-10-28T18:02:12",
+   "by": "lead",
+   "cycle": "20261028-175939-c1",
+   "what": "experiment E200: Ribbons out of long pin rows on karabas-nano: lay each row's same-heading nets side by side first, then Router v40 routes the rest"
   }
  ]
 }
