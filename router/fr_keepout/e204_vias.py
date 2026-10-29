@@ -17,7 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SFD = ROOT / "runs/structure-freeze/dev-v2-rs2"
 AUT = ROOT / "runs/autopsy/fr-keepout@v40-e14-c2/dev-v2-rs2"
-FIX = {"pcbench__kitspace_PSLab": "kitspace_PSLab", "pcbench__kitspace_120-channel-test-board": "kitspace_120-channel-test-board", "pcbench__Aleste-520EX_aleste": "Aleste-520EX_aleste"}
+FIX = {"pcbench__kitspace_PSLab": "kitspace_PSLab", "pcbench__kitspace_120-channel-test-board": "kitspace_120-channel-test-board", "pcbench__Aleste-520EX_aleste": "Aleste-520EX_aleste",
+       "pcbench__karabas-nano_karabas-nano-revB": "karabas-nano_karabas-nano-revB"}
 
 
 def _au():
@@ -32,6 +33,19 @@ def via_nets(bid):
     return d, sorted({o["net"] for o in d["list"] if o["class"] == "via"})
 
 
+def wires_nets(bid):
+    """E207: nets of opens with class wires plus every net in their blockers, union of v40 e14 c1 and c2."""
+    out = set()
+    for r in ("fr-keepout@v40-e14-c1", "fr-keepout@v40-e14-c2"):
+        f = ROOT / "runs/autopsy" / r / "dev-v2-rs2" / (bid + ".json")
+        if f.exists():
+            for o in json.loads(f.read_text())["list"]:
+                if o["class"] == "wires":
+                    out.add(o["net"])
+                    out.update(o.get("blockers") or [])
+    return sorted(out)
+
+
 def designer_vias(bid, au):
     p = ROOT / "runs/fixtures" / FIX[bid] / "raw.kicad_pcb"
     b = au.parse_board(str(p))
@@ -43,7 +57,27 @@ def _rect_dist(px, py, w, h, rot, x, y):
     return max(0.0, math.hypot(x - px, y - py) - math.hypot(w, h) / 2)
 
 
+EDGES = []  # E207: Edge.Cuts line segments (x1, y1, x2, y2) of the board, set by build() in wires mode
+
+
+def _edge_segs(txt):
+    out = []
+    for m in re.finditer(r"\(gr_line\s+\(start ([-\d.]+) ([-\d.]+)\)\s+\(end ([-\d.]+) ([-\d.]+)\)(.*?)\(layer \"Edge.Cuts\"\)", txt, re.S):
+        if ")\n\t(gr_" not in m.group(5):
+            out.append(tuple(float(m.group(i)) for i in range(1, 5)))
+    return out
+
+
+def _seg_dist(x, y, s):
+    x1, y1, x2, y2 = s
+    dx, dy = x2 - x1, y2 - y1
+    t = 0.0 if dx == dy == 0 else max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(x - x1 - t * dx, y - y1 - t * dy)
+
+
 def _legal(x, y, r, net, pads, nets, placed, clr, bbox, edge):
+    if any(_seg_dist(x, y, s) < r + edge for s in EDGES):
+        return False
     if not (bbox[0] + edge + r <= x <= bbox[2] - edge - r and bbox[1] + edge + r <= y <= bbox[3] - edge - r):
         return False
     for p in pads:
@@ -61,7 +95,7 @@ def _pro_min(path):
         return 0.0, 0.0
 
 
-def build(bid, arm, work, seed=0):
+def build(bid, arm, work, seed=0, nets="via"):
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
     sf = SFD / bid
@@ -71,6 +105,8 @@ def build(bid, arm, work, seed=0):
             shutil.copyfile(sf / ("input" + ext), work / ("input" + ext))
     au = _au()
     aut, nets_v = via_nets(bid)
+    if nets == "wires":
+        nets_v = wires_nets(bid)
     dv, dpath = designer_vias(bid, au)
     offered = [v for v in dv if v[4] in set(nets_v)]
     inb = au.parse_board(str(work / "plain_input.kicad_pcb"))
@@ -79,7 +115,8 @@ def build(bid, arm, work, seed=0):
     ids = {nm: int(i) for i, nm in re.findall(r'^\s*\(net (\d+) "([^"]*)"\)', txt, re.M)}
     clr = max(float(aut["rules"]["clearance"]), 0.25) + 0.02  # the board's hole clearance 0.25 is the larger rule
     mind, minv = _pro_min(work / "input.kicad_pro")
-    edge = float(aut["rules"].get("edge_clearance", 0.3))
+    edge = float(aut["rules"].get("edge_clearance", 0.3)) + (0.2 if nets == "wires" else 0.0)  # E207: margin so no spot breaks the edge rule
+    EDGES[:] = _edge_segs(txt) if nets == "wires" else []
     rng = random.Random(seed)
     placed, out, moved, orig = [], [], [], []
     bb = inb["bbox"]

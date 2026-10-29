@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E084 used learned spots in our own finisher after Freerouting (closed 7 of 207) and E125's training jobs died before a model existed. E204 found the use that works: sites handed to Freerouting before it routes, as movable vias on the via-cause nets (PSLab 14 to 1). This learns that input, with an offline hit-rate gate against a plain rule before any route.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T08:08:13",
+   "cycle": "20261029-080013-c1",
+   "by": "builder",
+   "note": "launched e206aleste-20261029-080808"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

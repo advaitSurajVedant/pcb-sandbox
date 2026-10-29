@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E204 offered designer vias only on via-cause nets of PSLab, 120-channel and Aleste; karabas has 1 via-cause open and 9 to 22 wire-blocked ones. This offers them on the blocked nets and their blockers, the cause D013 names, on a two-layer board.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T08:09:51",
+   "cycle": "20261029-080013-c1",
+   "by": "builder",
+   "note": "built+checked: karabas in FIX, --nets wires, --runs N; 38 nets, 316 designer vias, 272 offered (44 illegal dropped), oracle=random count, DSN route 272, no new DRC types (random arm needed Edge.Cuts-segment check, added)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
