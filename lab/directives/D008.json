@@ -42,7 +42,8 @@
   "E182",
   "E189",
   "E195",
-  "E196"
+  "E196",
+  "E203"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -394,6 +395,12 @@
    "by": "lead",
    "cycle": "20261028-122005-c1",
    "what": "read: Run both whole routes (via-free first, layer changes only for what is left; and the plain router) and keep the better legal board, with the three fixes the last scoring named: the pick counts like the Referee, the plain route runs exactly like the plain router, each route stops at its time. R…"
+  },
+  {
+   "when": "2026-10-28T23:56:39",
+   "by": "lead",
+   "cycle": "20261028-235523-c1",
+   "what": "experiment E203: Run both whole routes, keep the better legal board: v55 with the output fix (v56)"
   }
  ]
 }

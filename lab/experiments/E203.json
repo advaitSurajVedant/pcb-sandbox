@@ -1,0 +1,77 @@
+{
+ "id": "E203",
+ "title": "Run both whole routes, keep the better legal board: v55 with the output fix (v56)",
+ "directive": "D008",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "With the picked board now written to the output, run-both (via-free plan first, layer changes only for what is left, beside plain Router v40, each with the full e14 board time; pick by shorts, then legal completion, then DRC) cuts opens on the via and wire boards without losing any board v40 cleans",
+ "change": "router/fr_keepout/e182_both.py main() copies the picked arm's routed board and stages/ to the output path (pcb-y1qp); nothing else changes from v55. Registered as fr-keepout-v56 (parent v55)",
+ "check": "Step 1 (builder): eval/run_suite on 3 small dev-v2 boards writes an output board on all 3, tiers real, clean where plain v40 is clean; then register v56. Referee e14 run 1 of v56 on dev-v2 vs v40 r1 and r2: GO if clean >= v40's (no board v40 cleans in both runs is lost), shorts and DRC errors do not rise, and opens fall on PSLab, 120-channel, ExG, P8000 (v40 r1 28/25/18/18, r2 27/25/17/18); Aleste must write a board. The Referee opens the first finished board within 1 h of launch; any lost board is read from its pick record before a lesson",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E196 never produced a scored board: its harness picked an arm but never copied it to the output (55/55 no output board). Same idea, the only change is the output copy, tested through the Referee's suite runner before scoring",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-28T23:56:39",
+ "by": "lead",
+ "cycle": "20261028-235523-c1",
+ "similar": [
+  {
+   "id": "E182",
+   "score": 0.4
+  },
+  {
+   "id": "E196",
+   "score": 0.39
+  },
+  {
+   "id": "E189",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on kitspace_PSLab, kitspace_120-channel-test, OpenHardwareExG_Shield, P8000_WDC_Emulator: v40 e14 r1 28/25/18/18 opens, r2 27/25/17/18 (r2: via 14/16/1/0, wires 7/3/0/14); v54's pick took them to 10/21/4/17 (informational) but lost 3 boards to the pick; v55 wrote no board at all",
+ "history": [
+  {
+   "when": "2026-10-28T23:56:39",
+   "by": "lead",
+   "cycle": "20261028-235523-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-28T23:57:21",
+   "by": "lead",
+   "cycle": "20261028-235523-c1",
+   "what": "also carries out D002"
+  },
+  {
+   "when": "2026-10-28T23:57:21",
+   "by": "lead",
+   "cycle": "20261028-235523-c1",
+   "what": "also carries out D003"
+  },
+  {
+   "when": "2026-10-28T23:57:21",
+   "by": "lead",
+   "cycle": "20261028-235523-c1",
+   "what": "also carries out D005"
+  },
+  {
+   "when": "2026-10-28T23:57:21",
+   "by": "lead",
+   "cycle": "20261028-235523-c1",
+   "what": "also carries out D012"
+  }
+ ],
+ "directives": [
+  "D002",
+  "D003",
+  "D005",
+  "D012"
+ ]
+}
