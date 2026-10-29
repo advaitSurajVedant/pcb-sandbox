@@ -62,7 +62,7 @@ class Ctx:
         self.width0 = nc.GetTrackWidth()
         self.via_d = nc.GetViaDiameter()
         self.widths = net_widths(path, self.width0 / MM)
-        self.edges = [d.GetEffectiveShape() for d in self.b.GetDrawings() if d.GetLayer() == EDGE]
+        self.edges = [d.GetEffectiveShape() for d in self.b.GetDrawings() if d.GetLayer() == EDGE and d.GetClass() != "PCB_TARGET"]
         self.pads = list(self.b.GetPads())
         self.ref = pcbnew.LoadBoard(str(ref)) if ref else None
         self.cu = [pcbnew.F_Cu, pcbnew.B_Cu]
