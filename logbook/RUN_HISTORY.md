@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 10:05 | referee | ok | 4 | 8/516 (104.1k) | 0 | 0 | 68b85e27 | Job `e13-v41-20261027-020609` is still running, so I scored nothing this step. It has thr… |
 | | logbook | | | | | | b3b90c10 | run history and failures updated |
 
+job-wait e14-v57-v58-r1-20261029-100251 11
