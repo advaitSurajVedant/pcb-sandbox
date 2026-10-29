@@ -1,0 +1,47 @@
+{
+ "id": "E202",
+ "title": "Movable ribbons on karabas-nano: E200's side-by-side ribbon wires go in as ordinary wires the router may move or rip up, then Router v40 routes the board",
+ "directive": "D013",
+ "line": "",
+ "lever": "group",
+ "hypothesis": "E200 laid all 106 ribbon wires legally and kept 19 of 19 groups side by side, but fixed in place they took the router's via spots and rip-up room (49 opens, 16 need a via). Left movable, the router keeps those spots and room while starting from the designer-like bundles, so wire-blocked opens fall without via-need opens rising.",
+ "change": "New default-off file under router/escape/ (e202_movable.py) reusing router/escape/e200_ribbons.py's laying unchanged: write the ribbon wires into karabas-nano as ordinary unlocked tracks the way E201 step 1 wrote its merge (DSN wire type route, no protect or fix), then run Router v40 unchanged (e14 time plan, board rules) on that board. No designer copper at route time.",
+ "check": "Step 1 (foreground): merged board has the 106 ribbon wires, 19 of 19 groups side by side, DSN types all route (none protect or fix), DRC of merged board = input (200: 199 mask bridges + 1 courtyard) with no new type; launcher committed. Step 2 (one gpu-run job, 3 runs, after E199's job frees the builder slot): GO if mean wire-blocked opens <= 7.3 AND mean opens <= 22.0 AND mean needs-a-via opens <= 7.0 AND shorts 0 AND DRC <= 200 with no new type in every run; report groups still side by side at the end (of 19; plain v40 and designer counts beside it) and length on group nets vs plain (+15% accepted). GO -> register a version with its map for the Referee. Else stop; the lesson says whether the router ripped the ribbons up (side by side at end) or they still blocked (cause shifts).",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E200 used the same ribbons as FIXED wires; E201 made wires movable but its Freerouting stage A kept only 1 of 19 groups. Here E200's laying (19 of 19) is joined with E201's movable merge: the one change from E200 is fixed -> movable.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-28T23:43:11",
+ "by": "lead",
+ "cycle": "20261028-234046-c1",
+ "similar": [
+  {
+   "id": "E201",
+   "score": 0.73
+  },
+  {
+   "id": "E200",
+   "score": 0.44
+  },
+  {
+   "id": "E198",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: 9 of 10 opens blocked by other nets' wires (v40 e14 r1); 3 plain v40 runs 22.0 open, 14.7 wire-blocked, 5.0 need a via; the same ribbons fixed in place (E200): 49 open, 23.7 wire-blocked, 16 need a via",
+ "history": [
+  {
+   "when": "2026-10-28T23:43:11",
+   "by": "lead",
+   "cycle": "20261028-234046-c1",
+   "what": "created"
+  }
+ ]
+}
