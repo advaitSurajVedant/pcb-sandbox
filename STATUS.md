@@ -1,7 +1,7 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your karabas-nano advice (wires should leave long pin rows straight out, side by side, and bundle): the plain router is routing karabas-nano 3 times with straight stubs and 3 times without (started 00:52 UTC, ends about 03:30). Next the builder measures how far the designer's wires out of those rows stay side by side against ours, and whether the wires blocking our 9 open connections are ones the designer kept grouped; if so, the ribbon router comes next. No answer needed.
+- Your karabas-nano advice (wires should leave long pin rows straight out, side by side, and bundle): the measurement backs you. Out of those rows the designer keeps 138 wires in 26 side-by-side groups, we keep 87 in 21, and all 9 of our connections blocked by other wires are blocked by a wire from a group the designer kept together and we split. So the ribbon router starts now: lay those groups side by side first, then the plain router does the rest. The plain router's test with straight stubs (3 runs with, 3 without) ends about 03:30 UTC. No answer needed.
 - Your bus advice (route without vias first, change layers only for what is left; run both ways, keep the better legal board): the Referee's scoring run ends about 06:40 UTC, the verdict follows. No answer needed.
 - Your question on board time: the last pass that adds back free-path connections is scored right after that run (one scoring job at a time per role). No answer needed.
 - Your training advice: the model trained on labels averaged over 3 repeat runs lost on all 40 boards (it ranks the connections that need a via at 0.71, where 1 is perfect and 0.5 is chance; the older one-run model 0.80), and on the biggest board both models are worse than chance while a plain count of wire crossings scores 0.80. It is stopped. Before training again, a test with perfect labels and no model: let the via-free route use vias up front exactly where they were needed, on 3 boards. If even that does not cut those failures, predicting them is useless and the learning moves to another failure. No answer needed.
@@ -36,12 +36,13 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261028-175346-c1, 00:55Z 10-29)
+## Next (PLAN c20261028-175939-c1, 01:05Z 10-29)
 - Jobs: e197karabas-20261028-175138 (builder) running, ends ~03:30Z; e14-v40r2x-v55r1-20261028-123247 (Referee) running, ends ~06:40Z.
-- E197 (diagnose, D013 idea 1, 2/2): lead reads runs/builder/e197/compare.json after ~03:30Z, then stop with lesson.
-- E198 (diagnose, D013 idea 2, 0/1): pcb-uh52 (p1, ready, first): ribbon measure per long row, ours vs designer; blockers of the 9 wire-blocked opens. GO -> ribbon experiment in E194's freed slot.
-- E194 STOPPED (AUC .71 vs e167 .80; Aleste .44 vs crossing .80; card written).
-- E199 (diagnose, D006+D009, 0/2, new): pcb-qau6 (p1, after uh52): vias up front for oracle via-need set vs control vs random, PSLab/120ch/Aleste, via-free plan route. Launch only when the e197 slot is free. GO -> learn step; else via-need learning stops.
-- E196 (main bet, D008 +D002/3/5/12, 1/2): Referee pcb-n65q deferred 06:40Z; builder pcb-g1mh blocked on it.
+- E197 (diagnose, D013 idea 1, 2/2): lead reads runs/builder/e197/compare.json after ~03:30Z, then stop with lesson; its 3 control runs are E200's baseline.
+- E198 STOPPED: 9/9 blockers from designer groups ours split (138/26 vs 87/21); length 1.38x < 2x bar.
+- E200 (group, D013 idea 3, 0/3, new): pcb-0aot (p1, after qau6): lay ribbons foreground on karabas-nano, DRC, write step-2 launcher (3 runs v40 around ribbons). E136 warning: Freerouting fought pre-laid copper there (315 violations).
+- E199 (diagnose, D006+D009, 0/2): pcb-qau6 (p1, first): switch + PSLab foreground test; launch when the e197 slot is free. GO -> learn step; else via-need learning stops.
+- Builder slot order after 03:30Z: E199 job, then E200 step 2 job.
+- E196 (main bet, D008 +D002/3/5/12, 1/2): Referee pcb-n65q deferred 06:40Z; builder pcb-g1mh now depends on it (bd dep).
 - E190 (finish, D011, 5/5): Referee pcb-epsr (FIRST, deferred 06:40Z) launches e190 r1 when the job ends.
-- Next PLAN: compare.json (E197 stop)? uh52 GO/STOP? qau6 switch tested, job launched?
+- Next PLAN: qau6 switch tested? 0aot ribbons legal? compare.json after 03:30Z (E197 stop)?

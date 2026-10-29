@@ -25,11 +25,11 @@
    "note": "result: designer groups 138 wires/26 groups/8.38mm vs ours 87/21/6.06mm (ratio 1.38 <2); 9/9 blocked opens have split-group blocker; order test prec .92 rec .50 (top bundles only). STOP per check"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Split side-by-side groups are the part that fails on karabas-nano, not the first millimetre or the run length: the designer keeps 138 of 236 row wires in 26 side-by-side groups, ours 87 of 231 in 21; all 9 wire-blocked opens have a blocker from a group the designer kept and ours split (bar 5). Mean side-by-side length 8.4 vs 6.1 mm (1.38x) missed the 2x half of the pre-ruled GO, so it stops by it…",
  "created": "2026-10-28T17:49:49",
  "by": "lead",
  "cycle": "20261028-174745-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261028-174745-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-28T18:02:02",
+   "by": "lead",
+   "cycle": "20261028-175939-c1",
+   "what": "stopped: Split side-by-side groups are the part that fails on karabas-nano, not the first millimetre or the run length: the designer keeps 138 of 236 row wires in 26 side-by-side groups, ours 87 of 231 in 21; all 9 wire-blocked opens have a blocker from a group the designer kept and ours split (bar…"
   }
- ]
+ ],
+ "ended": "2026-10-28T18:02:02"
 }

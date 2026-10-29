@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E194 and E167 measured only how well a model ranks; none tested whether vias up front for the right connections help the router at all. This uses perfect labels and no model, so it bounds every via-need model before more learning.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-28T18:03:53",
+   "cycle": "20261028-175939-c1",
+   "by": "builder",
+   "note": "add default-off oracle via list switch to via-free plan; arms script; test on PSLab"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
