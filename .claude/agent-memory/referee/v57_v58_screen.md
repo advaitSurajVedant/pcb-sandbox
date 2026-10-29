@@ -19,3 +19,4 @@ Lesson: tools/gpu-run must be alone in its Bash call (no cd/; prefix).
 10-29 14:25 check: job running. NEXT poll.
 10-29 14:38 check: job running. NEXT poll.
 10-29 14:54 check: job running. NEXT poll.
+10-29 15:14 check: job running. NEXT poll.
