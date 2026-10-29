@@ -1,0 +1,47 @@
+{
+ "id": "E216",
+ "title": "Bundle-first full route: the core lays karabas-nano's and P8000's bundles (ribbon trunks, rescued wires), Freerouting routes the rest; does the board end with…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The 8.5 core's bundles (adjacent pins at both ends, trunks that change layer as a group) take the bundle nets out of Freerouting's way in a shape that leaves room for the single wires, unlike E200's long-row ribbons; fixing them and letting Freerouting route the rest ends karabas-nano with no more opens than plain Router v40 and a higher bundle score. If the drifted rescued wires are what walls the others in, laying only the trunk-kept wires does better than laying all.",
+ "change": "A full-route mode (default off) that runs the core (E214 trunk mode with --c1 rescue and --sv 1 same-net via guard, plus a fix for P8000's off-grid rescue stubs), fixes its wires, then runs Router v40's stages with the e14 time plan and PCB_STAGES=1 on the rest. Two arms: ALL (every laid bundle wire fixed) and TRUNK (only the wires the ribbon trunks kept; rescued wires left to Freerouting). Karabas 2 runs per arm, P8000 1 per arm, as one builder job (pool up to 3 at once).",
+ "check": "Per arm against v40 e14: karabas mean opens <= 22.0 and wire-blocked <= 14.7, shorts 0, no new DRC beyond the input's, bundle score above v40's on the same board (tools/autopsy.py bundles); P8000 opens <= 18. Autopsy each run and count how many open connections have a bundle net's wire in their way (the walling E200 saw). GO if one arm meets the karabas bars; else the lesson names whether bundle copper walls the others (that count) or the bundle nets themselves stay open.",
+ "budget": 4,
+ "why_budget": "step 1 sliver fix + full-route mode + job launch (once the fast loop frees the builder slot); step 2 read and autopsy; step 3 fix the part that fails (e.g. gaps for crossing nets); step 4 read the fix",
+ "why_new": "E200/E202 fixed or freed ribbons out of long pin rows on one layer (106 wires, by header); this lays the 8.5 bundles (pins adjacent at both ends, mirrored allowed) with trunks that change layer as a group through via rows, rescued wires routed one by one, and tests whether the rescued wires or the trunks wall the other nets in (TRUNK vs ALL arm)",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T14:56:40",
+ "by": "lead",
+ "cycle": "20261029-145406-c1",
+ "similar": [
+  {
+   "id": "E214",
+   "score": 0.47
+  },
+  {
+   "id": "E215",
+   "score": 0.39
+  },
+  {
+   "id": "E209",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000_WDC_Emulator: v40 e14 runs average 22.0 opens on karabas (14.7 blocked by other nets' wires), P8000 18 open (14 wires) in e14-c2; the core lays 72 of 87 and 31 of 57 planned bundle wires with 0 new DRC on karabas, but no full route with them has been run; pre-laid ribbons from long pin rows (E200, 106 wires fixed) left 49 opens on karabas",
+ "history": [
+  {
+   "when": "2026-10-29T14:56:40",
+   "by": "lead",
+   "cycle": "20261029-145406-c1",
+   "what": "created"
+  }
+ ]
+}

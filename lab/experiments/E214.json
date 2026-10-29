@@ -43,11 +43,11 @@
    "note": "step 4: dup-via fix, sliver, kept share"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The single-wire rescue is the part that keeps E214 from passing, not the trunk: ribbon trunks alone laid 59 of karabas-nano's 87 planned bundle wires with 0.76 of their length beside a neighbour; routing each failed trunk's wires one by one raised it to 72 of 87 (P8000 15 to 31-34 of 57), bundle score 0.265 to 0.34, and the same-net via guard took karabas's new rule errors from 2 to 0, but the re…",
  "created": "2026-10-29T13:18:08",
  "by": "lead",
  "cycle": "20261029-131613-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261029-141331-c1",
    "what": "budget +1: Step 1 was logged twice (start note and done note), so 2 of 4 counts 1 real step; one more keeps the planned 4 real steps (fit fix, full karabas launch, read)."
+  },
+  {
+   "when": "2026-10-29T14:56:27",
+   "by": "lead",
+   "cycle": "20261029-145406-c1",
+   "what": "stopped: The single-wire rescue is the part that keeps E214 from passing, not the trunk: ribbon trunks alone laid 59 of karabas-nano's 87 planned bundle wires with 0.76 of their length beside a neighbour; routing each failed trunk's wires one by one raised it to 72 of 87 (P8000 15 to 31-34 of 57),…"
   }
- ]
+ ],
+ "ended": "2026-10-29T14:56:27"
 }

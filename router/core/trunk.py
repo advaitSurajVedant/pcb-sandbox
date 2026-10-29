@@ -100,6 +100,31 @@ def end_leg(c, ob, pad, mouth, mlay, w_iu, accepted, acc, vias_all, prm):
     return None, None, why
 
 
+_TL = {}
+
+
+def _forced_layer(bd, prm):
+    """E215 (default off): --tl 1 = the designer's layer for this bundle's middle; --tl 2 = per board, the layer whose
+    designer copper runs in the trunk's direction. Reads the json of scripts/e215_oracle.py named by $E215_ORACLE."""
+    mode = int(prm.get("tl", 0))
+    if not mode:
+        return None
+    if "j" not in _TL:
+        import json, os
+        _TL["j"] = json.load(open(os.environ["E215_ORACLE"]))
+    j = _TL["j"]
+    if mode == 2:
+        # trunk direction from the pin-row centres
+        ea, eb = bd["ends_a"], bd["ends_b"]
+        dx = sum(e[0] for e in eb) / len(eb) - sum(e[0] for e in ea) / len(ea)
+        dy = sum(e[1] for e in eb) / len(eb) - sum(e[1] for e in ea) / len(ea)
+        return j["dir"]["H" if abs(dx) > abs(dy) else "V"]
+    for r in j["bundles"]:
+        if r["nets"] == bd["nets"] and r["share"]:
+            return max(r["share"], key=r["share"].get)
+    return None
+
+
 def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
     arm = int(prm.get("arm", 0))
     if arm and bd["plan"] is not None and not bd.get("_armed"):
@@ -151,7 +176,8 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
         ea_dir, eb_dir = R.row_dir(raw, ea), R.row_dir(raw[::-1], eb)
         pl = [R.pad_layer(p_) for p_ in pa + pb if R.pad_layer(p_)]
         pref = max(set(pl), key=pl.count) if pl else layers0[0]
-        for lay_try in dict.fromkeys([pref, layers0[0], "F.Cu" if layers0[0] == "B.Cu" else "B.Cu"]):
+        forced = _forced_layer(bd, prm)
+        for lay_try in dict.fromkeys(([forced] if forced else []) + [pref, layers0[0], "F.Cu" if layers0[0] == "B.Cu" else "B.Cu"]):
             ska, skb = R.skips(ea, ca, ea_dir), R.skips(eb, cb, eb_dir)
             ra, rb = R.ESC + R.fan_spread(ea, ca, ea_dir, lp0) + 0.5, R.ESC + R.fan_spread(eb, cb, eb_dir, lp0) + 0.5
             ptsA = RP.find(FIELD[0], lay_try, rad, set(bd["nets"]), ca, ea_dir, cb, eb_dir, c.clr / MM, c.edge_clr / MM, ra, rb,
@@ -438,7 +464,7 @@ def lay_all(c, ob, bundles, accepted, acc, vias_all, grid, prm):
 def main():
     a = sys.argv[1:]
     lock = "--lock" in a
-    prm = dict(b=0.3, v=5.0, k=0.0, d=0.0, inner=0.0, shift=0.4, arm=0.0, pass2=0.0, far=0.0, d1=0.0, c1=0.0, c2=0.0, sv=0.0, fk=0.5)
+    prm = dict(b=0.3, v=5.0, k=0.0, d=0.0, inner=0.0, shift=0.4, arm=0.0, pass2=0.0, far=0.0, d1=0.0, c1=0.0, c2=0.0, sv=0.0, fk=0.5, tl=0.0)
     for key in prm:
         if "--" + key in a:
             prm[key] = float(a[a.index("--" + key) + 1])
@@ -446,7 +472,7 @@ def main():
     for x in a:
         if skip:
             skip = False
-        elif x in ("--b", "--v", "--k", "--d", "--inner", "--shift", "--arm", "--pass2", "--far", "--d1", "--c1", "--c2", "--sv", "--fk"):
+        elif x in ("--b", "--v", "--k", "--d", "--inner", "--shift", "--arm", "--pass2", "--far", "--d1", "--c1", "--c2", "--sv", "--fk", "--tl"):
             skip = True
         elif not x.startswith("--"):
             pos.append(x)

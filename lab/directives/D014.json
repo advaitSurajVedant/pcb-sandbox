@@ -13,7 +13,8 @@
   "E211",
   "E212",
   "E213",
-  "E214"
+  "E214",
+  "E216"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -83,6 +84,12 @@
    "by": "lead",
    "cycle": "20261029-131613-c1",
    "what": "experiment E214: Ribbon trunk, wire-by-wire ends: lay each bundle's middle as one rigid ribbon at fixed pitch (changing layer as a group through a via row), and route only each…"
+  },
+  {
+   "when": "2026-10-29T14:56:40",
+   "by": "lead",
+   "cycle": "20261029-145406-c1",
+   "what": "experiment E216: Bundle-first full route: the core lays karabas-nano's and P8000's bundles (ribbon trunks, rescued wires), Freerouting routes the rest; does the board end with…"
   }
  ]
 }
