@@ -139,6 +139,13 @@ def main(a: list[str]) -> int:
                 best = n
         if best is None:
             best = done[0]  # nothing scored in time: the v40 arm's board
+    if best:  # E196: the pick goes to the output path, with the files the plain router leaves beside it
+        wb = work / best
+        for f in wb.iterdir():
+            if f.is_file() and f.name.startswith("routed"):
+                shutil.copyfile(f, out.parent / (out.stem + f.name[len("routed"):]))
+        if (wb / "stages").is_dir():
+            shutil.copytree(wb / "stages", out.parent / "stages", dirs_exist_ok=True)
     info = {"router": "fr-keepout-e182", "pick": best, "keys": {k: list(v) if not isinstance(v, str) else v for k, v in keys.items()}, "killed": killed, "arm_budget_s": b,
             "elapsed_s": round(time.monotonic() - t0, 1)}
     (out.parent / "e182.json").write_text(json.dumps(info))
