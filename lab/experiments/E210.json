@@ -29,6 +29,12 @@
    "cycle": "20261029-131613-c1",
    "by": "builder",
    "note": "scripts/fastloop.py built + smoke-tested on 3 clean boards (parallel, run+autopsy cache, one table); full 9-board run needs gpu-run after the driver commits router/fastloop_run.py; C++ port left: lead said port E213 guided A* only if the loop shows it slow"
+  },
+  {
+   "when": "2026-10-29T13:28:58",
+   "cycle": "20261029-132426-c1",
+   "by": "builder",
+   "note": "launch 9-board run, job fastloop-v40-20261029-132835 (--jobs 5)"
   }
  ],
  "status": "running",

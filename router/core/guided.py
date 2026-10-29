@@ -531,7 +531,7 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
     return w_out, v_out, rep
 
 
-def run(src, planf, dst, repf, lock=False, prm=None):
+def run(src, planf, dst, repf, lock=False, prm=None, layfn=None):
     prm = prm or dict(b=0.3, v=5.0, k=0.5)
     t0 = time.time()
     plan = json.loads(Path(planf).read_text())
@@ -541,7 +541,7 @@ def run(src, planf, dst, repf, lock=False, prm=None):
     allw, allv, reps = [], [], []
     for bd in plan["bundles"]:
         t1 = time.time()
-        w, v, r = lay_bundle(c, ob, bd, accepted, acc, vias_all, plan["grid"], prm)
+        w, v, r = (layfn or lay_bundle)(c, ob, bd, accepted, acc, vias_all, plan["grid"], prm)
         r["s"] = round(time.time() - t1, 1)
         allw += w
         allv += v

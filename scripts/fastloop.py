@@ -171,7 +171,7 @@ def main():
     ap.add_argument("--env", action="append", default=[])
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--budget-s", type=float, default=0)
-    ap.add_argument("--parallel", type=int, default=0)
+    ap.add_argument("--parallel", "--jobs", dest="parallel", type=int, default=0)
     ap.add_argument("--e14", action="store_true")
     ap.add_argument("--no-cache", action="store_true")
     a = ap.parse_args()

@@ -11,8 +11,21 @@
  "why_budget": "Step 1 trunk/ends split + P1 numbers on karabas and P8000; step 2 fix the part that loses wires or length; step 3 launch full karabas route (2 runs); step 4 read P2.",
  "why_new": "E209 laid the whole bundle as a rigid ribbon (fails at ends); E213 laid each wire alone with a lane cost (fails in the middle). This uses each only where it worked: ribbon for the middle, single-wire search only for the short ends to fixed slots, with no lane cost.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T13:29:01",
+   "cycle": "20261029-132426-c1",
+   "by": "builder",
+   "note": "start: ribbon middle + guided ends"
+  },
+  {
+   "when": "2026-10-29T13:51:38",
+   "cycle": "20261029-132426-c1",
+   "by": "builder",
+   "note": "P1 built (router/core/trunk.py, scripts/e214_run.sh): karabas 59/87 laid (bar 70), 0 new DRC, kept share of own length 0.76 (bar .45), bundle score 0.265 (bar .30; E213 .154; v40 .422 on all its wires), vias in rows 92/120. P8000 15/57 (E213 21), 1 new copper_sliver. Failing part: trunk fit (karaba…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
