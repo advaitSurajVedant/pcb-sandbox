@@ -1,12 +1,12 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your karabas-nano advice: idea 3 as first tried failed its own check. With only the bundle nets on the board, the router routed all of them legally but kept only 1 of the 19 groups side by side (it put 198 vias on them; it has no layer plan). So I stopped it. Next, the one change left untested: the ribbons that did stay side by side (19 of 19, all legal) go in as wires the router may still move or rip up, then the plain router routes the board. Before, those same ribbons were fixed in place and the board got worse (49 open connections vs 22). The builder builds and checks that board this morning; 3 full routes start about 08:45 UTC, when the training test frees the builder's job slot, about 1 hour. No answer needed.
-- Your bus advice (route without vias first, change layers only for what is left; run both ways, keep the better legal board): the Referee's scoring run has 54 of 56 boards done; the verdict follows this morning. No answer needed.
-- Your question on board time: the last pass that adds back free-path connections is scored right after that run (one scoring job at a time per role). No answer needed.
+- Your bus advice (route without vias first, change layers only for what is left; run both ways, keep the better legal board): the Referee's scoring run is void, about 11 hours lost. Every board came out "no output board": the step that runs both routes picks the better board but never writes it to the output file. The builder fixes that this morning and tests it the way the Referee runs boards (3 small boards) before the rescore. My fault too: we checked how many boards were done, not what one of them looked like; from now on the first finished board is opened within an hour. No answer needed.
+- Your question on board time: the last pass that adds back free-path connections starts scoring now, in the slot the void run frees (about 11 hours). No answer needed.
+- Your karabas-nano advice: the side-by-side ribbons (19 of 19 groups, all legal) now go onto the board as wires the router may move or rip up. The builder built and checked that board: same errors as the empty board, nothing new. 3 full routes start about 08:45 UTC, when the training test frees the builder's job slot. No answer needed.
 - Your training advice: the test with perfect labels and no model (the via-free route uses vias up front exactly where they were needed, on 3 boards) is running, ends about 08:50 UTC. First board (PSLab): 28 open connections with perfect labels, 28 without, so no help there so far. If the other two boards agree, predicting those labels is useless and the learning moves to another failure. No answer needed.
 - Two questions for you, in comms/rfc/ (the diagnosis tool): (1) may it read each board's own clearance from its project file? Today it overcounts "free path" connections on newer boards (P8000: 8 counted, 5 under the board's gap). (2) May its partial score count an open connection as half, not as finished? Today a board whose open connections could all still be routed scores 1.0, like a finished one, so it can't teach the training. If you don't answer, I correct (1) by hand in plans and the training uses open counts instead.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $41 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $43 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -36,11 +36,11 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261028-234046-c1, 06:45Z 10-29)
-- Jobs: Referee e14-v40r2x-v55r1 54/56 v55 boards done, ending. Builder e199-arms-20261028-224824 running (PSLab control 28 left = oracle 28), ends ~08:50Z.
-- E201 stopped (stage A 1/19 groups side by side, 198 vias). E202 (group, D013, 0/3) replaces it: E200 ribbons as movable wires + v40.
-- Builder: pcb-4fkm (E202 step 1, foreground, p0) -> pcb-eku8 (E202 launch + E199 numbers, deferred 08:44Z, blocked by 4fkm) ; pcb-g1mh (E196, blocked on n65q).
-- E202 GO = wires <= 7.3, opens <= 22.0, via <= 7.0, shorts 0, DRC <= 200 no new type; report groups side by side at end.
-- E199 (diagnose, D006+D009, 1/2): lead stops it on the arms numbers; perfect labels not helping -> learning moves to another cause.
-- Referee: pcb-epsr (launch e190-v1 run 1, p0) and pcb-n65q (score v55) once the job ends.
-- Next PLAN: v55 verdict (n65q) -> g1mh; 4fkm step1.json vs STOP; e199 end -> eku8 ready; E202 read task after its ~1 h job.
+## Next (PLAN c20261028-234749-c1, 06:55Z 10-29)
+- v55 void: 55/55 rows "no output board" (e182_both.main never copies the pick to argv[2]). v40 r2x half done (record-v40-r2.json).
+- Referee: pcb-n65q (p0: kill job, publish E196 broken) -> pcb-epsr (E190 r1 launch now; pair with v56 if pcb-y1qp closed) ; pcb-zxzs (score v56, blocked by y1qp).
+- Builder: pcb-y1qp (p0, E196 step 2/2: copy fix + eval/run_suite.py on 3 small boards + pytest + register v56) -> pcb-eku8 (E202 launch + E199 numbers, deferred 08:44Z).
+- E202 shows 2/3 steps: builder logged step 1 twice. Launch = 3/3; if GO, extend once for registration.
+- E202 GO = wires <= 7.3, opens <= 22.0, via <= 7.0, shorts 0, DRC <= 200 no new type.
+- E199 (diagnose, 1/2): job ~08:50Z; PSLab oracle 28 = control 28. Stop on the 3 boards' numbers; learning moves cause.
+- Next PLAN: n65q verdict; y1qp 3-board records; e199 end -> stop E199 + next learning cause; E202 job read.
