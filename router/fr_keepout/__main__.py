@@ -743,6 +743,9 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 wiring = staged.fixed_wiring(ses1_text, to_dsn=True, tokens=staged.net_tokens(text))
                 info["regions"]["fixed_items"] = len(wiring.splitlines())
                 text = staged.with_wiring(text, wiring)
+    if os.environ.get("E201_NETS_FILE"):  # E201 (default off): only the nets listed in this file stay in the network; the rest are plain obstacles
+        from router.fr_keepout import staged as _st201
+        text = _st201.only_nets(text, set(Path(os.environ["E201_NETS_FILE"]).read_text().split("\n")) - {""})
     dsn.write_text(text)
     info["minima"] = minima
     info["keepouts"] = len(items)
