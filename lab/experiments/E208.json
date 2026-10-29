@@ -1,0 +1,60 @@
+{
+ "id": "E208",
+ "title": "Keep E190's last pass, find and remove what drops beast-phat, deskbot and flypi (lost in v41 and e190-v1, never in v40)",
+ "directive": "D011",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The three small-board losses are not E190's last pass (it tried 0 there) but code that changed after v40 and that every new version built from today's tree carries (v41 lost the same three boards; E178 found no fault in v41's own change). Built so that only the last pass differs from v40, the free-path gain stays and the three boards stay clean.",
+ "change": "Step 1 (builder, foreground, pool of 4, informational): full e14 routes of beast-phat, deskbot, flypi, 2 runs each, in 3 arms: (a) the pinned v40 that the Referee runs, (b) today's tree with every switch after v40 off, (c) e190-v1. If (b) loses them, diff (a) vs (b) on the shared modules (reroute, legalize, keepout import widen, pour) and put v40's code back in the one that does it; if only (c) loses them, compare the reroute round's input (time left, board) in (c) vs (b). Step 2: register the fixed last-pass version (v57), with a 3-board output check; Referee scores it on dev-v2 under e14 against v40.",
+ "check": "Step 1 GO: the arm that loses the 3 boards is named by numbers (unclean runs per arm, errors by type) and the fixed build ends all 3 boards clean in 2 of 2 runs. Step 2 (Referee): clean count not below v40's 46 with beast-phat, deskbot, flypi clean; free-path opens on Aleste+P8000+ExG+120ch+PSLab at most 35 (v40 54/62, e190-v1 27); shorts 0.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E190 tested the last pass and the Referee found the pass itself fine (free 54 to 27) but did not test where the three losses come from; E178 cleared v41's own read-back. New: measure the losses against the pinned v40 and today's tree with switches off, to name the shared code, then keep only the last pass on top of v40.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-29T09:16:54",
+   "cycle": "20261029-091332-c1",
+   "by": "builder",
+   "note": "find which arm drops beast-phat/deskbot/flypi"
+  },
+  {
+   "when": "2026-10-29T09:26:06",
+   "cycle": "20261029-091332-c1",
+   "by": "builder",
+   "note": "Arm a (v40 da9944fc) 0 errors on beast-phat/deskbot/flypi; arms b (today's tree, no switches) and c (PCB_E190=1) both 6/1/8 track_width errors, same Freerouting result. Cause: keepout.widen_ses_to_class default became the E169 gap rule after v40. Default restored to legacy=True. Fixed b clean on al…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T09:15:03",
+ "by": "lead",
+ "cycle": "20261029-091332-c1",
+ "similar": [
+  {
+   "id": "E178",
+   "score": 0.33
+  },
+  {
+   "id": "E190",
+   "score": 0.25
+  },
+  {
+   "id": "E066",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "free on Aleste, P8000, ExG, 120-channel, PSLab: v40 e14 54 and 62 free-path opens, e190-v1 27 (all 5 up); but beast-phat, deskbot, flypi (clean in every v40 run) end with 6/1/8 DRC errors in e190-v1, as they did with power opens in v41",
+ "history": [
+  {
+   "when": "2026-10-29T09:15:03",
+   "by": "lead",
+   "cycle": "20261029-091332-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -83,3 +83,4 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [v40 e14 run1](v40_e14_run1.md) — pcb-ke52 CLOSED 10-27: job e14-v40-r1-20261027-145518 launched; NEXT poll, autopsy, pcb-sqqr
 - [v53 screen](v53_screen.md) — pcb-30cz 10-28: plans written, launch waits for commit of eval/jobs/two_runs.py; NEXT gpu-run bare
 - [two_runs no dry-run](two_runs_no_dryrun.md) — 10-28 mistake: plain-run of two_runs.py started real runs; use aa_runs --dry-run; E189 v54 broken; pcb-yau8 plans ready
+- [v56 screen](v56_screen.md) — pcb-zxzs launched 10-29 09:27 (job e14-v56-r1-20261029-0930-20261029-092720); NEXT first-board check <1h, autopsy, verdict E203
