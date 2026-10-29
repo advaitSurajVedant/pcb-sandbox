@@ -19,11 +19,11 @@
    "note": "step1: bundle nets alone with Freerouting, merge movable, measure"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting routing the bundle nets alone (stage A) is the part that failed: with only the 91 nets of the 19 side-by-side groups on karabas-nano it routed all of them in 461 s with no new DRC error, but kept only 1 of 19 groups side by side on one layer (stop rule: fewer than 12), putting 198 vias on the group nets; with no layer plan it changes layers freely. Its merge is sound: the wires go int…",
  "created": "2026-10-28T22:38:27",
  "by": "lead",
  "cycle": "20261028-223608-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261028-223608-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-28T23:42:59",
+   "by": "lead",
+   "cycle": "20261028-234046-c1",
+   "what": "stopped: Freerouting routing the bundle nets alone (stage A) is the part that failed: with only the 91 nets of the 19 side-by-side groups on karabas-nano it routed all of them in 461 s with no new DRC error, but kept only 1 of 19 groups side by side on one layer (stop rule: fewer than 12), putting…"
   }
- ]
+ ],
+ "ended": "2026-10-28T23:42:59"
 }

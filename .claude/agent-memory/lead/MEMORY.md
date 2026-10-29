@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [PLAN: 2-stage exp dies at stage A (E201 1/19) but old exp had good stage A (E200 19/19 fixed) → join them, one change (E202 movable)](plan_failed_stage_swap_in_proven_layer.md) — 10-29
 - [PLAN: FIXED pre-laid copper failed 2x on karabas (E197 stubs 38.3, E200 ribbons 49 vs 22 open; via 5→16) → pre-route wires movable (E201), gate total+via](plan_prelaid_copper_shifts_cause_to_via.md) — 10-29
 - [PLAN: arms script sequential (E199 9 runs ~11 h) vs directive job on same 1 slot → pool 4 + chain launch tasks by bd deps, each defers next](plan_sequential_arms_job_pool_and_chain_slot.md) — 10-29
 - [PLAN: 2-half diagnose GO fails one half (E198 len 1.38x<2x), other decisive (9/9 blockers) + directive → stop, start fix exp (E200); old board lessons into spec](plan_two_half_gate_one_half_strong_directive_go.md) — 10-29
