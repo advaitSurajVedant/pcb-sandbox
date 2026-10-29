@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Learn label forced by 1 feature (E212 1319/3614 layer changes = pin on other layer) → add that rule as baseline + score unforced rows; drop copper leaks](plan_learn_label_forced_by_feature_add_rule_baseline.md) — 10-29
 - [Owner exps skip the 3-cap; lead follow-on of owner main bet refused → stop a SCORING exp (verdict works on stopped), note Referee task](plan_owner_exp_slot_lost_on_followon.md) — 10-29
 - [Builder left part-done task in_progress (pcb-264u) → blocked main bet via deps → lead closes it, follow-on bead, check bd ready](plan_builder_left_task_open_blocks_main_bet.md) — 10-29
 - [bd create --deps blocks:X is REVERSED (X waits on new task; main bet pcb-xlyt got blocked) → bd dep add <new> <X>, check bd ready](plan_bd_create_deps_blocks_reversed.md) — 10-29

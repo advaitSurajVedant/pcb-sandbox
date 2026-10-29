@@ -11,8 +11,15 @@
  "why_budget": "Step 1 two-layer guided A* + NPTH clearance, P1 numbers; step 2 fix the part that loses wires (rows of vias, mixed-order cut); step 3 launch the full karabas route; step 4 read P2.",
  "why_new": "E059 routed whole bundles with our own router and handed the rest on; E209 laid a rigid ribbon. This routes each wire alone on two layers, with the plan's lane only as a cost (distance from the neighbour wire, bends, vias), so a wire can leave the lane at its pins where the ribbon could not.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T12:13:39",
+   "cycle": "20261029-121041-c1",
+   "by": "builder",
+   "note": "build guided wire-by-wire bundle router"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
