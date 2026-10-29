@@ -593,3 +593,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-28 01:03 | referee | ok | 12 | 24/2.0k (356.6k) | 0 | 0 | 007375f4 | The early check on v54 isn't finished. Only 3 of the 5 boards it needs have finished, so … |
 | | logbook | | | | | | 53fcb9e9 | run history and failures updated |
 
+job-wait e14-v57-v58-r1-20261029-100251 53
