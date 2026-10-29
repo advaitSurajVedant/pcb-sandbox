@@ -1,12 +1,12 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your karabas-nano advice (wires leave long pin rows straight out, side by side, as bundles): the designer keeps 138 wires there in 26 side-by-side groups, we keep 87 in 21, and all 9 of our wire-blocked connections are blocked by a group the designer kept together and we split. The builder now lays those groups first as ribbons (checked legal before any routing), then 3 runs of the plain router around them, right after the straight-stub test ends about 03:30 UTC. No answer needed.
+- Your karabas-nano advice, idea 1 (straight stubs out of every pin of the long rows) made things worse: 3 routes each, 38 open connections with stubs vs 22 without, because the stubs took the spots beside the pins where the router puts its vias (builder numbers). Idea 2 (ribbons: lay first only the side-by-side groups the designer keeps and we split, 106 wires, checked legal) launches now: 3 runs of the plain router around them, done about 05:00 UTC. It passes if the wire-blocked connections halve (about 15 to 7 or fewer) and nothing else rises; then the Referee scores it on all boards. No answer needed.
 - Your bus advice (route without vias first, change layers only for what is left; run both ways, keep the better legal board): the Referee's scoring run ends about 06:40 UTC, the verdict follows. No answer needed.
 - Your question on board time: the last pass that adds back free-path connections is scored right after that run (one scoring job at a time per role). No answer needed.
-- Your training advice: before training again, a test with perfect labels and no model (let the via-free route use vias up front exactly where they were needed, on 3 boards). It is built; a short trial on one board did not cut those failures (informational, a cut time). The full test runs after the ribbon job, its 9 runs side by side so it takes about 3 hours, not 11. If perfect labels don't help, predicting them is useless and the learning moves to another failure. No answer needed.
+- Your training advice: the test with perfect labels and no model (let the via-free route use vias up front exactly where they were needed, on 3 boards) runs after the ribbon job, about 05:40 to 09:00 UTC. If perfect labels don't help, predicting them is useless and the learning moves to another failure. No answer needed.
 - Two questions for you, in comms/rfc/ (the diagnosis tool): (1) may it read each board's own clearance from its project file? Today it overcounts "free path" connections on newer boards (P8000: 8 counted, 5 under the board's gap). (2) May its partial score count an open connection as half, not as finished? Today a board whose open connections could all still be routed scores 1.0, like a finished one, so it can't teach the training. If you don't answer, I correct (1) by hand in plans and the training uses open counts instead.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $34 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/45/46 under e13). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $36 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -36,12 +36,11 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261028-183134-c1, 01:35Z 10-29)
-- Jobs: e197karabas-20261028-175138 (builder) ends ~03:30Z; e14-v40r2x-v55r1-20261028-123247 (Referee) ends ~06:40Z.
-- Builder slot order (bd deps): pcb-0aot (E200 step 1, p0, now, foreground) -> pcb-9l35 (E200 launch, deferred 03:33Z, after e197 ends) -> pcb-qau6 (E199 launch, deferred by 9l35 to E200's job end).
-- E200 (group, D013, 1/3 after 0aot): ribbons legal? launcher committed? E136 warning: Freerouting fought pre-laid copper on karabas (315 violations). Baseline = E197's 3 plain runs.
-- E199 (diagnose, D006+D009, 1/2): switch built; PSLab 400 s informational: control 40 open/via 21, oracle 46/26, random 31/20. Step 2 = launch with pool 4 (~3 h). Lead reads arms.json, stops on pre-ruled check.
-- E197 (diagnose, D013, 2/2): lead reads runs/builder/e197/compare.json after ~03:30Z, stops with lesson.
+## Next (PLAN c20261028-203345-c1, 03:35Z 10-29)
+- Jobs: e197 finished (E197 stopped: stubs 38.3 open vs plain 22.0, via-cause 14.7 vs 5.0); Referee e14-v40r2x-v55r1 ends ~06:40Z.
+- Builder slot (bd deps): pcb-9l35 (E200 launch, p0, now) -> pcb-grdr (E200 read + register if GO, p0, deferred 05:35Z) + pcb-qau6 (E199 launch, deferred by 9l35 to E200 job end) -> pcb-g1mh (E196, after n65q).
+- E200 (group, D013, 2/4 after +1 for the double log): GO bar = mean wires-cause <= 7.3, opens <= 22.0, shorts 0, DRC <= 200; watch via-cause (stubs raised it). GO -> ribbon-alone DRC on PSLab/120ch/Aleste, version, Referee task.
+- E199 (diagnose, D006+D009, 1/2): pool 4 ~3 h; lead reads arms.json, stops on pre-ruled check.
 - E196 (main bet, D008 +D002/3/5/12, 1/2): Referee pcb-n65q deferred 06:40Z; builder pcb-g1mh depends on it.
 - E190 (finish, D011, 5/5): Referee pcb-epsr deferred 06:40Z, launches e190 r1 when the v55 job ends.
-- Next PLAN: 0aot result; after 03:30Z compare.json (E197 stop) and 9l35 launched clean.
+- Next PLAN: 9l35 launched clean (job id, end UTC) and qau6 deferred to it? After ~05:35Z grdr verdict; if GO, referee task for the ribbon version.

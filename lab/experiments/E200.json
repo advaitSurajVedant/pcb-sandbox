@@ -7,7 +7,7 @@
  "hypothesis": "Our router splits the side-by-side groups the designer keeps where wires leave long pin rows, and the split wires block the open connections; laying those groups first as fixed ribbons, side by side at minimum pitch until their far ends spread apart, then letting Router v40 route everything else, cuts karabas-nano's wire-blocked opens.",
  "change": "New default-off module, new file under router/ (reuse E197's row finder and stub maker in router/escape/): for each row of 8+ pins, group the row's nets whose far ends lie the same way (the order test: they can run side by side without crossing), lay each group as parallel wires at the board's minimum pitch on the pad's layer from the pins out until the far ends spread apart or something blocks, legal under the board's own rules; keep them as fixed wires and let Router v40 (its settings unchanged, e14 time plan) route the rest. No designer copper is used at route time.",
  "check": "Step 1 (foreground, no router): on karabas-nano, rows and groups found, wires laid in groups (designer 138 in 26 groups, ours 87 in 21), DRC of the board with ribbons only (no new errors), and how many of the 9 blocker nets got a ribbon. Step 2 (3 runs of v40 around the ribbons, e14 time plan, one gpu-run job): GO if mean wire-cause opens is at most half the mean of E197's 3 control runs (same router and time) and total opens, shorts and DRC errors do not rise; then register a version for the Referee. Else stop; the lesson says whether the ribbons could not be laid or were laid and pushed the opens to another cause.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E135 laid bus ribbons beside pad rows on 120-channel and routed the rest with our own bundle core, and the core failed; here the ribbons are only the row groups measured on karabas-nano (E198: 9 of 9 blockers come from groups ours split) and Router v40 (Freerouting, settings unchanged) routes around them, so the failed core is not used.",
  "bugfix": "",
@@ -23,6 +23,12 @@
    "cycle": "20261028-183134-c1",
    "by": "builder",
    "note": "step 1 done"
+  },
+  {
+   "when": "2026-10-28T20:37:08",
+   "cycle": "20261028-203345-c1",
+   "by": "builder",
+   "note": "launch ribbon job (3 runs v40)"
   }
  ],
  "status": "running",
@@ -55,6 +61,12 @@
    "by": "lead",
    "cycle": "20261028-175939-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-28T20:35:14",
+   "by": "lead",
+   "cycle": "20261028-203345-c1",
+   "what": "budget +1: step 1 was logged twice (start and done), so the record shows 2 of 3 before the launch; the launch (step 2) and the read with version registration if GO (step 3) remain"
   }
  ]
 }
