@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-27 15:55 | referee | ok | 4 | 8/857 (104.6k) | 0 | 0 | d924b657 | I scored nothing this step. - **Claimed work:** I had no task in progress, and none are r… |
 | | logbook | | | | | | a8a1de1c | run history and failures updated |
 
+near-cap builder 60
