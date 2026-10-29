@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Learn exp hit stop rule (E218 pads 7<8, leftover 23/32 earlier trunks) → same PLAN opens next learn exp on leftover cause: layer-change spots oracle (E219), not order](plan_learn_stop_next_cause_layer_not_order.md) — 10-29
 - [Rule arm half-meets learn check (E218 R: P8000 15→20, karabas 60=60) → model step part A recounts cause on rule's leftovers w/ stop line, then data](plan_rule_half_meets_check_count_target_before_data.md) — 10-29
 - [Launch bead w/ gpu-run of scripts/*.py or same-step code refused (E216 f55a lost a step) → path under router/, committed (git log) before launch](plan_launch_spec_gpurun_scripts_dir_refused.md) — 10-29
 - [Diagnose for learn directive says rule fix (E217 pads 65%) → one learn exp: arm R = rule (main bet uses it), arm M = reuse old net (E076)](plan_diagnose_says_rule_fix_learn_directive_rule_as_baseline.md) — 10-29
