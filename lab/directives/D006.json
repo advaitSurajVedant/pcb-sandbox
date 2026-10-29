@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Think hard about the training data and the training method before training, and learn from similar programs, so the model learns something real.",
- "plan": "The last model (labels averaged over 3 repeat runs) ranked worse than the older one-run model (0.71 vs 0.80, where 0.5 is chance) and worse than a plain wire-crossing count on the biggest board, so it is stopped. Before any more training, a test with perfect labels and no model: let the via-free route use vias up front exactly for the connections that truly needed one, on three boards. If even that does not cut those failures, predicting them is useless and the learning moves to another failure; if it does, the next model is trained for that use. First step this cycle.",
+ "plan": "Before more training, we test each use with perfect labels and no model. The first (tell the router up front which connections need a via) failed on 3 of 3 boards and did no better than a random choice, so that model is dropped. The second (give the router the designer's own via positions on the nets that stay open, E204, first run today on 2 boards) decides whether a via-position model, trained on the designers' boards like the published learned routers train on expert layouts, is worth building.",
  "question": "",
  "experiments": [
   "E076",
@@ -41,7 +41,8 @@
   "E185",
   "E191",
   "E194",
-  "E199"
+  "E199",
+  "E204"
  ],
  "result": "",
  "owner_note": "",
@@ -363,6 +364,18 @@
    "by": "lead",
    "cycle": "20261028-175346-c1",
    "what": "read: The last model (labels averaged over 3 repeat runs) ranked worse than the older one-run model (0.71 vs 0.80, where 0.5 is chance) and worse than a plain wire-crossing count on the biggest board, so it is stopped. Before any more training, a test with perfect labels and no model: let the via-f…"
+  },
+  {
+   "when": "2026-10-29T01:46:45",
+   "by": "lead",
+   "cycle": "20261029-014445-c1",
+   "what": "experiment E204: Perfect via-site test: do the designer's own via positions, offered to the plain router, close via opens?"
+  },
+  {
+   "when": "2026-10-29T01:47:24",
+   "by": "lead",
+   "cycle": "20261029-014445-c1",
+   "what": "read: Before more training, we test each use with perfect labels and no model. The first (tell the router up front which connections need a via) failed on 3 of 3 boards and did no better than a random choice, so that model is dropped. The second (give the router the designer's own via positions on…"
   }
  ]
 }

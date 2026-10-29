@@ -19,11 +19,11 @@
    "note": "add default-off oracle via list switch to via-free plan; arms script; test on PSLab"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Allowing vias up front is the part that fails, not the labels: with perfect via-need labels (opens with cause via in 2 of 3 E194 runs) the via-free plan cut via-cause opens on 0 of 3 boards by 30%: PSLab via opens 28 (oracle) vs 22 (control) vs 21 (random), total 44/37/29; Aleste via 142/180/138 but wires 117/96/125 and free 43/26/53, total 302/302/316; 120-channel 0/0/20 via, total 35/33/34 (its…",
  "created": "2026-10-28T17:55:35",
  "by": "lead",
  "cycle": "20261028-175346-c1",
@@ -47,9 +47,16 @@
    "by": "lead",
    "cycle": "20261028-175346-c1",
    "what": "also carries out D009"
+  },
+  {
+   "when": "2026-10-29T01:46:14",
+   "by": "lead",
+   "cycle": "20261029-014445-c1",
+   "what": "stopped: Allowing vias up front is the part that fails, not the labels: with perfect via-need labels (opens with cause via in 2 of 3 E194 runs) the via-free plan cut via-cause opens on 0 of 3 boards by 30%: PSLab via opens 28 (oracle) vs 22 (control) vs 21 (random), total 44/37/29; Aleste via 142/1…"
   }
  ],
  "directives": [
   "D009"
- ]
+ ],
+ "ended": "2026-10-29T01:46:14"
 }
