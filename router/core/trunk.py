@@ -426,6 +426,9 @@ def rescue(c, ob, bd, res, accepted, acc, vias_all, grid, prm):
         w1, v1, r1 = G.lay_bundle(c, ob, sub_bundle(bd, [i]), accepted, acc, vias_all, grid, dict(prm, k=prm.get("fk", 0.5)))
         w0 += w1
         v0 += v1
+        if G.UNLOCK_ON:
+            G.UNLOCK_W.update((x[0], x[1], tuple(x[2]), tuple(x[3])) for x in w1)
+            G.UNLOCK_V.update((x[0], tuple(x[1])) for x in v1)
         merge(r0, r1, [i], "single")
         r0["trunk_mm"] -= r1.get("trunk_mm", 0.0)
         r0["ends_mm"] += r1.get("len_mm", 0.0)
@@ -479,6 +482,8 @@ def main():
     import json
     RP.FAR = int(prm["far"])
     G.SAMENET_VIA = int(prm["sv"])
+    G.MINSEG = int("--minseg" in a)
+    G.UNLOCK_ON = int("--trunkonly" in a)
     print(json.dumps(G.run(pos[0], pos[1], pos[2], pos[3], lock, prm, layfn=lay_bundle, layall=lay_all)))
 
 

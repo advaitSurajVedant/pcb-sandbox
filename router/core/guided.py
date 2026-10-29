@@ -537,6 +537,11 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
     return w_out, v_out, rep
 
 
+UNLOCK_W, UNLOCK_V = set(), set()   # E216: rescued wires/vias left unlocked (TRUNK arm)
+UNLOCK_ON = 0
+MINSEG = 0  # E216: drop segments shorter than the track width (off-grid stubs -> copper slivers)
+
+
 def run(src, planf, dst, repf, lock=False, prm=None, layfn=None, layall=None):
     prm = prm or dict(b=0.3, v=5.0, k=0.5)
     t0 = time.time()
@@ -553,6 +558,8 @@ def run(src, planf, dst, repf, lock=False, prm=None, layfn=None, layall=None):
         allw += w
         allv += v
         reps.append(r)
+    if MINSEG:
+        allw = [x for x in allw if math.dist(x[2], x[3]) >= x[4] / MM]
     for net, ly, p0, p1, w in allw:
         t = pcbnew.PCB_TRACK(c.b)
         t.SetStart(S.v(*p0))
@@ -560,7 +567,7 @@ def run(src, planf, dst, repf, lock=False, prm=None, layfn=None, layall=None):
         t.SetWidth(w)
         t.SetLayer(PYL[ly])
         t.SetNetCode(net)
-        t.SetLocked(bool(lock))
+        t.SetLocked(bool(lock) and (net, ly, tuple(p0), tuple(p1)) not in UNLOCK_W)
         c.b.Add(t)
     nc = c.b.GetDesignSettings().m_NetSettings.GetDefaultNetclass()
     for net, p in allv:
@@ -570,7 +577,7 @@ def run(src, planf, dst, repf, lock=False, prm=None, layfn=None, layall=None):
         vv.SetDrill(nc.GetViaDrill())
         vv.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
         vv.SetNetCode(net)
-        vv.SetLocked(bool(lock))
+        vv.SetLocked(bool(lock) and (net, tuple(p)) not in UNLOCK_V)
         c.b.Add(vv)
     dst = Path(dst)
     dst.parent.mkdir(parents=True, exist_ok=True)
