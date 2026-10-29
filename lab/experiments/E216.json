@@ -11,8 +11,15 @@
  "why_budget": "step 1 sliver fix + full-route mode + job launch (once the fast loop frees the builder slot); step 2 read and autopsy; step 3 fix the part that fails (e.g. gaps for crossing nets); step 4 read the fix",
  "why_new": "E200/E202 fixed or freed ribbons out of long pin rows on one layer (106 wires, by header); this lays the 8.5 bundles (pins adjacent at both ends, mirrored allowed) with trunks that change layer as a group through via rows, rescued wires routed one by one, and tests whether the rescued wires or the trunks wall the other nets in (TRUNK vs ALL arm)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T15:24:26",
+   "cycle": "20261029-151450-c1",
+   "by": "builder",
+   "note": "step 1: full-route mode (scripts/e216_job.py; --trunkonly unlocks rescued wires, --minseg drops sub-width stubs); P8000 bundle-only laid 31/57, DRC vs input: 0 new errors, 1 copper_sliver warning remains (now Front, no location); job not launched, fast loop still running"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
