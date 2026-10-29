@@ -11,9 +11,18 @@
  "why_budget": "",
  "why_new": "E196 never produced a scored board: its harness picked an arm but never copied it to the output (55/55 no output board). Same idea, the only change is the output copy, tested through the Referee's suite runner before scoring",
  "bugfix": "",
- "steps": [],
- "status": "planned",
- "versions": [],
+ "steps": [
+  {
+   "when": "2026-10-28T23:58:39",
+   "cycle": "20261028-235523-c1",
+   "by": "builder",
+   "note": "run 3-board output check in foreground"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v56"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -66,6 +75,12 @@
    "by": "lead",
    "cycle": "20261028-235523-c1",
    "what": "also carries out D012"
+  },
+  {
+   "when": "2026-10-29T00:06:10",
+   "by": "builder",
+   "cycle": "20261028-235523-c1",
+   "what": "version fr-keepout-v56 registered"
   }
  ],
  "directives": [

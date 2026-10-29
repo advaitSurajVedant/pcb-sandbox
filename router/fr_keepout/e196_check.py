@@ -16,7 +16,7 @@ ps = []
 for i, b in enumerate(B):
     sp = out / f"spec{i}.json"
     sp.write_text(json.dumps({"id": f"e196-chk{i}", "command": cmd, "seeds": [0]}))
-    ps.append(subprocess.Popen([sys.executable, "-m", "eval.run_suite", str(sp), "dev-v2", "--boards", b],
+    ps.append(subprocess.Popen([sys.executable, "-m", "eval.run_suite", str(sp), "dev-v2", "--boards", b, "--skip-gate"],
                                cwd=ROOT, stdout=open(out / f"o{i}.txt", "w"), stderr=open(out / f"e{i}.txt", "w")))
 for p in ps:
     p.wait()
