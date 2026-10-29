@@ -14,3 +14,7 @@ pick or the arm settings were the part that failed, not the challenger route.
 lines to a diff file), run it FIRST, and run the challenger only when the champion arm ends unclean; switch only if shorts
 and errors do not rise. Pre-rule GO = champion arm clean and picked on the champion-clean check boards. Unclean boards
 then get up to 2x time: ask the Referee to report runtime per arm. See [[plan-run-both-pick-keys-vs-score-check-e182-json]].
+
+Correction (E203 step 3, 10-29): the step-2 "arm differs" numbers came from the builder's CHECK SCRIPT, which left off
+the candidate's flags (both arms bare routers), not from the arm. So before blaming a harness arm, ask the builder to
+diff its check command against the registered candidate command. The run-first design (v58) still stands.
