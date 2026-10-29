@@ -11,8 +11,15 @@
  "why_budget": "data, model, use in the core's plan: one step each",
  "why_new": "E211 measured the rule on 42 boards and named where it misses; E163/E145 learned a one-layer call for order-test groups, not per-wire keep shares for adjacent-pin bundles, and never compared against a rule on held-out authors",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T12:07:44",
+   "cycle": "20261029-120209-c1",
+   "by": "builder",
+   "note": "Step 1: data build on all split boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
