@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SFD = ROOT / "runs/structure-freeze/dev-v2-rs2"
 AUT = ROOT / "runs/autopsy/fr-keepout@v40-e14-c2/dev-v2-rs2"
-FIX = {"pcbench__kitspace_PSLab": "kitspace_PSLab", "pcbench__kitspace_120-channel-test-board": "kitspace_120-channel-test-board"}
+FIX = {"pcbench__kitspace_PSLab": "kitspace_PSLab", "pcbench__kitspace_120-channel-test-board": "kitspace_120-channel-test-board", "pcbench__Aleste-520EX_aleste": "Aleste-520EX_aleste"}
 
 
 def _au():
