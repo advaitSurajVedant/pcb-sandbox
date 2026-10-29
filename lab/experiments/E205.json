@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E143 raised the via cost with directions (karabas 49 vs 33); this lowers it, from the designer's own counts on karabas (555 vias vs our 426), and is D013's idea 4 (direction rules) after ideas 1-3 failed with pre-laid copper (E197, E200, E201, E202).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T05:00:34",
+   "cycle": "20261029-045351-c1",
+   "by": "builder",
+   "note": "measure designer directions; build e205 launcher"
+  },
+  {
+   "when": "2026-10-29T05:06:53",
+   "cycle": "20261029-045351-c1",
+   "by": "builder",
+   "note": "dirs.json: designer F.Cu h45/v25/d30, B.Cu h30/v30/d40 (555 vias, 0.905/conn, 9922mm); v40 F.Cu h56/v15/d29, B.Cu h13/v57/d31 (426 vias, 0.695/conn, 11007mm). FR default top-H/bottom-V already matches; designer less directional than v40, so dir10 pushes further (dry A: F h86, B v89). v40 via 50, di…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
