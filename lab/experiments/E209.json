@@ -29,6 +29,18 @@
    "cycle": "20261029-104022-c1",
    "by": "builder",
    "note": "calibrate plan: over list, room from designers, via cost"
+  },
+  {
+   "when": "2026-10-29T11:03:28",
+   "cycle": "20261029-105950-c1",
+   "by": "builder",
+   "note": "step 4 part 1 started: ribbons from plan"
+  },
+  {
+   "when": "2026-10-29T11:19:29",
+   "cycle": "20261029-105950-c1",
+   "by": "builder",
+   "note": "ribbons from plan on karabas: 26/87 wires laid (30%, aim 90% missed), DRC new errors 0, 0 vias in rows; launcher router/core/launch.py tested on PSLab (1 bundle, 1/5 laid): routed, DRC courtyards only"
   }
  ],
  "status": "running",

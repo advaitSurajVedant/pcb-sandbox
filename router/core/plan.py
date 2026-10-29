@@ -473,8 +473,9 @@ def plan_board(input_path, out_dir, designer_path=None, cell=2.5, via_cost=2.0, 
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     res = {"board": str(input_path), "rules": {k: rules[k] for k in ("clearance", "default_width", "via")},
-           "grid": {"cell_mm": cell, "nx": g.nx, "ny": g.ny, "layers": b["layers"]}, "stats": stats,
-           "bundles": [dict(nets=bd["nets"], wires=bd["wires"], a=bd["a"], b=bd["b"], order=bd["order"], plan=pl)
+           "grid": {"cell_mm": cell, "x0": g.x0, "y0": g.y0, "nx": g.nx, "ny": g.ny, "layers": b["layers"]}, "stats": stats,
+           "bundles": [dict(nets=bd["nets"], wires=bd["wires"], a=bd["a"], b=bd["b"], order=bd["order"],
+                            ends_a=bd["ends_a"], ends_b=bd["ends_b"], pitch_a=bd.get("pitch_a"), pitch_b=bd.get("pitch_b"), plan=pl)
                        for bd, pl in zip(found, plans)]}
     (out / "over.json").write_text(json.dumps(over_list))
     t = time.time()
