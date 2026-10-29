@@ -17,6 +17,12 @@
    "cycle": "20261028-154207-c1",
    "by": "builder",
    "note": "write stub maker, check on karabas-nano, launcher smoke"
+  },
+  {
+   "when": "2026-10-28T17:51:38",
+   "cycle": "20261028-174745-c1",
+   "by": "builder",
+   "note": "launch karabas-nano stub vs plain job (3+3 runs)"
   }
  ],
  "status": "running",
