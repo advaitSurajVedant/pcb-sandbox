@@ -4,8 +4,8 @@
  "when": "2026-10-25T11:52:00",
  "source": "to Claude, Oct 25 (pcb 8.2)",
  "status": "planned",
- "reading": "Board time should grow with the board, and the router should stop only when it stops making progress, not on a fixed clock.",
- "plan": "The last pass that adds back free-path connections (Aleste 58 to 51 open in the builder's run) waits for the Referee after the bus-plan scoring job, likely tonight UTC. The follow-up that let it keep 7 more paths (P8000 16 to 13, Aleste 51 to 47) was stopped as too slow on P8000; it joins the last pass only if the Referee scores a gain.",
+ "reading": "Give each board time in proportion to how hard it is, and stop a router on no progress, not on a 10-minute clock; judge it by connections it still had a free path for.",
+ "plan": "E190's last pass halved the free-path opens on the 5 hard boards (54 to 27) but 3 small boards it never touched went unclean, as they did once before with another version. E208 first finds which code change since the champion drops those 3 boards (champion vs today's code with new switches off vs the last-pass version, 2 runs each), puts the champion's code back there, then the Referee scores the last pass alone.",
  "question": "",
  "experiments": [
   "E099",
@@ -28,7 +28,8 @@
   "E187",
   "E188",
   "E190",
-  "E193"
+  "E193",
+  "E208"
  ],
  "result": "",
  "owner_note": "pcb 8.2's time plan (program.md, Goal contract and How we work (8.2); docs/PCB_TIME.md): each board gets 3 s per required connection, at least 10 minutes and at most 2 hours (Aleste about 83 minutes), in a new scoring release (e13); inside the router every time limit is a share of that budget and loops stop on no progress, not on the clock. In Router v40's runs 416 of 694 open connections still had a free path when the large boards hit the 600 s cap.",
@@ -248,6 +249,18 @@
    "by": "lead",
    "cycle": "20261028-074528-c1",
    "what": "read: The last pass that adds back free-path connections (Aleste 58 to 51 open in the builder's run) waits for the Referee after the bus-plan scoring job, likely tonight UTC. The follow-up that let it keep 7 more paths (P8000 16 to 13, Aleste 51 to 47) was stopped as too slow on P8000; it joins the…"
+  },
+  {
+   "when": "2026-10-29T09:15:03",
+   "by": "lead",
+   "cycle": "20261029-091332-c1",
+   "what": "experiment E208: Keep E190's last pass, find and remove what drops beast-phat, deskbot and flypi (lost in v41 and e190-v1, never in v40)"
+  },
+  {
+   "when": "2026-10-29T09:15:26",
+   "by": "lead",
+   "cycle": "20261029-091332-c1",
+   "what": "read: E190's last pass halved the free-path opens on the 5 hard boards (54 to 27) but 3 small boards it never touched went unclean, as they did once before with another version. E208 first finds which code change since the champion drops those 3 boards (champion vs today's code with new switches of…"
   }
  ]
 }
