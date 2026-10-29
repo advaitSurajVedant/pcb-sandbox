@@ -1,0 +1,9 @@
+---
+name: plan-builder-double-step-log-inflates-budget
+description: Builder logged one step twice (start note + done note, E209 10:28/10:38) so lab.py counted 2/6 after 1 real step; milestones tied to step numbers slip
+metadata:
+  type: feedback
+---
+A builder can log `lab.py exp step` at the start AND the end of one step; lab.py counts both (E209: 2/6 after step 1).
+**Why:** budgets and milestones (P1 at step 2, P2 at step 4) are counted by these notes, so a double log eats budget and shifts milestones; a 2nd "correction" later counts as the one extension ([[plan-duplicate-budget-correction-counts-as-extension]]).
+**How to apply:** count real steps from builder handoffs; write "log ONE step note at the end" in every builder spec; at budget, use the one extension with the double log as the reason, not a separate correction.
