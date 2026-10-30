@@ -114,6 +114,7 @@ def eps():
 
 CORR_N = float(os.environ.get("E238_CORR", "0"))   # E238: corridor half width round the lane (mm); 0 = old corridor
 DIRECT_ONLY = False
+LITERAL = os.environ.get("PCB_E247_LITERAL") == "1"   # E247: lay the planned lanes exactly, no search; fails say what they hit
 DIRECT = os.environ.get("E238_DIRECT", "0") == "1"   # E238: try the lane path itself first
 DEAD_N = float(os.environ.get("E238_DEAD", "0.02"))   # E238: free play round the lane centre (mm)
 WSLACK = float(os.environ.get("E238_WS", "0"))   # E238: extra width taken off a lane wire for grid rounding (mm)
@@ -334,8 +335,10 @@ def why_not(c, pad, a, b_, w, layer, others):
             return "edge"
     for osh, onet, olay in others:
         if onet != net and olay == layer and sh.Collide(osh, c.clr):
-            global LAST_NET
+            global LAST_NET, LAST_HIT
             LAST_NET = onet
+            bb = osh.BBox()
+            LAST_HIT = (onet, olay, bb.GetCenter().x / MM, bb.GetCenter().y / MM, bb.GetWidth() / MM, bb.GetHeight() / MM)
             return "wire"
     return ""
 
@@ -466,11 +469,14 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
                     dvias.append((u_[0], u_[1]))
                 else:
                     dlegs.append((LAY[u_[2]], (u_[0], u_[1]), (v_[0], v_[1])))
-            dnew, dok = [], bool(dlegs)
+            dnew, dok, dwhy = [], bool(dlegs), ("nolegs" if not dlegs else "")
             for ly, a_, b_ in dlegs:
                 wn_ = why_not(c, pa[i], S.v(*a_), S.v(*b_), w_iu, PYL[ly], base + accepted + dnew)
                 if wn_:
                     dok = False
+                    dwhy = "%s@%s" % (wn_, ly)
+                    if wn_ == "wire":
+                        dwhy += "|%s|%s|%.2f,%.2f|%.2fx%.2f" % (LAST_HIT[0], LAST_HIT[1], LAST_HIT[2], LAST_HIT[3], LAST_HIT[4], LAST_HIT[5])
                     if os.environ.get("E238_DIAG") and DIRECT_ONLY:
                         print("DIRECTFAIL", net, ly, [round(x, 2) for x in a_], [round(x, 2) for x in b_], wn_, flush=True)
                     break
@@ -479,6 +485,7 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
                 for vp in dvias:
                     if not via_ok(c, S.v(*vp), base + accepted + dnew, pa[i].GetNetCode()):
                         dok = False
+                        dwhy = "via"
                         break
                     sh = S.seg_shape(S.v(*vp), S.v(*vp), int(c.via_d))
                     dnew += [(sh, pa[i].GetNetCode(), pcbnew.F_Cu), (sh, pa[i].GetNetCode(), pcbnew.B_Cu)]
@@ -497,7 +504,7 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
                 rep["direct"] = rep.get("direct", 0) + 1
                 continue
             if DIRECT_ONLY:
-                rep["fails"].append([i, "direct"])
+                rep["fails"].append([i, "direct", dwhy] if LITERAL else [i, "direct"])
                 continue
         lane_pts = prev if prev is not None else plan_pts
         allp = [p0, p1] + lane_pts
@@ -766,6 +773,7 @@ MINSEG = 0  # E216: drop segments shorter than the track width (off-grid stubs -
 
 
 LAST_NET = None
+LAST_HIT = None
 NET2B = {}
 
 

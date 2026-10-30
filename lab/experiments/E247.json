@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E243/E244/E246 changed the plan (stub joins, keep-outs, legality) and always laid with guided.py's offset+search; this one removes the laying search entirely and writes the planned geometry itself, and measures for the first time how far laid copper sits from the plan and whether vias clash.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T14:29:39",
+   "cycle": "20261030-142631-c1",
+   "by": "builder",
+   "note": "step 1: part A table, literal lay (flag PCB_E247_LITERAL)"
+  },
+  {
+   "when": "2026-10-30T14:32:21",
+   "cycle": "20261030-142631-c1",
+   "by": "builder",
+   "note": "literal DE seq 7/44 (alone 32), S seq 5/44; clashes DE: 15 same-bus (plan check skips same-bus), 10 other-bus track, 0 vias, 8 holes; 0 new DRC; NO-GO. part A not done"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
