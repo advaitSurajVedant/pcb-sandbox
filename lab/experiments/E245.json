@@ -1,0 +1,47 @@
+{
+ "id": "E245",
+ "title": "Via-spot finisher on Aleste with its time share: the E242 finisher (model spots, dangling prune, keep only if legal) given 989 s and 1978 s instead of a 400 s…",
+ "directive": "D012",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Aleste showed no effect only because Freerouting had no time: with the 10% line (989 s) the model's spots close and keep via-cause opens there as they did on 120-channel and PSLab (12 kept, random 0)",
+ "change": "Builder moves the E242 runner from scripts/ to a committed module under router/learn/viaspot/ so gpu-run can start it; arms on Aleste: model spots at 989 s and 1978 s, no spots at 989 s, random spots at 989 s; Freerouting's log kept per arm (passes done, unrouted per pass)",
+ "check": "Aleste via-cause opens closed and KEPT (0 new shorts, 0 new DRC) by model spots at 989 s: GO if >= 20 and more than random and no-spots; stop if < 5 at both 989 s and 1978 s. The pass log says whether time or no path stopped it.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E242 tested Aleste only under a 400 s call cap (5% of its budget, barely past Freerouting's first pass); E233 re-routed the whole board in a 40% budget; E084 used the old E076 spots without the prune. Here: same finisher, Aleste only, with time arms.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T13:32:50",
+ "by": "lead",
+ "cycle": "20261030-133039-c1",
+ "similar": [
+  {
+   "id": "E242",
+   "score": 0.52
+  },
+  {
+   "id": "E219",
+   "score": 0.39
+  },
+  {
+   "id": "E233",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: 100 of v40's 136 via-cause opens (165 opens in the gate score; vias 368 vs designer 1041, v40 e14-c2); E242 never gave Freerouting more than 400 s there, its first pass alone takes ~312 s (E094)",
+ "history": [
+  {
+   "when": "2026-10-30T13:32:50",
+   "by": "lead",
+   "cycle": "20261030-133039-c1",
+   "what": "created"
+  }
+ ]
+}
