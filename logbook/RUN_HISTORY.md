@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-29 10:03 | referee | ok | 18 | 34/6.2k (608.5k) | 2 | 0 | ccc24edd | I've started the job that scores v57 and v58 under e14 on dev-v2-rs2. Neither version has… |
 | | logbook | | | | | | e39e8d4b | run history and failures updated |
 
+job-wait e228use-20261030-040330 3
