@@ -1,11 +1,11 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- The small model that learned, from 713 designers' boards, who gives way where a single wire crosses a bundle is stopped. On boards it never saw it was right 64% of the time, 11 points better than the best plain rule (53%), but under the 66% line we set to stop, and it mostly memorised its training boards (94% there). Its use, setting crossing prices in the bundle re-lay, is moot: that re-lay already failed on the dense boards for lack of room. No answer needed.
-- The next learning try works more like AlphaChip's value net (your training-data question): instead of copying the designer, it learns from our own routes. On up to 120 training boards it lays each bundle alone, keeps it only if the board stays as good, and learns which bundles can be laid without walling other wires in; judged against plain rules on boards it did not train on. It starts right after the bundle test below, which tells it which way to lay them. No answer needed.
-- The bundle test on roomy boards runs this cycle: on the boards Router v40 already finishes, bundles laid before the route and re-laid after it, a board's bundles kept only if it stays clean, judged by how much of the designers' side-by-side length we keep (now 48%). No answer needed.
+- The bundle test on roomy boards (the 7 boards Router v40 finishes clean that have the designers' bundles) gave a first answer. Laying the bundles before the route kept 11% more of the designers' side-by-side length but left 3 of 5 finished boards with 1 to 5 missing connections. Re-laying them after the route kept only 2 of 41 bundles, but that run had its repair step switched off (Freerouting never re-routed the wires the bundle pushed aside), so it tested nothing. It is rerun with the repair on this cycle; one extra builder step. No answer needed.
+- Where the gap is: on those 7 boards we already keep 3082 of the designers' 6244 mm; most of the missing length (about 15,000 of 18,500 mm) sits on the 5 dense boards we do not finish (Aleste, karabas-nano, P8000, Nunchuk, Balthazar). So even a full win here moves the bundle score by at most 0.09. No answer needed.
+- The learning try that learns from our own routes which bundles can be laid without walling others in waits on that rerun: it needs a way of laying bundles that keeps some but not all of them. No answer needed.
 - The diagnosis tool request (read each board's own clearance; count a half-finished connection as half): approved, no option picked, so nothing changed. Reply "A for both" on the dashboard to apply my picks. If you don't, I keep correcting the counts by hand.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $88 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $90 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -35,8 +35,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261029-215328-c1, 10-29)
-- E224 stopped (s1 STOP: MLP 64.0% decided < 66, rule 53.1% on the re-cut label, overfit 94% train). E226 opened (learn, D006): per-bundle keep-or-restore value model from our own routes; s1 = labeller + 5-board pilot, after E225 s1.
-- Queue: pcb-gmaq (E225 s1, p1, main bet; writes runs/builder/e225/bundles.jsonl) -> pcb-894c (E226 s1, p1, dep on gmaq) -> pcb-qxs8 (p2).
-- Third slot free: via on Aleste (100 of 170 opens) still needs a new angle. Referee idle; no new directives; no RFCs on me.
-- Next PLAN: E225 step 1 table (GO = all chosen boards clean + >= 25% side-by-side mm; share kept per arm, which E226 gates on).
+## Next (PLAN c20261029-221745-c1, 10-29)
+- E225 s1 NO-GO but arm A void: scripts/e225_job.py:52 ran bundle_after without --room/--fr-s (41/41 opens_after_core == opens_after). Arm F: +10.6% mm, 3 boards lost (Control, ss_relay 1 open; wavegen 5). Budget +1 (4).
+- Queue: pcb-22tr (E225 s2, p0: launch e225_long gpu-run, rerun A2 = --room --fr-s 60, chunked --only; per-bundle WHY + cause) -> pcb-894c (E226 s1, dep on 22tr; gate = A2 share kept 10-90%).
+- Third slot free (via on Aleste still needs a new angle). Referee idle; no new directives; no RFCs on me.
+- Next PLAN: E225 s2 table (GO all 7 clean + kept mm >= 3852; NO-GO < 3390); A2 share decides E226 s1 run or stop.

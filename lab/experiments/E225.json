@@ -7,7 +7,7 @@
  "hypothesis": "On boards with room, laying the bundle plan before the route (E216's core, ribbons fixed, then Router v40) or re-laying bundles after Router v40's route (E223 with the crossing price, accept-or-restore) keeps much more of the designers' side-by-side length without losing a connection; the failures on karabas-nano and P8000 came from their density, not from the plan.",
  "change": "Step 1: per-board bundle numbers (tools/autopsy.py bundles on v40 e14) pick up to 8 dev-v2 boards that v40 finishes clean with >= 2 designer bundles, largest designer side-by-side mm first. On each run arm F (E216 ALL core lays the ribbons, then v40 routes the rest; time grows with the board, stop on no progress) and arm A (E223 bundle_after with --cross-cost after v40's route, accept-or-restore per bundle). Count bundles with 0 start cells on the empty board. Table per board and arm: clean, opens, DRC, our side-by-side mm vs the designer's, vias in rows, runtime. Step 2 if GO: a version that runs the winning arm and keeps v40's board where the arm is not clean; register for the Referee on dev-v2.",
  "check": "Step 1 GO if one arm keeps every chosen board clean and raises their summed side-by-side mm by >= 25% over v40 (or bundle score +0.10); NO-GO if both arms gain < 10% or lose a clean board. Referee: clean on dev-v2 >= v40's 46 (e14) and the bundle score up.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E216 (before) and E223 (after) ran only on karabas-nano and P8000, the densest boards, where ribbons cross 11-18 nets; this runs the same two arms on the boards v40 already finishes, where there is room, and judges them by bundle score with every board kept clean.",
  "bugfix": "",
@@ -23,6 +23,12 @@
    "cycle": "20261029-215328-c1",
    "by": "builder",
    "note": "step 1 done (informational): 7 clean boards with bundles; arm A keeps all clean, 2 of 41 bundles accepted, kept mm -1.0%; arm F kept mm +10.6% but 3 boards left open (srambo, 74Logic F pending, needs gpu-run next step); share kept 5%. NO-GO. runs/builder/e225/step1.md"
+  },
+  {
+   "when": "2026-10-29T22:21:42",
+   "cycle": "20261029-221745-c1",
+   "by": "builder",
+   "note": "rerun after-route re-lay with room + FR clean-up"
   }
  ],
  "status": "running",
@@ -55,6 +61,12 @@
    "by": "lead",
    "cycle": "20261029-214512-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T22:19:47",
+   "by": "lead",
+   "cycle": "20261029-221745-c1",
+   "what": "budget +1: Step 1's arm A (re-lay after the route) ran without --room and --fr-s: the crossing price, the cut cap and the Freerouting clean-up were all off (41 of 41 bundles: opens after the core = opens after, no repair ran), so its 2 of 41 kept says nothing about the idea; step 2 reruns it with E…"
   }
  ]
 }
