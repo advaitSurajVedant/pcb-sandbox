@@ -25,11 +25,11 @@
    "note": "Oracle arms run: karabas R 60, O 53, X0 52 of 87 (X1 and P8000 O crashed/too slow); O below R by 7, NO-GO. See runs/builder/e220/step1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The designers' bundle corridors are not what the plan's path search lacks: steered by the designer's own copper per bundle (within 5 mm, step cost x0.3, finds capped at 100000 steps) the plan laid 53 of 87 bundle wires on karabas-nano, against 60 for today's plan and 52 for corridors swapped to the wrong bundles (200 DRC errors in every arm). On P8000 the steered arm never finished (no output in…",
  "created": "2026-10-29T17:26:45",
  "by": "lead",
  "cycle": "20261029-172516-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261029-172516-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T18:45:24",
+   "by": "lead",
+   "cycle": "20261029-184253-c1",
+   "what": "stopped: The designers' bundle corridors are not what the plan's path search lacks: steered by the designer's own copper per bundle (within 5 mm, step cost x0.3, finds capped at 100000 steps) the plan laid 53 of 87 bundle wires on karabas-nano, against 60 for today's plan and 52 for corridors swapp…"
   }
- ]
+ ],
+ "ended": "2026-10-29T18:45:24"
 }

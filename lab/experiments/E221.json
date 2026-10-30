@@ -1,0 +1,47 @@
+{
+ "id": "E221",
+ "title": "Where single wires cross bundles on the designers' boards, and who changes layer there",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "On the designers' boards the other nets cross a bundle by one plain rule (the single net changes layer, or the bundle steps layer as a group through a via row); if a plain rule explains at least 90% of crossings the core adopts it with no model, else the crossings are the labels for the next learning experiment of D006.",
+ "change": "A measurement script only, no router change: on the designers' boards with bundles (tools/autopsy.py bundles' definition; karabas-nano and P8000 in detail) find each place another net's copper crosses a bundle's path; record who changes layer there (the single net's via within 3 mm, the bundle's via row, or neither: already on the other layer), crossings per bundle and per 10 mm of bundle.",
+ "check": "Per board and in total: crossings per bundle, the share by who changes layer, the accuracy of the best of 3 plain rules (single takes the via; narrower side takes it; whoever has a pin on the other layer) on all boards, and on karabas-nano and P8000 how many of E216's open nets are crossing nets. Rule at least 90% = the main bet uses the rule; below = a learning experiment on these labels against that rule on held-out boards.",
+ "budget": 1,
+ "why_budget": "one measurement step on existing designer boards, no routing",
+ "why_new": "E219 and E220 gave the plan the designer's via rows and corridors for the bundles themselves; this measures the other nets that cross a bundle, which no experiment has counted, after E216 showed bundle copper laid first leaves 5x the opens",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T18:45:53",
+ "by": "lead",
+ "cycle": "20261029-184253-c1",
+ "similar": [
+  {
+   "id": "E212",
+   "score": 0.41
+  },
+  {
+   "id": "E142",
+   "score": 0.39
+  },
+  {
+   "id": "E162",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000_WDC_Emulator: laying the bundles first left 122-127 and 32-34 opens (v40 alone: 22 and 18); on karabas-nano 34-57 of them blocked by other nets' wires (v40 14.7)",
+ "history": [
+  {
+   "when": "2026-10-29T18:45:53",
+   "by": "lead",
+   "cycle": "20261029-184253-c1",
+   "what": "created"
+  }
+ ]
+}

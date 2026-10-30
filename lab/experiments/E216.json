@@ -17,6 +17,12 @@
    "cycle": "20261029-151450-c1",
    "by": "builder",
    "note": "step 1: full-route mode (scripts/e216_job.py; --trunkonly unlocks rescued wires, --minseg drops sub-width stubs); P8000 bundle-only laid 31/57, DRC vs input: 0 new errors, 1 copper_sliver warning remains (now Front, no location); job not launched, fast loop still running"
+  },
+  {
+   "when": "2026-10-29T18:49:21",
+   "cycle": "20261029-184253-c1",
+   "by": "builder",
+   "note": "step 2 read: NO-GO. karabas 122-127 opens (v40 22), P8000 32/34 (v40 18); shorts 0, no new DRC; every wire-blocked open has a bundle net in the way, ~48 bundle nets stay open too; suggest bundle-after-route next. runs/builder/e216/read.md"
   }
  ],
  "status": "running",

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [3 designer oracles fail (E215/E219/E220 53<60) + bundle-first lost 5x (E216) → stop learn, diagnose crossings of other nets (E221)](plan_three_oracles_fail_diagnose_crossings.md) — 10-29
 - [Builder step note refused + lead can't `exp step` (E210 s7) → numbers into exp stop lesson or next bead notes](plan_builder_step_note_refused_lead_cannot_log.md) — 10-29
 - [2 partial designer oracles fail in bundle plan (E215 layer, E219 via rows 58<60) → full designer-corridor ceiling next (E220), NO-GO = leave the plan](plan_partial_oracles_fail_test_full_path_ceiling.md) — 10-29
 - [Speed aim missed (E210 A* 2.8x<5x, load/save floor) → last step = C++ call by share table (RFC only if own code ≥10% of a board's time)](plan_speed_aim_missed_decide_cpp_by_share.md) — 10-29

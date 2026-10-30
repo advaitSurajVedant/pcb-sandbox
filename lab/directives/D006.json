@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Think hard about the training data and the training method before spending GPU time, and learn from similar programs; train only on labels that measure what fails.",
- "plan": "The designers' via-row spots (E219) did not help: 58 bundle wires laid against 60 for today's plan. E220 now gives the plan each bundle's whole designer path as a guide, against today's plan and wrong-place paths, on karabas-nano and P8000. Only if that lays at least 6 more of the 32 wires not laid do we train a path model on the designers' boards (tested on boards it never saw). First step: the next builder step.",
+ "reading": "Before spending GPU time, think hard about the data and the training method, and learn from similar programs in other fields (AlphaChip and the like). Use enough data (a couple hundred boards at the very least); decide how to feed each board in (whole, in sections, in parts) and what information to remove or add; choose the training method; and build a score and a setting that reward the right thing.",
+ "plan": "Three tests that gave the bundle plan the designer's own answers (each bundle's layer, its via-row spots, its whole path) did not lay more bundle wires, so no model of bundle paths is worth training (E215, E219, E220 stopped). The next data question comes from the main bet's failure: laying bundles first walls in the other wires. E221 counts, on the designers' boards with bundles (379 of 711), every place another wire crosses a bundle and who changes layer there. If a plain rule explains at least 9 in 10 crossings, the plan uses the rule; if not, those crossings are the labels for the next model, trained on part of the boards and checked against that rule on boards it never saw.",
  "question": "",
  "experiments": [
   "E076",
@@ -50,7 +50,8 @@
   "E217",
   "E218",
   "E219",
-  "E220"
+  "E220",
+  "E221"
  ],
  "result": "",
  "owner_note": "",
@@ -474,6 +475,18 @@
    "by": "lead",
    "cycle": "20261029-172516-c1",
    "what": "read: The designers' via-row spots (E219) did not help: 58 bundle wires laid against 60 for today's plan. E220 now gives the plan each bundle's whole designer path as a guide, against today's plan and wrong-place paths, on karabas-nano and P8000. Only if that lays at least 6 more of the 32 wires no…"
+  },
+  {
+   "when": "2026-10-29T18:45:53",
+   "by": "lead",
+   "cycle": "20261029-184253-c1",
+   "what": "experiment E221: Where single wires cross bundles on the designers' boards, and who changes layer there"
+  },
+  {
+   "when": "2026-10-29T18:47:15",
+   "by": "lead",
+   "cycle": "20261029-184253-c1",
+   "what": "read: Three tests that gave the bundle plan the designer's own answers (each bundle's layer, its via-row spots, its whole path) did not lay more bundle wires, so no model of bundle paths is worth training (E215, E219, E220 stopped). The next data question comes from the main bet's failure: laying b…"
   }
  ]
 }
