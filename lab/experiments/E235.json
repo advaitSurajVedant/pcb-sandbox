@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E202/E216/E225 laid only bundles and left every single net to Freerouting; E074 laid a coarse traffic plan. Here our planner and layer (router/core/plan.py negotiation, ribbons.py, guided.py) lay the bundle AND the single nets around it in one region, in the setting where E229 measured Freerouting's own loss (11.5 opens).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T06:49:45",
+   "cycle": "20261030-064422-c1",
+   "by": "builder",
+   "note": "write e235 job, check laying of 24 nets"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
