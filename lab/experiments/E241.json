@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E239/E240 searched spines from the pins with a straight or wedge leg; E091 dropped lanes that could not leave their pad one at a time; E133 gave the designer's escapes on 120-channel to the old ribbon corridor. Here each pin gets its own routed leg through the pad-row gaps to an entry slot, and the spine starts at those slots; arm DE splits leg from spine on the same region.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T10:12:00",
+   "cycle": "20261030-100914-c1",
+   "by": "builder",
+   "note": "revert S2b, add entry-point spine + per-pin leg A*; trace test on P8000 PA"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
