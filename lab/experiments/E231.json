@@ -1,0 +1,47 @@
+{
+ "id": "E231",
+ "title": "Narrow wires at walled power pins: give the walled Power-class nets the designer's width",
+ "directive": "",
+ "line": "",
+ "lever": "fr-wrapper",
+ "hypothesis": "The 13 walled opens exist because we hand Freerouting (and our import widens back to) the Power class width; at the width the designer used on those nets, Freerouting reaches the pins and at least 9 of 13 close with no new DRC errors.",
+ "change": "Behind an off-by-default switch in Router v40's DSN export and SES import only: for a Power-class net with a pin whose pad pitch cannot pass the class width at the board clearance, use the narrowest width the board allows for that net (the designer's 0.254 ExG / 0.25 pwm, never below the board's minimum track width or any .kicad_dru rule) in the DSN, and do not widen those wires back to the class width on import. Nothing else changes; other nets and boards keep their widths.",
+ "check": "Route ExG and pwm-2420-lus with the switch on (one run each, v40 otherwise): walled opens 13 -> 4 or fewer, total opens not above v40 (17, 6), no shorts, no new DRC error types; and the switch changes nothing (same DSN) on two other dev-v2 boards. Pass -> register a version for the Referee.",
+ "budget": 3,
+ "why_budget": "build + DSN check, one route job (25 min boards), read",
+ "why_new": "E001 clamped every width on every board to the board minimum; E169 changed only how the import widens Freerouting's own necked wires and left DRC errors on 4 boards. This narrows only the Power nets that a measured pad pitch walls in, to the designer's measured width, in both export and import.",
+ "bugfix": "The hand-off to Freerouting is stricter than the board's own rules: it gives every Power-class wire the class width (a KiCad routing default, not a DRC minimum), so pins on 0.25 mm pads at 0.5 mm pitch can never be reached; E230 measured all 13 walled opens are such pins and the designer's legal board reaches every one at 0.254/0.25 mm.",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T04:01:01",
+ "by": "lead",
+ "cycle": "20261030-035818-c1",
+ "similar": [
+  {
+   "id": "E169",
+   "score": 0.6
+  },
+  {
+   "id": "E150",
+   "score": 0.54
+  },
+  {
+   "id": "E001",
+   "score": 0.41
+  }
+ ],
+ "tasks": [],
+ "target": "walled on OpenHardwareExG_Shield, pwm-2420-lus: 13 opens walled in by pads (ExG 9 of 17, pwm 4 of 6, v40 e14-c2); all 13 are Power-class nets routed at 0.508/0.4 mm that cannot leave 0.25 mm pads at 0.5 mm pitch; the designer necked to 0.254/0.25 mm at all 13 pins",
+ "history": [
+  {
+   "when": "2026-10-30T04:01:01",
+   "by": "lead",
+   "cycle": "20261030-035818-c1",
+   "what": "created"
+  }
+ ]
+}

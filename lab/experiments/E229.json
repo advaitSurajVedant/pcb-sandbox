@@ -29,6 +29,12 @@
    "cycle": "20261030-020145-c1",
    "by": "builder",
    "note": "drop clashes + launch"
+  },
+  {
+   "when": "2026-10-30T04:04:17",
+   "cycle": "20261030-035818-c1",
+   "by": "builder",
+   "note": "priced 13 swaps: PA bus (8 nets, 24 vias) costs ~19.5 of 25 but confounded by 16 dropped designer nets; flag not built; price.md"
   }
  ],
  "status": "running",
