@@ -23,6 +23,12 @@
    "cycle": "20261029-185737-c1",
    "by": "builder",
    "note": "Built router/bundle_after.py (rip bundle pin-to-pin copper, core trunk re-lay, optional FR on its nets, accept if opens<=before and no new DRC). Smoke karabas 3 largest bundles: laid 4/6, 0/6, 0/6; none accepted (opens 14,22,18 vs 10); FR cleanup reaches 10 but adds shorts. Needed a core fix: route…"
+  },
+  {
+   "when": "2026-10-29T20:08:13",
+   "cycle": "20261029-192547-c1",
+   "by": "builder",
+   "note": "Step 2: Freerouting clean-up fixed (clean entry point, 0 new DRC); room step added (--room: cut other nets on the free-board ribbon path). karabas 2/21 accepted (rows 88->88, mm 1008->998), P8000 4/13 (opens 18->17). NO-GO: ribbon lays when room is cut but Freerouting cannot re-route the 5-27 displ…"
   }
  ],
  "status": "running",
