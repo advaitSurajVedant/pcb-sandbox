@@ -17,6 +17,12 @@
    "cycle": "20261029-173153-c1",
    "by": "builder",
    "note": "step 1: add designer-corridor option to plan, run arms R/O/X on karabas and P8000"
+  },
+  {
+   "when": "2026-10-29T18:40:19",
+   "cycle": "20261029-175732-c1",
+   "by": "builder",
+   "note": "Oracle arms run: karabas R 60, O 53, X0 52 of 87 (X1 and P8000 O crashed/too slow); O below R by 7, NO-GO. See runs/builder/e220/step1.md"
   }
  ],
  "status": "running",

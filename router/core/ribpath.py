@@ -143,6 +143,8 @@ def find(field, layer, rad, nets, start, tip_dir_a, end, tip_dir_b, clr, edge_cl
         heapq.heappush(heap, (g0 + 1.2 * h, cnt, st))
         cnt += 1
     pops = 0
+    if corr is not None:
+        max_pops = min(max_pops, 100000)   # E220: cap for corridor finds (x0.3 cost makes A* explore far more)
     done = None
     while heap:
         f, _, st = heapq.heappop(heap)
