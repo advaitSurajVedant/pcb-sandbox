@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E088 set each bus at its own net width/gap in the old core; this keeps the legs' measured end points as the lane starts in the spine planner (E239-E241 code), and first measures ALONE for our own spines, never done in E239-E241.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T11:59:37",
+   "cycle": "20261030-115309-c1",
+   "by": "builder",
+   "note": "Part A: ALONE vs SEQUENCE; DE 34/15, S 16/11; Part B not built"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
