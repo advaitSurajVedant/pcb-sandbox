@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E088 laid buses at each net's CLASS width and gap (that is the 0.508 pitch that cannot fit here) with an older core on other boards. This narrows below the class width to the designer's pitch at the legal clearance, in the isolated E237 trace test with kicad-cli DRC as the legality bar, then fixes lane order inside the same layer.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T08:12:40",
+   "cycle": "20261030-080859-c1",
+   "by": "builder",
+   "note": "Step 1: narrow bus wires to lane pitch at legal clearance, rerun E237 trace test"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

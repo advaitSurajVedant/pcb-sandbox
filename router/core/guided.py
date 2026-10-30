@@ -104,14 +104,23 @@ def circ_mark(m, x0, y0, cx, cy, rad):
     _mark_seg(m, x0, y0, (cx, cy), (cx, cy), rad)
 
 
+NARROW = os.environ.get("PCB_CORE_NARROW") == "1"   # E238: lane width = pitch - clearance, exact check decides
+
+
+def eps():
+    """mask margin: 0.02 mm normally; under NARROW minus half a cell (the mask only proposes, the exact test decides)"""
+    return -H * float(os.environ.get("E238_EPS", "0.75")) if NARROW else 0.02
+
+
 SAMENET_VIA = 0  # E214 step 4: a new via keeps via pitch from vias of its own net
 
 
 def build_masks(ob, x0, y0, nx, ny, net, w, via_d, clr, edge_clr, acc, vias):
     """-> (mask F, mask B, via mask): True = a wire centre / via centre may NOT be there"""
     c = ob.c
-    q = w / 2 + clr + 0.02
-    qv = via_d / 2 + clr + 0.02
+    E2 = eps()
+    q = w / 2 + clr + E2
+    qv = via_d / 2 + clr + E2
     mw = [np.zeros((nx, ny), bool), np.zeros((nx, ny), bool)]
     mv = [np.zeros((nx, ny), bool), np.zeros((nx, ny), bool)]
     band = np.zeros((nx, ny), bool)
@@ -123,27 +132,27 @@ def build_masks(ob, x0, y0, nx, ny, net, w, via_d, clr, edge_clr, acc, vias):
         box_mark(band, x0, y0, box, BAND)
         if hole and nm != net:
             for li in (0, 1):
-                circ_mark(mw[li], x0, y0, hole[0], hole[1], hole[2] + hole[3] + w / 2 + 0.02)
-                circ_mark(mv[li], x0, y0, hole[0], hole[1], hole[2] + hole[3] + via_d / 2 + 0.02)
+                circ_mark(mw[li], x0, y0, hole[0], hole[1], hole[2] + hole[3] + w / 2 + E2)
+                circ_mark(mv[li], x0, y0, hole[0], hole[1], hole[2] + hole[3] + via_d / 2 + E2)
     for a in ob.edge:
         for li in (0, 1):
-            _mark_seg(mw[li], x0, y0, a[:2], a[2:], w / 2 + edge_clr + 0.02)
-            _mark_seg(mv[li], x0, y0, a[:2], a[2:], via_d / 2 + edge_clr + 0.02)
+            _mark_seg(mw[li], x0, y0, a[:2], a[2:], w / 2 + edge_clr + E2)
+            _mark_seg(mv[li], x0, y0, a[:2], a[2:], via_d / 2 + edge_clr + E2)
     for (ly, a, b, hw, nm) in acc + ob.track_acc:
         if nm == net:
             continue
         li = LAY.index(ly)
-        _mark_seg(mw[li], x0, y0, a, b, w / 2 + hw + clr + 0.02)
-        _mark_seg(mv[li], x0, y0, a, b, via_d / 2 + hw + clr + 0.02)
+        _mark_seg(mw[li], x0, y0, a, b, w / 2 + hw + clr + E2)
+        _mark_seg(mv[li], x0, y0, a, b, via_d / 2 + hw + clr + E2)
     for (p, nm) in vias:
         if nm == net:
             if SAMENET_VIA:
-                circ_mark(mv[0], x0, y0, p[0], p[1], via_d + clr + 0.02)
-                circ_mark(mv[1], x0, y0, p[0], p[1], via_d + clr + 0.02)
+                circ_mark(mv[0], x0, y0, p[0], p[1], via_d + clr + E2)
+                circ_mark(mv[1], x0, y0, p[0], p[1], via_d + clr + E2)
             continue
         for li in (0, 1):
-            circ_mark(mw[li], x0, y0, p[0], p[1], w / 2 + via_d / 2 + clr + 0.02)
-            circ_mark(mv[li], x0, y0, p[0], p[1], via_d + clr + 0.02)
+            circ_mark(mw[li], x0, y0, p[0], p[1], w / 2 + via_d / 2 + clr + E2)
+            circ_mark(mv[li], x0, y0, p[0], p[1], via_d + clr + E2)
     return mw, mv[0] | mv[1] | band
 
 
@@ -385,6 +394,23 @@ def lane_field(pts, x0, y0, nx, ny, target, dead, lo_cap=3.0):
     return np.minimum(np.maximum(np.abs(D - target) - dead, 0.0), lo_cap).astype(np.float32).ravel(), D
 
 
+_BASE = {}
+
+
+def input_shapes(c):
+    """(shape, net code, KiCad layer) of every track and via already on the board"""
+    if id(c) not in _BASE:
+        out = []
+        for t in c.b.GetTracks():
+            if t.GetClass() == "PCB_VIA":
+                sh = S.seg_shape(t.GetPosition(), t.GetPosition(), t.GetWidth())
+                out += [(sh, t.GetNetCode(), pcbnew.F_Cu), (sh, t.GetNetCode(), pcbnew.B_Cu)]
+            elif t.GetClass() == "PCB_TRACK":
+                out.append((t.GetEffectiveShape(), t.GetNetCode(), t.GetLayer()))
+        _BASE[id(c)] = out
+    return _BASE[id(c)]
+
+
 def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
     n = bd["wires"]
     rep = dict(nets=bd["nets"], wires=n, laid=0, vias=0, len_mm=0.0, fails=[])
@@ -405,16 +431,20 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
     if P is None:
         rep["why"] = "path too short"
         return [], [], rep
+    base = input_shapes(c) if NARROW else []   # E238: the exact test also sees the input board's own tracks and vias
     w = max(c.width_of(nm) for nm in bd["nets"]) / MM
-    minp = w + c.clr / MM + 0.02
+    minp =w + c.clr / MM + 0.02
     pit = [x for x in (bd.get("pitch_a"), bd.get("pitch_b")) if x]
     lp = min(max(min(pit) if pit else minp, minp), 3 * minp)
+    lp_n = bd.get("lane_pitch") or (min(pit) if pit else 0)
     qa = [P.lateral(*ea[i]) for i in range(n)]
     order = sorted(range(n), key=lambda i: qa[i])
     clr, eclr, via_d = c.clr / MM, c.edge_clr / MM, c.via_d / MM
     prev, gap = None, 0
     for i in order:
         w_iu = c.width_of(bd["nets"][i])
+        if NARROW and lp_n:
+            w_iu = max(min(w_iu, int((lp_n - c.clr / MM) * MM)), c.minw)
         wmm = w_iu / MM
         net = bd["nets"][i]
         p0, p1 = S.mm(pa[i].GetPosition()), S.mm(pb[i].GetPosition())
@@ -437,8 +467,8 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
         rep.setdefault("h_used", {})[str(H)] = rep.get("h_used", {}).get(str(H), 0) + 1
         mw, mvia = build_masks(ob, x0, y0, nx, ny, net, wmm, via_d, clr, eclr, acc, vias_all)
         sl, gl = R.pad_layer(pa[i]), R.pad_layer(pb[i])
-        st0 = find_stub(c, pa[i], p0, [LAY.index(sl)] if sl else [0, 1], mw, x0, y0, nx, ny, w_iu, accepted)
-        st1 = find_stub(c, pb[i], p1, [LAY.index(gl)] if gl else [0, 1], mw, x0, y0, nx, ny, w_iu, accepted)
+        st0 = find_stub(c, pa[i], p0, [LAY.index(sl)] if sl else [0, 1], mw, x0, y0, nx, ny, w_iu, base + accepted)
+        st1 = find_stub(c, pb[i], p1, [LAY.index(gl)] if gl else [0, 1], mw, x0, y0, nx, ny, w_iu, base + accepted)
         if st0 is None or st1 is None:
             rep["fails"].append([i, "no stub", "A" if st0 is None else "B"])
             gap += 1
@@ -501,7 +531,7 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
                     if a_ != b_:
                         legs.append((ly, a_, b_))
             for ly, a_, b_ in legs:
-                wn = why_not(c, pa[i], S.v(*a_), S.v(*b_), w_iu, PYL[ly], accepted + new)
+                wn = why_not(c, pa[i], S.v(*a_), S.v(*b_), w_iu, PYL[ly], base + accepted + new)
                 if wn:
                     ok = False
                     tried.append([mode, wn.split(" ")[0], ly, [round(a_[0], 2), round(a_[1], 2)]])
@@ -509,7 +539,7 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
                 new.append((S.seg_shape(S.v(*a_), S.v(*b_), w_iu), pa[i].GetNetCode(), PYL[ly]))
             if ok:
                 for vp in vlist:
-                    if not via_ok(c, S.v(*vp), accepted + new, pa[i].GetNetCode()):
+                    if not via_ok(c, S.v(*vp), base + accepted + new, pa[i].GetNetCode()):
                         ok = False
                         tried.append([mode, "via", [round(vp[0], 2), round(vp[1], 2)]])
                         break
